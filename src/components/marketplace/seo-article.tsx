@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { Fragment } from 'react'
+import { AdSenseSlot } from './adsense-slot'
 import { LazyDetails } from './lazy-details'
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, Info } from '@/components/ui/icons'
 import { Button } from '@/components/ui/button'
@@ -236,16 +238,21 @@ function ArticleText({ lang, children }: { lang: 'en' | 'vi' | undefined; childr
 }
 
 /** The prose column. Two of them only when `railAfter` puts the page-width rail between the sections. */
-function ArticleSections({ sections, className }: { sections: ArticleSection[]; className: string }) {
+function ArticleSections({ sections, className, adAfterId }: { sections: ArticleSection[]; className: string; adAfterId?: string }) {
   return (
     <div className={`max-w-3xl space-y-10 ${className}`}>
       {sections.map((s) => (
-        // `scroll-mt` so the sticky header does not sit on top of the heading after a jump.
-        // h-title (20→24px) over 16px prose, not the 18px dense-UI step (C-TYPO).
-        <section key={s.id} id={s.id} className="scroll-mt-24">
-          <h2 className="h-title mb-3 text-foreground">{s.title}</h2>
-          {s.body}
-        </section>
+        <Fragment key={s.id}>
+          {/* `scroll-mt` so the sticky header does not sit on top of the heading after a jump.
+              h-title (20→24px) over 16px prose, not the 18px dense-UI step (C-TYPO). */}
+          <section id={s.id} className="scroll-mt-24">
+            <h2 className="h-title mb-3 text-foreground">{s.title}</h2>
+            {s.body}
+          </section>
+          {/* ONE inline Google ad, after the article's second section — never between a heading
+              and its text (owner, 2026-11-29: "inline ad not annoying one"; src/lib/adsense.ts). */}
+          {s.id === adAfterId && <AdSenseSlot kind="inline" />}
+        </Fragment>
       ))}
     </div>
   )
@@ -601,7 +608,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
               )}
 
               {content.ledeRow ? null : phoneToc}
-              <ArticleSections sections={leadSections} className="mt-10" />
+              <ArticleSections sections={leadSections} className="mt-10" adAfterId={content.sections[1]?.id} />
             </div>
             {hasToc && (
               // Level with the first block beside it: a lede row, the CTA and the disclosure open 24px down, the first section 40px.
@@ -642,7 +649,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
         {rail && <SeoListingRail {...rail} lang={textLang} className="mt-14" heading="h-title" />}
 
         <ArticleText lang={textLang}>
-          {restSections.length > 0 && <ArticleSections sections={restSections} className="mt-14" />}
+          {restSections.length > 0 && <ArticleSections sections={restSections} className="mt-14" adAfterId={content.sections[1]?.id} />}
 
           {content.afterSections}
 

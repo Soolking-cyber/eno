@@ -730,10 +730,10 @@ describe('/regulations', () => {
       'biểu phí phải được công bố ít nhất 20 ngày trước ngày áp dụng thay vì 5 ngày',
     ]) expect(log).toContain(edit)
     expect(log).not.toContain('từ 5 lên 20')
-    // One entry per version (2, 3, 4, 5, 6, then 7), each in Vietnamese then English, and each list counting 1..n with no
+    // One entry per version (2, 3, 4, 5, 6, 7, then 8), each in Vietnamese then English, and each list counting 1..n with no
     // gap — the two languages of an entry with the same n. (The /prohibited entry is not a version and has no list.)
     const lists = entries(log).map((p) => [...p.matchAll(/\((\d+)\) /g)].map((m) => Number(m[1])))
-    expect(lists).toHaveLength(12)
+    expect(lists).toHaveLength(14)
     for (const l of lists) expect(l).toEqual(Array.from({ length: l.length }, (_, i) => i + 1))
     expect(lists[0].length).toBe(lists[1].length)
     expect(lists[2]).toEqual([1, 2, 3, 4])
@@ -746,6 +746,8 @@ describe('/regulations', () => {
     expect(lists[9]).toEqual([1])
     expect(lists[10]).toEqual([1])
     expect(lists[11]).toEqual([1])
+    expect(lists[12]).toEqual([1, 2])
+    expect(lists[13]).toEqual([1, 2])
   })
 
   // ⛔ /prohibited is an inseparable part of the Quy chế (Articles 9, 16) and Article 15 dates every amendment in
@@ -761,7 +763,7 @@ describe('/regulations', () => {
     // Newest last (append-only): after version 3's entry, before version 4's.
     expect(log.indexOf('(phiên bản 2)')).toBeLessThan(log.indexOf('Sửa đổi, bổ sung Danh mục hàng hoá'))
     expect(log.indexOf('Sửa đổi, bổ sung Danh mục hàng hoá')).toBeLessThan(log.indexOf('(phiên bản 3)'))
-    expect(REGULATIONS_VERSION).toBe('7')
+    expect(REGULATIONS_VERSION).toBe('8')
     const forum = text(section(await regs('services'), 'changelog'))
     expect(forum).not.toContain('Danh mục hàng hoá, dịch vụ cấm đăng — một phần không tách rời')
     expect(forum).not.toContain(PROHIBITED_AMENDED.inForceVi)
@@ -779,49 +781,52 @@ describe('/regulations', () => {
     expect(log).not.toContain('đăng ký website cung cấp dịch vụ thương mại điện tử')
   })
 
-  // ⛔ Version 7 — Article 2's affiliation paragraph (naming eno.forum) withdrawn — is IN FORCE from its publication day
-  // (owner, 2026-11-29, asked: "Immediately (Recommended)"). Its date is a placeholder the deployer sets
-  // (REGULATIONS_AMENDMENT), so the tests read it rather than typing it.
-  it('META: version 7 in force from its publication day, version 6 archived, the standing sentences kept', async () => {
-    expect(REGULATIONS_VERSION).toBe('7')
-    expect(REGULATIONS_PREVIOUS_VERSION).toBe('6')
+  // ⛔ Version 8 — Article 14: the Google AdSense display ads — is IN FORCE from its publication day (owner, 2026-11-29,
+  // asked: "Immediate, same as today (Recommended)"). Its date is a placeholder the deployer sets (REGULATIONS_AMENDMENT), so
+  // the tests read it rather than typing it.
+  it('META: version 8 in force from its publication day, version 7 archived, the standing sentences kept', async () => {
+    expect(REGULATIONS_VERSION).toBe('8')
+    expect(REGULATIONS_PREVIOUS_VERSION).toBe('7')
     const html = text(await regs())
     const head = html.slice(0, html.indexOf('<nav>'))
-    expect(head).toContain(`Quy chế hoạt động, phiên bản 7, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi} (xem Điều 17). Phiên bản trước được lưu tại <a href="/regulations/v6"`)
-    expect(head).toContain(`Operating Regulations, version 7, in force from ${REGULATIONS_AMENDED.inForceEn} (see Article 17). The previous version is archived at <a href="/regulations/v6"`)
+    expect(head).toContain(`Quy chế hoạt động, phiên bản 8, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi} (xem Điều 17). Phiên bản trước được lưu tại <a href="/regulations/v7"`)
+    expect(head).toContain(`Operating Regulations, version 8, in force from ${REGULATIONS_AMENDED.inForceEn} (see Article 17). The previous version is archived at <a href="/regulations/v7"`)
     expect(head).toContain('Bản tiếng Việt là bản có giá trị pháp lý; bản tiếng Anh là bản dịch tham khảo. Mọi sửa đổi được công bố trên sàn ít nhất 5 ngày trước ngày có hiệu lực.')
     expect(head).toContain('The Vietnamese text is the authoritative one; the English is a translation provided for convenience. Any amendment is announced on the platform at least 5 days before it takes effect.')
-    // Case-blind: the version line reads "…, phiên bản 7," / "…, version 7," since it names the document (2026-11-26).
-    expect(head).not.toMatch(/trước ngày đó|until then|công bố ngày|phiên bản [23456],|version [23456],/i)
-    expect(head.match(/href="\/regulations\/v6"/g)?.length).toBe(2) // META, both languages
-    expect(head).not.toContain('href="/regulations/v5"')
-    // The Terms count their own versions: their version 5 is another record (LEGAL_AMENDMENT), shipped in the same deploy.
+    // Case-blind: the version line reads "…, phiên bản 8," / "…, version 8," since it names the document (2026-11-26).
+    expect(head).not.toMatch(/trước ngày đó|until then|công bố ngày|phiên bản [234567],|version [234567],/i)
+    expect(head.match(/href="\/regulations\/v7"/g)?.length).toBe(2) // META, both languages
+    expect(head).not.toContain('href="/regulations/v6"')
+    // The Terms count their own versions: they stay at version 5 (LEGAL_AMENDMENT, 29/11/2026) — version 8 is Quy chế-only.
     expect(TOS_VERSION).toBe('5')
+    expect(REGULATIONS_AMENDMENT.published).not.toBe(LEGAL_AMENDMENT.published)
   })
 
-  it('Article 17: every version’s entry on its own date, newest last, version 6 archived', async () => {
+  it('Article 17: every version’s entry on its own date, newest last, version 7 archived', async () => {
     const log = text(section(await regs(), 'changelog'))
     expect(log).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 01/10/2026; nội dung trước sửa đổi (phiên bản 1) được lưu tại <a href="/regulations/v1"')
     expect(log).toContain('Amendments published on and in force from 1 October 2026; the previous text (version 1) is archived at <a href="/regulations/v1"')
     expect(log).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 05/10/2026; nội dung trước sửa đổi (phiên bản 2) được lưu tại <a href="/regulations/v2"')
     expect(log).toContain('Amendments published on and in force from 5 October 2026; the previous text (version 2) is archived at <a href="/regulations/v2"')
-    // Version 4's, 5's and 6's real dates — literals since later versions re-used REGULATIONS_AMENDMENT
-    // (legal-archive.ts V3_SUPERSEDED_BY, V4_SUPERSEDED_BY, V5_SUPERSEDED_BY).
+    // Version 4's, 5's, 6's and 7's real dates — literals since later versions re-used REGULATIONS_AMENDMENT
+    // (legal-archive.ts V3_SUPERSEDED_BY, V4_SUPERSEDED_BY, V5_SUPERSEDED_BY, V6_SUPERSEDED_BY).
     expect(log).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 29/10/2026; nội dung trước sửa đổi (phiên bản 3) được lưu tại <a href="/regulations/v3"')
     expect(log).toContain('Amendments published on and in force from 29 October 2026; the previous text (version 3) is archived at <a href="/regulations/v3"')
     expect(log).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 03/11/2026; nội dung trước sửa đổi (phiên bản 4) được lưu tại <a href="/regulations/v4"')
     expect(log).toContain('Amendments published on and in force from 3 November 2026; the previous text (version 4) is archived at <a href="/regulations/v4"')
     expect(log).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 25/11/2026; nội dung trước sửa đổi (phiên bản 5) được lưu tại <a href="/regulations/v5"')
     expect(log).toContain('Amendments published on and in force from 25 November 2026; the previous text (version 5) is archived at <a href="/regulations/v5"')
-    expect(log).toContain(`Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}; nội dung trước sửa đổi (phiên bản 6) được lưu tại <a href="/regulations/v6"`)
-    expect(log).toContain(`Amendments published on and in force from ${REGULATIONS_AMENDED.inForceEn}; the previous text (version 6) is archived at <a href="/regulations/v6"`)
+    expect(log).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 29/11/2026; nội dung trước sửa đổi (phiên bản 6) được lưu tại <a href="/regulations/v6"')
+    expect(log).toContain('Amendments published on and in force from 29 November 2026; the previous text (version 6) is archived at <a href="/regulations/v6"')
+    expect(log).toContain(`Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}; nội dung trước sửa đổi (phiên bản 7) được lưu tại <a href="/regulations/v7"`)
+    expect(log).toContain(`Amendments published on and in force from ${REGULATIONS_AMENDED.inForceEn}; the previous text (version 7) is archived at <a href="/regulations/v7"`)
     expect(log).not.toMatch(/trước ngày đó|until that date/)
     // Version 2's entry never names its abandoned 07/10 window.
     const [v2vi, v2en] = entries(log)
     expect(`${v2vi} ${v2en}`).not.toMatch(/07\/10\/2026|7 October/)
-    for (const v of [1, 2, 3, 4, 5, 6]) expect(log.match(new RegExp(`href="/regulations/v${v}"`, 'g'))?.length).toBe(2)
+    for (const v of [1, 2, 3, 4, 5, 6, 7]) expect(log.match(new RegExp(`href="/regulations/v${v}"`, 'g'))?.length).toBe(2)
     // Newest last (append-only).
-    for (const v of [1, 2, 3, 4, 5]) expect(log.indexOf(`(phiên bản ${v})`)).toBeLessThan(log.indexOf(`(phiên bản ${v + 1})`))
+    for (const v of [1, 2, 3, 4, 5, 6]) expect(log.indexOf(`(phiên bản ${v})`)).toBeLessThan(log.indexOf(`(phiên bản ${v + 1})`))
   })
 
   // ⛔ VERSION 6 (owner, 2026-11-25): Article 7 no longer offers the free availability check — the feature was removed — on
@@ -834,8 +839,8 @@ describe('/regulations', () => {
       expect(a7, edition).toContain('Linked listings are not created through the steps above: the operator brings them in from the source site, with the source site’s name and a button that takes the user to the source site, and the buyer contacts the seller, applies or buys on the source site.</p>')
       expect(a7, edition).not.toMatch(/còn trống|Việc hỗ trợ này|still available|That help does not/)
       const log = section(html, 'changelog')
-      // Version 6's entry is the one before version 7's (newest last).
-      const [v6vi, v6en] = entries(log).slice(-4, -2)
+      // Version 6's entry is the one before version 7's, which is before version 8's (newest last).
+      const [v6vi, v6en] = entries(log).slice(-6, -4)
       expect(v6vi, edition).toContain('(1) sửa đổi đoạn về tin đăng liên kết tại Điều 7: bỏ quy định về việc hỗ trợ kiểm tra tình trạng còn trống của tin cho thuê — đơn vị vận hành không còn cung cấp việc hỗ trợ này (trước đây ghi là')
       expect(v6vi, edition).toContain('kiểm tra tình trạng còn trống của tối đa 5 tin mỗi lần, miễn phí, câu trả lời được gửi trong mục tin nhắn của người sử dụng')
       expect(v6en, edition).toContain('(1) amend the linked-listings paragraph of Article 7: remove the rule on help checking whether rentals are still available — the operator no longer offers that help (it previously said')
@@ -859,7 +864,8 @@ describe('/regulations', () => {
       expect(html, edition).not.toContain(AFFILIATION.en)
       expect(a2, edition).not.toMatch(/nhóm thương hiệu ENO|brand family/)
       const log = section(html, 'changelog')
-      const [v7vi, v7en] = entries(log).slice(-2)
+      // Version 7's entry is the one before version 8's (newest last).
+      const [v7vi, v7en] = entries(log).slice(-4, -2)
       expect(v7vi, edition).toContain('(1) sửa đổi Điều 2: bỏ đoạn về website liên kết cùng thuộc nhóm thương hiệu ENO — website đó không còn là website công khai liên kết với sàn (trước đây ghi là')
       expect(v7vi, edition).toContain('mỗi website công bố thông tin đơn vị vận hành, điều khoản và thông báo pháp lý riêng, và chỉ chịu trách nhiệm đối với các dịch vụ được cung cấp trên tên miền của mình')
       expect(v7en, edition).toContain('(1) amend Article 2: remove the paragraph on a related website in the same ENO brand family — that website is no longer a public sister site of the platform (it previously said')
@@ -869,6 +875,69 @@ describe('/regulations', () => {
       if (edition === 'marketplace') expect(`${v7vi} ${v7en}`).toContain('trước đây ghi là eno.vn và một website khác là hai website liên kết')
     }
     // eno.vn: no eno.forum anywhere in the Quy chế in force, Article 17 included.
+    expect(text(await regs('marketplace'))).not.toMatch(/eno\.forum/i)
+  })
+
+  // ⛔ VERSION 8 (owner, 2026-11-29: "best integrated into product feed like our ads", "also in most clicked pages inline ad not
+  // annoying one", "you can put in all pages actually to future proof"; "Only with Advertising consent (Recommended)";
+  // "Immediate, same as today (Recommended)"): Article 14 names Google AdSense — paid display advertising separate from the
+  // ranking of listings, its fixed labelled places, never ranked among listings, consent only, eno's blocks and review, and
+  // reports with removal within 24 hours — on BOTH editions, and Article 17's newest entry lists it with the corrected
+  // sentence about eno's own ads.
+  it('Article 14 names Google AdSense, its places, consent and the 24-hour removal, and Article 17’s version 8 entry says so', async () => {
+    const { COMPANY } = await import('@/lib/site-legal')
+    for (const edition of ['marketplace', 'services'] as const) {
+      const html = text(await regs(edition))
+      const r = section(html, 'ranking')
+      for (const fact of [
+        'Quảng cáo hiển thị của Google. Ngoài quảng cáo do đơn vị vận hành bán, website của sàn hiển thị quảng cáo hiển thị trả phí của bên thứ ba, được phân phối qua dịch vụ Google AdSense của Google và tách biệt với việc sắp xếp tin đăng.',
+        'Quảng cáo này chỉ xuất hiện trên website, không xuất hiện trong ứng dụng di động của sàn',
+        'một hàng riêng ở cuối mỗi trang gồm 12 thẻ',
+        'bài hướng dẫn và bài viết, trang giới thiệu theo chủ đề, trang tin đăng, bài trợ giúp, trang trường học và trang giá theo mẫu sản phẩm — một vị trí trên mỗi trang',
+        'Quảng cáo này không xuất hiện trên các trang văn bản pháp lý, các trang tài khoản, trang quản lý, tin nhắn, đăng tin, đăng nhập và quản trị, cũng như tại gian hàng của người bán.',
+        'Mỗi vị trí đều được gắn nhãn “Quảng cáo”. Quảng cáo của Google không phải là tin đăng, không được xếp hạng cùng tin đăng và không làm thay đổi thứ tự hiển thị của tin đăng.',
+        'Mã quảng cáo của Google chỉ được tải cho người sử dụng đã bật mục “Quảng cáo” trong phần cài đặt cookie theo thông báo có nêu tên Google AdSense; lựa chọn đưa ra theo nội dung thông báo trước đó không được tính.',
+        'cùng vị trí đó hiển thị thông tin về dịch vụ quảng cáo của chính sàn và không có yêu cầu nào được gửi tới Google',
+        'trong đó có các trang rao vặt cạnh tranh và nhóm quảng cáo về luật xuất nhập cảnh của Google',
+        // The operator's own mailbox on each edition (COMPANY.email), linked.
+        'Bất kỳ ai cũng có thể báo cáo một quảng cáo của Google cho đơn vị vận hành qua email <a href="mailto:',
+        'khi nhận được yêu cầu hợp lệ, đơn vị vận hành gỡ hoặc chặn quảng cáo đó trong vòng 24 giờ.',
+        'Điều 23 Luật Quảng cáo (được sửa đổi, bổ sung bởi Luật số 75/2025/QH15)',
+        // The corrected sentence about eno's own ads.
+        'Không ai có thể trả phí để nâng điểm xếp hạng của tin đăng. Quảng cáo do đơn vị vận hành bán — quảng cáo của bên quảng cáo và tin đăng mà cửa hàng trả phí để quảng bá — chỉ hiển thị tại các vị trí và theo các quy định công bố tại /advertising-policy, luôn được gắn nhãn “Quảng cáo” ngay tại chỗ hiển thị, và không làm thay đổi điểm xếp hạng của tin đăng nào.',
+      ]) expect(r, `${edition}: ${fact.slice(0, 40)}`).toContain(fact)
+      for (const fact of [
+        'Google display ads. Besides the advertising the operator sells itself, the platform’s website shows paid third-party display advertising, served through Google’s Google AdSense service and separate from the ranking of listings.',
+        'one separate row at the end of each page of 12 cards',
+        'Every such place is labelled “Advertisement”. Google’s ads are not listings: they are never ranked among listings and never change the order in which listings are shown.',
+        'Google’s ad code loads only for a user who has switched on “Advertising” in the cookie settings, in answer to the notice that names Google AdSense; a choice made under earlier wording does not count.',
+        'and nothing is requested from Google',
+        'on a valid request the operator removes or blocks that ad within 24 hours.',
+        'Article 23 of the Law on Advertising (as amended by Law No. 75/2025/QH15)',
+        'No one can pay to raise a listing’s ranking score.',
+      ]) expect(r, `${edition}: ${fact.slice(0, 40)}`).toContain(fact)
+      // Version 7's sentence is gone from the text in force (Article 17 quotes it as history).
+      expect(r, edition).not.toContain('Hiện không có vị trí hiển thị nào được bán hay trả phí để nâng thứ hạng')
+      expect(r, edition).not.toContain('No display position is currently sold')
+      // Everything the paragraph said before stays: featured is not sold, commission is no ranking criterion.
+      expect(r, edition).toContain('không được bán và không nhận thanh toán')
+      expect(r, edition).toContain('whether a listing can earn a commission is not a ranking criterion')
+      const log = section(html, 'changelog')
+      const [v8vi, v8en] = entries(log).slice(-2)
+      expect(v8vi, edition).toContain(`Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}; nội dung trước sửa đổi (phiên bản 7)`)
+      expect(v8vi, edition).toContain('(1) bổ sung tại Điều 14 quy định về quảng cáo hiển thị của Google: website của sàn hiển thị quảng cáo hiển thị trả phí của bên thứ ba qua dịch vụ Google AdSense, tách biệt với việc sắp xếp tin đăng')
+      expect(v8vi, edition).toContain('mã quảng cáo của Google chỉ được tải cho người sử dụng đã bật mục “Quảng cáo” trong phần cài đặt cookie theo thông báo có nêu tên Google AdSense')
+      expect(v8vi, edition).toContain('gỡ hoặc chặn một quảng cáo trong vòng 24 giờ khi nhận được yêu cầu hợp lệ')
+      expect(v8vi, edition).toContain('(2) sửa đổi đoạn về tin nổi bật, quảng cáo và hoa hồng tại Điều 14')
+      expect(v8vi, edition).toContain('(trước đây ghi là hiện không có vị trí hiển thị nào được bán hay trả phí để nâng thứ hạng, và nếu sau này có, vị trí đó được gắn nhãn “Quảng cáo” hoặc “Tin ưu tiên” ngay tại chỗ hiển thị)')
+      expect(v8en, edition).toContain(`Amendments published on and in force from ${REGULATIONS_AMENDED.inForceEn}; the previous text (version 7)`)
+      expect(v8en, edition).toContain('(1) add to Article 14 the rule on Google display ads: the platform’s website shows paid third-party display advertising through Google AdSense, separate from the ranking of listings')
+      expect(v8en, edition).toContain('(it previously said that no display position is currently sold and no one can pay to rank higher, and that if that changes, such positions are labelled “Advertisement” or “Promoted” where they appear)')
+      expect(`${v8vi} ${v8en}`, edition).not.toMatch(/eno\.forum|itinerar|PayPal/i)
+    }
+    // eno.vn's Quy chế still names no eno.forum, and the report address is eno.vn's own.
+    const vn = section(text(await regs('marketplace')), 'ranking')
+    expect(vn).toContain(`báo cáo một quảng cáo của Google cho đơn vị vận hành qua email <a href="mailto:${COMPANY.email}"`)
     expect(text(await regs('marketplace'))).not.toMatch(/eno\.forum/i)
   })
 
@@ -1041,9 +1110,12 @@ describe('/regulations', () => {
     expect(section(forum, 'changelog')).toContain(`phiên bản 4, được lưu tại <a href="/regulations/v4"`)
     expect(section(forum, 'changelog')).toContain(`(phiên bản 5) được lưu tại <a href="/regulations/v5"`)
     expect(section(forum, 'changelog')).toContain(`(phiên bản 6) được lưu tại <a href="/regulations/v6"`)
+    expect(section(forum, 'changelog')).toContain(`(phiên bản 7) được lưu tại <a href="/regulations/v7"`)
     expect(section(forum, 'changelog')).toContain('bổ sung tại Điều 14 quy định về tin đăng liên hệ qua sàn')
+    expect(section(forum, 'changelog')).toContain('bổ sung tại Điều 14 quy định về quảng cáo hiển thị của Google')
+    expect(section(forum, 'ranking')).toContain('Quảng cáo hiển thị của Google.')
     const head = forum.slice(0, forum.indexOf('<nav>'))
-    expect(head).toContain(`Quy chế hoạt động, phiên bản 7, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}`)
+    expect(head).toContain(`Quy chế hoạt động, phiên bản 8, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}`)
   })
 
   it('META with a notice window (the default): says the previous version governs until the in-force date', async () => {
@@ -1153,10 +1225,41 @@ describe('/legal/ranking', () => {
     expect(text(await ranking('vi'))).toContain(`Cập nhật lần cuối: ${dateVi(RANKING_DISCLOSURE_UPDATED)}`)
   })
 
-  // ⛔ THE PAGE'S OWN DATE: its last change came with the Quy chế's version 4 (29/10/2026). Version 5 did not touch it.
-  it('keeps its own date, not the Quy chế’s: version 5 did not change this page', () => {
-    expect(RANKING_DISCLOSURE_UPDATED).toBe('2026-10-29')
-    expect(RANKING_DISCLOSURE_UPDATED, 'type this page’s own deploy day: the tie was for version 4 only').not.toBe(REGULATIONS_AMENDMENT.published)
+  // ⛔ ONE DATE FOR ONE DEPLOY (2026-11-30, as on 2026-10-05 for version 3 and 2026-10-28 for version 4): the Google AdSense
+  // ads reach this page ("Ads and commission", the opening line) and Quy chế Article 14 together, so the page's date IS the Quy
+  // chế amendment's — the placeholder the deployer sets once, held by the deploy gate. Only while version 8 is current: a
+  // later Quy chế amendment must not re-date this page. (Versions 5 to 7 left it on version 4's 29/10/2026.)
+  it('is dated with the Quy chế’s version 8 — one date, set once, while version 8 is current', () => {
+    if ((REGULATIONS_VERSION as string) === '8') expect(RANKING_DISCLOSURE_UPDATED).toBe(REGULATIONS_AMENDMENT.published)
+    else expect(RANKING_DISCLOSURE_UPDATED, 'type this page’s own deploy day: the tie was for version 8 only').not.toBe(REGULATIONS_AMENDMENT.published)
+    expect(RANKING_DISCLOSURE_UPDATED > '2026-10-29').toBe(true)
+  })
+
+  // ⛔ GOOGLE ADSENSE (Quy chế v8, owner 2026-11-29): the "Ads and commission" section names eno's own paid ads and Google's
+  // display ads — fixed, labelled places, never ranked among listings, no effect on their order, consent only — and the
+  // opening line no longer says placement is not sold.
+  it('names eno’s own ads and Google AdSense in “Ads and commission”, and no longer says placement is not sold — both languages', async () => {
+    const en = text(await ranking('en'))
+    const commission = en.match(/<section id="commission">[\s\S]*?<\/section>/)?.[0] ?? ''
+    for (const fact of [
+      'Ads sold by the platform itself — an advertiser’s own ad card, or a listing its shop pays to promote — appear only in the places set out at /advertising-policy, and always carry an “Ad” label. Paying for one does not change any listing’s score.',
+      'Google ads (Google AdSense) appear on the website only, never in our apps, in fixed places: a separate row at the end of each page of 12 cards in the home, category and search results, and one space of public pages such as guides, listing pages and help articles. Each is labelled “Advertisement”.',
+      'Google’s ads are not listings: they are never ranked among listings and never change the order of the listings around them. They load only if you switch on Advertising in the cookie settings; otherwise the same space shows our own advertising panel and nothing is requested from Google.',
+    ]) expect(commission).toContain(fact)
+    expect(en).toContain('does not sell ranking: no listing’s score can be bought. Paid ads appear only in their own labelled places, described under “Ads and commission” below.')
+    expect(en).not.toContain('does not sell placement')
+    expect(en).not.toContain('no listing appears higher because someone paid for it')
+    const vi = text(await ranking('vi'))
+    const commissionVi = vi.match(/<section id="commission">[\s\S]*?<\/section>/)?.[0] ?? ''
+    for (const fact of [
+      'Quảng cáo do chính sàn bán — thẻ quảng cáo của bên quảng cáo, hoặc tin đăng mà cửa hàng trả phí để quảng bá — chỉ xuất hiện tại các vị trí nêu tại /advertising-policy, và luôn có nhãn “Quảng cáo”.',
+      'Quảng cáo của Google (Google AdSense) chỉ xuất hiện trên website, không bao giờ trong ứng dụng của chúng tôi, tại các vị trí cố định: một hàng riêng ở cuối mỗi trang gồm 12 thẻ',
+      'Quảng cáo của Google không phải là tin đăng: chúng không bao giờ được xếp hạng cùng tin đăng và không làm thay đổi thứ tự của các tin đăng xung quanh. Quảng cáo này chỉ được tải khi bạn bật Quảng cáo trong phần cài đặt cookie',
+    ]) expect(commissionVi).toContain(fact)
+    expect(vi).toContain('không bán thứ hạng: không ai có thể trả tiền để nâng điểm xếp hạng của tin đăng.')
+    expect(vi).not.toContain('không bán vị trí hiển thị')
+    // The commission sentence stays as it was.
+    expect(commission).toContain('Whether a listing can earn us a commission is not part of its score')
   })
 
   // ⛔ THE HOME PAGE'S IN-APP RULE (owner, 2026-10-28 — src/lib/in-app-listing.ts): the feed, Outstanding businesses, the
@@ -1207,6 +1310,14 @@ describe('/legal/ranking', () => {
       ['vẫn xuất hiện trong danh mục của tin, trong kết quả tìm kiếm và tại gian hàng của người bán', 'vẫn được hiển thị trong danh mục của tin, trong kết quả tìm kiếm và tại gian hàng của người bán'],
       ['Quy định này không thay đổi mục “Đã xem gần đây”', 'Quy định này không áp dụng cho mục “Đã xem gần đây”'],
       ['liên hệ người bán qua kênh nhắn tin của sàn', 'liên hệ người bán qua kênh nhắn tin của sàn'],
+      // Version 8 (2026-11-30): Google AdSense — the row's place, the label, outside the ranking, consent only — and eno's own ads.
+      ['Quảng cáo của Google (Google AdSense) chỉ xuất hiện trên website, không bao giờ trong ứng dụng', 'Quảng cáo này chỉ xuất hiện trên website, không xuất hiện trong ứng dụng di động của sàn'],
+      ['một hàng riêng ở cuối mỗi trang gồm 12 thẻ', 'một hàng riêng ở cuối mỗi trang gồm 12 thẻ'],
+      ['Mỗi vị trí đều có nhãn “Quảng cáo”', 'Mỗi vị trí đều được gắn nhãn “Quảng cáo”'],
+      ['không bao giờ được xếp hạng cùng tin đăng', 'không được xếp hạng cùng tin đăng'],
+      ['chỉ được tải khi bạn bật Quảng cáo trong phần cài đặt cookie', 'chỉ được tải cho người sử dụng đã bật mục “Quảng cáo” trong phần cài đặt cookie'],
+      ['không có yêu cầu nào được gửi tới Google', 'không có yêu cầu nào được gửi tới Google'],
+      ['chỉ xuất hiện tại các vị trí nêu tại /advertising-policy, và luôn có nhãn “Quảng cáo”', 'chỉ hiển thị tại các vị trí và theo các quy định công bố tại /advertising-policy, luôn được gắn nhãn “Quảng cáo”'],
     ]) {
       expect(page).toContain(onPage)
       expect(art14).toContain(inArt14)
@@ -1294,6 +1405,56 @@ describe('version 2 of the Quy chế, archived (/regulations/v2)', () => {
   })
 })
 
+// ⛔ THE QUY CHẾ'S VERSION 7 — in force from 29/11/2026 until version 8 (2026-11-30, Article 14: the Google AdSense display
+// ads). Archived verbatim (regulations/v7/page.tsx header), permanently, on both editions, like the versions before it — and
+// it knows no AdSense: its Article 14 still says no display position is sold, exactly as version 7 did.
+describe('version 7 of the Quy chế, archived (/regulations/v7)', () => {
+  async function v7(edition: 'marketplace' | 'services') {
+    const mod = await page<{ default: () => React.ReactElement; metadata: { robots?: unknown; alternates?: { canonical?: string } } }>('./regulations/v7/page', 'en', edition)
+    return { html: text(renderToStaticMarkup(mod.default())), metadata: mod.metadata }
+  }
+  const section = (html: string, id: string) => html.match(new RegExp(`<section id="${id}">[\\s\\S]*?</section>`))?.[0] ?? ''
+
+  it('says what it is, what replaced it and when — one date — and is never indexed, on both editions', async () => {
+    const { V7_SUPERSEDED } = await import('@/lib/compliance/legal-archive')
+    expect(V7_SUPERSEDED.inForceVi).toBe(REGULATIONS_AMENDED.inForceVi)
+    for (const edition of ['marketplace', 'services'] as const) {
+      const { html, metadata } = await v7(edition)
+      expect(html, edition).toContain(`Đây là phiên bản 7 của Quy chế. Phiên bản 8 thay thế phiên bản này kể từ ngày ${V7_SUPERSEDED.inForceVi}. Bản mới nhất được đăng tại <a href="/regulations"`)
+      expect(html, edition).toContain(`This is version 7 of these Regulations. Version 8 replaced it with effect from ${V7_SUPERSEDED.inForceEn}. The latest text is published at <a href="/regulations"`)
+      expect(metadata.robots).toEqual({ index: false, follow: true })
+      expect(metadata.alternates?.canonical).toBe('/regulations/v7')
+    }
+  })
+
+  it('prints version 7’s own META, Article 14 and Article 17 — 29/11/2026, version 6 archived — and no AdSense, no version-8 text', async () => {
+    for (const edition of ['marketplace', 'services'] as const) {
+      const { html } = await v7(edition)
+      const head = html.slice(0, html.indexOf('<nav>'))
+      expect(head, edition).toContain('Quy chế hoạt động, phiên bản 7, có hiệu lực từ ngày 29/11/2026 (xem Điều 17). Phiên bản trước được lưu tại <a href="/regulations/v6"')
+      expect(head, edition).toContain('Operating Regulations, version 7, in force from 29 November 2026 (see Article 17). The previous version is archived at <a href="/regulations/v6"')
+      // ⛔ No Google AdSense anywhere in version 7 — the paragraph version 8 added.
+      expect(html, edition).not.toMatch(/AdSense|Google display ads|Quảng cáo hiển thị của Google/)
+      const r = section(html, 'ranking')
+      expect(r, edition).toContain('Hiện không có vị trí hiển thị nào được bán hay trả phí để nâng thứ hạng; nếu sau này có, vị trí đó được gắn nhãn “Quảng cáo” hoặc “Tin ưu tiên” ngay tại chỗ hiển thị.')
+      expect(r, edition).toContain('No display position is currently sold, and no one can pay to rank higher')
+      // Version 7's Article 2 has no affiliation paragraph either: version 7 removed it.
+      expect(html, edition).not.toContain(AFFILIATION.vi)
+      const log = section(html, 'changelog')
+      expect(log, edition).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 29/11/2026; nội dung trước sửa đổi (phiên bản 6)')
+      expect(log, edition).toContain('(1) sửa đổi Điều 2: bỏ đoạn về website liên kết cùng thuộc nhóm thương hiệu ENO')
+      expect(log, edition).not.toContain('(phiên bản 7)')
+      expect(log, edition).not.toContain('/regulations/v7')
+      expect(log, edition).not.toMatch(/30\/11\/2026|30 November/)
+    }
+    expect(text((await v7('marketplace')).html)).not.toMatch(/eno\.forum/i)
+  })
+
+  it('names the legal representative version 7 printed when replaced, on eno.vn', async () => {
+    expect(section((await v7('marketplace')).html, 'operator')).toContain('Người đại diện theo pháp luật: Nguyễn Quốc Lập')
+  })
+})
+
 // ⛔ THE QUY CHẾ'S VERSION 6 — in force from 25/11/2026 until version 7 (2026-11-29, Article 2's affiliation paragraph
 // withdrawn). Archived verbatim (regulations/v6/page.tsx header), permanently, on both editions, like the versions before it —
 // and it still prints that paragraph, exactly as version 6 did.
@@ -1306,7 +1467,7 @@ describe('version 6 of the Quy chế, archived (/regulations/v6)', () => {
 
   it('says what it is, what replaced it and when — one date — and is never indexed, on both editions', async () => {
     const { V6_SUPERSEDED } = await import('@/lib/compliance/legal-archive')
-    expect(V6_SUPERSEDED.inForceVi).toBe(REGULATIONS_AMENDED.inForceVi)
+    expect(V6_SUPERSEDED.inForceVi).toBe('29/11/2026') // a literal since version 8 re-used the record
     for (const edition of ['marketplace', 'services'] as const) {
       const { html, metadata } = await v6(edition)
       expect(html, edition).toContain(`Đây là phiên bản 6 của Quy chế. Phiên bản 7 thay thế phiên bản này kể từ ngày ${V6_SUPERSEDED.inForceVi}. Bản mới nhất được đăng tại <a href="/regulations"`)
@@ -1496,7 +1657,8 @@ describe('/privacy', () => {
     // The correction changed eno.vn's text, so its date moved with the amendment's publication — and again
     // with the Terms' version 3 (the AI review of reports, eno.vn's partner e-Visa section): 7 October 2026 — and with the
     // Terms' version 4 (the availability check's storage row and requests): 25 November 2026 — and with the Terms' version 5
-    // (the affiliation paragraph naming eno.forum removed): 29 November 2026.
+    // (the affiliation paragraph naming eno.forum removed): 29 November 2026. Google AdSense (2026-11-30, with the Quy chế's
+    // version 8) moved the policy's OWN date past the Terms': the page prints that one.
     // ⚠️ Since D12 (2026-10-08) the policy also has its OWN date for changes outside an amendment (the Sign in with
     // Apple rows, the teacher paragraph — src/lib/compliance/privacy-updated.ts) and prints the later of the two.
     expect(html).toContain(`Last updated: ${PRIVACY_LAST_UPDATED_EN}`)
@@ -1522,7 +1684,23 @@ describe('/privacy', () => {
         if (edition === 'marketplace') expect(html, lang).not.toMatch(/eno\.forum/i)
       }
     }
-    expect(PRIVACY_LAST_UPDATED_EN).toBe('29 November 2026')
+    expect(PRIVACY_LAST_UPDATED_EN).toBe('30 November 2026')
+  })
+
+  // ⛔ GOOGLE ADSENSE UNDER ADVERTISING (2026-11-30, owner 2026-11-29: "Only with Advertising consent (Recommended)"): the
+  // recipient, the cookies, consent only, personalised ads, the transfer abroad and withdrawal — on both editions, and the
+  // promise "each stays off until you switch it on" is still made.
+  it('names Google AdSense under Advertising — consent only, its cookies, personalised ads, abroad, withdrawal — and keeps "off until you switch it on"', async () => {
+    for (const edition of ['marketplace', 'services'] as const) {
+      const html = await privacy(edition)
+      expect(html, edition).toContain('Google (Google AdSense) — only if you switch on Advertising')
+      expect(html, edition).toContain('Advertising also covers Google’s ads on this site (Google AdSense)')
+      expect(html, edition).toContain('only for an Advertising choice you made after our cookie notice named Google AdSense: a yes given to earlier wording does not count')
+      expect(html, edition).toContain('may set its own cookies (such as __gads, __gpi and __eoi), may show you personalised ads, and processes this data on servers outside Vietnam')
+      expect(html, edition).toContain('we delete the Google ad cookies stored for this site (__gads, __gpi, __eoi)')
+      expect(html, edition).toContain('three optional uses, and each stays off until you switch it on')
+      expect(html, edition).toContain('to let Google show ads on this site (Google AdSense), which Google may personalise')
+    }
   })
 
   it('claims no filing on eno.forum either — and its text changed too, so its date moved with it', async () => {

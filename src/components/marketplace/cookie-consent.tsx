@@ -819,8 +819,8 @@ export function CookieConsent() {
                       'Bạn cho phép eno dùng hoạt động trong ứng dụng để gợi ý tin đăng không? Theo luật Việt Nam, đây là dữ liệu cá nhân nhạy cảm, nên mục này tắt đến khi bạn chọn. Đổi bất cứ lúc nào trong Cài đặt cookie. Phân tích và quảng cáo luôn tắt trong ứng dụng.',
                     )
                   : tr(
-                      'Allow cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and ad measurement (Meta, TikTok, Google)? Change anytime in Cookie settings.',
-                      'Cho phép eno dùng cookie để gợi ý tin đăng, phân tích (Google Analytics, Microsoft Clarity) và đo lường quảng cáo (Meta, TikTok, Google) không? Đổi bất cứ lúc nào trong Cài đặt cookie.',
+                      'Allow cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and ads (Google, Meta, TikTok)? Change anytime in Cookie settings.',
+                      'Cho phép eno dùng cookie để gợi ý tin đăng, phân tích (Google Analytics, Microsoft Clarity) và quảng cáo (Google, Meta, TikTok) không? Đổi bất cứ lúc nào trong Cài đặt cookie.',
                     )}
                   tail={<BoxedLink href={siteHref('/privacy')} label={tr('Privacy Policy', 'Chính sách bảo vệ dữ liệu cá nhân')} className="font-medium text-foreground" />}
                 />
@@ -896,7 +896,9 @@ export function CookieConsent() {
                        answer given to a card that named it (src/lib/tiktok-consent.ts). And the Vietnamese says "băm" (hashed),
                        never "mã hoá" — hashing is not encryption, and the sentence must not promise
                        it is. */
-                    : tr('Helps us measure our ads, so we spend on the ones that bring people here: shares actions like views, contacts and sign-ups with Meta, and teacher sign-ups with TikTok (and with Google, if Analytics is on too) — your email or phone is scrambled (hashed) first.', 'Giúp chúng tôi đo hiệu quả quảng cáo, để chỉ chi cho những quảng cáo thật sự đưa mọi người đến đây: chia sẻ các hành động như lượt xem, liên hệ và đăng ký với Meta, và lượt đăng ký của giáo viên với TikTok (và với Google, nếu Phân tích cũng bật) — email hoặc số điện thoại được xáo trộn (băm) trước.')}
+                    /* ⛔ THE FIRST SENTENCE IS WHAT LOADS GOOGLE ADSENSE (owner, 2026-11-29: ads "Only with Advertising consent";
+                       src/lib/adsense.ts ADSENSE_COPY_VERSION) — without this switch no Google ad request leaves the page. */
+                    : tr('Shows Google ads on eno.vn (Google AdSense), which Google may personalise with its cookies. Also helps us measure our own ads: shares actions like views, contacts and sign-ups with Meta, and teacher sign-ups with TikTok (and with Google, if Analytics is on too) — your email or phone is scrambled (hashed) first.', 'Hiển thị quảng cáo của Google trên eno.vn (Google AdSense), Google có thể cá nhân hoá quảng cáo bằng cookie của Google. Đồng thời giúp chúng tôi đo hiệu quả quảng cáo của mình: chia sẻ các hành động như lượt xem, liên hệ và đăng ký với Meta, và lượt đăng ký của giáo viên với TikTok (và với Google, nếu Phân tích cũng bật) — email hoặc số điện thoại được xáo trộn (băm) trước.')}
                   checked={isNative ? false : flags.d}
                   onChange={setFlag('d')}
                   locked={isNative}

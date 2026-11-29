@@ -59,3 +59,15 @@ describe('CSP — consent-relevant hosts', () => {
     expect(code).not.toMatch(/c\.bing\.com/)
   })
 })
+
+describe('Google AdSense (owner 2026-11-29; src/lib/adsense.ts)', () => {
+  it('admits its exact hosts — the tag, its ad frames, Google\'s ad-quality checks — and still ⛔ never www.google.com in connect-src', () => {
+    for (const host of ['https://pagead2.googlesyndication.com', 'https://tpc.googlesyndication.com', 'https://googleads.g.doubleclick.net', 'https://*.safeframe.googlesyndication.com', 'https://ep1.adtrafficquality.google', 'https://ep2.adtrafficquality.google']) {
+      expect(code).toContain(host)
+    }
+    const adsenseConnect = code.match(/const adsenseConnect = "([^"]*)"/)?.[1] ?? ''
+    expect(adsenseConnect).not.toMatch(/www\.google\.|\*\.google\b/)
+    expect(code).toMatch(/connect-src[^\n]*adsenseConnect/)
+    expect(code.match(/const adsenseFrame = "([^"]*)"/)?.[1]).toContain('https://www.google.com')
+  })
+})

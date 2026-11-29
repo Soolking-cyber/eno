@@ -59,9 +59,14 @@ describe('the amendment notice to registered users', () => {
     expect(all).not.toMatch(/eno\.(vn|forum)|visa|itinerar|PayPal/i)
   })
 
-  it('derives one id per account per amendment', () => {
+  // The Quy chế's version 8 (2026-11-30, Google AdSense) is a Quy chế-only amendment: the bell reads the Terms' record, so
+  // its id prefix stays on the Terms' version 5, and nothing about version 8 is ever announced (immediate, too).
+  it('derives one id per account per amendment', async () => {
     expect(AMENDMENT_NOTICE_ID_PREFIX).toBe(`legal-amendment-${LEGAL_AMENDMENT.published}-`)
     expect(AMENDMENT_NOTICE_ID_PREFIX).toBe('legal-amendment-2026-11-29-')
+    const { REGULATIONS_AMENDMENT } = await import('./legal-amendment')
+    expect(REGULATIONS_AMENDMENT.immediate).toBe(true)
+    expect(AMENDMENT_NOTICE_ID_PREFIX).not.toContain(REGULATIONS_AMENDMENT.published)
   })
 
   it('derives the id prefix from a publication date, so a retraction can name an earlier batch', () => {

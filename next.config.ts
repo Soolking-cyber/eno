@@ -1383,6 +1383,14 @@ const nextConfig: NextConfig = {
     // Microsoft Clarity (src/lib/clarity.ts) — why these hosts and not its pixel: the comment above script-src below.
     const clarityScript = " https://www.clarity.ms https://scripts.clarity.ms";
     const clarityConnect = " https://*.clarity.ms";
+    // Google AdSense (src/lib/adsense.ts; owner 2026-11-29) — loaded only after the Advertising "yes" (adsense-slot.tsx), but the
+    // CSP is per response, so the hosts are admitted on every page. ⛔ Exact hosts, and ⛔ NEVER www.google.com or a *.google.
+    // wildcard in connect-src (csp-consent.test.ts): the tag's ad frames are cross-origin and carry their own CSP.
+    const adsenseScript = " https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google";
+    // www.google.com as a FRAME only (the tag frames it — measured on preview 2026-11-29); never in connect-src.
+    const adsenseFrame = " https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.safeframe.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com";
+    const adsenseImg = " https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google";
+    const adsenseConnect = " https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google";
     /**
      * ⛔ THE CARD-TOP-UP CHECKOUT IS A CROSSMINT-HOSTED IFRAME, AND WITHOUT THESE TWO HEADERS IT IS
      * A BLANK BOX THAT NOTHING REPORTS. `frame-src` blocks the frame outright; `Permissions-Policy:
@@ -1442,7 +1450,7 @@ const nextConfig: NextConfig = {
       // the CSP refuses that pixel — expect one `img-src … c.clarity.ms` line per Clarity page view in /api/csp-report.
       // ⚠️ Like www.google-analytics.com, a collect endpoint accepts any project id, so these hosts are an exfiltration
       // path after an XSS; admitted on the same terms as GA's.
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.googletagmanager.com https://challenges.cloudflare.com" + clarityScript + gsiScript,
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.googletagmanager.com https://challenges.cloudflare.com" + clarityScript + gsiScript + adsenseScript,
       "style-src 'self' 'unsafe-inline'" + gsiStyle,
       // Supabase is PINNED to our exact project host (not *.supabase.co): connect-src is the
       // main post-XSS exfiltration brake, and a wildcard would let stolen data POST to any
@@ -1450,7 +1458,7 @@ const nextConfig: NextConfig = {
       // (OAuth sign-in) — without it they render as a broken-image icon.
       // ⛔ No `www.facebook.com`: that was the Meta pixel's 1x1 image beacon, and with the pixel gone
       // its only remaining use would be a tag-manager image tag firing before consent (see script-src).
-      `img-src 'self' capacitor: data: blob: ${SUPABASE_ORIGIN} https://*.googleusercontent.com https://*.fbcdn.net https://*.basemaps.cartocdn.com https://www.google-analytics.com https://www.googletagmanager.com`,
+      `img-src 'self' capacitor: data: blob: ${SUPABASE_ORIGIN} https://*.googleusercontent.com https://*.fbcdn.net https://*.basemaps.cartocdn.com https://www.google-analytics.com https://www.googletagmanager.com` + adsenseImg,
       // <video> sources for listing videos: our public bucket + blob: (the wizard's
       // client-side preview object URL). Without this, default-src 'self' blocks playback.
       `media-src 'self' blob: ${SUPABASE_ORIGIN}`,
@@ -1466,10 +1474,10 @@ const nextConfig: NextConfig = {
       // and passport autofill never runs on iPhone. data: is inline (no network egress), so this is safe.
       // GA4 also posts hits to analytics.google.com / region1.analytics.google.com (blocked in the console,
       // 2026-10-17). ⛔ NOT www.google.com or www.google.<country>: those are Google Signals / ga-audiences
-      // beacons, switched off at the source instead (analytics-tags.tsx) — eno runs no Google Ads, and
+      // beacons, switched off at the source instead (analytics-tags.tsx) — eno buys no Google Ads (AdSense, which SHOWS ads, is above), and
       // admitting them would open connect-src to all of www.google.com plus one host per visitor country.
-      `connect-src 'self' data: capacitor: ${SUPABASE_ORIGIN} ${SUPABASE_WS} https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://region1.analytics.google.com https://www.googletagmanager.com` + clarityConnect + gsiConnect + extraConnect,
-      "frame-src 'self' https://td.doubleclick.net https://challenges.cloudflare.com" + gsiFrame + xmFrame,
+      `connect-src 'self' data: capacitor: ${SUPABASE_ORIGIN} ${SUPABASE_WS} https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://region1.analytics.google.com https://www.googletagmanager.com` + clarityConnect + gsiConnect + adsenseConnect + extraConnect,
+      "frame-src 'self' https://td.doubleclick.net https://challenges.cloudflare.com" + gsiFrame + xmFrame + adsenseFrame,
       "worker-src 'self' blob:",
       "manifest-src 'self'",
       // Where violations are sent: report-to (modern, paired with the Reporting-Endpoints
@@ -1515,7 +1523,7 @@ const nextConfig: NextConfig = {
      * which the ISR and the HTML edge cache rule out today — an owner decision, written up in the runbook.
      */
     const cspEvalProbe = [
-      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://challenges.cloudflare.com" + clarityScript + gsiScript,
+      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://challenges.cloudflare.com" + clarityScript + gsiScript + adsenseScript,
       "report-to csp-endpoint",
       "report-uri /api/csp-report",
     ].join("; ");

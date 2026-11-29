@@ -14,6 +14,7 @@ import { LangPilotLink } from './lang-pilot-link'
 import { compactVndRange, formatInteger } from '@/lib/vnd'
 import { modelColours } from '@/lib/model-colours'
 import { joinNames } from '@/lib/join-names'
+import { AdSenseSlot } from './adsense-slot'
 
 /**
  * A model's price page — /price/<slug> in English, /gia/<slug> in Vietnamese (src/lib/model-pages.ts has the rules).
@@ -48,6 +49,8 @@ export async function ModelPricePage({ slug, lang }: { slug: string; lang: Model
         <div className="mt-6">
           <SellerListings listings={listings} serverScope={{ params, total, pageSize: MODEL_PAGE_SIZE }} initialSort="price-low" look="goods" quietCount={band ? 'always' : undefined} />
         </div>
+        {/* ONE inline Google ad between the listings and the price notes (owner, 2026-11-29; src/lib/adsense.ts). */}
+        {total > 0 && <AdSenseSlot kind="inline" className="mt-10" />}
         {total > 0 && <ModelAbout model={entry.name} slug={entry.slug} total={total} band={band} lang={lang} />}
         {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />}
         {/* The other-language twin as a LINK (Seobility crawl 3: 25 /gia pages reached only through the sitemap — hreflang is not

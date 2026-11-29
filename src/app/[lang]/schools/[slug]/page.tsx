@@ -24,6 +24,7 @@ import { getSchoolPage, type SchoolPage } from '@/lib/schools/queries'
 import { KIND_LABEL, PAY_MAX_AGE_YEARS, PAY_MIN_REPORTS, TAG_LABEL, areaLabel } from '@/lib/schools/constants'
 import { schoolOrgLd, schoolPageIndexable, schoolPageJobsOnly, schoolPageTitle, shownWebsite, type SchoolPageContent } from '@/lib/schools/page-seo'
 import { ViTwinLink } from '@/components/marketplace/vi-twin-link'
+import { AdSenseSlot } from '@/components/marketplace/adsense-slot'
 
 /**
  * /schools/<slug> — one school: the teachers' score, pay ranges, what is good and bad, the reviews and
@@ -202,6 +203,8 @@ export default async function SchoolPageRoute({ params }: Props) {
                   </p>
                 )}
               </section>
+              {/* ONE inline Google ad, after the school's own reviews and jobs (owner, 2026-11-29; src/lib/adsense.ts). */}
+              <AdSenseSlot kind="inline" />
             </div>
             {/* The school's facts before a pay note that only says there is none yet; a published range keeps the top (2026-11-07
                 audit: on a phone the empty note stood between the open jobs and the type, areas and website). */}

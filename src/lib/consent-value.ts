@@ -92,8 +92,14 @@ export const CONSENT_VERSION = 2
  *                Cookie settings." — the sensitive-data sentence leaves this layer, at the owner's word (the Decree 356
  *                Art 6(4) risk stated to them with the change); the Customize view and /privacy keep it. Same uses, same vendors. Recorded
  *                only: nobody is re-asked.
+ *   2026-11-29e — ads named (owner, 2026-11-29: Google AdSense "Only with Advertising consent"; first-layer wording chosen
+ *                when asked — "…and ads (Google, Meta, TikTok)?"): "Allow cookies for listing suggestions, analytics (Google
+ *                Analytics, Microsoft Clarity) and ads (Google, Meta, TikTok)? Change anytime in Cookie settings."; the
+ *                Advertising row opens "Shows Google ads on eno.vn (Google AdSense), which Google may personalise with its
+ *                cookies." ⛔ A NEW USE under Advertising: AdSense loads only for an answer given to this card or a later one
+ *                (src/lib/adsense.ts ADSENSE_COPY_VERSION, the device record of src/lib/clarity.ts). Nobody is re-asked.
  */
-export const CONSENT_COPY_VERSION = '2026-11-29d'
+export const CONSENT_COPY_VERSION = '2026-11-29e'
 
 /**
  * A choice is remembered for 12 months from the moment it was made, then asked again. The cookie's

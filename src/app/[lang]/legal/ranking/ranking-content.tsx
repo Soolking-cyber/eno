@@ -32,6 +32,11 @@
 // ⚠️ THE PERSONALISATION COPY NAMES THE SWITCH, NOT ITS DEFAULT — true before Consent v2 (on unless
 // declined) and after it (off until chosen); /privacy states the default.
 // ⛔ THE "Ads and commission" SECTION SHIPS ONLY WITH W-C (the Ad marker and commission note).
+// ⚖️ AND, SINCE THE QUY CHẾ'S VERSION 8 (2026-11-30, owner 2026-11-29), WITH GOOGLE ADSENSE (src/lib/adsense.ts,
+// adsense-slot.tsx): the section names eno's own paid ads and Google's display ads — fixed, labelled places, never ranked
+// among listings, no effect on their order, loaded only with Advertising consent — and the opening line no longer says
+// placement is not sold (paid ad places exist; the ranking SCORE is what cannot be bought). Article 14 says the same, and
+// this page is dated with that amendment (ranking-disclosure.ts RANKING_DISCLOSURE_UPDATED).
 
 import { useLanguage } from '@/context/language-context'
 import { ContentPage, ContentSection } from '@/components/marketplace/content-page'
@@ -92,8 +97,8 @@ export function RankingContent({ diversityWindow }: { diversityWindow: number })
         </p>
       }
       intro={tr(
-        `${SITE_NAME} does not sell placement: no listing appears higher because someone paid for it. Category browsing and search results are the same for everyone; the two rails that can adapt to you, For You and Recently viewed, are explained below — and they adapt only while personalisation is on in your cookie settings.`,
-        `${SITE_NAME} không bán vị trí hiển thị: không tin đăng nào được xếp cao hơn nhờ trả tiền. Kết quả duyệt danh mục và kết quả tìm kiếm giống nhau với mọi người; hai mục có thể thay đổi theo bạn là “Dành cho bạn” và “Đã xem gần đây”, được giải thích bên dưới — và chúng chỉ thay đổi khi cá nhân hoá trong phần cài đặt cookie đang bật.`,
+        `${SITE_NAME} does not sell ranking: no listing’s score can be bought. Paid ads appear only in their own labelled places, described under “Ads and commission” below. Category browsing and search results are the same for everyone; the two rails that can adapt to you, For You and Recently viewed, are explained below — and they adapt only while personalisation is on in your cookie settings.`,
+        `${SITE_NAME} không bán thứ hạng: không ai có thể trả tiền để nâng điểm xếp hạng của tin đăng. Quảng cáo trả phí chỉ xuất hiện ở các vị trí riêng có gắn nhãn, được nêu tại mục “Quảng cáo và hoa hồng” bên dưới. Kết quả duyệt danh mục và kết quả tìm kiếm giống nhau với mọi người; hai mục có thể thay đổi theo bạn là “Dành cho bạn” và “Đã xem gần đây”, được giải thích bên dưới — và chúng chỉ thay đổi khi cá nhân hoá trong phần cài đặt cookie đang bật.`,
       )}
       sections={[
         { id: 'browse', label: 'Browsing', labelVi: 'Khi duyệt' },
@@ -297,6 +302,28 @@ export function RankingContent({ diversityWindow }: { diversityWindow: number })
           {tr(
             'Some linked listings and partner links can earn us a commission when you buy through them. They carry an “Ad” label and a note saying so. Whether a listing can earn us a commission is not part of its score: it neither raises nor lowers its position.',
             'Một số tin đăng liên kết và đường dẫn của đối tác có thể mang lại hoa hồng cho chúng tôi khi bạn mua hàng qua đó. Các tin, đường dẫn này có nhãn “Quảng cáo” kèm ghi chú về việc đó. Việc một tin có thể mang lại hoa hồng hay không không nằm trong điểm xếp hạng: nó không làm tin được xếp cao hơn hay thấp hơn.',
+          )}
+        </p>
+        {/* eno's own paid ads (src/lib/ads/serve.ts: one pick, first on page 1, "Ad"/"Quảng cáo"; never an input to
+            browseRankScore) and Google AdSense (src/lib/adsense.ts feedAdAfter — a row after each page of 12 cards;
+            adsense-slot.tsx — fixed boxes, the label, eno's own panel without AdSense consent and in the apps). Quy chế v8
+            Article 14 states the same. ⚠️ Each English string stays ≤ 400 characters and PLAIN (gen-ui-strings). */}
+        <p>
+          {tr(
+            'Ads sold by the platform itself — an advertiser’s own ad card, or a listing its shop pays to promote — appear only in the places set out at /advertising-policy, and always carry an “Ad” label. Paying for one does not change any listing’s score.',
+            'Quảng cáo do chính sàn bán — thẻ quảng cáo của bên quảng cáo, hoặc tin đăng mà cửa hàng trả phí để quảng bá — chỉ xuất hiện tại các vị trí nêu tại /advertising-policy, và luôn có nhãn “Quảng cáo”. Việc trả phí không làm thay đổi điểm xếp hạng của bất kỳ tin nào.',
+          )}
+        </p>
+        <p>
+          {tr(
+            'Google ads (Google AdSense) appear on the website only, never in our apps, in fixed places: a separate row at the end of each page of 12 cards in the home, category and search results, and one space of public pages such as guides, listing pages and help articles. Each is labelled “Advertisement”.',
+            'Quảng cáo của Google (Google AdSense) chỉ xuất hiện trên website, không bao giờ trong ứng dụng của chúng tôi, tại các vị trí cố định: một hàng riêng ở cuối mỗi trang gồm 12 thẻ trong kết quả ở trang chủ, trang danh mục và tìm kiếm, và một vị trí trên các trang công khai như bài hướng dẫn, trang tin đăng và bài trợ giúp. Mỗi vị trí đều có nhãn “Quảng cáo”.',
+          )}
+        </p>
+        <p>
+          {tr(
+            'Google’s ads are not listings: they are never ranked among listings and never change the order of the listings around them. They load only if you switch on Advertising in the cookie settings; otherwise the same space shows our own advertising panel and nothing is requested from Google.',
+            'Quảng cáo của Google không phải là tin đăng: chúng không bao giờ được xếp hạng cùng tin đăng và không làm thay đổi thứ tự của các tin đăng xung quanh. Quảng cáo này chỉ được tải khi bạn bật Quảng cáo trong phần cài đặt cookie; nếu không, cùng vị trí đó hiển thị thông tin quảng cáo của chính chúng tôi và không có yêu cầu nào được gửi tới Google.',
           )}
         </p>
       </ContentSection>

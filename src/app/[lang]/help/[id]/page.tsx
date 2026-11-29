@@ -12,6 +12,7 @@ import { LANG_COOKIE } from '@/lib/lang-variant'
 import { embedLanguages, pickEmbedded, readerLanguage } from './embed-languages'
 import { HelpThreadClient, type HelpComment } from './help-thread-client'
 import { ViTwinLinkFromParams } from '@/components/marketplace/vi-twin-link'
+import { AdSenseSlot } from '@/components/marketplace/adsense-slot'
 
 export const dynamic = 'force-dynamic'
 
@@ -168,6 +169,8 @@ export default async function HelpThreadPage({ params }: Params) {
           i18n={{ title: pickEmbedded(translations[thread.post.title], keep), body: pickEmbedded(translations[thread.post.body], keep) }}
           related={related}
         />
+        {/* ONE inline Google ad under the thread (owner, 2026-11-29: "you can put in all pages"; src/lib/adsense.ts). */}
+        <AdSenseSlot kind="inline" className="mt-10" />
         <ViTwinLinkFromParams path={`/help/${id}`} params={params} name={translations[thread.post.title]?.vi ?? thread.post.title} />
       </main>
       <Footer />

@@ -1,9 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
-import { LEGAL_AMENDMENT } from './compliance/legal-amendment'
+import { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT } from './compliance/legal-amendment'
 import {
   AFFILIATION,
   COMPANY,
   OPERATOR_REGISTERED,
+  REGULATIONS_PREVIOUS_VERSION,
+  REGULATIONS_VERSION,
   TOS_EFFECTIVE_AT,
   TOS_PREVIOUS_VERSION,
   TOS_VERSION,
@@ -82,6 +84,17 @@ describe('version 5, in force from its publication day', () => {
     expect(LEGAL_AMENDMENT.immediate).toBe(true)
     expect(LEGAL_AMENDMENT.published).toBe('2026-11-29')
     expect(LEGAL_AMENDMENT.inForce).toBe(LEGAL_AMENDMENT.published)
+  })
+
+  // ⛔ The Quy chế's version 8 (2026-11-30, Article 14 — Google AdSense) is a Quy chế-only amendment: the Quy chế counts its
+  // own versions and moves its own record, and the Terms' version, record and runtime switch stay exactly where they were.
+  it('stays version 5 when the Quy chế moves to its version 8 on its own record', () => {
+    expect(REGULATIONS_VERSION).toBe('8')
+    expect(REGULATIONS_PREVIOUS_VERSION).toBe('7')
+    expect(REGULATIONS_AMENDMENT.published).not.toBe(LEGAL_AMENDMENT.published)
+    expect(TOS_VERSION).toBe('5')
+    expect(tosVersionInForce(inVietnam('2026-11-30T18:00:00'))).toBe('5')
+    expect(tosInNoticeWindow(inVietnam('2026-11-30T18:00:00'))).toBe(false)
   })
 
   it('takes effect at midnight in Vietnam on 29/11/2026 — 17:00 UTC the day before', () => {

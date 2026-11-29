@@ -46,6 +46,8 @@ import {
   Zap,
 } from '@/components/ui/icons'
 import { RelatedListings } from '@/components/marketplace/related-listings'
+import { AdSenseSlot } from '@/components/marketplace/adsense-slot'
+import { LICENCE_CHECK_SUBCATEGORIES } from '@/lib/taxonomy'
 import { RecentlyViewedRail } from '@/components/marketplace/recently-viewed-rail'
 import { CATEGORY_COLOR_CLASSES } from '@/lib/types'
 import { Price } from '@/components/marketplace/price'
@@ -2332,6 +2334,12 @@ export default async function ListingPage({ params }: Props) {
         {/* A linked job (owner-approved 2026-11-14, cook r06 jobs): 32px over each rail below md, and a card naming the page's own
             employer does not repeat it (`hideEmployerNamed`, per card — a job board's rail keeps every other employer). */}
         <SameSellerShelf listings={moreFromSeller} sellerHref={sellerHref} sellerName={listing.seller.name} phoneGrid={goodsSheet} sectionClassName={goodsSheet ? GOODS_SHELF_GAP : isJob ? JOB_SHELF_GAP : undefined} hideEmployerNamed={isJob ? listing.seller.name : undefined} />
+
+        {/* ONE inline Google ad (owner, 2026-11-29: "you can put in all pages"; src/lib/adsense.ts), below the listing and its
+            seller's own row, above the broader shelf. ⛔ NEVER ON AN OFFICIAL PARTNER'S LISTING: a signed partner's page must not
+            carry a Google ad that may be a rival shop's. ⛔ NOR ON e-VISA OR LEGAL & PERMITS (LICENCE_CHECK_SUBCATEGORIES): a visa ad
+            beside a licence-checked listing would bypass that check (commit gate 2026-11-29). */}
+        {rawListing.seller.officialPartner !== true && !(LICENCE_CHECK_SUBCATEGORIES as readonly string[]).includes(rawListing.subcategorySlug ?? '') && <AdSenseSlot kind="inline" className="mt-10" />}
 
         {/* More like this — same-category listings (client-fetched, ISR-safe). Without the seller's own
             rows whenever the seller rail above is showing (it needs two), so the two never repeat a card. */}

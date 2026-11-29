@@ -51,6 +51,19 @@ export const LEGAL_BASIS = {
   },
 } as const satisfies Record<string, LegalInstrument>
 
+/**
+ * The amended Advertising Law (owner, 2026-11-29, for the Google AdSense ads — the Quy chế's version 8): its Article 23
+ * makes a site that publishes ads responsible for checking them and for removing one on a valid request. Cited by Quy chế
+ * Article 14 and /advertising-policy.
+ * ⛔ DELIBERATELY OUTSIDE LEGAL_BASIS: that map is the closed set of grounds the takedown API accepts (isLegalBasisKey, and
+ * TakedownOrder.legalBasis), and citing a law on two legal pages is no reason to widen what an authority's order may name.
+ */
+export const ADVERTISING_LAW: LegalInstrument = {
+  vi: 'Luật Quảng cáo (được sửa đổi, bổ sung bởi Luật số 75/2025/QH15)',
+  en: 'Law on Advertising (as amended by Law No. 75/2025/QH15)',
+  effective: '2026-01-01',
+}
+
 export type LegalBasisKey = keyof typeof LEGAL_BASIS
 
 /**

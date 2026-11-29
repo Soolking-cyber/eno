@@ -193,6 +193,64 @@ describe('/privacy — the affiliation paragraph removed', () => {
   })
 })
 
+// ⛔ GOOGLE ADSENSE UNDER ADVERTISING (owner, 2026-11-29: Google display ads in the feed and inline on public pages; "Only with
+// Advertising consent (Recommended)"; immediate — the Quy chế's version 8, REGULATIONS_AMENDMENT; this text dated on its own,
+// PRIVACY_TEXT_PUBLISHED 2026-11-30). What is collected, the cookies, consent only (and only under the notice that names it),
+// personalised ads, the transfer abroad, eno's own panel otherwise and withdrawal — on both editions, EN and VI — while every
+// promise the policy already made stays: each optional use is off until switched on, and declining stops all of it.
+describe('/privacy — Google AdSense under Advertising', () => {
+  it('names AdSense as a recipient, in the Advertising purpose and paragraph, with its cookies and withdrawal — both editions, EN and VI', async () => {
+    for (const site of ['marketplace', 'services'] as const) {
+      const en = (await policy(site, 'en')).replace(/\s+/g, ' ')
+      cleanup()
+      for (const fact of [
+        'Google (Google AdSense) — only if you switch on Advertising',
+        'Only on the website, and only for an Advertising choice made in answer to the cookie notice that names Google AdSense',
+        'your IP address, your browser and device details, the address of the page (including any search words in it) and its own cookie identifiers — for example __gads, __gpi and __eoi',
+        'Google may use this to choose and personalise the ads you see',
+        'https://policies.google.com/technologies/partner-sites',
+        'We send Google nothing from your account.',
+        'and to let Google show ads on this site (Google AdSense), which Google may personalise',
+        'Advertising also covers Google’s ads on this site (Google AdSense), shown in a few fixed, labelled places on the website — never in the eno app',
+        'a yes given to earlier wording does not count',
+        'may show you personalised ads, and processes this data on servers outside Vietnam',
+        'Without that choice the same space shows our own advertising panel, and nothing is requested from Google.',
+        'If you switch Advertising off, Google’s ads stop from the next page you open at the latest, and we delete the Google ad cookies stored for this site (__gads, __gpi, __eoi)',
+        'and Google’s ads (Google AdSense) only if you switch on Advertising',
+        'the Meta and Google advertising cookies — Google AdSense’s __gads, __gpi and __eoi among them — and your viewing history',
+        'among them Google AdSense’s __gads, __gpi and __eoi, set only once Google’s ads have loaded',
+        // Every promise the policy made before still holds: AdSense is opt-in.
+        'three optional uses, and each stays off until you switch it on',
+        'each optional use has its own switch, and each is off until you turn it on',
+      ]) expect(en, `${site}: ${fact.slice(0, 50)}`).toContain(fact)
+      const vi = (await policy(site, 'vi')).replace(/\s+/g, ' ')
+      cleanup()
+      for (const fact of [
+        'Google (Google AdSense) — chỉ khi bạn bật Quảng cáo',
+        'chỉ với lựa chọn Quảng cáo được đưa ra theo thông báo cookie có nêu tên Google AdSense',
+        'Mục Quảng cáo cũng bao gồm quảng cáo của Google trên website này (Google AdSense)',
+        'lựa chọn đồng ý theo nội dung thông báo trước đó không được tính',
+        'có thể hiển thị cho bạn quảng cáo được cá nhân hóa, và xử lý dữ liệu này trên máy chủ ngoài Việt Nam',
+        'chúng tôi xóa các cookie quảng cáo của Google được lưu cho website này (__gads, __gpi, __eoi)',
+        'cho phép Google hiển thị quảng cáo trên website này (Google AdSense)',
+        'mỗi mục đều tắt cho đến khi bạn bật',
+      ]) expect(vi, `${site}/vi: ${fact.slice(0, 50)}`).toContain(fact)
+    }
+    // eno.vn still declines everything with one choice, server-side included.
+    expect(await policy('marketplace')).toContain('Decline and no third-party tracking runs, server-side included.')
+  })
+
+  it('is dated on its own: the Terms did not change, so the later date is PRIVACY_TEXT_PUBLISHED', async () => {
+    const { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT } = await import('@/lib/compliance/legal-amendment')
+    const { PRIVACY_TEXT_PUBLISHED } = await import('@/lib/compliance/privacy-updated')
+    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-11-30')
+    // It ships with the Quy chế's version 8, re-dated with it if the deploy slips.
+    expect(PRIVACY_TEXT_PUBLISHED).toBe(REGULATIONS_AMENDMENT.published)
+    expect(PRIVACY_TEXT_PUBLISHED > LEGAL_AMENDMENT.published).toBe(true)
+    expect(await policy('marketplace')).toContain('Last updated: 30 November 2026')
+  })
+})
+
 describe('/privacy — its text and its date move together (commit gate B2)', () => {
   it('⛔ the policy as rendered matches PRIVACY_TEXT_FINGERPRINT — a change to the text must decide its date', async () => {
     // The build-time switches the page reads, pinned empty (commit gate B4, opus): a shell or CI env that sets them

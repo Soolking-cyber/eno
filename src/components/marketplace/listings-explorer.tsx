@@ -27,6 +27,8 @@ import { CategoryIcon } from './category-icons'
 import { CategoryTileGlyph } from './category-art'
 import { ListingCard } from './listing-card'
 import { AdCreativeCard } from './ad-creative-card'
+import { AdSenseSlot } from './adsense-slot'
+import { feedAdAfter } from '@/lib/adsense'
 import { isAdCreativeCardData, type AdCreativeCardData } from '@/lib/ads/creative-card'
 import { CompactListingRowSkeleton, COMPACT_LIST_GRID, JOB_ROWS_RULED } from './compact-listing-row-skeleton'
 import { CaptureCard } from './capture-card'
@@ -89,7 +91,7 @@ import { useDashboard } from '@/hooks/use-dashboard'
 import { SUBCATEGORIES } from '@/lib/subcategories'
 import { browseInsteadCategories, offeredKeys } from './count-chip'
 import { categoryEntryLabel } from '@/lib/category-entry-label'
-import { LISTING_TYPES, INTENT_SHORTCUTS, DESK_SHORTCUTS, CONDITION_FACET, categoryHasBrand, facetsFor, typesFor } from '@/lib/taxonomy'
+import { LISTING_TYPES, INTENT_SHORTCUTS, DESK_SHORTCUTS, CONDITION_FACET, LICENCE_CHECK_SUBCATEGORIES, categoryHasBrand, facetsFor, typesFor } from '@/lib/taxonomy'
 import { hashKey, useQuery, useQueryClient } from '@tanstack/react-query'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
@@ -485,6 +487,8 @@ const FacetBar = dynamic(() => import('./facet-bar').then((m) => m.FacetBar), { 
  *  "Near you" path deliberately pulls a broader set — it distance-filters client-side —
  *  and is the one caller that overrides it. */
 const FIRST_PAGE_SIZE = 12
+/** A search the e-Visa or Legal & permits aisles answer: no Google ad row on it (feedAdRow). */
+const VISA_QUERY_RE = /visa|thị thực|thi thuc|xuất nhập cảnh|xuat nhap canh|immigra|permit|giấy phép|giay phep|luật|lawyer/i
 
 /**
  * ⛔ AUTO-PAGINATION STOPS HERE AND WAITS FOR A CLICK — owner, 2026-09-24: "it auto laod too much
@@ -1309,6 +1313,22 @@ export function ListingsExplorer({
    */
   const showAdCreative = shownView === 'grid' && !sellerId && !!adCreative && drawnRows.length > 0
   const shelfAfter = showAdCreative ? FIRST_PAGE_SIZE - 2 : FIRST_PAGE_SIZE - 1
+  /**
+   * ⛔ GOOGLE ADSENSE IN THE FEED (owner, 2026-11-29: "best integrated into produt feed like our ads"; src/lib/adsense.ts): one
+   * full-width row after each page of cards — the grid view of the marketplace's home, category and search feeds only (never a
+   * storefront, the map, the list or the video view), at `shelfAfter` and every FIRST_PAGE_SIZE after it, so every listing row
+   * stays full (E-ORPHAN). Keyed by the page it follows, never by a card: a row that changes card keeps its ad.
+   */
+  const feedAdRow = (index: number) => {
+    // ⛔ Never in the e-Visa or Legal & permits aisles (LICENCE_CHECK_SUBCATEGORIES): a visa ad there would bypass the
+    // licence check (commit gate, 2026-11-29); the listing page skips them the same way.
+    if (shownView !== 'grid' || sellerId || (LICENCE_CHECK_SUBCATEGORIES as readonly string[]).includes(activeSubcategory)) return null
+    // …nor in the Services feed that holds those aisles, nor on a search for them (commit gate, 2026-11-29: `?q=visa` lists
+    // e-Visa rows with no subcategory set).
+    if (activeCategory === 'services' || VISA_QUERY_RE.test(query)) return null
+    const page = feedAdAfter(index, shelfAfter, FIRST_PAGE_SIZE)
+    return page === null ? null : <AdSenseSlot key={`adsense:${gridRun.generation}:${page}`} kind="feed" className="col-span-full py-4" />
+  }
   /**
    * ⛔ THE RENTALS FEED IS ONE COLUMN OF LARGE SQUARE CARDS ON A PHONE (owner-approved 2026-11-14, cook r06 rentals-a: "after this
    * cook round build all best options and deploy"; listing-grid.ts LISTING_GRID_WIDE). The grid view of `?category=rentals`
@@ -6150,7 +6170,10 @@ export function ListingsExplorer({
                 <div data-feed-restoring={restoring || undefined} className={cn('feed-grid', rentalsWide ? LISTING_GRID_WIDE : LISTING_GRID, rentalsWide ? 'max-sm:[&>.col-span-full]:px-3' : (goodsGrid || sellerId) ? 'max-sm:[&>.col-span-full:not([data-capture-panel])]:px-3' : 'max-sm:[&>.col-span-full]:px-3', goodsGrid && 'max-sm:gap-y-10')}>
                   {/* The creative ad: one sibling BEFORE the rows, never one of them (see `showAdCreative`). */}
                   {showAdCreative && <AdCreativeCard ad={adCreative!} />}
-                  {drawnRows.map((l, index) => (
+                  {/* ⛔ flatMap, so a Google ad row (feedAdRow) is its OWN keyed sibling after a page's last card — never inside a
+                      row's Fragment, whose key changes with the card at that index: a re-keyed <ins> is a new ad request without a
+                      user action (src/components/marketplace/adsense-slot.tsx). */}
+                  {drawnRows.flatMap((l, index) => [
                     <Fragment key={`${gridRun.generation}:${l.id}`}>
                       {/* data-feed-card = the back-nav restore ANCHOR. The return-to-feed
                           effect realigns this exact element, which is what makes "put me
@@ -6272,8 +6295,9 @@ export function ListingsExplorer({
                       {index === shelfAfter && showTeacherShelf && index < drawnRows.length - 1 && (
                         <h2 className="sr-only">{homeFeedHeading}</h2>
                       )}
-                    </Fragment>
-                  ))}
+                    </Fragment>,
+                    feedAdRow(index),
+                  ])}
                   {/* The next page's reserved cells — see `pendingRows`. Decorative: the rows
                       they stand in for announce themselves when they land. */}
                   {Array.from({ length: pendingRows }, (_, i) => (

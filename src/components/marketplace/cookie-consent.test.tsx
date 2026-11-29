@@ -184,7 +184,7 @@ describe('CookieConsent — the question', () => {
     expect(title.className).toContain('sr-only')
     // …and it says the choice is not final — the withdrawal path is named in the first layer (both review seats
     // refused a bare "Change anytime" on 2026-10-03).
-    expect(bar()!.textContent).toMatch(/\(Meta, TikTok, Google\)\? Change anytime in Cookie settings\./)
+    expect(bar()!.textContent).toMatch(/and ads \(Google, Meta, TikTok\)\? Change anytime in Cookie settings\./)
     // Each use is a PURPOSE first, then its vendor — never the brand alone.
     expect(bar()!.textContent).toMatch(/analytics \(Google Analytics, Microsoft Clarity\)/)
   })
@@ -391,7 +391,7 @@ describe('CookieConsent — the switches (consent v2)', () => {
     // Read from the source, as the fingerprint test does: the web question's tr() pair, English then Vietnamese.
     const src = readFileSync(join(__dirname, 'cookie-consent.tsx'), 'utf8')
     const vi = src.match(/'Allow cookies for listing suggestions[^']*',\s*'([^']*)'/)?.[1] ?? ''
-    expect(vi).toMatch(/^Cho phép eno dùng cookie để gợi ý tin đăng, .*\(Meta, TikTok, Google\) không\? /)
+    expect(vi).toMatch(/^Cho phép eno dùng cookie để gợi ý tin đăng, .*và quảng cáo \(Google, Meta, TikTok\) không\? /)
     expect(vi).toMatch(/không\? Đổi bất cứ lúc nào trong Cài đặt cookie\.$/)
   })
 
@@ -484,7 +484,7 @@ describe('CookieConsent — the bar', () => {
   it('⛔ no text candidate bigger than a word (speed plan item 7): every visible word is its own aria-hidden inline-block, no loose text between them, one sr-only copy reads it whole', async () => {
     await openFirstVisitBar()
     const copy = [...bar()!.querySelectorAll('.sr-only')].find((e) => /listing suggestions/.test(e.textContent ?? ''))!
-    expect(copy.textContent).toMatch(/^Allow cookies .*\(Meta, TikTok, Google\)\? Change anytime in Cookie settings\.$/)
+    expect(copy.textContent).toMatch(/^Allow cookies .*and ads \(Google, Meta, TikTok\)\? Change anytime in Cookie settings\.$/)
     // Chromium unions every loose text node of a block — even a lone space — into ONE candidate (measured: 13,585 px²
     // with plain spaces between the boxes), so anything visible outside a box brings the bar back as the LCP.
     const walker = document.createTreeWalker(copy.parentElement!, NodeFilter.SHOW_TEXT)
@@ -743,6 +743,7 @@ const COPY_FINGERPRINTS: Record<string, string> = {
   '2026-11-29b': 'a6198b8e92ad24cc',
   '2026-11-29c': '57889b0010d4c251',
   '2026-11-29d': '8b1c561f13fd3c2a',
+  '2026-11-29e': '920269bd6901c650',
 }
 
 describe('CookieConsent — the copy version is held to the words', () => {

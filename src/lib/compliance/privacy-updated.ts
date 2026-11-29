@@ -285,8 +285,19 @@
  * LEGAL_AMENDMENT.published dates it too (privacy/page.tsx prints the later of the two). Both say 2026-11-29: ⛔ if the
  * deploy slips, re-date this AND LEGAL_AMENDMENT / REGULATIONS_AMENDMENT (legal-amendment.ts) to the same day; the deploy
  * runs with LEGAL_AMENDMENT_IMMEDIATE=<that day>.
+ * And 2026-11-30, GOOGLE ADSENSE (owner, 2026-11-29: Google display ads in the feed and inline on public pages; asked who sees
+ * them: "Only with Advertising consent (Recommended)"; asked when the texts take effect: "Immediate, same as today
+ * (Recommended)"): Google (Google AdSense) as a recipient under Advertising — its recipients row (what the browser sends,
+ * the __gads / __gpi / __eoi cookies, personalised ads, Google's policies), the consent purpose, an Advertising paragraph
+ * (only with an Advertising choice given to the notice that names AdSense, the transfer abroad, eno's own panel otherwise,
+ * withdrawal and the cookies deleted), the "runs only if" and "turning a use off" sentences and the device-storage row; Google
+ * was already in the cross-border list. It ships with the Quy chế's version 8 (REGULATIONS_AMENDMENT — Article 14), which
+ * /privacy does not read; the Terms did not change, so LEGAL_AMENDMENT keeps 29/11/2026 and THIS date alone dates the text
+ * (privacy/page.tsx prints the later of the two). ⛔ THE PLANNED DAY: if the deploy slips, re-date this AND
+ * REGULATIONS_AMENDMENT to the same day. Not an immediate-ack record: the gate publishes this date only on that Vietnamese
+ * day (PRIVACY_TEXT_ACK otherwise).
  */
-export const PRIVACY_TEXT_PUBLISHED: string = '2026-11-29'
+export const PRIVACY_TEXT_PUBLISHED: string = '2026-11-30'
 
 /**
  * ⛔ THE TEXT THAT DATE DATES — a fingerprint of /privacy as rendered (both editions, English and Vietnamese), checked
@@ -298,5 +309,7 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-11-29'
 // 2026-11-26 again (same day): the closing section's contact said in its own sentence (CONTACT_CLOSING, privacy/page.tsx) —
 // the identical paragraph printed twice was Seobility's duplicate paragraph; same contact details. Retaken then.
 // 2026-11-29: the affiliation paragraph (AFFILIATION, naming eno.forum) left "Who is responsible for your data" — the Terms'
-// version 5, dated above. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = 'ddc1bc23292b0ff1'
+// version 5, dated above. Retaken then.
+// 2026-11-30: Google AdSense under Advertising (the recipients row, the consent purpose, the Advertising paragraph, the "runs
+// only if" / "turning a use off" sentences, the device-storage row) — dated above, with the Quy chế's version 8. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = '26fe3c74ca330572'

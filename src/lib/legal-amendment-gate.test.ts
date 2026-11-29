@@ -116,51 +116,61 @@ const OCT: Dates = ['2026-10-01', '2026-10-07']
 const NOW: Dates = ['2026-10-01', '2026-10-01', true]
 
 describe('legal-amendment-gate.sh', () => {
-  // ⛔ THE STATE THE NEXT DEPLOY MEETS (2026-11-29): the box's deployed commit carries the Terms' version 4 AND the Quy chế's
-  // version 6 (both immediate, 25/11 — a971bc165, live since that day's deploy); the working tree is the real module, verbatim — the
-  // Terms' version 5 AND the Quy chế's version 7, both IMMEDIATE and dated the same day (owner, 2026-11-29, asked:
-  // "Immediately (Recommended)"). So both publish on their own day ONLY with the owner's waiver acked — ONE ack,
-  // LEGAL_AMENDMENT_IMMEDIATE=2026-11-29, covers both — and /prohibited's record is routine.
+  // ⛔ THE STATE THE NEXT DEPLOY MEETS (2026-11-30): the box's deployed commit carries the Terms' version 5 AND the Quy chế's
+  // version 7 (both immediate, 29/11 — c24ae408a); the working tree is the real module, verbatim — the Terms' record as it is
+  // there, and the Quy chế's version 8 (Article 14, Google AdSense), IMMEDIATE and on its own day (owner, 2026-11-29, asked:
+  // "Immediate, same as today (Recommended)"). So the Terms' and /prohibited's records are routine, and version 8 publishes
+  // on its own day ONLY with the owner's waiver acked: LEGAL_AMENDMENT_IMMEDIATE=2026-11-30.
   it('reads the dates and the flags the module exports, in the state the next deploy meets', () => {
     expect(LEGAL_AMENDMENT.immediate).toBe(true)
     expect(REGULATIONS_AMENDMENT.immediate).toBe(true)
-    const prod = setRecord(setRecord(SOURCE, 'LEGAL_AMENDMENT', ['2026-11-25', '2026-11-25', true]), 'REGULATIONS_AMENDMENT', ['2026-11-25', '2026-11-25', true])
+    const prod = setRecord(SOURCE, 'REGULATIONS_AMENDMENT', ['2026-11-29', '2026-11-29', true])
     const at = boxSrc(SOURCE, prod)
-    const day = LEGAL_AMENDMENT.published
-    expect(day).toBe('2026-11-29')
-    expect(LEGAL_AMENDMENT.inForce).toBe(day)
+    const day = REGULATIONS_AMENDMENT.published
+    expect(day).toBe('2026-11-30')
     expect(REGULATIONS_AMENDMENT).toEqual({ published: day, inForce: day, immediate: true })
+    // A Quy chế-only amendment: the Terms' record keeps version 5's day.
+    expect(LEGAL_AMENDMENT).toEqual({ published: '2026-11-29', inForce: '2026-11-29', immediate: true })
     // Without the ack it refuses: no notice window is the owner's waiver, acknowledged for its day.
     const bare = gate(at, day)
     expect(bare.status).toBe(1)
-    expect(bare.out).toContain(`published AND in force ${day}, with NO notice window`)
+    expect(bare.out).toContain(`IMMEDIATE Quy chế amendment (REGULATIONS_AMENDMENT): published AND in force ${day}, with NO notice window`)
     expect(bare.out).toContain(`LEGAL_AMENDMENT_IMMEDIATE=${day} bash eno-deploy.sh`)
     const r = gate(at, day, { LEGAL_AMENDMENT_IMMEDIATE: day })
     expect(r.status, r.out).toBe(0)
-    expect(r.out).toContain(`publishes an IMMEDIATE legal amendment: published and in force ${day} (today)`)
     expect(r.out).toContain(`publishes an IMMEDIATE Quy chế amendment (REGULATIONS_AMENDMENT): published and in force ${day} (today)`)
+    expect(r.out).toContain(`legal amendment published ${LEGAL_AMENDMENT.published} (in force ${LEGAL_AMENDMENT.inForce}, immediate) is already live`)
     expect(r.out).toContain(`/prohibited amendment (PROHIBITED_AMENDMENT) published ${PROHIBITED_AMENDMENT.published} (in force ${PROHIBITED_AMENDMENT.inForce}, immediate) is already live`)
-    // Neither version 4's date nor the late-publication ack unlocks it.
-    expect(gate(at, day, { LEGAL_AMENDMENT_IMMEDIATE: '2026-11-25' }).status).toBe(1)
+    // Neither version 7's date nor the late-publication ack unlocks it.
+    expect(gate(at, day, { LEGAL_AMENDMENT_IMMEDIATE: '2026-11-29' }).status).toBe(1)
     expect(gate(at, day, { LEGAL_AMENDMENT_ACK: day }).status).toBe(1)
-    // Any other day refuses, acked or not, and says to re-date both — the day after (a false date on /terms and
-    // /privacy) and the day before (a date that has not happened).
+    // Any other day refuses, acked or not, and says to re-date the Quy chế record — the day after (a false date on
+    // /regulations and /legal/ranking) and the day before (a date that has not happened).
     const dayAfter = new Date(Date.parse(`${day}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10)
     const dayBefore = new Date(Date.parse(`${day}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10)
     for (const other of [dayBefore, dayAfter]) {
       const off = gate(at, other, { LEGAL_AMENDMENT_IMMEDIATE: day })
       expect(off.status, other).toBe(1)
-      expect(off.out, other).toContain(`set published: '${other}' and inForce: '${other}'`)
+      expect(off.out, other).toContain(`set published: '${other}' and inForce: '${other}' in ${F} (REGULATIONS_AMENDMENT)`)
     }
+    // ⚠️ IF THE TERMS' VERSION 5 HAS NOT SHIPPED BY THEN (the box still on the 25/11 records), its 29/11 record refuses on
+    // 30/11 and says to re-date it; with both records on 30/11, one ack covers both (legal-amendment.ts, LEGAL_AMENDMENT).
+    const stillOn25 = setRecord(setRecord(SOURCE, 'LEGAL_AMENDMENT', ['2026-11-25', '2026-11-25', true]), 'REGULATIONS_AMENDMENT', ['2026-11-25', '2026-11-25', true])
+    const stale = gate(boxSrc(SOURCE, stillOn25), day, { LEGAL_AMENDMENT_IMMEDIATE: day })
+    expect(stale.status).toBe(1)
+    expect(stale.out).toContain(`set published: '${day}' and inForce: '${day}' in ${F}, commit`)
+    const together = setRecord(SOURCE, 'LEGAL_AMENDMENT', [day, day, true])
+    expect(gate(boxSrc(together, stillOn25), day, { LEGAL_AMENDMENT_IMMEDIATE: day }).status).toBe(0)
     // …and once it is deployed, every later deploy is routine, with no ack.
     const live = boxSrc(SOURCE, SOURCE)
-    for (const d of [day, dayAfter, '2026-12-05', '2027-03-01']) {
+    for (const d of [day, dayAfter, '2026-12-06', '2027-03-01']) {
       const routine = gate(live, d)
       expect(routine.status, d).toBe(0)
-      expect(routine.out, d).toContain(`legal amendment published ${day} (in force ${day}, immediate) is already live`)
+      expect(routine.out, d).toContain(`legal amendment published ${LEGAL_AMENDMENT.published} (in force ${LEGAL_AMENDMENT.inForce}, immediate) is already live`)
       expect(routine.out, d).toContain(`Quy chế amendment (REGULATIONS_AMENDMENT) published ${day} (in force ${day}, immediate) is already live`)
     }
-  })
+    // Fourteen real gate runs, each a throwaway git repository: seconds under a loaded machine, not the default 5.
+  }, 30_000)
 
   // ⛔ THE STATE THE NEXT DEPLOY MEETS (2026-10-29): the box's deployed commit carries the Quy chế's version 3
   // (immediate, 05/10 — prod since 2cd70d7e2) and every other record as the working tree has it; the working tree is

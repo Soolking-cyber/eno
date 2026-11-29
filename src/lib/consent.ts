@@ -33,6 +33,7 @@ import {
 } from './consent-value'
 import { inAppSheetDocument } from '@/lib/app-review-gates'
 import { CONSENT_COPY_KEY, copyRecordNamesClarity, serializeConsentCopy } from './clarity'
+import { ADSENSE_COOKIES, copyRecordNamesAds } from './adsense'
 
 export type { ConsentAnswer, ConsentFlags, ConsentPurpose } from './consent-value'
 
@@ -145,6 +146,33 @@ export function hasClarityConsent(): boolean {
   if (!hasAnalyticsConsent()) return false
   const c = readConsent()
   return !!c && copyRecordNamesClarity(localGet(CONSENT_COPY_KEY), c.ts, CONSENT_COPY_VERSION)
+}
+
+/**
+ * Advertising on AND the current answer was given to a card whose words name ads (src/lib/adsense.ts
+ * ADSENSE_COPY_VERSION — the record setConsent writes below). Native forces it off with Advertising. Only then does
+ * src/components/marketplace/adsense-slot.tsx load Google's tag.
+ */
+export function hasAdsenseConsent(): boolean {
+  if (!hasAdConsent()) return false
+  const c = readConsent()
+  return !!c && copyRecordNamesAds(localGet(CONSENT_COPY_KEY), c.ts, CONSENT_COPY_VERSION)
+}
+
+/**
+ * Withdrawn Advertising: delete the cookies AdSense set on eno.vn (owner-approved text, /privacy). Google's own domains'
+ * cookies are not ours to delete; no further ad request goes out (adsense-slot.tsx). Every host/domain pair a tag could
+ * have used, since a cookie is only removed by the same domain attribute it was set with.
+ */
+function clearAdsenseCookies(): void {
+  if (typeof document === 'undefined') return
+  const host = typeof location !== 'undefined' ? location.hostname : ''
+  const domains = ['', host, `.${host}`, consentCookieDomain(), consentCookieDomain() ? `.${consentCookieDomain()}` : null].filter((d): d is string => d !== null)
+  for (const name of ADSENSE_COOKIES) {
+    for (const d of domains) {
+      try { document.cookie = `${name}=; Max-Age=0; Path=/${d ? `; Domain=${d}` : ''}` } catch { /* blocked storage */ }
+    }
+  }
 }
 
 /**
@@ -263,6 +291,15 @@ export function setConsent(
   // ⛔ HERE, NEVER IN persist(): syncConsentStorage() re-persists an OLD answer on every load, and stamping it with this
   // build's copy version would claim the visitor read words they never saw (src/lib/clarity.ts CONSENT_COPY_KEY).
   localSet(CONSENT_COPY_KEY, serializeConsentCopy(stored.ts, CONSENT_COPY_VERSION))
+  if (!stored.d) clearAdsenseCookies()
+  // ⛔ A LOADED GOOGLE TAG KEEPS RUNNING THROUGH CLIENT NAVIGATION (commit gate 2026-11-29) and could set its cookies again:
+  // a withdrawal after it loaded reloads the page — but only a page that shows ad slots (a feed, an article), never one that
+  // may hold an unsaved draft (posting, a chat). Elsewhere the slots are already gone and the next full load runs the
+  // cookie cleanup (consent-runtime.ts isAdCookie) without the tag.
+  if (!stored.d && typeof window !== 'undefined' && (window as { __enoAdsenseLoaded?: boolean }).__enoAdsenseLoaded
+    && typeof document !== 'undefined' && document.querySelector('[data-adsense-slot]')) {
+    try { window.setTimeout(() => window.location.reload(), 300) } catch { /* noop */ }
+  }
   try { window.dispatchEvent(new CustomEvent('eno:consent', { detail: { p: stored.p, a: stored.a, d: stored.d } })) } catch { /* noop */ }
   recordConsent(stored, meta)
   return stored

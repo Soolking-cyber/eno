@@ -1,3 +1,5 @@
+import { Fragment } from 'react'
+import { AdSenseSlot } from './adsense-slot'
 import { type ListingCondition } from '@/lib/listing-condition'
 // ⚠️ THE TAXONOMY UNION, NOT `string`. A typo silently empties the rail — there is no slug test
 // covering this dimension the way seo-landing-slugs.test.ts covers category/subcategory (fable).
@@ -424,10 +426,14 @@ export async function SeoLanding({ content, lede, after, inventory }: {
             (html.native .web-only in globals.css); the listings grid stays. */}
         <div lang="en" className="web-only mt-12 max-w-3xl space-y-8">
           {content.sections.map((s, i) => (
-            <section key={i}>
-              <h2 className="h-section text-foreground mb-2">{s.title}</h2>
-              <p className="text-base leading-relaxed text-body">{s.body}</p>
-            </section>
+            <Fragment key={i}>
+              <section>
+                <h2 className="h-section text-foreground mb-2">{s.title}</h2>
+                <p className="text-base leading-relaxed text-body">{s.body}</p>
+              </section>
+              {/* ONE inline Google ad after the second section (owner, 2026-11-29; src/lib/adsense.ts). */}
+              {i === 1 && <AdSenseSlot kind="inline" />}
+            </Fragment>
           ))}
         </div>
 

@@ -36,6 +36,11 @@
 // (Recommended)"): src/app/[lang]/terms/v4 — every acceptance from 25/11/2026 until version 5's in-force instant names
 // version 4 — and src/app/[lang]/regulations/v6, the Quy chế in force from 25/11/2026 until that day. Permanently, like
 // the others. Both still print that paragraph: AFFILIATION (site-legal.ts) keeps its words for every archive that reads it.
+// ⚠️ THE QUY CHẾ'S VERSION 7 IS ARCHIVED SINCE ITS VERSION 8 (2026-11-30 — a Quy chế-only amendment of Article 14: the Google
+// AdSense display ads, in fixed labelled places outside the ranking of listings and only with Advertising consent, and what
+// eno's own ads are; IMMEDIATE by the owner's decision, asked: "Immediate, same as today (Recommended)"; the Terms stay at
+// their version 5): src/app/[lang]/regulations/v7, the Quy chế in force from 29/11/2026 until that day. Permanently, like
+// the others.
 // ⚠️ THE TWO DOCUMENTS' VERSION NUMBERS PARTED AT 2: the Terms' version 3 (TERMS_V2_SUPERSEDED_BY, LEGAL_AMENDMENT)
 // and the Quy chế's version 3 (V2_SUPERSEDED_BY, REGULATIONS_AMENDMENT) are different amendments on different
 // days. Never read one's record for the other.
@@ -65,7 +70,10 @@
 //     real dates, published and in force 03/11/2026 (immediate). They also date version 5's Article 17 entry;
 //   · V5_SUPERSEDED_BY — LITERALS since the Quy chế's version 7 re-used REGULATIONS_AMENDMENT (2026-11-29): version 6's
 //     real dates, published and in force 25/11/2026 (immediate). They also date version 6's Article 17 entry;
-//   · V6_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '7'.
+//   · V6_SUPERSEDED_BY — LITERALS since the Quy chế's version 8 re-used REGULATIONS_AMENDMENT (2026-11-30): version 7's
+//     real dates, published and in force 29/11/2026 (immediate). They also date version 7's Article 17 entry and the META
+//     of the /regulations/v7 archive;
+//   · V7_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '8'.
 
 import { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT, dateEn, dateVi } from './legal-amendment'
 
@@ -271,12 +279,14 @@ export const V6_PATHS = { regulations: archivedPath('regulations', V6) } as cons
 
 /**
  * The amendment that replaced the Quy chế's version 6: version 7 (Article 2's paragraph naming eno.forum as a related site
- * withdrawn; owner, 2026-11-29). See the ⛔ above before touching REGULATIONS_AMENDMENT.
+ * withdrawn; owner, 2026-11-29), an immediate amendment, published and in force 29/11/2026. ⛔ LITERALS: REGULATIONS_AMENDMENT
+ * moved on to version 8 (see the ⛔ above); these are the days version 7 really shipped and took effect, and they never
+ * change again.
  */
 export const V6_SUPERSEDED_BY = {
   version: '7',
-  published: REGULATIONS_AMENDMENT.published,
-  inForce: REGULATIONS_AMENDMENT.inForce,
+  published: '2026-11-29',
+  inForce: '2026-11-29',
 } as const
 
 export const V6_SUPERSEDED = {
@@ -284,4 +294,28 @@ export const V6_SUPERSEDED = {
   publishedEn: dateEn(V6_SUPERSEDED_BY.published),
   inForceVi: dateVi(V6_SUPERSEDED_BY.inForce),
   inForceEn: dateEn(V6_SUPERSEDED_BY.inForce),
+} as const
+
+/** The Quy chế's version 7 — a literal for the same reason as V1 to V6. */
+export const V7 = '7'
+
+/** Where the Quy chế's version 7 is published. The Quy chế only: the Terms never had a version 7. */
+export const V7_PATHS = { regulations: archivedPath('regulations', V7) } as const
+
+/**
+ * The amendment that replaced the Quy chế's version 7: version 8 (Article 14 — the Google AdSense display ads, labelled, in
+ * fixed places outside the ranking of listings, loaded only with Advertising consent, and what eno's own ads are; owner,
+ * 2026-11-29). See the ⛔ above before touching REGULATIONS_AMENDMENT.
+ */
+export const V7_SUPERSEDED_BY = {
+  version: '8',
+  published: REGULATIONS_AMENDMENT.published,
+  inForce: REGULATIONS_AMENDMENT.inForce,
+} as const
+
+export const V7_SUPERSEDED = {
+  publishedVi: dateVi(V7_SUPERSEDED_BY.published),
+  publishedEn: dateEn(V7_SUPERSEDED_BY.published),
+  inForceVi: dateVi(V7_SUPERSEDED_BY.inForce),
+  inForceEn: dateEn(V7_SUPERSEDED_BY.inForce),
 } as const

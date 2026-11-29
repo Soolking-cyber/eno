@@ -5,6 +5,7 @@ import { Tr } from '@/context/language-context'
 import { ContentPage, ContentSection } from '@/components/marketplace/content-page'
 import { LegalLanguageNote } from '@/components/legal/legal-language-note'
 import { COMPANY } from '@/lib/site-legal'
+import { ADVERTISING_LAW } from '@/lib/compliance/legal-basis'
 import { AD_QUESTIONS, AD_QUESTION_KEYS, PERMIT_CLASSES } from '@/lib/ads/review-jev'
 import { REVIEW_REASONS } from '@/lib/ads/review-reasons'
 import { AD_FIELD_LIMITS, AD_IMAGE_ASPECT, AD_IMAGE_MIN_EDGE } from '@/lib/ads/creative-review'
@@ -33,13 +34,21 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 // Curated Vietnamese, rendered on the server: each pair's `vi` prints for a Vietnamese reader, `en` (and the nine
 // machine-translated languages) go through <Tr text={en}> — variables, so scripts/gen-ui-strings.mjs harvests none of it.
 // ⛔ DRAFT FOR COUNSEL, like the other legal pages (<LegalLanguageNote />).
+// ⚖️ AND GOOGLE'S ADS (owner, 2026-11-29: Google AdSense in the feed and inline on public pages, "Only with Advertising
+// consent (Recommended)"): the "Google ads" section says where they appear, who vets their advertisers, what eno blocks and
+// reviews, consent, and reports with removal or a block within 24 hours (legal-basis.ts ADVERTISING_LAW, Art. 23). The
+// facts are the code's: src/lib/adsense.ts, src/components/marketplace/adsense-slot.tsx, src/lib/consent.ts. Quy chế v8
+// Article 14 and /privacy say the same. "Who advertises" (IDENTITY) is scoped to the ads eno sells itself: Google's
+// advertisers are Google's to verify, and eno records no legal name for them.
+// ⚠️ NOT PART OF THE QUY CHẾ AND UNDATED: Article 16 does not list this page among its inseparable documents (unlike
+// /prohibited, PROHIBITED_AMENDMENT), and the page prints no "Last updated" — so no amendment record or date moves for it.
 
 type Pair = { en: string; vi: string }
 const P = (en: string, vi: string): Pair => ({ en, vi })
 
 const INTRO = P(
-  `Any lawful business with a shop on ${SITE_NAME} can advertise. This page says where ads appear, what is never accepted, how every ad is checked before anything is paid, and when ${SITE_NAME} removes one.`,
-  `Mọi doanh nghiệp hợp pháp có cửa hàng trên ${SITE_NAME} đều có thể quảng cáo. Trang này nêu vị trí hiển thị quảng cáo, nội dung không bao giờ được chấp nhận, cách mỗi quảng cáo được kiểm duyệt trước khi thanh toán, và khi nào ${SITE_NAME} gỡ quảng cáo.`,
+  `Any lawful business with a shop on ${SITE_NAME} can advertise. This page says where ads appear, what is never accepted, how every ad is checked before anything is paid, and when ${SITE_NAME} removes one — and, at the end, how the Google ads (Google AdSense) on the website work.`,
+  `Mọi doanh nghiệp hợp pháp có cửa hàng trên ${SITE_NAME} đều có thể quảng cáo. Trang này nêu vị trí hiển thị quảng cáo, nội dung không bao giờ được chấp nhận, cách mỗi quảng cáo được kiểm duyệt trước khi thanh toán, và khi nào ${SITE_NAME} gỡ quảng cáo — và, ở cuối trang, cách quảng cáo của Google (Google AdSense) trên website hoạt động.`,
 )
 
 const PLACEMENT: Pair[] = [
@@ -74,9 +83,11 @@ const CREATIVE: Pair[] = [
 
 // Any advertiser, in Vietnam or abroad (owner 2026-11-25: "yes all allowed to advertise"): the legal name always, the tax or
 // company registration number when there is one (creative-review.ts advertiserTaxId).
+// ⚠️ "EVERY AD … SELLS ITSELF" (2026-11-30, Google AdSense): eno records the legal name of the advertisers IT sells to; a
+// Google ad's advertiser is verified by Google and never known to eno, so "every ad" alone would no longer be true.
 const IDENTITY = P(
-  `Advertisers in Vietnam and abroad are welcome. Every ad records the advertiser's registered legal name, as Vietnam's Advertising Law asks of whoever publishes an ad, and its tax code (MST) or company registration number when it has one; a business registered in Vietnam should give its MST. The advertiser is responsible for the content of its ad and of the page it links to.`,
-  'Bên quảng cáo ở Việt Nam và nước ngoài đều có thể quảng cáo. Mỗi quảng cáo đều lưu tên pháp lý đã đăng ký của bên quảng cáo, theo yêu cầu của Luật Quảng cáo đối với bên phát hành quảng cáo, cùng mã số thuế (MST) hoặc số đăng ký doanh nghiệp nếu có; doanh nghiệp đăng ký tại Việt Nam nên ghi mã số thuế của mình. Bên quảng cáo chịu trách nhiệm về nội dung quảng cáo và trang mà quảng cáo dẫn đến.',
+  `Advertisers in Vietnam and abroad are welcome. Every ad ${SITE_NAME} sells itself records the advertiser's registered legal name, as Vietnam's Advertising Law asks of whoever publishes an ad, and its tax code (MST) or company registration number when it has one; a business registered in Vietnam should give its MST. The advertiser is responsible for the content of its ad and of the page it links to. Google's ads are another matter: Google verifies its own advertisers (see "Google ads" below).`,
+  `Bên quảng cáo ở Việt Nam và nước ngoài đều có thể quảng cáo. Mỗi quảng cáo do chính ${SITE_NAME} bán đều lưu tên pháp lý đã đăng ký của bên quảng cáo, theo yêu cầu của Luật Quảng cáo đối với bên phát hành quảng cáo, cùng mã số thuế (MST) hoặc số đăng ký doanh nghiệp nếu có; doanh nghiệp đăng ký tại Việt Nam nên ghi mã số thuế của mình. Bên quảng cáo chịu trách nhiệm về nội dung quảng cáo và trang mà quảng cáo dẫn đến. Quảng cáo của Google thì khác: Google tự xác minh bên quảng cáo của mình (xem mục "Quảng cáo của Google" bên dưới).`,
 )
 
 /** The refusing classes, in the review's own words (review-reasons.ts) — the Vietnamese is curated there. */
@@ -154,6 +165,29 @@ const FIGURES = P(
   'Mỗi quảng cáo có số liệu cập nhật liên tục theo chuẩn ngành quảng cáo: một lượt hiển thị được tính khi ít nhất một nửa thẻ nằm trên màn hình trong một giây; lượt nhấp gồm cả nhấp chuột giữa; mỗi loại được tính một lần cho mỗi phiên trình duyệt trong 30 phút; bot, tải trước và lưu lượng không hợp lệ khác được tính riêng, không bao giờ được tính là lượt xem. Số liệu có trên trang quản lý tại /dashboard/ads và qua API.',
 )
 
+// GOOGLE ADSENSE (owner, 2026-11-29). Where (src/lib/adsense.ts feedAdAfter: a row after each page of 12 cards; the inline
+// slot on the content pages the owner listed — never the legal, account or storefront pages), who vets (Google; AdChoices),
+// what eno controls (blocked categories and advertisers, the Ad review center — the AdSense account, 2026-11-29), consent
+// (src/lib/consent.ts hasAdsenseConsent; eno's own panel in adsense-slot.tsx otherwise) and reports.
+const GOOGLE: Pair[] = [
+  P(
+    `Besides the ads it sells itself, ${SITE_NAME} shows display ads from Google AdSense on its website, never in its apps: one row labelled "Advertisement" at the end of each page of 12 cards in the home feed, category and search results, and one space of public pages — guides and articles, topic pages, listing pages, help articles, school pages and model price pages. None appear on the legal pages, on account, dashboard, messages, posting, sign-in or admin pages, or on a seller's storefront. They are not listings and never change the order of listings.`,
+    `Ngoài quảng cáo do chính mình bán, ${SITE_NAME} hiển thị quảng cáo hiển thị của Google AdSense trên website, không bao giờ trong ứng dụng: một hàng có nhãn "Quảng cáo" ở cuối mỗi trang gồm 12 thẻ trên bảng tin trang chủ, trang danh mục và kết quả tìm kiếm, và một vị trí trên các trang công khai — bài hướng dẫn và bài viết, trang chủ đề, trang tin đăng, bài trợ giúp, trang trường học và trang giá theo mẫu sản phẩm. Quảng cáo này không xuất hiện trên các trang pháp lý, các trang tài khoản, trang quản lý, tin nhắn, đăng tin, đăng nhập, quản trị, hay tại gian hàng của người bán. Quảng cáo này không phải là tin đăng và không bao giờ làm thay đổi thứ tự của tin đăng.`,
+  ),
+  P(
+    `Google sells these ads and verifies its advertisers under its own policies, and every Google ad carries Google's AdChoices mark, which says why it is shown. ${SITE_NAME} does not choose individual Google ads: it blocks categories and advertisers that do not belong here — competing classifieds sites, and Google's immigration-law ad category — and reviews ads in Google's Ad review center.`,
+    `Google bán các quảng cáo này và xác minh bên quảng cáo theo chính sách của Google; mỗi quảng cáo của Google đều có biểu tượng AdChoices của Google, cho biết vì sao quảng cáo được hiển thị. ${SITE_NAME} không chọn từng quảng cáo cụ thể của Google: ${SITE_NAME} chặn các nhóm quảng cáo và bên quảng cáo không phù hợp — các trang rao vặt cạnh tranh, và nhóm quảng cáo về luật xuất nhập cảnh của Google — và rà soát quảng cáo trong Trung tâm xem xét quảng cáo (Ad review center) của Google.`,
+  ),
+  P(
+    `Google's ad code loads only for a visitor who has switched on Advertising in the cookie settings, in answer to the notice that names Google AdSense; everyone else sees ${SITE_NAME}'s own "Advertise on ${SITE_NAME}" panel in the same space, and nothing is requested from Google. Switching Advertising off stops Google's ads from the next page at the latest. What Google receives, its cookies and personalised ads are set out at /privacy.`,
+    `Mã quảng cáo của Google chỉ được tải cho người truy cập đã bật Quảng cáo trong phần cài đặt cookie, theo thông báo có nêu tên Google AdSense; mọi người khác thấy bảng "Quảng cáo trên ${SITE_NAME}" của chính ${SITE_NAME} ở cùng vị trí, và không có yêu cầu nào được gửi tới Google. Khi tắt Quảng cáo, quảng cáo của Google ngừng hiển thị chậm nhất từ trang tiếp theo. Dữ liệu Google nhận được, cookie của Google và quảng cáo được cá nhân hóa được nêu tại /privacy.`,
+  ),
+  P(
+    `To report a Google ad, write to ${COMPANY.email} with the address of the page it appeared on and what it showed (a screenshot helps). On a valid request ${SITE_NAME} removes or blocks that ad within 24 hours. Article 23 of the ${ADVERTISING_LAW.en} makes a site that publishes ads responsible for checking them and for removing one on request.`,
+    `Để báo cáo một quảng cáo của Google, vui lòng gửi email tới ${COMPANY.email} kèm địa chỉ trang có quảng cáo và nội dung quảng cáo (nên kèm ảnh chụp màn hình). Khi nhận được yêu cầu hợp lệ, ${SITE_NAME} gỡ hoặc chặn quảng cáo đó trong vòng 24 giờ. Điều 23 ${ADVERTISING_LAW.vi} quy định trách nhiệm của website đăng tải quảng cáo trong việc kiểm tra quảng cáo và gỡ bỏ quảng cáo khi có yêu cầu.`,
+  ),
+]
+
 const sections = [
   { id: 'placement', label: 'Where ads appear', labelVi: 'Vị trí hiển thị' },
   { id: 'creative', label: 'What an ad is made of', labelVi: 'Nội dung quảng cáo' },
@@ -164,6 +198,7 @@ const sections = [
   { id: 'payment', label: 'Payment', labelVi: 'Thanh toán' },
   { id: 'removal', label: 'Removal and refunds', labelVi: 'Gỡ quảng cáo và hoàn tiền' },
   { id: 'figures', label: 'Figures', labelVi: 'Số liệu' },
+  { id: 'google-ads', label: 'Google ads', labelVi: 'Quảng cáo của Google' },
 ]
 
 export default async function AdvertisingPolicyPage({ params }: { params: Promise<{ lang: string }> }) {
@@ -192,6 +227,7 @@ export default async function AdvertisingPolicyPage({ params }: { params: Promis
       <ContentSection id="payment" title="Payment" titleVi="Thanh toán">{list(PAYMENT)}</ContentSection>
       <ContentSection id="removal" title="Removal and refunds" titleVi="Gỡ quảng cáo và hoàn tiền">{para(REMOVAL)}</ContentSection>
       <ContentSection id="figures" title="Figures" titleVi="Số liệu">{para(FIGURES)}</ContentSection>
+      <ContentSection id="google-ads" title="Google ads (Google AdSense)" titleVi="Quảng cáo của Google (Google AdSense)">{list(GOOGLE)}</ContentSection>
     </ContentPage>
   )
 }
