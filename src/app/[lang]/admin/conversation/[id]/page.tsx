@@ -58,7 +58,7 @@ export default async function AdminConversationPage({ params }: Props) {
 
   return (
     <div className="flex flex-1 flex-col">
-      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-2xl flex-1 px-3 py-8 sm:px-6 lg:px-8">
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-3 py-6 sm:px-6 lg:px-8">
         {/* Back-affordance chevron = the nav-chrome tier (§2: section-header back
             is STROKE_NAV), same hand as the dashboard section header's back. */}
         <Link href="/admin/moderation" className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-accent-foreground">

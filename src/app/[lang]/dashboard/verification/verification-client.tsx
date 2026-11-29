@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useAuth } from '@/context/auth-context'
 import { useLanguage } from '@/context/language-context'
 import { SectionHeader } from '@/components/marketplace/section-header'
+import { PageHeader } from '@/components/ui/page-header'
 import { BusinessVerificationPanel } from '@/components/marketplace/business-verification-panel'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -124,15 +125,16 @@ function VerificationHub({ userId }: { userId: string | null }) {
           phone, but it is a plain span, not a heading — display:none took the page's only h1 out of the phone's
           accessibility tree (DashboardTabs' rule). Visually hidden there, plain on desktop: one h1 on every size.
           The column starts on the section's left edge, like every dashboard section, not centred off it. */}
-      <div className="max-w-2xl">
-        <h1 className="h-title text-foreground max-lg:sr-only">{tr('Verification', 'Xác minh')}</h1>
-        {/* In the secondary ink PageHeader's meta line uses, not the tertiary grey (2026-11-06 audit). */}
-        <p className="mt-1 text-sm text-body">
-          {tr(
+      {/* ONE WIDTH (owner 2026-11-29: "adapt other pages to its width so we have consistent width all across the app" — Settings'): the full dashboard width, and the canon's PageHeader (title + one meta line). */}
+      <div>
+        <PageHeader
+          title={tr('Verification', 'Xác minh')}
+          titleClassName="max-lg:sr-only"
+          meta={tr(
             'Two steps. You verify yourself, then your business — a named person has to stand behind a business storefront.',
             'Hai bước. Bạn xác minh bản thân, sau đó xác minh doanh nghiệp — một cá nhân có danh tính phải đứng sau gian hàng doanh nghiệp.',
           )}
-        </p>
+        />
 
         {/* ── STEP 1 ──────────────────────────────────────────────────────────────────── */}
         <section className="mt-5">

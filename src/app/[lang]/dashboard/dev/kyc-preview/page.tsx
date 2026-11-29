@@ -50,7 +50,7 @@ export default function KycPreviewPage() {
   }, [])
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4 p-4">
+    <div className="space-y-4">
       {/* Built in JS — the repo forbids bare string literals in JSX (react/jsx-no-literals), which is
           how every user-facing string stays translatable. A dev route is no exception to the lint. */}
       <h1 className="text-lg font-bold">{TITLE}</h1>

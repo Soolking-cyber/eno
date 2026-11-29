@@ -137,7 +137,7 @@ export function AccountClient() {
         <SectionHeader title={tr('Account', 'Tài khoản')} />
         {/* The desktop title, reserved (the loaded page's PageHeader). */}
         <Skeleton className="mb-3 h-7 w-28 rounded-lg max-lg:hidden" />
-        <div className="w-full max-w-2xl pb-4">
+        <div className="w-full pb-4">
           {/* IDENTITY — the real block (a stretched link to Settings, 2026-11-06) is `-mx-1 px-1 py-3`, an xl (h-20) avatar,
               a TrustScore chip under the email and a trailing ChevronRight: 104px, not 80. The
               old `flex items-center gap-3 px-1` skeleton dropped the 24px of vertical padding
@@ -201,9 +201,8 @@ export function AccountClient() {
       {/* The page's h1, the canon's PageHeader: plain on desktop, sr-only under the phone's SectionHeader bar, which is a
           span, not a heading (2026-11-06 audit: the hub was the one dashboard page with no h1 on any size). */}
       <PageHeader title={tr('Account', 'Tài khoản')} titleClassName="max-lg:sr-only" className="lg:mb-3" />
-    {/* Left-aligned like every dashboard section (2026-11-06 audit): centred, the column sat off the line the
-        section titles, the header search and the footer share. */}
-    <div className="w-full max-w-2xl pb-4">
+    {/* ONE WIDTH (owner 2026-11-29: "adapt other pages to its width so we have consistent width all across the app" — Settings'): the full dashboard width, like Settings and every other section — no column cap. */}
+    <div className="w-full pb-4">
       {/* IDENTITY — the header a native account tab opens with: who you are, and the one number
           that means anything here. It is also the way into Settings, exactly as on the desktop
           rail (whose identity card carries the same link) — without this, Settings has no row in

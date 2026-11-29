@@ -77,12 +77,16 @@ export function UcpPayClient({ id }: { id: string }) {
   return (
     <>
       {title}
-      <Card className="mx-auto max-w-md space-y-4 p-4">
+      {/* ONE WIDTH (owner 2026-11-29: "adapt other pages to its width so we have consistent width all across the app" — Settings'):
+          the full dashboard width, like every section. On a computer the width is used, not stretched: the ad on the left, how
+          to pay on the right — never a QR and its bank details pulled 1,000px apart (commit gate 2026-11-29). */}
+      <Card className="grid gap-4 p-4 lg:grid-cols-2 lg:gap-8 lg:p-6">
         <div>
           <p className="text-t-card font-semibold">{data.title}</p>
           <p className="text-t-meta text-muted-foreground">{tr('Ad', 'Quảng cáo')} · {days} {tr('days', 'ngày')} · {amount}</p>
           <p className="text-t-meta text-muted-foreground">{tr('Started by an AI assistant. Pay only if you asked for this ad.', 'Do một trợ lý AI tạo. Chỉ thanh toán nếu bạn đã yêu cầu quảng cáo này.')}</p>
         </div>
+        <div className="min-w-0 space-y-4">
         {order ? <OrderPay key={order.id} order={order} />
           : data.canceled ? <p className="text-t-meta text-muted-foreground">{tr('This payment was cancelled.', 'Thanh toán này đã bị hủy.')}</p>
           : data.claimed ? <p className="text-t-meta text-muted-foreground">{tr('This ad is already being paid for.', 'Quảng cáo này đang được thanh toán.')}</p>
@@ -94,6 +98,7 @@ export function UcpPayClient({ id }: { id: string }) {
               </Button>
             </>
           )}
+        </div>
       </Card>
     </>
   )

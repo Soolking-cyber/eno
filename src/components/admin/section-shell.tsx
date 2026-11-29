@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
+import { PageHeader } from '@/components/ui/page-header'
 
 /**
  * THE ONE SHELL EVERY ADMIN SECTION RENDERS IN (console v2, owner 2026-09-05: "combine, fewer pages,
@@ -10,6 +11,10 @@ import { cn } from '@/lib/utils'
  * ⚠️ TABS ARE LINKS, NOT ARIA TABS. Switching a tab is a navigation (a different server render), so
  * the strip is a `<nav>` of anchors with `aria-current` — middle-click, prefetch and screen readers
  * all behave as for any link. Admin chrome is EN-only by repo convention.
+ *
+ * ONE WIDTH, ONE HEADER (owner 2026-11-29: "consistent width all across the app … even for admins"): every admin page
+ * is the dashboard's frame — max-w-7xl, py-6 — under the canon's PageHeader (title, one meta line), never a narrower
+ * column and never a hand-built h1.
  */
 export type SectionTab = { key: string; label: string; count?: number | null }
 
@@ -24,7 +29,6 @@ export function AdminSectionShell({
   basePath,
   tabs,
   active,
-  width = 'wide',
   children,
 }: {
   title: string
@@ -32,7 +36,6 @@ export function AdminSectionShell({
   basePath?: string
   tabs?: SectionTab[]
   active?: string
-  width?: 'wide' | 'narrow'
   children: React.ReactNode
 }) {
   return (
@@ -40,12 +43,9 @@ export function AdminSectionShell({
       <main
         id="main"
         tabIndex={-1}
-        className={cn('mx-auto w-full flex-1 px-3 py-8 sm:px-6 lg:px-8', width === 'narrow' ? 'max-w-4xl' : 'max-w-7xl')}
+        className="mx-auto w-full max-w-7xl flex-1 px-3 py-6 sm:px-6 lg:px-8"
       >
-        <div className="mb-5">
-          <h1 className="h-title text-foreground [overflow-wrap:anywhere]">{title}</h1>
-          {description && <div className="mt-1 max-w-3xl text-sm text-muted-foreground">{description}</div>}
-        </div>
+        <PageHeader title={title} meta={description} className="mb-5" titleClassName="[overflow-wrap:anywhere]" />
         {tabs && tabs.length > 1 && basePath && (
           <nav aria-label={`${title} sections`} className="-mx-3 mb-6 border-b border-border px-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
             <ul className="scrollbar-none flex flex-nowrap items-center gap-1 overflow-x-auto">

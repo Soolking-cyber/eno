@@ -177,8 +177,8 @@ export function AdOrderForm({ onOrdered, onCancel }: { onOrdered: (order: BankOr
   )
 
   return (
-    // A form, not a dashboard: one readable column (2xl) rather than the full width of a computer screen.
-    <Card className="max-w-2xl space-y-5 p-4 sm:p-5">
+    // ONE WIDTH (owner 2026-11-29: "consistent width all across the app"): the dashboard's full width, like Settings.
+    <Card className="space-y-5 p-4 sm:p-5">
       {data.creative && (
         <Segmented
           aria-label={tr('What to advertise', 'Quảng cáo gì')}
@@ -408,7 +408,7 @@ export function AwaitingOrders({ orders, onShow }: { orders: ShopOrder[]; onShow
     void qc.invalidateQueries({ queryKey: ['dashboard-ads'] })
   }
   return (
-    <section aria-labelledby="ads-awaiting" className="max-w-2xl space-y-2">
+    <section aria-labelledby="ads-awaiting" className="space-y-2">
       <h2 id="ads-awaiting" className="text-t-card font-semibold text-foreground">{tr('Awaiting transfer', 'Chờ chuyển khoản')}</h2>
       <ul className="space-y-2">
         {orders.map((o) => (

@@ -64,7 +64,7 @@ export function HelpClient({ data }: { data: HelpCenterData }) {
   return (
     <>
       <SectionHeader title={tr('Help', 'Trợ giúp')} />
-      <HelpCenter data={data} />
+      <HelpCenter data={data} titleLevel="title" />
     </>
   )
 }

@@ -794,7 +794,7 @@ export function VerifyClient() {
       {/* ⚠️ THE TITLE BAR IS IN THE SKELETON TOO. Without it the back affordance appears only after
           the session resolves, so a phone briefly shows a pushed screen with no way out of it. */}
       <SectionHeader title={tr('Verify your identity', 'Xác minh danh tính')} fallbackHref="/dashboard/verification" />
-      <div role="status" aria-label={tr('Loading…', 'Đang tải…')} className="max-w-2xl space-y-6">
+      <div role="status" aria-label={tr('Loading…', 'Đang tải…')} className="space-y-6">
         <div className="space-y-2">
           {/* The h1 — h-title (fluid: 20 → 24px × 1.22), desktop only: on a phone it is sr-only under the SectionHeader bar. */}
           <Skeleton className="h-[calc(var(--text-title)*1.22)] w-72 max-w-full max-lg:hidden" />
@@ -944,8 +944,8 @@ export function VerifyClient() {
         * just told to verify is the dead end this page's own header warns about, one step later.
         */}
       <SectionHeader title={tr('Verify your identity', 'Xác minh danh tính')} fallbackHref="/dashboard/verification" />
-      {/* Left-aligned like every dashboard section (2026-11-06 audit), not a centred column off the title line. */}
-      <div className="max-w-2xl space-y-6">
+      {/* ONE WIDTH (owner 2026-11-29: "adapt other pages to its width so we have consistent width all across the app" — Settings'): the full dashboard width, like every section. */}
+      <div className="space-y-6">
       <header className="space-y-2">
         {/* ⚠️ `max-lg:sr-only` — SectionHeader already shows this title as the mobile bar, so a visible h1 put "Verify your
             identity" on the phone TWICE; but the bar is a plain span, so `hidden` left the phone with no h1 at all

@@ -26,7 +26,7 @@ export async function FunnelReport() {
   const report = summarisePublishFunnel(rows ?? [])
 
   return (
-    <section aria-labelledby="funnel-report" className="max-w-3xl">
+    <section aria-labelledby="funnel-report">
       <h2 id="funnel-report" className="sr-only">Publish funnel</h2>
       <p className="text-sm text-body">Every tap of Publish in the last {WINDOW_DAYS} days, and what happened to it.</p>
       {/* ⚠️ TAPS, NOT PEOPLE: one seller fixing a field and tapping again is counted twice. */}

@@ -22,7 +22,6 @@ export default async function AdminPartnerInboxPage() {
     <AdminSectionShell
       title="Partner inbox"
       description="Unread customer chats in each partner shop. Counts only: partners read and answer in their own accounts."
-      width="narrow"
     >
       <p className="mb-4 text-sm text-body">
         {inbox.unreadChats === 0
