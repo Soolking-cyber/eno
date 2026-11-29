@@ -62,6 +62,8 @@ function versionLine(now: Date): string {
  */
 const LINKED_DEFINITION = `Many listings on ${SITE_NAME} are linked listings: copies, for reference, of listings published on another website — a classifieds or property portal, a job board, or a shop's online catalogue (the "source site").`
 
+// "What the full Terms cover" names /terms' sections in order; "related sites" left it with the Terms' version 5
+// (2026-11-29 — the `related` section, which named eno.forum, was removed).
 const body = (now: Date) => `# Terms of Service — ${SITE_NAME}
 
 > This is a short machine-readable summary. **The full Terms of Service at ${SITE_ORIGIN}/terms are the authoritative text**, and that page states which version is in force. Where this summary and that page differ, that page is correct.
@@ -82,7 +84,7 @@ Contact: ${COMPANY.email}
 
 ## What the full Terms cover
 
-Acceptance and scope · eligibility and accounts · who posts the listings · linked listings · posting rules and conduct · trust, verification and moderation · the platform's role · fees · your content · disclaimers and limitation of liability · complaints and reports · suspension and termination · governing law and disputes · related sites · how changes are announced.
+Acceptance and scope · eligibility and accounts · who posts the listings · linked listings · posting rules and conduct · trust, verification and moderation · the platform's role · fees · your content · disclaimers and limitation of liability · complaints and reports · suspension and termination · governing law and disputes · how changes are announced.
 
 ## Related documents
 

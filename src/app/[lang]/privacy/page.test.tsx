@@ -174,6 +174,25 @@ describe('/privacy — the removed availability check', () => {
   })
 })
 
+// ⛔ eno.forum OFF eno.vn (owner, 2026-11-29: "remove eno.forum mentions from eno.vn everywhere no more eno.forum it hosts our
+// internal tool reach app" — the Terms' version 5, LEGAL_AMENDMENT; immediate). The affiliation paragraph (AFFILIATION,
+// site-legal.ts) leaves "Who is responsible for your data" on both editions, and eno.vn's policy names eno.forum nowhere.
+describe('/privacy — the affiliation paragraph removed', () => {
+  it('drops AFFILIATION on both editions, EN and VI, and eno.vn’s policy names no eno.forum', async () => {
+    const { AFFILIATION } = await import('@/lib/site-legal')
+    for (const site of ['marketplace', 'services'] as const) {
+      for (const lang of ['en', 'vi'] as const) {
+        const text = (await policy(site, lang)).replace(/\s+/g, ' ')
+        expect(text, `${site}/${lang}`).not.toContain(AFFILIATION.en)
+        expect(text, `${site}/${lang}`).not.toContain(AFFILIATION.vi)
+        expect(text, `${site}/${lang}`).not.toMatch(/related websites in the same ENO brand family|cùng thuộc nhóm thương hiệu ENO/)
+        if (site === 'marketplace') expect(text, lang).not.toMatch(/eno\.forum/i)
+        cleanup()
+      }
+    }
+  })
+})
+
 describe('/privacy — its text and its date move together (commit gate B2)', () => {
   it('⛔ the policy as rendered matches PRIVACY_TEXT_FINGERPRINT — a change to the text must decide its date', async () => {
     // The build-time switches the page reads, pinned empty (commit gate B4, opus): a shell or CI env that sets them

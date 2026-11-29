@@ -3,7 +3,7 @@
  *
  * It was added because the page rendered a clock-derived value and, with no revalidate, Next baked
  * that value into on-disk HTML that would have outlived it. During a notice window (an amendment that has
- * one — versions 3 and 4 had none: immediate, owner 2026-10-07 and 2026-11-25) it renders one again: the version headlined and the "not yet in force" line read the clock
+ * one — versions 3, 4 and 5 had none: immediate, owner 2026-10-07, 2026-11-25 and 2026-11-29) it renders one again: the version headlined and the "not yet in force" line read the clock
  * (tosVersionInForce), and revalidate is what carries the prerendered HTML past the in-force instant — at
  * most an hour late, toward the old version. Outside a window nothing here is time-dependent — but this is
  * a LEGAL page, and the class of bug is the one src/lib/edition.ts records twice over: /regulations once shipped
@@ -23,11 +23,10 @@ import { LinkifiedTr } from '@/components/marketplace/linkified-tr'
 import { linkifyLegal } from '@/components/marketplace/legal-linkify'
 import { Bilingual } from '@/components/marketplace/bilingual'
 import { LegalLanguageNote } from '@/components/legal/legal-language-note'
-import { AFFILIATION, COMPANY, OPERATOR_REGISTERED, TOS_PREVIOUS_VERSION, TOS_VERSION, tosVersionInForce } from '@/lib/site-legal'
-import { CROSS_SITE_REL, MARKETPLACE_HOME } from '@/lib/cross-site-links'
+import { COMPANY, OPERATOR_REGISTERED, TOS_PREVIOUS_VERSION, TOS_VERSION, tosVersionInForce } from '@/lib/site-legal'
 import { TERMS_SERVICES_COPY } from '@/lib/terms-services-copy'
 import { AMENDED, LEGAL_AMENDMENT } from '@/lib/compliance/legal-amendment'
-import { TERMS_V2_SUPERSEDED, V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V3, V3_PATHS, archivedPath } from '@/lib/compliance/legal-archive'
+import { TERMS_V2_SUPERSEDED, TERMS_V3_SUPERSEDED, V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V3, V3_PATHS, V4, V4_PATHS, archivedPath } from '@/lib/compliance/legal-archive'
 
 // ── Terms of Service — ONE file, rendered by BOTH deployments ───────────────────────────
 // eno.vn is a licensed sàn TMĐT classifieds marketplace. eno.forum is the same marketplace plus
@@ -72,12 +71,19 @@ import { TERMS_V2_SUPERSEDED, V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V3, V3_
 // 2026-10-07: published AND in force 07/10/2026, no window, no strip, no bell notice; its change note prints
 // one date (V3_NOTE below), a literal since version 4 re-used LEGAL_AMENDMENT. Its text is archived at /terms/v3.
 //
-// ⛔ THIS IS VERSION 4 (owner, 2026-11-25 — the renters' free availability check was removed from the product,
-// b6750b930): the `linked` section no longer offers to check whether a linked rental is still available, and its note
-// is the last of `changes` (V4_NOTE below). It reaches users IMMEDIATELY — the owner's decision, 2026-11-25: "update
-// legal pages no need to warn users": TOS_VERSION '4' (src/lib/site-legal.ts) and LEGAL_AMENDMENT published AND in
-// force 25/11/2026 (src/lib/compliance/legal-amendment.ts), no window, no strip, no bell notice; the change note prints
-// one date. The two-date variant (an amendment with a window) is kept and tested on a fixture.
+// ⛔ VERSION 4 (owner, 2026-11-25 — the renters' free availability check was removed from the product, b6750b930): the
+// `linked` section no longer offers to check whether a linked rental is still available, and its note is in `changes`.
+// It reached users IMMEDIATELY — the owner's decision, 2026-11-25: "update legal pages no need to warn users": published
+// AND in force 25/11/2026, no window, no strip, no bell notice; its change note prints one date (V4_NOTE below), a literal
+// since version 5 re-used LEGAL_AMENDMENT. Its text is archived at /terms/v4.
+//
+// ⛔ THIS IS VERSION 5 (owner, 2026-11-29: "remove eno.forum mentions from eno.vn everywhere no more eno.forum it hosts our
+// internal tool reach app"): the `related` section — AFFILIATION (src/lib/site-legal.ts), the paragraph naming eno.vn and
+// eno.forum as related websites in the same brand family — is gone, and its note is the last of `changes` (V5_NOTE below).
+// It reaches users IMMEDIATELY — the owner's decision, 2026-11-29 (asked, "Immediately (Recommended)"): TOS_VERSION '5'
+// (src/lib/site-legal.ts) and LEGAL_AMENDMENT published AND in force 29/11/2026 (src/lib/compliance/legal-amendment.ts),
+// no window, no strip, no bell notice; the change note prints one date. The two-date variant (an amendment with a window)
+// is kept and tested on a fixture.
 // ⛔ DEPLOY IT ONLY WITH THE `ugc-safety` REVIEW GATE ON — in the same deploy that switches it on, or a later
 // one, in BOTH env files (eno-vn.env, eno-forum.env: this page renders on both editions). The severe-term
 // filter, Report on reviews and help-centre comments, and blocking — all promised in `conduct` — exist only
@@ -132,27 +138,44 @@ const V3_NOTE: Para = {
   vi: `Các thay đổi có hiệu lực từ ngày ${TERMS_V2_SUPERSEDED.inForceVi}: ${V3_CHANGES.vi}. Nội dung trước sửa đổi (phiên bản ${V2}) được lưu tại ${V2_PATHS.terms}.`,
 }
 
-// ── VERSION 4's CHANGE NOTE — the last entry of `changes` (the notes are a log: newest last) ──────────────
-// ⚠️ EVERY EDIT VERSION 4 MAKES IS LISTED — the `linked` section's availability-check paragraph, removed whole — and
-// nothing else changed (diff the body against /terms/v3). Its dates are LEGAL_AMENDMENT's, typed once in
-// src/lib/compliance/legal-amendment.ts, so nothing here goes stale in HTML.
-// ⚠️ TWO DATES WITH A NOTICE WINDOW (the default), ONE DATE IF THE OWNER MAKES IT IMMEDIATE (as for version 4 — owner,
-// 2026-11-25): the record's flag picks, so that choice needs no edit here.
-// ⚠️ THE PREVIOUS WORDING IS LINKED (2026-10-01 review): during a window it is the text in force, and everyone who
-// accepted before the in-force instant is stamped version 3 — /terms/v3, permanently.
+// ── VERSION 4's CHANGE NOTE — kept as history, word for word what version 4 printed (/terms/v4) ──────────────
+// ⚠️ EVERY EDIT VERSION 4 MADE IS LISTED — the `linked` section's availability-check paragraph, removed whole — and
+// nothing else changed (diff /terms/v4 against /terms/v3).
+// ⚠️ ITS DATE IS TERMS_V3_SUPERSEDED (src/lib/compliance/legal-archive.ts), A LITERAL 25/11/2026 — no longer
+// LEGAL_AMENDMENT, which moved on to version 5 and would re-date version 4's edit. ONE date: version 4 was published and
+// took effect the same day (immediate — owner, 2026-11-25).
 // "5" is the limit version 3 printed (RENTAL_CHECK_MAX_ITEMS then): history, typed as it was.
 const V4_CHANGES = {
   en: 'the offer to check, free of charge, whether a linked rental is still available (up to 5 rentals per request) removed from the section on linked listings, together with the sentence that this help did not make us the landlord, the agent or a party to the rental — we no longer offer that check',
   vi: 'bỏ khỏi mục Tin đăng liên kết việc chúng tôi nhận kiểm tra miễn phí xem tin cho thuê liên kết còn trống hay không (tối đa 5 tin mỗi lần), cùng câu nêu rằng việc hỗ trợ này không khiến chúng tôi trở thành chủ nhà, bên môi giới hay một bên của hợp đồng thuê — chúng tôi không còn cung cấp việc kiểm tra này',
 }
-const V4_NOTE: Para = LEGAL_AMENDMENT.immediate
+const V4_NOTE: Para = {
+  en: `Changes in force from ${TERMS_V3_SUPERSEDED.inForceEn}: ${V4_CHANGES.en}. The previous wording (version ${V3}) is published at ${V3_PATHS.terms}.`,
+  vi: `Các thay đổi có hiệu lực từ ngày ${TERMS_V3_SUPERSEDED.inForceVi}: ${V4_CHANGES.vi}. Nội dung trước sửa đổi (phiên bản ${V3}) được lưu tại ${V3_PATHS.terms}.`,
+}
+
+// ── VERSION 5's CHANGE NOTE — the last entry of `changes` (the notes are a log: newest last) ──────────────
+// ⚠️ EVERY EDIT VERSION 5 MAKES IS LISTED — the `related` section, removed whole (its one paragraph was AFFILIATION) — and
+// nothing else changed (diff the body against /terms/v4). Its dates are LEGAL_AMENDMENT's, typed once in
+// src/lib/compliance/legal-amendment.ts, so nothing here goes stale in HTML.
+// ⛔ IT NAMES NO DOMAIN: the owner's word is "no more eno.forum" on eno.vn, and this note is part of the live page. The
+// removed wording, the domain included, is one tap away at /terms/v4.
+// ⚠️ TWO DATES WITH A NOTICE WINDOW (the default), ONE DATE IF THE OWNER MAKES IT IMMEDIATE (as for version 5 — owner,
+// 2026-11-29): the record's flag picks, so that choice needs no edit here.
+// ⚠️ THE PREVIOUS WORDING IS LINKED (2026-10-01 review): during a window it is the text in force, and everyone who
+// accepted before the in-force instant is stamped version 4 — /terms/v4, permanently.
+const V5_CHANGES = {
+  en: 'the section on related sites, which named another website as a related site in the same ENO brand family, removed — that website is no longer a public sister site of ours',
+  vi: 'bỏ mục Các website liên quan, vốn nêu một website khác là website liên kết cùng thuộc nhóm thương hiệu ENO — website đó không còn là website công khai liên kết với chúng tôi',
+}
+const V5_NOTE: Para = LEGAL_AMENDMENT.immediate
   ? {
-      en: `Changes in force from ${AMENDED.inForceEn}: ${V4_CHANGES.en}. The previous wording (version ${V3}) is published at ${V3_PATHS.terms}.`,
-      vi: `Các thay đổi có hiệu lực từ ngày ${AMENDED.inForceVi}: ${V4_CHANGES.vi}. Nội dung trước sửa đổi (phiên bản ${V3}) được lưu tại ${V3_PATHS.terms}.`,
+      en: `Changes in force from ${AMENDED.inForceEn}: ${V5_CHANGES.en}. The previous wording (version ${V4}) is published at ${V4_PATHS.terms}.`,
+      vi: `Các thay đổi có hiệu lực từ ngày ${AMENDED.inForceVi}: ${V5_CHANGES.vi}. Nội dung trước sửa đổi (phiên bản ${V4}) được lưu tại ${V4_PATHS.terms}.`,
     }
   : {
-      en: `Changes published on ${AMENDED.publishedEn}, in force from ${AMENDED.inForceEn}: ${V4_CHANGES.en}. Until ${AMENDED.inForceEn} the previous wording (version ${V3}) applies; it is published at ${V3_PATHS.terms}.`,
-      vi: `Các thay đổi công bố ngày ${AMENDED.publishedVi}, có hiệu lực từ ngày ${AMENDED.inForceVi}: ${V4_CHANGES.vi}. Trước ngày ${AMENDED.inForceVi}, nội dung trước sửa đổi (phiên bản ${V3}) vẫn được áp dụng và được đăng tại ${V3_PATHS.terms}.`,
+      en: `Changes published on ${AMENDED.publishedEn}, in force from ${AMENDED.inForceEn}: ${V5_CHANGES.en}. Until ${AMENDED.inForceEn} the previous wording (version ${V4}) applies; it is published at ${V4_PATHS.terms}.`,
+      vi: `Các thay đổi công bố ngày ${AMENDED.publishedVi}, có hiệu lực từ ngày ${AMENDED.inForceVi}: ${V5_CHANGES.vi}. Trước ngày ${AMENDED.inForceVi}, nội dung trước sửa đổi (phiên bản ${V4}) vẫn được áp dụng và được đăng tại ${V4_PATHS.terms}.`,
     }
 
 const sections: Section[] = [
@@ -413,12 +436,9 @@ const sections: Section[] = [
       },
     ],
   },
-  {
-    id: 'related',
-    title: 'Related sites',
-    titleVi: 'Các website liên quan',
-    paras: [{ en: AFFILIATION.en, vi: AFFILIATION.vi }],
-  },
+  // ⛔ VERSION 5 (2026-11-29): the `related` section is gone — its one paragraph was AFFILIATION (eno.vn and eno.forum as
+  // related websites in the same brand family; owner: "remove eno.forum mentions from eno.vn everywhere"), and with it the
+  // services edition's cross-link to the marketplace under it. Version 4's wording is at /terms/v4 and the edit in V5_NOTE.
   {
     id: 'changes',
     title: 'Changes to these Terms, and contact',
@@ -445,6 +465,7 @@ const sections: Section[] = [
       },
       V3_NOTE,
       V4_NOTE,
+      V5_NOTE,
       {
         en: `Questions about these Terms: ${COMPANY.email}.`,
         vi: `Mọi câu hỏi về Điều khoản này xin gửi tới ${COMPANY.email}.`,
@@ -512,14 +533,6 @@ export default async function TermsPage({ params }: { params: Promise<{ lang: st
                 {vi && p.vi ? linkifyLegal(p.vi) : <LinkifiedTr text={p.en} />}
               </p>
             ))}
-            {s.id === 'related' && IS_SERVICES && MARKETPLACE_HOME ? (
-              <p className="text-base leading-relaxed text-body">
-                <Tr text="The classifieds side of the brand has its own site, with its own operator details, terms and privacy policy:" />{' '}
-                <a href={MARKETPLACE_HOME.href} rel={CROSS_SITE_REL} className="font-semibold text-accent-foreground hover:underline">
-                  <Tr text={MARKETPLACE_HOME.labelEn} />
-                </a>
-              </p>
-            ) : null}
           </div>
         </ContentSection>
       ))}

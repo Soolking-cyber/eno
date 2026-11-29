@@ -7,7 +7,7 @@ import { Bilingual } from '@/components/marketplace/bilingual'
 import { CookieSettingsButton } from '@/components/marketplace/cookie-settings-button'
 import { LegalLanguageNote } from '@/components/legal/legal-language-note'
 import { LegalTable, LegalText, type LegalCopy } from '@/components/legal/legal-text'
-import { AFFILIATION, COMPANY, PDP_DOSSIERS_FILED } from '@/lib/site-legal'
+import { COMPANY, PDP_DOSSIERS_FILED } from '@/lib/site-legal'
 import { appReviewGate } from '@/lib/app-review-gates'
 import { LEGAL_AMENDMENT, dateEn, dateVi } from '@/lib/compliance/legal-amendment'
 import { PRIVACY_TEXT_PUBLISHED } from '@/lib/compliance/privacy-updated'
@@ -604,7 +604,9 @@ const SECTIONS: Section[] = [
         vi: `Bên kiểm soát dữ liệu cá nhân — bên quyết định mục đích và cách thức xử lý dữ liệu của bạn — là ${COMPANY.name}, ${COMPANY.address}. Chúng tôi xác nhận đã nhận mọi yêu cầu liên quan đến dữ liệu cá nhân của bạn trong vòng 2 ngày làm việc.`,
       },
       CONTACT,
-      { en: AFFILIATION.en, vi: AFFILIATION.vi },
+      // ⛔ THE AFFILIATION PARAGRAPH IS GONE (2026-11-29, the Terms' version 5 — owner: "remove eno.forum mentions from eno.vn
+      // everywhere"): AFFILIATION (site-legal.ts) named eno.vn and eno.forum as related websites in the same brand family.
+      // The archived Terms and Quy chế still print it; this policy has no archive, its "Last updated" says when it changed.
       ...(IS_SERVICES ? PRIVACY_SERVICES_CONTROLLER : []),
     ],
   },
@@ -1267,6 +1269,10 @@ const LABELLED = new Set(['what-we-collect', 'automated'])
  * now heads the AI recipients row, with Google (Gemini) behind it, and every paragraph that named Gemini as the model says
  * so. OUTSIDE an amendment (the Terms and the Quy chế name no AI provider), so PRIVACY_TEXT_PUBLISHED alone dates it
  * (2026-11-26, privacy-updated.ts), immediate — no notice window, no announcement, no consent re-asked.
+ * ⛔ AND THE TERMS' VERSION 5 (2026-11-29 — owner: "remove eno.forum mentions from eno.vn everywhere"; immediate, asked:
+ * "Immediately (Recommended)"): the affiliation paragraph (AFFILIATION) leaves "Who is responsible for your data", on both
+ * editions. It ships in the deploy that publishes that amendment, so LEGAL_AMENDMENT.published dates it, and the same
+ * commit re-dates PRIVACY_TEXT_PUBLISHED to that day (privacy-updated.ts), so the two dates agree — re-date them together.
  */
 // ISO dates compare as strings.
 const LAST_UPDATED_ON = LEGAL_AMENDMENT.published > PRIVACY_TEXT_PUBLISHED ? LEGAL_AMENDMENT.published : PRIVACY_TEXT_PUBLISHED

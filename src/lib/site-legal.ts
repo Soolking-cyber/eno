@@ -222,6 +222,15 @@ export const OPERATOR_REGISTERED = COMPANY.registered
  * HOW THE TWO SITES RELATE — the disclosed-affiliation statement, for the disclosure page and both
  * footers.
  *
+ * ⛔ NO LONGER ON ANY CURRENT eno.vn PAGE (owner, 2026-11-29: "remove eno.forum mentions from eno.vn everywhere no more
+ * eno.forum it hosts our internal tool reach app"). /terms (its `related` section — the Terms' version 5), /regulations
+ * (Article 2 — the Quy chế's version 7) and /privacy dropped it in one immediate amendment (LEGAL_AMENDMENT,
+ * REGULATIONS_AMENDMENT, 2026-11-29); /about and the article colophon had dropped it the same day (abffa5d37). It is read
+ * now ONLY by the ARCHIVED legal texts — /terms/v1–v4 and /regulations/v1–v6, which print it as they printed it — and by
+ * the services edition (CrossSitePromo's short line), which is no longer built (2026-11-26).
+ * ⛔ SO DO NOT EDIT OR DELETE ITS WORDS: an archive reads them live, and a change here rewrites what every archived version
+ * said. A new text that needs a sentence about eno.forum gets its own constant.
+ *
  * ⚠️ THE ONE THING THIS MAY NOT SAY IS "UNRELATED". eno.vn and eno.forum are built from one
  * codebase, share a brand and (today) a pending operator, and cross-link. Claiming independence
  * would be false, and a false disclosure is worse than none. The honest and legally useful framing
@@ -254,6 +263,9 @@ export const AFFILIATION = {
  * Quy chế its own, {@link REGULATIONS_VERSION}.)
  *
  * ⚠️ IT IS NOT NECESSARILY THE VERSION IN FORCE, AND NOTHING THAT RECORDS AN ACCEPTANCE MAY READ IT.
+ * '5' (2026-11-29) withdraws the `related` section — AFFILIATION, the paragraph naming eno.vn and eno.forum as related
+ * websites (owner: "remove eno.forum mentions from eno.vn everywhere"; the `changes` note lists the edit), archived version
+ * 4 at /terms/v4.
  * '4' (2026-11-25) withdraws the renters' free availability check from the `linked` section (the feature was removed —
  * owner: "update legal pages no need to warn users"; the `changes` note lists the edit), archived version 3 at /terms/v3.
  * '3' is the App Store Guideline 1.2 amendment (decision D8: zero tolerance for objectionable content and
@@ -266,9 +278,11 @@ export const AFFILIATION = {
  * before a change takes effect (Quy chế Article 15, Terms "Changes"); until that instant
  * {@link TOS_PREVIOUS_VERSION} governs, and {@link tosVersionInForce} is what says which one.
  *
- * ⛔ VERSION 4 IS IMMEDIATE (owner, 2026-11-25 — published and in force 25/11/2026): from midnight Vietnam time
- * on 25/11 tosVersionInForce() is '4' and onboarding stamps '4'; there is no window, no strip and no bell notice
- * (an amendment with a window would show version 3 until its inForce — the tests keep that path on a fixture).
+ * ⛔ VERSION 5 IS IMMEDIATE (owner, 2026-11-29, asked: "Immediately (Recommended)" — published and in force 29/11/2026):
+ * from midnight Vietnam time on 29/11 tosVersionInForce() is '5' and onboarding stamps '5'; there is no window, no strip
+ * and no bell notice (an amendment with a window would show version 4 until its inForce — the tests keep that path on a
+ * fixture). Version 4 was immediate too (owner, 2026-11-25 — published and in force 25/11/2026); its dates are literals in
+ * legal-archive.ts (TERMS_V3_SUPERSEDED_BY) since version 5 re-used the record.
  * Version 3 was immediate too (owner, 2026-10-07 — published and in force 07/10/2026); its dates are literals in
  * legal-archive.ts (TERMS_V2_SUPERSEDED_BY) since version 4 re-used the record.
  * Version 2 had none either — an IMMEDIATE amendment (owner, 2026-10-01: "just change now we dont have users so its
@@ -291,10 +305,10 @@ export const AFFILIATION = {
  * backdate the in-force date to "now" to make a diff tidy — the gap is the whole point; only the owner can
  * waive it for a specific amendment, by `immediate: true`.
  */
-export const TOS_VERSION = '4'
+export const TOS_VERSION = '5'
 
 /** The version in force until {@link TOS_VERSION} takes effect. */
-export const TOS_PREVIOUS_VERSION = '3'
+export const TOS_PREVIOUS_VERSION = '4'
 
 /**
  * The NEWEST published version of the Quy chế (/regulations) — its OWN number since the Quy chế-only
@@ -305,6 +319,8 @@ export const TOS_PREVIOUS_VERSION = '3'
  * their fees in Articles 1, 3, 7, 8, 10, 11 and 14 (immediate, owner: "all take effect once we deploy"); version 4 is
  * archived at /regulations/v4. '6' since 2026-11-25: Article 7's free availability check withdrawn, in the same deploy as the
  * Terms' version 4 (immediate, owner: "update legal pages no need to warn users"); version 5 is archived at /regulations/v5.
+ * '7' since 2026-11-29: Article 2's affiliation paragraph (AFFILIATION, naming eno.forum) withdrawn, in the same deploy as
+ * the Terms' version 5 (immediate, owner, asked: "Immediately (Recommended)"); version 6 is archived at /regulations/v6.
  * Published and in force on REGULATIONS_AMENDMENT's dates (src/lib/compliance/legal-amendment.ts); the
  * previous version is archived at /regulations/v{@link REGULATIONS_PREVIOUS_VERSION}.
  *
@@ -317,10 +333,10 @@ export const TOS_PREVIOUS_VERSION = '3'
  * dates into legal-archive.ts (legal-archive.test.ts says which), and set REGULATIONS_AMENDMENT's dates on
  * the DEPLOY day. If the Terms change in the same amendment, TOS_VERSION and LEGAL_AMENDMENT move too.
  */
-export const REGULATIONS_VERSION = '6'
+export const REGULATIONS_VERSION = '7'
 
 /** The Quy chế version {@link REGULATIONS_VERSION} replaced — archived, and linked from /regulations' META. */
-export const REGULATIONS_PREVIOUS_VERSION = '5'
+export const REGULATIONS_PREVIOUS_VERSION = '6'
 
 /**
  * The instant {@link TOS_VERSION} takes effect — MIDNIGHT IN VIETNAM on LEGAL_AMENDMENT.inForce,
@@ -360,7 +376,7 @@ const TOS_PUBLISHED_AT = Date.parse(`${LEGAL_AMENDMENT.published}T00:00:00+07:00
 
 /**
  * True while {@link TOS_VERSION} is published but not yet binding — the notice window, [published,
- * inForce) in Vietnam time. EMPTY for an immediate amendment — version 4's (the two instants coincide); before the publication day there is nothing published to give notice of.
+ * inForce) in Vietnam time. EMPTY for an immediate amendment — version 5's (the two instants coincide); before the publication day there is nothing published to give notice of.
  */
 export function tosInNoticeWindow(now: Date = new Date()): boolean {
   const t = now.getTime()

@@ -278,8 +278,15 @@
  * moves — the Terms and the Quy chế name no AI provider. NOT a legal amendment: no LEGAL_AMENDMENT_IMMEDIATE ack — the
  * gate publishes this date only on that Vietnamese day (PRIVACY_TEXT_ACK otherwise). ⛔ THE PLANNED DAY: re-date it to the
  * day the deploy that carries it runs, then retake the fingerprint.
+ * And 2026-11-29, eno.forum off eno.vn (owner, 2026-11-29: "remove eno.forum mentions from eno.vn everywhere no more eno.forum
+ * it hosts our internal tool reach app"): the affiliation paragraph (AFFILIATION — eno.vn and eno.forum as related websites
+ * in the same brand family) leaves "Who is responsible for your data", on both editions. That change is PART OF A LEGAL
+ * AMENDMENT — the Terms' version 5 and the Quy chế's version 7, immediate (owner, asked: "Immediately (Recommended)") — so
+ * LEGAL_AMENDMENT.published dates it too (privacy/page.tsx prints the later of the two). Both say 2026-11-29: ⛔ if the
+ * deploy slips, re-date this AND LEGAL_AMENDMENT / REGULATIONS_AMENDMENT (legal-amendment.ts) to the same day; the deploy
+ * runs with LEGAL_AMENDMENT_IMMEDIATE=<that day>.
  */
-export const PRIVACY_TEXT_PUBLISHED: string = '2026-11-26'
+export const PRIVACY_TEXT_PUBLISHED: string = '2026-11-29'
 
 /**
  * ⛔ THE TEXT THAT DATE DATES — a fingerprint of /privacy as rendered (both editions, English and Vietnamese), checked
@@ -289,5 +296,7 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-11-26'
  * fingerprint the failure prints here, in the same commit.
  */
 // 2026-11-26 again (same day): the closing section's contact said in its own sentence (CONTACT_CLOSING, privacy/page.tsx) —
-// the identical paragraph printed twice was Seobility's duplicate paragraph; same contact details. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = '8d3d1258804badf3'
+// the identical paragraph printed twice was Seobility's duplicate paragraph; same contact details. Retaken then.
+// 2026-11-29: the affiliation paragraph (AFFILIATION, naming eno.forum) left "Who is responsible for your data" — the Terms'
+// version 5, dated above. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = 'ddc1bc23292b0ff1'

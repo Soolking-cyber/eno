@@ -70,51 +70,52 @@ describe('the affiliation statement', () => {
 const inVietnam = (isoLocal: string) => new Date(`${isoLocal}+07:00`)
 
 /**
- * ⛔ VERSION 4 — the renters' free availability check withdrawn — IS IN FORCE FROM ITS PUBLICATION DAY: AN IMMEDIATE
- * AMENDMENT (owner, 2026-11-25: "update legal pages no need to warn users" — the 2026-10-01 and 2026-10-07 precedents).
- * These pin it against the real LEGAL_AMENDMENT. Version 3 (App Store Guideline 1.2, immediate on 07/10/2026) is the
- * version it replaced; the window machinery is pinned on a fixture further down.
+ * ⛔ VERSION 5 — the `related` section, which named eno.forum, withdrawn — IS IN FORCE FROM ITS PUBLICATION DAY: AN
+ * IMMEDIATE AMENDMENT (owner, 2026-11-29, asked: "Immediately (Recommended)" — the 2026-10-01, 2026-10-07 and 2026-11-25
+ * precedents). These pin it against the real LEGAL_AMENDMENT. Version 4 (the availability check withdrawn, immediate on
+ * 25/11/2026) is the version it replaced; the window machinery is pinned on a fixture further down.
  */
-describe('version 4, in force from its publication day', () => {
+describe('version 5, in force from its publication day', () => {
   it('has a newer version and the one it replaced, published and in force the same day', () => {
-    expect(TOS_VERSION).toBe('4')
-    expect(TOS_PREVIOUS_VERSION).toBe('3')
+    expect(TOS_VERSION).toBe('5')
+    expect(TOS_PREVIOUS_VERSION).toBe('4')
     expect(LEGAL_AMENDMENT.immediate).toBe(true)
-    expect(LEGAL_AMENDMENT.published).toBe('2026-11-25')
+    expect(LEGAL_AMENDMENT.published).toBe('2026-11-29')
     expect(LEGAL_AMENDMENT.inForce).toBe(LEGAL_AMENDMENT.published)
   })
 
-  it('takes effect at midnight in Vietnam on 25/11/2026 — 17:00 UTC the day before', () => {
-    expect(TOS_EFFECTIVE_AT).toBe(Date.parse('2026-11-25T00:00:00+07:00'))
-    expect(new Date(TOS_EFFECTIVE_AT).toISOString()).toBe('2026-11-24T17:00:00.000Z')
+  it('takes effect at midnight in Vietnam on 29/11/2026 — 17:00 UTC the day before', () => {
+    expect(TOS_EFFECTIVE_AT).toBe(Date.parse('2026-11-29T00:00:00+07:00'))
+    expect(new Date(TOS_EFFECTIVE_AT).toISOString()).toBe('2026-11-28T17:00:00.000Z')
   })
 
-  it('is the version in force all of 25/11 and from then on', () => {
-    for (const at of ['2026-11-25T00:00:00', '2026-11-25T18:00:00', '2026-11-30T23:59:59', '2026-12-01T00:00:00', '2027-06-01T00:00:00']) {
-      expect(tosVersionInForce(inVietnam(at)), at).toBe('4')
+  it('is the version in force all of 29/11 and from then on', () => {
+    for (const at of ['2026-11-29T00:00:00', '2026-11-29T18:00:00', '2026-12-04T23:59:59', '2026-12-05T00:00:00', '2027-06-01T00:00:00']) {
+      expect(tosVersionInForce(inVietnam(at)), at).toBe('5')
     }
-    // Version 3 — in force from 07/10/2026 — up to the last instant of 24/11.
-    for (const at of ['2026-10-07T18:00:00', '2026-11-24T23:59:59']) expect(tosVersionInForce(inVietnam(at)), at).toBe('3')
-    expect(tosVersionInForce(new Date(TOS_EFFECTIVE_AT - 1))).toBe('3')
+    // Version 4 — in force from 25/11/2026 — up to the last instant of 28/11.
+    for (const at of ['2026-11-25T18:00:00', '2026-11-28T23:59:59']) expect(tosVersionInForce(inVietnam(at)), at).toBe('4')
+    expect(tosVersionInForce(new Date(TOS_EFFECTIVE_AT - 1))).toBe('4')
   })
 
   it('has no notice window at any instant', () => {
-    for (const at of ['2026-11-24T23:59:59', '2026-11-25T00:00:00', '2026-11-25T18:00:00', '2026-11-28T12:00:00', '2026-11-30T23:59:59', '2026-12-01T00:00:00']) {
+    for (const at of ['2026-11-28T23:59:59', '2026-11-29T00:00:00', '2026-11-29T18:00:00', '2026-12-02T12:00:00', '2026-12-04T23:59:59', '2026-12-05T00:00:00']) {
       expect(tosInNoticeWindow(inVietnam(at)), at).toBe(false)
     }
     expect(tosInNoticeWindow(new Date('nonsense'))).toBe(false)
   })
 
-  it('stamps version 4 on acceptance from 25/11, and re-stamps an account that accepted version 3, 2 or 1', () => {
-    const now = inVietnam('2026-11-25T18:30:00')
-    expect(tosAcceptanceStamp(null, now)).toEqual({ tosAcceptedAt: now, tosVersion: '4' })
-    expect(tosAcceptanceStamp('3', now)).toEqual({ tosAcceptedAt: now, tosVersion: '4' })
-    expect(tosAcceptanceStamp('2', now)).toEqual({ tosAcceptedAt: now, tosVersion: '4' })
-    expect(tosAcceptanceStamp('1', now)).toEqual({ tosAcceptedAt: now, tosVersion: '4' })
-    expect(tosAcceptanceStamp('4', now)).toEqual({})
-    // …and version 3 one millisecond before the instant.
+  it('stamps version 5 on acceptance from 29/11, and re-stamps an account that accepted version 4, 3, 2 or 1', () => {
+    const now = inVietnam('2026-11-29T18:30:00')
+    expect(tosAcceptanceStamp(null, now)).toEqual({ tosAcceptedAt: now, tosVersion: '5' })
+    expect(tosAcceptanceStamp('4', now)).toEqual({ tosAcceptedAt: now, tosVersion: '5' })
+    expect(tosAcceptanceStamp('3', now)).toEqual({ tosAcceptedAt: now, tosVersion: '5' })
+    expect(tosAcceptanceStamp('2', now)).toEqual({ tosAcceptedAt: now, tosVersion: '5' })
+    expect(tosAcceptanceStamp('1', now)).toEqual({ tosAcceptedAt: now, tosVersion: '5' })
+    expect(tosAcceptanceStamp('5', now)).toEqual({})
+    // …and version 4 one millisecond before the instant.
     const before = new Date(TOS_EFFECTIVE_AT - 1)
-    expect(tosAcceptanceStamp(null, before)).toEqual({ tosAcceptedAt: before, tosVersion: '3' })
+    expect(tosAcceptanceStamp(null, before)).toEqual({ tosAcceptedAt: before, tosVersion: '4' })
   })
 })
 

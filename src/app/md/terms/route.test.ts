@@ -34,16 +34,24 @@ afterEach(() => {
 })
 
 describe('/terms as markdown', () => {
-  // ⛔ The Terms' version 4 (the renters' free availability check withdrawn) is an IMMEDIATE amendment (owner, 2026-11-25:
-  // "update legal pages no need to warn users"): in force from midnight Vietnam time on 25/11/2026, its publication day.
-  it('names version 4 as in force since 25 November 2026 and links the version it replaced', async () => {
-    expect(TOS_VERSION).toBe('4')
-    for (const at of ['2026-11-25T00:00:00+07:00', '2026-11-25T18:00:00+07:00', '2026-12-01T00:00:00+07:00']) {
+  // ⛔ The Terms' version 5 (the `related` section, which named eno.forum, withdrawn) is an IMMEDIATE amendment (owner,
+  // 2026-11-29, asked: "Immediately (Recommended)"): in force from midnight Vietnam time on 29/11/2026, its publication day.
+  it('names version 5 as in force since 29 November 2026 and links the version it replaced', async () => {
+    expect(TOS_VERSION).toBe('5')
+    for (const at of ['2026-11-29T00:00:00+07:00', '2026-11-29T18:00:00+07:00', '2026-12-05T00:00:00+07:00']) {
       const md = await markdownAt(Date.parse(at))
-      expect(md, at).toContain(`Version in force: ${TOS_VERSION}, since 25 November 2026. The previous version, ${TOS_PREVIOUS_VERSION}, is published at https://eno.vn/terms/v${TOS_PREVIOUS_VERSION}.\n`)
-      expect(md, at).toContain('https://eno.vn/terms/v3.')
+      expect(md, at).toContain(`Version in force: ${TOS_VERSION}, since 29 November 2026. The previous version, ${TOS_PREVIOUS_VERSION}, is published at https://eno.vn/terms/v${TOS_PREVIOUS_VERSION}.\n`)
+      expect(md, at).toContain('https://eno.vn/terms/v4.')
       expect(md, at).not.toMatch(/takes effect on|remains in force/)
     }
+  })
+
+  // ⛔ Version 5 removed the `related` section (owner, 2026-11-29: "remove eno.forum mentions from eno.vn everywhere"): the
+  // summary's list of what the full Terms cover follows the page, and names no other site.
+  it('no longer lists related sites among the subjects, and names no eno.forum', async () => {
+    const md = await markdownAt(TOS_EFFECTIVE_AT)
+    expect(md).toContain('suspension and termination · governing law and disputes · how changes are announced.')
+    expect(md).not.toMatch(/related sites|eno\.forum/i)
   })
 
   it('names the new version from the in-force instant', async () => {

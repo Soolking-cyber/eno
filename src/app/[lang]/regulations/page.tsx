@@ -14,12 +14,12 @@ import { withShare } from '@/lib/site-identity'
 import { IS_MARKETPLACE, IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { ContentPage, ContentSection } from '@/components/marketplace/content-page'
 import { linkifyLegal } from '@/components/marketplace/legal-linkify'
-import { AFFILIATION, COMPANY, OPERATOR_REGISTERED, PRELAUNCH, REGULATIONS_PREVIOUS_VERSION, REGULATIONS_VERSION } from '@/lib/site-legal'
+import { COMPANY, OPERATOR_REGISTERED, PRELAUNCH, REGULATIONS_PREVIOUS_VERSION, REGULATIONS_VERSION } from '@/lib/site-legal'
 import { PROVIDER_OF_RECORD } from '@/lib/visa-provider'
 import { LEGAL_BASIS } from '@/lib/compliance/legal-basis'
 import { FEED_DIVERSITY_WINDOW } from '@/lib/feed-diversity'
 import { PROHIBITED_AMENDED, PROHIBITED_AMENDMENT, REGULATIONS_AMENDED, REGULATIONS_AMENDMENT } from '@/lib/compliance/legal-amendment'
-import { V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V2_SUPERSEDED, V3, V3_PATHS, V3_SUPERSEDED, V4, V4_PATHS, V4_SUPERSEDED, V5, V5_PATHS, V5_SUPERSEDED, archivedPath } from '@/lib/compliance/legal-archive'
+import { V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V2_SUPERSEDED, V3, V3_PATHS, V3_SUPERSEDED, V4, V4_PATHS, V4_SUPERSEDED, V5, V5_PATHS, V5_SUPERSEDED, V6, V6_PATHS, V6_SUPERSEDED, archivedPath } from '@/lib/compliance/legal-archive'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 /**
@@ -44,10 +44,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
  * LEGAL_AMENDMENT on 2026-10-07 — a Terms-only amendment that changed nothing here) — and the version numbers
  * from REGULATIONS_VERSION / REGULATIONS_PREVIOUS_VERSION (site-legal.ts), never TOS_VERSION: the Terms
  * count their own versions.
- * ⚠️ AND TWICE IN 2026-11: version 5 (03/11/2026 — partner services and their fees, eno.vn only) and version 6 (2026-11-25 —
- * Article 7's free availability check withdrawn, both editions, in the same deploy as the Terms' version 4), both
- * owner-decided exceptions (`immediate`) too. Version 6's dates are REGULATIONS_AMENDMENT's (META directly, its Article 17
- * entry through legal-archive.ts V5_SUPERSEDED); version 5's and version 4's are literals now (V4_SUPERSEDED, V3_SUPERSEDED).
+ * ⚠️ AND THREE TIMES IN 2026-11: version 5 (03/11/2026 — partner services and their fees, eno.vn only), version 6 (25/11/2026
+ * — Article 7's free availability check withdrawn, both editions, in the same deploy as the Terms' version 4) and version 7
+ * (2026-11-29 — Article 2's affiliation paragraph naming eno.forum withdrawn, both editions, in the same deploy as the Terms'
+ * version 5), all owner-decided exceptions (`immediate`) too. Version 7's dates are REGULATIONS_AMENDMENT's (META directly,
+ * its Article 17 entry through legal-archive.ts V6_SUPERSEDED); version 6's, 5's and 4's are literals now (V5_SUPERSEDED,
+ * V4_SUPERSEDED, V3_SUPERSEDED).
  * By default `published` = the real deploy day and in force ≥ 6 calendar days later, because the 5-day
  * notice (Article 15) does not count the publication day; Article 15 still promises that notice for
  * every future amendment.
@@ -144,8 +146,8 @@ const INTRO: Para = {
 // the Quy chế's own; TOS_VERSION is the Terms' (it reads '3' since the Terms' own, Terms-only version 3 of
 // 2026-10-07 — the same number, a different amendment).
 // The version line names the document as the H1 does (Seobility, crawl 10: the H1's "Operating" was in no text — 2026-11-26).
-// ⛔ THE ARTICLES' TABLES ARE NOT TOUCHED FOR SEOBILITY: their repeated deadline/fee cells are binding text of version 6, and
-// merging rows is an amendment (Article 17's notice), not a presentation change (commit gate 2026-11-26).
+// ⛔ THE ARTICLES' TABLES ARE NOT TOUCHED FOR SEOBILITY: their repeated deadline/fee cells are binding text (of version 6 then,
+// version 7 now), and merging rows is an amendment (Article 17's notice), not a presentation change (commit gate 2026-11-26).
 const META: Para = REGULATIONS_AMENDMENT.immediate
   ? {
       vi: `Quy chế hoạt động, phiên bản ${REGULATIONS_VERSION}, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi} (xem Điều 17). Phiên bản trước được lưu tại ${archivedPath('regulations', REGULATIONS_PREVIOUS_VERSION)}. Bản tiếng Việt là bản có giá trị pháp lý; bản tiếng Anh là bản dịch tham khảo. Mọi sửa đổi được công bố trên sàn ít nhất 5 ngày trước ngày có hiệu lực.`,
@@ -360,6 +362,22 @@ const CHANGES_V6: Para[] = [
   },
 ]
 
+/**
+ * VERSION 7's entry (owner, 2026-11-29: "remove eno.forum mentions from eno.vn everywhere no more eno.forum it hosts our
+ * internal tool reach app"). Same rule as the lists above: one item per substantive edit, saying what the text now says and
+ * what it said before. ⛔ BOTH EDITIONS: Article 2 printed AFFILIATION on eno.vn and eno.forum alike, so this entry renders
+ * on both. ⛔ IT NAMES NO DOMAIN — "another website", "that website": the owner's word is "no more eno.forum" on eno.vn,
+ * and Article 17 is part of the live text. The words removed, the domain included, are at /regulations/v6. The "it
+ * previously said" part restates all three of AFFILIATION's sentences (the relationship, each site answering for its own
+ * domain, a licensed partner as the provider of record) — the whole paragraph went.
+ */
+const CHANGES_V7: Para[] = [
+  {
+    vi: `sửa đổi Điều 2: bỏ đoạn về website liên kết cùng thuộc nhóm thương hiệu ENO — website đó không còn là website công khai liên kết với sàn (trước đây ghi là ${S} và một website khác là hai website liên kết, cùng thuộc nhóm thương hiệu ENO; mỗi website công bố thông tin đơn vị vận hành, điều khoản và thông báo pháp lý riêng, và chỉ chịu trách nhiệm đối với các dịch vụ được cung cấp trên tên miền của mình; dịch vụ do đối tác thứ ba có giấy phép cung cấp thì đối tác đó được nêu rõ tại trang cung cấp dịch vụ và là bên chịu trách nhiệm cung cấp dịch vụ, website chỉ đóng vai trò nền tảng trung gian)`,
+    en: `amend Article 2: remove the paragraph on a related website in the same ENO brand family — that website is no longer a public sister site of the platform (it previously said that ${S} and another website are related websites in the same ENO brand family; that each publishes its own operator details, terms and legal notices and is responsible only for the services offered on its own domain; and that where a service is provided by a licensed third-party partner, that partner is identified on the page offering it and is the provider of record, the site acting as an intermediary platform)`,
+  },
+]
+
 const numbered = (changes: Para[], lang: 'vi' | 'en') => changes.map((c, i) => `(${i + 1}) ${c[lang]}`).join('; ')
 
 const ARTICLES: Article[] = [
@@ -455,7 +473,9 @@ const ARTICLES: Article[] = [
         vi: `Địa chỉ liên hệ trên đây đồng thời là đầu mối tiếp nhận yêu cầu của người sử dụng và của cơ quan nhà nước có thẩm quyền (quản lý thị trường, thuế, công an). Yêu cầu gỡ bỏ nội dung vi phạm của cơ quan nhà nước có thẩm quyền được thực hiện trong vòng 24 giờ kể từ khi nhận được yêu cầu.`,
         en: `The contact details above are also the designated point of contact for users and for competent state authorities (market surveillance, tax, public security). A lawful request from a competent authority to remove infringing content is actioned within 24 hours of receipt.`,
       },
-      { vi: AFFILIATION.vi, en: AFFILIATION.en },
+      // ⛔ VERSION 7 (2026-11-29): the affiliation paragraph (AFFILIATION, site-legal.ts — eno.vn and eno.forum as related
+      // websites in the same brand family) is gone; owner: "remove eno.forum mentions from eno.vn everywhere" — eno.forum
+      // hosts an internal tool now. Version 6's wording is at /regulations/v6 and the edit in Article 17 (CHANGES_V7).
     ],
   },
   {
@@ -1046,11 +1066,17 @@ const ARTICLES: Article[] = [
             en: `Version 5 published on and in force from ${V4_SUPERSEDED.inForceEn}; the text at ${S} is unchanged from version ${V4}, archived at ${V4_PATHS.regulations}.`,
           },
       // VERSION 6's entry (owner, 2026-11-25) — immediate: "update legal pages no need to warn users", so one date. BOTH
-      // editions (CHANGES_V6). Dated through V5_SUPERSEDED: REGULATIONS_AMENDMENT's dates today, a literal once a version 7
-      // re-uses that record (legal-archive.test.ts).
+      // editions (CHANGES_V6). Dated through V5_SUPERSEDED: a literal 25/11/2026 since version 7 re-used REGULATIONS_AMENDMENT.
       {
         vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V5_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V5}) được lưu tại ${V5_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V6, 'vi')}.`,
         en: `Amendments published on and in force from ${V5_SUPERSEDED.inForceEn}; the previous text (version ${V5}) is archived at ${V5_PATHS.regulations}. They: ${numbered(CHANGES_V6, 'en')}.`,
+      },
+      // VERSION 7's entry (owner, 2026-11-29) — immediate: asked, "Immediately (Recommended)", so one date. BOTH editions
+      // (CHANGES_V7). Dated through V6_SUPERSEDED: REGULATIONS_AMENDMENT's dates today, a literal once a version 8 re-uses
+      // that record (legal-archive.test.ts).
+      {
+        vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V6_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V6}) được lưu tại ${V6_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V7, 'vi')}.`,
+        en: `Amendments published on and in force from ${V6_SUPERSEDED.inForceEn}; the previous text (version ${V6}) is archived at ${V6_PATHS.regulations}. They: ${numbered(CHANGES_V7, 'en')}.`,
       },
     ],
   },
@@ -1108,8 +1134,8 @@ export default function RegulationsPage() {
       title="Quy chế hoạt động (Operating Regulations)"
       meta={
         <div className="mt-3 max-w-[70ch] space-y-1">
-          {/* Linkified: META names where the previous version is published (/regulations/v5 since
-              version 6 — the version in force during a notice window, if an amendment has one), and
+          {/* Linkified: META names where the previous version is published (/regulations/v6 since
+              version 7 — the version in force during a notice window, if an amendment has one), and
               Article 15 promises the version in force is always one step away. */}
           <p className="text-sm text-ink-4" lang="vi">{linkifyLegal(META.vi)}</p>
           <p className="text-sm text-ink-4" lang="en">{linkifyLegal(META.en)}</p>

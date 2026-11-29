@@ -30,6 +30,12 @@
 // warn users"): src/app/[lang]/terms/v3 — every acceptance from 07/10/2026 until version 4's in-force instant names
 // version 3 — and src/app/[lang]/regulations/v5, the Quy chế in force from 03/11/2026 until that day. Permanently, like
 // the others.
+// ⚠️ THE TERMS' VERSION 4 IS ARCHIVED SINCE THE TERMS' VERSION 5, AND THE QUY CHẾ'S VERSION 6 SINCE ITS VERSION 7 (2026-11-29 —
+// one deploy, two records: the affiliation paragraph naming eno.forum as a related site withdrawn from the Terms (their
+// `related` section), the Quy chế's Article 2 and /privacy; IMMEDIATE by the owner's decision, asked: "Immediately
+// (Recommended)"): src/app/[lang]/terms/v4 — every acceptance from 25/11/2026 until version 5's in-force instant names
+// version 4 — and src/app/[lang]/regulations/v6, the Quy chế in force from 25/11/2026 until that day. Permanently, like
+// the others. Both still print that paragraph: AFFILIATION (site-legal.ts) keeps its words for every archive that reads it.
 // ⚠️ THE TWO DOCUMENTS' VERSION NUMBERS PARTED AT 2: the Terms' version 3 (TERMS_V2_SUPERSEDED_BY, LEGAL_AMENDMENT)
 // and the Quy chế's version 3 (V2_SUPERSEDED_BY, REGULATIONS_AMENDMENT) are different amendments on different
 // days. Never read one's record for the other.
@@ -46,7 +52,10 @@
 //   · TERMS_V2_SUPERSEDED_BY — LITERALS since the Terms' version 4 re-used LEGAL_AMENDMENT (2026-11-25): version 3's real
 //     dates, published and in force 07/10/2026 (immediate). They also date version 3's note in /terms' change log and the
 //     header of the /terms/v3 archive;
-//   · TERMS_V3_SUPERSEDED_BY borrows LEGAL_AMENDMENT while TOS_VERSION is '4';
+//   · TERMS_V3_SUPERSEDED_BY — LITERALS since the Terms' version 5 re-used LEGAL_AMENDMENT (2026-11-29): version 4's real
+//     dates, published and in force 25/11/2026 (immediate). They also date version 4's note in /terms' change log and the
+//     header of the /terms/v4 archive;
+//   · TERMS_V4_SUPERSEDED_BY borrows LEGAL_AMENDMENT while TOS_VERSION is '5';
 //   · V2_SUPERSEDED_BY — LITERALS since the Quy chế's version 4 re-used REGULATIONS_AMENDMENT (2026-10-29): version
 //     3's real dates, published and in force 05/10/2026 (immediate). They also date version 3's Article 17 entry on
 //     the live page and in the v3 archive;
@@ -54,7 +63,9 @@
 //     real dates, published and in force 29/10/2026 (immediate). They also date version 4's Article 17 entry;
 //   · V4_SUPERSEDED_BY — LITERALS since the Quy chế's version 6 re-used REGULATIONS_AMENDMENT (2026-11-25): version 5's
 //     real dates, published and in force 03/11/2026 (immediate). They also date version 5's Article 17 entry;
-//   · V5_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '6'.
+//   · V5_SUPERSEDED_BY — LITERALS since the Quy chế's version 7 re-used REGULATIONS_AMENDMENT (2026-11-29): version 6's
+//     real dates, published and in force 25/11/2026 (immediate). They also date version 6's Article 17 entry;
+//   · V6_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '7'.
 
 import { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT, dateEn, dateVi } from './legal-amendment'
 
@@ -146,13 +157,14 @@ export const V3_PATHS = { terms: archivedPath('terms', V3), regulations: archive
 
 /**
  * The amendment that replaced the TERMS' version 3: the Terms' version 4 (the renters' free availability check withdrawn
- * from the `linked` section; owner, 2026-11-25). Not V3_SUPERSEDED_BY, which is the Quy chế's. See the ⛔ above before
- * touching LEGAL_AMENDMENT.
+ * from the `linked` section; owner, 2026-11-25), an immediate amendment, published and in force 25/11/2026. Not
+ * V3_SUPERSEDED_BY, which is the Quy chế's. ⛔ LITERALS: LEGAL_AMENDMENT moved on to the Terms' version 5 (see the ⛔
+ * above); these are the days version 4 really shipped and took effect, and they never change again.
  */
 export const TERMS_V3_SUPERSEDED_BY = {
   version: '4',
-  published: LEGAL_AMENDMENT.published,
-  inForce: LEGAL_AMENDMENT.inForce,
+  published: '2026-11-25',
+  inForce: '2026-11-25',
 } as const
 
 export const TERMS_V3_SUPERSEDED = {
@@ -179,11 +191,32 @@ export const V3_SUPERSEDED = {
   inForceEn: dateEn(V3_SUPERSEDED_BY.inForce),
 } as const
 
-/** The Quy chế's version 4 — a literal for the same reason as V1, V2 and V3. */
+/** Version 4's number — a literal for the same reason as V1 to V3 (TOS_PREVIOUS_VERSION and REGULATIONS_PREVIOUS_VERSION move on). */
 export const V4 = '4'
 
-/** Where the Quy chế's version 4 is published. */
-export const V4_PATHS = { regulations: archivedPath('regulations', V4) } as const
+/**
+ * Where version 4 of each document is published. The Terms' version 4 is archived since the Terms' version 5
+ * (2026-11-29); until then it was the Terms in force and this named the Quy chế's alone.
+ */
+export const V4_PATHS = { terms: archivedPath('terms', V4), regulations: archivedPath('regulations', V4) } as const
+
+/**
+ * The amendment that replaced the TERMS' version 4: the Terms' version 5 (the `related` section — the paragraph naming
+ * eno.forum as a related site — withdrawn; owner, 2026-11-29). Not V4_SUPERSEDED_BY, which is the Quy chế's. See the ⛔
+ * above before touching LEGAL_AMENDMENT.
+ */
+export const TERMS_V4_SUPERSEDED_BY = {
+  version: '5',
+  published: LEGAL_AMENDMENT.published,
+  inForce: LEGAL_AMENDMENT.inForce,
+} as const
+
+export const TERMS_V4_SUPERSEDED = {
+  publishedVi: dateVi(TERMS_V4_SUPERSEDED_BY.published),
+  publishedEn: dateEn(TERMS_V4_SUPERSEDED_BY.published),
+  inForceVi: dateVi(TERMS_V4_SUPERSEDED_BY.inForce),
+  inForceEn: dateEn(TERMS_V4_SUPERSEDED_BY.inForce),
+} as const
 
 /**
  * The amendment that replaced the Quy chế's version 4: version 5 (partner services and their fees; owner, 2026-11-03), an
@@ -206,17 +239,21 @@ export const V4_SUPERSEDED = {
 /** The Quy chế's version 5 — a literal for the same reason as V1 to V4. */
 export const V5 = '5'
 
-/** Where the Quy chế's version 5 is published. The Quy chế only: the Terms never had a version 5. */
+/**
+ * Where the Quy chế's version 5 is published. The Quy chế only: the Terms' version 5 is the Terms in force (since
+ * 2026-11-29), not an archive, so there is no /terms/v5 to point at.
+ */
 export const V5_PATHS = { regulations: archivedPath('regulations', V5) } as const
 
 /**
  * The amendment that replaced the Quy chế's version 5: version 6 (Article 7's free availability check withdrawn; owner,
- * 2026-11-25). See the ⛔ above before touching REGULATIONS_AMENDMENT.
+ * 2026-11-25), an immediate amendment, published and in force 25/11/2026. ⛔ LITERALS: REGULATIONS_AMENDMENT moved on to
+ * version 7 (see the ⛔ above); these are the days version 6 really shipped and took effect, and they never change again.
  */
 export const V5_SUPERSEDED_BY = {
   version: '6',
-  published: REGULATIONS_AMENDMENT.published,
-  inForce: REGULATIONS_AMENDMENT.inForce,
+  published: '2026-11-25',
+  inForce: '2026-11-25',
 } as const
 
 export const V5_SUPERSEDED = {
@@ -224,4 +261,27 @@ export const V5_SUPERSEDED = {
   publishedEn: dateEn(V5_SUPERSEDED_BY.published),
   inForceVi: dateVi(V5_SUPERSEDED_BY.inForce),
   inForceEn: dateEn(V5_SUPERSEDED_BY.inForce),
+} as const
+
+/** The Quy chế's version 6 — a literal for the same reason as V1 to V5. */
+export const V6 = '6'
+
+/** Where the Quy chế's version 6 is published. The Quy chế only: the Terms never had a version 6. */
+export const V6_PATHS = { regulations: archivedPath('regulations', V6) } as const
+
+/**
+ * The amendment that replaced the Quy chế's version 6: version 7 (Article 2's paragraph naming eno.forum as a related site
+ * withdrawn; owner, 2026-11-29). See the ⛔ above before touching REGULATIONS_AMENDMENT.
+ */
+export const V6_SUPERSEDED_BY = {
+  version: '7',
+  published: REGULATIONS_AMENDMENT.published,
+  inForce: REGULATIONS_AMENDMENT.inForce,
+} as const
+
+export const V6_SUPERSEDED = {
+  publishedVi: dateVi(V6_SUPERSEDED_BY.published),
+  publishedEn: dateEn(V6_SUPERSEDED_BY.published),
+  inForceVi: dateVi(V6_SUPERSEDED_BY.inForce),
+  inForceEn: dateEn(V6_SUPERSEDED_BY.inForce),
 } as const
