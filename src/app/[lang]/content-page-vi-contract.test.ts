@@ -30,7 +30,6 @@ const KNOWN_ENGLISH_ONLY = new Map<string, string>([
   ['What eno.forum is', SERVICES_ONLY],
   ['Who provides the services', SERVICES_ONLY],
   ['The eno.vn marketplace', SERVICES_ONLY],
-  ['How the two sites relate', SERVICES_ONLY],
   ['Who runs this site', SERVICES_ONLY],
   // /itinerary (eno.forum only).
   ['Plan a Vietnam trip, day by day', SERVICES_ONLY],
