@@ -128,9 +128,9 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'dich-vu-chuyen-nha-tron-goi-tphcm', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'edeca9d99c5f7dce', pair: 'saigonmoving' },
   { slug: 'nvision-ns24x-monitor', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'e16f9887cf2b6833', pair: 'man-hinh-nvision-ns24x' },
   { slug: 'tcl-55-inch-tv-vietnam', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '1ee6022af4797e9f', pair: 'mua-tivi-tcl-55-inch' },
-  { slug: '2008-toyota-camry-for-sale', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '86a0647cb4fce20c' },
-  { slug: 'man-hinh-nvision-ns24x', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '26171e70fe92c5d7', pair: 'nvision-ns24x-monitor' },
-  { slug: 'man-hinh-dell-24-inch-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '3de165ab41884894', pair: 'used-dell-24-inch-monitor' },
+  { slug: '2008-toyota-camry-for-sale', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '86a0647cb4fce20c', pair: 'mua-xe-camry-2008-cu' },
+  { slug: 'man-hinh-nvision-ns24x', lang: 'vi', published: '2026-11-29', updated: '2026-11-29', released: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '8bf12c53cd500f91', pair: 'nvision-ns24x-monitor' },
+  { slug: 'man-hinh-dell-24-inch-cu', lang: 'vi', published: '2026-11-29', updated: '2026-11-29', released: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'd1dd68ec80308416', pair: 'used-dell-24-inch-monitor' },
   { slug: 'mua-laptop-hp-pavilion-15-cs1xxx-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '5ef3cc24befc6f9e', pair: 'hp-pavilion-15-cs1xxx' },
   { slug: 'hp-pavilion-15-cs1xxx', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'ca2f791fd733e8d2', pair: 'mua-laptop-hp-pavilion-15-cs1xxx-cu' },
   { slug: 'dia-dao-cu-chi-gia-ve-cach-di', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '483a3d1ead7e40a1', pair: 'cu-chi-tunnels' },
@@ -139,6 +139,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '0b95d387e00e9a59', pair: 'manage-apartment-from-abroad-vietnam' },
   { slug: 'manage-apartment-from-abroad-vietnam', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'd66f3743c04d45d7', pair: 'quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai' },
   { slug: 'goplus-rentals-ho-chi-minh-city', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'b26cfbc39f8aa628' },
+  { slug: 'mua-xe-camry-2008-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '2be3e5328f78d5ed', pair: '2008-toyota-camry-for-sale' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

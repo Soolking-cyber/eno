@@ -7,7 +7,7 @@
   "intro": "Màn hình Dell 24 inch cũ phần lớn là tấm nền IPS 23,8 inch như P2419H, U2419H hay S2421HN, và tháng 11/2026 các cửa hàng ở Việt Nam bán lại kèm bảo hành 3 đến 6 tháng. Trước khi nhắn người bán, hãy xem chữ cái trong mã máy và Service Tag trên nhãn sau lưng màn hình. Chữ cái cho biết cổng kết nối, tần số quét và máy có sạc được laptop hay không.",
   "keyPoints": [
     "Màn hình Dell loại 24 inch có đường chéo vùng hiển thị là **60,47 cm (23,8 inch)**, theo trang thông số của Dell cho mẫu P2425H. Con số 24 là cách gọi làm tròn theo cỡ màn hình.",
-    "Ngày 27/11/2026, máy cũ ở HACOM và CellphoneS có giá từ {{vnd:2290000}} (S2421HN) đến {{vnd:3990000}} (U2421E). Ngày 29/11/2026, U2424H mới ở CellphoneS giá {{vnd:4890000}}.",
+    "Ngày 29/11/2026, máy cũ ở HACOM và CellphoneS có giá từ {{vnd:2290000}} (S2421HN) đến {{vnd:3990000}} (U2421E). Ngày 29/11/2026, U2424H mới ở CellphoneS giá {{vnd:4890000}}.",
     "Theo Dell, màn hình sản xuất từ năm 2016 có **Service Tag** trên nhãn sau lưng và trong menu OSD, tra được trên trang hỗ trợ của Dell. Máy sản xuất trước 2016 chỉ có số serial.",
     "Theo quy định điểm ảnh của Dell, trong thời gian bảo hành, chỉ một điểm sáng cũng đủ để được thay màn hình. Phần lớn các mẫu được chấp nhận tối đa 5 điểm ảnh phụ (subpixel) tối.",
     "Chỉ một số mẫu sạc được laptop. Cổng USB-C của U2421E cấp 90 W, còn cổng USB-C của P2425H chỉ truyền dữ liệu, tối đa 15 W, theo Dell."
@@ -95,7 +95,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Theo trang của HACOM và CellphoneS, ngày 27/11/2026 màn hình Dell 24 inch cũ có giá từ {{vnd:2290000}} đến {{vnd:3990000}}, kèm bảo hành cửa hàng 3 đến 6 tháng. Ngày 29/11/2026, nhiều mã trong số này đang tạm hết hàng, nên hãy coi đây là giá tham chiếu, không phải hàng có sẵn để mua ngay."
+          "text": "Theo trang của HACOM và CellphoneS, ngày 29/11/2026 màn hình Dell 24 inch cũ có giá từ {{vnd:2290000}} đến {{vnd:3990000}}, kèm bảo hành cửa hàng 3 đến 6 tháng. Ngày 29/11/2026, nhiều mã trong số này đang tạm hết hàng, nên hãy coi đây là giá tham chiếu, không phải hàng có sẵn để mua ngay."
         },
         {
           "type": "table",
@@ -295,7 +295,7 @@
     },
     {
       "q": "Dell P2419H và U2419H khác nhau thế nào?",
-      "a": "Dell P2419H và U2419H đều là màn hình IPS 23,8 inch Full HD, tần số quét 60 Hz. Theo trang của HACOM, U2419H có thêm DisplayPort 1.4, cổng DisplayPort ra để nối màn hình thứ hai và cổng âm thanh. P2419H giữ cổng VGA cho máy tính đời cũ. Ngày 27/11/2026, HACOM để giá U2419H cũ cao hơn P2419H cũ."
+      "a": "Dell P2419H và U2419H đều là màn hình IPS 23,8 inch Full HD, tần số quét 60 Hz. Theo trang của HACOM, U2419H có thêm DisplayPort 1.4, cổng DisplayPort ra để nối màn hình thứ hai và cổng âm thanh. P2419H giữ cổng VGA cho máy tính đời cũ. Ngày 29/11/2026, HACOM để giá U2419H cũ cao hơn P2419H cũ."
     },
     {
       "q": "Màn hình Dell 24 inch thực tế là bao nhiêu inch?",
