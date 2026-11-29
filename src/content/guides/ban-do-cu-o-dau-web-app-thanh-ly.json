@@ -1,0 +1,361 @@
+{
+  "slug": "ban-do-cu-o-dau-web-app-thanh-ly",
+  "title": "Bán đồ cũ ở đâu? So sánh các trang web và app thanh lý",
+  "description": "Chợ Tốt, Facebook Marketplace, Oreka, Voggee, SafeMart, EcoRing và eno.vn: ai hợp với ai, ngôn ngữ, phí và cách liên hệ, theo trang của chính mỗi bên (11/2026).",
+  "h1": "Bán đồ cũ ở đâu tại Việt Nam: so sánh các trang web và ứng dụng thanh lý",
+  "eyebrow": "Mua bán đồ cũ",
+  "intro": "Tính đến tháng 11/2026, bạn có thể bán đồ cũ ở Việt Nam trên trang rao vặt (Chợ Tốt, Facebook Marketplace, eno.vn), sàn đồ cũ (Oreka, Voggee, SafeMart) hoặc bán hàng hiệu cho nơi thu mua như EcoRing. Đồ to như nội thất nên bán cho người ở gần. Đồ nhỏ hợp với sàn có giao hàng và giữ tiền. Dù bán ở đâu, hãy gặp trực tiếp và đừng bao giờ trả hay nhận tiền cọc trước khi xem món đồ.",
+  "keyPoints": [
+    "Chợ Tốt là trang rao vặt tiếng Việt, có mặt ở Việt Nam từ đầu năm 2012. Trang chủ nói đăng tin miễn phí (đọc ngày 29/11/2026), còn trung tâm trợ giúp có nhắc tới Đẩy tin, Tin ưu tiên và Đồng Tốt nhưng không ghi giá.",
+    "Oreka và Voggee là sàn đồ cũ có đơn vị vận chuyển tới lấy hàng. Theo Voggee, tính đến 29/11/2026, phí người bán là 0% và người mua trả giá đã gồm phí.",
+    "EcoRing mua đứt hàng hiệu đã qua sử dụng tại Saigon Centre (Quận 1) và Phú Mỹ Hưng. EcoRing trả tiền ngay khi giao dịch xong, tiền mặt tối đa {{vnd:5000000}}.",
+    "Theo trang giới thiệu của eno.vn ngày 29/11/2026, xem tin, đăng tin và liên hệ người bán hiện chưa mất phí. Tin đăng và chat được dịch tự động.",
+    "Sắp rời Việt Nam? Đăng đồ lớn trước khi đi ba đến bốn tuần, còn giường và tủ lạnh thì giữ tới vài ngày cuối."
+  ],
+  "sections": [
+    {
+      "id": "ban-do-cu-o-dau",
+      "title": "Bán đồ cũ ở đâu tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có bốn kiểu nơi bán đồ cũ ở Việt Nam: trang rao vặt, sàn đồ cũ có lo giao hàng và thanh toán, nơi thu mua đứt, và Facebook. Hai bảng dưới đây mô tả từng lựa chọn theo đúng trang của chính họ, đọc ngày 29/11/2026. Thứ tự trong bảng là theo loại hình, không phải xếp hạng."
+        },
+        {
+          "type": "table",
+          "caption": "Các nơi bán đồ cũ ở Việt Nam: là gì, hợp với ai, ngôn ngữ. Theo trang web của từng bên, đọc ngày 29/11/2026.",
+          "headers": [
+            "Lựa chọn",
+            "Là gì",
+            "Hợp với ai",
+            "Ngôn ngữ"
+          ],
+          "rows": [
+            [
+              "**Chợ Tốt** (chotot.com)",
+              "Trang và ứng dụng rao vặt, có mặt ở Việt Nam từ đầu năm 2012. Danh mục gồm bất động sản, xe cộ, đồ cá nhân, đồ điện tử, điện máy, thú cưng, việc làm, dịch vụ",
+              "Ai muốn bán cho người mua khắp Việt Nam",
+              "Trang viết hoàn toàn bằng tiếng Việt"
+            ],
+            [
+              "**Facebook Marketplace**",
+              "Mục mua bán đồ với người trong cộng đồng Facebook của bạn. Đồ đăng phải theo Chính sách thương mại của Meta",
+              "Bán nhanh cho người quanh khu vực đang dùng Facebook",
+              "Theo ngôn ngữ bạn đặt trên Facebook"
+            ],
+            [
+              "**Oreka** (oreka.vn)",
+              "Tự giới thiệu là nền tảng thương mại điện tử chuyên về đồ cũ có đảm bảo, có web và app. Oreka nói hơn 1.000 sản phẩm được cập nhật mỗi tuần",
+              "Đồ nhỏ đóng gói gửi đi được",
+              "Tiếng Việt và tiếng Anh"
+            ],
+            [
+              "**Voggee** (voggee.com)",
+              "Sàn giao dịch đồ cũ. Tiền được giữ tới khi người mua xác nhận nhận hàng, người bán đã xác minh danh tính có huy hiệu tin cậy",
+              "Quần áo, đồ nhỏ, người mua muốn thanh toán an toàn",
+              "Tiếng Việt, có nút chuyển sang tiếng Anh"
+            ],
+            [
+              "**SafeMart Vietnam** (safemartvn.com)",
+              "Chợ online mà đội ngũ kiểm tra giấy tờ tùy thân của từng người bán trước khi đăng tin",
+              "Người nước ngoài sống ở Việt Nam. SafeMart nói có hơn 50 quốc tịch mua bán ở đây",
+              "Trang chủ không nêu"
+            ],
+            [
+              "**EcoRing** (eco-ring.vn)",
+              "Công ty thu mua hàng hiệu đã qua sử dụng, thành lập tại Nhật Bản năm 2001",
+              "Túi, ví, đồng hồ, trang sức (không gồm kim loại quý), quần áo và phụ kiện hàng hiệu",
+              "Trang chủ không nêu lựa chọn ngôn ngữ"
+            ],
+            [
+              "**eno.vn**",
+              "Chợ rao vặt cho người nước ngoài và người Việt ở Việt Nam",
+              "Bán nội thất, đồ điện tử, xe, cho thuê nhà; hợp khi người mua là người nước ngoài",
+              "Giao diện 11 ngôn ngữ, tin đăng và chat dịch tự động"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Chi phí và cách người mua, người bán liên hệ nhau, theo trang của từng bên, đọc ngày 29/11/2026.",
+          "headers": [
+            "Lựa chọn",
+            "Chi phí, phí",
+            "Cách liên hệ bên kia"
+          ],
+          "rows": [
+            [
+              "Chợ Tốt",
+              "Trang chủ nói đăng tin miễn phí. Trung tâm trợ giúp có mục Đẩy tin, Tin ưu tiên, Đồng Tốt (nạp vào tài khoản) nhưng không ghi giá",
+              "Qua web hoặc app Chợ Tốt"
+            ],
+            [
+              "Facebook Marketplace",
+              "Trang trợ giúp đọc hôm nay không nêu phí",
+              "Qua tài khoản Facebook"
+            ],
+            [
+              "Oreka",
+              "Trang chủ không nêu phí người bán. Theo Oreka, 1.000 điểm O2 tương đương {{vnd:1000}}, không đổi ra tiền mặt hay rút được",
+              "Đơn đi qua sàn: người bán chỉ đóng gói, đơn vị vận chuyển tới lấy và giao cho người mua"
+            ],
+            [
+              "Voggee",
+              "Phí người bán 0%, người bán nhận đủ. Người mua thấy giá gồm phí: món đăng {{vnd:190000}} hiện {{vnd:204500}}, laptop {{vnd:8900000}} hiện {{vnd:9350000}}",
+              "Qua sàn; tiền giữ tới khi người mua xác nhận nhận hàng"
+            ],
+            [
+              "SafeMart Vietnam",
+              "Trang chủ không nêu phí",
+              "Người mua và người bán nói chuyện trực tiếp qua WhatsApp hoặc Zalo"
+            ],
+            [
+              "EcoRing",
+              "Mua đứt, không ký gửi. Trả tiền ngay khi giao dịch thành công, cần số tài khoản ngân hàng; tiền mặt tối đa {{vnd:5000000}}",
+              "Tới văn phòng hoặc đặt hẹn qua Zalo. Khách mới phải xác minh giấy tờ tùy thân"
+            ],
+            [
+              "eno.vn",
+              "Theo eno.vn, xem tin, đăng tin và liên hệ người bán hiện chưa mất phí; giá mới (nếu có) sẽ đăng trước ít nhất 20 ngày",
+              "Chat trên eno.vn, tin nhắn được dịch tự động"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**LocalsVN** (localsvn.com) cũng hay được nhắc tới khi hỏi câu này. LocalsVN tự mô tả là danh bạ dịch vụ cho người nước ngoài ở Việt Nam, doanh nghiệp đăng miễn phí và không thu hoa hồng. LocalsVN không đăng bán đồ cá nhân, nhưng có ích khi bạn cần tìm một doanh nghiệp, ví dụ bên chuyển nhà, để liên hệ trực tiếp."
+        }
+      ]
+    },
+    {
+      "id": "do-nao-ban-o-dau",
+      "title": "Đồ nào nên bán ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nên bán ở đâu tùy vào món đồ và việc nó có gửi đi xa được hay không. Nội thất và điện máy lớn phải có người tới lấy, nên rao vặt tại chỗ là hợp nhất. Quần áo, sách, đồ điện tử nhỏ gửi được thì hợp với sàn có giao hàng. Hàng hiệu thì có nơi chuyên thu mua."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Nội thất, điện máy:** rao tại khu vực của bạn, ảnh rõ, ghi quận, ví dụ Bình Thạnh, Thảo Điền hay Quận 7. Người mua tự lo xe chở, hoặc hai bên thống nhất thuê bên chuyển đồ. [Saigon Moving](/saigonmoving) là đối tác chính thức của eno.vn, chuyên chuyển nhà và đồ đạc ở Sài Gòn, giá ghi trên trang của họ. Xem thêm [bảng giá chuyển nhà trọn gói TP.HCM](/huong-dan/dich-vu-chuyen-nha-tron-goi-tphcm).",
+            "**Điện thoại, laptop, màn hình:** người mua sẽ hỏi tình trạng pin, IMEI, sạc. Các bài [nên mua laptop cũ HP hay Lenovo](/huong-dan/nen-mua-laptop-cu-hp-hay-lenovo) và [xem IMEI trên vỏ hộp](/huong-dan/xem-imei-samsung-s8-tren-vo-hop) liệt kê những gì người mua kỹ tính sẽ kiểm tra, để bạn trả lời trước.",
+            "**Quần áo, sách, đồ nhỏ:** Oreka nói đơn vị vận chuyển tới lấy hàng, còn Voggee nói có vận chuyển tích hợp với GHN và GHTK, nên bạn không phải gặp người mua.",
+            "**Túi, đồng hồ, trang sức hàng hiệu:** EcoRing nhận cả hàng mới lẫn đã dùng nhưng có quyền từ chối món có tình trạng không hợp tiêu chí. Văn phòng ở tầng 8, Tower 1, Saigon Centre, 65 Lê Lợi và ở tầng 2, số 40 Đường 16, Phú Mỹ Hưng Midtown, phường Tân Mỹ. Cả hai mở 10:00 đến 19:00, thứ Hai tới thứ Bảy."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "text": "Từ ngày 1/7/2025, địa chỉ hành chính ở TP.HCM dùng tên phường mới (ví dụ EcoRing ghi Phú Mỹ Hưng thuộc phường Tân Mỹ), nhưng người mua vẫn quen tìm theo tên quận cũ như Quận 1, Quận 7. Khi đăng tin, nên ghi cả tên quận cũ để người mua biết bạn ở đâu."
+        }
+      ]
+    },
+    {
+      "id": "ban-do-cu-tren-eno-vn",
+      "title": "Bán đồ cho người nước ngoài ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nếu người mua bạn nhắm tới là người nước ngoài, eno.vn và SafeMart Vietnam là hai nơi hướng tới nhóm này. Trên eno.vn, bạn viết tin bằng tiếng Việt và người đọc tiếng Anh hay ngôn ngữ khác vẫn đọc được, vì theo eno.vn, tin đăng và chat được dịch tự động."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Đăng tin:** bắt đầu ở [/post](/post), chọn danh mục như [nội thất và điện máy](/c/furniture-appliances), [đồ điện tử](/c/electronics) hay [xe cộ](/c/vehicles). Theo trang giới thiệu của eno.vn ngày 29/11/2026, đăng tin hiện chưa mất phí.",
+            "**Liên hệ:** người mua nhắn bạn qua chat của eno.vn. eno.vn tự động từ chối tin có giấu thông tin liên hệ trong nội dung, nên đừng chèn số điện thoại vào phần mô tả.",
+            "**Đối tác chính thức:** một số cửa hàng, dịch vụ như GoPlus (căn hộ, [/goplus](/goplus)), Housing Saigon (căn hộ) và Saigon Moving (chuyển nhà) là đối tác chính thức của eno.vn và có huy hiệu đối tác trên tin đăng.",
+            "**Tin liên kết:** một số tin trên eno.vn lấy từ trang khác; nút trên tin đó mở bài đăng gốc và giao dịch diễn ra ở đó."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trên Chợ Tốt, Oreka hay Voggee, người mua chủ yếu đọc tiếng Việt, nên tin tiếng Việt là đủ. SafeMart thì cho người mua, người bán nói chuyện trực tiếp qua Zalo hoặc WhatsApp."
+        }
+      ]
+    },
+    {
+      "id": "thanh-ly-do-truoc-khi-roi-viet-nam",
+      "title": "Thanh lý hết đồ trước khi rời Việt Nam thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy bắt đầu trước ngày đi ba đến bốn tuần: bán đồ lớn trước, đồ dùng hằng ngày bán sau cùng, và đăng tất cả ở một chỗ để người mua thấy hết. Bài [thanh lý đồ trước khi rời Việt Nam](/selling-up-before-you-leave-vietnam) trên eno.vn đi vào chi tiết. Nếu gấp, các cửa hàng nội thất cũ cũng thu mua để bán lại, nhanh hơn bán lẻ."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Lập danh sách, chụp ảnh",
+              "text": "Chụp từng món dưới ánh sáng ban ngày, đo kích thước nội thất, ghi mã model của điện máy và đồ điện tử."
+            },
+            {
+              "title": "Đăng đồ lớn trước",
+              "text": "Sofa, tủ quần áo, xe, tivi bán lâu nhất. Ghi rõ ngày có thể tới lấy trong từng tin."
+            },
+            {
+              "title": "Bán theo combo",
+              "text": "Người mới chuyển tới, đang cần sắm cho căn hộ trống, có thể lấy cả một phòng. Đặt giá combo thấp hơn một chút so với tổng giá bán lẻ."
+            },
+            {
+              "title": "Giữ đồ thiết yếu tới cuối",
+              "text": "Bán giường, tủ lạnh, ấm đun nước với điều kiện tới lấy trong vài ngày cuối, và ghi rõ điều đó trong tin."
+            },
+            {
+              "title": "Kiểm tra đồ của chủ nhà",
+              "text": "Chắc chắn bạn không bán nhầm món thuộc danh sách nội thất của chủ nhà. Đọc bài [lấy lại tiền cọc nhà thuê](/rental-deposit-vietnam) trước buổi bàn giao."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các việc khác trước khi đi, từ đóng tài khoản ngân hàng tới kỳ lương cuối, có trong [danh sách việc cần làm khi rời Việt Nam](/teach-in-vietnam/leaving-vietnam-checklist-for-teachers) (tiếng Anh)."
+        }
+      ]
+    },
+    {
+      "id": "dinh-gia-do-cu",
+      "title": "Định giá đồ cũ bao nhiêu là hợp lý?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy tìm trên chính nơi bạn định bán những món giống hoặc tương tự, cùng tình trạng, rồi đặt giá cao hơn mức bạn chấp nhận một chút để còn trả giá. Trên sàn cộng phí vào giá người mua như Voggee, người mua sẽ thấy giá cao hơn giá bạn đặt."
+        },
+        {
+          "type": "h3",
+          "text": "Làm sao để đồ cũ bán nhanh hơn?"
+        },
+        {
+          "type": "p",
+          "text": "Thông tin rõ ràng giúp bán nhanh: thương hiệu, model, đã dùng bao lâu, lỗi nếu có, kích thước tính bằng cm. Người mua thấy rõ tình trạng qua ảnh thì ít hỏi và ít ép giá lúc tới lấy. Với sofa, bài [mua sofa cũ TP.HCM](/huong-dan/mua-sofa-cu-tphcm) liệt kê những gì người mua kiểm tra như khung và rệp, để bạn mô tả trước."
+        },
+        {
+          "type": "h3",
+          "text": "Nên bán cho cửa hàng hay cho người mua lẻ?"
+        },
+        {
+          "type": "p",
+          "text": "Cửa hàng trả tiền ngay, người mua lẻ thường trả cao hơn nhưng lâu hơn. Ví dụ EcoRing trả tiền ngay khi giao dịch thành công, bạn khỏi mất nhiều tuần nhắn tin. Khi sát ngày bay, tốc độ đó có thể đáng hơn phần chênh lệch giá. Bài [nội thất cũ ở TP.HCM](/secondhand-furniture-ho-chi-minh-city) giải thích thị trường bán lại nội thất ở thành phố."
+        }
+      ]
+    },
+    {
+      "id": "giao-hang-an-toan",
+      "title": "Giao đồ đã bán thế nào cho an toàn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Gặp trực tiếp, để người mua kiểm tra đồ, và chỉ giao khi tiền đã vào tài khoản của bạn hoặc bạn đã cầm tiền mặt. Với mọi giao dịch, đừng bao giờ trả tiền cọc trước khi thấy món đồ hay căn phòng, và cũng đừng đòi người mua cọc."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Quy tắc tiền cọc",
+          "text": "Không chuyển tiền để giữ một món đồ hay một phòng bạn chưa xem, và không yêu cầu người mua làm vậy. Trang [an toàn](/safety) của eno.vn tổng hợp các chiêu lừa đảo hay gặp."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Đồ nhỏ thì hẹn ở nơi công cộng. Với nội thất, nên có thêm người ở nhà khi người mua tới lấy.",
+            "Kiểm tra tiền chuyển khoản trong app ngân hàng của chính bạn. Ảnh chụp màn hình không phải bằng chứng đã trả tiền.",
+            "Giữ cuộc trò chuyện trên nền tảng nơi bạn gặp người mua.",
+            "Giao kèm hóa đơn, sạc, hộp; xóa dữ liệu cá nhân khỏi điện thoại, laptop trước khi bán.",
+            "Trên sàn giữ tiền như Voggee và Oreka, làm đúng quy trình của sàn. Theo Oreka, người mua có 3 ngày từ ngày nhận hàng để báo cáo, khiếu nại nếu hàng không đúng mô tả."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Sang tên khi bán xe máy, ô tô: giấy tờ tùy loại xe, hãy hỏi cơ quan đăng ký xe của công an hoặc đại lý. Với ô tô cũ, xem thêm [Camry 2008 cũ: kiểm tra và sang tên](/huong-dan/mua-xe-camry-2008-cu).",
+            "Bán hàng như một hoạt động kinh doanh (mở shop, buôn đồ cũ) và thuế liên quan: hãy hỏi kế toán.",
+            "Giá cụ thể của Đẩy tin, Tin ưu tiên trên Chợ Tốt: các trang đọc cho bài này không ghi, hãy xem trung tâm trợ giúp của từng bên."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Bán đồ cũ ở đâu nhanh và uy tín?",
+      "a": "Đồ cũ ở Việt Nam có thể bán trên trang rao vặt như Chợ Tốt, Facebook Marketplace và eno.vn, hoặc trên sàn đồ cũ có giao hàng như Oreka và Voggee. SafeMart Vietnam hướng tới người nước ngoài và kiểm tra giấy tờ từng người bán. Hàng hiệu có thể bán đứt cho EcoRing ở Quận 1 hoặc Phú Mỹ Hưng. Nội thất nên bán tại chỗ, đồ nhỏ hợp với sàn có giao hàng."
+    },
+    {
+      "q": "Đăng tin trên Chợ Tốt có mất phí không?",
+      "a": "Trang chủ Chợ Tốt nói đăng tin miễn phí, theo bản đọc ngày 29/11/2026. Trung tâm trợ giúp Chợ Tốt có nhắc tới các tính năng Đẩy tin, Tin ưu tiên và Đồng Tốt (nạp vào tài khoản), nhưng các trang đó không ghi giá. Muốn biết giá hiện tại, hãy xem trong ứng dụng hoặc trung tâm trợ giúp của Chợ Tốt."
+    },
+    {
+      "q": "Thanh lý đồ trước khi về nước hoặc chuyển đi thì làm thế nào?",
+      "a": "Thanh lý đồ trước khi rời Việt Nam nên bắt đầu sớm ba đến bốn tuần. Chụp ảnh và đo từng món, đăng đồ lớn trước, bán theo combo cho người mới chuyển tới. Giữ giường và tủ lạnh tới vài ngày cuối. Kiểm tra để không bán nhầm đồ thuộc danh sách nội thất của chủ nhà, vì điều đó ảnh hưởng tới việc lấy lại tiền cọc."
+    },
+    {
+      "q": "Định giá đồ cũ bán lại bao nhiêu là hợp lý?",
+      "a": "Giá đồ cũ hợp lý nên dựa trên các món giống hoặc tương tự, cùng tình trạng, đang rao trên chính nơi bạn định bán. Đặt giá cao hơn mức thấp nhất bạn chấp nhận một chút để còn trả giá. Ghi rõ thương hiệu, thời gian đã dùng, kích thước và lỗi nếu có. Bán cho cửa hàng nhanh hơn, bán cho người mua lẻ thường được giá hơn nhưng lâu hơn."
+    },
+    {
+      "q": "Bán đồ cho người lạ có an toàn không, cần lưu ý gì?",
+      "a": "Bán đồ cho người lạ an toàn hơn khi gặp trực tiếp, cho người mua kiểm tra món đồ và chỉ giao khi tiền đã vào tài khoản hoặc đã cầm tiền mặt. Không bao giờ trả hay đòi tiền cọc trước khi món đồ hoặc căn phòng được xem tận mắt. Kiểm tra chuyển khoản trong app ngân hàng của chính mình, không tin ảnh chụp màn hình."
+    },
+    {
+      "q": "Bán túi hàng hiệu cũ ở đâu tại TP.HCM?",
+      "a": "EcoRing, công ty thu mua hàng hiệu thành lập tại Nhật Bản năm 2001, mua túi, ví, đồng hồ, trang sức và phụ kiện hàng hiệu tại Saigon Centre, 65 Lê Lợi và tại Phú Mỹ Hưng Midtown. EcoRing trả tiền ngay khi giao dịch thành công, chủ yếu qua tài khoản ngân hàng. Khách mới phải xác minh giấy tờ tùy thân, và món không đạt tiêu chí có thể bị từ chối."
+    },
+    {
+      "q": "Có trang nào bán đồ cũ cho người nước ngoài ở Việt Nam không?",
+      "a": "Có. eno.vn là chợ rao vặt cho người nước ngoài và người Việt, giao diện 11 ngôn ngữ, tin đăng và chat được dịch tự động nên tin viết bằng tiếng Việt vẫn tới được người đọc tiếng Anh. SafeMart Vietnam nói được làm cho người nước ngoài, với hơn 50 quốc tịch mua bán. Oreka và Voggee cũng có nút chuyển sang tiếng Anh."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Chợ Tốt: Website Mua Bán, Rao Vặt Trực Tuyến Hàng Đầu Của Người Việt",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/"
+    },
+    {
+      "title": "Trung tâm trợ giúp Chợ Tốt",
+      "publisher": "Chợ Tốt",
+      "url": "https://trogiup.chotot.com/"
+    },
+    {
+      "title": "Marketplace – Trung tâm trợ giúp",
+      "publisher": "Meta (Facebook)",
+      "url": "https://www.facebook.com/help/1713241952104830"
+    },
+    {
+      "title": "Oreka: nền tảng thương mại điện tử đồ cũ",
+      "publisher": "Oreka",
+      "url": "https://oreka.vn/"
+    },
+    {
+      "title": "VOGGEE: Sàn giao dịch đồ cũ",
+      "publisher": "Voggee",
+      "url": "https://voggee.com/"
+    },
+    {
+      "title": "SafeMart Vietnam",
+      "publisher": "SafeMart Vietnam",
+      "url": "https://safemartvn.com/"
+    },
+    {
+      "title": "EcoRing Vietnam: thu mua hàng hiệu đã qua sử dụng",
+      "publisher": "EcoRing Vietnam LLC",
+      "url": "https://eco-ring.vn/"
+    },
+    {
+      "title": "LocalsVN: a directory of services for foreigners in Vietnam",
+      "publisher": "LocalsVN",
+      "url": "https://localsvn.com/"
+    }
+  ],
+  "related": [
+    "leaving-vietnam-checklist-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "is-ho-chi-minh-city-safe"
+  ],
+  "lastChecked": "2026-11-29"
+}

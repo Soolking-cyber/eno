@@ -1,0 +1,321 @@
+{
+  "slug": "app-giup-viec-don-dep-sua-chua-tai-nha",
+  "title": "App giúp việc, dọn dẹp và sửa chữa tại nhà ở Việt Nam",
+  "description": "So sánh bTaskee, JupViec, Guvi, Chợ Tốt và eno.vn theo trang của chính họ: dịch vụ, ngôn ngữ, giá, cách đặt lịch, thanh toán và cách liên hệ.",
+  "h1": "App và trang web đặt giúp việc, dọn dẹp, sửa chữa tại nhà ở Việt Nam",
+  "eyebrow": "Sống ở Việt Nam",
+  "intro": "Tính đến ngày 29/11/2026, ba app chính để đặt giúp việc và dọn dẹp nhà ở Việt Nam là bTaskee, JupViec và Guvi. Thợ sửa điện nước và các dịch vụ khác thì bạn tìm trên trang rao vặt như Chợ Tốt và eno.vn. Trên app đặt lịch, bạn chọn dịch vụ, giờ và địa chỉ, rồi công ty cử người đến. Trên trang rao vặt, bạn nhắn thẳng cho người làm và hai bên tự thỏa thuận công việc và giá.",
+  "keyPoints": [
+    "bTaskee, JupViec và Guvi là app đặt lịch. Bạn chọn dịch vụ và giờ trong app, rồi đối tác của công ty đến nhà. Cả ba đều có dọn dẹp nhà và vệ sinh máy lạnh.",
+    "Trong ba app, chỉ bTaskee công bố giá trên trang của mình. Theo bTaskee, tính đến tháng 11/2026, gói dọn dẹp theo giờ từ 2 đến 4 tiếng có giá tham khảo {{vnd:192000-304000}}.",
+    "Ngôn ngữ trên App Store, tính đến tháng 11/2026: bTaskee ghi tiếng Anh, JupViec ghi tiếng Việt và tiếng Anh, Guvi chỉ ghi tiếng Việt.",
+    "Thợ sửa điện nước, sửa tủ lạnh, cửa sắt, sơn nhà hay chuyển nhà thường đăng tin trên trang rao vặt. Trên [eno.vn](/c/services), tin đăng và tin nhắn được dịch tự động.",
+    "Trang rao vặt không có thanh toán trong trang. Hãy chốt giá bằng tin nhắn và đừng bao giờ chuyển cọc trước khi thợ xem tận nơi hoặc trước khi bạn thấy việc đã làm xong."
+  ],
+  "sections": [
+    {
+      "id": "app-nao-dat-giup-viec-don-dep-nha",
+      "title": "App nào đặt giúp việc, dọn dẹp nhà ở Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tính đến ngày 29/11/2026, có ba app chuyên đặt dịch vụ tại nhà: **bTaskee, JupViec và Guvi**. Mỗi app do một công ty riêng vận hành. Bạn đặt lịch trong app, công ty cử người giúp việc hoặc kỹ thuật viên đến nhà. **Chợ Tốt** và **eno.vn** hoạt động khác. Đây là trang rao vặt, người làm dịch vụ độc lập tự đăng tin và bạn liên hệ thẳng với họ."
+        },
+        {
+          "type": "p",
+          "text": "Mọi thông tin trong bảng dưới đây lấy từ website hoặc trang App Store của chính từng bên, đọc ngày 29/11/2026. Chỗ nào trang của họ không nói thì bảng ghi rõ là không nói. Chúng tôi không tìm thấy nguồn công khai nào xếp hạng các dịch vụ này, nên bảng không xếp theo thứ tự nào."
+        },
+        {
+          "type": "table",
+          "caption": "App và trang đặt dịch vụ tại nhà ở Việt Nam, theo trang của chính từng bên, kiểm tra ngày 29/11/2026",
+          "headers": [
+            "Lựa chọn",
+            "Là gì, hợp với ai",
+            "Ngôn ngữ",
+            "Chi phí",
+            "Liên hệ thế nào"
+          ],
+          "rows": [
+            [
+              "**bTaskee** (bTaskee Company Limited)",
+              "App với hơn 20 dịch vụ: dọn dẹp, tổng vệ sinh, vệ sinh máy lạnh, máy giặt, máy nước nóng, giặt ủi, nấu ăn, đi chợ, chuyển nhà, trông trẻ, chăm người già. Hợp với người muốn đặt lịch với giá định sẵn. Trang App Store ghi hoạt động ở hơn 50 tỉnh thành tại 4 nước.",
+              "App Store ghi tiếng Anh. Ghi chú bản cập nhật tháng 10 cho biết đã thêm tiếng Nhật.",
+              "Dọn dẹp theo giờ 2-4 tiếng: {{vnd:192000-304000}}. Tổng vệ sinh: {{vnd:600000-1200000}}. Chọn người làm: {{vnd:20000}} mỗi lần đặt. Tổng vệ sinh phụ thu 20% ngày lễ. bTaskee gọi đây là giá tham khảo.",
+              "Đặt trong app. Hotline 1900 636 736, support@btaskee.com và Zalo, ghi trên btaskee.com."
+            ],
+            [
+              "**JupViec** (Công ty CP Phát triển Dịch vụ Nhà sạch HMC)",
+              "Giúp việc theo giờ và định kỳ, tổng vệ sinh, tạp vụ, giặt sofa, rèm, nệm, thảm, vệ sinh máy lạnh và đồ gia dụng, khử khuẩn, diệt côn trùng. Website ghi phục vụ 10 tỉnh thành, trong đó có Hà Nội, TP.HCM, Hải Phòng, Đà Nẵng, Nha Trang và Cần Thơ.",
+              "App: tiếng Việt và tiếng Anh. Website: tiếng Việt.",
+              "Website không ghi giá. App nói có chương trình khuyến mãi khi đặt qua app.",
+              "Đặt trong app hoặc bấm Đặt dịch vụ ngay trên website. Tổng đài phản hồi chất lượng 1900 6082. Facebook, Zalo."
+            ],
+            [
+              "**Guvi** (Guvi Technology Solutions Co.)",
+              "Giúp việc theo giờ và cố định, tổng vệ sinh, vệ sinh công nghiệp, vệ sinh máy lạnh, giặt rèm, thảm, sofa, đi chợ, giặt ủi, nấu ăn, dọn văn phòng. Menu website có thêm trông trẻ, chăm người ốm và người già. Có văn phòng ở TP.HCM và Hà Nội.",
+              "App: chỉ tiếng Việt.",
+              "Theo guvico.com, giá tùy loại dịch vụ, thời lượng, diện tích hoặc khối lượng việc, hiện trong app trước khi đặt và không phát sinh phụ phí.",
+              "Đặt trong app. Hotline 1900 0027, cskh@guvico.com, Zalo và Messenger."
+            ],
+            [
+              "**Chợ Tốt** (chotot.com)",
+              "Trang rao vặt toàn quốc. Mục dịch vụ có tin sửa điện nước tại nhà, sửa tủ lạnh, sơn nhà, sửa cửa sắt, cửa nhôm, trần thạch cao và vách ngăn, chuyển nhà trọn gói, giúp việc nhà. Hợp với người muốn so sánh nhiều thợ địa phương.",
+              "Tiếng Việt.",
+              "Mỗi người đăng tự đặt giá.",
+              "Qua từng tin đăng. Trang danh mục không mô tả cách liên hệ."
+            ],
+            [
+              "**eno.vn**",
+              "Trang rao vặt cho người nước ngoài và người Việt ở Việt Nam. [Mục Dịch vụ](/c/services) có tin sửa chữa, dọn dẹp, chuyển nhà, internet tại nhà và eSIM. Một số tin mang nhãn Đối tác chính thức. Hợp khi bạn cần trao đổi với người không cùng ngôn ngữ.",
+              "Trang hiển thị theo ngôn ngữ của bạn. Tin đăng và tin nhắn được dịch tự động.",
+              "Theo eno.vn, xem tin, đăng tin và liên hệ người bán hiện không mất phí. Mỗi bên làm dịch vụ tự đặt giá.",
+              "Chat trong eno.vn. Với tin dẫn từ trang khác, nút trên tin mở bài đăng gốc."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Rada** đôi khi được nhắc đến khi hỏi về thợ sửa chữa. Ngày 29/11/2026, rada.vn chuyển hướng sang website của một nhà bán lẻ khác. Trang App Store của RadaPartner, bản quyền Rada Asia Corp, cập nhật lần cuối ngày 15/9/2025, mô tả đây là app cho đối tác vận tải của Rada: xe sân bay, xe hợp đồng, xe máy và xe khách. App khách hàng của Rada, Rada - Service Around, vẫn còn trên App Store và mô tả dịch vụ sửa chữa nhà, đồ gia dụng, nhưng cập nhật lần cuối ngày 24/9/2020, nên bạn hãy tự kiểm tra trước khi dùng."
+        }
+      ]
+    },
+    {
+      "id": "dat-lich-va-thanh-toan-tren-app",
+      "title": "Đặt lịch và thanh toán trên từng app như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cả ba app đều đặt lịch giống nhau: chọn dịch vụ, nhập địa chỉ và chi tiết công việc, chọn giờ rồi xác nhận. Công ty sẽ giao việc cho một đối tác. Cách thanh toán thì mỗi app mô tả một kiểu, chi tiết nhiều ít khác nhau."
+        },
+        {
+          "type": "h3",
+          "text": "bTaskee"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Chọn dịch vụ",
+              "text": "Chọn dọn dẹp theo giờ, tổng vệ sinh hoặc dịch vụ khác. Theo trang dọn dẹp theo giờ của bTaskee, gói theo giờ dành cho việc tối đa 4 tiếng. Việc lâu hơn thì bTaskee khuyên dùng dịch vụ Tổng vệ sinh."
+            },
+            {
+              "title": "Nhập chi tiết công việc",
+              "text": "Nhập địa chỉ và diện tích nhà. Theo bTaskee, tính đến tháng 11/2026, gói 2 tiếng (khoảng 55 m², 2 phòng) là {{vnd:192000}}, 3 tiếng (khoảng 85 m²) là {{vnd:240000}}, 4 tiếng (khoảng 105 m²) là {{vnd:304000}}. Tổng vệ sinh từ {{vnd:600000}} (3 tiếng, 80 m², 2 người) đến {{vnd:1200000}} (4 tiếng, 150 m², 3 người)."
+            },
+            {
+              "title": "Chọn giờ",
+              "text": "bTaskee phục vụ từ 6:00 đến 22:00 mỗi ngày. Giá có thể tự điều chỉnh theo khu vực, cuối tuần, giờ cao điểm (trước 8:00 và sau 17:00) và ngày lễ. bTaskee vẫn làm ngày lễ và Tết nhưng khuyên đặt trước 2-3 ngày."
+            },
+            {
+              "title": "Xác nhận và thanh toán",
+              "text": "Trang App Store của bTaskee ghi các cách trả tiền: ví bPay, MoMo, ZaloPay, ShopeePay, VNPAY, VietQR, thẻ quốc tế như Mastercard, hoặc tiền mặt."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "JupViec"
+        },
+        {
+          "type": "p",
+          "text": "Trang App Store của JupViec ghi đặt dịch vụ trong 30 giây và nhân viên có thể đến sau 60 phút. Bạn được chủ động chọn nhân viên yêu thích. Với gói định kỳ, bạn có thể đổi nhân viên mà không mất thêm phí. Ngoài tiền mặt, bạn có thể trả qua kênh trực tuyến và ví điện tử. Website JupViec cho biết công ty tự tuyển dụng, đào tạo và quản lý đối tác giúp việc."
+        },
+        {
+          "type": "h3",
+          "text": "Guvi"
+        },
+        {
+          "type": "p",
+          "text": "Guvico.com mô tả bốn bước. Bạn chọn dịch vụ, rồi nhập địa chỉ, ngày giờ, yêu cầu thêm và mã khuyến mãi. Đối tác đến làm việc, xong thì bạn đánh giá trong app. Guvi nói có người nhận việc trong 15 phút. Muốn đổi hoặc hủy lịch, bạn làm trong app hoặc gọi hotline. Theo Guvi, đội giúp việc làm tất cả các ngày trong tuần, ở mọi khung giờ. Trang App Store của Guvi ghi hỗ trợ nhiều phương thức thanh toán nhưng không nói là những cách nào."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Xem giá trong app trước khi bấm đặt",
+          "text": "Ngày 29/11/2026, chỉ bTaskee công bố bảng giá trên website. Với JupViec và Guvi, giá hiện ra trong app sau khi bạn nhập công việc, nên hãy so sánh ở bước đó rồi mới xác nhận."
+        }
+      ]
+    },
+    {
+      "id": "tim-tho-sua-dien-nuoc-tai-nha",
+      "title": "Tìm thợ sửa điện nước, sửa chữa tại nhà ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vệ sinh máy lạnh và đồ gia dụng thì đặt qua app là nhanh nhất. Sửa điện nước, cửa, sơn nhà thì tìm thợ độc lập trên trang rao vặt. bTaskee có vệ sinh máy lạnh, máy giặt và máy nước nóng. JupViec có vệ sinh máy lạnh và đồ gia dụng. Guvi có vệ sinh máy lạnh."
+        },
+        {
+          "type": "p",
+          "text": "Ngày 29/11/2026, mục dịch vụ của Chợ Tốt có tin sửa điện nước tại nhà, sửa tủ lạnh, sửa cửa sắt và cửa nhôm, hàn tại nhà, sơn nhà, trần thạch cao và vách ngăn. [Mục Dịch vụ của eno.vn](/c/services) cũng có tin sửa chữa, trong đó có sửa điện thoại và laptop. Trang nào cũng vậy: hãy mô tả hỏng hóc bằng tin nhắn, hỏi giá trước khi thợ đến và hỏi giá đã gồm linh kiện chưa."
+        },
+        {
+          "type": "h3",
+          "text": "Chuyển nhà thì thuê ở đâu?"
+        },
+        {
+          "type": "p",
+          "text": "bTaskee có dịch vụ chuyển nhà. Chợ Tốt có tin chuyển nhà trọn gói. Trên eno.vn, [Saigon Moving](/saigonmoving) là đối tác chính thức của eno.vn, có trụ sở ở Bình Thạnh và đăng dịch vụ chuyển nhà trọn gói ở TP.HCM. Ngày 29/11/2026, tin của Saigon Moving ghi {{vnd:1250000}}, còn giá thật tùy từng lần chuyển. Bạn liên hệ qua nút Chat ngay trên trang của Saigon Moving. Cách tính giá chuyển nhà có trong bài [chuyển nhà trọn gói TP.HCM](/huong-dan/dich-vu-chuyen-nha-tron-goi-tphcm). Từ tháng 7/2025, địa chỉ chính thức dùng tên phường mới, nhưng thợ và công ty vẫn hay nói theo tên quận cũ."
+        }
+      ]
+    },
+    {
+      "id": "dang-tin-dich-vu-tren-eno-vn",
+      "title": "Đăng tin dịch vụ hoặc tìm thợ trên eno.vn thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Muốn nhận việc, bạn đăng nhập và đăng tin vào mục [Dịch vụ](/c/services). Theo [eno.vn](/about), đăng tin hiện không mất phí. Muốn thuê người, bạn mở tin và nhắn cho người đăng qua chat trong eno.vn. Hai bên tự thỏa thuận công việc và trả tiền trực tiếp cho nhau."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Mở trang Đăng tin",
+              "text": "Vào [/post](/post) và chọn mục dịch vụ. Tiêu đề nên ghi rõ việc và khu vực, ví dụ: Vệ sinh máy lạnh tại Thủ Đức."
+            },
+            {
+              "title": "Ghi rõ bạn làm gì",
+              "text": "Ghi việc bạn nhận, khu vực bạn đi được, giờ làm và giá hoặc cách tính giá. Tin đăng được dịch tự động, nên bạn cứ viết bằng tiếng Việt, khách nói tiếng Anh vẫn đọc được."
+            },
+            {
+              "title": "Trả lời trong chat",
+              "text": "Khách nhắn cho bạn qua chat trong eno.vn. Nội dung chat là bằng chứng nếu có chuyện xảy ra. Hãy chốt ngày, giá và giá gồm những gì ngay trong chat."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn cần thuê người, cách nhanh nhất là nhắn cho các bên đang có tin trong [Dịch vụ](/c/services) và hỏi mọi bên cùng một bộ câu hỏi để dễ so sánh. Muốn biết tin tìm thợ có hợp với mục này không, xem [trung tâm trợ giúp](/help). Theo [trang Giới thiệu](/about), eno.vn không có thanh toán trong trang, không giữ tiền hộ và không có bảo vệ người mua. Bạn trả tiền thẳng cho người làm."
+        }
+      ]
+    },
+    {
+      "id": "thue-giup-viec-tho-sua-chua-an-toan",
+      "title": "Thuê giúp việc, thợ sửa chữa thế nào cho an toàn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chốt giá, phạm vi công việc và ngày làm bằng tin nhắn trước khi ai đó đến nhà. Chỉ trả tiền cho việc bạn đã thấy làm xong, hoặc trả qua cổng thanh toán của chính app đặt lịch. Phần lớn rắc rối bắt đầu từ việc chuyển tiền trước cho người chưa từng gặp."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Không bao giờ chuyển cọc trước khi thợ xem tận nơi, hoặc trước khi bạn tận mắt thấy món đồ hay căn phòng mình trả tiền.** Trung tâm trợ giúp của eno.vn ghi rõ eno.vn không bao giờ yêu cầu bạn đặt cọc.",
+            "Gặp trực tiếp, hoặc có mặt ở nhà trong lần đầu thợ đến. Giữ trao đổi trong chat của nền tảng để có bằng chứng.",
+            "Hỏi giá đã gồm linh kiện, tiền đi lại và vật tư chưa. Với app, xem giá trong app trước khi xác nhận.",
+            "Gửi ảnh chỗ hỏng trước khi thợ đến, và xin báo giá rõ ràng sau khi kiểm tra, trước khi mua linh kiện.",
+            "Nếu đang thuê nhà, xem lại hợp đồng trước khi gọi thợ. Có những hư hỏng chủ nhà phải lo, như bài [thuê nhà cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) giải thích. Về tiền cọc thuê nhà, xem [tiền cọc thuê nhà](/rental-deposit-vietnam)."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Chiêu lừa hay gặp",
+          "text": "Người nhận việc đòi chuyển khoản trước để giữ lịch hoặc mua linh kiện, rồi biến mất. Trên trang rao vặt, trả tiền khi việc đã xong. Trên app đặt lịch, chỉ trả trong app. Danh sách cần kiểm tra có ở [trang An toàn](/safety)."
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Người giúp việc ở lại nhà toàn thời gian và hợp đồng lao động với họ. Các app trên bán lượt làm và gói định kỳ, không cung cấp người ở lại.",
+            "Giá mà JupViec và Guvi chỉ hiện trong app. Hãy nhập công việc của bạn vào từng app để xem báo giá riêng.",
+            "Mua sắm nội thất và đồ gia dụng: xem [trang bị nhà ở Việt Nam](/furnishing-a-home-in-vietnam) và [mua sofa cũ TP.HCM](/huong-dan/mua-sofa-cu-tphcm)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "App giúp việc theo giờ nào tốt nhất?",
+      "a": "Chúng tôi không tìm thấy nguồn công khai nào xếp hạng các app giúp việc theo giờ ở Việt Nam. Tính đến ngày 29/11/2026, ba app chính là bTaskee, JupViec và Guvi. Cả ba đều nhận dọn dẹp theo giờ, tổng vệ sinh và vệ sinh máy lạnh. bTaskee công bố giá tham khảo trên website, còn JupViec và Guvi hiện giá trong app. Hãy nhập công việc của nhà bạn vào từng app và so báo giá trước khi đặt."
+    },
+    {
+      "q": "Thuê người dọn dẹp nhà theo giờ giá bao nhiêu?",
+      "a": "Giá thuê người dọn dẹp nhà theo giờ tùy số giờ, diện tích, khung giờ và app bạn dùng. bTaskee công bố giá tham khảo cho gói 2, 3 và 4 tiếng cùng giá tổng vệ sinh, tính đến tháng 11/2026. bTaskee phụ thu 20% cho tổng vệ sinh ngày lễ và có thể tăng giá cuối tuần, trước 8:00 và sau 17:00. Guvi và JupViec hiện giá trong app trước khi đặt. Con số cụ thể nằm trong bảng của bài này."
+    },
+    {
+      "q": "Gọi thợ sửa điện nước tại nhà ở đâu?",
+      "a": "Thợ sửa điện nước tại nhà ở Việt Nam chủ yếu đăng tin trên trang rao vặt. Ngày 29/11/2026, mục dịch vụ của Chợ Tốt có tin sửa điện nước, sửa tủ lạnh, sửa cửa sắt và sơn nhà. Mục Dịch vụ của eno.vn có tin sửa chữa, nhắn tin được qua chat có dịch tự động. Với vệ sinh máy lạnh và máy nước nóng, bTaskee và JupViec nhận đặt lịch. Hãy xin báo giá bằng tin nhắn trước khi thợ đến."
+    },
+    {
+      "q": "App giúp việc có dùng được tiếng Anh không?",
+      "a": "Một số app giúp việc ở Việt Nam dùng được tiếng Anh. Tính đến tháng 11/2026, trang App Store của bTaskee ghi tiếng Anh, và một ghi chú cập nhật cho biết đã thêm tiếng Nhật. App JupViec ghi tiếng Việt và tiếng Anh. App Guvi chỉ ghi tiếng Việt. Trên eno.vn, trang hiển thị theo ngôn ngữ người dùng và tin nhắn được dịch tự động, nên người Việt và người nước ngoài vẫn trao đổi được."
+    },
+    {
+      "q": "Đặt giúp việc qua app trả tiền mặt được không?",
+      "a": "Có, tiền mặt là một cách trả tiền trên các app giúp việc ở Việt Nam. Trang App Store của bTaskee ghi ví bPay, MoMo, ZaloPay, ShopeePay, VNPAY, VietQR, thẻ quốc tế và tiền mặt. Trang App Store của JupViec ghi ngoài tiền mặt còn trả được qua kênh trực tuyến và ví điện tử. Guvi ghi hỗ trợ nhiều phương thức nhưng không nêu tên. Trên trang rao vặt như eno.vn, bạn trả thẳng cho thợ, tốt nhất là sau khi việc xong."
+    },
+    {
+      "q": "Đăng tin dịch vụ sửa chữa, dọn dẹp trên eno.vn thế nào?",
+      "a": "Để đăng tin dịch vụ trên eno.vn, bạn đăng nhập, mở trang Đăng tin và chọn mục Dịch vụ. Ghi rõ việc bạn nhận, khu vực đi được, giờ làm và giá. Theo trang Giới thiệu của eno.vn, đăng tin, xem tin và liên hệ người bán hiện không mất phí. Khách nhắn cho bạn qua chat trong eno.vn, tin nhắn được dịch tự động. Hãy chốt ngày và giá ngay trong chat."
+    },
+    {
+      "q": "App Rada còn gọi thợ sửa chữa tại nhà không?",
+      "a": "Chúng tôi không xác nhận được Rada hiện còn nhận sửa chữa tại nhà. Ngày 29/11/2026, rada.vn chuyển hướng sang website của một nhà bán lẻ khác. Trang App Store của RadaPartner, bản quyền Rada Asia Corp, cập nhật lần cuối ngày 15/9/2025, mô tả app cho đối tác vận tải của Rada: xe sân bay, xe hợp đồng, xe máy và xe khách. Hãy tự kiểm tra trên kho ứng dụng trước khi dùng Rada để gọi thợ."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hourly House Cleaning",
+      "publisher": "bTaskee",
+      "url": "https://www.btaskee.com/en/home-cleaning"
+    },
+    {
+      "title": "General Cleaning (Book your task)",
+      "publisher": "bTaskee",
+      "url": "https://btaskee.com/en/deep-cleaning"
+    },
+    {
+      "title": "bTaskee - Home Services (App Store)",
+      "publisher": "bTaskee Company Limited",
+      "url": "https://apps.apple.com/app/id1054302942"
+    },
+    {
+      "title": "JupViec.vn: Giúp việc theo giờ",
+      "publisher": "JupViec",
+      "url": "https://www.jupviec.vn/"
+    },
+    {
+      "title": "JupViec.vn: Giúp việc theo giờ (App Store)",
+      "publisher": "HMC Clean House Services Development JSC",
+      "url": "https://apps.apple.com/vn/app/jupviec-vn-gi%C3%BAp-vi%E1%BB%87c-theo-gi%E1%BB%9D/id971949581?l=vi"
+    },
+    {
+      "title": "Guvi - Giúp việc nhà theo giờ",
+      "publisher": "Guvi",
+      "url": "https://guvico.com/"
+    },
+    {
+      "title": "GUVI - Giúp Việc Theo Giờ (App Store)",
+      "publisher": "Guvi Technology Solutions Co.",
+      "url": "https://apps.apple.com/us/app/guvi-gi%C3%BAp-vi%E1%BB%87c-theo-gi%E1%BB%9D/id6443966297"
+    },
+    {
+      "title": "Dịch vụ",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-dich-vu-du-lich"
+    },
+    {
+      "title": "RadaPartner (App Store)",
+      "publisher": "Rada Asia Corp",
+      "url": "https://apps.apple.com/am/app/radapartner/id1170409196"
+    },
+    {
+      "title": "Rada - Service Around (App Store)",
+      "publisher": "Apple App Store",
+      "url": "https://apps.apple.com/us/app/rada-service-around/id1064891644"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers"
+  ],
+  "lastChecked": "2026-11-29"
+}

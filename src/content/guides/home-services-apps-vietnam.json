@@ -1,0 +1,322 @@
+{
+  "slug": "home-services-apps-vietnam",
+  "title": "Apps for cleaning, repairs and home services in Vietnam",
+  "description": "bTaskee, JupViec, Guvi, Chợ Tốt and eno.vn compared from their own pages: services, languages, prices, booking, payment and how to contact a provider.",
+  "h1": "Apps and sites to book cleaners, repairers and home services in Vietnam",
+  "eyebrow": "Living in Vietnam",
+  "intro": "As of 29 November 2026, the main apps for booking cleaners and home services in Vietnam are bTaskee, JupViec and Guvi. Classifieds such as Chợ Tốt and eno.vn put you in direct touch with local repairers and other providers. On the booking apps you choose a service, a time and an address, and the app sends someone. On the classifieds you message the provider and agree the job and the price between you.",
+  "keyPoints": [
+    "bTaskee, JupViec and Guvi are booking apps. You pick a service and a time in the app, and the company's partner comes to your home. Cleaning and air-conditioner cleaning are the core services on all three.",
+    "bTaskee was the only one of the three to publish prices on its own pages. It listed hourly cleaning packages at {{vnd:192000-304000}} for 2 to 4 hours and added 20% to general cleaning on public holidays, as of November 2026.",
+    "Languages differ. As of November 2026, the bTaskee app listed English, JupViec listed Vietnamese and English, and Guvi listed Vietnamese only.",
+    "For plumbing, electrical work, fridge repairs and moving, the classifieds carry listings from independent providers. On [eno.vn](/c/services), listings and chat are translated automatically.",
+    "Classifieds have no checkout. Agree the price in writing in the chat, and never pay a deposit before the provider has seen the job or you have seen the work."
+  ],
+  "sections": [
+    {
+      "id": "which-apps-book-home-services-in-vietnam",
+      "title": "Which apps book cleaning and home services in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "As of 29 November 2026, the dedicated home-services apps in Vietnam were **bTaskee, JupViec and Guvi**. Each is run by its own company, and each sends a cleaner or technician to your home after you book in the app. **Chợ Tốt** and **eno.vn** work differently. They are classifieds, where independent providers post services and you contact them directly."
+        },
+        {
+          "type": "p",
+          "text": "Every fact in the table below comes from the option's own website or app-store listing, read on 29 November 2026. Where a page did not say something, the table says so. No published source we found ranks these services against each other, so the table lists them in no particular order."
+        },
+        {
+          "type": "table",
+          "caption": "Home-services apps and sites in Vietnam, from each option's own pages, checked 29 November 2026",
+          "headers": [
+            "Option",
+            "What it is and who it suits",
+            "Languages",
+            "Costs",
+            "How you contact them"
+          ],
+          "rows": [
+            [
+              "**bTaskee** (bTaskee Company Limited)",
+              "An app for 20+ home services, including cleaning, deep cleaning, air-conditioner cleaning, laundry, cooking, moving, and child and elderly care. It suits anyone who wants a booked visit at a set price. The App Store listing says it works in more than 50 provinces and cities across 4 countries.",
+              "App Store listing: English. A recent update added Japanese.",
+              "Hourly cleaning packages of {{vnd:192000-304000}} for 2 to 4 hours. General (deep) cleaning costs {{vnd:600000-1200000}}. Choosing a specific cleaner costs {{vnd:20000}} a booking. General cleaning carries a 20% surcharge on public holidays. bTaskee calls these reference prices.",
+              "Booking in the app. Hotline 1900 636 736, support@btaskee.com and Zalo, all listed on btaskee.com."
+            ],
+            [
+              "**JupViec** (HMC Clean House Services Development JSC)",
+              "Hourly and recurring housekeeping, deep cleaning, daily help, upholstery and carpet cleaning, air-conditioner and appliance cleaning, disinfection and pest control. Its website says it serves 10 provinces and cities, including Hanoi, Ho Chi Minh City, Da Nang and Can Tho.",
+              "App: Vietnamese and English. Website: Vietnamese.",
+              "No prices on its website. The app listing says it has promotions.",
+              "Booking in the app or on the website. Quality hotline 1900 6082. Facebook and Zalo."
+            ],
+            [
+              "**Guvi** (Guvi Technology Solutions Co.)",
+              "Hourly and fixed-schedule housekeeping, deep cleaning, air-conditioner cleaning, childcare, elderly care, laundry, cooking and office cleaning. Offices in Ho Chi Minh City and Hanoi.",
+              "App: Vietnamese only.",
+              "Depends on the type of service, the duration and the floor area. The quote shows in the app before you book. Recurring bookings get better prices, according to guvico.com.",
+              "Booking in the app. Hotline 1900 0027, cskh@guvico.com, Zalo and Messenger."
+            ],
+            [
+              "**Chợ Tốt** (chotot.com)",
+              "A nationwide classifieds site. Its services category held listings for electrical and plumbing work, air-conditioner and fridge repair, painting, moving and housekeeping. It suits people who want to compare local, independent providers.",
+              "Vietnamese.",
+              "Prices are set by each poster.",
+              "Through each listing. The category page did not describe the contact method."
+            ],
+            [
+              "**eno.vn**",
+              "Classifieds for expats and locals in Vietnam. The [services category](/c/services) carries repair, cleaning, moving, home-internet and eSIM listings, and some listings carry an Official partner badge. It suits people who want to deal in their own language.",
+              "The site reads in your language. Listings and chat are translated automatically.",
+              "Browsing, posting and contacting sellers are currently free, according to eno.vn. Each provider sets its own price.",
+              "In-app chat on eno.vn. A linked listing's button opens the original posting on its source site."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Rada** sometimes comes up as an answer to this question. On 29 November 2026, rada.vn redirected to a different retailer's website. The App Store listing for RadaPartner, copyright Rada Asia Corp and last updated on 15 September 2025, describes it as software for Rada's transport partners: airport cars, contract cars, motorbikes and coaches. Rada's customer app, Rada - Service Around, is still on the App Store and describes home and appliance repairs, but it was last updated on 24 September 2020, so check that it still works before you rely on it."
+        }
+      ]
+    },
+    {
+      "id": "how-booking-and-payment-work",
+      "title": "How do booking and payment work on each app?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On all three booking apps, you choose the service, enter your address and the job details, pick a time, and confirm. The company then assigns a partner. Payment rules differ by app, and each describes its own rules in different detail."
+        },
+        {
+          "type": "h3",
+          "text": "bTaskee"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Choose a service",
+              "text": "In the app, pick hourly cleaning, general cleaning or another service. According to bTaskee's hourly cleaning page, the app defaults to 2 hours and you can change the length. For jobs over 4 hours, bTaskee points you to its General Cleaning service."
+            },
+            {
+              "title": "Enter the job details",
+              "text": "Give the address and the size of your home. bTaskee's general cleaning prices are set by floor area and number of staff: {{vnd:600000}} for 3 hours, 80 m² and 2 staff, up to {{vnd:1200000}} for 4 hours, 150 m² and 3 staff, as of November 2026."
+            },
+            {
+              "title": "Pick a time",
+              "text": "bTaskee's pages give service hours of 6:00 to 22:00 every day. Prices can rise automatically before 8:00, after 17:00, at weekends and on public holidays. bTaskee suggests booking 2 to 3 days ahead around holidays and Tết."
+            },
+            {
+              "title": "Confirm and pay",
+              "text": "bTaskee's App Store listing names its own bPay wallet, MoMo, ZaloPay, ShopeePay, VNPAY, VietQR, international bank cards such as Mastercard, or cash. Package (subscription) cleaning is paid in advance and starts once the payment goes through."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "JupViec"
+        },
+        {
+          "type": "p",
+          "text": "JupViec's App Store listing says booking takes 30 seconds and a helper arrives within 60 minutes. It also says you can choose the staff member you prefer. You can pay in cash or through online channels and e-wallets, according to the same listing. JupViec's website says JupViec selects, trains and manages its partners."
+        },
+        {
+          "type": "h3",
+          "text": "Guvi"
+        },
+        {
+          "type": "p",
+          "text": "Guvi lists four steps on guvico.com. You choose a service, then enter the address, date, time, any requests and a promo code. The partner arrives and does the work, and you rate it afterwards. Guvi says someone can accept the job within 15 minutes. You change or cancel a booking in the app or through the hotline. Guvi's App Store listing says it supports several payment methods but does not name them."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Ask for the price in the app before you book",
+          "text": "Only bTaskee published prices on its own pages on 29 November 2026. On JupViec and Guvi the price shows in the app once you enter the job, so compare there before you confirm."
+        }
+      ]
+    },
+    {
+      "id": "how-to-find-a-repairer-in-vietnam",
+      "title": "How do I find a repairer, plumber or electrician in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For appliance servicing, the booking apps are the most direct route. bTaskee lists air-conditioner cleaning, removal and installation, plus water-heater and washing-machine cleaning. JupViec lists air-conditioner and appliance cleaning. For plumbing, wiring, door and window repairs or painting, the classifieds are where independent providers advertise."
+        },
+        {
+          "type": "p",
+          "text": "On 29 November 2026, Chợ Tốt's services category held listings for electrical and plumbing work, fridge and air-conditioner repair, metal doors and windows, house painting and partition walls. eno.vn's [services category](/c/services) had repair listings too, with phone and laptop repair among them. Whichever site you use, describe the fault in writing, ask for a price before the visit, and ask whether parts are included."
+        },
+        {
+          "type": "h3",
+          "text": "What about moving house?"
+        },
+        {
+          "type": "p",
+          "text": "bTaskee lists home moving as a service. On eno.vn, [Saigon Moving](/saigonmoving), an official eno.vn partner based in Binh Thanh, listed full-package home moving in Ho Chi Minh City. Its listing showed {{vnd:1250000}} on 29 November 2026, and the real price varies by move. You contact Saigon Moving through the Chat now button on its storefront. The [moving guide](/guides/saigonmoving) covers how moves are priced. Since July 2025, official addresses use new ward names, but providers still often give the old district names."
+        }
+      ]
+    },
+    {
+      "id": "posting-a-service-on-eno-vn",
+      "title": "How do I post a service or find a provider on eno.vn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "To offer a service, sign in and post it in [Services](/c/services). The page invites you to post your service, and posting is currently free, according to [eno.vn](/about). To find a provider, open a listing and message the poster in the in-app chat. On eno.vn you agree the job between yourselves and pay the provider directly."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Open Services or Post",
+              "text": "Go to [/post](/post) and choose the services category. Give the listing a title that names the job and the area, for example air-conditioner cleaning in Thu Duc."
+            },
+            {
+              "title": "Say what is included",
+              "text": "Write what you do, where you travel, your hours and your price or how you price. Listings are translated automatically, so write in the language you are most comfortable in."
+            },
+            {
+              "title": "Answer in the chat",
+              "text": "Customers message you in the in-app chat, which keeps a record if something goes wrong. Agree the date, the price and what the price covers there."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you need a job done rather than offering one, the quickest route is to message the providers already listed in [Services](/c/services). Ask each one the same questions so you can compare the answers. To check whether a post asking for a service fits the category, see the [help centre](/help). eno.vn has no checkout, escrow or buyer protection, according to its [About page](/about). Payment goes straight to the provider."
+        }
+      ]
+    },
+    {
+      "id": "hiring-safely-in-vietnam",
+      "title": "How do I hire a cleaner or repairer safely in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Agree the price, the scope of the job and the date in writing before anyone comes. Pay only for work you have seen done, or through the booking app's own payment. Most problems start with money sent in advance to someone you have never met."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Never pay a deposit before the provider has seen the job, or before you have seen the item or room you are paying for.** eno.vn's help centre states that eno.vn never asks you to pay a deposit.",
+            "Meet in person, or be at home for the first visit. Keep the conversation in the platform's chat so there is a record.",
+            "Ask whether the price includes parts, travel and supplies. bTaskee says its General Cleaning team brings its own tools at no extra supply fee, unlike its hourly cleaning. For other providers, ask.",
+            "Ask for photos of the fault before a repair visit and a clear quote afterwards, before any parts are bought.",
+            "If you rent, check your lease before you arrange repairs. Some repairs fall to the landlord, as the [renting guide](/renting-an-apartment-vietnam-foreigner) explains. For deposits, see [rental deposits](/rental-deposit-vietnam)."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "The usual trap",
+          "text": "A provider asks for a transfer to book a slot or buy parts and then stops replying. On classifieds, pay when the work is done. On the booking apps, pay only inside the app. The [safety page](/safety) has the checklist."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Full-time live-in domestic workers and their employment terms. The booking apps above sell visits and recurring bookings, not live-in staff.",
+            "Prices that bTaskee, JupViec and Guvi show only inside their apps. Enter your job in each app to see your own quote.",
+            "Furnishing and buying appliances, which is covered in [furnishing a home in Vietnam](/furnishing-a-home-in-vietnam) and [secondhand furniture in Ho Chi Minh City](/secondhand-furniture-ho-chi-minh-city)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the best app for house cleaning in Vietnam?",
+      "a": "No published source we found ranks the house-cleaning apps in Vietnam. As of 29 November 2026, the main apps were bTaskee, JupViec and Guvi. All three book cleaners, deep cleaning and air-conditioner cleaning through their apps. bTaskee publishes reference prices on its website. JupViec's app lists Vietnamese and English, and Guvi's lists Vietnamese only. Compare the in-app quote for your own home before you book."
+    },
+    {
+      "q": "How much does a cleaner cost in Vietnam?",
+      "a": "In Vietnam, a cleaner's price depends on hours, floor area, time of day and the app. bTaskee's own pages list reference prices for 2-, 3- and 4-hour hourly cleaning packages and for larger general cleans, as of November 2026. bTaskee adds 20% to general cleaning on public holidays and may charge more at weekends and peak hours. Guvi and JupViec show their prices in the app before booking. The figures are in the table in this guide."
+    },
+    {
+      "q": "Can I book a cleaner in Vietnam in English?",
+      "a": "Yes, on some apps. As of November 2026, bTaskee's App Store listing showed English, and a recent update added Japanese. JupViec's app listed Vietnamese and English. Guvi's app listed Vietnamese only. On eno.vn, the classifieds site, the site reads in your language and listings and chat are translated automatically, so you can message a provider in English."
+    },
+    {
+      "q": "How do I find a plumber or electrician in Vietnam?",
+      "a": "Plumbers and electricians in Vietnam mostly advertise on classifieds sites. Chợ Tốt's services category listed electrical and plumbing work, fridge and air-conditioner repair and painting on 29 November 2026. eno.vn's services category lists repair providers you can message in translated chat. For air-conditioner and water-heater servicing, bTaskee and JupViec offer booked visits. Get a written quote before any visit."
+    },
+    {
+      "q": "Do I pay cash for home services in Vietnam?",
+      "a": "Cash is one option on the booking apps in Vietnam. bTaskee's App Store listing names its bPay wallet, MoMo, ZaloPay, ShopeePay, VNPAY, VietQR, international bank cards and cash. JupViec's listing says you can pay in cash or through online channels and e-wallets. On classifieds such as eno.vn there is no checkout, so you pay the provider directly, ideally after the work is done."
+    },
+    {
+      "q": "How do I post a service on eno.vn?",
+      "a": "To post a service on eno.vn, sign in, open Post and choose the Services category. Describe the job, the areas you cover, your hours and your price. Posting, browsing and contacting sellers are currently free, according to eno.vn's About page. Customers reply in eno.vn's in-app chat, which is translated automatically. Agree the date and price there."
+    },
+    {
+      "q": "Does the Rada app still book home repairs in Vietnam?",
+      "a": "We could not confirm that Rada books home repairs in Vietnam today. On 29 November 2026, rada.vn redirected to another retailer's website. The RadaPartner App Store listing, copyright Rada Asia Corp, describes software for Rada's transport partners: airport cars, contract cars, motorbikes and coaches. Check the app stores yourself before relying on Rada for repairs."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hourly House Cleaning",
+      "publisher": "bTaskee",
+      "url": "https://www.btaskee.com/en/home-cleaning"
+    },
+    {
+      "title": "General Cleaning (Book your task)",
+      "publisher": "bTaskee",
+      "url": "https://btaskee.com/en/deep-cleaning"
+    },
+    {
+      "title": "bTaskee - Home Services (App Store)",
+      "publisher": "bTaskee Company Limited",
+      "url": "https://apps.apple.com/app/id1054302942"
+    },
+    {
+      "title": "JupViec.vn: Giúp việc theo giờ",
+      "publisher": "JupViec",
+      "url": "https://www.jupviec.vn/"
+    },
+    {
+      "title": "JupViec.vn: Giúp việc theo giờ (App Store)",
+      "publisher": "HMC Clean House Services Development JSC",
+      "url": "https://apps.apple.com/vn/app/jupviec-vn-gi%C3%BAp-vi%E1%BB%87c-theo-gi%E1%BB%9D/id971949581?l=vi"
+    },
+    {
+      "title": "Guvi - Giúp việc nhà theo giờ",
+      "publisher": "Guvi",
+      "url": "https://guvico.com/"
+    },
+    {
+      "title": "GUVI - Giúp Việc Theo Giờ (App Store)",
+      "publisher": "Guvi Technology Solutions Co.",
+      "url": "https://apps.apple.com/us/app/guvi-gi%C3%BAp-vi%E1%BB%87c-theo-gi%E1%BB%9D/id6443966297"
+    },
+    {
+      "title": "Dịch vụ (services category)",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-dich-vu-du-lich"
+    },
+    {
+      "title": "RadaPartner (App Store)",
+      "publisher": "Rada Asia Corp",
+      "url": "https://apps.apple.com/am/app/radapartner/id1170409196"
+    },
+    {
+      "title": "Rada - Service Around (App Store)",
+      "publisher": "Apple App Store",
+      "url": "https://apps.apple.com/us/app/rada-service-around/id1064891644"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "learning-vietnamese-and-finding-your-people-in-saigon"
+  ],
+  "lastChecked": "2026-11-29"
+}

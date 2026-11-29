@@ -1,0 +1,373 @@
+{
+  "slug": "check-seller-before-paying-vietnam",
+  "title": "How to check a seller is legit in Vietnam before you pay",
+  "description": "Seller badges on Shopee, Lazada, Chợ Tốt, Alibaba and Yellow Pages, plus the government business register and eno.vn trust labels, checked November 2026.",
+  "h1": "How to check a seller in Vietnam before you pay: badges, business records and the scams to watch for",
+  "eyebrow": "Buying safely",
+  "intro": "To check a seller in Vietnam, look at what the platform knows about them: shop labels, ratings, account age and identity checks. For a company, look it up on the national business registration portal. Then see the item or room in person before any money moves. Each platform's labels mean something different, and none of them guarantees your deal, so read what each one actually checks.",
+  "keyPoints": [
+    "A platform badge describes the seller's record or paperwork. It does not cover your deal. Yellow Pages Vietnam, for example, says its Verified mark is **not an assessment of product or service quality**.",
+    "For a company, search its name or enterprise code on Vietnam's [national business registration portal](https://dangkykinhdoanh.gov.vn/). The portal has an English version.",
+    "Never pay a deposit for a room, a bike or an item you have not seen. A screenshot of a bank transfer proves nothing until the money shows up in your own banking app.",
+    "On eno.vn, every account starts on the neutral **Building** label. **Trusted** needs a score of 85 or more and at least 3 completed deals in the past year. An **official partner** badge records a signed agreement with eno.vn, not a track record.",
+    "eno.vn holds no money and is not a party to your deal, so you pay the seller directly, after you have the item."
+  ],
+  "sections": [
+    {
+      "id": "how-to-check-a-seller-in-vietnam",
+      "title": "How do I check a seller is legit in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check three things in this order: the seller's record on the platform, the business's registration if it claims to be a company, and the item itself, in person, before you pay. A badge or a good rating makes a seller more likely to be honest. Seeing the goods is the only check that covers your actual deal."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Read the seller's label and history",
+              "text": "Open the seller's profile, not just the listing. Look at the shop label (Mall, Shop Yêu Thích, Verified Supplier, Trusted), the rating, how long the account has existed and how quickly it replies to chat. On every platform, a new account with no reviews and a price well below the market is the profile to slow down on."
+            },
+            {
+              "title": "Keep the conversation on the platform",
+              "text": "Use the platform's own chat. If a seller pushes you to move to a private app straight away, or to pay outside the checkout, you lose the platform's record of what was agreed."
+            },
+            {
+              "title": "Look up a company on the government register",
+              "text": "If the seller says they are a company or a registered shop, ask for the enterprise code (mã số doanh nghiệp). Search it on the [national business registration portal](https://dangkykinhdoanh.gov.vn/) and check that the name and address match what the seller told you."
+            },
+            {
+              "title": "See it before money moves",
+              "text": "Meet in a public place or at the property. Test the item, check the room, then pay. For deposits on homes, read [how rental deposits work in Vietnam](/rental-deposit-vietnam) first."
+            },
+            {
+              "title": "Confirm payment in your own app",
+              "text": "If you are the one selling, wait until the money appears in your own banking app before you hand anything over. A screenshot can be edited."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seller-labels-compared",
+      "title": "What do seller labels mean on the big platforms in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Every platform gives its badge to sellers who meet its own test, and the tests are different. Some check performance (ratings, reply rates), some check brand authorisation, and some check only that a company confirmed its own details. The two tables below describe each option from its own published pages, as read on 29 November 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Seller-checking options in Vietnam: what each is and its seller labels (from each option's own pages, read 29 November 2026)",
+          "headers": [
+            "Option",
+            "What it is",
+            "Seller labels, as the option describes them",
+            "Who it suits"
+          ],
+          "rows": [
+            [
+              "**Shopee** (shopee.vn)",
+              "Online shopping platform",
+              "**Shopee Mall**: official shops opened by domestic and international brands. **Shop Yêu Thích**: a rating of about 4.0 or higher and a chat response rate of about 75% or higher. **Shop Yêu Thích+**: about 4.8 and 90%. Figures from Shopee's blog post of 13 July 2026.",
+              "Buyers of new goods who want platform checkout and returns"
+            ],
+            [
+              "**Lazada** (lazada.vn)",
+              "Online shopping platform",
+              "**LazMall**: official brand stores. Lazada says LazMall goods are 100% genuine, with a 200% refund if a counterfeit is found, and that a 30-day return policy has applied to LazMall and Choice products since June 2024.",
+              "Buyers who want branded goods from official stores"
+            ],
+            [
+              "**Chợ Tốt** (chotot.com)",
+              "Classifieds site, launched in 2012 by its own account",
+              "Its home page shows no seller-verification label. A 2022 Chợ Tốt article describes a **Thanh toán đảm bảo** (guaranteed payment) option: a 10% deposit, full payment or cash on delivery, in a promotion that ran until 31 October 2022. Check the current terms in the app.",
+              "Secondhand goods, vehicles and property between individuals"
+            ],
+            [
+              "**Alibaba.com**",
+              "Business-to-business marketplace",
+              "**Verified Supplier**: a paid membership tier. A third-party inspection company verifies the supplier on site, and Alibaba says the assessment report is open to all buyers.",
+              "Businesses sourcing from suppliers in volume"
+            ],
+            [
+              "**Yellow Pages Vietnam** (yellowpages.com.vn)",
+              "Business directory run by Viet Business Information And Technology JSC",
+              "**Verified**: the company signed and stamped its own profile. The site says this is not an assessment of quality or a guarantee of delivery, and that it is not a party to any transaction.",
+              "Finding and contacting Vietnamese suppliers and service firms"
+            ],
+            [
+              "**eno.vn**",
+              "Classifieds marketplace for expats and locals in Vietnam",
+              "Trust labels (Caution, Building, Trusted) calculated from the seller's record, and an **official partner** badge for partner shops. See the eno.vn section below.",
+              "Expats and locals buying, renting or hiring locally"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Languages, costs and how you reach the seller (from each option's own pages, read 29 November 2026)",
+          "headers": [
+            "Option",
+            "Languages",
+            "Costs or fees",
+            "How you contact the other side"
+          ],
+          "rows": [
+            [
+              "Shopee",
+              "The pages read were in Vietnamese",
+              "Not stated on the pages read",
+              "In-app chat (Shopee scores shops on how often they reply to chat)"
+            ],
+            [
+              "Lazada",
+              "The pages read were in Vietnamese",
+              "Not stated on the pages read",
+              "Not stated on the pages read"
+            ],
+            [
+              "Chợ Tốt",
+              "The pages read were in Vietnamese",
+              "Posting is free, according to its home page",
+              "Not stated on the home page"
+            ],
+            [
+              "Alibaba.com",
+              "The pages read were in English",
+              "Verified Supplier is a paid membership for suppliers. The fee is not stated on the page",
+              "Not stated on the Verified Supplier page"
+            ],
+            [
+              "Yellow Pages Vietnam",
+              "English, with the Vietnamese version at trangvangvietnam.com",
+              "Listing a business is free, according to its home page",
+              "Phone, email, Zalo, WhatsApp, Skype or Line"
+            ],
+            [
+              "eno.vn",
+              "Interface in 11 languages, with listings machine-translated",
+              "Browsing, posting and contacting sellers are currently free",
+              "In-app chat on eno.vn. A linked listing opens the original posting on its source site"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "A badge is not a guarantee",
+          "text": "Shopee's and Lazada's labels come from performance and brand checks. Alibaba's comes from an on-site inspection. Yellow Pages' Verified mark is a self-declared, signed profile. None of them tells you whether the phone in front of you works or the room matches its photos."
+        }
+      ]
+    },
+    {
+      "id": "check-business-registration-vietnam",
+      "title": "How do I check a business is registered in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Search the company on the national business registration portal (Cổng thông tin quốc gia về đăng ký doanh nghiệp) at [dangkykinhdoanh.gov.vn](https://dangkykinhdoanh.gov.vn/). The portal's footer credits the Ministry of Finance, and its header switches between Vietnamese and English."
+        },
+        {
+          "type": "p",
+          "text": "The home page has a **Find enterprise** search (Tìm doanh nghiệp) and a separate search for cooperatives. Ask the seller for the enterprise code (mã số doanh nghiệp), which is also the tax code on Vietnamese invoices. A code is harder to fake than a name, so search by the code if you can."
+        },
+        {
+          "type": "h3",
+          "text": "What should match on the register?"
+        },
+        {
+          "type": "p",
+          "text": "The company name should match the one on the seller's contract, invoice or shop page, and so should the head-office address. If the seller sends you to a different company than the one named on the paperwork, stop and ask why before you pay."
+        },
+        {
+          "type": "h3",
+          "text": "What if the seller is a household business or an individual?"
+        },
+        {
+          "type": "p",
+          "text": "Most secondhand sellers and many private landlords are individuals, so there is nothing to look up. For them the platform record and an in-person check are the tools that work. For renting a home from a private landlord, see [renting an apartment in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner)."
+        }
+      ]
+    },
+    {
+      "id": "common-scams-in-vietnam",
+      "title": "What are the common seller scams in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "There are two common scams. One asks you for a deposit before you have seen anything. The other uses a fake transfer screenshot to make a payment look done. Both rely on getting you to act before you can check."
+        },
+        {
+          "type": "h3",
+          "text": "Why is a deposit before viewing a red flag?"
+        },
+        {
+          "type": "p",
+          "text": "A deposit before viewing has no protection, and a listing can be copied from someone else's photos. The usual pressure lines are 'many people want it' and 'transfer now to hold it'. A real landlord or seller can show you the room or the item first. For homes, paying the deposit belongs at the lease signing, and [the deposit guide](/rental-deposit-vietnam) covers what is normal."
+        },
+        {
+          "type": "h3",
+          "text": "How do fake transfer screenshots work?"
+        },
+        {
+          "type": "p",
+          "text": "A buyer sends an edited image of a 'successful' bank transfer, then asks you to hand over the goods or refund an 'overpayment'. Open your own banking app and check that the money has arrived before anything changes hands. Never refund money that you cannot see in your own account."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Price far below the market** for a phone, a motorbike or an apartment in District 1 or Thao Dien. Compare it with similar listings first.",
+            "**A brand-new account** with no reviews, especially one that asks for payment outside the platform.",
+            "**A courier who wants a fee first** for goods you have not received.",
+            "**A job that asks you to pay.** On teaching offers, read [teaching job scams in Vietnam](/teach-in-vietnam/teaching-job-scams-in-vietnam)."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Meet in person, pay last",
+          "text": "Never pay a deposit before you have seen the item or the room. Meet somewhere public, check the item, and pay only once you have it."
+        }
+      ]
+    },
+    {
+      "id": "eno-vn-trust-labels",
+      "title": "What do eno.vn's trust labels and official-partner badge mean?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eno.vn gives each seller one trust label, worked out from their real record on the site. Official partner shops show a partner badge instead. The trust badges article in [eno.vn's help centre](/help) sets out the rules. As read on 29 November 2026, the score is recalculated daily and cannot be bought."
+        },
+        {
+          "type": "table",
+          "caption": "eno.vn trust labels, according to eno.vn's help centre, as read on 29 November 2026",
+          "headers": [
+            "Label",
+            "What it means"
+          ],
+          "rows": [
+            [
+              "**Building**",
+              "A normal account. Every new account starts here, at a score of 60. It is a neutral label, not a warning."
+            ],
+            [
+              "**Trusted**",
+              "A score of 85 or more, at least 3 completed deals in the past year, enough account age or reviews from different buyers, and a clean record for 90 days."
+            ],
+            [
+              "**Caution**",
+              "A score under 60, or an open hold for a reported scam."
+            ],
+            [
+              "**Official partner**",
+              "Replaces the score on a partner's listings and storefront. The badge records a signed agreement with eno.vn, not a track record."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The score goes up with a verified phone, a verified identity (an ID document and a selfie checked by eno.vn's team), account age, reviews from buyers who actually dealt with the seller, and completed deals. A report counts only after an admin confirms it. A confirmed scam does not fade with time."
+        },
+        {
+          "type": "p",
+          "text": "The official partners shown on eno.vn include GoPlus for apartments ([storefront](/goplus), homes in [rentals](/c/rentals)), Saigon Moving for moving house ([storefront](/saigonmoving)) and VinWonders for [tickets](/c/tickets-travel). A partner answers its own listings in eno.vn chat."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "What eno.vn does not do",
+          "text": "A label describes a seller's past behaviour, not your deal. eno.vn is not a party to the transaction and holds no money, so there is no checkout or buyer protection. You pay the seller directly, after you have the item. More advice is on the [safety page](/safety)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Getting money back after a scam. Your bank and the police handle that, and the steps depend on how you paid.",
+            "Checking a landlord's ownership papers or a lease line by line. See [renting an apartment in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner).",
+            "Each platform's full returns and refund rules. Read the current policy in that platform's own app before you order, because the terms change."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I check a seller is legit in Vietnam?",
+      "a": "To check a seller in Vietnam, read the seller's profile label, rating, account age and reply rate on the platform, and keep the conversation in the platform's chat. If the seller claims to be a company, search its enterprise code on the national business registration portal at dangkykinhdoanh.gov.vn. Then see the item or room in person, and pay only once you have it."
+    },
+    {
+      "q": "How do I check if a company is registered in Vietnam?",
+      "a": "Vietnam's national business registration portal, dangkykinhdoanh.gov.vn, has a Find enterprise search and an English version. Ask the company for its enterprise code, which is also its tax code, and search by that rather than by name. Check that the registered name and head-office address match the contract, invoice or shop page the seller gave you."
+    },
+    {
+      "q": "What does Shop Yêu Thích mean on Shopee?",
+      "a": "Shop Yêu Thích is a Shopee label for shops with good sales and service. According to Shopee's blog post of 13 July 2026, it needs a rating of about 4.0 or higher and a chat response rate of about 75% or higher. Shop Yêu Thích+ needs about 4.8 and 90%. Shopee Mall is a separate label for official brand shops."
+    },
+    {
+      "q": "Is it safe to pay a deposit before viewing a room in Vietnam?",
+      "a": "Paying a deposit before viewing a room in Vietnam is the most common way renters lose money, because photos can be copied and the deposit has no protection. A genuine landlord or agent can show the room first. Pay a deposit only after you have seen the room, ideally when you sign the lease, and get a receipt."
+    },
+    {
+      "q": "How can I tell if a bank transfer screenshot is fake?",
+      "a": "A bank transfer screenshot can be edited to show a payment that never happened, so the image itself proves nothing. A seller in Vietnam should open their own banking app and confirm the money has arrived before handing over goods. Never refund an 'overpayment' that does not appear in your own account."
+    },
+    {
+      "q": "What does the Trusted label mean on eno.vn?",
+      "a": "The Trusted label on eno.vn means the seller has a trust score of 85 or more, at least 3 completed deals in the past year, enough account age or reviews from different buyers, and a clean record for 90 days, according to eno.vn's help centre as of November 2026. The label describes past behaviour and does not guarantee a particular deal."
+    },
+    {
+      "q": "What is an official partner on eno.vn?",
+      "a": "An official partner on eno.vn is a business that has signed an agreement with eno.vn, such as GoPlus for apartments or Saigon Moving for moving house. On the partner's listings and storefront, the official partner badge replaces the trust score. The badge records the agreement, not a track record, and the partner answers its own listings in eno.vn chat."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cổng thông tin quốc gia về đăng ký doanh nghiệp",
+      "publisher": "National Business Registration Portal (Ministry of Finance)",
+      "url": "https://dangkykinhdoanh.gov.vn/"
+    },
+    {
+      "title": "Các loại shop trên Shopee",
+      "publisher": "Shopee Vietnam",
+      "url": "https://shopee.vn/blog/cac-loai-shop-tren-shopee/"
+    },
+    {
+      "title": "Lazada Vietnam llms.txt",
+      "publisher": "Lazada Vietnam",
+      "url": "https://www.lazada.vn/llms.txt"
+    },
+    {
+      "title": "Verified Supplier",
+      "publisher": "Alibaba.com",
+      "url": "https://seller.alibaba.com/verified-supplier"
+    },
+    {
+      "title": "What Verified Means",
+      "publisher": "Yellow Pages Vietnam",
+      "url": "https://yellowpages.com.vn/verified"
+    },
+    {
+      "title": "Chợ Tốt home page",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/"
+    },
+    {
+      "title": "Bán qua Thanh toán đảm bảo cùng Chợ Tốt",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/kinh-nghiem/ban-qua-thanh-toan-dam-bao-cung-cho-tot.html"
+    }
+  ],
+  "related": [
+    "teaching-job-scams-in-vietnam",
+    "is-ho-chi-minh-city-safe",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "banking-and-sending-money-home-from-vietnam"
+  ],
+  "lastChecked": "2026-11-29"
+}
