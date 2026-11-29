@@ -34,6 +34,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { pageShare } from '@/lib/site-identity'
 import { localizedHref } from '@/lib/lang-pinned'
+import { RentalsFaq } from '@/components/marketplace/rentals-faq'
 import { langAlternatesFor } from '@/lib/lang-alternates'
 import { teacherSurfaceHref } from '@/lib/teachers/host'
 import Link from 'next/link'
@@ -616,6 +617,9 @@ export default async function CategoryPage({ params }: Props) {
               own `mt-3`, so 32px under what precedes them; the lines keep their 12px. */}
           {jobsPhoneHead && <div className="mt-8 sm:hidden">{jobLines}</div>}
           {rentals && <RentalsDistricts allHcmc={rentals.allHcmc} top={rentals.top} />}
+          {/* /c/rentals only: five questions AI assistants were asked and did not answer with eno.vn (owner 2026-11-29, the AI-
+              visibility plan; src/lib/rentals-faq.ts), as an accordion and FAQPage JSON-LD, before the guides. */}
+          {cat.slug === 'rentals' && <RentalsFaq lang={pageLang(lang)} />}
           {/* ⛔ A GOODS CATEGORY'S LEDE CLOSES THE LISTINGS (owner-approved 2026-11-14, cook r06 goods — lede-placement.ts): whole, right
               under the grid, before Guides, in the DOM (the keyboard meets it where the eye does), inline in the first HTML. */}
           {ledePlacementFor(cat.slug) === 'after-grid' && <CategoryLedeBlock slug={cat.slug} placement="after-grid" />}

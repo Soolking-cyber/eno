@@ -24,7 +24,10 @@ describe('the Organization entity fields', () => {
   it('sameAs is every profile eno OWNS — the nine socials (GitHub org included) plus the entity profiles, never the community group or a chat line', () => {
     const f = marketplaceOrganizationFields('https://eno.vn')
     expect(f.sameAs).toEqual([...SOCIALS.filter((s) => s.me).map((s) => s.href), ...ENTITY_PROFILES])
-    expect(f.sameAs).toHaveLength(14)
+    expect(f.sameAs).toHaveLength(15)
+    // eno.vn's own Wikidata item (the marketplace, not its operator Q142299861): the entity link that separates eno.vn from the
+    // ENO antacid brand in AI answers (2026-11-29).
+    expect(f.sameAs).toContain('https://www.wikidata.org/wiki/Q142299893')
     // The public Telegram channel; the footer's chat account and the WhatsApp line are contact routes, not profiles.
     expect(f.sameAs).toContain('https://t.me/enovietnam')
     expect(f.sameAs.filter((u) => u.startsWith('https://t.me/'))).toEqual(['https://t.me/enovietnam'])
@@ -40,6 +43,12 @@ describe('the Organization entity fields', () => {
     expect(new Set(f.sameAs).size).toBe(f.sameAs.length)
     expect(f.sameAs).toContain('https://www.linkedin.com/company/eno-vn/')
     expect(f.sameAs.some((u) => u.includes('/groups/'))).toBe(false)
+  })
+
+  it('says what eno.vn is not: the disambiguatingDescription separates it from the ENO antacid', () => {
+    const f = marketplaceOrganizationFields('https://eno.vn') as Record<string, unknown>
+    expect(f.disambiguatingDescription).toMatch(/^eno\.vn is an online classifieds marketplace in Vietnam/)
+    expect(f.disambiguatingDescription).toMatch(/not related to ENO fruit salt/)
   })
 
   it('publishingPrinciples points at how the guides are written and approved (the guides hub\'s "How these are made")', () => {

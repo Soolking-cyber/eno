@@ -101,7 +101,21 @@ export const ENTITY_PROFILES: readonly string[] = [
   // eno.vn's public Telegram channel (2026-11-27; its page, read that day, is titled "eno.vn — rao vặt Việt Nam" and links
   // https://eno.vn). sameAs only: the footer's Telegram mark is the chat account, a contact line, not a profile.
   'https://t.me/enovietnam',
+  // eno.vn's own Wikidata item (2026-11-29, owner "go" on the AI-visibility plan): "eno.vn — online classifieds marketplace in
+  // Vietnam", official website https://eno.vn (P856). The operator, ENO Company Limited, is Q142299861; this node is the
+  // marketplace, so it names the marketplace item. ChatGPT answered "what is eno?" with the ENO fruit-salt antacid: a Wikidata
+  // sameAs is the entity link that tells the two apart.
+  'https://www.wikidata.org/wiki/Q142299893',
 ]
+
+/**
+ * ONE SENTENCE THAT SEPARATES eno.vn FROM THE ANTACID (schema.org disambiguatingDescription). SEO Site Checkup's ChatGPT
+ * visibility analysis, 2026-11-29: asked "What is eno, and who is it intended for?", ChatGPT described ENO Fruit Salt.
+ * The marketplace node already says what eno.vn is (`description`); this says what it is not, in the field schema.org keeps
+ * for exactly that.
+ */
+export const DISAMBIGUATING_DESCRIPTION =
+  'eno.vn is an online classifieds marketplace in Vietnam, operated by ENO Company Limited. It is not related to ENO fruit salt, the antacid brand.'
 
 /**
  * What eno.vn knows about (schema.org knowsAbout): its own categories and the guides it publishes, as topics, never claims.
@@ -146,6 +160,7 @@ export function marketplaceOrganizationFields(origin: string) {
     knowsAbout: [...KNOWS_ABOUT],
     // How eno.vn's guides are written and approved (the guides hub's "How these are made"; owner 2026-11-22).
     publishingPrinciples: `${origin}/guides#how`,
+    disambiguatingDescription: DISAMBIGUATING_DESCRIPTION,
     ...(POSTING_IS_FREE && !IS_SERVICES ? { makesOffer: marketplacePriceOffer(origin) } : {}),
   }
 }

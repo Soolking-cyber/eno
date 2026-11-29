@@ -14,7 +14,7 @@ import { MCP_NPM_PACKAGE, MCP_NPM_URL, MCP_REGISTRY_NAME, MCP_REGISTRY_URL } fro
 import { AGENT_SKILLS_REPO_URL, AGENT_SKILLS_SH_URL } from '@/lib/agent-skills'
 import { RETIRED_NAV_CATEGORIES } from '@/lib/retired-categories'
 import { COMPANY, OPERATOR_REGISTERED } from '@/lib/site-legal'
-import { POSTING_IS_FREE } from '@/lib/site-identity'
+import { DISAMBIGUATING_DESCRIPTION, POSTING_IS_FREE } from '@/lib/site-identity'
 import { CITY_KEYS, CITY_NAMES, inCity, loadSiteFacts, type SiteFacts } from '@/lib/site-facts'
 
 /**
@@ -429,6 +429,8 @@ function marketplaceBody(f: SiteFacts | null, full = false): string {
   return `# ${SITE_NAME}
 
 > ${marketplaceSummary(f)}
+
+${DISAMBIGUATING_DESCRIPTION}
 
 ## When to use this site
 
