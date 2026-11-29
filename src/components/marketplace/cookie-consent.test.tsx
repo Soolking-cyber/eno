@@ -152,7 +152,7 @@ describe('CookieConsent — the question', () => {
     for (const n of [/^Personalization$/, /^Analytics$/, /^Advertising$/]) expect(checked(sw(n))).toBe(false)
   })
 
-  it('names every purpose and vendor, says all stay off until a choice, and never promises "keep you signed in"', async () => {
+  it('names every purpose and vendor, says the activity is sensitive personal data, and never promises "keep you signed in"', async () => {
     await openFirstVisitBar()
     const text = bar()!.textContent ?? ''
     expect(text).toContain('Google Analytics')
@@ -160,13 +160,13 @@ describe('CookieConsent — the question', () => {
     expect(text).toContain('Meta')
     expect(text).toContain('TikTok')
     // ⛔ …and WHY, in the layer that holds Accept (Decree 356 Art 6(4)): an Accept must never be given without it.
-    expect(text).toMatch(/Your activity is sensitive personal data, so all stay off until you choose/)
+    expect(text).toMatch(/Your activity is sensitive personal data\./)
     expect(text).not.toMatch(/keep you signed in/i)
   })
 
   it('asks (a request, not a notice) and says "suggest", never "rank" — /legal/ranking promises results are not reordered by personal data', async () => {
     await openFirstVisitBar()
-    expect(bar()!.textContent).toMatch(/Can we use cookies for listing suggestions.*\?/)
+    expect(bar()!.textContent).toMatch(/Allow cookies for listing suggestions.*\?/)
     expect(bar()!.textContent).not.toMatch(/\brank|reorder/i)
   })
 
@@ -178,8 +178,8 @@ describe('CookieConsent — the question', () => {
     expect(title.textContent).toBe('Cookie consent')
     expect(title.className).toContain('sr-only')
     // …and it says the choice is not final — the withdrawal path is named in the first layer (both review seats
-    // refused a bare "Change anytime" on 2026-10-03) — and that all stay off until then.
-    expect(bar()!.textContent).toMatch(/all stay off until you choose\. Change anytime in Cookie settings\./)
+    // refused a bare "Change anytime" on 2026-10-03).
+    expect(bar()!.textContent).toMatch(/sensitive personal data\. Change anytime in Cookie settings\./)
     // Each use is a PURPOSE first, then its vendor — never the brand alone.
     expect(bar()!.textContent).toMatch(/analytics \(Google Analytics, Microsoft Clarity\)/)
   })
@@ -382,6 +382,14 @@ describe('CookieConsent — the switches (consent v2)', () => {
     expect(desc).not.toMatch(/mã hoá|mã hóa/)
   })
 
+  it('⛔ the Vietnamese question is a question: "Cho phép eno … không?" — a bare "Cho phép …?" is an order (commit gate, 2026-11-29)', () => {
+    // Read from the source, as the fingerprint test does: the web question's tr() pair, English then Vietnamese.
+    const src = readFileSync(join(__dirname, 'cookie-consent.tsx'), 'utf8')
+    const vi = src.match(/'Allow cookies for listing suggestions[^']*',\s*'([^']*)'/)?.[1] ?? ''
+    expect(vi).toMatch(/^Cho phép eno dùng cookie để gợi ý tin đăng, .*\(Meta, TikTok, Google\) không\? /)
+    expect(vi).toContain('Hoạt động của bạn là dữ liệu cá nhân nhạy cảm.')
+  })
+
   it('⛔ the purpose descriptions — where each vendor is named — are text-xs body copy, not the bar’s smallest type', async () => {
     await openFirstVisitSettings()
     for (const n of [/^Personalization$/, /^Analytics$/, /^Advertising$/]) {
@@ -471,7 +479,7 @@ describe('CookieConsent — the bar', () => {
   it('⛔ no text candidate bigger than a word (speed plan item 7): every visible word is its own aria-hidden inline-block, no loose text between them, one sr-only copy reads it whole', async () => {
     await openFirstVisitBar()
     const copy = [...bar()!.querySelectorAll('.sr-only')].find((e) => /listing suggestions/.test(e.textContent ?? ''))!
-    expect(copy.textContent).toMatch(/^Can we use cookies .*all stay off until you choose\. Change anytime in Cookie settings\.$/)
+    expect(copy.textContent).toMatch(/^Allow cookies .*sensitive personal data\. Change anytime in Cookie settings\.$/)
     // Chromium unions every loose text node of a block — even a lone space — into ONE candidate (measured: 13,585 px²
     // with plain spaces between the boxes), so anything visible outside a box brings the bar back as the LCP.
     const walker = document.createTreeWalker(copy.parentElement!, NodeFilter.SHOW_TEXT)
@@ -728,6 +736,7 @@ const COPY_FINGERPRINTS: Record<string, string> = {
   '2026-11-25': '05be68168009b5f8',
   '2026-11-29': '735968ff1aec5ade',
   '2026-11-29b': 'a6198b8e92ad24cc',
+  '2026-11-29c': '57889b0010d4c251',
 }
 
 describe('CookieConsent — the copy version is held to the words', () => {

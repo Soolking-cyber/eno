@@ -608,13 +608,20 @@ export function CookieConsent() {
    * `tap-44` hit area around it (`relative` is required: ui/button does not bake it). Below 360px the padding narrows to 8px and
    * the gap to 8px, so the three Vietnamese words still fit one row at 320 (measured 281px of 272 at 12px padding); a wider
    * rendering falls to a second row at the end (the row's flex-wrap), never clipped.
+   * ⚠️ FROM `sm` (owner, 2026-11-29: "desktop buttons center them to card and have proper professional looking spacing only
+   * desktop mobile one is intentional"): the row centres in the card, 12px apart and 20px under the sentence, each at least
+   * 112px with 20px padding — every English and Vietnamese word fits that, so the three come out one width (measured 112 /
+   * 112 / 113). A phone keeps the row at the end. `sm`, not `lg`: from 40rem the card is the same 448px card as on a desktop.
+   * ⚠️ The detailed view's row centres too, but keeps 16px padding and its 10px gap: its column beside the illustration is
+   * ~418px, and "Lưu lựa chọn" / "Từ chối tất cả" / "Chấp nhận tất cả" take 410 at that size — at 20px / 12px they took
+   * 438 and left "Chấp nhận tất cả" alone on a second row (measured, commit gate).
    */
-  const choice = 'press relative tap-44 h-auto min-h-9 rounded-lg border-muted-foreground/50 bg-transparent px-2 py-1.5 text-center text-sm font-medium leading-tight text-foreground hover:bg-foreground/10 active:bg-foreground/10 min-[360px]:px-4'
+  const choice = 'press relative tap-44 h-auto min-h-9 rounded-lg border-muted-foreground/50 bg-transparent px-2 py-1.5 text-center text-sm font-medium leading-tight text-foreground hover:bg-foreground/10 active:bg-foreground/10 min-[360px]:px-4 sm:min-w-28 sm:px-5'
   /** The detailed view's three, which hold longer words ("Save my choices"): on a phone they share the row equally and wrap
    *  their words, rather than leaving "Accept all" alone on a second row (measured at 390: 355px of buttons in 342). The same
    *  outline, type, height and press as `choice`; its own string because it needs `whitespace-normal` against ui/button's base
    *  `whitespace-nowrap` (the words could not wrap) and `flex-1` below sm. */
-  const settingsChoice = 'press relative tap-44 h-auto min-h-9 flex-1 rounded-lg border-muted-foreground/50 bg-transparent px-2 py-1.5 text-center text-sm font-medium leading-tight text-foreground whitespace-normal hover:bg-foreground/10 active:bg-foreground/10 sm:flex-none sm:whitespace-nowrap sm:px-4'
+  const settingsChoice = 'press relative tap-44 h-auto min-h-9 flex-1 rounded-lg border-muted-foreground/50 bg-transparent px-2 py-1.5 text-center text-sm font-medium leading-tight text-foreground whitespace-normal hover:bg-foreground/10 active:bg-foreground/10 sm:min-w-28 sm:flex-none sm:whitespace-nowrap sm:px-4'
 
   return (
     /* ⛔ A BAR AT THE BOTTOM, NEVER A CARD IN THE MIDDLE — AND STILL NEVER WITH A BACKDROP.
@@ -768,8 +775,14 @@ export function CookieConsent() {
                 * Recently viewed suggestions from the visitor's own activity (`p`), Google Analytics (`a`)
                 * and Meta / Google ad measurement (`d`) — the settings rows say the same, one by one.
                 * ⛔ THE SHORTEST FIRST LAYER (owner, 2026-11-29: "initial message in the browser as short concise as possible
-                * too much text"): each use with its vendors (Clarity and TikTok are started only for a "yes" to words that NAMED
-                * them — clarity.ts, tiktok-consent.ts — so the names stay), WHY nothing is on yet, and the withdrawal path.
+                * too much text"; again the same evening: "make this as short as possible too much text" — 37 words → 29): each
+                * use with its vendors (Clarity and TikTok are started only for a "yes" to words that NAMED them — clarity.ts,
+                * tiktok-consent.ts — and Decree 13 Art 11(2)(c) makes knowing who processes the data a condition of a valid
+                * consent, so the names stay), the sensitive-data notice, and the withdrawal path. Nothing else: "Can we use" became
+                * "Allow", and "so all stay off until you choose" went (the buttons ask; the Customize view says each stays off).
+                * ⚠️ THE VIETNAMESE KEEPS "… không?" (commit gate, opus): without it "Cho phép …?" is an order with a question mark,
+                * not a request.
+                * This is the floor — every word left is one of those three, and a shorter card is a weaker Accept.
                 * ⛔ THE "WHY" STAYS IN THIS LAYER, SHORT: on-site behaviour is sensitive personal data under Decree 356/2025 (Art
                 * 4(1) lists it; Art 6(4) requires saying so) — Accept is here, so the notice must be too (commit gate, opus: a cut
                 * that left it only in the Customize view let an Accept record consent without it). "under Vietnamese law" is the
@@ -804,8 +817,8 @@ export function CookieConsent() {
                       'Bạn cho phép eno dùng hoạt động trong ứng dụng để gợi ý tin đăng không? Theo luật Việt Nam, đây là dữ liệu cá nhân nhạy cảm, nên mục này tắt đến khi bạn chọn. Đổi bất cứ lúc nào trong Cài đặt cookie. Phân tích và quảng cáo luôn tắt trong ứng dụng.',
                     )
                   : tr(
-                      'Can we use cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and ad measurement (Meta, TikTok, Google)? Your activity is sensitive personal data, so all stay off until you choose. Change anytime in Cookie settings.',
-                      'Bạn cho phép eno dùng cookie để gợi ý tin đăng, phân tích (Google Analytics, Microsoft Clarity) và đo lường quảng cáo (Meta, TikTok, Google) không? Hoạt động của bạn là dữ liệu cá nhân nhạy cảm, nên tất cả đều tắt đến khi bạn chọn. Đổi bất cứ lúc nào trong Cài đặt cookie.',
+                      'Allow cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and ad measurement (Meta, TikTok, Google)? Your activity is sensitive personal data. Change anytime in Cookie settings.',
+                      'Cho phép eno dùng cookie để gợi ý tin đăng, phân tích (Google Analytics, Microsoft Clarity) và đo lường quảng cáo (Meta, TikTok, Google) không? Hoạt động của bạn là dữ liệu cá nhân nhạy cảm. Đổi bất cứ lúc nào trong Cài đặt cookie.',
                     )}
                   tail={<BoxedLink href={siteHref('/privacy')} label={tr('Privacy Policy', 'Chính sách bảo vệ dữ liệu cá nhân')} className="font-medium text-foreground" />}
                 />
@@ -820,7 +833,7 @@ export function CookieConsent() {
                 * Each aria-label STARTS with its visible words (WCAG 2.5.3, so voice control still finds it) and then says the
                 * effect. The recorded actions are unchanged: allow_all / decline_all, and Customize records nothing.
                 */}
-              <div className="mt-4 flex flex-wrap justify-end gap-2 min-[360px]:gap-2.5">
+              <div className="mt-4 flex flex-wrap justify-end gap-2 min-[360px]:gap-2.5 sm:mt-5 sm:justify-center sm:gap-3">
                 <Button variant="outline" size="none" onClick={openSettings} className={choice} aria-label={tr('Customize — pick what to allow', 'Tùy chỉnh — chọn từng mục')}>
                   {tr('Customize', 'Tùy chỉnh')}
                 </Button>
@@ -896,7 +909,7 @@ export function CookieConsent() {
                 * The view change re-arms the ARM_AFTER_MS window, so a double tap on Settings cannot
                 * land on whichever of these sits under it.
                 */}
-              <div className="mt-3 flex flex-wrap justify-end gap-2.5">
+              <div className="mt-3 flex flex-wrap justify-end gap-2.5 sm:mt-5 sm:justify-center">
                 <Button variant="outline" size="none" onClick={save} className={settingsChoice}>
                   {tr('Save my choices', 'Lưu lựa chọn')}
                 </Button>

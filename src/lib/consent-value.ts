@@ -82,8 +82,13 @@ export const CONSENT_VERSION = 2
  *                text"): each use with its vendors, "Your activity is sensitive personal data, so all stay off until you
  *                choose. Change anytime in Cookie settings." — "under Vietnamese law" goes from this layer (the Customize view
  *                keeps the full sentence); the card centres at the bottom on a desktop. Recorded only: nobody is re-asked.
+ *   2026-11-29c — shorter again (owner: "make this as short as possible too much text"): "Allow cookies for listing
+ *                suggestions, analytics (Google Analytics, Microsoft Clarity) and ad measurement (Meta, TikTok, Google)? Your
+ *                activity is sensitive personal data. Change anytime in Cookie settings." — "so all stay off until you choose"
+ *                goes; the Vietnamese reads "Cho phép eno dùng cookie để … không?". Same uses, same vendors, same notice. Recorded
+ *                only: nobody is re-asked.
  */
-export const CONSENT_COPY_VERSION = '2026-11-29b'
+export const CONSENT_COPY_VERSION = '2026-11-29c'
 
 /**
  * A choice is remembered for 12 months from the moment it was made, then asked again. The cookie's
