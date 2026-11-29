@@ -167,6 +167,9 @@ RUN node -e "const f='node_modules/next/dist/server/image-optimizer.js',s=requir
 # ⛔ AND THE IMAGE CACHE SCAN PATCH (same script): as shipped, every photo waits for a read of the whole
 # image cache after a restart. Next >= 16.4 needs this reading again, not deleting.
 RUN node -e "const s=require('fs').readFileSync('node_modules/next/dist/server/image-optimizer.js','utf8');if(!s.includes('eno-patch: image cache scan')){console.error('image-optimizer.js does not carry the image cache scan patch');process.exit(1)}"
+# ⛔ AND THE WEBP ANIMATION CHECK (same script): as shipped, a still photo whose bytes happen to hold "ANIM" is sent at its
+# original size for every width.
+RUN node -e "const s=require('fs').readFileSync('node_modules/next/dist/compiled/is-animated/index.js','utf8');if(!s.includes('eno-patch: webp ANIM header check')){console.error('compiled/is-animated does not carry the webp ANIM header patch');process.exit(1)}"
 EXPOSE 8080
 # Runtime env arrives as a Secret Manager volume mounted at /secrets/env (one
 # dotenv file per service — see gcloud run deploy --set-secrets). Sourcing it

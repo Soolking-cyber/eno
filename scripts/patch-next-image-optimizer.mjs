@@ -137,6 +137,35 @@ export const WRITE_AFTER = `${WRITE_BEFORE}
                 if (later && later.set(cacheKey, size) === false) return deleteFromCacheDir(this.cacheDir, cacheKey);
             }).catch((err)=>_log.error(\`Failed to track image in cache \${cacheKey}\`, err));`
 
+/**
+ * ⛔ A STILL WEBP READ AS ANIMATED IS SENT UNRESIZED (2026-11-29, SEO Site Checkup "oversized images"). next/dist/compiled/
+ * is-animated decides a WebP is animated if the four bytes "ANIM" occur ANYWHERE in the file, and the optimizer then returns
+ * the original for every width (image-optimizer.js `ANIMATABLE_TYPES … isAnimated(upstreamBuffer)`). Compressed photo data
+ * holds "ANIM" by chance about once in 2^32 positions, so a ~200 KB photo hits it about 1 time in 20,000: measured on
+ * /c/rentals, a Saigon Cribs card asked for w=256 and got its 1280x960 original, 212,394 B, at every width (the bytes sit
+ * at offset 82,491). An animated WebP is, by the container spec, a VP8X file whose flags byte (offset 20) has the
+ * animation bit (0x02) set; that is all this checks now.
+ */
+export const ANIM_MARK = 'eno-patch: webp ANIM header check v1'
+export const ANIM_BEFORE = 'r.isAnimated=function(e){var r=[65,78,73,77];for(var t=0;t<e.length;t++){for(var a=0;a<r.length;a++){if(e[t+a]!==r[a]){break}}if(a===r.length){return true}}return false}'
+export const ANIM_AFTER = `r.isAnimated=function(e){/* ${ANIM_MARK} (scripts/patch-next-image-optimizer.mjs) */return e.length>20&&e[12]===86&&e[13]===80&&e[14]===56&&e[15]===88&&(e[20]&2)===2}`
+
+/** `unpatched`, `patched`, or `unknown` (the WebP check has moved or appears twice). Unknown fails the build. */
+export function classifyAnim(source) {
+  if (source.includes(ANIM_AFTER)) return 'patched'
+  if (source.split(ANIM_BEFORE).length === 2) return 'unpatched'
+  return 'unknown'
+}
+
+/** Pure: next/dist/compiled/is-animated/index.js with the WebP check reading the header, or throws on an unknown shape. */
+export function patchIsAnimated(source) {
+  const state = classifyAnim(source)
+  if (state === 'unknown') throw new Error('next/dist/compiled/is-animated: the WebP check has a shape this patch does not know. Check whether Next now reads the VP8X flag; if it does, delete this patch, otherwise update ANIM_BEFORE.')
+  const out = state === 'unpatched' ? source.replace(ANIM_BEFORE, () => ANIM_AFTER) : source
+  if (classifyAnim(out) !== 'patched') throw new Error('webp ANIM patch applied but the result does not classify as patched')
+  return { state, source: out }
+}
+
 /** `unpatched`, `patched`, or `unknown` when any block has moved. Unknown fails the build. */
 export function classifyScan(source) {
   if (source.includes(SCAN_AFTER) && source.includes(HIT_AFTER) && source.includes(SET_AFTER) && source.includes(WRITE_AFTER)) return 'patched'
@@ -188,15 +217,22 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const src = readFileSync(file, 'utf8')
   const check = process.argv.includes('--check')
   try {
+    const animFile = require.resolve('next/dist/compiled/is-animated/index.js', { paths: [process.cwd()] })
+    const animSrc = readFileSync(animFile, 'utf8')
     if (check) {
       const state = classify(src)
       const scan = classifyScan(src)
-      console.log(`next ${version} image-optimizer: ${state}, cache scan ${scan}`)
-      process.exit((state === 'patched' || state === 'fixed') && scan === 'patched' ? 0 : 1)
+      const anim = classifyAnim(animSrc)
+      console.log(`next ${version} image-optimizer: ${state}, cache scan ${scan}, webp ANIM check ${anim}`)
+      process.exit((state === 'patched' || state === 'fixed') && scan === 'patched' && anim === 'patched' ? 0 : 1)
     }
+    // Both computed before either file is written: an unknown shape in one leaves the other untouched too.
     const { state, source } = patchImageOptimizer(src)
+    const anim = patchIsAnimated(animSrc)
     if (source !== src) writeFileSync(file, source)
     console.log(source !== src ? `next ${version}: patched image-optimizer.js` : `next ${version}: image-optimizer.js already patched`)
+    if (anim.source !== animSrc) writeFileSync(animFile, anim.source)
+    console.log(anim.source !== animSrc ? `next ${version}: patched compiled/is-animated (webp header check)` : `next ${version}: compiled/is-animated already patched`)
     if (state === 'fixed') console.log(`next ${version} already contains vercel/next.js#98168: delete that backport from scripts/patch-next-image-optimizer.mjs`)
   } catch (e) {
     console.error(`✗ ${e.message}`)

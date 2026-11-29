@@ -4,7 +4,7 @@ import { EventEmitter } from 'node:events'
 import { existsSync, promises as fsPromises, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { AFTER, BEFORE, HIT_AFTER, HIT_BEFORE, SCAN_AFTER, SCAN_BEFORE, SET_AFTER, SET_BEFORE, WRITE_AFTER, WRITE_BEFORE, classify, classifyScan, patchImageOptimizer } from '../../scripts/patch-next-image-optimizer.mjs'
+import { AFTER, ANIM_AFTER, ANIM_BEFORE, BEFORE, HIT_AFTER, HIT_BEFORE, SCAN_AFTER, SCAN_BEFORE, SET_AFTER, SET_BEFORE, WRITE_AFTER, WRITE_BEFORE, classify, classifyAnim, classifyScan, patchImageOptimizer, patchIsAnimated } from '../../scripts/patch-next-image-optimizer.mjs'
 
 /**
  * ⛔ THE NEXT 16.3.x `/_next/image` WEDGE, REPRODUCED IN-PROCESS — AND THE PATCH THAT FIXES IT.
@@ -215,5 +215,52 @@ describe('the image cache scan after a restart', () => {
     for (const k of ['a', 'b', 'c']) expect(lru.has(k), k).toBe(true)
     for (const k of ['empty', 'no-file']) expect(lru.has(k), k).toBe(false)
     expect(lru.currentSize).toBe(3 * BODY.byteLength)
+  })
+})
+
+/**
+ * The WebP animation check (2026-11-29): Next read any "ANIM" byte run as an animated WebP and sent the original for every
+ * width. Built from the installed compiled module, so a Next upgrade that moves the block fails here, not in production.
+ */
+describe('the webp ANIM check reads the VP8X header, not the whole file', () => {
+  const installedFile = require.resolve('next/dist/compiled/is-animated/index.js')
+  const installed = readFileSync(installedFile, 'utf8')
+  /** Load a variant of the compiled module from disk and return its isAnimated. */
+  const load = (source: string): ((b: Buffer) => boolean) => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'is-animated-'))
+    const file = path.join(dir, 'index.js')
+    writeFileSync(file, source)
+    return createRequire(file)(file)
+  }
+  const riff = (chunks: Buffer) => Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WEBP'), chunks])
+  /** A still lossy WebP whose compressed data happens to hold "ANIM" (the measured Saigon Cribs photo had it at 82,491). */
+  const stillWithAnimBytes = riff(Buffer.concat([Buffer.from('VP8 '), Buffer.alloc(4), Buffer.alloc(40, 7), Buffer.from('ANIM'), Buffer.alloc(40, 9)]))
+  const vp8x = (flags: number) => {
+    const head = Buffer.alloc(14); head.write('VP8X', 0); head[8] = flags
+    return riff(Buffer.concat([head, Buffer.from('ANIM'), Buffer.alloc(16)]))
+  }
+  it('the installed copy is a shape the patch knows', () => {
+    expect(['patched', 'unpatched']).toContain(classifyAnim(installed))
+    expect(installed.split(ANIM_BEFORE).length + installed.split(ANIM_AFTER).length).toBe(3)
+  })
+  it('unpatched, the bug: a still photo with "ANIM" in its data reads as animated', () => {
+    const unpatched = classifyAnim(installed) === 'patched' ? installed.replace(ANIM_AFTER, () => ANIM_BEFORE) : installed
+    expect(load(unpatched)(stillWithAnimBytes)).toBe(true)
+  })
+  it('patched: only a VP8X file with the animation flag is animated, and only the WebP check changed', () => {
+    const { source } = patchIsAnimated(installed)
+    const isAnimated = load(source)
+    expect(isAnimated(stillWithAnimBytes)).toBe(false)
+    expect(isAnimated(vp8x(0x02))).toBe(true)
+    expect(isAnimated(vp8x(0x12))).toBe(true)
+    expect(isAnimated(vp8x(0x10))).toBe(false) // alpha only
+    expect(source.replace(ANIM_AFTER, ANIM_BEFORE)).toBe(classifyAnim(installed) === 'patched' ? installed.replace(ANIM_AFTER, ANIM_BEFORE) : installed)
+    expect(patchIsAnimated(source).source).toBe(source) // a second run is a no-op
+    // An APNG (acTL before IDAT) is still found by the untouched PNG check.
+    const apng = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.from([0, 0, 0, 13]), Buffer.from('IHDR'), Buffer.alloc(17), Buffer.from([0, 0, 0, 8]), Buffer.from('acTL'), Buffer.alloc(12), Buffer.from('IDAT')])
+    expect(isAnimated(apng)).toBe(load(classifyAnim(installed) === 'patched' ? installed.replace(ANIM_AFTER, () => ANIM_BEFORE) : installed)(apng))
+  })
+  it('refuses a shape it does not know', () => {
+    expect(() => patchIsAnimated('module.exports = () => false')).toThrow(/shape this patch does not know/)
   })
 })
