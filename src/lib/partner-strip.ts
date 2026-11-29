@@ -99,6 +99,9 @@ export const PARTNER_STRIP: readonly StripPartner[] = [
   { handle: 'hagasmartech', name: 'HAGA Smartech', logo: { src: '/partners/hagasmartech.webp', width: 1023, height: 96 }, label: { en: 'Repairs', vi: 'Sửa chữa' }, size: 'wide' },
   // JHouse (owner, 2026-11-25; Ho Chi Minh City): jhouse.vn's own /images/jhouse-logo-current.png, trimmed.
   { handle: 'jhouse', name: 'JHouse', logo: { src: '/partners/jhouse.webp', width: 300, height: 96 }, label: { en: 'Homes', vi: 'Nhà ở' }, size: 'wide' },
+  // FPT Telecom (owner, 2026-11-27; home internet and TV): fpt.vn's own logo-ftel.svg, rendered and trimmed. It was the one
+  // official partner missing here (owner 2026-11-29: "make sure all partners have their logos everywhere they should have").
+  { handle: 'fpttelecom', name: 'FPT Telecom', logo: { src: '/partners/fpttelecom.webp', width: 291, height: 96 }, label: { en: 'Internet', vi: 'Internet' }, size: 'wide' },
 ]
 
 /** Where a strip entry links: an eno-run partner's storefront by id, every other partner by its handle. */
