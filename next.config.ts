@@ -1266,8 +1266,10 @@ const nextConfig: NextConfig = {
          * cannot drift apart.
          */
         { source: "/.well-known/mcp.json", destination: "/api/well-known/mcp-server-card" },
-        // Universal Commerce Protocol business profile (src/lib/ucp/catalog.ts, owner 2026-11-27): the catalog, no checkout.
+        // Universal Commerce Protocol business profile (src/lib/ucp/catalog.ts, owner 2026-11-27): the catalog and the ads checkout.
         { source: "/.well-known/ucp", destination: "/api/well-known/ucp" },
+        // ODP 1.0 Service Document (src/lib/odp/service.ts): the InFlow B2AI Directory reads it (owner 2026-11-29).
+        { source: "/.well-known/odp", destination: "/api/odp/service" },
         { source: "/.well-known/mcp-server-card", destination: "/api/well-known/mcp-server-card" },
         { source: "/.well-known/mcp-server-card.json", destination: "/api/well-known/mcp-server-card" },
         { source: "/.well-known/mcp/server-card", destination: "/api/well-known/mcp-server-card" },
