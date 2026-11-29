@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { Tr } from '@/context/language-context'
 import { ContentPage, ContentSection } from '@/components/marketplace/content-page'
-import { AFFILIATION, COMPANY, OPERATOR_REGISTERED } from '@/lib/site-legal'
+import { COMPANY, OPERATOR_REGISTERED } from '@/lib/site-legal'
 import { PROVIDER_LICENCE_ON_FILE, PROVIDER_OF_RECORD } from '@/lib/visa-provider'
 import { Bilingual } from '@/components/marketplace/bilingual'
 import { LANGUAGES } from '@/lib/i18n/langs'
@@ -224,9 +224,6 @@ const SERVICES_MARKETPLACE_LINKS = [
 const SERVICES_MARKETPLACE_TAIL =
   'The same rules apply there: the listings belong to the people who post them, there is no checkout, and you settle directly with the seller.'
 
-const AFFILIATION_PLAIN =
-  'In plain terms: one brand family, two websites, and each one answers for what happens on its own domain. Whichever site you are on, its own terms and privacy policy are the ones that apply to you.'
-
 /**
  * ⚠️ NO COMPANY NAME OR NUMBER IS TYPED HERE, and the unregistered branch is not a formality. Until
  * the certificate is issued there is nothing to assert, and "đang cập nhật" printed in a field
@@ -285,7 +282,6 @@ const RAIL = IS_SERVICES
       { id: 'provider', label: 'Who provides the services' },
       { id: 'trust', label: 'How trust works' },
       { id: 'marketplace', label: 'The eno.vn marketplace' },
-      { id: 'affiliation', label: 'How the two sites relate' },
       { id: 'operator', label: 'Who runs this site' },
       { id: 'contact', label: 'Contact' },
     ]
@@ -296,7 +292,6 @@ const RAIL = IS_SERVICES
       { id: 'glance', label: 'At a glance' },
       { id: 'what', label: 'What eno.vn is', labelVi: 'eno.vn là gì' },
       { id: 'trust', label: 'How trust works' },
-      { id: 'affiliation', label: 'How the two sites relate', labelVi: 'Hai website liên quan thế nào' },
       { id: 'operator', label: 'Who runs this site', labelVi: 'Ai vận hành website này' },
       { id: 'contact', label: 'Contact' },
     ]
@@ -587,15 +582,8 @@ export default async function AboutPage() {
           </ContentSection>
         )}
 
-        <ContentSection id="affiliation" title="How eno.vn and eno.forum relate" titleVi="eno.vn và eno.forum liên quan thế nào">
-          {/* Disclosed affiliation, not independence — claiming the sites are unrelated would be
-              false, and a false disclosure is worse than none. Authored in both languages. */}
-          <p className="text-base leading-relaxed text-body">
-            <Bilingual en={AFFILIATION.en} vi={AFFILIATION.vi} />
-          </p>
-          <Para text={AFFILIATION_PLAIN} />
-        </ContentSection>
-
+        {/* ⛔ NO "How eno.vn and eno.forum relate" SECTION (owner, 2026-11-29: "remove eno.forum mentions from eno.vn everywhere
+            no more eno.forum it hosts our internal tool reach app"). eno.forum is no longer a public sister site. */}
         <ContentSection id="operator" title="Who runs this site" titleVi="Ai vận hành website này">
           <Para text={OPERATOR_LINE} />
           <p className="text-base leading-relaxed text-body">

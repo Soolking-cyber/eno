@@ -118,7 +118,7 @@ const GUIDE: ArticleContent = {
 const OWN_TEXT = [
   'Home', 'Teach in Vietnam', 'A guide heading', 'Published', 'The lede paragraph.', LEDE_ROW, 'Make a free teacher profile',
   'On this page', 'Section one', 'Body of four', NEXT_STEP, 'Keep reading', 'Another guide', 'What it answers.',
-  'Frequently asked questions', 'A question here?', 'An answer that is long enough.', 'eno.vn and eno.forum', 'Rules, fees and official processes change',
+  'Frequently asked questions', 'A question here?', 'An answer that is long enough.', 'Rules, fees and official processes change',
 ]
 
 describe('an article whose URL negotiates its language marks its own text', () => {

@@ -39,7 +39,6 @@ import { useLocalized } from '@/components/marketplace/listing-content'
 import { HELP_TOPICS, splitIntoColumns } from '@/lib/help-center'
 import { localizedHref } from '@/lib/lang-pinned'
 import { answerExcerpt } from '@/lib/help-excerpt'
-import { FORUM_URL, goToForum } from '@/lib/forum-nav'
 import type { HelpCenterData, HelpPost, HelpReview } from '@/lib/help-center-data'
 
 /**
@@ -690,26 +689,7 @@ export function HelpCenter({ data, i18n, titleLevel = 'display' }: { data: HelpC
           <h2 id="help-community-title" className="h-section text-foreground">
             <Tr text="From the community" />
           </h2>
-          {/* A real cross-origin URL for a11y / middle-click; a left-click goes through
-              goToForum (src/lib/forum-nav.ts), which in the native apps LEAVES the app for
-              the system browser — eno.forum is not in allowNavigation since both apps moved
-              to eno.vn (2026-10-06). There is no SSO handoff any more: the reader arrives on
-              the forum as whoever they are in that browser.
-              ⛔ HIDDEN IN THE APPS, UNCONDITIONALLY — not a review gate (native-app-hidden, pre-paint): the apps are published by the licensed
-              company and render eno.vn, which sends no one to eno.forum (owner decision D18, 2026-10-06). The
-              web keeps the link. The questions below still render in the app — they are read-only there. */}
-          <Button variant="outline" size="sm" className="native-app-hidden" asChild>
-            <a
-              href={`${FORUM_URL}/`}
-              onClick={(event) => {
-                if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-                event.preventDefault()
-                goToForum('/')
-              }}
-            >
-              <Tr text="Ask the community" />
-            </a>
-          </Button>
+          {/* ⛔ NO "Ask the community" LINK (owner, 2026-11-29): it went to eno.forum, which now hosts an internal tool. */}
         </div>
         {questions.length === 0 ? (
           <p className="mt-3 text-sm text-body">

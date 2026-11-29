@@ -8,7 +8,6 @@ import { ARTICLE_AUTHORS, authorPersonLd } from '@/lib/article-authors'
 import { AuthorProfileLink } from './author-profile-link'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { organizationId } from '@/lib/site-identity'
-import { AFFILIATION } from '@/lib/site-legal'
 import { CROSS_SITE_REL, MARKETPLACE_LINKS } from '@/lib/cross-site-links'
 import { formatArticleDate } from '@/lib/dates'
 import { pinnedVariant } from '@/lib/lang-pinned'
@@ -375,7 +374,6 @@ const ARTICLE_CHROME = {
     onThisPage: 'On this page',
     keepReading: 'Keep reading',
     faq: 'Frequently asked questions',
-    affiliation: AFFILIATION.shortEn,
     publishedBy: [
       'Published by ',
       '. Rules, fees and official processes change — where this guide names an authority, check with that authority before you act on anything here.',
@@ -386,7 +384,6 @@ const ARTICLE_CHROME = {
     onThisPage: 'Trên trang này',
     keepReading: 'Đọc thêm',
     faq: 'Câu hỏi thường gặp',
-    affiliation: AFFILIATION.shortVi,
     publishedBy: [
       'Bài viết do ',
       ' xuất bản. Quy định, phí và thủ tục chính thức có thể thay đổi — khi bài viết nhắc tới một cơ quan có thẩm quyền, hãy kiểm tra với chính cơ quan đó trước khi làm theo bất cứ điều gì ở đây.',
@@ -713,21 +710,13 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
         {content.crossSitePromo && <CrossSitePromo />}
 
         <ArticleText lang={textLang}>
-          {/* ⚠️ THE AFFILIATION LINE IS NOT OPTIONAL ON A PAGE THAT LINKS TO THE SISTER SITE, and every
-              page rendered by this component does. A recommendation between two sites in one brand
-              family is only honest if the reader is told they are in one brand family — and the
-              constant may never be reworded to say the sites are unrelated, which they are not. When
-              CrossSitePromo is rendered it already carries this line; showing it twice is worse than
-              showing it once, hence the guard.
-              2026-11-07 audit: one colophon under one hairline — who published the page and its caveat, then the family line —
-              not two blocks 32px apart, which gave the fine print the weight of a section of its own (judges: the guides hub). The
-              words of both lines are unchanged. */}
+          {/* The colophon: who published the page and its caveat. ⛔ No eno.forum "brand family" line any more (owner,
+              2026-11-29: "remove eno.forum mentions from eno.vn everywhere"). */}
           <div className="mt-14 max-w-3xl space-y-2 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
             <p>
               <ArrowUpRight className="mr-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden />
               {chrome.publishedBy[0]}<strong className="font-semibold text-foreground">{SITE_NAME}</strong>{chrome.publishedBy[1]}
             </p>
-            {!content.crossSitePromo && <p className="text-xs leading-relaxed">{chrome.affiliation}</p>}
           </div>
           {content.alternate?.lang === 'vi' && <ViPairLink href={content.alternate.href} name={content.alternate.name} />}
         </ArticleText>
