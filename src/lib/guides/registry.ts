@@ -169,6 +169,10 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'thue-xe-may-o-to-tu-lai-ha-noi', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '28eb6009776650fc', pair: 'rent-car-motorbike-hanoi' },
   { slug: 'rent-car-motorbike-hanoi', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '034141a1ead817b2', pair: 'thue-xe-may-o-to-tu-lai-ha-noi' },
   { slug: 'review-trung-tam-tieng-anh-tphcm', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '2c94e8525600bf23' },
+  { slug: 'mua-lexus-rx350-2019-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '0261fd91b13dc971', pair: '2019-lexus-rx-350-for-sale' },
+  { slug: 'vietnam-listings-in-your-language', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '7e9f13e0bb89adc4', pair: 'trang-web-thue-nha-cho-nguoi-nuoc-ngoai' },
+  { slug: '2019-lexus-rx-350-for-sale', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'fe3069eae6c9c03d', pair: 'mua-lexus-rx350-2019-cu' },
+  { slug: 'trang-web-thue-nha-cho-nguoi-nuoc-ngoai', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'b44ae3c4e9dba433', pair: 'vietnam-listings-in-your-language' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
