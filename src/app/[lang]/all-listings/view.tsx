@@ -64,7 +64,9 @@ export async function AllListingsView({ page, lang }: { page: number; lang: stri
         </p>
 
         {pages > 1 && (
-          <nav aria-label={vi ? 'Các trang' : 'Pages'} className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-t-meta">
+          // Named by a heading, not an aria-label: a server component has no tr(), and <Tr> reaches all eleven languages.
+          <nav aria-labelledby="al-pages" className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-t-meta">
+            <h2 id="al-pages" className="sr-only"><Tr text="Pages" /></h2>
             {Array.from({ length: pages }, (_, i) => i + 1).map((p) => (
               p === page
                 ? <span key={p} aria-current="page" className="font-semibold text-foreground">{p}</span>
@@ -86,7 +88,8 @@ export async function AllListingsView({ page, lang }: { page: number; lang: stri
           ))}
         </ul>
 
-        <nav aria-label={vi ? 'Trang trước và sau' : 'Previous and next page'} className="mt-8 flex justify-between text-sm">
+        <nav aria-labelledby="al-prev-next" className="mt-8 flex justify-between text-sm">
+          <h2 id="al-prev-next" className="sr-only"><Tr text="Previous and next page" /></h2>
           {page > 1 ? <Link href={allListingsHref(page - 1)} prefetch={false} rel="prev" className="text-accent-foreground hover:underline"><Tr text="Previous page" /></Link> : <span />}
           {page < pages ? <Link href={allListingsHref(page + 1)} prefetch={false} rel="next" className="text-accent-foreground hover:underline"><Tr text="Next page" /></Link> : <span />}
         </nav>

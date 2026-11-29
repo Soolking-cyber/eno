@@ -120,6 +120,9 @@ const RESERVED = new Set([
   // NLWeb's POST /ask (src/app/ask/route.ts, 2026-11-16): a root route like `app`. Unclaimed when reserved (measured
   // 2026-11-16: eno.vn/ask 404 for GET and POST).
   'ask',
+  // The crawl directory (src/app/[lang]/all-listings, 2026-11-29: plain links to every listing for link-following crawlers
+  // like Exa's). Measured before reserving (read-only, prod, 2026-11-29): 0 handles fold to `alllistings`.
+  'all-listings',
   // ⚠️ `rentals` IS THE AVAILABILITY-CHECK PAGE (src/app/[lang]/rentals/check, 2026-09-25). Only the
   // nested /rentals/check is a route, but a member holding @rentals would own /rentals itself and
   // read as the rentals section of the site. The route-tree test cannot see it (`rentals/` has no

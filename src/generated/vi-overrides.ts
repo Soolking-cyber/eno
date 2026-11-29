@@ -4,6 +4,10 @@
 // Regenerate with: node scripts/gen-vi-overrides.mjs — which also TRANSLATES every gap with agy,
 // unreviewed. To only drop entries the code no longer uses: node scripts/gen-vi-overrides.mjs --prune
 export const VI_OVERRIDES: Record<string, string> = {
+  "Pages": "Các trang",
+  "Previous and next page": "Trang trước và trang sau",
+  "Previous page": "Trang trước",
+  "Next page": "Trang sau",
   "Used iPhones from partner shops": "iPhone cũ từ cửa hàng đối tác",
   "Ad · Open a product and use Buy now in the shop chat. We may earn a commission through AccessTrade.": "Quảng cáo · Mở sản phẩm rồi chọn Mua ngay trong cuộc trò chuyện với cửa hàng. Chúng tôi có thể nhận hoa hồng qua AccessTrade.",
   "New prices from the shops could not be read just now — they are back on the next refresh.": "Hiện chưa đọc được giá máy mới từ các cửa hàng — giá sẽ có lại ở lần cập nhật tới.",
