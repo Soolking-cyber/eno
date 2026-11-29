@@ -48,7 +48,9 @@ beforeEach(() => {
     constructor(cb: (e: { isIntersecting: boolean }[]) => void) { fire.push(cb) }
     observe() {} unobserve() {} disconnect() {}
   })
-  vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === PHONE ? phone : !phone, media: q, addEventListener() {}, removeEventListener() {} }))
+  // A query that names the phone width (the lanes' own, or the idle queue's '…, (pointer: coarse)' — src/lib/after-load-idle.ts)
+  // matches on the test's phone; anything else on its desktop.
+  vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes(PHONE) ? phone : !phone, media: q, addEventListener() {}, removeEventListener() {} }))
   vi.stubGlobal('requestIdleCallback', (cb: () => void) => setTimeout(cb, 0) as unknown as number)
   vi.stubGlobal('cancelIdleCallback', (id: number) => clearTimeout(id))
   vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => answer }) as Response))
