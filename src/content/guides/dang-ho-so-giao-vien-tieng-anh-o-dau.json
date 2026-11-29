@@ -1,0 +1,368 @@
+{
+  "slug": "dang-ho-so-giao-vien-tieng-anh-o-dau",
+  "title": "Đăng hồ sơ giáo viên tiếng Anh ở đâu để trường tìm thấy?",
+  "description": "So sánh trang hồ sơ giáo viên, trang tuyển dụng và nền tảng dạy thay ở Việt Nam theo chính trang của họ: trường thấy gì, ai trả phí, liên hệ ra sao.",
+  "h1": "Giáo viên tiếng Anh ở Việt Nam đăng hồ sơ ở đâu để trường tìm đến mình?",
+  "eyebrow": "Tìm việc dạy",
+  "intro": "Tính đến ngày 29/11/2026, giáo viên tiếng Anh ở Việt Nam có thể đăng hồ sơ cho trường tìm trên eno.vn, CoverTeacher.vn, Vietnam Teaching Jobs, bảng hồ sơ của ESL Cafe và các trang việc làm chung như VietnamWorks. eno.vn và CoverTeacher.vn ghi hồ sơ giáo viên miễn phí. Vietnam Teaching Jobs ghi giáo viên đăng ký miễn phí. Nếu có khoản phải trả, thường là trường trả để đăng tin hoặc tìm CV.",
+  "keyPoints": [
+    "**Có ba loại trang**: trang hồ sơ (trường tìm bạn), trang tuyển dụng (bạn tìm trường) và nền tảng dạy thay (trường tìm bạn cho từng buổi lẻ). Có thể dùng song song cả ba.",
+    "**CoverTeacher.vn** ghi “100% free for teachers”, không có hoa hồng, và trường liên hệ giáo viên qua Zalo. Đây là nội dung trang chủ của CoverTeacher.vn, đọc ngày 29/11/2026.",
+    "**Vietnam Teaching Jobs** cho giáo viên đăng ký miễn phí, còn trường trả tiền để lọc CV. Theo trang bảng giá của Vietnam Teaching Jobs, tính đến tháng 11/2026, gói lọc CV lấy thông tin liên hệ của 50 ứng viên có giá {{vnd:2398000}}.",
+    "**Hồ sơ giáo viên trên eno.vn** miễn phí và công khai. Số điện thoại, email và CV của bạn chỉ hiện ra khi bạn bấm Share trong cuộc chat. Bạn có thể bật lịch rảnh nhận dạy thay tại [/teachers/cover](/teachers/cover).",
+    "**Không bao giờ trả tiền để được nhận việc.** Cũng đừng đặt cọc phòng trọ khi chưa tận mắt xem phòng, dù ai giới thiệu."
+  ],
+  "sections": [
+    {
+      "id": "dang-ho-so-giao-vien-tieng-anh-o-dau",
+      "title": "Giáo viên tiếng Anh đăng hồ sơ ở đâu để trường tìm thấy?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ít nhất năm nơi cho phép đăng hồ sơ để trường ở Việt Nam tìm: **eno.vn**, **CoverTeacher.vn**, **Vietnam Teaching Jobs**, **bảng hồ sơ (Resume Board) của ESL Cafe** và các trang việc làm chung như **VietnamWorks** hay **Indeed**. Mỗi nơi hoạt động một kiểu. Có nơi là danh bạ để trường xem hồ sơ giáo viên, có nơi là trang tuyển dụng kèm kho CV, và có nơi chỉ dành cho dạy thay."
+        },
+        {
+          "type": "p",
+          "text": "Hai bảng dưới đây mô tả từng lựa chọn theo đúng nội dung trang của chính họ, đọc ngày 29/11/2026. Phí và tính năng có thể đổi, nên hãy kiểm tra lại trên trang đó trước khi dựa vào một con số. Bài này không xếp hạng các trang vì không có số liệu công bố nào làm căn cứ."
+        },
+        {
+          "type": "table",
+          "caption": "Từng lựa chọn là gì, hợp với ai, dùng ngôn ngữ nào. Theo trang của chính họ, đọc ngày 29/11/2026",
+          "headers": [
+            "Lựa chọn",
+            "Là gì",
+            "Hợp với ai",
+            "Ngôn ngữ"
+          ],
+          "rows": [
+            [
+              "**eno.vn** ([danh bạ giáo viên](/c/teachers), [giáo viên dạy thay](/teachers/cover))",
+              "Chợ rao vặt cho người nước ngoài và người Việt ở Việt Nam, có hồ sơ giáo viên công khai và danh bạ dạy thay. Ngày 29/11/2026, danh bạ hiện 195 hồ sơ giáo viên",
+              "Giáo viên muốn trường, trung tâm và thành viên khác nhắn tin cho mình, hoặc muốn nhận dạy thay ở TP.HCM",
+              "11 ngôn ngữ giao diện, tin đăng và chat được dịch máy"
+            ],
+            [
+              "**CoverTeacher.vn**",
+              "Nền tảng kết nối trường với giáo viên dạy thay. Khẩu hiệu: “The fastest way to connect schools with available substitute teachers in Vietnam”",
+              "Giáo viên tìm việc dạy thay. Trang ghi phạm vi “All Vietnam cities”",
+              "Có nút chuyển ngôn ngữ, trang không ghi cụ thể những ngôn ngữ nào"
+            ],
+            [
+              "**Vietnam Teaching Jobs** (VTJ Education Service JSC)",
+              "Trang tuyển dụng giáo viên ở Việt Nam, có tin tuyển và kho hồ sơ giáo viên",
+              "Giáo viên tìm việc toàn thời gian hoặc bán thời gian và muốn trường lọc được CV của mình",
+              "Tiếng Anh"
+            ],
+            [
+              "**ESL Cafe Resume Board**",
+              "Trang quốc tế về nghề dạy tiếng Anh, có bảng tin tuyển và bảng hồ sơ tìm kiếm được",
+              "Giáo viên sẵn sàng nhận việc cả trong và ngoài Việt Nam",
+              "Tiếng Anh"
+            ],
+            [
+              "**VietnamWorks**",
+              "Trang tuyển dụng chung tại Việt Nam. Mục dành cho nhà tuyển dụng có “Search Resume”",
+              "Giáo viên nhắm tới đào tạo doanh nghiệp hoặc vị trí ngoài trung tâm ngoại ngữ",
+              "Tiếng Anh, có liên kết sang bản tiếng Việt"
+            ],
+            [
+              "**Indeed** (Việt Nam)",
+              "Trang việc làm chung. Trang nhà tuyển dụng cho đăng tin miễn phí và nhắn tin với ứng viên",
+              "Giáo viên nộp rộng sang nhiều ngành",
+              "Trang nhà tuyển dụng đọc được bằng tiếng Việt"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Ai trả phí và trường liên hệ bạn bằng cách nào. Theo trang của chính họ, đọc ngày 29/11/2026",
+          "headers": [
+            "Lựa chọn",
+            "Giáo viên trả",
+            "Trường trả",
+            "Trường liên hệ bạn thế nào"
+          ],
+          "rows": [
+            [
+              "**eno.vn**",
+              "Hồ sơ miễn phí",
+              "Nhắn tin cho giáo viên miễn phí. eno.vn ghi không thu phí với buổi dạy thay",
+              "Chat trên eno.vn. Số điện thoại, email và CV chỉ được chia sẻ khi bạn bấm Share"
+            ],
+            [
+              "**CoverTeacher.vn**",
+              "“100% free for teachers. No hidden fees, no commissions, ever.”",
+              "Trang chủ không ghi",
+              "Qua Zalo, sau khi trường xem kinh nghiệm, video và chứng chỉ của bạn"
+            ],
+            [
+              "**Vietnam Teaching Jobs**",
+              "“100% free to sign up”",
+              "Đăng tin từ {{vnd:2000000}} cho 30 ngày. Gói lọc CV lấy thông tin liên hệ của 50 ứng viên giá {{vnd:2398000}}. Giá đã gồm VAT",
+              "Trường dùng tính năng tìm CV để mở thông tin liên hệ của bạn"
+            ],
+            [
+              "**ESL Cafe**",
+              "Trang hồ sơ không ghi phí",
+              "Đăng tin tuyển dụng đi qua trang thanh toán, trang hồ sơ không ghi giá",
+              "Trang không mô tả"
+            ],
+            [
+              "**VietnamWorks**",
+              "Trang chủ không ghi",
+              "Tìm hồ sơ là dịch vụ cho nhà tuyển dụng, trang chủ không ghi giá",
+              "Trang chủ không mô tả"
+            ],
+            [
+              "**Indeed**",
+              "Trang nhà tuyển dụng không ghi",
+              "“Bắt đầu với bài đăng tin tuyển dụng miễn phí”. Tin được tài trợ thuộc gói Standard, không ghi giá",
+              "Nhà tuyển dụng nhắn tin cho ứng viên trên Indeed"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Theo trang bảng giá của Vietnam Teaching Jobs, tính đến tháng 11/2026, gói đăng tin cơ bản 30 ngày giá {{vnd:2000000}}. Cũng theo trang này, gói VIP giá {{vnd:4300000}}. Con số này cho thấy một điều về kho CV: trường đã trả tiền để mở thông tin liên hệ thường đang có vị trí cần người."
+        }
+      ]
+    },
+    {
+      "id": "trang-ho-so-trang-tuyen-dung-va-nen-tang-day-thay",
+      "title": "Trang hồ sơ, trang tuyển dụng hay nền tảng dạy thay: trường thấy gì ở mỗi nơi?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trang hồ sơ cho trường thấy bạn là ai trước khi gặp. Trang tuyển dụng cho trường thấy đơn bạn nộp vào tin họ đăng. Nền tảng dạy thay cho trường thấy bạn rảnh lúc nào, ở khu vực nào. Chọn loại trang nào sẽ quyết định ai liên hệ trước và trường nhìn thấy gì đầu tiên."
+        },
+        {
+          "type": "h3",
+          "text": "Trên trang hồ sơ, trường thấy những gì?"
+        },
+        {
+          "type": "p",
+          "text": "Trên trang hồ sơ, trường xem phần tóm tắt trước rồi mới đến CV. Hồ sơ giáo viên trên eno.vn ghi môn dạy, độ tuổi học sinh từng dạy, kinh nghiệm, nơi sống và nơi có thể dạy, cùng bằng cấp do bạn tự điền. [Danh bạ giáo viên](/c/teachers) hiện mỗi hồ sơ với ảnh, mức phí hoặc “Rate on request”, một dòng ngắn kiểu “TEFL · 5–10 yrs”, và nơi ở hoặc “Not in Vietnam yet”. Một số hồ sơ có video giới thiệu."
+        },
+        {
+          "type": "h3",
+          "text": "Trường có xem chứng chỉ quốc tế của tôi không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, nhưng mỗi trang hiện chứng chỉ quốc tế theo cách riêng. Trên eno.vn, bằng cấp và chứng chỉ như TEFL, TESOL hay CELTA là thông tin bạn tự gõ vào và hiện ngay trên thẻ hồ sơ, không có phần tải tài liệu lên. CoverTeacher.vn ghi trường xem được kinh nghiệm, video và chứng chỉ trên hồ sơ. Trường cần chứng chỉ nào thì hỏi thẳng trường. Sự khác nhau giữa các loại chứng chỉ có trong bài [TEFL, TESOL hay CELTA](/teach-in-vietnam/tefl-tesol-and-celta-for-vietnam) (tiếng Anh)."
+        },
+        {
+          "type": "h3",
+          "text": "Trên trang tuyển dụng, trường thấy những gì?"
+        },
+        {
+          "type": "p",
+          "text": "Trên trang tuyển dụng, trường chủ yếu xem CV bạn đính kèm khi nộp đơn. Vietnam Teaching Jobs và VietnamWorks còn cho nhà tuyển dụng tìm CV, nên trường có thể thấy bạn dù bạn chưa nộp đơn. Ở Vietnam Teaching Jobs, việc mở thông tin liên hệ nằm trong gói trả phí. Phía tìm việc có trong bài [ai đang tuyển giáo viên tiếng Anh ở TP.HCM](/huong-dan/viec-lam-giao-vien-tieng-anh-tphcm) và [trang việc làm của eno.vn](/jobs-vietnam-expats)."
+        },
+        {
+          "type": "h3",
+          "text": "Trên nền tảng dạy thay, trường thấy những gì?"
+        },
+        {
+          "type": "p",
+          "text": "Trên nền tảng dạy thay, trường thấy lịch rảnh của bạn trước tiên. CoverTeacher.vn ghi trường lọc theo thời gian, địa điểm và yêu cầu. Danh bạ dạy thay của eno.vn cho trường lọc theo quận và khung giờ rảnh, và hiện mức phí theo giờ, kinh nghiệm, bằng cấp của từng giáo viên."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Video giới thiệu làm phần lớn công việc",
+          "text": "Cả hai nền tảng dạy thay đều cho trường xem video giới thiệu. Một đoạn ngắn, đủ sáng, bạn nói rõ và tự nhiên sẽ trả lời câu hỏi mà CV không trả lời được. Trường thường tìm gì trong CV và buổi dạy thử có trong bài [CV và buổi dạy demo](/teach-in-vietnam/english-teacher-cv-and-demo-lesson-in-vietnam) (tiếng Anh)."
+        }
+      ]
+    },
+    {
+      "id": "cach-dang-ho-so-giao-vien-tren-eno-vn",
+      "title": "Cách đăng hồ sơ giáo viên trên eno.vn",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eno.vn là chợ rao vặt cho người nước ngoài và người Việt ở Việt Nam. Hồ sơ giáo viên trên eno.vn miễn phí: bạn bắt đầu bằng một form ngắn tại [teacher.eno.vn](https://teacher.eno.vn) rồi hoàn tất trên eno.vn. Hồ sơ để công khai. Trường, công ty và thành viên đã đăng nhập có thể nhắn tin cho bạn, còn số điện thoại, email và CV vẫn ẩn cho đến khi bạn tự chia sẻ."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Điền form ngắn",
+              "text": "Vào [teacher.eno.vn](https://teacher.eno.vn) và trả lời vài câu, bắt đầu bằng “Where are you now?”. Có cả lựa chọn “Not in Vietnam yet”, nên bạn có thể tạo hồ sơ khi chưa đến Việt Nam."
+            },
+            {
+              "title": "Đăng nhập",
+              "text": "Đăng nhập eno.vn để câu trả lời được lưu vào tài khoản của bạn."
+            },
+            {
+              "title": "Điền thông tin",
+              "text": "Thêm môn dạy, độ tuổi học sinh, kinh nghiệm, nơi sống, nơi có thể dạy và bằng cấp. Thêm một ảnh rõ mặt."
+            },
+            {
+              "title": "Thêm video và CV",
+              "text": "Tải lên video giới thiệu ngắn và CV dạng PDF. Bạn có thể để video ở chế độ riêng tư và gửi khi trường yêu cầu."
+            },
+            {
+              "title": "Đăng hồ sơ và trả lời tin nhắn",
+              "text": "Đăng hồ sơ. Bạn được thông báo khi có trường nhắn tin. Khi sẵn sàng, bấm **Share my phone, email & CV** trong cuộc chat đó. Bạn có thể rút lại quyền chia sẻ sau."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Ai được nhắn tin cho tôi trên eno.vn?"
+        },
+        {
+          "type": "p",
+          "text": "Mọi tài khoản đã đăng nhập đều nhắn tin được cho giáo viên trên eno.vn, trong giới hạn số giáo viên mới mỗi ngày. Tài khoản đã xác minh danh tính hoặc xác minh doanh nghiệp được giới hạn cao hơn. Người viết chỉ gửi được tối đa hai tin cho đến khi bạn trả lời. Mỗi cuộc chat cho bạn biết người viết là doanh nghiệp đã xác minh, đã xác minh danh tính hay chưa xác minh. Chỉ tài khoản doanh nghiệp mới gửi được yêu cầu dạy thay."
+        },
+        {
+          "type": "p",
+          "text": "eno.vn không tìm việc hay xếp việc cho bạn, không bảo đảm cho các trường nhắn tin cho bạn và không lấy hoa hồng. Bạn tự thỏa thuận với trường về buổi dạy, địa điểm và tiền công."
+        }
+      ]
+    },
+    {
+      "id": "dang-lich-ranh-nhan-day-thay",
+      "title": "Đăng lịch rảnh để nhận dạy thay tiếng Anh thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn đánh dấu các khung giờ thường rảnh trên một danh bạ dạy thay, để trường cần người dạy thay tìm được bạn theo giờ và khu vực. Trên eno.vn, phần này nằm trong hồ sơ giáo viên và hiện tại [/teachers/cover](/teachers/cover). Trên CoverTeacher.vn, bạn cập nhật lịch và khu vực muốn dạy sau khi đăng ký."
+        },
+        {
+          "type": "p",
+          "text": "Trên eno.vn, bạn tích từng ngày trong tuần và cuối tuần theo buổi sáng, chiều hoặc tối. Bạn cũng đặt mức phí theo giờ và các quận sẵn sàng di chuyển tới. Trường lọc theo các quận đó, gọi theo tên cũ quen thuộc như Quận 1, Bình Thạnh, Tân Bình hay Quận 7 (Phú Mỹ Hưng). Từ tháng 7/2025, địa chỉ chính thức dùng tên phường mới. eno.vn ghi rằng họ không tuyển dụng giáo viên và không thu phí buổi dạy thay. Bạn có thể tắt lịch rảnh bất cứ lúc nào."
+        },
+        {
+          "type": "h3",
+          "text": "Nên để mức phí dạy thay bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Theo tin tuyển dụng tháng 7–10/2026, các trung tâm ở TP.HCM trả {{vnd:390000-600000}} một giờ, phần lớn mức cho giáo viên mới là {{vnd:430000-560000}}. Hãy so với mức lương theo giờ mà các trung tâm đang đăng tuyển, có trong bài [lương giáo viên tiếng Anh TP.HCM](/huong-dan/luong-giao-vien-tieng-anh-tphcm). Dạy thay thường được hẹn sát giờ, nên hãy tính luôn thời gian đi lại giữa các quận. Cách làm dạy thay ở TP.HCM có trong bài [cover lessons and substitute teaching](/teach-in-vietnam/cover-lessons-and-substitute-teaching-in-ho-chi-minh-city) (tiếng Anh)."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Giáo viên nước ngoài dạy thay",
+          "text": "Theo Nghị định 283/2026/NĐ-CP, có hiệu lực từ 10/9/2026, người lao động nước ngoài làm việc không có giấy phép lao động bị phạt {{vnd:15000000-25000000}} và có thể bị trục xuất. Giáo viên nước ngoài nhận dạy thay ở một trường khác nên hỏi trường chính trước xem giấy phép lao động của mình áp dụng cho những công việc nào. Quy định có trong bài [giấy phép lao động cho giáo viên](/teach-in-vietnam/vietnam-work-permit-for-english-teachers) (tiếng Anh)."
+        }
+      ]
+    },
+    {
+      "id": "an-toan-khi-truong-lien-he",
+      "title": "Làm sao an toàn khi có trường liên hệ?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy gặp ở trường, trong giờ làm việc, trước khi đồng ý bất cứ điều gì, và đừng bao giờ trả tiền để được nhận việc. Bảng hồ sơ của ESL Cafe cũng cảnh báo như vậy: “NEVER paying fees for a teaching position”, và dặn tránh xa nếu bị đòi tiền."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Kiểm tra trường có thật.** Đến tận địa chỉ và đối chiếu với [danh bạ trường](/schools). Danh bạ này liệt kê 172 nơi tuyển dụng ở TP.HCM, nhưng phần lớn chưa có lượt bình chọn hay đánh giá nào. Cách đọc đánh giá có trong bài [đánh giá trường, trung tâm từ giáo viên](/huong-dan/danh-gia-noi-lam-viec-giao-vien-tphcm).",
+            "**Chỉ chia sẻ liên lạc khi đã sẵn sàng.** Trên eno.vn, hãy chat trong ứng dụng trước, biết rõ mình đang nói chuyện với ai rồi mới bấm Share. Bạn có thể rút lại quyền chia sẻ.",
+            "**Đề nghị có văn bản.** Hỏi rõ mức phí theo giờ, điều kiện hủy buổi và ngày trả tiền trước buổi dạy đầu tiên. Bài [English teaching contracts](/teach-in-vietnam/english-teaching-contracts-in-vietnam) (tiếng Anh) liệt kê những điều cần kiểm tra.",
+            "**Không đặt cọc phòng khi chưa xem.** Nếu người của trường hay người môi giới giới thiệu luôn chỗ ở, hãy xem phòng tận nơi trước. Đọc bài [tiền cọc thuê nhà](/rental-deposit-vietnam) và tìm trong [nhà cho thuê](/c/rentals), nơi đối tác chính thức của eno.vn như [GoPlus](/goplus) tự trả lời tin đăng của mình qua chat.",
+            "**Nhận diện dấu hiệu lừa đảo.** Bài [teaching job scams](/teach-in-vietnam/teaching-job-scams-in-vietnam) (tiếng Anh) nói về các lời mời giả. [Trang an toàn](/safety) của eno.vn hướng dẫn cách báo cáo một tin nhắn."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Teast (teast.co)**: bài này không mô tả Teast. Hãy xem trang của chính họ.",
+            "**Tuyển giáo viên từ phía trường**: xem bài [tuyển giáo viên nước ngoài dạy tiếng Anh](/huong-dan/tuyen-giao-vien-nuoc-ngoai-day-tieng-anh).",
+            "**Học trò riêng và dạy online**: xem bài [private tutoring and online teaching](/teach-in-vietnam/private-tutoring-and-online-teaching-in-vietnam) (tiếng Anh).",
+            "**Nhóm Facebook và Zalo tuyển giáo viên**: các nhóm này không công bố quy định hay phí để so sánh, nên không có trong bảng."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Giáo viên tiếng Anh đăng hồ sơ ở đâu để trường liên hệ?",
+      "a": "Giáo viên tiếng Anh ở Việt Nam có thể đăng hồ sơ trên eno.vn, CoverTeacher.vn, Vietnam Teaching Jobs, bảng hồ sơ của ESL Cafe và các trang việc làm chung như VietnamWorks. Theo trang của từng nơi, đọc ngày 29/11/2026, eno.vn và CoverTeacher.vn ghi hồ sơ giáo viên miễn phí, còn Vietnam Teaching Jobs ghi giáo viên đăng ký miễn phí. Trên các trang tuyển dụng, trường thường là bên trả phí để đăng tin hoặc tìm CV."
+    },
+    {
+      "q": "CoverTeacher.vn có thu phí giáo viên không?",
+      "a": "Không. Trang chủ CoverTeacher.vn, đọc ngày 29/11/2026, ghi “100% free for teachers. No hidden fees, no commissions, ever.” Trang này không ghi phí cho trường. Trên CoverTeacher.vn, trường lọc giáo viên theo thời gian, địa điểm và yêu cầu, xem kinh nghiệm, video và chứng chỉ trên hồ sơ, rồi liên hệ giáo viên trực tiếp qua Zalo."
+    },
+    {
+      "q": "Đăng lịch rảnh nhận dạy thay tiếng Anh ở TP.HCM trên trang nào?",
+      "a": "Giáo viên tiếng Anh có thể đăng lịch rảnh nhận dạy thay trên danh bạ dạy thay của eno.vn. Ở đó giáo viên đánh dấu buổi sáng, chiều, tối rảnh từng ngày, đặt mức phí theo giờ và chọn các quận như Quận 1, Bình Thạnh hay Quận 7. CoverTeacher.vn cũng cho giáo viên cập nhật lịch và khu vực muốn dạy. Các trang tuyển dụng như Vietnam Teaching Jobs lưu CV nhưng không hiện lịch rảnh theo tuần."
+    },
+    {
+      "q": "Trường có phải trả tiền để xem CV trên Vietnam Teaching Jobs không?",
+      "a": "Có. Trang bảng giá của Vietnam Teaching Jobs, đọc ngày 29/11/2026, có gói lọc CV để trường lấy thông tin liên hệ của 50 ứng viên phù hợp, và giá đã gồm VAT. Các gói đăng tin của Vietnam Teaching Jobs bắt đầu từ gói cơ bản 30 ngày. Theo trang chủ, giáo viên đăng ký Vietnam Teaching Jobs hoàn toàn miễn phí. Giá cụ thể có trong bảng chi phí ở trên."
+    },
+    {
+      "q": "Hồ sơ giáo viên tiếng Anh có cần chứng chỉ quốc tế không?",
+      "a": "Hồ sơ giáo viên trên eno.vn không bắt buộc tải chứng chỉ quốc tế lên. Bằng cấp và chứng chỉ như TEFL, TESOL hay CELTA là thông tin giáo viên tự điền và hiện trên thẻ hồ sơ. CoverTeacher.vn ghi trường xem được chứng chỉ trên hồ sơ giáo viên. Mỗi trường có yêu cầu riêng về chứng chỉ, nên giáo viên nên hỏi thẳng trường trước khi nhận lời."
+    },
+    {
+      "q": "Ai có thể nhắn tin cho giáo viên trên eno.vn?",
+      "a": "Mọi tài khoản đã đăng nhập eno.vn đều nhắn tin được cho giáo viên, trong giới hạn số giáo viên mới mỗi ngày. Giới hạn này tăng khi tài khoản xác minh danh tính hoặc xác minh doanh nghiệp. Người viết chỉ gửi được tối đa hai tin cho đến khi giáo viên trả lời, và chỉ tài khoản doanh nghiệp mới gửi được yêu cầu dạy thay. Số điện thoại, email và CV của giáo viên trên eno.vn ẩn cho đến khi giáo viên bấm Share."
+    },
+    {
+      "q": "Có nên trả phí để được nhận việc dạy tiếng Anh không?",
+      "a": "Không. Giáo viên tiếng Anh ở Việt Nam không nên trả phí cho bất kỳ ai để được nhận việc. Bảng hồ sơ của ESL Cafe cảnh báo không bao giờ trả phí cho một vị trí dạy học và dặn tránh xa nếu bị đòi tiền. Trường hay người môi giới đòi tiền trước khi bắt đầu dạy là dấu hiệu cảnh báo. Giáo viên cũng không nên đặt cọc phòng trọ khi chưa tận mắt xem phòng."
+    },
+    {
+      "q": "Chưa ở Việt Nam có tạo hồ sơ giáo viên được không?",
+      "a": "Có. Form đăng ký giáo viên tại teacher.eno.vn mở đầu bằng câu hỏi bạn đang ở đâu và có lựa chọn “Not in Vietnam yet”. Danh bạ giáo viên của eno.vn cũng có hồ sơ ghi “Not in Vietnam yet”. Giáo viên ở nước ngoài có thể đăng hồ sơ miễn phí với kinh nghiệm, bằng cấp, ảnh và video giới thiệu, rồi gửi CV cho trường qua chat khi trường liên hệ."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CoverTeacher.vn: connect schools with available substitute teachers in Vietnam",
+      "publisher": "CoverTeacher.vn",
+      "url": "https://coverteacher.vn"
+    },
+    {
+      "title": "Vietnam Teaching Jobs",
+      "publisher": "VTJ Education Service JSC",
+      "url": "https://www.vietnamteachingjobs.com"
+    },
+    {
+      "title": "Pricing",
+      "publisher": "Vietnam Teaching Jobs",
+      "url": "https://www.vietnamteachingjobs.com/pricing"
+    },
+    {
+      "title": "Resume Board",
+      "publisher": "Dave's ESL Cafe",
+      "url": "https://www.eslcafe.com/resumes"
+    },
+    {
+      "title": "Post a Resume",
+      "publisher": "Dave's ESL Cafe",
+      "url": "https://www.eslcafe.com/post-a-resume"
+    },
+    {
+      "title": "VietnamWorks",
+      "publisher": "VietnamWorks",
+      "url": "https://www.vietnamworks.com/en"
+    },
+    {
+      "title": "Indeed dành cho Nhà tuyển dụng",
+      "publisher": "Indeed",
+      "url": "https://vn.indeed.com/hire?hl=vi"
+    }
+  ],
+  "related": [
+    "finding-a-teaching-job-in-vietnam",
+    "cover-lessons-and-substitute-teaching-in-ho-chi-minh-city",
+    "english-teacher-cv-and-demo-lesson-in-vietnam",
+    "teaching-job-scams-in-vietnam",
+    "tefl-tesol-and-celta-for-vietnam"
+  ],
+  "lastChecked": "2026-11-29"
+}

@@ -1,0 +1,368 @@
+{
+  "slug": "mua-honda-wave-s-cu",
+  "title": "Mua Honda Wave S cũ: giá rao, cách kiểm tra, sang tên",
+  "description": "Honda Wave S không còn bán mới. Giá rao Wave cũ ở TP.HCM tháng 11/2026, cách đối chiếu số khung số máy, tra thế chấp và các bước sang tên theo Thông tư 79/2024.",
+  "h1": "Mua Honda Wave S cũ: tìm xe, kiểm tra tình trạng, giấy tờ và sang tên",
+  "eyebrow": "Mua xe máy cũ",
+  "intro": "Ngày 29/11/2026, Honda Wave S không có trong danh sách xe Honda Việt Nam đang bán, nên muốn có Wave S thì chỉ còn cách mua xe cũ rồi sang tên. Giá rao Wave cũ ở TP.HCM thường thấp hơn nhiều so với Wave Alpha 110 mới. Trước khi trả tiền, hãy đối chiếu số khung, số máy với giấy đăng ký, tra xem xe có đang bị thế chấp không, và hẹn người bán làm thủ tục thu hồi đăng ký.",
+  "keyPoints": [
+    "Danh sách sản phẩm trên honda.com.vn ngày 29/11/2026 chỉ còn Wave Alpha cổ điển, Wave Alpha 110 và Wave RSX. **Wave S chỉ còn xe cũ.**",
+    "Theo Chợ Tốt Xe ngày 29/11/2026, giá trung bình của Honda Wave cũ (mọi đời) rao ở TP.HCM là {{vnd:7580000-8220000}}. Wave S thường được rao thấp hơn mức này.",
+    "Sang tên có hai bước: chủ cũ **làm thủ tục thu hồi** đăng ký và biển số, sau đó người mua đăng ký tên mình (Điều 17 Thông tư 79/2024/TT-BCA).",
+    "Xe máy cũ chịu **lệ phí trước bạ 1%**. Theo Tuổi Trẻ/PLO (6/2026), cá nhân không làm thủ tục đăng ký sau khi mua xe có thể bị phạt {{vnd:800000-1000000}}.",
+    "Trước khi trả tiền, tra số khung trên hệ thống giao dịch bảo đảm của Bộ Tư pháp để chắc xe không bị thế chấp ngân hàng."
+  ],
+  "sections": [
+    {
+      "id": "wave-s-con-ban-moi-khong",
+      "title": "Honda Wave S còn bán mới không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Không. Trang sản phẩm xe máy của [Honda Việt Nam](https://www.honda.com.vn/xe-may/san-pham) ngày 29/11/2026 có ba mẫu Wave: Wave Alpha phiên bản cổ điển, Wave Alpha 110 và Wave RSX. Wave S không có trong danh sách, nên chiếc Wave S nào đang được rao cũng là xe đã qua sử dụng."
+        },
+        {
+          "type": "p",
+          "text": "Honda Wave S là dòng xe số phổ thông do Honda Việt Nam sản xuất và bán. Theo một bài trên blog Mua Bán (3/2020), năm 2013 Wave S có bản 110 phân khối với hai phiên bản Tiêu chuẩn và Cao cấp, động cơ 4 kỳ làm mát bằng không khí, công suất 6,05 kW tại 7.500 vòng/phút. Cũng bài đó viết rằng Wave S bị ngừng năm 2014. Tuy vậy, trên Chợ Tốt vẫn có tin rao Wave S ghi đời 2017, nên đừng dựa vào lời người bán mà hãy xem năm sản xuất ghi trên giấy đăng ký xe."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Muốn xe mới thì so với Wave Alpha 110",
+          "text": "Theo honda.com.vn ngày 29/11/2026, Wave Alpha 110 có dung tích xy-lanh 109,2 cm³ và giá bán lẻ đề xuất {{vnd:18841091}} cho màu đen nhám. Đây là mẫu xe số 110 phân khối rẻ nhất còn bán mới, gần với Wave S nhất."
+        }
+      ]
+    },
+    {
+      "id": "gia-wave-s-cu",
+      "title": "Giá Honda Wave S cũ bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wave S cũ thường được rao thấp hơn mức trung bình của cả dòng Wave cũ. Theo Chợ Tốt Xe ngày 29/11/2026, giá trung bình của Honda Wave cũ ở TP.HCM là {{vnd:7580000-8220000}}, còn trên toàn quốc là {{vnd:7970000-8630000}}. Mức trung bình này gộp mọi đời Wave, trong đó có Wave Alpha và RSX mới hơn."
+        },
+        {
+          "type": "p",
+          "text": "Hôm đó trên Chợ Tốt Xe chỉ có hai tin ghi rõ \"Wave S\" trong tiêu đề. Số tin quá ít để coi là giá thị trường, nên hãy xem đây là mốc tham khảo rồi so thêm các tin ngoài chợ."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao Honda Wave cũ và giá xe mới để so sánh, theo Chợ Tốt Xe và honda.com.vn (đọc ngày 29/11/2026) và CafeF/VTC News (4/11/2026)",
+          "headers": [
+            "Loại xe",
+            "Khu vực",
+            "Giá",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "Honda Wave cũ, mọi đời (giá trung bình)",
+              "TP.HCM, 2.359 tin xe cũ",
+              "{{vnd:7580000-8220000}}",
+              "Chợ Tốt Xe, 29/11/2026"
+            ],
+            [
+              "Honda Wave cũ, mọi đời (giá trung bình)",
+              "Toàn quốc, 4.734 tin xe cũ",
+              "{{vnd:7970000-8630000}}",
+              "Chợ Tốt Xe, 29/11/2026"
+            ],
+            [
+              "Wave S màu đỏ bạc đen, đời 2017",
+              "Quận 7, TP.HCM",
+              "{{vnd:4000000}}",
+              "Một tin rao trên Chợ Tốt Xe, 29/11/2026"
+            ],
+            [
+              "Wave S màu đỏ, đời 2010",
+              "Sơn Trà, Đà Nẵng",
+              "{{vnd:5300000}}",
+              "Một tin rao trên Chợ Tốt Xe, 29/11/2026"
+            ],
+            [
+              "Wave Alpha 110 mới, màu đen nhám",
+              "Giá bán lẻ đề xuất",
+              "{{vnd:18841091}}",
+              "honda.com.vn, 29/11/2026"
+            ],
+            [
+              "Wave RSX mới, ba phiên bản",
+              "Giá bán lẻ đề xuất",
+              "{{vnd:22130182-25664727}}",
+              "CafeF dẫn VTC News, 4/11/2026"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao hai chiếc Wave S cùng đời lại chênh giá nhiều?"
+        },
+        {
+          "type": "p",
+          "text": "Chênh lệch chủ yếu nằm ở giấy tờ và tình trạng máy. Xe chính chủ, người bán chịu đi làm thủ tục thu hồi, máy chưa bị làm lại thì đáng tiền hơn xe trông đẹp nhưng giấy tờ qua nhiều đời chủ. Giá rao cũng chỉ là giá người bán đưa ra, nên bạn vẫn có thể trả giá."
+        },
+        {
+          "type": "p",
+          "text": "Về địa chỉ: tin rao và người bán vẫn dùng tên quận cũ như Quận 7, Gò Vấp hay Bình Thạnh. Từ ngày 1/7/2025, địa chỉ chính thức đã chuyển sang tên phường mới. Ví dụ, tin Wave S ở Quận 7 nói trên ghi kèm \"P. Tân Mỹ mới\"."
+        }
+      ]
+    },
+    {
+      "id": "tim-xe-va-lien-he-nguoi-ban",
+      "title": "Tìm Wave S cũ ở đâu và liên hệ người bán thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wave S cũ chủ yếu được bán qua các trang rao vặt và qua người quen, vì đại lý Honda không còn bán dòng này. Ở TP.HCM, nên lọc tin theo khu vực gần nhà để đi xem xe được nhiều lần mà không mất cả buổi."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Chuyên mục xe cộ trên eno.vn**: eno.vn là chợ rao vặt cho người Việt và người nước ngoài ở Việt Nam. Bạn có thể xem tin hoặc tự đăng tin cần mua tại [chuyên mục Xe cộ](/c/vehicles).",
+            "**Các trang rao vặt xe lớn**: dùng tiêu đề tin để lọc chữ \"Wave S\", vì nhiều tin chỉ ghi chung \"Honda Wave\".",
+            "**Người nước ngoài bán xe trước khi về nước**: người bán thường muốn bán nhanh, nhưng cũng hay gặp xe không đứng tên họ. Hãy hỏi tên trên giấy đăng ký ngay từ đầu. Xem thêm bài [bán đồ trước khi rời Việt Nam](/selling-up-before-you-leave-vietnam)."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Nên hỏi người bán gì trước khi đến xem xe?"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Xe có đứng tên người bán không? Nếu không, giấy đăng ký đang đứng tên ai và người bán có giấy tờ mua bán từ chủ đó không?",
+            "Năm sản xuất ghi trên giấy đăng ký là năm nào?",
+            "Người bán có đồng ý cùng đi làm thủ tục thu hồi đăng ký và biển số không?",
+            "Xe có bị phạt nguội hay đang thế chấp ngân hàng không?",
+            "Xin biển số và ảnh chụp số khung, số máy để bạn tra trước."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Không chuyển cọc khi chưa xem xe",
+          "text": "Đừng chuyển tiền cọc cho người chỉ gửi ảnh xe qua tin nhắn. Hãy hẹn xem xe ở nơi công cộng, mang theo người biết về xe, và chỉ trả tiền khi giấy tờ đã khớp với xe."
+        }
+      ]
+    },
+    {
+      "id": "kiem-tra-giay-to",
+      "title": "Kiểm tra giấy tờ Wave S cũ thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Việc đầu tiên là đối chiếu số khung và số máy dập trên xe với số ghi trên giấy đăng ký. Sau đó tra xem xe có đang thế chấp không. Chỉ cần một số không khớp là bạn nên dừng lại, dù giá rẻ đến đâu."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Xem giấy đăng ký bản gốc",
+              "text": "Kiểm tra tên chủ xe, biển số, năm sản xuất, số khung và số máy. Nếu người bán không phải người đứng tên, hỏi xem họ có chứng từ chuyển quyền sở hữu từ chủ cũ không."
+            },
+            {
+              "title": "Đối chiếu số khung, số máy trên xe",
+              "text": "Tìm số khung và số máy trên xe, so từng ký tự với giấy đăng ký. Số bị đục sửa, mờ bất thường hoặc có vết hàn quanh đó là dấu hiệu phải bỏ qua chiếc xe."
+            },
+            {
+              "title": "Tra thế chấp theo số khung",
+              "text": "Theo hướng dẫn của LuatVietnam, bạn chọn tra theo số khung trên trang đăng ký giao dịch bảo đảm của Bộ Tư pháp (dktructuyen.moj.gov.vn). Kết quả \"Không có bản ghi nào\" nghĩa là xe không bị thế chấp hoặc đã được giải chấp. Nếu xe đang thế chấp, người bán phải tất toán với ngân hàng trước."
+            },
+            {
+              "title": "Hỏi về phạt nguội",
+              "text": "Nếu xe còn lỗi phạt chưa nộp, hãy đề nghị người bán nộp xong trước khi giao dịch, để thủ tục sau đó không bị vướng."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Mua Wave S bằng giấy viết tay có sang tên được không?"
+        },
+        {
+          "type": "p",
+          "text": "Có thể sang tên được, nhưng mất thời gian hơn. Theo PLO (6/2026, dẫn hướng dẫn của CSGT Công an Đồng Nai), khi người đang dùng xe không có chứng từ chuyển quyền sở hữu, cơ quan đăng ký xe cấp giấy hẹn cho phép dùng xe 30 ngày. Cơ quan này đồng thời niêm yết công khai và tra hồ sơ xe mất cắp. Sau 30 ngày không có tranh chấp, cơ quan xử phạt rồi mới cấp chứng nhận thu hồi. Vì vậy, có người đứng tên cùng đi làm thủ tục vẫn nhanh và chắc hơn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "kiem-tra-tinh-trang-xe",
+      "title": "Kiểm tra tình trạng máy và khung Wave S ra sao?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wave S là xe số đơn giản, nên vài phút nổ máy và chạy thử đã cho thấy phần lớn vấn đề. Hãy xem xe lúc máy còn nguội, vì xe được nổ sẵn trước khi bạn đến có thể giấu được tật khó đề."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Nổ máy nguội**: đề và đạp đều phải nổ được, không có khói xanh hay khói trắng dày, không có tiếng gõ lạ khi tăng ga.",
+            "**Côn và số**: sang đủ các số êm, không bị trả số hay trượt côn khi lên dốc hoặc tăng ga mạnh.",
+            "**Phanh**: bóp và đạp phanh thử khi chạy chậm. Với bản phanh đĩa, xem đĩa có bị cong hay mòn vẹt không.",
+            "**Khung và phuộc**: tìm vết hàn, sơn lại không đều ở cổ phốt và gầm, phuộc có chảy dầu không, tay lái có thẳng không.",
+            "**Nhông xích và lốp**: xích quá chùng, nhông mòn nhọn hay lốp nứt chân chim đều là khoản phải tính thêm vào giá.",
+            "**Điện**: đèn pha, xi nhan, còi và đồng hồ phải hoạt động đúng."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Mang xe ra tiệm sửa xe quen",
+          "text": "Nếu bạn không rành máy, đề nghị cùng người bán đưa xe đến một tiệm sửa xe gần đó để thợ xem. Người bán không chịu đi là một tín hiệu đáng lưu ý."
+        }
+      ]
+    },
+    {
+      "id": "thu-tuc-sang-ten",
+      "title": "Thủ tục sang tên Wave S cũ gồm những bước nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sang tên có hai bước: chủ xe hiện tại làm thủ tục thu hồi chứng nhận đăng ký và biển số, sau đó người mua đăng ký xe đứng tên mình. Thủ tục nằm ở Điều 17 Thông tư 79/2024/TT-BCA của Bộ Công an. Từ ngày 8/6/2026, hồ sơ được sửa đổi theo Thông tư 37/2026/TT-BCA, theo [VOH](https://voh.com.vn/phap-luat/tu-0862026-ho-so-dang-ky-sang-ten-xe-co-nhieu-diem-moi-655693.html)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Chủ cũ khai thu hồi",
+              "text": "Chủ xe khai trên Cổng dịch vụ công hoặc nộp mẫu ĐKX11 tại cơ quan đăng ký xe, kèm giấy đăng ký và biển số. Hồ sơ hợp lệ thì cơ quan cấp 2 bản chứng nhận thu hồi, có cà số máy và số khung."
+            },
+            {
+              "title": "Nộp lệ phí trước bạ",
+              "text": "Người mua nộp lệ phí trước bạ 1% cho xe máy từ lần thứ hai trở đi, theo [Cổng thông tin điện tử Hà Tĩnh](https://hatinh.gov.vn/vi/page/du-lich/bai-viet/mien-giam-le-phi-truoc-ba-khi-sang-ten-xe-cu-qua-vneid) (7/2026). Giá dùng để tính là giá do UBND cấp tỉnh ban hành, không phải giá bạn trả cho người bán."
+            },
+            {
+              "title": "Người mua nộp hồ sơ đăng ký",
+              "text": "Hồ sơ gồm tờ khai đăng ký xe, giấy tờ của chủ xe, chứng từ chuyển quyền sở hữu, chứng từ nộp lệ phí trước bạ và chứng nhận thu hồi (Điều 16 Thông tư 79/2024). Từ 8/6/2026, nếu tình trạng hôn nhân đã cập nhật trên Cơ sở dữ liệu quốc gia về dân cư, dữ liệu điện tử chuyển quyền sở hữu trên Cổng dịch vụ công có giá trị như chứng từ giấy."
+            },
+            {
+              "title": "Mang xe đến kiểm tra và nhận kết quả",
+              "text": "Cơ quan đăng ký kiểm tra xe và hồ sơ, sau đó người mua nộp lệ phí đăng ký và nhận biển số. Giấy chứng nhận đăng ký có thể nhận tại chỗ hoặc gửi qua bưu điện nếu bạn yêu cầu."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Sang tên xe máy cũ tốn bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Có hai khoản chính là lệ phí trước bạ 1% và lệ phí đăng ký. Lệ phí đăng ký và cấp biển số áp dụng từ ngày 1/1/2026 theo Thông tư 155/2025/TT-BTC, theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/le-phi-dang-ky-cap-bien-so-xe-tu-01-01-2026-186-106283-article.html). Bài viết đó không nêu riêng mức phí cho trường hợp sang tên xe cũ, nên hãy hỏi mức cụ thể tại cơ quan đăng ký xe nơi bạn nộp hồ sơ."
+        },
+        {
+          "type": "p",
+          "text": "Cổng thông tin Hà Tĩnh (7/2026) còn viết về một chính sách áp dụng từ 15/8/2026 đến 28/2/2027. Người dùng VNeID mức 2 khai và nộp lệ phí trước bạ điện tử thì xe máy được miễn lệ phí trước bạ, tối đa một lần mỗi năm. Trước khi nộp, hãy hỏi cơ quan thuế xem trường hợp của bạn có được áp dụng không."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Mua xong mà không sang tên là bị phạt",
+          "text": "Theo PLO (6/2026), khoản phạt theo Điều 32 Nghị định 168/2024 vì không làm thủ tục đăng ký sau khi đổi chủ xe máy là {{vnd:800000-1000000}} với cá nhân và {{vnd:1600000-2000000}} với tổ chức. Hẹn người bán đi làm thủ tục thu hồi ngay khi giao tiền."
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Mua xe máy mới tại đại lý Honda: giá lăn bánh khác nhau theo đại lý, hãy hỏi trực tiếp đại lý.",
+            "Bằng lái và luật giao thông cho người nước ngoài: xem bài [bằng lái xe quốc tế ở Việt Nam](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam).",
+            "Chỉ cần xe trong thời gian ngắn: thuê có thể hợp lý hơn mua, xem [kinh nghiệm thuê xe máy ở Sài Gòn](/huong-dan/thue-xe-may-sai-gon-kinh-nghiem).",
+            "Trường hợp tranh chấp quyền sở hữu hoặc xe qua nhiều đời chủ không có giấy tờ: hãy hỏi cơ quan đăng ký xe hoặc luật sư."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Honda Wave S còn sản xuất không?",
+      "a": "Honda Wave S không có trong danh sách xe máy Honda Việt Nam đang bán khi kiểm tra trên honda.com.vn ngày 29/11/2026. Ba mẫu Wave còn bán mới là Wave Alpha phiên bản cổ điển, Wave Alpha 110 và Wave RSX. Vì vậy, Honda Wave S hiện chỉ mua được dưới dạng xe cũ qua các trang rao vặt hoặc người quen, sau đó người mua phải làm thủ tục sang tên."
+    },
+    {
+      "q": "Giá xe Wave S cũ bao nhiêu?",
+      "a": "Theo Chợ Tốt Xe ngày 29/11/2026, giá rao Honda Wave S cũ thường thấp hơn mức trung bình của cả dòng Wave cũ ở TP.HCM. Hôm đó có hai tin ghi rõ Wave S: một xe đời 2017 ở Quận 7 và một xe đời 2010 ở Đà Nẵng. Bảng giá trong bài có các con số cụ thể. Giá Wave S cũ phụ thuộc chủ yếu vào giấy tờ chính chủ và tình trạng máy."
+    },
+    {
+      "q": "Mua xe Wave S cũ cần kiểm tra giấy tờ gì?",
+      "a": "Khi mua Honda Wave S cũ, cần xem giấy đăng ký bản gốc và so tên chủ xe, biển số, năm sản xuất, số khung, số máy với chiếc xe. Tiếp theo, tra số khung trên trang đăng ký giao dịch bảo đảm của Bộ Tư pháp để chắc xe không bị thế chấp. Cuối cùng, hỏi người bán về phạt nguội và đề nghị họ nộp xong trước khi giao dịch."
+    },
+    {
+      "q": "Sang tên xe máy cũ cần những giấy tờ gì năm 2026?",
+      "a": "Theo Điều 16 Thông tư 79/2024/TT-BCA, đã sửa đổi từ 8/6/2026, hồ sơ sang tên xe máy cũ gồm tờ khai đăng ký xe, giấy tờ của chủ xe, chứng từ chuyển quyền sở hữu, chứng từ nộp lệ phí trước bạ và chứng nhận thu hồi đăng ký, biển số. Chứng nhận thu hồi do chủ cũ làm trước, tại cơ quan đăng ký xe hoặc trên Cổng dịch vụ công."
+    },
+    {
+      "q": "Lệ phí trước bạ xe máy cũ là bao nhiêu phần trăm?",
+      "a": "Lệ phí trước bạ xe máy cũ, tức xe nộp từ lần thứ hai trở đi, là 1%, theo Cổng thông tin điện tử Hà Tĩnh tháng 7/2026. Xe máy đăng ký lần đầu chịu mức 2%, riêng TP.HCM và Hà Nội là 5%; xe đã nộp 2% ở tỉnh khác chuyển cho người mua ở hai thành phố này có thể phải nộp 5% (Điều 8 Nghị định 10/2022). Lệ phí được tính trên giá trong bảng giá tính lệ phí trước bạ do UBND cấp tỉnh ban hành, không tính trên số tiền người mua trả cho người bán."
+    },
+    {
+      "q": "Mua xe máy cũ không sang tên có bị phạt không?",
+      "a": "Có. Theo báo PLO tháng 6/2026, Điều 32 Nghị định 168/2024 xử phạt cá nhân và tổ chức không làm thủ tục đăng ký sau khi đổi chủ xe máy. Mức phạt với tổ chức cao gấp đôi với cá nhân, chi tiết nằm ở phần sang tên trong bài. Vì vậy, người mua Wave S cũ nên hẹn người bán làm thủ tục thu hồi đăng ký ngay khi giao tiền."
+    },
+    {
+      "q": "Mua xe máy cũ bằng giấy viết tay có sang tên được không?",
+      "a": "Mua xe máy cũ bằng giấy viết tay vẫn có thể sang tên, nhưng mất thời gian hơn. Theo PLO tháng 6/2026, khi không có chứng từ chuyển quyền sở hữu, cơ quan đăng ký xe cấp giấy hẹn dùng xe 30 ngày và niêm yết công khai. Sau 30 ngày không có tranh chấp, cơ quan xử phạt rồi mới cấp chứng nhận thu hồi để người đang dùng xe đăng ký tên mình."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sản phẩm xe máy",
+      "publisher": "Honda Việt Nam",
+      "url": "https://www.honda.com.vn/xe-may/san-pham"
+    },
+    {
+      "title": "Wave Alpha 110",
+      "publisher": "Honda Việt Nam",
+      "url": "https://www.honda.com.vn/xe-may/san-pham/wave-alpha-110"
+    },
+    {
+      "title": "Từ 08/6/2026: Hồ sơ đăng ký sang tên xe có nhiều điểm mới",
+      "publisher": "VOH",
+      "url": "https://voh.com.vn/phap-luat/tu-0862026-ho-so-dang-ky-sang-ten-xe-co-nhieu-diem-moi-655693.html"
+    },
+    {
+      "title": "Miễn, giảm lệ phí trước bạ khi sang tên xe cũ qua VNeID",
+      "publisher": "Cổng thông tin điện tử tỉnh Hà Tĩnh",
+      "url": "https://hatinh.gov.vn/vi/page/du-lich/bai-viet/mien-giam-le-phi-truoc-ba-khi-sang-ten-xe-cu-qua-vneid"
+    },
+    {
+      "title": "Chỉ có giấy mua bán viết tay có bị phạt và làm được thủ tục sang tên xe máy cũ?",
+      "publisher": "Pháp Luật TP.HCM (Tuổi Trẻ)",
+      "url": "https://tuoitre.vn/plo/chi-co-giay-mua-ban-viet-tay-co-bi-phat-va-lam-duoc-thu-tuc-sang-ten-xe-may-cu-post911683.html"
+    },
+    {
+      "title": "Lệ phí đăng ký, cấp biển số xe từ 01/01/2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/le-phi-dang-ky-cap-bien-so-xe-tu-01-01-2026-186-106283-article.html"
+    },
+    {
+      "title": "3 cách kiểm tra giấy tờ khi mua xe cũ, tránh bị lừa",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-thong/cach-kiem-tra-giay-to-khi-mua-xe-cu-863-89060-article.html"
+    },
+    {
+      "title": "Mua bán xe Honda Wave cũ TPHCM",
+      "publisher": "Chợ Tốt Xe",
+      "url": "https://xe.chotot.com/mua-ban-xe-may-honda-wave-tp-ho-chi-minh-sdmb1mm22"
+    },
+    {
+      "title": "Mua bán Honda Wave cũ toàn quốc",
+      "publisher": "Chợ Tốt Xe",
+      "url": "https://xe.chotot.com/mua-ban-xe-may-honda-wave-sdmb1mm22"
+    },
+    {
+      "title": "Bảng giá xe máy Honda tháng 11/2026 mới nhất",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/bang-gia-xe-may-honda-thang-11-2026-moi-nhat-188261103234132817.chn"
+    },
+    {
+      "title": "Giá xe Wave S 110 mới – Tình yêu một thời của người Việt",
+      "publisher": "Mua Bán",
+      "url": "https://muaban.net/blog/wave-s-110-61264/"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-11-29"
+}

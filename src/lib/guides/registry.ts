@@ -158,6 +158,17 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'best-classifieds-sites-vietnam-foreigners', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '90c0a752aff0cf81', pair: 'trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam' },
   { slug: 'trang-web-thue-can-ho-tphcm-uy-tin', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '4702356b3f16628f', pair: 'best-apartment-rental-websites-ho-chi-minh-city' },
   { slug: 'best-apartment-rental-websites-ho-chi-minh-city', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'ff667d82339aaed2', pair: 'trang-web-thue-can-ho-tphcm-uy-tin' },
+  { slug: 'mua-ford-everest-ambiente-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'daf44247c313a17b', pair: 'ford-everest-ambiente-for-sale' },
+  { slug: 'honda-wave-s-for-sale', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '42e848fc1cbfd5f9', pair: 'mua-honda-wave-s-cu' },
+  { slug: 'mua-honda-wave-s-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'a1df732b40ec2042', pair: 'honda-wave-s-for-sale' },
+  { slug: 'ford-everest-ambiente-for-sale', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'd87ff3869bfe2408', pair: 'mua-ford-everest-ambiente-cu' },
+  { slug: 'dang-ho-so-giao-vien-tieng-anh-o-dau', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '58059891195f2aeb', pair: 'english-teacher-profile-sites-vietnam' },
+  { slug: 'mua-do-noi-that-cu-ha-noi', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '4158a0e98e198f18', pair: 'used-furniture-hanoi' },
+  { slug: 'english-teacher-profile-sites-vietnam', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'f5206952efa552f5', pair: 'dang-ho-so-giao-vien-tieng-anh-o-dau' },
+  { slug: 'used-furniture-hanoi', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'ef947e9fe0b81757', pair: 'mua-do-noi-that-cu-ha-noi' },
+  { slug: 'thue-xe-may-o-to-tu-lai-ha-noi', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '28eb6009776650fc', pair: 'rent-car-motorbike-hanoi' },
+  { slug: 'rent-car-motorbike-hanoi', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '034141a1ead817b2', pair: 'thue-xe-may-o-to-tu-lai-ha-noi' },
+  { slug: 'review-trung-tam-tieng-anh-tphcm', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '2c94e8525600bf23' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
