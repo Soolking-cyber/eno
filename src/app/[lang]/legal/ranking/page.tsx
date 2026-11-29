@@ -36,7 +36,7 @@ const METADATA: Metadata = withShare({
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   return langMetadata(params, METADATA, {
     title: `Cách chúng tôi sắp xếp kết quả | ${SITE_NAME}`,
-    description: `Các yếu tố quyết định thứ tự tin đăng trên ${SITE_NAME} và mức độ quan trọng của từng yếu tố: khi duyệt, khi tìm kiếm, trang chủ, mục cá nhân hoá, quảng cáo.`,
+    description: `Các yếu tố quyết định thứ tự tin đăng trên ${SITE_NAME} và mức quan trọng của từng yếu tố: duyệt, tìm kiếm, trang chủ, mục cá nhân hoá, quảng cáo và hoa hồng.`,
   })
 }
 

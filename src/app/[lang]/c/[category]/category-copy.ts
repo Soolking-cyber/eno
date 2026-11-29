@@ -740,7 +740,8 @@ export function districtMetadata(f: DistrictFacts, lang: PageLang, siteName: str
    */
   const withTail = (head: string, tail: string) => {
     const plain = tail ? `${head} ${tail}` : head
-    if (plain.length >= 120 || f.category.slug === 'teachers' || f.category.slug === 'rentals') return plain
+    // Never at one listing: "them" would be wrong (gate review), and such a page is under the index floor anyway.
+    if (plain.length >= 120 || f.total < 2 || f.category.slug === 'teachers' || f.category.slug === 'rentals') return plain
     const tools = DISTRICT_TOOLS_SENTENCE[lang]
     const filled = tail ? `${head} ${tools} ${tail}` : `${head} ${tools}`
     return fitsDescription(filled) ? filled : plain

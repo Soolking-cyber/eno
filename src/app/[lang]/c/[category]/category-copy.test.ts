@@ -8,6 +8,7 @@ import {
   categoryMetadata,
   categoryTitle,
   withBusiestDistricts,
+  DISTRICT_TOOLS_SENTENCE,
   crumbNames,
   districtLinkedSentence,
   RENTALS_H1,
@@ -685,5 +686,12 @@ describe('aisle names in titles never reach a licence-checked or forum-only aisl
   })
   it('an aisle that repeats the category word is skipped', () => {
     expect(categoryTitle('sports', 'Sports in Vietnam', 'en', 'eno.vn')).not.toMatch(/Sports in Vietnam: .*Sport/)
+  })
+})
+
+describe('the district filler', () => {
+  it('never says "them" of one listing', () => {
+    const one = { category: { slug: 'services', name: 'Services', nameVi: 'Dịch vụ' }, place: { en: 'Binh Trung', vi: 'Bình Trưng' }, inHcmc: false, total: 1, linked: 'none' as const }
+    for (const lang of ['en', 'vi'] as const) expect(districtMetadata(one, lang, 'eno.vn').description).not.toContain(DISTRICT_TOOLS_SENTENCE[lang])
   })
 })
