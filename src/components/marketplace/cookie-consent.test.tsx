@@ -152,15 +152,20 @@ describe('CookieConsent — the question', () => {
     for (const n of [/^Personalization$/, /^Analytics$/, /^Advertising$/]) expect(checked(sw(n))).toBe(false)
   })
 
-  it('names every purpose and vendor, says the activity is sensitive personal data, and never promises "keep you signed in"', async () => {
+  it('⛔ the Customize view keeps the sensitive-data notice in full — the one place in the card it is said since 2026-11-29d', async () => {
+    await openFirstVisitSettings()
+    expect(screen.getByRole('dialog').textContent).toMatch(/sensitive personal data under Vietnamese law/)
+  })
+
+  it('names every purpose and vendor, and never promises "keep you signed in"', async () => {
     await openFirstVisitBar()
     const text = bar()!.textContent ?? ''
     expect(text).toContain('Google Analytics')
     expect(text).toContain('Microsoft Clarity')
     expect(text).toContain('Meta')
     expect(text).toContain('TikTok')
-    // ⛔ …and WHY, in the layer that holds Accept (Decree 356 Art 6(4)): an Accept must never be given without it.
-    expect(text).toMatch(/Your activity is sensitive personal data\./)
+    // ⚠️ The sensitive-data sentence left this layer on the owner's word (2026-11-29d); the Customize view keeps it.
+    expect(text).not.toMatch(/sensitive personal data/)
     expect(text).not.toMatch(/keep you signed in/i)
   })
 
@@ -179,7 +184,7 @@ describe('CookieConsent — the question', () => {
     expect(title.className).toContain('sr-only')
     // …and it says the choice is not final — the withdrawal path is named in the first layer (both review seats
     // refused a bare "Change anytime" on 2026-10-03).
-    expect(bar()!.textContent).toMatch(/sensitive personal data\. Change anytime in Cookie settings\./)
+    expect(bar()!.textContent).toMatch(/\(Meta, TikTok, Google\)\? Change anytime in Cookie settings\./)
     // Each use is a PURPOSE first, then its vendor — never the brand alone.
     expect(bar()!.textContent).toMatch(/analytics \(Google Analytics, Microsoft Clarity\)/)
   })
@@ -387,7 +392,7 @@ describe('CookieConsent — the switches (consent v2)', () => {
     const src = readFileSync(join(__dirname, 'cookie-consent.tsx'), 'utf8')
     const vi = src.match(/'Allow cookies for listing suggestions[^']*',\s*'([^']*)'/)?.[1] ?? ''
     expect(vi).toMatch(/^Cho phép eno dùng cookie để gợi ý tin đăng, .*\(Meta, TikTok, Google\) không\? /)
-    expect(vi).toContain('Hoạt động của bạn là dữ liệu cá nhân nhạy cảm.')
+    expect(vi).toMatch(/không\? Đổi bất cứ lúc nào trong Cài đặt cookie\.$/)
   })
 
   it('⛔ the purpose descriptions — where each vendor is named — are text-xs body copy, not the bar’s smallest type', async () => {
@@ -479,7 +484,7 @@ describe('CookieConsent — the bar', () => {
   it('⛔ no text candidate bigger than a word (speed plan item 7): every visible word is its own aria-hidden inline-block, no loose text between them, one sr-only copy reads it whole', async () => {
     await openFirstVisitBar()
     const copy = [...bar()!.querySelectorAll('.sr-only')].find((e) => /listing suggestions/.test(e.textContent ?? ''))!
-    expect(copy.textContent).toMatch(/^Allow cookies .*sensitive personal data\. Change anytime in Cookie settings\.$/)
+    expect(copy.textContent).toMatch(/^Allow cookies .*\(Meta, TikTok, Google\)\? Change anytime in Cookie settings\.$/)
     // Chromium unions every loose text node of a block — even a lone space — into ONE candidate (measured: 13,585 px²
     // with plain spaces between the boxes), so anything visible outside a box brings the bar back as the LCP.
     const walker = document.createTreeWalker(copy.parentElement!, NodeFilter.SHOW_TEXT)
@@ -737,6 +742,7 @@ const COPY_FINGERPRINTS: Record<string, string> = {
   '2026-11-29': '735968ff1aec5ade',
   '2026-11-29b': 'a6198b8e92ad24cc',
   '2026-11-29c': '57889b0010d4c251',
+  '2026-11-29d': '8b1c561f13fd3c2a',
 }
 
 describe('CookieConsent — the copy version is held to the words', () => {

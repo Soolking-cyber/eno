@@ -778,15 +778,17 @@ export function CookieConsent() {
                 * too much text"; again the same evening: "make this as short as possible too much text" — 37 words → 29): each
                 * use with its vendors (Clarity and TikTok are started only for a "yes" to words that NAMED them — clarity.ts,
                 * tiktok-consent.ts — and Decree 13 Art 11(2)(c) makes knowing who processes the data a condition of a valid
-                * consent, so the names stay), the sensitive-data notice, and the withdrawal path. Nothing else: "Can we use" became
-                * "Allow", and "so all stay off until you choose" went (the buttons ask; the Customize view says each stays off).
+                * consent, so the names stay), and the withdrawal path. Nothing else: "Can we use" became
+                * "Allow", and "so all stay off until you choose" went (the buttons ask; the Customize view says each stays off);
+                * then the sensitive-data sentence (⚠️ below) — 29 words → 23.
                 * ⚠️ THE VIETNAMESE KEEPS "… không?" (commit gate, opus): without it "Cho phép …?" is an order with a question mark,
                 * not a request.
-                * This is the floor — every word left is one of those three, and a shorter card is a weaker Accept.
-                * ⛔ THE "WHY" STAYS IN THIS LAYER, SHORT: on-site behaviour is sensitive personal data under Decree 356/2025 (Art
-                * 4(1) lists it; Art 6(4) requires saying so) — Accept is here, so the notice must be too (commit gate, opus: a cut
-                * that left it only in the Customize view let an Accept record consent without it). "under Vietnamese law" is the
-                * part that went; the Customize view still says it in full. The v1 line promised
+                * This is the floor — every word left is one of those two, and a shorter card is a weaker Accept.
+                * ⚠️ THE SENSITIVE-DATA NOTICE LEFT THIS LAYER ON THE OWNER'S WORD (2026-11-29, version 2026-11-29d: "even shorter
+                * remove the word sensisitive"), the risk stated to them with the change: on-site behaviour is sensitive personal data under Decree
+                * 356/2025 (Art 4(1) lists it; Art 6(4) requires saying so), and Accept is here — a commit gate (opus) had refused
+                * exactly this cut once. It is a known gap, not an oversight: the Customize view still says it in full ("…sensitive
+                * personal data under Vietnamese law…") and so does /privacy, one tap away. Put it back here if counsel asks. The v1 line promised
                 * Allow would "keep you signed in", which was never true: sign-in is essential storage
                 * and works whatever is chosen. ⚠️ AND THAT IT CAN BE CHANGED ANYTIME, AND WHERE — the
                 * right to withdraw, with its path ("Cookie settings", the footer link), stated before the
@@ -817,8 +819,8 @@ export function CookieConsent() {
                       'Bạn cho phép eno dùng hoạt động trong ứng dụng để gợi ý tin đăng không? Theo luật Việt Nam, đây là dữ liệu cá nhân nhạy cảm, nên mục này tắt đến khi bạn chọn. Đổi bất cứ lúc nào trong Cài đặt cookie. Phân tích và quảng cáo luôn tắt trong ứng dụng.',
                     )
                   : tr(
-                      'Allow cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and ad measurement (Meta, TikTok, Google)? Your activity is sensitive personal data. Change anytime in Cookie settings.',
-                      'Cho phép eno dùng cookie để gợi ý tin đăng, phân tích (Google Analytics, Microsoft Clarity) và đo lường quảng cáo (Meta, TikTok, Google) không? Hoạt động của bạn là dữ liệu cá nhân nhạy cảm. Đổi bất cứ lúc nào trong Cài đặt cookie.',
+                      'Allow cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and ad measurement (Meta, TikTok, Google)? Change anytime in Cookie settings.',
+                      'Cho phép eno dùng cookie để gợi ý tin đăng, phân tích (Google Analytics, Microsoft Clarity) và đo lường quảng cáo (Meta, TikTok, Google) không? Đổi bất cứ lúc nào trong Cài đặt cookie.',
                     )}
                   tail={<BoxedLink href={siteHref('/privacy')} label={tr('Privacy Policy', 'Chính sách bảo vệ dữ liệu cá nhân')} className="font-medium text-foreground" />}
                 />

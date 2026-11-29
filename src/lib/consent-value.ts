@@ -87,8 +87,13 @@ export const CONSENT_VERSION = 2
  *                activity is sensitive personal data. Change anytime in Cookie settings." — "so all stay off until you choose"
  *                goes; the Vietnamese reads "Cho phép eno dùng cookie để … không?". Same uses, same vendors, same notice. Recorded
  *                only: nobody is re-asked.
+ *   2026-11-29d — shorter still (owner: "even shorter remove the word sensisitive"): "Allow cookies for listing suggestions,
+ *                analytics (Google Analytics, Microsoft Clarity) and ad measurement (Meta, TikTok, Google)? Change anytime in
+ *                Cookie settings." — the sensitive-data sentence leaves this layer, at the owner's word (the Decree 356
+ *                Art 6(4) risk stated to them with the change); the Customize view and /privacy keep it. Same uses, same vendors. Recorded
+ *                only: nobody is re-asked.
  */
-export const CONSENT_COPY_VERSION = '2026-11-29c'
+export const CONSENT_COPY_VERSION = '2026-11-29d'
 
 /**
  * A choice is remembered for 12 months from the moment it was made, then asked again. The cookie's

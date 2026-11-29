@@ -332,7 +332,7 @@ export const UI_STRINGS: string[] = [
   "All topics",
   "Allow",
   "Allow calls from {name}",
-  "Allow cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and ad measurement (Meta, TikTok, Google)? Your activity is sensitive personal data. Change anytime in Cookie settings.",
+  "Allow cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and ad measurement (Meta, TikTok, Google)? Change anytime in Cookie settings.",
   "Allow microphone access in your browser to call.",
   "Allow the microphone for eno, then tap again.",
   "Allow the microphone for this site in your browser settings, then try again. In Zalo or Facebook, open the link in Safari or Chrome.",
