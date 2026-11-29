@@ -75,7 +75,11 @@ export async function modelPriceHubMetadata(lang: ModelPageLang): Promise<Metada
   if (!(await linkedModelPages()).length) return { title: `Not found | ${SITE_NAME}`, robots: { index: false } }
   const vi = lang === 'vi'
   const title = vi ? `Giá theo mẫu tại Việt Nam | ${SITE_NAME}` : `Prices by model in Vietnam | ${SITE_NAME}`
-  const description = vi ? `Giá rao phổ biến của từng mẫu, từ tin đăng đang có trên ${SITE_NAME}.` : `Typical asking prices for each model, from live listings on ${SITE_NAME}.`
+  // 150–155 characters and under DESCRIPTION_MAX_PX (serp-width.ts): EN 151 / 926 px, VI 151 / 939 px (AI content check 2026-11-29 read
+  // the old 69-character line as "limited price guidance").
+  const description = vi
+    ? `Giá rao phổ biến theo từng mẫu tại Việt Nam, từ tin đang có trên ${SITE_NAME}: tin của mỗi mẫu xếp từ rẻ nhất, kèm khoảng giá phổ biến khi đủ tin để so sánh.`
+    : `Asking prices by model in Vietnam, from live ${SITE_NAME} listings: each model's listings cheapest first, with the typical range where enough prices compare.`
   const canonical = modelHubPath(lang)
   const en = modelHubPath('en')
   return {

@@ -444,8 +444,9 @@ ${marketplaceAbout(f)}
 - [About](${SITE_ORIGIN}/about): what this site is, at a glance, and who operates it.
 - [Browse by brand](${SITE_ORIGIN}/brands): listings grouped by brand with logos.
 - [How it works](${SITE_ORIGIN}/guide): buying, selling, trust and safe trading.
+- [How trust works](${SITE_ORIGIN}/trust): the Trust Score each seller shows instead of stars: what a verified phone and a verified identity (an ID document and a selfie checked by eno's team) add, and how reviews from verified buyers and upheld reports move it.
 - [Help center](${SITE_ORIGIN}/help): FAQ on accounts, messaging, offers and safety.
-- [Safe trading](${SITE_ORIGIN}/safety): tips for meeting, paying and avoiding scams.
+- [Safe trading](${SITE_ORIGIN}/safety): tips for meeting, paying and avoiding scams, and how a report opens a private case that a person on eno's team decides.
 - [Contact](${SITE_ORIGIN}/contact): who operates this site, support email and registered address.
 
 ## Categories

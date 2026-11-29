@@ -437,6 +437,12 @@ describe('/llms.txt on the marketplace', () => {
     expect(body).toContain('[Moving sales](https://eno.vn/c/moving-sale)')
   })
 
+  it('names how trust works, and that a person decides a report (AI content check 2026-11-29)', async () => {
+    const body = await bodyOf()
+    expect(body).toContain('- [How trust works](https://eno.vn/trust):')
+    expect(body).toContain('how a report opens a private case that a person on eno\'s team decides')
+  })
+
   it('⚠️ WITHOUT FACTS IT SAYS LESS, NEVER SOMETHING FALSE', async () => {
     h.facts = null
     const body = await bodyOf()
