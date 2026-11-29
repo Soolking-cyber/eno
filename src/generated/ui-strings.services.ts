@@ -82,6 +82,7 @@ export const UI_STRINGS_SERVICES: string[] = [
   "Check the amount and the account name before confirming.",
   "Check this flight option",
   "Checking the portrait…",
+  "Choose",
   "Choose visa type",
   "Choose your bank",
   "Choose your e-Visa service",

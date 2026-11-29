@@ -70,8 +70,15 @@ export const CONSENT_VERSION = 2
  *                (an independent controller — Clarity Terms §4.4(c)). Nobody is re-asked — and a "yes" given to the
  *                earlier words never starts Clarity: the device keeps which version the current answer was given to
  *                (CLARITY_COPY_VERSION / CONSENT_COPY_KEY, src/lib/clarity.ts) and Clarity loads only for this one or later.
+ *   2026-11-29 — the Town card (owner: a screenshot of town.com, "build a professional cookie popup like this"): the visible
+ *                title "Help us improve eno" goes (the dialog's name is "Cookie consent" alone), the question's words are
+ *                UNCHANGED and flow as one paragraph, a ✕ closes without answering (as Escape always did), and the three
+ *                choices read “Customize” / “Reject” / “Accept” in that order, named “Customize — pick what to allow” /
+ *                “Reject all” / “Accept all”; the detailed view's read “Save my choices” / “Reject all” / “Accept all”. Recorded
+ *                actions unchanged (allow_all / decline_all; Customize records nothing). Recorded only: existing answers stand
+ *                and nobody is re-asked.
  */
-export const CONSENT_COPY_VERSION = '2026-11-25'
+export const CONSENT_COPY_VERSION = '2026-11-29'
 
 /**
  * A choice is remembered for 12 months from the moment it was made, then asked again. The cookie's

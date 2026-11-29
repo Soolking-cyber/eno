@@ -20,6 +20,7 @@ import { setConsentClearance } from '@/lib/consent-clearance'
 import { cn } from '@/lib/utils'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { Button } from '@/components/ui/button'
+import { CloseButton } from '@/components/ui/close-button'
 import { Switch } from '@/components/ui/switch'
 import { inAppSheetDocument } from '@/lib/app-review-gates'
 import { noteSessionAsk } from '@/lib/page-asks'
@@ -99,6 +100,9 @@ function PurposeRow({ title, desc, checked, onChange, locked = false }: { title:
  * ⚠️ THE WORDS AND THE tr() STRINGS ARE UNCHANGED — the split happens on the translated text at render, so the
  * copy fingerprint (and CONSENT_COPY_VERSION) is untouched and no sentence is reworded or resized (text-sm
  * stays: "cut words — never the size"). The only visible change: each sentence starts on its own line.
+ * ⛔ ONE FLOWING PARAGRAPH AGAIN SINCE 2026-11-29 (owner: the Town card) — the sentences no longer start their own lines on a
+ * phone. The word boxes below (2026-10-16) already keep every candidate to one word, and the sentence spans hold no text of
+ * their own, so the split no longer guards anything: measured on the preview, see the commit. History of the split:
  * ⚠️ PHONES ONLY (`md:inline`). From md up the card photos are ~85k px² against a bar paragraph of half that, so
  * the photo is the LCP with one paragraph too (measured on prod and on the preview at 1440×900: a photo in 12/12
  * loads each) — and a block per sentence costs the half-empty last line of each block: +1 line (161 → 180 px) on
@@ -128,12 +132,12 @@ function SentenceBlocks({ text, tail }: { text: string; tail?: ReactNode }) {
   // would lose the consent bar and the navigation together. Match sentences forward instead.
   const parts = (text.match(/[^.?!。？！]+[.?!。？！]+|[^.?!。？！]+$/g) ?? [text]).map((p) => p.trim()).filter(Boolean)
   // An empty translation must never take the Privacy Policy link with it (opus, gate): the link always renders.
-  if (!parts.length) return tail ? <span className="block md:inline">{tail}</span> : null
+  if (!parts.length) return tail ? <span>{tail}</span> : null
   return (
     <>
       <span className="sr-only">{parts.join(' ')}</span>
       {parts.map((sentence, i) => (
-        <span key={i} className="block md:inline">
+        <span key={i}>
           <WordBoxes text={sentence} />
           {i === parts.length - 1 ? tail : null}
         </span>
@@ -595,20 +599,22 @@ export function CookieConsent() {
   })
 
   /**
-   * ⛔ ONE CLASS STRING FOR ALL THREE CHOICES ON EITHER VIEW — Accept / Decline / Settings on the
-   * question, and Save my choices / Decline all / Allow all on the switches. Equal weight is the owner's brief
-   * (2026-09-25: "Accept / Decline / Settings with EQUAL visual weight"), and it REPLACES the
-   * 2026-08-28 one-dominant-CTA layout (a filled full-width "Allow cookies" over text-link
-   * "Cookie settings" / "Decline"). That layout's own note called its prominence gap "the ceiling,
-   * not a starting point": EDPB Guidelines 03/2022 on deceptive design patterns name a filled
-   * accept over a plain-text refuse directly. Same variant, same box, same type, so the only thing
-   * that distinguishes the three is the word on each.
-   * ⚠️ `outline`, not `cta` ×3: three filled brand buttons would make the strip the loudest thing
-   * on the page, which is the opposite of a slim bar. ⚠️ `min-h-11` is a real 44px target;
-   * `whitespace-normal` because "Chấp nhận" in a third of a 320px bar must wrap, not clip; `.press`
-   * is the house press (ui/button presses once at 0.97 with it — see docs/design-language.md §6).
+   * ⛔ ONE CLASS STRING FOR ALL THREE CHOICES ON EITHER VIEW — Customize / Reject / Accept on the question, and Save my
+   * choices / Reject all / Accept all on the switches. Equal weight is the owner's brief (2026-09-25: "Accept / Decline /
+   * Settings with EQUAL visual weight"): EDPB Guidelines 03/2022 on deceptive design patterns name a filled accept over a
+   * plain-text refuse directly. Same variant, same box, same type, so the only thing that distinguishes the three is the word.
+   * ⚠️ THE TOWN CARD'S BUTTONS (owner, 2026-11-29, a screenshot of town.com: "pay attention to button layouts on phone copy"):
+   * a thin outline on the dark card, sized to the word, regular weight, in one row at the card's end. 36px tall, with the
+   * `tap-44` hit area around it (`relative` is required: ui/button does not bake it). Below 360px the padding narrows to 8px and
+   * the gap to 8px, so the three Vietnamese words still fit one row at 320 (measured 281px of 272 at 12px padding); a wider
+   * rendering falls to a second row at the end (the row's flex-wrap), never clipped.
    */
-  const choice = 'press min-h-11 w-full whitespace-normal rounded-xl px-2 py-2 text-center text-sm font-semibold leading-tight text-foreground'
+  const choice = 'press relative tap-44 h-auto min-h-9 rounded-lg border-muted-foreground/50 bg-transparent px-2 py-1.5 text-center text-sm font-medium leading-tight text-foreground hover:bg-foreground/10 active:bg-foreground/10 min-[360px]:px-4'
+  /** The detailed view's three, which hold longer words ("Save my choices"): on a phone they share the row equally and wrap
+   *  their words, rather than leaving "Accept all" alone on a second row (measured at 390: 355px of buttons in 342). The same
+   *  outline, type, height and press as `choice`; its own string because it needs `whitespace-normal` against ui/button's base
+   *  `whitespace-nowrap` (the words could not wrap) and `flex-1` below sm. */
+  const settingsChoice = 'press relative tap-44 h-auto min-h-9 flex-1 rounded-lg border-muted-foreground/50 bg-transparent px-2 py-1.5 text-center text-sm font-medium leading-tight text-foreground whitespace-normal hover:bg-foreground/10 active:bg-foreground/10 sm:flex-none sm:whitespace-nowrap sm:px-4'
 
   return (
     /* ⛔ A BAR AT THE BOTTOM, NEVER A CARD IN THE MIDDLE — AND STILL NEVER WITH A BACKDROP.
@@ -668,7 +674,7 @@ export function CookieConsent() {
         <div
           className={cn(
             'pointer-events-none fixed inset-x-0 top-0 z-[200] flex items-end justify-center px-2 pt-[max(0.5rem,env(safe-area-inset-top),var(--safe-area-inset-top,0px))]',
-            'bottom-[calc(5rem+max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))] pc:bottom-4 lg:px-4',
+            'bottom-[calc(5rem+max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))] pc:bottom-4 lg:justify-start lg:px-4',
             '[html.native-tabs_&]:bottom-[calc(0.5rem+max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))]',
             '[html.kb-open_&]:hidden [body:has(.overlay-scrim)_&]:hidden',
           )}
@@ -722,34 +728,31 @@ export function CookieConsent() {
                system responding). The zoom it had is gone with the centring: a docked bar rises
                from the edge it is docked to and sinks back into it, a 1rem travel it can do without
                ever reading as a slide across the page. Reduced motion is the global kill switch in
-               globals.css (every animation and transition at 0.01ms), as for every overlay here. */
-            className="pointer-events-auto relative flex max-h-full w-full max-w-3xl flex-col overflow-y-auto rounded-2xl bg-popover p-3 shadow-overlay outline-none md:px-4 animate-in fade-in slide-in-from-bottom-4 duration-150 ease-[var(--ease-out-strong)] data-closed:animate-out data-closed:fade-out data-closed:slide-out-to-bottom-4 data-closed:duration-100"
+               globals.css (every animation and transition at 0.01ms), as for every overlay here.
+               ⛔ THE TOWN CARD (owner, 2026-11-29: "build a professional cookie popup like this with respected light dark theme"):
+               `dark` on the card scopes the dark theme's tokens to it, so it is the same dark card on the light page and on the
+               dark one (#2a2a2a popover; the hairline `border` is its edge on a dark page). A phone-width card (`max-w-md`), at
+               the bottom-left corner from lg (the wrapper's `lg:justify-start`) rather than a bar across the listings; the
+               detailed choices open it wider. */
+            className={cn(
+              'dark pointer-events-auto relative flex max-h-full w-full flex-col overflow-y-auto rounded-2xl border border-border bg-popover p-4 text-foreground shadow-overlay outline-none animate-in fade-in slide-in-from-bottom-4 duration-150 ease-[var(--ease-out-strong)] data-closed:animate-out data-closed:fade-out data-closed:slide-out-to-bottom-4 data-closed:duration-100',
+              view === 'ask' ? 'max-w-md' : 'max-w-xl',
+            )}
           >
           {view === 'ask' ? (
-            <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:gap-4">
-              {/* ⛔ THE TITLE IS "Cookie consent" AND IT IS INVISIBLE. It is the dialog's accessible
-                  name (Base UI points `aria-labelledby` at the Title, which outranks any
-                  `aria-label`), so it says what the dialog IS — the one thing a screen reader user
-                  needs before deciding whether to engage with a surface that asks for consent.
-                  ⛔ THE TEAM PHOTOGRAPH AND ITS TAGLINE ARE GONE FROM THE FIRST LAYER (owner,
-                  2026-09-25: a slim bar, "no team photo"). On a first visit that photo was the
-                  page's LCP element — 47,600px² against the largest feed image's 32,041px², painted
-                  at ~5s — so it was costing the metric as well as the screen. The asset stays in
-                  public/ (src/lib/import-photo-check.test.ts reads it); nothing renders it now.
-                  ⛔ NEVER PUT AN EDITION BRANCH INSIDE `tr()` ON THIS CARD. scripts/gen-ui-strings.mjs
-                  scrapes tr() calls out of the SOURCE, so both branches of a ternary land in the
-                  marketplace string table — an eno.forum-only sentence naming trips or e-visa would
-                  ship in eno.vn's bundle. The copy below names no service and must stay that way;
-                  a services variant would belong in its own `.svc.` module. */}
-              {/* ⚠️ THE TITLE IS NOW VISIBLE — AND THE ACCESSIBLE NAME STILL STARTS "Cookie consent"
-                  (owner, 2026-10-01: "we use your data for these, help us to deliver you best service
-                  … friendly to accept"). The warm headline is what a sighted reader sees; the sr-only
-                  prefix keeps the dialog's name saying what the surface IS, for the reason above. */}
-              <div className="md:flex-1">
-              <DialogPrimitive.Title className="text-sm font-bold leading-tight text-foreground">
-                <span className="sr-only">{tr('Cookie consent', 'Đồng ý cookie')}{': '}</span>
-                {tr('Help us improve eno', 'Giúp eno tốt hơn')}
-              </DialogPrimitive.Title>
+            <>
+              {/* ⛔ THE TITLE IS "Cookie consent" AND IT IS INVISIBLE AGAIN (owner, 2026-11-29: the Town card has no headline;
+                  the warm "Help us improve eno" of 2026-10-01 goes with it). It is the dialog's accessible name (Base UI points
+                  `aria-labelledby` at the Title, which outranks any `aria-label`), so it says what the dialog IS — the one thing
+                  a screen reader user needs before deciding whether to engage with a surface that asks for consent.
+                  ⛔ NEVER PUT AN EDITION BRANCH INSIDE `tr()` ON THIS CARD. scripts/gen-ui-strings.mjs scrapes tr() calls out of
+                  the SOURCE, so both branches of a ternary land in the marketplace string table. The copy below names no
+                  service and must stay that way; a services variant would belong in its own `.svc.` module. */}
+              <DialogPrimitive.Title className="sr-only">{tr('Cookie consent', 'Đồng ý cookie')}</DialogPrimitive.Title>
+              {/* ✕ CLOSES WITHOUT ANSWERING — exactly what Escape always did (close(): nothing is stored, nothing non-essential
+                  runs, the timer is cancelled and the card asks again on the next full visit). The Town card's corner mark
+                  (owner, 2026-11-29). Armed like the three choices, so the tap that lands as the card arrives cannot dismiss it. */}
+              <CloseButton size="xs" onClick={whenArmed(close)} className="absolute end-2 top-2 text-muted-foreground hover:text-foreground" />
               {/**
                 * ⛔ STILL A QUESTION, AND IT SAYS WHAT "SOUNDS GOOD" TURNS ON — ALL THREE PURPOSES, BY
                 * VENDOR. Minimal since 2026-10-03 (owner: "have less text on cookie minimal") — every
@@ -786,7 +789,7 @@ export function CookieConsent() {
                 * ⚠️ No trailing space inside tr(): the warm cron trims, so a padded string never
                 * matched its cached translation. The space before the link is JSX.
                 */}
-              <p className={cn('mt-1 text-sm leading-snug text-muted-foreground', WORD_BOX_SLACK)}>
+              <p className={cn('pe-8 text-sm leading-relaxed text-foreground', WORD_BOX_SLACK)}>
                 <SentenceBlocks
                   text={isNative
                   ? tr(
@@ -797,43 +800,39 @@ export function CookieConsent() {
                       'Can we use cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and ad measurement (Meta, TikTok, Google)? Your activity is sensitive personal data under Vietnamese law, so all stay off until you choose. Change anytime in Cookie settings.',
                       'Bạn cho phép eno dùng cookie để gợi ý tin đăng, phân tích (Google Analytics, Microsoft Clarity) và đo lường quảng cáo (Meta, TikTok, Google) không? Theo luật Việt Nam, hoạt động của bạn là dữ liệu cá nhân nhạy cảm, nên tất cả đều tắt đến khi bạn chọn. Đổi bất cứ lúc nào trong Cài đặt cookie.',
                     )}
-                  tail={<BoxedLink href={siteHref('/privacy')} label={tr('Privacy Policy', 'Chính sách bảo vệ dữ liệu cá nhân')} className="font-semibold text-accent-foreground" />}
+                  tail={<BoxedLink href={siteHref('/privacy')} label={tr('Privacy Policy', 'Chính sách bảo vệ dữ liệu cá nhân')} className="font-medium text-foreground" />}
                 />
               </p>
-              </div>
               {/**
-                * ⚠️ ACCEPT · DECLINE · SETTINGS, IN THE OWNER'S ORDER, AND ONE ROW. Three equal
-                * columns on a phone; beside the sentence from md up. Settings sits under the right
-                * thumb, and it is the one choice that records nothing — a slip there opens the
-                * detailed choices instead of writing a decision.
-                * ⛔ Do NOT move Decline behind a second screen, give it less weight than Accept, or
-                * add a tap to refuse. Those are the changes that turn a layout into a finding.
-                * ⚠️ FRIENDLIER WORDS, SAME THREE ANSWERS (owner, 2026-10-01). "Sounds good" / "No
-                * thanks" / "Choose" are equally warm — the refusal is not a guilt line — and each
-                * button's aria-label STARTS with its visible words (WCAG 2.5.3, so voice control still
-                * finds it) and then says the effect, so a screen reader hears "Sounds good — accept
-                * all", never a bare pleasantry. The recorded actions are unchanged: allow_all /
-                * decline_all, and Choose records nothing.
+                * ⚠️ CUSTOMIZE · REJECT · ACCEPT, THE TOWN CARD'S ORDER (owner, 2026-11-29: "pay attention to button layouts on
+                * phone copy") — one row at the card's end under the sentence, each button the width of its word. It replaces
+                * 2026-10-01's Accept · Decline · Settings in three equal columns (and its "Sounds good" / "No thanks" /
+                * "Choose"). Accept now sits under the right thumb.
+                * ⛔ Do NOT move Reject behind a second screen, give it less weight than Accept, or add a tap to refuse. Those
+                * are the changes that turn a layout into a finding.
+                * Each aria-label STARTS with its visible words (WCAG 2.5.3, so voice control still finds it) and then says the
+                * effect. The recorded actions are unchanged: allow_all / decline_all, and Customize records nothing.
                 */}
-              <div className="grid grid-cols-3 gap-2 md:w-80 md:shrink-0">
-                <Button variant="outline" size="none" onClick={allow} className={choice} aria-label={tr('Sounds good — accept all', 'Đồng ý — chấp nhận tất cả')}>
-                  {tr('Sounds good', 'Đồng ý')}
+              <div className="mt-4 flex flex-wrap justify-end gap-2 min-[360px]:gap-2.5">
+                <Button variant="outline" size="none" onClick={openSettings} className={choice} aria-label={tr('Customize — pick what to allow', 'Tùy chỉnh — chọn từng mục')}>
+                  {tr('Customize', 'Tùy chỉnh')}
                 </Button>
-                <Button variant="outline" size="none" onClick={decline} className={choice} aria-label={tr('No thanks — decline all', 'Không, cảm ơn — từ chối tất cả')}>
-                  {tr('No thanks', 'Không, cảm ơn')}
+                <Button variant="outline" size="none" onClick={decline} className={choice} aria-label={tr('Reject all', 'Từ chối tất cả')}>
+                  {tr('Reject', 'Từ chối')}
                 </Button>
-                <Button variant="outline" size="none" onClick={openSettings} className={choice} aria-label={tr('Choose — pick what to allow', 'Tùy chọn — chọn từng mục')}>
-                  {tr('Choose', 'Tùy chọn')}
+                <Button variant="outline" size="none" onClick={allow} className={choice} aria-label={tr('Accept all', 'Chấp nhận tất cả')}>
+                  {tr('Accept', 'Chấp nhận')}
                 </Button>
               </div>
-            </div>
+            </>
           ) : (
             <>
               {/* THE DETAILED CHOICES — consent v2's three purposes, each its own switch, all OFF until
                   switched on. They expand the same bar upward rather than opening a second surface.
                   The cookie mascot stays beside them from sm up: the owner removed it from the first
                   layer on 2026-09-17 and kept it here. */}
-              <div className="flex items-start gap-3">
+              <CloseButton size="xs" onClick={whenArmed(close)} className="absolute end-2 top-2 text-muted-foreground hover:text-foreground" />
+              <div className="flex items-start gap-3 pe-8">
               <Mascot name="cookie" className="hidden h-20 w-20 shrink-0 self-center text-foreground sm:block" />
               <div className="min-w-0 flex-1">
               <DialogPrimitive.Title className="text-base font-bold leading-tight text-foreground">{tr('Your choices', 'Lựa chọn của bạn')}</DialogPrimitive.Title>
@@ -883,21 +882,22 @@ export function CookieConsent() {
               </div>
               {/**
                 * ⛔ THREE EQUAL CHOICES HERE TOO (consent v2): "Save my choices" saves EXACTLY the
-                * switches above — all off is a refusal — and "Decline all" / "Allow all" are the two
-                * all-or-nothing answers. Same `choice` class as the question's row, so refusing is
+                * switches above — all off is a refusal — and "Reject all" / "Accept all" (the Town card's words since
+                * 2026-11-29; "Decline all" / "Allow all" before) are the two
+                * all-or-nothing answers. One class for the three (settingsChoice: `choice`'s outline, type and height), so refusing is
                 * exactly as easy and as visible as accepting (Decree 356/2025 Art 6(3); EDPB 03/2022).
                 * The view change re-arms the ARM_AFTER_MS window, so a double tap on Settings cannot
                 * land on whichever of these sits under it.
                 */}
-              <div className="mt-2 grid grid-cols-3 gap-2">
-                <Button variant="outline" size="none" onClick={save} className={choice}>
+              <div className="mt-3 flex flex-wrap justify-end gap-2.5">
+                <Button variant="outline" size="none" onClick={save} className={settingsChoice}>
                   {tr('Save my choices', 'Lưu lựa chọn')}
                 </Button>
-                <Button variant="outline" size="none" onClick={decline} className={choice}>
-                  {tr('Decline all', 'Từ chối tất cả')}
+                <Button variant="outline" size="none" onClick={decline} className={settingsChoice}>
+                  {tr('Reject all', 'Từ chối tất cả')}
                 </Button>
-                <Button variant="outline" size="none" onClick={allow} className={choice}>
-                  {tr('Allow all', 'Cho phép tất cả')}
+                <Button variant="outline" size="none" onClick={allow} className={settingsChoice}>
+                  {tr('Accept all', 'Chấp nhận tất cả')}
                 </Button>
               </div>
               </div>

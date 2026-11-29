@@ -54,7 +54,7 @@ async function openFirstVisitBar() {
 /** …then Settings, and past the window that re-arms on the view change. */
 async function openFirstVisitSettings() {
   await openFirstVisitBar()
-  fireEvent.click(screen.getByRole('button', { name: /^Choose/ }))
+  fireEvent.click(screen.getByRole('button', { name: /^Customize/ }))
   await advance(400)
 }
 
@@ -130,7 +130,7 @@ describe('CookieConsent — the question', () => {
 
   it('Accept grants all three purposes, is recorded, and closes', async () => {
     await openFirstVisitBar()
-    fireEvent.click(btn(/^Sounds good/))
+    fireEvent.click(btn(/^Accept/))
     expect(granted()).toEqual(ALL)
     expect(beacons).toEqual(['/api/consent'])
     await advance(500)
@@ -139,7 +139,7 @@ describe('CookieConsent — the question', () => {
 
   it('Decline is an ANSWER that grants nothing, and is recorded', async () => {
     await openFirstVisitBar()
-    fireEvent.click(btn(/^No thanks/))
+    fireEvent.click(btn(/^Reject/))
     expect(consentAnswered()).toBe(true)
     expect(granted()).toEqual(NONE)
     expect(beacons).toEqual(['/api/consent'])
@@ -167,11 +167,13 @@ describe('CookieConsent — the question', () => {
     expect(bar()!.textContent).not.toMatch(/\brank|reorder/i)
   })
 
-  it('⛔ the minimal rewrite (2026-10-03): a short visible title, while the dialog’s name still starts "Cookie consent"', async () => {
+  it('⛔ the Town card (2026-11-29): no visible headline, and the dialog’s name is "Cookie consent"', async () => {
     await openFirstVisitBar()
-    expect(bar()!.textContent).toContain('Help us improve eno')
+    expect(bar()!.textContent).not.toContain('Help us improve eno')
     expect(bar()!.getAttribute('aria-labelledby')).toBeTruthy()
-    expect(document.getElementById(bar()!.getAttribute('aria-labelledby')!)!.textContent).toBe('Cookie consent: Help us improve eno')
+    const title = document.getElementById(bar()!.getAttribute('aria-labelledby')!)!
+    expect(title.textContent).toBe('Cookie consent')
+    expect(title.className).toContain('sr-only')
     // …and it says the choice is not final — the withdrawal path is named in the first layer (both review seats
     // refused a bare "Change anytime" on 2026-10-03) — and that all stay off until then.
     expect(bar()!.textContent).toMatch(/all stay off until you choose\. Change anytime in Cookie settings\./)
@@ -179,7 +181,7 @@ describe('CookieConsent — the question', () => {
     expect(bar()!.textContent).toMatch(/analytics \(Google Analytics, Microsoft Clarity\)/)
   })
 
-  it('⛔ the bar\'s clearance follows the bar: it grows when Choose expands it, clears at 0 (hidden), and clears on an answer', async () => {
+  it('⛔ the bar\'s clearance follows the bar: it grows when Customize expands it, clears at 0 (hidden), and clears on an answer', async () => {
     let height = 180
     const h = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(() => height)
     // A ResizeObserver jsdom lacks: each instance keeps its callback, and a disconnected one stops firing.
@@ -194,7 +196,7 @@ describe('CookieConsent — the question', () => {
     try {
       await openFirstVisitBar()
       expect(consentClearance()).toBe(188)
-      fireEvent.click(btn(/^Choose/))
+      fireEvent.click(btn(/^Customize/))
       height = 480
       await resize()
       expect(consentClearance()).toBe(488)
@@ -204,7 +206,7 @@ describe('CookieConsent — the question', () => {
       height = 480
       await resize()
       await advance(400)
-      fireEvent.click(btn(/^Decline all$/))
+      fireEvent.click(btn(/^Reject all$/))
       await advance(500)
       expect(bar()).toBeNull()
       expect(consentClearance()).toBe(0)
@@ -229,24 +231,40 @@ describe('CookieConsent — the question', () => {
     }
   })
 
-  it('⛔ each friendly label is unambiguous to a screen reader: the aria-label starts with the visible words, then says the effect', async () => {
+  it('⛔ each label is unambiguous to a screen reader: the aria-label starts with the visible word, then says the effect', async () => {
     await openFirstVisitBar()
-    for (const [visible, effect] of [['Sounds good', 'accept all'], ['No thanks', 'decline all'], ['Choose', 'pick what to allow']]) {
+    for (const [visible, name] of [['Customize', 'Customize — pick what to allow'], ['Reject', 'Reject all'], ['Accept', 'Accept all']]) {
       const b = screen.getByRole('button', { name: new RegExp(`^${visible}`) })
       expect(b.textContent).toBe(visible)
-      expect(b.getAttribute('aria-label')).toBe(`${visible} — ${effect}`)
+      expect(b.getAttribute('aria-label')).toBe(name)
     }
   })
 
-  it('⛔ "Sounds good" records allow_all and "No thanks" records decline_all, each under the CURRENT copy version', async () => {
+  it('⛔ the three choices sit in the Town card\'s order — Customize, Reject, Accept — after the sentence', async () => {
+    await openFirstVisitBar()
+    const order = [...bar()!.querySelectorAll('button')].map((b) => b.textContent).filter((t) => t && !/^\s*$/.test(t))
+    expect(order).toEqual(['Customize', 'Reject', 'Accept'])
+  })
+
+  it('⛔ the ✕ closes WITHOUT answering — nothing stored, nothing recorded, exactly like Escape', async () => {
+    await openFirstVisitBar()
+    fireEvent.click(btn(/^Close$/))
+    expect(consentAnswered()).toBe(false)
+    expect(granted()).toEqual(NONE)
+    expect(beacons).toEqual([])
+    await advance(500)
+    expect(bar()).toBeNull()
+  })
+
+  it('⛔ "Accept" records allow_all and "Reject" records decline_all, each under the CURRENT copy version', async () => {
     const sent: Blob[] = []
     Object.defineProperty(navigator, 'sendBeacon', { configurable: true, value: (_u: string, b: Blob) => { sent.push(b); return true } })
     await openFirstVisitBar()
-    fireEvent.click(btn(/^Sounds good/))
+    fireEvent.click(btn(/^Accept/))
     cleanup()
     clearConsent()
     await openFirstVisitBar()
-    fireEvent.click(btn(/^No thanks/))
+    fireEvent.click(btn(/^Reject/))
     const bodies = await Promise.all(sent.map(async (b) => JSON.parse(await b.text())))
     expect(bodies.map((x) => [x.action, x.copy])).toEqual([['allow_all', CONSENT_COPY_VERSION], ['decline_all', CONSENT_COPY_VERSION]])
   })
@@ -321,15 +339,15 @@ describe('CookieConsent — the switches (consent v2)', () => {
     expect(granted()).toEqual(expected)
   })
 
-  it('"Allow all" grants all three; "Decline all" grants none — and both are recorded', async () => {
+  it('"Accept all" grants all three; "Reject all" grants none — and both are recorded', async () => {
     await openFirstVisitSettings()
-    fireEvent.click(btn(/^Allow all$/))
+    fireEvent.click(btn(/^Accept all$/))
     expect(granted()).toEqual(ALL)
     expect(beacons).toEqual(['/api/consent'])
     cleanup()
     clearConsent()
     await openFirstVisitSettings()
-    fireEvent.click(btn(/^Decline all$/))
+    fireEvent.click(btn(/^Reject all$/))
     expect(consentAnswered()).toBe(true)
     expect(granted()).toEqual(NONE)
     expect(beacons).toEqual(['/api/consent', '/api/consent'])
@@ -346,7 +364,7 @@ describe('CookieConsent — the switches (consent v2)', () => {
     render(<LanguageProvider initialLang="vi" initialViDict={{}}><CookieConsent /></LanguageProvider>)
     await advance(4_000)
     await advance(400)
-    fireEvent.click(screen.getByRole('button', { name: /^Tùy chọn/ }))
+    fireEvent.click(screen.getByRole('button', { name: /^Tùy chỉnh/ }))
     await advance(400)
     const desc = document.getElementById(screen.getByRole('switch', { name: /^Quảng cáo$/ }).getAttribute('aria-describedby')!)!.textContent ?? ''
     expect(desc).toContain('được xáo trộn (băm)')
@@ -372,9 +390,9 @@ describe('CookieConsent — the switches (consent v2)', () => {
     expect(text).not.toMatch(/\brank|reorder/i)
   })
 
-  it('⛔ "Save my choices", "Decline all" and "Allow all" carry EQUAL weight — identical classes', async () => {
+  it('⛔ "Save my choices", "Reject all" and "Accept all" carry EQUAL weight — identical classes', async () => {
     await openFirstVisitSettings()
-    const [s, d, a] = [/^Save my choices$/, /^Decline all$/, /^Allow all$/].map(btn)
+    const [s, d, a] = [/^Save my choices$/, /^Reject all$/, /^Accept all$/].map(btn)
     expect(d.className).toBe(a.className)
     expect(s.className).toBe(a.className)
   })
@@ -384,7 +402,7 @@ describe('CookieConsent — re-open (footer / settings / privacy)', () => {
   it('the footer re-open acts on its first click — a deliberate open is not armed', async () => {
     mount()
     await act(async () => { window.dispatchEvent(new CustomEvent('eno:open-consent')) })
-    fireEvent.click(btn(/^Decline all$/))
+    fireEvent.click(btn(/^Reject all$/))
     expect(consentAnswered()).toBe(true)
     expect(granted()).toEqual(NONE)
   })
@@ -418,7 +436,7 @@ describe('CookieConsent — inside the native app', () => {
     ;(window as unknown as { Capacitor: unknown }).Capacitor = { isNativePlatform: () => true }
     await openFirstVisitBar()
     expect(bar()!.textContent).toMatch(/Analytics and advertising are always off in the app/)
-    fireEvent.click(btn(/^Sounds good/))
+    fireEvent.click(btn(/^Accept/))
     // Stored as p only — the record must not claim a grant the app can never act on.
     expect(readConsent()).toMatchObject({ p: true, a: false, d: false })
   })
@@ -428,7 +446,7 @@ describe('CookieConsent — inside the native app', () => {
     await openFirstVisitSettings()
     expect(sw(/^Analytics$/).hasAttribute('data-disabled')).toBe(true)
     expect(sw(/^Advertising$/).hasAttribute('data-disabled')).toBe(true)
-    fireEvent.click(btn(/^Allow all$/))
+    fireEvent.click(btn(/^Accept all$/))
     expect(readConsent()).toMatchObject({ p: true, a: false, d: false })
   })
 })
@@ -469,13 +487,14 @@ describe('CookieConsent — the bar', () => {
     expect(boxes.map((b) => b.querySelector('.underline')?.textContent)).toEqual(['Privacy\u00A0', 'Policy'])
   })
 
-  it('⛔ Sounds good, No thanks and Choose carry EQUAL weight — identical classes, only the word differs', async () => {
+  it('⛔ Customize, Reject and Accept carry EQUAL weight — identical classes, only the word differs', async () => {
     await openFirstVisitBar()
-    const [a, d, s] = ['Sounds good', 'No thanks', 'Choose'].map((n) => screen.getByRole('button', { name: new RegExp(`^${n}`) }))
+    const [a, d, s] = ['Accept', 'Reject', 'Customize'].map((n) => screen.getByRole('button', { name: new RegExp(`^${n}`) }))
     expect(a.getAttribute('class')).toBe(d.getAttribute('class'))
     expect(a.getAttribute('class')).toBe(s.getAttribute('class'))
-    // A real 44px target each, not a text link beside a filled button.
-    expect(tokens(a)).toContain('min-h-11')
+    // A real 44px target each (the 36px button plus tap-44's hit area, which needs `relative`), not a text link beside a
+    // filled button.
+    expect(tokens(a)).toEqual(expect.arrayContaining(['tap-44', 'relative', 'min-h-9']))
   })
 
   it('where there is no web tab bar (native tabs) it keeps the Android WebView inset fallback', async () => {
@@ -500,11 +519,11 @@ describe('CookieConsent — the bar', () => {
   it('⛔ a tap already in flight when the bar appears records nothing (400ms arming)', async () => {
     mount()
     await advance(4_000) // the bar has just appeared
-    fireEvent.click(btn(/^Sounds good/))
+    fireEvent.click(btn(/^Accept/))
     expect(consentAnswered()).toBe(false)
     expect(bar()).not.toBeNull()
     await advance(400)
-    fireEvent.click(btn(/^Sounds good/))
+    fireEvent.click(btn(/^Accept/))
     expect(granted()).toEqual(ALL)
   })
 
@@ -535,8 +554,8 @@ describe('CookieConsent — the bar', () => {
 
   it('⛔ a double tap on Settings cannot land its second half on a choice', async () => {
     await openFirstVisitBar()
-    fireEvent.click(btn(/^Choose/))
-    fireEvent.click(btn(/^Allow all$/))
+    fireEvent.click(btn(/^Customize/))
+    fireEvent.click(btn(/^Accept all$/))
     expect(consentAnswered()).toBe(false)
     await advance(400)
     fireEvent.click(btn(/^Save my choices$/))
@@ -546,7 +565,7 @@ describe('CookieConsent — the bar', () => {
 
   it('Settings moves focus into the bar (the pressed button unmounts with the ask view)', async () => {
     await openFirstVisitBar()
-    const settings = btn(/^Choose/)
+    const settings = btn(/^Customize/)
     settings.focus()
     fireEvent.click(settings)
     expect(document.activeElement).toBe(screen.getByRole('dialog', { name: 'Your choices' }))
@@ -587,10 +606,10 @@ describe('CookieConsent — the bar', () => {
     await advance(250)
     expect(bar()).not.toBeNull()
     // Back under a finger that just closed the overlay: the first 400ms record nothing.
-    fireEvent.click(btn(/^Sounds good/))
+    fireEvent.click(btn(/^Accept/))
     expect(consentAnswered()).toBe(false)
     await advance(400)
-    fireEvent.click(btn(/^Sounds good/))
+    fireEvent.click(btn(/^Accept/))
     expect(granted()).toEqual(ALL)
   })
 
@@ -697,6 +716,7 @@ const COPY_FINGERPRINTS: Record<string, string> = {
   '2026-10-03': 'a671c046917e1412',
   '2026-10-12': '68cef635b4884427',
   '2026-11-25': '05be68168009b5f8',
+  '2026-11-29': '735968ff1aec5ade',
 }
 
 describe('CookieConsent — the copy version is held to the words', () => {

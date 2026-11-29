@@ -88,7 +88,7 @@ export async function waitForHydrated(target: Locator, timeout = 15_000) {
 // Belt-and-suspenders: if any overlay/consent banner still slips through, dismiss it so it
 // can't intercept clicks. Best-effort, never fails the test.
 export async function dismissOverlays(page: Page) {
-  // "No thanks" is the consent bar's refusal since 2026-10-01c (named "No thanks — decline all").
+  // "Reject" is the consent card's refusal since 2026-11-29 (named "Reject all"; "No thanks — decline all" before).
   for (const name of [/^(decline|reject|no thanks|necessary only|essential only|got it)/i]) {
     const btn = page.getByRole('button', { name }).first()
     if (await btn.isVisible().catch(() => false)) { await btn.click().catch(() => {}) }

@@ -244,7 +244,9 @@
 
   async function prep() {
     quietPrompts()
-    const no = [...document.querySelectorAll('button')].find((b) => /^(No thanks|Không, cảm ơn)/.test(b.textContent.trim()))
+    // ⛔ ONLY THE CONSENT CARD'S REFUSAL (commit gate, opus, 2026-11-29): "Từ chối" is also the Vietnamese "Decline" of other
+    // buttons (an offer's), so the match is scoped to the dialog and keyed on the refusal's full name, never the bare word.
+    const no = [...document.querySelectorAll('[role="dialog"] button')].find((b) => /^(Reject all|Từ chối tất cả|No thanks — decline all|Không, cảm ơn — từ chối tất cả)$/.test((b.getAttribute('aria-label') || b.textContent).trim()))
     if (no) { no.click(); await sleep(600) }
     // ⚠️ THE SIGN-IN DIALOG IGNORES PRESSES FOR A MOMENT AFTER IT OPENS (sign-in-dialog.tsx: "Only presses: Esc
     // is a deliberate key and still closes at once"), so one Close click right after a late 60-second prompt is

@@ -450,7 +450,6 @@ export const VI_OVERRIDES: Record<string, string> = {
   "Dashboard": "Bảng điều khiển",
   "Deal! Mark \"{title}\" as sold?": "Chốt đơn! Đánh dấu \"{title}\" là đã bán?",
   "Decline": "Từ chối",
-  "Decline all": "Từ chối tất cả",
   "Declined": "Đã từ chối",
   "Decor": "Đồ trang trí",
   "Deed pending": "Chờ sổ",

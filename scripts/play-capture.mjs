@@ -81,9 +81,11 @@ try {
     if (landed !== s.path.replace(/\/+$/, '') && landed !== s.path) throw new Error(`${s.name}: redirected to ${p.url()} — pick another page`)
     await p.waitForTimeout(5000)
     // Belt and braces: a consent card that still shows is declined. (Consent v2 labels it "Decline all" in its
-    // settings view, and since 2026-10-01c "No thanks" on the question — named "No thanks — decline all";
+    // settings view, "No thanks" on the question from 2026-10-01c, and since 2026-11-29 "Reject" named "Reject all" (the Town card);
     // the seeded legacy 'essential' above is still honoured as a refusal, so this rarely fires.)
-    const decline = p.getByRole('button', { name: /^(Decline( all)?|Từ chối( tất cả)?|No thanks — decline all|Không, cảm ơn — từ chối tất cả)$/ })
+    // ⛔ ONLY THE CONSENT CARD'S REFUSAL, BY ITS FULL NAME (commit gate, opus, 2026-11-29): a bare "Từ chối" / "Decline" is also an
+    // offer's button, so the match is scoped to the dialog.
+    const decline = p.locator('[role="dialog"]').getByRole('button', { name: /^(Reject all|Decline all|Từ chối tất cả|No thanks — decline all|Không, cảm ơn — từ chối tất cả)$/ })
     if (await decline.count()) { await decline.first().click().catch(() => {}); await p.waitForTimeout(600) }
     // The carousel's own pause control, first: a frozen embla cannot re-lay-out anything below.
     const pause = p.getByRole('button', { name: /^(Pause slideshow|Tạm dừng trình chiếu)$/ })
