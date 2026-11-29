@@ -184,6 +184,13 @@ describe('CookieConsent — the question', () => {
     expect(bar()!.textContent).toMatch(/analytics \(Google Analytics, Microsoft Clarity\)/)
   })
 
+  it('the card follows the page’s theme, as Town’s does (owner, 2026-11-29: "white in light dark in dark") — no `dark` scope of its own', async () => {
+    await openFirstVisitBar()
+    // The page here is light (no `dark` on <html>), so a `dark` class anywhere from the card up would be the card's own.
+    expect(bar()!.closest('.dark')).toBeNull()
+    expect(bar()!.className).toContain('bg-popover')
+  })
+
   it('⛔ the bar\'s clearance follows the bar: it grows when Customize expands it, clears at 0 (hidden), and clears on an answer', async () => {
     let height = 180
     const h = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(() => height)

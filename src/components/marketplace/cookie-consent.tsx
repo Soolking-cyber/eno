@@ -604,7 +604,7 @@ export function CookieConsent() {
    * Settings with EQUAL visual weight"): EDPB Guidelines 03/2022 on deceptive design patterns name a filled accept over a
    * plain-text refuse directly. Same variant, same box, same type, so the only thing that distinguishes the three is the word.
    * ⚠️ THE TOWN CARD'S BUTTONS (owner, 2026-11-29, a screenshot of town.com: "pay attention to button layouts on phone copy"):
-   * a thin outline on the dark card, sized to the word, regular weight, in one row at the card's end. 36px tall, with the
+   * a thin outline on the card, sized to the word, regular weight, in one row at the card's end. 36px tall, with the
    * `tap-44` hit area around it (`relative` is required: ui/button does not bake it). Below 360px the padding narrows to 8px and
    * the gap to 8px, so the three Vietnamese words still fit one row at 320 (measured 281px of 272 at 12px padding); a wider
    * rendering falls to a second row at the end (the row's flex-wrap), never clipped.
@@ -730,13 +730,14 @@ export function CookieConsent() {
                ever reading as a slide across the page. Reduced motion is the global kill switch in
                globals.css (every animation and transition at 0.01ms), as for every overlay here.
                ⛔ THE TOWN CARD (owner, 2026-11-29: "build a professional cookie popup like this with respected light dark theme"):
-               `dark` on the card scopes the dark theme's tokens to it, so it is the same dark card on the light page and on the
-               dark one (#2a2a2a popover; the hairline `border` is its edge on a dark page). A phone-width card (`max-w-md`),
+               the card follows the theme, as Town's does (owner, 2026-11-29: "white in light dark in dark, as on town" — the first
+               cut's `dark` scope, one dark card on both, went): the white popover on its hairline and overlay shadow in light,
+               #2a2a2a in dark (the hairline `border` is its edge on a dark page). A phone-width card (`max-w-md`),
                centred at the bottom on a desktop too (owner, 2026-11-29: "desktop version make it at the center" — the
                bottom-left corner of the first cut went), rather than a bar across the listings; the detailed choices open it
                wider. Still docked at the bottom: never a card in the middle of the screen (the note above). */
             className={cn(
-              'dark pointer-events-auto relative flex max-h-full w-full flex-col overflow-y-auto rounded-2xl border border-border bg-popover p-4 text-foreground shadow-overlay outline-none animate-in fade-in slide-in-from-bottom-4 duration-150 ease-[var(--ease-out-strong)] data-closed:animate-out data-closed:fade-out data-closed:slide-out-to-bottom-4 data-closed:duration-100',
+              'pointer-events-auto relative flex max-h-full w-full flex-col overflow-y-auto rounded-2xl border border-border bg-popover p-4 text-foreground shadow-overlay outline-none animate-in fade-in slide-in-from-bottom-4 duration-150 ease-[var(--ease-out-strong)] data-closed:animate-out data-closed:fade-out data-closed:slide-out-to-bottom-4 data-closed:duration-100',
               view === 'ask' ? 'max-w-md' : 'max-w-xl',
             )}
           >
