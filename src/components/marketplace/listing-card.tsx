@@ -176,8 +176,7 @@ type Props = {
    *     tile and the grid reads as one system (a full photo is unchanged); never in dark mode, where it would black the
    *     photo. ⛔ The 5% `media-hairline` ring is off (it reverses the owner's 2026-10-18 ring there): the grey tile is the
    *     edge.
-   *   · ⛔ NO FADE-IN ON SCROLL (the redesign's slop ban): globals.css takes `reveal-on-scroll` off `[data-look="goods"]` below
-   *     40rem.
+   *   · ⛔ NO FADE-IN ON SCROLL (the redesign's slop ban) — and since 2026-11-29 on no card at all (globals.css).
    * A primitive, so `memo` stays effective.
    * ⛔ 'tile' — THE GOODS LISTING PAGE'S SHELVES (owner-approved 2026-11-15 (build 7), cook r07 "item": "calmer shelves"; Shelf
    * `phoneGrid` passes it, src/lib/goods-sheet.ts). Below `sm`, on any card but a teacher, wide or lane card: ONLY the goods
@@ -773,9 +772,10 @@ function ListingCardImpl({
       // press, so exempting anchors would delete the feedback this line exists to provide.
       // ⛔ card-root / card-link / card-media / card-img / card-pips (globals.css, @layer components, 2026-11-22): the same
       // utilities as before, @applied, so each of the ~32 cards a page draws carries ~0.75 KB less HTML (owner: the content-no-js
-      // ratio). The plain classes stay here because other rules key on their text: reveal-on-scroll, group, rounded-media
+      // ratio). The plain classes stay here because other rules key on their text: group, rounded-media
       // (the squircle rule matches [class*="rounded-media"]), corner-round, plate-lg, media-hairline, aspect-square, object-cover.
-      className="reveal-on-scroll group rounded-media corner-round card-root"
+      // ⛔ No `reveal-on-scroll` since 2026-11-29 (globals.css: a page captured without scrolling showed these cards blank).
+      className="group rounded-media corner-round card-root"
     >
       {/* Card = link, actions = siblings. The whole card navigates via this ONE real,
           keyboard-focusable stretched <a> (the card link). Every IconButton below is a

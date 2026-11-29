@@ -3366,35 +3366,12 @@ html.dark .leaflet-tile-pane {
 }
 .send-lift { animation: send-lift 220ms var(--ease-spring-snappy) both; }
 
-/* Scroll-driven feed reveal: cards gently rise + fade as they enter, with ZERO scroll listeners.
-   A pure enhancement behind @supports; reduced-motion users just see the card (no animation).
-   ⚠️ NOT "iOS Safari 26+ only, off the main thread", as this said until 2026-10-29: every Chromium
-   from 115 runs it too, and Blink updates view timelines ON THE MAIN THREAD every frame — measured
-   on the Android app's feed (rentals, 4x CPU): 32–90 reveals started per scroll, and switching them
-   off took the main thread from 45% to 39% busy and late frames from 31% to 23%. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal-on-scroll {
-      animation: reveal-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 26%;
-    }
-    @keyframes reveal-rise {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: none; }
-    }
-  }
-}
-/* ⛔ NOT IN THE ANDROID APP (owner, 2026-10-29: "android app performance is bad doesnt scroll smooth
-   gittery … should be similar experience as ios app"): the cost above, paid on every scrolling frame.
-   `native-android` is set on <html> before first paint ([lang]/layout.tsx head script). */
-html.native-android .reveal-on-scroll { animation: none; }
-/* ⛔ …AND NOT ON THE GOODS PHONE CARD (owner-approved 2026-11-14, cook r06 goods; listing-card.tsx `look`): the redesign's slop ban
-   ("fade-in on scroll") on the goods grid, below 40rem only — desktop keeps the reveal. Unlayered and keyed on the
-   card's own `data-look`, like the rule above: `.reveal-on-scroll` is unlayered, so no `max-sm:` utility could beat it. */
-@media (width < 40rem) {
-  .reveal-on-scroll[data-look="goods"] { animation: none; }
-}
+/* ⛔ NO SCROLL-DRIVEN CARD REVEAL, ANYWHERE (owner, 2026-11-29 — the Visual SEO report, "Remove scroll fade-in").
+   Cards used to rise + fade in on a view() timeline (`.reveal-on-scroll`), already off in the Android app (2026-10-29: Blink
+   updates view timelines on the main thread every frame — 32–90 reveals per scroll; off took it from 45% to 39% busy) and on
+   the goods phone card (the redesign's slop ban, 2026-11-14). A page captured WITHOUT scrolling — SEO Site Checkup's
+   full-page screenshot — showed every card past the first row at the animation's start: opacity 0, ~700px of blank under
+   Recommended ("a large blank gap breaks the browsing flow"). Nothing replaces it: a card is simply there. */
 
 /* ============================================================
    TRANSLUCENT MATERIALS — the two accessibility signals besides reduced-motion

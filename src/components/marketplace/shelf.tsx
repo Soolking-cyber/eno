@@ -14,6 +14,7 @@ import { ListingCardSkeleton } from './listing-card-skeleton'
 import { Skeleton } from '@/components/ui/skeleton'
 import { LISTING_CARD_SIZES } from './listing-grid'
 import { cn } from '@/lib/utils'
+import { queueIdleOpen } from '@/lib/after-load-idle'
 
 // Horizontal "shelf" rail primitive — the section header (optional icon + bold title +
 // optional "See all") and the snap scroller that ~8 rails hand-rolled identically.
@@ -176,6 +177,15 @@ export function LaneSeeAllFace({ label }: { label: string }) {
  * rendered as placeholders, so a lane below the first screen costs the page's hydration nothing; the placeholder is the
  * card's own geometry (ListingCardSkeleton: the square photo and the 76px phone text block), so nothing moves when the
  * cards replace it. `show` from the start draws the cards on the server (the first lanes, on the first screen).
+ * ⛔ …OR AT AN IDLE MOMENT AFTER `load`, WHEREVER THE LANE IS (owner, 2026-11-29, the Visual SEO report: "Fill category rows at
+ * idle"). A page captured without scrolling — SEO Site Checkup's full-page screenshot — showed Find a teacher and every
+ * category lane as grey placeholders ("category listings are not visible"). So once the page has loaded, the lanes still
+ * waiting open by themselves: ONE LANE PER IDLE MOMENT, the highest on the page first (src/lib/after-load-idle.ts
+ * queueIdleOpen), so no single task mounts them all. ⛔ Never on a phone or any touch screen: on a phone, which opens on about
+ * ten lanes, it added ~200ms of blocking after load (measured — after-load-idle.ts), so there the lanes still wait for the
+ * reader. A lane not rendered at this width (the home page draws its lanes twice, one copy hidden) is skipped and stays on its
+ * observer. Its photos still wait for the browser's own lazy loading (a card's first photo is `loading="lazy"`), so this adds
+ * the cards' markup after load, not their images.
  */
 export function useLaneGate(scrollerRef: RefObject<HTMLDivElement | null>, initialShow = false) {
   const [show, setShow] = useState(initialShow)
@@ -190,10 +200,12 @@ export function useLaneGate(scrollerRef: RefObject<HTMLDivElement | null>, initi
       { rootMargin: '100% 0px' },
     )
     io.observe(el)
-    return () => io.disconnect()
+    const leave = queueIdleOpen(el, () => { io.disconnect(); setShow(true) })
+    return () => { io.disconnect(); leave() }
   }, [scrollerRef, show])
   return show
 }
+
 
 /**
  * ⛔ A RAIL WHOSE CARDS COULD NOT BE FETCHED NEVER KEEPS ITS PLACEHOLDERS FOR THE VISIT (commit gate, 2026-11-17). The home page

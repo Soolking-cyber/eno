@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { allCards, isCard, withTitles, type CategoryLaneData, type HomeCard } from '@/lib/home-lanes'
 import { isMtLanguage } from '@/lib/i18n/langs'
+import { afterLoadIdle } from '@/lib/after-load-idle'
 import type { CategoryRailRow } from '@/lib/core/category-rails'
 
 // The lane data and the rule for which lanes draw are shared with (home)/page.tsx since 2026-11-17 (src/lib/home-lanes.ts).
@@ -163,27 +164,11 @@ export function useFreshCategoryLanes(lanes: readonly CategoryLaneData[], render
   return { lanes: shown, check }
 }
 
-/** `run` at the first idle moment after `load` (never before it: the first paint's requests go first). Returns a cancel. */
-function afterLoadIdle(run: () => void): () => void {
-  let idle: number | undefined
-  let timer: ReturnType<typeof setTimeout> | undefined
-  const go = () => {
-    if (typeof requestIdleCallback === 'function') idle = requestIdleCallback(run, { timeout: 2000 })
-    else timer = setTimeout(run, 300)
-  }
-  if (document.readyState === 'complete') go()
-  else window.addEventListener('load', go, { once: true })
-  return () => {
-    window.removeEventListener('load', go)
-    if (idle !== undefined) cancelIdleCallback(idle)
-    if (timer !== undefined) clearTimeout(timer)
-  }
-}
-
 /**
  * One category rail — on the home page's phone, a LANE (shelf.tsx LANE_*). The cards (and therefore their images) mount
  * only once the rail nears the viewport (useLaneGate) — with up to ~10 rails on the home page, mounting every card up front
- * flooded the page with images — over same-size placeholders, so nothing shifts. `initialShow`: the cards are drawn from the
+ * flooded the page with images — over same-size placeholders, so nothing shifts; since 2026-11-29 also one lane per idle
+ * moment after `load`, wherever it is (useLaneGate has why), and its photos still wait for the browser's own lazy loading. `initialShow`: the cards are drawn from the
  * first render, in the server's HTML (the first lane, on a phone's first screens).
  * `onDrawn`: told once the cards are drawn (the gate open), at the first idle moment after `load` — useFreshCategoryLanes'
  * `check` — and only while `liveMedia` matches, when given (the ForYouRail `liveMedia` rule: the home page draws these

@@ -104,10 +104,10 @@ const classes = (el: Element | null) => (el?.getAttribute('class') ?? '').split(
 afterEach(cleanup)
 
 describe('ListingCard look="goods"', () => {
-  it('marks the root for the phone-only reveal rule, and keeps the reveal class itself (desktop keeps it)', () => {
+  it('marks the root with its look, and no card fades in on scroll (owner, 2026-11-29: the reveal is gone everywhere)', () => {
     const root = card().querySelector('[data-card-root]')!
     expect(root.getAttribute('data-look')).toBe('goods')
-    expect(classes(root)).toContain('reveal-on-scroll')
+    expect(classes(root)).not.toContain('reveal-on-scroll')
   })
 
   it('⛔ one order that ends on the price (build 8): title → info line → price in the DOM on a phone; from sm the shell\'s price → title → info line', () => {

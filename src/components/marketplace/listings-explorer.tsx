@@ -78,6 +78,7 @@ import { histogramQueryFrom } from '@/lib/price-histogram'
 import { useRegisterExplorer } from '@/lib/explorer-presence'
 import { trackSearch } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
+import { queueIdleOpen } from '@/lib/after-load-idle'
 import { Button } from '@/components/ui/button'
 import { Chip } from '@/components/ui/chip'
 import { IconButton } from '@/components/ui/icon-button'
@@ -352,6 +353,11 @@ const SHELF_LOOKAHEAD = '200% 0px'
  * ⚠️ ANY SCROLL, NOT THE WINDOW'S (review): the scroll listener captures on the document, so a page that scrolls inside an
  * element counts too. And whatever the scroller, a place that is ON SCREEN is due by its own observer — no state of the
  * page can leave a shelf as a placeholder while the reader looks at it.
+ * ⛔ …AND DUE AT AN IDLE MOMENT AFTER `load` EVEN WITHOUT A SCROLL, ONE PLACE PER IDLE MOMENT (owner, 2026-11-29 — the Visual SEO
+ * report, "Fill category rows at idle": a capture without scrolling showed these places as placeholders). AFTER `load`, not
+ * during it — the ~100ms above was drawing them inside the load — and one place per idle callback (src/lib/after-load-idle.ts
+ * queueIdleOpen, which does nothing on a phone or any touch screen). These places are `max-sm:hidden` anyway (a phone's copy is a lane above the
+ * feed): on a phone they stay as cheap as before.
  */
 function useShelfDue<T extends HTMLElement>() {
   const ref = useRef<T | null>(null)
@@ -368,7 +374,8 @@ function useShelfDue<T extends HTMLElement>() {
     ahead.observe(el)
     onScreen.observe(el)
     document.addEventListener('scroll', onScroll, { capture: true, passive: true })
-    return () => { ahead.disconnect(); onScreen.disconnect(); document.removeEventListener('scroll', onScroll, { capture: true }) }
+    const leave = queueIdleOpen(el, () => setDue(true))
+    return () => { ahead.disconnect(); onScreen.disconnect(); document.removeEventListener('scroll', onScroll, { capture: true }); leave() }
   }, [due])
   return { ref, due }
 }

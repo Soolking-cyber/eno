@@ -253,7 +253,7 @@ export default function AiThreadPage() {
       </div>
 
       {/* Messages */}
-      <div ref={listRef} role="log" aria-live="polite" className="chat-scroll flex flex-1 min-h-0 flex-col overflow-y-auto overscroll-contain px-4 py-4 scroll-thin [&_.reveal-on-scroll]:![animation:none]">
+      <div ref={listRef} role="log" aria-live="polite" className="chat-scroll flex flex-1 min-h-0 flex-col overflow-y-auto overscroll-contain px-4 py-4 scroll-thin">
         {/* From the top, as a person's thread reads (2026-11-07 audit: anchored to the composer, the greeting alone sat at
             the foot of an empty pane and the page read as blank — under the header is where eno AI first says what it does).
             A chat taller than the list scrolls, pinned to its newest turn by the layout effect above. */}

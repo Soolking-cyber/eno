@@ -22,14 +22,12 @@ describe('the Android app scrolls without the two per-frame effects', () => {
     expect(css).not.toMatch(/\.native-android[^{]*\{[^}]*background/)
   })
 
-  it('no scroll-driven card reveal there — a top-level rule that outranks the one inside @supports', () => {
-    expect(rule('html.native-android .reveal-on-scroll')).toMatch(/animation: none;/)
-    const reveal = css.indexOf('.reveal-on-scroll {')
-    const off = css.indexOf('html.native-android .reveal-on-scroll {')
-    expect(off).toBeGreaterThan(reveal)
+  it('no scroll-driven card reveal there — nor anywhere since 2026-11-29 (owner: the Visual SEO report)', () => {
+    expect(css).not.toMatch(/animation-timeline:\s*view\(\)/)
+    expect(css).not.toMatch(/\.reveal-on-scroll\s*\{/)
   })
 
-  it('the head script sets native-android before first paint (the hook both rules hang on)', () => {
+  it('the head script sets native-android before first paint (the hook the blur rule hangs on)', () => {
     const layout = readFileSync('src/app/[lang]/layout.tsx', 'utf8')
     expect(layout).toContain("dc.add('native-'+(C.getPlatform?C.getPlatform():'ios'))")
   })
