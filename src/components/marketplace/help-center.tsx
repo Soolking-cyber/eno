@@ -530,7 +530,8 @@ export function HelpCenter({ data, i18n, titleLevel = 'display' }: { data: HelpC
           to Tailwind, which can read an arbitrary `ring-[…]` as a WIDTH. The hint removes the
           guess. A reviewer raised it; the ring measured visible either way, but "it happened to
           parse the way I meant" is not a property worth relying on. */}
-      <div className="mt-6 flex items-center rounded-xl bg-tint px-3 transition-shadow focus-within:ring-2 focus-within:ring-[color:var(--ring)]">
+      {/* A search field's width, not the page's (owner 2026-11-29: "no overstretched buttons … native desktop and native mobile": it ran 1,252px). */}
+      <div className="mt-6 flex max-w-2xl items-center rounded-xl bg-tint px-3 transition-shadow focus-within:ring-2 focus-within:ring-[color:var(--ring)]">
         <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden />
         <Input
           variant="unstyled"
@@ -571,7 +572,9 @@ export function HelpCenter({ data, i18n, titleLevel = 'display' }: { data: HelpC
               onClick={() => setTopic(active ? null : item.slug)}
               className={cn(
                 // `icon-own-ink`: the glyph keeps the label's ink when picked, not the global pressed blue (globals.css).
-                'icon-own-ink h-10 shrink-0 gap-2 rounded-full border border-border px-4 text-xs font-semibold transition-colors',
+                // 44px on a phone, 40 from sm up (owner 2026-11-29: "native mobile"). Not `tap-44`: these chips sit in a sideways
+                // scroller, where a hit area overflowing the chip would add vertical scroll (commit gate 2026-11-29).
+                'icon-own-ink h-11 shrink-0 gap-2 rounded-full border border-border px-4 text-xs font-semibold transition-colors sm:h-10',
                 active
                   ? // The selected grey under an ink label, its edge gone transparent (owner, 2026-11-17: "Grey
                     // everywhere" — it was §5's accent ink on the blue tint inside a brand edge); the glyph's own

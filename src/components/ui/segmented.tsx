@@ -57,7 +57,9 @@ export function Segmented<T extends string>({
         }
       }}
       aria-label={ariaLabel}
-      className={cn('relative isolate grid w-full rounded-xl bg-tint p-1', className)}
+      // Full width on a phone (a native segmented control spans the screen); from sm up, the width of its options — equal
+      // segments as wide as the longest label — never one segment stretched across a page (owner 2026-11-29: "no overstretched buttons … native desktop and native mobile").
+      className={cn('relative isolate grid w-full rounded-xl bg-tint p-1 sm:w-fit sm:min-w-56', className)}
       style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
     >
       {/* The single sliding selected pill. One element, spring-eased, motion-safe (no slide when the

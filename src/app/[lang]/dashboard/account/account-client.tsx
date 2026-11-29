@@ -295,7 +295,8 @@ export function AccountClient() {
             chrome is outside the sanctioned color roles, and Vinted/Carousell both keep the
             least-used destructive action the quietest control on the screen. The confirm
             surface for destructiveness is the action itself — not idle paint. */}
-        <Button variant="outline" size="sm" onClick={() => void signOut()} className="w-full justify-center">
+        {/* Full width on a phone, the width of its label from sm up (owner 2026-11-29: "no overstretched buttons … native desktop and native mobile"). */}
+        <Button variant="outline" size="sm" onClick={() => void signOut()} className="w-full justify-center sm:w-auto">
           <LogOut className="h-4 w-4" />
           {tr('Sign out', 'Đăng xuất')}
         </Button>

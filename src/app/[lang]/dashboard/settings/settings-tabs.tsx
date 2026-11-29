@@ -55,8 +55,9 @@ function PreferencesTab() {
           gate is on in either app. */}
       <AiFeaturesSetting />
       {/* Quiet sign-out (canon §6): the least-used destructive action stays the quietest control. */}
-      <div className="space-y-2 border-t border-border pt-6">
-        <Button variant="outline" size="sm" onClick={() => void signOut()} className="w-full justify-center">
+      <div className="space-y-2 border-t border-border pt-6 sm:flex sm:items-center sm:gap-2 sm:space-y-0">
+        {/* Full width on a phone, the width of its label from sm up (owner 2026-11-29: "no overstretched buttons … native desktop and native mobile"). */}
+        <Button variant="outline" size="sm" onClick={() => void signOut()} className="w-full justify-center sm:w-auto">
           <LogOut className="h-4 w-4" />
           {tr('Sign out', 'Đăng xuất')}
         </Button>
@@ -71,7 +72,7 @@ function PreferencesTab() {
               ? tr('You are signed out here, but your other devices could not be reached. Sign in and try again.', 'Bạn đã đăng xuất trên thiết bị này, nhưng chưa thể đăng xuất các thiết bị khác. Hãy đăng nhập rồi thử lại.')
               : tr('Could not sign out. Check your connection and try again.', 'Không thể đăng xuất. Hãy kiểm tra kết nối rồi thử lại.')))
           }}
-          className="w-full justify-center text-ink-4"
+          className="w-full justify-center text-ink-4 sm:w-auto"
         >
           {tr('Sign out of all devices', 'Đăng xuất khỏi mọi thiết bị')}
         </Button>

@@ -29,7 +29,7 @@ export function PreferencesInline({ className, compact = false }: { className?: 
         options={LANGUAGES.map((l) => ({ value: l.code, label: l.native }))}
         label={tr('Language', 'Ngôn ngữ')}
         triggerLabel={compact ? code : undefined}
-        wrapperClassName={compact ? 'shrink-0' : 'min-w-0 flex-1'}
+        wrapperClassName={compact ? 'shrink-0' : 'min-w-0 flex-1 sm:max-w-60'}
         className="text-body hover:bg-muted"
         activeClassName="text-body hover:bg-muted"
       />
@@ -39,7 +39,7 @@ export function PreferencesInline({ className, compact = false }: { className?: 
         options={CURRENCIES.map((c) => ({ value: c.code, label: `${c.symbol}  ${c.label}` }))}
         label={tr('Display currency', 'Tiền tệ hiển thị')}
         triggerLabel={compact ? curSymbol : undefined}
-        wrapperClassName={compact ? 'shrink-0' : 'min-w-0 flex-1'}
+        wrapperClassName={compact ? 'shrink-0' : 'min-w-0 flex-1 sm:max-w-60'}
         className="text-body hover:bg-muted"
         activeClassName="text-body hover:bg-muted"
       />

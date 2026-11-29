@@ -239,7 +239,9 @@ export function AdOrderForm({ onOrdered, onCancel }: { onOrdered: (order: BankOr
 
       <section aria-labelledby="ad-period" className="space-y-2">
         <h2 id="ad-period" className="text-t-card font-semibold text-foreground">{tr('How long', 'Thời hạn')}</h2>
-        <RadioGroup aria-labelledby="ad-period" value={period} onValueChange={(v) => { if (isBankPeriod(v)) setPeriod(v) }} className="grid grid-cols-3 gap-2">
+        {/* Three equal cards across a phone; from sm up each as wide as its price (10rem+), never a third of the page
+            (owner 2026-11-29: "no overstretched … native desktop"). */}
+        <RadioGroup aria-labelledby="ad-period" value={period} onValueChange={(v) => { if (isBankPeriod(v)) setPeriod(v) }} className="grid grid-cols-3 gap-2 sm:w-fit sm:grid-cols-[repeat(3,minmax(10rem,auto))]">
           {BANK_PERIODS.map((p) => (
             <Radio key={p} value={p} className={cn(TILE, 'flex-col items-start gap-0.5 p-3')}>
               <span className="text-t-meta text-muted-foreground">{periodLabel(tr, p)}</span>

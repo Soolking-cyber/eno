@@ -93,7 +93,7 @@ export function UcpPayClient({ id }: { id: string }) {
           : (
             <>
               {error && <p role="alert" className="text-t-meta text-destructive">{error}</p>}
-              <Button type="button" variant="cta" className="w-full" loading={busy} disabled={busy} onClick={() => { void pay() }}>
+              <Button type="button" variant="cta" className="w-full sm:w-auto" loading={busy} disabled={busy} onClick={() => { void pay() }}>
                 {tr('Pay by bank transfer', 'Thanh toán bằng chuyển khoản')} · {amount}
               </Button>
             </>

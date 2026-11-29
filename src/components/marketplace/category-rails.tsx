@@ -233,7 +233,8 @@ function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = fal
           which is why the title text itself stays a span. */}
       <div className={lane ? LANE_HEADER_ROW : SECTION_HEADER_ROW}>
         <h2 className="min-w-0">
-          <Button variant="bare" size="none" onClick={() => onCategory(cat.slug)} className="group flex items-center gap-2">
+          {/* `relative tap-44`: the 28px title line taps as 44 (owner 2026-11-29: "native mobile" — a 44px tap area (globals.css .tap-44), the visual unchanged). */}
+          <Button variant="bare" size="none" onClick={() => onCategory(cat.slug)} className="group relative flex items-center gap-2 tap-44">
             {/* Header size = the 16px UI tier, so the baked display stroke (1.5, tuned for
                 h-11 tiles) reads wispy beside the stroke-2 Clock/Award/History headers of
                 the sibling rails — re-tier the ink line to the UI weight (icon-language §2). */}

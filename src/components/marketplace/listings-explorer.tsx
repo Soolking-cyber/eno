@@ -6577,16 +6577,17 @@ export function ListingsExplorer({
                       fetch: the automatic page-1 revalidation on every cold home load is not the
                       user asking for more, and treating it as such is what made this region flicker. */}
                   {showDiscovery && hasMore && !feedUnlocked && !(queryFetching && page > 1) && (
-                    <div className="border-t border-border pt-6">
-                      {/* The undirected feed's ONE ending (wow pass, 2026-08-06): a full-width
-                          continuation instead of a small centred "Load more" — on a sparse
-                          catalogue the shelves below may all hide, so the page needs to end on
-                          an invitation, not trail off. */}
+                    <div className="border-t border-border pt-6 sm:flex sm:justify-center">
+                      {/* The undirected feed's ONE ending (wow pass, 2026-08-06): a continuation
+                          instead of a small "Load more" — on a sparse catalogue the shelves below may
+                          all hide, so the page needs to end on an invitation, not trail off. Full
+                          width on a phone; from sm up a centred button (owner 2026-11-29: "no overstretched buttons … native desktop and native mobile": it ran
+                          1,296px across a computer screen). */}
                       <Button
                         variant="bare"
                         size="none"
                         onClick={() => { prefetchNextPage(); setPage((p) => p + 1); setFeedUnlocked(true) }}
-                        className="w-full rounded-xl border border-line-strong px-6 py-3 text-sm font-bold text-foreground transition-colors hover:bg-muted"
+                        className="w-full rounded-xl border border-line-strong px-6 py-3 text-sm font-bold text-foreground transition-colors hover:bg-muted sm:w-auto sm:min-w-64 sm:px-10"
                       >
                         {tr('Browse everything', 'Xem tất cả tin đăng')}
                       </Button>

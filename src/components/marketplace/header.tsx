@@ -862,7 +862,8 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
           // with no brand mark and no way home. `user && 'lg:hidden'` mirrors that exact condition —
           // change one and the other must follow, or the logo vanishes for people who have no rail.
             className={cn(
-              'flex shrink-0 items-center transition-transform duration-200 ease-[var(--ease-spring-snappy)] hover:scale-110 active:scale-[0.96]',
+              // `relative tap-44`: the 40px mark taps as 44 (owner 2026-11-29: "native mobile" — a 44px tap area (globals.css .tap-44), the visual unchanged).
+              'relative flex shrink-0 items-center transition-transform duration-200 ease-[var(--ease-spring-snappy)] hover:scale-110 active:scale-[0.96] tap-44',
               railOpen && 'lg:hidden',
               phoneSearch && 'max-sm:hidden',
             )}
