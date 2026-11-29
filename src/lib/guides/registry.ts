@@ -138,8 +138,11 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'mua-tivi-tcl-55-inch', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '662ead2d64cfa8d8', pair: 'tcl-55-inch-tv-vietnam' },
   { slug: 'quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '0b95d387e00e9a59', pair: 'manage-apartment-from-abroad-vietnam' },
   { slug: 'manage-apartment-from-abroad-vietnam', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'd66f3743c04d45d7', pair: 'quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai' },
-  { slug: 'goplus-rentals-ho-chi-minh-city', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'b26cfbc39f8aa628' },
+  { slug: 'goplus-rentals-ho-chi-minh-city', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'b26cfbc39f8aa628', pair: 'goplus-thue-nha' },
   { slug: 'mua-xe-camry-2008-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '2be3e5328f78d5ed', pair: '2008-toyota-camry-for-sale' },
+  { slug: 'goplus-thue-nha', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '27f5d5f4c719488b', pair: 'goplus-rentals-ho-chi-minh-city' },
+  { slug: 'are-iphones-cheap-in-vietnam', lang: 'en', published: '2026-11-29', updated: '2026-11-29', released: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '7c79fd8698faab26', pair: 'gia-iphone-o-viet-nam-co-re-khong' },
+  { slug: 'gia-iphone-o-viet-nam-co-re-khong', lang: 'vi', published: '2026-11-29', updated: '2026-11-29', released: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'b919c855c50e0134', pair: 'are-iphones-cheap-in-vietnam' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
