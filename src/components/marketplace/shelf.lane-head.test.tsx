@@ -14,7 +14,7 @@ import { Shelf, LANE_HEAD } from './shelf'
  * ⚡ A phone lane drawn in the server HTML sends its first cards only (shelf.tsx useLaneHead, owner 2026-11-29): the rest are
  * placeholders of the card's own size until the lane is touched (never at idle: the swipe is the moment).
  */
-const cards = Array.from({ length: 8 }, (_, i) => <div key={i} data-card={i}>card {i}</div>)
+const cards = Array.from({ length: 8 }, (_, i) => <div key={i} data-card={i}>{String(i)}</div>)
 
 describe('Shelf headCards (phone lane)', () => {
   it('the server HTML holds the first LANE_HEAD cards and a placeholder for each of the rest', () => {
