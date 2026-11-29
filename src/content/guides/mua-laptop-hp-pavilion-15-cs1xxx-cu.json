@@ -1,0 +1,447 @@
+{
+  "slug": "mua-laptop-hp-pavilion-15-cs1xxx-cu",
+  "title": "Mua HP Pavilion 15-cs1xxx cũ: kiểm tra gì trước khi mua?",
+  "description": "Cách xác định đúng mã HP Pavilion 15-cs1xxx, kiểm tra card đồ họa, ổ cứng, pin, Windows 11 và giá rao bán laptop HP 15-cs cũ tháng 11/2026.",
+  "h1": "Mua laptop HP Pavilion 15-cs1xxx cũ: xác định đúng mã máy, kiểm tra tình trạng rồi mới trả tiền",
+  "eyebrow": "Laptop cũ",
+  "intro": "HP Pavilion 15-cs1xxx là dòng laptop 15,6 inch của HP, được đánh giá lần đầu vào tháng 11/2018, thường chạy chip Intel thế hệ 8 Core i5-8265U hoặc i7-8565U. Trước khi mua máy cũ, hãy xác định mã máy đầy đủ, card đồ họa, loại ổ cứng và độ chai pin, vì cùng một tên gọi có thể là những cấu hình rất khác nhau. Tin rao hiếm khi ghi mã này, nên hãy xin ảnh tem dưới đáy máy trước.",
+  "keyPoints": [
+    "**15-cs1xxx là cả một dòng máy, không phải một cấu hình.** Theo Notebookcheck, tính đến tháng 11/2026, trang tổng hợp dòng 15-cs chỉ liệt kê các bản cs1 có card rời NVIDIA MX150, GTX 1050 hoặc GTX 1050 Ti; hai bản cs1 Notebookcheck ghi chi tiết dùng pin 68 Wh và 41 Wh. Chưa nguồn nào bài này đọc cho thấy bản cs1 chỉ có Intel UHD 620 (cs0 và cs2 thì có bản như vậy), nên hãy xem card của chính chiếc máy trong Device Manager > Display adapters thay vì tin vào mã máy.",
+    "**Con chip không chứng minh máy là cs1.** Notebookcheck ghi i5-8265U có cả trong dòng 15-cs2, nên chỉ tên model trên tem mới cho biết bạn đang mua bản nào.",
+    "**Chip thế hệ 8 nằm trong danh sách hỗ trợ Windows 11 của Microsoft.** Windows 10 đã hết hỗ trợ từ ngày 14/10/2025.",
+    "**Ổ cứng cơ (HDD) là lỗi hay gặp nhất** trên máy anh em 15-cs0012cl, theo iFixit. Máy đã được thay SSD đáng giá hơn.",
+    "**Giá rao ngày 27/11/2026:** một tin trên Chợ Tốt rao HP Pavilion 15CS i5-8265U, 16GB/256GB giá {{vnd:5290000}} ở Bình Chánh, TP.HCM. Xem bảng giá bên dưới."
+  ],
+  "sections": [
+    {
+      "id": "hp-pavilion-15-cs1xxx-la-dong-may-gi",
+      "title": "HP Pavilion 15-cs1xxx là dòng máy gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "HP Pavilion 15-cs1xxx là nhóm laptop phổ thông màn hình 15,6 inch do HP sản xuất, mã từ 15-cs1000 đến 15-cs1999. **\"xxx\" chỉ là ký hiệu thay thế**: tem của một máy thật sẽ ghi kiểu 15-cs1000ns hay 15-cs1000tx, trong đó mấy chữ cuối cho biết thị trường và cấu hình xuất xưởng. HP có phát hành [tài liệu Maintenance and Service Guide cho HP Pavilion 15 Laptop PC](https://www.ifixit.com/Document/H5dDwh6GO2YqYalK) (mã L19436-004, bản đầu tháng 5/2018, bản thứ tư tháng 2/2019), dành riêng cho đơn vị bảo hành được HP ủy quyền."
+        },
+        {
+          "type": "p",
+          "text": "Dòng cs1 nằm giữa cs0 và cs2 trong cùng một họ vỏ máy. Theo [trang tổng hợp dòng 15-cs của Notebookcheck](https://www.notebookcheck.net/HP-Pavilion-15-cs-Series.443467.0.html), tính đến tháng 11/2026, các đời máy bán chồng lên nhau về thời gian, nên không thể suy ra năm sản xuất chỉ từ tiền tố."
+        },
+        {
+          "type": "table",
+          "caption": "Các đời HP Pavilion 15-cs theo tiền tố, theo trang tổng hợp của Notebookcheck (đọc ngày 29/11/2026). Trang này chỉ liệt kê bản cs1 có card rời NVIDIA; các bản chỉ có Intel UHD 620 trên trang này là cs0 và cs2.",
+          "headers": [
+            "Tiền tố",
+            "Chip được liệt kê",
+            "Card đồ họa được liệt kê"
+          ],
+          "rows": [
+            [
+              "15-cs0",
+              "Core i5-8250U, i7-8550U (thế hệ 8, Kaby Lake Refresh)",
+              "UHD 620 (có bản chỉ có card tích hợp này), MX130, MX150"
+            ],
+            [
+              "**15-cs1**",
+              "Core i5-8265U, i7-8565U (thế hệ 8, Whiskey Lake)",
+              "Chỉ bản card rời NVIDIA: MX150, GTX 1050, GTX 1050 Ti. Không bản nào được liệt kê chỉ có UHD 620"
+            ],
+            [
+              "15-cs2",
+              "Core i5-8265U",
+              "UHD 620 (có bản chỉ có card tích hợp này), MX130, MX150, MX250"
+            ],
+            [
+              "15-cs3",
+              "Core i5-1035G1, i7-1065G7 (thế hệ 10, Ice Lake)",
+              "UHD G1, Iris Plus G7, MX250"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn còn phân vân về kích cỡ màn hình, xem [so sánh laptop 14 inch và 15,6 inch](/huong-dan/nen-mua-laptop-14-inch-hay-15-6-inch) về trọng lượng và độ gọn khi mang đi."
+        }
+      ]
+    },
+    {
+      "id": "cach-xac-dinh-dung-ma-may",
+      "title": "Làm sao biết chính xác máy là 15-cs1 mã gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đọc tên model trên tem dưới đáy máy, hoặc nhờ người bán chụp tem, rồi đối chiếu với cấu hình người bán khai. Một tin rao ghi \"HP Pavilion 15-cs i5\" có thể là cs0, cs1, cs2 hay cs3. Notebookcheck ghi chip i5-8265U có ở cả cs1 lẫn cs2, nên chỉ nhìn con chip thì không đủ."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Xin ảnh tem trước khi đi xem máy",
+              "text": "Tem ghi tên model (ví dụ 15-cs1xxxtx), mã sản phẩm (product number) và số serial. Người bán không chịu gửi, hoặc gửi ảnh mờ đúng chỗ ghi mã, là lý do để bỏ qua tin đó."
+            },
+            {
+              "title": "Tra mã model và mã sản phẩm",
+              "text": "Nhập các mã này trên trang hỗ trợ của HP để xem cấu hình xuất xưởng, rồi so với chip, card đồ họa, RAM và ổ cứng trong tin rao."
+            },
+            {
+              "title": "Đối chiếu máy thật với tem khi gặp",
+              "text": "Trong Windows, mở Settings > System > About để xem chip và RAM. Mở Device Manager > Display adapters để xem chiếc máy có card rời NVIDIA bên cạnh Intel UHD 620 không, và chạy dxdiag nếu muốn xem thêm chi tiết card."
+            },
+            {
+              "title": "Hỏi rõ những gì đã thay sau khi xuất xưởng",
+              "text": "Nâng RAM, thay SSD là chuyện thường ở dòng máy này, không phải dấu hiệu xấu. Hỏi thay linh kiện nào, khi nào, và để câu trả lời trong khung chat eno.vn để có bằng chứng bằng chữ."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Card đồ họa: xem trên máy, đừng suy từ mã máy",
+          "text": "Trang tổng hợp của Notebookcheck chỉ liệt kê các bản cs1 có card rời NVIDIA MX150, GTX 1050 hoặc GTX 1050 Ti. Chưa nguồn nào bài này đọc cho thấy bản cs1 chỉ có Intel UHD 620, còn cs0 và cs2 thì có bản chỉ có UHD 620. Vì tin rao hay ghi nhầm đời máy, hãy mở Device Manager > Display adapters trên chính chiếc máy trước mặt và tận mắt thấy card NVIDIA trước khi trả tiền."
+        }
+      ]
+    },
+    {
+      "id": "cac-cau-hinh-15-cs1-thuong-gap",
+      "title": "Những cấu hình 15-cs1xxx nào đang được rao bán?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Gần như mọi máy 15-cs1 đều có màn hình 15,6 inch và chip Intel Whiskey Lake thế hệ 8. Khác nhau là card đồ họa, ổ cứng, RAM và pin. Các máy dưới đây là cấu hình có tài liệu cụ thể, cho thấy dòng máy này đa dạng thế nào."
+        },
+        {
+          "type": "table",
+          "caption": "Một số cấu hình HP Pavilion 15-cs1 có tài liệu (Notebookcheck và một cửa hàng laptop cũ tại Việt Nam, đọc ngày 27/11/2026)",
+          "headers": [
+            "Mã máy",
+            "Chip và card đồ họa",
+            "RAM và ổ cứng",
+            "Pin và trọng lượng"
+          ],
+          "rows": [
+            [
+              "15-cs1000ns ([Notebookcheck](https://www.notebookcheck.net/HP-Pavilion-15-cs1000ns.380866.0.html))",
+              "Core i5-8265U, GeForce GTX 1050 2GB, Full HD IPS chống chói",
+              "12GB, SSD PCIe NVMe 256GB",
+              "68 Wh, 1,9 kg"
+            ],
+            [
+              "15-cs1960nd ([Notebookcheck](https://www.notebookcheck.net/HP-Pavilion-15-cs1960nd.484717.0.html))",
+              "Core i5-8265U, GeForce MX150, Full HD chống chói",
+              "8GB, SSD 128GB",
+              "41 Wh, 1,9 kg"
+            ],
+            [
+              "15-cs1xxx ([Laptop Cũ Bình Dương](https://laptopcubinhduong.vn/hp-pavilion-15-cs1xxx-i5-8265u/))",
+              "Core i5-8265U, GeForce MX130 (theo cửa hàng), Full HD",
+              "8GB, HDD 1TB",
+              "Không ghi"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cửa hàng Laptop Cũ Bình Dương ghi card MX130 cho máy 15-cs1xxx của họ, nhưng trang tổng hợp của Notebookcheck không liệt kê MX130 cho bản cs1 nào (MX130 có ở cs0 và cs2). Đó thêm một lý do để xem card trong Device Manager > Display adapters của chính chiếc máy, thay vì tin vào tên gọi trong tin rao."
+        },
+        {
+          "type": "h3",
+          "text": "Pin giữa các máy có khác nhau không?"
+        },
+        {
+          "type": "p",
+          "text": "Có. Notebookcheck ghi bản 15-cs1000ns dùng pin 68 Wh còn bản 15-cs1960nd dùng pin 41 Wh, nên hai máy cùng tên có thể chênh nhau nhiều về thời lượng dùng. Hãy dựa vào mã trên tem và báo cáo pin (hướng dẫn bên dưới) thay vì câu \"pin còn ngon\" của người bán."
+        },
+        {
+          "type": "h3",
+          "text": "Máy có những cổng kết nối nào?"
+        },
+        {
+          "type": "p",
+          "text": "Bài đánh giá bản 15-cs1000ns trên Notebookcheck liệt kê một cổng USB Type-C chỉ truyền dữ liệu (không sạc được máy), hai cổng USB 3.0, HDMI 1.4, cổng mạng LAN và jack âm thanh kết hợp. Bảng thông số của chính trang đó lại ghi cổng khác, nên khi xem máy, hãy cắm thử những thiết bị bạn thật sự cần dùng."
+        }
+      ]
+    },
+    {
+      "id": "kiem-tra-may-truc-tiep",
+      "title": "Cần kiểm tra gì khi xem máy trước khi trả tiền?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kiểm tra năm thứ: ổ cứng, pin, màn hình, bản lề và sạc, vì đây là những bộ phận hay hỏng ở laptop tuổi này. Kiểm tra đầy đủ mất khoảng hai mươi phút, nên hẹn ở chỗ có ổ điện để cắm sạc."
+        },
+        {
+          "type": "h3",
+          "text": "Máy đang dùng ổ HDD hay SSD?"
+        },
+        {
+          "type": "p",
+          "text": "Mở Task Manager > Performance để xem loại ổ, và chạy CrystalDiskInfo để đọc tình trạng sức khỏe ổ. Với máy anh em 15-cs0012cl, [iFixit](https://www.ifixit.com/Device/HP_Pavilion_15-cs0012cl) cho biết ổ cứng cơ là lỗi được báo nhiều nhất, thường có dấu hiệu kêu lách cách hoặc rè rè, và nhiều người dùng lẫn thợ khuyên thay bằng SSD. iFixit cũng có hướng dẫn thay RAM, SSD, pin, quạt và card Wi-Fi cho mẫu này."
+        },
+        {
+          "type": "h3",
+          "text": "Kiểm tra độ chai pin thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Mở Command Prompt, gõ `powercfg /batteryreport`, rồi so \"Full charge capacity\" với \"Design capacity\" trong báo cáo. [Bài tư vấn của Thế Giới Di Động](https://www.thegioididong.com/hoi-dap/co-nen-mua-laptop-hp-pavilion-15-cu-chia-se-cach-1480281) khuyên tránh máy đã thay pin vì khó biết pin mới có chính hãng hay là pin \"lô\", gợi ý dùng ứng dụng Battery Monitor để xem số lần sạc và dung lượng, và nhắc kiểm tra cục sạc đi kèm có hư hại không."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Màn hình**: đặt hình nền trắng rồi đen để tìm điểm chết và hở sáng ở viền; nghiêng màn hình xem có vùng mờ hay nhấp nháy.",
+            "**Bản lề và vỏ**: mở gập nắp nhiều lần. Bản lề lỏng hay vỏ móp sâu có thể là dấu hiệu máy từng bị va đập, ảnh hưởng linh kiện bên trong.",
+            "**Bàn phím, touchpad, webcam, Wi-Fi**: gõ thử vào ô văn bản, bắt Wi-Fi điểm phát từ điện thoại, mở ứng dụng camera.",
+            "**Nhiệt độ**: mở video khoảng mười phút, nghe quạt có kêu lạch cạch hay chạy mãi không dừng."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Màn hình độ phân giải thấp là điểm hay bị chê",
+          "text": "iFixit ghi nhiều người dùng 15-cs0012cl chê màn hình 1366 x 768. Các bản cs1 trong bảng trên đều là Full HD, nhưng nếu tin rao không ghi \"FHD\" hay 1920 x 1080 thì nên hỏi lại."
+        }
+      ]
+    },
+    {
+      "id": "hp-15-cs1xxx-co-len-windows-11-duoc-khong",
+      "title": "HP Pavilion 15-cs1xxx có lên Windows 11 được không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xét về chip thì được. [Danh sách chip Intel hỗ trợ Windows 11 của Microsoft](https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-supported-intel-processors) có Core i3, i5, i7 thế hệ 8, tức bao gồm i5-8265U và i7-8565U. Microsoft cũng lưu ý người dùng liên hệ nhà sản xuất phần cứng để biết chi tiết hỗ trợ của từng máy."
+        },
+        {
+          "type": "p",
+          "text": "Điều này quan trọng vì nhiều máy 15-cs1 xuất xưởng với Windows 10 Home, mà [Microsoft đã ngừng hỗ trợ Windows 10 từ ngày 14/10/2025](https://www.microsoft.com/en-us/windows/end-of-support). Hãy hỏi máy đã lên Windows 11 chưa và Windows đã kích hoạt chưa (Settings > System > Activation). Máy đã xóa trắng, không có hệ điều hành là một món hàng khác hẳn: [bài về laptop DOS không kèm Windows](/huong-dan/laptop-free-dos-co-nen-mua) giải thích điều đó có nghĩa gì với bạn."
+        }
+      ]
+    },
+    {
+      "id": "gia-hp-pavilion-15-cs-cu",
+      "title": "HP Pavilion 15-cs cũ giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 27/11/2026, máy 15-cs chip thế hệ 8 được rao quanh {{vnd:5290000-7900000}} tùy RAM, ổ cứng và card rời, còn bản cs3 thế hệ 10 thường được rao cao hơn. Tiêu đề tin rao gần như không ghi rõ cs0, cs1 hay cs2, nên hãy coi các con số này là giá tham khảo cho cả họ 15-cs, không riêng cs1."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao HP Pavilion 15-cs cũ, đọc ngày 27/11/2026 (Chợ Tốt và Điện Thoại Vui)",
+          "headers": [
+            "Tin rao",
+            "Cấu hình",
+            "Giá rao",
+            "Khu vực"
+          ],
+          "rows": [
+            [
+              "[Chợ Tốt](https://www.chotot.com/mua-ban-laptop-hp-pavilion-15-cu-gia-tu-5-trieu-den-10-trieu-sf83IaNUYzLQUb): HP Pavilion 15CS",
+              "Core i5-8265U, 16GB, SSD 256GB",
+              "{{vnd:5290000}}",
+              "Bình Chánh, TP.HCM"
+            ],
+            [
+              "Chợ Tốt: HP Pavilion 15-cs",
+              "Core i7-8650U (theo tin rao), 8GB, SSD 512GB, VGA rời 2GB",
+              "{{vnd:7900000}}",
+              "Bình Chánh, TP.HCM"
+            ],
+            [
+              "Chợ Tốt: HP 15cs",
+              "Core i5-1035G1 (cs3), 8GB, SSD 256GB",
+              "{{vnd:6500000}}",
+              "Bình Dương (nay thuộc TP.HCM)"
+            ],
+            [
+              "Chợ Tốt: HP Pavilion 15-cs300 / 15-CS",
+              "Core i7-1065G7 (cs3), 16GB, SSD 256GB",
+              "{{vnd:7900000-8000000}}",
+              "Tân Bình (TP.HCM), Hà Đông (Hà Nội)"
+            ],
+            [
+              "[Điện Thoại Vui](https://dienthoaivui.com.vn/laptop-hp-pavilion-15-cs3011tu-8qn96pa-cu-dep): 15-cs3011TU",
+              "Core i5-1035G1, 8GB, 512GB, có bảo hành cửa hàng",
+              "{{vnd:5590000-6590000}} tùy ngoại hình (xước cấn / cũ đẹp)",
+              "Cửa hàng"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hai yếu tố ảnh hưởng giá nhiều nhất là có card rời NVIDIA hay không và có SSD hay không. Mua ở cửa hàng thường kèm bảo hành mà mua của cá nhân không có. Theo trang sản phẩm, tính đến tháng 11/2026, Điện Thoại Vui bảo hành 6 tháng cho máy cs3011TU ở trên. Laptop Cũ Bình Dương bảo hành phần cứng 3 tháng cho máy cs1xxx của họ và cho đổi máy trong 30 ngày đầu."
+        },
+        {
+          "type": "p",
+          "text": "Một tin trên Chợ Tốt ghi chip i7-8650U, nhưng Notebookcheck không liệt kê chip này cho bất kỳ mẫu 15-cs nào, nên hãy xin người bán ảnh tem. Các tin rao vẫn dùng tên quận, huyện cũ như Bình Chánh hay Tân Bình, dù từ 1/7/2025 cấp quận, huyện đã bị bỏ và Bình Dương đã nhập vào TP.HCM."
+        }
+      ]
+    },
+    {
+      "id": "mua-hp-15-cs1xxx-tren-eno",
+      "title": "Mua HP Pavilion 15-cs1xxx trên eno.vn thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eno.vn là chợ rao vặt cho người nước ngoài và người Việt tại Việt Nam, laptop nằm trong mục [Điện tử](/c/electronics). Bạn giao dịch trực tiếp với người bán: eno.vn không kiểm tra máy và không giữ tiền giúp bạn, nên các bước kiểm tra ở trên là phần việc của bạn."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "So sánh tin rao trong mục Điện tử",
+              "text": "Tìm cả \"15-cs\" lẫn \"Pavilion 15\" trong [mục Điện tử](/c/electronics), vì mỗi người bán viết tên máy một kiểu."
+            },
+            {
+              "title": "Nhắn người bán ba câu hỏi",
+              "text": "Xin ảnh tem, hỏi loại và dung lượng ổ cứng, hỏi pin đã thay chưa và thay khi nào. Chỉ chốt giá khi câu trả lời khớp với tin rao."
+            },
+            {
+              "title": "Hẹn gặp ở nơi thử được máy",
+              "text": "Chọn quán cà phê hoặc nơi công cộng có ổ điện, mang theo USB và bật điểm phát Wi-Fi trên điện thoại, rồi làm lần lượt các bước kiểm tra. [Trang an toàn của eno.vn](/safety) có lưu ý khi gặp người lạ để mua bán."
+            },
+            {
+              "title": "Thử xong mới trả tiền, và giữ lại đoạn chat",
+              "text": "Trao đổi trong khung chat eno.vn để những gì người bán cam kết đều có bằng chữ."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Muốn bán lại máy thì làm ngược lại: [đăng tin](/post) kèm sẵn ảnh tem để người mua đỡ phải hỏi."
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Cấu hình xuất xưởng đầy đủ của từng mã sản phẩm 15-cs1: trang hỗ trợ của HP tra theo mã sản phẩm, còn tài liệu bảo trì của HP mô tả linh kiện bên trong.",
+            "Máy còn bảo hành HP hay không: tra số serial trên trang hỗ trợ của HP hoặc hỏi tổng đài HP.",
+            "Chọn giữa HP và hãng khác khi mua laptop cũ: xem [nên mua laptop cũ HP hay Lenovo](/huong-dan/nen-mua-laptop-cu-hp-hay-lenovo)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "HP Pavilion 15-cs1xxx là máy gì?",
+      "a": "HP Pavilion 15-cs1xxx là dòng laptop phổ thông 15,6 inch của HP, dùng chip Intel thế hệ 8 Whiskey Lake. Theo Notebookcheck, tính đến tháng 11/2026, chip chủ yếu là Core i5-8265U hoặc Core i7-8565U, kèm card MX150, GTX 1050 hoặc GTX 1050 Ti tùy bản. \"xxx\" là phần còn lại của mã máy, ví dụ 15-cs1000ns, và tem dưới đáy máy cho biết chính xác cấu hình."
+    },
+    {
+      "q": "Chữ xxx trong HP Pavilion 15-cs1xxx nghĩa là gì?",
+      "a": "Chữ xxx trong HP Pavilion 15-cs1xxx là ký hiệu thay cho phần còn lại của mã máy, ví dụ 15-cs1000ns hay 15-cs1000tx. Mã đầy đủ quyết định chip, card đồ họa, ổ cứng và pin của máy lúc xuất xưởng, còn mấy chữ cuối cho biết thị trường bán ra. Tên model và mã sản phẩm in trên tem dưới đáy máy xác định chính xác chiếc máy đó."
+    },
+    {
+      "q": "HP Pavilion 15-cs1xxx có card rời không?",
+      "a": "Trang tổng hợp dòng 15-cs của Notebookcheck chỉ liệt kê các bản HP Pavilion 15-cs1xxx có card rời NVIDIA GeForce MX150, GTX 1050 hoặc GTX 1050 Ti. Chưa nguồn nào bài này đọc cho thấy bản cs1 chỉ có Intel UHD 620, còn đời cs0 và cs2 thì có bản như vậy. Khi mua HP Pavilion 15-cs1xxx cũ, hãy mở Device Manager > Display adapters trên chính chiếc máy để xem card thật, thay vì tin vào mã máy."
+    },
+    {
+      "q": "HP Pavilion 15-cs1xxx có lên Windows 11 được không?",
+      "a": "HP Pavilion 15-cs1xxx dùng chip Intel Core thế hệ 8, và danh sách chip Intel hỗ trợ Windows 11 của Microsoft có Core i3, i5, i7 thế hệ 8. Microsoft đã ngừng hỗ trợ Windows 10 từ ngày 14/10/2025, nên khi mua máy cũ, hãy hỏi người bán máy đã chạy Windows 11 bản quyền đã kích hoạt chưa."
+    },
+    {
+      "q": "Pin HP Pavilion 15-cs1xxx dùng được bao lâu?",
+      "a": "Thời lượng pin HP Pavilion 15-cs1xxx tùy máy dùng loại pin nào và đã chai bao nhiêu. Notebookcheck ghi bản 15-cs1000ns dùng pin 68 Wh, còn bản 15-cs1960nd dùng pin 41 Wh. Với máy cũ, hãy gõ powercfg /batteryreport trong Command Prompt rồi so dung lượng sạc đầy hiện tại với dung lượng thiết kế."
+    },
+    {
+      "q": "Laptop HP Pavilion 15-cs hay bị lỗi gì?",
+      "a": "Với HP Pavilion 15-cs0012cl, mẫu anh em gần của dòng cs1, iFixit cho biết lỗi được báo nhiều nhất là ổ cứng cơ, thường có dấu hiệu kêu lách cách hoặc rè rè, và nhiều người khuyên thay bằng SSD. Khi mua HP Pavilion 15-cs cũ, hãy xem máy dùng ổ gì và chạy CrystalDiskInfo để đọc tình trạng sức khỏe ổ."
+    },
+    {
+      "q": "HP Pavilion 15-cs1xxx cũ có RAM và ổ cứng bao nhiêu?",
+      "a": "RAM và ổ cứng của HP Pavilion 15-cs1xxx khác nhau tùy máy. Notebookcheck ghi bản 15-cs1000ns có 12GB RAM và SSD NVMe 256GB, bản 15-cs1960nd có 8GB và SSD 128GB, còn một máy bán tại Việt Nam có ổ HDD 1TB. Nhiều người đã nâng RAM hoặc thay SSD, nên hãy xem trong Windows máy đang có gì thực tế."
+    },
+    {
+      "q": "Mua HP Pavilion 15-cs cũ giá bao nhiêu?",
+      "a": "Giá HP Pavilion 15-cs cũ phụ thuộc đời chip, có card rời NVIDIA hay không, có SSD hay không và có bảo hành cửa hàng hay không. Bảng giá trong bài tổng hợp giá rao trên Chợ Tốt và tại Điện Thoại Vui ngày 27/11/2026. Phần lớn tin rao không ghi máy là cs1 hay đời khác, nên hãy xem tem trước khi so giá."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Maintenance and Service Guide: HP Pavilion 15 Laptop PC (L19436-004)",
+      "publisher": "HP (iFixit lưu trữ)",
+      "url": "https://www.ifixit.com/Document/H5dDwh6GO2YqYalK"
+    },
+    {
+      "title": "Windows 11 supported Intel processors",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-supported-intel-processors"
+    },
+    {
+      "title": "End of support for Windows 10, Windows 8.1, and Windows 7",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/windows/end-of-support"
+    },
+    {
+      "title": "HP Pavilion 15-cs Series",
+      "publisher": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/HP-Pavilion-15-cs-Series.443467.0.html"
+    },
+    {
+      "title": "HP Pavilion 15-cs1000ns",
+      "publisher": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/HP-Pavilion-15-cs1000ns.380866.0.html"
+    },
+    {
+      "title": "HP Pavilion 15-cs1960nd",
+      "publisher": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/HP-Pavilion-15-cs1960nd.484717.0.html"
+    },
+    {
+      "title": "HP Pavilion 15-cs0012cl",
+      "publisher": "iFixit",
+      "url": "https://www.ifixit.com/Device/HP_Pavilion_15-cs0012cl"
+    },
+    {
+      "title": "Có nên mua laptop HP Pavilion 15 cũ? Chia sẻ cách chọn",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/hoi-dap/co-nen-mua-laptop-hp-pavilion-15-cu-chia-se-cach-1480281"
+    },
+    {
+      "title": "Laptop HP Pavilion 15 đã qua sử dụng, giá từ 5 triệu đến 10 triệu",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-laptop-hp-pavilion-15-cu-gia-tu-5-trieu-den-10-trieu-sf83IaNUYzLQUb"
+    },
+    {
+      "title": "Laptop HP Pavilion 15-CS3011TU 8QN96PA cũ đẹp",
+      "publisher": "Điện Thoại Vui",
+      "url": "https://dienthoaivui.com.vn/laptop-hp-pavilion-15-cs3011tu-8qn96pa-cu-dep"
+    },
+    {
+      "title": "HP Pavilion 15 (CS1xxx) i5-8265U/8GB/1TB/MX130/Win10",
+      "publisher": "Laptop Cũ Bình Dương",
+      "url": "https://laptopcubinhduong.vn/hp-pavilion-15-cs1xxx-i5-8265u/"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "f41c24374944b1445a1ccb5773afa71946c4544c29d22ab0f63a0141f586cfa4",
+      "w": 1672,
+      "h": 941,
+      "alt": "Máy tính xách tay được bao quanh bởi nhãn mặt đáy qua kính lúp, biểu tượng pin, ổ lưu trữ và chip.",
+      "caption": "Những điểm cần kiểm tra trước khi mua HP Pavilion 15-cs1xxx cũ."
+    },
+    "figures": [
+      {
+        "id": "1a1e55a026edc45bcff2030b162eb1e14b42ae583c456f180f00782aaaf2ef78",
+        "w": 1448,
+        "h": 1086,
+        "after": "cach-xac-dinh-dung-ma-may",
+        "alt": "Kính lúp làm nổi bật nhãn trống ở mặt đáy máy tính cạnh điện thoại hiển thị hình minh họa cùng mặt đáy.",
+        "caption": "Xin ảnh nhãn máy để xác nhận đầy đủ hậu tố model."
+      },
+      {
+        "id": "8ad2541e2e1fef4ffbc0a454000685b76c2de4e02f7d212d641a96bda97df15c",
+        "w": 1448,
+        "h": 1086,
+        "after": "kiem-tra-may-truc-tiep",
+        "alt": "Một bàn tay thử bàn phím máy tính bên cạnh các hình minh họa chi tiết bản lề, pin và cổng kết nối.",
+        "caption": "Kiểm tra trực tiếp máy tính cũ trước khi thanh toán."
+      }
+    ]
+  }
+}

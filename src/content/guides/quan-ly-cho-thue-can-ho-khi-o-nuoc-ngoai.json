@@ -1,0 +1,393 @@
+{
+  "slug": "quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai",
+  "title": "Cho thuê căn hộ ở Việt Nam khi sống ở nước ngoài (2026)",
+  "description": "Cho thuê căn hộ ở Việt Nam khi ở nước ngoài: thông báo UBND phường trước và sau mỗi hợp đồng, ngưỡng thuế 2026, hạn mẫu 01/BĐS và mức phạt.",
+  "h1": "Quản lý, cho thuê căn hộ ở Việt Nam khi đang ở nước ngoài: thông báo, thuế và ai lo việc gì",
+  "eyebrow": "Sở hữu và cho thuê",
+  "intro": "Được: người nước ngoài sở hữu căn hộ ở Việt Nam có thể cho thuê khi đang ở nước ngoài, qua người đại diện, nhưng phải báo UBND phường trước mỗi hợp đồng và trong 15 ngày sau khi hợp đồng kết thúc. Từ 1/1/2026, chủ nhà tự khai, tự nộp thuế cho thuê và vẫn phải kê khai doanh thu kể cả khi không phát sinh thuế.",
+  "keyPoints": [
+    "Trước khi ký mỗi hợp đồng thuê, chủ nhà là cá nhân nước ngoài gửi thông báo bằng văn bản cho **UBND cấp xã, phường nơi có căn hộ**, và gửi thêm thông báo trong vòng **15 ngày** sau khi hợp đồng kết thúc (Luật sư Việt Nam, tháng 7/2025).",
+    "Bỏ sót một trong hai thông báo cho UBND phường, cá nhân nước ngoài có thể bị phạt {{vnd:20000000-30000000}} theo khoản 2 Điều 54 [Nghị định 339/2026/NĐ-CP](https://luatnguyen.vn/van-ban-phap-luat/nghi-dinh-339-2026-nd-cp-ban-hanh-ngay-26-thang-8-nam-2026-nghi-dinh-quy-dinh-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-xay-dung-quan-ly-cong-trinh-ha-tang-ky-thuat-quan-ly-phat-trien-nha-kinh-doanh-bat-dong-san-3916.html). Khung {{vnd:30000000-50000000}} ở khoản 3 dành cho lỗi về sở hữu nhà.",
+    "Từ 1/1/2026, doanh thu cho thuê từ {{vnd:1000000000}} một năm trở xuống không phải nộp thuế GTGT và thuế TNCN (Nghị định 141/2026/NĐ-CP), nhưng vẫn phải nộp mẫu 01/BĐS, chậm nhất 31/1 năm sau.",
+    "Ở TP.HCM, cho khách du lịch thuê từ 30 ngày trở xuống phải đăng ký như một chỗ nghỉ du lịch (Quyết định 19/2026/QĐ-UBND, hiệu lực từ 25/4/2026).",
+    "Dự thảo sửa Luật Nhà ở công bố ngày 13/9/2026 vẫn cho người nước ngoài sở hữu căn hộ chung cư, giữ trần **30%** số căn mỗi tòa nhà và thời hạn tối đa **50 năm**, được gia hạn một lần (The Star, tháng 10/2026). Dự thảo chưa phải là luật."
+  ],
+  "sections": [
+    {
+      "id": "o-nuoc-ngoai-co-duoc-cho-thue-can-ho-o-viet-nam-khong",
+      "title": "Đang ở nước ngoài có được cho thuê căn hộ ở Việt Nam không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Được. Cá nhân nước ngoài sở hữu căn hộ ở Việt Nam được cho thuê căn hộ đó, và không có quy định nào buộc chủ nhà phải có mặt ở Việt Nam trong thời gian cho thuê. Điều pháp luật đòi hỏi là giấy tờ đúng hạn: **thông báo bằng văn bản cho UBND cấp xã** trước và sau mỗi hợp đồng, kê khai doanh thu với cơ quan thuế, và nộp thuế nếu doanh thu vượt ngưỡng."
+        },
+        {
+          "type": "p",
+          "text": "Thông báo cho thuê nhà là một văn bản ngắn chủ nhà gửi **UBND xã, phường nơi có căn hộ**. Theo [Luật sư Việt Nam](https://lsvn.vn/ca-nhan-nuoc-ngoai-muon-cho-thue-nha-o-tai-viet-nam-thi-can-phai-lam-gi-a160585.html), tính đến tháng 7/2025, nơi nhận thông báo là UBND cấp xã, thay cho cơ quan quản lý nhà ở cấp huyện như trước đây. "
+        },
+        {
+          "type": "p",
+          "text": "Người thuê và môi giới vẫn quen gọi tên cũ như “Quận 2 / Thảo Điền”, “Quận 7 (Phú Mỹ Hưng)”, “Bình Thạnh”. Từ 1/7/2025 không còn cấp quận, địa chỉ chính thức ở TP.HCM dùng tên phường mới, nên hãy gửi thông báo cho đúng UBND phường ghi trên địa chỉ hiện tại của căn hộ."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Bài này không thay cho tư vấn pháp lý, thuế",
+          "text": "Bài này tóm tắt quy định đã công bố, không phải tư vấn pháp lý hay thuế. Với trường hợp phức tạp như sở hữu nhiều căn, chủ sở hữu là công ty hoặc doanh thu vượt ngưỡng chịu thuế, hãy hỏi UBND phường, cơ quan thuế nơi có căn hộ hoặc luật sư tại Việt Nam. Cơ quan có thẩm quyền là bên quyết định cuối cùng."
+        }
+      ]
+    },
+    {
+      "id": "thu-tuc-truoc-va-sau-moi-hop-dong-cho-thue",
+      "title": "Cho thuê căn hộ: làm gì trước và sau mỗi hợp đồng?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mỗi hợp đồng thuê kéo theo hai thông báo cho UBND phường và phần kê khai thuế. Người đại diện ở Việt Nam có thể làm tất cả thay bạn, miễn là giấy ủy quyền ghi rõ."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Ủy quyền cho một người ở Việt Nam",
+              "text": "Lập giấy ủy quyền bằng văn bản cho công ty quản lý, môi giới hoặc người thân, ghi rõ phạm vi: ký hợp đồng thuê, gửi các thông báo và kê khai thuế. Theo [Vietnam Briefing](https://vietnam-briefing.com/news/rental-property-foreigners-tax-obligations-vietnam.html), tính đến tháng 9/2026, người đại diện có giấy ủy quyền **được công chứng** có thể thay bạn lấy mã số thuế của căn hộ. Nếu ký ở nước ngoài, giấy ủy quyền phải được lãnh sự quán Việt Nam hợp pháp hóa rồi công chứng tại Việt Nam. Hãy hỏi đại sứ quán hoặc lãnh sự quán Việt Nam nơi bạn sống cần những gì."
+            },
+            {
+              "title": "Gửi thông báo cho thuê trước khi ký",
+              "text": "Thông báo gửi UBND phường trước khi ký hợp đồng. Theo [Luật sư Việt Nam](https://lsvn.vn/ca-nhan-nuoc-ngoai-muon-cho-thue-nha-o-tai-viet-nam-thi-can-phai-lam-gi-a160585.html) (tháng 7/2025), thông báo ghi họ tên chủ sở hữu, địa chỉ nhà cho thuê, thời hạn thuê, số và ngày cấp giấy chứng nhận quyền sở hữu, mục đích sử dụng nhà, kèm bản sao giấy chứng nhận."
+            },
+            {
+              "title": "Ký hợp đồng và chốt tài khoản nhận tiền thuê",
+              "text": "Ghi trong hợp đồng tài khoản ngân hàng hoặc ví điện tử nhận tiền thuê, vì mẫu 01/BĐS cũng hỏi thông tin này. Về hợp đồng, tiền cọc và giá thuê khi cho người nước ngoài thuê, xem [cho người nước ngoài thuê căn hộ TP.HCM](/huong-dan/cho-thue-can-ho-nguoi-nuoc-ngoai-tphcm)."
+            },
+            {
+              "title": "Kê khai doanh thu và nộp thuế",
+              "text": "Nộp mẫu 01/BĐS một lần mỗi năm, chậm nhất 31/1 năm sau, hoặc hai lần: chậm nhất 31/7 và 31/1. Nếu doanh thu vượt ngưỡng, khai và nộp thuế theo cùng các hạn này (xem phần thuế bên dưới)."
+            },
+            {
+              "title": "Báo UBND phường khi hợp đồng kết thúc",
+              "text": "Gửi văn bản thông báo chấm dứt hợp đồng cho chính UBND phường đó, chậm nhất **15 ngày** sau ngày hợp đồng kết thúc."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Nghĩa vụ của chủ nhà là cá nhân nước ngoài với mỗi hợp đồng cho thuê căn hộ. Nguồn: Luật sư Việt Nam (7/2025), Nhân Dân (6/2026) và Nghị định 339/2026/NĐ-CP Điều 54 (đọc ngày 29/11/2026).",
+          "headers": [
+            "Việc phải làm",
+            "Gửi cho",
+            "Hạn",
+            "Nếu bỏ sót"
+          ],
+          "rows": [
+            [
+              "Thông báo cho thuê nhà",
+              "UBND xã, phường nơi có căn hộ",
+              "Trước khi ký hợp đồng",
+              "Phạt {{vnd:20000000-30000000}} (khoản 2 Điều 54) và vẫn phải gửi thông báo"
+            ],
+            [
+              "Kê khai doanh thu, nộp thuế (mẫu 01/BĐS)",
+              "Cơ quan thuế nơi có căn hộ",
+              "31/1 năm sau, hoặc 31/7 và 31/1",
+              "Hỏi cơ quan thuế"
+            ],
+            [
+              "Thông báo chấm dứt hợp đồng",
+              "Cùng UBND xã, phường",
+              "Trong 15 ngày sau ngày kết thúc",
+              "Phạt {{vnd:20000000-30000000}} (khoản 2 Điều 54) và vẫn phải gửi thông báo"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Không thông báo cho thuê nhà bị phạt bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Cá nhân nước ngoài bỏ sót thông báo cho thuê hoặc thông báo chấm dứt hợp đồng có thể bị phạt {{vnd:20000000-30000000}} theo khoản 2 Điều 54 [Nghị định 339/2026/NĐ-CP](https://luatnguyen.vn/van-ban-phap-luat/nghi-dinh-339-2026-nd-cp-ban-hanh-ngay-26-thang-8-nam-2026-nghi-dinh-quy-dinh-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-xay-dung-quan-ly-cong-trinh-ha-tang-ky-thuat-quan-ly-phat-trien-nha-kinh-doanh-bat-dong-san-3916.html), và vẫn phải gửi thông báo còn thiếu. Phần lớn mức phạt trong nghị định đặt cho tổ chức, cá nhân chịu một nửa, nhưng điểm b khoản 4 Điều 5 ghi khoản 1, 2, 3 Điều 54 là mức phạt đặt cho cá nhân, nên đây đúng là mức bạn có thể phải chịu. Theo [Tuoi Tre News](https://news.tuoitre.vn/expats-in-vietnam-face-fines-of-up-to-1920-for-housing-violations-103260907140909637.htm) ngày 7/9/2026, con số “tới 1.920 USD” trong tiêu đề là mức cao nhất của khung ở khoản 3 Điều 54 (lỗi về sở hữu nhà), không phải mức phạt khi bỏ sót thông báo cho thuê. Baker McKenzie nêu cùng khung phạt thông báo như nghị định."
+        },
+        {
+          "type": "table",
+          "caption": "Mức phạt cá nhân là chủ nhà theo Điều 54 Nghị định 339/2026/NĐ-CP (đọc văn bản ngày 29/11/2026).",
+          "headers": [
+            "Lỗi",
+            "Điều khoản",
+            "Mức phạt",
+            "Sau đó phải làm gì"
+          ],
+          "rows": [
+            [
+              "Sử dụng nhà ở sai mục đích",
+              "Khoản 1 Điều 54",
+              "{{vnd:20000000-30000000}}",
+              "Sử dụng đúng mục đích"
+            ],
+            [
+              "Cá nhân nước ngoài không thông báo bằng văn bản trước khi cho thuê, hoặc sau khi chấm dứt hợp đồng thuê",
+              "Khoản 2 Điều 54",
+              "{{vnd:20000000-30000000}}",
+              "Gửi thông báo còn thiếu"
+            ],
+            [
+              "Sở hữu nhà khi không thuộc đối tượng, hoặc không đủ điều kiện sở hữu",
+              "Điểm a, b khoản 3 Điều 54",
+              "{{vnd:30000000-50000000}}",
+              "Trả lại nhà cho bên bán, bên bán hoàn lại tiền đã nhận"
+            ],
+            [
+              "Thanh toán tiền mua nhà không qua tổ chức tín dụng hoặc chi nhánh ngân hàng nước ngoài tại Việt Nam, hoặc nộp hồ sơ gia hạn thời hạn sở hữu nhà trễ hạn",
+              "Điểm c, d khoản 3 Điều 54",
+              "{{vnd:30000000-50000000}}",
+              "Điểm c: thanh toán đúng quy định phần còn lại. Điểm d: hỏi cơ quan quản lý nhà ở"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o-nuoc-ngoai-cho-thue-nha-co-phai-dong-thue-khong",
+      "title": "Ở nước ngoài cho thuê nhà ở Việt Nam có phải đóng thuế không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có. Tiền thuê căn hộ ở Việt Nam chịu thuế tại Việt Nam dù chủ nhà sống ở đâu. Theo [Vietnam Briefing](https://vietnam-briefing.com/news/rental-property-foreigners-tax-obligations-vietnam.html), tính đến tháng 9/2026, chủ nhà nước ngoài, dù sống ở Việt Nam hay ở nước ngoài, áp dụng quy định thuế cho thuê như chủ nhà là công dân Việt Nam."
+        },
+        {
+          "type": "p",
+          "text": "Theo [Nhân Dân](https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html), tính đến tháng 6/2026, từ 1/1/2026 hoạt động cho thuê nhà áp dụng cơ chế tự khai, tự nộp. Cá nhân có doanh thu cho thuê từ {{vnd:1000000000}} một năm trở xuống không chịu thuế GTGT và thuế TNCN theo Nghị định 141/2026/NĐ-CP, nhưng vẫn phải khai doanh thu cùng tài khoản hoặc ví điện tử nhận tiền thuê. Theo [Báo Lâm Đồng](https://baolamdong.vn/thue-cho-thue-bat-dong-san-nang-nguong-mien-thue-len-1-ty-dong-moi-nam-tu-2026-439953.html) (tháng 5/2026), ngưỡng này áp dụng từ 1/1/2026, nâng từ {{vnd:500000000}} một năm; nhiều bài cũ vẫn ghi mức thấp hơn. Nếu đã nộp thuế cho tiền thuê năm 2026 nằm dưới ngưỡng mới, hãy hỏi cơ quan thuế cách xử lý khoản đã nộp."
+        },
+        {
+          "type": "table",
+          "caption": "Thuế cho thuê nhà của cá nhân ở Việt Nam năm 2026. Nguồn: Nhân Dân (6/2026) về ngưỡng và kê khai; Vietnam Briefing (9/2026, đọc ngày 29/11/2026) về cách tính.",
+          "headers": [
+            "Doanh thu cho thuê một năm",
+            "Thuế GTGT",
+            "Thuế TNCN",
+            "Phải nộp gì"
+          ],
+          "rows": [
+            [
+              "Đến {{vnd:1000000000}}",
+              "Không",
+              "Không",
+              "Mẫu 01/BĐS, kèm tài khoản hoặc ví điện tử nhận tiền thuê"
+            ],
+            [
+              "Trên {{vnd:1000000000}}",
+              "5% trên toàn bộ doanh thu",
+              "5% trên phần vượt {{vnd:1000000000}}",
+              "Khai và nộp thuế, cùng các hạn như mẫu 01/BĐS"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vietnam Briefing có ví dụ: với tiền thuê {{vnd:1200000000}} một năm, thuế GTGT là {{vnd:60000000}} và thuế TNCN là {{vnd:10000000}}. Mức thuế TNCN 20% cố định mà nhiều người nghe nói chỉ áp dụng cho thu nhập từ tiền lương, tiền công và hợp đồng dịch vụ, không áp dụng cho tiền cho thuê nhà."
+        },
+        {
+          "type": "h3",
+          "text": "Đang ở nước ngoài có kê khai doanh thu được không?"
+        },
+        {
+          "type": "p",
+          "text": "Được, vì mẫu 01/BĐS nộp trực tuyến. Theo Nhân Dân (tháng 6/2026), việc khai nộp qua ứng dụng eTax Mobile hoặc cổng dichvucong.gdt.gov.vn. Mẫu 01/BĐS ban hành kèm Thông tư 50/2026/TT-BTC. Có từ hai căn cho thuê trở lên thì kèm bảng kê mẫu 01/BK-BĐS (Thông tư 18/2026/TT-BTC)."
+        },
+        {
+          "type": "h3",
+          "text": "Nước bạn đang sống có đánh thuế tiền thuê nữa không?"
+        },
+        {
+          "type": "p",
+          "text": "Có thể. Theo Vietnam Briefing, Việt Nam có khoảng 80 hiệp định tránh đánh thuế hai lần, theo đó tiền thuê bất động sản thường bị đánh thuế tại Việt Nam. Nước bạn đang sống có thể cho khấu trừ phần thuế TNCN đã nộp ở Việt Nam, nhưng thường không tính thuế GTGT. Hỏi chuyên gia thuế ở nước bạn sống về trường hợp của mình."
+        }
+      ]
+    },
+    {
+      "id": "ai-trong-coi-can-ho-khi-ban-o-nuoc-ngoai",
+      "title": "Ai trông coi căn hộ ở Việt Nam khi bạn không có mặt?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phải có người ở thành phố dẫn khách xem nhà, giao chìa khóa, lo sửa chữa và nộp thông báo đúng hạn. Chủ nhà thường chọn một trong ba kiểu người lo việc, và mỗi người chỉ làm được những gì giấy ủy quyền cho phép."
+        },
+        {
+          "type": "table",
+          "caption": "Các cách quản lý căn hộ ở Việt Nam từ nước ngoài. Phí và phạm vi dịch vụ khác nhau tùy bên, nên yêu cầu ghi bằng văn bản.",
+          "headers": [
+            "Ai",
+            "Thường lo",
+            "Cần lưu ý"
+          ],
+          "rows": [
+            [
+              "Công ty quản lý cho thuê",
+              "Tìm khách, thu tiền, sửa chữa, bàn giao, thường cả thông báo và kê khai",
+              "Hỏi rõ phí đã gồm những thông báo, kê khai nào và ghi vào hợp đồng"
+            ],
+            [
+              "Môi giới (chỉ tìm khách)",
+              "Dẫn khách xem nhà và ký hợp đồng",
+              "Sau khi khách dọn vào, thông báo phường, kê khai doanh thu và sửa chữa vẫn là việc của bạn"
+            ],
+            [
+              "Người thân hoặc bạn bè",
+              "Tùy thỏa thuận",
+              "Cần giấy ủy quyền mà phường, cơ quan thuế và tòa nhà chấp nhận"
+            ]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ghi các hạn vào thỏa thuận**: thông báo UBND phường trước mỗi hợp đồng, thông báo trong 15 ngày sau khi hợp đồng kết thúc, và 31/1 (thêm 31/7 nếu khai hai lần) cho mẫu 01/BĐS. Tiền phạt vì thông báo trễ là của chủ nhà, không phải người đại diện.",
+            "**Cho tiền thuê chuyển vào tài khoản đứng tên bạn**, và dùng đúng tài khoản đó khi khai mẫu 01/BĐS.",
+            "**Giữ bản sao mọi giấy tờ đã nộp**: thông báo có xác nhận đã nhận, tờ khai doanh thu và hợp đồng thuê. Nếu đổi người đại diện, bạn vẫn chứng minh được đã nộp gì, khi nào.",
+            "**Cho thuê có nội thất**: cần mua hoặc thay đồ giữa hai lượt khách thì xem [đồ nội thất, gia dụng trên eno.vn](/c/furniture-appliances) và [hướng dẫn mua đồ cũ ở TP.HCM](/secondhand-furniture-ho-chi-minh-city) (tiếng Anh)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Để định giá cho thuê dài hạn ở TP.HCM, [Chỉ số giá thuê TP.HCM của eno.vn](/hcmc-rent-index) cho biết giá chào thuê trung vị theo quận và loại nhà, tính trên các căn đăng trên eno.vn; trang chỉ số ghi nguồn của từng đợt số liệu. Bài [giá thuê nhà TP.HCM theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan) và [cho người nước ngoài thuê nhà ở TP.HCM](/huong-dan/cho-nguoi-nuoc-ngoai-thue-nha-tphcm) nói về những gì khách thuê nước ngoài mong đợi."
+        }
+      ]
+    },
+    {
+      "id": "cho-thue-ngan-ngay-airbnb-khi-o-nuoc-ngoai",
+      "title": "Có được cho thuê căn hộ ngắn ngày, kiểu Airbnb, khi ở nước ngoài?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ở TP.HCM, cho khách du lịch thuê căn hộ chung cư từ 30 ngày trở xuống là cho thuê ngắn ngày phải đăng ký như một chỗ nghỉ du lịch, không phải cho thuê nhà thông thường. Theo [Baker McKenzie](https://www.bakermckenzie.com/en/insight/publications/2026/09/vietnam-new-guidelines-on-tourist-apartment-leasing) (tháng 9/2026), quy định này nằm trong Quyết định 19/2026/QĐ-UBND do UBND TP.HCM ban hành ngày 11/4/2026, có hiệu lực từ 25/4/2026."
+        },
+        {
+          "type": "p",
+          "text": "Theo Quyết định 19, việc cho thuê ngắn ngày phải đăng ký như một chỗ nghỉ du lịch và vận hành theo pháp luật về du lịch. Vì vậy cho thuê ngắn ngày từ nước ngoài khó hơn nhiều so với cho thuê vài tháng. Hãy xem cả nội quy tòa nhà: hội nghị nhà chung cư quyết định cách dùng phần sở hữu chung."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Quy chế tòa nhà là chuyện riêng",
+          "text": "Khoản 1 Điều 54 Nghị định 339/2026/NĐ-CP phạt cá nhân là chủ nhà {{vnd:20000000-30000000}} nếu dùng nhà ở sai mục đích. Cách đón khách mà người đại diện thấy ổn vẫn có thể trái công năng đã được phê duyệt của tòa nhà. Hỏi ban quản lý bằng văn bản trước khi đăng căn hộ cho thuê ngắn ngày."
+        }
+      ]
+    },
+    {
+      "id": "quy-dinh-so-huu-nha-cua-nguoi-nuoc-ngoai-sap-thay-doi",
+      "title": "Quy định người nước ngoài sở hữu nhà ở Việt Nam sắp thay đổi gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Luật Nhà ở đang được soạn sửa đổi, và dự thảo chưa phải là luật. Theo [The Star](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/10/02/vietnam-considers-limiting-foreign-home-ownership-to-apartments) ngày 2/10/2026, dự thảo công bố ngày 13/9/2026 cho người nước ngoài sở hữu căn hộ chung cư nhưng bỏ quyền sở hữu nhà ở riêng lẻ."
+        },
+        {
+          "type": "p",
+          "text": "Cũng theo bài báo, dự thảo giữ mức trần người nước ngoài sở hữu tối đa 30% số căn hộ trong mỗi tòa nhà, và thời hạn sở hữu tối đa 50 năm kể từ ngày cấp giấy chứng nhận, được gia hạn một lần thêm tối đa 50 năm, tùy thời hạn sử dụng còn lại của tòa nhà. Hãy kiểm tra thời hạn ghi trên giấy chứng nhận của bạn, vì nộp hồ sơ gia hạn trễ bị phạt theo điểm d khoản 3 Điều 54 (bảng phạt ở trên). Nếu định bán thay vì cho thuê, xem [bán đồ, thanh lý trước khi rời Việt Nam](/selling-up-before-you-leave-vietnam) (tiếng Anh)."
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Sở hữu qua công ty**: chủ sở hữu là công ty có quy định kê khai và thuế khác. Hỏi luật sư hoặc chuyên gia thuế tại Việt Nam.",
+            "**Cho thuê ngắn ngày ngoài TP.HCM**: Quyết định 19/2026/QĐ-UBND là quy định của TP.HCM. Ở Hà Nội, Đà Nẵng hay nơi khác, hỏi UBND địa phương.",
+            "**Thủ tục phía khách thuê**: xem nhà, hợp đồng, hóa đơn điện nước từ góc nhìn người thuê nằm trong [hướng dẫn thuê căn hộ cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) (tiếng Anh)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Người nước ngoài đang ở nước ngoài có được cho thuê căn hộ ở Việt Nam không?",
+      "a": "Được. Cá nhân nước ngoài sở hữu căn hộ ở Việt Nam có thể cho thuê khi đang sống ở nước ngoài, thường qua công ty quản lý hoặc người thân có giấy ủy quyền. Trước khi ký mỗi hợp đồng thuê, chủ nhà phải gửi thông báo bằng văn bản cho UBND xã, phường nơi có căn hộ, và gửi thêm thông báo trong 15 ngày sau khi hợp đồng kết thúc, theo Luật sư Việt Nam (tháng 7/2025)."
+    },
+    {
+      "q": "Ở nước ngoài cho thuê nhà ở Việt Nam có phải đóng thuế không?",
+      "a": "Có. Tiền cho thuê căn hộ ở Việt Nam chịu thuế tại Việt Nam dù chủ nhà sống ở đâu, và chủ nhà nước ngoài áp dụng quy định như công dân Việt Nam, theo Vietnam Briefing (tháng 9/2026). Từ 1/1/2026, doanh thu cho thuê không vượt ngưỡng của Nghị định 141/2026/NĐ-CP thì không phải nộp thuế GTGT và thuế TNCN, nhưng chủ nhà vẫn phải kê khai doanh thu theo mẫu 01/BĐS."
+    },
+    {
+      "q": "Không thông báo cho thuê nhà bị phạt bao nhiêu?",
+      "a": "Theo khoản 2 Điều 54 Nghị định 339/2026/NĐ-CP, có hiệu lực từ 26/8/2026, cá nhân nước ngoài là chủ nhà bị phạt tiền nếu không thông báo bằng văn bản trước khi cho thuê nhà hoặc sau khi chấm dứt hợp đồng thuê. Mức phạt cụ thể nằm trong bảng phạt ở phần thủ tục bên trên. Khung phạt cao hơn ở khoản 3 dành cho lỗi về sở hữu nhà. Sau khi bị phạt, chủ nhà vẫn phải gửi thông báo còn thiếu."
+    },
+    {
+      "q": "Hạn kê khai thuế cho thuê nhà năm 2026 là khi nào?",
+      "a": "Chủ nhà nộp thông báo doanh thu cho thuê theo mẫu 01/BĐS một lần mỗi năm, chậm nhất ngày 31/1 năm sau, hoặc hai lần: chậm nhất 31/7 của năm tính thuế và 31/1 năm sau, theo báo Nhân Dân (tháng 6/2026). Chủ nhà có doanh thu vượt ngưỡng chịu thuế nộp thuế theo cùng các hạn này. Việc kê khai làm trực tuyến qua ứng dụng eTax Mobile hoặc cổng dichvucong.gdt.gov.vn."
+    },
+    {
+      "q": "Cho thuê căn hộ kiểu Airbnb ở TP.HCM khi ở nước ngoài có được không?",
+      "a": "Ở TP.HCM, cho khách du lịch thuê căn hộ chung cư từ 30 ngày trở xuống là cho thuê ngắn ngày phải đăng ký như chỗ nghỉ du lịch theo Quyết định 19/2026/QĐ-UBND, có hiệu lực từ 25/4/2026, theo Baker McKenzie. Việc cho thuê này phải đăng ký như chỗ nghỉ du lịch và vận hành theo pháp luật về du lịch. Vì vậy cho thuê ngắn ngày từ nước ngoài khó hơn nhiều so với cho thuê dài hạn."
+    },
+    {
+      "q": "Người nước ngoài cho thuê nhà thì thông báo cho cơ quan nào?",
+      "a": "Thông báo cho thuê nhà của cá nhân nước ngoài gửi UBND cấp xã, phường nơi có căn nhà, thay cho cơ quan quản lý nhà ở cấp huyện trước đây, theo Luật sư Việt Nam (tháng 7/2025). Thông báo ghi họ tên chủ sở hữu, địa chỉ nhà, thời hạn thuê, số và ngày cấp giấy chứng nhận quyền sở hữu, mục đích sử dụng, kèm bản sao giấy chứng nhận."
+    },
+    {
+      "q": "Người nước ngoài còn được sở hữu căn hộ ở Việt Nam không?",
+      "a": "Còn. Người nước ngoài đủ điều kiện vẫn được sở hữu căn hộ ở Việt Nam. Dự thảo sửa Luật Nhà ở công bố ngày 13/9/2026 sẽ bỏ quyền sở hữu nhà ở riêng lẻ của người nước ngoài nhưng giữ căn hộ chung cư, theo The Star (tháng 10/2026). Dự thảo giữ mức trần 30% số căn hộ mỗi tòa nhà và thời hạn sở hữu tối đa 50 năm, được gia hạn một lần. Dự thảo này chưa phải là luật."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nghị định 339/2026/NĐ-CP quy định xử phạt vi phạm hành chính trong lĩnh vực xây dựng, quản lý công trình hạ tầng kỹ thuật, quản lý, phát triển nhà, kinh doanh bất động sản (toàn văn)",
+      "publisher": "Luật Nguyễn (cơ sở dữ liệu văn bản pháp luật)",
+      "url": "https://luatnguyen.vn/van-ban-phap-luat/nghi-dinh-339-2026-nd-cp-ban-hanh-ngay-26-thang-8-nam-2026-nghi-dinh-quy-dinh-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-xay-dung-quan-ly-cong-trinh-ha-tang-ky-thuat-quan-ly-phat-trien-nha-kinh-doanh-bat-dong-san-3916.html"
+    },
+    {
+      "title": "Cá nhân nước ngoài muốn cho thuê nhà ở tại Việt Nam thì cần phải làm gì?",
+      "publisher": "Luật sư Việt Nam (Liên đoàn Luật sư Việt Nam)",
+      "url": "https://lsvn.vn/ca-nhan-nuoc-ngoai-muon-cho-thue-nha-o-tai-viet-nam-thi-can-phai-lam-gi-a160585.html"
+    },
+    {
+      "title": "Doanh thu cho thuê bất động sản dưới 1 tỷ đồng/năm vẫn phải kê khai",
+      "publisher": "Nhân Dân",
+      "url": "https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html"
+    },
+    {
+      "title": "Tax Obligations for Resident and Non-Resident Property Owners in Vietnam",
+      "publisher": "Vietnam Briefing (Dezan Shira & Associates)",
+      "url": "https://vietnam-briefing.com/news/rental-property-foreigners-tax-obligations-vietnam.html"
+    },
+    {
+      "title": "Vietnam: New guidelines on tourist apartment leasing",
+      "publisher": "Baker McKenzie",
+      "url": "https://www.bakermckenzie.com/en/insight/publications/2026/09/vietnam-new-guidelines-on-tourist-apartment-leasing"
+    },
+    {
+      "title": "Vietnam considers limiting foreign home ownership to apartments",
+      "publisher": "The Star",
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/10/02/vietnam-considers-limiting-foreign-home-ownership-to-apartments"
+    }
+  ],
+  "related": [
+    "banking-and-sending-money-home-from-vietnam",
+    "leaving-vietnam-checklist-for-teachers",
+    "personal-income-tax-for-teachers-in-vietnam",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher"
+  ],
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "e9cf1485acd0826a6fd785bf22e82f94b225ac0cb98c343dab51e3695b75b4d7",
+      "w": 1672,
+      "h": 941,
+      "alt": "Chủ nhà ở xa được nối bằng đường chấm và chìa khóa lớn với người trông coi tại căn hộ có nhiều cây xanh.",
+      "caption": "Quản lý căn hộ tại Việt Nam từ nước ngoài với sự hỗ trợ tại địa phương."
+    },
+    "figures": [
+      {
+        "id": "1d19abf09df03fb08b024da669d2613fd64ba916b7d67f5715adf5d2dde728d5",
+        "w": 1448,
+        "h": 1086,
+        "after": "ai-trong-coi-can-ho-khi-ban-o-nuoc-ngoai",
+        "alt": "Người trông coi trao chìa khóa cho cư dân cạnh hộp dụng cụ, với đường chấm nối đến chủ nhà ở xa.",
+        "caption": "Đại lý hoặc người thân tại địa phương có thể giúp trông coi căn hộ khi chủ nhà ở xa."
+      }
+    ]
+  }
+}

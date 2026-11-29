@@ -1,0 +1,411 @@
+{
+  "slug": "manage-apartment-from-abroad-vietnam",
+  "title": "Managing an apartment in Vietnam from abroad (2026)",
+  "description": "Foreign owners letting a Vietnam apartment from abroad: the ward notice before each lease, the 2026 rental tax threshold, deadlines, fines and short-let rules.",
+  "h1": "Managing your apartment in Vietnam from abroad: notices, tax and who does what",
+  "eyebrow": "Owning and letting",
+  "intro": "Yes. A foreign owner can let and manage an apartment in Vietnam from abroad through a local agent or relative, but must notify the ward People's Committee before each lease and within 15 days after it ends. Rental income is taxed in Vietnam under self-declared rules that have applied since 1 January 2026, and you still file a revenue notice even when no tax is due. In Ho Chi Minh City, lets of up to 30 days count as a tourist accommodation business.",
+  "keyPoints": [
+    "Before you sign each lease, send a written notice to the **People's Committee of the ward or commune** where the apartment is. Send another within **15 days** after the lease ends (Lawyers Vietnam, July 2025).",
+    "Under Article 54(2) of [Decree 339/2026/ND-CP](https://luatnguyen.vn/van-ban-phap-luat/nghi-dinh-339-2026-nd-cp-ban-hanh-ngay-26-thang-8-nam-2026-nghi-dinh-quy-dinh-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-xay-dung-quan-ly-cong-trinh-ha-tang-ky-thuat-quan-ly-phat-trien-nha-kinh-doanh-bat-dong-san-3916.html) (in force since 26 August 2026), a foreign individual owner who skips either notice can be fined {{vnd:20000000-30000000}}. The higher band of {{vnd:30000000-50000000}} in Article 54(3) is for other ownership breaches, not the notices.",
+    "Since 1 January 2026, rental revenue up to {{vnd:1000000000}} a year owes no VAT or personal income tax (Decree 141/2026/ND-CP). Below that you still file Form 01/BĐS, by 31 January of the following year.",
+    "Above the threshold, Vietnam Briefing (September 2026) puts the tax at 5% VAT on all the rent plus 5% personal income tax on the part above the threshold. Foreign owners pay the same as Vietnamese owners.",
+    "In Ho Chi Minh City, letting to tourists for 30 days or less must be registered as a tourist accommodation business (Decision 19/2026/QD-UBND, in force since 25 April 2026)."
+  ],
+  "sections": [
+    {
+      "id": "can-you-manage-an-apartment-in-vietnam-from-abroad",
+      "title": "Can you manage an apartment in Vietnam from abroad?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes. Vietnamese law lets a foreign individual who owns an apartment lease it out, and nothing requires the owner to live in Vietnam while it is let. What the law does require is paperwork that someone has to do on time: **a written notice to the local People's Committee** before each lease and after it ends, a yearly rental revenue notice to the tax office, and tax if your revenue is over the threshold."
+        },
+        {
+          "type": "p",
+          "text": "The notice of lease is the main thing to understand. It is a short letter from the owner to the **commune- or ward-level People's Committee** (Ủy ban nhân dân cấp xã) where the apartment is. According to [Lawyers Vietnam](https://lsvn.vn/ca-nhan-nuoc-ngoai-muon-cho-thue-nha-o-tai-viet-nam-thi-can-phai-lam-gi-a160585.html), as of July 2025, this job used to sit with the district housing office and moved to the ward when districts were abolished."
+        },
+        {
+          "type": "p",
+          "text": "Everyone still uses the old district names: \"District 2 / Thao Dien\", \"District 7 (Phu My Hung)\", \"Binh Thanh\". Since 1 July 2025, though, official addresses in Ho Chi Minh City use ward names, so address the notice to the ward that appears on your apartment's current address."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Not legal or tax advice",
+          "text": "This guide sets out the rules as published. It is not legal or tax advice. For an unusual case, such as several properties, a company owner or a lease above the tax threshold, ask the ward People's Committee, the local tax office or a Vietnamese lawyer."
+        }
+      ]
+    },
+    {
+      "id": "what-to-do-before-and-after-every-lease",
+      "title": "What you have to do before and after every lease in Vietnam",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For each tenancy there are two housing notices and one tax notice, and your agent can do all three for you. Missing a housing notice is fined under Decree 339/2026/ND-CP, in force since 26 August 2026."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Appoint someone in Vietnam",
+              "text": "Give a local agent, property manager or relative a written power of attorney covering the lease, the notices and the tax filings. According to [Vietnam Briefing](https://vietnam-briefing.com/news/rental-property-foreigners-tax-obligations-vietnam.html) (September 2026), an authorised representative with a **notarised** power of attorney can get the property's tax code for you. If you sign it abroad, Vietnam Briefing says it must be legalised by a Vietnamese consulate and then certified by a notary in Vietnam. Ask the Vietnamese embassy or consulate where you live what it needs."
+            },
+            {
+              "title": "Send the notice of lease before signing",
+              "text": "The notice goes to the ward People's Committee before the lease is signed. According to [Lawyers Vietnam](https://lsvn.vn/ca-nhan-nuoc-ngoai-muon-cho-thue-nha-o-tai-viet-nam-thi-can-phai-lam-gi-a160585.html) (July 2025), it gives the owner's name, the apartment's address, the lease period, the number and date of the ownership certificate and what the apartment will be used for, with a copy of the certificate attached."
+            },
+            {
+              "title": "Sign the lease and set up rent collection",
+              "text": "Name in the lease the bank account or e-wallet that receives the rent, because the tax office asks for that account too (step 4). For how leases, deposits and bills usually work, see [renting an apartment in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner) and [rental deposits](/rental-deposit-vietnam)."
+            },
+            {
+              "title": "File the rental revenue notice",
+              "text": "File Form 01/BĐS once a year, by 31 January of the following year, or twice, by 31 July and by 31 January. Above the threshold, file and pay your tax by the same dates (see the tax section below)."
+            },
+            {
+              "title": "Notify the ward when the lease ends",
+              "text": "Send a written notice that the lease has ended to the same ward People's Committee within **15 days** of the end date."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "A foreign owner's duties for each lease of an apartment in Vietnam. Sources: Lawyers Vietnam (July 2025), Nhân Dân (June 2026) and Decree 339/2026/ND-CP Article 54 (read 29 November 2026).",
+          "headers": [
+            "Duty",
+            "Sent to",
+            "When",
+            "If you miss it"
+          ],
+          "rows": [
+            [
+              "Notice of lease",
+              "Ward or commune People's Committee",
+              "Before the lease is signed",
+              "Fine of {{vnd:20000000-30000000}} (Decree 339, Article 54(2)), and you must still file the notice"
+            ],
+            [
+              "Rental revenue notice (Form 01/BĐS)",
+              "Tax office where the apartment is",
+              "By 31 January of the following year, or 31 July and 31 January",
+              "Ask the tax office"
+            ],
+            [
+              "Notice that the lease has ended",
+              "Same People's Committee",
+              "Within 15 days of the end date",
+              "Same fine (Article 54(2)), and you must still file the notice"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "How much is the fine for a missed notice?"
+        },
+        {
+          "type": "p",
+          "text": "A foreign individual owner who misses either housing notice can be fined {{vnd:20000000-30000000}} under Article 54(2) of [Decree 339/2026/ND-CP](https://luatnguyen.vn/van-ban-phap-luat/nghi-dinh-339-2026-nd-cp-ban-hanh-ngay-26-thang-8-nam-2026-nghi-dinh-quy-dinh-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-xay-dung-quan-ly-cong-trinh-ha-tang-ky-thuat-quan-ly-phat-trien-nha-kinh-doanh-bat-dong-san-3916.html), and must then file the missing notice. Most fines in the decree are set for organisations, with individuals paying half, but Article 5(4)(b) lists Article 54 among the clauses whose amounts are set for individuals, so these are the figures you would face."
+        },
+        {
+          "type": "table",
+          "caption": "Fines for a foreign individual owner under Decree 339/2026/ND-CP, Article 54 (decree text read 29 November 2026).",
+          "headers": [
+            "Violation",
+            "Clause",
+            "Fine",
+            "What you must then do"
+          ],
+          "rows": [
+            [
+              "Not notifying the ward in writing before letting, or not notifying it after the lease ends",
+              "Article 54(2)",
+              "{{vnd:20000000-30000000}}",
+              "Send the missing notice"
+            ],
+            [
+              "Owning housing without being eligible, or without meeting the ownership conditions",
+              "Article 54(3)(a)-(b)",
+              "{{vnd:30000000-50000000}}",
+              "Return the home to the seller, who refunds the payments"
+            ],
+            [
+              "Paying for the purchase other than through a credit institution or foreign bank branch operating in Vietnam",
+              "Article 54(3)(c)",
+              "{{vnd:30000000-50000000}}",
+              "Pay the outstanding balance through a proper channel"
+            ],
+            [
+              "Applying late to extend the ownership period",
+              "Article 54(3)(d)",
+              "{{vnd:30000000-50000000}}",
+              "Ask the housing authority"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "[Tuoi Tre News](https://news.tuoitre.vn/expats-in-vietnam-face-fines-of-up-to-1920-for-housing-violations-103260907140909637.htm) reported both bands on 7 September 2026. The \"up to US$1,920\" in its headline is the top of the higher band in Article 54(3), which covers ownership breaches, not the fine for a missed lease notice. [Baker McKenzie](https://www.bakermckenzie.com/en/insight/publications/2026/09/vietnam-new-guidelines-on-tourist-apartment-leasing) gives the same range for the notices as the decree."
+        }
+      ]
+    },
+    {
+      "id": "rental-income-tax-in-vietnam-2026",
+      "title": "Do you pay tax in Vietnam on rent from abroad?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Rent from an apartment in Vietnam is taxed in Vietnam whether you live there or not. Since 1 January 2026, an individual whose rental revenue is {{vnd:1000000000}} a year or less owes no VAT and no personal income tax, but still has to file a revenue notice. According to [Vietnam Briefing](https://vietnam-briefing.com/news/rental-property-foreigners-tax-obligations-vietnam.html), as of September 2026, foreign owners, resident or not, are taxed on rent the same way as Vietnamese citizens."
+        },
+        {
+          "type": "p",
+          "text": "The threshold is set by Decree 141/2026/ND-CP. According to [Báo Lâm Đồng](https://baolamdong.vn/thue-cho-thue-bat-dong-san-nang-nguong-mien-thue-len-1-ty-dong-moi-nam-tu-2026-439953.html), as of May 2026, it applies from 1 January 2026 and raised the earlier threshold of {{vnd:500000000}} a year. Older articles still quote the lower figure. If you paid tax on 2026 rent that falls under the new threshold, ask the tax office how it will treat that payment."
+        },
+        {
+          "type": "table",
+          "caption": "Rental tax for an individual letting property in Vietnam, 2026. Sources: Nhân Dân (June 2026) and Báo Lâm Đồng (May 2026) for the threshold and filing; Vietnam Briefing (September 2026) for the rates.",
+          "headers": [
+            "Annual rental revenue",
+            "VAT",
+            "Personal income tax",
+            "What you file"
+          ],
+          "rows": [
+            [
+              "Up to {{vnd:1000000000}}",
+              "None",
+              "None",
+              "Form 01/BĐS revenue notice, with the account or e-wallet the rent goes to"
+            ],
+            [
+              "Above {{vnd:1000000000}}",
+              "5% of all rental revenue",
+              "5% of the part above {{vnd:1000000000}}",
+              "Tax return and payment, on the same deadlines"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vietnam Briefing gives a worked example. On {{vnd:1200000000}} of rent a year, VAT is {{vnd:60000000}} and personal income tax is {{vnd:10000000}}. The flat 20% rate for non-residents applies to salary and service income, not to rent."
+        },
+        {
+          "type": "h3",
+          "text": "Can you file the revenue notice from abroad?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, the notice can be filed online. According to [Nhân Dân](https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html), as of June 2026, it goes through the eTax Mobile app or the tax authority's online system at dichvucong.gdt.gov.vn. Form 01/BĐS is issued with Circular 50/2026/TT-BTC. If you let two or more properties, attach Form 01/BK-BĐS listing each one (Circular 18/2026/TT-BTC)."
+        },
+        {
+          "type": "h3",
+          "text": "Will your home country tax the rent too?"
+        },
+        {
+          "type": "p",
+          "text": "It may. Vietnam Briefing notes that Vietnam has about 80 double tax agreements, and they generally let the country where the property is tax the rent. Your home country may give a credit for Vietnamese personal income tax, but VAT usually does not count because it is not an income tax. Ask a tax adviser in your home country how this works for you."
+        }
+      ]
+    },
+    {
+      "id": "who-runs-the-apartment-day-to-day",
+      "title": "Who looks after the apartment in Vietnam while you are away?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Someone in the city has to show the apartment, hand over keys, deal with repairs and the building's management office, and send the notices on time. Owners usually pick one of three kinds of helper, and each one can only do what the power of attorney allows."
+        },
+        {
+          "type": "table",
+          "caption": "Ways to run an apartment in Vietnam from abroad. Fees and service levels vary by agent, so get them in writing.",
+          "headers": [
+            "Who",
+            "Usually handles",
+            "Watch for"
+          ],
+          "rows": [
+            [
+              "Property manager",
+              "Finding tenants, collecting rent, repairs, handovers, often the notices and tax filings",
+              "Ask which notices and filings the fee covers, and get it in writing"
+            ],
+            [
+              "Letting agent (finding tenants only)",
+              "Viewings and the lease",
+              "Once the tenant moves in, the ward notices, revenue notice and repairs are still yours"
+            ],
+            [
+              "Relative or friend",
+              "Whatever you agree",
+              "They need a power of attorney the ward, tax office and building will accept"
+            ]
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Put the deadlines in the agreement**: the notice before each lease, the notice within 15 days of a lease ending, and 31 January (and 31 July if you file twice a year) for the revenue notice. The fine for a missed housing notice falls on you, the owner, not on the agent.",
+            "**Have the rent paid to an account in your name**, and make it the same account you give the tax office on Form 01/BĐS.",
+            "**Keep copies of everything filed**: the stamped notices, the revenue notices and the lease. If an agent leaves, you can show what was filed and when.",
+            "**Furnished lets**: for fitting out or replacing items between tenants, see [furnishing a home in Vietnam](/furnishing-a-home-in-vietnam) and [second-hand furniture in Ho Chi Minh City](/secondhand-furniture-ho-chi-minh-city)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "To price a long let in Ho Chi Minh City, the [eno.vn HCMC Rent Index](/hcmc-rent-index) shows median asking rents by district and type of home for homes listed on eno.vn. Its page names the sources behind each snapshot. The landlord's guide to [renting your apartment to foreigners in Ho Chi Minh City](/guides/rent-your-apartment-to-foreigners-ho-chi-minh-city) covers what foreign tenants expect."
+        }
+      ]
+    },
+    {
+      "id": "short-term-letting-ho-chi-minh-city",
+      "title": "Can you let your Vietnam apartment short term while abroad?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In Ho Chi Minh City, letting an apartment to tourists for 30 days or less counts as a tourist accommodation business. It is not an ordinary lease. The rule is in Decision 19/2026/QD-UBND, issued by the city People's Committee on 11 April 2026 and in force since 25 April 2026, according to [Baker McKenzie](https://www.bakermckenzie.com/en/insight/publications/2026/09/vietnam-new-guidelines-on-tourist-apartment-leasing) (September 2026)."
+        },
+        {
+          "type": "p",
+          "text": "Under Decision 19, the short let has to be registered as a tourist accommodation business and run in line with tourism law. That makes short lets much harder to run from abroad than a lease of several months. Check the building's own rules too: the residents' general meeting decides how common areas are used."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Building penalties are separate",
+          "text": "Article 54(1) of Decree 339/2026/ND-CP also fines an individual owner {{vnd:20000000-30000000}} for using housing for the wrong purpose. A guest arrangement that seems fine to your agent may still break the building's approved use. Ask the management office in writing before you list the flat for short stays."
+        }
+      ]
+    },
+    {
+      "id": "what-could-change",
+      "title": "What could change for foreign owners in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The Ministry of Construction is drafting changes to the Law on Housing. The latest draft, released on 13 September 2026, would let foreigners own apartments but no longer landed houses, [The Star](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/10/02/vietnam-considers-limiting-foreign-home-ownership-to-apartments) reported on 2 October 2026. The draft is not law."
+        },
+        {
+          "type": "p",
+          "text": "According to the same report, the draft keeps two limits. Foreigners may own at most 30% of the apartments in each building, and ownership lasts up to 50 years from the date the ownership certificate was issued, with one possible extension of up to another 50 years, depending on the building's remaining life. Check the ownership period on your certificate. If you are selling up instead, see [selling up before you leave Vietnam](/selling-up-before-you-leave-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Owning through a company**: a company owner has different filing and tax rules. Ask a Vietnamese lawyer or tax adviser.",
+            "**Short lets outside Ho Chi Minh City**: Decision 19/2026/QD-UBND is a Ho Chi Minh City rule. In Hanoi, Da Nang or elsewhere, ask the local People's Committee.",
+            "**Buying or selling an apartment**: this guide covers letting one you already own. For leaving and selling, see [selling up before you leave Vietnam](/selling-up-before-you-leave-vietnam)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can a foreigner rent out an apartment in Vietnam while living abroad?",
+      "a": "Yes. A foreign individual who owns an apartment in Vietnam may lease it out while living abroad, usually through a local agent or relative who holds a power of attorney. Before each lease is signed, the owner must send a written notice to the People's Committee of the ward or commune where the apartment is. Another notice is due within 15 days of the lease ending, according to Lawyers Vietnam (July 2025)."
+    },
+    {
+      "q": "Do I pay tax in Vietnam on rental income if I live abroad?",
+      "a": "Yes. Rental income from an apartment in Vietnam is taxed in Vietnam wherever the owner lives, and foreign owners follow the same rules as Vietnamese citizens, according to Vietnam Briefing (September 2026). Since 1 January 2026, rental revenue up to the threshold in Decree 141/2026/ND-CP owes no VAT and no personal income tax. The owner must still file a yearly rental revenue notice with the tax office."
+    },
+    {
+      "q": "What is the fine in Vietnam for not notifying before renting out an apartment?",
+      "a": "Under Article 54(2) of Decree 339/2026/ND-CP, in force since 26 August 2026, a foreign individual owner can be fined for not notifying the ward authority in writing before leasing out a home, or after a lease ends. The amount is given in the section on lease notices above. A higher band in Article 54(3) covers ownership breaches, not the notices. The owner must also file the missing notice."
+    },
+    {
+      "q": "Can I rent my Vietnam apartment on Airbnb from abroad?",
+      "a": "In Ho Chi Minh City, letting an apartment to tourists for 30 days or less counts as a tourist accommodation business under Decision 19/2026/QD-UBND, in force since 25 April 2026, according to Baker McKenzie. The short let must be registered as a tourist accommodation business and run in line with tourism law. That makes short-term letting from abroad much harder than a normal long lease."
+    },
+    {
+      "q": "When is the rental income tax deadline in Vietnam?",
+      "a": "Landlords in Vietnam file the rental revenue notice, Form 01/BĐS, either once a year by 31 January of the following year, or twice: by 31 July of the tax year and by 31 January of the following year. That is according to Nhân Dân (June 2026). Landlords above the tax-free threshold pay tax by the same dates. Filing can be done online through eTax Mobile or the tax portal."
+    },
+    {
+      "q": "Can foreigners still own apartments in Vietnam?",
+      "a": "Yes. Eligible foreigners can own apartments in Vietnam. A Ministry of Construction draft released on 13 September 2026 would remove foreigners' right to own landed houses but keep apartments, The Star reported in October 2026. According to that report, the draft keeps a 30% cap on foreign ownership in each building and an ownership term of up to 50 years, which can be extended once."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nghị định 339/2026/NĐ-CP quy định xử phạt vi phạm hành chính trong lĩnh vực xây dựng, quản lý công trình hạ tầng kỹ thuật, quản lý, phát triển nhà, kinh doanh bất động sản (full text)",
+      "publisher": "Luật Nguyễn (legal text database)",
+      "url": "https://luatnguyen.vn/van-ban-phap-luat/nghi-dinh-339-2026-nd-cp-ban-hanh-ngay-26-thang-8-nam-2026-nghi-dinh-quy-dinh-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-xay-dung-quan-ly-cong-trinh-ha-tang-ky-thuat-quan-ly-phat-trien-nha-kinh-doanh-bat-dong-san-3916.html"
+    },
+    {
+      "title": "Cá nhân nước ngoài muốn cho thuê nhà ở tại Việt Nam thì cần phải làm gì?",
+      "publisher": "Lawyers Vietnam (Vietnam Bar Federation)",
+      "url": "https://lsvn.vn/ca-nhan-nuoc-ngoai-muon-cho-thue-nha-o-tai-viet-nam-thi-can-phai-lam-gi-a160585.html"
+    },
+    {
+      "title": "Doanh thu cho thuê bất động sản dưới 1 tỷ đồng/năm vẫn phải kê khai",
+      "publisher": "Nhân Dân",
+      "url": "https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html"
+    },
+    {
+      "title": "Thuế cho thuê bất động sản: Nâng ngưỡng miễn thuế lên 1 tỷ đồng mỗi năm từ 2026",
+      "publisher": "Báo Lâm Đồng",
+      "url": "https://baolamdong.vn/thue-cho-thue-bat-dong-san-nang-nguong-mien-thue-len-1-ty-dong-moi-nam-tu-2026-439953.html"
+    },
+    {
+      "title": "Vietnam: New guidelines on tourist apartment leasing",
+      "publisher": "Baker McKenzie",
+      "url": "https://www.bakermckenzie.com/en/insight/publications/2026/09/vietnam-new-guidelines-on-tourist-apartment-leasing"
+    },
+    {
+      "title": "Expats in Vietnam face fines of up to $1,920 for housing violations",
+      "publisher": "Tuoi Tre News",
+      "url": "https://news.tuoitre.vn/expats-in-vietnam-face-fines-of-up-to-1920-for-housing-violations-103260907140909637.htm"
+    },
+    {
+      "title": "Tax Obligations for Resident and Non-Resident Property Owners in Vietnam",
+      "publisher": "Vietnam Briefing (Dezan Shira & Associates)",
+      "url": "https://vietnam-briefing.com/news/rental-property-foreigners-tax-obligations-vietnam.html"
+    },
+    {
+      "title": "Vietnam considers limiting foreign home ownership to apartments",
+      "publisher": "The Star",
+      "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/10/02/vietnam-considers-limiting-foreign-home-ownership-to-apartments"
+    }
+  ],
+  "related": [
+    "banking-and-sending-money-home-from-vietnam",
+    "leaving-vietnam-checklist-for-teachers",
+    "personal-income-tax-for-teachers-in-vietnam",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher"
+  ],
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "e9cf1485acd0826a6fd785bf22e82f94b225ac0cb98c343dab51e3695b75b4d7",
+      "w": 1672,
+      "h": 941,
+      "alt": "A distant owner is linked by a dotted line and large key to a local caretaker in a plant-filled apartment.",
+      "caption": "Managing a Vietnam apartment from abroad with local support."
+    },
+    "figures": [
+      {
+        "id": "8a3bea2072e8ee188a9904880ca7e0f1d2f9c587ec9732870b6531a17ae8af68",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-to-do-before-and-after-every-lease",
+        "alt": "Key handovers, envelopes and curved arrows connect an apartment building to a symbolic local government office.",
+        "caption": "Notifying the ward People's Committee before and after each lease."
+      },
+      {
+        "id": "1d19abf09df03fb08b024da669d2613fd64ba916b7d67f5715adf5d2dde728d5",
+        "w": 1448,
+        "h": 1086,
+        "after": "who-runs-the-apartment-day-to-day",
+        "alt": "A local caretaker hands a key to a resident beside a toolbox, with a dotted line connecting to the distant owner.",
+        "caption": "A local agent or relative can help look after the apartment while the owner is away."
+      }
+    ]
+  }
+}

@@ -1,0 +1,448 @@
+{
+  "slug": "hp-pavilion-15-cs1xxx",
+  "title": "HP Pavilion 15-cs1xxx: What to Check Before You Buy",
+  "description": "How to confirm a used HP Pavilion 15-cs1xxx is the model it claims to be, the checks that matter, Windows 11 support and asking prices seen in November 2026.",
+  "h1": "HP Pavilion 15-cs1xxx laptops for sale: confirm the model, check the condition, then buy",
+  "eyebrow": "Used laptops",
+  "intro": "An HP Pavilion 15-cs1xxx is a 15.6-inch HP laptop that reviewers first covered in November 2018, usually fitted with an 8th-generation Intel Core i5-8265U or i7-8565U. Before you buy one used, confirm the full model suffix, the graphics chip, the drive and the battery. The xxx stands for a three-digit code and a regional suffix, and the same name covers machines with very different specs. Listings rarely state that code, so ask for a photo of the label first.",
+  "keyPoints": [
+    "**15-cs1xxx is a range, not one laptop.** According to Notebookcheck, as of November 2026, every cs1 unit it lists has NVIDIA graphics: an MX150, GTX 1050 or GTX 1050 Ti. No source we read shows a cs1 with only Intel UHD 620, although cs0 and cs2 units with only UHD 620 do exist. Check the graphics of the unit in front of you (Device Manager > Display adapters) rather than trust the model number. The two cs1 units Notebookcheck details have 68 Wh and 41 Wh batteries.",
+    "**The processor does not prove it is a cs1.** Notebookcheck lists the i5-8265U in the 15-cs2 series too, so only the model name on the label settles which one you are buying.",
+    "**Windows 11 is supported on the processor side.** Microsoft's Windows 11 list includes 8th-generation Core i3, i5 and i7 processors. Windows 10 support ended on 14 October 2025.",
+    "**Many cs-family units shipped with a spinning hard drive.** iFixit says the mechanical drive is the most commonly reported fault on the related cs0012cl. A unit that has had an SSD fitted is worth more.",
+    "**Asking prices on 27 November 2026:** a Chợ Tốt listing for an i5-8265U 15-cs with 16GB/256GB asked {{vnd:5290000}} in Ho Chi Minh City. See the price table for others."
+  ],
+  "sections": [
+    {
+      "id": "what-is-the-hp-pavilion-15-cs1xxx",
+      "title": "What is the HP Pavilion 15-cs1xxx?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The HP Pavilion 15-cs1xxx is a group of 15.6-inch consumer laptops made by HP. The models run from 15-cs1000 to 15-cs1999. **\"xxx\" is a placeholder**: a real unit's label shows something like 15-cs1000ns or 15-cs1000tx, where the last letters mark the market and configuration it was sold in. HP publishes a [Maintenance and Service Guide for the Pavilion 15 Laptop PC](https://www.ifixit.com/Document/H5dDwh6GO2YqYalK) (part number L19436-004, first edition May 2018, fourth edition February 2019), written for authorised service providers."
+        },
+        {
+          "type": "p",
+          "text": "The cs1 sits between the cs0 and the cs2 in the same chassis family. According to [Notebookcheck's 15-cs series page](https://www.notebookcheck.net/HP-Pavilion-15-cs-Series.443467.0.html), as of November 2026, the generations overlap in time, so a model's prefix does not map neatly onto a year."
+        },
+        {
+          "type": "table",
+          "caption": "HP Pavilion 15-cs family by prefix, according to Notebookcheck's series page (read 27 November 2026, graphics rechecked 29 November 2026)",
+          "headers": [
+            "Prefix",
+            "Processors listed",
+            "Graphics listed",
+            "Reviews dated"
+          ],
+          "rows": [
+            [
+              "15-cs0",
+              "Core i5-8250U, i7-8550U (8th gen, Kaby Lake Refresh)",
+              "UHD 620, MX130, MX150",
+              "Aug 2018 to Sep 2019"
+            ],
+            [
+              "**15-cs1**",
+              "Core i5-8265U, i7-8565U (8th gen, Whiskey Lake)",
+              "MX150, GTX 1050, GTX 1050 Ti (no unit listed with only UHD 620)",
+              "Nov 2018 to Jul 2020"
+            ],
+            [
+              "15-cs2",
+              "Core i5-8265U",
+              "UHD 620, MX130, MX150, MX250",
+              "Jun 2019 to Mar 2020"
+            ],
+            [
+              "15-cs3",
+              "Core i5-1035G1, i7-1065G7 (10th gen, Ice Lake)",
+              "UHD G1, Iris Plus G7, MX250",
+              "Dec 2019 to Oct 2021"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you have not settled on a screen size, [our 14-inch vs 15.6-inch comparison](/guides/14-inch-vs-15-6-inch-laptop) covers weight and desk space. For the smaller sibling, see [the HP Pavilion 14-ce3xxx guide](/guides/hp-pavilion-14-ce3xxx)."
+        }
+      ]
+    },
+    {
+      "id": "how-to-confirm-the-exact-model",
+      "title": "How do you confirm the exact model suffix?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Read the model name from the label on the base, or ask the seller to photograph it, and match it to the specs the seller claims. A title that says \"HP Pavilion 15-cs i5\" could describe a cs0, cs1, cs2 or cs3. Notebookcheck lists the i5-8265U in both the cs1 and the cs2, so the processor alone cannot tell you which one it is."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Ask for the label photo before you travel",
+              "text": "The label shows the model name (for example 15-cs1xxxtx), a product number and a serial number. A seller who will not send it, or whose photo is blurred exactly where the code is, is a reason to walk away."
+            },
+            {
+              "title": "Look up the model and product number",
+              "text": "Enter them on HP's support site to see the configuration that unit shipped with. Then compare it with the listing's processor, graphics, RAM and drive."
+            },
+            {
+              "title": "Check the machine against the label in person",
+              "text": "In Windows, open Settings > System > About for the processor and RAM. Open Device Manager > Display adapters to see which graphics chips the unit actually has, rather than trusting the model number."
+            },
+            {
+              "title": "Note what has been changed since it left the factory",
+              "text": "RAM and SSD upgrades are common on these laptops and are not a bad sign. Ask which parts were replaced and when, and get the answer in the eno.vn chat so you have it in writing."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Check the graphics on the unit, not the model number",
+          "text": "According to Notebookcheck, as of November 2026, every cs1 unit it lists has an NVIDIA MX150, GTX 1050 or GTX 1050 Ti. No source we read shows a cs1 with only Intel UHD 620, although cs0 and cs2 units with only UHD 620 do exist. A listing's model number can be wrong, or the unit can be a cs0 or cs2, so open Device Manager > Display adapters before you pay and confirm the NVIDIA adapter is there."
+        }
+      ]
+    },
+    {
+      "id": "which-configurations-exist",
+      "title": "Which 15-cs1xxx configurations will you see for sale?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Almost every 15-cs1 has a 15.6-inch screen and an 8th-generation Whiskey Lake processor. What changes is the graphics chip, the storage, the RAM and the battery. The units below are documented ones, and they show how wide the range is."
+        },
+        {
+          "type": "table",
+          "caption": "Documented HP Pavilion 15-cs1 configurations (Notebookcheck and a Vietnamese reseller listing, read 27 November 2026)",
+          "headers": [
+            "Model",
+            "Processor and graphics",
+            "RAM and storage",
+            "Battery and weight"
+          ],
+          "rows": [
+            [
+              "15-cs1000ns ([Notebookcheck](https://www.notebookcheck.net/HP-Pavilion-15-cs1000ns.380866.0.html))",
+              "Core i5-8265U, GeForce GTX 1050 2GB, Full HD IPS matte",
+              "12GB, 256GB PCIe NVMe SSD",
+              "68 Wh, 1.9 kg"
+            ],
+            [
+              "15-cs1960nd ([Notebookcheck](https://www.notebookcheck.net/HP-Pavilion-15-cs1960nd.484717.0.html))",
+              "Core i5-8265U, GeForce MX150, Full HD matte",
+              "8GB, 128GB SSD",
+              "41 Wh, 1.9 kg"
+            ],
+            [
+              "15-cs1xxx ([Laptop Cũ Bình Dương](https://laptopcubinhduong.vn/hp-pavilion-15-cs1xxx-i5-8265u/))",
+              "Core i5-8265U, GeForce MX130, Full HD",
+              "8GB, 1TB drive",
+              "Not stated"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The reseller's MX130 is not a chip Notebookcheck lists for any cs1, so treat that listing like any other: check the unit's graphics in Device Manager > Display adapters rather than trust the model number."
+        },
+        {
+          "type": "h3",
+          "text": "Does the battery size vary between units?"
+        },
+        {
+          "type": "p",
+          "text": "Yes. Notebookcheck lists a 68 Wh battery in the 15-cs1000ns and a 41 Wh battery in the 15-cs1960nd, so two laptops with the same name can differ a lot in how long they run. Check the label code and the battery report (below) instead of trusting a seller's \"good battery\"."
+        },
+        {
+          "type": "h3",
+          "text": "Which ports should you expect?"
+        },
+        {
+          "type": "p",
+          "text": "Notebookcheck's review of the 15-cs1000ns lists one USB Type-C port for data only (it does not charge the laptop), two USB 3.0 ports, HDMI 1.4, Ethernet (LAN) and a combined audio jack. Its own spec sheet for the same unit lists the ports differently, so plug in what you need to use when you inspect the laptop."
+        }
+      ]
+    },
+    {
+      "id": "what-to-check-in-person",
+      "title": "What should you check in person before paying?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check five things: the drive, the battery, the screen, the hinges and the charger. These are the parts that fail on a laptop of this age. A full check takes about twenty minutes, so arrange a meeting where you can plug the laptop in."
+        },
+        {
+          "type": "h3",
+          "text": "Is the drive a hard disk or an SSD?"
+        },
+        {
+          "type": "p",
+          "text": "Open Task Manager > Performance to see the drive type, and run CrystalDiskInfo for its health status. On the related 15-cs0012cl, [iFixit](https://www.ifixit.com/Device/HP_Pavilion_15-cs0012cl) says the mechanical hard drive is the most commonly reported problem, often signalled by clicking or grinding. iFixit also has guides for replacing the RAM, SSD, battery, fan and Wi-Fi card in that model."
+        },
+        {
+          "type": "h3",
+          "text": "How do you check the battery's health?"
+        },
+        {
+          "type": "p",
+          "text": "Run `powercfg /batteryreport` in a Windows command prompt and compare \"Full charge capacity\" with \"Design capacity\". [Thế Giới Di Động's buying advice](https://www.thegioididong.com/hoi-dap/co-nen-mua-laptop-hp-pavilion-15-cu-chia-se-cach-1480281) also warns that you cannot tell whether a replacement battery is genuine, and suggests inspecting the charger for damage."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Screen**: set a plain white, then black, desktop background to spot dead pixels and light bleed at the edges. Tilt the lid to check for blotches or flicker.",
+            "**Hinges and case**: open and close the lid several times. Loose hinges and deep dents can mean knocks that damaged internal parts.",
+            "**Keyboard, touchpad, webcam and Wi-Fi**: type in a text box, join your phone's hotspot and open the camera app.",
+            "**Heat**: run a video for ten minutes and listen for a fan that rattles or never stops."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Low screen resolution is a known complaint in this family",
+          "text": "iFixit notes that many owners found the 1366 x 768 screen on the 15-cs0012cl lacking. The cs1 units listed above have Full HD panels, but if a listing does not say \"FHD\" or 1920 x 1080, ask."
+        }
+      ]
+    },
+    {
+      "id": "windows-11-and-software",
+      "title": "Can a 15-cs1xxx run Windows 11?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On the processor side, yes. [Microsoft's list of Windows 11 supported Intel processors](https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-supported-intel-processors) includes 8th-generation Core i3, i5 and i7 chips, which covers the i5-8265U and i7-8565U. Microsoft also tells buyers to check with the hardware vendor for specific support."
+        },
+        {
+          "type": "p",
+          "text": "This matters because many 15-cs1 units shipped with Windows 10 Home, and [Microsoft ended Windows 10 support on 14 October 2025](https://www.microsoft.com/en-us/windows/end-of-support). Ask whether the laptop is on Windows 11 already and whether Windows is activated (Settings > System > Activation). A seller who has wiped the drive and left no operating system is selling a different product. [Our guide to laptops sold without Windows](/guides/freedos-laptop) explains what that means for you."
+        }
+      ]
+    },
+    {
+      "id": "what-it-costs",
+      "title": "How much is a used HP Pavilion 15-cs in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "8th-generation 15-cs laptops were listed at {{vnd:5290000-7900000}} on 27 November 2026, depending on RAM, drive and discrete graphics, and 10th-generation cs3 units usually at more. Listing titles almost never state the cs0, cs1 or cs2 prefix, so treat these figures as a guide to the family, not to the cs1 alone."
+        },
+        {
+          "type": "table",
+          "caption": "Asking prices for used 15-cs laptops, read on 27 November 2026 (Chợ Tốt and Điện Thoại Vui)",
+          "headers": [
+            "Listing",
+            "Configuration",
+            "Asking price",
+            "Where"
+          ],
+          "rows": [
+            [
+              "[Chợ Tốt](https://www.chotot.com/mua-ban-laptop-hp-pavilion-15-cu-gia-tu-5-trieu-den-10-trieu-sf83IaNUYzLQUb): HP Pavilion 15CS",
+              "Core i5-8265U, 16GB, 256GB SSD",
+              "{{vnd:5290000}}",
+              "Ho Chi Minh City"
+            ],
+            [
+              "Chợ Tốt: HP Pavilion 15-cs",
+              "Core i7-8650U (as listed), 8GB, 512GB SSD, 2GB discrete graphics",
+              "{{vnd:7900000}}",
+              "Ho Chi Minh City"
+            ],
+            [
+              "Chợ Tốt: HP 15cs",
+              "Core i5-1035G1 (cs3), 8GB, 256GB SSD",
+              "{{vnd:6500000}}",
+              "Binh Duong"
+            ],
+            [
+              "Chợ Tốt: HP Pavilion 15-CS",
+              "Core i7-1065G7 (cs3), 16GB, 256GB SSD",
+              "{{vnd:7900000-8000000}}",
+              "Ho Chi Minh City, Hanoi"
+            ],
+            [
+              "[Điện Thoại Vui](https://dienthoaivui.com.vn/laptop-hp-pavilion-15-cs3011tu-8qn96pa-cu-dep): 15-cs3011TU",
+              "Core i5-1035G1, 8GB, 512GB, shop warranty",
+              "{{vnd:5590000-6590000}} by cosmetic grade",
+              "Shop"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Two things move the price most: whether the unit has discrete NVIDIA graphics and whether it has an SSD. A shop sale usually includes a warranty that a private sale lacks. According to its product pages, as of November 2026, Điện Thoại Vui gives 6 months on the cs3011TU above. Laptop Cũ Bình Dương gives 3 months on hardware for its cs1xxx. One Chợ Tốt listing gives an i7-8650U, which is not a processor Notebookcheck lists for any 15-cs model, so ask that seller for the label. Binh Duong has been part of Ho Chi Minh City since 1 July 2025, although listings still use the old name."
+        }
+      ]
+    },
+    {
+      "id": "buying-on-eno",
+      "title": "How do you buy a 15-cs1xxx on eno.vn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eno.vn is a classifieds marketplace for expats and locals in Vietnam, where laptops are listed under [Electronics](/c/electronics). You deal with the seller directly: eno.vn does not inspect the laptop or hold your payment, so the checks above are yours to do."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Compare listings in Electronics",
+              "text": "Search for \"15-cs\" and \"Pavilion 15\" in [Electronics](/c/electronics), because sellers write the model name in different ways."
+            },
+            {
+              "title": "Message the seller with three questions",
+              "text": "Ask for a photo of the label, the drive type and its size, and the date of any battery replacement. Agree a price only once the answers match the listing."
+            },
+            {
+              "title": "Meet where you can test it",
+              "text": "Choose a café or a public building with a power socket, bring a USB stick and your phone's hotspot, and run through the checks above. [eno.vn's safety page](/safety) covers meeting strangers to buy."
+            },
+            {
+              "title": "Pay after testing, and keep the chat",
+              "text": "Keep the conversation in eno.vn chat so you have the seller's claims in writing."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Selling a laptop before you move on works the other way round: [post a listing](/post) with the label photo already in it. [Selling up before you leave Vietnam](/selling-up-before-you-leave-vietnam) covers the rest of your belongings."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "The full HP factory specification of each 15-cs1 product number. HP's support site lists it by product number, and HP's service guide covers the internal parts.",
+            "Whether HP still holds warranty on a given serial number. Check the serial on HP's support site, or ask HP's support.",
+            "Choosing between HP and other brands for a used laptop: see [HP vs Lenovo for a used laptop](/guides/hp-vs-lenovo-used-laptop)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does the xxx mean in HP Pavilion 15-cs1xxx?",
+      "a": "The xxx in HP Pavilion 15-cs1xxx is a placeholder for the rest of the model code, such as 15-cs1000ns or 15-cs1000tx. The full code sets the processor, graphics, drive and battery a unit shipped with, and the letters at the end mark the market it was sold in. The model name and product number on the label under the laptop identify the exact machine."
+    },
+    {
+      "q": "What processor does the HP Pavilion 15-cs1xxx have?",
+      "a": "The HP Pavilion 15-cs1xxx uses 8th-generation Intel Whiskey Lake processors. According to Notebookcheck, as of November 2026, these are mainly the Core i5-8265U and the Core i7-8565U. The i5-8265U also appears in the 15-cs2 series, so the processor alone does not prove a laptop is a cs1. Check the model name on the label to confirm."
+    },
+    {
+      "q": "Does the HP Pavilion 15-cs1xxx have a graphics card?",
+      "a": "Every HP Pavilion 15-cs1xxx that Notebookcheck lists, as of November 2026, has a dedicated NVIDIA graphics chip: an MX150, GTX 1050 or GTX 1050 Ti. No source we read shows a cs1 with only Intel UHD 620, although cs0 and cs2 units with only UHD 620 do exist. Do not trust the model number alone: on the laptop in front of you, open Device Manager > Display adapters and check for the NVIDIA adapter before you pay."
+    },
+    {
+      "q": "Can the HP Pavilion 15-cs1xxx run Windows 11?",
+      "a": "The HP Pavilion 15-cs1xxx has an 8th-generation Intel Core processor. Microsoft's list of Windows 11 supported Intel processors includes 8th-generation Core i3, i5 and i7 chips. Microsoft ended Windows 10 support on 14 October 2025, so ask the seller whether the laptop already runs an activated copy of Windows 11."
+    },
+    {
+      "q": "How much RAM and storage does the HP Pavilion 15-cs1xxx have?",
+      "a": "RAM and storage on the HP Pavilion 15-cs1xxx vary by unit. Notebookcheck lists the 15-cs1000ns with 12GB of RAM and a 256GB NVMe SSD, and the 15-cs1960nd with 8GB and a 128GB SSD. One unit sold in Vietnam had a 1TB hard drive. Many owners have since upgraded the RAM or SSD, so check in Windows what the laptop has now."
+    },
+    {
+      "q": "How long does the HP Pavilion 15-cs1xxx battery last?",
+      "a": "Battery life on the HP Pavilion 15-cs1xxx depends on which battery the unit has and how worn it is. Notebookcheck lists a 68 Wh battery in the 15-cs1000ns and a 41 Wh battery in the 15-cs1960nd. On a used laptop, run powercfg /batteryreport in Windows and compare the full charge capacity with the design capacity."
+    },
+    {
+      "q": "What is the most common problem with the HP Pavilion 15-cs?",
+      "a": "On the HP Pavilion 15-cs0012cl, a close relative of the cs1, iFixit says the most commonly reported problem is the mechanical hard drive, often signalled by clicking or grinding. iFixit says many users and technicians recommend replacing it with an SSD. When buying a used 15-cs, check the drive type and run CrystalDiskInfo to read its health status."
+    },
+    {
+      "q": "How much is a used HP Pavilion 15-cs in Vietnam?",
+      "a": "Prices for a used HP Pavilion 15-cs in Vietnam depend on the processor generation, whether it has NVIDIA graphics, the SSD and any shop warranty. The price table in the guide above shows asking prices on Chợ Tốt and at Điện Thoại Vui on 27 November 2026. Most listings do not state whether a unit is a cs1, so confirm the label before comparing prices."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Maintenance and Service Guide: HP Pavilion 15 Laptop PC (L19436-004)",
+      "publisher": "HP (hosted by iFixit)",
+      "url": "https://www.ifixit.com/Document/H5dDwh6GO2YqYalK"
+    },
+    {
+      "title": "Windows 11 supported Intel processors",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-supported-intel-processors"
+    },
+    {
+      "title": "End of support for Windows 10, Windows 8.1, and Windows 7",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/windows/end-of-support"
+    },
+    {
+      "title": "HP Pavilion 15-cs Series",
+      "publisher": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/HP-Pavilion-15-cs-Series.443467.0.html"
+    },
+    {
+      "title": "HP Pavilion 15-cs1000ns",
+      "publisher": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/HP-Pavilion-15-cs1000ns.380866.0.html"
+    },
+    {
+      "title": "HP Pavilion 15-cs1960nd",
+      "publisher": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/HP-Pavilion-15-cs1960nd.484717.0.html"
+    },
+    {
+      "title": "HP Pavilion 15-cs0012cl",
+      "publisher": "iFixit",
+      "url": "https://www.ifixit.com/Device/HP_Pavilion_15-cs0012cl"
+    },
+    {
+      "title": "Có nên mua laptop HP Pavilion 15 cũ? Chia sẻ cách chọn",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/hoi-dap/co-nen-mua-laptop-hp-pavilion-15-cu-chia-se-cach-1480281"
+    },
+    {
+      "title": "Laptop HP Pavilion 15 đã qua sử dụng, giá từ 5 triệu đến 10 triệu",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-laptop-hp-pavilion-15-cu-gia-tu-5-trieu-den-10-trieu-sf83IaNUYzLQUb"
+    },
+    {
+      "title": "Laptop HP Pavilion 15-CS3011TU 8QN96PA cũ đẹp",
+      "publisher": "Điện Thoại Vui",
+      "url": "https://dienthoaivui.com.vn/laptop-hp-pavilion-15-cs3011tu-8qn96pa-cu-dep"
+    },
+    {
+      "title": "HP Pavilion 15 (CS1xxx) i5-8265U/8GB/1TB/MX130/Win10",
+      "publisher": "Laptop Cũ Bình Dương",
+      "url": "https://laptopcubinhduong.vn/hp-pavilion-15-cs1xxx-i5-8265u/"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "f41c24374944b1445a1ccb5773afa71946c4544c29d22ab0f63a0141f586cfa4",
+      "w": 1672,
+      "h": 941,
+      "alt": "An illustrated laptop is surrounded by a magnified underside label, a battery, a storage drive and a chip.",
+      "caption": "What to check before buying a used HP Pavilion 15-cs1xxx."
+    },
+    "figures": [
+      {
+        "id": "1a1e55a026edc45bcff2030b162eb1e14b42ae583c456f180f00782aaaf2ef78",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-confirm-the-exact-model",
+        "alt": "A magnifying glass highlights a blank laptop underside label beside a phone showing the same illustrated underside.",
+        "caption": "Ask for a label photo to confirm the full model suffix."
+      },
+      {
+        "id": "8ad2541e2e1fef4ffbc0a454000685b76c2de4e02f7d212d641a96bda97df15c",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-to-check-in-person",
+        "alt": "A hand tests a laptop keyboard beside illustrated details of a hinge, a battery and a connection port.",
+        "caption": "Inspect the used laptop in person before paying."
+      }
+    ]
+  }
+}

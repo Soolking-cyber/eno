@@ -1,0 +1,448 @@
+{
+  "slug": "mua-tivi-tcl-55-inch",
+  "title": "Tivi TCL 55 inch: giá, mẫu và cách kiểm tra trước khi mua",
+  "description": "Giá tivi TCL 55 inch mới và cũ ở TP.HCM tháng 11/2026, khác nhau giữa các dòng, cách xem bảo hành 24 tháng, phụ kiện kèm máy và cách kiểm tra máy cũ.",
+  "h1": "Mua tivi TCL 55 inch: so sánh mẫu, giá mới và cũ, bảo hành và những điều cần hỏi người bán",
+  "eyebrow": "Mua tivi",
+  "intro": "Tivi TCL 55 inch chính hãng ở Việt Nam được TCL bảo hành 24 tháng. Trước khi mua, hãy kiểm tra mã model, tần số quét, ngày kích hoạt bảo hành và phụ kiện kèm máy. Máy mới ở các chuỗi điện máy và máy cũ trên trang rao vặt chênh nhau nhiều, nên hãy đối chiếu giá theo đúng mã model. Bảng giá bên dưới ghi giá niêm yết thường của từng mẫu ở hai cửa hàng lớn trở lên, kèm ngày xem. Giá thay đổi.",
+  "keyPoints": [
+    "TCL Việt Nam bảo hành tivi **24 tháng**, tính từ ngày kích hoạt điện tử. Ngày sản xuất trên số serial không được sớm hơn quá 36 tháng, theo chính sách TCL có hiệu lực từ 01/02/2023.",
+    "Theo giá niêm yết thường xem ngày 29/11/2026, mẫu 55T6D (QLED, 60 Hz) có giá {{vnd:13990000}} ở CellphoneS và {{vnd:14510000}} ở Điện Máy Xanh. Cùng ngày, mẫu 55A400 Pro (QD-Mini LED, 144 Hz) có giá {{vnd:23490000}} ở cả Điện Máy Xanh và CellphoneS. Giá thay đổi theo từng đợt khuyến mãi.",
+    "Ngày 29/11/2026, Chợ Tốt có 233 tin tivi TCL ở TP.HCM. Ví dụ có tin tivi TCL 55 inch QLED mẫu 2022 ở Gò Vấp rao {{vnd:5500000}}, và tin {{vnd:1600000}} ở Thủ Đức không ghi tình trạng máy.",
+    "Hộp tivi ở Điện Máy Xanh chỉ có **remote và chân đế**. Giá treo tường không có trong danh sách, nên hỏi trước nếu bạn định treo.",
+    "Theo FPT Shop, máy không bán qua kênh chính thức tại Việt Nam, đã sửa ở nơi khác hoặc rách tem bảo hành có thể không được bảo hành."
+  ],
+  "sections": [
+    {
+      "id": "gia-tivi-tcl-55-inch",
+      "title": "Tivi TCL 55 inch giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Giá niêm yết thường của tivi TCL 55 inch mới vào khoảng {{vnd:13990000-14510000}} cho mẫu QLED 60 Hz 55T6D và {{vnd:20990000-29390000}} cho dòng QD-Mini LED 144 Hz, tùy nơi bán. Đây là giá CellphoneS, FPT Shop, Điện Máy Xanh và Điện Máy Chợ Lớn niêm yết ngày 29/11/2026, chưa tính giá sốc và các khuyến mãi có đếm ngược. Máy cũ còn chạy rẻ hơn nhiều, nhưng không có hóa đơn của cửa hàng."
+        },
+        {
+          "type": "table",
+          "caption": "Giá niêm yết thường của một số tivi TCL 55 inch, xem ngày 29/11/2026 trên trang của từng nơi bán",
+          "headers": [
+            "Mẫu",
+            "Công nghệ, tần số quét",
+            "Nơi bán",
+            "Giá niêm yết thường"
+          ],
+          "rows": [
+            [
+              "55T6D",
+              "QLED, Direct LED, 60 Hz",
+              "CellphoneS",
+              "{{vnd:13990000}}"
+            ],
+            [
+              "55T6D",
+              "QLED, Direct LED, 60 Hz",
+              "Điện Máy Xanh, giá tại TP.HCM",
+              "{{vnd:14510000}}"
+            ],
+            [
+              "55A400M",
+              "QD-Mini LED, 144 Hz",
+              "CellphoneS",
+              "{{vnd:26190000}}"
+            ],
+            [
+              "55A400M",
+              "QD-Mini LED, 144 Hz",
+              "FPT Shop",
+              "{{vnd:26190000}}"
+            ],
+            [
+              "55A400M",
+              "QD-Mini LED, 144 Hz",
+              "Điện Máy Chợ Lớn",
+              "{{vnd:20990000}}"
+            ],
+            [
+              "55A400 Pro",
+              "QD-Mini LED, 144 Hz",
+              "CellphoneS",
+              "{{vnd:23490000}}"
+            ],
+            [
+              "55A400 Pro",
+              "QD-Mini LED, 144 Hz",
+              "FPT Shop",
+              "{{vnd:29390000}} (trang ghi \"Hàng sắp về\")"
+            ],
+            [
+              "55A400 Pro",
+              "QD-Mini LED, 144 Hz",
+              "Điện Máy Xanh, giá tại TP.HCM",
+              "{{vnd:23490000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ngày 29/11/2026, mọi nơi bán ở bảng trên đều bán thấp hơn giá niêm yết trong các đợt khuyến mãi ngắn. Bài này không ghi các giá khuyến mãi đó vì chúng hết hạn trong vài ngày. Theo Điện Máy Xanh, giá của 55T6D áp dụng đến 23:59 ngày 29/11/2026 và giá của 55A400 Pro đến 23:59 ngày 30/11/2026. Theo FPT Shop, các mức giảm áp dụng đến 30/11/2026, kèm suất \"Giá Sốc Online\" giới hạn 20 máy, không áp dụng cùng các khuyến mãi khác của cửa hàng. Điện Máy Chợ Lớn có giá đếm ngược giới hạn 10 máy, còn CellphoneS có banner khuyến mãi toàn trang \"Black Fire-Day 2026\"."
+        },
+        {
+          "type": "p",
+          "text": "Cùng một mẫu, giá niêm yết thường cũng khác nhau giữa các nơi bán. Giá niêm yết cũng thay đổi. Hãy xem trang của nơi bán vào đúng ngày bạn mua, và hỏi giá đang thấy có phải giá khuyến mãi không, khi nào hết hạn."
+        },
+        {
+          "type": "h3",
+          "text": "Tivi TCL 55 inch cũ trên Chợ Tốt rao bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Ngày 29/11/2026, Chợ Tốt có 233 tin tivi TCL ở TP.HCM. Hai tin tivi TCL 55 inch dưới đây cho thấy giá rao chênh nhau rất xa."
+        },
+        {
+          "type": "table",
+          "caption": "Tin rao tivi TCL 55 inch cũ trên Chợ Tốt, TP.HCM, xem ngày 29/11/2026",
+          "headers": [
+            "Tin rao",
+            "Khu vực",
+            "Giá rao"
+          ],
+          "rows": [
+            [
+              "Google Tivi QLED TCL 55 inch 4K giọng nói, mẫu 2022",
+              "Q. Gò Vấp (P. An Nhơn mới)",
+              "{{vnd:5500000}}"
+            ],
+            [
+              "Tivi TCL 55 inch (tin không ghi tình trạng máy)",
+              "Thành phố Thủ Đức (P. Linh Xuân mới)",
+              "{{vnd:1600000}}"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Giá rao không phải giá chốt",
+          "text": "Giá trên Chợ Tốt là giá người bán tự đăng. Tin rất rẻ thường là máy lỗi, máy bán xác hoặc tin thiếu thông tin. Hãy hỏi mã model và tình trạng màn hình trước khi so giá."
+        }
+      ]
+    },
+    {
+      "id": "chon-dong-tcl-55-inch",
+      "title": "Nên chọn dòng TCL 55 inch nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hai dòng TCL 55 inch khác nhau nhiều nhất ở đèn nền và tần số quét. Dòng QLED như T6D và P7K dùng đèn Direct LED, quét 60 Hz, đủ cho xem truyền hình và phim. Dòng QD-Mini LED như A400M, A400 Pro, C6K và C7K quét 144 Hz, hợp với người chơi game hoặc xem thể thao nhiều."
+        },
+        {
+          "type": "p",
+          "text": "Theo FPT Shop, đèn Mini LED của 55A400M có 448 vùng điều khiển. Theo bảng giá niêm yết ngày 29/11/2026 ở trên, dòng QD-Mini LED đắt hơn 55T6D khoảng gấp rưỡi đến gấp đôi."
+        },
+        {
+          "type": "p",
+          "text": "Ngày 29/11/2026, trang tivi 55 inch của TCL Việt Nam liệt kê 13 mẫu, gồm các dòng QLED (P7K, P7L, T6C, T6D, C655, C69B), QD-Mini LED (A400M, C6K, C7K, C755, P8LS), SQD-Mini LED (C8L) và 55P755 Pro. Trang này không ghi giá mà chỉ dẫn sang mục \"Mua ở đâu\"."
+        },
+        {
+          "type": "table",
+          "caption": "So sánh hai mẫu 55 inch theo thông số Điện Máy Xanh đăng, xem ngày 29/11/2026",
+          "headers": [
+            "Thông số",
+            "55T6D",
+            "55A400 Pro"
+          ],
+          "rows": [
+            [
+              "Tấm nền",
+              "HVA, Direct LED, Quantum Dot",
+              "HVA nhám, QD-Mini LED"
+            ],
+            [
+              "Tần số quét thực",
+              "60 Hz",
+              "144 Hz"
+            ],
+            [
+              "Kích thước không chân đế",
+              "122,6 × 71,1 × 7,2 cm",
+              "123,4 × 71 × 3,99 cm"
+            ],
+            [
+              "Khối lượng không chân đế",
+              "9 kg",
+              "12,1 kg"
+            ],
+            [
+              "Cổng HDMI eARC/ARC",
+              "1",
+              "1"
+            ],
+            [
+              "Kèm trong hộp",
+              "Remote, chân đế",
+              "Remote, chân đế"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Tivi 55 inch chiếm bao nhiêu chỗ trên tường?"
+        },
+        {
+          "type": "p",
+          "text": "Theo hai bảng thông số trên, khung tivi TCL 55 inch rộng khoảng 123 cm và cao khoảng 71 cm khi không gắn chân đế. Hãy đo kệ hoặc mảng tường trước khi mua. Bài [kích thước tivi 42 inch](/huong-dan/kich-thuoc-tivi-42-inch) giải thích cách số inch đường chéo đổi ra chiều dài và chiều cao."
+        },
+        {
+          "type": "h3",
+          "text": "Số cổng HDMI có đủ dùng không?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy hỏi người bán số cổng HDMI thực tế, vì trang thông số có thể chưa ghi đủ. Ngày 29/11/2026, Điện Máy Xanh ghi \"Đang cập nhật\" ở tổng số cổng HDMI của mẫu 55T6D. Ở mẫu 55A400 Pro, trang này ghi \"HDMI: 0\" nhưng lại có một cổng eARC/ARC. Nếu bạn cắm cùng lúc đầu thu, máy chơi game và loa, hãy hỏi rõ trước khi đặt."
+        }
+      ]
+    },
+    {
+      "id": "bao-hanh-tivi-tcl",
+      "title": "Bảo hành tivi TCL tính thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "TCL Việt Nam bảo hành miễn phí tivi 24 tháng. Thời hạn tính theo ngày kích hoạt điện tử, nếu không có thì theo ngày trên hóa đơn VAT, nếu cũng không có thì theo ngày sản xuất. Quy định này nằm trong [chính sách bảo hành của TCL](https://www.tcl.com/vn/vi/warranty-policy), có hiệu lực từ 01/02/2023. Khi các ngày không khớp nhau, TCL lấy ngày sớm nhất."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Có kích hoạt hoặc có hóa đơn VAT**: bảo hành 24 tháng, nhưng ngày sản xuất trên số serial không được sớm hơn quá 36 tháng.",
+            "**Không có căn cứ nào**: 24 tháng tính từ ngày sản xuất, và số serial không được cũ hơn 28 tháng.",
+            "**Google TV / Android TV** tự kích hoạt khi bật máy và nối mạng. Tivi không chạy Android có thể kích hoạt trong 30 ngày sau khi mua, bằng cách tải ảnh hóa đơn VAT lên ứng dụng TCL HOME.",
+            "**Máy trưng bày** thường đã được kích hoạt sẵn: gọi tổng đài TCL 1800588880 kèm hóa đơn VAT để điều chỉnh ngày kích hoạt."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Theo [FPT Shop](https://fptshop.com.vn/tin-tuc/dien-may/bao-hanh-tivi-tcl-181746), remote được bảo hành riêng 12 tháng. Bạn xem ngày kích hoạt trên tivi (đã nối mạng) trong Menu > System Selection > Advanced Setting, hoặc quét số serial trong ứng dụng TCL HOME: chạm biểu tượng trái tim, rồi vào Hỗ trợ > Thẻ bảo hành."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Máy không bán qua kênh chính thức",
+          "text": "Theo FPT Shop, sản phẩm không bán qua kênh chính thức tại Việt Nam, đã sửa ở đơn vị khác, rách hoặc bị can thiệp tem bảo hành, hoặc gắn phụ kiện không phải của TCL có thể không được bảo hành. Với máy cũ, nhất là máy xách tay, hãy kiểm tra ngày kích hoạt trước khi trả tiền."
+        },
+        {
+          "type": "p",
+          "text": "Hai chuỗi lớn còn bán thêm gói bảo hành riêng. Ngày 29/11/2026, Điện Máy Xanh có gói \"1 đổi 1\" giá {{vnd:875000}} cho 55T6D và {{vnd:1575000}} cho 55A400 Pro. Cùng ngày, FPT Shop có gói 1 đổi 1 trong 100 ngày khi mua 55A400M, nhưng gói này không áp dụng với giá \"Giá Sốc Online\". Các gói này do cửa hàng cung cấp, không phải TCL."
+        }
+      ]
+    },
+    {
+      "id": "kiem-tra-tivi-tcl-cu",
+      "title": "Mua tivi TCL 55 inch cũ cần kiểm tra gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Với máy cũ, hãy hỏi mã model và số serial trước, rồi xem tận nơi màn hình, remote và ngày kích hoạt bảo hành. Ngày 29/11/2026, Chợ Tốt có 233 tin tivi TCL ở TP.HCM, giá và tình trạng rất khác nhau, có tin không ghi tình trạng máy, nên đừng chọn chỉ vì giá."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Hỏi mã model và năm sản xuất",
+              "text": "Xin ảnh tem phía sau tivi có mã model (ví dụ 55C655 hoặc 55T6D) và số serial. Tra mã đó trên [trang tivi 55 inch của TCL](https://www.tcl.com/vn/vi/tvs/55-inch-tv) hoặc trang nơi bán để biết máy là QLED hay Mini LED, 60 Hz hay 144 Hz."
+            },
+            {
+              "title": "Hỏi còn bảo hành không",
+              "text": "Nhờ người bán xem ngày kích hoạt trong Menu > System Selection > Advanced Setting, hoặc quét số serial trong ứng dụng TCL HOME. Hỏi người bán còn giữ hóa đơn VAT không, vì TCL dùng hóa đơn làm căn cứ khi máy chưa kích hoạt."
+            },
+            {
+              "title": "Kiểm tra màn hình",
+              "text": "Mở một ảnh toàn trắng, một ảnh toàn đen và một ảnh nhiều màu để tìm điểm chết, vệt sáng, sọc hoặc loang màu. Nhìn màn hình từ hai bên và kiểm tra viền có nứt không."
+            },
+            {
+              "title": "Thử remote, mạng và các cổng",
+              "text": "Thử remote và giọng nói. Nối Wi-Fi, mở YouTube. Cắm thử điện thoại hoặc USB vào cổng HDMI và USB."
+            },
+            {
+              "title": "Chốt phụ kiện và cách chở",
+              "text": "Hỏi có chân đế, remote, dây nguồn và giá treo không. Theo thông số Điện Máy Xanh, tivi TCL 55 inch nặng khoảng 9–12 kg khi không gắn chân đế, nên cần thùng hoặc xe phù hợp để chở mà không đè lên màn hình."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các tin trên Chợ Tốt thường ghi tên quận cũ kèm tên phường mới, ví dụ \"Q. Gò Vấp (P. An Nhơn mới)\" hay \"Thành phố Thủ Đức (P. Linh Xuân mới)\". Từ 1/7/2025, địa chỉ chính thức ở TP.HCM dùng tên phường mới, nhưng người bán vẫn quen nói Gò Vấp, Bình Thạnh, Thủ Đức hay Quận 7. Khi hẹn xem máy, hãy hỏi cả hai tên."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn sắp chuyển nhà hoặc rời Việt Nam và muốn bán lại tivi, xem [mục Điện tử trên eno.vn](/c/electronics) hoặc [đăng tin](/post). Bài [thanh lý đồ trước khi rời Việt Nam](/selling-up-before-you-leave-vietnam) có thêm lưu ý khi bán đồ gia dụng."
+        }
+      ]
+    },
+    {
+      "id": "hoi-nguoi-ban-truoc-khi-nhan-tin",
+      "title": "Nên hỏi người bán những gì trước khi chốt?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trước khi nhắn người bán, hãy chuẩn bị ba nhóm câu hỏi: giá đã gồm những gì, máy còn hàng ở đâu, và ai lắp đặt. Hỏi rõ từ đầu sẽ tránh phát sinh chi phí lúc giao máy."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Giá áp dụng đến ngày nào, ở khu vực nào**: Điện Máy Xanh ghi giá theo khu vực TP.HCM. Giá khuyến mãi kết thúc vào một ngày cố định hoặc khi hết số suất giới hạn, nên hỏi cả giá niêm yết thường lẫn giá khuyến mãi.",
+            "**Lắp đặt**: theo Điện Máy Xanh ngày 29/11/2026, mẫu 55T6D được lắp miễn phí lúc giao. Treo tường thì hỏi riêng về giá treo và công lắp, vì giá treo không có trong danh sách đồ kèm hộp.",
+            "**Trả góp**: [CellphoneS](https://cellphones.com.vn/tivi/tcl/55-inch.html) quảng cáo trả góp 0% lãi suất, kỳ hạn 3–6 tháng, qua thẻ tín dụng hoặc công ty tài chính. Điều kiện tùy từng sản phẩm, nên đọc trang của đúng mẫu bạn mua.",
+            "**Hóa đơn VAT**: xin hóa đơn khi mua máy mới, vì TCL dùng hóa đơn làm căn cứ bảo hành khi máy chưa được kích hoạt điện tử.",
+            "**Máy cũ**: hỏi lý do bán, máy từng sửa chưa và đã sửa ở đâu, vì máy sửa ngoài có thể mất bảo hành."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Đặt cùng một bộ câu hỏi cho mọi người bán",
+          "text": "Gửi cùng một tin nhắn gồm mã model, giá, phụ kiện, ngày kích hoạt và cách giao cho mọi người bán. Bạn sẽ so sánh được các lựa chọn trên cùng tiêu chí."
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Giá tivi TCL 43, 50, 65 inch hay lớn hơn. Bảng giá ở trên chỉ gồm mẫu 55 inch.",
+            "So sánh TCL với Samsung, LG, Sony hay các hãng khác.",
+            "Giá tivi ở Hà Nội, Đà Nẵng và các tỉnh khác. Giá máy mới ở trên xem ngày 29/11/2026; riêng giá Điện Máy Xanh ghi rõ là giá tại TP.HCM.",
+            "Phí sửa chữa ngoài bảo hành. TCL tính theo bảng phí riêng, hãy hỏi tổng đài 1800588880."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Tivi TCL 55 inch giá bao nhiêu năm 2026?",
+      "a": "Giá tivi TCL 55 inch tùy dòng và tùy nơi bán. Theo giá niêm yết thường mà CellphoneS, FPT Shop, Điện Máy Xanh và Điện Máy Chợ Lớn đăng ngày 29/11/2026, mẫu QLED 60 Hz 55T6D có giá niêm yết thường thấp nhất trong các mẫu được so sánh, còn dòng QD-Mini LED 144 Hz như 55A400M và 55A400 Pro đắt hơn khoảng gấp rưỡi đến gấp đôi. Các cửa hàng thường bán thấp hơn giá niêm yết trong các đợt khuyến mãi ngắn, và giá thay đổi. Giá cụ thể có trong bảng giá ở trên."
+    },
+    {
+      "q": "Tivi TCL bảo hành mấy năm?",
+      "a": "TCL Việt Nam bảo hành miễn phí tivi 24 tháng, theo chính sách có hiệu lực từ 01/02/2023. Thời hạn tính từ ngày kích hoạt điện tử hoặc ngày trên hóa đơn VAT, và ngày sản xuất trên số serial không được sớm hơn quá 36 tháng. Theo FPT Shop, remote tivi TCL được bảo hành riêng 12 tháng."
+    },
+    {
+      "q": "Cách kiểm tra bảo hành tivi TCL bằng số serial?",
+      "a": "Để kiểm tra bảo hành tivi TCL, mở ứng dụng TCL HOME, chạm biểu tượng trái tim, vào Hỗ trợ > Thẻ bảo hành, rồi quét hoặc nhập số serial trên tem sau máy. Trên tivi đã nối mạng, ngày kích hoạt nằm trong Menu > System Selection > Advanced Setting, theo hướng dẫn của FPT Shop. Tổng đài TCL: 1800588880."
+    },
+    {
+      "q": "Tivi TCL 55 inch dài rộng bao nhiêu cm?",
+      "a": "Tivi TCL 55 inch rộng khoảng 123 cm và cao khoảng 71 cm khi không gắn chân đế. Theo thông số Điện Máy Xanh xem ngày 29/11/2026, mẫu 55T6D đo 122,6 × 71,1 cm, nặng 9 kg. Mẫu 55A400 Pro đo 123,4 × 71 cm, nặng 12,1 kg. Hãy cộng thêm khoảng trống hai bên khi đo kệ hoặc tường."
+    },
+    {
+      "q": "Tivi TCL 55 inch có kèm giá treo tường không?",
+      "a": "Theo trang sản phẩm của Điện Máy Xanh ngày 29/11/2026, hộp tivi TCL 55 inch 55T6D và 55A400 Pro chỉ có remote và chân đế. Giá treo tường không có trong danh sách. Nếu muốn treo tường, hãy hỏi cửa hàng giá treo có kèm theo không và công lắp tính thế nào trước khi đặt hàng."
+    },
+    {
+      "q": "Mua tivi TCL 55 inch cũ có được bảo hành không?",
+      "a": "Tivi TCL 55 inch cũ vẫn được TCL bảo hành nếu còn trong 24 tháng tính từ ngày kích hoạt điện tử, và máy được bán qua kênh chính thức tại Việt Nam. Theo FPT Shop, máy đã sửa ở nơi khác hoặc rách tem bảo hành có thể không được bảo hành. Hãy kiểm tra ngày kích hoạt trong ứng dụng TCL HOME trước khi trả tiền."
+    },
+    {
+      "q": "TCL QLED và QD-Mini LED khác nhau thế nào?",
+      "a": "Trong dòng TCL 55 inch, QLED như 55T6D dùng đèn nền Direct LED và quét 60 Hz. QD-Mini LED như 55A400M và 55A400 Pro dùng đèn Mini LED và quét 144 Hz, theo thông số Điện Máy Xanh và Điện Máy Chợ Lớn; theo FPT Shop, đèn Mini LED của 55A400M có 448 vùng điều khiển. Tivi QD-Mini LED hợp với chơi game và xem thể thao hơn nhưng đắt hơn khoảng gấp rưỡi đến gấp đôi."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Thông tin bảo hành sản phẩm TCL",
+      "publisher": "TCL Việt Nam",
+      "url": "https://www.tcl.com/vn/vi/warranty-policy"
+    },
+    {
+      "title": "Tivi TCL 55 inch",
+      "publisher": "TCL Việt Nam",
+      "url": "https://www.tcl.com/vn/vi/tvs/55-inch-tv"
+    },
+    {
+      "title": "Google Tivi QLED TCL 4K 55 inch 55T6D",
+      "publisher": "Điện Máy Xanh",
+      "url": "https://www.dienmayxanh.com/tivi/google-tivi-qled-tcl-4k-55-inch-55t6d?code=3041094002303"
+    },
+    {
+      "title": "Google Tivi QD-Mini LED TCL 4K 55 inch 55A400 Pro",
+      "publisher": "Điện Máy Xanh",
+      "url": "https://www.dienmayxanh.com/tivi/google-tivi-qd-mini-led-tcl-4k-55-inch-55a400-pro"
+    },
+    {
+      "title": "Google Tivi TCL QLED 4K 55 inch 55T6D",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/google-tivi-tcl-qled-4k-55-inch-55t6d.html"
+    },
+    {
+      "title": "Google Tivi TCL QD-Mini LED 4K 55 inch 2026 55A400M",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/google-tivi-tcl-qd-mini-led-4k-55-inch-2026-55a400m.html"
+    },
+    {
+      "title": "Google Tivi TCL QD-Mini LED 4K 55 inch 2026 55A400 Pro",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/google-tivi-tcl-qd-mini-led-4k-55-inch-2026-55a400-pro.html"
+    },
+    {
+      "title": "Tivi TCL 55 inch",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/tivi/tcl/55-inch.html"
+    },
+    {
+      "title": "TCL Google Tivi A400M",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/tivi/tcl-google-tivi-a400m"
+    },
+    {
+      "title": "TCL Google Tivi A400 Pro",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/tivi/tcl-google-tivi-a400-pro"
+    },
+    {
+      "title": "Google Tivi TCL QD-Mini LED 4K 55 inch 55A400M",
+      "publisher": "Điện Máy Chợ Lớn",
+      "url": "https://dienmaycholon.com/tivi/google-tivi-tcl-qdmini-led-4k-55-inch-55a400m"
+    },
+    {
+      "title": "Bảo hành tivi TCL: Thời gian, cách kiểm tra, chế độ, cách yêu cầu dịch vụ sửa chữa",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/tin-tuc/dien-may/bao-hanh-tivi-tcl-181746"
+    },
+    {
+      "title": "Tivi TCL cũ TPHCM giá rẻ",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-tivi-am-thanh-tivi-tcl-tp-ho-chi-minh-sdab6at1"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "07bd629c5f0d1b78e41bef24a4a12b2da82d68d62d0cc084169b1b4f3f9640bf",
+      "w": 1672,
+      "h": 941,
+      "alt": "Minh họa phẳng thể hiện tivi trên kệ cùng phụ kiện, kính lúp và biểu tượng lá chắn.",
+      "caption": "Chọn tivi và kiểm tra trước khi mua."
+    },
+    "figures": [
+      {
+        "id": "57f1e3fc378c499e06da70d3cff2bfd078c7048e4e3bc7b6f3c59dccf401eee6",
+        "w": 1448,
+        "h": 1086,
+        "after": "bao-hanh-tivi-tcl",
+        "alt": "Tivi nằm cạnh biểu tượng lịch có một chấm được soi bằng kính lúp và biểu tượng lá chắn.",
+        "caption": "Kiểm tra ngày kích hoạt bảo hành trước khi mua."
+      },
+      {
+        "id": "304960fda2d252dea0fe26f10c79eb0abbd063a2c73fa995deebdff967d77095",
+        "w": 1448,
+        "h": 1086,
+        "after": "kiem-tra-tivi-tcl-cu",
+        "alt": "Kính lúp đặt trên góc tivi, bên cạnh biểu tượng cổng kết nối, điều khiển, dây cáp và chân đế.",
+        "caption": "Kiểm tra màn hình, cổng kết nối và phụ kiện kèm máy."
+      }
+    ]
+  }
+}

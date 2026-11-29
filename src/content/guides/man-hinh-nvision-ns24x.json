@@ -1,0 +1,410 @@
+{
+  "slug": "man-hinh-nvision-ns24x",
+  "title": "Màn hình Nvision NS24X: thông số, nơi bán, cách kiểm tra",
+  "description": "Thông số Nvision NS24X theo tin bán, cách tìm máy trên eno.vn, cách phân biệt với mẫu Nvision khác và những gì cần thử trước khi trả tiền.",
+  "h1": "Màn hình Nvision NS24X: tìm máy đang bán và xác nhận đúng model trước khi mua",
+  "eyebrow": "Màn hình máy tính",
+  "intro": "Nvision NS24X là màn hình chơi game 24 inch, 144Hz, có cổng DisplayPort, HDMI và VGA. Ngày 29/11/2026, chúng tôi chỉ tìm thấy tin bán NS24X trên Lazada Philippines, và các tin này không ghi giá. Chúng tôi cũng không tìm thấy website hay bảng thông số chính thức nào của Nvision. Vì vậy, trước khi trả tiền, bạn nên xem nhãn sau máy, kiểm tra tần số quét và hỏi rõ máy có kèm những gì.",
+  "keyPoints": [
+    "Theo tin bán trên Lazada Philippines mà chúng tôi đọc ngày 29/11/2026, **NS24X** là màn hình IPS 24 inch, tần số quét 144Hz, phản hồi 1ms, hỗ trợ AMD FreeSync. Máy có 1 DisplayPort, 1 HDMI, 1 VGA, 1 cổng âm thanh 3.5mm và 1 cổng USB 2.0.",
+    "Tin bán chỉ ghi độ phân giải là \"1080\". Tin cũng không nói hộp có gì và bảo hành ra sao, nên bạn phải hỏi người bán cả hai điều này.",
+    "Ngày 29/11/2026, chúng tôi không tìm thấy trang sản phẩm chính thức nào của Nvision. **Chỉ có nhãn dán sau máy mới chứng minh được đúng model**, nên hãy xin ảnh nhãn trước khi hẹn xem máy.",
+    "Khi xem máy, hãy cắm laptop của bạn qua cổng DisplayPort và xem máy có lên 144Hz không. Qua HDMI hay VGA, tần số có thể thấp hơn, tùy dây cáp và máy tính.",
+    "Trên eno.vn, bạn tìm trong mục [Đồ điện tử](/c/electronics). Theo [trang an toàn](/safety) của eno.vn, chỉ trả tiền khi đã cầm máy trong tay."
+  ],
+  "sections": [
+    {
+      "id": "nvision-ns24x-la-gi",
+      "title": "Nvision NS24X là màn hình gì, thông số ra sao?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "NS24X là màn hình chơi game 24 inch mang thương hiệu Nvision. Theo tin bán trên Lazada Philippines đọc ngày 29/11/2026, máy dùng tấm nền IPS, 144Hz, phản hồi 1ms và hỗ trợ AMD FreeSync. Chúng tôi không tìm thấy website, sách hướng dẫn hay bảng thông số chính thức nào của Nvision. Vì vậy **tin bán của cửa hàng là nguồn thông số duy nhất có công bố**. Mọi con số dưới đây là lời người bán, không phải của nhà sản xuất."
+        },
+        {
+          "type": "table",
+          "caption": "Thông số Nvision NS24X theo tin bán trên Lazada Philippines (đọc ngày 29/11/2026)",
+          "headers": [
+            "Hạng mục",
+            "Tin bán ghi",
+            "Bạn cần tự kiểm tra"
+          ],
+          "rows": [
+            [
+              "Kích thước",
+              "24 inch",
+              "Tên model trên nhãn sau máy"
+            ],
+            [
+              "Tấm nền",
+              "IPS",
+              "Góc nhìn (xem phần kiểm tra bên dưới)"
+            ],
+            [
+              "Độ phân giải",
+              "\"1080\" (không ghi đủ)",
+              "1920 × 1080 trong phần cài đặt màn hình của máy tính"
+            ],
+            [
+              "Tần số quét",
+              "144Hz",
+              "Tần số máy tính báo khi cắm DisplayPort"
+            ],
+            [
+              "Thời gian phản hồi",
+              "1ms",
+              "Không đo được khi xem máy"
+            ],
+            [
+              "Đồng bộ khung hình",
+              "AMD FreeSync",
+              "Có mục FreeSync trong menu màn hình không"
+            ],
+            [
+              "Cổng kết nối",
+              "1 DisplayPort, 1 HDMI, 1 VGA, 1 âm thanh 3.5mm, 1 USB 2.0",
+              "Thử từng cổng bạn định dùng"
+            ],
+            [
+              "Chân đế",
+              "Ngửa lên xuống, xoay dọc",
+              "Chân đế ngửa, xoay được và giữ chắc vị trí"
+            ],
+            [
+              "Kích thước máy",
+              "Màn 56,5 × 33,5 cm; đế 26 × 19 cm; cao tổng 46,5 cm",
+              "Bàn của bạn có đủ chỗ không"
+            ],
+            [
+              "Màu và tình trạng",
+              "Đen, mới",
+              "Tình trạng thật nếu là máy cũ"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tin bán thiếu hai thứ: giá, và thông tin về phụ kiện trong hộp cùng bảo hành. Bạn phải hỏi người bán cả hai."
+        }
+      ]
+    },
+    {
+      "id": "mua-nvision-ns24x-o-dau",
+      "title": "Mua màn hình Nvision NS24X ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ở Việt Nam, khả năng cao nhất là bạn mua được NS24X cũ từ người bán cá nhân. Lý do là ngày 29/11/2026, mọi tin bán của cửa hàng mà chúng tôi tìm thấy đều nằm trên Lazada Philippines. Trên eno.vn, bạn tìm theo tên model và xem mục [Đồ điện tử](/c/electronics). Nếu chưa có, hãy quay lại sau, vì tin mới xuất hiện khi có người đăng."
+        },
+        {
+          "type": "p",
+          "text": "Ngày 29/11/2026, trang đầu mục [Đồ điện tử](/c/electronics) trên eno.vn chưa có tin Nvision nào. Phần lớn tin trong mục là điện thoại, đồng hồ thông minh và laptop. Mục này có ô tìm kiếm và có thể sắp xếp theo tin mới nhất hoặc theo giá, nên hãy quay lại tìm \"nvision\" và \"NS24X\"."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Tìm theo tên model",
+              "text": "Gõ \"NS24X\" vào ô tìm kiếm trên [eno.vn](/), rồi gõ thêm \"nvision\". Người bán hay bỏ mã model hoặc gõ sai."
+            },
+            {
+              "title": "Xem mục Đồ điện tử, chọn tin mới nhất",
+              "text": "Mở [Đồ điện tử](/c/electronics) và sắp xếp theo tin mới nhất. Một chiếc màn hình có thể được đăng mà tiêu đề không ghi tên hãng."
+            },
+            {
+              "title": "Nhắn người bán trước khi đi xem",
+              "text": "Xin ảnh nhãn dán sau máy và ảnh màn hình đang bật. Hỏi luôn danh sách phụ kiện kèm theo: chân đế, dây nguồn hoặc adapter, dây tín hiệu."
+            },
+            {
+              "title": "So với lựa chọn khác",
+              "text": "Nếu không tìm được NS24X, một màn hình 24 inch có nhiều thông tin hơn có thể là lựa chọn an toàn hơn. [Bài về màn hình Dell 24 inch cũ](/guides/used-dell-24-inch-monitor) (tiếng Anh) liệt kê các model, giá tham khảo ở cửa hàng và cách kiểm tra."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Bạn muốn bán NS24X?",
+          "text": "[Đăng tin](/post) kèm mã model chính xác trên nhãn sau máy, ảnh chụp nhãn và danh sách phụ kiện. Người mua tìm \"NS24X\" chỉ thấy tin của bạn khi tin có đúng mã này."
+        }
+      ]
+    },
+    {
+      "id": "phan-biet-ns24x-voi-mau-nvision-khac",
+      "title": "Làm sao biết đúng là NS24X chứ không phải mẫu Nvision khác?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đọc mã model trên nhãn dán sau màn hình và kiểm tra xem có ghi đúng NS24X không. Nvision bán nhiều màn hình chơi game 24 inch có tên và tính năng quảng cáo gần giống nhau. Tiêu đề tin bán cũng có thể không khớp với máy thật."
+        },
+        {
+          "type": "p",
+          "text": "Ví dụ, một tin bán Nvision khác trên Lazada Philippines, đọc ngày 29/11/2026, ghi mã model EG24XT. Mẫu này được quảng cáo là màn hình IPS 240Hz, 1ms, có bản 24 inch và 27 inch, bảo hành 2 năm qua nhà cung cấp tại Philippines. Vậy một màn Nvision 24 inch có chữ \"X\" trong tên chưa chắc đã là NS24X."
+        },
+        {
+          "type": "table",
+          "caption": "So sánh hai màn hình Nvision 24 inch theo tin bán trên Lazada Philippines (đọc ngày 29/11/2026)",
+          "headers": [
+            "Thông tin trong tin bán",
+            "NS24X",
+            "EG24XT"
+          ],
+          "rows": [
+            [
+              "Tần số quét",
+              "144Hz",
+              "240Hz (bản 24 inch)"
+            ],
+            [
+              "Thời gian phản hồi",
+              "1ms",
+              "1ms"
+            ],
+            [
+              "Tấm nền",
+              "IPS",
+              "IPS"
+            ],
+            [
+              "Kích thước",
+              "24 inch",
+              "24 inch và 27 inch"
+            ],
+            [
+              "Cổng kết nối",
+              "DisplayPort, HDMI, VGA, âm thanh, USB 2.0",
+              "Không ghi"
+            ],
+            [
+              "Bảo hành",
+              "Không ghi",
+              "2 năm, nhà cung cấp tại Philippines"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Nhãn sau máy bị mất hoặc mờ thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Khi không đọc được nhãn, hãy mở menu trên màn hình, vì menu có thể hiện tên model hoặc thông tin firmware. Phần cài đặt màn hình trên máy tính cũng hiện tên mà màn hình tự báo. Nếu cả hai đều không ghi NS24X, hãy trả giá như một màn hình 24 inch không rõ model, đừng trả theo model trong tin bán."
+        },
+        {
+          "type": "h3",
+          "text": "NS24X là tấm nền IPS hay TN?"
+        },
+        {
+          "type": "p",
+          "text": "Tin bán ghi là IPS, và bạn có thể tự kiểm tra. Màn IPS giữ màu khá ổn khi nhìn nghiêng hoặc nhìn từ trên xuống. Màn TN thì đổi màu hoặc tối đi rõ rệt ở các góc đó. Trang EIZO Monitor Test (link ở phần dưới) có bài thử góc nhìn dành cho việc này."
+        }
+      ]
+    },
+    {
+      "id": "kiem-tra-truoc-khi-tra-tien",
+      "title": "Cần kiểm tra gì trước khi trả tiền cho NS24X cũ?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trước khi trả tiền, hãy kiểm tra năm thứ: nhãn model, tần số quét qua DisplayPort, điểm chết, từng cổng bạn sẽ dùng, và chân đế. Nếu được, mang theo laptop của bạn và một dây DisplayPort (hoặc adapter USB-C sang DisplayPort). Máy tính của người bán có thể che mất lỗi."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đối chiếu nhãn",
+              "text": "So nhãn sau máy với ảnh người bán đã gửi và với tin đăng. Ghi lại số serial."
+            },
+            {
+              "title": "Xác nhận 144Hz",
+              "text": "Cắm qua DisplayPort, chọn 144Hz trong phần cài đặt màn hình của máy tính, rồi mở [TestUFO](https://www.testufo.com/). Trang này có ô hiện tần số quét (Refresh Rate) đang chạy. Nếu chỉ thấy 60Hz, hãy thử dây hoặc cổng khác trước khi quyết định."
+            },
+            {
+              "title": "Dò điểm chết, điểm kẹt",
+              "text": "Mở [EIZO Monitor Test](https://www.eizo.be/monitor-test/) ở chế độ toàn màn hình. Chạy bài thử điểm ảnh lỗi trên nền đen, trắng, đỏ, xanh lá và xanh dương. Chạy thêm bài thử độ đồng đều để xem đèn nền có loang không."
+            },
+            {
+              "title": "Thử từng cổng",
+              "text": "Nếu bạn sẽ dùng HDMI, VGA hoặc cắm tai nghe vào cổng âm thanh, hãy thử luôn các cổng đó."
+            },
+            {
+              "title": "Kiểm tra chân đế và nút bấm",
+              "text": "Ngửa màn hình và xoay dọc như tin bán ghi. Chân đế phải giữ chắc vị trí, và mọi nút trên menu phải bấm được."
+            },
+            {
+              "title": "Kiểm tra FreeSync",
+              "text": "Tìm mục FreeSync trong menu màn hình. Máy tính của bạn có dùng được FreeSync hay không còn tùy card đồ họa."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Lỗi hay gặp nhất",
+          "text": "Khi màn hình chỉ lên 60Hz lúc xem máy, người bán thường nói là \"do dây\". Có thể đúng là do dây, nhưng hãy thử bằng dây DisplayPort của bạn trước khi tin. **Không thấy 144Hz ngay lúc xem máy thì đừng tin lời quảng cáo 144Hz.**"
+        }
+      ]
+    },
+    {
+      "id": "phu-kien-di-kem",
+      "title": "NS24X đi kèm những phụ kiện gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chưa có danh sách phụ kiện chính thức nào cho NS24X. Ngày 29/11/2026, cả hai tin bán NS24X trên Lazada Philippines cũng không ghi hộp có gì. Trước khi chốt giá, hãy nhờ người bán liệt kê đủ những gì kèm theo, rồi kiểm tra từng món khi nhận."
+        },
+        {
+          "type": "table",
+          "caption": "Những món cần người bán xác nhận (ngày 29/11/2026 chưa có danh sách phụ kiện chính thức của NS24X)",
+          "headers": [
+            "Món",
+            "Vì sao quan trọng",
+            "Cách kiểm tra"
+          ],
+          "rows": [
+            [
+              "Chân đế và đế",
+              "Muốn ngửa và xoay dọc như tin bán ghi thì cần chân đế gốc",
+              "Lắp vào và xoay thử màn hình"
+            ],
+            [
+              "Dây nguồn hoặc adapter",
+              "Tin bán không ghi máy dùng loại nào",
+              "Bật máy bằng chính món kèm theo, không dùng đồ dự phòng của người bán"
+            ],
+            [
+              "Dây DisplayPort",
+              "Cần có nó để kiểm chứng 144Hz",
+              "Dùng nó để thử ngay lúc xem máy"
+            ],
+            [
+              "Hộp, sách hướng dẫn, hóa đơn",
+              "Giúp khi cần bảo hành và khi bán lại",
+              "Xin xem; hóa đơn cho biết máy được mua ở đâu"
+            ],
+            [
+              "Bảo hành",
+              "Tin bán NS24X không ghi; chưa rõ ai bảo hành tại Việt Nam",
+              "Hỏi người bán và nhờ ghi bằng tin nhắn; coi như không có bảo hành nếu mua của cá nhân"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Thiếu phụ kiện thì thường mua bù được, nhưng máy sẽ mất giá. Hãy trả giá theo đúng những gì đang có trước mặt bạn."
+        }
+      ]
+    },
+    {
+      "id": "gap-nguoi-ban-va-tra-tien",
+      "title": "Gặp người bán và trả tiền thế nào cho an toàn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy hẹn ở nơi công cộng đông người, và chỉ trả tiền khi đã cầm máy trong tay và máy chạy tốt. Đây là lời khuyên trên [trang an toàn](/safety) của eno.vn. Trang này cũng nói eno.vn không giữ hay xử lý tiền, nên eno.vn không thể hoàn hay hủy giao dịch giúp bạn."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Đừng chuyển cọc để \"giữ máy\".** eno.vn coi mọi yêu cầu trả tiền cọc, phí giữ hàng hay phí ship là dấu hiệu lừa đảo.",
+            "Nếu chuyển khoản, hãy chắc chắn tiền đã vào tài khoản người bán rồi mới rời đi. Ảnh chụp màn hình không phải là bằng chứng.",
+            "Giữ lại tin nhắn và hóa đơn nếu có. Nếu có chuyện, bấm Báo cáo (Report) trên tin đăng hoặc trong cuộc chat.",
+            "Chọn quán cà phê hoặc trung tâm thương mại có ổ điện để thử màn hình trước khi giao tiền."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Giá NS24X tại Việt Nam.** Không tin bán nào chúng tôi đọc ngày 29/11/2026 có ghi giá. Muốn biết giá màn hình 24 inch ở Việt Nam, xem [bài về màn hình Dell 24 inch cũ](/guides/used-dell-24-inch-monitor) (tiếng Anh).",
+            "**Bảo hành tại Việt Nam.** Chúng tôi không tìm thấy kênh bảo hành nào của Nvision ở Việt Nam. Hãy hỏi người bán xem ai bảo hành, nếu có.",
+            "**Hiệu năng đo thực tế.** Chúng tôi không tìm thấy bài đánh giá độc lập nào đo thời gian phản hồi hay màu sắc của NS24X."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Màn hình Nvision NS24X thông số thế nào?",
+      "a": "Theo tin bán trên Lazada Philippines, Nvision NS24X là màn hình chơi game IPS 24 inch, tần số quét 144Hz, phản hồi 1ms, hỗ trợ AMD FreeSync. Máy có một DisplayPort, một HDMI, một VGA, cổng âm thanh 3.5mm và cổng USB 2.0. Chân đế ngửa và xoay dọc được, còn độ phân giải chỉ ghi là 1080. Đây là số liệu của người bán, đọc ngày 29/11/2026, vì chưa có bảng thông số chính thức của Nvision."
+    },
+    {
+      "q": "Nvision NS24X là tấm nền IPS hay TN?",
+      "a": "Nvision NS24X được bán là màn hình IPS trên tin đăng Lazada Philippines, đọc ngày 29/11/2026. Không có bảng thông số chính thức nào của Nvision để xác nhận loại tấm nền này. Người mua có thể tự thử bằng cách nhìn màn hình từ bên cạnh và từ trên xuống. Tấm nền IPS giữ màu ổn ở các góc đó, còn tấm nền TN đổi màu hoặc tối đi rõ rệt."
+    },
+    {
+      "q": "Mua màn hình Nvision NS24X ở đâu tại Việt Nam?",
+      "a": "Ở Việt Nam, màn hình Nvision NS24X nhiều khả năng là máy cũ của người bán cá nhân. Ngày 29/11/2026, các tin bán NS24X duy nhất của cửa hàng tìm thấy trên mạng đều nằm trên Lazada Philippines. Trên eno.vn, hãy tìm \"NS24X\" và \"Nvision\", rồi xem mục Đồ điện tử theo tin mới nhất. Nên xin ảnh nhãn sau máy trước khi đi xem."
+    },
+    {
+      "q": "Cách kiểm tra màn hình có chạy đúng 144Hz không?",
+      "a": "Để kiểm tra màn hình như Nvision NS24X có chạy 144Hz không, hãy cắm qua cổng DisplayPort và chọn 144Hz trong phần cài đặt màn hình của máy tính. Sau đó mở trang TestUFO, trang này có ô hiện tần số quét đang chạy. Nếu chỉ thấy 60Hz, hãy thử dây hoặc cổng khác. Qua HDMI hay VGA, tần số có thể thấp hơn, tùy dây và máy tính."
+    },
+    {
+      "q": "Nvision NS24X trong hộp có những gì?",
+      "a": "Tính đến ngày 29/11/2026, chưa có danh sách phụ kiện chính thức cho Nvision NS24X, và các tin bán trên Lazada Philippines cũng không ghi hộp có gì. Người mua nên nhờ người bán xác nhận chân đế, dây nguồn hoặc adapter, dây DisplayPort, cùng hộp, sách hướng dẫn và hóa đơn. Kiểm tra từng món khi nhận máy và trả giá theo đúng những gì có thật."
+    },
+    {
+      "q": "Màn hình Nvision NS24X có bảo hành ở Việt Nam không?",
+      "a": "Tin bán Nvision NS24X trên Lazada Philippines, đọc ngày 29/11/2026, không ghi bảo hành. Chúng tôi cũng không tìm thấy kênh bảo hành nào của Nvision tại Việt Nam. Một chiếc NS24X cũ mua của người bán cá nhân nên được coi là không có bảo hành, trừ khi người bán cam kết bằng văn bản. Nếu có hóa đơn, hóa đơn cho biết máy được mua lần đầu ở đâu."
+    },
+    {
+      "q": "Phân biệt Nvision NS24X với các màn hình Nvision khác thế nào?",
+      "a": "Nvision NS24X được nhận biết qua mã model trên nhãn dán sau màn hình. Nvision bán nhiều màn hình chơi game 24 inch có tên gần giống nhau. Ví dụ, trên Lazada Philippines, EG24XT là mẫu 240Hz, còn NS24X là 144Hz. Nếu nhãn bị mất, hãy xem tên model mà màn hình tự báo trong phần cài đặt màn hình của máy tính."
+    }
+  ],
+  "sources": [
+    {
+      "title": "NVISION NS24X 24″ 1MS 144HZ GAMING MONITOR",
+      "publisher": "Lazada Philippines",
+      "url": "https://www.lazada.com.ph/products/nvision-ns24x-24-1ms-144hz-gaming-monitor-i321516980.html"
+    },
+    {
+      "title": "NVISION NS24X 24″ 1MS 144HZ GAMING MONITOR (tin bán biến thể)",
+      "publisher": "Lazada Philippines",
+      "url": "https://www.lazada.com.ph/products/nvision-ns24x-24-1ms-144hz-gaming-monitor-i321516980-s667222287.html"
+    },
+    {
+      "title": "Nvision 24 27 Inch 240HZ Gaming IPS Monitor 1ms Frameless Flat FHD Gaming Monitor EG24XT",
+      "publisher": "Lazada Philippines",
+      "url": "https://www.lazada.com.ph/products/nvision-24-27-inch-gaming-ips-monitor-240hz-200hz-144hz-1ms-frameless-flat-fhd-gaming-monitor-for-desktop-pc-laptop-i3333920965.html"
+    },
+    {
+      "title": "Monitor test",
+      "publisher": "EIZO",
+      "url": "https://www.eizo.be/monitor-test/"
+    },
+    {
+      "title": "TestUFO",
+      "publisher": "Blur Busters",
+      "url": "https://www.testufo.com/"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "fc63bb63cb329a8f41adf8a573a9faf68fc7e646112ded1a9e66a9b94067243b",
+      "w": 1672,
+      "h": 941,
+      "alt": "Minh họa phẳng thể hiện màn hình, kính lúp, dây cáp, bộ nguồn và hộp mở trên bàn.",
+      "caption": "Minh họa khái niệm về kiểm tra màn hình trước khi mua."
+    },
+    "figures": [
+      {
+        "id": "1e0ac8572a61ce04538ef1b9c6483c79d7feafbbe6bf830dbc10f900c76cbe3e",
+        "w": 1448,
+        "h": 1086,
+        "after": "kiem-tra-truoc-khi-tra-tien",
+        "alt": "Màn hình minh họa hiển thị các ô màu dịu, bên cạnh dây cáp cuộn và kính lúp đặt trên viền.",
+        "caption": "Kiểm tra tình trạng và thử hiển thị của màn hình cũ trước khi trả tiền."
+      }
+    ]
+  }
+}

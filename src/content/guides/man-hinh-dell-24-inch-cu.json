@@ -1,0 +1,398 @@
+{
+  "slug": "man-hinh-dell-24-inch-cu",
+  "title": "Màn hình Dell 24 inch cũ: chọn mã, giá và cách kiểm tra",
+  "description": "Màn hình Dell 24 inch cũ: phân biệt P2419H, U2419H, S2421HN, U2421E, giá máy cũ ở HACOM và CellphoneS tháng 11/2026, cách tra Service Tag và kiểm tra điểm chết.",
+  "h1": "Màn hình Dell 24 inch cũ: mã nào là mã nào, cửa hàng bán giá bao nhiêu và cần kiểm tra gì trước khi mua",
+  "eyebrow": "Đồ điện tử cũ",
+  "intro": "Màn hình Dell 24 inch cũ phần lớn là tấm nền IPS 23,8 inch như P2419H, U2419H hay S2421HN, và tháng 11/2026 các cửa hàng ở Việt Nam bán lại kèm bảo hành 3 đến 6 tháng. Trước khi nhắn người bán, hãy xem chữ cái trong mã máy và Service Tag trên nhãn sau lưng màn hình. Chữ cái cho biết cổng kết nối, tần số quét và máy có sạc được laptop hay không.",
+  "keyPoints": [
+    "Màn hình Dell loại 24 inch có đường chéo vùng hiển thị là **60,47 cm (23,8 inch)**, theo trang thông số của Dell cho mẫu P2425H. Con số 24 là cách gọi làm tròn theo cỡ màn hình.",
+    "Ngày 27/11/2026, máy cũ ở HACOM và CellphoneS có giá từ {{vnd:2290000}} (S2421HN) đến {{vnd:3990000}} (U2421E). Ngày 29/11/2026, U2424H mới ở CellphoneS giá {{vnd:4890000}}.",
+    "Theo Dell, màn hình sản xuất từ năm 2016 có **Service Tag** trên nhãn sau lưng và trong menu OSD, tra được trên trang hỗ trợ của Dell. Máy sản xuất trước 2016 chỉ có số serial.",
+    "Theo quy định điểm ảnh của Dell, trong thời gian bảo hành, chỉ một điểm sáng cũng đủ để được thay màn hình. Phần lớn các mẫu được chấp nhận tối đa 5 điểm ảnh phụ (subpixel) tối.",
+    "Chỉ một số mẫu sạc được laptop. Cổng USB-C của U2421E cấp 90 W, còn cổng USB-C của P2425H chỉ truyền dữ liệu, tối đa 15 W, theo Dell."
+  ],
+  "sections": [
+    {
+      "id": "phan-biet-cac-ma-dell-24-inch",
+      "title": "Màn hình Dell 24 inch cũ có những mã nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hàng cũ trên thị trường Việt Nam chủ yếu thuộc ba dòng: **U** (UltraSharp), **P** (Dell Pro) và **S** (Dell S). Chữ cái đầu mã máy cho biết dòng sản phẩm. Trang quy định điểm ảnh của Dell, hãng máy tính Mỹ, cũng liệt kê thêm dòng G (gaming) và một số dòng khác."
+        },
+        {
+          "type": "p",
+          "text": "Tất cả các mã trong bảng dưới đều dùng tấm nền IPS 23,8 inch (riêng U2421E tỉ lệ 16:10 được ghi 24,1 inch) và chuẩn treo VESA 100 x 100 mm, nên lắp vừa tay treo màn hình thông dụng. Thứ khác nhau giữa các mã là độ phân giải, tần số quét và cổng kết nối. Ba thứ này quan trọng hơn tên dòng máy."
+        },
+        {
+          "type": "table",
+          "caption": "Các mã Dell 24 inch thường được bán lại ở Việt Nam (thông số theo trang của Dell, HACOM và CellphoneS trong phần Nguồn, đọc ngày 29/11/2026)",
+          "headers": [
+            "Mã máy",
+            "Độ phân giải, tần số quét",
+            "Cổng đáng chú ý",
+            "Nguồn thông số"
+          ],
+          "rows": [
+            [
+              "P2419H",
+              "1920 x 1080, 60 Hz",
+              "DisplayPort 1.2, HDMI 1.4, VGA, hub USB",
+              "HACOM"
+            ],
+            [
+              "U2419H",
+              "1920 x 1080, 60 Hz",
+              "DisplayPort 1.4 vào, DisplayPort ra (MST), HDMI 1.4, USB 3.0, cổng âm thanh",
+              "HACOM"
+            ],
+            [
+              "S2421HN",
+              "1920 x 1080, 75 Hz, FreeSync",
+              "2 x HDMI, cổng âm thanh; không có DisplayPort",
+              "CellphoneS"
+            ],
+            [
+              "U2421E",
+              "1920 x 1200 (16:10), 60 Hz",
+              "USB-C 90 W, DisplayPort vào và ra (MST), HDMI, cổng mạng RJ-45",
+              "CellphoneS"
+            ],
+            [
+              "P2423D",
+              "2560 x 1440 (2K), 60 Hz",
+              "DisplayPort 1.2, HDMI, hub USB",
+              "CellphoneS"
+            ],
+            [
+              "P2425H (đang bán mới)",
+              "1920 x 1080, tối đa 100 Hz",
+              "HDMI 1.4, DisplayPort 1.2, VGA, USB-C (chỉ dữ liệu, 15 W)",
+              "Dell"
+            ],
+            [
+              "U2424H (đang bán mới)",
+              "1920 x 1080, 120 Hz",
+              "2 x DisplayPort 1.4, HDMI 1.4, 2 x USB-C",
+              "CellphoneS"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Chỉ cần biết dòng máy hay phải biết đúng mã?"
+        },
+        {
+          "type": "p",
+          "text": "Phải biết đúng mã, vì cùng một dòng nhưng các đời máy khác nhau khá nhiều. P2419H chạy 60 Hz và không có USB-C. P2425H cùng dòng P, cùng cỡ, nhưng lên tới 100 Hz và có cổng USB-C. Nếu tin đăng chỉ ghi \"Dell P24\" hay \"Dell UltraSharp 24\", hãy hỏi mã đầy đủ trước khi so giá."
+        }
+      ]
+    },
+    {
+      "id": "gia-man-hinh-dell-24-inch-cu",
+      "title": "Màn hình Dell 24 inch cũ giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Theo trang của HACOM và CellphoneS, ngày 27/11/2026 màn hình Dell 24 inch cũ có giá từ {{vnd:2290000}} đến {{vnd:3990000}}, kèm bảo hành cửa hàng 3 đến 6 tháng. Ngày 29/11/2026, nhiều mã trong số này đang tạm hết hàng, nên hãy coi đây là giá tham chiếu, không phải hàng có sẵn để mua ngay."
+        },
+        {
+          "type": "table",
+          "caption": "Giá màn hình Dell 24 inch ở cửa hàng, đọc trên trang HACOM và CellphoneS ngày 29/11/2026 (đã gồm VAT)",
+          "headers": [
+            "Mã và tình trạng",
+            "Cửa hàng",
+            "Giá",
+            "Bảo hành cửa hàng"
+          ],
+          "rows": [
+            [
+              "S2421HN, cũ",
+              "CellphoneS",
+              "{{vnd:2290000}} (tạm hết hàng)",
+              "6 tháng"
+            ],
+            [
+              "P2419H, cũ, không vỏ hộp",
+              "HACOM",
+              "{{vnd:2299000}} (đặt trước, giao sau)",
+              "3 tháng"
+            ],
+            [
+              "U2419H, cũ",
+              "HACOM",
+              "{{vnd:3499000}} (đặt trước, giao sau)",
+              "3 tháng"
+            ],
+            [
+              "U2421E, cũ",
+              "CellphoneS",
+              "{{vnd:3990000}} (tạm hết hàng)",
+              "6 tháng"
+            ],
+            [
+              "P2423D, cũ",
+              "CellphoneS",
+              "Liên hệ báo giá (tạm hết hàng)",
+              "6 tháng"
+            ],
+            [
+              "U2424H, mới",
+              "CellphoneS",
+              "{{vnd:4890000}}",
+              "36 tháng (chính hãng)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Giá cửa hàng đã bao gồm bảo hành, hóa đơn VAT điện tử và quyền đổi 1-1 khi máy lỗi phần cứng. Theo CellphoneS, hạn đổi là 15 ngày với S2421HN và U2421E, 30 ngày với P2423D. Mua của người bán cá nhân thường không có những thứ này. Trước khi chốt giá với người bán lẻ, hãy so với giá cửa hàng cho cùng mã và tự cân nhắc khoản bảo hành bị thiếu đáng bao nhiêu với bạn."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Hàng cũ hay thiếu chân đế và hộp",
+          "text": "HACOM bán P2419H cũ **không kèm vỏ hộp**, chỉ có dây nguồn và cáp HDMI. CellphoneS ghi S2421HN và U2421E cũ không kèm phụ kiện, chỉ có dây nguồn. Hãy hỏi rõ có chân đế và cáp tín hiệu không, vì màn hình không có chân đế thì phải mua thêm tay treo VESA."
+        }
+      ]
+    },
+    {
+      "id": "kiem-tra-dung-ma-may",
+      "title": "Kiểm tra đúng mã máy trước khi nhắn người bán thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy xin người bán ảnh chụp rõ nhãn dán sau lưng màn hình. Theo Dell, nhãn này ghi Service Tag, Express Service Code và số serial (S/N) hoặc PPID. Mã máy trên nhãn phải trùng với mã ghi trong tin đăng."
+        },
+        {
+          "type": "p",
+          "text": "Dell cho biết Service Tag cũng hiện trong menu OSD, mở bằng các nút bấm hoặc cần joystick trên màn hình. Màn hình sản xuất trước năm 2016 không có Service Tag hay Express Service Code. Với các máy này, Dell hướng dẫn tra tài liệu theo tên mẫu máy. Nếu nhãn không có Service Tag thì nhiều khả năng máy đã cũ hơn, và người bán nên nói rõ điều này."
+        },
+        {
+          "type": "h3",
+          "text": "Service Tag cho biết được gì?"
+        },
+        {
+          "type": "p",
+          "text": "Nhập Service Tag trên [trang hỗ trợ của Dell](https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/locate-service-tag/projectors-monitors) để biết chính xác mẫu máy, tải hướng dẫn sử dụng và driver. Với màn hình sản xuất trước 2016, bộ phận hỗ trợ kỹ thuật của Dell cần số serial khi xử lý bảo hành, nên hãy ghi lại cả số này. Bảo hành mua ở nước khác có được áp dụng ở Việt Nam không thì phải hỏi bộ phận hỗ trợ của Dell, kèm Service Tag."
+        },
+        {
+          "type": "p",
+          "text": "Nếu trang không nhận Service Tag, Dell khuyên kiểm tra lại các ký tự dễ nhầm: chữ O và số 0, chữ l và số 1, chữ B và số 8. Bạn cũng có thể thử nhập Express Service Code thay cho Service Tag."
+        }
+      ]
+    },
+    {
+      "id": "kiem-tra-khi-xem-may",
+      "title": "Khi đến xem màn hình cần kiểm tra những gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cần chạy chế độ tự kiểm tra có sẵn của Dell, soi điểm sáng và điểm tối trên nền màu trơn, rồi thử từng cổng bạn định dùng. Cả ba việc mất khoảng mười phút. Hãy mang theo laptop và cáp của chính bạn."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đối chiếu nhãn",
+              "text": "Kiểm tra mã máy và Service Tag trên nhãn sau lưng có trùng với ảnh người bán đã gửi và với thông tin trong menu OSD không."
+            },
+            {
+              "title": "Chạy chế độ tự kiểm tra (BIST)",
+              "text": "Dell gọi đây là chế độ chẩn đoán tích hợp. Mỗi mẫu làm hơi khác nhau: vào Dell.com/support/manuals, tìm mẫu máy, mở User Guide, vào phần Troubleshooting và làm theo trang \"Built-in diagnostics\". Theo Dell, nếu lỗi vẫn hiện trong lúc tự kiểm tra thì lỗi nằm ở chính màn hình. Nếu lỗi không hiện, Dell coi là màn hình hoạt động bình thường."
+            },
+            {
+              "title": "Soi điểm sáng, điểm tối",
+              "text": "Trong lúc tự kiểm tra, hoặc khi mở ảnh toàn màn hình màu trắng, đen, đỏ, xanh lá và xanh dương, nhìn kỹ xem có chấm nào luôn sáng hoặc luôn tối không."
+            },
+            {
+              "title": "Thử cổng kết nối",
+              "text": "Cắm laptop qua cổng bạn sẽ dùng hằng ngày: HDMI, DisplayPort hoặc USB-C. Với mẫu có USB-C, nếu bạn cần màn hình sạc laptop thì kiểm tra xem laptop có nhận sạc không."
+            },
+            {
+              "title": "Kiểm tra chân đế và nút bấm",
+              "text": "Nếu có chân đế, thử nghiêng và xem màn hình có giữ nguyên vị trí không. Bấm nút hoặc cần joystick xem menu có mở được không."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Màn hình có điểm chết thì Dell có thay không?"
+        },
+        {
+          "type": "p",
+          "text": "Dell thay màn hình chỉ vì một điểm sáng, nhưng chỉ khi máy còn bảo hành. Theo [quy định điểm ảnh của Dell](https://www.dell.com/support/kbdoc/en-us/000126004/dell-display-pixel-guidelines), chương trình Premium Panel Exchange áp dụng cho các dòng UltraSharp, Dell Pro P (trừ P1424H và P1425) và dòng S đời 2020 trở về sau, cùng một số dòng khác. Phần lớn các mẫu này được chấp nhận tối đa 5 điểm ảnh phụ (subpixel) tối. Vì vậy một màn hình cũ chỉ có vài chấm tối sẽ không được thay, kể cả khi còn bảo hành."
+        }
+      ]
+    },
+    {
+      "id": "chon-ma-cho-laptop",
+      "title": "Dùng với laptop thì nên chọn mã nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nếu muốn một sợi cáp vừa xuất hình vừa sạc laptop, U2421E là mẫu duy nhất trong bài làm được việc này. Theo CellphoneS, cổng USB-C của U2421E cấp 90 W. Dell ghi cổng USB-C của P2425H chỉ truyền dữ liệu, tối đa 15 W, nên không đủ sạc phần lớn laptop."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Laptop chỉ có HDMI:** S2421HN có hai cổng HDMI, không có DisplayPort. Mẫu này hợp với laptop có cổng HDMI, hoặc dùng chung cho laptop và máy chơi game.",
+            "**Nối hai màn hình từ một cáp:** U2419H và U2421E có cổng DisplayPort ra hỗ trợ MST, nối tiếp được màn hình thứ hai.",
+            "**Máy bàn văn phòng đời cũ:** P2419H và P2425H vẫn còn cổng VGA.",
+            "**Cần thêm không gian hiển thị:** độ phân giải 1920 x 1200 của U2421E cao hơn Full HD một chút. P2423D với 2560 x 1440 rộng hơn hẳn."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn còn đang chọn laptop, xem thêm [nên mua Dell Inspiron hay Vostro cũ](/huong-dan/nen-mua-dell-inspiron-hay-vostro) và [nên mua laptop cũ HP hay Lenovo](/huong-dan/nen-mua-laptop-cu-hp-hay-lenovo)."
+        }
+      ]
+    },
+    {
+      "id": "tim-man-hinh-dell-cu-tren-eno",
+      "title": "Tìm màn hình Dell cũ trên eno.vn",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eno.vn là chợ rao vặt cho người nước ngoài và người Việt ở Việt Nam. Màn hình được đăng trong [mục Điện tử](/c/electronics). Hãy nhắn tin cho người bán trên eno.vn để xin ảnh nhãn sau lưng và mã máy đầy đủ trước khi hẹn xem."
+        },
+        {
+          "type": "p",
+          "text": "Hẹn ở nơi có ổ điện để cắm thử màn hình trước khi trả tiền. Trang [an toàn khi giao dịch](/safety) của eno.vn có lưu ý khi gặp người bán. Nếu bạn muốn bán màn hình của mình, bạn có thể [đăng tin](/post)."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Người bán: chụp nhãn trong tin đăng",
+          "text": "Nếu bạn bán, hãy chụp nhãn sau lưng, chân đế và màn hình đang hiện nền trắng. Người mua thấy được mã máy và Service Tag sẽ biết chính xác mình đang so sánh với máy nào."
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Màn hình Dell 27 inch trở lên và màn hình hãng khác. Giá và các mã máy này khác với bảng ở trên.",
+            "Một máy cụ thể còn bảo hành Dell không, hay bảo hành có chuyển sang người mua được không. Chỉ bộ phận hỗ trợ của Dell trả lời được, dựa trên Service Tag.",
+            "Sửa tấm nền hoặc đèn nền bị lỗi. Hãy hỏi Dell hoặc tiệm sửa chữa để được báo giá."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Có nên mua màn hình Dell 24 inch cũ không?",
+      "a": "Màn hình Dell 24 inch cũ thường là tấm nền IPS 23,8 inch, chuẩn treo VESA 100 x 100 mm, có cổng HDMI hoặc DisplayPort. Tháng 11/2026, HACOM và CellphoneS bán lại các mã như P2419H, U2419H, S2421HN kèm bảo hành cửa hàng 3 đến 6 tháng. Rủi ro chính khi mua màn hình Dell cũ là lỗi tấm nền và thiếu chân đế, cả hai đều kiểm tra được khi đến xem máy."
+    },
+    {
+      "q": "Cách kiểm tra bảo hành màn hình Dell cũ?",
+      "a": "Để kiểm tra bảo hành màn hình Dell cũ, tìm Service Tag trên nhãn sau lưng màn hình hoặc trong menu OSD, rồi nhập vào trang hỗ trợ của Dell. Theo Dell, màn hình sản xuất trước năm 2016 không có Service Tag, chỉ có số serial, và bộ phận hỗ trợ kỹ thuật dùng số serial này khi xử lý bảo hành. Bảo hành mua ở nước khác có áp dụng ở Việt Nam không thì hỏi trực tiếp Dell."
+    },
+    {
+      "q": "Dell P2419H và U2419H khác nhau thế nào?",
+      "a": "Dell P2419H và U2419H đều là màn hình IPS 23,8 inch Full HD, tần số quét 60 Hz. Theo trang của HACOM, U2419H có thêm DisplayPort 1.4, cổng DisplayPort ra để nối màn hình thứ hai và cổng âm thanh. P2419H giữ cổng VGA cho máy tính đời cũ. Ngày 27/11/2026, HACOM để giá U2419H cũ cao hơn P2419H cũ."
+    },
+    {
+      "q": "Màn hình Dell 24 inch thực tế là bao nhiêu inch?",
+      "a": "Màn hình Dell 24 inch có đường chéo vùng hiển thị là 60,47 cm, tức 23,8 inch, theo trang thông số của Dell cho mẫu P2425H. Con số 24 inch trong tên gọi là cỡ màn hình được làm tròn. Các cửa hàng như CellphoneS cũng ghi các mẫu này là 24 inch."
+    },
+    {
+      "q": "Màn hình Dell 24 inch có sạc laptop qua USB-C được không?",
+      "a": "Chỉ một số màn hình Dell 24 inch sạc được laptop qua USB-C. Theo CellphoneS, cổng USB-C của Dell U2421E cấp 90 W, đủ cho nhiều laptop. Dell ghi cổng USB-C của P2425H chỉ truyền dữ liệu, tối đa 15 W. P2419H, U2419H và S2421HN không có cổng USB-C. Hãy cắm thử laptop của bạn trước khi mua."
+    },
+    {
+      "q": "Màn hình Dell bao nhiêu điểm chết thì được bảo hành?",
+      "a": "Theo quy định điểm ảnh của Dell, màn hình thuộc chương trình Premium Panel Exchange được thay chỉ vì một điểm sáng, nhưng chỉ trong thời gian bảo hành. Phần lớn các mẫu này được chấp nhận tối đa 5 điểm ảnh phụ (subpixel) tối mà vẫn tính là bình thường. Chương trình áp dụng cho UltraSharp, Dell Pro P và dòng S đời 2020 trở về sau. Màn hình cũ đã hết bảo hành thì người mua tự chịu mọi điểm chết."
+    },
+    {
+      "q": "Test màn hình Dell cũ trước khi mua như thế nào?",
+      "a": "Để test màn hình Dell cũ, chạy chế độ tự kiểm tra có sẵn theo hướng dẫn trong User Guide của từng mẫu tại Dell.com/support/manuals, phần Troubleshooting. Theo Dell, lỗi vẫn hiện trong lúc tự kiểm tra là lỗi của chính màn hình. Sau đó mở nền trắng, đen và các màu trơn để soi điểm chết, rồi cắm laptop của bạn vào từng cổng định dùng."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Locate Your Monitor's Service Tag",
+      "publisher": "Dell Technologies",
+      "url": "https://www.dell.com/support/contents/en-us/article/product-support/self-support-knowledgebase/locate-service-tag/projectors-monitors"
+    },
+    {
+      "title": "Dell Display Pixel Guidelines",
+      "publisher": "Dell Technologies",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000126004/dell-display-pixel-guidelines"
+    },
+    {
+      "title": "How to Run a Diagnostic Test on a Dell Monitor",
+      "publisher": "Dell Technologies",
+      "url": "https://www.dell.com/support/kbdoc/en-us/000124390"
+    },
+    {
+      "title": "Dell Pro 24 Plus Monitor - P2425H",
+      "publisher": "Dell Technologies",
+      "url": "https://dell.com/en-hr/shop/dell-monitors/dell-24-monitor-p2425h/spd/p2425h-monitor"
+    },
+    {
+      "title": "Màn hình Dell P2419H cũ đẹp không vỏ hộp",
+      "publisher": "HACOM",
+      "url": "https://hacom.vn/man-hinh-dell-p2419h-cu-dep-khong-vo-hop-86477-89605"
+    },
+    {
+      "title": "Màn hình Dell UltraSharp U2419H cũ đẹp",
+      "publisher": "HACOM",
+      "url": "https://hacom.vn/man-hinh-dell-ultrasharp-u2419h-cu-dep"
+    },
+    {
+      "title": "Màn hình Dell S2421HN 24 inch cũ đẹp",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/man-hinh-dell-s2421hn-24-inch-cu-dep.html"
+    },
+    {
+      "title": "Màn hình Dell U2421E 24 inch cũ đẹp",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/man-hinh-dell-u2421e-24-inch-cu-dep.html"
+    },
+    {
+      "title": "Màn hình Dell P2423D 24 inch cũ đẹp",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/man-hinh-dell-p2423d-24-inch-cu-dep.html"
+    },
+    {
+      "title": "Màn hình Dell UltraSharp U2424H 24 inch",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/man-hinh-dell-u2424h-24-inch.html"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "3dc4b0ab5e9d1249cec9fad4b65f013f4bdc0fa8720520549d71bdc204c2a97e",
+      "w": 1672,
+      "h": 941,
+      "alt": "Tranh minh họa phẳng thể hiện mặt trước và mặt sau của màn hình máy tính bên cạnh dây cáp, kính lúp và chậu cây.",
+      "caption": "Chọn và kiểm tra màn hình Dell 24 inch đã qua sử dụng."
+    },
+    "figures": [
+      {
+        "id": "b55443672bc346a6877800ddec60bdf7a708f42f935039a53e211464e9b60ad1",
+        "w": 1448,
+        "h": 1086,
+        "after": "kiem-tra-dung-ma-may",
+        "alt": "Một bàn tay cầm kính lúp soi vùng nhãn trống ở mặt sau màn hình minh họa, bên dưới là các cổng kết nối.",
+        "caption": "Kiểm tra nhãn mặt sau và các cổng kết nối trước khi nhắn người bán."
+      },
+      {
+        "id": "70eacb76b4838766f5b6d329f582d3ba6c3b96ef61c03730758880f6f934f0ad",
+        "w": 1448,
+        "h": 1086,
+        "after": "kiem-tra-khi-xem-may",
+        "alt": "Kính lúp làm nổi bật các điểm ảnh trong khi một bàn tay chạm vào chân đế màn hình, cạnh dây cáp rời.",
+        "caption": "Kiểm tra tấm nền, chân đế và kết nối khi xem màn hình cũ."
+      }
+    ]
+  }
+}
