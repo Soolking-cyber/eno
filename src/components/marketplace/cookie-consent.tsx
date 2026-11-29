@@ -674,7 +674,7 @@ export function CookieConsent() {
         <div
           className={cn(
             'pointer-events-none fixed inset-x-0 top-0 z-[200] flex items-end justify-center px-2 pt-[max(0.5rem,env(safe-area-inset-top),var(--safe-area-inset-top,0px))]',
-            'bottom-[calc(5rem+max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))] pc:bottom-4 lg:justify-start lg:px-4',
+            'bottom-[calc(5rem+max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))] pc:bottom-4 lg:px-4',
             '[html.native-tabs_&]:bottom-[calc(0.5rem+max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))]',
             '[html.kb-open_&]:hidden [body:has(.overlay-scrim)_&]:hidden',
           )}
@@ -731,9 +731,10 @@ export function CookieConsent() {
                globals.css (every animation and transition at 0.01ms), as for every overlay here.
                ⛔ THE TOWN CARD (owner, 2026-11-29: "build a professional cookie popup like this with respected light dark theme"):
                `dark` on the card scopes the dark theme's tokens to it, so it is the same dark card on the light page and on the
-               dark one (#2a2a2a popover; the hairline `border` is its edge on a dark page). A phone-width card (`max-w-md`), at
-               the bottom-left corner from lg (the wrapper's `lg:justify-start`) rather than a bar across the listings; the
-               detailed choices open it wider. */
+               dark one (#2a2a2a popover; the hairline `border` is its edge on a dark page). A phone-width card (`max-w-md`),
+               centred at the bottom on a desktop too (owner, 2026-11-29: "desktop version make it at the center" — the
+               bottom-left corner of the first cut went), rather than a bar across the listings; the detailed choices open it
+               wider. Still docked at the bottom: never a card in the middle of the screen (the note above). */
             className={cn(
               'dark pointer-events-auto relative flex max-h-full w-full flex-col overflow-y-auto rounded-2xl border border-border bg-popover p-4 text-foreground shadow-overlay outline-none animate-in fade-in slide-in-from-bottom-4 duration-150 ease-[var(--ease-out-strong)] data-closed:animate-out data-closed:fade-out data-closed:slide-out-to-bottom-4 data-closed:duration-100',
               view === 'ask' ? 'max-w-md' : 'max-w-xl',
@@ -765,8 +766,13 @@ export function CookieConsent() {
                 * Accept stores consent v2 with all three purposes on (src/lib/consent.ts): the For You /
                 * Recently viewed suggestions from the visitor's own activity (`p`), Google Analytics (`a`)
                 * and Meta / Google ad measurement (`d`) — the settings rows say the same, one by one.
-                * ⛔ AND IT SAYS WHY NOTHING IS ON YET: on-site behaviour is sensitive personal data under
-                * Decree 356/2025 (Art 4(1) lists it; Art 6(4) requires saying so). The v1 line promised
+                * ⛔ THE SHORTEST FIRST LAYER (owner, 2026-11-29: "initial message in the browser as short concise as possible
+                * too much text"): each use with its vendors (Clarity and TikTok are started only for a "yes" to words that NAMED
+                * them — clarity.ts, tiktok-consent.ts — so the names stay), WHY nothing is on yet, and the withdrawal path.
+                * ⛔ THE "WHY" STAYS IN THIS LAYER, SHORT: on-site behaviour is sensitive personal data under Decree 356/2025 (Art
+                * 4(1) lists it; Art 6(4) requires saying so) — Accept is here, so the notice must be too (commit gate, opus: a cut
+                * that left it only in the Customize view let an Accept record consent without it). "under Vietnamese law" is the
+                * part that went; the Customize view still says it in full. The v1 line promised
                 * Allow would "keep you signed in", which was never true: sign-in is essential storage
                 * and works whatever is chosen. ⚠️ AND THAT IT CAN BE CHANGED ANYTIME, AND WHERE — the
                 * right to withdraw, with its path ("Cookie settings", the footer link), stated before the
@@ -797,8 +803,8 @@ export function CookieConsent() {
                       'Bạn cho phép eno dùng hoạt động trong ứng dụng để gợi ý tin đăng không? Theo luật Việt Nam, đây là dữ liệu cá nhân nhạy cảm, nên mục này tắt đến khi bạn chọn. Đổi bất cứ lúc nào trong Cài đặt cookie. Phân tích và quảng cáo luôn tắt trong ứng dụng.',
                     )
                   : tr(
-                      'Can we use cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and ad measurement (Meta, TikTok, Google)? Your activity is sensitive personal data under Vietnamese law, so all stay off until you choose. Change anytime in Cookie settings.',
-                      'Bạn cho phép eno dùng cookie để gợi ý tin đăng, phân tích (Google Analytics, Microsoft Clarity) và đo lường quảng cáo (Meta, TikTok, Google) không? Theo luật Việt Nam, hoạt động của bạn là dữ liệu cá nhân nhạy cảm, nên tất cả đều tắt đến khi bạn chọn. Đổi bất cứ lúc nào trong Cài đặt cookie.',
+                      'Can we use cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and ad measurement (Meta, TikTok, Google)? Your activity is sensitive personal data, so all stay off until you choose. Change anytime in Cookie settings.',
+                      'Bạn cho phép eno dùng cookie để gợi ý tin đăng, phân tích (Google Analytics, Microsoft Clarity) và đo lường quảng cáo (Meta, TikTok, Google) không? Hoạt động của bạn là dữ liệu cá nhân nhạy cảm, nên tất cả đều tắt đến khi bạn chọn. Đổi bất cứ lúc nào trong Cài đặt cookie.',
                     )}
                   tail={<BoxedLink href={siteHref('/privacy')} label={tr('Privacy Policy', 'Chính sách bảo vệ dữ liệu cá nhân')} className="font-medium text-foreground" />}
                 />

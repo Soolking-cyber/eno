@@ -72,13 +72,18 @@ export const CONSENT_VERSION = 2
  *                (CLARITY_COPY_VERSION / CONSENT_COPY_KEY, src/lib/clarity.ts) and Clarity loads only for this one or later.
  *   2026-11-29 — the Town card (owner: a screenshot of town.com, "build a professional cookie popup like this"): the visible
  *                title "Help us improve eno" goes (the dialog's name is "Cookie consent" alone), the question's words are
- *                UNCHANGED and flow as one paragraph, a ✕ closes without answering (as Escape always did), and the three
+ *                unchanged and flow as one paragraph, a ✕ closes without answering (as Escape always did), and the three
  *                choices read “Customize” / “Reject” / “Accept” in that order, named “Customize — pick what to allow” /
  *                “Reject all” / “Accept all”; the detailed view's read “Save my choices” / “Reject all” / “Accept all”. Recorded
  *                actions unchanged (allow_all / decline_all; Customize records nothing). Recorded only: existing answers stand
  *                and nobody is re-asked.
+ *                ⚠️ Never shipped: replaced the same day by 2026-11-29b, before any push or deploy.
+ *   2026-11-29b — the shorter question (owner: "initial message in the browser as short concise as possible too much
+ *                text"): each use with its vendors, "Your activity is sensitive personal data, so all stay off until you
+ *                choose. Change anytime in Cookie settings." — "under Vietnamese law" goes from this layer (the Customize view
+ *                keeps the full sentence); the card centres at the bottom on a desktop. Recorded only: nobody is re-asked.
  */
-export const CONSENT_COPY_VERSION = '2026-11-29'
+export const CONSENT_COPY_VERSION = '2026-11-29b'
 
 /**
  * A choice is remembered for 12 months from the moment it was made, then asked again. The cookie's

@@ -731,7 +731,7 @@ export const UI_STRINGS: string[] = [
   "Can start Monday",
   "Can teach in",
   "Can travel to",
-  "Can we use cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and ad measurement (Meta, TikTok, Google)? Your activity is sensitive personal data under Vietnamese law, so all stay off until you choose. Change anytime in Cookie settings.",
+  "Can we use cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and ad measurement (Meta, TikTok, Google)? Your activity is sensitive personal data, so all stay off until you choose. Change anytime in Cookie settings.",
   "Can we use your app activity for listing suggestions? It’s sensitive personal data under Vietnamese law, so it’s off until you choose. Change anytime in Cookie settings. Analytics and advertising are always off in the app.",
   "Can't hear you right now — the practice will end",
   "Can't use the microphone — check the browser's setting",

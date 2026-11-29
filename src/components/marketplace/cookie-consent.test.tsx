@@ -152,12 +152,15 @@ describe('CookieConsent — the question', () => {
     for (const n of [/^Personalization$/, /^Analytics$/, /^Advertising$/]) expect(checked(sw(n))).toBe(false)
   })
 
-  it('names every purpose and vendor, says why nothing is on yet, and never promises "keep you signed in"', async () => {
+  it('names every purpose and vendor, says all stay off until a choice, and never promises "keep you signed in"', async () => {
     await openFirstVisitBar()
     const text = bar()!.textContent ?? ''
     expect(text).toContain('Google Analytics')
+    expect(text).toContain('Microsoft Clarity')
     expect(text).toContain('Meta')
-    expect(text).toMatch(/sensitive personal data under Vietnamese law/)
+    expect(text).toContain('TikTok')
+    // ⛔ …and WHY, in the layer that holds Accept (Decree 356 Art 6(4)): an Accept must never be given without it.
+    expect(text).toMatch(/Your activity is sensitive personal data, so all stay off until you choose/)
     expect(text).not.toMatch(/keep you signed in/i)
   })
 
@@ -717,6 +720,7 @@ const COPY_FINGERPRINTS: Record<string, string> = {
   '2026-10-12': '68cef635b4884427',
   '2026-11-25': '05be68168009b5f8',
   '2026-11-29': '735968ff1aec5ade',
+  '2026-11-29b': 'a6198b8e92ad24cc',
 }
 
 describe('CookieConsent — the copy version is held to the words', () => {
