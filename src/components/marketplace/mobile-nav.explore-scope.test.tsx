@@ -94,6 +94,22 @@ describe('Explore lights across the browse surfaces', () => {
     expect(window.scrollTo).toHaveBeenCalledTimes(1)
   })
 
+  /**
+   * ⚡ ON THE VERY FIRST RENDER TOO (2026-11-29, phone home). The prefetch used to wait for `mounted` (a transition after
+   * hydration), so the tab had already registered an auto prefetch of the page on screen: three RSC requests, 58 KB, racing
+   * the first card photo. The server render is that first render (no effects run), in both languages.
+   * ⚠️ `data-prefetch` is THIS FILE'S next/link stub writing the prop down so it can be read; the real next/link never renders
+   * `prefetch`, so a server/client difference in it cannot be a hydration mismatch. Measured on a production build 2026-11-29:
+   * no `_rsc` request on / or /vi at 412 px.
+   */
+  it.each(['/', '/vi'])('on %s the first render already skips prefetching the home it is on', async (path) => {
+    nav.pathname = path
+    const { renderToString } = await import('react-dom/server')
+    const html = renderToString(<MobileNav />)
+    const tab = html.match(/<a[^>]*aria-label="Explore"[^>]*>/)?.[0] ?? ''
+    expect(tab).toContain('data-prefetch="false"')
+  })
+
   it('from a listing, a tap is a real navigation home — never the scroll-to-top of a re-tap', () => {
     nav.pathname = '/listings/abc'
     render(<MobileNav />)

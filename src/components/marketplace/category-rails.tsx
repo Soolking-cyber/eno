@@ -9,7 +9,7 @@ import { ListingCard } from './listing-card'
 import { CategoryIcon } from './category-icons'
 import {
   RAIL_CARD_W, RAIL_SCROLLER, RAIL_SKELETON_COUNT, SECTION_HEADER_ROW, SECTION_TITLE, SECTION_SEE_ALL, RailBeam,
-  LANE_CARD_W, LANE_SCROLLER, LANE_CARD_SIZES, LANE_HEADER_ROW, LANE_TITLE, LANE_ICON_HIDE, LANE_SEE_ALL, LaneSeeAllFace, LEAD_TITLE, RAIL_BEAM_LANE, useLaneGate, useLostPlace, type RailLook,
+  LANE_CARD_W, LANE_SCROLLER, LANE_CARD_SIZES, LANE_HEADER_ROW, LANE_TITLE, LANE_ICON_HIDE, LANE_SEE_ALL, SmUpIcon, LaneSeeAllFace, LEAD_TITLE, RAIL_BEAM_LANE, useLaneGate, useLostPlace, type RailLook,
 } from './shelf'
 import { STROKE_UI } from '@/lib/icon-tokens'
 import { useLanguage } from '@/context/language-context'
@@ -230,7 +230,10 @@ function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = fal
                 home grid tile; the filled state belongs to the browse rail you land on. If a
                 later pass wants a fill here it needs a real boolean to hang it on, and this
                 component has none. (A phone lane draws no heading icon at all — shelf.tsx.) */}
-            <CategoryIcon name={cat.icon} stroke={STROKE_UI} className={cn('h-4 w-4 text-accent-foreground', lane && LANE_ICON_HIDE)} />
+            {/* A phone lane's icon is never referenced on a phone (shelf.tsx SmUpIcon): hidden, it still fetched the deferred sprite. */}
+            {lane
+              ? <SmUpIcon className={cn('h-4 w-4 text-accent-foreground', LANE_ICON_HIDE)} draw={() => <CategoryIcon name={cat.icon} stroke={STROKE_UI} className={cn('h-4 w-4 text-accent-foreground', LANE_ICON_HIDE)} />} />
+              : <CategoryIcon name={cat.icon} stroke={STROKE_UI} className="h-4 w-4 text-accent-foreground" />}
             <span className={cn(lane ? (lead ? LEAD_TITLE : LANE_TITLE) : SECTION_TITLE, 'transition-colors group-hover:text-accent-foreground')}>
               <Bilingual en={cat.name} vi={cat.nameVi || cat.name} />
             </span>

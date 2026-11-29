@@ -155,6 +155,25 @@ export const RAIL_BEAM_LANE = 'max-sm:hidden'
 /** The heading icon a rail draws beside its title: none on a phone lane ("no icons in headings", the redesign's System). */
 export const LANE_ICON_HIDE = 'max-sm:hidden'
 /**
+ * ⚡ A HEADING ICON A PHONE NEVER SEES IS NEVER REFERENCED ON A PHONE (2026-11-29, phone home). LANE_ICON_HIDE only hides it,
+ * and a sprite `<use>` under `display: none` is still fetched: three lane-title glyphs (KeyRound, Shirt, Baby) pulled the
+ * ~200 KB deferred sprite (glyphs-rest.svg) onto every phone home at 0.5 s, racing the first card photo. The server sends an
+ * empty box of the icon's own size (no layout shift); from `sm` the glyph is drawn after hydration, in a transition. A phone
+ * never sets the state, so it never re-renders for this.
+ */
+export function SmUpIcon({ className, draw }: { className: string; draw: () => React.ReactNode }) {
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    const mq = typeof window.matchMedia === 'function' ? window.matchMedia('(min-width: 40rem)') : null
+    if (!mq) return
+    const sync = () => { if (mq.matches) startTransition(() => setOn(true)) }
+    sync()
+    mq.addEventListener?.('change', sync)
+    return () => mq.removeEventListener?.('change', sync)
+  }, [])
+  return on ? <>{draw()}</> : <span aria-hidden className={cn('inline-flex', className)} />
+}
+/**
  * A lane's See all (build 8, the note above): below `sm` a 32px round disc in the field grey with an 18px ink arrow, pressed a
  * shade darker; its 44px tap area is SECTION_SEE_ALL's `tap-44`. The words' accent, underline and gap are the rail's from `sm`.
  * Ink on #f3f3f3 is 17:1; the disc's edge needs no contrast of its own, the arrow is the visual that names it (WCAG 1.4.11).
@@ -456,7 +475,9 @@ export function Shelf({
     <section ref={sectionRef} data-shelf="" data-lane={lane ? '' : undefined} className={sectionClassName}>
       <div className={lane ? LANE_HEADER_ROW : SECTION_HEADER_ROW}>
         <div className="flex min-w-0 items-center gap-2">
-          {Icon && <Icon className={cn('h-4 w-4 shrink-0 text-accent-foreground', (lane || phoneGrid === 'goods') && LANE_ICON_HIDE)} />}
+          {Icon && ((lane || phoneGrid === 'goods')
+            ? <SmUpIcon className={cn('h-4 w-4 shrink-0 text-accent-foreground', LANE_ICON_HIDE)} draw={() => <Icon className={cn('h-4 w-4 shrink-0 text-accent-foreground', LANE_ICON_HIDE)} />} />
+            : <Icon className="h-4 w-4 shrink-0 text-accent-foreground" />)}
           {/* Rail titles wrap (e.g. same-seller's "Tin khác từ {sellerName}" can be long) — but to TWO lines,
               then clamp with the full title on hover (break-ui, 2026-10-05): a 120-character shop name
               wrapped to five lines on the PDP. min-w-0 on the wrapper lets it wrap at all. */}

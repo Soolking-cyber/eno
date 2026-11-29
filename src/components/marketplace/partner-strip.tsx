@@ -108,6 +108,7 @@ export const PartnerStrip = memo(function PartnerStrip({ placement = 'top' }: { 
   useEffect(() => {
     const mq = typeof window.matchMedia === 'function' ? window.matchMedia(SM_UP) : null
     let warmed = false
+    let unwatch: (() => void) | null = null
     const sync = () => {
       // Whether this copy is on screen at this width.
       const shown = mq ? (placement === 'feed') !== mq.matches : true
@@ -123,8 +124,24 @@ export const PartnerStrip = memo(function PartnerStrip({ placement = 'top' }: { 
       // `media="(min-width: 40rem)"`, so without it this call was deduplicated into that one and a phone fetched nothing.
       // The srcsets are x-descriptors, which a browser picks by pixel density and for which `sizes` has no effect, so the
       // value changes the key and nothing else.
+      // ⚡ WARMED WHEN THE STRIP IS ACTUALLY ON SCREEN (2026-11-29, phone home), not when the feed copy is merely the one shown at
+      // this width: `shown` is true for every phone from mount, so all 23 logos (~133 KB) were preloaded at ~1.4 s, right after
+      // hydration, racing the first card photo on a phone link. Scrolling the strip into view still warms them before a hand
+      // drags the row; the logos that start inside the viewport are fetched by their own lazy <img>s as before.
       if (placement === 'feed') {
-        if (shown && !warmed) { warmed = true; for (const p of stripPartners()) preload(p.logo.src, { as: 'image', imageSrcSet: partnerLogoSrcSet(p), imageSizes: FEED_PRELOAD_SIZES }) }
+        // Widened to a desktop with the strip not yet seen: the hidden copy must fetch nothing, so the pending watch goes.
+        if (!shown) { unwatch?.(); unwatch = null; return }
+        if (warmed || unwatch) return
+        const warm = () => { warmed = true; for (const p of stripPartners()) preload(p.logo.src, { as: 'image', imageSrcSet: partnerLogoSrcSet(p), imageSizes: FEED_PRELOAD_SIZES }) }
+        const el = viewport.current
+        if (!el || typeof IntersectionObserver !== 'function') { warm(); return }
+        const io = new IntersectionObserver((entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return
+          io.disconnect(); unwatch = null
+          warm()
+        })
+        io.observe(el)
+        unwatch = () => io.disconnect()
         return
       }
       // Back to 0 before the loop runs again, as after a pause: a scroll left behind by hand while this copy was the
@@ -135,7 +152,7 @@ export const PartnerStrip = memo(function PartnerStrip({ placement = 'top' }: { 
     sync()
     // `?.` on the method too: a media query list without addEventListener (WebKit before 14) keeps its first answer.
     mq?.addEventListener?.('change', sync)
-    return () => mq?.removeEventListener?.('change', sync)
+    return () => { mq?.removeEventListener?.('change', sync); unwatch?.() }
   }, [placement])
   // ⛔ BACK TO 0 BEFORE THE LOOP RUNS AGAIN (the top copy, the only one that loops). Keyboard focus and the paused state
   // both stop the animation and let the row scroll (globals.css); a scroll left behind would offset the resumed -50% loop

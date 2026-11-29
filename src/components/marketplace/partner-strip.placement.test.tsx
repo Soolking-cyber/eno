@@ -245,6 +245,36 @@ describe('a phone never fetches the top copy, and a desktop preloads it ahead of
     await band.done()
   })
 
+  /**
+   * ⛔ ON SCREEN MEANS IN VIEW, NOT "THE COPY SHOWN AT THIS WIDTH" (2026-11-29, phone home). Every phone mounts the feed copy as
+   * the shown one, so warming on mount preloaded all logos (~133 KB) at ~1.4 s, racing the first card photo. With an
+   * IntersectionObserver (jsdom has none, so the test above runs the fallback), nothing is preloaded until the strip is seen.
+   */
+  it('on a phone the feed copy preloads nothing until the strip comes into view', async () => {
+    const spy = vi.mocked(ReactDOM.preload); spy.mockClear()
+    const seen: { cb: IntersectionObserverCallback; el: Element | null }[] = []
+    const Real = (globalThis as { IntersectionObserver?: unknown }).IntersectionObserver
+    ;(globalThis as { IntersectionObserver?: unknown }).IntersectionObserver = class {
+      cb: IntersectionObserverCallback
+      constructor(cb: IntersectionObserverCallback) { this.cb = cb }
+      observe(el: Element) { seen.push({ cb: this.cb, el }) }
+      disconnect() {}
+      unobserve() {}
+      takeRecords() { return [] }
+    }
+    try {
+      atWidth(390)
+      const band = await mount('feed')
+      expect(feedPreloads(spy)).toEqual([])
+      expect(seen).toHaveLength(1)
+      await React.act(async () => { seen[0].cb([{ isIntersecting: true, target: seen[0].el } as unknown as IntersectionObserverEntry], {} as IntersectionObserver) })
+      expect(feedPreloads(spy)).toEqual(wantPreloads())
+      await band.done()
+    } finally {
+      ;(globalThis as { IntersectionObserver?: unknown }).IntersectionObserver = Real
+    }
+  })
+
   it("a desktop's hidden feed copy stays lazy and fetches nothing (desktop unchanged), and preloads once the window is narrowed to a phone", async () => {
     const spy = vi.mocked(ReactDOM.preload); spy.mockClear()
     const win = atWidth(1280)

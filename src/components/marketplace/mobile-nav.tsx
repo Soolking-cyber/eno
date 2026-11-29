@@ -471,7 +471,12 @@ export function MobileNav() {
           tab, never just the glyph. `max-w-md mx-auto`: on a touch tablet the five sit centred in the
           full-width bar instead of stretching into a strip. */}
       <div className="mx-auto flex h-full max-w-md items-stretch">
-      <Link href={localizedHref('/', variantOfLanguage(lang))} prefetch={at('/') ? false : undefined} aria-label={tr('Explore', 'Khám phá')} aria-current={at('/') ? 'page' : exploreHere ? 'true' : undefined} className={TAB} onClick={(e) => onTabClick(e, at('/'))}>
+      {/* ⚡ `prefetch` reads the pathname directly, NOT at() (2026-11-29, phone home): at() waits for `mounted`, which flips in a
+          transition after hydration, so on the home the tab registered an auto prefetch of the page already on screen first — three
+          RSC segment requests (5 + 11 + 42 KB) at ~1.5 s, racing the first card photo on a phone link. `prefetch` never reaches the
+          DOM, so the client's own pathname is safe to read on the first render (no hydration mismatch). `pathname` is already
+          stripped of /vi (stripViPrefix above), so '/' is the home in both languages; leaving it re-enables the prefetch. */}
+      <Link href={localizedHref('/', variantOfLanguage(lang))} prefetch={pathname === '/' ? false : undefined} aria-label={tr('Explore', 'Khám phá')} aria-current={at('/') ? 'page' : exploreHere ? 'true' : undefined} className={TAB} onClick={(e) => onTabClick(e, at('/'))}>
         {/* ⚠️ COMPASS RENDERS AS THE TWO-LAYER DUOTONE, not a single filled svg. The glyph draws
             the needle FIRST and the outer circle SECOND, so a fill applied to the whole svg
             paints the circle over the needle and the glyph collapses into a solid disc (owner,

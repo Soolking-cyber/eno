@@ -191,7 +191,8 @@ describe('localizedHref at each link site (source contract)', () => {
   const src = (f: string) => readFileSync(join(process.cwd(), f), 'utf8')
   const SITES: [string, RegExp[]][] = [
     ['src/components/marketplace/header.tsx', [/href=\{localizedHref\('\/', variantOfLanguage\(lang\)\)\}\s*prefetch=\{false\}\s*data-header-logo/]],
-    ['src/components/marketplace/mobile-nav.tsx', [/<Link href=\{localizedHref\('\/', variantOfLanguage\(lang\)\)\} prefetch=\{at\('\/'\)/]],
+    // The prefetch reads the (vi-stripped) pathname directly since 2026-11-29: at() waited for `mounted`, so the home prefetched itself.
+    ['src/components/marketplace/mobile-nav.tsx', [/<Link href=\{localizedHref\('\/', variantOfLanguage\(lang\)\)\} prefetch=\{pathname === '\/' \? false : undefined\}/]],
     // Inside teacherSurfaceHref since 2026-10-20: on eno.forum "Find a teacher" is eno.vn's page (src/lib/teachers/surface.ts);
     // on eno.vn it hands back the localized href untouched (src/lib/teachers/host.surface.test.ts).
     ['src/components/marketplace/footer.tsx', [/<a href=\{siteHref\(teacherSurfaceHref\(localizedHref\(`\/c\/\$\{cat\.slug\}`, variantOfLanguage\(lang\)\)\)\)\}/]],
