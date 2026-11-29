@@ -3697,6 +3697,7 @@ export const UI_STRINGS: string[] = [
   "Sort",
   "Sort by",
   "Sort reviews",
+  "Sort them by newest and narrow them with filters.",
   "Sorted",
   "Sorting, pricing and writing in Vietnamese and English",
   "Soundbar",
