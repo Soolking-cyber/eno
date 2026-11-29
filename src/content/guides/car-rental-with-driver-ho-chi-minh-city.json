@@ -1,6 +1,6 @@
 {
   "slug": "car-rental-with-driver-ho-chi-minh-city",
-  "title": "Car rental in Ho Chi Minh City: self-drive or driver",
+  "title": "HCMC car rental: 2026 day rates, self-drive or driver",
   "description": "Renting a car in Ho Chi Minh City as a foreigner: which licences count, real 2026 day rates, deposits, damage waivers and airport runs, self-drive or with a driver.",
   "h1": "Car rental in Ho Chi Minh City: self-drive or with a driver, and what each really takes",
   "eyebrow": "Getting around",
@@ -559,5 +559,24 @@
     "is-ho-chi-minh-city-safe",
     "cost-of-living-in-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-11-18"
+  "lastChecked": "2026-11-18",
+  "images": {
+    "hero": {
+      "id": "015b98b727740f09a9d17aaa67800625fa60c1e2fbd9b32d9d3336b650b3f012",
+      "w": 1672,
+      "h": 941,
+      "alt": "A traveler holds car keys beside one car while a driver and passenger sit in another on a leafy Ho Chi Minh City boulevard.",
+      "caption": "Self-drive and chauffeured car rental options in Ho Chi Minh City."
+    },
+    "figures": [
+      {
+        "id": "5bcca982efc1ef265754def19ac76876bc3e23fbe20174564938eef436f3e0af",
+        "w": 1448,
+        "h": 1086,
+        "after": "deposits-and-insurance",
+        "alt": "A car sits before a shield beside a hand placing tokens in a tray, a return arrow and an hourglass.",
+        "caption": "Rental deposits, insurance and the wait for a refund."
+      }
+    ]
+  }
 }
