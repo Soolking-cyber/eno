@@ -238,7 +238,9 @@ export function AdsClient() {
           <AwaitingOrders orders={orders} onShow={setShowId} />
           {!!ads.length && (
             <>
-              <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+              {/* One ad a row, the page's full width (owner 2026-11-29: one width across the app) — two columns left a single
+                  ad at half the page under a full-width form. */}
+              <div className="grid grid-cols-1 gap-4">
                 {ads.map((ad) => <AdCard key={ad.ad_id} ad={ad} />)}
               </div>
               {/* How the figures are counted, under them (it was a paragraph above everything, even an empty page). */}
