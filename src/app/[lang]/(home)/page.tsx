@@ -18,7 +18,7 @@ import { ListingsExplorer } from '@/components/marketplace/listings-explorer'
 import { homeMetadata, homeWebPageId, homeWebPageJsonLd } from './home-metadata'
 import { HomeFaq, HomeFaqJsonLd } from '@/components/marketplace/home-faq'
 import { jsonLdText } from '@/lib/home-item-lists'
-import { slimHomeRails } from '@/lib/home-lanes'
+import { HOME_RAIL_DEPTH, slimHomeRails } from '@/lib/home-lanes'
 
 // ISR: near-static homepage data, refreshed at most once a minute (better LCP/TTFB).
 export const revalidate = 21600 // 6h — the client explorer fetches live listings via /api/listings, so the ISR HTML is just first-paint+SEO. Home is a HOT page that regenerates per edge region, so a 6h window (vs 1h) cuts ISR writes ~6× with zero UX/speed change
@@ -137,7 +137,7 @@ async function getData(onlyTitleLang: string | undefined): Promise<{ categories:
       // ⚠️ LOGGED and fail-soft like the teacher shelf: a failed read is a home page without category lanes for the 6h
       // window, and only the log says why. (`publicScope` above already rethrew a desk failure.)
       // Not the feed's first page again (Seobility, 2026-11-23: the same card twice in one page).
-      homeCategoryRails(onlyTitleLang, { excludeIds: firstPagePromise.then((rows) => rows.map((r) => r.id)) }).catch((e) => { logError(e, { op: 'home.categoryRails' }); return [] }),
+      homeCategoryRails(onlyTitleLang, { excludeIds: firstPagePromise.then((rows) => rows.map((r) => r.id)), perRail: HOME_RAIL_DEPTH }).catch((e) => { logError(e, { op: 'home.categoryRails' }); return [] }),
     ])
 
     // ⚡ PAYLOAD (speed plan item 8): on the /vi ISR entry embed NO titleI18n — a vi reader renders from

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Sparkles, TrendingUp } from '@/components/ui/icons'
 import type { SerializedListingCard } from '@/lib/types'
 import { ListingCard } from './listing-card'
-import { Shelf, RAIL_CARD_W, MIN_RAIL_ITEMS, RAIL_SKELETON_COUNT, LANE_CARD_W, LANE_CARD_SIZES, type RailLook } from './shelf'
+import { Shelf, RAIL_CARD_W, MIN_RAIL_ITEMS, RAIL_SKELETON_COUNT, LANE_CARD_W, LANE_CARD_SIZES, LANE_HEAD, type RailLook } from './shelf'
 import { useLanguage } from '@/context/language-context'
 import { personalizationAllowed } from '@/lib/consent'
 import { CONSENT_V2_KEY } from '@/lib/consent-value'
@@ -178,6 +178,9 @@ export const ForYouRail = memo(function ForYouRail({ initial, recovery = false, 
       lead={lead}
       watch={listings?.length ?? 0}
       phoneGrid={goods ? 'goods' : undefined}
+      // A phone lane sends its first cards only; the rest mount on touch or idle (shelf.tsx useLaneHead, 2026-11-29).
+      // Not in the goods phone grid (commit gate): there the reader scrolls the page, not the row, so nothing would fill it.
+      headCards={lane && !goods ? LANE_HEAD : undefined}
     >
       {listings === null
         ? // Un-seeded call sites only — the home landing passes `initial`, so this branch

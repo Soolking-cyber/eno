@@ -102,6 +102,7 @@ vi.mock('./feed-restore', async (importOriginal) => {
 })
 
 import { ListingsExplorer, __resetExplorerCommittedForTests } from './listings-explorer'
+import { LANE_HEAD } from './shelf'
 
 // ─── A fake /api/listings ────────────────────────────────────────────────────────────────────
 const row = (id: string): SerializedListingCard =>
@@ -591,9 +592,10 @@ describe('the home page\'s phone lanes', () => {
     const toolbar = document.getElementById('explorer-toolbar')!
     expect(lanes.compareDocumentPosition(toolbar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(lanes.compareDocumentPosition(grid()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    // The first category lane's cards are drawn (in the server HTML); the later ones wait behind same-size placeholders.
+    // The first category lane's cards are drawn (in the server HTML) — its first LANE_HEAD until touched or idle (shelf.tsx
+    // useLaneHead, 2026-11-29); the later lanes wait behind same-size placeholders.
     const laneSections = [...lanes.querySelectorAll('section[data-lane]')]
-    expect(laneSections[0].querySelectorAll('[data-testid="card"]')).toHaveLength(4)
+    expect(laneSections[0].querySelectorAll('[data-testid="card"]')).toHaveLength(LANE_HEAD)
     expect(laneSections[1].querySelectorAll('[data-testid="card"]')).toHaveLength(0)
     // No grid row for the partners any more.
     expect(grid().querySelector('[data-partner-band]')).toBeNull()
@@ -699,17 +701,17 @@ describe('the home page\'s phone lanes', () => {
       const [gone, ...kept] = rails[0].listings
       railsAnswer = { rails: [{ ...rails[0], listings: kept }, ...rails.slice(1)] }
       mount(newClient(), { ...homeProps, initialFetchedAt: OLD() })
-      expect(laneCards(0)).toEqual(rails[0].listings.map((l) => l.id)) // the server's cards paint first
+      expect(laneCards(0)).toEqual(rails[0].listings.slice(0, LANE_HEAD).map((l) => l.id)) // the server's cards paint first (the lane's head)
       await waitFor(() => expect(laneCards(0)).toEqual(kept.map((l) => l.id)))
       expect(laneCards(0)).not.toContain(gone.id)
-      expect(railsAsks()).toEqual(['?lang=en'])
+      expect(railsAsks()).toEqual(['?lang=en&depth=16'])
       expect(laneOrder()).toEqual(['trending', 'rentals', 'fashion-beauty', 'furniture-appliances', 'partners', 'business', 'services'])
     })
 
     it('a young answer is checked too (no age gate on the browser clock); a desktop, where the phone block is display:none, asks nothing', async () => {
       onPhone()
       mount(newClient(), { ...homeProps, initialFetchedAt: Date.now() - 20_000 })
-      await waitFor(() => expect(railsAsks()).toEqual(['?lang=en']))
+      await waitFor(() => expect(railsAsks()).toEqual(['?lang=en&depth=16']))
       cleanup()
       __resetExplorerCommittedForTests()
       installDomStubs() // matchMedia: nothing matches — a desktop's widths for these queries
@@ -739,7 +741,7 @@ describe('the home page\'s phone lanes', () => {
       await waitFor(() => expect(shelves()).toHaveLength(4))
       io.scrollToSentinel() // each shelf nears the screen: its gate opens
       await waitFor(() => expect(shelves()).toEqual(rails.map((r) => r.listings.map((l) => l.id))))
-      expect(railsAsks()).toEqual(['?lang=en'])
+      expect(railsAsks()).toEqual(['?lang=en&depth=16'])
     })
   })
 

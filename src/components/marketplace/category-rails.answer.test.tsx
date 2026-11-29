@@ -16,7 +16,7 @@ vi.mock('./listing-card', () => ({
 vi.mock('@/context/language-context', () => ({ useLanguage: () => ({ lang: 'en', tr: (en: string) => en, t: (en: string) => en }) }))
 
 import { CategoryLane, CategoryRails, visibleCategoryRails } from './category-rails'
-import { LANE_CARD_SIZES } from './shelf'
+import { LANE_CARD_SIZES, LANE_HEAD } from './shelf'
 
 /**
  * ⛔ THE RAILS COME FROM THE SERVER (owner-approved 2026-11-14, cook r04 home-b "lanes as rails" — category-rails.tsx has the
@@ -66,9 +66,11 @@ describe('CategoryRails (the shelves under the desktop feed)', () => {
 describe('CategoryLane — the phone lane look and its gate', () => {
   const lane = visibleCategoryRails([rail('rentals', ['a', 'b', 'c', 'd', 'e'])], cats)[0]
 
-  it('`initialShow`: its cards are in the server HTML, as lane cards with the 220px phone sizes', () => {
+  it('`initialShow`: its first LANE_HEAD cards are in the server HTML, as lane cards with the 220px phone sizes; the rest are placeholders', () => {
     const html = renderToString(<CategoryLane cat={lane.cat} listings={lane.items} onCategory={() => {}} look="lane" initialShow />)
-    expect(html.match(/data-card="/g)).toHaveLength(5)
+    // A phone shows two and a peek of the third; the rest mount on touch or idle (shelf.tsx useLaneHead, owner 2026-11-29).
+    expect(html.match(/data-card="/g)).toHaveLength(LANE_HEAD)
+    expect(html.match(/skeleton-still/g)).toHaveLength(5 - LANE_HEAD)
     expect(html).toContain('data-lane="1"')
     expect(html).toContain(`data-sizes="${LANE_CARD_SIZES}"`)
     expect(LANE_CARD_SIZES.endsWith(', 220px')).toBe(true)

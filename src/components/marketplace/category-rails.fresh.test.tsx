@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { useMemo } from 'react'
-import { act, cleanup, render, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { SerializedCategory, SerializedListingCard } from '@/lib/types'
 
@@ -17,6 +17,10 @@ const ui = vi.hoisted(() => ({ lang: 'en' }))
 vi.mock('@/context/language-context', () => ({ useLanguage: () => ({ lang: ui.lang, tr: (en: string) => en, t: (en: string) => en }) }))
 
 import { CategoryLane, CategoryRails, freshenLanes, useFreshCategoryLanes, visibleCategoryRails, type CategoryRailData } from './category-rails'
+/** A phone lane in the HTML holds its first cards only until it is touched (shelf.tsx useLaneHead): touch the first lane (the
+ *  one whose cards are in the page), as a swipe does, so a case about the check after the paint sees every card. */
+// SYNC act on purpose: an async one would also let the pending check's answer in, and these cases assert what shows BEFORE it.
+const touchLanes = (el: Element) => act(() => { const s = el.querySelector('section .relative > div:first-child'); if (s) fireEvent.pointerDown(s) })
 
 /**
  * ⛔ THE SERVER'S LANES ARE CHECKED ONCE AFTER THE PAINT (commit review, 2026-11-14 — category-rails.tsx
@@ -76,9 +80,20 @@ const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 20
 describe('freshenLanes — a gone card leaves, nothing comes in', () => {
   const lanes = visibleCategoryRails(SERVER, cats)
 
-  it('drops the cards the fresh answer no longer carries, keeps the order, the lanes and their places', () => {
+  it('drops the cards the fresh answer no longer carries, keeps the order, the lanes and their places — and refills the row AT ITS END from the same category (2026-11-29)', () => {
     const out = freshenLanes(lanes, [rail('rentals', ['d', 'NEW', 'a', 'c']), rail('jobs', ['e', 'f', 'g'])])
-    expect(out.map((l) => [l.slug, l.items.map((i) => i.id)])).toEqual([['rentals', ['a', 'c', 'd']], ['jobs', ['e', 'f', 'g']]])
+    // 'b' left; the row is topped back up to its drawn four from the rentals answer, after the kept cards (never between them).
+    expect(out.map((l) => [l.slug, l.items.map((i) => i.id)])).toEqual([['rentals', ['a', 'c', 'd', 'NEW']], ['jobs', ['e', 'f', 'g']]])
+  })
+  it('a refill never repeats a card the page shows elsewhere: Trending, the businesses, the first page, or another lane', () => {
+    const out = freshenLanes(lanes, [rail('rentals', ['T1', 'e', 'a', 'n1', 'n2']), rail('jobs', ['e', 'f', 'g'])], new Set(['T1']))
+    // 'T1' is in Trending; 'e' is kept by the jobs lane; so rentals refills with n1 (then n2 would come if more were wanted).
+    expect(out[0].items.map((i) => i.id)).toEqual(['a', 'n1', 'n2'])
+    expect(out[1].items.map((i) => i.id)).toEqual(['e', 'f', 'g'])
+  })
+  it("a row the answer has re-ranked out almost entirely is refilled, not left at one card (the home's Rentals row, 2026-11-29)", () => {
+    const out = freshenLanes(lanes, [rail('rentals', ['n1', 'n2', 'a', 'n3', 'n4', 'n5'])])
+    expect(out[0].items.map((i) => i.id)).toEqual(['a', 'n1', 'n2', 'n3'])
   })
   it("takes the fresh answer's copy of a kept card, and keeps a card the answer carries in another lane", () => {
     const out = freshenLanes(lanes, [rail('rentals', ['a', 'b', 'c', 'd', 'e', 'f'], (id) => `${id} now`)])
@@ -102,21 +117,23 @@ describe('useFreshCategoryLanes + CategoryLane — the check after the paint', (
   it('the answer is asked for exactly once, and a removed listing leaves its lane', async () => {
     answer = { rails: [rail('rentals', ['a', 'c', 'd', 'x']), rail('jobs', ['e', 'f', 'g'])] }
     const { container } = render(<Lanes renderedAt={Date.now() - 6 * 3600_000} />)
+    touchLanes(container)
     // The server's lanes paint first (the hydration render is the HTML's).
     expect(cardsOf(container)[0]).toEqual(['rentals', ['a', 'b', 'c', 'd']])
-    await waitFor(() => expect(cardsOf(container)[0]).toEqual(['rentals', ['a', 'c', 'd']]))
-    expect(asks()).toEqual(['/api/category-rails?lang=en'])
+    // 'b' left; 'x', the answer's new rental, fills the row's end (2026-11-29: refilled, not left short).
+    await waitFor(() => expect(cardsOf(container)[0]).toEqual(['rentals', ['a', 'c', 'd', 'x']]))
+    expect(asks()).toEqual(['/api/category-rails?lang=en&depth=16'])
     // A second lane drawn later (its gate opens) does not ask again.
     await act(async () => { for (const f of fire) f([{ isIntersecting: true }]) })
     await settle()
     expect(asks()).toHaveLength(1)
-    expect(cardsOf(container)).toEqual([['rentals', ['a', 'c', 'd']], ['jobs', ['e', 'f', 'g']]])
+    expect(cardsOf(container)).toEqual([['rentals', ['a', 'c', 'd', 'x']], ['jobs', ['e', 'f', 'g']]])
   })
 
   it('a young answer is checked too: no age gate on the browser clock (a slow clock skipped it; a young page never re-checked)', async () => {
     render(<Lanes renderedAt={Date.now() + 3 * 3600_000} />) // a device clock three hours slow
     await settle()
-    expect(asks()).toEqual(['/api/category-rails?lang=en'])
+    expect(asks()).toEqual(['/api/category-rails?lang=en&depth=16'])
   })
 
   it('new server lanes (a refresh) start over, and an answer applies only to the snapshot it was asked for', async () => {
@@ -164,7 +181,7 @@ describe('useFreshCategoryLanes + CategoryLane — the check after the paint', (
     expect(fetch).not.toHaveBeenCalled()
     await act(async () => { for (const f of fire) f([{ isIntersecting: true }]) })
     await settle()
-    expect(asks()).toEqual(['/api/category-rails?lang=en'])
+    expect(asks()).toEqual(['/api/category-rails?lang=en&depth=16'])
   })
 
   it('a lane whose every card left draws nothing, and the lanes after it keep theirs', async () => {
@@ -187,6 +204,7 @@ describe('useFreshCategoryLanes + CategoryLane — the check after the paint', (
       await settle()
     }
     expect(asks()).toHaveLength(2)
+    touchLanes(container)
     expect(cardsOf(container)).toEqual([['rentals', ['a', 'b', 'c', 'd']], ['jobs', ['e', 'f', 'g']]])
   })
 })
@@ -203,17 +221,18 @@ describe('a lane of ids — drawn from the check, never a second ask', () => {
   const placeholders = (el: Element) => el.querySelectorAll('section')[1].querySelectorAll('.skeleton-photo').length
 
   it('placeholders until the answer, then the answer\'s copies in the SERVER\'s order; a gone id leaves; one ask for every lane', async () => {
-    // The answer: another order, a new card ('n', never brought in), and 'g' gone.
+    // The answer: another order, a new card ('n': it fills the row's end since 2026-11-29), and 'g' gone.
     answer = { rails: [rail('rentals', ['a', 'b', 'c', 'd']), rail('jobs', ['h', 'n', 'f', 'e'], (id) => `${id} now`)] }
     const { container } = render(<Lanes renderedAt={Date.now() - 3600_000} rails={SLIM} />)
+    touchLanes(container)
     expect(cardsOf(container)).toEqual([['rentals', ['a', 'b', 'c', 'd']], ['jobs', []]])
     expect(placeholders(container)).toBe(4)
     // Open before the answer is in: still placeholders, and the lane asks at once — the one ask the whole page makes.
     await act(async () => { for (const f of fire) f([{ isIntersecting: true }]) })
-    await waitFor(() => expect(cardsOf(container)[1]).toEqual(['jobs', ['e', 'f', 'h']]))
-    expect([...container.querySelectorAll('section')[1].querySelectorAll('[data-card]')].map((c) => c.getAttribute('data-title'))).toEqual(['e now', 'f now', 'h now'])
+    await waitFor(() => expect(cardsOf(container)[1]).toEqual(['jobs', ['e', 'f', 'h', 'n']]))
+    expect([...container.querySelectorAll('section')[1].querySelectorAll('[data-card]')].map((c) => c.getAttribute('data-title'))).toEqual(['e now', 'f now', 'h now', 'n now'])
     await settle()
-    expect(asks()).toEqual(['/api/category-rails?lang=en'])
+    expect(asks()).toEqual(['/api/category-rails?lang=en&depth=16'])
   })
 
   it('a lane of ids asks the moment it opens — not at the idle after `load` like a lane whose cards are in the page', async () => {
@@ -237,7 +256,7 @@ describe('a lane of ids — drawn from the check, never a second ask', () => {
       answer = { rails: [rail('jobs', ['e', 'f', 'g', 'h'])] }
       const { container } = render(<One rails={SLIM} />)
       await act(async () => { for (const f of fire) f([{ isIntersecting: true }]) })
-      expect(asks()).toEqual(['/api/category-rails?lang=en'])
+      expect(asks()).toEqual(['/api/category-rails?lang=en&depth=16'])
       await waitFor(() => expect(container.querySelectorAll('[data-card]')).toHaveLength(4))
     } finally {
       Object.defineProperty(document, 'readyState', ready)
@@ -254,6 +273,7 @@ describe('a lane of ids — drawn from the check, never a second ask', () => {
     }
     // Two asks, and no third within 5 s of the last failure, however often the lanes report.
     expect(asks()).toHaveLength(2)
+    touchLanes(container)
     expect(cardsOf(container)).toEqual([['rentals', ['a', 'b', 'c', 'd']], ['jobs', []]])
     expect(placeholders(container)).toBe(4)
   })
@@ -371,7 +391,7 @@ describe('on a desktop: CategoryRails draws lanes of ids from the one check', ()
     await act(async () => { for (const f of fire) f([{ isIntersecting: true }]) })
     await waitFor(() => expect(cardsOf(container)).toEqual([['rentals', ['a', 'b', 'c', 'd']], ['jobs', ['e', 'f', 'g', 'h']], ['services', ['i', 'k']]]))
     await settle()
-    expect(asks()).toEqual(['/api/category-rails?lang=en'])
+    expect(asks()).toEqual(['/api/category-rails?lang=en&depth=16'])
   })
 })
 
@@ -395,13 +415,13 @@ describe('a language switch after the answer', () => {
     const view = render(<Lanes renderedAt={renderedAt} rails={SLIM} />)
     await act(async () => { for (const f of fire) f([{ isIntersecting: true }]) })
     await waitFor(() => expect(jobs(view.container)).toEqual([['e', ''], ['f', ''], ['g', ''], ['h', '']]))
-    expect(asks()).toEqual(['/api/category-rails?lang=en'])
+    expect(asks()).toEqual(['/api/category-rails?lang=en&depth=16'])
     // Korean: one more ask. Its answer has lost 'g' and gained 'n' — neither moves anything; only titles are taken.
     answer = titled('ko', ['e', 'f', 'h'], ['n'])
     ui.lang = 'ko'
     view.rerender(<Lanes renderedAt={renderedAt} rails={SLIM} />)
     await waitFor(() => expect(jobs(view.container)).toEqual([['e', 'ko'], ['f', 'ko'], ['g', ''], ['h', 'ko']]))
-    expect(asks()).toEqual(['/api/category-rails?lang=en', '/api/category-rails?lang=ko'])
+    expect(asks()).toEqual(['/api/category-rails?lang=en&depth=16', '/api/category-rails?lang=ko&depth=16'])
     // Japanese adds its titles to Korean's; back to Korean, Vietnamese or English asks nothing more.
     answer = titled('ja', ['e', 'f', 'g', 'h'])
     ui.lang = 'ja'
@@ -419,7 +439,7 @@ describe('a language switch after the answer', () => {
     const renderedAt = Date.now() - 3600_000
     const view = render(<Lanes renderedAt={renderedAt} />)
     await settle()
-    expect(asks()).toEqual(['/api/category-rails?lang=en'])
+    expect(asks()).toEqual(['/api/category-rails?lang=en&depth=16'])
     ui.lang = 'ko'
     view.rerender(<Lanes renderedAt={renderedAt} />)
     await settle()

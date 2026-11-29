@@ -1456,7 +1456,10 @@ export function ListingsExplorer({
   // down since (a licence hold, a seller's own delete) leaves; nothing new comes in. `initialFetchedAt`, the ISR render's own
   // stamp (the rails are read in the same render), names the snapshot. The lanes ask (`onDrawn`), each copy only where it is
   // shown, so a page never asks twice.
-  const { lanes: categoryLanes, check: checkCategoryLanes } = useFreshCategoryLanes(serverCategoryLanes, initialFetchedAt)
+  // What a refilled lane must not repeat (category-rails.tsx freshenLanes, 2026-11-29): the cards Trending and Outstanding
+  // businesses claimed, and the feed's first page, which the server's rails were deduped against too.
+  const laneShownElsewhere = useMemo(() => [...railExcludeIds, ...initialListings.map((l) => l.id)], [railExcludeIds, initialListings])
+  const { lanes: categoryLanes, check: checkCategoryLanes } = useFreshCategoryLanes(serverCategoryLanes, initialFetchedAt, laneShownElsewhere)
 
   // ⚠️ NOT A MODE ANY MORE — A PREDICATE. Until 2026-08-11 this gated an early `return`, so
   // the home page and the search page were two different trees and moving between them

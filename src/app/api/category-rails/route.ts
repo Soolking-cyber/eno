@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { siteLangParam } from '@/lib/i18n/langs'
 import { route } from '@/lib/api/handler'
 import { homeCategoryRails } from '@/lib/core/category-rails'
+import { HOME_RAIL_DEPTH } from '@/lib/home-lanes'
 
 export const runtime = 'nodejs'
 
@@ -29,7 +30,11 @@ export const GET = route({ auth: 'public' }, async ({ req }) => {
   // the feed — feed-payload.ts). With `lang` the answer carries that one language's titles, and none for
   // en/vi (the row has both). Without it, every language. Only a site language counts; anything else is no
   // `lang` (siteLangParam, src/lib/i18n/langs.ts).
-  const rails = await homeCategoryRails(siteLangParam(new URL(req.url).searchParams.get('lang')))
+  const params = new URL(req.url).searchParams
+  // `depth=16` (HOME_RAIL_DEPTH, 2026-11-29): the home page's after-paint check asks as deep as the page read its rails, so a card
+  // ranked 9–16 is not taken for gone (category-rails.tsx freshenLanes). Only that one value: each variant is an edge-cache entry.
+  const deep = params.get('depth') === String(HOME_RAIL_DEPTH)
+  const rails = await homeCategoryRails(siteLangParam(params.get('lang')), deep ? { perRail: HOME_RAIL_DEPTH } : {})
   return NextResponse.json(
     { rails },
     { headers: { 'Cache-Control': 'public, max-age=120, s-maxage=300, stale-while-revalidate=900' } },

@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { COLLAGE_GAP, collageLayout, photoAspect } from './photo-collage'
+import { COLLAGE_GAP, COLLAGE_HEIGHT, COLLAGE_MAX, collageLayout, photoAspect } from './photo-collage'
 
 const u = (w: number, h: number, n = 0) => `https://sb.eno.vn/storage/v1/object/public/listings/17951-x${n}-ild-${w}x${h}-habc.webp`
-const L = (w: number, h: number, n = 0) => u(w, h, n) // landscape helper names stay readable in the cases below
 
-/** Every tile inside the frame, no two overlapping, and each one's aspect is its photo's (before the frame clamp scales y). */
+/** Every tile inside the frame and no two overlapping. */
 function sane(urls: string[]) {
   const c = collageLayout(urls)!
   for (const t of c.tiles) {
@@ -31,43 +30,32 @@ describe('photoAspect', () => {
   })
 })
 
-describe('collageLayout (owner 2026-11-24: "all image surface will be shown without empty bars max 4 at a time")', () => {
+describe('collageLayout (2026-11-29, owner: "Shorter collage" — one big photo plus two small ones, ~60% of the old height)', () => {
   it('no collage for one photo (the card keeps its one large photo)', () => {
     expect(collageLayout([u(1600, 1200)])).toBeNull()
     expect(collageLayout([])).toBeNull()
   })
-  it('at most 4 tiles, the first four photos, each once', () => {
-    const c = sane([L(1600, 1200, 1), L(1600, 1200, 2), L(1600, 1200, 3), L(1600, 1200, 4), L(1600, 1200, 5), L(1600, 1200, 6)])
-    expect(c.tiles.map((t) => t.i).sort()).toEqual([0, 1, 2, 3])
-  })
-  it('four 4:3 photos: a 2×2 whose tiles keep 4:3 exactly (no crop), a frame close to square', () => {
-    const c = sane([L(1600, 1200, 1), L(1600, 1200, 2), L(1600, 1200, 3), L(1600, 1200, 4)])
-    expect(c.name).toBe('2x2')
-    for (const t of c.tiles) expect(t.w / t.h).toBeCloseTo(4 / 3, 1)
-    expect(c.height).toBeGreaterThan(0.7)
-  })
-  it('two tall photos sit side by side; two wide ones stack', () => {
-    expect(sane([u(600, 900, 1), u(600, 900, 2)]).name).toBe('row')
-    expect(sane([u(1600, 900, 1), u(1600, 900, 2)]).name).toBe('stack')
-  })
-  it('a tall photo then two wide ones: the tall one big on the left, the wide ones stacked beside it', () => {
-    const c = sane([u(900, 1200, 1), u(1600, 1200, 2), u(1600, 1200, 3)])
+  it('three or more photos: the cover big on the left (two-thirds), the next two stacked on the right, the first three only', () => {
+    const c = sane([u(1600, 1200, 1), u(900, 1600, 2), u(1600, 900, 3), u(1600, 1200, 4), u(1600, 1200, 5)])
     expect(c.name).toBe('left+col')
-    // The column's tiles keep their aspect, and both columns end on one line.
+    expect(c.tiles.map((t) => t.i)).toEqual([0, 1, 2])
     const [big, a, b] = c.tiles
-    expect(a.w / a.h).toBeCloseTo(4 / 3, 1)
-    expect(b.y + b.h).toBeCloseTo(big.h, 6)
-    expect(a.x).toBeCloseTo(big.w + COLLAGE_GAP, 6)
+    expect(big.h).toBeCloseTo(COLLAGE_HEIGHT, 9)
+    expect(big.w).toBeCloseTo(((1 - COLLAGE_GAP) * 2) / 3, 9)
+    expect(a.x).toBeCloseTo(big.w + COLLAGE_GAP, 9)
+    expect(b.y + b.h).toBeCloseTo(COLLAGE_HEIGHT, 9)
+    expect(a.h).toBeCloseTo(b.h, 9)
   })
-  it('the frame stays 0.7 … 1.35 of the width, whatever the photos', () => {
-    for (const set of [[u(4000, 1000, 1), u(4000, 1000, 2)], [u(100, 400, 1), u(100, 400, 2), u(100, 400, 3)], [u(1000, 1000, 1), u(1000, 1000, 2)]]) {
-      const c = sane(set)
-      expect(c.height).toBeGreaterThanOrEqual(0.7 - 1e-9)
-      expect(c.height).toBeLessThanOrEqual(1.35 + 1e-9)
+  it('two photos sit side by side in the same frame', () => {
+    const c = sane([u(1600, 900, 1), u(600, 900, 2)])
+    expect(c.name).toBe('halves')
+    expect(c.tiles.map((t) => t.w)).toEqual([c.tiles[0].w, c.tiles[0].w])
+  })
+  it('the frame is 0.8 of the width whatever the photos: at most ~60% of the old 2×2 (up to 1.35), known at render', () => {
+    expect(COLLAGE_MAX).toBe(3)
+    for (const set of [[u(4000, 1000, 1), u(4000, 1000, 2)], [u(100, 400, 1), u(100, 400, 2), u(100, 400, 3)], [u(1000, 1000, 1), u(1000, 1000, 2), u(1000, 1000, 3), u(1000, 1000, 4)]]) {
+      expect(sane(set).height).toBeCloseTo(0.8, 9)
     }
-  })
-  it('no tile narrower than 30% of the card when a layout without one exists', () => {
-    const c = sane([L(1600, 1200, 1), L(1600, 1200, 2), L(1600, 1200, 3), L(1600, 1200, 4)])
-    for (const t of c.tiles) expect(Math.min(t.w, t.h)).toBeGreaterThanOrEqual(0.3)
+    expect(COLLAGE_HEIGHT / 1.35).toBeLessThan(0.6)
   })
 })

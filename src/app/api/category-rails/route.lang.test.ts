@@ -28,7 +28,7 @@ vi.mock('@/lib/db', () => ({
       groupBy: async () => ['rentals', 'jobs'].map((slug) => ({ categoryId: `id-${slug}`, _count: { _all: 50 }, _sum: { views: 10, contactCount: 0 } })),
       findMany: async ({ where }: { where: Row }) => {
         const categoryId = (where.AND?.[0] ?? where).categoryId
-        return Array.from({ length: 8 }, (_, i) => ({ id: `${categoryId}-${i}`, title: `${categoryId} card ${i}` }))
+        return Array.from({ length: 20 }, (_, i) => ({ id: `${categoryId}-${i}`, title: `${categoryId} card ${i}` }))
       },
     },
     category: {
@@ -61,6 +61,18 @@ async function cards(query: string): Promise<Array<{ id: string; titleI18n?: Rec
 }
 
 beforeEach(() => { h.translationReads = 0 })
+
+/**
+ * ⛔ depth=16 (HOME_RAIL_DEPTH, 2026-11-29): the home's after-paint check asks as deep as the page read its rails, so a card ranked
+ * 9–16 is not taken for gone. Only that one value goes deeper (each variant is an edge-cache entry); anything else is the eight.
+ */
+describe('GET /api/category-rails — depth', () => {
+  it('depth=16 carries sixteen a rail; no depth, or any other, eight', async () => {
+    expect(await cards('?lang=en&depth=16')).toHaveLength(32)
+    expect(await cards('?lang=en')).toHaveLength(16)
+    expect(await cards('?lang=en&depth=99')).toHaveLength(16)
+  })
+})
 
 describe('GET /api/category-rails — the reader’s language', () => {
   it.each(['en', 'vi'])('lang=%s: no titleI18n, and no translation read (the row has both titles)', async (lang) => {

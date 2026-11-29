@@ -5,8 +5,9 @@ import { collageLayout, COLLAGE_MAX } from '@/lib/photo-collage'
 import { cn } from '@/lib/utils'
 
 /**
- * THE WIDE RENTAL CARD'S PHOTO COLLAGE, ON A PHONE (owner, 2026-11-24, hub round 17 — src/lib/photo-collage.ts has the layout
- * rules). Up to four photos, each in a tile of its own shape, 2px apart, "+N" on the last when the listing has more. It sits
+ * THE WIDE RENTAL CARD'S PHOTO COLLAGE, ON A PHONE (owner, 2026-11-24, hub round 17; shorter since 2026-11-29 —
+ * src/lib/photo-collage.ts has the layout rules). Up to three photos — the cover big on the left, two stacked beside it — 2px
+ * apart, "+N" on the last when the listing has more. It sits
  * in the card's media box beside the swipe strip and replaces it below `sm` only (`sm:hidden` here, the strip `max-sm:hidden`);
  * from `sm` a wide card is an ordinary grid card again (listing-grid.ts).
  *

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { SerializedCategory, SerializedListingCard } from '@/lib/types'
-import { allCards, homeRailClaims, isCard, slimHomeRails, visibleCategoryRails, withTitles } from './home-lanes'
+import { allCards, HOME_RAIL_DEPTH, homeRailClaims, isCard, PER_LANE, slimHomeRails, visibleCategoryRails, withTitles } from './home-lanes'
 
 /**
  * ⛔ THE HOME PAGE SENDS WHOLE ONLY THE RAIL CARDS ITS FIRST PAINT DRAWS (owner, 2026-11-17 — home-lanes.ts slimHomeRails): the
@@ -99,5 +99,24 @@ describe('withTitles (a language switch after a card came by id)', () => {
     expect((out[0] as SerializedListingCard).titleI18n).toEqual({ ko: 'ko-a', ja: 'ja-a', fr: 'fr-a' })
     expect(out[1]).toBe(mine[1])
     expect(out[2]).toEqual({ id: 'c' })
+  })
+})
+
+/**
+ * ⛔ THE HOME'S RENTALS ROW SHOWED ONE CARD (owner 2026-11-29, "its a bug"): its rail of eight was deduped against Trending and
+ * Outstanding businesses, both full of rentals. The home now reads a deeper rail (HOME_RAIL_DEPTH) and a lane keeps the first
+ * PER_LANE left after the dedup.
+ */
+describe('visibleCategoryRails — a deep rail fills its lane after the dedup', () => {
+  it('a rail whose first cards Trending claimed still draws PER_LANE, in order', () => {
+    const deep = rail('rentals', ...Array.from({ length: HOME_RAIL_DEPTH }, (_, i) => `r${i}`))
+    const claimed = ['r0', 'r1', 'r2', 'r3', 'r4']
+    const [lane] = visibleCategoryRails([deep], cats, claimed)
+    expect(lane.items.map((l) => l.id)).toEqual(['r5', 'r6', 'r7', 'r8', 'r9', 'r10', 'r11', 'r12'])
+    expect(lane.items).toHaveLength(PER_LANE)
+  })
+  it('a rail of eight is unchanged by the cap', () => {
+    const [lane] = visibleCategoryRails([rail('rentals', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h')], cats)
+    expect(lane.items).toHaveLength(8)
   })
 })

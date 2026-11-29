@@ -9,6 +9,10 @@ import type { SerializedCategory, SerializedListingCard } from '@/lib/types'
  *  Rails hide themselves under this floor; the feed grid below still shows every listing,
  *  so nothing becomes unreachable. One constant so every rail agrees on "sensible minimum". */
 export const MIN_RAIL_ITEMS = 3
+/** Cards a home lane draws at most (the eight /api/category-rails carries per rail). */
+export const PER_LANE = 8
+/** How deep the home page reads each rail before the dedup (homeCategoryRails `perRail`). */
+export const HOME_RAIL_DEPTH = 16
 
 /**
  * The category lanes that go LAST among the home page's phone lanes, after Partners and Outstanding businesses (owner-approved
@@ -62,7 +66,9 @@ export function visibleCategoryRails(
   for (const rail of rails) {
     const cat = bySlug.get(rail.slug)
     if (!cat) continue
-    const items = rail.listings.filter((l) => !exclude.has(l.id))
+    // The first PER_LANE left after the dedup: the home reads a deeper rail (homeCategoryRails `perRail`, 2026-11-29) so a lane
+    // whose cards Trending and Outstanding businesses claimed still fills; a rail of eight is unchanged by the slice.
+    const items = rail.listings.filter((l) => !exclude.has(l.id)).slice(0, PER_LANE)
     if (items.length < MIN_RAIL_ITEMS) continue
     out.push({ cat, items, slug: rail.slug })
   }

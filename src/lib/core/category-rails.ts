@@ -51,8 +51,18 @@ export async function homeCategoryRails(
    * stood in "Recommended" too, the same card twice in one page). Awaited only after each rail's own read, so the home page's
    * reads still run side by side. Left out only while the rail keeps MIN_LISTINGS without them: a shelf is never dropped for it.
    */
-  opts: { excludeIds?: Promise<readonly string[]> | readonly string[] } = {},
+  opts: {
+    excludeIds?: Promise<readonly string[]> | readonly string[]
+    /**
+     * How many each rail carries (default PER_RAIL). ⛔ THE HOME PAGE ASKS FOR MORE (2026-11-29, owner: the home's Rentals row
+     * showed ONE card, "its a bug"): its rails are deduped against Trending and Outstanding businesses AFTER this read
+     * (home-lanes.ts visibleCategoryRails), and those two rows are full of rentals, so a rail of eight lost five. The page reads
+     * a deeper rail and visibleCategoryRails keeps its first PER_LANE left; /api/category-rails stays at PER_RAIL.
+     */
+    perRail?: number
+  } = {},
 ): Promise<CategoryRailRow[]> {
+  const perRail = opts.perRail ?? PER_RAIL
   // A failed first page excludes nothing (and never rejects here unhandled, nor takes the shelves down with it).
   const shownAbove = Promise.resolve(opts.excludeIds ?? []).catch((): readonly string[] => []).then((ids) => new Set(ids))
   // Rank categories by demand over their live listings (like the brand rail), falling
@@ -122,7 +132,7 @@ export async function homeCategoryRails(
       const cards = listings.map(serializeListingCard)
       // ⛔ ONE SELLER MAY NOT BE THE WHOLE POOL (2026-11-18, crowdingSellers in feed-diversity.ts): a full pool that cannot fill
       // the rail two to a seat reads the next RAIL_POOL rows without the crowding sellers, in the same order.
-      const crowding = listings.length === RAIL_POOL ? crowdingSellers(cards, { take: PER_RAIL }) : []
+      const crowding = listings.length === RAIL_POOL ? crowdingSellers(cards, { take: perRail }) : []
       if (crowding.length) {
         const have = new Set(listings.map((l) => l.id))
         const more = await db.listing.findMany({
@@ -135,7 +145,7 @@ export async function homeCategoryRails(
       }
       const above = await shownAbove
       const fresh = above.size ? cards.filter((c) => !above.has(c.id)) : cards
-      return { slug, listings: diversifyRail(fresh.length >= MIN_LISTINGS ? fresh : cards, { take: PER_RAIL, min: MIN_LISTINGS, fillCapped: crowding.length > 0 }) }
+      return { slug, listings: diversifyRail(fresh.length >= MIN_LISTINGS ? fresh : cards, { take: perRail, min: MIN_LISTINGS, fillCapped: crowding.length > 0 }) }
     }),
   )
 

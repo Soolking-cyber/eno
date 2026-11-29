@@ -9,7 +9,7 @@ import { ListingCard } from './listing-card'
 import { CategoryIcon } from './category-icons'
 import {
   RAIL_CARD_W, RAIL_SCROLLER, RAIL_SKELETON_COUNT, SECTION_HEADER_ROW, SECTION_TITLE, SECTION_SEE_ALL, RailBeam,
-  LANE_CARD_W, LANE_SCROLLER, LANE_CARD_SIZES, LANE_HEADER_ROW, LANE_TITLE, LANE_ICON_HIDE, LANE_SEE_ALL, SmUpIcon, LaneSeeAllFace, LEAD_TITLE, RAIL_BEAM_LANE, useLaneGate, useLostPlace, type RailLook,
+  LANE_CARD_W, LANE_SCROLLER, LANE_CARD_SIZES, LANE_HEADER_ROW, LANE_TITLE, LANE_ICON_HIDE, LANE_SEE_ALL, SmUpIcon, LANE_HEAD, useLaneHead, LaneSeeAllFace, LEAD_TITLE, RAIL_BEAM_LANE, useLaneGate, useLostPlace, type RailLook,
 } from './shelf'
 import { STROKE_UI } from '@/lib/icon-tokens'
 import { useLanguage } from '@/context/language-context'
@@ -18,7 +18,7 @@ import { useScrollArrows, ScrollArrows } from '@/hooks/use-scroll-arrows'
 import { ListingCardSkeleton } from './listing-card-skeleton'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { allCards, isCard, withTitles, type CategoryLaneData, type HomeCard } from '@/lib/home-lanes'
+import { allCards, HOME_RAIL_DEPTH, isCard, withTitles, type CategoryLaneData, type HomeCard } from '@/lib/home-lanes'
 import { isMtLanguage } from '@/lib/i18n/langs'
 import { afterLoadIdle } from '@/lib/after-load-idle'
 import type { CategoryRailRow } from '@/lib/core/category-rails'
@@ -56,8 +56,9 @@ export { visibleCategoryRails, type CategoryLaneData, type CategoryRailData } fr
 
 /**
  * The lanes as drawn, checked against a fresh answer: every card it no longer carries LEAVES, and nothing else moves — the
- * same lanes in the same order, each remaining card in its order (the fresh answer's copy of it: its price and title now),
- * and NOTHING NEW COMES IN (a card arriving in a lane the reader is looking at is the motion this exists to avoid).
+ * same lanes in the same order, each remaining card in its order (the fresh answer's copy of it: its price and title now).
+ * ⚠️ SINCE 2026-11-29 A LANE THAT LOST CARDS IS REFILLED AT ITS END from the same category's answer (see freshenLanes): "nothing
+ * new comes in" left the home's Rentals row at one card. New cards come only AFTER the kept ones, never between them.
  * ⚠️ THE ANSWER IS NOT A LIVENESS CHECK: it is each category's current top eight, so a card merely re-ranked out of them
  * leaves too. That is the safe side — what stays is what the server vouches for now — and the next regeneration fills the
  * lanes again. A card is kept if it is in ANY of the answer's rails (fewer false departures than its own lane alone).
@@ -69,16 +70,40 @@ export { visibleCategoryRails, type CategoryLaneData, type CategoryRailData } fr
  * (listings-explorer.tsx `data-home-lanes` draws them by slug, the first product lane with its cards from the server).
  * A card the page sent as its id takes the answer's copy the same way, or leaves with the rest (it was never drawn).
  */
-export function freshenLanes(lanes: readonly CategoryLaneData[], fresh: readonly CategoryRailRow[]): CategoryLaneData[] {
+export function freshenLanes(lanes: readonly CategoryLaneData[], fresh: readonly CategoryRailRow[], shownElsewhere: ReadonlySet<string> = new Set()): CategoryLaneData[] {
   const live = new Map<string, SerializedListingCard>()
   for (const rail of fresh) for (const l of rail.listings ?? []) live.set(l.id, l)
+  const bySlug = new Map(fresh.map((rail) => [rail.slug, rail.listings ?? []]))
   // The answer carries only the asking reader's title translations (its `lang`); the server's copy carries every one, so they
   // are kept under the answer's: a reader who switches language afterwards still gets the titles (commit review).
-  return lanes.map((lane) => ({ ...lane, items: lane.items.flatMap((l) => {
+  const keptBy = lanes.map((lane) => lane.items.flatMap((l) => {
     const f = live.get(l.id)
     return f ? [{ ...f, titleI18n: { ...(isCard(l) ? l.titleI18n : undefined), ...f.titleI18n } }] : []
-  }) }))
+  }))
+  // A refill never repeats a card the page already shows (commit gate, opus): the answer is NOT deduped like the server's lanes
+  // were (the feed's first page, Trending, Outstanding businesses — `shownElsewhere`), nor against the other lanes.
+  const taken = new Set([...shownElsewhere, ...keptBy.flat().map((l) => l.id)])
+  return lanes.map((lane, n) => {
+    const kept = keptBy[n]
+    /**
+     * ⛔ TOPPED BACK UP FROM THE SAME CATEGORY'S ANSWER, AT THE ROW'S END (owner 2026-11-29, a screenshot of the home's Rentals
+     * row with ONE card on desktop and phone: "its a bug"). The answer is each category's CURRENT top eight, and rentals turn over
+     * within hours: against a home snapshot up to six hours old, seven of the eight had been re-ranked out (not taken down), so
+     * the row dropped to one card and stayed there. Now the cards still vouched for keep their places, and the row is filled
+     * to its drawn length from the answer's own rail for this slug — after them, so nothing already on screen moves; what comes
+     * in arrives at the row's end, mostly past the visible cards. A lane the answer has no rail for keeps what it has.
+     */
+    // ⛔ The check asks as deep as the page read (`depth=HOME_RAIL_DEPTH`, commit gate 2026-11-29): against the API's plain eight,
+    // a lane drawn from ranks 6–13 (the first five claimed by Trending) lost every card past the eighth on each visit.
+    const want = lane.items.length
+    if (kept.length >= want) return { ...lane, items: kept }
+    const fill = (bySlug.get(lane.slug) ?? []).filter((l) => !taken.has(l.id)).slice(0, want - kept.length)
+    for (const l of fill) taken.add(l.id)
+    return { ...lane, items: [...kept, ...fill] }
+  })
 }
+
+const NONE: readonly string[] = []
 
 /** The most asks for a snapshot whose lanes hold ids: the two of any snapshot, then lost lanes back on screen (below). */
 const MAX_ID_TRIES = 4
@@ -99,7 +124,7 @@ const MAX_ID_TRIES = 4
  * are taken from it (withTitles: no card comes, goes or moves). Never on the normal path: a reader who does not switch asks
  * once, and asking every language up front instead measured 30.7 KB br against 12.4 KB (2026-11-17) — more than the page saved.
  */
-export function useFreshCategoryLanes(lanes: readonly CategoryLaneData[], renderedAt: number | undefined) {
+export function useFreshCategoryLanes(lanes: readonly CategoryLaneData[], renderedAt: number | undefined, shownElsewhere: readonly string[] = NONE) {
   const { lang } = useLanguage()
   const [fresh, setFresh] = useState<{ at: number; rails: readonly CategoryRailRow[]; lang: string } | null>(null)
   const [titles, setTitles] = useState<{ at: number; cards: readonly SerializedListingCard[] } | null>(null)
@@ -121,7 +146,7 @@ export function useFreshCategoryLanes(lanes: readonly CategoryLaneData[], render
     const asked = lang
     // ⛔ `lang` IN THE URL, as the ask always sent it: the answer then carries only this reader's title translations, and
     // any shared cached copy is keyed by it (route.ts, siteLangParam).
-    void fetch(`/api/category-rails?lang=${encodeURIComponent(lang)}`, { signal: fetchTimeLimit(10_000) })
+    void fetch(`/api/category-rails?lang=${encodeURIComponent(lang)}&depth=${HOME_RAIL_DEPTH}`, { signal: fetchTimeLimit(10_000) })
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { rails?: unknown } | null) => {
         if (!d || !Array.isArray(d.rails)) return
@@ -146,7 +171,7 @@ export function useFreshCategoryLanes(lanes: readonly CategoryLaneData[], render
     const t = titled.current
     if (t.langs.has(lang)) return
     t.langs.add(lang)
-    void fetch(`/api/category-rails?lang=${encodeURIComponent(lang)}`, { signal: fetchTimeLimit(10_000) })
+    void fetch(`/api/category-rails?lang=${encodeURIComponent(lang)}&depth=${HOME_RAIL_DEPTH}`, { signal: fetchTimeLimit(10_000) })
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { rails?: unknown } | null) => {
         if (!d || !Array.isArray(d.rails)) throw new Error('titles')
@@ -157,10 +182,10 @@ export function useFreshCategoryLanes(lanes: readonly CategoryLaneData[], render
       .catch(() => { t.langs.delete(lang) }) // switching back to it later may ask again
   }, [fresh, renderedAt, holdsIds, lang])
   const shown = useMemo(() => {
-    let out = fresh && fresh.at === renderedAt ? freshenLanes(lanes, fresh.rails) : lanes
+    let out = fresh && fresh.at === renderedAt ? freshenLanes(lanes, fresh.rails, new Set(shownElsewhere)) : lanes
     if (titles && titles.at === renderedAt) out = out.map((l) => ({ ...l, items: withTitles(l.items, titles.cards) }))
     return lost === renderedAt ? out.map((l) => (allCards(l.items) ? l : { ...l, lost: true })) : out
-  }, [lanes, fresh, renderedAt, lost, titles])
+  }, [lanes, fresh, renderedAt, lost, titles, shownElsewhere])
   return { lanes: shown, check }
 }
 
@@ -199,6 +224,8 @@ function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = fal
   const whole = allCards(listings)
   const { scrollerRef, canLeft, canRight, page, arrowTop } = useScrollArrows({ centerSelector: '[data-rail-media]', watch: whole ? listings.length : -1 })
   const show = useLaneGate(scrollerRef, initialShow)
+  // A phone lane in the server HTML (initialShow): its first cards, then placeholders until touched or idle (shelf.tsx useLaneHead).
+  const full = useLaneHead(scrollerRef, lane && initialShow)
   useEffect(() => {
     if (!show || !onDrawn) return
     if (liveMedia && typeof window.matchMedia === 'function' && !window.matchMedia(liveMedia).matches) return
@@ -253,7 +280,7 @@ function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = fal
       <div className="relative">
         <div ref={scrollerRef} className={lane ? LANE_SCROLLER : RAIL_SCROLLER}>
           {show && whole
-            ? <LaneCards listings={listings} lane={lane} cardW={cardW} />
+            ? <LaneCards listings={listings} lane={lane} cardW={cardW} head={full ? undefined : LANE_HEAD} />
             : // Same-size skeletons hold the row height until it mounts (no images, no shift).
               // ⚡ `skeleton-still` (owner, 2026-11-19): the colour without the sweep, like shelf.tsx's held places. Measured on
               // the live home page (Playwright, 4x CPU, slow 4G, 8-run interleaved medians): stopping these placeholders'
@@ -282,9 +309,12 @@ function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = fal
  */
 export const CategoryLane = memo(CategoryLaneView)
 
-const LaneCards = memo(function LaneCards({ listings, lane, cardW }: { listings: readonly SerializedListingCard[]; lane: boolean; cardW: string }) {
+const LaneCards = memo(function LaneCards({ listings, lane, cardW, head }: { listings: readonly SerializedListingCard[]; lane: boolean; cardW: string; head?: number }) {
   const router = useRouter()
-  return listings.map((l) => (
+  return listings.map((l, i) => head !== undefined && i >= head ? (
+    // Past the lane's head: a placeholder at the card's own geometry until the lane is touched or the page is idle (useLaneHead).
+    <ListingCardSkeleton key={`h${l.id}`} className={`${cardW} skeleton-still`} />
+  ) : (
     <div key={l.id} data-sid={l.sellerId} className={cardW}>
       <ListingCard
         listing={l}

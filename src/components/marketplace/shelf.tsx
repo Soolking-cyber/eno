@@ -225,6 +225,33 @@ export function useLaneGate(scrollerRef: RefObject<HTMLDivElement | null>, initi
   return show
 }
 
+/**
+ * ⚡ A PHONE LANE DRAWN IN THE SERVER HTML SENDS ITS FIRST CARDS ONLY (owner 2026-11-29: "on mobile it only shows first 2 for each
+ * row … they need to swipe to see 3rd product", with "yes if we hit the target 90+ on speed"). A lane in the first screen held all
+ * its cards in the HTML (one measured at 531 elements, another at 450) while a phone shows two and a peek of the third. The server
+ * now sends `LANE_HEAD` cards plus placeholders at the card's own geometry for the rest (the row is as wide as before, so a swipe
+ * never meets an early end), and the rest mount in a transition on the lane's first touch, scroll or keyboard focus. Desktop rails
+ * are untouched (`lane` is the phone look).
+ * ⛔ NOT AT IDLE (measured 2026-11-29, production build, phone profile): filling at the idle after load put the page back at
+ * ~3,600 elements inside Lighthouse's window, and TBT did not move. The owner's own words were "they need to swipe to see 3rd",
+ * so the swipe is the moment. The trade, accepted by the owner: the cards past the head are not in the home's HTML or DOM until a
+ * swipe, so a crawler reads three links per lane there (every listing stays in /all-listings and the sitemap).
+ */
+export const LANE_HEAD = 3
+export function useLaneHead(scrollerRef: RefObject<HTMLDivElement | null>, active: boolean): boolean {
+  const [full, setFull] = useState(!active)
+  useEffect(() => {
+    if (full) return
+    const el = scrollerRef.current
+    let done = false
+    const go = () => { if (done) return; done = true; startTransition(() => setFull(true)) }
+    const on = ['pointerdown', 'touchstart', 'scroll', 'focusin'] as const
+    for (const t of on) el?.addEventListener(t, go, { passive: true, once: true })
+    return () => { done = true; for (const t of on) el?.removeEventListener(t, go) }
+  }, [full, scrollerRef])
+  return full
+}
+
 
 /**
  * ⛔ A RAIL WHOSE CARDS COULD NOT BE FETCHED NEVER KEEPS ITS PLACEHOLDERS FOR THE VISIT (commit gate, 2026-11-17). The home page
@@ -388,6 +415,7 @@ export function Shelf({
   look = 'rail',
   lead = false,
   deferCards,
+  headCards,
   onShown,
   sectionRef,
   phoneGrid = false,
@@ -422,6 +450,8 @@ export function Shelf({
    * row (the server renders the header and the placeholders). For a home lane below the first screen.
    */
   deferCards?: number
+  /** A phone lane in the server HTML: only this many cards until touched or idle (useLaneHead, LANE_HEAD). */
+  headCards?: number
   /** Told once the cards are due (the gate open; at once without `deferCards`): a rail whose cards come later asks for them then. */
   onShown?: () => void
   /** The rail's `<section>`, for a caller that watches where it is (useLostPlace). */
@@ -463,8 +493,16 @@ export function Shelf({
   // A deferred lane (`deferCards`): placeholders at the card's own geometry until it nears the screen, then the cards.
   const shown = useLaneGate(scrollerRef, deferCards === undefined)
   useEffect(() => { if (shown) onShown?.() }, [shown, onShown])
+  // A lane drawn in the server HTML: its first `headCards`, then placeholders until touched or idle (useLaneHead).
+  const full = useLaneHead(scrollerRef, lane && deferCards === undefined && headCards !== undefined)
+  const all = Children.toArray(children)
+  // `all` in BOTH states (commit gate, opus): toArray rewrites keys (`.$id`), so head → full with raw `children` remounted the
+  // cards a finger was on, and a first tap could land on a node that had just been replaced.
   const items = shown
-    ? children
+    ? (headCards === undefined ? children : full ? all : [
+        ...all.slice(0, headCards),
+        ...all.slice(headCards).map((_, i) => <ListingCardSkeleton key={`h${i}`} className={`${LANE_CARD_W} skeleton-still`} />),
+      ])
     : Array.from({ length: Math.min(deferCards ?? 0, RAIL_SKELETON_COUNT) }, (_, i) => (
         <ListingCardSkeleton key={i} className={lane ? LANE_CARD_W : RAIL_CARD_W} />
       ))
