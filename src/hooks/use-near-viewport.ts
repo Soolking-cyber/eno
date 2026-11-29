@@ -8,7 +8,8 @@ import { useEffect, useRef, useState } from 'react'
 // `near` flips true once and stays true (the observer disconnects itself). rootMargin
 // pre-triggers a full viewport ahead so the content is usually ready before it scrolls in.
 // No-IO environments (old WebViews, jsdom) fail open: fetch immediately.
-export function useNearViewport<T extends HTMLElement>() {
+// `rootMargin` narrows the lead for something heavy that only a reader who scrolls needs (the PDP map).
+export function useNearViewport<T extends HTMLElement>(rootMargin = '100% 0px') {
   const ref = useRef<T | null>(null)
   const [near, setNear] = useState(false)
 
@@ -20,11 +21,11 @@ export function useNearViewport<T extends HTMLElement>() {
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) { setNear(true); obs.disconnect() }
       },
-      { rootMargin: '100% 0px' },
+      { rootMargin },
     )
     obs.observe(el)
     return () => obs.disconnect()
-  }, [near])
+  }, [near, rootMargin])
 
   return { ref, near }
 }

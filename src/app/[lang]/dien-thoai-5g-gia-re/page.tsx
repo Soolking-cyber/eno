@@ -259,7 +259,7 @@ const CONTENT: ArticleContent = {
 }
 
 export const metadata: Metadata = withShare({
-  title: `Điện thoại 5G giá rẻ — sóng tới đâu và thông số nào đáng tiền | ${SITE_NAME}`,
+  title: `Điện thoại 5G giá rẻ: sóng tới đâu, thông số nào đáng tiền | ${SITE_NAME}`,
   description:
     'Vùng phủ 5G thực tế tại Việt Nam, SIM 4G có dùng được 5G không, bốn thông số quyết định máy giá rẻ trụ được mấy năm, và nên chọn máy 5G mới hay flagship cũ.',
   alternates: phoneGuideAlternates(SLUG),

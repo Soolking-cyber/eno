@@ -6,6 +6,8 @@ import {
   TEACHERS_H1,
   TEACHERS_PROFILE_SENTENCE,
   categoryMetadata,
+  categoryTitle,
+  withBusiestDistricts,
   crumbNames,
   districtLinkedSentence,
   RENTALS_H1,
@@ -236,7 +238,7 @@ describe('districtMetadata', () => {
   it('closes on the report sentence only where nothing in scope is linked', () => {
     const own = districtMetadata({ ...base, category: { slug: 'services', name: 'Services', nameVi: 'Dịch vụ' }, place: { en: 'Binh Trung', vi: 'Bình Trưng' }, inHcmc: false, total: 3, linked: 'none' }, 'en', 'eno.vn')
     expect(own.title).toBe('Services in Binh Trung | eno.vn')
-    expect(own.description).toBe('3 services listings in Binh Trung. Members can report any listing that breaks the rules.')
+    expect(own.description).toBe('3 services listings in Binh Trung. Sort them by newest and narrow them with filters. Members can report any listing that breaks the rules.')
     const linked = districtMetadata({ ...base, category: { slug: 'electronics', name: 'Electronics', nameVi: 'Điện tử' }, linked: 'most' }, 'en', 'eno.vn')
     expect(linked.description).toMatch(/Most link to their original listing on a source site\.$/)
     expect(linked.description).not.toMatch(/trust/)
@@ -347,10 +349,10 @@ describe('topSubcategories — what the lede may name after "including" (C1-LEDE
 describe('categoryMetadata in both languages (V2, CS-3)', () => {
   const furniture = { slug: 'furniture-appliances', name: 'Home', nameVi: 'Nhà cửa' }
 
-  it('the Vietnamese title is the page H1 — "{nameVi} ở Việt Nam" — in every tier (V2-3, V2-4)', () => {
+  it('the Vietnamese title opens with the page H1 — "{nameVi} ở Việt Nam" — then the first aisles (V2-3, V2-4; SEO Site Checkup 2026-11-29)', () => {
     for (const tier of ['none', 'all', 'most', 'some'] as const) {
-      expect(categoryMetadata(furniture, tier, 'eno.vn', 'vi').title).toBe('Nhà cửa ở Việt Nam | eno.vn')
-      expect(categoryMetadata(furniture, tier, 'eno.vn', 'en').title).toBe('Home in Vietnam | eno.vn')
+      expect(categoryMetadata(furniture, tier, 'eno.vn', 'vi').title).toBe('Nhà cửa ở Việt Nam: Sofa, Bàn, Giường nệm | eno.vn')
+      expect(categoryMetadata(furniture, tier, 'eno.vn', 'en').title).toBe('Home in Vietnam: Sofa, Tables, Beds | eno.vn')
     }
   })
 
@@ -566,7 +568,7 @@ describe('district metadata claims (V2, CS-3)', () => {
   it('the report sentence, no trust-score claim and no bait-price comparison (claim 3; owner 2026-10-04)', () => {
     const own = (lang: 'en' | 'vi') => districtMetadata({ ...at, category: { slug: 'services', name: 'Services', nameVi: 'Dịch vụ' }, total: 12, linked: 'none' }, lang, 'eno.vn')
     expect(own('en').description).toBe('12 services listings in District 1, Ho Chi Minh City. Members can report any listing that breaks the rules.')
-    expect(own('vi').description).toBe('12 tin dịch vụ tại Quận 1, TP. Hồ Chí Minh. Thành viên có thể báo cáo bất kỳ tin vi phạm nào.')
+    expect(own('vi').description).toBe('12 tin dịch vụ tại Quận 1, TP. Hồ Chí Minh. Sắp xếp theo tin mới nhất và thu hẹp bằng bộ lọc. Thành viên có thể báo cáo bất kỳ tin vi phạm nào.')
   })
 
   it('teachers carry no seller-trust tail in either language (V2-9b)', () => {
@@ -635,5 +637,53 @@ describe('crumbNames (V2-7, V2-11, V2-12)', () => {
       expect(s, f).not.toMatch(/name: 'Home'/)
     }
     expect(read('[district]/page.tsx')).toMatch(/name: place\[lang\]/)
+  })
+})
+
+/** SEO Site Checkup 2026-11-29: /c/rentals said 66 characters and the category titles named none of the page's words. */
+describe('short descriptions and bare titles (SEO Site Checkup 2026-11-29)', () => {
+  const top = [
+    { slug: 'quan-7', label: { en: 'District 7', vi: 'Quận 7' }, count: 900 },
+    { slug: 'binh-thanh', label: { en: 'Binh Thanh', vi: 'Bình Thạnh' }, count: 800 },
+    { slug: 'quan-2', label: { en: 'District 2', vi: 'Quận 2' }, count: 700 },
+  ]
+  it('a short rentals description gains RentalsDistricts\' own sentence; a long one is left alone', () => {
+    const short = '7,804 homes for rent in Vietnam — 7,687 apartments and 117 houses.'
+    expect(withBusiestDistricts(short, top, 'en')).toBe(`${short} The most listings are in District 7, Binh Thanh and District 2.`)
+    expect(withBusiestDistricts('7.804 chỗ ở cho thuê tại Việt Nam.', top, 'vi')).toBe('7.804 chỗ ở cho thuê tại Việt Nam. Nhiều tin nhất ở Quận 7, Bình Thạnh và Quận 2.')
+    const long = 'x'.repeat(125)
+    expect(withBusiestDistricts(long, top, 'en')).toBe(long)
+    expect(withBusiestDistricts(short, [], 'en')).toBe(short)
+  })
+  it('drops districts, never cuts one, to stay within the result', () => {
+    const near = `${'y'.repeat(100)}.`
+    const out = withBusiestDistricts(near, top, 'en')
+    expect(out.length).toBeLessThanOrEqual(155)
+    expect(out === near || /The most listings are in [A-Z][^.]*\.$/.test(out)).toBe(true)
+  })
+  it('a category title names its first aisles while they fit, else the bare head', () => {
+    expect(categoryTitle('electronics', 'Electronics in Vietnam', 'en', 'eno.vn')).toBe('Electronics in Vietnam: Phones, Laptops, TVs | eno.vn')
+    expect(categoryTitle('no-such-category', 'Misc in Vietnam', 'en', 'eno.vn')).toBe('Misc in Vietnam | eno.vn')
+    for (const slug of ['vehicles', 'property', 'furniture-appliances', 'electronics', 'fashion-beauty', 'sports', 'baby-kids', 'books-stationery', 'hobbies-sports', 'pets', 'jobs', 'services', 'community-events', 'tickets-travel', 'food-drink']) {
+      for (const lang of ['en', 'vi'] as const) {
+        const t = categoryMetadata({ slug, name: 'Name', nameVi: 'Tên' }, 'none', 'eno.vn', lang).title
+        expect(t.length).toBeLessThanOrEqual(60)
+        expect(t).not.toMatch(/\bOther\b|Khác/)
+      }
+    }
+  })
+})
+
+describe('aisle names in titles never reach a licence-checked or forum-only aisle', () => {
+  it('no visa run, e-Visa, legal & permits or itinerary in any category title, in either language', () => {
+    for (const slug of ['tickets-travel', 'services', 'community-events', 'jobs', 'vehicles', 'property']) {
+      for (const lang of ['en', 'vi'] as const) {
+        const t = categoryMetadata({ slug, name: 'Name', nameVi: 'Tên' }, 'none', 'eno.vn', lang).title
+        expect(t).not.toMatch(/visa|thị thực|legal|permit|pháp lý|giấy phép|itinerar|lịch trình/i)
+      }
+    }
+  })
+  it('an aisle that repeats the category word is skipped', () => {
+    expect(categoryTitle('sports', 'Sports in Vietnam', 'en', 'eno.vn')).not.toMatch(/Sports in Vietnam: .*Sport/)
   })
 })

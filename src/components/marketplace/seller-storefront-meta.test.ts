@@ -103,11 +103,30 @@ describe('storefrontMetaDescription', () => {
     leads(await storefrontMetaDescription('s1'), `CellphoneS — 9,726 listings in Electronics on ${SITE_NAME}`)
   })
 
-  it('an empty OWNED storefront never probes, and says no count, no linked wording and no tier', async () => {
+  it('an empty OWNED storefront makes no own-listing probe, and says no count, no linked wording and no tier', async () => {
     h.seller = { ...h.seller, ownerId: 'p1', listings: [], _count: { listings: 0 } }
-    leads(await storefrontMetaDescription('s1'), `CellphoneS on ${SITE_NAME}`)
-    expect(h.findFirstWhere).toBeUndefined()
+    const d = await storefrontMetaDescription('s1')
+    leads(d, `CellphoneS on ${SITE_NAME}`)
+    // Its one scoped read asks for a live TEACHER profile (the count leaves teachers out), never an own product.
+    expect(h.findFirstWhere).toMatchObject({ scoped: { sellerId: 's1', status: 'active', listingType: 'teacher' } })
+    expect(d).not.toContain('teacher profile')
     expect(h.goneProbes).toEqual([])
+  })
+
+  it('an empty storefront with a live teacher profile says so (SEO Site Checkup 2026-11-29: 83 characters)', async () => {
+    h.seller = { ...h.seller, ownerId: 'p1', listings: [], _count: { listings: 0 } }
+    h.ownListing = { id: 't1' }
+    const d = await storefrontMetaDescription('s1')
+    expect(d).toContain('See their teacher profile and message them.')
+    expect((d ?? '').length).toBeGreaterThanOrEqual(120)
+  })
+
+  it('an OWNERLESS storefront\'s teacher profile promises no messaging (gate review, 2026-11-29)', async () => {
+    h.seller = { ...h.seller, ownerId: null, listings: [], _count: { listings: 0 } }
+    h.ownListing = { id: 't1' }
+    const d = await storefrontMetaDescription('s1')
+    expect(d).toContain('See their teacher profile.')
+    expect(d).not.toMatch(/message/i)
   })
 
   it('a missing seller is null (the route has already 404d)', async () => {

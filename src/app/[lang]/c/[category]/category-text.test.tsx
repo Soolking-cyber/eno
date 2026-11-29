@@ -358,7 +358,7 @@ describe('categoryMetadata — every non-rentals category', () => {
   it('drops the trust sentence once anything is linked', () => {
     for (const tier of ['all', 'most', 'some'] as const) {
       const m = categoryMetadata({ slug: 'electronics', name: 'Electronics' }, tier, 'eno.vn')
-      expect(m.title).toBe('Electronics in Vietnam | eno.vn')
+      expect(m.title).toBe('Electronics in Vietnam: Phones, Laptops, TVs | eno.vn')
       expect(m.description).toBe(`Browse electronics for expats in Vietnam. ${CATEGORY_LINKED_SENTENCE[tier].en}`)
       expect(`${m.title} ${m.description}`).not.toMatch(/trust/i)
     }
@@ -368,7 +368,7 @@ describe('categoryMetadata — every non-rentals category', () => {
   // comparison; owner 2026-10-04: the report sentence, not the trust-score claim.
   it('ends on the report sentence, without "Trusted" or any trust claim, when nothing is linked', () => {
     expect(categoryMetadata({ slug: 'sports', name: 'Sports' }, 'none', 'eno.vn')).toEqual({
-      title: 'Sports in Vietnam | eno.vn',
+      title: 'Sports in Vietnam: Swimming, Gym & yoga | eno.vn',
       description: 'Browse sports for expats in Vietnam. Members can report any listing that breaks the rules.',
     })
   })

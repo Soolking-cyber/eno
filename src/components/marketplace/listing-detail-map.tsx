@@ -83,13 +83,17 @@ const coarseNow = () => window.matchMedia?.(COARSE).matches ?? false
  *  bandwidth on exactly the mobile connections least able to spare it.
  *
  *  Gated with the same `useNearViewport` the explorer and the related-listings shelf
- *  already use. The sentinel is the wrapper itself (not a zero-height element): the hook
+ *  already use, with a 200 px lead instead of a viewport's (below). The sentinel is the wrapper itself (not a zero-height element): the hook
  *  requires something present from FIRST render to observe, and the wrapper is already
  *  full-size, so it is the natural target. The hook fails open where IntersectionObserver
  *  is missing (old WebViews, jsdom) — there the map simply mounts as it does today.
  *  The touch preview rides the same gate, so its tiles are not fetched before the reader is near. */
 export function ListingDetailMap({ listings, activeDistrict, approximate = null, look = 'default' }: Props) {
-  const { ref, near } = useNearViewport<HTMLDivElement>()
+  // ⚠️ 200 px, NOT THE HOOK'S FULL VIEWPORT (SEO Site Checkup 2026-11-29): the map's heading sits ~1,400 px down a
+  // 1366×900 PDP, inside a viewport's lead, so every desktop view fetched Leaflet and 16 CARTO PNG tiles (~270 KB, ~17
+  // requests — the audit's "outdated image format" and "page objects") for a map most readers never scroll to. Now it mounts
+  // once the reader scrolls to within 200 px of it.
+  const { ref, near } = useNearViewport<HTMLDivElement>('200px 0px')
   const touch = useSyncExternalStore<boolean | null>(subscribeCoarse, coarseNow, () => null)
   const liveMap = () => (
     <ListingsMap

@@ -29,11 +29,15 @@ import { RankingContent } from './ranking-content'
 const METADATA: Metadata = withShare({
   // The domain once, at the end (Seobility crawl 3: "How eno.vn ranks results" is "domain in title"); the h1's own words.
   title: `How we rank search results | ${SITE_NAME}`,
-  description: `The parameters that determine listing order on ${SITE_NAME}, and their relative importance.`,
+  // Past Bing's 120-character floor with the page's own sections (SEO Site Checkup 2026-11-29: 85 characters).
+  description: `The parameters that set listing order on ${SITE_NAME} and how much each counts: browsing, search, the home page, personalised rails, ads and commission.`,
   alternates: { canonical: '/legal/ranking' },
 })
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  return langMetadata(params, METADATA, { title: `Cách chúng tôi sắp xếp kết quả | ${SITE_NAME}` })
+  return langMetadata(params, METADATA, {
+    title: `Cách chúng tôi sắp xếp kết quả | ${SITE_NAME}`,
+    description: `Các yếu tố quyết định thứ tự tin đăng trên ${SITE_NAME} và mức độ quan trọng của từng yếu tố: khi duyệt, khi tìm kiếm, trang chủ, mục cá nhân hoá, quảng cáo.`,
+  })
 }
 
 export default function RankingPage() {

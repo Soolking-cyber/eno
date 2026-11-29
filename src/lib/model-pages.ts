@@ -18,6 +18,7 @@ import { staleBelowFloor } from '@/lib/stale-noindex'
 import { fold } from '@/lib/fold'
 import { compactVndRange, formatInteger } from '@/lib/vnd'
 import { SITE_NAME } from '@/lib/edition'
+import { fillDescription } from '@/lib/meta-description'
 import { pageShare } from '@/lib/site-identity'
 import { siteOrigin } from '@/lib/sitemap'
 import type { SerializedListingCard } from '@/lib/types'
@@ -230,9 +231,18 @@ export function modelPageMetadata(entry: ModelPageEntry, page: Pick<ModelPage, '
   const range = b ? compactVndRange(b.p25, b.p75, lang) : ''
   const n = b ? formatInteger(b.n, lang) : ''
   const title = vi ? `Giá ${entry.name} tại Việt Nam | ${SITE_NAME}` : `${entry.name} price in Vietnam | ${SITE_NAME}`
+  // Filled to fillDescription's floor with the page's own advice (SEO Site Checkup 2026-11-29: these measured 86–95 characters).
   const description = b
-    ? (vi ? `Giá rao phổ biến ${range} cho ${entry.name}, từ ${n} tin trên ${SITE_NAME}. Rẻ nhất trước.` : `Typical asking price ${range} for ${entry.name}, from ${n} listings on ${SITE_NAME}. Cheapest first.`)
-    : (vi ? `Tin rao ${entry.name} trên ${SITE_NAME}, rẻ nhất trước.` : `${entry.name} listings on ${SITE_NAME}, cheapest first.`)
+    ? fillDescription(
+        vi ? `Giá rao phổ biến ${range} cho ${entry.name}, từ ${n} tin trên ${SITE_NAME}. Rẻ nhất trước.` : `Typical asking price ${range} for ${entry.name}, from ${n} listings on ${SITE_NAME}. Cheapest first.`,
+        [vi ? 'Giá thấp hơn hẳn mức đó nên được xem kỹ hơn.' : 'One far below that deserves a closer look.',
+         vi ? 'So sánh tình trạng, thông số và bảo hành trước khi mua.' : 'Compare condition, specs and warranty before you buy.'],
+      )
+    : fillDescription(
+        vi ? `Tin rao ${entry.name} trên ${SITE_NAME}, rẻ nhất trước.` : `${entry.name} listings on ${SITE_NAME}, cheapest first.`,
+        [vi ? 'Chưa đủ mức giá để so sánh nên hãy xem kỹ từng tin.' : 'Too few prices to compare yet, so judge each listing on its own details.',
+         vi ? 'So sánh tình trạng, thông số và bảo hành trước khi mua.' : 'Compare condition, specs and warranty before you buy.'],
+      )
   const canonical = modelPagePath(entry.slug, lang)
   const en = modelPagePath(entry.slug, 'en')
   return {

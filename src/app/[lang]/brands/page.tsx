@@ -28,13 +28,13 @@ const METADATA: Metadata = {
   // holds only brands with live listings, so it may hold none of a given kind (gate review).
   // No word twice (Seobility crawl 7: "Shop by brand: every brand…" was a title word repeat).
   title: `Every brand with live listings, A to Z | ${SITE_NAME}`,
-  description: `Browse live listings by brand on ${SITE_NAME} — straight to the listings from the brands buyers in Vietnam search for.`,
+  description: `Every brand with live listings on ${SITE_NAME}, A to Z — straight to the listings from the brands buyers in Vietnam search for.`,
   alternates: { canonical: '/brands' },
 }
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   return langMetadata(params, METADATA, {
     title: `Mọi thương hiệu đang có tin đăng | ${SITE_NAME}`,
-    description: `Xem tin đăng theo thương hiệu trên ${SITE_NAME} — đến thẳng tin của những thương hiệu người mua tìm nhiều nhất.`,
+    description: `Mọi thương hiệu đang có tin đăng trên ${SITE_NAME}, từ A đến Z — đến thẳng tin của những thương hiệu người mua tìm nhiều nhất.`,
   })
 }
 

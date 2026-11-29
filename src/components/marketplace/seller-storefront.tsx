@@ -156,6 +156,14 @@ export async function storefrontMetaDescription(id: string): Promise<string | nu
         select: { id: true },
       })
     : null
+  // A storefront with no products may still lead with a TEACHER profile (loadStorefrontTeachers — the count above leaves
+  // teachers out): SEO Site Checkup 2026-11-29 read such pages as "<name> on eno.vn. A free marketplace…", 83 characters.
+  const teacher = total === 0
+    ? await db.listing.findFirst({
+        where: await scopedListingWhere({ sellerId: id, verified: true, status: 'active', listingType: TEACHER_LISTING_TYPE }, { teachers: true }),
+        select: { id: true },
+      })
+    : null
   // The trust chip AS THE PAGE SHOWS IT (storefrontCard below): a partner shown as one carries its badge
   // instead of a score, and an ownerless storefront is unrated — neither earns the tier word.
   const partner = partnerShown(seller.officialPartner, seller.listings.some((l) => !!l.affiliateUrl))
@@ -175,7 +183,7 @@ export async function storefrontMetaDescription(id: string): Promise<string | nu
   }), [
     // Only what the page offers: its listings, and a seller to message when one of them is the seller's own and an account owns the storefront. ⛔ Nothing
     // about reviews (an unrated storefront shows none) and "free" only while POSTING_IS_FREE (review, 2026-11-20).
-    total > 0 && !!own && !!seller.ownerId ? 'See every listing and message the seller.' : total > 0 ? 'See every listing.' : '',
+    total > 0 && !!own && !!seller.ownerId ? 'See every listing and message the seller.' : total > 0 ? 'See every listing.' : teacher ? (seller.ownerId ? 'See their teacher profile and message them.' : 'See their teacher profile.') : '',
     POSTING_IS_FREE && 'A free marketplace for expats and locals in Vietnam.',
   ])
 }

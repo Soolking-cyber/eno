@@ -3,7 +3,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
 import { POSTING_IS_FREE } from '@/lib/site-identity'
 import { formatInteger } from '@/lib/vnd'
-import { firstThatFits } from '@/lib/meta-description'
+import { firstThatFits, fitsDescription } from '@/lib/meta-description'
 import { LICENCE_CHECK_SUBCATEGORIES, POST_HIDDEN_ON_MARKETPLACE, SUBCATEGORIES, type SubcatDefLegacy } from '@/lib/taxonomy'
 
 /**
@@ -200,7 +200,7 @@ export function rentalsMetadata(
    * robots decision keeps reading the total; the title keeps H1b's cached variant.
    */
   if (f.homes && f.homes.total > 0) {
-    return { title, description: homesDescription(f.homes, place, { en: '', vi: '' }, f.homesLinked ?? f.linked, lang) }
+    return { title, description: withBusiestDistricts(homesDescription(f.homes, place, { en: '', vi: '' }, f.homesLinked ?? f.linked, lang), f.top, lang) }
   }
   const n = formatCountFull(f.total, lang)
   const kinds = f.kinds.map((k) => `${formatCountFull(k.count, lang)} ${rentalKindNoun(k.slug, k.count, lang)}`)
@@ -213,7 +213,23 @@ export function rentalsMetadata(
     lang === 'vi'
       ? `${n} tin cho thuê tại ${place.vi}${kinds.length ? `, gồm ${joinList(kinds, 'vi')}` : ''}.${linked}`
       : `${n} ${f.total === 1 ? 'place' : 'places'} for rent in ${place.en}${kinds.length ? `, including ${joinList(kinds, 'en')}` : ''}.${linked}`
-  return { title, description }
+  return { title, description: withBusiestDistricts(description, f.top, lang) }
+}
+
+/**
+ * Under fillDescription's 120-character floor (SEO Site Checkup 2026-11-29: /c/rentals measured 66 — "7,804 homes for rent in
+ * Vietnam — 7,687 apartments and 117 houses."), RentalsDistricts' own sentence: "The most listings are in A, B and C." —
+ * three districts, then two, then one, whichever fits the result whole.
+ */
+export function withBusiestDistricts(description: string, top: readonly DistrictChip[], lang: PageLang): string {
+  if (description.length >= 120 || !top.length) return description
+  for (const k of [3, 2, 1]) {
+    if (top.length < k) continue
+    const names = joinList(top.slice(0, k).map((d) => (lang === 'vi' ? d.label.vi : d.label.en)), lang)
+    const filled = `${description} ${lang === 'vi' ? `Nhiều tin nhất ở ${names}.` : `The most listings are in ${names}.`}`
+    if (fitsDescription(filled)) return filled
+  }
+  return description
 }
 
 /**
@@ -436,7 +452,7 @@ export function categoryMetadata(
 ): { title: string; description: string } {
   if (cat.slug === 'teachers') return { title: teachersTitle(lang, siteName), description: teachersDescription(lang, live) }
   const name = lang === 'vi' ? cat.nameVi || cat.name : cat.name
-  const title = lang === 'vi' ? `${name} ở Việt Nam | ${siteName}` : `${name} in Vietnam | ${siteName}`
+  const title = categoryTitle(cat.slug, lang === 'vi' ? `${name} ở Việt Nam` : `${name} in Vietnam`, lang, siteName)
   const lead = lang === 'vi' ? `Xem tin ${name.toLowerCase()} tại Việt Nam.` : `Browse ${name.toLowerCase()} for expats in Vietnam.`
   const tail =
     linked === 'none' ? REPORT_SENTENCE[lang]
@@ -444,6 +460,23 @@ export function categoryMetadata(
     : cat.slug === 'jobs' ? JOBS_LINKED_SENTENCE[linked][lang]
     : CATEGORY_LINKED_SENTENCE[linked][lang]
   return { title, description: `${lead} ${tail}` }
+}
+
+/**
+ * "{name} in Vietnam: Sofa, Tables, Beds | eno.vn" — the H1's words, then the category's first aisles as the taxonomy names
+ * them (categoryKinds), as many as fit the result (SEO Site Checkup 2026-11-29, "Keywords usage": "Home in Vietnam | eno.vn"
+ * named none of the words the page is about). Three aisles, then two, then one, then none — firstThatFits' 60 characters
+ * and pixels.
+ */
+export function categoryTitle(slug: string, head: string, lang: PageLang, siteName: string): string {
+  // Not "Other", and not an aisle that repeats the category's own word ("Sports in Vietnam: Sportswear, Sports shoes").
+  const word = head.replace(/ (in|ở) Việt ?Nam$| in Vietnam$/i, '').toLowerCase()
+  const kinds = categoryKinds(slug)
+    .map((x) => (lang === 'vi' ? x.nameVi || x.name : x.name))
+    .filter((n) => !/^(other\b|khác)/i.test(n) && !n.toLowerCase().includes(word))
+    .slice(0, 3)
+  const withKinds = [3, 2, 1].filter((k) => kinds.length >= k).map((k) => `${head}: ${kinds.slice(0, k).join(', ')} | ${siteName}`)
+  return firstThatFits([...withKinds, `${head} | ${siteName}`, head])
 }
 
 /**
@@ -661,6 +694,12 @@ export function districtLinkedSentence(
 }
 
 /** `<title>` + meta description for /c/<category>/<district>. */
+/** What every district page's listings offer (its sort control's Newest, its Filters) — districtMetadata's filler below the floor. */
+export const DISTRICT_TOOLS_SENTENCE: Record<PageLang, string> = {
+  en: 'Sort them by newest and narrow them with filters.',
+  vi: 'Sắp xếp theo tin mới nhất và thu hẹp bằng bộ lọc.',
+}
+
 export function districtMetadata(f: DistrictFacts, lang: PageLang, siteName: string): { title: string; description: string } {
   /**
    * ⛔ RENTALS WITH HOMES: "Apartments & Houses for Rent in District 7 (Phu My Hung), HCMC" (D-a),
@@ -692,7 +731,20 @@ export function districtMetadata(f: DistrictFacts, lang: PageLang, siteName: str
   const districtTail = (l: PageLang): string =>
     f.linked === 'none' ? (f.category.slug === 'teachers' ? '' : REPORT_SENTENCE[l])
     : districtLinkedSentence(f.linked, f.category.slug, l, f.total)
-  const withTail = (head: string, tail: string) => (tail ? `${head} ${tail}` : head)
+  /**
+   * Under fillDescription's 120-character floor (SEO Site Checkup 2026-11-29: "30 fashion listings in Binh Trung. Members can
+   * report…", 88), what every district page offers goes between the count and the tail: its Newest sort and its Filters
+   * (listings-explorer). ⛔ NOT the category's aisles (gate review, 2026-11-29): "1 electronics listing … Includes Phones,
+   * Laptops, TVs" claims stock a district may not hold. Only while the whole still fits the result. Rentals and teachers keep
+   * their own wording, as withCategoryFacts leaves them.
+   */
+  const withTail = (head: string, tail: string) => {
+    const plain = tail ? `${head} ${tail}` : head
+    if (plain.length >= 120 || f.category.slug === 'teachers' || f.category.slug === 'rentals') return plain
+    const tools = DISTRICT_TOOLS_SENTENCE[lang]
+    const filled = tail ? `${head} ${tools} ${tail}` : `${head} ${tools}`
+    return fitsDescription(filled) ? filled : plain
+  }
   if (lang === 'vi') {
     // A row with no Vietnamese name falls back to the English one, as the visible H1, the breadcrumb and
     // categoryMetadata do (review: it printed "14 tin  tại Quận 1").
