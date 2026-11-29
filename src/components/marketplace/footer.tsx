@@ -261,6 +261,14 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
         // twin, never the English-pinned plain `/`. On eno.forum, which never pilots, it is the identity.
         { label: tr('Map', 'Bản đồ'), href: localizedHref('/?view=map', variantOfLanguage(lang)) },
         { label: tr('Browse by brand', 'Duyệt theo thương hiệu'), href: '/brands' },
+        /**
+         * THE CRAWL PATH TO EVERY LISTING (owner 2026-11-29: "full exa integration"; src/lib/all-listings.ts). Exa's crawler
+         * follows links and reads no sitemap; a category links only its first 24 listings.
+         * ⚠️ A `noindex, follow` page linked from every page — the shape the UNLINKED_CATEGORIES note above warns against —
+         * chosen on purpose: those were EMPTY pages that sent the site's most-repeated links nowhere; this one's whole job is
+         * the links it carries onward, and `follow` keeps them counting.
+         */
+        { label: tr('All listings', 'Tất cả tin đăng'), href: '/all-listings' },
       ],
     },
     {
