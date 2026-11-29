@@ -429,10 +429,11 @@ export const TEACHERS_CONTACT_SENTENCE: Record<PageLang, string> = {
  * page's language (SEO wave B, V2; copy sheet CS-3, approved by the owner 2026-10-01).
  *
  * ⛔ NO "— Trusted listings" IN ANY TITLE (CS-3 claim 2, owner 2026-10-01): nothing verifies a listing,
- * and on /c/teachers it called people "listings". Every tier now reads "{name} in Vietnam | eno.vn" —
- * the linked tiers' title, which is also the page's own H1 ("{nameVi} ở Việt Nam" in Vietnamese,
- * `(index)/layout.tsx`) — except /c/teachers, whose title and H1 are written for the people hiring
- * (TEACHERS_H1, teachersTitle; plan B3, approved in the plan, 2026-10-18).
+ * and on /c/teachers it called people "listings". Every tier reads "{name} in Vietnam: {aisles} | eno.vn" —
+ * the page's own H1 ("{nameVi} ở Việt Nam" in Vietnamese, `(index)/layout.tsx`) followed by its first aisles
+ * (categoryTitle). ⚠️ THE TITLE NO LONGER EQUALS THE H1 (owner 2026-11-29: "end rule yes if it doesnt change much
+ * elsewhere" — the title feeds only <title> and the share card; H1, crumbs and JSON-LD are untouched). Except
+ * /c/teachers, whose title and H1 are written for the people hiring (TEACHERS_H1, teachersTitle; plan B3, 2026-10-18).
  * ⛔ THE CLOSING SENTENCE FOLLOWS THE LINKED TIER. Nothing linked: REPORT_SENTENCE (it replaced the
  * trust-score claim, which electronics and furniture once carried over shelves in which every sampled
  * row — 100/100, 2026-09-27 — links out to a source shop). Linked tiers say where the listing opens

@@ -1,5 +1,6 @@
 import { getInitials, cn, BRAND_BLUE } from '@/lib/utils'
 import { AvatarImage } from './avatar-image'
+import { webAvatarSrc } from '@/lib/avatar-src'
 
 // Shared user/seller avatar: a photo when there is one, otherwise the app-wide initials
 // on the account's `avatarColor` (brand blue fallback). Consolidates the image-or-initials
@@ -58,7 +59,8 @@ export function Avatar({
           opaque over the initials — but painting the IDENTITY colour there made every transparent
           pixel of a logo come out brand blue (owner, 2026-08-12). The photo plates itself on the
           neutral surface instead; `bg` below still owns the initials, which is its actual job. */}
-      {url && <AvatarImage key={url} src={url} alt={alt} />}
+      {/* A partner logo stored as PNG is drawn from its WebP twin (src/lib/avatar-src.ts). */}
+      {url && <AvatarImage key={url} src={webAvatarSrc(url)} alt={alt} />}
     </span>
   )
 }
