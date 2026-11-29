@@ -173,6 +173,8 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'vietnam-listings-in-your-language', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '7e9f13e0bb89adc4', pair: 'trang-web-thue-nha-cho-nguoi-nuoc-ngoai' },
   { slug: '2019-lexus-rx-350-for-sale', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'fe3069eae6c9c03d', pair: 'mua-lexus-rx350-2019-cu' },
   { slug: 'trang-web-thue-nha-cho-nguoi-nuoc-ngoai', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'b44ae3c4e9dba433', pair: 'vietnam-listings-in-your-language' },
+  { slug: 'mitsubishi-pajero-v6-3-0-for-sale', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '97d4ca5f1b7d43c7', pair: 'mua-ban-pajero-v6-3-0-cu' },
+  { slug: 'mua-ban-pajero-v6-3-0-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '2e99af0ec520357f', pair: 'mitsubishi-pajero-v6-3-0-for-sale' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
