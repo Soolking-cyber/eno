@@ -369,6 +369,44 @@ describe('the server HTML and its hydration', () => {
   })
 })
 
+/**
+ * ⛔ PAGE 1 WITH A LISTING AD IS THIRTEEN ROWS (src/lib/ads/serve.ts `withAd`: the ad first, all twelve organic rows kept so page
+ * 2's offset stays the page's). The thirteenth sat alone in a row under the shelf (owner 2026-11-29, "only 1 product … similar
+ * pattern"); while more is coming the grid draws page 1's twelve cells, and the rest land with page 2.
+ */
+describe('a page 1 longer than its twelve cells', () => {
+  const withAdFetch = () => vi.stubGlobal('fetch', vi.fn(async (u: string) => {
+    const url = new URL(u, 'https://eno.vn')
+    requests.push(url)
+    const offset = Number(url.searchParams.get('offset') ?? 0)
+    const limit = Number(url.searchParams.get('limit') ?? 12)
+    const organic = catalogue.slice(offset, offset + limit)
+    const listings = url.pathname === '/api/listings' && offset === 0 && !url.searchParams.has('hasVideo') ? [{ ...row('AD'), isSponsored: true }, ...organic] : organic
+    const body = url.pathname === '/api/listings'
+      ? { listings, total: catalogue.length, offset, limit, subcategoryCounts: {}, categoryTotal: catalogue.length, facets: {}, inferredDistrict: null }
+      : url.pathname === '/api/search/trending' ? { trending: [] } : url.pathname === '/api/category-rails' ? railsAnswer : {}
+    return { ok: true, status: 200, json: async () => body } as Response
+  }))
+
+  it('draws twelve cards, then the shelf — never a lone thirteenth under it while more is coming', async () => {
+    withAdFetch()
+    window.history.replaceState({}, '', '/?sort=recent')
+    mount(newClient())
+    await waitFor(() => expect(gridOrder()[0]).toBe('AD'))
+    expect(gridOrder()).toEqual(['AD', ...catalogue.slice(0, 11).map((l) => l.id), 'shelf', 'capture'])
+  })
+
+  it('at the end of a feed every row is drawn', async () => {
+    catalogue = catalogue.slice(0, 12)
+    withAdFetch()
+    window.history.replaceState({}, '', '/?sort=recent')
+    mount(newClient())
+    await waitFor(() => expect(gridOrder()[0]).toBe('AD'))
+    // The answer holds the whole catalogue (12 + the ad): nothing more is coming, so the thirteenth is drawn.
+    await waitFor(() => expect(gridOrder().filter((x) => x.startsWith('r') || x === 'AD')).toHaveLength(13))
+  })
+})
+
 describe('only on the undirected home', () => {
   it('present on the home page — and with a sort, which is not a filter (?sort=recent)', async () => {
     mount(newClient())

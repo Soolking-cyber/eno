@@ -3932,6 +3932,18 @@ export function ListingsExplorer({
    */
   const hasMore = !reachedEnd && listings.length < totalCount
   /**
+   * ⛔ WHILE ONLY PAGE 1 IS LOADED, THE GRID DRAWS EXACTLY PAGE 1'S CELLS (owner 2026-11-29: one lone card under "Your teacher
+   * profile", "similar pattern"). Page 1 with a listing ad is THIRTEEN rows — src/lib/ads/serve.ts `withAd` puts the ad first
+   * and keeps all twelve organic rows, so page 2's offset stays the page's — and a creative ad is a cell of its own beside twelve
+   * rows. Either way the thirteenth cell sat alone in a row after the teacher shelf (the capture row, elsewhere): measured on
+   * eno.vn that night, `limit=12` answered 13. So while more is coming the rows past page 1's cells wait, and they are drawn
+   * first when page 2 is asked for (`page` moves to 2 at once, with its skeleton cells). The end of a feed draws
+   * every row. The undirected home stops at page 1 until "Browse everything", so there the card shows after it.
+   */
+  // Only page 1's own overflow (at most the ad's one row): a page counter reset to 1 by a filter change still shows the OLD feed's
+  // longer list while the new one loads (back-nav-filter tests), and that list is never cut here.
+  const gridRows = page === 1 && hasMore && drawnRows.length > shelfAfter + 1 && drawnRows.length <= FIRST_PAGE_SIZE + 1 ? drawnRows.slice(0, shelfAfter + 1) : drawnRows
+  /**
    * ⛔ THE NEXT ROWS ARE RESERVED IN THE GRID THE MOMENT THEY ARE ASKED FOR — as skeleton cells in the
    * SAME grid, so a page that is on its way already has its height.
    * Measured on production, "Browse everything" at 390×844: CLS 0.514, 3 of 3 runs. The tap unmounted
@@ -6173,7 +6185,7 @@ export function ListingsExplorer({
                   {/* ⛔ flatMap, so a Google ad row (feedAdRow) is its OWN keyed sibling after a page's last card — never inside a
                       row's Fragment, whose key changes with the card at that index: a re-keyed <ins> is a new ad request without a
                       user action (src/components/marketplace/adsense-slot.tsx). */}
-                  {drawnRows.flatMap((l, index) => [
+                  {gridRows.flatMap((l, index) => [
                     <Fragment key={`${gridRun.generation}:${l.id}`}>
                       {/* data-feed-card = the back-nav restore ANCHOR. The return-to-feed
                           effect realigns this exact element, which is what makes "put me
@@ -6292,7 +6304,7 @@ export function ListingsExplorer({
                           the capture row, not before it, so `[data-teacher-shelf] + …` still lands on that row — signed
                           in, on this heading, where `border-top-width: 0` changes nothing. Never in the server HTML: the
                           seed is exactly one page. */}
-                      {index === shelfAfter && showTeacherShelf && index < drawnRows.length - 1 && (
+                      {index === shelfAfter && showTeacherShelf && index < gridRows.length - 1 && (
                         <h2 className="sr-only">{homeFeedHeading}</h2>
                       )}
                     </Fragment>,
