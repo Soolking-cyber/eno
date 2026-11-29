@@ -141,7 +141,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'goplus-rentals-ho-chi-minh-city', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'b26cfbc39f8aa628', pair: 'goplus-thue-nha' },
   { slug: 'mua-xe-camry-2008-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '2be3e5328f78d5ed', pair: '2008-toyota-camry-for-sale' },
   { slug: 'goplus-thue-nha', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '27f5d5f4c719488b', pair: 'goplus-rentals-ho-chi-minh-city' },
-  { slug: 'are-iphones-cheap-in-vietnam', lang: 'en', published: '2026-11-29', updated: '2026-11-29', released: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '7c79fd8698faab26', pair: 'gia-iphone-o-viet-nam-co-re-khong' },
+  { slug: 'are-iphones-cheap-in-vietnam', lang: 'en', published: '2026-11-29', updated: '2026-11-29', released: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'bd24b0a41222c30a', pair: 'gia-iphone-o-viet-nam-co-re-khong' },
   { slug: 'gia-iphone-o-viet-nam-co-re-khong', lang: 'vi', published: '2026-11-29', updated: '2026-11-29', released: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'b919c855c50e0134', pair: 'are-iphones-cheap-in-vietnam' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
