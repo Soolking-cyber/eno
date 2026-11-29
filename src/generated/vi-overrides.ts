@@ -164,7 +164,6 @@ export const VI_OVERRIDES: Record<string, string> = {
   "Ask below and Eno concierge answers here in the chat.": "Hỏi bên dưới và trợ lý Eno sẽ trả lời ngay trong đoạn chat.",
   "Ask eno AI": "Hỏi eno AI",
   "Ask for anything…": "Hỏi bất cứ điều gì…",
-  "Ask the community": "Hỏi cộng đồng",
   "Ask: age and vaccinations": "Hỏi: tuổi và tiêm phòng",
   "Ask: age range and condition": "Hỏi: độ tuổi và tình trạng",
   "Ask: authenticity and receipt": "Hỏi: chính hãng và hóa đơn",
