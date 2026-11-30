@@ -52,7 +52,9 @@ describe('CSP — consent-relevant hosts', () => {
     expect(script).toContain('https://www.clarity.ms')
     expect(script).toContain('https://scripts.clarity.ms')
     expect(connect).toContain('https://*.clarity.ms')
-    expect(code.match(/"script-src [^"]*" \+ clarityScript/g)).toHaveLength(2) // enforced + report-only
+    // Both script-src lines (enforced + report-only) take the ONE host list since 2026-11-30 (csp-script-hosts.test.ts).
+    expect(code.match(/const scriptHosts = [^;]*;/)?.[0]).toMatch(/\+ clarityScript\b/)
+    expect(code.match(/"script-src [^"]*" \+ scriptHosts/g)).toHaveLength(2)
     expect(code).toMatch(/`connect-src [^`]*` \+ clarityConnect/)
     const img = code.match(/`img-src [^`]*`/)?.[0] ?? ''
     expect(img).not.toMatch(/clarity|bing\.com/)
