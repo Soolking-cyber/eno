@@ -195,7 +195,7 @@ describe('the hub is one national page (plan B1)', () => {
     expect(meta.openGraph?.images).toEqual([
       { url: card, width: 1200, height: 630, alt: 'Teaching English in Vietnam: what you need, what you earn, where the jobs are — Teach in Vietnam, eno.vn' },
     ])
-    expect(meta.twitter?.images).toEqual([card])
+    expect(meta.twitter?.images).toEqual([{ url: card, alt: 'Teaching English in Vietnam: what you need, what you earn, where the jobs are — Teach in Vietnam, eno.vn' }])
     const { content } = await render()
     expect(content.image).toEqual(['1200x675', '1200x900', '1200x1200'].map((s) => `/og/teach-in-vietnam/${s}.png`))
   })

@@ -66,8 +66,9 @@ export const HOME_ROBOTS = {
  * The home page's cards. ⚠️ `twitter:creator` HERE ONLY: the home page is eno.vn's own words, so eno.vn's X account is its
  * creator. Every other page keeps `site` alone (site-identity.ts pageTwitter) — a listing or a shop page is its seller's.
  */
-function homeShare(title: string, description: string, url: string): Pick<Metadata, 'openGraph' | 'twitter'> {
-  const share = pageShare({ title, description, url })
+// `otherLocale`: the twin's language, as og:locale:alternate (2026-11-30) — a share scraper learns the page has another language.
+function homeShare(title: string, description: string, url: string, otherLocale: 'vi_VN' | 'en_US'): Pick<Metadata, 'openGraph' | 'twitter'> {
+  const share = pageShare({ title, description, url, alternateLocale: [otherLocale] })
   return { ...share, twitter: { ...share.twitter, creator: X_SITE } }
 }
 
@@ -78,13 +79,13 @@ export function homeMetadata(lang: string): Metadata {
     ? { alternates: { canonical: pilot.canonical, languages: pilot.languages, types: HOME_ALTERNATE_TYPES }, robots: HOME_ROBOTS }
     : { alternates: { canonical: '/', types: HOME_ALTERNATE_TYPES }, robots: HOME_ROBOTS }
   if (IS_SERVICES || lang !== 'vi') {
-    return pilot ? { ...base, ...homeShare(HOME_SHARE_TITLE, HOME_SHARE_DESCRIPTION, pilot.canonical) } : base
+    return pilot ? { ...base, ...homeShare(HOME_SHARE_TITLE, HOME_SHARE_DESCRIPTION, pilot.canonical, 'vi_VN') } : base
   }
   return {
     ...base,
     title: HOME_TITLE_VI,
     description: HOME_DESCRIPTION_VI,
-    ...(pilot ? homeShare(HOME_TITLE_VI, HOME_DESCRIPTION_VI, pilot.canonical) : {}),
+    ...(pilot ? homeShare(HOME_TITLE_VI, HOME_DESCRIPTION_VI, pilot.canonical, 'en_US') : {}),
   }
 }
 

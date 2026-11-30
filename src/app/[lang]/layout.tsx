@@ -376,7 +376,7 @@ export const metadata: Metadata = {
     site: X_SITE,
     title: SITE_TITLE,
     description: SITE_TAGLINE,
-    images: [OG_IMAGE.url],
+    images: [OG_IMAGE],
   },
 };
 

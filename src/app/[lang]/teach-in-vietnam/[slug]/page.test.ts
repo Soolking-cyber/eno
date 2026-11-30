@@ -96,7 +96,7 @@ describe('a guide previews as its own share card (plan §3a item 16, share-cards
       const m = await metadata(e.slug, LIVE)
       const url = `/og/teach-in-vietnam/${e.slug}/1200x630.png`
       expect(m.openGraph?.images, e.slug).toEqual([{ url, width: 1200, height: 630, alt: `${e.label} — Teach in Vietnam, eno.vn` }])
-      expect(m.twitter?.images, e.slug).toEqual([url])
+      expect(m.twitter?.images, e.slug).toEqual([{ url, alt: `${e.label} — Teach in Vietnam, eno.vn` }])
     }
   })
 

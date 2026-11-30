@@ -256,10 +256,12 @@ export function aboutPageJsonLd(origin: string, page: { name: string; descriptio
 export const SHARE_CARD = { url: '/og/share-card.jpg', width: 1200, height: 630 } as const
 /** The share card's alt — what the image SHOWS, the site, so it is the same on every page that uses it. */
 export const SHARE_CARD_ALT = `${SITE_NAME} — buy, sell, rent and connect in Vietnam`
+/** The same card described in Vietnamese, for a page whose words are Vietnamese (og:locale vi_VN): the /vi home said it in English. */
+export const SHARE_CARD_ALT_VI = `${SITE_NAME} — mua bán, cho thuê và kết nối tại Việt Nam`
 
 type OgImage = { url: string; width?: number; height?: number; alt?: string }
 /** What a page says about itself in a link preview. `images` omitted = the site's share card. */
-export type PageOg = { title: string; description: string; url?: string; type?: 'website' | 'article'; images?: OgImage[] }
+export type PageOg = { title: string; description: string; url?: string; type?: 'website' | 'article'; images?: OgImage[]; /** og:locale:alternate: the languages its twin pages are in */ alternateLocale?: ('vi_VN' | 'en_US')[] }
 
 /**
  * og:locale for a preview — the language its words are WRITTEN in, not the reader's. The Vietnamese
@@ -303,7 +305,7 @@ export function pageOpenGraph(og: PageOg): NonNullable<Metadata['openGraph']> {
     siteName: SITE_NAME,
     type,
     ...(locale ? { locale } : {}),
-    images: images?.length ? images : [{ ...SHARE_CARD, alt: SHARE_CARD_ALT }],
+    images: images?.length ? images : [{ ...SHARE_CARD, alt: locale === 'vi_VN' ? SHARE_CARD_ALT_VI : SHARE_CARD_ALT }],
   }
 }
 
@@ -316,7 +318,11 @@ export function pageOpenGraph(og: PageOg): NonNullable<Metadata['openGraph']> {
 export function pageTwitter(og: PageOg): NonNullable<Metadata['twitter']> {
   // `site` here too (2026-11-19): a page's own `twitter` REPLACES the layout's, so the handle set only at the root never reached
   // a page built with these helpers — the home page included (measured live). Never `creator`: a listing is its seller's.
-  return { card: 'summary_large_image', site: X_SITE, title: og.title, description: og.description, images: [og.images?.[0]?.url ?? SHARE_CARD.url] }
+  // The image WITH its alt (2026-11-30: X had no twitter:image:alt, an SEO meta checker's flag): the page's own image's, else the
+  // default card's in the page's language, as og:image:alt says it.
+  const first = og.images?.[0]
+  const alt = first ? first.alt : ogLocaleFor(og.title, og.description) === 'vi_VN' ? SHARE_CARD_ALT_VI : SHARE_CARD_ALT
+  return { card: 'summary_large_image', site: X_SITE, title: og.title, description: og.description, images: [{ url: first?.url ?? SHARE_CARD.url, ...(alt ? { alt } : {}) }] }
 }
 
 /** Both cards from one description — what a page spreads into its metadata: `...pageShare({ … })`. */

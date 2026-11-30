@@ -63,6 +63,9 @@ describe('homeMetadata under the /vi pilot (V3b, lists on)', () => {
     // The card's own short lines (an SEO checker's ranges: title 25–35, description 55–65), and eno.vn as the creator.
     expect(m.openGraph).toMatchObject({ url: 'https://eno.vn/', locale: 'en_US', title: "eno.vn — Vietnam's free classifieds", description: 'Rentals, jobs and used goods for expats and locals in Vietnam.' })
     expect(m.twitter).toMatchObject({ title: "eno.vn — Vietnam's free classifieds", site: '@enovietnam', creator: '@enovietnam' })
+    // 2026-11-30: the twin's language as og:locale:alternate, and X's image carries its alt (twitter:image:alt) like og:image's.
+    expect(m.openGraph).toMatchObject({ alternateLocale: ['vi_VN'], images: [{ alt: 'eno.vn — buy, sell, rent and connect in Vietnam' }] })
+    expect(m.twitter).toMatchObject({ images: [{ url: '/og/share-card.jpg', alt: 'eno.vn — buy, sell, rent and connect in Vietnam' }] })
     const og = m.openGraph as { title: string; description: string }
     expect(og.title.length).toBeGreaterThanOrEqual(25); expect(og.title.length).toBeLessThanOrEqual(35)
     expect(og.description.length).toBeGreaterThanOrEqual(55); expect(og.description.length).toBeLessThanOrEqual(65)
@@ -75,6 +78,9 @@ describe('homeMetadata under the /vi pilot (V3b, lists on)', () => {
     expect(m.alternates).toMatchObject({ canonical: 'https://eno.vn/vi' })
     expect(m.title).toBe(HOME_TITLE_VI)
     expect(m.openGraph).toMatchObject({ url: 'https://eno.vn/vi', locale: 'vi_VN', title: HOME_TITLE_VI, description: HOME_DESCRIPTION_VI })
+    // The card described in Vietnamese on a Vietnamese page (it said it in English), on both cards; the twin is English.
+    expect(m.openGraph).toMatchObject({ alternateLocale: ['en_US'], images: [{ alt: 'eno.vn — mua bán, cho thuê và kết nối tại Việt Nam' }] })
+    expect(m.twitter).toMatchObject({ images: [{ alt: 'eno.vn — mua bán, cho thuê và kết nối tại Việt Nam' }] })
   })
 
   it('lists off: exactly V2 (no hreflang, no card)', () => {

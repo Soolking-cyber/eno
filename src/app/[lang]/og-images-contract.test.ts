@@ -100,14 +100,15 @@ describe('pageOpenGraph / pageTwitter', () => {
       images: [{ ...SHARE_CARD, alt: SHARE_CARD_ALT }],
     })
     // twitter:site rides on every page-built card (a page's own twitter replaces the layout's — 8ea44600c); never creator.
-    expect(pageTwitter(og)).toEqual({ card: 'summary_large_image', site: X_SITE, title: og.title, description: og.description, images: [SHARE_CARD.url] })
+    // …with the card's alt, as twitter:image:alt (2026-11-30), in the page's language.
+    expect(pageTwitter(og)).toEqual({ card: 'summary_large_image', site: X_SITE, title: og.title, description: og.description, images: [{ url: SHARE_CARD.url, alt: SHARE_CARD_ALT }] })
   })
 
   it('a page’s own image wins on both cards, and an article says so', () => {
     const images = [{ url: 'https://cdn.example/cover.jpg', width: 1200, height: 630 }]
     const { openGraph, twitter } = pageShare({ ...og, type: 'article', images })
     expect(openGraph).toMatchObject({ type: 'article', images })
-    expect(twitter).toMatchObject({ images: ['https://cdn.example/cover.jpg'] })
+    expect(twitter).toMatchObject({ images: [{ url: 'https://cdn.example/cover.jpg' }] })
   })
 
   it('eno.forum’s previews carry eno.forum’s own name', async () => {
