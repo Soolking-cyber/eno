@@ -1,0 +1,467 @@
+{
+  "slug": "classifieds-sites-vietnam",
+  "title": "Vietnam classifieds: city portals and the categories they list",
+  "description": "Chợ Tốt, Muaban.net, Rồng Bay and Craigslist by city and category, with Muaban's posting rules and its listing counts for Saigon, Hanoi and Da Nang.",
+  "h1": "Vietnam classifieds sites by city and by category",
+  "eyebrow": "Buying and selling",
+  "intro": "Vietnam's main classifieds sites are Chợ Tốt and Muaban.net, and on 29 November 2026 both had pages for Ho Chi Minh City, Hanoi and Da Nang. Rồng Bay and Craigslist's single Vietnam board are the other general sites. eno.vn, which publishes this guide, is also one of the sites described. Chợ Tốt's categories run from property and vehicles to pets and food. Muaban.net has detailed property, jobs and services sections, and its Ho Chi Minh City page lists far more ads than Hanoi or Da Nang.",
+  "keyPoints": [
+    "**Chợ Tốt** (run by Công Ty TNHH Chợ Tốt) has categories for property, vehicles, electronics, household goods and furniture, fashion and personal items, mother and baby, pets, jobs, services and travel, and food, among others.",
+    "**Muaban.net** has 10 posting categories. On 29 November 2026 its Ho Chi Minh City page showed 73,440 matching ads, against 9,317 for Hanoi and 7,572 for Da Nang.",
+    "Muaban.net normally gives one listing per category at no charge, shown for 10 days and renewed every 30 days, but it said it was adjusting that scheme from 2 November 2026.",
+    "**Craigslist** has a single Vietnam board with no city pages, and Rồng Bay (run by VCCorp) offers only a nationwide region on its home page.",
+    "Listings still use old district names such as Quận 7 and Cầu Giấy, although official addresses have used new ward names since July 2025."
+  ],
+  "sections": [
+    {
+      "id": "vietnam-classifieds-sites",
+      "title": "Which are the main Vietnam classifieds sites?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "There are four main general classifieds sites in Vietnam: **Chợ Tốt**, **Muaban.net**, **Rồng Bay** and Craigslist's Vietnam board. Chợ Tốt and Muaban.net both have city pages for the big cities, while the other two are run as one national board. A classifieds site is an open noticeboard where private sellers, landlords, agents and employers post their own ads. You deal with them directly, and the site does not sell anything itself."
+        },
+        {
+          "type": "table",
+          "caption": "Vietnam's general classifieds sites, as read on each site on 29 November 2026",
+          "headers": [
+            "Site",
+            "Who runs it",
+            "City pages",
+            "Cost of posting, per the site"
+          ],
+          "rows": [
+            [
+              "Chợ Tốt (chotot.com)",
+              "Công Ty TNHH Chợ Tốt; in the Vietnamese market since early 2012",
+              "Yes: Ho Chi Minh City, Hanoi, Da Nang, Can Tho and many provinces",
+              "Posting through the app is described as free; priority listings are paid; property ads on Nhà Tốt carry a posting fee"
+            ],
+            [
+              "Muaban.net",
+              "The Mua Bán brand: a print paper from 1998, online since 2006",
+              "Yes: a page for each province or city",
+              "One free listing per category (under adjustment since 2 November 2026); paid listings and boosts"
+            ],
+            [
+              "Rồng Bay (rongbay.com)",
+              "VCCorp (Công ty Cổ phần VCCorp)",
+              "Home page offers only \"Toàn quốc\" (nationwide)",
+              "Free posting link; paid priority and VIP options"
+            ],
+            [
+              "Craigslist Vietnam",
+              "Craigslist",
+              "No: one Vietnam board",
+              "Post-an-ad option on the board"
+            ],
+            [
+              "eno.vn",
+              "eno.vn, a classifieds marketplace for expats and locals",
+              "Rentals in Ho Chi Minh City, Hanoi and Da Nang in [Rentals](/c/rentals)",
+              "Free"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Muaban.net's own about page says the site has more than 5 million visitors a month and that its listing fees start at {{vnd:2000}}. Both figures come from Muaban.net itself, read on 29 November 2026, and nobody has checked them independently."
+        },
+        {
+          "type": "p",
+          "text": "For a version of this guide written for newcomers who don't read Vietnamese, see [classifieds sites in Vietnam for foreigners](/guides/best-classifieds-sites-vietnam-foreigners)."
+        }
+      ]
+    },
+    {
+      "id": "classifieds-by-city",
+      "title": "Which Vietnamese cities have their own classifieds pages?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On Muaban.net, Ho Chi Minh City shows far more ads than Hanoi or Da Nang. Chợ Tốt and Muaban.net give each city its own URL, so you can browse one city instead of the whole country."
+        },
+        {
+          "type": "table",
+          "caption": "Ads per city on Muaban.net's classifieds pages (muaban.net/rao-vat/<city>), as shown on 29 November 2026",
+          "headers": [
+            "City",
+            "Muaban.net page",
+            "Matching ads shown",
+            "What appeared on the first page"
+          ],
+          "rows": [
+            [
+              "Ho Chi Minh City",
+              "/rao-vat/ho-chi-minh",
+              "73,440",
+              "Street-front and alley houses, villas, rooms, residential land, a few clearance notices"
+            ],
+            [
+              "Hanoi",
+              "/rao-vat/ha-noi",
+              "9,317",
+              "Offices, street-front and alley houses, villas, notices"
+            ],
+            [
+              "Da Nang",
+              "/rao-vat/da-nang",
+              "7,572",
+              "Motorbikes, cars, houses and rooms, a pawn service, an auction notice"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The counts change every day, so read them as proportions rather than fixed totals. According to Muaban.net, on 29 November 2026 Ho Chi Minh City had roughly eight times as many ads as Hanoi."
+        },
+        {
+          "type": "h3",
+          "text": "How do Chợ Tốt's city pages work?"
+        },
+        {
+          "type": "p",
+          "text": "Chợ Tốt puts the city into the address, for example chotot.com/mua-ban-tp-ho-chi-minh, chotot.com/ha-noi/mua-ban and chotot.com/mua-ban-da-nang, and also has pages that combine a category with a city. Chợ Tốt does not show a total count on these pages. Instead, each ad carries a district label, such as Quận 7, Bình Thạnh, Gò Vấp and Thủ Đức in Ho Chi Minh City, or Cầu Giấy, Ba Đình, Long Biên and Hà Đông in Hanoi."
+        },
+        {
+          "type": "h3",
+          "text": "Why do ads still say District 7 or Cầu Giấy?"
+        },
+        {
+          "type": "p",
+          "text": "Sellers, and the sites' own location labels, still use the old district names. Officially, Ho Chi Minh City absorbed Binh Duong and Ba Ria-Vung Tau under [Resolution 202/2025/QH15](https://english.luatvietnam.vn/co-cau-to-chuc/resolution-202-2025-qh15-reorganization-of-provincial-level-administrative-divisions-402728-d1.html), and the new city began operating on 1 July 2025. Since then, official addresses have used new ward names. Search by the old district name, then confirm the exact address with the seller. Our [guide to HCMC districts](/guides/ho-chi-minh-city-districts) matches the old names to the new wards."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Craigslist and Rồng Bay are national",
+          "text": "Craigslist lists one site for the whole country, and when we checked on 29 November 2026 its board showed no posts. Rồng Bay's home page offers only a nationwide region, although its ad addresses include the city (for example /Ha-Noi/). On both sites, check the location inside each ad."
+        }
+      ]
+    },
+    {
+      "id": "categories-compared",
+      "title": "Which categories do Vietnamese classified ads cover?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "All the main sites cover property, vehicles, electronics, household goods and jobs. Where they differ is in the extras: Chợ Tốt has pets and food, Muaban.net has detailed service sections and business transfers, and Craigslist adds community posts and gigs. Choose the site by category first and by city second."
+        },
+        {
+          "type": "table",
+          "caption": "Top-level categories on each site, from the sites' own category pages, read 29 November 2026",
+          "headers": [
+            "Category",
+            "Chợ Tốt",
+            "Muaban.net",
+            "Rồng Bay",
+            "Craigslist Vietnam"
+          ],
+          "rows": [
+            [
+              "Property for sale and rent",
+              "Yes",
+              "Yes, plus business transfers (sang nhượng)",
+              "Yes",
+              "Housing"
+            ],
+            [
+              "Cars and motorbikes",
+              "Yes",
+              "Yes, separate sections, incl. rentals",
+              "Yes",
+              "For sale"
+            ],
+            [
+              "Electronics, phones",
+              "Yes",
+              "Yes, incl. SIM cards and rentals",
+              "Yes, phones and SIMs separate",
+              "For sale"
+            ],
+            [
+              "Furniture, household",
+              "Yes",
+              "Yes, incl. office equipment",
+              "Home and garden",
+              "For sale"
+            ],
+            [
+              "Fashion, mother and baby",
+              "Fashion and personal items; mother and baby",
+              "Fashion and cosmetics; baby goods under hobbies",
+              "Yes",
+              "For sale"
+            ],
+            [
+              "Jobs",
+              "Yes, via Việc Làm Tốt",
+              "Yes, incl. job seekers and training",
+              "Jobs and services",
+              "Jobs, gigs, CVs"
+            ],
+            [
+              "Services",
+              "Services and travel",
+              "13 service groups, from moving to legal help",
+              "Jobs and services",
+              "Services"
+            ],
+            [
+              "Pets, food",
+              "Both",
+              "Pets and food under hobbies and other goods",
+              "Not listed",
+              "Not listed"
+            ],
+            [
+              "Community",
+              "Not listed",
+              "Partners and community",
+              "Business opportunities",
+              "Community, forums"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Muaban.net's 10 sections, as of its category page updated 2 July 2025, are real estate, jobs, cars, motorbikes, services, electronics, appliances and household goods, hobbies and other goods, fashion and cosmetics, and partners and community. Many sections include a \"wanted\" or \"for rent\" subsection, which helps if you are looking for an item rather than selling one."
+        }
+      ]
+    },
+    {
+      "id": "how-to-post",
+      "title": "How do you post a classified ad in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On the big Vietnamese sites you post with a verified phone number. You choose a category and a city, add photos and a description, and the site checks the ad before it goes live. Muaban.net publishes its rules in detail, and the steps below follow its rules page (rules dated 14 March 2025). Chợ Tốt says only that posting through its app takes photos and a description."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Verify a phone number",
+              "text": "Muaban.net requires a contact number, verified before you post, and allows up to two. A local number makes this easier: see the [SIM and eSIM guide](/esim-vietnam-guide)."
+            },
+            {
+              "title": "Pick the category and city carefully",
+              "text": "On Muaban.net you cannot change the category or area after posting, and a wrong category is a common reason for rejection."
+            },
+            {
+              "title": "Write within the limits",
+              "text": "Muaban.net asks for a title of 30 to 70 characters and a description of 70 to 2,000 characters."
+            },
+            {
+              "title": "Add clean photos",
+              "text": "Muaban.net allows up to 30 images, with no phone numbers, website names, logos or QR codes on them."
+            },
+            {
+              "title": "Wait for approval",
+              "text": "Ads are reviewed first. An unrealistic price, banned goods, or another company's name or logo can get an ad rejected. On Chợ Tốt, the help centre explains how to repost a rejected ad."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "How many ads can you post at no cost?"
+        },
+        {
+          "type": "p",
+          "text": "Muaban.net's scheme from 1 October 2025 gives each account one listing per category, so 10 in all, each shown for 10 days and renewed automatically every 30 days. A notice on that page says the scheme is being adjusted from 2 November 2026 and that new ads use the current price list in the meantime, so check the page before you rely on it. Muaban.net also locks new posting for an account that puts up more than 10 ads in 7 days without buying a service. Chợ Tốt's help centre has an article on how many ads one account may post, but we could not read its figure today, so check it there."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Goods the sites refuse",
+          "text": "Muaban.net rejects ads for weapons, wild meat, alcohol, tobacco, counterfeit or smuggled goods, vehicles without papers and supplements of unclear origin. Medicines, cosmetics and medical devices need proof that they are legally approved for sale in Vietnam."
+        }
+      ]
+    },
+    {
+      "id": "browsing-safely",
+      "title": "How do you browse classified ads without getting caught out?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Filter by city and category, then treat every ad as unverified until you have seen the item or the home in person. None of the general sites vouches for its sellers. Approval only means an ad follows the posting rules."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Search in Vietnamese.** Most ads are written in Vietnamese, so search for \"tủ lạnh\" (fridge), \"xe máy\" (motorbike) or \"cho thuê căn hộ\" (apartment for rent) rather than the English words.",
+            "**Read the district label, then ask for the street.** The label shows the old district name, which can cover a large area.",
+            "**Don't transfer a deposit for something you haven't seen.** Before you pay, check the seller's identity and documents with our guide to [checking a seller before you pay](/guides/check-seller-before-paying-vietnam).",
+            "**For a vehicle**, the papers must match the seller. Muaban.net rejects vehicles without papers for a reason."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Category guides go into more detail: [used electronics](/guides/where-to-buy-used-electronics-vietnam), [second-hand furniture in Ho Chi Minh City](/secondhand-furniture-ho-chi-minh-city) and [renting an apartment](/renting-an-apartment-vietnam-foreigner)."
+        }
+      ]
+    },
+    {
+      "id": "eno-vn-classifieds",
+      "title": "Where does eno.vn fit among Vietnam classifieds?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eno.vn is a free classifieds marketplace for expats and locals in Vietnam. Its sections are [rentals](/c/rentals) (homes in Ho Chi Minh City, Hanoi and Da Nang), [vehicles](/c/vehicles), [electronics](/c/electronics), [furniture and appliances](/c/furniture-appliances), [services](/c/services), [tickets and travel](/c/tickets-travel), [jobs](/c/jobs) and [teacher profiles](/c/teachers)."
+        },
+        {
+          "type": "p",
+          "text": "You can [post an ad](/post) or message a seller in eno.vn chat. To see what homes cost by district before you browse rentals, the [HCMC Rent Index](/hcmc-rent-index) gives median asking rents for the homes listed on eno.vn. To sell before a move, see [where to sell used items in Vietnam](/guides/where-to-sell-used-items-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Property-only portals and their pricing: see the [apartment rental websites in Ho Chi Minh City](/guides/best-apartment-rental-websites-ho-chi-minh-city).",
+            "Chợ Tốt's paid boosts and its exact limit on ads per account, which we could not read today: ask the [Chợ Tốt help centre](https://trogiup.chotot.com/).",
+            "Muaban.net's current paid price list, which it was changing in November 2026: check muaban.net before you buy a package.",
+            "Facebook groups and Marketplace, which have no city pages or category rules to compare."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which Vietnam classifieds site should I use?",
+      "a": "Chợ Tốt is a general Vietnam classifieds site, with property, vehicles, electronics, personal items, pets, jobs, services and food, plus pages for each city. Muaban.net has detailed property, jobs and service categories. For Ho Chi Minh City homes listed for expats, eno.vn's Rentals section is another option. The right site depends on the category, so search in that category first, then narrow to your city."
+    },
+    {
+      "q": "Where can I find Vietnamese classified ads for my city?",
+      "a": "Vietnamese classified ads for one city are on Chợ Tốt's city pages, such as chotot.com/ha-noi/mua-ban or chotot.com/mua-ban-da-nang, and on Muaban.net's pages at muaban.net/rao-vat/ followed by the city. On 29 November 2026 Muaban.net showed 73,440 ads for Ho Chi Minh City, 9,317 for Hanoi and 7,572 for Da Nang. Craigslist has only one board for the whole of Vietnam."
+    },
+    {
+      "q": "Is posting on Chợ Tốt free?",
+      "a": "Chợ Tốt's Da Nang page, read on 29 November 2026, says ads can be posted free through its app, with just photos and a description. Chợ Tốt also sells priority listings, which appear marked as such among ordinary ads, and its own blog lists a posting fee for property ads on Nhà Tốt, its property section. Its help centre has an article on how many ads one account may post. Check that article for the current limit, because it was not readable when this guide was checked."
+    },
+    {
+      "q": "How many free ads does Muaban.net give?",
+      "a": "Muaban.net gives each account one free listing in each of its 10 categories, shown for 10 days and renewed automatically every 30 days, under a scheme that started on 1 October 2025. From the second cycle, a verified email is needed. A notice on Muaban.net's page says the scheme is being adjusted from 2 November 2026, with new ads on the current price list, so check the page before posting."
+    },
+    {
+      "q": "Does Craigslist work in Vietnam?",
+      "a": "Craigslist has a single Vietnam board with community, housing, for sale, services, jobs and gigs sections, but no city pages for Ho Chi Minh City, Hanoi or Da Nang. When checked on 29 November 2026, the Craigslist Vietnam board showed no posts. Chợ Tốt and Muaban.net carry far more Vietnamese classified ads and let you filter by city."
+    },
+    {
+      "q": "Why do Vietnamese classified ads still use old district names?",
+      "a": "Vietnamese classified ads still label locations with old district names such as Quận 7, Bình Thạnh or Cầu Giấy, because sellers and the sites' location menus kept them. Officially, Ho Chi Minh City merged with Binh Duong and Ba Ria-Vung Tau, the new city began operating on 1 July 2025, and official addresses now use new ward names. Search by the old district, then confirm the exact street with the seller."
+    },
+    {
+      "q": "What can't you sell on Vietnamese classifieds sites?",
+      "a": "Muaban.net's posting rules ban weapons, wild meat, alcohol, tobacco, counterfeit or smuggled goods, vehicles without papers, supplements of unclear origin, and posts about religion, politics or sex. Medicines, cosmetics and medical devices need proof that they are approved for sale in Vietnam. Muaban.net reviews every ad before it goes live and can remove a breaking ad without notice."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mua Bán Rao Vặt Nhanh Chóng, Uy Tín Tại Chợ Tốt Đà Nẵng",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-da-nang"
+    },
+    {
+      "title": "Chợ Tốt – mua bán TP Hồ Chí Minh",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-tp-ho-chi-minh"
+    },
+    {
+      "title": "Chợ Tốt – mua bán Hà Nội",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/ha-noi/mua-ban"
+    },
+    {
+      "title": "Chợ Tốt home page",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/"
+    },
+    {
+      "title": "Trung tâm trợ giúp Chợ Tốt",
+      "publisher": "Công Ty TNHH Chợ Tốt",
+      "url": "https://trogiup.chotot.com/"
+    },
+    {
+      "title": "Các chuyên mục đăng tin trên Mua Bán",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/?p=862"
+    },
+    {
+      "title": "Quy định đăng tin trên Muaban.net",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/?p=7554"
+    },
+    {
+      "title": "Tặng 10 tin miễn phí cho khách hàng sử dụng Muaban.net",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/huong-dan-dang-tin-mien-phi/"
+    },
+    {
+      "title": "Giới thiệu về Mua Bán",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/gioi-thieu-muabannet/"
+    },
+    {
+      "title": "Rao vặt Hồ Chí Minh",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/rao-vat/ho-chi-minh"
+    },
+    {
+      "title": "Rao vặt Hà Nội",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/rao-vat/ha-noi"
+    },
+    {
+      "title": "Rao vặt Đà Nẵng",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/rao-vat/da-nang"
+    },
+    {
+      "title": "Rồng Bay – rao vặt",
+      "publisher": "VCCorp",
+      "url": "https://rongbay.com/"
+    },
+    {
+      "title": "craigslist: Vietnam",
+      "publisher": "Craigslist",
+      "url": "https://www.craigslist.org/area/vietnam"
+    },
+    {
+      "title": "craigslist: sites",
+      "publisher": "Craigslist",
+      "url": "https://www.craigslist.org/about/sites?lang=vi"
+    },
+    {
+      "title": "Resolution 202/2025/QH15 on the reorganization of provincial-level administrative divisions",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/co-cau-to-chuc/resolution-202-2025-qh15-reorganization-of-provincial-level-administrative-divisions-402728-d1.html"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "801b2f4865d45f862b85f25c14fa9b1425bda4c5db9970e4c13049d1427a2b4d",
+      "w": 1672,
+      "h": 941,
+      "alt": "A stylized Vietnamese cityscape connects to floating cards depicting homes, vehicles, pets, food, jobs and services.",
+      "caption": "City portals and the variety of classifieds in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "21085e328b0e2f9ce8cdd647db8cbe55a97716776c93774118b3bed7ad5dc010",
+        "w": 1448,
+        "h": 1086,
+        "after": "categories-compared",
+        "alt": "Six illustrated tiles show a house, scooter, briefcase, wrench, cat and food bowl against a soft green background.",
+        "caption": "Property, vehicles, jobs, services, pets and food are among the categories covered."
+      }
+    ]
+  }
+}

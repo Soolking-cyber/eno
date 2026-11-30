@@ -1,0 +1,483 @@
+{
+  "slug": "trang-rao-vat-viet-nam",
+  "title": "Trang rao vặt Việt Nam: theo thành phố và danh mục",
+  "description": "Chợ Tốt, Muaban.net, Rồng Bay và Craigslist theo thành phố và danh mục: số tin ở TP.HCM, Hà Nội, Đà Nẵng, quy định đăng tin và hàng bị cấm.",
+  "h1": "Các trang rao vặt ở Việt Nam theo thành phố và theo danh mục",
+  "eyebrow": "Mua bán, rao vặt",
+  "intro": "Hai trang rao vặt chính ở Việt Nam là Chợ Tốt và Muaban.net, và ngày 29/11/2026 cả hai đều có trang riêng cho TP.HCM, Hà Nội và Đà Nẵng. Các lựa chọn khác là Rồng Bay và Craigslist (chỉ có một trang chung cho cả nước). eno.vn, đơn vị viết bài này, cũng là một trong các trang được nhắc tới. Danh mục của Chợ Tốt trải từ nhà đất, xe cộ đến thú cưng và đồ ăn. Muaban.net chia chi tiết các mục nhà đất, việc làm và dịch vụ, và trang TP.HCM của Muaban.net có nhiều tin hơn hẳn Hà Nội hay Đà Nẵng.",
+  "keyPoints": [
+    "**Chợ Tốt** do Công Ty TNHH Chợ Tốt vận hành và có các danh mục bất động sản, xe cộ, đồ điện tử, đồ gia dụng và nội thất, thời trang và đồ dùng cá nhân, mẹ và bé, thú cưng, việc làm, dịch vụ và du lịch, đồ ăn và thực phẩm, cùng một số mục khác.",
+    "**Muaban.net** có 10 chuyên mục đăng tin. Ngày 29/11/2026, trang TP.HCM của Muaban.net báo 73.440 tin, so với 9.317 tin ở Hà Nội và 7.572 tin ở Đà Nẵng.",
+    "Theo chương trình áp dụng từ 1/10/2025, Muaban.net tặng mỗi tài khoản 1 tin cho mỗi chuyên mục, hiển thị 10 ngày và tự cấp lại sau mỗi 30 ngày. Tuy vậy, Muaban.net thông báo đang điều chỉnh chương trình này từ ngày 2/11/2026.",
+    "**Craigslist** chỉ có một trang chung cho cả Việt Nam, và hôm 29/11/2026 trang này không hiện tin nào. Trang chủ **Rồng Bay** (VCCorp vận hành) chỉ cho chọn khu vực “Toàn quốc”.",
+    "Tin rao vặt vẫn ghi tên quận cũ như Quận 7 hay Cầu Giấy, dù từ ngày 1/7/2025 địa chỉ chính thức đã dùng tên phường mới."
+  ],
+  "sections": [
+    {
+      "id": "trang-rao-vat-viet-nam-pho-bien",
+      "title": "Trang rao vặt nào phổ biến ở Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hiện có bốn trang rao vặt tổng hợp được nhiều người dùng: **Chợ Tốt**, **Muaban.net**, **Rồng Bay** và trang Việt Nam của Craigslist. Chợ Tốt và Muaban.net chia tin theo từng thành phố. Rồng Bay và Craigslist thì gom tin của cả nước vào một trang."
+        },
+        {
+          "type": "p",
+          "text": "Trang rao vặt giống một bảng tin mở. Người bán cá nhân, chủ nhà, môi giới và nhà tuyển dụng tự đăng tin, còn bạn liên hệ thẳng với họ. Bản thân trang web không bán hàng và không đứng ra bảo đảm cho người bán."
+        },
+        {
+          "type": "table",
+          "caption": "Các trang rao vặt tổng hợp ở Việt Nam, đọc trực tiếp trên từng trang ngày 29/11/2026",
+          "headers": [
+            "Trang",
+            "Đơn vị vận hành",
+            "Trang theo thành phố",
+            "Chi phí đăng tin, theo trang đó"
+          ],
+          "rows": [
+            [
+              "Chợ Tốt (chotot.com)",
+              "Công Ty TNHH Chợ Tốt, vào thị trường Việt Nam từ đầu năm 2012",
+              "Có, ví dụ TP.HCM, Hà Nội, Đà Nẵng",
+              "Đăng tin miễn phí qua ứng dụng; có “Tin ưu tiên” trả phí; tin nhà đất trên Nhà Tốt tính phí đăng"
+            ],
+            [
+              "Muaban.net",
+              "Thương hiệu Mua Bán: ấn phẩm in từ năm 1998, lên mạng từ năm 2006",
+              "Có, mỗi tỉnh thành một trang /rao-vat/",
+              "Mỗi chuyên mục 1 tin miễn phí (đang điều chỉnh từ 2/11/2026); có tin trả phí"
+            ],
+            [
+              "Rồng Bay (rongbay.com)",
+              "Công ty Cổ phần VCCorp",
+              "Trang chủ chỉ có “Toàn quốc”",
+              "Trang chủ không ghi giá tin thường; bán tin ưu tiên, tin VIP, tin trọn đời"
+            ],
+            [
+              "Craigslist Việt Nam",
+              "Craigslist",
+              "Không, chỉ một trang chung cho Việt Nam",
+              "Có nút đăng tin trên trang"
+            ],
+            [
+              "eno.vn",
+              "Chợ rao vặt cho người nước ngoài và người Việt",
+              "Nhà cho thuê ở TP.HCM, Hà Nội và Đà Nẵng trong mục [Cho thuê](/c/rentals)",
+              "Miễn phí"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trang giới thiệu của Muaban.net cho biết trang có hơn 5 triệu lượt truy cập mỗi tháng và phí đăng tin từ {{vnd:2000}}. Muaban.net tự đưa ra cả hai con số này (đọc ngày 29/11/2026), và chưa có bên nào kiểm chứng độc lập."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn cần giới thiệu trang rao vặt cho bạn bè người nước ngoài, xem bài [trang rao vặt cho người nước ngoài ở Việt Nam](/huong-dan/trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam)."
+        }
+      ]
+    },
+    {
+      "id": "rao-vat-theo-thanh-pho",
+      "title": "Rao vặt TP.HCM, Hà Nội, Đà Nẵng: thành phố nào nhiều tin nhất?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trên Muaban.net, TP.HCM có nhiều tin hơn hẳn Hà Nội và Đà Nẵng. Chợ Tốt và Muaban.net đều cho mỗi thành phố một đường dẫn riêng, nên bạn xem được tin của đúng thành phố mình thay vì cả nước."
+        },
+        {
+          "type": "table",
+          "caption": "Số tin trên trang rao vặt theo thành phố của Muaban.net (muaban.net/rao-vat/<thành phố>), ngày 29/11/2026",
+          "headers": [
+            "Thành phố",
+            "Trang Muaban.net",
+            "Số tin phù hợp",
+            "Tin ở trang đầu"
+          ],
+          "rows": [
+            [
+              "TP.HCM",
+              "/rao-vat/ho-chi-minh",
+              "73.440",
+              "Nhà mặt tiền, nhà hẻm, biệt thự, phòng trọ, đất thổ cư, vài tin thông báo thanh lý"
+            ],
+            [
+              "Hà Nội",
+              "/rao-vat/ha-noi",
+              "9.317",
+              "Văn phòng, nhà mặt tiền, nhà ngõ, biệt thự, tin thông báo"
+            ],
+            [
+              "Đà Nẵng",
+              "/rao-vat/da-nang",
+              "7.572",
+              "Xe máy, ô tô, nhà và phòng cho thuê, dịch vụ cầm sổ đỏ, thông báo đấu giá"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Số tin thay đổi mỗi ngày, nên hãy dùng bảng để so sánh tỷ lệ chứ đừng coi đó là con số cố định. Theo Muaban.net, ngày 29/11/2026 TP.HCM có số tin gấp khoảng tám lần Hà Nội."
+        },
+        {
+          "type": "h3",
+          "text": "Trang theo thành phố của Chợ Tốt hoạt động thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Chợ Tốt đưa tên thành phố vào đường dẫn, chẳng hạn chotot.com/mua-ban-tp-ho-chi-minh, chotot.com/ha-noi/mua-ban hay chotot.com/mua-ban-da-nang. Những trang này không ghi tổng số tin. Thay vào đó, mỗi tin có nhãn quận. Ngày 29/11/2026 có thể thấy các nhãn Quận 1, Quận 7, Bình Thạnh, Tân Bình, Phú Nhuận và Thành phố Thủ Đức ở TP.HCM, hay Cầu Giấy, Đống Đa, Thanh Xuân, Long Biên và Hoàng Mai ở Hà Nội."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao tin rao vặt vẫn ghi Quận 7 hay Cầu Giấy?"
+        },
+        {
+          "type": "p",
+          "text": "Người bán, và cả menu chọn khu vực của các trang, vẫn dùng tên quận cũ. Theo [Nghị quyết 202/2025/QH15](https://english.luatvietnam.vn/co-cau-to-chuc/resolution-202-2025-qh15-reorganization-of-provincial-level-administrative-divisions-402728-d1.html), TP.HCM nhập với Bình Dương và Bà Rịa - Vũng Tàu thành TP.HCM mới, bắt đầu hoạt động từ ngày 1/7/2025. Từ đó, địa chỉ chính thức dùng tên phường mới. Trang Đà Nẵng của Chợ Tốt đã ghi cả hai kiểu, ví dụ “Q. Liên Chiểu, P. Hải Vân mới”. Bạn cứ tìm theo tên quận cũ, rồi hỏi người bán địa chỉ chính xác. Bài [các quận TP.HCM](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau) giới thiệu từng khu vực của thành phố."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Craigslist và Rồng Bay không chia theo thành phố",
+          "text": "Craigslist chỉ có một trang cho cả nước, và ngày 29/11/2026 trang này không hiện tin nào. Trang chủ Rồng Bay chỉ có khu vực “Toàn quốc”, dù đường dẫn của tin vẫn có tên thành phố (ví dụ /Ha-Noi/). Trên cả hai trang, bạn nên xem địa điểm ghi trong từng tin."
+        }
+      ]
+    },
+    {
+      "id": "danh-muc-rao-vat",
+      "title": "Mỗi trang rao vặt có những danh mục nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trang nào cũng có nhà đất, xe cộ, đồ điện tử, đồ gia dụng và việc làm. Khác biệt nằm ở phần còn lại. Chợ Tốt có thú cưng và đồ ăn, Muaban.net chia nhỏ mảng dịch vụ, còn Craigslist có thêm mục cộng đồng và việc vặt (gigs). Nên chọn trang theo danh mục trước, sau đó mới lọc theo thành phố."
+        },
+        {
+          "type": "table",
+          "caption": "Danh mục chính trên từng trang, theo trang chủ hoặc trang danh mục của chính trang đó, đọc ngày 29/11/2026",
+          "headers": [
+            "Danh mục",
+            "Chợ Tốt",
+            "Muaban.net",
+            "Rồng Bay",
+            "Craigslist Việt Nam"
+          ],
+          "rows": [
+            [
+              "Nhà đất mua bán, cho thuê",
+              "Bất động sản",
+              "Bất động sản",
+              "Mua bán nhà đất; cho thuê nhà, văn phòng",
+              "Housing"
+            ],
+            [
+              "Ô tô, xe máy",
+              "Phương tiện đi lại",
+              "Hai chuyên mục riêng: Ô tô, Xe máy",
+              "Ô tô, xe máy",
+              "For sale"
+            ],
+            [
+              "Điện thoại, điện tử",
+              "Đồ điện tử",
+              "Đồ điện tử; Điện máy, đồ gia dụng",
+              "Điện máy; Điện thoại, chợ sim",
+              "For sale"
+            ],
+            [
+              "Thời trang, mẹ và bé",
+              "Thời trang, đồ dùng cá nhân; Mẹ và bé",
+              "Thời trang, mỹ phẩm",
+              "Thời trang, mẹ và bé",
+              "For sale"
+            ],
+            [
+              "Nội thất, nhà cửa",
+              "Đồ gia dụng, nội thất, cây cảnh",
+              "Điện máy, đồ gia dụng",
+              "Nhà và vườn",
+              "For sale"
+            ],
+            [
+              "Việc làm",
+              "Có, qua Việc Làm Tốt",
+              "Việc làm",
+              "Việc làm, dịch vụ",
+              "Jobs, gigs, resumes"
+            ],
+            [
+              "Dịch vụ",
+              "Dịch vụ, du lịch",
+              "Dịch vụ: 13 nhóm",
+              "Việc làm, dịch vụ",
+              "Services"
+            ],
+            [
+              "Thú cưng, đồ ăn",
+              "Cả hai",
+              "Không có chuyên mục riêng (có Sở thích, mặt hàng khác)",
+              "Không thấy trên trang chủ",
+              "Không có"
+            ],
+            [
+              "Cộng đồng, hợp tác",
+              "Không có",
+              "Đối tác, cộng đồng",
+              "Mua sắm, du lịch, hợp tác",
+              "Community, forums"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Theo trang danh mục của Muaban.net (cập nhật ngày 2/7/2025), 10 chuyên mục gồm: bất động sản, việc làm, ô tô, xe máy, dịch vụ, đồ điện tử, điện máy và đồ gia dụng, sở thích và mặt hàng khác, thời trang và mỹ phẩm, đối tác và cộng đồng. Chuyên mục Dịch vụ được chia thành 13 nhóm."
+        },
+        {
+          "type": "p",
+          "text": "Mảng việc làm của Chợ Tốt nằm ở một trang riêng là Việc Làm Tốt (vieclamtot.com). Theo trang chủ Chợ Tốt, đây là kênh tuyển dụng do chính Chợ Tốt phát triển."
+        }
+      ]
+    },
+    {
+      "id": "cach-dang-tin-rao-vat",
+      "title": "Đăng tin rao vặt như thế nào để được duyệt?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trên các trang lớn, bạn cần một số điện thoại đã xác minh. Sau đó bạn chọn đúng danh mục và khu vực, thêm ảnh và mô tả, rồi chờ trang duyệt tin trước khi tin hiện lên. Muaban.net công bố quy định chi tiết, nên các bước dưới đây làm theo [quy định đăng tin của Muaban.net](https://muaban.net/wiki/?p=7554) (cập nhật ngày 14/3/2025). Về phía Chợ Tốt, trang Đà Nẵng chỉ nói bạn đăng tin qua ứng dụng, với ảnh và mô tả."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Xác minh số điện thoại",
+              "text": "Muaban.net bắt buộc có số liên hệ và phải xác minh số đó trước khi đăng. Mỗi tin được ghi tối đa 2 số. Cần số mới hoặc eSIM thì xem [hướng dẫn SIM và eSIM](/esim-vietnam-guide)."
+            },
+            {
+              "title": "Chọn đúng chuyên mục và khu vực",
+              "text": "Trên Muaban.net, bạn không sửa được chuyên mục và khu vực sau khi đăng. Đăng sai chuyên mục là một trong những lý do bị từ chối thường gặp."
+            },
+            {
+              "title": "Viết tiêu đề và mô tả đúng độ dài",
+              "text": "Tiêu đề dài 30–70 ký tự, mô tả dài 70–2.000 ký tự. Viết tiếng Việt có dấu, không ghi số điện thoại hay tên website trong tiêu đề, không lặp từ khóa."
+            },
+            {
+              "title": "Thêm ảnh thật, sạch",
+              "text": "Muaban.net cho đăng tối đa 30 ảnh. Ảnh phải đúng với món hàng và không được chèn số điện thoại, tên website, logo hay mã QR."
+            },
+            {
+              "title": "Ghi giá hợp lý và chờ duyệt",
+              "text": "Giá ghi bằng tiền đồng. Giá quá cao hoặc quá thấp so với thị trường, hay quảng cáo “tốt nhất”, “số 1” mà không có giấy tờ chứng minh, đều có thể khiến tin bị từ chối. Trung tâm trợ giúp của Chợ Tốt có bài hướng dẫn đăng lại tin bị từ chối."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Mỗi tài khoản được đăng bao nhiêu tin không mất tiền?"
+        },
+        {
+          "type": "p",
+          "text": "Theo [trang chương trình tin miễn phí của Muaban.net](https://muaban.net/wiki/huong-dan-dang-tin-mien-phi/), từ ngày 1/10/2025 mỗi tài khoản được 1 tin cho mỗi chuyên mục, tức 10 tin. Mỗi tin hiển thị 10 ngày và tự được cấp lại sau mỗi 30 ngày. Tài khoản không đăng ký bằng email phải xác minh email một lần thì mới tiếp tục nhận tin từ chu kỳ thứ hai."
+        },
+        {
+          "type": "p",
+          "text": "Cùng trang đó có thông báo rằng từ ngày 2/11/2026 chương trình đang được điều chỉnh, và trong thời gian này tin mới tính theo bảng giá hiện hành. Vì vậy, hãy xem lại trang này trước khi đăng. Muaban.net còn khóa quyền đăng tin mới của tài khoản có hơn 10 tin trong 7 ngày mà không mua dịch vụ nào."
+        },
+        {
+          "type": "p",
+          "text": "Trung tâm trợ giúp Chợ Tốt có bài “Tôi được đăng bao nhiêu tin với một tài khoản?”. Hôm nay chúng tôi không đọc được con số trong bài đó, nên bạn hãy xem trực tiếp tại [trogiup.chotot.com](https://trogiup.chotot.com/)."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Những thứ bị cấm đăng",
+          "text": "Muaban.net từ chối hoặc gỡ không báo trước các tin về vũ khí, thịt thú rừng, rượu bia, thuốc lá, hàng giả, hàng lậu, cùng nội dung tôn giáo, chính trị hay tình dục. Thực phẩm chức năng và xe nhập khẩu không rõ nguồn gốc cũng bị từ chối. Sản phẩm cần cấp phép phải có giấy tờ được phép lưu hành."
+        }
+      ]
+    },
+    {
+      "id": "xem-tin-rao-vat-an-toan",
+      "title": "Xem tin rao vặt thế nào để khỏi bị lừa?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Lọc theo thành phố và danh mục, rồi coi mọi tin là chưa được kiểm chứng cho đến khi bạn tận mắt xem món hàng hoặc căn nhà. Không trang rao vặt tổng hợp nào đứng ra bảo đảm cho người bán. Tin được duyệt chỉ có nghĩa là tin đó đúng quy định đăng tin."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Xem nhãn quận, rồi hỏi tên đường.** Tên quận cũ thường bao trùm cả một vùng rộng, như Thành phố Thủ Đức hay Huyện Bình Chánh.",
+            "**Không chuyển cọc cho món hàng chưa thấy.** Trước khi trả tiền, hãy đối chiếu danh tính và giấy tờ của người bán theo bài [kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien).",
+            "**Mua xe thì giấy tờ phải khớp với người bán.** Muaban.net từ chối tin xe không rõ nguồn gốc là có lý do.",
+            "**“Tin ưu tiên” là tin trả phí để lên đầu trang**, không phải tin đã được kiểm tra kỹ hơn."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các bài theo từng nhóm hàng đi sâu hơn: [mua điện thoại, laptop cũ](/huong-dan/mua-dien-thoai-laptop-cu-o-dau-uy-tin), [mua sofa cũ ở TP.HCM](/huong-dan/mua-sofa-cu-tphcm), [đồ nội thất cũ ở Hà Nội](/huong-dan/mua-do-noi-that-cu-ha-noi) và [trang web thuê căn hộ TP.HCM](/huong-dan/trang-web-thue-can-ho-tphcm-uy-tin)."
+        }
+      ]
+    },
+    {
+      "id": "rao-vat-tren-eno-vn",
+      "title": "eno.vn có những mục nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eno.vn là chợ rao vặt miễn phí cho người nước ngoài và người Việt ở Việt Nam, nên tin ở đây có cả người mua và người bán nói tiếng Anh. eno.vn có các mục [nhà cho thuê](/c/rentals) (nhà ở TP.HCM, Hà Nội và Đà Nẵng), [xe cộ](/c/vehicles), [đồ điện tử](/c/electronics), [nội thất và điện máy](/c/furniture-appliances), [dịch vụ](/c/services), [vé và du lịch](/c/tickets-travel), [việc làm](/c/jobs) và [hồ sơ giáo viên](/c/teachers)."
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể [đăng tin](/post) hoặc nhắn người bán qua chat của eno.vn. Nếu muốn biết giá thuê theo quận trước khi xem nhà, [HCMC Rent Index](/hcmc-rent-index) cho biết giá chào thuê trung vị của các căn nhà đang đăng trên eno.vn. Muốn thanh lý đồ thì xem bài [bán đồ cũ ở đâu](/huong-dan/ban-do-cu-o-dau-web-app-thanh-ly)."
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Các trang chỉ chuyên về nhà đất và bảng giá của chúng: xem bài [trang web thuê căn hộ TP.HCM](/huong-dan/trang-web-thue-can-ho-tphcm-uy-tin).",
+            "Bảng giá đẩy tin của Chợ Tốt và giới hạn số tin trên mỗi tài khoản, vì hôm nay chúng tôi không đọc được: hỏi [trung tâm trợ giúp Chợ Tốt](https://trogiup.chotot.com/).",
+            "Bảng giá tin trả phí hiện hành của Muaban.net, vì trang này đang điều chỉnh từ tháng 11/2026: xem trên muaban.net trước khi mua gói.",
+            "Nhóm Facebook và Facebook Marketplace, vì không có trang theo thành phố hay quy định danh mục để so sánh."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Nên dùng trang rao vặt nào ở Việt Nam?",
+      "a": "Chợ Tốt là trang rao vặt tổng hợp với các danh mục: nhà đất, xe cộ, đồ điện tử, đồ cá nhân, thú cưng, việc làm, dịch vụ và đồ ăn, kèm trang riêng cho từng thành phố. Muaban.net chia chi tiết các chuyên mục nhà đất, việc làm và dịch vụ. Không trang rao vặt nào bảo đảm cho người bán, nên dù dùng trang nào, người mua vẫn cần tự kiểm tra hàng và giấy tờ trước khi trả tiền."
+    },
+    {
+      "q": "Trang rao vặt TP.HCM, Hà Nội, Đà Nẵng ở đâu?",
+      "a": "Tin rao vặt theo thành phố nằm trên các trang của Chợ Tốt như chotot.com/mua-ban-tp-ho-chi-minh, chotot.com/ha-noi/mua-ban hay chotot.com/mua-ban-da-nang, và trên Muaban.net tại muaban.net/rao-vat/ cộng tên thành phố. Ngày 29/11/2026, Muaban.net báo 73.440 tin ở TP.HCM, 9.317 tin ở Hà Nội và 7.572 tin ở Đà Nẵng. Craigslist chỉ có một trang chung cho cả Việt Nam."
+    },
+    {
+      "q": "Đăng tin trên Chợ Tốt có mất phí không?",
+      "a": "Theo trang Chợ Tốt Đà Nẵng đọc ngày 29/11/2026, người dùng có thể đăng tin miễn phí qua ứng dụng Chợ Tốt. Chợ Tốt cũng có loại tin trả phí gắn nhãn Tin ưu tiên, hiện ở đầu danh sách, và blog của Chợ Tốt ghi tin nhà đất trên Nhà Tốt có tính phí đăng. Trung tâm trợ giúp Chợ Tốt có bài về số tin một tài khoản được đăng, nhưng con số trong bài không đọc được khi kiểm tra, nên người đăng nên xem trực tiếp bài đó."
+    },
+    {
+      "q": "Muaban.net cho đăng bao nhiêu tin miễn phí?",
+      "a": "Theo chương trình áp dụng từ ngày 1/10/2025, Muaban.net tặng mỗi tài khoản 1 tin cho mỗi chuyên mục trong 10 chuyên mục. Mỗi tin hiển thị 10 ngày và tự được cấp lại sau mỗi 30 ngày, và từ chu kỳ thứ hai tài khoản cần có email đã xác minh. Muaban.net thông báo chương trình đang được điều chỉnh từ ngày 2/11/2026 và tin mới tạm tính theo bảng giá hiện hành, nên cần xem lại trước khi đăng."
+    },
+    {
+      "q": "Craigslist có dùng được ở Việt Nam không?",
+      "a": "Craigslist có một trang Việt Nam duy nhất, gồm các mục community, services, forums, housing, for sale, jobs, gigs và resumes, nhưng không có trang riêng cho TP.HCM, Hà Nội hay Đà Nẵng. Khi kiểm tra ngày 29/11/2026, trang Craigslist Việt Nam không hiện tin nào. Chợ Tốt và Muaban.net có nhiều tin rao vặt hơn hẳn và cho lọc theo thành phố."
+    },
+    {
+      "q": "Vì sao tin rao vặt vẫn ghi tên quận cũ?",
+      "a": "Tin rao vặt vẫn ghi tên quận cũ như Quận 7, Bình Thạnh hay Cầu Giấy vì người bán và menu khu vực của các trang vẫn giữ những tên này. Theo Nghị quyết 202/2025/QH15, TP.HCM nhập với Bình Dương và Bà Rịa - Vũng Tàu, và thành phố mới hoạt động từ ngày 1/7/2025. Địa chỉ chính thức nay dùng tên phường mới, nên người mua nên tìm theo quận cũ rồi hỏi người bán địa chỉ cụ thể."
+    },
+    {
+      "q": "Mặt hàng nào bị cấm đăng tin rao vặt?",
+      "a": "Quy định đăng tin của Muaban.net cấm tin về vũ khí, thịt thú rừng, rượu bia, thuốc lá, hàng giả, hàng lậu, cùng nội dung tôn giáo, chính trị và tình dục. Thực phẩm chức năng và xe nhập khẩu không rõ nguồn gốc cũng bị từ chối. Sản phẩm cần cấp phép phải có giấy tờ được phép lưu hành. Muaban.net duyệt mọi tin trước khi hiển thị và có thể gỡ tin vi phạm mà không báo trước."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Quy định đăng tin trên Muaban.net",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/?p=7554"
+    },
+    {
+      "title": "Tặng 10 tin miễn phí cho khách hàng sử dụng Muaban.net",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/huong-dan-dang-tin-mien-phi/"
+    },
+    {
+      "title": "Các chuyên mục đăng tin trên Mua Bán",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/?p=862"
+    },
+    {
+      "title": "Giới thiệu về Mua Bán",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/gioi-thieu-muabannet/"
+    },
+    {
+      "title": "Rao vặt Hồ Chí Minh",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/rao-vat/ho-chi-minh"
+    },
+    {
+      "title": "Rao vặt Hà Nội",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/rao-vat/ha-noi"
+    },
+    {
+      "title": "Rao vặt Đà Nẵng",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/rao-vat/da-nang"
+    },
+    {
+      "title": "Chợ Tốt – trang chủ",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/"
+    },
+    {
+      "title": "Mua Bán Rao Vặt Nhanh Chóng, Uy Tín Tại Chợ Tốt Đà Nẵng",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-da-nang"
+    },
+    {
+      "title": "Chợ Tốt – mua bán TP Hồ Chí Minh",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-tp-ho-chi-minh"
+    },
+    {
+      "title": "Chợ Tốt – mua bán Hà Nội",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/ha-noi/mua-ban"
+    },
+    {
+      "title": "Trung tâm trợ giúp Chợ Tốt",
+      "publisher": "Công Ty TNHH Chợ Tốt",
+      "url": "https://trogiup.chotot.com/"
+    },
+    {
+      "title": "Rồng Bay – rao vặt",
+      "publisher": "VCCorp",
+      "url": "https://rongbay.com/"
+    },
+    {
+      "title": "craigslist: Vietnam",
+      "publisher": "Craigslist",
+      "url": "https://www.craigslist.org/area/vietnam"
+    },
+    {
+      "title": "craigslist: sites",
+      "publisher": "Craigslist",
+      "url": "https://www.craigslist.org/about/sites?lang=vi"
+    },
+    {
+      "title": "Resolution 202/2025/QH15 on the reorganization of provincial-level administrative divisions",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/co-cau-to-chuc/resolution-202-2025-qh15-reorganization-of-provincial-level-administrative-divisions-402728-d1.html"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "801b2f4865d45f862b85f25c14fa9b1425bda4c5db9970e4c13049d1427a2b4d",
+      "w": 1672,
+      "h": 941,
+      "alt": "Khung cảnh đô thị Việt Nam cách điệu kết nối với các thẻ minh họa nhà ở, xe cộ, thú cưng, thực phẩm, việc làm và dịch vụ.",
+      "caption": "Các trang rao vặt theo thành phố và sự đa dạng của tin đăng tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "21085e328b0e2f9ce8cdd647db8cbe55a97716776c93774118b3bed7ad5dc010",
+        "w": 1448,
+        "h": 1086,
+        "after": "danh-muc-rao-vat",
+        "alt": "Sáu ô minh họa trên nền xanh dịu thể hiện ngôi nhà, xe máy, cặp công sở, cờ lê, mèo và bát thức ăn.",
+        "caption": "Các danh mục được đề cập gồm bất động sản, xe cộ, việc làm, dịch vụ, thú cưng và thực phẩm."
+      }
+    ]
+  }
+}

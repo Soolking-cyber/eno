@@ -177,12 +177,14 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'mua-ban-pajero-v6-3-0-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '2e99af0ec520357f', pair: 'mitsubishi-pajero-v6-3-0-for-sale' },
   { slug: 'english-teaching-jobs-in-vietnam', lang: 'en', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: 'ab3037a31fa23dfd', pair: 'tim-viec-day-tieng-anh-o-viet-nam' },
   { slug: 'tim-viec-day-tieng-anh-o-viet-nam', lang: 'vi', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: 'efed3efe5e0495c1', pair: 'english-teaching-jobs-in-vietnam' },
-  { slug: 'mua-may-xay-thit', lang: 'vi', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: '106d762cc64e757c', pair: 'meat-grinder-for-sale-vietnam' },
+  { slug: 'mua-may-xay-thit', lang: 'vi', published: '2026-11-30', updated: '2026-11-30', released: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: '167db4f7f3f0a26e', pair: 'meat-grinder-for-sale-vietnam' },
   { slug: 'germ-clothing', lang: 'en', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: 'ab2ed021994054a5', pair: 'mua-quan-ao-germe-o-dau' },
   { slug: 'vietnam-dialing-codes', lang: 'en', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: 'ab0dbe014789bfb3', pair: 'ma-vung-dien-thoai-ma-quoc-gia-viet-nam-84' },
   { slug: 'ma-vung-dien-thoai-ma-quoc-gia-viet-nam-84', lang: 'vi', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: 'd25c60bb4bdc1607', pair: 'vietnam-dialing-codes' },
-  { slug: 'meat-grinder-for-sale-vietnam', lang: 'en', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: 'c666c1da6f329e21', pair: 'mua-may-xay-thit' },
+  { slug: 'meat-grinder-for-sale-vietnam', lang: 'en', published: '2026-11-30', updated: '2026-11-30', released: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: 'da161c28e7548caa', pair: 'mua-may-xay-thit' },
   { slug: 'mua-quan-ao-germe-o-dau', lang: 'vi', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: '0e52913a98f9298d', pair: 'germ-clothing' },
+  { slug: 'trang-rao-vat-viet-nam', lang: 'vi', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: '704cf35770b11bc5', pair: 'classifieds-sites-vietnam' },
+  { slug: 'classifieds-sites-vietnam', lang: 'en', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: '53c3711297caa4e3', pair: 'trang-rao-vat-viet-nam' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

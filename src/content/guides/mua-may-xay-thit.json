@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Nấu ăn trong gia đình thì **máy cối dao** (dao quay trong cối thủy tinh, inox hoặc nhựa) là đủ. Nếu bán hàng mỗi ngày, làm giò chả hay xúc xích, bạn cần **máy đùn kiểu công nghiệp**: trục vít đẩy thịt qua lưỡi dao và lưới sàng, chạy được lâu mà không nóng máy."
+          "text": "Nấu ăn trong gia đình thì **máy cối dao** (dao quay trong cối thủy tinh, inox hoặc nhựa) là đủ. Nếu bán hàng mỗi ngày hay làm xúc xích, bạn cần **máy đùn kiểu công nghiệp**: trục vít đẩy thịt qua lưỡi dao và lưới sàng, chạy được lâu mà không nóng máy."
         },
         {
           "type": "p",
@@ -51,7 +51,7 @@
               "Máy đùn công nghiệp cối 12",
               "750W (1HP)",
               "Lintop LMM-12-1: 120 kg/giờ",
-              "Quán ăn, bán giò chả, xúc xích"
+              "Quán ăn, làm xúc xích"
             ],
             [
               "Máy công nghiệp lớn",
@@ -430,5 +430,32 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "66cf65e0bc18a56bacc487e3d613954ccaca28dd2f3fc32c7b9ad1f71ff588a8",
+      "w": 1672,
+      "h": 941,
+      "alt": "Máy xay thịt cối dao và máy đùn thịt được minh họa cạnh bát thịt xay và kính lúp.",
+      "caption": "Chọn và kiểm tra máy xay thịt trước khi mua."
+    },
+    "figures": [
+      {
+        "id": "471845753475a3f03b57fb37b15c6a458ff3bb43e39ed078814b7e14dc8a5d28",
+        "w": 1448,
+        "h": 1086,
+        "after": "nen-mua-may-xay-thit-loai-nao",
+        "alt": "Hai khung hình đặt máy xay cối dao cạnh đĩa ăn và máy đùn thịt cạnh chồng bát để so sánh.",
+        "caption": "Các loại máy xay thịt cho gia đình và quán ăn."
+      },
+      {
+        "id": "59652bae88e1aa55279d78603f1b5670cea7236bdb066b909876f307c9ae8b90",
+        "w": 1448,
+        "h": 1086,
+        "after": "kiem-tra-may-xay-thit-truoc-khi-mua",
+        "alt": "Ba khung nối tiếp minh họa chạy thử, rút điện để kiểm tra cối và dao, rồi trao đổi về bảo hành.",
+        "caption": "Chạy thử, rút điện để kiểm tra bộ phận, rồi hỏi rõ bảo hành."
+      }
+    ]
+  }
 }

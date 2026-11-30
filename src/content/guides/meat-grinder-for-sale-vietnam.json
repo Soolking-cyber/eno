@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "For home cooking, buy a **bowl-and-blade grinder**. It works like a small food processor: a blade spins inside a glass, stainless steel or plastic bowl. If you cook for a business or make sausages and Vietnamese pork roll (giò chả) every day, you need an **auger mincer**. In an auger mincer, a screw pushes the meat through a blade and a perforated plate, and it can run for long periods without overheating."
+          "text": "For home cooking, buy a **bowl-and-blade grinder**. It works like a small food processor: a blade spins inside a glass, stainless steel or plastic bowl. If you cook for a business or make sausages every day, you need an **auger mincer**. In an auger mincer, a screw pushes the meat through a blade and a perforated plate, and it can run for long periods without overheating."
         },
         {
           "type": "p",
@@ -430,5 +430,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "66cf65e0bc18a56bacc487e3d613954ccaca28dd2f3fc32c7b9ad1f71ff588a8",
+      "w": 1672,
+      "h": 941,
+      "alt": "A household bowl chopper and a commercial meat grinder sit beside a bowl of minced meat and a magnifying glass.",
+      "caption": "Choosing and checking a meat grinder before buying."
+    },
+    "figures": [
+      {
+        "id": "471845753475a3f03b57fb37b15c6a458ff3bb43e39ed078814b7e14dc8a5d28",
+        "w": 1448,
+        "h": 1086,
+        "after": "which-type-of-meat-grinder",
+        "alt": "Two panels compare a household bowl chopper beside dinner plates with a commercial meat grinder beside stacked bowls.",
+        "caption": "Meat grinder types for family kitchens and food businesses."
+      }
+    ]
+  }
 }
