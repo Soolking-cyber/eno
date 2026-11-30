@@ -92,8 +92,11 @@ describe('the page: the phone heading line, the gates, the strip', () => {
   })
 
   it('the headline is the cached loader the layout and the title read, beside the other reads', () => {
-    expect(page).toMatch(/const \[raw, otherCatRows, chips, rentals, jobCities, teachingJobs, teacherRows, headline\] = await Promise\.all\(\[/)
-    expect(page).toContain("cat.slug === 'rentals' ? loadRentalsHeadline(cat.id) : null,\n  ])")
+    expect(page).toMatch(/const \[raw, otherCatRows, chips, rentals, jobCities, teachingJobs, teacherRows, headline, cityChips\] = await Promise\.all\(\[/)
+    expect(page).toContain("cat.slug === 'rentals' ? loadRentalsHeadline(cat.id) : null,\n")
+    // The city pages' chips (rental-cities.ts) ride the same read, ahead of the district chips in the row and the phone strip.
+    expect(page).toContain('loadRentalCityChips(cat.id, cat.slug),\n  ])')
+    expect(page).toContain('const districts = [...cityChips, ...byAreaChips(chips, DISTRICT_CHIPS)]')
   })
 
   it('below sm on rentals the "By area" row, its Map chip and the masthead hairline stand down; from sm they stay', () => {

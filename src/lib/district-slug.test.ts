@@ -17,7 +17,7 @@ vi.mock('@/lib/db', () => ({
 }))
 vi.mock('@/lib/edition-scope', () => ({ scopedListingWhere: async (w: any) => w }))
 
-import { allDistrictNames, districtNamesForSlug, resetDistrictNameCache, districtScopeForSlug } from './district-slug'
+import { adminPrefixTarget, allDistrictNames, districtNamesForSlug, resetDistrictNameCache, districtScopeForSlug } from './district-slug'
 import { districtMatchWhere } from './district-match'
 import { DISTRICTS } from '@/components/marketplace/listings-explorer.constants'
 
@@ -31,6 +31,24 @@ beforeEach(() => {
     { district: 'Bình Thạnh' },
     { district: null },
   ]
+})
+
+describe('the prefixed twins (GSC 2026-11-30: /c/rentals/quan-tay-ho had impressions and answered 404)', () => {
+  it('an unprefixed place’s scope holds its stored "Quận …" spelling too', async () => {
+    h.rows = [{ district: 'Tây Hồ' }, { district: 'Quận Tây Hồ' }, { district: 'Quán Thánh' }]
+    expect(await districtNamesForSlug('tay-ho')).toEqual(['Tây Hồ', 'Quận Tây Hồ'])
+    // The old slug still resolves its own stored spelling (saved searches), and a name is never a prefix.
+    expect(await districtNamesForSlug('quan-tay-ho')).toEqual(['Quận Tây Hồ'])
+    expect(await districtNamesForSlug('thanh')).toEqual([])
+  })
+
+  it('adminPrefixTarget maps an old prefixed slug to its twin from stored names, and nothing else', async () => {
+    h.rows = [{ district: 'Quận Tây Hồ' }, { district: 'Huyện Tân Phú' }, { district: 'Quận 13' }]
+    expect(await adminPrefixTarget('quan-tay-ho')).toBe('tay-ho')
+    expect(await adminPrefixTarget('huyen-tan-phu')).toBeNull()
+    expect(await adminPrefixTarget('quan-13')).toBeNull()
+    expect(await adminPrefixTarget('quan-thanh')).toBeNull()
+  })
 })
 
 describe('districtNamesForSlug', () => {

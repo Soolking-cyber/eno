@@ -59,8 +59,8 @@ describe('RentalsHeading', () => {
     expect(text('en', <RentalsHeadingShort headline="apartments-hcmc" />)).toBe('Apartments for rent in HCMC')
     expect(text('vi', <RentalsHeadingShort headline="apartments-houses-hcmc" />)).toBe('Cho thuê căn hộ và nhà tại TP.HCM')
     expect(text('en', <RentalsHeadingShort headline="rentals-vietnam" />)).toBe('')
-    expect(text('en', <RentalsHeadingShort headline="apartments-cities" />)).toBe('Apartments in HCMC, Hanoi & Da Nang')
-    expect(text('vi', <RentalsHeadingShort headline="apartments-cities" />)).toBe('Căn hộ ở TP.HCM, Hà Nội, Đà Nẵng')
+    expect(text('en', <RentalsHeadingShort headline="apartments-cities" />)).toBe('Apartments in Vietnam')
+    expect(text('vi', <RentalsHeadingShort headline="apartments-cities" />)).toBe('Căn hộ ở Việt Nam')
   })
 
   /**

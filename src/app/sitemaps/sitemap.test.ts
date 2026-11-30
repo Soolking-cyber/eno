@@ -31,6 +31,9 @@ type Row = {
   /** What every page's lastmod reads since I3c. Defaults to `updatedAt` (see `row`). */
   postedAt: Date
   subcategorySlug?: string | null
+  /** `Listing.city` / `location` — the rentals city pages' province predicate reads them (rental-cities.ts). */
+  city?: string | null
+  location?: string | null
   listingType?: string | null
   condition?: string | null
   model?: string | null
@@ -1164,6 +1167,25 @@ describe('the pages child: rentals district pages that carry the rent block (D3)
   }))
   const rentalsLocs = (xml: string) => locs(xml).filter((u) => u.startsWith(`${HOST}/c/rentals/`))
   const lastmodOf = (xml: string, loc: string) => xml.match(new RegExp(`<loc>${loc}</loc>(<lastmod>[^<]+</lastmod>)?(?:<xhtml:link [^>]*/>)*</url>`))?.[1]
+
+  /**
+   * ⛔ THE CITY PAGES ARE THE OWNER'S EXCEPTION TO RULE A (2026-11-30, "sitemap anyway"; rental-cities.ts): submitted on their own
+   * count — places, live, in the area filter's province — at the floor, with their /vi twins, undated; never a city under it,
+   * and never a Hanoi or Da Nang DISTRICT page (those stay rule A's).
+   */
+  it('submits the city pages at the floor, undated with their twins, and no non-HCMC district page', async () => {
+    h.rent = snap([rentRow('d7', 40, { br1: 12 })])
+    h.rows = [
+      ...places(40, 'Quận 7', { city: 'Hồ Chí Minh' }),
+      ...places(MIN_INDEXABLE_LISTINGS, 'Tây Hồ', { city: 'Hà Nội' }),
+      ...places(MIN_INDEXABLE_LISTINGS - 1, 'Sơn Trà', { city: 'Đà Nẵng' }),
+    ]
+    const xml = await (await pagesGET()).text()
+    expect(rentalsLocs(xml)).toEqual([`${HOST}/c/rentals/d7`, `${HOST}/c/rentals/ho-chi-minh-city`, `${HOST}/c/rentals/hanoi`])
+    expect(lastmodOf(xml, `${HOST}/c/rentals/hanoi`)).toBeUndefined()
+    expect(xml).toContain(`<loc>${HOST}/vi/c/rentals/hanoi</loc><xhtml:link `)
+    expect(xml).not.toContain(`${HOST}/c/rentals/tay-ho`)
+  })
 
   it('submits d7 exactly once, undated, when its row has a publishable cell and the page is at the floor', async () => {
     h.rent = snap([rentRow('d7', 40, { br1: 12, house: 10 })])

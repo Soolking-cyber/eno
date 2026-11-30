@@ -32,6 +32,9 @@ import { publishableCells } from '@/lib/district-rent-cells'
 import { canonicalDistrictSlug, districtLinkSlug, isCuratedDistrict } from '@/lib/district-canonical'
 import { districtScopeForSlug } from '@/lib/district-slug'
 import { RENTAL_PLACES } from '@/lib/rental-places'
+import { RENTAL_CITIES } from '@/lib/rental-cities'
+import { districtPageRows } from '@/lib/district-page-base'
+import { provinceWhere } from '@/lib/province-match'
 import { isIndexableCount } from '@/lib/index-floor'
 import { langUrlEntries, submittedListingWhere, urlsetXml, siteOrigin } from '@/lib/sitemap'
 import { RENT_TOOL_SLUGS } from '@/lib/rent-tools/registry'
@@ -136,6 +139,24 @@ const guideLastmod = (slug: string) => {
  * One `count` per qualifying row (22 at most today), all at once; a failed one throws, and so the route
  * keeps its last good copy.
  */
+/**
+ * The rentals city pages `pages.xml` submits, in RENTAL_CITIES order: each while the page's own count is at the indexing floor —
+ * rentals, places only, in edition scope, AND the area filter's province (`provinceWhere`), the predicate `[district]/page.tsx`'s
+ * `load()` counts as `total` on a city page — so a submitted city page is never a `noindex` one. A failed count throws, and the
+ * route keeps its last good copy.
+ */
+async function submittedRentalCities(rentalsId: string): Promise<string[]> {
+  // The page's own base rows (district-page-base.ts), the one definition the city page and the hub's city chips also count.
+  const places = await scopedListingWhere(districtPageRows({ id: rentalsId, slug: 'rentals' }))
+  const live = await Promise.all(RENTAL_CITIES.map(async (c) => {
+    // edition-lint-allow: `places` IS `await scopedListingWhere(...)` just above; AND-ing the province onto it cannot lose the
+    // edition clause.
+    const n = await db.listing.count({ where: { AND: [places, provinceWhere(c.province)] } })
+    return isIndexableCount(n) ? c.slug : null
+  }))
+  return live.filter((s): s is string => s !== null)
+}
+
 async function submittedRentalsDistricts(index: RentIndex, rentalsId: string): Promise<string[]> {
   const slugs = [...new Set(
     index.districts
@@ -783,6 +804,19 @@ export async function buildPagesSitemap(opts: { rentIndex: RentIndexMode }): Pro
     for (const slug of await submittedRentalsDistricts(rentIndex.index, rentalsId)) {
       urls.push(...langUrlEntries(hostUrl, `/c/rentals/${slug}`))
     }
+  }
+
+  /**
+   * ⛔ THE RENTALS CITY PAGES (src/lib/rental-cities.ts) — THE OWNER'S OWN EXCEPTION TO RULE A (2026-11-30). Asked whether city
+   * pages of imported listings may be submitted although rule A submits imported stock only with something of our own: "sitemap
+   * anyway". Only these three: the Hanoi and Da Nang DISTRICT pages stay crawlable, linked and unsubmitted. See
+   * `submittedRentalCities` for the floor. NO `<lastmod>`, as the district rows above. Marketplace only.
+   * ⚠️ NOT WHILE `/c/rentals/` IS FROZEN (an unknown snapshot in 'optional' mode, RENT_FROZEN_PATHS): the IndexNow diff carries
+   * every previous entry under that prefix forward untouched, these included, and an entry inside a frozen prefix would read
+   * to it as a change.
+   */
+  if (rentalsId && !IS_SERVICES && frozen.length === 0) {
+    for (const slug of await submittedRentalCities(rentalsId)) urls.push(...langUrlEntries(hostUrl, `/c/rentals/${slug}`))
   }
 
   // Seller storefronts, each at its page's own canonical (`sellerLocs`, above): the handle's

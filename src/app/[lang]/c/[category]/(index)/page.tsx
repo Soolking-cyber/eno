@@ -6,7 +6,7 @@ import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
 // `{ teachers: true }` on every read here: each one is pinned to ONE categoryId, so the default
 // teacher exclusion (scopedListingWhere) can only ever empty /c/teachers — it hides nothing elsewhere.
 import { loadCategory } from '../load-category'
-import { loadDistrictChips, loadJobCities, loadLinkedCount, loadRentalsFacts, loadRentalsHeadline, loadTeacherLinks, loadTeachingJobsCount, TEACHING_JOBS } from '../category-data'
+import { loadDistrictChips, loadRentalCityChips, loadJobCities, loadLinkedCount, loadRentalsFacts, loadRentalsHeadline, loadTeacherLinks, loadTeachingJobsCount, TEACHING_JOBS } from '../category-data'
 import { AreaChipsRow } from './area-chips-row'
 import { CategoryMapChip } from './category-map-chip'
 import { byAreaChips, categoryMetadata, withCategoryFacts, categoryLead, crumbNames, linkedTier, pageLang, rentalsMetadata } from '../category-copy'
@@ -245,7 +245,7 @@ export default async function CategoryPage({ params }: Props) {
   const scopedWhere = await scopedListingWhere(
     homes ? { AND: [base, RENTAL_PLACES, { subcategorySlug: { in: [...HOME_RENTAL_SUBCATS] } }] }
     : rentalsFacts ? { AND: [base, RENTAL_PLACES] } : base, { teachers: true })
-  const [raw, otherCatRows, chips, rentals, jobCities, teachingJobs, teacherRows, headline] = await Promise.all([
+  const [raw, otherCatRows, chips, rentals, jobCities, teachingJobs, teacherRows, headline, cityChips] = await Promise.all([
     // Card projection: this page only renders <ListingCard> slots — the full row (description,
     // attributes, searchText, whole Seller) tripled the ISR payload. The order is buildFeedOrderBy('newest').
     // `teachers: true` again inside the window, which re-applies the scope: without it /c/teachers was empty.
@@ -278,6 +278,8 @@ export default async function CategoryPage({ params }: Props) {
     // /c/rentals only: the headline variant its phone heading line paints (batch 93, below) — the same cached value the layout's
     // H1 and generateMetadata's <title> read (category-data.ts loadRentalsHeadline), so the three cannot disagree.
     cat.slug === 'rentals' ? loadRentalsHeadline(cat.id) : null,
+    // /c/rentals only: the city pages (rental-cities.ts), leading the "By area" row and the phone strip.
+    loadRentalCityChips(cat.id, cat.slug),
   ])
   // Each "Other categories" chip is a way IN, so it wears the entry label — "Find a teacher", not
   // "Teachers" (nav audit N8, category-entry-label.ts). Only the label: slug and href are the category's.
@@ -302,7 +304,8 @@ export default async function CategoryPage({ params }: Props) {
     console.warn(`[c/teachers] ${total - listings.length - moreTeachers.length} live teacher profile(s) have no link on /c/teachers — the "More teachers" list is at TEACHER_LINKS_MAX (${TEACHER_LINKS_MAX}); see teacher-links.tsx`)
   }
   // ⚠️ "BY AREA" ONLY WHERE THERE ARE AREAS TO BROWSE (byAreaChips: three places with five or more).
-  const districts = byAreaChips(chips, DISTRICT_CHIPS)
+  // /c/rentals: the city pages first (owner 2026-11-30, "rank for rent apartment in saigon … da nang and hanoi"), then the districts.
+  const districts = [...cityChips, ...byAreaChips(chips, DISTRICT_CHIPS)]
   /**
    * ⛔ ONE CONTROL ROW ON A PHONE, /c/rentals ONLY (UI climb batch 93, owner decision 5, 2026-11-14; mocked and judged on
    * /c/rentals below sm). The area chips join the Relevance + Filters row, "By area:" and "All" go, and the count moves to the

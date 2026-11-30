@@ -52,6 +52,15 @@ describe('/c scope parity — the server where and serverScope.params narrow tog
             '`...(<places-only> ? { [PLACES_KIND_PARAM.key]: PLACES_KIND_PARAM.value } : {})` to params and the places total.',
         ).toMatch(/\bPLACES_KIND_PARAM\b/)
       }
+      // A page that narrows by `provinceWhere(…)` (the rentals city pages, rental-cities.ts) must send that province: a city slug
+      // sent as `district` matches nothing in the feed, so Show-more would page over an empty or a wider set.
+      if (/\bprovinceWhere\(/.test(src)) {
+        expect(
+          scope,
+          `${page} narrows its server predicate with provinceWhere, but its serverScope sends no \`province\`. Add ` +
+            '`...(<city page> ? { province: city.province } : { district })` to params.',
+        ).toMatch(/\bprovince:\s*city\.province\b/)
+      }
     })
   }
 })

@@ -35,7 +35,7 @@ const params = (a: HTMLElement) => {
 
 describe('DistrictFilterRow — the hub\'s way into the explorer, at the top', () => {
   it('a homes-only rentals hub in Vietnamese: Bộ lọc, Bản đồ and 1/2/3+ PN, all on /vi and scoped', () => {
-    render(<DistrictFilterRow categorySlug="rentals" district="d2" homesOnly lang="vi" />)
+    render(<DistrictFilterRow categorySlug="rentals" area={{ district: 'd2' }} homesOnly lang="vi" />)
     expect(params(screen.getByRole('link', { name: /Bộ lọc/ }))).toEqual({ path: '/vi', q: { category: 'rentals', district: 'd2', homes: '1' } })
     expect(params(screen.getByRole('link', { name: /Bản đồ/ }))).toEqual({ path: '/vi', q: { category: 'rentals', district: 'd2', homes: '1', view: 'map' } })
     // The label names its group for a screen reader: "1 PN" alone does not say it means apartments.
@@ -52,33 +52,42 @@ describe('DistrictFilterRow — the hub\'s way into the explorer, at the top', (
 
   it('English stays on the plain explorer; without homes-only there are no bedroom chips', () => {
     LANG = 'en'
-    render(<DistrictFilterRow categorySlug="rentals" district="thao-dien" homesOnly={false} lang="en" />)
+    render(<DistrictFilterRow categorySlug="rentals" area={{ district: 'thao-dien' }} homesOnly={false} lang="en" />)
     expect(params(screen.getByRole('link', { name: /Filters/ }))).toEqual({ path: '/', q: { category: 'rentals', district: 'thao-dien' } })
     expect(params(screen.getByRole('link', { name: /Map/ }))).toEqual({ path: '/', q: { category: 'rentals', district: 'thao-dien', view: 'map' } })
     expect(screen.queryByText('Apartments:')).toBeNull()
   })
 
   it('another category\'s district page gets Filters and Map, never apartment chips', () => {
-    render(<DistrictFilterRow categorySlug="electronics" district="d1" homesOnly={false} lang="vi" />)
+    render(<DistrictFilterRow categorySlug="electronics" area={{ district: 'd1' }} homesOnly={false} lang="vi" />)
     expect(screen.getAllByRole('link')).toHaveLength(2)
   })
 
   it('⛔ a teachers district page has no Map link — its map is always empty (map-pin-rows.ts categoryHasMap)', () => {
-    render(<DistrictFilterRow categorySlug="teachers" district="d7" homesOnly={false} lang="en" />)
+    render(<DistrictFilterRow categorySlug="teachers" area={{ district: 'd7' }} homesOnly={false} lang="en" />)
     // Filters alone (its label follows the mocked reader language), and no map glyph anywhere in the row.
     expect(screen.getAllByRole('link')).toHaveLength(1)
     expect(document.querySelector('[data-icon="map"]')).toBeNull()
   })
 
   it('with Filters on the page\'s sort strip (`filters={false}`), the row keeps Map and the bedroom chips', () => {
-    render(<DistrictFilterRow categorySlug="rentals" district="d2" homesOnly lang="vi" filters={false} />)
+    render(<DistrictFilterRow categorySlug="rentals" area={{ district: 'd2' }} homesOnly lang="vi" filters={false} />)
     expect(screen.queryByRole('link', { name: /Bộ lọc/ })).toBeNull()
     expect(params(screen.getByRole('link', { name: /Bản đồ/ }))).toEqual({ path: '/vi', q: { category: 'rentals', district: 'd2', homes: '1', view: 'map' } })
     expect(within(screen.getByRole('group', { name: 'Căn hộ:' })).getAllByRole('link')).toHaveLength(3)
   })
 
+  it('a rentals CITY page links the explorer by its province code, never as a district (rental-cities.ts)', () => {
+    LANG = 'en'
+    render(<DistrictFilterRow categorySlug="rentals" area={{ province: '01' }} homesOnly lang="en" />)
+    expect(params(screen.getByRole('link', { name: /Filters/ }))).toEqual({ path: '/', q: { category: 'rentals', province: '01', homes: '1' } })
+    expect(params(screen.getByRole('link', { name: /Map/ }))).toEqual({ path: '/', q: { category: 'rentals', province: '01', homes: '1', view: 'map' } })
+    const beds = within(screen.getByRole('group', { name: 'Apartments:' })).getAllByRole('link').map((a) => params(a).q)
+    expect(beds.every((q) => q.province === '01' && !('district' in q))).toBe(true)
+  })
+
   it('…and renders nothing at all where neither is left (a teachers district page)', () => {
-    const { container } = render(<DistrictFilterRow categorySlug="teachers" district="d7" homesOnly={false} lang="en" filters={false} />)
+    const { container } = render(<DistrictFilterRow categorySlug="teachers" area={{ district: 'd7' }} homesOnly={false} lang="en" filters={false} />)
     expect(container.firstChild).toBeNull()
   })
 })

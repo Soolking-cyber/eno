@@ -99,9 +99,30 @@ export function canonicalDistrictSlug(slug: string): string {
   return ALIAS_TO_CURATED.get(s) ?? s
 }
 
+/**
+ * "Quận Tây Hồ" → `tay-ho`: the slug a stored district name with an administrative prefix shares with its unprefixed spelling,
+ * or null.
+ *
+ * ⛔ /c/rentals/quan-tay-ho, /quan-ba-dinh and /quan-cau-giay HAD SEARCH IMPRESSIONS AND ANSWERED 404 (GSC, measured
+ * 2026-11-30). The Hanoi and Da Nang importer stored "Quận Tây Hồ" (now expired) and now stores "Tây Hồ" — two slugs for one place.
+ * ⛔ READ FROM THE STORED VIETNAMESE, NEVER FROM A SLUG (Opus gate 2026-11-30): a slug has lost its diacritics, and `quan-` is
+ * also "Quán Thánh" and "Quan Hoa" — names, not prefixes — and stripping slugs twice turned "Huyện Quan Sơn" into `son`. Only
+ * "Quận" / "Huyện" with their marks, the two prefixes the data carries (measured), and only once.
+ * ⛔ NEVER ONTO A CURATED HCMC PLACE: Đồng Nai's "Huyện Tân Phú" would become `tan-phu`, HCMC's district (HCMC_RURAL note above),
+ * so a twin that names a curated key or alias stays its own place; nor onto a bare number ("Quận 13").
+ */
+export function prefixedTwinSlug(storedName: string): string | null {
+  const m = /^(?:Quận|Huyện)\s+(.+)$/iu.exec(storedName.normalize('NFC').trim())
+  if (!m) return null
+  const rest = slugify(m[1])
+  if (!rest || /^\d+$/.test(rest) || ALIAS_TO_CURATED.has(rest)) return null
+  return rest
+}
+
 /** The canonical URL slug for a stored `Listing.district` value — what a chip must link. */
 export function districtLinkSlug(storedName: string): string {
-  return canonicalDistrictSlug(storedName)
+  const s = canonicalDistrictSlug(storedName)
+  return isCuratedDistrict(s) ? s : prefixedTwinSlug(storedName) ?? s
 }
 
 /** Is this slug a curated HCMC place (a DISTRICTS key other than `all`)? */

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { DISTRICTS } from '@/components/marketplace/listings-explorer.constants'
 import { districtTextMatches, longerDistrictSpellings } from '@/lib/district-match'
 import { slugify } from '@/lib/slug'
-import { canonicalDistrictSlug, districtLabel, districtLinkSlug, isCuratedDistrict, mergeDistrictGroups } from './district-canonical'
+import { canonicalDistrictSlug, districtLabel, districtLinkSlug, isCuratedDistrict, mergeDistrictGroups, prefixedTwinSlug } from './district-canonical'
 
 /**
  * ⛔ ONE PLACE, ONE URL. Every twin below was a live, indexable, self-canonical page on 2026-09-27
@@ -129,6 +129,30 @@ describe('canonicalDistrictSlug — the rules', () => {
     expect(canonicalDistrictSlug('huyen-tan-phu')).toBe('huyen-tan-phu')
     expect(canonicalDistrictSlug('huyen-binh-tan')).toBe('huyen-binh-tan')
     expect(canonicalDistrictSlug('huyen-cu-chi')).toBe('cu-chi')
+  })
+
+  /**
+   * ⛔ /c/rentals/quan-tay-ho HAD SEARCH IMPRESSIONS AND ANSWERED 404 (GSC, 2026-11-30): the importer stored "Quận Tây Hồ", then
+   * "Tây Hồ". A stored Quận/Huyện name shares its unprefixed twin's slug — read from the Vietnamese, never from a slug (Opus gate:
+   * `quan-` is also "Quán Thánh" and "Quan Hoa", and a slug-level strip ran twice on "Huyện Quan Sơn").
+   */
+  it('a stored Quận/Huyện name links its unprefixed place — once, never a name that merely starts "Quan", never a curated key', () => {
+    expect(districtLinkSlug('Quận Tây Hồ')).toBe('tay-ho')
+    expect(districtLinkSlug('Huyện Gia Lâm')).toBe('gia-lam')
+    expect(districtLinkSlug('Huyện Quan Sơn')).toBe('quan-son')
+    expect(districtLinkSlug('Quán Thánh')).toBe('quan-thanh')
+    expect(districtLinkSlug('Quan Hoa')).toBe('quan-hoa')
+    expect(districtLinkSlug('Huyện Tân Phú')).toBe('huyen-tan-phu')
+    expect(districtLinkSlug('Quận Củ Chi')).toBe('cu-chi')
+    expect(prefixedTwinSlug('Quận 13')).toBeNull()
+    expect(prefixedTwinSlug('Tây Hồ')).toBeNull()
+    // The URL canonicaliser stays pure and slug-level: it never strips.
+    expect(canonicalDistrictSlug('quan-tay-ho')).toBe('quan-tay-ho')
+    expect(canonicalDistrictSlug('quan-son')).toBe('quan-son')
+  })
+
+  it('merges a place’s prefixed and unprefixed spellings into one chip', () => {
+    expect(mergeDistrictGroups([{ district: 'Tây Hồ', count: 33 }, { district: 'Quận Tây Hồ', count: 4 }]).map((c) => [c.slug, c.count])).toEqual([['tay-ho', 37]])
   })
 
   it('never builds a prefix onto a numbered spelling', () => {

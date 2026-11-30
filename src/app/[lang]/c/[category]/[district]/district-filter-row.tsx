@@ -41,13 +41,14 @@ const BEDROOMS = [
 
 export function DistrictFilterRow({
   categorySlug,
-  district,
+  area,
   homesOnly,
   lang,
   filters = true,
 }: {
   categorySlug: string
-  district: string
+  /** The page's place as the explorer reads it: `{ district }`, or a rentals city page's `{ province: <vn-units code> }`. */
+  area: Record<string, string>
   homesOnly: boolean
   lang: 'en' | 'vi'
   /**
@@ -56,7 +57,7 @@ export function DistrictFilterRow({
    */
   filters?: boolean
 }) {
-  const scope: Record<string, string> = { district, ...(homesOnly ? { [HOMES_ONLY_PARAM.key]: HOMES_ONLY_PARAM.value } : {}) }
+  const scope: Record<string, string> = { ...area, ...(homesOnly ? { [HOMES_ONLY_PARAM.key]: HOMES_ONLY_PARAM.value } : {}) }
   const explorer = (extra: Record<string, string>) =>
     localizedHref(`/?${new URLSearchParams({ category: categorySlug, ...extra }).toString()}`, lang)
   const rentals = categorySlug === 'rentals'
@@ -86,7 +87,7 @@ export function DistrictFilterRow({
           {BEDROOMS.map((b) => (
             <Link
               key={b.value}
-              href={explorer({ district, subcategory: 'apartment-rental', attr_bedrooms: b.value })}
+              href={explorer({ ...area, subcategory: 'apartment-rental', attr_bedrooms: b.value })}
               rel="nofollow"
               prefetch={false}
               className={chipVariants({ size: 'sm', tone: 'neutral' })}
