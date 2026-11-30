@@ -222,9 +222,9 @@ describe('goods → Product', () => {
     expect((offersOf(ld(input({ sellerOfficialPartner: true }))).seller as Node)['@type']).toBe('Organization')
   })
 
-  it('10. wholesale coffee per kg: the price is stated only inside a UnitPriceSpecification with KGM', () => {
+  it('10. wholesale coffee per kg: a bare price for Merchant listings, and the unit in a UnitPriceSpecification with KGM (owner 2026-11-30)', () => {
     const o = offersOf(ld(input({ listingType: 'wholesale', priceUnit: 'VND/kg', price: 114_000, categoryName: 'Food & Drink' })))
-    expect(o).not.toHaveProperty('price')
+    expect(o.price).toBe(114_000)
     expect(o.priceCurrency).toBe('VND')
     expect(o.priceSpecification).toEqual({
       '@type': 'UnitPriceSpecification', price: 114_000, priceCurrency: 'VND',
@@ -293,7 +293,9 @@ describe('services → Service', () => {
     expect(esim).not.toHaveProperty('offers')
     expect(keysAndTypes(esim).keys.has('itemCondition')).toBe(false)
     // An hourly lesson keeps its unit; a unit with no code keeps the Service and drops the offer.
-    expect(refQtyOf(offersOf(ld(input({ listingType: 'service', priceUnit: 'VND/hour', price: 300_000 })))).unitCode).toBe('HUR')
+    const hourly = offersOf(ld(input({ listingType: 'service', priceUnit: 'VND/hour', price: 300_000 })))
+    expect(refQtyOf(hourly).unitCode).toBe('HUR')
+    expect(hourly).not.toHaveProperty('price') // only goods per kg state the price bare (owner 2026-11-30)
     expect(ld(input({ listingType: 'service', priceUnit: 'VND/session', price: 300_000 }))).not.toHaveProperty('offers')
   })
 })

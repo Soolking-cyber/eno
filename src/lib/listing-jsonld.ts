@@ -147,13 +147,19 @@ function rentUnitCode(priceUnit: string | null, sellerId: string): string | null
 }
 
 /**
- * The price as an Offer states it. With a unit it goes ONLY inside a UnitPriceSpecification with a
- * `referenceQuantity`, never as a bare `price` too: Google reads `offers.price` first and ignores the
- * specification when both are present, so a bare price would drop the unit.
+ * The price as an Offer states it. With a unit it goes inside a UnitPriceSpecification with a
+ * `referenceQuantity`. Google's doc accepts the price there alone, and reads `offers.price` first and
+ * ignores the specification when both are present.
+ * ⚠️ GOODS PRICED PER KG ALSO STATE IT BARE (`bare`, owner 2026-11-30: "add plain price too"). Search Console flagged
+ * every per-kg Product (the wholesale coffee) as Merchant listings 'Missing field "price" (in
+ * "offers")', a critical issue, despite the doc. The cost, accepted by the owner: Google now reads
+ * the per-unit amount as the item's price without its unit. The specification stays for every other
+ * reader. Rentals and services are no Merchant listing, so they keep the price only in the spec.
  */
-function priceFields(price: number, currency: string, unitCode: string): Record<string, unknown> {
+function priceFields(price: number, currency: string, unitCode: string, bare = false): Record<string, unknown> {
   if (!unitCode) return { price, priceCurrency: currency }
   return {
+    ...(bare ? { price } : {}),
     priceCurrency: currency,
     priceSpecification: {
       '@type': 'UnitPriceSpecification',
@@ -300,7 +306,9 @@ function goodsLd(l: ListingLdInput): Record<string, unknown> | null {
     : {
         '@type': 'Offer',
         url: l.url,
-        ...priceFields(l.price, l.currency, unitCode),
+        // Bare only per kilogram: a weight price is still the price of what is sold. A goods price per
+        // day/week/month is a hire, and stated bare it would read as a sale at the hire rate.
+        ...priceFields(l.price, l.currency, unitCode, unitCode === 'KGM'),
         availability: l.status === 'sold' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
         ...(condition ? { itemCondition: condition } : {}),
         seller: sellerNode(l),
