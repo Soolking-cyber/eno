@@ -48,7 +48,7 @@ import { Tr } from '@/context/language-context'
 import { ViTwinLink } from '@/components/marketplace/vi-twin-link'
 import { GridDealsNote, GridLedeTail, GridWards, ReportNote } from '@/components/marketplace/grid-about'
 import { topWards } from '@/lib/district-wards'
-import { HCMC_RENTAL_CITY, RENTAL_CITIES, isRentalCitySlug, rentalCityForSlug, rentalCityOfStored, type RentalCity } from '@/lib/rental-cities'
+import { HCMC_RENTAL_CITY, RENTAL_CITIES, dominantRentalCity, isRentalCitySlug, rentalCityForSlug, type RentalCity } from '@/lib/rental-cities'
 import { matchesProvinceRow, provinceWhere } from '@/lib/province-match'
 import type { Prisma } from '@/generated/prisma/client'
 
@@ -180,12 +180,18 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
    * city page in the breadcrumb, and keeps the sibling chips inside the city: Tay Ho's siblings were District 7 and Go Vap.
    */
   const city: RentalCity | null = cityPage ?? (placesOnly ? (isCuratedDistrict(districtSlug) ? HCMC_RENTAL_CITY : await dominantCity(where)) : null)
+  /**
+   * The siblings of a CITY page and of a Hanoi or Da Nang district come from that city. A curated HCMC district's stay the whole
+   * category's, exactly as before (Opus gate, three rounds: a province filter there could drop a row stored without a city from
+   * an existing chip — measured 0 such rows, but those pages were right and stay untouched).
+   */
+  const siblingCity = city && (cityPage || !isCuratedDistrict(districtSlug)) ? city : null
   const [groups, linked, noindex, byLocation] = await Promise.all([
-    // Sibling chips come from one aggregate over the whole category — over its city, on rentals.
+    // Sibling chips come from one aggregate over the whole category — over its city, on a city page or a non-HCMC district.
     db.listing.groupBy({
       by: ['district'],
       // ⚠️ THIS one keeps the null exclusion: a chip needs a district name to be a chip.
-      where: { AND: [base, { NOT: { district: null } }, ...(city ? [provinceWhere(city.province)] : [])] },
+      where: { AND: [base, { NOT: { district: null } }, ...(siblingCity ? [provinceWhere(siblingCity.province)] : [])] },
       _count: { _all: true },
       orderBy: { _count: { district: 'desc' } },
     }),
@@ -245,8 +251,8 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
 /** The rental city most of a scope's rows are stored under (`Listing.city`, read by the area filter's own aliases), or null. */
 async function dominantCity(where: Prisma.ListingWhereInput): Promise<RentalCity | null> {
   // edition-lint-allow: `where` is `{ AND: [base, scope] }`, base = scopedListingWhere(..., { teachers: true }) in load().
-  const [top] = await db.listing.groupBy({ by: ['city'], where, _count: { _all: true }, orderBy: { _count: { city: 'desc' } }, take: 1 })
-  return rentalCityOfStored(top?.city, (stored, province) => matchesProvinceRow({ city: stored }, province))
+  const groups = await db.listing.groupBy({ by: ['city'], where, _count: { _all: true } })
+  return dominantRentalCity(groups.map((g) => ({ city: g.city, count: g._count._all })), (stored, province) => matchesProvinceRow({ city: stored }, province))
 }
 
 /**
@@ -469,7 +475,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
         <h1 className="h-display text-foreground max-sm:[--text-display:var(--text-title)]">
           {/* The rentals H1 names the city the <title> names (", HCMC" / ", TP.HCM", districtMetadata): Seobility crawl 3 found the
               title's "HCMC" nowhere in the text of 43 district pages ("title words not in the body"). */}
-          {headline ? <RentalsDistrictHeading headline={headline} place={data.inHcmc ? { en: `${searchPlace.en}, ${HCMC_SHORT.en}`, vi: `${searchPlace.vi}, ${HCMC_SHORT.vi}` } : cityShort ? { en: `${searchPlace.en}, ${cityShort.en}`, vi: `${searchPlace.vi}, ${cityShort.vi}` } : searchPlace} /> : <DistrictHeading name={cat.name} nameVi={cat.nameVi} place={searchPlace} />}
+          {headline ? <RentalsDistrictHeading headline={headline} place={data.inHcmc ? { en: `${searchPlace.en}, ${HCMC_SHORT.en}`, vi: `${searchPlace.vi}, ${HCMC_SHORT.vi}` } : cityShort ? { en: `${searchPlace.en}, ${cityShort.en}`, vi: `${searchPlace.vi}, ${cityShort.vi}` } : searchPlace} /> : <DistrictHeading name={cat.name} nameVi={cat.nameVi} place={cityShort ? { en: `${searchPlace.en}, ${cityShort.en}`, vi: `${searchPlace.vi}, ${cityShort.vi}` } : searchPlace} />}
         </h1>
         {/* Map and bedrooms at the top (rentals-03), scoped to this page. Filters rides the sort strip's end below, as on /c
             (2026-11-06 audit: on a phone Filters, Map and the bedroom chips took two rows over the grid); the row keeps it only
