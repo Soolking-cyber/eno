@@ -45,13 +45,31 @@ export function AdBeacons() {
       sent.add(key)
       try { navigator.sendBeacon(`/api/ads/${encodeURIComponent(id)}/event`, JSON.stringify(sid ? { t, s: sid } : { t })) } catch { /* best effort */ }
     }
+    // ⛔ A PAID CARD UNDER THE OLD CARD'S DISSOLVING COPY IS NOT SEEN (feed-cell-crossfade.tsx, 2026-11-30): the intersection
+    // observer cannot tell it is covered, so its one continuous second starts only once the copy has gone.
+    const covered = (el: Element) => {
+      const copy = el.closest('[data-feed-card]')?.querySelector(':scope > [data-cell-crossfade]')
+      return !!copy && !copy.contains(el)
+    }
+    const COVER_CHECK_MS = 100
+    const arm = (el: Element, id: string) => {
+      if (covered(el)) {
+        timers.set(el, window.setTimeout(() => { timers.delete(el); arm(el, id) }, COVER_CHECK_MS))
+        return
+      }
+      timers.set(el, window.setTimeout(() => {
+        timers.delete(el)
+        if (covered(el)) arm(el, id) // covered again meanwhile: the second starts over once it is uncovered
+        else send(id, 'i')
+      }, SEEN_MS))
+    }
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         const id = (e.target as HTMLElement).dataset.adId
         if (!id) continue
         // ≥ half on screen (an entry can report intersecting below the threshold on its first callback).
         if (e.isIntersecting && e.intersectionRatio >= 0.5) {
-          if (!timers.has(e.target)) timers.set(e.target, window.setTimeout(() => { timers.delete(e.target); send(id, 'i') }, SEEN_MS))
+          if (!timers.has(e.target)) arm(e.target, id)
         } else {
           const t = timers.get(e.target)
           if (t !== undefined) { clearTimeout(t); timers.delete(e.target) }
@@ -60,7 +78,7 @@ export function AdBeacons() {
     }, { threshold: 0.5 })
     const scan = () => {
       document.querySelectorAll<HTMLElement>('[data-ad-id]').forEach((el) => {
-        if (observed.has(el)) return
+        if (observed.has(el) || el.closest('[data-cell-crossfade]')) return // a dissolving copy is never the ad itself
         observed.add(el)
         io.observe(el)
       })

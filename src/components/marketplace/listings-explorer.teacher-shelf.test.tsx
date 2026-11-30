@@ -407,6 +407,57 @@ describe('a page 1 longer than its twelve cells', () => {
   })
 })
 
+/**
+ * ⛔ THE PAID CARD DISSOLVES INTO CELL 0, IT NEVER SNAPS (owner, 2026-11-30: "desktop and mobile i dont need any gittery swap
+ * actions on home page all smooth" → "Ad fades in, stays first"). The home's seed is edge-cached without the ad; the live answer
+ * lays it over cell 0 (src/lib/feed-stable.ts), and the card that was there stays drawn over it until the new photo is in, then
+ * fades out (feed-cell-crossfade.tsx).
+ */
+describe('the live answer over the home seed', () => {
+  it('cell 0 takes the ad with the seed\'s first card drawn over it, which then leaves; no other cell changes', async () => {
+    const fetchMock = vi.fn(async (u: string) => {
+      const url = new URL(u, 'https://eno.vn')
+      requests.push(url)
+      const offset = Number(url.searchParams.get('offset') ?? 0)
+      const organic = catalogue.slice(offset, offset + 12)
+      const listings = url.pathname === '/api/listings' && offset === 0 ? [{ ...row('AD'), isSponsored: true }, ...organic] : organic
+      const body = url.pathname === '/api/listings'
+        ? { listings, total: catalogue.length, offset, limit: 12, subcategoryCounts: {}, categoryTotal: catalogue.length, facets: {}, inferredDistrict: null }
+        : url.pathname === '/api/search/trending' ? { trending: [] } : url.pathname === '/api/category-rails' ? railsAnswer : {}
+      return { ok: true, status: 200, json: async () => body } as Response
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    // The first row of cells is on screen (jsdom lays nothing out): only an on-screen cell dissolves.
+    const realRect = HTMLElement.prototype.getBoundingClientRect
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      const id = this.getAttribute('data-feed-card')
+      if (id === null) return realRect.call(this)
+      const onScreen = ['AD', 'r0', 'r1', 'r2', 'r3'].includes(id)
+      return { top: onScreen ? 200 : 4000, bottom: onScreen ? 500 : 4300, left: 0, right: 300, width: 300, height: 300, x: 0, y: 0, toJSON() {} } as DOMRect
+    })
+    // An hour-old snapshot, as the edge serves it: React Query revalidates it in the background.
+    mount(newClient(), { initialFetchedAt: Date.now() - 60 * 60_000 })
+    expect(gridOrder().slice(0, 3)).toEqual(['r0', 'r1', 'r2'])
+    await waitFor(() => expect(gridOrder()[0]).toBe('AD'))
+    // Every other cell keeps its card (r0, the covered one, moves to the end of page 1, below the screen).
+    expect(gridOrder().slice(1, 11)).toEqual(SEED().slice(1, 11).map((l) => l.id))
+    const cell0 = document.querySelector('[data-feed-card="AD"]')!
+    const copy = cell0.querySelector('[data-cell-crossfade]')
+    expect(copy).not.toBeNull()
+    // Exactly one copy, in cell 0: the other cells kept their cards (commit gate).
+    expect(document.querySelectorAll('[data-cell-crossfade]')).toHaveLength(1)
+    // The ad under it takes no tap or key while the reader still sees the seed's card.
+    expect(cell0.hasAttribute('inert')).toBe(true)
+    expect(copy!.getAttribute('aria-hidden')).toBe('true')
+    expect(copy!.querySelector('[data-testid="card"]')!.getAttribute('data-id')).toBe('r0')
+    expect(cell0.className).toContain('isolate')
+    // No photo to wait for here: it lets go, fades and leaves the tree.
+    await waitFor(() => expect(cell0.querySelector('[data-cell-crossfade]')).toBeNull(), { timeout: 3000 })
+    expect(cell0.className).not.toContain('isolate')
+    expect(cell0.hasAttribute('inert')).toBe(false)
+  })
+})
+
 describe('only on the undirected home', () => {
   it('present on the home page — and with a sort, which is not a filter (?sort=recent)', async () => {
     mount(newClient())

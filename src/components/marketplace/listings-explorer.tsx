@@ -75,6 +75,7 @@ import { useSearchShortcuts, useSearchHistory, useSaveSearch, hasSavableSearch }
 import { ViewToggles, ViewSwitch, ViewPickReserve, SortStrip, createHeaderHiddenSignal, type HeaderHiddenSignal } from './explorer-toolbar'
 import { rowsContinue } from './grid-run'
 import { keepCardsInPlace } from '@/lib/feed-stable'
+import { FeedCellCrossfade, CROSSFADE_MS, CROSSFADE_PHOTO_WAIT_MS } from './feed-cell-crossfade'
 import { PhoneFilterChips, ResultLine, ResultsTitle, resultCountLabel, shouldOfferSaveSearch, useSmUp } from './result-line'
 import { Spinner } from '@/components/ui/spinner'
 import { getListingCoordinates, haversineKm } from '@/lib/geo'
@@ -2923,6 +2924,17 @@ export function ListingsExplorer({
   /** One-shot: the mount that starts on the seed lays its first live page-1 answer over the drawn cards (sync effect, below). */
   const stabiliseSeedRef = useRef(!startedOffSeed)
   /**
+   * ⛔ THE CELLS THAT CHANGED CARD WHEN THE FIRST LIVE ANSWER WAS LAID OVER THE SEED DISSOLVE (owner, 2026-11-30: "Ad fades in,
+   * stays first" — feed-cell-crossfade.tsx). The updater below records the two arrays it went between; the layout effect turns
+   * them into "this new card covers that old one" before the frame paints, and each such cell draws the old card over the new
+   * one until the new photo is in, then fades it out.
+   */
+  const seedSwapRef = useRef<{ from: readonly SerializedListingCard[]; to: readonly SerializedListingCard[] } | null>(null)
+  const [cellFades, setCellFades] = useState<ReadonlyMap<string, SerializedListingCard> | null>(null)
+  const endCellFade = useCallback((id: string) => {
+    setCellFades((m) => { if (!m?.has(id)) return m; const next = new Map(m); next.delete(id); return next.size ? next : null })
+  }, [])
+  /**
    * ⛔ NOT THE COLD LOAD'S OWN BACKGROUND REVALIDATION (CLS, 2026-11-27). This adoption is for a cache that ALREADY answers at
    * mount (Back — before paint, so no frame of the seed shows). It also fired ~3 s into a cold load, when the live answer to
    * the SEED'S OWN feed arrived while the rows were still the seed's reference — and swapped in the live order AFTER paint,
@@ -3664,6 +3676,8 @@ export function ListingsExplorer({
         setListings((prev) => {
           if (keepRestored && prev.length > listingsData.listings.length) return prev
           const rows = overSeed && prev.length > 0 && prev !== fresh ? keepCardsInPlace(prev, fresh, { leadingSlot: lateCreative }) : fresh
+          // The cells that change card here dissolve (seedSwapRef above). Not under a leading creative: every row moves a cell.
+          if (rows !== fresh && !lateCreative) seedSwapRef.current = { from: prev, to: rows }
           seenIdsRef.current = new Set(rows.map((l: SerializedListingCard) => l.id))
           maxOffsetRef.current = 0
           // Set WITH the rows, in the same updater as the two refs above, so the rows and their
@@ -3981,6 +3995,35 @@ export function ListingsExplorer({
   const nativeStart = shelfAfter + 1 + FIRST_PAGE_SIZE
   const nativeLayout = gridGoogleAds ? feedNativeLayout(pageRows.length, hasMore, nativeStart) : null
   const gridRows = nativeLayout && nativeLayout.drawn < pageRows.length ? pageRows.slice(0, nativeLayout.drawn) : pageRows
+  // The cells the first live answer changed (seedSwapRef): before the frame paints, so the new card never shows bare. Cleared
+  // after the longest dissolve, so a later feed that happens to draw the same listing never carries an old copy over it.
+  const fadesForRef = useRef<readonly SerializedListingCard[] | null>(null)
+  useLayoutEffect(() => {
+    // Any other rows (a filter, the next page, a refetch) end every dissolve at once: a copy belongs to the cells it was made for.
+    if (fadesForRef.current && fadesForRef.current !== listings) { fadesForRef.current = null; setCellFades(null) }
+    const swap = seedSwapRef.current
+    if (!swap || swap.to !== listings) return
+    seedSwapRef.current = null
+    // Only the cells on screen: below it nobody sees the swap, and a copy there would only load a held photo early. By the
+    // CELL's place (the i-th drawn card), not by id: the grid draws a deferred copy, so it may still hold the old rows here.
+    const drawn = document.querySelectorAll('[data-feed-card]')
+    const onScreen = (i: number) => {
+      const r = drawn[i]?.getBoundingClientRect()
+      return !!r && r.bottom > 0 && r.top < window.innerHeight
+    }
+    const covers = new Map<string, SerializedListingCard>()
+    for (let i = 0; i < Math.min(swap.from.length, swap.to.length); i++) {
+      if (swap.from[i].id !== swap.to[i].id && onScreen(i)) covers.set(swap.to[i].id, swap.from[i])
+    }
+    if (covers.size) { fadesForRef.current = listings; setCellFades(covers) }
+  }, [listings])
+  // Its own clock, keyed on the copies themselves (commit gate: one keyed on `listings` was cancelled by the next page or a
+  // filter, and a copy whose cell had left kept its entry for the session).
+  useEffect(() => {
+    if (!cellFades) return
+    const t = setTimeout(() => setCellFades(null), CROSSFADE_PHOTO_WAIT_MS + CROSSFADE_MS + 1000)
+    return () => clearTimeout(t)
+  }, [cellFades])
   /** The ad card drawn before the product at an index: its block's number. */
   const adCardBlock = new Map((nativeLayout?.adsBefore ?? []).map((at, block) => [at, block]))
   /**
@@ -6284,7 +6327,10 @@ export function ListingsExplorer({
                         // A wide phone card (`rentalsWide`) is a whole screen wide: its unrendered guess too (globals.css).
                         data-wide-cell={rentalsWide || undefined}
                         data-goods-cell={goodsGrid || undefined}
-                        className="flex flex-col h-full"
+                        // Only while an old card dissolves over this one (FeedCellCrossfade): its own layer, and the whole cell inert —
+                        // the reader sees the old card, so no tap, key or switch may open (or count a click on) the new one under it.
+                        className={cn('flex flex-col h-full', cellFades?.has(l.id) && 'relative isolate')}
+                        inert={cellFades?.has(l.id) || undefined}
                         onMouseEnter={() => prefetchListing(l.id)}
                         // ⚠️ FOCUS AS WELL AS HOVER. Keyboard and switch users never fire a pointer
                         // event, so every warm-up in this app was mouse-only and they alone paid the
@@ -6348,6 +6394,16 @@ export function ListingsExplorer({
                         {/* `ownShop`: a shop's own grid, so no partner shield on its cards — the header carries it once (owner,
                             2026-11-16, hub Q21b; listing-card.tsx). The same in the map and list views below. */}
                         <ListingCard listing={l} onOpen={handleOpen} priority={index === 0} lcp={index === 0 && (showHomeLanes && phoneTrendingSeeded ? SM_UP_MEDIA : true)} holdPhoto={index >= (rentalsWide ? HELD_FROM_WIDE : HELD_FROM_CARD)} onLocate={locateListing} wide={rentalsWide} sizes={rentalsWide ? WIDE_CARD_SIZES : undefined} look={goodsGrid ? 'goods' : undefined} ownShop={!!sellerId} />
+                        {/* ⛔ THE CARD THAT WAS HERE, DISSOLVING (owner, 2026-11-30: "Ad fades in, stays first"; feed-cell-crossfade.tsx):
+                            the first live answer put a paid card (or a replacement for a sold one) into this cell. Same look as the
+                            card under it; eager, its photo is the one already on screen. */}
+                        {cellFades?.has(l.id) && (
+                          <FeedCellCrossfade key={cellFades.get(l.id)!.id} onDone={() => endCellFade(l.id)}>
+                            {/* The same image props the cell drew it with (index for index), so the copy asks for the photo
+                                already on screen — never a second fetch or an earlier one (commit gate). */}
+                            <ListingCard listing={cellFades.get(l.id)!} onOpen={handleOpen} priority={index === 0} lcp={index === 0 && (showHomeLanes && phoneTrendingSeeded ? SM_UP_MEDIA : true)} holdPhoto={index >= (rentalsWide ? HELD_FROM_WIDE : HELD_FROM_CARD)} wide={rentalsWide} sizes={rentalsWide ? WIDE_CARD_SIZES : undefined} look={goodsGrid ? 'goods' : undefined} ownShop={!!sellerId} />
+                          </FeedCellCrossfade>
+                        )}
                       </div>
                       {/* ⛔ NO PARTNER ROW IN THE GRID SINCE 2026-11-14 (owner-approved, cook r04 home-b): the phone's partner band,
                           a full-width row after the fourth card from 2026-11-10, is the Partners lane among the phone's lanes
