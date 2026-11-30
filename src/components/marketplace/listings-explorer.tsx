@@ -6858,17 +6858,25 @@ export function ListingsExplorer({
             {/* Recently viewed — the returning buyer's own trail. Self-hides for new visitors (`empty:hidden`: no box then). */}
             <div className="empty:hidden max-sm:mt-8"><RecentlyViewedRail /></div>
 
-            {/* For You — the trending seed. It LEADS, so it keeps first claim on its cards and
+            {/* Trending now — the server's seed, never changed on the client. It LEADS, so it keeps first claim on its cards and
                 the two rails below are deduped against it (see dedupedBusinesses/railExcludeIds). */}
             {deferShelf(initialTrending, <ForYouRail initial={initialTrending} liveMedia={SM_UP_MEDIA} />)}
 
             {/* Outstanding businesses — the highest-trust business storefronts. Seeded with the
-                DEDUPED set (see railExcludeIds above) so it never repeats For You card-for-card. */}
+                DEDUPED set (see railExcludeIds above) so it never repeats Trending card-for-card. */}
             {deferShelf(dedupedBusinesses, <BusinessRail initial={dedupedBusinesses} />)}
 
             {/* Browse by category — one horizontal rail per category, most-used first.
                 Tapping a heading / "See all" opens that category (same as a tile). */}
             <DeferredCategoryRails lanes={categoryLanes} onCategory={onRailCategory} onDrawn={checkCategoryLanes} />
+
+            {/* ⛔ FOR YOU — ITS OWN RAIL, THE LAST ONE (owner, 2026-11-30: "make it trending and for you page move below so it
+                appears only for one who have info of prev website interaction", "i dont need any gittery swap actions on home
+                page"). At every width: on a phone it follows Recently viewed (the shelves above are max-sm:hidden). It draws
+                nothing until a history-ranked answer exists (for-you-rail.tsx `forYou`), so a first visit has no band — and it
+                is LAST so its arrival moves nothing but the footer, even for a reader whose restored scroll sits in this band
+                (commit gate). */}
+            <div className="empty:hidden max-sm:mt-8"><ForYouRail forYou /></div>
           </div>
         )}
       </div>

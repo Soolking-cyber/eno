@@ -3377,18 +3377,8 @@ html.dark .leaflet-tile-pane {
 }
 .send-lift { animation: send-lift 220ms var(--ease-spring-snappy) both; }
 
-/* 4 · "For you" arrives where "Trending now" stood (for-you-rail.tsx; owner, 2026-11-30: "ui jumps on reload showing
-   trending now for a split then for you" → "Smooth swap, no blank"). The answer replaces the seed in the same box and the
-   section fades up instead of snapping — from 0.4, not from nothing, so a reader already looking sees no dip. No fill mode:
-   once it ends the section holds no animated opacity (nor the stacking context it brings). Once per swap: the class is
-   added when the personalized answer lands, never on mount and never on scroll. */
-@keyframes reco-swap {
-  from { opacity: 0.4; }
-  to   { opacity: 1; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .reco-swap { animation: reco-swap 320ms ease-out; }
-}
+/* 4 · (retired 2026-11-30, the same evening) "For you" no longer replaces Trending in place — it is its own rail under the
+   feed (for-you-rail.tsx) — so the `.reco-swap` fade that softened the swap went with it. */
 
 /* ⛔ NO SCROLL-DRIVEN CARD REVEAL, ANYWHERE (owner, 2026-11-29 — the Visual SEO report, "Remove scroll fade-in").
    Cards used to rise + fade in on a view() timeline (`.reveal-on-scroll`), already off in the Android app (2026-10-29: Blink

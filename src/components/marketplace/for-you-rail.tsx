@@ -9,22 +9,34 @@ import { Shelf, RAIL_CARD_W, MIN_RAIL_ITEMS, RAIL_SKELETON_COUNT, LANE_CARD_W, L
 import { useLanguage } from '@/context/language-context'
 import { personalizationAllowed } from '@/lib/consent'
 import { CONSENT_V2_KEY } from '@/lib/consent-value'
-import { getRecoSignals, getInboundQuery } from '@/lib/reco-signals'
+import { getRecoSignals } from '@/lib/reco-signals'
 import { ListingCardSkeletons } from './listing-card-skeleton'
 
 const FILTER_KEYS = ['category', 'q', 'brand', 'subcategory', 'type', 'district', 'province', 'ward', 'condition', 'priceMin', 'priceMax']
 
-/** "For You" — a horizontal rail at the very top of the home feed. Personalized from
- *  the user's own on-site signals when they switched Personalization on (consent v2 `p`);
- *  otherwise Trending (plus the search terms they arrived with). Only shows on the default home view — hides as soon as a filter/search is
- *  active (it would be redundant over filtered results) — except where the explorer places it
- *  as the `recovery` rail under a sparse answer (see the prop). */
+/**
+ * Two rails from one component (owner, 2026-11-30: "the trending jump still annoying make it trending and for you page move
+ * below so it appears only for one who have info of prev website interaction", "desktop and mobile i dont need any gittery
+ * swap actions on home page all smooth"):
+ *   · TRENDING (the default) — "Trending now", exactly as the server drew it. ⛔ IT NEVER CHANGES ON THE CLIENT: no
+ *     personalised answer, no inbound-terms answer, no title swap, no fade — a seeded rail asks nothing at all. (An unseeded
+ *     one asks once for the history-free Trending answer and shows skeletons until it lands.) It used to turn into "For you"
+ *     in place after load, which was the jump.
+ *   · FOR YOU (`forYou`) — a separate rail the explorer puts BELOW the feed (listings-explorer.tsx, the discovery band). It
+ *     draws NOTHING — no box, no heading, no skeleton — until an answer ranked from the visitor's stored history comes back
+ *     (Personalization on, consent v2 `p`, and something viewed or searched here before); so a first visit never sees it, and
+ *     a returning one sees it appear under the feed, below the screen. Withdrawing Personalization removes it at once.
+ * Only on the default home view — hidden as soon as a filter/search is active — except where the explorer places Trending as
+ * the `recovery` rail under a sparse answer (see the prop).
+ */
 /** A card's "show on map" from a rail: the explorer listens, and may inject the listing into its map. One identity, so the card's memo holds. */
 export const locateFromRail = (l: SerializedListingCard) => { window.dispatchEvent(new CustomEvent('eno:locate', { detail: { id: l.id, listing: l } })) }
 
 /** ⚠️ MEMO: the explorer above re-renders on its own state, and each pass re-rendered these cards in full (speed audit, 2026-11-03). */
-export const ForYouRail = memo(function ForYouRail({ initial, recovery = false, look = 'rail', lead = false, lcpMedia, liveMedia, goods = false }: {
+export const ForYouRail = memo(function ForYouRail({ initial, recovery = false, look = 'rail', lead = false, lcpMedia, liveMedia, goods = false, forYou = false }: {
   initial?: SerializedListingCard[]
+  /** The separate "For you" rail (see the header): unseeded, drawn only once a history-ranked answer exists. */
+  forYou?: boolean
   /** 'lane': the home page's phone lane (shelf.tsx LANE_*), inert from `sm`. */
   look?: RailLook
   /** The home page's lead lane: its heading the page's one display line on a phone (shelf.tsx LEAD_TITLE, owner-approved
@@ -62,89 +74,52 @@ export const ForYouRail = memo(function ForYouRail({ initial, recovery = false, 
   // Perf Phase 1: the home landing passes the SERVER-KNOWN "Trending now" seed, so the
   // rail's geometry (including the thin-catalog empty → hidden case) is final at first
   // paint — the SSR'd skeletons collapsing on the client's empty answer was the
-  // homepage's dominant CLS (0.15). Personalization then upgrades the CONTENT in place.
-  const [listings, setListings] = useState<SerializedListingCard[] | null>(initial ?? null)
-  const [personalized, setPersonalized] = useState(false)
-  // ⛔ "For you" FADES IN WHERE "Trending now" STOOD (owner, 2026-11-30: "ui jumps on reload showing trending now for a split
-  // then for you" → "Smooth swap, no blank"). The seed shows at once, as the server drew it (it is the phone's LCP), and the
-  // personalized answer replaces it in the same box — a horizontal rail, so its height never changes — fading up
-  // (globals.css `.reco-swap`, nothing under reduced motion) instead of snapping. Never hidden while it waits: a hidden seed
-  // cost the returning visitor a blank row and the page its LCP (commit gate, 2026-11-30).
-  const [swapped, setSwapped] = useState(false)
+  // homepage's dominant CLS (0.15). ⛔ Nothing upgrades it in place any more (the header): Trending stays Trending.
+  const [listings, setListings] = useState<SerializedListingCard[] | null>(forYou ? null : (initial ?? null))
   const [active, setActive] = useState(true) // default (unfiltered) home view?
 
-  const seeded = initial !== undefined
-  // ⛔ WITHDRAWING PERSONALIZATION TAKES EFFECT ON SCREEN, NOT ON THE NEXT LOAD — /privacy promises
-  // it. `fromHistory` marks content that was ranked from the visitor's stored history (it is NOT the
-  // same as `personalized`: the server also says "personalized" for an answer built only from the
-  // inbound search terms, which need no consent). `gen` drops a response that a newer load or a
-  // withdrawal has overtaken — without it, a history request already in flight when the visitor
-  // switched Personalization off would land afterwards and put the history-ranked rail back.
-  const fromHistory = useRef(false)
+  const seeded = !forYou && initial !== undefined
+  // `gen` drops a response that a newer load or a withdrawal has overtaken — without it, a history request already in flight
+  // when the visitor switched Personalization off would land afterwards and put the For you rail back (/privacy promises a
+  // withdrawal takes effect on screen at once).
   const gen = useRef(0)
-  // Read through a ref so a parent that passes a fresh array each render cannot re-run the
-  // effect below (and its fetch) on every render.
-  const seed = useRef(initial)
-  seed.current = initial
   const load = useCallback(() => {
     const my = ++gen.current
     const params = new URLSearchParams()
-    const terms: string[] = []
-    // Inbound intent (campaign/referrer query) is contextual — used even without
-    // stored-history consent, since it's the explicit intent they arrived with.
-    const inbound = getInboundQuery()
-    if (inbound) terms.push(inbound)
-    // Stored on-site history (searches + viewed categories/brands) — only with the
-    // Personalization purpose. ⛔ NOT "on until declined" any more: that sent a visitor's
-    // history to /api/recommendations before they had answered anything (consent v2).
-    let withHistory = false
-    if (personalizationAllowed()) {
+    if (forYou) {
+      // ⛔ ONLY FROM THE STORED HISTORY, ONLY WITH PERSONALIZATION (consent v2 `p`): no history, no request, no rail.
+      if (!personalizationAllowed()) return
       const s = getRecoSignals()
-      terms.push(...s.terms)
+      if (s.terms.length + s.categories.length + s.brands.length === 0) return
+      const terms = Array.from(new Set(s.terms.filter(Boolean))).slice(0, 6)
+      if (terms.length) params.set('terms', terms.join(','))
       if (s.categories.length) params.set('cats', s.categories.join(','))
       if (s.brands.length) params.set('brands', s.brands.join(','))
-      withHistory = s.terms.length + s.categories.length + s.brands.length > 0
+    } else {
+      // Trending: the server seed IS the answer — a seeded rail asks nothing and never changes (the header).
+      if (seeded) return
+      // The copy nobody sees at this width asks nothing (`liveMedia`, above).
+      if (liveMedia && typeof window.matchMedia === 'function' && !window.matchMedia(liveMedia).matches) return
     }
-    const uniqTerms = Array.from(new Set(terms.filter(Boolean))).slice(0, 6)
-    if (uniqTerms.length) params.set('terms', uniqTerms.join(','))
-    // Seeded + signal-less: the server seed IS the trending answer — skip the fetch
-    // entirely (one less cold-start request; a guest with no history gains nothing).
-    if (seeded && !uniqTerms.length && !params.has('cats') && !params.has('brands')) return
-    // The copy nobody sees at this width keeps its seed (`liveMedia`, above).
-    if (liveMedia && typeof window.matchMedia === 'function' && !window.matchMedia(liveMedia).matches) return
     fetch(`/api/recommendations?${params.toString()}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!d || my !== gen.current) return
         const next: SerializedListingCard[] = d.listings || []
-        // Never collapse a rendered rail: an empty OR sub-floor personalized answer keeps
-        // the current (seed/previous) content instead of yanking the section away — the
-        // MIN_RAIL_ITEMS render gate below would hide the rail for a 1–2 item answer, so
-        // adopting one would collapse a rail the seed had legitimately filled.
-        setListings((prev) => (next.length >= MIN_RAIL_ITEMS ? next : seeded ? prev : next))
-        if (next.length >= MIN_RAIL_ITEMS) {
-          fromHistory.current = withHistory
-          setPersonalized(!!d.personalized)
-          setSwapped(!!d.personalized)
-        }
+        // For you: only a personalised answer of the floor or more draws the rail; anything else leaves it absent.
+        if (forYou) { if (d.personalized && next.length >= MIN_RAIL_ITEMS) setListings(next); return }
+        setListings(next)
       })
       .catch(() => {})
-  }, [seeded, liveMedia])
+  }, [forYou, seeded, liveMedia])
 
   useEffect(() => {
     load()
+    if (!forYou) return
     const onConsent = () => {
-      // Withdrawn: put back what a visitor without Personalization sees — the server seed (or
-      // nothing, which shows the skeletons until the history-free answer lands) — at once, then
-      // let load() fetch that answer: without `p` it sends only the inbound terms, and for a
-      // seeded rail with none it returns early, leaving the seed.
-      if (!personalizationAllowed() && fromHistory.current) {
-        gen.current++ // anything still in flight was asked with the history
-        fromHistory.current = false
-        setListings(seed.current ?? null)
-        setPersonalized(false)
-      }
-      load() // granted: re-fetch personalized results the moment consent is given
+      // Withdrawn: the rail goes at once (and anything in flight was asked with the history); granted: it may come.
+      if (!personalizationAllowed()) { gen.current++; setListings(null); return }
+      load()
     }
     // `eno:consent` is same-tab; a withdrawal in ANOTHER tab arrives as `storage` (key null = cleared),
     // the same filter AnalyticsTags uses — /privacy promises the change takes effect at once on this device.
@@ -152,7 +127,7 @@ export const ForYouRail = memo(function ForYouRail({ initial, recovery = false, 
     window.addEventListener('eno:consent', onConsent)
     window.addEventListener('storage', onStorage)
     return () => { window.removeEventListener('eno:consent', onConsent); window.removeEventListener('storage', onStorage) }
-  }, [load])
+  }, [load, forYou])
 
   // Hide when the feed is filtered/searched (the explorer broadcasts 'eno:query' on
   // every URL change; it also covers popstate/deep-links).
@@ -169,6 +144,8 @@ export const ForYouRail = memo(function ForYouRail({ initial, recovery = false, 
   }, [])
 
   if (!active && !recovery) return null
+  // For you: nothing at all until its answer is here — never a box, a heading or a skeleton (the header).
+  if (forYou && listings === null) return null
   // Sparse-rail grace: below the floor a rail is two cards and a void — hide it and let
   // the feed grid (which shows everything) carry the page. `null` still means "loading".
   if (listings !== null && listings.length < MIN_RAIL_ITEMS) return null
@@ -179,9 +156,8 @@ export const ForYouRail = memo(function ForYouRail({ initial, recovery = false, 
     // Cards are PIXEL-IDENTICAL to the feed grid below (RAIL_CARD_W == one grid column) so
     // the rail reads as one family with the grid — or, as a home lane on a phone, 220px (shelf.tsx LANE_*).
     <Shelf
-      icon={personalized ? Sparkles : TrendingUp}
-      title={personalized ? tr('For you', 'Dành cho bạn') : tr('Trending now', 'Đang thịnh hành')}
-      sectionClassName={swapped ? 'reco-swap' : undefined}
+      icon={forYou ? Sparkles : TrendingUp}
+      title={forYou ? tr('For you', 'Dành cho bạn') : tr('Trending now', 'Đang thịnh hành')}
       look={look}
       lead={lead}
       watch={listings?.length ?? 0}

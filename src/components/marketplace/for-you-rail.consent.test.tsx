@@ -5,10 +5,9 @@ import { act, cleanup, render, screen } from '@testing-library/react'
 import type { SerializedListingCard } from '@/lib/types'
 
 /**
- * Consent v2 (`p`, Personalization) and the home rails: with Personalization off the For You rail must
- * still render — as "Trending now" from the server seed — and must not send the visitor's on-device
- * history anywhere; the Recently viewed rail must render nothing at all (no empty section). With `p`
- * on, the history reaches /api/recommendations.
+ * Consent v2 (`p`, Personalization) and the home rails: Trending renders from the server seed whatever the consent and
+ * never sends the visitor's on-device history anywhere; the separate For you rail and the Recently viewed rail render
+ * nothing at all (no empty section) without `p`. With `p` on, the history reaches /api/recommendations from For you only.
  */
 
 // The first test pays the cold import of the rails + LanguageProvider. It failed once under the full
@@ -57,7 +56,7 @@ async function mount(node: React.ReactNode) {
   await act(async () => { await Promise.resolve() })
 }
 
-describe('ForYouRail with Personalization OFF', () => {
+describe('Trending with Personalization OFF', () => {
   it('⛔ shows the seeded Trending rail and sends no history (no fetch at all for a seeded, signal-less visitor)', async () => {
     vi.stubGlobal('localStorage', memoryStorage(HISTORY)) // a history left on the device from before
     const { ForYouRail } = await import('./for-you-rail')
@@ -65,81 +64,6 @@ describe('ForYouRail with Personalization OFF', () => {
     expect(screen.getByText('Trending now')).toBeTruthy()
     expect(screen.getAllByTestId('card')).toHaveLength(4)
     expect(fetchMock).not.toHaveBeenCalled()
-  })
-})
-
-describe('ForYouRail with Personalization ON', () => {
-  it('sends the on-device signals to /api/recommendations and upgrades to "For you"', async () => {
-    vi.stubGlobal('localStorage', memoryStorage(HISTORY))
-    const { setConsent } = await import('@/lib/consent')
-    setConsent({ p: true, a: false, d: false }, { surface: 'banner', action: 'save', locale: 'en' })
-    fetchMock.mockClear() // setConsent's own record beacon is not the rail
-    const { ForYouRail } = await import('./for-you-rail')
-    await mount(<ForYouRail initial={SEED} />)
-    const urls = fetchMock.mock.calls.map((c) => String(c[0])).filter((u) => u.startsWith('/api/recommendations'))
-    expect(urls).toHaveLength(1)
-    expect(urls[0]).toContain('cats=phones')
-    expect(new URL(urls[0], 'http://x').searchParams.get('terms')).toContain('iphone 15')
-    await act(async () => { await Promise.resolve() })
-    expect(screen.getByText('For you')).toBeTruthy()
-  })
-
-  it('⛔ the seed shows at once, never hidden, and "For you" fades in where it stood (owner 2026-11-30: "Smooth swap, no blank")', async () => {
-    vi.stubGlobal('localStorage', memoryStorage(HISTORY))
-    const { setConsent } = await import('@/lib/consent')
-    setConsent({ p: true, a: false, d: false }, { surface: 'banner', action: 'save', locale: 'en' })
-    let answer!: (v: unknown) => void
-    fetchMock.mockImplementation((url: string) => String(url).startsWith('/api/recommendations')
-      ? new Promise((resolve) => { answer = resolve })
-      : Promise.resolve({ ok: true, json: async () => ({}) }))
-    const { ForYouRail } = await import('./for-you-rail')
-    await mount(<ForYouRail initial={SEED} />)
-    const section = () => document.querySelector('section[data-shelf]')!
-    expect(screen.getByText('Trending now')).toBeTruthy()
-    expect(screen.getAllByTestId('card')).toHaveLength(4)
-    expect(section().classList.contains('reco-swap')).toBe(false)
-    await act(async () => { answer({ ok: true, json: async () => ({ listings: ['p', 'q', 'r'].map(card), personalized: true }) }); for (let i = 0; i < 6; i++) await Promise.resolve() })
-    expect(screen.getByText('For you')).toBeTruthy()
-    expect(section().classList.contains('reco-swap')).toBe(true)
-  })
-
-  it('a "not personalized" answer swaps nothing in: no fade', async () => {
-    vi.stubGlobal('localStorage', memoryStorage(HISTORY))
-    const { setConsent } = await import('@/lib/consent')
-    setConsent({ p: true, a: false, d: false }, { surface: 'banner', action: 'save', locale: 'en' })
-    fetchMock.mockImplementation(async () => ({ ok: true, json: async () => ({ listings: ['t1', 't2', 't3'].map(card), personalized: false }) }))
-    const { ForYouRail } = await import('./for-you-rail')
-    await mount(<ForYouRail initial={SEED} />)
-    await act(async () => { for (let i = 0; i < 6; i++) await Promise.resolve() })
-    expect(screen.getByText('Trending now')).toBeTruthy()
-    expect(document.querySelector('section[data-shelf]')!.classList.contains('reco-swap')).toBe(false)
-  })
-})
-
-/**
- * ⛔ PERSONALIZE ONLY WHERE THE COPY IS SHOWN (2026-11-14, cook r04 home-b): the home page renders this rail twice — the
- * phone's lane above the feed and the desktop's shelf under it — so each asks only while its `liveMedia` matches.
- */
-describe('ForYouRail `liveMedia`', () => {
-  const at = (matches: boolean) => vi.stubGlobal('matchMedia', (q: string) => ({ matches, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }))
-  it('a copy whose media does not match keeps its seed and asks nothing, even with Personalization on', async () => {
-    vi.stubGlobal('localStorage', memoryStorage(HISTORY))
-    await grant()
-    fetchMock.mockClear()
-    at(false)
-    const { ForYouRail } = await import('./for-you-rail')
-    await mount(<ForYouRail initial={SEED} liveMedia="(max-width: 39.99rem)" />)
-    expect(recoCalls()).toHaveLength(0)
-    expect(screen.getByText('Trending now')).toBeTruthy()
-  })
-  it('the copy on screen asks, as before', async () => {
-    vi.stubGlobal('localStorage', memoryStorage(HISTORY))
-    await grant()
-    fetchMock.mockClear()
-    at(true)
-    const { ForYouRail } = await import('./for-you-rail')
-    await mount(<ForYouRail initial={SEED} liveMedia="(max-width: 39.99rem)" />)
-    expect(recoCalls()).toHaveLength(1)
   })
 })
 
@@ -153,48 +77,144 @@ const withdraw = async () => {
   await act(async () => { await Promise.resolve() })
 }
 const titles = () => screen.getAllByTestId('card').map((n) => n.textContent)
+const settle = async () => { await act(async () => { for (let i = 0; i < 6; i++) await Promise.resolve() }) }
 
-describe('ForYouRail — withdrawing Personalization takes effect on screen at once', () => {
-  it('⛔ seeded: the history-ranked rail goes back to the Trending seed, with no new request', async () => {
+/**
+ * ⛔ TRENDING NEVER CHANGES ON THE CLIENT (owner, 2026-11-30: "the trending jump still annoying make it trending and for you
+ * page move below so it appears only for one who have info of prev website interaction", "desktop and mobile i dont need any
+ * gittery swap actions on home page all smooth"). It used to become "For you" in place after load — the jump.
+ */
+describe('Trending (the default rail) — never swapped', () => {
+  it('⛔ seeded, Personalization ON and a history on the device: still "Trending now", the seed, and no request at all', async () => {
     vi.stubGlobal('localStorage', memoryStorage(HISTORY))
     await grant()
+    fetchMock.mockClear()
     const { ForYouRail } = await import('./for-you-rail')
     await mount(<ForYouRail initial={SEED} />)
-    await act(async () => { await Promise.resolve() })
-    expect(screen.getByText('For you')).toBeTruthy()
-    expect(titles()).toEqual(['Listing p', 'Listing q', 'Listing r'])
-    fetchMock.mockClear()
-    await withdraw()
+    await settle()
     expect(screen.getByText('Trending now')).toBeTruthy()
+    expect(screen.queryByText('For you')).toBeNull()
     expect(titles()).toEqual(SEED.map((l) => l.title))
-    expect(recoCalls()).toHaveLength(0) // seeded and signal-less: the seed IS the answer
+    expect(recoCalls()).toHaveLength(0)
+    // …and a consent change later moves nothing either.
+    await withdraw()
+    await grant()
+    await settle()
+    expect(titles()).toEqual(SEED.map((l) => l.title))
+    expect(recoCalls()).toHaveLength(0)
   })
 
-  it('⛔ unseeded: re-fetches WITHOUT the history and shows that answer', async () => {
+  it('unseeded: asks once for the history-free Trending answer — no history in the request, even with Personalization on', async () => {
     vi.stubGlobal('localStorage', memoryStorage(HISTORY))
-    fetchMock.mockImplementation(async (url: string) => {
-      const personal = String(url).includes('cats=')
-      return { ok: true, json: async () => ({ listings: personal ? PERSONAL : TRENDING, personalized: personal }) }
-    })
     await grant()
+    fetchMock.mockClear()
+    fetchMock.mockImplementation(async () => ({ ok: true, json: async () => ({ listings: TRENDING, personalized: false }) }))
     const { ForYouRail } = await import('./for-you-rail')
     await mount(<ForYouRail />)
-    await act(async () => { await Promise.resolve() })
-    expect(titles()).toEqual(PERSONAL.map((l) => l.title))
-    fetchMock.mockClear()
-    await withdraw()
-    const urls = recoCalls()
-    expect(urls).toHaveLength(1)
-    const sp = new URL(urls[0], 'http://x').searchParams
-    expect(sp.has('cats')).toBe(false)
-    expect(sp.has('brands')).toBe(false)
-    expect(sp.has('terms')).toBe(false) // the saved searches go too; only inbound intent may be sent
-    await act(async () => { await Promise.resolve() })
+    await settle()
+    expect(recoCalls()).toEqual(['/api/recommendations?'])
     expect(screen.getByText('Trending now')).toBeTruthy()
     expect(titles()).toEqual(TRENDING.map((l) => l.title))
   })
+})
 
-  it('⛔ a history request still in flight at the withdrawal cannot put the personalised rail back', async () => {
+/** ⛔ PERSONALIZE ONLY WHERE THE COPY IS SHOWN (2026-11-14): an unseeded Trending asks only while its `liveMedia` matches. */
+describe('Trending `liveMedia`', () => {
+  const at = (matches: boolean) => vi.stubGlobal('matchMedia', (q: string) => ({ matches, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }))
+  it('an unseeded copy whose media does not match asks nothing', async () => {
+    vi.stubGlobal('localStorage', memoryStorage())
+    at(false)
+    const { ForYouRail } = await import('./for-you-rail')
+    await mount(<ForYouRail liveMedia="(max-width: 39.99rem)" />)
+    expect(recoCalls()).toHaveLength(0)
+  })
+  it('the unseeded copy on screen asks once', async () => {
+    vi.stubGlobal('localStorage', memoryStorage())
+    at(true)
+    const { ForYouRail } = await import('./for-you-rail')
+    await mount(<ForYouRail liveMedia="(max-width: 39.99rem)" />)
+    expect(recoCalls()).toHaveLength(1)
+  })
+})
+
+/**
+ * ⛔ FOR YOU — ITS OWN RAIL, BELOW THE FEED, ONLY WITH A HISTORY (owner, 2026-11-30, above). Nothing at all — no section, no
+ * heading, no skeleton — until a history-ranked answer exists.
+ */
+describe('For you (`forYou`) — only for a visitor with a history here', () => {
+  const section = () => document.querySelector('section[data-shelf]')
+
+  it('⛔ Personalization OFF (a history left on the device): nothing drawn, nothing sent', async () => {
+    vi.stubGlobal('localStorage', memoryStorage(HISTORY))
+    const { ForYouRail } = await import('./for-you-rail')
+    await mount(<ForYouRail forYou />)
+    await settle()
+    expect(section()).toBeNull()
+    expect(recoCalls()).toHaveLength(0)
+  })
+
+  it('⛔ Personalization ON but no history (a first visit): nothing drawn, nothing sent', async () => {
+    vi.stubGlobal('localStorage', memoryStorage())
+    await grant()
+    fetchMock.mockClear()
+    const { ForYouRail } = await import('./for-you-rail')
+    await mount(<ForYouRail forYou />)
+    await settle()
+    expect(section()).toBeNull()
+    expect(recoCalls()).toHaveLength(0)
+  })
+
+  it('with a history: nothing while it waits (no box, no skeleton), then "For you" with the history-ranked cards', async () => {
+    vi.stubGlobal('localStorage', memoryStorage(HISTORY))
+    await grant()
+    fetchMock.mockClear()
+    let answer!: (v: unknown) => void
+    fetchMock.mockImplementation((url: string) => String(url).startsWith('/api/recommendations')
+      ? new Promise((resolve) => { answer = resolve })
+      : Promise.resolve({ ok: true, json: async () => ({}) }))
+    const { ForYouRail } = await import('./for-you-rail')
+    await mount(<ForYouRail forYou />)
+    const urls = recoCalls()
+    expect(urls).toHaveLength(1)
+    expect(urls[0]).toContain('cats=phones')
+    expect(new URL(urls[0], 'http://x').searchParams.get('terms')).toContain('iphone 15')
+    expect(section()).toBeNull()
+    expect(screen.queryByText('Trending now')).toBeNull()
+    await act(async () => { answer({ ok: true, json: async () => ({ listings: PERSONAL, personalized: true }) }); for (let i = 0; i < 6; i++) await Promise.resolve() })
+    expect(screen.getByText('For you')).toBeTruthy()
+    expect(titles()).toEqual(PERSONAL.map((l) => l.title))
+  })
+
+  it('a "not personalized" or sub-floor answer draws nothing', async () => {
+    vi.stubGlobal('localStorage', memoryStorage(HISTORY))
+    await grant()
+    fetchMock.mockImplementation(async () => ({ ok: true, json: async () => ({ listings: TRENDING, personalized: false }) }))
+    const { ForYouRail } = await import('./for-you-rail')
+    await mount(<ForYouRail forYou />)
+    await settle()
+    expect(section()).toBeNull()
+    cleanup()
+    fetchMock.mockImplementation(async () => ({ ok: true, json: async () => ({ listings: PERSONAL.slice(0, 2), personalized: true }) }))
+    await mount(<ForYouRail forYou />)
+    await settle()
+    expect(section()).toBeNull()
+  })
+
+  it('⛔ withdrawing Personalization removes it at once, with no new request', async () => {
+    vi.stubGlobal('localStorage', memoryStorage(HISTORY))
+    await grant()
+    fetchMock.mockImplementation(async () => ({ ok: true, json: async () => ({ listings: PERSONAL, personalized: true }) }))
+    const { ForYouRail } = await import('./for-you-rail')
+    await mount(<ForYouRail forYou />)
+    await settle()
+    expect(screen.getByText('For you')).toBeTruthy()
+    fetchMock.mockClear()
+    await withdraw()
+    expect(section()).toBeNull()
+    expect(recoCalls()).toHaveLength(0)
+  })
+
+  it('⛔ a history request still in flight at the withdrawal cannot put it back', async () => {
     vi.stubGlobal('localStorage', memoryStorage(HISTORY))
     await grant()
     let release: (v: unknown) => void = () => {}
@@ -202,13 +222,24 @@ describe('ForYouRail — withdrawing Personalization takes effect on screen at o
       ? new Promise((resolve) => { release = resolve })
       : Promise.resolve({ ok: true, json: async () => ({}) }))
     const { ForYouRail } = await import('./for-you-rail')
-    await mount(<ForYouRail initial={SEED} />)
+    await mount(<ForYouRail forYou />)
     expect(recoCalls()).toHaveLength(1)
     await withdraw()
     await act(async () => { release({ ok: true, json: async () => ({ listings: PERSONAL, personalized: true }) }) })
-    await act(async () => { await Promise.resolve(); await Promise.resolve() })
-    expect(screen.getByText('Trending now')).toBeTruthy()
-    expect(titles()).toEqual(SEED.map((l) => l.title))
+    await settle()
+    expect(section()).toBeNull()
+  })
+
+  it('granting Personalization later (with a history) brings it in', async () => {
+    vi.stubGlobal('localStorage', memoryStorage(HISTORY))
+    fetchMock.mockImplementation(async () => ({ ok: true, json: async () => ({ listings: PERSONAL, personalized: true }) }))
+    const { ForYouRail } = await import('./for-you-rail')
+    await mount(<ForYouRail forYou />)
+    await settle()
+    expect(section()).toBeNull()
+    await act(async () => { await grant() })
+    await settle()
+    expect(screen.getByText('For you')).toBeTruthy()
   })
 })
 
