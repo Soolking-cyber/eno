@@ -43,6 +43,8 @@ export const PARTNER_SOURCES: Readonly<Record<string, PartnerSource>> = {
   // Motorbikes
   theextramile: { hosts: ['theextramile.co'], home: 'https://theextramile.co/motorbikes/' },
   saigonscootercentre: { hosts: ['saigonscootercentre.com'], home: 'https://saigonscootercentre.com/ssc-rentals/' },
+  // HIMOTO (Hà Nội, 2026-11-30): its price page, where every model's figures were read (rent-to-own → /thue-so-huu/).
+  himoto: { hosts: ['himoto.com.vn'], home: 'https://himoto.com.vn/bang-gia-thue-xe-may/' },
   hagasmartech: { hosts: ['hagasmartech.com'], home: 'https://hagasmartech.com/' },
   blvck: { hosts: ['thuexemaysaigon.vn'], home: 'https://thuexemaysaigon.vn/' },
   // Services

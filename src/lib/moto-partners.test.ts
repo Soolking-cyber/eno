@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { validateHandle } from './handle-format'
 import {
-  EXTRA_MILE_BIKES, MOTO_PARTNERS, SSC_SCOOTERS, extraMileDescription, extraMilePrice, extraMileResearchProblem, extraMileTitle,
-  motoPartner, motoPartnerSellerRefusal, sscDescription, sscResearchProblem, sscTitle, stageExtraMileBike, stageSscListing, type Fx,
+  EXTRA_MILE_BIKES, HIMOTO_DAY_BANDS, HIMOTO_MODELS, HIMOTO_OWN, HIMOTO_TABLES, MOTO_PARTNERS, SSC_SCOOTERS, extraMileDescription,
+  extraMilePrice, extraMileResearchProblem, extraMileTitle, himotoDescription, himotoOwnDescription, himotoOwnTitle,
+  himotoResearchProblem, himotoTitle, motoPartner, motoPartnerSellerRefusal, sscDescription, sscResearchProblem, sscTitle,
+  stageExtraMileBike, stageHimotoModel, stageHimotoOwn, stageSscListing, type Fx, type HimotoResearch,
 } from './moto-partners'
 import { assertCleanTexts } from './publish-guard'
 import { richTextGroups } from './rich-text-blocks'
@@ -12,8 +14,8 @@ const FX: Fx = { vndPerUsd: 26_300, dayEn: '22 November 2026', dayVi: '22/11/202
 const bike = (slug: string) => EXTRA_MILE_BIKES.find((b) => b.slug === slug)!
 
 describe('the roster', () => {
-  it('two shops, each with a valid handle and an eno-held email for it', () => {
-    expect(MOTO_PARTNERS.map((p) => p.handle)).toEqual(['theextramile', 'saigonscootercentre'])
+  it('three shops, each with a valid handle and an eno-held email for it', () => {
+    expect(MOTO_PARTNERS.map((p) => p.handle)).toEqual(['theextramile', 'saigonscootercentre', 'himoto'])
     for (const p of MOTO_PARTNERS) {
       expect(validateHandle(p.handle), p.handle).toBeNull()
       expect(p.email).toBe(`support+${p.handle}@eno.vn`)
@@ -170,5 +172,112 @@ describe('the run\'s checks', () => {
     expect(motoPartnerSellerRefusal(p, { ...ok, ownerId: null })).toMatch(/no owning account/)
     expect(motoPartnerSellerRefusal(p, { ...ok, ownerEmail: 'someone@else.vn' })).toMatch(/owned by/)
     expect(motoPartnerSellerRefusal(p, { ...ok, officialPartner: false })).toMatch(/not an official partner/)
+  })
+})
+
+// ── HIMOTO (Hà Nội, owner 2026-11-30) ─────────────────────────────────────────────────────────────────────────────────────
+
+/** The research file as parse.py writes it from HIMOTO's own price page (2026-11-30), built here from the module's tables. */
+function himotoResearch(): HimotoResearch {
+  return {
+    tables: { ...JSON.parse(JSON.stringify(HIMOTO_TABLES)), 'Xe tay côn': [] },
+    models: HIMOTO_MODELS.map((m) => ({ name: m.name, from: HIMOTO_TABLES[m.table][0].perDay[0], to: Math.max(...HIMOTO_TABLES[m.table].map((b) => b.perDay[0])) })),
+    ownership: { wave: [40_000, 70_000], vision: [70_000, 100_000], electric: [50_000, 70_000], months: [6, 9, 12, 18, 24], depositFrom: 2_000_000 },
+  }
+}
+
+describe('HIMOTO', () => {
+  it('lives in Hà Nội, at its Old Quarter shop; its storefront carries the head office', () => {
+    const p = motoPartner('himoto')!
+    expect(p).toMatchObject({ city: 'Hà Nội', district: 'Hoàn Kiếm', email: 'support+himoto@eno.vn' })
+    expect(p.address).toMatch(/An Sinh.*Hà Nội$/)
+    // The two Ho Chi Minh City shops did not move.
+    expect(MOTO_PARTNERS.filter((x) => x.handle !== 'himoto').every((x) => x.city === 'Hồ Chí Minh')).toBe(true)
+  })
+
+  it('the price page\'s six models, each with three or more year bands of six day-length prices that fall as the rental grows', () => {
+    expect(HIMOTO_MODELS.map((m) => m.name)).toEqual(['Honda Wave Alpha', 'Honda Vision', 'Honda Air Blade', 'VinFast Evo 200 Lite', 'VinFast Evo Grand', 'VinFast Feliz 2025'])
+    expect(HIMOTO_DAY_BANDS).toHaveLength(6)
+    for (const bands of Object.values(HIMOTO_TABLES)) {
+      for (const b of bands) for (let i = 1; i < 6; i++) expect(b.perDay[i], b.years).toBeLessThan(b.perDay[i - 1])
+      // A newer band never costs less.
+      for (let j = 1; j < bands.length; j++) expect(bands[j].perDay[0]).toBeGreaterThan(bands[j - 1].perDay[0])
+    }
+    // Only the Evo 200 Lite needs no licence (the shop's FAQ).
+    expect(HIMOTO_MODELS.filter((m) => m.noLicence).map((m) => m.slug)).toEqual(['vinfast-evo-200-lite'])
+  })
+
+  it('the research check: the page\'s own figures pass; any moved price, a missing model or a changed rent-to-own figure stops the run', () => {
+    expect(himotoResearchProblem(himotoResearch())).toBeNull()
+    const moved = himotoResearch(); moved.tables!['Xe số'][0].perDay[0] = 135_000
+    expect(himotoResearchProblem(moved)).toMatch(/"Xe số" table/)
+    const deposit = himotoResearch(); deposit.tables!['Xe tay ga'][3].deposit = 2_000_000
+    expect(himotoResearchProblem(deposit)).toMatch(/"Xe tay ga" table/)
+    const gone = himotoResearch(); gone.models = gone.models!.filter((m) => m.name !== 'Honda Vision')
+    expect(himotoResearchProblem(gone)).toMatch(/lists 5 models/)
+    const range = himotoResearch(); range.models![1].to = 250_000
+    expect(himotoResearchProblem(range)).toMatch(/Honda Vision is 160000–250000/)
+    const own = himotoResearch(); own.ownership!.wave = [45_000, 70_000]
+    expect(himotoResearchProblem(own)).toMatch(/rent-to-own/)
+    expect(himotoResearchProblem(undefined)).toMatch(/no tables/)
+  })
+
+  it('each model is priced at its cheapest day (oldest band, 1–4 days) — the shop\'s own "from" — by the day, monthly too in the facets', () => {
+    const rows = HIMOTO_MODELS.map(stageHimotoModel)
+    expect(rows.map((r) => [r.externalId, r.price])).toEqual([
+      ['himoto:honda-wave-alpha', 130_000], ['himoto:honda-vision', 160_000], ['himoto:honda-air-blade', 160_000],
+      ['himoto:vinfast-evo-200-lite', 200_000], ['himoto:vinfast-evo-grand', 200_000], ['himoto:vinfast-feliz-2025', 200_000],
+    ])
+    for (const r of rows) {
+      expect(r).toMatchObject({ priceUnit: 'VND/day', currency: '₫', city: 'Hà Nội', district: 'Hoàn Kiếm', location: 'Hoàn Kiếm, Hà Nội', listingType: 'rent' })
+      expect(r.facetTokens).toBe('|rentalPeriod:daily|rentalPeriod:monthly|')
+    }
+    expect(rows.filter((r) => r.subcategorySlug === 'ebike-rental').map((r) => r.externalId)).toEqual(['himoto:vinfast-evo-200-lite', 'himoto:vinfast-evo-grand', 'himoto:vinfast-feliz-2025'])
+    expect(JSON.parse(rows[0].attributes)).toEqual({ rentalPeriod: 'daily', transmission: 'manual' })
+    expect(stageHimotoOwn()).toMatchObject({ externalId: 'himoto:rent-to-own', price: 40_000, priceUnit: 'VND/day', subcategorySlug: 'motorbike-rental' })
+  })
+
+  it.each(LANGS)('%s: clean (no phone, link, email or street address), the whole table as a spec list, and every figure the table holds', (lang) => {
+    for (const m of HIMOTO_MODELS) {
+      const d = himotoDescription(m, lang)
+      expect(() => assertCleanTexts([himotoTitle(m, lang), d]), m.slug).not.toThrow()
+      const dl = richTextGroups(d).filter((g) => g.kind === 'dl')
+      // Model years, six lengths, deposit, late fee: nine rows in one table.
+      expect(dl.map((g) => (g as { rows: unknown[] }).rows.length), m.slug).toEqual([9])
+      for (const b of HIMOTO_TABLES[m.table]) expect(d).toContain(b.years)
+      expect(d).not.toMatch(/0886|0855|himoto\.com\.vn|Hàng Bút|BT1-01/)
+      // The unit once, at the end of each table row, as the site's other prices print it.
+      expect(d).toMatch(lang === 'en' ? /From 1 to 4 days: [\d,]+(?: \/ [\d,]+)* \/ [\d,]+ đ\n/ : /Thuê 1-4 ngày: [\d.]+(?: \/ [\d.]+)* \/ [\d.]+ đ\n/)
+    }
+    expect(() => assertCleanTexts([himotoOwnTitle(lang), himotoOwnDescription(lang)])).not.toThrow()
+  })
+
+  it('vi: "hóa đơn VAT" is never written (it folds to a banned term); the VAT invoice is named in full', () => {
+    for (const m of HIMOTO_MODELS) {
+      const vi = himotoDescription(m, 'vi')
+      expect(vi).not.toMatch(/hóa đơn VAT/i)
+      expect(vi).toContain('hóa đơn giá trị gia tăng')
+    }
+  })
+
+  it('per kind: the licence line, the e-scooter perks, the sport surcharge on the scooters only, the 3-day swap on the Wave only', () => {
+    const en = (slug: string) => himotoDescription(HIMOTO_MODELS.find((m) => m.slug === slug)!, 'en')
+    expect(en('vinfast-evo-200-lite')).toMatch(/No driving licence needed for this one: riders from 16/)
+    expect(en('vinfast-evo-grand')).toMatch(/Bring a driving licence/)
+    expect(en('vinfast-feliz-2025')).toMatch(/Free charging 5 times a month/)
+    expect(en('honda-vision')).not.toMatch(/Free charging/)
+    expect(en('honda-vision')).toMatch(/Sport versions cost 20,000 đ a day more/)
+    expect(en('honda-wave-alpha')).not.toMatch(/Sport versions/)
+    expect(en('honda-wave-alpha')).toMatch(/Swap it within 3 days/)
+    expect(en('honda-air-blade')).not.toMatch(/Swap it within 3 days/)
+  })
+
+  it('rent-to-own: the FAQ\'s day prices, the plan lengths and the deposit rules, nothing about credit checks', () => {
+    const t = himotoOwnDescription('en')
+    expect(t).toContain('6, 9, 12, 18 or 24 months')
+    expect(t).toContain('Honda Wave: 40,000 đ to 70,000 đ')
+    expect(t).toContain('From 2,000,000 đ')
+    expect(HIMOTO_OWN.slug).toBe('rent-to-own')
+    expect(`${t} ${himotoOwnDescription('vi')}`).not.toMatch(/CIC|nợ xấu|nậu xớ|credit/i)
   })
 })

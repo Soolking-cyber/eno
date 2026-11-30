@@ -35,6 +35,8 @@ export const PARTNER_INBOX_HANDLES = [
   'saigoncribs',
   // The motorbike rental partners (owner, 2026-11-22; src/lib/moto-partners.ts): official, chat-only, eno-held logins.
   'theextramile', 'saigonscootercentre',
+  // …and HIMOTO in Hà Nội (owner, 2026-11-30), the same shape.
+  'himoto',
   // The housing agencies (owner, 2026-11-22; src/lib/housing-partners.ts): official, chat-only, eno-held logins.
   'alphahousing', 'housingsaigon',
   // Central Vietnam Realty (owner, 2026-11-23; src/lib/housing-partners.ts): official, chat-only, an eno-held login.

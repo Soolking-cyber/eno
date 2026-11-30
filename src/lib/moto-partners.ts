@@ -8,6 +8,10 @@
  * Blvck (blvck-listing.ts) stays eno's other motorbike partner; the 22 Extra Mile rows the vehicle importer fetched before
  * 2026-11-04 stay retired ('stale', seller vehicle-import-seller-theextramile) — these are new rows on a new storefront.
  *
+ * …and HIMOTO (owner, 2026-11-30: "https://himoto.com.vn/ imort their offerings as a partner all properly with detailed
+ * descriptions and full logos"), the first one in HÀ NỘI: six shops, Honda and VinFast scooters by the day or month, and a
+ * rent-to-own plan. Its section below; its listings are pinned at its Old Quarter shop.
+ *
  * Pure — the I/O is scripts/import-moto-partners.ts.
  *
  * ⛔ EVERY PRICE AND TERM IS THE SHOP'S OWN, READ OFF ITS SITE ON 2026-11-22 (research kept in
@@ -41,7 +45,7 @@ import { usdToVnd } from './honeycomb-listing'
 import { listingMoneyFor } from './taxonomy'
 import { formatMoneyFull } from './vnd'
 
-export type MotoPartnerHandle = 'theextramile' | 'saigonscootercentre'
+export type MotoPartnerHandle = 'theextramile' | 'saigonscootercentre' | 'himoto'
 type Lang = 'en' | 'vi'
 
 const READ_EN = '22 November 2026'
@@ -301,6 +305,244 @@ export function sscDescription(fx: Fx, lang: Lang): string {
   ].join('\n\n')
 }
 
+// ── HIMOTO (HÀ NỘI) ────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+const HIMOTO_READ_EN = '30 November 2026'
+const HIMOTO_READ_VI = '30/11/2026'
+
+/**
+ * One row of HIMOTO's price table (himoto.com.vn/bang-gia-thue-xe-may/, read 2026-11-30): a band of model years, its
+ * deposit, the price A DAY for each total rental length (HIMOTO_DAY_BANDS), and the late fee an hour. The research file
+ * (data.json `tables`, parsed from the page's own HTML by parse.py) must say the same, or the run stops.
+ */
+export type HimotoBand = { years: string; deposit: number; perDay: readonly [number, number, number, number, number, number]; latePerHour: number }
+/** The table's columns: the price a day falls with the TOTAL length of the rental and applies to the whole period. */
+export const HIMOTO_DAY_BANDS = ['1-4', '5-10', '11-14', '15-20', '21-25', '26-30'] as const
+
+const band = (years: string, deposit: number, perDay: HimotoBand['perDay'], latePerHour: number): HimotoBand => ({ years, deposit, perDay, latePerHour })
+
+/** The three tables a listed model uses, keyed as the page heads them. ⛔ "Xe tay côn" (clutch bikes) names no model: no listing. */
+export const HIMOTO_TABLES = {
+  'Xe số': [
+    band('2017-2022', 1_000_000, [130_000, 100_000, 90_000, 80_000, 70_000, 60_000], 18_000),
+    band('2023-2024', 1_000_000, [140_000, 120_000, 110_000, 100_000, 90_000, 80_000], 18_000),
+    band('2025-2026', 1_000_000, [160_000, 140_000, 130_000, 120_000, 110_000, 100_000], 18_000),
+  ],
+  'Xe tay ga': [
+    band('2017-2019', 2_000_000, [160_000, 140_000, 120_000, 110_000, 100_000, 90_000], 20_000),
+    band('2020-2022', 2_000_000, [180_000, 160_000, 140_000, 130_000, 120_000, 110_000], 25_000),
+    band('2023-2024', 2_000_000, [200_000, 180_000, 160_000, 150_000, 140_000, 130_000], 25_000),
+    band('2025-2026', 3_000_000, [230_000, 210_000, 190_000, 180_000, 170_000, 160_000], 25_000),
+  ],
+  'Xe điện': [
+    band('2023-2025', 2_000_000, [200_000, 180_000, 160_000, 150_000, 140_000, 130_000], 25_000),
+    band('2026', 2_000_000, [230_000, 210_000, 190_000, 180_000, 170_000, 160_000], 25_000),
+  ],
+} as const satisfies Record<string, readonly HimotoBand[]>
+export type HimotoTable = keyof typeof HIMOTO_TABLES
+
+export type HimotoModel = {
+  /** externalId `himoto:<slug>` = its research photo folder. */
+  slug: string
+  /** As the price page names it. */
+  name: string
+  table: HimotoTable
+  /** Only the Evo 200 Lite: the shop's FAQ says it needs no licence, from 16. */
+  noLicence?: true
+}
+
+/** The price page's six models, in its order (cheapest first). Its "from – to" range is each table's first column. */
+export const HIMOTO_MODELS: readonly HimotoModel[] = [
+  { slug: 'honda-wave-alpha', name: 'Honda Wave Alpha', table: 'Xe số' },
+  { slug: 'honda-vision', name: 'Honda Vision', table: 'Xe tay ga' },
+  { slug: 'honda-air-blade', name: 'Honda Air Blade', table: 'Xe tay ga' },
+  { slug: 'vinfast-evo-200-lite', name: 'VinFast Evo 200 Lite', table: 'Xe điện', noLicence: true },
+  { slug: 'vinfast-evo-grand', name: 'VinFast Evo Grand', table: 'Xe điện' },
+  { slug: 'vinfast-feliz-2025', name: 'VinFast Feliz 2025', table: 'Xe điện' },
+]
+
+/**
+ * The rent-to-own plan (himoto.com.vn/thue-so-huu/, read 2026-11-30): the price a day the page's FAQ gives for each kind of
+ * bike (indicative, "tùy xe và gói"), the plan lengths, and the deposit's floor.
+ * ⛔ HELD — NOT IMPORTED (commit gate, Opus 2026-11-30): as a `rent` row at 40,000 đ a day it would sort above every real
+ * daily rental in motorbike-rental, while it is a 6–24-month purchase plan with a deposit and an approval step. The text
+ * below is ready; the importer writes it only once the owner picks how it is shown (stageHimotoOwn).
+ */
+export const HIMOTO_OWN = {
+  slug: 'rent-to-own',
+  wave: [40_000, 70_000],
+  vision: [70_000, 100_000],
+  electric: [50_000, 70_000],
+  months: [6, 9, 12, 18, 24],
+  depositFrom: 2_000_000,
+} as const
+
+const himotoFrom = (m: HimotoModel) => HIMOTO_TABLES[m.table][0].perDay[0]
+const himotoTo = (m: HimotoModel) => Math.max(...HIMOTO_TABLES[m.table].map((b) => b.perDay[0]))
+
+/** "130,000 / 140,000 / 160,000 đ": one figure per model-year band, the unit once (on the last, as dong() prints it). */
+function perBand(ns: readonly number[], lang: Lang): string {
+  const bare = (n: number) => dong(n, lang).replace(/\s*[đ₫]$/u, '')
+  return [...ns.slice(0, -1).map(bare), dong(ns[ns.length - 1], lang)].join(' / ')
+}
+
+export function himotoTitle(m: HimotoModel, lang: Lang): string {
+  const en = lang === 'en'
+  if (m.table === 'Xe điện') {
+    return en ? `${m.name} e-scooter rental in Hanoi${m.noLicence ? ' (no licence needed)' : ''}`
+      : `Cho thuê xe máy điện ${m.name} tại Hà Nội${m.noLicence ? ' (không cần bằng lái)' : ''}`
+  }
+  if (m.table === 'Xe tay ga') return en ? `${m.name} scooter rental in Hanoi` : `Cho thuê xe tay ga ${m.name} tại Hà Nội`
+  return en ? `${m.name} motorbike rental in Hanoi` : `Cho thuê xe máy ${m.name} tại Hà Nội`
+}
+
+/** The six shops, by area only (⛔ no street address or phone in a listing text: the storefront carries the head office's). */
+const SHOPS_EN = 'the Old Quarter (Hoàn Kiếm), Mỹ Đình, Đường Láng (Đống Đa), Giáp Bát (Hoàng Mai), Hà Đông and the An Sinh head office (Từ Liêm)'
+const SHOPS_VI = 'Phố Cổ (Hoàn Kiếm), Mỹ Đình, Đường Láng (Đống Đa), Giáp Bát (Hoàng Mai), Hà Đông và trụ sở An Sinh (Từ Liêm)'
+
+/** HIMOTO's rental terms (its policy and how-to-rent pages, read 2026-11-30), one bullet each. */
+function himotoTerms(m: HimotoModel, lang: Lang): string[] {
+  const en = lang === 'en'
+  const ev = m.table === 'Xe điện'
+  return [
+    m.noLicence
+      ? (en ? 'No driving licence needed for this one: riders from 16.' : 'Xe này không cần bằng lái: khách từ 16 tuổi.')
+      : (en ? 'Bring a driving licence for this kind of bike.' : 'Mang theo giấy phép lái xe phù hợp với loại xe.'),
+    en ? 'To book: your basic details for the contract, and the deposit. The contract is made in two copies, one for each side.'
+      : 'Để thuê: thông tin cơ bản để làm hợp đồng và tiền cọc. Hợp đồng lập thành 2 bản, mỗi bên giữ 1 bản.',
+    en ? 'Students and travellers with a return flight ticket pay half the deposit.'
+      : 'Học sinh, sinh viên và khách có vé máy bay khứ hồi được giảm 50% tiền cọc.',
+    en ? 'Each bike comes with 2 helmets and a raincoat; the staff check it with you before you ride off.'
+      : 'Mỗi xe kèm 2 mũ bảo hiểm và 1 áo mưa; nhân viên kiểm tra xe cùng bạn trước khi giao.',
+    en ? `Delivery: the first kilometre free, then ${dong(10_000, 'en')} a km; more at rush hour, in bad weather or outside opening hours (the shop says so first). The bike is delivered once the deposit is paid and your details confirmed.`
+      : `Giao xe tận nơi: 1 km đầu miễn phí, sau đó ${dong(10_000, 'vi')}/km; giờ cao điểm, mưa nắng hoặc ngoài giờ mở cửa có thể cộng thêm (nhân viên báo trước). Chỉ giao xe sau khi đã đặt cọc và thông tin được xác nhận.`,
+    en ? 'Return it at any of the six shops: the deposit comes back on the spot once the bike is checked. Sent back through a courier, the courier fee is yours and the deposit is refunded by bank transfer within 60 minutes of the check.'
+      : 'Trả xe ở bất kỳ điểm nào trong 6 điểm: nhân viên kiểm tra xe và hoàn cọc ngay. Trả qua người giao: phí giao do khách trả, cửa hàng chuyển khoản hoàn cọc trong 60 phút sau khi kiểm tra.',
+    en ? 'The deposit is refunded in full when the bike comes back on time with no damage beyond normal wear. Back early: part of the deposit is kept, as the contract sets. To extend, tell the shop at least a day ahead.'
+      : 'Hoàn 100% tiền cọc khi trả xe đúng hạn, không hư hỏng ngoài hao mòn tự nhiên. Trả xe sớm: tiền cọc được khấu trừ một phần theo hợp đồng. Muốn gia hạn, báo trước ít nhất 1 ngày.',
+    en ? 'Late return is charged by the hour (the table above); more than 8 hours late counts as a day.'
+      : 'Trả xe quá hạn tính phí theo giờ (bảng trên); quá 8 giờ tính thành 1 ngày.',
+    en ? 'Normal wear (tyres, brakes, scratches under 2 cm) costs you nothing. A fault of the bike itself (engine, battery, not starting) is the shop\'s to repair, with a replacement bike if needed (except on long rentals).'
+      : 'Hao mòn tự nhiên (lốp, phanh, xước nhẹ dưới 2 cm): khách không phải bồi thường. Lỗi kỹ thuật của xe (động cơ, ắc quy, chết máy): cửa hàng chịu chi phí sửa, hỗ trợ xe thay thế nếu cần (trừ khách thuê dài ngày).',
+    en ? 'Damage you cause (a fall, a crash, a big scratch, a broken mirror or light, a puncture, flooding) is paid at 100% of the repair invoice; a lost bike or accessory (helmet, raincoat, key) at its full listed value.'
+      : 'Lỗi do khách (đổ xe, va chạm, xước lớn, vỡ gương, đèn, thủng lốp, ngập nước): khách trả 100% chi phí sửa theo hóa đơn. Mất xe, mất phụ kiện (mũ, áo mưa, chìa khóa): bồi thường 100% giá trị theo giá công bố.',
+    en ? 'You answer for traffic fines and accidents during the rental. The bike may not be pawned, lent or sublet. If it breaks down or you have an accident, tell the shop at once and do not repair it yourself.'
+      : 'Khách tự chịu trách nhiệm về vi phạm giao thông, tai nạn trong thời gian thuê. Không cầm cố, thế chấp, cho mượn hoặc cho thuê lại xe. Khi xe hỏng hoặc gặp tai nạn, báo ngay cho cửa hàng, không tự sửa hay thay phụ tùng.',
+    ...(ev
+      ? [en ? `Free charging 5 times a month for VinFast renters, with a ${dong(2_000_000, 'en')} battery deposit. Going far? Swap to a petrol bike for the day.`
+        : `Sạc pin miễn phí 5 lần/tháng cho khách thuê xe điện VinFast, kèm cọc pin ${dong(2_000_000, 'vi')}. Cần đi xa: đổi tạm sang xe xăng trong ngày.`]
+      : [en ? 'Renting by the month: a free oil change and check every month.' : 'Thuê theo tháng: miễn phí thay dầu, kiểm tra xe mỗi tháng.']),
+    ...(m.table === 'Xe số'
+      ? [en ? 'Not happy with it? Swap it within 3 days (newer Waves).' : 'Không hài lòng: đổi xe trong 3 ngày (áp dụng với Wave đời cao).']
+      : []),
+    // ⛔ "hóa đơn VAT" folds to a banned term (publish-guard: invoice trading), so the Vietnamese names the tax in full.
+    en ? 'Pay by bank transfer to the company (preferred) or in cash at the shop; VAT invoices issued. Open 8:00 to 21:00 every day.'
+      : 'Ưu tiên chuyển khoản vào tài khoản công ty; tiền mặt chỉ nhận tại cửa hàng. Có xuất hóa đơn giá trị gia tăng. Mở cửa 8:00 đến 21:00 tất cả các ngày.',
+  ]
+}
+
+export function himotoDescription(m: HimotoModel, lang: Lang): string {
+  const en = lang === 'en'
+  const bands = HIMOTO_TABLES[m.table]
+  const kind = m.table === 'Xe điện'
+    ? (en ? 'a VinFast electric scooter' : 'xe máy điện VinFast')
+    : m.table === 'Xe tay ga' ? (en ? 'an automatic scooter' : 'xe tay ga') : (en ? 'a gear motorbike (xe số)' : 'xe số')
+  const intro = en
+    ? `${m.name} for rent from HIMOTO in Hanoi, by the day or by the month: ${kind}. Pick it up at any of HIMOTO's six shops, ${SHOPS_EN}, and return it at any of them, or have it delivered. Message HIMOTO here on eno with your dates to check availability and book.`
+    : `Cho thuê ${m.name} tại HIMOTO, Hà Nội, theo ngày hoặc theo tháng: ${kind}. Nhận xe ở bất kỳ cửa hàng nào trong 6 điểm của HIMOTO, ${SHOPS_VI}, trả xe ở điểm nào cũng được, hoặc giao xe tận nơi. Nhắn tin cho HIMOTO ngay trên eno kèm ngày thuê để kiểm tra xe và đặt xe.`
+  const lengthLabel = (b: string) => (en ? `From ${b.replace('-', ' to ')} days` : `Thuê ${b} ngày`)
+  const table = [
+    `${en ? 'Model years' : 'Đời xe'}: ${bands.map((b) => b.years).join(' / ')}`,
+    ...HIMOTO_DAY_BANDS.map((b, i) => `${lengthLabel(b)}: ${perBand(bands.map((x) => x.perDay[i]), lang)}`),
+    `${en ? 'Deposit' : 'Tiền cọc'}: ${perBand(bands.map((x) => x.deposit), lang)}`,
+    `${en ? 'Late fee per hour' : 'Phí quá hạn mỗi giờ'}: ${perBand(bands.map((x) => x.latePerHour), lang)}`,
+  ]
+  const notes = [
+    en ? 'The price a day depends on the total length of the rental and applies to the whole period: from 5 days it is already cheaper than renting day by day. The newer the bike, the higher the price; the shop confirms the exact bike and price before you book. Weekends and public holidays may cost more.'
+      : 'Giá mỗi ngày tính theo tổng số ngày thuê, áp cho cả kỳ: thuê từ 5 ngày đã rẻ hơn thuê lẻ. Đời xe càng mới giá càng cao; nhân viên báo giá đúng chiếc xe trước khi đặt. Ngày lễ, cuối tuần giá có thể cộng thêm.',
+    ...(m.table === 'Xe tay ga' ? [en ? `Sport versions cost ${dong(20_000, 'en')} a day more.` : `Dòng xe sport tăng thêm ${dong(20_000, 'vi')}/xe so với dòng xe thường.`] : []),
+  ]
+  return [
+    intro,
+    section(en ? 'Price a day, by rental length' : 'Giá thuê mỗi ngày theo số ngày thuê', [...table, '', ...notes]),
+    section(en ? 'To rent' : 'Điều kiện thuê', bullets(himotoTerms(m, lang))),
+    en ? `Prices and terms as HIMOTO publishes them, read ${HIMOTO_READ_EN}; indicative, the shop confirms the price for your bike and dates.`
+      : `Giá và điều kiện theo HIMOTO công bố, cập nhật ${HIMOTO_READ_VI}; giá tham khảo, nhân viên báo giá chính xác theo xe và ngày thuê.`,
+  ].join('\n\n')
+}
+
+export function himotoOwnTitle(lang: Lang): string {
+  return lang === 'en' ? 'Rent-to-own motorbike in Hanoi: Honda Wave, Vision or VinFast electric (6 to 24 months)'
+    : 'Thuê sở hữu xe máy tại Hà Nội: Honda Wave, Vision hoặc xe điện VinFast (6 đến 24 tháng)'
+}
+
+export function himotoOwnDescription(lang: Lang): string {
+  const en = lang === 'en'
+  const o = HIMOTO_OWN
+  const range = ([a, b]: readonly number[]) => (en ? `${dong(a, 'en')} to ${dong(b, 'en')}` : `${dong(a, 'vi')} đến ${dong(b, 'vi')}`)
+  const months = en ? `${o.months.slice(0, -1).join(', ')} or ${o.months.at(-1)} months` : `${o.months.slice(0, -1).join(', ')} hoặc ${o.months.at(-1)} tháng`
+  return [
+    en ? `HIMOTO's rent-to-own plan in Hanoi: pay by the day, the week or the month for ${months}, and once the whole plan is paid on time the bike is yours, with nothing more to pay for it. For people who need their own bike to get to work or to drive for a delivery or ride app. Message HIMOTO here on eno with the bike you want; you can book a visit to see it at one of their six shops.`
+      : `Gói thuê sở hữu của HIMOTO tại Hà Nội: đóng theo ngày, tuần hoặc tháng trong ${months}, đóng đủ gói, đúng hạn là xe thuộc về bạn, không phải trả thêm tiền mua xe. Dành cho người cần xe riêng để đi làm, chạy dịch vụ. Nhắn tin cho HIMOTO ngay trên eno kèm mẫu xe bạn muốn; có thể hẹn ngày qua xem xe tại một trong 6 cửa hàng.`,
+    section(en ? 'Price a day (indicative)' : 'Giá mỗi ngày (tham khảo)', [
+      `Honda Wave: ${range(o.wave)}`,
+      `Honda Vision: ${range(o.vision)}`,
+      `${en ? 'Electric' : 'Xe điện'} VinFast: ${range(o.electric)}`,
+      '',
+      en ? 'The price depends on the bike and the plan; the deposit is separate.' : 'Giá tùy xe và gói; tiền cọc tính riêng.',
+    ]),
+    section(en ? 'Deposit' : 'Tiền cọc', bullets([
+      en ? `From ${dong(o.depositFrom, 'en')}; more for a more expensive bike.` : `Từ ${dong(o.depositFrom, 'vi')}; xe giá cao hơn thì cọc nhiều hơn.`,
+      en ? `${dong(o.depositFrom, 'en')} of it counts toward buying the bike. The rest comes back when you finish the plan or buy the bike early with every payment on time; a late payment loses that part.`
+        : `${dong(o.depositFrom, 'vi')} trong cọc được tính vào tiền mua xe. Phần cọc còn lại được hoàn khi bạn xong gói hoặc mua lại xe và đóng đúng hạn; có kỳ chậm quá hạn thì mất phần này.`,
+      en ? 'Hand the bike back midway without buying it, or have it taken back for breaking the contract, and the deposit is lost.'
+        : 'Trả xe giữa chừng mà không mua, hoặc xe bị thu hồi do vi phạm hợp đồng, thì mất cọc.',
+    ])),
+    section(en ? 'Included' : 'Quyền lợi', bullets([
+      en ? 'Petrol bikes (Wave, Vision, Air Blade): a free oil change every month and 10% off repairs at the six shops. Buy the bike at any time.'
+        : 'Xe xăng (Wave, Vision, Air Blade): thay dầu miễn phí mỗi tháng, giảm 10% sửa chữa tại 6 cơ sở. Mua lại xe bất cứ lúc nào.',
+      en ? 'Electric bikes (Evo, Feliz): free charging at the six shops, 30 free battery swaps a month, regular checks and 10% off repairs, a petrol bike for long trips, and free Green SM sign-up. On the 24-month plan the company helps transfer the registration to you.'
+        : 'Xe điện (Evo, Feliz): sạc miễn phí tại 6 cơ sở, đổi pin miễn phí 30 lần/tháng, kiểm tra định kỳ, giảm 10% sửa chữa, đi xa thì đổi sang xe xăng, đăng ký Green SM miễn phí. Gói 24 tháng: công ty hỗ trợ sang tên.',
+    ])),
+    section(en ? 'How it works' : 'Cách thuê', bullets([
+      en ? 'Leave your details and pick a day to see the bike. If your application is approved, you sign the contract and take the bike.'
+        : 'Để lại thông tin và chọn ngày qua xem xe. Hồ sơ được duyệt thì ký hợp đồng và nhận xe.',
+      en ? 'Pay by the day, the week or the month, whichever suits you.' : 'Đóng theo ngày, tuần hoặc tháng, cách nào tiện thì chọn.',
+    ])),
+    en ? `Prices and terms as HIMOTO publishes them, read ${HIMOTO_READ_EN}.` : `Giá và điều kiện theo HIMOTO công bố, cập nhật ${HIMOTO_READ_VI}.`,
+  ].join('\n\n')
+}
+
+/** What HIMOTO's research file says (data.json, parsed from its own pages by parse.py). */
+export type HimotoResearch = {
+  tables?: Record<string, { years: string; deposit: number; perDay: number[]; latePerHour: number }[]>
+  models?: { name: string; from: number; to: number }[]
+  ownership?: { wave: number[]; vision: number[]; electric: number[]; months: number[]; depositFrom: number | null }
+}
+
+/**
+ * Why HIMOTO's listings cannot be written from this read of the research, or null: every table this module prints must be
+ * the page's own, each model's "from – to" must be its table's first column, and the rent-to-own figures the FAQ's.
+ */
+export function himotoResearchProblem(r: HimotoResearch | undefined): string | null {
+  if (!r?.tables || !r.models || !r.ownership) return 'himoto: the research file has no tables, models or ownership'
+  for (const [name, bands] of Object.entries(HIMOTO_TABLES)) {
+    if (JSON.stringify(r.tables[name]) !== JSON.stringify(bands)) return `himoto: the "${name}" table — the research says ${JSON.stringify(r.tables[name] ?? null)}, this module says ${JSON.stringify(bands)}`
+  }
+  if (r.models.length !== HIMOTO_MODELS.length) return `himoto: the price page lists ${r.models.length} models, this module ${HIMOTO_MODELS.length}`
+  for (const m of HIMOTO_MODELS) {
+    const found = r.models.find((x) => x.name === m.name)
+    if (!found) return `himoto: ${m.name} is not on the price page`
+    if (found.from !== himotoFrom(m) || found.to !== himotoTo(m)) return `himoto: ${m.name} is ${found.from}–${found.to} a day on the page, ${himotoFrom(m)}–${himotoTo(m)} in its table`
+  }
+  const o = r.ownership
+  const mine = { wave: [...HIMOTO_OWN.wave], vision: [...HIMOTO_OWN.vision], electric: [...HIMOTO_OWN.electric], months: [...HIMOTO_OWN.months], depositFrom: HIMOTO_OWN.depositFrom }
+  if (JSON.stringify({ wave: o.wave, vision: o.vision, electric: o.electric, months: o.months, depositFrom: o.depositFrom }) !== JSON.stringify(mine)) {
+    return `himoto: rent-to-own — the research says ${JSON.stringify(o)}, this module says ${JSON.stringify(mine)}`
+  }
+  return null
+}
+
 // ── THE PARTNERS AND THEIR ROWS ────────────────────────────────────────────────────────────────────────────────────────────
 
 export type MotoPartner = {
@@ -310,6 +552,8 @@ export type MotoPartner = {
   email: string
   /** The storefront's address (Seller.location), as the shop's site prints it. Never in a listing text. */
   address: string
+  /** Where its listings are: the city (as eno's rows spell it) and district of the pin below. */
+  city: 'Hồ Chí Minh' | 'Hà Nội'
   district: string
   /** Street level (photon.komoot.io, read 2026-11-22), not a survey mark. */
   pin: { lat: number; lng: number }
@@ -323,6 +567,7 @@ export const MOTO_PARTNERS: readonly MotoPartner[] = [
     name: 'The Extra Mile',
     email: 'support+theextramile@eno.vn',
     address: 'LK 3-8 Saigon Mystery Villas, 2 Đường N1, Phường Bình Trưng Tây, Thành phố Thủ Đức, Thành phố Hồ Chí Minh',
+    city: 'Hồ Chí Minh',
     district: 'Quận 2',
     // Đường N1-2 in the Saigon Mystery Villas compound, Bình Trưng (photon) — the street their shop sign names.
     pin: { lat: 10.77855, lng: 106.75063 },
@@ -333,10 +578,24 @@ export const MOTO_PARTNERS: readonly MotoPartner[] = [
     name: 'Saigon Scooter Centre',
     email: 'support+saigonscootercentre@eno.vn',
     address: '89 Trịnh Khắc Lập, Khu phố 1, Phường Thạnh Mỹ Lợi, Thành phố Thủ Đức, Thành phố Hồ Chí Minh',
+    city: 'Hồ Chí Minh',
     district: 'Quận 2',
     // Trịnh Khắc Lập street, Cát Lái (formerly Thạnh Mỹ Lợi).
     pin: { lat: 10.78071, lng: 106.75804 },
     research: 'ssc',
+  },
+  {
+    handle: 'himoto',
+    name: 'HIMOTO',
+    email: 'support+himoto@eno.vn',
+    // Its head office, as every page's footer prints it ("Trụ sở chính"). Its listings are pinned at the Old Quarter shop.
+    address: 'BT1-01 Khu đô thị An Sinh, phường Từ Liêm, Hà Nội',
+    city: 'Hà Nội',
+    district: 'Hoàn Kiếm',
+    // Phố Hàng Bút, Hoàn Kiếm (photon, read 2026-11-30): its Old Quarter shop, one of its six pick-up points.
+    pin: { lat: 21.03497, lng: 105.84783 },
+    // ~/eno-moto-partners-2026-11-22/himoto → ~/eno-himoto-partner-2026-11-30 (data.json, photos/, photo-verdicts.json, raw/).
+    research: 'himoto',
   },
 ]
 
@@ -380,7 +639,7 @@ function row(p: MotoPartner, o: {
     description: o.description, descriptionVi: o.descriptionVi,
     price: o.price, priceUnit: unit.priceUnit, currency: '₫', negotiable: false,
     listingType: 'rent', subcategorySlug: o.subcategorySlug,
-    city: 'Hồ Chí Minh', district: p.district, location: `${p.district}, Hồ Chí Minh`, ...p.pin,
+    city: p.city, district: p.district, location: `${p.district}, ${p.city}`, ...p.pin,
     attributes: JSON.stringify(attrs),
     facetTokens: buildFacetTokens({ rentalPeriod: o.periods }),
     searchText: buildSearchText([o.title, o.titleVi, p.name, p.district, ...o.words]),
@@ -411,6 +670,33 @@ export function stageSscListing(fx: Fx): MotoPartnerRow {
     price: usdToVnd(SSC_SCOOTERS[0].perDayUsd, fx.vndPerUsd), period: 'daily', periods: ['daily'],
     subcategorySlug: 'motorbike-rental', transmission: null,
     words: [...SSC_SCOOTERS.map((s) => s.name), 'vespa lambretta classic scooter thuê xe máy xe tay ga motorbike rental'],
+  })
+}
+
+/** One HIMOTO model's listing row: priced at its cheapest day (oldest model years, 1–4 days), as the shop's own "from". */
+export function stageHimotoModel(m: HimotoModel): MotoPartnerRow {
+  const p = motoPartner('himoto')!
+  const ev = m.table === 'Xe điện'
+  return row(p, {
+    slug: m.slug, title: himotoTitle(m, 'en'), titleVi: himotoTitle(m, 'vi'),
+    description: himotoDescription(m, 'en'), descriptionVi: himotoDescription(m, 'vi'),
+    price: himotoFrom(m), period: 'daily', periods: ['daily', 'monthly'],
+    subcategorySlug: ev ? 'ebike-rental' : 'motorbike-rental',
+    // A Wave is a gear bike (xe số); the scooters and the e-scooters are twist-and-go.
+    transmission: m.table === 'Xe số' ? 'manual' : 'automatic',
+    words: [m.name, 'Hanoi Hà Nội Hoàn Kiếm phố cổ old quarter', ev ? 'thuê xe điện e-scooter electric rental' : 'thuê xe máy motorbike scooter rental', ...(m.noLicence ? ['không cần bằng lái no licence'] : [])],
+  })
+}
+
+/** HIMOTO's rent-to-own listing: priced at the cheapest day its FAQ gives (a Wave). */
+export function stageHimotoOwn(): MotoPartnerRow {
+  const p = motoPartner('himoto')!
+  return row(p, {
+    slug: HIMOTO_OWN.slug, title: himotoOwnTitle('en'), titleVi: himotoOwnTitle('vi'),
+    description: himotoOwnDescription('en'), descriptionVi: himotoOwnDescription('vi'),
+    price: HIMOTO_OWN.wave[0], period: 'daily', periods: ['daily'],
+    subcategorySlug: 'motorbike-rental', transmission: null,
+    words: ['thuê sở hữu thuê mua rent to own lease Honda Wave Vision VinFast Evo Feliz', 'Hanoi Hà Nội xe máy motorbike'],
   })
 }
 

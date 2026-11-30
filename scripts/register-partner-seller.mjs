@@ -335,6 +335,21 @@ const PARTNERS = {
     avatarColor: '#111111',
     dailyReminderOptIn: false,
   },
+  // ── MOTORBIKE RENTAL IN HÀ NỘI (owner, 2026-11-30: "https://himoto.com.vn/ imort their offerings as a partner all properly
+  // with detailed descriptions and full logos"). An eno-held login like the other motorbike partners; scripts/import-moto-
+  // partners.ts writes its six models and its rent-to-own plan once (src/lib/moto-partners.ts).
+  himoto: {
+    email: 'support+himoto@eno.vn',
+    handle: 'himoto',
+    name: 'HIMOTO',
+    // Every page's footer, as printed: "Công ty Cổ phần Thương mại Dịch vụ Himoto Việt Nam" (read 2026-11-30; no tax code printed).
+    legalName: 'Công ty Cổ phần Thương mại Dịch vụ Himoto Việt Nam',
+    bio: 'Motorbike rental in Hanoi since 2022, with six shops (Old Quarter, Mỹ Đình, Đường Láng, Giáp Bát, Hà Đông and the An Sinh head office) and nearly 500 bikes: Honda Wave, Vision and Air Blade, VinFast electric scooters, by the day or the month, delivered to you or picked up at any shop, plus rent-to-own plans. Message HIMOTO here on eno to check a bike and book. eno introduces HIMOTO; the rental contract is with them.',
+    avatarUrl: null,
+    // The red of its square logo.
+    avatarColor: '#E3141B',
+    dailyReminderOptIn: false,
+  },
   // ── HOME INTERNET (owner, 2026-11-27: "let's import next partner services" — FPT's price sheet and service doc). An eno-held
   // login like the other partners: customers chat here, eno's staff answer in the admin partner inbox and hand the lead to
   // FPT. scripts/import-fpt-internet.ts writes its nine plan listings once (src/lib/fpt-internet-partner.ts).

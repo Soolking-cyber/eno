@@ -19,6 +19,8 @@
  *     cars[src].pageUrl for each car(src, slug) in src/lib/car-partners.ts;
  *   · Saigon Cribs: ~/eno-saigoncribs-2026-11-18/data.json [{ id, url }], keyed saigoncribsExternalId(id);
  *   · The Extra Mile: theextramile.co/motorbikes/<slug>/ — only when raw/bike-urls.txt lists that exact address;
+ *   · HIMOTO: its price page (/bang-gia-thue-xe-may/) for each model, where its table was read; /thue-so-huu/ for the
+ *     rent-to-own plan (src/lib/moto-partners.ts HIMOTO_MODELS, HIMOTO_OWN);
  *   · HAGA Smartech: ~/eno-haga-partner-2026-11-25/data.json records[].url for a used device; its repair list
  *     (/dich-vu-sua-chua/) for a grouped repair listing;
  *   · FPT Telecom: no research to read — every listing is one of its plans, so each takes its `home`, FPT's home-internet
@@ -37,7 +39,7 @@ import { CAR_PARTNERS } from '../src/lib/car-partners'
 import { journalDirProblem } from '../src/lib/honeycomb-listing'
 import { HOUSING_PARTNERS, housingExternalId } from '../src/lib/housing-partners'
 import { HAGA, HAGA_EXTERNAL_PREFIX, SERVICE_GROUPS } from '../src/lib/haga-partner'
-import { EXTRA_MILE_BIKES } from '../src/lib/moto-partners'
+import { EXTRA_MILE_BIKES, HIMOTO_MODELS, HIMOTO_OWN } from '../src/lib/moto-partners'
 import { PARTNER_SOURCES, partnerSourceUrlOk } from '../src/lib/partner-source-link'
 import { saigoncribsExternalId } from '../src/lib/saigoncribs-listing'
 
@@ -85,6 +87,11 @@ function researchPages(): Map<string, Map<string, string>> {
     const d = readJson(join(H, 'eno-haga-partner-2026-11-25', 'data.json')) as { records?: { slug: string; url: string; kind: string }[] }
     for (const r of d.records ?? []) if (r.kind === 'used') put('hagasmartech', `${HAGA_EXTERNAL_PREFIX}${r.slug.replace(/\.html$/, '')}`, r.url)
     for (const g of SERVICE_GROUPS) put('hagasmartech', `${HAGA_EXTERNAL_PREFIX}service-${g.key}`, `${HAGA.site}/dich-vu-sua-chua/`)
+  }
+  if (wanted.includes('himoto')) {
+    for (const m of HIMOTO_MODELS) put('himoto', `himoto:${m.slug}`, 'https://himoto.com.vn/bang-gia-thue-xe-may/')
+    // The rent-to-own plan, once the owner releases it (moto-partners.ts HIMOTO_OWN); no row has this id until then.
+    put('himoto', `himoto:${HIMOTO_OWN.slug}`, 'https://himoto.com.vn/thue-so-huu/')
   }
   if (wanted.includes('theextramile')) {
     const listed = new Set(readFileSync(join(H, 'eno-moto-partners-2026-11-22', 'extramile', 'raw', 'bike-urls.txt'), 'utf8').split('\n').map((l) => l.trim()).filter(Boolean))

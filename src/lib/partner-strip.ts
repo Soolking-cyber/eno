@@ -88,6 +88,10 @@ export const PARTNER_STRIP: readonly StripPartner[] = [
   // the side stripes cut back to the mark.
   { handle: 'theextramile', name: 'The Extra Mile', logo: { src: '/partners/theextramile.webp', width: 151, height: 96 }, label: { en: 'Motorbikes', vi: 'Xe máy' }, size: 'square' },
   { handle: 'saigonscootercentre', name: 'Saigon Scooter Centre', logo: { src: '/partners/saigonscootercentre.webp', width: 166, height: 96 }, label: { en: 'Scooters', vi: 'Xe tay ga' }, size: 'square', dark: true },
+  // HIMOTO (owner, 2026-11-30; Hà Nội; src/lib/moto-partners.ts): its own trang-chu-moi/img/logo.png, the red HiMOTO box whole
+  // (owner: "full logos") — not trimmed to the lettering, which would cut the box's own margin — its corners rounded as its
+  // own header shows it (border-radius 6px at 40px tall).
+  { handle: 'himoto', name: 'HIMOTO', logo: { src: '/partners/himoto.webp', width: 301, height: 96 }, label: { en: 'Motorbikes', vi: 'Xe máy' }, size: 'wide' },
   // The housing agencies (owner, 2026-11-22; src/lib/housing-partners.ts): Alpha Housing's im_logo_alpha.svg and Housing
   // Saigon's logo.png (housingsgn.com/wp-content/uploads/2023/11/), each trimmed to its artwork.
   { handle: 'alphahousing', name: 'Alpha Housing', logo: { src: '/partners/alphahousing.webp', width: 305, height: 96 }, label: { en: 'Homes', vi: 'Nhà ở' }, size: 'wide' },
