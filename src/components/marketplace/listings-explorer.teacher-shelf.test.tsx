@@ -519,6 +519,22 @@ describe('a tap on the shelf', () => {
  * between blocks: the feed footer's own when it is last, its bottom one when rows follow). jsdom draws no CSS; this pins
  * the structure those rules read.
  */
+/**
+ * ⚡ "Browse everything" renders its page in a transition (INP, round 3, 2026-11-30), so the button is still there until that
+ * commits. ⛔ A double tap must add ONE page, not two (commit gate): the second tap is ignored.
+ */
+describe('Browse everything (INP)', () => {
+  it('a double tap pages once', async () => {
+    mount(newClient())
+    const btn = screen.getByRole('button', { name: 'Browse everything' })
+    act(() => { btn.click(); btn.click() })
+    await waitFor(() => expect(listingsRequests().some((u) => u.searchParams.get('offset') === '12')).toBe(true))
+    await new Promise((r) => setTimeout(r, 50))
+    expect(listingsRequests().some((u) => u.searchParams.get('offset') === '24')).toBe(false)
+  })
+
+})
+
 describe('signed in (no guest capture row)', () => {
   it('the shelf is the grid\'s last row until "Browse everything"; page two\'s cards then follow it', async () => {
     h.auth.user = { id: 'u1' }

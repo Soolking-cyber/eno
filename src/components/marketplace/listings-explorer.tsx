@@ -6721,7 +6721,17 @@ export function ListingsExplorer({
                       <Button
                         variant="bare"
                         size="none"
-                        onClick={() => { prefetchNextPage(); setPage((p) => p + 1); setFeedUnlocked(true) }}
+                        // ⚡ INP (phone speed round 3, 2026-11-30: 336–368 ms to the next paint at 4× CPU, live and local): the two setStates
+                        // were urgent and redrew the explorer (~140 ms in one piece) before the tap could paint. They render in a transition
+                        // now (web.dev optimize-inp: only the response in the handler). The prefetch stays first: it warms page+1's own key,
+                        // which no observer here watches, so it renders nothing. ⛔ ONE TAP, ONE PAGE (commit gate): until the transition
+                        // commits the button is still there, so the update is idempotent — the page ON SCREEN plus one, never `p + 1` — and a
+                        // second tap before the commit asks for the same page. No flag or timer to go stale.
+                        onClick={() => {
+                          prefetchNextPage()
+                          const target = page + 1
+                          startTransition(() => { setPage((p) => Math.max(p, target)); setFeedUnlocked(true) })
+                        }}
                         className="w-full rounded-xl border border-line-strong px-6 py-3 text-sm font-bold text-foreground transition-colors hover:bg-muted sm:w-auto sm:min-w-64 sm:px-10"
                       >
                         {tr('Browse everything', 'Xem tất cả tin đăng')}

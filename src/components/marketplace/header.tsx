@@ -5,7 +5,7 @@ import { categoryHasMap } from './map-pin-rows'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { usePathname, useRouter } from 'next/navigation'
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { startTransition, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { User, Search, MapPin, Map, Clock, X, ChevronLeftIcon, LayoutGrid, Heart } from '@/components/ui/icons'
 import { useLanguage } from '@/context/language-context'
 import { preloadSignIn, useAuth } from '@/context/auth-context'
@@ -295,10 +295,24 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
   const openSuggestions = () => {
     // Only strings: the stored list is unvalidated JSON (use-search-box.ts), and these become rows.
     const recent = readRecentSearches()
-    setRecentSearches(Array.isArray(recent) ? recent.filter((t): t is string => typeof t === 'string') : [])
-    setRecentLocations(readRecentLocations() ?? [])
-    setShowSuggestions(true)
+    // ⚡ INP (phone speed round 3, 2026-11-30, measured at 4× CPU on the phone home, live and local alike): a tap on the search
+    // field took 400–460 ms to its next paint — the focus ran this as a SYNC update, the whole header and the panel in one
+    // ~300+ ms render, and the tap's click waited behind it. In a transition the focus (and the keyboard) paints at once and the
+    // panel renders time-sliced right after (web.dev optimize-inp: "only the render-critical update in the handler").
+    startTransition(() => {
+      setRecentSearches(Array.isArray(recent) ? recent.filter((t): t is string => typeof t === 'string') : [])
+      setRecentLocations(readRecentLocations() ?? [])
+      setShowSuggestions(true)
+    })
   }
+
+  // The panel opens in a transition (openSuggestions): if focus left the search before it committed (a tap elsewhere within the
+  // render), the close handlers were not listening yet — so a panel that commits around a field no longer focused closes again.
+  useEffect(() => {
+    if (!showSuggestions) return
+    const a = document.activeElement
+    if (a?.id !== HEADER_SEARCH_INPUT_ID && !(a && searchFormRef.current?.contains(a))) setShowSuggestions(false)
+  }, [showSuggestions])
 
   // ⛔ A TAP ON THE SEARCH BEFORE HYDRATION (2026-11-25, found by e2e chrome-phone:91, 1 run in 12 on prod): the browser focuses
   // the field natively, but `onFocus` is not attached yet and a focus is never replayed, so the search stayed closed around a
