@@ -181,6 +181,13 @@ declare -A SCHED=(
   # payment outcome was lost. Does nothing until X402_PAY_TO is in the container. Enabled by hand AFTER the deploy that ships
   # the route and scripts/listing-ad-ddl.mjs (`systemctl enable --now eno-cron-ads-reconcile.timer`).
   [ads-reconcile]="*-*-* *:00/10:40 UTC"
+  # eno Trading's green-coffee prices from the supplier's Notion sheet, +10% (owner 2026-11-30 — src/lib/coffee-sync.ts,
+  # src/app/api/cron/coffee-prices/route.ts): 01:05 and 08:05 UTC = 08:05 and 15:05 ICT — the morning puts the day's sheet
+  # price on the site, the afternoon catches a sheet updated after 08:05 (a run that finds nothing new writes nothing). Reaches OUT to vietthienb2b.notion.site once; writes only the 16 pinned lots' prices, through the app's edit
+  # path (PriceChange rows for the price chart, the price-drop pipeline — a drop can bell and push the lot's savers). A sheet
+  # that does not load or does not parse changes nothing (502). POLICY: enabled by hand after the deploy that ships the
+  # route, once `?dry=1` has been read (`systemctl enable --now eno-cron-coffee-prices.timer`).
+  [coffee-prices]="*-*-* 01,08:05:00 UTC"
 )
 # ⚠️ affiliate-prices reaches OUT to api.accesstrade.vn and can run for minutes. It writes only price/affiliateUrl
 # on imported rows and emails nobody — never on a hidden row (prices land on active|sold, restores take sold only).
@@ -286,7 +293,7 @@ in_list(){ local x=$1 j; shift; for j in "$@"; do [ "$j" = "$x" ] && return 0; d
 #   systemctl enable --now eno-cron-trustpilot-invite.timer
 # teacher-schools-ask (2026-11-20): POLICY — it messages and emails real teachers; enable after its dry run:
 #   systemctl enable --now eno-cron-teacher-schools-ask.timer
-POLICY=(business-verification-retention school-awards teacher-message-emails affiliate-prices affiliate-crawl new-apple partner-stock teacher-job-dms job-dms-invite calls-sweep classroom-sweep listing-photos trustpilot-invite teacher-schools-ask)
+POLICY=(coffee-prices business-verification-retention school-awards teacher-message-emails affiliate-prices affiliate-crawl new-apple partner-stock teacher-job-dms job-dms-invite calls-sweep classroom-sweep listing-photos trustpilot-invite teacher-schools-ask)
 
 # ⚠️ ONE JOB ONLY: `ENO_CRON_ONLY=<job> bash install-cron-timers.sh` writes, reloads and enables just
 # that job's units (if it is in SAFE) and leaves every other unit as it is. A full re-run DISABLES the
