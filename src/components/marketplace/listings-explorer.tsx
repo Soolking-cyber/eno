@@ -5680,8 +5680,16 @@ export function ListingsExplorer({
               <ForYouRail initial={initialTrending} look="lane" lead={phoneTrendingSeeded} lcpMedia={PHONE_MEDIA} liveMedia={PHONE_MEDIA} />
               {/* `onDrawn` + `liveMedia`: an old ISR answer is checked once a lane's cards are drawn, on a phone only (the block is
                   display:none from sm, where the shelves under the feed ask instead) — useFreshCategoryLanes above. */}
+              {/* ⚡ THE PHONE'S FIRST PAINT WAITS FOR THIS MARKER, NOT FOR #results ((home)/layout.tsx, phone LCP round 2026-11-30):
+                  Trending + the first product lane are the whole first screen at 390-412 px; #results sits ~3,800 px down, behind
+                  ~400 elements of later lanes, and holding the paint for them cost 100-150 ms (local) of a paint PSI saw at 1.36 s.
+                  After the first product lane, or straight after Trending when there is none. Static, the same on both renders. */}
+              {productLanes.length === 0 && <span id="home-first-screen-end" hidden />}
               {productLanes.map(({ cat, items, slug, lost }, i) => (
-                <CategoryLane key={slug} cat={cat} listings={items} onCategory={onRailCategory} look="lane" lead={i === 0 && !phoneTrendingSeeded} initialShow={i === 0} onDrawn={checkCategoryLanes} liveMedia={PHONE_MEDIA} lost={lost} />
+                <Fragment key={slug}>
+                  <CategoryLane cat={cat} listings={items} onCategory={onRailCategory} look="lane" lead={i === 0 && !phoneTrendingSeeded} initialShow={i === 0} onDrawn={checkCategoryLanes} liveMedia={PHONE_MEDIA} lost={lost} />
+                  {i === 0 && <span id="home-first-screen-end" hidden />}
+                </Fragment>
               ))}
               <PartnerStrip placement="feed" />
               <BusinessRail initial={dedupedBusinesses} look="lane" />

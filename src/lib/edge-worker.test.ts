@@ -1235,16 +1235,17 @@ describe('edge Worker — chunks start at the first paint', () => {
 
   describe('the loader', () => {
     type Tag = { src: string; async: boolean }
-    type Hooks = { paint?: (l: { getEntries: () => unknown[] }) => void; ready?: () => void; timers: Array<[() => void, number]>; added: string[]; tags: Tag[] }
+    type Hooks = { paint?: (l: { getEntries: () => unknown[] }) => void; ready?: () => void; timers: Array<[() => void, number]>; frames: Array<() => void>; added: string[]; tags: Tag[] }
     const A = ['/_next/static/chunks/a.js', '/_next/static/chunks/b.js']
-    const run = async (opts: { present?: string[]; noObserver?: boolean } = {}) => {
-      const hooks: Hooks = { timers: [], added: [], tags: [] }
+    const run = async (opts: { present?: string[]; noObserver?: boolean; visibility?: 'visible' | 'hidden' } = {}) => {
+      const hooks: Hooks = { timers: [], added: [], tags: [], frames: [] }
       const present = new Set(opts.present ?? [])
       const document = {
         querySelector: (sel: string) => (present.has(/src="([^"]+)"/.exec(sel)![1]) ? {} : null),
         createElement: () => ({ src: '', async: false }),
         head: { appendChild: (e: Tag) => { hooks.added.push(e.src); hooks.tags.push(e); present.add(e.src) } },
         addEventListener: (_: string, f: () => void) => { hooks.ready = f },
+        visibilityState: opts.visibility,
       }
       class Observer {
         constructor(f: Hooks['paint']) {
@@ -1256,7 +1257,7 @@ describe('edge Worker — chunks start at the first paint', () => {
       h.respond = () => ({ html: page() })
       h.store = new Map()
       const code = loaderOf(await (await call(ADAPTIVE)).text())!
-      new Function('document', 'PerformanceObserver', 'setTimeout', code)(document, Observer, (f: () => void, ms: number) => { hooks.timers.push([f, ms]) })
+      new Function('document', 'PerformanceObserver', 'setTimeout', 'requestAnimationFrame', code)(document, Observer, (f: () => void, ms: number) => { hooks.timers.push([f, ms]) }, (f: () => void) => { hooks.frames.push(f) })
       return hooks
     }
 
@@ -1278,6 +1279,27 @@ describe('edge Worker — chunks start at the first paint', () => {
       const hooks = await run()
       hooks.ready!()
       expect(hooks.added).toEqual([])
+      hooks.timers.at(-1)![0]()
+      expect(hooks.added).toEqual(A)
+    })
+
+    // ⛔ PSI's phone run (2026-11-30): the document parsed before the first frame, the chunks started at DCL and took the main
+    // thread until 1,359 ms. A visible tab waits for its next frame, then a task; only a hidden one starts at DCL itself.
+    it('a VISIBLE tab at DOMContentLoaded waits for its next frame, then a task — never before', async () => {
+      const hooks = await run({ visibility: 'visible' })
+      hooks.ready!()
+      expect([hooks.added, hooks.frames.length, hooks.timers.length]).toEqual([[], 1, 1]) // only the 2.5 s backstop so far
+      hooks.frames[0]()
+      expect(hooks.added).toEqual([])
+      expect(hooks.timers.at(-1)![1]).toBe(0)
+      hooks.timers.at(-1)![0]()
+      expect(hooks.added).toEqual(A)
+    })
+
+    it('a HIDDEN tab (background, prerender) starts at DOMContentLoaded, with no frame to wait for', async () => {
+      const hooks = await run({ visibility: 'hidden' })
+      hooks.ready!()
+      expect(hooks.frames).toEqual([])
       hooks.timers.at(-1)![0]()
       expect(hooks.added).toEqual(A)
     })
