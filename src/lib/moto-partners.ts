@@ -364,9 +364,10 @@ export const HIMOTO_MODELS: readonly HimotoModel[] = [
 /**
  * The rent-to-own plan (himoto.com.vn/thue-so-huu/, read 2026-11-30): the price a day the page's FAQ gives for each kind of
  * bike (indicative, "tùy xe và gói"), the plan lengths, and the deposit's floor.
- * ⛔ HELD — NOT IMPORTED (commit gate, Opus 2026-11-30): as a `rent` row at 40,000 đ a day it would sort above every real
- * daily rental in motorbike-rental, while it is a 6–24-month purchase plan with a deposit and an approval step. The text
- * below is ready; the importer writes it only once the owner picks how it is shown (stageHimotoOwn).
+ * ⛔ PRICED BY THE MONTH, NOT THE DAY (commit gate, Opus 2026-11-30; owner: "show it with recommended way"): as a `rent` row
+ * at 40,000 đ a day it sorted above every real daily rental (feed-query.ts sorts on the raw price, whatever its unit), while
+ * it is a 6–24-month plan with a deposit and an approval step. So its card shows the cheapest plan's 30 days (a Wave at
+ * 40,000 đ a day: 1,200,000 đ) per month, among the monthly rentals, and the text keeps the shop's own day figures.
  */
 export const HIMOTO_OWN = {
   slug: 'rent-to-own',
@@ -376,6 +377,9 @@ export const HIMOTO_OWN = {
   months: [6, 9, 12, 18, 24],
   depositFrom: 2_000_000,
 } as const
+
+/** The card's month: the cheapest day the FAQ gives, for 30 days (the shop takes payment by the day, week or month). */
+export const HIMOTO_OWN_MONTH = HIMOTO_OWN.wave[0] * 30
 
 const himotoFrom = (m: HimotoModel) => HIMOTO_TABLES[m.table][0].perDay[0]
 const himotoTo = (m: HimotoModel) => Math.max(...HIMOTO_TABLES[m.table].map((b) => b.perDay[0]))
@@ -489,7 +493,8 @@ export function himotoOwnDescription(lang: Lang): string {
       `Honda Vision: ${range(o.vision)}`,
       `${en ? 'Electric' : 'Xe điện'} VinFast: ${range(o.electric)}`,
       '',
-      en ? 'The price depends on the bike and the plan; the deposit is separate.' : 'Giá tùy xe và gói; tiền cọc tính riêng.',
+      en ? `The price depends on the bike and the plan; the deposit is separate. Paid by the month, the cheapest (a Wave at ${dong(o.wave[0], 'en')} a day) comes to ${dong(HIMOTO_OWN_MONTH, 'en')} for 30 days, the price on this listing.`
+        : `Giá tùy xe và gói; tiền cọc tính riêng. Đóng theo tháng, gói rẻ nhất (xe Wave ${dong(o.wave[0], 'vi')}/ngày) là ${dong(HIMOTO_OWN_MONTH, 'vi')} cho 30 ngày, giá ghi trên tin này.`,
     ]),
     section(en ? 'Deposit' : 'Tiền cọc', bullets([
       en ? `From ${dong(o.depositFrom, 'en')}; more for a more expensive bike.` : `Từ ${dong(o.depositFrom, 'vi')}; xe giá cao hơn thì cọc nhiều hơn.`,
@@ -688,13 +693,13 @@ export function stageHimotoModel(m: HimotoModel): MotoPartnerRow {
   })
 }
 
-/** HIMOTO's rent-to-own listing: priced at the cheapest day its FAQ gives (a Wave). */
+/** HIMOTO's rent-to-own listing: priced BY THE MONTH (HIMOTO_OWN_MONTH — why on HIMOTO_OWN), its day price kept beside it. */
 export function stageHimotoOwn(): MotoPartnerRow {
   const p = motoPartner('himoto')!
   return row(p, {
     slug: HIMOTO_OWN.slug, title: himotoOwnTitle('en'), titleVi: himotoOwnTitle('vi'),
     description: himotoOwnDescription('en'), descriptionVi: himotoOwnDescription('vi'),
-    price: HIMOTO_OWN.wave[0], period: 'daily', periods: ['daily'],
+    price: HIMOTO_OWN_MONTH, period: 'monthly', periods: ['monthly'], dayPrice: HIMOTO_OWN.wave[0],
     subcategorySlug: 'motorbike-rental', transmission: null,
     words: ['thuê sở hữu thuê mua rent to own lease Honda Wave Vision VinFast Evo Feliz', 'Hanoi Hà Nội xe máy motorbike'],
   })

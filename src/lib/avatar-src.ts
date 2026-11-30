@@ -10,7 +10,9 @@
  */
 export const WEBP_AVATARS: Readonly<Record<string, string>> = {
   '/vietkite-logo.png': '/vietkite-logo.webp?v=4f111243',
-  '/goplus-logo.png': '/goplus-logo.webp?v=d69dfab4',
+  // Owner 2026-11-30 ("full logos"): the swoosh AND the GoPlus wordmark (goplus.com.vn/logo.png, its tagline cut as on the
+  // strip), fitted inside the circle; it was the swoosh alone.
+  '/goplus-logo.png': '/goplus-logo.webp?v=69acb3b3',
   '/gmbr-logo.png': '/gmbr-logo.webp?v=da64b3c4',
 }
 

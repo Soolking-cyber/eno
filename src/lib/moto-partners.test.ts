@@ -234,7 +234,11 @@ describe('HIMOTO', () => {
     }
     expect(rows.filter((r) => r.subcategorySlug === 'ebike-rental').map((r) => r.externalId)).toEqual(['himoto:vinfast-evo-200-lite', 'himoto:vinfast-evo-grand', 'himoto:vinfast-feliz-2025'])
     expect(JSON.parse(rows[0].attributes)).toEqual({ rentalPeriod: 'daily', transmission: 'manual' })
-    expect(stageHimotoOwn()).toMatchObject({ externalId: 'himoto:rent-to-own', price: 40_000, priceUnit: 'VND/day', subcategorySlug: 'motorbike-rental' })
+    // Rent-to-own by the MONTH (the cheapest day × 30), so it never sorts among the daily rentals; its day price kept.
+    const own = stageHimotoOwn()
+    expect(own).toMatchObject({ externalId: 'himoto:rent-to-own', price: 1_200_000, priceUnit: 'VND/month', subcategorySlug: 'motorbike-rental', facetTokens: '|rentalPeriod:monthly|' })
+    expect(JSON.parse(own.attributes)).toEqual({ rentalPeriod: 'monthly', dayPrice: '40000' })
+    expect(own.price).toBeGreaterThan(Math.max(...rows.map((r) => r.price)))
   })
 
   it.each(LANGS)('%s: clean (no phone, link, email or street address), the whole table as a spec list, and every figure the table holds', (lang) => {
@@ -277,6 +281,8 @@ describe('HIMOTO', () => {
     expect(t).toContain('6, 9, 12, 18 or 24 months')
     expect(t).toContain('Honda Wave: 40,000 đ to 70,000 đ')
     expect(t).toContain('From 2,000,000 đ')
+    expect(t).toContain('comes to 1,200,000 đ for 30 days, the price on this listing')
+    expect(himotoOwnDescription('vi')).toContain('1.200.000 đ cho 30 ngày')
     expect(HIMOTO_OWN.slug).toBe('rent-to-own')
     expect(`${t} ${himotoOwnDescription('vi')}`).not.toMatch(/CIC|nợ xấu|nậu xớ|credit/i)
   })

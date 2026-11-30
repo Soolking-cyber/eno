@@ -90,7 +90,6 @@ function researchPages(): Map<string, Map<string, string>> {
   }
   if (wanted.includes('himoto')) {
     for (const m of HIMOTO_MODELS) put('himoto', `himoto:${m.slug}`, 'https://himoto.com.vn/bang-gia-thue-xe-may/')
-    // The rent-to-own plan, once the owner releases it (moto-partners.ts HIMOTO_OWN); no row has this id until then.
     put('himoto', `himoto:${HIMOTO_OWN.slug}`, 'https://himoto.com.vn/thue-so-huu/')
   }
   if (wanted.includes('theextramile')) {

@@ -1,6 +1,6 @@
 /**
  * eno's motorbike rental partners (src/lib/moto-partners.ts) → their own storefronts: The Extra Mile's bikes, Saigon
- * Scooter Centre's one scooter listing and HIMOTO's six models (Hà Nội, 2026-11-30; its rent-to-own plan is held), created ONCE.
+ * Scooter Centre's one scooter listing and HIMOTO's six models + its rent-to-own plan (Hà Nội, 2026-11-30), created ONCE.
  *
  * What is written and why: src/lib/moto-partners.ts. This file is the I/O around it, after scripts/import-car-partners.ts.
  *
@@ -47,8 +47,8 @@ import { makeImageHost } from '../src/lib/host-product-image'
 import { HOST_EDGE, imageVerdict, measureImage } from '../src/lib/import-photo-check'
 import { enqueuePhotoChecks } from '../src/lib/listing-photo-queue'
 import {
-  EXTRA_MILE_BIKES, HIMOTO_MODELS, MOTO_PARTNERS, SSC_SLUG, extraMileResearchProblem, himotoResearchProblem,
-  motoPartnerSellerRefusal, sscResearchProblem, stageExtraMileBike, stageHimotoModel, stageSscListing,
+  EXTRA_MILE_BIKES, HIMOTO_MODELS, HIMOTO_OWN, MOTO_PARTNERS, SSC_SLUG, extraMileResearchProblem, himotoResearchProblem,
+  motoPartnerSellerRefusal, sscResearchProblem, stageExtraMileBike, stageHimotoModel, stageHimotoOwn, stageSscListing,
   type Fx, type HimotoResearch, type MotoPartner, type MotoPartnerRow, type MotoPartnerSeller, type ResearchBike,
 } from '../src/lib/moto-partners'
 import { PARTNER_AVATAR_MIN_VISIBLE_PCT, renderPartnerAvatar } from '../src/lib/partner-avatar'
@@ -109,8 +109,8 @@ function itemsFor(p: MotoPartner, fx: Fx): Item[] {
     // Priced in đồng by the shop itself: the run's dollar rate is not used.
     const problem = himotoResearchProblem(data)
     if (problem) throw new Error(`the research disagrees — nothing written:\n  ${problem}`)
-    // The rent-to-own plan (HIMOTO_OWN) is HELD until the owner picks how it is shown: see moto-partners.ts.
-    return HIMOTO_MODELS.map((m) => ({ row: stageHimotoModel(m), folder: m.slug }))
+    // …and its rent-to-own plan, priced by the month (owner 2026-11-30; why on HIMOTO_OWN in moto-partners.ts).
+    return [...HIMOTO_MODELS.map((m) => ({ row: stageHimotoModel(m), folder: m.slug })), { row: stageHimotoOwn(), folder: HIMOTO_OWN.slug }]
   }
   if (p.handle === 'saigonscootercentre') {
     const problem = sscResearchProblem(data.scooters)
