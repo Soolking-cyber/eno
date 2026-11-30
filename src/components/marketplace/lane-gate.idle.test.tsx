@@ -60,3 +60,46 @@ describe('useLaneGate — never on a phone', () => {
     expect(state(container)).toEqual(['a:placeholders', 'b:placeholders'])
   })
 })
+
+/**
+ * ⚡ ROUND 3 (2026-11-30, phone speed): on a phone, a lane only a screen AHEAD at load waits for the reader's first scroll or
+ * touch (lanes 3 and 4 of the home opened inside the load: +16 cards, ~680 elements, measured live). A lane ON the screen
+ * opens at once, and a desktop opens as before.
+ */
+describe('useLaneGate — a screen ahead waits for the reader on a phone', () => {
+  let fire: Array<(e: Array<Partial<IntersectionObserverEntry>>) => void> = []
+  beforeEach(async () => {
+    fire = []
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(cb: (e: Array<Partial<IntersectionObserverEntry>>) => void) { fire.push(cb) }
+      observe() {} disconnect() {} unobserve() {}
+    })
+    ;(await import('@/lib/after-load-idle')).__resetReaderMovedForTests()
+  })
+  const phone = () => vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === '(max-width: 39.99rem), (pointer: coarse)', media: q, addEventListener() {}, removeEventListener() {} }))
+  const near = (top: number) => ({ isIntersecting: true, boundingClientRect: { top, bottom: top + 300 } as DOMRectReadOnly })
+
+  it('phone: ahead → waits; on screen → opens; the first scroll opens the waiting one', () => {
+    phone()
+    const { container } = render(<><Lane id="on" /><Lane id="ahead" /></>)
+    act(() => { fire[0]([near(500)]); fire[1]([near(window.innerHeight + 200)]) })
+    expect(state(container)).toEqual(['on:cards', 'ahead:placeholders'])
+    act(() => { window.dispatchEvent(new Event('scroll')) })
+    expect(state(container)).toEqual(['on:cards', 'ahead:cards'])
+  })
+
+  it('phone: once the reader has moved, a lane a screen ahead opens at once', () => {
+    phone()
+    act(() => { window.dispatchEvent(new Event('touchstart')) })
+    const { container } = render(<Lane id="ahead" />)
+    act(() => { fire[0]([near(window.innerHeight + 200)]) })
+    expect(state(container)).toEqual(['ahead:cards'])
+  })
+
+  it('desktop: a lane a screen ahead opens at once, as before', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} }))
+    const { container } = render(<Lane id="ahead" />)
+    act(() => { fire[0]([near(window.innerHeight + 200)]) })
+    expect(state(container)).toEqual(['ahead:cards'])
+  })
+})

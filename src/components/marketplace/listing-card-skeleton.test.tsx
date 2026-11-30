@@ -9,7 +9,8 @@
 import React from 'react'
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { ListingCardSkeleton } from './listing-card-skeleton'
+import { ListingCardSkeleton, ListingCardSkeletons } from './listing-card-skeleton'
+import { Skeleton } from '@/components/ui/skeleton'
 
 afterEach(cleanup)
 
@@ -56,5 +57,28 @@ describe('ListingCardSkeleton', () => {
     const meta = body.lastElementChild!.className.split(' ')
     expect(meta).toEqual(expect.arrayContaining(['h-[18px]', 'lg:h-5']))
     expect(meta).not.toContain('mt-0.5')
+  })
+})
+
+/**
+ * ⚡ ROUND 3 (2026-11-30, phone speed): the bars are plain markup (no component per bar) and a run of placeholders is one
+ * component. The DOM must not change: every bar is still exactly what <Skeleton> draws, and a run is the same markup as that
+ * many single placeholders.
+ */
+describe('ListingCardSkeleton markup (round 3)', () => {
+  it('each bar is the <Skeleton> markup, class for class', () => {
+    const { container: one } = render(<ListingCardSkeleton />)
+    const { container: ref } = render(<Skeleton className="h-5 w-4/5" />)
+    const refBar = ref.firstElementChild!
+    const bars = [...one.querySelectorAll('[data-slot="skeleton"]')]
+    expect(bars.length).toBe(3)
+    for (const b of bars) expect(b.className.startsWith('shimmer rounded-lg ')).toBe(true)
+    expect(bars[1].outerHTML).toBe(refBar.outerHTML)
+  })
+  it('a run of N is the markup of N single placeholders', () => {
+    const { container: run } = render(<ListingCardSkeletons count={3} className="w-55 skeleton-still" teacher />)
+    const { container: singles } = render(<>{[0, 1, 2].map((i) => <ListingCardSkeleton key={i} className="w-55 skeleton-still" teacher />)}</>)
+    expect(run.innerHTML).toBe(singles.innerHTML)
+    expect(run.children.length).toBe(3)
   })
 })

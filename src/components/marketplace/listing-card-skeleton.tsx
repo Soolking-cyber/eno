@@ -1,5 +1,4 @@
 import { memo } from 'react'
-import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
 import { CARD_BODY, GOODS_BODY, WIDE_BODY } from '@/lib/card-text'
 
@@ -56,10 +55,19 @@ export const SAVED_SKELETON_COUNT = 8
  *  GOODS_LINE_PX; 76 in r06/r07). The price bar is drawn in both places, like the card's row, a class picking one per width.
  *  From `sm` it is the plain skeleton. A teacher or wide cell ignores it. */
 // ⚡ Memoized (phone home, 2026-11-25): pure, and its props are constant or stable, so the explorer's post-hydration re-render no longer redraws it.
-export const ListingCardSkeleton = memo(function ListingCardSkeleton({ className, teacher = false, wide = false, look }: { className?: string; teacher?: boolean; wide?: boolean; look?: 'goods' }) {
+/** A skeleton bar: the markup <Skeleton> draws (ui/skeleton.tsx), as plain elements. ⚡ No component per bar (phone speed round 3,
+ *  2026-11-30): a lane placeholder was FOUR components (this card and its three bars), and the phone home hydrated about seventy
+ *  of them. The DOM is unchanged, element for element and class for class. */
+function bar(className: string, data?: Record<string, string>) {
+  return <div data-slot="skeleton" className={cn('shimmer rounded-lg', className)} {...data} />
+}
+
+type SkeletonProps = { className?: string; teacher?: boolean; wide?: boolean; look?: 'goods' }
+
+function skeletonCard({ className, teacher = false, wide = false, look }: SkeletonProps, key?: number) {
   const goods = look === 'goods' && !teacher && !wide
   return (
-    <div className={cn('flex flex-col', className)} data-look={goods ? 'goods' : undefined}>
+    <div key={key} className={cn('flex flex-col', className)} data-look={goods ? 'goods' : undefined}>
       <div className="aspect-square w-full rounded-media corner-round shimmer skeleton-photo" />
       {/* Mirrors the card body (CARD_BODY): one price line, ONE title line, one info line, inset like the card's text on
           a phone (a teacher card swaps the first two for name + rate, and adds its proof line — `teacher`, the note
@@ -68,9 +76,9 @@ export const ListingCardSkeleton = memo(function ListingCardSkeleton({ className
         {teacher ? (
           <>
             {/* NAME — `text-t-h3` (24px), `sm:text-lg sm:leading-snug` (24.75px): TEACHER_TITLE_LINE. */}
-            <Skeleton className="h-6 w-4/5 sm:h-[24.75px]" />
+            {bar("h-6 w-4/5 sm:h-[24.75px]")}
             {/* RATE — TEACHER_RATE / TEACHER_NO_RATE: a 22px line on a phone (build 7), 20px from sm. */}
-            <Skeleton className="h-[22px] w-1/2 sm:h-5" />
+            {bar("h-[22px] w-1/2 sm:h-5")}
           </>
         ) : (
           <>
@@ -85,20 +93,29 @@ export const ListingCardSkeleton = memo(function ListingCardSkeleton({ className
                 regardless — a two-line reserve would collide with the owner's "price 1 line" card spec (2026-09-13). */}
             {/* The wide card's price row is 28px below sm (WIDE_PRICE_ROW, build 8): the 22px bar centred in it. */}
             {/* The goods card's price is LAST below sm (build 8): this bar is the shell's, from sm only; the phone's is after the meta. */}
-            {wide ? <Skeleton className="h-[22px] w-1/2 max-sm:my-0.75" /> : goods ? <Skeleton className="h-[22px] w-1/2 max-sm:hidden" /> : <Skeleton className="h-[22px] w-1/2" />}
+            {wide ? bar("h-[22px] w-1/2 max-sm:my-0.75") : goods ? bar("h-[22px] w-1/2 max-sm:hidden") : bar("h-[22px] w-1/2")}
             {/* TITLE — `truncate` `text-t-card`: one 20px line (the wide card's 24px body line below `sm`). */}
-            <Skeleton className={wide ? 'h-5 w-4/5 max-sm:h-6' : 'h-5 w-4/5'} />
+            {bar(wide ? 'h-5 w-4/5 max-sm:h-6' : 'h-5 w-4/5')}
           </>
         )}
         {/* PROOF — a teacher cell only: the card's one fixed 14/20 slot (TEACHER_PROOF, or its empty reserve in the same place). */}
-        {teacher && <Skeleton data-skeleton-proof="" className="h-5 w-2/5" />}
+        {teacher && bar("h-5 w-2/5", { 'data-skeleton-proof': '' })}
         {/* META — the info line under the real row's pt-0.5 (2px; none on a teacher card): `text-t-meta` (an 18px line)
             below lg, `lg:text-sm` (20px) from lg. */}
-        <Skeleton className={teacher ? 'h-[18px] w-1/2 lg:h-5' : wide ? 'mt-0.5 h-[18px] w-1/2 lg:h-5 max-sm:mt-0 max-sm:h-5' : 'mt-0.5 h-[18px] w-1/2 lg:h-5'} />
+        {bar(teacher ? 'h-[18px] w-1/2 lg:h-5' : wide ? 'mt-0.5 h-[18px] w-1/2 lg:h-5 max-sm:mt-0 max-sm:h-5' : 'mt-0.5 h-[18px] w-1/2 lg:h-5')}
         {/* PRICE, LAST — the goods phone card's row (card-text.ts GOODS_PRICE_ROW, `sm:hidden`): 6px under the info line, the 22px
             bar centred in the row's 28px box — 9px above it, 3px under it. */}
-        {goods && <Skeleton data-skeleton-goods-price="" className="mt-2.25 mb-0.75 h-[22px] w-1/2 sm:hidden" />}
+        {goods && bar("mt-2.25 mb-0.75 h-[22px] w-1/2 sm:hidden", { 'data-skeleton-goods-price': '' })}
       </div>
     </div>
   )
+}
+
+export const ListingCardSkeleton = memo(function ListingCardSkeleton(props: SkeletonProps) {
+  return skeletonCard(props)
+})
+
+/** `count` placeholders as ONE component (round 3): a lane's run of placeholders hydrates as one fiber, not one per card. */
+export const ListingCardSkeletons = memo(function ListingCardSkeletons({ count, ...props }: SkeletonProps & { count: number }) {
+  return <>{Array.from({ length: count }, (_, i) => skeletonCard(props, i))}</>
 })

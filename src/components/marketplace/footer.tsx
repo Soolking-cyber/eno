@@ -3,6 +3,7 @@
 import { Button } from '@/components/ui/button'
 import { DisclosureItem } from '@/components/ui/disclosure'
 import { DISCLOSURE_GROUP } from '@/components/ui/disclosure-group'
+import { FrozenUntilNear } from '@/components/ui/frozen-until-near'
 import { usePathname } from 'next/navigation'
 import { localizedHref } from '@/lib/lang-pinned'
 import { variantOfLanguage } from '@/lib/lang-variant'
@@ -183,7 +184,15 @@ const LEGAL_LINK = 'transition-colors hover:text-accent-foreground max-sm:inline
 export function Footer({ compact = false, companyDetails = false }: { compact?: boolean; companyDetails?: boolean } = {}) {
   const pathname = usePathname()
   if (isPostFlowPath(pathname)) return null
-  return <FooterBody compact={compact} companyDetails={companyDetails} />
+  // ⚡ FROZEN UNTIL THE READER COMES NEAR IT (phone speed round 3, 2026-11-30; ui/frozen-until-near.tsx): the server's footer stays as
+  // it is through the page's hydration and none of its code runs (Language and Currency pickers, the groups, the links) until it is
+  // a screen away or touched — it sits at the end of every page. Same element (`#app-footer`, read by the header's inert and by
+  // back-to-top), same classes.
+  return (
+    <FrozenUntilNear as="footer" id="app-footer" className="mt-auto pt-8 pb-8 text-muted-foreground max-sm:pb-4 max-sm:pt-0">
+      <FooterBody compact={compact} companyDetails={companyDetails} />
+    </FrozenUntilNear>
+  )
 }
 
 function FooterBody({ compact, companyDetails }: { compact: boolean; companyDetails: boolean }) {
@@ -465,8 +474,8 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
     // and deploy" — the redesign's "no white band before the footer"): no top padding below 640px, so the gap above the
     // hairline is <main>'s own 24px (globals.css, `main#main:has(~ #app-footer)`); the grid's 24px under it. Desktop and
     // tablet keep the 2026-11-06 audit's footer as it was.
-    <footer id="app-footer" className="mt-auto pt-8 pb-8 text-muted-foreground max-sm:pb-4 max-sm:pt-0">
-      <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
+    // The <footer> element itself is Footer's (FrozenUntilNear, above); this is what it holds.
+    <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
         {/* Blends into the page canvas (no bg-card). The divider is on the GRID, so it spans the
             CONTENT width inset by the gutter — a contained hairline, NOT the full-viewport edge. */}
         {/* Symmetric rows on md: row 1 = brand (2 tracks) + Explore (2 tracks); row 2 = the
@@ -975,6 +984,5 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
           </div>
         </div>
       </div>
-    </footer>
   )
 }

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { memo, useEffect, useId, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from 'react'
 import { preload } from 'react-dom'
+import { FrozenUntilNear } from '@/components/ui/frozen-until-near'
 import { Pause, Play } from '@/components/ui/icons'
 import { Toggle } from '@/components/ui/toggle'
 import { useLanguage } from '@/context/language-context'
@@ -175,14 +176,8 @@ export const PartnerStrip = memo(function PartnerStrip({ placement = 'top' }: { 
   const items = Array.from({ length: copies }, (_, copy) =>
     partners.map((p) => <PartnerItem key={`${copy}-${p.handle}`} partner={p} repeat={copy > 0} label={label(p)} tile={feed} />))
   const duration = { '--partner-strip-duration': `${Math.round(partners.length * REPEAT * SECONDS_PER_ITEM)}s` } as CSSProperties
-  return (
-    <section
-      // The lane is named by its own heading; the top band, which has only the small word, by a label.
-      aria-label={feed ? undefined : tr('eno partners', 'Đối tác của eno')}
-      aria-labelledby={feed ? headingId : undefined}
-      data-partner-band={feed ? '' : undefined}
-      className={feed ? 'partner-strip-feed sm:hidden' : 'partner-strip max-sm:hidden'}
-    >
+  const inner = (
+    <>
       {feed ? (
         // The lane's heading row, the same as every other lane's (shelf.tsx LANE_*).
         <div className={LANE_HEADER_ROW}>
@@ -211,7 +206,16 @@ export const PartnerStrip = memo(function PartnerStrip({ placement = 'top' }: { 
           )}
         </div>
       </Frame>
-    </section>
+    </>
+  )
+  // The lane is named by its own heading; the top band, which has only the small word, by a label.
+  if (feed) return <section aria-labelledby={headingId} data-partner-band="" className="partner-strip-feed sm:hidden">{inner}</section>
+  // ⚡ The top band is display:none on a phone, yet a phone hydrated it (~50 components, measured 2026-11-30): frozen there
+  // (ui/frozen-until-near.tsx `frozenWhen`), so React never renders it at that width; from `sm` it hydrates as before.
+  return (
+    <FrozenUntilNear as="section" aria-label={tr('eno partners', 'Đối tác của eno')} className="partner-strip max-sm:hidden" frozenWhen="(max-width: 39.99rem)">
+      {inner}
+    </FrozenUntilNear>
   )
 })
 

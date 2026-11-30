@@ -72,3 +72,44 @@ function openNext() {
   open()
   pending = nextIdle(openNext)
 }
+
+/** A phone or any touch screen (PHONE_WIDTH): where a deferred place keeps waiting for the reader rather than for idle. */
+export function isPhoneOrTouch(): boolean {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(PHONE_WIDTH).matches
+}
+
+let readerMoved = false
+const onReaderMove = new Set<() => void>()
+const MOVE_EVENTS = ['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel'] as const
+function readerMoves() {
+  if (readerMoved) return
+  readerMoved = true
+  for (const t of MOVE_EVENTS) window.removeEventListener(t, readerMoves, true)
+  const runs = [...onReaderMove]
+  onReaderMove.clear()
+  for (const run of runs) run()
+}
+
+/**
+ * ⚡ RUNS `run` ON THE READER'S FIRST SCROLL, TOUCH, CLICK, WHEEL OR KEY ON THIS PAGE (phone speed round 3, 2026-11-30), or at once
+ * if that already happened. For a place that is only a screen AHEAD at load: on a phone it waits for the reader instead of
+ * mounting inside the load (the home's lanes 3 and 4 added ~680 elements and 16 cards there, measured live). Returns a cancel.
+ */
+export function afterReaderMoves(run: () => void): () => void {
+  if (readerMoved) { run(); return () => {} }
+  onReaderMove.add(run)
+  return () => { onReaderMove.delete(run) }
+}
+
+// Listening from the module's first load, so a move that comes before any place asks is still known (passive, capture, removed
+// on the first one).
+function listen() { for (const t of MOVE_EVENTS) window.addEventListener(t, readerMoves, { capture: true, passive: true }) }
+if (typeof window !== 'undefined') listen()
+
+/** Tests only: a fresh page. */
+export function __resetReaderMovedForTests() {
+  readerMoved = false
+  onReaderMove.clear()
+  for (const t of MOVE_EVENTS) window.removeEventListener(t, readerMoves, true)
+  listen()
+}

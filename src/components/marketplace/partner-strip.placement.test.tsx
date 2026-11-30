@@ -37,7 +37,12 @@ const sectionClass = (html: string) => /<section[^>]*class="([^"]*)"/.exec(html)
 function atWidth(px: number) {
   const listeners = new Set<() => void>()
   const mq = { matches: px >= 640, addEventListener: (_: string, fn: () => void) => listeners.add(fn), removeEventListener: (_: string, fn: () => void) => listeners.delete(fn) }
-  vi.stubGlobal('matchMedia', (q: string) => { expect(q).toBe('(min-width: 40rem)'); return mq })
+  vi.stubGlobal('matchMedia', (q: string) => {
+    // The top band's freeze asks the phone's side (ui/frozen-until-near.tsx `frozenWhen`, round 3): the same width, read the other way.
+    if (q === '(max-width: 39.99rem)') return { ...mq, matches: !mq.matches }
+    expect(q).toBe('(min-width: 40rem)')
+    return mq
+  })
   return { set: (w: number) => { mq.matches = w >= 640; for (const fn of listeners) fn() } }
 }
 

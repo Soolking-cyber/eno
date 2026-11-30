@@ -10,11 +10,11 @@ import { Button } from '@/components/ui/button'
 import { useScrollArrows, ScrollArrows } from '@/hooks/use-scroll-arrows'
 import { SECTION_TITLE } from './section-title'
 import { COMPACT_LIST_GRID } from './compact-listing-row-skeleton'
-import { ListingCardSkeleton } from './listing-card-skeleton'
+import { ListingCardSkeletons } from './listing-card-skeleton'
 import { Skeleton } from '@/components/ui/skeleton'
 import { LISTING_CARD_SIZES } from './listing-grid'
 import { cn } from '@/lib/utils'
-import { queueIdleOpen } from '@/lib/after-load-idle'
+import { afterReaderMoves, isPhoneOrTouch, queueIdleOpen } from '@/lib/after-load-idle'
 
 // Horizontal "shelf" rail primitive — the section header (optional icon + bold title +
 // optional "See all") and the snap scroller that ~8 rails hand-rolled identically.
@@ -212,15 +212,28 @@ export function useLaneGate(scrollerRef: RefObject<HTMLDivElement | null>, initi
     const el = scrollerRef.current
     if (!el || show) return
     if (typeof IntersectionObserver === 'undefined') { setShow(true); return }
+    let waitMove: (() => void) | null = null
     const io = new IntersectionObserver(
-      (entries) => { if (entries[0]?.isIntersecting) { setShow(true); io.disconnect() } },
+      (entries) => {
+        const e = entries[0]
+        if (!e?.isIntersecting) return
+        io.disconnect()
+        // ⚡ ON A PHONE, A LANE ONLY A SCREEN AHEAD WAITS FOR THE READER'S FIRST SCROLL OR TOUCH (round 3, 2026-11-30): at load the
+        // home's lanes 3 and 4 opened here, inside the load (+16 cards, ~680 elements, measured live), for a reader who had not
+        // moved yet. A lane ON the screen still opens at once; once the reader moves, the waiting ones open in a transition (they
+        // are a screen away, so there is time). Desktop is unchanged (its idle opening is queueIdleOpen's).
+        const r = e.boundingClientRect
+        const onScreen = !r || (r.top < window.innerHeight && r.bottom > 0)
+        if (!onScreen && isPhoneOrTouch()) { waitMove = afterReaderMoves(() => startTransition(() => setShow(true))); return }
+        setShow(true)
+      },
       // A viewport ahead (was 400px): the cards' photos start loading only when the cards mount, and at a phone's
       // flick 400px was a third of a second — the rail arrived as placeholders (owner, 2026-11-12).
       { rootMargin: '100% 0px' },
     )
     io.observe(el)
     const leave = queueIdleOpen(el, () => { io.disconnect(); setShow(true) })
-    return () => { io.disconnect(); leave() }
+    return () => { io.disconnect(); leave(); waitMove?.() }
   }, [scrollerRef, show])
   return show
 }
@@ -298,9 +311,7 @@ export const ShelfSkeleton = memo(function ShelfSkeleton({ look = 'rail' }: { lo
       </div>
       {/* The scroller's own bleed and gaps (a lane's when it is one), clipped instead of scrolling. */}
       <div className={cn('-mx-2 flex gap-1 overflow-hidden sm:mx-0 sm:gap-2', lane && 'max-sm:-mx-3 max-sm:gap-3 max-sm:px-3')}>
-        {Array.from({ length: RAIL_SKELETON_COUNT }, (_, i) => (
-          <ListingCardSkeleton key={i} className={lane ? LANE_CARD_W : RAIL_CARD_W} />
-        ))}
+        <ListingCardSkeletons count={RAIL_SKELETON_COUNT} className={lane ? LANE_CARD_W : RAIL_CARD_W} />
       </div>
     </div>
   )
@@ -501,11 +512,10 @@ export function Shelf({
   const items = shown
     ? (headCards === undefined ? children : full ? all : [
         ...all.slice(0, headCards),
-        ...all.slice(headCards).map((_, i) => <ListingCardSkeleton key={`h${i}`} className={`${LANE_CARD_W} skeleton-still`} />),
+        // One component for the run of placeholders, not one per card (round 3, 2026-11-30: fewer fibers to hydrate).
+        <ListingCardSkeletons key="tail" count={all.length - headCards} className={`${LANE_CARD_W} skeleton-still`} />,
       ])
-    : Array.from({ length: Math.min(deferCards ?? 0, RAIL_SKELETON_COUNT) }, (_, i) => (
-        <ListingCardSkeleton key={i} className={lane ? LANE_CARD_W : RAIL_CARD_W} />
-      ))
+    : [<ListingCardSkeletons key="held" count={Math.min(deferCards ?? 0, RAIL_SKELETON_COUNT)} className={lane ? LANE_CARD_W : RAIL_CARD_W} />]
 
   return (
     // `data-shelf` / `data-shelf-items`: a shelf whose every item is a shop the viewer blocked goes as a whole — heading

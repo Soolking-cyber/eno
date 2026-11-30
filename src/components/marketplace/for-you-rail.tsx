@@ -10,7 +10,7 @@ import { useLanguage } from '@/context/language-context'
 import { personalizationAllowed } from '@/lib/consent'
 import { CONSENT_V2_KEY } from '@/lib/consent-value'
 import { getRecoSignals, getInboundQuery } from '@/lib/reco-signals'
-import { ListingCardSkeleton } from './listing-card-skeleton'
+import { ListingCardSkeletons } from './listing-card-skeleton'
 
 const FILTER_KEYS = ['category', 'q', 'brand', 'subcategory', 'type', 'district', 'province', 'ward', 'condition', 'priceMin', 'priceMax']
 
@@ -186,9 +186,7 @@ export const ForYouRail = memo(function ForYouRail({ initial, recovery = false, 
         ? // Un-seeded call sites only — the home landing passes `initial`, so this branch
           // never runs there. RAIL_SKELETON_COUNT (4) fills the widest row exactly; six
           // over-promised against the MIN_RAIL_ITEMS floor of three.
-          Array.from({ length: RAIL_SKELETON_COUNT }).map((_, i) => (
-            <ListingCardSkeleton key={i} className={cardW} />
-          ))
+          <ListingCardSkeletons count={RAIL_SKELETON_COUNT} className={cardW} />
         : listings.map((l, i) => (
             <div key={l.id} data-sid={l.sellerId} className={cardW}>
               <ListingCard

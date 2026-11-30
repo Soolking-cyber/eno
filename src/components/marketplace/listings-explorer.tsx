@@ -52,6 +52,7 @@ import { useRecoveryRail } from './use-recovery-rail'
 import { RecentlyViewedRail } from './recently-viewed-rail'
 import { BusinessRail } from './business-rail'
 import { TeacherShelf } from './teacher-shelf'
+import { FrozenUntilNear } from '@/components/ui/frozen-until-near'
 import { MIN_RAIL_ITEMS, SECTION_HEADER_ROW, SECTION_TITLE, ShelfSkeleton } from './shelf'
 import { HOME_ORIGIN, homeItemListsJsonLd, jsonLdText } from '@/lib/home-item-lists'
 import { CategoryLane, CategoryRails, useFreshCategoryLanes, visibleCategoryRails, type CategoryLaneData, type CategoryRailData } from './category-rails'
@@ -5619,7 +5620,10 @@ export function ListingsExplorer({
               18px over the first lane (category-rail.tsx); the first screen at 390×844 shows the pills, Trending whole and the
               next lane's heading over its photos — build 7's "the second lane's price above the tab bar" goes with the mock. */}
           {showHomeLanes && (
-            <div data-home-lanes="" className="flex flex-col gap-10 pb-9 sm:hidden">
+            // ⚡ FROZEN WHERE IT IS HIDDEN (round 3, 2026-11-30): from `sm` this whole block is display:none, yet a desktop hydrated it
+            // (~409 components, measured). There React never renders it (ui/frozen-until-near.tsx `frozenWhen`); a phone, where it
+            // is the first screen, hydrates it as before.
+            <FrozenUntilNear data-home-lanes="" className="flex flex-col gap-10 pb-9 sm:hidden" frozenWhen="(min-width: 40rem)">
               {/* `lead` only when seeded: a thin seed hands the lead to the first category lane, and a Trending that the client
                   draws later must not become a second display heading (review). */}
               <ForYouRail initial={initialTrending} look="lane" lead={phoneTrendingSeeded} lcpMedia={PHONE_MEDIA} liveMedia={PHONE_MEDIA} />
@@ -5633,7 +5637,7 @@ export function ListingsExplorer({
               {lateLanes.map(({ cat, items, slug, lost }) => (
                 <CategoryLane key={slug} cat={cat} listings={items} onCategory={onRailCategory} look="lane" onDrawn={checkCategoryLanes} liveMedia={PHONE_MEDIA} lost={lost} />
               ))}
-            </div>
+            </FrozenUntilNear>
           )}
           </div>
           )}

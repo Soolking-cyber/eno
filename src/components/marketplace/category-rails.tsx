@@ -15,7 +15,7 @@ import { STROKE_UI } from '@/lib/icon-tokens'
 import { useLanguage } from '@/context/language-context'
 import { Bilingual } from './bilingual'
 import { useScrollArrows, ScrollArrows } from '@/hooks/use-scroll-arrows'
-import { ListingCardSkeleton } from './listing-card-skeleton'
+import { ListingCardSkeletons } from './listing-card-skeleton'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { allCards, HOME_RAIL_DEPTH, isCard, withTitles, type CategoryLaneData, type HomeCard } from '@/lib/home-lanes'
@@ -285,9 +285,7 @@ function CategoryLaneView({ cat, listings, onCategory, look = 'rail', lead = fal
               // ⚡ `skeleton-still` (owner, 2026-11-19): the colour without the sweep, like shelf.tsx's held places. Measured on
               // the live home page (Playwright, 4x CPU, slow 4G, 8-run interleaved medians): stopping these placeholders'
               // sweeps made first paint ~0.8 s (~17%) faster. On each card's own root, not a wrapper: they are the row's flex items.
-              Array.from({ length: Math.min(listings.length, RAIL_SKELETON_COUNT) }).map((_, i) => (
-                <ListingCardSkeleton key={i} className={`${cardW} skeleton-still`} />
-              ))}
+              <ListingCardSkeletons count={Math.min(listings.length, RAIL_SKELETON_COUNT)} className={`${cardW} skeleton-still`} />}
         </div>
         <ScrollArrows canLeft={canLeft} canRight={canRight} page={page} arrowTop={arrowTop} />
       </div>
@@ -311,10 +309,11 @@ export const CategoryLane = memo(CategoryLaneView)
 
 const LaneCards = memo(function LaneCards({ listings, lane, cardW, head }: { listings: readonly SerializedListingCard[]; lane: boolean; cardW: string; head?: number }) {
   const router = useRouter()
-  return listings.map((l, i) => head !== undefined && i >= head ? (
-    // Past the lane's head: a placeholder at the card's own geometry until the lane is touched or the page is idle (useLaneHead).
-    <ListingCardSkeleton key={`h${l.id}`} className={`${cardW} skeleton-still`} />
-  ) : (
+  // Past the lane's head: placeholders at the card's own geometry until the lane is touched (useLaneHead), as ONE component
+  // (round 3, 2026-11-30: one fiber for the run, not one per card). The head cards keep their `l.id` keys in both states.
+  const tail = head !== undefined && listings.length > head ? listings.length - head : 0
+  const cards = tail ? listings.slice(0, head) : listings
+  const drawn = cards.map((l) => (
     <div key={l.id} data-sid={l.sellerId} className={cardW}>
       <ListingCard
         listing={l}
@@ -325,6 +324,7 @@ const LaneCards = memo(function LaneCards({ listings, lane, cardW, head }: { lis
       />
     </div>
   ))
+  return tail ? [...drawn, <ListingCardSkeletons key="tail" count={tail} className={`${cardW} skeleton-still`} />] : drawn
 })
 
 /** "Browse by category" — one horizontal rail per category, the owner's lead order then live demand (the server's order),

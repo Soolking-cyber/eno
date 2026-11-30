@@ -39,9 +39,10 @@ describe('card-text — one block for the card, the SEO tile and the skeleton', 
     expect(linePx('price')).toBe(CARD_LINE_PX.price)
     expect(linePx('card')).toBe(CARD_LINE_PX.title)
     expect(linePx('meta')).toBe(CARD_LINE_PX.meta)
-    expect(SKELETON).toContain(`<Skeleton className="h-[${CARD_LINE_PX.price}px] w-1/2" />`)
+    // The bars are plain `bar(…)` calls since round 3 (2026-11-30: no component per bar), the classes unchanged.
+    expect(SKELETON).toContain(`bar("h-[${CARD_LINE_PX.price}px] w-1/2")`)
     // 20px — the wide card's skeleton swaps in its own 24px bar below sm only (2026-11-14, `wide`).
-    expect(SKELETON).toMatch(/<Skeleton className=(?:"h-5 w-4\/5"|\{wide \? 'h-5 w-4\/5 [^']*' : 'h-5 w-4\/5'\}) \/>/)
+    expect(SKELETON).toMatch(/bar\((?:"h-5 w-4\/5"|wide \? 'h-5 w-4\/5 [^']*' : 'h-5 w-4\/5')\)/)
     // The META bar under the row's pt-0.5 — and, on a teacher cell, with none (the teacher info line is top-aligned, 2026-11-14).
     expect(SKELETON).toContain(`'mt-0.5 h-[${CARD_LINE_PX.meta}px] w-1/2 lg:h-5'`)
   })
@@ -116,7 +117,7 @@ describe('card-text — the wide phone card', () => {
     // The skeleton's wide bars: the 22px price bar centred in the 28px row (no slot row), the 24px title, the 20px meta.
     expect(SKELETON).not.toContain('min-h-9 sm:hidden')
     // (The goods skeleton's price bar left this branch in build 8: its card ends on the price — listing-card.goods.test.tsx.)
-    expect(SKELETON).toContain('{wide ? <Skeleton className="h-[22px] w-1/2 max-sm:my-0.75" />')
+    expect(SKELETON).toContain('{wide ? bar("h-[22px] w-1/2 max-sm:my-0.75")')
     expect(SKELETON).toContain("'h-5 w-4/5 max-sm:h-6'")
     expect(SKELETON).toContain("'mt-0.5 h-[18px] w-1/2 lg:h-5 max-sm:mt-0 max-sm:h-5'")
   })

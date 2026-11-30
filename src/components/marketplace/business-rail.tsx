@@ -7,7 +7,7 @@ import type { SerializedListingCard } from '@/lib/types'
 import { ListingCard } from './listing-card'
 import { Shelf, RAIL_CARD_W, MIN_RAIL_ITEMS, RAIL_SKELETON_COUNT, LANE_CARD_W, LANE_CARD_SIZES, useLostPlace, type RailLook } from './shelf'
 import { useLanguage } from '@/context/language-context'
-import { ListingCardSkeleton } from './listing-card-skeleton'
+import { ListingCardSkeletons } from './listing-card-skeleton'
 import { fetchTimeLimit } from '@/lib/fetch-time-limit'
 import { allCards, isCard, withTitles, type HomeCard } from '@/lib/home-lanes'
 import { isMtLanguage } from '@/lib/i18n/langs'
@@ -128,9 +128,7 @@ export const BusinessRail = memo(function BusinessRail({ initial, look = 'rail' 
         ? // Un-seeded call sites (the home landing passes `initial`), and a seed of ids until they come. Four cards fill
           // the widest row exactly — six placeholders against a three-item floor made a
           // resolved rail visibly shrink.
-          Array.from({ length: Math.min(listings?.length ?? RAIL_SKELETON_COUNT, RAIL_SKELETON_COUNT) }).map((_, i) => (
-            <ListingCardSkeleton key={i} className={cardW} />
-          ))
+          <ListingCardSkeletons count={Math.min(listings?.length ?? RAIL_SKELETON_COUNT, RAIL_SKELETON_COUNT)} className={cardW} />
         : listings.map((l) => (
             <div key={l.id} data-sid={l.sellerId} className={cardW}>
               <ListingCard
