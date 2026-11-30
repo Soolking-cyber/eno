@@ -22,8 +22,8 @@ import { cn } from '@/lib/utils'
  *                row, whose height the product cards beside it set, gives it its height from `sm`; on a phone it is the whole
  *                row and has its own height, a product row's (NATIVE_CARD_PHONE_H);
  *       `row`  — a full-width row of a fixed height (the grid's row after page one, and the list view's rows) carrying the
- *                feed display unit as ONE STANDARD BANNER (src/lib/adsense.ts rowBannerSize: 970×90, 728×90, 468×60 or
- *                320×100), centred in its box. ⛔ Never the in-feed unit: that ad is drawn as a card, and a row's box clipped
+ *                feed display unit as ONE STANDARD BANNER (src/lib/adsense.ts rowBannerSize: 728×90, 468×60 or 320×100;
+ *                never 970×90, which went unfilled), centred in its box. ⛔ Never the in-feed unit: that ad is drawn as a card, and a row's box clipped
  *                it (owner's screenshots, 2026-11-30: a blank picture area over a cut-off text strip).
  *     The label line sits inside the slot, above the box; the box takes the rest. Before the push the slot MEASURES its box
  *     and writes the ad's width and height on the <ins> in px — a card's whole box (Google's rules for in-feed ads: the

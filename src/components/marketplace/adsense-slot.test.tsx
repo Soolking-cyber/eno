@@ -217,7 +217,7 @@ describe('the in-feed (native) unit (owner 2026-11-30: "ads look like normal pro
     expect([ins.style.width, ins.style.height]).toEqual(['600px', '280px'])
   })
 
-  it('⛔ a row is NEVER the in-feed unit (owner 2026-11-30: a row clipped it) — a fixed banner, centred: desktop 970×90', async () => {
+  it('⛔ a row is NEVER the in-feed unit (owner 2026-11-30: a row clipped it) — a fixed banner, centred: desktop 728×90', async () => {
     sizeBoxes(1456, 98)
     const AdSenseSlot = await freshSlot()
     const { container } = render(<AdSenseSlot kind="native" shape="row" />)
@@ -226,7 +226,7 @@ describe('the in-feed (native) unit (owner 2026-11-30: "ads look like normal pro
     const ins = container.querySelector<HTMLElement>('ins.adsbygoogle')!
     expect(ins.getAttribute('data-ad-slot')).toBe('9590054053')
     expect(ins.hasAttribute('data-ad-format')).toBe(false)
-    expect([ins.style.width, ins.style.height]).toEqual(['970px', '90px'])
+    expect([ins.style.width, ins.style.height]).toEqual(['728px', '90px'])
     expect(ins.parentElement!.className).toContain('items-center justify-center')
     expect(window.adsbygoogle).toHaveLength(1)
   })

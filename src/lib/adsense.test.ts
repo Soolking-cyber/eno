@@ -189,7 +189,7 @@ describe('test ads everywhere but eno.vn', () => {
 
 describe('rowBannerSize (owner 2026-11-30: "your ads are not showing properly" — a row clipped the in-feed card)', () => {
   it('the widest standard banner the row box holds, at its fixed size', () => {
-    expect(rowBannerSize(1456, 98)).toEqual({ w: 970, h: 90 }) // a desktop feed
+    expect(rowBannerSize(1456, 98)).toEqual({ w: 728, h: 90 }) // a desktop feed: never 970×90 (it went unfilled)
     expect(rowBannerSize(900, 98)).toEqual({ w: 728, h: 90 })
     expect(rowBannerSize(700, 98)).toEqual({ w: 468, h: 60 }) // a tablet between sm and 728px
     expect(rowBannerSize(370, 110)).toEqual({ w: 320, h: 100 }) // a phone row

@@ -27,7 +27,8 @@
 // ⛔ THE ROWS CARRY A FIXED-SIZE BANNER, NOT THE IN-FEED UNIT (owner, 2026-11-30, screenshots of the live rows: "your ads are
 // not showing properly", "same for mobile"). The in-feed ad is drawn as a card — a picture beside a short text, ~220px tall
 // at a phone's width — so a row's box (1456×128 on a desktop, ~350×110 on a phone) clipped it: a blank picture area and a
-// cut-off text strip. A row now asks the feed display unit for the widest standard banner its box holds (rowBannerSize);
+// cut-off text strip. A row now asks the feed display unit for the widest standard banner its box holds (rowBannerSize; 728×90
+// at most — 970×90 went unfilled);
 // the two-cell ad card, which has a card's room, keeps the in-feed unit. Quy chế v11 Article 14 and /advertising-policy
 // already say a feed place may hold "an in-feed (native) ad … or a display ad".
 // The inline slot on content pages stays a fixed-size display unit.
@@ -43,8 +44,13 @@ export const ADSENSE_SLOTS = {
   row: '9590054053',
 } as const
 
-/** The standard banners a feed row may carry, widest first: billboard-width leaderboard, leaderboard, banner, large mobile. */
-export const ROW_BANNERS: ReadonlyArray<readonly [number, number]> = [[970, 90], [728, 90], [468, 60], [320, 100]]
+/**
+ * The standard banners a feed row may carry, widest first: leaderboard, banner, large mobile.
+ * ⛔ NOT 970×90 (owner, 2026-11-30, a screenshot of a desktop row showing eno's panel: "i dont see any ads here"): the large
+ * leaderboard is bought far less often, so Google answered `unfilled` on the owner's desktop while the same row filled
+ * elsewhere (measured in Chrome: 970×90 filled once, unfilled once). 728×90 is the most-bought banner there is.
+ */
+export const ROW_BANNERS: ReadonlyArray<readonly [number, number]> = [[728, 90], [468, 60], [320, 100]]
 
 /**
  * The banner a row's box of `w`×`h` px carries: the widest of ROW_BANNERS that fits both ways, or null (eno's panel: the box
