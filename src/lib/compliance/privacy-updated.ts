@@ -316,6 +316,12 @@
  * which re-used REGULATIONS_AMENDMENT on the same day, so THIS DATE DOES NOT MOVE — only the fingerprint below. ⛔ THE GATE
  * CANNOT HOLD IT: the deployed commit already carries '2026-11-30'. If this text ships after 30/11/2026, re-date this AND
  * REGULATIONS_AMENDMENT to that day by hand.
+ * And 2026-11-30 A FOURTH TIME (the same day), THE AD REQUEST'S TRIGGER (the Quy chế's version 11 — Google's in-feed ads in the
+ * listing feeds, owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled"): the policy names no feed placement, but
+ * the ad slots now load only as they come near the screen, so the AdSense recipients row and the cookies paragraph say "when
+ * an ad space on a page comes near your screen". It ships with the Quy chế's version 11 on the same record and day, so THIS
+ * DATE DOES NOT MOVE — only the fingerprint below. ⛔ The gate cannot hold it; if it ships after 30/11/2026, re-date this AND
+ * REGULATIONS_AMENDMENT to that day by hand.
  */
 export const PRIVACY_TEXT_PUBLISHED: string = '2026-11-30'
 
@@ -335,5 +341,7 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-11-30'
 // 2026-11-30 again (same day): Google's ads for every website visitor, personalised only with Advertising, and the one-time
 // re-ask ("or sooner") — dated above, with the Quy chế's version 9. Retaken then.
 // 2026-11-30 a third time (same day): Google's ads in the eno apps from iOS 1.4 and Android 1.0.6, always non-personalised,
-// and the identifiers Google receives there — dated above, with the Quy chế's version 10. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = 'db5a0e6b4533ead5'
+// and the identifiers Google receives there — dated above, with the Quy chế's version 10. Retaken then.
+// 2026-11-30 a fourth time (same day): the ad request waits for its space to come near the screen — dated above, with the Quy
+// chế's version 11. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = 'd8ad0e1faf0c2406'

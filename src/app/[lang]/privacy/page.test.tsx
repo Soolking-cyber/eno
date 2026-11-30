@@ -207,6 +207,9 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
       for (const fact of [
         'Google (Google AdSense) — every visitor of the website and of the eno apps',
         'For every visitor of the website and of the eno apps (iOS app version 1.4 and Android app version 1.0.6 onwards), whatever they choose in the cookie settings. On the website:',
+        // The Quy chế's version 11: the slots load lazily, so the request waits for the ad space to come near the screen.
+        'On the website: when an ad space on a page comes near your screen, your browser requests the ads from Google',
+        'On the website, when an ad space on a page comes near your screen, your browser loads Google’s ad code',
         'your IP address, your browser and device details, the address of the page (including any search words in it) and its own cookie identifiers — for example __gads, __gpi and __eoi',
         'Unless you switched on Advertising in answer to the cookie notice that names Google AdSense, we ask Google for non-personalised ads only',
         'to prevent fraud and invalid traffic, to limit how often an ad is shown and for aggregated reporting',
@@ -257,6 +260,8 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
         'never in the eno app',
         'Only on the website',
         'Inside the eno mobile app, Analytics and Advertising are always off, whatever is stored.',
+        // Before the slots loaded lazily (the Quy chế's version 11).
+        'when a page with an ad space loads',
       ]) expect(en, `${site}: gone — ${gone.slice(0, 50)}`).not.toContain(gone)
       const vi = (await policy(site, 'vi')).replace(/\s+/g, ' ')
       cleanup()

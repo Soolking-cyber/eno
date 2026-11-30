@@ -1,4 +1,4 @@
-// ── Google AdSense on eno.vn: one labelled row between feed pages, one inline slot on public content pages ──────────
+// ── Google AdSense on eno.vn: native in-feed ads in the listing feeds, one inline slot on public content pages ─────────
 //
 // Owner, 2026-11-29: "best integrated into produt feed like our ads", "also in most clicked pages inline ad not annoying
 // one", "you can put in all pages actually to future prof". Asked twice:
@@ -12,22 +12,60 @@
 // on product pages and storefronts), competing classifieds sites and the "Immigration Law" category blocked (an e-visa ad
 // would bypass the licence check of src/lib/licence-stamp.ts). ads.txt and the `google-adsense-account` meta are live.
 //
-// ⛔ FIXED SIZES, NEVER `data-ad-format`: a listing card is 160–300px wide, so no Google size fits a cell, and an ad dressed
-// as a listing breaks the AdSense placement policy. Each slot is its own labelled box whose size is set in CSS before the
-// push (Google's "exact size per screen width" method), so the box never changes height when an ad fills or does not.
+// ⛔ THE FEEDS CARRY GOOGLE'S IN-FEED (NATIVE) UNITS SINCE 2026-11-30 (owner: "adsense study it well for maximum
+// profitability and least annoyingness for users, like in feed ad where user scrolls ads look like normal product in grid
+// view adapt ads for each view type and no more than 1 ad per 10 products scrolled"; asked about Google's 250px minimum
+// width for in-feed ads against a 170–240px grid cell → "a 2-card-wide native ad card"). The in-feed unit is Google's own
+// format for a feed: it matches the feed's look by design, carries Google's "Ad" mark, and sits in eno's labelled box
+// ("Advertisement" / "Quảng cáo" — the only kind of words Google allows beside it). Its rules
+// (support.google.com/adsense/answer/9189037, 9189959, 9189560): at least 250px wide, an explicit width on its container,
+// and a height WE set — a fixed-height parent without an explicit height on the <ins> distorts the ad. So the slot measures
+// its box and writes both sizes on the <ins> in px before the push (adsense-slot.tsx); a box under 250px gets eno's panel.
+// Where they go (listings-explorer.tsx): the grid keeps page one as it is and the full-width row after it, then from the
+// first product of page three it is drawn in blocks of twelve cells — a two-cell ad card, then ten products
+// (feedNativeLayout below); the list view has a row after every ten rows; the map and the video view have none.
+// The inline slot on content pages stays a fixed-size display unit.
 
 /** The publisher id — public, it is in ads.txt and every page that loads the tag. */
 export const ADSENSE_CLIENT = 'ca-pub-8024177228787683'
 
-/** The two display units (AdSense › Ads › By ad unit, created 2026-11-29). */
+/** The fixed-size display unit (AdSense › Ads › By ad unit, created 2026-11-29). The feed row's display unit of that day
+ *  ("eno feed row", 9590054053) is no longer drawn: the feeds carry the in-feed units below. */
 export const ADSENSE_SLOTS = {
-  /** "eno feed row" — the row between feed pages. */
-  feed: '9590054053',
   /** "eno inline" — one slot on a public content page. */
   inline: '2167246647',
 } as const
 
-export type AdSenseSlotKind = keyof typeof ADSENSE_SLOTS
+/**
+ * The in-feed (native) units, created 2026-11-30: "image on the side", 1:1 image, display ads allowed — one per theme, so the
+ * ad's own colours follow the page (the slot picks by `html.dark` when it mounts). Both share one layout key, `data-ad-format`
+ * "fluid".
+ */
+export const ADSENSE_NATIVE = {
+  light: '8537962304',
+  dark: '5632597367',
+  layoutKey: '-bc+bx-47-9q+xs',
+} as const
+
+export type AdSenseSlotKind = 'inline' | 'native'
+/** A native slot's shape: `card` is a grid item two cells wide (its grid row sets its height; the whole row on a phone);
+ *  `row` is a full-width row of a fixed height. */
+export type NativeShape = 'card' | 'row'
+
+/** Google's minimum width for an in-feed ad (support.google.com/adsense/answer/9189037). */
+export const NATIVE_MIN_WIDTH = 250
+
+/**
+ * Lab tools that load our pages to score them — Lighthouse (PageSpeed Insights and Chrome's own panel), WebPageTest, GTmetrix.
+ * ⛔ THEY NEVER ASK GOOGLE FOR AN AD, exactly as an automated browser does not (navigator.webdriver, adsense-slot.tsx): every
+ * run would be an impression nobody saw (invalid traffic on the account), and the tag's ~1 s of main-thread work on a phone
+ * would be scored against a page that a real reader only pays for once it scrolls to an ad (the slots load lazily).
+ */
+export const LAB_TOOL_UA_RE = /Chrome-Lighthouse|Google Page Speed|PTST|GTmetrix/i
+
+export function isAdLabTool(userAgent: string): boolean {
+  return LAB_TOOL_UA_RE.test(userAgent)
+}
 
 export const ADSENSE_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`
 
@@ -55,14 +93,51 @@ export function copyRecordNamesAds(raw: string | null | undefined, answerTs: num
   return m[2] >= ADSENSE_COPY_VERSION && m[2] <= currentCopyVersion
 }
 
+/** Grid cells in one in-feed block: a two-cell ad card, then NATIVE_BLOCK_PRODUCTS products. */
+export const NATIVE_BLOCK_CELLS = 12
+/** Products after each ad card: the owner's "no more than 1 ad per 10 products scrolled". */
+export const NATIVE_BLOCK_PRODUCTS = 10
+
+export interface FeedNativeLayout {
+  /** How many of the products to draw, from the first: the rest wait for the next page (E-ORPHAN). */
+  drawn: number
+  /** The product indices an ad card is drawn right BEFORE — block k's card precedes product `start + 10k`. */
+  adsBefore: number[]
+  /** The grid cells the drawn products and ad cards take: a product is one cell, an ad card two. */
+  cells: number
+}
+
 /**
- * Where the feed draws its ad rows: after each full page of cards, so every listing row stays full at 2, 3 and 4 columns
- * (E-ORPHAN, listings-explorer.tsx). `firstAfter` is the explorer's `shelfAfter` — the twelfth card, or the eleventh when
- * a creative ad takes the first cell — and `pageSize` its FIRST_PAGE_SIZE.
+ * ⛔ WHERE THE GRID DRAWS ITS AD CARDS, AND WHICH PRODUCTS WAIT (owner, 2026-11-30; listings-explorer.tsx). A pure helper so
+ * the arithmetic is pinned by tests rather than re-derived in the landmine file.
+ *
+ * `count` is the products the grid has (after its own page-one rule), `hasMore` whether more pages will come, `start` the index
+ * of the first product of page three (the explorer's `shelfAfter + 1 + FIRST_PAGE_SIZE`: 24, or 23 when a creative ad takes
+ * a cell of page one). Everything before `start` is drawn as the grid always drew it: page one, the full-width rows after it
+ * (the teacher shelf, the guest row, Google's native ROW), then page two's twelve products — so the cells before `start`
+ * fill complete rows at 2, 3 and 4 columns. From `start` the grid is blocks of NATIVE_BLOCK_CELLS (12) cells: one ad card
+ * two cells wide (the whole row of a two-column phone grid), then ten products. Twelve divides 2, 3 and 4, so every block
+ * starts a row and every row is full at every width.
+ *   · ⛔ WHILE `hasMore`, ONLY COMPLETE BLOCKS ARE DRAWN: the products past the last complete block wait for the next page
+ *     (pages bring twelve, a block takes ten), so the grid never ends on a half row while the next page's reserved cells
+ *     append below it.
+ *   · AT THE END OF THE FEED everything is drawn; a last, partial run of products gets no ad card of its own — an ad card
+ *     only ever precedes ten products, so the feed never shows more than one Google ad per ten products.
+ * Spacing: the full-width row after page one precedes page two's twelve products, and each card ten, so there are always at
+ * least ten products between two of Google's ads.
  */
-export function feedAdAfter(index: number, firstAfter: number, pageSize: number): number | null {
-  if (index < firstAfter || (index - firstAfter) % pageSize !== 0) return null
-  return (index - firstAfter) / pageSize
+export function feedNativeLayout(count: number, hasMore: boolean, start: number): FeedNativeLayout {
+  const n = Math.max(0, Math.floor(count))
+  if (n <= start) return { drawn: n, adsBefore: [], cells: n }
+  const blocks = Math.floor((n - start) / NATIVE_BLOCK_PRODUCTS)
+  const drawn = hasMore ? start + blocks * NATIVE_BLOCK_PRODUCTS : n
+  const adsBefore = Array.from({ length: blocks }, (_, k) => start + k * NATIVE_BLOCK_PRODUCTS)
+  return { drawn, adsBefore, cells: drawn + 2 * blocks }
+}
+
+/** The list view: a native row after every NATIVE_BLOCK_PRODUCTS rows (after rows 10, 20, 30…) — its number, or null. */
+export function listAdAfter(index: number): number | null {
+  return (index + 1) % NATIVE_BLOCK_PRODUCTS === 0 ? (index + 1) / NATIVE_BLOCK_PRODUCTS - 1 : null
 }
 
 /**

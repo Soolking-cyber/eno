@@ -6,7 +6,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
  * /advertising-policy and Google AdSense (owner, 2026-11-29: Google display ads in the feed and inline on public pages; since
  * 2026-11-30, "no need to ask just serve everyone" — every website visitor, personalised only with Advertising; the Quy chế's
  * versions 8 and 9, Article 14; and since its version 10, the same day — owner: "ios and android apps next they should show ads
- * too" — the eno apps from iOS 1.4 and Android 1.0.6, through Google's Mobile Ads SDK, always non-personalised). The page names eno's own ads AND Google's: "Who advertises" is scoped to the ads eno sells
+ * too" — the eno apps from iOS 1.4 and Android 1.0.6, through Google's Mobile Ads SDK, always non-personalised; and since its
+ * version 11, the same day — "… no more than 1 ad per 10 products scrolled" — the feeds' native ad placements). The page names eno's own ads AND Google's: "Who advertises" is scoped to the ads eno sells
  * itself (eno records no legal name for Google's advertisers), and a "Google ads" section says where they appear, who vets
  * them, what eno blocks and reviews, who sees them and what Advertising changes, and reports with removal or a block within
  * 24 hours. Both languages.
@@ -75,8 +76,12 @@ describe('/advertising-policy — Google AdSense', () => {
     expect(html).toContain('<a href="#google-ads">Google ads</a>')
     const g = section(html, 'google-ads')
     for (const fact of [
-      'shows display ads from Google AdSense on its website and, from iOS app version 1.4 and Android app version 1.0.6, in its apps, through Google\'s Mobile Ads SDK built into the app (Google\'s WebView API for Ads) — never in earlier app versions, nor in pages an app opens in a separate sheet or in its in-app browser. In both, they appear in the same places:',
-      'one row labelled "Advertisement" at the end of each page of 12 cards in the home feed, category and search results',
+      'shows ads from Google AdSense on its website and, from iOS app version 1.4 and Android app version 1.0.6, in its apps, through Google\'s Mobile Ads SDK built into the app (Google\'s WebView API for Ads) — never in earlier app versions, nor in pages an app opens in a separate sheet or in its in-app browser. In both, they appear in the same places.',
+      // The Quy chế's version 11: the feeds' places, the labels, the formats and the lazy load.
+      'In the grid view of the home feed, category and search results: one row after the first page of 12 cards, then, from the third page of listings, an ad card two listing cards wide (the full width of a phone screen) at the start of each block of 10 listings, so at least 10 listings always separate two ads.',
+      'In the list view: one row after every 10 listings. The map and video views have none, and neither do the Services category, its aisles or searches for visa, immigration, permit or legal services.',
+      'Each is labelled "Advertisement" and carries Google\'s own ad marking (such as an "Ad" badge or the AdChoices icon).',
+      'In the feeds Google may show an in-feed ad styled like the feed — a picture beside a short text — or a display ad, and an ad loads only when its place comes near the screen.',
       'None appear on the legal pages, on account, dashboard, messages, posting, sign-in or admin pages, or on a seller\'s storefront.',
       'They are not listings and never change the order of listings.',
       'Google sells these ads and verifies its advertisers under its own policies, and every Google ad carries Google\'s AdChoices mark',
@@ -94,8 +99,10 @@ describe('/advertising-policy — Google AdSense', () => {
     ]) expect(g, fact.slice(0, 40)).toContain(fact)
     const vi = section(await render('vi'), 'google-ads')
     for (const fact of [
-      'hiển thị quảng cáo hiển thị của Google AdSense trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng, qua Google Mobile Ads SDK của Google được tích hợp trong ứng dụng (WebView API for Ads của Google)',
-      'một hàng có nhãn "Quảng cáo" ở cuối mỗi trang gồm 12 thẻ',
+      'hiển thị quảng cáo của Google AdSense trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng, qua Google Mobile Ads SDK của Google được tích hợp trong ứng dụng (WebView API for Ads của Google)',
+      'Ở chế độ xem lưới của bảng tin trang chủ, trang danh mục và kết quả tìm kiếm: một hàng sau trang đầu tiên gồm 12 thẻ, rồi từ trang tin đăng thứ ba, một thẻ quảng cáo rộng bằng hai thẻ tin đăng (rộng hết màn hình trên điện thoại) ở đầu mỗi nhóm 10 tin đăng, để giữa hai quảng cáo luôn có ít nhất 10 tin đăng.',
+      'Ở chế độ xem danh sách: một hàng sau mỗi 10 tin đăng.',
+      'quảng cáo chỉ được tải khi vị trí của quảng cáo đến gần màn hình',
       'Quảng cáo này không phải là tin đăng và không bao giờ làm thay đổi thứ tự của tin đăng.',
       'mỗi quảng cáo của Google đều có biểu tượng AdChoices của Google',
       'Quảng cáo của Google được hiển thị cho mọi người truy cập website, bất kể lựa chọn trong phần cài đặt cookie.',
@@ -112,6 +119,9 @@ describe('/advertising-policy — Google AdSense', () => {
     // ⛔ …and version 9's "never in its apps" (the Quy chế's version 10 put Google's ads in the apps).
     expect(g).not.toContain('on its website, never in its apps')
     expect(vi).not.toContain('trên website, không bao giờ trong ứng dụng')
+    // ⛔ …and version 10's one row per page of 12 (the Quy chế's version 11 replaced it).
+    expect(g).not.toContain('at the end of each page of 12 cards')
+    expect(vi).not.toContain('ở cuối mỗi trang gồm 12 thẻ')
   })
 
   it('keeps eno’s own ads as they were: one standard feed card, labelled "Ad" / "Quảng cáo"', async () => {

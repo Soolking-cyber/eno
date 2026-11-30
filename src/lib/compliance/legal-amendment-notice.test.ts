@@ -59,8 +59,8 @@ describe('the amendment notice to registered users', () => {
     expect(all).not.toMatch(/eno\.(vn|forum)|visa|itinerar|PayPal/i)
   })
 
-  // The Quy chế's versions 8, 9 and 10 (all 2026-11-30, Google AdSense, then Google's ads for every website visitor, then in
-  // the eno apps too) are Quy chế-only amendments: the bell reads the Terms' record, so its id prefix stays on the Terms'
+  // The Quy chế's versions 8 to 11 (all 2026-11-30, Google AdSense, then Google's ads for every website visitor, then in the
+  // eno apps too, then the feeds' native ad placements) are Quy chế-only amendments: the bell reads the Terms' record, so its id prefix stays on the Terms'
   // version 5, and nothing about any of them is ever announced (immediate, too).
   it('derives one id per account per amendment', async () => {
     expect(AMENDMENT_NOTICE_ID_PREFIX).toBe(`legal-amendment-${LEGAL_AMENDMENT.published}-`)

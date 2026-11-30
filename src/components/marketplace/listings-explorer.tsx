@@ -27,8 +27,8 @@ import { CategoryIcon } from './category-icons'
 import { CategoryTileGlyph } from './category-art'
 import { ListingCard } from './listing-card'
 import { AdCreativeCard } from './ad-creative-card'
-import { AdSenseSlot } from './adsense-slot'
-import { feedAdAfter } from '@/lib/adsense'
+import { AdSenseSlot, NATIVE_CARD_SLOT, NATIVE_ROW_SLOT, useGoogleAdCells } from './adsense-slot'
+import { feedNativeLayout, listAdAfter } from '@/lib/adsense'
 import { isAdCreativeCardData, type AdCreativeCardData } from '@/lib/ads/creative-card'
 import { CompactListingRowSkeleton, COMPACT_LIST_GRID, JOB_ROWS_RULED } from './compact-listing-row-skeleton'
 import { CaptureCard } from './capture-card'
@@ -487,8 +487,12 @@ const FacetBar = dynamic(() => import('./facet-bar').then((m) => m.FacetBar), { 
  *  "Near you" path deliberately pulls a broader set — it distance-filters client-side —
  *  and is the one caller that overrides it. */
 const FIRST_PAGE_SIZE = 12
-/** A search the e-Visa or Legal & permits aisles answer: no Google ad row on it (feedAdRow). */
-const VISA_QUERY_RE = /visa|thị thực|thi thuc|xuất nhập cảnh|xuat nhap canh|immigra|permit|giấy phép|giay phep|luật|lawyer/i
+/** Where a native ad card sits in the grid: two cells from `sm`, the whole row of a phone grid (two columns, or the rentals
+ *  feed's one). Its placeholder in the next page's reserve carries the same classes (`gridPending`). */
+const AD_CARD_SPAN = 'col-span-full sm:col-span-2'
+/** A search the e-Visa or Legal & permits aisles answer: no Google ad on it (`feedGoogleAds`). */
+// Residence cards, passports and TRC (commit gate 2026-11-30): those searches surface Legal & permits rows too.
+const VISA_QUERY_RE = /visa|thị thực|thi thuc|nhập cảnh|nhap canh|thường trú|thuong tru|immigra|permit|giấy phép|giay phep|luật|luat|lawyer|legal|\blaws?\b|pháp lý|phap ly|di trú|di tru|công chứng|cong chung|notar|\btrc\b|tạm trú|tam tru|residence|hộ chiếu|ho chieu|passport/i
 
 /**
  * ⛔ AUTO-PAGINATION STOPS HERE AND WAITS FOR A CLICK — owner, 2026-09-24: "it auto laod too much
@@ -1314,21 +1318,48 @@ export function ListingsExplorer({
   const showAdCreative = shownView === 'grid' && !sellerId && !!adCreative && drawnRows.length > 0
   const shelfAfter = showAdCreative ? FIRST_PAGE_SIZE - 2 : FIRST_PAGE_SIZE - 1
   /**
-   * ⛔ GOOGLE ADSENSE IN THE FEED (owner, 2026-11-29: "best integrated into produt feed like our ads"; src/lib/adsense.ts): one
-   * full-width row after each page of cards — the grid view of the marketplace's home, category and search feeds only (never a
-   * storefront, the map, the list or the video view), at `shelfAfter` and every FIRST_PAGE_SIZE after it, so every listing row
-   * stays full (E-ORPHAN). Keyed by the page it follows, never by a card: a row that changes card keeps its ad.
+   * ⛔ GOOGLE ADSENSE IN THE FEED (owner, 2026-11-29: "best integrated into produt feed like our ads"; 2026-11-30: "like in feed
+   * ad where user scrolls ads look like normal product in grid view adapt ads for each view type and no more than 1 ad per 10
+   * products scrolled" → a 2-card-wide native ad card; src/lib/adsense.ts). Google's in-feed units, in the marketplace's home,
+   * category and search feeds only:
+   *   · the GRID: page one as it was, then one full-width native ROW after it (at `shelfAfter`, where the display row of
+   *     2026-11-29 stood), then from the first product of page three blocks of twelve cells — a native CARD two cells wide,
+   *     then ten products (`nativeLayout` below, feedNativeLayout's contract);
+   *   · the LIST: a native row after every ten rows;
+   *   · never the map or the video view, nor a storefront.
+   * ⛔ Never in the e-Visa or Legal & permits aisles (LICENCE_CHECK_SUBCATEGORIES): a visa ad there would bypass the licence
+   * check (commit gate, 2026-11-29); the listing page skips them the same way. Nor in the Services feed that holds those
+   * aisles, nor on a search for them (commit gate, 2026-11-29: `?q=visa` lists e-Visa rows with no subcategory set).
+   * ⛔ Nor in an app web view that never registered with Google (useGoogleAdCells): the slot is hidden there, and a hidden
+   * two-cell card would leave a hole in a row.
+   * ⛔ THE EXCLUSIONS FOLLOW THE ROWS ON SCREEN, NOT THE FEED ASKED FOR (commit gate, 2026-11-30) — the rentals rule below, for
+   * the same reason: the category, the words and the aisle change on the tap or the keystroke, while the rows drawn change a
+   * debounce, a request and a deferred render later. Keyed on what was asked alone, leaving Services or a visa search would
+   * put a Google ad among the e-Visa and Legal & permits rows still on screen. So:
+   *   · into an excluded feed: no ad from the moment it is asked;
+   *   · out of one: the rows drawn while it was asked keep the feed ad-free until another answer is drawn
+   *     (`adsExcludedDrawnRef`: the very array last drawn under an exclusion).
+   * Every ad is keyed by its place in the feed and the run (`gridRun.generation`), never by a card: a row that changes card
+   * keeps its ad (one push per <ins>, adsense-slot.tsx).
    */
-  const feedAdRow = (index: number) => {
-    // ⛔ Never in the e-Visa or Legal & permits aisles (LICENCE_CHECK_SUBCATEGORIES): a visa ad there would bypass the
-    // licence check (commit gate, 2026-11-29); the listing page skips them the same way.
-    if (shownView !== 'grid' || sellerId || (LICENCE_CHECK_SUBCATEGORIES as readonly string[]).includes(activeSubcategory)) return null
-    // …nor in the Services feed that holds those aisles, nor on a search for them (commit gate, 2026-11-29: `?q=visa` lists
-    // e-Visa rows with no subcategory set).
-    if (activeCategory === 'services' || VISA_QUERY_RE.test(query)) return null
-    const page = feedAdAfter(index, shelfAfter, FIRST_PAGE_SIZE)
-    return page === null ? null : <AdSenseSlot key={`adsense:${gridRun.generation}:${page}`} kind="feed" className="col-span-full py-4" />
-  }
+  const googleAdCells = useGoogleAdCells()
+  const adsExcludedAsked = !!sellerId || (LICENCE_CHECK_SUBCATEGORIES as readonly string[]).includes(activeSubcategory)
+    || activeCategory === 'services' || VISA_QUERY_RE.test(query.normalize('NFC'))
+  const adsExcludedDrawnRef = useRef<SerializedListingCard[] | null>(null)
+  // ⛔ AND ANY FEED THAT DRAWS AN e-VISA OR LEGAL & PERMITS ROW, whatever was asked (commit gate 2026-11-30: Article 14 promises
+  // no ads beside visa, immigration, permit or legal-services results, and no word list catches every search — "attorney", a typo).
+  const licenceRowOnScreen = gridListings.some((l) => !!l.subcategorySlug && (LICENCE_CHECK_SUBCATEGORIES as readonly string[]).includes(l.subcategorySlug))
+  const adsExcludedOnScreen = adsExcludedAsked || licenceRowOnScreen || adsExcludedDrawnRef.current === gridListings
+  useEffect(() => { adsExcludedDrawnRef.current = adsExcludedOnScreen ? gridListings : null })
+  const feedGoogleAds = googleAdCells && !adsExcludedOnScreen
+  const gridGoogleAds = feedGoogleAds && shownView === 'grid'
+  const listGoogleAds = feedGoogleAds && shownView === 'compact'
+  /** The grid's full-width native row after page one — after the card at `shelfAfter`, as the teacher shelf and guest row. */
+  const feedAdRow = (index: number) => (
+    gridGoogleAds && index === shelfAfter
+      ? <AdSenseSlot key={`adsense-row:${gridRun.generation}`} kind="native" shape="row" className="col-span-full my-2" />
+      : null
+  )
   /**
    * ⛔ THE RENTALS FEED IS ONE COLUMN OF LARGE SQUARE CARDS ON A PHONE (owner-approved 2026-11-14, cook r06 rentals-a: "after this
    * cook round build all best options and deploy"; listing-grid.ts LISTING_GRID_WIDE). The grid view of `?category=rentals`
@@ -3942,7 +3973,20 @@ export function ListingsExplorer({
    */
   // Only page 1's own overflow (at most the ad's one row): a page counter reset to 1 by a filter change still shows the OLD feed's
   // longer list while the new one loads (back-nav-filter tests), and that list is never cut here.
-  const gridRows = page === 1 && hasMore && drawnRows.length > shelfAfter + 1 && drawnRows.length <= FIRST_PAGE_SIZE + 1 ? drawnRows.slice(0, shelfAfter + 1) : drawnRows
+  const pageRows = page === 1 && hasMore && drawnRows.length > shelfAfter + 1 && drawnRows.length <= FIRST_PAGE_SIZE + 1 ? drawnRows.slice(0, shelfAfter + 1) : drawnRows
+  /**
+   * ⛔ GOOGLE'S AD CARDS, AND THE PRODUCTS THAT WAIT FOR THEM (owner, 2026-11-30; `gridGoogleAds` above). From the first product
+   * of page three (`nativeStart`: page one's cells and page two's twelve products before it fill complete rows) the grid is
+   * blocks of twelve cells, a two-cell native card then ten products — src/lib/adsense.ts feedNativeLayout, whose tests pin
+   * the arithmetic. ⛔ E-ORPHAN: while more pages are coming only complete blocks are drawn, and the products past the last one
+   * wait for the next page (a page brings twelve, a block takes ten); the end of a feed draws every product. Without Google's
+   * ads here (`gridGoogleAds` false) the grid is exactly `pageRows`, as before.
+   */
+  const nativeStart = shelfAfter + 1 + FIRST_PAGE_SIZE
+  const nativeLayout = gridGoogleAds ? feedNativeLayout(pageRows.length, hasMore, nativeStart) : null
+  const gridRows = nativeLayout && nativeLayout.drawn < pageRows.length ? pageRows.slice(0, nativeLayout.drawn) : pageRows
+  /** The ad card drawn before the product at an index: its block's number. */
+  const adCardBlock = new Map((nativeLayout?.adsBefore ?? []).map((at, block) => [at, block]))
   /**
    * ⛔ THE NEXT ROWS ARE RESERVED IN THE GRID THE MOMENT THEY ARE ASKED FOR — as skeleton cells in the
    * SAME grid, so a page that is on its way already has its height.
@@ -3984,6 +4028,29 @@ export function ListingsExplorer({
     const landed = listingsData as { offset?: number; listings?: SerializedListingCard[] } | undefined
     if (queryShowingStaleSet || landed?.offset !== (page - 1) * FIRST_PAGE_SIZE) return 0
     return Math.min(next, (landed.listings ?? []).filter((l) => !loadedIds.has(l.id)).length)
+  })()
+  /**
+   * The grid's reserve, item by item: `cell` a product's placeholder, `ad` an ad card's. While Google's ad cards are in the grid
+   * it is what the rows on their way WILL draw once laid out by feedNativeLayout — the held products, the next page's rows and
+   * the ad cards that complete their blocks, each card at its block's start — not the bare row count. ⛔ AN AD CARD IS RESERVED
+   * AS ONE PLACEHOLDER OF THE CARD'S OWN SIZE (AD_CARD_SPAN + NATIVE_CARD_SLOT, commit gate 2026-11-30), never as two product
+   * cells: in the rentals feed's one-column phone grid two cells were two tall square rental placeholders (~900px) for a card
+   * of max(272px, 50vw + 65px). Whole blocks while more will come, so the reserve still appends after complete rows at 2, 3
+   * and 4 columns.
+   */
+  const gridPending: Array<'cell' | 'ad'> = (() => {
+    if (!nativeLayout || pendingRows <= 0) return Array.from({ length: Math.max(0, pendingRows) }, () => 'cell' as const)
+    // The grid lagging rows already loaded: `hasMore` is already theirs. A page on its way: will more follow it?
+    const lagging = shownListings.length > gridListings.length
+    const moreAfter = lagging ? hasMore : hasMore && listings.length + pendingRows < totalCount
+    const after = feedNativeLayout(pageRows.length + pendingRows, moreAfter, nativeStart)
+    const adAt = new Set(after.adsBefore)
+    const items: Array<'cell' | 'ad'> = []
+    for (let i = nativeLayout.drawn; i < after.drawn; i++) {
+      if (adAt.has(i)) items.push('ad')
+      items.push('cell')
+    }
+    return items
   })()
   useEffect(() => {
     if (!hasMore) return
@@ -6182,10 +6249,15 @@ export function ListingsExplorer({
                 <div data-feed-restoring={restoring || undefined} className={cn('feed-grid', rentalsWide ? LISTING_GRID_WIDE : LISTING_GRID, rentalsWide ? 'max-sm:[&>.col-span-full]:px-3' : (goodsGrid || sellerId) ? 'max-sm:[&>.col-span-full:not([data-capture-panel])]:px-3' : 'max-sm:[&>.col-span-full]:px-3', goodsGrid && 'max-sm:gap-y-10')}>
                   {/* The creative ad: one sibling BEFORE the rows, never one of them (see `showAdCreative`). */}
                   {showAdCreative && <AdCreativeCard ad={adCreative!} />}
-                  {/* ⛔ flatMap, so a Google ad row (feedAdRow) is its OWN keyed sibling after a page's last card — never inside a
-                      row's Fragment, whose key changes with the card at that index: a re-keyed <ins> is a new ad request without a
-                      user action (src/components/marketplace/adsense-slot.tsx). */}
+                  {/* ⛔ flatMap, so each Google ad — the native card before a block's first product (`adCardBlock`), the native row
+                      after page one (feedAdRow) — is its OWN keyed sibling, never inside a row's Fragment, whose key changes with
+                      the card at that index: a re-keyed <ins> is a new ad request without a user action
+                      (src/components/marketplace/adsense-slot.tsx). The card is two cells from `sm` and the whole row of a phone
+                      grid (two columns, or the one of the rentals feed); every block starts a row (feedNativeLayout). */}
                   {gridRows.flatMap((l, index) => [
+                    adCardBlock.has(index)
+                      ? <AdSenseSlot key={`adsense-card:${gridRun.generation}:${adCardBlock.get(index)}`} kind="native" shape="card" className={AD_CARD_SPAN} />
+                      : null,
                     <Fragment key={`${gridRun.generation}:${l.id}`}>
                       {/* data-feed-card = the back-nav restore ANCHOR. The return-to-feed
                           effect realigns this exact element, which is what makes "put me
@@ -6310,9 +6382,11 @@ export function ListingsExplorer({
                     </Fragment>,
                     feedAdRow(index),
                   ])}
-                  {/* The next page's reserved cells — see `pendingRows`. Decorative: the rows
-                      they stand in for announce themselves when they land. */}
-                  {Array.from({ length: pendingRows }, (_, i) => (
+                  {/* The next page's reserved cells — see `pendingRows` (`gridPending` while Google's ad cards are in the grid).
+                      Decorative: the rows they stand in for announce themselves when they land. */}
+                  {gridPending.map((item, i) => item === 'ad' ? (
+                    <div key={`pending-ad-${i}`} data-feed-skeleton-ad="" aria-hidden="true" className={cn(AD_CARD_SPAN, NATIVE_CARD_SLOT)} />
+                  ) : (
                     <div key={`pending-${i}`} data-feed-skeleton="" aria-hidden="true" className="flex flex-col h-full">
                       <ListingCardSkeleton teacher={teacherCells} wide={rentalsWide} look={goodsGrid ? 'goods' : undefined} />
                     </div>
@@ -6563,7 +6637,10 @@ export function ListingsExplorer({
                    skeleton (compact-listing-row-skeleton.tsx) — a replacement needs the same
                    pair or the column collapses and rebounds while the chunk arrives. */
                 <div data-feed-restoring={restoring || undefined} className={cn(COMPACT_LIST_GRID, jobsOnScreen && JOB_ROWS_RULED)}>
-                  {drawnRows.map((l, index) => (
+                  {/* flatMap, as the grid: the native row after every ten rows (`listGoogleAds`, listAdAfter) is its own keyed
+                      sibling, never inside a row's Fragment (a re-keyed <ins> would be a new ad request). Ten is even, so the
+                      two-column list from `lg` stays full above every row. */}
+                  {drawnRows.flatMap((l, index) => [
                     <Fragment key={`${gridRun.generation}:${l.id}`}>
                       {/* data-feed-card = the back-nav restore anchor (see the grid above). */}
                       <div data-feed-card={l.id} data-sid={l.sellerId}>
@@ -6582,15 +6659,23 @@ export function ListingsExplorer({
                           default presentation (`jobsRows`: Jobs on a phone): there it replaces a grid that carried the row,
                           and a guest must not lose it. The list a reader chose never had it and still does not. */}
                       {index === FIRST_PAGE_SIZE - 1 && jobsRows && <CaptureCard jobs />}
-                    </Fragment>
-                  ))}
-                  {/* The next page's reserved rows — see `pendingRows`. */}
-                  {Array.from({ length: pendingRows }, (_, i) => (
+                    </Fragment>,
+                    listGoogleAds && listAdAfter(index) !== null
+                      ? <AdSenseSlot key={`adsense-list:${gridRun.generation}:${listAdAfter(index)}`} kind="native" shape="row" className="col-span-full" />
+                      : null,
+                  ])}
+                  {/* The next page's reserved rows — see `pendingRows`. ⛔ WITH THE NATIVE ROWS THEY WILL BRING (commit gate,
+                      2026-11-30): a reserved row of the ad row's own height (NATIVE_ROW_SLOT) after each reserved row that a
+                      native row will follow (listAdAfter of its index), so the page lands in the space reserved for it. */}
+                  {Array.from({ length: pendingRows }, (_, i) => [
                     <div key={`pending-${i}`} data-feed-skeleton="" aria-hidden="true">
                       {/* Jobs: the tile-less job placeholder (batch 78, commit review) — the list is ruled and its rows have no tile. */}
                       <CompactListingRowSkeleton job={jobsOnScreen} />
-                    </div>
-                  ))}
+                    </div>,
+                    listGoogleAds && listAdAfter(drawnRows.length + i) !== null
+                      ? <div key={`pending-ad-${i}`} data-feed-skeleton-ad="" aria-hidden="true" className={cn('col-span-full', NATIVE_ROW_SLOT)} />
+                      : null,
+                  ])}
                 </div>
               )}
               </div>

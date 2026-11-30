@@ -306,10 +306,12 @@ export function RankingContent({ diversityWindow }: { diversityWindow: number })
           )}
         </p>
         {/* eno's own paid ads (src/lib/ads/serve.ts: one pick, first on page 1, "Ad"/"Quảng cáo"; never an input to
-            browseRankScore) and Google AdSense (src/lib/adsense.ts feedAdAfter — a row after each page of 12 cards;
-            adsense-slot.tsx — fixed boxes, the label; non-personalised without Advertising). Quy chế v10 Article 14 states the
-            same — since v10 (owner, 2026-11-30: "ios and android apps next they should show ads too") also in the apps from iOS
-            1.4 and Android 1.0.6, through Google's Mobile Ads SDK (src/lib/adsense.ts appShowsAds), always non-personalised. ⚠️ Each English string stays ≤ 400 characters and PLAIN (gen-ui-strings). */}
+            browseRankScore) and Google AdSense (src/lib/adsense.ts feedNativeLayout / listAdAfter since Quy chế v11 — the grid's
+            row after page one, then a two-card ad card opening each block of ten from page three; the list's row after every
+            ten; none in the map or video views; adsense-slot.tsx — the boxes, the label; non-personalised without Advertising).
+            Quy chế v11 Article 14 states the same — since v10 (owner, 2026-11-30: "ios and android apps next they should show
+            ads too") also in the apps from iOS 1.4 and Android 1.0.6, through Google's Mobile Ads SDK (src/lib/adsense.ts
+            appShowsAds), always non-personalised. ⚠️ Each English string stays ≤ 400 characters and PLAIN (gen-ui-strings). */}
         <p>
           {tr(
             'Ads sold by the platform itself — an advertiser’s own ad card, or a listing its shop pays to promote — appear only in the places set out at /advertising-policy, and always carry an “Ad” label. Paying for one does not change any listing’s score.',
@@ -318,8 +320,14 @@ export function RankingContent({ diversityWindow }: { diversityWindow: number })
         </p>
         <p>
           {tr(
-            'Google ads (Google AdSense) appear on the website and, from iOS app version 1.4 and Android app version 1.0.6, in our apps, in the same fixed places: a separate row at the end of each page of 12 cards in the home, category and search results, and one space of public pages such as guides, listing pages and help articles. Each is labelled “Advertisement”.',
-            'Quảng cáo của Google (Google AdSense) xuất hiện trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng của chúng tôi, tại cùng các vị trí cố định: một hàng riêng ở cuối mỗi trang gồm 12 thẻ trong kết quả ở trang chủ, trang danh mục và tìm kiếm, và một vị trí trên các trang công khai như bài hướng dẫn, trang tin đăng và bài trợ giúp. Mỗi vị trí đều có nhãn “Quảng cáo”.',
+            'Google ads (Google AdSense) appear on the website and, from iOS app version 1.4 and Android app version 1.0.6, in our apps, in the same fixed places. In the grid view of the home, category and search results: a row after the first page of 12 cards, then, from the third page, an ad card two listings wide opening each block of 10 listings.',
+            'Quảng cáo của Google (Google AdSense) xuất hiện trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng của chúng tôi, tại cùng các vị trí cố định. Ở chế độ xem lưới của kết quả ở trang chủ, trang danh mục và tìm kiếm: một hàng sau trang đầu tiên gồm 12 thẻ, rồi từ trang thứ ba, một thẻ quảng cáo rộng bằng hai tin đăng ở đầu mỗi nhóm 10 tin đăng.',
+          )}
+        </p>
+        <p>
+          {tr(
+            'In the list view there is a row after every 10 listings; the map and video views have none. Public pages such as guides, listing pages and help articles have one space each. Each ad is labelled “Advertisement” and carries Google’s own ad marking (such as an “Ad” badge or the AdChoices icon); in the feeds it may take the look of the feed.',
+            'Ở chế độ xem danh sách, có một hàng sau mỗi 10 tin đăng; chế độ xem bản đồ và chế độ xem video không có quảng cáo. Mỗi trang công khai như bài hướng dẫn, trang tin đăng và bài trợ giúp có một vị trí. Mỗi vị trí đều có nhãn “Quảng cáo” và mang dấu hiệu quảng cáo của chính Google (như nhãn “Ad” hoặc biểu tượng AdChoices); trong bảng tin, quảng cáo có thể mang giao diện của bảng tin.',
           )}
         </p>
         <p>

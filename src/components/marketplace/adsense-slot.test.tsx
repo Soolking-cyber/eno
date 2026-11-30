@@ -21,20 +21,63 @@ beforeEach(() => {
   document.head.querySelectorAll('script[src*="adsbygoogle"]').forEach((s) => s.remove())
   delete window.adsbygoogle
   delete window.__enoAdsensePersonalised
+  document.documentElement.classList.remove('dark')
+  sizeBoxes(600, 280)
 })
 afterEach(() => {
   cleanup()
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
   delete (navigator as { userAgent?: string }).userAgent // a per-test user agent (withUA) never leaks into the next test
 })
 
 const scripts = () => document.head.querySelectorAll('script[src*="pagead2.googlesyndication.com"]').length
+/** Google's tag "loads" (jsdom fetches no script): every waiting slot pushes. */
+const loadTag = () => act(async () => { document.head.querySelector<HTMLScriptElement>('script[src*="pagead2.googlesyndication.com"]')!.onload!(new Event('load')) })
+
+/**
+ * jsdom has no layout: a native slot's box (`[data-adsense-box]`) measures `w`×`h`, and a ResizeObserver reports each box it
+ * starts observing (as a browser does, on the next frame).
+ */
+function sizeBoxes(w: number, h: number) {
+  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+    const r = this.hasAttribute('data-adsense-box') ? { width: w, height: h } : { width: 0, height: 0 }
+    return { ...r, x: 0, y: 0, top: 0, left: 0, right: r.width, bottom: r.height, toJSON: () => ({}) } as DOMRect
+  })
+  vi.stubGlobal('ResizeObserver', class {
+    constructor(private cb: ResizeObserverCallback) {}
+    observe(el: Element) { queueMicrotask(() => this.cb([{ target: el } as ResizeObserverEntry], this as unknown as ResizeObserver)) }
+    unobserve() {}
+    disconnect() {}
+  })
+}
+
+/** An IntersectionObserver the test drives: nothing is near the viewport until `scrollNear()`. */
+function installIO() {
+  const live: Array<{ cb: IntersectionObserverCallback; els: Element[]; margin?: string; self: IntersectionObserver }> = []
+  vi.stubGlobal('IntersectionObserver', class {
+    private o: (typeof live)[number]
+    constructor(cb: IntersectionObserverCallback, opts?: IntersectionObserverInit) {
+      this.o = { cb, els: [], margin: opts?.rootMargin, self: this as unknown as IntersectionObserver }
+      live.push(this.o)
+    }
+    observe(el: Element) { this.o.els.push(el) }
+    unobserve() {}
+    disconnect() { this.o.els = [] }
+    takeRecords() { return [] }
+  })
+  return {
+    margins: () => live.map((o) => o.margin),
+    scrollNear: () => act(async () => { for (const o of live) if (o.els.length) o.cb(o.els.map((target) => ({ isIntersecting: true, target }) as unknown as IntersectionObserverEntry), o.self) }),
+  }
+}
 
 describe('AdSenseSlot (owner 2026-11-30: "just serve everyone")', () => {
   it('without the Advertising "yes": Google\'s ad all the same, NON-personalised', async () => {
     const AdSenseSlot = await freshSlot()
-    const { container } = render(<AdSenseSlot kind="feed" />)
+    const { container } = render(<AdSenseSlot kind="inline" />)
     await act(async () => {})
-    expect(container.querySelector('ins.adsbygoogle')?.getAttribute('data-ad-slot')).toBe('9590054053')
+    expect(container.querySelector('ins.adsbygoogle')?.getAttribute('data-ad-slot')).toBe('2167246647')
     expect(container.querySelector('[data-adsense-state="ads"]')).not.toBeNull()
     expect(container.textContent).not.toContain('Advertise on eno.vn')
     expect(window.adsbygoogle?.requestNonPersonalizedAds).toBe(1)
@@ -42,19 +85,25 @@ describe('AdSenseSlot (owner 2026-11-30: "just serve everyone")', () => {
     expect(scripts()).toBe(1)
   })
 
-  it('with it: personalised — no NPA flag; one labelled, fixed-size <ins> per unit, test mode off eno.vn, the tag once', async () => {
+  it('with it: personalised — no NPA flag; one labelled <ins> per unit, test mode off eno.vn, the tag once', async () => {
     h.consent = true
     const AdSenseSlot = await freshSlot()
-    const { container } = render(<><AdSenseSlot kind="feed" /><AdSenseSlot kind="inline" /></>)
+    const { container } = render(<><AdSenseSlot kind="inline" /><AdSenseSlot kind="native" shape="row" /></>)
     await act(async () => {})
-    const ins = [...container.querySelectorAll('ins.adsbygoogle')]
-    expect(ins.map((i) => i.getAttribute('data-ad-slot'))).toEqual(['9590054053', '2167246647'])
+    const ins = [...container.querySelectorAll<HTMLElement>('ins.adsbygoogle')]
+    expect(ins.map((i) => i.getAttribute('data-ad-slot'))).toEqual(['2167246647', '8537962304'])
     for (const i of ins) {
       expect(i.getAttribute('data-ad-client')).toBe('ca-pub-8024177228787683')
       expect(i.getAttribute('data-adtest')).toBe('on') // jsdom's host is localhost
-      expect(i.hasAttribute('data-ad-format')).toBe(false) // fixed sizes only
-      expect(i.className).toMatch(/w-\[300px\] h-\[250px\]/)
     }
+    // The inline unit: a fixed-size display box, no format.
+    expect(ins[0].hasAttribute('data-ad-format')).toBe(false)
+    expect(ins[0].className).toMatch(/w-\[300px\] h-\[250px\]/)
+    // The in-feed unit: fluid, its layout key, and the box's measured size in px on the <ins> itself (Google's rule).
+    expect(ins[1].getAttribute('data-ad-format')).toBe('fluid')
+    expect(ins[1].getAttribute('data-ad-layout-key')).toBe('-bc+bx-47-9q+xs')
+    expect(ins[1].style.display).toBe('block')
+    expect([ins[1].style.width, ins[1].style.height]).toEqual(['600px', '280px'])
     expect(window.adsbygoogle?.requestNonPersonalizedAds).toBeUndefined()
     expect(window.__enoAdsensePersonalised).toBe(true)
     expect(container.textContent).toContain('Advertisement')
@@ -64,7 +113,7 @@ describe('AdSenseSlot (owner 2026-11-30: "just serve everyone")', () => {
   it('⛔ withdrawn after this page asked for personalised ads: a new slot shows eno\'s panel until a full load', async () => {
     h.consent = true
     const AdSenseSlot = await freshSlot()
-    const first = render(<AdSenseSlot kind="feed" />)
+    const first = render(<AdSenseSlot kind="native" shape="card" />)
     await act(async () => {})
     expect(window.__enoAdsensePersonalised).toBe(true)
     first.unmount() // a client navigation to a page without slots, where Advertising is switched off (no reload there)
@@ -82,9 +131,9 @@ describe('AdSenseSlot (owner 2026-11-30: "just serve everyone")', () => {
     h.native = true
     withUA(`${APP_UA} EnoAds/1`)
     const AdSenseSlot = await freshSlot()
-    const { container } = render(<AdSenseSlot kind="feed" />)
+    const { container } = render(<AdSenseSlot kind="native" shape="card" />)
     await act(async () => {})
-    expect(container.querySelector('ins.adsbygoogle')).not.toBeNull()
+    expect(container.querySelector('ins.adsbygoogle')?.getAttribute('data-ad-format')).toBe('fluid')
     expect(window.adsbygoogle?.requestNonPersonalizedAds).toBe(1) // the apps force Advertising off
     expect(container.querySelector('aside')?.className).toContain('native-noads-hidden') // shown only with html.native-ads
     expect(scripts()).toBe(1)
@@ -115,10 +164,10 @@ describe('AdSenseSlot (owner 2026-11-30: "just serve everyone")', () => {
   it('⛔ an automated browser (navigator.webdriver) never asks Google — invalid traffic otherwise', async () => {
     Object.defineProperty(navigator, 'webdriver', { configurable: true, get: () => true }) // jsdom has none
     const AdSenseSlot = await freshSlot()
-    const { container } = render(<AdSenseSlot kind="feed" />)
+    const { container } = render(<><AdSenseSlot kind="native" shape="card" /><AdSenseSlot kind="inline" /></>)
     await act(async () => {})
     expect(container.querySelector('ins.adsbygoogle')).toBeNull()
-    expect(container.querySelector('[data-adsense-state="house"]')).not.toBeNull()
+    expect(container.querySelectorAll('[data-adsense-state="house"]')).toHaveLength(2)
     expect(scripts()).toBe(0)
     delete (navigator as { webdriver?: boolean }).webdriver
   })
@@ -136,9 +185,104 @@ describe('AdSenseSlot (owner 2026-11-30: "just serve everyone")', () => {
 
   it('is never a listing to the feed\'s own code (no data-feed-card, data-sid or .card-root)', async () => {
     const AdSenseSlot = await freshSlot()
-    const { container } = render(<AdSenseSlot kind="feed" />)
+    const { container } = render(<><AdSenseSlot kind="native" shape="card" /><AdSenseSlot kind="native" shape="row" /></>)
     await act(async () => {})
     expect(container.querySelector('[data-feed-card], [data-sid], .card-root, a[data-card-link]')).toBeNull()
+  })
+})
+
+describe('the in-feed (native) unit (owner 2026-11-30: "ads look like normal product in grid view")', () => {
+  it('⛔ a box under Google\'s 250px minimum: eno\'s panel, the tag never loads, nothing is pushed', async () => {
+    sizeBoxes(240, 300)
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<AdSenseSlot kind="native" shape="card" />)
+    await act(async () => {})
+    await act(async () => {})
+    expect(container.querySelector('ins.adsbygoogle')).toBeNull()
+    expect(container.querySelector('[data-adsense-state="house"]')).not.toBeNull()
+    expect(container.textContent).toContain('Advertise on eno.vn')
+    expect(scripts()).toBe(0)
+    expect(window.adsbygoogle).toBeUndefined()
+  })
+
+  it('exactly 250px wide is enough: the ad, pushed once at that size', async () => {
+    sizeBoxes(250, 260)
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<AdSenseSlot kind="native" shape="card" />)
+    await act(async () => {})
+    await loadTag()
+    const ins = container.querySelector<HTMLElement>('ins.adsbygoogle')!
+    expect([ins.style.width, ins.style.height]).toEqual(['250px', '260px'])
+    expect(window.adsbygoogle).toHaveLength(1)
+  })
+
+  it('a box with no size yet (display:none, not laid out) is never pushed', async () => {
+    sizeBoxes(0, 0)
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<AdSenseSlot kind="native" shape="row" />)
+    await act(async () => {})
+    expect(container.querySelector('[data-adsense-state="ads"]')).not.toBeNull()
+    expect(scripts()).toBe(0)
+  })
+
+  it('the dark theme at mount picks the dark unit', async () => {
+    document.documentElement.classList.add('dark')
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<><AdSenseSlot kind="native" shape="card" /><AdSenseSlot kind="inline" /></>)
+    await act(async () => {})
+    expect([...container.querySelectorAll('ins.adsbygoogle')].map((i) => i.getAttribute('data-ad-slot'))).toEqual(['5632597367', '2167246647'])
+  })
+
+  it('⛔ lazy: no tag and no push until the slot is within about a screen of the viewport — every kind', async () => {
+    const io = installIO()
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<><AdSenseSlot kind="native" shape="card" /><AdSenseSlot kind="native" shape="row" /><AdSenseSlot kind="inline" /></>)
+    await act(async () => {})
+    expect(container.querySelectorAll('ins.adsbygoogle')).toHaveLength(3)
+    expect(scripts()).toBe(0)
+    expect(window.adsbygoogle).toBeUndefined()
+    expect(io.margins()).toEqual(['100% 0px', '100% 0px', '100% 0px'])
+    await io.scrollNear()
+    await act(async () => {})
+    expect(scripts()).toBe(1)
+    await loadTag()
+    expect(window.adsbygoogle).toHaveLength(3) // one push per <ins>
+    await io.scrollNear() // a second report never pushes again
+    await act(async () => {})
+    expect(window.adsbygoogle).toHaveLength(3)
+  })
+
+  it('⛔ a lab tool (Lighthouse, PageSpeed, WebPageTest, GTmetrix) never asks Google: eno\'s panel, no tag', async () => {
+    Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => 'Mozilla/5.0 (Linux; Android 11) Chrome/129.0.0.0 Mobile Safari/537.36 Chrome-Lighthouse' })
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<><AdSenseSlot kind="native" shape="card" /><AdSenseSlot kind="inline" /></>)
+    await act(async () => {})
+    expect(container.querySelector('ins.adsbygoogle')).toBeNull()
+    expect(container.querySelectorAll('[data-adsense-state="house"]')).toHaveLength(2)
+    expect(scripts()).toBe(0)
+  })
+
+  it('the label line sits inside the slot above the box, which takes the rest; the slot reserves its own size', async () => {
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<><AdSenseSlot kind="native" shape="card" className="col-span-full sm:col-span-2" /><AdSenseSlot kind="native" shape="row" /></>)
+    await act(async () => {})
+    const [card, row] = [...container.querySelectorAll('aside')]
+    expect(card.getAttribute('data-adsense-shape')).toBe('card')
+    expect(card.className).toContain('col-span-full sm:col-span-2')
+    expect(card.className).toContain('max-sm:h-[max(272px,calc(50vw+65px))]')
+    expect(row.className).toContain('h-[132px] sm:h-[150px]')
+    // The feed's reserves copy these exact classes (listings-explorer.tsx: the grid's card placeholder, the list's row one).
+    const { NATIVE_CARD_SLOT, NATIVE_ROW_SLOT } = await import('./adsense-slot')
+    for (const c of NATIVE_CARD_SLOT.split(' ')) expect(card.className.split(' ')).toContain(c)
+    for (const c of NATIVE_ROW_SLOT.split(' ')) expect(row.className.split(' ')).toContain(c)
+    for (const a of [card, row]) {
+      // Inside a full-height wrapper, so the phone grid's padding back onto the gutter applies (an inset-0 ignores padding).
+      expect(a.firstElementChild!.className).toBe('relative h-full')
+      const inner = a.firstElementChild!.firstElementChild!
+      expect(inner.className).toContain('absolute inset-0 flex flex-col')
+      expect(inner.children[0].textContent).toBe('Advertisement')
+      expect(inner.children[1].className).toContain('flex-1')
+    }
   })
 })
 
@@ -149,5 +293,14 @@ describe('on the server', () => {
     const html = renderToStaticMarkup(<AdSenseSlot kind="inline" />)
     expect(html).not.toMatch(/Advertise|Advertisement|adsbygoogle/)
     expect(html).toContain('w-[300px] h-[250px] sm:w-[336px] sm:h-[280px]')
+  })
+  it('a native row or card: the same reserved size as after mount (no CLS)', async () => {
+    const AdSenseSlot = await freshSlot()
+    const { renderToStaticMarkup } = await import('react-dom/server')
+    const row = renderToStaticMarkup(<AdSenseSlot kind="native" shape="row" className="col-span-full" />)
+    const card = renderToStaticMarkup(<AdSenseSlot kind="native" shape="card" />)
+    for (const html of [row, card]) expect(html).not.toMatch(/Advertise|Advertisement|adsbygoogle/)
+    expect(row).toContain('h-[132px] sm:h-[150px]')
+    expect(card).toContain('max-sm:h-[max(272px,calc(50vw+65px))]')
   })
 })

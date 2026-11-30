@@ -19,7 +19,7 @@ import { PROVIDER_OF_RECORD } from '@/lib/visa-provider'
 import { ADVERTISING_LAW, LEGAL_BASIS } from '@/lib/compliance/legal-basis'
 import { FEED_DIVERSITY_WINDOW } from '@/lib/feed-diversity'
 import { PROHIBITED_AMENDED, PROHIBITED_AMENDMENT, REGULATIONS_AMENDED, REGULATIONS_AMENDMENT } from '@/lib/compliance/legal-amendment'
-import { V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V2_SUPERSEDED, V3, V3_PATHS, V3_SUPERSEDED, V4, V4_PATHS, V4_SUPERSEDED, V5, V5_PATHS, V5_SUPERSEDED, V6, V6_PATHS, V6_SUPERSEDED, V7, V7_PATHS, V7_SUPERSEDED, V8, V8_PATHS, V8_SUPERSEDED, V9, V9_PATHS, V9_SUPERSEDED, archivedPath } from '@/lib/compliance/legal-archive'
+import { V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V2_SUPERSEDED, V3, V3_PATHS, V3_SUPERSEDED, V4, V4_PATHS, V4_SUPERSEDED, V5, V5_PATHS, V5_SUPERSEDED, V6, V6_PATHS, V6_SUPERSEDED, V7, V7_PATHS, V7_SUPERSEDED, V8, V8_PATHS, V8_SUPERSEDED, V9, V9_PATHS, V9_SUPERSEDED, V10, V10_PATHS, V10_SUPERSEDED, archivedPath } from '@/lib/compliance/legal-archive'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 /**
@@ -44,16 +44,17 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
  * LEGAL_AMENDMENT on 2026-10-07 — a Terms-only amendment that changed nothing here) — and the version numbers
  * from REGULATIONS_VERSION / REGULATIONS_PREVIOUS_VERSION (site-legal.ts), never TOS_VERSION: the Terms
  * count their own versions.
- * ⚠️ AND SIX TIMES IN 2026-11: version 5 (03/11/2026 — partner services and their fees, eno.vn only), version 6 (25/11/2026
+ * ⚠️ AND SEVEN TIMES IN 2026-11: version 5 (03/11/2026 — partner services and their fees, eno.vn only), version 6 (25/11/2026
  * — Article 7's free availability check withdrawn, both editions, in the same deploy as the Terms' version 4), version 7
  * (29/11/2026 — Article 2's affiliation paragraph naming eno.forum withdrawn, both editions, in the same deploy as the Terms'
  * version 5), version 8 (30/11/2026 — Article 14: the Google AdSense display ads and what eno's own ads are, both
  * editions, a Quy chế-only amendment), version 9 (30/11/2026, the same day — Article 14: Google's ads shown to every
- * visitor, personalised only with Advertising consent, both editions, Quy chế-only) and version 10 (2026-11-30, the same day
+ * visitor, personalised only with Advertising consent, both editions, Quy chế-only), version 10 (30/11/2026, the same day
  * again — Article 14: Google's ads also in the eno apps from iOS 1.4 and Android 1.0.6, always non-personalised there, both
- * editions, Quy chế-only), all owner-decided exceptions (`immediate`) too. Version 10's dates are REGULATIONS_AMENDMENT's
- * (META directly, its Article 17 entry through legal-archive.ts V9_SUPERSEDED); version 9's, 8's, 7's, 6's, 5's and 4's are
- * literals now (V8_SUPERSEDED, V7_SUPERSEDED, V6_SUPERSEDED, V5_SUPERSEDED, V4_SUPERSEDED, V3_SUPERSEDED).
+ * editions, Quy chế-only) and version 11 (2026-11-30, the same day once more — Article 14: the feeds' native ad placements,
+ * both editions, Quy chế-only), all `immediate` too. Version 11's dates are REGULATIONS_AMENDMENT's (META directly, its
+ * Article 17 entry through legal-archive.ts V10_SUPERSEDED); version 10's, 9's, 8's, 7's, 6's, 5's and 4's are literals now
+ * (V9_SUPERSEDED, V8_SUPERSEDED, V7_SUPERSEDED, V6_SUPERSEDED, V5_SUPERSEDED, V4_SUPERSEDED, V3_SUPERSEDED).
  * By default `published` = the real deploy day and in force ≥ 6 calendar days later, because the 5-day
  * notice (Article 15) does not count the publication day; Article 15 still promises that notice for
  * every future amendment.
@@ -150,8 +151,8 @@ const INTRO: Para = {
 // the Quy chế's own; TOS_VERSION is the Terms' (it reads '3' since the Terms' own, Terms-only version 3 of
 // 2026-10-07 — the same number, a different amendment).
 // The version line names the document as the H1 does (Seobility, crawl 10: the H1's "Operating" was in no text — 2026-11-26).
-// ⛔ THE ARTICLES' TABLES ARE NOT TOUCHED FOR SEOBILITY: their repeated deadline/fee cells are binding text (of versions 6 to 9
-// then, version 10 now), and merging rows is an amendment (Article 17's notice), not a presentation change (commit gate 2026-11-26).
+// ⛔ THE ARTICLES' TABLES ARE NOT TOUCHED FOR SEOBILITY: their repeated deadline/fee cells are binding text (of versions 6 to 10
+// then, version 11 now), and merging rows is an amendment (Article 17's notice), not a presentation change (commit gate 2026-11-26).
 const META: Para = REGULATIONS_AMENDMENT.immediate
   ? {
       vi: `Quy chế hoạt động, phiên bản ${REGULATIONS_VERSION}, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi} (xem Điều 17). Phiên bản trước được lưu tại ${archivedPath('regulations', REGULATIONS_PREVIOUS_VERSION)}. Bản tiếng Việt là bản có giá trị pháp lý; bản tiếng Anh là bản dịch tham khảo. Mọi sửa đổi được công bố trên sàn ít nhất 5 ngày trước ngày có hiệu lực.`,
@@ -430,6 +431,19 @@ const CHANGES_V10: Para[] = [
   {
     vi: 'bổ sung vào đoạn về cách hiển thị quảng cáo của Google tại Điều 14 quy định về quảng cáo trong ứng dụng: từ các phiên bản nêu trên, quảng cáo của Google trong ứng dụng luôn là quảng cáo không được cá nhân hóa — ứng dụng luôn tắt mục “Quảng cáo”, bất kể lựa chọn đã lưu, và ứng dụng trên iPhone không bao giờ xin quyền theo dõi của Apple — và Google nhận các dữ liệu được liệt kê, trong đó có mã định danh thiết bị (trên Android có mã nhận dạng quảng cáo; trên iPhone là mã định danh theo nhà phát triển của Apple, chỉ các ứng dụng eno trên điện thoại dùng chung, không bao giờ là mã nhận dạng quảng cáo IDFA của Apple), để hiển thị quảng cáo, ngăn chặn gian lận và lưu lượng không hợp lệ, giới hạn số lần hiển thị một quảng cáo và lập báo cáo tổng hợp',
     en: 'add to the paragraph of Article 14 on how Google’s ads are shown the rule for the apps: from those versions, Google’s ads in the apps are always non-personalised — the apps keep “Advertising” switched off whatever is stored, and the iPhone app never asks for Apple’s permission to track — and Google receives the data listed, device identifiers among it (on Android, the advertising ID; on iPhone, Apple’s identifier for vendors, shared only by the eno apps on the phone, never Apple’s advertising identifier, the IDFA), to show the ads, prevent fraud and invalid traffic, limit how often an ad is shown and report in aggregate',
+  },
+]
+
+/**
+ * VERSION 11's entry (owner, 2026-11-30: "adsense study it well for maximum profitability and least annoyingness … no more than
+ * 1 ad per 10 products scrolled" → "a 2-card-wide native ad card" — the same day as versions 8 to 10). Same rule as the lists
+ * above: one item per substantive edit, saying what the text now says and what it said before. ⛔ BOTH EDITIONS, like
+ * versions 8's to 10's. Only the places paragraph changed; the apps sentence and the controls paragraph are version 10's.
+ */
+const CHANGES_V11: Para[] = [
+  {
+    vi: 'sửa đổi đoạn về quảng cáo hiển thị của Google tại Điều 14, về vị trí quảng cáo trong danh sách tin đăng: ở chế độ xem lưới, một hàng ngang sau trang đầu tiên gồm 12 thẻ, rồi từ trang tin đăng thứ ba, một thẻ quảng cáo rộng bằng hai thẻ tin đăng (rộng hết màn hình trên điện thoại) ở đầu mỗi nhóm 10 tin đăng, để giữa hai quảng cáo luôn có ít nhất 10 tin đăng; ở chế độ xem danh sách, một hàng sau mỗi 10 tin đăng; không có quảng cáo ở chế độ xem bản đồ và chế độ xem video, trong danh mục Dịch vụ và các mục con của danh mục này, hay trong kết quả tìm kiếm dịch vụ thị thực, xuất nhập cảnh, giấy phép hoặc pháp lý; tại các vị trí trong danh sách tin đăng, Google có thể hiển thị quảng cáo trong bảng tin (quảng cáo gốc) mang giao diện của danh sách tin, hoặc quảng cáo hiển thị; mỗi vị trí là một khoảng trống được trang dành sẵn trước khi quảng cáo được hiển thị, và Google còn tự gắn dấu hiệu quảng cáo của mình (như nhãn “Ad” hoặc biểu tượng AdChoices) (trước đây ghi là trong danh sách tin đăng, quảng cáo chiếm một hàng riêng ở cuối mỗi trang gồm 12 thẻ, tại các vị trí có kích thước cố định)',
+    en: 'amend the paragraph of Article 14 on Google display ads, on where the ads sit in the listing feeds: in the grid view, one row after the first page of 12 cards, then, from the third page of listings, an ad card two listing cards wide (the full width of a phone screen) at the start of each block of 10 listings, so that at least 10 listings always separate two ads; in the list view, one row after every 10 listings; none in the map or video views, in the Services category or its aisles, or in the results of a search for visa, immigration, permit or legal services; in the listing feeds Google may show an in-feed (native) ad that takes the look of the feed, or a display ad; each place is a space the page sets aside before an ad is shown, and Google adds its own ad marking (such as an “Ad” badge or the AdChoices icon) (it previously said that in the listing grids the ads take one separate row at the end of each page of 12 cards, in places of a fixed size)',
   },
 ]
 
@@ -1002,9 +1016,9 @@ const ARTICLES: Article[] = [
       {
         // ⚖️ VERSION 8 (owner, 2026-11-29: "best integrated into product feed like our ads", "also in most clicked pages inline ad
         // not annoying one", "you can put in all pages actually to future proof"; consent: "Only with Advertising consent
-        // (Recommended)"). Code facts: src/lib/adsense.ts (feedAdAfter — a row after each page of FIRST_PAGE_SIZE = 12 cards,
-        // listings-explorer.tsx; Auto ads off; the blocked categories and advertisers) and adsense-slot.tsx (fixed-size boxes,
-        // the label). No pixel sizes here on purpose: a size is a code detail, and printing one would make every resize an
+        // (Recommended)"). Code facts: src/lib/adsense.ts (feedNativeLayout and listAdAfter since version 11 — feedAdAfter's
+        // row after each page of FIRST_PAGE_SIZE = 12 cards before it — listings-explorer.tsx; Auto ads off; the blocked
+        // categories and advertisers) and adsense-slot.tsx (the boxes, the label). No pixel sizes here on purpose: a size is a code detail, and printing one would make every resize an
         // amendment. /legal/ranking #commission says the same. Unchanged by version 9: who sees the ads is the next paragraph's
         // rule.
         // ⚖️ VERSION 10 (owner, 2026-11-30: "ios and android apps next they should show ads too" → "Same slots as website"): the
@@ -1012,8 +1026,21 @@ const ARTICLES: Article[] = [
         // view with Google's WebView API for Ads (capacitor.config.ts `EnoAds/1`, src/lib/adsense.ts appShowsAds); older builds,
         // the page sheets and the in-app browser keep the box empty (adsense-slot.tsx, globals.css `native-noads-hidden`). The
         // places are the website's, unchanged. Version 9's website-only wording is at /regulations/v9 (CHANGES_V10 (1)).
-        vi: `Quảng cáo hiển thị của Google. Ngoài quảng cáo do đơn vị vận hành bán, website và ứng dụng di động của sàn hiển thị quảng cáo hiển thị trả phí của bên thứ ba, được phân phối qua dịch vụ Google AdSense của Google và tách biệt với việc sắp xếp tin đăng. Quảng cáo này xuất hiện trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng di động của sàn, qua Google Mobile Ads SDK của Google được tích hợp trong ứng dụng (WebView API for Ads của Google); quảng cáo này không xuất hiện trong các phiên bản ứng dụng trước đó, cũng như trong các trang mà ứng dụng mở trong một khung riêng hoặc trong trình duyệt tích hợp của ứng dụng. Trên website cũng như trong ứng dụng, quảng cáo này chỉ xuất hiện tại các vị trí cố định, có kích thước cố định: trong danh sách tin đăng ở trang chủ, trang danh mục và trang kết quả tìm kiếm, một hàng riêng ở cuối mỗi trang gồm 12 thẻ; và trên các trang nội dung công khai — bài hướng dẫn và bài viết, trang giới thiệu theo chủ đề, trang tin đăng, bài trợ giúp, trang trường học và trang giá theo mẫu sản phẩm — một vị trí trên mỗi trang. Quảng cáo này không xuất hiện trên các trang văn bản pháp lý, các trang tài khoản, trang quản lý, tin nhắn, đăng tin, đăng nhập và quản trị, cũng như tại gian hàng của người bán. Mỗi vị trí đều được gắn nhãn “Quảng cáo”. Quảng cáo của Google không phải là tin đăng, không được xếp hạng cùng tin đăng và không làm thay đổi thứ tự hiển thị của tin đăng.`,
-        en: `Google display ads. Besides the advertising the operator sells itself, the platform’s website and mobile apps show paid third-party display advertising, served through Google’s Google AdSense service and separate from the ranking of listings. These ads appear on the website and, from iOS app version 1.4 and Android app version 1.0.6, in the platform’s mobile apps, through Google’s Mobile Ads SDK built into the app (Google’s WebView API for Ads); they never appear in earlier app versions, nor in pages an app opens in a separate sheet or in its in-app browser. On the website and in the apps alike, they appear only in fixed places of a fixed size: in the listing grids of the home page, category pages and search results, one separate row at the end of each page of 12 cards; and on public content pages — guides and articles, topic pages, listing pages, help articles, school pages and model price pages — one place per page. They never appear on the legal pages, on account, dashboard, messaging, posting, sign-in or administration pages, or on a seller’s storefront. Every such place is labelled “Advertisement”. Google’s ads are not listings: they are never ranked among listings and never change the order in which listings are shown.`,
+        // ⚖️ VERSION 11 (owner, 2026-11-30: "adsense study it well for maximum profitability and least annoyingness … in feed ad
+        // where user scrolls ads look like normal product in grid view adapt ads for each view type and no more than 1 ad per 10
+        // products scrolled" → "a 2-card-wide native ad card"), the feeds' places: Google's in-feed (native) units
+        // (src/lib/adsense.ts ADSENSE_NATIVE — "display ads allowed", so a native place may hold a display ad). The grid keeps the
+        // full-width row after page one (listings-explorer.tsx feedAdRow, at `shelfAfter`), then from the first product of page
+        // three blocks of twelve cells — a two-cell ad card (col-span-full below `sm`), then ten products
+        // (feedNativeLayout, whose tests pin the arithmetic: page two's twelve products follow the row, ten follow each card, a
+        // last partial run gets no card); the list a row after every ten rows (listAdAfter); none in the map or video views,
+        // the Services feed, the licence aisles or a VISA_QUERY_RE search (`feedGoogleAds`) — the storefront rule is the next
+        // sentence's. "A space the page sets aside": the slot reserves its size before the push and Google's ad fills that box
+        // (adsense-slot.tsx; a box under Google's 250px gets eno's panel). Lazy loading (a slot asks only near the viewport) is
+        // a code detail like the sizes and is NOT printed here; /privacy and /advertising-policy say it. Version 10's wording
+        // ("one separate row at the end of each page of 12 cards", "of a fixed size") is at /regulations/v10 (CHANGES_V11).
+        vi: `Quảng cáo hiển thị của Google. Ngoài quảng cáo do đơn vị vận hành bán, website và ứng dụng di động của sàn hiển thị quảng cáo hiển thị trả phí của bên thứ ba, được phân phối qua dịch vụ Google AdSense của Google và tách biệt với việc sắp xếp tin đăng. Quảng cáo này xuất hiện trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng di động của sàn, qua Google Mobile Ads SDK của Google được tích hợp trong ứng dụng (WebView API for Ads của Google); quảng cáo này không xuất hiện trong các phiên bản ứng dụng trước đó, cũng như trong các trang mà ứng dụng mở trong một khung riêng hoặc trong trình duyệt tích hợp của ứng dụng. Trên website cũng như trong ứng dụng, quảng cáo này chỉ xuất hiện tại các vị trí cố định, mỗi vị trí là một khoảng trống được trang dành sẵn trước khi quảng cáo được hiển thị: trong danh sách tin đăng ở trang chủ, trang danh mục và trang kết quả tìm kiếm — ở chế độ xem lưới, một hàng ngang sau trang đầu tiên gồm 12 thẻ, rồi từ trang tin đăng thứ ba, một thẻ quảng cáo rộng bằng hai thẻ tin đăng (rộng hết màn hình trên điện thoại) ở đầu mỗi nhóm 10 tin đăng, để giữa hai quảng cáo luôn có ít nhất 10 tin đăng; ở chế độ xem danh sách, một hàng sau mỗi 10 tin đăng; và không có quảng cáo ở chế độ xem bản đồ và chế độ xem video, trong danh mục Dịch vụ và các mục con của danh mục này, hay trong kết quả tìm kiếm dịch vụ thị thực, xuất nhập cảnh, giấy phép hoặc pháp lý; và trên các trang nội dung công khai — bài hướng dẫn và bài viết, trang giới thiệu theo chủ đề, trang tin đăng, bài trợ giúp, trang trường học và trang giá theo mẫu sản phẩm — một vị trí trên mỗi trang. Tại các vị trí trong danh sách tin đăng, Google có thể hiển thị quảng cáo trong bảng tin (quảng cáo gốc) mang giao diện của danh sách tin, hoặc quảng cáo hiển thị. Quảng cáo này không xuất hiện trên các trang văn bản pháp lý, các trang tài khoản, trang quản lý, tin nhắn, đăng tin, đăng nhập và quản trị, cũng như tại gian hàng của người bán. Mỗi vị trí đều được gắn nhãn “Quảng cáo”, và Google còn tự gắn dấu hiệu quảng cáo của mình (như nhãn “Ad” hoặc biểu tượng AdChoices). Quảng cáo của Google không phải là tin đăng: dù được trình bày thế nào, quảng cáo này không được xếp hạng cùng tin đăng và không làm thay đổi thứ tự hiển thị của tin đăng.`,
+        en: `Google display ads. Besides the advertising the operator sells itself, the platform’s website and mobile apps show paid third-party display advertising, served through Google’s Google AdSense service and separate from the ranking of listings. These ads appear on the website and, from iOS app version 1.4 and Android app version 1.0.6, in the platform’s mobile apps, through Google’s Mobile Ads SDK built into the app (Google’s WebView API for Ads); they never appear in earlier app versions, nor in pages an app opens in a separate sheet or in its in-app browser. On the website and in the apps alike, they appear only in fixed places, each a space the page sets aside before an ad is shown: in the listing feeds of the home page, category pages and search results — in the grid view, one row across the feed after the first page of 12 cards, then, from the third page of listings, an ad card two listing cards wide (the full width of a phone screen) at the start of each block of 10 listings, so that at least 10 listings always separate two ads; in the list view, one row after every 10 listings; and none in the map or video views, in the Services category or its aisles, or in the results of a search for visa, immigration, permit or legal services; and on public content pages — guides and articles, topic pages, listing pages, help articles, school pages and model price pages — one place per page. In the listing feeds Google may fill a place with an in-feed (native) ad that takes the look of the feed, or with a display ad. They never appear on the legal pages, on account, dashboard, messaging, posting, sign-in or administration pages, or on a seller’s storefront. Every such place is labelled “Advertisement”, and Google adds its own ad marking (such as an “Ad” badge or the AdChoices icon). Google’s ads are not listings: however they look, they are never ranked among listings and never change the order in which listings are shown.`,
       },
       {
         // ⚖️ VERSION 9 (owner, 2026-11-30: "no need to ask just serve everyone"), the controls: every visitor of the website gets
@@ -1189,11 +1216,18 @@ const ARTICLES: Article[] = [
       },
       // VERSION 10's entry (owner, 2026-11-30: "ios and android apps next they should show ads too"; legal "Immediate") —
       // immediate like versions 8 and 9, on their day, so one date. BOTH editions (CHANGES_V10). Dated through V9_SUPERSEDED:
-      // REGULATIONS_AMENDMENT's dates today, a literal once a version 11 re-uses that record (legal-archive.test.ts). No
-      // closing sentence: the apps ask nothing again ("No prompt").
+      // a literal 30/11/2026 since version 11 re-used REGULATIONS_AMENDMENT. No closing sentence: the apps ask nothing again
+      // ("No prompt").
       {
         vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V9_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V9}) được lưu tại ${V9_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V10, 'vi')}.`,
         en: `Amendments published on and in force from ${V9_SUPERSEDED.inForceEn}; the previous text (version ${V9}) is archived at ${V9_PATHS.regulations}. They: ${numbered(CHANGES_V10, 'en')}.`,
+      },
+      // VERSION 11's entry (owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled" → "a 2-card-wide native ad card")
+      // — immediate like versions 8 to 10, on their day, so one date. BOTH editions (CHANGES_V11). Dated through V10_SUPERSEDED:
+      // REGULATIONS_AMENDMENT's dates today, a literal once a version 12 re-uses that record (legal-archive.test.ts).
+      {
+        vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V10_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V10}) được lưu tại ${V10_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V11, 'vi')}.`,
+        en: `Amendments published on and in force from ${V10_SUPERSEDED.inForceEn}; the previous text (version ${V10}) is archived at ${V10_PATHS.regulations}. They: ${numbered(CHANGES_V11, 'en')}.`,
       },
     ],
   },
@@ -1251,8 +1285,8 @@ export default function RegulationsPage() {
       title="Quy chế hoạt động (Operating Regulations)"
       meta={
         <div className="mt-3 max-w-[70ch] space-y-1">
-          {/* Linkified: META names where the previous version is published (/regulations/v9 since
-              version 10 — the version in force during a notice window, if an amendment has one), and
+          {/* Linkified: META names where the previous version is published (/regulations/v10 since
+              version 11 — the version in force during a notice window, if an amendment has one), and
               Article 15 promises the version in force is always one step away. */}
           <p className="text-sm text-ink-4" lang="vi">{linkifyLegal(META.vi)}</p>
           <p className="text-sm text-ink-4" lang="en">{linkifyLegal(META.en)}</p>

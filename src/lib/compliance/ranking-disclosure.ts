@@ -115,10 +115,12 @@ export const FEATURED_BOOST_PCT = Math.round(RANK.FEATURED_BOOST * 100)
  * ⛔ AND KEPT FOR THE QUY CHẾ'S VERSION 10 (2026-11-30, the same day again — owner: "ios and android apps next they should
  * show ads too"): its deploy changes this page again ("Ads and commission": Google's ads also in the eno apps from iOS 1.4 and
  * Android 1.0.6, always non-personalised there), on the same record and day.
+ * ⛔ AND KEPT FOR THE QUY CHẾ'S VERSION 11 (2026-11-30, the same day once more — owner: "… no more than 1 ad per 10 products
+ * scrolled"): its deploy changes this page again ("Ads and commission": the feeds' native ad placements), on the same record.
  * ⚠️ THE TIE IS FOR THESE CHANGES ONLY. The next change to this page that ships WITHOUT a Quy chế amendment replaces it with
  * its own literal deploy day; a later Quy chế amendment that does not change this page must not move it either — before
- * that amendment re-uses REGULATIONS_AMENDMENT, type version 10's real publication day here (legal-copy.test.tsx holds the
- * tie only while REGULATIONS_VERSION is '10').
+ * that amendment re-uses REGULATIONS_AMENDMENT, type version 11's real publication day here (legal-copy.test.tsx holds the
+ * tie only while REGULATIONS_VERSION is '11').
  * (Before: 29/10/2026, the Quy chế's version 4 — the home page's in-app rule, src/lib/in-app-listing.ts — a literal through
  * versions 5, 6 and 7, which did not change this page.)
  *
@@ -129,4 +131,4 @@ export const FEATURED_BOOST_PCT = Math.round(RANK.FEATURED_BOOST * 100)
  * ⚠️ Typed, never read from the clock: the page prerenders (revalidate 3600), and a build-time date
  * would move with every rebuild.
  */
-export const RANKING_DISCLOSURE_UPDATED: string = REGULATIONS_AMENDMENT.published // the Quy chế's versions 8, 9 and 10 — see above
+export const RANKING_DISCLOSURE_UPDATED: string = REGULATIONS_AMENDMENT.published // the Quy chế's versions 8 to 11 — see above

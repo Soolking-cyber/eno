@@ -334,6 +334,11 @@ export const TOS_PREVIOUS_VERSION = '4'
  * website and always non-personalised (owner, 2026-11-30: "ios and android apps next they should show ads too" → "Same slots
  * as website", "No prompt, non-personalised"); a Quy chế-only amendment, the Terms stay at version 5 (immediate, owner:
  * legal "Immediate"); version 9 is archived at /regulations/v9.
+ * '11' since 2026-11-30, the same day once more: Article 14 places Google's ads in the listing feeds as Google's in-feed
+ * (native) ads — in the grid a row after page one, then from page three an ad card two listing cards wide opening each block
+ * of ten listings; in the list a row after every ten; none in the map or video views (owner, 2026-11-30: "… no more than 1 ad
+ * per 10 products scrolled" → "a 2-card-wide native ad card"); a Quy chế-only amendment, the Terms stay at version 5
+ * (immediate, like versions 8 to 10); version 10 is archived at /regulations/v10.
  * Published and in force on REGULATIONS_AMENDMENT's dates (src/lib/compliance/legal-amendment.ts); the
  * previous version is archived at /regulations/v{@link REGULATIONS_PREVIOUS_VERSION}.
  *
@@ -346,10 +351,10 @@ export const TOS_PREVIOUS_VERSION = '4'
  * dates into legal-archive.ts (legal-archive.test.ts says which), and set REGULATIONS_AMENDMENT's dates on
  * the DEPLOY day. If the Terms change in the same amendment, TOS_VERSION and LEGAL_AMENDMENT move too.
  */
-export const REGULATIONS_VERSION = '10'
+export const REGULATIONS_VERSION = '11'
 
 /** The Quy chế version {@link REGULATIONS_VERSION} replaced — archived, and linked from /regulations' META. */
-export const REGULATIONS_PREVIOUS_VERSION = '9'
+export const REGULATIONS_PREVIOUS_VERSION = '10'
 
 /**
  * The instant {@link TOS_VERSION} takes effect — MIDNIGHT IN VIETNAM on LEGAL_AMENDMENT.inForce,
