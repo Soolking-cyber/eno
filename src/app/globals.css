@@ -2529,6 +2529,12 @@ html.native-ios .ios-app-hidden {
 html.native .native-app-hidden {
   display: none;
 }
+/* GOOGLE'S AD SLOTS (src/components/marketplace/adsense-slot.tsx): hidden in an app web view unless the head script set
+   `native-ads` — only a build that registered its main web view with Google's WebView API for Ads (user agent `EnoAds/1`,
+   src/lib/adsense.ts). A page sheet copies `native` from its parent but never `native-ads`. */
+html.native:not(.native-ads) .native-noads-hidden {
+  display: none;
+}
 /* SIGN IN WITH APPLE (src/lib/apple-signin.ts) — the sign-in providers' first frame. Same contract as the two
    rules above: the classes sit only on the Google / Apple controls of sign-in-form.tsx, and `native-siwa` is
    added to <html> by the pre-paint head script ONLY in an iOS binary that carries the `EnoSignIn` plugin AND

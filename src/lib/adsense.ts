@@ -66,6 +66,24 @@ export function feedAdAfter(index: number, firstAfter: number, pageSize: number)
 }
 
 /**
+ * THE APPS (owner, 2026-11-30: "ios and android apps next they should show ads too" → "Same slots as website", "No prompt,
+ * non-personalised"). AdSense allows ads inside an app's web view ONLY through Google's WebView API for Ads (AdSense program
+ * policies, "web content viewing frames for apps"): the app carries the Google Mobile Ads SDK and registers its ONE main
+ * Capacitor web view (ios/App/App/MainViewController.swift, android/…/MainActivity.java). An app build that does so says
+ * it in its user agent (capacitor.config.ts appendUserAgent `EnoAds/1`); every older build, the shelved SwiftUI tabs and
+ * any page sheet or in-app browser (another web view, never registered) keep the box empty. The apps force Advertising
+ * off (src/lib/consent.ts isNativeContext), so their ads are always non-personalised — no Apple tracking prompt.
+ */
+// ⛔ THE SAME TEST AS THE PRE-PAINT HEAD SCRIPT's `native-ads` ([lang]/layout.tsx) — a pinned test keeps the two equal, so
+// CSS never shows a box that this code will not fill.
+export const APP_ADS_UA_RE = /\bEnoAds\/\d/
+
+/** May this app web view ask Google for ads? Only a registered build's main web view (never a sheet inside it). */
+export function appShowsAds(userAgent: string, inSheet: boolean): boolean {
+  return !inSheet && APP_ADS_UA_RE.test(userAgent)
+}
+
+/**
  * AdSense went live at 00:00 ICT on 2026-11-30 (f328801a1): every answer given before it was given to a card that did not
  * name Google's ads.
  */

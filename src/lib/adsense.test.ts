@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { ADSENSE_COPY_VERSION, ADSENSE_LIVE_S, ADSENSE_SLOTS, adsReaskDue, copyRecordNamesAds, adsenseTestMode, feedAdAfter } from './adsense'
+import { readFileSync } from 'node:fs'
+import { APP_ADS_UA_RE, appShowsAds, ADSENSE_COPY_VERSION, ADSENSE_LIVE_S, ADSENSE_SLOTS, adsReaskDue, copyRecordNamesAds, adsenseTestMode, feedAdAfter } from './adsense'
 import { CONSENT_COPY_VERSION } from './consent-value'
 import { CLARITY_COPY_VERSION } from './clarity'
 
@@ -59,5 +60,19 @@ describe('the one-time re-ask (owner 2026-11-30: "re-ask everyone and start serv
   })
   it('go-live is 00:00 ICT on 2026-11-30', () => {
     expect(new Date(ADSENSE_LIVE_S * 1000).toISOString()).toBe('2026-11-29T17:00:00.000Z')
+  })
+})
+
+describe('the apps (owner 2026-11-30: "Same slots as website")', () => {
+  it('only a build registered with Google\'s WebView API for Ads, and never a sheet inside it', () => {
+    expect(appShowsAds('Mozilla/5.0 (iPhone) EnoNativeApp/1 EnoVoice/1 EnoAds/1', false)).toBe(true)
+    expect(appShowsAds('Mozilla/5.0 (iPhone) EnoNativeApp/1 EnoVoice/1 EnoAds/1', true)).toBe(false)
+    expect(appShowsAds('Mozilla/5.0 (iPhone) EnoNativeApp/1 EnoVoice/1', false)).toBe(false) // older builds
+    expect(appShowsAds('Mozilla/5.0 EnoAds/x', false)).toBe(false)
+  })
+  it('⛔ the pre-paint head script tests the SAME pattern (CSS never shows a box JS will not fill)', () => {
+    const layout = readFileSync('src/app/[lang]/layout.tsx', 'utf8')
+    const inTemplate = APP_ADS_UA_RE.source.replace(/\\/g, '\\\\') // backslashes are doubled inside the template literal
+    expect(layout).toContain(`if(/${inTemplate}/.test(navigator.userAgent))dc.add('native-ads');`)
   })
 })

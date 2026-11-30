@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   consentAnswered,
   consentCardDue,
+  hasAdsenseConsent,
   hasAdConsent,
   hasAnalyticsConsent,
   personalizationAllowed,
@@ -465,6 +466,18 @@ describe('the one-time re-ask (owner 2026-11-30: "re-ask everyone and start serv
     localStorage.setItem('eno-consent-v2', `v2.110.${old}.abcdefgh1234`)
     const ua = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone) EnoNativeApp/1.3')
     expect(consentCardDue()).toBe(false)
+    ua.mockRestore()
+  })
+})
+
+describe('the apps never get personalised Google ads (owner 2026-11-30: "No prompt, non-personalised")', () => {
+  it('an Advertising "yes" to a card naming ads personalises on the website, never inside the app', () => {
+    const ts = Math.floor(Date.now() / 1000)
+    localStorage.setItem('eno-consent-v2', `v2.111.${ts}.abcdefgh1234`)
+    localStorage.setItem('eno-consent-copy', `${ts}.2026-11-30`)
+    expect(hasAdsenseConsent()).toBe(true)
+    const ua = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone) EnoNativeApp/1 EnoVoice/1 EnoAds/1')
+    expect(hasAdsenseConsent()).toBe(false)
     ua.mockRestore()
   })
 })

@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { useLanguage } from '@/context/language-context'
 import { IS_MARKETPLACE } from '@/lib/edition'
 import { hasAdsenseConsent, isNativeContext } from '@/lib/consent'
-import { ADSENSE_CLIENT, ADSENSE_SCRIPT_SRC, ADSENSE_SLOTS, adsenseTestMode, type AdSenseSlotKind } from '@/lib/adsense'
+import { inAppSheetDocument } from '@/lib/app-review-gates'
+import { ADSENSE_CLIENT, ADSENSE_SCRIPT_SRC, ADSENSE_SLOTS, adsenseTestMode, appShowsAds, type AdSenseSlotKind } from '@/lib/adsense'
 import { cn } from '@/lib/utils'
 
 /**
@@ -22,9 +23,11 @@ import { cn } from '@/lib/utils'
  * once per page before the first push), which Google still serves with its own cookies (fraud, frequency, reporting —
  * /privacy says so). A withdrawal after personalised ads loaded reloads the page (src/lib/consent.ts setConsent); a grant
  * takes effect on the next full load.
- * ⛔ NEVER IN THE APPS OR THE APP'S IN-APP SHEET (isNativeContext): the box stays empty there and no request leaves the
- * page (AdSense may not run in an app's web view; globals.css also hides the slot before paint). On the server, which
- * cannot know, the box is empty too. eno's "Advertise on eno.vn" panel fills the box only when Google answers `unfilled`
+ * ⛔ IN THE APPS ONLY THROUGH GOOGLE'S WebView API FOR ADS (owner, 2026-11-30: "Same slots as website"): a build that
+ * registered its main web view with the Google Mobile Ads SDK says `EnoAds/1` in its user agent (src/lib/adsense.ts
+ * appShowsAds); every other app context — older builds, a page sheet, the in-app browser — keeps the box empty, no request
+ * leaves the page, and globals.css hides the slot before paint (`native-noads-hidden`). On the server, which cannot know,
+ * the box is empty too. eno's "Advertise on eno.vn" panel fills the box only when Google answers `unfilled`
  * or its tag fails to load.
  *
  * ⛔ ONE PUSH PER <ins>, EVER: a second push into a filled slot throws, and a request without a user action is invalid
@@ -137,14 +140,15 @@ function SlotInner({ kind, onLabel }: { kind: AdSenseSlotKind; onLabel: (label: 
   const toHouse = useCallback(() => setState('house'), [])
   const label = tr('Advertisement', 'Quảng cáo')
   useEffect(() => { onLabel(label) }, [label, onLabel])
-  // The apps and the in-app sheet stay 'pending' — an empty, hidden box, and no request to Google.
+  // An app context that has not registered this web view with Google (an older build, a sheet) stays 'pending' — an empty,
+  // hidden box, and no request to Google. A registered build gets ads like the website, always non-personalised there.
   // ⛔ AN AUTOMATED BROWSER (Playwright e2e, capture scripts, our own checks: navigator.webdriver) NEVER ASKS GOOGLE: since ads
   // reach every visitor, any such run against eno.vn would be invalid traffic on the account. eno's panel stands in.
   // ⛔ A PAGE THAT ASKED GOOGLE FOR PERSONALISED ADS KEEPS THAT SETTING UNTIL A FULL LOAD (commit gate 2026-11-30): after a
   // withdrawal made where no slot was showing (setConsent reloads only a page with slots) or in another tab, a new slot here
   // would still be personalised — eno's panel stands in until the next full load asks for non-personalised ads.
   useEffect(() => {
-    if (isNativeContext()) return
+    if (isNativeContext() && !appShowsAds(navigator.userAgent, inAppSheetDocument())) return
     if (typeof navigator !== 'undefined' && navigator.webdriver) { setState('house'); return }
     setState(window.__enoAdsensePersonalised && !hasAdsenseConsent() ? 'house' : 'ads')
   }, [])
@@ -166,9 +170,9 @@ export function AdSenseSlot({ kind, className }: { kind: AdSenseSlotKind; classN
   useEffect(() => setMounted(true), [])
   if (!IS_MARKETPLACE) return null
   return (
-    // `native-app-hidden`: the apps show no ad slot at all (AdSense may not run in an app's web view; globals.css hides it
-    // before paint, and SlotInner never asks Google there). No `data-feed-card` / `data-sid` / `.card-root`: this is never a listing to the feed's own code.
-    <aside aria-label={label} data-adsense-slot={kind} className={cn('native-app-hidden flex flex-col items-center gap-1.5', className)}>
+    // `native-noads-hidden`: hidden before paint in every app web view that has not registered with Google's WebView API
+    // for Ads (globals.css: html.native without `native-ads`), and SlotInner never asks Google there. No `data-feed-card` / `data-sid` / `.card-root`: this is never a listing to the feed's own code.
+    <aside aria-label={label} data-adsense-slot={kind} className={cn('native-noads-hidden flex flex-col items-center gap-1.5', className)}>
       {mounted ? <SlotInner kind={kind} onLabel={setLabel} /> : (
         <>
           <div aria-hidden="true" className="h-4" />

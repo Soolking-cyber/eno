@@ -2,8 +2,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, render } from '@testing-library/react'
 
-const h = vi.hoisted(() => ({ consent: false, native: false }))
+const h = vi.hoisted(() => ({ consent: false, native: false, sheet: false }))
 vi.mock('@/lib/consent', () => ({ hasAdsenseConsent: () => h.consent, isNativeContext: () => h.native }))
+vi.mock('@/lib/app-review-gates', () => ({ inAppSheetDocument: () => h.sheet }))
 vi.mock('@/context/language-context', () => ({ useLanguage: () => ({ tr: (en: string) => en, lang: 'en' }) }))
 vi.mock('@/lib/edition', async (orig) => ({ ...(await orig<object>()), IS_MARKETPLACE: true }))
 
@@ -16,11 +17,15 @@ async function freshSlot() {
 beforeEach(() => {
   h.consent = false
   h.native = false
+  h.sheet = false
   document.head.querySelectorAll('script[src*="adsbygoogle"]').forEach((s) => s.remove())
   delete window.adsbygoogle
   delete window.__enoAdsensePersonalised
 })
-afterEach(() => cleanup())
+afterEach(() => {
+  cleanup()
+  delete (navigator as { userAgent?: string }).userAgent // a per-test user agent (withUA) never leaks into the next test
+})
 
 const scripts = () => document.head.querySelectorAll('script[src*="pagead2.googlesyndication.com"]').length
 
@@ -70,14 +75,40 @@ describe('AdSenseSlot (owner 2026-11-30: "just serve everyone")', () => {
     expect(container.querySelector('[data-adsense-state="house"]')).not.toBeNull()
   })
 
-  it('never in the apps or the in-app sheet: an empty box and no request to Google', async () => {
+  const withUA = (ua: string) => Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => ua })
+  const APP_UA = 'Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 EnoNativeApp/1 EnoVoice/1'
+
+  it('an app build registered with Google\'s WebView API for Ads (EnoAds/1): the same ad, never personalised', async () => {
+    h.native = true
+    withUA(`${APP_UA} EnoAds/1`)
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<AdSenseSlot kind="feed" />)
+    await act(async () => {})
+    expect(container.querySelector('ins.adsbygoogle')).not.toBeNull()
+    expect(window.adsbygoogle?.requestNonPersonalizedAds).toBe(1) // the apps force Advertising off
+    expect(container.querySelector('aside')?.className).toContain('native-noads-hidden') // shown only with html.native-ads
+    expect(scripts()).toBe(1)
+  })
+
+  it('⛔ a page sheet inside that app is another web view: no ad there', async () => {
+    h.native = true
+    h.sheet = true
+    withUA(`${APP_UA} EnoAds/1`)
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<AdSenseSlot kind="inline" />)
+    await act(async () => {})
+    expect(container.querySelector('ins.adsbygoogle')).toBeNull()
+    expect(scripts()).toBe(0)
+  })
+
+  it('never in an older app build (no EnoAds/1) or the in-app browser: an empty box and no request to Google', async () => {
     h.native = true
     h.consent = true
     const AdSenseSlot = await freshSlot()
     const { container } = render(<AdSenseSlot kind="inline" />)
     await act(async () => {})
     expect(container.querySelector('ins.adsbygoogle')).toBeNull()
-    expect(container.querySelector('aside')?.className).toContain('native-app-hidden')
+    expect(container.querySelector('aside')?.className).toContain('native-noads-hidden')
     expect(scripts()).toBe(0)
   })
 
