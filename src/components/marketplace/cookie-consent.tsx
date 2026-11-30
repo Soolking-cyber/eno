@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useLanguage } from '@/context/language-context'
 import {
-  consentAnswered,
+  consentCardDue,
   isNativeContext,
   readConsent,
   setConsent,
@@ -339,8 +339,10 @@ export function CookieConsent() {
      */
     if (inAppSheetDocument()) return
     // ⚠️ A v1 'all' / 'personalized' reads as NOT ANSWERED here, so those visitors are asked once more
-    // (consent v2 — see src/lib/consent-value.ts). A v1 'essential' is an answer and is never re-asked.
-    if (consentAnswered()) return
+    // (consent v2 — see src/lib/consent-value.ts). A v1 'essential' is an answer — asked once more only by the 2026-11-30
+    // re-ask (owner: "re-ask everyone and start serving"): every answer given before Google's ads were named on the card
+    // reopens it once (consentCardDue, src/lib/adsense.ts adsReaskDue).
+    if (!consentCardDue()) return
     /**
      * ⛔ DEFERRED, NOT SUPPRESSED, ON THE SIGN-IN ROUTE — AND THE FIRST VERSION OF THIS GUARD GOT
      * THAT WRONG. When this was a centred card it sat dead centre of the viewport, and `/signin`
@@ -369,7 +371,7 @@ export function CookieConsent() {
        * in ANOTHER TAB during the delay. The immediate version could not hit either case, because
        * it read and showed in the same tick.
        */
-      if (consentAnswered()) return
+      if (!consentCardDue()) return
       if (window.location.pathname === SIGNIN_PATH) setDeferred(true)
       else if (screenBusy()) setWaiting(true)
       else setShow(true)
@@ -391,7 +393,7 @@ export function CookieConsent() {
      * renders nothing either way; a reviewer was right that it is exactly the stale state the
      * comment above claims cannot happen.
      */
-    if (consentAnswered()) { setDeferred(false); return }
+    if (!consentCardDue()) { setDeferred(false); return }
     /**
      * ⛔ AND A CARD THAT IS ALREADY OPEN STEPS ASIDE WHEN THE VISITOR ARRIVES AT /signin. The timer
      * check cannot cover this: the card may have opened legitimately on `/` and the visitor then
@@ -426,7 +428,7 @@ export function CookieConsent() {
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key !== null && e.key !== CONSENT_V2_KEY) return
-      if (!consentAnswered()) return
+      if (consentCardDue()) return
       setWaiting(false)
       setDeferred(false)
       if (!openedByUser) setShow(false)
@@ -459,7 +461,7 @@ export function CookieConsent() {
     if (!waiting && !autoShown) return
     const iv = setInterval(() => {
       if (waiting) {
-        if (consentAnswered()) { setWaiting(false); return }
+        if (!consentCardDue()) { setWaiting(false); return }
         if (screenBusy()) return
         setWaiting(false)
         if (window.location.pathname === SIGNIN_PATH) setDeferred(true)
@@ -819,8 +821,8 @@ export function CookieConsent() {
                       'Bạn cho phép eno dùng hoạt động trong ứng dụng để gợi ý tin đăng không? Theo luật Việt Nam, đây là dữ liệu cá nhân nhạy cảm, nên mục này tắt đến khi bạn chọn. Đổi bất cứ lúc nào trong Cài đặt cookie. Phân tích và quảng cáo luôn tắt trong ứng dụng.',
                     )
                   : tr(
-                      'Allow cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and ads (Google, Meta, TikTok)? Change anytime in Cookie settings.',
-                      'Cho phép eno dùng cookie để gợi ý tin đăng, phân tích (Google Analytics, Microsoft Clarity) và quảng cáo (Google, Meta, TikTok) không? Đổi bất cứ lúc nào trong Cài đặt cookie.',
+                      'Allow cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and personalised ads and ad measurement (Google, Meta, TikTok)? Change anytime in Cookie settings.',
+                      'Cho phép eno dùng cookie để gợi ý tin đăng, phân tích (Google Analytics, Microsoft Clarity) và quảng cáo cá nhân hóa và đo lường quảng cáo (Google, Meta, TikTok) không? Đổi bất cứ lúc nào trong Cài đặt cookie.',
                     )}
                   tail={<BoxedLink href={siteHref('/privacy')} label={tr('Privacy Policy', 'Chính sách bảo vệ dữ liệu cá nhân')} className="font-medium text-foreground" />}
                 />
@@ -896,9 +898,11 @@ export function CookieConsent() {
                        answer given to a card that named it (src/lib/tiktok-consent.ts). And the Vietnamese says "băm" (hashed),
                        never "mã hoá" — hashing is not encryption, and the sentence must not promise
                        it is. */
-                    /* ⛔ THE FIRST SENTENCE IS WHAT LOADS GOOGLE ADSENSE (owner, 2026-11-29: ads "Only with Advertising consent";
-                       src/lib/adsense.ts ADSENSE_COPY_VERSION) — without this switch no Google ad request leaves the page. */
-                    : tr('Shows Google ads on eno.vn (Google AdSense), which Google may personalise with its cookies. Also helps us measure our own ads: shares actions like views, contacts and sign-ups with Meta, and teacher sign-ups with TikTok (and with Google, if Analytics is on too) — your email or phone is scrambled (hashed) first.', 'Hiển thị quảng cáo của Google trên eno.vn (Google AdSense), Google có thể cá nhân hoá quảng cáo bằng cookie của Google. Đồng thời giúp chúng tôi đo hiệu quả quảng cáo của mình: chia sẻ các hành động như lượt xem, liên hệ và đăng ký với Meta, và lượt đăng ký của giáo viên với TikTok (và với Google, nếu Phân tích cũng bật) — email hoặc số điện thoại được xáo trộn (băm) trước.')}
+                    /* ⛔ THE FIRST SENTENCE IS WHAT PERSONALISES GOOGLE ADSENSE (owner, 2026-11-30: "no need to ask just serve
+                       everyone" — Google's ads show to every website visitor; src/lib/adsense.ts ADSENSE_COPY_VERSION): without
+                       this switch the page asks Google for non-personalised ads. It keeps naming "Google AdSense", so an answer
+                       to this card still counts as one given under the notice that names it. */
+                    : tr('Google ads (Google AdSense) show either way; this lets Google personalise them. Also helps us measure our own ads: shares actions like views, contacts and sign-ups with Meta, and teacher sign-ups with TikTok (and with Google, if Analytics is on too) — your email or phone is scrambled (hashed) first.', 'Quảng cáo của Google (Google AdSense) luôn hiển thị; mục này cho phép Google cá nhân hóa chúng. Đồng thời giúp chúng tôi đo hiệu quả quảng cáo của mình: chia sẻ các hành động như lượt xem, liên hệ và đăng ký với Meta, và lượt đăng ký của giáo viên với TikTok (và với Google, nếu Phân tích cũng bật) — email hoặc số điện thoại được xáo trộn (băm) trước.')}
                   checked={isNative ? false : flags.d}
                   onChange={setFlag('d')}
                   locked={isNative}

@@ -184,7 +184,7 @@ describe('CookieConsent — the question', () => {
     expect(title.className).toContain('sr-only')
     // …and it says the choice is not final — the withdrawal path is named in the first layer (both review seats
     // refused a bare "Change anytime" on 2026-10-03).
-    expect(bar()!.textContent).toMatch(/and ads \(Google, Meta, TikTok\)\? Change anytime in Cookie settings\./)
+    expect(bar()!.textContent).toMatch(/and personalised ads and ad measurement \(Google, Meta, TikTok\)\? Change anytime in Cookie settings\./)
     // Each use is a PURPOSE first, then its vendor — never the brand alone.
     expect(bar()!.textContent).toMatch(/analytics \(Google Analytics, Microsoft Clarity\)/)
   })
@@ -300,8 +300,24 @@ describe('CookieConsent — the question', () => {
     expect(bar()).not.toBeNull()
   })
 
-  it('a visitor who answered "essential" under v1 is NOT asked again', async () => {
+  // Owner, 2026-11-30: "re-ask everyone and start serving" — every answer given before Google's ads were named on the card,
+  // a v1 'essential' included, reopens it ONCE (src/lib/adsense.ts adsReaskDue); an answer given since never does.
+  it('a visitor who answered "essential" under v1 is asked once more (the 2026-11-30 re-ask)', async () => {
     localStorage.setItem('eno-cookie-consent', 'essential')
+    mount()
+    await advance(5_000)
+    expect(bar()).not.toBeNull()
+  })
+
+  it('a v2 answer given before Google\'s ads were named is asked once more', async () => {
+    localStorage.setItem('eno-consent-v2', 'v2.000.1795000000.abcdefgh1234')
+    mount()
+    await advance(5_000)
+    expect(bar()).not.toBeNull()
+  })
+
+  it('a v2 answer given since Google\'s ads went live is not', async () => {
+    localStorage.setItem('eno-consent-v2', `v2.000.${Math.floor(Date.now() / 1000)}.abcdefgh1234`)
     mount()
     await advance(5_000)
     expect(bar()).toBeNull()
@@ -375,6 +391,20 @@ describe('CookieConsent — the switches (consent v2)', () => {
     expect(desc).not.toMatch(/Meta and Google|TikTok and Google/)
   })
 
+  // ⛔ Since 2026-11-30 (owner: "no need to ask just serve everyone") Google's ads show to every website visitor: the switch
+  // must say it only PERSONALISES them — never that it "shows" them — and keep naming Google AdSense (ADSENSE_COPY_VERSION
+  // counts an answer to a card that names it).
+  it('⛔ Advertising says Google ads appear either way and the switch only lets Google personalise them — EN and VI', async () => {
+    await openFirstVisitSettings()
+    const desc = document.getElementById(sw(/^Advertising$/).getAttribute('aria-describedby')!)!.textContent ?? ''
+    expect(desc).toMatch(/^Google ads \(Google AdSense\) show either way; this lets Google personalise them\. /)
+    expect(desc).not.toMatch(/Shows Google ads/)
+    const src = readFileSync(join(__dirname, 'cookie-consent.tsx'), 'utf8')
+    const vi = src.match(/'Google ads \(Google AdSense\) show either way[^']*',\s*'([^']*)'/)?.[1] ?? ''
+    expect(vi).toMatch(/^Quảng cáo của Google \(Google AdSense\) luôn hiển thị; mục này cho phép Google cá nhân hóa chúng\. /)
+    expect(vi).not.toMatch(/Hiển thị quảng cáo của Google|cá nhân hoá/)
+  })
+
   it('⛔ the Vietnamese says the email is HASHED ("băm"), never "mã hoá" — hashing is not encryption', async () => {
     render(<LanguageProvider initialLang="vi" initialViDict={{}}><CookieConsent /></LanguageProvider>)
     await advance(4_000)
@@ -391,7 +421,7 @@ describe('CookieConsent — the switches (consent v2)', () => {
     // Read from the source, as the fingerprint test does: the web question's tr() pair, English then Vietnamese.
     const src = readFileSync(join(__dirname, 'cookie-consent.tsx'), 'utf8')
     const vi = src.match(/'Allow cookies for listing suggestions[^']*',\s*'([^']*)'/)?.[1] ?? ''
-    expect(vi).toMatch(/^Cho phép eno dùng cookie để gợi ý tin đăng, .*và quảng cáo \(Google, Meta, TikTok\) không\? /)
+    expect(vi).toMatch(/^Cho phép eno dùng cookie để gợi ý tin đăng, .*và quảng cáo cá nhân hóa và đo lường quảng cáo \(Google, Meta, TikTok\) không\? /)
     expect(vi).toMatch(/không\? Đổi bất cứ lúc nào trong Cài đặt cookie\.$/)
   })
 
@@ -484,7 +514,7 @@ describe('CookieConsent — the bar', () => {
   it('⛔ no text candidate bigger than a word (speed plan item 7): every visible word is its own aria-hidden inline-block, no loose text between them, one sr-only copy reads it whole', async () => {
     await openFirstVisitBar()
     const copy = [...bar()!.querySelectorAll('.sr-only')].find((e) => /listing suggestions/.test(e.textContent ?? ''))!
-    expect(copy.textContent).toMatch(/^Allow cookies .*and ads \(Google, Meta, TikTok\)\? Change anytime in Cookie settings\.$/)
+    expect(copy.textContent).toMatch(/^Allow cookies .*and personalised ads and ad measurement \(Google, Meta, TikTok\)\? Change anytime in Cookie settings\.$/)
     // Chromium unions every loose text node of a block — even a lone space — into ONE candidate (measured: 13,585 px²
     // with plain spaces between the boxes), so anything visible outside a box brings the bar back as the LCP.
     const walker = document.createTreeWalker(copy.parentElement!, NodeFilter.SHOW_TEXT)
@@ -744,6 +774,7 @@ const COPY_FINGERPRINTS: Record<string, string> = {
   '2026-11-29c': '57889b0010d4c251',
   '2026-11-29d': '8b1c561f13fd3c2a',
   '2026-11-29e': '920269bd6901c650',
+  '2026-11-30': '79d1af1a7d2980b1',
 }
 
 describe('CookieConsent — the copy version is held to the words', () => {

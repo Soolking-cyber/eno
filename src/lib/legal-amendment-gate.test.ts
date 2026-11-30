@@ -116,12 +116,12 @@ const OCT: Dates = ['2026-10-01', '2026-10-07']
 const NOW: Dates = ['2026-10-01', '2026-10-01', true]
 
 describe('legal-amendment-gate.sh', () => {
-  // ⛔ THE STATE THE NEXT DEPLOY MEETS (2026-11-30): the box's deployed commit carries the Terms' version 5 AND the Quy chế's
-  // version 7 (both immediate, 29/11 — c24ae408a); the working tree is the real module, verbatim — the Terms' record as it is
-  // there, and the Quy chế's version 8 (Article 14, Google AdSense), IMMEDIATE and on its own day (owner, 2026-11-29, asked:
-  // "Immediate, same as today (Recommended)"). So the Terms' and /prohibited's records are routine, and version 8 publishes
-  // on its own day ONLY with the owner's waiver acked: LEGAL_AMENDMENT_IMMEDIATE=2026-11-30.
-  it('reads the dates and the flags the module exports, in the state the next deploy meets', () => {
+  // ⛔ THE STATE VERSION 8'S DEPLOY MET (2026-11-30, f328801a1): the box's deployed commit carried the Terms' version 5 AND the
+  // Quy chế's version 7 (both immediate, 29/11 — c24ae408a); the working tree is the real module's records — the Terms' as
+  // they are, and REGULATIONS_AMENDMENT on 30/11, IMMEDIATE (version 8 then, version 9 now: the same record, the same day). So
+  // the Terms' and /prohibited's records are routine, and the Quy chế's publishes on its own day ONLY with the owner's waiver
+  // acked: LEGAL_AMENDMENT_IMMEDIATE=2026-11-30.
+  it('reads the dates and the flags the module exports, in the state version 8’s deploy met', () => {
     expect(LEGAL_AMENDMENT.immediate).toBe(true)
     expect(REGULATIONS_AMENDMENT.immediate).toBe(true)
     const prod = setRecord(SOURCE, 'REGULATIONS_AMENDMENT', ['2026-11-29', '2026-11-29', true])
@@ -170,6 +170,40 @@ describe('legal-amendment-gate.sh', () => {
       expect(routine.out, d).toContain(`Quy chế amendment (REGULATIONS_AMENDMENT) published ${day} (in force ${day}, immediate) is already live`)
     }
     // Fourteen real gate runs, each a throwaway git repository: seconds under a loaded machine, not the default 5.
+  }, 30_000)
+
+  // ⛔ THE STATE THE NEXT DEPLOY MEETS (2026-11-30, version 9): the box's deployed commit is version 8's (f328801a1) —
+  // REGULATIONS_AMENDMENT published and in force 30/11, immediate, and PRIVACY_TEXT_PUBLISHED 30/11 — and version 9 (owner,
+  // 2026-11-30: "no need to ask just serve everyone") re-uses that record ON THE SAME DAY, with the same flag. The gate
+  // compares dates and flags, not versions, so it sees NOTHING to publish: routine, no ack — on 30/11, which is true, and on
+  // any later day too, which is the blind spot legal-amendment.ts (REGULATIONS_AMENDMENT) and privacy-updated.ts warn about.
+  // This test pins that behaviour so the warning stays true; if the gate learns versions, change both together.
+  it('sees a same-day successor (the Quy chế’s version 9 on version 8’s day) as already live — on that day and, the blind spot, after it', () => {
+    expect(REGULATIONS_AMENDMENT).toEqual({ published: '2026-11-30', inForce: '2026-11-30', immediate: true })
+    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-11-30')
+    const PF = 'src/lib/compliance/privacy-updated.ts'
+    const PRIVACY = readFileSync(join(ROOT, PF), 'utf8')
+    const dir = mkdtempSync(join(tmpdir(), 'eno-gate-'))
+    git(dir, 'init', '-q')
+    mkdirSync(join(dir, 'src/lib/compliance'), { recursive: true })
+    // Version 8's deployed records: the same dates and flags as the working tree's (only words elsewhere differ).
+    writeFileSync(join(dir, F), SOURCE)
+    writeFileSync(join(dir, PF), PRIVACY)
+    git(dir, 'add', F, PF)
+    const sha = git(dir, 'commit-tree', git(dir, 'write-tree'), '-m', 'deployed')
+    for (const d of ['2026-11-30', '2026-12-01']) {
+      const r = gate({ dir, sha }, d)
+      expect(r.status, `${d}: ${r.out}`).toBe(0)
+      expect(r.out, d).toContain('Quy chế amendment (REGULATIONS_AMENDMENT) published 2026-11-30 (in force 2026-11-30, immediate) is already live')
+      expect(r.out, d).toContain("/privacy's own text dated 2026-11-30 is already live")
+      expect(r.out, d).not.toContain('LEGAL_AMENDMENT_IMMEDIATE=')
+    }
+    // Re-dated by hand for a later deploy day (the fix the module's note asks for), the gate holds it again.
+    const redated = setRecord(SOURCE, 'REGULATIONS_AMENDMENT', ['2026-12-01', '2026-12-01', true])
+    writeFileSync(join(dir, F), redated)
+    expect(gate({ dir, sha }, '2026-12-01').status).toBe(1)
+    expect(gate({ dir, sha }, '2026-12-01', { LEGAL_AMENDMENT_IMMEDIATE: '2026-12-01' }).status).toBe(0)
+    rmSync(dir, { recursive: true, force: true })
   }, 30_000)
 
   // ⛔ THE STATE THE NEXT DEPLOY MEETS (2026-10-29): the box's deployed commit carries the Quy chế's version 3

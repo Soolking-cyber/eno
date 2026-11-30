@@ -193,58 +193,98 @@ describe('/privacy — the affiliation paragraph removed', () => {
   })
 })
 
-// ⛔ GOOGLE ADSENSE UNDER ADVERTISING (owner, 2026-11-29: Google display ads in the feed and inline on public pages; "Only with
-// Advertising consent (Recommended)"; immediate — the Quy chế's version 8, REGULATIONS_AMENDMENT; this text dated on its own,
-// PRIVACY_TEXT_PUBLISHED 2026-11-30). What is collected, the cookies, consent only (and only under the notice that names it),
-// personalised ads, the transfer abroad, eno's own panel otherwise and withdrawal — on both editions, EN and VI — while every
-// promise the policy already made stays: each optional use is off until switched on, and declining stops all of it.
-describe('/privacy — Google AdSense under Advertising', () => {
-  it('names AdSense as a recipient, in the Advertising purpose and paragraph, with its cookies and withdrawal — both editions, EN and VI', async () => {
+// ⛔ GOOGLE ADSENSE FOR EVERY WEBSITE VISITOR (owner, 2026-11-30: "no need to ask just serve everyone" — the Quy chế's version 9,
+// REGULATIONS_AMENDMENT, the same day as version 8's consent-only rule, which it replaces; this text still dated on its own,
+// PRIVACY_TEXT_PUBLISHED 2026-11-30). What Google receives, the cookies (kept on withdrawal now), that the ads show to everyone
+// and Advertising only personalises them, "limited ads" in the EEA/UK/CH, the transfer abroad and withdrawal — on both
+// editions, EN and VI — while every promise the policy made of the three optional uses stays: each is off until switched on,
+// and declining stops all of them. Showing Google's ads is not one of them, and the basis paragraph says so by name.
+describe('/privacy — Google AdSense for every website visitor, personalised only with Advertising', () => {
+  it('names AdSense as a recipient for everyone, the personalisation under Advertising, its cookies and withdrawal — both editions, EN and VI', async () => {
     for (const site of ['marketplace', 'services'] as const) {
       const en = (await policy(site, 'en')).replace(/\s+/g, ' ')
       cleanup()
       for (const fact of [
-        'Google (Google AdSense) — only if you switch on Advertising',
-        'Only on the website, and only for an Advertising choice made in answer to the cookie notice that names Google AdSense',
+        'Google (Google AdSense) — every visitor of the website',
+        'Only on the website — never in the eno app, including the pages of this site it opens — and for every visitor, whatever they choose in the cookie settings',
         'your IP address, your browser and device details, the address of the page (including any search words in it) and its own cookie identifiers — for example __gads, __gpi and __eoi',
-        'Google may use this to choose and personalise the ads you see',
+        'Unless you switched on Advertising in answer to the cookie notice that names Google AdSense, we ask Google for non-personalised ads only',
+        'to prevent fraud and invalid traffic, to limit how often an ad is shown and for aggregated reporting',
+        'in the EEA, the UK and Switzerland Google itself may serve only limited ads',
+        'With that choice, Google may also use it to personalise the ads you see.',
         'https://policies.google.com/technologies/partner-sites',
         'We send Google nothing from your account.',
-        'and to let Google show ads on this site (Google AdSense), which Google may personalise',
-        'Advertising also covers Google’s ads on this site (Google AdSense), shown in a few fixed, labelled places on the website — never in the eno app',
+        // The purposes: showing them, for everyone (no basis claimed); personalising them, with consent.
+        'For every visitor of the website, whatever they choose in the cookie settings: to show Google’s ads (Google AdSense) in a few fixed, labelled places — non-personalised unless Advertising is on',
+        'and to let Google personalise the ads it shows on this site (Google AdSense)',
+        'and except Google’s ads on the website, which are shown to every visitor whatever they choose — only their personalisation depends on your Advertising choice',
+        // The cookies section.
+        'Google’s ads on this site (Google AdSense) are shown to every visitor, in a few fixed, labelled places on the website — never in the eno app, including the pages of this site it opens — whatever you choose here, and before you choose.',
+        'What Advertising changes is personalisation',
         'a yes given to earlier wording does not count',
-        'may show you personalised ads, and processes this data on servers outside Vietnam',
-        'Without that choice the same space shows our own advertising panel, and nothing is requested from Google.',
-        'If you switch Advertising off, Google’s ads stop from the next page you open at the latest, and we delete the Google ad cookies stored for this site (__gads, __gpi, __eoi)',
-        'and Google’s ads (Google AdSense) only if you switch on Advertising',
-        'the Meta and Google advertising cookies — Google AdSense’s __gads, __gpi and __eoi among them — and your viewing history',
-        'among them Google AdSense’s __gads, __gpi and __eoi, set only once Google’s ads have loaded',
-        // Every promise the policy made before still holds: AdSense is opt-in.
+        'Everyone else gets non-personalised ads, for which Google still uses its cookies to prevent fraud and invalid traffic',
+        'processes this data on servers outside Vietnam',
+        'If you switch Advertising off, the ads are non-personalised from then on (a page that was showing personalised ads reloads).',
+        'We do not delete Google’s ad cookies when you do, because Google uses them for non-personalised ads too',
+        'and the personalisation of Google’s ads (Google AdSense) only if you switch on Advertising',
+        'its tracking stops (Google’s ads are non-personalised from then on)',
+        'though not Google AdSense’s own cookies, which non-personalised ads use too',
+        // The device-storage rows: AdSense's cookies apart, and not deleted on withdrawal.
+        'Google AdSense cookies (__gads, __gpi, __eoi) — every visitor of the website',
+        'We do not delete them when you switch Advertising off, because Google uses them for non-personalised ads too.',
+        // The re-ask: "or sooner".
+        'Your choice is remembered for 12 months; after that we ask again — or sooner, if what we ask you about changes, as it did on 30 November 2026 when Google’s ads were added.',
+        // Every promise the policy made of the three optional uses still holds.
         'three optional uses, and each stays off until you switch it on',
         'each optional use has its own switch, and each is off until you turn it on',
       ]) expect(en, `${site}: ${fact.slice(0, 50)}`).toContain(fact)
+      // ⛔ Version 8's consent-only sentences are gone.
+      for (const gone of [
+        'Google (Google AdSense) — only if you switch on Advertising',
+        'and only for an Advertising choice made in answer to the cookie notice',
+        'Advertising also covers Google’s ads on this site',
+        'Only then does your browser load Google’s ad code',
+        'nothing is requested from Google',
+        'Google’s ads stop from the next page you open at the latest',
+        'we delete the Google ad cookies stored for this site',
+        'Google AdSense’s __gads, __gpi and __eoi among them',
+        'set only once Google’s ads have loaded',
+        'to let Google show ads on this site',
+        'Decline and no third-party tracking runs',
+      ]) expect(en, `${site}: gone — ${gone.slice(0, 50)}`).not.toContain(gone)
       const vi = (await policy(site, 'vi')).replace(/\s+/g, ' ')
       cleanup()
       for (const fact of [
-        'Google (Google AdSense) — chỉ khi bạn bật Quảng cáo',
-        'chỉ với lựa chọn Quảng cáo được đưa ra theo thông báo cookie có nêu tên Google AdSense',
-        'Mục Quảng cáo cũng bao gồm quảng cáo của Google trên website này (Google AdSense)',
+        'Google (Google AdSense) — mọi người truy cập website',
+        'và với mọi người truy cập, bất kể lựa chọn trong phần cài đặt cookie',
+        'chúng tôi chỉ yêu cầu Google hiển thị quảng cáo không được cá nhân hóa',
+        'tại Khu vực Kinh tế châu Âu, Vương quốc Anh và Thụy Sĩ, chính Google có thể chỉ hiển thị quảng cáo giới hạn',
+        'Quảng cáo của Google trên website này (Google AdSense) được hiển thị cho mọi người truy cập',
+        'Mục Quảng cáo chỉ quyết định việc cá nhân hóa',
         'lựa chọn đồng ý theo nội dung thông báo trước đó không được tính',
-        'có thể hiển thị cho bạn quảng cáo được cá nhân hóa, và xử lý dữ liệu này trên máy chủ ngoài Việt Nam',
-        'chúng tôi xóa các cookie quảng cáo của Google được lưu cho website này (__gads, __gpi, __eoi)',
-        'cho phép Google hiển thị quảng cáo trên website này (Google AdSense)',
+        'Nếu bạn tắt Quảng cáo, quảng cáo từ đó trở đi không được cá nhân hóa',
+        'Khi đó chúng tôi không xóa các cookie quảng cáo của Google, vì Google cũng dùng chúng cho quảng cáo không được cá nhân hóa',
+        'cho phép Google cá nhân hóa quảng cáo hiển thị trên website này (Google AdSense)',
+        'Cookie của Google AdSense (__gads, __gpi, __eoi) — mọi người truy cập website',
+        'sau đó chúng tôi hỏi lại — hoặc sớm hơn, nếu nội dung chúng tôi hỏi thay đổi, như ngày 30 tháng 11 năm 2026 khi quảng cáo của Google được bổ sung',
         'mỗi mục đều tắt cho đến khi bạn bật',
       ]) expect(vi, `${site}/vi: ${fact.slice(0, 50)}`).toContain(fact)
+      for (const gone of ['chỉ khi bạn bật Quảng cáo', 'Mục Quảng cáo cũng bao gồm quảng cáo của Google', 'chúng tôi xóa các cookie quảng cáo của Google được lưu cho website này', 'cho phép Google hiển thị quảng cáo trên website này']) {
+        if (gone === 'chỉ khi bạn bật Quảng cáo') {
+          // Meta's and TikTok's rows keep it; Google AdSense's no longer does.
+          expect(vi, `${site}/vi`).not.toContain('Google (Google AdSense) — chỉ khi bạn bật Quảng cáo')
+        } else expect(vi, `${site}/vi: gone — ${gone.slice(0, 40)}`).not.toContain(gone)
+      }
     }
-    // eno.vn still declines everything with one choice, server-side included.
-    expect(await policy('marketplace')).toContain('Decline and no third-party tracking runs, server-side included.')
+    // eno.vn: declining still stops every optional use, server-side included — and says plainly that Google's ads remain.
+    expect(await policy('marketplace')).toContain('Decline and none of these runs, server-side included — Google’s ads still appear, non-personalised, as described above.')
   })
 
   it('is dated on its own: the Terms did not change, so the later date is PRIVACY_TEXT_PUBLISHED', async () => {
     const { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT } = await import('@/lib/compliance/legal-amendment')
     const { PRIVACY_TEXT_PUBLISHED } = await import('@/lib/compliance/privacy-updated')
     expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-11-30')
-    // It ships with the Quy chế's version 8, re-dated with it if the deploy slips.
+    // It ships with the Quy chế's version 9 (the same day as version 8), re-dated with it if the deploy slips.
     expect(PRIVACY_TEXT_PUBLISHED).toBe(REGULATIONS_AMENDMENT.published)
     expect(PRIVACY_TEXT_PUBLISHED > LEGAL_AMENDMENT.published).toBe(true)
     expect(await policy('marketplace')).toContain('Last updated: 30 November 2026')
@@ -854,7 +894,8 @@ describe('/privacy — the teacher phone and the job-match defaults (2026-10-22)
     // ⛔ a suggestion is emailed only while the email switch is on (gate review, codex 2026-10-22: it read as always)
     'A job that scores 70 or more becomes a suggestion: while the teacher’s “Email me jobs that match my profile” is on, it is emailed to them',
     // ⛔ the general promise names the new carve-out — the sentence a reader holds us to
-    'and you can hide it at any time (see above); and except the two job-match switches of a new teacher profile, which are on by default in its form since 25 October 2026 — you can switch either off before you publish and at any time after (see “Teacher profiles”).',
+    // (Since 2026-11-30 a third carve-out follows it — Google's ads, shown to every website visitor — so no full stop here.)
+    'and you can hide it at any time (see above); and except the two job-match switches of a new teacher profile, which are on by default in its form since 25 October 2026 — you can switch either off before you publish and at any time after (see “Teacher profiles”); and except Google’s ads on the website',
   ]
   const VI = [
     'Mọi hồ sơ giáo viên đều cần có số điện thoại: bạn nhập số khi đăng hồ sơ mới, và hồ sơ đã lưu mà chưa có số sẽ cần thêm số vào lần lưu tiếp theo — lần lưu chỉ để ẩn hồ sơ hoặc tắt một mục thì không bao giờ bị từ chối vì thiếu số.',
@@ -863,7 +904,7 @@ describe('/privacy — the teacher phone and the job-match defaults (2026-10-22)
     'hồ sơ đã có giữ nguyên lựa chọn đã lưu.',
     'khi mục “Gửi email cho tôi các việc làm phù hợp với hồ sơ” của giáo viên đang bật, gợi ý được gửi qua email cho giáo viên',
     'nếu hồ sơ mới được đăng khi một mục vẫn để nguyên mặc định, chúng tôi còn ghi lại mục nào được để bật, và bản ghi này có trong dữ liệu bạn tải xuống.',
-    'và bạn có thể ẩn nhãn bất cứ lúc nào (xem ở trên); và trừ hai công tắc gợi ý việc làm của hồ sơ giáo viên mới, được bật sẵn trong biểu mẫu từ ngày 25 tháng 10 năm 2026 — bạn có thể tắt từng công tắc trước khi đăng hồ sơ và bất cứ lúc nào sau đó (xem mục “Hồ sơ giáo viên”).',
+    'và bạn có thể ẩn nhãn bất cứ lúc nào (xem ở trên); và trừ hai công tắc gợi ý việc làm của hồ sơ giáo viên mới, được bật sẵn trong biểu mẫu từ ngày 25 tháng 10 năm 2026 — bạn có thể tắt từng công tắc trước khi đăng hồ sơ và bất cứ lúc nào sau đó (xem mục “Hồ sơ giáo viên”); và trừ quảng cáo của Google trên website',
   ]
 
   it('⛔ both editions, both languages: the phone on every save, what staff use it for, the default, switching off, the records', async () => {
@@ -1311,11 +1352,14 @@ describe('/privacy — the edition boundary', () => {
     expect(await policy('marketplace', 'vi')).toContain('Một số tin đăng e-Visa trên eno.vn cho phép bạn nộp hồ sơ ngay trong cuộc trò chuyện.')
   })
 
-  it('eno.forum states its tag-manager exception; eno.vn states that declining stops all third-party tracking', async () => {
+  // Since 2026-11-30 (Google's ads for every website visitor) eno.vn no longer says declining stops ALL third-party tracking:
+  // it stops every optional use, and the sentence names the one thing that stays — non-personalised Google ads.
+  it('eno.forum states its tag-manager exception; eno.vn states that declining stops every optional use, and that Google’s ads remain', async () => {
     expect(await policy('services')).toContain('our tag manager (Google Tag Manager) loads for every visitor to this site')
     cleanup()
     const vn = await policy('marketplace')
-    expect(vn).toContain('Decline and no third-party tracking runs, server-side included.')
+    expect(vn).toContain('Decline and none of these runs, server-side included — Google’s ads still appear, non-personalised, as described above.')
+    expect(vn).not.toContain('no third-party tracking runs')
     expect(vn).not.toContain('Google Tag Manager')
   })
 })

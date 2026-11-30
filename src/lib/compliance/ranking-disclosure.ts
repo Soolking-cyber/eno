@@ -109,10 +109,13 @@ export const FEATURED_BOOST_PCT = Math.round(RANK.FEATURED_BOOST * 100)
  * the opening line, which no longer says placement is not sold) and Quy chế Article 14 in the SAME deploy, so the page's
  * date is REGULATIONS_AMENDMENT.published — the placeholder the deployer replaces with the real deploy day there, held to
  * that day by the deploy gate. Do not re-date it at any other time.
- * ⚠️ THE TIE IS FOR THIS CHANGE ONLY. The next change to this page that ships WITHOUT a Quy chế amendment replaces it with
+ * ⛔ AND KEPT FOR THE QUY CHẾ'S VERSION 9 (2026-11-30, the same day — owner: "no need to ask just serve everyone"): its deploy
+ * changes this page again ("Ads and commission": Google's ads for every website visitor, personalised only with
+ * Advertising), and it re-uses REGULATIONS_AMENDMENT on version 8's day, so the date does not move and stays one to set.
+ * ⚠️ THE TIE IS FOR THESE CHANGES ONLY. The next change to this page that ships WITHOUT a Quy chế amendment replaces it with
  * its own literal deploy day; a later Quy chế amendment that does not change this page must not move it either — before
- * that amendment re-uses REGULATIONS_AMENDMENT, type version 8's real publication day here (legal-copy.test.tsx holds the
- * tie only while REGULATIONS_VERSION is '8').
+ * that amendment re-uses REGULATIONS_AMENDMENT, type version 9's real publication day here (legal-copy.test.tsx holds the
+ * tie only while REGULATIONS_VERSION is '9').
  * (Before: 29/10/2026, the Quy chế's version 4 — the home page's in-app rule, src/lib/in-app-listing.ts — a literal through
  * versions 5, 6 and 7, which did not change this page.)
  *
@@ -123,4 +126,4 @@ export const FEATURED_BOOST_PCT = Math.round(RANK.FEATURED_BOOST * 100)
  * ⚠️ Typed, never read from the clock: the page prerenders (revalidate 3600), and a build-time date
  * would move with every rebuild.
  */
-export const RANKING_DISCLOSURE_UPDATED: string = REGULATIONS_AMENDMENT.published // the Quy chế's version 8 — see above
+export const RANKING_DISCLOSURE_UPDATED: string = REGULATIONS_AMENDMENT.published // the Quy chế's versions 8 and 9 — see above

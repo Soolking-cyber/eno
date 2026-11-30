@@ -34,11 +34,12 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 // Curated Vietnamese, rendered on the server: each pair's `vi` prints for a Vietnamese reader, `en` (and the nine
 // machine-translated languages) go through <Tr text={en}> — variables, so scripts/gen-ui-strings.mjs harvests none of it.
 // ⛔ DRAFT FOR COUNSEL, like the other legal pages (<LegalLanguageNote />).
-// ⚖️ AND GOOGLE'S ADS (owner, 2026-11-29: Google AdSense in the feed and inline on public pages, "Only with Advertising
-// consent (Recommended)"): the "Google ads" section says where they appear, who vets their advertisers, what eno blocks and
-// reviews, consent, and reports with removal or a block within 24 hours (legal-basis.ts ADVERTISING_LAW, Art. 23). The
-// facts are the code's: src/lib/adsense.ts, src/components/marketplace/adsense-slot.tsx, src/lib/consent.ts. Quy chế v8
-// Article 14 and /privacy say the same. "Who advertises" (IDENTITY) is scoped to the ads eno sells itself: Google's
+// ⚖️ AND GOOGLE'S ADS (owner, 2026-11-29: Google AdSense in the feed and inline on public pages; since 2026-11-30, owner: "no
+// need to ask just serve everyone" — every website visitor, personalised only with Advertising consent): the "Google ads"
+// section says where they appear, who vets their advertisers, what eno blocks and reviews, who sees them and what Advertising
+// changes, and reports with removal or a block within 24 hours (legal-basis.ts ADVERTISING_LAW, Art. 23). The facts are the
+// code's: src/lib/adsense.ts, src/components/marketplace/adsense-slot.tsx, src/lib/consent.ts. Quy chế v9 Article 14 and
+// /privacy say the same. "Who advertises" (IDENTITY) is scoped to the ads eno sells itself: Google's
 // advertisers are Google's to verify, and eno records no legal name for them.
 // ⚠️ NOT PART OF THE QUY CHẾ AND UNDATED: Article 16 does not list this page among its inseparable documents (unlike
 // /prohibited, PROHIBITED_AMENDMENT), and the page prints no "Last updated" — so no amendment record or date moves for it.
@@ -167,8 +168,9 @@ const FIGURES = P(
 
 // GOOGLE ADSENSE (owner, 2026-11-29). Where (src/lib/adsense.ts feedAdAfter: a row after each page of 12 cards; the inline
 // slot on the content pages the owner listed — never the legal, account or storefront pages), who vets (Google; AdChoices),
-// what eno controls (blocked categories and advertisers, the Ad review center — the AdSense account, 2026-11-29), consent
-// (src/lib/consent.ts hasAdsenseConsent; eno's own panel in adsense-slot.tsx otherwise) and reports.
+// what eno controls (blocked categories and advertisers, the Ad review center — the AdSense account, 2026-11-29), who sees
+// them (every website visitor since 2026-11-30; personalised only with src/lib/consent.ts hasAdsenseConsent, otherwise
+// adsense-slot.tsx asks for non-personalised ads) and reports.
 const GOOGLE: Pair[] = [
   P(
     `Besides the ads it sells itself, ${SITE_NAME} shows display ads from Google AdSense on its website, never in its apps: one row labelled "Advertisement" at the end of each page of 12 cards in the home feed, category and search results, and one space of public pages — guides and articles, topic pages, listing pages, help articles, school pages and model price pages. None appear on the legal pages, on account, dashboard, messages, posting, sign-in or admin pages, or on a seller's storefront. They are not listings and never change the order of listings.`,
@@ -179,8 +181,8 @@ const GOOGLE: Pair[] = [
     `Google bán các quảng cáo này và xác minh bên quảng cáo theo chính sách của Google; mỗi quảng cáo của Google đều có biểu tượng AdChoices của Google, cho biết vì sao quảng cáo được hiển thị. ${SITE_NAME} không chọn từng quảng cáo cụ thể của Google: ${SITE_NAME} chặn các nhóm quảng cáo và bên quảng cáo không phù hợp — các trang rao vặt cạnh tranh, và nhóm quảng cáo về luật xuất nhập cảnh của Google — và rà soát quảng cáo trong Trung tâm xem xét quảng cáo (Ad review center) của Google.`,
   ),
   P(
-    `Google's ad code loads only for a visitor who has switched on Advertising in the cookie settings, in answer to the notice that names Google AdSense; everyone else sees ${SITE_NAME}'s own "Advertise on ${SITE_NAME}" panel in the same space, and nothing is requested from Google. Switching Advertising off stops Google's ads from the next page at the latest. What Google receives, its cookies and personalised ads are set out at /privacy.`,
-    `Mã quảng cáo của Google chỉ được tải cho người truy cập đã bật Quảng cáo trong phần cài đặt cookie, theo thông báo có nêu tên Google AdSense; mọi người khác thấy bảng "Quảng cáo trên ${SITE_NAME}" của chính ${SITE_NAME} ở cùng vị trí, và không có yêu cầu nào được gửi tới Google. Khi tắt Quảng cáo, quảng cáo của Google ngừng hiển thị chậm nhất từ trang tiếp theo. Dữ liệu Google nhận được, cookie của Google và quảng cáo được cá nhân hóa được nêu tại /privacy.`,
+    `Google's ads are shown to every visitor of the website, whatever they choose in the cookie settings. A visitor who has switched on Advertising, in answer to the notice that names Google AdSense, may see ads Google personalises with its cookies; everyone else sees non-personalised ads. Switching Advertising off makes the ads non-personalised from then on. What Google receives, its cookies and personalised ads are set out at /privacy.`,
+    `Quảng cáo của Google được hiển thị cho mọi người truy cập website, bất kể lựa chọn trong phần cài đặt cookie. Người truy cập đã bật Quảng cáo, theo thông báo có nêu tên Google AdSense, có thể thấy quảng cáo được Google cá nhân hóa bằng cookie của Google; mọi người khác thấy quảng cáo không được cá nhân hóa. Khi tắt Quảng cáo, quảng cáo từ đó trở đi không được cá nhân hóa. Dữ liệu Google nhận được, cookie của Google và quảng cáo được cá nhân hóa được nêu tại /privacy.`,
   ),
   P(
     `To report a Google ad, write to ${COMPANY.email} with the address of the page it appeared on and what it showed (a screenshot helps). On a valid request ${SITE_NAME} removes or blocks that ad within 24 hours. Article 23 of the ${ADVERTISING_LAW.en} makes a site that publishes ads responsible for checking them and for removing one on request.`,

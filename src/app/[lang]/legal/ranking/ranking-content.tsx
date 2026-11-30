@@ -34,7 +34,8 @@
 // ⛔ THE "Ads and commission" SECTION SHIPS ONLY WITH W-C (the Ad marker and commission note).
 // ⚖️ AND, SINCE THE QUY CHẾ'S VERSION 8 (2026-11-30, owner 2026-11-29), WITH GOOGLE ADSENSE (src/lib/adsense.ts,
 // adsense-slot.tsx): the section names eno's own paid ads and Google's display ads — fixed, labelled places, never ranked
-// among listings, no effect on their order, loaded only with Advertising consent — and the opening line no longer says
+// among listings, no effect on their order; since version 9 (the same day, owner: "no need to ask just serve everyone")
+// shown to every website visitor and personalised only with Advertising consent — and the opening line no longer says
 // placement is not sold (paid ad places exist; the ranking SCORE is what cannot be bought). Article 14 says the same, and
 // this page is dated with that amendment (ranking-disclosure.ts RANKING_DISCLOSURE_UPDATED).
 
@@ -306,7 +307,7 @@ export function RankingContent({ diversityWindow }: { diversityWindow: number })
         </p>
         {/* eno's own paid ads (src/lib/ads/serve.ts: one pick, first on page 1, "Ad"/"Quảng cáo"; never an input to
             browseRankScore) and Google AdSense (src/lib/adsense.ts feedAdAfter — a row after each page of 12 cards;
-            adsense-slot.tsx — fixed boxes, the label, eno's own panel without AdSense consent and in the apps). Quy chế v8
+            adsense-slot.tsx — fixed boxes, the label, eno's own panel in the apps; non-personalised without Advertising). Quy chế v9
             Article 14 states the same. ⚠️ Each English string stays ≤ 400 characters and PLAIN (gen-ui-strings). */}
         <p>
           {tr(
@@ -322,8 +323,8 @@ export function RankingContent({ diversityWindow }: { diversityWindow: number })
         </p>
         <p>
           {tr(
-            'Google’s ads are not listings: they are never ranked among listings and never change the order of the listings around them. They load only if you switch on Advertising in the cookie settings; otherwise the same space shows our own advertising panel and nothing is requested from Google.',
-            'Quảng cáo của Google không phải là tin đăng: chúng không bao giờ được xếp hạng cùng tin đăng và không làm thay đổi thứ tự của các tin đăng xung quanh. Quảng cáo này chỉ được tải khi bạn bật Quảng cáo trong phần cài đặt cookie; nếu không, cùng vị trí đó hiển thị thông tin quảng cáo của chính chúng tôi và không có yêu cầu nào được gửi tới Google.',
+            'Google’s ads are not listings: they are never ranked among listings and never change the order of the listings around them. They appear for every visitor of the website; switching on Advertising in the cookie settings only lets Google personalise them.',
+            'Quảng cáo của Google không phải là tin đăng: chúng không bao giờ được xếp hạng cùng tin đăng và không làm thay đổi thứ tự của các tin đăng xung quanh. Quảng cáo này hiển thị cho mọi người truy cập website; việc bật Quảng cáo trong phần cài đặt cookie chỉ cho phép Google cá nhân hóa quảng cáo.',
           )}
         </p>
       </ContentSection>

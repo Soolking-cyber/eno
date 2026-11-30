@@ -3,11 +3,12 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 /**
- * /advertising-policy and Google AdSense (owner, 2026-11-29: Google display ads in the feed and inline on public pages, "Only
- * with Advertising consent (Recommended)"; the Quy chế's version 8, Article 14). The page names eno's own ads AND Google's:
- * "Who advertises" is scoped to the ads eno sells itself (eno records no legal name for Google's advertisers), and a "Google
- * ads" section says where they appear, who vets them, what eno blocks and reviews, consent, and reports with removal or a block
- * within 24 hours. Both languages.
+ * /advertising-policy and Google AdSense (owner, 2026-11-29: Google display ads in the feed and inline on public pages; since
+ * 2026-11-30, "no need to ask just serve everyone" — every website visitor, personalised only with Advertising; the Quy chế's
+ * versions 8 and 9, Article 14). The page names eno's own ads AND Google's: "Who advertises" is scoped to the ads eno sells
+ * itself (eno records no legal name for Google's advertisers), and a "Google ads" section says where they appear, who vets
+ * them, what eno blocks and reviews, who sees them and what Advertising changes, and reports with removal or a block within
+ * 24 hours. Both languages.
  * The chrome is replaced by thin stand-ins (as in legal-copy.test.tsx), and the ad modules the page reads its numbers from are
  * replaced by their constants: those modules talk to the database, and none of their numbers is what this file pins.
  */
@@ -67,7 +68,7 @@ describe('/advertising-policy — Google AdSense', () => {
     expect(vi).toContain('Quảng cáo của Google thì khác: Google tự xác minh bên quảng cáo của mình')
   })
 
-  it('has a Google ads section: places, labels, outside the ranking, AdChoices, blocks and review, consent, 24-hour removal', async () => {
+  it('has a Google ads section: places, labels, outside the ranking, AdChoices, blocks and review, everyone sees them (personalised only with Advertising), 24-hour removal', async () => {
     const { COMPANY } = await import('@/lib/site-legal')
     const html = await render('en')
     expect(html).toContain('<a href="#google-ads">Google ads</a>')
@@ -80,8 +81,9 @@ describe('/advertising-policy — Google AdSense', () => {
       'Google sells these ads and verifies its advertisers under its own policies, and every Google ad carries Google\'s AdChoices mark',
       'competing classifieds sites, and Google\'s immigration-law ad category',
       'reviews ads in Google\'s Ad review center',
-      'Google\'s ad code loads only for a visitor who has switched on Advertising in the cookie settings, in answer to the notice that names Google AdSense',
-      'everyone else sees eno.vn\'s own "Advertise on eno.vn" panel in the same space, and nothing is requested from Google',
+      'Google\'s ads are shown to every visitor of the website, whatever they choose in the cookie settings.',
+      'A visitor who has switched on Advertising, in answer to the notice that names Google AdSense, may see ads Google personalises with its cookies; everyone else sees non-personalised ads.',
+      'Switching Advertising off makes the ads non-personalised from then on.',
       `To report a Google ad, write to ${COMPANY.email}`,
       'On a valid request eno.vn removes or blocks that ad within 24 hours.',
       'Article 23 of the Law on Advertising (as amended by Law No. 75/2025/QH15)',
@@ -92,11 +94,15 @@ describe('/advertising-policy — Google AdSense', () => {
       'một hàng có nhãn "Quảng cáo" ở cuối mỗi trang gồm 12 thẻ',
       'Quảng cáo này không phải là tin đăng và không bao giờ làm thay đổi thứ tự của tin đăng.',
       'mỗi quảng cáo của Google đều có biểu tượng AdChoices của Google',
-      'Mã quảng cáo của Google chỉ được tải cho người truy cập đã bật Quảng cáo trong phần cài đặt cookie, theo thông báo có nêu tên Google AdSense',
-      'mọi người khác thấy bảng "Quảng cáo trên eno.vn" của chính eno.vn ở cùng vị trí, và không có yêu cầu nào được gửi tới Google',
+      'Quảng cáo của Google được hiển thị cho mọi người truy cập website, bất kể lựa chọn trong phần cài đặt cookie.',
+      'Người truy cập đã bật Quảng cáo, theo thông báo có nêu tên Google AdSense, có thể thấy quảng cáo được Google cá nhân hóa bằng cookie của Google; mọi người khác thấy quảng cáo không được cá nhân hóa.',
+      'Khi tắt Quảng cáo, quảng cáo từ đó trở đi không được cá nhân hóa.',
       'Khi nhận được yêu cầu hợp lệ, eno.vn gỡ hoặc chặn quảng cáo đó trong vòng 24 giờ.',
       'Điều 23 Luật Quảng cáo (được sửa đổi, bổ sung bởi Luật số 75/2025/QH15)',
     ]) expect(vi, fact.slice(0, 40)).toContain(fact)
+    // ⛔ Version 8's consent-only rule is gone in both languages.
+    expect(g).not.toMatch(/loads only for a visitor|nothing is requested from Google|stops Google\'s ads from the next page/)
+    expect(vi).not.toMatch(/chỉ được tải cho người truy cập|không có yêu cầu nào được gửi tới Google|ngừng hiển thị chậm nhất/)
   })
 
   it('keeps eno’s own ads as they were: one standard feed card, labelled "Ad" / "Quảng cáo"', async () => {

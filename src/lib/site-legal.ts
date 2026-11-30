@@ -325,6 +325,10 @@ export const TOS_PREVIOUS_VERSION = '4'
  * listings, loaded only with Advertising consent — and says what eno's own ads are; a Quy chế-only amendment, the Terms
  * stay at version 5 (immediate, owner, asked: "Immediate, same as today (Recommended)"); version 7 is archived at
  * /regulations/v7.
+ * '9' since 2026-11-30, the same day: Article 14's Google ads are shown to every visitor of the website, in the same fixed,
+ * labelled places, and personalised only with Advertising consent (owner, 2026-11-30: "no need to ask just serve everyone");
+ * a Quy chế-only amendment again, the Terms stay at version 5 (immediate, like version 8); version 8 is archived at
+ * /regulations/v8.
  * Published and in force on REGULATIONS_AMENDMENT's dates (src/lib/compliance/legal-amendment.ts); the
  * previous version is archived at /regulations/v{@link REGULATIONS_PREVIOUS_VERSION}.
  *
@@ -337,10 +341,10 @@ export const TOS_PREVIOUS_VERSION = '4'
  * dates into legal-archive.ts (legal-archive.test.ts says which), and set REGULATIONS_AMENDMENT's dates on
  * the DEPLOY day. If the Terms change in the same amendment, TOS_VERSION and LEGAL_AMENDMENT move too.
  */
-export const REGULATIONS_VERSION = '8'
+export const REGULATIONS_VERSION = '9'
 
 /** The Quy chế version {@link REGULATIONS_VERSION} replaced — archived, and linked from /regulations' META. */
-export const REGULATIONS_PREVIOUS_VERSION = '7'
+export const REGULATIONS_PREVIOUS_VERSION = '8'
 
 /**
  * The instant {@link TOS_VERSION} takes effect — MIDNIGHT IN VIETNAM on LEGAL_AMENDMENT.inForce,

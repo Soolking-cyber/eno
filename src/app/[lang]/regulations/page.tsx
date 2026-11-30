@@ -19,7 +19,7 @@ import { PROVIDER_OF_RECORD } from '@/lib/visa-provider'
 import { ADVERTISING_LAW, LEGAL_BASIS } from '@/lib/compliance/legal-basis'
 import { FEED_DIVERSITY_WINDOW } from '@/lib/feed-diversity'
 import { PROHIBITED_AMENDED, PROHIBITED_AMENDMENT, REGULATIONS_AMENDED, REGULATIONS_AMENDMENT } from '@/lib/compliance/legal-amendment'
-import { V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V2_SUPERSEDED, V3, V3_PATHS, V3_SUPERSEDED, V4, V4_PATHS, V4_SUPERSEDED, V5, V5_PATHS, V5_SUPERSEDED, V6, V6_PATHS, V6_SUPERSEDED, V7, V7_PATHS, V7_SUPERSEDED, archivedPath } from '@/lib/compliance/legal-archive'
+import { V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V2_SUPERSEDED, V3, V3_PATHS, V3_SUPERSEDED, V4, V4_PATHS, V4_SUPERSEDED, V5, V5_PATHS, V5_SUPERSEDED, V6, V6_PATHS, V6_SUPERSEDED, V7, V7_PATHS, V7_SUPERSEDED, V8, V8_PATHS, V8_SUPERSEDED, archivedPath } from '@/lib/compliance/legal-archive'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 /**
@@ -44,13 +44,15 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
  * LEGAL_AMENDMENT on 2026-10-07 — a Terms-only amendment that changed nothing here) — and the version numbers
  * from REGULATIONS_VERSION / REGULATIONS_PREVIOUS_VERSION (site-legal.ts), never TOS_VERSION: the Terms
  * count their own versions.
- * ⚠️ AND FOUR TIMES IN 2026-11: version 5 (03/11/2026 — partner services and their fees, eno.vn only), version 6 (25/11/2026
+ * ⚠️ AND FIVE TIMES IN 2026-11: version 5 (03/11/2026 — partner services and their fees, eno.vn only), version 6 (25/11/2026
  * — Article 7's free availability check withdrawn, both editions, in the same deploy as the Terms' version 4), version 7
  * (29/11/2026 — Article 2's affiliation paragraph naming eno.forum withdrawn, both editions, in the same deploy as the Terms'
- * version 5) and version 8 (2026-11-30 — Article 14: the Google AdSense display ads and what eno's own ads are, both
- * editions, a Quy chế-only amendment), all owner-decided exceptions (`immediate`) too. Version 8's dates are
- * REGULATIONS_AMENDMENT's (META directly, its Article 17 entry through legal-archive.ts V7_SUPERSEDED); version 7's, 6's, 5's
- * and 4's are literals now (V6_SUPERSEDED, V5_SUPERSEDED, V4_SUPERSEDED, V3_SUPERSEDED).
+ * version 5), version 8 (30/11/2026 — Article 14: the Google AdSense display ads and what eno's own ads are, both
+ * editions, a Quy chế-only amendment) and version 9 (2026-11-30, the same day — Article 14: Google's ads shown to every
+ * visitor, personalised only with Advertising consent, both editions, Quy chế-only), all owner-decided exceptions
+ * (`immediate`) too. Version 9's dates are REGULATIONS_AMENDMENT's (META directly, its Article 17 entry through
+ * legal-archive.ts V8_SUPERSEDED); version 8's, 7's, 6's, 5's and 4's are literals now (V7_SUPERSEDED, V6_SUPERSEDED,
+ * V5_SUPERSEDED, V4_SUPERSEDED, V3_SUPERSEDED).
  * By default `published` = the real deploy day and in force ≥ 6 calendar days later, because the 5-day
  * notice (Article 15) does not count the publication day; Article 15 still promises that notice for
  * every future amendment.
@@ -147,8 +149,8 @@ const INTRO: Para = {
 // the Quy chế's own; TOS_VERSION is the Terms' (it reads '3' since the Terms' own, Terms-only version 3 of
 // 2026-10-07 — the same number, a different amendment).
 // The version line names the document as the H1 does (Seobility, crawl 10: the H1's "Operating" was in no text — 2026-11-26).
-// ⛔ THE ARTICLES' TABLES ARE NOT TOUCHED FOR SEOBILITY: their repeated deadline/fee cells are binding text (of versions 6 and 7
-// then, version 8 now), and merging rows is an amendment (Article 17's notice), not a presentation change (commit gate 2026-11-26).
+// ⛔ THE ARTICLES' TABLES ARE NOT TOUCHED FOR SEOBILITY: their repeated deadline/fee cells are binding text (of versions 6 to 8
+// then, version 9 now), and merging rows is an amendment (Article 17's notice), not a presentation change (commit gate 2026-11-26).
 const META: Para = REGULATIONS_AMENDMENT.immediate
   ? {
       vi: `Quy chế hoạt động, phiên bản ${REGULATIONS_VERSION}, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi} (xem Điều 17). Phiên bản trước được lưu tại ${archivedPath('regulations', REGULATIONS_PREVIOUS_VERSION)}. Bản tiếng Việt là bản có giá trị pháp lý; bản tiếng Anh là bản dịch tham khảo. Mọi sửa đổi được công bố trên sàn ít nhất 5 ngày trước ngày có hiệu lực.`,
@@ -396,6 +398,19 @@ const CHANGES_V8: Para[] = [
   {
     vi: 'sửa đổi đoạn về tin nổi bật, quảng cáo và hoa hồng tại Điều 14: không ai có thể trả phí để nâng điểm xếp hạng của tin đăng, và quảng cáo do đơn vị vận hành bán — quảng cáo của bên quảng cáo và tin đăng mà cửa hàng trả phí để quảng bá — chỉ hiển thị tại các vị trí và theo các quy định công bố tại /advertising-policy, luôn được gắn nhãn “Quảng cáo” và không làm thay đổi điểm xếp hạng của tin đăng nào (trước đây ghi là hiện không có vị trí hiển thị nào được bán hay trả phí để nâng thứ hạng, và nếu sau này có, vị trí đó được gắn nhãn “Quảng cáo” hoặc “Tin ưu tiên” ngay tại chỗ hiển thị)',
     en: 'amend the featured-listings, advertising and commission paragraph of Article 14: no one can pay to raise a listing’s ranking score, and the advertising the operator sells itself — advertisers’ own ads and listings a shop pays to promote — appears only in the positions and under the rules published at /advertising-policy, is always labelled “Ad” and changes no listing’s ranking score (it previously said that no display position is currently sold and no one can pay to rank higher, and that if that changes, such positions are labelled “Advertisement” or “Promoted” where they appear)',
+  },
+]
+
+/**
+ * VERSION 9's entry (owner, 2026-11-30: "no need to ask just serve everyone" — Google's ads for every visitor of the website,
+ * the same day as version 8). Same rule as the lists above: one item per substantive edit, saying what the text now says and
+ * what it said before. ⛔ BOTH EDITIONS, like version 8's. Only the controls paragraph changed: where the ads appear, the
+ * labels, the blocks, the reviews and the 24-hour removal are version 8's words, unchanged.
+ */
+const CHANGES_V9: Para[] = [
+  {
+    vi: 'sửa đổi đoạn về cách hiển thị quảng cáo của Google tại Điều 14: quảng cáo của Google được hiển thị cho mọi người truy cập website, tại cùng các vị trí cố định có gắn nhãn; với người sử dụng đã bật mục “Quảng cáo” trong phần cài đặt cookie theo thông báo có nêu tên Google AdSense, Google có thể cá nhân hóa quảng cáo bằng cookie của Google, còn mọi người sử dụng khác thấy quảng cáo không được cá nhân hóa, Google vẫn dùng cookie của Google để ngăn chặn gian lận, giới hạn số lần hiển thị và lập báo cáo tổng hợp; khi tắt mục “Quảng cáo”, quảng cáo từ đó trở đi không được cá nhân hóa (trước đây ghi là mã quảng cáo của Google chỉ được tải cho người sử dụng đã bật mục “Quảng cáo”, với mọi người sử dụng khác cùng vị trí đó hiển thị thông tin về dịch vụ quảng cáo của chính sàn và không có yêu cầu nào được gửi tới Google, và khi tắt mục “Quảng cáo”, quảng cáo của Google ngừng hiển thị chậm nhất từ trang tiếp theo được mở)',
+    en: 'amend the paragraph of Article 14 on how Google’s ads are shown: Google’s ads are shown to every visitor of the website, in the same fixed, labelled places; for a user who has switched on “Advertising” in the cookie settings under the notice that names Google AdSense, Google may personalise the ads with its cookies, and every other user sees non-personalised ads, for which Google still uses its cookies to prevent fraud, limit how often an ad is shown and report in aggregate; switching “Advertising” off makes the ads non-personalised from then on (it previously said that Google’s ad code loads only for a user who has switched on “Advertising”, that for every other user the same place shows information about the platform’s own advertising and nothing is requested from Google, and that switching “Advertising” off stops Google’s ads from the next page opened at the latest)',
   },
 ]
 
@@ -970,19 +985,23 @@ const ARTICLES: Article[] = [
         // not annoying one", "you can put in all pages actually to future proof"; consent: "Only with Advertising consent
         // (Recommended)"). Code facts: src/lib/adsense.ts (feedAdAfter — a row after each page of FIRST_PAGE_SIZE = 12 cards,
         // listings-explorer.tsx; Auto ads off; the blocked categories and advertisers) and adsense-slot.tsx (fixed-size boxes,
-        // the label, eno's own panel for everyone without AdSense consent and in the apps). No pixel sizes here on purpose: a
-        // size is a code detail, and printing one would make every resize an amendment. /legal/ranking #commission says the same.
+        // the label, eno's own panel in the apps). No pixel sizes here on purpose: a size is a code detail, and printing one
+        // would make every resize an amendment. /legal/ranking #commission says the same. Unchanged by version 9: who sees the
+        // ads is the next paragraph's rule.
         vi: `Quảng cáo hiển thị của Google. Ngoài quảng cáo do đơn vị vận hành bán, website của sàn hiển thị quảng cáo hiển thị trả phí của bên thứ ba, được phân phối qua dịch vụ Google AdSense của Google và tách biệt với việc sắp xếp tin đăng. Quảng cáo này chỉ xuất hiện trên website, không xuất hiện trong ứng dụng di động của sàn, và chỉ tại các vị trí cố định, có kích thước cố định: trong danh sách tin đăng ở trang chủ, trang danh mục và trang kết quả tìm kiếm, một hàng riêng ở cuối mỗi trang gồm 12 thẻ; và trên các trang nội dung công khai — bài hướng dẫn và bài viết, trang giới thiệu theo chủ đề, trang tin đăng, bài trợ giúp, trang trường học và trang giá theo mẫu sản phẩm — một vị trí trên mỗi trang. Quảng cáo này không xuất hiện trên các trang văn bản pháp lý, các trang tài khoản, trang quản lý, tin nhắn, đăng tin, đăng nhập và quản trị, cũng như tại gian hàng của người bán. Mỗi vị trí đều được gắn nhãn “Quảng cáo”. Quảng cáo của Google không phải là tin đăng, không được xếp hạng cùng tin đăng và không làm thay đổi thứ tự hiển thị của tin đăng.`,
         en: `Google display ads. Besides the advertising the operator sells itself, the platform’s website shows paid third-party display advertising, served through Google’s Google AdSense service and separate from the ranking of listings. These ads appear on the website only, never in the platform’s mobile apps, and only in fixed places of a fixed size: in the listing grids of the home page, category pages and search results, one separate row at the end of each page of 12 cards; and on public content pages — guides and articles, topic pages, listing pages, help articles, school pages and model price pages — one place per page. They never appear on the legal pages, on account, dashboard, messaging, posting, sign-in or administration pages, or on a seller’s storefront. Every such place is labelled “Advertisement”. Google’s ads are not listings: they are never ranked among listings and never change the order in which listings are shown.`,
       },
       {
-        // ⚖️ VERSION 8, the controls: consent (src/lib/consent.ts hasAdsenseConsent — Advertising on AND the answer given to a card
-        // that names AdSense, src/lib/adsense.ts ADSENSE_COPY_VERSION; withdrawal deletes __gads / __gpi / __eoi), the blocks
-        // and the Ad review center (the AdSense account, 2026-11-29), and reports with removal or a block within 24 hours of a
-        // valid request (legal-basis.ts ADVERTISING_LAW, Art. 23). "From the next page at the latest": the slot takes the ad
-        // out at once on `eno:consent` (adsense-slot.tsx), the owner's promise is the next page view — the text keeps the weaker.
-        vi: `Mã quảng cáo của Google chỉ được tải cho người sử dụng đã bật mục “Quảng cáo” trong phần cài đặt cookie theo thông báo có nêu tên Google AdSense; lựa chọn đưa ra theo nội dung thông báo trước đó không được tính. Với mọi người sử dụng khác, cùng vị trí đó hiển thị thông tin về dịch vụ quảng cáo của chính sàn và không có yêu cầu nào được gửi tới Google. Khi người sử dụng tắt mục “Quảng cáo”, quảng cáo của Google ngừng hiển thị chậm nhất từ trang tiếp theo được mở. Google có thể cá nhân hoá quảng cáo theo người xem như nêu tại /privacy; việc này không làm thay đổi tin đăng nào được hiển thị hay thứ tự của tin đăng. Đơn vị vận hành không chọn từng quảng cáo cụ thể do Google hiển thị; đơn vị vận hành chặn các nhóm quảng cáo và bên quảng cáo không phù hợp — trong đó có các trang rao vặt cạnh tranh và nhóm quảng cáo về luật xuất nhập cảnh của Google — và rà soát quảng cáo trong Trung tâm xem xét quảng cáo (Ad review center) của Google. Bất kỳ ai cũng có thể báo cáo một quảng cáo của Google cho đơn vị vận hành qua email ${COMPANY.email}, kèm địa chỉ trang có quảng cáo; khi nhận được yêu cầu hợp lệ, đơn vị vận hành gỡ hoặc chặn quảng cáo đó trong vòng 24 giờ. Điều 23 ${ADVERTISING_LAW.vi} quy định trách nhiệm của đơn vị vận hành, với tư cách là website đăng tải quảng cáo, trong việc kiểm tra quảng cáo và gỡ bỏ quảng cáo khi có yêu cầu.`,
-        en: `Google’s ad code loads only for a user who has switched on “Advertising” in the cookie settings, in answer to the notice that names Google AdSense; a choice made under earlier wording does not count. For every other user the same place shows information about the platform’s own advertising, and nothing is requested from Google. When a user switches “Advertising” off, Google’s ads stop from the next page opened at the latest. Google may personalise its ads to the viewer, as set out at /privacy; this changes neither which listings are shown nor their order. The operator does not choose the individual ads Google shows; it blocks categories and advertisers that do not belong on the platform — among them competing classifieds sites and Google’s immigration-law ad category — and reviews ads in Google’s Ad review center. Anyone can report a Google ad to the operator by email to ${COMPANY.email}, with the address of the page it appeared on; on a valid request the operator removes or blocks that ad within 24 hours. Article 23 of the ${ADVERTISING_LAW.en} makes the operator, as the website that publishes the ads, responsible for checking them and for removing an ad on request.`,
+        // ⚖️ VERSION 9 (owner, 2026-11-30: "no need to ask just serve everyone"), the controls: every visitor of the website gets
+        // Google's ads (src/lib/adsense.ts, adsense-slot.tsx); personalised only for Advertising on AND the answer given to a card
+        // that names AdSense (src/lib/consent.ts hasAdsenseConsent, src/lib/adsense.ts ADSENSE_COPY_VERSION), non-personalised
+        // for everyone else — Google's own cookies still run for fraud and invalid traffic, frequency capping and aggregated
+        // reporting, and eno no longer deletes them on withdrawal (/privacy says so in full). Withdrawal: non-personalised from
+        // then on (a page that showed personalised ads reloads). The blocks, the Ad review center, and reports with removal or
+        // a block within 24 hours of a valid request (legal-basis.ts ADVERTISING_LAW, Art. 23) are version 8's, unchanged.
+        // Version 8's consent-only wording is at /regulations/v8, the edit in Article 17 (CHANGES_V9).
+        vi: `Quảng cáo của Google được hiển thị cho mọi người truy cập website, bất kể cài đặt cookie. Với người sử dụng đã bật mục “Quảng cáo” trong phần cài đặt cookie theo thông báo có nêu tên Google AdSense, Google có thể cá nhân hóa quảng cáo bằng cookie của Google; lựa chọn đưa ra theo nội dung thông báo trước đó không được tính. Mọi người sử dụng khác — chưa trả lời, đã từ chối hoặc đã tắt mục “Quảng cáo” — thấy quảng cáo không được cá nhân hóa; Google vẫn nhận địa chỉ IP, thông tin trình duyệt và thiết bị cùng địa chỉ của trang, và vẫn dùng cookie của Google để ngăn chặn gian lận và lưu lượng không hợp lệ, giới hạn số lần hiển thị một quảng cáo và lập báo cáo tổng hợp, như nêu tại /privacy. Khi người sử dụng tắt mục “Quảng cáo”, quảng cáo từ đó trở đi không được cá nhân hóa. Việc cá nhân hóa không làm thay đổi tin đăng nào được hiển thị hay thứ tự của tin đăng. Đơn vị vận hành không chọn từng quảng cáo cụ thể do Google hiển thị; đơn vị vận hành chặn các nhóm quảng cáo và bên quảng cáo không phù hợp — trong đó có các trang rao vặt cạnh tranh và nhóm quảng cáo về luật xuất nhập cảnh của Google — và rà soát quảng cáo trong Trung tâm xem xét quảng cáo (Ad review center) của Google. Bất kỳ ai cũng có thể báo cáo một quảng cáo của Google cho đơn vị vận hành qua email ${COMPANY.email}, kèm địa chỉ trang có quảng cáo; khi nhận được yêu cầu hợp lệ, đơn vị vận hành gỡ hoặc chặn quảng cáo đó trong vòng 24 giờ. Điều 23 ${ADVERTISING_LAW.vi} quy định trách nhiệm của đơn vị vận hành, với tư cách là website đăng tải quảng cáo, trong việc kiểm tra quảng cáo và gỡ bỏ quảng cáo khi có yêu cầu.`,
+        en: `Google’s ads are shown to every visitor of the website, whatever their cookie settings. For a user who has switched on “Advertising” in the cookie settings, in answer to the notice that names Google AdSense, Google may personalise the ads with its cookies; a choice made under earlier wording does not count. Every other user — one who has not answered, has declined or has switched “Advertising” off — sees non-personalised ads; Google still receives the IP address, browser and device details and the address of the page, and still uses its own cookies to prevent fraud and invalid traffic, to limit how often an ad is shown and for aggregated reporting, as set out at /privacy. When a user switches “Advertising” off, the ads are non-personalised from then on. Personalisation changes neither which listings are shown nor their order. The operator does not choose the individual ads Google shows; it blocks categories and advertisers that do not belong on the platform — among them competing classifieds sites and Google’s immigration-law ad category — and reviews ads in Google’s Ad review center. Anyone can report a Google ad to the operator by email to ${COMPANY.email}, with the address of the page it appeared on; on a valid request the operator removes or blocks that ad within 24 hours. Article 23 of the ${ADVERTISING_LAW.en} makes the operator, as the website that publishes the ads, responsible for checking them and for removing an ad on request.`,
       },
       {
         // ⚠️ THIS SAID THE WEIGHTS WERE "NOT PUBLISHED, SO RANKING CANNOT BE GAMED" while /legal/ranking
@@ -1122,11 +1141,21 @@ const ARTICLES: Article[] = [
         en: `Amendments published on and in force from ${V6_SUPERSEDED.inForceEn}; the previous text (version ${V6}) is archived at ${V6_PATHS.regulations}. They: ${numbered(CHANGES_V7, 'en')}.`,
       },
       // VERSION 8's entry (owner, 2026-11-29) — immediate: asked, "Immediate, same as today (Recommended)", so one date. BOTH
-      // editions (CHANGES_V8). Dated through V7_SUPERSEDED: REGULATIONS_AMENDMENT's dates today, a literal once a version 9
-      // re-uses that record (legal-archive.test.ts).
+      // editions (CHANGES_V8). Dated through V7_SUPERSEDED: a literal 30/11/2026 since version 9 re-used REGULATIONS_AMENDMENT.
       {
         vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V7_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V7}) được lưu tại ${V7_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V8, 'vi')}.`,
         en: `Amendments published on and in force from ${V7_SUPERSEDED.inForceEn}; the previous text (version ${V7}) is archived at ${V7_PATHS.regulations}. They: ${numbered(CHANGES_V8, 'en')}.`,
+      },
+      // VERSION 9's entry (owner, 2026-11-30: "no need to ask just serve everyone") — immediate like version 8, on its day, so
+      // one date. BOTH editions (CHANGES_V9). Dated through V8_SUPERSEDED: REGULATIONS_AMENDMENT's dates today, a literal once a
+      // version 10 re-uses that record (legal-archive.test.ts). The closing sentence is the one-time re-ask (owner,
+      // 2026-11-30: "re-ask everyone and start serving"): src/lib/consent.ts consentCardDue / adsense.ts adsReaskDue — website only, never the apps;
+      // the earlier choice holds until the visitor answers. Not an edit of this text, so outside the numbered list. Its cut-off
+      // is V7_SUPERSEDED (a literal 30/11/2026 — the day the card first named Google's ads, version 8's), NOT V8_SUPERSEDED:
+      // the code's cut-off is fixed at 2026-11-30 00:00 ICT and must not move if this record is re-dated.
+      {
+        vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V8_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V8}) được lưu tại ${V8_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V9, 'vi')}. Cùng với sửa đổi này, website hiển thị lại thông báo cookie một lần cho mọi người truy cập đã trả lời thông báo đó trước ngày ${V7_SUPERSEDED.inForceVi}, khi thông báo chưa nêu tên quảng cáo của Google; lựa chọn trước đó của họ vẫn được áp dụng cho đến khi họ trả lời lại.`,
+        en: `Amendments published on and in force from ${V8_SUPERSEDED.inForceEn}; the previous text (version ${V8}) is archived at ${V8_PATHS.regulations}. They: ${numbered(CHANGES_V9, 'en')}. With this amendment the website shows its cookie notice once more to every visitor who answered it before ${V7_SUPERSEDED.inForceEn}, when it did not yet name Google’s ads; their earlier choice applies until they answer again.`,
       },
     ],
   },
@@ -1184,8 +1213,8 @@ export default function RegulationsPage() {
       title="Quy chế hoạt động (Operating Regulations)"
       meta={
         <div className="mt-3 max-w-[70ch] space-y-1">
-          {/* Linkified: META names where the previous version is published (/regulations/v7 since
-              version 8 — the version in force during a notice window, if an amendment has one), and
+          {/* Linkified: META names where the previous version is published (/regulations/v8 since
+              version 9 — the version in force during a notice window, if an amendment has one), and
               Article 15 promises the version in force is always one step away. */}
           <p className="text-sm text-ink-4" lang="vi">{linkifyLegal(META.vi)}</p>
           <p className="text-sm text-ink-4" lang="en">{linkifyLegal(META.en)}</p>

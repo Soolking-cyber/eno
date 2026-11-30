@@ -61,7 +61,11 @@ async function captureRole(role: string, email: string | undefined): Promise<boo
   mkdirSync(AUTH_DIR, { recursive: true })
   // Pre-seed the cookie-consent choice too — its first-visit modal (z-[200]) would
   // otherwise intercept every click in the authed specs (guests get this from helpers.ts).
-  const origins = [{ origin: AUTHED_BASE, localStorage: [{ name: 'eno-cookie-consent', value: 'essential' }] }]
+  // A v2 refusal given now as well: a v1 'essential' alone reopens the card since the 2026-11-30 re-ask (src/lib/adsense.ts).
+  const origins = [{ origin: AUTHED_BASE, localStorage: [
+    { name: 'eno-cookie-consent', value: 'essential' },
+    { name: 'eno-consent-v2', value: `v2.000.${Math.floor(Date.now() / 1000)}.e2e-seed-0001` },
+  ] }]
   writeFileSync(`${AUTH_DIR}/${role}.json`, JSON.stringify({ cookies, origins }, null, 2))
   return true
 }

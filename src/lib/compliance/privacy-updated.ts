@@ -296,6 +296,15 @@
  * (privacy/page.tsx prints the later of the two). ⛔ THE PLANNED DAY: if the deploy slips, re-date this AND
  * REGULATIONS_AMENDMENT to the same day. Not an immediate-ack record: the gate publishes this date only on that Vietnamese
  * day (PRIVACY_TEXT_ACK otherwise).
+ * And 2026-11-30 AGAIN (the same day), GOOGLE'S ADS FOR EVERY WEBSITE VISITOR (owner, 2026-11-30: "no need to ask just serve
+ * everyone"; then "re-ask everyone and start serving"): the same places now say Google's ads are shown to every visitor and
+ * only their personalisation needs Advertising (non-personalised ads otherwise, Google's cookies for fraud, frequency capping
+ * and aggregated reporting, "limited ads" in the EEA/UK/CH), the AdSense cookies get their own device-storage row and are no
+ * longer deleted on withdrawal, a purpose for showing them (no legal basis claimed — counsel's call), a carve-out in the basis
+ * paragraph, and "or sooner" on the 12-month line (the one-time re-ask). It ships with the Quy chế's version 9, which re-used
+ * REGULATIONS_AMENDMENT on the same day, so THIS DATE DOES NOT MOVE — only the fingerprint below. ⛔ THE GATE CANNOT HOLD IT:
+ * the deployed commit (version 8) already carries '2026-11-30', so check_privacy_text reports it "already live" on any day.
+ * If this text ships after 30/11/2026, re-date this AND REGULATIONS_AMENDMENT to that day by hand.
  */
 export const PRIVACY_TEXT_PUBLISHED: string = '2026-11-30'
 
@@ -311,5 +320,7 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-11-30'
 // 2026-11-29: the affiliation paragraph (AFFILIATION, naming eno.forum) left "Who is responsible for your data" — the Terms'
 // version 5, dated above. Retaken then.
 // 2026-11-30: Google AdSense under Advertising (the recipients row, the consent purpose, the Advertising paragraph, the "runs
-// only if" / "turning a use off" sentences, the device-storage row) — dated above, with the Quy chế's version 8. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = '26fe3c74ca330572'
+// only if" / "turning a use off" sentences, the device-storage row) — dated above, with the Quy chế's version 8. Retaken then.
+// 2026-11-30 again (same day): Google's ads for every website visitor, personalised only with Advertising, and the one-time
+// re-ask ("or sooner") — dated above, with the Quy chế's version 9. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = '0f7417c31a5b6bb5'

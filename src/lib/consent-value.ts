@@ -98,8 +98,18 @@ export const CONSENT_VERSION = 2
  *                Advertising row opens "Shows Google ads on eno.vn (Google AdSense), which Google may personalise with its
  *                cookies." ⛔ A NEW USE under Advertising: AdSense loads only for an answer given to this card or a later one
  *                (src/lib/adsense.ts ADSENSE_COPY_VERSION, the device record of src/lib/clarity.ts). Nobody is re-asked.
+ *   2026-11-30 — Google's ads for everyone (owner, 2026-11-30: "no need to ask just serve everyone"): Google AdSense shows on
+ *                the website to every visitor, and Advertising now decides only whether Google may PERSONALISE it. The
+ *                question reads "Allow cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and
+ *                personalised ads and ad measurement (Google, Meta, TikTok)? Change anytime in Cookie settings."; the Advertising row opens
+ *                "Google ads (Google AdSense) show either way; this lets Google personalise them." (short, per the owner's
+ *                standing "make this as short as possible", 2026-11-29c). The rest of the row (Meta, TikTok, Google measurement) is unchanged. Recorded only: nobody is
+ *                re-asked by this version; personalised AdSense still needs an Advertising answer to 2026-11-29e or later
+ *                (ADSENSE_COPY_VERSION unchanged). ⚠️ The one-time reopen the owner asked for the same day ("re-ask everyone
+ *                and start serving") is keyed to WHEN an answer was given — before 2026-11-30 00:00 ICT, on the website
+ *                (src/lib/consent.ts consentCardDue / adsense.ts adsReaskDue) — not to this version, so an answer given to 2026-11-29e stands.
  */
-export const CONSENT_COPY_VERSION = '2026-11-29e'
+export const CONSENT_COPY_VERSION = '2026-11-30'
 
 /**
  * A choice is remembered for 12 months from the moment it was made, then asked again. The cookie's

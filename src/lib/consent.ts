@@ -33,7 +33,7 @@ import {
 } from './consent-value'
 import { inAppSheetDocument } from '@/lib/app-review-gates'
 import { CONSENT_COPY_KEY, copyRecordNamesClarity, serializeConsentCopy } from './clarity'
-import { ADSENSE_COOKIES, copyRecordNamesAds } from './adsense'
+import { adsReaskDue, copyRecordNamesAds } from './adsense'
 
 export type { ConsentAnswer, ConsentFlags, ConsentPurpose } from './consent-value'
 
@@ -126,6 +126,18 @@ export function consentAnswered(): boolean {
   return readConsent() !== null
 }
 
+/**
+ * Should the cookie card open on its own? When there is no answer — and, once, when the answer was given before Google's ads
+ * were named on the card (owner, 2026-11-30: "re-ask everyone and start serving" — src/lib/adsense.ts adsReaskDue). Never that
+ * second time in the apps, which show no ads. Purposes still follow the stored answer until the visitor answers again.
+ */
+export function consentCardDue(): boolean {
+  const c = readConsent()
+  if (!c) return true
+  if (isNativeContext()) return false
+  return adsReaskDue(c.ts, localGet(CONSENT_COPY_KEY), CONSENT_COPY_VERSION)
+}
+
 /** May this purpose run on this device right now? Native forces analytics and advertising off. */
 export function hasPurpose(purpose: ConsentPurpose): boolean {
   const c = readConsent()
@@ -150,29 +162,14 @@ export function hasClarityConsent(): boolean {
 
 /**
  * Advertising on AND the current answer was given to a card whose words name ads (src/lib/adsense.ts
- * ADSENSE_COPY_VERSION — the record setConsent writes below). Native forces it off with Advertising. Only then does
- * src/components/marketplace/adsense-slot.tsx load Google's tag.
+ * ADSENSE_COPY_VERSION — the record setConsent writes below). Native forces it off with Advertising. Since 2026-11-30
+ * (owner: "just serve everyone") Google's ads show to every website visitor; this decides only whether
+ * src/components/marketplace/adsense-slot.tsx asks for PERSONALISED ads — without it, non-personalised.
  */
 export function hasAdsenseConsent(): boolean {
   if (!hasAdConsent()) return false
   const c = readConsent()
   return !!c && copyRecordNamesAds(localGet(CONSENT_COPY_KEY), c.ts, CONSENT_COPY_VERSION)
-}
-
-/**
- * Withdrawn Advertising: delete the cookies AdSense set on eno.vn (owner-approved text, /privacy). Google's own domains'
- * cookies are not ours to delete; no further ad request goes out (adsense-slot.tsx). Every host/domain pair a tag could
- * have used, since a cookie is only removed by the same domain attribute it was set with.
- */
-function clearAdsenseCookies(): void {
-  if (typeof document === 'undefined') return
-  const host = typeof location !== 'undefined' ? location.hostname : ''
-  const domains = ['', host, `.${host}`, consentCookieDomain(), consentCookieDomain() ? `.${consentCookieDomain()}` : null].filter((d): d is string => d !== null)
-  for (const name of ADSENSE_COOKIES) {
-    for (const d of domains) {
-      try { document.cookie = `${name}=; Max-Age=0; Path=/${d ? `; Domain=${d}` : ''}` } catch { /* blocked storage */ }
-    }
-  }
 }
 
 /**
@@ -291,12 +288,13 @@ export function setConsent(
   // ⛔ HERE, NEVER IN persist(): syncConsentStorage() re-persists an OLD answer on every load, and stamping it with this
   // build's copy version would claim the visitor read words they never saw (src/lib/clarity.ts CONSENT_COPY_KEY).
   localSet(CONSENT_COPY_KEY, serializeConsentCopy(stored.ts, CONSENT_COPY_VERSION))
-  if (!stored.d) clearAdsenseCookies()
-  // ⛔ A LOADED GOOGLE TAG KEEPS RUNNING THROUGH CLIENT NAVIGATION (commit gate 2026-11-29) and could set its cookies again:
-  // a withdrawal after it loaded reloads the page — but only a page that shows ad slots (a feed, an article), never one that
-  // may hold an unsaved draft (posting, a chat). Elsewhere the slots are already gone and the next full load runs the
-  // cookie cleanup (consent-runtime.ts isAdCookie) without the tag.
-  if (!stored.d && typeof window !== 'undefined' && (window as { __enoAdsenseLoaded?: boolean }).__enoAdsenseLoaded
+  // ⛔ AdSense's own cookies are NOT deleted here (owner, 2026-11-30: ads for everyone): Google sets them for the
+  // non-personalised ads too (fraud, frequency, reporting — /privacy says so).
+  // ⛔ A LOADED GOOGLE TAG KEEPS ITS PAGE-WIDE PERSONALISATION SETTING THROUGH CLIENT NAVIGATION (commit gate 2026-11-29):
+  // a withdrawal on a page that asked for PERSONALISED ads reloads it, so the next requests are non-personalised — but only
+  // a page that shows ad slots (a feed, an article), never one that may hold an unsaved draft (posting, a chat). A page that
+  // already asked for non-personalised ads (every refusal on a first visit) is never reloaded.
+  if (!stored.d && typeof window !== 'undefined' && (window as { __enoAdsensePersonalised?: boolean }).__enoAdsensePersonalised
     && typeof document !== 'undefined' && document.querySelector('[data-adsense-slot]')) {
     try { window.setTimeout(() => window.location.reload(), 300) } catch { /* noop */ }
   }

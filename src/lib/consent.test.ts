@@ -3,6 +3,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   consentAnswered,
+  consentCardDue,
   hasAdConsent,
   hasAnalyticsConsent,
   personalizationAllowed,
@@ -437,5 +438,33 @@ describe('writers that must stay silent without their purpose', () => {
     captureFirstTouch()
     expect(cookieNames()).toContain('eno_attr')
     expect(getAttribution()).toMatchObject({ source: 'direct' })
+  })
+})
+
+describe('the one-time re-ask (owner 2026-11-30: "re-ask everyone and start serving")', () => {
+  const old = 1_795_000_000 // before AdSense went live (2026-11-30 00:00 ICT)
+  it('no answer → the card is due, as always', () => {
+    expect(consentCardDue()).toBe(true)
+  })
+  it('an answer given before Google\'s ads were named on the card → due once, and the old answer still governs until then', () => {
+    localStorage.setItem('eno-consent-v2', `v2.110.${old}.abcdefgh1234`)
+    expect(consentAnswered()).toBe(true)
+    expect(personalizationAllowed()).toBe(true)
+    expect(consentCardDue()).toBe(true)
+  })
+  it('a legacy refusal (v1 "essential") → due once too', () => {
+    localStorage.setItem('eno-cookie-consent', 'essential')
+    expect(consentCardDue()).toBe(true)
+  })
+  it('answering again closes it for good (setConsent writes the record naming this card)', () => {
+    localStorage.setItem('eno-consent-v2', `v2.110.${old}.abcdefgh1234`)
+    setConsent({ p: false, a: false, d: false }, { surface: 'banner', action: 'decline_all', locale: 'en' })
+    expect(consentCardDue()).toBe(false)
+  })
+  it('never re-asked inside the apps, which show no ads', () => {
+    localStorage.setItem('eno-consent-v2', `v2.110.${old}.abcdefgh1234`)
+    const ua = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone) EnoNativeApp/1.3')
+    expect(consentCardDue()).toBe(false)
+    ua.mockRestore()
   })
 })

@@ -12,7 +12,11 @@ import { test as base, expect, type Locator, type Page } from '@playwright/test'
 export const test = base.extend({
   page: async ({ page }, use) => {
     await page.addInitScript(() => {
-      try { localStorage.setItem('eno-cookie-consent', 'essential') } catch { /* private mode */ }
+      try {
+        localStorage.setItem('eno-cookie-consent', 'essential')
+        // A v2 refusal given NOW: a v1 'essential' alone reopens the card since the 2026-11-30 re-ask (src/lib/adsense.ts adsReaskDue).
+        localStorage.setItem('eno-consent-v2', `v2.000.${Math.floor(Date.now() / 1000)}.e2e-seed-0001`)
+      } catch { /* private mode */ }
     })
     // ⛔ CLOUDFLARE'S INJECTED BOT PROBE STALLS HYDRATION — IN PLAYWRIGHT'S CHROMIUM ONLY (measured 2026-10-06).
     // The edge appends a script to every eno HTML page that loads /cdn-cgi/challenge-platform/…/jsd/main.js in a

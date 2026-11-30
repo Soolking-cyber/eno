@@ -60,6 +60,7 @@ try {
       try {
         localStorage.setItem('eno-theme', 'light')
         localStorage.setItem('eno-cookie-consent', 'essential')
+        localStorage.setItem('eno-consent-v2', `v2.000.${Math.floor(Date.now() / 1000)}.e2e-seed-0001`) // the 2026-11-30 re-ask
         localStorage.setItem('eno_intro_tour_v1', 'done')
       } catch { /* private mode */ }
     })

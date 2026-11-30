@@ -176,7 +176,12 @@ test.describe.serial('Chat live translation · buyer EN reads a seller writing V
 
   test('the UI: the toggle appears and the message reads in English', async () => {
     const page = await buyerCtx.newPage()
-    await page.addInitScript(() => { try { localStorage.setItem('eno-cookie-consent', 'essential') } catch {} })
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('eno-cookie-consent', 'essential')
+        localStorage.setItem('eno-consent-v2', `v2.000.${Math.floor(Date.now() / 1000)}.e2e-seed-0001`) // the 2026-11-30 re-ask
+      } catch {}
+    })
     await page.goto(`/messages/${CONV_ID}`)
     // The toggle exists ONLY on a known mismatch — its presence IS contract A working.
     const toggle = page.getByText(/Translate messages to/i)

@@ -65,7 +65,29 @@ export function feedAdAfter(index: number, firstAfter: number, pageSize: number)
   return (index - firstAfter) / pageSize
 }
 
-/** The cookies AdSense sets on eno.vn's own domain; withdrawing Advertising deletes them (src/lib/consent.ts). */
+/**
+ * AdSense went live at 00:00 ICT on 2026-11-30 (f328801a1): every answer given before it was given to a card that did not
+ * name Google's ads.
+ */
+export const ADSENSE_LIVE_S = 1_795_971_600
+
+/**
+ * Owner, 2026-11-30: "re-ask everyone and start serving". The cookie card reopens ONCE for every answer given before Google's
+ * ads were named on it — a v2 answer older than ADSENSE_LIVE_S, or a legacy refusal (no time) — unless this device's record
+ * already shows the answer was given to a card naming ads. The old answer stays in force until the visitor answers again;
+ * answering writes the record (setConsent), so the card never reopens twice.
+ * ⚠️ BOTH CONDITIONS, NEVER ONE: the time alone would reopen it forever on a device whose clock runs behind, the record alone
+ * on every storefront subdomain (it is held in localStorage, per origin, while the answer is a shared cookie).
+ */
+export function adsReaskDue(answerTs: number | null, record: string | null | undefined, currentCopyVersion: string): boolean {
+  if (copyRecordNamesAds(record, answerTs, currentCopyVersion)) return false
+  return answerTs === null || answerTs < ADSENSE_LIVE_S
+}
+
+/**
+ * The cookies AdSense sets on eno.vn's own domain. Since 2026-11-30 (ads for every website visitor) eno no longer deletes
+ * them: Google sets them for the non-personalised ads too (/privacy says so).
+ */
 export const ADSENSE_COOKIES = ['__gads', '__gpi', '__eoi'] as const
 
 /**

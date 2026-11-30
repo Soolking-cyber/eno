@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { ADSENSE_COPY_VERSION, ADSENSE_SLOTS, copyRecordNamesAds, adsenseTestMode, feedAdAfter } from './adsense'
+import { ADSENSE_COPY_VERSION, ADSENSE_LIVE_S, ADSENSE_SLOTS, adsReaskDue, copyRecordNamesAds, adsenseTestMode, feedAdAfter } from './adsense'
 import { CONSENT_COPY_VERSION } from './consent-value'
 import { CLARITY_COPY_VERSION } from './clarity'
 
-describe('the AdSense consent gate (owner 2026-11-29: "Only with Advertising consent")', () => {
+describe('the personalisation gate (owner 2026-11-30: ads for everyone; personalised only with this Advertising "yes")', () => {
   const ts = 1_795_900_000
   it('opens only for THIS answer given to a card that names ads', () => {
     expect(copyRecordNamesAds(`${ts}.${ADSENSE_COPY_VERSION}`, ts, CONSENT_COPY_VERSION)).toBe(true)
@@ -40,5 +40,24 @@ describe('test ads everywhere but eno.vn', () => {
   })
   it('two units, the ones created in the account', () => {
     expect(ADSENSE_SLOTS).toEqual({ feed: '9590054053', inline: '2167246647' })
+  })
+})
+
+describe('the one-time re-ask (owner 2026-11-30: "re-ask everyone and start serving")', () => {
+  const before = ADSENSE_LIVE_S - 86_400
+  const after = ADSENSE_LIVE_S + 3_600
+  it('reopens the card for every answer given before Google\'s ads were named on it — refusals and legacy answers too', () => {
+    expect(adsReaskDue(before, `${before}.2026-11-29d`, CONSENT_COPY_VERSION)).toBe(true)
+    expect(adsReaskDue(before, null, CONSENT_COPY_VERSION)).toBe(true)
+    expect(adsReaskDue(null, null, CONSENT_COPY_VERSION)).toBe(true) // a v1 'essential' (no time)
+  })
+  it('never twice: an answer to a card naming ads, or one given after go-live, stands', () => {
+    expect(adsReaskDue(after, `${after}.${ADSENSE_COPY_VERSION}`, CONSENT_COPY_VERSION)).toBe(false)
+    expect(adsReaskDue(after, null, CONSENT_COPY_VERSION)).toBe(false) // answered on a storefront subdomain (record is per origin)
+    // A device clock running behind: the answer looks old, but the record shows it was given to the card naming ads.
+    expect(adsReaskDue(before, `${before}.${ADSENSE_COPY_VERSION}`, CONSENT_COPY_VERSION)).toBe(false)
+  })
+  it('go-live is 00:00 ICT on 2026-11-30', () => {
+    expect(new Date(ADSENSE_LIVE_S * 1000).toISOString()).toBe('2026-11-29T17:00:00.000Z')
   })
 })

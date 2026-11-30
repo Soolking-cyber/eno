@@ -86,11 +86,12 @@ describe('version 5, in force from its publication day', () => {
     expect(LEGAL_AMENDMENT.inForce).toBe(LEGAL_AMENDMENT.published)
   })
 
-  // ⛔ The Quy chế's version 8 (2026-11-30, Article 14 — Google AdSense) is a Quy chế-only amendment: the Quy chế counts its
-  // own versions and moves its own record, and the Terms' version, record and runtime switch stay exactly where they were.
-  it('stays version 5 when the Quy chế moves to its version 8 on its own record', () => {
-    expect(REGULATIONS_VERSION).toBe('8')
-    expect(REGULATIONS_PREVIOUS_VERSION).toBe('7')
+  // ⛔ The Quy chế's versions 8 and 9 (both 2026-11-30, Article 14 — Google AdSense, then Google's ads for every website visitor)
+  // are Quy chế-only amendments: the Quy chế counts its own versions and moves its own record, and the Terms' version, record
+  // and runtime switch stay exactly where they were.
+  it('stays version 5 when the Quy chế moves to its version 9 on its own record', () => {
+    expect(REGULATIONS_VERSION).toBe('9')
+    expect(REGULATIONS_PREVIOUS_VERSION).toBe('8')
     expect(REGULATIONS_AMENDMENT.published).not.toBe(LEGAL_AMENDMENT.published)
     expect(TOS_VERSION).toBe('5')
     expect(tosVersionInForce(inVietnam('2026-11-30T18:00:00'))).toBe('5')
