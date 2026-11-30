@@ -19,8 +19,8 @@ export const FAQS: readonly { q: string; qVi: string; a: string; aVi: string }[]
   {
     q: 'Why do green coffee prices change from day to day?',
     qVi: 'Vì sao giá cà phê nhân thay đổi hằng ngày?',
-    a: 'Robusta is a world commodity. Its price follows the London futures market, the size of the Vietnamese harvest (the main crop is picked from November to January), the weather in the Central Highlands and the dollar against the đồng, so sellers reprice their lots as those move. This page shows each lot’s price changes since it was listed.',
-    aVi: 'Robusta là hàng hóa toàn cầu. Giá đi theo sàn kỳ hạn London, sản lượng vụ thu hoạch ở Việt Nam (vụ chính hái từ tháng 11 đến tháng 1), thời tiết Tây Nguyên và tỷ giá đô la với đồng, nên người bán điều chỉnh giá theo các yếu tố đó. Trang này hiển thị các lần đổi giá của từng lô kể từ khi đăng.',
+    a: 'Robusta is a world commodity: its price follows the London futures market, the Vietnamese harvest (the main crop is picked from November to January), the weather in the Central Highlands and the dollar against the đồng, and sellers reprice as those move. The table gives each lot’s seven-day change; the chart draws the graded lots’ changes over 90 days.',
+    aVi: 'Robusta là hàng hóa toàn cầu: giá đi theo sàn kỳ hạn London, vụ thu hoạch ở Việt Nam (vụ chính hái từ tháng 11 đến tháng 1), thời tiết Tây Nguyên và tỷ giá đô la với đồng, và người bán điều chỉnh giá theo đó. Bảng ghi mức thay đổi 7 ngày của từng lô; biểu đồ vẽ các lần đổi giá của hàng đã phân loại trong 90 ngày.',
   },
   {
     q: 'Are these the prices farmers are paid?',

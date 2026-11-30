@@ -10,9 +10,9 @@ import { LocalizedDate } from '@/components/marketplace/localized-date'
 import { Header } from '@/components/marketplace/header'
 import { Footer } from '@/components/marketplace/footer'
 import { ViTwinLink } from '@/components/marketplace/vi-twin-link'
-import { BAG_KG, CONTAINER_BAGS, hasMovement } from '@/lib/coffee-prices'
+import { BAG_KG, CONTAINER_BAGS } from '@/lib/coffee-prices'
 import { loadCoffeePrices, type CoffeePriceList } from './load-coffee-prices'
-import { PriceChart, PriceTable } from './coffee-price-sections'
+import { PriceChart, PriceTable, chartLots } from './coffee-price-sections'
 import { faqPageJsonLd } from './faq'
 import { coffeePriceMeta } from './meta'
 
@@ -99,7 +99,7 @@ export default async function CoffeePricePage({ params }: { params: Promise<{ la
   const dateOf = (iso: string) => (
     <LocalizedDate iso={iso} options={opts} enText={new Date(iso).toLocaleDateString('en-GB', opts)} viText={new Date(iso).toLocaleDateString('vi-VN', opts)} />
   )
-  const moved = commercial.some((l) => hasMovement(l.series))
+  const moved = chartLots(commercial).length > 0
 
   return (
     <div className="flex min-h-page flex-col blob-bg">
@@ -148,8 +148,8 @@ export default async function CoffeePricePage({ params }: { params: Promise<{ la
             ) : (
               <p className="mt-2 max-w-prose text-sm text-body">
                 <Bilingual
-                  en="No commercial lot has changed price in the last 90 days, so there is nothing to chart yet. When one does, its price line appears here, one line per lot."
-                  vi="Chưa lô hàng thương mại nào đổi giá trong 90 ngày qua, nên chưa có gì để vẽ biểu đồ. Khi có lô đổi giá, đường giá của lô đó sẽ hiện ở đây, mỗi lô một đường."
+                  en="No graded commercial lot has changed price in the last 90 days, so there is nothing to chart yet. When one does, its price line appears here, one line per lot."
+                  vi="Chưa lô hàng thương mại đã phân loại nào đổi giá trong 90 ngày qua, nên chưa có gì để vẽ biểu đồ. Khi có lô đổi giá, đường giá của lô đó sẽ hiện ở đây, mỗi lô một đường."
                 />
               </p>
             )}
@@ -197,7 +197,7 @@ export default async function CoffeePricePage({ params }: { params: Promise<{ la
             </div>
             <div>
               <h3 className="text-sm font-bold text-foreground"><Bilingual en="Why do green coffee prices change from day to day?" vi="Vì sao giá cà phê nhân thay đổi hằng ngày?" /></h3>
-              <p className="mt-1 text-sm leading-relaxed text-body"><Bilingual en="Robusta is a world commodity. Its price follows the London futures market, the size of the Vietnamese harvest (the main crop is picked from November to January), the weather in the Central Highlands and the dollar against the đồng, so sellers reprice their lots as those move. This page shows each lot’s price changes since it was listed." vi="Robusta là hàng hóa toàn cầu. Giá đi theo sàn kỳ hạn London, sản lượng vụ thu hoạch ở Việt Nam (vụ chính hái từ tháng 11 đến tháng 1), thời tiết Tây Nguyên và tỷ giá đô la với đồng, nên người bán điều chỉnh giá theo các yếu tố đó. Trang này hiển thị các lần đổi giá của từng lô kể từ khi đăng." /></p>
+              <p className="mt-1 text-sm leading-relaxed text-body"><Bilingual en="Robusta is a world commodity: its price follows the London futures market, the Vietnamese harvest (the main crop is picked from November to January), the weather in the Central Highlands and the dollar against the đồng, and sellers reprice as those move. The table gives each lot’s seven-day change; the chart draws the graded lots’ changes over 90 days." vi="Robusta là hàng hóa toàn cầu: giá đi theo sàn kỳ hạn London, vụ thu hoạch ở Việt Nam (vụ chính hái từ tháng 11 đến tháng 1), thời tiết Tây Nguyên và tỷ giá đô la với đồng, và người bán điều chỉnh giá theo đó. Bảng ghi mức thay đổi 7 ngày của từng lô; biểu đồ vẽ các lần đổi giá của hàng đã phân loại trong 90 ngày." /></p>
             </div>
             <div>
               <h3 className="text-sm font-bold text-foreground"><Bilingual en="Are these the prices farmers are paid?" vi="Đây có phải giá thu mua của nông dân không?" /></h3>
