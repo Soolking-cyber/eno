@@ -304,8 +304,9 @@ export default async function CategoryPage({ params }: Props) {
     console.warn(`[c/teachers] ${total - listings.length - moreTeachers.length} live teacher profile(s) have no link on /c/teachers — the "More teachers" list is at TEACHER_LINKS_MAX (${TEACHER_LINKS_MAX}); see teacher-links.tsx`)
   }
   // ⚠️ "BY AREA" ONLY WHERE THERE ARE AREAS TO BROWSE (byAreaChips: three places with five or more).
-  // /c/rentals: the city pages first (owner 2026-11-30, "rank for rent apartment in saigon … da nang and hanoi"), then the districts.
-  const districts = [...cityChips, ...byAreaChips(chips, DISTRICT_CHIPS)]
+  // /c/rentals: the city pages first (owner 2026-11-30, "rank for rent apartment in saigon … da nang and hanoi"), then the districts —
+  // under the same gate as any place (byAreaChips keeps the order; a row of one city chip is still no row).
+  const districts = byAreaChips([...cityChips, ...chips], DISTRICT_CHIPS + cityChips.length)
   /**
    * ⛔ ONE CONTROL ROW ON A PHONE, /c/rentals ONLY (UI climb batch 93, owner decision 5, 2026-11-14; mocked and judged on
    * /c/rentals below sm). The area chips join the Relevance + Filters row, "By area:" and "All" go, and the count moves to the

@@ -72,6 +72,26 @@ export function isRentalCitySlug(raw: string): boolean {
 }
 
 /**
+ * The rental city MORE THAN HALF of a scope's rows are in, from its `groupBy(['city'])` rows, or null.
+ * ⛔ A STRICT MAJORITY, NOT THE LARGEST GROUP (Opus gate 2026-11-30, two rounds): the top single spelling named the wrong city
+ * ("Hà Nội" 10 + "Hanoi" 8 under "Hồ Chí Minh" 12), and summing only the three cities' spellings named it the other way
+ * ("Đồng Nai" 6 + "Dong Nai" 6 under "Hồ Chí Minh" 10). Over half of every row is true however the other places are spelled,
+ * and it cannot tie, so the order the database returns the groups in never changes the answer. A place split between cities
+ * names none: its title and breadcrumb stay as they were.
+ */
+export function dominantRentalCity(
+  groups: readonly { city: string | null; count: number }[],
+  matches: (stored: string, province: string) => boolean,
+): RentalCity | null {
+  const total = groups.reduce((n, g) => n + g.count, 0)
+  for (const c of RENTAL_CITIES) {
+    const n = groups.reduce((s, g) => s + (rentalCityOfStored(g.city, matches)?.slug === c.slug ? g.count : 0), 0)
+    if (n * 2 > total) return c
+  }
+  return null
+}
+
+/**
  * The city a stored `Listing.city` value names, by the area filter's own aliases (`provinceCityAliases` covers 'Hồ Chí Minh',
  * 'Ho Chi Minh City', 'Hà Nội', 'Hanoi' …). Passed in so this module stays free of the vn-units table.
  */

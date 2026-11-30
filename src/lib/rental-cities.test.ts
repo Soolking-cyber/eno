@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('server-only', () => ({}))
 
-import { RENTAL_CITIES, isRentalCitySlug, rentalCityForSlug, rentalCityOfStored } from './rental-cities'
+import { RENTAL_CITIES, dominantRentalCity, isRentalCitySlug, rentalCityForSlug, rentalCityOfStored } from './rental-cities'
 import { CITY_PROVINCES } from './site-facts'
 import { canonicalDistrictSlug, isCuratedDistrict } from './district-canonical'
 import { DISTRICTS } from '@/components/marketplace/listings-explorer.constants'
@@ -38,6 +38,18 @@ describe('RENTAL_CITIES — the rentals city pages (owner 2026-11-30)', () => {
     expect(rentalCityForSlug('thanh-pho-da-nang')?.slug).toBe('da-nang')
     expect(rentalCityForSlug('tay-ho')).toBeNull()
     expect(rentalCityForSlug('d1')).toBeNull()
+  })
+
+  it('names a scope’s city only when more than half its rows are in it, however the rest are spelled (Opus gate)', () => {
+    const m = (stored: string, province: string) => matchesProvinceRow({ city: stored }, province)
+    expect(dominantRentalCity([{ city: 'Hà Nội', count: 10 }, { city: 'Hanoi', count: 8 }, { city: 'Hồ Chí Minh', count: 12 }], m)?.slug).toBe('hanoi')
+    // Biên Hòa split over two spellings of Đồng Nai is no HCMC place.
+    expect(dominantRentalCity([{ city: 'Đồng Nai', count: 6 }, { city: 'Dong Nai', count: 6 }, { city: 'Hồ Chí Minh', count: 10 }], m)).toBeNull()
+    // A tie names none, whichever order the groups come in.
+    expect(dominantRentalCity([{ city: 'Hồ Chí Minh', count: 7 }, { city: 'Đồng Nai', count: 7 }], m)).toBeNull()
+    expect(dominantRentalCity([{ city: 'Đồng Nai', count: 7 }, { city: 'Hồ Chí Minh', count: 7 }], m)).toBeNull()
+    expect(dominantRentalCity([{ city: 'Đà Nẵng', count: 20 }, { city: null, count: 3 }], m)?.slug).toBe('da-nang')
+    expect(dominantRentalCity([], m)).toBeNull()
   })
 
   it('reads a stored Listing.city by the area filter’s own aliases', () => {
