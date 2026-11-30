@@ -232,7 +232,9 @@ export function useLaneGate(scrollerRef: RefObject<HTMLDivElement | null>, initi
       { rootMargin: '100% 0px' },
     )
     io.observe(el)
-    const leave = queueIdleOpen(el, () => { io.disconnect(); setShow(true) })
+    // ⚡ The idle opening renders in a transition (desktop speed, 2026-11-30): one shelf's cards per idle moment, time-sliced.
+    // The observer stays: a shelf that nears the screen before that transition lands still opens urgently (cleanup on `show`).
+    const leave = queueIdleOpen(el, () => startTransition(() => setShow(true)))
     return () => { io.disconnect(); leave(); waitMove?.() }
   }, [scrollerRef, show])
   return show

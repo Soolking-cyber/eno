@@ -369,7 +369,8 @@ function useShelfDue<T extends HTMLElement>() {
     ahead.observe(el)
     onScreen.observe(el)
     document.addEventListener('scroll', onScroll, { capture: true, passive: true })
-    const leave = queueIdleOpen(el, () => setDue(true))
+    // ⚡ The idle opening renders in a transition (desktop speed, 2026-11-30); near or on screen it stays urgent.
+    const leave = queueIdleOpen(el, () => startTransition(() => setDue(true)))
     return () => { ahead.disconnect(); onScreen.disconnect(); document.removeEventListener('scroll', onScroll, { capture: true }); leave() }
   }, [due])
   return { ref, due }

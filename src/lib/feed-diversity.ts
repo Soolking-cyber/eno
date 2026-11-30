@@ -431,10 +431,14 @@ export function reserveGoodsSeats<T extends Diversifiable>(rows: readonly T[]): 
 /**
  * The request parameters that change neither WHICH rows the feed holds nor their ORDER: paging, the
  * payload's language and shape, `verified` (ignored — the public feed is verified-only, feed-query.ts),
- * and `spell` / `match`, which act only on words (and a worded feed is not the home feed). `sort` is
- * neutral only at its default.
+ * `spell` / `match`, which act only on words (and a worded feed is not the home feed), and `adc` / `adpreview`, which only
+ * say which paid row page 1 may lead with (feed-payload.ts `pickAd`, after the head is cut). `sort` is neutral only at its default.
+ * ⛔ `adc` WAS MISSING FROM 2026-11-25 (02d6816e5 added `adc=1` to every explorer request) TO 2026-11-30: the home's API head lost
+ * its goods seats, so on every home load ~6 of the server's first twelve cards were swapped for others after load (measured:
+ * 4 goods rows replaced by Jobs/Services rows; the swap's restyle was the desktop home's largest post-load task), and page 2
+ * was cut from a head the first twelve were not.
  */
-const NEUTRAL_FEED_PARAMS: ReadonlySet<string> = new Set(['limit', 'offset', 'lang', 'facets', 'verified', 'spell', 'match'])
+const NEUTRAL_FEED_PARAMS: ReadonlySet<string> = new Set(['limit', 'offset', 'lang', 'facets', 'verified', 'spell', 'match', 'adc', 'adpreview'])
 /**
  * The parameters feed-query.ts reads as "no filter" when their value is `all`. ⚠️ NOT `subcategory`:
  * sharedSeatsFor reads any subcategory value, `all` included, as chosen, and the two rules must describe

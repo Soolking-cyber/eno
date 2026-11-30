@@ -1,6 +1,6 @@
 'use client'
 
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { memo, startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ChevronRight } from '@/components/ui/icons'
 import type { SerializedCategory, SerializedListingCard } from '@/lib/types'
@@ -152,7 +152,9 @@ export function useFreshCategoryLanes(lanes: readonly CategoryLaneData[], render
         if (!d || !Array.isArray(d.rails)) return
         a.done = true
         // Only the snapshot still shown: an older snapshot's late answer must not overwrite a newer one's (commit review).
-        if (ask.current === a) setFresh({ at: a.at, rails: d.rails as CategoryRailRow[], lang: asked })
+        // ⚡ IN A TRANSITION (desktop speed, 2026-11-30): the answer fills every lane that held ids at once — ~2,000 elements in one
+        // blocking render ~4 s into a desktop load (measured; the largest task after hydration). Time-sliced, input goes first.
+        if (ask.current === a) startTransition(() => setFresh({ at: a.at, rails: d.rails as CategoryRailRow[], lang: asked }))
       })
       .catch(() => {})
       .finally(() => {

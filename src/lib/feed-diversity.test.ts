@@ -558,6 +558,9 @@ describe('goodsSeatsFor — the API serves the home feed only for the explorer�
 
   it('⛔ the explorer’s own default request, every page, every language (listings-explorer.tsx fetchFeedPage)', () => {
     for (const offset of [0, 12, 24, 48]) {
+      // ⛔ EXACTLY AS THE EXPLORER SENDS IT, `adc=1` included (it lacked it from 2026-11-25 to 11-30 while the explorer sent it).
+      expect(on(`sort=newest&verified=true&limit=12&offset=${offset}&lang=en&adc=1`)).toBe(true)
+      expect(on(`sort=newest&verified=true&limit=12&offset=${offset}&lang=vi&adc=1&adpreview=1`)).toBe(true)
       expect(on(`sort=newest&verified=true&limit=12&offset=${offset}&lang=en`)).toBe(true)
       expect(on(`sort=newest&verified=true&limit=12&offset=${offset}&lang=vi`)).toBe(true)
       expect(on(`lang=ko&sort=newest&verified=all&limit=12&offset=${offset}&lang=ko`)).toBe(true)
@@ -582,7 +585,7 @@ describe('goodsSeatsFor — the API serves the home feed only for the explorer�
   })
 
   it('⛔ the home render’s rules are the rules the API derives for that request — or page 2 repeats or skips a card', () => {
-    const p = new URLSearchParams('sort=newest&verified=true&limit=12&offset=12&lang=vi')
+    const p = new URLSearchParams('sort=newest&verified=true&limit=12&offset=12&lang=vi&adc=1')
     expect({ sharedSeats: sharedSeatsFor(p.get('subcategory'), p.get('category')), goodsSeats: goodsSeatsFor(p) }).toEqual(HOME_FEED_SEATS)
     expect(HOME_FEED_SEATS).toEqual({ sharedSeats: true, goodsSeats: true })
     expect(Object.isFrozen(HOME_FEED_SEATS)).toBe(true)

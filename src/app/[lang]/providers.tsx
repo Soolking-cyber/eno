@@ -12,6 +12,7 @@ import { NotificationsProvider } from "@/context/notifications-context";
 import { FavoritesProvider } from "@/context/favorites-context";
 import { QueryProvider } from "@/components/marketplace/query-provider";
 import { MobileNav } from "@/components/marketplace/mobile-nav";
+import { FrozenUntilNear } from "@/components/ui/frozen-until-near";
 import { NavProgress } from "@/components/ui/nav-progress";
 import { BottomNavSpacer } from "@/components/marketplace/bottom-nav-spacer";
 import { KeyboardViewportSync } from "@/components/marketplace/keyboard-viewport-sync";
@@ -37,6 +38,9 @@ import { PwaBadge } from "@/components/native/pwa-badge";
 import { CallHost } from "@/components/calls/call-host";
 import { ConciergeHost } from "@/components/concierge/concierge-host";
 import { OutsideConciergeFrame } from "@/components/concierge/outside-frame";
+
+/** globals.css `@custom-variant pc` — the width and pointer at which <MobileNav> is `pc:hidden`. */
+const PC_MEDIA = "(min-width: 64rem) and (pointer: fine)";
 
 // The app's provider pyramid + persistent chrome, extracted VERBATIM from
 // src/app/[lang]/layout.tsx (audit §E) so the layout keeps only document concerns
@@ -92,7 +96,11 @@ export function Providers({
                   <QueryProvider>
                     {/* ⛔ BEFORE THE PAGE IN THE DOCUMENT (speed audit, 2026-11-03): it is `fixed`, so the order moves nothing, and it paints with the header. After
                         {children} it waited for the whole page's HTML: the bar appeared ~6 s after first paint on a slow phone. */}
-                    <MobileNav />
+                    {/* ⚡ NEVER HYDRATED ON A DESKTOP (desktop speed, 2026-11-30): the bar is `pc:hidden`, so the wrapper is too — a
+                        hidden region never nears the screen, and its 35 components (auth, chat, favourites, scroll and keyboard
+                        listeners) stopped running at every desktop load. A touch tablet and a phone hydrate it as before; a window
+                        narrowed below `pc` shows the wrapper and wakes it (ui/frozen-until-near.tsx). */}
+                    <FrozenUntilNear className="pc:hidden" frozenWhen={PC_MEDIA}><MobileNav /></FrozenUntilNear>
                     <AccountPanelShell>
                     {children}
                     {/* Inside the shell so it can READ the panel state (it portals to

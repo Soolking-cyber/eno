@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { memo, useEffect, useId, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from 'react'
+import { memo, startTransition, useEffect, useId, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from 'react'
 import { preload } from 'react-dom'
 import { FrozenUntilNear } from '@/components/ui/frozen-until-near'
 import { Pause, Play } from '@/components/ui/icons'
@@ -110,6 +110,7 @@ export const PartnerStrip = memo(function PartnerStrip({ placement = 'top' }: { 
     const mq = typeof window.matchMedia === 'function' ? window.matchMedia(SM_UP) : null
     let warmed = false
     let unwatch: (() => void) | null = null
+    let first = true
     const sync = () => {
       // Whether this copy is on screen at this width.
       const shown = mq ? (placement === 'feed') !== mq.matches : true
@@ -147,8 +148,12 @@ export const PartnerStrip = memo(function PartnerStrip({ placement = 'top' }: { 
       }
       // Back to 0 before the loop runs again, as after a pause: a scroll left behind by hand while this copy was the
       // still row would offset the resumed -50% loop (commit review).
-      if (shown && viewport.current) viewport.current.scrollLeft = 0
-      setLooping(shown)
+      // ⚡ Not on the first call (desktop speed, 2026-11-30): the row starts at 0, and the write forced a layout in the middle of
+      // the post-hydration effects (the same reason as the resume reset below).
+      if (shown && !first && viewport.current) viewport.current.scrollLeft = 0
+      first = false
+      // ⚡ The loop's second copy (~600 elements on a desktop) renders in a transition: time-sliced, after the urgent work.
+      startTransition(() => setLooping(shown))
     }
     sync()
     // `?.` on the method too: a media query list without addEventListener (WebKit before 14) keeps its first answer.
