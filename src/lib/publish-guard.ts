@@ -466,6 +466,29 @@ export function publicSafeName(name: string | null | undefined): string {
   return local && local.length >= 2 ? `${local.slice(0, 2)}***` : ''
 }
 
+/**
+ * WHERE the plain-form contact details in a text are — e-mail, link, @handle, "zalo: …" and the like, house number — as
+ * [start, end) spans of the original string, for the post wizard's "Remove it for me" (contact-strip.ts). The same patterns
+ * containsContactInfo reads. The OBFUSCATED e-mail forms ("name at gmail dot com") are matched on a folded copy whose
+ * offsets differ, so they are not returned: a caller MUST re-run containsContactInfo on what is left.
+ */
+export function findContactSpans(text: string | null | undefined): { start: number; end: number }[] {
+  if (!text) return []
+  const spans: { start: number; end: number }[] = []
+  for (const re of CONTACT_SPAN_RES) {
+    for (const m of text.matchAll(re)) {
+      if (m.index === undefined) continue
+      // HANDLE consumes the whitespace before the "@"; the span starts at the "@".
+      const lead = m[0].length - m[0].trimStart().length
+      spans.push({ start: m.index + lead, end: m.index + m[0].length })
+    }
+  }
+  return spans.sort((a, b) => a.start - b.start)
+}
+const globalOf = (re: RegExp) => new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`)
+// SOCIAL first so "zalo: shopname" goes as one span with its label, not as a bare handle.
+const CONTACT_SPAN_RES = [SOCIAL, EMAIL, LINK, HANDLE, HOUSE].map(globalOf)
+
 /** True if the text embeds off-platform contact info (incl. obfuscated email) or a house number. */
 export function containsContactInfo(text: string | null | undefined): boolean {
   if (!text) return false

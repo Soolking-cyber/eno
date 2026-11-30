@@ -1,6 +1,6 @@
 import { db } from '@/lib/db'
 import { EmptyState } from '@/components/ui/empty-state'
-import { PUBLISH_OUTCOME_COPY, summarisePublishFunnel, type PublishFunnelRow } from '@/lib/publish-funnel-report'
+import { MISSING_FIELD_COPY, PUBLISH_OUTCOME_COPY, summarisePublishFunnel, type PublishFunnelRow } from '@/lib/publish-funnel-report'
 
 // The publish funnel — how many listings were attempted, how many went live, and the exact rule that
 // refused the rest. ⚠️ THIS IS THE POINT OF THE COUNTER: the data existed nowhere until 2026-07-28.
@@ -68,6 +68,17 @@ export async function FunnelReport() {
                       <span className="shrink-0 text-sm font-bold text-foreground">{r.total} <span className="text-2xs font-semibold text-body">({r.share}%)</span></span>
                     </div>
                     <p className="mt-0.5 font-mono text-2xs text-body">{r.outcome}</p>
+                    {/* Which fields those taps lacked (recorded since 30 Nov 2026; one tap can lack several). */}
+                    {r.outcome === 'client_missing_fields' && report.missingFields.length > 0 && (
+                      <ul className="mt-2 space-y-0.5">
+                        {report.missingFields.map((f) => (
+                          <li key={f.field} className="flex items-baseline justify-between gap-3 text-2xs text-body">
+                            <span>{MISSING_FIELD_COPY[f.field] ?? f.field}</span>
+                            <span className="shrink-0 font-semibold text-foreground">{f.total} <span className="font-normal text-body">({f.share}% of these taps)</span></span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ul>

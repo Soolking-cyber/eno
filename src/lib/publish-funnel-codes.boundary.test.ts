@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { CLIENT_PUBLISH_OUTCOMES } from './publish-funnel-codes'
+import { CLIENT_PUBLISH_OUTCOMES, MISSING_FIELD_KEYS, missingFieldsOf } from './publish-funnel-codes'
 
 /**
  * SOURCE-LEVEL guards on the client/server boundary of the publish funnel. Same idiom as
@@ -30,14 +30,36 @@ describe('⚠️ publish-funnel-codes.ts must stay importable from a client comp
     const wizard = read('components/marketplace/post-wizard.tsx')
     expect(wizard).toMatch(/from '@\/lib\/publish-funnel-codes'/)
     // countAttempt is typed, so a mistyped code is a tsc error rather than a silent no-op.
-    expect(wizard).toMatch(/countAttempt\s*=\s*\(outcome:\s*ClientPublishOutcome\)/)
+    expect(wizard).toMatch(/countAttempt\s*=\s*\(outcome:\s*ClientPublishOutcome[,)]/)
   })
 
   it('every code the wizard actually fires is in the allowlist', () => {
     const wizard = read('components/marketplace/post-wizard.tsx')
-    const fired = [...wizard.matchAll(/countAttempt\('([a-z_]+)'\)/g)].map((m) => m[1])
+    const fired = [...wizard.matchAll(/countAttempt\('([a-z_]+)'[,)]/g)].map((m) => m[1])
     expect(fired.length).toBeGreaterThanOrEqual(5)
     for (const code of fired) expect(CLIENT_PUBLISH_OUTCOMES).toContain(code)
+  })
+})
+
+describe('which fields a missing-fields tap lacked (2026-11-30)', () => {
+  it('the allowlist is every key of the wizard\'s checklist but the sign-in row, which is never "missing"', () => {
+    const wizard = read('components/marketplace/post-wizard.tsx')
+    const checklist = wizard.slice(wizard.indexOf('const checks = ['), wizard.indexOf('const missing = checks'))
+    const keys = [...new Set([...checklist.matchAll(/key: '([a-zA-Z]+)'/g)].map((m) => m[1]))].filter((k) => k !== 'signin')
+    expect(keys.length).toBeGreaterThanOrEqual(10)
+    expect([...MISSING_FIELD_KEYS].sort()).toEqual(keys.sort())
+  })
+
+  it('the wizard sends the missing keys with that one code, and the endpoint stores them only beside it', () => {
+    expect(read('components/marketplace/post-wizard.tsx')).toContain("countAttempt('client_missing_fields', missing.filter((m) => meLoaded || m.key !== 'contact').map((m) => m.key))")
+    const route = read('app/api/listings/publish-attempt/route.ts')
+    expect(route).toMatch(/if \(outcome === 'client_missing_fields'\) \{\s*await recordPublishOutcomes\(missingFieldsOf\(/)
+  })
+
+  it('missingFieldsOf keeps allowlisted keys once each and drops everything else', () => {
+    expect(missingFieldsOf(['photo', 'price', 'photo', 'DROP TABLE', 7, null, 'signin'])).toEqual(['photo', 'price'])
+    expect(missingFieldsOf('photo')).toEqual([])
+    expect(missingFieldsOf(undefined)).toEqual([])
   })
 })
 

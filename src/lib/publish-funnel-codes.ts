@@ -41,3 +41,31 @@ const CLIENT_SET: ReadonlySet<string> = new Set(CLIENT_PUBLISH_OUTCOMES)
 export function isClientPublishOutcome(value: unknown): value is ClientPublishOutcome {
   return typeof value === 'string' && CLIENT_SET.has(value)
 }
+
+/**
+ * WHICH required field a `client_missing_fields` tap was missing (2026-11-30, /admin/insights: 44 of 116 Publish taps in 30
+ * days were that one code, the biggest line on the page, and nothing said which field). Every key of post-wizard.tsx's
+ * checklist that can be missing — `signin` is never missing (it is the sign-in wall, client_signin_required).
+ *
+ * Stored as their OWN counter rows, `missing_field:<key>`, one per field missing on that tap, BESIDE the unchanged
+ * `client_missing_fields` row — so every total on the funnel page reads exactly as before, and summarisePublishFunnel keeps
+ * these rows out of taps and refusals (they are a breakdown of one refusal, not taps of their own).
+ * ⚠️ The same allowlist duty as above: these keys are the only strings the public endpoint will store.
+ */
+export const MISSING_FIELD_KEYS = [
+  'photo', 'category', 'subcategory', 'provider', 'teacher', 'title', 'description', 'condition', 'details', 'price', 'location', 'contact',
+] as const
+
+export type MissingFieldKey = (typeof MISSING_FIELD_KEYS)[number]
+
+export const MISSING_FIELD_PREFIX = 'missing_field:'
+
+const MISSING_SET: ReadonlySet<string> = new Set(MISSING_FIELD_KEYS)
+
+/** The allowlisted, de-duplicated field keys in `value` (an array from the request body); anything else is dropped. */
+export function missingFieldsOf(value: unknown): MissingFieldKey[] {
+  if (!Array.isArray(value)) return []
+  const out: MissingFieldKey[] = []
+  for (const v of value) if (typeof v === 'string' && MISSING_SET.has(v) && !out.includes(v as MissingFieldKey)) out.push(v as MissingFieldKey)
+  return out
+}

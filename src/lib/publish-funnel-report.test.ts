@@ -38,8 +38,26 @@ describe('the headline numbers', () => {
 describe('⚠️ it must never put NaN on an operator screen', () => {
   it('handles no data at all', () => {
     expect(summarisePublishFunnel([])).toEqual({
-      attempts: 0, published: 0, refused: 0, successRate: 0, reasons: [],
+      attempts: 0, published: 0, refused: 0, successRate: 0, reasons: [], missingFields: [],
     })
+  })
+
+  it('keeps the missing-field breakdown out of every total and shares it over the missing-fields taps (2026-11-30)', () => {
+    const r = summarisePublishFunnel([
+      { outcome: 'published', total: 6 },
+      { outcome: 'client_missing_fields', total: 4 },
+      { outcome: 'missing_field:photo', total: 3 },
+      { outcome: 'missing_field:price', total: 1 },
+      { outcome: 'missing_field:location', total: 3 },
+    ])
+    expect(r).toMatchObject({ attempts: 10, published: 6, refused: 4, successRate: 60 })
+    expect(r.reasons).toEqual([{ outcome: 'client_missing_fields', total: 4, share: 100 }])
+    // One tap can lack several fields, so the shares are of the 4 taps and add up past 100.
+    expect(r.missingFields).toEqual([
+      { field: 'location', total: 3, share: 75 },
+      { field: 'photo', total: 3, share: 75 },
+      { field: 'price', total: 1, share: 25 },
+    ])
   })
 
   it('handles a perfect record — no refusals means no division by zero', () => {

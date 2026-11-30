@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { clientIp } from '@/lib/client-ip'
 import { rateLimit } from '@/lib/ratelimit'
-import { recordPublishOutcome } from '@/lib/publish-funnel'
-import { isClientPublishOutcome } from '@/lib/publish-funnel-codes'
+import { recordPublishOutcome, recordPublishOutcomes } from '@/lib/publish-funnel'
+import { isClientPublishOutcome, MISSING_FIELD_PREFIX, missingFieldsOf } from '@/lib/publish-funnel-codes'
 
 // A Publish tap that never reached the server.
 //
@@ -27,9 +27,10 @@ import { isClientPublishOutcome } from '@/lib/publish-funnel-codes'
 // The worst an abuser achieves is making a counter in an internal admin view too high. That is
 // worth saying plainly: these numbers are a SIGNAL, not an audit trail, and should never be used
 // where correctness matters.
-// The longest legal body is {"outcome":"client_signin_required"} — 40 bytes. 200 leaves room for
-// whitespace and a stray field without ever being a meaningful buffer.
-const MAX_BODY_BYTES = 200
+// The longest legal body is a missing-fields tap naming every checklist key (2026-11-30, `fields`):
+// {"outcome":"client_missing_fields","fields":["photo",…,"contact"]} — about 185 bytes. 400 leaves room for
+// whitespace without ever being a meaningful buffer.
+const MAX_BODY_BYTES = 400
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -69,7 +70,7 @@ export async function POST(req: NextRequest) {
     if (!sameHost) return done()
   }
 
-  // ⚠️ THE BODY IS AT MOST A 22-CHARACTER ENUM, so refuse anything that cannot be one before
+  // ⚠️ THE BODY IS AT MOST A 22-CHARACTER ENUM AND A SHORT LIST OF KEYS, so refuse anything that cannot be one before
   // handing it to the JSON parser. `req.json()` on an unauthenticated route otherwise buffers and
   // parses whatever arrives, which is parser work an attacker chooses the size of.
   //
@@ -102,5 +103,10 @@ export async function POST(req: NextRequest) {
   if (!isClientPublishOutcome(outcome)) return done()
 
   await recordPublishOutcome(outcome)
+  // Which fields a missing-fields tap lacked (publish-funnel-codes.ts MISSING_FIELD_KEYS): allowlisted keys only (at most the
+  // twelve), one row each in ONE statement, and only beside client_missing_fields — never a breakdown with no tap under it.
+  if (outcome === 'client_missing_fields') {
+    await recordPublishOutcomes(missingFieldsOf((body as { fields?: unknown }).fields).map((field) => `${MISSING_FIELD_PREFIX}${field}`))
+  }
   return done()
 }

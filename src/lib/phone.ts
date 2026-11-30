@@ -146,6 +146,45 @@ export function extractPhoneNumber(text: string | null | undefined): string | nu
   return digits.length >= 8 && digits.length <= 15 ? digits : null
 }
 
+/**
+ * WHERE the phone numbers in free text are, as [start, end) spans of the ORIGINAL string — so the post wizard can name the
+ * number it refused and offer to take it out (contact-strip.ts). The same two anchored shapes containsPhoneNumber reads,
+ * made exact for removal:
+ * - the digit run is LAZY and stops where no digit is glued on: the detector's greedy `{7,9}` happily swallows the " 2" of
+ *   "0901234567 2 phòng", which is harmless for a yes/no answer and wrong for a deletion;
+ * - the dotted form (090.123.4567) is matched on the original text with a dot allowed between digits, not on a copy with
+ *   the dots stripped, so its offsets stay true; a `+` right before a number goes with it.
+ * The spelled-out and mixed forms ("không chín không…") have no span and are not returned: a caller MUST re-run
+ * containsPhoneNumber on what is left (stripContactInfo does, and offers no removal when anything remains).
+ */
+export function findPhoneSpans(text: string | null | undefined): { start: number; end: number }[] {
+  if (!text) return []
+  // Full-width digits are one UTF-16 unit each, like the ASCII ones they become, so offsets carry over unchanged.
+  const norm = toAsciiDigits(text)
+  const spans: { start: number; end: number }[] = []
+  const take = (start: number, end: number) => {
+    const s = start > 0 && norm[start - 1] === '+' ? start - 1 : start
+    spans.push({ start: s, end })
+  }
+  for (const m of norm.matchAll(PHONE_SPAN_RE)) {
+    const num = m[1] ?? m[2]
+    if (!num || m.index === undefined) continue
+    const start = m.index + m[0].length - num.length
+    take(start, start + num.length)
+  }
+  for (const m of norm.matchAll(DOTTED_SPAN_RE)) {
+    if (m.index === undefined) continue
+    const start = m.index + m[0].length - m[1].length
+    if (!spans.some((sp) => start < sp.end && start + m[1].length > sp.start)) take(start, start + m[1].length)
+  }
+  return spans.sort((a, b) => a.start - b.start)
+}
+// EMBEDDED_PHONE_RE and DOTTED_PHONE_RE in removal form (see findPhoneSpans). No lookbehind, for the reason above.
+// The lazy run stops at the FIRST length (8–10 digits after the 0/84) that is not glued to another digit: "0901 234 567"
+// and "028 3823 4567" come out whole, "0901234567 2 phòng" leaves its "2".
+const PHONE_SPAN_RE = /(?:^|[^\d+])((?:\+?84|0)[\s-]?[2-9](?:[\s-]?\d){7,9}?)(?!\d)|(\+\d(?:[\s-]?\d){7,14}?)(?!\d)/g
+const DOTTED_SPAN_RE = /(?:^|[^\d.·])((?:84|0)[2-9](?:[.·]?\d){8})(?![.·]?\d)/g
+
 /** Deep links for the SAME number. Vietnamese sellers live on Zalo; foreign buyers usually
  *  have only WhatsApp — and a Vietnamese mobile works for both, so we offer both rather
  *  than making either side install an app they will never use again (owner, 2026-07-22:

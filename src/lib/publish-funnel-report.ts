@@ -2,6 +2,8 @@
 // PURE — no React, no database — so the arithmetic that a human will act on is unit-tested
 // rather than eyeballed. src/app/[lang]/admin/funnel/page.tsx is the renderer.
 
+import { MISSING_FIELD_PREFIX } from '@/lib/publish-funnel-codes'
+
 /** One grouped row as the page's SQL returns it. */
 export type PublishFunnelRow = { outcome: string; total: number }
 
@@ -13,6 +15,12 @@ export type PublishFunnelReport = {
   successRate: number
   /** Refusal reasons, biggest first, each with its share OF REFUSALS. */
   reasons: { outcome: string; total: number; share: number }[]
+  /**
+   * Which fields the `client_missing_fields` taps lacked (the `missing_field:<key>` rows, recorded since 2026-11-30), biggest
+   * first, each with its share OF THOSE TAPS. One tap can lack several fields, so the shares can add up past 100. Older taps
+   * carry no breakdown, so over a window that starts before then the counts sum to less than the taps.
+   */
+  missingFields: { field: string; total: number; share: number }[]
 }
 
 /**
@@ -29,8 +37,12 @@ export function summarisePublishFunnel(rows: readonly PublishFunnelRow[]): Publi
     .map((r) => ({ outcome: r.outcome, total: Number.isFinite(r.total) && r.total > 0 ? Math.trunc(r.total) : 0 }))
     .filter((r) => r.total > 0)
 
-  const published = clean.find((r) => r.outcome === 'published')?.total ?? 0
-  const refusals = clean.filter((r) => r.outcome !== 'published')
+  // The missing-field rows are a breakdown of ONE refusal, never taps of their own: kept out of every total.
+  const breakdown = clean.filter((r) => r.outcome.startsWith(MISSING_FIELD_PREFIX))
+  const taps = clean.filter((r) => !r.outcome.startsWith(MISSING_FIELD_PREFIX))
+  const published = taps.find((r) => r.outcome === 'published')?.total ?? 0
+  const refusals = taps.filter((r) => r.outcome !== 'published')
+  const missingTaps = refusals.find((r) => r.outcome === 'client_missing_fields')?.total ?? 0
   const refused = refusals.reduce((sum, r) => sum + r.total, 0)
   const attempts = published + refused
 
@@ -43,7 +55,27 @@ export function summarisePublishFunnel(rows: readonly PublishFunnelRow[]): Publi
       .slice()
       .sort((a, b) => b.total - a.total || a.outcome.localeCompare(b.outcome))
       .map((r) => ({ ...r, share: refused === 0 ? 0 : Math.round((r.total / refused) * 100) })),
+    missingFields: breakdown
+      .map((r) => ({ field: r.outcome.slice(MISSING_FIELD_PREFIX.length), total: r.total }))
+      .sort((a, b) => b.total - a.total || a.field.localeCompare(b.field))
+      .map((r) => ({ ...r, share: missingTaps === 0 ? 0 : Math.round((r.total / missingTaps) * 100) })),
   }
+}
+
+/** The checklist key's name on the funnel page (post-wizard.tsx's checklist, MISSING_FIELD_KEYS). */
+export const MISSING_FIELD_COPY: Record<string, string> = {
+  photo: 'Photos (fewer than the category needs)',
+  category: 'Category',
+  subcategory: 'Subcategory (a licensed aisle was guessed)',
+  provider: 'Licence details (e-Visa, Legal & permits)',
+  teacher: 'A teacher looking for work (sent to the teacher form)',
+  title: 'Title (under 3 characters)',
+  description: 'Description (under 20 characters)',
+  condition: 'Condition',
+  details: 'Required specifics',
+  price: 'Price',
+  location: 'Area',
+  contact: 'Name and phone',
 }
 
 /**

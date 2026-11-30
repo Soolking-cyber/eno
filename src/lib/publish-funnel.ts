@@ -78,3 +78,18 @@ export async function recordPublishOutcome(outcome: string): Promise<void> {
     /* fail-open: instrumentation must never surface an error to a publish */
   }
 }
+
+/**
+ * Several counters in ONE statement (2026-11-30, the missing-field breakdown: up to twelve rows for one tap). One round trip
+ * per request whatever the list holds; with the tap's own row that is at most thirteen counter bumps per request, under the
+ * endpoint's per-IP rate limit. Same fail-open contract and the same `$executeRaw` reason as above.
+ */
+export async function recordPublishOutcomes(outcomes: readonly string[]): Promise<void> {
+  const list = outcomes.filter(Boolean).map((o) => o.slice(0, MAX_OUTCOME_LEN))
+  if (list.length === 0) return
+  try {
+    await db.$executeRaw`select publish_log(o) from unnest(${list}::text[]) as o`
+  } catch {
+    /* fail-open */
+  }
+}

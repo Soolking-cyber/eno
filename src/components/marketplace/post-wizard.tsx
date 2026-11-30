@@ -31,6 +31,7 @@ import { useLanguage } from '@/context/language-context'
 import { useAuth } from '@/context/auth-context'
 import { isLicenceWhitelisted } from '@/lib/licence-whitelist'
 import { containsPhoneNumber } from '@/lib/phone'
+import { stripContactInfo } from '@/lib/contact-strip'
 import { containsContactInfo, findBannedWord, isJobTextBlockCode, minPhotosFor, publicSafeName } from '@/lib/publish-guard'
 import type { ClientPublishOutcome } from '@/lib/publish-funnel-codes'
 import { trackPostListing } from '@/lib/analytics'
@@ -446,6 +447,10 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   // The words the job-text screen refused and the field they are in (2026-10-18 — the server's `detail`): shown under that
   // field while it still holds them, so the poster sees exactly what to take out or reword (titleNote / descNote below).
   const [jobTextHit, setJobTextHit] = useState<{ field: string; snippet: string } | null>(null)
+  // A Publish tap was refused for contact details in the title or description (the client screen or the server's
+  // contact_in_text): from then on the field that still holds them says WHAT, and "Remove it for me" can take it out
+  // (contactNoteFor / contactFix below). Cleared with the form (discard, "Post another").
+  const [contactFlagged, setContactFlagged] = useState(false)
   const [categorySlug, setCategorySlug] = useState(edit?.categorySlug ?? '')
   const [subcategorySlug, setSubcategorySlug] = useState(edit?.subcategorySlug ?? '')
   const [listingType, setListingType] = useState(edit?.listingType ?? 'sell')
@@ -1279,8 +1284,53 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   const jobTextNote = (snippet: string) => `${t('Hãy xóa hoặc sửa lại phần này:', 'Remove or reword this part:')} “${snippet}”`
   const readAsScreened = (v: string) => v.replace(/\*\*/g, '').replace(/\s+/g, ' ')
   const jobTextStill = (value: string | undefined) => !!jobTextHit && readAsScreened(value ?? '').includes(readAsScreened(jobTextHit.snippet.replace(/…$/, '')))
-  const titleNote = jobTextHit?.field === 'title' && jobTextStill(title) ? jobTextNote(jobTextHit.snippet) : undefined
-  const descNote = jobTextHit?.field === 'description' && jobTextStill(description) ? jobTextNote(jobTextHit.snippet) : undefined
+  /**
+   * ⛔ THE CONTACT REFUSAL, UNDER THE FIELD THAT HOLDS IT (2026-11-30, /admin/insights: 28 of 116 Publish taps in 30 days
+   * were refused for contact details, and the form scrolled to the title or description WITHOUT marking it — the only words
+   * sat by the Publish button, off a phone's screen after the jump). The field now turns red and names what it found
+   * (contact-strip.ts), for as long as it still holds it: taking it out, by hand or with "Remove it for me", clears the note
+   * by itself. A form with no span (a number spelled out in words) gets the general sentence instead.
+   */
+  const contactTakeOut = salaryPaid
+    ? t('Hãy bỏ phần này — ứng viên nhắn tin cho bạn trong ứng dụng:', 'Take this out — candidates message you in the app:')
+    : t('Hãy bỏ phần này — người mua nhắn tin cho bạn trong ứng dụng:', 'Take this out — buyers message you in the app:')
+  const contactNoteFor = (value: string): string | undefined => {
+    if (!contactFlagged || !(containsPhoneNumber(value) || containsContactInfo(value))) return undefined
+    const found = stripContactInfo(value)?.found ?? []
+    return found.length > 0 ? `${contactTakeOut} ${found.map((f) => `“${f}”`).join(', ')}` : contactInTextMsg
+  }
+  /** Both fields with the contact details taken out — offered only when that leaves BOTH clean (stripContactInfo's rule). */
+  const contactFix = (() => {
+    if (!contactFlagged) return null
+    const ti = stripContactInfo(title)
+    const de = stripContactInfo(description)
+    if (!ti || !de || ti.found.length + de.found.length === 0) return null
+    return { title: ti.text, description: de.text }
+  })()
+  // ⚠️ IT REWRITES THE SELLER'S OWN WORDS, so it comes with the form's Undo (polishDescription's contract: it reverts only
+  // while a field is still exactly as the removal left it). An emptied title or a description under 20 characters is the
+  // checklist's to say on the next tap.
+  const applyContactFix = () => {
+    if (!contactFix) return
+    const before = { title, description }
+    const after = contactFix
+    setTitle(after.title)
+    setDescription(after.description)
+    setError('')
+    toast(t('Đã xóa thông tin liên hệ', 'Contact details removed'), {
+      id: 'pw-contact-undo',
+      duration: 6000,
+      action: {
+        label: t('Hoàn tác', 'Undo'),
+        onClick: () => {
+          setTitle((cur) => (cur === after.title ? before.title : cur))
+          setDescription((cur) => (cur === after.description ? before.description : cur))
+        },
+      },
+    })
+  }
+  const titleNote = (jobTextHit?.field === 'title' && jobTextStill(title) ? jobTextNote(jobTextHit.snippet) : undefined) ?? contactNoteFor(title)
+  const descNote = (jobTextHit?.field === 'description' && jobTextStill(description) ? jobTextNote(jobTextHit.snippet) : undefined) ?? contactNoteFor(description)
   const hitAttribute = jobTextHit?.field.startsWith('attributes.') ? jobTextHit.field.slice('attributes.'.length) : null
   const attributeRow = (key: string) => (attrs[key] ? `${detailRowLabel(key, { categorySlug, subcategorySlug: subcategorySlug || null, listingType }).en}: ${attrs[key]}` : '')
   const offFormValue = hitAttribute ? attributeRow(hitAttribute) : [ward?.name, province?.name].filter(Boolean).join(' ')
@@ -1411,7 +1461,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     setCategorySlug(''); setSubcategorySlug(''); setListingType('sell'); setAttrs({}); setRanges({})
     setTitle(''); setDescription(''); setPrice(''); setNegotiable(true); setUrgent(false)
     setCondition(''); setBrand(''); setModel(''); setProvince(null); setWard(null); setNearby(null)
-    setCatExpanded(false); setTouched({}); setAttempted(false); setError(''); setErrorAction(null); setJobTextHit(null)
+    setCatExpanded(false); setTouched({}); setAttempted(false); setError(''); setErrorAction(null); setJobTextHit(null); setContactFlagged(false)
     setDraftNotice(null)
   }
   /**
@@ -1434,7 +1484,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     if (!movingSale) setDescription('')
     // Kept context, not a draft: the autosave waits until the seller changes something.
     carriedDescription.current = movingSale ? description : ''
-    setCatExpanded(false); setTouched({}); setAttempted(false); setError(''); setErrorAction(null); setJobTextHit(null)
+    setCatExpanded(false); setTouched({}); setAttempted(false); setError(''); setErrorAction(null); setJobTextHit(null); setContactFlagged(false)
     setCreatedId(null); setHeldSlot(null); setFirstListing(false); setPublishIntentAt(null); setDraftNotice(null)
     setSubmitted(false)
     window.scrollTo({ top: 0, behavior: scrollBehavior() })
@@ -1444,7 +1494,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   // own counter cannot see it and the funnel would read "0 refused" no matter how many sellers
   // gave up here. Fire-and-forget, never awaited, errors swallowed: counting an abandonment must
   // not be able to delay or break the publish it is counting.
-  const countAttempt = (outcome: ClientPublishOutcome) => {
+  const countAttempt = (outcome: ClientPublishOutcome, fields?: readonly string[]) => {
     // ⚠️ NEW LISTINGS ONLY. This same submit() also serves the EDIT flow — it PATCHes
     // /api/listings/<id> when `edit` is set — and that asymmetry would have quietly corrupted
     // every number on the funnel page: an edit bounced by client validation would file a REFUSAL,
@@ -1457,7 +1507,8 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
       void fetch('/api/listings/publish-attempt', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ outcome }),
+        // `fields`: which checklist keys a missing-fields tap lacked (publish-funnel-codes.ts MISSING_FIELD_KEYS).
+        body: JSON.stringify(fields && fields.length > 0 ? { outcome, fields } : { outcome }),
         // keepalive so the count survives a navigation started moments later. ⚠️ openSignIn()
         // itself only opens a DIALOG — a reviewer was right that the old comment overstated this —
         // but choosing Google inside that dialog IS a full-page redirect, which is exactly the
@@ -1495,7 +1546,8 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
       // was wrong. (The wart where the scroll landed on a still-shimmering Contact section with
       // no error text is fixed above: while the signed-in profile loads, a tap returns before here.)
       const contactStillLoading = !meLoaded && missing.length === 1 && missing[0].key === 'contact'
-      if (!contactStillLoading) countAttempt('client_missing_fields')
+      // The breakdown leaves `contact` out while /api/me is still loading, for the same reason: not the seller's gap.
+      if (!contactStillLoading) countAttempt('client_missing_fields', missing.filter((m) => meLoaded || m.key !== 'contact').map((m) => m.key))
       setAttempted(true); scrollToMissing(); return
     }
     // Catch fixable issues client-side so they're noted BEFORE submitting (the server
@@ -1513,6 +1565,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     const listingText = `${title} ${description}`
     if (containsPhoneNumber(title) || containsPhoneNumber(description) || containsContactInfo(listingText)) {
       countAttempt('client_contact_in_text')
+      setContactFlagged(true)
       setError(contactInTextMsg)
       const field = fieldFor('contact_in_text')
       if (field) scrollToField(field)
@@ -1819,6 +1872,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
       hapticError()
       console.error(e)
       // The jump that comes with the message, to the field it is about (fieldFor) — after the paint that shows it.
+      if (msg === 'contact_in_text') setContactFlagged(true)
       const field = fieldFor(msg, detail)
       if (field) requestAnimationFrame(() => scrollToField(field))
     } finally {
@@ -2413,6 +2467,14 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
                 }
               />
             </Field>
+            {/* The contact refusal's own action, the way "Remove this detail" is the job screen's: it takes out exactly what
+                the notes above name, in both fields, and the seller reads the result before tapping Publish again. Only
+                while it would leave both clean (contactFix). */}
+            {contactFix && (
+              <Button type="button" variant="outline" size="sm" className="w-fit" onClick={applyContactFix}>
+                {t('Xóa giúp tôi', 'Remove it for me')}
+              </Button>
+            )}
           </Section>
 
           {/* Specifics (condition + attributes) */}
