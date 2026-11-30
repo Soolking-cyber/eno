@@ -1,0 +1,534 @@
+{
+  "slug": "ma-vung-dien-thoai-ma-quoc-gia-viet-nam-84",
+  "title": "Mã vùng điện thoại Việt Nam: +84 và mã 34 tỉnh sau sáp nhập",
+  "description": "+84 là mã quốc gia Việt Nam. Cách gọi về Việt Nam từ nước ngoài, bỏ số 0 ở đâu, mã vùng 34 tỉnh thành từ 1/7/2025 và các mã cũ còn dùng song song.",
+  "h1": "Mã quốc gia +84 và mã vùng điện thoại Việt Nam: cách bấm số từ nước ngoài",
+  "eyebrow": "Điện thoại và liên lạc",
+  "intro": "Mã quốc gia của Việt Nam là +84: gọi từ nước ngoài, bạn bấm mã quay số quốc tế (00 ở nhiều nước, 011 từ Mỹ), rồi 84, rồi số điện thoại đã bỏ số 0 ở đầu. Số cố định cần thêm mã vùng sau 84, ví dụ 28 cho TP.HCM, 24 cho Hà Nội. Số di động không có mã vùng. Từ 1/7/2025, 34 tỉnh thành dùng mã vùng theo hướng dẫn của Bộ Khoa học và Công nghệ.",
+  "keyPoints": [
+    "**+84 là mã quốc gia của Việt Nam**, dùng chung cho mọi số cố định và di động trong cả nước.",
+    "Gọi từ nước ngoài thì **bỏ số 0 ở đầu**: số bàn TP.HCM 028 XXXX XXXX thành +84 28 XXXX XXXX, di động 0987 654 321 thành +84 987 654 321.",
+    "**Hà Nội là 024, TP.HCM là 028.** Các tỉnh khác có mã ba chữ số, ví dụ Đà Nẵng 0236.",
+    "Từ 1/7/2025, 11 tỉnh thành giữ nguyên mã vùng. **23 tỉnh thành sau sáp nhập dùng song song mã của các tỉnh cũ** cho tới khi Bộ Khoa học và Công nghệ có thông báo mới. TP.HCM dùng 28, 254 và 274.",
+    "Số di động Việt Nam có **10 chữ số** tính cả số 0, bắt đầu bằng 03, 05, 07, 08 hoặc 09, và không bao giờ cần mã vùng."
+  ],
+  "sections": [
+    {
+      "id": "84-la-ma-nuoc-nao",
+      "title": "+84 là mã nước nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "+84 là **mã quốc gia của Việt Nam**. Theo [hướng dẫn mã điện thoại của Vietnam Airlines](https://www.vietnamairlines.com/en/useful-information/travel-guide/vietnamese-code), mã này do Liên minh Viễn thông Quốc tế (ITU) cấp theo chuẩn đánh số E.164. ITU cũng đăng [kế hoạch đánh số quốc gia của Việt Nam](https://www.itu.int/oth/T02020000E4) trên trang của mình. Mọi số điện thoại ở Việt Nam đều dùng chung mã 84, dù là số bàn hay số di động, ở tỉnh nào cũng vậy."
+        },
+        {
+          "type": "p",
+          "text": "Khi gọi trong nước, số được viết với **số 0 ở đầu**, ví dụ 028 cho số bàn TP.HCM hay 09X cho di động. Theo [Wikipedia tiếng Việt](https://vi.wikipedia.org/wiki/M%C3%A3_%C4%91i%E1%BB%87n_tho%E1%BA%A1i_Vi%E1%BB%87t_Nam), khi gọi quốc tế thì thay số 0 đó bằng +84 (hoặc 0084). Nếu bạn nhận được cuộc gọi hay tin nhắn từ một số bắt đầu bằng +84, đó là một số Việt Nam, chỉ được hiển thị theo dạng quốc tế."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Lỗi hay gặp nhất khiến cuộc gọi không kết nối",
+          "text": "Đừng bấm +84 0… (ví dụ +84 028… hay +84 09…). Giữ lại số 0 sau mã quốc gia thường làm cuộc gọi không kết nối được. Viết đúng là +84 28 XXXX XXXX hoặc +84 9X XXX XXXX."
+        },
+        {
+          "type": "h3",
+          "text": "Ghi số điện thoại của mình theo dạng quốc tế thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Bỏ số 0 ở đầu rồi thêm +84 vào trước. Số di động 0912 345 678 ghi thành **+84 912 345 678**, số bàn Hà Nội 024 XXXX XXXX ghi thành +84 24 XXXX XXXX. Dạng này dùng được khi bạn đưa số cho đối tác, khách hàng hay người thân ở nước ngoài, hoặc ghi lên danh thiếp, website, trang đăng tin: người gọi ở bất kỳ nước nào cũng bấm được, và người gọi trong Việt Nam bấm +84 trên di động cũng vẫn kết nối."
+        }
+      ]
+    },
+    {
+      "id": "goi-ve-viet-nam-tu-nuoc-ngoai",
+      "title": "Gọi về Việt Nam từ nước ngoài bấm thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn bấm mã quay số quốc tế của nước mình đang ở, rồi 84, rồi số Việt Nam đã bỏ số 0 đầu. Theo Vietnam Airlines, mã quay số quốc tế là 011 khi gọi từ Mỹ, còn nhiều nước khác dùng 00. Trên điện thoại di động, bạn có thể bấm **dấu +** thay cho mã quay số quốc tế, và cách này dùng được từ mọi nước."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Bấm mã quay số quốc tế, hoặc dấu +",
+              "text": "Là 00 ở nhiều nước và 011 nếu gọi từ Mỹ. Trên di động, giữ phím 0 để ra dấu +."
+            },
+            {
+              "title": "Bấm 84",
+              "text": "Đây là mã quốc gia của Việt Nam."
+            },
+            {
+              "title": "Bỏ số 0 đầu của số Việt Nam",
+              "text": "028 thành 28, 0236 thành 236, số di động 09… thành 9…"
+            },
+            {
+              "title": "Bấm phần còn lại của số",
+              "text": "Với số bàn là mã vùng rồi số thuê bao. Với số di động thì không có mã vùng, chỉ bấm chín chữ số còn lại."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vietnam Airlines lấy ví dụ một số di động 0987654321: người gọi từ Mỹ bấm **011 84 987654321**. Người thân ở Mỹ, Úc hay châu Âu gọi về nhà đều theo cùng cách này, chỉ khác mã quay số quốc tế ở đầu."
+        },
+        {
+          "type": "table",
+          "caption": "Cách bấm số gọi về Việt Nam. X là các chữ số của thuê bao. Cách bấm theo hướng dẫn của Vietnam Airlines; mã vùng theo hướng dẫn của Bộ Khoa học và Công nghệ áp dụng từ 1/7/2025.",
+          "headers": [
+            "Gọi tới",
+            "Từ nước dùng mã 00",
+            "Từ Mỹ (011)",
+            "Từ điện thoại di động"
+          ],
+          "rows": [
+            [
+              "Số bàn TP.HCM (028 XXXX XXXX)",
+              "00 84 28 XXXX XXXX",
+              "011 84 28 XXXX XXXX",
+              "+84 28 XXXX XXXX"
+            ],
+            [
+              "Số bàn Hà Nội (024 XXXX XXXX)",
+              "00 84 24 XXXX XXXX",
+              "011 84 24 XXXX XXXX",
+              "+84 24 XXXX XXXX"
+            ],
+            [
+              "Số bàn Đà Nẵng (0236 XXX XXXX)",
+              "00 84 236 XXX XXXX",
+              "011 84 236 XXX XXXX",
+              "+84 236 XXX XXXX"
+            ],
+            [
+              "Số di động (09X XXX XXXX)",
+              "00 84 9X XXX XXXX",
+              "011 84 9X XXX XXXX",
+              "+84 9X XXX XXXX"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Số điện thoại Việt Nam có bao nhiêu số?"
+        },
+        {
+          "type": "p",
+          "text": "Số di động có 10 chữ số tính cả số 0 đầu, còn số cố định có 11 chữ số. Việc chuyển thuê bao di động từ 11 xuống 10 số bắt đầu ngày 15/9/2018 và kết thúc ngày 30/6/2019, theo Quyết định 798/QĐ-BTTTT. Số cố định bắt đầu bằng 02; phần số thuê bao có 8 chữ số ở Hà Nội và TP.HCM, 7 chữ số ở các tỉnh khác, nên số đầy đủ luôn là 11 chữ số kể cả số 0. Nếu số bạn được cho có độ dài khác, hãy hỏi lại trước khi gọi."
+        }
+      ]
+    },
+    {
+      "id": "ma-vung-dien-thoai-34-tinh-thanh-sau-sap-nhap",
+      "title": "Mã vùng điện thoại cố định 34 tỉnh thành sau sáp nhập",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mỗi tỉnh, thành phố trong 34 đơn vị hành chính cấp tỉnh có một mã vùng điện thoại cố định: Hà Nội và TP.HCM có mã hai chữ số, các tỉnh còn lại ba chữ số. Nghị quyết 202/2025/QH15, Quốc hội thông qua ngày 12/6/2025, giảm số tỉnh thành từ 63 xuống 34. Văn bản 2784/BKHCN-CVT của Bộ Khoa học và Công nghệ hướng dẫn mã vùng từ ngày 1/7/2025, được [Cổng thông tin điện tử tỉnh An Giang](https://angiang.gov.vn/vi/dieu-chinh-ma-vung-dien-thoai-co-dinh-sau-sap-xep-lai-tinh-thanh-pho) đăng lại từ Chinhphu.vn."
+        },
+        {
+          "type": "p",
+          "text": "Theo hướng dẫn đó, 11 tỉnh thành giữ nguyên mã vùng: Hà Nội, Thanh Hóa, Nghệ An, Huế, Hà Tĩnh, Lạng Sơn, Lai Châu, Điện Biên, Cao Bằng, Quảng Ninh và Sơn La. Với 23 tỉnh thành mới sau sắp xếp, **mã vùng dự kiến là mã gắn với tên tỉnh mới**, ví dụ Tuyên Quang dự kiến dùng 207; trong thời gian chờ, mã của các tỉnh cũ được dùng song song. Gọi từ nước ngoài thì mã nào cũng bấm như nhau: +84, mã vùng, rồi số thuê bao."
+        },
+        {
+          "type": "table",
+          "caption": "Mã vùng điện thoại cố định của 34 tỉnh, thành phố từ 1/7/2025. Mã chính (dự kiến) và mã dùng song song theo bảng của VNPT và hướng dẫn 2784/BKHCN-CVT đăng trên cổng thông tin tỉnh An Giang, kiểm tra ngày 29/11/2026. Trong nước bấm thêm số 0 phía trước.",
+          "headers": [
+            "Tỉnh, thành phố",
+            "Mã vùng chính",
+            "Mã cũ còn dùng song song"
+          ],
+          "rows": [
+            [
+              "Hà Nội",
+              "24",
+              "Không (giữ nguyên)"
+            ],
+            [
+              "TP. Hồ Chí Minh",
+              "28",
+              "254 (Bà Rịa - Vũng Tàu cũ), 274 (Bình Dương cũ)"
+            ],
+            [
+              "Hải Phòng",
+              "225",
+              "220 (Hải Dương cũ)"
+            ],
+            [
+              "Đà Nẵng",
+              "236",
+              "235 (Quảng Nam cũ)"
+            ],
+            [
+              "Cần Thơ",
+              "292",
+              "299 (Sóc Trăng cũ), 293 (Hậu Giang cũ)"
+            ],
+            [
+              "Huế",
+              "234",
+              "Không (giữ nguyên)"
+            ],
+            [
+              "Quảng Ninh",
+              "203",
+              "Không (giữ nguyên)"
+            ],
+            [
+              "Cao Bằng",
+              "206",
+              "Không (giữ nguyên)"
+            ],
+            [
+              "Lạng Sơn",
+              "205",
+              "Không (giữ nguyên)"
+            ],
+            [
+              "Lai Châu",
+              "213",
+              "Không (giữ nguyên)"
+            ],
+            [
+              "Điện Biên",
+              "215",
+              "Không (giữ nguyên)"
+            ],
+            [
+              "Sơn La",
+              "212",
+              "Không (giữ nguyên)"
+            ],
+            [
+              "Lào Cai",
+              "214",
+              "216 (Yên Bái cũ)"
+            ],
+            [
+              "Tuyên Quang",
+              "207",
+              "219 (Hà Giang cũ)"
+            ],
+            [
+              "Thái Nguyên",
+              "208",
+              "209 (Bắc Kạn cũ)"
+            ],
+            [
+              "Phú Thọ",
+              "210",
+              "211 (Vĩnh Phúc cũ), 218 (Hòa Bình cũ)"
+            ],
+            [
+              "Bắc Ninh",
+              "222",
+              "204 (Bắc Giang cũ)"
+            ],
+            [
+              "Hưng Yên",
+              "221",
+              "227 (Thái Bình cũ)"
+            ],
+            [
+              "Ninh Bình",
+              "229",
+              "226 (Hà Nam cũ), 228 (Nam Định cũ)"
+            ],
+            [
+              "Thanh Hóa",
+              "237",
+              "Không (giữ nguyên)"
+            ],
+            [
+              "Nghệ An",
+              "238",
+              "Không (giữ nguyên)"
+            ],
+            [
+              "Hà Tĩnh",
+              "239",
+              "Không (giữ nguyên)"
+            ],
+            [
+              "Quảng Trị",
+              "233",
+              "232 (Quảng Bình cũ)"
+            ],
+            [
+              "Quảng Ngãi",
+              "255",
+              "260 (Kon Tum cũ)"
+            ],
+            [
+              "Gia Lai",
+              "269",
+              "256 (Bình Định cũ)"
+            ],
+            [
+              "Đắk Lắk",
+              "262",
+              "257 (Phú Yên cũ)"
+            ],
+            [
+              "Khánh Hòa",
+              "258",
+              "259 (Ninh Thuận cũ)"
+            ],
+            [
+              "Lâm Đồng",
+              "263",
+              "252 (Bình Thuận cũ), 261 (Đắk Nông cũ)"
+            ],
+            [
+              "Đồng Nai",
+              "251",
+              "271 (Bình Phước cũ)"
+            ],
+            [
+              "Tây Ninh",
+              "276",
+              "272 (Long An cũ)"
+            ],
+            [
+              "Đồng Tháp",
+              "277",
+              "273 (Tiền Giang cũ)"
+            ],
+            [
+              "Vĩnh Long",
+              "270",
+              "275 (Bến Tre cũ), 294 (Trà Vinh cũ)"
+            ],
+            [
+              "An Giang",
+              "296",
+              "297 (Kiên Giang cũ)"
+            ],
+            [
+              "Cà Mau",
+              "290",
+              "291 (Bạc Liêu cũ)"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Mã dùng song song chỉ là tạm thời",
+          "text": "Bộ Khoa học và Công nghệ cho các tỉnh sau sáp nhập dùng song song mã cũ cho tới khi Bộ có thông báo mới, và theo [VNPT](https://banhangvnpt.vn/tin-tuc/bang-ma-vung-dien-thoai-34-tinh-thanh-pho-sau-sap-nhap-2025-12646), Bộ sẽ chốt mã chuẩn sau. Các nguồn đọc ngày 29/11/2026 chưa ghi nhận thông báo nào chấm dứt việc dùng song song. Trước khi in số bàn lên biển hiệu, danh thiếp hay website, hãy hỏi nhà mạng của bạn (VNPT, Viettel hay nhà mạng khác) mã hiện hành."
+        }
+      ]
+    },
+    {
+      "id": "ma-vung-tphcm-la-bao-nhieu",
+      "title": "Mã vùng TP.HCM là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mã vùng chính của TP.HCM là **028**, gọi từ nước ngoài thì bấm +84 28 rồi số thuê bao 8 chữ số. Đây là mã của các số bàn trong địa bàn TP.HCM cũ, từ Quận 1, Bình Thạnh, Quận 7 tới Thủ Đức."
+        },
+        {
+          "type": "p",
+          "text": "Từ 1/7/2025, TP.HCM sáp nhập Bình Dương và Bà Rịa - Vũng Tàu, và theo hướng dẫn của Bộ Khoa học và Công nghệ, mã cũ của hai tỉnh này là **0274 và 0254** vẫn dùng song song với 028. Vì vậy một số bàn ở Thủ Dầu Một có thể vẫn bắt đầu bằng 0274, ở Vũng Tàu bằng 0254. Cũng từ tháng 7/2025, địa chỉ hành chính dùng tên phường mới thay cho quận; bài [các quận TP.HCM và nơi nên thuê nhà](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau) giải thích cách gọi tên cũ và mới."
+        },
+        {
+          "type": "h3",
+          "text": "Gọi số bàn trong cùng tỉnh có cần bấm mã vùng không?"
+        },
+        {
+          "type": "p",
+          "text": "Cùng mã vùng thì không cần. Theo hướng dẫn của Bộ Khoa học và Công nghệ đăng trên cổng thông tin tỉnh An Giang và [VietnamPlus](https://www.vietnamplus.vn/ma-vung-dien-thoai-co-dinh-thay-doi-the-nao-sau-khi-sap-nhap-tinh-thanh-post1047909.vnp), có ba trường hợp, xem bảng dưới. Gọi từ di động thì cách đơn giản nhất là luôn bấm đủ số, ví dụ 028 XXXX XXXX."
+        },
+        {
+          "type": "table",
+          "caption": "Quy tắc bấm số và tính cước cho số cố định từ 1/7/2025, theo văn bản 2784/BKHCN-CVT của Bộ Khoa học và Công nghệ.",
+          "headers": [
+            "Trường hợp",
+            "Có bấm mã vùng?",
+            "Cước tính theo"
+          ],
+          "rows": [
+            [
+              "Cùng mã vùng (ví dụ 028 gọi 028)",
+              "Không, bấm thẳng số thuê bao",
+              "Nội hạt"
+            ],
+            [
+              "Khác mã nhưng cùng tỉnh mới (ví dụ 028 gọi 0274)",
+              "Có",
+              "Nội hạt"
+            ],
+            [
+              "Khác tỉnh (ví dụ 028 gọi 024)",
+              "Có",
+              "Liên tỉnh"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goi-so-di-dong-viet-nam-tu-nuoc-ngoai",
+      "title": "Gọi số di động Việt Nam từ nước ngoài thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Số di động không có mã vùng: bạn bấm +84 rồi số di động 10 chữ số đã bỏ số 0 đầu, tức còn chín chữ số. Theo Wikipedia tiếng Việt, số di động Việt Nam bắt đầu bằng 03, 05, 07, 08 hoặc 09."
+        },
+        {
+          "type": "p",
+          "text": "Cũng theo bài viết đó, người dùng có thể giữ số khi chuyển nhà mạng, nên đầu số không còn cho biết chắc thuê bao thuộc mạng nào. Nếu bạn đang chọn mua máy mới, bài [mua điện thoại ở đâu uy tín](/huong-dan/mua-dien-thoai-o-dau-uy-tin) nói về các lưu ý sau khi tắt sóng 2G. Bài [SIM và eSIM ở Việt Nam](/esim-vietnam-guide) (tiếng Anh) dành cho người nước ngoài cần một số Việt Nam."
+        },
+        {
+          "type": "h3",
+          "text": "Từ Việt Nam gọi ra nước ngoài thì bấm thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Bấm 00, rồi mã quốc gia, rồi số điện thoại bên đó. Vietnam Airlines lấy ví dụ gọi Tokyo (mã quốc gia 81): bấm **00 81 3 xxx xxxx**. Trên di động có thể bấm + thay cho 00. Cước gọi quốc tế do nhà mạng của bạn quy định, nên xem bảng giá của nhà mạng trước khi gọi lâu."
+        }
+      ]
+    },
+    {
+      "id": "so-dien-thoai-khan-cap-o-viet-nam",
+      "title": "Số điện thoại khẩn cấp ở Việt Nam là gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mỗi dịch vụ khẩn cấp ở Việt Nam có một số ba chữ số riêng, bấm thẳng từ mọi máy, không cần mã vùng hay +84. Theo bài viết về mã điện thoại Việt Nam trên Wikipedia tiếng Việt, các số đó như sau."
+        },
+        {
+          "type": "table",
+          "caption": "Các số khẩn cấp và hỗ trợ ở Việt Nam, theo Wikipedia tiếng Việt, kiểm tra ngày 29/11/2026.",
+          "headers": [
+            "Số",
+            "Dịch vụ"
+          ],
+          "rows": [
+            [
+              "113",
+              "Công an"
+            ],
+            [
+              "114",
+              "Cứu hỏa"
+            ],
+            [
+              "115",
+              "Cấp cứu y tế"
+            ],
+            [
+              "112",
+              "Cứu nạn, cứu hộ khẩn cấp quốc gia"
+            ],
+            [
+              "111",
+              "Bảo vệ trẻ em"
+            ],
+            [
+              "117",
+              "Phòng chống bạo lực gia đình"
+            ],
+            [
+              "156",
+              "Phản ánh cuộc gọi, tin nhắn rác và lừa đảo"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn đang giúp một người nước ngoài chưa nói được tiếng Việt, hãy gọi giúp họ: tổng đài khẩn cấp trả lời bằng tiếng Việt."
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Cước gọi đi và gọi về Việt Nam. Nhà mạng ở nước ngoài và nhà mạng ở Việt Nam đều tự đặt giá, nên hãy hỏi trực tiếp họ.",
+            "Mua SIM, eSIM và đăng ký thông tin thuê bao. Người nước ngoài xem bài [SIM và eSIM ở Việt Nam](/esim-vietnam-guide).",
+            "Mã vùng chuẩn cuối cùng của các tỉnh sáp nhập nếu Bộ Khoa học và Công nghệ ra thông báo sau ngày 29/11/2026. Nhà mạng của số đó sẽ có mã hiện hành."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "+84 là mã nước nào?",
+      "a": "+84 là mã quốc gia của Việt Nam, do Liên minh Viễn thông Quốc tế (ITU) cấp. Một số điện thoại hiện +84 ở đầu là số Việt Nam viết theo dạng quốc tế: bỏ +84 và thêm số 0 là ra số trong nước. Ví dụ +84 912 345 678 chính là số di động 0912 345 678, còn +84 28 XXXX XXXX là một số bàn ở TP.HCM."
+    },
+    {
+      "q": "Gọi điện từ nước ngoài về Việt Nam bấm như thế nào?",
+      "a": "Để gọi về Việt Nam từ nước ngoài, bấm mã quay số quốc tế của nước đang ở (00 ở nhiều nước, 011 từ Mỹ), rồi 84, rồi số Việt Nam đã bỏ số 0 đầu. Trên điện thoại di động có thể bấm dấu + thay cho mã quay số quốc tế. Ví dụ, từ Mỹ gọi số di động 0987654321 thì bấm 011 84 987654321."
+    },
+    {
+      "q": "Gọi về Việt Nam có bỏ số 0 không?",
+      "a": "Có. Khi gọi về Việt Nam từ nước ngoài, luôn bỏ số 0 ở đầu số điện thoại Việt Nam. Số di động 09X XXX XXXX thành +84 9X XXX XXXX, số bàn Hà Nội 024 XXXX XXXX thành +84 24 XXXX XXXX. Nếu giữ số 0 sau +84, cuộc gọi thường không kết nối được. Số 0 chỉ bấm khi gọi trong nước."
+    },
+    {
+      "q": "Mã vùng 028 là ở đâu?",
+      "a": "Mã vùng 028 là mã điện thoại cố định của TP. Hồ Chí Minh, gọi từ nước ngoài bấm +84 28 rồi số thuê bao 8 chữ số. Từ ngày 1/7/2025, sau khi TP.HCM sáp nhập Bình Dương và Bà Rịa - Vũng Tàu, mã 0274 và 0254 của hai tỉnh cũ vẫn được dùng song song với 028 theo hướng dẫn của Bộ Khoa học và Công nghệ."
+    },
+    {
+      "q": "Mã vùng điện thoại Hà Nội là bao nhiêu?",
+      "a": "Mã vùng điện thoại cố định của Hà Nội là 024, gọi từ nước ngoài bấm +84 24 rồi số thuê bao 8 chữ số. Hà Nội là một trong 11 tỉnh thành giữ nguyên mã vùng khi sắp xếp tỉnh thành ngày 1/7/2025, theo văn bản 2784/BKHCN-CVT của Bộ Khoa học và Công nghệ."
+    },
+    {
+      "q": "Mã vùng điện thoại sau sáp nhập tỉnh có thay đổi không?",
+      "a": "Mã vùng điện thoại cố định được điều chỉnh từ 1/7/2025, khi Việt Nam giảm từ 63 xuống 34 tỉnh thành. Theo văn bản 2784/BKHCN-CVT của Bộ Khoa học và Công nghệ, 11 tỉnh thành giữ nguyên mã. 23 tỉnh thành sau sáp nhập dùng song song mã của các tỉnh cũ cho tới khi Bộ có thông báo mới, và mã dự kiến là mã gắn với tên tỉnh mới, ví dụ 207 cho Tuyên Quang."
+    },
+    {
+      "q": "Số điện thoại di động Việt Nam có bao nhiêu số?",
+      "a": "Số điện thoại di động Việt Nam có 10 chữ số tính cả số 0 đầu, bắt đầu bằng 03, 05, 07, 08 hoặc 09, theo Wikipedia tiếng Việt. Việc chuyển từ 11 xuống 10 số bắt đầu ngày 15/9/2018 và kết thúc ngày 30/6/2019. Gọi từ nước ngoài thì bấm +84 rồi chín chữ số còn lại. Số di động không có mã vùng, dù chủ thuê bao ở tỉnh nào."
+    },
+    {
+      "q": "Số khẩn cấp ở Việt Nam là số nào?",
+      "a": "Việt Nam có các số khẩn cấp riêng: 113 gọi công an, 114 gọi cứu hỏa, 115 gọi cấp cứu y tế và 112 cho cứu nạn, cứu hộ khẩn cấp quốc gia. Các số này bấm thẳng từ mọi điện thoại ở Việt Nam, không cần mã vùng hay +84. Ngoài ra, số 156 dùng để phản ánh cuộc gọi và tin nhắn rác, lừa đảo."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Quyết định 798/QĐ-BTTTT năm 2018: kế hoạch chuyển đổi mã mạng",
+      "publisher": "Bộ Thông tin và Truyền thông (văn bản trên Thư viện Pháp luật)",
+      "url": "https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Quyet-dinh-798-QD-BTTTT-2018-Ke-hoach-chuyen-doi-ma-mang-383305.aspx"
+    },
+    {
+      "title": "Điều chỉnh mã vùng điện thoại cố định sau sắp xếp lại tỉnh, thành phố",
+      "publisher": "Ủy ban nhân dân tỉnh An Giang (đăng lại từ Chinhphu.vn)",
+      "url": "https://angiang.gov.vn/vi/dieu-chinh-ma-vung-dien-thoai-co-dinh-sau-sap-xep-lai-tinh-thanh-pho"
+    },
+    {
+      "title": "National Numbering Plan: Viet Nam",
+      "publisher": "International Telecommunication Union",
+      "url": "https://www.itu.int/oth/T02020000E4"
+    },
+    {
+      "title": "Bảng mã vùng điện thoại 34 tỉnh, thành phố sau sáp nhập 2025",
+      "publisher": "VNPT (banhangvnpt.vn)",
+      "url": "https://banhangvnpt.vn/tin-tuc/bang-ma-vung-dien-thoai-34-tinh-thanh-pho-sau-sap-nhap-2025-12646"
+    },
+    {
+      "title": "Mã vùng điện thoại cố định sau sáp nhập tỉnh, thành ra sao?",
+      "publisher": "VietnamPlus (Thông tấn xã Việt Nam)",
+      "url": "https://www.vietnamplus.vn/ma-vung-dien-thoai-co-dinh-thay-doi-the-nao-sau-khi-sap-nhap-tinh-thanh-post1047909.vnp"
+    },
+    {
+      "title": "A Complete Guide to Vietnamese Code",
+      "publisher": "Vietnam Airlines",
+      "url": "https://www.vietnamairlines.com/en/useful-information/travel-guide/vietnamese-code"
+    },
+    {
+      "title": "Mã điện thoại Việt Nam",
+      "publisher": "Wikipedia tiếng Việt",
+      "url": "https://vi.wikipedia.org/wiki/M%C3%A3_%C4%91i%E1%BB%87n_tho%E1%BA%A1i_Vi%E1%BB%87t_Nam"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-11-29"
+}

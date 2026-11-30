@@ -1,0 +1,434 @@
+{
+  "slug": "mua-may-xay-thit",
+  "title": "Máy xay thịt: chọn loại nào, giá và cách kiểm tra (2026)",
+  "description": "Máy xay thịt cối dao hay máy đùn công nghiệp: giá niêm yết ngày 29/11/2026, chọn công suất, dung tích, kiểm tra máy cũ và hỏi gì trước khi trả tiền.",
+  "h1": "Mua máy xay thịt: chọn đúng loại, so giá và kiểm tra máy trước khi trả tiền",
+  "eyebrow": "Đồ gia dụng bếp",
+  "intro": "Gia đình nên chọn máy xay thịt cối dao 300–500W, cối khoảng 2 lít; quán ăn cần máy đùn cối số 12 từ 750W trở lên. Theo trang bán của Điện Máy Xanh và META.vn ngày 29/11/2026, phần lớn máy gia đình nằm ở nhóm giá thấp nhất, còn máy công nghiệp đắt hơn nhiều lần (xem bảng giá bên dưới). Với máy cũ, hãy cắm điện chạy thử, xem dao, cối và hỏi rõ bảo hành trước khi chuyển tiền.",
+  "keyPoints": [
+    "Ngày 29/11/2026, META.vn liệt kê 93 máy xay thịt, trong đó 63 máy có giá từ {{vnd:200000-1000000}}.",
+    "Máy xay thịt cối số 12 cho quán ăn (750W) có giá niêm yết {{vnd:4550000-5890000}} tại META.vn ngày 29/11/2026.",
+    "Xem đơn vị năng suất: Lintop LMM-12-1 ghi 120 kg/giờ, còn Hayato HMM-12H ghi 200 kg/ngày, hai con số này không so trực tiếp với nhau được.",
+    "Máy cũ thường không còn bảo hành hãng, và vết nứt, vết xước trên cối là chỗ vi khuẩn dễ bám, theo FPT Shop.",
+    "Không chuyển tiền trước khi thấy máy chạy. Hãy hẹn ở nơi có ổ điện để thử máy với một ít thịt hoặc nước đá."
+  ],
+  "sections": [
+    {
+      "id": "nen-mua-may-xay-thit-loai-nao",
+      "title": "Nên mua máy xay thịt loại nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nấu ăn trong gia đình thì **máy cối dao** (dao quay trong cối thủy tinh, inox hoặc nhựa) là đủ. Nếu bán hàng mỗi ngày, làm giò chả hay xúc xích, bạn cần **máy đùn kiểu công nghiệp**: trục vít đẩy thịt qua lưỡi dao và lưới sàng, chạy được lâu mà không nóng máy."
+        },
+        {
+          "type": "p",
+          "text": "Ở Việt Nam, \"máy xay thịt\" thường chỉ loại cối dao bán ở các chuỗi điện máy. Hai chuỗi bán lẻ có danh mục và trang hướng dẫn riêng cho mặt hàng này là Điện Máy Xanh và META.vn. Máy công nghiệp thường được gọi theo cỡ đầu đùn, ví dụ \"cối 12\", và có trong tên mẫu như Lintop LMM-12-1, Hayato HMM-12H hay Chefex CMM-12-1-S."
+        },
+        {
+          "type": "table",
+          "caption": "Các loại máy xay thịt, theo thông số người bán công bố trên Điện Máy Xanh, META.vn và FPT Shop (đọc ngày 29/11/2026)",
+          "headers": [
+            "Loại máy",
+            "Công suất thường gặp",
+            "Năng suất / dung tích",
+            "Hợp với"
+          ],
+          "rows": [
+            [
+              "Cối dao gia đình",
+              "200–500W (một số mẫu 1.000W)",
+              "Cối khoảng 1,7–2 lít",
+              "Gia đình, xay mỗi bữa"
+            ],
+            [
+              "Máy đùn gia đình",
+              "Khoảng 500W",
+              "Bosch MFW3520W: 60–70 kg/giờ (META.vn, 2022)",
+              "Xay nhiều, muốn thịt tơi"
+            ],
+            [
+              "Máy đùn công nghiệp cối 12",
+              "750W (1HP)",
+              "Lintop LMM-12-1: 120 kg/giờ",
+              "Quán ăn, bán giò chả, xúc xích"
+            ],
+            [
+              "Máy công nghiệp lớn",
+              "Từ 1.500W trở lên",
+              "100–500 kg/giờ",
+              "Bếp ăn, cơ sở chế biến"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Theo bài viết của FPT Shop về máy xay thịt công nghiệp, máy cỡ nhỏ 550–850W xay khoảng 15–30 kg mỗi giờ, máy lớn từ khoảng 100 kg mỗi giờ, có máy lên tới 500 kg mỗi giờ. Đây là con số người bán công bố, chưa qua kiểm định độc lập."
+        }
+      ]
+    },
+    {
+      "id": "may-xay-thit-gia-bao-nhieu",
+      "title": "Máy xay thịt giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Máy gia đình phổ biến có giá niêm yết khoảng {{vnd:290000-1008000}}, máy cối 12 cho quán ăn khoảng {{vnd:4550000-5890000}}. Đây là giá trên trang bán của Điện Máy Xanh và META.vn mà chúng tôi đọc ngày 29/11/2026. Giá khuyến mãi đổi thường xuyên, nên hãy xem lại trước khi mua."
+        },
+        {
+          "type": "table",
+          "caption": "Giá niêm yết một số máy xay thịt, theo Điện Máy Xanh và META.vn, ngày 29/11/2026",
+          "headers": [
+            "Mẫu",
+            "Công suất",
+            "Dung tích / năng suất",
+            "Giá niêm yết",
+            "Nơi bán"
+          ],
+          "rows": [
+            [
+              "Magic A-001",
+              "400W",
+              "1,7 lít",
+              "{{vnd:290000}}",
+              "Điện Máy Xanh (chỉ bán online)"
+            ],
+            [
+              "Sunhouse SHD5403",
+              "300W",
+              "1,8 lít",
+              "{{vnd:294000}}",
+              "Điện Máy Xanh"
+            ],
+            [
+              "Bear QSJ-B02Q1",
+              "300W",
+              "2 lít",
+              "{{vnd:300000}}",
+              "Điện Máy Xanh"
+            ],
+            [
+              "Elmich MCE9273",
+              "500W",
+              "2 lít",
+              "{{vnd:540000}}",
+              "Điện Máy Xanh (chỉ bán online)"
+            ],
+            [
+              "Philips HR1502/00",
+              "500W",
+              "2 lít",
+              "{{vnd:831000}}",
+              "Điện Máy Xanh"
+            ],
+            [
+              "Philips HR1503/00",
+              "500W",
+              "2 lít",
+              "{{vnd:1008000}}",
+              "Điện Máy Xanh"
+            ],
+            [
+              "Tefal DPA130",
+              "1.000W",
+              "Không ghi",
+              "{{vnd:1790000}}",
+              "META.vn"
+            ],
+            [
+              "Chefex CMM-12-1-S",
+              "750W",
+              "Không ghi",
+              "{{vnd:4550000}}",
+              "META.vn"
+            ],
+            [
+              "Hayato HMM-12H",
+              "750W",
+              "200 kg/ngày",
+              "{{vnd:5590000}}",
+              "META.vn"
+            ],
+            [
+              "Lintop LMM-12-1",
+              "750W (1HP)",
+              "120 kg/giờ",
+              "{{vnd:5890000}}",
+              "META.vn"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Theo bộ lọc giá trên META.vn ngày 29/11/2026, 63 trong 93 máy xay thịt có giá {{vnd:200000-1000000}}, và chỉ có 5 máy trong khoảng {{vnd:10000000-20000000}}. Cùng một mẫu, giá ở hai chuỗi có thể chênh nhau: Philips HR1502/00 là {{vnd:831000}} ở Điện Máy Xanh và {{vnd:850000}} ở META.vn trong cùng ngày."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Khi so giá máy cũ",
+          "text": "Một máy cũ chỉ đáng mua khi rẻ hơn rõ rệt so với giá máy mới cùng mẫu trong bảng trên. Với máy gia đình, giá mới đã thấp, nên khoản tiết kiệm thường không bù được việc mất bảo hành."
+        }
+      ]
+    },
+    {
+      "id": "chon-cong-suat-va-dung-tich",
+      "title": "Chọn công suất và dung tích máy xay thịt thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chọn theo lượng thịt bạn xay mỗi lần và loại thịt. Thịt nạc thì 300W là đủ. Nếu có gân, da, sụn hoặc xay nhiều, hãy chọn 500W trở lên. Điện Máy Xanh ghi rằng máy gia đình có công suất từ khoảng 200W đến 1.000W, và máy mạnh hơn xử lý gân, da, xương mềm tốt hơn."
+        },
+        {
+          "type": "h3",
+          "text": "Cối bao nhiêu lít là đủ cho gia đình?"
+        },
+        {
+          "type": "p",
+          "text": "Theo hướng dẫn trên trang Điện Máy Xanh, nhà đông người hoặc nấu thường xuyên nên chọn cối từ 2 lít, còn nhà ít người dùng cối dưới 2 lít là đủ. Đừng nhồi đầy cối. Bài hướng dẫn của VnExpress khuyên cắt thịt nhỏ cỡ lóng tay và chỉ xay khoảng 200–300 g mỗi mẻ để máy không bị quá tải."
+        },
+        {
+          "type": "h3",
+          "text": "Cối thủy tinh, inox hay nhựa tốt hơn?"
+        },
+        {
+          "type": "p",
+          "text": "Cối thủy tinh dễ nhìn, không ám mùi và dễ rửa nhưng nặng và dễ vỡ. Cối nhựa nhẹ và bền hơn, nhưng Điện Máy Xanh khuyên chọn loại không chứa BPA. Cối inox chắc nhất nhưng không nhìn được thịt bên trong. Với máy công nghiệp, FPT Shop khuyên ưu tiên inox 304 vì chống gỉ và dễ vệ sinh. Riêng Lintop LMM-12-1 có thân gang và các bộ phận inox."
+        },
+        {
+          "type": "h3",
+          "text": "Quán ăn cần xem thêm những gì?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy xem năng suất ghi theo kg/giờ hay kg/ngày, bộ lưới sàng đi kèm, điện áp và trọng lượng máy. Trên META.vn, Lintop LMM-12-1 dùng điện 220V/50Hz, nặng 24 kg, kèm lưới 6, 8 và 10 mm, bảo hành 6 tháng. Theo FPT Shop, quán nhỏ nên chọn 800–1.500W, nhà hàng 1.500–3.000W. Bộ lưới nhiều cỡ giúp chỉnh độ mịn cho từng món."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Tự ngắt khi quá tải** và **chỉ chạy khi lắp đúng khớp**: hai tính năng an toàn có trong bộ lọc của Điện Máy Xanh.",
+            "**Dao inox**: sắc và không gỉ thì thịt xay nhanh, đều hơn.",
+            "**Bảo hành rõ ràng**: ghi trên hóa đơn hoặc phiếu bảo hành, có trung tâm bảo hành để đem máy tới."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "co-nen-mua-may-xay-thit-cu",
+      "title": "Có nên mua máy xay thịt cũ không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Máy xay thịt gia đình cũ thường không đáng mua, vì giá máy mới đã thấp mà máy cũ lại không còn bảo hành. Máy đùn công nghiệp cũ thì đáng cân nhắc hơn, vì giá mới cao và thân gang, inox bền, với điều kiện bạn kiểm tra kỹ trước khi mua."
+        },
+        {
+          "type": "p",
+          "text": "Bài viết của FPT Shop về máy xay thịt cũ nêu các rủi ro chính sau: máy yếu đi hoặc hỏng ngầm, vết nứt và vết xước trên cối khiến vi khuẩn dễ bám, máy thường không còn bảo hành hãng, mẫu đã ngừng bán thì khó tìm linh kiện, và máy cũ có thể tốn điện hơn. Thịt sống tiếp xúc trực tiếp với dao và cối, nên tình trạng vệ sinh quan trọng không kém tình trạng động cơ."
+        },
+        {
+          "type": "p",
+          "text": "Ngoài người bán cá nhân, Điện Máy Xanh có mục riêng cho máy xay thịt đã qua sử dụng và hàng trưng bày, áp dụng chính sách đổi trả riêng cho loại hàng này. Ngày 29/11/2026, mục đó không có máy nào khớp với bộ lọc chúng tôi xem. Số máy có hàng thay đổi theo ngày, và điều kiện đổi trả do cửa hàng quy định."
+        },
+        {
+          "type": "table",
+          "caption": "Mua máy mới, hàng trưng bày hay máy của người bán cá nhân (tổng hợp từ Điện Máy Xanh và FPT Shop, đọc ngày 29/11/2026)",
+          "headers": [
+            "Nguồn",
+            "Bảo hành",
+            "Rủi ro chính",
+            "Nên dùng khi"
+          ],
+          "rows": [
+            [
+              "Máy mới ở chuỗi điện máy",
+              "Có, theo hãng (Lintop: 6 tháng)",
+              "Thấp",
+              "Máy gia đình giá thấp"
+            ],
+            [
+              "Máy trưng bày, đã qua sử dụng ở chuỗi",
+              "Theo chính sách riêng của cửa hàng",
+              "Số máy có hàng ít, lúc có lúc không",
+              "Muốn rẻ hơn nhưng vẫn có đổi trả"
+            ],
+            [
+              "Người bán cá nhân, thanh lý quán",
+              "Thường không còn",
+              "Hỏng ngầm, cối nứt, gỉ dao",
+              "Máy công nghiệp, thử được tại chỗ"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kiem-tra-may-xay-thit-truoc-khi-mua",
+      "title": "Kiểm tra máy xay thịt trước khi mua: làm theo thứ tự nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đầu tiên, hãy xem máy khi đã rút điện: dao, cối và dây điện. Sau đó cắm điện chạy thử, cuối cùng đối chiếu giấy tờ. Hãy hẹn người bán ở nơi có ổ điện và mang theo một ít thịt hoặc vài viên đá để thử."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đối chiếu mẫu máy",
+              "text": "Chụp nhãn thông số dưới đáy hoặc thân máy: tên mẫu, công suất, điện áp. So với thông số của chính mẫu đó trên trang hãng hoặc chuỗi điện máy, và với giá mới trong bảng ở trên."
+            },
+            {
+              "title": "Soi cối và nắp",
+              "text": "Tìm vết nứt chân chim, vết xước sâu và chỗ ố quanh trục dao. Theo FPT Shop, đây là những chỗ vi khuẩn dễ bám. Cối nứt thì phải tính thêm tiền thay cối, nếu mẫu đó còn bán linh kiện."
+            },
+            {
+              "title": "Xem dao và lưới sàng",
+              "text": "Dao phải sắc, không mẻ, không gỉ. VnExpress lưu ý máy để thịt bám lại sau khi dùng rất dễ gỉ. Với máy đùn, đếm đủ số lưới sàng và dao như hộp ghi, ví dụ Lintop LMM-12-1 kèm lưới 6, 8 và 10 mm."
+            },
+            {
+              "title": "Kiểm tra dây điện và phích cắm",
+              "text": "Dây không được nứt vỏ hoặc quấn băng keo, phích cắm không cháy sém. Với máy công nghiệp, hỏi máy dùng điện 220V hay cần điện khác."
+            },
+            {
+              "title": "Chạy thử",
+              "text": "Chạy không tải vài giây, rồi xay một mẻ nhỏ. Nghe xem động cơ có rít, khựng hay có mùi khét không, và xem máy có rung lắc mạnh không. Thử khóa an toàn: chỉ lắp lệch nắp thôi, máy đúng ra phải không chạy."
+            },
+            {
+              "title": "Hỏi lịch sử và giấy tờ",
+              "text": "Hỏi máy đã dùng bao lâu, xay gì, đã sửa chưa. Xin hóa đơn hoặc phiếu bảo hành nếu còn, và hỏi trung tâm bảo hành của hãng xem mẫu này còn linh kiện không."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Lỗi hay gặp nhất",
+          "text": "Đặt cọc hoặc chuyển khoản trước khi thấy máy chạy. Với máy gửi xe hoặc ở tỉnh khác, hãy nhờ người bán quay video máy chạy liền một mạch, thấy rõ nhãn máy, và ưu tiên trả tiền khi nhận hàng."
+        }
+      ]
+    },
+    {
+      "id": "so-sanh-tin-rao-va-lien-he-nguoi-ban",
+      "title": "So sánh tin rao và liên hệ người bán máy xay thịt",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy lọc những tin ghi rõ tên mẫu, công suất và có ảnh nhãn máy, rồi nhắn hỏi những điều tin chưa nói. Tin chỉ ghi \"máy xay thịt công nghiệp, còn mới\" mà không có tên mẫu thì không so được với giá mới."
+        },
+        {
+          "type": "p",
+          "text": "Trên eno.vn, đồ dùng nhà bếp nằm trong mục [đồ nội thất và gia dụng](/c/furniture-appliances). Bạn nhắn người bán trong chat của eno.vn và không cần đưa số điện thoại ngay từ đầu. Nếu muốn bán lại máy cũ của mình, xem [cách đăng tin](/post) và bài [bán đồ cũ ở đâu](/huong-dan/ban-do-cu-o-dau-web-app-thanh-ly)."
+        },
+        {
+          "type": "h3",
+          "text": "Nên hỏi người bán những gì?"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Tên mẫu chính xác và ảnh nhãn thông số.",
+            "Máy mua năm nào, ở đâu, còn hóa đơn hoặc phiếu bảo hành không.",
+            "Năng suất ghi trên máy là kg/giờ hay kg/ngày (với máy công nghiệp).",
+            "Còn đủ dao, lưới sàng, ống nhồi (nếu có) và sách hướng dẫn không.",
+            "Có cho cắm điện chạy thử tại chỗ không."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trước khi chuyển tiền cho người lạ, đọc thêm bài [kiểm tra người bán uy tín trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Máy xay giò chả chuyên dụng và dây chuyền chế biến**: các máy cối inox nhiều kg mỗi mẻ cho cơ sở sản xuất có thông số và giá riêng. Hãy hỏi trực tiếp nhà cung cấp thiết bị.",
+            "**Sửa máy xay thịt**: cách thay dao, thay động cơ hay sửa khóa an toàn tùy từng hãng. Hãy hỏi trung tâm bảo hành của hãng ghi trên phiếu bảo hành.",
+            "**Điều kiện an toàn thực phẩm khi mở quán**: bài này chỉ bàn về việc chọn và kiểm tra máy, không bàn thủ tục kinh doanh ăn uống. Hãy hỏi cơ quan quản lý an toàn thực phẩm ở địa phương."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Máy xay thịt gia đình loại nào tốt?",
+      "a": "Máy xay thịt gia đình phù hợp với đa số nhà là loại cối dao 300–500W, cối khoảng 2 lít, dao inox, có tự ngắt khi quá tải và chỉ chạy khi lắp đúng khớp. Theo Điện Máy Xanh, nhà đông người nên chọn cối từ 2 lít, và muốn xay gân, da hay xương mềm thì cần công suất cao hơn. Xem bảng giá trong bài để so các mẫu Philips, Sunhouse, Elmich, Bear."
+    },
+    {
+      "q": "Máy xay thịt giá bao nhiêu?",
+      "a": "Giá máy xay thịt tùy loại. Theo bộ lọc giá trên META.vn ngày 29/11/2026, 63 trong 93 máy xay thịt nằm ở các nhóm giá thấp, chủ yếu là máy cối dao gia đình. Máy đùn công nghiệp cối 12 cho quán ăn đắt hơn nhiều lần. Bảng giá theo từng mẫu ở Điện Máy Xanh và META.vn nằm trong mục \"Máy xay thịt giá bao nhiêu\" của bài."
+    },
+    {
+      "q": "Máy xay thịt công nghiệp cối 12 xay được bao nhiêu kg một giờ?",
+      "a": "Năng suất máy xay thịt cối 12 tùy hãng và tùy cách ghi. Trên META.vn, Lintop LMM-12-1 công suất 750W ghi 120 kg/giờ, còn Hayato HMM-12H cùng công suất lại ghi 200 kg/ngày. Kg/giờ và kg/ngày là hai đơn vị khác nhau, nên hãy hỏi người bán đơn vị đo trước khi so. Đây là con số do người bán công bố, chưa có kiểm định độc lập."
+    },
+    {
+      "q": "Có nên mua máy xay thịt cũ không?",
+      "a": "Máy xay thịt gia đình cũ thường không đáng mua, vì máy mới đã có giá thấp và có bảo hành. FPT Shop nêu các rủi ro của máy cũ: hỏng ngầm, cối nứt hoặc xước làm vi khuẩn dễ bám, không còn bảo hành, khó tìm linh kiện. Máy đùn công nghiệp cũ đáng cân nhắc hơn nếu được cắm điện chạy thử và kiểm tra dao, cối tại chỗ."
+    },
+    {
+      "q": "Kiểm tra máy xay thịt cũ như thế nào?",
+      "a": "Khi kiểm tra máy xay thịt cũ, trước hết hãy rút điện để xem cối có nứt không, dao có mẻ hay gỉ không, và dây điện có lành không. Sau đó cắm điện chạy không tải, rồi xay một mẻ nhỏ. Để ý tiếng rít, mùi khét và độ rung, và thử lắp lệch nắp xem máy có tự khóa không. Cuối cùng, đối chiếu tên mẫu với nhãn máy, rồi xin hóa đơn hoặc phiếu bảo hành."
+    },
+    {
+      "q": "Máy xay thịt mỗi lần xay được bao nhiêu?",
+      "a": "Với máy xay thịt cối dao gia đình, VnExpress khuyên chỉ xay khoảng 200–300 g mỗi mẻ và cắt thịt nhỏ cỡ lóng tay trước khi cho vào cối, để máy chạy đều và không quá tải. Dung tích cối ghi trên máy, thường 1–2 lít, là sức chứa của cối, không phải lượng thịt nên cho vào. Thịt nhiều gân cần mẻ nhỏ hơn."
+    },
+    {
+      "q": "Máy xay thịt bị gỉ dao có dùng được không?",
+      "a": "Dao máy xay thịt bị gỉ thì nên thay trước khi xay thực phẩm, vì thịt sống tiếp xúc trực tiếp với dao. Theo VnExpress, máy xay thịt rất dễ gỉ nếu để thịt bám lại, nên phải rửa ngay sau khi dùng. Khi mua máy cũ có dao gỉ, hãy hỏi trung tâm bảo hành của hãng xem mẫu đó còn bán dao thay thế không rồi mới trả giá."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Máy xay thịt",
+      "publisher": "Điện Máy Xanh",
+      "url": "https://www.dienmayxanh.com/may-xay-thit"
+    },
+    {
+      "title": "Máy xay thịt",
+      "publisher": "META.vn",
+      "url": "https://meta.vn/may-xay-thit-c445?view=list"
+    },
+    {
+      "title": "Máy xay thịt công nghiệp Lintop LMM-12-1 (1HP)",
+      "publisher": "META.vn",
+      "url": "https://meta.vn/may-xay-thit-cong-nghiep-lintop-lmm-12-1-1hp-p111193"
+    },
+    {
+      "title": "Máy xay thịt công nghiệp mini loại nào tốt, giá rẻ?",
+      "publisher": "META.vn",
+      "url": "https://meta.vn/hotro/may-xay-thit-cong-nghiep-16974"
+    },
+    {
+      "title": "Máy xay thịt công nghiệp là gì? Kinh nghiệm chọn mua máy xay thịt công nghiệp",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/tin-tuc/dien-may/may-xay-thit-cong-nghiep-187608"
+    },
+    {
+      "title": "Máy xay thịt công nghiệp tốt nhất 2026: Top máy xay mạnh, bền cho quán ăn và cơ sở chế biến",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/tin-tuc/dien-may/may-xay-thit-cong-nghiep-tot-nhat-2026-202984"
+    },
+    {
+      "title": "Có nên mua máy xay thịt cũ không? Liệu có những rủi ro gì tiềm ẩn?",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/tin-tuc/dien-may/may-xay-thit-cu-160919"
+    },
+    {
+      "title": "Máy xay thịt đã sử dụng, trưng bày",
+      "publisher": "Điện Máy Xanh",
+      "url": "https://www.dienmayxanh.com/may-doi-tra/may-xay-thit-magic?g=120w"
+    },
+    {
+      "title": "Đa dạng máy xay thịt",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/da-dang-may-xay-thit-2688791.html"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-11-29"
+}
