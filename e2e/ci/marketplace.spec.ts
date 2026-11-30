@@ -525,9 +525,15 @@ test.describe('marketplace, against known fixtures', () => {
     // Next appends /_next/static/media/** to images.localPatterns itself, so these ARE read — through
     // the same code that wedged. The fonts are the files the page itself names; a font is read in
     // full and then refused as "not a valid image", which is exactly the read-then-answer path.
+    // ⚠️ From the page's STYLESHEETS, not its HTML: the fonts are no longer preloaded (layout.tsx, 2026-11-30), so the HTML
+    // names no .woff2 — the @font-face rules in the CSS it links do.
     const html = await (await request.get('/')).text()
-    const media = [...new Set(html.match(/\/_next\/static\/media\/[A-Za-z0-9._-]+\.woff2/g) ?? [])]
-    expect(media.length, 'the home page no longer names a /_next/static/media font to probe with').toBeGreaterThan(0)
+    const sheets = [...new Set(html.match(/\/_next\/static\/[A-Za-z0-9._/-]+\.css/g) ?? [])]
+    // The CSS writes them relative to itself (`url(../media/x.woff2)`), so each is resolved against its sheet.
+    const urls = (await Promise.all(sheets.map(async (href) => [...(await (await request.get(href)).text())
+      .matchAll(/url\(\s*["']?([^"')]+\.woff2)["']?\s*\)/g)].map((m) => new URL(m[1], `http://x${href}`).pathname)))).flat()
+    const media = [...new Set(urls.filter((p) => /^\/_next\/static\/media\/[A-Za-z0-9._-]+\.woff2$/.test(p)))]
+    expect(media.length, 'the home page\'s stylesheets no longer name a /_next/static/media font to probe with').toBeGreaterThan(0)
     const { widths, quality } = optimizerParams()
     const variants = accepts.flatMap((accept) => widths.flatMap((w) =>
       media.map((src) => ({ path: `/_next/image?url=${encodeURIComponent(src)}&w=${w}&q=${quality}`, accept }))))

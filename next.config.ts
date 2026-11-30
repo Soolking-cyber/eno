@@ -1411,6 +1411,13 @@ const nextConfig: NextConfig = {
      */
     const xmFrame = EDITION_ENV === "services" ? " https://www.crossmint.com https://staging.crossmint.com" : "";
     const xmPayment = EDITION_ENV === "services" ? ' payment=(self "https://www.crossmint.com" "https://staging.crossmint.com")' : " payment=()";
+    /**
+     * ⛔ ONE SCRIPT HOST LIST FOR BOTH POLICIES (2026-11-30). The report-only probe below must be the enforced script-src minus
+     * 'unsafe-eval' and nothing else; it was a hand copy, so news.google.com (preferredSource) reached only the enforced one and
+     * every home view logged a report-only violation for Google's publisher.js — a DevTools Issue, which costs Lighthouse's
+     * Best Practices score (100 → 96). A host added here reaches both; src/lib/csp-script-hosts.test.ts holds the shape.
+     */
+    const scriptHosts = " https://www.googletagmanager.com https://challenges.cloudflare.com" + clarityScript + gsiScript + adsenseScript + preferredSource;
     const cspFor = (extraConnect = "") => [
       "default-src 'self'",
       "base-uri 'self'",
@@ -1454,7 +1461,7 @@ const nextConfig: NextConfig = {
       // the CSP refuses that pixel — expect one `img-src … c.clarity.ms` line per Clarity page view in /api/csp-report.
       // ⚠️ Like www.google-analytics.com, a collect endpoint accepts any project id, so these hosts are an exfiltration
       // path after an XSS; admitted on the same terms as GA's.
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.googletagmanager.com https://challenges.cloudflare.com" + clarityScript + gsiScript + adsenseScript + preferredSource,
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'" + scriptHosts,
       "style-src 'self' 'unsafe-inline'" + gsiStyle,
       // Supabase is PINNED to our exact project host (not *.supabase.co): connect-src is the
       // main post-XSS exfiltration brake, and a wildcard would let stolen data POST to any
@@ -1527,7 +1534,7 @@ const nextConfig: NextConfig = {
      * which the ISR and the HTML edge cache rule out today — an owner decision, written up in the runbook.
      */
     const cspEvalProbe = [
-      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://challenges.cloudflare.com" + clarityScript + gsiScript + adsenseScript,
+      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'" + scriptHosts,
       "report-to csp-endpoint",
       "report-uri /api/csp-report",
     ].join("; ");

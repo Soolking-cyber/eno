@@ -203,7 +203,13 @@ const openRunde = localFont({
   ],
   variable: "--font-open-runde",
   display: "swap",
-  preload: true,
+  // ⛔ NOT PRELOADED (phone LCP round, 2026-11-30). A font preload is fetched at HIGH from the head, alongside the 44 KB
+  // render-blocking stylesheet: on the 1.6 Mbps / 4x profile the two faces (55 KB) held the stylesheet to 2.2 s and nothing
+  // painted before 2.7-3.0 s. Unpreloaded, a face is requested when the first layout needs it, after the stylesheet: first
+  // paint 2.4 s (live HTML A/B, applied throttling), CLS 0 — `display: swap` + the metric-matched fallbacks below draw the
+  // first frame in the adjusted fallback and swap in place, without moving a line. The cost is that swap on a first visit;
+  // the faces are cached for a year after it.
+  preload: false,
   // next/font puts its own adjusted "openRunde Fallback" (local(Arial)) first and this list after it. Android has no face
   // named Arial for local(), so the swap there fell through to unadjusted Roboto; "openRunde Fallback Android" (globals.css)
   // is Roboto with Open Runde's metrics. Where Arial exists the Arial face still wins. ⛔ After the web face, never before
@@ -571,24 +577,33 @@ export default async function RootLayout({
             this file (see scripts/gen-icons.mjs), and a `<use>` reference is invisible to the
             scanner — it is discovered only when React paints the first icon, which on a cold cache
             is a visible pop-in across the whole header and tab bar at once.
-            ⚠️ `as="image"` and no `crossOrigin` — MEASURED, because a reviewer argued (reasonably)
-            that an external `<use>` fetches in `same-origin` mode, would not match a no-cors image
-            preload, and would therefore download the sprite TWICE. Checked in Resource Timing on the
-            built app: two entries appear, and the second is `initiatorType: "other"` with
-            **transferSize 0** — a cache hit against the 186KB the preload already pulled. One
-            download. Do not "fix" this to `as="fetch"`: that mismatches the real fetch and earns the
-            "preloaded but not used" warning this shape avoids.
+            ⚠️ `as="image"` and no `crossOrigin`. Do not "fix" this to `as="fetch"`: that mismatches the
+            real fetch and earns the "preloaded but not used" warning this shape avoids.
+            ⚠️ BUT NO PRELOAD TYPE IS REUSED BY THE `<use>` FETCH ITSELF (re-measured 2026-11-30, live, CDP):
+            Chrome loads a `<use>` target as an SVG DOCUMENT (DevTools type Other, Low), and the image
+            preload is a different resource — so the only thing the preload buys is the HTTP cache, and
+            only if it FINISHED before the first render asks. When it has not, both download: on live,
+            fast network, 52 KB twice (preload, then the `<use>` fetch at +128 ms); at 1.6 Mbps the
+            preload finished at 1.47 s, the `<use>` fetch had already started at 1.17 s and drew the
+            icons at 5.15 s. (The 2026-08 measurement here saw transferSize 0 on the second entry: the
+            preload had finished first.) A real fix is the critical glyphs inline or a same-document
+            sprite; until then this preload only warms the cache early.
             ⛔ THE CORE FILE ONLY — 27.6 KB gzip of the 39 glyphs the busiest routes paint on
             arrival, NOT the 185 KB of all 243. The single-file version of this was a regression:
             an external <use> target loads at Low priority, so on a 1.6 Mbps phone it finished at
             5.9-7.3s and at 2.2s there were 310 <use> elements with a zero-size box — the tab bar
             was five bare labels while text and photos were fully painted.
-            ⛔ `fetchPriority="high"` IS THE HALF THAT ACTUALLY MATTERS, AND SPLITTING THE FILE
-            WITHOUT IT BARELY MOVED ANYTHING. An external `<use>` target is fetched at Chrome's Low
-            priority, and `as="image"` does not change that — a non-LCP image preload is still Low.
-            Measured on the 1.6 Mbps / 4x-CPU profile: after the split, 27 KB still did not finish
-            until 6,471 ms, because it sat behind ~1.2 MB of higher-priority work. At 200 KB/s the
-            bytes themselves are ~135 ms. The queue was the problem, not the size.
+            ⛔ DEFAULT PRIORITY SINCE 2026-11-30 (phone LCP round), NOT `fetchPriority="high"`. High was
+            right when it went in: the file sat behind ~1.2 MB of higher-priority work (four fonts, High
+            images) and finished at 6,471 ms. That queue is gone (two fonts, ~200 KB of CSS + LCP photos
+            + logos), and the file has doubled (69 glyphs, 51 KB gzip). At High it was the largest request
+            racing the render-blocking stylesheet: on the 1.6 Mbps / 4x profile the 44 KB CSS finished at
+            2.2 s instead of ~1.2 s, so nothing painted before 2.7-3.0 s — and Lighthouse's LCP estimate
+            is the last High request to finish before the paint, i.e. this file. At the default (Low) it
+            still starts from the head, ahead of the JS chunks (Low, requested later), and the server
+            sends it after the CSS and the photos. Measured (live HTML A/B, applied 1.6 Mbps / 4x): it
+            finished at 1.9 s, before the 2.4 s first paint. Re-measure the tab bar's glyphs before
+            raising it again.
             ⚠️ DO NOT ADD A PRELOAD FOR THE DEFERRED FILE. The browser fetches it on demand when a
             glyph from it first renders, which on most pages is never; preloading it "to be safe"
             puts the whole 185 KB back on the critical path and undoes this entirely.
@@ -600,7 +615,7 @@ export default async function RootLayout({
             is not part of the path, so the file always answers, while a changed query is a new
             browser cache key. (Three surfaces disagreed about this URL mid-change and a reviewer
             caught it — gen-icons.mjs is the source of truth.) */}
-        <link rel="preload" as="image" type="image/svg+xml" href={ICON_SPRITE_CORE} fetchPriority="high" />
+        <link rel="preload" as="image" type="image/svg+xml" href={ICON_SPRITE_CORE} />
         {/* Supabase preconnect REMOVED (perf Phase 1, measured): every above-the-fold
             image is served through same-origin /_next/image (the optimizer fetches
             Supabase server-side), auth is lazy and realtime is authed-only — nothing
