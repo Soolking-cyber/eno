@@ -34,14 +34,15 @@ export const GET = route({ auth: 'cron' }, async ({ req }) => {
       body: JSON.stringify(sheetQuery()),
       signal: AbortSignal.timeout(20_000),
     })
-    if (!res.ok) return Response.json({ ok: false, error: 'sheet_http', status: res.status }, { status: 502 })
+    // Existing contract codes (src/lib/api/errors.ts): the sheet's HTTP status rides beside the code.
+    if (!res.ok) return Response.json({ ok: false, error: 'fetch_failed', status: res.status }, { status: 502 })
     json = await res.json()
   } catch (err) {
     logError(err, { job: 'coffee-prices', step: 'sheet fetch' })
-    return Response.json({ ok: false, error: 'sheet_unreachable' }, { status: 502 })
+    return Response.json({ ok: false, error: 'fetch_failed' }, { status: 502 })
   }
   const rows = parseSheet(json)
-  if (!rows) return Response.json({ ok: false, error: 'sheet_unrecognised' }, { status: 502 })
+  if (!rows) return Response.json({ ok: false, error: 'source_failure' }, { status: 502 })
 
   const lots = await db.listing.findMany({
     // The marketplace scope wraps the predicate (edition-lint rule A: never spread beside a sellerId).
@@ -65,7 +66,7 @@ export const GET = route({ auth: 'cron' }, async ({ req }) => {
       results.push(r.ok ? { listingId: item.listingId, ok: true, from: item.from, to: item.to } : { listingId: item.listingId, ok: false, error: r.error })
       if (!r.ok) logError(new Error(`coffee-prices: update refused (${r.error})`), { job: 'coffee-prices', listingId: item.listingId, detail: r.detail })
     } catch (err) {
-      results.push({ listingId: item.listingId, ok: false, error: 'threw' })
+      results.push({ listingId: item.listingId, ok: false, error: 'internal_error' })
       logError(err, { job: 'coffee-prices', listingId: item.listingId })
     }
   }

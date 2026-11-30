@@ -114,7 +114,7 @@ describe('the daily coffee price sync', () => {
     const res = await call()
     expect(res.status).toBe(500)
     expect(h.updates).toHaveLength(15)
-    expect((await res.json()).updated).toContainEqual({ listingId: S18, ok: false, error: 'threw' })
+    expect((await res.json()).updated).toContainEqual({ listingId: S18, ok: false, error: 'internal_error' })
   })
 
   it('refuses without the cron secret', async () => {
