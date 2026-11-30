@@ -24,6 +24,7 @@ vi.mock('@/lib/lang-alternates', async (importOriginal) => {
 })
 const { HOME_DESCRIPTION_VI, HOME_ROBOTS, HOME_TITLE_VI, homeMetadata, homeWebPageJsonLd } = await import('./home-metadata')
 const { SITE_TITLE } = await import('@/lib/site-title')
+const { MARKETPLACE_DESCRIPTION } = await import('@/lib/site-identity')
 afterEach(() => { edition.services = false; pilot.on = false; vi.unstubAllEnvs() })
 
 /** SEO wave B, V2 — copy sheet CS-3 V2-1 / V2-2 (approved by the owner 2026-10-01), verbatim. */
@@ -98,14 +99,28 @@ describe('homeMetadata under the /vi pilot (V3b, lists on)', () => {
 describe('homeWebPageJsonLd', () => {
   it('the marketplace home is a WebPage in the variant\'s language, named by its title, inside the site and about eno', () => {
     vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://eno.vn')
-    expect(homeWebPageJsonLd('en')).toEqual({
+    expect(homeWebPageJsonLd('en', new Date('2026-11-30T03:00:00Z'))).toEqual({
       '@context': 'https://schema.org', '@type': 'WebPage', '@id': 'https://eno.vn/#webpage', url: 'https://eno.vn/',
-      name: SITE_TITLE, inLanguage: 'en', isPartOf: { '@id': 'https://eno.vn/#website' }, about: { '@id': 'https://eno.vn/#organization' },
+      name: SITE_TITLE, inLanguage: 'en', description: MARKETPLACE_DESCRIPTION, dateModified: '2026-11-30T03:00:00.000Z',
+      isPartOf: { '@id': 'https://eno.vn/#website' }, about: { '@id': 'https://eno.vn/#organization' },
       breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://eno.vn/' }] },
     })
     expect(homeWebPageJsonLd('vi')).toMatchObject({ name: HOME_TITLE_VI, inLanguage: 'vi', url: 'https://eno.vn/' })
     // The name is the title the variant shows: homeMetadata sets one only on vi, else the layout's SITE_TITLE stands.
     expect(homeWebPageJsonLd('vi').name).toBe(homeMetadata('vi').title)
+  })
+  it('says what the page is in the variant\'s own meta description, and when it was rendered — never a guessed publish date', () => {
+    vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://eno.vn')
+    expect(homeWebPageJsonLd('vi').description).toBe(homeMetadata('vi').description)
+    expect(homeWebPageJsonLd('vi').description).toBe(HOME_DESCRIPTION_VI)
+    // The English home sets no description of its own: the layout's default (MARKETPLACE_DESCRIPTION) is its meta description.
+    expect(homeMetadata('en').description).toBeUndefined()
+    expect(homeWebPageJsonLd('en').description).toBe(MARKETPLACE_DESCRIPTION)
+    const before = Date.now()
+    const at = Date.parse(homeWebPageJsonLd('en').dateModified as string)
+    expect(at).toBeGreaterThanOrEqual(before - 1000)
+    expect(at).toBeLessThanOrEqual(Date.now())
+    expect(homeWebPageJsonLd('en')).not.toHaveProperty('datePublished')
   })
   it('the home page carries its breadcrumb trail (one step: itself), in the variant\'s language, at its own url', () => {
     vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://eno.vn')

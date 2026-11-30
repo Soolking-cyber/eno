@@ -23,7 +23,7 @@ import { STORE_OS_HEAD_JS } from "@/lib/app-store-links";
 import { SESSION_COOKIE_NAME_JS } from "@/lib/supabase/session-cookie";
 import { MARKETPLACE_TAGLINE, SITE_TITLE } from "@/lib/site-title";
 // The Organization/WebSite JSON-LD's entity fields (@id, sameAs, legalName…) — see that block below.
-import { marketplaceOrganizationFields, ogLocaleFor, organizationAliasNode, organizationBrandFields, ORGANIZATION_TYPE, organizationId, POSTING_IS_FREE, registeredOperatorFields, SHARE_CARD, SHARE_CARD_ALT, toE164VN, websiteId } from "@/lib/site-identity";
+import { marketplaceOrganizationFields, ogLocaleFor, organizationAliasNode, organizationBrandFields, ORGANIZATION_TYPE, organizationId, MARKETPLACE_DESCRIPTION, POSTING_IS_FREE, registeredOperatorFields, SHARE_CARD, SHARE_CARD_ALT, toE164VN, websiteId } from "@/lib/site-identity";
 // The content-hashed sprite URL, from the generated shim — never a literal here, or a glyph edit
 // would preload a file that no longer exists while every icon silently fetched the new one.
 import { ICON_SPRITE_CORE } from "@/components/ui/icons";
@@ -52,6 +52,36 @@ const SITE_ORIGIN = process.env.NEXT_PUBLIC_APP_URL || "https://eno.vn";
 
 /** The operator's phone as the Organization JSON-LD states it: E.164, or null (see toE164VN). */
 const ORG_TELEPHONE = toE164VN(COMPANY.phone);
+
+/* The Organization's own description: category SCOPE that has stock, plus two facts that hold whatever the shelf holds
+   ("trusted" over a shelf mostly linked from partner portals was a claim, not a description, and came out on 2026-09-27,
+   with motorbikes and moving sales while those had 0 live listings; motorbikes are back since the moto partners, 2026-11-22,
+   and MARKETPLACE_DESCRIPTION — the meta description, WebSite and home WebPage sentence — names them). "Free" follows
+   POSTING_IS_FREE, which cites the legal clauses it rests on. The services branch is the aliased constant, never a literal
+   (the JSON-LD block says why). The Organization node AND its plain-typed alias carry it (organizationAliasNode). */
+const ORG_DESCRIPTION = IS_SERVICES
+  ? SERVICES_SITE_DESCRIPTION
+  : `${SITE_NAME} is a classifieds marketplace for expats, internationals and locals in Vietnam — rentals, jobs, furniture, electronics and more.${POSTING_IS_FREE ? " Browsing and posting are currently free." : ""} Sellers who post here carry a public trust score or, for official partners, a partner badge, and there are no payments on the platform.`;
+
+/** The support contact, as the Organization node and its alias both state it — only behind OPERATOR_REGISTERED (the node says why). */
+const ORG_CONTACT_POINT = OPERATOR_REGISTERED
+  ? [{
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: COMPANY.email,
+      ...(ORG_TELEPHONE ? { telephone: ORG_TELEPHONE } : {}),
+      areaServed: "VN",
+      availableLanguage: ["vi", "en"],
+    }]
+  : null;
+
+/** What the plain-typed alias repeats from the node: the same description, founding date and contact (organizationAliasNode). */
+const ORG_FOUNDING_DATE = (registeredOperatorFields(COMPANY) as { foundingDate?: string }).foundingDate;
+const ORG_ALIAS_DETAILS = {
+  description: ORG_DESCRIPTION,
+  ...(ORG_FOUNDING_DATE ? { foundingDate: ORG_FOUNDING_DATE } : {}),
+  ...(ORG_CONTACT_POINT ? { contactPoint: ORG_CONTACT_POINT } : {}),
+};
 
 // The pre-paint `os-ios` / `os-android` class (the phone's own store): STORE_OS_HEAD_JS in src/lib/app-store-links.ts.
 
@@ -237,9 +267,7 @@ const OG_IMAGE = { ...SHARE_CARD, alt: SHARE_CARD_ALT };
  * ⛔ 160 CHARACTERS AT MOST, SO THE REPORT SENTENCE STAYS ON THE CATEGORY PAGES, NOT HERE (owner 2026-11-17, "ok … go", after
  * Framer's AEO check "Meta description (50–160 chars)" and search snippets cutting at ~155): this was 210. layout-description.test.ts.
  */
-const SITE_DESCRIPTION = IS_SERVICES
-  ? SERVICES_SITE_DESCRIPTION
-  : `${SITE_NAME} is a ${POSTING_IS_FREE ? "free " : ""}classifieds marketplace in Vietnam for expats and locals: homes and rooms for rent, cars and motorbikes, jobs and used goods.`;
+const SITE_DESCRIPTION = IS_SERVICES ? SERVICES_SITE_DESCRIPTION : MARKETPLACE_DESCRIPTION;
 
 /** The short form, for the OG and Twitter cards. */
 const SITE_TAGLINE = IS_SERVICES ? SERVICES_SITE_TAGLINE : MARKETPLACE_TAGLINE;
@@ -635,15 +663,9 @@ export default async function RootLayout({
                  this JSON-LD copy was left behind. (2) STALE: it advertised trip planning, which
                  the owner dropped on 2026-08-01 — the constant's own header records that. One
                  source for the sitewide self-description means the next such change lands once. */
-              /* ⚠️ THE MARKETPLACE SENTENCE NO LONGER NAMES MOTORBIKES OR MOVING SALES: both were 0
-                 live listings on 2026-09-27 (and "trusted" over a shelf that is mostly linked from
-                 partner portals was a claim, not a description). What stays is category SCOPE that
-                 has stock, plus two facts that hold whatever the shelf holds. "Free" follows
-                 POSTING_IS_FREE, which cites the legal clauses it rests on. */
-              description: IS_SERVICES
-                ? SERVICES_SITE_DESCRIPTION
-                : `${SITE_NAME} is a classifieds marketplace for expats, internationals and locals in Vietnam — rentals, jobs, furniture, electronics and more.${POSTING_IS_FREE ? " Browsing and posting are currently free." : ""} Sellers who post here carry a public trust score or, for official partners, a partner badge, and there are no payments on the platform.`,
-              /* legalName + registration number: behind the operator's OWN `registered` flag, the same
+              /* Why this sentence and nothing more: ORG_DESCRIPTION, above. */
+              description: ORG_DESCRIPTION,
+              /* legalName + registration number + foundingDate (the ERC's issue date): behind the operator's OWN `registered` flag, the same
                  gate as the address below and for the same reason (site-identity.ts). */
               ...registeredOperatorFields(COMPANY),
               /* ⛔ GATED ON OPERATOR_REGISTERED, AND THAT GATE IS THE WHOLE POINT. COMPANY is
@@ -672,14 +694,7 @@ export default async function RootLayout({
                   streetAddress: COMPANY.address,
                   addressCountry: "VN",
                 },
-                contactPoint: [{
-                  "@type": "ContactPoint",
-                  contactType: "customer support",
-                  email: COMPANY.email,
-                  ...(ORG_TELEPHONE ? { telephone: ORG_TELEPHONE } : {}),
-                  areaServed: "VN",
-                  availableLanguage: ["vi", "en"],
-                }],
+                ...(ORG_CONTACT_POINT ? { contactPoint: ORG_CONTACT_POINT } : {}),
               } : {}),
             }).replace(/</g, "\\u003c"),
           }}
@@ -688,7 +703,7 @@ export default async function RootLayout({
         {!IS_SERVICES && (
           <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationAliasNode(SITE_ORIGIN)).replace(/</g, "\\u003c") }}
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationAliasNode(SITE_ORIGIN, ORG_ALIAS_DETAILS)).replace(/</g, "\\u003c") }}
           />
         )}
         {/* WebSite entity + SearchAction → eligible for Google's sitelinks search box. Target is the
@@ -705,6 +720,8 @@ export default async function RootLayout({
               ...(IS_SERVICES ? {} : { "@id": websiteId(SITE_ORIGIN), publisher: { "@id": organizationId(SITE_ORIGIN) } }),
               name: SITE_NAME,
               url: SITE_ORIGIN,
+              /* The site's own sentence, the default meta description (Geordy 2026-11-30: "WebSite · Description" missing). */
+              description: SITE_DESCRIPTION,
               potentialAction: {
                 "@type": "SearchAction",
                 target: {

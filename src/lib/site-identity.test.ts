@@ -6,6 +6,7 @@ import {
   ENTITY_PROFILES,
   marketplaceOrganizationFields,
   ORGANIZATION_TYPE,
+  isoFromCertificateDate,
   organizationAliasNode,
   organizationId,
   registeredOperatorFields,
@@ -84,7 +85,17 @@ describe('organizationAliasNode', () => {
   it('the layout emits it after the main node, on the marketplace only', () => {
     const src = readFileSync(join(__dirname, '../app/[lang]/layout.tsx'), 'utf8')
     expect(src).toContain('...organizationBrandFields(SITE_ORIGIN),')
-    expect(src).toMatch(/\{!IS_SERVICES && \(\s*<script\s+type="application\/ld\+json"\s+dangerouslySetInnerHTML=\{\{ __html: JSON\.stringify\(organizationAliasNode\(SITE_ORIGIN\)\)/)
+    expect(src).toMatch(/\{!IS_SERVICES && \(\s*<script\s+type="application\/ld\+json"\s+dangerouslySetInnerHTML=\{\{ __html: JSON\.stringify\(organizationAliasNode\(SITE_ORIGIN, ORG_ALIAS_DETAILS\)\)/)
+  })
+  it('repeats the node\'s description, founding date and contact when given them — the same constants the node spreads (Geordy 2026-11-30)', () => {
+    const contactPoint = [{ '@type': 'ContactPoint', contactType: 'customer support', email: 'support@eno.vn' }]
+    const n = organizationAliasNode('https://eno.vn', { description: 'D', foundingDate: '2026-08-14', contactPoint })
+    expect(n).toMatchObject({ '@type': 'Organization', '@id': organizationId('https://eno.vn'), description: 'D', foundingDate: '2026-08-14', contactPoint })
+    const src = readFileSync(join(__dirname, '../app/[lang]/layout.tsx'), 'utf8')
+    // One constant each, read by both the OnlineBusiness node and the alias: the two can never disagree.
+    expect(src).toContain('description: ORG_DESCRIPTION,')
+    expect(src).toContain('...(ORG_CONTACT_POINT ? { contactPoint: ORG_CONTACT_POINT } : {}),')
+    expect(src.match(/ORG_CONTACT_POINT \? \{ contactPoint: ORG_CONTACT_POINT \}/g)).toHaveLength(2)
   })
 })
 
@@ -124,7 +135,25 @@ describe('registeredOperatorFields', () => {
     expect(f).toEqual({
       legalName: op.name,
       identifier: { '@type': 'PropertyValue', propertyID: expect.any(String), value: op.erc },
+      foundingDate: isoFromCertificateDate(op.ercIssued),
     })
+    // Công ty TNHH ENO's ERC was issued 14/08/2026 (site-legal.ts, transcribed from the certificate).
+    expect(registeredOperatorFields(OPERATORS.marketplace)).toMatchObject({ foundingDate: '2026-08-14' })
+  })
+
+  it('⛔ leaves foundingDate out when the issue date is missing or not a real dd/mm/yyyy date', () => {
+    expect(registeredOperatorFields({ registered: true, name: 'X', erc: '1' })).not.toHaveProperty('foundingDate')
+    expect(registeredOperatorFields({ registered: true, name: 'X', erc: '1', ercIssued: 'đang cập nhật' })).not.toHaveProperty('foundingDate')
+  })
+})
+
+describe('isoFromCertificateDate', () => {
+  it('turns the certificate\'s dd/mm/yyyy into ISO and refuses anything else', () => {
+    expect(isoFromCertificateDate('14/08/2026')).toBe('2026-08-14')
+    expect(isoFromCertificateDate(' 01/12/2025 ')).toBe('2025-12-01')
+    expect(isoFromCertificateDate('31/02/2026')).toBeNull()
+    expect(isoFromCertificateDate('2026-08-14')).toBeNull()
+    expect(isoFromCertificateDate('Đang đăng ký')).toBeNull()
   })
 })
 
@@ -202,10 +231,17 @@ describe('root layout JSON-LD wiring', () => {
     expect(src.split('...(ORG_TELEPHONE ? { telephone: ORG_TELEPHONE } : {})')).toHaveLength(3)
     // The certificate's local form never reaches the markup.
     expect(src).not.toMatch(/telephone:\s*COMPANY\.phone/)
-    // Both phones sit inside the registered-operator gate, after it opens and before the address.
+    // Both phones sit inside a registered-operator gate: the contactPoint's in ORG_CONTACT_POINT's own (one constant, shared
+    // with the plain-Organization alias since 2026-11-30), the top-level one inside the node's, after it opens.
+    const contactGate = src.indexOf('const ORG_CONTACT_POINT = OPERATOR_REGISTERED')
+    expect(contactGate).toBeGreaterThan(-1)
+    const contactEnd = src.indexOf(': null;', contactGate)
+    const first = src.indexOf('...(ORG_TELEPHONE ?')
+    expect(first).toBeGreaterThan(contactGate)
+    expect(first).toBeLessThan(contactEnd)
     const gate = src.indexOf('...(OPERATOR_REGISTERED ? {')
     expect(gate).toBeGreaterThan(-1)
-    expect(src.indexOf('...(ORG_TELEPHONE ?')).toBeGreaterThan(gate)
+    expect(src.indexOf('...(ORG_TELEPHONE ?', contactEnd)).toBeGreaterThan(gate)
     // No taxID key until the owner confirms the MST number (the comments may name it).
     expect(src).not.toMatch(/["']?taxID["']?\s*:/)
   })

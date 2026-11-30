@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { langAlternatesFor } from '@/lib/lang-alternates'
-import { POSTING_IS_FREE, organizationId, pageShare, siteOrigin, websiteId } from '@/lib/site-identity'
+import { MARKETPLACE_DESCRIPTION, POSTING_IS_FREE, organizationId, pageShare, siteOrigin, websiteId } from '@/lib/site-identity'
 import { HOME_SHARE_DESCRIPTION, HOME_SHARE_TITLE, SITE_TITLE } from '@/lib/site-title'
 import { X_SITE } from '@/lib/socials'
 
@@ -95,7 +95,7 @@ export function homeMetadata(lang: string): Metadata {
  * shows (homeMetadata's rule: Vietnamese only on the marketplace's vi variant), its url the canonical. It points at the
  * layout's WebSite and Organization nodes by @id on the marketplace, where those carry one (layout.tsx).
  */
-export function homeWebPageJsonLd(lang: string): Record<string, unknown> {
+export function homeWebPageJsonLd(lang: string, renderedAt: Date = new Date()): Record<string, unknown> {
   const origin = siteOrigin().replace(/\/+$/, '')
   const vi = !IS_SERVICES && lang === 'vi'
   // Under the /vi pilot each variant has its own canonical, so each is its own page: the @id follows the url. `href`
@@ -108,6 +108,13 @@ export function homeWebPageJsonLd(lang: string): Record<string, unknown> {
     url,
     name: vi ? HOME_TITLE_VI : SITE_TITLE,
     inLanguage: lang === 'vi' ? 'vi' : 'en',
+    // Marketplace only; eno.forum's node stays as it was (Geordy 2026-11-30: "WebPage · Description / Last updated" missing).
+    // description: the variant's own meta description, word for word — the layout's default on the English home,
+    // HOME_DESCRIPTION_VI on /vi. dateModified: when THIS HTML was generated. Its rows are the newest listings at that moment,
+    // and ISR regenerates it on the first request after each 6-hour window (page.tsx `revalidate`) — a hot page, so about
+    // that often — so the stamp is when the page's content was last refreshed, not a claim about any one listing.
+    // ⛔ No datePublished: no launch date for the site is recorded anywhere we can cite, and a guessed one is a claim.
+    ...(IS_SERVICES ? {} : { description: vi ? HOME_DESCRIPTION_VI : MARKETPLACE_DESCRIPTION, dateModified: renderedAt.toISOString() }),
     ...(IS_SERVICES ? {} : { isPartOf: { '@id': websiteId(origin) }, about: { '@id': organizationId(origin) } }),
     // The page's place in the site (owner 2026-11-22, an audit's "Add breadcrumbs + BreadcrumbList JSON-LD" on the home page): the home
     // page is the trail's first and only step. Nested here rather than a script of its own, so it adds a few hundred bytes, not a node.

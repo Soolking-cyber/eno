@@ -30,6 +30,12 @@ import type { LegalOperator } from '@/lib/site-legal'
 export const POSTING_IS_FREE = true
 
 /**
+ * The site's own one-sentence description on eno.vn: the default <meta name="description"> (the layout's, so the home page's
+ * English one), the WebSite node's and the home WebPage node's. ⛔ 50–160 characters (owner 2026-11-17; layout-description.test.ts).
+ */
+export const MARKETPLACE_DESCRIPTION = `${SITE_NAME} is a ${POSTING_IS_FREE ? 'free ' : ''}classifieds marketplace in Vietnam for expats and locals: homes and rooms for rent, cars and motorbikes, jobs and used goods.`
+
+/**
  * This deployment's origin — same derivation as src/app/llms.txt/route.ts and robots.txt/route.ts:
  * NEXT_PUBLIC_APP_URL, which next.config.ts asserts matches the edition, with an edition-correct
  * fallback. A function, not a constant, so a test can stub the env and see the change.
@@ -179,10 +185,17 @@ export function organizationBrandFields(origin: string) {
  * ⚠️ MARKETPLACE ONLY, as the @id and sameAs are (the layout says why); eno.forum's node is plain Organization already.
  * Name, url and logo come from organizationBrandFields, which the layout node spreads too.
  */
-export function organizationAliasNode(origin: string) {
+export function organizationAliasNode(origin: string, details: OrganizationAliasDetails = {}) {
   const { '@id': id, sameAs } = marketplaceOrganizationFields(origin)
-  return { '@context': 'https://schema.org', '@type': 'Organization', '@id': id, ...organizationBrandFields(origin), sameAs }
+  return { '@context': 'https://schema.org', '@type': 'Organization', '@id': id, ...organizationBrandFields(origin), ...details, sameAs }
 }
+
+/**
+ * What the alias repeats from the layout node besides name, url and logo (2026-11-30, Geordy's AI-readiness check: "Organization is
+ * missing Description, Contact info, Founding date" — it read this block, not the OnlineBusiness one beside it). The layout passes the
+ * SAME values its main node carries, so a reader that merges the two by @id sees one entity, never two that disagree.
+ */
+export type OrganizationAliasDetails = { description?: string; foundingDate?: string; contactPoint?: unknown }
 
 
 /**
@@ -216,12 +229,27 @@ export function marketplacePriceOffer(origin: string) {
  * the 2020 Enterprise Law, but the certificate is what src/lib/site-legal.ts transcribes, so that is
  * what is claimed.
  */
-export function registeredOperatorFields(op: Pick<LegalOperator, 'registered' | 'name' | 'erc'>) {
+export function registeredOperatorFields(op: Pick<LegalOperator, 'registered' | 'name' | 'erc'> & Partial<Pick<LegalOperator, 'ercIssued'>>) {
   if (!op.registered) return {}
+  const founded = op.ercIssued ? isoFromCertificateDate(op.ercIssued) : null
   return {
     legalName: op.name,
     identifier: { '@type': 'PropertyValue', propertyID: 'VN business registration number (mã số doanh nghiệp)', value: op.erc },
+    // The company came into being the day its ERC was first issued (Enterprise Law 2020, Art. 30): 14/08/2026, the first and
+    // so far only certificate (site-legal.ts). ⚠️ If an AMENDED certificate ever replaces ercIssued (đăng ký thay đổi), the
+    // founding date does not move: keep the first-registration date here (site-identity.test.ts pins 2026-08-14 so the edit
+    // cannot slip by). Left out, never guessed, when the string is not a dd/mm/yyyy date.
+    ...(founded ? { foundingDate: founded } : {}),
   }
+}
+
+/** '14/08/2026' (the certificate's own form, site-legal.ts ercIssued) → '2026-08-14'; null for anything that is not a real date. */
+export function isoFromCertificateDate(s: string): string | null {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s.trim())
+  if (!m) return null
+  const iso = `${m[3]}-${m[2]}-${m[1]}`
+  const d = new Date(`${iso}T00:00:00Z`)
+  return Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== iso ? null : iso
 }
 
 /**
