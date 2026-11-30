@@ -75,6 +75,15 @@
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
 
+        <!-- The AdMob app ID for the Google Mobile Ads SDK, which this app carries ONLY for Google's WebView API for Ads
+             (owner, 2026-11-30: the website's AdSense slots in the app; MainActivity.installAds registers the main web view).
+             ⛔ Never a literal here: the value is the ENO_ADMOB_APP_ID gradle property (default in gradle.properties;
+             app/build.gradle admobAppId), and any build whose value is malformed fails before it compiles — the SDK's
+             init provider would otherwise throw at launch. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

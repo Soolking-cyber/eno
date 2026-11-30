@@ -1,6 +1,7 @@
 import UIKit
 import WebKit
 import Capacitor
+import GoogleMobileAds
 
 /// Self-healing WebView shell for the REMOTE-SERVER build (the app loads https://eno.vn live).
 ///
@@ -75,9 +76,77 @@ class MainViewController: CAPBridgeViewController {
     /// ⚠️ The navigation filter is installed here too (it was in viewDidLoad until 1.1): this runs before loadWebView,
     /// so Capacitor's FIRST load already passes through it — which the age gate needs to hold that load.
     override func capacitorDidLoad() {
+        installMessageGate()
         bridge?.registerPluginInstance(EnoSignInPlugin())
         installNavigationFailureFilter()
         installShell()
+        installAds()
+    }
+
+    /// True once Capacitor's `bridge` handler sits behind AppMessageGate. installAds refuses to run without it.
+    private var messageGateInstalled = false
+
+    /// ⛔ AN AD MUST NEVER REACH A NATIVE PLUGIN (1.4, with the ads). WebKit exposes every script message handler to EVERY
+    /// frame of the page — cross-origin iframes included — and Capacitor's `bridge` handler (WebViewDelegationHandler,
+    /// @capacitor/ios 8.4.3) checks neither the frame nor its origin: any script in an AdSense / SafeFrame iframe could post
+    /// `{type:'message', pluginId:'Browser', methodName:'open', …}` and open a page, write Preferences, or call EnoSignIn.
+    /// So the handler is swapped for GatedBridgeHandler, which forwards only what AppMessageGate.allowsBridge lets through
+    /// to Capacitor's own handler — the same object, so plugin calls, callbacks and Capacitor's cleanUp (it removes the
+    /// handler by NAME, which removes the proxy) are unchanged.
+    /// ⚠️ FIRST in capacitorDidLoad, before any page exists (nothing can have posted yet), and before installAds, which
+    /// refuses to run if this did not install: no gate, no ads.
+    /// ⚠️ "bridge" is WebViewDelegationHandler's private `handlerName`; native-voice-capability.test.ts pins it.
+    private func installMessageGate() {
+        AppMessageGate.localOrigin = bridge?.config.localURL
+        guard let ucc = webView?.configuration.userContentController,
+              let capacitorHandler = (bridge as? CapacitorBridge)?.webViewDelegationHandler else {
+            NSLog("⚡️  Message gate NOT installed: no WebView or Capacitor handler — the bridge answers every frame, so no ads")
+            return
+        }
+        ucc.removeScriptMessageHandler(forName: "bridge")
+        ucc.add(GatedBridgeHandler(capacitorHandler), name: "bridge")
+        messageGateInstalled = true
+    }
+
+    /// Google's settings for an ads web view (developers.google.com/admob/ios/browser/webview/api-for-ads): `playsinline`
+    /// video plays inline, `autoplay` video starts on its own. ⚠️ BOTH ARE ALREADY CAPACITOR'S DEFAULTS (CAPBridgeViewController
+    /// .webViewConfiguration, @capacitor/ios 8.4.3, on every build since the first), so today this changes nothing on screen —
+    /// the site's own autoplaying videos (card-video, the teacher strip) have played this way all along. They are set again
+    /// here only so a Capacitor upgrade cannot drop them unseen. Applies to the ONE web view Capacitor builds from it.
+    override func webViewConfiguration(for instanceConfiguration: InstanceConfiguration) -> WKWebViewConfiguration {
+        let configuration = super.webViewConfiguration(for: instanceConfiguration)
+        configuration.allowsInlineMediaPlayback = true
+        configuration.mediaTypesRequiringUserActionForPlayback = []
+        return configuration
+    }
+
+    /// ⛔ THE WEBSITE'S ADS, THROUGH GOOGLE'S WEBVIEW API FOR ADS — FOR THIS ONE WEB VIEW (1.4; owner, 2026-11-30: "ios and
+    /// android apps next they should show ads too" → the website's own AdSense slots, non-personalised, NO tracking prompt).
+    /// AdSense allows its ads inside an app's web view only when the app carries the Google Mobile Ads SDK and registers that
+    /// web view. The site draws its slots only for a user agent carrying `EnoAds/1` (capacitor.config.ts appendUserAgent;
+    /// src/lib/adsense.ts APP_ADS_UA_RE), so this registration and that token travel together
+    /// (native-voice-capability.test.ts holds them).
+    ///
+    /// ⚠️ HERE, BEFORE THE FIRST LOAD, like the shell: Google asks for it "as early as possible", and what the SDK adds to the
+    /// web view's user content controller reaches the first document only if it is there before that document starts.
+    /// ⛔ BEHIND THE MESSAGE GATE (installMessageGate): an ad frame may talk to Google's SDK, which is what registration is
+    /// for, but never to Capacitor or the shell. Google's own handlers are deliberately NOT gated — ad frames are their callers.
+    /// ⛔ ONLY `webView`, Capacitor's: the app builds no other WKWebView (sign-in uses ASWebAuthenticationSession, outside
+    /// links leave for Safari), and one added later is not registered — the site's sheets ask for no ad.
+    /// ⛔ No App Tracking Transparency and no NSUserTrackingUsageDescription (owner): the site forces Advertising consent off
+    /// in the app (src/lib/consent.ts isNativeContext), so the AdSense tag asks for non-personalised ads only.
+    /// ⚠️ The AdMob app id is Info.plist GADApplicationIdentifier = the App target's ENO_ADMOB_APP_ID build setting, and the
+    /// "Check AdMob app ID" build phase fails ANY build without a well-formed one. ⛔ No runtime check here, because none could
+    /// run: with the SDK linked, a build whose GADApplicationIdentifier is empty dies at launch (SIGSEGV, measured on the
+    /// iOS 26.5 simulator, 2026-11-30) before this controller had logged a line — a guard here was never reached.
+    private func installAds() {
+        guard let wv = webView else { return }
+        guard messageGateInstalled else {
+            NSLog("⚡️  Ads NOT installed: the message gate is not in place (an ad frame could reach the plugins)")
+            return
+        }
+        MobileAds.shared.start(completionHandler: nil)
+        MobileAds.shared.register(wv)
     }
 
     /// Before the first load, like the filter: the first document must already see `__enoShell`, and WebKit reads the menu
@@ -417,6 +486,8 @@ extension MainViewController: WKScriptMessageHandler {
         // a previous pull (bridge latency on a rapid double-pull) can never retract a newer pull's
         // spinner. In remote-server mode the web is always the latest deploy, so it always sends
         // {gen}; a malformed/absent payload is ignored and the 12s ceiling is the sole fallback.
+        // ⛔ The app's own top-level page only (AppMessageGate): an ad or an embed must not retract the spinner.
+        guard AppMessageGate.allowsApp(message) else { return }
         if message.name == "enoRefreshDone", let gen = (message.body as? [String: Any])?["gen"] as? Int {
             endRefresh(generation: gen)
         }
@@ -433,6 +504,70 @@ private final class WeakScriptMessageHandler: NSObject, WKScriptMessageHandler {
     }
 }
 
+
+// MARK: - Which frames may message native code
+
+/// ⛔ ONE RULE FOR EVERY SCRIPT MESSAGE HANDLER THIS APP INSTALLS — Capacitor's `bridge` (GatedBridgeHandler), the shell's
+/// five (EnoShell) and `enoRefreshDone` — because WebKit hands each of them messages from EVERY frame, cross-origin ad
+/// iframes included (1.4 shows AdSense in this web view).
+///
+/// THE RULE: the MAIN frame only, and only when its security origin is the app's own:
+///   · allowsApp — https://eno.vn or https://www.eno.vn, default port (NavigationFailureFilter.appHosts; a DEBUG build
+///     launched with ENO_DEV_HOST adds localhost for the simulator preview). For the shell and enoRefreshDone.
+///   · allowsBridge — that, or Capacitor's own local origin (bridge.config.localURL = capacitor://localhost), because the
+///     bundled offline page (error.html) and the local shell (index.html) read Preferences and App.getLaunchUrl over the
+///     bridge from there. Only the bundle is served on that scheme, and only as a top-level page.
+///
+/// ⚠️ NO SUBFRAME AT ALL, NOT EVEN A SAME-ORIGIN eno.vn ONE — and nothing of ours needs one. Every native call the site makes
+/// starts in the top document: Capacitor's JS (native-bridge.js, the plugin headers, nativePromise) and the shell's
+/// `__enoShell` are document-start scripts injected forMainFrameOnly, so a subframe has neither; and the app's own iframes —
+/// the page sheet (app-sheet-host.tsx) and the voice guide (concierge-frame.tsx) — talk to their parent with DOM events and
+/// window.postMessage, and the parent's code makes the native call. (Read 2026-11-30; a frame that ever needs native code
+/// directly should go through its parent the same way, not widen this.)
+/// ⚠️ Google Mobile Ads' own handlers are NOT gated: ad frames are exactly who they exist for, and they reach only the SDK.
+enum AppMessageGate {
+    /// Capacitor's local origin, from bridge.config.localURL (MainViewController.installMessageGate).
+    static var localOrigin: URL?
+
+    static func allowsApp(_ message: WKScriptMessage) -> Bool {
+        let frame = message.frameInfo
+        guard frame.isMainFrame else { return false }
+        let origin = frame.securityOrigin
+        let host = origin.host.lowercased()
+        guard NavigationFailureFilter.appHosts.contains(host) else { return false }
+        #if DEBUG
+        if host == "localhost" { return true } // only in appHosts for a DEBUG launch with ENO_DEV_HOST (a local preview)
+        #endif
+        return origin.protocol.lowercased() == "https" && (origin.port == 0 || origin.port == 443)
+    }
+
+    static func allowsBridge(_ message: WKScriptMessage) -> Bool {
+        if allowsApp(message) { return true }
+        guard message.frameInfo.isMainFrame, let local = localOrigin,
+              let scheme = local.scheme?.lowercased(), let host = local.host?.lowercased() else { return false }
+        let origin = message.frameInfo.securityOrigin
+        return origin.protocol.lowercased() == scheme && origin.host.lowercased() == host
+    }
+
+    static func refused(_ message: WKScriptMessage) {
+        #if DEBUG
+        let o = message.frameInfo.securityOrigin
+        NSLog("⚡️  Message gate refused '%@' from %@://%@:%d (main frame: %d)", message.name, o.protocol, o.host, o.port,
+              message.frameInfo.isMainFrame ? 1 : 0)
+        #endif
+    }
+}
+
+/// Capacitor's `bridge` handler behind AppMessageGate.allowsBridge. Holds it WEAKLY: the CapacitorBridge owns it (its
+/// `webViewDelegationHandler`), and the user content controller holds this proxy strongly.
+private final class GatedBridgeHandler: NSObject, WKScriptMessageHandler {
+    private weak var inner: WKScriptMessageHandler?
+    init(_ inner: WKScriptMessageHandler) { self.inner = inner }
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard AppMessageGate.allowsBridge(message) else { AppMessageGate.refused(message); return }
+        inner?.userContentController(userContentController, didReceive: message)
+    }
+}
 
 // MARK: - Benign navigation failures
 

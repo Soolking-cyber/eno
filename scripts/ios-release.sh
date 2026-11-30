@@ -145,10 +145,15 @@ LOADS=$(find "$APP" -maxdepth 1 -type f \( -name App -o -name 'App.debug.dylib' 
 
 # Required-reason APIs: every Mach-O, undefined symbols only. A change here means PrivacyInfo.xcprivacy
 # needs a matching category (runbook §2) — then update EXPECTED.
-EXPECTED='App: _OBJC_CLASS_$_NSUserDefaults
+# 1.4: the Google Mobile Ads SDK and Google's consent library ship as STATIC libraries, linked into App (hence App's DiskSpace
+# and UserDefaults-notification symbols: GoogleMobileAds.xcframework's own), with stub frameworks that carry their privacy
+# manifests (DiskSpace E174.1, SystemBootTime 35F9.1, UserDefaults CA92.1 — Frameworks/*/PrivacyInfo.xcprivacy).
+EXPECTED='App: _NSFileSystemFreeSize _NSUserDefaultsDidChangeNotification _OBJC_CLASS_$_NSUserDefaults
 Frameworks/Capacitor.framework/Capacitor:
 Frameworks/Cordova.framework/Cordova:
+Frameworks/GoogleMobileAds.framework/GoogleMobileAds:
 Frameworks/IONCameraLib.framework/IONCameraLib: _NSURLCreationDateKey
+Frameworks/UserMessagingPlatform.framework/UserMessagingPlatform:
 PlugIns/EnoNotify.appex/EnoNotify:
 PlugIns/EnoWidgets.appex/EnoWidgets:'
 SCAN=$(find "$APP" -type f | while read -r f; do

@@ -32,6 +32,36 @@ if (keystorePropsFile.exists()) {
 }
 def hasUploadKey = keystoreProps.containsKey('storeFile') && file(keystoreProps['storeFile']).exists()
 
+/**
+ * THE AdMob APP ID — the Google Mobile Ads SDK's identity for this app (owner, 2026-11-30: the apps show the website's
+ * AdSense slots through Google's WebView API for Ads; MainActivity.installAds registers the main web view).
+ *
+ * ⛔ A GRADLE PROPERTY, NEVER A LITERAL IN THE MANIFEST. AndroidManifest.xml carries `${admobAppId}`; the value is the
+ * ENO_ADMOB_APP_ID property, whose default — the owner's AdMob app for package eno.vn — is committed in
+ * android/gradle.properties (it is not a secret: it sits in plain text in every APK). `-PENO_ADMOB_APP_ID=…` overrides it.
+ *
+ * ⛔ A BUILD WITH A MALFORMED OR EMPTY ONE FAILS, debug and release alike (the taskGraph check below, before anything is
+ * compiled). Not a nicety: the SDK's MobileAdsInitProvider (play-services-ads-api 25.5.0, read in its bytecode) runs at
+ * process start, before any activity, and throws IllegalStateException "Invalid application ID" for any APPLICATION_ID
+ * that is not `^ca-app-pub-[0-9]{16}~[0-9]{10}$` — an empty value included. So a bad id is a launch crash on every
+ * phone, and the build is the only place it can be stopped. Google's public SAMPLE app id (developers.google.com/admob/
+ * android/test-ads) passes the check and serves only test ads: ⛔ never commit it (native-voice-capability.test.ts).
+ */
+def admobAppId = (findProperty('ENO_ADMOB_APP_ID') ?: '').toString().trim()
+def admobAppIdValid = admobAppId ==~ /^ca-app-pub-\d{16}~\d{10}$/
+gradle.taskGraph.whenReady { graph ->
+    def variantTasks = graph.allTasks.findAll {
+        it.project == project && it.name.toLowerCase(Locale.ROOT) =~ /debug|release/
+    }
+    if (!variantTasks.isEmpty() && !admobAppIdValid) {
+        throw new GradleException(
+            (admobAppId ? "ENO_ADMOB_APP_ID '${admobAppId}' is not an AdMob app ID" : "ENO_ADMOB_APP_ID is empty") +
+            " — ${variantTasks.first().path} needs this app's AdMob app ID, ca-app-pub-<16 digits>~<10 digits>" +
+            " (AdMob › Apps › App settings; the default lives in android/gradle.properties). The Google Mobile Ads SDK" +
+            " throws at launch without a valid one.")
+    }
+}
+
 android {
     namespace = "vn.eno.app"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -93,13 +123,18 @@ android {
         //   /classroom and /concierge ("/c" → "/c/" + /checkout + /contact).
         // 7 (2026-11-23): pull-to-refresh declines a sideways drag (MainActivity SidewaysAwareRefreshLayout), so a photo
         //   strip or a sideways row at the top of a page swipes instead of being cancelled by the pull (owner: "on android
-        //   product image swipe is very bad").
-        versionCode 7
+        //   product image swipe is very bad"). LIVE ON PRODUCTION as 1.0.5 (Play, 2026-11-23).
+        // 8 (2026-11-30): the website's AdSense slots in the app — the Google Mobile Ads SDK (play-services-ads), the main
+        //   web view registered with Google's WebView API for Ads (MainActivity.installAds), the AdMob app ID from
+        //   ENO_ADMOB_APP_ID, and the `EnoAds/1` user-agent token (capacitor.config.ts). Non-personalised only (owner).
+        versionCode 8
         /** ⚠️ 1.0.4: 1.0.2 (versionCode 4) IS THE LIVE PRODUCTION RELEASE, and 1.0.3 named versionCode 5,
          *  built and never uploaded. Play allows two bundles to share a versionName, and the result is
          *  two different builds with one name in the release list, in crash reports and in the app's own
          *  about screen. The name is what humans read; the code is what Play enforces. Move both. */
-        versionName "1.0.5"
+        versionName "1.0.6"
+        // The AdMob app ID (see admobAppId at the top of this file); AndroidManifest.xml reads it as ${admobAppId}.
+        manifestPlaceholders = [admobAppId: admobAppId]
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -168,6 +203,10 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
+    // Google Mobile Ads SDK, for the WebView API for Ads ONLY (MainActivity.installAds: MobileAds.registerWebView on the
+    // main Capacitor web view). No banner, interstitial or native ad is drawn natively; the ads are the website's AdSense
+    // slots. Pinned exactly: registerWebView is verified in play-services-ads-api 25.5.0.
+    implementation "com.google.android.gms:play-services-ads:$playServicesAdsVersion"
     implementation project(':capacitor-android')
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"

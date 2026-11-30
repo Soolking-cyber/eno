@@ -116,8 +116,10 @@ describe('the shell carries the plugin into the binary', () => {
   it('MainViewController registers it before the first page loads', () => {
     const vc = read('ios/App/App/MainViewController.swift')
     // 1.1 adds the navigation filter's install after it, in the same pre-first-load hook (the age gate needs that); 1.2 the
-    // native shell's (EnoShell.swift: its document-start script and menu delegate must be in place before the first load too).
-    expect(vc).toMatch(/override func capacitorDidLoad\(\) \{\s*bridge\?\.registerPluginInstance\(EnoSignInPlugin\(\)\)\s*installNavigationFailureFilter\(\)\s*installShell\(\)\s*\}/)
+    // native shell's (EnoShell.swift: its document-start script and menu delegate must be in place before the first load too);
+    // 1.4 the ads registration's (Google's WebView API for Ads: what the SDK adds must reach the first document), behind the
+    // message gate, which goes FIRST (no page can have posted yet; installAds refuses to run without it).
+    expect(vc).toMatch(/override func capacitorDidLoad\(\) \{\s*installMessageGate\(\)\s*bridge\?\.registerPluginInstance\(EnoSignInPlugin\(\)\)\s*installNavigationFailureFilter\(\)\s*installShell\(\)\s*installAds\(\)\s*\}/)
   })
 
   it('project.pbxproj compiles EnoSignInPlugin.swift into the App target', () => {
@@ -326,7 +328,9 @@ describe('iOS 1.2 — the native shell over the web (EnoShell.swift ↔ ios-shel
     }
     expect(layout).toContain('window.webkit.messageHandlers.enoPainted.postMessage(1)')
     expect(shellSwift).toContain('"enoPainted"')
-    expect(shellSwift).toContain('guard message.frameInfo.isMainFrame, Self.appHosts.contains(message.frameInfo.securityOrigin.host.lowercased()) else { return }')
+    // 1.4: the one rule for every handler (MainViewController.swift AppMessageGate.allowsApp — main frame, https eno.vn / www.eno.vn;
+    // native-voice-capability.test.ts pins the rule itself).
+    expect(shellSwift).toContain('guard AppMessageGate.allowsApp(message) else { AppMessageGate.refused(message); return }')
   })
 
   it('every event the shell sends has a listener in the bridge (a missing one would leave a tap that does nothing)', () => {

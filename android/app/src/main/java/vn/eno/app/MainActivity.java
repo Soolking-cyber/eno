@@ -9,10 +9,12 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
 import android.webkit.WebView;
 
 import androidx.core.splashscreen.SplashScreen;
@@ -23,6 +25,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebViewClient;
+import com.google.android.gms.ads.MobileAds;
 
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
@@ -190,6 +193,45 @@ public class MainActivity extends BridgeActivity {
         swipeRefresh.setRefreshing(false);
     }
 
+    /**
+     * ⛔ THE WEBSITE'S ADS, THROUGH GOOGLE'S WEBVIEW API FOR ADS — FOR THIS ONE WEB VIEW (owner, 2026-11-30: "ios and android
+     * apps next they should show ads too" → the website's own AdSense slots, non-personalised, no prompt). AdSense allows its
+     * ads inside an app's web view only when the app carries the Google Mobile Ads SDK and registers that web view
+     * (developers.google.com/admob/android/browser/webview/api-for-ads). The site draws its slots only for a user agent
+     * carrying `EnoAds/1` (capacitor.config.ts appendUserAgent; src/lib/adsense.ts APP_ADS_UA_RE), so this registration and
+     * that token travel together (native-voice-capability.test.ts holds them).
+     *
+     * ⛔ ONE WEB VIEW: Capacitor's. The app opens no other WebView (sign-in and outside links leave for Custom Tabs or the
+     * system browser); one added later is not registered — the site's sheets ask for no ad.
+     *
+     * ⚠️ THE FOUR SETTINGS GOOGLE ASKS FOR ARE ALREADY CAPACITOR'S, and are set again here only so a Capacitor upgrade cannot
+     * drop them unseen. @capacitor/android 8.4.3 sets them on every launch: Bridge.initWebView → JavaScript, DOM storage and
+     * setMediaPlaybackRequiresUserGesture(false); Bridge.Builder.create → MockCordovaWebViewImpl.init →
+     * CapacitorCordovaCookieManager → setAcceptThirdPartyCookies(webView, true). Re-applying the same values changes nothing:
+     * media playing without a gesture and third-party cookies have been this app's behaviour since its first build, and
+     * nothing in this file depends on either being off.
+     *
+     * ⚠️ initialize() ON A BACKGROUND THREAD (Google's guidance — it does disk and network work, an ANR risk on the main
+     * thread), registerWebView ON THE MAIN THREAD, which Google requires; it does not wait for initialize. The AdMob app id
+     * is checked at BUILD time (app/build.gradle admobAppId), because the SDK's init provider reads it before this activity
+     * exists and throws at process start on a bad one — a runtime check here could never run.
+     *
+     * ⚠️ NON-PERSONALISED is the site's doing, not this method's: it forces Advertising consent off in the apps
+     * (src/lib/consent.ts isNativeContext), so the AdSense tag asks with requestNonPersonalizedAds = 1. The SDK still merges
+     * com.google.android.gms.permission.AD_ID into the manifest (play-services-ads-identifier): Play Console's
+     * "Advertising ID" declaration has to say the app uses it, for advertising.
+     */
+    private void installAds(WebView webView) {
+        CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
+        final WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setMediaPlaybackRequiresUserGesture(false);
+        final Context app = getApplicationContext();
+        new Thread(() -> MobileAds.initialize(app), "eno-ads-init").start();
+        MobileAds.registerWebView(webView);
+    }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         // Applies postSplashScreenTheme once the splash is done (installSplashScreen is what swaps
@@ -209,6 +251,9 @@ public class MainActivity extends BridgeActivity {
         // ever races this anyway, the web side optional-chains and PTR falls back to the
         // scrollY-only gate (fail-open).
         webView.addJavascriptInterface(new EnoNativeBridge(), "EnoNative");
+        // The website's AdSense slots (1.0.6): this web view, and only this one, is registered with Google. Same turn as
+        // the line above, for the same reason — the first document must already see it. See installAds.
+        installAds(webView);
 
         // server.errorPath (error.html — the branded "You're offline" page) must fire ONLY on a real
         // network failure. Capacitor's BridgeWebViewClient also swaps it in from onReceivedHttpError,

@@ -464,9 +464,10 @@ final class EnoShell: NSObject {
 
 extension EnoShell: WKScriptMessageHandler {
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        // ⛔ THE APP'S OWN PAGE ONLY: script message handlers answer every frame, and an embed (a video, a map, a challenge)
-        // must never drive the native bar or the transitions (review).
-        guard message.frameInfo.isMainFrame, Self.appHosts.contains(message.frameInfo.securityOrigin.host.lowercased()) else { return }
+        // ⛔ THE APP'S OWN PAGE ONLY: script message handlers answer every frame, and an embed (a video, a map, a challenge,
+        // an ad since 1.4) must never drive the native bar or the transitions (review). The one rule for every handler
+        // (MainViewController.swift AppMessageGate): the main frame, at https eno.vn / www.eno.vn.
+        guard AppMessageGate.allowsApp(message) else { AppMessageGate.refused(message); return }
         switch message.name {
         case "enoTabs":
             guard let body = message.body as? [String: Any] else { return }

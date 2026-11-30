@@ -69,8 +69,18 @@ const config: CapacitorConfig = {
    * three together. The site opens the voice guide in an app only for a user agent carrying it
    * (app-review-gates.ts isNativeVoiceUserAgent: client AND every concierge route), so every earlier binary — iOS up to
    * build 4, Android up to versionCode 5 — keeps the text assistant. ⛔ NEVER append it without both of those.
+   * ⛔ `EnoAds/1` (2026-11-30, owner: "ios and android apps next they should show ads too", non-personalised, no tracking
+   * prompt): a binary built from here on carries the Google Mobile Ads SDK and registers its ONE main Capacitor web view with
+   * Google's WebView API for Ads — the only way AdSense allows ads inside an app's web view. iOS: MainViewController
+   * installAds() (MobileAds.shared.register); Android: MainActivity.installAds() (MobileAds.registerWebView). The site draws
+   * its ad slots in an app only for a user agent carrying it (src/lib/adsense.ts APP_ADS_UA_RE), so every earlier binary —
+   * iOS up to 1.3, Android up to versionCode 7 — keeps the box empty. native-voice-capability.test.ts holds the token and
+   * the two registrations together. ⛔ NEVER append it without both.
+   * ⚠️ Baked in at WebView construction (iOS applicationNameForUserAgent, Android setUserAgentString in Bridge.initWebView),
+   * from the capacitor.config.json `cap copy` writes into each native project (both copies are gitignored): it reaches a
+   * phone only with a new store binary, never over the air.
    */
-  appendUserAgent: 'EnoNativeApp/1 EnoVoice/1',
+  appendUserAgent: 'EnoNativeApp/1 EnoVoice/1 EnoAds/1',
   server: {
     // The one URL the app renders (remote mode). For LOCAL native dev, override to your
     // machine's LAN IP (http://192.168.x.x:3100 + cleartext:true) — dev-only, never committed.
