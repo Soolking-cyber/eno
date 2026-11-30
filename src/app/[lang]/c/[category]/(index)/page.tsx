@@ -304,9 +304,13 @@ export default async function CategoryPage({ params }: Props) {
     console.warn(`[c/teachers] ${total - listings.length - moreTeachers.length} live teacher profile(s) have no link on /c/teachers — the "More teachers" list is at TEACHER_LINKS_MAX (${TEACHER_LINKS_MAX}); see teacher-links.tsx`)
   }
   // ⚠️ "BY AREA" ONLY WHERE THERE ARE AREAS TO BROWSE (byAreaChips: three places with five or more).
-  // /c/rentals: the city pages first (owner 2026-11-30, "rank for rent apartment in saigon … da nang and hanoi"), then the districts —
-  // under the same gate as any place (byAreaChips keeps the order; a row of one city chip is still no row).
-  const districts = byAreaChips([...cityChips, ...chips], DISTRICT_CHIPS + cityChips.length)
+  /**
+   * /c/rentals: the city pages first (owner 2026-11-30, "rank for rent apartment in saigon … da nang and hanoi"), then the districts.
+   * ⚠️ THE CITY CHIPS ARE OUTSIDE byAreaChips' GATE ON PURPOSE (Opus gate rounds 3 and 5 pulled both ways): the gate keeps a row of
+   * signposts to one-card pages off the page, and a city chip exists only at the indexing floor (loadRentalCityChips). Gated, they
+   * could drop the hub's only links to the pages built to rank; and they do not count toward the districts' "three places".
+   */
+  const districts = [...cityChips, ...byAreaChips(chips, DISTRICT_CHIPS)]
   /**
    * ⛔ ONE CONTROL ROW ON A PHONE, /c/rentals ONLY (UI climb batch 93, owner decision 5, 2026-11-14; mocked and judged on
    * /c/rentals below sm). The area chips join the Relevance + Filters row, "By area:" and "All" go, and the count moves to the

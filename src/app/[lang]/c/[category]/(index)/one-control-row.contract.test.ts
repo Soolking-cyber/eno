@@ -96,7 +96,7 @@ describe('the page: the phone heading line, the gates, the strip', () => {
     expect(page).toContain("cat.slug === 'rentals' ? loadRentalsHeadline(cat.id) : null,\n")
     // The city pages' chips (rental-cities.ts) ride the same read, ahead of the district chips in the row and the phone strip.
     expect(page).toContain('loadRentalCityChips(cat.id, cat.slug),\n  ])')
-    expect(page).toContain('const districts = byAreaChips([...cityChips, ...chips], DISTRICT_CHIPS + cityChips.length)')
+    expect(page).toContain('const districts = [...cityChips, ...byAreaChips(chips, DISTRICT_CHIPS)]')
   })
 
   it('below sm on rentals the "By area" row, its Map chip and the masthead hairline stand down; from sm they stay', () => {
