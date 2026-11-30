@@ -53,6 +53,7 @@ import { RecentlyViewedRail } from './recently-viewed-rail'
 import { BusinessRail } from './business-rail'
 import { TeacherShelf } from './teacher-shelf'
 import { FrozenUntilNear } from '@/components/ui/frozen-until-near'
+import { feedSnapshotPending, freezeHomeGridOnLoad } from './home-grid-freeze'
 import { MIN_RAIL_ITEMS, SECTION_HEADER_ROW, SECTION_TITLE, ShelfSkeleton } from './shelf'
 import { HOME_ORIGIN, homeItemListsJsonLd, jsonLdText } from '@/lib/home-item-lists'
 import { CategoryLane, CategoryRails, useFreshCategoryLanes, visibleCategoryRails, type CategoryLaneData, type CategoryRailData } from './category-rails'
@@ -148,17 +149,6 @@ function answerLang(lang: string): string | null {
   return lang === 'en' || lang === 'vi' ? null : lang
 }
 
-/**
- * The feed's history entry gets the browser's own scroll restoration back — unless a back-nav
- * snapshot is waiting for it. ⛔ "MANUAL WHILE A SNAPSHOT EXISTS" is the whole rule: `handleOpen`
- * holds it off when it writes one, and everything that ends a restore (done, discarded, nothing to
- * restore, unmount) lands here. Checking the store rather than trusting the caller is what keeps a
- * restore that finishes AFTER the reader has tapped the next card from releasing the hold that tap
- * just set.
- */
-function feedSnapshotPending(): boolean {
-  try { return sessionStorage.getItem('eno:feed-snap') != null } catch { return false /* storage blocked */ }
-}
 /**
  * Has an explorer COMMITTED in this document yet? Set by the first explorer's mount effect, never
  * unset (a module of the client bundle lives exactly as long as the document).
@@ -337,6 +327,8 @@ function releaseFeedEntry() {
 
 /** The home page's phone lanes are shown below `sm` (`sm:hidden`); these name the two sides for a media query in JS. */
 const PHONE_MEDIA = '(max-width: 39.99rem)'
+/** A media query that never matches: FrozenUntilNear's `frozenWhen` for "never frozen". */
+const NEVER_MEDIA = 'not all'
 const SM_UP_MEDIA = '(min-width: 40rem)'
 
 /**
@@ -4513,6 +4505,19 @@ export function ListingsExplorer({
    */
   const showHomeLanes = showDiscovery && !sellerId
   /**
+   * ⚡ THE PHONE HOME'S GRID IS FROZEN UNTIL THE READER NEARS IT (round 3, 2026-11-30; ui/frozen-until-near.tsx): there it sits two
+   * screens down, under the lanes, and hydrating its ~190 components at load was pure cost (and a tap DURING load waits for the
+   * whole remaining hydration — measured 0.9–1.7 s at 4× CPU). A viewport ahead it renders, in the same element.
+   * Only on a FRESH visit to the undirected home (`navigate`) with NO card-tap snapshot waiting: a Back/Forward, a reload, or a
+   * snapshot (read on any mount within 30 min — a reader who tapped a card and then typed eno.vn again) may restore the feed to
+   * a card (the return-to-feed effect holds that card's element while it realigns), so there the grid hydrates as before. Never
+   * on a search, a category or a storefront, where the grid is the first screen. A client mount (Back or a link inside the app)
+   * never freezes whatever this says: FrozenUntilNear freezes only a hydrating render. A search or a category applied IN PLACE
+   * (`showHomeLanes` turns false, the grid becomes the first screen) ends the freeze in that commit, before paint.
+   * The rule: home-grid-freeze.ts (tested there).
+   */
+  const [freezeGrid] = useState(() => freezeHomeGridOnLoad(showHomeLanes))
+  /**
    * ⛔ THE PHONE LANES' TWO GROUPS (owner-approved 2026-11-15 (build 8), cook r08 home — the `data-home-lanes` block's note):
    * the category lanes in the server's order, less the flyer-heavy ones, which follow Partners and Outstanding businesses.
    * By slug (LATE_LANE_SLUGS), never by a heading's words, so it holds in every language.
@@ -6250,7 +6255,7 @@ export function ListingsExplorer({
                 /* `drawnRows`: `gridListings`, its identical twins spread on a storefront's default order (S4, beside `gridListings`). */
                 /* ⛔ Every phone grid runs EDGE TO EDGE since 2026-11-24 (hub round 16 Q27; listing-grid.ts): it bleeds the whole 12px
                    gutter, so its full-width rows pad back by 12 (8 before; the wide rentals grid had no bleed, 0). */
-                <div data-feed-restoring={restoring || undefined} className={cn('feed-grid', rentalsWide ? LISTING_GRID_WIDE : LISTING_GRID, rentalsWide ? 'max-sm:[&>.col-span-full]:px-3' : (goodsGrid || sellerId) ? 'max-sm:[&>.col-span-full:not([data-capture-panel])]:px-3' : 'max-sm:[&>.col-span-full]:px-3', goodsGrid && 'max-sm:gap-y-10')}>
+                <FrozenUntilNear data-feed-restoring={restoring || undefined} className={cn('feed-grid', rentalsWide ? LISTING_GRID_WIDE : LISTING_GRID, rentalsWide ? 'max-sm:[&>.col-span-full]:px-3' : (goodsGrid || sellerId) ? 'max-sm:[&>.col-span-full:not([data-capture-panel])]:px-3' : 'max-sm:[&>.col-span-full]:px-3', goodsGrid && 'max-sm:gap-y-10')} frozenWhen={freezeGrid && showHomeLanes ? PHONE_MEDIA : NEVER_MEDIA}>
                   {/* The creative ad: one sibling BEFORE the rows, never one of them (see `showAdCreative`). */}
                   {showAdCreative && <AdCreativeCard ad={adCreative!} />}
                   {/* ⛔ flatMap, so each Google ad — the native card before a block's first product (`adCardBlock`), the native row
@@ -6395,7 +6400,7 @@ export function ListingsExplorer({
                       <ListingCardSkeleton teacher={teacherCells} wide={rentalsWide} look={goodsGrid ? 'goods' : undefined} />
                     </div>
                   ))}
-                </div>
+                </FrozenUntilNear>
               )}
 
               {viewMode === 'map' && (

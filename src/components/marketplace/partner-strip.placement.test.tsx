@@ -301,6 +301,8 @@ describe('a phone never fetches the top copy, and a desktop preloads it ahead of
     const { act } = await import('react')
     // React's own test-environment flag, so the only console errors left are what hydration reports.
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
+    // A copy the page hides at a width never intersects; jsdom has no observer, and FrozenUntilNear's fallback would wake it at once.
+    vi.stubGlobal('IntersectionObserver', class { observe() {} unobserve() {} disconnect() {} })
     const error = vi.spyOn(console, 'error').mockImplementation(() => {})
     const recovered: unknown[] = []
     try {
@@ -308,7 +310,10 @@ describe('a phone never fetches the top copy, and a desktop preloads it ahead of
         atWidth(width)
         for (const placement of ['top', 'feed'] as const) {
           const host = document.createElement('div')
-          host.innerHTML = renderToString(<PartnerStrip placement={placement} />)
+          // The server's render has no `window` (FrozenUntilNear reads it to tell the server from the client): hide jsdom's.
+          const w = globalThis.window
+          vi.stubGlobal('window', undefined)
+          try { host.innerHTML = renderToString(<PartnerStrip placement={placement} />) } finally { vi.stubGlobal('window', w) }
           document.body.append(host)
           const served = [...host.querySelectorAll('img')]
           expect(served).toHaveLength(stripPartners().length)

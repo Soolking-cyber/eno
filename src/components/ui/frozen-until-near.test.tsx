@@ -10,7 +10,7 @@ import { renderToString } from 'react-dom/server'
 import { hydrateRoot } from 'react-dom/client'
 import type { Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { FrozenUntilNear, __resetFrozenForTests } from './frozen-until-near'
+import { FrozenUntilNear } from './frozen-until-near'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -39,7 +39,6 @@ beforeEach(() => {
     constructor(cb: (e: Array<{ isIntersecting: boolean }>) => void) { intersect.push(cb) }
     observe() {} disconnect() {} unobserve() {}
   })
-  __resetFrozenForTests()
   renders = 0
   container = document.createElement('div')
   document.body.appendChild(container)
@@ -60,6 +59,16 @@ async function hydratePage() {
 }
 
 describe('FrozenUntilNear', () => {
+  // ⛔ FIRST in the file on purpose: no region has hydrated in this module yet — the state round 3's first cut (a module flag
+  // cleared by the first region's effect) got wrong.
+  it('a client mount with NO hydration before it renders at once (landed on a page without a region, then went home in the app)', async () => {
+    const { createRoot } = await import('react-dom/client')
+    root = createRoot(container)
+    await act(async () => { root!.render(<Page />) })
+    expect(container.querySelector('#app-footer')!.textContent).toBe('value servertap')
+    expect(container.querySelector('#app-footer')!.hasAttribute('data-frozen')).toBe(false)
+  })
+
   it('the server renders the region whole', async () => {
     const { html } = await hydratePage()
     expect(html).toContain('<footer id="app-footer" class="f"><p data-x="">value server</p><button type="button">tap</button></footer>')
@@ -116,6 +125,31 @@ describe('FrozenUntilNear', () => {
     expect(extra.textContent).toBe('value servertap')
     act(() => r2.unmount())
     extra.remove()
+  })
+
+  it('a frozenWhen that stops matching on a re-render hands the region over in that commit (a search on the phone home)', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === '(max-width: 39.99rem)', media: q, addEventListener() {}, removeEventListener() {} }))
+    let setWhen: (q: string) => void = () => {}
+    function Grid() {
+      const [when, set] = useState('(max-width: 39.99rem)')
+      useEffect(() => { setWhen = set }, [])
+      return <FrozenUntilNear frozenWhen={when} id="g"><Inside /></FrozenUntilNear>
+    }
+    const w = globalThis.window
+    vi.stubGlobal('window', undefined)
+    const html = renderToString(<Grid />)
+    vi.stubGlobal('window', w)
+    container.innerHTML = html
+    renders = 0
+    await act(async () => { root = hydrateRoot(container, <Grid />) })
+    const g = container.querySelector('#g')!
+    expect(renders).toBe(0)
+    expect(g.hasAttribute('data-frozen')).toBe(true)
+    await act(async () => { setWhen('not all') })
+    expect(renders).toBeGreaterThan(0)
+    expect(container.querySelector('#g')).toBe(g)
+    expect(g.querySelectorAll('p').length).toBe(1)
+    expect(g.hasAttribute('data-frozen')).toBe(false)
   })
 
   it('frozenWhen: frozen only where the media query matches at hydration', async () => {

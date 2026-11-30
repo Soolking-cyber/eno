@@ -1,6 +1,6 @@
 'use client'
 
-import { createElement, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createElement, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { HTMLAttributes, ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 
@@ -24,9 +24,12 @@ import { flushSync } from 'react-dom'
  *
  * ⚠️ Only where nothing needs to run before the reader is near: no effect that must run at load (analytics, a restore anchor, a
  * pagination sentinel), no element another component looks up by id while frozen.
- * After the page's first hydration a newly mounted region renders normally (a client navigation never sees a frozen region).
+ * Only a HYDRATING render freezes (per instance — useSyncExternalStore's server snapshot is read only by the server render and
+ * the hydration render): a client mount renders normally, so a client navigation never sees a frozen region, nor does React's
+ * client render of a boundary whose hydration failed.
+ * ⛔ NOT a module flag cleared by the first region's effect (round 3's first cut): the footer is per page, so a reader who
+ * landed on a page without one (/messages) and then went home in the app mounted the lanes, partner strip and grid EMPTY.
  */
-let firstHydration = true
 
 type Props = HTMLAttributes<HTMLElement> & {
   as?: 'div' | 'footer' | 'section'
@@ -41,13 +44,12 @@ type Props = HTMLAttributes<HTMLElement> & {
 }
 
 export function FrozenUntilNear({ as = 'div', children, rootMargin = '100% 0px', frozenWhen, ...rest }: Props) {
-  // The server renders the children; the client's hydration render freezes the region; a later mount renders it at once.
-  const [live, setLive] = useState(() => typeof window === 'undefined' || !firstHydration
+  // The server renders the children; the client's hydration render freezes the region; a client mount renders it at once.
+  const hydrating = useSyncExternalStore(NO_SUBSCRIBE, NOT_HYDRATING, HYDRATING)
+  const [live, setLive] = useState(() => typeof window === 'undefined' || !hydrating
     || (frozenWhen !== undefined && !(typeof window.matchMedia === 'function' && window.matchMedia(frozenWhen).matches)))
   const ref = useRef<HTMLElement | null>(null)
   const stale = useRef<{ nodes: ChildNode[]; focusPath: number[] | null } | null>(null)
-
-  useEffect(() => { firstHydration = false }, [])
 
   useEffect(() => {
     const el = ref.current
@@ -58,11 +60,9 @@ export function FrozenUntilNear({ as = 'div', children, rootMargin = '100% 0px',
     const wake = () => {
       if (done) return
       done = true
-      el.removeAttribute('data-frozen')
       io?.disconnect()
       for (const t of WAKE_EVENTS) el.removeEventListener(t, wake, true)
-      const active = document.activeElement
-      stale.current = { nodes: [...el.childNodes], focusPath: active && el.contains(active) ? pathOf(el, active) : null }
+      stale.current = handOver(el)
       // Synchronously, so the server's nodes and the client's never both paint (the layout effect below swaps them).
       flushSync(() => setLive(true))
     }
@@ -72,6 +72,17 @@ export function FrozenUntilNear({ as = 'div', children, rootMargin = '100% 0px',
     for (const t of WAKE_EVENTS) el.addEventListener(t, wake, { capture: true, passive: true })
     return () => { done = true; io?.disconnect(); for (const t of WAKE_EVENTS) el.removeEventListener(t, wake, true) }
   }, [live, rootMargin])
+
+  // A prop change that ENDS the freeze — the caller's `frozenWhen` stops matching (the home's grid becoming the first screen under
+  // a search or a category, in place) — hands the region over before that commit paints: no frame of the server's stale children
+  // waiting for the observer. Never in the hydration render itself (useSyncExternalStore's forced re-render follows it).
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (live || hydrating || !el || frozenWhen === undefined) return
+    if (typeof window.matchMedia === 'function' && window.matchMedia(frozenWhen).matches) return
+    stale.current = handOver(el)
+    setLive(true) // from a layout effect: rendered synchronously, before paint
+  }, [frozenWhen, hydrating, live])
 
   // The client's children are in; the server's go in the same commit, and focus returns to the same place.
   useLayoutEffect(() => {
@@ -94,6 +105,17 @@ const EMPTY = { __html: '' }
 
 const WAKE_EVENTS = ['pointerdown', 'touchstart', 'focusin', 'keydown'] as const
 
+const NO_SUBSCRIBE = () => () => {}
+const NOT_HYDRATING = () => false
+const HYDRATING = () => true
+
+/** The server's nodes (removed once the client's are in) and where focus was among them. */
+function handOver(el: HTMLElement): { nodes: ChildNode[]; focusPath: number[] | null } {
+  el.removeAttribute('data-frozen')
+  const active = document.activeElement
+  return { nodes: [...el.childNodes], focusPath: active && el.contains(active) ? pathOf(el, active) : null }
+}
+
 function pathOf(root: Element, node: Element): number[] {
   const path: number[] = []
   let n: Element | null = node
@@ -111,6 +133,3 @@ function nodeAt(root: Element, path: number[]): Element | null {
   for (const i of path) n = n?.children[i] ?? null
   return n
 }
-
-/** Tests only: a fresh page (the next mount is the page's first hydration again). */
-export function __resetFrozenForTests() { firstHydration = true }
