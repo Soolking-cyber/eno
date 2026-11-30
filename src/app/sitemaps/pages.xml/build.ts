@@ -24,6 +24,7 @@ import { IPHONE_17_MODELS, IPHONE_18_MODELS, IPHONE_DUO_MODEL, newPriceWhere, us
 import { isRetiredNavCategory } from '@/lib/retired-categories'
 import { linkedModelPages, modelHubPath, modelPagePath, submittableModelPages } from '@/lib/model-pages'
 import { loadRentIndex } from '@/app/[lang]/hcmc-rent-index/load-rent-index'
+import { loadCoffeePrices } from '@/app/[lang]/robusta-coffee-price-vietnam/load-coffee-prices'
 import type { RentIndex } from '@/lib/rent-index'
 import { TEACHER_COST_INDEX_PATH, editionPageLastmod, editionPath, seriesLastmod } from '@/lib/teacher-cost-index'
 import { EDITIONS as TEACHER_COST_INDEX_EDITIONS, ERRATA as TEACHER_COST_INDEX_ERRATA } from '@/lib/teacher-cost-index-editions'
@@ -529,6 +530,16 @@ export async function buildPagesSitemap(opts: { rentIndex: RentIndexMode }): Pro
   // Known here unless frozen (`'optional'` mode) or eno.forum (never read): the throw above covers the route.
   if (rentIndex?.known) {
     urls.push(...langUrlEntries(hostUrl, '/hcmc-rent-index', lm(rentIndex.index.computedAt)))
+  }
+  /**
+   * THE WHOLESALE GREEN-COFFEE PRICE LIST (2026-11-30) and its `/vi` twin — our own figures, dated by the newest price a
+   * seller set. MARKETPLACE ONLY like the rent index (the route 404s on the services build). A failed read (the loader
+   * answers null, never throws) submits both pages undated rather than dropping them; a read that found no lots submits
+   * neither (the page is noindex then).
+   */
+  if (!IS_SERVICES) {
+    const coffee = await loadCoffeePrices()
+    if (coffee === null || coffee.lots.length > 0) urls.push(...langUrlEntries(hostUrl, '/robusta-coffee-price-vietnam', lm(coffee?.pricedAt)))
   }
   /**
    * THE HCMC TEACHER COST & PAY INDEX (D1, src/lib/teacher-cost-index.ts) — our own analysis, like the Rent Index above,

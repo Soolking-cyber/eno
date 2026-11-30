@@ -47,6 +47,8 @@ type Stat = { n: number; median: number | null }
 type RentRow = { slug: string; total: number; cells: Record<'apartment' | 'house' | 'room', Stat>; bands: Record<'studio' | 'br1' | 'br2' | 'br3plus', Stat> }
 type RentLookup = { known: true; index: { computedAt: string; districts: RentRow[] } } | { known: false }
 const h = vi.hoisted(() => ({
+  /** The green-coffee price list as its loader answers: lots (submitted), no lots (left out) or null (a failed read). */
+  coffee: null as null | { lots: unknown[]; pricedAt: string; lastChangeAt: string | null; readAt: string },
   rows: [] as Row[],
   hubLive: { car: 1, motorbike: 1 } as Record<string, number>,
   lookups: 0,
@@ -276,6 +278,12 @@ vi.mock('@/app/[lang]/hcmc-rent-index/load-rent-index', () => ({
   loadRentIndex: async () => { h.rentReads++; return h.rent },
 }))
 
+/** The green-coffee price list's loader, as `h.coffee` says (one lot by default: see beforeEach). */
+vi.mock('@/app/[lang]/robusta-coffee-price-vietnam/load-coffee-prices', () => ({
+  loadCoffeePrices: async () => h.coffee,
+}))
+const COFFEE_LIST = { lots: [{ id: 'lot' }], pricedAt: '2026-11-21T02:06:46.806Z', lastChangeAt: null, readAt: '2026-11-30T03:00:00.000Z' }
+
 /**
  * A district page's scope, as `districtScopeForSlug` resolves it: the stored spellings of the place. The
  * real one builds number-bounded LIKE clauses (district-match.ts) the fake database does not model; the
@@ -355,6 +363,7 @@ const FRESH = new Date('2026-09-24T00:00:00Z')
 
 beforeEach(() => {
   vi.stubEnv('NEXT_PUBLIC_APP_URL', HOST)
+  h.coffee = COFFEE_LIST
   h.rows = []
   h.hubLive = { car: 1, motorbike: 1 }
   h.lookups = 0
@@ -898,6 +907,24 @@ describe('the pages child: lastmod from what each page shows', () => {
       'jobs-vietnam-expats', 'moving-sales-vietnam', 'wholesale-green-coffee-vietnam',
     ]) {
       expect(lastmodOf(xml, `${HOST}/${path}`), path).toBeUndefined()
+    }
+  })
+
+  it('the green-coffee price list and its /vi twin: submitted with lots (dated by the last price), left out with none, undated on a failed read', async () => {
+    const coffee = [`${HOST}/robusta-coffee-price-vietnam`, `${HOST}/vi/robusta-coffee-price-vietnam`]
+    let xml = await (await pagesGET()).text()
+    for (const u of coffee) {
+      expect(locs(xml), u).toContain(u)
+      expect(lastmodOf(xml, u), u).toBe('2026-11-21T02:06:46.806Z')
+    }
+    h.coffee = { ...COFFEE_LIST, lots: [] }
+    xml = await (await pagesGET()).text()
+    for (const u of coffee) expect(locs(xml), u).not.toContain(u)
+    h.coffee = null
+    xml = await (await pagesGET()).text()
+    for (const u of coffee) {
+      expect(locs(xml), u).toContain(u)
+      expect(lastmodOf(xml, u), u).toBeUndefined()
     }
   })
 
@@ -1563,7 +1590,7 @@ describe('the /vi twins in the sitemaps (phase 1, 2026-11-19)', () => {
     const vis = all.filter((e) => isVi(e.loc)).map((e) => path(e.loc))
     expect(vis).not.toContain('/vi') // pilot V-c: the home page's twin is not submitted
     // …and the rent tools (2026-11-23), each a family path of its own, and the tools hub (generated tools sit under it).
-    for (const p of vis) expect(p, p).toMatch(new RegExp(`^/vi/(c|help|schools|hcmc-rent-index|tools|${RENT_TOOL_SLUGS.join('|')})(/|$)`))
+    for (const p of vis) expect(p, p).toMatch(new RegExp(`^/vi/(c|help|schools|hcmc-rent-index|robusta-coffee-price-vietnam|tools|${RENT_TOOL_SLUGS.join('|')})(/|$)`))
     expect(vis).toContain('/vi/tools')
     for (const s of RENT_TOOL_SLUGS) expect(vis, s).toContain(`/vi/${s}`)
     expect(vis.some((p) => /^\/vi\/(listings|sellers|teachers|about|developers|guide)(\/|$)/.test(p))).toBe(false)

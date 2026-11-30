@@ -153,6 +153,9 @@ export const VI_TWIN_FAMILIES: readonly RegExp[] = [
   /^\/(?:rent-affordability-calculator|move-in-cost-calculator|rental-cost-comparison|vietnamese-price-converter)$/,
   // The tools hub and the tools eno Reach writes (2026-11-23, src/lib/tools/registry.ts): every word authored in both languages.
   new RegExp(`^/tools(?:/${SEG})?$`),
+  // The wholesale green-coffee price list (owner 2026-11-30): every word authored in both languages (<Bilingual>), and the
+  // Vietnamese SERP for "cà phê nhân xanh giá sỉ" is directory pages with no price — the twin is the page that answers it.
+  /^\/robusta-coffee-price-vietnam$/,
 ]
 
 /** Families that were live and are withdrawn (rollback V-R): their `/vi…` answers a 308 to the plain path. */

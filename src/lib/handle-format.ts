@@ -165,6 +165,9 @@ const RESERVED = new Set([
   'jobs-vietnam-expats', 'motorbikes-for-sale-vietnam', 'moving-sales-vietnam',
   'moving-to-vietnam', 'partners', 'services-for-expats-vietnam', 'unsubscribe',
   'vietnam-evisa', 'wholesale-green-coffee-vietnam',
+  // The green-coffee price list (2026-11-30). Unclaimed when reserved (measured 2026-11-30: eno.vn/robusta-coffee-price-vietnam
+  // and /robustacoffeepricevietnam both 404).
+  'robusta-coffee-price-vietnam',
   // platform identity / staff impersonation
   'eno', 'enovn', 'eno_vn', 'official', 'support', 'moderator', 'mod', 'staff',
   'team', 'security', 'verify', 'verified', 'system', 'notifications', 'billing',

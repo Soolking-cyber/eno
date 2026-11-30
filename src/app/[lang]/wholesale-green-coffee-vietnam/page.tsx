@@ -12,14 +12,14 @@ import { storefrontUrl } from '@/lib/storefront-host'
 export const revalidate = 3600
 
 export const metadata: Metadata = fitMeta({
-  title: `Wholesale Green Coffee Beans Vietnam — Robusta by the Kilo | ${SITE_NAME}`,
+  title: `Wholesale Green Coffee Beans Vietnam — Robusta from 1 Bag | ${SITE_NAME}`,
   description:
-    'Buy green Robusta coffee beans wholesale from Đắk Lắk, Vietnam — S18, S16 and S13 screens, wet-polished, clean 2%/5%/25% black & broken, honey, natural and anaerobic lots. Prices per kg in đồng, straight from the grader.',
+    'Buy green Robusta coffee beans wholesale from Đắk Lắk, Vietnam — S18, S16 and S13 screens, wet-polished, clean 2%/5%/25% black & broken, honey, natural and anaerobic lots. Priced per kg in đồng; eno Trading sells from one 60 kg bag.',
   alternates: { canonical: '/wholesale-green-coffee-vietnam' },
   ...pageShare({
-    title: `Wholesale Green Coffee Beans Vietnam — Robusta by the Kilo | ${SITE_NAME}`,
+    title: `Wholesale Green Coffee Beans Vietnam — Robusta from 1 Bag | ${SITE_NAME}`,
     description:
-      'Green Robusta from Buôn Ma Thuột by the kilogram — screen grades, defect ratios and processing method stated on every lot.',
+      'Green Robusta from Đắk Lắk priced by the kilogram — eno Trading sells from one 60 kg bag — with screen grades, defect ratios and processing method stated on every lot.',
   }),
 })
 
@@ -30,9 +30,9 @@ export const metadata: Metadata = fitMeta({
  * landing pages target expats searching in English for a flat or a motorbike, and English-only is
  * right for them. This audience is not that audience: half of it is Vietnamese traders and
  * roasters, and their vocabulary is the trade's own — *cà phê nhân xanh*, *bán sỉ*, *sàng 18*,
- * *đánh bóng ướt*, *đen vỡ*. There is no `/vi` URL space (`language-context.tsx:39` files hreflang
- * under "a later phase"), so a Vietnamese query has nothing to match unless those terms appear in
- * the page itself. They are glossed inline beside the English, which is also how a buyer who knows
+ * *đánh bóng ướt*, *đen vỡ*. This page has no `/vi` twin (its SeoLanding body is English-only; the Vietnamese page for
+ * this trade is the price list's twin, /vi/robusta-coffee-price-vietnam), so a Vietnamese query has nothing to match here
+ * unless those terms appear in the page itself. They are glossed inline beside the English, which is also how a buyer who knows
  * one vocabulary and not the other reads a spec sheet — this is a glossary, not keyword stuffing.
  *
  * ⚠️ `listingType: 'wholesale'` IS LOAD-BEARING, NOT DECORATION. `food-drink` carries four
@@ -58,7 +58,7 @@ const CONTENT: SeoContent = {
   eyebrow: 'Wholesale · Green coffee · Đắk Lắk',
   h1: 'Wholesale Green Coffee Beans from Vietnam',
   intro:
-    'Green (unroasted) Robusta from Đắk Lắk — the province that grows most of Vietnam’s crop — priced by the kilogram in Vietnamese đồng. Sellers here are asked to state screen size, defect ratio and processing method on each lot, so you can compare a wet-polished S18 against a 25% black-and-broken parcel without writing first — and the section below says what to ask for when one does not. Known in the trade as cà phê nhân xanh, sold bán sỉ (wholesale).',
+    'Green (unroasted) Robusta from Đắk Lắk — the province that grows the largest share of Vietnam’s crop — priced by the kilogram in Vietnamese đồng; eno Trading’s lots are sourced in Cư M’gar and sold from one 60 kg bag. Sellers here are asked to state screen size, defect ratio and processing method on each lot, so you can compare a wet-polished S18 against a 25% black-and-broken parcel without writing first — and the section below says what to ask for when one does not. Known in the trade as cà phê nhân xanh, sold bán sỉ (wholesale).',
   categorySlug: 'food-drink',
   subcategorySlug: 'coffee-tea',
   listingType: 'wholesale',
@@ -87,7 +87,7 @@ const CONTENT: SeoContent = {
     {
       title: 'Prices, minimum order and delivery',
       body:
-        'Green coffee is quoted per kilogram in đồng here, and the figure moves with the market — Robusta has been volatile since 2024, so treat a listed figure as current rather than fixed. Minimum order and delivery terms are by arrangement: most lots quote EXW Đắk Lắk (collected at the warehouse) with FOB from Hồ Chí Minh City available on volume. Message the seller with your tonnage and destination for a firm quote.',
+        'Green coffee is quoted per kilogram in đồng here, and the figure moves with the market — Robusta has been volatile since 2024, so treat a listed figure as current rather than fixed; the price list linked below records every change. eno Trading’s minimum order is one bag: 60 kg, the standard jute export bag for green coffee, with 50 kg PP bags packed on request, so one bag costs 60 times the kilogram price; any other seller states its own minimum on its lot. A 20 ft container holds 320 bags (19.2 tonnes). Delivery terms are by arrangement: most lots quote EXW Đắk Lắk (collected at the warehouse) with FOB from Hồ Chí Minh City available on volume. Message the seller with your volume and destination for a firm quote.',
     },
     {
       title: 'Buying from a Vietnamese supplier, safely',
@@ -96,6 +96,7 @@ const CONTENT: SeoContent = {
     },
   ],
   related: [
+    { href: '/robusta-coffee-price-vietnam', label: 'Green Robusta price list', blurb: 'Every lot’s price per kg, per 60 kg bag and per tonne, and how the prices have moved.' },
     { href: '/c/food-drink', label: 'Food & drink in Vietnam', blurb: 'Everything in the category — groceries, home baking, catering and coffee.' },
     /**
      * ⚠️ THE SHOP'S CANONICAL, VIA THE SAME HELPER THE STOREFRONT USES. `/eno-trading` was the
@@ -106,12 +107,12 @@ const CONTENT: SeoContent = {
      * a page that also ships on eno.forum — was simply wrong; `storefrontUrl` derives the host
      * from ORIGIN and is edition-safe.
      */
-    { href: storefrontUrl('eno-trading', ORIGIN), label: 'eno Trading', blurb: 'The Đắk Lắk green-coffee storefront: every screen grade and processing method in one place.' },
+    { href: storefrontUrl('eno-trading', ORIGIN), label: 'eno Trading', blurb: 'The green-coffee storefront, sourced in Cư M’gar, Đắk Lắk: every screen grade and processing method in one place.' },
   ],
   faqs: [
     {
       q: 'What is the minimum order for wholesale green coffee?',
-      a: 'It varies by lot and by seller. Commercial grades are commonly quoted from one tonne, and full-container quantities (about 19.2 tonnes) get the best price per kilo; specialty lots — honey, natural, anaerobic — are often available in far smaller parcels because the harvest itself is small. Message the seller with the tonnage you need.',
+      a: 'One bag from eno Trading: it sells every lot from one 60 kg bag, the standard jute export bag for green coffee, and packs 50 kg PP bags on request. A 20 ft container holds 320 bags (19.2 tonnes). Any other seller states its own minimum on its lot; message the seller with the volume you need for a quote on a larger order.',
     },
     {
       q: 'What is the difference between S18 and S16 Robusta?',
@@ -127,7 +128,7 @@ const CONTENT: SeoContent = {
     },
     {
       q: 'Where in Vietnam does this coffee come from?',
-      a: 'Đắk Lắk province in the Central Highlands, around Buôn Ma Thuột and Cư M’gar — the heart of Vietnamese Robusta growing. Vietnam is the world’s largest Robusta producer, and Đắk Lắk accounts for the largest share of it.',
+      a: 'eno Trading’s lots are sourced in Cư M’gar district, Đắk Lắk, next to Buôn Ma Thuột in the Central Highlands — the heart of Vietnamese Robusta growing; any other seller names its own origin on its lot. Vietnam is the world’s largest Robusta producer, and Đắk Lắk accounts for the largest share of it.',
     },
     {
       q: 'Can I get a sample before ordering?',
