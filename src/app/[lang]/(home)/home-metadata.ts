@@ -51,6 +51,16 @@ export const HOME_MARKDOWN_TWIN = { 'text/markdown': '/index.md' } as const
 export const HOME_ALTERNATE_TYPES = { ...HOME_MARKDOWN_TWIN, 'application/atom+xml': '/feed.xml' } as const
 
 /**
+ * The home WebPage's datePublished: ENO Company Limited's formation date, 14/08/2026 (the latest ERC, đăng ký thay đổi lần 1
+ * of 28/09/2026, prints "Đăng ký lần đầu: ngày 14 tháng 08 năm 2026"; site-identity.ts foundingDate states the same date).
+ * The owner, 2026-11-30, offered either "18th of june 2026" (when the site first went up) "or … the company formation date
+ * from latest erc". ⛔ The formation date, because this page's publisher is the Organization node: markup saying the
+ * marketplace was published two months before its operator existed would contradict that node, and would read as the
+ * marketplace running before the company and its sàn TMĐT registration existed.
+ */
+export const HOME_PUBLISHED = '2026-08-14'
+
+/**
  * The home page's explicit crawler rules (owner 2026-11-19, an SEO/AI-search scan: "robots: missing"): the default index,
  * follow made explicit, plus large image previews and full snippets (Google Discover, AI answers). On THIS page only, not the
  * root layout: a page's own robots replaces a layout's (Next does not merge them), and the Teach in Vietnam pages set theirs
@@ -113,8 +123,12 @@ export function homeWebPageJsonLd(lang: string, renderedAt: Date = new Date()): 
     // HOME_DESCRIPTION_VI on /vi. dateModified: when THIS HTML was generated. Its rows are the newest listings at that moment,
     // and ISR regenerates it on the first request after each 6-hour window (page.tsx `revalidate`) — a hot page, so about
     // that often — so the stamp is when the page's content was last refreshed, not a claim about any one listing.
-    // ⛔ No datePublished: no launch date for the site is recorded anywhere we can cite, and a guessed one is a claim.
-    ...(IS_SERVICES ? {} : { description: vi ? HOME_DESCRIPTION_VI : MARKETPLACE_DESCRIPTION, dateModified: renderedAt.toISOString() }),
+    // datePublished: the operator's formation date (HOME_PUBLISHED says why not the day the site first went up).
+    ...(IS_SERVICES ? {} : {
+      description: vi ? HOME_DESCRIPTION_VI : MARKETPLACE_DESCRIPTION,
+      datePublished: HOME_PUBLISHED,
+      dateModified: renderedAt.toISOString(),
+    }),
     ...(IS_SERVICES ? {} : { isPartOf: { '@id': websiteId(origin) }, about: { '@id': organizationId(origin) } }),
     // The page's place in the site (owner 2026-11-22, an audit's "Add breadcrumbs + BreadcrumbList JSON-LD" on the home page): the home
     // page is the trail's first and only step. Nested here rather than a script of its own, so it adds a few hundred bytes, not a node.

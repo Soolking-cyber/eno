@@ -235,10 +235,12 @@ export function registeredOperatorFields(op: Pick<LegalOperator, 'registered' | 
   return {
     legalName: op.name,
     identifier: { '@type': 'PropertyValue', propertyID: 'VN business registration number (mã số doanh nghiệp)', value: op.erc },
-    // The company came into being the day its ERC was first issued (Enterprise Law 2020, Art. 30): 14/08/2026, the first and
-    // so far only certificate (site-legal.ts). ⚠️ If an AMENDED certificate ever replaces ercIssued (đăng ký thay đổi), the
-    // founding date does not move: keep the first-registration date here (site-identity.test.ts pins 2026-08-14 so the edit
-    // cannot slip by). Left out, never guessed, when the string is not a dd/mm/yyyy date.
+    // The company came into being the day its ERC was first issued (Enterprise Law 2020, Art. 30). The latest certificate —
+    // đăng ký thay đổi lần thứ 1, 28/09/2026, Nguyễn Quốc Lập as owner (owner 2026-11-30: "take the company formation date
+    // from latest erc") — prints "Đăng ký lần đầu: ngày 14 tháng 08 năm 2026", the date site-legal.ts ercIssued holds.
+    // ⚠️ An amendment's own date is never the founding date: if ercIssued is ever re-pointed at one, keep the
+    // first-registration date here (site-identity.test.ts pins 2026-08-14 so the edit cannot slip by). Left out, never
+    // guessed, when the string is not a dd/mm/yyyy date.
     ...(founded ? { foundingDate: founded } : {}),
   }
 }
