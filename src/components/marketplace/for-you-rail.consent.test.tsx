@@ -83,6 +83,37 @@ describe('ForYouRail with Personalization ON', () => {
     await act(async () => { await Promise.resolve() })
     expect(screen.getByText('For you')).toBeTruthy()
   })
+
+  it('⛔ the seed shows at once, never hidden, and "For you" fades in where it stood (owner 2026-11-30: "Smooth swap, no blank")', async () => {
+    vi.stubGlobal('localStorage', memoryStorage(HISTORY))
+    const { setConsent } = await import('@/lib/consent')
+    setConsent({ p: true, a: false, d: false }, { surface: 'banner', action: 'save', locale: 'en' })
+    let answer!: (v: unknown) => void
+    fetchMock.mockImplementation((url: string) => String(url).startsWith('/api/recommendations')
+      ? new Promise((resolve) => { answer = resolve })
+      : Promise.resolve({ ok: true, json: async () => ({}) }))
+    const { ForYouRail } = await import('./for-you-rail')
+    await mount(<ForYouRail initial={SEED} />)
+    const section = () => document.querySelector('section[data-shelf]')!
+    expect(screen.getByText('Trending now')).toBeTruthy()
+    expect(screen.getAllByTestId('card')).toHaveLength(4)
+    expect(section().classList.contains('reco-swap')).toBe(false)
+    await act(async () => { answer({ ok: true, json: async () => ({ listings: ['p', 'q', 'r'].map(card), personalized: true }) }); for (let i = 0; i < 6; i++) await Promise.resolve() })
+    expect(screen.getByText('For you')).toBeTruthy()
+    expect(section().classList.contains('reco-swap')).toBe(true)
+  })
+
+  it('a "not personalized" answer swaps nothing in: no fade', async () => {
+    vi.stubGlobal('localStorage', memoryStorage(HISTORY))
+    const { setConsent } = await import('@/lib/consent')
+    setConsent({ p: true, a: false, d: false }, { surface: 'banner', action: 'save', locale: 'en' })
+    fetchMock.mockImplementation(async () => ({ ok: true, json: async () => ({ listings: ['t1', 't2', 't3'].map(card), personalized: false }) }))
+    const { ForYouRail } = await import('./for-you-rail')
+    await mount(<ForYouRail initial={SEED} />)
+    await act(async () => { for (let i = 0; i < 6; i++) await Promise.resolve() })
+    expect(screen.getByText('Trending now')).toBeTruthy()
+    expect(document.querySelector('section[data-shelf]')!.classList.contains('reco-swap')).toBe(false)
+  })
 })
 
 /**

@@ -65,6 +65,12 @@ export const ForYouRail = memo(function ForYouRail({ initial, recovery = false, 
   // homepage's dominant CLS (0.15). Personalization then upgrades the CONTENT in place.
   const [listings, setListings] = useState<SerializedListingCard[] | null>(initial ?? null)
   const [personalized, setPersonalized] = useState(false)
+  // ⛔ "For you" FADES IN WHERE "Trending now" STOOD (owner, 2026-11-30: "ui jumps on reload showing trending now for a split
+  // then for you" → "Smooth swap, no blank"). The seed shows at once, as the server drew it (it is the phone's LCP), and the
+  // personalized answer replaces it in the same box — a horizontal rail, so its height never changes — fading up
+  // (globals.css `.reco-swap`, nothing under reduced motion) instead of snapping. Never hidden while it waits: a hidden seed
+  // cost the returning visitor a blank row and the page its LCP (commit gate, 2026-11-30).
+  const [swapped, setSwapped] = useState(false)
   const [active, setActive] = useState(true) // default (unfiltered) home view?
 
   const seeded = initial !== undefined
@@ -119,6 +125,7 @@ export const ForYouRail = memo(function ForYouRail({ initial, recovery = false, 
         if (next.length >= MIN_RAIL_ITEMS) {
           fromHistory.current = withHistory
           setPersonalized(!!d.personalized)
+          setSwapped(!!d.personalized)
         }
       })
       .catch(() => {})
@@ -174,6 +181,7 @@ export const ForYouRail = memo(function ForYouRail({ initial, recovery = false, 
     <Shelf
       icon={personalized ? Sparkles : TrendingUp}
       title={personalized ? tr('For you', 'Dành cho bạn') : tr('Trending now', 'Đang thịnh hành')}
+      sectionClassName={swapped ? 'reco-swap' : undefined}
       look={look}
       lead={lead}
       watch={listings?.length ?? 0}
