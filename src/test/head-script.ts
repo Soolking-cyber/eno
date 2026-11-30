@@ -4,6 +4,7 @@ import { nativeSiwaHeadJs } from '@/lib/native-siwa-head'
 import { APP_SHEET_HEAD_JS } from '@/lib/app-sheet'
 import { CONCIERGE_FRAME_HEAD_JS } from '@/lib/concierge/frame-head'
 import { STORE_OS_HEAD_JS } from '@/lib/app-store-links'
+import { NO_ADS_HEAD_JS } from '@/lib/adsense'
 import { SESSION_COOKIE_NAME_JS, sessionCookieName } from '@/lib/supabase/session-cookie'
 
 /**
@@ -26,6 +27,7 @@ export function headScriptSource(opts: { appleIos: boolean; homeTwin?: string; s
     NATIVE_SIWA_JS: nativeSiwaHeadJs(opts.appleIos),
     APP_SHEET_HEAD_JS,
     CONCIERGE_FRAME_HEAD_JS,
+    NO_ADS_HEAD_JS,
     SESSION_COOKIE_NAME_JS: opts.supabaseUrl !== undefined ? JSON.stringify(sessionCookieName(opts.supabaseUrl)) : SESSION_COOKIE_NAME_JS,
   }
   for (const [, name] of template.matchAll(/\$\{(\w+)\}/g)) {

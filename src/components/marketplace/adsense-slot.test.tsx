@@ -351,3 +351,108 @@ describe('on the server', () => {
     expect(card).toContain('max-sm:h-[max(272px,calc(50vw+65px))]')
   })
 })
+
+describe('"No ads" (owner 2026-11-30: the cookie card\'s button — Google\'s ads off on this device)', () => {
+  // jsdom's own localStorage is not usable under this runner: a plain in-memory one, per test.
+  beforeEach(() => {
+    const map = new Map<string, string>()
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => map.get(k) ?? null,
+      setItem: (k: string, v: string) => { map.set(k, String(v)) },
+      removeItem: (k: string) => { map.delete(k) },
+      clear: () => map.clear(),
+      key: (i: number) => [...map.keys()][i] ?? null,
+      get length() { return map.size },
+    } as Storage)
+  })
+  afterEach(() => { document.documentElement.classList.remove('no-ads') })
+
+  it('⛔ a device that chose it: no tag, no push, no panel — only the reserved slot, which globals.css hides', async () => {
+    localStorage.setItem('eno:noads', '1')
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<><AdSenseSlot kind="native" shape="card" /><AdSenseSlot kind="native" shape="row" /><AdSenseSlot kind="inline" /></>)
+    await act(async () => {})
+    await act(async () => {})
+    expect(container.querySelector('ins.adsbygoogle')).toBeNull()
+    expect(container.textContent).not.toContain('Advertise on eno.vn')
+    expect(scripts()).toBe(0)
+    expect(window.adsbygoogle).toBeUndefined()
+    expect(container.querySelectorAll('aside.native-noads-hidden')).toHaveLength(3)
+  })
+
+  it('⛔ the head script marks <html> before the first paint (NO_ADS_HEAD_JS)', async () => {
+    const { NO_ADS_HEAD_JS } = await import('@/lib/adsense')
+    new Function(NO_ADS_HEAD_JS)()
+    expect(document.documentElement.classList.contains('no-ads')).toBe(false)
+    localStorage.setItem('eno:noads', '1')
+    new Function(NO_ADS_HEAD_JS)()
+    expect(document.documentElement.classList.contains('no-ads')).toBe(true)
+  })
+
+  it('the feed\'s ad cells: there before, gone the moment "No ads" is chosen on this page', async () => {
+    await freshSlot()
+    const { useGoogleAdCells } = await import('./adsense-slot')
+    const { removeAds } = await import('@/lib/adsense')
+    function Probe() { return <span data-cells={String(useGoogleAdCells())} /> }
+    const { container } = render(<Probe />)
+    const cells = () => container.querySelector('span')!.getAttribute('data-cells')
+    expect(cells()).toBe('true')
+    await act(async () => { removeAds() })
+    expect(cells()).toBe('false')
+    expect(localStorage.getItem('eno:noads')).toBe('1')
+    expect(document.documentElement.classList.contains('no-ads')).toBe(true)
+  })
+
+  it('a slot already waiting never pushes once "No ads" is chosen', async () => {
+    const io = installIO()
+    const AdSenseSlot = await freshSlot()
+    const { removeAds } = await import('@/lib/adsense')
+    render(<AdSenseSlot kind="inline" />)
+    await act(async () => {})
+    await act(async () => { removeAds() })
+    await io.scrollNear()
+    await act(async () => {})
+    if (scripts()) await loadTag()
+    expect(window.adsbygoogle ?? []).toHaveLength(0)
+  })
+})
+
+describe('"No ads" unticked on the same page (commit gate 2026-11-30)', () => {
+  it('the ads come back at once: the feed\'s cells return, and a slot that waited asks Google when near', async () => {
+    const map = new Map<string, string>([['eno:noads', '1']])
+    vi.stubGlobal('localStorage', { getItem: (k: string) => map.get(k) ?? null, setItem: (k: string, v: string) => { map.set(k, v) }, removeItem: (k: string) => { map.delete(k) } } as unknown as Storage)
+    document.documentElement.classList.add('no-ads')
+    const AdSenseSlot = await freshSlot()
+    const { useGoogleAdCells } = await import('./adsense-slot')
+    const { restoreAds, removeAds } = await import('@/lib/adsense')
+    function Probe() { return <span data-cells={String(useGoogleAdCells())} /> }
+    const { container } = render(<><Probe /><AdSenseSlot kind="inline" /></>)
+    await act(async () => {})
+    const cells = () => container.querySelector('span')!.getAttribute('data-cells')
+    expect(cells()).toBe('false')
+    expect(container.querySelector('ins.adsbygoogle')).toBeNull()
+    await act(async () => { restoreAds() })
+    expect(map.has('eno:noads')).toBe(false)
+    expect(document.documentElement.classList.contains('no-ads')).toBe(false)
+    expect(cells()).toBe('true')
+    expect(container.querySelector('ins.adsbygoogle')).not.toBeNull()
+    // …and ticked again: the ad comes down at once.
+    await act(async () => { removeAds() })
+    expect(cells()).toBe('false')
+    expect(container.querySelector('ins.adsbygoogle')).toBeNull()
+    document.documentElement.classList.remove('no-ads')
+  })
+})
+
+describe('the page\'s "No ads" answer follows the head script (commit gate 2026-11-30)', () => {
+  it('<html class="no-ads"> from the first paint holds even after another tab unticked: no ad into a hidden slot', async () => {
+    vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {}, removeItem: () => {} } as unknown as Storage)
+    document.documentElement.classList.add('no-ads')
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<AdSenseSlot kind="inline" />)
+    await act(async () => {})
+    expect(container.querySelector('ins.adsbygoogle')).toBeNull()
+    expect(scripts()).toBe(0)
+    document.documentElement.classList.remove('no-ads')
+  })
+})

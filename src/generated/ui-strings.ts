@@ -2411,6 +2411,7 @@ export const UI_STRINGS: string[] = [
   "No",
   "No API keys yet.",
   "No CV ready? Publish now and add it later from your profile.",
+  "No ads — prefer eno.vn on Google",
   "No answer",
   "No answers match your search.",
   "No apps or AI assistants are connected to your account.",

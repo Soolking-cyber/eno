@@ -1391,6 +1391,10 @@ const nextConfig: NextConfig = {
     const adsenseFrame = " https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.safeframe.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com";
     const adsenseImg = " https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google";
     const adsenseConnect = " https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google";
+    // Google's preferred-sources code (src/lib/preferred-source.ts; the cookie card's "No ads" tick, owner 2026-11-30): its
+    // script, and the frames it draws on the page (its confirmation toast) — news.google.com, which also hosts its popup. It
+    // makes no fetch/XHR of its own (read from publisher.js 1.0.170), so connect-src stays as it is.
+    const preferredSource = " https://news.google.com";
     /**
      * ⛔ THE CARD-TOP-UP CHECKOUT IS A CROSSMINT-HOSTED IFRAME, AND WITHOUT THESE TWO HEADERS IT IS
      * A BLANK BOX THAT NOTHING REPORTS. `frame-src` blocks the frame outright; `Permissions-Policy:
@@ -1450,7 +1454,7 @@ const nextConfig: NextConfig = {
       // the CSP refuses that pixel — expect one `img-src … c.clarity.ms` line per Clarity page view in /api/csp-report.
       // ⚠️ Like www.google-analytics.com, a collect endpoint accepts any project id, so these hosts are an exfiltration
       // path after an XSS; admitted on the same terms as GA's.
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.googletagmanager.com https://challenges.cloudflare.com" + clarityScript + gsiScript + adsenseScript,
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.googletagmanager.com https://challenges.cloudflare.com" + clarityScript + gsiScript + adsenseScript + preferredSource,
       "style-src 'self' 'unsafe-inline'" + gsiStyle,
       // Supabase is PINNED to our exact project host (not *.supabase.co): connect-src is the
       // main post-XSS exfiltration brake, and a wildcard would let stolen data POST to any
@@ -1477,7 +1481,7 @@ const nextConfig: NextConfig = {
       // beacons, switched off at the source instead (analytics-tags.tsx) — eno buys no Google Ads (AdSense, which SHOWS ads, is above), and
       // admitting them would open connect-src to all of www.google.com plus one host per visitor country.
       `connect-src 'self' data: capacitor: ${SUPABASE_ORIGIN} ${SUPABASE_WS} https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://region1.analytics.google.com https://www.googletagmanager.com` + clarityConnect + gsiConnect + adsenseConnect + extraConnect,
-      "frame-src 'self' https://td.doubleclick.net https://challenges.cloudflare.com" + gsiFrame + xmFrame + adsenseFrame,
+      "frame-src 'self' https://td.doubleclick.net https://challenges.cloudflare.com" + gsiFrame + xmFrame + adsenseFrame + preferredSource,
       "worker-src 'self' blob:",
       "manifest-src 'self'",
       // Where violations are sent: report-to (modern, paired with the Reporting-Endpoints

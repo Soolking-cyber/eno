@@ -108,8 +108,13 @@ export const CONSENT_VERSION = 2
  *                (ADSENSE_COPY_VERSION unchanged). ⚠️ The one-time reopen the owner asked for the same day ("re-ask everyone
  *                and start serving") is keyed to WHEN an answer was given — before 2026-11-30 00:00 ICT, on the website
  *                (src/lib/consent.ts consentCardDue / adsense.ts adsReaskDue) — not to this version, so an answer given to 2026-11-29e stands.
+ *   2026-11-30b — "No ads" (owner, 2026-11-30: "add 1 more button to ask users to make us preferred source on google to remove
+ *                ads", then "make it an iframe tick … something shorter"): a tick under the three buttons, "No ads — prefer eno.vn on
+ *                Google" / "Tắt quảng cáo — ưu tiên eno.vn trên Google", which opens Google's preferred-source page for eno.vn
+ *                and turns Google's ads off on the device (src/lib/adsense.ts NO_ADS_KEY); unticked, they come back. It answers
+ *                no consent question and changes none of the words that ask one. Recorded only: nobody is re-asked.
  */
-export const CONSENT_COPY_VERSION = '2026-11-30'
+export const CONSENT_COPY_VERSION = '2026-11-30b'
 
 /**
  * A choice is remembered for 12 months from the moment it was made, then asked again. The cookie's

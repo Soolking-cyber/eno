@@ -255,10 +255,51 @@ describe('CookieConsent — the question', () => {
     }
   })
 
-  it('⛔ the three choices sit in the Town card\'s order — Customize, Reject, Accept — after the sentence', async () => {
+  it('⛔ the three choices sit in the Town card\'s order — Customize, Reject, Accept — after the sentence, and only those three', async () => {
     await openFirstVisitBar()
     const order = [...bar()!.querySelectorAll('button')].map((b) => b.textContent).filter((t) => t && !/^\s*$/.test(t))
     expect(order).toEqual(['Customize', 'Reject', 'Accept'])
+  })
+
+  it('⛔ the "No ads" tick (owner 2026-11-30): opens Google\'s preferred-source page for eno.vn, turns the ads off on this device, answers nothing', async () => {
+    const opened: string[] = []
+    const open = vi.spyOn(window, 'open').mockImplementation(((url: string) => { opened.push(url); return null }) as typeof window.open)
+    const heard = vi.fn()
+    window.addEventListener('eno:noads', heard)
+    await openFirstVisitBar()
+    const tick = screen.getByRole('checkbox', { name: /^No ads — prefer eno\.vn on Google$/ })
+    expect(tick.getAttribute('aria-checked')).toBe('false')
+    fireEvent.click(tick)
+    await advance(0)
+    expect(opened).toEqual(['https://www.google.com/preferences/source?q=eno.vn'])
+    expect(localStorage.getItem('eno:noads')).toBe('1')
+    expect(document.documentElement.classList.contains('no-ads')).toBe(true)
+    expect(heard).toHaveBeenCalledTimes(1)
+    expect(tick.getAttribute('aria-checked')).toBe('true')
+    // The consent question is still open and unanswered.
+    expect(bar()).not.toBeNull()
+    expect(consentAnswered()).toBe(false)
+    expect(beacons).toEqual([])
+    // ⛔ A tap on the WORDS, not the box, toggles it exactly once (a <label> around Base UI's Checkbox — commit gate): unticked.
+    fireEvent.click(screen.getByText('No ads — prefer eno.vn on Google'))
+    await advance(0)
+    expect(tick.getAttribute('aria-checked')).toBe('false')
+    expect(opened).toHaveLength(1)
+    // …and ticked again by the words, then unticked by the box below.
+    fireEvent.click(screen.getByText('No ads — prefer eno.vn on Google'))
+    await advance(0)
+    expect(tick.getAttribute('aria-checked')).toBe('true')
+    expect(opened).toHaveLength(2)
+    // Unticked: the ads come back at once (the slots and the feed follow the event); Google's page is not opened again.
+    fireEvent.click(tick)
+    await advance(0)
+    expect(localStorage.getItem('eno:noads')).toBeNull()
+    expect(document.documentElement.classList.contains('no-ads')).toBe(false)
+    expect(heard).toHaveBeenCalledTimes(4) // tick, untick (words), tick (words), untick
+    expect(tick.getAttribute('aria-checked')).toBe('false')
+    expect(opened).toHaveLength(2)
+    window.removeEventListener('eno:noads', heard)
+    open.mockRestore()
   })
 
   it('⛔ the ✕ closes WITHOUT answering — nothing stored, nothing recorded, exactly like Escape', async () => {
@@ -775,6 +816,7 @@ const COPY_FINGERPRINTS: Record<string, string> = {
   '2026-11-29d': '8b1c561f13fd3c2a',
   '2026-11-29e': '920269bd6901c650',
   '2026-11-30': '79d1af1a7d2980b1',
+  '2026-11-30b': 'b2f8def061411561',
 }
 
 describe('CookieConsent — the copy version is held to the words', () => {
@@ -790,5 +832,32 @@ describe('CookieConsent — the copy version is held to the words', () => {
     expect(code).not.toMatch(/<Tr\b/)
     const hash = createHash('sha256').update(JSON.stringify(pairs)).digest('hex').slice(0, 16)
     expect({ version: CONSENT_COPY_VERSION, hash }).toEqual({ version: CONSENT_COPY_VERSION, hash: COPY_FINGERPRINTS[CONSENT_COPY_VERSION] })
+  })
+})
+
+describe('CookieConsent — "No ads" in the detailed view (the one "Cookie settings" reopens)', () => {
+  it('the same tick sits under its three buttons, so an answered visitor finds it and can untick it', async () => {
+    await openFirstVisitSettings()
+    const tick = screen.getByRole('checkbox', { name: /^No ads — prefer eno\.vn on Google$/ })
+    expect(tick.getAttribute('aria-checked')).toBe('false')
+  })
+})
+
+describe('CookieConsent — "No ads" with Google\'s library ready (owner 2026-11-30: "without leaving the eno.vn app")', () => {
+  it('the tick opens Google\'s own one-tap confirmation — no new tab, no Google page — and the ads go', async () => {
+    const opened: string[] = []
+    const open = vi.spyOn(window, 'open').mockImplementation(((url: string) => { opened.push(url); return null }) as typeof window.open)
+    await openFirstVisitBar()
+    // The card loaded Google's library while shown (src/lib/preferred-source.ts); it "loads" now.
+    const add = vi.fn()
+    for (const f of window.PREFERRED_SOURCE as unknown as Array<(a: unknown) => void>) f({ init: vi.fn(), addPreferredSource: add })
+    fireEvent.click(screen.getByRole('checkbox', { name: /^No ads/ }))
+    await advance(0)
+    expect(add).toHaveBeenCalledTimes(1)
+    expect(opened).toEqual([])
+    expect(localStorage.getItem('eno:noads')).toBe('1')
+    open.mockRestore()
+    localStorage.removeItem('eno:noads')
+    document.documentElement.classList.remove('no-ads')
   })
 })

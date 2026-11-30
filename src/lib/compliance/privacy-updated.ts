@@ -343,5 +343,8 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-11-30'
 // 2026-11-30 a third time (same day): Google's ads in the eno apps from iOS 1.4 and Android 1.0.6, always non-personalised,
 // and the identifiers Google receives there — dated above, with the Quy chế's version 10. Retaken then.
 // 2026-11-30 a fourth time (same day): the ad request waits for its space to come near the screen — dated above, with the Quy
-// chế's version 11. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = 'd8ad0e1faf0c2406'
+// chế's version 11. Retaken then.
+// 2026-11-30 a fifth time (same day): the cookie notice's "No ads" tick (Google's ads off in the browser or app where the reader ticked it, and
+// the flag under "Small reminders", and Google's news.google.com code loaded while that notice shows on the website) — outside any Quy chế amendment (Article 14 never said every visitor); if it deploys
+// after 2026-11-30 ICT, re-date PRIVACY_TEXT_PUBLISHED to that day. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = '6714f588933034f9'

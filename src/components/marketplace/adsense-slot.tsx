@@ -7,8 +7,8 @@ import { IS_MARKETPLACE } from '@/lib/edition'
 import { hasAdsenseConsent, isNativeContext } from '@/lib/consent'
 import { inAppSheetDocument } from '@/lib/app-review-gates'
 import {
-  ADSENSE_CLIENT, ADSENSE_NATIVE, ADSENSE_SCRIPT_SRC, ADSENSE_SLOTS, NATIVE_MIN_WIDTH, adsenseTestMode, appShowsAds, isAdLabTool,
-  rowBannerSize, type NativeShape,
+  ADSENSE_CLIENT, ADSENSE_NATIVE, ADSENSE_SCRIPT_SRC, ADSENSE_SLOTS, NATIVE_MIN_WIDTH, NO_ADS_EVENT, adsRemoved,
+  adsenseTestMode, appShowsAds, isAdLabTool, rowBannerSize, type NativeShape,
 } from '@/lib/adsense'
 import { cn } from '@/lib/utils'
 
@@ -189,7 +189,7 @@ function AdUnit({ variant, onHouse }: { variant: Variant; onHouse: () => void })
       loadAdsense().then((ok) => {
         if (!alive) return
         if (!ok) { onHouse(); return }
-        if (pushed.current || ins.getAttribute('data-adsbygoogle-status')) return
+        if (pushed.current || ins.getAttribute('data-adsbygoogle-status') || adsRemoved()) return
         pushed.current = true
         try { (window.adsbygoogle = window.adsbygoogle || []).push({}) } catch { onHouse() }
       })
@@ -269,9 +269,17 @@ function SlotInner({ variant, onLabel }: { variant: Variant; onLabel: (label: st
   // withdrawal made where no slot was showing (setConsent reloads only a page with slots) or in another tab, a new slot here
   // would still be personalised — eno's panel stands in until the next full load asks for non-personalised ads.
   useEffect(() => {
-    if (isNativeContext() && !appShowsAds(navigator.userAgent, inAppSheetDocument())) return
-    if (navigator.webdriver || isAdLabTool(navigator.userAgent || '')) { setState('house'); return }
-    setState(window.__enoAdsensePersonalised && !hasAdsenseConsent() ? 'house' : 'ads')
+    const decide = () => {
+      // ⛔ "No ads" here (src/lib/adsense.ts NO_ADS_KEY): an empty, hidden box (globals.css) and no request — and a ticked tick
+      // takes a showing ad down at once; an untick lets the slot decide again (it asks Google only when near, as ever).
+      if (adsRemoved()) { setState('pending'); return }
+      if (isNativeContext() && !appShowsAds(navigator.userAgent, inAppSheetDocument())) return
+      if (navigator.webdriver || isAdLabTool(navigator.userAgent || '')) { setState('house'); return }
+      setState(window.__enoAdsensePersonalised && !hasAdsenseConsent() ? 'house' : 'ads')
+    }
+    decide()
+    window.addEventListener(NO_ADS_EVENT, decide)
+    return () => window.removeEventListener(NO_ADS_EVENT, decide)
   }, [])
   const content = state === 'ads' ? <AdUnit variant={variant} onHouse={toHouse} /> : state === 'house' ? <HousePanel variant={variant} /> : null
   return (
@@ -330,11 +338,16 @@ export function AdSenseSlot(props: AdSenseSlotProps) {
   )
 }
 
-const noSubscribe = () => () => {}
+/** The tick, on this page, either way (another tab's choice takes effect from that tab's next page load here: adsense.ts pageNoAds). */
+function subscribeNoAds(on: () => void): () => void {
+  window.addEventListener(NO_ADS_EVENT, on)
+  return () => window.removeEventListener(NO_ADS_EVENT, on)
+}
 /** Client: may this page show Google's ads at all? Not in an app web view that never registered with Google (src/lib/adsense.ts
- *  appShowsAds). Robots still get the cells (eno's panel fills them), so the layout is the same for every reader. */
+ *  appShowsAds), nor where the reader chose "No ads" (adsRemoved). Robots still get the cells (eno's panel fills them), so the
+ *  layout is the same for every reader. */
 function googleAdsHere(): boolean {
-  return IS_MARKETPLACE && (!isNativeContext() || appShowsAds(navigator.userAgent, inAppSheetDocument()))
+  return IS_MARKETPLACE && !adsRemoved() && (!isNativeContext() || appShowsAds(navigator.userAgent, inAppSheetDocument()))
 }
 const serverAdsHere = () => IS_MARKETPLACE
 
@@ -345,5 +358,5 @@ const serverAdsHere = () => IS_MARKETPLACE
  * server's HTML but the full-width row after page one, which is hidden there anyway.
  */
 export function useGoogleAdCells(): boolean {
-  return useSyncExternalStore(noSubscribe, googleAdsHere, serverAdsHere)
+  return useSyncExternalStore(subscribeNoAds, googleAdsHere, serverAdsHere)
 }

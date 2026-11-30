@@ -2535,6 +2535,11 @@ html.native .native-app-hidden {
 html.native:not(.native-ads) .native-noads-hidden {
   display: none;
 }
+/* …and on every device whose reader tapped the cookie card's "No ads" (src/lib/adsense.ts NO_ADS_KEY; owner 2026-11-30):
+   the head script adds `no-ads` before the first frame, so a reserved slot is never drawn and nothing shifts. */
+html.no-ads .native-noads-hidden {
+  display: none;
+}
 /* SIGN IN WITH APPLE (src/lib/apple-signin.ts) — the sign-in providers' first frame. Same contract as the two
    rules above: the classes sit only on the Google / Apple controls of sign-in-form.tsx, and `native-siwa` is
    added to <html> by the pre-paint head script ONLY in an iOS binary that carries the `EnoSignIn` plugin AND
