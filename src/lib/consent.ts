@@ -33,7 +33,7 @@ import {
 } from './consent-value'
 import { inAppSheetDocument } from '@/lib/app-review-gates'
 import { CONSENT_COPY_KEY, copyRecordNamesClarity, serializeConsentCopy } from './clarity'
-import { adsReaskDue, copyRecordNamesAds } from './adsense'
+import { adsReaskDue, copyRecordNamesAds, noAdsReaskDue } from './adsense'
 
 export type { ConsentAnswer, ConsentFlags, ConsentPurpose } from './consent-value'
 
@@ -137,7 +137,9 @@ export function consentCardDue(): boolean {
   const c = readConsent()
   if (!c) return true
   if (isNativeContext()) return false
-  return adsReaskDue(c.ts, localGet(CONSENT_COPY_KEY), CONSENT_COPY_VERSION)
+  const record = localGet(CONSENT_COPY_KEY)
+  // Two one-time reopens (src/lib/adsense.ts): Google's ads named on the card, and its "No ads" tick (owner 2026-11-30).
+  return adsReaskDue(c.ts, record, CONSENT_COPY_VERSION) || noAdsReaskDue(c.ts, record, CONSENT_COPY_VERSION)
 }
 
 /** May this purpose run on this device right now? Native forces analytics and advertising off. */

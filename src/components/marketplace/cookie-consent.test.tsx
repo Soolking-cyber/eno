@@ -364,6 +364,18 @@ describe('CookieConsent — the question', () => {
     expect(bar()).toBeNull()
   })
 
+  // Owner, 2026-11-30: "1 time reask" — an answer given before the "No ads" tick went live (20:30 ICT) reopens the card ONCE,
+  // so the visitor meets the tick (src/lib/adsense.ts noAdsReaskDue); answering writes the record, and it never reopens again.
+  it('an answer given this evening before the "No ads" tick existed is asked once more, and meets the tick', async () => {
+    const ts = 1_796_045_400 - 3_600
+    localStorage.setItem('eno-consent-v2', `v2.000.${ts}.abcdefgh1234`)
+    localStorage.setItem('eno-consent-copy', `${ts}.2026-11-30`)
+    mount()
+    await advance(5_000)
+    expect(bar()).not.toBeNull()
+    expect(screen.getByText('No ads — prefer eno.vn on Google')).toBeTruthy()
+  })
+
   it('fired on /signin it is deferred, not dropped — and shown on the next page', async () => {
     goTo('/signin')
     const r = mount()

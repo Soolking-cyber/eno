@@ -112,7 +112,9 @@ export const CONSENT_VERSION = 2
  *                ads", then "make it an iframe tick … something shorter"): a tick under the three buttons, "No ads — prefer eno.vn on
  *                Google" / "Tắt quảng cáo — ưu tiên eno.vn trên Google", which opens Google's preferred-source page for eno.vn
  *                and turns Google's ads off on the device (src/lib/adsense.ts NO_ADS_KEY); unticked, they come back. It answers
- *                no consent question and changes none of the words that ask one. Recorded only: nobody is re-asked.
+ *                no consent question and changes none of the words that ask one. Recorded only: nobody is re-asked by this
+ *                version. ⚠️ The one-time reopen the owner asked for that evening ("1 time reask", so earlier answers meet the
+ *                tick) is keyed to WHEN an answer was given — before 20:30 ICT, on the website (adsense.ts noAdsReaskDue).
  */
 export const CONSENT_COPY_VERSION = '2026-11-30b'
 

@@ -202,6 +202,29 @@ export function adsReaskDue(answerTs: number | null, record: string | null | und
   return answerTs === null || answerTs < ADSENSE_LIVE_S
 }
 
+/** The cookie card's "No ads" tick went live with aa97a19f7 (deploy done ~20:20 ICT on 2026-11-30): 20:30 ICT. */
+export const NO_ADS_LIVE_S = 1_796_045_400
+/** The first card copy that carried the tick (consent-value.ts history, 2026-11-30b). */
+export const NO_ADS_COPY_VERSION = '2026-11-30b'
+
+/**
+ * Owner, 2026-11-30: "1 time reask" — so the visitors who answered before the "No ads" tick existed see it once. The card
+ * reopens ONCE for every answer given before NO_ADS_LIVE_S, unless this device's record shows the answer was given to a card
+ * carrying the tick. The old answer stays in force until the visitor answers again; answering writes the record, so it never
+ * reopens twice. Both conditions, never one — the reasons adsReaskDue gives. On the website only (consent.ts consentCardDue).
+ */
+export function noAdsReaskDue(answerTs: number | null, record: string | null | undefined, currentCopyVersion: string): boolean {
+  if (answerTs === null) return true
+  // Fails closed like copyRecordNamesAds: no record, a malformed one, another answer's, or an older card → asked once more.
+  const m = record ? COPY_RECORD_RE.exec(record.trim()) : null
+  const shown = m && Number(m[1]) === answerTs ? m[2] : null
+  if (shown !== null && shown >= NO_ADS_COPY_VERSION && shown <= currentCopyVersion) return false
+  // The record proves this answer was given to a card WITHOUT the tick (a tab still on the old build after 20:30, a clock
+  // running ahead): asked once more whatever the time says (commit gate). Answering writes a record with the tick, so once.
+  if (shown !== null && shown < NO_ADS_COPY_VERSION) return true
+  return answerTs < NO_ADS_LIVE_S
+}
+
 /**
  * The cookies AdSense sets on eno.vn's own domain. Since 2026-11-30 (ads for every website visitor) eno no longer deletes
  * them: Google sets them for the non-personalised ads too (/privacy says so).
