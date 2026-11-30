@@ -35,6 +35,7 @@ vi.mock('@/lib/core/listings', () => ({
   }),
 }))
 vi.mock('@/lib/log', () => ({ logError: vi.fn() }))
+vi.mock('@/lib/edition-scope', () => ({ scopedListingWhere: async (w: unknown) => w }))
 
 const { GET } = await import('./route')
 

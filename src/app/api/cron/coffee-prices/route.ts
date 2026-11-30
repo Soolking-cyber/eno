@@ -2,6 +2,7 @@ import { route } from '@/lib/api/handler'
 import { db } from '@/lib/db'
 import { updateListingCore } from '@/lib/core/listings'
 import { logError } from '@/lib/log'
+import { scopedListingWhere } from '@/lib/edition-scope'
 import { ictDay, ENO_TRADING_SELLER_ID } from '@/lib/coffee-prices'
 import { ALERT_SKIPS, COFFEE_ROWS, NOTION_SITE, parseSheet, planSync, sheetQuery } from '@/lib/coffee-sync'
 
@@ -43,7 +44,8 @@ export const GET = route({ auth: 'cron' }, async ({ req }) => {
   if (!rows) return Response.json({ ok: false, error: 'sheet_unrecognised' }, { status: 502 })
 
   const lots = await db.listing.findMany({
-    where: { id: { in: Object.keys(COFFEE_ROWS) }, sellerId: ENO_TRADING_SELLER_ID, priceUnit: 'VND/kg' },
+    // The marketplace scope wraps the predicate (edition-lint rule A: never spread beside a sellerId).
+    where: await scopedListingWhere({ id: { in: Object.keys(COFFEE_ROWS) }, sellerId: ENO_TRADING_SELLER_ID, priceUnit: 'VND/kg' }),
     select: { id: true, price: true, status: true },
   })
   // Only an ACTIVE lot is repriced; a hidden, sold or removed one is skipped quietly (gate review: a price drop on it would
