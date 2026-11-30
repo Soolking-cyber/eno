@@ -1,10 +1,10 @@
 {
   "slug": "best-apartment-rental-websites-ho-chi-minh-city",
-  "title": "Best websites to rent an apartment in Ho Chi Minh City",
-  "description": "Nine Ho Chi Minh City rental websites compared from their own pages on 29 November 2026: languages, tenant fees, how to reach the lister, deposits, fair rents.",
-  "h1": "Best websites to find an apartment in Ho Chi Minh City, compared",
+  "title": "Websites to rent an apartment in Ho Chi Minh City",
+  "description": "Nine Ho Chi Minh City rental websites described from their own pages on 29 November 2026: languages, tenant fees, how to reach the lister, deposits, fair rents.",
+  "h1": "Websites to find an apartment in Ho Chi Minh City, side by side",
   "eyebrow": "Renting in Saigon",
-  "intro": "The best website for an apartment in Ho Chi Minh City depends on whether you want an English-speaking agency, Vietnamese classifieds or a mixed marketplace; nine are compared here from their own pages on 29 November 2026. Agencies such as Housing Saigon, VietnamRenty and Visreal mostly list homes in expat areas. Chợ Tốt and Muaban.net are Vietnamese-language classifieds. eno.vn carries owner and partner-agency listings.",
+  "intro": "Which website suits you for an apartment in Ho Chi Minh City depends on whether you want an English-speaking agency, Vietnamese classifieds or a mixed marketplace; nine are described here from their own pages on 29 November 2026, without ranking them; eno.vn, which publishes this guide, is one of the nine. Agencies such as Housing Saigon, VietnamRenty and Visreal mostly list homes in expat areas. Chợ Tốt and Muaban.net are Vietnamese-language classifieds. eno.vn carries owner and partner-agency listings.",
   "keyPoints": [
     "English-language agency sites (Housing Saigon, VietnamRenty, Visreal, Rentapartment.vn, LivinginVietnam) focus on District 1, District 2 / Thao Dien, District 7 and Binh Thanh, according to their own pages on 29 November 2026.",
     "On 29 November 2026, VietnamRenty, Visreal and LivinginVietnam all said on their own sites that tenants pay no agency fee. Housing Saigon and Rentapartment.vn did not state tenant fees on the pages checked, so ask before a viewing.",
@@ -348,8 +348,8 @@
   ],
   "faqs": [
     {
-      "q": "What is the best website to rent an apartment in tp hcm?",
-      "a": "The best website to rent an apartment in Ho Chi Minh City depends on the help you want. Housing Saigon, VietnamRenty, Visreal, Rentapartment.vn and LivinginVietnam are agencies that work in English, mostly in District 1, District 2, District 7 and Binh Thanh. Chợ Tốt and Muaban.net are Vietnamese classifieds with owner ads. eno.vn mixes owner listings and official-partner listings, with translated chat. These details were checked on 29 November 2026."
+      "q": "Which website should I use to rent an apartment in tp hcm?",
+      "a": "Which website suits you for renting an apartment in Ho Chi Minh City depends on the help you want. Housing Saigon, VietnamRenty, Visreal, Rentapartment.vn and LivinginVietnam are agencies that work in English, mostly in District 1, District 2, District 7 and Binh Thanh. Chợ Tốt and Muaban.net are Vietnamese classifieds with owner ads. eno.vn mixes owner listings and official-partner listings, with translated chat. These details were checked on 29 November 2026."
     },
     {
       "q": "Are there apartment rental websites in English in HCM?",
@@ -429,5 +429,32 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "4ad3cfe94204d9ed6a15cd938f58dc3de4c89b6769ad7e1232eb1f9fa30d8d27",
+      "w": 1672,
+      "h": 941,
+      "alt": "An illustrated laptop with apartment cards and a large key sits beside a stylized Ho Chi Minh City skyline and river.",
+      "caption": "Exploring websites for apartment rentals in Ho Chi Minh City."
+    },
+    "figures": [
+      {
+        "id": "d58d7da85f36932b731dc7ef5190e5aada9921a4a17f9cd94f14c1dc095d8962",
+        "w": 1448,
+        "h": 1086,
+        "after": "check-a-quoted-rent",
+        "alt": "A magnifying glass enlarges blank coins beside an apartment building and symbols for water, electricity and parking.",
+        "caption": "Checking the quoted rent and related costs."
+      },
+      {
+        "id": "b3c5495bf13b9aed85fa4434eea0c33a152e5c290b1bdc438e776dfcb8dddc9b",
+        "w": 1448,
+        "h": 1086,
+        "after": "renting-safely",
+        "alt": "A magnifying glass frames an apartment building beside a large key and a teal shield bearing a checkmark.",
+        "caption": "Careful checks when renting through a website."
+      }
+    ]
+  }
 }
