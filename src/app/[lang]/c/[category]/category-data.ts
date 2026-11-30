@@ -16,6 +16,8 @@ import { CITY_PROVINCES } from '@/lib/site-facts'
 import { RENTAL_PLACES } from '@/lib/rental-places'
 import { isIndexableCount } from '@/lib/index-floor'
 import { jobCityChips, type JobCity } from './job-cities'
+import { RENTAL_CITIES, isRentalCitySlug } from '@/lib/rental-cities'
+import { districtPageRows } from '@/lib/district-page-base'
 
 /**
  * The category page's live numbers beyond the headline count — shared by `generateMetadata` and the
@@ -49,7 +51,24 @@ export const loadDistrictChips = cache(async (categoryId: string, placesOnly = f
     where: await scopedListingWhere({ AND: [{ ...live(categoryId), district: { not: null } }, placesOnly ? RENTAL_PLACES : {}] }, { teachers: true }),
     _count: { _all: true },
   })
-  return mergeDistrictGroups(groups.map((g) => ({ district: g.district, count: g._count._all }))).filter((c) => isIndexableCount(c.count))
+  return mergeDistrictGroups(groups.map((g) => ({ district: g.district, count: g._count._all })))
+    // ⛔ On rentals a stored district that names a CITY ("Hà Nội") is no district: its slug is a city page's (rental-cities.ts).
+    .filter((c) => isIndexableCount(c.count) && !(placesOnly && isRentalCitySlug(c.slug)))
+})
+
+/**
+ * /c/rentals' city chips — Ho Chi Minh City, Hanoi, Da Nang, each linking its city page (rental-cities.ts) — ahead of the
+ * district chips in the "By area" row and the phone strip. Counted exactly as the city page counts its `total` (the district
+ * page's base rows, places only, AND the area filter's province), and only a city at the indexing floor is a chip: a chip to a
+ * `noindex` page is a followed link to a page we asked Google to drop. The count orders nothing; RENTAL_CITIES does.
+ */
+// Keyed on the two strings, not on `cat`: React's cache() compares arguments by reference, so an object key would miss.
+export const loadRentalCityChips = cache(async (categoryId: string, slug: string): Promise<DistrictChip[]> => {
+  if (slug !== 'rentals') return []
+  const base = districtPageRows({ id: categoryId, slug })
+  const counts = await Promise.all(RENTAL_CITIES.map(async (c) =>
+    db.listing.count({ where: await scopedListingWhere({ AND: [base, provinceWhere(c.province)] }, { teachers: true }) })))
+  return RENTAL_CITIES.map((c, i) => ({ slug: c.slug, label: c.label, count: counts[i] })).filter((c) => isIndexableCount(c.count))
 })
 
 /**

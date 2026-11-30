@@ -90,7 +90,8 @@ describe('rentals headline — the HCMC wording only while the stock supports it
     // An apartments headline never names the cities over rooms or offices alone.
     expect(rentalsHeadline({ allHcmc: false, namedCities: true, kinds: rentalKinds({ 'office-rental': 3 }) })).toBe('rentals-vietnam')
     expect(rentalsHeadline({ ...LIVE, allHcmc: false, namedCities: false })).toBe('rentals-vietnam')
-    expect(RENTALS_H1['apartments-cities']).toEqual({ en: 'Apartments for rent in Ho Chi Minh City, Hanoi & Da Nang', vi: 'Cho thuê căn hộ ở TP.HCM, Hà Nội và Đà Nẵng' })
+    // Since the city pages (owner 2026-11-30, rental-cities.ts) the hub says "Vietnam": each city's search has its own page.
+    expect(RENTALS_H1['apartments-cities']).toEqual({ en: 'Apartments for rent in Vietnam', vi: 'Cho thuê căn hộ tại Việt Nam' })
   })
 
   it('namedCitiesHold: every named city has real stock and the three hold nearly all of it', () => {

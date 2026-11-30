@@ -57,7 +57,7 @@ export function RentalsHeading({ headline }: { headline: RentalsHeadline }) {
     case 'rentals-hcmc':
       return <>{tr('Rentals in Ho Chi Minh City', 'Cho thuê ở TP. Hồ Chí Minh')}</>
     case 'apartments-cities':
-      return <>{tr('Apartments for rent in Ho Chi Minh City, Hanoi & Da Nang', 'Cho thuê căn hộ ở TP.HCM, Hà Nội và Đà Nẵng')}</>
+      return <>{tr('Apartments for rent in Vietnam', 'Cho thuê căn hộ tại Việt Nam')}</>
     default:
       return <>{tr('Rentals in Vietnam', 'Cho thuê tại Việt Nam')}</>
   }
@@ -77,7 +77,7 @@ export function RentalsHeadingShort({ headline, className }: { headline: Rentals
         ? tr('Apartments & houses for rent in HCMC', 'Cho thuê căn hộ và nhà tại TP.HCM')
         : headline === 'apartments-hcmc'
           ? tr('Apartments for rent in HCMC', 'Cho thuê căn hộ ở TP.HCM')
-          : tr('Apartments in HCMC, Hanoi & Da Nang', 'Căn hộ ở TP.HCM, Hà Nội, Đà Nẵng')}
+          : tr('Apartments in Vietnam', 'Căn hộ ở Việt Nam')}
     </p>
   )
 }

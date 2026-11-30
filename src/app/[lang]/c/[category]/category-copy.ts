@@ -134,7 +134,8 @@ export const NAMED_CITY_FLOOR = 25
 export const NAMED_CITIES_SHARE = 0.9
 
 /**
- * May the headline say "in HCMC, Hanoi & Da Nang"? (Rankspot, 2026-11-24.) The page's queries are "apartment(s) for rent in Ho Chi
+ * May the headline say "Apartments for rent"? It named "HCMC, Hanoi & Da Nang" from 2026-11-24 to 11-30, when each city got its own
+ * page and the hub's words became "in Vietnam" (HEADLINE_TITLE); the rule still guards the "apartments" claim. (Rankspot, 2026-11-24.) The page's queries are "apartment(s) for rent in Ho Chi
  * Minh City / HCMC / Hanoi", and eno.vn sat at positions 45–70 on them under "Rentals in Vietnam". That fallback took over when the
  * Hanoi and Da Nang partners broke "every rental is in HCMC" (eno-housing-partners, eno-cvr-partner, 11-22/23).
  * ⛔ TRUE OF THE STOCK, NOT ASPIRATIONAL: each city it names holds real apartments (NAMED_CITY_FLOOR), and those apartments are nearly
@@ -165,7 +166,10 @@ const HEADLINE_TITLE: Record<RentalsHeadline, Record<PageLang, string>> = {
   'apartments-houses-hcmc': { en: 'Apartments & Houses for Rent in Ho Chi Minh City', vi: 'Cho thuê căn hộ và nhà tại TP. Hồ Chí Minh' },
   'apartments-hcmc': { en: 'Apartments for Rent in Ho Chi Minh City', vi: 'Cho thuê căn hộ ở TP. Hồ Chí Minh' },
   'rentals-hcmc': { en: 'Rentals in Ho Chi Minh City', vi: 'Cho thuê ở TP. Hồ Chí Minh' },
-  'apartments-cities': { en: 'Apartments for Rent in Ho Chi Minh City, Hanoi & Da Nang', vi: 'Cho thuê căn hộ ở TP.HCM, Hà Nội và Đà Nẵng' },
+  // ⛔ "VIETNAM", NOT THE THREE CITIES, SINCE THE CITY PAGES (owner 2026-11-30; rental-cities.ts): each city has its own page
+  // titled for its own search, and a hub titled "Apartments for Rent in Ho Chi Minh City, …" competed with the HCMC page for it
+  // (Opus plan review). The variant still needs `namedCitiesHold` — apartments are nearly everything listed.
+  'apartments-cities': { en: 'Apartments for Rent in Vietnam', vi: 'Cho thuê căn hộ tại Việt Nam' },
   // ⚠️ THE FALLBACK IS THE OLD WORDING WITHOUT ITS "— Trusted listings" TAIL (see the header).
   'rentals-vietnam': { en: 'Rentals in Vietnam', vi: 'Cho thuê tại Việt Nam' },
 }
@@ -248,7 +252,7 @@ export const RENTALS_H1: Record<RentalsHeadline, Record<PageLang, string>> = {
   'apartments-houses-hcmc': { en: 'Apartments & houses for rent in Ho Chi Minh City', vi: HEADLINE_TITLE['apartments-houses-hcmc'].vi },
   'apartments-hcmc': { en: 'Apartments for rent in Ho Chi Minh City', vi: HEADLINE_TITLE['apartments-hcmc'].vi },
   'rentals-hcmc': { en: 'Rentals in Ho Chi Minh City', vi: HEADLINE_TITLE['rentals-hcmc'].vi },
-  'apartments-cities': { en: 'Apartments for rent in Ho Chi Minh City, Hanoi & Da Nang', vi: HEADLINE_TITLE['apartments-cities'].vi },
+  'apartments-cities': { en: 'Apartments for rent in Vietnam', vi: HEADLINE_TITLE['apartments-cities'].vi },
   'rentals-vietnam': { en: 'Rentals in Vietnam', vi: HEADLINE_TITLE['rentals-vietnam'].vi },
 }
 
@@ -643,6 +647,12 @@ export type DistrictFacts = {
   place: { en: string; vi: string }
   /** A curated DISTRICTS place — i.e. in HCMC, so the city can be named after it. */
   inHcmc: boolean
+  /**
+   * Rentals: the city a non-curated place is in (rental-cities.ts `short`), named after it as HCMC is after a curated one —
+   * "Apartments for Rent in Tay Ho, Hanoi" (owner 2026-11-30: the Hanoi and Da Nang pages never named their city). Unused
+   * while `inHcmc`, and on a city page (null there: the place IS the city).
+   */
+  city?: { en: string; vi: string } | null
   total: number
   linked: LinkedTier
   /**
@@ -710,7 +720,8 @@ export function districtMetadata(f: DistrictFacts, lang: PageLang, siteName: str
    */
   const homes = f.category.slug === 'rentals' && f.homes && f.homes.total > 0 ? f.homes : null
   if (homes) {
-    const short = f.inHcmc ? { en: `, ${HCMC_SHORT.en}`, vi: `, ${HCMC_SHORT.vi}` } : { en: '', vi: '' }
+    const named = f.inHcmc ? HCMC_SHORT : f.city ?? null
+    const short = named ? { en: `, ${named.en}`, vi: `, ${named.vi}` } : { en: '', vi: '' }
     const headline = districtRentalsHeadline(homes)
     const description = homesDescription(homes, f.place, short, f.homesLinked ?? 'none', lang)
     if (headline) {
@@ -721,7 +732,7 @@ export function districtMetadata(f: DistrictFacts, lang: PageLang, siteName: str
     }
     return { title: districtMetadata({ ...f, homes: null }, lang, siteName).title, description }
   }
-  const city = f.inHcmc ? `, ${HCMC_NAME[lang]}` : ''
+  const city = f.inHcmc ? `, ${HCMC_NAME[lang]}` : f.category.slug === 'rentals' && f.city ? `, ${f.city[lang]}` : ''
   const n = formatCountFull(f.total, lang)
   /**
    * The tail after the count. Nothing linked: REPORT_SENTENCE — the on-page DistrictLede's own tail

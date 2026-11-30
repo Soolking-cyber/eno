@@ -1,6 +1,7 @@
 import { db } from '@/lib/db'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { slugify } from '@/lib/slug'
+import { prefixedTwinSlug } from '@/lib/district-canonical'
 import type { Prisma } from '@/generated/prisma/client'
 import { DISTRICTS } from '@/components/marketplace/listings-explorer.constants'
 import { districtMatchWhere, longerDistrictSpellings, SEARCH_WIDENED_DISTRICTS } from '@/lib/district-match'
@@ -65,12 +66,45 @@ export async function allDistrictNames(): Promise<string[]> {
 export async function districtNamesForSlug(slug: string): Promise<string[]> {
   const wanted = slug.trim()
   if (!wanted) return []
-  return (await allDistrictNames()).filter((n) => slugify(n) === wanted)
+  // …and the prefixed spellings of a non-curated place ("Quận Tây Hồ" under `tay-ho`): the page's URL drops the prefix
+  // (district-canonical.ts strippedAdminPrefix), so its scope must hold the rows the prefixed URL used to show.
+  return (await allDistrictNames()).filter((n) => slugify(n) === wanted || prefixedTwinSlug(n) === wanted)
+}
+
+let prefixedCache: { at: number; map: Map<string, string> } | null = null
+
+/**
+ * THE UNPREFIXED URL OF AN OLD PREFIXED DISTRICT SLUG — `quan-tay-ho` → `tay-ho` — or null.
+ *
+ * Read from the stored names of ANY status: the "Quận Tây Hồ" rows the Hanoi URL was built from are all expired, and the URL kept
+ * its search impressions (GSC 2026-11-30). A stored "Quận"/"Huyện" name maps its own slug to its twin (district-canonical.ts
+ * `prefixedTwinSlug`), so "Quán Thánh" — a name — never redirects. Memoized like the vocabulary above; the page counts the target
+ * before it 308s, so a stale entry can never redirect to a 404.
+ */
+export async function adminPrefixTarget(slug: string): Promise<string | null> {
+  if (!prefixedCache || Date.now() - prefixedCache.at >= TTL) {
+    const groups = await db.listing.groupBy({
+      by: ['district'],
+      where: await scopedListingWhere({ OR: [{ district: { startsWith: 'Quận ' } }, { district: { startsWith: 'Huyện ' } }] }),
+      orderBy: { district: 'asc' },
+      take: MAX_DISTRICTS,
+    })
+    // Never silent at the cap (as allDistrictNames): "Huyện …" sorts first, so the tail lost would be the "Quận …" redirects.
+    if (groups.length >= MAX_DISTRICTS) console.error(`[district-slug] prefixed district names hit the ${MAX_DISTRICTS} cap — some old quan-/huyen- URLs 404; raise MAX_DISTRICTS`)
+    const map = new Map<string, string>()
+    for (const g of groups) {
+      const twin = g.district ? prefixedTwinSlug(g.district) : null
+      if (twin) map.set(slugify(g.district!), twin)
+    }
+    prefixedCache = { at: Date.now(), map }
+  }
+  return prefixedCache.map.get(slug) ?? null
 }
 
 /** Test seam: forget the memoized district list. */
 export function resetDistrictNameCache(): void {
   cached = null
+  prefixedCache = null
 }
 
 
