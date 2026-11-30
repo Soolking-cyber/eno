@@ -722,7 +722,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
           <div className="mt-14 max-w-3xl space-y-2 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
             <p>
               <ArrowUpRight className="mr-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden />
-              {chrome.publishedBy[0]}<strong className="font-semibold text-foreground">{SITE_NAME}</strong>{chrome.publishedBy[1]}
+              {chrome.publishedBy[0]}{/* A span, not <strong>: a guide that bolds the site name once in its own text would repeat it here (Seobility "duplicate strong" on 20 guides, 2026-11-30). */}<span className="font-semibold text-foreground">{SITE_NAME}</span>{chrome.publishedBy[1]}
             </p>
           </div>
           {content.alternate?.lang === 'vi' && <ViPairLink href={content.alternate.href} name={content.alternate.name} />}

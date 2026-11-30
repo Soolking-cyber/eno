@@ -119,7 +119,9 @@ export function PriceTable({ rows, known, updated, heading, id, seeAll: seeAllPr
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {models.map((model) => (
           <div key={model} className="border-t border-border pt-4">
-            <h3 className="text-sm font-bold text-foreground">{model}</h3>
+            {/* The same model heads a table under "New" and one under "Second-hand" on one page: the hidden half keeps the two headings
+                apart for a screen reader and a crawler (Seobility "duplicate heading", 2026-11-30) without adding words on screen. */}
+            <h3 className="text-sm font-bold text-foreground">{model}<span className="sr-only">{' — '}{condition === 'new' ? <Tr text="brand new" /> : <Tr text="second-hand" />}</span></h3>
             <table className="mt-3 w-full text-sm">
               <thead>
                 <tr className="text-left text-xs text-muted-foreground">

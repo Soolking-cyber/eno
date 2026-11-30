@@ -9,6 +9,8 @@ export const VI_OVERRIDES: Record<string, string> = {
   "Previous page": "Trang trước",
   "Next page": "Trang sau",
   "Used iPhones from partner shops": "iPhone cũ từ cửa hàng đối tác",
+  "brand new": "máy mới",
+  "second-hand": "máy cũ",
   "Ad · Open a product and use Buy now in the shop chat. We may earn a commission through AccessTrade.": "Quảng cáo · Mở sản phẩm rồi chọn Mua ngay trong cuộc trò chuyện với cửa hàng. Chúng tôi có thể nhận hoa hồng qua AccessTrade.",
   "New prices from the shops could not be read just now — they are back on the next refresh.": "Hiện chưa đọc được giá máy mới từ các cửa hàng — giá sẽ có lại ở lần cập nhật tới.",
   "See every new and like-new listing": "Xem mọi tin máy mới và như mới",
