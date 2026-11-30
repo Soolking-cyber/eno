@@ -46,6 +46,11 @@
 // 2026-11-30: "no need to ask just serve everyone"; IMMEDIATE, like version 8; the Terms stay at their version 5):
 // src/app/[lang]/regulations/v8, the Quy chế in force on 30/11/2026 until version 9 replaced it that day. Permanently, like
 // the others — a same-day successor does not make version 8 any less a text that was in force.
+// ⚠️ THE QUY CHẾ'S VERSION 9 IS ARCHIVED SINCE ITS VERSION 10 (2026-11-30, THE SAME DAY AGAIN — a Quy chế-only amendment of
+// Article 14: Google's ads also in the eno apps from iOS 1.4 and Android 1.0.6, through Google's Mobile Ads SDK, in the same
+// places as the website and always non-personalised; owner, 2026-11-30: "ios and android apps next they should show ads
+// too", legal "Immediate"; the Terms stay at their version 5): src/app/[lang]/regulations/v9, the Quy chế in force on
+// 30/11/2026 until version 10 replaced it that day. Permanently, like the others.
 // ⚠️ THE TWO DOCUMENTS' VERSION NUMBERS PARTED AT 2: the Terms' version 3 (TERMS_V2_SUPERSEDED_BY, LEGAL_AMENDMENT)
 // and the Quy chế's version 3 (V2_SUPERSEDED_BY, REGULATIONS_AMENDMENT) are different amendments on different
 // days. Never read one's record for the other.
@@ -81,9 +86,13 @@
 //   · V7_SUPERSEDED_BY — LITERALS since the Quy chế's version 9 re-used REGULATIONS_AMENDMENT (2026-11-30, the same day):
 //     version 8's real dates, published and in force 30/11/2026 (immediate). They also date version 8's Article 17 entry and
 //     the META of the /regulations/v8 archive;
-//   · V8_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '9'.
-//   ⚠️ A SAME-DAY SUCCESSOR (version 9 on version 8's day): V7_SUPERSEDED_BY and V8_SUPERSEDED_BY print the same date, which
-//   is true. Only the order is held strictly (legal-archive.test.ts): a later version is never dated BEFORE an earlier one.
+//   · V8_SUPERSEDED_BY — LITERALS since the Quy chế's version 10 re-used REGULATIONS_AMENDMENT (2026-11-30, the same day
+//     again): version 9's real dates, published and in force 30/11/2026 (immediate). They also date version 9's Article 17
+//     entry and the META of the /regulations/v9 archive;
+//   · V9_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '10'.
+//   ⚠️ SAME-DAY SUCCESSORS (versions 9 and 10 on version 8's day): V7_SUPERSEDED_BY, V8_SUPERSEDED_BY and V9_SUPERSEDED_BY
+//   print the same date, which is true. Only the order is held strictly (legal-archive.test.ts): a later version is never
+//   dated BEFORE an earlier one.
 
 import { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT, dateEn, dateVi } from './legal-amendment'
 
@@ -340,13 +349,14 @@ export const V8_PATHS = { regulations: archivedPath('regulations', V8) } as cons
 /**
  * The amendment that replaced the Quy chế's version 8: version 9 (Article 14 — Google's ads shown to every visitor of the
  * website, in the same fixed, labelled places, and personalised only for an Advertising choice given to the notice that
- * names them; owner, 2026-11-30: "no need to ask just serve everyone"), on version 8's own day. See the ⛔ above before
- * touching REGULATIONS_AMENDMENT.
+ * names them; owner, 2026-11-30: "no need to ask just serve everyone"), on version 8's own day, published and in force
+ * 30/11/2026. ⛔ LITERALS: REGULATIONS_AMENDMENT moved on to version 10 (see the ⛔ above); these are the days version 9
+ * really shipped and took effect, and they never change again.
  */
 export const V8_SUPERSEDED_BY = {
   version: '9',
-  published: REGULATIONS_AMENDMENT.published,
-  inForce: REGULATIONS_AMENDMENT.inForce,
+  published: '2026-11-30',
+  inForce: '2026-11-30',
 } as const
 
 export const V8_SUPERSEDED = {
@@ -354,4 +364,29 @@ export const V8_SUPERSEDED = {
   publishedEn: dateEn(V8_SUPERSEDED_BY.published),
   inForceVi: dateVi(V8_SUPERSEDED_BY.inForce),
   inForceEn: dateEn(V8_SUPERSEDED_BY.inForce),
+} as const
+
+/** The Quy chế's version 9 — a literal for the same reason as V1 to V8. */
+export const V9 = '9'
+
+/** Where the Quy chế's version 9 is published. The Quy chế only: the Terms never had a version 9. */
+export const V9_PATHS = { regulations: archivedPath('regulations', V9) } as const
+
+/**
+ * The amendment that replaced the Quy chế's version 9: version 10 (Article 14 — Google's ads also in the eno apps from iOS
+ * app version 1.4 and Android app version 1.0.6, through Google's Mobile Ads SDK built into the app, in the same fixed,
+ * labelled places as the website and always non-personalised; owner, 2026-11-30: "ios and android apps next they should
+ * show ads too", legal "Immediate"), on version 8's and 9's own day. See the ⛔ above before touching REGULATIONS_AMENDMENT.
+ */
+export const V9_SUPERSEDED_BY = {
+  version: '10',
+  published: REGULATIONS_AMENDMENT.published,
+  inForce: REGULATIONS_AMENDMENT.inForce,
+} as const
+
+export const V9_SUPERSEDED = {
+  publishedVi: dateVi(V9_SUPERSEDED_BY.published),
+  publishedEn: dateEn(V9_SUPERSEDED_BY.published),
+  inForceVi: dateVi(V9_SUPERSEDED_BY.inForce),
+  inForceEn: dateEn(V9_SUPERSEDED_BY.inForce),
 } as const

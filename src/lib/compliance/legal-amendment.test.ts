@@ -138,12 +138,16 @@ describe('legal-amendment', () => {
   // dates are literals since.
   // ⛔ Owner, 2026-11-29 (Google AdSense — "Only with Advertising consent (Recommended)"; asked when: "Immediate, same as today
   // (Recommended)"): the record was the Quy chế's version 8 (Article 14), a Quy chế-only amendment; its dates are literals since.
-  // ⛔ Owner, 2026-11-30 ("no need to ask just serve everyone"): the record is the Quy chế's version 9 (Article 14 — Google's ads
-  // for every website visitor), immediate like version 8 and ON VERSION 8'S DAY — the first same-day successor, so it is held
-  // to "on or after" version 8, strictly after every version before it. The Terms' record keeps version 5's day.
-  describe('the Quy chế’s own amendment record (version 9, REGULATIONS_AMENDMENT)', () => {
-    it('is immediate: published and in force on one day, on or after version 8’s', async () => {
-      const { V1_SUPERSEDED_BY, V2_SUPERSEDED_BY, V3_SUPERSEDED_BY, V4_SUPERSEDED_BY, V5_SUPERSEDED_BY, V6_SUPERSEDED_BY, V7_SUPERSEDED_BY } = await import('./legal-archive')
+  // ⛔ Owner, 2026-11-30 ("no need to ask just serve everyone"): the record was the Quy chế's version 9 (Article 14 — Google's ads
+  // for every website visitor), immediate like version 8 and ON VERSION 8'S DAY — the first same-day successor; its dates are
+  // literals since.
+  // ⛔ Owner, 2026-11-30 ("ios and android apps next they should show ads too"; legal "Immediate"): the record is the Quy chế's
+  // version 10 (Article 14 — Google's ads in the eno apps too, always non-personalised there), immediate and ON THE SAME DAY
+  // AGAIN, so it is held to "on or after" versions 8 and 9, strictly after every version before them. The Terms' record keeps
+  // version 5's day.
+  describe('the Quy chế’s own amendment record (version 10, REGULATIONS_AMENDMENT)', () => {
+    it('is immediate: published and in force on one day, on or after versions 8’s and 9’s', async () => {
+      const { V1_SUPERSEDED_BY, V2_SUPERSEDED_BY, V3_SUPERSEDED_BY, V4_SUPERSEDED_BY, V5_SUPERSEDED_BY, V6_SUPERSEDED_BY, V7_SUPERSEDED_BY, V8_SUPERSEDED_BY } = await import('./legal-archive')
       expect(REGULATIONS_AMENDMENT.immediate).toBe(true)
       expect(REGULATIONS_AMENDMENT.inForce).toBe(REGULATIONS_AMENDMENT.published)
       expect(REGULATIONS_AMENDMENT.published > V1_SUPERSEDED_BY.published).toBe(true)
@@ -155,24 +159,28 @@ describe('legal-amendment', () => {
       // Version 8 (30/11/2026): the same day is allowed — version 9 shipped on it — an earlier one never.
       expect(REGULATIONS_AMENDMENT.published >= V7_SUPERSEDED_BY.published).toBe(true)
       expect(REGULATIONS_AMENDMENT.inForce >= V7_SUPERSEDED_BY.inForce).toBe(true)
+      // Version 9 (30/11/2026): the same again — version 10 shipped on it too.
+      expect(REGULATIONS_AMENDMENT.published >= V8_SUPERSEDED_BY.published).toBe(true)
+      expect(REGULATIONS_AMENDMENT.inForce >= V8_SUPERSEDED_BY.inForce).toBe(true)
       // The placeholder the deployer replaces with the real deploy day (the gate holds it there).
       expect(REGULATIONS_AMENDMENT.published).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     })
 
-    // Two records, two days: the Quy chế's versions 8 and 9 are Quy chế-only amendments, so the record moved on alone; the
+    // Two records, two days: the Quy chế's versions 8, 9 and 10 are Quy chế-only amendments, so the record moved on alone; the
     // Terms' version 5 keeps the day it shipped with the Quy chế's version 7 (29/11/2026, legal-archive.ts V6_SUPERSEDED_BY's
-    // literal). Version 8's own day is V7_SUPERSEDED_BY's literal now — the same day as this record's.
+    // literal). Versions 8's and 9's own days are V7_SUPERSEDED_BY's and V8_SUPERSEDED_BY's literals now — this record's day.
     it('is its own record, on its own day, while the Terms keep version 5’s', async () => {
-      const { V6_SUPERSEDED_BY, V7_SUPERSEDED_BY } = await import('./legal-archive')
+      const { V6_SUPERSEDED_BY, V7_SUPERSEDED_BY, V8_SUPERSEDED_BY } = await import('./legal-archive')
       expect(REGULATIONS_AMENDMENT).toEqual({ published: '2026-11-30', inForce: '2026-11-30', immediate: true })
       expect(LEGAL_AMENDMENT).toEqual({ published: '2026-11-29', inForce: '2026-11-29', immediate: true })
       expect(V6_SUPERSEDED_BY).toEqual({ version: '7', published: LEGAL_AMENDMENT.published, inForce: LEGAL_AMENDMENT.inForce })
       expect(V7_SUPERSEDED_BY).toEqual({ version: '8', published: '2026-11-30', inForce: '2026-11-30' })
+      expect(V8_SUPERSEDED_BY).toEqual({ version: '9', published: '2026-11-30', inForce: '2026-11-30' })
       expect(REGULATIONS_AMENDMENT).not.toBe(LEGAL_AMENDMENT)
     })
 
-    // Versions 8 and 9 change /legal/ranking in their deploys, so the page is dated with this record — one date to set.
-    it('dates /legal/ranking for versions 8 and 9, the page that changed with them', async () => {
+    // Versions 8, 9 and 10 change /legal/ranking in their deploys, so the page is dated with this record — one date to set.
+    it('dates /legal/ranking for versions 8, 9 and 10, the page that changed with them', async () => {
       const { RANKING_DISCLOSURE_UPDATED } = await import('./ranking-disclosure')
       expect(RANKING_DISCLOSURE_UPDATED).toBe(REGULATIONS_AMENDMENT.published)
     })

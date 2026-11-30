@@ -54,11 +54,15 @@ export const LEGAL_BASIS = {
 /**
  * The amended Advertising Law (owner, 2026-11-29, for the Google AdSense ads — the Quy chế's version 8): its Article 23
  * makes a site that publishes ads responsible for checking them and for removing one on a valid request. Cited by Quy chế
- * Article 14 (versions 8 and 9) and /advertising-policy.
+ * Article 14 (versions 8, 9 and 10) and /advertising-policy.
  * ⚠️ IT IS NO DATA-PROTECTION GROUND. Since the Quy chế's version 9 (2026-11-30, owner: "no need to ask just serve everyone")
  * Google's non-personalised ads load for every website visitor without consent; this Advertising Law duty is about checking
  * and removing ads, and must never be cited as the basis for that processing — no instrument here is (privacy/page.tsx
  * states that purpose without one, for counsel).
+ * ⚠️ AND THE APPS (the Quy chế's version 10, 2026-11-30, owner: "ios and android apps next they should show ads too" → "No
+ * prompt, non-personalised"): from iOS 1.4 and Android 1.0.6 Google's Mobile Ads SDK sends Google device identifiers (on
+ * Android the advertising ID) for those non-personalised ads, without consent too. Still no basis is claimed for it, here or
+ * on /privacy — counsel's call, the same open question as the website's, now with a device identifier in it.
  * ⛔ DELIBERATELY OUTSIDE LEGAL_BASIS: that map is the closed set of grounds the takedown API accepts (isLegalBasisKey, and
  * TakedownOrder.legalBasis), and citing a law on two legal pages is no reason to widen what an authority's order may name.
  */

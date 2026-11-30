@@ -5,7 +5,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 /**
  * /advertising-policy and Google AdSense (owner, 2026-11-29: Google display ads in the feed and inline on public pages; since
  * 2026-11-30, "no need to ask just serve everyone" — every website visitor, personalised only with Advertising; the Quy chế's
- * versions 8 and 9, Article 14). The page names eno's own ads AND Google's: "Who advertises" is scoped to the ads eno sells
+ * versions 8 and 9, Article 14; and since its version 10, the same day — owner: "ios and android apps next they should show ads
+ * too" — the eno apps from iOS 1.4 and Android 1.0.6, through Google's Mobile Ads SDK, always non-personalised). The page names eno's own ads AND Google's: "Who advertises" is scoped to the ads eno sells
  * itself (eno records no legal name for Google's advertisers), and a "Google ads" section says where they appear, who vets
  * them, what eno blocks and reviews, who sees them and what Advertising changes, and reports with removal or a block within
  * 24 hours. Both languages.
@@ -74,7 +75,7 @@ describe('/advertising-policy — Google AdSense', () => {
     expect(html).toContain('<a href="#google-ads">Google ads</a>')
     const g = section(html, 'google-ads')
     for (const fact of [
-      'shows display ads from Google AdSense on its website, never in its apps',
+      'shows display ads from Google AdSense on its website and, from iOS app version 1.4 and Android app version 1.0.6, in its apps, through Google\'s Mobile Ads SDK built into the app (Google\'s WebView API for Ads) — never in earlier app versions, nor in pages an app opens in a separate sheet or in its in-app browser. In both, they appear in the same places:',
       'one row labelled "Advertisement" at the end of each page of 12 cards in the home feed, category and search results',
       'None appear on the legal pages, on account, dashboard, messages, posting, sign-in or admin pages, or on a seller\'s storefront.',
       'They are not listings and never change the order of listings.',
@@ -84,25 +85,33 @@ describe('/advertising-policy — Google AdSense', () => {
       'Google\'s ads are shown to every visitor of the website, whatever they choose in the cookie settings.',
       'A visitor who has switched on Advertising, in answer to the notice that names Google AdSense, may see ads Google personalises with its cookies; everyone else sees non-personalised ads.',
       'Switching Advertising off makes the ads non-personalised from then on.',
+      // The apps (the Quy chế's version 10): every user, always non-personalised, the identifiers named.
+      'In the eno.vn apps, from iOS app version 1.4 and Android app version 1.0.6, Google\'s ads are shown to every user and are always non-personalised: the apps keep Advertising off whatever is stored, and the iPhone app never asks for Apple\'s tracking permission;',
+      'Google receives device identifiers there too — on Android, among them the advertising ID; on iPhone, Apple’s identifier for vendors, shared only by the eno apps on the phone, never Apple\'s advertising identifier (IDFA).',
       `To report a Google ad, write to ${COMPANY.email}`,
       'On a valid request eno.vn removes or blocks that ad within 24 hours.',
       'Article 23 of the Law on Advertising (as amended by Law No. 75/2025/QH15)',
     ]) expect(g, fact.slice(0, 40)).toContain(fact)
     const vi = section(await render('vi'), 'google-ads')
     for (const fact of [
-      'hiển thị quảng cáo hiển thị của Google AdSense trên website, không bao giờ trong ứng dụng',
+      'hiển thị quảng cáo hiển thị của Google AdSense trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng, qua Google Mobile Ads SDK của Google được tích hợp trong ứng dụng (WebView API for Ads của Google)',
       'một hàng có nhãn "Quảng cáo" ở cuối mỗi trang gồm 12 thẻ',
       'Quảng cáo này không phải là tin đăng và không bao giờ làm thay đổi thứ tự của tin đăng.',
       'mỗi quảng cáo của Google đều có biểu tượng AdChoices của Google',
       'Quảng cáo của Google được hiển thị cho mọi người truy cập website, bất kể lựa chọn trong phần cài đặt cookie.',
       'Người truy cập đã bật Quảng cáo, theo thông báo có nêu tên Google AdSense, có thể thấy quảng cáo được Google cá nhân hóa bằng cookie của Google; mọi người khác thấy quảng cáo không được cá nhân hóa.',
       'Khi tắt Quảng cáo, quảng cáo từ đó trở đi không được cá nhân hóa.',
+      'Trong ứng dụng eno.vn, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, quảng cáo của Google được hiển thị cho mọi người dùng và luôn không được cá nhân hóa',
+      'trên Android, trong đó có mã nhận dạng quảng cáo; trên iPhone, mã định danh theo nhà phát triển của Apple, chỉ các ứng dụng eno trên điện thoại dùng chung, không bao giờ là mã nhận dạng quảng cáo của Apple (IDFA)',
       'Khi nhận được yêu cầu hợp lệ, eno.vn gỡ hoặc chặn quảng cáo đó trong vòng 24 giờ.',
       'Điều 23 Luật Quảng cáo (được sửa đổi, bổ sung bởi Luật số 75/2025/QH15)',
     ]) expect(vi, fact.slice(0, 40)).toContain(fact)
     // ⛔ Version 8's consent-only rule is gone in both languages.
     expect(g).not.toMatch(/loads only for a visitor|nothing is requested from Google|stops Google\'s ads from the next page/)
     expect(vi).not.toMatch(/chỉ được tải cho người truy cập|không có yêu cầu nào được gửi tới Google|ngừng hiển thị chậm nhất/)
+    // ⛔ …and version 9's "never in its apps" (the Quy chế's version 10 put Google's ads in the apps).
+    expect(g).not.toContain('on its website, never in its apps')
+    expect(vi).not.toContain('trên website, không bao giờ trong ứng dụng')
   })
 
   it('keeps eno’s own ads as they were: one standard feed card, labelled "Ad" / "Quảng cáo"', async () => {

@@ -205,8 +205,8 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
       const en = (await policy(site, 'en')).replace(/\s+/g, ' ')
       cleanup()
       for (const fact of [
-        'Google (Google AdSense) — every visitor of the website',
-        'Only on the website — never in the eno app, including the pages of this site it opens — and for every visitor, whatever they choose in the cookie settings',
+        'Google (Google AdSense) — every visitor of the website and of the eno apps',
+        'For every visitor of the website and of the eno apps (iOS app version 1.4 and Android app version 1.0.6 onwards), whatever they choose in the cookie settings. On the website:',
         'your IP address, your browser and device details, the address of the page (including any search words in it) and its own cookie identifiers — for example __gads, __gpi and __eoi',
         'Unless you switched on Advertising in answer to the cookie notice that names Google AdSense, we ask Google for non-personalised ads only',
         'to prevent fraud and invalid traffic, to limit how often an ad is shown and for aggregated reporting',
@@ -215,11 +215,11 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
         'https://policies.google.com/technologies/partner-sites',
         'We send Google nothing from your account.',
         // The purposes: showing them, for everyone (no basis claimed); personalising them, with consent.
-        'For every visitor of the website, whatever they choose in the cookie settings: to show Google’s ads (Google AdSense) in a few fixed, labelled places — non-personalised unless Advertising is on',
+        'For every visitor of the website, whatever they choose in the cookie settings, and in the eno apps from iOS app version 1.4 and Android app version 1.0.6: to show Google’s ads (Google AdSense) in a few fixed, labelled places — non-personalised unless Advertising is on, and always non-personalised in the apps',
         'and to let Google personalise the ads it shows on this site (Google AdSense)',
-        'and except Google’s ads on the website, which are shown to every visitor whatever they choose — only their personalisation depends on your Advertising choice',
+        'and except Google’s ads on the website and in the eno apps, which are shown to every visitor whatever they choose — only their personalisation depends on your Advertising choice, and in the apps they are never personalised',
         // The cookies section.
-        'Google’s ads on this site (Google AdSense) are shown to every visitor, in a few fixed, labelled places on the website — never in the eno app, including the pages of this site it opens — whatever you choose here, and before you choose.',
+        'Google’s ads on this site (Google AdSense) are shown to every visitor, in a few fixed, labelled places on the website and, from iOS app version 1.4 and Android app version 1.0.6, in the same places in the eno apps — whatever you choose here, and before you choose.',
         'What Advertising changes is personalisation',
         'a yes given to earlier wording does not count',
         'Everyone else gets non-personalised ads, for which Google still uses its cookies to prevent fraud and invalid traffic',
@@ -232,6 +232,8 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
         // The device-storage rows: AdSense's cookies apart, and not deleted on withdrawal.
         'Google AdSense cookies (__gads, __gpi, __eoi) — every visitor of the website',
         'We do not delete them when you switch Advertising off, because Google uses them for non-personalised ads too.',
+        // The apps' identifiers have their own row.
+        'Google’s ad identifiers in the eno apps (iOS app version 1.4 and Android app version 1.0.6 onwards)',
         // The re-ask: "or sooner".
         'Your choice is remembered for 12 months; after that we ask again — or sooner, if what we ask you about changes, as it did on 30 November 2026 when Google’s ads were added.',
         // Every promise the policy made of the three optional uses still holds.
@@ -251,12 +253,16 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
         'set only once Google’s ads have loaded',
         'to let Google show ads on this site',
         'Decline and no third-party tracking runs',
+        // Version 9's website-only words (the Quy chế's version 10 put Google's ads in the apps too).
+        'never in the eno app',
+        'Only on the website',
+        'Inside the eno mobile app, Analytics and Advertising are always off, whatever is stored.',
       ]) expect(en, `${site}: gone — ${gone.slice(0, 50)}`).not.toContain(gone)
       const vi = (await policy(site, 'vi')).replace(/\s+/g, ' ')
       cleanup()
       for (const fact of [
-        'Google (Google AdSense) — mọi người truy cập website',
-        'và với mọi người truy cập, bất kể lựa chọn trong phần cài đặt cookie',
+        'Google (Google AdSense) — mọi người truy cập website và người dùng ứng dụng eno',
+        'Với mọi người truy cập website và người dùng ứng dụng eno (từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android), bất kể lựa chọn trong phần cài đặt cookie. Trên website:',
         'chúng tôi chỉ yêu cầu Google hiển thị quảng cáo không được cá nhân hóa',
         'tại Khu vực Kinh tế châu Âu, Vương quốc Anh và Thụy Sĩ, chính Google có thể chỉ hiển thị quảng cáo giới hạn',
         'Quảng cáo của Google trên website này (Google AdSense) được hiển thị cho mọi người truy cập',
@@ -269,7 +275,7 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
         'sau đó chúng tôi hỏi lại — hoặc sớm hơn, nếu nội dung chúng tôi hỏi thay đổi, như ngày 30 tháng 11 năm 2026 khi quảng cáo của Google được bổ sung',
         'mỗi mục đều tắt cho đến khi bạn bật',
       ]) expect(vi, `${site}/vi: ${fact.slice(0, 50)}`).toContain(fact)
-      for (const gone of ['chỉ khi bạn bật Quảng cáo', 'Mục Quảng cáo cũng bao gồm quảng cáo của Google', 'chúng tôi xóa các cookie quảng cáo của Google được lưu cho website này', 'cho phép Google hiển thị quảng cáo trên website này']) {
+      for (const gone of ['chỉ khi bạn bật Quảng cáo', 'Mục Quảng cáo cũng bao gồm quảng cáo của Google', 'chúng tôi xóa các cookie quảng cáo của Google được lưu cho website này', 'cho phép Google hiển thị quảng cáo trên website này', 'không bao giờ trong ứng dụng eno', 'Chỉ trên website']) {
         if (gone === 'chỉ khi bạn bật Quảng cáo') {
           // Meta's and TikTok's rows keep it; Google AdSense's no longer does.
           expect(vi, `${site}/vi`).not.toContain('Google (Google AdSense) — chỉ khi bạn bật Quảng cáo')
@@ -284,10 +290,48 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
     const { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT } = await import('@/lib/compliance/legal-amendment')
     const { PRIVACY_TEXT_PUBLISHED } = await import('@/lib/compliance/privacy-updated')
     expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-11-30')
-    // It ships with the Quy chế's version 9 (the same day as version 8), re-dated with it if the deploy slips.
+    // It ships with the Quy chế's version 10 (the same day as versions 8 and 9), re-dated with it if the deploy slips.
     expect(PRIVACY_TEXT_PUBLISHED).toBe(REGULATIONS_AMENDMENT.published)
     expect(PRIVACY_TEXT_PUBLISHED > LEGAL_AMENDMENT.published).toBe(true)
     expect(await policy('marketplace')).toContain('Last updated: 30 November 2026')
+  })
+})
+
+// ⛔ GOOGLE'S ADS IN THE APPS (owner, 2026-11-30: "ios and android apps next they should show ads too" → "Same slots as website",
+// "No prompt, non-personalised", legal "Immediate"; the Quy chế's version 10, the same day as versions 8 and 9, so this text is
+// still dated 2026-11-30). From iOS 1.4 and Android 1.0.6 the apps show Google's ads through Google's Mobile Ads SDK, always
+// non-personalised; the policy names the apps, says non-personalised, lists what Google receives there and names the device
+// identifiers — and "always off" stays a statement about the switches, now saying plainly that the apps still show ads.
+describe('/privacy — Google’s ads in the eno apps, always non-personalised', () => {
+  it('names the apps, the versions, non-personalised, what Google receives and the identifiers — both editions, EN and VI', async () => {
+    for (const site of ['marketplace', 'services'] as const) {
+      const en = (await policy(site, 'en')).replace(/\s+/g, ' ')
+      cleanup()
+      for (const fact of [
+        // The recipients row.
+        'In the eno apps, the same places show Google’s ads through Google’s Mobile Ads SDK built into the app (Google’s WebView API for Ads), always non-personalised:',
+        'Google receives your IP address (and an approximate location derived from it), your device and operating-system details, the app’s name and version, the address of the page, your interactions with the ads, diagnostic data and device identifiers',
+        'on Android, among them your phone’s advertising ID, which you can reset or delete in your phone’s settings; on iPhone, Apple’s identifier for vendors, shared only by the eno apps on the phone, never Apple’s advertising identifier (IDFA), because the app never asks for tracking permission',
+        'Earlier app versions, and pages the apps open in a separate sheet or in their in-app browser, show no Google ads.',
+        'Showing ads from other advertisers on this site and in the eno apps, which helps pay for the service.',
+        // The device-storage row.
+        'Google’s Mobile Ads SDK built into the app reads or keeps device identifiers',
+        'on Android you can reset or delete the advertising ID in your phone’s settings; deleting the app removes what it keeps on your phone',
+        // The in-app sentence: the switches stay off, and that is not "no ads".
+        'Inside the eno mobile apps, Analytics and Advertising are always off, whatever is stored, and the iPhone app never asks for Apple’s tracking permission — which does not mean the apps show no ads: from iOS app version 1.4 and Android app version 1.0.6 they show Google’s ads in the same places as the website, through Google’s Mobile Ads SDK built into the app (Google’s WebView API for Ads), always non-personalised.',
+        'For them Google also receives device identifiers — on Android, among them your phone’s advertising ID',
+      ]) expect(en, `${site}: ${fact.slice(0, 50)}`).toContain(fact)
+      const vi = (await policy(site, 'vi')).replace(/\s+/g, ' ')
+      cleanup()
+      for (const fact of [
+        'Trong ứng dụng eno, cùng các vị trí đó hiển thị quảng cáo của Google qua Google Mobile Ads SDK của Google được tích hợp trong ứng dụng (WebView API for Ads của Google), luôn ở dạng không được cá nhân hóa:',
+        'trên Android, trong đó có mã nhận dạng quảng cáo của điện thoại, mà bạn có thể đặt lại hoặc xóa trong phần cài đặt của điện thoại; trên iPhone, mã định danh theo nhà phát triển của Apple, chỉ các ứng dụng eno trên điện thoại dùng chung, không bao giờ là mã nhận dạng quảng cáo của Apple (IDFA)',
+        'Mã định danh quảng cáo của Google trong ứng dụng eno (từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android)',
+        'Trong ứng dụng di động eno, Phân tích và Quảng cáo luôn tắt, bất kể lựa chọn đã lưu, và ứng dụng trên iPhone không bao giờ xin quyền theo dõi của Apple — điều đó không có nghĩa là ứng dụng không có quảng cáo',
+        'và trong ứng dụng, quảng cáo không bao giờ được cá nhân hóa',
+      ]) expect(vi, `${site}/vi: ${fact.slice(0, 50)}`).toContain(fact)
+      expect(vi, `${site}/vi`).not.toContain('Trong ứng dụng di động eno, Phân tích và Quảng cáo luôn tắt, bất kể lựa chọn đã lưu.')
+    }
   })
 })
 

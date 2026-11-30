@@ -172,13 +172,14 @@ describe('legal-amendment-gate.sh', () => {
     // Fourteen real gate runs, each a throwaway git repository: seconds under a loaded machine, not the default 5.
   }, 30_000)
 
-  // ⛔ THE STATE THE NEXT DEPLOY MEETS (2026-11-30, version 9): the box's deployed commit is version 8's (f328801a1) —
-  // REGULATIONS_AMENDMENT published and in force 30/11, immediate, and PRIVACY_TEXT_PUBLISHED 30/11 — and version 9 (owner,
-  // 2026-11-30: "no need to ask just serve everyone") re-uses that record ON THE SAME DAY, with the same flag. The gate
-  // compares dates and flags, not versions, so it sees NOTHING to publish: routine, no ack — on 30/11, which is true, and on
-  // any later day too, which is the blind spot legal-amendment.ts (REGULATIONS_AMENDMENT) and privacy-updated.ts warn about.
-  // This test pins that behaviour so the warning stays true; if the gate learns versions, change both together.
-  it('sees a same-day successor (the Quy chế’s version 9 on version 8’s day) as already live — on that day and, the blind spot, after it', () => {
+  // ⛔ THE STATE THE NEXT DEPLOY MEETS (2026-11-30, version 10): the box's deployed commit carries version 9 (version 8's
+  // f328801a1 before it) — REGULATIONS_AMENDMENT published and in force 30/11, immediate, and PRIVACY_TEXT_PUBLISHED 30/11 —
+  // and version 10 (owner, 2026-11-30: "ios and android apps next they should show ads too"; legal "Immediate") re-uses that
+  // record ON THE SAME DAY AGAIN, with the same flag, as version 9 did. The gate compares dates and flags, not versions, so it
+  // sees NOTHING to publish: routine, no ack — on 30/11, which is true, and on any later day too, which is the blind spot
+  // legal-amendment.ts (REGULATIONS_AMENDMENT) and privacy-updated.ts warn about. This test pins that behaviour so the warning
+  // stays true; if the gate learns versions, change both together.
+  it('sees a same-day successor (the Quy chế’s versions 9 and 10 on version 8’s day) as already live — on that day and, the blind spot, after it', () => {
     expect(REGULATIONS_AMENDMENT).toEqual({ published: '2026-11-30', inForce: '2026-11-30', immediate: true })
     expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-11-30')
     const PF = 'src/lib/compliance/privacy-updated.ts'

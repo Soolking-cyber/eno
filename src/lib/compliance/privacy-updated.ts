@@ -305,6 +305,17 @@
  * REGULATIONS_AMENDMENT on the same day, so THIS DATE DOES NOT MOVE — only the fingerprint below. ⛔ THE GATE CANNOT HOLD IT:
  * the deployed commit (version 8) already carries '2026-11-30', so check_privacy_text reports it "already live" on any day.
  * If this text ships after 30/11/2026, re-date this AND REGULATIONS_AMENDMENT to that day by hand.
+ * And 2026-11-30 A THIRD TIME (the same day), GOOGLE'S ADS IN THE APPS (owner, 2026-11-30: "ios and android apps next they
+ * should show ads too" → "Same slots as website", "No prompt, non-personalised", legal "Immediate"): from iOS app version 1.4
+ * and Android app version 1.0.6 the apps show Google's ads in the website's places through Google's Mobile Ads SDK (WebView
+ * API for Ads), always non-personalised. The AdSense recipients row now covers the website AND the apps (what Google receives
+ * there: IP and approximate location, device and OS details, app name and version, page address, ad interactions,
+ * diagnostics, device identifiers — Android's advertising ID, iPhone's identifier for vendors (shared only by the eno apps), never the IDFA), a device-storage
+ * row names the apps' identifiers, the purpose and the basis carve-out name the apps, the cookies paragraph drops "never in the
+ * eno app", and the in-app sentence says "always off" is the switches, not the ads. It ships with the Quy chế's version 10,
+ * which re-used REGULATIONS_AMENDMENT on the same day, so THIS DATE DOES NOT MOVE — only the fingerprint below. ⛔ THE GATE
+ * CANNOT HOLD IT: the deployed commit already carries '2026-11-30'. If this text ships after 30/11/2026, re-date this AND
+ * REGULATIONS_AMENDMENT to that day by hand.
  */
 export const PRIVACY_TEXT_PUBLISHED: string = '2026-11-30'
 
@@ -322,5 +333,7 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-11-30'
 // 2026-11-30: Google AdSense under Advertising (the recipients row, the consent purpose, the Advertising paragraph, the "runs
 // only if" / "turning a use off" sentences, the device-storage row) — dated above, with the Quy chế's version 8. Retaken then.
 // 2026-11-30 again (same day): Google's ads for every website visitor, personalised only with Advertising, and the one-time
-// re-ask ("or sooner") — dated above, with the Quy chế's version 9. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = '0f7417c31a5b6bb5'
+// re-ask ("or sooner") — dated above, with the Quy chế's version 9. Retaken then.
+// 2026-11-30 a third time (same day): Google's ads in the eno apps from iOS 1.4 and Android 1.0.6, always non-personalised,
+// and the identifiers Google receives there — dated above, with the Quy chế's version 10. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = 'db5a0e6b4533ead5'

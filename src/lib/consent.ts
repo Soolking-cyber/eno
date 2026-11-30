@@ -129,7 +129,9 @@ export function consentAnswered(): boolean {
 /**
  * Should the cookie card open on its own? When there is no answer — and, once, when the answer was given before Google's ads
  * were named on the card (owner, 2026-11-30: "re-ask everyone and start serving" — src/lib/adsense.ts adsReaskDue). Never that
- * second time in the apps, which show no ads. Purposes still follow the stored answer until the visitor answers again.
+ * second time in the apps: they force Advertising off, so their Google ads (iOS 1.4 / Android 1.0.6 on) are always
+ * non-personalised and the answer changes nothing there ("No prompt"). Purposes still follow the stored answer until the
+ * visitor answers again.
  */
 export function consentCardDue(): boolean {
   const c = readConsent()

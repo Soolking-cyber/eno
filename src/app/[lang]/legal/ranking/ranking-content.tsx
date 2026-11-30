@@ -307,8 +307,9 @@ export function RankingContent({ diversityWindow }: { diversityWindow: number })
         </p>
         {/* eno's own paid ads (src/lib/ads/serve.ts: one pick, first on page 1, "Ad"/"Quảng cáo"; never an input to
             browseRankScore) and Google AdSense (src/lib/adsense.ts feedAdAfter — a row after each page of 12 cards;
-            adsense-slot.tsx — fixed boxes, the label, eno's own panel in the apps; non-personalised without Advertising). Quy chế v9
-            Article 14 states the same. ⚠️ Each English string stays ≤ 400 characters and PLAIN (gen-ui-strings). */}
+            adsense-slot.tsx — fixed boxes, the label; non-personalised without Advertising). Quy chế v10 Article 14 states the
+            same — since v10 (owner, 2026-11-30: "ios and android apps next they should show ads too") also in the apps from iOS
+            1.4 and Android 1.0.6, through Google's Mobile Ads SDK (src/lib/adsense.ts appShowsAds), always non-personalised. ⚠️ Each English string stays ≤ 400 characters and PLAIN (gen-ui-strings). */}
         <p>
           {tr(
             'Ads sold by the platform itself — an advertiser’s own ad card, or a listing its shop pays to promote — appear only in the places set out at /advertising-policy, and always carry an “Ad” label. Paying for one does not change any listing’s score.',
@@ -317,14 +318,14 @@ export function RankingContent({ diversityWindow }: { diversityWindow: number })
         </p>
         <p>
           {tr(
-            'Google ads (Google AdSense) appear on the website only, never in our apps, in fixed places: a separate row at the end of each page of 12 cards in the home, category and search results, and one space of public pages such as guides, listing pages and help articles. Each is labelled “Advertisement”.',
-            'Quảng cáo của Google (Google AdSense) chỉ xuất hiện trên website, không bao giờ trong ứng dụng của chúng tôi, tại các vị trí cố định: một hàng riêng ở cuối mỗi trang gồm 12 thẻ trong kết quả ở trang chủ, trang danh mục và tìm kiếm, và một vị trí trên các trang công khai như bài hướng dẫn, trang tin đăng và bài trợ giúp. Mỗi vị trí đều có nhãn “Quảng cáo”.',
+            'Google ads (Google AdSense) appear on the website and, from iOS app version 1.4 and Android app version 1.0.6, in our apps, in the same fixed places: a separate row at the end of each page of 12 cards in the home, category and search results, and one space of public pages such as guides, listing pages and help articles. Each is labelled “Advertisement”.',
+            'Quảng cáo của Google (Google AdSense) xuất hiện trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng của chúng tôi, tại cùng các vị trí cố định: một hàng riêng ở cuối mỗi trang gồm 12 thẻ trong kết quả ở trang chủ, trang danh mục và tìm kiếm, và một vị trí trên các trang công khai như bài hướng dẫn, trang tin đăng và bài trợ giúp. Mỗi vị trí đều có nhãn “Quảng cáo”.',
           )}
         </p>
         <p>
           {tr(
-            'Google’s ads are not listings: they are never ranked among listings and never change the order of the listings around them. They appear for every visitor of the website; switching on Advertising in the cookie settings only lets Google personalise them.',
-            'Quảng cáo của Google không phải là tin đăng: chúng không bao giờ được xếp hạng cùng tin đăng và không làm thay đổi thứ tự của các tin đăng xung quanh. Quảng cáo này hiển thị cho mọi người truy cập website; việc bật Quảng cáo trong phần cài đặt cookie chỉ cho phép Google cá nhân hóa quảng cáo.',
+            'Google’s ads are not listings: they are never ranked among listings and never change the order of the listings around them. They appear for every visitor of the website and of our apps from those versions; switching on Advertising in the cookie settings only lets Google personalise them on the website — in the apps they are always non-personalised.',
+            'Quảng cáo của Google không phải là tin đăng: chúng không bao giờ được xếp hạng cùng tin đăng và không làm thay đổi thứ tự của các tin đăng xung quanh. Quảng cáo này hiển thị cho mọi người truy cập website và người dùng ứng dụng của chúng tôi từ các phiên bản đó; việc bật Quảng cáo trong phần cài đặt cookie chỉ cho phép Google cá nhân hóa quảng cáo trên website — trong ứng dụng, quảng cáo luôn không được cá nhân hóa.',
           )}
         </p>
       </ContentSection>

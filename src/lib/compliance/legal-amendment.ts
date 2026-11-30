@@ -22,15 +22,15 @@
 //     version-2 note in /terms' change log. A text that read LEGAL_AMENDMENT for a date version 3 did not
 //     give it would now print 7 October for an October-1 change. (/prohibited read them too until its own
 //     amendment, 2026-10-14 — PROHIBITED_AMENDMENT below.)
-//   · REGULATIONS_AMENDMENT — the Quy chế's OWN newest amendment: since 2026-11-30 version 9 (Article 14 — Google's ads
-//     shown to every visitor of the website, personalised only with Advertising consent; a Quy chế-only amendment, the Terms
-//     stay at version 5), on the same day as version 8. /regulations (META + Article 17's newest entry), the /regulations/v8
-//     archive ("replaced from …", through legal-archive.ts V8_SUPERSEDED_BY) and — for versions 8 and 9 — /legal/ranking's
-//     "Last updated" (ranking-disclosure.ts RANKING_DISCLOSURE_UPDATED, which changed in the same deploys) read it. It
-//     switches nothing at runtime: Profile.tosVersion stamps the TERMS version.
-//     ⚠️ Versions 4 (29/10/2026), 5 (03/11/2026), 6 (25/11/2026), 7 (29/11/2026) and 8 (30/11/2026) used this record before;
-//     their dates are LITERALS in legal-archive.ts (V3_SUPERSEDED_BY, V4_SUPERSEDED_BY, V5_SUPERSEDED_BY, V6_SUPERSEDED_BY,
-//     V7_SUPERSEDED_BY).
+//   · REGULATIONS_AMENDMENT — the Quy chế's OWN newest amendment: since 2026-11-30 version 10 (Article 14 — Google's ads
+//     also in the eno apps from iOS 1.4 and Android 1.0.6, through Google's Mobile Ads SDK, always non-personalised; a Quy
+//     chế-only amendment, the Terms stay at version 5), on the same day as versions 8 and 9. /regulations (META + Article 17's
+//     newest entry), the /regulations/v9 archive ("replaced from …", through legal-archive.ts V9_SUPERSEDED_BY) and — for
+//     versions 8, 9 and 10 — /legal/ranking's "Last updated" (ranking-disclosure.ts RANKING_DISCLOSURE_UPDATED, which changed
+//     in the same deploys) read it. It switches nothing at runtime: Profile.tosVersion stamps the TERMS version.
+//     ⚠️ Versions 4 (29/10/2026), 5 (03/11/2026), 6 (25/11/2026), 7 (29/11/2026), 8 (30/11/2026) and 9 (30/11/2026) used this
+//     record before; their dates are LITERALS in legal-archive.ts (V3_SUPERSEDED_BY, V4_SUPERSEDED_BY, V5_SUPERSEDED_BY,
+//     V6_SUPERSEDED_BY, V7_SUPERSEDED_BY, V8_SUPERSEDED_BY).
 //     ⚠️ IT USED TO BE VERSION 3 (Article 14 — UX program 2's ranking; published and in force 05/10/2026,
 //     immediate). Re-using the record for version 4 moved those dates out of it: they are LITERALS now, in
 //     legal-archive.ts (V2_SUPERSEDED_BY), which the /regulations/v2 archive and version 3's Article 17 entry read.
@@ -76,7 +76,8 @@
 // users" — the Terms' version 4 and the Quy chế's version 6, and — owner, 2026-11-29, asked: "Immediately (Recommended)" —
 // the Terms' version 5 and the Quy chế's version 7, and — owner, 2026-11-29, asked: "Immediate, same as today
 // (Recommended)" — the Quy chế's version 8, and — owner, 2026-11-30: "no need to ask just serve everyone" — the Quy chế's
-// version 9 (below). The next amendment drops the flag and gets its
+// version 9, and — owner, 2026-11-30: "ios and android apps next they should show ads too", legal "Immediate" — the Quy
+// chế's version 10 (below). The next amendment drops the flag and gets its
 // 6 days again unless the owner decides otherwise for THAT amendment. Quy chế Article 15's 5-day promise stays
 // in the text for every amendment after these.
 //
@@ -132,7 +133,7 @@ export const LEGAL_AMENDMENT: LegalAmendment = {
 }
 
 /**
- * THE QUY CHẾ'S NEWEST AMENDMENT — VERSION 9 SINCE 2026-11-30 (the last ⛔ below). The record was first written for
+ * THE QUY CHẾ'S NEWEST AMENDMENT — VERSION 10 SINCE 2026-11-30 (the last ⛔ below). The record was first written for
  * THE QUY CHẾ'S VERSION 4 — a Quy chế-only amendment of Article 14: the home page shows only listings dealt on the
  * platform. Its default feed, its Outstanding businesses and per-category rails, and the For You rail wherever it
  * appears leave out listings whose button takes the user to another website (Article 3's linked listings and partner bookings) (src/lib/in-app-listing.ts —
@@ -144,8 +145,9 @@ export const LEGAL_AMENDMENT: LegalAmendment = {
  * /legal/ranking's "Last updated" (RANKING_DISCLOSURE_UPDATED) was tied to `published` here for version 4 — the page changed
  * in the same deploy (its #home section). It was a literal (2026-10-29) from version 5, which did not change that page, and
  * versions 6 and 7 did not either. ⛔ It is tied here AGAIN for version 8, whose deploy changes that page ("Ads and
- * commission", the opening line), and for version 9, which corrects the same section the same day: one date to set;
- * legal-copy.test.tsx holds the tie only while REGULATIONS_VERSION is '9'.
+ * commission", the opening line), for version 9, which corrects the same section the same day, and for version 10, which
+ * corrects it again the same day (Google's ads in the apps): one date to set; legal-copy.test.tsx holds the tie only while
+ * REGULATIONS_VERSION is '10'.
  *
  * ⛔ IMMEDIATE — THE OWNER'S DECISION (2026-10-28, AskUserQuestion: "The marketplace rules (Quy chế, Article 14)
  * currently say no home-page listing is hidden … When should it take effect?" → "Immediately (Recommended)" — in force
@@ -189,19 +191,32 @@ export const LEGAL_AMENDMENT: LegalAmendment = {
  * entry (CHANGES_V9) says so; version 8 is archived at /regulations/v8. The Terms do not change. /privacy (its text,
  * re-fingerprinted under the same PRIVACY_TEXT_PUBLISHED) and /legal/ranking move with it.
  * ⛔ IMMEDIATE, LIKE VERSION 8 (the owner's decision applies to this correction of it: "no need to ask just serve
- * everyone" — serve now). Scoped to version 9 — do not copy the flag forward.
+ * everyone" — serve now). Version 9 shipped and took effect on 30/11/2026; those dates are literals in legal-archive.ts
+ * (V8_SUPERSEDED_BY) since the re-use below.
+ * ⛔ SINCE 2026-11-30 — THE SAME DAY AGAIN — THIS RECORD IS VERSION 10, a Quy chế-only amendment of Article 14, on BOTH
+ * editions: from iOS app version 1.4 and Android app version 1.0.6 the eno apps show Google's ads too, in the same fixed,
+ * labelled places as the website, through Google's Mobile Ads SDK built into the app (Google's WebView API for Ads —
+ * src/lib/adsense.ts appShowsAds, the native shells), ALWAYS non-personalised (the apps force Advertising off —
+ * src/lib/consent.ts isNativeContext — and the iPhone app never shows Apple's tracking prompt); Article 14 says what Google
+ * receives there, device identifiers included. Its Article 17 entry (CHANGES_V10) says so; version 9 is archived at
+ * /regulations/v9. The Terms do not change. /privacy (re-fingerprinted under the same PRIVACY_TEXT_PUBLISHED),
+ * /legal/ranking and /advertising-policy move with it.
+ * ⛔ IMMEDIATE — THE OWNER'S DECISION (2026-11-30, asked when the legal texts take effect: "Immediate"; then "submit both and
+ * release upon approval"): it must be live BEFORE either store approves the new app versions, so it ships now, worded by
+ * app version — true before those versions are released (no app shows Google's ads) and after. Scoped to version 10 — do
+ * not copy the flag forward.
  * ⛔ A SAME-DAY SUCCESSOR IS INVISIBLE TO THE DEPLOY GATE. The gate compares this record's dates and flag with the deployed
- * commit's; version 8 already deployed with exactly these ('2026-11-30', immediate), so the gate reports version 9 "already
- * live" and passes on ANY day, with no ack — and so does PRIVACY_TEXT_PUBLISHED. If version 9 ships on any day but
+ * commit's; versions 8 and 9 already deployed with exactly these ('2026-11-30', immediate), so the gate reports version 10
+ * "already live" and passes on ANY day, with no ack — and so does PRIVACY_TEXT_PUBLISHED. If version 10 ships on any day but
  * 30/11/2026 (Vietnam), the deployer must re-date this record (both dates) and PRIVACY_TEXT_PUBLISHED to that day BY HAND,
  * in the commit that ships it, and run the deploy with LEGAL_AMENDMENT_IMMEDIATE=<that day> — nothing else will catch it.
  */
 export const REGULATIONS_AMENDMENT: LegalAmendment = {
   published: '2026-11-30',
   inForce: '2026-11-30',
-  // ⛔ VERSION 9 (owner, 2026-11-30: "no need to ask just serve everyone"), on version 8's day and immediate like it
-  // (version 8: "Immediate, same as today (Recommended)") — in force on the deploy day, no notice window, no announcement.
-  // ⚠️ The gate sees no change from the deployed version 8 (the ⛔ above): a later deploy day must be typed here by hand.
+  // ⛔ VERSION 10 (owner, 2026-11-30: "ios and android apps next they should show ads too", legal "Immediate"), on versions
+  // 8's and 9's day and immediate like them — in force on the deploy day, no notice window, no announcement.
+  // ⚠️ The gate sees no change from the deployed version 9 (the ⛔ above): a later deploy day must be typed here by hand.
   // Scoped to THIS amendment — do not copy it forward.
   immediate: true,
 }
