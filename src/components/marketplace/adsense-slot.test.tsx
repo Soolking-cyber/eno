@@ -91,7 +91,7 @@ describe('AdSenseSlot (owner 2026-11-30: "just serve everyone")', () => {
     const { container } = render(<><AdSenseSlot kind="inline" /><AdSenseSlot kind="native" shape="row" /></>)
     await act(async () => {})
     const ins = [...container.querySelectorAll<HTMLElement>('ins.adsbygoogle')]
-    expect(ins.map((i) => i.getAttribute('data-ad-slot'))).toEqual(['2167246647', '8537962304'])
+    expect(ins.map((i) => i.getAttribute('data-ad-slot'))).toEqual(['2167246647', '9590054053'])
     for (const i of ins) {
       expect(i.getAttribute('data-ad-client')).toBe('ca-pub-8024177228787683')
       expect(i.getAttribute('data-adtest')).toBe('on') // jsdom's host is localhost
@@ -99,11 +99,11 @@ describe('AdSenseSlot (owner 2026-11-30: "just serve everyone")', () => {
     // The inline unit: a fixed-size display box, no format.
     expect(ins[0].hasAttribute('data-ad-format')).toBe(false)
     expect(ins[0].className).toMatch(/w-\[300px\] h-\[250px\]/)
-    // The in-feed unit: fluid, its layout key, and the box's measured size in px on the <ins> itself (Google's rule).
-    expect(ins[1].getAttribute('data-ad-format')).toBe('fluid')
-    expect(ins[1].getAttribute('data-ad-layout-key')).toBe('-bc+bx-47-9q+xs')
-    expect(ins[1].style.display).toBe('block')
-    expect([ins[1].style.width, ins[1].style.height]).toEqual(['600px', '280px'])
+    // A feed row: the feed display unit as one fixed banner — the widest its 600×280 box holds is 468×60 — no format.
+    expect(ins[1].hasAttribute('data-ad-format')).toBe(false)
+    expect(ins[1].hasAttribute('data-ad-layout-key')).toBe(false)
+    expect(ins[1].className).toContain('inline-block')
+    expect([ins[1].style.width, ins[1].style.height]).toEqual(['468px', '60px'])
     expect(window.adsbygoogle?.requestNonPersonalizedAds).toBeUndefined()
     expect(window.__enoAdsensePersonalised).toBe(true)
     expect(container.textContent).toContain('Advertisement')
@@ -205,6 +205,53 @@ describe('the in-feed (native) unit (owner 2026-11-30: "ads look like normal pro
     expect(window.adsbygoogle).toBeUndefined()
   })
 
+  it('a card: the in-feed unit, fluid with its layout key, at its whole box in px on the <ins> itself (Google\'s rule)', async () => {
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<AdSenseSlot kind="native" shape="card" />)
+    await act(async () => {})
+    const ins = container.querySelector<HTMLElement>('ins.adsbygoogle')!
+    expect(ins.getAttribute('data-ad-slot')).toBe('8537962304')
+    expect(ins.getAttribute('data-ad-format')).toBe('fluid')
+    expect(ins.getAttribute('data-ad-layout-key')).toBe('-bc+bx-47-9q+xs')
+    expect(ins.style.display).toBe('block')
+    expect([ins.style.width, ins.style.height]).toEqual(['600px', '280px'])
+  })
+
+  it('⛔ a row is NEVER the in-feed unit (owner 2026-11-30: a row clipped it) — a fixed banner, centred: desktop 970×90', async () => {
+    sizeBoxes(1456, 98)
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<AdSenseSlot kind="native" shape="row" />)
+    await act(async () => {})
+    await loadTag()
+    const ins = container.querySelector<HTMLElement>('ins.adsbygoogle')!
+    expect(ins.getAttribute('data-ad-slot')).toBe('9590054053')
+    expect(ins.hasAttribute('data-ad-format')).toBe(false)
+    expect([ins.style.width, ins.style.height]).toEqual(['970px', '90px'])
+    expect(ins.parentElement!.className).toContain('items-center justify-center')
+    expect(window.adsbygoogle).toHaveLength(1)
+  })
+
+  it('a phone row: 320×100; a row narrower than that: eno\'s panel, no tag, nothing pushed', async () => {
+    sizeBoxes(370, 110)
+    let AdSenseSlot = await freshSlot()
+    const phone = render(<AdSenseSlot kind="native" shape="row" />)
+    await act(async () => {})
+    const ins = phone.container.querySelector<HTMLElement>('ins.adsbygoogle')!
+    expect([ins.style.width, ins.style.height]).toEqual(['320px', '100px'])
+    phone.unmount()
+    document.head.querySelectorAll('script[src*="adsbygoogle"]').forEach((s) => s.remove())
+    delete window.adsbygoogle
+    sizeBoxes(300, 110)
+    AdSenseSlot = await freshSlot()
+    const { container } = render(<AdSenseSlot kind="native" shape="row" />)
+    await act(async () => {})
+    await act(async () => {})
+    expect(container.querySelector('ins.adsbygoogle')).toBeNull()
+    expect(container.querySelector('[data-adsense-state="house"]')).not.toBeNull()
+    expect(scripts()).toBe(0)
+    expect(window.adsbygoogle).toBeUndefined()
+  })
+
   it('exactly 250px wide is enough: the ad, pushed once at that size', async () => {
     sizeBoxes(250, 260)
     const AdSenseSlot = await freshSlot()
@@ -270,7 +317,7 @@ describe('the in-feed (native) unit (owner 2026-11-30: "ads look like normal pro
     expect(card.getAttribute('data-adsense-shape')).toBe('card')
     expect(card.className).toContain('col-span-full sm:col-span-2')
     expect(card.className).toContain('max-sm:h-[max(272px,calc(50vw+65px))]')
-    expect(row.className).toContain('h-[132px] sm:h-[150px]')
+    expect(row.className).toContain('h-[132px] sm:h-[120px]')
     // The feed's reserves copy these exact classes (listings-explorer.tsx: the grid's card placeholder, the list's row one).
     const { NATIVE_CARD_SLOT, NATIVE_ROW_SLOT } = await import('./adsense-slot')
     for (const c of NATIVE_CARD_SLOT.split(' ')) expect(card.className.split(' ')).toContain(c)
@@ -300,7 +347,7 @@ describe('on the server', () => {
     const row = renderToStaticMarkup(<AdSenseSlot kind="native" shape="row" className="col-span-full" />)
     const card = renderToStaticMarkup(<AdSenseSlot kind="native" shape="card" />)
     for (const html of [row, card]) expect(html).not.toMatch(/Advertise|Advertisement|adsbygoogle/)
-    expect(row).toContain('h-[132px] sm:h-[150px]')
+    expect(row).toContain('h-[132px] sm:h-[120px]')
     expect(card).toContain('max-sm:h-[max(272px,calc(50vw+65px))]')
   })
 })

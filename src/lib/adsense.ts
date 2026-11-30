@@ -24,17 +24,36 @@
 // Where they go (listings-explorer.tsx): the grid keeps page one as it is and the full-width row after it, then from the
 // first product of page three it is drawn in blocks of twelve cells — a two-cell ad card, then ten products
 // (feedNativeLayout below); the list view has a row after every ten rows; the map and the video view have none.
+// ⛔ THE ROWS CARRY A FIXED-SIZE BANNER, NOT THE IN-FEED UNIT (owner, 2026-11-30, screenshots of the live rows: "your ads are
+// not showing properly", "same for mobile"). The in-feed ad is drawn as a card — a picture beside a short text, ~220px tall
+// at a phone's width — so a row's box (1456×128 on a desktop, ~350×110 on a phone) clipped it: a blank picture area and a
+// cut-off text strip. A row now asks the feed display unit for the widest standard banner its box holds (rowBannerSize);
+// the two-cell ad card, which has a card's room, keeps the in-feed unit. Quy chế v11 Article 14 and /advertising-policy
+// already say a feed place may hold "an in-feed (native) ad … or a display ad".
 // The inline slot on content pages stays a fixed-size display unit.
 
 /** The publisher id — public, it is in ads.txt and every page that loads the tag. */
 export const ADSENSE_CLIENT = 'ca-pub-8024177228787683'
 
-/** The fixed-size display unit (AdSense › Ads › By ad unit, created 2026-11-29). The feed row's display unit of that day
- *  ("eno feed row", 9590054053) is no longer drawn: the feeds carry the in-feed units below. */
+/** The display units (AdSense › Ads › By ad unit, created 2026-11-29), both asked for a fixed size. */
 export const ADSENSE_SLOTS = {
   /** "eno inline" — one slot on a public content page. */
   inline: '2167246647',
+  /** "eno feed row" — the feeds' full-width rows, one standard banner each (rowBannerSize). */
+  row: '9590054053',
 } as const
+
+/** The standard banners a feed row may carry, widest first: billboard-width leaderboard, leaderboard, banner, large mobile. */
+export const ROW_BANNERS: ReadonlyArray<readonly [number, number]> = [[970, 90], [728, 90], [468, 60], [320, 100]]
+
+/**
+ * The banner a row's box of `w`×`h` px carries: the widest of ROW_BANNERS that fits both ways, or null (eno's panel: the box
+ * is narrower than a phone's 320px banner). A fixed size, so the ad can never grow past the box the page reserved.
+ */
+export function rowBannerSize(w: number, h: number): { w: number; h: number } | null {
+  const fit = ROW_BANNERS.find(([bw, bh]) => bw <= w && bh <= h)
+  return fit ? { w: fit[0], h: fit[1] } : null
+}
 
 /**
  * The in-feed (native) units, created 2026-11-30: "image on the side", 1:1 image, display ads allowed — one per theme, so the
@@ -48,8 +67,8 @@ export const ADSENSE_NATIVE = {
 } as const
 
 export type AdSenseSlotKind = 'inline' | 'native'
-/** A native slot's shape: `card` is a grid item two cells wide (its grid row sets its height; the whole row on a phone);
- *  `row` is a full-width row of a fixed height. */
+/** A feed slot's shape: `card` is a grid item two cells wide (its grid row sets its height; the whole row on a phone) and
+ *  carries the in-feed unit; `row` is a full-width row of a fixed height and carries a banner (rowBannerSize). */
 export type NativeShape = 'card' | 'row'
 
 /** Google's minimum width for an in-feed ad (support.google.com/adsense/answer/9189037). */

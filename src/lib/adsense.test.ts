@@ -2,8 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import {
   APP_ADS_UA_RE, appShowsAds, ADSENSE_COPY_VERSION, ADSENSE_LIVE_S, ADSENSE_NATIVE, ADSENSE_SLOTS, adsReaskDue, copyRecordNamesAds, adsenseTestMode,
-  feedNativeLayout, isAdLabTool, listAdAfter, NATIVE_BLOCK_CELLS, NATIVE_BLOCK_PRODUCTS, type FeedNativeLayout,
-} from './adsense'
+  feedNativeLayout, isAdLabTool, listAdAfter, NATIVE_BLOCK_CELLS, NATIVE_BLOCK_PRODUCTS, type FeedNativeLayout, rowBannerSize } from './adsense'
 import { CONSENT_COPY_VERSION } from './consent-value'
 import { CLARITY_COPY_VERSION } from './clarity'
 
@@ -182,9 +181,27 @@ describe('test ads everywhere but eno.vn', () => {
     expect(adsenseTestMode('eno.vn')).toBe(false)
     expect(adsenseTestMode('www.eno.vn')).toBe(false)
   })
-  it('the units created in the account: the inline display unit and the two in-feed (native) ones', () => {
-    expect(ADSENSE_SLOTS).toEqual({ inline: '2167246647' })
+  it('the units created in the account: the two display units (inline, feed row) and the two in-feed (native) ones', () => {
+    expect(ADSENSE_SLOTS).toEqual({ inline: '2167246647', row: '9590054053' })
     expect(ADSENSE_NATIVE).toEqual({ light: '8537962304', dark: '5632597367', layoutKey: '-bc+bx-47-9q+xs' })
+  })
+})
+
+describe('rowBannerSize (owner 2026-11-30: "your ads are not showing properly" — a row clipped the in-feed card)', () => {
+  it('the widest standard banner the row box holds, at its fixed size', () => {
+    expect(rowBannerSize(1456, 98)).toEqual({ w: 970, h: 90 }) // a desktop feed
+    expect(rowBannerSize(900, 98)).toEqual({ w: 728, h: 90 })
+    expect(rowBannerSize(700, 98)).toEqual({ w: 468, h: 60 }) // a tablet between sm and 728px
+    expect(rowBannerSize(370, 110)).toEqual({ w: 320, h: 100 }) // a phone row
+    expect(rowBannerSize(320, 100)).toEqual({ w: 320, h: 100 }) // exactly fits
+  })
+  it('never taller than the box: a short box skips the sizes that would spill', () => {
+    expect(rowBannerSize(1456, 80)).toEqual({ w: 468, h: 60 })
+    expect(rowBannerSize(1456, 50)).toBeNull()
+  })
+  it('narrower than a 320px banner: none (eno\'s panel)', () => {
+    expect(rowBannerSize(319, 110)).toBeNull()
+    expect(rowBannerSize(0, 0)).toBeNull()
   })
 })
 

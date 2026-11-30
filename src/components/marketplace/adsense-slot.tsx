@@ -8,7 +8,7 @@ import { hasAdsenseConsent, isNativeContext } from '@/lib/consent'
 import { inAppSheetDocument } from '@/lib/app-review-gates'
 import {
   ADSENSE_CLIENT, ADSENSE_NATIVE, ADSENSE_SCRIPT_SRC, ADSENSE_SLOTS, NATIVE_MIN_WIDTH, adsenseTestMode, appShowsAds, isAdLabTool,
-  type NativeShape,
+  rowBannerSize, type NativeShape,
 } from '@/lib/adsense'
 import { cn } from '@/lib/utils'
 
@@ -17,15 +17,19 @@ import { cn } from '@/lib/utils'
  *
  * TWO KINDS:
  *   · `inline` — the fixed-size display unit of the public content pages: 300×250 on a phone, 336×280 from `sm`.
- *   · `native` — Google's in-feed unit in the listing feeds (owner, 2026-11-30), in one of two shapes:
- *       `card` — a grid item two cells wide (`col-span-full sm:col-span-2` at the explorer): its grid row, whose height the
- *                product cards beside it set, gives it its height from `sm`; on a phone it is the whole row and has its own
- *                height, a product row's (NATIVE_CARD_PHONE_H);
- *       `row`  — a full-width row of a fixed height: the grid's row after page one, and the list view's rows.
+ *   · `native` — the listing feeds' places (owner, 2026-11-30), in one of two shapes:
+ *       `card` — Google's in-feed unit, a grid item two cells wide (`col-span-full sm:col-span-2` at the explorer): its grid
+ *                row, whose height the product cards beside it set, gives it its height from `sm`; on a phone it is the whole
+ *                row and has its own height, a product row's (NATIVE_CARD_PHONE_H);
+ *       `row`  — a full-width row of a fixed height (the grid's row after page one, and the list view's rows) carrying the
+ *                feed display unit as ONE STANDARD BANNER (src/lib/adsense.ts rowBannerSize: 970×90, 728×90, 468×60 or
+ *                320×100), centred in its box. ⛔ Never the in-feed unit: that ad is drawn as a card, and a row's box clipped
+ *                it (owner's screenshots, 2026-11-30: a blank picture area over a cut-off text strip).
  *     The label line sits inside the slot, above the box; the box takes the rest. Before the push the slot MEASURES its box
- *     and writes the width and the height on the <ins> in px (Google's rules for in-feed ads: the height is the page's to
- *     set, and a fixed-height parent without an explicit height on the <ins> distorts the ad); a box under Google's 250px
- *     minimum gets eno's panel and is never pushed.
+ *     and writes the ad's width and height on the <ins> in px — a card's whole box (Google's rules for in-feed ads: the
+ *     height is the page's to set, and a fixed-height parent without an explicit height on the <ins> distorts the ad), a
+ *     row's banner size. A card under Google's 250px minimum, or a row narrower than a 320px banner, gets eno's panel and is
+ *     never pushed.
  *
  * ⛔ THE BOX NEVER CHANGES SIZE. It is reserved in CSS before Google is asked — the inline unit's fixed size, a native row's
  * fixed height, a native card's grid cell — and whatever fills it (nothing yet, eno's panel, or Google's ad) fills that same
@@ -66,9 +70,10 @@ const INLINE_BOX = 'w-[300px] h-[250px] sm:w-[336px] sm:h-[280px]'
  */
 const NATIVE_CARD_PHONE_H = 'max-sm:h-[max(272px,calc(50vw+65px))]'
 
-/** A native row's height — exported for the list's reserved rows (listings-explorer.tsx: the next page's reserve holds the
- *  rows its ads will take, at this same height). */
-export const NATIVE_ROW_SLOT = 'h-[132px] sm:h-[150px]'
+/** A native row's height: the label's 22px over a box that holds the banner it gets — 320×100 on a phone, at most 90px tall
+ *  from `sm`. Exported for the list's reserved rows (listings-explorer.tsx: the next page's reserve holds the rows its ads
+ *  will take, at this same height). */
+export const NATIVE_ROW_SLOT = 'h-[132px] sm:h-[120px]'
 /** A native card's own height classes — exported for the grid's reserved ad card (listings-explorer.tsx: the next page's reserve
  *  holds the card it will bring as ONE placeholder of this same size, not two product cells). */
 export const NATIVE_CARD_SLOT = `${NATIVE_CARD_PHONE_H} sm:min-h-[272px]`
@@ -167,9 +172,9 @@ function whenSized(el: Element, go: (w: number, h: number) => void): () => void 
 function AdUnit({ variant, onHouse }: { variant: Variant; onHouse: () => void }) {
   const ref = useRef<HTMLModElement | null>(null)
   const pushed = useRef(false)
-  const native = variant !== 'inline'
-  // The theme at mount picks the unit (light or dark); a later switch keeps the ad that is there.
-  const [slot] = useState(() => (!native ? ADSENSE_SLOTS.inline : document.documentElement.classList.contains('dark') ? ADSENSE_NATIVE.dark : ADSENSE_NATIVE.light))
+  const inFeed = variant === 'card'
+  // A card's in-feed unit follows the theme at mount (light or dark; a later switch keeps the ad that is there).
+  const [slot] = useState(() => (variant === 'inline' ? ADSENSE_SLOTS.inline : variant === 'row' ? ADSENSE_SLOTS.row : document.documentElement.classList.contains('dark') ? ADSENSE_NATIVE.dark : ADSENSE_NATIVE.light))
 
   useEffect(() => {
     const ins = ref.current
@@ -191,20 +196,22 @@ function AdUnit({ variant, onHouse }: { variant: Variant; onHouse: () => void })
     }
     stops.push(whenNear(box, () => {
       if (!alive) return
-      if (!native) { push(); return }
+      if (variant === 'inline') { push(); return }
       stops.push(whenSized(box, (w, h) => {
         if (!alive) return
-        // ⛔ Under Google's 250px minimum the in-feed ad does not show: eno's panel, and no request.
-        if (w < NATIVE_MIN_WIDTH) { onHouse(); return }
-        ins.style.width = `${w}px`
-        ins.style.height = `${h}px`
+        // A row: the widest standard banner its box holds, at that fixed size; none fits (under 320px) → eno's panel.
+        // A card: its whole box, and under Google's 250px minimum the in-feed ad does not show → eno's panel. No request either way.
+        const size = variant === 'row' ? rowBannerSize(w, h) : w >= NATIVE_MIN_WIDTH ? { w, h } : null
+        if (!size) { onHouse(); return }
+        ins.style.width = `${size.w}px`
+        ins.style.height = `${size.h}px`
         push()
       }))
     }))
     return () => { alive = false; obs.disconnect(); for (const s of stops) s() }
-  }, [native, onHouse])
+  }, [variant, onHouse])
 
-  if (native) {
+  if (inFeed) {
     return (
       <ins
         ref={ref}
@@ -218,10 +225,11 @@ function AdUnit({ variant, onHouse }: { variant: Variant; onHouse: () => void })
       />
     )
   }
+  // A fixed-size display ad: the inline unit's size in CSS, a row's banner size written above before the push.
   return (
     <ins
       ref={ref}
-      className={cn('adsbygoogle inline-block', INLINE_BOX)}
+      className={cn('adsbygoogle inline-block', variant === 'inline' && INLINE_BOX)}
       data-ad-client={ADSENSE_CLIENT}
       data-ad-slot={slot}
       data-adtest={adsenseTestMode(location.hostname) ? 'on' : undefined}
@@ -271,7 +279,7 @@ function SlotInner({ variant, onLabel }: { variant: Variant; onLabel: (label: st
       <p data-adsense-state={state} className={cn('h-4 shrink-0 text-t-meta leading-4 text-muted-foreground', variant === 'card' && 'sm:px-3')}>{label}</p>
       {variant === 'inline'
         ? <div className={cn('flex items-center justify-center', INLINE_BOX)}>{content}</div>
-        : <div data-adsense-box="" className="min-h-0 w-full flex-1 overflow-hidden">{content}</div>}
+        : <div data-adsense-box="" className={cn('min-h-0 w-full flex-1 overflow-hidden', variant === 'row' && state === 'ads' && 'flex items-center justify-center')}>{content}</div>}
     </>
   )
 }

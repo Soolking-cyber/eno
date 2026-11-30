@@ -1320,6 +1320,8 @@ export function ListingsExplorer({
    *     then ten products (`nativeLayout` below, feedNativeLayout's contract);
    *   · the LIST: a native row after every ten rows;
    *   · never the map or the video view, nor a storefront.
+   *   ⛔ A ROW carries a fixed-size display banner, a CARD the in-feed unit (adsense-slot.tsx; owner's screenshots 2026-11-30:
+   *     the in-feed ad clipped in a row's box).
    * ⛔ Never in the e-Visa or Legal & permits aisles (LICENCE_CHECK_SUBCATEGORIES): a visa ad there would bypass the licence
    * check (commit gate, 2026-11-29); the listing page skips them the same way. Nor in the Services feed that holds those
    * aisles, nor on a search for them (commit gate, 2026-11-29: `?q=visa` lists e-Visa rows with no subcategory set).
