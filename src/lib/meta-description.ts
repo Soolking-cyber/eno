@@ -112,8 +112,27 @@ export function titleWithSite(title: string, siteName: string, max = 70): string
  * title a stump at 76 characters ("Science Teacher… — Competitive salary …", Bing site scan 2026-11-27), and a title that says
  * nothing is worse than one without its price. The description still leads with the price or salary.
  */
-export function titleWithPrice(title: string, price: string, siteName: string, max = 60): string {
+export function titleWithPrice(title: string, price: string, siteName: string, max = 60, shop?: string): string {
   const tail = price ? ` — ${price}` : ''
+  /**
+   * ⛔ AN OFFICIAL PARTNER'S LISTING NAMES ITS SHOP IN PLACE OF THE SITE (owner 2026-11-30, "shop name ok"): two shops list the same
+   * phone at the same price ("iPhone 18 Pro 512GB — 44,490,000 đ | eno.vn" twice, Seobility duplicate titles + identical anchors), and
+   * the shop is the useful word ("… · CellphoneS"). The shop takes the site name's place, never the price's; a title too long for
+   * both is cut first (the same floor as below); a shop that still does not fit falls back to the rule without it.
+   */
+  const shopName = shop?.replace(/\s+/g, ' ').trim()
+  if (shopName) {
+    const withShop = `${tail} · ${shopName}`
+    if (fitsTitle(`${title}${withShop}`, max)) return `${title}${withShop}`
+    // ⛔ THE PRODUCT'S OWN WORDS COME BEFORE THE SHOP (commit gate, opus): a whole "title — price" is kept rather than cut to fit the shop,
+    // or one shop's "… Deep Blue" and "… Cosmic Orange" at one price would both end "iPhone 17 Pro Max 256GB…". The shop goes on a title
+    // that was going to be cut anyway.
+    // A title that fits whole with its price keeps the rule below ("| site" when it fits too).
+    if (!fitsTitle(`${title}${tail}`, max)) {
+      const clipped = `${clipTitle(title, Math.max(24, max - withShop.length), Math.max(200, TITLE_MAX_PX - titlePx(withShop)))}${withShop}`
+      if (fitsTitle(clipped, max)) return clipped
+    }
+  }
   const withSite = `${title}${tail} | ${siteName}`
   if (fitsTitle(withSite, max)) return withSite
   if (fitsTitle(`${title}${tail}`, max)) return `${title}${tail}`

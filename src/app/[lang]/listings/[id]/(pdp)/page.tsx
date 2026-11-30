@@ -364,7 +364,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // A live import an older one of the same seller repeats (src/lib/duplicate-import.ts) — one read, imports only.
   const duplicateImport = listing.status === 'active' && !isTeacher && await isDuplicateImport(listing)
   return {
-    title: teacherTitle ?? titleWithPrice(titleFor, titlePrice, SITE_NAME),
+    // An official partner's listing names its shop where the site name went (titleWithPrice says why); a person's name never.
+    title: teacherTitle ?? titleWithPrice(titleFor, titlePrice, SITE_NAME, 60, listing.seller?.officialPartner === true ? listing.seller?.name ?? undefined : undefined),
     description: desc,
     // Only publicly-live listings (verified + active) are indexable; sold/hidden/held are not.
     // ⛔ An imported vehicle-hire reference is live but noindex — src/lib/rental-places.ts says why — and so, since

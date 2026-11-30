@@ -135,3 +135,31 @@ describe('sentenceDescription (Seobility crawl 4, 2026-11-25: 29 guide descripti
     expect(out.endsWith('…')).toBe(true)
   })
 })
+
+describe('titleWithPrice with an official partner shop (owner 2026-11-30, "shop name ok")', () => {
+  it('names the shop where the site name went, so two shops with one phone at one price get two titles', () => {
+    const a = titleWithPrice('iPhone 18 Pro 512GB', '44,490,000 đ', 'eno.vn', 60, 'CellphoneS')
+    const b = titleWithPrice('iPhone 18 Pro 512GB', '44,490,000 đ', 'eno.vn', 60, 'Hoàng Hà Mobile')
+    expect(a).toBe('iPhone 18 Pro 512GB — 44,490,000 đ · CellphoneS')
+    expect(b).toBe('iPhone 18 Pro 512GB — 44,490,000 đ · Hoàng Hà Mobile')
+    expect(a).not.toBe(b)
+  })
+  it('cuts a long title before it drops the price or the shop, and stays within 60 characters', () => {
+    const t = titleWithPrice('MacBook Air M5 13 inch 2026 10CPU 8GPU 16GB 512GB Midnight', '40,390,000 đ', 'eno.vn', 60, 'Hoàng Hà Mobile')
+    expect(t.endsWith(' — 40,390,000 đ · Hoàng Hà Mobile')).toBe(true)
+    expect(t.length).toBeLessThanOrEqual(60)
+  })
+  it('without a shop, nothing changes', () => {
+    expect(titleWithPrice('iPhone 18 Pro 512GB', '44,490,000 đ', 'eno.vn')).toBe('iPhone 18 Pro 512GB — 44,490,000 đ | eno.vn')
+  })
+  it('a shop name too long to share the line falls back to the rule without it', () => {
+    const t = titleWithPrice('iPhone 18 Pro 512GB', '44,490,000 đ', 'eno.vn', 60, 'A Very Long Official Partner Shop Name That Cannot Fit')
+    expect(t).toBe('iPhone 18 Pro 512GB — 44,490,000 đ | eno.vn')
+  })
+  it('keeps a whole product name rather than cutting it for the shop', () => {
+    const a = titleWithPrice('iPhone 17 Pro Max 256GB Deep Blue', '34,990,000 đ', 'eno.vn', 60, 'CellphoneS')
+    const b = titleWithPrice('iPhone 17 Pro Max 256GB Cosmic Orange', '34,990,000 đ', 'eno.vn', 60, 'CellphoneS')
+    expect(a.startsWith('iPhone 17 Pro Max 256GB Deep Blue — 34,990,000 đ')).toBe(true)
+    expect(b.startsWith('iPhone 17 Pro Max 256GB Cosmic Orange — 34,990,000 đ')).toBe(true)
+  })
+})
