@@ -43,10 +43,14 @@ function Toggle({ label, Icon, active, onSelect }: { label: string; Icon: typeof
 
 /** In-app feedback / technical-problem form for the Help Center. Posts to
  *  /api/feedback → the /admin/feedback queue (so mobile, which has no "?" popup,
- *  still has a path to send feedback to the team). */
-export function HelpFeedback() {
+ *  still has a path to send feedback to the team).
+ *
+ *  `defaultKind` / `context` (2026-11-30, owner "yes" to a way in from the post wizard's refusal — /admin/insights held 4
+ *  messages ever, none from a real seller, while 73% of Publish taps failed): the wizard opens it as a technical problem,
+ *  and `context` (the refusal the seller was shown) rides under their words, so the team reads what they were looking at. */
+export function HelpFeedback({ defaultKind = 'feedback', context }: { defaultKind?: 'feedback' | 'technical'; context?: string } = {}) {
   const { tr } = useLanguage()
-  const [kind, setKind] = useState<'feedback' | 'technical'>('feedback')
+  const [kind, setKind] = useState<'feedback' | 'technical'>(defaultKind)
   const [message, setMessage] = useState('')
   const [email, setEmail] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -60,7 +64,7 @@ export function HelpFeedback() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           kind,
-          message: message.trim(),
+          message: context ? `${message.trim()}\n\n— ${context}` : message.trim(),
           email: email.trim() || undefined,
           url: typeof window !== 'undefined' ? window.location.href : undefined,
         }),

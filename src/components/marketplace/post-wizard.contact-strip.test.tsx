@@ -191,3 +191,29 @@ describe('the post wizard — contact details in the text', () => {
     expect(removeButton()).toBeUndefined()
   })
 })
+
+describe('⛔ "Problem posting? Tell us" under a refusal (owner 2026-11-30)', () => {
+  const link = () => screen.queryAllByRole('button').find((b) => b.textContent === 'Problem posting? Tell us')
+
+  it('is not there until a tap is refused; then it opens the form as a technical problem and sends the refusal with the words', async () => {
+    render(<PostWizard categories={CATS} edit={{ ...job, description: `${job.description} LH 0901 234 567` }} />)
+    await settle()
+    expect(link()).toBeUndefined()
+    await save()
+    expect(link()).toBeTruthy()
+    await act(async () => { fireEvent.click(link()!) })
+    expect(link()).toBeUndefined()
+    const technical = screen.getAllByRole('button').find((b) => b.textContent?.includes('Technical problem'))!
+    expect(technical.getAttribute('aria-pressed')).toBe('true')
+    const box = screen.getByRole('textbox', { name: 'Describe the problem' })
+    // The link is gone with the tap: focus lands in the message box, not on <body>.
+    await frame()
+    expect(document.activeElement).toBe(box)
+    await act(async () => { fireEvent.change(box, { target: { value: 'It keeps saying my number is there' } }) })
+    await act(async () => { fireEvent.click(screen.getAllByRole('button').find((b) => b.textContent === 'Send')!) })
+    await settle()
+    const sent = h.bodies[h.saves.indexOf('/api/feedback')]
+    expect(sent?.kind).toBe('technical')
+    expect(String(sent?.message)).toMatch(/^It keeps saying my number is there\n\n— Publish refusal shown: .+/)
+  })
+})

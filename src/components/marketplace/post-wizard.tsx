@@ -32,6 +32,7 @@ import { useAuth } from '@/context/auth-context'
 import { isLicenceWhitelisted } from '@/lib/licence-whitelist'
 import { containsPhoneNumber } from '@/lib/phone'
 import { stripContactInfo } from '@/lib/contact-strip'
+import { HelpFeedback } from './help-feedback'
 import { containsContactInfo, findBannedWord, isJobTextBlockCode, minPhotosFor, publicSafeName } from '@/lib/publish-guard'
 import type { ClientPublishOutcome } from '@/lib/publish-funnel-codes'
 import { trackPostListing } from '@/lib/analytics'
@@ -451,6 +452,9 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   // contact_in_text): from then on the field that still holds them says WHAT, and "Remove it for me" can take it out
   // (contactNoteFor / contactFix below). Cleared with the form (discard, "Post another").
   const [contactFlagged, setContactFlagged] = useState(false)
+  // The refusal a seller chose to report ("Problem posting? Tell us", owner 2026-11-30): set when they open the form under the
+  // error, and sent with their words, so the form keeps saying what they saw after the error itself changes or clears.
+  const [reportFor, setReportFor] = useState<string | null>(null)
   const [categorySlug, setCategorySlug] = useState(edit?.categorySlug ?? '')
   const [subcategorySlug, setSubcategorySlug] = useState(edit?.subcategorySlug ?? '')
   const [listingType, setListingType] = useState(edit?.listingType ?? 'sell')
@@ -1461,7 +1465,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     setCategorySlug(''); setSubcategorySlug(''); setListingType('sell'); setAttrs({}); setRanges({})
     setTitle(''); setDescription(''); setPrice(''); setNegotiable(true); setUrgent(false)
     setCondition(''); setBrand(''); setModel(''); setProvince(null); setWard(null); setNearby(null)
-    setCatExpanded(false); setTouched({}); setAttempted(false); setError(''); setErrorAction(null); setJobTextHit(null); setContactFlagged(false)
+    setCatExpanded(false); setTouched({}); setAttempted(false); setError(''); setErrorAction(null); setJobTextHit(null); setContactFlagged(false); setReportFor(null)
     setDraftNotice(null)
   }
   /**
@@ -1484,7 +1488,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     if (!movingSale) setDescription('')
     // Kept context, not a draft: the autosave waits until the seller changes something.
     carriedDescription.current = movingSale ? description : ''
-    setCatExpanded(false); setTouched({}); setAttempted(false); setError(''); setErrorAction(null); setJobTextHit(null); setContactFlagged(false)
+    setCatExpanded(false); setTouched({}); setAttempted(false); setError(''); setErrorAction(null); setJobTextHit(null); setContactFlagged(false); setReportFor(null)
     setCreatedId(null); setHeldSlot(null); setFirstListing(false); setPublishIntentAt(null); setDraftNotice(null)
     setSubmitted(false)
     window.scrollTo({ top: 0, behavior: scrollBehavior() })
@@ -2617,6 +2621,30 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
             <Button variant="cta" size="sm" onClick={() => openSignIn()}>
               {t('Đăng nhập để xác minh', 'Sign in to verify')}
             </Button>
+          )}
+          {/* ⛔ THE WAY TO TELL US, WHERE SELLERS GET STUCK (owner, 2026-11-30: "yes"). /admin/insights held 4 feedback messages
+              ever, none from a real seller, while 73% of Publish taps failed: the "?" button is desktop-only and hidden on the post
+              flow, so a phone had no way in from here. Under the refusal only, and the refusal goes with their words. Underlined
+              always: a link-styled control beside red text (axe link-in-text-block). */}
+          {error && reportFor === null && (
+            <Button
+              type="button"
+              variant="link"
+              size="none"
+              className="w-fit text-sm font-semibold underline"
+              onClick={() => {
+                setReportFor(error)
+                // The link goes as the form appears: focus moves into the form's message box, never to <body>.
+                requestAnimationFrame(() => document.querySelector<HTMLTextAreaElement>('#pw-report textarea')?.focus())
+              }}
+            >
+              {t('Gặp khó khi đăng tin? Báo cho chúng tôi', 'Problem posting? Tell us')}
+            </Button>
+          )}
+          {reportFor !== null && (
+            <div id="pw-report">
+              <HelpFeedback defaultKind="technical" context={`Publish refusal shown: ${reportFor}`} />
+            </div>
           )}
         </div>
 
