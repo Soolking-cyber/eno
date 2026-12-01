@@ -293,10 +293,15 @@ export async function markPayerPaid(id: string, profileId: string, now: Date = n
   if (!row) return { ok: false, code: 'not_found' }
   // A LAPSED order still takes "I've paid" (gate 2026-12-01): a transfer made at 47 h and reported at 49 h must reach the
   // admins, who match it — the admin list keeps an awaiting order the buyer says they paid, however old.
+  // A CANCELLED order does not (gate round 4): a claim there had no step to close it. A transfer to one is matched from the
+  // bank statement by its reference and refunded (adminOrderAction 'paid' keeps it cancelled); a false claim on a lapsed
+  // order is closed by an admin's Cancel, with its reason.
   if (row.status !== 'awaiting_transfer') return { ok: false, code: 'order_closed' }
   const n = await db.productOrder.updateMany({ where: { id, status: 'awaiting_transfer', payerPaidAt: null }, data: { payerPaidAt: now } })
   const fresh = await db.productOrder.findUnique({ where: { id } })
   if (!fresh) return { ok: false, code: 'not_found' }
+  // Nothing recorded (the order closed between the read and the write): say so, never a silent "ok".
+  if (n.count === 0 && !fresh.payerPaidAt && !fresh.paidAt) return { ok: false, code: 'order_closed' }
   if (n.count === 1) notifyAdmins('paid', fresh)
   return { ok: true, order: orderView(fresh, now), already: n.count === 0 }
 }

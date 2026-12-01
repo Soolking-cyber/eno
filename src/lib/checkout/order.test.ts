@@ -235,6 +235,31 @@ describe('createProductOrder', () => {
     expect(h.orders.filter((o) => o.status === 'awaiting_transfer')).toHaveLength(1)
   })
 
+  it('a cancelled order does not take "I\'ve paid": its transfer is matched from the statement and refunded', async () => {
+    const a = await order()
+    if (!a.ok) throw new Error('no order')
+    await buyerCancel(a.order.id, 'p_buyer', NOW)
+    expect(await markPayerPaid(a.order.id, 'p_buyer', NOW)).toEqual({ ok: false, code: 'order_closed' })
+  })
+
+  it('a false "I\'ve paid" on a lapsed order is closed by an admin\'s Cancel, and leaves the list in time', async () => {
+    const a = await order()
+    if (!a.ok) throw new Error('no order')
+    const late = new Date(NOW.getTime() + 49 * HOUR)
+    await markPayerPaid(a.order.id, 'p_buyer', late)
+    expect(await adminOrderAction(a.order.id, 'cancel', 'owner@eno.vn', 'no transfer found', late)).toEqual({ ok: true, status: 'cancelled' })
+    h.orders[0]!.updatedAt = new Date(NOW.getTime() - 90 * 86400_000)
+    expect((await adminOrders(late)).map((r) => r.id)).not.toContain(a.order.id)
+  })
+
+  it('goods refused at the door: Cancel from shipped, then the full refund', async () => {
+    const r = await order()
+    if (!r.ok) throw new Error('no order')
+    for (const [a, n] of [['paid', 'NGUYEN VAN A'], ['ordered', 'HH-1'], ['shipped', '']] as const) await adminOrderAction(r.order.id, a, 'owner@eno.vn', n, NOW)
+    expect(await adminOrderAction(r.order.id, 'cancel', 'owner@eno.vn', 'refused at the door', NOW)).toEqual({ ok: true, status: 'cancelled' })
+    expect(await adminOrderAction(r.order.id, 'refunded', 'owner@eno.vn', 'FT-9', NOW)).toEqual({ ok: true, status: 'refunded' })
+  })
+
   it('a lapsed order still takes "I\'ve paid", and the admins hear of it', async () => {
     const a = await order()
     if (!a.ok) throw new Error('no order')
@@ -420,8 +445,8 @@ describe('Admin › Orders', () => {
     expect(actionsFor('awaiting_transfer', false)).toEqual(['paid', 'cancel'])
     expect(actionsFor('paid', true)).toEqual(['ordered', 'cancel'])
     expect(actionsFor('ordered', true)).toEqual(['shipped', 'cancel'])
-    expect(actionsFor('shipped', true)).toEqual(['delivered'])
-    expect(actionsFor('delivered', true)).toEqual([])
+    expect(actionsFor('shipped', true)).toEqual(['delivered', 'cancel'])
+    expect(actionsFor('delivered', true)).toEqual([]) // final: a later return is passed on by staff by hand
     expect(actionsFor('cancelled', false)).toEqual(['paid'])
     expect(actionsFor('cancelled', true)).toEqual(['refunded']) // also a cancelled order whose late transfer was recorded
     expect(actionsFor('refunded', true)).toEqual([])

@@ -141,8 +141,8 @@ const sections: Section[] = [
           en: `A “Buy now” order — a partner shop’s item that ${SITE_NAME} buys for you — follows that shop’s own warranty and returns policy.`,
           vi: `Đơn “Mua ngay” — món hàng của cửa hàng đối tác được ${SITE_NAME} mua thay cho bạn — áp dụng chính sách bảo hành, đổi trả của chính cửa hàng đó.`,
         },
-        en: `You pay ${COMPANY.nameEn} in advance, by bank transfer on the order’s own page, and the shop delivers. If the shop is out of stock or changes its price before ${SITE_NAME} orders, or you cancel before then, the whole amount is refunded, only to the account it came from, within 7 working days.`,
-        vi: `Bạn thanh toán trước cho ${COMPANY.name} bằng chuyển khoản trên chính trang của đơn hàng, và cửa hàng giao hàng. Nếu cửa hàng hết hàng hoặc đổi giá trước khi ${SITE_NAME} đặt mua, hoặc bạn huỷ đơn trước thời điểm đó, toàn bộ số tiền được hoàn lại, chỉ vào tài khoản đã chuyển, trong vòng 7 ngày làm việc.`,
+        en: `You pay ${COMPANY.nameEn} in advance, by bank transfer on the order’s own page, and the shop delivers. If the shop is out of stock or changes its price before ${SITE_NAME} orders, or you cancel before then, the whole amount is refunded, only to the account it came from, within 7 working days. After delivery, a return follows the shop’s policy, and ${SITE_NAME} passes on whatever the shop refunds, to that same account, within 7 working days of receiving it.`,
+        vi: `Bạn thanh toán trước cho ${COMPANY.name} bằng chuyển khoản trên chính trang của đơn hàng, và cửa hàng giao hàng. Nếu cửa hàng hết hàng hoặc đổi giá trước khi ${SITE_NAME} đặt mua, hoặc bạn huỷ đơn trước thời điểm đó, toàn bộ số tiền được hoàn lại, chỉ vào tài khoản đã chuyển, trong vòng 7 ngày làm việc. Sau khi giao hàng, việc trả hàng theo chính sách của cửa hàng, và ${SITE_NAME} chuyển lại cho bạn số tiền cửa hàng hoàn, vào đúng tài khoản đó, trong vòng 7 ngày làm việc kể từ khi nhận được.`,
       },
       {
         lead: {

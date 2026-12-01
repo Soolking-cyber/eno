@@ -12,7 +12,9 @@ export const TRANSITIONS: Record<AdminAction, { from: readonly string[]; to: str
   ordered: { from: ['paid'], to: 'ordered', stamp: 'orderedAt', label: 'Bought from store', needs: "Store's order number" },
   shipped: { from: ['ordered'], to: 'shipped', stamp: 'shippedAt', label: 'Shipped', needs: '' },
   delivered: { from: ['shipped'], to: 'delivered', stamp: 'deliveredAt', label: 'Delivered', needs: '' },
-  cancel: { from: ['awaiting_transfer', 'paid', 'ordered'], to: 'cancelled', stamp: 'cancelledAt', label: 'Cancel', needs: 'Reason' },
+  // From shipped too: goods refused at the door go back to the store, and the buyer is refunded in full (gate 2026-12-01).
+  // Delivered is final: a later return under the shop's policy is passed on by staff by hand (Quy chế Art. 3).
+  cancel: { from: ['awaiting_transfer', 'paid', 'ordered', 'shipped'], to: 'cancelled', stamp: 'cancelledAt', label: 'Cancel', needs: 'Reason' },
   // Only an order that was paid and then cancelled is refunded — to the account the money came from.
   refunded: { from: ['cancelled'], to: 'refunded', stamp: 'refundedAt', label: 'Refunded', needs: "Refund transfer's reference" },
 }

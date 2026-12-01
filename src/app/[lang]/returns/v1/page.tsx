@@ -81,16 +81,20 @@ import { dateEn, dateVi } from '@/lib/compliance/legal-amendment'
  *  all have to say the same number, and a literal typed three times drifts on the first edit. */
 const WINDOW_DAYS = 7
 
+/** The day the next version took effect, and the day before it: this text's last day (archive lines only). */
+const NEXT_ISO = TERMS_V5_SUPERSEDED_BY.inForce
+const UNTIL_ISO = new Date(Date.parse(`${NEXT_ISO}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10)
+
 const METADATA: Metadata = withShare({
   // ⚠️ SENTENCE CASE, MATCHING THE H1. /terms keeps its title and its H1 identical for the same reason.
-  title: `Returns and exchanges, 1 October 2026 version | ${SITE_NAME}`,
+  title: `Returns and exchanges, ${V1_SUPERSEDED.inForceEn} version | ${SITE_NAME}`,
   // ≤150 characters (Seobility, 2026-11-23: over the ~1000 px a result shows).
-  description: `The ${SITE_NAME} returns policy in force from 1 October to 30 November 2026, archived.`,
+  description: `The ${SITE_NAME} returns policy in force from ${V1_SUPERSEDED.inForceEn} to ${dateEn(UNTIL_ISO)}, archived.`,
   alternates: { canonical: '/returns/v1' },
   robots: { index: false, follow: true },
 })
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
-  return langMetadata(params, METADATA, { title: `Đổi trả và hoàn tiền, phiên bản 01/10/2026 | ${SITE_NAME}` })
+  return langMetadata(params, METADATA, { title: `Đổi trả và hoàn tiền, phiên bản ${V1_SUPERSEDED.inForceVi} | ${SITE_NAME}` })
 }
 
 type Para = { en: string; vi: string }
@@ -271,10 +275,6 @@ const sections: Section[] = [
     ],
   },
 ]
-
-/** The day the next version took effect, and the day before it: this text's last day (archive lines only). */
-const NEXT_ISO = TERMS_V5_SUPERSEDED_BY.inForce
-const UNTIL_ISO = new Date(Date.parse(`${NEXT_ISO}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10)
 
 export default async function ReturnsV1Page({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
