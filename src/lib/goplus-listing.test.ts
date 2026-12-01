@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
-  GOPLUS_AMENITY_VALUES, GOPLUS_EMAIL, amenityOptions, goplusPublishGate, GOPLUS_EXPIRY_GUARD_FLOOR, GOPLUS_MIN_PHOTOS, GOPLUS_PRICE_UNIT, GOPLUS_VIDEO_MAX_BYTES,
+  GOPLUS_AMENITY_VALUES, GOPLUS_MAX_AGE_DAYS, goplusAge, GOPLUS_EMAIL, amenityOptions, goplusPublishGate, GOPLUS_EXPIRY_GUARD_FLOOR, GOPLUS_MIN_PHOTOS, GOPLUS_PRICE_UNIT, GOPLUS_VIDEO_MAX_BYTES,
   goplusAmenities, goplusApplyExitCode, goplusDistrict, goplusExtras, goplusFees, goplusFloor, goplusPhotoAction,
   goplusPhotoPlan, goplusReadProblem, goplusRoomIdOf, goplusSellerRefusal, goplusSourceKey, goplusStoredPhotoKey,
   goplusStoredVideoHex, goplusUnit, goplusVideoAction, goplusVideoHex, goplusVideoObjectName, goplusVideoVerdict,
@@ -579,6 +579,25 @@ describe('mapGoplusRoom — the variants', () => {
   ] as [string, Partial<GoplusRoom>, string][])('drops %s', (_, patch, reason) => {
     expect(mapGoplusRoom(room(patch), project(), OPTS)).toEqual({ ok: false, reason })
   })
+  it('⛔ drops a vacant room last edited more than 14 days ago, or with no date (owner 2026-12-01: fresh only)', () => {
+    const day = 86_400_000
+    expect(GOPLUS_MAX_AGE_DAYS).toBe(14)
+    expect(goplusAge(new Date(NOW - 14 * day).toISOString(), NOW)).toBe('fresh')
+    expect(goplusAge(new Date(NOW - 14 * day - 1).toISOString(), NOW)).toBe('tooOld')
+    expect(goplusAge(null, NOW)).toBe('undated')
+    expect(goplusAge('not a date', NOW)).toBe('undated')
+    expect(goplusAge(new Date(NOW + 20 * 3_600_000).toISOString(), NOW)).toBe('fresh') // a skew of hours ahead is not "old"
+    expect(goplusAge('2027-01-01T00:00:00Z', NOW)).toBe('undated') // …but a date far ahead is no date (a reviewer's catch)
+    expect(goplusAge(new Date(NOW - 10 * day).toISOString(), NOW, 7)).toBe('tooOld') // --max-age-days
+    expect(mapGoplusRoom(room({ updatedAt: new Date(NOW - 15 * day).toISOString() }), project(), OPTS)).toEqual({ ok: false, reason: 'tooOld' })
+    expect(mapGoplusRoom(room({ updatedAt: null }), project(), OPTS)).toEqual({ ok: false, reason: 'undated' })
+    expect(mapGoplusRoom(room({ updatedAt: new Date(NOW - 10 * day).toISOString() }), project(), { ...OPTS, maxAgeDays: 7 })).toEqual({ ok: false, reason: 'tooOld' })
+    expect(mapGoplusRoom(room({ updatedAt: new Date(NOW - 10 * day).toISOString() }), project(), OPTS).ok).toBe(true)
+    // Age before the building: an old room whose building the list lacks is still too old (expired), not kept as noProject.
+    expect(mapGoplusRoom(room({ updatedAt: new Date(NOW - 30 * day).toISOString() }), null, OPTS)).toEqual({ ok: false, reason: 'tooOld' })
+    // A let room stays notVacant whatever its age.
+    expect(mapGoplusRoom(room({ statusId: '2', updatedAt: null }), project(), OPTS)).toEqual({ ok: false, reason: 'notVacant' })
+  })
   it('drops a room whose building is unknown, or that has neither a district nor a ward', () => {
     expect(mapGoplusRoom(room(), null, OPTS)).toEqual({ ok: false, reason: 'noProject' })
     expect(mapGoplusRoom(room({ ward: null }), project({ district: null, ward: null }), OPTS)).toEqual({ ok: false, reason: 'noDistrict' })
@@ -616,7 +635,7 @@ describe('mapGoplusRoom — the variants', () => {
     for (const bad of [null, '', 'goplus:', 'goplus:XYZ', 'nhatot:123', 'goplus:d1c036ae6826f5254ba9e8d9/../x']) expect(goplusRoomPageUrl(bad)).toBeNull()
   })
   it('a future updatedAt is clamped to now', () => {
-    expect(mapped(room({ updatedAt: '2027-01-01T00:00:00Z' })).sourceAt.getTime()).toBe(NOW)
+    expect(mapped(room({ updatedAt: new Date(NOW + 3_600_000).toISOString() })).sourceAt.getTime()).toBe(NOW)
   })
 })
 

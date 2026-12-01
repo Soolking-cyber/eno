@@ -17,7 +17,8 @@
  * GoPlus on eno about a room, which is the whole point. Consequences, each deliberate:
  *  · the daily age sweep (scripts/expire-rentals.ts) and expire-apartment-rentals.ts act only on ownerless import
  *    sellers with an affiliateUrl, so they NEVER touch these rows: availability is this importer's own job — a room
- *    GoPlus stops listing as vacant ("Trống") is expired here, once a week (planGoplusExpiry);
+ *    GoPlus stops listing as vacant ("Trống"), or last edited more than GOPLUS_MAX_AGE_DAYS ago (goplusAge, owner
+ *    2026-12-01), is expired here, daily since that day (planGoplusExpiry);
  *  · the seller is NOT pinned by a fixed id (it is minted at registration): it is resolved by its Handle (`goplus`)
  *    AND the owning Profile's email — both, or nothing is written (goplusSellerRefusal);
  *  · GoPlus is NOT in src/lib/import-sellers.ts — that list is the ownerless import storefronts, and every operator
@@ -708,8 +709,29 @@ export function goplusCity(
 // ─── the row ────────────────────────────────────────────────────────────────────────────────────
 
 export type GoplusDropReason =
-  | 'notVacant' | 'commercial' | 'unknownType' | 'noPrice' | 'priceRange' | 'noProject' | 'noDistrict'
+  | 'notVacant' | 'tooOld' | 'undated' | 'commercial' | 'unknownType' | 'noPrice' | 'priceRange' | 'noProject' | 'noDistrict'
   | 'noImages' | 'tooFewImages' | 'contactInText' | 'bannedWords'
+
+/**
+ * ⛔ ONLY FRESH ROOMS (owner, 2026-12-01). A renter asked about eno.vn/listings/cmwr1nm5600cohhq43i6ma0qn and was told
+ * "rented" — a room GoPlus still listed vacant ("Trống"), last edited on goplus.com.vn 19 days before. Owner: import only
+ * fresh rooms, for "more chances to have non rented apartments" → chose 14 days, refreshed daily. A vacant room is
+ * published only while GoPlus's own last change to it (`updatedAt`, the ONE date its API exposes — there is no created or
+ * posted date) is at most GOPLUS_MAX_AGE_DAYS old; past that the importer's expiry takes the row down, and a new edit on
+ * goplus.com.vn brings it back (revival). A room with no date is not published (`undated`): its freshness is unproven,
+ * and if GoPlus ever drops the field the expiry's share guard refuses rather than taking the whole shop down.
+ * A date up to a day ahead of `now` (a clock or time-zone skew) counts as fresh — clamped to now for postedAt below; one
+ * further ahead is `undated` (a reviewer's catch, 2026-12-01: a room dated 2099 would otherwise stay "fresh" forever).
+ * ⚠️ MEASURED 2026-12-01 (all 9,535 rooms): 9,310 vacant, last edit ≤ 7 d 1,754 · ≤ 14 d 2,709 · ≤ 30 d 5,149 · oldest
+ * 71 d; of eno's 7,969 live GoPlus rows 2,041 were ≤ 14 d. An imperfect signal, chosen knowingly: the 225 rooms GoPlus
+ * marks let had the same age profile (median 28 d) as the vacant ones.
+ */
+export const GOPLUS_MAX_AGE_DAYS = 14
+export function goplusAge(updatedAt: string | null, now: number, maxAgeDays: number = GOPLUS_MAX_AGE_DAYS): 'fresh' | 'tooOld' | 'undated' {
+  const t = updatedAt ? Date.parse(updatedAt) : NaN
+  if (!Number.isFinite(t) || t - now > 86_400_000) return 'undated'
+  return now - t <= maxAgeDays * 86_400_000 ? 'fresh' : 'tooOld'
+}
 
 export type GoplusMapped = {
   externalId: string
@@ -753,7 +775,8 @@ export type GoplusMapped = {
   }
 }
 
-export type GoplusMapOptions = { now: number; maxPhotos: number }
+/** `maxAgeDays`: the freshness limit (goplusAge) — GOPLUS_MAX_AGE_DAYS unless the operator passes --max-age-days. */
+export type GoplusMapOptions = { now: number; maxPhotos: number; maxAgeDays?: number }
 
 /** The closing line of every description — OUR text: a renter reaches GoPlus by eno chat. */
 export const GOPLUS_OUTRO_VI = 'Nhắn tin cho GoPlus để kiểm tra phòng trống và đặt lịch xem phòng.'
@@ -825,6 +848,10 @@ export function isGoplusTemplateDescription(row: { description: string; title: s
  */
 export function mapGoplusRoom(room: GoplusRoom, project: GoplusProject | null, opts: GoplusMapOptions): { ok: true; row: GoplusMapped } | { ok: false; reason: GoplusDropReason } {
   if (room.statusId !== GOPLUS_VACANT_STATUS) return { ok: false, reason: 'notVacant' }
+  // ⛔ Fresh before anything else (goplusAge): an old room is decided by its age alone — even one whose building the
+  // list lacks this run (noProject keeps a row as it is; an old one must still come down).
+  const age = goplusAge(room.updatedAt, opts.now, opts.maxAgeDays)
+  if (age !== 'fresh') return { ok: false, reason: age }
   const unit = goplusUnit(room.type)
   if (unit === 'unknown') return { ok: false, reason: 'unknownType' }
   const price = room.price.base

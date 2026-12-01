@@ -7,15 +7,17 @@
 # 7 day old ones no older than 7 days". (2026-10-01: "only 7 days old apartments fetched weekly, remove else".)
 # The rule and its layers are in src/lib/apartment-freshness.ts (header, "SINCE 2026-10-13").
 #
-# ⛔ SINCE 2026-10-19 THE APARTMENTS ARE GOPLUS'S, AND THEY REFRESH WEEKLY (owner: "remove all apartments and fetch all
+# ⛔ SINCE 2026-10-19 THE APARTMENTS ARE GOPLUS'S, AND THEY REFRESH WEEKLY — DAILY SINCE 2026-12-01, below (owner: "remove all apartments and fetch all
 # apartments from https://goplus.com.vn/ once a week for availability they will become our strategic partner for
 # property rental sector"). The default source is the gate unit `goplus` ALONE — Nhà Tốt's apartments are OUT of the
 # default (their rows were retired to 'stale' the same day: scripts/retire-broker-rentals.ts --nhatot-apartments) and
 # must not come back from a routine run. GoPlus is not an import storefront but a PARTNER with its own eno account
 # (scripts/register-partner-seller.mjs goplus): its rows carry no affiliateUrl (renters MESSAGE GoPlus), the daily
 # sweep and expire-apartment-rentals.ts never touch them, and scripts/import-goplus.ts does its own availability
-# expiry — so `goplus` is one step (run_goplus), with no fresh set and no backstop, gated at GOPLUS_GATE_HOURS (162 h:
-# a week less six hours of slack, as 66 h is three days less six) instead of the 66 h. Its FIRST import creates ~2,500
+# expiry — so `goplus` is one step (run_goplus), with no fresh set and no backstop, gated at GOPLUS_GATE_HOURS instead of
+# the 66 h. ⛔ DAILY SINCE 2026-12-01 (12 h — half a day, so a 06:00 run that launchd started late after a sleep never
+# makes the next morning's run "not due" and skip a day; it was 162 h, weekly): the owner then made GoPlus FRESH-ONLY — a vacant room last edited on goplus.com.vn ≤ 14 days ago
+# (import-goplus.ts header ⛔ 0) — and a weekly run would let that rule slip to 21 days. Its FIRST import creates ~2,500
 # rows photo by photo and uploads ~9.5 GB of photos and videos (hours): the go-live runbook runs it by hand, then
 # retires Nhà Tốt's apartments right after — but if this job gets there first (no `last-success-goplus` yet = due), it
 # simply does the same import under its own lock; nothing else waits on it except the next morning's refresh, and the
@@ -90,7 +92,7 @@
 #   BDS_DIR        Batdongsan dataset dir (default ~/batdongsan_rentals_hcmc)
 #   BDS_PY         its interpreter (default $BDS_DIR/.venv/bin/python — playwright lives there, not in /usr/bin/python3)
 #   GATE_HOURS     the success gate (default 66)
-#   GOPLUS_GATE_HOURS  the `goplus` unit's gate (default 162 — weekly)
+#   GOPLUS_GATE_HOURS  the `goplus` unit's gate (default 12 — daily; 162 = the old weekly)
 #   GOPLUS_IDENTITY_GATE  auto (default) | on | off — production's seller identity gate for the GoPlus import. `auto`
 #                  READS production's IDENTITY_GATE_ENFORCED from the running eno-vn-app container over the job's SSH key
 #                  (run_goplus → goplus_identity_gate); on/off override it by hand. A failed read is never a guess: the goplus
@@ -257,12 +259,12 @@ cd "$ENO" || die "repo $ENO missing — install the job worktree"
 # shellcheck source=scripts/apartments-gate.sh
 . "$ENO/scripts/apartments-gate.sh" || die "cannot read $ENO/scripts/apartments-gate.sh — this run did nothing"
 case "$GATE_HOURS" in ''|*[!0-9]*) die "GATE_HOURS must be a whole number of hours, not \"$GATE_HOURS\" — this run did nothing" ;; esac
-GOPLUS_GATE_HOURS="${GOPLUS_GATE_HOURS:-162}"
+GOPLUS_GATE_HOURS="${GOPLUS_GATE_HOURS:-12}"
 GOPLUS_IDENTITY_GATE="${GOPLUS_IDENTITY_GATE:-auto}"
 # ⚠️ A GoPlus-only typo must not cost the day's sweep (a reviewer's catch): a bad gate-hours value falls back to the
-# weekly default, loudly; a bad GOPLUS_IDENTITY_GATE fails the goplus unit alone (run_goplus).
-case "$GOPLUS_GATE_HOURS" in ''|*[!0-9]*) echo "── GOPLUS_GATE_HOURS \"$GOPLUS_GATE_HOURS\" is not a whole number of hours — using 162"; GOPLUS_GATE_HOURS=162 ;; esac
-# gate_hours_of <unit> — the success gate a unit runs on: GoPlus weekly (the owner's "once a week"), the rest every 3 days.
+# daily default, loudly; a bad GOPLUS_IDENTITY_GATE fails the goplus unit alone (run_goplus).
+case "$GOPLUS_GATE_HOURS" in ''|*[!0-9]*) echo "── GOPLUS_GATE_HOURS \"$GOPLUS_GATE_HOURS\" is not a whole number of hours — using 12"; GOPLUS_GATE_HOURS=12 ;; esac
+# gate_hours_of <unit> — the success gate a unit runs on: GoPlus daily (its 14-day freshness rule), the rest every 3 days.
 gate_hours_of() { case "$1" in goplus) echo "$GOPLUS_GATE_HOURS" ;; *) echo "$GATE_HOURS" ;; esac; }
 if [ "$ENVF" != "none" ]; then
   set -a; . "$ENVF" || die "env file $ENVF unreadable — this run did nothing"; set +a
@@ -517,7 +519,7 @@ run_batdongsan() {
   summary batdongsan
 }
 
-# run_goplus — GoPlus, eno's rental PARTNER (gate unit `goplus`, weekly; the header): ONE step. scripts/import-goplus.ts
+# run_goplus — GoPlus, eno's rental PARTNER (gate unit `goplus`, daily; the header): ONE step. scripts/import-goplus.ts
 # reads the whole catalogue (it refuses a read that is not whole), creates / refreshes / revives, and expires the rooms
 # no longer vacant itself — the rows are the partner's own storefront, which the sweep and expire-apartment-rentals.ts
 # never touch — so there is no stage file, no fresh set and no backstop. Exit 3 = the rows were written but its expiry
@@ -551,7 +553,7 @@ run_goplus() {
   fi
   echo "  [goplus] identity gate $gate (GOPLUS_IDENTITY_GATE=$GOPLUS_IDENTITY_GATE)"
   dbrun "$RUN/goplus.log" npx tsx scripts/import-goplus.ts ${JOURNAL[@]+"${JOURNAL[@]}"} --identity-gate "$gate" $APPLY; rc=$?
-  grep -E "^(source|vacant|PLAN|storefront|expiry|  EXPIRED|  expiry|⛔)" "$RUN/goplus.log" | sed 's/^/  [goplus] /'
+  grep -E "^(source|freshness|vacant|PLAN|storefront|expiry|  EXPIRED|  expiry|⛔)" "$RUN/goplus.log" | sed 's/^/  [goplus] /'
   case "$rc" in
     0) ;;
     3) fail goplus "its expiry guard refused (the rows were written; nothing was expired)" ;;
@@ -576,7 +578,7 @@ RAN=()
 if [ -z "$SWEEP_ONLY" ]; then
   for src in $SOURCES; do
     seller="$(seller_of "$src")" || { echo "unknown source $src"; FAILED+=("$src"); continue; }
-    # ⛔ THE GATE (scripts/apartments-gate.sh): 66 h, or a week for GoPlus (gate_hours_of); only --apply runs are gated —
+    # ⛔ THE GATE (scripts/apartments-gate.sh): 66 h, or 12 h for GoPlus (gate_hours_of); only --apply runs are gated —
     # a dry run reads every source asked for.
     hours="$(gate_hours_of "$src")"
     if [ -n "$APPLY" ] && [ -z "$FORCE" ] && ! source_due "$STATE/last-success-$src" "$START_EPOCH" "$hours"; then

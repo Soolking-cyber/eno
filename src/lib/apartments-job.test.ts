@@ -193,7 +193,7 @@ describe('the job, run end to end on stubs — a first --apply run (every source
     const next = run(box, ['--apply'])
     expect(next.code, next.out).toBe(0)
     expect(next.calls.filter((c) => c.startsWith('npx'))).toEqual([expect.stringContaining('expire-rentals.ts --sweep --stamps-dir ')])
-    expect(next.out).toMatch(/── goplus: last success .* — under 162 h ago, not due/)
+    expect(next.out).toMatch(/── goplus: last success .* — under 12 h ago, not due/)
     expect(next.out).toMatch(/no source due — the imports are skipped today; the sweep still runs/)
   })
 
@@ -204,24 +204,26 @@ describe('the job, run end to end on stubs — a first --apply run (every source
   })
 })
 
-describe('GoPlus — weekly, its own exits (owner 2026-10-19)', SLOW, () => {
-  it('⛔ WEEKLY: a success 100 h ago is not due (the others\' 66 h would be); 163 h ago it is', () => {
+describe('GoPlus — daily since 2026-12-01 (weekly 10-19..11-30), its own exits (owner 2026-10-19)', SLOW, () => {
+  it('⛔ DAILY (owner 2026-12-01, the 14-day freshness rule): a success 10 h ago is not due; 13 h ago it is', () => {
     const box = sandbox()
-    stampAgo(box, 'goplus', 100)
+    stampAgo(box, 'goplus', 10)
     const not = run(box, ['--apply'])
     expect(not.code, not.out).toBe(0)
     expect(idx(not.calls, 'import-goplus.ts')).toBe(-1)
-    expect(not.out).toMatch(/── goplus: last success .* — under 162 h ago, not due/)
-    stampAgo(box, 'goplus', 163)
+    expect(not.out).toMatch(/── goplus: last success .* — under 12 h ago, not due/)
+    stampAgo(box, 'goplus', 13)
     const due = run(box, ['--apply'])
     expect(idx(due.calls, 'import-goplus.ts')).toBeGreaterThan(-1)
-    expect(stampOf(box, 'goplus').split(' ')[0]).not.toBe(String(Math.floor(Date.now() / 1000 - 163 * 3600)))   // re-stamped
+    expect(stampOf(box, 'goplus').split(' ')[0]).not.toBe(String(Math.floor(Date.now() / 1000 - 13 * 3600)))   // re-stamped
   })
 
-  it('GOPLUS_GATE_HOURS sets its gate (a malformed one falls back to weekly — the typo test below)', () => {
+  it('GOPLUS_GATE_HOURS sets its gate (a malformed one falls back to daily — the typo test below)', () => {
     const box = sandbox()
-    stampAgo(box, 'goplus', 30)
-    expect(idx(run(box, ['--apply'], { env: { GOPLUS_GATE_HOURS: '24' } }).calls, 'import-goplus.ts')).toBeGreaterThan(-1)
+    stampAgo(box, 'goplus', 10)
+    expect(idx(run(box, ['--apply'], { env: { GOPLUS_GATE_HOURS: '6' } }).calls, 'import-goplus.ts')).toBeGreaterThan(-1)
+    stampAgo(box, 'goplus', 100)
+    expect(idx(run(box, ['--apply'], { env: { GOPLUS_GATE_HOURS: '162' } }).calls, 'import-goplus.ts')).toBe(-1)   // the old weekly, by hand
   })
 
   it('⛔ passes the no-broker gate WITHOUT APT_ALLOW_BROKER — the owner\'s named partner — while a broker feed beside it is still refused', () => {
@@ -638,7 +640,7 @@ describe('the job script — wiring', () => {
   it('the gate only holds --apply runs back, and the stamp is written only on success', () => {
     expect(code).toMatch(/hours="\$\(gate_hours_of "\$src"\)"\n\s*if \[ -n "\$APPLY" \] && \[ -z "\$FORCE" \] && ! source_due "\$STATE\/last-success-\$src" "\$START_EPOCH" "\$hours"; then/)
     expect(code).toMatch(/gate_hours_of\(\) \{ case "\$1" in goplus\) echo "\$GOPLUS_GATE_HOURS" ;; \*\) echo "\$GATE_HOURS" ;; esac; \}/)
-    expect(code).toMatch(/^GOPLUS_GATE_HOURS="\$\{GOPLUS_GATE_HOURS:-162\}"$/m)
+    expect(code).toMatch(/^GOPLUS_GATE_HOURS="\$\{GOPLUS_GATE_HOURS:-12\}"$/m)
     expect(code).toMatch(/if \[ -n "\$APPLY" \] && \[ "\$SRC_OK" = 1 \]; then\n\s*stamp_write "\$STATE\/last-success-\$src" "\$START_EPOCH"/)
   })
   it('⛔ the sweep agent\'s plist: its own label, DAILY 05:30, --apply --sweep-only, the same job worktree', () => {
@@ -713,9 +715,9 @@ describe('the GoPlus unit and production\'s identity gate', SLOW, () => {
     expect(goplusCall(bad)).toBeUndefined()
     expect(bad.calls.some((x) => x.includes('expire-rentals.ts --sweep'))).toBe(true)
   })
-  it('a GOPLUS_GATE_HOURS typo falls back to weekly and never costs the sweep', () => {
-    const r = run(sandbox(), ['--apply'], { env: { GOPLUS_GATE_HOURS: 'weekly' } })
-    expect(r.out).toMatch(/using 162/)
+  it('a GOPLUS_GATE_HOURS typo falls back to daily and never costs the sweep', () => {
+    const r = run(sandbox(), ['--apply'], { env: { GOPLUS_GATE_HOURS: 'daily' } })
+    expect(r.out).toMatch(/using 12/)
     expect(goplusCall(r)).toBeDefined()
     expect(r.calls.some((x) => x.includes('expire-rentals.ts --sweep'))).toBe(true)
   })

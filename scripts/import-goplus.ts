@@ -1,5 +1,5 @@
 /**
- * GoPlus (goplus.com.vn) → eno: every VACANT room of eno's rental partner, re-hosted, weekly.
+ * GoPlus (goplus.com.vn) → eno: every VACANT, FRESH room of eno's rental partner, re-hosted, daily.
  *
  * Owner, 2026-10-19: "remove all apartments and fetch all apartments from https://goplus.com.vn/ once a week for
  * availability they will become our strategic partner for property rental sector" · "create goplus account
@@ -11,13 +11,23 @@
  *     set -a; . ./.env; set +a; npx tsx scripts/import-goplus.ts [--limit N | --ids <roomId,…>] [--no-probe]
  *   WRITE (journal first):
  *     … scripts/import-goplus.ts --journal-dir <durable dir> --identity-gate on|off --apply [--force] [--refresh-media]
- *         [--no-video] [--concurrency 4] [--max-photos 10] [--allow-no-isr]
+ *         [--no-video] [--concurrency 4] [--max-photos 10] [--max-age-days 14] [--allow-no-isr]
  *     (--identity-gate is REQUIRED with --apply: production's IDENTITY_GATE_ENFORCED, stated — this machine cannot read it)
  *   UNDO one run's availability expiry (exactly the rows it expired, while nobody has touched them since):
  *     … scripts/import-goplus.ts --rollback <journal-dir>/goplus-expiry-<time>.json [--identity-gate on|off --apply]
  *
  * The mapping is src/lib/goplus-listing.ts (pure, unit-tested); this file is the I/O around it. scripts/apartments-weekly.sh
- * runs it once a week (gate unit `goplus`, 162 h) with --apply.
+ * runs it daily (gate unit `goplus`, 12 h; weekly at 162 h until 2026-12-01) with --apply.
+ *
+ * ⛔ 0. ONLY FRESH ROOMS (owner, 2026-12-01 — a renter was told "rented" about a room GoPlus still listed vacant, last
+ * edited 19 days before): a vacant room is created, refreshed or revived only while GoPlus's last edit to it is at most
+ * --max-age-days (default GOPLUS_MAX_AGE_DAYS, 14) old (goplus-listing.ts goplusAge); an older live row is expired by ⛔ 5
+ * like a let one, and comes back when GoPlus edits it again. That is also why the job runs DAILY: weekly, a 14-day rule
+ * would really be 21. ⚠️ THE SWITCH ITSELF tripped ⛔ 5's share guard by design: on 2026-12-01 only 2,041 of 7,969 live
+ * rows were ≤ 14 d, so that ONE run was --force (the measurement is the independent evidence); a daily run after it moves
+ * one day's edits — at most 487 of ~2,900 fresh vacant rooms on any November day (17%), well inside the guard, so a trip
+ * means a bulk edit on GoPlus's side worth a look. ⛔ Many UNDATED vacant rooms (≥ 5%, and 10) mean GoPlus changed its
+ * date field: the run expires NOTHING (exit 3, the job alerts — a reviewer's catch: else every undated live row went).
  *
  * ⛔ 1. A PARTNER'S OWN STOREFRONT, NOT AN IMPORT STOREFRONT. The rows go into the storefront that Handle `goplus` names
  * AND contact@goplus.com.vn owns (scripts/register-partner-seller.mjs goplus) — refused, before a single request is
@@ -125,7 +135,7 @@ import { notPhotoHeldSql } from '../src/lib/listing-photo-hold'
 import { enqueuePhotoChecks } from '../src/lib/listing-photo-queue'
 import {
   GOPLUS_CATEGORY_SLUG, GOPLUS_EMAIL, GOPLUS_HANDLE, GOPLUS_MAX_PHOTOS_DEFAULT, GOPLUS_SUBCATS, GOPLUS_MIN_PHOTOS, GOPLUS_PAGE_MAX, GOPLUS_PHOTO_FLOOR,
-  GOPLUS_VACANT_STATUS, goplusExternalId, goplusPartialTokens, goplusOverlaySlug,
+  GOPLUS_MAX_AGE_DAYS, GOPLUS_VACANT_STATUS, goplusAge, goplusExternalId, goplusPartialTokens, goplusOverlaySlug,
   GOPLUS_PROJECTS_API, GOPLUS_ROOMS_API, GOPLUS_UA, GOPLUS_UA_TOKEN, GOPLUS_VIDEO_MAX_BYTES,
   goplusApplyExitCode, goplusPhotoAction, goplusPhotoPlan, goplusPublishGate, goplusReadProblem, goplusSellerRefusal, goplusSourceKey,
   goplusVideoAction, goplusVideoObjectName, goplusVideoVerdict, mapGoplusRoom, mp4Info, planGoplusExpiry,
@@ -139,7 +149,7 @@ const GOPLUS_SUBCATS_SQL = GOPLUS_SUBCATS.map(nhatotSqlLit).join(', ')
 const argv = process.argv.slice(2)
 /** ⛔ AN UNKNOWN FLAG IS AN ERROR — `--limt 30` silently meaning "no limit" is how a sample becomes a full write. */
 const FLAGS = new Set(['--apply', '--force', '--refresh-media', '--no-video', '--allow-no-isr', '--no-probe'])
-const VALUED = new Set(['--journal-dir', '--limit', '--ids', '--max-photos', '--concurrency', '--gap-ms', '--rollback', '--identity-gate'])
+const VALUED = new Set(['--journal-dir', '--limit', '--ids', '--max-photos', '--max-age-days', '--concurrency', '--gap-ms', '--rollback', '--identity-gate'])
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i]
   if (FLAGS.has(a)) continue
@@ -168,6 +178,8 @@ if (IDS.some((x) => !/^[a-f0-9]{24}$/.test(x))) throw new Error('--ids takes GoP
 if (LIMIT && IDS.length) throw new Error('--limit and --ids are two different samples — pass one')
 const SAMPLE = LIMIT > 0 || IDS.length > 0
 const MAX_PHOTOS = int('--max-photos', GOPLUS_MAX_PHOTOS_DEFAULT, GOPLUS_MIN_PHOTOS, 30)
+/** The freshness limit (header ⛔ 0): a vacant room last edited on goplus.com.vn longer ago than this is not published. */
+const MAX_AGE_DAYS = int('--max-age-days', GOPLUS_MAX_AGE_DAYS, 1, 365)
 /** Rows in flight — each fetches its photos one by one, so this is also the cap on requests in flight to GoPlus. */
 const CONCURRENCY = int('--concurrency', 4, 1, 8)
 /** ⛔ A floor, never "no delay": a request START is at least this far after the previous one, whatever the concurrency. */
@@ -644,7 +656,10 @@ async function main() {
     const unknownAmenities = new Map<string, number>()
     let scope = read.rooms
     if (IDS.length) scope = scope.filter((r) => IDS.includes(r.id))
-    const details = await readBuildingDetails(read.projects, LIMIT ? scope.slice(0, LIMIT * 3) : scope)
+    // Only the buildings of FRESH vacant rooms are read (header ⛔ 0): an old room is dropped before its amenities matter,
+    // and a daily run must not ask GoPlus for every building it has.
+    const fresh = scope.filter((r) => goplusAge(r.updatedAt, now, MAX_AGE_DAYS) === 'fresh')
+    const details = await readBuildingDetails(read.projects, LIMIT ? fresh.slice(0, LIMIT * 3) : fresh)
     console.log(`buildings         ${details.read} full amenity lists read${details.failed ? ` · ${details.failed} FAILED (their rooms keep their stored amenities this run)` : ''}`)
     /** ⛔ MANY FAILED = THE ENDPOINT CHANGED, NOT A BLIP (a reviewer's catch): over 20% (and 10) of the buildings unread fails
      *  the run (exit 1 — the job alerts, no success stamp) after it is written, rather than living on 4-key previews. */
@@ -656,7 +671,7 @@ async function main() {
     /** Rooms whose building is missing from the building list — kept as they are (never expired) this run. */
     const unknownBuilding = new Set<string>()
     for (const room of scope) {
-      const m = mapGoplusRoom(room, room.projectId ? read.projects.get(room.projectId) ?? null : null, { now, maxPhotos: MAX_PHOTOS })
+      const m = mapGoplusRoom(room, room.projectId ? read.projects.get(room.projectId) ?? null : null, { now, maxPhotos: MAX_PHOTOS, maxAgeDays: MAX_AGE_DAYS })
       if (!m.ok) {
         drop[m.reason] = (drop[m.reason] ?? 0) + 1
         // A room whose BUILDING the list lacks is an incomplete read, not a verdict on the room (a reviewer's catch): it is
@@ -676,7 +691,11 @@ async function main() {
       mapped.push(m.row)
     }
     const batch = LIMIT ? mapped.slice(0, LIMIT) : mapped
-    /** The rooms that are vacant AND publishable this week — what the expiry keeps (only meaningful on a whole run). */
+    /** ⛔ MANY UNDATED = GoPlus CHANGED ITS DATE FIELD, NOT A WEEK OF ROOMS (a reviewer's catch, 2026-12-01; header ⛔ 0). */
+    const vacantRead = scope.filter((r) => r.statusId === GOPLUS_VACANT_STATUS).length
+    const undatedBroken = (drop.undated ?? 0) >= Math.max(10, 0.05 * vacantRead)
+    if (undatedBroken) console.error(`⛔ ${drop.undated} of ${vacantRead} vacant rooms carry no usable updatedAt — GoPlus may have changed its date field; none of them publishes until it is back`)
+    /** The rooms that are vacant, fresh AND publishable this run — what the expiry keeps (only meaningful on a whole run). */
     const available = new Set(mapped.map((r) => r.externalId))
 
     // ── what exists ──
@@ -699,6 +718,7 @@ async function main() {
     console.log(`dropped           ${JSON.stringify(drop)}`)
     screen.report()
     if (unknownAmenities.size) console.log(`⚠️ amenity keys this importer does not know (not published): ${JSON.stringify(Object.fromEntries(unknownAmenities))}`)
+    console.log(`freshness         a vacant room last edited on goplus.com.vn ≤ ${MAX_AGE_DAYS} d ago — ${drop.tooOld ?? 0} older and ${drop.undated ?? 0} undated not published`)
     console.log(`vacant + publishable ${mapped.length}${SAMPLE ? ` (this run: ${batch.length} — a SAMPLE, the expiry is skipped)` : ''}`)
     console.log(`  by district     ${hist((r) => r.mutable.district ?? `(${r.mutable.location})`)}`)
     /**
@@ -970,14 +990,16 @@ async function main() {
         // catches): that is a verdict, not a paging miss, and the expiry takes it down. A room the first read missed, or
         // saw let and the second sees vacant again, is kept — never expire a room GoPlus shows vacant right now.
         if (again.problem) console.error(`⛔ second read not whole (${again.problem}) — nothing expired this run`)
-        else vacantAgain = new Set(again.rooms.filter((x) => x.statusId === GOPLUS_VACANT_STATUS).map((x) => goplusExternalId(x.id)).filter((id) => !refusedVacant.has(id)))
+        // ⛔ Vacant AND fresh (header ⛔ 0): the rescue keeps a room a paging miss hid, never one past the age limit.
+        else vacantAgain = new Set(again.rooms.filter((x) => x.statusId === GOPLUS_VACANT_STATUS && goplusAge(x.updatedAt, now, MAX_AGE_DAYS) === 'fresh').map((x) => goplusExternalId(x.id)).filter((id) => !refusedVacant.has(id)))
       } catch (e) {
         // ⚠️ Every row WAS processed, so this is "finished, expiry skipped" (exit 3, alerts) — never "stopped early" (exit 2,
         // "the rest of the batch was not attempted"), which would misreport a complete run (a reviewer's catch).
         console.error(`⛔ second read ${e instanceof StopRead ? 'stopped' : 'failed'} (${(e as Error).message}) — nothing expired this run`)
       }
     }
-    if (stopped) console.log(`⛔ STOPPED EARLY: ${stopped} — the rest of the batch was not attempted, and nothing is expired on a run that stopped.`)
+    if (undatedBroken && !stopped && !SAMPLE) { expiryRefused = true; console.error('⛔ EXPIRY SKIPPED: too many undated vacant rooms (above) — a broken date field must not take their rows down') }
+    else if (stopped) console.log(`⛔ STOPPED EARLY: ${stopped} — the rest of the batch was not attempted, and nothing is expired on a run that stopped.`)
     else if (SAMPLE) console.log('expiry            skipped — a --limit / --ids sample is not the catalogue')
     else if (!vacantAgain) expiryRefused = true
     else {
@@ -1022,7 +1044,7 @@ async function main() {
     const photoFailed = stat.photoFailed ?? 0
     const fetchFailedMany = photoFailed >= 5 && photoFailed > 0.05 * batch.length
     if (fetchFailedMany) console.error(`⛔ ${photoFailed} room(s) skipped on photo fetches that failed — retried on the next run`)
-    process.exitCode = Math.max(goplusApplyExitCode({ errored: stat.errored, uploadFailed: stat.uploadFailed, tombstoneFailed }, stopped, expiryRefused), (fetchFailedMany || detailsBroken) && !stopped && !expiryRefused ? 1 : 0)
+    process.exitCode = Math.max(goplusApplyExitCode({ errored: stat.errored, uploadFailed: stat.uploadFailed, tombstoneFailed }, stopped, expiryRefused), (fetchFailedMany || detailsBroken || undatedBroken) && !stopped && !expiryRefused ? 1 : 0)
     /** ⛔ THE LAST LINE, printed only when the row loop reached the END of the batch — never after a crash or a stop. */
     if (stopped === null) console.log('APPLY COMPLETED')
   } finally {
