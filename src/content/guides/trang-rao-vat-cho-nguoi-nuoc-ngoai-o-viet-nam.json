@@ -6,6 +6,7 @@
   "eyebrow": "Sống ở Việt Nam",
   "intro": "Tính đến ngày 29/11/2026, người nước ngoài ở Việt Nam thường dùng Chợ Tốt, Muaban.net, Rongbay, Facebook Marketplace và các nhóm Facebook, Expat.com, SafeMart và eno.vn để mua bán, thuê nhà. Ba trang đầu chỉ có tiếng Việt. Expat.com và SafeMart hướng tới người nước ngoài, còn eno.vn có 11 ngôn ngữ và tự dịch tin nhắn. Hãy chọn theo loại hàng và ngôn ngữ bạn đọc được, và luôn xem tận nơi trước khi trả tiền.",
   "keyPoints": [
+    "Ngày 30/11/2026, mỗi nhu cầu có vài trang riêng: Batdongsan.com.vn và Nhà Tốt cho nhà ở, VietnamWorks và TopCV cho việc làm, Chợ Tốt, Facebook Marketplace và Shopee cho đồ dùng. Trong số này, VietnamWorks có bản tiếng Anh, còn Chợ Tốt chỉ có tiếng Việt.",
     "Chợ Tốt, Muaban.net và Rongbay là các trang rao vặt lớn trên toàn quốc, có nhà đất, xe cộ, đồ cũ, việc làm và dịch vụ. Khi kiểm tra ngày 29/11/2026, các trang này chỉ hiển thị tiếng Việt.",
     "Theo câu hỏi thường gặp của Expat.com (tháng 11/2026), đăng tin rao vặt không mất phí. Đội ngũ của trang duyệt từng tin trước khi đăng, và việc duyệt có thể mất đến 48 giờ.",
     "Theo trang chủ của SafeMart, đội ngũ của trang tự xem giấy tờ tùy thân của từng người bán trước khi họ được đăng tin. Sau đó người mua và người bán nhắn tin trực tiếp qua WhatsApp hoặc Zalo.",
@@ -13,6 +14,84 @@
     "Không bao giờ đặt cọc cho phòng, xe máy hay món đồ nào trước khi tận mắt xem."
   ],
   "sections": [
+    {
+      "id": "trang-web-tim-can-ho-viec-lam-do-cu",
+      "title": "Tìm căn hộ, việc làm và đồ cũ ở Việt Nam thì dùng trang web nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mỗi nhu cầu có vài trang riêng: **Batdongsan.com.vn và Nhà Tốt** cho nhà ở, **VietnamWorks và TopCV** cho việc làm, **Chợ Tốt, Facebook Marketplace và Shopee** cho đồ dùng và hàng hóa. eno.vn có cả nhà cho thuê, việc làm lẫn đồ cũ trên cùng một trang, có tiếng Anh và tiếng Việt, và dịch tin nhắn giữa hai thứ tiếng."
+        },
+        {
+          "type": "p",
+          "text": "Bảng dưới mô tả mỗi trang theo chính trang của họ, đọc ngày 30/11/2026. Thứ tự trong bảng không phải là xếp hạng. Bài này do eno.vn viết và đăng, và eno.vn cũng là một trong các lựa chọn được so sánh."
+        },
+        {
+          "type": "table",
+          "caption": "Trang nào cho nhu cầu nào và có tiếng Anh không, theo trang của chính họ (kiểm tra ngày 30/11/2026)",
+          "headers": [
+            "Nhu cầu",
+            "Trang",
+            "Là gì, theo trang của chính họ",
+            "Có tiếng Anh không"
+          ],
+          "rows": [
+            [
+              "Nhà ở",
+              "**Batdongsan.com.vn**",
+              "Trang mua bán, cho thuê bất động sản. Phần Wiki BĐS của trang ghi đơn vị vận hành là Công ty Cổ phần PropertyGuru Việt Nam. PropertyGuru Group liệt kê Batdongsan là sản phẩm của mình tại Việt Nam",
+              "Phần Wiki BĐS chỉ có tiếng Việt. Trang chủ không mở được khi kiểm tra, nên bài không xác nhận được có bản tiếng Anh hay không"
+            ],
+            [
+              "Nhà ở",
+              "**Nhà Tốt** (nhatot.com)",
+              "Trang chủ Chợ Tốt dẫn mục bất động sản sang Nhà Tốt",
+              "Chưa xác nhận được: trang Nhà Tốt không mở được khi kiểm tra"
+            ],
+            [
+              "Việc làm",
+              "**VietnamWorks**",
+              "Nền tảng tuyển dụng, tra cứu lương và tư vấn nghề nghiệp do Công ty Cổ phần Navigos Group Việt Nam vận hành. Trang chủ có cảnh báo người dùng cẩn thận với kẻ mạo danh VietnamWorks",
+              "Có. Bản tiếng Anh nằm ở vietnamworks.com/en, chuyển sang tiếng Việt bằng nút Vi"
+            ],
+            [
+              "Việc làm",
+              "**TopCV**",
+              "Trang tìm việc và tuyển dụng. Trang topcv.vn không mở được khi kiểm tra, nên bài không nêu phí hay cách ứng tuyển",
+              "Chưa xác nhận được"
+            ],
+            [
+              "Đồ cũ, xe cộ, đồ gia dụng",
+              "**Chợ Tốt**",
+              "Chợ rao vặt có bất động sản, xe cộ, đồ cá nhân, đồ điện tử và gia dụng, thú cưng, việc làm, dịch vụ, du lịch và đồ ăn. Trang chủ dẫn mục nhà đất sang Nhà Tốt và mục việc làm sang Việc Làm Tốt",
+              "Không. Trang chủ chỉ có tiếng Việt"
+            ],
+            [
+              "Đồ cũ gần nhà",
+              "**Facebook Marketplace**",
+              "Mục mua bán của Meta ngay trong Facebook. Trang Marketplace tự giới thiệu là nơi mua bán hàng tại địa phương hoặc có giao hàng",
+              "Giao diện Facebook có nhiều ngôn ngữ, nhưng tin đăng viết bằng ngôn ngữ người đăng chọn"
+            ],
+            [
+              "Hàng hóa giao tận nơi",
+              "**Shopee**",
+              "Sàn thương mại điện tử trên web và ứng dụng, do Công ty TNHH Shopee vận hành. Theo trang trợ giúp, người mua chat với người bán từ trang shop, trang sản phẩm hoặc trang chủ",
+              "Các trang quy chế và trợ giúp đã đọc viết bằng tiếng Việt. Bài không xác nhận được có bản tiếng Anh hay không"
+            ],
+            [
+              "Nhà cho thuê ở TP.HCM, việc làm, đồ cũ",
+              "**eno.vn** (trang đăng bài này)",
+              "Chợ rao vặt cho người nước ngoài và người Việt: [nhà cho thuê](/c/rentals), [việc làm](/jobs-vietnam-expats), [đồ điện tử](/c/electronics), [xe cộ](/c/vehicles), [nội thất](/c/furniture-appliances). Có tin từ các đối tác chính thức như [GoPlus](/goplus)",
+              "Có. Giao diện 11 ngôn ngữ, có tiếng Anh và tiếng Việt. Tin đăng và tin nhắn được dịch máy giữa các ngôn ngữ"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trong bảng trên, chỉ có VietnamWorks và eno.vn hiện rõ giao diện tiếng Anh khi kiểm tra ngày 30/11/2026. Chợ Tốt chỉ có tiếng Việt. Trên Facebook Marketplace, tin đăng viết bằng ngôn ngữ người đăng chọn. Với Batdongsan.com.vn, Nhà Tốt, TopCV và Shopee, bài này không xác nhận được có bản tiếng Anh hay không, nên hãy tự mở trang đó ra xem."
+        }
+      ]
+    },
     {
       "id": "so-sanh-trang-rao-vat",
       "title": "Các trang rao vặt ở Việt Nam khác nhau thế nào?",
@@ -34,7 +113,7 @@
             [
               "**Chợ Tốt** (chotot.com)",
               "Chợ rao vặt trực tuyến. Theo trang chủ, Chợ Tốt chính thức có mặt ở Việt Nam từ đầu năm 2012. Có các mục bất động sản, ô tô và xe máy, đồ điện tử và gia dụng, thời trang, thú cưng, dịch vụ, du lịch và đồ ăn. Việc làm nằm ở trang riêng Việc Làm Tốt",
-              "Người đọc được tiếng Việt, hoặc dùng công cụ dịch, và muốn có nhiều lựa chọn nhất",
+              "Người đọc được tiếng Việt, hoặc dùng công cụ dịch, và muốn có nhiều lựa chọn",
               "Chỉ có tiếng Việt trên các trang đã đọc"
             ],
             [
@@ -135,7 +214,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Muốn có nhiều tin nhà, xe và đồ cũ nhất thì nên vào các trang lớn bằng tiếng Việt: Chợ Tốt, Muaban.net và Rongbay. Muốn giao dịch với người nước ngoài bằng tiếng Anh thì có Expat.com, SafeMart, các nhóm Facebook và eno.vn. Nên chọn trang nào tùy vào loại hàng bạn cần và mức độ bạn đọc được tiếng Việt."
+          "text": "Muốn xem nhiều tin nhà, xe và đồ cũ bằng tiếng Việt thì có các trang rao vặt toàn quốc: Chợ Tốt, Muaban.net và Rongbay. Muốn giao dịch với người nước ngoài bằng tiếng Anh thì có Expat.com, SafeMart, các nhóm Facebook và eno.vn. Nên chọn trang nào tùy vào loại hàng bạn cần và mức độ bạn đọc được tiếng Việt."
         },
         {
           "type": "h3",
@@ -293,8 +372,12 @@
   ],
   "faqs": [
     {
-      "q": "Trang rao vặt nào tốt nhất cho người nước ngoài ở Việt Nam?",
-      "a": "Không có trang rao vặt nào hợp với mọi người nước ngoài ở Việt Nam. Chợ Tốt, Muaban.net và Rongbay có nhiều tin nhất nhưng chỉ có tiếng Việt khi kiểm tra ngày 29/11/2026. Expat.com và SafeMart hướng tới người nước ngoài. eno.vn có giao diện 11 ngôn ngữ và dịch máy cả tin đăng lẫn tin nhắn với người bán Việt. Nên chọn theo loại hàng cần tìm và ngôn ngữ bạn đọc được."
+      "q": "Tìm căn hộ, việc làm và đồ cũ ở Việt Nam thì dùng trang web nào?",
+      "a": "Khi kiểm tra ngày 30/11/2026, người tìm nhà ở Việt Nam có thể dùng Batdongsan.com.vn và Nhà Tốt, người tìm việc có VietnamWorks và TopCV, còn đồ cũ và hàng hóa có Chợ Tốt, Facebook Marketplace và Shopee. VietnamWorks có bản tiếng Anh, Chợ Tốt chỉ có tiếng Việt. eno.vn, trang đăng bài này, có nhà cho thuê, việc làm và đồ cũ, giao diện 11 ngôn ngữ có tiếng Anh và tiếng Việt, và dịch máy tin nhắn giữa hai bên."
+    },
+    {
+      "q": "Người nước ngoài ở Việt Nam nên dùng trang rao vặt nào?",
+      "a": "Không có trang rao vặt nào hợp với mọi người nước ngoài ở Việt Nam. Chợ Tốt, Muaban.net và Rongbay là các trang rao vặt lớn toàn quốc nhưng chỉ có tiếng Việt khi kiểm tra ngày 29/11/2026. Expat.com và SafeMart hướng tới người nước ngoài. eno.vn có giao diện 11 ngôn ngữ và dịch máy cả tin đăng lẫn tin nhắn với người bán Việt. Nên chọn theo loại hàng cần tìm và ngôn ngữ bạn đọc được."
     },
     {
       "q": "Có trang rao vặt tiếng Anh ở Việt Nam không?",
@@ -331,6 +414,36 @@
       "title": "Trung tâm trợ giúp Chợ Tốt",
       "publisher": "Chợ Tốt",
       "url": "https://trogiup.chotot.com/"
+    },
+    {
+      "title": "VietnamWorks - Recruitment, employment, salary lookup & career advice platform",
+      "publisher": "Navigos Group Việt Nam",
+      "url": "https://www.vietnamworks.com/en"
+    },
+    {
+      "title": "Wiki BĐS",
+      "publisher": "Batdongsan.com.vn (PropertyGuru Việt Nam)",
+      "url": "https://wiki.batdongsan.com.vn/"
+    },
+    {
+      "title": "PropertyGuru Group",
+      "publisher": "PropertyGuru Group",
+      "url": "https://www.propertygurugroup.com/"
+    },
+    {
+      "title": "[Chat] Hướng dẫn Chat/Nhắn tin trên Shopee",
+      "publisher": "Shopee",
+      "url": "https://help.shopee.vn/portal/4/article/79048-%5BChat%5D-H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-Chat/Nh%E1%BA%AFn-tin-tr%C3%AAn-Shopee"
+    },
+    {
+      "title": "Quy chế hoạt động sàn thương mại điện tử Shopee.vn",
+      "publisher": "Shopee",
+      "url": "https://help.shopee.vn/portal/4/article/77245"
+    },
+    {
+      "title": "Facebook Marketplace",
+      "publisher": "Meta",
+      "url": "https://www.facebook.com/marketplace/learn-more/"
     },
     {
       "title": "Muaban.net - Mua bán, rao vặt bất động sản",
@@ -374,5 +487,32 @@
     "leaving-vietnam-checklist-for-teachers",
     "learning-vietnamese-and-finding-your-people-in-saigon"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-30",
+  "images": {
+    "hero": {
+      "id": "ef736e0a6d33567ec3f8f3f06978c15725fb01efaea85b629cc7baeb0f91cf05",
+      "w": 1672,
+      "h": 941,
+      "alt": "Ba nhân vật minh họa xem các biểu tượng nhà ở, xe máy, nội thất, việc làm và dịch vụ trên nền khu phố Việt Nam.",
+      "caption": "Khám phá các trang rao vặt tại Việt Nam theo danh mục và ngôn ngữ."
+    },
+    "figures": [
+      {
+        "id": "5e230956da3e04e966f6756ec473ae90cf13564434d86dc5f59b355337a70cda",
+        "w": 1448,
+        "h": 1086,
+        "after": "nhan-tin-khac-ngon-ngu",
+        "alt": "Hai nhân vật minh họa có bong bóng hội thoại chứa cùng biểu tượng ghế, nối với nhau bằng một cây cầu tượng trưng.",
+        "caption": "Giúp người mua và người bán hiểu nhau khi dùng các ngôn ngữ khác nhau."
+      },
+      {
+        "id": "7088926725de93462f5d5546d1edf49fd87be4913fa9030d81742e3ea7d7463e",
+        "w": 1448,
+        "h": 1086,
+        "after": "mua-ban-an-toan",
+        "alt": "Hai nhân vật minh họa gặp nhau bên chiếc ghế, với kính lúp soi chân ghế và biểu tượng ví đóng ở phía trên.",
+        "caption": "Gặp trực tiếp và kiểm tra trước khi thanh toán."
+      }
+    ]
+  }
 }

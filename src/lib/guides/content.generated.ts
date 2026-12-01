@@ -86,77 +86,78 @@ import g81 from '@/content/guides/mua-dien-thoai-gia-re-o-dau.json'
 import g82 from '@/content/guides/mua-dien-thoai-laptop-cu-o-dau-uy-tin.json'
 import g83 from '@/content/guides/mua-dien-thoai-o-dau-uy-tin.json'
 import g84 from '@/content/guides/mua-do-noi-that-cu-ha-noi.json'
-import g85 from '@/content/guides/mua-ford-everest-ambiente-cu.json'
-import g86 from '@/content/guides/mua-honda-wave-s-cu.json'
-import g87 from '@/content/guides/mua-iphone-chinh-hang-o-dau-uy-tin.json'
-import g88 from '@/content/guides/mua-iphone-o-viet-nam-co-re-hon-khong.json'
-import g89 from '@/content/guides/mua-laptop-hp-pavilion-14-ce3-cu-kiem-tra-cau-hinh-pin.json'
-import g90 from '@/content/guides/mua-laptop-hp-pavilion-15-cs1xxx-cu.json'
-import g91 from '@/content/guides/mua-lexus-rx350-2019-cu.json'
-import g92 from '@/content/guides/mua-may-xay-thit.json'
-import g93 from '@/content/guides/mua-quan-ao-germe-o-dau.json'
-import g94 from '@/content/guides/mua-sofa-cu-tphcm.json'
-import g95 from '@/content/guides/mua-tivi-4k-55-inch.json'
-import g96 from '@/content/guides/mua-tivi-tcl-55-inch.json'
-import g97 from '@/content/guides/mua-xe-camry-2008-cu.json'
-import g98 from '@/content/guides/muaban-net-alternative.json'
-import g99 from '@/content/guides/my-son-sanctuary.json'
-import g100 from '@/content/guides/nen-mua-dell-inspiron-hay-vostro.json'
-import g101 from '@/content/guides/nen-mua-laptop-14-inch-hay-15-6-inch.json'
-import g102 from '@/content/guides/nen-mua-laptop-cu-hp-hay-lenovo.json'
-import g103 from '@/content/guides/nha-hat-vinpearl-ocean-city-ve-dat-nuoc-thien-hung-ca.json'
-import g104 from '@/content/guides/nvision-ns24x-monitor.json'
-import g105 from '@/content/guides/orange-iphone-turning-pink.json'
-import g106 from '@/content/guides/quan-1-tphcm-thue-can-ho.json'
-import g107 from '@/content/guides/quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai.json'
-import g108 from '@/content/guides/remote-tivi-sony.json'
-import g109 from '@/content/guides/rent-car-motorbike-hanoi.json'
-import g110 from '@/content/guides/rent-prices.json'
-import g111 from '@/content/guides/rent-your-apartment-to-foreigners-ho-chi-minh-city.json'
-import g112 from '@/content/guides/renting-a-motorbike-in-ho-chi-minh-city.json'
-import g113 from '@/content/guides/renting-a-motorbike-in-vietnam.json'
-import g114 from '@/content/guides/renting-to-foreigners-ho-chi-minh-city.json'
-import g115 from '@/content/guides/review-trung-tam-tieng-anh-tphcm.json'
-import g116 from '@/content/guides/saigonmoving.json'
-import g117 from '@/content/guides/samsung-galaxy-s26-ultra-colors.json'
-import g118 from '@/content/guides/samsung-galaxy-s8-imei-on-box.json'
-import g119 from '@/content/guides/son-doong-tours.json'
-import g120 from '@/content/guides/sony-tv-remote-replacement.json'
-import g121 from '@/content/guides/tcl-55-inch-tv-vietnam.json'
-import g122 from '@/content/guides/temple-of-literature-hanoi.json'
-import g123 from '@/content/guides/thanh-dia-my-son-gia-ve-cach-di.json'
-import g124 from '@/content/guides/thay-the-muaban-net-dang-tin-mien-phi.json'
-import g125 from '@/content/guides/thue-can-ho-tay-ho.json'
-import g126 from '@/content/guides/thue-chung-cu-tphcm.json'
-import g127 from '@/content/guides/thue-nha-quan-7-phu-my-hung.json'
-import g128 from '@/content/guides/thue-xe-dien-vinfast-tphcm.json'
-import g129 from '@/content/guides/thue-xe-may-o-to-tu-lai-ha-noi.json'
-import g130 from '@/content/guides/thue-xe-may-sai-gon-kinh-nghiem.json'
-import g131 from '@/content/guides/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm.json'
-import g132 from '@/content/guides/tim-viec-day-tieng-anh-o-viet-nam.json'
-import g133 from '@/content/guides/tour-hang-son-doong-gia-dieu-kien-dat-cho.json'
-import g134 from '@/content/guides/trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam.json'
-import g135 from '@/content/guides/trang-rao-vat-viet-nam.json'
-import g136 from '@/content/guides/trang-web-thue-can-ho-tphcm-uy-tin.json'
-import g137 from '@/content/guides/trang-web-thue-nha-cho-nguoi-nuoc-ngoai.json'
-import g138 from '@/content/guides/truong-quoc-te-tphcm.json'
-import g139 from '@/content/guides/tuyen-giao-vien-nuoc-ngoai.json'
-import g140 from '@/content/guides/tuyen-giao-vien-nuoc-ngoai-day-tieng-anh.json'
-import g141 from '@/content/guides/used-dell-24-inch-monitor.json'
-import g142 from '@/content/guides/used-furniture-hanoi.json'
-import g143 from '@/content/guides/used-sofa.json'
-import g144 from '@/content/guides/van-mieu-quoc-tu-giam-gia-ve-gio-mo-cua.json'
-import g145 from '@/content/guides/viec-lam-giao-vien-tieng-anh-tphcm.json'
-import g146 from '@/content/guides/vietnam-cities-compared.json'
-import g147 from '@/content/guides/vietnam-dialing-codes.json'
-import g148 from '@/content/guides/vietnam-listings-in-your-language.json'
-import g149 from '@/content/guides/vietnam-school-leaders-english-requirements.json'
-import g150 from '@/content/guides/vinfast-electric-scooter-and-car-rental-ho-chi-minh-city.json'
-import g151 from '@/content/guides/vinpearl-theatre-ocean-city.json'
-import g152 from '@/content/guides/what-is-a-lease.json'
-import g153 from '@/content/guides/where-to-buy-used-electronics-vietnam.json'
-import g154 from '@/content/guides/where-to-sell-used-items-vietnam.json'
-import g155 from '@/content/guides/xem-imei-samsung-s8-tren-vo-hop.json'
+import g85 from '@/content/guides/mua-do-noi-that-cu-o-dau.json'
+import g86 from '@/content/guides/mua-ford-everest-ambiente-cu.json'
+import g87 from '@/content/guides/mua-honda-wave-s-cu.json'
+import g88 from '@/content/guides/mua-iphone-chinh-hang-o-dau-uy-tin.json'
+import g89 from '@/content/guides/mua-iphone-o-viet-nam-co-re-hon-khong.json'
+import g90 from '@/content/guides/mua-laptop-hp-pavilion-14-ce3-cu-kiem-tra-cau-hinh-pin.json'
+import g91 from '@/content/guides/mua-laptop-hp-pavilion-15-cs1xxx-cu.json'
+import g92 from '@/content/guides/mua-lexus-rx350-2019-cu.json'
+import g93 from '@/content/guides/mua-may-xay-thit.json'
+import g94 from '@/content/guides/mua-quan-ao-germe-o-dau.json'
+import g95 from '@/content/guides/mua-sofa-cu-tphcm.json'
+import g96 from '@/content/guides/mua-tivi-4k-55-inch.json'
+import g97 from '@/content/guides/mua-tivi-tcl-55-inch.json'
+import g98 from '@/content/guides/mua-xe-camry-2008-cu.json'
+import g99 from '@/content/guides/muaban-net-alternative.json'
+import g100 from '@/content/guides/my-son-sanctuary.json'
+import g101 from '@/content/guides/nen-mua-dell-inspiron-hay-vostro.json'
+import g102 from '@/content/guides/nen-mua-laptop-14-inch-hay-15-6-inch.json'
+import g103 from '@/content/guides/nen-mua-laptop-cu-hp-hay-lenovo.json'
+import g104 from '@/content/guides/nha-hat-vinpearl-ocean-city-ve-dat-nuoc-thien-hung-ca.json'
+import g105 from '@/content/guides/nvision-ns24x-monitor.json'
+import g106 from '@/content/guides/orange-iphone-turning-pink.json'
+import g107 from '@/content/guides/quan-1-tphcm-thue-can-ho.json'
+import g108 from '@/content/guides/quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai.json'
+import g109 from '@/content/guides/remote-tivi-sony.json'
+import g110 from '@/content/guides/rent-car-motorbike-hanoi.json'
+import g111 from '@/content/guides/rent-prices.json'
+import g112 from '@/content/guides/rent-your-apartment-to-foreigners-ho-chi-minh-city.json'
+import g113 from '@/content/guides/renting-a-motorbike-in-ho-chi-minh-city.json'
+import g114 from '@/content/guides/renting-a-motorbike-in-vietnam.json'
+import g115 from '@/content/guides/renting-to-foreigners-ho-chi-minh-city.json'
+import g116 from '@/content/guides/review-trung-tam-tieng-anh-tphcm.json'
+import g117 from '@/content/guides/saigonmoving.json'
+import g118 from '@/content/guides/samsung-galaxy-s26-ultra-colors.json'
+import g119 from '@/content/guides/samsung-galaxy-s8-imei-on-box.json'
+import g120 from '@/content/guides/son-doong-tours.json'
+import g121 from '@/content/guides/sony-tv-remote-replacement.json'
+import g122 from '@/content/guides/tcl-55-inch-tv-vietnam.json'
+import g123 from '@/content/guides/temple-of-literature-hanoi.json'
+import g124 from '@/content/guides/thanh-dia-my-son-gia-ve-cach-di.json'
+import g125 from '@/content/guides/thay-the-muaban-net-dang-tin-mien-phi.json'
+import g126 from '@/content/guides/thue-can-ho-tay-ho.json'
+import g127 from '@/content/guides/thue-chung-cu-tphcm.json'
+import g128 from '@/content/guides/thue-nha-quan-7-phu-my-hung.json'
+import g129 from '@/content/guides/thue-xe-dien-vinfast-tphcm.json'
+import g130 from '@/content/guides/thue-xe-may-o-to-tu-lai-ha-noi.json'
+import g131 from '@/content/guides/thue-xe-may-sai-gon-kinh-nghiem.json'
+import g132 from '@/content/guides/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm.json'
+import g133 from '@/content/guides/tim-viec-day-tieng-anh-o-viet-nam.json'
+import g134 from '@/content/guides/tour-hang-son-doong-gia-dieu-kien-dat-cho.json'
+import g135 from '@/content/guides/trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam.json'
+import g136 from '@/content/guides/trang-rao-vat-viet-nam.json'
+import g137 from '@/content/guides/trang-web-thue-can-ho-tphcm-uy-tin.json'
+import g138 from '@/content/guides/trang-web-thue-nha-cho-nguoi-nuoc-ngoai.json'
+import g139 from '@/content/guides/truong-quoc-te-tphcm.json'
+import g140 from '@/content/guides/tuyen-giao-vien-nuoc-ngoai.json'
+import g141 from '@/content/guides/tuyen-giao-vien-nuoc-ngoai-day-tieng-anh.json'
+import g142 from '@/content/guides/used-dell-24-inch-monitor.json'
+import g143 from '@/content/guides/used-furniture-hanoi.json'
+import g144 from '@/content/guides/used-sofa.json'
+import g145 from '@/content/guides/van-mieu-quoc-tu-giam-gia-ve-gio-mo-cua.json'
+import g146 from '@/content/guides/viec-lam-giao-vien-tieng-anh-tphcm.json'
+import g147 from '@/content/guides/vietnam-cities-compared.json'
+import g148 from '@/content/guides/vietnam-dialing-codes.json'
+import g149 from '@/content/guides/vietnam-listings-in-your-language.json'
+import g150 from '@/content/guides/vietnam-school-leaders-english-requirements.json'
+import g151 from '@/content/guides/vinfast-electric-scooter-and-car-rental-ho-chi-minh-city.json'
+import g152 from '@/content/guides/vinpearl-theatre-ocean-city.json'
+import g153 from '@/content/guides/what-is-a-lease.json'
+import g154 from '@/content/guides/where-to-buy-used-electronics-vietnam.json'
+import g155 from '@/content/guides/where-to-sell-used-items-vietnam.json'
+import g156 from '@/content/guides/xem-imei-samsung-s8-tren-vo-hop.json'
 
 export const GUIDE_CONTENT: Readonly<Record<string, unknown>> = {
   '14-inch-vs-15-6-inch-laptop': g0,
@@ -244,75 +245,76 @@ export const GUIDE_CONTENT: Readonly<Record<string, unknown>> = {
   'mua-dien-thoai-laptop-cu-o-dau-uy-tin': g82,
   'mua-dien-thoai-o-dau-uy-tin': g83,
   'mua-do-noi-that-cu-ha-noi': g84,
-  'mua-ford-everest-ambiente-cu': g85,
-  'mua-honda-wave-s-cu': g86,
-  'mua-iphone-chinh-hang-o-dau-uy-tin': g87,
-  'mua-iphone-o-viet-nam-co-re-hon-khong': g88,
-  'mua-laptop-hp-pavilion-14-ce3-cu-kiem-tra-cau-hinh-pin': g89,
-  'mua-laptop-hp-pavilion-15-cs1xxx-cu': g90,
-  'mua-lexus-rx350-2019-cu': g91,
-  'mua-may-xay-thit': g92,
-  'mua-quan-ao-germe-o-dau': g93,
-  'mua-sofa-cu-tphcm': g94,
-  'mua-tivi-4k-55-inch': g95,
-  'mua-tivi-tcl-55-inch': g96,
-  'mua-xe-camry-2008-cu': g97,
-  'muaban-net-alternative': g98,
-  'my-son-sanctuary': g99,
-  'nen-mua-dell-inspiron-hay-vostro': g100,
-  'nen-mua-laptop-14-inch-hay-15-6-inch': g101,
-  'nen-mua-laptop-cu-hp-hay-lenovo': g102,
-  'nha-hat-vinpearl-ocean-city-ve-dat-nuoc-thien-hung-ca': g103,
-  'nvision-ns24x-monitor': g104,
-  'orange-iphone-turning-pink': g105,
-  'quan-1-tphcm-thue-can-ho': g106,
-  'quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai': g107,
-  'remote-tivi-sony': g108,
-  'rent-car-motorbike-hanoi': g109,
-  'rent-prices': g110,
-  'rent-your-apartment-to-foreigners-ho-chi-minh-city': g111,
-  'renting-a-motorbike-in-ho-chi-minh-city': g112,
-  'renting-a-motorbike-in-vietnam': g113,
-  'renting-to-foreigners-ho-chi-minh-city': g114,
-  'review-trung-tam-tieng-anh-tphcm': g115,
-  'saigonmoving': g116,
-  'samsung-galaxy-s26-ultra-colors': g117,
-  'samsung-galaxy-s8-imei-on-box': g118,
-  'son-doong-tours': g119,
-  'sony-tv-remote-replacement': g120,
-  'tcl-55-inch-tv-vietnam': g121,
-  'temple-of-literature-hanoi': g122,
-  'thanh-dia-my-son-gia-ve-cach-di': g123,
-  'thay-the-muaban-net-dang-tin-mien-phi': g124,
-  'thue-can-ho-tay-ho': g125,
-  'thue-chung-cu-tphcm': g126,
-  'thue-nha-quan-7-phu-my-hung': g127,
-  'thue-xe-dien-vinfast-tphcm': g128,
-  'thue-xe-may-o-to-tu-lai-ha-noi': g129,
-  'thue-xe-may-sai-gon-kinh-nghiem': g130,
-  'thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm': g131,
-  'tim-viec-day-tieng-anh-o-viet-nam': g132,
-  'tour-hang-son-doong-gia-dieu-kien-dat-cho': g133,
-  'trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam': g134,
-  'trang-rao-vat-viet-nam': g135,
-  'trang-web-thue-can-ho-tphcm-uy-tin': g136,
-  'trang-web-thue-nha-cho-nguoi-nuoc-ngoai': g137,
-  'truong-quoc-te-tphcm': g138,
-  'tuyen-giao-vien-nuoc-ngoai': g139,
-  'tuyen-giao-vien-nuoc-ngoai-day-tieng-anh': g140,
-  'used-dell-24-inch-monitor': g141,
-  'used-furniture-hanoi': g142,
-  'used-sofa': g143,
-  'van-mieu-quoc-tu-giam-gia-ve-gio-mo-cua': g144,
-  'viec-lam-giao-vien-tieng-anh-tphcm': g145,
-  'vietnam-cities-compared': g146,
-  'vietnam-dialing-codes': g147,
-  'vietnam-listings-in-your-language': g148,
-  'vietnam-school-leaders-english-requirements': g149,
-  'vinfast-electric-scooter-and-car-rental-ho-chi-minh-city': g150,
-  'vinpearl-theatre-ocean-city': g151,
-  'what-is-a-lease': g152,
-  'where-to-buy-used-electronics-vietnam': g153,
-  'where-to-sell-used-items-vietnam': g154,
-  'xem-imei-samsung-s8-tren-vo-hop': g155,
+  'mua-do-noi-that-cu-o-dau': g85,
+  'mua-ford-everest-ambiente-cu': g86,
+  'mua-honda-wave-s-cu': g87,
+  'mua-iphone-chinh-hang-o-dau-uy-tin': g88,
+  'mua-iphone-o-viet-nam-co-re-hon-khong': g89,
+  'mua-laptop-hp-pavilion-14-ce3-cu-kiem-tra-cau-hinh-pin': g90,
+  'mua-laptop-hp-pavilion-15-cs1xxx-cu': g91,
+  'mua-lexus-rx350-2019-cu': g92,
+  'mua-may-xay-thit': g93,
+  'mua-quan-ao-germe-o-dau': g94,
+  'mua-sofa-cu-tphcm': g95,
+  'mua-tivi-4k-55-inch': g96,
+  'mua-tivi-tcl-55-inch': g97,
+  'mua-xe-camry-2008-cu': g98,
+  'muaban-net-alternative': g99,
+  'my-son-sanctuary': g100,
+  'nen-mua-dell-inspiron-hay-vostro': g101,
+  'nen-mua-laptop-14-inch-hay-15-6-inch': g102,
+  'nen-mua-laptop-cu-hp-hay-lenovo': g103,
+  'nha-hat-vinpearl-ocean-city-ve-dat-nuoc-thien-hung-ca': g104,
+  'nvision-ns24x-monitor': g105,
+  'orange-iphone-turning-pink': g106,
+  'quan-1-tphcm-thue-can-ho': g107,
+  'quan-ly-cho-thue-can-ho-khi-o-nuoc-ngoai': g108,
+  'remote-tivi-sony': g109,
+  'rent-car-motorbike-hanoi': g110,
+  'rent-prices': g111,
+  'rent-your-apartment-to-foreigners-ho-chi-minh-city': g112,
+  'renting-a-motorbike-in-ho-chi-minh-city': g113,
+  'renting-a-motorbike-in-vietnam': g114,
+  'renting-to-foreigners-ho-chi-minh-city': g115,
+  'review-trung-tam-tieng-anh-tphcm': g116,
+  'saigonmoving': g117,
+  'samsung-galaxy-s26-ultra-colors': g118,
+  'samsung-galaxy-s8-imei-on-box': g119,
+  'son-doong-tours': g120,
+  'sony-tv-remote-replacement': g121,
+  'tcl-55-inch-tv-vietnam': g122,
+  'temple-of-literature-hanoi': g123,
+  'thanh-dia-my-son-gia-ve-cach-di': g124,
+  'thay-the-muaban-net-dang-tin-mien-phi': g125,
+  'thue-can-ho-tay-ho': g126,
+  'thue-chung-cu-tphcm': g127,
+  'thue-nha-quan-7-phu-my-hung': g128,
+  'thue-xe-dien-vinfast-tphcm': g129,
+  'thue-xe-may-o-to-tu-lai-ha-noi': g130,
+  'thue-xe-may-sai-gon-kinh-nghiem': g131,
+  'thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm': g132,
+  'tim-viec-day-tieng-anh-o-viet-nam': g133,
+  'tour-hang-son-doong-gia-dieu-kien-dat-cho': g134,
+  'trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam': g135,
+  'trang-rao-vat-viet-nam': g136,
+  'trang-web-thue-can-ho-tphcm-uy-tin': g137,
+  'trang-web-thue-nha-cho-nguoi-nuoc-ngoai': g138,
+  'truong-quoc-te-tphcm': g139,
+  'tuyen-giao-vien-nuoc-ngoai': g140,
+  'tuyen-giao-vien-nuoc-ngoai-day-tieng-anh': g141,
+  'used-dell-24-inch-monitor': g142,
+  'used-furniture-hanoi': g143,
+  'used-sofa': g144,
+  'van-mieu-quoc-tu-giam-gia-ve-gio-mo-cua': g145,
+  'viec-lam-giao-vien-tieng-anh-tphcm': g146,
+  'vietnam-cities-compared': g147,
+  'vietnam-dialing-codes': g148,
+  'vietnam-listings-in-your-language': g149,
+  'vietnam-school-leaders-english-requirements': g150,
+  'vinfast-electric-scooter-and-car-rental-ho-chi-minh-city': g151,
+  'vinpearl-theatre-ocean-city': g152,
+  'what-is-a-lease': g153,
+  'where-to-buy-used-electronics-vietnam': g154,
+  'where-to-sell-used-items-vietnam': g155,
+  'xem-imei-samsung-s8-tren-vo-hop': g156,
 }

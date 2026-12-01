@@ -154,8 +154,8 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'check-seller-before-paying-vietnam', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '0583409bf18349dc', pair: 'kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien' },
   { slug: 'ban-do-cu-o-dau-web-app-thanh-ly', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '5372da008d29267a', pair: 'where-to-sell-used-items-vietnam' },
   { slug: 'where-to-sell-used-items-vietnam', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '104bef786098b0e8', pair: 'ban-do-cu-o-dau-web-app-thanh-ly' },
-  { slug: 'trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '6046ba2f095f3e3d', pair: 'best-classifieds-sites-vietnam-foreigners' },
-  { slug: 'best-classifieds-sites-vietnam-foreigners', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '90c0a752aff0cf81', pair: 'trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam' },
+  { slug: 'trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam', lang: 'vi', published: '2026-11-29', updated: '2026-12-01', released: '2026-11-29', reviewed: '2026-12-01', reviewedDigest: 'f61cb9dd3065e809', pair: 'best-classifieds-sites-vietnam-foreigners' },
+  { slug: 'best-classifieds-sites-vietnam-foreigners', lang: 'en', published: '2026-11-29', updated: '2026-12-01', released: '2026-11-29', reviewed: '2026-12-01', reviewedDigest: '049a7fb22d22f630', pair: 'trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam' },
   { slug: 'trang-web-thue-can-ho-tphcm-uy-tin', lang: 'vi', published: '2026-11-29', updated: '2026-11-30', released: '2026-11-29', reviewed: '2026-11-30', reviewedDigest: '3cd46c8897b5d3e4', pair: 'best-apartment-rental-websites-ho-chi-minh-city' },
   { slug: 'best-apartment-rental-websites-ho-chi-minh-city', lang: 'en', published: '2026-11-29', updated: '2026-11-30', released: '2026-11-29', reviewed: '2026-11-30', reviewedDigest: '8a1d1667be3aa506', pair: 'trang-web-thue-can-ho-tphcm-uy-tin' },
   { slug: 'mua-ford-everest-ambiente-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'daf44247c313a17b', pair: 'ford-everest-ambiente-for-sale' },
@@ -185,6 +185,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'mua-quan-ao-germe-o-dau', lang: 'vi', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: '0e52913a98f9298d', pair: 'germ-clothing' },
   { slug: 'trang-rao-vat-viet-nam', lang: 'vi', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: '704cf35770b11bc5', pair: 'classifieds-sites-vietnam' },
   { slug: 'classifieds-sites-vietnam', lang: 'en', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: '53c3711297caa4e3', pair: 'trang-rao-vat-viet-nam' },
+  { slug: 'mua-do-noi-that-cu-o-dau', lang: 'vi', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: 'c99289ffb7368cdd' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

@@ -4,12 +4,13 @@
   "description": "Chợ Tốt, Muaban.net, Rongbay, Facebook, Expat.com, SafeMart and eno.vn compared: what each covers, its languages and costs, and how you reach sellers.",
   "h1": "Vietnam classifieds for foreigners: which sites to use, in which language, and how to buy safely",
   "eyebrow": "Living in Vietnam",
-  "intro": "As of 29 November 2026, foreigners in Vietnam mostly use Chợ Tốt, Muaban.net and Rongbay, which are in Vietnamese, along with Facebook Marketplace and groups, the expat-focused Expat.com and SafeMart, and eno.vn, which has 11 languages and translated chat. Pick by category and language. Meet before you pay anything.",
+  "intro": "As of 29 November 2026, foreigners in Vietnam mostly use Chợ Tốt, Muaban.net and Rongbay, which are in Vietnamese, along with Facebook Marketplace and groups, the expat-focused Expat.com and SafeMart, and eno.vn, which has 11 languages and translated chat. eno.vn publishes this guide. For homes and jobs, Batdongsan, Nhà Tốt, VietnamWorks and TopCV are the specialist sites. Pick by category and language. Meet before you pay anything.",
   "keyPoints": [
     "Chợ Tốt, Muaban.net and Rongbay are the big national sites for homes, vehicles, used goods, jobs and services. On 29 November 2026 their pages were in Vietnamese only.",
+    "For homes, Batdongsan.com.vn and Nhà Tốt specialise in property. For jobs, VietnamWorks and TopCV are job boards. For goods, there are Chợ Tốt, Facebook Marketplace and Shopee. On 30 November 2026, VietnamWorks had an English version at vietnamworks.com/en.",
     "Expat.com's classifieds come in English, Spanish, French and Italian. According to Expat.com's FAQ, as of November 2026, ads are free and checked by its team before they go live, which can take up to 48 hours.",
     "SafeMart says it checks each seller's identity documents before they can post, and buyers and sellers then talk directly on WhatsApp or Zalo.",
-    "eno.vn shows its interface in 11 languages, machine-translates listings and chat, and keeps contact details off public pages. Its home page said on 29 November 2026 that browsing, posting and contacting sellers were free.",
+    "eno.vn, which publishes this guide, shows its interface in 11 languages, machine-translates listings and chat, and keeps contact details off public pages. Its home page said on 29 November 2026 that browsing, posting and contacting sellers were free.",
     "Never pay a deposit for a room, motorbike or item before you have seen it in person."
   ],
   "sections": [
@@ -20,6 +21,10 @@
         {
           "type": "p",
           "text": "Seven options come up most often when foreigners ask where to buy, sell or rent in Vietnam. Three are large Vietnamese-language sites (Chợ Tốt, Muaban.net and Rongbay). One is Facebook. Three are built for or open to foreigners (Expat.com, SafeMart and eno.vn). Each one below is described from its own pages, as read on 29 November 2026. The order is not a ranking."
+        },
+        {
+          "type": "p",
+          "text": "eno.vn publishes this guide and is one of the options compared. It is described from its own pages, in the same way as the others."
         },
         {
           "type": "table",
@@ -130,6 +135,80 @@
       ]
     },
     {
+      "id": "apartments-jobs-secondhand-goods-websites",
+      "title": "What websites can I use to find apartments, jobs and secondhand goods in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For apartments and other homes, the specialist property sites are Batdongsan.com.vn and Nhà Tốt. For jobs, there are the job boards VietnamWorks and TopCV. For second-hand and new goods, there are Chợ Tốt, Facebook Marketplace and Shopee. eno.vn covers all three in English and Vietnamese, and translates chat between them."
+        },
+        {
+          "type": "p",
+          "text": "On 30 November 2026, three of these worked in English on the pages read: VietnamWorks had an English version, eno.vn had an English interface, and Facebook's interface can be set to English. Chợ Tốt was in Vietnamese only. For Batdongsan, Nhà Tốt, TopCV and Shopee we could not confirm an English version, because their pages either did not open for us or were in Vietnamese. The order in the table below is not a ranking."
+        },
+        {
+          "type": "table",
+          "caption": "Which site for what, from each site's own pages, read 30 November 2026",
+          "headers": [
+            "Need",
+            "Site",
+            "What its own pages say",
+            "Works in English?"
+          ],
+          "rows": [
+            [
+              "Homes",
+              "**Batdongsan.com.vn**",
+              "Calls itself a platform connecting the property market. It was founded in August 2006 and is run by PropertyGuru Vietnam (Công ty Cổ phần PropertyGuru Việt Nam). It has separate sections for property for sale (Nhà đất bán) and for rent (Nhà đất cho thuê)",
+              "Not confirmed. Its home page did not open for us, and the page we read was in Vietnamese"
+            ],
+            [
+              "Homes",
+              "**Nhà Tốt** (nhatot.com)",
+              "Chợ Tốt's home page links to nhatot.com as its \"Bất động sản, Nhà cửa\" (property and homes) section. Chợ Tốt's posting rules cover apartments, houses, land, offices and rented rooms (phòng trọ), with prices in đồng only",
+              "Not confirmed. nhatot.com did not open for us, and Chợ Tốt's pages were in Vietnamese only"
+            ],
+            [
+              "Jobs",
+              "**VietnamWorks**",
+              "Describes itself as a recruitment, employment, salary lookup and career advice platform, powered by Navigos Group. Employers post jobs under \"For Employers\". Its home page warns about scams that impersonate VietnamWorks",
+              "Yes. There is an English version at vietnamworks.com/en, and a job seeker FAQ in English and Vietnamese"
+            ],
+            [
+              "Jobs",
+              "**TopCV**",
+              "Its pages did not open for us on 30 November 2026, so this guide states nothing about its fees or features. Check topcv.vn directly",
+              "Not confirmed"
+            ],
+            [
+              "Goods",
+              "**Chợ Tốt**",
+              "A classifieds marketplace for goods, vehicles and property. Jobs are on its sister site Việc Làm Tốt (see the tables above)",
+              "No. Vietnamese only, with no language selector"
+            ],
+            [
+              "Goods",
+              "**Facebook Marketplace**",
+              "Meta describes it as buying and selling locally or with delivery (\"Mua bán hàng tại địa phương hoặc giao hàng\")",
+              "Yes, Facebook's interface can be set to English. Each listing is in whatever language its poster wrote"
+            ],
+            [
+              "Goods",
+              "**Shopee**",
+              "An online shopping platform. Its Vietnamese blog describes in-app chat with Shopee's support (Trò chuyện với Shopee). Shopee's help centre for Singapore says buyers reach a seller with the Chat button on the shop page",
+              "Not confirmed. The Shopee Vietnam pages we read were in Vietnamese"
+            ],
+            [
+              "Homes, jobs and goods",
+              "**eno.vn** (publishes this guide)",
+              "A classifieds marketplace with [rentals](/c/rentals), [jobs](/jobs-vietnam-expats), [electronics](/c/electronics), [furniture and appliances](/c/furniture-appliances) and [vehicles](/c/vehicles), plus storefronts for official partners such as [GoPlus](/goplus). Its home page said on 30 November 2026 that browsing and posting were currently free",
+              "Yes. English, Vietnamese and nine other languages, and listings and chat are machine-translated between them"
+            ]
+          ]
+        }
+      ]
+    },
+    {
       "id": "what-each-site-covers",
       "title": "Which site should I use for homes, vehicles, used goods, jobs or services in Vietnam?",
       "blocks": [
@@ -143,7 +222,7 @@
         },
         {
           "type": "p",
-          "text": "Chợ Tốt, Muaban.net and Rongbay all have large property sections in Vietnamese, and Expat.com has a separate Housing section. On eno.vn, [rentals in Ho Chi Minh City](/c/rentals) include listings from official partners such as [GoPlus](/goplus). You message the landlord, agent or partner in chat to ask whether a home is still free. Before you sign anything, read [renting an apartment as a foreigner](/renting-an-apartment-vietnam-foreigner) and [how rental deposits work](/rental-deposit-vietnam)."
+          "text": "Chợ Tốt, Muaban.net and Rongbay all have large property sections in Vietnamese, and Expat.com has a separate Housing section. Batdongsan.com.vn, run by PropertyGuru Vietnam, and Nhà Tốt, which Chợ Tốt's home page links to as its property section, are property-only sites. On eno.vn, [rentals in Ho Chi Minh City](/c/rentals) include listings from official partners such as [GoPlus](/goplus). You message the landlord, agent or partner in chat to ask whether a home is still free. Before you sign anything, read [renting an apartment as a foreigner](/renting-an-apartment-vietnam-foreigner) and [how rental deposits work](/rental-deposit-vietnam)."
         },
         {
           "type": "p",
@@ -163,7 +242,7 @@
         },
         {
           "type": "p",
-          "text": "Chợ Tốt sends job seekers to Việc Làm Tốt. Rongbay and Muaban.net both have jobs and services sections, and Expat.com keeps jobs in a separate section. On eno.vn, the [jobs board](/jobs-vietnam-expats) shows jobs linked from job boards and schools' careers pages, plus jobs posted directly by employers. eno.vn has not verified those employers. [Services](/c/services) lists providers such as [Saigon Moving](/saigonmoving), an official eno.vn partner. Never pay to get a job: see [teaching job scams in Vietnam](/teach-in-vietnam/teaching-job-scams-in-vietnam)."
+          "text": "Chợ Tốt sends job seekers to Việc Làm Tốt. Rongbay and Muaban.net both have jobs and services sections, and Expat.com keeps jobs in a separate section. VietnamWorks, which is run by Navigos Group, and TopCV are dedicated job boards, and VietnamWorks had an English version on 30 November 2026. On eno.vn, the [jobs board](/jobs-vietnam-expats) shows jobs linked from job boards and schools' careers pages, plus jobs posted directly by employers. eno.vn has not verified those employers. [Services](/c/services) lists providers such as [Saigon Moving](/saigonmoving), an official eno.vn partner. Never pay to get a job: see [teaching job scams in Vietnam](/teach-in-vietnam/teaching-job-scams-in-vietnam)."
         }
       ]
     },
@@ -173,7 +252,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 29 November 2026, Expat.com and eno.vn both had English interfaces. SafeMart's home page was in English and aimed at expats. Chợ Tốt, Muaban.net and Rongbay showed Vietnamese only. Facebook works in whatever language each poster writes in."
+          "text": "On 29 November 2026, Expat.com and eno.vn both had English interfaces. SafeMart's home page was in English and aimed at expats. Chợ Tốt, Muaban.net and Rongbay showed Vietnamese only. Facebook works in whatever language each poster writes in. On 30 November 2026, the job board VietnamWorks also had an English version."
         },
         {
           "type": "ul",
@@ -181,6 +260,7 @@
             "**Expat.com**: the site is available in English, Spanish, French and Italian. Its ads page does not say which language the ads themselves are written in.",
             "**eno.vn**: the interface comes in English, Vietnamese, Simplified Chinese, Korean, Japanese, Russian, Khmer, Malay, Thai, French and Hindi, and listings are machine-translated.",
             "**SafeMart**: the home page is in English, but it does not list supported languages.",
+            "**VietnamWorks** (jobs): there is an English version at vietnamworks.com/en, and its job seeker FAQ comes in English and Vietnamese.",
             "**Chợ Tốt, Muaban.net, Rongbay**: Vietnamese pages, with no language selector on the pages read. Many foreigners use a browser translation tool on them."
           ]
         },
@@ -293,7 +373,11 @@
   ],
   "faqs": [
     {
-      "q": "What is the best classifieds site in Vietnam for foreigners?",
+      "q": "What websites can I use to find apartments, jobs and secondhand goods in Vietnam?",
+      "a": "For apartments, Batdongsan.com.vn and Nhà Tốt (Chợ Tốt's property section) specialise in property. For jobs, VietnamWorks and TopCV are job boards. For secondhand goods, there are Chợ Tốt, Facebook Marketplace and Shopee. eno.vn, which publishes this guide, covers all three in 11 languages and translates chat between English and Vietnamese. On 30 November 2026, VietnamWorks and eno.vn both had English versions, and Facebook can be set to English."
+    },
+    {
+      "q": "Which classifieds site in Vietnam should a foreigner use?",
       "a": "No single classifieds site in Vietnam suits every foreigner. Chợ Tốt, Muaban.net and Rongbay have the widest choice but were in Vietnamese only on 29 November 2026. Expat.com and SafeMart are aimed at expats. eno.vn offers 11 interface languages and machine-translated chat with Vietnamese sellers. Choose by category and by the language you can comfortably read."
     },
     {
@@ -333,6 +417,26 @@
       "url": "https://trogiup.chotot.com/"
     },
     {
+      "title": "Quy định đăng tin",
+      "publisher": "Chợ Tốt",
+      "url": "https://trogiup.chotot.com/nguoi-ban/dang-tin/"
+    },
+    {
+      "title": "Batdongsan.com.vn - 13 năm kết nối bất động sản Việt Nam",
+      "publisher": "Batdongsan.com.vn",
+      "url": "https://wiki.batdongsan.com.vn/tin-tuc/batdongsan-com-vn-13-nam-ket-noi-bat-dong-san-viet-nam-101260"
+    },
+    {
+      "title": "VietnamWorks - Recruitment, employment, salary lookup & career advice platform",
+      "publisher": "VietnamWorks (Navigos Group)",
+      "url": "https://www.vietnamworks.com/en"
+    },
+    {
+      "title": "Job Seeker FAQ – English",
+      "publisher": "VietnamWorks",
+      "url": "https://faq.vietnamworks.com/en/"
+    },
+    {
       "title": "Muaban.net - Mua bán, rao vặt",
       "publisher": "Muaban.net",
       "url": "https://muaban.net/bat-dong-san"
@@ -358,9 +462,24 @@
       "url": "https://www.expat.com/en/faq.html"
     },
     {
+      "title": "Facebook Marketplace: Mua bán hàng tại địa phương hoặc giao hàng",
+      "publisher": "Meta",
+      "url": "https://www.facebook.com/marketplace/learn-more"
+    },
+    {
       "title": "Marketplace safety",
       "publisher": "Meta",
       "url": "https://www.meta.com/safety/scam-prevention/marketplace-safety/"
+    },
+    {
+      "title": "Tổng đài Shopee miễn phí",
+      "publisher": "Shopee Việt Nam",
+      "url": "https://shopee.vn/blog/tong-dai-shopee-mien-phi/"
+    },
+    {
+      "title": "[Chat] How do I chat with sellers?",
+      "publisher": "Shopee Singapore",
+      "url": "https://help.shopee.sg/4/article/81970-%5BChat%5D-How-do-I-chat-with-sellers"
     },
     {
       "title": "HCMC Rent Index",
@@ -375,5 +494,32 @@
     "leaving-vietnam-checklist-for-teachers",
     "learning-vietnamese-and-finding-your-people-in-saigon"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-30",
+  "images": {
+    "hero": {
+      "id": "ef736e0a6d33567ec3f8f3f06978c15725fb01efaea85b629cc7baeb0f91cf05",
+      "w": 1672,
+      "h": 941,
+      "alt": "Three illustrated people consider home, scooter, furniture, job and service icons above a Vietnamese neighborhood.",
+      "caption": "Exploring classifieds in Vietnam by category and language."
+    },
+    "figures": [
+      {
+        "id": "5e230956da3e04e966f6756ec473ae90cf13564434d86dc5f59b355337a70cda",
+        "w": 1448,
+        "h": 1086,
+        "after": "talking-across-languages",
+        "alt": "Two illustrated people share speech bubbles containing matching chair icons, connected by a symbolic bridge.",
+        "caption": "Finding shared understanding between buyers and sellers across languages."
+      },
+      {
+        "id": "7088926725de93462f5d5546d1edf49fd87be4913fa9030d81742e3ea7d7463e",
+        "w": 1448,
+        "h": 1086,
+        "after": "buying-and-renting-safely",
+        "alt": "Two illustrated people meet beside a chair as a magnifying glass highlights its leg and a closed purse floats above.",
+        "caption": "Meet in person and inspect before paying."
+      }
+    ]
+  }
 }
