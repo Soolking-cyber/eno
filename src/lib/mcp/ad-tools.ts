@@ -59,7 +59,7 @@ const STATS_OUT = z.strictObject({
   id: z.string().describe('The ad\'s id'),
   listing_id: z.string().nullable().describe('The advertised listing; null for a creative ad'),
   creative_id: z.string().nullable().describe('The ad creative it shows; null for a listing ad'),
-  status: AD_STATUS.describe('"active" (running or booked), "pending" or "unknown" (payment sent, not yet confirmed: eno checks it every 10 minutes and on each list_ads call, so do not pay for it again; one that never settles drops off this list) or "review" (being checked by hand)'),
+  status: AD_STATUS.describe('"active" (running or booked), "pending" or "unknown" (payment sent, not yet confirmed: eno checks it every 10 minutes, so do not pay for it again; one that never settles drops off this list) or "review" (being checked by hand)'),
   hours: z.number().describe('How many hours it runs, as bought'),
   starts_at: z.string().nullable().describe('When it started or starts (ISO 8601); null until paid'),
   ends_at: z.string().nullable().describe('When it ends or ended (ISO 8601); null until paid'),
@@ -337,7 +337,11 @@ export const AD_TOOLS: McpTool[] = [
     annotations: READ_ONLY,
     input: z.object({}),
     output: z.strictObject({ ads: z.array(STATS_OUT).describe('The shop\'s ads, newest first (up to 50)') }),
-    handler: async (auth) => ({ ads: auth.sellerId ? (await shopAds(auth.sellerId, 50, x402Config())).map((a) => ({ ...a, status: asAdStatus(AD_STATUS, a.status) })) : [] }),
+    // ⛔ A PURE READ (Manufact policy review 2026-12-01, OpenAI guideline 6.3): no x402 config, so shopAds settles nothing —
+    // that look-up moves a row to active or failed, a write a readOnlyHint tool may not hide. /api/cron/ads-reconcile settles
+    // open rows every 10 minutes (the status text says so). At /api/mcp/ads a buyer re-checks by repeating promote_listing or
+    // create_ad with the SAME payment: book.ts finds that payment's row, so a replay is never billed twice.
+    handler: async (auth) => ({ ads: auth.sellerId ? (await shopAds(auth.sellerId, 50, null)).map((a) => ({ ...a, status: asAdStatus(AD_STATUS, a.status) })) : [] }),
   },
 ]
 

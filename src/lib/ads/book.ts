@@ -447,8 +447,9 @@ export type AdStats = {
 }
 
 export async function shopAds(sellerId: string, limit = 50, cfg: X402Config | null = null): Promise<AdStats[]> {
-  // A shop asking about its ads settles its own open rows first (bounded), so a lost confirmation shows up here too.
-  // ⛔ LOOK-UP ONLY (resettle: false): this answers a read (list_ads is readOnlyHint), so it never asks for a settlement.
+  // With `cfg` (GET /api/v1/ads), a shop asking about its ads settles its own open rows first (bounded), so a lost
+  // confirmation shows up there too. ⛔ LOOK-UP ONLY (resettle: false): it never asks for a settlement. The MCP list_ads
+  // passes no cfg (2026-12-01): its readOnlyHint is true, and this look-up writes a row's outcome; the cron settles it.
   if (cfg) await reconcileOpenAds(cfg, { sellerId, limit: 5, resettle: false }).catch((e) => logError(e, { op: 'ads.reconcile-shop' }))
   // ⛔ A paid ad's statuses only: a bank order still awaiting its transfer, or cancelled, is no ad (bank.ts).
   const ads = await db.listingAd.findMany({

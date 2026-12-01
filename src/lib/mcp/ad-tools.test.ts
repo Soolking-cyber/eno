@@ -8,6 +8,7 @@ import { z } from 'zod'
  */
 vi.mock('server-only', () => ({}))
 const h = vi.hoisted(() => ({
+  shopAdsArgs: null as unknown[] | null,
   review: null as unknown,
   reviewArgs: null as unknown,
   bookArgs: null as Record<string, unknown> | null,
@@ -40,7 +41,7 @@ vi.mock('@/lib/ads/book', () => ({
   checkAdCreative: async (id: string) => (id === 'cr1' ? { ok: true, creative: { id, contentHash: 'h' } } : { ok: false, status: 404, code: 'not_found', message: 'Ad creative not found in this shop.' }),
   checkAdListing: async () => ({ ok: true }),
   bookAd: async (a: Record<string, unknown>) => { h.bookArgs = a; return h.booked },
-  shopAds: async () => [],
+  shopAds: async (...a: unknown[]) => { h.shopAdsArgs = a; return [] },
 }))
 
 const { AD_TOOLS } = await import('./ad-tools')
@@ -60,6 +61,15 @@ beforeEach(() => {
   h.booked = { kind: 'booked', ad: { id: 'ad1', listingId: null, creativeId: 'cr1', status: 'active', durationSec: 86_400, startsAt: new Date(), endsAt: new Date(), txHash: '0xab', network: 'eip155:8453', amount: '537143' }, settlement: { success: true, transaction: '0xab', network: 'eip155:8453' }, replay: false }
 })
 afterEach(() => vi.unstubAllEnvs())
+
+describe('list_ads', () => {
+  it('⛔ is a pure read: shopAds gets no x402 config, so it settles nothing (readOnlyHint true; Manufact 2026-12-01)', async () => {
+    const listAds = AD_TOOLS.find((t) => t.name === 'list_ads')!
+    expect(listAds.annotations).toMatchObject({ readOnlyHint: true })
+    await listAds.handler(AUTH, {})
+    expect(h.shopAdsArgs).toEqual(['s1', 50, null])
+  })
+})
 
 describe('create_ad', () => {
   it('scope ads:write; it spends money (not read-only, not idempotent)', () => {

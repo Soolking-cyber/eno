@@ -726,7 +726,7 @@ export const TOOLS: McpTool[] = [
       listings: z.array(rowItem.extend({
         externalId: z.string().describe('Your own id (SKU) for the row: how it finds its existing listing, unique within your shop'),
         status: z.string().optional().describe('active, sold or hidden: puts the listing on sale, marks it sold or hides it. Leave it out to keep its status; a new row ignores it'),
-      }).describe('One catalogue row')).describe('Your rows, matched by externalId; a known row keeps fields you leave out'),
+      }).describe('One catalogue row')).describe('Your rows, matched by externalId. Every row needs categorySlug, title and price, a known one too: send its current values when they are not changing (list_listings has all three). Any other field a known row leaves out keeps its value'),
     }),
     handler: async (auth, args) => {
       rowCountArg(args.listings, SYNC_MAX_ROWS)
