@@ -105,11 +105,39 @@ async function budget(bucket: string, key: string, limit: number, what: string):
   if (!rl.success) throw new ToolError('rate_limited', `${what} Try again in about ${Math.ceil(rl.resetSec / 60)} minutes.`)
 }
 
-async function writerChecks(auth: ApiAuth): Promise<void> {
+/** The writer's own checks; `seat` says it is a store-review test account, which seatWritesOnlyToSeats then holds to the other seats. */
+async function writerChecks(auth: ApiAuth): Promise<{ seat: boolean }> {
   const p = await db.profile.findUnique({ where: { id: auth.profileId }, select: { email: true } })
   if (!p) throw new ToolError('auth_required', 'This account no longer exists.')
-  // ⛔ A store-review test account never writes to a real person (src/lib/review-seat-accounts.ts).
-  if (isReviewSeatEmail(p.email)) throw new ToolError('test_account', 'This is a store-review test account: it can read its own conversations but not message real people.')
+  return { seat: isReviewSeatEmail(p.email) }
+}
+
+/**
+ * ⛔ A STORE-REVIEW SEAT NEVER WRITES TO A REAL PERSON (src/lib/review-seat-accounts.ts) — only to ANOTHER seat (owner
+ * 2026-12-01: "Demo chat first"). scripts/seed-ai-review-thread.mjs seeds one thread between ai-review and ai-review-2 with a
+ * pending offer, so a directory reviewer can test send_message, make_offer and decline_offer; until then every seat write
+ * was refused, and ChatGPT's review could not try the chat it lists. Checked after the thread or listing is known and
+ * before anything is sent. `counterparts` are the other side's Profile ids — on the seller side BOTH the thread's
+ * sellerProfileId and the storefront's current owner, so a reassigned storefront cannot route a seat's words to a real
+ * person (gate 2026-12-01); none at all (an ownerless shop) is no seat.
+ */
+async function seatWritesOnlyToSeats(seat: boolean, counterparts: (string | null | undefined)[]): Promise<void> {
+  if (!seat) return
+  const ids = [...new Set(counterparts.filter((id): id is string => !!id))]
+  const others = ids.length ? await Promise.all(ids.map((id) => db.profile.findUnique({ where: { id }, select: { email: true } }))) : []
+  if (!others.length || !others.every((o) => isReviewSeatEmail(o?.email))) {
+    throw new ToolError('test_account', 'This is a store-review test account: it can message only the other review account, not real people.')
+  }
+}
+
+/** The other side of a thread the person is in (readThread has already checked they are in it): every id that side has. */
+async function threadCounterparts(auth: ApiAuth, conversationId: string): Promise<(string | null | undefined)[]> {
+  const c = await db.conversation.findUnique({
+    where: { id: conversationId },
+    select: { buyerProfileId: true, sellerProfileId: true, seller: { select: { ownerId: true } } },
+  })
+  if (!c) return []
+  return c.buyerProfileId === auth.profileId ? [c.sellerProfileId, c.seller?.ownerId] : [c.buyerProfileId]
 }
 
 // ── Calling the chat routes in process ────────────────────────────────────────────────────────────────────────────────
@@ -274,7 +302,7 @@ type Reached = { conversationId: string; created: boolean; messageId: string | n
 async function toListing(auth: ApiAuth, listingId: string, text: string, amount: number | undefined, tool: string): Promise<Reached> {
   const problem = text ? agentTextProblem(text) : null
   if (problem) throw new ToolError('contact_details', `${problem} ${CONTACT_RULE}`)
-  await writerChecks(auth)
+  const { seat } = await writerChecks(auth)
   // Scoped like the chat route's own read (scopedListingWhere, teachers included so a teacher gets its own refusal).
   const listing = await db.listing.findFirst({
     where: await scopedListingWhere({ id: listingId }, { teachers: true }),
@@ -284,6 +312,7 @@ async function toListing(auth: ApiAuth, listingId: string, text: string, amount:
   // A platform-held listing (imported, linked, a desk's) has no person behind it to negotiate with.
   if (!listing.seller?.ownerId || ENO_DESK_SELLER_IDS.has(listing.sellerId)) throw new ToolError('not_available_to_agents', 'This listing has no seller on eno for an agent to message; send the person its page instead.')
   if (listing.listingType === TEACHER_LISTING_TYPE) throw new ToolError('not_available_to_agents', 'Teacher profiles are contacted from the app, not by agents.')
+  await seatWritesOnlyToSeats(seat, [listing.seller?.ownerId])
   if (amount !== undefined) {
     // Refused HERE, before the route: three refused offers on fixed-price listings in a day cost the PERSON trust (offer-guard.ts).
     if (!takesOffers(listing)) throw new ToolError('not_negotiable', 'This listing has a fixed price: it takes no offers. Send a message instead.')
@@ -362,8 +391,9 @@ async function toListing(auth: ApiAuth, listingId: string, text: string, amount:
 async function inThread(auth: ApiAuth, conversationId: string, text: string, amount: number | undefined, tool: string): Promise<{ messageId: string }> {
   const problem = text ? agentTextProblem(text) : null
   if (problem) throw new ToolError('contact_details', `${problem} ${CONTACT_RULE}`)
-  await writerChecks(auth)
+  const { seat } = await writerChecks(auth)
   const t = await readThread(auth, conversationId)
+  if (seat) await seatWritesOnlyToSeats(seat, await threadCounterparts(auth, conversationId))
   if (amount !== undefined) {
     // The thread route sends `negotiable` as takesOffers(listing): the same rule contact_seller applies.
     if (t.listing!.negotiable === false) throw new ToolError('not_negotiable', 'This listing has a fixed price: it takes no offers. Send a message instead.')
@@ -593,8 +623,9 @@ export const MESSAGING_TOOLS: McpTool[] = [
     handler: async (auth, args) => {
       const conversationId = idArg(args.conversation_id, 'conversation_id')
       const messageId = idArg(args.message_id, 'message_id')
-      await writerChecks(auth)
+      const { seat } = await writerChecks(auth)
       await readThread(auth, conversationId) // the same "agents may be here" rule as every other tool
+      if (seat) await seatWritesOnlyToSeats(seat, await threadCounterparts(auth, conversationId))
       await budget('agent-send', `agent:${auth.profileId}`, AGENT_LIMITS.sendsPerDay, `This person's agent has sent ${AGENT_LIMITS.sendsPerDay} messages today.`)
       const { status, data } = await callRoute(ROUTES.offer, auth, 'POST', `/api/conversations/${encodeURIComponent(conversationId)}/offer`, {
         params: { id: conversationId },

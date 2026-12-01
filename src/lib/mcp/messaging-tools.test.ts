@@ -5,6 +5,8 @@ const h = vi.hoisted(() => ({
   thread: null as Record<string, unknown> | null,
   sent: [] as { path: string; body: unknown; agent: unknown }[],
   email: 'buyer@example.com',
+  emails: {} as Record<string, string>,
+  convo: { buyerProfileId: 'p1', sellerProfileId: 'p9', seller: { ownerId: 'p9' } } as Record<string, unknown> | null,
   listing: { price: 5_000_000, listingType: 'sell', negotiable: true, sellerId: 's9', seller: { ownerId: 'p9' } } as Record<string, unknown> | null,
   existing: null as { id: string } | null,
   sameListing: null as { id: string } | null,
@@ -18,9 +20,9 @@ vi.mock('@/lib/edition-scope', () => ({ scopedListingWhere: async (w: unknown) =
 vi.mock('@/lib/log', () => ({ logInfo: () => {}, logError: () => {}, logWarn: () => {} }))
 vi.mock('@/lib/db', () => ({
   db: {
-    profile: { findUnique: async () => ({ email: h.email }) },
+    profile: { findUnique: async ({ where }: { where: { id: string } }) => ({ email: where.id === 'p1' ? h.email : (h.emails[where.id] ?? 'seller@example.com') }) },
     listing: { findFirst: async () => h.listing, findUnique: async () => ({ listingType: h.listing?.listingType ?? 'sell' }) },
-    conversation: { findMany: async () => [], findFirst: async ({ where }: { where: { listingId?: unknown } }) => (typeof where.listingId === 'string' ? h.sameListing : h.existing) },
+    conversation: { findUnique: async () => h.convo, findMany: async () => [], findFirst: async ({ where }: { where: { listingId?: unknown } }) => (typeof where.listingId === 'string' ? h.sameListing : h.existing) },
   },
 }))
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'content-type': 'application/json' } })
@@ -59,7 +61,8 @@ const THREAD = (over: Record<string, unknown> = {}) => ({
 })
 
 beforeEach(() => {
-  h.sent = []; h.thread = THREAD(); h.email = 'buyer@example.com'; h.limited = new Set()
+  h.sent = []; h.thread = THREAD(); h.email = 'buyer@example.com'; h.limited = new Set(); h.emails = {}
+  h.convo = { buyerProfileId: 'p1', sellerProfileId: 'p9', seller: { ownerId: 'p9' } }
   h.listing = { price: 5_000_000, listingType: 'sell', negotiable: true, sellerId: 's9', seller: { ownerId: 'p9' } }
   h.existing = null
   h.sameListing = null
@@ -193,9 +196,32 @@ describe('the chat tools', () => {
     expect(await code(call('contact_seller', { listing_id: 'l1', message: 'hi' }))).toBe('not_available_to_agents')
   })
 
-  it('never let a store-review test account write, and honour the per-person budgets', async () => {
+  it('a store-review test account writes only to another seat, never a real person; and the per-person budgets hold', async () => {
     h.email = 'ai-review@eno.vn'
+    // To a real person: refused before anything is sent, on every write path.
     expect(await code(call('send_message', { conversation_id: 'cv1', message: 'hi' }))).toBe('test_account')
+    expect(await code(call('make_offer', { conversation_id: 'cv1', amount: 17_000_000 }))).toBe('test_account')
+    expect(await code(call('decline_offer', { conversation_id: 'cv1', message_id: 'm1' }))).toBe('test_account')
+    expect(await code(call('contact_seller', { listing_id: 'l1', message: 'hi' }))).toBe('test_account')
+    expect(await code(call('make_offer', { listing_id: 'l1', amount: 4_500_000 }))).toBe('test_account')
+    expect(h.sent.filter((s) => s.path !== 'thread')).toEqual([])
+    // An ownerless side is no seat either.
+    h.convo = { buyerProfileId: 'p1', sellerProfileId: null, seller: { ownerId: null } }
+    expect(await code(call('send_message', { conversation_id: 'cv1', message: 'hi' }))).toBe('test_account')
+    // A thread whose recorded seller is a seat but whose storefront now belongs to a real person: refused.
+    h.emails = { p9: 'ai-review-2@eno.vn' }
+    h.convo = { buyerProfileId: 'p1', sellerProfileId: 'p9', seller: { ownerId: 'p8' } }
+    expect(await code(call('send_message', { conversation_id: 'cv1', message: 'hi' }))).toBe('test_account')
+    // To the other seat (the seeded demo thread): allowed, from either side; the address match ignores case and spacing.
+    h.emails = { p9: 'AI-Review-2@eno.vn ' }
+    h.convo = { buyerProfileId: 'p1', sellerProfileId: 'p9', seller: { ownerId: 'p9' } }
+    expect(await code(call('send_message', { conversation_id: 'cv1', message: 'hi' }))).toBe('ok')
+    expect(await code(call('make_offer', { conversation_id: 'cv1', amount: 17_000_000 }))).toBe('ok')
+    h.convo = { buyerProfileId: 'p9', sellerProfileId: 'p1', seller: { ownerId: 'p1' } }
+    h.thread = THREAD({ iAmSeller: true })
+    expect(await code(call('send_message', { conversation_id: 'cv1', message: 'yes' }))).toBe('ok')
+    h.emails = {}
+    h.convo = { buyerProfileId: 'p1', sellerProfileId: 'p9', seller: { ownerId: 'p9' } }
     h.email = 'buyer@example.com'
     h.limited.add('agent-thread-new')
     expect(await code(call('contact_seller', { listing_id: 'l1', message: 'hi' }))).toBe('rate_limited')
