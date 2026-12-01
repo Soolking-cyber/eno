@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { allToolDescriptors } from '@/lib/mcp/all-tools'
+import { allToolDescriptors, mainToolDescriptors } from '@/lib/mcp/all-tools'
 import { SEARCH_TOOLS_BY_NAME } from '@/app/api/mcp/search/tools'
 import { TAXONOMY, isPostableCategory } from '@/lib/taxonomy'
 
@@ -30,12 +30,21 @@ function oraTokens(tools: Record<string, unknown>[]): number {
 }
 
 describe('tools/list context budget', () => {
+  // Both run under the test env's edition (SITE_NAME "eno.forum"); eno.vn's text is a few characters SHORTER per mention, and
+  // both editions serve the same tools at each address.
+  // ora scans https://<site>/api/mcp, which since 2026-12-01 serves every tool but the ad-buying three (src/lib/mcp/surfaces.ts:
+  // they are at /api/mcp/ads, which no directory scans) — so the budget is that address's own list.
   it(`costs under ${BUDGET_TOKENS.toLocaleString('en')} tokens as ora counts them`, () => {
-    const tokens = oraTokens(allToolDescriptors() as unknown as Record<string, unknown>[])
+    const tokens = oraTokens(mainToolDescriptors() as unknown as Record<string, unknown>[])
     expect(tokens, `tools/list costs ${Math.round(tokens)} ora tokens (budget ${BUDGET_TOKENS})`).toBeLessThanOrEqual(BUDGET_TOKENS)
   })
-  // Runs under the test env's edition (SITE_NAME "eno.forum"); eno.vn's text is a few characters SHORTER per mention, and
-  // both editions serve the same 28 tools.
+
+  // /api/mcp/ads lists every tool (10,034 on 2026-12-01). No directory scans it, so ora's line does not apply; this ceiling
+  // only keeps its growth visible — trim the shared descriptions before raising it.
+  it('the ads address\'s full list stays under 10,300', () => {
+    const tokens = oraTokens(allToolDescriptors() as unknown as Record<string, unknown>[])
+    expect(tokens, `/api/mcp/ads tools/list costs ${Math.round(tokens)} ora tokens`).toBeLessThanOrEqual(10_300)
+  })
 
   it('says each title once: no tool repeats it in annotations', () => {
     for (const t of allToolDescriptors() as unknown as { name: string; title?: string; annotations?: Record<string, unknown> }[]) {

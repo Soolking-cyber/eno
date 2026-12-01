@@ -70,7 +70,7 @@ Start with get_shop to confirm which shop this connection acts for.
 
 ## Keep listings current
 
-- get_listing before update_listing, then send only the fields to change. \`images\` replaces the whole set: to add a photo, send the current ones plus it.
+- get_listing before update_listing, then send only the fields to change. Leave \`images\` out to keep the photos; sent, it replaces the whole set, so to add a photo send the current ones plus it.
 - When it sells, set_listing_status \`sold\`; out of stock, \`hidden\`; back on sale, \`active\`.
 - delete_listing is for good: ask the seller first, and prefer \`hidden\`.
 
@@ -78,7 +78,7 @@ Start with get_shop to confirm which shop this connection acts for.
 
 - bulk_create_listings for new rows without ids of your own; a bad row fails alone, with its reason.
 - sync_catalogue matches your own \`externalId\`. Mode "partial" is the default; "full" hides every active listing missing from the payload, so confirm with the seller before using it.
-- register_webhook to be told when listings change. The signing secret is never given to you: send the shop owner to its \`secret_page\` to copy it.
+- register_webhook to be told when listings change, once the shop owner has confirmed the address and the events: a delivery cannot be recalled. The signing secret is never given to you: send the owner to its \`secret_page\` to copy it.
 
 ## Measure
 

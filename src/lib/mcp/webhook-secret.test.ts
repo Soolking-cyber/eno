@@ -36,6 +36,12 @@ describe('register_webhook', () => {
     expect(tool.output.safeParse(out).success).toBe(true)
   })
 
+  it('is marked destructive (a delivery to an outside address cannot be recalled) and asks for the owner\'s confirmation', () => {
+    const d = toolDescriptors().find((x) => x.name === 'register_webhook')!
+    expect(d.annotations).toMatchObject({ destructiveHint: true, readOnlyHint: false })
+    expect(d.description).toMatch(/Confirm the address and the events with the shop owner before calling/)
+  })
+
   it('no webhook tool describes or returns a secret field', () => {
     for (const t of toolDescriptors().filter((d) => /webhook/.test(d.name))) {
       expect(JSON.stringify(t.outputSchema), t.name).not.toMatch(/"secret"/)

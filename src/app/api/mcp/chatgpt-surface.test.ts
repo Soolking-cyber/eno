@@ -41,6 +41,13 @@ describe('the three addresses of the MCP server', { timeout: 20_000 }, () => {
     expect(main).toEqual(expect.arrayContaining(['search_listings', 'list_ads', 'get_ad_stats', 'send_message']))
   })
 
+  it('no tool on /api/mcp or /api/mcp/chatgpt names a tool that address does not serve (Manufact 2026-12-01: list_ads said "see promote_listing")', async () => {
+    for (const [mod, path] of [['./route', '/api/mcp'], ['./chatgpt/route', '/api/mcp/chatgpt']] as const) {
+      const { tools } = (await (await (await import(mod)).POST(post(path, LIST))).json()).result as { tools: { name: string }[] }
+      for (const t of tools) for (const n of HIDDEN) expect(JSON.stringify(t), `${path} ${t.name} names ${n}`).not.toContain(n)
+    }
+  })
+
   it('a trailing slash is the same address', async () => {
     expect(await names(await (await import('./chatgpt/route')).POST(post('/api/mcp/chatgpt/', LIST)))).not.toContain('promote_listing')
     expect(await names(await (await import('./ads/route')).POST(post('/api/mcp/ads/', LIST)))).toContain('promote_listing')

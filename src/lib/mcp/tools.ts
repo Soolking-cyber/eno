@@ -230,7 +230,7 @@ const LISTING_OUT = z.strictObject({
   location: z.string().describe('The place as shown on the listing page, for display; use district and city to compare or filter listings'),
   district: z.string().nullable().describe('The district or area the item is in, as buyers search by it, e.g. "Thảo Điền, Thủ Đức"; null when none was given, which update_listing can fill'),
   city: z.string().describe('The city or province the listing is in, e.g. "Hồ Chí Minh" or "Hà Nội"; with district it says where a buyer would collect or view the item'),
-  images: z.array(z.string()).describe('Photo URLs in display order. To keep them through an edit, send this list back to update_listing'),
+  images: z.array(z.string()).describe('Photo URLs in display order. update_listing keeps them when you leave its `images` out; send a complete list there only to replace the set'),
   video: z.string().nullable().describe('The listing\'s video as a full URL, played on its page before the photos; null when it has none (videos are added on the site, not through these tools)'),
   category: z.strictObject({
     slug: z.string().describe('The category\'s slug, e.g. "electronics" or "rentals": the value create_listing takes as categorySlug, and the one to compare listings by'),
@@ -497,7 +497,7 @@ export const TOOLS: McpTool[] = [
   {
     name: 'create_listing',
     title: 'Create marketplace listing',
-    description: 'Create one new listing for this shop: something to sell or rent out, a service, or a job.\n\nGive a category, a title, the price (a job\'s pay goes in `salaryM`) and the district. Photos are public image URLs: most categories need 3 of different angles, services 1, jobs none; the first 8 are kept.\n\nIt goes live at once unless eno must check it first; text longer than the page shows is shortened, not refused. It is refused with a reason code, and nothing is created, when photos or the district are missing, the title holds a phone number or the text contact details, the category is unknown, the account may not post, or the same listing is still active (`duplicate_listing`, with its id).\n\nReturns `listing` with the new `id`, `verified` (true when already public), `held` (true while it waits for eno\'s licence check) and its page `url`. To post many at once, use bulk_create_listings.',
+    description: 'Create one new listing for this shop: something to sell or rent out, a service, or a job. It is a classified ad: eno takes no payment for it, and buyers contact and pay the shop directly.\n\nGive a category, a title, the price (a job\'s pay goes in `salaryM`) and the district. Photos are public image URLs: most categories need 3 of different angles, services 1, jobs none; the first 8 are kept.\n\nIt goes live at once unless eno must check it first; text longer than the page shows is shortened, not refused. It is refused with a reason code, and nothing is created, when photos or the district are missing, the title holds a phone number or the text contact details, the category is unknown, the account may not post, or the same listing is still active (`duplicate_listing`, with its id).\n\nReturns `listing` with the new `id`, `verified` (true when already public), `held` (true while it waits for eno\'s licence check) and its page `url`. To post many at once, use bulk_create_listings.',
     scope: 'listings:write',
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({ listing: CREATED_OUT }).describe('The new listing\'s id and whether it is public yet'),
@@ -578,7 +578,7 @@ export const TOOLS: McpTool[] = [
       price: z.number().optional().describe('The new asking price in VND (for a job: its monthly salary in VND). Leave it out to keep the current price'),
       district: z.string().optional().describe('Where the item is, as a district or area. An empty string clears it; leave it out to keep it'),
       condition: z.string().optional().describe('The item\'s condition: "new", "like_new" or "used". An empty string clears it; leave it out to keep it'),
-      images: z.array(z.string()).optional().describe('The complete new set of photo URLs, in display order, replacing the current ones (to add one, send get_listing\'s `images` plus it). Leave it out to keep them'),
+      images: z.array(z.string()).optional().describe('Leave it out when the photos are not changing: the current set stays. Send it only to replace the set, as the complete new list of photo URLs in display order (to add one, read get_listing\'s `images` just before and send them plus it)'),
       salaryM: z.number().nullable().optional().describe('A job\'s monthly salary in whole millions of VND (25 = 25.000.000 đ); it wins over `price`. Send null to remove it, or leave it out to keep it'),
     }),
     handler: async (auth, args) => {
@@ -816,9 +816,11 @@ export const TOOLS: McpTool[] = [
   {
     name: 'register_webhook',
     title: 'Register webhook',
-    description: 'Register an HTTPS endpoint of yours that eno will POST signed events to when this shop\'s listings are created, updated, change status or are deleted.\n\nA private-network address is refused with `invalid_input`. A shop can have up to 10 webhooks (`limit_reached` after that), and each call registers a new one, even for an address already registered.\n\nReturns `webhook` with its `id`, `url`, `events`, `enabled`, `created_at` and `secret_page`, where the shop owner copies the signing secret that verifies each event; the secret is never given to you. Use list_webhooks to see them all and delete_webhook to remove one.',
+    description: 'Register an HTTPS endpoint of yours that eno will POST signed events to when this shop\'s listings are created, updated, change status or are deleted.\n\nA private-network address is refused with `invalid_input`. A shop can have up to 10 webhooks (`limit_reached` after that), and each call registers a new one, even for an address already registered.\n\nConfirm the address and the events with the shop owner before calling: eno sends every matching event to that address, and a delivery once sent cannot be recalled (deleting the webhook only stops later ones).\n\nReturns `webhook` with its `id`, `url`, `events`, `enabled`, `created_at` and `secret_page`, where the shop owner copies the signing secret that verifies each event; the secret is never given to you. Use list_webhooks to see them all and delete_webhook to remove one.',
     scope: 'listings:write',
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+    // destructiveHint true (Manufact policy review 2026-12-01, OpenAI guideline 6.3): deliveries to an outside address cannot be
+    // recalled, so this is not a purely additive write; a client asks before calling.
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({ webhook: REGISTERED_WEBHOOK_OUT }).describe('The new webhook, and where its owner finds the signing secret'),
     input: z.object({ url: z.string().describe('Your public HTTPS address that will receive each event as a signed POST'), events: z.array(z.string()).optional().describe('Which changes to be told about, by event name: listing.created, listing.updated, listing.status_changed (e.g. sold or hidden) or listing.deleted. Leave it out to receive every event') }),
     handler: async (auth, args) => {

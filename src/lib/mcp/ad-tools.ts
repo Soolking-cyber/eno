@@ -59,7 +59,7 @@ const STATS_OUT = z.strictObject({
   id: z.string().describe('The ad\'s id'),
   listing_id: z.string().nullable().describe('The advertised listing; null for a creative ad'),
   creative_id: z.string().nullable().describe('The ad creative it shows; null for a listing ad'),
-  status: AD_STATUS.describe('"active" (running or booked), "pending" or "unknown" (payment not yet confirmed, see promote_listing) or "review" (being checked by hand)'),
+  status: AD_STATUS.describe('"active" (running or booked), "pending" or "unknown" (payment sent, not yet confirmed: eno checks it every 10 minutes and on each list_ads call, so do not pay for it again; one that never settles drops off this list) or "review" (being checked by hand)'),
   hours: z.number().describe('How many hours it runs, as bought'),
   starts_at: z.string().nullable().describe('When it started or starts (ISO 8601); null until paid'),
   ends_at: z.string().nullable().describe('When it ends or ended (ISO 8601); null until paid'),
