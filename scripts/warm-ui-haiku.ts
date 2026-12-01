@@ -148,6 +148,12 @@ async function translateBatch(target: StagedLanguage, batch: string[]) {
     const trail = src.match(/\s*$/)![0]
     const value = lead + restorePlaceholders(raw, numbered[i]!.names).trim() + trail
     if (!templateIntact(value, src)) { refused.push({ src, why: 'placeholders changed' }); return }
+    // Traditional Chinese must not come back Simplified: refusal() only checks for Han. Common characters whose Traditional form
+    // differs (車錢們這區買賣灣學習師資場還電腦網際話費訊點數東關進門間問題頭該為會來時說對語漢), none of them a variant Taiwan text uses
+    // (体 号 与 机 价 从 个 台 are left out for that reason). A spot check, not a converter: 0 of 5,982 warmed rows hit it (2026-12-02).
+    if (target === 'zh-Hant' && /[车钱们这区买卖湾学习师资场还电脑网际话费讯点数东关进门间问题头该为会来时说对语汉]/.test(value)) {
+      refused.push({ src, why: 'Simplified characters' }); return
+    }
     const why = refusal(src, value, target)
     if (why) { refused.push({ src, why }); return }
     ok.push({ src, value })

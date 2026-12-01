@@ -5622,8 +5622,9 @@ body:has([data-concierge-frame]) .back-to-top-chevron {
 /* ⛔ RIGHT-TO-LEFT TEXT, LEFT-TO-RIGHT LAYOUT (owner 2026-12-01, Arabic/Hebrew: "Text now, mirror later"; src/lib/i18n/langs.ts
    RTL_LANGS). Each paragraph takes its direction from its own first strong letter — an Arabic label reads and aligns right to
    left, a listing title still in English stays left to right — while the page layout keeps today's direction until its own
-   mirrored-layout week (DirectionProvider, scroll math, logical utilities, icon flips). Matches nothing until ar/he go live
-   (<html lang> is a live language). Zero specificity, so no rule below loses to it. */
-:where(:lang(ar), :lang(he)) :where(p, h1, h2, h3, h4, h5, h6, li, dt, dd, label, button, a, span, td, th, caption, figcaption, blockquote, summary, legend, input, textarea) {
+   mirrored-layout week (DirectionProvider, scroll math, logical utilities, icon flips). On the DOCUMENT's language only, so it
+   matches nothing until ar/he go live — an Arabic listing's own `lang="ar"` span on an English page is left as it is today.
+   Zero specificity, so no rule below loses to it. */
+:where(html:lang(ar), html:lang(he)) :where(p, h1, h2, h3, h4, h5, h6, li, dt, dd, label, button, a, span, td, th, caption, figcaption, blockquote, summary, legend, input, textarea) {
   unicode-bidi: plaintext;
 }

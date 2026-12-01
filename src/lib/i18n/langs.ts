@@ -14,7 +14,7 @@ export type Language =
 export type Lang = Language
 
 // Language-picker labels are proper nouns/native names, not translatable copy. `name` is the English name (prompts, admin),
-// `locale` the BCP-47 locale a model or a teacher import is told (src/lib/languages.ts re-exports this roster).
+// `locale` the BCP-47 locale a model or a teacher import is told (src/lib/languages.ts keeps a tested copy of this roster: it is a sync pair with apps/forum).
 export const LANGUAGES: { code: Language; label: string; native: string; name: string; locale: string }[] = [
   { code: 'en', label: 'EN', native: 'English', name: 'English', locale: 'en-GB' },
   { code: 'vi', label: 'VI', native: 'Tiếng Việt', name: 'Vietnamese', locale: 'vi-VN' },
@@ -43,7 +43,8 @@ export const LANGS: Lang[] = LANGUAGES.map((l) => l.code)
  * GOING LIVE, ALSO: zh-Hant → relabel zh-Hans's picker row (简体中文 / 繁體中文) or two "中文" rows show; pl/tr → a Latin
  * Extended-A face (U+0100-017F, its own localFont with that unicode-range, so only pages drawing ą ł ş ğ fetch it — gen-fonts.sh
  * left the range out of Open Runde at +8.9 KB) or those letters render in the fallback face; lo/ta/my → check line-clamp and
- * fixed heights with tall glyphs; ar/he → their mirrored-layout week; /app's COPY, BLVCK_COPY and the iOS picker
+ * fixed heights with tall glyphs; lo/ta/my/ar/he → a mt-gate DENSITY entry measured from the warmed rows (median value/source
+ * length; unbiased, since the warm script's checks — mt-job refusal() — apply no length band); ar/he → their mirrored-layout week; /app's COPY, BLVCK_COPY and the iOS picker
  * (apps/ios AppSettings.swift, needs an app release); Apple's "Continue with Apple" title (apple-title.test.ts).
  */
 export type StagedLanguage = 'zh-Hant' | 'fil' | 'id' | 'lo' | 'de' | 'pl' | 'ta' | 'es' | 'my' | 'tr' | 'ar' | 'he'
