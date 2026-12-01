@@ -1,4 +1,4 @@
-import { SITE_NAME, IS_SERVICES } from '@/lib/edition'
+import { SITE_NAME, IS_MARKETPLACE, IS_SERVICES } from '@/lib/edition'
 import type { Metadata } from 'next'
 import { langMetadata, type LangParams } from '@/lib/lang-metadata'
 import { withShare } from '@/lib/site-identity'
@@ -752,6 +752,20 @@ const SECTIONS: Section[] = [
         en: 'Saved listings: when you are signed in, the listings you save are kept with your account, so they are there on any device where you sign in. Listings you saved on a device before signing in are added to your account when you sign in there. Unsaving a listing removes it, and deleting your account removes them all. If you switch on “Tell me when a saved listing drops in price” on the Saved page, we also use them to tell you when one drops in price: in your notifications, and by push where you turned notifications on — but never by push between 22:00 and 07:00 Vietnam time — at most once a day for each listing. It stays off until you switch it on, you can switch it off there at any time, and we keep when you switched it on or off and the version of the words you were shown.',
         vi: 'Tin đã lưu: khi bạn đã đăng nhập, các tin bạn lưu được giữ cùng tài khoản, để bạn thấy chúng trên mọi thiết bị mà bạn đăng nhập. Các tin bạn đã lưu trên một thiết bị trước khi đăng nhập sẽ được thêm vào tài khoản khi bạn đăng nhập trên thiết bị đó. Bỏ lưu một tin sẽ xóa tin đó khỏi tài khoản, và xóa tài khoản sẽ xóa toàn bộ. Nếu bạn bật “Báo cho tôi khi tin đã lưu giảm giá” tại trang Tin đã lưu, chúng tôi cũng dùng các tin này để báo cho bạn khi một tin giảm giá: trong mục thông báo, và bằng thông báo đẩy nếu bạn đã bật thông báo — nhưng không gửi thông báo đẩy từ 22:00 đến 07:00 giờ Việt Nam — mỗi tin tối đa một lần mỗi ngày. Mục này tắt cho đến khi bạn bật, bạn có thể tắt tại đó bất cứ lúc nào, và chúng tôi lưu thời điểm bạn bật hoặc tắt cùng phiên bản nội dung bạn đã xem.',
       },
+      // "BUY NOW" ORDERS (2026-12-01 — the Terms' version 6 and the Quy chế's version 12, Article 3; eno.vn only, so
+      // IS_MARKETPLACE): src/lib/checkout/order.ts (the order row: name, phone, delivery address, note, the account's email,
+      // amount, the ENODH reference, status, when the buyer said "I've paid"), the admin match of the transfer and the
+      // staff call (src/components/admin/buy-orders.tsx), the purchase from the partner shop in the buyer's name, phone and
+      // address (the shop and its courier receive them for the delivery). Orders are accounting records (Luật Kế toán):
+      // account deletion does not delete them.
+      ...(IS_MARKETPLACE
+        ? [
+            {
+              en: '“Buy now” orders. When you place a “Buy now” order we keep the name, phone number and delivery address you give, any note, your account’s email, the order’s amount, reference and status, and when you said you paid. We use them to match your bank transfer, call you to confirm, buy the goods from the partner shop for you and have them delivered, and we share your name, phone number and address with that partner shop and its courier for the delivery. Orders are accounting records: we keep them for as long as the accounting law requires, even if you delete your account.',
+              vi: 'Đơn “Mua ngay”. Khi bạn đặt một đơn “Mua ngay”, chúng tôi lưu họ tên, số điện thoại, địa chỉ giao hàng và ghi chú (nếu có) bạn cung cấp, email của tài khoản, số tiền, mã đơn và trạng thái của đơn, và thời điểm bạn báo đã chuyển khoản. Chúng tôi dùng các thông tin này để đối chiếu chuyển khoản, gọi điện xác nhận với bạn, mua hàng từ cửa hàng đối tác cho bạn và giao hàng, và chia sẻ họ tên, số điện thoại, địa chỉ của bạn với cửa hàng đối tác đó và đơn vị vận chuyển của họ để giao hàng. Đơn hàng là chứng từ kế toán: chúng tôi lưu trong thời hạn pháp luật về kế toán yêu cầu, kể cả khi bạn xóa tài khoản.',
+            },
+          ]
+        : []),
       {
         // ⛔ NO "SORTS LISTINGS BY DISTANCE": buildFeedOrderBy (api/listings/feed-query.ts:639) has no
         // distance sort. Location FILTERS by radius (feed-query.ts:353, lib/geo-radius.ts), gives the map

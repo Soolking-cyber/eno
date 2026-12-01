@@ -60,10 +60,10 @@ const CS0: [string, string][] = [
     "If a report is upheld, we can take the listing down, lower the seller's Trust score, and warn, restrict or suspend their account. If it isn't, the case is closed with no action against the seller. If the seller has an account, they can appeal the decision with an explanation and any photos.",
     'Nếu báo cáo có căn cứ, chúng tôi có thể gỡ tin đăng, trừ điểm uy tín của người bán, và cảnh cáo, hạn chế hoặc khoá tài khoản của họ. Nếu không, hồ sơ được đóng và người bán không bị xử lý. Nếu người bán có tài khoản, họ có thể khiếu nại lại quyết định, kèm lời giải thích và ảnh (nếu có).',
   ],
-  ["We don't handle your money", 'Chúng tôi không giữ tiền của bạn'],
+  ["We don't hold your money", 'Chúng tôi không giữ tiền của bạn'],
   [
-    "You pay the seller directly. We take no payment and hold no escrow, so we can't refund you or reverse a payment. Meet in a public place, check the item, and pay only when you're satisfied — never send a deposit to someone you haven't met. If money was lost, contact your bank and the police straight away.",
-    'Bạn trả tiền trực tiếp cho người bán. Chúng tôi không thu tiền và không giữ tiền ký quỹ, nên không thể hoàn tiền hay huỷ một khoản thanh toán. Hãy gặp ở nơi công cộng, kiểm tra món hàng và chỉ trả khi hài lòng — đừng chuyển cọc cho người bạn chưa gặp. Nếu đã mất tiền, hãy liên hệ ngân hàng và công an ngay.',
+    "You pay the seller directly. We take no payment on the seller's behalf and hold no escrow, so we can't refund you or reverse a payment. Meet in a public place, check the item, and pay only when you're satisfied — never send a deposit to someone you haven't met. If money was lost, contact your bank and the police straight away.",
+    'Bạn trả tiền trực tiếp cho người bán. Chúng tôi không thu tiền thay người bán và không giữ tiền ký quỹ, nên không thể hoàn tiền hay huỷ một khoản thanh toán. Hãy gặp ở nơi công cộng, kiểm tra món hàng và chỉ trả khi hài lòng — đừng chuyển cọc cho người bạn chưa gặp. Nếu đã mất tiền, hãy liên hệ ngân hàng và công an ngay.',
   ],
   ['Automatic checks on new listings', 'Kiểm tra tự động tin mới'],
   [

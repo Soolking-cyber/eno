@@ -16,7 +16,8 @@ export const revalidate = 3600
  * ⛔ THE COPY MUST DESCRIBE THE RAIL IT SITS ON, AND UNTIL 2026-09-27 IT DESCRIBED A DIFFERENT ONE.
  * Measured that day on /api/listings (used furniture-appliances, 100-card sample of 3,201): all 100
  * came from THREE shops (Bàn Ghế Thanh Lý, Điện Máy Sài Gòn, CellphoneS), all 100 carried a partner
- * link, and each listing page reads "Buy on <shop> — eno.vn never takes payment for these items". The
+ * link, and each listing page read "Buy on <shop> — eno.vn never takes payment for these items" (since 2026-12-01 some
+ * partner shops' items carry "Buy now", paid to eno.vn on the order's page, and the FAQ says so). The
  * page promised the opposite at every turn: "message the seller in-app to arrange a viewing", "many
  * will bundle several items", "the items and prices are real", "priced well below retail" — the first
  * two are false of a shop listing (its button opens the shop's website; there is no in-app chat), the
@@ -96,7 +97,7 @@ const CONTENT: SeoContent = {
     },
     {
       title: 'Mostly shops, not moving sales',
-      body: `In a 100-listing sample taken on 27 September 2026, all 100 used furniture and appliance listings came from three shops in Ho Chi Minh City, not from households clearing a flat. A shop’s listing links to the same item on the shop’s own website: you check stock, delivery and payment there, and ${SITE_NAME} takes no payment for it. A shop has no moving-out deadline, so the room to bargain is usually in buying several items together and in the delivery fee.`,
+      body: `In a 100-listing sample taken on 27 September 2026, all 100 used furniture and appliance listings came from three shops in Ho Chi Minh City, not from households clearing a flat. A shop’s listing links to the same item on the shop’s own website: you check stock, delivery and payment there, and ${SITE_NAME} takes payment only for a “Buy now” order you placed yourself, on that order’s own page. A shop has no moving-out deadline, so the room to bargain is usually in buying several items together and in the delivery fee.`,
     },
     {
       title: 'Moving out yourself?',
@@ -123,7 +124,7 @@ const CONTENT: SeoContent = {
     },
     {
       q: `Does ${SITE_NAME} check these listings?`,
-      a: `A shop’s listing is the shop’s own offer, and its button opens the item on the shop’s website; ${SITE_NAME} takes no payment for it and cannot refund or return an item. Anyone can report a listing that looks wrong, and a seller who posts directly here carries a public trust score (an official partner shows its partner badge instead). See the item running before you pay.`,
+      a: `A shop’s listing is the shop’s own offer, and its button opens the item on the shop’s website; ${SITE_NAME} takes payment only for a “Buy now” order you placed yourself, on that order’s own page, and cannot return an item. Anyone can report a listing that looks wrong, and a seller who posts directly here carries a public trust score (an official partner shows its partner badge instead). See the item running before you pay.`,
     },
   ],
 }

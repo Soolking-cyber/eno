@@ -68,7 +68,7 @@ const SERVICES_DESCRIPTION = `About eno.forum — services for travellers and ne
  */
 // The domain once, at the end (Seobility crawl 3: "About eno.vn — …" is "domain in title", and 576 px against 580).
 const MARKETPLACE_TITLE = `About us: ${POSTING_IS_FREE ? 'free ' : ''}classifieds for expats and locals | ${SITE_NAME}`
-const MARKETPLACE_DESCRIPTION = `What ${SITE_NAME} is: a ${POSTING_IS_FREE ? 'free ' : ''}classifieds marketplace for expats, internationals and locals in Vietnam — rentals, jobs, furniture, electronics and more — with a public trust score or partner badge on every seller who posts here, and no payments on the platform.`
+const MARKETPLACE_DESCRIPTION = `What ${SITE_NAME} is: a ${POSTING_IS_FREE ? 'free ' : ''}classifieds marketplace for expats, internationals and locals in Vietnam — rentals, jobs, furniture, electronics and more — with a public trust score or partner badge on every seller who posts here, and no payments between people on the platform.`
 const SERVICES_TITLE = `About ${SITE_NAME} — services for travellers and newcomers to Vietnam`
 
 const TITLE = IS_SERVICES ? SERVICES_TITLE : MARKETPLACE_TITLE
@@ -139,7 +139,7 @@ const MARKETPLACE_WHAT = [
   // advertiser there" is the claim the owner removed from the importers on 2026-09-25
   // (src/lib/import-viewing-disclaimer.ts) — the eno team checks availability on any rental, linked
   // or not. A linked listing also has its own page here; only its button opens the source.
-  'Listings posted here belong to the people who post them, and linked listings to the sites they come from. eno.vn does not own or supply what you see, and it is not a party to the deal you make — there is no checkout, no escrow and no payment on the platform. For a listing posted here, you message the seller in the app, agree between yourselves, and settle directly; a linked listing names the source site it comes from and links to the original posting.',
+  'Listings posted here belong to the people who post them, and linked listings to the sites they come from. eno.vn does not own or supply what you see, and it is not a party to the deal you make with a seller — there is no escrow, and its only payment is a “Buy now” order, where it buys a partner shop’s item for you. For a listing posted here, you message the seller in the app, agree between yourselves, and settle directly; a linked listing names the source site it comes from and links to the original posting.',
   'Prices are set in Vietnamese đồng, and the site reads in your own language: listings, chat and the interface are translated as you go.',
 ]
 
@@ -437,7 +437,7 @@ function AtAGlance({ facts }: { facts: SiteFacts | null }) {
       <LinkedRow facts={facts} />
       <GlanceRow term={<Tr text="Payments" />}>
         {/* "the source site", not "the partner site" (2026-10-01) — LinkedRow has the reason. */}
-        {tr('There is no checkout, no escrow and no buyer protection. The site holds no money: you pay the seller, or the source site, directly.', 'Trang không có bước thanh toán, không có ký quỹ trung gian và không có chương trình bảo vệ người mua. Trang không giữ tiền: bạn trả tiền trực tiếp cho người bán hoặc cho trang nguồn.')}{' '}
+        {tr('There is no escrow and no buyer protection. You pay the seller, or the source site, directly; eno.vn takes payment only for a “Buy now” order you placed yourself, on that order’s own page.', 'Trang không có ký quỹ trung gian và không có chương trình bảo vệ người mua. Bạn trả tiền trực tiếp cho người bán hoặc cho trang nguồn; eno.vn chỉ nhận thanh toán cho đơn “Mua ngay” do chính bạn đặt, trên chính trang đơn hàng đó.')}{' '}
         {/* What eno does without escrow (owner, 2026-11-17), in /safety's own terms ("New listings go through automatic
             checks, and decisions on reports are made by our team"; "off-platform there's no record for our team to check")
             and /privacy's ("messages are kept … for resolving a report"). ⚠️ A statement of what happens, never "instead"

@@ -56,9 +56,9 @@ export const websiteId = (origin: string) => `${origin}/#website`
  * The marketplace Organization node's `@type`: the most specific schema.org subtype that is TRUE.
  *
  * Google asks for "the most specific schema.org subtype of Organization" and gives OnlineStore as the
- * e-commerce example. eno is not one: it sells nothing itself, takes no payment and ships nothing
- * (the layout's own description says there are no payments on the platform), so OnlineStore would
- * claim a checkout that does not exist. OnlineBusiness, "a particular online business, either
+ * e-commerce example. eno is not one: it sells nothing itself and ships nothing, and its one payment is a
+ * "Buy now" order, where it buys a partner shop's goods on the buyer's behalf (src/lib/checkout; the layout's
+ * description says there are no payments between people), so OnlineStore would claim a store that does not exist. OnlineBusiness, "a particular online business, either
  * standalone or the online part of a broader organization", is what a classifieds site is. Not a
  * LocalBusiness either: the head office is a registered address, not a place customers visit.
  *

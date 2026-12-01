@@ -16,11 +16,18 @@ import { linkifyLegal } from '@/components/marketplace/legal-linkify'
 import { Bilingual } from '@/components/marketplace/bilingual'
 import { LegalLanguageNote } from '@/components/legal/legal-language-note'
 import { COMPANY, OPERATOR_REGISTERED } from '@/lib/site-legal'
-// ⚠️ THIS POLICY'S DATES ARE THE OCTOBER 2026 AMENDMENT'S (published and in force 01/10/2026, immediate) —
-// literals in legal-archive.ts (V1_SUPERSEDED) since LEGAL_AMENDMENT moved on to the Terms' version 3
-// (2026-10-07), which did not change this page. Never point them back at LEGAL_AMENDMENT: /returns would
-// print the next Terms amendment's dates as the day its own scope narrowed.
-import { V1_SUPERSEDED, V1_SUPERSEDED_BY } from '@/lib/compliance/legal-archive'
+// ⚠️ THE OCTOBER 2026 AMENDMENT (published and in force 01/10/2026, immediate) narrowed this policy's scope; its dates are
+// literals in legal-archive.ts (V1_SUPERSEDED), named in the changes section. Never point them at LEGAL_AMENDMENT: /returns
+// would print the next Terms amendment's dates as the day its own scope narrowed.
+import { TERMS_V5_SUPERSEDED_BY, V1_SUPERSEDED } from '@/lib/compliance/legal-archive'
+import { dateEn, dateVi } from '@/lib/compliance/legal-amendment'
+
+/** ⚠️ THIS VERSION'S DATE: "Buy now" added (owner 2026-12-01; published and in force the same day, immediate) — the Terms'
+ *  version 6 shipped it in the same deploy, so it is THAT record's day (TERMS_V5_SUPERSEDED_BY: LEGAL_AMENDMENT while v6 is
+ *  current, which the deploy gate checks, and a literal once a later amendment moves LEGAL_AMENDMENT on). A deploy that slips
+ *  past 01/12 re-dates both together (gate 2026-12-01: a literal here was invisible to the gate). /returns/v1 reads it too. */
+const IN_FORCE_ISO = TERMS_V5_SUPERSEDED_BY.inForce
+const IN_FORCE = { en: dateEn(IN_FORCE_ISO), vi: dateVi(IN_FORCE_ISO) }
 
 // ── Returns and exchanges ───────────────────────────────────────────────────────────────
 //
@@ -109,8 +116,8 @@ const sections: Section[] = [
     paras: [
       operatorPara,
       {
-        en: `${SITE_NAME} does not sell anything itself. There is no checkout on this site: every item is offered by the person or business that listed it — or, for a linked listing, by the seller on its source site — and the money passes between buyer and seller directly. That shapes everything below, so it is worth stating plainly before the rules rather than in a footnote after them.`,
-        vi: `${SITE_NAME} không tự bán bất kỳ hàng hoá nào. Website không có chức năng thanh toán: mọi món hàng do chính cá nhân hoặc doanh nghiệp đăng tin chào bán — hoặc, với tin đăng liên kết, do người bán trên trang nguồn chào bán — và tiền được chuyển trực tiếp giữa người mua và người bán. Điều này chi phối toàn bộ nội dung dưới đây, nên cần nói rõ ngay từ đầu thay vì để trong phần chú thích.`,
+        en: `${SITE_NAME} does not sell anything itself. Every item is offered by the person or business that listed it — or, for a linked listing, by the seller on its source site — and the money passes between buyer and seller directly, except for a “Buy now” order (below). That shapes everything below, so it is worth stating plainly before the rules rather than in a footnote after them.`,
+        vi: `${SITE_NAME} không tự bán bất kỳ hàng hoá nào. Mọi món hàng do chính cá nhân hoặc doanh nghiệp đăng tin chào bán — hoặc, với tin đăng liên kết, do người bán trên trang nguồn chào bán — và tiền được chuyển trực tiếp giữa người mua và người bán, trừ đơn “Mua ngay” (dưới đây). Điều này chi phối toàn bộ nội dung dưới đây, nên cần nói rõ ngay từ đầu thay vì để trong phần chú thích.`,
       },
       {
         lead: {
@@ -127,6 +134,15 @@ const sections: Section[] = [
         },
         en: `That purchase is made with the seller on the source site and follows that seller's own returns and refund policy; ${SITE_NAME} cannot accept the return or make the refund.`,
         vi: `Giao dịch đó được thực hiện với người bán trên trang nguồn và tuân theo chính sách đổi trả, hoàn tiền của chính người bán đó; ${SITE_NAME} không thể nhận lại hàng hay hoàn tiền thay họ.`,
+      },
+      // "Buy now" (2026-12-01; Quy chế Art. 3, src/lib/checkout): the facts of the Regulations' paragraph, in this page's voice.
+      {
+        lead: {
+          en: `A “Buy now” order — a partner shop’s item that ${SITE_NAME} buys for you — follows that shop’s own warranty and returns policy.`,
+          vi: `Đơn “Mua ngay” — món hàng của cửa hàng đối tác được ${SITE_NAME} mua thay cho bạn — áp dụng chính sách bảo hành, đổi trả của chính cửa hàng đó.`,
+        },
+        en: `You pay ${COMPANY.nameEn} in advance, by bank transfer on the order’s own page, and the shop delivers. If the shop is out of stock or changes its price before ${SITE_NAME} orders, or you cancel before then, the whole amount is refunded, only to the account it came from, within 7 working days.`,
+        vi: `Bạn thanh toán trước cho ${COMPANY.name} bằng chuyển khoản trên chính trang của đơn hàng, và cửa hàng giao hàng. Nếu cửa hàng hết hàng hoặc đổi giá trước khi ${SITE_NAME} đặt mua, hoặc bạn huỷ đơn trước thời điểm đó, toàn bộ số tiền được hoàn lại, chỉ vào tài khoản đã chuyển, trong vòng 7 ngày làm việc.`,
       },
       {
         lead: {
@@ -171,8 +187,8 @@ const sections: Section[] = [
         vi: `Nếu hàng đúng như mô tả và bạn chỉ đổi ý, việc trả hàng vẫn được chấp nhận trong ${WINDOW_DAYS} ngày, nhưng bạn chịu phí gửi trả và phí giao hàng ban đầu không được hoàn lại. Hàng phải chưa qua sử dụng và còn bán lại được.`,
       },
       {
-        en: `Refunds are made by the seller, by the same method you paid, within 7 working days of the item arriving back with them. Because payment on ${SITE_NAME} is arranged directly between buyer and seller, the refund comes from the seller and not from the platform.`,
-        vi: `Người bán hoàn tiền bằng đúng phương thức bạn đã thanh toán, trong vòng 7 ngày làm việc kể từ khi nhận lại hàng. Vì việc thanh toán trên ${SITE_NAME} do người mua và người bán tự thực hiện với nhau, tiền hoàn lại do người bán trả, không phải do nền tảng.`,
+        en: `Refunds are made by the seller, by the same method you paid, within 7 working days of the item arriving back with them. Because payment for such a purchase is arranged directly between buyer and seller, the refund comes from the seller and not from the platform.`,
+        vi: `Người bán hoàn tiền bằng đúng phương thức bạn đã thanh toán, trong vòng 7 ngày làm việc kể từ khi nhận lại hàng. Vì việc thanh toán cho giao dịch đó do người mua và người bán tự thực hiện với nhau, tiền hoàn lại do người bán trả, không phải do nền tảng.`,
       },
     ],
   },
@@ -251,9 +267,9 @@ const sections: Section[] = [
     paras: [
       {
         // ONE date: this version was published and took effect the same day (an immediate amendment —
-        // owner, 2026-10-01), so "published X and in force from X" said it twice.
-        en: `This version is in force from ${V1_SUPERSEDED.inForceEn}. Before that date the ${WINDOW_DAYS}-day commitment was described as covering the verified business storefronts whose catalogues appear in product listings and shopping results; it now covers only business sellers that sell through chat on ${SITE_NAME} and have accepted this policy, and linked listings and affiliate shops follow their own shop's policy. A purchase made before ${V1_SUPERSEDED.inForceEn} is governed by the version in force when it was made.`,
-        vi: `Phiên bản này có hiệu lực từ ngày ${V1_SUPERSEDED.inForceVi}. Trước ngày đó, cam kết ${WINDOW_DAYS} ngày được mô tả là áp dụng cho các gian hàng doanh nghiệp đã xác minh có danh mục sản phẩm hiển thị trong tin đăng và kết quả mua sắm; nay cam kết chỉ áp dụng cho người bán là doanh nghiệp bán hàng qua kênh nhắn tin trên ${SITE_NAME} và đã chấp nhận chính sách này, còn tin đăng liên kết và cửa hàng liên kết áp dụng chính sách của chính cửa hàng đó. Giao dịch mua trước ngày ${V1_SUPERSEDED.inForceVi} được điều chỉnh bởi phiên bản có hiệu lực tại thời điểm mua.`,
+        // owner, 2026-12-01; the one before it, 2026-10-01), so "published X and in force from X" said it twice.
+        en: `This version is in force from ${IN_FORCE.en}; it adds “Buy now” orders, which follow the partner shop’s own policy. The previous text is archived at /returns/v1. Before ${V1_SUPERSEDED.inForceEn} the ${WINDOW_DAYS}-day commitment was described as covering the verified business storefronts whose catalogues appear in product listings and shopping results; it now covers only business sellers that sell through chat on ${SITE_NAME} and have accepted this policy, and linked listings and affiliate shops follow their own shop's policy. A purchase is governed by the version in force when it was made.`,
+        vi: `Phiên bản này có hiệu lực từ ngày ${IN_FORCE.vi}; phiên bản này bổ sung đơn “Mua ngay”, áp dụng chính sách của chính cửa hàng đối tác. Nội dung trước đó được lưu tại /returns/v1. Trước ngày ${V1_SUPERSEDED.inForceVi}, cam kết ${WINDOW_DAYS} ngày được mô tả là áp dụng cho các gian hàng doanh nghiệp đã xác minh có danh mục sản phẩm hiển thị trong tin đăng và kết quả mua sắm; nay cam kết chỉ áp dụng cho người bán là doanh nghiệp bán hàng qua kênh nhắn tin trên ${SITE_NAME} và đã chấp nhận chính sách này, còn tin đăng liên kết và cửa hàng liên kết áp dụng chính sách của chính cửa hàng đó. Giao dịch mua được điều chỉnh bởi phiên bản có hiệu lực tại thời điểm mua.`,
       },
     ],
   },
@@ -273,14 +289,14 @@ export default async function ReturnsPage({ params }: { params: Promise<{ lang: 
       meta={
         <>
           <p className="mt-3 text-sm text-ink-4">
-            {/* One date: this version was published and took effect the same day (the October 2026
-                amendment, immediate), and for a returns policy the date that matters to a purchase
+            {/* One date: this version was published and took effect the same day (the December 2026
+                amendment, "Buy now", immediate), and for a returns policy the date that matters to a purchase
                 is the one it binds from. The changes section below says what it replaced. */}
             <Bilingual
               en="In force from {date} · Applies to purchases in Vietnam"
               vi="Có hiệu lực từ ngày {date} · Áp dụng cho giao dịch tại Việt Nam"
-              values={{ date: vi ? V1_SUPERSEDED.inForceVi : V1_SUPERSEDED.inForceEn }}
-              datesIso={{ date: V1_SUPERSEDED_BY.inForce }}
+              values={{ date: vi ? IN_FORCE.vi : IN_FORCE.en }}
+              datesIso={{ date: IN_FORCE_ISO }}
             />
           </p>
           <LegalLanguageNote />

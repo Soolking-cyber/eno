@@ -135,7 +135,7 @@ BUILT FOR TRUST
 Trust scores are built from completed deals, reviews and confirmed reports, not stars alone. Every listing and seller has a Report button, and reports are reviewed by a person. Nobody can pay to rank higher, and listings that earn eno a commission are labelled Ad.
 
 CLEAR PRICES
-Prices are in Vietnamese đồng with a US dollar reference. On items posted directly on eno, make an offer in the chat and agree the deal with the seller. eno never takes payment for marketplace items.
+Prices are in Vietnamese đồng with a US dollar reference. On items posted directly on eno, make an offer in the chat and agree the deal with the seller. eno takes payment only for a "Buy now" order, by bank transfer on that order's own page, never in a chat.
 
 YOUR LANGUAGE
 The app works in English and Tiếng Việt, and listings can be read in nine more languages.

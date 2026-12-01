@@ -276,13 +276,14 @@ const protection: Tip[] = [
       vi: 'Quyết định do một người trong đội ngũ của chúng tôi đưa ra, không phải tự động. Nếu báo cáo có căn cứ, chúng tôi có thể gỡ tin đăng, trừ điểm uy tín của người bán, và cảnh cáo, hạn chế hoặc khoá tài khoản của họ. Nếu không, hồ sơ được đóng và người bán không bị xử lý.',
     }],
   // CS-0 item 5's title and first two sentences, verbatim (terms/page.tsx: no payment taken, no
-  // escrow; no listing checkout exists — payments/orders.ts createOrder has no caller). The old "you pay
+  // escrow; no listing checkout exists — payments/orders.ts createOrder has no caller). The last sentence is the one payment
+  // eno.vn does take since 2026-12-01: a "Buy now" order (src/lib/checkout), on its own order page. The old "you pay
   // the seller directly, in person" stated a habit as a fact.
   [Wallet,
-    { en: 'We don’t handle your money', vi: 'Chúng tôi không giữ tiền của bạn' },
+    { en: 'We don’t hold your money', vi: 'Chúng tôi không giữ tiền của bạn' },
     {
-      en: 'You pay the seller directly. We take no payment and hold no escrow, so we can’t refund you or reverse a payment. That’s why the habits above matter: check the item before any money moves.',
-      vi: 'Bạn trả tiền trực tiếp cho người bán. Chúng tôi không thu tiền và không giữ tiền ký quỹ, nên không thể hoàn tiền hay huỷ một khoản thanh toán. Vì vậy, những thói quen ở trên rất quan trọng: hãy kiểm tra món hàng trước khi trả bất kỳ khoản tiền nào.',
+      en: 'You pay the seller directly. We take no payment on the seller’s behalf and hold no escrow, so we can’t refund you or reverse a payment. That’s why the habits above matter: check the item before any money moves. eno.vn takes payment only for a “Buy now” order you placed yourself, on that order’s own page at eno.vn/orders, by bank transfer to ENO Company Limited with its ENODH reference — never in a chat, never to a person’s account.',
+      vi: 'Bạn trả tiền trực tiếp cho người bán. Chúng tôi không thu tiền thay người bán và không giữ tiền ký quỹ, nên không thể hoàn tiền hay huỷ một khoản thanh toán. Vì vậy, những thói quen ở trên rất quan trọng: hãy kiểm tra món hàng trước khi trả bất kỳ khoản tiền nào. eno.vn chỉ nhận thanh toán cho đơn “Mua ngay” do chính bạn đặt, trên chính trang đơn hàng tại eno.vn/orders, bằng chuyển khoản vào tài khoản Công ty TNHH ENO với mã đơn ENODH — không bao giờ qua tin nhắn, không bao giờ vào tài khoản cá nhân.',
     }],
 ]
 

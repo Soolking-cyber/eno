@@ -60,7 +60,9 @@ describe('/pricing.md', () => {
       'Creating an account, browsing, posting and contacting sellers are currently free',
       'signed an agreement under Article 3', 'A deal that does not close incurs no fee',
       'pays none of these fees, including for apartments, houses and offices',
-      'The operator collects no money from buyers for transactions on the platform, makes no payment on anyone’s behalf and holds no one’s money',
+      // Quy chế v12 Art. 8 (2026-12-01): the "Buy now" money is the one exception, in the Regulations' own words.
+      'Apart from the money a buyer transfers for the “Buy now” service in Article 3 — used to buy those goods for the buyer, or refunded under Article 3 — the operator',
+      'collects no money from buyers for transactions on the platform, makes no payment on anyone’s behalf and holds no one’s money',
       'Where a service on the platform is provided by a licensed third party, what the operator receives is a commission under its contract with that provider',
       'The buyer pays the provider directly, by the method the provider publishes, not the platform',
       'The operator may earn a commission from some partners and linked shops when a buyer purchases through a link on the platform',

@@ -166,10 +166,10 @@ const CS0B: [string, string][] = [
     'Decisions are made by a person on our team, not automatically. If a report is upheld, we can take the listing down, lower the seller’s Trust score, and warn, restrict or suspend their account. If it isn’t, the case is closed with no action against the seller.',
     'Quyết định do một người trong đội ngũ của chúng tôi đưa ra, không phải tự động. Nếu báo cáo có căn cứ, chúng tôi có thể gỡ tin đăng, trừ điểm uy tín của người bán, và cảnh cáo, hạn chế hoặc khoá tài khoản của họ. Nếu không, hồ sơ được đóng và người bán không bị xử lý.',
   ],
-  ['We don’t handle your money', 'Chúng tôi không giữ tiền của bạn'],
+  ['We don’t hold your money', 'Chúng tôi không giữ tiền của bạn'],
   [
-    'You pay the seller directly. We take no payment and hold no escrow, so we can’t refund you or reverse a payment. That’s why the habits above matter: check the item before any money moves.',
-    'Bạn trả tiền trực tiếp cho người bán. Chúng tôi không thu tiền và không giữ tiền ký quỹ, nên không thể hoàn tiền hay huỷ một khoản thanh toán. Vì vậy, những thói quen ở trên rất quan trọng: hãy kiểm tra món hàng trước khi trả bất kỳ khoản tiền nào.',
+    'You pay the seller directly. We take no payment on the seller’s behalf and hold no escrow, so we can’t refund you or reverse a payment. That’s why the habits above matter: check the item before any money moves. eno.vn takes payment only for a “Buy now” order you placed yourself, on that order’s own page at eno.vn/orders, by bank transfer to ENO Company Limited with its ENODH reference — never in a chat, never to a person’s account.',
+    'Bạn trả tiền trực tiếp cho người bán. Chúng tôi không thu tiền thay người bán và không giữ tiền ký quỹ, nên không thể hoàn tiền hay huỷ một khoản thanh toán. Vì vậy, những thói quen ở trên rất quan trọng: hãy kiểm tra món hàng trước khi trả bất kỳ khoản tiền nào. eno.vn chỉ nhận thanh toán cho đơn “Mua ngay” do chính bạn đặt, trên chính trang đơn hàng tại eno.vn/orders, bằng chuyển khoản vào tài khoản Công ty TNHH ENO với mã đơn ENODH — không bao giờ qua tin nhắn, không bao giờ vào tài khoản cá nhân.',
   ],
   // The section heading, approved with CS-0 (decision P0-b) and pinned by protections-row.test.ts too.
   ['What we do — and what we don’t', 'Những gì chúng tôi làm — và không làm'],
@@ -297,10 +297,10 @@ const FROM_CS0: [string, string][] = [
     "If a report is upheld, we can take the listing down, lower the seller's Trust score, and warn, restrict or suspend their account. If it isn't, the case is closed with no action against the seller.",
     'Nếu báo cáo có căn cứ, chúng tôi có thể gỡ tin đăng, trừ điểm uy tín của người bán, và cảnh cáo, hạn chế hoặc khoá tài khoản của họ. Nếu không, hồ sơ được đóng và người bán không bị xử lý.',
   ],
-  ["We don't handle your money", 'Chúng tôi không giữ tiền của bạn'],
+  ["We don't hold your money", 'Chúng tôi không giữ tiền của bạn'],
   [
-    "You pay the seller directly. We take no payment and hold no escrow, so we can't refund you or reverse a payment.",
-    'Bạn trả tiền trực tiếp cho người bán. Chúng tôi không thu tiền và không giữ tiền ký quỹ, nên không thể hoàn tiền hay huỷ một khoản thanh toán.',
+    "You pay the seller directly. We take no payment on the seller's behalf and hold no escrow, so we can't refund you or reverse a payment.",
+    'Bạn trả tiền trực tiếp cho người bán. Chúng tôi không thu tiền thay người bán và không giữ tiền ký quỹ, nên không thể hoàn tiền hay huỷ một khoản thanh toán.',
   ],
 ]
 

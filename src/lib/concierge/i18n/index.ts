@@ -50,7 +50,7 @@ export const EN_LINES: GuideLines = {
   opening: "Hi! I'm eno's guide. Tell me what you're looking for, and I'll show you.",
   notOffered: "eno.vn doesn't provide that service itself. Licensed providers can list in Services, and eno checks their licence first. Want me to open that section?",
   noTrips: "eno.vn doesn't plan trips. I can help you find places to stay, vehicles to rent, or tickets — what do you need?",
-  noPayments: "eno.vn takes no payments. You pay the seller directly, after you've seen the item.",
+  noPayments: "eno.vn takes payment only for a Buy now order, by bank transfer on that order's own page, never in a chat. Otherwise, you pay the seller directly, after you've seen the item.",
   offerYes: 'Yes, open it',
   offerNo: 'No, thanks',
   offerTaken: 'Here are the licensed providers. Message one in the chat to ask your questions.',

@@ -132,7 +132,7 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
     tr('Make an offer in the chat: the seller can accept, decline or counter.', 'Trả giá ngay trong chat: người bán có thể đồng ý, từ chối hoặc trả giá lại.'),
     tr("A seller's phone shows only after they reply to you in the chat.", 'Số điện thoại của người bán chỉ hiện sau khi họ trả lời bạn trong chat.'),
     tr('Teachers can make a free profile at teacher.eno.vn.', 'Giáo viên có thể tạo hồ sơ miễn phí tại teacher.eno.vn.'),
-    tr('eno never asks you for money for a listed item: no deposit, no holding fee.', 'eno không bao giờ đòi bạn trả tiền cho món hàng: không đặt cọc, không phí giữ chỗ.'),
+    tr('eno never asks you for money in a chat: no deposit, no holding fee.', 'eno không bao giờ đòi bạn trả tiền qua tin nhắn: không đặt cọc, không phí giữ chỗ.'),
   ]
   const [fact, setFact] = useState(0)
   useEffect(() => {

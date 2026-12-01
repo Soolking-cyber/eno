@@ -80,6 +80,23 @@ describe('the card page in a host', () => {
     } finally { restore() }
   })
 
+  it('"Buy now" (2026-12-01): a row with an on-site buy_url gets a Buy now button that opens eno.vn\'s checkout; an off-site one gets none', () => {
+    const { sent, deliver, restore } = mount()
+    try {
+      deliver({ jsonrpc: '2.0', method: 'ui/notifications/tool-result', params: { structuredContent: { listings: [
+        { title: 'iPhone 17', price: 25990000, url: `${SITE}/listings/a`, buy_url: `${SITE}/buy/a?src=mcp` },
+        { title: 'Case', price: 900000, url: `${SITE}/listings/b`, buy_url: 'https://evil.example/pay' },
+        { title: 'Studio', price: 9000000, url: `${SITE}/listings/c`, buy_url: null },
+      ], total: 3 } } })
+      const buys = document.querySelectorAll('.buy')
+      expect(buys).toHaveLength(1)
+      expect(buys[0].textContent).toBe('Buy now · VietQR')
+      expect(buys[0].closest('.card')).toBeNull() // a sibling of the card button, never a button inside a button
+      ;(buys[0] as HTMLElement).click()
+      expect(sent.some((m) => m.method === 'ui/open-link' && (m.params as { url: string }).url === `${SITE}/buy/a?src=mcp`)).toBe(true)
+    } finally { restore() }
+  })
+
   it('renders one listing (get_listing / get_listing_details) and an empty result', () => {
     const { deliver, restore } = mount()
     try {

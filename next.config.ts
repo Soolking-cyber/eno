@@ -1799,6 +1799,9 @@ const nextConfig: NextConfig = {
       },
       { source: "/messages", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/saved", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      // "Buy now" (2026-12-01): the checkout and a buyer's own order pages — private, never indexed.
+      { source: "/buy/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/orders/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
   },
 };

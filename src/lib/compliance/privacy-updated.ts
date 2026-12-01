@@ -327,6 +327,12 @@
  * button instead of the cookie notice's "No ads" tick (an earlier tick still counts), it stays until the site's data is cleared
  * (no untick any more), and Google's news.google.com code loads once a page asked Google for an ad, not while the notice
  * shows. Outside any amendment, so this date moves; if the deploy slips past 2026-12-01 ICT, re-date it to that day.
+ * And 2026-12-01 AGAIN, "BUY NOW" ORDERS (the Terms' version 6 and the Quy chế's version 12 — src/lib/checkout/*, eno.vn only):
+ * the "“Buy now” orders" paragraph under "What personal data we collect" (what an order keeps, why, the partner shop and its
+ * courier as recipients for the delivery, kept as accounting records even after an account deletion). It ships with
+ * LEGAL_AMENDMENT's version 6, dated the same day, so THIS DATE DOES NOT MOVE — only the fingerprint below. ⛔ This text
+ * deploys after "Remove ads" (51d552028, already live with '2026-12-01'), so the gate sees no change HERE; LEGAL_AMENDMENT's
+ * new day is what it holds. If the deploy slips past 2026-12-01 ICT, re-date this AND both records to that day by hand.
  */
 export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-01'
 
@@ -353,5 +359,6 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-01'
 // the flag under "Small reminders", and Google's news.google.com code loaded while that notice shows on the website) — outside any Quy chế amendment (Article 14 never said every visitor); if it deploys
 // after 2026-11-30 ICT, re-date PRIVACY_TEXT_PUBLISHED to that day. Retaken then.
 // 2026-12-01: "Remove ads" beside every ad replaces the cookie notice's "No ads" tick (the AdSense paragraph's exception, the
-// "Small reminders" row, when news.google.com's code loads) — dated above, outside any amendment. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = '13109ca2d04ab2c7'
+// "Small reminders" row, when news.google.com's code loads) — dated above, outside any amendment. Retaken then.
+// 2026-12-01 again (same day): the "“Buy now” orders" paragraph (eno.vn) — dated above, with the Terms' version 6. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = '4d33b8436c4e5340'

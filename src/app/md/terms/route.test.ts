@@ -34,14 +34,14 @@ afterEach(() => {
 })
 
 describe('/terms as markdown', () => {
-  // ⛔ The Terms' version 5 (the `related` section, which named eno.forum, withdrawn) is an IMMEDIATE amendment (owner,
-  // 2026-11-29, asked: "Immediately (Recommended)"): in force from midnight Vietnam time on 29/11/2026, its publication day.
-  it('names version 5 as in force since 29 November 2026 and links the version it replaced', async () => {
-    expect(TOS_VERSION).toBe('5')
-    for (const at of ['2026-11-29T00:00:00+07:00', '2026-11-29T18:00:00+07:00', '2026-12-05T00:00:00+07:00']) {
+  // ⛔ The Terms' version 6 (the operator's own "Buy now" service, eno.vn) is an IMMEDIATE amendment (2026-12-01, like versions
+  // 2 to 5): in force from midnight Vietnam time on 01/12/2026, its publication day.
+  it('names version 6 as in force since 1 December 2026 and links the version it replaced', async () => {
+    expect(TOS_VERSION).toBe('6')
+    for (const at of ['2026-12-01T00:00:00+07:00', '2026-12-01T18:00:00+07:00', '2026-12-07T00:00:00+07:00']) {
       const md = await markdownAt(Date.parse(at))
-      expect(md, at).toContain(`Version in force: ${TOS_VERSION}, since 29 November 2026. The previous version, ${TOS_PREVIOUS_VERSION}, is published at https://eno.vn/terms/v${TOS_PREVIOUS_VERSION}.\n`)
-      expect(md, at).toContain('https://eno.vn/terms/v4.')
+      expect(md, at).toContain(`Version in force: ${TOS_VERSION}, since 1 December 2026. The previous version, ${TOS_PREVIOUS_VERSION}, is published at https://eno.vn/terms/v${TOS_PREVIOUS_VERSION}.\n`)
+      expect(md, at).toContain('https://eno.vn/terms/v5.')
       expect(md, at).not.toMatch(/takes effect on|remains in force/)
     }
   })

@@ -140,8 +140,8 @@ const ALL_SECTIONS: readonly AboutSection[] = [
     q: { en: 'Is it safe to buy and sell on eno.vn?', vi: 'Mua bán trên eno.vn có an toàn không?' },
     open: [
       {
-        en: 'eno.vn never holds your money: you pay the seller directly, after checking the item, and anyone asking you to pay eno or into an “eno escrow” is running a scam.',
-        vi: 'eno.vn không bao giờ giữ tiền của bạn: bạn trả trực tiếp cho người bán sau khi đã kiểm tra món hàng, và ai bảo bạn chuyển tiền cho eno hay “ký quỹ eno” là lừa đảo.',
+        en: 'eno.vn never holds your money: you pay the seller directly, after checking the item. Anyone asking you to pay eno in a chat, or into an “eno escrow”, is running a scam.',
+        vi: 'eno.vn không bao giờ giữ tiền của bạn: bạn trả trực tiếp cho người bán sau khi đã kiểm tra món hàng. Ai bảo bạn chuyển tiền cho eno qua tin nhắn hay vào “ký quỹ eno” là lừa đảo.',
       },
       { en: 'Sellers who post from an account show a public trust score or an official partner badge.', vi: 'Người bán đăng tin từ tài khoản có điểm uy tín công khai hoặc huy hiệu đối tác chính thức.' },
     ],
@@ -533,7 +533,7 @@ const ALL_SECTIONS: readonly AboutSection[] = [
     ],
   },
   // Sources: /help/help-how-reporting-works (what you can report, how to send one, what happens next, false reports),
-  // /safety ("Reports and evidence", "Our team decides", "We don't handle your money", "If something goes wrong", red flags),
+  // /safety ("Reports and evidence", "Our team decides", "We don't hold your money", "If something goes wrong", red flags),
   // /help/help-why-a-listing-gets-blocked (automatic blocks and hides).
   {
     id: 'report-a-problem',

@@ -3,7 +3,7 @@
  *
  * It was added because the page rendered a clock-derived value and, with no revalidate, Next baked
  * that value into on-disk HTML that would have outlived it. During a notice window (an amendment that has
- * one — versions 3, 4 and 5 had none: immediate, owner 2026-10-07, 2026-11-25 and 2026-11-29) it renders one again: the version headlined and the "not yet in force" line read the clock
+ * one — versions 3, 4, 5 and 6 had none: immediate, owner 2026-10-07, 2026-11-25 and 2026-11-29, and 2026-12-01) it renders one again: the version headlined and the "not yet in force" line read the clock
  * (tosVersionInForce), and revalidate is what carries the prerendered HTML past the in-force instant — at
  * most an hour late, toward the old version. Outside a window nothing here is time-dependent — but this is
  * a LEGAL page, and the class of bug is the one src/lib/edition.ts records twice over: /regulations once shipped
@@ -13,7 +13,7 @@
  */
 export const revalidate = 3600
 
-import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
+import { IS_MARKETPLACE, IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import type { Metadata } from 'next'
 import { langMetadata, type LangParams } from '@/lib/lang-metadata'
 import { withShare } from '@/lib/site-identity'
@@ -26,7 +26,7 @@ import { LegalLanguageNote } from '@/components/legal/legal-language-note'
 import { COMPANY, OPERATOR_REGISTERED, TOS_PREVIOUS_VERSION, TOS_VERSION, tosVersionInForce } from '@/lib/site-legal'
 import { TERMS_SERVICES_COPY } from '@/lib/terms-services-copy'
 import { AMENDED, LEGAL_AMENDMENT } from '@/lib/compliance/legal-amendment'
-import { TERMS_V2_SUPERSEDED, TERMS_V3_SUPERSEDED, V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V3, V3_PATHS, V4, V4_PATHS, archivedPath } from '@/lib/compliance/legal-archive'
+import { TERMS_V2_SUPERSEDED, TERMS_V3_SUPERSEDED, TERMS_V4_SUPERSEDED, V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V3, V3_PATHS, V4, V4_PATHS, V5, V5_PATHS, archivedPath } from '@/lib/compliance/legal-archive'
 
 // ── Terms of Service — ONE file, rendered by BOTH deployments ───────────────────────────
 // eno.vn is a licensed sàn TMĐT classifieds marketplace. eno.forum is the same marketplace plus
@@ -77,13 +77,21 @@ import { TERMS_V2_SUPERSEDED, TERMS_V3_SUPERSEDED, V1, V1_PATHS, V1_SUPERSEDED, 
 // AND in force 25/11/2026, no window, no strip, no bell notice; its change note prints one date (V4_NOTE below), a literal
 // since version 5 re-used LEGAL_AMENDMENT. Its text is archived at /terms/v4.
 //
-// ⛔ THIS IS VERSION 5 (owner, 2026-11-29: "remove eno.forum mentions from eno.vn everywhere no more eno.forum it hosts our
+// ⛔ VERSION 5 (owner, 2026-11-29: "remove eno.forum mentions from eno.vn everywhere no more eno.forum it hosts our
 // internal tool reach app"): the `related` section — AFFILIATION (src/lib/site-legal.ts), the paragraph naming eno.vn and
-// eno.forum as related websites in the same brand family — is gone, and its note is the last of `changes` (V5_NOTE below).
-// It reaches users IMMEDIATELY — the owner's decision, 2026-11-29 (asked, "Immediately (Recommended)"): TOS_VERSION '5'
-// (src/lib/site-legal.ts) and LEGAL_AMENDMENT published AND in force 29/11/2026 (src/lib/compliance/legal-amendment.ts),
-// no window, no strip, no bell notice; the change note prints one date. The two-date variant (an amendment with a window)
-// is kept and tested on a fixture.
+// eno.forum as related websites in the same brand family — is gone, and its note is in `changes`. It reached users
+// IMMEDIATELY — the owner's decision, 2026-11-29 (asked, "Immediately (Recommended)"): published AND in force 29/11/2026, no
+// window, no strip, no bell notice; its change note prints one date (V5_NOTE below), a literal since version 6 re-used
+// LEGAL_AMENDMENT. Its text is archived at /terms/v5.
+//
+// ⛔ THIS IS VERSION 6 (2026-12-01 — the operator's own "Buy now" service, src/lib/checkout/*): the `platform` section's "we
+// take no payment from you for anything listed" gets a "Buy now" order as its one exception, and the `fees` section says
+// the order's price is the only money a user ever pays us — both on eno.vn ONLY (IS_MARKETPLACE: "Buy now" is a marketplace
+// feature, like the Quy chế's version 12 in the same deploy), and its note is the last of `changes` (V6_NOTE below).
+// It reaches users IMMEDIATELY, like versions 2 to 5 (the owner's final word on THIS amendment's timing is pending —
+// legal-amendment.ts): TOS_VERSION '6' (src/lib/site-legal.ts) and LEGAL_AMENDMENT published AND in force 01/12/2026, no
+// window, no strip, no bell notice; the change note prints one date. The two-date variant (an amendment with a window) is
+// kept and tested on a fixture.
 // ⛔ DEPLOY IT ONLY WITH THE `ugc-safety` REVIEW GATE ON — in the same deploy that switches it on, or a later
 // one, in BOTH env files (eno-vn.env, eno-forum.env: this page renders on both editions). The severe-term
 // filter, Report on reviews and help-centre comments, and blocking — all promised in `conduct` — exist only
@@ -154,28 +162,49 @@ const V4_NOTE: Para = {
   vi: `Các thay đổi có hiệu lực từ ngày ${TERMS_V3_SUPERSEDED.inForceVi}: ${V4_CHANGES.vi}. Nội dung trước sửa đổi (phiên bản ${V3}) được lưu tại ${V3_PATHS.terms}.`,
 }
 
-// ── VERSION 5's CHANGE NOTE — the last entry of `changes` (the notes are a log: newest last) ──────────────
-// ⚠️ EVERY EDIT VERSION 5 MAKES IS LISTED — the `related` section, removed whole (its one paragraph was AFFILIATION) — and
-// nothing else changed (diff the body against /terms/v4). Its dates are LEGAL_AMENDMENT's, typed once in
-// src/lib/compliance/legal-amendment.ts, so nothing here goes stale in HTML.
+// ── VERSION 5's CHANGE NOTE — kept as history, word for word what version 5 printed (/terms/v5) ──────────────
+// ⚠️ EVERY EDIT VERSION 5 MADE IS LISTED — the `related` section, removed whole (its one paragraph was AFFILIATION) — and
+// nothing else changed (diff /terms/v5 against /terms/v4).
 // ⛔ IT NAMES NO DOMAIN: the owner's word is "no more eno.forum" on eno.vn, and this note is part of the live page. The
 // removed wording, the domain included, is one tap away at /terms/v4.
-// ⚠️ TWO DATES WITH A NOTICE WINDOW (the default), ONE DATE IF THE OWNER MAKES IT IMMEDIATE (as for version 5 — owner,
-// 2026-11-29): the record's flag picks, so that choice needs no edit here.
-// ⚠️ THE PREVIOUS WORDING IS LINKED (2026-10-01 review): during a window it is the text in force, and everyone who
-// accepted before the in-force instant is stamped version 4 — /terms/v4, permanently.
+// ⚠️ ITS DATE IS TERMS_V4_SUPERSEDED (src/lib/compliance/legal-archive.ts), A LITERAL 29/11/2026 — no longer
+// LEGAL_AMENDMENT, which moved on to version 6 and would re-date version 5's edit. ONE date: version 5 was published and
+// took effect the same day (immediate — owner, 2026-11-29).
 const V5_CHANGES = {
   en: 'the section on related sites, which named another website as a related site in the same ENO brand family, removed — that website is no longer a public sister site of ours',
   vi: 'bỏ mục Các website liên quan, vốn nêu một website khác là website liên kết cùng thuộc nhóm thương hiệu ENO — website đó không còn là website công khai liên kết với chúng tôi',
 }
-const V5_NOTE: Para = LEGAL_AMENDMENT.immediate
+const V5_NOTE: Para = {
+  en: `Changes in force from ${TERMS_V4_SUPERSEDED.inForceEn}: ${V5_CHANGES.en}. The previous wording (version ${V4}) is published at ${V4_PATHS.terms}.`,
+  vi: `Các thay đổi có hiệu lực từ ngày ${TERMS_V4_SUPERSEDED.inForceVi}: ${V5_CHANGES.vi}. Nội dung trước sửa đổi (phiên bản ${V4}) được lưu tại ${V4_PATHS.terms}.`,
+}
+
+// ── VERSION 6's CHANGE NOTE — the last entry of `changes` (the notes are a log: newest last) ──────────────
+// ⚠️ EVERY EDIT VERSION 6 MAKES IS LISTED — the `platform` section's "Buy now" exception and the `fees` section's first
+// paragraph — and nothing else changed (diff the body against /terms/v5). Its dates are LEGAL_AMENDMENT's, typed once in
+// src/lib/compliance/legal-amendment.ts, so nothing here goes stale in HTML.
+// ⛔ eno.vn ONLY, LIKE THE EDITS (IS_MARKETPLACE): on eno.forum the text did not change, and its note says so.
+// ⚠️ TWO DATES WITH A NOTICE WINDOW (the default), ONE DATE IF IT IS IMMEDIATE (as for version 6): the record's flag picks,
+// so that choice needs no edit here.
+// ⚠️ THE PREVIOUS WORDING IS LINKED (2026-10-01 review): during a window it is the text in force, and everyone who
+// accepted before the in-force instant is stamped version 5 — /terms/v5, permanently.
+const V6_CHANGES = IS_MARKETPLACE
   ? {
-      en: `Changes in force from ${AMENDED.inForceEn}: ${V5_CHANGES.en}. The previous wording (version ${V4}) is published at ${V4_PATHS.terms}.`,
-      vi: `Các thay đổi có hiệu lực từ ngày ${AMENDED.inForceVi}: ${V5_CHANGES.vi}. Nội dung trước sửa đổi (phiên bản ${V4}) được lưu tại ${V4_PATHS.terms}.`,
+      en: 'the operator’s own “Buy now” service added: the section on our role as an intermediary says that we take no payment from you for anything listed except a “Buy now” order, where we buy a partner shop’s goods on your behalf as the Operating Regulations (Article 3) set out (it previously said that we take no payment from you for anything listed, with no exception); and the section on fees says that the only money you ever pay us is the price of a “Buy now” order, by bank transfer to our company’s account on that order’s own page, which we use to buy the goods for you or refund in full (it previously said that we hold no money at any point)',
+      vi: 'bổ sung dịch vụ “Mua ngay” của đơn vị vận hành: mục về vai trò trung gian nêu rằng chúng tôi không thu tiền của bạn cho bất kỳ món hàng nào được rao, trừ đơn “Mua ngay”, khi chúng tôi mua hàng hoá của cửa hàng đối tác thay cho bạn theo Điều 3 Quy chế hoạt động (trước đây ghi là chúng tôi không thu tiền của bạn cho bất kỳ món hàng nào được rao, không có ngoại lệ); và mục Phí nêu rằng khoản tiền duy nhất bạn trả cho chúng tôi là giá của đơn “Mua ngay”, bằng chuyển khoản vào tài khoản của công ty chúng tôi trên chính trang của đơn hàng đó, để chúng tôi mua hàng cho bạn hoặc hoàn lại toàn bộ (trước đây ghi là chúng tôi không giữ tiền của ai vào bất kỳ thời điểm nào)',
     }
   : {
-      en: `Changes published on ${AMENDED.publishedEn}, in force from ${AMENDED.inForceEn}: ${V5_CHANGES.en}. Until ${AMENDED.inForceEn} the previous wording (version ${V4}) applies; it is published at ${V4_PATHS.terms}.`,
-      vi: `Các thay đổi công bố ngày ${AMENDED.publishedVi}, có hiệu lực từ ngày ${AMENDED.inForceVi}: ${V5_CHANGES.vi}. Trước ngày ${AMENDED.inForceVi}, nội dung trước sửa đổi (phiên bản ${V4}) vẫn được áp dụng và được đăng tại ${V4_PATHS.terms}.`,
+      en: `no change to the text at ${SITE_NAME}`,
+      vi: `nội dung tại ${SITE_NAME} không thay đổi`,
+    }
+const V6_NOTE: Para = LEGAL_AMENDMENT.immediate
+  ? {
+      en: `Changes in force from ${AMENDED.inForceEn}: ${V6_CHANGES.en}. The previous wording (version ${V5}) is published at ${V5_PATHS.terms}.`,
+      vi: `Các thay đổi có hiệu lực từ ngày ${AMENDED.inForceVi}: ${V6_CHANGES.vi}. Nội dung trước sửa đổi (phiên bản ${V5}) được lưu tại ${V5_PATHS.terms}.`,
+    }
+  : {
+      en: `Changes published on ${AMENDED.publishedEn}, in force from ${AMENDED.inForceEn}: ${V6_CHANGES.en}. Until ${AMENDED.inForceEn} the previous wording (version ${V5}) applies; it is published at ${V5_PATHS.terms}.`,
+      vi: `Các thay đổi công bố ngày ${AMENDED.publishedVi}, có hiệu lực từ ngày ${AMENDED.inForceVi}: ${V6_CHANGES.vi}. Trước ngày ${AMENDED.inForceVi}, nội dung trước sửa đổi (phiên bản ${V5}) vẫn được áp dụng và được đăng tại ${V5_PATHS.terms}.`,
     }
 
 const sections: Section[] = [
@@ -308,8 +337,10 @@ const sections: Section[] = [
     railVi: 'Nền tảng trung gian',
     paras: [
       {
-        en: `${SITE_NAME} is an intermediary. We provide a place to publish listings, find them and contact the people behind them. We are not the buyer and not the seller, we take no payment from you for anything listed, we hold no escrow, and we are not responsible for the quality, safety, legality, description, delivery or fitness for purpose of what is listed, or for the conduct of any user.`,
-        vi: `${SITE_NAME} là bên trung gian. Chúng tôi cung cấp nơi để đăng tin, tìm tin và liên hệ với người đứng sau tin đăng. Chúng tôi không phải người mua cũng không phải người bán, không thu tiền của bạn cho bất kỳ món hàng nào được rao, không giữ tiền ký quỹ, và không chịu trách nhiệm về chất lượng, độ an toàn, tính hợp pháp, nội dung mô tả, việc giao nhận hay sự phù hợp với mục đích sử dụng của hàng hoá, dịch vụ được rao, cũng như về hành vi của bất kỳ người dùng nào.`,
+        // ⛔ VERSION 6 (2026-12-01): the "Buy now" exception, eno.vn only (IS_MARKETPLACE — the Quy chế's Article 3 says the
+        // same in its version 12). Version 5's wording is at /terms/v5 and the edit in V6_NOTE.
+        en: `${SITE_NAME} is an intermediary. We provide a place to publish listings, find them and contact the people behind them. We are not the buyer and not the seller, we take no payment from you for anything listed${IS_MARKETPLACE ? ' — except a “Buy now” order, where we buy a partner shop’s goods on your behalf as the Operating Regulations (Article 3) set out —' : ','} we hold no escrow, and we are not responsible for the quality, safety, legality, description, delivery or fitness for purpose of what is listed, or for the conduct of any user.`,
+        vi: `${SITE_NAME} là bên trung gian. Chúng tôi cung cấp nơi để đăng tin, tìm tin và liên hệ với người đứng sau tin đăng. Chúng tôi không phải người mua cũng không phải người bán, không thu tiền của bạn cho bất kỳ món hàng nào được rao${IS_MARKETPLACE ? ' — trừ đơn “Mua ngay”, khi chúng tôi mua hàng hoá của cửa hàng đối tác thay cho bạn theo Điều 3 Quy chế hoạt động —' : ','} không giữ tiền ký quỹ, và không chịu trách nhiệm về chất lượng, độ an toàn, tính hợp pháp, nội dung mô tả, việc giao nhận hay sự phù hợp với mục đích sử dụng của hàng hoá, dịch vụ được rao, cũng như về hành vi của bất kỳ người dùng nào.`,
       },
       {
         en: `Agreements are made between the parties themselves, so your rights over a deal are the rights the law gives you against the other party to it. What we add on top is the report, moderation and complaint process described below and in the Operating Regulations, and we do use it.`,
@@ -329,10 +360,17 @@ const sections: Section[] = [
     title: 'Fees',
     titleVi: 'Phí',
     paras: [
-      {
-        en: `Creating an account, browsing, posting and contacting sellers are currently free — you pay us nothing. We process no payments between buyers and sellers and we hold no money at any point.`,
-        vi: `Việc tạo tài khoản, xem tin, đăng tin và liên hệ người bán hiện đều miễn phí — bạn không phải trả cho chúng tôi bất kỳ khoản nào. Chúng tôi không xử lý thanh toán giữa người mua và người bán và không giữ tiền của ai vào bất kỳ thời điểm nào.`,
-      },
+      // ⛔ VERSION 6 (2026-12-01): on eno.vn the second sentence names a "Buy now" order's price as the only money a user
+      // pays us (IS_MARKETPLACE); eno.forum keeps version 5's words. The company's name comes from COMPANY (none typed here).
+      IS_MARKETPLACE
+        ? {
+            en: `Creating an account, browsing, posting and contacting sellers are currently free — you pay us nothing. We process no payments between buyers and sellers and hold no one’s money; the only money you ever pay us is the price of a “Buy now” order, by bank transfer to ${COMPANY.nameEn}’s account on that order’s own page, which we use to buy the goods for you or refund in full.`,
+            vi: `Việc tạo tài khoản, xem tin, đăng tin và liên hệ người bán hiện đều miễn phí — bạn không phải trả cho chúng tôi bất kỳ khoản nào. Chúng tôi không xử lý thanh toán giữa người mua và người bán và không giữ tiền của ai; khoản tiền duy nhất bạn trả cho chúng tôi là giá của đơn “Mua ngay”, bằng chuyển khoản vào tài khoản của ${COMPANY.name} trên chính trang của đơn hàng đó, để chúng tôi mua hàng cho bạn hoặc hoàn lại toàn bộ.`,
+          }
+        : {
+            en: `Creating an account, browsing, posting and contacting sellers are currently free — you pay us nothing. We process no payments between buyers and sellers and we hold no money at any point.`,
+            vi: `Việc tạo tài khoản, xem tin, đăng tin và liên hệ người bán hiện đều miễn phí — bạn không phải trả cho chúng tôi bất kỳ khoản nào. Chúng tôi không xử lý thanh toán giữa người mua và người bán và không giữ tiền của ai vào bất kỳ thời điểm nào.`,
+          },
       {
         en: `We may earn a commission from some partners and affiliate shops when you buy through a link on ${SITE_NAME}. You do not pay it, it does not change the price you pay, and every link that can earn it is labelled.`,
         vi: `Chúng tôi có thể nhận hoa hồng từ một số đối tác và cửa hàng liên kết khi bạn mua hàng qua đường dẫn trên ${SITE_NAME}. Bạn không phải trả khoản này, nó không làm thay đổi giá bạn phải trả, và mọi đường dẫn có thể mang lại hoa hồng đều được gắn nhãn.`,
@@ -466,6 +504,7 @@ const sections: Section[] = [
       V3_NOTE,
       V4_NOTE,
       V5_NOTE,
+      V6_NOTE,
       {
         en: `Questions about these Terms: ${COMPANY.email}.`,
         vi: `Mọi câu hỏi về Điều khoản này xin gửi tới ${COMPANY.email}.`,

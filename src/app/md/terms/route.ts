@@ -80,7 +80,7 @@ Contact: ${COMPANY.email}
 
 - **Listings are posted by third parties.** Sellers write their own descriptions and set their own prices, and they are responsible for the accuracy and legality of what they post.
 - **Many listings are linked listings.** The full Terms define them: "${LINKED_DEFINITION}" Who the seller of a linked listing is, where it is bought, and which links can earn the operator a commission are set out in the binding clause: ${SITE_ORIGIN}/terms#linked.
-- **${SITE_NAME} is an intermediary, not a party to peer-to-peer deals.** ${IS_SERVICES ? 'Listings between members carry no checkout and no escrow: buyers and sellers agree and settle between themselves. Services sold by the operator itself are the exception and are paid for on-site; the full Terms govern those.' : 'There is no checkout and no escrow; buyers and sellers agree and settle between themselves.'} Trust scores and badges reduce risk — they are not a guarantee or an endorsement.
+- **${SITE_NAME} is an intermediary, not a party to peer-to-peer deals.** ${IS_SERVICES ? 'Listings between members carry no checkout and no escrow: buyers and sellers agree and settle between themselves. Services sold by the operator itself are the exception and are paid for on-site; the full Terms govern those.' : 'There is no escrow; buyers and sellers agree and settle between themselves. The one exception is a “Buy now” order, where the operator buys a partner shop’s goods on the buyer’s behalf, paid on that order’s own page (Operating Regulations, Article 3).'} Trust scores and badges reduce risk — they are not a guarantee or an endorsement.
 
 ## What the full Terms cover
 

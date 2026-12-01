@@ -238,20 +238,20 @@ describe('POST /api/profile/account-type — the Terms acceptance stamp', () => 
     expect(data.tosVersion).toBe(TOS_VERSION)
   })
 
-  // ⛔ Version 5 (the `related` section, which named eno.forum, withdrawn) is an IMMEDIATE amendment (owner, 2026-11-29,
-  // asked: "Immediately (Recommended)"): in force from midnight Vietnam time on its publication day, so onboarding on 29/11
-  // accepts version 5.
-  it('stamps version 5 on 29/11/2026 itself — no notice window', async () => {
-    const at = Date.parse('2026-11-29T18:00:00+07:00')
-    expect(TOS_EFFECTIVE_AT).toBe(Date.parse('2026-11-29T00:00:00+07:00'))
+  // ⛔ Version 6 ("Buy now": the `platform` and `fees` sections' exceptions) is an IMMEDIATE amendment (2026-12-01, like
+  // version 5's of 2026-11-29): in force from midnight Vietnam time on its publication day, so onboarding on 01/12 accepts
+  // version 6.
+  it('stamps version 6 on 01/12/2026 itself — no notice window', async () => {
+    const at = Date.parse('2026-12-01T18:00:00+07:00')
+    expect(TOS_EFFECTIVE_AT).toBe(Date.parse('2026-12-01T00:00:00+07:00'))
     const data = await onboardAt(at)
-    expect(data.tosVersion).toBe('5')
+    expect(data.tosVersion).toBe('6')
     expect((data.tosAcceptedAt as Date).getTime()).toBe(at)
-    // …and an account that accepted version 4 — or 3 — is re-stamped on its next onboarding.
+    // …and an account that accepted version 5 — or 4 — is re-stamped on its next onboarding.
+    h.tosVersion = '5'
+    expect((await onboardAt(at + 60_000)).tosVersion).toBe('6')
     h.tosVersion = '4'
-    expect((await onboardAt(at + 60_000)).tosVersion).toBe('5')
-    h.tosVersion = '3'
-    expect((await onboardAt(at + 120_000)).tosVersion).toBe('5')
+    expect((await onboardAt(at + 120_000)).tosVersion).toBe('6')
   })
 
   // The default for the next amendment, on a fixture with a real window (the dates 110295be shipped: published

@@ -57,6 +57,12 @@
 // or video views; owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled" → "a 2-card-wide native ad card";
 // IMMEDIATE; the Terms stay at their version 5): src/app/[lang]/regulations/v10, the Quy chế in force on 30/11/2026 until
 // version 11 replaced it that day. Permanently, like the others.
+// ⚠️ THE TERMS' VERSION 5 IS ARCHIVED SINCE THE TERMS' VERSION 6, AND THE QUY CHẾ'S VERSION 11 SINCE ITS VERSION 12 (2026-12-01 —
+// one deploy, two records: the operator's own "Buy now" service — eno buys a partner shop's goods for a signed-in buyer who
+// pays the full price in advance by bank transfer to ENO Company Limited — as the one exception to the Terms' `platform` and
+// `fees` sections and to the Quy chế's Articles 1, 3, 6, 7 and 8, eno.vn only, with /privacy's "Buy now" orders paragraph;
+// IMMEDIATE): src/app/[lang]/terms/v5 — every acceptance from 29/11/2026 until version 6's in-force instant names version 5
+// — and src/app/[lang]/regulations/v11, the Quy chế in force from 30/11/2026 until that day. Permanently, like the others.
 // ⚠️ THE TWO DOCUMENTS' VERSION NUMBERS PARTED AT 2: the Terms' version 3 (TERMS_V2_SUPERSEDED_BY, LEGAL_AMENDMENT)
 // and the Quy chế's version 3 (V2_SUPERSEDED_BY, REGULATIONS_AMENDMENT) are different amendments on different
 // days. Never read one's record for the other.
@@ -76,7 +82,10 @@
 //   · TERMS_V3_SUPERSEDED_BY — LITERALS since the Terms' version 5 re-used LEGAL_AMENDMENT (2026-11-29): version 4's real
 //     dates, published and in force 25/11/2026 (immediate). They also date version 4's note in /terms' change log and the
 //     header of the /terms/v4 archive;
-//   · TERMS_V4_SUPERSEDED_BY borrows LEGAL_AMENDMENT while TOS_VERSION is '5';
+//   · TERMS_V4_SUPERSEDED_BY — LITERALS since the Terms' version 6 re-used LEGAL_AMENDMENT (2026-12-01): version 5's real
+//     dates, published and in force 29/11/2026 (immediate). They also date version 5's note in /terms' change log and the
+//     header of the /terms/v5 archive;
+//   · TERMS_V5_SUPERSEDED_BY borrows LEGAL_AMENDMENT while TOS_VERSION is '6';
 //   · V2_SUPERSEDED_BY — LITERALS since the Quy chế's version 4 re-used REGULATIONS_AMENDMENT (2026-10-29): version
 //     3's real dates, published and in force 05/10/2026 (immediate). They also date version 3's Article 17 entry on
 //     the live page and in the v3 archive;
@@ -98,7 +107,10 @@
 //   · V9_SUPERSEDED_BY — LITERALS since the Quy chế's version 11 re-used REGULATIONS_AMENDMENT (2026-11-30, the same day once
 //     more): version 10's real dates, published and in force 30/11/2026 (immediate). They also date version 10's Article 17
 //     entry and the META of the /regulations/v10 archive;
-//   · V10_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '11'.
+//   · V10_SUPERSEDED_BY — LITERALS since the Quy chế's version 12 re-used REGULATIONS_AMENDMENT (2026-12-01): version 11's
+//     real dates, published and in force 30/11/2026 (immediate). They also date version 11's Article 17 entry and the META
+//     of the /regulations/v11 archive;
+//   · V11_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '12'.
 //   ⚠️ SAME-DAY SUCCESSORS (versions 9, 10 and 11 on version 8's day): V7_SUPERSEDED_BY to V10_SUPERSEDED_BY print the same
 //   date, which is true. Only the order is held strictly (legal-archive.test.ts): a later version is never
 //   dated BEFORE an earlier one.
@@ -238,13 +250,14 @@ export const V4_PATHS = { terms: archivedPath('terms', V4), regulations: archive
 
 /**
  * The amendment that replaced the TERMS' version 4: the Terms' version 5 (the `related` section — the paragraph naming
- * eno.forum as a related site — withdrawn; owner, 2026-11-29). Not V4_SUPERSEDED_BY, which is the Quy chế's. See the ⛔
- * above before touching LEGAL_AMENDMENT.
+ * eno.forum as a related site — withdrawn; owner, 2026-11-29), an immediate amendment, published and in force 29/11/2026.
+ * Not V4_SUPERSEDED_BY, which is the Quy chế's. ⛔ LITERALS: LEGAL_AMENDMENT moved on to the Terms' version 6 (see the ⛔
+ * above); these are the days version 5 really shipped and took effect, and they never change again.
  */
 export const TERMS_V4_SUPERSEDED_BY = {
   version: '5',
-  published: LEGAL_AMENDMENT.published,
-  inForce: LEGAL_AMENDMENT.inForce,
+  published: '2026-11-29',
+  inForce: '2026-11-29',
 } as const
 
 export const TERMS_V4_SUPERSEDED = {
@@ -276,10 +289,28 @@ export const V4_SUPERSEDED = {
 export const V5 = '5'
 
 /**
- * Where the Quy chế's version 5 is published. The Quy chế only: the Terms' version 5 is the Terms in force (since
- * 2026-11-29), not an archive, so there is no /terms/v5 to point at.
+ * Where version 5 of each document is published. The Terms' version 5 is archived since the Terms' version 6
+ * (2026-12-01); until then it was the Terms in force and this named the Quy chế's alone.
  */
-export const V5_PATHS = { regulations: archivedPath('regulations', V5) } as const
+export const V5_PATHS = { terms: archivedPath('terms', V5), regulations: archivedPath('regulations', V5) } as const
+
+/**
+ * The amendment that replaced the TERMS' version 5: the Terms' version 6 (the operator's own "Buy now" service — the one
+ * payment we take, for a "Buy now" order, in the `platform` and `fees` sections; eno.vn only). Not V5_SUPERSEDED_BY, which
+ * is the Quy chế's. See the ⛔ above before touching LEGAL_AMENDMENT.
+ */
+export const TERMS_V5_SUPERSEDED_BY = {
+  version: '6',
+  published: LEGAL_AMENDMENT.published,
+  inForce: LEGAL_AMENDMENT.inForce,
+} as const
+
+export const TERMS_V5_SUPERSEDED = {
+  publishedVi: dateVi(TERMS_V5_SUPERSEDED_BY.published),
+  publishedEn: dateEn(TERMS_V5_SUPERSEDED_BY.published),
+  inForceVi: dateVi(TERMS_V5_SUPERSEDED_BY.inForce),
+  inForceEn: dateEn(TERMS_V5_SUPERSEDED_BY.inForce),
+} as const
 
 /**
  * The amendment that replaced the Quy chế's version 5: version 6 (Article 7's free availability check withdrawn; owner,
@@ -412,13 +443,14 @@ export const V10_PATHS = { regulations: archivedPath('regulations', V10) } as co
  * The amendment that replaced the Quy chế's version 10: version 11 (Article 14 — where Google's ads sit in the listing feeds:
  * Google's in-feed (native) ads; in the grid a row after page one, then from page three an ad card two listing cards wide
  * opening each block of ten listings; in the list a row after every ten; none in the map or video views; owner, 2026-11-30:
- * "… no more than 1 ad per 10 products scrolled" → "a 2-card-wide native ad card"), on versions 8's to 10's own day. See the
- * ⛔ above before touching REGULATIONS_AMENDMENT.
+ * "… no more than 1 ad per 10 products scrolled" → "a 2-card-wide native ad card"), on versions 8's to 10's own day,
+ * published and in force 30/11/2026. ⛔ LITERALS: REGULATIONS_AMENDMENT moved on to version 12 (see the ⛔ above); these are
+ * the days version 11 really shipped and took effect, and they never change again.
  */
 export const V10_SUPERSEDED_BY = {
   version: '11',
-  published: REGULATIONS_AMENDMENT.published,
-  inForce: REGULATIONS_AMENDMENT.inForce,
+  published: '2026-11-30',
+  inForce: '2026-11-30',
 } as const
 
 export const V10_SUPERSEDED = {
@@ -426,4 +458,30 @@ export const V10_SUPERSEDED = {
   publishedEn: dateEn(V10_SUPERSEDED_BY.published),
   inForceVi: dateVi(V10_SUPERSEDED_BY.inForce),
   inForceEn: dateEn(V10_SUPERSEDED_BY.inForce),
+} as const
+
+/** The Quy chế's version 11 — a literal for the same reason as V1 to V10. */
+export const V11 = '11'
+
+/** Where the Quy chế's version 11 is published. The Quy chế only: the Terms never had a version 11. */
+export const V11_PATHS = { regulations: archivedPath('regulations', V11) } as const
+
+/**
+ * The amendment that replaced the Quy chế's version 11: version 12 (Articles 1, 3, 6, 7 and 8 — the operator's own "Buy now"
+ * service: for partner shops' goods carrying the button, eno buys the goods from the partner shop on a signed-in buyer's
+ * behalf, the buyer paying the full displayed price in advance by bank transfer to ENO Company Limited, refunds only to the
+ * paying account; eno.vn only), in the same deploy as the Terms' version 6. See the ⛔ above before touching
+ * REGULATIONS_AMENDMENT.
+ */
+export const V11_SUPERSEDED_BY = {
+  version: '12',
+  published: REGULATIONS_AMENDMENT.published,
+  inForce: REGULATIONS_AMENDMENT.inForce,
+} as const
+
+export const V11_SUPERSEDED = {
+  publishedVi: dateVi(V11_SUPERSEDED_BY.published),
+  publishedEn: dateEn(V11_SUPERSEDED_BY.published),
+  inForceVi: dateVi(V11_SUPERSEDED_BY.inForce),
+  inForceEn: dateEn(V11_SUPERSEDED_BY.inForce),
 } as const

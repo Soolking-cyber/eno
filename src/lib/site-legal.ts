@@ -263,6 +263,10 @@ export const AFFILIATION = {
  * Quy chế its own, {@link REGULATIONS_VERSION}.)
  *
  * ⚠️ IT IS NOT NECESSARILY THE VERSION IN FORCE, AND NOTHING THAT RECORDS AN ACCEPTANCE MAY READ IT.
+ * '6' (2026-12-01) adds the operator's own "Buy now" service on eno.vn (src/lib/checkout/*): the `platform` section's "we take
+ * no payment from you for anything listed" gets a "Buy now" order as its one exception, and the `fees` section names the
+ * order's price as the only money a user ever pays us (both gated on IS_MARKETPLACE; the `changes` note lists the edits),
+ * archived version 5 at /terms/v5.
  * '5' (2026-11-29) withdraws the `related` section — AFFILIATION, the paragraph naming eno.vn and eno.forum as related
  * websites (owner: "remove eno.forum mentions from eno.vn everywhere"; the `changes` note lists the edit), archived version
  * 4 at /terms/v4.
@@ -278,10 +282,12 @@ export const AFFILIATION = {
  * before a change takes effect (Quy chế Article 15, Terms "Changes"); until that instant
  * {@link TOS_PREVIOUS_VERSION} governs, and {@link tosVersionInForce} is what says which one.
  *
- * ⛔ VERSION 5 IS IMMEDIATE (owner, 2026-11-29, asked: "Immediately (Recommended)" — published and in force 29/11/2026):
- * from midnight Vietnam time on 29/11 tosVersionInForce() is '5' and onboarding stamps '5'; there is no window, no strip
- * and no bell notice (an amendment with a window would show version 4 until its inForce — the tests keep that path on a
- * fixture). Version 4 was immediate too (owner, 2026-11-25 — published and in force 25/11/2026); its dates are literals in
+ * ⛔ VERSION 6 IS IMMEDIATE (published and in force 01/12/2026, like versions 2 to 5; the owner's final word on THIS
+ * amendment's timing is pending — legal-amendment.ts): from midnight Vietnam time on 01/12 tosVersionInForce() is '6' and
+ * onboarding stamps '6'; there is no window, no strip and no bell notice (an amendment with a window would show version 5
+ * until its inForce — the tests keep that path on a fixture). Version 5 was immediate too (owner, 2026-11-29, asked:
+ * "Immediately (Recommended)" — published and in force 29/11/2026); its dates are literals in legal-archive.ts
+ * (TERMS_V4_SUPERSEDED_BY) since version 6 re-used the record. Version 4 was immediate too (owner, 2026-11-25 — published and in force 25/11/2026); its dates are literals in
  * legal-archive.ts (TERMS_V3_SUPERSEDED_BY) since version 5 re-used the record.
  * Version 3 was immediate too (owner, 2026-10-07 — published and in force 07/10/2026); its dates are literals in
  * legal-archive.ts (TERMS_V2_SUPERSEDED_BY) since version 4 re-used the record.
@@ -305,10 +311,10 @@ export const AFFILIATION = {
  * backdate the in-force date to "now" to make a diff tidy — the gap is the whole point; only the owner can
  * waive it for a specific amendment, by `immediate: true`.
  */
-export const TOS_VERSION = '5'
+export const TOS_VERSION = '6'
 
 /** The version in force until {@link TOS_VERSION} takes effect. */
-export const TOS_PREVIOUS_VERSION = '4'
+export const TOS_PREVIOUS_VERSION = '5'
 
 /**
  * The NEWEST published version of the Quy chế (/regulations) — its OWN number since the Quy chế-only
@@ -339,6 +345,10 @@ export const TOS_PREVIOUS_VERSION = '4'
  * of ten listings; in the list a row after every ten; none in the map or video views (owner, 2026-11-30: "… no more than 1 ad
  * per 10 products scrolled" → "a 2-card-wide native ad card"); a Quy chế-only amendment, the Terms stay at version 5
  * (immediate, like versions 8 to 10); version 10 is archived at /regulations/v10.
+ * '12' since 2026-12-01: the operator's own "Buy now" service, eno.vn only (every new sentence gated on IS_MARKETPLACE) —
+ * Article 3's "no online ordering and no online payment function" gets it as its one exception and a paragraph saying what it
+ * is, and Articles 7 and 8 the same exception; in the same deploy as the Terms' version 6 (immediate, like versions 2 to 11;
+ * the owner's final word on its timing is pending); version 11 is archived at /regulations/v11.
  * Published and in force on REGULATIONS_AMENDMENT's dates (src/lib/compliance/legal-amendment.ts); the
  * previous version is archived at /regulations/v{@link REGULATIONS_PREVIOUS_VERSION}.
  *
@@ -351,10 +361,10 @@ export const TOS_PREVIOUS_VERSION = '4'
  * dates into legal-archive.ts (legal-archive.test.ts says which), and set REGULATIONS_AMENDMENT's dates on
  * the DEPLOY day. If the Terms change in the same amendment, TOS_VERSION and LEGAL_AMENDMENT move too.
  */
-export const REGULATIONS_VERSION = '11'
+export const REGULATIONS_VERSION = '12'
 
 /** The Quy chế version {@link REGULATIONS_VERSION} replaced — archived, and linked from /regulations' META. */
-export const REGULATIONS_PREVIOUS_VERSION = '10'
+export const REGULATIONS_PREVIOUS_VERSION = '11'
 
 /**
  * The instant {@link TOS_VERSION} takes effect — MIDNIGHT IN VIETNAM on LEGAL_AMENDMENT.inForce,
@@ -394,7 +404,7 @@ const TOS_PUBLISHED_AT = Date.parse(`${LEGAL_AMENDMENT.published}T00:00:00+07:00
 
 /**
  * True while {@link TOS_VERSION} is published but not yet binding — the notice window, [published,
- * inForce) in Vietnam time. EMPTY for an immediate amendment — version 5's (the two instants coincide); before the publication day there is nothing published to give notice of.
+ * inForce) in Vietnam time. EMPTY for an immediate amendment — version 6's (the two instants coincide); before the publication day there is nothing published to give notice of.
  */
 export function tosInNoticeWindow(now: Date = new Date()): boolean {
   const t = now.getTime()

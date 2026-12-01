@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
-import { Tag, Send, MessageCircle, Route, Loader2, Info } from '@/components/ui/icons'
+import { Tag, Send, MessageCircle, Route, Loader2, Info, ShoppingBag } from '@/components/ui/icons'
 import { useAuth } from '@/context/auth-context'
 import { useLanguage } from '@/context/language-context'
 import { formatMoneyFull, moneyLocale } from '@/lib/vnd'
@@ -42,7 +42,7 @@ export { COMPOSE_KEY } from '@/lib/quick-contact' // re-export: the key + writer
  */
 export function ContactComposer({
   listingId, listingTitle, listingTitleVi = null, listingTitleI18n = null, listingImage, sellerName, price, currency, negotiable = true,
-  intent = 'buy', sellerIsPartner = false, pinned = false, barPrice, lineInPage = false,
+  intent = 'buy', sellerIsPartner = false, pinned = false, barPrice, lineInPage = false, buyHref,
 }: {
   listingId: string
   listingTitle?: string
@@ -92,6 +92,12 @@ export function ContactComposer({
    * reverses there r06's "the box is Chat now and its one line").
    */
   pinned?: boolean
+  /**
+   * "Buy now" (owner 2026-12-01, src/lib/checkout/eligibility.ts): the checkout page for a partner shop's product eno buys for the
+   * buyer. Given, the block is Buy now FIRST — the page's primary control, so the pinned bar mirrors it (pdp-action-bar.tsx reads
+   * the first `data-pdp-primary`) — and Chat beside it as the quiet second; no offer control (a store's fixed price).
+   */
+  buyHref?: string
   /**
    * ⛔ THE GOODS SHEET'S PINNED TIER IS THE BUTTON ALONE, BELOW md (owner-approved 2026-11-15 (build 7), cook r07 "item"): the
    * line under Chat now is not drawn there (`max-md:hidden`, and the column's 4px goes with it) because the page says it ONCE,
@@ -446,6 +452,48 @@ export function ContactComposer({
       {tr('You’re signed in — check your offer, then tap Send offer.', 'Bạn đã đăng nhập — xem lại giá đề nghị rồi bấm Gửi đề nghị.')}
     </Alert>
   ) : null
+
+  // "Buy now" (the prop's note): Buy now, then Chat as the quiet second — side by side in the pinned tier below md (Chat the
+  // width of its word, Buy now the rest), stacked full width elsewhere — and one line saying how paying works.
+  if (buyHref) {
+    const buyButton = (
+      <Button
+        type="button"
+        variant="cta"
+        size="none"
+        data-pdp-primary="buy"
+        onClick={() => { hapticTap(); router.push(buyHref) }}
+        className={cn('press flex min-h-11 w-full items-center justify-center gap-1.5 py-2.5 cursor-pointer', pinned && 'max-md:min-h-12 max-md:flex-1 max-md:gap-2 max-md:rounded-xl max-md:text-base max-md:[&_svg:not([class*=size-])]:size-5')}
+      >
+        <ShoppingBag className="h-4 w-4" /> {tr('Buy now', 'Mua ngay')}
+      </Button>
+    )
+    const chatSecond = (
+      <Button
+        type="button"
+        variant="outline"
+        size="none"
+        onClick={chatNow}
+        loading={busy}
+        aria-label={tr('Chat now', 'Chat ngay')}
+        className={cn('press flex min-h-11 w-full items-center justify-center gap-1.5 py-2.5 cursor-pointer', pinned && 'max-md:min-h-12 max-md:w-auto max-md:shrink-0 max-md:rounded-xl max-md:px-4 max-md:text-base')}
+      >
+        <MessageCircle className="h-4 w-4" /> {tr('Chat', 'Chat')}
+      </Button>
+    )
+    const buyLine = (
+      <p className={cn('text-center text-t-meta text-muted-foreground lg:text-sm lg:text-body', pinned && 'max-md:text-balance', pinned && lineInPage && 'max-md:hidden')}>
+        {tr('Pay by bank transfer (VietQR) · free delivery', 'Chuyển khoản (VietQR) · miễn phí giao hàng')}
+      </p>
+    )
+    return (
+      <div className={cn('space-y-2', pinnedGap)}>
+        {resumeChat}
+        <div className={cn('space-y-2', pinned && 'max-md:flex max-md:flex-row-reverse max-md:items-stretch max-md:gap-2 max-md:space-y-0')}>{buyButton}{chatSecond}</div>
+        {buyLine}
+      </div>
+    )
+  }
 
   // Fixed-price listing: no offer → Chat now + the safety reminder. The rental sheet's tier (`barPrice`): the price and Chat now
   // share one row below md (a plain block from md, the price display:none there), the line under both.

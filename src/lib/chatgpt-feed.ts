@@ -10,7 +10,8 @@ import type { SerializedFeedListing } from '@/lib/serialize'
  * The SAME catalogue as the Google Shopping feed (route.ts there says why: live + checked + no affiliate rows, the
  * feed categories and listing types, no per-hour/day/week/month prices, the platform-banned classes withheld by
  * feedExcluded), because ChatGPT's product surface answers to the same kind of policy — a product page whose purchase
- * happens elsewhere is not a product page. Search only: eno has no checkout, so `is_eligible_checkout` is false.
+ * happens elsewhere is not a product page. Search only: eno's one checkout ("Buy now", src/lib/checkout) is paid by bank
+ * transfer on eno.vn's own order page, not through ChatGPT, so `is_eligible_checkout` is false.
  * ⛔ No seller contact data: seller_name is the shop's public name, seller_url its public storefront.
  */
 export type ChatgptFeedRow = SerializedFeedListing & { seller: { id: string; name: string } }

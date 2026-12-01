@@ -22,7 +22,7 @@ export const LEXICON: Record<'vi' | 'zh' | 'ko' | 'ja' | 'ru' | 'ms' | 'th' | 'f
    "opening": "Chào bạn! Mình là trợ lý của eno. Bạn đang tìm gì cứ nói với mình, mình sẽ cho bạn xem.",
    "notOffered": "eno.vn không tự làm dịch vụ đó. Các đơn vị có giấy phép có thể đăng trong mục Dịch vụ, và eno kiểm tra giấy phép của họ trước. Bạn có muốn mình mở mục đó không?",
    "noTrips": "eno.vn không lên kế hoạch chuyến đi. Mình có thể giúp bạn tìm chỗ ở, xe thuê hoặc vé, bạn cần gì?",
-   "noPayments": "eno.vn không nhận thanh toán. Bạn trả tiền trực tiếp cho người bán, sau khi đã xem món hàng.",
+   "noPayments": "eno.vn chỉ nhận thanh toán cho đơn Mua ngay, bằng chuyển khoản trên chính trang đơn hàng đó, không bao giờ qua tin nhắn. Còn lại, bạn trả tiền trực tiếp cho người bán, sau khi đã xem món hàng.",
    "offerYes": "Có, mở đi",
    "offerNo": "Không, cảm ơn"
   },
@@ -459,7 +459,7 @@ export const LEXICON: Record<'vi' | 'zh' | 'ko' | 'ja' | 'ru' | 'ms' | 'th' | 'f
    "opening": "你好！我是eno的向导。告诉我你在找什么，我来给你看。",
    "notOffered": "eno.vn本身不提供这项服务。持牌服务商可以在“服务”栏目发布，eno会先核查他们的执照。要我打开那个栏目吗？",
    "noTrips": "eno.vn不帮人规划旅行。我可以帮你找住处、租车或者找票——你需要什么？",
-   "noPayments": "eno.vn不收任何款项。你看过东西之后，直接付钱给卖家。",
+   "noPayments": "eno.vn只对“立即购买”订单收款，在该订单自己的页面上银行转账，从不通过聊天收款。其他情况，你看过东西之后，直接付钱给卖家。",
    "offerYes": "好的，打开",
    "offerNo": "不用了，谢谢"
   },
@@ -929,7 +929,7 @@ export const LEXICON: Record<'vi' | 'zh' | 'ko' | 'ja' | 'ru' | 'ms' | 'th' | 'f
    "opening": "안녕하세요! eno 가이드예요. 찾으시는 걸 말씀해 주시면 보여 드릴게요.",
    "notOffered": "eno.vn은 그 서비스를 직접 제공하지 않아요. 인허가를 받은 업체는 '서비스'에 등록할 수 있고, eno가 먼저 라이선스를 확인해요. 그 섹션을 열어 드릴까요?",
    "noTrips": "eno.vn은 여행을 계획해 드리지 않아요. 머물 곳, 빌릴 차량, 티켓을 찾는 건 도와 드릴 수 있어요. 뭐가 필요하세요?",
-   "noPayments": "eno.vn은 결제를 받지 않아요. 물건을 직접 보신 뒤에 판매자에게 바로 지불하시면 돼요.",
+   "noPayments": "eno.vn은 '바로 구매' 주문에 대해서만, 그 주문 페이지에서 계좌이체로 결제를 받아요. 채팅으로는 절대 받지 않아요. 그 외에는 물건을 직접 보신 뒤에 판매자에게 바로 지불하시면 돼요.",
    "offerYes": "네, 열어 주세요",
    "offerNo": "아니요, 괜찮아요"
   },
@@ -1375,7 +1375,7 @@ export const LEXICON: Record<'vi' | 'zh' | 'ko' | 'ja' | 'ru' | 'ms' | 'th' | 'f
    "opening": "こんにちは！enoのガイドです。探しているものを教えてください。お見せします。",
    "notOffered": "eno.vn自体はそのサービスを提供していません。認可を受けた事業者は「サービス」に掲載でき、enoがまずライセンスを確認します。そのセクションを開きましょうか？",
    "noTrips": "eno.vnは旅行を計画することはしていません。泊まる場所、借りられる乗り物、チケット探しならお手伝いできます。何が必要ですか？",
-   "noPayments": "eno.vnは代金を受け取りません。商品を見てから、売り手に直接お支払いください。",
+   "noPayments": "eno.vnが代金を受け取るのは「今すぐ購入」の注文だけで、その注文ページでの銀行振込に限ります。チャットで受け取ることはありません。それ以外は、商品を見てから、売り手に直接お支払いください。",
    "offerYes": "はい、開いて",
    "offerNo": "いいえ、結構です"
   },
@@ -1829,7 +1829,7 @@ export const LEXICON: Record<'vi' | 'zh' | 'ko' | 'ja' | 'ru' | 'ms' | 'th' | 'f
    "opening": "Здравствуйте! Я гид eno. Скажите, что вы ищете, и я покажу.",
    "notOffered": "eno.vn сам такую услугу не оказывает. Компании с лицензией могут размещаться в разделе «Услуги», и eno сначала проверяет их лицензию. Открыть этот раздел?",
    "noTrips": "eno.vn не организует поездки. Я могу помочь найти жильё, транспорт в аренду или билеты. Что вам нужно?",
-   "noPayments": "eno.vn не принимает платежи. Вы платите продавцу напрямую, после того как посмотрите товар.",
+   "noPayments": "eno.vn принимает оплату только за заказ «Купить сейчас» — банковским переводом на странице самого заказа и никогда в чате. В остальных случаях вы платите продавцу напрямую, после того как посмотрите товар.",
    "offerYes": "Да, открыть",
    "offerNo": "Нет, спасибо"
   },
@@ -2220,7 +2220,7 @@ export const LEXICON: Record<'vi' | 'zh' | 'ko' | 'ja' | 'ru' | 'ms' | 'th' | 'f
    "opening": "Hai! Saya pembantu eno. Beritahu saya apa yang anda cari, dan saya akan tunjukkan.",
    "notOffered": "eno.vn sendiri tidak menawarkan perkhidmatan itu. Penyedia berlesen boleh menyenaraikannya di Perkhidmatan, dan eno menyemak lesen mereka dahulu. Mahu saya bukakan bahagian itu?",
    "noTrips": "eno.vn tidak merancang perjalanan. Saya boleh bantu anda cari tempat tinggal, kenderaan untuk disewa atau tiket. Apa yang anda perlukan?",
-   "noPayments": "eno.vn tidak menerima sebarang bayaran. Anda bayar terus kepada penjual, selepas anda melihat barangnya.",
+   "noPayments": "eno.vn hanya menerima bayaran untuk pesanan Beli Sekarang, melalui pindahan bank di halaman pesanan itu sendiri, dan tidak sekali-kali melalui sembang. Selain itu, anda bayar terus kepada penjual, selepas anda melihat barangnya.",
    "offerYes": "Ya, bukakan",
    "offerNo": "Tidak, terima kasih"
   },
@@ -2627,7 +2627,7 @@ export const LEXICON: Record<'vi' | 'zh' | 'ko' | 'ja' | 'ru' | 'ms' | 'th' | 'f
    "opening": "สวัสดีค่ะ! ฉันเป็นไกด์ของ eno บอกได้เลยว่ากำลังหาอะไรอยู่ แล้วจะเปิดให้ดูค่ะ",
    "notOffered": "eno.vn ไม่ได้ให้บริการนี้เองค่ะ ผู้ให้บริการที่มีใบอนุญาตลงประกาศในหมวดบริการได้ โดย eno ตรวจใบอนุญาตก่อน ให้เปิดหมวดนั้นไหมคะ?",
    "noTrips": "eno.vn ไม่ได้จัดทริปให้ค่ะ แต่ช่วยหาที่พัก รถเช่า หรือตั๋วได้ ต้องการอะไรคะ?",
-   "noPayments": "eno.vn ไม่รับชำระเงินค่ะ คุณจ่ายให้ผู้ขายโดยตรง หลังจากได้ดูสินค้าแล้ว",
+   "noPayments": "eno.vn รับชำระเงินเฉพาะคำสั่งซื้อแบบซื้อเลยเท่านั้น โดยโอนเงินผ่านหน้าคำสั่งซื้อนั้น ไม่รับผ่านแชตเด็ดขาดค่ะ นอกนั้นคุณจ่ายให้ผู้ขายโดยตรง หลังจากได้ดูสินค้าแล้ว",
    "offerYes": "ใช่ เปิดเลย",
    "offerNo": "ไม่ ขอบคุณ"
   },
@@ -2996,7 +2996,7 @@ export const LEXICON: Record<'vi' | 'zh' | 'ko' | 'ja' | 'ru' | 'ms' | 'th' | 'f
    "opening": "Bonjour ! Je suis le guide d'eno. Dites-moi ce que vous cherchez, et je vous le montre.",
    "notOffered": "eno.vn ne propose pas ce service lui-même. Les prestataires agréés peuvent publier leurs annonces dans Services, et eno vérifie d'abord leur licence. Vous voulez que j'ouvre cette rubrique ?",
    "noTrips": "eno.vn ne planifie pas de voyages. Je peux vous aider à trouver un logement, un véhicule à louer ou des billets : de quoi avez-vous besoin ?",
-   "noPayments": "eno.vn n'encaisse aucun paiement. Vous payez directement le vendeur, après avoir vu l'article.",
+   "noPayments": "eno.vn n'encaisse un paiement que pour une commande « Acheter maintenant », par virement bancaire sur la page de cette commande, jamais dans une discussion. Sinon, vous payez directement le vendeur, après avoir vu l'article.",
    "offerYes": "Oui, ouvrir",
    "offerNo": "Non, merci"
   },
@@ -3406,7 +3406,7 @@ export const LEXICON: Record<'vi' | 'zh' | 'ko' | 'ja' | 'ru' | 'ms' | 'th' | 'f
    "opening": "नमस्ते! मैं eno की गाइड हूँ। बताइए आप क्या ढूँढ रहे हैं, मैं आपको दिखा दूँगी।",
    "notOffered": "eno.vn यह सेवा खुद नहीं देता। लाइसेंस वाले सेवा-प्रदाता 'सेवाएँ' सेक्शन में लिस्टिंग डाल सकते हैं, और eno पहले उनका लाइसेंस जाँचता है। क्या मैं वह सेक्शन खोल दूँ?",
    "noTrips": "eno.vn यात्राओं का इंतज़ाम नहीं करता। मैं रहने की जगह, किराए की गाड़ी या टिकट ढूँढने में मदद कर सकती हूँ, आपको क्या चाहिए?",
-   "noPayments": "eno.vn कोई पेमेंट नहीं लेता। सामान देखने के बाद आप सीधे विक्रेता को पैसे देते हैं।",
+   "noPayments": "eno.vn सिर्फ़ 'अभी खरीदें' ऑर्डर का पेमेंट लेता है, उसी ऑर्डर के पेज पर बैंक ट्रांसफ़र से, चैट में कभी नहीं। बाकी मामलों में, सामान देखने के बाद आप सीधे विक्रेता को पैसे देते हैं।",
    "offerYes": "हाँ, खोलिए",
    "offerNo": "नहीं, शुक्रिया"
   },

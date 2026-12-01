@@ -84,8 +84,8 @@ export function copyRecordNamesClarity(raw: string | null | undefined, answerTs:
  * ⚠️ A DENYLIST: a new private section must be added here (and its test in clarity.test.ts).
  */
 const PRIVATE_PREFIXES = [
-  'account', 'account-deletion', 'admin', 'appeal', 'auth', 'checkout', 'classroom', 'concierge', 'dashboard', 'disputes',
-  'itinerary', 'messages', 'oauth', 'onboard', 'reports', 'signin', 'unsubscribe', 'visa',
+  'account', 'account-deletion', 'admin', 'appeal', 'auth', 'buy', 'checkout', 'classroom', 'concierge', 'dashboard', 'disputes',
+  'itinerary', 'messages', 'oauth', 'onboard', 'orders', 'reports', 'signin', 'unsubscribe', 'visa',
   'teachers/check-in', 'teachers/cover', 'teachers/cover-zalo', 'teachers/edit', 'teachers/job-messages',
 ] as const
 

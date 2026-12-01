@@ -19,7 +19,8 @@ import { CHECKOUT_VERSION, UCP_CHECKOUT } from './agent'
  * 2026-11-27: product (id, title, description{plain}, price_range, variants≥1), variant (id, title, description, price),
  * price (amount in ISO 4217 MINOR units — VND has none, so whole đồng), pagination (cursor, has_next_page).
  *
- * ⛔ NO CHECKOUT, NO PAYMENT HANDLERS. eno.vn's buyers pay sellers directly; the profile declares `payment_handlers: {}`
+ * ⛔ NO CHECKOUT, NO PAYMENT HANDLERS. eno.vn's buyers pay sellers directly, and a "Buy now" order (src/lib/checkout) is paid by
+ * bank transfer on eno.vn's own order page, never through UCP; the profile declares `payment_handlers: {}`
  * and only the two catalog capabilities. Checkout (ads, partner shops) is a separate, owner-gated step.
  * ⛔ GOODS FOR SALE ONLY. UCP's shopping catalog is products: a rental, a job or a service is not one, so every read here is
  * `type=sell` and a lookup of anything else is "not found".

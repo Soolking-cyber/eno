@@ -72,64 +72,66 @@ describe('the affiliation statement', () => {
 const inVietnam = (isoLocal: string) => new Date(`${isoLocal}+07:00`)
 
 /**
- * ⛔ VERSION 5 — the `related` section, which named eno.forum, withdrawn — IS IN FORCE FROM ITS PUBLICATION DAY: AN
- * IMMEDIATE AMENDMENT (owner, 2026-11-29, asked: "Immediately (Recommended)" — the 2026-10-01, 2026-10-07 and 2026-11-25
- * precedents). These pin it against the real LEGAL_AMENDMENT. Version 4 (the availability check withdrawn, immediate on
- * 25/11/2026) is the version it replaced; the window machinery is pinned on a fixture further down.
+ * ⛔ VERSION 6 — the operator's own "Buy now" service (eno.vn) — IS IN FORCE FROM ITS PUBLICATION DAY: AN IMMEDIATE
+ * AMENDMENT (2026-12-01 — the 2026-10-01, 2026-10-07, 2026-11-25 and 2026-11-29 precedents; the owner's final word on THIS
+ * one's timing is pending). These pin it against the real LEGAL_AMENDMENT. Version 5 (the `related` section withdrawn,
+ * immediate on 29/11/2026) is the version it replaced; the window machinery is pinned on a fixture further down.
  */
-describe('version 5, in force from its publication day', () => {
+describe('version 6, in force from its publication day', () => {
   it('has a newer version and the one it replaced, published and in force the same day', () => {
-    expect(TOS_VERSION).toBe('5')
-    expect(TOS_PREVIOUS_VERSION).toBe('4')
+    expect(TOS_VERSION).toBe('6')
+    expect(TOS_PREVIOUS_VERSION).toBe('5')
     expect(LEGAL_AMENDMENT.immediate).toBe(true)
-    expect(LEGAL_AMENDMENT.published).toBe('2026-11-29')
+    expect(LEGAL_AMENDMENT.published).toBe('2026-12-01')
     expect(LEGAL_AMENDMENT.inForce).toBe(LEGAL_AMENDMENT.published)
   })
 
-  // ⛔ The Quy chế's versions 8 to 11 (all 2026-11-30, Article 14 — Google AdSense, then Google's ads for every website visitor,
-  // then in the eno apps too, then the feeds' native ad placements) are Quy chế-only amendments: the Quy chế counts its own versions and moves its own record,
-  // and the Terms' version, record and runtime switch stay exactly where they were.
-  it('stays version 5 when the Quy chế moves to its version 11 on its own record', () => {
-    expect(REGULATIONS_VERSION).toBe('11')
-    expect(REGULATIONS_PREVIOUS_VERSION).toBe('10')
-    expect(REGULATIONS_AMENDMENT.published).not.toBe(LEGAL_AMENDMENT.published)
-    expect(TOS_VERSION).toBe('5')
-    expect(tosVersionInForce(inVietnam('2026-11-30T18:00:00'))).toBe('5')
-    expect(tosInNoticeWindow(inVietnam('2026-11-30T18:00:00'))).toBe(false)
+  // ⛔ The Quy chế's versions 8 to 11 (all 2026-11-30) were Quy chế-only amendments, on their own record. Its version 12 ("Buy
+  // now", Articles 1, 3, 6, 7 and 8) ships in the same deploy as the Terms' version 6, so the two records carry one day — while the
+  // Quy chế still counts its own versions.
+  it('is version 6 while the Quy chế moves to its version 12 in the same deploy, on its own record', () => {
+    expect(REGULATIONS_VERSION).toBe('12')
+    expect(REGULATIONS_PREVIOUS_VERSION).toBe('11')
+    expect(REGULATIONS_AMENDMENT.published).toBe(LEGAL_AMENDMENT.published)
+    expect(REGULATIONS_AMENDMENT).not.toBe(LEGAL_AMENDMENT)
+    expect(TOS_VERSION).toBe('6')
+    expect(tosVersionInForce(inVietnam('2026-12-01T18:00:00'))).toBe('6')
+    expect(tosInNoticeWindow(inVietnam('2026-12-01T18:00:00'))).toBe(false)
   })
 
-  it('takes effect at midnight in Vietnam on 29/11/2026 — 17:00 UTC the day before', () => {
-    expect(TOS_EFFECTIVE_AT).toBe(Date.parse('2026-11-29T00:00:00+07:00'))
-    expect(new Date(TOS_EFFECTIVE_AT).toISOString()).toBe('2026-11-28T17:00:00.000Z')
+  it('takes effect at midnight in Vietnam on 01/12/2026 — 17:00 UTC the day before', () => {
+    expect(TOS_EFFECTIVE_AT).toBe(Date.parse('2026-12-01T00:00:00+07:00'))
+    expect(new Date(TOS_EFFECTIVE_AT).toISOString()).toBe('2026-11-30T17:00:00.000Z')
   })
 
-  it('is the version in force all of 29/11 and from then on', () => {
-    for (const at of ['2026-11-29T00:00:00', '2026-11-29T18:00:00', '2026-12-04T23:59:59', '2026-12-05T00:00:00', '2027-06-01T00:00:00']) {
-      expect(tosVersionInForce(inVietnam(at)), at).toBe('5')
+  it('is the version in force all of 01/12 and from then on', () => {
+    for (const at of ['2026-12-01T00:00:00', '2026-12-01T18:00:00', '2026-12-06T23:59:59', '2026-12-07T00:00:00', '2027-06-01T00:00:00']) {
+      expect(tosVersionInForce(inVietnam(at)), at).toBe('6')
     }
-    // Version 4 — in force from 25/11/2026 — up to the last instant of 28/11.
-    for (const at of ['2026-11-25T18:00:00', '2026-11-28T23:59:59']) expect(tosVersionInForce(inVietnam(at)), at).toBe('4')
-    expect(tosVersionInForce(new Date(TOS_EFFECTIVE_AT - 1))).toBe('4')
+    // Version 5 — in force from 29/11/2026 — up to the last instant of 30/11.
+    for (const at of ['2026-11-29T18:00:00', '2026-11-30T23:59:59']) expect(tosVersionInForce(inVietnam(at)), at).toBe('5')
+    expect(tosVersionInForce(new Date(TOS_EFFECTIVE_AT - 1))).toBe('5')
   })
 
   it('has no notice window at any instant', () => {
-    for (const at of ['2026-11-28T23:59:59', '2026-11-29T00:00:00', '2026-11-29T18:00:00', '2026-12-02T12:00:00', '2026-12-04T23:59:59', '2026-12-05T00:00:00']) {
+    for (const at of ['2026-11-30T23:59:59', '2026-12-01T00:00:00', '2026-12-01T18:00:00', '2026-12-04T12:00:00', '2026-12-06T23:59:59', '2026-12-07T00:00:00']) {
       expect(tosInNoticeWindow(inVietnam(at)), at).toBe(false)
     }
     expect(tosInNoticeWindow(new Date('nonsense'))).toBe(false)
   })
 
-  it('stamps version 5 on acceptance from 29/11, and re-stamps an account that accepted version 4, 3, 2 or 1', () => {
-    const now = inVietnam('2026-11-29T18:30:00')
-    expect(tosAcceptanceStamp(null, now)).toEqual({ tosAcceptedAt: now, tosVersion: '5' })
-    expect(tosAcceptanceStamp('4', now)).toEqual({ tosAcceptedAt: now, tosVersion: '5' })
-    expect(tosAcceptanceStamp('3', now)).toEqual({ tosAcceptedAt: now, tosVersion: '5' })
-    expect(tosAcceptanceStamp('2', now)).toEqual({ tosAcceptedAt: now, tosVersion: '5' })
-    expect(tosAcceptanceStamp('1', now)).toEqual({ tosAcceptedAt: now, tosVersion: '5' })
-    expect(tosAcceptanceStamp('5', now)).toEqual({})
-    // …and version 4 one millisecond before the instant.
+  it('stamps version 6 on acceptance from 01/12, and re-stamps an account that accepted version 5, 4, 3, 2 or 1', () => {
+    const now = inVietnam('2026-12-01T18:30:00')
+    expect(tosAcceptanceStamp(null, now)).toEqual({ tosAcceptedAt: now, tosVersion: '6' })
+    expect(tosAcceptanceStamp('5', now)).toEqual({ tosAcceptedAt: now, tosVersion: '6' })
+    expect(tosAcceptanceStamp('4', now)).toEqual({ tosAcceptedAt: now, tosVersion: '6' })
+    expect(tosAcceptanceStamp('3', now)).toEqual({ tosAcceptedAt: now, tosVersion: '6' })
+    expect(tosAcceptanceStamp('2', now)).toEqual({ tosAcceptedAt: now, tosVersion: '6' })
+    expect(tosAcceptanceStamp('1', now)).toEqual({ tosAcceptedAt: now, tosVersion: '6' })
+    expect(tosAcceptanceStamp('6', now)).toEqual({})
+    // …and version 5 one millisecond before the instant.
     const before = new Date(TOS_EFFECTIVE_AT - 1)
-    expect(tosAcceptanceStamp(null, before)).toEqual({ tosAcceptedAt: before, tosVersion: '4' })
+    expect(tosAcceptanceStamp(null, before)).toEqual({ tosAcceptedAt: before, tosVersion: '5' })
   })
 })
 

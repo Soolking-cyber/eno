@@ -68,6 +68,8 @@ describe('Admin › Catalogue — the Licence checks tab', () => {
       ['Listing photos', '/admin/catalogue?tab=listing-photos', null],
       // Ads (2026-11-25): advertisers' own ads as the review judged them, their runs, and Remove.
       ['Ads', '/admin/catalogue?tab=ads', null],
+      // Orders (2026-12-01): "Buy now" orders paid by VietQR, step by step (buy-orders.tsx).
+      ['Orders', '/admin/catalogue?tab=orders', null],
       ['Brands', '/admin/catalogue?tab=brands', null],
     ])
     expect(doc.querySelector('[data-licence-checks]')).not.toBeNull()

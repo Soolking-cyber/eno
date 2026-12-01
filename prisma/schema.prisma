@@ -1412,6 +1412,55 @@ model JobAdSighting {
 /// here locks Listing; a removed listing simply stops matching the feed, so its ad stops showing).
 /// ⛔ THE AUTHORIZATION IS KEPT WHOLE (authFrom … signature, payloadJson) BEFORE SETTLEMENT, so a payment whose answer was
 /// lost can be matched to the chain afterwards (src/lib/ads/book.ts reconcile) — a paid ad is never just forgotten.
+/// A "Buy now" order for a partner shop's product, paid by VietQR bank transfer (owner, 2026-12-01: "vietqr checkout for
+/// partner products … our acb as receiver for each product, later each store will set up their bank"; src/lib/checkout).
+/// Created by scripts/product-order-ddl.mjs (RLS on, API roles revoked: it holds buyers' names, phones and addresses).
+/// ⛔ NO FOREIGN KEYS, NO CASCADE: an order is an accounting record — it outlives its listing, its shop and the buyer's
+/// account (title, image and price are snapshots; account erasure leaves it, src/lib/core/account-erasure.ts).
+model ProductOrder {
+  id              String    @id @default(cuid())
+  /// "ENODH XXXXXX" — the transfer memo the bank statement is matched on (ads use "ENOAD XXXXXX").
+  reference       String    @unique
+  /// The signed-in buyer (Profile.id): only they, and eno's admins, can open the order.
+  buyerProfileId  String
+  listingId       String
+  sellerId        String
+  title           String
+  imageUrl        String?
+  amountVnd       Int
+  buyerName       String
+  buyerPhone      String
+  address         String
+  note            String?
+  /// Who receives the transfer, as shown on the QR when the order was made (today ENO's ACB account; later the store's own).
+  receiverBin     String
+  receiverAccount String
+  receiverName    String
+  /// awaiting_transfer · paid (eno saw the money) · ordered (bought from the store) · shipped · delivered · cancelled ·
+  /// refunded. "expired" is computed: awaiting_transfer past expiresAt.
+  status          String
+  /// web | mcp (the checkout page opened from an AI chat's "Buy now" card)
+  source          String
+  lang            String    @default("en")
+  expiresAt       DateTime
+  payerPaidAt     DateTime?
+  paidAt          DateTime?
+  orderedAt       DateTime?
+  shippedAt       DateTime?
+  deliveredAt     DateTime?
+  cancelledAt     DateTime?
+  refundedAt      DateTime?
+  cancelReason    String?
+  /// Append-only log of admin actions ("<iso> <admin>: <action> — <note>").
+  adminNote       String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([status, createdAt])
+  @@index([buyerProfileId, createdAt])
+  @@index([listingId])
+}
+
 model ListingAd {
   id               String    @id @default(cuid())
   /// The advertised listing, or null for a creative ad (`creativeId`, owner 2026-11-25). Exactly one of the two is set:

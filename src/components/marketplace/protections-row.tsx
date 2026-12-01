@@ -32,7 +32,7 @@ import {
  *    to 30) for an answer; the code enforces 72 hours for the first and nothing for the second.
  *    Until the owner reconciles them (plan decisions P0-a, P0-c), the sheet points to the
  *    Regulations instead of quoting either.
- *  - NO PROTECTION, GUARANTEE OR ESCROW WORDING, in either language. eno takes no payment, holds
+ *  - NO PROTECTION, GUARANTEE OR ESCROW WORDING, in either language. eno takes no payment between users, holds
  *    no money and cannot refund (terms, "a platform, not a party to the deal").
  *  - THE PHOTO LIMIT IS DISPUTE_IMAGES_MAX. `src/lib/dispute.ts` is server-only, so the number is
  *    written here and protections-row.test.ts pins it to the constant, in both languages.
@@ -135,10 +135,10 @@ export function ProtectionsRow({ inline = false, shortLabel = false, accent = fa
     },
     {
       icon: <Wallet className={`${ICON_SIZE.lg} text-body`} aria-hidden />,
-      title: tr("We don't handle your money", 'Chúng tôi không giữ tiền của bạn'),
+      title: tr("We don't hold your money", 'Chúng tôi không giữ tiền của bạn'),
       body: tr(
-        "You pay the seller directly. We take no payment and hold no escrow, so we can't refund you or reverse a payment. Meet in a public place, check the item, and pay only when you're satisfied — never send a deposit to someone you haven't met. If money was lost, contact your bank and the police straight away.",
-        'Bạn trả tiền trực tiếp cho người bán. Chúng tôi không thu tiền và không giữ tiền ký quỹ, nên không thể hoàn tiền hay huỷ một khoản thanh toán. Hãy gặp ở nơi công cộng, kiểm tra món hàng và chỉ trả khi hài lòng — đừng chuyển cọc cho người bạn chưa gặp. Nếu đã mất tiền, hãy liên hệ ngân hàng và công an ngay.',
+        "You pay the seller directly. We take no payment on the seller's behalf and hold no escrow, so we can't refund you or reverse a payment. Meet in a public place, check the item, and pay only when you're satisfied — never send a deposit to someone you haven't met. If money was lost, contact your bank and the police straight away.",
+        'Bạn trả tiền trực tiếp cho người bán. Chúng tôi không thu tiền thay người bán và không giữ tiền ký quỹ, nên không thể hoàn tiền hay huỷ một khoản thanh toán. Hãy gặp ở nơi công cộng, kiểm tra món hàng và chỉ trả khi hài lòng — đừng chuyển cọc cho người bạn chưa gặp. Nếu đã mất tiền, hãy liên hệ ngân hàng và công an ngay.',
       ),
     },
     {

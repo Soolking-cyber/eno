@@ -1,11 +1,15 @@
 // ── The amendments of the published legal texts — their dates, typed ONCE ────────────────────────
 //
 // ⚠️ THREE RECORDS SINCE 2026-10-14, because the amendments that stand did not change the same texts:
-//   · LEGAL_AMENDMENT — the Terms' newest amendment: since 2026-11-29 the Terms' VERSION 5 (the `related` section — the
-//     paragraph naming eno.forum as a related site — withdrawn), which also dates the /privacy text that changed with it.
-//     /terms ("Last updated", the "not yet in force" line, its change note), /md/terms, /privacy, the /terms/v4 banner
-//     (through legal-archive.ts TERMS_V4_SUPERSEDED_BY), the strip and the bell notice read it, and it is
-//     the Terms' runtime switch (below).
+//   · LEGAL_AMENDMENT — the Terms' newest amendment: since 2026-12-01 the Terms' VERSION 6 (the operator's own "Buy now"
+//     service — the one payment eno takes, for a "Buy now" order, in the `platform` and `fees` sections; eno.vn only), which
+//     also dates the /privacy text that changed with it. /terms ("Last updated", the "not yet in force" line, its change
+//     note), /md/terms, /privacy, the /terms/v5 banner (through legal-archive.ts TERMS_V5_SUPERSEDED_BY), the strip and the
+//     bell notice read it, and it is the Terms' runtime switch (below).
+//     ⚠️ IT WAS THE TERMS' VERSION 5 FROM 2026-11-29 (the `related` section, which named eno.forum, withdrawn; published and
+//     in force 29/11/2026, immediate). Re-using the record for version 6 moved those dates out of it: they are LITERALS now,
+//     in legal-archive.ts (TERMS_V4_SUPERSEDED_BY), which version 5's change note on /terms, the /terms/v4 banner and the
+//     /terms/v5 archive's header read.
 //     ⚠️ IT WAS THE TERMS' VERSION 4 FROM 2026-11-25 (the renters' free availability check withdrawn; published and in
 //     force 25/11/2026, immediate). Re-using the record for version 5 moved those dates out of it: they are LITERALS now,
 //     in legal-archive.ts (TERMS_V3_SUPERSEDED_BY), which version 4's change note on /terms, the /terms/v3 banner and the
@@ -22,15 +26,14 @@
 //     version-2 note in /terms' change log. A text that read LEGAL_AMENDMENT for a date version 3 did not
 //     give it would now print 7 October for an October-1 change. (/prohibited read them too until its own
 //     amendment, 2026-10-14 — PROHIBITED_AMENDMENT below.)
-//   · REGULATIONS_AMENDMENT — the Quy chế's OWN newest amendment: since 2026-11-30 version 11 (Article 14 — where Google's ads
-//     sit in the listing feeds: in-feed (native) ads, a row after page one, then a two-card-wide ad card opening each block of
-//     ten listings from page three, a row after every ten in the list view, none in the map or video views; a Quy chế-only
-//     amendment, the Terms stay at version 5), on the same day as versions 8 to 10. /regulations (META + Article 17's newest
-//     entry), the /regulations/v10 archive ("replaced from …", through legal-archive.ts V10_SUPERSEDED_BY) and — for versions 8
-//     to 11 — /legal/ranking's "Last updated" (ranking-disclosure.ts RANKING_DISCLOSURE_UPDATED, which changed in the same
-//     deploys) read it. It switches nothing at runtime: Profile.tosVersion stamps the TERMS version.
-//     ⚠️ Versions 4 (29/10/2026), 5 (03/11/2026), 6 (25/11/2026), 7 (29/11/2026), 8, 9 and 10 (all 30/11/2026) used this record
-//     before; their dates are LITERALS in legal-archive.ts (V3_SUPERSEDED_BY to V9_SUPERSEDED_BY).
+//   · REGULATIONS_AMENDMENT — the Quy chế's OWN newest amendment: since 2026-12-01 version 12 (Articles 1, 3, 6, 7 and 8 — the
+//     operator's own "Buy now" service for partner shops' goods, eno.vn only), in the same deploy as the Terms' version 6, so
+//     it carries LEGAL_AMENDMENT's dates. /regulations (META + Article 17's newest entry) and the /regulations/v11 archive
+//     ("replaced from …", through legal-archive.ts V11_SUPERSEDED_BY) read it. It switches nothing at runtime:
+//     Profile.tosVersion stamps the TERMS version. /legal/ranking no longer reads it: version 12 did not change that page,
+//     so its date is a literal again (ranking-disclosure.ts RANKING_DISCLOSURE_UPDATED, version 11's day).
+//     ⚠️ Versions 4 (29/10/2026), 5 (03/11/2026), 6 (25/11/2026), 7 (29/11/2026), 8, 9, 10 and 11 (all 30/11/2026) used this
+//     record before; their dates are LITERALS in legal-archive.ts (V3_SUPERSEDED_BY to V10_SUPERSEDED_BY).
 //     ⚠️ IT USED TO BE VERSION 3 (Article 14 — UX program 2's ranking; published and in force 05/10/2026,
 //     immediate). Re-using the record for version 4 moved those dates out of it: they are LITERALS now, in
 //     legal-archive.ts (V2_SUPERSEDED_BY), which the /regulations/v2 archive and version 3's Article 17 entry read.
@@ -77,8 +80,9 @@
 // the Terms' version 5 and the Quy chế's version 7, and — owner, 2026-11-29, asked: "Immediate, same as today
 // (Recommended)" — the Quy chế's version 8, and — owner, 2026-11-30: "no need to ask just serve everyone" — the Quy chế's
 // version 9, and — owner, 2026-11-30: "ios and android apps next they should show ads too", legal "Immediate" — the Quy
-// chế's version 10, and — owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled" — the Quy chế's version 11
-// (below). The next amendment drops the flag and gets its
+// chế's version 10, and — owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled" — the Quy chế's version 11,
+// and — immediate like those, the owner's final word on its timing pending — the Terms' version 6 and the Quy chế's version 12
+// ("Buy now", 2026-12-01; below). The next amendment drops the flag and gets its
 // 6 days again unless the owner decides otherwise for THAT amendment. Quy chế Article 15's 5-day promise stays
 // in the text for every amendment after these.
 //
@@ -95,46 +99,47 @@ export type LegalAmendment = {
 }
 
 /**
- * THE TERMS' VERSION 5 — the affiliation paragraph withdrawn (owner, 2026-11-29: "remove eno.forum mentions from eno.vn
- * everywhere no more eno.forum it hosts our internal tool reach app"): /terms' `related` section, whose one paragraph was
- * AFFILIATION (site-legal.ts — eno.vn and eno.forum as related websites in the same brand family), is gone (the edit is
- * listed in its `changes` note, V5_NOTE). It also dates /privacy, whose text changed in the same deploy: the same paragraph
- * leaves "Who is responsible for your data". The Quy chế's Article 2 lost it in the same deploy — its OWN record,
- * REGULATIONS_AMENDMENT (version 7), carries the same dates. /returns and /prohibited did not change.
+ * THE TERMS' VERSION 6 — the operator's own "Buy now" service (src/lib/checkout/*, eno.vn only): for partner shops' goods
+ * that carry a "Buy now" button, eno buys the goods from the partner shop on a signed-in buyer's behalf, and the buyer pays
+ * the full displayed price to ENO Company Limited in advance, by bank transfer on the order's own page. The `platform`
+ * section's "we take no payment from you for anything listed" gets that one exception, and the `fees` section says it is the
+ * only money a user ever pays eno (the edits are listed in its `changes` note, V6_NOTE; both gated on IS_MARKETPLACE). It
+ * also dates /privacy, whose text changed in the same deploy: the "Buy now" orders paragraph. The Quy chế's Articles 3, 7
+ * and 8 changed in the same deploy — its OWN record, REGULATIONS_AMENDMENT (version 12), carries the same dates. /returns
+ * and /prohibited did not change.
  *
- * ⛔ IMMEDIATE — THE OWNER'S DECISION (2026-11-29, asked when it should take effect: "Immediately (Recommended)"): published
- * AND in force 29/11/2026, from midnight Vietnam time, with no notice window and no announcement — the 2026-10-01,
- * 2026-10-07 and 2026-11-25 precedents. From that instant version 5 is the version in force (tosVersionInForce —
- * onboarding stamps '5', /terms and /md/terms headline version 5, and /terms' "not yet in force" line never renders);
- * /terms' change note and the /terms/v4 banner print their one-date variants on their own; <TosChangeNotice /> stays
- * unmounted in providers.tsx (legal-amendment.test.ts holds the mount to the flag); and scripts/notify-legal-amendment.ts
- * refuses to send a bell notice. Nothing forces a re-acceptance: an account stamped '4' keeps it, and is re-stamped only
- * if it onboards again (tosAcceptanceStamp).
- * ⛔ 2026-11-29 IS THE DAY IT IS MEANT TO SHIP, NOT YET A FACT: `published` must be the day it actually deploys
- * (Vietnam time). If that is another day, the deployer re-dates BOTH — to the same day, because it is immediate — here
- * AND in REGULATIONS_AMENDMENT (the same deploy), and PRIVACY_TEXT_PUBLISHED (privacy-updated.ts) with them, in the
- * commit that ships it, and runs the deploy with LEGAL_AMENDMENT_IMMEDIATE=<that day>; the deploy gate
- * (legal-amendment-gate.sh) refuses any other day and any deploy without that ack.
- * ⚠️ SINCE THE QUY CHẾ'S VERSION 8 (2026-11-30) REGULATIONS_AMENDMENT NO LONGER CARRIES THESE DATES: it moved on alone (the
- * Terms did not change — the version 8 note below). If this record has not shipped by the day version 8 deploys, they ship
- * together: re-date this record to that day too — and the Quy chế's version 7, which shipped with it, in legal-archive.ts
- * V6_SUPERSEDED_BY (a literal 29/11/2026 now, printed by Article 17 and the /regulations/v7 archive) — and one
- * LEGAL_AMENDMENT_IMMEDIATE=<that day> covers both records.
- * (Version 4 — the availability check withdrawn — held this record from 2026-11-25, and version 3 — App Store Guideline
- * 1.2, D8 — from 2026-10-07; their dates are literals in legal-archive.ts, TERMS_V3_SUPERSEDED_BY and
- * TERMS_V2_SUPERSEDED_BY, since the re-uses.)
+ * ⛔ IMMEDIATE, LIKE THE TERMS' VERSIONS 2 TO 5 — so instructed for this amendment (2026-12-01): published AND in force
+ * 01/12/2026, from midnight Vietnam time, with no notice window and no announcement. ⚠️ No owner answer on THIS amendment's
+ * timing is quoted here (the owner chose "immediate" for the earlier ones; the final call on this one is pending) — confirm
+ * it before the deploy, and if the owner wants the default instead, drop the flag and give it its 6 days (in force ≥
+ * published + 6) in BOTH records. From that instant version 6 is the version in force (tosVersionInForce — onboarding
+ * stamps '6', /terms and /md/terms headline version 6, and /terms' "not yet in force" line never renders); /terms' change
+ * note and the /terms/v5 banner print their one-date variants on their own; <TosChangeNotice /> stays unmounted in
+ * providers.tsx (legal-amendment.test.ts holds the mount to the flag); and scripts/notify-legal-amendment.ts refuses to send a
+ * bell notice. Nothing forces a re-acceptance: an account stamped '5' keeps it, and is re-stamped only if it onboards again
+ * (tosAcceptanceStamp).
+ * ⛔ 2026-12-01 IS THE DAY IT IS MEANT TO SHIP, NOT YET A FACT: `published` must be the day it actually deploys (Vietnam
+ * time). If that is another day, the deployer re-dates BOTH — to the same day, because it is immediate — here AND in
+ * REGULATIONS_AMENDMENT (the same deploy), and PRIVACY_TEXT_PUBLISHED (privacy-updated.ts) with them, in the commit that
+ * ships it, and runs the deploy with LEGAL_AMENDMENT_IMMEDIATE=<that day>; the deploy gate (legal-amendment-gate.sh)
+ * refuses any other day and any deploy without that ack. Unlike the Quy chế's same-day versions 9 to 11, this is a NEW day
+ * for both records, so the gate does see it.
+ * (Version 5 — the `related` section, which named eno.forum, withdrawn — held this record from 2026-11-29, version 4 — the
+ * availability check withdrawn — from 2026-11-25, and version 3 — App Store Guideline 1.2, D8 — from 2026-10-07; their dates
+ * are literals in legal-archive.ts, TERMS_V4_SUPERSEDED_BY, TERMS_V3_SUPERSEDED_BY and TERMS_V2_SUPERSEDED_BY, since the
+ * re-uses.)
  */
 export const LEGAL_AMENDMENT: LegalAmendment = {
-  published: '2026-11-29',
-  inForce: '2026-11-29',
-  // ⛔ OWNER, 2026-11-29 (asked when the removal of the eno.forum paragraph should take effect): "Immediately (Recommended)"
-  // — in force on the deploy day, no notice window, no announcement; the 2026-10-01, 2026-10-07 and 2026-11-25 precedents.
-  // The deploy runs with LEGAL_AMENDMENT_IMMEDIATE=2026-11-29. Scoped to THIS amendment — do not copy it forward.
+  published: '2026-12-01',
+  inForce: '2026-12-01',
+  // ⛔ THE TERMS' VERSION 6 ("Buy now"), immediate like versions 2 to 5 — in force on the deploy day, no notice window, no
+  // announcement; the owner's final word on THIS amendment's timing is pending (see above). The deploy runs with
+  // LEGAL_AMENDMENT_IMMEDIATE=2026-12-01. Scoped to THIS amendment — do not copy it forward.
   immediate: true,
 }
 
 /**
- * THE QUY CHẾ'S NEWEST AMENDMENT — VERSION 11 SINCE 2026-11-30 (the last ⛔ below). The record was first written for
+ * THE QUY CHẾ'S NEWEST AMENDMENT — VERSION 12 SINCE 2026-12-01 (the last ⛔ below). The record was first written for
  * THE QUY CHẾ'S VERSION 4 — a Quy chế-only amendment of Article 14: the home page shows only listings dealt on the
  * platform. Its default feed, its Outstanding businesses and per-category rails, and the For You rail wherever it
  * appears leave out listings whose button takes the user to another website (Article 3's linked listings and partner bookings) (src/lib/in-app-listing.ts —
@@ -148,7 +153,8 @@ export const LEGAL_AMENDMENT: LegalAmendment = {
  * versions 6 and 7 did not either. ⛔ It is tied here AGAIN for version 8, whose deploy changes that page ("Ads and
  * commission", the opening line), for version 9, which corrects the same section the same day, and for version 10, which
  * corrects it again the same day (Google's ads in the apps), and for version 11, which corrects it once more (the feeds'
- * native ad placements): one date to set; legal-copy.test.tsx holds the tie only while REGULATIONS_VERSION is '11'.
+ * native ad placements): one date to set. ⛔ NOT FOR VERSION 12, which does not change that page: RANKING_DISCLOSURE_UPDATED is
+ * version 11's day again, a literal (legal-copy.test.tsx holds the tie only while REGULATIONS_VERSION is '11').
  *
  * ⛔ IMMEDIATE — THE OWNER'S DECISION (2026-10-28, AskUserQuestion: "The marketplace rules (Quy chế, Article 14)
  * currently say no home-page listing is hidden … When should it take effect?" → "Immediately (Recommended)" — in force
@@ -217,19 +223,32 @@ export const LEGAL_AMENDMENT: LegalAmendment = {
  * /regulations/v10. The Terms do not change; /privacy (re-fingerprinted under the same PRIVACY_TEXT_PUBLISHED: the ad request
  * now waits for the ad's place to come near the screen), /legal/ranking and /advertising-policy move with it.
  * ⛔ IMMEDIATE, LIKE VERSIONS 8 TO 10 — so instructed for this ad round (2026-11-30); no separate owner answer on THIS
- * amendment's timing is quoted here — confirm it before the deploy. Scoped to version 11 — do not copy the flag forward.
- * ⛔ A SAME-DAY SUCCESSOR IS INVISIBLE TO THE DEPLOY GATE. The gate compares this record's dates and flag with the deployed
- * commit's; versions 8 to 10 already carried exactly these ('2026-11-30', immediate), so the gate reports version 11 "already
- * live" and passes on ANY day, with no ack — and so does PRIVACY_TEXT_PUBLISHED. If version 11 ships on any day but
- * 30/11/2026 (Vietnam), the deployer must re-date this record (both dates) and PRIVACY_TEXT_PUBLISHED to that day BY HAND,
- * in the commit that ships it, and run the deploy with LEGAL_AMENDMENT_IMMEDIATE=<that day> — nothing else will catch it.
+ * amendment's timing is quoted here — confirm it before the deploy. Version 11 shipped and took effect on 30/11/2026; those
+ * dates are literals in legal-archive.ts (V10_SUPERSEDED_BY) since the re-use below.
+ * (A same-day successor — versions 9 to 11 — was invisible to the deploy gate, which compares dates and flags, not versions.)
+ * ⛔ SINCE 2026-12-01 THIS RECORD IS VERSION 12, ON eno.vn ONLY (every new sentence is gated on IS_MARKETPLACE, like version
+ * 5's partner service; eno.forum's Article 17 says its text did not change): the operator's own "Buy now" service
+ * (src/lib/checkout/*) — Article 3's "no online ordering and no online payment function" gets "Buy now" as its only
+ * exception, and a new paragraph says what it is (partner shops' goods carrying the button; eno buys them from the partner
+ * shop on a signed-in buyer's behalf, in the buyer's name, phone and delivery address; the buyer pays the full displayed price
+ * in advance by VietQR bank transfer to ENO Company Limited with the order reference as the note; no service fee, delivery
+ * within Vietnam at eno's cost; eno calls to confirm, then orders; the shop delivers and answers for warranty and returns;
+ * out of stock, a price change or a cancellation before eno orders → a full refund, only to the paying account, within 7
+ * working days; an unpaid order lapses after 48 hours); Article 7's "creates no order … at any step" and Article 8's "collects
+ * no money from buyers" get the same exception. Its Article 17 entry (CHANGES_V12) says so; version 11 is archived at
+ * /regulations/v11. It ships in the same deploy as the Terms' version 6, so it carries LEGAL_AMENDMENT's own dates; /privacy
+ * moves with them. /legal/ranking and /advertising-policy do not change.
+ * ⛔ IMMEDIATE, LIKE VERSIONS 2 TO 11 — so instructed for this amendment (2026-12-01); no owner answer on THIS amendment's
+ * timing is quoted here (the owner chose "immediate" for the earlier ones; the final call on this one is pending) — confirm
+ * it before the deploy. A NEW day (2026-12-01, not version 11's 30/11), so the deploy gate DOES see it: the deploy must run
+ * on 01/12/2026 (Vietnam) with LEGAL_AMENDMENT_IMMEDIATE=2026-12-01 — one ack covers both records — or both records and
+ * PRIVACY_TEXT_PUBLISHED are re-dated to the deploy day first. Scoped to version 12 — do not copy the flag forward.
  */
 export const REGULATIONS_AMENDMENT: LegalAmendment = {
-  published: '2026-11-30',
-  inForce: '2026-11-30',
-  // ⛔ VERSION 11 (owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled"), on versions 8's to 10's day and
-  // immediate like them — in force on the deploy day, no notice window, no announcement.
-  // ⚠️ The gate sees no change from the deployed record (the ⛔ above): a later deploy day must be typed here by hand.
+  published: '2026-12-01',
+  inForce: '2026-12-01',
+  // ⛔ VERSION 12 ("Buy now", eno.vn only), in the same deploy as the Terms' version 6 and immediate like it — in force on
+  // the deploy day, no notice window, no announcement; the owner's final word on THIS amendment's timing is pending (above).
   // Scoped to THIS amendment — do not copy it forward.
   immediate: true,
 }

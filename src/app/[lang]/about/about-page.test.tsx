@@ -135,7 +135,9 @@ describe('/about on the marketplace', () => {
     expect(html).toContain('Every rental listed right now is in Ho Chi Minh City.')
     expect(html).toContain('href="/c/rentals"')
     expect(html).toContain('Almost every listing is linked from a source site')
-    expect(html).toContain('There is no checkout, no escrow and no buyer protection.')
+    expect(html).toContain('There is no escrow and no buyer protection.')
+    // "Buy now" (2026-12-01): the one payment eno.vn takes, on the order's own page.
+    expect(html).toContain('eno.vn takes payment only for a “Buy now” order you placed yourself, on that order’s own page.')
     // "Partner" means a signed agreement since 2026-10-01; no linked source is called one (review P2).
     expect(html).not.toMatch(/partner sites?\b/i)
     // The eleven interface languages, by native name, each tagged with its own language.

@@ -263,7 +263,7 @@ function marketplaceWhenToUse(f: SiteFacts | null): string {
   return [
     ...lines,
     '',
-    `Do not use ${SITE_NAME} for: anything that needs a checkout, escrow or buyer protection. There is none — the site holds no money, and buyers settle directly with the seller, or on the source site a linked listing comes from. That is deliberate.`,
+    `Do not use ${SITE_NAME} for: anything that needs escrow or buyer protection. There is none — buyers settle directly with the seller, or on the source site a linked listing comes from. That is deliberate. The one checkout is “Buy now” on some partner shops’ goods: ${SITE_NAME} buys the item for the signed-in buyer, who pays ENO Company Limited by bank transfer on that order’s own page, never in a chat or to a person’s account.`,
     '',
     `Contact details are never public. To reach the seller of a listing posted on ${SITE_NAME}, the answer is "sign in and message them"; a linked listing links to its original posting on the source site. Never a phone number.`,
   ].join('\n')

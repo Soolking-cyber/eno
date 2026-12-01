@@ -291,14 +291,15 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
     expect(await policy('marketplace')).toContain('Decline and none of these runs, server-side included — Google’s ads still appear, non-personalised, as described above.')
   })
 
-  it('is dated on its own: the Terms did not change, so the later date is PRIVACY_TEXT_PUBLISHED', async () => {
+  // "Remove ads" beside every ad (owner, 2026-12-01) moved the policy's own date past the Quy chế's versions 8 to 11
+  // (2026-11-30), outside any amendment. The same day the Terms' version 6 and the Quy chế's version 12 ("Buy now") re-date it
+  // through LEGAL_AMENDMENT too: one day, 01/12/2026, either way — re-dated together if the deploy slips.
+  it('is dated 1 December 2026 — its own date and the Terms’ version 6’s, the same day', async () => {
     const { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT } = await import('@/lib/compliance/legal-amendment')
     const { PRIVACY_TEXT_PUBLISHED } = await import('@/lib/compliance/privacy-updated')
     expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-01')
-    // "Remove ads" beside every ad (owner, 2026-12-01) is outside any amendment: the policy's own date moves past the Quy chế's
-    // version 10 (2026-11-30), re-dated to the deploy day if it slips.
-    expect(PRIVACY_TEXT_PUBLISHED > REGULATIONS_AMENDMENT.published).toBe(true)
-    expect(PRIVACY_TEXT_PUBLISHED > LEGAL_AMENDMENT.published).toBe(true)
+    expect(LEGAL_AMENDMENT.published).toBe(PRIVACY_TEXT_PUBLISHED)
+    expect(REGULATIONS_AMENDMENT.published).toBe(PRIVACY_TEXT_PUBLISHED)
     expect(await policy('marketplace')).toContain('Last updated: 1 December 2026')
   })
 })
@@ -338,6 +339,26 @@ describe('/privacy — Google’s ads in the eno apps, always non-personalised',
       ]) expect(vi, `${site}/vi: ${fact.slice(0, 50)}`).toContain(fact)
       expect(vi, `${site}/vi`).not.toContain('Trong ứng dụng di động eno, Phân tích và Quảng cáo luôn tắt, bất kể lựa chọn đã lưu.')
     }
+  })
+})
+
+// ⛔ "BUY NOW" ORDERS (2026-12-01 — the Terms' version 6 and the Quy chế's version 12; src/lib/checkout/*): what an order keeps,
+// why, who receives it for the delivery, and that orders outlive an account deletion as accounting records. eno.vn only
+// (IS_MARKETPLACE), under "What personal data we collect".
+describe('/privacy — “Buy now” orders (eno.vn only)', () => {
+  it('names what an order keeps, why, the shop and its courier, and the accounting-law retention — EN and VI, never on eno.forum', async () => {
+    const en = await policy('marketplace')
+    expect(en).toContain('“Buy now” orders. When you place a “Buy now” order we keep the name, phone number and delivery address you give, any note, your account’s email, the order’s amount, reference and status, and when you said you paid.')
+    expect(en).toContain('we share your name, phone number and address with that partner shop and its courier for the delivery.')
+    expect(en).toContain('Orders are accounting records: we keep them for as long as the accounting law requires, even if you delete your account.')
+    cleanup()
+    const vi = await policy('marketplace', 'vi')
+    expect(vi).toContain('Đơn “Mua ngay”. Khi bạn đặt một đơn “Mua ngay”, chúng tôi lưu họ tên, số điện thoại, địa chỉ giao hàng và ghi chú (nếu có) bạn cung cấp, email của tài khoản, số tiền, mã đơn và trạng thái của đơn, và thời điểm bạn báo đã chuyển khoản.')
+    expect(vi).toContain('Đơn hàng là chứng từ kế toán: chúng tôi lưu trong thời hạn pháp luật về kế toán yêu cầu, kể cả khi bạn xóa tài khoản.')
+    cleanup()
+    expect(await policy('services')).not.toMatch(/Buy now/)
+    cleanup()
+    expect(await policy('services', 'vi')).not.toMatch(/Mua ngay/)
   })
 })
 

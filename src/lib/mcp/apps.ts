@@ -20,8 +20,8 @@ import { SITE_NAME } from '@/lib/edition'
 
 export const UI_MIME = 'text/html;profile=mcp-app'
 /** Versioned so a changed page is a new URI (hosts cache by URI). */
-export const SEARCH_UI_URI = 'ui://eno/search-listings-v1.html'
-export const SHOP_UI_URI = 'ui://eno/shop-listings-v1.html'
+export const SEARCH_UI_URI = 'ui://eno/search-listings-v2.html'
+export const SHOP_UI_URI = 'ui://eno/shop-listings-v2.html'
 
 const SITE_ORIGIN = new URL(OAUTH_ISSUER).origin
 const storageOrigin = (() => {
@@ -30,7 +30,7 @@ const storageOrigin = (() => {
 const RESOURCE_DOMAINS = [SITE_ORIGIN, ...(storageOrigin && storageOrigin.startsWith('https://') ? [storageOrigin] : [])]
 
 const RESOURCES: Record<string, { name: string; description: string }> = {
-  [SEARCH_UI_URI]: { name: `${SITE_NAME} listing cards`, description: 'Shows search results and a listing as cards: photo, title, price in VND, place and a link to the listing page.' },
+  [SEARCH_UI_URI]: { name: `${SITE_NAME} listing cards`, description: 'Shows search results and a listing as cards: photo, title, price in VND, place, a link to the listing page and, for a partner shop\'s item, Buy now to eno.vn\'s checkout.' },
   [SHOP_UI_URI]: { name: `${SITE_NAME} shop listing cards`, description: 'Shows the shop\'s listings and one listing as cards: photo, title, price in VND, status and a link to the listing page.' },
 }
 
@@ -101,6 +101,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font-size:14px;line-height:1.
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
 .empty{color:var(--muted);padding:8px 0}
+.cell{display:flex;flex-direction:column;gap:6px}
+.buy{border:0;border-radius:var(--radius);background:var(--accent);color:#fff;font:inherit;font-weight:700;padding:8px 10px;cursor:pointer}
+.buy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -109,10 +112,10 @@ body{margin:0;background:var(--bg);color:var(--fg);font-size:14px;line-height:1.
 (function(){
   var CFG=${cfg};
   var lang='en';
-  var T={en:{n:function(k){return k===1?'1 listing':k+' listings'},none:'No listings found.',ad:'Ad',open:'Open on ',failed:'Could not load the listings.',
+  var T={en:{n:function(k){return k===1?'1 listing':k+' listings'},none:'No listings found.',ad:'Ad',open:'Open on ',failed:'Could not load the listings.',buy:'Buy now \u00b7 VietQR',
              per:{month:'month',night:'night',day:'day',week:'week',hour:'hour',year:'year',session:'session',lesson:'lesson',person:'person'},
              st:{sold:'Sold',hidden:'Hidden',expired:'Expired',stale:'Off the site'}},
-         vi:{n:function(k){return k+' tin đăng'},none:'Không tìm thấy tin nào.',ad:'Quảng cáo',open:'Mở trên ',failed:'Không tải được tin đăng.',
+         vi:{n:function(k){return k+' tin đăng'},none:'Không tìm thấy tin nào.',ad:'Quảng cáo',open:'Mở trên ',failed:'Không tải được tin đăng.',buy:'Mua ngay \u00b7 VietQR',
              per:{month:'tháng',night:'đêm',day:'ngày',week:'tuần',hour:'giờ',year:'năm',session:'buổi',lesson:'buổi học',person:'người'},
              st:{sold:'Đã bán',hidden:'Đã ẩn',expired:'Hết hạn',stale:'Không còn hiển thị'}}};
   var t=function(){return T[lang]||T.en};
@@ -155,7 +158,10 @@ body{margin:0;background:var(--bg);color:var(--fg);font-size:14px;line-height:1.
       if(tags.childNodes.length)b.appendChild(tags);
       card.appendChild(b);
       if(typeof it.url==='string'&&onSite(it.url)){card.title=t().open+CFG.siteName;card.addEventListener('click',function(){open(it.url)})}
-      grid.appendChild(card);
+      // "Buy now" (2026-12-01): a partner shop's item opens eno.vn's own checkout (buy_url) — the order and the VietQR are there.
+      var cell=el('div','cell');cell.appendChild(card);
+      if(typeof it.buy_url==='string'&&onSite(it.buy_url)){var buy=el('button','buy',t().buy);buy.type='button';buy.addEventListener('click',function(){open(it.buy_url)});cell.appendChild(buy)}
+      grid.appendChild(cell);
     });
     size();
   }

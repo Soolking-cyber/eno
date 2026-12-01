@@ -279,6 +279,10 @@ describe('/auth.md', () => {
       const body = await (await (await import('./agents/route')).GET()).text()
       expect(body).toContain('## Packages and registries')
       for (const t of ['https://www.npmjs.com/package/eno-vn-mcp', 'vn.eno/commerce', 'https://github.com/eno-vn/eno-agent-skills']) expect(body).toContain(t)
+      // "Buy now" (2026-12-01, eno.vn only): a partner shop's buy_url is the one checkout, paid on the order's own page.
+      expect(body).not.toContain('There is no checkout')
+      expect(body).toContain("The only checkout is a partner shop's `buy_url`")
+      expect(body).toContain("order's ENODH reference on that order's own page, never in a chat or to a person's account")
     } finally {
       vi.unstubAllEnvs()
       vi.resetModules()

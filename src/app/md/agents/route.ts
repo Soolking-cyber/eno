@@ -70,7 +70,7 @@ its own catalogue; this one describes its interfaces.
 - **A seller wants their stock on ${SITE_NAME}, kept current, promoted or measured**: use the Partner API or the same MCP
   server, \`${SITE_ORIGIN}/api/mcp\`, with that shop's credential (see "With a credential" below). Ads are priced and bought
   at \`${SITE_ORIGIN}${MCP_ADS_PATH}\`, the same server with the ad tools.
-- **Not for**: paying, holding money or contacting a seller outside the site. There is no checkout, and contact
+- **Not for**: paying, holding money or contacting a seller outside the site. ${IS_SERVICES ? 'There is no checkout' : 'The only checkout is a partner shop\'s `buy_url`'}, and contact
   details are exchanged in the in-app chat only (see Rules).
 
 ## Without a credential
@@ -155,7 +155,9 @@ real URLs instead of probing.
   needs to reach a seller, the answer is "sign in and message them", never a scraped number.
 - **Member-to-member deals have no checkout.** No escrow, no payment API, no order object between
   members${IS_SERVICES ? '; services the operator sells itself are the exception and are paid for on-site' : ''}. Buyers and sellers meet and
-  settle directly, deliberately. An agent cannot buy anything here on a user's behalf.
+  settle directly, deliberately. An agent cannot buy anything here on a user's behalf.${IS_SERVICES ? '' : ` A partner shop's item may
+  carry a \`buy_url\` ("Buy now"): there the signed-in person orders, and pays ENO Company Limited by bank transfer with the
+  order's ENODH reference on that order's own page, never in a chat or to a person's account.`}
 - **Write access is your own shop only.** There is no API that mutates another seller's listings,
   and ownership is re-checked server-side on every write.
 

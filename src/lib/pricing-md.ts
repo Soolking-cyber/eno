@@ -41,7 +41,7 @@ ${PARTNER_FEES.map((f) => `| ${f.listing} | ${f.rate} | ${f.on} | ${f.when} |`).
 
 ## What a buyer pays, and to whom
 
-- The operator collects no money from buyers for transactions on the platform, makes no payment on anyone’s behalf and holds no one’s money.
+- Apart from the money a buyer transfers for the “Buy now” service in Article 3 — used to buy those goods for the buyer, or refunded under Article 3 — the operator collects no money from buyers for transactions on the platform, makes no payment on anyone’s behalf and holds no one’s money.
 - Where a service on the platform is provided by a licensed third party, what the operator receives is a commission under its contract with that provider. The buyer pays the provider directly, by the method the provider publishes, not the platform.
 - The operator may earn a commission from some partners and linked shops when a buyer purchases through a link on the platform. The buyer does not pay that commission, and it does not change the price the buyer pays; links that can earn it are labelled “Ad”.
 

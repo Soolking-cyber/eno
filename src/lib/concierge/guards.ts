@@ -131,7 +131,7 @@ export const NOT_OFFERED_LINE = EN_LINES.notOffered
  */
 const plain = (s: string): string => fold(s.normalize('NFC')).replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 
-/** "Pay with Visa", "Visa card": the card network, which is a payment question — eno.vn takes no payments — not a visa. */
+/** "Pay with Visa", "Visa card": the card network, which is a payment question — eno.vn takes no card payments — not a visa. */
 const CARD = /\b(?:pay|pays|paying|paid|payment)\s+(?:by|with|via|using)\s+(?:a\s+)?visa\b|\baccepts?\s+visa\b|\bvisa\s+(?:card|cards|debit|credit)\b|\bvisa\s+(?:or|and)\s+master\s?card\b|\bmaster\s?card\s+(?:or|and)\s+visa\b/g
 
 /**
@@ -178,7 +178,8 @@ const PAY_ASKS: readonly RegExp[] = [
 
 /** For trip planning: eno.vn plans no trips (CLAUDE.md, the edition boundary) — and offers nothing in its place. */
 export const NO_TRIPS_LINE = EN_LINES.noTrips
-/** For a payment provider: eno.vn takes no payments at all (about/terms: people pay the seller directly). */
+/** For a payment provider: people pay the seller directly; eno.vn takes payment only for a "Buy now" order, by bank transfer on that
+ *  order's own page (about/terms; src/lib/checkout). No card, no wallet. */
 export const NO_PAYMENTS_LINE = EN_LINES.noPayments
 
 /**

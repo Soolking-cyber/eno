@@ -14,7 +14,7 @@ const LICENSED_VEHICLE_HIRE = ['car-rental', 'motorbike-rental']
 // #1 marketplace scam, so the warning must be read BEFORE the buyer contacts the
 // seller, not buried in the footer note. Copy is category-aware: vehicles get the
 // papers/chassis check, property & rentals get the visit-before-deposit rule.
-export function SafetyStrip({ categorySlug, subcategorySlug = null, action, protections, className, variant, job = false, quiet = false, flow = false }: { categorySlug: string; /** A job listing, whatever its category: the PDP's bottom note left every listingType 'job', so the ID line keys on the same fact (2026-11-06 review). */ job?: boolean; /**
+export function SafetyStrip({ categorySlug, subcategorySlug = null, action, protections, className, variant, job = false, quiet = false, flow = false, buyNow = false }: { categorySlug: string; /** A job listing, whatever its category: the PDP's bottom note left every listingType 'job', so the ID line keys on the same fact (2026-11-06 review). */ job?: boolean; /**
    * The listing's subcategory. Only VEHICLE HIRE inside `rentals` reads it (2026-10-01): a car or a
    * motorbike is not a home, so the housing lines ("meet the landlord or agent", "hold a place") are
    * swapped for vehicle ones, and a car or motorbike adds the driving-licence line. And Vehicles › Parts
@@ -39,6 +39,11 @@ export function SafetyStrip({ categorySlug, subcategorySlug = null, action, prot
    * every word of it shows), 4px between lines, the guide link the one accent, and the actions row on its own 44px line
    * over a hairline. The page passes the well's box (SHEET_WELL) and quiet Report/Block. Every class is `max-md:`.
    */ quiet?: boolean; /**
+   * ⛔ A "BUY NOW" LISTING (owner 2026-12-01, src/lib/checkout/eligibility.ts; the PDP passes `!!buyHref`). The buyer pays eno.vn
+   * in advance on the order's own page, so the goods line ("Meet in a public place, inspect, then pay") would be false there:
+   * the line says where the only payment eno takes happens instead. The page drops ProtectionsRow ("You pay the seller
+   * directly") beside it for the same reason.
+   */ buyNow?: boolean; /**
    * ⛔ THE GOODS SHEET'S COUNSEL WITHOUT THE BOX, BELOW md (owner-approved 2026-11-15 (build 7), cook r07 "item"; with `quiet`;
    * it reverses there r06's "one quiet tint panel" and the actions row's hairline). The page passes no well (COUNSEL_STRIP):
    * the advice is an ordinary section on the 12px text edge. The shield hangs on that edge (20px, ink), the statements run
@@ -113,6 +118,12 @@ export function SafetyStrip({ categorySlug, subcategorySlug = null, action, prot
     ? tr(
         "Book only on the operator's own website; eno never takes payment or a deposit for these tickets, and cannot refund one.",
         'Chỉ đặt vé trên website chính thức của nhà cung cấp; eno không bao giờ nhận thanh toán hay tiền cọc cho các vé này, và không thể hoàn tiền.',
+      )
+    // "Buy now" (the prop's note): paid to eno.vn, only on the order's own page, never in a chat or to a person.
+    : buyNow
+    ? tr(
+        "Pay for Buy now only on the page of an order you placed, at eno.vn/orders, to ENO Company Limited with the ENODH reference; never in a chat or to a person's account.",
+        'Chỉ thanh toán đơn Mua ngay do chính bạn đặt, trên trang đơn hàng tại eno.vn/orders, vào tài khoản Công ty TNHH ENO với mã ENODH; không bao giờ qua tin nhắn hay vào tài khoản cá nhân.',
       )
     :
     // ⛔ AN EMPLOYER'S OWN JOB POST IS NOT A SALE (owner, 2026-10-01: "tailored to post for job hiring").

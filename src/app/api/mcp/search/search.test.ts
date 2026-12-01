@@ -149,6 +149,24 @@ describe('search_listings', { timeout: 20_000 }, () => {
     expect(row.url).toMatch(/\/listings\/l1$/)
   })
 
+  it('"Buy now" (2026-12-01): a listed partner shop\'s goods carry buy_url to eno.vn\'s own checkout; every other row null', async () => {
+    vi.stubEnv('ADS_BANK_ACCOUNT', '0000000000')
+    vi.stubEnv('ADS_BANK_ACCOUNT_NAME', 'CONG TY TNHH ENO')
+    const SHOP = { ...CARD, id: 'l2', sellerId: 'cmwgyb5m10000rjq4xxjkwwaz', listingType: 'sell', price: 9_990_000, priceUnit: '', currency: '₫', category: { slug: 'electronics' }, subcategorySlug: null, affiliateUrl: null }
+    h.feedRows = [CARD, SHOP, { ...SHOP, id: 'l3', price: 120_000 }]
+    h.feedTotal = 3
+    const r = await call('search_listings', { q: 'iphone' })
+    const [rental, item, cheap] = r.body.result.structuredContent.listings
+    expect(rental.buy_url).toBeNull()
+    expect(item.buy_url).toMatch(/^https:\/\/[^/]+\/buy\/l2\?src=mcp$/)
+    expect(cheap.buy_url).toBeNull()
+    expect(item).not.toHaveProperty('sellerId')
+    vi.stubEnv('ADS_BANK_ACCOUNT', '')
+    const off = await call('search_listings', { q: 'iphone' })
+    expect(off.body.result.structuredContent.listings[1].buy_url).toBeNull()
+    vi.unstubAllEnvs()
+  })
+
   it('⛔ no commission listing reaches the MCP server (owner 2026-12-01); the site\'s own doors still get it, flagged', async () => {
     h.feedRows = [{ ...CARD, id: 'ad', isSponsored: true }, CARD]
     h.feedTotal = 2

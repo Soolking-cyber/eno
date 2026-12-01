@@ -88,6 +88,8 @@ import { AffiliateBooking, AffiliateCtaRepeat } from '@/components/marketplace/a
 import { ImportProvenance } from '@/components/marketplace/import-provenance'
 import { GoplusRoomLink } from '@/components/marketplace/goplus-room-link'
 import { isEnoRunPartner } from '@/lib/eno-run-partners'
+import { buyNowEligible, buyNowPath } from '@/lib/checkout/eligibility'
+import { bankConfig } from '@/lib/ads/bank-config'
 import { goplusRoomPageUrl, goplusTitleNamesAptType, isGoplusTemplateDescription } from '@/lib/goplus-listing'
 import { blvckIntroSentences } from '@/lib/blvck-listing'
 import { factSeparators, headingNamesEmployer, periodRestatedByUnit, roleOnlyHeading } from '@/lib/pdp-repeat-rows'
@@ -598,6 +600,12 @@ export default async function ListingPage({ params }: Props) {
   // An eno-run partner's listing (a pinned pair, src/lib/eno-run-partners.ts — owner 2026-11-14) mounts the same staff-only
   // link: its purchase link is asked for by the signed-in viewer, never carried by this cached page.
   const staffPurchaseLink = isEnoRunPartner({ id: rawListing.sellerId, ownerId: rawListing.seller.ownerId, officialPartner: rawListing.seller.officialPartner })
+  // "Buy now" (owner 2026-12-01: "vietqr checkout for partner products not rentals"; src/lib/checkout/eligibility.ts): a
+  // partner shop's physical goods, live and priced in đồng, while eno's receiving account is configured. The block then leads
+  // with Buy now (ContactComposer `buyHref`), which opens the checkout.
+  const buyHref = buyNowEligible({ sellerId: rawListing.sellerId, listingType: rawListing.listingType, verified: rawListing.verified, status: rawListing.status, price: listing.price, currency: listing.currency, categorySlug: rawListing.category.slug, affiliateUrl: listing.affiliateUrl }) && bankConfig()
+    ? buyNowPath(listing.id)
+    : undefined
   const provenance = importProvenance({
     sellerId: listing.sellerId,
     sellerName: listing.seller.name,
@@ -2023,6 +2031,7 @@ export default async function ListingPage({ params }: Props) {
                       intent={isTripProduct ? 'plan' : 'buy'}
                       /* A partner shares no number (phoneForSeller) — the footnote must not offer one. */
                       sellerIsPartner={listing.seller.officialPartner}
+                      buyHref={buyHref}
                       pinned={pinned}
                       /* The goods tier is the button alone below md; its line is the seller band's last line (`tierLine`, build 7). */
                       lineInPage={tierLineInPage}
@@ -2162,7 +2171,10 @@ export default async function ListingPage({ params }: Props) {
                   subcategorySlug={rawListing.subcategorySlug}
                   job={listing.listingType === 'job'}
                   variant={affiliateUrl ? (isJob ? 'affiliate-job' : isBooking ? 'affiliate' : listing.listingType === 'rent' ? 'affiliate-rental' : 'affiliate-purchase') : undefined}
-                  protections={affiliateUrl ? undefined : <ProtectionsRow inline shortLabel={rentalSheet || goodsSheet} accent={goodsSheet} />}
+                  /* "Buy now" (2026-12-01): paid to eno.vn on the order's page, so the strip says so and the row's "You pay the
+                     seller directly" is withheld, as on a partner listing above. */
+                  buyNow={!!buyHref}
+                  protections={affiliateUrl || buyHref ? undefined : <ProtectionsRow inline shortLabel={rentalSheet || goodsSheet} accent={goodsSheet} />}
                   action={
                     // REPORT AND BLOCK, side by side, on every listing (App Store 1.2 — Apple's 2026-10-28 rejection found
                     // Report without Block). Block names the SHOP and this listing; a shop nobody blockable runs (imported,

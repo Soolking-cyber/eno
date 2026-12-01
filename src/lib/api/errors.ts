@@ -95,6 +95,15 @@ export type NicheApiErrorCode =
   | 'creative_ads_not_open'
   | 'target_refused'
   | 'order_closed'
+  // "Buy now" orders for partner shops' goods paid by VietQR (2026-12-01, src/lib/checkout + /api/buy, /api/admin/orders): the
+  // listing cannot be bought now; its price moved since the checkout page showed it (+ `amount_vnd`); the buyer holds too
+  // many unpaid orders; an admin step needs its note (payer's name, store order no., reason, refund reference); the order
+  // is not in a state that step starts from
+  | 'not_buyable'
+  | 'price_changed'
+  | 'too_many_open'
+  | 'note_required'
+  | 'bad_transition'
   // eno Classroom (2026-10-25, src/lib/classroom + /api/classroom): the teacher's avatar, seats and invites, a learner's
   // join and consents, the practice session and its limits (week/day/test refusals also carry `nextAt`)
   | 'already_enrolled'
@@ -714,6 +723,11 @@ const ALL = [
   'creative_ads_not_open',
   'target_refused',
   'order_closed',
+  'not_buyable',
+  'price_changed',
+  'too_many_open',
+  'note_required',
+  'bad_transition',
   'already_enrolled',
   'assent_required',
   'audio_invalid',

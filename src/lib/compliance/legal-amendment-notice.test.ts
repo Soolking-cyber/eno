@@ -59,15 +59,15 @@ describe('the amendment notice to registered users', () => {
     expect(all).not.toMatch(/eno\.(vn|forum)|visa|itinerar|PayPal/i)
   })
 
-  // The Quy chế's versions 8 to 11 (all 2026-11-30, Google AdSense, then Google's ads for every website visitor, then in the
-  // eno apps too, then the feeds' native ad placements) are Quy chế-only amendments: the bell reads the Terms' record, so its id prefix stays on the Terms'
-  // version 5, and nothing about any of them is ever announced (immediate, too).
+  // The Quy chế's versions 8 to 11 (all 2026-11-30) were Quy chế-only amendments: the bell reads the Terms' record, whose id
+  // prefix stayed on the Terms' version 5. The Terms' version 6 and the Quy chế's version 12 ("Buy now", 2026-12-01) share one
+  // deploy, so the two records carry one day — and nothing about either is ever announced (immediate).
   it('derives one id per account per amendment', async () => {
     expect(AMENDMENT_NOTICE_ID_PREFIX).toBe(`legal-amendment-${LEGAL_AMENDMENT.published}-`)
-    expect(AMENDMENT_NOTICE_ID_PREFIX).toBe('legal-amendment-2026-11-29-')
+    expect(AMENDMENT_NOTICE_ID_PREFIX).toBe('legal-amendment-2026-12-01-')
     const { REGULATIONS_AMENDMENT } = await import('./legal-amendment')
     expect(REGULATIONS_AMENDMENT.immediate).toBe(true)
-    expect(AMENDMENT_NOTICE_ID_PREFIX).not.toContain(REGULATIONS_AMENDMENT.published)
+    expect(REGULATIONS_AMENDMENT.published).toBe(LEGAL_AMENDMENT.published)
   })
 
   it('derives the id prefix from a publication date, so a retraction can name an earlier batch', () => {
@@ -86,11 +86,11 @@ describe('the amendment notice to registered users', () => {
 
   // ⛔ Owner, 2026-10-07: "Immediately (Recommended)" — the Terms' version 3 is immediate: in force on its
   // publication day, no window, no announcement, so no bell notice at any instant (its window was 07/10–12/10).
-  // ⛔ …and so was the Terms' version 4 (owner, 2026-11-25: "update legal pages no need to warn users"), and so is version 5
-  // (owner, 2026-11-29, asked: "Immediately (Recommended)").
-  it('is never sendable for the Terms’ version 5 — immediate, there is no window and nothing to announce', () => {
+  // ⛔ …and so was the Terms' version 4 (owner, 2026-11-25: "update legal pages no need to warn users"), and version 5
+  // (owner, 2026-11-29, asked: "Immediately (Recommended)"), and so is version 6 ("Buy now", 2026-12-01 — immediate like them).
+  it('is never sendable for the Terms’ version 6 — immediate, there is no window and nothing to announce', () => {
     expect(LEGAL_AMENDMENT.immediate).toBe(true)
-    for (const at of ['2026-11-28T23:59:59+07:00', '2026-11-29T00:00:00+07:00', '2026-11-29T18:00:00+07:00', '2026-12-04T23:59:59+07:00', '2026-12-05T00:00:00+07:00']) {
+    for (const at of ['2026-11-30T23:59:59+07:00', '2026-12-01T00:00:00+07:00', '2026-12-01T18:00:00+07:00', '2026-12-06T23:59:59+07:00', '2026-12-07T00:00:00+07:00']) {
       const r = noticeSendable(new Date(at))
       expect(r.ok, at).toBe(false)
       expect(r.ok ? '' : r.reason).toContain('nothing to announce')

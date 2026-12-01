@@ -19,7 +19,7 @@ import { PROVIDER_OF_RECORD } from '@/lib/visa-provider'
 import { ADVERTISING_LAW, LEGAL_BASIS } from '@/lib/compliance/legal-basis'
 import { FEED_DIVERSITY_WINDOW } from '@/lib/feed-diversity'
 import { PROHIBITED_AMENDED, PROHIBITED_AMENDMENT, REGULATIONS_AMENDED, REGULATIONS_AMENDMENT } from '@/lib/compliance/legal-amendment'
-import { V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V2_SUPERSEDED, V3, V3_PATHS, V3_SUPERSEDED, V4, V4_PATHS, V4_SUPERSEDED, V5, V5_PATHS, V5_SUPERSEDED, V6, V6_PATHS, V6_SUPERSEDED, V7, V7_PATHS, V7_SUPERSEDED, V8, V8_PATHS, V8_SUPERSEDED, V9, V9_PATHS, V9_SUPERSEDED, V10, V10_PATHS, V10_SUPERSEDED, archivedPath } from '@/lib/compliance/legal-archive'
+import { V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V2_SUPERSEDED, V3, V3_PATHS, V3_SUPERSEDED, V4, V4_PATHS, V4_SUPERSEDED, V5, V5_PATHS, V5_SUPERSEDED, V6, V6_PATHS, V6_SUPERSEDED, V7, V7_PATHS, V7_SUPERSEDED, V8, V8_PATHS, V8_SUPERSEDED, V9, V9_PATHS, V9_SUPERSEDED, V10, V10_PATHS, V10_SUPERSEDED, V11, V11_PATHS, V11_SUPERSEDED, archivedPath } from '@/lib/compliance/legal-archive'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 /**
@@ -51,10 +51,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
  * editions, a Quy chế-only amendment), version 9 (30/11/2026, the same day — Article 14: Google's ads shown to every
  * visitor, personalised only with Advertising consent, both editions, Quy chế-only), version 10 (30/11/2026, the same day
  * again — Article 14: Google's ads also in the eno apps from iOS 1.4 and Android 1.0.6, always non-personalised there, both
- * editions, Quy chế-only) and version 11 (2026-11-30, the same day once more — Article 14: the feeds' native ad placements,
- * both editions, Quy chế-only), all `immediate` too. Version 11's dates are REGULATIONS_AMENDMENT's (META directly, its
- * Article 17 entry through legal-archive.ts V10_SUPERSEDED); version 10's, 9's, 8's, 7's, 6's, 5's and 4's are literals now
- * (V9_SUPERSEDED, V8_SUPERSEDED, V7_SUPERSEDED, V6_SUPERSEDED, V5_SUPERSEDED, V4_SUPERSEDED, V3_SUPERSEDED).
+ * editions, Quy chế-only) and version 11 (30/11/2026, the same day once more — Article 14: the feeds' native ad placements,
+ * both editions, Quy chế-only), all `immediate` too.
+ * ⚠️ AND ONCE IN 2026-12: version 12 (2026-12-01 — Articles 1, 3, 6, 7 and 8: the operator's own "Buy now" service for partner
+ * shops' goods, eno.vn ONLY — every new sentence gated on IS_MARKETPLACE like version 5's partner service — in the same
+ * deploy as the Terms' version 6), `immediate` too. Version 12's dates are REGULATIONS_AMENDMENT's (META directly, its
+ * Article 17 entry through legal-archive.ts V11_SUPERSEDED); version 11's, 10's, 9's, 8's, 7's, 6's, 5's and 4's are literals
+ * now (V10_SUPERSEDED, V9_SUPERSEDED, V8_SUPERSEDED, V7_SUPERSEDED, V6_SUPERSEDED, V5_SUPERSEDED, V4_SUPERSEDED, V3_SUPERSEDED).
  * By default `published` = the real deploy day and in force ≥ 6 calendar days later, because the 5-day
  * notice (Article 15) does not count the publication day; Article 15 still promises that notice for
  * every future amendment.
@@ -151,8 +154,8 @@ const INTRO: Para = {
 // the Quy chế's own; TOS_VERSION is the Terms' (it reads '3' since the Terms' own, Terms-only version 3 of
 // 2026-10-07 — the same number, a different amendment).
 // The version line names the document as the H1 does (Seobility, crawl 10: the H1's "Operating" was in no text — 2026-11-26).
-// ⛔ THE ARTICLES' TABLES ARE NOT TOUCHED FOR SEOBILITY: their repeated deadline/fee cells are binding text (of versions 6 to 10
-// then, version 11 now), and merging rows is an amendment (Article 17's notice), not a presentation change (commit gate 2026-11-26).
+// ⛔ THE ARTICLES' TABLES ARE NOT TOUCHED FOR SEOBILITY: their repeated deadline/fee cells are binding text (of versions 6 to 11
+// then, version 12 now), and merging rows is an amendment (Article 17's notice), not a presentation change (commit gate 2026-11-26).
 const META: Para = REGULATIONS_AMENDMENT.immediate
   ? {
       vi: `Quy chế hoạt động, phiên bản ${REGULATIONS_VERSION}, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi} (xem Điều 17). Phiên bản trước được lưu tại ${archivedPath('regulations', REGULATIONS_PREVIOUS_VERSION)}. Bản tiếng Việt là bản có giá trị pháp lý; bản tiếng Anh là bản dịch tham khảo. Mọi sửa đổi được công bố trên sàn ít nhất 5 ngày trước ngày có hiệu lực.`,
@@ -447,6 +450,41 @@ const CHANGES_V11: Para[] = [
   },
 ]
 
+/**
+ * VERSION 12's entry (2026-12-01 — the operator's own "Buy now" service, src/lib/checkout/*: partner shops' goods carrying the
+ * button, bought by eno for a signed-in buyer who pays the full price in advance by bank transfer to the operator). Same rule as
+ * the lists above: one item per substantive edit, saying what the text now says and what it said before. ⛔ eno.vn ONLY, like
+ * version 5's: "Buy now" is a marketplace feature (src/lib/checkout/eligibility.ts — eno.vn's partner shops), every sentence
+ * of version 12 is gated on IS_MARKETPLACE, and eno.forum's Article 17 says its text did not change. The company's name comes
+ * from COMPANY (this page types none): on eno.vn it is Công ty TNHH ENO / ENO Company Limited.
+ */
+const CHANGES_V12: Para[] = [
+  {
+    vi: 'sửa đổi câu đầu tiên của đoạn thứ hai tại Điều 3: sàn không có chức năng đặt hàng trực tuyến và không có chức năng thanh toán trực tuyến giữa người mua và người bán; dịch vụ “Mua ngay” của đơn vị vận hành là ngoại lệ duy nhất (trước đây ghi là sàn không có chức năng đặt hàng trực tuyến và không có chức năng thanh toán trực tuyến giữa người mua và người bán, không có ngoại lệ)',
+    en: 'amend the first sentence of the second paragraph of Article 3: the platform has no online ordering function and no online payment function between buyer and seller, the operator’s own “Buy now” service being the only exception (it previously said that the platform has no online ordering function and no online payment function between buyer and seller, with no exception)',
+  },
+  {
+    vi: `bổ sung tại Điều 3 đoạn về dịch vụ “Mua ngay”: với hàng hoá của các cửa hàng đối tác được gắn nút “Mua ngay”, đơn vị vận hành nhận yêu cầu mua của người mua đã đăng nhập và mua hàng hoá đó từ cửa hàng đối tác thay cho người mua, theo họ tên, số điện thoại và địa chỉ giao hàng do người mua cung cấp; người mua thanh toán trước toàn bộ giá hiển thị cho đơn vị vận hành bằng chuyển khoản ngân hàng qua mã VietQR, vào tài khoản của ${COMPANY.name}, với nội dung chuyển khoản là mã đơn hàng; đơn vị vận hành không thu phí dịch vụ và chịu phí giao hàng trong lãnh thổ Việt Nam; sau khi nhận được tiền, đơn vị vận hành liên hệ người mua để xác nhận rồi đặt mua tại cửa hàng đối tác; cửa hàng đối tác giao hàng và chịu trách nhiệm bảo hành, đổi trả theo chính sách của mình; nếu cửa hàng đối tác hết hàng hoặc thay đổi giá trước khi đơn vị vận hành đặt mua, hoặc người mua huỷ đơn trước thời điểm đó, đơn vị vận hành hoàn lại toàn bộ số tiền đã nhận, chỉ vào tài khoản đã chuyển tiền, trong vòng 7 ngày làm việc; đơn hàng chưa được thanh toán tự hết hạn sau 48 giờ`,
+    en: `add to Article 3 the paragraph on the “Buy now” service: for goods of partner shops that carry a “Buy now” button, the operator takes the purchase request of a signed-in buyer and buys those goods from the partner shop on the buyer’s behalf, in the name, phone number and delivery address the buyer gives; the buyer pays the full displayed price to the operator in advance by bank transfer through a VietQR code, into the account of ${COMPANY.nameEn}, with the order reference as the transfer note; the operator charges no service fee and bears delivery within Vietnam; once the money has arrived, the operator contacts the buyer to confirm, then orders from the partner shop; the partner shop delivers and is responsible for warranty, exchange and returns under its own policy; if the partner shop is out of stock or changes its price before the operator orders, or the buyer cancels before then, the operator refunds the whole amount received, only to the account it came from, within 7 working days; an order that is not paid lapses after 48 hours`,
+  },
+  {
+    vi: 'sửa đổi đoạn về việc sàn không phát sinh đơn hàng tại Điều 7: sàn không phát sinh đơn hàng, không xác nhận đơn hàng, không xuất hoá đơn thay người bán và không xử lý thanh toán giữa người mua và người bán ở bất kỳ bước nào, ngoài dịch vụ “Mua ngay” tại Điều 3, trong đó đơn vị vận hành là bên đặt mua thay cho người mua (trước đây ghi như vậy mà không có ngoại lệ này)',
+    en: 'amend the paragraph of Article 7 on orders: the platform creates no order, confirms no order, issues no invoice on a seller’s behalf and processes no payment between buyer and seller at any step, other than the “Buy now” service in Article 3, where the operator is the party that orders on the buyer’s behalf (it previously said so with no such exception)',
+  },
+  {
+    vi: 'sửa đổi đoạn đầu tiên của Điều 8: ngoài khoản tiền người mua chuyển cho dịch vụ “Mua ngay” tại Điều 3 — dùng để mua hàng hoá đó cho người mua, hoặc được hoàn lại theo Điều 3 — đơn vị vận hành không thu tiền của người mua cho các giao dịch trên sàn, không thanh toán hộ và không giữ tiền của bất kỳ bên nào (trước đây ghi là đơn vị vận hành không thu tiền của người mua cho các giao dịch trên sàn, không thanh toán hộ và không giữ tiền của bất kỳ bên nào, không có ngoại lệ)',
+    en: 'amend the first paragraph of Article 8: apart from the money a buyer transfers for the “Buy now” service in Article 3 — used to buy those goods for the buyer, or refunded under Article 3 — the operator collects no money from buyers for transactions on the platform, makes no payment on anyone’s behalf and holds no one’s money (it previously said that the operator collects no money from buyers for transactions on the platform, makes no payment on anyone’s behalf and holds no one’s money, with no exception)',
+  },
+  {
+    vi: 'sửa đổi câu cuối của đoạn đầu tiên tại Điều 1: đơn vị vận hành sàn không phải là một bên của bất kỳ giao dịch nào giữa người mua và người bán, ngoài dịch vụ “Mua ngay” tại Điều 3, trong đó đơn vị vận hành là bên đặt mua thay cho người mua (trước đây không có ngoại lệ này)',
+    en: 'amend the last sentence of the first paragraph of Article 1: the platform operator is not a party to any transaction between a buyer and a seller, other than the “Buy now” service in Article 3, where the operator is the party that orders on the buyer’s behalf (it previously had no such exception)',
+  },
+  {
+    vi: 'sửa đổi đoạn về giao dịch an toàn tại Điều 6: ngoài đơn “Mua ngay” tại Điều 3, việc thanh toán và bàn giao diễn ra ngoài sàn (trước đây ghi là việc thanh toán và bàn giao diễn ra ngoài sàn, không có ngoại lệ)',
+    en: 'amend the safe-dealing paragraph of Article 6: apart from a “Buy now” order (Article 3), payment and handover happen off the platform (it previously said that payment and handover happen off the platform, with no exception)',
+  },
+]
+
 const numbered = (changes: Para[], lang: 'vi' | 'en') => changes.map((c, i) => `(${i + 1}) ${c[lang]}`).join('; ')
 
 const ARTICLES: Article[] = [
@@ -463,8 +501,8 @@ const ARTICLES: Article[] = [
       {
         // ⚠️ "SELLERS POST THEIR OWN LISTINGS" ALONE WAS FALSE OF MOST OF THE SHELF (2026-10-01): the
         // linked listings eno imports (src/lib/site-facts.ts counts them) are posted by nobody here.
-        vi: `${S} là sàn trung gian. ${IS_MARKETPLACE ? 'Tin đăng trên sàn gồm ba loại: tin do người bán tự đăng, người bán tự chịu trách nhiệm về tin đăng của mình; tin do đơn vị vận hành đăng thay mặt đối tác dịch vụ theo thoả thuận đã ký (Điều 3); và tin đăng liên kết do đơn vị vận hành đưa về từ trang nguồn theo Điều 3.' : 'Tin đăng trên sàn gồm tin do người bán tự đăng — người bán tự chịu trách nhiệm về tin đăng của mình — và tin đăng liên kết do đơn vị vận hành đưa về từ trang nguồn theo Điều 3.'} Người mua và người bán liên hệ, thương lượng và hoàn tất giao dịch trực tiếp với nhau, trên sàn hoặc trên trang nguồn${IS_MARKETPLACE ? '; với tin thuộc dịch vụ đối tác tại Điều 3, đơn vị vận hành có thể trao đổi ban đầu với người mua, người thuê thay mặt đối tác dịch vụ' : ''}. Đơn vị vận hành sàn không phải là một bên của bất kỳ giao dịch nào giữa người mua và người bán.`,
-        en: `${S} is an intermediary platform. ${IS_MARKETPLACE ? 'Its listings are of three kinds: listings posted by sellers themselves, each seller being responsible for its own; listings the operator posts on behalf of a service partner under a signed agreement (Article 3); and linked listings that the operator brings in from a source site under Article 3.' : 'Its listings are either posted by sellers themselves — each seller being responsible for its own listings — or linked listings that the operator brings in from a source site under Article 3.'} Buyers and sellers contact each other, negotiate and complete the transaction directly, on the platform or on the source site${IS_MARKETPLACE ? '; for a listing under the partner service in Article 3, the operator may handle first enquiries on the service partner’s behalf' : ''}. The platform operator is not a party to any transaction between a buyer and a seller.`,
+        vi: `${S} là sàn trung gian. ${IS_MARKETPLACE ? 'Tin đăng trên sàn gồm ba loại: tin do người bán tự đăng, người bán tự chịu trách nhiệm về tin đăng của mình; tin do đơn vị vận hành đăng thay mặt đối tác dịch vụ theo thoả thuận đã ký (Điều 3); và tin đăng liên kết do đơn vị vận hành đưa về từ trang nguồn theo Điều 3.' : 'Tin đăng trên sàn gồm tin do người bán tự đăng — người bán tự chịu trách nhiệm về tin đăng của mình — và tin đăng liên kết do đơn vị vận hành đưa về từ trang nguồn theo Điều 3.'} Người mua và người bán liên hệ, thương lượng và hoàn tất giao dịch trực tiếp với nhau, trên sàn hoặc trên trang nguồn${IS_MARKETPLACE ? '; với tin thuộc dịch vụ đối tác tại Điều 3, đơn vị vận hành có thể trao đổi ban đầu với người mua, người thuê thay mặt đối tác dịch vụ' : ''}. Đơn vị vận hành sàn không phải là một bên của bất kỳ giao dịch nào giữa người mua và người bán${IS_MARKETPLACE ? ', ngoài dịch vụ “Mua ngay” tại Điều 3, trong đó đơn vị vận hành là bên đặt mua thay cho người mua' : ''}.`,
+        en: `${S} is an intermediary platform. ${IS_MARKETPLACE ? 'Its listings are of three kinds: listings posted by sellers themselves, each seller being responsible for its own; listings the operator posts on behalf of a service partner under a signed agreement (Article 3); and linked listings that the operator brings in from a source site under Article 3.' : 'Its listings are either posted by sellers themselves — each seller being responsible for its own listings — or linked listings that the operator brings in from a source site under Article 3.'} Buyers and sellers contact each other, negotiate and complete the transaction directly, on the platform or on the source site${IS_MARKETPLACE ? '; for a listing under the partner service in Article 3, the operator may handle first enquiries on the service partner’s behalf' : ''}. The platform operator is not a party to any transaction between a buyer and a seller${IS_MARKETPLACE ? ', other than the “Buy now” service in Article 3, where the operator is the party that orders on the buyer’s behalf' : ''}.`,
       },
       {
         vi: `Người sử dụng phải từ đủ 18 tuổi trở lên, cung cấp thông tin trung thực và tuân thủ pháp luật Việt Nam cùng Quy chế này. Việc đăng ký tài khoản hoặc tiếp tục sử dụng ${S} được hiểu là người sử dụng đã đọc, hiểu và chấp nhận Quy chế.`,
@@ -558,9 +596,24 @@ const ARTICLES: Article[] = [
         en: `${S} provides an environment where organisations and individuals post listings offering goods and services for sale or rent, and where buyers search those listings and contact sellers${IS_MARKETPLACE ? ' (or the operator on a service partner’s behalf)' : ''} directly through the platform’s messaging — or, for a linked listing, on its source site. The main categories are housing, jobs, vehicles, secondhand goods and services for foreigners living in Vietnam.`,
       },
       {
-        vi: `Sàn KHÔNG có chức năng đặt hàng trực tuyến và KHÔNG có chức năng thanh toán trực tuyến giữa người mua và người bán. Sàn không giữ tiền ký quỹ (tạm giữ) của bất kỳ bên nào, không nhận đặt cọc thay người bán, không vận chuyển và không giao nhận hàng hoá. Giá hiển thị trên tin đăng là giá chào bán do người bán tự công bố; việc chốt giá, thanh toán và bàn giao do hai bên tự thoả thuận và tự thực hiện ngoài sàn — với tin đăng liên kết, việc đặt hàng và thanh toán (nếu có) diễn ra trên trang nguồn.`,
-        en: `The platform has NO online ordering function and NO online payment function between buyer and seller. It holds no escrow for anyone, takes no deposit on a seller’s behalf, and does not ship or deliver goods. A listed price is the seller’s own published asking price; agreeing the price, paying and handing over are arranged and carried out by the two parties themselves, off the platform — for a linked listing, any ordering and payment happen on the source site.`,
+        // ⛔ VERSION 12 (2026-12-01): the first sentence's "Buy now" exception is eno.vn's only (IS_MARKETPLACE, like the
+        // partner-service clauses); version 11's wording is at /regulations/v11 and the edit in Article 17 (CHANGES_V12 (1)).
+        vi: `Sàn KHÔNG có chức năng đặt hàng trực tuyến và KHÔNG có chức năng thanh toán trực tuyến giữa người mua và người bán${IS_MARKETPLACE ? '; dịch vụ “Mua ngay” của đơn vị vận hành tại đoạn dưới đây là ngoại lệ duy nhất' : ''}. Sàn không giữ tiền ký quỹ (tạm giữ) của bất kỳ bên nào, không nhận đặt cọc thay người bán, không vận chuyển và không giao nhận hàng hoá. Giá hiển thị trên tin đăng là giá chào bán do người bán tự công bố; việc chốt giá, thanh toán và bàn giao do hai bên tự thoả thuận và tự thực hiện ngoài sàn — với tin đăng liên kết, việc đặt hàng và thanh toán (nếu có) diễn ra trên trang nguồn.`,
+        en: `The platform has NO online ordering function and NO online payment function between buyer and seller${IS_MARKETPLACE ? '; the operator’s own “Buy now” service in the paragraph below is the only exception' : ''}. It holds no escrow for anyone, takes no deposit on a seller’s behalf, and does not ship or deliver goods. A listed price is the seller’s own published asking price; agreeing the price, paying and handing over are arranged and carried out by the two parties themselves, off the platform — for a linked listing, any ordering and payment happen on the source site.`,
       },
+      ...(IS_MARKETPLACE
+        ? [
+            {
+              // ⛔ VERSION 12 (2026-12-01) — the operator's own "Buy now" service, eno.vn only (CHANGES_V12 (2)). Code facts:
+              // src/lib/checkout/eligibility.ts (BUY_NOW_SHOPS — the partner shops whose goods carry the button), order.ts
+              // and transitions.ts (a signed-in buyer; the order reference as the transfer note; VietQR to the operator's
+              // account; 48 hours unpaid → lapsed; cancel before "I've paid"); the admin matches the transfer, staff call the
+              // buyer, then buy from the shop in the buyer's name, phone and address. The company's name comes from COMPANY.
+              vi: `Dịch vụ “Mua ngay”. Với hàng hoá của các cửa hàng đối tác được gắn nút “Mua ngay”, đơn vị vận hành nhận yêu cầu mua của người mua đã đăng nhập và mua hàng hoá đó từ cửa hàng đối tác thay cho người mua, theo họ tên, số điện thoại và địa chỉ giao hàng do người mua cung cấp. Người mua thanh toán trước toàn bộ giá hiển thị cho đơn vị vận hành bằng chuyển khoản ngân hàng qua mã VietQR, vào tài khoản của ${COMPANY.name}, với nội dung chuyển khoản là mã đơn hàng; đơn vị vận hành không thu phí dịch vụ và chịu phí giao hàng trong lãnh thổ Việt Nam. Sau khi nhận được tiền, đơn vị vận hành liên hệ người mua để xác nhận rồi đặt mua tại cửa hàng đối tác; cửa hàng đối tác giao hàng và chịu trách nhiệm bảo hành, đổi trả theo chính sách của mình. Nếu cửa hàng đối tác hết hàng hoặc thay đổi giá trước khi đơn vị vận hành đặt mua, hoặc người mua huỷ đơn trước thời điểm đó, đơn vị vận hành hoàn lại toàn bộ số tiền đã nhận, chỉ vào tài khoản đã chuyển tiền, trong vòng 7 ngày làm việc. Đơn hàng chưa được thanh toán tự hết hạn sau 48 giờ.`,
+              en: `The “Buy now” service. For goods of partner shops that carry a “Buy now” button, the operator takes the purchase request of a signed-in buyer and buys those goods from the partner shop on the buyer’s behalf, in the name, phone number and delivery address the buyer gives. The buyer pays the full displayed price to the operator in advance by bank transfer through a VietQR code, into the account of ${COMPANY.nameEn}, with the order reference as the transfer note; the operator charges no service fee and bears delivery within Vietnam. Once the money has arrived, the operator contacts the buyer to confirm, then orders from the partner shop; the partner shop delivers and is responsible for warranty, exchange and returns under its own policy. If the partner shop is out of stock or changes its price before the operator orders, or the buyer cancels before then, the operator refunds the whole amount received, only to the account it came from, within 7 working days. An order that is not paid lapses after 48 hours.`,
+            },
+          ]
+        : []),
       {
         // ⛔ THE CANONICAL LINKED-LISTINGS REGIME (2026-10-01) — /terms#linked says the same in other
         // words. Each clause is a code fact: the CTA names the source (affiliate-booking.tsx CtaLabel,
@@ -664,8 +717,8 @@ const ARTICLES: Article[] = [
         en: `Buyers must give truthful information when making contact, check the goods or service and the seller before paying, comply with the law and these Regulations, not harass sellers, not post untrue reviews, and not use contact details obtained on the platform for other purposes such as advertising or data collection.`,
       },
       {
-        vi: `Vì việc thanh toán và bàn giao diễn ra ngoài sàn, người mua nên gặp mặt tại nơi công cộng, kiểm tra kỹ hàng hoá trước khi trả tiền, giữ lại tin nhắn và chứng từ, và không chuyển tiền đặt cọc cho người chưa được xác minh. Hướng dẫn giao dịch an toàn được công bố tại /safety.`,
-        en: `Because payment and handover happen off the platform, buyers should meet in a public place, inspect the goods carefully before paying, keep messages and receipts, and not send a deposit to an unverified person. Safe-dealing guidance is published at /safety.`,
+        vi: `${IS_MARKETPLACE ? 'Ngoài đơn “Mua ngay” tại Điều 3, việc thanh toán và bàn giao diễn ra ngoài sàn, vì vậy' : 'Vì việc thanh toán và bàn giao diễn ra ngoài sàn,'} người mua nên gặp mặt tại nơi công cộng, kiểm tra kỹ hàng hoá trước khi trả tiền, giữ lại tin nhắn và chứng từ, và không chuyển tiền đặt cọc cho người chưa được xác minh. Hướng dẫn giao dịch an toàn được công bố tại /safety.`,
+        en: `${IS_MARKETPLACE ? 'Apart from a “Buy now” order (Article 3), payment and handover happen off the platform, so' : 'Because payment and handover happen off the platform,'} buyers should meet in a public place, inspect the goods carefully before paying, keep messages and receipts, and not send a deposit to an unverified person. Safe-dealing guidance is published at /safety.`,
       },
     ],
   },
@@ -692,8 +745,9 @@ const ARTICLES: Article[] = [
           ]
         : []),
       {
-        vi: `Sàn không phát sinh đơn hàng, không xác nhận đơn hàng, không xuất hoá đơn thay người bán và không xử lý thanh toán giữa người mua và người bán ở bất kỳ bước nào. Nghĩa vụ về hoá đơn, chứng từ và thuế phát sinh từ giao dịch thuộc về người bán.`,
-        en: `The platform creates no order, confirms no order, issues no invoice on a seller’s behalf and processes no payment between buyer and seller at any step. Invoicing, documentation and any tax arising from a transaction are the seller’s responsibility.`,
+        // ⛔ VERSION 12 (2026-12-01): the "Buy now" exception, eno.vn only (CHANGES_V12 (3)).
+        vi: `Sàn không phát sinh đơn hàng, không xác nhận đơn hàng, không xuất hoá đơn thay người bán và không xử lý thanh toán giữa người mua và người bán ở bất kỳ bước nào${IS_MARKETPLACE ? ', ngoài dịch vụ “Mua ngay” tại Điều 3, trong đó đơn vị vận hành là bên đặt mua thay cho người mua' : ''}. Nghĩa vụ về hoá đơn, chứng từ và thuế phát sinh từ giao dịch thuộc về người bán.`,
+        en: `The platform creates no order, confirms no order, issues no invoice on a seller’s behalf and processes no payment between buyer and seller at any step${IS_MARKETPLACE ? ', other than the “Buy now” service in Article 3, where the operator is the party that orders on the buyer’s behalf' : ''}. Invoicing, documentation and any tax arising from a transaction are the seller’s responsibility.`,
       },
       {
         // ⛔ VERSION 6 (2026-11-25): the free rental availability check's sentences are gone — the feature was removed
@@ -711,8 +765,9 @@ const ARTICLES: Article[] = [
     titleEn: 'Article 8. Fees and payment',
     body: [
       {
-        vi: `Việc ${IS_MARKETPLACE ? 'tự ' : ''}đăng tin, duyệt tin và liên hệ người bán trên ${S} hiện miễn phí. Đơn vị vận hành không thu tiền của người mua cho các giao dịch trên sàn, không thanh toán hộ và không giữ tiền của bất kỳ bên nào.`,
-        en: `Posting${IS_MARKETPLACE ? ' one’s own listings' : ''}, browsing and contacting sellers on ${S} are currently free. The operator collects no money from buyers for transactions on the platform, makes no payment on anyone’s behalf and holds no one’s money.`,
+        // ⛔ VERSION 12 (2026-12-01): the second sentence's "Buy now" exception, eno.vn only (CHANGES_V12 (4)).
+        vi: `Việc ${IS_MARKETPLACE ? 'tự ' : ''}đăng tin, duyệt tin và liên hệ người bán trên ${S} hiện miễn phí. ${IS_MARKETPLACE ? 'Ngoài khoản tiền người mua chuyển cho dịch vụ “Mua ngay” tại Điều 3 — dùng để mua hàng hoá đó cho người mua, hoặc được hoàn lại theo Điều 3 — đơn vị vận hành không thu tiền' : 'Đơn vị vận hành không thu tiền'} của người mua cho các giao dịch trên sàn, không thanh toán hộ và không giữ tiền của bất kỳ bên nào.`,
+        en: `Posting${IS_MARKETPLACE ? ' one’s own listings' : ''}, browsing and contacting sellers on ${S} are currently free. ${IS_MARKETPLACE ? 'Apart from the money a buyer transfers for the “Buy now” service in Article 3 — used to buy those goods for the buyer, or refunded under Article 3 — the operator collects' : 'The operator collects'} no money from buyers for transactions on the platform, makes no payment on anyone’s behalf and holds no one’s money.`,
       },
       ...(IS_MARKETPLACE
         ? [
@@ -1224,11 +1279,23 @@ const ARTICLES: Article[] = [
       },
       // VERSION 11's entry (owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled" → "a 2-card-wide native ad card")
       // — immediate like versions 8 to 10, on their day, so one date. BOTH editions (CHANGES_V11). Dated through V10_SUPERSEDED:
-      // REGULATIONS_AMENDMENT's dates today, a literal once a version 12 re-uses that record (legal-archive.test.ts).
+      // a literal 30/11/2026 since version 12 re-used REGULATIONS_AMENDMENT.
       {
         vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V10_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V10}) được lưu tại ${V10_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V11, 'vi')}.`,
         en: `Amendments published on and in force from ${V10_SUPERSEDED.inForceEn}; the previous text (version ${V10}) is archived at ${V10_PATHS.regulations}. They: ${numbered(CHANGES_V11, 'en')}.`,
       },
+      // VERSION 12's entry (2026-12-01 — "Buy now") — immediate, so one date. eno.vn ONLY (CHANGES_V12), like version 5's:
+      // eno.forum's text did not change, and its entry says so. Dated through V11_SUPERSEDED: REGULATIONS_AMENDMENT's dates
+      // today, a literal once a version 13 re-uses that record (legal-archive.test.ts).
+      IS_MARKETPLACE
+        ? {
+            vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V11_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V11}) được lưu tại ${V11_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V12, 'vi')}.`,
+            en: `Amendments published on and in force from ${V11_SUPERSEDED.inForceEn}; the previous text (version ${V11}) is archived at ${V11_PATHS.regulations}. They: ${numbered(CHANGES_V12, 'en')}.`,
+          }
+        : {
+            vi: `Phiên bản 12 được công bố và có hiệu lực từ ngày ${V11_SUPERSEDED.inForceVi}; nội dung tại ${S} không thay đổi so với phiên bản ${V11}, được lưu tại ${V11_PATHS.regulations}.`,
+            en: `Version 12 published on and in force from ${V11_SUPERSEDED.inForceEn}; the text at ${S} is unchanged from version ${V11}, archived at ${V11_PATHS.regulations}.`,
+          },
     ],
   },
 ]
@@ -1285,8 +1352,8 @@ export default function RegulationsPage() {
       title="Quy chế hoạt động (Operating Regulations)"
       meta={
         <div className="mt-3 max-w-[70ch] space-y-1">
-          {/* Linkified: META names where the previous version is published (/regulations/v10 since
-              version 11 — the version in force during a notice window, if an amendment has one), and
+          {/* Linkified: META names where the previous version is published (/regulations/v11 since
+              version 12 — the version in force during a notice window, if an amendment has one), and
               Article 15 promises the version in force is always one step away. */}
           <p className="text-sm text-ink-4" lang="vi">{linkifyLegal(META.vi)}</p>
           <p className="text-sm text-ink-4" lang="en">{linkifyLegal(META.en)}</p>

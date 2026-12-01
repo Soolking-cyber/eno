@@ -62,7 +62,7 @@ const ORG_TELEPHONE = toE164VN(COMPANY.phone);
    (the JSON-LD block says why). The Organization node AND its plain-typed alias carry it (organizationAliasNode). */
 const ORG_DESCRIPTION = IS_SERVICES
   ? SERVICES_SITE_DESCRIPTION
-  : `${SITE_NAME} is a classifieds marketplace for expats, internationals and locals in Vietnam — rentals, jobs, furniture, electronics and more.${POSTING_IS_FREE ? " Browsing and posting are currently free." : ""} Sellers who post here carry a public trust score or, for official partners, a partner badge, and there are no payments on the platform.`;
+  : `${SITE_NAME} is a classifieds marketplace for expats, internationals and locals in Vietnam — rentals, jobs, furniture, electronics and more.${POSTING_IS_FREE ? " Browsing and posting are currently free." : ""} Sellers who post here carry a public trust score or, for official partners, a partner badge, and there are no payments between people on the platform.`;
 
 /** The support contact, as the Organization node and its alias both state it — only behind OPERATOR_REGISTERED (the node says why). */
 const ORG_CONTACT_POINT = OPERATOR_REGISTERED
