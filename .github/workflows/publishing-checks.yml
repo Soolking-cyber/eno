@@ -1,0 +1,36 @@
+name: Publishing checks
+
+# Manufact's publishing checklist for the LIVE MCP server (https://eno.vn/api/mcp), owner 2026-12-01. The directories
+# (ChatGPT, Claude, Muse, Cursor) review the same things: tool annotations and descriptions, auth, server metadata.
+#
+# ⚠️ DAILY + ON DEMAND, NOT ON PULL REQUESTS (Manufact's template): work reaches users through infra/vn-node/eno-deploy.sh,
+# not through PRs, and the action checks the deployed server by its id — on a PR it would grade production, not the PR's
+# change. So a red run here means the live server started failing a check (a deploy, or Manufact adding a check). Run it
+# by hand after a deploy that changes /api/mcp: Actions → Publishing checks → Run workflow. (eno-deploy.sh step 15 only
+# starts the leaderboard rescan; it does not read the result.)
+#
+# Needs the repository secret MANUFACT_TOKEN (the owner's Manufact API key; never in the repo). `server` is the Manufact
+# server id from its dashboard URL — an id, not a secret: a rescan or check needs the key.
+#
+# ⚠️ READ-ONLY TOKEN, PINNED ACTION, as in ci.yml: `contents: read` only (no PR comments here), and the action is pinned
+# to the commit its v1 tag named on 2026-12-01 (v1.0.1). To upgrade, resolve the new tag and pin its commit.
+on:
+  schedule:
+    - cron: '30 1 * * *' # 08:30 ICT daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checklist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: mcp-use/publishing-checks@5b64d5ebac7c67f9854d84df756f3ece124cb07c # v1.0.1
+        with:
+          token: ${{ secrets.MANUFACT_TOKEN }}
+          server: 1c482dd6-1bea-41c3-89ef-3d3cc88b1a6d
+          branch: ''
+          comment: 'false'
+          fail-on: failed
