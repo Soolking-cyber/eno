@@ -14,6 +14,7 @@ import { deskSellerIds } from '@/lib/edition-scope'
 import { LICENCE_WHITELIST, licenceCleared } from '@/lib/licence-stamp'
 import { editFormAttributes } from '@/lib/multi-facet'
 import { photoRefusalsFor } from '@/lib/listing-photo-refusal'
+import { isOnePhotoImport } from '@/lib/publish-guard'
 
 /** A pre-salary-rule job's monthly price as whole millions on the salary facet's scale, or null.
  *  ⚠️ ROUNDED DOWN (salaryMFromPrice), never to the nearest: an untouched 12,500,000 ₫ job opened and
@@ -52,6 +53,8 @@ export default async function EditListingPage({ params }: Props) {
         district: true, city: true, lat: true, lng: true, images: true, video: true, status: true,
         // The licence-check stamp (src/lib/licence-stamp.ts) — read for `edit.licence` below, never sent to the client.
         verificationMethod: true,
+        // An imported row's source (publish-guard isOnePhotoImport): the server holds some to one photo on edit — so does the form.
+        externalId: true,
         category: { select: { slug: true } },
       },
     }),
@@ -136,6 +139,7 @@ export default async function EditListingPage({ params }: Props) {
     video: listing.video,
     licence,
     photoRefused,
+    onePhotoImport: isOnePhotoImport(listing.externalId),
   }
 
   return (

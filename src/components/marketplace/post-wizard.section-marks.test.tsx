@@ -108,3 +108,16 @@ describe('post wizard — a section turns ✓ when its steps are done (client re
     expect(screen.getByRole('heading', { level: 2, name: 'Photos' }).parentElement?.textContent).toContain('Needed')
   })
 })
+
+describe('post wizard — an edit of a one-photo import (publish-guard isOnePhotoImport)', () => {
+  // Owner 2026-12-01, "add the cars with fewer photos too": a partner car may carry one photo, and the server's edit gate asks
+  // for one. The form must ask for the same, or the admin can never save the car.
+  const car: ListingEditData = { ...base, subcategorySlug: 'car-rental', images: ['https://img.eno.vn/listings/a.webp'] }
+  it('asks for 1 photo, not the category\'s 3', () => {
+    h.auth.user = { id: 'u1' }
+    expect(html(car)).toContain('At least 3 photos from different angles')
+    const one = html({ ...car, onePhotoImport: true })
+    expect(one).not.toContain('At least 3 photos')
+    expect(one).toContain('One photo is enough')
+  })
+})

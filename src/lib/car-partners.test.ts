@@ -3,7 +3,7 @@ import {
   CAR_PARTNERS, carDescription, carPartner, carPartnerSellerRefusal, carResearchProblem, carTitle, stageCarPartnerCar,
 } from './car-partners'
 import { validateHandle } from './handle-format'
-import { assertCleanTexts } from './publish-guard'
+import { ONE_PHOTO_IMPORT_PREFIXES, assertCleanTexts, isOnePhotoImport } from './publish-guard'
 import { richTextGroups } from './rich-text-blocks'
 
 const LANGS = ['en', 'vi'] as const
@@ -30,6 +30,14 @@ describe('the roster', () => {
         expect(c.perDay).toBeLessThanOrEqual(3_000_000)
       }
     }
+  })
+
+  it('a live shop\'s cars are one-photo imports (owner 2026-12-01: "add the cars with fewer photos too"); the held shop\'s are not', () => {
+    for (const p of CAR_PARTNERS) {
+      expect(isOnePhotoImport(stageCarPartnerCar(p, p.cars[0]!).externalId), p.handle).toBe(!p.held)
+      expect(ONE_PHOTO_IMPORT_PREFIXES.includes(`${p.handle}:` as never), p.handle).toBe(!p.held)
+    }
+    expect(isOnePhotoImport('karplusx:a')).toBe(false)
   })
 })
 

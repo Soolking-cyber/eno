@@ -14,8 +14,8 @@
  * they took down. Nothing schedules this file.
  *
  * ⛔ PHOTOS: only those photo-verdicts.json keeps (a contact, a price, another business, a face, a duplicate → dropped,
- * looked at one by one on 2026-11-17), or crops it names (a price band along an edge). A car left with fewer than the
- * category's floor (3) is NOT written (MIN_PHOTOS below): the admin adds it once the shop sends photos.
+ * looked at one by one on 2026-11-17), or crops it names (a price band along an edge). A car left with fewer than its
+ * shop's floor (minPhotosForShop below: 1 for the four live partners since 2026-12-01, else the category's 3) is NOT written.
  *
  * ⛔ THE SELLER IDENTITY GATE, as import-blvck.ts: asked once per storefront before anything is uploaded; --identity-gate
  * states production's IDENTITY_GATE_ENFORCED, which this machine cannot read. No row is ever written held.
@@ -42,7 +42,7 @@ import { SHARED_SEAT_SELLERS } from '../src/lib/feed-diversity'
 import { journalDirProblem } from '../src/lib/honeycomb-listing'
 import { makeImageHost } from '../src/lib/host-product-image'
 import { HOST_EDGE, imageVerdict, measureImage } from '../src/lib/import-photo-check'
-import { minPhotosFor } from '../src/lib/publish-guard'
+import { isOnePhotoImport, minPhotosFor } from '../src/lib/publish-guard'
 import { PARTNER_AVATAR_MIN_VISIBLE_PCT, renderPartnerAvatar } from '../src/lib/partner-avatar'
 import { browseRankScore } from '../src/lib/ranking-formula'
 import { enqueuePhotoChecks } from '../src/lib/listing-photo-queue'
@@ -63,11 +63,14 @@ const GATE_ENFORCED = GATE_ARG === 'on'
 /** A listing shows its first photos; more than this adds weight, not information. */
 const MAX_PHOTOS = 6
 /**
- * ⛔ THE CATEGORY'S OWN PHOTO FLOOR (3 distinct for rentals, publish-guard.ts), NOT A LOWER ONE: an admin's edit in the app
- * re-checks it and the wizard resends the photos, so a car written with fewer could never be edited again — not even its
- * price (plan review, Opus 2026-11-17). Blvck's BLVCK_MIN_PHOTOS = 3 for the same reason.
+ * ⛔ THE FLOOR AN EDIT KEEPS, NEVER A LOWER ONE: an admin's edit in the app re-checks it and the wizard resends the photos, so
+ * a car written below it could never be edited again — not even its price (plan review, Opus 2026-11-17). Until 2026-12-01
+ * that was the category's 3; then the owner said "add the cars with fewer photos too", so the four live partners' rows are
+ * one-photo imports (publish-guard ONE_PHOTO_IMPORT_PREFIXES, which the edit gate and the edit form both read) and need one.
+ * A shop whose prefix is not on that list keeps the category's floor.
  */
-const MIN_PHOTOS = minPhotosFor('rentals')
+const minPhotosForShop = (p: CarPartner): number =>
+  isOnePhotoImport(`${p.handle}:`) ? Math.min(minPhotosFor('rentals'), 1) : minPhotosFor('rentals')
 const PHOTO_FLOOR = { minShortEdge: 300 }
 
 type Verdict = { keep: boolean; why?: string; crop?: { topPct?: number; bottomPct?: number } | null }
@@ -166,7 +169,7 @@ async function main() {
       console.log(`  cars         ${p.cars.length} in the module · ${have.size} already written (skipped) · ${todo.length} to create`)
       for (const c of todo) {
         const n = usablePhotos(p, r, c).length
-        console.log(`    ${c.name.padEnd(34)} ${String(c.perDay).padStart(9)} đ/day  ${n >= MIN_PHOTOS ? `${n} photos` : `only ${n} usable photo${n === 1 ? '' : 's'} — left out`}`)
+        console.log(`    ${c.name.padEnd(34)} ${String(c.perDay).padStart(9)} đ/day  ${n >= minPhotosForShop(p) ? `${n} photos` : `only ${n} usable photo${n === 1 ? '' : 's'} — left out`}`)
       }
       plans.push({ p, r, seller, createdAt: s?.owner?.createdAt ?? null, avatarUrl: s?.avatarUrl ?? null, todo })
     }
@@ -200,7 +203,7 @@ async function main() {
       try {
         for (const c of todo) {
           const files = usablePhotos(p, r, c)
-          if (files.length < MIN_PHOTOS) { skippedNoPhoto++; continue }
+          if (files.length < minPhotosForShop(p)) { skippedNoPhoto++; continue }
           const urls: string[] = []
           for (const f of files) {
             const body = await readPhoto(p, f)
@@ -210,7 +213,7 @@ async function main() {
             if (url) { recordDurably(UPLOADED, url); urls.push(url) } else console.warn(`  ! ${c.slug}: upload failed ${f.file}`)
           }
           const distinct = [...new Set(urls)] // the host keys a photo by its bytes: the same shot twice is one URL
-          if (distinct.length < MIN_PHOTOS) { failed++; console.warn(`  ⛔ ${c.slug}: only ${distinct.length} distinct photos hosted, not created`); continue }
+          if (distinct.length < minPhotosForShop(p)) { failed++; console.warn(`  ⛔ ${c.slug}: only ${distinct.length} distinct photos hosted, not created`); continue }
           const row = stageCarPartnerCar(p, c)
           recordDurably(CREATED, JSON.stringify({ planned: row.externalId, at: new Date().toISOString() }))
           const now = new Date()
@@ -252,7 +255,7 @@ async function main() {
       }
     }
 
-    console.log(`\ncreated ${created} · left out (fewer than ${MIN_PHOTOS} usable photos) ${skippedNoPhoto} · failed ${failed}`)
+    console.log(`\ncreated ${created} · left out (fewer than their shop's floor of usable photos) ${skippedNoPhoto} · failed ${failed}`)
     // Run BEFORE the deploy that puts these shops on the home strip: an empty storefront 404s (commit-gate review).
     console.log('NEXT: scripts/retire-broker-rentals.ts --car-imports, the deploy, purge Cloudflare by tag {eno-html,eno-public} on both zones, then Reach › Translations › Run now.')
     if (failed) process.exitCode = 1

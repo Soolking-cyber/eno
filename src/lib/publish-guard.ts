@@ -609,10 +609,14 @@ export function assertHasLocation(input: { district?: string | null; lat?: numbe
  *    photo" — one manufacturer image per device, src/lib/haga-partner.ts HAGA_EXTERNAL_PREFIX, held equal by its test);
  *  · `fpt-internet:` — FPT Telecom's home internet plans (owner, 2026-11-27: the price sheet is "the one photo for every
  *    listing", src/lib/fpt-internet-partner.ts FPT_EXTERNAL_PREFIX). Services already asks for one photo, so today this
- *    only states the decision; it keeps these rows editable should the Services bar ever rise.
+ *    only states the decision; it keeps these rows editable should the Services bar ever rise;
+ *  · `karplus:` `carbi:` `ankhanhtravel:` `quehuong:` — the four live car rental partners' self-drive cars (owner, 2026-12-01:
+ *    "add the cars with fewer photos too" — the cars the 2026-11-17 import left out for having 1 or 2 clean photos,
+ *    src/lib/car-partners.ts, held equal by its test). Not An Bình Tours: it is held for stock photos, not their count.
  * A prefix here is an owner's decision for that source, never a convenience: anything else keeps the category's bar.
+ * The edit page passes it to the wizard (ListingEditData.onePhotoImport), so the form asks for what the server asks for.
  */
-export const ONE_PHOTO_IMPORT_PREFIXES = ['fb:', 'hagasmartech:', 'fpt-internet:'] as const
+export const ONE_PHOTO_IMPORT_PREFIXES = ['fb:', 'hagasmartech:', 'fpt-internet:', 'karplus:', 'carbi:', 'ankhanhtravel:', 'quehuong:'] as const
 export const isOnePhotoImport = (externalId: string | null | undefined): boolean =>
   !!externalId && ONE_PHOTO_IMPORT_PREFIXES.some((p) => externalId.startsWith(p))
 

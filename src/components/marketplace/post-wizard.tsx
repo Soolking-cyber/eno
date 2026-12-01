@@ -155,6 +155,8 @@ export type ListingEditData = {
   licence?: { approved: boolean; exempt: boolean; exemptAisles?: readonly string[] }
   /** The listing's photos whose refusal by the photo check is confirmed (listing-photo-refusal.ts): their tiles open marked. */
   photoRefused?: { url: string; rule: PhotoRefusal }[]
+  /** An import the server holds to ONE photo on edit (publish-guard isOnePhotoImport): the form asks for no more. */
+  onePhotoImport?: boolean
 }
 
 /** The attributes without the provider's two licence keys (provider-licence.ts) — what an AI fill or a draft from before
@@ -1095,7 +1097,8 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   const district = ward?.name || province?.name || ''
   const areaLabel = ward ? `${ward.name}${province ? `, ${province.name}` : ''}` : province ? province.name : (nearby ? t('Vị trí của bạn', 'Your location') : '')
   const hasLocation = !!(province || ward || nearby)
-  const minPhotos = minPhotosFor(categorySlug)
+  // An edit of a one-photo import asks for one, as the server's edit gate does (assertEnoughAngles `imported`).
+  const minPhotos = edit?.onePhotoImport ? Math.min(minPhotosFor(categorySlug), 1) : minPhotosFor(categorySlug)
   // Display suffix beside the amount. The STORED unit is the server's business
   // (listingMoneyFor in @/lib/taxonomy); this is only its translated shorthand.
   // Currency is not a variable here — every listing is composed and stored in ₫.
