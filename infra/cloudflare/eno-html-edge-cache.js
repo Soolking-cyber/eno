@@ -438,13 +438,19 @@ function cacheKeyFor(url, variant, rsc) {
  * arrives in one go; a reader who is served from the cache never sees this.
  * ⚠️ THREE WAYS TO START, WHICHEVER COMES FIRST: a paint, DOMContentLoaded (a background tab never paints), and a timer for a
  * document that stalls in mid-air.
- * ⛔ AT DOMContentLoaded A VISIBLE TAB STILL WAITS FOR ITS NEXT FRAME (phone LCP round, 2026-11-30): requestAnimationFrame, then a
- * task, so the chunks start right after that frame is drawn. Only a hidden tab (background, prerender) starts at once. Why: when the
+ * ⛔ AT DOMContentLoaded A VISIBLE TAB STARTS NOTHING (2026-12-01): its own `paint` entry starts the chunks — the entry arrives
+ * once the frame is ON SCREEN, where rAF (11-30) fired when the frame BEGAN. PSI's phone run (Chrome 157, Linux, bench 441–509) held
+ * the frame until ~1.35 s (its `rel=expect` hold is released by a timeout there, not by the target: idle main thread from DCL on;
+ * /schools and /safety, no hold, paint at 210–241 ms) and then took ~1 s more to present it; chunks started at rAF were all done
+ * before the paint and charged to LCP (5.3–5.8 s). Only a browser that does not LIST `paint` in supportedEntryTypes (or has no such
+ * list: an unknown type is a console warning, not an error) still waits for rAF;
+ * and only a hidden tab (background, prerender) starts at once. The 11-30 reason, kept: when the
  * whole document lands in one go (a cache HIT on a fast line), the parser can finish before the first frame. Starting there let
  * the chunks' compile + run (966 ms) take the main thread first, and the page drew nothing until 1,359 ms. That was PSI's phone run
  * (Chrome 157, Linux, benchmark 857): DCL 420 ms, frames blank until 1,359, its LCP photo loaded at 122 ms. Lighthouse then
  * charged ~50 chunks and /api/listings to the photo, LCP 5.7 s. Desktop on the same host painted at 414 ms, before its DCL.
- * rAF never runs while rendering is blocked or the tab is hidden, and the timer still backs it.
+ * (Measured 12-01: most of that 1,359 ms was the hold's timeout above, not the chunks.) Neither a paint entry nor rAF comes while
+ * rendering is blocked or the tab is hidden, and the 2.5 s timer still backs both.
  */
 const BYTES_IN = new TextEncoder();
 // With `<body`, so the text `</head>` inside an inline script is not taken for the end of the head.
@@ -455,7 +461,7 @@ const CHUNKS_BACKSTOP_MS = 2500;
 const HEAD_CHUNK = /<script src="(\/_next\/static\/[^"<>&]+\.js)" async=""><\/script>/g;
 
 function chunksLoader(srcs) {
-  return `(function(s,d){function g(){if(d)return;d=1;for(var i=0;i<s.length;i++){if(document.querySelector('script[src="'+s[i]+'"]'))continue;var e=document.createElement("script");e.src=s[i];e.async=true;document.head.appendChild(e)}}try{new PerformanceObserver(function(l){if(l.getEntries().length)g()}).observe({type:"paint",buffered:true})}catch(x){g()}document.addEventListener("DOMContentLoaded",function(){if(document.visibilityState==="visible"&&typeof requestAnimationFrame=="function")requestAnimationFrame(function(){setTimeout(g,0)});else setTimeout(g,0)});setTimeout(g,${CHUNKS_BACKSTOP_MS})})(${JSON.stringify(srcs)},0)`;
+  return `(function(s,d){function g(){if(d)return;d=1;for(var i=0;i<s.length;i++){if(document.querySelector('script[src="'+s[i]+'"]'))continue;var e=document.createElement("script");e.src=s[i];e.async=true;document.head.appendChild(e)}}var p=0;try{var T=PerformanceObserver.supportedEntryTypes;if(T&&T.indexOf("paint")>-1){new PerformanceObserver(function(l){if(l.getEntries().length)g()}).observe({type:"paint",buffered:true});p=1}}catch(x){g()}document.addEventListener("DOMContentLoaded",function(){if(document.visibilityState!=="visible")setTimeout(g,0);else if(!p){if(typeof requestAnimationFrame=="function")requestAnimationFrame(function(){setTimeout(g,0)});else setTimeout(g,0)}});setTimeout(g,${CHUNKS_BACKSTOP_MS})})(${JSON.stringify(srcs)},0)`;
 }
 
 /** The head without its chunk tags, plus the loader; the same head when it has none it knows or is not whole. */

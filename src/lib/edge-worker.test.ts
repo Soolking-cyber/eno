@@ -1237,7 +1237,7 @@ describe('edge Worker — chunks start at the first paint', () => {
     type Tag = { src: string; async: boolean }
     type Hooks = { paint?: (l: { getEntries: () => unknown[] }) => void; ready?: () => void; timers: Array<[() => void, number]>; frames: Array<() => void>; added: string[]; tags: Tag[] }
     const A = ['/_next/static/chunks/a.js', '/_next/static/chunks/b.js']
-    const run = async (opts: { present?: string[]; noObserver?: boolean; visibility?: 'visible' | 'hidden' } = {}) => {
+    const run = async (opts: { present?: string[]; noObserver?: boolean; visibility?: 'visible' | 'hidden'; entryTypes?: string[] | null } = {}) => {
       const hooks: Hooks = { timers: [], added: [], tags: [], frames: [] }
       const present = new Set(opts.present ?? [])
       const document = {
@@ -1248,6 +1248,8 @@ describe('edge Worker — chunks start at the first paint', () => {
         visibilityState: opts.visibility,
       }
       class Observer {
+        // A modern browser lists `paint` unless a test says otherwise; `null` = no list at all (pre-2019 engines).
+        static supportedEntryTypes = opts.entryTypes === null ? undefined : (opts.entryTypes ?? ['paint'])
         constructor(f: Hooks['paint']) {
           if (opts.noObserver) throw new Error('unsupported')
           hooks.paint = f
@@ -1283,15 +1285,34 @@ describe('edge Worker — chunks start at the first paint', () => {
       expect(hooks.added).toEqual(A)
     })
 
-    // ⛔ PSI's phone run (2026-11-30): the document parsed before the first frame, the chunks started at DCL and took the main
-    // thread until 1,359 ms. A visible tab waits for its next frame, then a task; only a hidden one starts at DCL itself.
-    it('a VISIBLE tab at DOMContentLoaded waits for its next frame, then a task — never before', async () => {
-      const hooks = await run({ visibility: 'visible' })
+    // ⛔ PSI's phone runs (2026-11-30, 12-01): chunks started at DCL (11-30), then at the frame's rAF (12-01), were done before the frame
+    // was ON SCREEN and charged to LCP. A visible tab whose browser reports paint entries waits for its own paint entry.
+    it('a VISIBLE tab with paint entries starts NOTHING at DOMContentLoaded — no frame request, no timer; its paint entry starts it', async () => {
+      const hooks = await run({ visibility: 'visible', entryTypes: ['paint', 'largest-contentful-paint'] })
       hooks.ready!()
-      expect([hooks.added, hooks.frames.length, hooks.timers.length]).toEqual([[], 1, 1]) // only the 2.5 s backstop so far
+      expect([hooks.added, hooks.frames.length, hooks.timers.length]).toEqual([[], 0, 1]) // only the 2.5 s backstop
+      hooks.paint!({ getEntries: () => [{}] })
+      expect(hooks.added).toEqual(A)
+    })
+
+    it('a VISIBLE tab WITHOUT paint entries waits for its next frame, then a task — never before', async () => {
+      const hooks = await run({ visibility: 'visible', entryTypes: ['navigation', 'resource'] })
+      expect(hooks.paint).toBeUndefined() // no observer for an entry type the browser does not have
+      hooks.ready!()
+      expect([hooks.added, hooks.frames.length, hooks.timers.length]).toEqual([[], 1, 1])
       hooks.frames[0]()
       expect(hooks.added).toEqual([])
       expect(hooks.timers.at(-1)![1]).toBe(0)
+      hooks.timers.at(-1)![0]()
+      expect(hooks.added).toEqual(A)
+    })
+
+    it('a browser with no supportedEntryTypes list is treated as having no paint entries: the frame path', async () => {
+      const hooks = await run({ visibility: 'visible', entryTypes: null })
+      expect(hooks.paint).toBeUndefined()
+      hooks.ready!()
+      expect(hooks.frames).toHaveLength(1)
+      hooks.frames[0]()
       hooks.timers.at(-1)![0]()
       expect(hooks.added).toEqual(A)
     })
