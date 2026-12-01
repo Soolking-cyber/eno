@@ -1235,10 +1235,13 @@ describe('edge Worker — chunks start at the first paint', () => {
 
   describe('the loader', () => {
     type Tag = { src: string; async: boolean }
-    type Hooks = { paint?: (l: { getEntries: () => unknown[] }) => void; ready?: () => void; timers: Array<[() => void, number]>; frames: Array<() => void>; added: string[]; tags: Tag[] }
+    type Img = { complete: boolean; top: number; left: number; width?: number; lazy?: boolean; on: Record<string, () => void> }
+    type Hooks = { paint?: (l: { getEntries: () => unknown[] }) => void; ready?: () => void; timers: Array<[() => void, number]>; frames: Array<() => void>; added: string[]; tags: Tag[]; imgs: Img[] }
     const A = ['/_next/static/chunks/a.js', '/_next/static/chunks/b.js']
-    const run = async (opts: { present?: string[]; noObserver?: boolean; visibility?: 'visible' | 'hidden'; entryTypes?: string[] | null } = {}) => {
-      const hooks: Hooks = { timers: [], added: [], tags: [], frames: [] }
+    // An <img> at `top` px (the phone viewport is 412 × 800); `complete` = already loaded; `left` for a rail's cards.
+    const img = (top: number, complete = false, width = 100, left = 10): Img => ({ complete, top, left, width, on: {} })
+    const run = async (opts: { present?: string[]; noObserver?: boolean; visibility?: 'visible' | 'hidden'; entryTypes?: string[] | null; images?: Img[]; width?: number } = {}) => {
+      const hooks: Hooks = { timers: [], added: [], tags: [], frames: [], imgs: opts.images ?? [] }
       const present = new Set(opts.present ?? [])
       const document = {
         querySelector: (sel: string) => (present.has(/src="([^"]+)"/.exec(sel)![1]) ? {} : null),
@@ -1246,6 +1249,12 @@ describe('edge Worker — chunks start at the first paint', () => {
         head: { appendChild: (e: Tag) => { hooks.added.push(e.src); hooks.tags.push(e); present.add(e.src) } },
         addEventListener: (_: string, f: () => void) => { hooks.ready = f },
         visibilityState: opts.visibility,
+        images: hooks.imgs.map((i) => ({
+          get complete() { return i.complete },
+          loading: i.lazy ? 'lazy' : 'auto',
+          getBoundingClientRect: () => ({ top: i.top, bottom: i.top + 100, left: i.left, right: i.left + (i.width ?? 0), width: i.width }),
+          addEventListener: (type: string, f: () => void) => { i.on[type] = f },
+        })),
       }
       class Observer {
         // A modern browser lists `paint` unless a test says otherwise; `null` = no list at all (pre-2019 engines).
@@ -1259,75 +1268,102 @@ describe('edge Worker — chunks start at the first paint', () => {
       h.respond = () => ({ html: page() })
       h.store = new Map()
       const code = loaderOf(await (await call(ADAPTIVE)).text())!
-      new Function('document', 'PerformanceObserver', 'setTimeout', 'requestAnimationFrame', code)(document, Observer, (f: () => void, ms: number) => { hooks.timers.push([f, ms]) }, (f: () => void) => { hooks.frames.push(f) })
+      const width = opts.width ?? 412
+      // The page's own breakpoint query (40rem at the default 16 px).
+      const matchMedia = (q: string) => ({ matches: q === '(min-width: 40rem)' && width >= 640 })
+      new Function('document', 'PerformanceObserver', 'setTimeout', 'requestAnimationFrame', 'innerHeight', 'innerWidth', 'matchMedia', code)(document, Observer, (f: () => void, ms: number) => { hooks.timers.push([f, ms]) }, (f: () => void) => { hooks.frames.push(f) }, 800, width, matchMedia)
       return hooks
     }
+    /** The frame the loader asked for, then the task it queued after it. */
+    const nextFrame = (hooks: Hooks) => {
+      hooks.frames.shift()!()
+      const [f, ms] = hooks.timers.at(-1)!
+      expect(ms).toBe(0)
+      f()
+    }
+    const painted = (hooks: Hooks) => hooks.paint!({ getEntries: () => [{}] })
 
-    it('starts nothing until something says so, then each chunk once, async', async () => {
-      const hooks = await run()
+    // ⛔ owner "try it" (2026-12-01): no phone paint hold, so a phone paints its header before its LCP photo. Chunks started at that
+    // first paint were done before the photo and Lighthouse charged them to it. Now: first paint AND DOMContentLoaded, then every
+    // <img> in view in, then the next frame.
+    it('a visible tab: first paint AND DOMContentLoaded, then the photos in view, then the next frame — each chunk once, async', async () => {
+      const inView = img(120), below = img(2400), loaded = img(300, true), hidden = img(200, false, 0), railPastEdge = img(120, false, 180, 420)
+      const lazyInView = { ...img(150), lazy: true }
+      const hooks = await run({ visibility: 'visible', images: [inView, below, loaded, hidden, railPastEdge, lazyInView] })
+      painted(hooks)
+      expect([hooks.added, hooks.frames.length]).toEqual([[], 0]) // the first screen may not be parsed yet
+      hooks.ready!()
+      expect([hooks.added, hooks.frames.length]).toEqual([[], 0]) // the photo in view is still loading
+      expect(Object.keys(below.on)).toEqual([]) // not waited on: below the fold
+      expect(Object.keys(hidden.on)).toEqual([]) // not waited on: no box (display:none)
+      expect(Object.keys(railPastEdge.on)).toEqual([]) // not waited on: past the right edge
+      expect(Object.keys(lazyInView.on)).toEqual([]) // not waited on: lazy (clipped, it may never load)
+      inView.on.load()
       expect(hooks.added).toEqual([])
-      hooks.paint!({ getEntries: () => [] })
-      expect(hooks.added).toEqual([])
-      hooks.paint!({ getEntries: () => [{}] })
+      nextFrame(hooks)
       expect(hooks.added).toEqual(A)
       expect(hooks.tags.every((t) => t.async)).toBe(true)
-      hooks.paint!({ getEntries: () => [{}] })
-      hooks.ready!()
+      painted(hooks)
       hooks.timers.forEach(([f]) => f())
       expect(hooks.added).toEqual(A)
     })
 
-    it('a page that never paints still starts, at DOMContentLoaded', async () => {
-      const hooks = await run()
+    it('DOMContentLoaded before the paint waits for the paint; a photo that fails counts as in', async () => {
+      const a = img(10), b = img(500)
+      const hooks = await run({ visibility: 'visible', images: [a, b] })
       hooks.ready!()
-      expect(hooks.added).toEqual([])
-      hooks.timers.at(-1)![0]()
+      expect(Object.keys(a.on)).toEqual([])
+      painted(hooks)
+      a.on.load()
+      b.on.error()
+      nextFrame(hooks)
       expect(hooks.added).toEqual(A)
     })
 
-    // ⛔ PSI's phone runs (2026-11-30, 12-01): chunks started at DCL (11-30), then at the frame's rAF (12-01), were done before the frame
-    // was ON SCREEN and charged to LCP. A visible tab whose browser reports paint entries waits for its own paint entry.
-    it('a VISIBLE tab with paint entries starts NOTHING at DOMContentLoaded — no frame request, no timer; its paint entry starts it', async () => {
-      const hooks = await run({ visibility: 'visible', entryTypes: ['paint', 'largest-contentful-paint'] })
+    it('no photo in view: the next frame after the paint and DOMContentLoaded', async () => {
+      const hooks = await run({ visibility: 'visible', images: [img(1500)] })
+      painted(hooks)
       hooks.ready!()
-      expect([hooks.added, hooks.frames.length, hooks.timers.length]).toEqual([[], 0, 1]) // only the 2.5 s backstop
-      hooks.paint!({ getEntries: () => [{}] })
+      nextFrame(hooks)
       expect(hooks.added).toEqual(A)
     })
 
-    it('a VISIBLE tab WITHOUT paint entries waits for its next frame, then a task — never before', async () => {
-      const hooks = await run({ visibility: 'visible', entryTypes: ['navigation', 'resource'] })
-      expect(hooks.paint).toBeUndefined() // no observer for an entry type the browser does not have
-      hooks.ready!()
-      expect([hooks.added, hooks.frames.length, hooks.timers.length]).toEqual([[], 1, 1])
-      hooks.frames[0]()
-      expect(hooks.added).toEqual([])
-      expect(hooks.timers.at(-1)![1]).toBe(0)
-      hooks.timers.at(-1)![0]()
+    it('from 640 px: the next frame after the first paint — no DOMContentLoaded, no photos (the desktop keeps its #results hold)', async () => {
+      const p = img(100)
+      const hooks = await run({ visibility: 'visible', images: [p], width: 1350 })
+      painted(hooks)
+      expect(Object.keys(p.on)).toEqual([])
+      nextFrame(hooks)
       expect(hooks.added).toEqual(A)
+      hooks.ready!()
+      expect(hooks.frames).toEqual([])
     })
 
-    it('a browser with no supportedEntryTypes list is treated as having no paint entries: the frame path', async () => {
-      const hooks = await run({ visibility: 'visible', entryTypes: null })
-      expect(hooks.paint).toBeUndefined()
-      hooks.ready!()
-      expect(hooks.frames).toHaveLength(1)
-      hooks.frames[0]()
-      hooks.timers.at(-1)![0]()
-      expect(hooks.added).toEqual(A)
-    })
-
-    it('a HIDDEN tab (background, prerender) starts at DOMContentLoaded, with no frame to wait for', async () => {
-      const hooks = await run({ visibility: 'hidden' })
+    it('a HIDDEN tab (background, prerender) starts at DOMContentLoaded, waiting for no frame and no photo', async () => {
+      const hooks = await run({ visibility: 'hidden', images: [img(10)] })
       hooks.ready!()
       expect(hooks.frames).toEqual([])
       hooks.timers.at(-1)![0]()
       expect(hooks.added).toEqual(A)
     })
 
-    it('a document that stalls still starts, on the timer', async () => {
-      const hooks = await run()
+    it('a browser without paint entries (no list, or no `paint` in it) counts DOMContentLoaded as painted', async () => {
+      for (const entryTypes of [null, ['navigation', 'resource']]) {
+        const p = img(50)
+        const hooks = await run({ visibility: 'visible', entryTypes, images: [p] })
+        expect(hooks.paint).toBeUndefined()
+        hooks.ready!()
+        p.on.load()
+        nextFrame(hooks)
+        expect(hooks.added).toEqual(A)
+      }
+    })
+
+    it('a document that stalls still starts, on the 2.5 s timer — photos or not', async () => {
+      const hooks = await run({ visibility: 'visible', images: [img(10)] })
       expect(hooks.timers.map(([, ms]) => ms)).toEqual([2500])
+      painted(hooks)
+      hooks.ready!()
       hooks.timers[0][0]()
       expect(hooks.added).toEqual(A)
     })

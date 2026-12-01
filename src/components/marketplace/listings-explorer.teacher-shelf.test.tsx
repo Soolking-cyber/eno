@@ -164,8 +164,7 @@ const grid = () => document.querySelector('.feed-grid') as HTMLElement
 const gridOrder = (g: Element = grid()) => [...g.children].map((el) =>
   el.getAttribute('data-feed-card') ?? (el.hasAttribute('data-partner-band') ? 'band' : el.hasAttribute('data-teacher-shelf') ? 'shelf' : el.getAttribute('data-testid') === 'capture-row' ? 'capture' : el.tagName))
 /** The phone's lanes above the feed (2026-11-14): each lane's marker or heading, in document order. */
-// The first-screen marker (#home-first-screen-end, an empty hidden span) is not a lane; its own test places it.
-const laneOrder = () => [...(document.querySelector('[data-home-lanes]')?.children ?? [])].filter((el) => el.id !== 'home-first-screen-end').map((el) =>
+const laneOrder = () => [...(document.querySelector('[data-home-lanes]')?.children ?? [])].map((el) =>
   el.getAttribute('data-rail') ?? (el.hasAttribute('data-partner-band') ? 'partners' : el.querySelector('h2')?.textContent ?? el.tagName))
 /** Every h2 on the page in document order, with whether it is the screen-reader-only kind. */
 const h2s = () => [...document.querySelectorAll('h2')].map((el) => `${el.textContent}${el.classList.contains('sr-only') ? ' (sr-only)' : ''}`)
@@ -657,35 +656,6 @@ describe('the home page\'s phone lanes', () => {
     expect([trending.getAttribute('data-look'), trending.getAttribute('data-live-media')]).toEqual(['lane', '(max-width: 39.99rem)'])
     expect(document.querySelector('[data-home-lanes] [data-rail="business"]')!.getAttribute('data-look')).toBe('lane')
     expect(document.querySelectorAll('[data-home-lanes] section[data-lane]')).toHaveLength(4) // the four category lanes
-  })
-
-  // ⚡ The phone's first paint waits for this marker ((home)/layout.tsx `rel="expect"`, media below sm): one, empty, hidden,
-  // straight after the first product lane — Trending + that lane are the phone's whole first screen (phone LCP round 2026-11-30).
-  it('#home-first-screen-end: exactly one, right after the first product lane; straight after Trending when there is none', () => {
-    mount(newClient(), homeProps)
-    const markers = document.querySelectorAll('#home-first-screen-end')
-    expect(markers).toHaveLength(1)
-    const m = markers[0] as HTMLElement
-    expect([m.tagName, m.hidden, m.childNodes.length]).toEqual(['SPAN', true, 0])
-    expect(m.parentElement!.hasAttribute('data-home-lanes')).toBe(true)
-    expect(m.previousElementSibling!.querySelector('h2')?.textContent).toBe('rentals')
-    cleanup()
-    __resetExplorerCommittedForTests()
-    mount(newClient(), { ...homeProps, initialCategoryRails: [] })
-    const lone = document.querySelectorAll('#home-first-screen-end')
-    expect(lone).toHaveLength(1)
-    expect(lone[0].previousElementSibling!.getAttribute('data-rail')).toBe('trending')
-  })
-
-  // ⛔ The ISR document is ONE for every query string, so the marker must be in the SERVER HTML: without it the phone's first
-  // paint would wait for the whole document to parse ((home)/layout.tsx).
-  it('#home-first-screen-end is in the server HTML, once', () => {
-    const html = renderToString(
-      <QueryClientProvider client={newClient()}>
-        <ListingsExplorer initialListings={SEED()} initialTotal={catalogue.length} initialTeachers={TEACHERS()} {...homeProps} />
-      </QueryClientProvider>,
-    )
-    expect(html.match(/id="home-first-screen-end"/g)).toHaveLength(1)
   })
 
   // ⛔ The first lane leads (build 7): Trending's heading is the page's one display line; with too few Trending cards to draw,

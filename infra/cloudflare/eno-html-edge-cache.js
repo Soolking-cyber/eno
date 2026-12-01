@@ -438,7 +438,16 @@ function cacheKeyFor(url, variant, rsc) {
  * arrives in one go; a reader who is served from the cache never sees this.
  * ⚠️ THREE WAYS TO START, WHICHEVER COMES FIRST: a paint, DOMContentLoaded (a background tab never paints), and a timer for a
  * document that stalls in mid-air.
- * ⛔ AT DOMContentLoaded A VISIBLE TAB STARTS NOTHING (2026-12-01): its own `paint` entry starts the chunks — the entry arrives
+ * ⛔ BELOW 640 px A VISIBLE TAB STARTS ONCE THE FIRST SCREEN'S PHOTOS ARE IN (owner "try it", 2026-12-01, with the home's phone
+ * paint hold gone — (home)/layout.tsx): its first paint AND DOMContentLoaded (so every first-screen <img> is in the document), then
+ * every EAGER <img> inside the viewport (both axes; a `loading=lazy` one is never waited on: clipped by a rail or a closed panel it
+ * may never load, and the LCP photo is eager) loaded or failed, then the next
+ * frame. Without the hold a phone paints its header first and its LCP photo ~300 ms later; chunks started at the first paint finished
+ * before that photo and Lighthouse charged them to it. Local proxy: 80–82 steady (live 51–77). Cost: a phone hydrates when its first
+ * screen's photos are in (slow 4G: JS starts ~0.1 s later, hydrated at the same time; CLS 0.0001 either way), never later than the
+ * 2.5 s backstop. From 40rem — the layout's own query, not 640 px: rem in a media query is the browser's default font size — the
+ * desktop keeps its #results hold and starts at the next frame after its first paint, waiting for neither.
+ * Before (kept): AT DOMContentLoaded A VISIBLE TAB STARTS NOTHING (2026-12-01): its own `paint` entry starts the chunks — the entry arrives
  * once the frame is ON SCREEN, where rAF (11-30) fired when the frame BEGAN. PSI's phone run (Chrome 157, Linux, bench 441–509) held
  * the frame until ~1.35 s (its `rel=expect` hold is released by a timeout there, not by the target: idle main thread from DCL on;
  * /schools and /safety, no hold, paint at 210–241 ms) and then took ~1 s more to present it; chunks started at rAF were all done
@@ -461,7 +470,7 @@ const CHUNKS_BACKSTOP_MS = 2500;
 const HEAD_CHUNK = /<script src="(\/_next\/static\/[^"<>&]+\.js)" async=""><\/script>/g;
 
 function chunksLoader(srcs) {
-  return `(function(s,d){function g(){if(d)return;d=1;for(var i=0;i<s.length;i++){if(document.querySelector('script[src="'+s[i]+'"]'))continue;var e=document.createElement("script");e.src=s[i];e.async=true;document.head.appendChild(e)}}var p=0;try{var T=PerformanceObserver.supportedEntryTypes;if(T&&T.indexOf("paint")>-1){new PerformanceObserver(function(l){if(l.getEntries().length)g()}).observe({type:"paint",buffered:true});p=1}}catch(x){g()}document.addEventListener("DOMContentLoaded",function(){if(document.visibilityState!=="visible")setTimeout(g,0);else if(!p){if(typeof requestAnimationFrame=="function")requestAnimationFrame(function(){setTimeout(g,0)});else setTimeout(g,0)}});setTimeout(g,${CHUNKS_BACKSTOP_MS})})(${JSON.stringify(srcs)},0)`;
+  return `(function(s,d){function g(){if(d)return;d=1;for(var i=0;i<s.length;i++){if(document.querySelector('script[src="'+s[i]+'"]'))continue;var e=document.createElement("script");e.src=s[i];e.async=true;document.head.appendChild(e)}}var P=0,R=0,e=0;function f(){if(typeof requestAnimationFrame=="function")requestAnimationFrame(function(){setTimeout(g,0)});else setTimeout(g,0)}function w(){var W=innerWidth,D=matchMedia("(min-width: 40rem)").matches;if(e||!P||(!R&&!D))return;e=1;if(D)return f();var q=[],m=document.images,h=innerHeight;for(var i=0;i<m.length;i++){var x=m[i];if(x.complete||x.loading=="lazy")continue;var r=x.getBoundingClientRect();if(r.bottom>0&&r.top<h&&r.right>0&&r.left<W&&r.width>0)q.push(x)}var n=q.length;if(!n)return f();var c=function(){if(--n===0)f()};for(i=0;i<q.length;i++){q[i].addEventListener("load",c);q[i].addEventListener("error",c)}}var p=0;try{var T=PerformanceObserver.supportedEntryTypes;if(T&&T.indexOf("paint")>-1){new PerformanceObserver(function(l){if(l.getEntries().length){P=1;w()}}).observe({type:"paint",buffered:true});p=1}}catch(x){g()}document.addEventListener("DOMContentLoaded",function(){if(document.visibilityState!=="visible")setTimeout(g,0);else{R=1;if(!p)P=1;w()}});setTimeout(g,${CHUNKS_BACKSTOP_MS})})(${JSON.stringify(srcs)},0)`;
 }
 
 /** The head without its chunk tags, plus the loader; the same head when it has none it knows or is not whole. */

@@ -95,20 +95,16 @@ export default function HomeLayout({ children, params }: { children: React.React
             : <Bilingual en="Vietnam’s classifieds for expats and locals: apartments and rooms to rent, jobs, teachers and everyday services, cars and motorbikes, furniture, electronics and second-hand goods. Listings and chat are translated into your language." vi="Rao vặt tại Việt Nam cho người nước ngoài và người Việt: căn hộ và phòng cho thuê, việc làm, giáo viên và dịch vụ hằng ngày, ô tô và xe máy, nội thất, đồ điện tử và đồ cũ. Tin đăng và tin nhắn được dịch sang ngôn ngữ của bạn." />}</p>
         </div>
         <script dangerouslySetInnerHTML={{ __html: PREPAINT_SCRIPT }} />
-        {/* ⛔ THE FIRST PAINT WAITS FOR THE RESULTS ROW (speed audit, 2026-11-03). A 40 KB page arrives over several packets and the browser paints between them, so a
-            phone watched the header's icons slide over, a filter chip grow from 14 px to 91 px and rows appear one by one. Everything above the feed is the first 9 KB:
-            ~50 ms on a slow phone. Chromium; elsewhere the attribute does nothing and the page paints as it did. Parsing finished also releases it.
-            ⚡ SPLIT BY WIDTH (phone LCP round, 2026-11-30). "The first 9 KB" stopped being true: #results now sits ~230 KB into
-            the HTML (the category rail and every phone lane come first), and the hold lasts until it is FULLY parsed. From sm the
-            feed IS the first screen, so the results row stays the target there. Below sm the first screen is Trending + the
-            first product lane, and #results is ~3,800 px down: the phone waits for #home-first-screen-end instead
-            (listings-explorer.tsx, after that lane). A `media` that does not match makes the link not render-blocking; range syntax, so
-            the two queries meet exactly at 40rem with no fractional width matching neither. Measured (proxy, live HTML, 4x CPU,
-            390-412 px): first paint 936 -> 660 ms, the same whole first screen in its first frame. A directed phone link (/?category=…,
-            lanes display:none, the same ISR document) paints its header ~60 ms sooner and its feed placeholders ~100 ms after
-            that, in one frame, where they used to come with the header. */}
+        {/* ⛔ FROM sm THE FIRST PAINT WAITS FOR THE RESULTS ROW (speed audit, 2026-11-03). A 40 KB page arrives over several packets and the browser paints
+            between them, so a screen watched the header's icons slide over, a filter chip grow from 14 px to 91 px and rows appear one by one. From sm the feed
+            IS the first screen. Chromium; elsewhere the attribute does nothing and the page paints as it did. Parsing finished also releases it. A `media`
+            that does not match makes the link not render-blocking.
+            ⛔ NO HOLD BELOW sm (owner "try it", 2026-12-01). PageSpeed's phone emulation (Chrome 157, Linux) releases a `rel=expect` hold by a TIMEOUT
+            (~1.3 s), not when its target is parsed: the main thread idles from DCL (~0.4 s) to the first frame, on every page with a hold (/, /c/rentals),
+            while /schools (768 KB, no hold) paints at 241 ms. Real phones release it on time (RUM home phone FCP p75 0.9 s), but the stall cost the lab
+            score, so the phone paints as its HTML arrives; the edge Worker starts the chunks only once the first screen's photos are in
+            (infra/cloudflare/eno-html-edge-cache.js `chunksLoader`). The 11-30 phone hold (#home-first-screen-end, after the first product lane) is in git. */}
         <link rel="expect" href="#results" blocking="render" media="(width >= 40rem)" />
-        <link rel="expect" href="#home-first-screen-end" blocking="render" media="(width < 40rem)" />
         {children}
         {/* ⛔ THE `/vi` PILOT'S SWITCHER LEFT THE FIRST SCREEN (owner, 2026-10-18: products first on a phone) — it was a
             16px row of its own above the category tiles. It stays a server-rendered `<a hreflang>` to the twin (CS-3
