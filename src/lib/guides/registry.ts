@@ -185,10 +185,19 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'mua-quan-ao-germe-o-dau', lang: 'vi', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: '0e52913a98f9298d', pair: 'germ-clothing' },
   { slug: 'trang-rao-vat-viet-nam', lang: 'vi', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: '704cf35770b11bc5', pair: 'classifieds-sites-vietnam' },
   { slug: 'classifieds-sites-vietnam', lang: 'en', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: '53c3711297caa4e3', pair: 'trang-rao-vat-viet-nam' },
-  { slug: 'mua-do-noi-that-cu-o-dau', lang: 'vi', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: 'c99289ffb7368cdd' },
+  { slug: 'mua-do-noi-that-cu-o-dau', lang: 'vi', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: 'c99289ffb7368cdd', pair: 'used-furniture-vietnam' },
   { slug: 'renting-an-apartment-in-hanoi', lang: 'en', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: 'bfadf7c6e9311b19', pair: 'thue-can-ho-o-ha-noi' },
   { slug: 'thue-can-ho-o-ha-noi', lang: 'vi', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '7beddabde150557a', pair: 'renting-an-apartment-in-hanoi' },
-  { slug: 'house-or-villa-for-rent-in-vietnam', lang: 'en', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '865373965d74b730' },
+  { slug: 'house-or-villa-for-rent-in-vietnam', lang: 'en', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '865373965d74b730', pair: 'thue-nha-nguyen-can-biet-thu-o-viet-nam' },
+  { slug: 'used-furniture-vietnam', lang: 'en', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: 'c2a8b4fe27ae35f7', pair: 'mua-do-noi-that-cu-o-dau' },
+  { slug: 'housing-in-vietnam-for-expats', lang: 'en', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '7b33ccc46bc71035', pair: 'nha-o-cho-nguoi-nuoc-ngoai-tai-viet-nam' },
+  { slug: 'nha-o-cho-nguoi-nuoc-ngoai-tai-viet-nam', lang: 'vi', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '1e4737d16305e51b', pair: 'housing-in-vietnam-for-expats' },
+  { slug: 'can-ho-gia-re-o-viet-nam', lang: 'vi', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '2c5299d2ef09f969', pair: 'cheap-apartments-in-vietnam' },
+  { slug: 'cheap-apartments-in-vietnam', lang: 'en', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '8cd2dfce813d64ef', pair: 'can-ho-gia-re-o-viet-nam' },
+  { slug: 'thay-the-facebook-marketplace-o-viet-nam', lang: 'vi', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '846234731e07aaf3', pair: 'facebook-marketplace-alternatives-vietnam' },
+  { slug: 'thue-nha-nguyen-can-biet-thu-o-viet-nam', lang: 'vi', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '7694b561420c0c38', pair: 'house-or-villa-for-rent-in-vietnam' },
+  { slug: 'facebook-marketplace-alternatives-vietnam', lang: 'en', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '19f569fcf9cb0c2f', pair: 'thay-the-facebook-marketplace-o-viet-nam' },
+  { slug: 'dang-tin-rao-vat-mien-phi', lang: 'vi', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '7acd4a632df75b87' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

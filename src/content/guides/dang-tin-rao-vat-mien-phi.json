@@ -1,0 +1,505 @@
+{
+  "slug": "dang-tin-rao-vat-mien-phi",
+  "title": "Rao vặt: đăng tin ở đâu, mua bán sao cho an toàn?",
+  "description": "So sánh nơi đăng tin rao vặt ở Việt Nam (Chợ Tốt, Muaban.net, Facebook, Zalo, eno.vn), phí đăng tin, cách viết tin bán nhanh và cách tránh bị lừa đặt cọc.",
+  "h1": "Đăng tin rao vặt ở đâu và cách mua bán an toàn trên các trang rao vặt",
+  "eyebrow": "Mua bán rao vặt",
+  "intro": "Bạn có thể đăng tin rao vặt trên Chợ Tốt, Muaban.net, nhóm Facebook, Zalo và eno.vn, nhưng không phải nơi nào cũng miễn phí. Theo Chợ Tốt (kiểm tra tháng 12/2026), các chuyên mục như bất động sản, xe cộ và đồ điện tử thu phí từng tin, còn người bán cá nhân chỉ được vài tin miễn phí mỗi kỳ, ví dụ 1 tin bất động sản mỗi 365 ngày. Khi mua, quy tắc quan trọng nhất là xem hàng tận tay rồi mới trả tiền, và không chuyển cọc cho người lạ.",
+  "keyPoints": [
+    "Theo Chợ Tốt (kiểm tra tháng 12/2026), các chuyên mục như bất động sản, xe cộ, đồ điện tử, điện lạnh và nội thất **thu phí cho từng tin**. Người bán cá nhân chỉ được miễn phí vài tin đầu mỗi kỳ, ví dụ 1 tin bất động sản mỗi 365 ngày, 1 tin ô tô hoặc xe máy mỗi 180 ngày.",
+    "Mức 3 tin của Chợ Tốt là giới hạn số tin đăng của người bán cá nhân ở phần lớn danh mục, không phải số tin được đăng miễn phí.",
+    "Đăng bài trong nhóm Facebook hoặc gửi tin qua Zalo không phải trả phí cho nền tảng, nhưng ở đó không có ai duyệt tin hay đứng ra xử lý khi có tranh chấp.",
+    "Kiểu lừa phổ biến nhất mà công an nhiều lần cảnh báo: đăng hàng rẻ bất thường, đòi **cọc 20-30%** để giữ hàng, nhận tiền xong thì chặn liên lạc.",
+    "Cục An toàn thông tin khuyến cáo không chuyển tiền đặt cọc trước khi xác minh được người bán, và không bao giờ đưa mã OTP hay mật khẩu cho ai.",
+    "Tin dễ bán là tin có tiêu đề ghi rõ hãng, đời máy và tình trạng, có ảnh thật chụp nhiều góc và giá đúng mặt bằng thị trường."
+  ],
+  "sections": [
+    {
+      "id": "dang-tin-rao-vat-o-dau",
+      "title": "Đăng tin rao vặt miễn phí ở đâu tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn có thể đăng tin rao vặt trên các trang rao vặt như **Chợ Tốt**, **Muaban.net** và **eno.vn**, trên Facebook (Marketplace và các nhóm mua bán), và trên Zalo (nhóm hoặc nhắn trực tiếp). Không phải nơi nào cũng miễn phí: Chợ Tốt và Muaban.net thu phí theo tin, chỉ cho một số tin miễn phí; Facebook và Zalo không thu phí đăng bài; eno.vn cho đăng tin không mất phí. Các nơi này còn khác nhau ở việc có người duyệt tin hay không, và ở những gì bạn kiểm tra được về người bán."
+        },
+        {
+          "type": "p",
+          "text": "Rao vặt ngày nay là những tin đăng ngắn để bán đồ cũ, cho thuê nhà, tìm việc hay chào dịch vụ, và người mua liên hệ thẳng với người đăng. Phần lớn giao dịch chốt qua tin nhắn, gặp nhau để xem hàng rồi trả tiền mặt hoặc chuyển khoản. Vì nền tảng thường không giữ tiền hộ hai bên, an toàn phụ thuộc gần như hoàn toàn vào cách bạn giao dịch."
+        },
+        {
+          "type": "table",
+          "caption": "Các nơi đăng tin rao vặt ở Việt Nam, theo trang của từng nền tảng (kiểm tra tháng 12/2026)",
+          "headers": [
+            "Nơi đăng",
+            "Phí đăng tin",
+            "Hạn mức và kiểm duyệt",
+            "Lưu ý"
+          ],
+          "rows": [
+            [
+              "Chợ Tốt",
+              "Thu phí cho từng tin được duyệt ở các chuyên mục có thu phí (bất động sản, xe cộ, đồ điện tử, điện lạnh, nội thất, thú cưng...); cá nhân được vài tin đầu miễn phí mỗi kỳ",
+              "Cá nhân: tối đa 3 tin với phần lớn danh mục; tin có thể bị từ chối nếu không đạt quy định",
+              "Tin được duyệt hiển thị 60 ngày; ô tô, xe máy, bất động sản có thêm gói hội viên trả phí"
+            ],
+            [
+              "Muaban.net",
+              "Theo bảng giá cập nhật 1/4/2026: miễn phí 10 tin mỗi tài khoản dưới dạng tin thường, mỗi chuyên mục 1 tin hiển thị 10 ngày; ngoài ra là tin trả phí",
+              "Có 5 loại tin: Nổi Bật, VIPS, VIP 1, VIP 2 và Tin thường; tin thường trả phí phải mua từ 15 ngày",
+              "Xác minh email thì tin miễn phí được làm mới mỗi 30 ngày"
+            ],
+            [
+              "Nhóm Facebook, Marketplace",
+              "Không trả phí cho nền tảng khi đăng bài",
+              "Quản trị nhóm tự đặt luật; Meta có chính sách thương mại riêng cho Marketplace",
+              "Meta cảnh báo lừa đảo hay xảy ra ở tin xe cộ, nhà cho thuê và đồ gia dụng"
+            ],
+            [
+              "Zalo (nhóm, tin nhắn)",
+              "Không trả phí cho nền tảng khi nhắn tin",
+              "Không có khâu duyệt tin mua bán",
+              "Công an từng cảnh báo tài khoản Zalo giả danh cửa hàng thật"
+            ],
+            [
+              "eno.vn",
+              "Đăng tin không mất phí",
+              "Có danh mục riêng cho đồ điện tử, nội thất, xe, nhà cho thuê, việc làm, dịch vụ",
+              "Giao diện tiếng Việt và tiếng Anh, hợp khi bán cho cả người nước ngoài"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn muốn xem kỹ hơn từng trang theo thành phố và danh mục, đọc thêm [các trang rao vặt Việt Nam](/huong-dan/trang-rao-vat-viet-nam). Nếu bạn cần chỗ bán đồ cũ nhanh trước khi chuyển nhà, có bài [bán đồ cũ ở đâu](/huong-dan/ban-do-cu-o-dau-web-app-thanh-ly)."
+        }
+      ]
+    },
+    {
+      "id": "han-muc-va-phi-dang-tin",
+      "title": "Đăng tin trên Chợ Tốt có mất phí không, được mấy tin miễn phí?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có. Ở các chuyên mục có thu phí, Chợ Tốt tính phí cho từng tin được duyệt, và người bán cá nhân chỉ được vài tin đầu miễn phí mỗi kỳ. Các con số dưới đây lấy từ trang Quy định đăng tin đối với các chuyên mục có thu phí của Trung tâm trợ giúp Chợ Tốt, kiểm tra tháng 12/2026."
+        },
+        {
+          "type": "table",
+          "caption": "Tin miễn phí cho người bán cá nhân và phí mỗi tin được duyệt (chưa gồm VAT) ở các chuyên mục có thu phí, theo Trung tâm trợ giúp Chợ Tốt (kiểm tra tháng 12/2026)",
+          "headers": [
+            "Chuyên mục",
+            "Tin miễn phí cho cá nhân",
+            "Phí mỗi tin được duyệt"
+          ],
+          "rows": [
+            [
+              "Bất động sản (căn hộ, nhà, đất, văn phòng, phòng trọ)",
+              "1 tin đầu mỗi 365 ngày, tính chung mọi chuyên mục và loại tin",
+              "{{vnd:31500-214300}}"
+            ],
+            [
+              "Ô tô, xe tải, xe máy",
+              "1 tin đầu mỗi 180 ngày",
+              "Ô tô, xe máy {{vnd:21000-1200000}}; xe tải {{vnd:30000}}"
+            ],
+            [
+              "Xe đạp",
+              "2 tin đầu mỗi 180 ngày",
+              "{{vnd:15000}}"
+            ],
+            [
+              "Phương tiện khác, phụ tùng xe",
+              "2 tin đầu mỗi 365 ngày",
+              "Phương tiện khác {{vnd:15000}}; phụ tùng {{vnd:10000}}"
+            ],
+            [
+              "Điện thoại, laptop, máy tính bảng, máy tính bàn, tivi, âm thanh",
+              "2 tin đầu mỗi 180 ngày",
+              "Điện thoại, laptop {{vnd:15000}}; máy tính bàn, máy tính bảng {{vnd:11000}}; tivi, âm thanh {{vnd:6000}}"
+            ],
+            [
+              "Tủ lạnh, máy lạnh, máy giặt",
+              "2 tin đầu mỗi 180 ngày",
+              "Tủ lạnh, máy lạnh {{vnd:11000}}; máy giặt {{vnd:7000}}"
+            ],
+            [
+              "Bàn ghế (nội thất)",
+              "2 tin đầu mỗi 180 ngày",
+              "{{vnd:11000}}"
+            ],
+            [
+              "Thú cưng (chó, mèo)",
+              "2 tin đầu mỗi 180 ngày",
+              "{{vnd:11000}}"
+            ],
+            [
+              "Nhạc cụ, thiết bị chơi game",
+              "2 tin đầu mỗi 180 ngày",
+              "{{vnd:2000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Theo cùng trang này, tin được duyệt hiển thị 60 ngày; riêng bất động sản, thời gian hiển thị tùy số ngày bạn trả phí. Bạn có thể thanh toán bằng tài khoản Đồng Tốt, chuyển khoản, thẻ ATM nội địa, thẻ quốc tế hoặc ví MoMo, ZaloPay."
+        },
+        {
+          "type": "h3",
+          "text": "Giới hạn 3 tin của Chợ Tốt nghĩa là gì?"
+        },
+        {
+          "type": "p",
+          "text": "Mức 3 tin là số tin tối đa một người bán cá nhân được đăng ở phần lớn danh mục, không phải số tin được đăng miễn phí. Theo trang Tôi được đăng bao nhiêu tin với một tài khoản của Chợ Tốt (kiểm tra tháng 12/2026), hạn mức này áp dụng khi bạn không dùng gói Cửa hàng, PRO hay Hội viên."
+        },
+        {
+          "type": "table",
+          "caption": "Hạn mức tin đăng trên Chợ Tốt khi không dùng gói Cửa hàng, PRO hay Hội viên, theo Trung tâm trợ giúp Chợ Tốt (kiểm tra tháng 12/2026)",
+          "headers": [
+            "Loại người bán",
+            "Danh mục",
+            "Số tin tối đa"
+          ],
+          "rows": [
+            [
+              "Cá nhân",
+              "Dịch vụ chăm sóc nhà cửa",
+              "10"
+            ],
+            [
+              "Cá nhân",
+              "Xe đạp",
+              "5"
+            ],
+            [
+              "Cá nhân",
+              "Bất động sản, đồ điện tử, tủ lạnh/máy lạnh/máy giặt và phần lớn danh mục khác",
+              "3"
+            ],
+            [
+              "Bán chuyên, môi giới",
+              "Xe cộ",
+              "Không giới hạn"
+            ],
+            [
+              "Bán chuyên, môi giới",
+              "Đồ điện tử, thú cưng, nội thất, đồ ăn",
+              "15"
+            ],
+            [
+              "Bán chuyên, môi giới",
+              "Các danh mục khác (bất động sản: 30 tin cho mỗi loại bán hoặc cho thuê)",
+              "30"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Đẩy tin trên Chợ Tốt có tác dụng gì?"
+        },
+        {
+          "type": "p",
+          "text": "Đẩy tin là dịch vụ trả phí, đưa tin của bạn lên lại đầu trang để có thêm người xem. Theo Trung tâm trợ giúp Chợ Tốt, bạn có thể đẩy ngay theo gói 1, 3 hoặc 7 ngày, mỗi ngày đẩy một lần. Gói 3 ngày rẻ hơn 5%, gói 7 ngày rẻ hơn 10%. Giá cụ thể khác nhau theo danh mục và được công bố ở trang giá đẩy tin riêng. Từ 19/3/2026, việc đẩy tin ô tô và xe máy đi kèm Hạng Tin Đăng hoặc Gói Hội Viên Chợ Tốt Xe."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "text": "Chợ Tốt tính phí cho tin được duyệt; nếu tin bị từ chối, phí được hoàn vào tài khoản Đồng Tốt của bạn. Nếu đang bán đồ cá nhân và đã chạm mức 3 tin ở một danh mục, bạn có thể gỡ tin đã bán trước khi đăng món mới."
+        }
+      ]
+    },
+    {
+      "id": "cach-viet-tin-rao-vat-de-ban-nhanh",
+      "title": "Viết tin rao vặt thế nào để bán nhanh?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tin dễ bán thường có ba thứ: tiêu đề nói đúng món hàng, ảnh thật chụp rõ, và giá trung thực so với thị trường. Chợ Tốt cũng khuyên người mua kiểm tra đúng ba điều này, nên tin thiếu một trong ba sẽ bị lướt qua."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đặt tiêu đề có hãng, đời máy và tình trạng",
+              "text": "Ví dụ: \"Honda Wave S 2012, chính chủ, máy zin\" hoặc \"Tủ lạnh Panasonic 2 cánh, dùng 3 năm\". Không viết \"Thanh lý gấp giá rẻ\" vì người mua tìm theo tên hàng, không tìm theo lời rao."
+            },
+            {
+              "title": "Chụp ảnh thật, đủ góc, cả chỗ hỏng",
+              "text": "Chụp ở chỗ đủ sáng: mặt trước, mặt sau, tem, số máy và các vết trầy. Ảnh chụp lại từ mạng là thứ kẻ lừa đảo hay dùng, theo thông tin của Công an TP Hải Phòng mà báo Pháp luật Việt Nam dẫn lại, nên ảnh thật giúp người mua tin bạn hơn."
+            },
+            {
+              "title": "Định giá theo các tin tương tự",
+              "text": "Tìm cùng mẫu, cùng đời trên vài trang để biết mặt bằng giá. Giá rẻ hơn hẳn thị trường bị Chợ Tốt liệt kê là dấu hiệu đáng ngờ, nên hạ giá quá sâu có thể làm người mua dè chừng."
+            },
+            {
+              "title": "Ghi rõ điều kiện giao dịch",
+              "text": "Ghi khu vực xem hàng (ví dụ Bình Thạnh hay Gò Vấp), giờ bạn rảnh, có giấy tờ hay hóa đơn không, và bạn nhận tiền mặt hay chuyển khoản khi giao hàng."
+            },
+            {
+              "title": "Chọn đúng danh mục",
+              "text": "Tin nằm sai danh mục sẽ không hiện khi người mua lọc tìm, và trên Chợ Tốt còn có thể bị từ chối."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Muốn đăng trên eno.vn, bạn bắt đầu tại [trang đăng tin](/post) và chọn danh mục như [đồ điện tử](/c/electronics), [nội thất và đồ gia dụng](/c/furniture-appliances) hoặc [xe cộ](/c/vehicles)."
+        },
+        {
+          "type": "h3",
+          "text": "Người bán cần cẩn thận gì?"
+        },
+        {
+          "type": "p",
+          "text": "Người bán cũng có thể bị lừa, thường là bằng ảnh chụp màn hình chuyển khoản giả hoặc đường link \"nhận tiền\". Meta khuyên luôn mở tài khoản của mình để xác nhận tiền đã về, kể cả khi người mua đã gửi ảnh giao dịch. Bộ Công an cũng từng cảnh báo trường hợp người giả làm Việt kiều đặt mua số lượng lớn rồi gửi link chuyển tiền quốc tế giả để lấy thông tin ngân hàng và mã OTP."
+        }
+      ]
+    },
+    {
+      "id": "cach-mua-ban-an-toan",
+      "title": "Mua hàng rao vặt thế nào cho an toàn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cách an toàn nhất là gặp người bán, xem và thử hàng tận tay rồi mới trả tiền. Chợ Tốt khuyên đi ít nhất hai người, ưu tiên nhận hàng rồi mới thanh toán, và hạn chế chuyển tiền trước, nhất là khi mua lần đầu hoặc mua món giá trị lớn."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Kiểm tra giá và người bán trước khi hẹn",
+              "text": "So giá với các tin cùng mẫu. Xem tài khoản người bán đã hoạt động bao lâu và có những tin nào khác. Cách kiểm tra chi tiết có ở bài [kiểm tra người bán uy tín trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+            },
+            {
+              "title": "Nhắn tin trong ứng dụng càng lâu càng tốt",
+              "text": "Meta cảnh báo khi đối phương sớm đòi chuyển sang điện thoại hay email, vì như vậy bạn mất lịch sử tin nhắn trên nền tảng."
+            },
+            {
+              "title": "Hẹn ở nơi công cộng, đi cùng người quen",
+              "text": "Chọn quán cà phê hoặc sảnh tòa nhà có camera. Báo cho người thân bạn đi đâu, gặp ai."
+            },
+            {
+              "title": "Kiểm tra hàng tại chỗ",
+              "text": "Bật máy, thử các chức năng, đối chiếu số máy, IMEI hoặc số khung với giấy tờ. Với xe máy, xem thêm bài [mua Honda Wave S cũ](/huong-dan/mua-honda-wave-s-cu). Với điện thoại và laptop, xem [mua đồ điện tử cũ ở đâu uy tín](/huong-dan/mua-dien-thoai-laptop-cu-o-dau-uy-tin)."
+            },
+            {
+              "title": "Trả tiền khi đã nhận hàng, giữ lại bằng chứng",
+              "text": "Lưu tin nhắn, ảnh tin đăng, số tài khoản và biên lai chuyển khoản. Chợ Tốt và Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao (Bộ Công an) đều khuyên giữ những bằng chứng này phòng khi có tranh chấp."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Có nên chuyển cọc khi mua hàng online không?"
+        },
+        {
+          "type": "p",
+          "text": "Không nên chuyển cọc cho người bạn chưa xác minh được. Trong cảnh báo ngày 4/11/2024 đăng trên báo Nhân Dân, **Cục An toàn thông tin** khuyến cáo không chuyển tiền đặt cọc trước. Cảnh báo cũng nêu một đối tượng ở Đắk Nông bị cáo buộc chiếm khoảng {{vnd:500000000}} của hàng trăm người bằng tin bán xe cũ giá rẻ, kéo dài từ tháng 1/2024 đến khi bị bắt."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Kịch bản lừa cọc hay gặp nhất",
+          "text": "Báo Pháp luật Việt Nam (13/11/2023) dẫn thông tin từ Công an TP Hải Phòng, qua vụ việc do Phòng An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao xử lý: kẻ gian lấy ảnh hàng thật trên mạng, lập tài khoản Facebook hoặc Zalo giả danh cửa hàng, rao giá rẻ rồi đòi cọc 20-30% giá trị đơn. Nhận tiền xong, chúng rút tiền, không giao hàng và chặn liên lạc. Có vụ còn đòi cọc nhiều lần liên tiếp."
+        }
+      ]
+    },
+    {
+      "id": "cac-chieu-lua-dao-rao-vat",
+      "title": "Những chiêu lừa đảo nào hay gặp khi mua bán rao vặt?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đa số các vụ đều xoay quanh việc lấy tiền trước khi giao hàng, hoặc dụ bạn bấm vào đường link để lấy thông tin ngân hàng. Bảng dưới gom các chiêu mà cơ quan chức năng và nền tảng đã cảnh báo, kèm dấu hiệu nhận biết."
+        },
+        {
+          "type": "table",
+          "caption": "Các chiêu lừa trên trang rao vặt và mạng xã hội, theo cảnh báo của công an, Cục An toàn thông tin, Chợ Tốt và Meta",
+          "headers": [
+            "Chiêu lừa",
+            "Dấu hiệu",
+            "Cách tránh"
+          ],
+          "rows": [
+            [
+              "Hàng giá rẻ bất thường, đòi cọc giữ hàng",
+              "Giá thấp hơn hẳn thị trường, giục chuyển cọc vì \"nhiều người hỏi\"",
+              "Không cọc khi chưa xem hàng; so giá trước"
+            ],
+            [
+              "Hàng không đúng mô tả",
+              "Ảnh mờ hoặc ảnh lấy từ mạng, trả lời mập mờ về nguồn gốc",
+              "Đòi ảnh chụp mới, xem hàng tận tay"
+            ],
+            [
+              "Ảnh chuyển khoản giả (lừa người bán)",
+              "Gửi ảnh chụp màn hình thay vì để tiền về tài khoản",
+              "Mở ứng dụng ngân hàng kiểm tra số dư"
+            ],
+            [
+              "Link \"thanh toán an toàn\" hoặc chuyển tiền quốc tế giả",
+              "Gửi đường link đòi nhập thẻ, mã OTP",
+              "Không bấm link lạ, không đưa OTP hay mật khẩu"
+            ],
+            [
+              "Kéo ra khỏi nền tảng",
+              "Vừa hỏi đã xin số điện thoại hoặc email",
+              "Nhắn tiếp trong ứng dụng, cảnh giác nếu bị giục"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Bị lừa chuyển tiền rồi thì làm gì?"
+        },
+        {
+          "type": "p",
+          "text": "Ngừng liên lạc với đối phương, gom toàn bộ tin nhắn, số tài khoản, biên lai chuyển khoản, rồi báo ngay cho cơ quan công an gần nhất. Đồng thời báo cáo tin đăng hoặc tài khoản đó với nền tảng: Meta cho báo cáo tin đăng và người dùng trên Marketplace, còn Chợ Tốt nhận báo cáo tin đáng ngờ qua bộ phận Chăm sóc khách hàng. Trên eno.vn, xem trang [an toàn khi giao dịch](/safety) và [trung tâm trợ giúp](/help)."
+        }
+      ]
+    },
+    {
+      "id": "rao-vat-tieng-anh-nguoi-nuoc-ngoai",
+      "title": "Rao vặt ở Việt Nam bằng tiếng Anh thì đăng ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nếu muốn bán cho người nước ngoài hoặc người Việt quen đọc tiếng Anh, bạn có thể đăng trên eno.vn. Trang rao vặt này có cả tiếng Việt và tiếng Anh, dành cho người nước ngoài lẫn người Việt đang sống ở Việt Nam. Món dễ bán cho nhóm này thường là đồ nội thất, đồ điện tử, xe máy và nhà cho thuê, nhất là vào lúc họ dọn về hoặc chuẩn bị rời Việt Nam."
+        },
+        {
+          "type": "p",
+          "text": "Danh sách các trang và nhóm rao vặt người nước ngoài hay dùng có ở bài [trang rao vặt cho người nước ngoài ở Việt Nam](/huong-dan/trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam). Nếu bạn cho người nước ngoài thuê nhà, đọc thêm [cho người nước ngoài thuê nhà ở TP.HCM](/huong-dan/cho-nguoi-nuoc-ngoai-thue-nha-tphcm)."
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Bảng giá đẩy tin và gói hội viên của Chợ Tốt: giá thay đổi theo danh mục, nên xem trực tiếp trong mục Quản lý tin trên Chợ Tốt.",
+            "Thủ tục sang tên xe khi mua qua rao vặt: hỏi công an nơi đăng ký xe, hoặc xem bài về từng dòng xe như [Honda Wave S cũ](/huong-dan/mua-honda-wave-s-cu).",
+            "Đặt cọc thuê nhà và cách lấy lại cọc: xem [tiền cọc thuê nhà](/rental-deposit-vietnam).",
+            "Đòi lại tiền đã chuyển cho kẻ lừa đảo: việc này do cơ quan công an và ngân hàng của bạn giải quyết, kết quả tùy từng vụ."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Đăng tin rao vặt miễn phí ở đâu?",
+      "a": "Nơi đăng tin rao vặt ở Việt Nam gồm Chợ Tốt, Muaban.net, nhóm Facebook, Facebook Marketplace, Zalo và eno.vn, nhưng mức phí mỗi nơi khác nhau. Theo Chợ Tốt (kiểm tra tháng 12/2026), các chuyên mục như bất động sản, xe cộ và đồ điện tử thu phí từng tin, người bán cá nhân chỉ được vài tin miễn phí mỗi kỳ. Muaban.net cho một số tin thường miễn phí. Nhóm Facebook và Zalo không thu phí đăng bài, nhưng không có ai duyệt tin hay xử lý tranh chấp."
+    },
+    {
+      "q": "Chợ Tốt được đăng bao nhiêu tin miễn phí?",
+      "a": "Theo Trung tâm trợ giúp Chợ Tốt (kiểm tra tháng 12/2026), ở các chuyên mục có thu phí, người bán cá nhân được miễn phí 1 tin bất động sản mỗi 365 ngày, 1 tin ô tô, xe tải hoặc xe máy mỗi 180 ngày, và 2 tin mỗi 180 ngày với xe đạp, điện thoại, laptop, tivi, tủ lạnh, máy lạnh, máy giặt hay bàn ghế. Các tin sau đó Chợ Tốt thu phí từng tin. Mức tối đa 3 tin là giới hạn số tin đăng, không phải số tin miễn phí."
+    },
+    {
+      "q": "Có nên chuyển tiền cọc khi mua hàng trên mạng không?",
+      "a": "Không nên chuyển tiền cọc khi mua hàng trên mạng nếu chưa xác minh được người bán. Cục An toàn thông tin khuyến cáo không chuyển tiền đặt cọc trước, còn Chợ Tốt khuyên hạn chế chuyển tiền cho người bán trước khi nhận hàng. Kiểu lừa phổ biến là rao hàng rẻ bất thường, đòi cọc 20-30% để giữ hàng rồi chặn liên lạc. Cách an toàn nhất là gặp mặt, xem hàng rồi mới trả tiền."
+    },
+    {
+      "q": "Làm sao biết người bán trên Facebook là lừa đảo?",
+      "a": "Người bán lừa đảo trên Facebook thường rao giá thấp hơn hẳn thị trường, dùng ảnh chụp lại từ mạng, giục chuyển cọc gấp và né khi được hỏi về nguồn gốc hàng. Meta cảnh báo thêm dấu hiệu sớm đòi chuyển sang điện thoại hay email, hoặc gửi link thanh toán bên ngoài. Tài khoản mới lập, ít bạn bè và không có tin đăng nào khác cũng là dấu hiệu nên cẩn thận."
+    },
+    {
+      "q": "Bị lừa chuyển cọc mua hàng online phải làm sao?",
+      "a": "Khi bị lừa chuyển cọc mua hàng online, hãy ngừng liên lạc với kẻ lừa, lưu lại toàn bộ tin nhắn, ảnh tin đăng, số tài khoản nhận tiền và biên lai chuyển khoản, rồi trình báo ngay với cơ quan công an gần nhất. Bạn cũng nên báo cáo tài khoản và tin đăng đó với nền tảng như Facebook hay Chợ Tốt để người khác không bị lừa tiếp."
+    },
+    {
+      "q": "Đẩy tin Chợ Tốt là gì, có mất phí không?",
+      "a": "Đẩy tin Chợ Tốt là dịch vụ trả phí, đưa tin rao vặt lên lại đầu trang để có thêm người xem. Theo Trung tâm trợ giúp Chợ Tốt, có thể đẩy ngay theo gói 1, 3 hoặc 7 ngày, mỗi ngày một lần, trong đó gói 3 ngày rẻ hơn 5% và gói 7 ngày rẻ hơn 10%. Giá đẩy tin khác nhau theo danh mục."
+    },
+    {
+      "q": "Trang rao vặt nào ở Việt Nam có tiếng Anh?",
+      "a": "eno.vn là trang rao vặt ở Việt Nam có cả tiếng Việt và tiếng Anh, dành cho người Việt lẫn người nước ngoài sống tại Việt Nam. Trên eno.vn có các danh mục đồ điện tử, nội thất, xe cộ, nhà cho thuê, việc làm và dịch vụ, và việc đăng tin không mất phí. Trang này hợp khi bạn muốn bán đồ cho người nước ngoài đang dọn về hoặc sắp rời Việt Nam."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Quy định đăng tin đối với các chuyên mục có thu phí",
+      "publisher": "Chợ Tốt",
+      "url": "https://trogiup.chotot.com/nguoi-ban/quy-dinh-dang-tin-doi-voi-cac-chuyen-muc-co-thu-phi/"
+    },
+    {
+      "title": "Tôi được đăng bao nhiêu tin với một tài khoản?",
+      "publisher": "Chợ Tốt",
+      "url": "https://trogiup.chotot.com/nguoi-ban/toi-duoc-dang-bao-nhieu-tin-voi-mot-tai-khoan/"
+    },
+    {
+      "title": "Mẹo mua hàng an toàn",
+      "publisher": "Chợ Tốt",
+      "url": "https://trogiup.chotot.com/nguoi-mua/meo-mua-hang-an-toan/"
+    },
+    {
+      "title": "Đẩy tin là gì?",
+      "publisher": "Chợ Tốt",
+      "url": "https://trogiup.chotot.com/nguoi-ban/day-tin-la-gi/"
+    },
+    {
+      "title": "Bảng giá dịch vụ Đăng tin lẻ trên Muaban.net",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/bang-gia-dich-vu-dang-tin-tren-muaban-net/"
+    },
+    {
+      "title": "Marketplace safety",
+      "publisher": "Meta",
+      "url": "https://www.meta.com/safety/scam-prevention/marketplace-safety/"
+    },
+    {
+      "title": "Cảnh giác khi thực hiện mua bán qua mạng xã hội",
+      "publisher": "Báo Nhân Dân",
+      "url": "https://nhandan.vn/post-842993.html"
+    },
+    {
+      "title": "Lừa đảo trực tuyến và 4 khuyến cáo quan trọng với người mua hàng",
+      "publisher": "VnEconomy",
+      "url": "https://vneconomy.vn/lua-dao-truc-tuyen-va-4-khuyen-cao-quan-trong-voi-nguoi-mua-hang.htm"
+    },
+    {
+      "title": "Mất tiền oan vì chuyển cọc mua hàng online",
+      "publisher": "Báo Pháp luật Việt Nam",
+      "url": "https://baophapluat.vn/mat-tien-oan-vi-chuyen-coc-mua-hang-online-post495160.html"
+    },
+    {
+      "title": "Bộ Công an cảnh báo về thủ đoạn lừa đảo mới",
+      "publisher": "Thời báo Tài chính Việt Nam",
+      "url": "https://thoibaotaichinhvietnam.vn/bo-cong-an-canh-bao-ve-thu-doan-lua-dao-moi-67106.html"
+    },
+    {
+      "title": "Post a listing",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/post"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-01",
+  "images": {
+    "hero": {
+      "id": "4344395743d63a535a5c7257ae3c8b136c18d6971f7fcb26e93c37477b47df70",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai người xem xét chiếc đèn bên cạnh điện thoại lớn có hình minh họa đồ gia dụng và xe đạp.",
+      "caption": "Đăng tin rao vặt và mua đồ cũ an toàn."
+    },
+    "figures": [
+      {
+        "id": "53a07846de9a65a5e961579f5de2f0ee331b75d27eb3ebf01352fef86945812d",
+        "w": 1448,
+        "h": 1086,
+        "after": "cach-viet-tin-rao-vat-de-ban-nhanh",
+        "alt": "Máy ảnh, hai hình minh họa chiếc ghế và kính lúp làm nổi bật vết sờn trên mặt ghế.",
+        "caption": "Hình ảnh rõ ràng và chi tiết tình trạng món đồ trong tin rao vặt."
+      },
+      {
+        "id": "2d1bafe9f1c0cbf6e62332a390e7ab876fe040acec47c46e917a378f8598b2ce",
+        "w": 1448,
+        "h": 1086,
+        "after": "cach-mua-ban-an-toan",
+        "alt": "Người mua kiểm tra chiếc đèn trước mặt người bán, bên cạnh chiếc ví đóng trên bàn và biểu tượng khiên phía trên.",
+        "caption": "Xem hàng tận tay rồi mới trả tiền."
+      }
+    ]
+  }
+}

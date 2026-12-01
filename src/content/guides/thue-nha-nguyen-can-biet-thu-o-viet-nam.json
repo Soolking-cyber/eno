@@ -1,0 +1,477 @@
+{
+  "slug": "thue-nha-nguyen-can-biet-thu-o-viet-nam",
+  "title": "Thuê nhà nguyên căn, biệt thự: cần kiểm tra gì trước khi ký",
+  "description": "Nhà phố, nhà hẻm hay biệt thự ở Thảo Điền, Quận 7, Tây Hồ, Đà Nẵng: giá chào thuê có ngày, kiểm tra ngập và hẻm ô tô, hợp đồng theo luật, sổ hồng chủ nhà.",
+  "h1": "Thuê nhà nguyên căn, biệt thự ở Việt Nam: thuê ở đâu, giá bao nhiêu và kiểm tra gì trước khi ký",
+  "eyebrow": "Thuê nhà",
+  "intro": "Trước khi ký hợp đồng thuê nhà nguyên căn, hãy kiểm tra 4 điều: nhà có ngập không, ô tô có vào tới cổng không, ai trả tiền sửa chữa, và người ký có đúng là chủ nhà không. Theo Luật Nhà ở 2023, hợp đồng thuê nhà phải lập thành văn bản nhưng không bắt buộc công chứng. Khu nhiều người thuê nhà nguyên căn và biệt thự nhất là Thảo Điền, Quận 7 (TP.HCM), Tây Hồ (Hà Nội) và Sơn Trà, Ngũ Hành Sơn (Đà Nẵng).",
+  "keyPoints": [
+    "Theo Luật Nhà ở 2023 (Luật số 27/2023/QH15), hợp đồng thuê nhà phải **lập thành văn bản**. Hợp đồng chỉ cần công chứng khi hai bên muốn.",
+    "Theo luật, nhà vẫn được cho thuê dù chưa có giấy chứng nhận. Vì vậy người thuê phải tự hỏi xem sổ hồng hoặc giấy tờ chứng minh quyền sở hữu, và đối chiếu xem người ký có phải chủ nhà không.",
+    "Ngày 30/11/2026, [eno.vn Rent Index](/hcmc-rent-index) tính giá chào thuê trung vị của nhà nguyên căn ở TP.HCM là {{vnd:67200000}} một tháng, dựa trên 66 tin đăng.",
+    "Một số tuyến đường ở Thảo Điền ngập khi mưa lớn và triều cường. Theo báo Tiền Phong (16/9/2026), công trình chống ngập ở đây dự kiến đến năm 2027 mới xong.",
+    "Theo Điều 172, bên muốn chấm dứt hợp đồng trước hạn phải báo trước **ít nhất 30 ngày**, trừ khi hợp đồng thỏa thuận khác."
+  ],
+  "sections": [
+    {
+      "id": "thue-nha-nguyen-can-la-thue-nha-gi",
+      "title": "Thuê nhà nguyên căn là thuê nhà gì: nhà phố, nhà hẻm hay biệt thự?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thuê nhà nguyên căn là thuê trọn một căn nhà riêng chứ không phải một phòng hay một căn hộ chung cư. Tin đăng thường chia thành ba loại: **nhà phố** (nhà mặt tiền), **nhà hẻm** (miền Nam gọi là hẻm, Hà Nội gọi là ngõ, Đà Nẵng gọi là kiệt) và **biệt thự**. Biệt thự có thể là biệt thự đơn lập hoặc biệt thự song lập trong khu đô thị có cổng. Mỗi loại cần kiểm tra những điểm khác nhau."
+        },
+        {
+          "type": "table",
+          "caption": "Các loại nhà nguyên căn thường gặp trong tin cho thuê và điểm cần xem trước",
+          "headers": [
+            "Loại nhà",
+            "Cách ghi trong tin",
+            "Đặc điểm",
+            "Cần kiểm tra trước"
+          ],
+          "rows": [
+            [
+              "Nhà phố",
+              "nhà phố, nhà mặt tiền",
+              "Nhà ống cao tầng, mặt quay ra đường lớn",
+              "Tiếng ồn xe cộ, cầu thang nhiều tầng, tầng trệt có phải xây để làm cửa hàng không"
+            ],
+            [
+              "Nhà hẻm",
+              "nhà hẻm, nhà ngõ, nhà kiệt",
+              "Nằm trong hẻm sau đường chính, thường yên tĩnh và rẻ hơn",
+              "Tin có ghi **hẻm ô tô / ngõ ô tô / kiệt ô tô** không, hẻm có đọng nước khi mưa không"
+            ],
+            [
+              "Biệt thự đơn lập",
+              "biệt thự, villa",
+              "Nhà riêng có sân vườn, có khi có hồ bơi",
+              "Ai trả tiền chăm vườn, vệ sinh hồ bơi, bảo vệ; hệ thống điện và máy bơm đã cũ chưa"
+            ],
+            [
+              "Biệt thự song lập, liền kề trong khu",
+              "biệt thự song lập, liền kề",
+              "Nằm trong khu đô thị có cổng, như Ciputra hay Starlake ở Hà Nội",
+              "Nội quy và phí của khu, ai là người trả"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ô tô có vào được hay không ảnh hưởng thẳng đến giá. Theo bảng giá tham khảo của Muaban.net cho Tây Hồ, đọc ngày 1/12/2026, biệt thự trong ngõ ô tô có giá {{vnd:50000000-80000000}} một tháng, thấp hơn biệt thự song lập trong khu Ciputra, Starlake ({{vnd:70000000-120000000}})."
+        }
+      ]
+    },
+    {
+      "id": "thue-nha-nguyen-can-o-dau",
+      "title": "Thuê nhà nguyên căn ở đâu: Quận 2, Quận 7, Bình Thạnh, Tây Hồ và Đà Nẵng",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ở TP.HCM, nhà nguyên căn và biệt thự cho người nước ngoài thuê tập trung ở Thảo Điền, An Phú (Quận 2) và Phú Mỹ Hưng (Quận 7). Ở Hà Nội, khu tương ứng là Tây Hồ, quanh Hồ Tây. Ở Đà Nẵng là phía biển, gồm Sơn Trà và Ngũ Hành Sơn (có An Thượng). Tin đăng hiện vẫn dùng tên quận cũ."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Hợp đồng ghi tên phường mới",
+          "text": "Từ ngày 1/7/2025 không còn cấp quận, nên địa chỉ chính thức đã đổi sang tên phường mới. Ví dụ, theo Tuổi Trẻ, đường Nguyễn Văn Hưởng trước thuộc phường Thảo Điền nay thuộc **phường An Khánh**. Hợp đồng sẽ ghi tên mới, vì vậy hãy đối chiếu để chắc chắn địa chỉ trên hợp đồng đúng là căn nhà bạn đã xem. Bài [các quận TP.HCM nên thuê nhà ở đâu](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau) có bảng tên cũ và tên phường mới."
+        },
+        {
+          "type": "h3",
+          "text": "Thuê nhà Quận 2 (Thảo Điền, An Phú) giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Ở Quận 2, nhà nguyên căn có giá chào thuê trung vị cao, nhưng chênh lệch giữa các căn rất lớn. Ngày 30/11/2026, [eno.vn Rent Index](/hcmc-rent-index) tính giá trung vị của nhà nguyên căn ở Quận 2 (Thủ Đức) là {{vnd:51600000}} một tháng, dựa trên 53 tin. Một nửa số tin nằm trong khoảng {{vnd:19600000-128900000}}. Thảo Điền có biệt thự ven sông, có căn có hồ bơi, nhưng cũng là khu hay ngập nhất (xem phần kiểm tra bên dưới)."
+        },
+        {
+          "type": "h3",
+          "text": "Thuê nhà Quận 7 và Bình Thạnh có nhiều lựa chọn không?"
+        },
+        {
+          "type": "p",
+          "text": "Trên eno.vn thì chưa nhiều: ngày 30/11/2026, Rent Index chỉ có 7 tin nhà nguyên căn ở Quận 7 và 1 tin ở Bình Thạnh. Số tin này quá ít để tính giá trung vị. Phú Mỹ Hưng là khu quy hoạch, có cả biệt thự và nhà phố. Bài [thuê nhà Quận 7, Phú Mỹ Hưng](/huong-dan/thue-nha-quan-7-phu-my-hung) đi qua từng khu. Ở Quận 7, ngày 1/12/2026 Muaban.net có một tin biệt thự 5 phòng ngủ, 200 m² ở khu Everich, giá {{vnd:60000000}} một tháng. Các căn đang cho thuê có trong mục [nhà cho thuê trên eno.vn](/c/rentals)."
+        },
+        {
+          "type": "h3",
+          "text": "Thuê nhà Tây Hồ, Hồ Tây có những loại nào?"
+        },
+        {
+          "type": "p",
+          "text": "Ở Tây Hồ có đủ loại: biệt thự trong ngõ hẹp, biệt thự ven Hồ Tây có vườn, biệt thự có hồ bơi riêng, và biệt thự trong khu như Ciputra, Starlake. Giá từng loại nằm trong bảng ở phần sau. Nếu một căn hộ hợp với bạn hơn, xem bài [thuê căn hộ Tây Hồ](/huong-dan/thue-can-ho-tay-ho)."
+        },
+        {
+          "type": "h3",
+          "text": "Đà Nẵng: Sơn Trà và Ngũ Hành Sơn"
+        },
+        {
+          "type": "p",
+          "text": "Nhà nguyên căn ở Đà Nẵng rẻ hơn nhiều so với hai thành phố lớn. Nhiều tin là nhà trong **kiệt**, nên hãy xem tin có ghi kiệt ô tô không. Ở Ngũ Hành Sơn cũng có biệt thự cho thuê: ngày 1/12/2026 Muaban.net có tin \"Villa khu FPT\", 2 phòng ngủ, 180 m², giá {{vnd:37000000}} một tháng."
+        }
+      ]
+    },
+    {
+      "id": "gia-thue-nha-nguyen-can-biet-thu",
+      "title": "Giá thuê nhà nguyên căn, biệt thự bao nhiêu một tháng?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cả nước không có một mức giá chung. Nhà nguyên căn ở khu nhiều người nước ngoài tại TP.HCM thường đắt gấp mấy lần một căn tương tự ở Đà Nẵng, còn biệt thự Tây Hồ đắt nhất. Các con số dưới đây là giá chào thuê, chủ nhà thường bớt khi thương lượng. Mỗi con số đều ghi rõ nguồn và ngày."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào thuê trung vị nhà nguyên căn ở TP.HCM theo eno.vn Rent Index, số liệu ngày 30/11/2026 (một tháng)",
+          "headers": [
+            "Khu vực",
+            "Trung vị",
+            "Một nửa số tin nằm trong khoảng",
+            "Số tin nhà nguyên căn"
+          ],
+          "rows": [
+            [
+              "Toàn TP.HCM",
+              "{{vnd:67200000}}",
+              "{{vnd:19600000-128900000}}",
+              "66"
+            ],
+            [
+              "Quận 2 (Thủ Đức), gồm Thảo Điền",
+              "{{vnd:51600000}}",
+              "{{vnd:19600000-128900000}}",
+              "53"
+            ],
+            [
+              "Quận 7 (Phú Mỹ Hưng)",
+              "Quá ít tin để công bố",
+              "—",
+              "7"
+            ],
+            [
+              "Bình Thạnh",
+              "Quá ít tin để công bố",
+              "—",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ngày 30/11/2026, phần lớn các quận có quá ít tin nhà nguyên căn để [eno.vn Rent Index](/hcmc-rent-index) công bố giá trung vị, nên chỉ nên dùng con số này để tham khảo. Trang Rent Index ghi rõ nguồn của từng đợt số liệu. Giá căn hộ theo quận có trong bài [giá thuê nhà TP.HCM theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan)."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào thuê nhà nguyên căn và biệt thự một tháng, theo các trang Muaban.net đọc ngày 1/12/2026",
+          "headers": [
+            "Thành phố, khu vực",
+            "Loại nhà",
+            "Giá chào thuê"
+          ],
+          "rows": [
+            [
+              "TP.HCM, Quận 2 / Quận 7 / Bình Thạnh",
+              "Nhà nguyên căn (khoảng giá của trang)",
+              "{{vnd:4500000-50000000}} / {{vnd:4500000-50000000}} / {{vnd:5000000-50000000}}"
+            ],
+            [
+              "TP.HCM, Thảo Điền",
+              "Biệt thự 6 phòng ngủ, 780 m², hồ bơi riêng, đủ nội thất",
+              "{{vnd:98000000}}"
+            ],
+            [
+              "TP.HCM, An Phú (Quận 2)",
+              "Biệt thự 4 phòng ngủ, 200 m²",
+              "{{vnd:35000000}}"
+            ],
+            [
+              "TP.HCM, Everich (Quận 7)",
+              "Biệt thự 5 phòng ngủ, 200 m²",
+              "{{vnd:60000000}}"
+            ],
+            [
+              "Hà Nội, Tây Hồ",
+              "Biệt thự trong ngõ ô tô, 100-150 m², 3-4 phòng ngủ",
+              "{{vnd:50000000-80000000}}"
+            ],
+            [
+              "Hà Nội, Tây Hồ",
+              "Biệt thự song lập, liền kề (Ciputra, Starlake)",
+              "{{vnd:70000000-120000000}}"
+            ],
+            [
+              "Hà Nội, Tây Hồ",
+              "Biệt thự ven hồ có sân vườn",
+              "{{vnd:120000000-200000000}}"
+            ],
+            [
+              "Hà Nội, Tây Hồ",
+              "Biệt thự có hồ bơi riêng",
+              "từ {{vnd:200000000}}"
+            ],
+            [
+              "Đà Nẵng, Hải Châu / Sơn Trà / Ngũ Hành Sơn",
+              "Nhà nguyên căn (khoảng giá của trang)",
+              "từ {{vnd:15000000}} đến hơn {{vnd:50000000}} / {{vnd:12000000-45000000}} / {{vnd:10000000-35000000}}"
+            ],
+            [
+              "Đà Nẵng, Ngũ Hành Sơn",
+              "Villa khu FPT, 2 phòng ngủ, 180 m²",
+              "{{vnd:37000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chính Muaban.net ghi rằng các khoảng giá theo quận chỉ mang tính tham khảo. Khoảng giá ở TP.HCM tính cả những căn nhà nhỏ trong hẻm, nên mức thấp nhất thấp hơn nhiều so với giá trung vị Quận 2 của Rent Index. Nội thất, hồ bơi và hẻm ô tô đều đẩy giá lên."
+        }
+      ]
+    },
+    {
+      "id": "di-xem-nha-can-kiem-tra-gi",
+      "title": "Đi xem nhà nguyên căn cần kiểm tra gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Khi xem nhà nguyên căn, cần tự kiểm tra 4 việc mà ở chung cư ban quản lý thường lo thay: ngập nước, đường cho ô tô, an ninh, và ai trả tiền sửa chữa, bảo trì. Hãy có câu trả lời bằng văn bản trước khi đặt cọc."
+        },
+        {
+          "type": "h3",
+          "text": "Đường trước nhà có bị ngập không?"
+        },
+        {
+          "type": "p",
+          "text": "Ở một số khu của TP.HCM thì có, và Thảo Điền là điểm được nhắc đến nhiều nhất. Theo báo Tiền Phong (16/9/2026), các đường Thảo Điền, Quốc Hương, Xuân Thủy và Nguyễn Văn Hưởng ngập khi mưa lớn, nhất là khi trùng triều cường. Cũng theo bài báo này, công trình chống ngập ở đây khởi công ngày 25/10/2025 và dự kiến hoàn thành năm 2027."
+        },
+        {
+          "type": "p",
+          "text": "Theo Tuổi Trẻ ngày 26/6/2026, từ đầu năm Sở Xây dựng TP.HCM đã ghi nhận 26 tuyến đường ngập do mưa. Bài báo còn nêu 8 điểm dễ ngập do triều, trong đó có đường Nguyễn Văn Hưởng (phường An Khánh) và đường Huỳnh Tấn Phát (phường Phú Thuận). Ngập do mưa thường sâu 10-30 cm và rút trong vòng 30 phút sau khi tạnh mưa. Khi đi xem nhà, hãy hỏi hàng xóm nước lên cao tới đâu, tìm vệt nước trên cổng và tường, và xem nền tầng trệt có cao hơn mặt đường không."
+        },
+        {
+          "type": "h3",
+          "text": "Ô tô có vào tới cổng không?"
+        },
+        {
+          "type": "p",
+          "text": "Nhiều hẻm chỉ vừa cho xe máy, nên hãy tự đi xe vào tới cổng, tốt nhất vào giờ cao điểm. Xem taxi, xe cấp cứu và [xe chuyển nhà](/huong-dan/dich-vu-chuyen-nha-tron-goi-tphcm) có vào được không. Sau đó hỏi xe đậu ở đâu và có mất thêm phí không."
+        },
+        {
+          "type": "h3",
+          "text": "Ai trả tiền sửa chữa, chăm vườn và hồ bơi?"
+        },
+        {
+          "type": "p",
+          "text": "Hợp đồng ghi ai thì người đó trả, vì vậy hợp đồng phải ghi rõ. Luật Nhà ở 2023 yêu cầu hợp đồng nêu quyền và nghĩa vụ của từng bên. Nếu chủ nhà không sửa hư hỏng nặng, Điều 172 cho phép bạn chấm dứt hợp đồng. Còn với các việc nhỏ hơn, mọi thứ chỉ dựa vào những gì hợp đồng ghi."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Sửa chữa:** thỏa thuận ai trả khoản nào, ví dụ chủ nhà lo mái, điện, máy bơm, máy lạnh, còn bạn lo những hư hỏng do mình gây ra. Ghi cả thời hạn sửa những việc gấp.",
+            "**Vườn và hồ bơi:** hỏi nhà có sẵn người làm vườn, vệ sinh hồ bơi không, ai trả tiền và họ đến mấy lần. Chi phí mỗi nơi một khác, nên hãy đề nghị ghi cách làm hiện tại vào văn bản.",
+            "**An ninh:** kiểm tra khóa, cổng, khung sắt cửa sổ và đèn. Nếu nhà trong khu có bảo vệ, hỏi bảo vệ lo những gì và ai đóng phí.",
+            "**Điện nước:** hỏi hợp đồng điện, nước đứng tên ai, và chụp chỉ số đồng hồ ngày nhận nhà. Hóa đơn được nói kỹ trong [hướng dẫn thuê nhà cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) (tiếng Anh)."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Ghi lại mọi hư hỏng lúc nhận nhà và chụp ảnh có ngày. Tiền cọc sẽ được hoàn dựa trên biên bản đó, như bài [hướng dẫn về tiền cọc](/rental-deposit-vietnam) (tiếng Anh) giải thích."
+        }
+      ]
+    },
+    {
+      "id": "hop-dong-thue-nha-va-tien-coc",
+      "title": "Hợp đồng thuê nhà nguyên căn và tiền cọc cần ghi những gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hợp đồng thuê nhà phải lập thành văn bản, còn công chứng là tùy hai bên. Quy định này nằm trong Luật Nhà ở 2023 (Luật số 27/2023/QH15), được Quốc hội thông qua ngày 27/11/2023 và có hiệu lực từ ngày 1/8/2024. Hợp đồng thuê là thỏa thuận giữa bạn (bên thuê) và chủ nhà (bên cho thuê). Bài [hợp đồng thuê là gì](/huong-dan/hop-dong-thue-la-gi-ben-cho-thue-ben-thue) nói rõ nghĩa vụ của mỗi bên."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Bằng văn bản:** theo [Điều 163](https://hethongphapluat.com/luat-nha-o-2023/dieu-163), hợp đồng phải có thông tin hai bên, mô tả nhà và thửa đất, giá thuê, thời hạn và cách thanh toán, thời hạn thuê, quyền và nghĩa vụ mỗi bên, ngày có hiệu lực và chữ ký.",
+            "**Công chứng:** theo [Điều 164](https://hethongphapluat.com/luat-nha-o-2023/dieu-164), hợp đồng thuê nhà không phải công chứng, trừ khi hai bên muốn. Nếu không thỏa thuận ngày hiệu lực, hợp đồng có hiệu lực từ ngày ký.",
+            "**Chấm dứt trước hạn:** theo [Điều 172](https://hethongphapluat.com/luat-nha-o-2023/dieu-172), chủ nhà chỉ được đơn phương chấm dứt trong các trường hợp luật liệt kê. Ví dụ: bên thuê không trả tiền thuê từ 3 tháng trở lên, dùng nhà sai mục đích, tự ý sửa chữa, hoặc cho thuê lại khi chưa được đồng ý. Bên thuê được chấm dứt nếu chủ nhà không sửa hư hỏng nặng hoặc tăng giá thuê bất hợp lý. Bên chấm dứt phải báo trước ít nhất 30 ngày, trừ khi có thỏa thuận khác.",
+            "**Chất lượng nhà:** theo [Điều 160](https://hethongphapluat.com/luat-nha-o-2023/dieu-160), nhà cho thuê phải an toàn, có đủ hệ thống điện, cấp nước và thoát nước, trừ khi hai bên thỏa thuận khác."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Điều 163 không đưa tiền cọc vào nội dung bắt buộc của hợp đồng. Vì vậy mức cọc và điều kiện giữ hay trả cọc là do hai bên thương lượng. Hãy ghi vào hợp đồng số tiền cọc, cọc được trừ vào những khoản nào và khi nào được trả lại. Nếu bạn là chủ nhà cho người nước ngoài thuê, xem bài [cho người nước ngoài thuê nhà ở TP.HCM](/huong-dan/cho-nguoi-nuoc-ngoai-thue-nha-tphcm)."
+        }
+      ]
+    },
+    {
+      "id": "vi-sao-phai-xem-so-hong-chu-nha",
+      "title": "Vì sao phải xem sổ hồng của chủ nhà trước khi ký?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phải xem vì luật cho phép cho thuê nhà mà không cần giấy chứng nhận, nên một người không phải chủ nhà vẫn có thể đứng ra ký hợp đồng. Theo [Điều 160](https://hethongphapluat.com/luat-nha-o-2023/dieu-160) Luật Nhà ở 2023, nhà cho thuê không bắt buộc phải có giấy chứng nhận. Tuy vậy, nhà đó không được đang bị kê biên để thi hành án, và không được có quyết định thu hồi đất hay thông báo giải tỏa, phá dỡ."
+        },
+        {
+          "type": "p",
+          "text": "Nếu người ký hợp đồng hóa ra không phải chủ nhà, hoặc căn nhà bị kê biên hay sắp phá dỡ, cả hợp đồng lẫn tiền cọc của bạn đều có thể mất. Vài bước kiểm tra trước khi chuyển tiền sẽ bảo vệ bạn."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Xem bản gốc sổ hồng hoặc sổ đỏ",
+              "text": "Đề nghị xem bản gốc giấy chứng nhận, không chỉ ảnh chụp trên điện thoại. Đối chiếu địa chỉ và tên chủ sở hữu với căn nhà và với hợp đồng."
+            },
+            {
+              "title": "Đối chiếu người ký với giấy tờ",
+              "text": "Xem căn cước của người ký và so với tên trên sổ. Nếu người ký là môi giới, người thân hay công ty, hãy yêu cầu văn bản ủy quyền của chủ nhà và giữ một bản."
+            },
+            {
+              "title": "Hỏi về đồng sở hữu và thế chấp",
+              "text": "Hỏi trên sổ còn ai đứng tên chung không và nhà có đang thế chấp ngân hàng không. Nếu có, đề nghị chủ nhà ghi vào hợp đồng rằng việc cho thuê đã được phép."
+            },
+            {
+              "title": "Chỉ chuyển tiền vào tài khoản chủ nhà",
+              "text": "Chuyển tiền cọc và tiền thuê vào tài khoản đứng tên chủ nhà hoặc người được ủy quyền, và lấy biên nhận có chữ ký. Bài [kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien) liệt kê các dấu hiệu cần cảnh giác."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "text": "Có trường hợp người đang thuê đem nhà cho người khác thuê lại. Theo Điều 172, nếu việc cho thuê lại không được chủ nhà đồng ý, chủ nhà có quyền chấm dứt hợp đồng gốc, và bạn có thể mất chỗ ở. Nếu người cho thuê không phải người đứng tên trên sổ, hãy yêu cầu văn bản đồng ý của chủ nhà."
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Thuê căn hộ chung cư: xem bài [thuê chung cư TP.HCM](/huong-dan/thue-chung-cu-tphcm).",
+            "Tranh chấp khi hợp đồng đã có vấn đề, như bị giữ cọc hay chủ nhà biến mất. Những việc này cần luật sư đọc hợp đồng và giấy chứng nhận.",
+            "Mua sắm nội thất cho nhà trống: xem [mua đồ nội thất cũ ở Hà Nội](/huong-dan/mua-do-noi-that-cu-ha-noi) hoặc [mua sofa cũ TP.HCM](/huong-dan/mua-sofa-cu-tphcm).",
+            "Cho người nước ngoài thuê nhà của bạn: xem [hướng dẫn cho chủ nhà](/huong-dan/cho-nguoi-nuoc-ngoai-thue-nha-tphcm)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Thuê nhà Tây Hồ giá bao nhiêu một tháng?",
+      "a": "Theo bảng giá tham khảo của Muaban.net, đọc ngày 1/12/2026, biệt thự trong ngõ ô tô là loại rẻ nhất ở Tây Hồ. Đắt hơn là biệt thự song lập trong khu Ciputra, Starlake, rồi đến biệt thự ven Hồ Tây có vườn. Biệt thự có hồ bơi riêng đắt nhất. Muaban.net ghi bảng giá chỉ mang tính tham khảo. Con số cụ thể của từng loại nằm trong bảng giá ở phần trên của bài."
+    },
+    {
+      "q": "Thuê nhà Quận 2 giá bao nhiêu?",
+      "a": "Ngày 30/11/2026, eno.vn Rent Index tính giá chào thuê trung vị của nhà nguyên căn ở Quận 2 (Thủ Đức, gồm Thảo Điền) dựa trên 53 tin đăng. Mức này thấp hơn trung vị toàn TP.HCM. Giá thuê nhà ở Quận 2 chênh lệch rất lớn, từ nhà nhỏ trong hẻm đến biệt thự ven sông có hồ bơi ở Thảo Điền. Bảng giá ở phần trên ghi số liệu cụ thể và ngày."
+    },
+    {
+      "q": "Thuê nhà Bình Thạnh nguyên căn có dễ không?",
+      "a": "Ngày 30/11/2026, eno.vn Rent Index chỉ có 1 tin nhà nguyên căn ở Bình Thạnh, quá ít để tính giá trung vị. Theo bảng tham khảo của Muaban.net đọc ngày 1/12/2026, nhà nguyên căn ở Bình Thạnh có khoảng giá rộng, tương tự Quận 2 và Quận 7. Khi xem nhà ở Bình Thạnh, hãy kiểm tra hẻm ô tô và tình trạng ngập như mọi khu khác."
+    },
+    {
+      "q": "Hợp đồng thuê nhà nguyên căn có cần công chứng không?",
+      "a": "Hợp đồng thuê nhà nguyên căn không bắt buộc công chứng. Điều 164 Luật Nhà ở 2023 miễn công chứng cho hợp đồng thuê nhà, trừ khi hai bên muốn. Điều 163 vẫn yêu cầu hợp đồng thuê nhà phải lập thành văn bản, có thông tin hai bên, mô tả căn nhà, giá thuê, cách thanh toán, thời hạn, quyền và nghĩa vụ mỗi bên. Hợp đồng có chữ ký là thứ bảo vệ người thuê khi có tranh chấp."
+    },
+    {
+      "q": "Nhà chưa có sổ hồng có được cho thuê không?",
+      "a": "Có. Theo Điều 160 Luật Nhà ở 2023, nhà cho thuê không bắt buộc phải có giấy chứng nhận (sổ hồng). Tuy vậy, căn nhà không được đang bị kê biên, và không được có quyết định thu hồi đất hay thông báo giải tỏa, phá dỡ. Người thuê vẫn nên đề nghị xem sổ hồng, và kiểm tra người ký hợp đồng có phải chủ nhà hoặc có văn bản ủy quyền của chủ nhà không."
+    },
+    {
+      "q": "Chủ nhà có được đơn phương chấm dứt hợp đồng thuê nhà không?",
+      "a": "Chủ nhà chỉ được đơn phương chấm dứt hợp đồng thuê nhà trong các trường hợp Điều 172 Luật Nhà ở 2023 liệt kê. Ví dụ: bên thuê không trả tiền thuê từ 3 tháng trở lên, dùng nhà sai mục đích, tự ý sửa chữa, hoặc cho thuê lại khi chưa được đồng ý. Bên chấm dứt hợp đồng phải báo trước ít nhất 30 ngày, trừ khi có thỏa thuận khác, và phải bồi thường nếu vi phạm gây thiệt hại."
+    },
+    {
+      "q": "Thảo Điền có bị ngập không?",
+      "a": "Một số tuyến đường ở Thảo Điền, TP.HCM có bị ngập. Theo báo Tiền Phong ngày 16/9/2026, các đường Thảo Điền, Quốc Hương, Xuân Thủy và Nguyễn Văn Hưởng ngập khi mưa lớn, nhất là khi gặp triều cường. Công trình chống ngập ở đây khởi công tháng 10/2025 và dự kiến hoàn thành năm 2027. Khi xem nhà ở Thảo Điền, nên hỏi hàng xóm nước thường lên cao tới đâu."
+    },
+    {
+      "q": "Thuê nhà nguyên căn thì ai trả tiền sửa chữa?",
+      "a": "Ai trả tiền sửa chữa nhà nguyên căn phụ thuộc vào hợp đồng thuê, vì luật yêu cầu hợp đồng ghi quyền và nghĩa vụ của mỗi bên. Người thuê nên thỏa thuận bằng văn bản ai lo mái, điện, máy bơm, máy lạnh, sân vườn và hồ bơi. Theo Điều 172 Luật Nhà ở 2023, nếu chủ nhà không sửa hư hỏng nặng, người thuê có quyền đơn phương chấm dứt hợp đồng."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Điều 160 Luật Nhà ở 2023: Điều kiện của nhà ở tham gia giao dịch",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-160"
+    },
+    {
+      "title": "Điều 163 Luật Nhà ở 2023: Nội dung của hợp đồng về nhà ở",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-163"
+    },
+    {
+      "title": "Điều 164 Luật Nhà ở 2023: Công chứng, chứng thực hợp đồng về nhà ở",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-164"
+    },
+    {
+      "title": "Điều 172 Luật Nhà ở 2023: Đơn phương chấm dứt hợp đồng thuê nhà ở",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-172"
+    },
+    {
+      "title": "Luật Nhà ở 2023 số 27/2023/QH15",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/dat-dai/luat-nha-o-2023-so-27-2023-qh15-284800-d1.html"
+    },
+    {
+      "title": "HCMC Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "'Khu nhà giàu' Thảo Điền bao giờ hết ngập?",
+      "publisher": "Tiền Phong",
+      "url": "https://tienphong.vn/khu-nha-giau-thao-dien-bao-gio-het-ngap-post1876601.tpo"
+    },
+    {
+      "title": "Ho Chi Minh City lists most flood-prone streets, including one in former Thao Dien",
+      "publisher": "Tuoi Tre News",
+      "url": "https://news.tuoitre.vn/ho-chi-minh-city-lists-most-flood-prone-streets-including-one-in-former-thao-dien-103260626100336837.htm"
+    },
+    {
+      "title": "Cho thuê nhà tại TPHCM giá rẻ, cập nhật 12/2026",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/cho-thue-nha-ho-chi-minh"
+    },
+    {
+      "title": "Cho thuê biệt thự, villa TP.HCM - T12/2026",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/biet-thu-villa-ho-chi-minh"
+    },
+    {
+      "title": "Cho thuê biệt thự, villa quận Tây Hồ giá tốt T12/2026",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/biet-thu-villa-quan-tay-ho-ha-noi"
+    },
+    {
+      "title": "Cho thuê nhà Đà Nẵng giá rẻ, vị trí đẹp T12/2026",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/cho-thue-nha-da-nang"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-01",
+  "images": {
+    "hero": {
+      "id": "20813525800d1e71e0f15d087a5f62e5a44036a322a48f40d4da3d5b5256a507",
+      "w": 1672,
+      "h": 941,
+      "alt": "Ngôi nhà giữa cây xanh nằm cạnh ô tô và vũng nước, phía trước có cờ lê, tờ giấy trắng và chìa khóa.",
+      "caption": "Những điều cần kiểm tra trước khi ký hợp đồng thuê nhà tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "b6971bfecac0ab9c520b805938418ca349c352f183865f868d6573f3b1ffbe15",
+        "w": 1448,
+        "h": 1086,
+        "after": "di-xem-nha-can-kiem-tra-gi",
+        "alt": "Ba cảnh minh họa nước mưa đọng trước cửa, ô tô tiến đến cổng và đường ống rò rỉ bên cạnh cờ lê.",
+        "caption": "Kiểm tra ngập nước, lối ô tô vào và trách nhiệm sửa chữa, bảo trì."
+      }
+    ]
+  }
+}

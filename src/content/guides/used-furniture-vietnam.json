@@ -1,0 +1,378 @@
+{
+  "slug": "used-furniture-vietnam",
+  "title": "Used furniture in Vietnam: shops vs online marketplaces",
+  "description": "Where to buy used furniture in Vietnam: resale shops, markets, consignment and Chợ Tốt or Facebook Marketplace compared, with dated prices and checks before you pay.",
+  "h1": "Used furniture in Vietnam: resale shops, consignment and online marketplaces compared",
+  "eyebrow": "Home and furniture",
+  "intro": "In Vietnam, you can buy used furniture in two main ways: from thanh lý (resale) shops and markets, which own their stock, or on online marketplaces such as Chợ Tốt and Facebook Marketplace, where you buy from the owner. Shops let you see many pieces in one visit and may deliver. Marketplaces usually have lower prices and more choice, but you check every piece yourself. Furniture consignment is rare, and its terms vary from shop to shop.",
+  "keyPoints": [
+    "Most used-furniture shops in Vietnam buy their stock outright (thu mua – thanh lý). Consignment (ký gửi) is better documented for clothing than for furniture.",
+    "Chợ Tốt, run by Công ty TNHH Chợ Tốt (part of Carousell Group), tells buyers not to send money or a deposit before seeing the item. Its safety tips also say to meet in a public place or bring someone with you.",
+    "When we checked on 30 November 2026, Facebook's purchase-protection page said the policy did not apply in the region it was viewed from. Treat a Marketplace deal as unprotected.",
+    "According to VnExpress (October 2019), a market at 124 Pham The Hien, District 8, sold a closet for {{vnd:1000000-3000000}} and a table with four wooden chairs for {{vnd:6000000-10000000}}.",
+    "Before you pay for a wooden piece, check the joints, hinges and screws, and look for termites or wood borers (mối mọt). Chợ Tốt's furniture advice lists the hinges, joints and screws, and its advice on used beds adds termites (mối mọt)."
+  ],
+  "sections": [
+    {
+      "id": "where-to-buy-used-furniture",
+      "title": "Where can I buy used furniture in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "There are four places to buy used furniture in Vietnam: resale shops, second-hand markets, the occasional consignment shop, and online marketplaces. Shops and markets let you see and compare stock in person. Online marketplaces have more choice, but each deal is between you and a stranger."
+        },
+        {
+          "type": "p",
+          "text": "In Vietnamese, the words to search for are **đồ cũ** (second-hand goods), **thanh lý** (clearance or resale), **thu mua** (buying up used goods) and **ký gửi** (consignment). Most shop signs and online listings use these words rather than English."
+        },
+        {
+          "type": "table",
+          "caption": "Ways to buy used furniture in Vietnam, compared (sources listed below the guide, checked 30 November 2026)",
+          "headers": [
+            "Option",
+            "Who you buy from",
+            "Main advantage",
+            "Main risk"
+          ],
+          "rows": [
+            [
+              "Resale (thanh lý) shop",
+              "A shop that bought the stock outright and often repaired it",
+              "Many pieces in one visit, and some shops deliver",
+              "Shop prices include the shop's margin, and after-sale terms vary by shop"
+            ],
+            [
+              "Second-hand market or furniture street",
+              "Clusters of small traders and carpenters",
+              "Wooden pieces repaired on site, and you can bargain",
+              "Little or no warranty, and you check everything yourself"
+            ],
+            [
+              "Consignment (ký gửi) shop",
+              "The shop sells for the owner and takes a commission",
+              "The shop has already screened the stock",
+              "Rare for furniture, and terms vary by shop"
+            ],
+            [
+              "Online marketplace (Chợ Tốt, Facebook Marketplace, Muaban.net)",
+              "The owner, or a shop posting its stock",
+              "Widest choice and lowest asking prices",
+              "Deposit and transfer scams, and no platform protection on a local deal"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you are in Hanoi, see [where to buy used furniture in Hanoi](/guides/used-furniture-hanoi). For Ho Chi Minh City shops in more detail, see [second-hand furniture in Ho Chi Minh City](/secondhand-furniture-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "resale-shops-and-markets",
+      "title": "How do resale shops and second-hand furniture markets work?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Resale shops and markets buy used furniture from households, closed cafés, restaurants and offices. They repair the pieces and then resell them at a mark-up. You pay the shop's price, but you see the piece before you buy, and a shop can often deliver it."
+        },
+        {
+          "type": "p",
+          "text": "In January 2019, VnExpress reported about ten used-furniture chains in Ho Chi Minh City, most of them in suburban areas where rents are low. One chain told VnExpress that it sold at 40–70% of the price of a new item. VnExpress also linked free delivery, free assembly, free returns and a six-month guarantee to that chain. These are 2019 figures from one chain, so ask any shop what it offers now."
+        },
+        {
+          "type": "h3",
+          "text": "Where are the used furniture streets in Ho Chi Minh City?"
+        },
+        {
+          "type": "p",
+          "text": "Three clusters have been reported, though the reports are old. In October 2019, VnExpress described about 20 shops in the alley at **124 Pham The Hien, District 8**, where carpenters repair wooden tables, wardrobes, beds and desks before selling them. In 2016, Tuoi Tre News counted more than 20 second-hand shops along a three-kilometre stretch of **Kha Van Can, Thu Duc**. It also reported several shops on a 500-metre stretch of **Pham Van Bach, Tan Binh**."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Old district names",
+          "text": "Since July 2025, official addresses use new ward names. Sellers and listings still use the old district names, so this guide does too. The street clusters above come from 2016 and 2019 reports, so check that a shop is still trading before you travel."
+        },
+        {
+          "type": "h3",
+          "text": "Do second-hand furniture shops give a warranty?"
+        },
+        {
+          "type": "p",
+          "text": "Some shops give a warranty, but many do not. Chợ Tốt's advice on used beds says a bed bought from another person comes without a warranty. If a shop does offer one, ask for the terms on the receipt: how long it lasts, what it covers, and whether delivery and returns are included."
+        }
+      ]
+    },
+    {
+      "id": "consignment-furniture",
+      "title": "Is there consignment for used furniture in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Furniture consignment shops are rare in Vietnam. The consignment shops covered in the Vietnamese press mostly sell clothing, accessories, toys and small household goods. Furniture is usually sold through shops that buy it outright."
+        },
+        {
+          "type": "p",
+          "text": "In December 2015, Tuoi Tre News reported typical consignment terms. On items above {{vnd:150000}}, the shop took 20% of the sale price. On cheaper items, it took a flat {{vnd:10000-30000}} for each item sold. The owner was paid after 40 to 70 days, and some shops also charged for the time an item stayed on the shelf."
+        },
+        {
+          "type": "p",
+          "text": "In January 2014, VnExpress described two Hanoi consignment shops with different rules. One accepted only stylish items in good condition and gave unsold stock to charity after two months. The other set no time limit. If you find a shop that takes furniture on consignment, get its commission, holding period, payout date and damage policy in writing."
+        }
+      ]
+    },
+    {
+      "id": "online-marketplaces",
+      "title": "Chợ Tốt, Facebook Marketplace or Muaban.net: which is best for used furniture?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chợ Tốt has the largest furniture section of the sites we checked. Facebook Marketplace and Facebook groups are where many expats sell when they leave Vietnam. On all three sites you deal with the seller directly, and the platform does not stand behind the deal."
+        },
+        {
+          "type": "p",
+          "text": "Chợ Tốt is run by Công ty TNHH Chợ Tốt, which belongs to Carousell Group. Its Ho Chi Minh City furniture and household section had at least nine pages of listings on 30 November 2026. They were sorted into wardrobes and shelves, beds, tables and chairs, and other furniture."
+        },
+        {
+          "type": "table",
+          "caption": "Online marketplaces for used furniture in Vietnam, as checked on 30 November 2026",
+          "headers": [
+            "Platform",
+            "Run by",
+            "What we saw",
+            "Protection for buyers"
+          ],
+          "rows": [
+            [
+              "Chợ Tốt",
+              "Công ty TNHH Chợ Tốt (Carousell Group)",
+              "At least nine pages of furniture and household listings in Ho Chi Minh City",
+              "Safety tips only: no advance transfers or deposits, meet in a public place, report dishonest sellers to Chợ Tốt"
+            ],
+            [
+              "Facebook Marketplace",
+              "Meta",
+              "Listings and chats tied to Facebook profiles",
+              "The purchase-protection page said the policy did not apply in the region it was viewed from"
+            ],
+            [
+              "Muaban.net",
+              "Muaban.net",
+              "15 results in its Ho Chi Minh City furniture category, several marked negotiable (thỏa thuận)",
+              "Links to its own guide on safe transactions"
+            ],
+            [
+              "eno.vn",
+              "eno.vn, a classifieds marketplace for expats and locals",
+              "A [furniture and appliances category](/c/furniture-appliances)",
+              "eno.vn does not inspect items, so use the same checks"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "The scam to expect",
+          "text": "The most common trick is a seller who asks for a deposit or a transfer before you have seen the piece, often saying another buyer is waiting. Chợ Tốt tells its buyers not to pay in advance. See [how to check a seller before paying](/guides/check-seller-before-paying-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "used-furniture-prices",
+      "title": "How much does used furniture cost in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The price of used furniture depends on the material, the condition and who is selling. Repaired solid wood from a market can cost more than a flat-pack piece from a private seller. The figures below are asking prices or reported prices, each dated, not price guarantees."
+        },
+        {
+          "type": "table",
+          "caption": "Reported and asking prices for used furniture in Ho Chi Minh City, by source and date",
+          "headers": [
+            "Item",
+            "Price",
+            "Source and date"
+          ],
+          "rows": [
+            [
+              "Closet or wardrobe, repaired wood",
+              "{{vnd:1000000-3000000}}",
+              "VnExpress, Pham The Hien market, October 2019"
+            ],
+            [
+              "Table with four wooden chairs, repaired",
+              "{{vnd:6000000-10000000}}",
+              "VnExpress, Pham The Hien market, October 2019"
+            ],
+            [
+              "Six-piece wooden sofa set (salon gỗ 6 món), Binh Thanh",
+              "{{vnd:35000000}} asking",
+              "[Muaban.net listing](https://muaban.net/dien-may/noi-that-ngoai-that-quan-binh-thanh-ho-chi-minh/can-ban-salon-go-6-mon-tay-12-su-dung-gia-dinh-id71338463), read 30 November 2026: the listing had already expired (tin đã hết hạn)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chợ Tốt's advice page on used household goods, last updated in February 2025, says they are often 50–75% cheaper than new. Use that figure as a rough guide only, and compare several listings for the same type of piece before you make an offer. For sofas, see [used sofa prices and checks](/guides/used-sofa)."
+        }
+      ]
+    },
+    {
+      "id": "checks-before-you-pay",
+      "title": "What should I check before buying used furniture?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check the frame, the joints and the material before you agree a price. In Vietnam's humid climate, also look for termites and wood borers in any wooden piece. Chợ Tốt's furniture advice covers the size, the material, the hinges, joints and screws, cracks and peeling, and missing parts; its advice on used beds adds termites (mối mọt). Its safety tips cover not paying in advance. The other checks below are general precautions."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Measure first",
+              "text": "Measure your room, the door and the lift before you go. Ask the seller for the item's exact dimensions."
+            },
+            {
+              "title": "Identify the material",
+              "text": "Solid wood and metal last longer than plastic or particleboard. The material also tells you whether the price is fair."
+            },
+            {
+              "title": "Check joints and fittings",
+              "text": "Rock the piece and open every door and drawer. Loose joints, hinges or screws mean a repair you will pay for."
+            },
+            {
+              "title": "Look for pests and damage",
+              "text": "Look for cracks, warping, peeling and fine wood dust, which is a sign of borers (mối mọt). On beds and sofas, check the seams too."
+            },
+            {
+              "title": "Confirm what is included",
+              "text": "Check that legs, shelves, cushions and screws for flat-pack pieces are all there before you agree a price."
+            },
+            {
+              "title": "Pay on collection",
+              "text": "Pay when you collect, in person. Get a receipt from a shop and keep the chat with a private seller."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Big pieces need a van. Saigon Moving, an official eno.vn partner, lists its services on [its eno.vn page](/saigonmoving). Its prices are shown on its own listing and vary by move. See also [moving furniture in Saigon](/guides/saigonmoving)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Selling your own furniture: see [where to sell used items in Vietnam](/guides/where-to-sell-used-items-vietnam) and [selling up before you leave](/selling-up-before-you-leave-vietnam).",
+            "Buying new furniture or furnishing a home from scratch: see [furnishing a home in Vietnam](/furnishing-a-home-in-vietnam).",
+            "Used appliances and electronics such as fridges, TVs and laptops: see [where to buy used electronics](/guides/where-to-buy-used-electronics-vietnam).",
+            "Cities other than Ho Chi Minh City and Hanoi: none of the sources we read named shops there, so search Chợ Tốt for your province."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Where can I buy used furniture in Vietnam?",
+      "a": "Used furniture in Vietnam is sold by thanh lý (resale) shops, at second-hand furniture markets, and on online marketplaces such as Chợ Tốt, Facebook Marketplace and Muaban.net. Resale shops buy their stock outright, often repair it, and sometimes deliver. Online marketplaces put you in touch with the owner directly. They usually have more choice and lower asking prices, but no protection for the buyer."
+    },
+    {
+      "q": "Is it safe to buy used furniture on Chợ Tốt?",
+      "a": "Buying used furniture on Chợ Tốt is reasonably safe if you follow Chợ Tốt's own safety tips. Do not transfer money or pay a deposit before you see the item. Meet in a public place or bring someone with you, and check the material and condition yourself. Report a dishonest seller to Chợ Tốt staff. Chợ Tốt is a classifieds site, so it does not guarantee the deal."
+    },
+    {
+      "q": "Does Facebook Marketplace protect buyers in Vietnam?",
+      "a": "Facebook Marketplace purchase protection should not be assumed for a used-furniture deal in Vietnam. When we checked on 30 November 2026, Facebook's purchase-protection help page said the policy did not apply in the region it was viewed from. A local Marketplace deal paid in cash or by bank transfer is between you and the seller, so pay only when you collect the piece."
+    },
+    {
+      "q": "How much cheaper is used furniture than new in Vietnam?",
+      "a": "Used furniture in Vietnam often costs half to three-quarters less than new. Chợ Tốt's advice page, last updated in February 2025, says used household goods are often 50–75% cheaper than new. In 2019, VnExpress reported that one Ho Chi Minh City chain sold at 40–70% of the new price. Real prices depend on the material, the condition and the seller."
+    },
+    {
+      "q": "Are there consignment shops for furniture in Vietnam?",
+      "a": "Consignment shops that take furniture are rare in Vietnam. Most used-furniture shops buy their stock outright instead. The consignment shops covered by Tuoi Tre News in 2015 mostly sold clothing, toys and small household goods. They took a commission and paid the owner after 40 to 70 days. If you find one that takes furniture, get its commission and holding period in writing."
+    },
+    {
+      "q": "What should I check on a used wooden bed or wardrobe?",
+      "a": "On a used wooden bed or wardrobe in Vietnam, check every joint, hinge and screw for looseness. Look for cracks, warping and peeling, and for fine wood dust that shows termites or wood borers (mối mọt). Chợ Tốt's advice on used beds also says a bed bought from another person comes without a warranty. Measure your doorway and lift before you agree a price."
+    },
+    {
+      "q": "Where is the old furniture market in Ho Chi Minh City?",
+      "a": "The old furniture market reported by VnExpress in October 2019 is the alley at 124 Pham The Hien, District 8, Ho Chi Minh City. It had about 20 shops, where carpenters repair and sell wooden tables, wardrobes, beds and desks. Tuoi Tre News reported other second-hand shop clusters on Kha Van Can in Thu Duc and Pham Van Bach in Tan Binh in 2016. Check that shops are still trading before you go."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mua Bán Đồ Gia Dụng, Nội Thất, Cây Cảnh Giá Rẻ Tp Hồ Chí Minh",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/tp-ho-chi-minh/mua-ban-noi-ngoai-that-do-gia-dung"
+    },
+    {
+      "title": "Quy định bảo vệ mua hàng (Purchase protection)",
+      "publisher": "Facebook Help Centre (Meta)",
+      "url": "https://www.facebook.com/help/228307904608701"
+    },
+    {
+      "title": "Nội thất, ngoại thất tại Hồ Chí Minh",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/dien-may/noi-that-ngoai-that-ho-chi-minh"
+    },
+    {
+      "title": "Cần bán salon gỗ 6 món, tay 12, sử dụng gia đình",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/dien-may/noi-that-ngoai-that-quan-binh-thanh-ho-chi-minh/can-ban-salon-go-6-mon-tay-12-su-dung-gia-dinh-id71338463"
+    },
+    {
+      "title": "Có nên mua đồ nội thất cũ?",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/kinh-nghiem/co-nen-mua-do-noi-that-cu.html"
+    },
+    {
+      "title": "Có nên dùng lại giường cũ của người khác?",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/kinh-nghiem/co-nen-dung-lai-giuong-cu-cua-nguoi-khac.html"
+    },
+    {
+      "title": "Đồ gia dụng cũ",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/kinh-nghiem/do-gia-dung-cu.html"
+    },
+    {
+      "title": "Second-hand furniture boom in HCMC",
+      "publisher": "VnExpress International",
+      "url": "https://e.vnexpress.net/news/business/companies/second-hand-furniture-boom-in-hcmc-3862543.html"
+    },
+    {
+      "title": "Saigon's old furniture market in business for 30 years",
+      "publisher": "VnExpress International",
+      "url": "https://e.vnexpress.net/news/life/trend/saigon-s-old-furniture-market-in-business-for-30-year-4002546.html"
+    },
+    {
+      "title": "Browsing Saigon second-hand markets for quality items at cheaper prices",
+      "publisher": "Tuoi Tre News",
+      "url": "https://news.tuoitre.vn/browsing-saigon-second-hand-markets-for-quality-items-at-cheaper-prices-1032823.htm"
+    },
+    {
+      "title": "Consignment stores boom in Vietnam",
+      "publisher": "Tuoi Tre News",
+      "url": "https://news.tuoitre.vn/news/audio/20151231/consignment-stores-boom-in-vietnam/1288.html"
+    },
+    {
+      "title": "Bán đồ cũ, lãi trăm triệu",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/ban-do-cu-lai-tram-trieu-2936510.html"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-01"
+}
