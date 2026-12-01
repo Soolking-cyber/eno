@@ -13,6 +13,7 @@ import { attrFiltersFrom, attrWhere, rangeWhereFrom } from '@/lib/attr-match'
 import { POSTED_FACET_KEY, postedOffered } from '@/lib/posted-filter'
 import { VIDEO_FACET_KEY, videoOffered } from '@/lib/video-filter'
 import { fold } from '@/lib/fold'
+import { commissionUrlPrefixes } from '@/lib/affiliate-commission'
 import { textPredicate } from '@/lib/search-match'
 import { aliasesFor } from '@/generated/model-lineage'
 import { localizeListingTitles } from '@/lib/translate'
@@ -213,6 +214,24 @@ export type FeedFilterOptions = {
    * never sit on opposite sides of a 5-minute step. Omitted = the current time.
    */
   now?: Date
+  /**
+   * Leave out every listing whose outbound link earns eno a commission (src/lib/affiliate-commission.ts). ONLY the MCP
+   * server's search asks (owner 2026-12-01, Manufact policy review: the ChatGPT and Claude directories refuse sponsored
+   * content in a plugin's results); the site, A2A, UCP and ODP keep those listings and their `sponsored` label.
+   */
+  noCommission?: boolean
+}
+
+/**
+ * NOT a commission listing, as a Prisma predicate: isCommissionLink's hosts as URL prefixes, either scheme, any case.
+ * ⛔ `affiliateUrl: null` IS SPELLED OUT: SQL's NOT over a NULL column is NULL, so a bare NOT would drop every ordinary
+ * listing (they all have no outbound link).
+ */
+export const NOT_COMMISSION_WHERE: Prisma.ListingWhereInput = {
+  OR: [
+    { affiliateUrl: null },
+    { NOT: { OR: commissionUrlPrefixes.flatMap((p) => [p, p.replace(/^https:/, 'http:')]).map((startsWith) => ({ affiliateUrl: { startsWith, mode: 'insensitive' as const } })) } },
+  ],
 }
 
 /** Parse the feed's search params and build the Prisma where clause + the tracked sub-filters. */
@@ -254,6 +273,7 @@ export async function buildFeedFilters(searchParams: URLSearchParams, opts: Feed
   // Public feed shows only AVAILABLE listings — sold/hidden stay in the seller's
   // dashboard, out of the browse feed.
   andFilters.push({ status: 'active' })
+  if (opts.noCommission) andFilters.push(NOT_COMMISSION_WHERE)
   /**
    * ⚠️ THE SINGLE HIGHEST-LEVERAGE EXCLUSION IN THE APP. eno.vn is a licensed sàn TMĐT and may not
    * offer e-visa or itinerary services — but those are ORDINARY `Listing` rows owned by one desk
@@ -704,15 +724,15 @@ export async function buildFeedFilters(searchParams: URLSearchParams, opts: Feed
  * facet counts (handed the decision, see releasedParams) and the map's buildings. The typeahead and
  * saved-search alerts apply the same rule over their own queries.
  */
-export async function resolveFeedFilters(searchParams: URLSearchParams, opts: { now?: Date } = {}) {
-  const f = await buildFeedFilters(searchParams, { now: opts.now })
+export async function resolveFeedFilters(searchParams: URLSearchParams, opts: { now?: Date; noCommission?: boolean } = {}) {
+  const f = await buildFeedFilters(searchParams, { now: opts.now, noCommission: opts.noCommission })
   if (!f.districtInference || !hasPlainTextFallback(f.districtInference)) return f
   const anyRow = async (x: { andFilters: Prisma.ListingWhereInput[]; priceFilter: Prisma.ListingWhereInput | null; teachersIn: boolean }) =>
     anyListingCached(await scopedListingWhere({ AND: x.andFilters.filter((c) => c !== x.priceFilter) }, { teachers: x.teachersIn }))
   // ⚠️ A FAILED PROBE KEEPS THE DISTRICT READING (opus): the net must not turn a search that would
   // have answered into a 500. Failures are not cached, so the next request asks again.
   if (await anyRow(f).catch(() => true)) return f
-  const plain = await buildFeedFilters(searchParams, { inferDistrict: false, now: opts.now })
+  const plain = await buildFeedFilters(searchParams, { inferDistrict: false, now: opts.now, noCommission: opts.noCommission })
   return (await anyRow(plain).catch(() => false)) ? plain : f
 }
 

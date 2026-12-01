@@ -1231,6 +1231,7 @@ const nextConfig: NextConfig = {
         { source: "/.well-known/oauth-protected-resource/api/mcp", destination: "/api/well-known/oauth-protected-resource/mcp" },
         // The ChatGPT app's address of the same server (src/app/api/mcp/route.ts Surface): its own document, resource = that address.
         { source: "/.well-known/oauth-protected-resource/api/mcp/chatgpt", destination: "/api/well-known/oauth-protected-resource/mcp-chatgpt" },
+        { source: "/.well-known/oauth-protected-resource/api/mcp/ads", destination: "/api/well-known/oauth-protected-resource/mcp-ads" },
         { source: "/.well-known/oauth-protected-resource/:path*", destination: "/api/well-known/oauth-protected-resource" },
         /**
          * ⛔ META AND GOOGLE JUDGE A FEED URL BY ITS FILE EXTENSION, NOT BY WHAT IT SERVES.

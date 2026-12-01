@@ -35,11 +35,13 @@ export const LIST_TTL_MS = 15 * 60_000
  * The MCP Apps extension (stable; extensions/overview): the tools' `_meta.ui.resourceUri` cards (src/lib/mcp/apps.ts). A
  * 2026-07-28 host negotiates it through `capabilities.extensions` (basic/versioning, Extension Negotiation); `{}` = no
  * settings. Only server/discover states it: `initialize`'s capabilities stay as the handshake era has always read them.
+ * The Skills extension (src/lib/mcp/skills.ts, specified against 2026-07-28) is declared the same way; its skills/list and
+ * skills/get results are CacheableResults (ttlMs + cacheScope REQUIRED), hence CACHEABLE below.
  */
-export const MODERN_EXTENSIONS = { 'io.modelcontextprotocol/ui': {} }
+export const MODERN_EXTENSIONS = { 'io.modelcontextprotocol/ui': {}, 'io.modelcontextprotocol/skills': {} }
 
 /** The methods whose result is a CacheableResult in 2026-07-28 (schema.ts: DiscoverResult, List*Result, ReadResourceResult). */
-const CACHEABLE = new Set(['server/discover', 'tools/list', 'resources/list', 'resources/templates/list', 'resources/read'])
+const CACHEABLE = new Set(['server/discover', 'tools/list', 'resources/list', 'resources/templates/list', 'resources/read', 'skills/list', 'skills/get'])
 /** Removed in 2026-07-28 (changelog, SEP-2575): answered "Method not found" (404) to a modern request. `initialize` never
  *  gets here: it always selects the handshake era (eraOf). */
 export const REMOVED_IN_MODERN = new Set(['ping', 'logging/setLevel'])

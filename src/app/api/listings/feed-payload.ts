@@ -28,7 +28,7 @@ import { adEligibleRequest, pickAd, withAd } from '@/lib/ads/serve'
  * the Cache-Control it is served with. Split out of GET so a zero-result search can be asked again
  * with its corrected spelling (route.ts, GET) through exactly the same code.
  */
-export async function buildFeedPayload(searchParams: URLSearchParams, opts: { noAi?: boolean; /** Paid ads (src/lib/ads/serve.ts): only the public feed route asks; the MCP search tool and the concierge stay organic. */ ads?: boolean } = {}): Promise<{ body: { total: number } & Record<string, unknown>; cacheControl: string; histogram: boolean }> {
+export async function buildFeedPayload(searchParams: URLSearchParams, opts: { noAi?: boolean; /** Paid ads (src/lib/ads/serve.ts): only the public feed route asks; the MCP search tool and the concierge stay organic. */ ads?: boolean; /** No commission listings (feed-query.ts FeedFilterOptions.noCommission): the MCP server's search only. */ noCommission?: boolean } = {}): Promise<{ body: { total: number } & Record<string, unknown>; cacheControl: string; histogram: boolean }> {
   // ⚠️ RESOLVED, not merely built: a district read out of `q` that would find nothing where the plain
   // words find something is dropped here (resolveFeedFilters), and every figure below — rows, total,
   // histogram, facet counts — follows that one decision.
@@ -36,7 +36,7 @@ export async function buildFeedPayload(searchParams: URLSearchParams, opts: { no
   // put the chips and the results on opposite sides of a 5-minute step (src/lib/posted-filter.ts).
   const now = new Date()
   const { category, q, inferredDistrict, sort, featuredOnly, limit, offset, priceMin, priceMax, histogram, looseMatch, priorityCategory, andFilters, pgTextFilter, saleScopeFromWords, subcategoryFilter, where, teachersIn } =
-    await resolveFeedFilters(searchParams, { now })
+    await resolveFeedFilters(searchParams, { now, noCommission: opts.noCommission })
 
   /**
    * HISTOGRAM MODE — the price distribution of EVERY listing matching the active filters, as nice

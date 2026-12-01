@@ -6,7 +6,8 @@ import { Header } from '@/components/marketplace/header'
 import { Footer } from '@/components/marketplace/footer'
 import { Badge } from '@/components/ui/badge'
 import { TOOLS } from '@/lib/mcp/tools'
-import { SEARCH_TOOLS } from '@/app/api/mcp/search/tools'
+import { MCP_SEARCH_TOOLS } from '@/app/api/mcp/search/tools'
+import { AD_BUYING_TOOLS, MCP_ADS_PATH } from '@/lib/mcp/surfaces'
 import { DOCS_TOOLS } from '@/lib/mcp/docs-tools'
 import { DOC_PATHS } from '@/lib/api/discovery-links'
 import { API_NAME, SITE_ORIGIN, SUPPORT_EMAIL } from '../reference'
@@ -43,8 +44,11 @@ export const metadata: Metadata = withShare({
 })
 
 const ENDPOINT = `${SITE_ORIGIN}/api/mcp`
-/** The tools that need no credential: the listing search and the docs (the old /api/mcp/search's browser GET lands on #search). */
-const OPEN_TOOLS = [...SEARCH_TOOLS, ...DOCS_TOOLS]
+/** The tools that need no credential: the listing search and the docs (the old /api/mcp/search's browser GET lands on #search).
+ *  The MCP server's own search set (no commission listings, no `sponsored` field — search/tools.ts ORGANIC_ROW). */
+const OPEN_TOOLS = [...MCP_SEARCH_TOOLS, ...DOCS_TOOLS]
+/** The ads address: the only one serving the ad-buying tools (src/lib/mcp/surfaces.ts). */
+const ADS_ENDPOINT = `${SITE_ORIGIN}${MCP_ADS_PATH}`
 
 /** The client-side name in the examples: the site's first label, e.g. `eno`. */
 const CLIENT_NAME = SITE_NAME.split('.')[0]
@@ -194,6 +198,7 @@ Authorization: Bearer eno_live_…`}</Code></div>
             <a href="#search" className="font-semibold text-accent-foreground underline">search and docs tools</a> need no key. The shop tools are scoped like their REST endpoints; the chat tools need <C>messages:read</C> or{' '}
             <C>messages:write</C>, which only a sign-in grants (never an API key) and any account can give, with or without a shop, and
             every message they send shows as written by an AI assistant. A call that lacks the scope shown is refused with <C>insufficient_scope</C>.
+            The {AD_BUYING_TOOLS.size} that buy ads ({[...AD_BUYING_TOOLS].map((n, i) => <span key={n}>{i ? ', ' : ''}<C>{n}</C></span>)}) are served at <C>{ADS_ENDPOINT}</C>, the same server&apos;s ads address, not at <C>{ENDPOINT}</C>.
           </p>
           <ul className="mt-4 space-y-3">
             {TOOLS.map((t) => (
@@ -211,8 +216,8 @@ Authorization: Bearer eno_live_…`}</Code></div>
         <section id="search" className="mt-8 scroll-mt-20">
           <h2 className="h-section text-foreground">Search and docs, no key</h2>
           <p className="mt-2 text-sm leading-relaxed text-body">
-            Open to anyone, on the same server: an AI assistant searches live listings for the person it is helping and links to each one, with
-            sponsored listings marked, and reads this site&apos;s documentation. Read-only, no sign-in, nothing to set up. The older addresses{' '}
+            Open to anyone, on the same server: an AI assistant searches live listings for the person it is helping and links to each one,
+            and reads this site&apos;s documentation. Read-only, no sign-in, nothing to set up. The older addresses{' '}
             <C>{`${SITE_ORIGIN}/api/mcp/search`}</C> and <C>{`${SITE_ORIGIN}/api/mcp/docs`}</C> still answer with these tools alone.
           </p>
           <div className="mt-3"><Code whole>{`claude mcp add --transport http ${CLIENT_NAME} ${ENDPOINT}`}</Code></div>

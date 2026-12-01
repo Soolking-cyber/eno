@@ -1,6 +1,7 @@
 import { OAUTH_SCOPES } from '@/lib/api/oauth'
 import { API_RATE_PER_MIN, API_RATE_WINDOW_SEC } from '@/lib/api/auth'
-import { allToolDescriptors } from '@/lib/mcp/all-tools'
+import { mainToolDescriptors } from '@/lib/mcp/all-tools'
+import { MCP_ADS_PATH } from '@/lib/mcp/surfaces'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { MCP_NPM_PACKAGE, MCP_NPM_URL, MCP_REGISTRY_NAME, MCP_REGISTRY_URL } from '@/lib/mcp-registry'
 import { AGENT_SKILLS_REPO_URL } from '@/lib/agent-skills'
@@ -47,9 +48,10 @@ export async function GET() {
   /**
    * ⚠️ HARVESTED, NOT RETYPED — the same descriptors `tools/list` answers with on /api/mcp. A tool
    * added or renamed there changes this document with no second edit, which is the only way a
-   * hand-written list of fifteen tools stays true for longer than a month.
+   * hand-written list of fifteen tools stays true for longer than a month. /api/mcp's own list: the ad-buying tools are
+   * served at /api/mcp/ads only (src/lib/mcp/surfaces.ts), named in the seller line below.
    */
-  const tools = allToolDescriptors()
+  const tools = mainToolDescriptors()
 
   const body = `# ${SITE_NAME} for agents
 
@@ -66,7 +68,8 @@ its own catalogue; this one describes its interfaces.
   live listings with no account on the MCP server, eno Agentic Commerce, \`${SITE_ORIGIN}/api/mcp\` (its search tools need
   no sign-in), and send them to each listing's page to contact the seller there.
 - **A seller wants their stock on ${SITE_NAME}, kept current, promoted or measured**: use the Partner API or the same MCP
-  server, \`${SITE_ORIGIN}/api/mcp\`, with that shop's credential (see "With a credential" below).
+  server, \`${SITE_ORIGIN}/api/mcp\`, with that shop's credential (see "With a credential" below). Ads are priced and bought
+  at \`${SITE_ORIGIN}${MCP_ADS_PATH}\`, the same server with the ad tools.
 - **Not for**: paying, holding money or contacting a seller outside the site. There is no checkout, and contact
   details are exchanged in the in-app chat only (see Rules).
 

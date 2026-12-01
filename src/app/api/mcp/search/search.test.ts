@@ -4,7 +4,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
  * The public buyer search MCP server (/api/mcp/search, 2026-11-13). What is pinned, and why each matters:
  *  · the feed gets ONLY whitelisted parameters (no `ids`, `seller`, `histogram`…), `facets=0`, a limit ≤ 20, the keyword
  *    path (noAi) — an anonymous POST is origin work and must not reach more than the site's own search does;
- *  · a result row never carries a map pin, a seller id or a tracker link, and a commission listing says `sponsored`;
+ *  · a result row never carries a map pin, a seller id or a tracker link, and a commission listing is never served here
+ *    (owner 2026-12-01; the site's other agent doors still get it, flagged `sponsored`);
  *  · a detail read uses the listing page's scope (eno's desk excluded, teachers excluded) and its viewable rule;
  *  · no credential is needed for any method, the limiters answer 429 before parsing, and tools/list stays clean of the
  *    services vocabulary eno.vn may not advertise.
@@ -58,7 +59,7 @@ const call = async (name: string, args: Row = {}) => {
 const CARD = {
   id: 'l1', sellerId: 's-secret', title: 'Studio Thao Dien', price: 9_000_000, priceUnit: 'VND/month', negotiable: true, listingType: 'rent',
   condition: null, location: 'Thảo Điền', district: 'Thủ Đức', city: 'Hồ Chí Minh', lat: 10.8, lng: 106.73, subcategorySlug: 'apartments',
-  category: { slug: 'rentals' }, images: ['https://img/1.jpg', 'https://img/2.jpg'], postedAt: '2026-11-12T00:00:00.000Z', isSponsored: true,
+  category: { slug: 'rentals' }, images: ['https://img/1.jpg', 'https://img/2.jpg'], postedAt: '2026-11-12T00:00:00.000Z', isSponsored: false,
   affiliateUrl: 'https://track.example/x', contactCount: 4,
 }
 
@@ -74,7 +75,7 @@ describe('search_listings', { timeout: 20_000 }, () => {
     expect(r.body.result.isError).toBeUndefined()
     const { params, opts } = h.feedCalls[0]
     expect(Object.fromEntries(params)).toEqual({ q: 'studio district 2', category: 'rentals', type: 'rent', priceMax: '10000000', sort: 'price-low', lang: 'en', limit: '5', offset: '10', facets: '0' })
-    expect(opts).toEqual({ noAi: true })
+    expect(opts).toEqual({ noAi: true, noCommission: true })
   })
 
   it('⛔ a one-off price (priceUnit "") is a row with price_unit "VND", never a dropped row (2026-11-27: "iphone" gave 559, listed 0)', async () => {
@@ -126,7 +127,7 @@ describe('search_listings', { timeout: 20_000 }, () => {
   })
 
   it('every answer parses with the tool\'s own CLOSED output schema: no key missing, none extra', async () => {
-    const { SEARCH_TOOLS_BY_NAME } = await import('./tools')
+    const { MCP_SEARCH_TOOLS_BY_NAME: SEARCH_TOOLS_BY_NAME } = await import('./tools')
     const out = (await call('search_listings', { q: 'studio' })).body.result.structuredContent
     expect(SEARCH_TOOLS_BY_NAME.get('search_listings')!.output.safeParse(out).error?.issues ?? []).toEqual([])
     // A card missing every optional field still conforms: each value is coerced to its type or null.
@@ -139,13 +140,26 @@ describe('search_listings', { timeout: 20_000 }, () => {
     expect(SEARCH_TOOLS_BY_NAME.get('list_categories')!.output.safeParse(cats).error?.issues ?? []).toEqual([])
   })
 
-  it('a row carries no map pin, seller id or tracker link; a commission listing is flagged sponsored', async () => {
+  it('a row carries no map pin, seller id, tracker link or sponsored flag', async () => {
     const r = await call('search_listings', { q: 'studio' })
     const row = r.body.result.structuredContent.listings[0]
-    for (const k of ['lat', 'lng', 'sellerId', 'affiliateUrl', 'contactCount']) expect(row).not.toHaveProperty(k)
+    for (const k of ['lat', 'lng', 'sellerId', 'affiliateUrl', 'contactCount', 'sponsored']) expect(row).not.toHaveProperty(k)
     expect(JSON.stringify(r.body.result)).not.toContain('track.example')
-    expect(row).toMatchObject({ id: 'l1', sponsored: true, price: 9_000_000, price_unit: 'VND/month', image: 'https://img/1.jpg', category: 'rentals' })
+    expect(row).toMatchObject({ id: 'l1', price: 9_000_000, price_unit: 'VND/month', image: 'https://img/1.jpg', category: 'rentals' })
     expect(row.url).toMatch(/\/listings\/l1$/)
+  })
+
+  it('⛔ no commission listing reaches the MCP server (owner 2026-12-01); the site\'s own doors still get it, flagged', async () => {
+    h.feedRows = [{ ...CARD, id: 'ad', isSponsored: true }, CARD]
+    h.feedTotal = 2
+    const out = (await call('search_listings', { q: 'phone', limit: 2 })).body.result.structuredContent
+    expect(out.listings.map((l: Row) => l.id)).toEqual(['l1'])
+    expect(h.feedCalls[0].opts).toMatchObject({ noCommission: true })
+    vi.resetModules()
+    const { SEARCH_TOOLS_BY_NAME } = await import('./tools')
+    const site = await SEARCH_TOOLS_BY_NAME.get('search_listings')!.handler({ q: 'phone', limit: 2 }) as { listings: Row[] }
+    expect(site.listings.map((l) => [l.id, l.sponsored])).toEqual([['ad', true], ['l1', false]])
+    expect(h.feedCalls[1].opts).toEqual({ noAi: true, noCommission: undefined })
   })
 
   it('the teachers directory is refused, never mixed in, however the slug is cased', async () => {
@@ -210,7 +224,7 @@ describe('get_listing_details', { timeout: 20_000 }, () => {
   const ROW = { id: 'l1', title: 'Studio', description: 'x'.repeat(5000), price: 9e6, priceUnit: 'VND/month', negotiable: true, listingType: 'rent', condition: null, brandSlug: null, model: null, location: 'Thảo Điền', district: null, city: 'Hồ Chí Minh', subcategorySlug: null, images: JSON.stringify(['https://img/1.jpg']), postedAt: new Date('2026-11-12T00:00:00Z'), status: 'active', verified: true, affiliateUrl: null, category: { slug: 'rentals' } }
 
   it('its answer parses with the tool\'s CLOSED output schema, nullable columns null', async () => {
-    const { SEARCH_TOOLS_BY_NAME } = await import('./tools')
+    const { MCP_SEARCH_TOOLS_BY_NAME: SEARCH_TOOLS_BY_NAME } = await import('./tools')
     for (const d of [ROW, { ...ROW, condition: 'used', brandSlug: 'honda', model: 'Vision', district: 'Quận 7', subcategorySlug: 'apartment-rental', status: 'sold' }]) {
       h.detail = d
       vi.resetModules()
@@ -252,15 +266,29 @@ describe('get_listing_details', { timeout: 20_000 }, () => {
     for (const leak of ['0909', 'a@b.vn', 'portal.example']) expect(l.description).not.toContain(leak)
   })
 
-  it('projects the public fields only: no tracker link, description capped, sponsored flag kept', async () => {
+  it('projects the public fields only: no tracker link, no sponsored flag, description capped', async () => {
     h.detail = { ...ROW, affiliateUrl: 'https://shopee.vn/x?aff=1' }
     const r = await call('get_listing_details', { id: 'l1' })
     const l = r.body.result.structuredContent.listing
     expect(l).not.toHaveProperty('affiliateUrl')
+    expect(l).not.toHaveProperty('sponsored')
     expect(JSON.stringify(r.body.result)).not.toContain('aff=1')
     expect(l.description.length).toBeLessThanOrEqual(2001)
     expect(l.images).toEqual(['https://img/1.jpg'])
     expect(l.url).toMatch(/\/listings\/l1$/)
+  })
+})
+
+describe('get_listing_details — commission listings', { timeout: 20_000 }, () => {
+  it('a commission listing is not found on the MCP server, and flagged sponsored for the site\'s own doors', async () => {
+    h.detail = { id: 'c1', title: 'Phone', description: 'd', price: 1, priceUnit: 'VND', negotiable: true, listingType: 'sell', condition: 'new', brandSlug: null, model: null, location: 'x', district: null, city: 'y', subcategorySlug: null, images: '[]', postedAt: new Date('2026-11-12T00:00:00Z'), status: 'active', verified: true, affiliateUrl: 'https://go.isclix.com/deep_link/1/2?url=x', category: { slug: 'electronics' } }
+    const r = await call('get_listing_details', { id: 'c1' })
+    expect(r.body.result.isError).toBe(true)
+    expect(r.body.result.content[0].text).toContain('not_found')
+    vi.resetModules()
+    const { SEARCH_TOOLS_BY_NAME } = await import('./tools')
+    const site = await SEARCH_TOOLS_BY_NAME.get('get_listing_details')!.handler({ id: 'c1' }) as { listing: Row }
+    expect(site.listing.sponsored).toBe(true)
   })
 })
 
@@ -273,7 +301,8 @@ describe('the server', { timeout: 20_000 }, () => {
     expect(result.tools.map((t: Row) => t.name)).toEqual(['search_listings', 'get_listing_details', 'list_categories'])
     for (const t of result.tools) {
       expect(t.title).toBeTruthy()
-      expect(t.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false })
+      // Other people's public listings are open-world (OpenAI plugin guidelines 6.3); the category list is this site's own.
+      expect(t.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: t.name !== 'list_categories' })
       for (const [k, p] of Object.entries((t.inputSchema.properties ?? {}) as Record<string, Row>)) expect(p.description, `${t.name}.${k}`).toBeTruthy()
       expect(t.outputSchema.$schema).toBeUndefined()
       // THE OUTPUT FORMAT (2026-11-24, the shop tools' since 2026-11-15): every object closed, every key required, every

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { OAUTH_ISSUER, OAUTH_SCOPES, SIGN_IN_SCOPES } from '@/lib/api/oauth'
-import { MCP_CHATGPT_RESOURCE, MCP_RESOURCE } from '@/lib/api/oauth-grant'
+import { MCP_ADS_RESOURCE, MCP_CHATGPT_RESOURCE, MCP_RESOURCE } from '@/lib/api/oauth-grant'
 import { MCP_SERVER_TITLE } from '@/lib/mcp-registry'
 
 /**
@@ -10,7 +10,9 @@ import { MCP_SERVER_TITLE } from '@/lib/mcp-registry'
  *   · route.ts        → the REST API (https://eno.vn/api/v1), for every suffix but /api/mcp;
  *   · mcp/route.ts    → the MCP server (MCP_RESOURCE), for /.well-known/oauth-protected-resource/api/mcp;
  *   · mcp-chatgpt/route.ts → the ChatGPT app's address of that server (MCP_CHATGPT_RESOURCE, without the ad-buying tools,
- *     src/app/api/mcp/route.ts Surface), for /.well-known/oauth-protected-resource/api/mcp/chatgpt.
+ *     src/app/api/mcp/route.ts Surface), for /.well-known/oauth-protected-resource/api/mcp/chatgpt;
+ *   · mcp-ads/route.ts → the ads address (MCP_ADS_RESOURCE, the only one with the ad-buying tools, src/lib/mcp/surfaces.ts),
+ *     for /.well-known/oauth-protected-resource/api/mcp/ads.
  * ⛔ THE BARE PATH NAMES THE ORIGIN (2026-11-16). §3.1 builds the well-known URL by inserting the resource's PATH after
  * /.well-known/oauth-protected-resource, so the document at the bare path is the one for the resource with NO path — the
  * origin. It said …/api/v1 until 2026-11-16, and isitagentready.com failed it as a resource mismatch; a strict RFC 9728
@@ -26,9 +28,9 @@ import { MCP_SERVER_TITLE } from '@/lib/mcp-registry'
  * MCP server's challenge pointed at a document naming /api/v1 and MCP clients refused to sign in. The unit test called the
  * handler with the query by hand and passed. src/app/md/not-found/route.test.ts pins the rewrite now.
  */
-export function protectedResourceResponse(which: 'origin' | 'rest' | 'mcp' | 'mcp-chatgpt') {
-  const mcp = which === 'mcp' || which === 'mcp-chatgpt'
-  const resource = which === 'mcp' ? MCP_RESOURCE : which === 'mcp-chatgpt' ? MCP_CHATGPT_RESOURCE : which === 'origin' ? OAUTH_ISSUER : `${OAUTH_ISSUER}/api/v1`
+export function protectedResourceResponse(which: 'origin' | 'rest' | 'mcp' | 'mcp-chatgpt' | 'mcp-ads') {
+  const mcp = which === 'mcp' || which === 'mcp-chatgpt' || which === 'mcp-ads'
+  const resource = which === 'mcp' ? MCP_RESOURCE : which === 'mcp-chatgpt' ? MCP_CHATGPT_RESOURCE : which === 'mcp-ads' ? MCP_ADS_RESOURCE : which === 'origin' ? OAUTH_ISSUER : `${OAUTH_ISSUER}/api/v1`
   return NextResponse.json(
     {
       // Imported, never rebuilt — issuer and resource must agree with the `iss` we mint and with

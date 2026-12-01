@@ -58,7 +58,8 @@ describe('MCP 2026-07-28 requests', { timeout: 20_000 }, () => {
     const { result } = await (await POST(modern('server/discover'))).json()
     expect(result.supportedVersions).toEqual(['2026-07-28', '2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'])
     expect(result.capabilities.tools).toBeDefined()
-    expect(result.capabilities.extensions).toEqual({ 'io.modelcontextprotocol/ui': {} })
+    expect(result.capabilities.extensions).toEqual({ 'io.modelcontextprotocol/ui': {}, 'io.modelcontextprotocol/skills': {} })
+    expect(result.capabilities.resources).toBeDefined()
     expect(result.instructions).toMatch(/search_listings/)
     expect(result).toMatchObject({ resultType: 'complete', cacheScope: 'public' })
     expect(result._meta['io.modelcontextprotocol/serverInfo'].version).toBeTruthy()
@@ -113,6 +114,32 @@ describe('MCP 2026-07-28 requests', { timeout: 20_000 }, () => {
     const bad = await POST(at(V))
     expect(bad.status).toBe(400)
     expect((await bad.json()).error.code).toBe(-32020)
+  })
+
+  it('Skills over MCP: skills/list and skills/get answer complete, cacheable entries; an unknown skill is -32602', async () => {
+    const { POST } = await import('./route')
+    const list = (await (await POST(modern('skills/list'))).json()).result
+    expect(list).toMatchObject({ resultType: 'complete', cacheScope: 'public' })
+    expect(list.ttlMs).toBeGreaterThan(0)
+    const names = list.skills.map((s: { frontmatter: { name: string } }) => s.frontmatter.name)
+    expect(names).toEqual(['find-a-rental', 'sell-on-eno', 'chat-and-offers'])
+    const uri = list.skills[0].uri as string
+    const one = (await (await POST(modern('skills/get', { uri }))).json()).result
+    expect(one).toMatchObject({ resultType: 'complete', cacheScope: 'public', skill: list.skills[0] })
+    // resources/read serves the bytes the entry's digest and size describe.
+    const read = (await (await POST(modern('resources/read', { uri }))).json()).result
+    expect(read.contents[0]).toMatchObject({ uri, mimeType: 'text/markdown' })
+    const { createHash } = await import('node:crypto')
+    const bytes = Buffer.from(read.contents[0].text, 'utf8')
+    expect(list.skills[0].resources[0]).toEqual({ uri, digest: `sha256:${createHash('sha256').update(bytes).digest('hex')}`, size: bytes.length })
+    const missing = await (await POST(modern('skills/get', { uri: 'skill://eno/nope/SKILL.md' }))).json()
+    expect(missing.error.code).toBe(-32602)
+    // The ads skill is served only where the ad tools are.
+    const ads = (await (await POST(modern('skills/list', {}, {}, '/api/mcp/ads'))).json()).result
+    expect(ads.skills.map((s: { frontmatter: { name: string } }) => s.frontmatter.name)).toContain('promote-a-listing')
+    const hidden = ads.skills.find((s: { frontmatter: { name: string } }) => s.frontmatter.name === 'promote-a-listing').uri
+    expect((await (await POST(modern('skills/get', { uri: hidden }))).json()).error.code).toBe(-32602)
+    expect((await (await POST(modern('resources/read', { uri: hidden }))).json()).error.code).toBe(-32602)
   })
 
   it('a resource read carries the cache hints', async () => {

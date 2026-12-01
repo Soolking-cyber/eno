@@ -1035,7 +1035,7 @@ export const SPEC = {
           events: { type: 'array', items: { type: 'string' } },
           enabled: { type: 'boolean' },
           created_at: { type: 'string', format: 'date-time' },
-          secret: { type: 'string', description: '⛔ RETURNED ONCE, HERE, AND NEVER AGAIN. Store it: it is the HMAC key for the `webhook-signature` header on every delivery.' },
+          secret: { type: 'string', description: 'Returned here once. Store it: it is the HMAC key for the `webhook-signature` header on every delivery. The shop owner can show it again in Settings › Developers on the site; this API never returns it again.' },
         },
       },
       Ad: {
@@ -1831,7 +1831,7 @@ export const SPEC = {
       get: {
         operationId: 'listWebhooks',
         summary: 'List your webhook endpoints',
-        description: 'Every endpoint registered for this shop, newest first, with delivery health. Signing secrets are never returned here — they are shown once, at registration.',
+        description: 'Every endpoint registered for this shop, newest first, with delivery health. Signing secrets are never returned here: one is returned at registration, and the shop owner can show it again in Settings › Developers on the site.',
         security: requires('listings:read'),
         responses: {
           '200': ok('Your endpoints.', {
@@ -1846,7 +1846,7 @@ export const SPEC = {
         operationId: 'createWebhook',
         summary: 'Register a signed-event endpoint',
         description: [
-          'Registers a public HTTPS endpoint to receive listing events. The response carries the signing `secret` ONCE — store it, it is the HMAC key for the `webhook-signature` header on every delivery and cannot be retrieved later.',
+          'Registers a public HTTPS endpoint to receive listing events. The response carries the signing `secret` once — store it, it is the HMAC key for the `webhook-signature` header on every delivery. This API never returns it again; the shop owner can show it in Settings › Developers on the site.',
           'Valid events: `listing.created`, `listing.updated`, `listing.status_changed`, `listing.deleted`. Omit `events` (or send `"*"`) to receive all of them. At most 10 endpoints per shop.',
         ].join(' '),
         security: requires('listings:write'),

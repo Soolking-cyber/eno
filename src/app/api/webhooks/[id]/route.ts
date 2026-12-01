@@ -1,18 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { getCurrentProfile } from '@/lib/admin'
+import { ownedHook } from '@/lib/api/webhook-owner'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-// Resolve the webhook only if it belongs to the caller's (business) shop — else null.
-async function ownedHook(id: string): Promise<{ sellerId: string } | null> {
-  const profile = await getCurrentProfile()
-  if (!profile || profile.accountType !== 'business') return null
-  const seller = await db.seller.findUnique({ where: { ownerId: profile.id }, select: { id: true } })
-  if (!seller) return null
-  const hook = await db.webhookEndpoint.findUnique({ where: { id }, select: { sellerId: true } })
-  return hook && hook.sellerId === seller.id ? hook : null
+// GET — the endpoint's signing secret, for its shop's owner signed in on the site (owner 2026-12-01). The MCP server's
+// register_webhook never returns it — a model must not hold a credential (OpenAI plugin guidelines 4.2) — and sends the
+// owner to Settings › Developers, whose "Show secret" calls this. Same 404 as below for every refusal; never cached.
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const hook = await ownedHook(id)
+  if (!hook) return NextResponse.json({ error: 'not_found' }, { status: 404, headers: { 'Cache-Control': 'no-store' } })
+  return NextResponse.json({ webhook: { id, secret: hook.secret } }, { headers: { 'Cache-Control': 'no-store' } })
 }
 
 // ⚠️ WS6 — NOT MIGRATED (2026-08-06). Both exports. The blockers here are NOT the ones the sibling

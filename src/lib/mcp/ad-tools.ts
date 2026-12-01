@@ -46,7 +46,7 @@ const AD_OUT = z.strictObject({
   id: z.string().describe('The ad\'s id, as list_ads shows it'),
   listing_id: z.string().nullable().describe('The advertised listing; null for a creative ad (create_ad)'),
   creative_id: z.string().nullable().describe('The ad creative it shows (create_ad); null for a listing ad'),
-  status: AD_STATUS_ANY.describe('"active": paid, shown between starts_at and ends_at; "pending" or "unknown": payment sent, confirmation not yet found, it starts once found (call promote_listing again with the same payment to check); "review": being checked by hand; "failed": the payment did not go through, so the ad will not run'),
+  status: AD_STATUS_ANY.describe('"active": paid, shown between starts_at and ends_at; "pending" or "unknown": payment sent, confirmation not yet found, it starts once found (to check, repeat the same call with the same arguments and payment: never billed twice); "review": being checked by hand; "failed": the payment did not go through, so the ad will not run'),
   hours: z.number().describe('How many hours it runs, as bought'),
   starts_at: z.string().nullable().describe('When it starts being shown (ISO 8601); a second ad for the same listing starts when the first ends. Null until paid'),
   ends_at: z.string().nullable().describe('When it stops being shown (ISO 8601). Null until paid'),
@@ -79,7 +79,7 @@ const STATS_OUT = z.strictObject({
 
 const REVIEW_OUT = z.strictObject({
   status: z.enum(['approved', 'refused', 'removed']).describe('"approved": it can be paid for; "refused": it broke a rule (see reasons); "removed": eno took it down'),
-  creative_id: z.string().nullable().describe('The reviewed creative, to pay for again with creativeId; null when a field was invalid (nothing stored)'),
+  creative_id: z.string().nullable().describe('The reviewed creative\'s id, as list_ads shows it; to pay, repeat create_ad with the same creative. Null when a field was invalid (nothing stored)'),
   reasons: z.array(z.strictObject({
     code: z.string().describe('A stable reason code, such as banned_gambling or image_too_small'),
     en: z.string().describe('The reason in English'),

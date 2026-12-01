@@ -33,8 +33,8 @@ vi.mock('@/lib/api/auth', () => ({
   API_RATE_WINDOW_SEC: 60,
 }))
 
-const post = (body: unknown) =>
-  new Request('https://eno.vn/api/mcp', {
+const post = (body: unknown, path = '/api/mcp') =>
+  new Request(`https://eno.vn${path}`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
@@ -113,7 +113,8 @@ describe('MCP discovery is open', { timeout: 20_000 }, () => {
     // alone. Every property at every depth (the listing rows of bulk/sync too) needs a description.
     const { POST } = await import('./route')
     const { TOOLS } = await import('@/lib/mcp/tools')
-    const res = await POST(post({ jsonrpc: '2.0', id: 4, method: 'tools/list' }))
+    // The ads address lists every tool (src/lib/mcp/surfaces.ts), so every one is checked here.
+    const res = await POST(post({ jsonrpc: '2.0', id: 4, method: 'tools/list' }, '/api/mcp/ads'))
     const { result } = await res.json()
     type Schema = { properties?: Record<string, Schema & { description?: string }>; items?: Schema; anyOf?: Schema[]; oneOf?: Schema[]; allOf?: Schema[] }
     const undescribed = (s: Schema | undefined, at: string): string[] => !s ? [] : [
@@ -172,8 +173,9 @@ describe('MCP discovery is open', { timeout: 20_000 }, () => {
     const { TOOLS } = await import('@/lib/mcp/tools')
     const { SEARCH_TOOLS } = await import('./search/tools')
     const { DOCS_TOOLS } = await import('@/lib/mcp/docs-tools')
+    const { AD_BUYING_TOOLS } = await import('@/lib/mcp/surfaces')
     const names = (await (await POST(post({ jsonrpc: '2.0', id: 1, method: 'tools/list' }))).json()).result.tools.map((t: { name: string }) => t.name)
-    expect(names).toEqual([...SEARCH_TOOLS, ...TOOLS, ...DOCS_TOOLS].map((t) => t.name))
+    expect(names).toEqual([...SEARCH_TOOLS, ...TOOLS, ...DOCS_TOOLS].map((t) => t.name).filter((n) => !AD_BUYING_TOOLS.has(n)))
     expect(new Set(names).size, 'no name is served twice').toBe(names.length)
     const open = await POST(post({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'list_categories', arguments: {} } }))
     expect(open.status).toBe(200)
@@ -260,7 +262,10 @@ describe('MCP discovery is open', { timeout: 20_000 }, () => {
     expect(init.capabilities.resources).toBeDefined()
     const list = (await (await POST(post({ jsonrpc: '2.0', id: 3, method: 'resources/list' }))).json()).result.resources
     const { SEARCH_UI_URI } = await import('@/lib/mcp/apps')
-    expect(list).toEqual([expect.objectContaining({ uri: SEARCH_UI_URI, mimeType: UI_MIME }), expect.objectContaining({ uri: SHOP_UI_URI, mimeType: UI_MIME })])
+    // The two card pages, then the skills' SKILL.md files (src/lib/mcp/skills.ts).
+    expect(list.slice(0, 2)).toEqual([expect.objectContaining({ uri: SEARCH_UI_URI, mimeType: UI_MIME }), expect.objectContaining({ uri: SHOP_UI_URI, mimeType: UI_MIME })])
+    expect(list.slice(2).length).toBeGreaterThan(0)
+    for (const r of list.slice(2)) expect(r).toMatchObject({ uri: expect.stringMatching(/^skill:\/\/eno\/[a-z-]+\/SKILL\.md$/), mimeType: 'text/markdown' })
     const read = await POST(post({ jsonrpc: '2.0', id: 4, method: 'resources/read', params: { uri: SHOP_UI_URI } }))
     expect(read.status).toBe(200)
     expect((await read.json()).result.contents[0].mimeType).toBe(UI_MIME)

@@ -638,6 +638,7 @@ export function proxy(req: NextRequest) {
     pathname.startsWith('/api/feeds/') ||
     pathname.startsWith('/api/v1/') ||
     pathname === '/api/mcp' || // partner MCP server — key-authed like /api/v1, reached by AI clients off-Cloudflare
+    pathname === '/api/mcp/chatgpt' || pathname === '/api/mcp/ads' || // the same server's other two addresses (route.ts Surface)
     // ⚠️ STRIPE CANNOT SEND `x-eno-edge`, so without this the webhook 403s the moment EDGE_SECRET is
     // set — and the failure is invisible from our side: Stripe retries, gives up, and a PAID visa
     // case never completes its send_for_review handoff. Dormant today only because EDGE_SECRET is

@@ -126,7 +126,8 @@ function serverCard() {
      * domain. The identity lives in `name` and `title`, both derived. It also names no visa,
      * itinerary or PayPal surface — this document ships in the LICENSED marketplace build.
      */
-    description: 'Source, sell and promote for AI agents: search listings, run a shop, chat with buyers, buy ads.',
+    // No "buy ads" since 2026-12-01: this card describes /api/mcp, and the ad-buying tools moved to /api/mcp/ads.
+    description: 'Source and sell for AI agents: search listings, run a shop, chat with buyers and sellers.',
     title: MCP_SERVER_TITLE,
     websiteUrl: `${OAUTH_ISSUER}/developers/mcp`,
     // The site's 512px icon, in the `icons` shape of the MCP spec's Implementation (2025-11-25: src, mimeType, sizes) that the

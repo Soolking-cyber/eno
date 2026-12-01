@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { OAUTH_SCOPES, OAUTH_ISSUER } from '@/lib/api/oauth'
-import { allToolDescriptors as toolDescriptors } from '@/lib/mcp/all-tools'
+// /api/mcp's own list: the ad-buying tools are served at /api/mcp/ads only (src/lib/mcp/surfaces.ts).
+import { mainToolDescriptors as toolDescriptors } from '@/lib/mcp/all-tools'
 
 /**
  * The agent-discovery documents published on 2026-08-23 in response to the audit scan whose nginx

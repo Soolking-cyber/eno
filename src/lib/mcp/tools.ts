@@ -300,19 +300,24 @@ const WEBHOOK_OUT = z.strictObject({
   last_delivery_at: z.string().nullable().describe('When an event was last delivered, as an ISO 8601 UTC timestamp; null before the first one'),
   created_at: z.string().describe('When the webhook was registered, as an ISO 8601 UTC timestamp; with last_delivery_at it shows whether events have reached it since'),
 }).describe('A webhook endpoint registered for this shop')
-// register_webhook's answer: what means something for a webhook just made (no delivery history yet), plus its one-time secret.
-const registeredOut = (h: WebhookRow, secret: string) => {
+// register_webhook's answer: what means something for a webhook just made (no delivery history yet), and where its owner
+// finds the signing secret.
+// ⛔ NEVER THE SECRET ITSELF (owner 2026-12-01, Manufact policy review: OpenAI plugin guidelines 4.2, "access credentials and
+// authentication secrets" stay out of model-facing results). The shop owner copies it from Settings › Developers on the site,
+// signed in (src/app/api/webhooks/[id]/route.ts GET); a program registering through /api/v1/webhooks still gets it there.
+const WEBHOOK_SECRET_PAGE = `${OAUTH_ISSUER}/dashboard/settings?tab=developers`
+const registeredOut = (h: WebhookRow) => {
   const w = webhookOut(h)
-  return { id: w.id, url: w.url, events: w.events, enabled: w.enabled, created_at: w.created_at, secret }
+  return { id: w.id, url: w.url, events: w.events, enabled: w.enabled, created_at: w.created_at, secret_page: WEBHOOK_SECRET_PAGE }
 }
 const REGISTERED_WEBHOOK_OUT = z.strictObject({
   id: z.string().describe('The new webhook\'s id; pass it to delete_webhook to stop the events, and list_webhooks shows its delivery health later'),
-  url: z.string().describe('The HTTPS address eno will POST each event to, signed with the secret below, exactly as you gave it to register_webhook'),
+  url: z.string().describe('The HTTPS address eno will POST each event to, signed with its secret, exactly as you gave it to register_webhook'),
   events: z.array(z.enum(WEBHOOK_EVENT_OUT).describe('One event: listing.created (a new listing), listing.updated (an edit), listing.status_changed (sold, hidden or back on sale), listing.deleted; "*" alone means every event')).describe('The events it will receive, as you chose them; ["*"] means every event'),
   enabled: z.boolean().describe('true: eno sends events to this address from now on. It turns false only after 15 failed deliveries in a row, which list_webhooks then shows'),
   created_at: z.string().describe('When the webhook was registered, which is now, as an ISO 8601 UTC timestamp; list_webhooks shows it with its delivery history later'),
-  secret: z.string().describe('The signing secret, shown only this once: store it now in your own system to verify each event\'s signature; eno cannot show it again'),
-}).describe('The webhook just registered, with the signing secret you must store now')
+  secret_page: z.string().describe('Where the shop owner, signed in on eno, copies the signing secret that verifies each event; send them there'),
+}).describe('The webhook just registered; its signing secret is on secret_page, for the shop owner')
 
 // The storefront as get_shop reads it, and as update_shop answers after a change (only bio/location/phone/avatarUrl are
 // nullable columns on Seller in prisma/schema.prisma; the tier is written by trust-math.ts tierFor alone).
@@ -798,7 +803,7 @@ export const TOOLS: McpTool[] = [
   {
     name: 'list_webhooks',
     title: 'List webhooks',
-    description: 'List the webhook endpoints registered for this shop, with their delivery health.\n\nSigning secrets are never returned; a lost secret means registering the endpoint again.\n\nReturns `webhooks`, newest first, each with its `id`, `url`, `events`, `enabled`, `failure_count`, `last_error`, `last_delivery_at` and `created_at`. Use it to find a webhook\'s id for delete_webhook, or to see why deliveries stopped (`enabled: false` with `last_error`).',
+    description: 'List the webhook endpoints registered for this shop, with their delivery health.\n\nSigning secrets are never returned; the shop owner sees each one in Settings › Developers on eno.\n\nReturns `webhooks`, newest first, each with its `id`, `url`, `events`, `enabled`, `failure_count`, `last_error`, `last_delivery_at` and `created_at`. Use it to find a webhook\'s id for delete_webhook, or to see why deliveries stopped (`enabled: false` with `last_error`).',
     scope: 'listings:read',
     annotations: READ_ONLY,
     output: z.strictObject({ webhooks: z.array(WEBHOOK_OUT).describe('Every webhook registered for this shop, newest first, each with its delivery health; signing secrets are never included') }).describe('The shop\'s webhooks'),
@@ -811,10 +816,10 @@ export const TOOLS: McpTool[] = [
   {
     name: 'register_webhook',
     title: 'Register webhook',
-    description: 'Register an HTTPS endpoint of yours that eno will POST signed events to when this shop\'s listings are created, updated, change status or are deleted.\n\nA private-network address is refused with `invalid_input`. A shop can have up to 10 webhooks (`limit_reached` after that), and each call registers a new one, even for an address already registered.\n\nReturns `webhook` with its `id`, `url`, `events`, `enabled`, `created_at` and signing `secret`, shown only this once: store it to verify each event\'s signature. Use list_webhooks to see them all and delete_webhook to remove one.',
+    description: 'Register an HTTPS endpoint of yours that eno will POST signed events to when this shop\'s listings are created, updated, change status or are deleted.\n\nA private-network address is refused with `invalid_input`. A shop can have up to 10 webhooks (`limit_reached` after that), and each call registers a new one, even for an address already registered.\n\nReturns `webhook` with its `id`, `url`, `events`, `enabled`, `created_at` and `secret_page`, where the shop owner copies the signing secret that verifies each event; the secret is never given to you. Use list_webhooks to see them all and delete_webhook to remove one.',
     scope: 'listings:write',
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
-    output: z.strictObject({ webhook: REGISTERED_WEBHOOK_OUT }).describe('The new webhook and its one-time signing secret'),
+    output: z.strictObject({ webhook: REGISTERED_WEBHOOK_OUT }).describe('The new webhook, and where its owner finds the signing secret'),
     input: z.object({ url: z.string().describe('Your public HTTPS address that will receive each event as a signed POST'), events: z.array(z.string()).optional().describe('Which changes to be told about, by event name: listing.created, listing.updated, listing.status_changed (e.g. sold or hidden) or listing.deleted. Leave it out to receive every event') }),
     handler: async (auth, args) => {
       const url = String(args.url || '').trim()
@@ -827,7 +832,7 @@ export const TOOLS: McpTool[] = [
       const events = Array.isArray(args.events) && args.events.length ? (args.events as string[]).join(' ') : '*'
       const secret = generateWebhookSecret()
       const hook = await db.webhookEndpoint.create({ data: { sellerId: auth.sellerId, url, events, secret }, select: { id: true, url: true, events: true, enabled: true, failureCount: true, lastError: true, lastDeliveryAt: true, createdAt: true } })
-      return { webhook: registeredOut(hook, secret) }
+      return { webhook: registeredOut(hook) }
     },
   },
   {

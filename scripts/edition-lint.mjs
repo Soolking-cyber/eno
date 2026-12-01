@@ -113,7 +113,7 @@ const ALLOW = new Map([
   ["src/app/api/v1/listings/route.ts", "GET is `where: { sellerId: r.auth.sellerId }`; POST reads only `where: { id: r.auth.sellerId }` \u2014 a key can never read another shop's inventory."],
   ["src/app/api/v1/listings/sync/route.ts", "Only read is `where: { id: r.auth.sellerId }` after resolveApiKey(req, 'listings:write'); the row is the write target, not a response."],
   ["src/app/api/v1/shop/route.ts", "`where: { id: r.auth.sellerId }`; the nested listings _count is therefore confined to the key's own shop."],
-  ["src/app/api/webhooks/[id]/route.ts", "ownedHook() resolves `where: { ownerId: profile.id }` from the session; the endpoint lookup is a WebhookEndpoint selected down to sellerId purely a\u2026"],
+  ["src/lib/api/webhook-owner.ts", "ownedHook() (moved from src/app/api/webhooks/[id]/route.ts) resolves `where: { ownerId: profile.id }` from the session; the endpoint lookup is a WebhookEndpoint selected down to sellerId purely a\u2026"],
   ["src/app/api/webhooks/route.ts", "callerShop() is `where: { ownerId: profile.id }` behind a business-tier check; the endpoint list is WebhookEndpoint keyed on that sellerId, not Lis\u2026"],
   ["src/app/[lang]/listings/[id]/edit/page.tsx", "Seller is `where: { ownerId: profile.id }` (redirect to /signin otherwise) and line 44 does `if (!seller || listing.sellerId !== seller.id) notFoun\u2026"],
   ["src/lib/admin-reports.ts", "Every call site is getAdmin()-gated (admin/page.tsx:29, admin/disputes/page.tsx:28, admin/disputes/[id]/page.tsx:18, api/admin/ai-review/route.ts:9\u2026"],

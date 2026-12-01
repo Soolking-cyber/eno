@@ -1,4 +1,5 @@
 import 'server-only'
+import { MCP_ADS_PATH } from '@/lib/mcp/surfaces'
 import { db } from '@/lib/db'
 import { OAUTH_ISSUER } from '@/lib/api/oauth'
 import { buildFeedFilters } from '@/app/api/listings/feed-query'
@@ -22,7 +23,8 @@ import { BANK_ORDER_DAYS, BANK_PERIOD, BANK_PERIODS, type BankPeriod } from './b
  */
 export const SITE_ORIGIN = new URL(OAUTH_ISSUER).origin
 export const AD_RESOURCE_URL = `${SITE_ORIGIN}/api/v1/ads`
-export const MCP_URL = `${SITE_ORIGIN}/api/mcp`
+/** The MCP address that sells ads: /api/mcp/ads, the only one serving promote_listing and create_ad (src/lib/mcp/surfaces.ts). */
+export const MCP_URL = `${SITE_ORIGIN}${MCP_ADS_PATH}`
 export const AD_POLICY_URL = `${SITE_ORIGIN}/advertising-policy`
 export const AD_DASHBOARD_URL = `${SITE_ORIGIN}/dashboard/ads`
 /** The approved creative's id on its 402 (POST /api/v1/ads): the x402 body stays exactly the PaymentRequired. */

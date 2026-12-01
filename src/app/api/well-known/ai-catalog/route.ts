@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { OAUTH_ISSUER, OAUTH_SCOPES, TOKEN_TTL_SECONDS } from '@/lib/api/oauth'
 import { API_RATE_PER_MIN, API_RATE_WINDOW_SEC } from '@/lib/api/auth'
-import { allToolDescriptors } from '@/lib/mcp/all-tools'
+import { mainToolDescriptors } from '@/lib/mcp/all-tools'
 import { SITE_NAME } from '@/lib/edition'
 import { COMPANY } from '@/lib/site-legal'
 import { MCP_REGISTRY_URL, MCP_SERVER_TITLE } from '@/lib/mcp-registry'
@@ -73,9 +73,10 @@ export async function GET() {
    * ⚠️ HARVESTED FROM THE SERVER'S OWN DESCRIPTORS, NEVER RETYPED. `toolDescriptors()` is the exact
    * function `tools/list` answers with on /api/mcp, so the `capabilities` list built from it below
    * cannot name a tool the server does not expose, and a tool added there appears here without
-   * anybody remembering to. Only the names are used — see the note on that field.
+   * anybody remembering to. Only the names are used — see the note on that field. /api/mcp's own list: the ad-buying
+   * tools are served at /api/mcp/ads only (src/lib/mcp/surfaces.ts).
    */
-  const tools = allToolDescriptors()
+  const tools = mainToolDescriptors()
 
   return NextResponse.json(
     {

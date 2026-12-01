@@ -42,7 +42,9 @@ export const CONSENT_TTL_SECONDS = 600
 /** The ChatGPT app's address (src/app/api/mcp/chatgpt): the same server without the ad-buying tools. A resource the
  *  authorization server accepts; the grant and its tokens are still for MCP_RESOURCE, so one connection works at both. */
 export const MCP_CHATGPT_RESOURCE = `${MCP_RESOURCE}/chatgpt`
-export const isMcpResource = (r: string) => [MCP_RESOURCE, MCP_CHATGPT_RESOURCE].some((x) => r === x || r === `${x}/`)
+/** The ads address (src/app/api/mcp/ads, src/lib/mcp/surfaces.ts): the only one serving the ad-buying tools. Accepted the same way. */
+export const MCP_ADS_RESOURCE = `${MCP_RESOURCE}/ads`
+export const isMcpResource = (r: string) => [MCP_RESOURCE, MCP_CHATGPT_RESOURCE, MCP_ADS_RESOURCE].some((x) => r === x || r === `${x}/`)
 export const GRANT_PREFIX = 'oag_'
 /** The pending marker in `revokedAt`: the epoch. A real revocation always writes "now", so the two never meet. */
 export const PENDING_AT = new Date(0)

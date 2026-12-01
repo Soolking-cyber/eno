@@ -30,7 +30,8 @@ vi.mock('@/lib/mcp/tools', async () => {
 
 const { POST } = await import('./route')
 const call = async (meta?: Record<string, unknown>) => {
-  const res = await POST(new Request('https://eno.vn/api/mcp', {
+  // The ads address: the only one serving promote_listing (src/lib/mcp/surfaces.ts).
+  const res = await POST(new Request('https://eno.vn/api/mcp/ads', {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: 'Bearer eno_live_test' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'promote_listing', arguments: { listingId: 'l1' }, ...(meta ? { _meta: meta } : {}) } }),

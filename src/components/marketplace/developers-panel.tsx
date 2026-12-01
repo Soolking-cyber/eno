@@ -222,8 +222,9 @@ export function DevelopersPanel() {
 }
 
 // ── Webhooks ─────────────────────────────────────────────────────────────────────
-// Register HTTPS endpoints that receive signed listing events. Mirrors the API-key flow:
-// the signing secret is shown ONCE on creation. Backed by session-authed /api/webhooks.
+// Register HTTPS endpoints that receive signed listing events. Backed by session-authed /api/webhooks.
+// The signing secret shows on creation, and again on "Show secret" (GET /api/webhooks/[id], owner 2026-12-01): the MCP
+// server's register_webhook never hands it to a model, so this is where its shop owner copies it.
 function WebhooksSection() {
   const { tr } = useLanguage()
   const [hooks, setHooks] = useState<WebhookHook[] | null>(null)
@@ -286,6 +287,13 @@ function WebhooksSection() {
     if (!res.ok) { load(); toast.error(tr('Could not update the webhook.', 'Không cập nhật được webhook.')) } else load()
   }
 
+  const showSecret = async (id: string) => {
+    const res = await fetch(`/api/webhooks/${id}`, { cache: 'no-store' }).catch(() => null)
+    const d = res?.ok ? await res.json().catch(() => null) : null
+    if (d?.webhook?.secret) { setCopied(false); setSecret(d.webhook.secret) }
+    else toast.error(tr('Could not show the secret.', 'Không hiển thị được khóa.'))
+  }
+
   const copySecret = () => {
     if (!secret) return
     navigator.clipboard?.writeText(secret).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600) }).catch(() => {})
@@ -305,14 +313,14 @@ function WebhooksSection() {
         </p>
       </div>
 
-      {/* Freshly-minted signing secret — shown ONCE. */}
+      {/* A signing secret: just minted, or shown again from a row. */}
       {secret && (
         <div className="rounded-2xl border border-brand/40 bg-tint p-4">
           <div className="flex items-start gap-2">
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-accent-foreground" />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-foreground">{tr('Copy your signing secret now', 'Sao chép khóa ký ngay')}</p>
-              <p className="mt-0.5 text-xs text-body">{tr('This is the only time it is shown. Use it to verify the signature on every delivery.', 'Đây là lần duy nhất hiển thị. Dùng nó để xác minh chữ ký trên mỗi lần gửi.')}</p>
+              <p className="text-sm font-bold text-foreground">{tr('Your signing secret', 'Khóa ký của bạn')}</p>
+              <p className="mt-0.5 text-xs text-body">{tr('Use it to verify the signature on every delivery. Keep it private.', 'Dùng nó để xác minh chữ ký trên mỗi lần gửi. Giữ bí mật.')}</p>
               <div className="mt-2 flex items-center gap-2">
                 <code className="min-w-0 flex-1 truncate rounded-lg border border-line-strong bg-card px-3 py-2 font-mono text-xs text-foreground">{secret}</code>
                 <Button variant="cta" size="none" onClick={copySecret} className="shrink-0 gap-1.5 rounded-lg px-3 py-2 text-xs">
@@ -403,6 +411,10 @@ function WebhooksSection() {
                 <div className="flex shrink-0 items-center gap-0.5">
                   {/* tapTarget={false}: gap-0.5 cluster — a baked 44px ::before would overlap the
                       neighbour, so a boundary tap meant for Pause would fire Remove. */}
+                  <IconButton size="sm" tapTarget={false} onClick={() => showSecret(h.id)} aria-label={tr('Show secret', 'Hiện khóa')} title={tr('Show secret', 'Hiện khóa')}
+                    className="text-ink-4 transition-colors hover:bg-muted hover:text-foreground">
+                    <KeyRound className="h-4 w-4" />
+                  </IconButton>
                   <IconButton size="sm" tapTarget={false} onClick={() => toggleEnabled(h)} aria-label={h.enabled ? tr('Pause', 'Tạm dừng') : tr('Resume', 'Tiếp tục')} title={h.enabled ? tr('Pause', 'Tạm dừng') : tr('Resume', 'Tiếp tục')}
                     className="text-ink-4 transition-colors hover:bg-muted hover:text-foreground">
                     {h.enabled ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
