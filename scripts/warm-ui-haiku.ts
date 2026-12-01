@@ -132,7 +132,7 @@ async function translateBatch(target: StagedLanguage, batch: string[]) {
   const numbered = batch.map((src) => numberPlaceholders(src))
   const answer = await haiku(target, numbered.map((n, i) => ({ i, t: n.text })))
   const ok: { src: string; value: string }[] = []
-  const refused: { src: string; why: string }[] = []
+  const refused: { src: string; why: string; value?: string }[] = []
   const got = new Map<number, string>()
   if (Array.isArray(answer)) {
     for (const a of answer) {
@@ -152,10 +152,10 @@ async function translateBatch(target: StagedLanguage, batch: string[]) {
     // differs (車錢們這區買賣灣學習師資場還電腦網際話費訊點數東關進門間問題頭該為會來時說對語漢), none of them a variant Taiwan text uses
     // (体 号 与 机 价 从 个 台 are left out for that reason). A spot check, not a converter: 0 of 5,982 warmed rows hit it (2026-12-02).
     if (target === 'zh-Hant' && /[车钱们这区买卖湾学习师资场还电脑网际话费讯点数东关进门间问题头该为会来时说对语汉]/.test(value)) {
-      refused.push({ src, why: 'Simplified characters' }); return
+      refused.push({ src, why: 'Simplified characters', value }); return
     }
     const why = refusal(src, value, target)
-    if (why) { refused.push({ src, why }); return }
+    if (why) { refused.push({ src, why, value }); return }
     ok.push({ src, value })
   })
   return { ok, refused }
@@ -168,7 +168,7 @@ async function warm(target: StagedLanguage) {
   if (!todo.length) return
   const j = journal(target)
   let written = 0
-  const refusedAll: { src: string; why: string }[] = []
+  const refusedAll: { src: string; why: string; value?: string }[] = []
   const batches: string[][] = []
   for (let i = 0; i < todo.length; i += BATCH) batches.push(todo.slice(i, i + BATCH))
   for (let b = 0; b < batches.length; b += PARALLEL) {
@@ -197,7 +197,7 @@ async function warm(target: StagedLanguage) {
   const whys = new Map<string, number>()
   for (const r of refusedAll) whys.set(r.why, (whys.get(r.why) ?? 0) + 1)
   console.log(`${target}: ${written} written, ${refusedAll.length} refused ${JSON.stringify(Object.fromEntries(whys))}${APPLY ? ` · journal ${j.file}` : ''}`)
-  for (const r of refusedAll.slice(0, 8)) console.log(`  refused (${r.why}): ${JSON.stringify(r.src)}`)
+  for (const r of refusedAll.slice(0, process.env.WARM_SHOW_REFUSED === 'all' ? Infinity : Number(process.env.WARM_SHOW_REFUSED) || 8)) console.log(`  refused (${r.why}): ${JSON.stringify(r.src)}${r.value ? ` → ${JSON.stringify(r.value)}` : ''}`)
 }
 
 async function main() {

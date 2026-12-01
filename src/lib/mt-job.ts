@@ -162,7 +162,9 @@ export async function mtTodo(): Promise<{ sources: MtSource[]; pairs: number; li
 const PHONE = /\d[\d .,\-()/\u00a0]{6,}\d/g
 const CONTACT = new RegExp(
   String.raw`https?://[^\s)]+|www\.[^\s)]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?:zalo\.me|t\.me|wa\.me)/[^\s)]+|(?<![\w@])@[A-Za-z0-9_.]{3,}` +
-  String.raw`|(?<!\p{L})(?:zalo|wechat|telegram|kakao|whatsapp|카카오톡?|잘로|라인|微信号?|电报|ザロ|ライン|телеграм|ватсап|вацап|вотсап|зало)\W{0,3}[A-Za-z0-9_.+-]{3,}` +
+  // `zalo(?!g(?:uj|ow))`: Polish "zaloguj / zalogować / zalogowany" is SIGN IN, not the messenger (129 Polish UI strings refused,
+  // 2026-12-02). Only those two stems: a handle typed against the name stays one, "zalojohn" and "zalogiang99" alike.
+  String.raw`|(?<!\p{L})(?:zalo(?!g(?:uj|ow))|wechat|telegram|kakao|whatsapp|카카오톡?|잘로|라인|微信号?|电报|ザロ|ライン|телеграм|ватсап|вацап|вотсап|зало)\W{0,3}[A-Za-z0-9_.+-]{3,}` +
   // "line" is also an English word ("online", "line format"): only "Line: …" or "Line ID …" is the messenger.
   String.raw`|(?<!\p{L})line\s*(?:id\s*[:：]?|[:：])\s*[A-Za-z0-9_.+-]{3,}` +
   String.raw`|(?<!\p{L})(?:viber|signal|instagram|insta|ig|facebook|fb)\s*[:：]\s*[A-Za-z0-9_.+-]{3,}|(?:fb|facebook|instagram|m\.me)\.(?:com|me)/[^\s)]+` +

@@ -290,6 +290,12 @@ describe('refusal', () => {
     expect(refusal('Studio near Lotte Mart, see site.vn', '롯데마트 근처 스튜디오, site.vn 참고, 문의 john@site.vn', 'ko')).toBe('a contact its source does not have')
     expect(refusal('Studio near Lotte Mart, see site.vn', '롯데마트 근처 스튜디오, https://site.vn/pay 참고', 'ko')).toBe('a contact its source does not have')
     expect(refusal('Selling my iPad mini, zalo me', 'iPad mini 판매, zalojohn 연락', 'ko')).toBe('a contact its source does not have')
+    // Polish "zaloguj się" is "sign in", not Zalo (2026-12-02).
+    expect(refusal('Already have a profile? Sign in', 'Masz już profil? Zaloguj się', 'pl')).toBeNull()
+    expect(refusal('Sign in again', 'Zalogowano ponownie, zalogowany użytkownik', 'pl')).toBeNull()
+    expect(refusal('Studio for rent', 'Kawalerka do wynajęcia, zalogiang99', 'pl')).toBe('a contact its source does not have')
+    expect(refusal('Studio for rent', 'Kawalerka do wynajęcia, zalogujmnie 0901234567', 'pl')).toBe('a number its source does not have')
+    expect(refusal('Studio for rent', 'Kawalerka do wynajęcia, Zalo: johnny88', 'pl')).toBe('a contact its source does not have')
     expect(refusal('Selling my iPad mini, ask for John', 'iPad mini 판매, telegram: john', 'ko')).toBe('a contact its source does not have')
     expect(refusal('Selling my iPad mini', 'iPad mini 판매, 라인ipad', 'ko')).toBe('a contact its source does not have')
     // A LINE label on another of the source's words is a new channel: the source must say "line" before that same address (Opus, 11-17).
