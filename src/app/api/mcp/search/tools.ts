@@ -122,7 +122,7 @@ const LISTING_TYPE = z.enum(['sell', 'rent', 'service', 'job', 'wanted', 'free']
 // Price, unit, type, negotiable, posting time and category are ALWAYS set (non-null in schema.prisma; get_listing_details
 // declares them so): nullable here they told an agent to handle a null that never comes (Manufact 2026-11-24).
 const ORGANIC_ROW = z.strictObject({
-  id: z.string().describe('The listing id: pass it to get_listing_details for the full description and photos'),
+  id: z.string().describe('The listing id: pass it to get_listing_details for its photos and description (up to 2,000 characters; the full text is on its url)'),
   title: z.string().describe('The seller\'s headline for the listing, without contact details'),
   price: z.number().describe('The asking price in Vietnamese đồng (VND), for what `price_unit` says'),
   price_unit: z.string().describe('What the price is for: "VND" for a one-off price, "VND/month" for a monthly rent or salary, and similar'),
