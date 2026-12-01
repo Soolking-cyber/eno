@@ -1,0 +1,397 @@
+{
+  "slug": "thue-can-ho-o-ha-noi",
+  "title": "Thuê căn hộ Hà Nội: khu vực, giá thuê và lưu ý (2026)",
+  "description": "Giá thuê căn hộ Hà Nội theo từng quận, đọc ngày 1/12/2026. So sánh chung cư, nhà nguyên căn, căn hộ dịch vụ, kèm hợp đồng, tiền cọc và nồm ẩm.",
+  "h1": "Người nước ngoài thuê căn hộ ở Hà Nội: khu vực, giá thuê và những điều cần kiểm tra",
+  "eyebrow": "Thuê nhà Hà Nội",
+  "intro": "Người nước ngoài thuê căn hộ ở Hà Nội chủ yếu chọn sáu khu: Tây Hồ, Ba Đình, Cầu Giấy, Hoàn Kiếm, Đống Đa và Nam Từ Liêm. Trong đó Tây Hồ và Ba Đình đắt nhất. Với cùng số tiền, Cầu Giấy, Đống Đa và Nam Từ Liêm cho diện tích rộng hơn. Ngay trong một quận, giá thuê cũng chênh nhau rất nhiều. Trước khi ký, hãy kiểm tra nhà sưởi ấm thế nào vào mùa đông và có bị nồm vào mùa xuân không.",
+  "keyPoints": [
+    "Giá chào thuê chênh rất lớn trong cùng một quận. Theo bảng giá tháng 12/2026 của Thuecanho123 (đọc ngày 1/12/2026), căn hộ Tây Hồ được chào {{vnd:9000000-60000000}} một tháng, Nam Từ Liêm {{vnd:5500000-55000000}}.",
+    "Theo Numbeo (cập nhật ngày 26/11/2026), căn hộ một phòng ngủ ở trung tâm Hà Nội có giá trung bình {{vnd:11220900}} một tháng, ngoài trung tâm là {{vnd:7198889}}.",
+    "Hà Nội có mùa đông lạnh và ít nhà có sưởi trung tâm. Khi xem nhà, hãy bật thử chế độ sưởi của điều hòa hai chiều.",
+    "Nồm ẩm thường kéo dài từ giữa tháng 2 đến đầu tháng 4, độ ẩm có lúc vượt 90%. Khi xem nhà, hãy tìm vết mốc và hỏi có máy hút ẩm không.",
+    "Từ ngày 1/7/2025, địa chỉ chính thức dùng tên phường mới. Tin đăng thường vẫn ghi tên quận cũ, nên hãy tìm theo cả hai tên."
+  ],
+  "sections": [
+    {
+      "id": "thue-can-ho-ha-noi-o-khu-nao",
+      "title": "Người nước ngoài nên thuê căn hộ ở khu nào tại Hà Nội?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Người nước ngoài thuê nhà ở Hà Nội chủ yếu tập trung ở sáu khu. **Tây Hồ** và **Ba Đình** là hai khu lâu đời của người nước ngoài và giới ngoại giao. **Hoàn Kiếm** là khu phố cổ ở trung tâm. **Đống Đa** cũng gần trung tâm nhưng rẻ hơn. **Cầu Giấy** và **Nam Từ Liêm** nằm ở phía tây, có nhiều chung cư mới. Chọn khu nào tùy vào ngân sách, quãng đường đi làm và việc bạn muốn sống giữa cộng đồng người nước ngoài hay giữa khu dân cư Việt."
+        },
+        {
+          "type": "table",
+          "caption": "Các khu thuê nhà chính của người nước ngoài ở Hà Nội. Tổng hợp từ tin đăng trên Alonhadat và Muaban.net, bảng giá Thuecanho123 (đọc ngày 1/12/2026) và bài về Ba Đình của Lease in Vietnam (rà soát tháng 11/2026)",
+          "headers": [
+            "Khu vực",
+            "Loại nhà thường gặp",
+            "Phù hợp với ai"
+          ],
+          "rows": [
+            [
+              "Tây Hồ",
+              "Chung cư view hồ như Ciputra, D' Le Roi Soleil, 6th Element, Ecolife; căn hộ trên phố Vũ Miện",
+              "Người muốn sống ở khu người nước ngoài lớn nhất, cạnh Hồ Tây. Xem chi tiết trong [hướng dẫn thuê căn hộ Tây Hồ](/huong-dan/thue-can-ho-tay-ho)"
+            ],
+            [
+              "Ba Đình",
+              "Chung cư như Lancaster, Vinhomes Metropolis; căn hộ dịch vụ nhỏ quanh Kim Mã, Linh Lang; nhà ven hồ Trúc Bạch",
+              "Theo Lease in Vietnam: giới ngoại giao và quản lý cấp cao quanh Liễu Giai, người Nhật làm cho các công ty quanh Kim Mã, gia đình quanh Giảng Võ, Ngọc Khánh"
+            ],
+            [
+              "Hoàn Kiếm",
+              "Bảng giá của Thuecanho123 không có dòng riêng cho Hoàn Kiếm",
+              "Người muốn sống ở phố cổ và chấp nhận ít lựa chọn hơn"
+            ],
+            [
+              "Đống Đa",
+              "Căn hộ mini (ví dụ ở Phương Mai), chung cư cũ, nhà trong ngõ",
+              "Người muốn ở gần trung tâm mà vẫn tiết kiệm"
+            ],
+            [
+              "Cầu Giấy",
+              "Chung cư tầm trung, giá chào phổ biến thấp hơn Tây Hồ",
+              "Người muốn ở chung cư hiện đại mà không phải trả giá Tây Hồ"
+            ],
+            [
+              "Nam Từ Liêm",
+              "Các khu đô thị mới phía tây",
+              "Người cần diện tích rộng nhất với cùng số tiền và chấp nhận ở xa trung tâm"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Tên phường mới từ 1/7/2025",
+          "text": "Từ ngày 1/7/2025, cấp quận đã bị bỏ và địa chỉ chính thức chỉ còn tên phường. Tin cho thuê và người dân vẫn quen gọi theo quận cũ như Tây Hồ, Cầu Giấy, Nam Từ Liêm. Một số tin ghi cả tên cũ lẫn tên mới. Khi tìm nhà, hãy tìm theo cả hai tên, và hỏi chủ nhà địa chỉ chính xác sẽ ghi trên hợp đồng."
+        }
+      ]
+    },
+    {
+      "id": "gia-thue-can-ho-ha-noi",
+      "title": "Giá thuê căn hộ Hà Nội bao nhiêu một tháng?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Theo Numbeo, cập nhật ngày 26/11/2026, căn hộ một phòng ngủ có nội thất ở trung tâm Hà Nội có giá trung bình khoảng {{vnd:11220900}} một tháng. Ngoài trung tâm, Numbeo ghi khoảng {{vnd:7198889}}. Cũng theo Numbeo cùng ngày cập nhật, căn ba phòng ngủ có giá khoảng {{vnd:22383968}} ở trung tâm và {{vnd:14148795}} ngoài trung tâm."
+        },
+        {
+          "type": "p",
+          "text": "Giá chào trên các trang bất động sản còn dao động rộng hơn nữa. Hai trang dưới đây đưa ra hai kiểu số liệu khác nhau. Thuecanho123 cho khoảng giá từ tin rẻ nhất đến tin đắt nhất. Homedy cho khoảng giá phổ biến, sát với căn tầm trung hơn."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào thuê căn hộ một tháng theo khu vực. Bảng giá Thuecanho123 (ghi tháng 12/2026) và khoảng giá phổ biến của Homedy, cả hai đọc ngày 1/12/2026",
+          "headers": [
+            "Khu vực",
+            "Thuecanho123: từ thấp nhất đến cao nhất",
+            "Homedy: khoảng phổ biến"
+          ],
+          "rows": [
+            [
+              "Tây Hồ",
+              "{{vnd:9000000-60000000}}",
+              "Không có"
+            ],
+            [
+              "Ba Đình",
+              "{{vnd:5000000-45000000}}",
+              "Không có"
+            ],
+            [
+              "Hoàn Kiếm",
+              "Không có trong bảng",
+              "Không có"
+            ],
+            [
+              "Đống Đa",
+              "{{vnd:4500000-40000000}}",
+              "{{vnd:11000000-20000000}}"
+            ],
+            [
+              "Cầu Giấy",
+              "{{vnd:7500000-48000000}}",
+              "{{vnd:12000000-17000000}}"
+            ],
+            [
+              "Nam Từ Liêm",
+              "{{vnd:5500000-55000000}}",
+              "{{vnd:8000000-15000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Tin đăng thực tế đang chào giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Tin đăng cụ thể cho thấy mức giá rõ hơn các khoảng rộng ở trên. Trên trang Tây Hồ của Alonhadat (đọc ngày 1/12/2026), một căn một phòng ngủ 60 m² trên phố Vũ Miện chào {{vnd:15000000}} một tháng. Căn hai phòng ngủ chào {{vnd:12000000}} ở Ecolife và {{vnd:18000000}} ở 6th Element. Căn ba phòng ngủ ở Ciputra chào {{vnd:16000000-27000000}}, tùy tòa và diện tích."
+        },
+        {
+          "type": "p",
+          "text": "Alonhadat cũng ghi giá thuê trung bình căn hộ Tây Hồ là {{vnd:190000}} một mét vuông một tháng, cập nhật ngày 1/12/2026. Ở Đống Đa, một căn hộ mini 49 m² ở Phương Mai chào {{vnd:6000000}} một tháng trên Muaban.net (đọc ngày 1/12/2026)."
+        },
+        {
+          "type": "h3",
+          "text": "Điện, nước và phí dịch vụ cộng thêm bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Theo Numbeo, cập nhật ngày 26/11/2026, các khoản tiện ích cơ bản cho căn hộ 85 m² hết khoảng {{vnd:2018732}} một tháng, gồm điện, sưởi, làm mát, nước và rác. Chung cư thường thu thêm phí quản lý, và gửi xe máy có thể tính riêng. Trước khi so sánh hai căn, hãy hỏi rõ giá chào đã gồm những khoản nào."
+        }
+      ]
+    },
+    {
+      "id": "chung-cu-nha-nguyen-can-hay-can-ho-dich-vu",
+      "title": "Thuê chung cư, nhà nguyên căn hay căn hộ dịch vụ ở Hà Nội?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chung cư có thang máy, bảo vệ và ban quản lý. Nhà nguyên căn trong ngõ cho nhiều phòng hơn với cùng số tiền, nhưng phải leo cầu thang và tự lo sửa chữa. Căn hộ dịch vụ đắt hơn so với diện tích, đổi lại thường có dọn phòng và gồm sẵn một số hóa đơn. Hãy hỏi chính xác gồm những hóa đơn nào trước khi so giá."
+        },
+        {
+          "type": "table",
+          "caption": "So sánh các loại nhà cho thuê ở Hà Nội, kèm giá chào ví dụ một tháng từ Alonhadat, Muaban.net (đọc ngày 1/12/2026) và Lease in Vietnam (rà soát tháng 11/2026)",
+          "headers": [
+            "Loại nhà",
+            "Giá chào ví dụ",
+            "Phù hợp với",
+            "Điểm cần lưu ý"
+          ],
+          "rows": [
+            [
+              "Căn hộ chung cư",
+              "Căn hai phòng ngủ ở 6th Element, Tây Hồ: {{vnd:18000000}}",
+              "Người ở một mình và các cặp đôi",
+              "Phí quản lý và gửi xe có thể tính thêm"
+            ],
+            [
+              "Nhà nguyên căn trong ngõ",
+              "Nhà 48,1 m², 4 tầng và tum, 4 phòng ngủ, 169 Kim Mã, Ba Đình: {{vnd:16000000}}",
+              "Nhóm ở ghép và gia đình cần nhiều phòng",
+              "Cầu thang dốc, phải tự bảo trì, dễ bị ẩm và lạnh hơn"
+            ],
+            [
+              "Căn hộ dịch vụ",
+              "Căn một phòng ngủ trong tòa căn hộ dịch vụ nhỏ quanh Kim Mã, Linh Lang, Ba Đình: {{vnd:11400000-19000000}}",
+              "Người mới đến cần nhà gấp, người muốn có dọn phòng",
+              "Diện tích nhỏ hơn so với số tiền bỏ ra"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Số tiền đồng trong bài của Lease in Vietnam là do trang đó tự quy đổi. Cũng theo bài này, căn một phòng ngủ ở Lancaster có giá {{vnd:16500000-22900000}} một tháng."
+        }
+      ]
+    },
+    {
+      "id": "tim-can-ho-cho-thue-ha-noi-o-dau",
+      "title": "Tìm căn hộ cho thuê ở Hà Nội ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn nhà cho thuê ở Hà Nội được chủ nhà hoặc môi giới đăng trên các trang bất động sản và rao vặt trong nước. Giá ghi bằng đồng, và nhiều tin chỉ có tiếng Việt. Nếu bạn tìm nhà giúp người nước ngoài, xem thêm [các trang thuê nhà bằng tiếng Anh, Hàn, Nhật, Trung](/huong-dan/trang-web-thue-nha-cho-nguoi-nuoc-ngoai)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Tìm theo cả quận cũ và phường mới:** có căn chỉ hiện ra khi bạn gõ đúng một trong hai tên.",
+            "**Tin của môi giới:** giá chào thường cao hơn tin chính chủ. Hỏi ai trả phí môi giới trước khi đi xem nhà.",
+            "**Không chuyển tiền trước khi xem nhà:** đọc [cách kiểm tra người bán uy tín trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien). Nếu chủ nhà đòi đặt cọc giữ chỗ, hãy kiểm tra theo đúng các bước đó.",
+            "**Trên eno.vn:** GoPlus, một đối tác chính thức của eno.vn, đăng nhà cho thuê trong [mục cho thuê](/c/rentals) và có gian hàng [GoPlus](/goplus). Muốn biết căn nào còn trống, nhắn trực tiếp cho GoPlus hoặc người đăng trong khung chat của eno.vn."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Tìm \"căn hộ cho thuê D2\"?",
+          "text": "\"D2\" là Quận 2 cũ ở TP.HCM (khu Thảo Điền), không thuộc Hà Nội. Nếu bạn tìm nhà ở đó, xem [thuê chung cư TP.HCM theo khu vực](/huong-dan/thue-chung-cu-tphcm)."
+        }
+      ]
+    },
+    {
+      "id": "hop-dong-tien-coc-va-khai-bao-voi-cong-an",
+      "title": "Thuê nhà ở Hà Nội: hợp đồng, tiền cọc và khai báo với công an phường",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thuê nhà ở Hà Nội cần có hợp đồng bằng văn bản và tiền đặt cọc có biên nhận. Khi người nước ngoài đến ở, chủ nhà còn phải khai báo với công an phường. Hãy thống nhất cả ba việc này trước khi dọn vào."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Thống nhất điều khoản trên hợp đồng",
+              "text": "Hợp đồng cần ghi rõ giá thuê, tiền cọc, hóa đơn nào đã gồm trong giá, thời hạn thuê, thời gian báo trước khi chấm dứt và bên nào sửa chữa những gì. Xem thêm [hợp đồng thuê là gì và nghĩa vụ của mỗi bên](/huong-dan/hop-dong-thue-la-gi-ben-cho-thue-ben-thue)."
+            },
+            {
+              "title": "Đặt cọc và lấy giấy biên nhận",
+              "text": "Số tiền cọc do hai bên thỏa thuận và ghi trong hợp đồng. Ghi rõ điều kiện trả lại cọc và thời điểm trả. Đọc [tiền đặt cọc thuê nhà ở Việt Nam](/rental-deposit-vietnam) trước khi chuyển tiền."
+            },
+            {
+              "title": "Hỏi chủ nhà về việc khai báo với công an phường",
+              "text": "Đây là việc của chủ nhà đi kèm hợp đồng thuê. Hỏi chủ nhà ai sẽ khai báo, khai báo khi nào và bạn cần đưa giấy tờ gì, rồi ghi vào hợp đồng. Nếu chưa rõ, hỏi trực tiếp công an phường nơi có nhà."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "[Hướng dẫn thuê căn hộ ở Việt Nam cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) (tiếng Anh) nói kỹ hơn về hợp đồng, việc khai báo của chủ nhà và hóa đơn."
+        }
+      ]
+    },
+    {
+      "id": "kiem-tra-gi-khi-xem-nha-ha-noi",
+      "title": "Đi xem nhà ở Hà Nội cần kiểm tra gì: sưởi ấm và nồm ẩm",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hà Nội có mùa đông lạnh và mùa xuân nồm ẩm, nên khi xem nhà cần kiểm tra nhà giữ ấm và giữ khô thế nào, không chỉ nhìn nội thất. Theo VTC News, dẫn lời Cục Khí tượng Thủy văn (tháng 11/2025), nồm ẩm thường kéo dài từ giữa tháng 2 đến đầu tháng 4. Trong thời gian này độ ẩm thường trên 80%, có lúc vượt 90%, và hơi nước đọng lại trên sàn, tường, gương. Bài viết cũng cho biết năm 2025 nồm đến sớm, ngay từ đầu tháng 11."
+        },
+        {
+          "type": "h3",
+          "text": "Nhà sưởi ấm bằng gì?"
+        },
+        {
+          "type": "p",
+          "text": "Ít nhà ở Hà Nội có sưởi trung tâm. Hỏi điều hòa có phải loại **hai chiều** (vừa làm mát vừa sưởi) không, rồi bật thử chế độ sưởi xem phòng có ấm lên không. Kiểm tra khe hở quanh cửa sổ và cửa ra vào, và xem phòng tắm có bình nóng lạnh không."
+        },
+        {
+          "type": "h3",
+          "text": "Nhà có bị ẩm vào mùa nồm không?"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Tìm vết mốc đen hoặc sơn bong trên tường, trần, khung cửa sổ và trong tủ quần áo.",
+            "Phòng tầng trệt và nhà trong ngõ thường bị nặng nhất. Hỏi chủ nhà sàn nhà thế nào khi trời nồm.",
+            "Hỏi nhà có sẵn máy hút ẩm không; nếu không, tính thêm tiền mua. Máy sấy hoặc chỗ phơi có mái che cũng quan trọng, vì quần áo rất lâu khô khi trời nồm.",
+            "Đóng cửa sổ rồi ngửi mùi trong phòng. Phòng đóng kín mà có mùi ẩm mốc là dấu hiệu đáng lo."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Còn những gì nên hỏi thêm?"
+        },
+        {
+          "type": "p",
+          "text": "Hỏi giá điện: bạn trả theo giá điện sinh hoạt chính thức hay theo giá chủ nhà tự đặt, vì dùng sưởi nhiều tháng sẽ đẩy hóa đơn lên. Thử áp lực nước ở tầng cao và hỏi chỗ để xe máy. Nếu nhà không có nội thất, xem [mua đồ nội thất cũ ở Hà Nội ở đâu](/huong-dan/mua-do-noi-that-cu-ha-noi)."
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Chi tiết từng con phố, từng tòa nhà ở Tây Hồ: xem [thuê căn hộ Tây Hồ](/huong-dan/thue-can-ho-tay-ho).",
+            "Thuê nhà ở TP.HCM: xem [các quận TP.HCM, người mới đến nên thuê nhà ở đâu](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau).",
+            "Đi lại sau khi đã dọn đến: xem [thuê xe máy, ô tô tự lái ở Hà Nội](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Giá thuê căn hộ ở Hà Nội bao nhiêu một tháng?",
+      "a": "Giá thuê căn hộ ở Hà Nội phụ thuộc rất nhiều vào khu vực và tòa nhà. Theo Numbeo, cập nhật ngày 26/11/2026, căn một phòng ngủ ở trung tâm Hà Nội trung bình hơn mười một triệu đồng một tháng, ngoài trung tâm hơn bảy triệu. Tây Hồ và Ba Đình đắt nhất, Cầu Giấy, Đống Đa và Nam Từ Liêm rẻ hơn. Bảng giá theo từng quận có trong bài."
+    },
+    {
+      "q": "Người nước ngoài thường thuê nhà ở quận nào Hà Nội?",
+      "a": "Người nước ngoài thuê nhà ở Hà Nội chủ yếu chọn sáu khu: Tây Hồ, Ba Đình, Hoàn Kiếm, Đống Đa, Cầu Giấy và Nam Từ Liêm. Tây Hồ quanh Hồ Tây và Ba Đình là hai khu lâu đời của người nước ngoài và giới ngoại giao. Hoàn Kiếm là phố cổ. Đống Đa gần trung tâm mà rẻ hơn. Cầu Giấy và Nam Từ Liêm ở phía tây, nhiều chung cư mới, diện tích rộng hơn với cùng số tiền."
+    },
+    {
+      "q": "Có nên thuê căn hộ dịch vụ ở Hà Nội không?",
+      "a": "Căn hộ dịch vụ ở Hà Nội hợp với người mới đến cần nhà gấp, hoặc người muốn có dọn phòng và gồm sẵn một số hóa đơn. Tính theo diện tích, căn hộ dịch vụ đắt hơn căn chung cư thường. Theo Lease in Vietnam (rà soát tháng 11/2026), căn hộ dịch vụ nhỏ quanh Kim Mã, Ba Đình có giá cao hơn nhiều căn một phòng ngủ bình thường. Trước khi so giá, hỏi rõ giá thuê gồm những hóa đơn nào."
+    },
+    {
+      "q": "Căn hộ ở Hà Nội có sưởi không?",
+      "a": "Rất ít căn hộ ở Hà Nội có sưởi trung tâm. Phần lớn dùng điều hòa hai chiều, vừa làm mát vừa sưởi, cùng bình nóng lạnh trong phòng tắm. Khi đi xem nhà ở Hà Nội, hãy bật thử chế độ sưởi của điều hòa xem phòng có ấm lên không, và kiểm tra cửa sổ có hở gió không, vì sáng sớm và ban đêm mùa đông ở Hà Nội khá lạnh."
+    },
+    {
+      "q": "Nồm ẩm ở Hà Nội ảnh hưởng thế nào khi thuê nhà?",
+      "a": "Nồm ẩm ở Hà Nội thường kéo dài từ giữa tháng 2 đến đầu tháng 4. Theo VTC News, dẫn lời Cục Khí tượng Thủy văn, độ ẩm khi đó thường trên 80%, có lúc vượt 90%, và hơi nước đọng trên sàn, tường, gương. Khi xem nhà thuê, hãy tìm vết mốc, sơn bong và hỏi có máy hút ẩm không. Phòng tầng trệt và nhà trong ngõ bị nồm nặng nhất."
+    },
+    {
+      "q": "Người nước ngoài thuê nhà ở Hà Nội cần làm những thủ tục gì?",
+      "a": "Người nước ngoài thuê nhà ở Hà Nội cần ký hợp đồng thuê bằng văn bản và đặt cọc có giấy biên nhận. Hợp đồng nên ghi rõ giá thuê, tiền cọc, hóa đơn đã gồm, thời hạn và thời gian báo trước. Chủ nhà còn phải khai báo người nước ngoài đến ở với công an phường. Hãy hỏi chủ nhà ai làm việc khai báo, khi nào, rồi ghi vào hợp đồng. Nếu chưa rõ, hỏi công an phường nơi có nhà."
+    },
+    {
+      "q": "Thuê căn hộ quận 2 (D2) có phải ở Hà Nội không?",
+      "a": "Không. D2 là cách gọi Quận 2 cũ của TP.HCM, khu quanh Thảo Điền, không thuộc Hà Nội. Muốn thuê căn hộ ở Quận 2, hãy xem các hướng dẫn thuê chung cư TP.HCM theo khu vực trên eno.vn. Ở Hà Nội, khu có vai trò tương tự với người nước ngoài là Tây Hồ quanh Hồ Tây, đã có hướng dẫn thuê căn hộ riêng trên eno.vn."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cho Thuê Căn Hộ Chung Cư Hà Nội, Giá Rẻ, Chính Chủ",
+      "publisher": "Thuecanho123",
+      "url": "https://thuecanho123.com/ha-noi.html"
+    },
+    {
+      "title": "Cho Thuê Căn Hộ Chung Cư Hà Nội Chính Chủ Giá Rẻ",
+      "publisher": "Homedy",
+      "url": "https://homedy.com/cho-thue-can-ho-ha-noi"
+    },
+    {
+      "title": "Cho thuê căn hộ Quận Tây Hồ",
+      "publisher": "Alonhadat",
+      "url": "https://alonhadat.com.vn/nha-dat/cho-thue/can-ho-chung-cu/ha-noi/415/quan-tay-ho.html"
+    },
+    {
+      "title": "Cho thuê chung cư Hà Nội giá rẻ, tiện nghi",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-ha-noi"
+    },
+    {
+      "title": "Cho thuê nhà Hà Nội",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/cho-thue-nha-ha-noi"
+    },
+    {
+      "title": "Ba Dinh Hanoi Neighborhood Guide 2026: Expat Living & Rent",
+      "publisher": "Lease in Vietnam",
+      "url": "https://www.leaseinvietnam.com/ba-dinh-hanoi-neighborhood-guide-2026/"
+    },
+    {
+      "title": "Cost of Living in Hanoi",
+      "publisher": "Numbeo",
+      "url": "https://www.numbeo.com/cost-of-living/in/Hanoi?displayCurrency=VND"
+    },
+    {
+      "title": "Nồm ẩm ở Hà Nội và các tỉnh thành miền Bắc kéo dài tới khi nào?",
+      "publisher": "VTC News",
+      "url": "https://vtcnews.vn/nom-am-o-ha-noi-va-cac-tinh-thanh-mien-bac-keo-dai-toi-khi-nao-ar986235.html"
+    }
+  ],
+  "related": [
+    "hanoi-vs-ho-chi-minh-city-for-teachers"
+  ],
+  "lastChecked": "2026-12-01",
+  "images": {
+    "hero": {
+      "id": "76c1fbbb77639d1d719364c8f45a67de4dfd9d577064721cdf8a25271e28b5c3",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một chiếc chìa khóa lớn nằm cạnh căn hộ đủ nội thất nhìn ra hồ và phố phường Hà Nội được cách điệu.",
+      "caption": "Tìm thuê căn hộ đủ nội thất tại Hà Nội."
+    },
+    "figures": [
+      {
+        "id": "3aa53f128150f5db53885afdb0614c3db28399bb5de6068c4552db56bc754eea",
+        "w": 1448,
+        "h": 1086,
+        "after": "kiem-tra-gi-khi-xem-nha-ha-noi",
+        "alt": "Hai góc phòng thể hiện hơi ấm từ điều hòa, nước đọng trên cửa kính, góc tường ẩm và máy hút ẩm.",
+        "caption": "Kiểm tra khả năng sưởi mùa đông và dấu hiệu nồm ẩm mùa xuân trước khi ký."
+      }
+    ]
+  }
+}

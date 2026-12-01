@@ -1,0 +1,467 @@
+{
+  "slug": "house-or-villa-for-rent-in-vietnam",
+  "title": "House for rent in Vietnam: checks before you sign",
+  "description": "Townhouse, alley house or villa in Thao Dien, District 7, Tay Ho or Da Nang: dated rents, flood and car-access checks, lease law and the owner's papers.",
+  "h1": "Renting a house or villa in Vietnam: where to look, what it costs and what to check before you sign",
+  "eyebrow": "Renting a home",
+  "intro": "Expats renting a house in Vietnam mostly look in Thao Dien and District 7 (Ho Chi Minh City), Tay Ho (Hanoi) and Da Nang's beach side, and sign a written lease under the Housing Law 2023. Before you sign, check four things: flooding, whether a car can reach the gate, who pays for repairs and upkeep, and proof that the person signing really owns the house or has the owner's authority.",
+  "keyPoints": [
+    "The Housing Law 2023 (Law 27/2023/QH15) says a lease must be **in writing**. It does not have to be notarised unless you and the landlord choose to.",
+    "A house can legally be let without its ownership certificate. That makes it your job to ask for the certificate, or other proof of ownership, and to check that the person signing is the owner.",
+    "On 30 November 2026 the [eno.vn Rent Index](/hcmc-rent-index) put the median asking rent for a house in Ho Chi Minh City at {{vnd:67200000}} a month, based on 66 listings.",
+    "Some Thao Dien streets flood in heavy rain and high tides. According to Tien Phong (16 September 2026), the drainage works there are not due to finish until 2027.",
+    "Under Article 172, the side ending a lease must give **at least 30 days' written notice**, unless the contract says otherwise."
+  ],
+  "sections": [
+    {
+      "id": "what-kinds-of-house-can-you-rent-in-vietnam",
+      "title": "What kinds of house can you rent in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "There are three main types of house to rent in Vietnam. A **nhà phố** is a narrow townhouse facing a street. A **nhà hẻm** is a house down an alley (called hẻm in the south, ngõ in Hanoi and kiệt in Da Nang). A **biệt thự** is a villa, either standing alone or semi-detached inside a gated compound. Each type comes with a different catch."
+        },
+        {
+          "type": "table",
+          "caption": "House types you will see in Vietnamese listings and what to check for each",
+          "headers": [
+            "Type",
+            "Listing term",
+            "What it is",
+            "Check first"
+          ],
+          "rows": [
+            [
+              "Townhouse",
+              "nhà phố, nhà mặt tiền",
+              "A tall, narrow house on a street, often 3-5 floors",
+              "Traffic noise, stairs, and whether the ground floor was built as a shop"
+            ],
+            [
+              "Alley house",
+              "nhà hẻm / ngõ / kiệt",
+              "A house down a lane behind the main road, usually quieter and cheaper",
+              "Whether the listing says **hẻm ô tô** (a car can get in), and how the alley drains"
+            ],
+            [
+              "Villa",
+              "biệt thự, villa, biệt thự đơn lập",
+              "A detached house with a garden, sometimes with a pool",
+              "Who pays for the garden, pool and security, and how old the wiring and pumps are"
+            ],
+            [
+              "Semi-detached or compound villa",
+              "biệt thự song lập, liền kề",
+              "A villa in a gated development, such as Ciputra or Starlake in Hanoi",
+              "The development's rules and fees, and who pays them"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The car-access label affects the rent. Muaban.net's November 2026 price table for Tay Ho lists villas in car-accessible alleys at {{vnd:50000000-80000000}} a month, below semi-detached villas in developments such as Ciputra and Starlake at {{vnd:70000000-120000000}}."
+        }
+      ]
+    },
+    {
+      "id": "where-in-vietnam-do-expats-rent-houses",
+      "title": "Where in Vietnam do expats rent houses?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In Ho Chi Minh City most expat house rentals are in Thao Dien (District 2) and District 7 (Phu My Hung). In Hanoi they are in Tay Ho, and in Da Nang they are on the beach side, in Son Tra and Ngu Hanh Son, which includes An Thuong. Listings still use these old district names."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "New ward names on the lease",
+          "text": "Districts were abolished on 1 July 2025, so official addresses now use new ward names. For example, Tuoi Tre places Nguyen Van Huong Street, formerly in Thao Dien ward, in **An Khanh Ward**. The lease will show the new name, so check that it matches the house you viewed. Our [guide to Ho Chi Minh City districts](/guides/ho-chi-minh-city-districts) maps the old names to the new wards."
+        },
+        {
+          "type": "h3",
+          "text": "Ho Chi Minh City: Thao Dien and District 7"
+        },
+        {
+          "type": "p",
+          "text": "Thao Dien has the riverside villas, some with pools, and is the area most affected by flooding (see below). District 7's Phu My Hung is a planned area with villas and townhouses. Our [District 7 guide](/guides/district-7-ho-chi-minh-city) covers it street by street. Houses in both areas are listed under [rentals on eno.vn](/c/rentals)."
+        },
+        {
+          "type": "h3",
+          "text": "Hanoi: Tay Ho"
+        },
+        {
+          "type": "p",
+          "text": "In Tay Ho you can rent anything from a villa down a narrow ngõ to a lakefront house with a garden, or a villa in a compound such as Ciputra or Starlake. If an apartment would suit you better, see our [Tay Ho apartment guide](/guides/apartment-for-rent-in-tay-ho)."
+        },
+        {
+          "type": "h3",
+          "text": "Da Nang: Son Tra and Ngu Hanh Son"
+        },
+        {
+          "type": "p",
+          "text": "Da Nang houses cost far less than those in the two big cities. Many listings advertise a **kiệt ô tô**, a lane a car can drive down. Whole houses with small gardens also turn up in Ngu Hanh Son."
+        }
+      ]
+    },
+    {
+      "id": "what-is-the-average-house-rent-in-vietnam",
+      "title": "What is the average house rent in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "There is no single national average. A house in Ho Chi Minh City's expat areas usually costs several times what a similar house costs in Da Nang, and Tay Ho villas cost the most of all. The figures below are asking rents, which landlords often lower in negotiation, and each one carries its source and date."
+        },
+        {
+          "type": "table",
+          "caption": "Ho Chi Minh City house rents in the eno.vn Rent Index, 30 November 2026 snapshot (median asking rent a month)",
+          "headers": [
+            "Area",
+            "Median",
+            "Middle half of listings",
+            "House listings"
+          ],
+          "rows": [
+            [
+              "Whole city",
+              "{{vnd:67200000}}",
+              "{{vnd:19600000-128900000}}",
+              "66"
+            ],
+            [
+              "District 2 (Thu Duc), includes Thao Dien",
+              "{{vnd:51600000}}",
+              "{{vnd:19600000-128900000}}",
+              "53"
+            ],
+            [
+              "District 7 (Phu My Hung)",
+              "Too few to publish",
+              "—",
+              "7"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On 30 November 2026 the [eno.vn Rent Index](/hcmc-rent-index) found too few house listings in most districts to publish a median, so you should treat its house figures as a rough guide. Its page names the sources behind each snapshot."
+        },
+        {
+          "type": "table",
+          "caption": "Asking rents for houses and villas a month, from Muaban.net listing pages read on 1 December 2026",
+          "headers": [
+            "City and area",
+            "Type",
+            "Asking rent"
+          ],
+          "rows": [
+            [
+              "HCMC, District 2 / District 7 / Binh Thanh",
+              "Whole house (site's range)",
+              "{{vnd:4500000-50000000}} / {{vnd:4500000-50000000}} / {{vnd:5000000-50000000}}"
+            ],
+            [
+              "HCMC, Thao Dien",
+              "6-bedroom villa with pool, 780 m²",
+              "{{vnd:98000000}}"
+            ],
+            [
+              "HCMC, An Phu (District 2)",
+              "4-bedroom villa on a car-accessible street",
+              "{{vnd:35000000}}"
+            ],
+            [
+              "HCMC, Everich, District 7",
+              "5-bedroom villa, 200 m²",
+              "{{vnd:60000000}}"
+            ],
+            [
+              "Hanoi, Tay Ho",
+              "Villa in a car-accessible ngõ, 3-4 bedrooms",
+              "{{vnd:50000000-80000000}}"
+            ],
+            [
+              "Hanoi, Tay Ho",
+              "Lakeside villa with garden",
+              "{{vnd:120000000-200000000}}"
+            ],
+            [
+              "Hanoi, Tay Ho",
+              "Detached villa with private pool",
+              "from {{vnd:200000000}}"
+            ],
+            [
+              "Da Nang, Hai Chau / Son Tra / Ngu Hanh Son",
+              "Whole house (site's range)",
+              "{{vnd:15000000}} to over {{vnd:50000000}} / {{vnd:12000000-45000000}} / {{vnd:10000000-35000000}}"
+            ],
+            [
+              "Da Nang, Ngu Hanh Son (FPT area)",
+              "2-bedroom whole house with a small garden, 180 m²",
+              "{{vnd:37000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Muaban.net's own pages call its district ranges indicative only. The HCMC ranges also take in small local houses, which is why they start far below the Rent Index's District 2 median. Furnishing, a pool and a car-accessible lane all push the rent up."
+        }
+      ]
+    },
+    {
+      "id": "what-to-check-at-a-house-viewing-in-vietnam",
+      "title": "What to check when you view a house in Vietnam",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "At a house viewing, check four things an apartment would cover for you: flooding, car access, security, and who pays for repairs and upkeep. Get the answers in writing before you pay anything."
+        },
+        {
+          "type": "h3",
+          "text": "Does the street flood?"
+        },
+        {
+          "type": "p",
+          "text": "In parts of Ho Chi Minh City it does, and Thao Dien is one of the best-known spots. According to Tien Phong (16 September 2026), Thao Dien, Quoc Huong, Xuan Thuy and Nguyen Van Huong streets flood in heavy rain, especially at high tide. The same report says the drainage works there began on 25 October 2025 and are due to be finished in 2027."
+        },
+        {
+          "type": "p",
+          "text": "Tuoi Tre reported on 26 June 2026 that the city's Department of Construction had recorded 26 streets flooded by rain since the start of the year. It listed eight more as vulnerable to tidal flooding, including Nguyen Van Huong Street in An Khanh Ward and Huynh Tan Phat Street in Phu Thuan Ward. Rain floods were typically 10-30 cm deep and drained within 30 minutes. Ask the neighbours how high the water gets, look for tide marks on the gate and walls, and check that the ground floor stands above the road."
+        },
+        {
+          "type": "h3",
+          "text": "Can a car get to the gate?"
+        },
+        {
+          "type": "p",
+          "text": "Many alleys are only wide enough for motorbikes, so drive to the gate yourself, at rush hour if you can. Check that a taxi, an ambulance and a [removals van](/saigonmoving) could all get there. Then check where you would park, and whether parking costs extra."
+        },
+        {
+          "type": "h3",
+          "text": "Who pays for repairs, the garden and the pool?"
+        },
+        {
+          "type": "p",
+          "text": "Whoever the lease says, so make sure it says. The Housing Law 2023 requires a lease to set out each side's rights and duties. If the landlord does not repair serious damage, Article 172 lets you end the lease. Smaller jobs, though, are settled only by what the contract says."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Repairs:** agree who pays for what, for example the landlord for the roof, wiring, pumps and air-conditioning, and you for damage you cause. Agree how fast urgent repairs must be done.",
+            "**Garden and pool:** find out whether a gardener or pool cleaner comes with the house, who pays them and how often they come. Costs vary, so ask for the current arrangement in writing.",
+            "**Security:** check the locks, gates, window grilles and lighting. In a compound, ask what the guards cover and who pays the fees.",
+            "**Utilities:** check whose name the electricity and water accounts are in, and read the meters on the day you move in. Our [apartment renting guide](/renting-an-apartment-vietnam-foreigner) covers bills in detail."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Write down any damage at handover and take dated photos. Your deposit is refunded against that record, as our [deposit guide](/rental-deposit-vietnam) explains."
+        }
+      ]
+    },
+    {
+      "id": "renting-in-vietnam-lease-and-deposit",
+      "title": "Renting in Vietnam: what the lease and deposit must say",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A house lease in Vietnam must be in writing, and notarisation is optional. Those rules come from the Housing Law 2023 (Law 27/2023/QH15), which the National Assembly passed on 27 November 2023 and which has been in force since 1 August 2024. A lease is the contract between you (the lessee) and the owner (the lessor). Our [lease explainer](/guides/what-is-a-lease) sets out each side's duties."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**In writing:** [Article 163](https://hethongphapluat.com/luat-nha-o-2023/dieu-163) requires a written contract. It must name both parties, describe the house and its land, and set out the rent, how and when you pay it, the lease term, each side's rights and duties, and the start date.",
+            "**Notarisation:** under [Article 164](https://hethongphapluat.com/luat-nha-o-2023/dieu-164) a lease does not need to be notarised unless both sides want it. If no start date is agreed, the lease takes effect on the day it is signed.",
+            "**Ending early:** under [Article 172](https://hethongphapluat.com/luat-nha-o-2023/dieu-172) a landlord may not end the lease early except in listed cases, such as 3 or more months of unpaid rent or unauthorised subletting. You may end it if the landlord fails to repair serious damage or raises the rent unreasonably. Either side must give at least 30 days' written notice, unless the contract sets a different period.",
+            "**Condition:** [Article 160](https://hethongphapluat.com/luat-nha-o-2023/dieu-160) says a rented house must be safe and have electricity, water, drainage and sanitation, unless both sides agree otherwise."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "No law fixes the size of a house deposit. It is negotiated, and so are the terms for keeping or returning it. Write into the lease how much the deposit is, what it can be used for and when it comes back. Our [deposit guide](/rental-deposit-vietnam) covers how to get it back. Your landlord's duty to declare you as a resident is a tenancy matter, explained in our [apartment renting guide](/renting-an-apartment-vietnam-foreigner)."
+        }
+      ]
+    },
+    {
+      "id": "why-the-owners-ownership-papers-matter",
+      "title": "Why the owner's ownership papers matter",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The papers matter because the law lets a house be let without them, so nothing stops someone who does not own it from signing a lease. [Article 160](https://hethongphapluat.com/luat-nha-o-2023/dieu-160) of the Housing Law 2023 says a lease does not require the ownership certificate. It does require that the house is not seized to enforce a judgment and that no land-recovery decision or demolition notice has been issued on it."
+        },
+        {
+          "type": "p",
+          "text": "If the person who signed your lease turns out not to own the house, or the house is seized or due for demolition, your lease and your deposit are at risk. A few checks before you pay protect you."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Ask for the certificate",
+              "text": "Ask to see the original land-use and ownership certificate, called the sổ hồng or sổ đỏ, not a phone photo. Check that the address and the owner's name match the house and your lease."
+            },
+            {
+              "title": "Match the person signing to the papers",
+              "text": "Ask for the signer's ID card and compare it with the certificate. If an agent, a relative or a company signs instead, ask for the owner's written authority and keep a copy."
+            },
+            {
+              "title": "Ask about co-owners and loans",
+              "text": "Ask whether anyone else is named on the certificate and whether the house is mortgaged. If it is, ask the owner to confirm in the lease that letting the house is allowed."
+            },
+            {
+              "title": "Pay only into the owner's account",
+              "text": "Pay the deposit and rent into an account in the owner's name, or in the name of the authorised signer, against a signed receipt. Our guide on [checking someone before you pay](/guides/check-seller-before-paying-vietnam) covers the warning signs."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "text": "Some houses are let on by a tenant to a second tenant. Article 172 lets the owner end the original lease if this is done without the owner's consent, and then you could lose your home. If the person letting the house is not the owner on the certificate, ask for the owner's written consent."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Renting an apartment (chung cư) and day-to-day bills: see our [apartment renting guide](/renting-an-apartment-vietnam-foreigner) and the [apartment rents by district](/guides/apartments-for-rent-ho-chi-minh-city-by-district).",
+            "Disputes where a lease has already gone wrong, such as a withheld deposit or an owner who has disappeared. These need a Vietnamese lawyer, who can read your contract and the certificate.",
+            "Furnishing an unfurnished house: see [furnishing a home in Vietnam](/furnishing-a-home-in-vietnam).",
+            "Letting your own house to foreigners: see our [landlord's guide](/guides/renting-to-foreigners-ho-chi-minh-city)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the average house rent in Vietnam?",
+      "a": "House rent in Vietnam depends mostly on the city and the area. On 30 November 2026 the eno.vn Rent Index's median asking rent for a house in Ho Chi Minh City was about 1.9 times the top of Muaban.net's November 2026 range for Da Nang's Ngu Hanh Son district. Tay Ho villas in Hanoi run higher still. The cost tables in this guide give dated figures for each city."
+    },
+    {
+      "q": "Does a house rental contract in Vietnam need to be notarised?",
+      "a": "A house rental contract in Vietnam does not need to be notarised. Article 164 of the Housing Law 2023 exempts leases from notarisation unless both sides choose it. Article 163 still requires the lease to be in writing, naming both parties and setting out the house, rent, payment, term, and each side's rights and duties. A written, signed lease is what protects a tenant if a dispute comes up."
+    },
+    {
+      "q": "Can a landlord in Vietnam rent out a house without the pink book?",
+      "a": "Yes. A landlord in Vietnam can legally let a house without the ownership certificate (sổ hồng), because Article 160 of the Housing Law 2023 does not require it for a lease. The house must not be seized, and no land-recovery decision or demolition notice may apply to it. Tenants should still ask to see the certificate and check that the person signing is the owner or holds the owner's written authority."
+    },
+    {
+      "q": "Can a landlord end a house lease early in Vietnam?",
+      "a": "A landlord in Vietnam may end a house lease early only in the cases listed in Article 172 of the Housing Law 2023. These include 3 or more months of unpaid rent, using the house for another purpose, unauthorised alterations, and subletting without consent. Either side ending a lease must give at least 30 days' written notice unless the contract says otherwise, and must pay compensation for any harm caused by breaking that rule."
+    },
+    {
+      "q": "Does Thao Dien flood?",
+      "a": "Parts of Thao Dien in Ho Chi Minh City do flood. Tien Phong reported on 16 September 2026 that Thao Dien, Quoc Huong, Xuan Thuy and Nguyen Van Huong streets flood in heavy rain, especially at high tide. The paper said drainage works there began in October 2025 and are due to finish in 2027. Anyone viewing a Thao Dien house should ask the neighbours how high the water gets."
+    },
+    {
+      "q": "Who pays for repairs when renting a house in Vietnam?",
+      "a": "Who pays for repairs on a rented house in Vietnam depends on the lease, which by law must set out each side's rights and duties. Tenants should agree in writing who covers the roof, wiring, pumps, air-conditioning, garden and pool. Under Article 172 of the Housing Law 2023, a tenant may end the lease if the landlord fails to repair serious damage to the house."
+    },
+    {
+      "q": "Where do expats rent villas in Vietnam?",
+      "a": "Expats renting villas in Vietnam mostly look in Thao Dien (District 2) and Phu My Hung (District 7) in Ho Chi Minh City, and in Tay Ho in Hanoi, including compounds such as Ciputra and Starlake. In Da Nang they look on the beach side, in Son Tra and Ngu Hanh Son. Listings still use these old district names, although official addresses have used new ward names since July 2025."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Điều 160 Luật Nhà ở 2023: Điều kiện của nhà ở tham gia giao dịch",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-160"
+    },
+    {
+      "title": "Điều 163 Luật Nhà ở 2023: Nội dung của hợp đồng về nhà ở",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-163"
+    },
+    {
+      "title": "Điều 164 Luật Nhà ở 2023: Công chứng, chứng thực hợp đồng về nhà ở",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-164"
+    },
+    {
+      "title": "Điều 172 Luật Nhà ở 2023: Đơn phương chấm dứt hợp đồng thuê nhà ở",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-172"
+    },
+    {
+      "title": "Luật Nhà ở 2023 số 27/2023/QH15",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/dat-dai/luat-nha-o-2023-so-27-2023-qh15-284800-d1.html"
+    },
+    {
+      "title": "HCMC Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Ho Chi Minh City lists most flood-prone streets, including one in former Thao Dien",
+      "publisher": "Tuoi Tre News",
+      "url": "https://news.tuoitre.vn/ho-chi-minh-city-lists-most-flood-prone-streets-including-one-in-former-thao-dien-103260626100336837.htm"
+    },
+    {
+      "title": "'Khu nhà giàu' Thảo Điền bao giờ hết ngập?",
+      "publisher": "Tiền Phong",
+      "url": "https://tienphong.vn/khu-nha-giau-thao-dien-bao-gio-het-ngap-post1876601.tpo"
+    },
+    {
+      "title": "Cho thuê biệt thự, villa TP.HCM - T11/2026",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/biet-thu-villa-ho-chi-minh"
+    },
+    {
+      "title": "Cho thuê nhà tại TPHCM giá rẻ, cập nhật 11/2026",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/cho-thue-nha-ho-chi-minh"
+    },
+    {
+      "title": "Cho thuê biệt thự, villa quận Tây Hồ giá tốt T11/2026",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/biet-thu-villa-quan-tay-ho-ha-noi"
+    },
+    {
+      "title": "Cho thuê nhà Đà Nẵng giá rẻ, vị trí đẹp T11/2026",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/cho-thue-nha-da-nang"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "moving-to-vietnam-with-family-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "hanoi-vs-ho-chi-minh-city-for-teachers"
+  ],
+  "lastChecked": "2026-12-01",
+  "images": {
+    "hero": {
+      "id": "20813525800d1e71e0f15d087a5f62e5a44036a322a48f40d4da3d5b5256a507",
+      "w": 1672,
+      "h": 941,
+      "alt": "A tropical house stands beside a car and puddle, with an oversized wrench, blank paper and key in the foreground.",
+      "caption": "Checks before signing a house lease in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "b6971bfecac0ab9c520b805938418ca349c352f183865f868d6573f3b1ffbe15",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-to-check-at-a-house-viewing-in-vietnam",
+        "alt": "Three illustrated scenes show rainwater at a doorstep, a car approaching a gate, and a leaking pipe beside a wrench.",
+        "caption": "Check flooding, car access, and responsibility for repairs and upkeep."
+      },
+      {
+        "id": "c0206b9a45717c1b6711fe48d177c7c26b03470a0faf8ceb2124c650d5368049",
+        "w": 1448,
+        "h": 1086,
+        "after": "why-the-owners-ownership-papers-matter",
+        "alt": "Hands hold blank papers and a key beneath a house, while a magnifying glass frames a simple house symbol.",
+        "caption": "Verify ownership or the signer's authority before signing."
+      }
+    ]
+  }
+}

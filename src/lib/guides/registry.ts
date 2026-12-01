@@ -186,6 +186,9 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'trang-rao-vat-viet-nam', lang: 'vi', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: '704cf35770b11bc5', pair: 'classifieds-sites-vietnam' },
   { slug: 'classifieds-sites-vietnam', lang: 'en', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: '53c3711297caa4e3', pair: 'trang-rao-vat-viet-nam' },
   { slug: 'mua-do-noi-that-cu-o-dau', lang: 'vi', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: 'c99289ffb7368cdd' },
+  { slug: 'renting-an-apartment-in-hanoi', lang: 'en', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: 'bfadf7c6e9311b19', pair: 'thue-can-ho-o-ha-noi' },
+  { slug: 'thue-can-ho-o-ha-noi', lang: 'vi', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '7beddabde150557a', pair: 'renting-an-apartment-in-hanoi' },
+  { slug: 'house-or-villa-for-rent-in-vietnam', lang: 'en', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '865373965d74b730' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
