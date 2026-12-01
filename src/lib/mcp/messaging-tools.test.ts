@@ -99,6 +99,32 @@ describe('offerProblem', () => {
   })
 })
 
+describe('offers have their own tool (Manufact policy review 2026-12-01: a binding offer needs its own confirmation)', () => {
+  it('contact_seller and send_message take no amount and need a message; make_offer is destructive and needs one place', async () => {
+    const { MESSAGING_TOOLS } = await import('./messaging-tools')
+    const by = (n: string) => MESSAGING_TOOLS.find((t) => t.name === n)!
+    for (const n of ['contact_seller', 'send_message']) {
+      expect(Object.keys((by(n).input as unknown as { shape: Record<string, unknown> }).shape), n).not.toContain('offer_amount')
+      expect(JSON.stringify(by(n).input), n).not.toMatch(/amount/)
+    }
+    expect(by('make_offer').annotations).toMatchObject({ readOnlyHint: false, destructiveHint: true, idempotentHint: false })
+    expect(by('make_offer').description).toMatch(/binds them if the other side accepts/)
+    expect(await code(call('send_message', { conversation_id: 'cv1' }))).toBe('empty')
+    expect(await code(call('contact_seller', { listing_id: 'l1' }))).toBe('empty')
+    expect(await code(call('make_offer', { amount: 4_500_000 }))).toBe('invalid_input')
+    expect(await code(call('make_offer', { amount: 4_500_000, conversation_id: 'cv1', listing_id: 'l1' }))).toBe('invalid_input')
+    expect(await code(call('make_offer', { conversation_id: 'cv1' }))).toBe('invalid_input')
+    expect(h.sent.filter((s) => s.path !== 'thread')).toEqual([])
+  })
+
+  it('make_offer in a conversation sends the offer with its note, and answers its message id', async () => {
+    const out = await call('make_offer', { conversation_id: 'cv1', amount: 4_500_000, message: 'Could you do this?' }) as Record<string, unknown>
+    expect(h.sent.find((s) => s.path === 'send')!.body).toEqual({ body: `${AI_PREFIX}Could you do this?`, offerAmount: 4_500_000 })
+    expect(out).toMatchObject({ conversation_id: 'cv1', created: false })
+    expect(typeof out.message_id).toBe('string')
+  })
+})
+
 describe('the chat tools', () => {
   it('mark every message as an AI\'s, and act as the person through the route', async () => {
     await call('send_message', { conversation_id: 'cv1', message: 'Is it still available?' })
@@ -106,7 +132,7 @@ describe('the chat tools', () => {
     expect(send.body).toEqual({ body: `${AI_PREFIX}Is it still available?` })
     expect(send.agent).toEqual({ profileId: 'p1', keyId: 'k1' })
     h.sent = []
-    await call('contact_seller', { listing_id: 'l1', offer_amount: 4_500_000 })
+    await call('make_offer', { listing_id: 'l1', amount: 4_500_000 })
     // The text opens the thread; the offer goes through the thread's send, so the offer row itself carries "🤖 AI".
     expect(h.sent.find((s) => s.path === 'start')!.body).toEqual({ listingId: 'l1', message: '🤖 AI' })
     expect(h.sent.find((s) => s.path === 'send')!.body).toEqual({ body: '🤖 AI', offerAmount: 4_500_000 })
@@ -143,17 +169,17 @@ describe('the chat tools', () => {
 
   it('refuse offers on a fixed-price listing before the route (no trust docked), and a teacher profile', async () => {
     h.thread = THREAD({ listing: { id: 'l1', title: 'x', price: 1_000_000, negotiable: false } })
-    expect(await code(call('send_message', { conversation_id: 'cv1', offer_amount: 900_000 }))).toBe('not_negotiable')
+    expect(await code(call('make_offer', { conversation_id: 'cv1', amount: 900_000 }))).toBe('not_negotiable')
     h.listing = { price: 5_000_000, listingType: 'sell', negotiable: false, sellerId: 's9', seller: { ownerId: 'p9' } }
-    expect(await code(call('contact_seller', { listing_id: 'l1', offer_amount: 4_000_000 }))).toBe('not_negotiable')
+    expect(await code(call('make_offer', { listing_id: 'l1', amount: 4_000_000 }))).toBe('not_negotiable')
     h.listing = { price: 0, listingType: 'teacher', negotiable: false, sellerId: 's9', seller: { ownerId: 'p9' } }
     expect(await code(call('contact_seller', { listing_id: 'l1', message: 'Hello' }))).toBe('not_available_to_agents')
     expect(h.sent.filter((s) => s.path !== 'thread')).toEqual([])
   })
 
-  it('contact_seller on a listing the person already talks about sends ONE message, offer and note together', async () => {
+  it('make_offer on a listing the person already talks about sends ONE message, offer and note together', async () => {
     h.sameListing = { id: 'cv1' }
-    await call('contact_seller', { listing_id: 'l1', message: 'Would you take this?', offer_amount: 4_500_000 })
+    await call('make_offer', { listing_id: 'l1', message: 'Would you take this?', amount: 4_500_000 })
     expect(h.sent.filter((s) => s.path === 'start')).toEqual([])
     expect(h.sent.filter((s) => s.path === 'send').map((s) => s.body)).toEqual([{ body: `${AI_PREFIX}Would you take this?`, offerAmount: 4_500_000 }])
   })

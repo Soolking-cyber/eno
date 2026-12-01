@@ -22,6 +22,10 @@ export type McpTool = {
   input: z.ZodType
   /** The result object's shape (see OUTPUT SCHEMAS in tools.ts). */
   output: z.ZodType
+  /** Arguments this tool used to take, each with the refusal a caller still sending it gets (route.ts, BEFORE the schema
+   *  parse, which would silently drop it): e.g. send_message's `offer_amount`, moved to make_offer on 2026-12-01, must not
+   *  turn an old caller's offer into a plain message answered as a success. */
+  retired?: Readonly<Record<string, string>>
   /** `ctx.meta` is the request's `params._meta` (only promote_listing reads it: the x402 payment, src/lib/mcp/ad-tools.ts). */
   handler: (auth: ApiAuth, args: Record<string, unknown>, ctx?: ToolCallContext) => Promise<unknown>
 }

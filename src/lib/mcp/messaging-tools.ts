@@ -67,7 +67,7 @@ const THREAD_URL = (id: string) => `${OAUTH_ISSUER}/messages/${id}`
  * seller's agent never counters under 70% of it.
  */
 export function offerProblem(amount: number, listingPrice: number | null | undefined, role: 'buyer' | 'seller' = 'buyer'): string | null {
-  if (!Number.isInteger(amount) || amount < 10_000) return 'offer_amount is a whole number of VND, at least 10.000 đ (3.5 million is 3500000).'
+  if (!Number.isInteger(amount) || amount < 10_000) return 'amount is a whole number of VND, at least 10.000 đ (3.5 million is 3500000).'
   // No asking price ("Liên hệ"): nothing to keep the offer near, so an agent asks for the price instead of naming one.
   if (!listingPrice || listingPrice <= 0) return 'This listing has no asking price: ask the seller for it before making an offer.'
   {
@@ -96,7 +96,7 @@ function textArg(v: unknown): string {
 }
 function amountArg(v: unknown): number | undefined {
   if (v === undefined || v === null) return undefined
-  if (typeof v !== 'number' || !Number.isFinite(v)) throw new ToolError('invalid_input', 'offer_amount is a number of VND.')
+  if (typeof v !== 'number' || !Number.isFinite(v)) throw new ToolError('invalid_input', 'amount is a number of VND.')
   return v
 }
 
@@ -255,7 +255,132 @@ const SEND = { readOnlyHint: false, destructiveHint: true, idempotentHint: false
 // that tool needs, in the shape of the best-scoring descriptions: what it does; its limits and refusals; Returns; Use it.
 /** What both sending tools (contact_seller, send_message) tell the agent: the "🤖 AI:" label, that an offer binds, no deposits.
  *  send_message used its own longer note until 2026-11-24 (91 that day, 97 on 11-17); contact_seller scored 98 with this. */
-const SENDS = `What you send shows to the other person starting with "🤖 AI:". An offer binds the person you act for if accepted, so offer only what they agreed to. Never ask for a deposit or payment: people pay each other directly, never through eno or an agent.`
+const SENDS = `What you send shows to the other person starting with "🤖 AI:" and cannot be unsent. Never ask for a deposit or payment: people pay each other directly, never through eno or an agent.`
+/** What a caller still sending the old `offer_amount` to contact_seller or send_message is told (McpTool.retired). */
+const OFFER_MOVED = 'This tool sends messages only: offers have their own tool, make_offer (amount, with conversation_id or listing_id). Nothing was sent.'
+/** make_offer's: the same label and payment rule. The binding part is said first, in the tool's own opening sentences. */
+const OFFERS = `The other person sees it marked "🤖 AI:". Never ask for a deposit or payment: people pay each other directly.`
+
+/**
+ * ── THE TWO SEND PATHS, SHARED BY THE MESSAGE TOOLS AND make_offer (Manufact policy review 2026-12-01, OpenAI "split
+ * operations when they have different … confirmation requirements") ──────────────────────────────────────────────────
+ * contact_seller and send_message send messages only; make_offer alone carries an amount, so a client can ask the person
+ * to confirm a binding offer separately from a plain message. The paths, their checks and their budgets are the ones the
+ * two tools ran until then, unchanged: `amount` undefined is a message, a number is an offer (with `text` as its note).
+ */
+type Reached = { conversationId: string; created: boolean; messageId: string | null }
+
+/** To a listing's seller: this listing's thread, else the person's newest thread with that seller, else a new one. */
+async function toListing(auth: ApiAuth, listingId: string, text: string, amount: number | undefined, tool: string): Promise<Reached> {
+  const problem = text ? agentTextProblem(text) : null
+  if (problem) throw new ToolError('contact_details', `${problem} ${CONTACT_RULE}`)
+  await writerChecks(auth)
+  // Scoped like the chat route's own read (scopedListingWhere, teachers included so a teacher gets its own refusal).
+  const listing = await db.listing.findFirst({
+    where: await scopedListingWhere({ id: listingId }, { teachers: true }),
+    select: { price: true, listingType: true, negotiable: true, sellerId: true, seller: { select: { ownerId: true } } },
+  })
+  if (!listing) throw new ToolError('not_found', 'No listing has that id.')
+  // A platform-held listing (imported, linked, a desk's) has no person behind it to negotiate with.
+  if (!listing.seller?.ownerId || ENO_DESK_SELLER_IDS.has(listing.sellerId)) throw new ToolError('not_available_to_agents', 'This listing has no seller on eno for an agent to message; send the person its page instead.')
+  if (listing.listingType === TEACHER_LISTING_TYPE) throw new ToolError('not_available_to_agents', 'Teacher profiles are contacted from the app, not by agents.')
+  if (amount !== undefined) {
+    // Refused HERE, before the route: three refused offers on fixed-price listings in a day cost the PERSON trust (offer-guard.ts).
+    if (!takesOffers(listing)) throw new ToolError('not_negotiable', 'This listing has a fixed price: it takes no offers. Send a message instead.')
+    const bad = offerProblem(amount, listing.price)
+    if (bad) throw new ToolError('invalid_offer', bad)
+  }
+  // ⛔ The person may already talk to this seller: the route then posts into THAT thread (the same listing's, or one
+  // it retargets), so the thread's own caps apply exactly as on send_message.
+  // The route's own order: this listing's thread first, else the person's newest thread with the seller (retargeted).
+  const sameListing = await db.conversation.findFirst({ where: { buyerProfileId: auth.profileId, listingId }, select: { id: true } })
+  let existing = sameListing
+    ?? (await db.conversation.findFirst({
+      where: { buyerProfileId: auth.profileId, sellerId: listing.sellerId, listingId: { not: null } },
+      orderBy: { lastMessageAt: 'desc' },
+      select: { id: true },
+    }))
+  if (existing) {
+    // A thread the agent may not read (gone, a desk's, a teacher's) is not one the route reuses for this listing.
+    const t = await readThread(auth, existing.id).catch((e: unknown) => {
+      if (e instanceof ToolError && (e.code === 'not_available_to_agents' || e.code === 'not_found')) return null
+      throw e
+    })
+    if (t) threadChecks(t)
+    else existing = null
+  }
+  // Every budget that can refuse the OFFER is charged before the first post, so a refusal never leaves a lone opener.
+  if (amount !== undefined && !existing) {
+    await budget('agent-offer-new', `agent:${auth.profileId}:${listingId}`, AGENT_LIMITS.offersPerConversationPerDay, `This person's agent has made ${AGENT_LIMITS.offersPerConversationPerDay} offers on this listing today.`)
+  }
+  if (!existing) await budget('agent-thread-new', `agent:${auth.profileId}`, AGENT_LIMITS.newThreadsPerDay, `This person's agent has started ${AGENT_LIMITS.newThreadsPerDay} conversations today.`)
+  await budget('agent-send', `agent:${auth.profileId}`, AGENT_LIMITS.sendsPerDay, `This person's agent has sent ${AGENT_LIMITS.sendsPerDay} messages today.`)
+  if (existing) await threadBudgets(auth, existing.id, amount !== undefined)
+  // The person already has THIS listing's thread: one send, the note on the offer row, exactly as send_message.
+  if (existing && sameListing && existing.id === sameListing.id) {
+    const r = await callRoute(ROUTES.send, auth, 'POST', `/api/conversations/${encodeURIComponent(existing.id)}/messages`, {
+      params: { id: existing.id },
+      json: { body: body(text || undefined), ...(amount !== undefined ? { offerAmount: amount } : {}) },
+    })
+    if (r.status !== 200 || typeof r.data.id !== 'string') throw refusal(r.status, r.data)
+    logInfo(`[agent] ${tool}`, { op: 'agent.message', keyId: auth.keyId, conversationId: existing.id, created: false, offer: amount !== undefined })
+    return { conversationId: existing.id, created: false, messageId: r.data.id }
+  }
+  // ⛔ THE TEXT OPENS THE THREAD; THE OFFER FOLLOWS THROUGH THE THREAD'S OWN SEND (gate review 2026-11-17). The start
+  // route stores a first offer with an EMPTY body and its note as a separate message, so an agent's opening offer card
+  // would carry no "🤖 AI" — the send route keeps the note ON the offer row, so the mark is on the card itself.
+  const { status, data } = await callRoute(ROUTES.start, auth, 'POST', '/api/conversations', { json: { listingId, message: body(text || undefined) } })
+  if (status !== 200 || typeof data.id !== 'string') throw refusal(status, data)
+  // The thread exists but the words were not posted (a branch that keeps only its own fixed opener): say so, never "sent".
+  if (data.discardedInput === true || data.message === null) {
+    throw new ToolError('not_sent', `The conversation exists but this message was not posted. Ask the person to open it in the app: ${THREAD_URL(data.id)}`)
+  }
+  const conversationId = data.id
+  let messageId: string | null = null // the offer's, when there is one (contact_seller returns no message id)
+  if (amount !== undefined) {
+    // The text is already sent: a refusal from here on must say so, or the agent retries and the seller gets it twice.
+    const offerNotSent = (e: unknown): never => {
+      if (e instanceof ToolError) throw new ToolError(e.code, `The message was sent, but the offer was not: ${e.message}`)
+      throw e
+    }
+    if (!existing) await threadBudgets(auth, conversationId, false).catch(offerNotSent) // its offer budget was charged above
+    const sent = await callRoute(ROUTES.send, auth, 'POST', `/api/conversations/${encodeURIComponent(conversationId)}/messages`, {
+      params: { id: conversationId },
+      json: { body: AI_ONLY, offerAmount: amount },
+    })
+    if (sent.status !== 200 || typeof sent.data.id !== 'string') {
+      const e = refusal(sent.status, sent.data)
+      throw new ToolError(e.code, `The message was sent, but the offer was not: ${e.message}`)
+    }
+    messageId = sent.data.id
+  }
+  logInfo(`[agent] ${tool}`, { op: 'agent.message', keyId: auth.keyId, conversationId, created: data.created === true, offer: amount !== undefined })
+  return { conversationId, created: data.created === true, messageId }
+}
+
+/** Into a conversation the person is in: a message, or an offer or counter-offer (an offer sent while one is pending counters it). */
+async function inThread(auth: ApiAuth, conversationId: string, text: string, amount: number | undefined, tool: string): Promise<{ messageId: string }> {
+  const problem = text ? agentTextProblem(text) : null
+  if (problem) throw new ToolError('contact_details', `${problem} ${CONTACT_RULE}`)
+  await writerChecks(auth)
+  const t = await readThread(auth, conversationId)
+  if (amount !== undefined) {
+    // The thread route sends `negotiable` as takesOffers(listing): the same rule contact_seller applies.
+    if (t.listing!.negotiable === false) throw new ToolError('not_negotiable', 'This listing has a fixed price: it takes no offers. Send a message instead.')
+    const bad = offerProblem(amount, t.listing!.price, t.iAmSeller ? 'seller' : 'buyer')
+    if (bad) throw new ToolError('invalid_offer', bad)
+  }
+  threadChecks(t)
+  await budget('agent-send', `agent:${auth.profileId}`, AGENT_LIMITS.sendsPerDay, `This person's agent has sent ${AGENT_LIMITS.sendsPerDay} messages today.`)
+  await threadBudgets(auth, t.id, amount !== undefined)
+  const { status, data } = await callRoute(ROUTES.send, auth, 'POST', `/api/conversations/${encodeURIComponent(conversationId)}/messages`, {
+    params: { id: conversationId },
+    json: { body: body(text || undefined), ...(amount !== undefined ? { offerAmount: amount } : {}) },
+  })
+  if (status !== 200 || typeof data.id !== 'string') throw refusal(status, data)
+  logInfo(`[agent] ${tool}`, { op: 'agent.message', keyId: auth.keyId, conversationId, messageId: data.id, offer: amount !== undefined })
+  return { messageId: data.id as string }
+}
 
 export const MESSAGING_TOOLS: McpTool[] = [
   {
@@ -274,7 +399,7 @@ export const MESSAGING_TOOLS: McpTool[] = [
         listing_id: z.string().describe('The id of the listing the conversation is about (such as `cmh0q2x8f0001...`); contact_seller and the search tools take it too'),
         listing_title: z.string().describe('The listing\'s title, so you can tell the person which conversation it is, e.g. "the Honda Vision chat"'),
         listing_price: z.number().nullable().describe('The listing\'s asking price in Vietnamese đồng, to weigh last_offer against before you answer; null or 0 when the seller set none (then make no offer)'),
-        takes_offers: z.boolean().describe('true when the seller takes offers below the price; false for a fixed price, so send messages only and never an offer_amount'),
+        takes_offers: z.boolean().describe('true when the seller takes offers below the price; false for a fixed price, so send messages only and never make_offer'),
         your_role: z.enum(['buyer', 'seller']).describe('"buyer": the person asked about this listing; "seller": it is their listing'),
         with: z.string().describe('The other person\'s display name as eno shows it, the seller\'s shop name or the buyer\'s name; use it when you speak of them'),
         unread: z.number().describe('How many messages in it the person has not read yet; 0 when nothing is new since they last opened it. Reading it here does not change this'),
@@ -332,7 +457,7 @@ export const MESSAGING_TOOLS: McpTool[] = [
         title: z.string().describe('The listing\'s title, to name what is being negotiated when you report to the person'),
         price: z.number().nullable().describe('The asking price, in Vietnamese đồng; null or 0 when the seller set none (then make no offer)'),
         price_unit: z.string().nullable().describe('What the price is for: "VND/month" and similar for a rent or a salary; null for a one-off price. Say it with the price'),
-        takes_offers: z.boolean().describe('true when the seller takes offers below the price; false for a fixed price, so send messages only and never an offer_amount'),
+        takes_offers: z.boolean().describe('true when the seller takes offers below the price; false for a fixed price, so send messages only and never make_offer'),
         url: z.string().describe('The listing\'s page on eno, a full https URL, to show the person the photos and details'),
       }).describe('The listing the conversation is about: its price and whether it takes offers'),
       your_role: z.enum(['buyer', 'seller']).describe('"buyer": the person asked about this listing; "seller": it is their listing'),
@@ -369,155 +494,90 @@ export const MESSAGING_TOOLS: McpTool[] = [
   {
     name: 'contact_seller',
     title: 'Message a seller about a listing',
-    description: `Message the seller of a listing for the person you act for: a question, an offer in VND, or both. Use it when the person wants to ask about or bid on a listing found with search_listings; it opens or continues their conversation with that seller about it.\n\n${SENDS} Refused with a reason code: \`not_negotiable\` (an offer on a fixed-price listing), \`contact_details\` (phone numbers, emails, outside links or account numbers), \`not_available_to_agents\` (a teacher profile, or a listing with no seller to message) and \`rate_limited\` (${AGENT_LIMITS.newThreadsPerDay} new conversations a day).\n\nReturns the \`conversation_id\`, whether it was \`created\` just now, and its \`app_url\`; get_conversation then reads the seller's reply.`,
+    retired: { offer_amount: OFFER_MOVED, amount: OFFER_MOVED },
+    description: `Message the seller of a listing for the person you act for. Use it when the person wants to ask about a listing found with search_listings; it opens or continues their conversation with that seller about it. To bid on the listing, use make_offer.\n\n${SENDS} Refused with a reason code: \`contact_details\` (phone numbers, emails, outside links or account numbers), \`not_available_to_agents\` (a teacher profile, or a listing with no seller to message) and \`rate_limited\` (${AGENT_LIMITS.newThreadsPerDay} new conversations a day).\n\nReturns the \`conversation_id\`, whether it was \`created\` just now, and its \`app_url\`; get_conversation then reads the seller's reply.`,
     scope: scopeWrite,
     annotations: SEND,
     input: z.object({
       listing_id: z.string().describe('The listing to ask about: its id from search_listings, or the end of its page address'),
-      message: z.string().optional().describe('What to tell or ask the seller, in the person\'s words, e.g. "Is it still available? I can pick it up on Saturday"'),
-      offer_amount: z.number().optional().describe('The price the person offers, in Vietnamese đồng, e.g. 3500000 for 3.5 million. Leave it out to send only the message'),
+      message: z.string().describe('What to tell or ask the seller, in the person\'s words, e.g. "Is it still available? I can pick it up on Saturday"'),
     }),
     output: z.strictObject({
-      conversation_id: z.string().describe('The conversation\'s id: get_conversation reads the seller\'s reply, send_message continues it'),
+      conversation_id: z.string().describe('The conversation\'s id: get_conversation reads the seller\'s reply, send_message continues it and make_offer bids in it'),
       created: z.boolean().describe('true when this started a new conversation; false when it continued the one the person already had with this seller'),
       app_url: z.string().describe('The conversation\'s page in the eno app, a full https URL, where the person can read the seller\'s reply and take over'),
     }).describe('The conversation the message went to'),
     handler: async (auth, args) => {
       const listingId = idArg(args.listing_id, 'listing_id')
       const text = textArg(args.message)
-      const amount = amountArg(args.offer_amount)
-      if (!text && amount === undefined) throw new ToolError('empty', 'Give a message, an offer, or both.')
-      const problem = text ? agentTextProblem(text) : null
-      if (problem) throw new ToolError('contact_details', `${problem} ${CONTACT_RULE}`)
-      await writerChecks(auth)
-      // Scoped like the chat route's own read (scopedListingWhere, teachers included so a teacher gets its own refusal).
-      const listing = await db.listing.findFirst({
-        where: await scopedListingWhere({ id: listingId }, { teachers: true }),
-        select: { price: true, listingType: true, negotiable: true, sellerId: true, seller: { select: { ownerId: true } } },
-      })
-      if (!listing) throw new ToolError('not_found', 'No listing has that id.')
-      // A platform-held listing (imported, linked, a desk's) has no person behind it to negotiate with.
-      if (!listing.seller?.ownerId || ENO_DESK_SELLER_IDS.has(listing.sellerId)) throw new ToolError('not_available_to_agents', 'This listing has no seller on eno for an agent to message; send the person its page instead.')
-      if (listing.listingType === TEACHER_LISTING_TYPE) throw new ToolError('not_available_to_agents', 'Teacher profiles are contacted from the app, not by agents.')
-      if (amount !== undefined) {
-        // Refused HERE, before the route: three refused offers on fixed-price listings in a day cost the PERSON trust (offer-guard.ts).
-        if (!takesOffers(listing)) throw new ToolError('not_negotiable', 'This listing has a fixed price: it takes no offers. Send a message instead.')
-        const bad = offerProblem(amount, listing.price)
-        if (bad) throw new ToolError('invalid_offer', bad)
-      }
-      // ⛔ The person may already talk to this seller: the route then posts into THAT thread (the same listing's, or one
-      // it retargets), so the thread's own caps apply exactly as on send_message.
-      // The route's own order: this listing's thread first, else the person's newest thread with the seller (retargeted).
-      const sameListing = await db.conversation.findFirst({ where: { buyerProfileId: auth.profileId, listingId }, select: { id: true } })
-      let existing = sameListing
-        ?? (await db.conversation.findFirst({
-          where: { buyerProfileId: auth.profileId, sellerId: listing.sellerId, listingId: { not: null } },
-          orderBy: { lastMessageAt: 'desc' },
-          select: { id: true },
-        }))
-      if (existing) {
-        // A thread the agent may not read (gone, a desk's, a teacher's) is not one the route reuses for this listing.
-        const t = await readThread(auth, existing.id).catch((e: unknown) => {
-          if (e instanceof ToolError && (e.code === 'not_available_to_agents' || e.code === 'not_found')) return null
-          throw e
-        })
-        if (t) threadChecks(t)
-        else existing = null
-      }
-      // Every budget that can refuse the OFFER is charged before the first post, so a refusal never leaves a lone opener.
-      if (amount !== undefined && !existing) {
-        await budget('agent-offer-new', `agent:${auth.profileId}:${listingId}`, AGENT_LIMITS.offersPerConversationPerDay, `This person's agent has made ${AGENT_LIMITS.offersPerConversationPerDay} offers on this listing today.`)
-      }
-      if (!existing) await budget('agent-thread-new', `agent:${auth.profileId}`, AGENT_LIMITS.newThreadsPerDay, `This person's agent has started ${AGENT_LIMITS.newThreadsPerDay} conversations today.`)
-      await budget('agent-send', `agent:${auth.profileId}`, AGENT_LIMITS.sendsPerDay, `This person's agent has sent ${AGENT_LIMITS.sendsPerDay} messages today.`)
-      if (existing) await threadBudgets(auth, existing.id, amount !== undefined)
-      // The person already has THIS listing's thread: one send, the note on the offer row, exactly as send_message.
-      if (existing && sameListing && existing.id === sameListing.id) {
-        const r = await callRoute(ROUTES.send, auth, 'POST', `/api/conversations/${encodeURIComponent(existing.id)}/messages`, {
-          params: { id: existing.id },
-          json: { body: body(text || undefined), ...(amount !== undefined ? { offerAmount: amount } : {}) },
-        })
-        if (r.status !== 200 || typeof r.data.id !== 'string') throw refusal(r.status, r.data)
-        logInfo('[agent] contact_seller', { op: 'agent.message', keyId: auth.keyId, conversationId: existing.id, created: false, offer: amount !== undefined })
-        return { conversation_id: existing.id, created: false, app_url: THREAD_URL(existing.id) }
-      }
-      // ⛔ THE TEXT OPENS THE THREAD; THE OFFER FOLLOWS THROUGH THE THREAD'S OWN SEND (gate review 2026-11-17). The start
-      // route stores a first offer with an EMPTY body and its note as a separate message, so an agent's opening offer card
-      // would carry no "🤖 AI" — the send route keeps the note ON the offer row, so the mark is on the card itself.
-      const { status, data } = await callRoute(ROUTES.start, auth, 'POST', '/api/conversations', { json: { listingId, message: body(text || undefined) } })
-      if (status !== 200 || typeof data.id !== 'string') throw refusal(status, data)
-      // The thread exists but the words were not posted (a branch that keeps only its own fixed opener): say so, never "sent".
-      if (data.discardedInput === true || data.message === null) {
-        throw new ToolError('not_sent', `The conversation exists but this message was not posted. Ask the person to open it in the app: ${THREAD_URL(data.id)}`)
-      }
-      const conversationId = data.id
-      if (amount !== undefined) {
-        // The text is already sent: a refusal from here on must say so, or the agent retries and the seller gets it twice.
-        const offerNotSent = (e: unknown): never => {
-          if (e instanceof ToolError) throw new ToolError(e.code, `The message was sent, but the offer was not: ${e.message}`)
-          throw e
-        }
-        if (!existing) await threadBudgets(auth, conversationId, false).catch(offerNotSent) // its offer budget was charged above
-        const sent = await callRoute(ROUTES.send, auth, 'POST', `/api/conversations/${encodeURIComponent(conversationId)}/messages`, {
-          params: { id: conversationId },
-          json: { body: AI_ONLY, offerAmount: amount },
-        })
-        if (sent.status !== 200 || typeof sent.data.id !== 'string') {
-          const e = refusal(sent.status, sent.data)
-          throw new ToolError(e.code, `The message was sent, but the offer was not: ${e.message}`)
-        }
-      }
-      logInfo('[agent] contact_seller', { op: 'agent.message', keyId: auth.keyId, conversationId, created: data.created === true, offer: amount !== undefined })
-      return { conversation_id: conversationId, created: data.created === true, app_url: THREAD_URL(conversationId) }
+      if (!text) throw new ToolError('empty', 'Give a message. To make an offer, use make_offer.')
+      const r = await toListing(auth, listingId, text, undefined, 'contact_seller')
+      return { conversation_id: r.conversationId, created: r.created, app_url: THREAD_URL(r.conversationId) }
     },
   },
   {
     name: 'send_message',
-    title: 'Send a message or offer',
-    description: `Reply in a conversation for the person you act for: a message, an offer or counter-offer in VND, or both. Use it to answer the other side or to make or counter an offer; an offer sent while one is pending counters it.\n\n${SENDS} You cannot accept an offer: tell the person to accept it in the app. Refused with a reason code: \`not_negotiable\` (a fixed-price listing), \`contact_details\` (phone numbers, emails, outside links or account numbers), \`invalid_offer\` (an amount too far from the asking price, or a listing with none), \`waiting_for_reply\` (${AGENT_LIMITS.unansweredInARow} agent messages in a row with no answer) and \`rate_limited\` (${AGENT_LIMITS.offersPerConversationPerDay} offers in a conversation a day).\n\nReturns the \`message_id\`, its \`kind\` and the conversation's \`app_url\`; decline_offer turns an offer down instead.`,
+    title: 'Send a message',
+    retired: { offer_amount: OFFER_MOVED, amount: OFFER_MOVED },
+    description: `Reply in a conversation for the person you act for, with a message. Use it to answer the other side or ask a question; for an offer, use make_offer.\n\n${SENDS} Refused with a reason code: \`contact_details\` (phone numbers, emails, outside links or account numbers), \`waiting_for_reply\` (${AGENT_LIMITS.unansweredInARow} agent messages in a row with no answer) and \`rate_limited\` (${AGENT_LIMITS.sendsPerDay} messages a day).\n\nReturns the \`message_id\` and the conversation's \`app_url\`.`,
     scope: scopeWrite,
     annotations: SEND,
     input: z.object({
       conversation_id: z.string().describe('The conversation to reply in: its id (such as `cmh0q2x8f0001...`), from list_conversations or contact_seller'),
-      message: z.string().optional().describe('What to say in reply, in the person\'s words, e.g. "Yes, it is. Could you do 4.5 million?"'),
-      offer_amount: z.number().optional().describe('The price the person offers or counters with, in Vietnamese đồng, e.g. 4500000 for 4.5 million. Leave it out to send only the message'),
+      message: z.string().describe('What to say in reply, in the person\'s words, e.g. "Yes, it is still available. When would you like to see it?"'),
     }),
     output: z.strictObject({
       message_id: z.string().describe('The id of the message just sent (such as `cmh0q2x8f0001...`), as get_conversation lists it among the messages'),
-      kind: z.enum(['text', 'offer']).describe('"offer": it carried an offer_amount, shown as an offer card the other side can accept; "text": a message alone'),
-      app_url: z.string().describe('The conversation\'s page in the app, where the person sees the reply and accepts a counter-offer'),
+      app_url: z.string().describe('The conversation\'s page in the app, where the person sees the reply and can carry on themselves'),
     }).describe('What was sent'),
     handler: async (auth, args) => {
       const conversationId = idArg(args.conversation_id, 'conversation_id')
       const text = textArg(args.message)
-      const amount = amountArg(args.offer_amount)
-      if (!text && amount === undefined) throw new ToolError('empty', 'Give a message, an offer, or both.')
-      const problem = text ? agentTextProblem(text) : null
-      if (problem) throw new ToolError('contact_details', `${problem} ${CONTACT_RULE}`)
-      await writerChecks(auth)
-      const t = await readThread(auth, conversationId)
-      if (amount !== undefined) {
-        // The thread route sends `negotiable` as takesOffers(listing): the same rule contact_seller applies.
-        if (t.listing!.negotiable === false) throw new ToolError('not_negotiable', 'This listing has a fixed price: it takes no offers. Send a message instead.')
-        const bad = offerProblem(amount, t.listing!.price, t.iAmSeller ? 'seller' : 'buyer')
-        if (bad) throw new ToolError('invalid_offer', bad)
+      if (!text) throw new ToolError('empty', 'Give a message. To make an offer, use make_offer.')
+      const r = await inThread(auth, conversationId, text, undefined, 'send_message')
+      return { message_id: r.messageId, app_url: THREAD_URL(conversationId) }
+    },
+  },
+  {
+    name: 'make_offer',
+    title: 'Make or counter an offer',
+    description: `Make or counter an offer in VND for the person you act for. It binds them if the other side accepts, so use only an amount they confirmed. Give \`conversation_id\` to offer or counter in a conversation, or \`listing_id\` for a first offer on a listing from search_listings (it opens the conversation with the seller).\n\n${OFFERS} Accepting is the person's own step, in the app. Refused with a reason code: \`not_negotiable\` (a fixed price), \`invalid_offer\` (too far from the asking price, or no price), \`contact_details\` (in the note), \`waiting_for_reply\` and \`rate_limited\` (${AGENT_LIMITS.offersPerConversationPerDay} offers in a conversation a day).\n\nReturns \`conversation_id\`, the offer's \`message_id\`, \`created\` and \`app_url\`; decline_offer turns an offer down.`,
+    scope: scopeWrite,
+    annotations: SEND,
+    input: z.object({
+      amount: z.number().describe('The price the person offers or counters with, in Vietnamese đồng, e.g. 4500000 for 4.5 million'),
+      conversation_id: z.string().optional().describe('The conversation to offer or counter in, from list_conversations or contact_seller; or give listing_id instead'),
+      listing_id: z.string().optional().describe('The listing for a first offer, from search_listings; or give conversation_id instead'),
+      message: z.string().optional().describe('A short note with the offer, in the person\'s words, e.g. "I can pick it up on Saturday"'),
+    }),
+    output: z.strictObject({
+      conversation_id: z.string().describe('The conversation the offer is in: get_conversation shows whether it was accepted, declined or countered'),
+      message_id: z.string().describe('The offer\'s own message id (such as `cmh0q2x8f0001...`), as get_conversation lists it with its `offer`'),
+      created: z.boolean().describe('true when a first offer on a listing started a new conversation; false when it went into an existing one'),
+      app_url: z.string().describe('The conversation\'s page in the app, where the person follows the offer and accepts a counter-offer'),
+    }).describe('The offer that was sent'),
+    handler: async (auth, args) => {
+      const amount = amountArg(args.amount)
+      if (amount === undefined) throw new ToolError('invalid_input', 'amount is the offered price in VND, e.g. 4500000 for 4.5 million.')
+      const given = (v: unknown) => v !== undefined && v !== null && v !== ''
+      if (given(args.conversation_id) === given(args.listing_id)) {
+        throw new ToolError('invalid_input', 'Pass conversation_id to offer or counter in a conversation, or listing_id for a first offer on a listing: one of them.')
       }
-      threadChecks(t)
-      await budget('agent-send', `agent:${auth.profileId}`, AGENT_LIMITS.sendsPerDay, `This person's agent has sent ${AGENT_LIMITS.sendsPerDay} messages today.`)
-      await threadBudgets(auth, t.id, amount !== undefined)
-      const { status, data } = await callRoute(ROUTES.send, auth, 'POST', `/api/conversations/${encodeURIComponent(conversationId)}/messages`, {
-        params: { id: conversationId },
-        json: { body: body(text || undefined), ...(amount !== undefined ? { offerAmount: amount } : {}) },
-      })
-      if (status !== 200 || typeof data.id !== 'string') throw refusal(status, data)
-      logInfo('[agent] send_message', { op: 'agent.message', keyId: auth.keyId, conversationId, messageId: data.id, offer: amount !== undefined })
-      return { message_id: data.id, kind: data.kind === 'offer' ? 'offer' as const : 'text' as const, app_url: THREAD_URL(conversationId) }
+      const text = textArg(args.message)
+      if (given(args.conversation_id)) {
+        const conversationId = idArg(args.conversation_id, 'conversation_id')
+        const r = await inThread(auth, conversationId, text, amount, 'make_offer')
+        return { conversation_id: conversationId, message_id: r.messageId, created: false, app_url: THREAD_URL(conversationId) }
+      }
+      const r = await toListing(auth, idArg(args.listing_id, 'listing_id'), text, amount, 'make_offer')
+      if (!r.messageId) throw new ToolError('not_sent', `The offer was not posted. Ask the person to open the conversation in the app: ${THREAD_URL(r.conversationId)}`)
+      return { conversation_id: r.conversationId, message_id: r.messageId, created: r.created, app_url: THREAD_URL(r.conversationId) }
     },
   },
   {
     name: 'decline_offer',
     title: 'Decline offer',
-    description: `Decline the other person's pending offer in a conversation, for the person you act for. To counter it instead, use send_message with offer_amount; accepting is the person's own step, in the app.\n\nAn offer that is no longer pending (accepted, declined or countered) answers \`not_actionable\`.\n\nReturns \`declined\` (true once the other person sees it), the \`offer_id\` and the conversation's \`app_url\`. Use it when the person has said no to that price.`,
+    description: `Decline the other person's pending offer in a conversation, for the person you act for. To counter it instead, use make_offer; accepting is the person's own step, in the app.\n\nAn offer that is no longer pending (accepted, declined or countered) answers \`not_actionable\`.\n\nReturns \`declined\` (true once the other person sees it), the \`offer_id\` and the conversation's \`app_url\`. Use it when the person has said no to that price.`,
     scope: scopeWrite,
     // destructive: it overwrites the offer's pending state for good, and the other person is told.
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true },

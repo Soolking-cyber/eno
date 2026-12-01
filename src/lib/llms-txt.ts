@@ -121,7 +121,7 @@ const DEVELOPER_SECTION = `## For developers and agents
 - Hosted MCP server at ${SITE_ORIGIN}/api/mcp — an agent searches the listings with no key, and manages a storefront
   directly with an API key as the Bearer token (or a sign-in). Streamable HTTP, stateless: JSON-RPC over POST, no SSE stream (a GET
   answers 405). Tools are listed at runtime via tools/list and each one is scope-gated. Chat tools
-  (list_conversations, get_conversation, contact_seller, send_message, decline_offer) need messages:read or
+  (list_conversations, get_conversation, contact_seller, send_message, make_offer, decline_offer) need messages:read or
   messages:write, which only a person's sign-in grants: an agent messages sellers, replies and makes or counters offers in
   that person's name, every message it sends shows as written by an AI assistant, and accepting an offer stays with the person.${!IS_SERVICES ? `
 - Paid ads, bought by an agent for its shop over x402 (USDC): get_ad_offer, promote_listing and create_ad on the MCP
