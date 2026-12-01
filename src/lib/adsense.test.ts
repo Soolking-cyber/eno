@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import {
-  APP_ADS_UA_RE, appShowsAds, ADSENSE_COPY_VERSION, ADSENSE_LIVE_S, NO_ADS_COPY_VERSION, NO_ADS_LIVE_S, noAdsReaskDue, ADSENSE_NATIVE, ADSENSE_SLOTS, adsReaskDue, copyRecordNamesAds, adsenseTestMode,
+  APP_ADS_UA_RE, appShowsAds, ADSENSE_COPY_VERSION, ADSENSE_LIVE_S, ADSENSE_NATIVE, ADSENSE_SLOTS, adsReaskDue, copyRecordNamesAds, adsenseTestMode,
   feedNativeLayout, isAdLabTool, listAdAfter, NATIVE_BLOCK_CELLS, NATIVE_BLOCK_PRODUCTS, type FeedNativeLayout, rowBannerSize } from './adsense'
 import { CONSENT_COPY_VERSION } from './consent-value'
 import { CLARITY_COPY_VERSION } from './clarity'
@@ -221,32 +221,6 @@ describe('the one-time re-ask (owner 2026-11-30: "re-ask everyone and start serv
   })
   it('go-live is 00:00 ICT on 2026-11-30', () => {
     expect(new Date(ADSENSE_LIVE_S * 1000).toISOString()).toBe('2026-11-29T17:00:00.000Z')
-  })
-})
-
-describe('the one-time "No ads" re-ask (owner 2026-11-30: "1 time reask")', () => {
-  const before = NO_ADS_LIVE_S - 3_600 // answered this evening, before the tick existed
-  const after = NO_ADS_LIVE_S + 600
-  it('reopens the card for every answer given before the tick went live — even one given to the card naming ads', () => {
-    expect(noAdsReaskDue(before, `${before}.2026-11-30`, CONSENT_COPY_VERSION)).toBe(true)
-    expect(noAdsReaskDue(before, `${before}.${ADSENSE_COPY_VERSION}`, CONSENT_COPY_VERSION)).toBe(true)
-    expect(noAdsReaskDue(before, null, CONSENT_COPY_VERSION)).toBe(true)
-    expect(noAdsReaskDue(null, null, CONSENT_COPY_VERSION)).toBe(true)
-    expect(noAdsReaskDue(before, `${before + 1}.2026-11-30b`, CONSENT_COPY_VERSION)).toBe(true) // another answer's record
-  })
-  it('never twice: an answer to a card carrying the tick, or one given after go-live, stands', () => {
-    expect(noAdsReaskDue(after, `${after}.${NO_ADS_COPY_VERSION}`, CONSENT_COPY_VERSION)).toBe(false)
-    expect(noAdsReaskDue(after, null, CONSENT_COPY_VERSION)).toBe(false) // a storefront subdomain (the record is per origin)
-    // A device clock running behind: the answer looks old, but the record shows the card carried the tick.
-    expect(noAdsReaskDue(before, `${before}.${NO_ADS_COPY_VERSION}`, CONSENT_COPY_VERSION)).toBe(false)
-    // …but an answer given after go-live to a card WITHOUT the tick (a tab on the old build, a clock running ahead) is asked.
-    expect(noAdsReaskDue(after, `${after}.2026-11-30`, CONSENT_COPY_VERSION)).toBe(true)
-    // A version this build has never shown (a newer build's record) proves nothing: asked once more.
-    expect(noAdsReaskDue(before, `${before}.2099-01-01`, CONSENT_COPY_VERSION)).toBe(true)
-  })
-  it('go-live is 20:30 ICT on 2026-11-30, and the card that carries the tick is the current one or older', () => {
-    expect(new Date(NO_ADS_LIVE_S * 1000).toISOString()).toBe('2026-11-30T13:30:00.000Z')
-    expect(NO_ADS_COPY_VERSION <= CONSENT_COPY_VERSION).toBe(true)
   })
 })
 

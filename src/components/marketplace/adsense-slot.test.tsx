@@ -316,7 +316,7 @@ describe('the in-feed (native) unit (owner 2026-11-30: "ads look like normal pro
     const [card, row] = [...container.querySelectorAll('aside')]
     expect(card.getAttribute('data-adsense-shape')).toBe('card')
     expect(card.className).toContain('col-span-full sm:col-span-2')
-    expect(card.className).toContain('max-sm:h-[max(272px,calc(50vw+65px))]')
+    expect(card.className).toContain('max-sm:h-[max(278px,calc(50vw+65px))]')
     expect(row.className).toContain('h-[132px] sm:h-[120px]')
     // The feed's reserves copy these exact classes (listings-explorer.tsx: the grid's card placeholder, the list's row one).
     const { NATIVE_CARD_SLOT, NATIVE_ROW_SLOT } = await import('./adsense-slot')
@@ -326,8 +326,9 @@ describe('the in-feed (native) unit (owner 2026-11-30: "ads look like normal pro
       // Inside a full-height wrapper, so the phone grid's padding back onto the gutter applies (an inset-0 ignores padding).
       expect(a.firstElementChild!.className).toBe('relative h-full')
       const inner = a.firstElementChild!.firstElementChild!
-      expect(inner.className).toContain('absolute inset-0 flex flex-col')
-      expect(inner.children[0].textContent).toBe('Advertisement')
+      expect(inner.className).toContain('absolute inset-0 flex flex-col gap-3')
+      expect(inner.children[0].querySelector('[data-adsense-state]')!.textContent).toBe('Advertisement')
+      expect(inner.children[0].className).toContain('h-4')
       expect(inner.children[1].className).toContain('flex-1')
     }
   })
@@ -348,11 +349,11 @@ describe('on the server', () => {
     const card = renderToStaticMarkup(<AdSenseSlot kind="native" shape="card" />)
     for (const html of [row, card]) expect(html).not.toMatch(/Advertise|Advertisement|adsbygoogle/)
     expect(row).toContain('h-[132px] sm:h-[120px]')
-    expect(card).toContain('max-sm:h-[max(272px,calc(50vw+65px))]')
+    expect(card).toContain('max-sm:h-[max(278px,calc(50vw+65px))]')
   })
 })
 
-describe('"No ads" (owner 2026-11-30: the cookie card\'s button — Google\'s ads off on this device)', () => {
+describe('"Remove ads" chosen on this device (owner 2026-12-01; the cookie card\'s "No ads" tick before it)', () => {
   // jsdom's own localStorage is not usable under this runner: a plain in-memory one, per test.
   beforeEach(() => {
     const map = new Map<string, string>()
@@ -417,7 +418,7 @@ describe('"No ads" (owner 2026-11-30: the cookie card\'s button — Google\'s ad
   })
 })
 
-describe('"No ads" unticked on the same page (commit gate 2026-11-30)', () => {
+describe('"Remove ads" undone on the same page (its toast\'s Undo)', () => {
   it('the ads come back at once: the feed\'s cells return, and a slot that waited asks Google when near', async () => {
     const map = new Map<string, string>([['eno:noads', '1']])
     vi.stubGlobal('localStorage', { getItem: (k: string) => map.get(k) ?? null, setItem: (k: string, v: string) => { map.set(k, v) }, removeItem: (k: string) => { map.delete(k) } } as unknown as Storage)
@@ -436,7 +437,7 @@ describe('"No ads" unticked on the same page (commit gate 2026-11-30)', () => {
     expect(document.documentElement.classList.contains('no-ads')).toBe(false)
     expect(cells()).toBe('true')
     expect(container.querySelector('ins.adsbygoogle')).not.toBeNull()
-    // …and ticked again: the ad comes down at once.
+    // …and removed again: the ad comes down at once.
     await act(async () => { removeAds() })
     expect(cells()).toBe('false')
     expect(container.querySelector('ins.adsbygoogle')).toBeNull()
@@ -445,7 +446,7 @@ describe('"No ads" unticked on the same page (commit gate 2026-11-30)', () => {
 })
 
 describe('the page\'s "No ads" answer follows the head script (commit gate 2026-11-30)', () => {
-  it('<html class="no-ads"> from the first paint holds even after another tab unticked: no ad into a hidden slot', async () => {
+  it('<html class="no-ads"> from the first paint holds even if storage says otherwise now: no ad into a hidden slot', async () => {
     vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {}, removeItem: () => {} } as unknown as Storage)
     document.documentElement.classList.add('no-ads')
     const AdSenseSlot = await freshSlot()
@@ -454,5 +455,142 @@ describe('the page\'s "No ads" answer follows the head script (commit gate 2026-
     expect(container.querySelector('ins.adsbygoogle')).toBeNull()
     expect(scripts()).toBe(0)
     document.documentElement.classList.remove('no-ads')
+  })
+})
+
+// ⛔ "REMOVE ADS" BESIDE EVERY AD (owner, 2026-12-01: "remove from cookie and put next to every adsense ad and mobi ads in apps
+// as a button that says remove ads — prefer eno.vn on Google"). On the label's line; one tap removes Google's ads on this
+// device, opens Google's preferred-source flow, and offers an Undo.
+const toastMock = vi.hoisted(() => vi.fn())
+vi.mock('sonner', () => ({ toast: toastMock }))
+const nb = vi.hoisted(() => ({ openExternal: vi.fn(async (_url: string) => {}) }))
+vi.mock('@/lib/native-browser', () => nb)
+
+describe('"Remove ads" beside every ad (owner 2026-12-01)', () => {
+  beforeEach(() => {
+    const map = new Map<string, string>()
+    vi.stubGlobal('localStorage', { getItem: (k: string) => map.get(k) ?? null, setItem: (k: string, v: string) => { map.set(k, String(v)) }, removeItem: (k: string) => { map.delete(k) } } as unknown as Storage)
+    toastMock.mockReset()
+    nb.openExternal.mockReset()
+    delete window.PREFERRED_SOURCE
+    document.head.querySelectorAll('script[src*="news.google.com"]').forEach((s) => s.remove())
+  })
+  afterEach(() => { document.documentElement.classList.remove('no-ads') })
+
+  const button = (c: HTMLElement) => c.querySelector<HTMLButtonElement>('button[data-remove-ads]')
+
+  it('sits on the label line of every kind of slot — the ad\'s own line, never a line of its own', async () => {
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<><AdSenseSlot kind="inline" /><AdSenseSlot kind="native" shape="card" /><AdSenseSlot kind="native" shape="row" /></>)
+    await act(async () => {})
+    const rows = [...container.querySelectorAll('[data-adsense-state]')].map((p) => p.parentElement!)
+    expect(rows).toHaveLength(3)
+    for (const r of rows) {
+      expect(r.className).toContain('h-4')
+      expect(r.querySelector('button[data-remove-ads]')!.textContent).toBe('Remove ads — prefer eno.vn on Google')
+    }
+    // The inline slot's line is the box's width, so the button ends where the ad does.
+    expect(rows[0].className).toContain('w-[300px] sm:w-[336px]')
+  })
+
+  it('beside eno\'s own panel too (a robot, an unfilled slot): the place is an ad place either way', async () => {
+    Object.defineProperty(navigator, 'webdriver', { configurable: true, get: () => true })
+    try {
+      const AdSenseSlot = await freshSlot()
+      const { container } = render(<AdSenseSlot kind="inline" />)
+      await act(async () => {})
+      expect(container.querySelector('[data-adsense-state="house"]')).not.toBeNull()
+      expect(button(container)).not.toBeNull()
+    } finally {
+      delete (navigator as { webdriver?: boolean }).webdriver
+    }
+  })
+
+  it('never on an empty, hidden slot (an app build without Google\'s WebView API for Ads)', async () => {
+    h.native = true
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<AdSenseSlot kind="inline" />)
+    await act(async () => {})
+    expect(container.querySelector('[data-adsense-state="pending"]')).not.toBeNull()
+    expect(button(container)).toBeNull()
+  })
+
+  it('⛔ a tap on the website: Google\'s ads off at once, Google\'s page for eno.vn opened inside the tap, and an Undo', async () => {
+    const AdSenseSlot = await freshSlot()
+    const heard = vi.fn()
+    window.addEventListener('eno:noads', heard)
+    const { container } = render(<AdSenseSlot kind="inline" />)
+    await act(async () => {})
+    await act(async () => { button(container)!.click() })
+    expect(localStorage.getItem('eno:noads')).toBe('1')
+    expect(document.documentElement.classList.contains('no-ads')).toBe(true)
+    expect(heard).toHaveBeenCalledTimes(1)
+    // Google's library was not ready (no ad was ever asked for here): its page instead.
+    expect(nb.openExternal).toHaveBeenCalledWith('https://www.google.com/preferences/source?q=eno.vn')
+    // The slot is empty now (and hidden by globals.css) — no ad, no panel, no button.
+    expect(container.querySelector('ins.adsbygoogle')).toBeNull()
+    expect(button(container)).toBeNull()
+    expect(toastMock).toHaveBeenCalledTimes(1)
+    const [msg, opts] = toastMock.mock.calls[0] as [string, { action: { label: string; onClick: () => void } }]
+    expect(msg).toBe('Ads removed')
+    expect(opts.action.label).toBe('Undo')
+    expect((opts as unknown as { duration: number }).duration).toBe(8000)
+    await act(async () => { opts.action.onClick() })
+    expect(localStorage.getItem('eno:noads')).toBeNull()
+    expect(document.documentElement.classList.contains('no-ads')).toBe(false)
+    expect(container.querySelector('ins.adsbygoogle')).not.toBeNull()
+    window.removeEventListener('eno:noads', heard)
+  })
+
+  it('with Google\'s library ready (loaded once a real ad was asked for): its own one-tap confirmation — the reader stays on eno.vn', async () => {
+    const io = installIO()
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<AdSenseSlot kind="inline" />)
+    await act(async () => {})
+    expect(document.head.querySelector('script[src*="news.google.com"]')).toBeNull() // nothing before an ad is asked for
+    await io.scrollNear()
+    await loadTag()
+    await act(async () => { await new Promise((r) => setTimeout(r, 5)) }) // the idle preload
+    const tag = document.head.querySelector<HTMLScriptElement>('script[src="https://news.google.com/swg/js/v1/publisher.js"]')
+    expect(tag?.getAttribute('preferred-sources-control')).toBe('manual')
+    const add = vi.fn()
+    for (const f of window.PREFERRED_SOURCE as unknown as Array<(a: unknown) => void>) f({ init: vi.fn(), addPreferredSource: add })
+    await act(async () => { button(container)!.click() })
+    expect(add).toHaveBeenCalledTimes(1)
+    expect(nb.openExternal).not.toHaveBeenCalled()
+    expect(localStorage.getItem('eno:noads')).toBe('1')
+  })
+
+  it('⛔ a robot never loads Google\'s preferred-source code (it gets eno\'s panel, never an ad)', async () => {
+    Object.defineProperty(navigator, 'webdriver', { configurable: true, get: () => true })
+    try {
+      const io = installIO()
+      const AdSenseSlot = await freshSlot()
+      render(<AdSenseSlot kind="inline" />)
+      await act(async () => {})
+      await io.scrollNear()
+      await act(async () => { await new Promise((r) => setTimeout(r, 5)) })
+      expect(document.head.querySelector('script[src*="news.google.com"]')).toBeNull()
+    } finally {
+      delete (navigator as { webdriver?: boolean }).webdriver
+    }
+  })
+
+  it('in the app (a registered build): Google\'s page in the in-app browser, and no Google library loaded', async () => {
+    h.native = true
+    Object.defineProperty(navigator, 'userAgent', { configurable: true, get: () => 'Mozilla/5.0 (iPhone) EnoNativeApp/1.4 EnoAds/1' })
+    const io = installIO()
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<AdSenseSlot kind="inline" />)
+    await act(async () => {})
+    await io.scrollNear()
+    await loadTag()
+    await act(async () => { await new Promise((r) => setTimeout(r, 5)) })
+    expect(document.head.querySelector('script[src*="news.google.com"]')).toBeNull()
+    await act(async () => { button(container)!.click() })
+    expect(nb.openExternal).toHaveBeenCalledWith('https://www.google.com/preferences/source?q=eno.vn')
+    expect(localStorage.getItem('eno:noads')).toBe('1')
+    // Google's page covers the app: the Undo waits until the reader closes it (the website's lasts 8 s).
+    expect((toastMock.mock.calls[0][1] as { duration: number }).duration).toBe(Infinity)
   })
 })

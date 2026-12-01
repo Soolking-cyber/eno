@@ -1392,7 +1392,7 @@ const nextConfig: NextConfig = {
     const adsenseFrame = " https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.safeframe.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com";
     const adsenseImg = " https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google";
     const adsenseConnect = " https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google";
-    // Google's preferred-sources code (src/lib/preferred-source.ts; the cookie card's "No ads" tick, owner 2026-11-30): its
+    // Google's preferred-sources code (src/lib/preferred-source.ts; "Remove ads" beside every ad, owner 2026-11-30/12-01): its
     // script, and the frames it draws on the page (its confirmation toast) — news.google.com, which also hosts its popup. It
     // makes no fetch/XHR of its own (read from publisher.js 1.0.170), so connect-src stays as it is.
     const preferredSource = " https://news.google.com";

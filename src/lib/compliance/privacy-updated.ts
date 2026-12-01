@@ -322,8 +322,13 @@
  * an ad space on a page comes near your screen". It ships with the Quy chế's version 11 on the same record and day, so THIS
  * DATE DOES NOT MOVE — only the fingerprint below. ⛔ The gate cannot hold it; if it ships after 30/11/2026, re-date this AND
  * REGULATIONS_AMENDMENT to that day by hand.
+ * And 2026-12-01, "REMOVE ADS" BESIDE EVERY AD (owner, 2026-12-01: "the tick in cookie that removes ad, remove from cookie and
+ * put next to every adsense ad and mobi ads in apps"): the AdSense paragraph's exception and the "Small reminders" row name the
+ * button instead of the cookie notice's "No ads" tick (an earlier tick still counts), it stays until the site's data is cleared
+ * (no untick any more), and Google's news.google.com code loads once a page asked Google for an ad, not while the notice
+ * shows. Outside any amendment, so this date moves; if the deploy slips past 2026-12-01 ICT, re-date it to that day.
  */
-export const PRIVACY_TEXT_PUBLISHED: string = '2026-11-30'
+export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-01'
 
 /**
  * ⛔ THE TEXT THAT DATE DATES — a fingerprint of /privacy as rendered (both editions, English and Vietnamese), checked
@@ -346,5 +351,7 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-11-30'
 // chế's version 11. Retaken then.
 // 2026-11-30 a fifth time (same day): the cookie notice's "No ads" tick (Google's ads off in the browser or app where the reader ticked it, and
 // the flag under "Small reminders", and Google's news.google.com code loaded while that notice shows on the website) — outside any Quy chế amendment (Article 14 never said every visitor); if it deploys
-// after 2026-11-30 ICT, re-date PRIVACY_TEXT_PUBLISHED to that day. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = '6714f588933034f9'
+// after 2026-11-30 ICT, re-date PRIVACY_TEXT_PUBLISHED to that day. Retaken then.
+// 2026-12-01: "Remove ads" beside every ad replaces the cookie notice's "No ads" tick (the AdSense paragraph's exception, the
+// "Small reminders" row, when news.google.com's code loads) — dated above, outside any amendment. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = '13109ca2d04ab2c7'

@@ -181,7 +181,9 @@ describe('legal-amendment-gate.sh', () => {
   // stays true; if the gate learns versions, change both together.
   it('sees a same-day successor (the Quy chế’s versions 9 to 11 on version 8’s day) as already live — on that day and, the blind spot, after it', () => {
     expect(REGULATIONS_AMENDMENT).toEqual({ published: '2026-11-30', inForce: '2026-11-30', immediate: true })
-    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-11-30')
+    // /privacy has since moved on its own (2026-12-01, "Remove ads" beside every ad — outside any amendment); the deployed copy
+    // here carries the working tree's date, whatever it is, so only the Quy chế's record is under test.
+    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-01')
     const PF = 'src/lib/compliance/privacy-updated.ts'
     const PRIVACY = readFileSync(join(ROOT, PF), 'utf8')
     const dir = mkdtempSync(join(tmpdir(), 'eno-gate-'))
@@ -196,7 +198,7 @@ describe('legal-amendment-gate.sh', () => {
       const r = gate({ dir, sha }, d)
       expect(r.status, `${d}: ${r.out}`).toBe(0)
       expect(r.out, d).toContain('Quy chế amendment (REGULATIONS_AMENDMENT) published 2026-11-30 (in force 2026-11-30, immediate) is already live')
-      expect(r.out, d).toContain("/privacy's own text dated 2026-11-30 is already live")
+      expect(r.out, d).toContain(`/privacy's own text dated ${PRIVACY_TEXT_PUBLISHED} is already live`)
       expect(r.out, d).not.toContain('LEGAL_AMENDMENT_IMMEDIATE=')
     }
     // Re-dated by hand for a later deploy day (the fix the module's note asks for), the gate holds it again.

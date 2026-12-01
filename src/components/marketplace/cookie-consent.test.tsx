@@ -261,45 +261,11 @@ describe('CookieConsent — the question', () => {
     expect(order).toEqual(['Customize', 'Reject', 'Accept'])
   })
 
-  it('⛔ the "No ads" tick (owner 2026-11-30): opens Google\'s preferred-source page for eno.vn, turns the ads off on this device, answers nothing', async () => {
-    const opened: string[] = []
-    const open = vi.spyOn(window, 'open').mockImplementation(((url: string) => { opened.push(url); return null }) as typeof window.open)
-    const heard = vi.fn()
-    window.addEventListener('eno:noads', heard)
+  it('⛔ no "No ads" tick any more (owner 2026-12-01: "remove from cookie" — "Remove ads" sits beside every ad instead), and no Google code', async () => {
     await openFirstVisitBar()
-    const tick = screen.getByRole('checkbox', { name: /^No ads — prefer eno\.vn on Google$/ })
-    expect(tick.getAttribute('aria-checked')).toBe('false')
-    fireEvent.click(tick)
-    await advance(0)
-    expect(opened).toEqual(['https://www.google.com/preferences/source?q=eno.vn'])
-    expect(localStorage.getItem('eno:noads')).toBe('1')
-    expect(document.documentElement.classList.contains('no-ads')).toBe(true)
-    expect(heard).toHaveBeenCalledTimes(1)
-    expect(tick.getAttribute('aria-checked')).toBe('true')
-    // The consent question is still open and unanswered.
-    expect(bar()).not.toBeNull()
-    expect(consentAnswered()).toBe(false)
-    expect(beacons).toEqual([])
-    // ⛔ A tap on the WORDS, not the box, toggles it exactly once (a <label> around Base UI's Checkbox — commit gate): unticked.
-    fireEvent.click(screen.getByText('No ads — prefer eno.vn on Google'))
-    await advance(0)
-    expect(tick.getAttribute('aria-checked')).toBe('false')
-    expect(opened).toHaveLength(1)
-    // …and ticked again by the words, then unticked by the box below.
-    fireEvent.click(screen.getByText('No ads — prefer eno.vn on Google'))
-    await advance(0)
-    expect(tick.getAttribute('aria-checked')).toBe('true')
-    expect(opened).toHaveLength(2)
-    // Unticked: the ads come back at once (the slots and the feed follow the event); Google's page is not opened again.
-    fireEvent.click(tick)
-    await advance(0)
-    expect(localStorage.getItem('eno:noads')).toBeNull()
-    expect(document.documentElement.classList.contains('no-ads')).toBe(false)
-    expect(heard).toHaveBeenCalledTimes(4) // tick, untick (words), tick (words), untick
-    expect(tick.getAttribute('aria-checked')).toBe('false')
-    expect(opened).toHaveLength(2)
-    window.removeEventListener('eno:noads', heard)
-    open.mockRestore()
+    expect(screen.queryByRole('checkbox')).toBeNull()
+    expect(bar()!.textContent).not.toMatch(/No ads|Remove ads|preferred source|prefer eno\.vn/i)
+    expect(document.head.querySelector('script[src*="news.google.com"]')).toBeNull()
   })
 
   it('⛔ the ✕ closes WITHOUT answering — nothing stored, nothing recorded, exactly like Escape', async () => {
@@ -364,16 +330,15 @@ describe('CookieConsent — the question', () => {
     expect(bar()).toBeNull()
   })
 
-  // Owner, 2026-11-30: "1 time reask" — an answer given before the "No ads" tick went live (20:30 ICT) reopens the card ONCE,
-  // so the visitor meets the tick (src/lib/adsense.ts noAdsReaskDue); answering writes the record, and it never reopens again.
-  it('an answer given this evening before the "No ads" tick existed is asked once more, and meets the tick', async () => {
+  // The "No ads" tick's one-time reopen (owner 2026-11-30, "1 time reask") ended with the tick (owner 2026-12-01): an answer given
+  // after Google's ads were named on the card but before the tick existed stands.
+  it('an answer given before the "No ads" tick existed is NOT asked again — the tick has left the card', async () => {
     const ts = 1_796_045_400 - 3_600
     localStorage.setItem('eno-consent-v2', `v2.000.${ts}.abcdefgh1234`)
     localStorage.setItem('eno-consent-copy', `${ts}.2026-11-30`)
     mount()
     await advance(5_000)
-    expect(bar()).not.toBeNull()
-    expect(screen.getByText('No ads — prefer eno.vn on Google')).toBeTruthy()
+    expect(bar()).toBeNull()
   })
 
   it('fired on /signin it is deferred, not dropped — and shown on the next page', async () => {
@@ -829,6 +794,7 @@ const COPY_FINGERPRINTS: Record<string, string> = {
   '2026-11-29e': '920269bd6901c650',
   '2026-11-30': '79d1af1a7d2980b1',
   '2026-11-30b': 'b2f8def061411561',
+  '2026-12-01': '79d1af1a7d2980b1', // the 2026-11-30 words again: the tick was the only change
 }
 
 describe('CookieConsent — the copy version is held to the words', () => {
@@ -847,29 +813,10 @@ describe('CookieConsent — the copy version is held to the words', () => {
   })
 })
 
-describe('CookieConsent — "No ads" in the detailed view (the one "Cookie settings" reopens)', () => {
-  it('the same tick sits under its three buttons, so an answered visitor finds it and can untick it', async () => {
+describe('CookieConsent — no "No ads" in the detailed view either (owner 2026-12-01)', () => {
+  it('the detailed view is the three purposes and their buttons only', async () => {
     await openFirstVisitSettings()
-    const tick = screen.getByRole('checkbox', { name: /^No ads — prefer eno\.vn on Google$/ })
-    expect(tick.getAttribute('aria-checked')).toBe('false')
-  })
-})
-
-describe('CookieConsent — "No ads" with Google\'s library ready (owner 2026-11-30: "without leaving the eno.vn app")', () => {
-  it('the tick opens Google\'s own one-tap confirmation — no new tab, no Google page — and the ads go', async () => {
-    const opened: string[] = []
-    const open = vi.spyOn(window, 'open').mockImplementation(((url: string) => { opened.push(url); return null }) as typeof window.open)
-    await openFirstVisitBar()
-    // The card loaded Google's library while shown (src/lib/preferred-source.ts); it "loads" now.
-    const add = vi.fn()
-    for (const f of window.PREFERRED_SOURCE as unknown as Array<(a: unknown) => void>) f({ init: vi.fn(), addPreferredSource: add })
-    fireEvent.click(screen.getByRole('checkbox', { name: /^No ads/ }))
-    await advance(0)
-    expect(add).toHaveBeenCalledTimes(1)
-    expect(opened).toEqual([])
-    expect(localStorage.getItem('eno:noads')).toBe('1')
-    open.mockRestore()
-    localStorage.removeItem('eno:noads')
-    document.documentElement.classList.remove('no-ads')
+    expect(screen.queryByRole('checkbox')).toBeNull()
+    expect(screen.queryByText(/No ads/)).toBeNull()
   })
 })

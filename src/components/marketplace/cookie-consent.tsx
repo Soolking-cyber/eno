@@ -24,10 +24,6 @@ import { CloseButton } from '@/components/ui/close-button'
 import { Switch } from '@/components/ui/switch'
 import { inAppSheetDocument } from '@/lib/app-review-gates'
 import { noteSessionAsk } from '@/lib/page-asks'
-import { PREFERRED_SOURCE_URL, adsRemovedStored, removeAds, restoreAds } from '@/lib/adsense'
-import { Checkbox } from '@/components/ui/checkbox'
-import { openExternal } from '@/lib/native-browser'
-import { addPreferredSourceNow, preloadPreferredSource } from '@/lib/preferred-source'
 
 /**
  * ⚠️ THE ONE ROUTE THIS CARD MUST NOT COVER. `/signin` centres the sign-in card in exactly the
@@ -306,15 +302,6 @@ export function CookieConsent() {
   /** The auto-open fired while an overlay or the keyboard held the screen — see screenBusy(). */
   const [waiting, setWaiting] = useState(false)
   const [view, setView] = useState<'ask' | 'settings'>('ask')
-  /** "No ads" already chosen on this device (src/lib/adsense.ts NO_ADS_KEY): read when the card shows, set by its button. */
-  const [adsOff, setAdsOff] = useState(false)
-  useEffect(() => {
-    if (!show) return
-    setAdsOff(adsRemovedStored())
-    // Google's one-tap confirmation must open inside the tap, so its code is ready by then — the website only (src/lib/preferred-source.ts).
-    if (!isNativeContext()) preloadPreferredSource()
-  }, [show])
-  const noAdsId = useId()
   /**
    * ⛔ EVERY SWITCH STARTS OFF, AND NOTHING COUPLES THEM (consent v2). v1 started "Personalized" ON
    * for a visitor who had not answered (and, until d2dcc590, "Ad personalization" too), so a
@@ -599,35 +586,6 @@ export function CookieConsent() {
   const allow = whenArmed(() => choose(ALL_ON, 'allow_all'))
   const save = whenArmed(() => choose(flags, 'save'))
   const decline = whenArmed(() => choose(ALL_OFF, 'decline_all'))
-  /**
-   * ⛔ THE "NO ADS" TICK ANSWERS NOTHING (owner, 2026-11-30: ask the reader to make eno.vn a preferred source on Google and
-   * remove Google's ads once they do — src/lib/adsense.ts NO_ADS_KEY). Ticking opens Google's page (the app's in-app browser
-   * there, openExternal) and turns the ads off in this browser or app at once — Google reports nothing back, so the tick is
-   * what counts; unticking brings them back at once. The card stays: the consent question is still unanswered.
-   */
-  const toggleNoAds = (on: boolean) => {
-    if (!armed.current) return
-    setAdsOff(on)
-    if (!on) { restoreAds(); return }
-    removeAds()
-    // Google's own one-tap confirmation on the website (the reader stays on eno.vn); its page otherwise — in the apps, the
-    // in-app browser sheet (src/lib/preferred-source.ts).
-    if (isNative || !addPreferredSourceNow()) void openExternal(PREFERRED_SOURCE_URL)
-  }
-  /**
-   * ⛔ "NO ADS", ONE SHORT TICK UNDER THE BUTTONS — IN BOTH VIEWS (owner, 2026-11-30: "make it an iframe tick … something
-   * shorter so cookie popup looks professional minimal like now"). Under the row, at its end on a phone and centred from `sm`,
-   * as the row is — never a fourth button, which broke the one-row card (src/lib/adsense.ts NO_ADS_KEY). On the detailed
-   * view too, because that is the view "Cookie settings" reopens: a visitor who already answered finds the offer there, and
-   * whoever ticked can untick it (/privacy says they can — commit gate). An offer, not a consent choice: muted, and nothing in
-   * it is stored with the consent answer.
-   */
-  const noAdsTick = (
-    <label className="mt-3 flex cursor-pointer items-center justify-end gap-2 text-sm leading-snug text-muted-foreground sm:justify-center">
-      <Checkbox checked={adsOff} onChange={toggleNoAds} aria-labelledby={noAdsId} className="h-5 w-5" />
-      <span id={noAdsId}>{tr('No ads — prefer eno.vn on Google', 'Tắt quảng cáo — ưu tiên eno.vn trên Google')}</span>
-    </label>
-  )
   const setFlag = (k: keyof ConsentFlags) => (v: boolean) => setFlags((f) => ({ ...f, [k]: v }))
   /**
    * Settings expands the bar in place. ⚠️ FOCUS MOVES TO THE BAR ITSELF, because the button that was
@@ -890,7 +848,6 @@ export function CookieConsent() {
                   {tr('Accept', 'Chấp nhận')}
                 </Button>
               </div>
-              {noAdsTick}
             </>
           ) : (
             <>
@@ -971,7 +928,6 @@ export function CookieConsent() {
                   {tr('Accept all', 'Chấp nhận tất cả')}
                 </Button>
               </div>
-              {noAdsTick}
               </div>
               </div>
             </>

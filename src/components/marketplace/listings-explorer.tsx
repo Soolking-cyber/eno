@@ -4074,7 +4074,7 @@ export function ListingsExplorer({
    * the ad cards that complete their blocks, each card at its block's start — not the bare row count. ⛔ AN AD CARD IS RESERVED
    * AS ONE PLACEHOLDER OF THE CARD'S OWN SIZE (AD_CARD_SPAN + NATIVE_CARD_SLOT, commit gate 2026-11-30), never as two product
    * cells: in the rentals feed's one-column phone grid two cells were two tall square rental placeholders (~900px) for a card
-   * of max(272px, 50vw + 65px). Whole blocks while more will come, so the reserve still appends after complete rows at 2, 3
+   * of max(278px, 50vw + 65px). Whole blocks while more will come, so the reserve still appends after complete rows at 2, 3
    * and 4 columns.
    */
   const gridPending: Array<'cell' | 'ad'> = (() => {

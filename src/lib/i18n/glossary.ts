@@ -36,6 +36,12 @@ export const TR_OVERRIDES: Record<string, Partial<Record<Language, string>>> = {
   // (pdp-action-bar.tsx, `tr('Apply', 'Ứng tuyển', 'job')`). Plain "Apply" is the filter sheet's "apply these filters" (vi
   // "Áp dụng"), which is what machine translation gives the bare word. Client-only like `Home@page`; not yet native-reviewed.
   'Apply@job': { 'zh-Hans': '申请', ko: '지원하기', ja: '応募する', ru: 'Откликнуться', km: 'ដាក់ពាក្យ', ms: 'Mohon', th: 'สมัคร', fr: 'Postuler', hi: 'आवेदन करें' },
+  // "Remove ads" beside every Google ad (owner, 2026-12-01: "should support all our languages"; adsense-slot.tsx LabelRow).
+  // `@google-ads`: on a classifieds site "ads" is also the listings, which machine translation may pick. "Preferred source" is
+  // Google's own feature name. Client-only like `Home@page`; not yet native-reviewed.
+  'Remove ads@google-ads': { 'zh-Hans': '移除广告', ko: '광고 제거', ja: '広告を非表示', ru: 'Убрать рекламу', km: 'លុបពាណិជ្ជកម្ម', ms: 'Buang iklan', th: 'ลบโฆษณา', fr: 'Supprimer les pubs', hi: 'विज्ञापन हटाएँ' },
+  'Remove ads — prefer eno.vn on Google@google-ads': { 'zh-Hans': '移除广告 — 在 Google 上将 eno.vn 设为首选来源', ko: '광고 제거 — Google에서 eno.vn을 선호 소스로', ja: '広告を非表示 — Google で eno.vn を優先ソースに', ru: 'Убрать рекламу — выбрать eno.vn в Google', km: 'លុបពាណិជ្ជកម្ម — ជ្រើស eno.vn ជាប្រភពអាទិភាពលើ Google', ms: 'Buang iklan — utamakan eno.vn di Google', th: 'ลบโฆษณา — เลือก eno.vn เป็นแหล่งข้อมูลที่ต้องการบน Google', fr: 'Supprimer les pubs — préférer eno.vn sur Google', hi: 'विज्ञापन हटाएँ — Google पर eno.vn को प्राथमिकता दें' },
+  'Ads removed@google-ads': { 'zh-Hans': '已移除广告', ko: '광고가 제거되었습니다', ja: '広告を非表示にしました', ru: 'Реклама убрана', km: 'បានលុបពាណិជ្ជកម្ម', ms: 'Iklan dibuang', th: 'ลบโฆษณาแล้ว', fr: 'Pubs supprimées', hi: 'विज्ञापन हटा दिए गए' },
   // ── Templates the engine reduced to a bare number (measured 2026-10-05 with numbered placeholders: km
   // "{n} available" → "{n}", "{total} listing." and "{total} listings." → "{total}"). Client-only like
   // `Home@page`: only the client renders these templates in a machine-translated language.

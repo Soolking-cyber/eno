@@ -202,29 +202,6 @@ export function adsReaskDue(answerTs: number | null, record: string | null | und
   return answerTs === null || answerTs < ADSENSE_LIVE_S
 }
 
-/** The cookie card's "No ads" tick went live with aa97a19f7 (deploy done ~20:20 ICT on 2026-11-30): 20:30 ICT. */
-export const NO_ADS_LIVE_S = 1_796_045_400
-/** The first card copy that carried the tick (consent-value.ts history, 2026-11-30b). */
-export const NO_ADS_COPY_VERSION = '2026-11-30b'
-
-/**
- * Owner, 2026-11-30: "1 time reask" — so the visitors who answered before the "No ads" tick existed see it once. The card
- * reopens ONCE for every answer given before NO_ADS_LIVE_S, unless this device's record shows the answer was given to a card
- * carrying the tick. The old answer stays in force until the visitor answers again; answering writes the record, so it never
- * reopens twice. Both conditions, never one — the reasons adsReaskDue gives. On the website only (consent.ts consentCardDue).
- */
-export function noAdsReaskDue(answerTs: number | null, record: string | null | undefined, currentCopyVersion: string): boolean {
-  if (answerTs === null) return true
-  // Fails closed like copyRecordNamesAds: no record, a malformed one, another answer's, or an older card → asked once more.
-  const m = record ? COPY_RECORD_RE.exec(record.trim()) : null
-  const shown = m && Number(m[1]) === answerTs ? m[2] : null
-  if (shown !== null && shown >= NO_ADS_COPY_VERSION && shown <= currentCopyVersion) return false
-  // The record proves this answer was given to a card WITHOUT the tick (a tab still on the old build after 20:30, a clock
-  // running ahead): asked once more whatever the time says (commit gate). Answering writes a record with the tick, so once.
-  if (shown !== null && shown < NO_ADS_COPY_VERSION) return true
-  return answerTs < NO_ADS_LIVE_S
-}
-
 /**
  * The cookies AdSense sets on eno.vn's own domain. Since 2026-11-30 (ads for every website visitor) eno no longer deletes
  * them: Google sets them for the non-personalised ads too (/privacy says so).
@@ -232,17 +209,17 @@ export function noAdsReaskDue(answerTs: number | null, record: string | null | u
 export const ADSENSE_COOKIES = ['__gads', '__gpi', '__eoi'] as const
 
 /**
- * ⛔ "NO ADS" — THE COOKIE CARD'S TICK UNDER ITS BUTTONS (owner, 2026-11-30: "add 1 more button to ask users to make us preferred
- * source on google to remove ads which will not show adsense and admob ads to the user once accepted", then "or make it an
- * iframe tick … something shorter so cookie popup looks professional minimal like now" — a fourth button measured 371px of
- * buttons in the phone card's 342, 443 in Vietnamese, and broke the one-row card; Google's page refuses to be framed
- * (X-Frame-Options SAMEORIGIN), so the tick opens it instead). Ticking opens Google's source-preferences page for eno.vn (Google's own deeplink,
- * developers.google.com/search/docs/appearance/preferred-sources; eno.vn is listed there) and turns Google's ads off on
- * this browser or app — the website and, through the same slots, the apps' WebView API for Ads ("AdMob"). ⚠️ NOT the whole
- * phone: localStorage is per origin and per engine, so a tick in Safari leaves the app's ads, and the reverse.
- * ⚠️ AN HONOUR SYSTEM: Google reports nothing back (no callback or API says whether the reader ticked eno.vn), so the tap
- * itself removes the ads. Kept in localStorage until the site's data is cleared (/privacy, "Small reminders"); the
- * pre-paint head script (NO_ADS_HEAD_JS) puts `no-ads` on <html>, and globals.css hides every slot before the first frame.
+ * ⛔ "REMOVE ADS" — A BUTTON ON EVERY AD'S LABEL LINE (owner, 2026-12-01: "the tick in cookie that removes ad, remove from cookie
+ * and put next to every adsense ad and mobi ads in apps as a button that says remove ads — prefer eno.vn on Google";
+ * adsense-slot.tsx LabelRow). It replaced the cookie card's "No ads" tick (2026-11-30, aa97a19f7), and the device's choice is
+ * the same one, so a tick already given still counts. One tap turns Google's ads off in this browser or app — the website and,
+ * through the same slots, the apps' WebView API for Ads ("AdMob") — and opens Google's preferred-source flow for eno.vn
+ * (Google's own deeplink, developers.google.com/search/docs/appearance/preferred-sources; eno.vn is listed there).
+ * ⚠️ NOT the whole phone: localStorage is per origin and per engine, so a tap in Safari leaves the app's ads, and the reverse.
+ * ⚠️ AN HONOUR SYSTEM: Google reports nothing back (no callback or API says whether the reader chose eno.vn), so the tap itself
+ * removes the ads. Kept in localStorage until the site's data is cleared (/privacy, "Small reminders"); only the tap's own
+ * "Undo" toast brings them back (restoreAds). The pre-paint head script (NO_ADS_HEAD_JS) puts `no-ads` on <html>, and
+ * globals.css hides every slot before the first frame.
  */
 export const NO_ADS_KEY = 'eno:noads'
 /** Fired on this page when the reader removes ads (the feed drops its ad cards at once: adsense-slot.tsx useGoogleAdCells). */
@@ -253,27 +230,27 @@ export const PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/source?q
 export const NO_ADS_HEAD_JS = `try{if(localStorage.getItem('${NO_ADS_KEY}')==='1')document.documentElement.classList.add('no-ads')}catch(e){}`
 
 /**
- * This PAGE's answer: read once (from the head script's class, then storage), then changed only by the tick — on or off, at
- * once, both ways (removeAds / restoreAds fire NO_ADS_EVENT, and every slot and the feed's cells follow it; commit gate
- * 2026-11-30: an untick that waited for a reload left a client-navigating app without ads for days). It also holds where
- * storage is blocked.
+ * This PAGE's answer: read once (from the head script's class, then storage), then changed only by a tap on "Remove ads"
+ * or its Undo (removeAds / restoreAds fire NO_ADS_EVENT, and every slot and the feed's cells follow it at once, both ways).
+ * It also holds where storage is blocked.
  */
 let pageNoAds: boolean | null = null
 
-/** The stored choice, as the cookie card's tick shows it (this browser or app only: localStorage is per origin and engine). */
+/** The stored choice (this browser or app only: localStorage is per origin and engine). */
 export function adsRemovedStored(): boolean {
   try { return localStorage.getItem(NO_ADS_KEY) === '1' } catch { return false }
 }
 
-/** Does THIS page show no Google ads? (Steady for the page's life once read, except that ticking turns it on.) */
+/** Does THIS page show no Google ads? (Steady for the page's life once read, except that "Remove ads" turns it on.) */
 export function adsRemoved(): boolean {
   // Seeded from what the head script drew (`no-ads` on <html>, before any slot): the page never asks Google into a slot its CSS
-  // hides, even if another tab unticked before this read (commit gate, 2026-11-30).
+  // hides, even if the site's data was cleared in another tab before this read (commit gate, 2026-11-30).
   if (pageNoAds === null) pageNoAds = document.documentElement.classList.contains('no-ads') || adsRemovedStored()
   return pageNoAds
 }
 
-/** Bring Google's ads back (the tick unticked), at once: the slots that waited ask Google when near, the feed redraws its cells. */
+/** Undo a "Remove ads" tap made by mistake (its toast's Undo, adsense-slot.tsx), at once: the slots that waited ask Google when
+ *  near, and the feed redraws its cells. */
 export function restoreAds(): void {
   pageNoAds = false
   try { localStorage.removeItem(NO_ADS_KEY) } catch { /* blocked storage: nothing was kept */ }

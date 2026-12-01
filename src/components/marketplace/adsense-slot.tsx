@@ -1,15 +1,19 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/context/language-context'
+import { toast } from 'sonner'
+import { Button } from '@/components/ui/button'
 import { IS_MARKETPLACE } from '@/lib/edition'
 import { hasAdsenseConsent, isNativeContext } from '@/lib/consent'
 import { inAppSheetDocument } from '@/lib/app-review-gates'
 import {
-  ADSENSE_CLIENT, ADSENSE_NATIVE, ADSENSE_SCRIPT_SRC, ADSENSE_SLOTS, NATIVE_MIN_WIDTH, NO_ADS_EVENT, adsRemoved,
-  adsenseTestMode, appShowsAds, isAdLabTool, rowBannerSize, type NativeShape,
+  ADSENSE_CLIENT, ADSENSE_NATIVE, ADSENSE_SCRIPT_SRC, ADSENSE_SLOTS, NATIVE_MIN_WIDTH, NO_ADS_EVENT, PREFERRED_SOURCE_URL, adsRemoved,
+  adsenseTestMode, appShowsAds, isAdLabTool, removeAds, restoreAds, rowBannerSize, type NativeShape,
 } from '@/lib/adsense'
+import { addPreferredSourceNow, preloadPreferredSource } from '@/lib/preferred-source'
+import { openExternal } from '@/lib/native-browser'
 import { cn } from '@/lib/utils'
 
 /**
@@ -64,24 +68,31 @@ import { cn } from '@/lib/utils'
 const INLINE_BOX = 'w-[300px] h-[250px] sm:w-[336px] sm:h-[280px]'
 
 /**
- * A native card's height on a phone, where it is the grid's whole row and no product card beside it sets one: a product row's
- * height (globals.css guesses a phone card at 50vw + 65px), and never under 272px — the label's 22px and a 250px box, so the
- * unit can also take Google's 300×250 display ads ("display ads allowed"), its best-paying size on a phone.
+ * ⛔ 12px BETWEEN THE LABEL LINE AND GOOGLE'S BOX (owner's "Remove ads" sits on that line, 2026-12-01): AdSense's placement
+ * policy and AdMob's guidance warn against buttons right next to an ad (accidental clicks are invalid clicks), so the button
+ * keeps a real margin off the ad and its tap area never grows toward it. The label line (16px) and this gap make 28px.
  */
-const NATIVE_CARD_PHONE_H = 'max-sm:h-[max(272px,calc(50vw+65px))]'
+const LABEL_TO_BOX = 'gap-3'
 
-/** A native row's height: the label's 22px over a box that holds the banner it gets — 320×100 on a phone, at most 90px tall
- *  from `sm`. Exported for the list's reserved rows (listings-explorer.tsx: the next page's reserve holds the rows its ads
+/**
+ * A native card's height on a phone, where it is the grid's whole row and no product card beside it sets one: a product row's
+ * height (globals.css guesses a phone card at 50vw + 65px), and never under 278px — the label line's 28px and a 250px box, so
+ * the unit can also take Google's 300×250 display ads ("display ads allowed"), its best-paying size on a phone.
+ */
+const NATIVE_CARD_PHONE_H = 'max-sm:h-[max(278px,calc(50vw+65px))]'
+
+/** A native row's height: the label line's 28px over a box that holds the banner it gets — 320×100 on a phone, at most 90px
+ *  tall from `sm`. Exported for the list's reserved rows (listings-explorer.tsx: the next page's reserve holds the rows its ads
  *  will take, at this same height). */
 export const NATIVE_ROW_SLOT = 'h-[132px] sm:h-[120px]'
 /** A native card's own height classes — exported for the grid's reserved ad card (listings-explorer.tsx: the next page's reserve
  *  holds the card it will bring as ONE placeholder of this same size, not two product cells). */
-export const NATIVE_CARD_SLOT = `${NATIVE_CARD_PHONE_H} sm:min-h-[272px]`
+export const NATIVE_CARD_SLOT = `${NATIVE_CARD_PHONE_H} sm:min-h-[278px]`
 
 /** The native slot's own reserved size (the label line and the box are laid inside it absolutely, so its content never
  *  sizes it: a card stretches to its grid row from `sm`, a row is exactly its height). */
 const NATIVE_SLOT: Record<NativeShape, string> = {
-  // `sm:min-h-[272px]`: a floor if a grid ever gives the card a row of its own from `sm` (every grid is 3+ columns there
+  // `sm:min-h-[278px]`: a floor if a grid ever gives the card a row of its own from `sm` (every grid is 3+ columns there
   // today, so its neighbours set the height — commit gate 2026-11-30): never a 0px box, never a label over the next row.
   card: NATIVE_CARD_SLOT,
   row: NATIVE_ROW_SLOT,
@@ -169,6 +180,12 @@ function whenSized(el: Element, go: (w: number, h: number) => void): () => void 
   return () => ro.disconnect()
 }
 
+/** Run `go` when the main thread is idle (within 3 s), or on the next task where the browser has no requestIdleCallback. */
+function whenIdle(go: () => void): void {
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(() => go(), { timeout: 3000 })
+  else setTimeout(go, 1)
+}
+
 function AdUnit({ variant, onHouse }: { variant: Variant; onHouse: () => void }) {
   const ref = useRef<HTMLModElement | null>(null)
   const pushed = useRef(false)
@@ -192,6 +209,9 @@ function AdUnit({ variant, onHouse }: { variant: Variant; onHouse: () => void })
         if (pushed.current || ins.getAttribute('data-adsbygoogle-status') || adsRemoved()) return
         pushed.current = true
         try { (window.adsbygoogle = window.adsbygoogle || []).push({}) } catch { onHouse() }
+        // "Remove ads" opens Google's one-tap confirmation inside the tap, so its code is ready by then: loaded once a real ad
+        // was asked for (never for a robot or a lab tool, which get eno's panel), on the website only, when the page is idle.
+        if (!isNativeContext()) whenIdle(preloadPreferredSource)
       })
     }
     stops.push(whenNear(box, () => {
@@ -253,6 +273,88 @@ function HousePanel({ variant }: { variant: Variant }) {
   )
 }
 
+/**
+ * ⛔ "REMOVE ADS" BESIDE EVERY AD (owner, 2026-12-01: "the tick in cookie that removes ad, remove from cookie and put next to
+ * every adsense ad and mobi ads in apps as a button that says remove ads — prefer eno.vn on Google … professional looking …
+ * should support all our languages"). It replaced the cookie card's "No ads" tick. The apps' ads are these same slots in the
+ * registered web view, so one button serves both.
+ *   · ON THE LABEL'S LINE, AT ITS END — never a line of its own: the server's Reserve draws the same 16px line, so nothing
+ *     shifts. 12px off Google's box (LABEL_TO_BOX); its tap area grows to 24px UPWARD only (8px, into the feed's ≥12px row
+ *     gap or the space above an inline slot), never toward the ad.
+ *   · The whole phrase where the line holds it, "Remove ads" alone where it does not — MEASURED, not guessed, so it holds in
+ *     every language and at every slot width (and anything longer still is cut with an ellipsis, never spilled). The
+ *     accessible name is always the whole phrase.
+ *   · One tap removes Google's ads in this browser or app at once (src/lib/adsense.ts removeAds — an honour system: Google
+ *     reports nothing back) and opens Google's preferred-source flow for eno.vn: its own one-tap confirmation on the website
+ *     (src/lib/preferred-source.ts; the reader stays on eno.vn), its page in the apps' in-app browser. A short "Ads removed ·
+ *     Undo" toast takes back a tap made by mistake (restoreAds); there is no other way back but clearing the site's data.
+ *   · Copy keyed `@google-ads` (src/lib/i18n/glossary.ts): "ads" also means listings on a classifieds site.
+ */
+const LABEL_GAP_PX = 12
+
+function LabelRow({ label, state, variant }: { label: string; state: State; variant: Variant }) {
+  const { tr } = useLanguage()
+  const full = tr('Remove ads — prefer eno.vn on Google', 'Tắt quảng cáo — ưu tiên eno.vn trên Google', 'google-ads')
+  const short = tr('Remove ads', 'Tắt quảng cáo', 'google-ads')
+  const removed = tr('Ads removed', 'Đã tắt quảng cáo', 'google-ads')
+  const undo = tr('Undo', 'Hoàn tác')
+  const offer = state !== 'pending'
+  const row = useRef<HTMLDivElement | null>(null)
+  const name = useRef<HTMLParagraphElement | null>(null)
+  const whole = useRef<HTMLSpanElement | null>(null)
+  const [fits, setFits] = useState(true)
+  useLayoutEffect(() => {
+    const r = row.current, n = name.current, w = whole.current
+    if (!offer || !r || !n || !w) return
+    const measure = () => {
+      const cs = getComputedStyle(r)
+      const room = r.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0)
+      // A row with no width yet (hidden, not laid out) decides nothing.
+      if (room <= 0) return
+      setFits(Math.ceil(n.getBoundingClientRect().width) + LABEL_GAP_PX + Math.ceil(w.getBoundingClientRect().width) <= room)
+    }
+    measure()
+    if (typeof ResizeObserver === 'undefined') return
+    // The row (a rotation, a resize) and the phrase itself (the web font arriving, a language swap).
+    const ro = new ResizeObserver(measure)
+    ro.observe(r)
+    ro.observe(w)
+    return () => ro.disconnect()
+  }, [offer, full])
+  const remove = () => {
+    removeAds()
+    const native = isNativeContext()
+    // Inside the tap: Google's one-tap confirmation on the website; its page otherwise (the apps: the in-app browser sheet).
+    if (native || !addPreferredSourceNow()) void openExternal(PREFERRED_SOURCE_URL)
+    // In the apps Google's page covers the screen while a timer would run out under it (commit gate 2026-12-01), so the toast
+    // waits there until the reader closes it; on the website, 8 s.
+    toast(removed, { action: { label: undo, onClick: restoreAds }, duration: native ? Infinity : 8000 })
+  }
+  return (
+    <div ref={row} className={cn('relative flex h-4 shrink-0 items-center justify-between gap-3', variant === 'inline' && 'w-[300px] sm:w-[336px]', variant === 'card' && 'sm:px-3')}>
+      <p ref={name} data-adsense-state={state} className="shrink-0 text-t-meta leading-4 text-muted-foreground">{label}</p>
+      {offer && (
+        <>
+          <Button
+            variant="bare"
+            size="none"
+            onClick={remove}
+            aria-label={fits ? undefined : full}
+            data-remove-ads=""
+            className="relative min-w-0 shrink text-t-meta font-semibold leading-4 text-accent-foreground hover:underline after:absolute after:inset-x-0 after:-top-2 after:bottom-0 after:content-['']"
+          >
+            <span className="truncate">{fits ? full : short}</span>
+          </Button>
+          {/* The whole phrase, measured off-screen in the button's own type (a zero box: it never widens the page). */}
+          <span aria-hidden="true" className="pointer-events-none absolute size-0 overflow-hidden">
+            <span ref={whole} className="inline-block whitespace-nowrap text-t-meta font-semibold">{full}</span>
+          </span>
+        </>
+      )}
+    </div>
+  )
+}
+
 /** The label and the box's content — only after mount: they need the reader's language (useLanguage) and the app check. */
 function SlotInner({ variant, onLabel }: { variant: Variant; onLabel: (label: string) => void }) {
   const { tr } = useLanguage()
@@ -270,8 +372,8 @@ function SlotInner({ variant, onLabel }: { variant: Variant; onLabel: (label: st
   // would still be personalised — eno's panel stands in until the next full load asks for non-personalised ads.
   useEffect(() => {
     const decide = () => {
-      // ⛔ "No ads" here (src/lib/adsense.ts NO_ADS_KEY): an empty, hidden box (globals.css) and no request — and a ticked tick
-      // takes a showing ad down at once; an untick lets the slot decide again (it asks Google only when near, as ever).
+      // ⛔ "Remove ads" chosen (src/lib/adsense.ts NO_ADS_KEY): an empty, hidden box (globals.css) and no request — and a tap
+      // on this page takes every showing ad down at once.
       if (adsRemoved()) { setState('pending'); return }
       if (isNativeContext() && !appShowsAds(navigator.userAgent, inAppSheetDocument())) return
       if (navigator.webdriver || isAdLabTool(navigator.userAgent || '')) { setState('house'); return }
@@ -284,7 +386,7 @@ function SlotInner({ variant, onLabel }: { variant: Variant; onLabel: (label: st
   const content = state === 'ads' ? <AdUnit variant={variant} onHouse={toHouse} /> : state === 'house' ? <HousePanel variant={variant} /> : null
   return (
     <>
-      <p data-adsense-state={state} className={cn('h-4 shrink-0 text-t-meta leading-4 text-muted-foreground', variant === 'card' && 'sm:px-3')}>{label}</p>
+      <LabelRow label={label} state={state} variant={variant} />
       {variant === 'inline'
         ? <div className={cn('flex items-center justify-center', INLINE_BOX)}>{content}</div>
         : <div data-adsense-box="" className={cn('min-h-0 w-full flex-1 overflow-hidden', variant === 'row' && state === 'ads' && 'flex items-center justify-center')}>{content}</div>}
@@ -321,7 +423,7 @@ export function AdSenseSlot(props: AdSenseSlotProps) {
   // `data-sid` / `.card-root`: this is never a listing to the feed's own code.
   if (variant === 'inline') {
     return (
-      <aside aria-label={label} data-adsense-slot={kind} className={cn('native-noads-hidden flex flex-col items-center gap-1.5', className)}>
+      <aside aria-label={label} data-adsense-slot={kind} className={cn('native-noads-hidden flex flex-col items-center', LABEL_TO_BOX, className)}>
         {inner}
       </aside>
     )
@@ -332,19 +434,19 @@ export function AdSenseSlot(props: AdSenseSlotProps) {
     // 12px gutter (`max-sm:[&>.col-span-full]:px-3`), which an `inset-0` on the slot itself would ignore.
     <aside aria-label={label} data-adsense-slot={kind} data-adsense-shape={variant} className={cn('native-noads-hidden', NATIVE_SLOT[variant], className)}>
       <div className="relative h-full">
-        <div className="absolute inset-0 flex flex-col gap-1.5">{inner}</div>
+        <div className={cn('absolute inset-0 flex flex-col', LABEL_TO_BOX)}>{inner}</div>
       </div>
     </aside>
   )
 }
 
-/** The tick, on this page, either way (another tab's choice takes effect from that tab's next page load here: adsense.ts pageNoAds). */
+/** "Remove ads" tapped on this page (another tab's tap takes effect from this tab's next page load: adsense.ts pageNoAds). */
 function subscribeNoAds(on: () => void): () => void {
   window.addEventListener(NO_ADS_EVENT, on)
   return () => window.removeEventListener(NO_ADS_EVENT, on)
 }
 /** Client: may this page show Google's ads at all? Not in an app web view that never registered with Google (src/lib/adsense.ts
- *  appShowsAds), nor where the reader chose "No ads" (adsRemoved). Robots still get the cells (eno's panel fills them), so the
+ *  appShowsAds), nor where the reader tapped "Remove ads" (adsRemoved). Robots still get the cells (eno's panel fills them), so the
  *  layout is the same for every reader. */
 function googleAdsHere(): boolean {
   return IS_MARKETPLACE && !adsRemoved() && (!isNativeContext() || appShowsAds(navigator.userAgent, inAppSheetDocument()))

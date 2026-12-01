@@ -115,8 +115,13 @@ export const CONSENT_VERSION = 2
  *                no consent question and changes none of the words that ask one. Recorded only: nobody is re-asked by this
  *                version. ⚠️ The one-time reopen the owner asked for that evening ("1 time reask", so earlier answers meet the
  *                tick) is keyed to WHEN an answer was given — before 20:30 ICT, on the website (adsense.ts noAdsReaskDue).
+ *   2026-12-01 — the "No ads" tick leaves the card (owner, 2026-12-01: "the tick in cookie that removes ad, remove from cookie
+ *                and put next to every adsense ad"): it is now a "Remove ads — prefer eno.vn on Google" button on every ad's
+ *                label line (src/components/marketplace/adsense-slot.tsx LabelRow). The card is again the question and its
+ *                three buttons; no word that asks a consent question changed. Recorded only: nobody is re-asked, and the
+ *                tick's one-time reopen ended with it (src/lib/consent.ts consentCardDue).
  */
-export const CONSENT_COPY_VERSION = '2026-11-30b'
+export const CONSENT_COPY_VERSION = '2026-12-01'
 
 /**
  * A choice is remembered for 12 months from the moment it was made, then asked again. The cookie's

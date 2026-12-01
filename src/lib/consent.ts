@@ -33,7 +33,7 @@ import {
 } from './consent-value'
 import { inAppSheetDocument } from '@/lib/app-review-gates'
 import { CONSENT_COPY_KEY, copyRecordNamesClarity, serializeConsentCopy } from './clarity'
-import { adsReaskDue, copyRecordNamesAds, noAdsReaskDue } from './adsense'
+import { adsReaskDue, copyRecordNamesAds } from './adsense'
 
 export type { ConsentAnswer, ConsentFlags, ConsentPurpose } from './consent-value'
 
@@ -138,8 +138,9 @@ export function consentCardDue(): boolean {
   if (!c) return true
   if (isNativeContext()) return false
   const record = localGet(CONSENT_COPY_KEY)
-  // Two one-time reopens (src/lib/adsense.ts): Google's ads named on the card, and its "No ads" tick (owner 2026-11-30).
-  return adsReaskDue(c.ts, record, CONSENT_COPY_VERSION) || noAdsReaskDue(c.ts, record, CONSENT_COPY_VERSION)
+  // The one-time reopen for Google's ads named on the card (src/lib/adsense.ts). The second one, for the card's "No ads" tick
+  // (2026-11-30), ended with the tick (owner, 2026-12-01: "Remove ads" moved beside every ad).
+  return adsReaskDue(c.ts, record, CONSENT_COPY_VERSION)
 }
 
 /** May this purpose run on this device right now? Native forces analytics and advertising off. */

@@ -87,7 +87,7 @@ describe('/advertising-policy — Google AdSense', () => {
       'Google sells these ads and verifies its advertisers under its own policies, and every Google ad carries Google\'s AdChoices mark',
       'competing classifieds sites, and Google\'s immigration-law ad category',
       'reviews ads in Google\'s Ad review center',
-      'Google\'s ads are shown to every visitor of the website, whatever they choose in the cookie settings — except where the visitor ticked “No ads” on the cookie notice,',
+      'Google\'s ads are shown to every visitor of the website, whatever they choose in the cookie settings — except where the visitor tapped “Remove ads” beside an ad (or ticked the cookie notice\'s earlier “No ads”), which opens Google\'s page for choosing eno.vn as a preferred source in Google Search',
       'A visitor who has switched on Advertising, in answer to the notice that names Google AdSense, may see ads Google personalises with its cookies; everyone else sees non-personalised ads.',
       'Switching Advertising off makes the ads non-personalised from then on.',
       // The apps (the Quy chế's version 10): every user, always non-personalised, the identifiers named.
@@ -105,7 +105,7 @@ describe('/advertising-policy — Google AdSense', () => {
       'quảng cáo chỉ được tải khi vị trí của quảng cáo đến gần màn hình',
       'Quảng cáo này không phải là tin đăng và không bao giờ làm thay đổi thứ tự của tin đăng.',
       'mỗi quảng cáo của Google đều có biểu tượng AdChoices của Google',
-      'Quảng cáo của Google được hiển thị cho mọi người truy cập website, bất kể lựa chọn trong phần cài đặt cookie — trừ khi người truy cập đã đánh dấu “Tắt quảng cáo” trên thông báo cookie',
+      'Quảng cáo của Google được hiển thị cho mọi người truy cập website, bất kể lựa chọn trong phần cài đặt cookie — trừ khi người truy cập đã nhấn nút “Tắt quảng cáo” bên cạnh một quảng cáo (hoặc đã đánh dấu ô “Tắt quảng cáo” trước đây trên thông báo cookie)',
       'Người truy cập đã bật Quảng cáo, theo thông báo có nêu tên Google AdSense, có thể thấy quảng cáo được Google cá nhân hóa bằng cookie của Google; mọi người khác thấy quảng cáo không được cá nhân hóa.',
       'Khi tắt Quảng cáo, quảng cáo từ đó trở đi không được cá nhân hóa.',
       'Trong ứng dụng eno.vn, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, quảng cáo của Google được hiển thị cho mọi người dùng và luôn không được cá nhân hóa',

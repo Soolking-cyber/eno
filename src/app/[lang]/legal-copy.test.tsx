@@ -1952,7 +1952,7 @@ describe('/privacy', () => {
         if (edition === 'marketplace') expect(html, lang).not.toMatch(/eno\.forum/i)
       }
     }
-    expect(PRIVACY_LAST_UPDATED_EN).toBe('30 November 2026')
+    expect(PRIVACY_LAST_UPDATED_EN).toBe('1 December 2026')
   })
 
   // ⛔ GOOGLE ADSENSE FOR EVERY WEBSITE VISITOR (2026-11-30, owner: "no need to ask just serve everyone" — it replaced the

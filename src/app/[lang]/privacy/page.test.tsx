@@ -294,11 +294,12 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
   it('is dated on its own: the Terms did not change, so the later date is PRIVACY_TEXT_PUBLISHED', async () => {
     const { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT } = await import('@/lib/compliance/legal-amendment')
     const { PRIVACY_TEXT_PUBLISHED } = await import('@/lib/compliance/privacy-updated')
-    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-11-30')
-    // It ships with the Quy chế's version 10 (the same day as versions 8 and 9), re-dated with it if the deploy slips.
-    expect(PRIVACY_TEXT_PUBLISHED).toBe(REGULATIONS_AMENDMENT.published)
+    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-01')
+    // "Remove ads" beside every ad (owner, 2026-12-01) is outside any amendment: the policy's own date moves past the Quy chế's
+    // version 10 (2026-11-30), re-dated to the deploy day if it slips.
+    expect(PRIVACY_TEXT_PUBLISHED > REGULATIONS_AMENDMENT.published).toBe(true)
     expect(PRIVACY_TEXT_PUBLISHED > LEGAL_AMENDMENT.published).toBe(true)
-    expect(await policy('marketplace')).toContain('Last updated: 30 November 2026')
+    expect(await policy('marketplace')).toContain('Last updated: 1 December 2026')
   })
 })
 
