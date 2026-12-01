@@ -432,13 +432,22 @@ async function readBuildingDetails(projects: Map<string, GoplusProject>, scope: 
   return { read, failed }
 }
 
-/** ⛔ Read once more when pages shifted (a room let or added mid-read), then refuse — never write from a short read. */
+/**
+ * ⛔ Read again when pages shifted (a room let or added mid-read), up to READ_ATTEMPTS, then refuse — never write from a
+ * short read. ⚠️ FOUR, NOT TWO (2026-12-01): by day GoPlus adds ~75 rooms an hour, so a ~30 s read moves under itself
+ * about half the time — that day the first read needed two tries and the SECOND read (below) failed its one, so a whole
+ * run's expiry was skipped. Spaced READ_RETRY_MS apart; every attempt is still all-or-nothing.
+ */
+const READ_ATTEMPTS = 4
+const READ_RETRY_MS = 30_000
 async function readCatalogue(): Promise<Read> {
-  const first = await readOnce()
-  if (!first.problem) return first
-  console.log(`⚠️ read not whole (${first.problem}) — reading once more`)
-  await sleep(10_000)
-  return readOnce()
+  let read = await readOnce()
+  for (let n = 2; read.problem && n <= READ_ATTEMPTS; n++) {
+    console.log(`⚠️ read not whole (${read.problem}) — reading again (${n} of ${READ_ATTEMPTS})`)
+    await sleep(READ_RETRY_MS)
+    read = await readOnce()
+  }
+  return read
 }
 
 // ─── the database ───────────────────────────────────────────────────────────────────────────────
@@ -985,7 +994,7 @@ async function main() {
     let vacantAgain: Set<string> | null = null
     if (!stopped && !SAMPLE) {
       try {
-        const again = await readOnce()
+        const again = await readCatalogue()
         // ⚠️ A ROOM THE FIRST READ REFUSED (the content screen, too few photos, a bad mapping) IS NOT RESCUED (reviewers'
         // catches): that is a verdict, not a paging miss, and the expiry takes it down. A room the first read missed, or
         // saw let and the second sees vacant again, is kept — never expire a room GoPlus shows vacant right now.
