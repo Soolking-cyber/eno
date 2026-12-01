@@ -2,7 +2,7 @@ import 'server-only'
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { db } from '@/lib/db'
 import { detectContentLang, mayBeVietnamese, readsAsVietnamese, VI_DIACRITIC, vietnameseWordShare } from '@/lib/detect-lang'
-import { LANGS, type Lang } from '@/lib/i18n/langs'
+import { LANGS, LISTING_LANGS, type AnyLanguage, type Lang } from '@/lib/i18n/langs'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { publicListingWhere } from '@/lib/storefront-gone'
 import { spelledPlace } from '@/lib/translate'
@@ -37,8 +37,15 @@ export const MT_POST_BODY_CAP = 1024 * 1024
 
 export type MtSource = { hash: string; text: string; targets: Lang[]; listings: number }
 
-const SCRIPT: Partial<Record<Lang, RegExp>> = {
+const SCRIPT: Partial<Record<AnyLanguage, RegExp>> = {
   'zh-Hans': /\p{Script=Han}/u,
+  // Staged languages (2026-12-01): the Haiku UI warm-up (scripts/warm-ui-haiku.ts) checks their answers with refusal() too.
+  'zh-Hant': /\p{Script=Han}/u,
+  lo: /\p{Script=Lao}/u,
+  ta: /\p{Script=Tamil}/u,
+  my: /\p{Script=Myanmar}/u,
+  ar: /\p{Script=Arabic}/u,
+  he: /\p{Script=Hebrew}/u,
   ja: /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u,
   ko: /\p{Script=Hangul}/u,
   ru: /\p{Script=Cyrillic}/u,
@@ -50,7 +57,7 @@ const DETECTED: Record<string, Lang> = { ko: 'ko', ja: 'ja', zh: 'zh-Hans', ru: 
 
 const letters = (s: string) => Array.from(s).filter((c) => /\p{L}/u.test(c))
 /** The share of a text's letters written in a language's own script (0 when it has no letters). */
-export function scriptShare(text: string, lang: Lang): number {
+export function scriptShare(text: string, lang: AnyLanguage): number {
   const re = SCRIPT[lang]
   if (!re) return 0
   const ls = letters(text)
@@ -64,7 +71,8 @@ export const mtRowId = (hash: string, target: string) =>
 /** The languages a text needs rows in (see the header). `allHaveViTwin`: every listing showing it has its reviewed Vietnamese column. */
 export function targetsFor(text: string, allHaveViTwin: boolean): Lang[] {
   const own = DETECTED[detectContentLang(text) ?? '']
-  return LANGS.filter((l) => {
+  // LISTING_LANGS, not LANGS: a UI-only language (src/lib/i18n/langs.ts UI_ONLY_LANGS) gets no listing rows until its "full" week.
+  return LISTING_LANGS.filter((l) => {
     if (l === 'vi') return !allHaveViTwin && !readsAsVietnamese(text)
     if (l === 'en') return mayBeVietnamese(text) || detectContentLang(text) != null
     if (own === l && scriptShare(text, l) >= 0.5) return false
@@ -484,9 +492,10 @@ export function tidied(value: unknown, target: Lang): unknown {
 }
 
 /** Why a translation is refused, or null. Checked here whatever Reach checked (the header). A caller stores `tidied(value)`, never the value as sent. */
-export function refusal(src: string, value: unknown, target: Lang): string | null {
+export function refusal(src: string, value: unknown, target: AnyLanguage): string | null {
   if (typeof value !== 'string') return 'not text'
-  if (target === 'km' && value.includes('\u200b')) return refusal(src, value.replace(ZWSP, ''), target) ?? refusal(src, value.replace(ZWSP, ' '), target)
+  // Khmer, Lao and Burmese write no spaces between words and often mark the breaks with U+200B: not an injected character there.
+  if ((target === 'km' || target === 'lo' || target === 'my') && value.includes('\u200b')) return refusal(src, value.replace(ZWSP, ''), target) ?? refusal(src, value.replace(ZWSP, ' '), target)
   const v = value.trim()
   if (!v) return 'empty'
   if (v.length > src.length * 3 + 200) return 'too long'

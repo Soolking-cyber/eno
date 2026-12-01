@@ -1,6 +1,6 @@
 import { ThinkingLevel, Type, type GoogleGenAI } from '@google/genai'
 import { GEMINI_MODEL, getGeminiVertex } from '@/lib/gemini'
-import type { Lang } from './langs'
+import type { AnyLanguage, Lang } from './langs'
 
 /**
  * GEMINI TRANSLATES WHEN AZURE CANNOT (owner, 2026-11-13: "use azure free quota and gemini as fallback if quota ends", after
@@ -25,9 +25,12 @@ import type { Lang } from './langs'
  * (another length, a non-string, an empty answer for a non-empty text) is a failure, and the caller falls through.
  */
 
-const LANGUAGE_NAME: Record<Lang, string> = {
+const LANGUAGE_NAME: Record<AnyLanguage, string> = {
   en: 'English', vi: 'Vietnamese', 'zh-Hans': 'Simplified Chinese', ko: 'Korean', ja: 'Japanese', ru: 'Russian',
   km: 'Khmer', ms: 'Malay', th: 'Thai', fr: 'French', hi: 'Hindi',
+  // Staged (src/lib/i18n/langs.ts STAGED_LANGUAGES).
+  'zh-Hant': 'Traditional Chinese (Taiwan)', fil: 'Filipino', id: 'Indonesian', lo: 'Lao', de: 'German', pl: 'Polish', ta: 'Tamil',
+  es: 'Spanish', my: 'Burmese', tr: 'Turkish', ar: 'Arabic', he: 'Hebrew',
 }
 
 export function translationInstruction(target: Lang): string {

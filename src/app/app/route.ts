@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { ANDROID_APP_URL, IOS_APP_URL } from '@/lib/app-store-links'
+import { matchLanguageTag } from '@/lib/i18n/langs'
 
 /**
  * `/app` — ONE SHORT URL THAT SENDS EACH DEVICE TO ITS OWN STORE. The header's Download panel paints a
@@ -59,7 +60,7 @@ function pageLang(req: NextRequest): AppLang {
   const cookie = req.cookies.get('lang')?.value
   if (cookie && has(cookie)) return cookie
   // Accept-Language by its q weights (highest first, listed order breaking ties); q=0 means "not this
-  // one". Every Chinese tag maps to Simplified, the only Chinese the site has — closer than English.
+  // one". A Chinese tag maps by script then region; Traditional falls back to Simplified while it has no copy here.
   const ranked = (req.headers.get('accept-language') || '')
     .split(',')
     .map((part, i) => {
@@ -73,10 +74,11 @@ function pageLang(req: NextRequest): AppLang {
     })
     .filter((x) => x.tag && Number.isFinite(x.q) && x.q > 0)
     .sort((a, b) => b.q - a.q || a.i - b.i)
+  // The shared tag table (src/lib/i18n/langs.ts): Chinese by script then region, tl/iw/in aliases.
+  const known = Object.keys(COPY) as AppLang[]
   for (const { tag } of ranked) {
-    if (tag.startsWith('zh')) return 'zh-Hans'
-    const primary = tag.split('-')[0]
-    if (has(primary)) return primary
+    const code = matchLanguageTag(tag, known)
+    if (code) return code
   }
   return 'en'
 }

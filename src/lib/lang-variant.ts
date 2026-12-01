@@ -1,4 +1,4 @@
-import { LANGS, type Language } from '@/lib/i18n/langs'
+import { LANGS, matchLanguageTag, type Language } from '@/lib/i18n/langs'
 
 /**
  * WHICH SERVER-RENDERED LANGUAGE A REQUEST GETS — the one decision behind Vietnamese-first HTML.
@@ -25,12 +25,7 @@ export const LANG_COOKIE = 'lang'
 
 /** Map a BCP-47 tag to a supported language — same rules as the client's matchLanguage(). */
 export function matchSupportedLanguage(raw: string): Language | null {
-  const lc = raw.trim().toLowerCase()
-  if (!lc) return null
-  if (lc.startsWith('zh')) return 'zh-Hans'
-  // `zh` returned above, so a primary tag here is never a Chinese variant.
-  const primary = lc.split('-')[0]
-  return (LANGS as string[]).includes(primary) ? (primary as Language) : null
+  return matchLanguageTag(raw, LANGS)
 }
 
 /**

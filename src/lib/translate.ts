@@ -2,7 +2,7 @@ import 'server-only'
 import crypto from 'crypto'
 import { db } from './db'
 import { detectContentLang, longestUndiacritickedRun, titleShownTranslatedInEnglish } from './detect-lang'
-import { LANGS, type Lang } from './i18n/langs'
+import { LANGS, type AnyLanguage, type Lang } from './i18n/langs'
 import { rateLimit } from '@/lib/ratelimit'
 import { INTERACTIVE_TIMEOUT_MS, localMtConfigured, localTranslate } from './mt-local'
 import { numberPlaceholders, restorePlaceholders, templateIntact } from './i18n/placeholders'
@@ -17,9 +17,11 @@ export type { Lang }
 
 // Azure AI Translator language codes. Almost all match our internal codes 1:1
 // (our codes are already Azure-canonical, e.g. zh-Hans — NOT Google's zh-CN).
-const AZURE_CODE: Record<Lang, string> = {
+const AZURE_CODE: Record<AnyLanguage, string> = {
   en: 'en', vi: 'vi', 'zh-Hans': 'zh-Hans', ko: 'ko',
   ja: 'ja', ru: 'ru', km: 'km', ms: 'ms', th: 'th', fr: 'fr', hi: 'hi',
+  // Staged (src/lib/i18n/langs.ts): unreachable until each goes live — /api/translate's allowlist is the live LANGS.
+  'zh-Hant': 'zh-Hant', fil: 'fil', id: 'id', lo: 'lo', de: 'de', pl: 'pl', ta: 'ta', es: 'es', my: 'my', tr: 'tr', ar: 'ar', he: 'he',
 }
 
 

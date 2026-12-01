@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { LANGS, type Lang } from '@/lib/i18n/langs'
 import {
   ACCOMMODATION_IDS, BUDGET_IDS, CABIN_IDS, CITY_IDS, INTEREST_IDS, PACE_IDS, STOPS_IDS,
 } from '../itinerary-data'
@@ -153,7 +154,8 @@ const FIELD_SHAPE = {
  * codex against the first cut, which did read FIELD_SHAPE.)
  */
 const itineraryRequestObject = z.object({
-  locale: z.enum(['en', 'vi', 'zh-Hans', 'ko', 'ja', 'ru', 'km', 'ms', 'th', 'fr', 'hi']).default('en'),
+  // The live roster (src/lib/i18n/langs.ts), not a hand-copied list: a language that goes live is accepted here the same day.
+  locale: z.enum(LANGS as [Lang, ...Lang[]]).default('en'),
   ...FIELD_SHAPE,
 })
 

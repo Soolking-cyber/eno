@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useMemo, useEffect, useLayoutEffect, useRef, useSyncExternalStore, use } from 'react'
 import { detectContentLang } from '@/lib/detect-lang'
-import { LANGUAGES, type Language } from '@/lib/i18n/langs'
+import { LANGS, LANGUAGES, matchLanguageTag, type Language } from '@/lib/i18n/langs'
 import { TR_OVERRIDES } from '@/lib/i18n/glossary'
 import { safeTemplate } from '@/lib/i18n/placeholders'
 import { EN, STATIC } from '@/lib/i18n/static-dicts'
@@ -32,15 +32,9 @@ export { LANGUAGES }
 export type { Language }
 
 // Map a browser BCP-47 tag (navigator.language) to a supported Language, or null.
+// The shared table (src/lib/i18n/langs.ts LANG_TAG_TABLE): Chinese by script then region, tl/iw/in aliases.
 function matchLanguage(raw: string): Language | null {
-  if (!raw) return null
-  const lc = raw.toLowerCase()
-  // All Chinese variants (Simplified, Traditional, Taiwan/HK/Macau) → Simplified,
-  // the single supported Chinese option.
-  if (lc.startsWith('zh')) return 'zh-Hans'
-  const primary = lc.split('-')[0]
-  const hit = LANGUAGES.find((l) => !l.code.startsWith('zh') && l.code === primary)
-  return hit ? hit.code : null
+  return matchLanguageTag(raw, LANGS)
 }
 
 // Mirror the active language into a cookie so the server can read it for SSR

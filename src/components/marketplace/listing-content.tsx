@@ -3,6 +3,7 @@
 import { cloneElement, isValidElement, useEffect, useId, useState } from 'react'
 import { RelativeTime } from './relative-time'
 import { useLanguage, useTr } from '@/context/language-context'
+import { listingContentLang } from '@/lib/i18n/langs'
 import { VI_PASSAGE_LABEL, detectContentLang, looksVietnamese, mayBeVietnamese, readsAsVietnamese, titleShownTranslatedInEnglish } from '@/lib/detect-lang'
 import { trCache, translateText, waitForTranslation } from '@/lib/i18n/mt-client'
 import { formatRichText } from '@/components/marketplace/rich-text'
@@ -145,7 +146,7 @@ export function useLocalizedSource(
   i18n?: Record<string, string> | null,
   column: LocalizedColumn = 'title',
 ): { out: string; machine: boolean; asked: string } {
-  const { lang } = useLanguage()
+  const lang = listingContentLang(useLanguage().lang)
   const plan = localizedPlan(text, vi, i18n, lang, column)
   // useTr is a hook → always called; '' is a no-op, so we skip translation when embedded.
   const translated = useTr(plan.tr)
@@ -163,7 +164,7 @@ export function useLocalizedSource(
  * at once, so no note can follow.
  */
 function useNoteReserve(asked: string, machine: boolean): boolean {
-  const { lang } = useLanguage()
+  const lang = listingContentLang(useLanguage().lang)
   const awaiting = useAwaitingTranslation(asked && !(lang === 'vi' && looksVietnamese(asked)) ? asked : '', lang)
   return !machine && awaiting
 }
@@ -234,7 +235,7 @@ function MachineTranslationReserve({ goods = false }: { goods?: boolean }) {
  * `data-fab-avoid`: the support bubble yields over the end of the title (si-11; back-to-top.tsx).
  */
 export function LocalizedTitleHeading({ title, titleVi, i18n, className, goods = false }: { title: string; titleVi: string | null; i18n?: Record<string, string> | null; className?: string; /** The goods sheet below md (owner-approved 2026-11-14, cook r06 "item"): the note in the meta role, its toggle bold. */ goods?: boolean }) {
-  const { lang } = useLanguage()
+  const lang = listingContentLang(useLanguage().lang)
   const { out, machine, asked } = useLocalizedSource(title, titleVi, i18n)
   const reserve = useNoteReserve(asked, machine)
   const [original, setOriginal] = useState(false)
@@ -278,7 +279,7 @@ function useMachineEn(text: string): string {
 }
 
 export function LocalizedText({ text, vi, i18n }: { text: string; vi?: string | null; i18n?: Record<string, string> | null }) {
-  const { lang } = useLanguage()
+  const lang = listingContentLang(useLanguage().lang)
   const out = useLocalized(text, vi, i18n)
   const cl = detectContentLang(out)
   return cl && cl !== lang ? <span lang={cl}>{out}</span> : <>{out}</>
@@ -309,8 +310,10 @@ export function LocalizedTitle({ title, titleVi, i18n }: { title: string; titleV
  * formatting first would hand the translator a React tree it cannot take.
  */
 export function RichText({ text, className }: { text: string; className?: string }) {
-  const { lang } = useLanguage()
-  const out = useTr(text) || text
+  const ui = useLanguage().lang
+  const lang = listingContentLang(ui)
+  // A UI-only language reads a listing as an English reader does: no per-text machine translation (src/lib/i18n/langs.ts).
+  const out = useTr(lang === ui ? text : '') || text
   const cl = detectContentLang(out)
   return (
     <div lang={cl && cl !== lang ? cl : undefined} className={`allow-select [overflow-wrap:anywhere]${className ? ` ${className}` : ''}`}>

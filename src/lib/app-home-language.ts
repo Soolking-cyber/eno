@@ -21,14 +21,15 @@
  * (lang-pilot.test.tsx), so the two cannot drift apart unnoticed.
  */
 import { LANGUAGES } from '@/lib/languages'
+import { MATCH_LANGUAGE_TAG_JS } from '@/lib/i18n/langs'
 import { LANG_COOKIE } from '@/lib/lang-variant'
 import { VI_PILOT } from '@/lib/lang-pinned'
 
 /** preferredLanguage (lang-suggestion-banner.tsx), as plain ES5: (stored, cookie, browser languages, known codes) → code | null. */
 export const APP_LANGUAGE_PICK_JS =
   "function(st,ck,ls,K){var kn=function(v){return v&&K.indexOf(v)>-1?v:null};var p=kn(st)||kn(ck);if(p)return p;" +
-  "for(var i=0;i<ls.length;i++){var lc=String(ls[i]||'').toLowerCase();if(lc.indexOf('zh')===0)return 'zh-Hans';" +
-  "var c=kn(lc.split('-')[0]);if(c)return c}return null}"
+  `var m=${MATCH_LANGUAGE_TAG_JS};` +
+  "for(var i=0;i<ls.length;i++){var c=m(ls[i],K);if(c)return c}return null}"
 
 /** The follow for the apps' pre-paint script; '' when this edition's `/` has no `/vi` twin (eno.forum). */
 export function appHomeTwinJs(twin: string | null): string {

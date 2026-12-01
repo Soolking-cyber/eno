@@ -4,6 +4,7 @@ import { useEffect, useState, type MouseEvent } from 'react'
 import { CloseButton } from '@/components/ui/close-button'
 import { useLanguage } from '@/context/language-context'
 import { LANGUAGES } from '@/lib/languages'
+import { matchLanguageTag } from '@/lib/i18n/langs'
 import { LANG_COOKIE, variantOfLanguage } from '@/lib/lang-variant'
 import { VI_PILOT, pinnedPair, stripViPrefix, type ViPilot } from '@/lib/lang-pinned'
 import { isNativeAppClient } from '@/lib/app-review-gates'
@@ -49,8 +50,7 @@ export function preferredLanguage(p: Prefs): Code | null {
   const pick = known(p.stored) ?? known(p.cookie)
   if (pick) return pick
   for (const raw of p.languages) {
-    const lc = raw.toLowerCase()
-    const code = lc.startsWith('zh') ? 'zh-Hans' : LANGUAGES.find((l) => !l.code.startsWith('zh') && l.code === lc.split('-')[0])?.code
+    const code = matchLanguageTag(raw, LANGUAGES.map((l) => l.code))
     if (code) return code
   }
   return null

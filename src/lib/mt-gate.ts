@@ -356,6 +356,13 @@ const BOILERPLATE_VI_OPENING = /^\s*(lời bài hát|đánh giá (về|tại)|xe
  */
 const DENSITY: Record<string, number> = {
   'zh-Hans': 0.25,
+  // Staged (2026-12-01): without these, real Traditional Chinese (~0.25) lands under BAND_LOW and is refused as "too short".
+  'zh-Hant': 0.25,
+  lo: 0.7,
+  ta: 1.3,
+  my: 0.8,
+  ar: 0.85,
+  he: 0.75,
   ja: 0.35,
   ko: 0.45,
   km: 0.6,

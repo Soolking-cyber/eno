@@ -39,10 +39,17 @@ export function localeForLanguage(language: Language): string {
   return LANGUAGES.find(({ code }) => code === language)?.locale || 'en-GB'
 }
 
+/**
+ * A device / browser tag → a language. ⛔ THE RULES ARE src/lib/i18n/langs.ts LANG_TAG_TABLE's (Chinese by script, then region;
+ * tl → fil, iw → he, in → id), written out here because this file is a byte-identical sync pair with apps/forum
+ * (src/lib/sync-pairs.test.ts), which has no langs.ts to import; langs.test.ts runs this matcher over the same tags.
+ */
 export function matchDeviceLanguage(raw: string): Language | null {
-  const normalized = raw.trim().toLowerCase()
-  if (!normalized) return null
-  if (normalized.startsWith('zh')) return 'zh-Hans'
-  const primary = normalized.split('-')[0]
-  return LANGUAGES.find(({ code }) => !code.startsWith('zh') && code === primary)?.code || null
+  const parts = raw.trim().toLowerCase().split('_').join('-').split('-')
+  const head = parts[0]
+  if (!head) return null
+  if (head === 'zh' || head === 'yue') return 'zh-Hans' // Traditional falls back to Simplified while zh-Hant is not live
+  const alias: Record<string, string> = { tl: 'fil', iw: 'he', in: 'id' }
+  const code = Object.prototype.hasOwnProperty.call(alias, head) ? alias[head] : head
+  return LANGUAGES.find((l) => l.code === code)?.code || null
 }
