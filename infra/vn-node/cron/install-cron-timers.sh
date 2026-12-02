@@ -41,6 +41,10 @@ declare -A SCHED=(
   # tombstone carries a grace hour, so a row written at the moment another job runs is due only
   # well after it — 09:00 keeps this clear of the 07:30 retention sweep and its own grace.
   [storage-tombstones]="*-*-* 09:00:00 UTC"
+  # Dead partner stock (src/lib/core/dead-stock.ts, owner 2026-12-02): imported rows seen dead 7 days (expired/stale) or
+  # 14 (hidden) are DELETED; their photos are swept by the same job in its own lane (reason dead_stock), never by the
+  # 09:00 sweep above. Every 15 minutes; POLICY (enable by hand after scripts/dead-stock-ddl.mjs and ?dryRun=1).
+  [dead-stock]="*-*-* *:05/15:00 UTC"
   [price-stats]="*-*-* 03:00:00 UTC"
   [video-gc]="*-*-* 03:30:00 UTC"
   [warm-translations]="*-*-* 21:00:00 UTC"
@@ -293,7 +297,7 @@ in_list(){ local x=$1 j; shift; for j in "$@"; do [ "$j" = "$x" ] && return 0; d
 #   systemctl enable --now eno-cron-trustpilot-invite.timer
 # teacher-schools-ask (2026-11-20): POLICY — it messages and emails real teachers; enable after its dry run:
 #   systemctl enable --now eno-cron-teacher-schools-ask.timer
-POLICY=(coffee-prices business-verification-retention school-awards teacher-message-emails affiliate-prices affiliate-crawl new-apple partner-stock teacher-job-dms job-dms-invite calls-sweep classroom-sweep listing-photos trustpilot-invite teacher-schools-ask)
+POLICY=(dead-stock coffee-prices business-verification-retention school-awards teacher-message-emails affiliate-prices affiliate-crawl new-apple partner-stock teacher-job-dms job-dms-invite calls-sweep classroom-sweep listing-photos trustpilot-invite teacher-schools-ask)
 
 # ⚠️ ONE JOB ONLY: `ENO_CRON_ONLY=<job> bash install-cron-timers.sh` writes, reloads and enables just
 # that job's units (if it is in SAFE) and leaves every other unit as it is. A full re-run DISABLES the

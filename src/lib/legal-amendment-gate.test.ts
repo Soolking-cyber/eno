@@ -181,9 +181,9 @@ describe('legal-amendment-gate.sh', () => {
   // stays true; if the gate learns versions, change both together.
   it('sees a same-day successor (the Quy chế’s versions 9 to 11 on version 8’s day) as already live — on that day and, the blind spot, after it', () => {
     expect(REGULATIONS_AMENDMENT).toEqual({ published: '2026-11-30', inForce: '2026-11-30', immediate: true })
-    // /privacy has since moved on its own (2026-12-01, "Remove ads" beside every ad — outside any amendment); the deployed copy
+    // /privacy has since moved on its own (2026-12-01, "Remove ads" beside every ad; 2026-12-02, the jobs desk's five messages — outside any amendment); the deployed copy
     // here carries the working tree's date, whatever it is, so only the Quy chế's record is under test.
-    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-01')
+    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-02')
     const PF = 'src/lib/compliance/privacy-updated.ts'
     const PRIVACY = readFileSync(join(ROOT, PF), 'utf8')
     const dir = mkdtempSync(join(tmpdir(), 'eno-gate-'))

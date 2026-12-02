@@ -184,14 +184,25 @@ export async function tombstoneStatus(now = new Date()): Promise<TombstoneStatus
  *  what could not be settled. A failure never loses the record — attempts/lastError go on the row,
  *  and the clock backs off. `remaining` = still due after this run; `queued` = every row that
  *  exists, due or not, so a backlog that has backed off is still visible to an operator. */
-export async function sweepTombstones(now = new Date(), limit = BATCH): Promise<TombstoneSweep> {
+/**
+ * `lane`: which reasons this run takes. The daily sweep takes every reason but `dead_stock`; the dead-stock job sweeps its
+ * own `dead_stock` rows (src/lib/core/dead-stock.ts), with more batches inside a time budget — ~400k listing photos must
+ * never stand in front of an account erasure or a visa document (opus, commit gate 2026-12-02).
+ */
+export type SweepLane = { reasons: { in: string[] } | { notIn: string[] }; maxBatches?: number; budgetMs?: number }
+export const DAILY_LANE: SweepLane = { reasons: { notIn: ['dead_stock'] } }
+
+export async function sweepTombstones(now = new Date(), limit = BATCH, lane: SweepLane = DAILY_LANE): Promise<TombstoneSweep> {
+  const started = Date.now()
+  const reasonWhere = 'in' in lane.reasons ? { reason: { in: lane.reasons.in } } : { reason: { notIn: lane.reasons.notIn } }
   let removed = 0
   let dropped = 0
   let failed = 0
   let skipped = 0
-  for (let batch = 0; batch < MAX_BATCHES; batch++) {
+  for (let batch = 0; batch < (lane.maxBatches ?? MAX_BATCHES); batch++) {
+    if (lane.budgetMs !== undefined && Date.now() - started > lane.budgetMs) break
     const due = await db.storageTombstone.findMany({
-      where: { notBefore: { lt: now } },
+      where: { notBefore: { lt: now }, ...reasonWhere },
       orderBy: { notBefore: 'asc' },
       take: limit,
       select: { id: true, bucket: true, path: true, attempts: true, notBefore: true },
@@ -238,8 +249,8 @@ export async function sweepTombstones(now = new Date(), limit = BATCH): Promise<
     if (due.length < limit || moved === 0) break
   }
   const [remaining, queued] = await Promise.all([
-    db.storageTombstone.count({ where: { notBefore: { lt: now } } }),
-    db.storageTombstone.count(),
+    db.storageTombstone.count({ where: { notBefore: { lt: now }, ...reasonWhere } }),
+    db.storageTombstone.count({ where: reasonWhere }),
   ])
   return { removed, dropped, failed, skipped, remaining, queued }
 }

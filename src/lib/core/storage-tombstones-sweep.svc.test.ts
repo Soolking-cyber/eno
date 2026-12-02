@@ -34,6 +34,7 @@ const h = vi.hoisted(() => ({
   onRemove: null as null | ((bucket: string, paths: string[]) => void),
 }))
 
+const inLane = (r: Row, w?: { reason?: { in?: string[]; notIn?: string[] } }) => (w?.reason?.in ? w.reason.in.includes(r.reason) : true) && !w?.reason?.notIn?.includes(r.reason)
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/visa/storage', () => ({ VISA_BUCKET: 'visa-documents' }))
 vi.mock('@/lib/db', () => ({
@@ -52,8 +53,8 @@ vi.mock('@/lib/db', () => ({
       return affected
     },
     storageTombstone: {
-      findMany: async ({ where, take }: { where: { notBefore: { lt: Date } }; take: number }) =>
-        [...h.rows].filter((r) => r.notBefore < where.notBefore.lt).sort((a, b) => +a.notBefore - +b.notBefore).slice(0, take).map((r) => ({ ...r })),
+      findMany: async ({ where, take }: { where: { notBefore: { lt: Date }; reason?: { in?: string[]; notIn?: string[] } }; take: number }) =>
+        [...h.rows].filter((r) => r.notBefore < where.notBefore.lt && inLane(r, where)).sort((a, b) => +a.notBefore - +b.notBefore).slice(0, take).map((r) => ({ ...r })),
       createMany: async () => { throw new Error('the writer must not use createMany — one upsert statement, see writeTombstones') },
       // the claim, the back-off and the writers' refresh all go through updateMany, each with its own where
       updateMany: async ({ where, data }: { where: { id?: string; notBefore?: Date; OR?: Array<{ bucket: string; path: string }> }; data: { attempts?: { increment: number }; lastError?: string; notBefore?: Date; reason?: string } }) => {
@@ -74,8 +75,7 @@ vi.mock('@/lib/db', () => ({
         h.rows = h.rows.filter((r) => !(r.id === where.id && (where.notBefore ? +r.notBefore === +where.notBefore : true)))
         return { count: before - h.rows.length }
       },
-      count: async ({ where }: { where?: { notBefore: { lt: Date } } } = {}) =>
-        where ? h.rows.filter((r) => r.notBefore < where.notBefore.lt).length : h.rows.length,
+      count: async (a?: { where?: { notBefore?: { lt: Date }; reason?: { in?: string[]; notIn?: string[] } } }) => h.rows.filter((r) => (a?.where?.notBefore ? r.notBefore < a.where.notBefore.lt : true) && inLane(r, a?.where)).length,
     },
     listing: { count: async ({ where }: { where: { images?: { contains: string } } }) => where.images ? h.listingImages.filter((u) => u.includes(where.images!.contains)).length : 0 },
     sellerVerification: {
@@ -294,6 +294,19 @@ describe('the tombstone sweep', () => {
     expect(first).toMatchObject({ failed: 200, removed: 1 }) // the drain reads a second batch in the same run
     const second = await sweepTombstones(new Date(later.getTime() + DAY - 1), 200)
     expect(second).toMatchObject({ failed: 0, removed: 0, queued: 200 }) // still backed off
+  })
+
+  it('⛔ lanes: the daily sweep never takes or counts dead_stock, and the dead-stock lane takes nothing else', async () => {
+    await writeTombstones(db, Array.from({ length: 250 }, (_, i) => ({ bucket: 'listings', path: `dead${i}.webp` })), 'dead_stock', t0)
+    await writeTombstones(db, [{ bucket: 'business-verification', path: 'p1/identity/x.jpg' }], 'account_deleted', t0)
+    expect(await sweepTombstones(later)).toMatchObject({ removed: 1, remaining: 0, queued: 0 }) // not behind 250 photos
+    expect(h.removed.map((x) => x.paths[0])).toEqual(['p1/identity/x.jpg'])
+    await writeTombstones(db, [{ bucket: 'business-verification', path: 'p1/identity/y.jpg' }], 'account_deleted', t0)
+    const lane = { reasons: { in: ['dead_stock'] } }
+    expect(await sweepTombstones(later, 200, { ...lane, maxBatches: 1 })).toMatchObject({ removed: 200, remaining: 50 })
+    expect(await sweepTombstones(later, 200, { ...lane, budgetMs: -1 })).toMatchObject({ removed: 0, remaining: 50 }) // no time left: no batch starts
+    expect(await sweepTombstones(later, 200, lane)).toMatchObject({ removed: 50, queued: 0 })
+    expect(h.rows.map((r) => r.path)).toEqual(['p1/identity/y.jpg'])
   })
 
   it('a row whose clock was refreshed after it was read is NOT judged: the claim fails and it waits for the next run', async () => {
