@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const h = vi.hoisted(() => ({
-  listings: [] as { id: string; title: string; description: string; titleVi: string | null; descriptionVi: string | null }[],
+  listings: [] as { id: string; title: string; description: string; titleVi: string | null; descriptionVi: string | null; createdAt: Date }[],
   done: [] as { id: string; hash: string; target: string }[],
   writes: [] as unknown[][],
 }))
@@ -25,8 +25,11 @@ import { mtHash, mtJobAuthorized, mtJobToken, mtRowId, mtTodo, mtWrite, refusal,
 
 const EN = 'Studio for rent near Lotte Mart, fully furnished, 8 million per month'
 const VI = 'Cho thuê căn hộ studio gần Lotte Mart, đầy đủ nội thất, 8 triệu một tháng'
-const listing = (id: string, title: string, description: string, titleVi: string | null = null, descriptionVi: string | null = null) =>
-  ({ id, title, description, titleVi, descriptionVi })
+// Live before the new languages: its texts keep the eleven (EVERY_LANGUAGE_FROM).
+const OLD = new Date('2026-12-01T23:59:59.999+07:00')
+const NEW = new Date('2026-12-02T00:00:00+07:00')
+const listing = (id: string, title: string, description: string, titleVi: string | null = null, descriptionVi: string | null = null, createdAt = OLD) =>
+  ({ id, title, description, titleVi, descriptionVi, createdAt })
 
 beforeEach(() => {
   resetMtJobCacheForTests()
@@ -375,6 +378,57 @@ describe('mtTodo', () => {
   it('a Vietnamese row is still needed when only some listings showing the text carry the reviewed column', async () => {
     h.listings = [listing('a', EN, 'x y z', 'tiêu đề'), listing('b', EN, 'x y z')]
     expect((await mtTodo()).sources.find((s) => s.text === EN)!.targets).toContain('vi')
+  })
+})
+
+/** ⛔ New listings go into all 23 languages, the old ones stay in the eleven they have (owner, 2026-12-02; EVERY_LANGUAGE_FROM). */
+describe('a listing created from 2 December 2026 on is translated into every language', () => {
+  const OLD_ONLY = 'Cho thuê nhà nguyên căn gần chợ Bà Chiểu, 12 triệu một tháng'
+  const targets = async (text: string) => (await mtTodo()).sources.find((x) => x.text === text)?.targets ?? []
+  const ELEVEN_LESS_EN = ['vi', 'zh-Hans', 'ko', 'ja', 'ru', 'km', 'ms', 'th', 'fr', 'hi']
+  const TWELVE = ['zh-Hant', 'fil', 'id', 'lo', 'de', 'pl', 'ta', 'es', 'my', 'tr', 'ar', 'he']
+
+  it("an old listing's text keeps the eleven, one millisecond before the cutoff", async () => {
+    h.listings = [listing('old', EN, OLD_ONLY)]
+    expect(await targets(EN)).toEqual(ELEVEN_LESS_EN)
+    expect((await targets(OLD_ONLY)).some((l) => TWELVE.includes(l))).toBe(false)
+  })
+  it("a new listing's text needs all 23, less the language it is written in", async () => {
+    h.listings = [listing('new', EN, VI, null, null, NEW)]
+    expect((await targets(EN)).sort()).toEqual([...ELEVEN_LESS_EN, ...TWELVE].sort())
+    expect((await targets(VI)).sort()).toEqual(['en', ...ELEVEN_LESS_EN.filter((l) => l !== 'vi'), ...TWELVE].sort())
+  })
+  it('a text shared by an old and a new listing needs all 23, whichever comes first; the old listing\'s own text does not', async () => {
+    for (const order of [['old', 'new'], ['new', 'old']]) {
+      resetMtJobCacheForTests()
+      h.listings = order.map((id) => listing(id, EN, id === 'old' ? OLD_ONLY : VI, null, null, id === 'old' ? OLD : NEW))
+      expect((await targets(EN)).filter((l) => TWELVE.includes(l))).toHaveLength(12)
+      expect((await targets(OLD_ONLY)).filter((l) => TWELVE.includes(l))).toHaveLength(0)
+    }
+  })
+  it('a row already written for a new language is not asked for again', async () => {
+    h.listings = [listing('new', EN, 'x y z', null, null, NEW)]
+    h.done = [{ id: mtRowId(mtHash(EN), 'de'), hash: mtHash(EN), target: 'de' }]
+    const t = await targets(EN)
+    expect(t).not.toContain('de')
+    expect(t).toContain('es')
+  })
+  it('the same rule checks the rows sent back: a new language is written for a new text and refused for an old one', async () => {
+    const DE = 'Studio zu vermieten nahe Lotte Mart, voll möbliert, 8 Millionen im Monat'
+    h.listings = [listing('old', EN, 'x y z')]
+    expect((await mtWrite([{ hash: mtHash(EN), target: 'de', value: DE }])).rejected.map((x) => x.why)).toEqual(['not a language this text needs'])
+    expect(h.writes).toHaveLength(0)
+    resetMtJobCacheForTests()
+    h.listings = [listing('new', EN, 'x y z', null, null, NEW)]
+    expect((await mtWrite([{ hash: mtHash(EN), target: 'de', value: DE }])).written).toBe(1)
+  })
+  it('a listing written in a new language gets its own text as its row there, so it is not asked for again every day', async () => {
+    for (const [l, text] of [['de', 'Wohnung zu vermieten in District 7, voll möbliert, 150 Millionen im Monat'], ['zh-Hant', '第七郡公寓出租，家具齊全，近樂天超市，押金2千萬越南盾，歡迎看房'], ['ar', 'شقة للإيجار قرب لوتي، 150 مليون دونغ شهريا']]) {
+      resetMtJobCacheForTests()
+      h.listings = [listing('new', text, 'x y z', null, null, NEW)]
+      expect(await targets(text)).toContain(l)
+      expect((await mtWrite([{ hash: mtHash(text), target: l, value: text }])).written, l).toBe(1)
+    }
   })
 })
 

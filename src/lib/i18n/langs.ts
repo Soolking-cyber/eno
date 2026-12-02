@@ -76,11 +76,16 @@ export const STAGED_LANGS: StagedLanguage[] = STAGED_LANGUAGES.map((l) => l.code
  */
 export const RTL_LANGS: readonly AnyLanguage[] = ['ar', 'he']
 
+/** A listing created from this moment on is translated into every site language, an older one into LISTING_LANGS (the rule: src/lib/mt-job.ts). */
+export const EVERY_LANGUAGE_FROM = Date.parse('2026-12-02T00:00:00+07:00')
+
 /**
  * ⛔ UI-ONLY LANGUAGES: live for the interface, NOT YET for listings (owner 2026-12-01: "currently we translate just ui ux parts …
  * week by week we will translate each language fully"). Their listing titles and descriptions stay in the listing's own words —
- * no Haiku job rows (mt-job targetsFor reads LISTING_LANGS) and no per-card machine translation on the client — until the
- * language's "full" week takes it out of this list. Every staged language starts here.
+ * no per-card machine translation on the client — until the language's "full" week takes it out of this list. Every staged language
+ * starts here.
+ * ⚠️ BUT NEW LISTINGS ARE TRANSLATED INTO THEM TOO (owner, 2026-12-02): the Haiku job writes rows in all the site's languages for a listing
+ * created from that day on (EVERY_LANGUAGE_FROM).
  */
 export const UI_ONLY_LANGS: ReadonlySet<AnyLanguage> = new Set<AnyLanguage>([
   'zh-Hant', 'fil', 'id', 'lo', 'de', 'pl', 'ta', 'es', 'my', 'tr', 'ar', 'he',
@@ -95,7 +100,7 @@ export function listingContentLang<L extends string>(lang: L): L | Lang {
   if (!UI_ONLY_LANGS.has(lang as AnyLanguage)) return lang
   return UI_ONLY_LISTING_FALLBACK[lang as AnyLanguage] ?? 'en'
 }
-/** The live languages whose LISTINGS are translated (the Haiku job's targets; the client's per-card translation). */
+/** The live languages whose listings are ALL translated (the Haiku job's targets for an older listing; the client's per-card translation). */
 export const LISTING_LANGS: Lang[] = LANGS.filter((l) => !UI_ONLY_LANGS.has(l))
 
 /**

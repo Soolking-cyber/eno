@@ -2,8 +2,9 @@ import 'server-only'
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { db } from '@/lib/db'
 import { detectContentLang, mayBeVietnamese, readsAsVietnamese, VI_DIACRITIC, vietnameseWordShare } from '@/lib/detect-lang'
-import { LANGS, LISTING_LANGS, type AnyLanguage, type Lang } from '@/lib/i18n/langs'
+import { EVERY_LANGUAGE_FROM, LANGS, LISTING_LANGS, type AnyLanguage, type Lang } from '@/lib/i18n/langs'
 import { scopedListingWhere } from '@/lib/edition-scope'
+import { bareLetters, inLatin, isNewListingLang, MESSENGERS, NEW_CARD, NEW_CURRENCIES, NEW_FORBIDDEN, NEW_LATIN, NEW_LISTING_LANGS, NEW_UNITS, type NewListingLang, otherChinese, PERMIT_SOURCE, REGISTER_SOURCE, wrongLanguage } from '@/lib/mt-job-words'
 import { publicListingWhere } from '@/lib/storefront-gone'
 import { spelledPlace } from '@/lib/translate'
 
@@ -32,7 +33,7 @@ import { spelledPlace } from '@/lib/translate'
 export const HAIKU_ROW_PREFIX = 'haiku1_'
 /** Rows per POST: a batch of whole texts (every language of a text in one request), so a page is refreshed once per text. */
 export const MAX_ROWS_PER_POST = 200
-/** A batch of whole texts: Reach keeps each under 400 KB (long descriptions × 10 languages × 3 bytes a character). */
+/** A batch of whole texts: Reach keeps each under 400 KB (long descriptions × up to 22 languages × 3 bytes a character). */
 export const MT_POST_BODY_CAP = 1024 * 1024
 
 export type MtSource = { hash: string; text: string; targets: Lang[]; listings: number }
@@ -64,15 +65,31 @@ export function scriptShare(text: string, lang: AnyLanguage): number {
   return ls.length ? ls.filter((c) => re.test(c)).length / ls.length : 0
 }
 
+/** Is the text written in this one of the twelve new languages? Its own row is then the text itself (refusal), written once and not asked for again. */
+function writtenIn(text: string, lang: NewListingLang): boolean {
+  if (NEW_LATIN.has(lang)) return inLatin(text, lang)
+  return scriptShare(text, lang) >= 0.5 && (lang !== 'zh-Hant' || (detectContentLang(text) === 'zh' && !otherChinese('', text, lang)))
+}
+
 export const mtHash = (text: string) => createHash('sha1').update(text).digest('hex')
 export const mtRowId = (hash: string, target: string) =>
   HAIKU_ROW_PREFIX + createHash('sha1').update(`${hash}|${target}`).digest('hex').slice(0, 25)
 
-/** The languages a text needs rows in (see the header). `allHaveViTwin`: every listing showing it has its reviewed Vietnamese column. */
-export function targetsFor(text: string, allHaveViTwin: boolean): Lang[] {
+/**
+ * ⛔ NEW LISTINGS GO INTO EVERY LANGUAGE, OLD ONES INTO THE ELEVEN THEY ALREADY HAVE (owner, 2026-12-02: "also make sure translation picks
+ * up new languages for new listings"). A text is new when at least one live listing showing it was CREATED at or after this moment. ⚠️ By
+ * creation, not by edit: about 8,000 listings were live that day, and an importer rewriting one must not send it into the job for twelve
+ * more languages. The UI-only languages (src/lib/i18n/langs.ts) stay UI-only everywhere else: this decides only which rows are written.
+ */
+export { EVERY_LANGUAGE_FROM }
+
+/**
+ * The languages a text needs rows in (see the header). `allHaveViTwin`: every listing showing it has its reviewed Vietnamese column.
+ * `isNew`: a listing showing it was created at or after EVERY_LANGUAGE_FROM — all the site's languages, not only LISTING_LANGS.
+ */
+export function targetsFor(text: string, allHaveViTwin: boolean, isNew = false): Lang[] {
   const own = DETECTED[detectContentLang(text) ?? '']
-  // LISTING_LANGS, not LANGS: a UI-only language (src/lib/i18n/langs.ts UI_ONLY_LANGS) gets no listing rows until its "full" week.
-  return LISTING_LANGS.filter((l) => {
+  return (isNew ? LANGS : LISTING_LANGS).filter((l) => {
     if (l === 'vi') return !allHaveViTwin && !readsAsVietnamese(text)
     if (l === 'en') return mayBeVietnamese(text) || detectContentLang(text) != null
     if (own === l && scriptShare(text, l) >= 0.5) return false
@@ -86,7 +103,10 @@ function translatable(text: string | null | undefined): text is string {
   return spelledPlace(text, 'en') == null && spelledPlace(text, 'vi') == null
 }
 
-type SourceMap = Map<string, { text: string; listingIds: string[]; twinAll: boolean }>
+type LiveText = { text: string; listingIds: string[]; twinAll: boolean; isNew: boolean }
+type SourceMap = Map<string, LiveText>
+/** One rule for both ends: the work Reach is given (mtTodo) and the rows it may write (mtWrite). */
+const neededLangs = (s: LiveText): Lang[] => targetsFor(s.text, s.twinAll, s.isNew)
 
 /** Every active listing's title and description, by hash. */
 async function liveSources(): Promise<SourceMap> {
@@ -94,7 +114,7 @@ async function liveSources(): Promise<SourceMap> {
     // What a visitor of THIS edition can open (publicListingWhere, scoped: eno.vn never sends its hidden visa desk's text), sold ones
     // aside: no text of a held or unverified listing leaves. Teacher profiles included: their pages show in every language too.
     where: await scopedListingWhere({ ...publicListingWhere(), status: 'active' }, { teachers: true }),
-    select: { id: true, title: true, description: true, titleVi: true, descriptionVi: true },
+    select: { id: true, title: true, description: true, titleVi: true, descriptionVi: true, createdAt: true },
     orderBy: { createdAt: 'desc' },
   })
   const map: SourceMap = new Map()
@@ -102,9 +122,10 @@ async function liveSources(): Promise<SourceMap> {
     for (const [text, twin] of [[r.title, r.titleVi], [r.description, r.descriptionVi]] as const) {
       if (!translatable(text)) continue
       const h = mtHash(text)
-      const s = map.get(h) ?? { text, listingIds: [], twinAll: true }
+      const s = map.get(h) ?? { text, listingIds: [], twinAll: true, isNew: false }
       s.listingIds.push(r.id)
       s.twinAll &&= !!twin?.trim()
+      s.isNew ||= r.createdAt.getTime() >= EVERY_LANGUAGE_FROM
       map.set(h, s)
     }
   }
@@ -140,7 +161,7 @@ export async function mtTodo(): Promise<{ sources: MtSource[]; pairs: number; li
   const out: MtSource[] = []
   let pairs = 0
   for (const [hash, s] of map) {
-    const targets = targetsFor(s.text, s.twinAll).filter((t) => !done.has(`${hash}|${t}`))
+    const targets = neededLangs(s).filter((t) => !done.has(`${hash}|${t}`))
     if (!targets.length) continue
     out.push({ hash, text: s.text, targets, listings: s.listingIds.length })
     pairs += targets.length
@@ -249,8 +270,12 @@ const UNIT_SIGNS: [string, number][] = [ // no word boundary: "800만원", "1億
   ['करोड़', 1e7], ['करोड', 1e7], ['ពាន់', 1e3], ['លាន', 1e6],
 ]
 const UNIT_WORD = new RegExp(`^\\s?(${UNIT_WORDS.map(([w]) => w).join('|')})(?![\\p{L}\\p{M}])`, 'iu')
-function unitAt(tail: string): { mult: number; len: number } | null {
+function unitAt(tail: string, lang?: string): { mult: number; len: number } | null {
   const sp = /^\s?/.exec(tail)![0].length
+  if (isNewListingLang(lang)) {
+    // Another language's scale word is unclear here (NaN: refused), never a bare number.
+    return NEW_UNITS[lang].read(tail) ?? (UNIT_WORD.test(tail) || UNIT_SIGNS.some(([w]) => tail.startsWith(w, sp)) ? { mult: NaN, len: 0 } : null)
+  }
   for (const [w, mult] of UNIT_SIGNS) if (tail.startsWith(w, sp)) return { mult, len: sp + w.length }
   const m = UNIT_WORD.exec(tail)
   return m ? { mult: UNIT_WORDS.find(([w]) => w === m[1].toLowerCase())?.[1] ?? 1, len: m[0].length } : null
@@ -266,14 +291,18 @@ function valueOf(n: string): number {
   return Number(n.replace(',', '.'))
 }
 type Amount = { value: number; digits: string; parts: number[] }
-/** The amounts of a text, in order: each number times its unit word, and a run of unit-worded numbers ("1억 5천만") summed into one. */
-function amountsOf(text: string): Amount[] {
+/**
+ * The amounts of a text, in order: each number times its unit word, and a run of unit-worded numbers ("1억 5천만") summed into one. `lang`:
+ * the language the text is written in when it is one of the twelve new ones (their own unit words, mt-job-words.ts); a source has none.
+ */
+function amountsOf(text: string, lang?: string): Amount[] {
   const out: Amount[] = []
   let prevEnd = -1, prevUnit = false
   const re = new RegExp(AMOUNT.source, 'g')
   for (let m = re.exec(text); m; m = re.exec(text)) {
-    const unit = unitAt(text.slice(m.index + m[0].length))
-    const v = valueOf(m[0]) * (unit?.mult ?? 1)
+    const unit = unitAt(text.slice(m.index + m[0].length), lang)
+    const first = !unit && isNewListingLang(lang) ? NEW_UNITS[lang].first(text.slice(Math.max(prevEnd, 0), m.index)) : null
+    const v = valueOf(m[0]) * (unit?.mult ?? first ?? 1)
     if (unit && prevUnit && out.length && /^\s*$/.test(text.slice(prevEnd, m.index))) {
       const last = out[out.length - 1]
       last.value += v; last.parts.push(v); last.digits += digitsOf(m[0])
@@ -290,8 +319,9 @@ const near = (a: number, b: number) => Math.abs(a - b) <= 1e-9 * Math.max(Math.a
  * eight digits or more that are not the source's numbers are a phone number however they are grouped ("09 01 23 45 67"); a leading zero (a
  * phone number, a code) must be the same digits; any other amount of 100 or more must be one of the source's by value.
  */
-function newNumbers(src: string, out: string): string[] {
-  const srcAmounts = amountsOf(src)
+function newNumbers(src: string, out: string, lang?: string): string[] {
+  // A source in one of the twelve is read in its own words ("8 Millionen"), for the twelve.
+  const srcAmounts = amountsOf(src, lang && NEW_LISTING_LANGS.find((l) => writtenIn(src, l)))
   const values = srcAmounts.flatMap((a) => [a.value, ...a.parts])
   const digitRuns = new Set([...(src.match(PHONE) ?? []).map(digitsOf), ...srcAmounts.map((a) => a.digits)])
   const knownAmount = (a: Amount) => (/^0/.test(a.digits) ? digitRuns.has(a.digits) : values.some((v) => near(v, a.value)))
@@ -299,22 +329,25 @@ function newNumbers(src: string, out: string): string[] {
   const rest = out.replace(PHONE, (run) => {
     const d = digitsOf(run)
     if (digitRuns.has(d)) return ' '
-    const parts = amountsOf(run)
+    const parts = amountsOf(run, lang)
     if (d.length >= 8 && !parts.every(knownAmount)) { bad.push(d); return ' ' }
     return run
   })
-  for (const a of amountsOf(rest)) {
-    if (/^0/.test(a.digits) ? a.digits.length >= 3 && !digitRuns.has(a.digits) : a.value >= 100 && !knownAmount(a)) bad.push(a.digits)
+  for (const a of amountsOf(rest, lang)) {
+    if (/^0/.test(a.digits) ? a.digits.length >= 3 && !digitRuns.has(a.digits) : !(a.value < 100) && !knownAmount(a)) bad.push(a.digits)
   }
   return bad
 }
 /** Null when the translation says nothing its source does not; else what it adds. */
-/** Khmer, Thai, Devanagari and Arabic-Indic digits as ASCII, so a number in another script is read like any other. */
-const asciiDigits = (t: string) => t.replace(/[០-៩๐-๙०-९٠-٩۰-۹]/g, (c) => {
+/**
+ * Khmer, Thai, Devanagari, Arabic-Indic, Lao, Tamil and Burmese digits as ASCII, so a number in another script is read like any other; the
+ * Arabic decimal and thousands marks (٫ ٬) as the dot and comma.
+ */
+const DIGIT_ZEROS = [0x17e0, 0x0e50, 0x0966, 0x0660, 0x06f0, 0x0ed0, 0x0be6, 0x1040, 0x1090]
+const asciiDigits = (t: string) => t.replace(/[\u17e0-\u17e9\u0e50-\u0e59\u0966-\u096f\u0660-\u0669\u06f0-\u06f9\u0ed0-\u0ed9\u0be6-\u0bef\u1040-\u1049\u1090-\u1099]/g, (c) => {
   const cp = c.codePointAt(0)!
-  for (const zero of [0x17e0, 0x0e50, 0x0966, 0x0660, 0x06f0]) if (cp >= zero && cp <= zero + 9) return String(cp - zero)
-  return c
-})
+  return String(cp - DIGIT_ZEROS.find((zero) => cp >= zero && cp <= zero + 9)!)
+}).replace(/\u066b/g, '.').replace(/\u066c/g, ',')
 /**
  * A contact is its address, compared whole, with one exception: "line" is the one messenger name that is also an everyday word, and
  * "제품 라인: iPad" is Korean for "Product line: iPad", not a LINE account (20 good Korean rows refused a day, 2026-11-17). So "line",
@@ -334,8 +367,19 @@ function knownContact(c: string, lower: string): boolean {
   const esc = trimEnd(address).replace(/[.+]/g, '\\$&')
   return new RegExp(String.raw`(?<!\p{L})line(?:\s*id)?\s*[:：]?\s*${esc}(?![a-z0-9_+-]|\.[a-z0-9_])`, 'u').test(lower)
 }
-export function addsToItsSource(src: string, out: string): string | null {
-  const plain = (t: string) => asciiDigits(t.normalize('NFKC'))
+/** In the twelve new languages: the same messenger and the same address in the source, whatever sits between them ("زالو: 0901…" for "Zalo 0901…"). */
+const MESSENGER_THEN_ADDRESS = /^(zalo|wechat|telegram|kakao|whatsapp)\W{0,3}([a-z0-9_.+-]{3,})$/u
+function sameMessenger(c: string, lower: string): boolean {
+  const m = MESSENGER_THEN_ADDRESS.exec(trimEnd(c.toLowerCase()))
+  return !!m && new RegExp(String.raw`${m[1]}\W{0,6}${m[2].replace(/[.+]/g, '\\$&')}(?![a-z0-9_])`, 'u').test(lower)
+}
+export function addsToItsSource(src: string, out: string, target?: string): string | null {
+  // One of the twelve new languages (mt-job-words.ts): its own unit, currency and forbidden words, checked the same way.
+  const lang = isNewListingLang(target) ? target : undefined
+  const plain = (t: string) => {
+    const p = asciiDigits(t.normalize('NFKC'))
+    return lang ? MESSENGERS.reduce((x, [re, name]) => x.replace(re, name), bareLetters(p, lang)) : p
+  }
   // A Latin word written against Thai, Khmer, Chinese or Japanese letters is still a word: "ทำVisaด่วน", "代办visa" and Khmer that had a
   // zero-width space between them ("ធ្វើVisaរហ័ស") say visa. A space between two scripts lets the word checks below see it (Opus, 2026-11-17).
   const apart = (t: string) => t.replace(SCRIPT_SEAM, ' ')
@@ -345,19 +389,28 @@ export function addsToItsSource(src: string, out: string): string | null {
   // stays one: "8，000，000" is eight million, and "8，500，000" for "8.000.000" is refused, not read as 8, 500 and 0 (Opus, 11-17). A group
   // followed by Latin letters is a size ("X526，128GB"). For the numbers only: contacts are compared as written ("Zalo，WhatsApp").
   const wide = (t: string) => plain(t.replace(/，(?!\d{3}(?![\d\p{Script=Latin}]))/gu, ', '))
-  if (newNumbers(wide(src), wide(out)).length) return 'a number its source does not have'
+  if (newNumbers(wide(src), wide(out), lang).length) return 'a number its source does not have'
   const lower = s.toLowerCase()
-  if ((o.match(CONTACT) ?? []).some((c) => !knownContact(c, lower))) return 'a contact its source does not have'
+  if ((o.match(CONTACT) ?? []).some((c) => !knownContact(c, lower) && !(lang && sameMessenger(c, lower)))) return 'a contact its source does not have'
   // By kind: a source that sells e-visas (eno.vn's e-Visa aisle, the owner's exception) may say "visa" in any number of ways; a source with
   // none of a kind gets none of it.
   // A price stays in its currency: dong is eno.vn's own and may always be named; another currency only if the source names it.
-  for (const [, re] of FOREIGN_CURRENCIES) if (re.test(o) && !re.test(s)) return 'a currency its source does not have'
+  if (lang) {
+    for (const { kind, re } of NEW_CURRENCIES[lang]) {
+      const named = re.some((r) => r.test(s)) || FOREIGN_CURRENCIES.some(([k, r]) => k === kind && r.test(s))
+      if (!named && re.some((r) => r.test(o))) return 'a currency its source does not have'
+    }
+  } else for (const [, re] of FOREIGN_CURRENCIES) if (re.test(o) && !re.test(s)) return 'a currency its source does not have'
   // A source with none of a kind gets none of it. The card brand is neither side's visa wording (CARD).
-  const so = o.replace(CARD, ' '), ss = s.replace(CARD, ' ')
+  const so = (lang ? o.replace(NEW_CARD, ' ') : o).replace(CARD, ' '), ss = s.replace(CARD, ' ')
   for (const [kind, re] of VISA_FAMILIES) {
     const said = kind === 'itinerary' && JOURNEY.test(ss) ? so.replace(HANH_TRINH, ' ') : so
     if (!re.test(said) || re.test(ss)) continue
     return 'visa, itinerary or PayPal wording its source does not have'
+  }
+  for (const [kind, re] of lang ? NEW_FORBIDDEN[lang] : []) {
+    const said = kind === 'permit' ? PERMIT_SOURCE : kind === 'register' ? [REGISTER_SOURCE, ...PERMIT_SOURCE] : VISA_FAMILIES.filter(([k]) => k === kind).map(([, r]) => r)
+    if (re.test(so) && !re.test(ss) && !said.some((r) => r.test(ss))) return 'visa, itinerary or PayPal wording its source does not have'
   }
   return null
 }
@@ -419,6 +472,8 @@ function englishWithVietnameseNames(text: string): boolean {
   const marked = words.filter((w) => VI_DIACRITIC.test(w))
   return marked.length * 5 < words.length && marked.every((w) => /^\p{Lu}/u.test(w) && !VI_LISTING_WORDS.has(w.toLowerCase()))
 }
+
+const lettersAndDigits = (t: string) => t.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 
 /** Every word of the source (two or more, of two letters or more) is in the translation as written: it was copied, whatever was added. */
 function copiesEveryWord(src: string, out: string): boolean {
@@ -489,17 +544,25 @@ function withoutCopiedCodes(src: string, out: string): string {
  * between two Khmer words). Every other language and every other invisible character is refused as before.
  */
 const ZWSP = /\u200b/g
+/** Written without spaces between words, with U+200B where one may break: the new Lao and Burmese rows are handled as Khmer's are. */
+const NO_SPACES: ReadonlySet<string> = new Set(['km', 'lo', 'my'])
+/** Arabic and Hebrew answers may carry the plain direction marks (LRM, RLM, ALM) around a number: taken out, never written. The ones that REORDER text are refused. */
+const DIRECTION_MARKS = /[\u200e\u200f\u061c]/g
 export function tidied(value: unknown, target: Lang): unknown {
-  return target === 'km' && typeof value === 'string' ? value.replace(ZWSP, '') : value
+  if (typeof value !== 'string') return value
+  if (NO_SPACES.has(target)) return value.replace(ZWSP, '')
+  return target === 'ar' || target === 'he' ? value.replace(DIRECTION_MARKS, '') : value
 }
 
 /** Why a translation is refused, or null. Checked here whatever Reach checked (the header). A caller stores `tidied(value)`, never the value as sent. */
 export function refusal(src: string, value: unknown, target: AnyLanguage): string | null {
   if (typeof value !== 'string') return 'not text'
   // Khmer, Lao and Burmese write no spaces between words and often mark the breaks with U+200B: not an injected character there.
-  if ((target === 'km' || target === 'lo' || target === 'my') && value.includes('\u200b')) return refusal(src, value.replace(ZWSP, ''), target) ?? refusal(src, value.replace(ZWSP, ' '), target)
-  const v = value.trim()
+  if (NO_SPACES.has(target) && value.includes('\u200b')) return refusal(src, value.replace(ZWSP, ''), target) ?? refusal(src, value.replace(ZWSP, ' '), target)
+  const v = (target === 'ar' || target === 'he' ? value.replace(DIRECTION_MARKS, '') : value).trim()
   if (!v) return 'empty'
+  const own = isNewListingLang(target) && writtenIn(src, target)
+  if (own && v === src.trim()) return null
   if (v.length > src.length * 3 + 200) return 'too long'
   if (src.length > 80 && v.length < src.length * 0.15) return 'too short'
   if (/<unk>|```/.test(v)) return 'model artefact'
@@ -507,11 +570,16 @@ export function refusal(src: string, value: unknown, target: AnyLanguage): strin
   // below ("Pay\u200bPal").
   if (v.includes('\u0000')) return 'control characters'
   if (/[\u00ad\u200b-\u200f\u2060-\u2064\ufeff]/.test(v) && !/[\u00ad\u200b-\u200f\u2060-\u2064\ufeff]/.test(src)) return 'invisible characters'
-  const adds = addsToItsSource(src, v)
+  // A character that turns the reading order round can show a phone number backwards.
+  if (isNewListingLang(target) && /[\u202a-\u202e\u2066-\u2069]/.test(v) && !/[\u202a-\u202e\u2066-\u2069]/.test(src)) return 'invisible characters'
+  const adds = addsToItsSource(src, v, target)
   if (adds) return adds
   // Haiku's own note on Japanese room codes: "1LDKではなく1ベッドルームのアパート" ("a 1-bedroom, not a 1LDK") for "1-bedroom apartment", in 7
   // of 90 short Japanese titles re-translated on 2026-11-14 (none of the 24,543 rows written that morning).
   if (target === 'ja' && /(?:LDK|DK|ワンルーム)(?:ではなく|じゃなく)/.test(v) && !/ldk/i.test(src)) return 'a note its source does not have'
+  // Both write Han characters: a Simplified row is not a Traditional one, nor the reverse. Before the names: a short Chinese title has no spaces
+  // and looks like one.
+  if ((target === 'zh-Hant' || target === 'zh-Hans') && otherChinese(src, v, target)) return 'not in the target script'
   // A name reads the same in every language, scripts included (the prompt keeps names as written): written as it is, done.
   if (v === src.trim() && nameLike(v)) return null
   // English already: an English text that names Vietnamese streets ("Studio of 20 m² on Bạch Đằng, Tan Hoa Ward") is asked for in
@@ -539,6 +607,13 @@ export function refusal(src: string, value: unknown, target: AnyLanguage): strin
     return 'returned untranslated'
   }
   if (target === 'en' && readsAsVietnamese(v)) return 'still Vietnamese'
+  // The new languages in Latin letters have no script to check: the source sent back with other capitals or punctuation, Vietnamese or English
+  // passed off as the translation (mt-job-words.ts wrongLanguage).
+  if (isNewListingLang(target) && NEW_LATIN.has(target)) {
+    if (!own && lettersAndDigits(v) === lettersAndDigits(src) && !nameLike(src.trim())) return 'returned untranslated'
+    const wrong = wrongLanguage(src, v, target)
+    if (wrong) return wrong
+  }
   // Vietnamese marks most words; a long answer with almost none is English (or the source) sent back. Brand names may fill the rest
   // ("Giáo viên Toán — Nord Anglia Education").
   if (target === 'vi' && letters(v).length > 30 && vietnameseWordShare(v) < 0.1) return 'not Vietnamese'
@@ -569,7 +644,7 @@ export async function mtWrite(input: MtRowIn[]): Promise<MtWriteResult> {
     const s = /^[0-9a-f]{40}$/.test(hash) ? map.get(hash) : undefined
     if (!s) { rejected.push({ hash: hash.slice(0, 40), target: target.slice(0, 8), why: 'not a live listing text' }); continue }
     // A language the text needs (done or not: writing a done row again is the job redoing it, which only it can ask for).
-    if (!(LANGS as string[]).includes(target) || !targetsFor(s.text, s.twinAll).includes(target as Lang)) {
+    if (!(LANGS as string[]).includes(target) || !neededLangs(s).includes(target as Lang)) {
       rejected.push({ hash, target: target.slice(0, 8), why: 'not a language this text needs' }); continue
     }
     const why = refusal(s.text, r.value, target as Lang)
