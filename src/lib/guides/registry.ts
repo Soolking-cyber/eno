@@ -198,6 +198,10 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'thue-nha-nguyen-can-biet-thu-o-viet-nam', lang: 'vi', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '7694b561420c0c38', pair: 'house-or-villa-for-rent-in-vietnam' },
   { slug: 'facebook-marketplace-alternatives-vietnam', lang: 'en', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '19f569fcf9cb0c2f', pair: 'thay-the-facebook-marketplace-o-viet-nam' },
   { slug: 'dang-tin-rao-vat-mien-phi', lang: 'vi', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '7acd4a632df75b87' },
+  { slug: 'olx-carousell-vietnam', lang: 'en', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: 'db6e0597190cb951', pair: 'olx-carousell-o-viet-nam' },
+  { slug: 'olx-carousell-o-viet-nam', lang: 'vi', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: 'f3ebd256c7fa02d4', pair: 'olx-carousell-vietnam' },
+  { slug: 'can-ho-dich-vu-hay-can-ho-thuong-tphcm', lang: 'vi', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: '0a4540a24e1a632e', pair: 'serviced-apartment-vs-apartment-ho-chi-minh-city' },
+  { slug: 'serviced-apartment-vs-apartment-ho-chi-minh-city', lang: 'en', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: '5bc3dcc440cafa4f', pair: 'can-ho-dich-vu-hay-can-ho-thuong-tphcm' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

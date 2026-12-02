@@ -1,0 +1,549 @@
+{
+  "slug": "serviced-apartment-vs-apartment-ho-chi-minh-city",
+  "title": "Serviced apartments in Ho Chi Minh City vs regular (2026)",
+  "description": "Serviced or regular apartment in Ho Chi Minh City: what each includes, studio to 3-bedroom rents by district from eno.vn's Rent Index, and contract checks.",
+  "h1": "Serviced apartment or regular apartment in Ho Chi Minh City: costs, what is included, studio to 3-bedroom",
+  "eyebrow": "Renting in Saigon",
+  "intro": "As of December 2026, a serviced apartment in Ho Chi Minh City bundles furniture, cleaning, internet and often utilities into one monthly price on flexible terms; a regular apartment means a longer lease, a deposit and your own bills. On 1 December 2026, eno.vn's Rent Index put the city-wide median asking rent for a two-bedroom at more than six times a studio's. Serviced suits a first month or a short posting; a regular lease suits staying put for a year.",
+  "keyPoints": [
+    "A serviced apartment is a furnished flat let and run by an operator, such as a hotel-style brand or a building's own management, with housekeeping and services built into the rent. Somerset Ho Chi Minh City, for example, cleans **three times a week for long-stay guests**.",
+    "On 1 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) put city-wide median asking rents at {{vnd:4000000}} for a studio, {{vnd:15000000}} for a one-bedroom, {{vnd:25500000}} for a two-bedroom and {{vnd:54100000}} for three or more bedrooms.",
+    "The Rent Index does not report serviced apartments separately: on 1 December 2026 it counted serviced and mini apartments in their bedroom band, alongside regular apartments.",
+    "In a regular apartment you pay electricity on EVN's five-tier household tariff, in force since 1 November 2026, and a landlord who collects it for you may not charge more than the bill.",
+    "Under Vietnam's 2023 Housing Law a lease must be in writing but need not be notarised. Get inclusions, notice periods and deposit terms written into it either way."
+  ],
+  "sections": [
+    {
+      "id": "serviced-vs-regular-apartment-hcm",
+      "title": "What is the difference between a serviced apartment and a regular apartment in HCM?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A serviced apartment comes with the services: it is furnished, cleaned on a schedule and run by an operator who also handles internet and building matters, all in one monthly price. In a regular apartment (a **chung cư** flat let by its owner) you get the home, and you deal with bills, cleaning and repairs yourself, usually on a longer lease with a deposit."
+        },
+        {
+          "type": "p",
+          "text": "The operator can be an international brand or a local company that runs a building. As an example from the provider itself, [Somerset Ho Chi Minh City](https://www.discoverasr.com/en/somerset-serviced-residence/vietnam/somerset-ho-chi-minh-city) lists one- to three-bedroom apartments with a fully equipped kitchen, a washer and dryer in each apartment, complimentary wireless internet, 24-hour reception and security. Its FAQ says housekeeping is daily for short-stay guests and three times a week for long-stay guests, except Sundays and public holidays."
+        },
+        {
+          "type": "table",
+          "caption": "Serviced apartment vs regular apartment in Ho Chi Minh City: what usually differs (check every item for the home you are offered)",
+          "headers": [
+            "Item",
+            "Serviced apartment",
+            "Regular apartment"
+          ],
+          "rows": [
+            [
+              "Furniture",
+              "Fully furnished, kitchen equipped",
+              "Furnished, part-furnished or empty, depending on the owner"
+            ],
+            [
+              "Cleaning",
+              "On a schedule set by the operator",
+              "Your own job, or a cleaner you hire"
+            ],
+            [
+              "Internet",
+              "Usually included",
+              "Usually your contract with a provider, or the owner's line"
+            ],
+            [
+              "Electricity and water",
+              "Often included, but some operators bill them separately on long stays",
+              "You pay, on the meter or through the owner"
+            ],
+            [
+              "Lease length",
+              "Flexible, from short stays up",
+              "Usually longer, with a notice period"
+            ],
+            [
+              "Deposit",
+              "Varies by operator: ask",
+              "Usually required"
+            ],
+            [
+              "Who you deal with",
+              "A front desk or building manager",
+              "The owner or their agent"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In practice the line blurs. Many owners in central buildings advertise a flat as \"serviced\" because a cleaner comes weekly, and some mini-apartment buildings include internet and cleaning in the rent. Judge the home by what the contract says it includes, not by the label on the listing."
+        }
+      ]
+    },
+    {
+      "id": "how-much-is-an-apartment-in-hcm",
+      "title": "How much is a studio, 1, 2 or 3-bedroom apartment in HCM?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On 1 December 2026, eno.vn's Rent Index put the city-wide median asking rent at {{vnd:4000000}} a month for a studio and {{vnd:54100000}} a month for three or more bedrooms. These are asking prices for homes listed on eno.vn, not signed leases, so the rent you agree is often lower."
+        },
+        {
+          "type": "table",
+          "caption": "Median monthly asking rent in Ho Chi Minh City by size, eno.vn Rent Index snapshot of 1 December 2026 (middle half = 25th to 75th percentile)",
+          "headers": [
+            "Size",
+            "Median asking rent",
+            "Middle half of asking rents",
+            "Listings behind the figure"
+          ],
+          "rows": [
+            [
+              "Studio",
+              "{{vnd:4000000}}",
+              "{{vnd:2900000-5300000}}",
+              "1,977"
+            ],
+            [
+              "1 bedroom",
+              "{{vnd:15000000}}",
+              "{{vnd:8700000-24000000}}",
+              "343"
+            ],
+            [
+              "2 bedrooms",
+              "{{vnd:25500000}}",
+              "{{vnd:17500000-35000000}}",
+              "497"
+            ],
+            [
+              "3 or more bedrooms",
+              "{{vnd:54100000}}",
+              "{{vnd:38400000-79600000}}",
+              "268"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "How much is a serviced apartment in Ho Chi Minh City?"
+        },
+        {
+          "type": "p",
+          "text": "The Rent Index cannot tell you on its own. Its 1 December 2026 snapshot counted serviced and mini apartments in their bedroom band together with regular apartments, so the figures above mix the two. For a serviced apartment, get the operator's written monthly price for your dates and set it against a regular rent plus the bills and cleaning you would pay yourself."
+        },
+        {
+          "type": "p",
+          "text": "For the market as a whole, Báo Pháp Luật reported on 14 July 2026, citing Avison Young, that Ho Chi Minh City had just over 3,000 Grade A and B serviced apartments in the second quarter of 2026. According to the same report, occupancy was about 80% for Grade A and about 75% for Grade B, with no new supply that quarter."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Why the jump from studio to one-bedroom?",
+          "text": "The bands hold different stock. On 1 December 2026 the index counted as a studio any apartment listed as Studio, or as a duplex with one bedroom, and those listings far outnumbered the one-bedrooms. The [index page](/hcmc-rent-index) explains how each band is counted, and figures from before its 21 October 2026 studio change are not comparable."
+        }
+      ]
+    },
+    {
+      "id": "rents-by-district-tp-hcm",
+      "title": "Which districts in tp HCM cost what?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On 1 December 2026, District 2 (Thu Duc), Thu Duc City as a whole and District 1 had the highest one-bedroom median asking rents on eno.vn's Rent Index. Go Vap had the lowest of the districts with a one-bedroom figure, ahead of Tan Binh and Phu Nhuan. Since July 2025 official addresses use new ward names, but listings and the index still use the old district names below."
+        },
+        {
+          "type": "table",
+          "caption": "Median monthly asking rent by district and size, eno.vn Rent Index snapshot of 1 December 2026 (a dash means fewer than 10 listings, so no median; the Thu Duc City row also counts the former District 2 and District 9 homes listed in their own rows)",
+          "headers": [
+            "District",
+            "Studio",
+            "1 bedroom",
+            "2 bedrooms",
+            "3+ bedrooms"
+          ],
+          "rows": [
+            [
+              "Thu Duc City (incl. former D2 and D9)",
+              "{{vnd:3500000}}",
+              "{{vnd:24400000}}",
+              "{{vnd:28300000}}",
+              "{{vnd:55000000}}"
+            ],
+            [
+              "District 1",
+              "{{vnd:5800000}}",
+              "{{vnd:23000000}}",
+              "{{vnd:35600000}}",
+              "{{vnd:64500000}}"
+            ],
+            [
+              "District 2 (Thu Duc)",
+              "—",
+              "{{vnd:24900000}}",
+              "{{vnd:30000000}}",
+              "{{vnd:56700000}}"
+            ],
+            [
+              "District 3",
+              "{{vnd:6400000}}",
+              "{{vnd:12500000}}",
+              "—",
+              "—"
+            ],
+            [
+              "District 4",
+              "—",
+              "{{vnd:13900000}}",
+              "{{vnd:23000000}}",
+              "—"
+            ],
+            [
+              "District 6",
+              "{{vnd:3500000}}",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "District 7 (Phu My Hung)",
+              "—",
+              "—",
+              "{{vnd:16400000}}",
+              "{{vnd:27500000}}"
+            ],
+            [
+              "District 8",
+              "{{vnd:4700000}}",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "District 9 (Thu Duc)",
+              "—",
+              "—",
+              "{{vnd:14100000}}",
+              "—"
+            ],
+            [
+              "District 10",
+              "{{vnd:6000000}}",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "District 12",
+              "{{vnd:3800000}}",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "Binh Tan",
+              "{{vnd:2400000}}",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "Binh Thanh",
+              "{{vnd:5400000}}",
+              "{{vnd:10500000}}",
+              "{{vnd:23300000}}",
+              "{{vnd:59700000}}"
+            ],
+            [
+              "Go Vap",
+              "{{vnd:4100000}}",
+              "{{vnd:5500000}}",
+              "{{vnd:7000000}}",
+              "—"
+            ],
+            [
+              "Nha Be",
+              "{{vnd:6500000}}",
+              "—",
+              "{{vnd:17100000}}",
+              "—"
+            ],
+            [
+              "Phu Nhuan",
+              "{{vnd:6500000}}",
+              "{{vnd:7500000}}",
+              "{{vnd:9300000}}",
+              "—"
+            ],
+            [
+              "Tan Binh",
+              "{{vnd:5000000}}",
+              "{{vnd:7400000}}",
+              "—",
+              "—"
+            ],
+            [
+              "Tan Phu",
+              "{{vnd:3800000}}",
+              "—",
+              "—",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On 1 December 2026, District 5, District 11, Binh Chanh and Hoc Mon had fewer than 10 listings in every band, so the index gave them no median. Go Vap's one-bedroom median of {{vnd:5500000}} that day rested on 13 listings, against {{vnd:7400000}} in Tan Binh and {{vnd:7500000}} in Phu Nhuan. Thu Duc City's one-bedroom median of {{vnd:24400000}} sat above District 1's {{vnd:23000000}}."
+        },
+        {
+          "type": "p",
+          "text": "A median only reflects what was listed in that district on the day. District 7's three-bedroom median of {{vnd:27500000}} on 1 December 2026 sat below District 1's two-bedroom median, for example, which says as much about the homes on offer as about the area. For what each area is like to live in, see [apartments for rent by district](/guides/apartments-for-rent-ho-chi-minh-city-by-district) and [the districts and their new ward names](/guides/ho-chi-minh-city-districts)."
+        }
+      ]
+    },
+    {
+      "id": "bills-on-a-regular-apartment",
+      "title": "What does a regular apartment cost on top of the rent?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Electricity is the main extra on a regular apartment, and air conditioning drives it. Water, internet, building management fees and cleaning are the others. Which of them the rent already covers is up to the owner, so get it written into the lease."
+        },
+        {
+          "type": "p",
+          "text": "Household electricity has been billed on a five-tier tariff since 1 November 2026, under Decision 2892/QĐ-BCT of the Ministry of Industry and Trade. According to [SGGP](https://www.sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html), as of November 2026 the tiers run from {{vnd:1901}} a kWh at the lowest to {{vnd:3844}} a kWh at the top, before VAT. Each price applies only to the kWh used within its own tier, so a heavy month costs more per unit."
+        },
+        {
+          "type": "h3",
+          "text": "Can the landlord charge more than the electricity bill?"
+        },
+        {
+          "type": "p",
+          "text": "No. Under Circular 60/2025/TT-BCT, a landlord who collects electricity from a tenant who has not signed directly with the supplier may not charge more than the monthly bill the supplier issued, according to [LuatVietnam's summary](https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html). Where the landlord cannot declare how many people live there, the whole meter reading is charged at the tier-3 household price, {{vnd:2894}} a kWh before VAT, according to [Báo Văn hóa](https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html) on 2 November 2026."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Ask for the meter, not a flat fee",
+          "text": "Ask to see the EVN bill or the meter reading each month. A flat \"electricity included up to X\" clause is fine if you know what happens above X: get that written down too."
+        },
+        {
+          "type": "p",
+          "text": "Setting up a regular apartment can also mean buying what the owner did not supply. See [furnishing a home in Vietnam](/furnishing-a-home-in-vietnam) and [apps for cleaning and home services](/guides/home-services-apps-vietnam) if you will need a cleaner."
+        }
+      ]
+    },
+    {
+      "id": "who-each-suits",
+      "title": "Serviced or regular: which suits you?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A serviced apartment suits a short or uncertain stay, or a first month while you learn the city. A regular apartment suits someone staying a year or more in one place who will set up bills and cleaning to save on the monthly cost."
+        },
+        {
+          "type": "table",
+          "caption": "Who each type of apartment in Ho Chi Minh City tends to suit",
+          "headers": [
+            "Situation",
+            "Better fit",
+            "Why"
+          ],
+          "rows": [
+            [
+              "First weeks in the city",
+              "Serviced",
+              "Move in with a bag, no furniture or bills to set up, time to choose a district"
+            ],
+            [
+              "Short posting or contract under a year",
+              "Serviced, or a regular lease with a short notice clause",
+              "Flexibility matters more than the lowest rent"
+            ],
+            [
+              "Family with children",
+              "Either, at 2-3 bedrooms",
+              "Some serviced operators add pools, playgrounds and kids' clubs; a regular 2-3 bedroom gives more space for the money in some districts (see the district table above)"
+            ],
+            [
+              "Tight budget",
+              "Regular studio or 1-bedroom",
+              "On 1 December 2026, studio medians on the index were lowest in Binh Tan, District 6, Thu Duc City, District 12 and Tan Phu, and the one-bedroom median lowest in Go Vap"
+            ],
+            [
+              "Staying a year or more",
+              "Regular",
+              "A deposit and set-up cost are spread over many months"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For families, Somerset Ho Chi Minh City lists three-bedroom apartments of 134-142 square metres for up to six people, with a children's playground, a wading pool and a kids' club on site. Compare that kind of offer with a regular three-bedroom in District 2 (Thu Duc) or District 7 using the district table above. [Moving to Vietnam with a family](/teach-in-vietnam/moving-to-vietnam-with-family-as-a-teacher) covers schools and the rest."
+        }
+      ]
+    },
+    {
+      "id": "contract-checks",
+      "title": "What to check in the contract before you sign",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Get every inclusion, the deposit terms and the notice period in writing before you pay anything. Under the 2023 Housing Law a home lease must be in writing, but it does not have to be notarised unless the parties want it, according to [Thư viện Nhà đất](https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html), citing Articles 163 and 164."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Match the names to the papers",
+              "text": "The person or company on the lease should own the flat or show written authority to let it. Article 163 requires the parties' names and addresses, a description of the home, the price, the payment terms, the lease term, and both sides' rights and duties."
+            },
+            {
+              "title": "List what the rent includes",
+              "text": "Name each item: electricity, water, internet, management fee, cleaning (how often), laundry, parking and tax. In a serviced apartment, ask whether utilities are still included after the first month."
+            },
+            {
+              "title": "Pin down the deposit",
+              "text": "Write down how much it is, what it can be deducted for and when it comes back. [Rental deposits in Vietnam](/rental-deposit-vietnam) covers getting it back."
+            },
+            {
+              "title": "Read the notice and break clauses",
+              "text": "How many days' notice either side must give, what you lose if you leave early, and whether the rent can rise during the term."
+            },
+            {
+              "title": "Record the inventory and condition",
+              "text": "Photograph every room and list the furniture and appliances on the day you move in, signed by both sides."
+            },
+            {
+              "title": "Confirm the tenancy paperwork",
+              "text": "Ask whether the landlord will declare you to the ward police. [Renting an apartment as a foreigner](/renting-an-apartment-vietnam-foreigner) explains it, along with viewings and bills."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Asking prices are not the deal",
+          "text": "Every Rent Index figure here is an asking price. Use the district medians to judge whether an offer is in line, then negotiate, and never send a deposit before you have seen the flat and the signed lease. [What is a lease](/guides/what-is-a-lease) sets out each side's duties."
+        },
+        {
+          "type": "p",
+          "text": "To search homes by size and district, browse [rentals in Ho Chi Minh City](/c/rentals) and message the landlord, agent or partner in eno.vn chat to ask whether a home is still free and what its rent covers."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Renting in Hanoi: see [Hanoi apartment for rent](/guides/renting-an-apartment-in-hanoi).",
+            "Letting out your own flat as a landlord: see [renting to foreigners in Ho Chi Minh City](/guides/renting-to-foreigners-ho-chi-minh-city).",
+            "Short holiday stays of a few nights, which are booked and priced like hotels rather than leased.",
+            "Disputes over a deposit or a broken lease, where a Vietnamese lawyer has the final word."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much is a serviced apartment in Ho Chi Minh City?",
+      "a": "eno.vn's Rent Index does not report serviced apartments in Ho Chi Minh City separately. On 1 December 2026 it counted serviced and mini apartments in their bedroom band, alongside regular apartments. Use the studio to three-bedroom medians in this guide's cost tables as a guide, then get each operator's written monthly price, because cleaning frequency, electricity and tax differ from building to building."
+    },
+    {
+      "q": "What is included in a serviced apartment in HCM?",
+      "a": "A serviced apartment in Ho Chi Minh City usually includes furniture, a fitted kitchen, scheduled cleaning and internet, and often utilities. As an example, Somerset Ho Chi Minh City lists complimentary wireless internet, 24-hour reception and security, a washer and dryer in each apartment, and housekeeping three times a week for long-stay guests. Some operators bill electricity separately on long stays, so ask for the inclusions in writing."
+    },
+    {
+      "q": "Is a serviced apartment or a regular apartment better in Ho Chi Minh City?",
+      "a": "A serviced apartment in Ho Chi Minh City is better for a first month, a short posting or an uncertain stay, because furniture, cleaning and internet come with it. A regular apartment is better for staying a year or more, when the deposit and set-up are spread over many months and you choose your own cleaner and internet plan. Compare the all-in monthly cost of each."
+    },
+    {
+      "q": "Which district in Ho Chi Minh City has the cheapest apartments?",
+      "a": "On 1 December 2026, eno.vn's Rent Index showed the lowest studio median asking rents in Binh Tan, followed by District 6 and Thu Duc City, then District 12 and Tan Phu. Among districts with a one-bedroom figure, Go Vap had the lowest median that day, ahead of Tan Binh and Phu Nhuan. These figures are asking prices for homes listed on eno.vn, and the rent you agree is often lower."
+    },
+    {
+      "q": "Does an apartment lease in tp HCM need to be notarised?",
+      "a": "An apartment lease in Ho Chi Minh City does not have to be notarised. Under Article 164 of Vietnam's 2023 Housing Law, a home lease needs notarisation only if the parties want it. Article 163 requires the lease to be in writing, with the parties' names, a description of the home, the price, the payment terms, the lease term, and both sides' rights and duties."
+    },
+    {
+      "q": "How is electricity charged in a rented apartment in Ho Chi Minh City?",
+      "a": "Electricity in a rented apartment in Ho Chi Minh City is charged on EVN's five-tier household tariff, in force since 1 November 2026, with prices quoted before VAT. Under Circular 60/2025/TT-BCT, a landlord who collects electricity from a tenant may not charge more than the supplier's monthly bill. Where the landlord cannot declare the occupants, all usage is billed at the tier-3 price, according to Báo Văn hóa on 2 November 2026."
+    },
+    {
+      "q": "Do I pay a deposit for a serviced apartment in HCM?",
+      "a": "Whether a serviced apartment in Ho Chi Minh City takes a deposit, and how much, varies by operator, so ask before booking. A regular apartment lease usually requires one. Either way, get the amount, what can be deducted and the date it is returned written into the contract, and photograph the flat's condition on the day you move in."
+    }
+  ],
+  "sources": [
+    {
+      "title": "HCMC Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Somerset Ho Chi Minh City",
+      "publisher": "The Ascott Limited (Discover ASR)",
+      "url": "https://www.discoverasr.com/en/somerset-serviced-residence/vietnam/somerset-ho-chi-minh-city"
+    },
+    {
+      "title": "Chi tiết giá bán lẻ điện áp dụng từ ngày 1-11-2026",
+      "publisher": "Sài Gòn Giải Phóng (SGGP)",
+      "url": "https://www.sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html"
+    },
+    {
+      "title": "Giá điện giảm, người thuê trọ có được giảm tiền điện?",
+      "publisher": "Báo Văn hóa",
+      "url": "https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html"
+    },
+    {
+      "title": "Cách tính tiền điện sinh hoạt của người thuê nhà từ 02/12/2025 thế nào?",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html"
+    },
+    {
+      "title": "Hợp đồng thuê nhà có cần phải công chứng không?",
+      "publisher": "Thư viện Nhà đất",
+      "url": "https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html"
+    },
+    {
+      "title": "Thị trường căn hộ dịch vụ TP.HCM giữ nhịp ổn định, nguồn cung hạng sang chờ bứt phá từ năm 2028",
+      "publisher": "Báo Pháp Luật Việt Nam",
+      "url": "https://doanhnhan.baophapluat.vn/thi-truong-can-ho-dich-vu-tp-hcm-giu-nhip-on-dinh-nguon-cung-hang-sang-cho-but-pha-tu-nam-2028.html"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "moving-to-vietnam-with-family-as-a-teacher"
+  ],
+  "lastChecked": "2026-12-02",
+  "images": {
+    "hero": {
+      "id": "68b4b5bbd7b515a680bd87cbd5845278f69102beee4a79ad18d989a0159e2386",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two apartment cutaways show furnished rooms, service symbols and moving boxes against a tropical city skyline.",
+      "caption": "Serviced and regular apartments in Ho Chi Minh City."
+    },
+    "figures": [
+      {
+        "id": "b2f7db7fc9e1eb890e88cc503d390ed0b8bffae8b654ea8d6d632aab6dc2bb5b",
+        "w": 1448,
+        "h": 1086,
+        "after": "bills-on-a-regular-apartment",
+        "alt": "An apartment is linked to symbols of a key, deposit coins, electricity, water and internet.",
+        "caption": "Deposits and separate bills are part of planning a regular apartment rental."
+      },
+      {
+        "id": "dca6805f8634ae5b06ec2b7d106c91646656fe457aca673825fd88ed2de6cd0e",
+        "w": 1448,
+        "h": 1086,
+        "after": "who-each-suits",
+        "alt": "A branching path leads to a furnished room with a suitcase and a living room with moving boxes and a key.",
+        "caption": "Choose a rental type with your length of stay in mind."
+      }
+    ]
+  }
+}

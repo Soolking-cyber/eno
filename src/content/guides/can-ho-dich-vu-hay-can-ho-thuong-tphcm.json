@@ -1,0 +1,544 @@
+{
+  "slug": "can-ho-dich-vu-hay-can-ho-thuong-tphcm",
+  "title": "Căn hộ dịch vụ TP.HCM hay căn hộ thường: giá, bao gồm gì",
+  "description": "Căn hộ dịch vụ hay căn hộ thường ở TP.HCM: mỗi loại gồm những gì, giá thuê studio đến 3 phòng ngủ theo quận từ Rent Index của eno.vn, và cần xem gì trong hợp đồng.",
+  "h1": "Căn hộ dịch vụ hay căn hộ thường ở TP.HCM: chi phí, giá đã gồm gì, từ studio đến 3 phòng ngủ",
+  "eyebrow": "Thuê nhà ở Sài Gòn",
+  "intro": "Căn hộ dịch vụ ở TP.HCM gộp nội thất, dọn phòng, internet và thường cả điện nước vào một giá thuê tháng, cho thuê ngắn hạn được; căn hộ thường cần hợp đồng dài hơn, tiền cọc và tự trả hóa đơn. Ngày 1/12/2026, Rent Index của eno.vn ghi nhận giá chào thuê trung vị căn 2 phòng ngủ cao gấp hơn sáu lần căn studio. Ở tháng đầu hoặc ở ngắn thì căn hộ dịch vụ hợp hơn; định ở một năm thì nên thuê căn hộ thường.",
+  "keyPoints": [
+    "Căn hộ dịch vụ là căn hộ đã có đủ nội thất, do một đơn vị vận hành cho thuê và quản lý, có thể là thương hiệu kiểu khách sạn hoặc ban quản lý tòa nhà. Dọn phòng và dịch vụ đã tính vào giá thuê. Ví dụ, Somerset Ho Chi Minh City dọn phòng **ba lần mỗi tuần cho khách ở dài hạn**.",
+    "Ngày 1/12/2026, [Rent Index của eno.vn](/hcmc-rent-index) ghi nhận giá chào thuê trung vị toàn thành phố: studio {{vnd:4000000}}, 1 phòng ngủ {{vnd:15000000}}, 2 phòng ngủ {{vnd:25500000}}, từ 3 phòng ngủ trở lên {{vnd:54100000}} một tháng.",
+    "Rent Index không tách riêng căn hộ dịch vụ. Trong snapshot ngày 1/12/2026, căn hộ dịch vụ và căn hộ mini được xếp vào nhóm theo số phòng ngủ, tính chung với căn hộ thường.",
+    "Ở căn hộ thường, bạn trả tiền điện theo biểu giá sinh hoạt 5 bậc của EVN, áp dụng từ 1/11/2026. Chủ nhà thu hộ tiền điện thì không được thu quá số tiền trên hóa đơn.",
+    "Theo Luật Nhà ở 2023, hợp đồng thuê nhà phải lập thành văn bản nhưng không bắt buộc công chứng. Dù có công chứng hay không, hãy ghi rõ vào hợp đồng những gì giá thuê đã gồm, thời hạn báo trước và điều khoản tiền cọc."
+  ],
+  "sections": [
+    {
+      "id": "can-ho-dich-vu-khac-can-ho-thuong-the-nao",
+      "title": "Căn hộ dịch vụ ở HCM khác căn hộ thường thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thuê căn hộ dịch vụ là bạn thuê cả dịch vụ đi kèm. Căn hộ có sẵn nội thất, được dọn theo lịch, internet và các việc của tòa nhà có đơn vị vận hành lo, tất cả tính trong một giá thuê tháng. Căn hộ thường (căn **chung cư** do chủ nhà cho thuê) chỉ có căn nhà. Hóa đơn, dọn dẹp và sửa chữa bạn tự lo, hợp đồng thường dài hơn và phải đặt cọc."
+        },
+        {
+          "type": "p",
+          "text": "Đơn vị vận hành có thể là thương hiệu quốc tế hoặc công ty trong nước quản lý cả một tòa nhà. Lấy ví dụ từ chính trang của một đơn vị: [Somerset Ho Chi Minh City](https://www.discoverasr.com/en/somerset-serviced-residence/vietnam/somerset-ho-chi-minh-city) có căn từ 1 đến 3 phòng ngủ. Mỗi căn có bếp đầy đủ dụng cụ, máy giặt và máy sấy riêng, wifi miễn phí, kèm lễ tân và bảo vệ 24 giờ. Phần hỏi đáp trên trang này ghi rằng khách ở ngắn hạn được dọn phòng hằng ngày, khách ở dài hạn được dọn ba lần mỗi tuần. Chủ nhật và ngày lễ không dọn."
+        },
+        {
+          "type": "table",
+          "caption": "Căn hộ dịch vụ và căn hộ thường ở TP.HCM: những điểm thường khác nhau (hãy kiểm tra từng mục với căn bạn được chào thuê)",
+          "headers": [
+            "Hạng mục",
+            "Căn hộ dịch vụ",
+            "Căn hộ thường"
+          ],
+          "rows": [
+            [
+              "Nội thất",
+              "Đầy đủ, bếp có sẵn dụng cụ",
+              "Đầy đủ, một phần hoặc nhà trống, tùy chủ nhà"
+            ],
+            [
+              "Dọn dẹp",
+              "Theo lịch của đơn vị vận hành",
+              "Tự dọn hoặc thuê người giúp việc"
+            ],
+            [
+              "Internet",
+              "Thường đã gồm trong giá thuê",
+              "Thường tự ký với nhà mạng, hoặc dùng mạng của chủ nhà"
+            ],
+            [
+              "Điện, nước",
+              "Thường đã gồm, nhưng một số nơi tính riêng khi ở dài hạn",
+              "Bạn trả theo đồng hồ, hoặc trả qua chủ nhà"
+            ],
+            [
+              "Thời hạn thuê",
+              "Linh hoạt, thuê ngắn cũng được",
+              "Thường dài hơn, có thời hạn báo trước"
+            ],
+            [
+              "Tiền cọc",
+              "Tùy đơn vị: nên hỏi trước",
+              "Thường phải đặt cọc"
+            ],
+            [
+              "Bạn làm việc với ai",
+              "Lễ tân hoặc ban quản lý tòa nhà",
+              "Chủ nhà hoặc người môi giới"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Thực tế ranh giới giữa hai loại không rõ ràng. Chữ \"dịch vụ\" trên tin đăng không chứng minh dịch vụ nào đi kèm. Hãy đánh giá căn nhà theo những gì hợp đồng ghi là đã bao gồm, đừng dựa vào cái tên trên tin đăng."
+        }
+      ]
+    },
+    {
+      "id": "gia-thue-can-ho-hcm-studio-den-3-phong-ngu",
+      "title": "Thuê căn hộ studio, 1, 2, 3 phòng ngủ ở HCM giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 1/12/2026, Rent Index của eno.vn ghi nhận giá chào thuê trung vị toàn TP.HCM là {{vnd:4000000}} một tháng cho căn studio và {{vnd:54100000}} một tháng cho căn từ 3 phòng ngủ trở lên. Đây là giá chủ nhà đăng cho các căn có tin trên eno.vn, không phải giá trên hợp đồng đã ký, nên giá chốt thường thấp hơn."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào thuê trung vị mỗi tháng ở TP.HCM theo loại căn, Rent Index của eno.vn, snapshot ngày 1/12/2026 (nửa giữa = từ phân vị 25 đến phân vị 75)",
+          "headers": [
+            "Loại căn",
+            "Giá trung vị",
+            "Nửa giữa của giá chào thuê",
+            "Số tin đăng"
+          ],
+          "rows": [
+            [
+              "Studio",
+              "{{vnd:4000000}}",
+              "{{vnd:2900000-5300000}}",
+              "1.977"
+            ],
+            [
+              "1 phòng ngủ",
+              "{{vnd:15000000}}",
+              "{{vnd:8700000-24000000}}",
+              "343"
+            ],
+            [
+              "2 phòng ngủ",
+              "{{vnd:25500000}}",
+              "{{vnd:17500000-35000000}}",
+              "497"
+            ],
+            [
+              "Từ 3 phòng ngủ",
+              "{{vnd:54100000}}",
+              "{{vnd:38400000-79600000}}",
+              "268"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Căn hộ dịch vụ TP.HCM giá bao nhiêu một tháng?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ nhìn Rent Index thì không biết được. Snapshot ngày 1/12/2026 xếp căn hộ dịch vụ và căn hộ mini vào nhóm theo số phòng ngủ, tính chung với căn hộ thường, nên các con số ở bảng trên là giá của cả hai loại. Với căn hộ dịch vụ, hãy xin đơn vị vận hành báo giá tháng bằng văn bản cho đúng thời gian bạn ở. Sau đó so với tiền thuê căn hộ thường cộng hóa đơn và tiền dọn dẹp mà bạn sẽ tự trả."
+        },
+        {
+          "type": "p",
+          "text": "Về toàn thị trường, Báo Pháp Luật Việt Nam ngày 14/7/2026 dẫn báo cáo của Avison Young cho biết trong quý 2/2026, TP.HCM có khoảng 3.000 căn hộ dịch vụ hạng A và B. Theo bài báo này, công suất thuê khoảng 80% ở hạng A và khoảng 75% ở hạng B. Quý đó không có nguồn cung mới."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Vì sao giá nhảy mạnh từ studio lên 1 phòng ngủ?",
+          "text": "Hai nhóm này gồm những loại căn khác nhau. Ngày 1/12/2026, chỉ số xếp vào nhóm studio mọi căn đăng là Studio hoặc duplex 1 phòng ngủ, và số tin loại này nhiều hơn hẳn số tin căn 1 phòng ngủ. [Trang chỉ số](/hcmc-rent-index) giải thích cách tính từng nhóm. Số liệu trước khi tách nhóm studio ngày 21/10/2026 không so sánh được với số liệu sau đó."
+        }
+      ]
+    },
+    {
+      "id": "gia-thue-theo-quan-tp-hcm",
+      "title": "Tp HCM quận nào thuê căn hộ đắt, quận nào rẻ?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 1/12/2026, Rent Index của eno.vn ghi nhận Quận 2 (Thủ Đức), toàn TP Thủ Đức và Quận 1 có giá chào thuê trung vị căn 1 phòng ngủ cao nhất. Cùng ngày đó, giá trung vị căn 1 phòng ngủ của toàn TP Thủ Đức là {{vnd:24400000}}, cao hơn Quận 1 ({{vnd:23000000}}). Bình Tân có giá trung vị căn studio thấp nhất. Gò Vấp có giá trung vị căn 1 phòng ngủ thấp nhất, {{vnd:5500000}}, tính từ 13 tin đăng. Từ tháng 7/2025, địa chỉ chính thức dùng tên phường mới, nhưng tin đăng và chỉ số vẫn dùng tên quận cũ như dưới đây."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào thuê trung vị mỗi tháng theo quận và loại căn, Rent Index của eno.vn, snapshot ngày 1/12/2026; các dòng Quận 6, Quận 8, Quận 9, Quận 12, Bình Tân, Nhà Bè và Tân Phú theo snapshot ngày 2/12/2026 (dấu gạch: dưới 10 tin đăng nên không có trung vị; TP Thủ Đức tính chung cả Quận 2 và Quận 9)",
+          "headers": [
+            "Quận",
+            "Studio",
+            "1 phòng ngủ",
+            "2 phòng ngủ",
+            "Từ 3 phòng ngủ"
+          ],
+          "rows": [
+            [
+              "Quận 1",
+              "{{vnd:5800000}}",
+              "{{vnd:23000000}}",
+              "{{vnd:35600000}}",
+              "{{vnd:64500000}}"
+            ],
+            [
+              "Quận 2 (Thủ Đức)",
+              "—",
+              "{{vnd:24900000}}",
+              "{{vnd:30000000}}",
+              "{{vnd:56700000}}"
+            ],
+            [
+              "Quận 9 (Thủ Đức)",
+              "—",
+              "—",
+              "{{vnd:14100000}}",
+              "—"
+            ],
+            [
+              "TP Thủ Đức (toàn bộ)",
+              "{{vnd:3500000}}",
+              "{{vnd:24400000}}",
+              "{{vnd:28300000}}",
+              "{{vnd:55000000}}"
+            ],
+            [
+              "Quận 3",
+              "{{vnd:6400000}}",
+              "{{vnd:12500000}}",
+              "—",
+              "—"
+            ],
+            [
+              "Quận 4",
+              "—",
+              "{{vnd:13900000}}",
+              "{{vnd:23000000}}",
+              "—"
+            ],
+            [
+              "Quận 6",
+              "{{vnd:3500000}}",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "Quận 7 (Phú Mỹ Hưng)",
+              "—",
+              "—",
+              "{{vnd:16400000}}",
+              "{{vnd:27500000}}"
+            ],
+            [
+              "Quận 8",
+              "{{vnd:4700000}}",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "Quận 10",
+              "{{vnd:6000000}}",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "Quận 12",
+              "{{vnd:3800000}}",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "Bình Thạnh",
+              "{{vnd:5400000}}",
+              "{{vnd:10500000}}",
+              "{{vnd:23300000}}",
+              "{{vnd:59700000}}"
+            ],
+            [
+              "Phú Nhuận",
+              "{{vnd:6500000}}",
+              "{{vnd:7500000}}",
+              "{{vnd:9300000}}",
+              "—"
+            ],
+            [
+              "Tân Bình",
+              "{{vnd:5000000}}",
+              "{{vnd:7400000}}",
+              "—",
+              "—"
+            ],
+            [
+              "Gò Vấp",
+              "{{vnd:4100000}}",
+              "{{vnd:5500000}}",
+              "{{vnd:7000000}}",
+              "—"
+            ],
+            [
+              "Bình Tân",
+              "{{vnd:2400000}}",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "Tân Phú",
+              "{{vnd:3800000}}",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "Nhà Bè",
+              "{{vnd:6500000}}",
+              "—",
+              "{{vnd:17100000}}",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Thuê studio giá rẻ ở HCM thì xem quận nào?"
+        },
+        {
+          "type": "p",
+          "text": "Ngày 1/12/2026, Rent Index ghi nhận giá trung vị căn studio ở Bình Tân là {{vnd:2400000}}, thấp nhất trong các quận có số liệu. Quận 6 và TP Thủ Đức (tính cả Quận 2, Quận 9) cùng là {{vnd:3500000}}, Quận 12 và Tân Phú cùng là {{vnd:3800000}}. Gò Vấp có nhiều tin studio nhất trong ngày đó, trung vị {{vnd:4100000}}."
+        },
+        {
+          "type": "p",
+          "text": "Giá trung vị chỉ phản ánh những căn được đăng ở quận đó trong ngày. Ví dụ, ngày 1/12/2026 giá trung vị căn từ 3 phòng ngủ ở Quận 7 là {{vnd:27500000}}, thấp hơn giá trung vị căn 2 phòng ngủ ở Quận 1. Con số này nói lên loại căn đang được chào thuê nhiều không kém gì nói về khu vực. Cũng vậy, giá căn 1 phòng ngủ ở Gò Vấp ngày đó chỉ tính từ 13 tin đăng. Muốn biết sống ở từng khu thế nào, xem [các quận TP.HCM: nên thuê nhà ở đâu](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau), [giá thuê nhà TP.HCM theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan), [thuê căn hộ Quận 1](/huong-dan/quan-1-tphcm-thue-can-ho) và [thuê nhà Quận 7 Phú Mỹ Hưng](/huong-dan/thue-nha-quan-7-phu-my-hung)."
+        }
+      ]
+    },
+    {
+      "id": "chi-phi-ngoai-tien-thue-can-ho-thuong",
+      "title": "Thuê căn hộ thường ở HCM phải trả thêm những gì ngoài tiền thuê?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ở căn hộ thường, khoản phải trả thêm lớn nhất là tiền điện, chủ yếu do máy lạnh. Các khoản khác là nước, internet, phí quản lý và tiền dọn dẹp. Khoản nào đã gồm trong giá thuê là do chủ nhà quyết định, nên phải ghi rõ vào hợp đồng."
+        },
+        {
+          "type": "p",
+          "text": "Từ 1/11/2026, điện sinh hoạt tính theo biểu giá 5 bậc (trước đây 6 bậc), theo Quyết định 2892/QĐ-BCT của Bộ Công Thương. Theo [SGGP](https://www.sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html), tính đến tháng 11/2026 giá thấp nhất là {{vnd:1901}} mỗi kWh và cao nhất là {{vnd:3844}} mỗi kWh, chưa gồm thuế giá trị gia tăng. Mỗi mức giá chỉ áp cho số kWh nằm trong bậc của nó, nên tháng nào dùng nhiều điện thì giá bình quân mỗi kWh cao hơn."
+        },
+        {
+          "type": "h3",
+          "text": "Chủ nhà có được thu tiền điện cao hơn hóa đơn không?"
+        },
+        {
+          "type": "p",
+          "text": "Không. Theo [tóm tắt của LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html) về Thông tư 60/2025/TT-BCT, nếu người thuê không trực tiếp ký hợp đồng mua điện thì tổng tiền điện chủ nhà thu không được vượt quá tiền điện trên hóa đơn hằng tháng của bên bán điện. Bài tóm tắt đó cũng ghi rằng với hợp đồng thuê dưới 12 tháng mà chủ nhà không kê khai được đủ số người sử dụng điện, toàn bộ số điện đo được tính theo giá bậc 2. Đó là bậc 2 của biểu giá 6 bậc cũ (từ 51 đến 100 kWh, {{vnd:2050}} mỗi kWh), không còn áp dụng từ 1/11/2026."
+        },
+        {
+          "type": "p",
+          "text": "Theo [Báo Văn hóa](https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html) ngày 2/11/2026, với biểu giá 5 bậc mới, nếu chủ nhà không kê khai được số người thì toàn bộ số điện đo ở công tơ tổng tính theo giá bậc 3 (từ 201 đến 400 kWh), là {{vnd:2894}} mỗi kWh, chưa gồm thuế giá trị gia tăng."
+        },
+        {
+          "type": "p",
+          "text": "Nếu chủ nhà kê khai số người ở thì cứ 4 người được tính là một định mức hộ. Thuê 1 người được 1/4 định mức, 2 người được 1/2, 3 người được 3/4, cũng theo tóm tắt của LuatVietnam. Khi số người ở thay đổi, chủ nhà phải báo bên bán điện để điều chỉnh định mức."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Đòi xem đồng hồ, đừng nhận giá khoán",
+          "text": "Mỗi tháng, hãy đề nghị xem hóa đơn EVN hoặc chỉ số đồng hồ. Điều khoản kiểu \"đã gồm điện đến mức X\" vẫn chấp nhận được nếu bạn biết vượt mức X thì tính thế nào. Hãy ghi cả điều đó vào hợp đồng."
+        },
+        {
+          "type": "p",
+          "text": "Căn hộ thường có thể chưa có đủ đồ, phải mua thêm. Xem [mua đồ nội thất cũ ở đâu](/huong-dan/mua-do-noi-that-cu-o-dau). Nếu cần người dọn dẹp, xem [app giúp việc và dọn dẹp tại nhà](/huong-dan/app-giup-viec-don-dep-sua-chua-tai-nha)."
+        }
+      ]
+    },
+    {
+      "id": "nen-thue-can-ho-dich-vu-hay-can-ho-thuong",
+      "title": "Nên thuê căn hộ dịch vụ hay căn hộ thường ở HCM?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Căn hộ dịch vụ hợp với người ở ngắn hạn, chưa biết sẽ ở bao lâu, hoặc cần một tháng đầu để làm quen thành phố. Căn hộ thường hợp với người ở một chỗ từ một năm trở lên và chịu tự lo hóa đơn, dọn dẹp để giảm chi phí hằng tháng."
+        },
+        {
+          "type": "table",
+          "caption": "Mỗi loại căn hộ ở TP.HCM thường hợp với ai",
+          "headers": [
+            "Trường hợp",
+            "Nên chọn",
+            "Lý do"
+          ],
+          "rows": [
+            [
+              "Mới chuyển đến TP.HCM vài tuần",
+              "Căn hộ dịch vụ",
+              "Xách vali vào ở, không phải sắm đồ hay đăng ký hóa đơn, có thời gian chọn khu vực"
+            ],
+            [
+              "Công tác ngắn hoặc hợp đồng dưới một năm",
+              "Căn hộ dịch vụ, hoặc căn hộ thường có điều khoản báo trước ngắn",
+              "Sự linh hoạt quan trọng hơn giá thuê thấp nhất"
+            ],
+            [
+              "Gia đình có con nhỏ",
+              "Cả hai, loại 2-3 phòng ngủ",
+              "Một số căn hộ dịch vụ có hồ bơi, sân chơi, câu lạc bộ trẻ em; căn hộ thường 2-3 phòng ngủ ở một số quận rộng hơn với cùng số tiền (xem bảng theo quận ở trên)"
+            ],
+            [
+              "Ngân sách eo hẹp",
+              "Căn hộ thường loại studio hoặc 1 phòng ngủ",
+              "Ngày 1/12/2026, giá trung vị studio thấp nhất ở Bình Tân, tiếp theo là Quận 6 và TP Thủ Đức; giá trung vị 1 phòng ngủ thấp nhất ở Gò Vấp"
+            ],
+            [
+              "Ở từ một năm trở lên",
+              "Căn hộ thường",
+              "Tiền cọc và chi phí sắm sửa được chia ra nhiều tháng"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Lấy ví dụ cho gia đình: Somerset Ho Chi Minh City có căn 3 phòng ngủ rộng 134-142 m², ở tối đa 6 người. Trong khuôn viên có sân chơi trẻ em, hồ bơi cho trẻ em và câu lạc bộ trẻ em. Hãy so một gói như vậy với căn hộ thường 3 phòng ngủ ở Quận 2 (Thủ Đức) hoặc Quận 7 bằng bảng theo quận ở trên. Nếu chọn căn hộ thường, xem thêm [thuê chung cư TP.HCM](/huong-dan/thue-chung-cu-tphcm) và [chuyển nhà trọn gói TP.HCM](/huong-dan/dich-vu-chuyen-nha-tron-goi-tphcm)."
+        }
+      ]
+    },
+    {
+      "id": "kiem-tra-hop-dong-thue-can-ho",
+      "title": "Hợp đồng thuê căn hộ cần kiểm tra những gì trước khi ký?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trước khi trả bất kỳ khoản tiền nào, hãy yêu cầu ghi bằng văn bản mọi khoản đã gồm trong giá thuê, điều kiện tiền cọc và thời hạn báo trước. Theo Luật Nhà ở 2023, hợp đồng thuê nhà phải lập thành văn bản nhưng không bắt buộc công chứng, trừ khi các bên muốn. Thông tin này theo [Thư viện Nhà đất](https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html), dẫn Điều 163 và 164."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đối chiếu tên trên hợp đồng với giấy tờ",
+              "text": "Người hoặc công ty đứng tên cho thuê phải là chủ căn hộ hoặc có giấy ủy quyền cho thuê. Điều 163 yêu cầu hợp đồng có họ tên và địa chỉ các bên, mô tả căn nhà, giá, phương thức thanh toán, thời điểm bàn giao, thời hạn thuê, quyền và nghĩa vụ của mỗi bên."
+            },
+            {
+              "title": "Liệt kê những gì giá thuê đã gồm",
+              "text": "Ghi từng khoản: điện, nước, internet, phí quản lý, dọn phòng (mấy lần một tuần), giặt ủi, gửi xe và thuế. Với căn hộ dịch vụ, hỏi rõ sau tháng đầu điện nước có còn được tính trong giá không."
+            },
+            {
+              "title": "Chốt điều khoản tiền cọc",
+              "text": "Ghi rõ số tiền cọc, trường hợp nào bị trừ cọc và ngày trả lại cọc. Bài [tiền cọc thuê nhà ở Việt Nam](/rental-deposit-vietnam) (tiếng Anh) hướng dẫn cách lấy lại cọc."
+            },
+            {
+              "title": "Đọc kỹ điều khoản báo trước và chấm dứt sớm",
+              "text": "Mỗi bên phải báo trước bao nhiêu ngày, dọn đi sớm thì mất gì, và trong thời hạn hợp đồng giá thuê có được tăng không."
+            },
+            {
+              "title": "Lập biên bản bàn giao",
+              "text": "Ngày nhận nhà, chụp ảnh từng phòng và lập danh sách đồ đạc, thiết bị kèm tình trạng, có chữ ký của cả hai bên."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Giá chào thuê chưa phải giá chốt",
+          "text": "Mọi con số từ Rent Index trong bài đều là giá chào thuê. Hãy dùng giá trung vị theo quận để xem lời chào có hợp lý không, rồi thương lượng. Đừng chuyển tiền cọc khi chưa xem nhà và chưa có hợp đồng đã ký. Bài [hợp đồng thuê là gì](/huong-dan/hop-dong-thue-la-gi-ben-cho-thue-ben-thue) nêu rõ nghĩa vụ của mỗi bên."
+        },
+        {
+          "type": "p",
+          "text": "Để tìm căn theo loại và theo quận, xem [nhà cho thuê ở TP.HCM](/c/rentals). Sau đó nhắn tin cho chủ nhà, người môi giới hoặc đối tác qua chat trên eno.vn để hỏi căn còn trống không và giá thuê đã gồm những gì."
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Thuê căn hộ ở Hà Nội: xem [thuê căn hộ Hà Nội](/huong-dan/thue-can-ho-o-ha-noi).",
+            "Cho thuê căn hộ của chính bạn: xem [cho người nước ngoài thuê nhà ở TP.HCM](/huong-dan/cho-nguoi-nuoc-ngoai-thue-nha-tphcm).",
+            "Thuê phòng vài đêm khi đi du lịch, vốn được đặt phòng và tính giá như khách sạn chứ không ký hợp đồng thuê.",
+            "Tranh chấp tiền cọc hoặc chấm dứt hợp đồng trước hạn: trường hợp này cần hỏi luật sư."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Căn hộ dịch vụ TP.HCM giá bao nhiêu?",
+      "a": "Rent Index của eno.vn không tách riêng giá căn hộ dịch vụ ở TP.HCM. Snapshot ngày 1/12/2026 xếp căn hộ dịch vụ và căn hộ mini vào nhóm theo số phòng ngủ, tính chung với căn hộ thường. Hãy tham khảo giá trung vị từ studio đến 3 phòng ngủ ở bảng chi phí trong bài, rồi xin từng đơn vị vận hành báo giá tháng bằng văn bản. Số lần dọn phòng, tiền điện và thuế mỗi tòa nhà tính một khác."
+    },
+    {
+      "q": "Căn hộ dịch vụ ở HCM bao gồm những gì?",
+      "a": "Căn hộ dịch vụ ở TP.HCM thường có sẵn nội thất, bếp đủ dụng cụ, được dọn phòng theo lịch, có internet, và thường đã gồm điện nước. Ví dụ, Somerset Ho Chi Minh City có wifi miễn phí, lễ tân và bảo vệ 24 giờ, máy giặt và máy sấy trong từng căn, khách ở dài hạn được dọn phòng ba lần mỗi tuần. Một số nơi tính tiền điện riêng khi ở dài hạn, nên hãy xin danh sách những gì đã gồm bằng văn bản."
+    },
+    {
+      "q": "Nên thuê căn hộ dịch vụ hay chung cư ở tp HCM?",
+      "a": "Căn hộ dịch vụ ở TP.HCM hợp hơn cho tháng đầu mới đến, công tác ngắn hoặc khi chưa biết sẽ ở bao lâu, vì đã có sẵn nội thất, dọn phòng và internet. Căn hộ chung cư thường hợp hơn khi ở từ một năm trở lên. Khi đó tiền cọc và chi phí sắm sửa được chia ra nhiều tháng, bạn cũng tự chọn người dọn dẹp và gói internet. Hãy so tổng chi phí mỗi tháng của hai loại."
+    },
+    {
+      "q": "Thuê căn hộ ở HCM quận nào rẻ nhất?",
+      "a": "Ngày 1/12/2026, Rent Index của eno.vn ghi nhận giá chào thuê trung vị căn studio thấp nhất ở Bình Tân, tiếp theo là Quận 6 và TP Thủ Đức. Giá trung vị căn 1 phòng ngủ thấp nhất là ở Gò Vấp. Quận 2 (Thủ Đức), toàn TP Thủ Đức và Quận 1 có giá trung vị căn 1 phòng ngủ cao nhất trong ngày đó, và TP Thủ Đức cao hơn Quận 1. Các con số này là giá chào thuê của những căn đăng trên eno.vn, giá chốt thường thấp hơn."
+    },
+    {
+      "q": "Hợp đồng thuê căn hộ tp HCM có cần công chứng không?",
+      "a": "Hợp đồng thuê căn hộ ở TP.HCM không bắt buộc công chứng. Theo Điều 164 Luật Nhà ở 2023, hợp đồng thuê nhà chỉ cần công chứng hoặc chứng thực khi các bên muốn. Điều 163 yêu cầu hợp đồng lập thành văn bản, có họ tên và địa chỉ các bên, mô tả căn nhà, giá thuê, phương thức thanh toán, thời hạn thuê, quyền và nghĩa vụ của mỗi bên."
+    },
+    {
+      "q": "Tiền điện căn hộ thuê ở HCM tính thế nào?",
+      "a": "Tiền điện căn hộ thuê ở TP.HCM tính theo biểu giá điện sinh hoạt 5 bậc của EVN, áp dụng từ 1/11/2026. Theo Thông tư 60/2025/TT-BCT, chủ nhà thu hộ không được thu quá hóa đơn hằng tháng của bên bán điện. Theo Báo Văn hóa ngày 2/11/2026, nếu chủ nhà không kê khai được số người ở, toàn bộ số điện tính theo giá bậc 3 của biểu giá mới, chưa gồm thuế giá trị gia tăng. Mức bậc 2 trong một số bài tóm tắt là của biểu giá 6 bậc cũ."
+    },
+    {
+      "q": "Thuê căn hộ dịch vụ ở HCM có phải đặt cọc không?",
+      "a": "Có đặt cọc khi thuê căn hộ dịch vụ ở TP.HCM hay không, và cọc bao nhiêu, là tùy đơn vị vận hành, nên hãy hỏi trước khi đặt. Thuê căn hộ thường thì gần như luôn phải đặt cọc. Dù thuê loại nào, hãy ghi vào hợp đồng số tiền cọc, trường hợp bị trừ cọc và ngày trả lại cọc, rồi chụp ảnh tình trạng căn hộ vào ngày nhận nhà."
+    }
+  ],
+  "sources": [
+    {
+      "title": "HCMC Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Somerset Ho Chi Minh City",
+      "publisher": "The Ascott Limited (Discover ASR)",
+      "url": "https://www.discoverasr.com/en/somerset-serviced-residence/vietnam/somerset-ho-chi-minh-city"
+    },
+    {
+      "title": "Chi tiết giá bán lẻ điện áp dụng từ ngày 1-11-2026",
+      "publisher": "Sài Gòn Giải Phóng (SGGP)",
+      "url": "https://www.sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html"
+    },
+    {
+      "title": "Giá điện giảm, người thuê trọ có được giảm tiền điện?",
+      "publisher": "Báo Văn hóa",
+      "url": "https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html"
+    },
+    {
+      "title": "Cách tính tiền điện sinh hoạt của người thuê nhà từ 02/12/2025 thế nào?",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html"
+    },
+    {
+      "title": "Hợp đồng thuê nhà có cần phải công chứng không?",
+      "publisher": "Thư viện Nhà đất",
+      "url": "https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html"
+    },
+    {
+      "title": "Thị trường căn hộ dịch vụ TP.HCM giữ nhịp ổn định, nguồn cung hạng sang chờ bứt phá từ năm 2028",
+      "publisher": "Báo Pháp Luật Việt Nam",
+      "url": "https://doanhnhan.baophapluat.vn/thi-truong-can-ho-dich-vu-tp-hcm-giu-nhip-on-dinh-nguon-cung-hang-sang-cho-but-pha-tu-nam-2028.html"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-02",
+  "images": {
+    "hero": {
+      "id": "68b4b5bbd7b515a680bd87cbd5845278f69102beee4a79ad18d989a0159e2386",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai căn hộ mở mặt cắt hiện nội thất, biểu tượng dịch vụ và thùng chuyển nhà trước khung cảnh đô thị nhiệt đới.",
+      "caption": "Căn hộ dịch vụ và căn hộ thông thường tại TP.HCM."
+    },
+    "figures": [
+      {
+        "id": "b2f7db7fc9e1eb890e88cc503d390ed0b8bffae8b654ea8d6d632aab6dc2bb5b",
+        "w": 1448,
+        "h": 1086,
+        "after": "chi-phi-ngoai-tien-thue-can-ho-thuong",
+        "alt": "Một căn hộ nối với các biểu tượng chìa khóa, tiền đặt cọc, điện, nước và internet.",
+        "caption": "Cần tính tiền đặt cọc và các hóa đơn riêng khi lên kế hoạch thuê căn hộ thông thường."
+      }
+    ]
+  }
+}
