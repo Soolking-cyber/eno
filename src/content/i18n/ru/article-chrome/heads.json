@@ -1,0 +1,19 @@
+{
+  "source": "c4733d7e8904750c",
+  "strings": {
+    "Ho Chi Minh City Rent Prices by District": "Цены на аренду жилья в Хошимине по районам",
+    "Ho Chi Minh City Rent Prices by District, {month}": "Цены на аренду жилья в Хошимине по районам, {month}",
+    "Median asking rent in Ho Chi Minh City, {day}: {figures} a month. By district, from {count} listings, updated daily.": "Медианная запрашиваемая арендная плата в Хошимине на {day}: {figures} в месяц. По районам, на основе {count} объявлений, обновляется ежедневно.",
+    "Median asking rent by district in Ho Chi Minh City for apartments, houses and rooms, recalculated every day from live listings and free to cite.": "Медианная запрашиваемая арендная плата по районам Хошимина для квартир, домов и комнат: пересчитывается каждый день по актуальным объявлениям, данные можно свободно цитировать.",
+    "1-bedroom {price}": "С 1 спальней {price}",
+    "2-bedroom {price}": "С 2 спальнями {price}",
+    "Green Robusta Coffee Price per kg, Vietnam": "Цена на зелёный кофе робуста за кг, Вьетнам",
+    "Green Robusta Coffee Price per kg, Vietnam ({month})": "Цена на зелёный кофе робуста за кг, Вьетнам ({month})",
+    "eno Trading's wholesale green Robusta listed on {site}, {day}: {low} – {high} per kg, {lowBag} – {highBag} per 60 kg bag. From one bag, by screen grade.": "Оптовая зелёная робуста от eno Trading, размещённая на {site}, на {day}: {low} – {high} за кг, {lowBag} – {highBag} за мешок 60 кг. От одного мешка, по размеру зерна.",
+    "Wholesale green Robusta from Đắk Lắk listed on {site}: prices per kg, per 60 kg bag and per tonne, by screen grade and defect ratio.": "Оптовая зелёная робуста из Даклака, размещённая на {site}: цены за кг, за мешок 60 кг и за тонну, по размеру зерна и доле дефектов.",
+    "{name} in Vietnam | {site}": "{name} во Вьетнаме | {site}",
+    "{name} in Vietnam: live listings with prices, photos and locations on {site}. Filter by area and price.": "{name} во Вьетнаме: актуальные объявления с ценами, фото и локациями на {site}. Фильтруйте по району и цене.",
+    "{name}: {place} | {site}": "{name}: {place} | {site}",
+    "{name}, {place}: live listings with prices, photos and locations on {site}. Filter by price.": "{name}, {place}: актуальные объявления с ценами, фото и локациями на {site}. Фильтруйте по цене."
+  }
+}
