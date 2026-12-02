@@ -110,7 +110,10 @@ describe.skipIf(!pglite)('deadStockWhere — EXECUTED in PGlite', () => {
     await pg.query(`update "Listing" set verified = false where id = 'unverified'`)
     await pg.query(`insert into "_hide_secondhand_20261016" values ('showcase-pool', now())`)
     for (const [t, id] of [['Conversation', 'chat'], ['Order', 'order'], ['Report', 'report'], ['PartnerPurchaseLink', 'purchase-link'], ['TeacherProfile', 'teacher']]) await pg.query(`insert into "${t}" values ($1)`, [id])
+    // a child row that names no listing (Report, Review, TeacherProfile may) must not turn every `not in` into unknown
+    for (const t of ['Conversation', 'Order', 'Report', 'PartnerPurchaseLink', 'TeacherProfile']) await pg.query(`insert into "${t}" values (null)`)
     const w = deadStockWhere(NOW)
+    expect(w.text).not.toMatch(/not exists/) // hashed lists only (see deadStockBase)
     const got = (await pg.query(`select l.id from "Listing" l where ${w.text}`, w.values)).rows.map((r) => r.id).sort()
     expect(got).toEqual(['active-importer-expired', 'edge-gone', 'expired-8d', 'feed-expired', 'hidden-15d', 'stale-8d'])
     // the age-only count (the dry run's ifSeeded) adds exactly the rows whose clock has not run
@@ -150,7 +153,7 @@ describe('purgeDeadStock — the run', () => {
     // ⛔ and the rows are locked by an EARLIER statement, so the delete's snapshot sees every chat committed before the lock
     expect(h.queries.findIndex((q) => /for update/.test(q))).toBeGreaterThanOrEqual(0)
     expect(h.queries.findIndex((q) => /for update/.test(q))).toBeLessThan(h.queries.indexOf(del))
-    expect(del).toMatch(/not exists \(select 1 from "Conversation"/)
+    expect(del).toMatch(/l\.id not in \(select c\."listingId" from "Conversation"/)
   })
 
   it('a batch whose rows all gained a reason to stay ends the run (no spinning on the same ids)', async () => {

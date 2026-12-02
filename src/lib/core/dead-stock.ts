@@ -82,7 +82,9 @@ const daysBefore = (now: Date, days: number) => utc(new Date(now.getTime() - day
 /**
  * Dead now, and nothing keeps it — no age test. Over `"Listing" l`. ⚠️ The active-importer list is an UNCORRELATED array
  * (one scan per statement): as a correlated NOT EXISTS over storefronts of 50k rows it ran past two minutes on production
- * (2026-12-02); as written, 0.9 s for the whole rule.
+ * (2026-12-02). ⚠️ AND EVERY KEEP-LIST IS `NOT IN (…)`, A HASHED SUBPLAN, NEVER A NOT EXISTS ANTI-JOIN: the planner expects ~120
+ * of these rows and finds 130,000, so it chose nested loops over the pool (864 million comparisons, 74 s, the first runs' 500).
+ * Each list drops its NULLs, so `not in` can never turn unknown.
  */
 export function deadStockBase(now: Date): Prisma.Sql {
   const prefixes = DEAD_STOCK_PROTECTED_EXTERNAL_PREFIXES.map((p) => `${p}%`)
@@ -91,17 +93,17 @@ export function deadStockBase(now: Date): Prisma.Sql {
     and l.verified
     and (l.status <> 'hidden' or l."sellerId" <> all(array(select distinct x."sellerId" from "Listing" x where x."externalId" is not null and (x."createdAt" > ${daysBefore(now, DEAD_STOCK.activeImporterDays)} or (x.status = 'active' and x."updatedAt" > ${daysBefore(now, DEAD_STOCK.activeImporterDays)})))))
     and (l."sellerId" = any(${[...DEAD_STOCK_OWNED_FEEDS]}::text[]) and l.status <> 'hidden' or exists (select 1 from "Seller" s where s.id = l."sellerId" and s."ownerId" is null))
-    and not exists (select 1 from ${Prisma.raw(`"${CAP_POOL_TABLE}"`)} h where h.id = l.id)
+    and l.id not in (select h.id from ${Prisma.raw(`"${CAP_POOL_TABLE}"`)} h where h.id is not null)
     and l."sellerId" <> all(${[...DEAD_STOCK_PROTECTED_SELLERS]}::text[])
     and not (l."externalId" like any(${prefixes}::text[]))
     and l."takedownOrderId" is null
     and coalesce(l."complianceStatus", 'clear') = 'clear'
     and l."verificationNotes" is distinct from 'licence:held'
-    and not exists (select 1 from "Conversation" c where c."listingId" = l.id)
-    and not exists (select 1 from "Order" o where o."listingId" = l.id)
-    and not exists (select 1 from "Report" r where r."listingId" = l.id)
-    and not exists (select 1 from "PartnerPurchaseLink" p where p."listingId" = l.id)
-    and not exists (select 1 from "TeacherProfile" t where t."listingId" = l.id)`
+    and l.id not in (select c."listingId" from "Conversation" c where c."listingId" is not null)
+    and l.id not in (select o."listingId" from "Order" o where o."listingId" is not null)
+    and l.id not in (select r."listingId" from "Report" r where r."listingId" is not null)
+    and l.id not in (select p."listingId" from "PartnerPurchaseLink" p where p."listingId" is not null)
+    and l.id not in (select t."listingId" from "TeacherProfile" t where t."listingId" is not null)`
 }
 
 const cutoff = (now: Date) => Prisma.sql`(case when l.status = 'hidden' then ${daysBefore(now, DEAD_STOCK.hiddenDays)} else ${daysBefore(now, DEAD_STOCK.fastDays)} end)`
