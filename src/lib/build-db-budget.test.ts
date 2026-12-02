@@ -12,10 +12,36 @@ describe('a build on a Mac', () => {
   const perWorker = poolConfig({ url: 'postgres://x', build: true, server: false }).max as number
 
   it('is capped on every Mac, with nothing to match first that could miss', () => {
-    expect(config).toMatch(/\.\.\.\(process\.platform === 'darwin' \? \{ cpus: MAC_BUILD_CPUS \} : \{\}\),\n\s+inlineCss/)
+    expect(config).toMatch(/cpus: process\.platform === 'darwin' \? MAC_BUILD_CPUS : Math\.max\(1, Math\.min\(BOX_BUILD_CPUS, availableParallelism\(\) - 1\)\),\n\s+inlineCss/)
   })
 
   it('stays at the measured cost: raising it needs a new measurement, not a passing sum', () => {
     expect(cpus * perWorker).toBeLessThanOrEqual(12)
+  })
+})
+
+/** ⛔ The box builds while it serves: on 2026-12-02 a build took it down to 609 MB available (next.config.ts, Dockerfile, tsconfig.build.json). */
+describe("a build's memory on the box", () => {
+  const read = (f: string) => readFileSync(f, 'utf8')
+  it('page workers stay at the number measured (4 workers, ~5 GB)', () => {
+    expect(Number(read('next.config.ts').match(/BOX_BUILD_CPUS = (\d+)/)?.[1])).toBeLessThanOrEqual(4)
+  })
+
+  it('the heap ceiling holds the type check (2.7 GB) and no more than the box can spare', () => {
+    const heap = Number(read('Dockerfile').match(/^ENV NODE_OPTIONS=--max-old-space-size=(\d+)$/m)?.[1])
+    expect(heap).toBeGreaterThanOrEqual(3072)
+    expect(heap).toBeLessThanOrEqual(4096)
+  })
+
+  it('the build leaves out the test files and nothing else; tsc over tsconfig.json still reads them', () => {
+    const base = JSON.parse(read('tsconfig.json')) as { exclude: string[] }
+    const build = JSON.parse(read('tsconfig.build.json')) as { extends: string; exclude: string[]; include?: string[]; compilerOptions?: object }
+    expect(build.extends).toBe('./tsconfig.json')
+    expect([build.include, build.compilerOptions]).toEqual([undefined, undefined])
+    expect(base.exclude.filter((x) => !build.exclude.includes(x)), 'every base exclude is repeated (an `exclude` replaces the base one)').toEqual([])
+    expect(build.exclude.filter((x) => !base.exclude.includes(x))).toEqual(['**/*.test.ts', '**/*.test.tsx', '**/*.spec.ts', '**/*.spec.tsx', 'e2e', 'src/test', 'src/test-helpers'])
+    expect(base.exclude.some((x) => /test|spec|e2e/.test(x)), 'the whole-project check keeps the tests').toBe(false)
+    expect(read('next.config.ts')).toContain("process.env.NODE_ENV === 'production' ? { tsconfigPath: 'tsconfig.build.json' } : {}")
+    expect(read('.github/workflows/ci.yml')).toMatch(/run: npx tsc --noEmit\n/)
   })
 })

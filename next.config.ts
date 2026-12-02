@@ -1,3 +1,4 @@
+import { availableParallelism } from "node:os";
 import { join } from "node:path";
 import { appRootSegments, markdown404Source } from "./src/lib/root-segments";
 import { TWIN_DENY } from "./src/lib/markdown-twin";
@@ -390,10 +391,16 @@ const STAMPABLE_STATIC =
  * ⛔ A BUILD ON A MAC IS A LOAD ON THE PRODUCTION DATABASE (2026-11-02). The tunnel's 127.0.0.1:5433 is prod Postgres, and each prerender worker holds up to 3
  * connections (db-pool-config.ts): 15 workers on a 16-core Mac = 45, on top of ~60 from live traffic, against a limit of ~97. Past that Postgres REFUSES, and
  * the live apps logged TooManyConnections for a few requests during the builds of that day. Capped, the peak measured 12 and the build took 157 s. Every Mac
- * build, not "when the URL looks like the tunnel": a check that misses a URL form would fail open, in silence. The box's own deploy build keeps its workers
- * (its budget is the note in db-pool-config.ts). ⚠️ PER BUILD: two at once are double, so don't stack them.
+ * build, not "when the URL looks like the tunnel": a check that misses a URL form would fail open, in silence. The box's own deploy build has BOX_BUILD_CPUS
+ * (its connection budget is the note in db-pool-config.ts). ⚠️ PER BUILD: two at once are double, so don't stack them.
  */
 const MAC_BUILD_CPUS = 4
+
+/**
+ * The box builds while it serves: 11 page workers (cores − 1) and the type check took it down to 609 MB available on 2026-12-02. Four workers measured
+ * ~5 GB on a Mac, so the box gets four too, never more than cores − 1. Fewer workers also hold fewer database connections (3 each).
+ */
+const BOX_BUILD_CPUS = 4
 
 const nextConfig: NextConfig = {
   pageExtensions: PAGE_EXTENSIONS,
@@ -458,7 +465,7 @@ const nextConfig: NextConfig = {
   // Cost: +~0.3s FCP on cold Slow-4G (the link round-trip); LCP unchanged and
   // every SUBSEQUENT navigation stops re-downloading the whole stylesheet.
   experimental: {
-    ...(process.platform === 'darwin' ? { cpus: MAC_BUILD_CPUS } : {}),
+    cpus: process.platform === 'darwin' ? MAC_BUILD_CPUS : Math.max(1, Math.min(BOX_BUILD_CPUS, availableParallelism() - 1)),
     inlineCss: false,
     /**
      * ⛔ OFF: OPTIMISTIC ROUTING LEARNS `/[lang]` FROM THE `/vi` PILOT AND THEN CALLS EVERY ONE-SEGMENT PATH THE HOME PAGE.
@@ -974,6 +981,9 @@ const nextConfig: NextConfig = {
     // error instead of silently shipping it; `tsc --noEmit` is kept green so this
     // gate never blocks a legit deploy.
     ignoreBuildErrors: false,
+    // The build loads no test files: Next reads every *.test.* / *.spec.* and then drops their errors, for 1.4 GB (2026-12-02: 4.0 GB → 2.6). They, and the
+    // helpers in e2e, src/test and src/test-helpers, are checked by `npx tsc --noEmit` over tsconfig.json, here and in CI. Production builds only, so the editor and `next dev` keep tsconfig.json.
+    ...(process.env.NODE_ENV === 'production' ? { tsconfigPath: 'tsconfig.build.json' } : {}),
   },
   reactStrictMode: false,
   // iOS Universal Links: the app router ignores dot-folders, so
