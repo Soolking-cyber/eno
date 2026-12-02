@@ -356,9 +356,11 @@ const BOILERPLATE_VI_OPENING = /^\s*(lời bài hát|đánh giá (về|tại)|xe
  */
 const DENSITY: Record<string, number> = {
   'zh-Hans': 0.25,
-  // Staged (2026-12-01): without it, real Traditional Chinese (~0.25) lands under BAND_LOW and is refused as "too short".
-  // Only ever a TARGET (detected text is 'zh'), so it changes no live pair. lo/ta/my/ar/he are set the week each goes live,
-  // MEASURED from its warmed rows (langs.ts checklist): 'ar' is also a detected SOURCE today, so a guess here would move live bands.
+  // Without it, real Traditional Chinese (~0.25) lands under BAND_LOW and is refused as "too short". Only ever a TARGET
+  // (detected text is 'zh'), so it changes no other pair.
+  // ⚠️ lo/ta/my/ar/he HAVE NO ENTRY ON PURPOSE (measured 2026-12-02 over ~4,490 warmed UI rows each, value/English length):
+  // lo median 0.94 (p10 0.72, p90 1.20) · ta 1.29 (1.00–1.67) · my 1.21 (0.95–1.58) · ar 0.90 (0.70–1.18) · he 0.83 (0.65–1.04).
+  // All sit well inside the Latin band (0.45–2.5), and 'ar' is also a detected SOURCE, so an entry would only move live bands.
   'zh-Hant': 0.25,
   ja: 0.35,
   ko: 0.45,

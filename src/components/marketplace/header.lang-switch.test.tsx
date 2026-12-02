@@ -111,8 +111,8 @@ afterEach(() => {
 const langButton = () => document.querySelector<HTMLButtonElement>('[data-header-lang]')!
 
 describe('one tap between the two server-rendered languages', () => {
-  it('the roster still has nine machine-translated languages (the header\'s note counts them)', () => {
-    expect(MT).toHaveLength(9)
+  it('the roster has 21 machine-translated languages since 2026-12-02 (the header\'s note counts them)', () => {
+    expect(MT).toHaveLength(21)
   })
 
   it('on an English page it reads "Tiếng Việt", in Vietnamese (lang="vi")', () => {

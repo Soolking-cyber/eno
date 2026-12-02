@@ -95,11 +95,11 @@ describe('homeTeacherShelf', () => {
     expect(cards.every((c) => typeof c.images[0] === 'string' && c.images[0] !== '')).toBe(true)
   })
 
-  it('a person\'s name is pinned in every language: titleVi for /vi, titleI18n for the ten others — a stored titleVi too', async () => {
+  it('a person\'s name is pinned in every language: titleVi for /vi, titleI18n for every other one — a stored titleVi too', async () => {
     h.rows = [row('t0', { title: 'Jane Doe' }), row('t1', { title: 'Nguyễn Văn An', titleVi: 'Văn An (bản dịch máy)' })]
     const cards = await homeTeacherShelf()
     const others = LANGS.filter((l) => l !== 'vi')
-    expect(others).toHaveLength(10)
+    expect(others).toHaveLength(22)
     expect(cards[0]).toMatchObject({ title: 'Jane Doe', titleVi: 'Jane Doe', titleI18n: Object.fromEntries(others.map((l) => [l, 'Jane Doe'])) })
     // No teacher code writes a titleVi (projection.ts), so a stored one is a bulk translation: the name wins.
     expect(cards[1]).toMatchObject({ title: 'Nguyễn Văn An', titleVi: 'Nguyễn Văn An', titleI18n: Object.fromEntries(others.map((l) => [l, 'Nguyễn Văn An'])) })

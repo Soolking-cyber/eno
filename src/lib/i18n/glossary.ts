@@ -10,6 +10,9 @@ import type { Language } from './langs'
 // The same values are seeded into the Translation DB (scripts/seed-glossary.mjs)
 // so server-embedded paths agree; this client copy guarantees them even if a DB
 // row is later re-translated. Keep the two in sync.
+// ⚠️ THE TWELVE LANGUAGES LIVE SINCE 2026-12-02 ARE HERE ONLY FOR THE SENSE-TAGGED ENTRIES, THE APPLE TITLE AND THE FILTER
+// "Apply": this table ships to every visitor, and all twelve for every term was +7 KB gz on every page. Their other glossary
+// terms are Translation rows only (scripts/glossary-data.json → scripts/seed-glossary.mjs), which is where their UI loads from.
 export const TR_OVERRIDES: Record<string, Partial<Record<Language, string>>> = {
   // A mobile CARRIER's brand (ASIM's "Local", the Services > eSIM carrier chip), not the adjective,
   // which MT renders as ko 지역 / ja 地元 / fr Locale. A name stays a name. Mirrored in glossary-data.json.
@@ -17,10 +20,11 @@ export const TR_OVERRIDES: Record<string, Partial<Record<Language, string>>> = {
   Post: { 'zh-Hans': '发布', ko: '등록', ja: '投稿', ru: 'Разместить', fr: 'Publier' },
   // ⛔ SIGN IN WITH APPLE'S BUTTON TITLE IS APPLE'S OWN STRING, NEVER A MACHINE TRANSLATION (HIG: "use only Sign in
   // with Apple, Sign up with Apple, or Continue with Apple"; App Review judges a custom button by it). These are the
-  // titles Apple's own button shows in each language (the Vietnamese, "Tiếp tục với Apple", is the tr() pair in
+  // titles Apple's own button shows in each language — except km and the twelve live since 2026-12-02, which keep Apple's
+  // English title until each is read off Apple's own button (a near-miss is rejected; the English never is) (the Vietnamese, "Tiếp tục với Apple", is the tr() pair in
   // sign-in-form.tsx). Apple ships no Khmer title, so km keeps the English — pinned, so the engine cannot invent one.
   // Mirrored in scripts/glossary-data.json; i18n/apple-title.test.ts holds the two to each other and to this table.
-  'Continue with Apple': { 'zh-Hans': '通过 Apple 继续', ko: 'Apple로 계속하기', ja: 'Appleで続ける', ru: 'Продолжить с Apple', km: 'Continue with Apple', ms: 'Teruskan dengan Apple', th: 'ดำเนินการต่อด้วย Apple', fr: 'Continuer avec Apple', hi: 'Apple से जारी रखें' },
+  'Continue with Apple': { 'zh-Hans': '通过 Apple 继续', ko: 'Apple로 계속하기', ja: 'Appleで続ける', ru: 'Продолжить с Apple', km: 'Continue with Apple', ms: 'Teruskan dengan Apple', th: 'ดำเนินการต่อด้วย Apple', fr: 'Continuer avec Apple', hi: 'Apple से जारी रखें', 'zh-Hant': 'Continue with Apple', fil: 'Continue with Apple', id: 'Continue with Apple', lo: 'Continue with Apple', de: 'Continue with Apple', pl: 'Continue with Apple', ta: 'Continue with Apple', es: 'Continue with Apple', my: 'Continue with Apple', tr: 'Continue with Apple', ar: 'Continue with Apple', he: 'Continue with Apple' },
   // Saved-listings nav: marketplaces use "favorites", not generic "saved" (Avito
   // Избранное, Leboncoin Favoris, 闲鱼 收藏, Karrot 찜 목록, ジモティー お気に入り).
   Saved: { 'zh-Hans': '收藏', ko: '찜 목록', ja: 'お気に入り', ru: 'Избранное', km: 'បានរក្សាទុក', ms: 'Disimpan', th: 'บันทึกไว้', fr: 'Favoris', hi: 'सेव किए गए' },
@@ -31,17 +35,21 @@ export const TR_OVERRIDES: Record<string, Partial<Record<Language, string>>> = {
   // the first crumb of every Russian breadcrumb. ⚠️ Client-only, and deliberately NOT mirrored into
   // scripts/glossary-data.json: those rows seed the Translation table keyed by the English source, and
   // `Home@page` is not a string anything sends to the translator.
-  'Home@page': { 'zh-Hans': '首页', ko: '홈', ja: 'ホーム', ru: 'Главная', km: 'ទំព័រដើម', ms: 'Laman Utama', th: 'หน้าแรก', fr: 'Accueil', hi: 'होम' },
+  'Home@page': { 'zh-Hans': '首页', ko: '홈', ja: 'ホーム', ru: 'Главная', km: 'ទំព័រដើម', ms: 'Laman Utama', th: 'หน้าแรก', fr: 'Accueil', hi: 'होम', 'zh-Hant': '首頁', fil: 'Home', id: 'Beranda', lo: 'ໜ້າຫຼັກ', de: 'Startseite', pl: 'Strona główna', ta: 'முகப்பு', es: 'Inicio', my: 'ပင်မစာမျက်နှာ', tr: 'Ana sayfa', ar: 'الصفحة الرئيسية', he: 'דף הבית' },
+  // Plain "Apply" is the FILTER SHEET's button (vi "Áp dụng"). The twelve languages live since 2026-12-02 were warmed without
+  // a sense and several read it as applying for a job (de Bewerben, es Postularse), so they are pinned here; the nine older
+  // languages' Translation rows already read "apply these filters". Mirrored in glossary-data.json.
+  Apply: { 'zh-Hant': '套用', fil: 'Ilapat', id: 'Terapkan', lo: 'ນຳໃຊ້', de: 'Anwenden', pl: 'Zastosuj', ta: 'பயன்படுத்து', es: 'Aplicar', my: 'အသုံးပြုရန်', tr: 'Uygula', ar: 'تطبيق', he: 'החל' },
   // "Apply" for a JOB (UI climb batch 95, 2026-11-14): the listing page's pinned bar reads "Apply ↗" beside "Source: <board>"
   // (pdp-action-bar.tsx, `tr('Apply', 'Ứng tuyển', 'job')`). Plain "Apply" is the filter sheet's "apply these filters" (vi
   // "Áp dụng"), which is what machine translation gives the bare word. Client-only like `Home@page`; not yet native-reviewed.
-  'Apply@job': { 'zh-Hans': '申请', ko: '지원하기', ja: '応募する', ru: 'Откликнуться', km: 'ដាក់ពាក្យ', ms: 'Mohon', th: 'สมัคร', fr: 'Postuler', hi: 'आवेदन करें' },
+  'Apply@job': { 'zh-Hans': '申请', ko: '지원하기', ja: '応募する', ru: 'Откликнуться', km: 'ដាក់ពាក្យ', ms: 'Mohon', th: 'สมัคร', fr: 'Postuler', hi: 'आवेदन करें', 'zh-Hant': '應徵', fil: 'Mag-apply', id: 'Lamar', lo: 'ສະໝັກວຽກ', de: 'Bewerben', pl: 'Aplikuj', ta: 'விண்ணப்பிக்கவும்', es: 'Postularse', my: 'လျှောက်ထားရန်', tr: 'Başvur', ar: 'تقدّم', he: 'הגש מועמדות' },
   // "Remove ads" beside every Google ad (owner, 2026-12-01: "should support all our languages"; adsense-slot.tsx LabelRow).
   // `@google-ads`: on a classifieds site "ads" is also the listings, which machine translation may pick. "Preferred source" is
   // Google's own feature name. Client-only like `Home@page`; not yet native-reviewed.
-  'Remove ads@google-ads': { 'zh-Hans': '移除广告', ko: '광고 제거', ja: '広告を非表示', ru: 'Убрать рекламу', km: 'លុបពាណិជ្ជកម្ម', ms: 'Buang iklan', th: 'ลบโฆษณา', fr: 'Supprimer les pubs', hi: 'विज्ञापन हटाएँ' },
-  'Remove ads — prefer eno.vn on Google@google-ads': { 'zh-Hans': '移除广告 — 在 Google 上将 eno.vn 设为首选来源', ko: '광고 제거 — Google에서 eno.vn을 선호 소스로', ja: '広告を非表示 — Google で eno.vn を優先ソースに', ru: 'Убрать рекламу — выбрать eno.vn в Google', km: 'លុបពាណិជ្ជកម្ម — ជ្រើស eno.vn ជាប្រភពអាទិភាពលើ Google', ms: 'Buang iklan — utamakan eno.vn di Google', th: 'ลบโฆษณา — เลือก eno.vn เป็นแหล่งข้อมูลที่ต้องการบน Google', fr: 'Supprimer les pubs — préférer eno.vn sur Google', hi: 'विज्ञापन हटाएँ — Google पर eno.vn को प्राथमिकता दें' },
-  'Ads removed@google-ads': { 'zh-Hans': '已移除广告', ko: '광고가 제거되었습니다', ja: '広告を非表示にしました', ru: 'Реклама убрана', km: 'បានលុបពាណិជ្ជកម្ម', ms: 'Iklan dibuang', th: 'ลบโฆษณาแล้ว', fr: 'Pubs supprimées', hi: 'विज्ञापन हटा दिए गए' },
+  'Remove ads@google-ads': { 'zh-Hans': '移除广告', ko: '광고 제거', ja: '広告を非表示', ru: 'Убрать рекламу', km: 'លុបពាណិជ្ជកម្ម', ms: 'Buang iklan', th: 'ลบโฆษณา', fr: 'Supprimer les pubs', hi: 'विज्ञापन हटाएँ', 'zh-Hant': '移除廣告', fil: 'Alisin ang mga ad', id: 'Hapus iklan', lo: 'ລຶບໂຄສະນາ', de: 'Werbung entfernen', pl: 'Usuń reklamy', ta: 'விளம்பரங்களை நீக்கு', es: 'Quitar publicidad', my: 'ကြော်ငြာ ဖယ်ရှားရန်', tr: 'Reklamları kaldır', ar: 'إزالة الإعلانات', he: 'הסר מודעות' },
+  'Remove ads — prefer eno.vn on Google@google-ads': { 'zh-Hans': '移除广告 — 在 Google 上将 eno.vn 设为首选来源', ko: '광고 제거 — Google에서 eno.vn을 선호 소스로', ja: '広告を非表示 — Google で eno.vn を優先ソースに', ru: 'Убрать рекламу — выбрать eno.vn в Google', km: 'លុបពាណិជ្ជកម្ម — ជ្រើស eno.vn ជាប្រភពអាទិភាពលើ Google', ms: 'Buang iklan — utamakan eno.vn di Google', th: 'ลบโฆษณา — เลือก eno.vn เป็นแหล่งข้อมูลที่ต้องการบน Google', fr: 'Supprimer les pubs — préférer eno.vn sur Google', hi: 'विज्ञापन हटाएँ — Google पर eno.vn को प्राथमिकता दें', 'zh-Hant': '移除廣告 — 在 Google 上將 eno.vn 設為優先來源', fil: 'Alisin ang mga ad — gawing gustong pinagmulan ang eno.vn sa Google', id: 'Hapus iklan — utamakan eno.vn di Google', lo: 'ລຶບໂຄສະນາ — ຕັ້ງ eno.vn ເປັນແຫຼ່ງທີ່ຕ້ອງການໃນ Google', de: 'Werbung entfernen — eno.vn bei Google bevorzugen', pl: 'Usuń reklamy — ustaw eno.vn jako preferowane źródło w Google', ta: 'விளம்பரங்களை நீக்கு — Google இல் eno.vn ஐ விருப்ப மூலமாக அமைக்கவும்', es: 'Quitar publicidad — preferir eno.vn en Google', my: 'ကြော်ငြာ ဖယ်ရှားရန် — Google တွင် eno.vn ကို ဦးစားပေးရန်', tr: 'Reklamları kaldır — Google\'da eno.vn\'i tercih edilen kaynak yap', ar: 'إزالة الإعلانات — تفضيل eno.vn على Google', he: 'הסר מודעות — העדף את eno.vn ב-Google' },
+  'Ads removed@google-ads': { 'zh-Hans': '已移除广告', ko: '광고가 제거되었습니다', ja: '広告を非表示にしました', ru: 'Реклама убрана', km: 'បានលុបពាណិជ្ជកម្ម', ms: 'Iklan dibuang', th: 'ลบโฆษณาแล้ว', fr: 'Pubs supprimées', hi: 'विज्ञापन हटा दिए गए', 'zh-Hant': '已移除廣告', fil: 'Naalis na ang mga ad', id: 'Iklan dihapus', lo: 'ລຶບໂຄສະນາແລ້ວ', de: 'Werbung entfernt', pl: 'Reklamy usunięte', ta: 'விளம்பரங்கள் நீக்கப்பட்டன', es: 'Publicidad quitada', my: 'ကြော်ငြာ ဖယ်ရှားပြီးပါပြီ', tr: 'Reklamlar kaldırıldı', ar: 'تمت إزالة الإعلانات', he: 'המודעות הוסרו' },
   // ── Templates the engine reduced to a bare number (measured 2026-10-05 with numbered placeholders: km
   // "{n} available" → "{n}", "{total} listing." and "{total} listings." → "{total}"). Client-only like
   // `Home@page`: only the client renders these templates in a machine-translated language.

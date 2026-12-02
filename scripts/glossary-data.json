@@ -11,7 +11,19 @@
    "ms": "Kenderaan",
    "th": "ยานพาหนะ",
    "fr": "Véhicules",
-   "hi": "वाहन"
+   "hi": "वाहन",
+   "zh-Hant": "交通工具",
+   "fil": "Sasakyan",
+   "id": "Kendaraan",
+   "lo": "ຍານພາຫະນະ",
+   "de": "Fahrzeuge",
+   "pl": "Pojazdy",
+   "ta": "வாகனங்கள்",
+   "es": "Vehículos",
+   "my": "ယာဉ်များ",
+   "tr": "Araçlar",
+   "ar": "المركبات",
+   "he": "כלי רכב"
   }
  },
  {
@@ -26,7 +38,19 @@
    "ms": "Sewaan",
    "th": "ให้เช่า",
    "fr": "Locations",
-   "hi": "किराये पर"
+   "hi": "किराये पर",
+   "zh-Hant": "租賃",
+   "fil": "Paupahan",
+   "id": "Sewa",
+   "lo": "ການເຊົ່າ",
+   "de": "Mieten",
+   "pl": "Wynajem",
+   "ta": "வாடகை",
+   "es": "Alquileres",
+   "my": "ငှားရမ်းခြင်း",
+   "tr": "Kiralama",
+   "ar": "الإيجارات",
+   "he": "השכרה"
   }
  },
  {
@@ -41,7 +65,19 @@
    "ms": "Hartanah",
    "th": "อสังหาริมทรัพย์",
    "fr": "Immobilier",
-   "hi": "प्रॉपर्टी"
+   "hi": "प्रॉपर्टी",
+   "zh-Hant": "房地產",
+   "fil": "Ari-arian",
+   "id": "Properti",
+   "lo": "ອະສັງຫາລິມະຊັບ",
+   "de": "Immobilien",
+   "pl": "Nieruchomości",
+   "ta": "ரியல் எஸ்டேட்",
+   "es": "Inmuebles",
+   "my": "အိမ်ခြံမြေ",
+   "tr": "Emlak",
+   "ar": "العقارات",
+   "he": "נדל״ן"
   }
  },
  {
@@ -56,7 +92,19 @@
    "ms": "Jualan Pindah",
    "th": "ขายของย้ายบ้าน",
    "fr": "Vide-maison",
-   "hi": "मूविंग सेल"
+   "hi": "मूविंग सेल",
+   "zh-Hant": "搬家出清",
+   "fil": "Benta sa Paglipat",
+   "id": "Obral Pindahan",
+   "lo": "ຂາຍເມື່ອຍ້າຍບ້ານ",
+   "de": "Umzugsverkauf",
+   "pl": "Wyprzedaż przy przeprowadzce",
+   "ta": "இடமாற்ற விற்பனை",
+   "es": "Venta por mudanza",
+   "my": "ပြောင်းရွှေ့ရောင်းချမှု",
+   "tr": "Taşınma satışı",
+   "ar": "بيع عند الانتقال",
+   "he": "מכירת מעבר"
   }
  },
  {
@@ -71,7 +119,19 @@
    "ms": "Perabot & Barangan Rumah",
    "th": "ของใช้ในบ้าน",
    "fr": "Maison",
-   "hi": "घरेलू सामान"
+   "hi": "घरेलू सामान",
+   "zh-Hant": "家居",
+   "fil": "Gamit sa Bahay",
+   "id": "Perabot & Rumah Tangga",
+   "lo": "ເຄື່ອງໃຊ້ໃນບ້ານ",
+   "de": "Haushalt",
+   "pl": "Wyposażenie domu",
+   "ta": "வீட்டுப் பொருட்கள்",
+   "es": "Hogar",
+   "my": "အိမ်သုံးပစ္စည်းများ",
+   "tr": "Ev eşyaları",
+   "ar": "الأثاث والأدوات المنزلية",
+   "he": "ריהוט וכלי בית"
   }
  },
  {
@@ -86,7 +146,19 @@
    "ms": "Elektronik",
    "th": "อิเล็กทรอนิกส์",
    "fr": "Électronique",
-   "hi": "इलेक्ट्रॉनिक्स"
+   "hi": "इलेक्ट्रॉनिक्स",
+   "zh-Hant": "電子產品",
+   "fil": "Electronics",
+   "id": "Elektronik",
+   "lo": "ເອເລັກໂຕຣນິກ",
+   "de": "Elektronik",
+   "pl": "Elektronika",
+   "ta": "மின்னணுவியல்",
+   "es": "Electrónica",
+   "my": "အီလက်ထရောနစ်",
+   "tr": "Elektronik",
+   "ar": "الإلكترونيات",
+   "he": "אלקטרוניקה"
   }
  },
  {
@@ -101,7 +173,19 @@
    "ms": "Fesyen",
    "th": "แฟชั่น",
    "fr": "Mode",
-   "hi": "फ़ैशन"
+   "hi": "फ़ैशन",
+   "zh-Hant": "服飾",
+   "fil": "Fashion",
+   "id": "Fesyen",
+   "lo": "ແຟຊັນ",
+   "de": "Mode",
+   "pl": "Moda",
+   "ta": "ஃபேஷன்",
+   "es": "Moda",
+   "my": "ဖက်ရှင်",
+   "tr": "Moda",
+   "ar": "الأزياء",
+   "he": "אופנה"
   }
  },
  {
@@ -116,7 +200,19 @@
    "ms": "Ibu & Bayi",
    "th": "แม่และเด็ก",
    "fr": "Enfants & bébés",
-   "hi": "बच्चों का सामान"
+   "hi": "बच्चों का सामान",
+   "zh-Hant": "母嬰用品",
+   "fil": "Gamit ng Bata",
+   "id": "Perlengkapan Anak",
+   "lo": "ສິນຄ້າເດັກ",
+   "de": "Babybedarf",
+   "pl": "Artykuły dziecięce",
+   "ta": "குழந்தைகள் பொருட்கள்",
+   "es": "Bebés y niños",
+   "my": "ကလေးပစ္စည်းများ",
+   "tr": "Bebek & Çocuk",
+   "ar": "مستلزمات الأطفال",
+   "he": "מוצרי ילדים"
   }
  },
  {
@@ -131,7 +227,19 @@
    "ms": "Sukan & Hobi",
    "th": "กีฬาและงานอดิเรก",
    "fr": "Loisirs",
-   "hi": "शौक"
+   "hi": "शौक",
+   "zh-Hant": "興趣嗜好",
+   "fil": "Libangan",
+   "id": "Hobi",
+   "lo": "ກິລາ ແລະ ອະດິເລກ",
+   "de": "Hobbys",
+   "pl": "Hobby i sport",
+   "ta": "பொழுதுபோக்கு",
+   "es": "Deportes y hobbies",
+   "my": "ဝါသနာပစ္စည်းများ",
+   "tr": "Hobiler",
+   "ar": "الهوايات",
+   "he": "תחביבים"
   }
  },
  {
@@ -146,7 +254,19 @@
    "ms": "Haiwan Peliharaan",
    "th": "สัตว์เลี้ยง",
    "fr": "Animaux",
-   "hi": "पालतू जानवर"
+   "hi": "पालतू जानवर",
+   "zh-Hant": "寵物",
+   "fil": "Alagang Hayop",
+   "id": "Hewan Peliharaan",
+   "lo": "ສັດລ້ຽງ",
+   "de": "Haustiere",
+   "pl": "Zwierzęta",
+   "ta": "செல்லப்பிராணிகள்",
+   "es": "Mascotas",
+   "my": "တိရစ္ဆာန်အိမ်မွေးများ",
+   "tr": "Evcil hayvanlar",
+   "ar": "الحيوانات الأليفة",
+   "he": "חיות מחמד"
   }
  },
  {
@@ -161,7 +281,19 @@
    "ms": "Kerja Kosong",
    "th": "งาน",
    "fr": "Emploi",
-   "hi": "नौकरियां"
+   "hi": "नौकरियां",
+   "zh-Hant": "職缺",
+   "fil": "Trabaho",
+   "id": "Lowongan",
+   "lo": "ວຽກງານ",
+   "de": "Jobs",
+   "pl": "Praca",
+   "ta": "வேலைகள்",
+   "es": "Empleo",
+   "my": "အလုပ်အကိုင်",
+   "tr": "İş ilanları",
+   "ar": "الوظائف",
+   "he": "משרות"
   }
  },
  {
@@ -176,7 +308,19 @@
    "ms": "Perkhidmatan",
    "th": "บริการ",
    "fr": "Services",
-   "hi": "सेवाएं"
+   "hi": "सेवाएं",
+   "zh-Hant": "生活服務",
+   "fil": "Serbisyo",
+   "id": "Jasa",
+   "lo": "ບໍລິການ",
+   "de": "Dienstleistungen",
+   "pl": "Usługi",
+   "ta": "சேவைகள்",
+   "es": "Servicios",
+   "my": "ဝန်ဆောင်မှုများ",
+   "tr": "Hizmetler",
+   "ar": "الخدمات",
+   "he": "שירותים"
   }
  },
  {
@@ -191,7 +335,19 @@
    "ms": "Komuniti",
    "th": "ชุมชน",
    "fr": "Communauté",
-   "hi": "समुदाय"
+   "hi": "समुदाय",
+   "zh-Hant": "社群",
+   "fil": "Komunidad",
+   "id": "Komunitas",
+   "lo": "ຊຸມຊົນ",
+   "de": "Community",
+   "pl": "Społeczność",
+   "ta": "சமூகம்",
+   "es": "Comunidad",
+   "my": "အသိုင်းအဝိုင်း",
+   "tr": "Topluluk",
+   "ar": "المجتمع",
+   "he": "קהילה"
   }
  },
  {
@@ -206,7 +362,19 @@
    "ms": "Pelancongan",
    "th": "ท่องเที่ยว",
    "fr": "Voyages",
-   "hi": "यात्रा"
+   "hi": "यात्रा",
+   "zh-Hant": "旅遊",
+   "fil": "Paglalakbay",
+   "id": "Perjalanan",
+   "lo": "ທ່ອງທ່ຽວ",
+   "de": "Reisen",
+   "pl": "Podróże",
+   "ta": "பயணம்",
+   "es": "Viajes",
+   "my": "ခရီးသွားလာခြင်း",
+   "tr": "Seyahat",
+   "ar": "السفر",
+   "he": "טיולים ונסיעות"
   }
  },
  {
@@ -221,7 +389,19 @@
    "ms": "Makanan & Minuman",
    "th": "อาหาร",
    "fr": "Alimentation",
-   "hi": "खान-पान"
+   "hi": "खान-पान",
+   "zh-Hant": "食品",
+   "fil": "Pagkain",
+   "id": "Makanan",
+   "lo": "ອາຫານ",
+   "de": "Lebensmittel",
+   "pl": "Żywność",
+   "ta": "உணவு",
+   "es": "Alimentos",
+   "my": "အစားအစာ",
+   "tr": "Gıda",
+   "ar": "الطعام",
+   "he": "מזון"
   }
  },
  {
@@ -236,7 +416,19 @@
    "ms": "Barang Percuma",
    "th": "แจกฟรี",
    "fr": "À donner",
-   "hi": "मुफ़्त"
+   "hi": "मुफ़्त",
+   "zh-Hant": "免費贈送",
+   "fil": "Libreng Ibigay",
+   "id": "Gratis & Bagi-Bagi",
+   "lo": "ຟຣີ & ແຈກຟຣີ",
+   "de": "Zu verschenken",
+   "pl": "Oddam za darmo",
+   "ta": "இலவசம் & அன்பளிப்பு",
+   "es": "Gratis y regalos",
+   "my": "အခမဲ့ပေးမည်များ",
+   "tr": "Ücretsiz & Bedava",
+   "ar": "مجاني وهدايا",
+   "he": "חינם למסירה"
   }
  },
  {
@@ -251,7 +443,19 @@
    "ms": "Dicari",
    "th": "ต้องการซื้อ",
    "fr": "Demandes",
-   "hi": "चाहिए"
+   "hi": "चाहिए",
+   "zh-Hant": "求購",
+   "fil": "Hanap / Bibilhin",
+   "id": "Dicari",
+   "lo": "ຕ້ອງການຊື້ / ຊອກຫາ",
+   "de": "Gesucht",
+   "pl": "Szukam / Kupię",
+   "ta": "தேவை / தேடப்படுகிறது",
+   "es": "Se busca",
+   "my": "လိုချင်သည် / ရှာနေသည်",
+   "tr": "Aranıyor",
+   "ar": "مطلوب",
+   "he": "מבוקש"
   }
  },
  {
@@ -266,7 +470,19 @@
    "ms": "Dilihat baru-baru ini",
    "th": "ดูล่าสุด",
    "fr": "Vus récemment",
-   "hi": "हाल में देखे गए"
+   "hi": "हाल में देखे गए",
+   "zh-Hant": "最近瀏覽",
+   "fil": "Kamakailang tiningnan",
+   "id": "Baru dilihat",
+   "lo": "ເບິ່ງຫຼ້າສຸດ",
+   "de": "Zuletzt angesehen",
+   "pl": "Ostatnio oglądane",
+   "ta": "சமீபத்தில் பார்த்தவை",
+   "es": "Vistos recientemente",
+   "my": "မကြာသေးမီက ကြည့်ထားသည်များ",
+   "tr": "Son görüntülenenler",
+   "ar": "شوهد مؤخرًا",
+   "he": "נצפו לאחרונה"
   }
  },
  {
@@ -281,7 +497,19 @@
    "ms": "Disimpan",
    "th": "บันทึกไว้",
    "fr": "Favoris",
-   "hi": "सेव किए गए"
+   "hi": "सेव किए गए",
+   "zh-Hant": "收藏",
+   "fil": "Na-save",
+   "id": "Disimpan",
+   "lo": "ບັນທຶກໄວ້",
+   "de": "Gespeichert",
+   "pl": "Ulubione",
+   "ta": "சேமித்தவை",
+   "es": "Guardados",
+   "my": "သိမ်းထားသည်များ",
+   "tr": "Favoriler",
+   "ar": "المفضلة",
+   "he": "שמורים"
   }
  },
  {
@@ -296,7 +524,19 @@
    "ms": "Mesej",
    "th": "แชท",
    "fr": "Messages",
-   "hi": "संदेश"
+   "hi": "संदेश",
+   "zh-Hant": "訊息",
+   "fil": "Mensahe",
+   "id": "Pesan",
+   "lo": "ຂໍ້ຄວາມ",
+   "de": "Nachrichten",
+   "pl": "Wiadomości",
+   "ta": "செய்திகள்",
+   "es": "Mensajes",
+   "my": "မက်ဆေ့ချ်များ",
+   "tr": "Mesajlar",
+   "ar": "الرسائل",
+   "he": "הודעות"
   }
  },
  {
@@ -311,7 +551,19 @@
    "ms": "Notifikasi",
    "th": "การแจ้งเตือน",
    "fr": "Notifications",
-   "hi": "सूचनाएं"
+   "hi": "सूचनाएं",
+   "zh-Hant": "通知",
+   "fil": "Notifications",
+   "id": "Notifikasi",
+   "lo": "ການແຈ້ງເຕືອນ",
+   "de": "Benachrichtigungen",
+   "pl": "Powiadomienia",
+   "ta": "அறிவிப்புகள்",
+   "es": "Notificaciones",
+   "my": "အသိပေးချက်များ",
+   "tr": "Bildirimler",
+   "ar": "الإشعارات",
+   "he": "התראות"
   }
  },
  {
@@ -326,7 +578,19 @@
    "ms": "Pasang iklan",
    "th": "ลงประกาศ",
    "fr": "Déposer une annonce",
-   "hi": "विज्ञापन डालें"
+   "hi": "विज्ञापन डालें",
+   "zh-Hant": "發布刊登",
+   "fil": "I-post ang listing",
+   "id": "Pasang iklan",
+   "lo": "ລົງປະກາດ",
+   "de": "Anzeige aufgeben",
+   "pl": "Dodaj ogłoszenie",
+   "ta": "விளம்பரம் வெளியிடு",
+   "es": "Publicar anuncio",
+   "my": "ကြော်ငြာတင်ရန်",
+   "tr": "İlan ver",
+   "ar": "نشر إعلان",
+   "he": "פרסם מודעה"
   }
  },
  {
@@ -341,7 +605,19 @@
    "ms": "Cari",
    "th": "ค้นหา",
    "fr": "Rechercher",
-   "hi": "खोजें"
+   "hi": "खोजें",
+   "zh-Hant": "搜尋",
+   "fil": "Maghanap",
+   "id": "Cari",
+   "lo": "ຄົ້ນຫາ",
+   "de": "Suchen",
+   "pl": "Szukaj",
+   "ta": "தேடு",
+   "es": "Buscar",
+   "my": "ရှာဖွေရန်",
+   "tr": "Ara",
+   "ar": "بحث",
+   "he": "חפש"
   }
  },
  {
@@ -356,7 +632,19 @@
    "ms": "Tapis",
    "th": "ตัวกรอง",
    "fr": "Filtrer",
-   "hi": "फ़िल्टर"
+   "hi": "फ़िल्टर",
+   "zh-Hant": "篩選",
+   "fil": "Filter",
+   "id": "Filter",
+   "lo": "ຕົວກອງ",
+   "de": "Filtern",
+   "pl": "Filtruj",
+   "ta": "வடிகட்டு",
+   "es": "Filtrar",
+   "my": "စစ်ထုတ်ရန်",
+   "tr": "Filtrele",
+   "ar": "تصفية",
+   "he": "סינון"
   }
  },
  {
@@ -371,7 +659,19 @@
    "ms": "Penapis",
    "th": "ตัวกรอง",
    "fr": "Filtres",
-   "hi": "फ़िल्टर"
+   "hi": "फ़िल्टर",
+   "zh-Hant": "篩選",
+   "fil": "Mga Filter",
+   "id": "Filter",
+   "lo": "ຕົວກອງ",
+   "de": "Filter",
+   "pl": "Filtry",
+   "ta": "வடிகட்டிகள்",
+   "es": "Filtros",
+   "my": "စစ်ထုတ်ချက်များ",
+   "tr": "Filtreler",
+   "ar": "عوامل التصفية",
+   "he": "מסננים"
   }
  },
  {
@@ -386,7 +686,19 @@
    "ms": "Harga",
    "th": "ราคา",
    "fr": "Prix",
-   "hi": "कीमत"
+   "hi": "कीमत",
+   "zh-Hant": "價格",
+   "fil": "Presyo",
+   "id": "Harga",
+   "lo": "ລາຄາ",
+   "de": "Preis",
+   "pl": "Cena",
+   "ta": "விலை",
+   "es": "Precio",
+   "my": "စျေးနှုန်း",
+   "tr": "Fiyat",
+   "ar": "السعر",
+   "he": "מחיר"
   }
  },
  {
@@ -401,7 +713,19 @@
    "ms": "Kawasan",
    "th": "พื้นที่",
    "fr": "Localisation",
-   "hi": "क्षेत्र"
+   "hi": "क्षेत्र",
+   "zh-Hant": "地區",
+   "fil": "Lugar",
+   "id": "Wilayah",
+   "lo": "ເຂດ",
+   "de": "Region",
+   "pl": "Okolica",
+   "ta": "பகுதி",
+   "es": "Zona",
+   "my": "ဒေသ",
+   "tr": "Bölge",
+   "ar": "المنطقة",
+   "he": "אזור"
   }
  },
  {
@@ -416,7 +740,19 @@
    "ms": "Terbaru",
    "th": "ใหม่ล่าสุด",
    "fr": "Plus récentes",
-   "hi": "नवीनतम"
+   "hi": "नवीनतम",
+   "zh-Hant": "最新",
+   "fil": "Pinakabago",
+   "id": "Terbaru",
+   "lo": "ໃໝ່ສຸດ",
+   "de": "Neueste",
+   "pl": "Najnowsze",
+   "ta": "புதியவை",
+   "es": "Más recientes",
+   "my": "အသစ်ဆုံး",
+   "tr": "En yeni",
+   "ar": "الأحدث",
+   "he": "החדשים ביותר"
   }
  },
  {
@@ -431,7 +767,19 @@
    "ms": "Popular",
    "th": "ยอดนิยม",
    "fr": "Populaires",
-   "hi": "लोकप्रिय"
+   "hi": "लोकप्रिय",
+   "zh-Hant": "熱門",
+   "fil": "Popular",
+   "id": "Populer",
+   "lo": "ນິຍົມ",
+   "de": "Beliebt",
+   "pl": "Popularne",
+   "ta": "பிரபலமானவை",
+   "es": "Populares",
+   "my": "လူကြိုက်များ",
+   "tr": "Popüler",
+   "ar": "الأكثر طلبًا",
+   "he": "פופולריים"
   }
  },
  {
@@ -446,7 +794,19 @@
    "ms": "Susun",
    "th": "เรียงตาม",
    "fr": "Trier",
-   "hi": "सॉर्ट करें"
+   "hi": "सॉर्ट करें",
+   "zh-Hant": "排序",
+   "fil": "Ayusin",
+   "id": "Urutkan",
+   "lo": "ຈັດລຽງ",
+   "de": "Sortieren",
+   "pl": "Sortuj",
+   "ta": "வரிசைப்படுத்து",
+   "es": "Ordenar",
+   "my": "စီရန်",
+   "tr": "Sırala",
+   "ar": "ترتيب",
+   "he": "מיון"
   }
  },
  {
@@ -461,7 +821,19 @@
    "ms": "Buat tawaran",
    "th": "เสนอราคา",
    "fr": "Faire une offre",
-   "hi": "ऑफ़र भेजें"
+   "hi": "ऑफ़र भेजें",
+   "zh-Hant": "出價",
+   "fil": "Mag-alok ng presyo",
+   "id": "Ajukan penawaran",
+   "lo": "ສະເໜີລາຄາ",
+   "de": "Angebot machen",
+   "pl": "Złóż ofertę",
+   "ta": "விலை முன்மொழி",
+   "es": "Hacer una oferta",
+   "my": "စျေးနှုန်းအဆိုပြုရန်",
+   "tr": "Teklif ver",
+   "ar": "قدّم عرضًا",
+   "he": "הצע מחיר"
   }
  },
  {
@@ -476,7 +848,19 @@
    "ms": "Chat dengan penjual",
    "th": "แชทกับผู้ขาย",
    "fr": "Contacter le vendeur",
-   "hi": "विक्रेता से चैट करें"
+   "hi": "विक्रेता से चैट करें",
+   "zh-Hant": "聯絡賣家",
+   "fil": "Makipag-chat sa nagbebenta",
+   "id": "Chat dengan penjual",
+   "lo": "ແຊັດກັບຜູ້ຂາຍ",
+   "de": "Verkäufer kontaktieren",
+   "pl": "Napisz do sprzedawcy",
+   "ta": "விற்பனையாளருடன் அரட்டை",
+   "es": "Chatear con el vendedor",
+   "my": "ရောင်းသူနှင့် စကားပြောရန်",
+   "tr": "Satıcıyla sohbet et",
+   "ar": "راسل البائع",
+   "he": "שלח הודעה למוכר"
   }
  },
  {
@@ -491,7 +875,19 @@
    "ms": "Tambah ke kegemaran",
    "th": "เพิ่มในรายการโปรด",
    "fr": "Ajouter aux favoris",
-   "hi": "पसंदीदा में जोड़ें"
+   "hi": "पसंदीदा में जोड़ें",
+   "zh-Hant": "加入收藏",
+   "fil": "I-save",
+   "id": "Tambah favorit",
+   "lo": "ເພີ່ມໃນທີ່ມັກ",
+   "de": "Zu Favoriten hinzufügen",
+   "pl": "Dodaj do ulubionych",
+   "ta": "பிடித்தவையில் சேர்",
+   "es": "Añadir a favoritos",
+   "my": "နှစ်သက်သည်များသို့ ထည့်ရန်",
+   "tr": "Favorilere ekle",
+   "ar": "إضافة إلى المفضلة",
+   "he": "הוסף לשמורים"
   }
  },
  {
@@ -506,7 +902,19 @@
    "ms": "Buang dari kegemaran",
    "th": "ลบออกจากรายการโปรด",
    "fr": "Retirer des favoris",
-   "hi": "पसंदीदा से हटाएं"
+   "hi": "पसंदीदा से हटाएं",
+   "zh-Hant": "取消收藏",
+   "fil": "Alisin sa naka-save",
+   "id": "Hapus favorit",
+   "lo": "ລຶບອອກຈາກທີ່ມັກ",
+   "de": "Aus Favoriten entfernen",
+   "pl": "Usuń z ulubionych",
+   "ta": "பிடித்தவையிலிருந்து நீக்கு",
+   "es": "Quitar de favoritos",
+   "my": "နှစ်သက်သည်များမှ ဖယ်ရန်",
+   "tr": "Favorilerden çıkar",
+   "ar": "إزالة من المفضلة",
+   "he": "הסר משמורים"
   }
  },
  {
@@ -521,7 +929,19 @@
    "ms": "Kongsi",
    "th": "แชร์",
    "fr": "Partager",
-   "hi": "शेयर करें"
+   "hi": "शेयर करें",
+   "zh-Hant": "分享",
+   "fil": "I-share",
+   "id": "Bagikan",
+   "lo": "ແບ່ງປັນ",
+   "de": "Teilen",
+   "pl": "Udostępnij",
+   "ta": "பகிர்",
+   "es": "Compartir",
+   "my": "မျှဝေရန်",
+   "tr": "Paylaş",
+   "ar": "مشاركة",
+   "he": "שתף"
   }
  },
  {
@@ -536,7 +956,19 @@
    "ms": "Laporkan",
    "th": "รายงาน",
    "fr": "Signaler",
-   "hi": "रिपोर्ट करें"
+   "hi": "रिपोर्ट करें",
+   "zh-Hant": "檢舉",
+   "fil": "I-report",
+   "id": "Laporkan",
+   "lo": "ລາຍງານ",
+   "de": "Melden",
+   "pl": "Zgłoś",
+   "ta": "புகார் செய்",
+   "es": "Denunciar",
+   "my": "တိုင်ကြားရန်",
+   "tr": "Şikayet et",
+   "ar": "إبلاغ",
+   "he": "דווח"
   }
  },
  {
@@ -551,7 +983,19 @@
    "ms": "Ulasan",
    "th": "รีวิว",
    "fr": "Avis",
-   "hi": "रिव्यू"
+   "hi": "रिव्यू",
+   "zh-Hant": "評價",
+   "fil": "Mga Review",
+   "id": "Ulasan",
+   "lo": "ລີວິວ",
+   "de": "Bewertungen",
+   "pl": "Opinie",
+   "ta": "மதிப்புரைகள்",
+   "es": "Valoraciones",
+   "my": "သုံးသပ်ချက်များ",
+   "tr": "Değerlendirmeler",
+   "ar": "التقييمات",
+   "he": "ביקורות"
   }
  },
  {
@@ -566,7 +1010,19 @@
    "ms": "Ahli sejak",
    "th": "สมาชิกตั้งแต่",
    "fr": "Membre depuis",
-   "hi": "सदस्यता वर्ष"
+   "hi": "सदस्यता वर्ष",
+   "zh-Hant": "加入於",
+   "fil": "Miyembro simula",
+   "id": "Bergabung sejak",
+   "lo": "ເປັນສະມາຊິກຕັ້ງແຕ່",
+   "de": "Mitglied seit",
+   "pl": "Członek od",
+   "ta": "உறுப்பினர் ஆனது",
+   "es": "Miembro desde",
+   "my": "အဖွဲ့ဝင်ဖြစ်သည်မှ",
+   "tr": "Üyelik tarihi",
+   "ar": "عضو منذ",
+   "he": "חבר מאז"
   }
  },
  {
@@ -581,7 +1037,19 @@
    "ms": "Terjual",
    "th": "ขายแล้ว",
    "fr": "Vendu",
-   "hi": "बिक गया"
+   "hi": "बिक गया",
+   "zh-Hant": "已售出",
+   "fil": "Naibenta",
+   "id": "Terjual",
+   "lo": "ຂາຍແລ້ວ",
+   "de": "Verkauft",
+   "pl": "Sprzedane",
+   "ta": "விற்கப்பட்டது",
+   "es": "Vendido",
+   "my": "ရောင်းပြီး",
+   "tr": "Satıldı",
+   "ar": "تم البيع",
+   "he": "נמכר"
   }
  },
  {
@@ -596,7 +1064,19 @@
    "ms": "Untuk disewa",
    "th": "ให้เช่า",
    "fr": "À louer",
-   "hi": "किराये के लिए"
+   "hi": "किराये के लिए",
+   "zh-Hant": "出租",
+   "fil": "Para sa upa",
+   "id": "Disewakan",
+   "lo": "ໃຫ້ເຊົ່າ",
+   "de": "Zu vermieten",
+   "pl": "Do wynajęcia",
+   "ta": "வாடகைக்கு",
+   "es": "En alquiler",
+   "my": "ငှားရန်",
+   "tr": "Kiralık",
+   "ar": "للإيجار",
+   "he": "להשכרה"
   }
  },
  {
@@ -611,7 +1091,19 @@
    "ms": "Untuk dijual",
    "th": "ขาย",
    "fr": "À vendre",
-   "hi": "बिक्री के लिए"
+   "hi": "बिक्री के लिए",
+   "zh-Hant": "出售",
+   "fil": "Ibinebenta",
+   "id": "Dijual",
+   "lo": "ຂາຍ",
+   "de": "Zu verkaufen",
+   "pl": "Na sprzedaż",
+   "ta": "விற்பனைக்கு",
+   "es": "En venta",
+   "my": "ရောင်းရန်",
+   "tr": "Satılık",
+   "ar": "للبيع",
+   "he": "למכירה"
   }
  },
  {
@@ -626,7 +1118,19 @@
    "ms": "Dipercayai",
    "th": "น่าเชื่อถือ",
    "fr": "Fiable",
-   "hi": "विश्वसनीय"
+   "hi": "विश्वसनीय",
+   "zh-Hant": "值得信賴",
+   "fil": "Pinagkakatiwalaan",
+   "id": "Terpercaya",
+   "lo": "ໜ້າເຊື່ອຖື",
+   "de": "Vertrauenswürdig",
+   "pl": "Zaufany",
+   "ta": "நம்பகமானவர்",
+   "es": "De confianza",
+   "my": "ယုံကြည်ရသော",
+   "tr": "Güvenilir",
+   "ar": "موثوق",
+   "he": "מהימן"
   }
  },
  {
@@ -641,7 +1145,19 @@
    "ms": "Local",
    "th": "Local",
    "fr": "Local",
-   "hi": "Local"
+   "hi": "Local",
+   "zh-Hant": "Local",
+   "fil": "Local",
+   "id": "Local",
+   "lo": "Local",
+   "de": "Local",
+   "pl": "Local",
+   "ta": "Local",
+   "es": "Local",
+   "my": "Local",
+   "tr": "Local",
+   "ar": "Local",
+   "he": "Local"
   }
  },
  {
@@ -656,7 +1172,19 @@
    "ms": "Teruskan dengan Apple",
    "th": "ดำเนินการต่อด้วย Apple",
    "fr": "Continuer avec Apple",
-   "hi": "Apple से जारी रखें"
+   "hi": "Apple से जारी रखें",
+   "zh-Hant": "Continue with Apple",
+   "fil": "Continue with Apple",
+   "id": "Continue with Apple",
+   "lo": "Continue with Apple",
+   "de": "Continue with Apple",
+   "pl": "Continue with Apple",
+   "ta": "Continue with Apple",
+   "es": "Continue with Apple",
+   "my": "Continue with Apple",
+   "tr": "Continue with Apple",
+   "ar": "Continue with Apple",
+   "he": "Continue with Apple"
   }
  },
  {
@@ -671,7 +1199,19 @@
    "ms": "Mengajar ganti",
    "th": "สอนแทน",
    "fr": "Remplacements",
-   "hi": "स्थानापन्न कक्षाएँ"
+   "hi": "स्थानापन्न कक्षाएँ",
+   "zh-Hant": "代課",
+   "fil": "Pamalit na Klase",
+   "id": "Mengajar Pengganti",
+   "lo": "ສອນແທນ",
+   "de": "Vertretungen",
+   "pl": "Zastępstwa",
+   "ta": "மாற்று வகுப்புகள்",
+   "es": "Clases de suplencia",
+   "my": "အစားထိုးသင်ကြားခြင်း",
+   "tr": "Vekil dersler",
+   "ar": "الدروس البديلة",
+   "he": "שיעורי החלפה"
   }
  },
  {
@@ -686,7 +1226,19 @@
    "ms": "Boleh mengajar ganti",
    "th": "รับสอนแทน",
    "fr": "Disponible pour des remplacements",
-   "hi": "स्थानापन्न पढ़ाने के लिए उपलब्ध"
+   "hi": "स्थानापन्न पढ़ाने के लिए उपलब्ध",
+   "zh-Hant": "可代課",
+   "fil": "Tumatanggap ng pamalit na klase",
+   "id": "Tersedia untuk mengajar pengganti",
+   "lo": "ຮັບສອນແທນ",
+   "de": "Für Vertretungen verfügbar",
+   "pl": "Dostępny na zastępstwa",
+   "ta": "மாற்று வகுப்புக்கு கிடைக்கும்",
+   "es": "Disponible para suplencias",
+   "my": "အစားထိုးသင်ကြားနိုင်သည်",
+   "tr": "Vekil derse uygun",
+   "ar": "متاح للدروس البديلة",
+   "he": "זמין להחלפות"
   }
  },
  {
@@ -701,7 +1253,19 @@
    "ms": "Boleh mengajar ganti",
    "th": "รับสอนแทน",
    "fr": "Disponible pour des remplacements",
-   "hi": "स्थानापन्न पढ़ाने के लिए उपलब्ध"
+   "hi": "स्थानापन्न पढ़ाने के लिए उपलब्ध",
+   "zh-Hant": "可代課",
+   "fil": "Tumatanggap ng pamalit na klase",
+   "id": "Tersedia untuk mengajar pengganti",
+   "lo": "ຮັບສອນແທນ",
+   "de": "Verfügbar für Vertretungsstunden",
+   "pl": "Dostępny na zastępstwa",
+   "ta": "மாற்று வகுப்புகளுக்கு கிடைக்கும்",
+   "es": "Disponible para dar clases de suplencia",
+   "my": "အစားထိုးသင်ကြားမှု ရနိုင်သည်",
+   "tr": "Vekil ders verebilir",
+   "ar": "متاح للدروس البديلة",
+   "he": "זמין לשיעורי החלפה"
   }
  },
  {
@@ -716,7 +1280,19 @@
    "ms": "Masa lapang untuk mengajar ganti",
    "th": "เวลาว่างสอนแทน",
    "fr": "Créneaux de remplacement",
-   "hi": "स्थानापन्न पढ़ाने का खाली समय"
+   "hi": "स्थानापन्न पढ़ाने का खाली समय",
+   "zh-Hant": "可代課時段",
+   "fil": "Oras para sa pamalit na klase",
+   "id": "Waktu luang untuk mengajar pengganti",
+   "lo": "ເວລາວ່າງສຳລັບສອນແທນ",
+   "de": "Zeiten für Vertretungen",
+   "pl": "Wolne terminy na zastępstwa",
+   "ta": "மாற்று வகுப்புக்கான இலவச நேரம்",
+   "es": "Horario libre para suplencias",
+   "my": "အစားထိုးသင်ကြားနိုင်သော အချိန်",
+   "tr": "Vekil ders için boş saatler",
+   "ar": "أوقات الدروس البديلة",
+   "he": "פנוי להחלפות"
   }
  },
  {
@@ -731,7 +1307,19 @@
    "ms": "Kawasan mengajar ganti",
    "th": "พื้นที่สอนแทน",
    "fr": "Zone de remplacement",
-   "hi": "स्थानापन्न पढ़ाने का क्षेत्र"
+   "hi": "स्थानापन्न पढ़ाने का क्षेत्र",
+   "zh-Hant": "代課區域",
+   "fil": "Lugar ng pamalit na klase",
+   "id": "Area mengajar pengganti",
+   "lo": "ເຂດສອນແທນ",
+   "de": "Gebiet für Vertretungen",
+   "pl": "Obszar zastępstw",
+   "ta": "மாற்று வகுப்புப் பகுதி",
+   "es": "Zona de suplencias",
+   "my": "အစားထိုးသင်ကြားမည့် နယ်ပယ်",
+   "tr": "Vekil ders bölgesi",
+   "ar": "منطقة الدروس البديلة",
+   "he": "אזור להחלפות"
   }
  },
  {
@@ -746,7 +1334,19 @@
    "ms": "Kawasan mengajar ganti",
    "th": "พื้นที่สอนแทน",
    "fr": "Zones de remplacement",
-   "hi": "स्थानापन्न पढ़ाने के क्षेत्र"
+   "hi": "स्थानापन्न पढ़ाने के क्षेत्र",
+   "zh-Hant": "代課區域",
+   "fil": "Mga lugar ng pamalit na klase",
+   "id": "Area mengajar pengganti",
+   "lo": "ເຂດສອນແທນ",
+   "de": "Gebiete für Vertretungen",
+   "pl": "Obszary zastępstw",
+   "ta": "மாற்று வகுப்புப் பகுதிகள்",
+   "es": "Zonas de suplencias",
+   "my": "အစားထိုးသင်ကြားမည့် နယ်ပယ်များ",
+   "tr": "Vekil ders bölgeleri",
+   "ar": "مناطق الدروس البديلة",
+   "he": "אזורים להחלפות"
   }
  },
  {
@@ -761,7 +1361,19 @@
    "ms": "kelas ganti",
    "th": "การสอนแทน",
    "fr": "un remplacement",
-   "hi": "स्थानापन्न कक्षा"
+   "hi": "स्थानापन्न कक्षा",
+   "zh-Hant": "一堂代課",
+   "fil": "isang pamalit na klase",
+   "id": "kelas pengganti",
+   "lo": "ການສອນແທນ",
+   "de": "eine Vertretungsstunde",
+   "pl": "zastępstwo",
+   "ta": "ஒரு மாற்று வகுப்பு",
+   "es": "una clase de suplencia",
+   "my": "အစားထိုးသင်ကြားမှု",
+   "tr": "bir vekil ders",
+   "ar": "درس بديل",
+   "he": "שיעור מחליף"
   }
  },
  {
@@ -776,7 +1388,19 @@
    "ms": "Mengajar ganti dihidupkan",
    "th": "เปิดรับสอนแทนแล้ว",
    "fr": "Remplacements activés",
-   "hi": "स्थानापन्न कक्षाएँ चालू हैं"
+   "hi": "स्थानापन्न कक्षाएँ चालू हैं",
+   "zh-Hant": "已開啟代課",
+   "fil": "Bukas ang pamalit na klase",
+   "id": "Pengganti mengajar aktif",
+   "lo": "ເປີດຮັບສອນແທນແລ້ວ",
+   "de": "Vertretungen aktiviert",
+   "pl": "Zastępstwa włączone",
+   "ta": "மாற்று வகுப்புகள் இயக்கத்தில் உள்ளன",
+   "es": "Suplencias activadas",
+   "my": "အစားထိုးသင်ကြားမှု ဖွင့်ထားသည်",
+   "tr": "Vekil dersler açık",
+   "ar": "الدروس البديلة مفعّلة",
+   "he": "שיעורי החלפה פעילים"
   }
  },
  {
@@ -791,7 +1415,19 @@
    "ms": "Baharu: mengajar ganti",
    "th": "ใหม่: สอนแทน",
    "fr": "Nouveau : les remplacements",
-   "hi": "नया: स्थानापन्न कक्षाएँ"
+   "hi": "नया: स्थानापन्न कक्षाएँ",
+   "zh-Hant": "新功能：代課",
+   "fil": "Bago: pamalit na klase",
+   "id": "Baru: pengganti mengajar",
+   "lo": "ໃໝ່: ສອນແທນ",
+   "de": "Neu: Vertretungen",
+   "pl": "Nowość: zastępstwa",
+   "ta": "புதியது: மாற்று வகுப்புகள்",
+   "es": "Nuevo: clases de suplencia",
+   "my": "အသစ်: အစားထိုးသင်ကြားမှု",
+   "tr": "Yeni: vekil dersler",
+   "ar": "جديد: الدروس البديلة",
+   "he": "חדש: שיעורי החלפה"
   }
  },
  {
@@ -806,7 +1442,19 @@
    "ms": "Sediakan mengajar ganti",
    "th": "ตั้งค่าการสอนแทน",
    "fr": "Configurer les remplacements",
-   "hi": "स्थानापन्न कक्षाएँ सेट करें"
+   "hi": "स्थानापन्न कक्षाएँ सेट करें",
+   "zh-Hant": "設定代課",
+   "fil": "Itakda ang pamalit na klase",
+   "id": "Atur pengganti mengajar",
+   "lo": "ຕັ້ງຄ່າການສອນແທນ",
+   "de": "Vertretungen einrichten",
+   "pl": "Skonfiguruj zastępstwa",
+   "ta": "மாற்று வகுப்புகளை அமைக்கவும்",
+   "es": "Configurar suplencias",
+   "my": "အစားထိုးသင်ကြားမှု စနစ်ထည့်ရန်",
+   "tr": "Vekil dersleri ayarla",
+   "ar": "إعداد الدروس البديلة",
+   "he": "הגדרת שיעורי החלפה"
   }
  },
  {
@@ -821,7 +1469,19 @@
    "ms": "Saya boleh mengajar ganti",
    "th": "ฉันรับสอนแทนได้",
    "fr": "Je peux faire des remplacements",
-   "hi": "मैं स्थानापन्न कक्षाएँ ले सकता/सकती हूँ"
+   "hi": "मैं स्थानापन्न कक्षाएँ ले सकता/सकती हूँ",
+   "zh-Hant": "我可以代課",
+   "fil": "Puwede akong kumuha ng pamalit na klase",
+   "id": "Saya bisa mengajar pengganti",
+   "lo": "ຂ້ອຍຮັບສອນແທນໄດ້",
+   "de": "Ich übernehme Vertretungen",
+   "pl": "Mogę prowadzić zastępstwa",
+   "ta": "நான் மாற்று வகுப்புகள் எடுக்க முடியும்",
+   "es": "Puedo dar clases de suplencia",
+   "my": "ကျွန်ုပ် အစားထိုးသင်ကြားနိုင်ပါသည်",
+   "tr": "Vekil ders verebilirim",
+   "ar": "يمكنني تدريس الدروس البديلة",
+   "he": "אפשר לפנות אליי לשיעורי החלפה"
   }
  },
  {
@@ -836,7 +1496,19 @@
    "ms": "Di mana anda boleh mengajar ganti?",
    "th": "คุณสอนแทนได้ที่ไหนบ้าง?",
    "fr": "Où pouvez-vous faire un remplacement ?",
-   "hi": "आप कहाँ स्थानापन्न कक्षा ले सकते हैं?"
+   "hi": "आप कहाँ स्थानापन्न कक्षा ले सकते हैं?",
+   "zh-Hant": "您可以在哪裡代課？",
+   "fil": "Saan ka puwedeng magturo bilang pamalit?",
+   "id": "Di mana Anda bisa mengajar pengganti?",
+   "lo": "ທ່ານສອນແທນໄດ້ຢູ່ໃສ?",
+   "de": "Wo können Sie eine Vertretung übernehmen?",
+   "pl": "Gdzie możesz prowadzić zastępstwo?",
+   "ta": "நீங்கள் மாற்று வகுப்பு எங்கே எடுக்க முடியும்?",
+   "es": "¿Dónde puedes dar una suplencia?",
+   "my": "အစားထိုးသင်ကြားနိုင်မည့် နေရာ အဘယ်မှာလဲ?",
+   "tr": "Vekil dersi nerede verebilirsiniz?",
+   "ar": "أين يمكنك تدريس درس بديل؟",
+   "he": "היכן ניתן ללמד שיעורי החלפה?"
   }
  },
  {
@@ -851,7 +1523,19 @@
    "ms": "Cari guru ganti",
    "th": "หาครูสอนแทน",
    "fr": "Trouver un professeur remplaçant",
-   "hi": "स्थानापन्न शिक्षक खोजें"
+   "hi": "स्थानापन्न शिक्षक खोजें",
+   "zh-Hant": "尋找代課老師",
+   "fil": "Maghanap ng guro na pamalit",
+   "id": "Cari guru pengganti",
+   "lo": "ຊອກຄູສອນແທນ",
+   "de": "Vertretungslehrkraft finden",
+   "pl": "Znajdź nauczyciela na zastępstwo",
+   "ta": "மாற்று ஆசிரியரைக் கண்டறியவும்",
+   "es": "Buscar profesor suplente",
+   "my": "အစားထိုးဆရာ ရှာရန်",
+   "tr": "Vekil öğretmen bul",
+   "ar": "ابحث عن معلم بديل",
+   "he": "מצא מורה מחליף"
   }
  },
  {
@@ -866,7 +1550,19 @@
    "ms": "Sekolah: cari guru ganti",
    "th": "โรงเรียน: หาครูสอนแทน",
    "fr": "Écoles : trouvez un professeur remplaçant",
-   "hi": "स्कूल: स्थानापन्न शिक्षक खोजें"
+   "hi": "स्कूल: स्थानापन्न शिक्षक खोजें",
+   "zh-Hant": "學校：尋找代課老師",
+   "fil": "Mga paaralan: maghanap ng guro na pamalit",
+   "id": "Sekolah: cari guru pengganti",
+   "lo": "ໂຮງຮຽນ: ຊອກຄູສອນແທນ",
+   "de": "Schulen: Vertretungslehrkraft finden",
+   "pl": "Szkoły: znajdź nauczyciela na zastępstwo",
+   "ta": "பள்ளிகள்: மாற்று ஆசிரியரைக் கண்டறியவும்",
+   "es": "Colegios: buscar profesor suplente",
+   "my": "ကျောင်းများ: အစားထိုးဆရာ ရှာရန်",
+   "tr": "Okullar: vekil öğretmen bulun",
+   "ar": "المدارس: ابحث عن معلم بديل",
+   "he": "בתי ספר: מצאו מורה מחליף"
   }
  },
  {
@@ -881,7 +1577,19 @@
    "ms": "Perlukan guru ganti?",
    "th": "ต้องการครูสอนแทน?",
    "fr": "Besoin d’un remplaçant ?",
-   "hi": "स्थानापन्न शिक्षक चाहिए?"
+   "hi": "स्थानापन्न शिक्षक चाहिए?",
+   "zh-Hant": "需要代課老師？",
+   "fil": "Kailangan ng guro na pamalit?",
+   "id": "Butuh guru pengganti?",
+   "lo": "ຕ້ອງການຄູສອນແທນບໍ?",
+   "de": "Vertretungslehrkraft gesucht?",
+   "pl": "Potrzebujesz nauczyciela na zastępstwo?",
+   "ta": "மாற்று ஆசிரியர் தேவையா?",
+   "es": "¿Necesitas un profesor suplente?",
+   "my": "အစားထိုးဆရာ လိုအပ်ပါသလား?",
+   "tr": "Vekil öğretmene mi ihtiyacınız var?",
+   "ar": "تحتاج معلمًا بديلًا؟",
+   "he": "צריכים מורה מחליף?"
   }
  },
  {
@@ -896,7 +1604,19 @@
    "ms": "Lihat siapa yang lapang",
    "th": "ดูว่าใครว่าง",
    "fr": "Voyez qui est disponible",
-   "hi": "देखें कौन खाली है"
+   "hi": "देखें कौन खाली है",
+   "zh-Hant": "看看誰有空",
+   "fil": "Tingnan kung sino ang available",
+   "id": "Lihat siapa yang luang",
+   "lo": "ເບິ່ງວ່າໃຜວ່າງ",
+   "de": "Verfügbarkeit ansehen",
+   "pl": "Zobacz, kto jest wolny",
+   "ta": "யார் இலவசம் என்று பார்க்கவும்",
+   "es": "Ver quién está disponible",
+   "my": "အားနေသူများ ကြည့်ရန်",
+   "tr": "Kimin boş olduğuna bakın",
+   "ar": "اطّلع على المتاحين",
+   "he": "ראו מי פנוי"
   }
  },
  {
@@ -911,7 +1631,235 @@
    "ms": "Tawarkan mengajar ganti — percuma",
    "th": "รับสอนแทน — ฟรี",
    "fr": "Proposer des remplacements — gratuit",
-   "hi": "स्थानापन्न कक्षाएँ दें — मुफ़्त"
+   "hi": "स्थानापन्न कक्षाएँ दें — मुफ़्त",
+   "zh-Hant": "提供代課——免費",
+   "fil": "Mag-alok ng pamalit na klase — libre",
+   "id": "Tawarkan pengganti mengajar — gratis",
+   "lo": "ຮັບສອນແທນ — ຟຣີ",
+   "de": "Vertretungen anbieten — kostenlos",
+   "pl": "Oferuj zastępstwa — za darmo",
+   "ta": "மாற்று வகுப்புகள் வழங்கு — இலவசம்",
+   "es": "Ofrecer suplencias — gratis",
+   "my": "အစားထိုးသင်ကြားမှု ပေးရန် — အခမဲ့",
+   "tr": "Vekil ders ver — ücretsiz",
+   "ar": "قدّم دروسًا بديلة — مجانًا",
+   "he": "הצעת שיעורי החלפה — בחינם"
+  }
+ },
+ {
+  "en": "Post",
+  "context": "glossary term, sense as TR_OVERRIDES in src/lib/i18n/glossary.ts",
+  "translations": {
+   "zh-Hant": "發布",
+   "fil": "I-post",
+   "id": "Pasang",
+   "lo": "ລົງ",
+   "de": "Veröffentlichen",
+   "pl": "Publikuj",
+   "ta": "வெளியிடு",
+   "es": "Publicar",
+   "my": "တင်ရန်",
+   "tr": "Yayınla",
+   "ar": "نشر",
+   "he": "פרסם"
+  }
+ },
+ {
+  "en": "{n} available",
+  "context": "count template; sense as TR_OVERRIDES in src/lib/i18n/glossary.ts",
+  "translations": {
+   "zh-Hant": "{n} 可用",
+   "fil": "{n} ang available",
+   "id": "{n} tersedia",
+   "lo": "ມີ {n}",
+   "de": "{n} verfügbar",
+   "pl": "{n} dostępnych",
+   "ta": "{n} கிடைக்கிறது",
+   "es": "{n} disponibles",
+   "my": "{n} ရနိုင်သည်",
+   "tr": "{n} mevcut",
+   "ar": "{n} متاح",
+   "he": "{n} זמינים"
+  }
+ },
+ {
+  "en": "{label}, {badgeLabel} new",
+  "context": "glossary term, sense as TR_OVERRIDES in src/lib/i18n/glossary.ts",
+  "translations": {
+   "zh-Hant": "{label}、{badgeLabel} 新",
+   "fil": "{label}, {badgeLabel} bago",
+   "id": "{label}, {badgeLabel} baru",
+   "lo": "{label}, {badgeLabel} ໃໝ່",
+   "de": "{label}, {badgeLabel} neu",
+   "pl": "{label}, {badgeLabel} – nowe",
+   "ta": "{label}, {badgeLabel} புதியது",
+   "es": "{label}, {badgeLabel} nuevo",
+   "my": "{label}၊ {badgeLabel} အသစ်",
+   "tr": "{label}, {badgeLabel} yeni",
+   "ar": "{label}، {badgeLabel} جديد",
+   "he": "{label}, {badgeLabel} חדש"
+  }
+ },
+ {
+  "en": "{n} contacted",
+  "context": "glossary term, sense as TR_OVERRIDES in src/lib/i18n/glossary.ts",
+  "translations": {
+   "zh-Hant": "{n} 人已聯繫",
+   "fil": "{n} ang nakipag-ugnayan",
+   "id": "{n} orang menghubungi",
+   "lo": "ຕິດຕໍ່ແລ້ວ {n} ຄົນ",
+   "de": "{n} Kontaktanfragen",
+   "pl": "Skontaktowało się: {n}",
+   "ta": "{n} பேர் தொடர்பு கொண்டனர்",
+   "es": "{n} contactos",
+   "my": "{n} ဦး ဆက်သွယ်ပြီး",
+   "tr": "{n} kişi iletişime geçti",
+   "ar": "{n} تواصلوا",
+   "he": "{n} יצרו קשר"
+  }
+ },
+ {
+  "en": "{size} files ready",
+  "context": "glossary term, sense as TR_OVERRIDES in src/lib/i18n/glossary.ts",
+  "translations": {
+   "zh-Hant": "{size} 個檔案已就緒",
+   "fil": "{size} na file ang handa",
+   "id": "{size} file siap",
+   "lo": "ໄຟລ໌ {size} ພ້ອມແລ້ວ",
+   "de": "{size} Dateien bereit",
+   "pl": "Gotowe pliki: {size}",
+   "ta": "{size} கோப்புகள் தயார்",
+   "es": "{size} archivos listos",
+   "my": "ဖိုင် {size} အသင့်ဖြစ်ပြီ",
+   "tr": "{size} dosya hazır",
+   "ar": "{size} ملف جاهز",
+   "he": "{size} קבצים מוכנים"
+  }
+ },
+ {
+  "en": "· {days} day left",
+  "context": "glossary term, sense as TR_OVERRIDES in src/lib/i18n/glossary.ts",
+  "translations": {
+   "zh-Hant": "· 剩餘 {days} 天",
+   "fil": "· {days} araw na lang",
+   "id": "· sisa {days} hari",
+   "lo": "· ເຫຼືອ {days} ມື້",
+   "de": "· noch {days} Tag",
+   "pl": "· Pozostało {days} d.",
+   "ta": "· {days} நாள் மீதம்",
+   "es": "· {days} día restante",
+   "my": "· ကျန်ရှိ {days} ရက်",
+   "tr": "· {days} gün kaldı",
+   "ar": "· الأيام المتبقية: {days}",
+   "he": "· נותר {days} יום"
+  }
+ },
+ {
+  "en": "· {days} days left",
+  "context": "glossary term, sense as TR_OVERRIDES in src/lib/i18n/glossary.ts",
+  "translations": {
+   "zh-Hant": "· 剩餘 {days} 天",
+   "fil": "· {days} araw na lang",
+   "id": "· sisa {days} hari",
+   "lo": "· ເຫຼືອ {days} ມື້",
+   "de": "· noch {days} Tage",
+   "pl": "· Pozostało {days} d.",
+   "ta": "· {days} நாட்கள் மீதம்",
+   "es": "· {days} días restantes",
+   "my": "· ကျန်ရှိ {days} ရက်",
+   "tr": "· {days} gün kaldı",
+   "ar": "· الأيام المتبقية: {days}",
+   "he": "· נותרו {days} ימים"
+  }
+ },
+ {
+  "en": "{length} replies",
+  "context": "glossary term, sense as TR_OVERRIDES in src/lib/i18n/glossary.ts",
+  "translations": {
+   "zh-Hant": "{length} 則回覆",
+   "fil": "{length} na sagot",
+   "id": "{length} balasan",
+   "lo": "{length} ຄຳຕອບ",
+   "de": "{length} Antworten",
+   "pl": "{length} odpowiedzi",
+   "ta": "{length} பதில்கள்",
+   "es": "{length} respuestas",
+   "my": "{length} ပြန်စာ",
+   "tr": "{length} yanıt",
+   "ar": "{length} رد",
+   "he": "{length} תגובות"
+  }
+ },
+ {
+  "en": "{label} — step {n} of {total}",
+  "context": "glossary term, sense as TR_OVERRIDES in src/lib/i18n/glossary.ts",
+  "translations": {
+   "zh-Hant": "{label} — 第 {n} 步，共 {total} 步",
+   "fil": "{label} — hakbang {n} ng {total}",
+   "id": "{label} — langkah {n} dari {total}",
+   "lo": "{label} — ຂັ້ນຕອນ {n} ຈາກ {total}",
+   "de": "{label} — Schritt {n} von {total}",
+   "pl": "{label} — krok {n} z {total}",
+   "ta": "{label} — படி {n} / {total}",
+   "es": "{label} — paso {n} de {total}",
+   "my": "{label} — အဆင့် {n} / {total}",
+   "tr": "{label} — {total} adımdan {n}. adım",
+   "ar": "{label} — الخطوة {n} من {total}",
+   "he": "{label} — שלב {n} מתוך {total}"
+  }
+ },
+ {
+  "en": "{total} listing.",
+  "context": "glossary term, sense as TR_OVERRIDES in src/lib/i18n/glossary.ts",
+  "translations": {
+   "zh-Hant": "共 {total} 則刊登。",
+   "fil": "{total} na listing.",
+   "id": "{total} iklan.",
+   "lo": "{total} ລາຍການ.",
+   "de": "{total} Anzeige.",
+   "pl": "Ogłoszeń: {total}.",
+   "ta": "{total} விளம்பரம்.",
+   "es": "{total} anuncio.",
+   "my": "ကြော်ငြာ {total} ခု။",
+   "tr": "{total} ilan.",
+   "ar": "{total} إعلان.",
+   "he": "{total} מודעה."
+  }
+ },
+ {
+  "en": "{total} listings.",
+  "context": "glossary term, sense as TR_OVERRIDES in src/lib/i18n/glossary.ts",
+  "translations": {
+   "zh-Hant": "共 {total} 則刊登。",
+   "fil": "{total} na listing.",
+   "id": "{total} iklan.",
+   "lo": "{total} ລາຍການ.",
+   "de": "{total} Anzeigen.",
+   "pl": "Ogłoszeń: {total}.",
+   "ta": "{total} விளம்பரங்கள்.",
+   "es": "{total} anuncios.",
+   "my": "ကြော်ငြာ {total} ခု။",
+   "tr": "{total} ilan.",
+   "ar": "{total} إعلانًا.",
+   "he": "{total} מודעות."
+  }
+ },
+ {
+  "en": "Apply",
+  "context": "The filter sheet's button: apply these filters (vi \"Áp dụng\"). NOT applying for a job — that is Apply@job.",
+  "translations": {
+   "zh-Hant": "套用",
+   "fil": "Ilapat",
+   "id": "Terapkan",
+   "lo": "ນຳໃຊ້",
+   "de": "Anwenden",
+   "pl": "Zastosuj",
+   "ta": "பயன்படுத்து",
+   "es": "Aplicar",
+   "my": "အသုံးပြုရန်",
+   "tr": "Uygula",
+   "ar": "تطبيق",
+   "he": "החל"
   }
  }
 ]

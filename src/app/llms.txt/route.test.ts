@@ -330,10 +330,12 @@ describe('/llms.txt on the marketplace', () => {
     expect(section).not.toMatch(/protection plan/i)
   })
 
-  it('names the eleven interface languages in English', async () => {
-    expect(await bodyOf()).toContain(
-      '- Languages: the interface is available in English, Vietnamese, Simplified Chinese, Korean, Japanese, Russian, Khmer, Malay, Thai, French and Hindi.',
+  it('names every interface language in English, and says listings are translated only into some', async () => {
+    const body = await bodyOf()
+    expect(body).toContain(
+      '- Languages: the interface is available in English, Vietnamese, Simplified Chinese, Traditional Chinese, Korean, Japanese, Russian, Khmer, Malay, Thai, French, Hindi, Filipino, Indonesian, Lao, German, Polish, Tamil, Spanish, Burmese, Turkish, Arabic and Hebrew.',
     )
+    expect(body).toContain('The interface is available in 23 languages, and listings are machine-translated into 11 of them.')
   })
 
   it('states the operator only from the registry, and only once registered', async () => {

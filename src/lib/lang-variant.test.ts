@@ -18,7 +18,9 @@ describe('langVariantFor', () => {
     // A Chinese reader who lists Vietnamese second sees Chinese on the client → English HTML here.
     expect(langVariantFor(null, 'zh-CN,vi;q=0.5')).toBe('en')
     // An unsupported first choice is skipped, so Vietnamese second wins.
-    expect(langVariantFor(null, 'de-DE,vi;q=0.5,en;q=0.3')).toBe('vi')
+    expect(langVariantFor(null, 'pt-BR,vi;q=0.5,en;q=0.3')).toBe('vi')
+    // A German reader is a live (client-translated) language since 2026-12-02 → the English HTML.
+    expect(langVariantFor(null, 'de-DE,vi;q=0.5')).toBe('en')
   })
 
   it('orders by q-value, not header position', () => {
@@ -46,9 +48,11 @@ describe('helpers', () => {
   })
 
   it('maps tags like the client', () => {
-    expect(matchSupportedLanguage('zh-TW')).toBe('zh-Hans')
+    expect(matchSupportedLanguage('zh-TW')).toBe('zh-Hant')
+    expect(matchSupportedLanguage('zh-CN')).toBe('zh-Hans')
     expect(matchSupportedLanguage('VI-vn')).toBe('vi')
-    expect(matchSupportedLanguage('de')).toBe(null)
+    expect(matchSupportedLanguage('de')).toBe('de')
+    expect(matchSupportedLanguage('pt')).toBe(null)
   })
 
   it('maps client languages to server variants', () => {

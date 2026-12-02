@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { ANDROID_APP_URL, IOS_APP_URL } from '@/lib/app-store-links'
-import { matchLanguageTag } from '@/lib/i18n/langs'
+import { RTL_LANGS, matchLanguageTag, type Language } from '@/lib/i18n/langs'
 
 /**
  * `/app` — ONE SHORT URL THAT SENDS EACH DEVICE TO ITS OWN STORE. The header's Download panel paints a
@@ -51,7 +51,7 @@ const NO_STORE = {
 
 /**
  * The reader's language: their chosen `lang` cookie, else the first supported Accept-Language tag
- * (any Chinese → zh-Hans), else English. All eleven, not just en/vi: this page runs before the app
+ * (Chinese by script, then region), else English. Every live language, not just en/vi: this page runs before the app
  * shell and its translation layer exist, so its two sentences are written out below for each.
  */
 function pageLang(req: NextRequest): AppLang {
@@ -60,7 +60,7 @@ function pageLang(req: NextRequest): AppLang {
   const cookie = req.cookies.get('lang')?.value
   if (cookie && has(cookie)) return cookie
   // Accept-Language by its q weights (highest first, listed order breaking ties); q=0 means "not this
-  // one". A Chinese tag maps by script then region; Traditional falls back to Simplified while it has no copy here.
+  // one". A Chinese tag maps by script then region.
   const ranked = (req.headers.get('accept-language') || '')
     .split(',')
     .map((part, i) => {
@@ -84,8 +84,9 @@ function pageLang(req: NextRequest): AppLang {
 }
 
 type AppCopy = { title: string; body: string }
-type AppLang = 'en' | 'vi' | 'zh-Hans' | 'ko' | 'ja' | 'ru' | 'km' | 'ms' | 'th' | 'fr' | 'hi'
-/** ⚠️ en and vi are the authored originals; the other nine are hand-written, not machine output. */
+type AppLang = Language
+/** ⚠️ en and vi are the authored originals; the others are hand-written, not machine output (Arabic and Hebrew
+ * pages get dir="rtl": this page is too small to need the site's mirrored-layout week). */
 const COPY: Record<AppLang, AppCopy> = {
   en: { title: 'Get the eno app', body: 'Open this page on your phone, or pick your store:' },
   vi: { title: 'Tải ứng dụng eno', body: 'Mở trang này trên điện thoại, hoặc chọn cửa hàng:' },
@@ -98,6 +99,18 @@ const COPY: Record<AppLang, AppCopy> = {
   th: { title: 'ดาวน์โหลดแอป eno', body: 'เปิดหน้านี้บนโทรศัพท์ของคุณ หรือเลือกสโตร์:' },
   fr: { title: 'Télécharger l’application eno', body: 'Ouvrez cette page sur votre téléphone ou choisissez votre boutique :' },
   hi: { title: 'eno ऐप पाएं', body: 'इस पेज को अपने फ़ोन पर खोलें, या अपना स्टोर चुनें:' },
+  'zh-Hant': { title: '下載 eno 應用程式', body: '請在手機上開啟此頁面，或選擇應用程式商店：' },
+  fil: { title: 'Kunin ang eno app', body: 'Buksan ang page na ito sa iyong telepono, o piliin ang iyong store:' },
+  id: { title: 'Dapatkan aplikasi eno', body: 'Buka halaman ini di ponsel Anda, atau pilih toko aplikasi Anda:' },
+  lo: { title: 'ດາວໂຫຼດແອັບ eno', body: 'ເປີດໜ້ານີ້ໃນໂທລະສັບຂອງທ່ານ ຫຼື ເລືອກຮ້ານແອັບຂອງທ່ານ:' },
+  de: { title: 'eno-App herunterladen', body: 'Öffnen Sie diese Seite auf Ihrem Smartphone oder wählen Sie Ihren Store:' },
+  pl: { title: 'Pobierz aplikację eno', body: 'Otwórz tę stronę na telefonie lub wybierz swój sklep:' },
+  ta: { title: 'eno செயலியைப் பெறுங்கள்', body: 'இந்தப் பக்கத்தை உங்கள் தொலைபேசியில் திறக்கவும், அல்லது உங்கள் ஸ்டோரைத் தேர்ந்தெடுக்கவும்:' },
+  es: { title: 'Descarga la app de eno', body: 'Abre esta página en tu teléfono o elige tu tienda:' },
+  my: { title: 'eno အက်ပ်ကို ရယူပါ', body: 'ဤစာမျက်နှာကို သင့်ဖုန်းတွင် ဖွင့်ပါ၊ သို့မဟုတ် သင့်စတိုးကို ရွေးပါ -' },
+  tr: { title: 'eno uygulamasını edinin', body: 'Bu sayfayı telefonunuzda açın veya mağazanızı seçin:' },
+  ar: { title: 'احصل على تطبيق eno', body: 'افتح هذه الصفحة على هاتفك، أو اختر متجرك:' },
+  he: { title: 'הורידו את אפליקציית eno', body: 'פתחו את הדף הזה בטלפון, או בחרו את החנות שלכם:' },
 }
 
 /** A minimal, dependency-free page — this runs before any app shell and must render on a cold tab. */
@@ -105,7 +118,7 @@ function page(lang: AppLang, title: string, body: string, description: string) {
   // A description too, though the page is noindex (Bing site scan 2026-11-27 flags its absence as an error): the copy's own
   // two lines, both hand-written per language.
   return new NextResponse(
-    `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
+    `<!doctype html><html lang="${lang}"${RTL_LANGS.includes(lang) ? ' dir="rtl"' : ''}><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="${NOINDEX}"><title>${title}</title>
 <meta name="description" content="${description}">
 <style>body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;

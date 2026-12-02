@@ -16,8 +16,10 @@ describe('/app language', () => {
     expect(await langOf({ 'accept-language': 'ru-RU,ru;q=0.9,en;q=0.8' })).toBe('ru')
     expect(await langOf({ 'accept-language': 'fr;q=0, vi;q=0.9' })).toBe('vi')
     expect(await langOf({ 'accept-language': 'fr;q=0.1, ja;q=0.9' })).toBe('ja')
-    expect(await langOf({ 'accept-language': 'zh-TW,zh;q=0.9' })).toBe('zh-Hans')
-    expect(await langOf({ 'accept-language': 'de-DE' })).toBe('en')
+    expect(await langOf({ 'accept-language': 'zh-TW,zh;q=0.9' })).toBe('zh-Hant')
+    expect(await langOf({ 'accept-language': 'zh-CN' })).toBe('zh-Hans')
+    expect(await langOf({ 'accept-language': 'de-DE' })).toBe('de')
+    expect(await langOf({ 'accept-language': 'pt-BR' })).toBe('en')
     // A malformed or out-of-range weight disqualifies its tag rather than promoting it.
     expect(await langOf({ 'accept-language': 'fr;q=bogus, vi;q=0.9' })).toBe('vi')
     expect(await langOf({ 'accept-language': 'fr;q=9, vi;q=1' })).toBe('vi')

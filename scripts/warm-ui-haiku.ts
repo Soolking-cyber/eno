@@ -31,9 +31,16 @@ import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { db } from '../src/lib/db'
 import { UI_STRINGS } from '../src/generated/ui-strings'
-import { STAGED_LANGUAGES, STAGED_LANGS, type StagedLanguage } from '../src/lib/i18n/langs'
+import { LANGUAGES, STAGED_LANGUAGES, STAGED_LANGS, UI_ONLY_LANGS, type AnyLanguage } from '../src/lib/i18n/langs'
 import { refusal } from '../src/lib/mt-job'
 import { numberPlaceholders, restorePlaceholders, templateIntact } from '../src/lib/i18n/placeholders'
+
+/**
+ * WHO THIS WARMS: the staged languages (none since 2026-12-02) AND the live UI-only ones, so a string added after they went
+ * live is filled here, free, before the nightly cron (api/cron/warm-translations) would pay an engine for it.
+ */
+const TARGETS: AnyLanguage[] = [...STAGED_LANGS, ...UI_ONLY_LANGS]
+type Target = AnyLanguage
 
 const args = process.argv.slice(2)
 const flag = (name: string) => args.includes(`--${name}`)
@@ -50,8 +57,8 @@ const rowId = (hash: string, target: string) => `haikuui_${sha1(`${hash}|${targe
 /** The strings a language needs: the marketplace's UI dictionary, de-duplicated, never an empty one. */
 const SOURCES = [...new Set(UI_STRINGS.filter((s) => s && s.trim()))]
 
-const NAME: Record<StagedLanguage, string> = Object.fromEntries(STAGED_LANGUAGES.map((l) => [l.code, l.name])) as Record<StagedLanguage, string>
-const EXTRA: Partial<Record<StagedLanguage, string>> = {
+const NAME = Object.fromEntries([...LANGUAGES, ...STAGED_LANGUAGES].map((l) => [l.code, l.name])) as Record<Target, string>
+const EXTRA: Partial<Record<Target, string>> = {
   'zh-Hant': 'Use Traditional Chinese characters and the wording of Taiwan (e.g. 訊息, 帳號, 登入, 影片), never Simplified characters.',
   fil: 'Write Filipino (Tagalog) as used in Philippine apps; keep common English tech words Filipinos use (e.g. "app", "email", "link").',
   id: 'Write Bahasa Indonesia, not Malay.',
@@ -60,7 +67,7 @@ const EXTRA: Partial<Record<StagedLanguage, string>> = {
   he: 'Write modern Hebrew.',
 }
 
-function instructions(target: StagedLanguage): string {
+function instructions(target: Target): string {
   return [
     `You translate the user interface of eno.vn — a marketplace app in Vietnam for expats and visitors (rentals, jobs, teachers, things for sale, services, chat between buyers and sellers) — into ${NAME[target]}.`,
     'INPUT is a JSON array of objects {"i": number, "t": string}. Each t is one interface string: a button, label, heading, hint, message or sentence.',
@@ -75,7 +82,7 @@ function instructions(target: StagedLanguage): string {
   ].filter(Boolean).join('\n')
 }
 
-function haiku(target: StagedLanguage, items: { i: number; t: string }[]): Promise<unknown> {
+function haiku(target: Target, items: { i: number; t: string }[]): Promise<unknown> {
   const input = `${instructions(target)}\n\nINPUT:\n${JSON.stringify(items)}`
   return new Promise((resolve, reject) => {
     const child = spawn('claude', [
@@ -100,7 +107,7 @@ function haiku(target: StagedLanguage, items: { i: number; t: string }[]): Promi
   })
 }
 
-async function existing(target: StagedLanguage): Promise<Set<string>> {
+async function existing(target: Target): Promise<Set<string>> {
   const have = new Set<string>()
   const hashes = SOURCES.map(sha1)
   for (let i = 0; i < hashes.length; i += 1000) {
@@ -112,13 +119,13 @@ async function existing(target: StagedLanguage): Promise<Set<string>> {
 
 async function status() {
   console.log(`${SOURCES.length} UI strings; a language goes live at ${Math.round(LIVE_AT * 100)}%.`)
-  for (const l of STAGED_LANGS) {
+  for (const l of TARGETS) {
     const n = (await existing(l)).size
     console.log(`${l.padEnd(8)} ${String(n).padStart(5)} / ${SOURCES.length}  ${((n / SOURCES.length) * 100).toFixed(1).padStart(5)}%${n / SOURCES.length >= LIVE_AT ? '  ✓ ready' : ''}`)
   }
 }
 
-function journal(target: StagedLanguage) {
+function journal(target: Target) {
   const dir = join(homedir(), 'eno-journals', 'warm-ui-haiku')
   mkdirSync(dir, { recursive: true })
   const file = join(dir, `${target}-${new Date().toISOString().replace(/[:.]/g, '-')}.json`)
@@ -128,7 +135,7 @@ function journal(target: StagedLanguage) {
 }
 
 /** One batch: translate, check every answer, return the rows that pass and why the others did not. */
-async function translateBatch(target: StagedLanguage, batch: string[]) {
+async function translateBatch(target: Target, batch: string[]) {
   const numbered = batch.map((src) => numberPlaceholders(src))
   const answer = await haiku(target, numbered.map((n, i) => ({ i, t: n.text })))
   const ok: { src: string; value: string }[] = []
@@ -161,7 +168,7 @@ async function translateBatch(target: StagedLanguage, batch: string[]) {
   return { ok, refused }
 }
 
-async function warm(target: StagedLanguage) {
+async function warm(target: Target) {
   const have = await existing(target)
   const todo = SOURCES.filter((s) => !have.has(sha1(s))).slice(0, LIMIT)
   console.log(`\n${target} (${NAME[target]}): ${have.size} done, ${todo.length} to translate${APPLY ? '' : ' — DRY RUN'}`)
@@ -203,8 +210,8 @@ async function warm(target: StagedLanguage) {
 async function main() {
   if (flag('status')) return status()
   const lang = opt('lang')
-  const targets = lang === 'all' ? STAGED_LANGS : STAGED_LANGS.filter((l) => l === lang)
-  if (!targets.length) throw new Error(`--lang must be one of: all, ${STAGED_LANGS.join(', ')} (live languages are warmed by the nightly cron)`)
+  const targets = lang === 'all' ? TARGETS : TARGETS.filter((l) => l === lang)
+  if (!targets.length) throw new Error(`--lang must be one of: all, ${TARGETS.join(', ')} (the other live languages are warmed by the nightly cron)`)
   for (const t of targets) await warm(t)
 }
 

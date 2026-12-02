@@ -197,7 +197,7 @@ const SWR_TTL = 21600;
 const HTML_TAG = "eno-html";
 
 /** Mirror of src/lib/i18n/langs.ts LANGS — the drift test fails if they differ. */
-const LANGS = ["en", "vi", "zh-Hans", "ko", "ja", "ru", "km", "ms", "th", "fr", "hi"];
+const LANGS = ["en", "vi", "zh-Hans", "zh-Hant", "ko", "ja", "ru", "km", "ms", "th", "fr", "hi", "fil", "id", "lo", "de", "pl", "ta", "es", "my", "tr", "ar", "he"];
 
 /**
  * ⛔ THE `/vi` PILOT'S PLAIN PATHS, PINNED TO `en` (SEO wave B, V4; decision V-a). Mirror of
@@ -242,12 +242,16 @@ function cookieValue(header, name) {
 }
 
 /** src/lib/lang-variant.ts matchSupportedLanguage / acceptLanguageOrder / langVariantFor, verbatim. */
+// Only "is it vi" reaches the key, so this needs the app's MATCH/NO-MATCH, not its exact code: any Chinese (or Cantonese)
+// tag is a live language, and the old tags tl/iw/in are fil/he/id (src/lib/i18n/langs.ts LANG_TAG_TABLE).
+const PRIMARY_ALIAS = { tl: "fil", iw: "he", in: "id" };
 function matchSupported(raw) {
-  const lc = raw.trim().toLowerCase();
+  const lc = raw.trim().toLowerCase().split("_").join("-");
   if (!lc) return null;
-  if (lc.startsWith("zh")) return "zh-Hans";
   const primary = lc.split("-")[0];
-  return LANGS.includes(primary) ? primary : null;
+  if (primary === "zh" || primary === "yue") return "zh-Hans";
+  const code = Object.prototype.hasOwnProperty.call(PRIMARY_ALIAS, primary) ? PRIMARY_ALIAS[primary] : primary;
+  return LANGS.includes(code) ? code : null;
 }
 function acceptOrder(header) {
   if (!header) return [];

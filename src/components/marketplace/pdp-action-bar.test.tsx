@@ -412,11 +412,14 @@ describe('PdpActionBar: a \'buy\' link reads "Visit shop" and names the shop und
       expect(bar()!.querySelector('[data-slot="sticky-action-bar-panel"]')!.className).toContain('py-2.5')
     })
 
-  it('batch 95: "Apply" is sense-tagged for a job in all nine machine-translated languages; the filter sheet\'s "Apply" is not', () => {
+  it('batch 95: "Apply" is sense-tagged for a job in every machine-translated language; the filter sheet\'s "Apply" never is', () => {
     const job = TR_OVERRIDES['Apply@job']
     expect(Object.keys(job).sort()).toEqual([...MT_LANGUAGES].sort())
     for (const v of Object.values(job)) expect(v!.trim().length).toBeGreaterThan(0)
-    expect(TR_OVERRIDES['Apply']).toBeUndefined()
+    // The plain word is the FILTER button. Pinned (2026-12-02) only for the twelve warmed without a sense — never to the job's word.
+    const filter = TR_OVERRIDES['Apply']
+    expect(Object.keys(filter).sort()).toEqual(['ar', 'de', 'es', 'fil', 'he', 'id', 'lo', 'my', 'pl', 'ta', 'tr', 'zh-Hant'])
+    for (const [l, v] of Object.entries(filter)) expect(v, l).not.toBe(job[l as keyof typeof job])
     expect(PDP_BAR_SOURCE).toContain("tr('Apply', 'Ứng tuyển', 'job')")
   })
 

@@ -23,6 +23,12 @@ const APPLE_TITLES = {
   fr: 'Continuer avec Apple',
   hi: 'Apple से जारी रखें',
   km: 'Continue with Apple',
+  // The twelve live since 2026-12-02 keep Apple's ENGLISH title, like km, until each language's own title is read off Apple's
+  // button (appleid.apple.com's button generator): App Review rejects a near-miss (auth0 #59869: "Iniciar con apple"), never
+  // the English one. Replace one only with the string Apple's button shows.
+  'zh-Hant': 'Continue with Apple', fil: 'Continue with Apple', id: 'Continue with Apple', lo: 'Continue with Apple',
+  de: 'Continue with Apple', pl: 'Continue with Apple', ta: 'Continue with Apple', es: 'Continue with Apple',
+  my: 'Continue with Apple', tr: 'Continue with Apple', ar: 'Continue with Apple', he: 'Continue with Apple',
 } as const
 const EN = 'Continue with Apple'
 

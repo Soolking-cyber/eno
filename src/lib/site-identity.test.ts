@@ -70,7 +70,7 @@ describe('the Organization entity fields', () => {
     // ⚠️ The country only: a city list here would be a static claim about where stock is.
     expect(f.areaServed).toEqual({ '@type': 'Country', name: 'Vietnam' })
     expect(f.knowsLanguage).toEqual([...LANGS])
-    expect(f.knowsLanguage).toHaveLength(11)
+    expect(f.knowsLanguage).toHaveLength(23)
   })
 })
 

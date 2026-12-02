@@ -70,7 +70,7 @@ const ADAPTIVE = '/privacy'
 describe('edge Worker — the key is the language the origin renders (audit #127)', () => {
   const COOKIES = [
     null, 'lang=en', 'lang=vi', 'lang=EN', 'lang=VI', 'lang=%76%69', 'lang=%65%6E', 'lang=en; lang=vi', 'lang=vi; lang=en',
-    'lang=vi;lang=en', 'lang=ko', 'lang=zh-Hans', 'lang=zh-hans', 'lang=garbage', 'lang=', 'lang="vi"', 'x=1; lang=vi',
+    'lang=vi;lang=en', 'lang=ko', 'lang=de', 'lang=zh-Hant', 'lang=fil', 'lang=tl', 'lang=zh-Hans', 'lang=zh-hans', 'lang=garbage', 'lang=', 'lang="vi"', 'x=1; lang=vi',
     'lang=vi; x=1', 'xlang=vi', 'lang=%E0%A4', 'lang', 'lang=vi%', 'a=b;  lang=vi',
     // A duplicate whose LAST value cannot be decoded: Next skips it, so the earlier one stands.
     'lang=vi; lang=%E0%A4', 'lang=en; lang=%E0%A4',
@@ -81,7 +81,7 @@ describe('edge Worker — the key is the language the origin renders (audit #127
   ]
   const ACCEPT = [
     null, 'vi', 'en-US,en;q=0.9', 'vi-VN,vi;q=0.9,en;q=0.8', 'zh-CN,vi;q=0.5', 'fr;q=0,vi', '*', 'ko,vi', 'VI', 'en;q=0.1, vi;q=0.9',
-    'zh-TW,vi', 'de,vi;q=0.8', 'vi;q=0.5,en;q=0.5', 'vi;q=abc,en', 'en;q=1.5,vi', ' vi , en ', 'x-klingon,vi', '',
+    'zh-TW,vi', 'de,vi;q=0.8', 'tl,vi', 'iw-IL,vi', 'in,vi', 'yue,vi', 'zh_TW,vi', 'fil-PH,vi', 'pt-BR,vi', 'ar-EG,vi', 'vi;q=0.5,en;q=0.5', 'vi;q=abc,en', 'en;q=1.5,vi', ' vi , en ', 'x-klingon,vi', '',
   ]
 
   for (const cookie of COOKIES) {

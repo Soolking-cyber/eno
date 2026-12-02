@@ -9,6 +9,8 @@
 // for India (which otherwise skews English).
 export type Language =
   | 'en' | 'vi' | 'zh-Hans' | 'ko' | 'ja' | 'ru' | 'km' | 'ms' | 'th' | 'fr' | 'hi'
+  // Live 2026-12-02, UI-only (UI_ONLY_LANGS below; owner: "i dont see language selector reflecting all languages").
+  | 'zh-Hant' | 'fil' | 'id' | 'lo' | 'de' | 'pl' | 'ta' | 'es' | 'my' | 'tr' | 'ar' | 'he'
 
 // Server-side alias (lib/translate.ts historically named the type `Lang`).
 export type Lang = Language
@@ -18,7 +20,9 @@ export type Lang = Language
 export const LANGUAGES: { code: Language; label: string; native: string; name: string; locale: string }[] = [
   { code: 'en', label: 'EN', native: 'English', name: 'English', locale: 'en-GB' },
   { code: 'vi', label: 'VI', native: 'Tiếng Việt', name: 'Vietnamese', locale: 'vi-VN' },
-  { code: 'zh-Hans', label: 'ZH', native: '中文', name: 'Simplified Chinese', locale: 'zh-Hans-CN' },
+  // Two Chinese rows since zh-Hant went live: each names its script, or the picker shows "中文" twice.
+  { code: 'zh-Hans', label: 'ZH', native: '简体中文', name: 'Simplified Chinese', locale: 'zh-Hans-CN' },
+  { code: 'zh-Hant', label: 'ZH-TW', native: '繁體中文', name: 'Traditional Chinese (Taiwan)', locale: 'zh-Hant-TW' },
   { code: 'ko', label: 'KO', native: '한국어', name: 'Korean', locale: 'ko-KR' },
   { code: 'ja', label: 'JA', native: '日本語', name: 'Japanese', locale: 'ja-JP' },
   { code: 'ru', label: 'RU', native: 'Русский', name: 'Russian', locale: 'ru-RU' },
@@ -27,6 +31,17 @@ export const LANGUAGES: { code: Language; label: string; native: string; name: s
   { code: 'th', label: 'TH', native: 'ไทย', name: 'Thai', locale: 'th-TH' },
   { code: 'fr', label: 'FR', native: 'Français', name: 'French', locale: 'fr-FR' },
   { code: 'hi', label: 'HI', native: 'हिन्दी', name: 'Hindi', locale: 'hi-IN' },
+  { code: 'fil', label: 'FIL', native: 'Filipino', name: 'Filipino', locale: 'fil-PH' },
+  { code: 'id', label: 'ID', native: 'Bahasa Indonesia', name: 'Indonesian', locale: 'id-ID' },
+  { code: 'lo', label: 'LO', native: 'ລາວ', name: 'Lao', locale: 'lo-LA' },
+  { code: 'de', label: 'DE', native: 'Deutsch', name: 'German', locale: 'de-DE' },
+  { code: 'pl', label: 'PL', native: 'Polski', name: 'Polish', locale: 'pl-PL' },
+  { code: 'ta', label: 'TA', native: 'தமிழ்', name: 'Tamil', locale: 'ta-IN' },
+  { code: 'es', label: 'ES', native: 'Español', name: 'Spanish', locale: 'es-ES' },
+  { code: 'my', label: 'MY', native: 'မြန်မာ', name: 'Burmese', locale: 'my-MM' },
+  { code: 'tr', label: 'TR', native: 'Türkçe', name: 'Turkish', locale: 'tr-TR' },
+  { code: 'ar', label: 'AR', native: 'العربية', name: 'Arabic', locale: 'ar' },
+  { code: 'he', label: 'HE', native: 'עברית', name: 'Hebrew', locale: 'he-IL' },
 ]
 
 // Flat code list, derived so it can never drift from the roster above.
@@ -47,23 +62,11 @@ export const LANGS: Lang[] = LANGUAGES.map((l) => l.code)
  * length; unbiased, since the warm script's checks — mt-job refusal() — apply no length band); ar/he → their mirrored-layout week; /app's COPY, BLVCK_COPY and the iOS picker
  * (apps/ios AppSettings.swift, needs an app release); Apple's "Continue with Apple" title (apple-title.test.ts).
  */
-export type StagedLanguage = 'zh-Hant' | 'fil' | 'id' | 'lo' | 'de' | 'pl' | 'ta' | 'es' | 'my' | 'tr' | 'ar' | 'he'
+// ⚠️ EMPTY SINCE 2026-12-02: all twelve went live together (UI-only). The next language waits here the same way.
+export type StagedLanguage = never
 export type AnyLanguage = Language | StagedLanguage
 
-export const STAGED_LANGUAGES: { code: StagedLanguage; label: string; native: string; name: string; locale: string }[] = [
-  { code: 'zh-Hant', label: 'ZH-TW', native: '繁體中文', name: 'Traditional Chinese (Taiwan)', locale: 'zh-Hant-TW' },
-  { code: 'fil', label: 'FIL', native: 'Filipino', name: 'Filipino', locale: 'fil-PH' },
-  { code: 'id', label: 'ID', native: 'Bahasa Indonesia', name: 'Indonesian', locale: 'id-ID' },
-  { code: 'lo', label: 'LO', native: 'ລາວ', name: 'Lao', locale: 'lo-LA' },
-  { code: 'de', label: 'DE', native: 'Deutsch', name: 'German', locale: 'de-DE' },
-  { code: 'pl', label: 'PL', native: 'Polski', name: 'Polish', locale: 'pl-PL' },
-  { code: 'ta', label: 'TA', native: 'தமிழ்', name: 'Tamil', locale: 'ta-IN' },
-  { code: 'es', label: 'ES', native: 'Español', name: 'Spanish', locale: 'es-ES' },
-  { code: 'my', label: 'MY', native: 'မြန်မာ', name: 'Burmese', locale: 'my-MM' },
-  { code: 'tr', label: 'TR', native: 'Türkçe', name: 'Turkish', locale: 'tr-TR' },
-  { code: 'ar', label: 'AR', native: 'العربية', name: 'Arabic', locale: 'ar' },
-  { code: 'he', label: 'HE', native: 'עברית', name: 'Hebrew', locale: 'he-IL' },
-]
+export const STAGED_LANGUAGES: { code: StagedLanguage; label: string; native: string; name: string; locale: string }[] = []
 export const STAGED_LANGS: StagedLanguage[] = STAGED_LANGUAGES.map((l) => l.code)
 
 /**
@@ -79,10 +82,18 @@ export const RTL_LANGS: readonly AnyLanguage[] = ['ar', 'he']
  * no Haiku job rows (mt-job targetsFor reads LISTING_LANGS) and no per-card machine translation on the client — until the
  * language's "full" week takes it out of this list. Every staged language starts here.
  */
-export const UI_ONLY_LANGS: ReadonlySet<AnyLanguage> = new Set<AnyLanguage>(STAGED_LANGS)
-/** The language a reader's LISTING text is shown in: their own, or — for a UI-only language — what an English reader sees. */
-export function listingContentLang<L extends string>(lang: L): L | 'en' {
-  return UI_ONLY_LANGS.has(lang as AnyLanguage) ? 'en' : lang
+export const UI_ONLY_LANGS: ReadonlySet<AnyLanguage> = new Set<AnyLanguage>([
+  'zh-Hant', 'fil', 'id', 'lo', 'de', 'pl', 'ta', 'es', 'my', 'tr', 'ar', 'he',
+])
+/**
+ * A UI-only language whose readers already read a LISTING language: Traditional Chinese readers (zh-TW/HK/MO browsers) were
+ * served Simplified listings until zh-Hant went live (2026-12-02) and keep them until its full week, never English.
+ */
+const UI_ONLY_LISTING_FALLBACK: Partial<Record<AnyLanguage, Lang>> = { 'zh-Hant': 'zh-Hans' }
+/** The language a reader's LISTING text is shown in: their own, or — for a UI-only language — its fallback, else what an English reader sees. */
+export function listingContentLang<L extends string>(lang: L): L | Lang {
+  if (!UI_ONLY_LANGS.has(lang as AnyLanguage)) return lang
+  return UI_ONLY_LISTING_FALLBACK[lang as AnyLanguage] ?? 'en'
 }
 /** The live languages whose LISTINGS are translated (the Haiku job's targets; the client's per-card translation). */
 export const LISTING_LANGS: Lang[] = LANGS.filter((l) => !UI_ONLY_LANGS.has(l))

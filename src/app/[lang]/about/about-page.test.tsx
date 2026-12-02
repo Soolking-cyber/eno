@@ -138,9 +138,10 @@ describe('/about on the marketplace', () => {
     expect(html).toContain('There is no checkout, no escrow and no buyer protection.')
     // "Partner" means a signed agreement since 2026-10-01; no linked source is called one (review P2).
     expect(html).not.toMatch(/partner sites?\b/i)
-    // The eleven interface languages, by native name, each tagged with its own language.
+    // Every interface language (23 since 2026-12-02), by native name, each tagged with its own language.
     expect(html).toContain('<span lang="km">, ភាសាខ្មែរ</span>')
-    expect((html.match(/<span lang="/g) ?? []).length).toBe(11)
+    expect(html).toContain('<span lang="he">, עברית</span>')
+    expect((html.match(/<span lang="/g) ?? []).length).toBe(23)
   })
 
   it('names the operator only from the registry, and only once registered', async () => {

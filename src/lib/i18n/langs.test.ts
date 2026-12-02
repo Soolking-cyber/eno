@@ -12,17 +12,17 @@ const es5 = new Function(`return (${MATCH_LANGUAGE_TAG_JS})`)() as (t: string, k
 const ALL = [...LANGS, ...STAGED_LANGS]
 
 describe('the browser-tag table (owner 2026-12-01: "each users browser language should be picked up")', () => {
-  // [tag, with every language live, with today's live roster]
+  // [tag, with every language live, with today's live roster] — the same since all twelve went live (2026-12-02).
   const CASES: [string, string | null, string | null][] = [
-    ['zh-TW', 'zh-Hant', 'zh-Hans'], ['zh-HK', 'zh-Hant', 'zh-Hans'], ['zh-MO', 'zh-Hant', 'zh-Hans'],
-    ['zh-Hant', 'zh-Hant', 'zh-Hans'], ['zh-Hant-TW', 'zh-Hant', 'zh-Hans'], ['yue', 'zh-Hant', 'zh-Hans'], ['yue-HK', 'zh-Hant', 'zh-Hans'],
+    ['zh-TW', 'zh-Hant', 'zh-Hant'], ['zh-HK', 'zh-Hant', 'zh-Hant'], ['zh-MO', 'zh-Hant', 'zh-Hant'],
+    ['zh-Hant', 'zh-Hant', 'zh-Hant'], ['zh-Hant-TW', 'zh-Hant', 'zh-Hant'], ['yue', 'zh-Hant', 'zh-Hant'], ['yue-HK', 'zh-Hant', 'zh-Hant'],
     ['zh-Hans-HK', 'zh-Hans', 'zh-Hans'], ['zh-CN', 'zh-Hans', 'zh-Hans'], ['zh-SG', 'zh-Hans', 'zh-Hans'], ['zh', 'zh-Hans', 'zh-Hans'],
-    ['zh_TW', 'zh-Hant', 'zh-Hans'], ['ZH-tw', 'zh-Hant', 'zh-Hans'],
-    ['fil', 'fil', null], ['fil-PH', 'fil', null], ['tl', 'fil', null], ['tl-PH', 'fil', null],
-    ['id', 'id', null], ['in', 'id', null], ['id-ID', 'id', null],
-    ['he', 'he', null], ['iw', 'he', null], ['iw-IL', 'he', null], ['ar-AE', 'ar', null], ['ar', 'ar', null],
-    ['de-DE', 'de', null], ['de-AT', 'de', null], ['es-419', 'es', null], ['pl', 'pl', null], ['tr-TR', 'tr', null],
-    ['lo-LA', 'lo', null], ['ta-IN', 'ta', null], ['ta-SG', 'ta', null], ['my-MM', 'my', null],
+    ['zh_TW', 'zh-Hant', 'zh-Hant'], ['ZH-tw', 'zh-Hant', 'zh-Hant'],
+    ['fil', 'fil', 'fil'], ['fil-PH', 'fil', 'fil'], ['tl', 'fil', 'fil'], ['tl-PH', 'fil', 'fil'],
+    ['id', 'id', 'id'], ['in', 'id', 'id'], ['id-ID', 'id', 'id'],
+    ['he', 'he', 'he'], ['iw', 'he', 'he'], ['iw-IL', 'he', 'he'], ['ar-AE', 'ar', 'ar'], ['ar', 'ar', 'ar'],
+    ['de-DE', 'de', 'de'], ['de-AT', 'de', 'de'], ['es-419', 'es', 'es'], ['pl', 'pl', 'pl'], ['tr-TR', 'tr', 'tr'],
+    ['lo-LA', 'lo', 'lo'], ['ta-IN', 'ta', 'ta'], ['ta-SG', 'ta', 'ta'], ['my-MM', 'my', 'my'],
     ['ms-MY', 'ms', 'ms'], ['en-US', 'en', 'en'], ['vi-VN', 'vi', 'vi'], ['ko-KR', 'ko', 'ko'], ['ja', 'ja', 'ja'], ['fr-CA', 'fr', 'fr'],
     ['xx', null, null], ['', null, null], ['  ', null, null], ['constructor', null, null], ['toString', null, null],
     ['__proto__', null, null], ['hasOwnProperty', null, null], ['en_US', 'en', 'en'], ['zha', null, null],
@@ -44,9 +44,10 @@ describe('the browser-tag table (owner 2026-12-01: "each users browser language 
       expect(matchDeviceLanguage(tag), tag).toBe(live)
       expect(pick(null, null, [tag], LANGS), tag).toBe(live)
     }
-    // Next browser language when the first is not served: a Filipino reader who also reads English gets English.
-    expect(pick(null, null, ['fil-PH', 'en-US'], LANGS)).toBe('en')
-    expect(pick(null, null, ['tl', 'ko'], LANGS)).toBe('ko')
+    // Next browser language when the first is not served: a Portuguese reader who also reads English gets English.
+    expect(pick(null, null, ['pt-BR', 'en-US'], LANGS)).toBe('en')
+    expect(pick(null, null, ['pt', 'ko'], LANGS)).toBe('ko')
+    expect(pick(null, null, ['tl', 'ko'], LANGS)).toBe('fil')
   })
 
   it('the ES5 copy holds no regex and no backslash (it is spliced into a template literal in the layout)', () => {
@@ -64,26 +65,34 @@ describe('src/lib/languages.ts (a sync pair with apps/forum, so a copy, not an i
   })
 })
 
-describe('staged languages are served nowhere until they go live', () => {
-  it('none is live, each has a name and a locale, and they start UI-only', () => {
-    expect(STAGED_LANGS).toEqual(['zh-Hant', 'fil', 'id', 'lo', 'de', 'pl', 'ta', 'es', 'my', 'tr', 'ar', 'he'])
-    for (const l of STAGED_LANGUAGES) {
-      expect((LANGS as string[]).includes(l.code), l.code).toBe(false)
-      expect(l.name && l.native && l.locale, l.code).toBeTruthy()
-      expect(UI_ONLY_LANGS.has(l.code), l.code).toBe(true)
+describe('the twelve that went live on 2026-12-02 (owner: "i dont see language selector reflecting all languages")', () => {
+  const TWELVE = ['zh-Hant', 'fil', 'id', 'lo', 'de', 'pl', 'ta', 'es', 'my', 'tr', 'ar', 'he']
+
+  it('are live, nothing waits staged, and each starts UI-only', () => {
+    expect(STAGED_LANGS).toEqual([])
+    expect(STAGED_LANGUAGES).toEqual([])
+    for (const l of TWELVE) {
+      expect((LANGS as string[]).includes(l), l).toBe(true)
+      expect(UI_ONLY_LANGS.has(l as never), l).toBe(true)
     }
+    expect([...UI_ONLY_LANGS].sort()).toEqual([...TWELVE].sort())
   })
 
-  it('a raw device locale that happens to be a staged code formats like before (en forms), until it goes live', () => {
-    expect(isMtLanguage('de')).toBe(false)
-    expect(intlLocale('de')).toBe('en-US')
-    expect(isMtLanguage('ko')).toBe(true)
-    expect(intlLocale('ko')).toBe('ko-KR')
+  it('format dates and numbers in their own locale now (Latin digits where the money format needs them)', () => {
+    expect(isMtLanguage('de')).toBe(true)
+    expect(intlLocale('de')).toBe('de-DE')
+    expect(intlLocale('ar')).toBe('ar-u-nu-latn')
+    expect(intlLocale('my')).toBe('my-MM-u-nu-latn')
+    expect(isMtLanguage('pt')).toBe(false)
+    expect(intlLocale('pt')).toBe('en-US')
   })
 
-  it('listings: every live language is translated today; a UI-only one reads a listing as English does', () => {
-    expect(LISTING_LANGS).toEqual(LANGS)
+  it('listings: the eleven older languages are translated; a UI-only one reads a listing as English does', () => {
+    expect(LISTING_LANGS).toEqual(LANGS.filter((l) => !TWELVE.includes(l)))
+    expect(LISTING_LANGS).toHaveLength(11)
     expect(listingContentLang('ko')).toBe('ko')
     expect(listingContentLang('de')).toBe('en')
+    // Traditional Chinese readers keep the Simplified listings they were served before zh-Hant went live — never English.
+    expect(listingContentLang('zh-Hant')).toBe('zh-Hans')
   })
 })
