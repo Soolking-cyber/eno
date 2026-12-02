@@ -45,7 +45,7 @@ vi.mock('@/lib/listing-image', () => ({
   },
 }))
 
-const { DEAD_STOCK, DEAD_STOCK_OWNED_FEEDS, DEAD_STOCK_PROTECTED_SELLERS, DEAD_STOCK_SEED_UNTIL, deadStockAged, deadStockWhere, purgeDeadStock } = await import('./dead-stock')
+const { DEAD_STOCK, DEAD_STOCK_CLEARED_HIDDEN, DEAD_STOCK_OWNED_FEEDS, DEAD_STOCK_PROTECTED_SELLERS, DEAD_STOCK_SEED_UNTIL, deadStockAged, deadStockWhere, purgeDeadStock } = await import('./dead-stock')
 
 type Pg = { exec: (sql: string) => Promise<unknown>; query: (sql: string, params?: unknown[]) => Promise<{ rows: Row[] }> }
 const pglite = await (async (): Promise<{ PGlite: { create: () => Promise<Pg> } } | null> => {
@@ -60,7 +60,7 @@ describe.skipIf(!pglite)('deadStockWhere — EXECUTED in PGlite', () => {
       set time zone 'Asia/Ho_Chi_Minh'; -- the production box's zone: the cutoffs must not move with it
       create table "Listing" (id text primary key, status text, "externalId" text, "updatedAt" timestamp, "sellerId" text, "takedownOrderId" text, "complianceStatus" text, "verificationNotes" text, "createdAt" timestamp, verified boolean not null default true);
       create table "Seller" (id text primary key, "ownerId" text);
-      insert into "Seller" values ('s', null), ('busy', null), ('steady', null), ('claimed', 'p1'), ('${DEAD_STOCK_OWNED_FEEDS[0]}', 'p2'), ('${DEAD_STOCK_PROTECTED_SELLERS[0]}', null);
+      insert into "Seller" values ('s', null), ('busy', null), ('steady', null), ('claimed', 'p1'), ('${DEAD_STOCK_CLEARED_HIDDEN.sellers[0]}', 'p3'), ('${DEAD_STOCK_OWNED_FEEDS[0]}', 'p2'), ('${DEAD_STOCK_PROTECTED_SELLERS[0]}', null);
       create table "DeadStockSeen" ("listingId" text primary key, "firstSeenAt" timestamp, "status" text);
       create table "_hide_secondhand_20261016" (id text, hidden_at timestamptz);
       create table "Conversation" ("listingId" text); create table "Order" ("listingId" text); create table "Report" ("listingId" text);
@@ -82,6 +82,10 @@ describe.skipIf(!pglite)('deadStockWhere — EXECUTED in PGlite', () => {
       ['feed-expired', 'expired', 'gp:1', ago(90), DEAD_STOCK_OWNED_FEEDS[0]],
       ['feed-hidden', 'hidden', 'gp:2', ago(90), DEAD_STOCK_OWNED_FEEDS[0]],
       ['unverified', 'expired', 'mod:1', ago(90)], // moderation's Unverify: no report, no note
+      ['cleared', 'hidden', 'cps:10', ago(90), DEAD_STOCK_CLEARED_HIDDEN.sellers[0]], // claimed, importer live, source link — named by the owner
+      ['cleared-chat', 'hidden', 'cps:11', ago(90), DEAD_STOCK_CLEARED_HIDDEN.sellers[0]],
+      ['cleared-expired', 'expired', 'cps:12', ago(90), DEAD_STOCK_CLEARED_HIDDEN.sellers[0]], // hidden rows only
+      ['cleared-live', 'active', 'cps:13', ago(1), DEAD_STOCK_CLEARED_HIDDEN.sellers[0]],
       ['showcase-pool', 'hidden', 'bachlong:1', ago(90)],
       ['licence-held', 'hidden', 'x:1', ago(90), 's', { notes: 'licence:held' }],
       ['expired-6d', 'expired', 'bds:2', ago(6)], // not dead long enough
@@ -109,13 +113,18 @@ describe.skipIf(!pglite)('deadStockWhere — EXECUTED in PGlite', () => {
     await pg.query(`insert into "Listing" values ('steady-live', 'active', 'st:9', $1::timestamptz at time zone 'utc', 'steady', null, 'clear', null, $2::timestamptz at time zone 'utc')`, [ago(2).toISOString(), ago(300).toISOString()])
     await pg.query(`update "Listing" set verified = false where id = 'unverified'`)
     await pg.query(`insert into "_hide_secondhand_20261016" values ('showcase-pool', now())`)
-    for (const [t, id] of [['Conversation', 'chat'], ['Order', 'order'], ['Report', 'report'], ['PartnerPurchaseLink', 'purchase-link'], ['TeacherProfile', 'teacher']]) await pg.query(`insert into "${t}" values ($1)`, [id])
+    for (const [t, id] of [['Conversation', 'cleared-chat'], ['PartnerPurchaseLink', 'cleared'], ['Conversation', 'chat'], ['Order', 'order'], ['Report', 'report'], ['PartnerPurchaseLink', 'purchase-link'], ['TeacherProfile', 'teacher']]) await pg.query(`insert into "${t}" values ($1)`, [id])
     // a child row that names no listing (Report, Review, TeacherProfile may) must not turn every `not in` into unknown
     for (const t of ['Conversation', 'Order', 'Report', 'PartnerPurchaseLink', 'TeacherProfile']) await pg.query(`insert into "${t}" values (null)`)
     const w = deadStockWhere(NOW)
     expect(w.text).not.toMatch(/not exists/) // hashed lists only (see deadStockBase)
     const got = (await pg.query(`select l.id from "Listing" l where ${w.text}`, w.values)).rows.map((r) => r.id).sort()
-    expect(got).toEqual(['active-importer-expired', 'edge-gone', 'expired-8d', 'feed-expired', 'hidden-15d', 'stale-8d'])
+    expect(got).toEqual(['active-importer-expired', 'cleared', 'edge-gone', 'expired-8d', 'feed-expired', 'hidden-15d', 'stale-8d'])
+    // …and a row of that storefront hidden after the owner's word is under the ordinary rules
+    const later = deadStockWhere(new Date(NOW.getTime() + 60 * DAY))
+    await pg.query(`update "Listing" set "updatedAt" = '2026-12-03' where id = 'cleared'`)
+    expect((await pg.query(`select l.id from "Listing" l where ${later.text}`, later.values)).rows.map((r) => r.id)).not.toContain('cleared')
+    await pg.query(`update "Listing" set "updatedAt" = $1::timestamptz at time zone 'utc' where id = 'cleared'`, [ago(90).toISOString()])
     // the age-only count (the dry run's ifSeeded) adds exactly the rows whose clock has not run
     const a = deadStockAged(NOW)
     const aged = (await pg.query(`select l.id from "Listing" l where ${a.text}`, a.values)).rows.map((r) => r.id)

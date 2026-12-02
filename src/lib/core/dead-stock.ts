@@ -69,6 +69,13 @@ export const DEAD_STOCK_PROTECTED_SELLERS: readonly string[] = [
 ]
 /** Claimed storefronts whose expired / stale rows are a feed's alone: GoPlus (scripts/import-goplus.ts, daily). */
 export const DEAD_STOCK_OWNED_FEEDS: readonly string[] = ['1f82663d-0bf3-4da0-9adf-91b1ae6a82a8']
+/**
+ * Hidden rows the owner named for deletion although their storefront is claimed, its importer live and every row holds a
+ * staff-only source link: CellphoneS's 9,046 (owner, 2026-12-02: "cellphones yes"). ⛔ That backlog only — a row hidden or
+ * touched since `before` is under the ordinary rules. No scheduled job creates CellphoneS rows but import-new-apple, whose
+ * `new:` rows are live; import-accesstrade.ts (by hand) skips its new goods.
+ */
+export const DEAD_STOCK_CLEARED_HIDDEN = { sellers: ['cmt78nvif0000gpq48kvzmxjw'] as readonly string[], before: new Date('2026-12-02T00:00:00Z') }
 /** ?seed=1 is honoured until this moment only (and while DeadStockSeen is empty): it is for the 2026-12-02 backlog. */
 export const DEAD_STOCK_SEED_UNTIL = new Date('2026-12-10T00:00:00Z')
 /** The eSIM shelf: scripts/import-esim.ts writes `esim:<carrier>:<offer>` and `plan:<carrier>:<CODE>`. */
@@ -88,11 +95,13 @@ const daysBefore = (now: Date, days: number) => utc(new Date(now.getTime() - day
  */
 export function deadStockBase(now: Date): Prisma.Sql {
   const prefixes = DEAD_STOCK_PROTECTED_EXTERNAL_PREFIXES.map((p) => `${p}%`)
+  // Only the three keep-rules below that these rows would otherwise meet; every other one still holds.
+  const cleared = Prisma.sql`(l.status = 'hidden' and l."sellerId" = any(${[...DEAD_STOCK_CLEARED_HIDDEN.sellers]}::text[]) and l."updatedAt" < ${utc(DEAD_STOCK_CLEARED_HIDDEN.before)})`
   return Prisma.sql`l."externalId" is not null
     and l.status in ('expired', 'stale', 'hidden')
     and l.verified
-    and (l.status <> 'hidden' or l."sellerId" <> all(array(select distinct x."sellerId" from "Listing" x where x."externalId" is not null and (x."createdAt" > ${daysBefore(now, DEAD_STOCK.activeImporterDays)} or (x.status = 'active' and x."updatedAt" > ${daysBefore(now, DEAD_STOCK.activeImporterDays)})))))
-    and (l."sellerId" = any(${[...DEAD_STOCK_OWNED_FEEDS]}::text[]) and l.status <> 'hidden' or exists (select 1 from "Seller" s where s.id = l."sellerId" and s."ownerId" is null))
+    and (${cleared} or l.status <> 'hidden' or l."sellerId" <> all(array(select distinct x."sellerId" from "Listing" x where x."externalId" is not null and (x."createdAt" > ${daysBefore(now, DEAD_STOCK.activeImporterDays)} or (x.status = 'active' and x."updatedAt" > ${daysBefore(now, DEAD_STOCK.activeImporterDays)})))))
+    and (${cleared} or l."sellerId" = any(${[...DEAD_STOCK_OWNED_FEEDS]}::text[]) and l.status <> 'hidden' or exists (select 1 from "Seller" s where s.id = l."sellerId" and s."ownerId" is null))
     and l.id not in (select h.id from ${Prisma.raw(`"${CAP_POOL_TABLE}"`)} h where h.id is not null)
     and l."sellerId" <> all(${[...DEAD_STOCK_PROTECTED_SELLERS]}::text[])
     and not (l."externalId" like any(${prefixes}::text[]))
@@ -102,7 +111,7 @@ export function deadStockBase(now: Date): Prisma.Sql {
     and l.id not in (select c."listingId" from "Conversation" c where c."listingId" is not null)
     and l.id not in (select o."listingId" from "Order" o where o."listingId" is not null)
     and l.id not in (select r."listingId" from "Report" r where r."listingId" is not null)
-    and l.id not in (select p."listingId" from "PartnerPurchaseLink" p where p."listingId" is not null)
+    and (${cleared} or l.id not in (select p."listingId" from "PartnerPurchaseLink" p where p."listingId" is not null))
     and l.id not in (select t."listingId" from "TeacherProfile" t where t."listingId" is not null)`
 }
 
