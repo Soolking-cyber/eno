@@ -4,7 +4,7 @@
  * "Answer-first opener after H2 headings", "2,000+ word count", "Expert quotes / attribution"; placed at the bottom of the home page,
  * with a founder quote the owner approves).
  *
- * ⛔ NO NEW CLAIMS. Every sentence restates copy that already stands on eno.vn: /about (what eno is, the 11 languages, automated
+ * ⛔ NO NEW CLAIMS. Every sentence restates copy that already stands on eno.vn: /about (what eno is, the 23 languages, automated
  * checks, trust score and partner badge, "How eno earns"), the home FAQ (src/lib/home-faq.ts: free, contact, payments, AI
  * assistants), the Operating Regulations (fees only on a closed, eno-sent deal; no fee for your own listings), the publish gate's
  * identity copy (one check before a first listing, reviewed within a working day) and /llms.txt. Change a fact there, change it here.
@@ -35,8 +35,8 @@ const ALL_SECTIONS: readonly AboutSection[] = [
     open: [
       { en: 'eno.vn is a classifieds marketplace for people in Vietnam and the AI agents that work for them.', vi: 'eno.vn là sàn rao vặt dành cho mọi người tại Việt Nam và các trợ lý AI làm việc cho họ.' },
       {
-        en: 'Expats and locals use it to rent homes and vehicles, find jobs, buy and sell used goods and find services, in 11 languages, on the web and in the iPhone and Android apps.',
-        vi: 'Người nước ngoài và người Việt dùng eno để thuê nhà và xe, tìm việc, mua bán đồ cũ và tìm dịch vụ, bằng 11 ngôn ngữ, trên web và ứng dụng iPhone, Android.',
+        en: 'Expats and locals use it to rent homes and vehicles, find jobs, buy and sell used goods and find services, on the web in 23 languages and in the iPhone and Android apps.',
+        vi: 'Người nước ngoài và người Việt dùng eno để thuê nhà và xe, tìm việc, mua bán đồ cũ và tìm dịch vụ, trên web bằng 23 ngôn ngữ và trên ứng dụng iPhone, Android.',
       },
     ],
     more: [
@@ -169,8 +169,8 @@ const ALL_SECTIONS: readonly AboutSection[] = [
     more: [
       [
         {
-          en: 'The site and apps work in 11 languages, from English and Vietnamese to Chinese, Korean, Japanese and Russian, so newcomers can use eno in their own language from day one.',
-          vi: 'Trang web và ứng dụng có 11 ngôn ngữ, từ tiếng Anh, tiếng Việt đến tiếng Trung, Hàn, Nhật và Nga, nên người mới đến dùng được eno bằng tiếng của mình ngay từ đầu.',
+          en: 'The site works in 23 languages, from English and Vietnamese to Chinese, Korean, Japanese and Russian, so newcomers can use eno in their own language from day one.',
+          vi: 'Trang web có 23 ngôn ngữ, từ tiếng Anh, tiếng Việt đến tiếng Trung, Hàn, Nhật và Nga, nên người mới đến dùng được eno bằng tiếng của mình ngay từ đầu.',
         },
         {
           en: 'Teachers can create a free profile that schools browse, schools and businesses can post jobs, and students and families can find a tutor among the teacher profiles.',
@@ -579,12 +579,12 @@ const ALL_SECTIONS: readonly AboutSection[] = [
     q: { en: 'Can I use eno.vn in my own language?', vi: 'Có thể dùng eno.vn bằng ngôn ngữ của mình không?' },
     open: [
       {
-        en: 'Yes. eno.vn is available in 11 languages: English, Vietnamese, Chinese, Korean, Japanese, Russian, Khmer, Malay, Thai, French and Hindi.',
-        vi: 'Có. eno.vn có 11 ngôn ngữ: tiếng Anh, tiếng Việt, tiếng Trung, tiếng Hàn, tiếng Nhật, tiếng Nga, tiếng Khmer, tiếng Mã Lai, tiếng Thái, tiếng Pháp và tiếng Hindi.',
+        en: 'Yes. eno.vn is available in 23 languages, among them English, Vietnamese, Chinese, Korean, Japanese, Russian, French, German, Spanish and Arabic.',
+        vi: 'Có. eno.vn có 23 ngôn ngữ, trong đó có tiếng Anh, tiếng Việt, tiếng Trung, tiếng Hàn, tiếng Nhật, tiếng Nga, tiếng Pháp, tiếng Đức, tiếng Tây Ban Nha và tiếng Ả Rập.',
       },
       {
-        en: 'The interface, listings and chat are translated as you go, so a post written in Vietnamese is readable in your language and a seller can read your message in theirs.',
-        vi: 'Giao diện, tin đăng và tin nhắn được dịch ngay khi bạn dùng, nên tin viết bằng tiếng Việt vẫn đọc được bằng ngôn ngữ của bạn, và người bán đọc được tin nhắn của bạn bằng tiếng của họ.',
+        en: 'The interface and chat work in all of them. Listings are machine-translated into 11; in most of the others you read them in English.',
+        vi: 'Giao diện và tin nhắn dùng được bằng tất cả các ngôn ngữ đó. Tin đăng được dịch máy sang 11 ngôn ngữ; với phần lớn các ngôn ngữ còn lại, bạn đọc tin bằng tiếng Anh.',
       },
     ],
     more: [

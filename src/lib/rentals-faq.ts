@@ -33,8 +33,8 @@ export const RENTALS_FAQ: readonly RentalsFaq[] = [
     id: 'foreigners',
     q: { en: "Can I rent through eno.vn if I don't speak Vietnamese?", vi: 'Không biết tiếng Việt có thuê nhà qua eno.vn được không?' },
     a: {
-      en: "Yes. eno.vn is available in 11 languages, and listings and chat are machine-translated, so you can read a Vietnamese landlord's listing and message them in your own language.",
-      vi: 'Được. eno.vn có 11 ngôn ngữ, tin đăng và tin nhắn được dịch máy, nên bạn đọc được tin của chủ nhà và nhắn tin bằng ngôn ngữ của mình.',
+      en: "Yes. eno.vn is available in 23 languages. Chat is machine-translated in all of them and listings in 11, so you can read a Vietnamese landlord's listing in English or your own language.",
+      vi: 'Được. eno.vn có 23 ngôn ngữ. Tin nhắn được dịch máy ở tất cả, tin đăng ở 11 ngôn ngữ, nên bạn đọc được tin của chủ nhà bằng tiếng Anh hoặc ngôn ngữ của mình.',
     },
   },
   {

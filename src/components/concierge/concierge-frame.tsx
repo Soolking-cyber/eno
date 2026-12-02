@@ -128,7 +128,7 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
     tr('Browsing, posting and messaging on eno are currently free, with no commission on a sale.', 'Xem tin, đăng tin và nhắn tin trên eno hiện đều miễn phí, không thu hoa hồng khi bán.'),
     tr("The HCMC Rent Index shows each district's median asking rent, updated daily.", 'Chỉ số giá thuê TP.HCM: giá chào thuê trung vị từng quận, cập nhật mỗi ngày.'),
     tr('See schools rated by teachers at eno.vn/schools.', 'Xem các trường được giáo viên đánh giá tại eno.vn/schools.'),
-    tr('eno works in 11 languages, and chats are translated for you.', 'eno có 11 ngôn ngữ, và tin nhắn được dịch tự động cho bạn.'),
+    tr('eno works in 23 languages, and chats are translated for you.', 'eno có 23 ngôn ngữ, và tin nhắn được dịch tự động cho bạn.'),
     tr('Make an offer in the chat: the seller can accept, decline or counter.', 'Trả giá ngay trong chat: người bán có thể đồng ý, từ chối hoặc trả giá lại.'),
     tr("A seller's phone shows only after they reply to you in the chat.", 'Số điện thoại của người bán chỉ hiện sau khi họ trả lời bạn trong chat.'),
     tr('Teachers can make a free profile at teacher.eno.vn.', 'Giáo viên có thể tạo hồ sơ miễn phí tại teacher.eno.vn.'),

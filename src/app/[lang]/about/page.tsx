@@ -140,7 +140,7 @@ const MARKETPLACE_WHAT = [
   // (src/lib/import-viewing-disclaimer.ts) — the eno team checks availability on any rental, linked
   // or not. A linked listing also has its own page here; only its button opens the source.
   'Listings posted here belong to the people who post them, and linked listings to the sites they come from. eno.vn does not own or supply what you see, and it is not a party to the deal you make — there is no checkout, no escrow and no payment on the platform. For a listing posted here, you message the seller in the app, agree between yourselves, and settle directly; a linked listing names the source site it comes from and links to the original posting.',
-  'Prices are set in Vietnamese đồng, and the site reads in your own language: listings, chat and the interface are translated as you go.',
+  'Prices are set in Vietnamese đồng, and the site reads in 23 languages: the interface and chat in all of them, listings in 11.',
 ]
 
 // ⚠️ "EACH SERVICE", SINGULAR AND SCOPED, ON PURPOSE. "our licensed partners" would imply a roster

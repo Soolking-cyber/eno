@@ -9,8 +9,8 @@ describe('the rentals hub questions', () => {
     for (const f of RENTALS_FAQ) {
       expect(f.q.en && f.q.vi && f.a.en && f.a.vi).toBeTruthy()
       // Prices and counts live in the Rent Index (recalculated daily); a cached hub must state standing facts only. "11 languages" is the one count, a fixed fact.
-      expect(f.a.en.replace('11 languages', '').replace('1-, 2- and 3-bedroom', '')).not.toMatch(/\d/)
-      expect(f.a.vi.replace('11 ngôn ngữ', '').replace(/1, 2 và 3/, '')).not.toMatch(/\d/)
+      expect(f.a.en.replace('23 languages', '').replace('listings in 11,', '').replace('1-, 2- and 3-bedroom', '')).not.toMatch(/\d/)
+      expect(f.a.vi.replace('23 ngôn ngữ', '').replace('11 ngôn ngữ', '').replace(/1, 2 và 3/, '')).not.toMatch(/\d/)
     }
   })
 

@@ -77,7 +77,7 @@ const FEATURES: { Icon: typeof Search | FeatureGlyph; id?: string; title: string
   { Icon: Tag, title: 'Messaging & offers', body: 'All contact happens in-app: tap Message to chat, or Make an offer to send a price the seller can accept or counter. Phone/Zalo is exchanged inside the chat, never published on the listing — which keeps spam out.' },
   { Icon: Bell, title: 'Notifications', body: 'The bell at the top-right alerts you to new messages and offers in real time, on desktop and mobile. Each notification links straight to the conversation.' },
   { Icon: Heart, title: 'Saving listings', body: 'Tap the heart on any card or listing to save it. Your saved items live in the Saved tab — handy for comparing places or items before you decide.' },
-  { Icon: Globe, title: 'Languages', body: 'The whole app and every listing auto-translate into 11 languages. We default to your device language; change it anytime in Account → Language.' },
+  { Icon: Globe, title: 'Languages', body: 'The site works in 23 languages, and listings are machine-translated into 11 of them. We default to your device language; change it anytime in Account → Language.' },
   // The shield-check: this bullet is eno telling a visitor how eno keeps them safe.
   { Icon: SealGlyph, title: 'Safe trading', body: 'Meet in public, inspect before paying, and never send a deposit through a link — eno.vn never asks for one. Report anything suspicious with the Report button.' },
 ]
