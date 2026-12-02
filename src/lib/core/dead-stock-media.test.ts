@@ -36,7 +36,7 @@ vi.mock('@/lib/db', () => {
   } }
 })
 const { referencedKeysSql, sweepDeadStockMedia } = await import('./dead-stock-media')
-const t = (id: string, path: string, bucket = 'listings') => ({ id, bucket, path })
+const row = (id: string, path: string, bucket = 'listings') => ({ id, bucket, path })
 
 type Pg = { exec: (sql: string) => Promise<unknown>; query: (sql: string, params?: unknown[]) => Promise<{ rows: Row[] }> }
 const pglite = await (async (): Promise<{ PGlite: { create: () => Promise<Pg> } } | null> => {
@@ -63,7 +63,7 @@ describe('sweepDeadStockMedia', () => {
   beforeEach(() => { Object.assign(h, { due: [], held: [], refreshed: [], adsHeld: [], removed: [], deleted: [], removeError: null, refFails: false, sql: [] }) })
 
   it('removes what nothing names, in one call per bucket; drops what a live row names; keeps an ad\'s picture', async () => {
-    h.due = [[t('1', 'a.webp'), t('2', 'b.webp'), t('3', 'v.mp4', 'listing-videos'), t('4', 'ads/x.webp'), t('5', 'ads/y.webp')]]
+    h.due = [[row('1', 'a.webp'), row('2', 'b.webp'), row('3', 'v.mp4', 'listing-videos'), row('4', 'ads/x.webp'), row('5', 'ads/y.webp')]]
     h.held = ['listings/b.webp']
     h.adsHeld = ['ads/x.webp']
     expect(await sweepDeadStockMedia()).toMatchObject({ removed: 3, dropped: 2, failed: 0 })
@@ -72,7 +72,7 @@ describe('sweepDeadStockMedia', () => {
   })
 
   it('⛔ a row a writer refreshed after the claim is left alone', async () => {
-    h.due = [[t('1', 'a.webp'), t('2', 'again.webp')]]
+    h.due = [[row('1', 'a.webp'), row('2', 'again.webp')]]
     h.refreshed = ['2']
     await sweepDeadStockMedia()
     expect(h.removed).toEqual([{ bucket: 'listings', paths: ['a.webp'] }])
@@ -80,11 +80,11 @@ describe('sweepDeadStockMedia', () => {
   })
 
   it('⛔ a failed reference read removes nothing and ends the run; a failed removal keeps the rows', async () => {
-    h.due = [[t('1', 'a.webp')], [t('2', 'b.webp')]]
+    h.due = [[row('1', 'a.webp')], [row('2', 'b.webp')]]
     h.refFails = true
     expect(await sweepDeadStockMedia()).toMatchObject({ removed: 0, failed: 1 })
     expect([h.removed, h.deleted, h.due.length]).toEqual([[], [], 1])
-    h.refFails = false; h.removeError = 'storage down'; h.due = [[t('1', 'a.webp')]]
+    h.refFails = false; h.removeError = 'storage down'; h.due = [[row('1', 'a.webp')]]
     expect(await sweepDeadStockMedia()).toMatchObject({ removed: 0, failed: 1 })
     expect(h.deleted).toEqual([])
   })
@@ -93,7 +93,7 @@ describe('sweepDeadStockMedia', () => {
     await sweepDeadStockMedia()
     expect(h.sql[0]).toMatch(/d\.reason = 'dead_stock' and d\.bucket = any\(/)
     expect(h.sql[0]).toMatch(/for update skip locked/)
-    h.sql = []; h.due = [[t('1', 'a.webp')]]
+    h.sql = []; h.due = [[row('1', 'a.webp')]]
     await sweepDeadStockMedia(new Date(), { budgetMs: -1 })
     expect(h.sql).toEqual([])
   })
