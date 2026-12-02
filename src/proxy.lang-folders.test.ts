@@ -37,13 +37,13 @@ describe('language folders in the proxy', () => {
       expect(await run('/ko/c/rentals?sort=new', headers)).toMatchObject({ rewrite: '/ko/c/rentals?sort=new', contentLanguage: 'ko' })
     }
     expect(await run('/zh-hans')).toMatchObject({ rewrite: '/zh-hans', contentLanguage: 'zh-hans' })
-    expect((await run('/zh-hans/help/how-to-post')).rewrite).toBe('/zh-hans/help/how-to-post')
+    expect((await run('/zh-hans/help/help-how-to-post')).rewrite).toBe('/zh-hans/help/help-how-to-post')
   })
 
   it('on: a path without a folder copy, a folder not live, or another spelling is not a folder page', async () => {
     pilot.lists = ON
     expect((await run('/ko/listings/abc', { cookie: 'lang=en' })).rewrite).toBe('/en/ko/listings/abc')
-    expect((await run('/ko/tools', { cookie: 'lang=en' })).rewrite).toBe('/en/ko/tools')
+    expect((await run('/ko/terms', { cookie: 'lang=en' })).rewrite).toBe('/en/ko/terms')
     expect((await run('/ja/c/rentals', { cookie: 'lang=en' })).rewrite).toBe('/en/ja/c/rentals')
     expect((await run('/zh-Hans/c/rentals', { cookie: 'lang=en' })).rewrite).toBe('/en/zh-Hans/c/rentals')
     // Plain URLs keep negotiating: a Korean cookie is still the English variant (the client swaps it), never a redirect.

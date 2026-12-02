@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { IS_SERVICES } from '@/lib/edition'
+import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 import { formatMoneyFull, moneyLocale } from '@/lib/vnd'
 import { affordability, percent } from '@/lib/rent-tools/calc'
 import { RENT_TOOLS } from '@/lib/rent-tools/registry'
@@ -19,12 +20,14 @@ const SLUG = 'rent-affordability-calculator'
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
+  await primeFolderCopy(lang)
   return rentToolMetadata(SLUG, lang, META)
 }
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
   if (IS_SERVICES) notFound()
   const { lang } = await params
+  await primeFolderCopy(lang)
   const locale = moneyLocale(lang)
   const d = (n: number) => formatMoneyFull(n, '₫', locale)
   const ex = affordability(EXAMPLE.pay, EXAMPLE.rent)

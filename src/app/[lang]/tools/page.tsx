@@ -5,6 +5,7 @@ import { Header } from '@/components/marketplace/header'
 import { Footer } from '@/components/marketplace/footer'
 import { T, toolPageMetadata } from '@/components/marketplace/rent-tool-page'
 import { IS_SERVICES } from '@/lib/edition'
+import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 import { RENT_TOOLS, RENT_TOOL_SLUGS, rentToolPath } from '@/lib/rent-tools/registry'
 import { liveTools, toolPath } from '@/lib/tools/content'
 import { ViTwinLink } from '@/components/marketplace/vi-twin-link'
@@ -36,12 +37,14 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   // The page is a 404 on eno.forum (below); its head must not carry eno.vn's canonical and title into that 404 (Opus gate 2026-11-23).
   if (IS_SERVICES) return {}
   const { lang } = await params
+  await primeFolderCopy(lang)
   return toolPageMetadata('/tools', lang, META)
 }
 
 export default async function ToolsHub({ params }: { params: Promise<{ lang: string }> }) {
   if (IS_SERVICES) notFound()
   const { lang } = await params
+  await primeFolderCopy(lang)
   const rows = [
     ...RENT_TOOL_SLUGS.map((s) => ({ href: rentToolPath(s, lang), label: RENT_TOOLS[s].label, blurb: RENT_TOOLS[s].blurb })),
     ...liveTools().map(({ spec }) => ({ href: toolPath(spec.slug, lang), label: spec.title, blurb: spec.description })),

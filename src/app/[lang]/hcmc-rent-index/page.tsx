@@ -5,6 +5,7 @@ import { pageShare } from '@/lib/site-identity'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
+import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 import { moneyLocale } from '@/lib/vnd'
 import { Tr } from '@/context/language-context'
 import { Bilingual } from '@/components/marketplace/bilingual'
@@ -49,6 +50,7 @@ const URL_ = `${ORIGIN}${PATH}`
  */
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
+  await primeFolderCopy(lang)
   // eno.forum answers 404 here (the page body's notFound), so it never reads the snapshot for a head nobody sees.
   const lookup = IS_SERVICES ? ({ known: false } as const) : await loadRentIndex()
   const { title, description } = rentIndexMeta(lookup.known ? lookup.index : null, lang)
@@ -122,6 +124,7 @@ function jsonLd(index: RentIndex | null, lang: string): Record<string, unknown>[
 export default async function HcmcRentIndexPage({ params }: { params: Promise<{ lang: string }> }) {
   if (IS_SERVICES) notFound()
   const { lang } = await params
+  await primeFolderCopy(lang)
   const locale = moneyLocale(lang)
   const teachGuides = teachGuideLinks(['where-to-live-in-ho-chi-minh-city-as-a-teacher', 'cost-of-living-in-ho-chi-minh-city-for-teachers'])
   const lookup = await loadRentIndex()

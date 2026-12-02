@@ -63,7 +63,7 @@ describe('phoneGuideRail — the second-hand rail under the phone guides', () =>
 
   it('SeoArticle applies it by default, and a page\'s own rail still wins', () => {
     const src = readFileSync('src/components/marketplace/seo-article.tsx', 'utf8')
-    expect(src).toContain('const rail = content.rail ?? phoneGuideRail(content.canonical)')
+    expect(src).toContain('const rail = content.rail ?? phoneGuideRail(plainPath)')
     expect(src).toMatch(/\{rail && <SeoListingRail \{\.\.\.rail\}/)
   })
 })

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { folderMetadata } from '@/lib/folder-metadata'
+import { folderHead, folderMetadata } from '@/lib/folder-metadata'
+import { liveFolderOf } from '@/lib/lang-pinned'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { pageShare, withinResult } from '@/lib/site-identity'
@@ -55,7 +56,10 @@ const contentOf = (page: SchoolPage): SchoolPageContent => ({ reviews: page.revi
 
 /** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
 export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
-  return folderMetadata((await props.params).lang, await baseMetadata(props))
+  const { lang, slug } = await props.params
+  const md = await folderMetadata(lang, await baseMetadata(props))
+  const page = liveFolderOf(lang) ? await load(slug) : null
+  return page ? folderHead(lang, md, schoolPageJobsOnly(contentOf(page)) ? 'schoolJobs' : 'school', { name: page.school.name }) : md
 }
 
 async function baseMetadata({ params }: Props): Promise<Metadata> {

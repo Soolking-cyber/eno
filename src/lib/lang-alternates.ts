@@ -59,6 +59,6 @@ export function langAlternatesFor(
   // A live folder's render is canonical at its folder (it is one of the set); a folder language without a copy of this path
   // never renders it (the proxy 404s), so the English fallback below is not reached for one.
   const folder = liveFolderOf(lang, lists)
-  const canonical = lang === 'vi' ? at(viTwinPath(path)) : folder && hasFolderTwin(path, lists) ? at(folderPath(folder, path)) : set.en
+  const canonical = lang === 'vi' ? at(viTwinPath(path)) : folder && hasFolderTwin(path, folder, lists) ? at(folderPath(folder, path)) : set.en
   return { canonical, languages: set as HreflangSet }
 }

@@ -1,5 +1,6 @@
 import { AlertTriangle, Info, ListChecks } from '@/components/ui/icons'
-import { HereLink, OfficialLink, P, Ul, type ArticleSection } from './seo-article'
+import { HereLink, OfficialLink, P, Ul, type ArticleLang, type ArticleSection } from './seo-article'
+import type { ArticleStrings } from '@/lib/i18n/article-text'
 import { parseInline, TEACHER_APP_ORIGIN, type InlineToken } from '@/lib/teach-guides/inline'
 import type { TeachBlock, TeachGuide } from '@/lib/teach-guides/schema'
 import { formatArticleDate } from '@/lib/dates'
@@ -30,8 +31,8 @@ import { AI_ILLUSTRATION, guideImageSrc, questionAnchors } from '@/lib/guides/gu
  */
 const OWN_HOST = /^https:\/\/([a-z0-9-]+\.)*eno\.vn(\/|$)/i
 
-function Inline({ src, isLiveHref, lang = 'en' }: { src: string; isLiveHref: (href: string) => boolean; lang?: 'en' | 'vi' }) {
-  return <>{renderTokens(parseInline(src, lang), isLiveHref, lang)}</>
+function Inline({ src, isLiveHref, lang = 'en' }: { src: string; isLiveHref: (href: string) => boolean; lang?: ArticleLang }) {
+  return <>{renderTokens(parseInline(src, lang === 'vi' ? 'vi' : 'en'), isLiveHref, lang)}</>
 }
 
 /** Longest run kept as <strong>: Seobility flags bold text past ~70 characters (74 was flagged, the longest unflagged 42). */
@@ -57,7 +58,7 @@ function plainText(tokens: InlineToken[]): string {
  */
 const STRONG_SEEN = new WeakMap<(href: string) => boolean, Set<string>>()
 
-function renderTokens(tokens: InlineToken[], isLiveHref: (href: string) => boolean, lang: 'en' | 'vi' = 'en'): React.ReactNode[] {
+function renderTokens(tokens: InlineToken[], isLiveHref: (href: string) => boolean, lang: ArticleLang = 'en'): React.ReactNode[] {
   return tokens.map((t, i) => {
     if (t.t === 'text') return t.v
     // Money never breaks across a line: "25,000,000 đ" split after the comma reads as two numbers.
@@ -89,11 +90,14 @@ function renderTokens(tokens: InlineToken[], isLiveHref: (href: string) => boole
   })
 }
 
+/** A label in the page's language: the folder's word for the English one, else the English. */
+const say = (words: ArticleStrings | undefined, en: string) => words?.[en] ?? en
+
 /** Said to a screen reader before a callout: the icon is the only other difference between the tones. */
 const TONE_LABEL = { note: 'Note', warning: 'Warning', tip: 'Tip' } as const
 const TONE_LABEL_VI = { note: 'Ghi chú', warning: 'Cảnh báo', tip: 'Mẹo' } as const
 
-function Block({ b, isLiveHref, lang = 'en', anchor }: { b: TeachBlock; isLiveHref: (href: string) => boolean; lang?: 'en' | 'vi'; anchor?: string }) {
+function Block({ b, isLiveHref, lang = 'en', anchor, words }: { words?: ArticleStrings;  b: TeachBlock; isLiveHref: (href: string) => boolean; lang?: ArticleLang; anchor?: string }) {
   switch (b.type) {
     case 'p':
       return <P><Inline src={b.text} isLiveHref={isLiveHref} lang={lang} /></P>
@@ -123,7 +127,7 @@ function Block({ b, isLiveHref, lang = 'en', anchor }: { b: TeachBlock; isLiveHr
         <aside className="mt-5 flex max-w-[60ch] items-start gap-3 rounded-xl bg-tint p-4">
           <Icon className="mt-0.5 h-4 w-4 shrink-0 text-accent-foreground" aria-hidden />
           <div className="min-w-0 text-sm leading-relaxed text-body lg:text-base">
-            <span className="sr-only">{(lang === 'vi' ? TONE_LABEL_VI : TONE_LABEL)[b.tone]}: </span>
+            <span className="sr-only">{say(words, (lang === 'vi' ? TONE_LABEL_VI : TONE_LABEL)[b.tone])}: </span>
             {b.title && <p className="font-bold text-foreground">{b.title}</p>}
             <p className={b.title ? 'mt-1' : undefined}><Inline src={b.text} isLiveHref={isLiveHref} lang={lang} /></p>
           </div>
@@ -161,7 +165,7 @@ function Block({ b, isLiveHref, lang = 'en', anchor }: { b: TeachBlock; isLiveHr
  * floor would push it past the 672px column beside the rail at 1024px; from xl that column is 768px. The cells stay 14px, one
  * size for every table: at 16px the widest money tables would not fit beside the rail below xl.
  */
-function GuideTable({ b, isLiveHref, lang = 'en' }: { b: Extract<TeachBlock, { type: 'table' }>; isLiveHref: (href: string) => boolean; lang?: 'en' | 'vi' }) {
+function GuideTable({ b, isLiveHref, lang = 'en' }: { b: Extract<TeachBlock, { type: 'table' }>; isLiveHref: (href: string) => boolean; lang?: ArticleLang }) {
   const firstCol = b.headers.length <= 3 ? 'md:min-w-40' : 'xl:min-w-40'
   return (
     <figure className="mt-5 max-w-3xl">
@@ -206,14 +210,14 @@ function GuideTable({ b, isLiveHref, lang = 'en' }: { b: Extract<TeachBlock, { t
  * illustration (owner 2026-11-22; they are made with Codex, and a reader must not take one for a photo of a real place).
  * width/height from the guide, so the box is reserved before the bytes arrive (no layout shift). `priority` for the hero only.
  */
-export function GuideFigure({ pic, lang, priority = false, className = 'mt-6' }: { pic: { id: string; w: number; h: number; alt: string; caption?: string }; lang: 'en' | 'vi'; priority?: boolean; className?: string }) {
+export function GuideFigure({ pic, lang, priority = false, className = 'mt-6', words }: { words?: ArticleStrings;  pic: { id: string; w: number; h: number; alt: string; caption?: string }; lang: ArticleLang; priority?: boolean; className?: string }) {
   const src = guideImageSrc(pic.id)
   if (!src) return null
   return (
     <figure className={`${className} max-w-3xl`}>
       <Image src={src} width={pic.w} height={pic.h} alt={pic.alt} priority={priority} sizes="(min-width: 1024px) 48rem, 100vw" className="h-auto w-full rounded-media bg-muted" />
       <figcaption className="mt-2 text-sm text-ink-4">
-        {AI_ILLUSTRATION[lang]}
+        {say(words, AI_ILLUSTRATION[lang === 'vi' ? 'vi' : 'en'])}
         {pic.caption ? <span className="text-body"> · {pic.caption}</span> : null}
       </figcaption>
     </figure>
@@ -225,7 +229,7 @@ export function GuideFigure({ pic, lang, priority = false, className = 'mt-6' }:
  * renders after the section it names. Both OFF by default — the Teach in Vietnam pages keep exactly what they had; the
  * library guides (library-guide.tsx) turn them on.
  */
-export function teachGuideSections(g: TeachGuide, isLiveHref: (href: string) => boolean, lang: 'en' | 'vi' = 'en', opts: { outline?: boolean; figures?: boolean } = {}): ArticleSection[] {
+export function teachGuideSections(g: TeachGuide, isLiveHref: (href: string) => boolean, lang: ArticleLang = 'en', opts: { outline?: boolean; figures?: boolean; words?: ArticleStrings } = {}): ArticleSection[] {
   const questions = opts.outline ? questionAnchors(g) : null
   const sections: ArticleSection[] = g.sections.map((s, si) => {
     const qs = questions?.[si] ?? []
@@ -237,15 +241,15 @@ export function teachGuideSections(g: TeachGuide, isLiveHref: (href: string) => 
       ...(qs.length ? { children: qs.map((q) => ({ id: q.id, title: q.title })) } : {}),
       body: (
         <>
-          {s.blocks.map((b, i) => <Block key={i} b={b} isLiveHref={isLiveHref} lang={lang} anchor={anchorAt.get(i)} />)}
-          {figure ? <GuideFigure pic={figure} lang={lang} /> : null}
+          {s.blocks.map((b, i) => <Block key={i} b={b} isLiveHref={isLiveHref} lang={lang} anchor={anchorAt.get(i)} words={opts.words} />)}
+          {figure ? <GuideFigure pic={figure} lang={lang} words={opts.words} /> : null}
         </>
       ),
     }
   })
   sections.push({
     id: 'sources',
-    title: lang === 'vi' ? 'Nguồn' : 'Sources',
+    title: lang === 'vi' ? 'Nguồn' : say(opts.words, 'Sources'),
     body: (
       <>
         {lang === 'vi' ? (
@@ -253,6 +257,12 @@ export function teachGuideSections(g: TeachGuide, isLiveHref: (href: string) => 
             Thông tin trong bài được kiểm tra lần cuối vào{' '}
             <time dateTime={g.lastChecked}>{formatArticleDate(g.lastChecked, 'vi')}</time> dựa trên các nguồn dưới đây.
             Quy định, phí và thủ tục ở Việt Nam có thể thay đổi; với nguồn của cơ quan có thẩm quyền, trang hiện tại của họ có giá trị hơn bài này.
+          </P>
+        ) : opts.words?.[SOURCES_NOTE] ? (
+          <P>
+            {opts.words[SOURCES_NOTE].split('{date}')[0]}
+            <time dateTime={g.lastChecked}>{formatArticleDate(g.lastChecked, lang)}</time>
+            {opts.words[SOURCES_NOTE].split('{date}')[1]}
           </P>
         ) : (
           <P>
@@ -281,6 +291,10 @@ export function teachGuideSections(g: TeachGuide, isLiveHref: (href: string) => 
   return sections
 }
 
+/** The English note above a guide's sources, as src/content/article-chrome spells it (article-text.test.ts). */
+export const SOURCES_NOTE =
+  'Facts in this guide were last checked on {date} against the sources below. Rules, fees and processes in Vietnam change; where a source is an authority, its current page wins over this one.'
+
 const KEY_POINTS_ID = 'key-points'
 
 /**
@@ -290,11 +304,11 @@ const KEY_POINTS_ID = 'key-points'
  * on a phone SeoArticle's contents row sits right above it with its own.
  * 2026-11-07 audit: the points at the prose's 60ch measure and, from lg, its 18px; in the 3xl box they ran ~95 characters a line.
  */
-export function TeachKeyPoints({ g, isLiveHref, lang = 'en' }: { g: TeachGuide; isLiveHref: (href: string) => boolean; lang?: 'en' | 'vi' }) {
+export function TeachKeyPoints({ g, isLiveHref, lang = 'en', words }: { words?: ArticleStrings;  g: TeachGuide; isLiveHref: (href: string) => boolean; lang?: ArticleLang }) {
   return (
     <section aria-labelledby={KEY_POINTS_ID} className="mt-6 max-w-3xl border-b border-border pb-6">
       <h2 id={KEY_POINTS_ID} className="flex items-center gap-2 text-sm font-bold text-accent-foreground">
-        <ListChecks className="h-4 w-4" aria-hidden /> {lang === 'vi' ? 'Điểm chính' : 'Key points'}
+        <ListChecks className="h-4 w-4" aria-hidden /> {lang === 'vi' ? 'Điểm chính' : say(words, 'Key points')}
       </h2>
       <ul className="mt-3 max-w-[60ch] list-disc space-y-2 pl-5 text-base leading-relaxed text-body marker:text-ink-4 lg:text-lg">
         {g.keyPoints.map((k, i) => <li key={i}><Inline src={k} isLiveHref={isLiveHref} lang={lang} /></li>)}
@@ -338,7 +352,7 @@ const NEXT_STEP = 'Your next step on eno.vn'
  */
 export const TEACH_PROFILE_CTA = { href: TEACHER_APP_ORIGIN, label: 'Make a free teacher profile' } as const
 
-export function TeachNextStep() {
+export function TeachNextStep({ words }: { words?: ArticleStrings } = {}) {
   const items: { href: string; title: string; text: string; own?: boolean }[] = [
     {
       href: TEACH_PROFILE_CTA.href,
@@ -353,17 +367,17 @@ export function TeachNextStep() {
     { href: '/hcmc-rent-index', title: 'Check what rent costs by district', text: 'Median asking rents from thousands of live listings, updated daily.' },
   ]
   return (
-    <aside aria-label={NEXT_STEP} className="mt-14 max-w-3xl border-t border-border pt-8">
-      <h2 className="h-title mb-4 text-foreground">{NEXT_STEP}</h2>
+    <aside aria-label={say(words, NEXT_STEP)} className="mt-14 max-w-3xl border-t border-border pt-8">
+      <h2 className="h-title mb-4 text-foreground">{say(words, NEXT_STEP)}</h2>
       <ul className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
         {items.map((it) => (
           <li key={it.href} className="min-w-0">
             {it.own ? (
-              <a href={it.href} rel="noopener" className="text-base font-bold text-foreground hover:text-accent-foreground hover:underline">{it.title}</a>
+              <a href={it.href} rel="noopener" className="text-base font-bold text-foreground hover:text-accent-foreground hover:underline">{say(words, it.title)}</a>
             ) : (
-              <HereLink href={it.href}>{it.title}</HereLink>
+              <HereLink href={it.href}>{say(words, it.title)}</HereLink>
             )}
-            <p className="mt-1 text-sm leading-relaxed text-body">{it.text}</p>
+            <p className="mt-1 text-sm leading-relaxed text-body">{say(words, it.text)}</p>
           </li>
         ))}
       </ul>

@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { folderLanguages } from '@/test-helpers/folder-languages'
 
 const para = 'Thuê xe ở đây khá đơn giản, và những bước kiểm tra dưới đây quan trọng hơn việc chọn cửa hàng nào.'
 const HERO = 'c'.repeat(64)
@@ -43,8 +44,8 @@ const { LibraryGuide, LibraryHub, libraryGuideMetadata, libraryHubMetadata, rent
 describe('a page in the general guide library', () => {
   beforeEach(() => vi.setSystemTime(new Date('2026-11-04T05:00:00Z')))
 
-  it('a Vietnamese guide is Vietnamese all round: its chrome, its address, and a link to its other language', () => {
-    const html = renderToStaticMarkup(<LibraryGuide slug="thue-xe" lang="vi" />)
+  it('a Vietnamese guide is Vietnamese all round: its chrome, its address, and a link to its other language', async () => {
+    const html = renderToStaticMarkup(await LibraryGuide({ slug: 'thue-xe', lang: 'vi' }))
     expect(html).toContain('data-lang="vi"')
     expect(html).toContain('data-canonical="/huong-dan/thue-xe"')
     expect(html).toContain('data-alternate="/guides/rent-a-bike"')
@@ -55,36 +56,36 @@ describe('a page in the general guide library', () => {
     expect(html).not.toContain('Sources')
   })
 
-  it('an English one keeps English chrome', () => {
-    const html = renderToStaticMarkup(<LibraryGuide slug="rent-a-bike" lang="en" />)
+  it('an English one keeps English chrome', async () => {
+    const html = renderToStaticMarkup(await LibraryGuide({ slug: 'rent-a-bike', lang: 'en' }))
     expect(html).toContain('Key points')
     expect(html).toContain('Sources')
     expect(html).not.toContain('Điểm chính')
   })
 
-  it('is a 404 at the other language\'s address, before its day, without a review, or when it does not exist', () => {
+  it('is a 404 at the other language\'s address, before its day, without a review, or when it does not exist', async () => {
     for (const [slug, lang] of [['thue-xe', 'en'], ['rent-a-bike', 'vi'], ['not-yet', 'en'], ['unreviewed', 'en'], ['nothing', 'en']] as const) {
-      expect(() => renderToStaticMarkup(<LibraryGuide slug={slug} lang={lang} />), slug).toThrow('NOT_FOUND')
-      expect(libraryGuideMetadata(slug, lang).robots, slug).toEqual({ index: false })
+      await expect(LibraryGuide({ slug, lang }), slug).rejects.toThrow('NOT_FOUND')
+      expect((await libraryGuideMetadata(slug, lang)).robots, slug).toEqual({ index: false })
     }
   })
 
   it('a guide with a hero shares it: the link preview card is the picture, at its stored size', async () => {
-    const og = libraryGuideMetadata('pictured', 'en').openGraph as { images?: { url: string; width?: number; height?: number }[] }
+    const og = (await libraryGuideMetadata('pictured', 'en')).openGraph as { images?: { url: string; width?: number; height?: number }[] }
     expect(og.images?.[0]).toMatchObject({ url: `https://sb.eno.test/storage/v1/object/public/listings/guides/${HERO}.webp`, width: 1600, height: 900 })
     const { storedSize } = await import('@/lib/guides/guide-images')
     expect(storedSize({ w: 1792, h: 1024 }), 'a wider drawing is stored 1600 wide, and the card says so').toEqual({ w: 1600, h: 914 })
-    const plain = libraryGuideMetadata('rent-a-bike', 'en').openGraph as { images?: { url: string }[] }
+    const plain = (await libraryGuideMetadata('rent-a-bike', 'en')).openGraph as { images?: { url: string }[] }
     expect(plain.images?.[0]?.url ?? '').not.toContain('/guides/')
   })
 
-  it('money follows the article: a Vietnamese guide prints 150.000 đ, an English one 150,000 đ', () => {
-    expect(renderToStaticMarkup(<LibraryGuide slug="thue-xe" lang="vi" />)).toContain('150.000')
-    expect(renderToStaticMarkup(<LibraryGuide slug="rent-a-bike" lang="en" />)).toContain('150,000')
+  it('money follows the article: a Vietnamese guide prints 150.000 đ, an English one 150,000 đ', async () => {
+    expect(renderToStaticMarkup(await LibraryGuide({ slug: 'thue-xe', lang: 'vi' }))).toContain('150.000')
+    expect(renderToStaticMarkup(await LibraryGuide({ slug: 'rent-a-bike', lang: 'en' }))).toContain('150,000')
   })
 
-  it('links and Keep reading reach the other guides, and only live ones', () => {
-    const html = renderToStaticMarkup(<LibraryGuide slug="linking" lang="en" />)
+  it('links and Keep reading reach the other guides, and only live ones', async () => {
+    const html = renderToStaticMarkup(await LibraryGuide({ slug: 'linking', lang: 'en' }))
     expect(html).toContain('href="/guides/rent-a-bike"')
     expect(html).toContain('href="/huong-dan/thue-xe"')
     expect(html, 'not live yet: its words, no link').not.toContain('href="/guides/not-yet"')
@@ -93,23 +94,23 @@ describe('a page in the general guide library', () => {
     expect(html).toContain('data-related="/guides/rent-a-bike"')
   })
 
-  it('each language has its own list of its own guides, and they point at each other', () => {
-    const vi = renderToStaticMarkup(<LibraryHub lang="vi" />)
+  it('each language has its own list of its own guides, and they point at each other', async () => {
+    const vi = renderToStaticMarkup(await LibraryHub({ lang: 'vi' }))
     expect(vi).toContain('data-lang="vi"')
     expect(vi).toContain('data-canonical="/huong-dan"')
     expect(vi).toContain('href="/huong-dan/thue-xe"')
     expect(vi).not.toContain('href="/guides/rent-a-bike"')
     expect(vi).toContain('href="/guides"')
-    const en = renderToStaticMarkup(<LibraryHub lang="en" />)
+    const en = renderToStaticMarkup(await LibraryHub({ lang: 'en' }))
     expect(en).toContain('href="/guides/rent-a-bike"')
     expect(en, 'not its day yet').not.toContain('/guides/not-yet')
     expect(en, 'nobody read it').not.toContain('/guides/unreviewed')
     expect(en).toContain('href="/huong-dan"')
-    expect(libraryHubMetadata('vi').alternates).toEqual({ canonical: '/huong-dan' })
+    expect((await libraryHubMetadata('vi')).alternates).toEqual({ canonical: '/huong-dan' })
   })
 
-  it('a hub row\'s link is its title alone, the blurb beside it (Seobility crawl 5: title + blurb was a 200–240-character anchor)', () => {
-    const en = renderToStaticMarkup(<LibraryHub lang="en" />)
+  it('a hub row\'s link is its title alone, the blurb beside it (Seobility crawl 5: title + blurb was a 200–240-character anchor)', async () => {
+    const en = renderToStaticMarkup(await LibraryHub({ lang: 'en' }))
     const anchors = [...en.matchAll(/<a\b[^>]*href="(\/guides\/[^"]+|\/rent-affordability-calculator)"[^>]*>(.*?)<\/a>/g)]
     expect(anchors.length).toBeGreaterThan(1)
     for (const [, href, inner] of anchors) {
@@ -118,12 +119,12 @@ describe('a page in the general guide library', () => {
     }
   })
 
-  it('each hub lists the four rent tools under Tools, in its own language and at its own language’s address', () => {
-    const en = renderToStaticMarkup(<LibraryHub lang="en" />)
+  it('each hub lists the four rent tools under Tools, in its own language and at its own language’s address', async () => {
+    const en = renderToStaticMarkup(await LibraryHub({ lang: 'en' }))
     expect(en).toContain('<h2>Tools</h2>')
     for (const href of ['/rent-affordability-calculator', '/move-in-cost-calculator', '/rental-cost-comparison', '/vietnamese-price-converter']) expect(en).toContain(`href="${href}"`)
     expect(en).toContain('Rent affordability calculator')
-    const vi = renderToStaticMarkup(<LibraryHub lang="vi" />)
+    const vi = renderToStaticMarkup(await LibraryHub({ lang: 'vi' }))
     expect(vi).toContain('<h2>Công cụ</h2>')
     for (const href of ['/vi/rent-affordability-calculator', '/vi/move-in-cost-calculator', '/vi/rental-cost-comparison', '/vi/vietnamese-price-converter']) expect(vi).toContain(`href="${href}"`)
     expect(vi).toContain('So sánh chi phí thuê nhà')
@@ -138,34 +139,37 @@ describe('a page in the general guide library', () => {
     expect(en.indexOf('<h2>Tools</h2>')).toBeLessThan(en.indexOf('<h2>How these are made</h2>'))
   })
 
-  it('the services build gets no Tools section: the tool pages 404 there', () => {
+  it('the services build gets no Tools section: the tool pages 404 there', async () => {
     expect(rentToolsHubSection('en')).toHaveLength(1)
     edition.services = true
     try {
       expect(rentToolsHubSection('en')).toEqual([])
       expect(rentToolsHubSection('vi')).toEqual([])
       // …and the hub itself is a 404 there, so no render carries one either.
-      expect(() => renderToStaticMarkup(<LibraryHub lang="en" />)).toThrow('NOT_FOUND')
+      await expect(LibraryHub({ lang: 'en' })).rejects.toThrow('NOT_FOUND')
     } finally {
       edition.services = false
     }
   })
 
-  it('metadata names its own address and its pair', () => {
-    const m = libraryGuideMetadata('thue-xe', 'vi')
-    expect(m.alternates).toEqual({ canonical: '/huong-dan/thue-xe', languages: { en: '/guides/rent-a-bike', vi: '/huong-dan/thue-xe' } })
+  it('metadata names its own address and its pair', async () => {
+    const m = await libraryGuideMetadata('thue-xe', 'vi')
+    // Each live language folder names its copy too, and then the English is the default (lang-pinned.ts LIVE_FOLDERS).
+    const folders = folderLanguages('/guides/rent-a-bike')
+    const expected = { en: '/guides/rent-a-bike', vi: '/huong-dan/thue-xe', ...folders, ...(Object.keys(folders).length ? { 'x-default': '/guides/rent-a-bike' } : {}) }
+    expect(m.alternates).toEqual({ canonical: '/huong-dan/thue-xe', languages: expected })
   })
 
-  it('hands the article its approval on record and its sources: the day it was approved, linked to the hub\'s "How these are made"', () => {
-    const vi = renderToStaticMarkup(<LibraryGuide slug="thue-xe" lang="vi" />)
+  it('hands the article its approval on record and its sources: the day it was approved, linked to the hub\'s "How these are made"', async () => {
+    const vi = renderToStaticMarkup(await LibraryGuide({ slug: 'thue-xe', lang: 'vi' }))
     expect(vi).toContain('data-approved="2026-11-01 /huong-dan#how"')
     expect(vi).toContain('data-citations="VinFast|https://vinfastauto.com/vn_vi"')
-    expect(renderToStaticMarkup(<LibraryGuide slug="rent-a-bike" lang="en" />)).toContain('data-approved="2026-11-01 /guides#how"')
-    expect(renderToStaticMarkup(<LibraryGuide slug="stale" lang="en" />), 'updated after its approval: no approval shown').not.toContain('data-approved')
+    expect(renderToStaticMarkup(await LibraryGuide({ slug: 'rent-a-bike', lang: 'en' }))).toContain('data-approved="2026-11-01 /guides#how"')
+    expect(renderToStaticMarkup(await LibraryGuide({ slug: 'stale', lang: 'en' })), 'updated after its approval: no approval shown').not.toContain('data-approved')
   })
 
-  it('says which approved text it is showing, which is how eno Reach knows a rewrite has gone live', () => {
-    expect(libraryGuideMetadata('thue-xe', 'vi').other).toEqual({ 'eno-guide-digest': 'x' })
-    expect(libraryGuideMetadata('nothing', 'en').other).toBeUndefined()
+  it('says which approved text it is showing, which is how eno Reach knows a rewrite has gone live', async () => {
+    expect((await libraryGuideMetadata('thue-xe', 'vi')).other).toEqual({ 'eno-guide-digest': 'x' })
+    expect((await libraryGuideMetadata('nothing', 'en')).other).toBeUndefined()
   })
 })

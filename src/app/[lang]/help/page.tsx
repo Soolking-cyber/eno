@@ -10,6 +10,9 @@ import { HelpCenter, type HelpI18n } from '@/components/marketplace/help-center'
 import { loadHelpCenter } from '@/lib/help-center-data'
 import { cachedTranslations } from '@/lib/translate'
 import { LANG_COOKIE } from '@/lib/lang-variant'
+import { liveFolderOf } from '@/lib/lang-pinned'
+import { folderText } from '@/lib/i18n/folder-copy'
+import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 import { embedLanguages, pickEmbedded, readerLanguage } from './[id]/embed-languages'
 import { ViTwinLinkFromParams } from '@/components/marketplace/vi-twin-link'
 
@@ -47,7 +50,9 @@ async function baseMetadata({ params }: { params: Promise<{ lang: string }> }): 
 export const dynamic = 'force-dynamic'
 
 export default async function HelpPage({ params }: { params: Promise<{ lang: string }> }) {
-  const [data, jar, head] = await Promise.all([loadHelpCenter(), cookies(), headers()])
+  const { lang } = await params
+  const folder = liveFolderOf(lang)
+  const [data, jar, head] = await Promise.all([loadHelpCenter(), cookies(), headers(), primeFolderCopy(lang)])
   /**
    * EVERY QUESTION AND ANSWER IN THE READER'S LANGUAGE IN THE SERVER HTML (B5-HELP-VI, auth-02) — the
    * same embed /help/[id] makes for its h1 and body (L-CONTENT-VI). The curated Vietnamese of each
@@ -58,11 +63,15 @@ export default async function HelpPage({ params }: { params: Promise<{ lang: str
    * ⚠️ ONLY THE READER'S LANGUAGES (embed-languages.ts): the cache holds every language anyone has read
    * a help post in, and the rows read at most en, vi and the reader's own.
    */
-  const keep = embedLanguages(readerLanguage(jar.get(LANG_COOKIE)?.value, head.get('accept-language')))
+  // A language folder's address decides its language; elsewhere it is the reader's.
+  const keep = embedLanguages(folder ?? readerLanguage(jar.get(LANG_COOKIE)?.value, head.get('accept-language')))
   const raw = await cachedTranslations([
     ...data.answers.flatMap((p) => [p.title, p.body]),
     ...data.questions.map((p) => p.title),
   ])
+  // A curated answer in a folder is the folder's own copy (src/content/i18n/<lang>/article-chrome/help.json), checked for meaning, or else the
+  // English: never a cached machine row (the copy leaves out a text eno.vn may not publish in that language). A member's question keeps its row.
+  if (folder) for (const p of data.answers) if (p.id.startsWith('help-')) for (const text of [p.title, p.body]) raw[text] = { ...raw[text], [folder]: folderText(text, folder) }
   const i18n: HelpI18n = Object.fromEntries(Object.entries(raw).map(([text, map]) => [text, pickEmbedded(map, keep)]))
   return (
     <div className="flex min-h-page flex-col blob-bg">

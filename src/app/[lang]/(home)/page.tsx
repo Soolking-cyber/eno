@@ -1,5 +1,8 @@
 import { PHASE_PRODUCTION_BUILD } from 'next/constants'
 import { folderMetadata, pageTitleLang } from '@/lib/folder-metadata'
+import { SITE_TITLE } from '@/lib/site-title'
+import { liveFolderOf } from '@/lib/lang-pinned'
+import { MARKETPLACE_DESCRIPTION } from '@/lib/site-identity'
 import { DeskResolutionError, scopedListingWhere } from '@/lib/edition-scope'
 import { HOME_FEED_SEATS } from '@/lib/feed-diversity'
 import { inAppOnly } from '@/lib/in-app-listing'
@@ -28,7 +31,10 @@ export const revalidate = 21600 // 6h — the client explorer fetches live listi
 // B, V2) — home-metadata.ts has the rules.
 /** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
 export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
-  return folderMetadata((await props.params).lang, await baseMetadata(props))
+  const { lang } = await props.params
+  const md = await baseMetadata(props)
+  // The English title and description are the root layout's; a folder needs them here to put them in its language.
+  return folderMetadata(lang, liveFolderOf(lang) ? { title: SITE_TITLE, description: MARKETPLACE_DESCRIPTION, ...md } : md)
 }
 
 async function baseMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {

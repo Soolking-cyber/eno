@@ -4,7 +4,7 @@ import { LibraryHub, libraryHubMetadata } from '@/components/marketplace/library
 /** The Vietnamese guides (src/lib/guides). Pinned to its language by the proxy (src/lib/lang-pinned.ts). */
 export const revalidate = 3600
 
-export function generateMetadata(): Metadata {
+export function generateMetadata(): Promise<Metadata> {
   return libraryHubMetadata('vi')
 }
 

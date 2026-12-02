@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 import { renderToString } from 'react-dom/server'
 import ts from 'typescript'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import { folderLanguages } from '@/test-helpers/folder-languages'
 import { VI_OVERRIDES } from '@/generated/vi-overrides'
 import { EDITION_BANNED, visibleCodeText } from '@/test/edition-words'
 import { RENT_TOOLS, RENT_TOOL_SLUGS, type RentToolSlug } from '@/lib/rent-tools/registry'
@@ -114,7 +115,7 @@ describe('every rent tool page, in both languages', () => {
     const m = await pages[slug].generateMetadata({ params: Promise.resolve({ lang }) })
     expect(m.alternates).toEqual({
       canonical: lang === 'vi' ? `/vi/${slug}` : `/${slug}`,
-      languages: { en: `/${slug}`, 'vi-VN': `/vi/${slug}`, 'x-default': `/${slug}` },
+      languages: { en: `/${slug}`, 'vi-VN': `/vi/${slug}`, ...folderLanguages(`/${slug}`), 'x-default': `/${slug}` },
     })
     // Within a result's width (serp-width.ts): " | eno.vn" while it fits, the tool's own words when it does not.
     expect(fitsTitle(String(m.title), 70)).toBe(true)

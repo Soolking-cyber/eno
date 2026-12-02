@@ -53,9 +53,10 @@ describe('batch 95 — the job page says it once (owner-approved 2026-11-14, dec
     // The class list is src/lib/rental-sheet.ts PAGE_TITLE (a job is never the rental sheet, so a job's H1 always wears it).
     // (The goods sheet's H1 below md since 2026-11-14, cook r06 "item" — never on a job either: `goodsSheet` needs `factsLine`.)
     // …and a linked job's below sm, the display role (JOB_TITLE, owner-approved 2026-11-14, cook r06 jobs; src/lib/job-sheet.ts).
-    expect(PAGE).toContain('<LocalizedTitleHeading className={rentalSheet ? SHEET_TITLE : goodsSheet ? GOODS_TITLE : isJob ? JOB_TITLE : PAGE_TITLE} title={h1Text.title} titleVi={h1Text.titleVi} i18n={h1Text.i18n} goods={goodsSheet} />')
+    expect(PAGE).toContain('<LocalizedTitleHeading className={rentalSheet ? SHEET_TITLE : goodsSheet ? GOODS_TITLE : isJob ? JOB_TITLE : PAGE_TITLE} title={h1Text.title} titleVi={h1Text.titleVi} i18n={h1Text.i18n} fresh={fresh && h1Text.title === listing.title} goods={goodsSheet} />')
     expect(PAGE_TITLE).toBe('text-xl font-bold leading-snug sm:text-2xl sm:leading-tight text-foreground [overflow-wrap:anywhere]')
-    expect(PAGE.match(/h1Text\./g)).toHaveLength(3)
+    // Four: the three role props, and `fresh`, which holds only where the H1 is the listing's own title (cdb747242).
+    expect(PAGE.match(/h1Text\./g)).toHaveLength(4)
   })
   it('⛔ the <title>, og and share titles, the md+ crumb leaf and the Details heading keep the full title', () => {
     // The FULL title, never the role-only H1 — in the variant's language: since Seobility crawl 10 (2026-11-26) the English <title>
@@ -64,7 +65,7 @@ describe('batch 95 — the job page says it once (owner-approved 2026-11-14, dec
     expect(PAGE).toContain("cachedTranslations([listing.title], { langs: [vi ? 'vi' : 'en'] })")
     expect(PAGE).toContain('const shareTitle = vi ? titleFor : listing.title')
     expect(PAGE.match(/const displayTitle = listing\.title/g)).toHaveLength(2)
-    expect(PAGE).toContain('<span className="hidden font-medium text-foreground md:inline"><LocalizedTitle title={listing.title} titleVi={listing.titleVi} i18n={i18n[listing.title]} /></span>')
+    expect(PAGE).toContain('<span className="hidden font-medium text-foreground md:inline"><LocalizedTitle title={listing.title} titleVi={listing.titleVi} i18n={i18n[listing.title]} fresh={fresh} /></span>')
     expect(PAGE).toContain('<ShareButton url={canonicalUrl} title={displayTitle} className="border border-border" />')
   })
   it('no "Salary: see the original posting": a no-pay linked job renders no price block at all', () => {

@@ -2,7 +2,7 @@ import { Prisma } from '@/generated/prisma/client'
 import { db } from '@/lib/db'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { IS_SERVICES } from '@/lib/edition'
-import { VI_PILOT_MARKETPLACE, alternateSet, viPilotFor, type ViPilot } from '@/lib/lang-pinned'
+import { VI_PILOT_MARKETPLACE, alternateSet, folderPath, hasFolderTwin, viPilotFor, type ViPilot } from '@/lib/lang-pinned'
 import { teacherSitemapScope } from '@/lib/teachers/search-index'
 import { MIN_IMPORT_DESCRIPTION_CHARS } from '@/lib/thin-import'
 import { DUPLICATE_IMPORT_SQL } from '@/lib/duplicate-import'
@@ -189,6 +189,14 @@ export function langUrlEntries(origin: string, path: string, lastmod = '', lists
   const links = Object.entries(set).map(([hl, href]) => `<xhtml:link rel="alternate" hreflang="${hl}" href="${href}"/>`).join('')
   // Every language's URL once (x-default repeats the English one), each carrying the whole set — a live folder's copy too.
   return [...new Set(Object.values(set))].map((loc) => `  <url><loc>${loc}</loc>${lastmod}${links}</url>\n`)
+}
+
+/**
+ * An ENGLISH ARTICLE's folder copies (lang-pinned.ts FOLDER_FAMILIES: a guide, a teaching guide): one `<url>` per live folder that
+ * has the translation. No `xhtml:link` here: an article has no `/vi` twin, and its head carries the whole reciprocal set.
+ */
+export function articleFolderEntries(origin: string, path: string, lastmod = '', lists: ViPilot = sitemapViLists()): string[] {
+  return (lists.folders ?? []).filter((l) => hasFolderTwin(path, l, lists)).map((l) => `  <url><loc>${origin}${folderPath(l, path)}</loc>${lastmod}</url>\n`)
 }
 
 /**

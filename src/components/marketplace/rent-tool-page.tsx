@@ -5,6 +5,7 @@ import { Footer } from '@/components/marketplace/footer'
 import { Bilingual } from '@/components/marketplace/bilingual'
 import { SITE_NAME } from '@/lib/edition'
 import { fillTemplate } from '@/lib/i18n/placeholders'
+import { folderText } from '@/lib/i18n/folder-copy'
 import { langAlternatesFor } from '@/lib/lang-alternates'
 import { localizedHref } from '@/lib/lang-pinned'
 import { titleWithSite } from '@/lib/meta-description'
@@ -29,7 +30,7 @@ export type FaqEntry = { q: Copy; a: Copy; values?: Values }
 
 /** A line of copy in the page's language, `{placeholders}` filled — the string <T> prints for en and vi. */
 export function copyIn(c: Copy, lang: string, values: Values = {}): string {
-  return fillTemplate(lang === 'vi' ? c.vi : c.en, c.en, values)
+  return fillTemplate(lang === 'vi' ? c.vi : folderText(c.en, lang), c.en, values)
 }
 
 /** A line of copy: the authored Vietnamese for `vi`, the English (machine-translated client-side) for the rest. */

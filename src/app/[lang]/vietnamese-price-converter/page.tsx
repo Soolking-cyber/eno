@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { IS_SERVICES } from '@/lib/edition'
+import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 import { formatMoneyFull, moneyLocale } from '@/lib/vnd'
 import { parseVnPrice, vietnameseWords } from '@/lib/rent-tools/vn-price'
 import { RENT_TOOLS } from '@/lib/rent-tools/registry'
@@ -19,12 +20,14 @@ const SLUG = 'vietnamese-price-converter'
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
+  await primeFolderCopy(lang)
   return rentToolMetadata(SLUG, lang, META)
 }
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
   if (IS_SERVICES) notFound()
   const { lang } = await params
+  await primeFolderCopy(lang)
   const d = (n: number) => formatMoneyFull(n, '₫', moneyLocale(lang))
   const inWords = (n: number) => `${vietnameseWords(n)} đồng`
   const units = { k: d(1e3).replace(/\s?đ$/, ''), m: d(1e6).replace(/\s?đ$/, ''), b: d(1e9).replace(/\s?đ$/, ''), ty15: d(1_500_000_000) }

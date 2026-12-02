@@ -3,8 +3,9 @@ import { readFileSync } from 'node:fs'
 import {
   FOLDER_EXCLUDE, FOLDER_LANGS, LIVE_FOLDERS, VI_PILOT_MARKETPLACE, alternateSet, folderOf, folderPath, folderPrefixed, hasFolderTwin,
   hasViTwin, hreflangOf, languageOfSegment, liveFolderOf, localizedHref, pathInLanguage, pinnedPair, pinnedRoute, pinnedVariant,
-  stripViPrefix, viPilotFor, type ViPilot,
+  stripViPrefix, viPilotFor, folderPathTag, type ViPilot,
 } from './lang-pinned'
+import { pathTag } from '../../scripts/gen-folder-content.mjs'
 import { langAlternatesFor } from './lang-alternates'
 import { publicPathname } from './lang-variant'
 import { langUrlEntries } from './sitemap'
@@ -15,13 +16,13 @@ import { folderSitemapEntries, folderSitemapFile } from '@/app/sitemaps/[file]/f
  * ⛔ LANGUAGE FOLDERS (owner 2026-12-02, "indexing needs it so we can index it in all these languages fully"). Every helper
  * takes the lists, so this runs the merged state (no folder live) and a state with Korean and Simplified Chinese live.
  */
-const OFF: ViPilot = VI_PILOT_MARKETPLACE
+const OFF: ViPilot = { ...VI_PILOT_MARKETPLACE, folders: [] }
 const ON: ViPilot = { ...VI_PILOT_MARKETPLACE, folders: ['ko', 'zh-Hans'] }
 
-describe('the merged state: no folder is live, nothing changes', () => {
-  it('LIVE_FOLDERS ships empty, and the forum never has folders', () => {
-    expect(LIVE_FOLDERS).toEqual([])
-    expect(OFF.folders).toEqual([])
+describe('no folder live: nothing changes', () => {
+  it('Russian is the live folder, and the forum never has folders', () => {
+    expect(LIVE_FOLDERS).toEqual(['ru'])
+    expect(VI_PILOT_MARKETPLACE.folders).toEqual(['ru'])
     expect(viPilotFor(true, ['/'], [], [], [], ['ko']).folders).toEqual([])
   })
 
@@ -30,7 +31,7 @@ describe('the merged state: no folder is live, nothing changes', () => {
       expect(pinnedRoute(p, OFF), p).toBeNull()
       expect(folderPrefixed(p, OFF), p).toBeNull()
     }
-    expect(hasFolderTwin('/c/rentals', OFF)).toBe(false)
+    expect(hasFolderTwin('/c/rentals', 'ko', OFF)).toBe(false)
     expect(localizedHref('/c/rentals', 'ko', OFF)).toBe('/c/rentals')
     expect(localizedHref('/c/rentals', 'vi', OFF)).toBe('/vi/c/rentals')
     expect(alternateSet('/c/rentals', (p) => p, OFF)).toEqual({ en: '/c/rentals', 'vi-VN': '/vi/c/rentals', 'x-default': '/c/rentals' })
@@ -60,7 +61,7 @@ describe('folders on (Korean and Simplified Chinese)', () => {
     expect(pinnedRoute('/ko/c/rentals', ON)).toEqual({ variant: 'ko', internalPath: '/c/rentals' })
     expect(pinnedRoute('/zh-hans/c/rentals/district-1', ON)).toEqual({ variant: 'zh-hans', internalPath: '/c/rentals/district-1' })
     expect(pinnedRoute('/zh-hans/help', ON)).toEqual({ variant: 'zh-hans', internalPath: '/help' })
-    for (const p of ['/ko/', '/KO/c/rentals', '/zh-Hans/c/rentals', '/ja/c/rentals', '/ko/listings/abc', '/ko/tools', '/ko/hcmc-rent-index', '/kopi', '/ko/vi/c/rentals']) {
+    for (const p of ['/ko/', '/KO/c/rentals', '/zh-Hans/c/rentals', '/ja/c/rentals', '/ko/listings/abc', '/kopi', '/ko/vi/c/rentals']) {
       expect(pinnedRoute(p, ON), p).toBeNull()
     }
     expect(pinnedVariant('/ko/c/rentals', ON)).toBe('ko')
@@ -71,13 +72,19 @@ describe('folders on (Korean and Simplified Chinese)', () => {
     expect(isReservedHandle('fil')).toBe(true)
   })
 
-  it('FOLDER_EXCLUDE only removes twin families, and they get no folder', () => {
+  it('every twin family outside FOLDER_EXCLUDE has a folder copy, the tools and the rent index too', () => {
     for (const p of ['/hcmc-rent-index', '/rent-affordability-calculator', '/tools', '/tools/vnd-usd-converter', '/robusta-coffee-price-vietnam']) {
       expect(hasViTwin(p, ON), p).toBe(true)
-      expect(FOLDER_EXCLUDE.some((re) => re.test(p)), p).toBe(true)
-      expect(hasFolderTwin(p, ON), p).toBe(false)
+      expect(FOLDER_EXCLUDE.some((re) => re.test(p)), p).toBe(false)
+      expect(hasFolderTwin(p, 'ko', ON), p).toBe(true)
     }
-    for (const p of ['/', '/c/rentals', '/c/rentals/district-1', '/help', '/help/how-to-post', '/schools']) expect(hasFolderTwin(p, ON), p).toBe(true)
+    expect(hasFolderTwin('/tools/vnd-usd-converter', 'ko', { ...ON, folderMissing: { ko: ['/tools/vnd-usd-converter'] } })).toBe(false)
+    for (const p of ['/', '/c/rentals', '/c/rentals/district-1', '/help', '/help/help-how-to-post', '/schools']) expect(hasFolderTwin(p, 'ko', ON), p).toBe(true)
+    // A member's own question has no folder copy: its words are theirs.
+    expect(hasFolderTwin('/help/cmsygei5b00001zq4lf3e9v0k', 'ko', ON)).toBe(false)
+    // A help answer with no translation is listed by its tag, not its address.
+    expect(hasFolderTwin('/help/help-how-to-post', 'ko', { ...ON, folderMissing: { ko: [folderPathTag('/help/help-how-to-post')] } })).toBe(false)
+    expect(pathTag('/help/help-how-to-post')).toBe(folderPathTag('/help/help-how-to-post'))
   })
 
   it('links: a folder page (or a live folder\'s reader) links into the folder where the target has a copy', () => {
@@ -85,7 +92,7 @@ describe('folders on (Korean and Simplified Chinese)', () => {
     expect(localizedHref('/', 'zh-Hans', ON)).toBe('/zh-hans')
     expect(localizedHref('/?category=jobs', 'zh-hans', ON)).toBe('/zh-hans?category=jobs')
     expect(localizedHref('/listings/abc', 'ko', ON)).toBe('/listings/abc')
-    expect(localizedHref('/tools', 'ko', ON)).toBe('/tools')
+    expect(localizedHref('/tools', 'ko', ON)).toBe('/ko/tools')
     expect(localizedHref('https://eno.vn/c/rentals', 'ko', ON)).toBe('https://eno.vn/c/rentals')
     expect(localizedHref('/c/rentals', 'ja', ON)).toBe('/c/rentals')
     expect(localizedHref('/c/rentals', 'en', ON)).toBe('/c/rentals')
@@ -143,7 +150,7 @@ describe('folders on (Korean and Simplified Chinese)', () => {
     expect(langAlternatesFor('/c/rentals', 'vi', undefined, o, ON)?.canonical).toBe(`${o}/vi/c/rentals`)
     expect(langAlternatesFor('/c/rentals', 'ko', { index: false }, o, ON)).toBeNull()
     // An excluded family keeps its two languages.
-    expect(Object.keys(langAlternatesFor('/tools', 'en', undefined, o, ON)!.languages)).toEqual(['en', 'vi-VN', 'x-default'])
+    expect(Object.keys(langAlternatesFor('/tools', 'en', undefined, o, ON)!.languages)).toEqual(['en', 'vi-VN', 'ko', 'zh-Hans', 'x-default'])
   })
 
   it('sitemap: each language\'s URL once, each with the whole set; the per-folder file keeps only its own', () => {
@@ -159,5 +166,28 @@ describe('folders on (Korean and Simplified Chinese)', () => {
     expect(folderSitemapFile('zh-Hans.xml', ON)).toBeNull()
     expect(folderSitemapFile('ja.xml', ON)).toBeNull()
     expect(folderSitemapFile('ko.xml', OFF)).toBeNull()
+  })
+})
+
+describe('article libraries: a folder copy only where the translation is complete (FOLDER_MISSING)', () => {
+  const GAP: ViPilot = { ...ON, folderMissing: { ko: ['/guides/not-translated'] } }
+
+  it('routes a translated guide, and sends an untranslated one to English for now', () => {
+    expect(pinnedRoute('/ko/guides', GAP)).toEqual({ variant: 'ko', internalPath: '/guides' })
+    expect(pinnedRoute('/ko/teach-in-vietnam/some-guide', GAP)).toEqual({ variant: 'ko', internalPath: '/teach-in-vietnam/some-guide' })
+    expect(pinnedRoute('/ko/guides/not-translated', GAP)).toEqual({ redirect: '/guides/not-translated', temporary: true })
+    // The gap is that language's alone.
+    expect(pinnedRoute('/zh-hans/guides/not-translated', GAP)).toEqual({ variant: 'zh-hans', internalPath: '/guides/not-translated' })
+  })
+
+  it('links, and the picker, never name a folder page that does not render', () => {
+    expect(localizedHref('/guides/a-guide?x=1#y', 'ko', GAP)).toBe('/ko/guides/a-guide?x=1#y')
+    expect(localizedHref('/guides/not-translated', 'ko', GAP)).toBe('/guides/not-translated')
+    expect(pathInLanguage('/guides/not-translated', 'ko', GAP)).toBe('/guides/not-translated')
+  })
+
+  it('listings, sellers, legal pages and the Vietnamese guides have no folder copy', () => {
+    for (const p of ['/listings/abc', '/sellers/abc', '/terms', '/privacy', '/regulations', '/returns', '/prohibited', '/huong-dan/bai-viet', '/gia'])
+      expect(hasFolderTwin(p, 'ko', GAP), p).toBe(false)
   })
 })

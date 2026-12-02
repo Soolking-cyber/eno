@@ -5,7 +5,8 @@ import { isNoindex, langAlternatesFor } from './lang-alternates'
 import { hasViTwin, langAlternates, VI_PILOT_MARKETPLACE, type ViPilot } from './lang-pinned'
 
 // vitest runs as the services edition (vitest.config.ts), where VI_PILOT is empty: pass the marketplace's lists.
-const MARKET = VI_PILOT_MARKETPLACE
+// The two-language rules: no folder live (lang-folders.test.ts holds the folders').
+const MARKET: ViPilot = { ...VI_PILOT_MARKETPLACE, folders: [] }
 const OFF: ViPilot = { live: [], retired: [], families: [], retiredFamilies: [] }
 const NOINDEX = { index: false, follow: true }
 

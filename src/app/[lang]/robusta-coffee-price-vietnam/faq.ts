@@ -1,3 +1,5 @@
+import { folderText } from '@/lib/i18n/folder-copy'
+
 /**
  * The page's questions, in both authored languages, for the FAQPage JSON-LD. ⚠️ page.tsx renders the SAME pairs as literal
  * <Bilingual> elements (scripts/gen-ui-strings.mjs harvests only literals for the nine machine-translated languages);
@@ -43,8 +45,8 @@ export function faqPageJsonLd(lang: string): Record<string, unknown> {
     '@type': 'FAQPage',
     mainEntity: FAQS.map((f) => ({
       '@type': 'Question',
-      name: vi ? f.qVi : f.q,
-      acceptedAnswer: { '@type': 'Answer', text: vi ? f.aVi : f.a },
+      name: vi ? f.qVi : folderText(f.q, lang),
+      acceptedAnswer: { '@type': 'Answer', text: vi ? f.aVi : folderText(f.a, lang) },
     })),
   }
 }

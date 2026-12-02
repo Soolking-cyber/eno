@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { IS_SERVICES } from '@/lib/edition'
+import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 import { localizedHref } from '@/lib/lang-pinned'
 import { RENT_TOOLS, RENT_TOOL_SLUGS, rentToolPath } from '@/lib/rent-tools/registry'
 import { liveTool } from '@/lib/tools/content'
@@ -28,6 +29,7 @@ const TEXT = {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang, slug } = await params
+  await primeFolderCopy(lang)
   const spec = IS_SERVICES ? null : liveTool(slug)
   if (!spec) return {}
   return toolPageMetadata(`/tools/${slug}`, lang, { title: spec.title, description: spec.description })
@@ -36,6 +38,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function Page({ params }: Params) {
   if (IS_SERVICES) notFound()
   const { lang, slug } = await params
+  await primeFolderCopy(lang)
   const spec = liveTool(slug)
   if (!spec) notFound()
   const locale = moneyLocale(lang)

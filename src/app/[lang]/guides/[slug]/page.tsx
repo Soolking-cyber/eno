@@ -15,9 +15,12 @@ export function generateStaticParams() {
 type Props = { params: Promise<{ lang: string; slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return libraryGuideMetadata((await params).slug, 'en')
+  const { slug, lang } = await params
+  return libraryGuideMetadata(slug, 'en', lang)
 }
 
 export default async function Page({ params }: Props) {
-  return <LibraryGuide slug={(await params).slug} lang="en" />
+  const { slug, lang } = await params
+  // `lang`: the [lang] segment — `en` at /guides, a live folder at /<folder>/guides (lang-pinned.ts FOLDER_FAMILIES).
+  return <LibraryGuide slug={slug} lang="en" seg={lang} />
 }

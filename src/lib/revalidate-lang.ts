@@ -23,5 +23,5 @@ export function revalidatePublicPath(path: string, type?: 'page' | 'layout'): vo
   // ⛔ AND EVERY LIVE LANGUAGE FOLDER'S COPY (src/lib/lang-pinned.ts LIVE_FOLDERS): `/ko/c/rentals` is the ISR entry
   // `/ko/c/rentals`, which neither variant's tag reaches. Only for a path that has folder copies (hasFolderTwin), which is
   // the only kind a folder renders; none while no folder is live.
-  if (hasFolderTwin(path, VI_PILOT)) for (const lang of VI_PILOT.folders ?? []) revalidatePath(`/${folderOf(lang)}${path === '/' ? '' : path}`, type)
+  for (const lang of VI_PILOT.folders ?? []) if (hasFolderTwin(path, lang, VI_PILOT)) revalidatePath(`/${folderOf(lang)}${path === '/' ? '' : path}`, type)
 }

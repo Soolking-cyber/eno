@@ -21,7 +21,7 @@ import { teachGuideLinks } from './teach-guides/site-links'
  * reader both know.
  */
 
-export type CategoryGuide = { href: string; label: string; blurb: string; lang: 'en' | 'vi' }
+export type CategoryGuide = { href: string; label: string; blurb: string; /** en | vi, or the folder language the page put it in. */ lang: string }
 
 /** At most this many — a block of links, not a second index page. */
 export const CATEGORY_GUIDE_LIMIT = 4

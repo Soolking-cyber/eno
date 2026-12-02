@@ -59,7 +59,7 @@ describe('batch 90 — a Blvck bike\'s description does not print eno\'s intro s
     expect(PAGE).toContain("const blvckIntros = rawListing.seller.officialPartner === true && (rawListing.externalId ?? '').startsWith('blvck:')\n    ? blvckIntroSentences({ title: listing.title, titleVi: listing.titleVi })\n    : []")
   })
   it('hands them to the description, which drops only an exact first paragraph; every other listing passes an empty list', () => {
-    expect(PAGE).toContain('<ListingDescription text={listing.description} vi={listing.descriptionVi} i18n={i18n[listing.description]} dropLead={blvckIntros} ')
+    expect(PAGE).toContain('<ListingDescription text={listing.description} vi={listing.descriptionVi} i18n={i18n[listing.description]} fresh={fresh} dropLead={blvckIntros} ')
     const comp = readFileSync(join(process.cwd(), 'src/components/marketplace/listing-content.tsx'), 'utf8')
     expect(comp).toContain('const shown = withoutLeadParagraph(showOriginal ? text : out, dropLead ?? [])')
   })

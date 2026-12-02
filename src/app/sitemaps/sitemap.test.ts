@@ -315,6 +315,12 @@ vi.mock('@/lib/edition-scope', () => ({
     ({ AND: [w, { sellerId: { notIn: ['desk-seller'] } }, ...(opts?.teachers ? [] : [{ categoryId: { not: 'cat-teachers' } }])] }),
 }))
 
+// These are the two-language rules: no language folder is live here (lang-folders.test.ts and folder-entries.test.ts hold the folders').
+vi.mock('@/lib/lang-pinned', async (load) => {
+  const m = await load<typeof import('@/lib/lang-pinned')>()
+  return { ...m, LIVE_FOLDERS: [], VI_PILOT_MARKETPLACE: { ...m.VI_PILOT_MARKETPLACE, folders: [] } }
+})
+
 import { GET as indexGET } from '@/app/sitemap.xml/route'
 import { sitemapIndexChildren } from '@/app/sitemap.xml/build'
 import { GET as pagesGET } from '@/app/sitemaps/pages.xml/route'

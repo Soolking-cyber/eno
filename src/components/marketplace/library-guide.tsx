@@ -15,7 +15,10 @@ import { GuideFigure, TeachKeyPoints, teachGuideSections } from './teach-guide-b
 import { guideImageSrc, readingMinutes, storedSize } from '@/lib/guides/guide-images'
 import { titleWithSite } from '@/lib/meta-description'
 import { RENT_TOOLS, RENT_TOOL_SLUGS, rentToolPath } from '@/lib/rent-tools/registry'
-import { localizedHref } from '@/lib/lang-pinned'
+import { VI_PILOT, folderPath, hasFolderTwin, hreflangOf, liveFolderOf, localizedHref, type FolderLang } from '@/lib/lang-pinned'
+import { articleStrings, swapStrings, type ArticleStrings } from '@/lib/i18n/article-text'
+import { folderText } from '@/lib/i18n/folder-copy'
+import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 
 /**
  * One page for a guide in the general library (src/lib/guides), at /guides/<slug> in English and /huong-dan/<slug> in Vietnamese. A slug asked for at the other language's address is a 404, so
@@ -33,6 +36,42 @@ function isLiveHref(href: string, now: Date): boolean {
     return !!e && e.lang === lang && isGuideLive(e, now)
   }
   return isLiveTeachHref(href, now)
+}
+
+/**
+ * ⛔ THE LANGUAGES ONE GUIDE IS DECLARED IN — the same set on its English page, its Vietnamese pair and every folder copy, so no
+ * page names one that does not name it back. Without a folder copy it is what it always was: the pair, or nothing.
+ */
+function guideAlternates(entry: { slug: string; lang: Lang; pair?: string }, now: Date): Record<string, string> | null {
+  const pair = entry.pair ? guideEntry(entry.pair) : null
+  const livePair = pair && isGuideLive(pair, now) ? pair : null
+  const en = entry.lang === 'en' ? entry : livePair?.lang === 'en' ? livePair : null
+  const folders = en ? (VI_PILOT.folders ?? []).filter((f) => hasFolderTwin(guidePath(en), f)) : []
+  if (!livePair && !folders.length) return null
+  const out: Record<string, string> = { ...(livePair ? { [livePair.lang]: guidePath(livePair) } : {}), [entry.lang]: guidePath(entry) }
+  if (en && folders.length) {
+    for (const f of folders) out[hreflangOf(f)] = folderPath(f, guidePath(en))
+    out['x-default'] = guidePath(en)
+  }
+  return out
+}
+
+/** The folder a page renders in: only an English guide has folder copies, and only where its translation is complete. */
+const folderFor = (seg: string | undefined, lang: Lang, path: string): FolderLang | null => {
+  const folder = seg && lang === 'en' ? liveFolderOf(seg) : null
+  return folder && hasFolderTwin(path, folder) ? folder : null
+}
+
+/** A related guide on a folder page: its own title and blurb in the language, at its folder address; one without a copy is left out. */
+async function folderRelated(slugs: readonly string[], folder: FolderLang, now: Date) {
+  // A card's own name is in the folder's copy (article-chrome/cards.json) where the guide's title differs from it.
+  await primeFolderCopy(folder)
+  const rows = await Promise.all(slugs.flatMap((s) => relatedLink(s, now).map((r) => ({ ...r, slug: s }))).map(async (r) => {
+    if (!hasFolderTwin(r.href, folder)) return []
+    const words = await articleStrings(folder, guideEntry(r.slug) ? 'guides' : 'teach-in-vietnam', r.slug)
+    return [{ href: folderPath(folder, r.href), label: words[r.label] ?? folderText(r.label, folder), blurb: words[r.blurb] ?? folderText(r.blurb, folder) }]
+  }))
+  return rows.flat()
 }
 
 /** A related slug is this library's first, then the teach library's. One that is not live is left out. */
@@ -70,11 +109,28 @@ const HUB = {
 
 const hubGuides = (lang: Lang, now: Date) => (IS_SERVICES ? [] : liveGuides(now).filter((e) => e.lang === lang))
 
-export function libraryHubMetadata(lang: Lang): Metadata {
+/** The English hub's words in a folder language: no claim about a person's approval, which is of the English text. */
+const HUB_FOLDER = {
+  description: 'Practical guides from eno.vn on renting, hiring, selling and doing business in Vietnam, checked against their sources.',
+  how: 'Each guide is written in English from pages it cites and checked against those pages; this page is a machine translation of it. Every guide lists its sources and the day they were last checked.',
+} as const
+
+function hubAlternates(): Record<string, string> | null {
+  const folders = (VI_PILOT.folders ?? []).filter((f) => hasFolderTwin(GUIDE_BASE.en, f))
+  if (!folders.length) return null
+  return { en: GUIDE_BASE.en, ...Object.fromEntries(folders.map((f) => [hreflangOf(f), folderPath(f, GUIDE_BASE.en)])), 'x-default': GUIDE_BASE.en }
+}
+
+export async function libraryHubMetadata(lang: Lang, seg?: string): Promise<Metadata> {
   if (!hubGuides(lang, requestNow()).length) return { title: `Not found | ${SITE_NAME}`, robots: { index: false } }
   const hub = HUB[lang]
-  const title = titleWithSite(hub.title, SITE_NAME)
-  return { title, description: hub.description, alternates: { canonical: hub.path }, robots: TEACH_ROBOTS, ...pageShare({ title, description: hub.description, url: hub.path, type: 'website' }) }
+  const folder = folderFor(seg, lang, hub.path)
+  const words = folder ? await articleStrings(folder, 'article-chrome', 'chrome') : {}
+  const title = titleWithSite(words[hub.title] ?? hub.title, SITE_NAME)
+  const description = folder ? (words[HUB_FOLDER.description] ?? HUB_FOLDER.description) : hub.description
+  const path = folder ? folderPath(folder, hub.path) : hub.path
+  const languages = lang === 'en' ? hubAlternates() : null
+  return { title, description, alternates: { canonical: path, ...(languages ? { languages } : {}) }, robots: TEACH_ROBOTS, ...pageShare({ title, description, url: path, type: 'website' }) }
 }
 
 /**
@@ -128,11 +184,18 @@ function TitleRow({ href, label, blurb }: { href: string; label: string; blurb: 
   )
 }
 
-export function LibraryHub({ lang }: { lang: Lang }) {
+export async function LibraryHub({ lang, seg }: { lang: Lang; seg?: string }) {
   const now = requestNow()
-  const guides = hubGuides(lang, now)
-  if (!guides.length) notFound()
   const hub = HUB[lang]
+  const folder = folderFor(seg, lang, hub.path)
+  // On a folder hub: the guides with a folder copy only, so no row leads out of the language.
+  const guides = hubGuides(lang, now).filter((e) => !folder || hasFolderTwin(guidePath(e), folder))
+  if (!guides.length) notFound()
+  const words: ArticleStrings = folder ? await articleStrings(folder, 'article-chrome', 'chrome') : {}
+  const w = (t: string) => words[t] ?? t
+  const at = (p: string) => (folder ? folderPath(folder, p) : p)
+  const heads = new Map(folder ? await Promise.all(guides.map(async (e) => [e.slug, await articleStrings(folder, 'guides', e.slug)] as const)) : [])
+  const own = (e: { slug: string }, t: string) => heads.get(e.slug)?.[t] ?? t
   const otherLang: Lang = lang === 'en' ? 'vi' : 'en'
   // 2026-11-06 audit: each guide is a row of its own, the shape of SeoArticle's "Keep reading" rows: its title on a line,
   // what it answers under it, a hairline between, the whole row the link. It was a bullet that ran title and blurb into
@@ -140,49 +203,54 @@ export function LibraryHub({ lang }: { lang: Lang }) {
   const sections: ArticleSection[] = [
     {
       id: 'all',
-      title: hub.listTitle,
+      title: w(hub.listTitle),
       body: (
         <>
           <Rows bordered className="max-w-[60ch]">
             {guides.map((e) => (
-              <TitleRow key={e.slug} href={guidePath(e)} label={guideLabel(e)} blurb={guideBlurb(e)} />
+              <TitleRow key={e.slug} href={at(guidePath(e))} label={own(e, guideLabel(e))} blurb={own(e, guideBlurb(e))} />
             ))}
           </Rows>
           {hubGuides(otherLang, now).length > 0 && <P><HereLink href={HUB[otherLang].path}>{hub.other}</HereLink></P>}
         </>
       ),
     },
-    ...rentToolsHubSection(lang),
-    { id: 'how', title: hub.howTitle, body: <P>{hub.how}</P> },
+    // The tools' own names are not in the article text: a folder hub lists them once their pages have folder copies.
+    ...(folder ? [] : rentToolsHubSection(lang)),
+    { id: 'how', title: w(hub.howTitle), body: <P>{folder ? w(HUB_FOLDER.how) : hub.how}</P> },
   ]
   const dates = guides.map((e) => guideDates(e).published).sort()
   const content: ArticleContent = {
-    eyebrow: hub.crumb, h1: hub.title, intro: hub.description, canonical: hub.path, lang, published: dates[0], updated: dates[dates.length - 1],
+    eyebrow: w(hub.crumb), h1: w(hub.title), intro: folder ? w(HUB_FOLDER.description) : hub.description, canonical: at(hub.path), lang: folder ?? lang, ...(folder ? { words, translationOf: hub.path } : {}), published: dates[0], updated: dates[dates.length - 1],
     // A list of guides, not a guide: no byline (each guide carries its own).
     byline: false,
     // The site's name, not "Home" (NAV-10; Seobility crawl 5: "Home" also names the furniture category's tile).
-    breadcrumb: [{ label: SITE_NAME, href: '/' }, { label: hub.crumb, href: hub.path }],
+    breadcrumb: [{ label: SITE_NAME, href: at('/') }, { label: w(hub.crumb), href: at(hub.path) }],
     sections, faqs: [],
   }
   return <SeoArticle content={content} />
 }
 
-export function libraryGuideMetadata(slug: string, lang: Lang): Metadata {
-  const hit = load(slug, lang, requestNow())
+export async function libraryGuideMetadata(slug: string, lang: Lang, seg?: string): Promise<Metadata> {
+  const now = requestNow()
+  const hit = load(slug, lang, now)
   if (!hit) return { title: `Not found | ${SITE_NAME}`, robots: { index: false } }
   // Within a result, the site named once (site-identity.ts withinResult; Seobility crawl 3: 24 guide titles over 580 px,
   // 12 descriptions over 1,000 px).
-  const { title, description } = withinResult(`${hit.guide.title} | ${SITE_NAME}`, hit.guide.description)
-  const path = guidePath(hit.entry)
-  const pair = hit.entry.pair ? guideEntry(hit.entry.pair) : null
+  const folder = folderFor(seg, lang, guidePath(hit.entry))
+  const guide = folder ? swapStrings(hit.guide, await articleStrings(folder, 'guides', slug)) : hit.guide
+  const { title, description } = withinResult(`${guide.title} | ${SITE_NAME}`, guide.description)
+  const path = folder ? folderPath(folder, guidePath(hit.entry)) : guidePath(hit.entry)
+  const languages = guideAlternates(hit.entry, now)
   return {
     title,
     description,
-    alternates: { canonical: path, ...(pair && isGuideLive(pair, requestNow()) ? { languages: { [pair.lang]: guidePath(pair), [lang]: path } } : {}) },
+    alternates: { canonical: path, ...(languages ? { languages } : {}) },
     robots: TEACH_ROBOTS,
-    ...pageShare({ title, description, url: path, type: 'article', ...heroShare(hit.guide) }),
+    ...pageShare({ title, description, url: path, type: 'article', ...heroShare(guide) }),
     // Which approved text this page is showing: eno Reach reads it to say "On eno.vn", because a rewritten guide's address answers with the old words until the deploy.
-    ...(hit.entry.reviewedDigest ? { other: { 'eno-guide-digest': hit.entry.reviewedDigest } } : {}),
+    // Never on a folder copy: the digest is of the approved English.
+    ...(hit.entry.reviewedDigest && !folder ? { other: { 'eno-guide-digest': hit.entry.reviewedDigest } } : {}),
   }
 }
 
@@ -197,41 +265,47 @@ function heroShare(g: { images?: { hero?: { id: string; w: number; h: number; al
   return src && hero ? { images: [{ url: src, width: storedSize(hero).w, height: storedSize(hero).h, alt: hero.alt }] } : {}
 }
 
-export function LibraryGuide({ slug, lang }: { slug: string; lang: Lang }) {
+export async function LibraryGuide({ slug, lang, seg }: { slug: string; lang: Lang; seg?: string }) {
   const now = requestNow()
   const hit = load(slug, lang, now)
   if (!hit) notFound()
-  const { entry, guide } = hit
+  const { entry } = hit
+  const folder = folderFor(seg, lang, guidePath(entry))
+  const guide = folder ? swapStrings(hit.guide, await articleStrings(folder, 'guides', slug)) : hit.guide
+  const words: ArticleStrings | undefined = folder ? await articleStrings(folder, 'article-chrome', 'chrome') : undefined
+  const at = (p: string) => (folder ? folderPath(folder, p) : p)
+  const shown = folder ?? lang
   const liveHref = (href: string) => isLiveHref(href, now)
   const pair = entry.pair ? guideEntry(entry.pair) : null
   const content: ArticleContent = {
     eyebrow: guide.eyebrow,
     h1: guide.h1,
     intro: guide.intro,
-    canonical: guidePath(entry),
-    lang,
+    canonical: at(guidePath(entry)),
+    lang: shown,
+    ...(folder ? { words, translationOf: guidePath(entry) } : {}),
     ...guideDates(entry),
     ...(pair && isGuideLive(pair, now) ? { alternate: { lang: pair.lang, href: guidePath(pair), name: guideLabel(pair) } } : {}),
     breadcrumb: [
-      { label: SITE_NAME, href: '/' },
-      { label: HUB[lang].crumb, href: HUB[lang].path },
-      { label: guide.h1, href: guidePath(entry) },
+      { label: SITE_NAME, href: at('/') },
+      { label: words?.[HUB[lang].crumb] ?? HUB[lang].crumb, href: at(HUB[lang].path) },
+      { label: guide.h1, href: at(guidePath(entry)) },
     ],
     ledeRow: (
       <>
-        <TeachKeyPoints g={guide} isLiveHref={liveHref} lang={lang} />
-        {guide.images?.hero ? <GuideFigure pic={guide.images.hero} lang={lang} priority /> : null}
+        <TeachKeyPoints g={guide} isLiveHref={liveHref} lang={shown} words={words} />
+        {guide.images?.hero ? <GuideFigure pic={guide.images.hero} lang={shown} priority words={words} /> : null}
       </>
     ),
-    sections: teachGuideSections(guide, liveHref, lang, { outline: true, figures: true }),
+    sections: teachGuideSections(guide, liveHref, shown, { outline: true, figures: true, words }),
     readingMinutes: readingMinutes(guide, lang),
     // The approval on record (registry `reviewed`, digest-checked in src/lib/guides/content.ts), linked to the hub's "How these are made".
     // Never older than the page's own "Updated" date: an approval from before the last change would not be an approval of this text.
-    ...(entry.reviewed && entry.reviewed >= (guideDates(entry).updated ?? '') ? { approved: { on: entry.reviewed, how: `${HUB[lang].path}#how` } } : {}),
+    ...(!folder && entry.reviewed && entry.reviewed >= (guideDates(entry).updated ?? '') ? { approved: { on: entry.reviewed, how: `${HUB[lang].path}#how` } } : {}),
     citations: guide.sources.map((src) => ({ name: src.title, url: src.url })),
     ...(heroSrc(guide) ? { image: [heroSrc(guide)!] } : {}),
     faqs: guide.faqs,
-    related: guide.related.flatMap((s) => relatedLink(s, now)),
+    related: folder ? await folderRelated(guide.related, folder, now) : guide.related.flatMap((s) => relatedLink(s, now)),
   }
   return <SeoArticle content={content} />
 }

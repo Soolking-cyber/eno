@@ -2,6 +2,10 @@ import { SITE_NAME } from '@/lib/edition'
 import { sentenceDescription, titleWithSite } from '@/lib/meta-description'
 import { formatMoneyFull } from '@/lib/vnd'
 import type { RentIndex } from '@/lib/rent-index'
+import { liveFolderOf } from '@/lib/lang-pinned'
+import { folderText } from '@/lib/i18n/folder-copy'
+import { monthYearIn, longDayIn } from '@/lib/i18n/folder-dates'
+import HEADS from '@/content/article-chrome/heads.json'
 
 /**
  * The rent index's <title> and description, in the words people ask in ("rent prices in Ho Chi Minh City by district") and
@@ -37,6 +41,22 @@ export function rentIndexMeta(index: RentIndex | null, lang: string): { title: s
     // Within a result (Seobility crawl 4, 2026-11-25: /vi at 1,022 px of 1,000): whole sentences where they fit, else a cut
     // at a word (the figures' sentence alone is under sentenceDescription's 120-character floor).
     return { title, description: sentenceDescription(description) }
+  }
+
+  // A language folder's head (src/lib/lang-pinned.ts): the same sentences from their templates, the dates in its locale.
+  const folder = liveFolderOf(lang)
+  if (folder) {
+    const title = ok ? folderText(HEADS.rentIndexTitleMonth, lang, { month: monthYearIn(ok, folder) }) : folderText(HEADS.rentIndexTitle, lang)
+    const list = index && ok
+      ? (['br1', 'br2'] as const).flatMap((b) => {
+          const m = index.cityBands[b]?.median
+          return m != null && m > 0 ? [folderText(b === 'br1' ? HEADS.oneBedroom : HEADS.twoBedroom, lang, { price: money(m) })] : []
+        })
+      : []
+    const description = list.length && ok
+      ? folderText(HEADS.rentIndexDescription, lang, { day: longDayIn(ok, folder), figures: list.join(', '), count: count(index!.used) })
+      : folderText(HEADS.rentIndexDescriptionPlain, lang)
+    return { title: titleWithSite(title, SITE_NAME, 60), description: sentenceDescription(description) }
   }
 
   const month = ok ? `, ${hcmc('en-GB', { month: 'long', year: 'numeric' })}` : ''

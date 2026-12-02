@@ -1,5 +1,8 @@
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
-import { folderMetadata, pageTitleLang } from '@/lib/folder-metadata'
+import { folderHead, folderMetadata, pageTitleLang } from '@/lib/folder-metadata'
+import { folderPath, hasFolderTwin, liveFolderOf } from '@/lib/lang-pinned'
+import { folderText } from '@/lib/i18n/folder-copy'
+import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { PLACES_KIND_PARAM, RENTAL_PLACES } from '@/lib/rental-places'
 import { HOME_RENTAL_SUBCATS, HOMES_ONLY_PARAM } from '@/lib/rental-homes'
@@ -120,7 +123,22 @@ export async function generateStaticParams() {
 
 /** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
 export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
-  return folderMetadata((await props.params).lang, await baseMetadata(props))
+  const { lang, category } = await props.params
+  const md = await folderMetadata(lang, await baseMetadata(props))
+  // The English head counts its stock in the sentence, which no stored translation can match: a folder says it without the counts.
+  const loaded = liveFolderOf(lang) ? await loadCategory(category) : null
+  return loaded ? folderHead(lang, md, 'category', { name: loaded.cat.name }) : md
+}
+
+/** A folder page's guide cards: the name and line in its language, at the guide's folder address where it has one. */
+function folderGuides(guides: ReturnType<typeof guidesForCategory>, lang: string): ReturnType<typeof guidesForCategory> {
+  const folder = liveFolderOf(lang)
+  if (!folder) return guides
+  return guides.filter((g) => g.lang === 'en').map((g) => {
+    const label = folderText(g.label, folder)
+    // The card's language is the one its words are in: a title with no translation stays an English card.
+    return { ...g, href: hasFolderTwin(g.href, folder) ? folderPath(folder, g.href) : g.href, label, blurb: folderText(g.blurb, folder), lang: label === g.label ? g.lang : folder }
+  })
 }
 
 async function baseMetadata({ params }: Props): Promise<Metadata> {
@@ -198,6 +216,8 @@ async function baseMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CategoryPage({ params }: Props) {
   const { lang, category } = await params
+  // Before any folderText() below (folder-copy.ts): generateMetadata primes it too, but nothing orders that before this body.
+  await primeFolderCopy(lang)
   // Same cached loader generateMetadata used, so within this request the category lookup and the
   // live count are each done once — `total` below IS the number the robots decision was made on,
   // which is what stops the page claiming a count its own indexing directive disagrees with.
@@ -333,7 +353,7 @@ export default async function CategoryPage({ params }: Props) {
   // empty category is a signpost to nothing, which is why it lives in the non-empty branch below.
   // ⚠️ MARKETPLACE ONLY: on eno.forum these links would promote its self-canonical COPIES of eno.vn's
   // guides before the owner decides the cross-host canonicals — /llms.txt and the footer omit them there.
-  const guides = total > 0 && !IS_SERVICES ? guidesForCategory(cat.slug, pageLang(lang)) : []
+  const guides = total > 0 && !IS_SERVICES ? folderGuides(guidesForCategory(cat.slug, pageLang(lang)), lang) : []
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
   // The crumb names follow the page's language, equal to the visible crumbs in `(index)/layout.tsx` (V2).
   const crumbs = crumbNames(cat, pageLang(lang))

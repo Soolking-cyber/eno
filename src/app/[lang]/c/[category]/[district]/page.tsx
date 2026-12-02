@@ -1,5 +1,6 @@
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
-import { folderMetadata, pageTitleLang } from '@/lib/folder-metadata'
+import { folderHead, folderMetadata, pageTitleLang } from '@/lib/folder-metadata'
+import { liveFolderOf } from '@/lib/lang-pinned'
 import { isRetiredNavCategory } from '@/lib/retired-categories'
 import { loadRentIndex, type RentIndexLookup } from '../../../hcmc-rent-index/load-rent-index'
 import { publishableCells, type RentCell } from '@/lib/district-rent-cells'
@@ -304,7 +305,11 @@ async function resolve(params: Props['params']) {
 
 /** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
 export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
-  return folderMetadata((await props.params).lang, await baseMetadata(props))
+  const { lang } = await props.params
+  const md = await folderMetadata(lang, await baseMetadata(props))
+  if (!liveFolderOf(lang)) return md
+  const { data } = await resolve(props.params)
+  return folderHead(lang, md, 'place', { name: data.cat.name, place: data.searchPlace.en })
 }
 
 async function baseMetadata({ params }: Props): Promise<Metadata> {

@@ -201,7 +201,7 @@ describe('/c/[category] wires both links through localizedHref, each on its own 
   // guidesForCategory itself is edition-blind (its tests run as eno.forum); the PAGE keeps the Guides block — the teach
   // library's links among them — off eno.forum, where the library is a 308 to eno.vn.
   it('the Guides block, teach links included, is computed only on the marketplace', () => {
-    expect(page).toMatch(/const guides = total > 0 && !IS_SERVICES \? guidesForCategory\(/)
+    expect(page).toMatch(/const guides = total > 0 && !IS_SERVICES \? folderGuides\(guidesForCategory\(/)
   })
 })
 

@@ -11,6 +11,9 @@ import { loadHelpThread, loadRelatedHelp } from '@/lib/help-center-data'
 import { cachedTranslations } from '@/lib/translate'
 import { LANG_COOKIE } from '@/lib/lang-variant'
 import { embedLanguages, pickEmbedded, readerLanguage } from './embed-languages'
+import { liveFolderOf } from '@/lib/lang-pinned'
+import { folderText } from '@/lib/i18n/folder-copy'
+import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 import { HelpThreadClient, type HelpComment } from './help-thread-client'
 import { ViTwinLinkFromParams } from '@/components/marketplace/vi-twin-link'
 import { AdSenseSlot } from '@/components/marketplace/adsense-slot'
@@ -32,9 +35,12 @@ async function baseMetadata({ params }: Params): Promise<Metadata> {
   // (L-CONTENT-VI) — one indexed read, the same one the page makes below.
   // ⚠️ AND ITS META DESCRIPTION (OpenSEO audit 2026-11-26): the Vietnamese variant carried the English body's opening as its
   // description under a Vietnamese title, so Google showed Vietnamese searchers an English snippet. Same cache, same read.
+  const folder = liveFolderOf(lang)
   const vi = lang === 'vi' ? await cachedTranslations([thread.post.title, thread.post.body]) : {}
-  const viTitle = vi[thread.post.title]?.vi
-  const viBody = vi[thread.post.body]?.vi
+  if (folder) await primeFolderCopy(folder)
+  const own = (text: string) => { const t = folder ? folderText(text, folder) : text; return t === text ? undefined : t }
+  const viTitle = folder ? own(thread.post.title) : vi[thread.post.title]?.vi
+  const viBody = folder ? own(thread.post.body) : vi[thread.post.body]?.vi
   // Both share cards are built by withShare() from the thread's OWN title, on either variant: a share
   // scraper sends no language, so the card must not depend on which variant it happened to hit.
   const meta = withShare({
@@ -48,6 +54,8 @@ async function baseMetadata({ params }: Params): Promise<Metadata> {
   // keeps the plain canonical alone. The share card above, og:url included, is the same on both variants.
   const twin = langAlternatesFor(`/help/${id}`, lang, meta.robots)
   const head = twin ? { ...meta, alternates: twin } : meta
+  // An answer edited since it was translated reads English in the folder: shown, not offered to a search engine as that language.
+  if (folder && (!viTitle || !viBody)) return { ...meta, robots: { index: false, follow: true } }
   // Within a result like the English one (withShare runs withinResult on it; Seobility crawl 3: 4 Vietnamese titles too long).
   // Only the page's own description follows the variant; the share card's (og/twitter) stays English, as the title's does.
   // Cut the way the English one is (withShare → withinResult → a whole sentence within 155 characters; commit-gate review, Opus).
@@ -56,7 +64,8 @@ async function baseMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function HelpThreadPage({ params }: Params) {
-  const { id } = await params
+  const { id, lang } = await params
+  const folder = liveFolderOf(lang)
   const thread = await loadHelpThread(id)
   // loadHelpThread only resolves published posts inside a HELP topic, so a general
   // forum thread id 404s here rather than rendering inside Help Center chrome.
@@ -72,9 +81,15 @@ export default async function HelpThreadPage({ params }: Params) {
     loadRelatedHelp(thread.post.community, thread.post.id).catch(() => []),
     cookies(),
     headers(),
+    primeFolderCopy(lang),
   ])
-  const keep = embedLanguages(readerLanguage(jar.get(LANG_COOKIE)?.value, head.get('accept-language')))
+  // A language folder's address decides its language; elsewhere it is the reader's.
+  const keep = embedLanguages(folder ?? readerLanguage(jar.get(LANG_COOKIE)?.value, head.get('accept-language')))
   const translations = await cachedTranslations([thread.post.title, thread.post.body, ...relatedRows.map((r) => r.title)])
+  // As on /help: a curated answer in a folder is the folder's own copy or the English, never a cached machine row.
+  if (folder) for (const text of [...(id.startsWith('help-') ? [thread.post.title, thread.post.body] : []), ...relatedRows.filter((r) => r.id.startsWith('help-')).map((r) => r.title)]) {
+    translations[text] = { ...translations[text], [folder]: folderText(text, folder) }
+  }
   const related = relatedRows.map((r) => ({ id: r.id, title: r.title, i18n: pickEmbedded(translations[r.title], keep) }))
 
   const flat: HelpComment[] = thread.comments.map((comment) => ({

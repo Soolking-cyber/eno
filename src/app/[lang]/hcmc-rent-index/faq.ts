@@ -1,4 +1,5 @@
 import { VI_OVERRIDES } from '@/generated/vi-overrides'
+import { folderText } from '@/lib/i18n/folder-copy'
 
 /**
  * The /hcmc-rent-index FAQ as data — what its FAQPage JSON-LD is built from. page.tsx renders the same strings as
@@ -30,11 +31,11 @@ export const FAQS: readonly { q: string; a: string; aVi?: string }[] = [
 ]
 
 /** The FAQ as the reader sees it — the same curated Vietnamese `<Tr>` renders, so the JSON-LD matches the page. */
-const inLang = (en: string, lang: string) => (lang === 'vi' ? VI_OVERRIDES[en] ?? en : en)
+const inLang = (en: string, lang: string) => (lang === 'vi' ? VI_OVERRIDES[en] ?? en : folderText(en, lang))
 /** An answer as the reader sees it: its own Vietnamese when it was written in both languages (`aVi`), else `inLang`. */
 const answerIn = (f: { a: string; aVi?: string }, lang: string) => (lang === 'vi' && f.aVi ? f.aVi : inLang(f.a, lang))
 
-/** The FAQPage node in the page's language (en or vi — the only two the server renders). */
+/** The FAQPage node in the page's language (en, vi, or a language folder's). */
 export function faqPageJsonLd(lang: string): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',

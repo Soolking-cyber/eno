@@ -3,6 +3,10 @@ import { sentenceDescription, titleWithSite } from '@/lib/meta-description'
 import { formatMoneyFull } from '@/lib/vnd'
 import { BAG_KG, isDefectLot } from '@/lib/coffee-prices'
 import type { CoffeePriceList } from './load-coffee-prices'
+import { liveFolderOf } from '@/lib/lang-pinned'
+import { folderText } from '@/lib/i18n/folder-copy'
+import { monthYearIn, longDayIn } from '@/lib/i18n/folder-dates'
+import HEADS from '@/content/article-chrome/heads.json'
 
 /**
  * ⚠️ DATED BY THE READ, NOT BY THE LAST CHANGE: the prices are live (the page is force-dynamic), so "listed on <today>" is
@@ -32,6 +36,16 @@ export function coffeePriceMeta(list: CoffeePriceList | null, lang: string): { t
         ? `Giá cà phê Robusta nhân xanh eno Trading ngày ${day}: ${money(low)} – ${money(high)}/kg, tức ${money(low * BAG_KG)} – ${money(high * BAG_KG)} mỗi bao 60 kg. Bán từ 1 bao, theo sàng 18, 16, 13.`
         : `Giá chào bán cà phê Robusta nhân xanh Đắk Lắk trên ${SITE_NAME}: theo kg, theo bao 60 kg và theo tấn, từng loại sàng và tỷ lệ đen vỡ.`
     return { title, description: sentenceDescription(description) }
+  }
+
+  const folder = liveFolderOf(lang)
+  if (folder) {
+    const read = list ? new Date(list.readAt) : null
+    const title = read ? folderText(HEADS.coffeeTitleMonth, lang, { month: monthYearIn(read, folder) }) : folderText(HEADS.coffeeTitle, lang)
+    const description = low !== null && high !== null && read
+      ? folderText(HEADS.coffeeDescription, lang, { site: SITE_NAME, day: longDayIn(read, folder), low: money(low), high: money(high), lowBag: money(low * BAG_KG), highBag: money(high * BAG_KG) })
+      : folderText(HEADS.coffeeDescriptionPlain, lang, { site: SITE_NAME })
+    return { title: titleWithSite(title, SITE_NAME, 60), description: sentenceDescription(description) }
   }
 
   const title = titleWithSite(`Green Robusta Coffee Price per kg, Vietnam${month ? ` (${month})` : ''}`, SITE_NAME, 60)

@@ -2,6 +2,7 @@ import 'server-only'
 import { UI_STRINGS } from '@/generated/ui-strings'
 import { cachedTranslations } from '@/lib/translate'
 import type { FolderLang } from '@/lib/lang-pinned'
+import { folderCopy } from './article-text'
 import { uiDictSlots, type UiDict, type UiDictThenable } from './ui-dict-slot'
 
 /**
@@ -36,7 +37,8 @@ async function load(lang: FolderLang): Promise<UiDict> {
   }
   // Under half the strings is not a language that went live at ~95% (langs.ts): a broken read, not a dictionary.
   if (Object.keys(dict).length < UI_STRINGS.length * 0.5) throw new Error(`[ui-dict] ${lang}: ${Object.keys(dict).length}/${UI_STRINGS.length} strings`)
-  return dict
+  // The folder's own copy (tools, two-language lines): a `Translation` row for the same English wins.
+  return { ...(await folderCopy(lang)), ...dict }
 }
 
 /** Prime (or refresh) the language's slot and resolve with its dictionary. Rejects only when no dictionary was ever loaded. */

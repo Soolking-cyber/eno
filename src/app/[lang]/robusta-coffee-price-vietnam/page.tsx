@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { langAlternatesFor } from '@/lib/lang-alternates'
 import { pageShare } from '@/lib/site-identity'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
+import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 import { moneyLocale } from '@/lib/vnd'
 import { Bilingual } from '@/components/marketplace/bilingual'
 import { LocalizedDate } from '@/components/marketplace/localized-date'
@@ -36,6 +37,7 @@ const URL_ = `${ORIGIN}${PATH}`
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
+  await primeFolderCopy(lang)
   const list = IS_SERVICES ? null : await loadCoffeePrices()
   const { title, description } = coffeePriceMeta(list, lang)
   // ⚠️ NO LOTS → NOINDEX (gate review): a read that worked and found nothing is a price page with no prices. A failed read
@@ -91,6 +93,7 @@ function jsonLd(list: CoffeePriceList | null, lang: string): Record<string, unkn
 export default async function CoffeePricePage({ params }: { params: Promise<{ lang: string }> }) {
   if (IS_SERVICES) notFound()
   const { lang } = await params
+  await primeFolderCopy(lang)
   const locale = moneyLocale(lang)
   const list = await loadCoffeePrices()
   const commercial = list?.lots.filter((l) => l.kind === 'commercial') ?? []

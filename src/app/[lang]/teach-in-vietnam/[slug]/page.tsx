@@ -12,6 +12,8 @@ import { requestNow } from '@/lib/teach-guides/request-clock'
 import { TEACH_ROBOTS } from '@/lib/teach-guides/robots'
 import { teachCardImage, teachCardPaths } from '@/lib/teach-guides/share-cards'
 import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
+import { articleStrings, swapStrings, type ArticleStrings } from '@/lib/i18n/article-text'
+import { VI_PILOT, folderPath, hasFolderTwin, hreflangOf, liveFolderOf, type FolderLang } from '@/lib/lang-pinned'
 
 /**
  * ONE ROUTE FOR THE WHOLE TEACH-IN-VIETNAM LIBRARY — the guides are data (src/content/teach-in-vietnam,
@@ -38,33 +40,49 @@ function load(slug: string, now: Date) {
   return entry && guide && isLive(entry, now) ? { entry, guide } : null
 }
 
+/** The folder this page renders in (its `[lang]` segment), where the guide's translation is complete. */
+function folderFor(seg: string, path: string): FolderLang | null {
+  const folder = liveFolderOf(seg)
+  return folder && hasFolderTwin(path, folder) ? folder : null
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params
+  const { slug, lang: seg } = await params
   const hit = load(slug, requestNow())
   if (!hit) return { title: `Not found | ${SITE_NAME}`, robots: { index: false } }
   // The site's name only where it fits (Seobility crawl 4, 2026-11-25: 26 guides at 581–633 px of 580 with it).
-  const fullTitle = `${hit.guide.title} | ${SITE_NAME}`
-  const { title, description } = withinResult(fullTitle, hit.guide.description)
-  const path = teachPath(slug)
+  const plain = teachPath(slug)
+  const folder = folderFor(seg, plain)
+  const guide = folder ? swapStrings(hit.guide, await articleStrings(folder, 'teach-in-vietnam', slug)) : hit.guide
+  const fullTitle = `${guide.title} | ${SITE_NAME}`
+  const { title, description } = withinResult(fullTitle, guide.description)
+  const path = folder ? folderPath(folder, plain) : plain
+  const folders = (VI_PILOT.folders ?? []).filter((f) => hasFolderTwin(plain, f))
+  const languages = folders.length ? { en: plain, ...Object.fromEntries(folders.map((f) => [hreflangOf(f), folderPath(f, plain)])), 'x-default': plain } : null
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...(languages ? { languages } : {}) },
     // Discover's large image preview and nothing else: index and follow stay the default (robots.ts).
     robots: TEACH_ROBOTS,
     // The guide's own share card (share-cards.ts), not the marketplace's — og:image and, through pageShare, twitter:image.
     // A card is not a search result: it keeps the full title and description.
-    ...pageShare({ title: fullTitle, description: hit.guide.description, url: path, type: 'article', images: [teachCardImage(slug)] }),
+    ...pageShare({ title: fullTitle, description: guide.description, url: path, type: 'article', images: [teachCardImage(slug)] }),
   }
 }
 
 export default async function TeachGuidePage({ params }: Props) {
-  const { slug } = await params
+  const { slug, lang: seg } = await params
   // ONE clock for the whole render: release gate, in-text links and Keep reading agree on what is live.
   const now = requestNow()
   const hit = load(slug, now)
   if (!hit) notFound()
-  const { entry, guide } = hit
+  const { entry } = hit
+  const folder = folderFor(seg, teachPath(slug))
+  const guide = folder ? swapStrings(hit.guide, await articleStrings(folder, 'teach-in-vietnam', slug)) : hit.guide
+  const words: ArticleStrings | undefined = folder ? await articleStrings(folder, 'article-chrome', 'chrome') : undefined
+  const w = (en: string) => words?.[en] ?? en
+  const at = (path: string) => (folder && hasFolderTwin(path, folder) ? folderPath(folder, path) : path)
   // A district rentals page under the indexing floor now (a 404 when empty), whatever it was on the approval day: its
   // link renders as plain text, like a guide not yet released (district-links.ts).
   const districtText = await districtLinksAsText(guide)
@@ -73,28 +91,37 @@ export default async function TeachGuidePage({ params }: Props) {
   const related = guide.related
     .map((s) => guideEntry(s))
     .filter((e): e is NonNullable<typeof e> => !!e && isLive(e, now))
-    .map((e) => ({ href: teachPath(e.slug), label: e.label, blurb: e.blurb }))
+    .map((e) => ({ slug: e.slug, href: teachPath(e.slug), label: e.label, blurb: e.blurb }))
+  // On a folder page: the guides with a copy there, under their translated titles.
+  const shownRelated = folder
+    ? await Promise.all(related.filter((r) => hasFolderTwin(r.href, folder)).map(async (r) => {
+        const doc = teachGuideContent(r.slug)
+        const own = await articleStrings(folder, 'teach-in-vietnam', r.slug)
+        return { href: folderPath(folder, r.href), label: (doc && own[doc.h1]) ?? r.label, blurb: (doc && own[doc.description]) ?? r.blurb }
+      }))
+    : related.map(({ href, label, blurb }) => ({ href, label, blurb }))
 
   const content: ArticleContent = {
     eyebrow: guide.eyebrow,
     h1: guide.h1,
     intro: guide.intro,
-    canonical: teachPath(slug),
+    canonical: at(teachPath(slug)),
     // The Article JSON-LD `image`: the guide's card in Google's three shapes, 16x9, 4x3 and 1x1.
     image: teachCardPaths(slug),
-    lang: 'en',
+    lang: folder ?? 'en',
+    ...(folder ? { words, translationOf: teachPath(slug) } : {}),
     ...teachGuideDates(slug),
     breadcrumb: [
       // The site's name, not "Home" (Seobility, 2026-11-23: "Home" also names the furniture category's tile, two targets for one anchor).
-      { label: SITE_NAME, href: '/' },
-      { label: 'Teach in Vietnam', href: TEACH_BASE },
-      { label: entry.label, href: teachPath(slug) },
+      { label: SITE_NAME, href: at('/') },
+      { label: w('Teach in Vietnam'), href: at(TEACH_BASE) },
+      { label: folder ? guide.h1 : entry.label, href: at(teachPath(slug)) },
     ],
     ledeRow: (
       <>
-        <TeachKeyPoints g={guide} isLiveHref={isLiveHref} />
+        <TeachKeyPoints g={guide} isLiveHref={isLiveHref} lang={folder ?? 'en'} words={words} />
         {/* The data page built on this guide's figures, for the two guides it restates (teacher-cost-index.ts). */}
-        {(TEACHER_COST_INDEX_GUIDES as readonly string[]).includes(slug) && (
+        {!folder && (TEACHER_COST_INDEX_GUIDES as readonly string[]).includes(slug) && (
           <TeachDataLink
             href={TEACHER_COST_INDEX_PATH}
             label={TEACHER_COST_INDEX_NAME}
@@ -110,17 +137,17 @@ export default async function TeachGuidePage({ params }: Props) {
      * end: TeachNextStep already leads with the same profile. Not on the leaving checklist: a teacher on the way out of Vietnam
      * has no use for a new profile at the top of it.
      */
-    ...(slug === 'leaving-vietnam-checklist-for-teachers' ? {} : { cta: { ...TEACH_PROFILE_CTA } }),
-    sections: teachGuideSections(guide, isLiveHref),
-    afterSections: <TeachNextStep />,
+    ...(slug === 'leaving-vietnam-checklist-for-teachers' ? {} : { cta: { ...TEACH_PROFILE_CTA, label: w(TEACH_PROFILE_CTA.label) } }),
+    sections: teachGuideSections(guide, isLiveHref, folder ?? 'en', { words }),
+    afterSections: <TeachNextStep words={words} />,
     // The inventory the guide has just explained how to use (SeoArticle `rail`): it renders only with at
     // least four live listings, so a thin shelf leaves the guide ending as it would anyway.
     ...(entry.rail === 'jobs'
-      ? { rail: { target: { categorySlug: 'jobs', subcategoryIn: ['teaching'], order: 'recent' as const }, title: 'Teaching jobs now', cta: 'Browse jobs' } }
+      ? { rail: { target: { categorySlug: 'jobs', subcategoryIn: ['teaching'], order: 'recent' as const }, title: w('Teaching jobs now'), cta: w('Browse jobs') } }
       : entry.rail === 'homes'
-        ? { rail: { target: { categorySlug: 'rentals', subcategoryIn: HOME_RENTAL_SUBCATS }, title: 'Homes for rent now', cta: 'Browse rentals' } }
+        ? { rail: { target: { categorySlug: 'rentals', subcategoryIn: HOME_RENTAL_SUBCATS }, title: w('Homes for rent now'), cta: w('Browse rentals') } }
         : {}),
-    related,
+    related: shownRelated,
     faqs: guide.faqs,
   }
   return <SeoArticle content={content} />

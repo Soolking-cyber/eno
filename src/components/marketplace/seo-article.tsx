@@ -12,7 +12,8 @@ import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { organizationId } from '@/lib/site-identity'
 import { CROSS_SITE_REL, MARKETPLACE_LINKS } from '@/lib/cross-site-links'
 import { formatArticleDate } from '@/lib/dates'
-import { pinnedVariant } from '@/lib/lang-pinned'
+import { languageOfSegment, pinnedVariant, stripViPrefix, type FolderLang } from '@/lib/lang-pinned'
+import type { ArticleStrings } from '@/lib/i18n/article-text'
 import { EXPAT_GUIDES, MARKETPLACE_GUIDES } from '@/lib/expat-guides'
 import { PHONE_GUIDES } from '@/lib/phone-guides'
 import { LANGUAGES } from '@/lib/languages'
@@ -74,6 +75,9 @@ import { CrossSitePromo } from '@/components/marketplace/cross-site-promo'
  * the licensed marketplace published its guides.
  */
 const SITE_ORIGIN = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
+
+/** The language an article is shown in: authored (en, vi), or a language folder's machine translation of the English. */
+export type ArticleLang = 'en' | 'vi' | FolderLang
 
 export type ArticleSection = {
   /** Anchor id — also the "On this page" target. Kebab-case, stable: it can be linked to. */
@@ -142,7 +146,14 @@ export type ArticleContent = {
    * until 2026-09-19, because the value was hardcoded — tells Google the page is in a language it
    * demonstrably is not, and that is the kind of contradiction that costs the rich result.
    */
-  lang?: 'en' | 'vi'
+  lang?: ArticleLang
+  /** A folder article's own labels ("On this page"…), keyed by the English (src/content/article-chrome, articleStrings). */
+  words?: ArticleStrings
+  /**
+   * ⛔ THE ENGLISH ORIGINAL OF A MACHINE TRANSLATION (a folder article): said on the page under the date and in JSON-LD
+   * (`translationOfWork`). Such a page never carries `approved` — the approval on record is of the English text.
+   */
+  translationOf?: string
   /**
    * The same article written in the other language, as a path. Emitted as reciprocal `hreflang`
    * alternates so Google serves the Vietnamese page to Vietnamese searchers instead of picking one
@@ -233,7 +244,7 @@ export type ArticleContent = {
  * (price.tsx — "Lương: xem chi tiết" on a Vietnamese render), and CrossSitePromo, which is `tr()` copy. The rail's own
  * heading and browse link ARE the article's words, so they take `textLang` themselves (SeoListingGrid `lang`).
  */
-function ArticleText({ lang, children }: { lang: 'en' | 'vi' | undefined; children: React.ReactNode }) {
+function ArticleText({ lang, children }: { lang: ArticleLang | undefined; children: React.ReactNode }) {
   return lang ? <div lang={lang}>{children}</div> : <>{children}</>
 }
 
@@ -401,7 +412,17 @@ const ARTICLE_CHROME = {
 export async function SeoArticle({ content }: { content: ArticleContent }) {
   const url = `${SITE_ORIGIN}${content.canonical}`
   const articleLang = content.lang ?? 'en'
-  const chrome = ARTICLE_CHROME[articleLang]
+  // A folder article's labels are the English ones, translated (`words`); one with no row stays English.
+  const chromeLang = articleLang === 'vi' ? 'vi' : 'en'
+  const w = (en: string) => content.words?.[en] ?? en
+  const en = ARTICLE_CHROME.en
+  const chrome =
+    chromeLang === 'vi' || !content.words
+      ? ARTICLE_CHROME[chromeLang]
+      : { breadcrumb: w(en.breadcrumb), onThisPage: w(en.onThisPage), keepReading: w(en.keepReading), faq: w(en.faq), publishedBy: w(`${en.publishedBy[0]}{site}${en.publishedBy[1]}`).split('{site}') }
+  const line = DATE_LINE[chromeLang]
+  // The page's plain path, for what is looked up by it (the phone-guide rail, Keep reading): `/ru/x` is `/x` there.
+  const plainPath = stripViPrefix(content.canonical)
   // ONE date, two consumers: the visible line under the h1 and the JSON-LD below (C-DATES). The guides
   // declared dateModified to Google and showed a reader no date at all.
   const modified = content.updated ?? content.published
@@ -409,15 +430,16 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
   // ⚠️ CAPPED HERE, NOT AT EACH CALL SITE. The phone guides passed all sixteen same-language siblings
   // and the block grew with every guide added; seo-article-related.ts picks at most six (the most
   // related first, plus alphabetical neighbours so no sibling is left without an inbound card).
-  const related = keepReading(content.related, { canonical: content.canonical, h1: content.h1 })
-  const rail = content.rail ?? phoneGuideRail(content.canonical)
+  const related = keepReading(content.related, { canonical: plainPath, h1: content.h1 })
+  const rail = content.rail ?? phoneGuideRail(plainPath)
   // `railAfter` splits the prose column in two — the sections up to and including the named one, the
   // rail at the page width, then the rest. No rail, no `railAfter` or an unknown id: one column, rail last.
   const railAt = rail && content.railAfter ? content.sections.findIndex((s) => s.id === content.railAfter) : -1
   const leadSections = railAt >= 0 ? content.sections.slice(0, railAt + 1) : content.sections
   const restSections = railAt >= 0 ? content.sections.slice(railAt + 1) : []
   // ArticleText: a declared language the URL does not pin (pinnedVariant answers null for a negotiating path).
-  const textLang = content.lang && pinnedVariant(content.canonical) !== content.lang ? content.lang : undefined
+  const pinned = pinnedVariant(content.canonical)
+  const textLang = content.lang && (pinned ? languageOfSegment(pinned) : null) !== content.lang ? content.lang : undefined
 
   /**
    * ⚠️ THE PUBLISHER IS THIS DEPLOYMENT, DERIVED FROM ITS OWN ORIGIN. It is the same defect the
@@ -437,7 +459,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
   const orgRef = IS_SERVICES ? {} : { '@id': organizationId(SITE_ORIGIN) }
   // ⛔ eno.vn ONLY: the authors are the licensed company's officers, and eno.forum's guides are its visa and itinerary desk — the
   // boundary this file's publisher comment keeps. A hub (`byline: false`) has none either.
-  const author = IS_SERVICES || content.byline === false ? null : ARTICLE_AUTHORS[articleLang]
+  const author = IS_SERVICES || content.byline === false ? null : ARTICLE_AUTHORS[chromeLang]
   const articleLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -457,6 +479,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
     publisher: { '@type': 'Organization', ...orgRef, name: SITE_NAME, url: SITE_ORIGIN, logo: `${SITE_ORIGIN}/logo.svg` },
     isAccessibleForFree: true,
     ...(content.citations?.length ? { citation: content.citations.map((c) => ({ '@type': 'CreativeWork', name: c.name, url: c.url })) } : {}),
+    ...(content.translationOf ? { translationOfWork: { '@type': 'Article', inLanguage: 'en', url: `${SITE_ORIGIN}${content.translationOf}` } } : {}),
     ...(content.alternate ? { workTranslation: { '@type': 'Article', inLanguage: content.alternate.lang, url: `${SITE_ORIGIN}${content.alternate.href}` } } : {}),
   }
 
@@ -564,18 +587,24 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
               No relative time (ISR HTML would freeze "3 days ago") and no invented "reviewed by": the approval is shown only when one is on
               record (`approved`), and links to how the guides are made. */}
           <p className="mt-3 text-sm text-ink-4" lang={articleLang}>
-            {revised ? DATE_LINE[articleLang].updated : DATE_LINE[articleLang].published}{' '}
+            {w(revised ? line.updated : line.published)}{' '}
             <time dateTime={modified}>{formatArticleDate(modified, articleLang)}</time> · {SITE_NAME}
-            {content.readingMinutes ? <> · {DATE_LINE[articleLang].read(content.readingMinutes)}</> : null}
+            {content.readingMinutes ? <> · {content.words?.['{n} min read']?.replace('{n}', String(content.readingMinutes)) ?? line.read(content.readingMinutes)}</> : null}
             {content.approved ? (
               <>
                 {' · '}
                 <Link href={content.approved.how} prefetch={false} className="underline underline-offset-2 hover:text-accent-foreground">
-                  {DATE_LINE[articleLang].approved(SITE_NAME)} <time dateTime={content.approved.on}>{formatArticleDate(content.approved.on, articleLang)}</time>
+                  {line.approved(SITE_NAME)} <time dateTime={content.approved.on}>{formatArticleDate(content.approved.on, articleLang)}</time>
                 </Link>
               </>
             ) : null}
           </p>
+          {content.translationOf && (
+            <p className="mt-2 max-w-[60ch] text-sm text-ink-4">
+              {w('This page is a machine translation of the English guide; where the two differ, the English is the original.')}{' '}
+              <Link href={content.translationOf} hrefLang="en" prefetch={false} className="underline underline-offset-2 hover:text-accent-foreground">{w('Read the English original')}</Link>
+            </p>
+          )}
           {/* 2026-11-07 audit: the lede at the body's 60ch measure and, from lg, its 18px. In the 3xl column it ran ~95 characters
               a line on a desktop, longer than any paragraph under it. */}
           <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-body lg:text-lg">{content.intro}</p>
@@ -646,7 +675,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
             With `railAfter` it sits right after that section and the rest of the prose follows it.
             Outside ArticleText, like CrossSitePromo: its prices are in the visitor's language; its heading and
             browse link are the article's words and carry textLang. */}
-        {rail && <SeoListingRail {...rail} lang={textLang} className="mt-14" heading="h-title" />}
+        {rail && <SeoListingRail {...rail} lang={textLang === 'en' || textLang === 'vi' ? textLang : undefined} className="mt-14" heading="h-title" />}
 
         <ArticleText lang={textLang}>
           {restSections.length > 0 && <ArticleSections sections={restSections} className="mt-14" adAfterId={content.sections[1]?.id} />}
@@ -658,10 +687,10 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
           {/* The byline, under the article (owner, 2026-11-26): the author of the ARTICLE's language, with the photo from eno's
               partner page. The same Person is the Article's JSON-LD author above. A hub passes `byline: false`. */}
           {author && (
-            <section aria-label={author.label} className="mt-14 flex max-w-3xl items-center gap-4 border-t border-border pt-6">
+            <section aria-label={w(author.label)} className="mt-14 flex max-w-3xl items-center gap-4 border-t border-border pt-6">
               <Avatar name={author.name} url={author.image} alt={author.name} size="lg" />
               <div className="min-w-0">
-                <p className="text-xs text-ink-4">{author.label}</p>
+                <p className="text-xs text-ink-4">{w(author.label)}</p>
                 {/* The name links to the author's LinkedIn (owner, 2026-11-27) — the same profile is the JSON-LD Person's url/sameAs. */}
                 <p className="text-base font-bold text-foreground"><AuthorProfileLink href={author.profile} name={author.name} /></p>
                 <p className="text-sm text-body">{`${author.jobTitle}, ${SITE_NAME}`}</p>

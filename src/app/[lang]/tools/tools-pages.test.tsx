@@ -3,6 +3,7 @@ import * as React from 'react'
 import type { Metadata } from 'next'
 import { renderToString } from 'react-dom/server'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import { folderLanguages } from '@/test-helpers/folder-languages'
 import { VI_OVERRIDES } from '@/generated/vi-overrides'
 import { EDITION_BANNED } from '@/test/edition-words'
 import { RENT_TOOL_SLUGS } from '@/lib/rent-tools/registry'
@@ -121,7 +122,7 @@ describe('a generated tool page, in both languages', () => {
     const en = await tool.generateMetadata({ params: Promise.resolve({ lang: 'en', slug: SLUG }) })
     expect(String(en.title)).toContain(vectors.spec.title.en)
     expect(en.description).toBe(vectors.spec.description.en)
-    expect(en.alternates).toEqual({ canonical: `/tools/${SLUG}`, languages: { en: `/tools/${SLUG}`, 'vi-VN': `/vi/tools/${SLUG}`, 'x-default': `/tools/${SLUG}` } })
+    expect(en.alternates).toEqual({ canonical: `/tools/${SLUG}`, languages: { en: `/tools/${SLUG}`, 'vi-VN': `/vi/tools/${SLUG}`, ...folderLanguages(`/tools/${SLUG}`), 'x-default': `/tools/${SLUG}` } })
     const vi = await tool.generateMetadata({ params: Promise.resolve({ lang: 'vi', slug: SLUG }) })
     expect((vi.alternates as { canonical: string }).canonical).toBe(`/vi/tools/${SLUG}`)
   })

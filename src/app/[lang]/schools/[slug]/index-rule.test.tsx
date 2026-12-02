@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import { folderLanguages } from '@/test-helpers/folder-languages'
 import { SITE_NAME } from '@/lib/edition'
 
 /**
@@ -219,7 +220,7 @@ describe('the index rule: pages.xml submits exactly the school pages that answer
         const plain = `/schools/${s.slug}`
         if (indexes(en)) {
           declared++
-          const languages = { en: plain, 'vi-VN': `/vi${plain}`, 'x-default': plain }
+          const languages = { en: plain, 'vi-VN': `/vi${plain}`, ...folderLanguages(plain), 'x-default': plain }
           expect(en.alternates, s.slug).toEqual({ canonical: plain, languages })
           expect(vin.alternates, s.slug).toEqual({ canonical: `/vi${plain}`, languages })
         } else {

@@ -36,8 +36,8 @@ import { RENTAL_CITIES } from '@/lib/rental-cities'
 import { districtPageRows } from '@/lib/district-page-base'
 import { provinceWhere } from '@/lib/province-match'
 import { isIndexableCount } from '@/lib/index-floor'
-import { langUrlEntries, sitemapViLists, submittedListingWhere, urlsetXml, siteOrigin } from '@/lib/sitemap'
-import { folderPath } from '@/lib/lang-pinned'
+import { articleFolderEntries, langUrlEntries, sitemapViLists, submittedListingWhere, urlsetXml, siteOrigin } from '@/lib/sitemap'
+import { LIVE_FOLDERS, folderOf, folderPath } from '@/lib/lang-pinned'
 import { RENT_TOOL_SLUGS } from '@/lib/rent-tools/registry'
 import { liveTools } from '@/lib/tools/content'
 import { storefrontCanonicals } from '@/lib/storefront'
@@ -84,7 +84,7 @@ export type RentIndexMode = 'require' | 'optional'
  * `/vi/c/rentals/` covers their Vietnamese twins (phase 1, 2026-11-19: each submitted district page is a plain + `/vi`
  * pair, `langUrlEntries`) — left out unfrozen, an unknown snapshot would read to IndexNow as their removal.
  */
-export const RENT_FROZEN_PATHS: readonly string[] = ['/c/rentals/', '/vi/c/rentals/', '/hcmc-rent-index', '/vi/hcmc-rent-index']
+export const RENT_FROZEN_PATHS: readonly string[] = ['/c/rentals/', '/hcmc-rent-index'].flatMap((p) => [p, `/vi${p}`, ...LIVE_FOLDERS.map((l) => `/${folderOf(l)}${p}`)])
 // ⚠️ STATIC PAGES CARRY NO <lastmod> AT ALL, AND THAT IS THE FIX, NOT AN OMISSION.
 //
 // This used to be `const STATIC_LASTMOD = new Date()` with a comment claiming it was "stable …
@@ -736,12 +736,13 @@ export async function buildPagesSitemap(opts: { rentIndex: RentIndexMode }): Pro
         return t.updated ?? t.published
       }
       urls.push(`  <url><loc>${hostUrl}${TEACH_BASE}</loc>${lm(teachHubNewest(live))}</url>\n`)
-      for (const e of live) urls.push(`  <url><loc>${hostUrl}${teachPath(e.slug)}</loc>${lm(lastmod(e.slug))}</url>\n`)
+      for (const e of live) urls.push(`  <url><loc>${hostUrl}${teachPath(e.slug)}</loc>${lm(lastmod(e.slug))}</url>\n`, ...articleFolderEntries(hostUrl, teachPath(e.slug), lm(lastmod(e.slug))))
     }
-    for (const lang of ['en', 'vi'] as const) if (liveGuides().some((e) => e.lang === lang)) urls.push(`  <url><loc>${hostUrl}${GUIDE_BASE[lang]}</loc></url>\n`)
+    for (const lang of ['en', 'vi'] as const) if (liveGuides().some((e) => e.lang === lang)) urls.push(`  <url><loc>${hostUrl}${GUIDE_BASE[lang]}</loc></url>\n`, ...(lang === 'en' ? articleFolderEntries(hostUrl, GUIDE_BASE.en) : []))
     for (const e of liveGuides()) {
       const d = libraryGuideDates(e)
       urls.push(`  <url><loc>${hostUrl}${guidePath(e)}</loc>${lm(d.updated ?? d.published)}</url>\n`)
+      if (e.lang === 'en') urls.push(...articleFolderEntries(hostUrl, guidePath(e), lm(d.updated ?? d.published)))
     }
   }
 

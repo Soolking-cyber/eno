@@ -3,6 +3,11 @@ import type { Metadata } from 'next'
 import { LANGUAGES, listingContentLang } from '@/lib/i18n/langs'
 import { liveFolderOf } from '@/lib/lang-pinned'
 import { cachedTranslations } from '@/lib/translate'
+import { SITE_NAME } from '@/lib/edition'
+import { withinResult } from '@/lib/site-identity'
+import HEADS from '@/content/article-chrome/heads.json'
+import { folderText } from '@/lib/i18n/folder-copy'
+import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 
 /**
  * ⛔ A LANGUAGE FOLDER'S PAGE HAS ITS TITLE AND DESCRIPTION IN ITS LANGUAGE (src/lib/lang-pinned.ts LIVE_FOLDERS) — the head
@@ -24,8 +29,9 @@ export async function folderMetadata(lang: string, md: Metadata): Promise<Metada
   )
   if (!texts.length) return md
   // `strict`: a database error fails the render (Next keeps the last good copy) instead of an English head cached for hours.
-  const rows = await cachedTranslations(texts, { langs: [folder], strict: true })
-  const tx = <T,>(t: T): T => (typeof t === 'string' ? ((rows[t]?.[folder] ?? t) as T) : t)
+  const [rows] = await Promise.all([cachedTranslations(texts, { langs: [folder], strict: true }), primeFolderCopy(folder)])
+  // A text with no row falls back to the folder's own copy (src/content/i18n/<lang>/article-chrome), then to English.
+  const tx = <T,>(t: T): T => (typeof t === 'string' ? ((rows[t]?.[folder] ?? folderText(t, folder)) as T) : t)
   const out: Metadata = { ...md, description: tx(md.description) }
   const title = titleText(md.title)
   if (title != null) out.title = typeof md.title === 'string' ? tx(title) : { ...(md.title as object), absolute: tx(title) } as Metadata['title']
@@ -33,6 +39,29 @@ export async function folderMetadata(lang: string, md: Metadata): Promise<Metada
   if (og) out.openGraph = { ...og, title: tx(og.title), description: tx(og.description), ...(og.locale && locale ? { locale } : {}) } as Metadata['openGraph']
   if (tw) out.twitter = { ...tw, title: tx(tw.title), description: tx(tw.description) } as Metadata['twitter']
   return out
+}
+
+const HEAD_OF = {
+  category: [HEADS.categoryTitle, HEADS.categoryDescription],
+  place: [HEADS.placeTitle, HEADS.placeDescription],
+  school: [HEADS.schoolTitle, HEADS.schoolDescription],
+  schoolJobs: [HEADS.schoolJobsTitle, HEADS.schoolJobsDescription],
+} as const
+
+/**
+ * A folder page's head built from a template (src/content/article-chrome/heads.json) instead of its English sentence, which carries live
+ * counts. English (the head as it was) while the template has no translation. Named values are put in the language where it has them.
+ */
+export async function folderHead(lang: string, md: Metadata, kind: keyof typeof HEAD_OF, values: Record<string, string>): Promise<Metadata> {
+  const folder = liveFolderOf(lang)
+  if (!folder) return md
+  await primeFolderCopy(folder)
+  const [t, d] = HEAD_OF[kind]
+  // Judged by the description: a title that is only names ("{name}: {place}") may read the same in every language.
+  if (folderText(d, folder) === d) return md
+  const v = { ...Object.fromEntries(Object.entries(values).map(([k, x]) => [k, folderText(x, folder)])), site: SITE_NAME }
+  const { title, description } = withinResult(folderText(t, folder, v), folderText(d, folder, v))
+  return { ...md, title, description, ...(md.openGraph ? { openGraph: { ...md.openGraph, title, description } } : {}), ...(md.twitter ? { twitter: { ...md.twitter, title, description } } : {}) }
 }
 
 /**

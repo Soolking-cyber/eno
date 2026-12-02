@@ -616,10 +616,11 @@ export function proxy(req: NextRequest) {
       // To the canonical origin (behind nginx `req.nextUrl` can carry the internal host), concatenated —
       // never `new URL(path, base)` (see the underscore-host note). The path is one of our own list entries.
       const to = `${apexOrigin(process.env.NEXT_PUBLIC_APP_URL) || req.nextUrl.origin}${pinned.redirect}${req.nextUrl.search}`
-      const res = NextResponse.redirect(to, 308)
+      // A folder page without a translation goes to English for now (lang-pinned.ts FOLDER_MISSING): never kept by a browser.
+      const res = NextResponse.redirect(to, pinned.temporary ? 307 : 308)
       // Bounded (review): a 308 with no lifetime is kept by browsers indefinitely, which would strand a
       // path ever piloted again behind its old rollback.
-      res.headers.set('Cache-Control', 'public, max-age=86400')
+      res.headers.set('Cache-Control', pinned.temporary ? 'private, no-store' : 'public, max-age=86400')
       return withCors(res, origin)
     }
     if (pinned) return rewriteToLang(req, pinned.variant, pinned.internalPath)
