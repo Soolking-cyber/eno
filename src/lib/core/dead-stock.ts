@@ -16,8 +16,8 @@ import { CAP_POOL_TABLE } from '@/lib/secondhand-showcase'
  * Owner, 2026-12-02 (Admin › Listings read "Showing 80 of 156209"; 7,971 were live): "we need only the live ones rest
  * cleanup", "also we should have auto delete option for fast moving partner stores like rentals so we dont keep dead
  * stock in memory". Asked, the owner chose "Delete outright" over archive-then-delete, told that it departs from Law
- * 122/2025 Art 17.1(e) (posted information kept at least a year) and the published Quy chế's "at least 3 years" — the
- * owner's call. The same day the owner settled the record: "make it a year only info no photos".
+ * 122/2025 Art 17.1(e) (posted information kept at least a year) and the Quy chế's then "at least 3 years" — the
+ * owner's call. The same day the owner settled the record: "make it a year only info no photos" (the Quy chế's version 12).
  *
  * ⛔ SO EVERY DELETE SAVES THE TEXT FIRST, IN THE SAME TRANSACTION: one `ListingArchive` row per batch (scripts/
  * listing-archive.mjs) — each listing's row as JSON without images, video and searchText, brotli-compressed (~170 bytes a
@@ -39,6 +39,9 @@ import { CAP_POOL_TABLE } from '@/lib/secondhand-showcase'
  *
  * WHAT STAYS, whatever its age (the delete locks the rows and re-checks every one of these first):
  *   · a row with a conversation, an order (onDelete: Restrict), a report, a partner purchase link or a teacher profile;
+ *   · a row with a sale RECORDED on it — a buyer, a channel or a confirmation — whatever its status now (a transaction's record,
+ *     three years). ⚠️ NOT soldAt: an importer sets it when a partner's item is gone (5,658 rows, 2026-12-02: no buyer or channel);
+ *   · every row of a storefront with an OPEN report on it or its owner (the Quy chế's Article 13: kept until it is settled);
  *   · a row under a compliance review, an authority takedown order or a licence hold (verificationNotes 'licence:held');
  *   · an UNVERIFIED row — moderation's Unverify / Unpublish, which file no report (25 rows on 2026-12-02);
  *   · a REMOVED row — a moderation tombstone, kept for the retention period (listing-tombstone-retention.ts), and the
@@ -114,6 +117,7 @@ export function deadStockBase(now: Date): Prisma.Sql {
   return Prisma.sql`l."externalId" is not null
     and l.status in ('expired', 'stale', 'hidden')
     and l.verified
+    and l."soldToProfileId" is null and l."soldChannel" is null and l."saleConfirmedAt" is null
     and (${cleared} or l.status <> 'hidden' or l."sellerId" <> all(array(select distinct x."sellerId" from "Listing" x where x."externalId" is not null and (x."createdAt" > ${daysBefore(now, DEAD_STOCK.activeImporterDays)} or (x.status = 'active' and x."updatedAt" > ${daysBefore(now, DEAD_STOCK.activeImporterDays)})))))
     and (${cleared} or l."sellerId" = any(${[...DEAD_STOCK_OWNED_FEEDS]}::text[]) and l.status <> 'hidden' or exists (select 1 from "Seller" s where s.id = l."sellerId" and s."ownerId" is null))
     and l.id not in (select h.id from ${Prisma.raw(`"${CAP_POOL_TABLE}"`)} h where h.id is not null)
@@ -125,6 +129,8 @@ export function deadStockBase(now: Date): Prisma.Sql {
     and l.id not in (select c."listingId" from "Conversation" c where c."listingId" is not null)
     and l.id not in (select o."listingId" from "Order" o where o."listingId" is not null)
     and l.id not in (select r."listingId" from "Report" r where r."listingId" is not null)
+    and l."sellerId" not in (select r."targetSellerId" from "Report" r where r.status = 'open' and r."targetSellerId" is not null)
+    and l."sellerId" not in (select s.id from "Seller" s join "Report" r on r."targetProfileId" = s."ownerId" where r.status = 'open')
     and (${cleared} or l.id not in (select p."listingId" from "PartnerPurchaseLink" p where p."listingId" is not null))
     and l.id not in (select t."listingId" from "TeacherProfile" t where t."listingId" is not null)`
 }

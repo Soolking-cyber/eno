@@ -68,7 +68,7 @@ vi.mock('@/lib/listing-image', () => ({
   },
 }))
 
-const { sweepListingTombstoneRetention, LISTING_TOMBSTONE_RETENTION_DAYS, SOLD_TOMBSTONE_RETENTION_DAYS } = await import('./listing-tombstone-retention')
+const { sweepListingTombstoneRetention, LISTING_MEDIA_RETENTION_DAYS, LISTING_TOMBSTONE_RETENTION_DAYS, SOLD_TOMBSTONE_RETENTION_DAYS } = await import('./listing-tombstone-retention')
 
 const tomb = (id: string, extra: Row = {}): Row => ({
   id, status: 'removed', sellerId: 's1', ownerId: 'p1', owner: { enforcementState: 'good_standing', complianceFlag: null },
@@ -89,22 +89,22 @@ describe('sweepListingTombstoneRetention', () => {
   })
 
   it('⛔ a removed listing that was sold or ordered is a transaction\'s record: kept past the year, scrubbed after three', async () => {
-    const aged = (days: number) => ['sold', 'bought', 'ordered', 'agreed', 'plain'].map((id) => removedAudit(id, ago(days)))
-    h.listings = [tomb('sold', { soldAt: ago(500) }), tomb('bought', { soldToProfileId: 'p9' }), tomb('ordered', { orderCount: 1 }), tomb('agreed', { agreed: 1 }), tomb('plain')]
+    const aged = (days: number) => ['sold', 'bought', 'ordered', 'agreed', 'channel', 'confirmed', 'plain'].map((id) => removedAudit(id, ago(days)))
+    h.listings = [tomb('sold', { soldAt: ago(500) }), tomb('bought', { soldToProfileId: 'p9' }), tomb('ordered', { orderCount: 1 }), tomb('agreed', { agreed: 1 }), tomb('channel', { soldChannel: 'eno' }), tomb('confirmed', { saleConfirmedAt: ago(500) }), tomb('plain')]
     h.audits = aged(LISTING_TOMBSTONE_RETENTION_DAYS + 1)
     expect(await sweepListingTombstoneRetention(NOW)).toMatchObject({ scrubbed: 1 })
     expect(h.listings.filter((l) => l.title === '[removed]').map((l) => l.id)).toEqual(['plain'])
     h.audits = aged(SOLD_TOMBSTONE_RETENTION_DAYS + 1)
     h.appended = []
-    expect(await sweepListingTombstoneRetention(NOW)).toMatchObject({ scrubbed: 4 })
-    expect(h.appended.map((a) => a.detail.retentionDays)).toEqual(Array(4).fill(SOLD_TOMBSTONE_RETENTION_DAYS))
+    expect(await sweepListingTombstoneRetention(NOW)).toMatchObject({ scrubbed: 6 })
+    expect(h.appended.map((a) => a.detail.retentionDays)).toEqual(Array(6).fill(SOLD_TOMBSTONE_RETENTION_DAYS))
   })
 
   it('scrubs a tombstone removed longer ago than the period — and only that one; never deletes a row', async () => {
     h.listings = [tomb('old'), tomb('young'), { ...tomb('live'), status: 'active' }]
-    h.audits = [removedAudit('old', ago(LISTING_TOMBSTONE_RETENTION_DAYS + 1)), removedAudit('young', ago(LISTING_TOMBSTONE_RETENTION_DAYS - 1)), removedAudit('live', ago(5000))]
+    h.audits = [removedAudit('old', ago(LISTING_TOMBSTONE_RETENTION_DAYS + 1)), removedAudit('young', ago(LISTING_MEDIA_RETENTION_DAYS - 1)), removedAudit('live', ago(5000))]
     const r = await sweepListingTombstoneRetention(NOW)
-    expect(r).toEqual({ scrubbed: 1, held: 0, remaining: 0, noAuditRow: 0 })
+    expect(r).toEqual({ scrubbed: 1, mediaPurged: 0, held: 0, remaining: 0, noAuditRow: 0 })
     const old = h.listings.find((l) => l.id === 'old')!
     expect(old).toMatchObject({ status: 'removed', title: '[removed]', description: '', images: '[]', video: null, searchText: '', location: '', district: null })
     expect(JSON.stringify(old)).not.toMatch(/Nguyễn|0901/)
@@ -164,8 +164,32 @@ describe('sweepListingTombstoneRetention', () => {
     h.audits = [removedAudit('old', ago(LISTING_TOMBSTONE_RETENTION_DAYS + 1))]
     await sweepListingTombstoneRetention(NOW)
     h.appended = []; h.storage = []
-    expect(await sweepListingTombstoneRetention(NOW)).toEqual({ scrubbed: 0, held: 0, remaining: 0, noAuditRow: 0 })
+    expect(await sweepListingTombstoneRetention(NOW)).toEqual({ scrubbed: 0, mediaPurged: 0, held: 0, remaining: 0, noAuditRow: 0 })
     expect(h.appended).toEqual([])
     expect(h.storage).toEqual([])
+  })
+
+  it('⛔ photos and video go within the year, the text stays — a SOLD listing\'s too; under a hold they stay', async () => {
+    expect(LISTING_MEDIA_RETENTION_DAYS).toBeLessThan(365)
+    const at = ago(LISTING_MEDIA_RETENTION_DAYS + 1)
+    h.listings = [tomb('plain'), tomb('sold', { soldAt: ago(500) }), tomb('reported'), tomb('bare', { images: '[]', video: null }), tomb('noaudit', { updatedAt: at })]
+    h.audits = ['plain', 'sold', 'reported', 'bare'].map((id) => removedAudit(id, at))
+    h.reports = [{ status: 'open', listingId: 'reported' }]
+    expect(await sweepListingTombstoneRetention(NOW)).toEqual({ scrubbed: 0, mediaPurged: 3, held: 1, remaining: 0, noAuditRow: 1 })
+    for (const id of ['plain', 'sold', 'noaudit']) {
+      expect(h.listings.find((l) => l.id === id)).toMatchObject({ title: `Listing ${id} by Nguyễn Văn A`, description: 'Gọi 0901 234 567', images: '[]', video: null })
+    }
+    expect(h.listings.find((l) => l.id === 'reported')!.images).not.toBe('[]')
+    expect(h.listings.find((l) => l.id === 'noaudit')!.updatedAt).toEqual(at) // its removal date — never bumped
+    expect(h.storage.map((x) => x.path).sort()).toEqual(['noaudit.mp4', 'noaudit.webp', 'plain.mp4', 'plain.webp', 'sold.mp4', 'sold.webp'])
+    expect(h.appended.map((a) => [a.action, a.subjectId, a.detail.retentionDays])).toEqual([
+      ['listing.media_purged', 'plain', LISTING_MEDIA_RETENTION_DAYS], ['listing.media_purged', 'sold', LISTING_MEDIA_RETENTION_DAYS], ['listing.media_purged', 'noaudit', LISTING_MEDIA_RETENTION_DAYS],
+    ].sort((a, b) => String(a[1]).localeCompare(String(b[1]))))
+    // Once gone, they are not taken again; the text goes at its own time.
+    h.appended = []; h.reports = []
+    h.audits = ['plain', 'sold', 'bare'].map((id) => removedAudit(id, ago(LISTING_TOMBSTONE_RETENTION_DAYS + 1)))
+    h.listings = h.listings.filter((l) => !['reported', 'noaudit'].includes(l.id))
+    expect(await sweepListingTombstoneRetention(NOW)).toMatchObject({ scrubbed: 2, mediaPurged: 0 })
+    expect(h.listings.find((l) => l.id === 'sold')!.title).toMatch(/Nguyễn/)
   })
 })

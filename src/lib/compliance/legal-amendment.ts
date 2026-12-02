@@ -22,14 +22,11 @@
 //     version-2 note in /terms' change log. A text that read LEGAL_AMENDMENT for a date version 3 did not
 //     give it would now print 7 October for an October-1 change. (/prohibited read them too until its own
 //     amendment, 2026-10-14 — PROHIBITED_AMENDMENT below.)
-//   · REGULATIONS_AMENDMENT — the Quy chế's OWN newest amendment: since 2026-11-30 version 11 (Article 14 — where Google's ads
-//     sit in the listing feeds: in-feed (native) ads, a row after page one, then a two-card-wide ad card opening each block of
-//     ten listings from page three, a row after every ten in the list view, none in the map or video views; a Quy chế-only
-//     amendment, the Terms stay at version 5), on the same day as versions 8 to 10. /regulations (META + Article 17's newest
-//     entry), the /regulations/v10 archive ("replaced from …", through legal-archive.ts V10_SUPERSEDED_BY) and — for versions 8
-//     to 11 — /legal/ranking's "Last updated" (ranking-disclosure.ts RANKING_DISCLOSURE_UPDATED, which changed in the same
-//     deploys) read it. It switches nothing at runtime: Profile.tosVersion stamps the TERMS version.
-//     ⚠️ Versions 4 (29/10/2026), 5 (03/11/2026), 6 (25/11/2026), 7 (29/11/2026), 8, 9 and 10 (all 30/11/2026) used this record
+//   · REGULATIONS_AMENDMENT — the Quy chế's OWN newest amendment: since 2026-12-02 version 12 (Articles 4 and 13 — removed listings'
+//     information is kept one year, as text; a Quy chế-only amendment, the Terms stay at version 5). /regulations (META +
+//     Article 17's newest entry) and the /regulations/v11 archive ("replaced from …", through legal-archive.ts
+//     V11_SUPERSEDED_BY) read it; /legal/ranking's "Last updated" read it for versions 8 to 11 and is a literal since. It switches nothing at runtime: Profile.tosVersion stamps the TERMS version.
+//     ⚠️ Versions 4 (29/10/2026), 5 (03/11/2026), 6 (25/11/2026), 7 (29/11/2026), 8, 9, 10 and 11 (all 30/11/2026) used this record
 //     before; their dates are LITERALS in legal-archive.ts (V3_SUPERSEDED_BY to V9_SUPERSEDED_BY).
 //     ⚠️ IT USED TO BE VERSION 3 (Article 14 — UX program 2's ranking; published and in force 05/10/2026,
 //     immediate). Re-using the record for version 4 moved those dates out of it: they are LITERALS now, in
@@ -77,8 +74,8 @@
 // the Terms' version 5 and the Quy chế's version 7, and — owner, 2026-11-29, asked: "Immediate, same as today
 // (Recommended)" — the Quy chế's version 8, and — owner, 2026-11-30: "no need to ask just serve everyone" — the Quy chế's
 // version 9, and — owner, 2026-11-30: "ios and android apps next they should show ads too", legal "Immediate" — the Quy
-// chế's version 10, and — owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled" — the Quy chế's version 11
-// (below). The next amendment drops the flag and gets its
+// chế's version 10, and — owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled" — the Quy chế's version 11,
+// and — owner, 2026-12-02, asked: "same day" — the Quy chế's version 12 (below). The next amendment drops the flag and gets its
 // 6 days again unless the owner decides otherwise for THAT amendment. Quy chế Article 15's 5-day promise stays
 // in the text for every amendment after these.
 //
@@ -223,13 +220,21 @@ export const LEGAL_AMENDMENT: LegalAmendment = {
  * live" and passes on ANY day, with no ack — and so does PRIVACY_TEXT_PUBLISHED. If version 11 ships on any day but
  * 30/11/2026 (Vietnam), the deployer must re-date this record (both dates) and PRIVACY_TEXT_PUBLISHED to that day BY HAND,
  * in the commit that ships it, and run the deploy with LEGAL_AMENDMENT_IMMEDIATE=<that day> — nothing else will catch it.
+ * Version 11 took effect on 30/11/2026; those dates are literals in legal-archive.ts (V10_SUPERSEDED_BY) since the re-use below.
+ * ⛔ SINCE 2026-12-02 THIS RECORD IS VERSION 12, a Quy chế-only amendment of Articles 4 and 13, on BOTH editions (owner,
+ * 2026-12-02: "make it a year only info no photos"): removed listings' information is kept one year, as text; photos and
+ * videos go by then; transaction and other records at least three years; open cases until settled. CHANGES_V12 says so;
+ * version 11 is archived at /regulations/v11. The Terms and /legal/ranking do not change (RANKING_DISCLOSURE_UPDATED is a
+ * literal now); /privacy ("How long we keep your data") moves with it, under PRIVACY_TEXT_PUBLISHED.
+ * ⛔ IMMEDIATE — THE OWNER'S DECISION (2026-12-02, asked "5 days' notice, or the same day?": "3 same day", and "ok" to the
+ * wording). Scoped to version 12 — do not copy the flag forward. The gate sees this one: it ships on its day, with
+ * LEGAL_AMENDMENT_IMMEDIATE=<that day>, or it must be re-dated (with PRIVACY_TEXT_PUBLISHED).
  */
 export const REGULATIONS_AMENDMENT: LegalAmendment = {
-  published: '2026-11-30',
-  inForce: '2026-11-30',
-  // ⛔ VERSION 11 (owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled"), on versions 8's to 10's day and
-  // immediate like them — in force on the deploy day, no notice window, no announcement.
-  // ⚠️ The gate sees no change from the deployed record (the ⛔ above): a later deploy day must be typed here by hand.
+  published: '2026-12-02',
+  inForce: '2026-12-02',
+  // ⛔ VERSION 12 (owner, 2026-12-02: "make it a year only info no photos" → "same day") — in force on the deploy day, no
+  // notice window, no announcement.
   // Scoped to THIS amendment — do not copy it forward.
   immediate: true,
 }

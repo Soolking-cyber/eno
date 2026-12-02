@@ -61,12 +61,12 @@ describe.skipIf(!pglite)('deadStockWhere — EXECUTED in PGlite', () => {
     const pg = await pglite!.PGlite.create()
     await pg.exec(`
       set time zone 'Asia/Ho_Chi_Minh'; -- the production box's zone: the cutoffs must not move with it
-      create table "Listing" (id text primary key, status text, "externalId" text, "updatedAt" timestamp, "sellerId" text, "takedownOrderId" text, "complianceStatus" text, "verificationNotes" text, "createdAt" timestamp, verified boolean not null default true);
+      create table "Listing" (id text primary key, status text, "externalId" text, "updatedAt" timestamp, "sellerId" text, "takedownOrderId" text, "complianceStatus" text, "verificationNotes" text, "createdAt" timestamp, verified boolean not null default true, "soldAt" timestamp, "soldToProfileId" text, "soldChannel" text, "saleConfirmedAt" timestamp);
       create table "Seller" (id text primary key, "ownerId" text);
-      insert into "Seller" values ('s', null), ('busy', null), ('steady', null), ('claimed', 'p1'), ('${DEAD_STOCK_CLEARED_HIDDEN.sellers[0]}', 'p3'), ('${DEAD_STOCK_OWNED_FEEDS[0]}', 'p2'), ('${DEAD_STOCK_PROTECTED_SELLERS[0]}', null);
+      insert into "Seller" values ('s', null), ('busy', null), ('steady', null), ('reported', null), ('cleared-report', null), ('claimed', 'p1'), ('${DEAD_STOCK_CLEARED_HIDDEN.sellers[0]}', 'p3'), ('${DEAD_STOCK_OWNED_FEEDS[0]}', 'p2'), ('${DEAD_STOCK_PROTECTED_SELLERS[0]}', null);
       create table "DeadStockSeen" ("listingId" text primary key, "firstSeenAt" timestamp, "status" text);
       create table "_hide_secondhand_20261016" (id text, hidden_at timestamptz);
-      create table "Conversation" ("listingId" text); create table "Order" ("listingId" text); create table "Report" ("listingId" text);
+      create table "Conversation" ("listingId" text); create table "Order" ("listingId" text); create table "Report" ("listingId" text, status text default 'open', "targetSellerId" text, "targetProfileId" text);
       create table "PartnerPurchaseLink" ("listingId" text); create table "TeacherProfile" ("listingId" text);`)
     const rows: [string, string, string | null, Date, string?, Row?][] = [
       ['expired-8d', 'expired', 'bds:1', ago(8)],
@@ -106,6 +106,12 @@ describe.skipIf(!pglite)('deadStockWhere — EXECUTED in PGlite', () => {
       ['report', 'expired', 'bds:9', ago(90)],
       ['purchase-link', 'expired', 'bds:10', ago(90)],
       ['teacher', 'hidden', 'bds:11', ago(90)],
+      ['sold-on-eno', 'hidden', 'bds:14', ago(90)],
+      ['sale-confirmed', 'hidden', 'bds:16', ago(90)],
+      ['partner-sold-out', 'hidden', 'bds:17', ago(90)], // soldAt alone: the partner's item is gone
+      ['was-bought', 'expired', 'bds:15', ago(90)],
+      ['shop-reported', 'expired', 'bds:12', ago(90), 'reported'],
+      ['shop-report-settled', 'expired', 'bds:13', ago(90), 'cleared-report'],
     ]
     for (const [id, status, ext, at, seller = 's', o = {}] of rows) {
       // updatedAt as UTC wall clock, the way Prisma stores it
@@ -115,14 +121,23 @@ describe.skipIf(!pglite)('deadStockWhere — EXECUTED in PGlite', () => {
     await pg.query(`insert into "Listing" values ('fresh', 'active', 'cps:9', now(), 'busy', null, 'clear', null, $1::timestamptz at time zone 'utc')`, [ago(3).toISOString()])
     await pg.query(`insert into "Listing" values ('steady-live', 'active', 'st:9', $1::timestamptz at time zone 'utc', 'steady', null, 'clear', null, $2::timestamptz at time zone 'utc')`, [ago(2).toISOString(), ago(300).toISOString()])
     await pg.query(`update "Listing" set verified = false where id = 'unverified'`)
+    await pg.query(`update "Listing" set "soldAt" = '2026-01-01' where id = 'partner-sold-out'`)
+    await pg.query(`update "Listing" set "soldChannel" = 'eno' where id = 'sold-on-eno'`)
+    await pg.query(`update "Listing" set "saleConfirmedAt" = '2026-01-01' where id = 'sale-confirmed'`)
+    await pg.query(`update "Listing" set "soldToProfileId" = 'p9' where id = 'was-bought'`)
     await pg.query(`insert into "_hide_secondhand_20261016" values ('showcase-pool', now())`)
-    for (const [t, id] of [['Conversation', 'cleared-chat'], ['PartnerPurchaseLink', 'cleared'], ['Conversation', 'chat'], ['Order', 'order'], ['Report', 'report'], ['PartnerPurchaseLink', 'purchase-link'], ['TeacherProfile', 'teacher']]) await pg.query(`insert into "${t}" values ($1)`, [id])
+    for (const [t, id] of [['Conversation', 'cleared-chat'], ['PartnerPurchaseLink', 'cleared'], ['Conversation', 'chat'], ['Order', 'order'], ['Report', 'report'], ['PartnerPurchaseLink', 'purchase-link'], ['TeacherProfile', 'teacher']]) await pg.query(`insert into "${t}" ("listingId") values ($1)`, [id])
+    await pg.query(`insert into "Report" (status, "targetSellerId") values ('open', 'reported'), ('dismissed', 'cleared-report')`)
     // a child row that names no listing (Report, Review, TeacherProfile may) must not turn every `not in` into unknown
-    for (const t of ['Conversation', 'Order', 'Report', 'PartnerPurchaseLink', 'TeacherProfile']) await pg.query(`insert into "${t}" values (null)`)
+    for (const t of ['Conversation', 'Order', 'Report', 'PartnerPurchaseLink', 'TeacherProfile']) await pg.query(`insert into "${t}" ("listingId") values (null)`)
     const w = deadStockWhere(NOW)
     expect(w.text).not.toMatch(/not exists/) // hashed lists only (see deadStockBase)
     const got = (await pg.query(`select l.id from "Listing" l where ${w.text}`, w.values)).rows.map((r) => r.id).sort()
-    expect(got).toEqual(['active-importer-expired', 'cleared', 'edge-gone', 'expired-8d', 'feed-expired', 'hidden-15d', 'stale-8d'])
+    expect(got).toEqual(['active-importer-expired', 'cleared', 'edge-gone', 'expired-8d', 'feed-expired', 'hidden-15d', 'partner-sold-out', 'shop-report-settled', 'stale-8d'])
+    // an open report on the shop's OWNER keeps its rows too (the owned feed)
+    await pg.query(`insert into "Report" (status, "targetProfileId") values ('open', 'p2')`)
+    expect((await pg.query(`select l.id from "Listing" l where ${w.text}`, w.values)).rows.map((r) => r.id)).not.toContain('feed-expired')
+    await pg.query(`delete from "Report" where "targetProfileId" = 'p2'`)
     // …and a row of that storefront hidden after the owner's word is under the ordinary rules
     const later = deadStockWhere(new Date(NOW.getTime() + 60 * DAY))
     await pg.query(`update "Listing" set "updatedAt" = '2026-12-03' where id = 'cleared'`)

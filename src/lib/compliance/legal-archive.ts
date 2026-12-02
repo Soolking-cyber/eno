@@ -98,10 +98,16 @@
 //   · V9_SUPERSEDED_BY — LITERALS since the Quy chế's version 11 re-used REGULATIONS_AMENDMENT (2026-11-30, the same day once
 //     more): version 10's real dates, published and in force 30/11/2026 (immediate). They also date version 10's Article 17
 //     entry and the META of the /regulations/v10 archive;
-//   · V10_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '11'.
+//   · V10_SUPERSEDED_BY — LITERALS since the Quy chế's version 12 re-used REGULATIONS_AMENDMENT (2026-12-02): version 11's real
+//     dates, published and in force 30/11/2026 (immediate). They also date version 11's Article 17 entry and the META of the
+//     /regulations/v11 archive;
+//   · V11_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '12'.
 //   ⚠️ SAME-DAY SUCCESSORS (versions 9, 10 and 11 on version 8's day): V7_SUPERSEDED_BY to V10_SUPERSEDED_BY print the same
 //   date, which is true. Only the order is held strictly (legal-archive.test.ts): a later version is never
 //   dated BEFORE an earlier one.
+
+// ⚠️ THE QUY CHẾ'S VERSION 11 IS ARCHIVED SINCE ITS VERSION 12 (2026-12-02, a Quy chế-only amendment of Articles 4 and 13; IMMEDIATE):
+// src/app/[lang]/regulations/v11, the Quy chế in force from 30/11/2026 until version 12's deploy. Permanently, like the others.
 
 import { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT, dateEn, dateVi } from './legal-amendment'
 
@@ -412,13 +418,13 @@ export const V10_PATHS = { regulations: archivedPath('regulations', V10) } as co
  * The amendment that replaced the Quy chế's version 10: version 11 (Article 14 — where Google's ads sit in the listing feeds:
  * Google's in-feed (native) ads; in the grid a row after page one, then from page three an ad card two listing cards wide
  * opening each block of ten listings; in the list a row after every ten; none in the map or video views; owner, 2026-11-30:
- * "… no more than 1 ad per 10 products scrolled" → "a 2-card-wide native ad card"), on versions 8's to 10's own day. See the
- * ⛔ above before touching REGULATIONS_AMENDMENT.
+ * "… no more than 1 ad per 10 products scrolled" → "a 2-card-wide native ad card"), on versions 8's to 10's own day. ⛔ LITERALS:
+ * REGULATIONS_AMENDMENT moved on to version 12 (see the ⛔ above); these never change again.
  */
 export const V10_SUPERSEDED_BY = {
   version: '11',
-  published: REGULATIONS_AMENDMENT.published,
-  inForce: REGULATIONS_AMENDMENT.inForce,
+  published: '2026-11-30',
+  inForce: '2026-11-30',
 } as const
 
 export const V10_SUPERSEDED = {
@@ -426,4 +432,28 @@ export const V10_SUPERSEDED = {
   publishedEn: dateEn(V10_SUPERSEDED_BY.published),
   inForceVi: dateVi(V10_SUPERSEDED_BY.inForce),
   inForceEn: dateEn(V10_SUPERSEDED_BY.inForce),
+} as const
+
+/** The Quy chế's version 11 — a literal for the same reason as V1 to V10. */
+export const V11 = '11'
+
+/** Where the Quy chế's version 11 is published. The Quy chế only: the Terms never had a version 11. */
+export const V11_PATHS = { regulations: archivedPath('regulations', V11) } as const
+
+/**
+ * The amendment that replaced the Quy chế's version 11: version 12 (Articles 4 and 13 — the information of removed listings is
+ * kept one year, as text, and transaction records at least three; owner, 2026-12-02: "make it a year only info no photos").
+ * See the ⛔ above before touching REGULATIONS_AMENDMENT.
+ */
+export const V11_SUPERSEDED_BY = {
+  version: '12',
+  published: REGULATIONS_AMENDMENT.published,
+  inForce: REGULATIONS_AMENDMENT.inForce,
+} as const
+
+export const V11_SUPERSEDED = {
+  publishedVi: dateVi(V11_SUPERSEDED_BY.published),
+  publishedEn: dateEn(V11_SUPERSEDED_BY.published),
+  inForceVi: dateVi(V11_SUPERSEDED_BY.inForce),
+  inForceEn: dateEn(V11_SUPERSEDED_BY.inForce),
 } as const

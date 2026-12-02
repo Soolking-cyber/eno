@@ -19,7 +19,7 @@ import { PROVIDER_OF_RECORD } from '@/lib/visa-provider'
 import { ADVERTISING_LAW, LEGAL_BASIS } from '@/lib/compliance/legal-basis'
 import { FEED_DIVERSITY_WINDOW } from '@/lib/feed-diversity'
 import { PROHIBITED_AMENDED, PROHIBITED_AMENDMENT, REGULATIONS_AMENDED, REGULATIONS_AMENDMENT } from '@/lib/compliance/legal-amendment'
-import { V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V2_SUPERSEDED, V3, V3_PATHS, V3_SUPERSEDED, V4, V4_PATHS, V4_SUPERSEDED, V5, V5_PATHS, V5_SUPERSEDED, V6, V6_PATHS, V6_SUPERSEDED, V7, V7_PATHS, V7_SUPERSEDED, V8, V8_PATHS, V8_SUPERSEDED, V9, V9_PATHS, V9_SUPERSEDED, V10, V10_PATHS, V10_SUPERSEDED, archivedPath } from '@/lib/compliance/legal-archive'
+import { V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V2_SUPERSEDED, V3, V3_PATHS, V3_SUPERSEDED, V4, V4_PATHS, V4_SUPERSEDED, V5, V5_PATHS, V5_SUPERSEDED, V6, V6_PATHS, V6_SUPERSEDED, V7, V7_PATHS, V7_SUPERSEDED, V8, V8_PATHS, V8_SUPERSEDED, V9, V9_PATHS, V9_SUPERSEDED, V10, V10_PATHS, V10_SUPERSEDED, V11, V11_PATHS, V11_SUPERSEDED, archivedPath } from '@/lib/compliance/legal-archive'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 /**
@@ -52,9 +52,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
  * visitor, personalised only with Advertising consent, both editions, Quy chế-only), version 10 (30/11/2026, the same day
  * again — Article 14: Google's ads also in the eno apps from iOS 1.4 and Android 1.0.6, always non-personalised there, both
  * editions, Quy chế-only) and version 11 (2026-11-30, the same day once more — Article 14: the feeds' native ad placements,
- * both editions, Quy chế-only), all `immediate` too. Version 11's dates are REGULATIONS_AMENDMENT's (META directly, its
- * Article 17 entry through legal-archive.ts V10_SUPERSEDED); version 10's, 9's, 8's, 7's, 6's, 5's and 4's are literals now
+ * both editions, Quy chế-only), all `immediate` too. Version 11's dates are literals (its Article 17 entry through
+ * legal-archive.ts V10_SUPERSEDED); version 10's, 9's, 8's, 7's, 6's, 5's and 4's are literals now
  * (V9_SUPERSEDED, V8_SUPERSEDED, V7_SUPERSEDED, V6_SUPERSEDED, V5_SUPERSEDED, V4_SUPERSEDED, V3_SUPERSEDED).
+ * ⚠️ AND IN 2026-12: version 12 (02/12/2026 — Articles 4 and 13: removed listings' information kept one year, as text; both
+ * editions, Quy chế-only, `immediate`). Its dates are REGULATIONS_AMENDMENT's (META directly, its Article 17 entry through
+ * V11_SUPERSEDED); version 11's are literals now (V10_SUPERSEDED).
  * By default `published` = the real deploy day and in force ≥ 6 calendar days later, because the 5-day
  * notice (Article 15) does not count the publication day; Article 15 still promises that notice for
  * every future amendment.
@@ -152,7 +155,7 @@ const INTRO: Para = {
 // 2026-10-07 — the same number, a different amendment).
 // The version line names the document as the H1 does (Seobility, crawl 10: the H1's "Operating" was in no text — 2026-11-26).
 // ⛔ THE ARTICLES' TABLES ARE NOT TOUCHED FOR SEOBILITY: their repeated deadline/fee cells are binding text (of versions 6 to 10
-// then, version 11 now), and merging rows is an amendment (Article 17's notice), not a presentation change (commit gate 2026-11-26).
+// then, version 12 now), and merging rows is an amendment (Article 17's notice), not a presentation change (commit gate 2026-11-26).
 const META: Para = REGULATIONS_AMENDMENT.immediate
   ? {
       vi: `Quy chế hoạt động, phiên bản ${REGULATIONS_VERSION}, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi} (xem Điều 17). Phiên bản trước được lưu tại ${archivedPath('regulations', REGULATIONS_PREVIOUS_VERSION)}. Bản tiếng Việt là bản có giá trị pháp lý; bản tiếng Anh là bản dịch tham khảo. Mọi sửa đổi được công bố trên sàn ít nhất 5 ngày trước ngày có hiệu lực.`,
@@ -447,6 +450,21 @@ const CHANGES_V11: Para[] = [
   },
 ]
 
+/**
+ * VERSION 12's entry (owner, 2026-12-02: "make it a year only info no photos", then "same day", and "ok" to the wording). Same
+ * rule as the lists above. ⛔ BOTH EDITIONS: Articles 4 and 13 are the same on both.
+ */
+const CHANGES_V12: Para[] = [
+  {
+    vi: 'bổ sung vào nghĩa vụ lưu trữ của đơn vị vận hành tại Điều 4: thông tin của tin đăng đã gỡ được lưu giữ theo thời hạn nêu tại Điều 13',
+    en: 'add to the operator’s duty to retain records in Article 4 that information in removed listings is kept for the period set out in Article 13',
+  },
+  {
+    vi: 'sửa đổi thời hạn lưu giữ tại Điều 13: thông tin của tin đăng đã gỡ khỏi sàn được lưu giữ 01 năm kể từ ngày gỡ, chỉ dưới dạng văn bản; hình ảnh và video được xóa chậm nhất khi hết thời hạn này; hồ sơ giao dịch, hợp đồng (gồm nội dung văn bản của tin đăng có giao dịch mua bán, đặt mua hoặc thỏa thuận được ghi nhận trên sàn) và các hồ sơ khác về hoạt động của sàn được lưu giữ tối thiểu 3 năm kể từ ngày phát sinh; dữ liệu cần cho báo cáo, tranh chấp đang mở hoặc yêu cầu của cơ quan nhà nước được giữ cho đến khi giải quyết xong (trước đây ghi là hồ sơ, chứng từ liên quan đến hoạt động của sàn được lưu trữ tối thiểu 3 năm kể từ ngày phát sinh theo quy định)',
+    en: 'amend the retention periods in Article 13: information in listings removed from the platform is kept for 1 year from removal, as text only, and their photos and videos are deleted by the end of that year at the latest; transaction and contract records (including the text of a listing whose sale, order or agreement was recorded on the platform), and other records of the platform’s operation, are kept for at least 3 years from the date they arise; anything needed for an open report, dispute or request from the authorities is kept until it is settled (it previously said that records relating to the platform’s operation are retained for at least 3 years from the date they arise, as required)',
+  },
+]
+
 const numbered = (changes: Para[], lang: 'vi' | 'en') => changes.map((c, i) => `(${i + 1}) ${c[lang]}`).join('; ')
 
 const ARTICLES: Article[] = [
@@ -608,8 +626,8 @@ const ARTICLES: Article[] = [
     titleEn: 'Article 4. Rights and duties of the platform operator',
     body: [
       {
-        vi: `Đơn vị vận hành có nghĩa vụ: xây dựng và công bố công khai Quy chế này; ${REGISTRATION_DUTY.vi}; bảo đảm sàn vận hành ổn định và an toàn; yêu cầu, tiếp nhận và lưu giữ thông tin của người bán theo quy định; rà soát tin đăng và loại bỏ nội dung vi phạm; công bố công khai tiêu chí sắp xếp và hiển thị tin đăng; tiếp nhận, xử lý và phản hồi khiếu nại theo thời hạn đã công bố; bảo vệ dữ liệu cá nhân của người sử dụng; lưu trữ hồ sơ, chứng từ liên quan đến hoạt động của sàn theo thời hạn pháp luật yêu cầu (tối thiểu 3 năm); và cung cấp thông tin, phối hợp với cơ quan nhà nước có thẩm quyền khi được yêu cầu, bao gồm việc báo cáo thông tin người bán cho cơ quan thuế theo quy định.`,
-        en: `The operator must: draw up and publish these Regulations; ${REGISTRATION_DUTY.en}; keep the platform running stably and securely; require, receive and retain seller information as required; review listings and remove infringing content; publish the criteria by which listings are sorted and displayed; receive, handle and answer complaints within the published deadlines; protect users’ personal data; retain records relating to the platform’s operation for the period the law requires (at least 3 years); and provide information to and cooperate with competent state authorities on request, including reporting seller information to the tax authority as required.`,
+        vi: `Đơn vị vận hành có nghĩa vụ: xây dựng và công bố công khai Quy chế này; ${REGISTRATION_DUTY.vi}; bảo đảm sàn vận hành ổn định và an toàn; yêu cầu, tiếp nhận và lưu giữ thông tin của người bán theo quy định; rà soát tin đăng và loại bỏ nội dung vi phạm; công bố công khai tiêu chí sắp xếp và hiển thị tin đăng; tiếp nhận, xử lý và phản hồi khiếu nại theo thời hạn đã công bố; bảo vệ dữ liệu cá nhân của người sử dụng; lưu trữ hồ sơ, chứng từ liên quan đến hoạt động của sàn theo thời hạn pháp luật yêu cầu (tối thiểu 3 năm), riêng thông tin của tin đăng đã gỡ theo thời hạn nêu tại Điều 13; và cung cấp thông tin, phối hợp với cơ quan nhà nước có thẩm quyền khi được yêu cầu, bao gồm việc báo cáo thông tin người bán cho cơ quan thuế theo quy định.`,
+        en: `The operator must: draw up and publish these Regulations; ${REGISTRATION_DUTY.en}; keep the platform running stably and securely; require, receive and retain seller information as required; review listings and remove infringing content; publish the criteria by which listings are sorted and displayed; receive, handle and answer complaints within the published deadlines; protect users’ personal data; retain records relating to the platform’s operation for the period the law requires (at least 3 years), and information in removed listings for the period set out in Article 13; and provide information to and cooperate with competent state authorities on request, including reporting seller information to the tax authority as required.`,
       },
       {
         vi: `Đơn vị vận hành có quyền: yêu cầu người bán bổ sung và chứng minh thông tin, giấy tờ theo quy định; từ chối đăng, tạm ẩn hoặc gỡ bỏ tin đăng vi phạm pháp luật hoặc Quy chế này; cảnh báo, hạn chế tính năng, tạm khoá hoặc chấm dứt tài khoản vi phạm; điều chỉnh danh mục, tính năng và tiêu chí hiển thị của sàn; và ban hành các chính sách chi tiết hoá Quy chế này, với điều kiện các chính sách đó không trái Quy chế và được công bố công khai.`,
@@ -912,8 +930,10 @@ const ARTICLES: Article[] = [
         en: `Data subjects may access and correct their data, withdraw consent, ask for erasure and ask for processing to stop. Requests sent to ${COMPANY.privacyEmail} are acknowledged within 2 working days and handled within the period the law prescribes. An account can be deleted on request, except for data the law requires to be retained.`,
       },
       {
-        vi: `Đơn vị vận hành áp dụng các biện pháp kỹ thuật và tổ chức để bảo vệ hệ thống và dữ liệu, gồm mã hoá dữ liệu trên đường truyền, kiểm soát truy cập theo vai trò đối với công cụ quản trị, giới hạn tần suất truy cập nhằm chống lạm dụng, và sao lưu định kỳ. Hồ sơ, chứng từ liên quan đến hoạt động của sàn được lưu trữ tối thiểu 3 năm kể từ ngày phát sinh theo quy định.`,
-        en: `The operator applies technical and organisational measures to protect its systems and data, including encryption of data in transit, role-based access control for administrative tools, rate limiting against abuse, and regular backups. Records relating to the platform’s operation are retained for at least 3 years from the date they arise, as required.`,
+        // ⛔ KEPT TRUE BY src/lib/core/listing-tombstone-retention.ts (366 days; 3 years for a deal; the investigation hold) and
+        // src/lib/core/dead-stock.ts (ListingArchive, 366 days). The owner approved these words on 2026-12-02 (CHANGES_V12).
+        vi: `Đơn vị vận hành áp dụng các biện pháp kỹ thuật và tổ chức để bảo vệ hệ thống và dữ liệu, gồm mã hoá dữ liệu trên đường truyền, kiểm soát truy cập theo vai trò đối với công cụ quản trị, giới hạn tần suất truy cập nhằm chống lạm dụng, và sao lưu định kỳ. Thông tin của tin đăng đã gỡ khỏi sàn được lưu giữ 01 năm kể từ ngày gỡ, chỉ dưới dạng văn bản; hình ảnh và video được xóa chậm nhất khi hết thời hạn này. Hồ sơ giao dịch, hợp đồng (gồm nội dung văn bản của tin đăng có giao dịch mua bán, đặt mua hoặc thỏa thuận được ghi nhận trên sàn) và các hồ sơ khác về hoạt động của sàn được lưu giữ tối thiểu 3 năm kể từ ngày phát sinh. Dữ liệu cần cho báo cáo, tranh chấp đang mở hoặc yêu cầu của cơ quan nhà nước được giữ cho đến khi giải quyết xong.`,
+        en: `The operator applies technical and organisational measures to protect its systems and data, including encryption of data in transit, role-based access control for administrative tools, rate limiting against abuse, and regular backups. Information in listings removed from the platform is kept for 1 year from removal, as text only. Their photos and videos are deleted by the end of that year at the latest. Transaction and contract records (including the text of a listing whose sale, order or agreement was recorded on the platform), and other records of the platform’s operation, are kept for at least 3 years from the date they arise. Anything needed for an open report, dispute or request from the authorities is kept until it is settled.`,
       },
     ],
   },
@@ -1224,10 +1244,17 @@ const ARTICLES: Article[] = [
       },
       // VERSION 11's entry (owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled" → "a 2-card-wide native ad card")
       // — immediate like versions 8 to 10, on their day, so one date. BOTH editions (CHANGES_V11). Dated through V10_SUPERSEDED:
-      // REGULATIONS_AMENDMENT's dates today, a literal once a version 12 re-uses that record (legal-archive.test.ts).
+      // a literal 30/11/2026 since version 12 re-used REGULATIONS_AMENDMENT.
       {
         vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V10_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V10}) được lưu tại ${V10_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V11, 'vi')}.`,
         en: `Amendments published on and in force from ${V10_SUPERSEDED.inForceEn}; the previous text (version ${V10}) is archived at ${V10_PATHS.regulations}. They: ${numbered(CHANGES_V11, 'en')}.`,
+      },
+      // VERSION 12's entry (owner, 2026-12-02: "make it a year only info no photos") — immediate ("same day"), so one date.
+      // BOTH editions (CHANGES_V12). Dated through V11_SUPERSEDED: REGULATIONS_AMENDMENT's dates today, a literal once a
+      // version 13 re-uses that record (legal-archive.test.ts).
+      {
+        vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V11_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V11}) được lưu tại ${V11_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V12, 'vi')}.`,
+        en: `Amendments published on and in force from ${V11_SUPERSEDED.inForceEn}; the previous text (version ${V11}) is archived at ${V11_PATHS.regulations}. They: ${numbered(CHANGES_V12, 'en')}.`,
       },
     ],
   },
@@ -1285,8 +1312,8 @@ export default function RegulationsPage() {
       title="Quy chế hoạt động (Operating Regulations)"
       meta={
         <div className="mt-3 max-w-[70ch] space-y-1">
-          {/* Linkified: META names where the previous version is published (/regulations/v10 since
-              version 11 — the version in force during a notice window, if an amendment has one), and
+          {/* Linkified: META names where the previous version is published (/regulations/v11 since
+              version 12 — the version in force during a notice window, if an amendment has one), and
               Article 15 promises the version in force is always one step away. */}
           <p className="text-sm text-ink-4" lang="vi">{linkifyLegal(META.vi)}</p>
           <p className="text-sm text-ink-4" lang="en">{linkifyLegal(META.en)}</p>

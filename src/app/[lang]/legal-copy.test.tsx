@@ -730,10 +730,10 @@ describe('/regulations', () => {
       'biểu phí phải được công bố ít nhất 20 ngày trước ngày áp dụng thay vì 5 ngày',
     ]) expect(log).toContain(edit)
     expect(log).not.toContain('từ 5 lên 20')
-    // One entry per version (2, 3, 4, 5, 6, 7, 8, 9, 10, then 11), each in Vietnamese then English, and each list counting 1..n with no
+    // One entry per version (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, then 12), each in Vietnamese then English, and each list counting 1..n with no
     // gap — the two languages of an entry with the same n. (The /prohibited entry is not a version and has no list.)
     const lists = entries(log).map((p) => [...p.matchAll(/\((\d+)\) /g)].map((m) => Number(m[1])))
-    expect(lists).toHaveLength(20)
+    expect(lists).toHaveLength(22)
     for (const l of lists) expect(l).toEqual(Array.from({ length: l.length }, (_, i) => i + 1))
     expect(lists[0].length).toBe(lists[1].length)
     expect(lists[2]).toEqual([1, 2, 3, 4])
@@ -769,7 +769,7 @@ describe('/regulations', () => {
     // Newest last (append-only): after version 3's entry, before version 4's.
     expect(log.indexOf('(phiên bản 2)')).toBeLessThan(log.indexOf('Sửa đổi, bổ sung Danh mục hàng hoá'))
     expect(log.indexOf('Sửa đổi, bổ sung Danh mục hàng hoá')).toBeLessThan(log.indexOf('(phiên bản 3)'))
-    expect(REGULATIONS_VERSION).toBe('11')
+    expect(REGULATIONS_VERSION).toBe('12')
     const forum = text(section(await regs('services'), 'changelog'))
     expect(forum).not.toContain('Danh mục hàng hoá, dịch vụ cấm đăng — một phần không tách rời')
     expect(forum).not.toContain(PROHIBITED_AMENDED.inForceVi)
@@ -787,28 +787,28 @@ describe('/regulations', () => {
     expect(log).not.toContain('đăng ký website cung cấp dịch vụ thương mại điện tử')
   })
 
-  // ⛔ Version 11 — Article 14: where Google's ads sit in the listing feeds (in-feed ads; a card per ten listings) — is IN FORCE
-  // from its publication day, the same day as versions 8 to 10 (owner, 2026-11-30: "… no more than 1 ad per 10 products
-  // scrolled"). Its date is a placeholder the deployer sets (REGULATIONS_AMENDMENT), so the tests read it rather than typing it.
-  it('META: version 11 in force from its publication day, version 10 archived, the standing sentences kept', async () => {
-    expect(REGULATIONS_VERSION).toBe('11')
-    expect(REGULATIONS_PREVIOUS_VERSION).toBe('10')
+  // ⛔ Version 12 — Articles 4 and 13: removed listings' information kept one year, as text — is IN FORCE from its publication day
+  // (owner, 2026-12-02: "make it a year only info no photos" → "same day"). Its date is a placeholder the deployer sets
+  // (REGULATIONS_AMENDMENT), so the tests read it rather than typing it.
+  it('META: version 12 in force from its publication day, version 11 archived, the standing sentences kept', async () => {
+    expect(REGULATIONS_VERSION).toBe('12')
+    expect(REGULATIONS_PREVIOUS_VERSION).toBe('11')
     const html = text(await regs())
     const head = html.slice(0, html.indexOf('<nav>'))
-    expect(head).toContain(`Quy chế hoạt động, phiên bản 11, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi} (xem Điều 17). Phiên bản trước được lưu tại <a href="/regulations/v10"`)
-    expect(head).toContain(`Operating Regulations, version 11, in force from ${REGULATIONS_AMENDED.inForceEn} (see Article 17). The previous version is archived at <a href="/regulations/v10"`)
+    expect(head).toContain(`Quy chế hoạt động, phiên bản 12, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi} (xem Điều 17). Phiên bản trước được lưu tại <a href="/regulations/v11"`)
+    expect(head).toContain(`Operating Regulations, version 12, in force from ${REGULATIONS_AMENDED.inForceEn} (see Article 17). The previous version is archived at <a href="/regulations/v11"`)
     expect(head).toContain('Bản tiếng Việt là bản có giá trị pháp lý; bản tiếng Anh là bản dịch tham khảo. Mọi sửa đổi được công bố trên sàn ít nhất 5 ngày trước ngày có hiệu lực.')
     expect(head).toContain('The Vietnamese text is the authoritative one; the English is a translation provided for convenience. Any amendment is announced on the platform at least 5 days before it takes effect.')
     // Case-blind: the version line reads "…, phiên bản 11," / "…, version 11," since it names the document (2026-11-26).
-    expect(head).not.toMatch(/trước ngày đó|until then|công bố ngày|phiên bản ([2-9]|10),|version ([2-9]|10),/i)
-    expect(head.match(/href="\/regulations\/v10"/g)?.length).toBe(2) // META, both languages
-    expect(head).not.toContain('href="/regulations/v9"')
-    // The Terms count their own versions: they stay at version 5 (LEGAL_AMENDMENT, 29/11/2026) — version 11 is Quy chế-only.
+    expect(head).not.toMatch(/trước ngày đó|until then|công bố ngày|phiên bản ([2-9]|10|11),|version ([2-9]|10|11),/i)
+    expect(head.match(/href="\/regulations\/v11"/g)?.length).toBe(2) // META, both languages
+    expect(head).not.toContain('href="/regulations/v10"')
+    // The Terms count their own versions: they stay at version 5 (LEGAL_AMENDMENT, 29/11/2026) — version 12 is Quy chế-only.
     expect(TOS_VERSION).toBe('5')
     expect(REGULATIONS_AMENDMENT.published).not.toBe(LEGAL_AMENDMENT.published)
   })
 
-  it('Article 17: every version’s entry on its own date, newest last, version 10 archived', async () => {
+  it('Article 17: every version’s entry on its own date, newest last, version 11 archived', async () => {
     const log = text(section(await regs(), 'changelog'))
     expect(log).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 01/10/2026; nội dung trước sửa đổi (phiên bản 1) được lưu tại <a href="/regulations/v1"')
     expect(log).toContain('Amendments published on and in force from 1 October 2026; the previous text (version 1) is archived at <a href="/regulations/v1"')
@@ -833,13 +833,16 @@ describe('/regulations', () => {
     expect(log).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 30/11/2026; nội dung trước sửa đổi (phiên bản 9) được lưu tại <a href="/regulations/v9"')
     expect(log).toContain('Amendments published on and in force from 30 November 2026; the previous text (version 9) is archived at <a href="/regulations/v9"')
     // Version 11 — the same day once more: four entries, one date, in version order.
-    expect(log).toContain(`Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}; nội dung trước sửa đổi (phiên bản 10) được lưu tại <a href="/regulations/v10"`)
-    expect(log).toContain(`Amendments published on and in force from ${REGULATIONS_AMENDED.inForceEn}; the previous text (version 10) is archived at <a href="/regulations/v10"`)
+    expect(log).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 30/11/2026; nội dung trước sửa đổi (phiên bản 10) được lưu tại <a href="/regulations/v10"')
+    expect(log).toContain('Amendments published on and in force from 30 November 2026; the previous text (version 10) is archived at <a href="/regulations/v10"')
+    // Version 12 — its own, later day.
+    expect(log).toContain(`Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}; nội dung trước sửa đổi (phiên bản 11) được lưu tại <a href="/regulations/v11"`)
+    expect(log).toContain(`Amendments published on and in force from ${REGULATIONS_AMENDED.inForceEn}; the previous text (version 11) is archived at <a href="/regulations/v11"`)
     expect(log).not.toMatch(/trước ngày đó|until that date/)
     // Version 2's entry never names its abandoned 07/10 window.
     const [v2vi, v2en] = entries(log)
     expect(`${v2vi} ${v2en}`).not.toMatch(/07\/10\/2026|7 October/)
-    for (const v of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) expect(log.match(new RegExp(`href="/regulations/v${v}"`, 'g'))?.length).toBe(2)
+    for (const v of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) expect(log.match(new RegExp(`href="/regulations/v${v}"`, 'g'))?.length).toBe(2)
     // Newest last (append-only).
     for (const v of [1, 2, 3, 4, 5, 6, 7, 8, 9]) expect(log.indexOf(`(phiên bản ${v})`)).toBeLessThan(log.indexOf(`(phiên bản ${v + 1})`))
   })
@@ -855,7 +858,7 @@ describe('/regulations', () => {
       expect(a7, edition).not.toMatch(/còn trống|Việc hỗ trợ này|still available|That help does not/)
       const log = section(html, 'changelog')
       // Version 6's entry is the one before version 7's, which is before versions 8's to 11's (newest last).
-      const [v6vi, v6en] = entries(log).slice(-12, -10)
+      const [v6vi, v6en] = entries(log).slice(-14, -12)
       expect(v6vi, edition).toContain('(1) sửa đổi đoạn về tin đăng liên kết tại Điều 7: bỏ quy định về việc hỗ trợ kiểm tra tình trạng còn trống của tin cho thuê — đơn vị vận hành không còn cung cấp việc hỗ trợ này (trước đây ghi là')
       expect(v6vi, edition).toContain('kiểm tra tình trạng còn trống của tối đa 5 tin mỗi lần, miễn phí, câu trả lời được gửi trong mục tin nhắn của người sử dụng')
       expect(v6en, edition).toContain('(1) amend the linked-listings paragraph of Article 7: remove the rule on help checking whether rentals are still available — the operator no longer offers that help (it previously said')
@@ -880,7 +883,7 @@ describe('/regulations', () => {
       expect(a2, edition).not.toMatch(/nhóm thương hiệu ENO|brand family/)
       const log = section(html, 'changelog')
       // Version 7's entry is the one before versions 8's to 11's (newest last).
-      const [v7vi, v7en] = entries(log).slice(-10, -8)
+      const [v7vi, v7en] = entries(log).slice(-12, -10)
       expect(v7vi, edition).toContain('(1) sửa đổi Điều 2: bỏ đoạn về website liên kết cùng thuộc nhóm thương hiệu ENO — website đó không còn là website công khai liên kết với sàn (trước đây ghi là')
       expect(v7vi, edition).toContain('mỗi website công bố thông tin đơn vị vận hành, điều khoản và thông báo pháp lý riêng, và chỉ chịu trách nhiệm đối với các dịch vụ được cung cấp trên tên miền của mình')
       expect(v7en, edition).toContain('(1) amend Article 2: remove the paragraph on a related website in the same ENO brand family — that website is no longer a public sister site of the platform (it previously said')
@@ -974,7 +977,7 @@ describe('/regulations', () => {
       expect(r, edition).toContain('whether a listing can earn a commission is not a ranking criterion')
       const log = section(html, 'changelog')
       // Version 8's entry is the one before version 9's, on its own real day (a literal since version 9 re-used the record).
-      const [v8vi, v8en] = entries(log).slice(-8, -6)
+      const [v8vi, v8en] = entries(log).slice(-10, -8)
       expect(v8vi, edition).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 30/11/2026; nội dung trước sửa đổi (phiên bản 7)')
       expect(v8vi, edition).toContain('(1) bổ sung tại Điều 14 quy định về quảng cáo hiển thị của Google: website của sàn hiển thị quảng cáo hiển thị trả phí của bên thứ ba qua dịch vụ Google AdSense, tách biệt với việc sắp xếp tin đăng')
       expect(v8vi, edition).toContain('mã quảng cáo của Google chỉ được tải cho người sử dụng đã bật mục “Quảng cáo” trong phần cài đặt cookie theo thông báo có nêu tên Google AdSense')
@@ -987,7 +990,7 @@ describe('/regulations', () => {
       expect(`${v8vi} ${v8en}`, edition).not.toMatch(/eno\.forum|itinerar|PayPal/i)
       // Version 9's entry, the one before version 10's: the one edit, what it said before, and the one-time re-ask after the list
       // — on its own real day (a literal since version 10 re-used the record).
-      const [v9vi, v9en] = entries(log).slice(-6, -4)
+      const [v9vi, v9en] = entries(log).slice(-8, -6)
       expect(v9vi, edition).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 30/11/2026; nội dung trước sửa đổi (phiên bản 8)')
       expect(v9vi, edition).toContain('(1) sửa đổi đoạn về cách hiển thị quảng cáo của Google tại Điều 14: quảng cáo của Google được hiển thị cho mọi người truy cập website, tại cùng các vị trí cố định có gắn nhãn')
       expect(v9vi, edition).toContain('Google có thể cá nhân hóa quảng cáo bằng cookie của Google, còn mọi người sử dụng khác thấy quảng cáo không được cá nhân hóa')
@@ -1001,7 +1004,7 @@ describe('/regulations', () => {
       expect(`${v9vi} ${v9en}`, edition).not.toMatch(/eno\.forum|itinerar|PayPal/i)
       // Version 10's entry, the one before version 11's: two edits — the places (what it said before), and the apps' rule added —
       // and no re-ask; on its own real day (a literal since version 11 re-used the record).
-      const [v10vi, v10en] = entries(log).slice(-4, -2)
+      const [v10vi, v10en] = entries(log).slice(-6, -4)
       expect(v10vi, edition).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 30/11/2026; nội dung trước sửa đổi (phiên bản 9) được lưu tại <a href="/regulations/v9"')
       expect(v10vi, edition).toContain('(1) sửa đổi đoạn về quảng cáo hiển thị của Google tại Điều 14: website và ứng dụng di động của sàn hiển thị quảng cáo của Google — trong ứng dụng, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, qua Google Mobile Ads SDK')
       expect(v10vi, edition).toContain('(trước đây ghi là quảng cáo này chỉ xuất hiện trên website, không xuất hiện trong ứng dụng di động của sàn)')
@@ -1013,16 +1016,25 @@ describe('/regulations', () => {
       expect(v10en, edition).toContain('(2) add to the paragraph of Article 14 on how Google’s ads are shown the rule for the apps: from those versions, Google’s ads in the apps are always non-personalised')
       expect(v10en, edition).toContain('on Android, the advertising ID; on iPhone, Apple’s identifier for vendors, shared only by the eno apps on the phone, never Apple’s advertising identifier, the IDFA')
       expect(`${v10vi} ${v10en}`, edition).not.toMatch(/eno\.forum|itinerar|PayPal|hiển thị lại thông báo cookie|cookie notice once more/i)
-      // Version 11's entry, newest: the one edit — the feeds' places — and what it said before.
-      const [v11vi, v11en] = entries(log).slice(-2)
-      expect(v11vi, edition).toContain(`Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}; nội dung trước sửa đổi (phiên bản 10) được lưu tại <a href="/regulations/v10"`)
+      // Version 11's entry: the one edit — the feeds' places — and what it said before.
+      const [v11vi, v11en] = entries(log).slice(-4, -2)
+      expect(v11vi, edition).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 30/11/2026; nội dung trước sửa đổi (phiên bản 10) được lưu tại <a href="/regulations/v10"')
       expect(v11vi, edition).toContain('(1) sửa đổi đoạn về quảng cáo hiển thị của Google tại Điều 14, về vị trí quảng cáo trong danh sách tin đăng: ở chế độ xem lưới, một hàng ngang sau trang đầu tiên gồm 12 thẻ, rồi từ trang tin đăng thứ ba, một thẻ quảng cáo rộng bằng hai thẻ tin đăng')
       expect(v11vi, edition).toContain('(trước đây ghi là trong danh sách tin đăng, quảng cáo chiếm một hàng riêng ở cuối mỗi trang gồm 12 thẻ, tại các vị trí có kích thước cố định)')
-      expect(v11en, edition).toContain(`Amendments published on and in force from ${REGULATIONS_AMENDED.inForceEn}; the previous text (version 10) is archived at <a href="/regulations/v10"`)
+      expect(v11en, edition).toContain('Amendments published on and in force from 30 November 2026; the previous text (version 10) is archived at <a href="/regulations/v10"')
       expect(v11en, edition).toContain('(1) amend the paragraph of Article 14 on Google display ads, on where the ads sit in the listing feeds: in the grid view, one row after the first page of 12 cards, then, from the third page of listings, an ad card two listing cards wide (the full width of a phone screen) at the start of each block of 10 listings, so that at least 10 listings always separate two ads; in the list view, one row after every 10 listings')
       expect(v11en, edition).toContain('in the listing feeds Google may show an in-feed (native) ad that takes the look of the feed, or a display ad')
       expect(v11en, edition).toContain('(it previously said that in the listing grids the ads take one separate row at the end of each page of 12 cards, in places of a fixed size)')
       expect(`${v11vi} ${v11en}`, edition).not.toMatch(/eno\.forum|itinerar|PayPal/i)
+      // Version 12's entry, newest: the two edits (Articles 4 and 13) and what Article 13 said before.
+      const [v12vi, v12en] = entries(log).slice(-2)
+      expect(v12vi, edition).toContain(`Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}; nội dung trước sửa đổi (phiên bản 11) được lưu tại <a href="/regulations/v11"`)
+      expect(v12vi, edition).toContain('(1) bổ sung vào nghĩa vụ lưu trữ của đơn vị vận hành tại Điều 4')
+      expect(v12vi, edition).toContain('(2) sửa đổi thời hạn lưu giữ tại Điều 13: thông tin của tin đăng đã gỡ khỏi sàn được lưu giữ 01 năm kể từ ngày gỡ, chỉ dưới dạng văn bản')
+      expect(v12vi, edition).toContain('(trước đây ghi là hồ sơ, chứng từ liên quan đến hoạt động của sàn được lưu trữ tối thiểu 3 năm kể từ ngày phát sinh theo quy định)')
+      expect(v12en, edition).toContain(`Amendments published on and in force from ${REGULATIONS_AMENDED.inForceEn}; the previous text (version 11) is archived at <a href="/regulations/v11"`)
+      expect(v12en, edition).toContain('(it previously said that records relating to the platform’s operation are retained for at least 3 years from the date they arise, as required)')
+      expect(`${v12vi} ${v12en}`, edition).not.toMatch(/eno\.forum|itinerar|PayPal/i)
     }
     // eno.vn's Quy chế still names no eno.forum, and the report address is eno.vn's own.
     const vn = section(text(await regs('marketplace')), 'ranking')
@@ -1208,12 +1220,13 @@ describe('/regulations', () => {
     expect(section(forum, 'changelog')).toContain('bổ sung vào đoạn về cách hiển thị quảng cáo của Google tại Điều 14 quy định về quảng cáo trong ứng dụng')
     expect(section(forum, 'changelog')).toContain(`(phiên bản 10) được lưu tại <a href="/regulations/v10"`)
     expect(section(forum, 'changelog')).toContain('sửa đổi đoạn về quảng cáo hiển thị của Google tại Điều 14, về vị trí quảng cáo trong danh sách tin đăng')
+    expect(section(forum, 'changelog')).toContain(`(phiên bản 11) được lưu tại <a href="/regulations/v11"`)
     expect(section(forum, 'ranking')).toContain('Quảng cáo hiển thị của Google.')
     expect(section(forum, 'ranking')).toContain('Quảng cáo của Google được hiển thị cho mọi người truy cập website, bất kể cài đặt cookie.')
     expect(section(forum, 'ranking')).toContain('Trong ứng dụng di động của sàn, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, quảng cáo của Google luôn là quảng cáo không được cá nhân hóa')
     expect(section(forum, 'ranking')).toContain('một thẻ quảng cáo rộng bằng hai thẻ tin đăng (rộng hết màn hình trên điện thoại) ở đầu mỗi nhóm 10 tin đăng')
     const head = forum.slice(0, forum.indexOf('<nav>'))
-    expect(head).toContain(`Quy chế hoạt động, phiên bản 11, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}`)
+    expect(head).toContain(`Quy chế hoạt động, phiên bản 12, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}`)
   })
 
   it('META with a notice window (the default): says the previous version governs until the in-force date', async () => {
@@ -1329,7 +1342,7 @@ describe('/legal/ranking', () => {
   // "Ads and commission" again and keeps the tie, and so do version 10 (the same day again: Google's ads in the apps) and version
   // 11 (the same day once more: the feeds' native ad placements). Only while version 11 is current: a later Quy chế amendment
   // must not re-date this page. (Versions 5 to 7 left it on version 4's 29/10/2026.)
-  it('is dated with the Quy chế’s versions 8 to 11 — one date, set once, while version 11 is current', () => {
+  it('is dated with the Quy chế’s versions 8 to 11 — and stays there when a later version leaves the page alone', () => {
     if ((REGULATIONS_VERSION as string) === '11') expect(RANKING_DISCLOSURE_UPDATED).toBe(REGULATIONS_AMENDMENT.published)
     else expect(RANKING_DISCLOSURE_UPDATED, 'type this page’s own deploy day: the tie was for versions 8 to 11 only').not.toBe(REGULATIONS_AMENDMENT.published)
     expect(RANKING_DISCLOSURE_UPDATED > '2026-10-29').toBe(true)
@@ -1519,6 +1532,52 @@ describe('version 2 of the Quy chế, archived (/regulations/v2)', () => {
   })
 })
 
+// ⛔ RETENTION (the Quy chế's version 12, owner 2026-12-02): the words the owner approved, in Article 13, and the code behind each —
+// listing-tombstone-retention.ts, dead-stock.ts. Both languages, both editions.
+describe('how long removed listings are kept (Quy chế version 12, Articles 4 and 13)', () => {
+  const section = (html: string, id: string) => html.match(new RegExp(`<section id="${id}">[\\s\\S]*?</section>`))?.[0] ?? ''
+  it('prints the approved text, and no blanket 3 years', async () => {
+    const { LISTING_TOMBSTONE_RETENTION_DAYS, SOLD_TOMBSTONE_RETENTION_DAYS } = await import('@/lib/core/listing-tombstone-retention')
+    const { DEAD_STOCK } = await import('@/lib/core/dead-stock')
+    expect([LISTING_TOMBSTONE_RETENTION_DAYS, DEAD_STOCK.archiveDays, SOLD_TOMBSTONE_RETENTION_DAYS]).toEqual([366, 366, 3 * 365 + 1])
+    for (const edition of ['marketplace', 'services'] as const) {
+      const mod = await page<{ default: () => React.ReactElement }>('./regulations/page', 'en', edition)
+      const html = text(renderToStaticMarkup(mod.default()))
+      expect(html, edition).toContain('Thông tin của tin đăng đã gỡ khỏi sàn được lưu giữ 01 năm kể từ ngày gỡ, chỉ dưới dạng văn bản; hình ảnh và video được xóa chậm nhất khi hết thời hạn này. Hồ sơ giao dịch, hợp đồng (gồm nội dung văn bản của tin đăng có giao dịch mua bán, đặt mua hoặc thỏa thuận được ghi nhận trên sàn) và các hồ sơ khác về hoạt động của sàn được lưu giữ tối thiểu 3 năm kể từ ngày phát sinh. Dữ liệu cần cho báo cáo, tranh chấp đang mở hoặc yêu cầu của cơ quan nhà nước được giữ cho đến khi giải quyết xong.')
+      expect(html, edition).toContain('Information in listings removed from the platform is kept for 1 year from removal, as text only. Their photos and videos are deleted by the end of that year at the latest. Transaction and contract records (including the text of a listing whose sale, order or agreement was recorded on the platform), and other records of the platform’s operation, are kept for at least 3 years from the date they arise. Anything needed for an open report, dispute or request from the authorities is kept until it is settled.')
+      expect(section(html, 'operator-duties'), edition).toContain('(tối thiểu 3 năm), riêng thông tin của tin đăng đã gỡ theo thời hạn nêu tại Điều 13')
+      expect(section(html, 'operator-duties'), edition).toContain('information in removed listings for the period set out in Article 13')
+    }
+  })
+})
+
+// ⛔ THE QUY CHẾ'S VERSION 11 — in force from 30/11/2026 until version 12 replaced it (Articles 4 and 13). Archived verbatim
+// (regulations/v11/page.tsx header), permanently, on both editions, like the versions before it.
+describe('version 11 of the Quy chế, archived (/regulations/v11)', () => {
+  const section = (html: string, id: string) => html.match(new RegExp(`<section id="${id}">[\\s\\S]*?</section>`))?.[0] ?? ''
+  async function v11(edition: 'marketplace' | 'services') {
+    const mod = await page<{ default: () => React.ReactElement; metadata: { robots?: unknown; alternates?: { canonical?: string } } }>('./regulations/v11/page', 'en', edition)
+    return { html: text(renderToStaticMarkup(mod.default())), metadata: mod.metadata }
+  }
+  it('says what it is, what replaced it and when, keeps version 11’s words, and is never indexed — on both editions', async () => {
+    for (const edition of ['marketplace', 'services'] as const) {
+      const { html, metadata } = await v11(edition)
+      expect(html, edition).toContain(`Đây là phiên bản 11 của Quy chế. Phiên bản 12 thay thế phiên bản này kể từ ngày ${REGULATIONS_AMENDED.inForceVi}. Bản mới nhất được đăng tại <a href="/regulations"`)
+      expect(html, edition).toContain(`This is version 11 of these Regulations. Version 12 replaced it with effect from ${REGULATIONS_AMENDED.inForceEn}. The latest text is published at <a href="/regulations"`)
+      expect(metadata.robots).toEqual({ index: false, follow: true })
+      expect(metadata.alternates?.canonical).toBe('/regulations/v11')
+      const head = html.slice(0, html.indexOf('<nav>'))
+      expect(head, edition).toContain('Quy chế hoạt động, phiên bản 11, có hiệu lực từ ngày 30/11/2026 (xem Điều 17). Phiên bản trước được lưu tại <a href="/regulations/v10"')
+      expect(head, edition).toContain('Operating Regulations, version 11, in force from 30 November 2026 (see Article 17). The previous version is archived at <a href="/regulations/v10"')
+      expect(html, edition).toContain('Records relating to the platform’s operation are retained for at least 3 years from the date they arise, as required.')
+      expect(section(html, 'ranking'), edition).toContain('một thẻ quảng cáo rộng bằng hai thẻ tin đăng (rộng hết màn hình trên điện thoại) ở đầu mỗi nhóm 10 tin đăng')
+      // ⛔ None of version 12's words.
+      expect(html, edition).not.toMatch(/01 năm kể từ ngày gỡ|kept for 1 year from removal|\(phiên bản 11\)/)
+    }
+    expect(section((await v11('marketplace')).html, 'operator')).toContain('Người đại diện theo pháp luật: Nguyễn Quốc Lập')
+  })
+})
+
 // ⛔ THE QUY CHẾ'S VERSION 10 — in force on 30/11/2026 until version 11 replaced it the same day (Article 14: the feeds' native
 // ad placements — owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled"). Archived verbatim (regulations/v10/page.tsx
 // header), permanently, on both editions, like the versions before it — and it keeps version 10's "one separate row at the
@@ -1532,7 +1591,7 @@ describe('version 10 of the Quy chế, archived (/regulations/v10)', () => {
 
   it('says what it is, what replaced it and when — one date, the same day — and is never indexed, on both editions', async () => {
     const { V10_SUPERSEDED } = await import('@/lib/compliance/legal-archive')
-    expect(V10_SUPERSEDED.inForceVi).toBe(REGULATIONS_AMENDED.inForceVi)
+    expect(V10_SUPERSEDED.inForceVi).toBe('30/11/2026') // a literal since version 12 re-used REGULATIONS_AMENDMENT
     for (const edition of ['marketplace', 'services'] as const) {
       const { html, metadata } = await v10(edition)
       expect(html, edition).toContain(`Đây là phiên bản 10 của Quy chế. Phiên bản 11 thay thế phiên bản này kể từ ngày ${V10_SUPERSEDED.inForceVi}. Bản mới nhất được đăng tại <a href="/regulations"`)

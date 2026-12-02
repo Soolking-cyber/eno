@@ -296,8 +296,9 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
     const { PRIVACY_TEXT_PUBLISHED } = await import('@/lib/compliance/privacy-updated')
     expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-02')
     // The jobs desk's cap of five (owner, 2026-12-02), like "Remove ads" beside every ad (2026-12-01), is outside any amendment: the policy's own date moves past the Quy chế's
-    // version 10 (2026-11-30), re-dated to the deploy day if it slips.
-    expect(PRIVACY_TEXT_PUBLISHED > REGULATIONS_AMENDMENT.published).toBe(true)
+    // versions 8 to 11 (2026-11-30). Since 2026-12-02 it is also the Quy chế's version 12's day ("How long we keep your data"):
+    // the two are re-dated together if that deploy slips.
+    expect(PRIVACY_TEXT_PUBLISHED).toBe(REGULATIONS_AMENDMENT.published)
     expect(PRIVACY_TEXT_PUBLISHED > LEGAL_AMENDMENT.published).toBe(true)
     expect(await policy('marketplace')).toContain('Last updated: 2 December 2026')
   })

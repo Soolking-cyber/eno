@@ -339,6 +339,9 @@ export const TOS_PREVIOUS_VERSION = '4'
  * of ten listings; in the list a row after every ten; none in the map or video views (owner, 2026-11-30: "… no more than 1 ad
  * per 10 products scrolled" → "a 2-card-wide native ad card"); a Quy chế-only amendment, the Terms stay at version 5
  * (immediate, like versions 8 to 10); version 10 is archived at /regulations/v10.
+ * '12' since 2026-12-02: Articles 4 and 13 keep the information of removed listings one year, as text, and transaction records
+ * at least three (owner, 2026-12-02: "make it a year only info no photos"); a Quy chế-only amendment, the Terms stay at
+ * version 5 (immediate, owner, asked: "same day"); version 11 is archived at /regulations/v11.
  * Published and in force on REGULATIONS_AMENDMENT's dates (src/lib/compliance/legal-amendment.ts); the
  * previous version is archived at /regulations/v{@link REGULATIONS_PREVIOUS_VERSION}.
  *
@@ -351,10 +354,10 @@ export const TOS_PREVIOUS_VERSION = '4'
  * dates into legal-archive.ts (legal-archive.test.ts says which), and set REGULATIONS_AMENDMENT's dates on
  * the DEPLOY day. If the Terms change in the same amendment, TOS_VERSION and LEGAL_AMENDMENT move too.
  */
-export const REGULATIONS_VERSION = '11'
+export const REGULATIONS_VERSION = '12'
 
 /** The Quy chế version {@link REGULATIONS_VERSION} replaced — archived, and linked from /regulations' META. */
-export const REGULATIONS_PREVIOUS_VERSION = '10'
+export const REGULATIONS_PREVIOUS_VERSION = '11'
 
 /**
  * The instant {@link TOS_VERSION} takes effect — MIDNIGHT IN VIETNAM on LEGAL_AMENDMENT.inForce,

@@ -359,4 +359,6 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-02'
 // after 2026-11-30 ICT, re-date PRIVACY_TEXT_PUBLISHED to that day. Retaken then.
 // 2026-12-01: "Remove ads" beside every ad replaces the cookie notice's "No ads" tick (the AdSense paragraph's exception, the
 // "Small reminders" row, when news.google.com's code loads) — dated above, outside any amendment. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = 'edd5ea8e6c075a3d'
+// 2026-12-02 again (same day): "How long we keep your data" — removed listings' information one year, as text; transaction
+// records at least three — with the Quy chế's version 12, dated above. ⛔ Re-date both together if that deploy slips. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = 'a97fdcf702bd40da'
