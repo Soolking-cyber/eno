@@ -132,7 +132,7 @@ describe('CompactListingRow — a teacher\'s name is never machine-translated', 
     expect(c.querySelector('img')!.getAttribute('alt')).toBe('Nguyễn Thị Minh Khai')
     expect(c.innerHTML).not.toMatch(/MT\(|bản dịch máy/)
     expect(loc.calls.length).toBeGreaterThan(0)
-    for (const call of loc.calls) expect(call).toEqual(['', null, null])
+    for (const call of loc.calls) expect(call.slice(0, 3)).toEqual(['', null, null])
   })
   it('any other row is localized as before', () => {
     const c = row({ title: 'Máy tính Dell', titleVi: null, city: 'Hồ Chí Minh', district: null })

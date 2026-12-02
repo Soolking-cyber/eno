@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server'
 import { clientIp } from '@/lib/client-ip'
-import { translateBatch, uncachedStats, LANGS, type Lang } from '@/lib/translate'
+import { savedTranslations, translateBatch, uncachedStats, LANGS, type Lang } from '@/lib/translate'
 import { rateLimit, kv } from '@/lib/ratelimit'
 import { bodyTooLarge, readJsonCapped } from '@/lib/api/body'
+import { SAVED_TEXTS_PER_CALL } from '@/lib/i18n/mt-saved'
 
 // ⛔ THE BODY IS CAPPED BEFORE IT IS PARSED, and this runs before any limiter. 1 MB, not the 64 KB default: a request
 // may carry up to 1,500 strings with no per-string limit. The largest real ones are far smaller (a 100-string UI
@@ -42,7 +43,7 @@ export async function POST(req: Request) {
   // so the per-request size guard below can't be looped to drain the budget.
   const ip = clientIp(req)
   try {
-    const body = await readJsonCapped<{ texts?: unknown; target?: unknown } | null>(req, MAX_BODY_BYTES)
+    const body = await readJsonCapped<{ texts?: unknown; target?: unknown; cachedOnly?: unknown } | null>(req, MAX_BODY_BYTES)
     const texts: unknown = body?.texts
     const target: unknown = body?.target
 
@@ -55,6 +56,15 @@ export async function POST(req: Request) {
     // (the ~555-string UI dictionary, busy listing pages) pass through.
     if (list.length > 1500) {
       return NextResponse.json({ error: 'Too many texts in one request' }, { status: 400 })
+    }
+
+    // ⛔ `cachedOnly`: THE ROWS ALREADY SAVED, AND NOTHING ELSE — null for a text with none (src/lib/i18n/mt-saved.ts). No provider, no budget.
+    // Bounded: 200 texts and a read limiter, which fails open; past it, or when the database fails, the answer is "no rows", never an error.
+    if (body?.cachedOnly === true) {
+      if (list.length > SAVED_TEXTS_PER_CALL || !list.every((t) => typeof t === 'string')) return NextResponse.json({ error: 'Too many texts in one request' }, { status: 400 })
+      const rl = await rateLimit('translate-saved', ip, 120, '1 m').catch(() => ({ success: true }))
+      const none = () => list.map(() => null)
+      return NextResponse.json({ translations: rl.success ? await savedTranslations(list, target as Lang).catch(none) : none() })
     }
 
     // Cost guard: this public endpoint can trigger a PAID translation on a cache

@@ -5624,7 +5624,7 @@ body:has([data-concierge-frame]) .back-to-top-chevron {
    left, a listing title still in English stays left to right — while the page layout keeps today's direction until its own
    mirrored-layout week (DirectionProvider, scroll math, logical utilities, icon flips). On the DOCUMENT's language only, so it
    matches nothing until ar/he go live — an Arabic listing's own `lang="ar"` span on an English page is left as it is today.
-   Zero specificity, so no rule below loses to it. */
-:where(html:lang(ar), html:lang(he)) :where(p, h1, h2, h3, h4, h5, h6, li, dt, dd, label, button, a, span, td, th, caption, figcaption, blockquote, summary, legend, input, textarea) {
+   Zero specificity, so no rule below loses to it. `[role='heading']`: a job row's title is a <div> (job-card-row.tsx). */
+:where(html:lang(ar), html:lang(he)) :where(p, h1, h2, h3, h4, h5, h6, li, dt, dd, label, button, a, span, td, th, caption, figcaption, blockquote, summary, legend, input, textarea, [role='heading']) {
   unicode-bidi: plaintext;
 }

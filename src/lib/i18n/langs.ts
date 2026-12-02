@@ -85,7 +85,8 @@ export const EVERY_LANGUAGE_FROM = Date.parse('2026-12-02T00:00:00+07:00')
  * no per-card machine translation on the client — until the language's "full" week takes it out of this list. Every staged language
  * starts here.
  * ⚠️ BUT NEW LISTINGS ARE TRANSLATED INTO THEM TOO (owner, 2026-12-02): the Haiku job writes rows in all the site's languages for a listing
- * created from that day on (EVERY_LANGUAGE_FROM).
+ * created from that day on (EVERY_LANGUAGE_FROM), and their readers are shown a SAVED row where there is one (i18n/mt-saved.ts) — never a live
+ * or paid translation.
  */
 export const UI_ONLY_LANGS: ReadonlySet<AnyLanguage> = new Set<AnyLanguage>([
   'zh-Hant', 'fil', 'id', 'lo', 'de', 'pl', 'ta', 'es', 'my', 'tr', 'ar', 'he',

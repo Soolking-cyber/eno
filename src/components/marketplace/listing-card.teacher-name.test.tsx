@@ -75,13 +75,13 @@ describe('ListingCard — a teacher\'s name, as stored', () => {
   it('the hook is asked for nothing: \'\', no Vietnamese column, no embed', () => {
     card()
     expect(loc.calls.length).toBeGreaterThan(0)
-    for (const call of loc.calls) expect(call).toEqual(['', null, null])
+    for (const call of loc.calls) expect(call.slice(0, 3)).toEqual(['', null, null])
   })
 
   it('every other card is localized as before (the hook gets its title, titleVi and embed)', () => {
     const c = card({ listingType: 'sell', category: { icon: 'phone', slug: 'electronics' }, title: 'Laptop Dell', titleVi: 'Máy tính Dell', titleI18n: { ko: '델 노트북' } })
     expect(c.querySelector('[role="heading"]')!.textContent).toBe('MT(Laptop Dell)')
     expect(loc.calls.length).toBeGreaterThan(0)
-    for (const call of loc.calls) expect(call).toEqual(['Laptop Dell', 'Máy tính Dell', { ko: '델 노트북' }])
+    for (const call of loc.calls) expect(call.slice(0, 3)).toEqual(['Laptop Dell', 'Máy tính Dell', { ko: '델 노트북' }])
   })
 })

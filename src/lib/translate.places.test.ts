@@ -15,7 +15,7 @@ process.env.AZURE_TRANSLATOR_KEY = 'test-key-not-a-real-credential'
 process.env.AZURE_TRANSLATOR_REGION = 'southeastasia'
 
 type Row = { hash: string; target: string; value: string }
-const state = { rows: [] as Row[], upserts: [] as Row[], sent: [] as string[] }
+const state = { rows: [] as Row[], upserts: [] as Row[], updates: [] as Record<string, string>[], sent: [] as string[] }
 const sha1 = (t: string) => crypto.createHash('sha1').update(t).digest('hex')
 
 // Gemini is Azure's fallback (src/lib/i18n/gemini-translate.ts). Mocked so a machine with Vertex credentials never calls it from a test;
@@ -32,8 +32,9 @@ vi.mock('./db', () => ({
         const hashes = args?.where?.hash?.in ?? []
         return state.rows.filter((r) => (target == null || r.target === target) && hashes.includes(r.hash))
       },
-      upsert: async (args: { where: { hash_target: { hash: string; target: string } }; create: Row }) => {
+      upsert: async (args: { where: { hash_target: { hash: string; target: string } }; create: Row; update: Record<string, string> }) => {
         state.upserts.push({ ...args.create })
+        state.updates.push(args.update)
         state.rows = state.rows.filter((r) => !(r.hash === args.create.hash && r.target === args.create.target))
         state.rows.push({ ...args.create })
         return args.create
@@ -59,11 +60,12 @@ vi.stubGlobal('fetch', vi.fn(async (url: string, init?: { body?: string }) => {
   return { ok: true, status: 200, headers: { get: () => null }, json: async () => items.map((it) => ({ translations: [{ text: fakeTranslate(it.Text, target) }] })), text: async () => '' }
 }))
 
-const { translateBatch, cachedTranslations, uncachedStats } = await import('./translate')
+const { translateBatch, cachedTranslations, uncachedStats, writtenByMachine } = await import('./translate')
 
 beforeEach(() => {
   state.rows = []
   state.upserts = []
+  state.updates = []
   state.sent = []
 })
 
@@ -127,5 +129,16 @@ describe('cachedTranslations (what a page embeds)', () => {
     const out = await cachedTranslations(['Thủ Đức', 'Apartment in Thao Dien'])
     expect(out['Thủ Đức']).toEqual({ en: 'Thu Duc', vi: 'Thủ Đức', ja: 'トゥードゥック' })
     expect(out['Apartment in Thao Dien']).toEqual({ vi: 'Căn hộ tại Thao Dien' })
+  })
+})
+
+/** A reader of the twelve new languages is shown only rows written on purpose, told by their id (writtenByMachine). */
+describe('an engine row that lands on an existing one, in one of the twelve new languages', () => {
+  it('⛔ takes an engine id with its text: it never sits under the id of the checked row the daily job wrote a moment before', async () => {
+    await translateBatch(['Room for rent'], 'de', { source: 'api' })
+    expect(state.updates).toHaveLength(1)
+    expect(writtenByMachine(state.updates[0].id)).toBe(true)
+    await translateBatch(['Room for rent'], 'ko', { source: 'api' })
+    expect(Object.keys(state.updates[1])).toEqual(['value']) // the eleven: as before
   })
 })

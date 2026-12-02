@@ -2,7 +2,7 @@ import 'server-only'
 import crypto from 'crypto'
 import { db } from './db'
 import { detectContentLang, longestUndiacritickedRun, titleShownTranslatedInEnglish } from './detect-lang'
-import { LANGS, type AnyLanguage, type Lang } from './i18n/langs'
+import { LANGS, UI_ONLY_LANGS, type AnyLanguage, type Lang } from './i18n/langs'
 import { rateLimit } from '@/lib/ratelimit'
 import { INTERACTIVE_TIMEOUT_MS, localMtConfigured, localTranslate } from './mt-local'
 import { numberPlaceholders, restorePlaceholders, templateIntact } from './i18n/placeholders'
@@ -715,7 +715,9 @@ export async function translateBatch(
               await db.translation.upsert({
                 where: { hash_target: { hash: hash(src), target } },
                 create: { hash: hash(src), target, value },
-                update: { value },
+                // In a UI-only language the row takes an engine's id with its text (writtenByMachine): the daily job may have written this
+                // one, checked, a moment ago, and unchecked text must not stay under its id.
+                update: UI_ONLY_LANGS.has(target as AnyLanguage) ? { value, id: `c${hash(`${hash(src)}|${target}`).slice(0, 24)}` } : { value },
               })
             } catch {
               /* cache write is best-effort */
@@ -822,19 +824,20 @@ export async function warmTranslations(texts: string[], langs: Lang[] = EAGER_WA
  * and no per-language cache variants (the page stays a single ISR entry). One indexed read.
  */
 // `strict`: a database error rejects instead of answering {} (a language folder's UI dictionary must not cache English: ui-dict.server.ts).
-export async function cachedTranslations(texts: string[], opts: { langs?: readonly string[]; strict?: boolean } = {}): Promise<Record<string, Record<string, string>>> {
+// `checked`: only the rows written on purpose (writtenByMachine).
+export async function cachedTranslations(texts: string[], opts: { langs?: readonly string[]; strict?: boolean; checked?: boolean } = {}): Promise<Record<string, Record<string, string>>> {
   const clean = Array.from(new Set(texts.filter((t) => t && t.trim().length > 0)))
   if (clean.length === 0) return {}
   const byHashSource = new Map(clean.map((t) => [hash(t), t]))
   const rows = await db.translation.findMany({
     // `langs`: only these targets (PAGE_EMBED_LANGS on a page render — the rest are not read, let alone shipped).
     where: { hash: { in: [...byHashSource.keys()] }, ...(opts.langs ? { target: { in: [...opts.langs] } } : {}) },
-    select: { hash: true, target: true, value: true },
+    select: { hash: true, target: true, value: true, ...(opts.checked ? { id: true } : {}) },
   }).catch((e: unknown) => { if (opts.strict) throw e; return [] })
   const out: Record<string, Record<string, string>> = {}
   for (const r of rows) {
     const src = byHashSource.get(r.hash)
-    if (!src) continue
+    if (!src || (opts.checked && writtenByMachine(r.id))) continue
     ;(out[src] ||= {})[r.target] = r.value
   }
   // A text of place names only ("Thủ Đức", a listing's location) is spelled for English and Vietnamese instead of read: a
@@ -848,6 +851,19 @@ export async function cachedTranslations(texts: string[], opts: { langs?: readon
     }
   }
   return out
+}
+
+/**
+ * A row an engine wrote for whoever asked (Prisma's default id) or the removed Gemma job did: nobody checked it. The rule of mt-job.ts
+ * doneKeys, in code. ⛔ A listing is shown to a reader of the twelve new languages only in rows that are NOT these: anyone can have an
+ * engine row made for any text, through the public /api/translate.
+ */
+export const writtenByMachine = (id: string) => /^c[a-z0-9]{24}$/.test(id) || id.startsWith('gemma1_')
+
+/** The checked rows saved for `texts` in `target`, in order; null where there is none (which a text that translates to itself is not). No provider, no write. */
+export async function savedTranslations(texts: string[], target: Lang): Promise<(string | null)[]> {
+  const map = await cachedTranslations(texts, { langs: [target], checked: true })
+  return texts.map((t) => map[t]?.[target] ?? null)
 }
 
 /**
@@ -876,7 +892,7 @@ export async function localizeListingTitles<T extends { title: string; titleVi?:
   const takesEn = (l: T) => titleShownTranslatedInEnglish(l.title, l.titleVi)
   const asked = lang === 'en' ? listings.filter(takesEn) : listings
   if (!asked.length) return listings
-  const map = await cachedTranslations(asked.map((l) => l.title), { langs: [lang] })
+  const map = await cachedTranslations(asked.map((l) => l.title), { langs: [lang], checked: UI_ONLY_LANGS.has(lang as AnyLanguage) })
   return listings.map((l) => {
     const value = map[l.title]?.[lang]
     if (!value || (lang === 'en' && !takesEn(l))) return l

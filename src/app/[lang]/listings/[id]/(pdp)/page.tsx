@@ -65,6 +65,7 @@ import { LocalizedTitle, LocalizedTitleHeading, LocalizedText, ListingDescriptio
 import { hideRepeatedFacts } from '@/components/marketplace/rich-text'
 import { CalendarDay } from '@/components/marketplace/calendar-day'
 import { cachedTranslations, PAGE_EMBED_LANGS } from '@/lib/translate'
+import { EVERY_LANGUAGE_FROM } from '@/lib/i18n/langs'
 import { detectContentLang, mayBeVietnamese, titleShownTranslatedInEnglish } from '@/lib/detect-lang'
 import { cn } from '@/lib/utils'
 import { pdpSafetyNoteKind } from '@/lib/pdp-safety-note'
@@ -684,6 +685,8 @@ export default async function ListingPage({ params }: Props) {
   // is named. ⛔ The H1 only: the <title>, og and share titles, the md+ crumb leaf, BreadcrumbList and the Details rows below all
   // read the full `listing.title`.
   const roleHeading = isJob ? roleOnlyHeading({ title: listing.title, titleVi: listing.titleVi, i18n: i18n[listing.title], employer: listing.attributes?.employer, storefront: listing.seller.name }) : null
+  // Translated into all the site's languages: a reader of the newest twelve may be shown a saved row (listing-content.tsx).
+  const fresh = rawListing.createdAt.getTime() >= EVERY_LANGUAGE_FROM
   const h1Text = roleHeading ?? { title: listing.title, titleVi: listing.titleVi, i18n: i18n[listing.title] ?? null }
   // The apply-by day's year (JobApplyLine), decided from the DATA, never the clock (the page is ISR-cached for 30 days): only
   // when the posting's own day is in another year, so a job posted in December that closes on 5 January says "5 Jan 2027".
@@ -1282,7 +1285,7 @@ export default async function ListingPage({ params }: Props) {
       {/* ⛔ …AND ON THE GOODS SHEET BELOW md (owner-approved 2026-11-14, cook r06 "item"; it reverses P-HIER's 18px there): the H1
           is the sub-section role (`text-t-h3`, 17/24) under the 32px price, which stays the largest text (GOODS_TITLE,
           src/lib/goods-sheet.ts); from md PAGE_TITLE's 24px. */}
-      <LocalizedTitleHeading className={rentalSheet ? SHEET_TITLE : goodsSheet ? GOODS_TITLE : isJob ? JOB_TITLE : PAGE_TITLE} title={h1Text.title} titleVi={h1Text.titleVi} i18n={h1Text.i18n} goods={goodsSheet} />
+      <LocalizedTitleHeading className={rentalSheet ? SHEET_TITLE : goodsSheet ? GOODS_TITLE : isJob ? JOB_TITLE : PAGE_TITLE} title={h1Text.title} titleVi={h1Text.titleVi} i18n={h1Text.i18n} fresh={fresh && h1Text.title === listing.title} goods={goodsSheet} />
     </>
   )
   const headFacts = (
@@ -1660,7 +1663,7 @@ export default async function ListingPage({ params }: Props) {
               </>
             )}
             <span className="mx-1.5 hidden text-line-strong md:inline">/</span>
-            <span className="hidden font-medium text-foreground md:inline"><LocalizedTitle title={listing.title} titleVi={listing.titleVi} i18n={i18n[listing.title]} /></span>
+            <span className="hidden font-medium text-foreground md:inline"><LocalizedTitle title={listing.title} titleVi={listing.titleVi} i18n={i18n[listing.title]} fresh={fresh} /></span>
           </LocalizedNav>
 
           {/* The compact storefront link, MOBILE. `md:hidden` — the desktop twin lives in the left
@@ -2245,7 +2248,7 @@ export default async function ListingPage({ params }: Props) {
               <div className={cn('space-y-2', goodsSheet ? GOODS_DESC_SECTION : sectionLine(rentalSheet), rentalSheet && `${SHEET_HEAD_GAP} md:-order-1`)}>
                 <h2 className={goodsSheet ? GOODS_SECTION_TITLE : SECTION_TITLE}><Tr text="Description" /></h2>
                 {/* max-w-prose caps the reading measure at ~65ch — the col-7 body otherwise runs wide. The sheet reads it 16/24. */}
-                <ListingDescription text={listing.description} vi={listing.descriptionVi} i18n={i18n[listing.description]} dropLead={blvckIntros} goods={goodsSheet} className={`max-w-prose space-y-3 text-base leading-relaxed text-body ${rentalSheet ? 'max-md:leading-6 ' : ''}${repeatedFacts}`} />
+                <ListingDescription text={listing.description} vi={listing.descriptionVi} i18n={i18n[listing.description]} fresh={fresh} dropLead={blvckIntros} goods={goodsSheet} className={`max-w-prose space-y-3 text-base leading-relaxed text-body ${rentalSheet ? 'max-md:leading-6 ' : ''}${repeatedFacts}`} />
               </div>
               )}
 

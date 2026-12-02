@@ -12,6 +12,7 @@ import { MAP_GLYPH_LABEL } from '@/lib/listing-map-glyph'
 import type { BuildingPin, SerializedListingCard } from '@/lib/types'
 import { compactPrice, moneyLocale } from '@/lib/vnd'
 import { LocalizedText } from './listing-content'
+import { mayHaveSavedRow } from '@/lib/i18n/mt-saved'
 import { Price } from './price'
 import { isPlainClick } from '@/lib/plain-click'
 
@@ -171,7 +172,7 @@ export function MapBuildingCard({
                             leading-tight line. 10px keeps the estimate a step below the price. */}
                         <Price native price={u.price} currency={u.currency} priceUnit={u.priceUnit} className="mt-1 block text-xs leading-tight" approxClassName="text-3xs" />
                         <span className="block truncate text-2xs text-body">
-                          <LocalizedText text={u.title} vi={u.titleVi} i18n={u.titleI18n} />
+                          <LocalizedText text={u.title} vi={u.titleVi} i18n={u.titleI18n} fresh={mayHaveSavedRow(u.postedAt)} />
                         </span>
                       </a>
                     </Button>

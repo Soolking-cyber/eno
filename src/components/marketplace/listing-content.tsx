@@ -1,9 +1,10 @@
 'use client'
 
-import { cloneElement, isValidElement, useEffect, useId, useState } from 'react'
+import { cloneElement, isValidElement, useEffect, useId, useState, useSyncExternalStore } from 'react'
 import { RelativeTime } from './relative-time'
 import { useLanguage, useTr } from '@/context/language-context'
-import { listingContentLang } from '@/lib/i18n/langs'
+import { listingContentLang, type Language } from '@/lib/i18n/langs'
+import { askSaved, savedRow, subscribeSaved } from '@/lib/i18n/mt-saved'
 import { VI_PASSAGE_LABEL, detectContentLang, looksVietnamese, mayBeVietnamese, readsAsVietnamese, titleShownTranslatedInEnglish } from '@/lib/detect-lang'
 import { trCache, translateText, waitForTranslation } from '@/lib/i18n/mt-client'
 import { formatRichText } from '@/components/marketplace/rich-text'
@@ -128,8 +129,17 @@ export function useLocalized(
   vi?: string | null,
   i18n?: Record<string, string> | null,
   column: LocalizedColumn = 'title',
+  /** A listing's text that may have a saved row in a UI-only language (mt-saved.ts mayHaveSavedRow): it is asked for. */
+  fresh = false,
 ): string {
-  return useLocalizedSource(text, vi, i18n, column).out
+  return useLocalizedSource(text, vi, i18n, column, fresh).out
+}
+
+const NEVER = () => () => {}
+/** The saved row of a listing text in the reader's own UI-only language, once it is known. The hydration render never has it, as the server has none. */
+function useSavedRow(text: string, lang: Language, ask: boolean): string | undefined {
+  useEffect(() => { if (text && ask) askSaved(text, lang) }, [text, lang, ask])
+  return useSyncExternalStore(text ? subscribeSaved : NEVER, () => (text ? savedRow(text, lang) : undefined), () => undefined)
 }
 
 /**
@@ -145,15 +155,23 @@ export function useLocalizedSource(
   vi?: string | null,
   i18n?: Record<string, string> | null,
   column: LocalizedColumn = 'title',
-): { out: string; machine: boolean; asked: string } {
-  const lang = listingContentLang(useLanguage().lang)
+  fresh = false,
+): { out: string; machine: boolean; asked: string; /** The text is a saved row in the reader's own UI-only language. */ own: boolean } {
+  const ui = useLanguage().lang
+  const lang = listingContentLang(ui)
+  // ⛔ A UI-only reader: a SAVED row or nothing in their language — what they see today until it comes, never a live translation into it.
+  const uiOnly = lang !== ui
+  const embeddedRow = uiOnly && fresh ? i18n?.[ui] : undefined
+  const row = useSavedRow(uiOnly ? text : '', ui, uiOnly && fresh && !embeddedRow) ?? embeddedRow
   const plan = localizedPlan(text, vi, i18n, lang, column)
-  // useTr is a hook → always called; '' is a no-op, so we skip translation when embedded.
-  const translated = useTr(plan.tr)
-  const mtEn = useMachineEn(plan.en)
-  const served = plan.embedded || (lang === 'en' ? mtEn : translated)
+  // useTr is a hook → always called; '' is a no-op, so we skip translation when embedded. It translates into the INTERFACE language, so a
+  // Traditional Chinese reader's Simplified comes through useMachineEn.
+  const translated = useTr(uiOnly ? '' : plan.tr)
+  const asked = row ? '' : lang === 'en' ? plan.en : plan.tr
+  const mt = useMachineEn(lang === 'en' || uiOnly ? asked : '', lang)
+  const served = row || plan.embedded || (lang === 'en' || uiOnly ? mt : translated)
   // `asked`: the text a CLIENT translation was requested for ('' when none) — what useNoteReserve waits on.
-  return { out: served || text, machine: !!served && served !== text && served !== vi, asked: lang === 'en' ? plan.en : plan.tr }
+  return { out: served || text, machine: !!served && served !== text && served !== vi, asked, own: !!row }
 }
 
 /**
@@ -234,14 +252,16 @@ function MachineTranslationReserve({ goods = false }: { goods?: boolean }) {
  * screen is a machine translation. The original is marked with its own `lang`.
  * `data-fab-avoid`: the support bubble yields over the end of the title (si-11; back-to-top.tsx).
  */
-export function LocalizedTitleHeading({ title, titleVi, i18n, className, goods = false }: { title: string; titleVi: string | null; i18n?: Record<string, string> | null; className?: string; /** The goods sheet below md (owner-approved 2026-11-14, cook r06 "item"): the note in the meta role, its toggle bold. */ goods?: boolean }) {
-  const lang = listingContentLang(useLanguage().lang)
-  const { out, machine, asked } = useLocalizedSource(title, titleVi, i18n)
-  const reserve = useNoteReserve(asked, machine)
+export function LocalizedTitleHeading({ title, titleVi, i18n, className, fresh = false, goods = false }: { title: string; titleVi: string | null; i18n?: Record<string, string> | null; className?: string; /** A new listing's (useLocalized): the note's line is held for a UI-only reader, and stays blank if no row comes. */ fresh?: boolean; /** The goods sheet below md (owner-approved 2026-11-14, cook r06 "item"): the note in the meta role, its toggle bold. */ goods?: boolean }) {
+  const ui = useLanguage().lang
+  const { out, machine, asked, own } = useLocalizedSource(title, titleVi, i18n, 'title', fresh)
+  const lang = own ? ui : listingContentLang(ui)
+  const reserve = useNoteReserve(asked, machine) || (fresh && listingContentLang(ui) !== ui)
   const [original, setOriginal] = useState(false)
   const showOriginal = machine && original
   const shown = showOriginal ? title : out
-  const cl = showOriginal ? originalLang(title, lang) : detectContentLang(shown)
+  // A saved row is in the reader's own language: a Vietnamese name in it does not make it Vietnamese.
+  const cl = showOriginal ? originalLang(title, lang) : own ? null : detectContentLang(shown)
   // 2026-11-06 audit: a no-break space ties each " · " to the word before it, so a wrapped title never opens its second
   // line on the dot ("Honda SH Mode for rent / · automatic scooter"); the break after the dot stays. Display only.
   const text = shown.replace(/ · /g, '\u00a0· ')
@@ -259,34 +279,37 @@ export function LocalizedTitleHeading({ title, titleVi, i18n, className, goods =
 // feed page used to post its own single-text request (5 on en home, 22 on en /c/rentals,
 // 2026-09-29). The batcher sends one request per 60ms window with each text once, and its trCache
 // (`en <text>`) shares a result across every card that shows the same text.
-function useMachineEn(text: string): string {
-  const [val, setVal] = useState('')
+// `lang`: English, or Simplified Chinese for a Traditional Chinese reader (langs.ts listingContentLang).
+function useMachineEn(text: string, lang: Language = 'en'): string {
+  // Kept with its language: a change of language never shows the last one's text.
+  const [got, setGot] = useState({ lang, out: '' })
   useEffect(() => {
+    const setVal = (out: string) => setGot((was) => (was.lang === lang && was.out === out ? was : { lang, out }))
     if (!text) { setVal(''); return }
-    const hit = trCache.get(`en ${text}`)
+    const hit = trCache.get(`${lang} ${text}`)
     if (hit) { setVal(hit); return }
     let off = false
     let stopWaiting: (() => void) | undefined
-    translateText(text, 'en').then((out) => {
+    translateText(text, lang).then((out) => {
       if (off) return
       if (out) setVal(out)
       // The original came back (a failed request, say): wait for a later landing, as useTr does (mt-client waitForTranslation).
-      if (out === text) stopWaiting = waitForTranslation(text, 'en', (later) => { if (!off) setVal(later) })
+      if (out === text) stopWaiting = waitForTranslation(text, lang, (later) => { if (!off) setVal(later) })
     })
     return () => { off = true; stopWaiting?.() }
-  }, [text])
-  return val
+  }, [text, lang])
+  return got.lang === lang ? got.out : ''
 }
 
-export function LocalizedText({ text, vi, i18n }: { text: string; vi?: string | null; i18n?: Record<string, string> | null }) {
+export function LocalizedText({ text, vi, i18n, fresh }: { text: string; vi?: string | null; i18n?: Record<string, string> | null; fresh?: boolean }) {
   const lang = listingContentLang(useLanguage().lang)
-  const out = useLocalized(text, vi, i18n)
-  const cl = detectContentLang(out)
+  const { out, own } = useLocalizedSource(text, vi, i18n, 'title', fresh)
+  const cl = own ? null : detectContentLang(out)
   return cl && cl !== lang ? <span lang={cl}>{out}</span> : <>{out}</>
 }
 
-export function LocalizedTitle({ title, titleVi, i18n }: { title: string; titleVi: string | null; i18n?: Record<string, string> | null }) {
-  return <LocalizedText text={title} vi={titleVi} i18n={i18n} />
+export function LocalizedTitle({ title, titleVi, i18n, fresh }: { title: string; titleVi: string | null; i18n?: Record<string, string> | null; fresh?: boolean }) {
+  return <LocalizedText text={title} vi={titleVi} i18n={i18n} fresh={fresh} />
 }
 
 /**
@@ -368,11 +391,13 @@ function sharedWordShare(text: string, other: string): number {
 }
 
 /** Localized listing description rendered with light markdown (bullets / bold / paragraphs). */
-export function ListingDescription({ text, vi, i18n, className, dropLead, goods = false }: {
+export function ListingDescription({ text, vi, i18n, className, dropLead, fresh = false, goods = false }: {
   text: string
   vi?: string | null
   i18n?: Record<string, string> | null
   className?: string
+  /** A new listing's, as LocalizedTitleHeading's. */
+  fresh?: boolean
   /**
    * Exact first paragraphs not to print, in any of the languages this text can be shown in (UI climb batch 90: a Blvck bike's
    * intro, blvck-listing.ts blvckIntroSentences). Applied to the text SHOWN — the source, its Vietnamese column, a cached
@@ -396,14 +421,14 @@ export function ListingDescription({ text, vi, i18n, className, dropLead, goods 
   // ⚠️ `vi` WAS HARDCODED null HERE while the heading passed titleVi through the same hook — so a
   // listing stored in two languages showed its title correctly and its description always in the
   // primary one. The slot existed; nothing was filling it.
-  const { out, machine, asked } = useLocalizedSource(text, ownDescriptionVi(text, vi), i18n, 'description')
-  const reserve = useNoteReserve(asked, machine)
+  const { out, machine, asked, own } = useLocalizedSource(text, ownDescriptionVi(text, vi), i18n, 'description', fresh)
+  const reserve = useNoteReserve(asked, machine) || (fresh && listingContentLang(lang) !== lang)
   const [original, setOriginal] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const id = useId()
   const showOriginal = machine && original
   const shown = withoutLeadParagraph(showOriginal ? text : out, dropLead ?? [])
-  const cl = showOriginal ? originalLang(text, lang) : detectContentLang(shown)
+  const cl = showOriginal ? originalLang(text, lang) : own ? null : detectContentLang(shown)
   /**
    * ⛔ A LONG DESCRIPTION IS CLAMPED TO 8 LINES BELOW md, WITH "See more" (pdp-04 part A). A 2,000-character
    * import pushed Details, the seller and the map a dozen screens down on a phone. The full text stays in

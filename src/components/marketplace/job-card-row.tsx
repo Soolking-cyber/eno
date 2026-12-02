@@ -20,6 +20,7 @@ import { FavoriteHeart } from './favorite-heart'
 import { PartnerBadge } from './partner-badge'
 import { Price } from './price'
 import { PostedAgo, useLocalized } from './listing-content'
+import { mayHaveSavedRow } from '@/lib/i18n/mt-saved'
 import type { CompactListingRowProps } from './compact-listing-row'
 
 export type JobCardRowProps = CompactListingRowProps & {
@@ -65,7 +66,7 @@ const PAY_TAG = 'rounded-lg bg-muted px-2.5 py-1'
 export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefetch, clockInHtml = false, hideEmployerNamed }: JobCardRowProps) {
   const { lang, tr } = useLanguage()
   const router = useRouter()
-  const displayTitle = useLocalized(l.title, l.titleVi, l.titleI18n)
+  const displayTitle = useLocalized(l.title, l.titleVi, l.titleI18n, 'title', mayHaveSavedRow(l.postedAt))
   const place = l.district || l.city || ''
   const linkedJob = l.isPartnerBooking === true
   const jobMeta = linkedJob && l.price === 0 ? (l.jobEmployer || null) : undefined

@@ -42,6 +42,7 @@ import { ICON_SIZE } from '@/lib/icon-tokens'
 import { localizedHref } from '@/lib/lang-pinned'
 // PostedAgo (not a bare timeAgo() call): the card's relative time is the SAME string the PDP prints, and it is safe on a cached page (relative-time.tsx).
 import { useLocalized, PostedAgo } from './listing-content'
+import { mayHaveSavedRow } from '@/lib/i18n/mt-saved'
 import { useFavoriteMarks } from '@/context/favorites-context'
 import { useAuth } from '@/context/auth-context'
 // Perf Phase 1: both are OPTIONAL card features — the video enhancement mounts only
@@ -283,7 +284,7 @@ function ListingCardImpl({
   // card's first photo is held). Shared with its blurred fill (photo-fill.tsx), so the two load, and are held, together.
   const slideLoad = (i: number): { loading: 'eager' | 'lazy' } & Record<`data-${string}`, string> =>
     ({ loading: i === 0 ? (priority || lcpMedia ? 'eager' : 'lazy') : 'eager', ...(i === 0 && !priority && !lcpMedia && holdPhoto ? { [HELD_PHOTO_ATTR]: '' } : {}) })
-  const localizedTitle = useLocalized(isTeacher ? '' : listing.title, isTeacher ? null : listing.titleVi, isTeacher ? null : listing.titleI18n)
+  const localizedTitle = useLocalized(isTeacher ? '' : listing.title, isTeacher ? null : listing.titleVi, isTeacher ? null : listing.titleI18n, 'title', mayHaveSavedRow(listing.postedAt))
   const displayTitle = isTeacher ? listing.title : localizedTitle
   /**
    * ⚠️ THE VISIBLE ONE-LINE TITLE — and therefore also the card link's accessible name (WCAG 2.5.3 Label in

@@ -37,7 +37,7 @@ vi.mock('@/lib/db', () => ({
     translation: {
       findMany: async ({ where }: { where: { hash: { in: string[] } } }) => {
         h.translationReads++
-        return where.hash.in.flatMap((hash) => TARGETS.map((target) => ({ hash, target, value: `${target}:${hash.slice(0, 6)}` })))
+        return where.hash.in.flatMap((hash) => TARGETS.map((target) => ({ id: `haiku1_${target}`, hash, target, value: `${target}:${hash.slice(0, 6)}` })))
       },
     },
   },

@@ -13,6 +13,7 @@ import { usePlaceText } from './place-name'
 import { useFavorites } from '@/context/favorites-context'
 import { useAuth } from '@/context/auth-context'
 import { useLocalized } from './listing-content'
+import { mayHaveSavedRow } from '@/lib/i18n/mt-saved'
 import { Price } from './price'
 import { Spinner } from '@/components/ui/spinner'
 import { Button } from '@/components/ui/button'
@@ -326,7 +327,7 @@ function VideoFeedItem({
   const { user, loading: authLoading, openSignIn, accountType } = useAuth()
   const { isFavorite, toggle } = useFavorites()
   const favorited = isFavorite(listing.id)
-  const title = useLocalized(listing.title, listing.titleVi, listing.titleI18n)
+  const title = useLocalized(listing.title, listing.titleVi, listing.titleI18n, 'title', mayHaveSavedRow(listing.postedAt))
   // A place name is never machine-translated (place-name.tsx usePlaceText).
   const location = usePlaceText(listing.location)
   const videoRef = useRef<HTMLVideoElement>(null)
