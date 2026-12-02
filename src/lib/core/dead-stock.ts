@@ -137,8 +137,10 @@ export async function purgeDeadStock(now = new Date(), opts: { dryRun?: boolean;
   // again unseen, so every clock restarts; a row no longer dead, or dead in another way, loses its own.
   const lastRun = await db.$queryRaw<unknown[]>`select 1 from "DeadStockRun" where "lastRunAt" > ${utc(new Date(now.getTime() - DEAD_STOCK.gapMs))}`
   if (!lastRun.length) await db.$executeRaw`delete from "DeadStockSeen"`
+  // A hashed NOT IN, for deadStockBase's reason: as a NOT EXISTS it became a nested loop over the whole table once the
+  // backlog had shrunk, and the 2026-12-02 run stopped at 100,000 deleted. Listing.id and .status are never null.
   const revived = await db.$executeRaw`delete from "DeadStockSeen" s
-    where not exists (select 1 from "Listing" l where l.id = s."listingId" and l.status = s."status" and ${base})`
+    where (s."listingId", s."status") not in (select l.id, l.status from "Listing" l where ${base})`
   const seenAt = seeding ? Prisma.sql`least(l."updatedAt", ${utc(now)})` : utc(now)
   const seen = await db.$executeRaw`insert into "DeadStockSeen" ("listingId", "firstSeenAt", "status")
     select l.id, ${seenAt}, l.status from "Listing" l where ${base} on conflict ("listingId") do nothing`

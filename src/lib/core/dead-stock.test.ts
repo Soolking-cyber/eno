@@ -190,7 +190,8 @@ describe('purgeDeadStock — the run', () => {
     expect(h.queries.some((q) => /^\s*delete from "DeadStockSeen"\s*$/.test(q))).toBe(false)
     expect(h.queries.findIndex((q) => /insert into "DeadStockRun"/.test(q))).toBeGreaterThan(h.queries.findIndex((q) => /insert into "DeadStockSeen"/.test(q))) // a failed run watched nothing
     const revive = h.queries.findIndex((q) => /delete from "DeadStockSeen" s/.test(q))
-    expect(h.queries[revive]).toMatch(/l\.status = s\."status"/)
+    expect(h.queries[revive]).toMatch(/\(s\."listingId", s\."status"\) not in \(select l\.id, l\.status from "Listing" l/)
+    expect(h.queries[revive]).not.toMatch(/not exists/) // hashed, never a nested loop
     expect(revive).toBeLessThan(h.queries.findIndex((q) => /insert into "DeadStockSeen"/.test(q))) // then seen afresh, now
     h.queries = []; h.ran = false
     await purgeDeadStock(NOW)
