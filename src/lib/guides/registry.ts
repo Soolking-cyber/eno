@@ -49,7 +49,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'saigonmoving', lang: 'en', published: '2026-11-18', reviewed: '2026-11-18', reviewedDigest: '7f8a13e55afda67e', pair: 'dich-vu-chuyen-nha-tron-goi-tphcm' },
   { slug: 'tuyen-giao-vien-nuoc-ngoai', lang: 'vi', published: '2026-11-18', reviewed: '2026-11-18', reviewedDigest: 'aea55f964498b609' },
   { slug: 'vietnam-school-leaders-english-requirements', lang: 'en', published: '2026-11-18', reviewed: '2026-11-18', reviewedDigest: '6e97925fe752ec81', pair: 'hieu-truong-phai-biet-tieng-anh-thong-tu-94' },
-  { slug: 'mua-iphone-o-viet-nam-co-re-hon-khong', lang: 'vi', published: '2026-11-19', reviewed: '2026-11-19', reviewedDigest: '114e27d673d69420', pair: 'is-it-cheaper-to-buy-iphone-in-vietnam' },
+  { slug: 'mua-iphone-o-viet-nam-co-re-hon-khong', lang: 'vi', published: '2026-11-19', updated: '2026-12-02', released: '2026-11-19', reviewed: '2026-12-02', reviewedDigest: '6450a0fcb12abffb', pair: 'is-it-cheaper-to-buy-iphone-in-vietnam' },
   { slug: 'is-it-cheaper-to-buy-iphone-in-vietnam', lang: 'en', published: '2026-11-19', updated: '2026-12-02', released: '2026-11-19', reviewed: '2026-12-02', reviewedDigest: '6785ce9052f76b81', pair: 'mua-iphone-o-viet-nam-co-re-hon-khong' },
   { slug: 'rent-your-apartment-to-foreigners-ho-chi-minh-city', lang: 'en', published: '2026-11-19', reviewed: '2026-11-19', reviewedDigest: 'de3f0b715cf2b9d1', pair: 'cho-thue-can-ho-nguoi-nuoc-ngoai-tphcm' },
   { slug: 'apartment-for-rent-in-tay-ho', lang: 'en', published: '2026-11-19', updated: '2026-11-26', released: '2026-11-19', reviewed: '2026-11-26', reviewedDigest: '8ad9843cd2d6e4fe', pair: 'thue-can-ho-tay-ho' },

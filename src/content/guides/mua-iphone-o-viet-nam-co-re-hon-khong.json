@@ -4,13 +4,14 @@
   "description": "So sánh giá iPhone tại Việt Nam với Mỹ, Nhật, Thái Lan, mức giảm ở các chuỗi bán lẻ, hàng VN/A và xách tay, hoàn thuế VAT khi rời Việt Nam.",
   "h1": "Mua iPhone ở Việt Nam có rẻ hơn không? Giá Apple, giá đại lý, VN/A và hoàn thuế",
   "eyebrow": "Điện thoại và điện tử",
-  "intro": "Thường là không: ngày 19/11/2026, The Mac Index xếp Việt Nam thứ 34 trên 36 nước về giá iPhone 17, chỉ rẻ hơn Anh và Thổ Nhĩ Kỳ. Giá Apple Việt Nam đã gồm mọi khoản thuế. Các chuỗi bán lẻ chính hãng giảm khoảng 9-12% cho mẫu ra mắt năm trước. Mẫu mới vừa ra mắt gần như giữ nguyên giá. Khách mang hộ chiếu nước ngoài được hoàn 85% thuế VAT tại sân bay.",
+  "intro": "Thường là không: ngày 2/12/2026, The Mac Index xếp Việt Nam thứ 34 trên 36 nước về giá iPhone 17 256GB, chỉ rẻ hơn Anh và Thổ Nhĩ Kỳ. Trang này tính Việt Nam theo giá Apple đầy đủ, đã gồm thuế, còn một số nước đã trừ khoản hoàn thuế cho khách du lịch. Cùng ngày, các chuỗi bán lẻ chính hãng bán iPhone 17 và iPhone 18 Pro thấp hơn giá Apple nhiều nhất khoảng 5%. Riêng iPhone Air rẻ hơn khoảng một phần ba. Khách mang hộ chiếu nước ngoài được hoàn 85% thuế VAT khi rời Việt Nam.",
   "keyPoints": [
-    "Ngày 19/11/2026, The Mac Index xếp Việt Nam **thứ 34 trên 36 nước** về giá iPhone 17 256GB. Với iPhone 18 Pro, cùng ngày Việt Nam đứng thứ 34 trên 39 nước.",
-    "Trên cửa hàng trực tuyến của Apple Việt Nam, iPhone 17 256GB giá {{vnd:28999000}} và iPhone 18 Pro 256GB giá {{vnd:38999000}}, đã gồm thuế (đọc ngày 19/11/2026).",
-    "Theo VietNamNet ngày 13/10/2026, các chuỗi bán lẻ chính hãng bán iPhone 17 256GB từ {{vnd:25390000}}, rẻ hơn giá Apple khoảng 12%.",
-    "Hàng **VN/A** được bảo hành tại các trung tâm Apple ủy quyền ở Việt Nam. Theo điều khoản của Apple, bảo hành iPhone có thể bị giới hạn ở nước bán máy lần đầu, nên hàng xách tay chịu rủi ro này.",
-    "Người mang hộ chiếu nước ngoài, kể cả Việt kiều, được hoàn **85% thuế VAT** khi mang máy ra khỏi Việt Nam, nếu hóa đơn từ một cửa hàng trong một ngày đạt tối thiểu {{vnd:2000000}} và lập không quá 60 ngày trước khi đi."
+    "Ngày 2/12/2026, The Mac Index xếp Việt Nam **thứ 34 trên 36 nước** về giá iPhone 17 256GB và thứ 34 trên 39 nước về giá iPhone 18 Pro 256GB. Trang này tính Việt Nam theo giá đầy đủ, còn Nhật, Thái Lan, Singapore đã trừ khoản hoàn thuế cho khách du lịch.",
+    "Theo The Mac Index ngày 2/12/2026, giá Mỹ đã cộng khoảng 8% thuế bán hàng vẫn thấp hơn giá Việt Nam khoảng 13% với iPhone 18 Pro 256GB và khoảng 9% với iPhone 17 256GB.",
+    "Trên cửa hàng trực tuyến của Apple Việt Nam, iPhone 17 256GB giá {{vnd:28999000}} và iPhone 18 Pro 256GB giá {{vnd:38999000}}, đã gồm thuế (đọc ngày 2/12/2026).",
+    "Theo GenK ngày 14/9/2026, lúc ra mắt iPhone 18 Pro Max 256GB ở Việt Nam đứng **thứ 6 trên 7 thị trường**: Mỹ, Nhật, Thái Lan, Hồng Kông và Malaysia rẻ hơn, chỉ Singapore đắt hơn một chút.",
+    "Ngày 2/12/2026, chuỗi bán lẻ chính hãng bán iPhone 17 và iPhone 18 Pro thấp hơn giá Apple nhiều nhất khoảng 5%. iPhone Air ở Thế Giới Di Động giá {{vnd:22990000}}, thấp hơn giá Apple khoảng một phần ba.",
+    "Hàng **VN/A** được bảo hành tại các trung tâm Apple ủy quyền ở Việt Nam. Người mang hộ chiếu nước ngoài, kể cả Việt kiều, được hoàn **85% thuế VAT** khi mang máy ra khỏi Việt Nam, nếu hóa đơn từ một cửa hàng trong một ngày đạt tối thiểu {{vnd:2000000}} và lập không quá 60 ngày trước khi đi."
   ],
   "sections": [
     {
@@ -19,11 +20,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Nếu so theo giá niêm yết của Apple thì không. Việt Nam thuộc nhóm nơi mua iPhone mới đắt nhất. [The Mac Index](https://themacindex.com/vn/products/iphone-17) là trang so sánh giá sản phẩm Apple giữa các nước. Trang này quy đổi giá ra tiền đồng, cộng thuế bán hàng (như ở Mỹ) và trừ phần hoàn thuế cho khách du lịch (như ở Nhật). Theo trang này, đọc ngày 19/11/2026, iPhone 17 256GB ở Việt Nam đắt thứ ba trong 36 nước. Chỉ Anh và Thổ Nhĩ Kỳ đắt hơn."
+          "text": "Nếu so theo giá niêm yết của Apple thì không. Việt Nam thuộc nhóm nơi mua iPhone mới đắt nhất. [The Mac Index](https://themacindex.com/vn/products/iphone-17) là trang so sánh giá sản phẩm Apple giữa các nước. Trang này quy đổi giá ra tiền đồng, cộng thuế bán hàng (như ở Mỹ) và trừ phần hoàn thuế cho khách du lịch (như ở Nhật, Thái Lan, Singapore). Việt Nam được tính theo giá đầy đủ của Apple Việt Nam, không trừ khoản hoàn thuế nào. Theo bảng xếp hạng của chính The Mac Index, đọc ngày 2/12/2026, iPhone 17 256GB ở Việt Nam đứng thứ 34 trên 36 nước. Chỉ Anh và Thổ Nhĩ Kỳ đắt hơn."
         },
         {
           "type": "table",
-          "caption": "Thứ hạng và giá quy đổi ra đồng của iPhone 17 256GB (1 là rẻ nhất), theo The Mac Index đọc ngày 19/11/2026",
+          "caption": "Thứ hạng và giá quy đổi ra đồng của iPhone 17 256GB (1 là rẻ nhất), theo The Mac Index đọc ngày 2/12/2026",
           "headers": [
             "Nước",
             "Thứ hạng trên 36",
@@ -34,66 +35,120 @@
             [
               "Nhật Bản",
               "1",
-              "{{vnd:19041114}}",
+              "{{vnd:19171516}}",
               "Rẻ hơn (đã trừ khoản hoàn thuế cho khách du lịch)"
             ],
             [
               "Canada",
               "2",
-              "{{vnd:22907831}}",
+              "{{vnd:23485939}}",
               "Rẻ hơn"
             ],
             [
               "Thái Lan",
               "5",
-              "{{vnd:24703837}}",
-              "Rẻ hơn"
+              "{{vnd:25138272}}",
+              "Rẻ hơn (đã trừ khoản hoàn thuế cho khách du lịch)"
             ],
             [
               "Mỹ",
               "10",
-              "{{vnd:25830975}}",
-              "Rẻ hơn (đã cộng thuế bán hàng)"
+              "{{vnd:26314575}}",
+              "Rẻ hơn (đã cộng khoảng 8% thuế bán hàng)"
             ],
             [
               "Singapore",
-              "13",
-              "{{vnd:26527906}}",
-              "Rẻ hơn"
+              "14",
+              "{{vnd:26942462}}",
+              "Rẻ hơn (đã trừ khoản hoàn thuế cho khách du lịch)"
             ],
             [
               "Malaysia",
               "16",
-              "{{vnd:26896581}}",
+              "{{vnd:27083566}}",
               "Rẻ hơn"
             ],
             [
               "Việt Nam",
               "34",
               "{{vnd:28999000}}",
-              "Giá Apple Việt Nam, đã gồm thuế"
+              "Giá Apple Việt Nam đầy đủ, đã gồm thuế"
             ],
             [
               "Anh",
               "35",
-              "{{vnd:30400801}}",
+              "{{vnd:30722631}}",
               "Đắt hơn"
             ],
             [
               "Thổ Nhĩ Kỳ",
               "36",
-              "{{vnd:45912465}}",
+              "{{vnd:46408512}}",
               "Đắt hơn"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Tính cả thuế bán hàng, The Mac Index cho thấy iPhone 17 ở Mỹ rẻ hơn ở Việt Nam khoảng 11%. Mẫu mới nhất cũng vậy. Theo [The Mac Index](https://themacindex.com/vn/products/iphone-18-pro), đọc ngày 19/11/2026, iPhone 18 Pro 256GB ở Việt Nam giá {{vnd:38999000}} và đứng thứ 34 trên 39 nước. Mexico và Philippines đều rẻ hơn Việt Nam. Ở Mỹ, kể cả thuế bán hàng, giá quy đổi là {{vnd:33338363}}, thấp hơn khoảng 14%. Ở Nhật, sau khi trừ khoản hoàn thuế cho khách du lịch, giá quy đổi là {{vnd:32243922}}."
+          "text": "Theo The Mac Index ngày 2/12/2026, iPhone 17 ở Mỹ, kể cả khoảng 8% thuế bán hàng, rẻ hơn ở Việt Nam khoảng 9%. Mẫu mới nhất chênh nhiều hơn. Theo [The Mac Index](https://themacindex.com/vn/products/iphone-18-pro), đọc ngày 2/12/2026, iPhone 18 Pro 256GB ở Việt Nam giá {{vnd:38999000}} và đứng thứ 34 trên 39 nước. Ở Mỹ, kể cả thuế bán hàng, giá quy đổi là {{vnd:33962514}}, thấp hơn khoảng 13%. Ở Nhật, sau khi trừ khoản hoàn thuế cho khách du lịch, giá quy đổi là {{vnd:32464400}}. The Mac Index lưu ý bản rẻ nhất ở Nhật là máy của nhà mạng SoftBank, có thể khác về tính năng hoặc độ tương thích."
         },
         {
           "type": "p",
-          "text": "Mẫu ra mắt năm trước thì khác hẳn. Các chuỗi bán lẻ chính hãng giảm sâu so với giá Apple, nên mua iPhone đời trước ở chuỗi trong nước có thể gần bằng giá Mỹ đã cộng thuế, mà không mất công xách tay. Mẫu mới trong vài tháng đầu sau ra mắt hầu như không giảm."
+          "text": "Giá ở chuỗi bán lẻ trong nước không làm kết luận này thay đổi nhiều. Ngày 2/12/2026, iPhone 17 256GB rẻ nhất trong các chuỗi được đọc là {{vnd:27590000}} ở Di Động Việt, vẫn cao hơn giá Mỹ đã cộng thuế theo The Mac Index. Ngoại lệ là iPhone Air, đang được các chuỗi giảm khoảng một phần ba (xem bảng giá ở phần dưới)."
+        },
+        {
+          "type": "h3",
+          "text": "Lúc iPhone 18 Pro Max ra mắt, Việt Nam đắt hay rẻ?"
+        },
+        {
+          "type": "p",
+          "text": "Lúc ra mắt, Việt Nam đứng thứ 6 trên 7 thị trường. [GenK ngày 14/9/2026](https://genk.vn/gia-iphone-18-pro-max-tai-viet-nam-dat-hay-re-so-voi-cac-thi-truong-khac-165260914074642048.chn) so sánh giá iPhone 18 Pro Max 256GB trên Apple Store trực tuyến của 7 thị trường, quy đổi theo tỷ giá Vietcombank ngày 11/9/2026. Giá Việt Nam là {{vnd:41999000}}. Mỹ, Nhật, Thái Lan, Hồng Kông và Malaysia đều rẻ hơn. Chỉ Singapore đắt hơn, khoảng {{vnd:230000}}, và giá Singapore đã gồm thuế GST mà khách đủ điều kiện có thể xin hoàn."
+        },
+        {
+          "type": "table",
+          "caption": "Giá niêm yết iPhone 18 Pro Max 256GB lúc ra mắt, theo GenK ngày 14/9/2026",
+          "headers": [
+            "Thị trường",
+            "Giá niêm yết",
+            "So với Việt Nam"
+          ],
+          "rows": [
+            [
+              "Mỹ",
+              "US$1.299 (chưa gồm thuế bán hàng)",
+              "Rẻ hơn"
+            ],
+            [
+              "Nhật Bản",
+              "239.800 yên",
+              "Rẻ hơn"
+            ],
+            [
+              "Thái Lan",
+              "52.900 baht",
+              "Rẻ hơn"
+            ],
+            [
+              "Hồng Kông",
+              "11.499 HKD",
+              "Rẻ hơn"
+            ],
+            [
+              "Malaysia",
+              "5.999 ringgit",
+              "Rẻ hơn"
+            ],
+            [
+              "Việt Nam",
+              "Giá Apple Việt Nam, đã gồm thuế",
+              "Thứ 6 trên 7"
+            ],
+            [
+              "Singapore",
+              "2.099 SGD (đã gồm GST)",
+              "Đắt hơn một chút"
+            ]
+          ]
         },
         {
           "type": "h3",
@@ -101,7 +156,7 @@
         },
         {
           "type": "p",
-          "text": "Ngày 19/11/2026, [Apple Mỹ](https://www.apple.com/shop/buy-iphone/iphone-17) niêm yết iPhone 17 256GB bản quốc tế (không khóa mạng) giá US$929. Cùng ngày, [iPhone 18 Pro 256GB](https://www.apple.com/shop/buy-iphone/iphone-18-pro) giá US$1.199. Giá Mỹ chưa gồm thuế bán hàng, và mức thuế tùy từng bang. Giá trên [Apple Việt Nam](https://www.apple.com/vn/shop/buy-iphone/iphone-17) thì ghi rõ đã bao gồm tất cả các khoản thuế. Vì vậy, hãy cộng thuế bang vào giá Mỹ rồi mới so sánh."
+          "text": "Ngày 2/12/2026, [Apple Mỹ](https://www.apple.com/shop/buy-iphone/iphone-17) niêm yết iPhone 17 256GB bản quốc tế (không khóa mạng) giá US$929. Cùng ngày, [iPhone 18 Pro 256GB](https://www.apple.com/shop/buy-iphone/iphone-18-pro) giá US$1.199. Giá Mỹ chưa gồm thuế bán hàng, và mức thuế tùy từng bang. Giá trên [Apple Việt Nam](https://www.apple.com/vn/shop/buy-iphone/iphone-17) thì ghi rõ đã bao gồm tất cả các khoản thuế. Vì vậy, hãy cộng thuế bang vào giá Mỹ rồi mới so sánh."
         }
       ]
     },
@@ -111,11 +166,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Apple Việt Nam bán một mức giá chung cho cả nước, đã gồm thuế và miễn phí giao hàng. Các chuỗi bán lẻ chính hãng thường bán rẻ hơn, nhất là với mẫu cũ. Bảng dưới là giá trên cửa hàng trực tuyến của Apple ngày 19/11/2026."
+          "text": "Apple Việt Nam bán một mức giá chung cho cả nước, đã gồm thuế và miễn phí giao hàng. Các chuỗi bán lẻ chính hãng thường bán thấp hơn một chút, và có mẫu được giảm sâu. Bảng dưới là giá trên cửa hàng trực tuyến của Apple ngày 2/12/2026."
         },
         {
           "type": "table",
-          "caption": "Giá trên Apple Store trực tuyến Việt Nam, đã gồm thuế, đọc trên apple.com/vn ngày 19/11/2026",
+          "caption": "Giá trên Apple Store trực tuyến Việt Nam, đã gồm thuế, đọc trên apple.com/vn ngày 2/12/2026",
           "headers": [
             "Mẫu",
             "256GB",
@@ -156,45 +211,45 @@
         },
         {
           "type": "h3",
-          "text": "Giá ở Thế Giới Di Động, FPT Shop, CellphoneS, Di Động Việt"
+          "text": "Giá ở Thế Giới Di Động, FPT Shop, Di Động Việt"
         },
         {
           "type": "p",
-          "text": "Các chuỗi lớn bán dòng iPhone 17 thấp hơn giá Apple khá nhiều. VietNamNet so sánh giá bản 256GB vào ngày 13/10/2026, khi dòng iPhone 18 đã ra mắt."
+          "text": "Với iPhone 17 và iPhone 18 Pro, các chuỗi lớn chỉ bán thấp hơn giá Apple nhiều nhất khoảng 5%. iPhone Air là ngoại lệ, thấp hơn khoảng một phần ba. Bảng dưới là giá đọc trên trang của từng chuỗi ngày 2/12/2026."
         },
         {
           "type": "table",
-          "caption": "Giá bản 256GB tại các chuỗi bán lẻ, theo VietNamNet ngày 13/10/2026",
+          "caption": "Giá bản 256GB tại các chuỗi bán lẻ so với giá Apple Việt Nam, đọc trên trang từng chuỗi ngày 2/12/2026",
           "headers": [
             "Mẫu",
             "Giá Apple",
-            "Rẻ nhất",
-            "Các chuỗi khác"
+            "Giá ở chuỗi",
+            "Thấp hơn giá Apple"
           ],
           "rows": [
             [
               "iPhone 17",
               "{{vnd:28999000}}",
-              "{{vnd:25390000}} (Di Động Việt)",
-              "{{vnd:25490000}} (Thế Giới Di Động, FPT Shop, Minh Tuấn Mobile); {{vnd:26490000}} (CellphoneS)"
+              "{{vnd:27590000}} ([Di Động Việt](https://didongviet.vn/iphone-17.html)); {{vnd:28490000}} ([FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-17))",
+              "Khoảng 5% (Di Động Việt), khoảng 2% (FPT Shop)"
             ],
             [
-              "iPhone 17 Pro",
+              "iPhone 18 Pro",
+              "{{vnd:38999000}}",
+              "{{vnd:38690000}} ([FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-18-series))",
+              "Dưới 1%"
+            ],
+            [
+              "iPhone Air",
               "{{vnd:34999000}}",
-              "{{vnd:31790000}} (Di Động Việt, Minh Tuấn Mobile)",
-              "{{vnd:31990000}} (Thế Giới Di Động, FPT Shop, CellphoneS)"
-            ],
-            [
-              "iPhone 17 Pro Max",
-              "{{vnd:37999000}}",
-              "{{vnd:34390000}} (Di Động Việt)",
-              "{{vnd:34690000}} (Minh Tuấn Mobile); {{vnd:34990000}} (Thế Giới Di Động, FPT Shop, CellphoneS)"
+              "{{vnd:22990000}} ([Thế Giới Di Động](https://www.thegioididong.com/dtdd/iphone-air), giá tại TP.HCM)",
+              "Khoảng một phần ba"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Theo [VietNamNet](https://vietnamnet.vn/iphone-17-iphone-17-pro-va-iphone-17-pro-max-giam-hon-3-trieu-dong-tai-viet-nam-2564246.html), mức giảm khoảng 9-12% so với giá Apple. Mẫu mới thì gần như không giảm. Ngày 19/11/2026, [FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-18-series) niêm yết iPhone 18 Pro 256GB giá {{vnd:38690000}}, gần bằng giá {{vnd:38999000}} của Apple. Các chuỗi còn có khuyến mãi riêng theo cách thanh toán và chương trình thu cũ đổi mới. Hãy xem giá cuối cùng tại cửa hàng."
+          "text": "Giá ở chuỗi lên xuống theo từng đợt khuyến mãi. Thế Giới Di Động ghi giá iPhone Air trên là giá sau khi chọn ưu đãi giảm trực tiếp, và giá có thể khác giữa các tỉnh. Các chuỗi còn có khuyến mãi riêng theo cách thanh toán và chương trình thu cũ đổi mới. Hãy xem giá cuối cùng tại cửa hàng."
         }
       ]
     },
@@ -250,11 +305,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Muốn rẻ nhất cho mẫu cũ, hãy mua ở chuỗi bán lẻ chính hãng. Muốn mẫu mới ngay khi ra mắt với giá gốc, mua trên Apple trực tuyến cũng không thiệt bao nhiêu. Apple mở [cửa hàng trực tuyến cho Việt Nam](https://www.apple.com/vn/newsroom/2023/05/apple-launches-apple-store-online-in-vietnam/) ngày 18/5/2023. Cửa hàng có nhân viên tư vấn bằng tiếng Việt và có chương trình Apple Trade In (thu máy cũ, trừ vào giá máy mới)."
+          "text": "Hãy so giá chuỗi bán lẻ chính hãng với apple.com/vn cho đúng mẫu bạn muốn. Ngày 2/12/2026, với iPhone 17 và iPhone 18 Pro, chuỗi chỉ rẻ hơn Apple nhiều nhất khoảng 5%, nên mua trên Apple trực tuyến cũng không thiệt bao nhiêu. Với mẫu đang được giảm sâu như iPhone Air, chuỗi rẻ hơn hẳn. Apple mở [cửa hàng trực tuyến cho Việt Nam](https://www.apple.com/vn/newsroom/2023/05/apple-launches-apple-store-online-in-vietnam/) ngày 18/5/2023. Cửa hàng có nhân viên tư vấn bằng tiếng Việt và có chương trình Apple Trade In (thu máy cũ, trừ vào giá máy mới)."
         },
         {
           "type": "table",
-          "caption": "Các nơi mua iPhone ở Việt Nam, tháng 11/2026",
+          "caption": "Các nơi mua iPhone ở Việt Nam, tháng 12/2026",
           "headers": [
             "Nơi mua",
             "Giá",
@@ -268,7 +323,7 @@
             ],
             [
               "Chuỗi chính hãng: Thế Giới Di Động, FPT Shop, CellphoneS, Di Động Việt, Minh Tuấn Mobile",
-              "Mẫu đời trước thường thấp hơn giá Apple",
+              "Thường thấp hơn giá Apple một chút; có mẫu được giảm sâu",
               "Xem máy tận tay, mỗi chuỗi có khuyến mãi và chương trình thu cũ riêng."
             ],
             [
@@ -289,7 +344,7 @@
         },
         {
           "type": "p",
-          "text": "Theo [trang mua iPhone của Apple Việt Nam](https://www.apple.com/vn/shop/buy-iphone) đọc ngày 19/11/2026, bạn có thể trả góp 3, 6, 9 hoặc 12 tháng bằng thẻ tín dụng của ACB, BIDV, HSBC, Shinhan Bank, Techcombank, VIB, Vietcombank và VPBank. Đơn hàng phải trên {{vnd:3000000}}. Thẻ ghi nợ không được trả góp. Nếu trả góp qua MoMo, bạn trả trước 20%, đơn hàng tối thiểu {{vnd:3750000}} và cần đối tác tín dụng của MoMo duyệt hồ sơ."
+          "text": "Theo [trang mua iPhone của Apple Việt Nam](https://www.apple.com/vn/shop/buy-iphone) đọc ngày 2/12/2026, bạn có thể trả góp 3, 6, 9 hoặc 12 tháng bằng thẻ tín dụng của ACB, BIDV, HSBC, Shinhan Bank, Techcombank, VIB, Vietcombank và VPBank. Đơn hàng phải trên {{vnd:3000000}}. Thẻ ghi nợ không được trả góp. Nếu trả góp qua MoMo, bạn trả trước 20%, đơn hàng tối thiểu {{vnd:3750000}} và cần đối tác tín dụng của MoMo duyệt hồ sơ."
         }
       ]
     },
@@ -333,7 +388,7 @@
             },
             {
               "title": "Nhận tiền hoàn thuế",
-              "text": "Sau khi hải quan xác nhận, mang hóa đơn và thẻ lên máy bay đến quầy ngân hàng trong khu cách ly để nhận tiền mặt hoặc nhận vào thẻ thanh toán quốc tế."
+              "text": "Sau khi hải quan xác nhận, mang hóa đơn đến quầy của ngân hàng đại lý hoàn thuế trong khu cách ly ga đi quốc tế để nhận tiền, bằng tiền đồng hoặc bằng ngoại tệ nếu bạn yêu cầu."
             }
           ]
         }
@@ -367,7 +422,7 @@
   "faqs": [
     {
       "q": "Mua iPhone ở Việt Nam có rẻ hơn Mỹ không?",
-      "a": "Mua iPhone mới ở Việt Nam thường đắt hơn ở Mỹ. Ngày 19/11/2026, The Mac Index cho thấy iPhone 17 ở Mỹ rẻ hơn giá Apple Việt Nam khoảng 11%, kể cả khi đã cộng thuế bán hàng. Với iPhone 18 Pro, cùng ngày trang này xếp Việt Nam thứ 34 trên 39 nước. Riêng mẫu đời trước, giá ở các chuỗi bán lẻ Việt Nam có thể gần bằng giá Mỹ."
+      "a": "Mua iPhone mới ở Việt Nam thường đắt hơn ở Mỹ. Theo The Mac Index ngày 2/12/2026, giá Mỹ đã cộng khoảng 8% thuế bán hàng vẫn thấp hơn giá Apple Việt Nam khoảng 9% với iPhone 17 256GB và khoảng 13% với iPhone 18 Pro 256GB. Cùng ngày, trang này xếp Việt Nam thứ 34 trên 36 nước về giá iPhone 17 và thứ 34 trên 39 nước về giá iPhone 18 Pro."
     },
     {
       "q": "Hàng VN/A là gì, khác gì hàng xách tay?",
@@ -375,11 +430,15 @@
     },
     {
       "q": "Mua iPhone ở đâu rẻ nhất Việt Nam?",
-      "a": "Với mẫu đời trước, các chuỗi bán lẻ chính hãng thường rẻ hơn Apple. Theo VietNamNet ngày 13/10/2026, Di Động Việt, Minh Tuấn Mobile, Thế Giới Di Động, FPT Shop và CellphoneS bán dòng iPhone 17 thấp hơn giá Apple khoảng 9-12%. Mẫu mới vừa ra mắt gần như không giảm, nên giá ở chuỗi và giá trên apple.com/vn chênh nhau rất ít."
+      "a": "Giá iPhone ở các chuỗi bán lẻ chính hãng như Di Động Việt, FPT Shop và Thế Giới Di Động thường thấp hơn giá Apple Việt Nam một chút. Ngày 2/12/2026, với iPhone 17 và iPhone 18 Pro, mức thấp hơn nhiều nhất chỉ khoảng 5%. Riêng iPhone Air được giảm sâu, thấp hơn giá Apple khoảng một phần ba. Giá chuỗi thay đổi theo khuyến mãi, nên hãy so giá ngay trước khi mua."
     },
     {
       "q": "Mua iPhone ở Nhật hay Thái Lan có rẻ hơn Việt Nam không?",
-      "a": "Mua iPhone ở Nhật và Thái Lan rẻ hơn ở Việt Nam, theo The Mac Index ngày 19/11/2026. Với iPhone 17 256GB, Nhật đứng đầu trong 36 nước sau khi trừ khoản hoàn thuế cho khách du lịch, Thái Lan đứng thứ 5, còn Việt Nam đứng thứ 34. Nếu mua ở nước ngoài, hãy kiểm tra máy có khóa mạng không và điều kiện bảo hành khi về Việt Nam."
+      "a": "Mua iPhone ở Nhật và Thái Lan rẻ hơn ở Việt Nam, theo The Mac Index ngày 2/12/2026. Với iPhone 17 256GB, Nhật đứng đầu trong 36 nước và Thái Lan đứng thứ 5, cả hai đã trừ khoản hoàn thuế cho khách du lịch, còn Việt Nam đứng thứ 34 theo giá đầy đủ. Nếu mua ở nước ngoài, hãy kiểm tra máy có khóa mạng không và điều kiện bảo hành khi về Việt Nam."
+    },
+    {
+      "q": "Giá iPhone 18 Pro Max ở Việt Nam có đắt hơn các nước không?",
+      "a": "Giá iPhone 18 Pro Max ở Việt Nam đắt hơn 5 trong 6 thị trường còn lại mà GenK so sánh. Theo GenK ngày 14/9/2026, lúc ra mắt iPhone 18 Pro Max 256GB ở Việt Nam đứng thứ 6 trên 7 thị trường được so sánh. Mỹ, Nhật, Thái Lan, Hồng Kông và Malaysia đều rẻ hơn. Chỉ Singapore đắt hơn Việt Nam một chút, và giá Singapore đã gồm thuế GST có thể xin hoàn."
     },
     {
       "q": "Việt kiều mua iPhone ở Việt Nam có được hoàn thuế không?",
@@ -391,7 +450,7 @@
     },
     {
       "q": "Apple Store Việt Nam có cho trả góp iPhone không?",
-      "a": "Apple Store trực tuyến Việt Nam cho trả góp iPhone 3, 6, 9 hoặc 12 tháng bằng thẻ tín dụng của các ngân hàng có trong danh sách, như Vietcombank, Techcombank, VIB, BIDV, ACB, HSBC, Shinhan Bank và VPBank. Thẻ ghi nợ không được trả góp. Apple cũng có trả góp qua MoMo, trả trước 20% và cần đối tác tín dụng của MoMo duyệt. Thông tin này đọc ngày 19/11/2026."
+      "a": "Apple Store trực tuyến Việt Nam cho trả góp iPhone 3, 6, 9 hoặc 12 tháng bằng thẻ tín dụng của các ngân hàng có trong danh sách, như Vietcombank, Techcombank, VIB, BIDV, ACB, HSBC, Shinhan Bank và VPBank. Thẻ ghi nợ không được trả góp. Apple cũng có trả góp qua MoMo, trả trước 20% và cần đối tác tín dụng của MoMo duyệt. Thông tin này đọc ngày 2/12/2026."
     }
   ],
   "sources": [
@@ -446,11 +505,6 @@
       "url": "https://vietnamlawmagazine.vn/electronic-vat-refund-process-for-foreign-visitors-standardised-80117.html"
     },
     {
-      "title": "iPhone 17, iPhone 17 Pro và iPhone 17 Pro Max giảm hơn 3 triệu đồng tại Việt Nam",
-      "publisher": "VietNamNet",
-      "url": "https://vietnamnet.vn/iphone-17-iphone-17-pro-va-iphone-17-pro-max-giam-hon-3-trieu-dong-tai-viet-nam-2564246.html"
-    },
-    {
       "title": "iPhone 17 prices by country",
       "publisher": "The Mac Index",
       "url": "https://themacindex.com/vn/products/iphone-17"
@@ -461,9 +515,29 @@
       "url": "https://themacindex.com/vn/products/iphone-18-pro"
     },
     {
+      "title": "Giá iPhone 18 Pro Max tại Việt Nam đắt hay rẻ so với các thị trường khác?",
+      "publisher": "GenK",
+      "url": "https://genk.vn/gia-iphone-18-pro-max-tai-viet-nam-dat-hay-re-so-voi-cac-thi-truong-khac-165260914074642048.chn"
+    },
+    {
+      "title": "iPhone 17",
+      "publisher": "Di Động Việt",
+      "url": "https://didongviet.vn/iphone-17.html"
+    },
+    {
+      "title": "iPhone 17",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/dien-thoai/iphone-17"
+    },
+    {
       "title": "iPhone 18 series",
       "publisher": "FPT Shop",
       "url": "https://fptshop.com.vn/dien-thoai/iphone-18-series"
+    },
+    {
+      "title": "Điện thoại iPhone Air",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/dtdd/iphone-air"
     },
     {
       "title": "So sánh iPhone VN/A với iPhone LL/A: nên mua loại nào?",
@@ -472,5 +546,31 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-19"
+  "lastChecked": "2026-12-02",
+  "images": {
+    "hero": {
+      "id": "e165fb1cc05bb78fd25551eb2647c4d5bb46dc50183e0dad64b86498f15e7833",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một chiếc điện thoại cách điệu nằm giữa những chồng tiền xu, mái nhà Việt Nam và hình máy bay.",
+      "caption": "So sánh chi phí mua iPhone tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "0f8040c0cfe6b4db351c8f43475edfd0c0e57bf7ac5a7e96c9ab792e684acb27",
+        "w": 1448,
+        "h": 1086,
+        "after": "hoan-thue-vat-khi-mua-iphone",
+        "alt": "Tiền xu và mũi tên cong hướng về bàn tay mở cạnh điện thoại và vali trong khung cảnh sân bay cách điệu."
+      },
+      {
+        "id": "49bb6abc21fe6c56debe7afc9d05d0228f6b9251590c14f03ea7c578102e1e35",
+        "w": 1448,
+        "h": 1086,
+        "after": "nguoi-dung-co-nen-mua-iphone-cu",
+        "alt": "Kính lúp làm nổi bật vết xước trên điện thoại cách điệu, bên cạnh các mũi tên vòng tròn và tiền xu.",
+        "caption": "Cân nhắc tình trạng máy và chi phí khi mua iPhone đã qua sử dụng."
+      }
+    ]
+  }
 }
