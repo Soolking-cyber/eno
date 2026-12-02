@@ -1,4 +1,5 @@
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
+import { folderMetadata, pageTitleLang } from '@/lib/folder-metadata'
 import { isRetiredNavCategory } from '@/lib/retired-categories'
 import { loadRentIndex, type RentIndexLookup } from '../../../hcmc-rent-index/load-rent-index'
 import { publishableCells, type RentCell } from '@/lib/district-rent-cells'
@@ -295,12 +296,19 @@ async function resolve(params: Props['params']) {
   if (!data) notFound()
   // ⛔ In the reader's language (localizedHref): `/vi/c/<cat>/<alias>` renders at this same vi entry, and a plain
   // target would hand the Vietnamese twin to the English URL (phase-1 /vi families, 2026-11-19).
-  if (canonical !== district) permanentRedirect(localizedHref(`/c/${data.cat.slug}/${canonical}`, pageLang(lang)))
-  return { lang: pageLang(lang), district: canonical, data }
+  if (canonical !== district) permanentRedirect(localizedHref(`/c/${data.cat.slug}/${canonical}`, lang))
+  // `lang` is the copy's language (en | vi); `seg` the `[lang]` segment itself, which a live language folder's page (`ko`) keeps
+  // for its canonical and its links (src/lib/lang-pinned.ts LIVE_FOLDERS) — with no folder live they are the same.
+  return { lang: pageLang(lang), seg: lang, district: canonical, data }
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { lang, district, data } = await resolve(params)
+/** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
+export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
+  return folderMetadata((await props.params).lang, await baseMetadata(props))
+}
+
+async function baseMetadata({ params }: Props): Promise<Metadata> {
+  const { lang, seg, district, data } = await resolve(params)
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
   // ⚠️ "— Trusted" IS GONE from the title: over linked stock it was a claim the page cannot make.
   const { title, description } = districtMetadata(
@@ -333,7 +341,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
    * hreflang. ⛔ NULL UNDER THE FLOOR (`meta.robots`, the one this head emits), on a slug outside the family pattern
    * and on eno.forum: then the plain canonical, no hreflang, as before.
    */
-  const twin = langAlternatesFor(`/c/${data.cat.slug}/${district}`, lang, meta.robots, hostUrl)
+  const twin = langAlternatesFor(`/c/${data.cat.slug}/${district}`, seg, meta.robots, hostUrl)
   const url = twin?.canonical ?? `${hostUrl}/c/${data.cat.slug}/${district}`
   return {
     ...meta,
@@ -376,7 +384,7 @@ async function districtRent(slug: string): Promise<{ cells: RentCell[]; asOf: { 
 }
 
 export default async function CategoryDistrictPage({ params }: Props) {
-  const { lang, district, data } = await resolve(params)
+  const { lang, seg, district, data } = await resolve(params)
   const { cat, matched, total, linked, place, districts, homes, homesLinked, searchPlace, wards, city, cityPage, cityShort } = data
   const rentals = cat.slug === 'rentals'
   const headline = rentals ? districtRentalsHeadline(homes) : null
@@ -396,14 +404,14 @@ export default async function CategoryDistrictPage({ params }: Props) {
   // ⚠️ A CITY PAGE'S EXPLORER LINKS CARRY THE PROVINCE, NEVER `district=<city slug>` (which matches nothing): the vn-units code,
   // the explorer's own URL value (explorer-url.ts), which it sends to the feed as the name this page's scope reads.
   const area: Record<string, string> = cityPage && city ? { province: city.code } : { district }
-  const scopedExplorer = localizedHref(`/?${new URLSearchParams({ category: cat.slug, ...area, ...homesQuery }).toString()}`, lang)
+  const scopedExplorer = localizedHref(`/?${new URLSearchParams({ category: cat.slug, ...area, ...homesQuery }).toString()}`, seg)
   // The rent block (D2): rentals, in HCMC, on the marketplace. Otherwise, or on a miss, the plain link.
   // Started before the title localisation so a cold snapshot read overlaps it (review).
   const rentP = rentals && data.inHcmc && !IS_SERVICES ? districtRent(district) : Promise.resolve(null)
   // The city pages at the floor (cached per request; [] off rentals) — the breadcrumb's city link reads it.
   const cityPagesP = city && !cityPage ? loadRentalCityChips(cat.id, cat.slug) : Promise.resolve([])
   // ⚡ PAYLOAD (speed plan item 8): /vi embeds no titleI18n (vi renders from titleVi); /en only `en` (PAGE_EMBED_LANGS).
-  const listings = await localizeListingTitles(matched.map(serializeListingCard), lang === 'vi' ? 'vi' : undefined)
+  const listings = await localizeListingTitles(matched.map(serializeListingCard), pageTitleLang(seg))
   const [rent, cityPages] = await Promise.all([rentP, cityPagesP])
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
   // All three crumb names follow the page's language, equal to the visible crumbs below (V2; the
@@ -448,17 +456,17 @@ export default async function CategoryDistrictPage({ params }: Props) {
             <BreadcrumbItem>
               {/* Base UI render prop (never asChild) — keeps the Next.js client-side nav. */}
               {/* The root is SITE_NAME, as on the category page and in this page's JSON-LD (crumbNames) — NAV-10. */}
-              <BreadcrumbLink render={<Link href={localizedHref('/', lang)} />} className="hover:text-accent-foreground">{SITE_NAME}</BreadcrumbLink>
+              <BreadcrumbLink render={<Link href={localizedHref('/', seg)} />} className="hover:text-accent-foreground">{SITE_NAME}</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator className="text-line-strong">/</BreadcrumbSeparator>
             <BreadcrumbItem>
-              <BreadcrumbLink render={<Link href={localizedHref(`/c/${cat.slug}`, lang)} />} className="hover:text-accent-foreground"><Bilingual en={cat.name} vi={cat.nameVi || cat.name} /></BreadcrumbLink>
+              <BreadcrumbLink render={<Link href={localizedHref(`/c/${cat.slug}`, seg)} />} className="hover:text-accent-foreground"><Bilingual en={cat.name} vi={cat.nameVi || cat.name} /></BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator className="text-line-strong">/</BreadcrumbSeparator>
             {cityCrumb && (
               <>
                 <BreadcrumbItem>
-                  <BreadcrumbLink render={<Link href={localizedHref(`/c/${cat.slug}/${cityCrumb.slug}`, lang)} />} className="hover:text-accent-foreground"><PlaceName en={cityCrumb.label.en} vi={cityCrumb.label.vi} /></BreadcrumbLink>
+                  <BreadcrumbLink render={<Link href={localizedHref(`/c/${cat.slug}/${cityCrumb.slug}`, seg)} />} className="hover:text-accent-foreground"><PlaceName en={cityCrumb.label.en} vi={cityCrumb.label.vi} /></BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator className="text-line-strong">/</BreadcrumbSeparator>
               </>
@@ -488,7 +496,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
                 breadcrumb two lines up. A link — this page is a subset — in the resting look: the place beside it keeps the only
                 applied one (two blue chips side by side blurred which is applied, the Map-chip judges). No `homes`: /c is the
                 whole city. */}
-            <Badge size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}`, lang)} prefetch={false} />} className="relative shrink-0 whitespace-nowrap px-3.5 py-1.5 font-semibold text-body hover:bg-accent hover:text-accent-foreground">
+            <Badge size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}`, seg)} prefetch={false} />} className="relative shrink-0 whitespace-nowrap px-3.5 py-1.5 font-semibold text-body hover:bg-accent hover:text-accent-foreground">
               <Tr text="All" />
               {/* "All" names its category for screen readers and crawlers: the same "Tất cả" linked /vi/c/rentals and /vi/c/services
                   (Seobility crawl 7, identical anchor text). Likewise each place below. */}
@@ -501,7 +509,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
               <PlaceName en={place.en} vi={place.vi} />
             </Badge>
             {otherDistricts.map((d) => (
-              <Badge key={d.slug} size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}/${d.slug}`, pageLang(lang))} prefetch={false} />} className="relative shrink-0 whitespace-nowrap px-3.5 py-1.5 font-semibold text-body hover:bg-accent hover:text-accent-foreground">
+              <Badge key={d.slug} size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}/${d.slug}`, seg)} prefetch={false} />} className="relative shrink-0 whitespace-nowrap px-3.5 py-1.5 font-semibold text-body hover:bg-accent hover:text-accent-foreground">
                 <PlaceName en={d.label.en} vi={d.label.vi} />
                 <span className="sr-only"> — <Bilingual en={cat.name} vi={cat.nameVi || cat.name} /></span>
               </Badge>
@@ -540,7 +548,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
             }}
           />
         </div>
-        {homes && <OtherRentalsLink n={homes.offices} href={localizedHref(`/?${new URLSearchParams({ category: 'rentals', ...area, subcategory: 'office-rental' }).toString()}`, lang)} />}
+        {homes && <OtherRentalsLink n={homes.offices} href={localizedHref(`/?${new URLSearchParams({ category: 'rentals', ...area, subcategory: 'office-rental' }).toString()}`, seg)} />}
 
         {/* The goods come first, as on /c (owner, 2026-10-18): the lede and the rent figures render after the grid, in the DOM too, so the first photo
             is no longer 1,000px down a phone and the tab order follows what is painted. Both stay in the first HTML for crawlers. */}
@@ -571,7 +579,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild variant="outline" size="none" className="border-line-strong font-bold hover:bg-muted hover:text-foreground">
-            <Link href={localizedHref(`/c/${cat.slug}`, lang)} className="px-5 py-2.5 text-sm">
+            <Link href={localizedHref(`/c/${cat.slug}`, seg)} className="px-5 py-2.5 text-sm">
               ← <Tr text="All" /> <Bilingual en={cat.name} vi={cat.nameVi || cat.name} />
             </Link>
           </Button>

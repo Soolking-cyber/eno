@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { Ban } from '@/components/ui/icons'
 import { useLanguage } from '@/context/language-context'
 import { localizedHref } from '@/lib/lang-pinned'
-import { variantOfLanguage } from '@/lib/lang-variant'
 import { cn } from '@/lib/utils'
 
 /**
@@ -33,7 +32,7 @@ export function BlockedSellerNotice({ sellerId, kind, className }: { sellerId: s
           )}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-1 text-sm font-semibold">
-          <Link href={localizedHref('/', variantOfLanguage(lang))} className="text-accent-foreground hover:underline">{tr('Back to browsing', 'Quay lại trang chủ')}</Link>
+          <Link href={localizedHref('/', lang)} className="text-accent-foreground hover:underline">{tr('Back to browsing', 'Quay lại trang chủ')}</Link>
           <Link href="/dashboard/settings?tab=privacy" className="text-accent-foreground hover:underline">{tr('Manage blocked users', 'Quản lý người đã chặn')}</Link>
         </div>
       </div>

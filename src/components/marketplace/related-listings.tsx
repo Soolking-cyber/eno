@@ -9,7 +9,6 @@ import { Shelf, RAIL_CARD_W, RAIL_SKELETON_COUNT } from './shelf'
 import { JobRailRows, JobRailRowsSkeleton, allJobs } from './job-rail-rows'
 import { useLanguage } from '@/context/language-context'
 import { localizedHref } from '@/lib/lang-pinned'
-import { variantOfLanguage } from '@/lib/lang-variant'
 import { useNearViewport } from '@/hooks/use-near-viewport'
 import { PLACES_KIND_PARAM, VEHICLE_RENTAL_SUBCATS } from '@/lib/rental-places'
 import type { SerializedListingCard } from '@/lib/types'
@@ -182,7 +181,7 @@ export function RelatedListings({ listingId, categorySlug, subcategorySlug, bran
   // the PDP's brand chip: a bare '/c/…' or '/?category=…' can be an English-pinned pilot path (lang-pinned.ts).
   // The gone rail is second-hand only, so its "See all" is too (gate, 2026-10-05).
   // (The explorer itself, where `condition` is a filter — a /c hub is a landing page.)
-  const seeAllHref = localizedHref(variant === 'gone' ? `/?category=${encodeURIComponent(categorySlug)}&condition=used` : categoryBrowsePath(categorySlug), variantOfLanguage(lang))
+  const seeAllHref = localizedHref(variant === 'gone' ? `/?category=${encodeURIComponent(categorySlug)}&condition=used` : categoryBrowsePath(categorySlug), lang)
 
   /**
    * ⛔ ON THE SOLD PAGE THE RAIL'S PLACE IS HELD WHILE IT LOADS. Below sm it is the first thing under the

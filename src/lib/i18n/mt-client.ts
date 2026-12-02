@@ -105,6 +105,32 @@ export function seedViDict(dict: Record<string, string>) {
   viLoading = Promise.resolve()
 }
 
+/**
+ * ⛔ A LANGUAGE FOLDER'S PAGE SHIPS THE UI STRINGS ITS SERVER RENDER USED (language-context.tsx MtDictGate) as inline scripts
+ * that push `[lang, {english: translation}]` onto `self.__enoMt`, each one ahead of the HTML that uses it (Next's inserted
+ * HTML). drainMtSeed moves whatever has arrived into trCache, and the provider's tr() / useTr() call it before a lookup, so
+ * the first browser render reads exactly what the server rendered — including a streamed boundary's strings, which arrive
+ * later. ⚠️ THE SERVER'S VALUE WINS over one trCache already holds (the stored dictionary seeds it after hydration), or a
+ * later boundary would hydrate against different text. ⚠️ NO emitTrChange: nothing on screen changes, and a repaint during
+ * hydration re-renders every useLanguage() consumer (the speed-audit note at useLanguage). Cheap when empty: one length test.
+ */
+type MtSeed = [lang: string, entries: Record<string, string>]
+export function drainMtSeed(): boolean {
+  const q = (globalThis as unknown as { __enoMt?: MtSeed[] }).__enoMt
+  if (!q || !q.length) return false
+  for (const [l, entries] of q.splice(0)) for (const en of Object.keys(entries)) trCache.set(`${l} ${en}`, entries[en])
+  return true
+}
+
+/**
+ * The inline script for one batch: JSON with `<`, U+2028 and U+2029 escaped, so no string can close the script element or
+ * break the statement (a string in the dictionary is copy, but the escaping does not rely on that).
+ */
+export function mtSeedScript(lang: string, entries: Record<string, string>): string {
+  const json = JSON.stringify([lang, entries]).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')
+  return `(self.__enoMt=self.__enoMt||[]).push(${json})`
+}
+
 export function emitTrChange() {
   trVersion++
   trListeners.forEach((l) => l())

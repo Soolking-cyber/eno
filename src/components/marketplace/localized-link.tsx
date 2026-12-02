@@ -4,7 +4,6 @@ import Link from 'next/link'
 import type { ComponentProps } from 'react'
 import { useLanguage } from '@/context/language-context'
 import { localizedHref } from '@/lib/lang-pinned'
-import { variantOfLanguage } from '@/lib/lang-variant'
 
 /**
  * A `next/link` whose href follows the page's language — the `/vi` twin of a live pilot path (`/`,
@@ -21,5 +20,5 @@ import { variantOfLanguage } from '@/lib/lang-variant'
  */
 export function LocalizedLink({ href, ...rest }: Omit<ComponentProps<typeof Link>, 'href'> & { href: string }) {
   const { lang } = useLanguage()
-  return <Link href={localizedHref(href, variantOfLanguage(lang))} {...rest} />
+  return <Link href={localizedHref(href, lang)} {...rest} />
 }

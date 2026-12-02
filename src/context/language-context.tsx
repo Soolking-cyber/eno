@@ -21,9 +21,15 @@ import {
   seedViDict,
   waitForTranslation,
   wakeTranslationWaiters,
+  drainMtSeed,
+  mtSeedScript,
 } from '@/lib/i18n/mt-client'
+// Next's own hook, from the module next/navigation re-exports it from: importing it there would break every test that mocks
+// next/navigation without it, and it is the same module (and context) either way. A no-op outside a Next server render.
+import { useServerInsertedHTML } from 'next/dist/shared/lib/server-inserted-html.shared-runtime'
+import { readUiDictSlot, type UiDict } from '@/lib/i18n/ui-dict-slot'
 import { LANG_COOKIE, variantOfLanguage } from '@/lib/lang-variant'
-import { hasViTwin, pilotOnHost, pinnedPair, pinnedVariant, viTwinPath } from '@/lib/lang-pinned'
+import { hasViTwin, liveFolderOf, pathInLanguage, pilotOnHost, pinnedPair, pinnedVariant, viTwinPath } from '@/lib/lang-pinned'
 import { SIGNED_IN_ACCOUNT_EVENT, signedInAccount } from '@/lib/signed-in-account'
 
 // Re-exported so the many existing importers of the roster keep working
@@ -146,9 +152,38 @@ interface LanguageContextProps {
   // machine translation for every other language (and for vi when no hand
   // translation is supplied). Safe to call anywhere tr is in scope.
   tr: (en: string, vi?: string, ctx?: string) => string
+  /**
+   * SERVER ONLY, ON A LANGUAGE FOLDER'S PAGE: the folder language's UI translation of `en`, recorded for the browser (see
+   * MtDictGate). Undefined everywhere else — useTr's first render reads it so a <Tr> renders translated on the server.
+   */
+  ssrMt?: (en: string) => string | undefined
 }
 
 const LanguageContext = createContext<LanguageContextProps | undefined>(undefined)
+
+/** A language folder's UI dictionary for this server render (MtDictGate); null in the browser and on en|vi pages. */
+const MtSsrContext = createContext<UiDict | null>(null)
+
+/**
+ * ⛔ A LANGUAGE FOLDER'S PAGE RENDERS ITS INTERFACE IN ITS LANGUAGE ON THE SERVER (src/lib/lang-pinned.ts LIVE_FOLDERS) — the
+ * point of the folder: a crawler reads `/ko/c/rentals` in Korean. The root layout primed the language's dictionary
+ * (ui-dict.server.ts) before rendering the providers; this gate reads it with use() and hands it to the provider, whose tr()
+ * and useTr() look strings up in it and RECORD each one used; the provider ships exactly those to the browser in inline
+ * scripts (useServerInsertedHTML), which the browser's tr() drains into trCache before its first lookup — so hydration
+ * sees the server's text, and the page carries only its own strings in only its own language (owner 11-25 page weight).
+ * ⚠️ NO PRIMED DICTIONARY IS A FAILED RENDER, not an English page: ISR would keep English under `/ko/` for hours.
+ * ⚠️ HOOKLESS, like ViDictGate (React #467 note there). The provider element is rendered on both sides (value null in the
+ * browser) so the tree has one shape.
+ */
+function MtDictGate({ initialLang, children }: { initialLang: Language; children: React.ReactNode }) {
+  let dict: UiDict | null = null
+  if (typeof window === 'undefined' && initialLang !== 'en' && initialLang !== 'vi') {
+    const primed = readUiDictSlot(initialLang)
+    if (!primed) throw new Error(`[i18n] no UI dictionary was primed for ${initialLang} (src/app/[lang]/layout.tsx)`)
+    dict = use(primed as Promise<UiDict>)
+  }
+  return <MtSsrContext.Provider value={dict}>{children}</MtSsrContext.Provider>
+}
 
 /**
  * ⛔ A VIETNAMESE PAGE NEEDS THE DICTIONARY BEFORE ITS FIRST RENDER — ON THE SERVER AND IN
@@ -201,7 +236,9 @@ export function LanguageProvider(props: {
 }) {
   return (
     <ViDictGate initialLang={props.initialLang ?? 'en'} initialViDict={props.initialViDict}>
-      <LanguageProviderInner initialLang={props.initialLang}>{props.children}</LanguageProviderInner>
+      <MtDictGate initialLang={props.initialLang ?? 'en'}>
+        <LanguageProviderInner initialLang={props.initialLang}>{props.children}</LanguageProviderInner>
+      </MtDictGate>
     </ViDictGate>
   )
 }
@@ -226,7 +263,35 @@ function LanguageProviderInner({
   // whatever the client state says later, so every "does this need a reload" question is asked against
   // it — not against `lang`, which can already have been swapped client-side.
   const serverVariant = variantOfLanguage(initialLang)
+  /**
+   * ⛔ A LANGUAGE FOLDER'S PAGE (`/ko/…`): the server rendered a machine-translated language, which only a live folder does
+   * (lang-pinned.ts). Its language is its URL's, like a pinned guide's: the mount never reloads it, swaps it or writes a
+   * cookie for it — a Googlebot with an en-US navigator, or a reader who stored `fr`, still gets the Korean page the URL
+   * names (gate review 2026-12-02: `serverVariant` alone reads it as English) — and a pick goes to that language's URL.
+   */
+  const folderPage = initialLang !== 'en' && initialLang !== 'vi'
   const [dicts, setDicts] = useState<Partial<Record<Language, Record<string, string>>>>(STATIC)
+
+  // The folder page's server-side dictionary and what this render used of it (MtDictGate). The record is per mounted
+  // provider — one per server request — and each entry is shipped once, by whichever inserted-HTML callback runs first.
+  const ssrDict = useContext(MtSsrContext)
+  const seed = useRef<{ seen: Set<string>; pending: Map<string, string> } | null>(null)
+  if (ssrDict && !seed.current) seed.current = { seen: new Set(), pending: new Map() }
+  const ssrMt = ssrDict
+    ? (en: string): string | undefined => {
+        const v = ssrDict[en]
+        const rec = seed.current!
+        if (v != null && !rec.seen.has(en)) { rec.seen.add(en); rec.pending.set(en, v) }
+        return v
+      }
+    : undefined
+  useServerInsertedHTML(() => {
+    const rec = seed.current
+    if (!rec || !rec.pending.size) return null
+    const entries = Object.fromEntries(rec.pending)
+    rec.pending.clear()
+    return <script dangerouslySetInnerHTML={{ __html: mtSeedScript(initialLang, entries) }} />
+  })
 
   useEffect(() => {
     // A saved preference always wins; otherwise fall back to the device language
@@ -245,6 +310,8 @@ function LanguageProviderInner({
      * so the reload renders the right variant; a per-session marker stops a loop where cookies are
      * blocked, and that visitor keeps the old client-side swap.
      */
+    // A language folder's page is its URL's language (folderPage above): nothing to reconcile.
+    if (folderPage) return
     const reconcile = (next: Language) => {
       /**
        * ⛔ ON A PINNED GUIDE THE MOUNT NEVER CROSSES VARIANTS (V1). An English reader on a Vietnamese guide
@@ -332,7 +399,8 @@ function LanguageProviderInner({
     if (adopted.current === initialLang) return
     adopted.current = initialLang
     const own = preferredLanguage()
-    setLangState(variantOfLanguage(own) === variantOfLanguage(initialLang) ? own : initialLang)
+    // Into a language folder's page: its language (folderPage). Out of one: the reader's own where it shares the variant.
+    setLangState(!folderPage && variantOfLanguage(own) === variantOfLanguage(initialLang) ? own : initialLang)
   }, [initialLang])
 
   // Persist the chosen language to the signed-in user's Profile so SERVER-sent messages
@@ -363,7 +431,7 @@ function LanguageProviderInner({
     // syncing it would switch an English member's notifications to Vietnamese for reading one guide. So
     // there the locale is their own preference — which also carries a choice made on the guide itself,
     // even one the page cannot show (English on an unpaired Vietnamese guide).
-    const locale = pinnedHere(variantOfLanguage(initialLang)) ? preferredLanguage() : lang
+    const locale = folderPage || pinnedHere(variantOfLanguage(initialLang)) ? preferredLanguage() : lang
     // Skip when THIS ACCOUNT's settled language was already synced (persisted marker), so a
     // hard load doesn't re-POST the same locale on every visit.
     const marker = `${account}|${locale}`
@@ -508,6 +576,22 @@ function LanguageProviderInner({
     const cookieHeld = writeLangCookie(newLang)
     writeChoiceCookie()
     /**
+     * ⛔ LANGUAGE FOLDERS (lang-pinned.ts LIVE_FOLDERS): on a folder's page every pick goes to this page's URL in that language
+     * — English to the plain path (the cookie above makes it English), Vietnamese to the `/vi` twin, a live folder to its
+     * folder, any other language to the plain path (its cookie) — and a live folder's language picked on any page with a
+     * folder copy goes to that copy, so the address names the language as a `/vi` twin's does (D2). The query rides along.
+     * ⚠️ ONLY WHERE THE HOST HAS THE PILOT (a shop's host has no folders: the proxy sends them to the apex).
+     */
+    if (typeof window !== 'undefined' && pilotOnHost(window.location.hostname, process.env.NEXT_PUBLIC_APP_URL)) {
+      const here = window.location.pathname
+      const to = pathInLanguage(here, newLang)
+      if (folderPage || (to !== here && liveFolderOf(newLang))) {
+        if (to !== here) { window.location.assign(to + window.location.search); return }
+        setLangState(newLang)
+        return
+      }
+    }
+    /**
      * ⛔ ON A PINNED GUIDE EVERY CHOICE IS A FULL DOCUMENT LOAD (V1). The page's variant is fixed by its
      * path, so it need not match the visitor's cookie, and the router cache holds the header's and
      * footer's links in whatever variant the cookie gave when they were prefetched. Any in-place switch
@@ -582,6 +666,13 @@ function LanguageProviderInner({
     const override = (ctx ? TR_OVERRIDES[`${en}@${ctx}`]?.[lang] : undefined) ?? TR_OVERRIDES[en]?.[lang]
     if (override) return override
     const ck = `${lang} ${en}`
+    // A language folder's page (MtDictGate): on the server the string comes from the folder's dictionary and is recorded for
+    // the browser; in the browser what the server shipped is drained into trCache before the lookup, so hydration agrees.
+    if (typeof window !== 'undefined') drainMtSeed()
+    else if (ssrMt && lang === initialLang) {
+      const sv = ssrMt(en)
+      if (sv != null) return safeTemplate(sv, en)
+    }
     const hit = trCache.get(ck)
     // A cached machine translation whose {placeholders} no longer match the English is repaired or
     // replaced by the English (safeTemplate) — a caller's `.replace('{n}', …)` must never print "{н}".
@@ -609,7 +700,7 @@ function LanguageProviderInner({
   // async translation arrivals repaint via the external store, not new closures.
   // ⚠️ `initialLang` TOO: `setLang` reads `serverVariant`, which a soft navigation into the other variant
   // changes (the adopt effect above), and a memo keyed on `lang` alone could hand out the old one.
-  const value = useMemo(() => ({ lang, setLang, t, tr }), [lang, dicts, initialLang])
+  const value = useMemo(() => ({ lang, setLang, t, tr, ssrMt }), [lang, dicts, initialLang, ssrDict])
 
   return (
     <LanguageContext.Provider value={value}>
@@ -636,21 +727,27 @@ export function useLanguage() {
  * (it will be echoed). English is returned unchanged (it is the source language).
  */
 export function useTr(text: string | null | undefined, ctx?: string): string {
-  const { lang } = useLanguage()
+  const { lang, ssrMt } = useLanguage()
   // A sense-tagged glossary entry (see tr()) wins over the plain one for this word.
   const ctxOverride = ctx && text ? TR_OVERRIDES[`${text}@${ctx}`] : undefined
   const safe = text ?? ''
   const cacheKey = `${lang} ${safe}`
-  const [val, setVal] = useState<string>(() =>
-    lang === 'en' || !safe
-      ? safe
-      : lang === 'vi' && viDict[safe] != null
-      ? viDict[safe]
-      // Curated glossary wins over the MT cache — same precedence as tr(). Without
-      // this, <Tr>-rendered category tiles kept serving a stale WRONG cache row
-      // (ru "Свойства" for Property) that the glossary couldn't override.
-      : ctxOverride?.[lang] ?? TR_OVERRIDES[safe]?.[lang] ?? safeTemplate(trCache.get(cacheKey) ?? safe, safe),
-  )
+  const [val, setVal] = useState<string>(() => {
+    if (lang === 'en' || !safe) return safe
+    if (lang === 'vi' && viDict[safe] != null) return viDict[safe]
+    // Curated glossary wins over the MT cache — same precedence as tr(). Without
+    // this, <Tr>-rendered category tiles kept serving a stale WRONG cache row
+    // (ru "Свойства" for Property) that the glossary couldn't override.
+    const override = ctxOverride?.[lang] ?? TR_OVERRIDES[safe]?.[lang]
+    if (override) return override
+    // A language folder's page, as in tr(): the server's dictionary (recorded for the browser), the browser's drained copy.
+    if (typeof window !== 'undefined') drainMtSeed()
+    else if (ssrMt) {
+      const sv = ssrMt(safe)
+      if (sv != null) return safeTemplate(sv, safe)
+    }
+    return safeTemplate(trCache.get(cacheKey) ?? safe, safe)
+  })
 
   useEffect(() => {
     if (!safe || lang === 'en') { setVal(safe); return }

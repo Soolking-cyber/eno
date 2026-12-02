@@ -1,4 +1,5 @@
 import { PHASE_PRODUCTION_BUILD } from 'next/constants'
+import { folderMetadata, pageTitleLang } from '@/lib/folder-metadata'
 import { DeskResolutionError, scopedListingWhere } from '@/lib/edition-scope'
 import { HOME_FEED_SEATS } from '@/lib/feed-diversity'
 import { inAppOnly } from '@/lib/in-app-listing'
@@ -25,7 +26,12 @@ export const revalidate = 21600 // 6h — the client explorer fetches live listi
 
 // Self-canonical, plus the Vietnamese title and description on the marketplace's `vi` variant (SEO wave
 // B, V2) — home-metadata.ts has the rules.
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+/** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
+export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
+  return folderMetadata((await props.params).lang, await baseMetadata(props))
+}
+
+async function baseMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
   return homeMetadata(lang)
 }
@@ -182,7 +188,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
    * deny-list and allow-list must be one `id` object, not two spreads that overwrite each other.
    */
   const { lang } = await params
-  const { categories, listings, total, businesses, trending, teachers, categoryRails } = await getData(lang === 'vi' ? 'vi' : undefined)
+  const { categories, listings, total, businesses, trending, teachers, categoryRails } = await getData(pageTitleLang(lang))
   // ⚡ PAYLOAD (owner, 2026-11-17): the rail cards this page's first paint does not draw go as their ids, in their places —
   // every Outstanding-businesses card and every category-lane card but the first product lane's (src/lib/home-lanes.ts has
   // the rule and how each rail draws them later). The CHOICE is unchanged: the explorer dedups and floors the same ids.

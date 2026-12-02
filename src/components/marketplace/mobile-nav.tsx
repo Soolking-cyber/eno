@@ -23,7 +23,6 @@ import { STROKE_NAV } from '@/lib/icon-tokens'
 import { CategoryGlyphArt } from './category-glyph'
 import { scrollBehavior } from '@/lib/reduced-motion'
 import { localizedHref, stripViPrefix } from '@/lib/lang-pinned'
-import { variantOfLanguage } from '@/lib/lang-variant'
 import { isBrowseSurface } from '@/lib/browse-surface'
 import { useSiteHref } from '@/components/marketplace/site-href'
 
@@ -476,7 +475,7 @@ export function MobileNav() {
           RSC segment requests (5 + 11 + 42 KB) at ~1.5 s, racing the first card photo on a phone link. `prefetch` never reaches the
           DOM, so the client's own pathname is safe to read on the first render (no hydration mismatch). `pathname` is already
           stripped of /vi (stripViPrefix above), so '/' is the home in both languages; leaving it re-enables the prefetch. */}
-      <Link href={localizedHref('/', variantOfLanguage(lang))} prefetch={pathname === '/' ? false : undefined} aria-label={tr('Explore', 'Khám phá')} aria-current={at('/') ? 'page' : exploreHere ? 'true' : undefined} className={TAB} onClick={(e) => onTabClick(e, at('/'))}>
+      <Link href={localizedHref('/', lang)} prefetch={pathname === '/' ? false : undefined} aria-label={tr('Explore', 'Khám phá')} aria-current={at('/') ? 'page' : exploreHere ? 'true' : undefined} className={TAB} onClick={(e) => onTabClick(e, at('/'))}>
         {/* ⚠️ COMPASS RENDERS AS THE TWO-LAYER DUOTONE, not a single filled svg. The glyph draws
             the needle FIRST and the outer circle SECOND, so a fill applied to the whole svg
             paints the circle over the needle and the glyph collapses into a solid disc (owner,

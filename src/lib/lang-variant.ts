@@ -1,4 +1,5 @@
 import { LANGS, matchLanguageTag, type Language } from '@/lib/i18n/langs'
+import { VI_PILOT, folderOf, type ViPilot } from '@/lib/lang-pinned'
 
 /**
  * WHICH SERVER-RENDERED LANGUAGE A REQUEST GETS — the one decision behind Vietnamese-first HTML.
@@ -69,9 +70,13 @@ export function langVariantFor(cookie: string | null | undefined, acceptLanguage
  * header.tsx's `hydrated` note is the same trap. A public `/en…` never renders a page that links: it
  * is the 404.
  */
-const VARIANT_PREFIX = new RegExp(`^/(?:${LANG_VARIANTS.join('|')})(?=/|$)`)
-export function publicPathname(pathname: string): string {
-  return pathname.replace(VARIANT_PREFIX, '') || '/'
+// ⚠️ AND EVERY LIVE LANGUAGE FOLDER (src/lib/lang-pinned.ts LIVE_FOLDERS): `/ko/c/x` is both the public URL and the internal
+// render path, so it strips to `/c/x` on both sides — as `/vi/c/x` already does. ONLY THE LIVE ONES, so with none live this
+// is exactly the old rule (a public `/ko` that 404s is not read as the home page by the nav). Lower case, a folder's spelling.
+const prefixOf = (lists: ViPilot) => new RegExp(`^/(?:${[...LANG_VARIANTS, ...(lists.folders ?? []).map(folderOf)].join('|')})(?=/|$)`)
+const VARIANT_PREFIX = prefixOf(VI_PILOT)
+export function publicPathname(pathname: string, lists: ViPilot = VI_PILOT): string {
+  return pathname.replace(lists === VI_PILOT ? VARIANT_PREFIX : prefixOf(lists), '') || '/'
 }
 
 /** The server variant a client-side language maps to — used to decide whether a switch needs a reload. */

@@ -26,7 +26,6 @@ import { fold } from '@/lib/fold'
 import { hapticSelection } from '@/lib/haptics'
 import { useLanguage } from '@/context/language-context'
 import { hereVariant, localizedHref } from '@/lib/lang-pinned'
-import { variantOfLanguage } from '@/lib/lang-variant'
 import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
 import { PHONE_COUNT_TYPE, groupedIn, headingCountText, phoneCountText, usePublishHeadingCount } from './heading-count'
 
@@ -304,14 +303,14 @@ export function SellerListings({
   // search, sort, Show more) — the explorer's `handleOpen` fix (Android scroll audit 2026-10-29, rank 4).
   const openCard = useCallback((l: SerializedListingCard) => router.push(`/listings/${l.id}`), [router])
   const locateCard = useCallback(
-    (l: SerializedListingCard) => router.push(localizedHref(`/?focus=${l.id}`, hereVariant(homeVariant ?? variantOfLanguage(lang)))),
+    (l: SerializedListingCard) => router.push(localizedHref(`/?focus=${l.id}`, hereVariant(homeVariant ?? lang))),
     [router, homeVariant, lang],
   )
   // The phone rows' handlers (`phoneRow`), in the explorer's handler shapes. ⚠️ Up here with the other hooks: the
   // component returns early for an empty shop further down, and a hook below that line is a hook called conditionally.
   const prefetchCard = useCallback((id: string) => router.prefetch(`/listings/${id}`), [router])
   /** The row's "Show on map" takes an id. It is a `sm:` control and these rows are phone-only, so it is never on screen here; it still goes where the card's does. */
-  const locateRow = useCallback((id: string) => router.push(localizedHref(`/?focus=${id}`, hereVariant(homeVariant ?? variantOfLanguage(lang)))), [router, homeVariant, lang])
+  const locateRow = useCallback((id: string) => router.push(localizedHref(`/?focus=${id}`, hereVariant(homeVariant ?? lang))), [router, homeVariant, lang])
   const [q, setQ] = useState('')
   const [sort, setSort] = useState<SortKey>(initialSort)
 

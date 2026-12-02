@@ -40,7 +40,6 @@ import { isGoodsCategory } from '@/lib/goods-surface'
 import { priceUnitSuffix } from '@/lib/price-unit'
 import { ICON_SIZE } from '@/lib/icon-tokens'
 import { localizedHref } from '@/lib/lang-pinned'
-import { variantOfLanguage } from '@/lib/lang-variant'
 // PostedAgo (not a bare timeAgo() call): the card's relative time is the SAME string the PDP prints, and it is safe on a cached page (relative-time.tsx).
 import { useLocalized, PostedAgo } from './listing-content'
 import { useFavoriteMarks } from '@/context/favorites-context'
@@ -390,7 +389,7 @@ function ListingCardImpl({
   // ⚠️ THROUGH localizedHref, so a Vietnamese reader lands on the `/vi` twin of the map rather than the
   // English-pinned plain `/` (A1's leak class) — `/vi?focus=…` today (`/` is piloted); the identity on
   // eno.forum, which never pilots.
-  const locate = onLocate ?? ((l: SerializedListingCard) => router.push(localizedHref(`/?focus=${l.id}`, variantOfLanguage(lang))))
+  const locate = onLocate ?? ((l: SerializedListingCard) => router.push(localizedHref(`/?focus=${l.id}`, lang)))
   /**
    * ⚠️ "SHOW ON MAP" ONLY WHERE A PLACE IS THE POINT, AND ONLY WITH A PIN TO SHOW (quality-13). On a
    * phone case or a sofa the map answers nothing the city in the info line has not, and a listing with

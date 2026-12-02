@@ -104,10 +104,10 @@ describe('/c/[category] wires both links through localizedHref, each on its own 
   const page = readFileSync(join(process.cwd(), 'src/app/[lang]/c/[category]/(index)/page.tsx'), 'utf8')
 
   it('the hrefs are localized in the page language', () => {
-    expect(page).toMatch(/teachingJobsHref = localizedHref\(`\/\?\$\{new URLSearchParams\(TEACHING_JOBS\)\.toString\(\)\}`, pageLang\(lang\)\)/)
+    expect(page).toMatch(/teachingJobsHref = localizedHref\(`\/\?\$\{new URLSearchParams\(TEACHING_JOBS\)\.toString\(\)\}`, lang\)/)
     // Through teacherSurfaceHref too: on eno.forum the form is eno.vn's, linked directly (src/lib/teachers/surface.ts); on
     // eno.vn it returns the localized path untouched (src/lib/teachers/host.surface.test.ts).
-    expect(page).toMatch(/teacherJoinHref = teacherSurfaceHref\(localizedHref\('\/teachers\/join', pageLang\(lang\)\)\)/)
+    expect(page).toMatch(/teacherJoinHref = teacherSurfaceHref\(localizedHref\('\/teachers\/join', lang\)\)/)
   })
 
   // /c/jobs' three lines, profile, guide, then the schools' door (`jobLines`).
@@ -380,7 +380,7 @@ describe('each surface renders <PostJobLink>, to the post form with Jobs picked,
     // (IS_SERVICES), it follows the profile line.
     expect(page).toMatch(new RegExp(String.raw`const jobLines = isJobs \? \(\s*<>\s*<TeacherProfileLink href=\{teacherJoinHref\} />\s*\{!IS_SERVICES && <TeachGuideLink />\}\s*<PostJobLink href=\{postHereHref\} />\s*</>\s*\) : null`))
     expect(page.match(/<PostJobLink\b/g)).toHaveLength(1)
-    expect(page).toMatch(/const postHereHref = localizedHref\(`\/post\?\$\{new URLSearchParams\(\{ category: cat\.slug \}\)\.toString\(\)\}`, pageLang\(lang\)\)/)
+    expect(page).toMatch(/const postHereHref = localizedHref\(`\/post\?\$\{new URLSearchParams\(\{ category: cat\.slug \}\)\.toString\(\)\}`, lang\)/)
     expect(TEACHING_JOBS.category).toBe('jobs')
     expect(localizedHref(`/post?${new URLSearchParams({ category: TEACHING_JOBS.category }).toString()}`, 'vi', pilot)).toBe(POST_JOB)
   })

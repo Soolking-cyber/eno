@@ -129,13 +129,13 @@ describe('the pilot lists', () => {
     expect(VI_RETIRED_PATHS).toEqual([])
     // vitest runs as the SERVICES edition (vitest.config.ts), where the pilot is always off; the
     // marketplace build takes the lists as they are
-    expect(VI_PILOT).toEqual({ ...OFF, families: [], retiredFamilies: [] })
-    expect(viPilotFor(false, VI_PREFIX_PATHS, VI_RETIRED_PATHS)).toEqual({ ...ON, families: [], retiredFamilies: [] })
+    expect(VI_PILOT).toEqual({ ...OFF, families: [], retiredFamilies: [], folders: [] })
+    expect(viPilotFor(false, VI_PREFIX_PATHS, VI_RETIRED_PATHS)).toEqual({ ...ON, families: [], retiredFamilies: [], folders: [] })
   })
 
   it('⛔ eno.forum never pilots, whatever the lists hold; the marketplace takes them as they are (review)', () => {
-    expect(viPilotFor(true, ON.live, ['/x'], VI_TWIN_FAMILIES, [/^\/x$/])).toEqual({ ...OFF, families: [], retiredFamilies: [] })
-    expect(viPilotFor(false, ON.live, ['/x'])).toEqual({ live: ON.live, retired: ['/x'], families: [], retiredFamilies: [] })
+    expect(viPilotFor(true, ON.live, ['/x'], VI_TWIN_FAMILIES, [/^\/x$/])).toEqual({ ...OFF, families: [], retiredFamilies: [], folders: [] })
+    expect(viPilotFor(false, ON.live, ['/x'])).toEqual({ live: ON.live, retired: ['/x'], families: [], retiredFamilies: [], folders: [] })
   })
 
   it('no path is in both lists, and every live or retired path is a real page route', () => {
@@ -278,7 +278,7 @@ const NOT_TWINNED = [
 describe('the phase-1 families', () => {
   it('ship on the marketplace with nothing retired; the services edition (vitest) has none', () => {
     expect(VI_RETIRED_FAMILIES).toEqual([])
-    expect(MARKET).toEqual({ live: VI_PREFIX_PATHS, retired: VI_RETIRED_PATHS, families: VI_TWIN_FAMILIES, retiredFamilies: [] })
+    expect(MARKET).toEqual({ live: VI_PREFIX_PATHS, retired: VI_RETIRED_PATHS, families: VI_TWIN_FAMILIES, retiredFamilies: [], folders: [] })
     for (const p of TWINNED) expect(hasViTwin(p), p).toBe(false) // VI_PILOT here is the services edition's
   })
 

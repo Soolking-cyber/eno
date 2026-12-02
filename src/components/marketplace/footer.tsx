@@ -6,7 +6,6 @@ import { DISCLOSURE_GROUP } from '@/components/ui/disclosure-group'
 import { FrozenUntilNear } from '@/components/ui/frozen-until-near'
 import { usePathname } from 'next/navigation'
 import { localizedHref } from '@/lib/lang-pinned'
-import { variantOfLanguage } from '@/lib/lang-variant'
 import { useLanguage } from '@/context/language-context'
 import { isPostFlowPath } from '@/lib/post-flow-path'
 // ⚠️ FORUM_URL IS GONE FROM THIS FILE, goToForum IS NOT. No footer link crosses origin any more,
@@ -268,7 +267,7 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
         { label: tr('Saved listings', 'Tin đã lưu'), href: '/saved' },
         // Through localizedHref like the Explore links (quality-01): a Vietnamese reader's map is the `/vi`
         // twin, never the English-pinned plain `/`. On eno.forum, which never pilots, it is the identity.
-        { label: tr('Map', 'Bản đồ'), href: localizedHref('/?view=map', variantOfLanguage(lang)) },
+        { label: tr('Map', 'Bản đồ'), href: localizedHref('/?view=map', lang) },
         { label: tr('Browse by brand', 'Duyệt theo thương hiệu'), href: '/brands' },
         /**
          * THE CRAWL PATH TO EVERY LISTING (owner 2026-11-29: "full exa integration"; src/lib/all-listings.ts). Exa's crawler
@@ -726,7 +725,7 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
                       {/* teacherSurfaceHref: on eno.forum "Find a teacher" is eno.vn's page (the forum 308s it there,
                           src/lib/teachers/surface.ts), linked directly; every other category, and eno.vn, unchanged. */}
                       {/* 2026-11-06 audit: 14px body ink, not 12px tertiary grey — two judges read the desktop link grid as fine print. */}
-                      <a href={siteHref(teacherSurfaceHref(localizedHref(`/c/${cat.slug}`, variantOfLanguage(lang))))} className="text-sm text-body transition-colors hover:text-accent-foreground max-sm:flex max-sm:min-h-11 max-sm:items-center">{tr(cat.name, cat.nameVi)}</a>
+                      <a href={siteHref(teacherSurfaceHref(localizedHref(`/c/${cat.slug}`, lang)))} className="text-sm text-body transition-colors hover:text-accent-foreground max-sm:flex max-sm:min-h-11 max-sm:items-center">{tr(cat.name, cat.nameVi)}</a>
                     </li>
                   ))}
                 </ul>

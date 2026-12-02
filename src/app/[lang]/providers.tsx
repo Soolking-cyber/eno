@@ -4,7 +4,7 @@ import { SiwaTestFlag } from "@/components/marketplace/siwa-test-flag";
 import { appleSignInTokens } from "@/lib/apple-signin";
 import { ThemeProvider } from "@/context/theme-context";
 import { LanguageProvider } from "@/context/language-context";
-import type { LangVariant } from "@/lib/lang-variant";
+import type { Language } from "@/lib/i18n/langs";
 import { CurrencyProvider } from "@/context/currency-context";
 import { AuthProvider } from "@/context/auth-context";
 import { ChatProvider } from "@/context/chat-context";
@@ -53,7 +53,7 @@ export function Providers({
   fxUsd = null,
 }: {
   children: React.ReactNode
-  lang: LangVariant
+  lang: Language
   /** Dollars per đồng for the first paint (lib/fx-seed.ts). */
   fxUsd?: number | null
 }) {

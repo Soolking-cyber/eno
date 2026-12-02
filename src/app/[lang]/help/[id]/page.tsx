@@ -1,4 +1,5 @@
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
+import { folderMetadata } from '@/lib/folder-metadata'
 import { organizationId, withShare, withinResult } from '@/lib/site-identity'
 import { langAlternatesFor } from '@/lib/lang-alternates'
 import type { Metadata } from 'next'
@@ -18,7 +19,12 @@ export const dynamic = 'force-dynamic'
 
 type Params = { params: Promise<{ id: string; lang: string }> }
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
+/** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
+export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
+  return folderMetadata((await props.params).lang, await baseMetadata(props))
+}
+
+async function baseMetadata({ params }: Params): Promise<Metadata> {
   const { id, lang } = await params
   const thread = await loadHelpThread(id)
   if (!thread) return { title: `Help center | ${SITE_NAME}` }

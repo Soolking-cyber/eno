@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { folderMetadata } from '@/lib/folder-metadata'
 import { firstThatFits } from '@/lib/meta-description'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -30,7 +31,12 @@ type Props = { params: Promise<{ lang: string; year: string }> }
 
 const load = cache(async (raw: string) => (/^\d{4}$/.test(raw) ? awardsPage(Number(raw)) : null))
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+/** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
+export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
+  return folderMetadata((await props.params).lang, await baseMetadata(props))
+}
+
+async function baseMetadata({ params }: Props): Promise<Metadata> {
   const { lang, year } = await params
   const page = await load(year)
   if (!page) return { title: `Not found | ${SITE_NAME}`, robots: { index: false } }

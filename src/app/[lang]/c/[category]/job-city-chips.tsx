@@ -7,7 +7,6 @@ import { PILL_BOX, PILL_ON, PILL_REST } from '@/components/ui/chip-style'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/context/language-context'
 import { localizedHref } from '@/lib/lang-pinned'
-import { variantOfLanguage } from '@/lib/lang-variant'
 import type { JobCity } from './job-cities'
 
 /**
@@ -50,7 +49,7 @@ export function JobCityChips({ cities, total, variant = 'row', className }: {
   className?: string
 }) {
   const { tr, lang } = useLanguage()
-  const href = localizedHref('/?category=jobs', variantOfLanguage(lang))
+  const href = localizedHref('/?category=jobs', lang)
   const handOff = (e: MouseEvent, city: JobCity) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     try { sessionStorage.setItem(PENDING_AREA_KEY, JSON.stringify({ province: city.geo, ward: null, nearby: null })) } catch { /* storage blocked: it opens every job */ }

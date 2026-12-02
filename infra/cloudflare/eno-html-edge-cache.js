@@ -98,6 +98,7 @@
  */
 function cacheablePath(p) {
   return (
+    folderOfPath(p) !== null ||
     p === "/" ||
     p.startsWith("/c/") ||
     p.startsWith("/privacy") ||
@@ -209,6 +210,21 @@ const LANGS = ["en", "vi", "zh-Hans", "ko", "ja", "ru", "km", "ms", "th", "fr", 
  * ⚠️ eno.vn ONLY: the forum never pilots, and a storefront host (`apple.eno.vn`) is not routed here.
  */
 const PINNED_EN_PATHS = ["/", "/c/furniture-appliances"];
+
+/**
+ * ⛔ THE LIVE LANGUAGE FOLDERS (2026-12-02). Mirror of src/lib/lang-pinned.ts LIVE_FOLDERS, lower case — edge-worker.test.ts
+ * fails if they differ. `/ko` and `/ko/…` render Korean for everyone at the origin (a path without a Korean copy 404s there
+ * and is never stored), so the key is the folder whatever the visitor's cookie says. ⚠️ DEPLOY THIS WORKER BEFORE THE APP
+ * that lists a new folder: an older Worker passes `/ko/…` through uncached (correct, only slower). Exact `/ko` or `/ko/…`,
+ * never a `/ko` prefix (`/kopi-…`).
+ */
+const FOLDERS = [];
+
+/** The live folder a path is in, or null. */
+function folderOfPath(p) {
+  for (const f of FOLDERS) if (p === "/" + f || p.startsWith("/" + f + "/")) return f;
+  return null;
+}
 const PINNED_HOSTS = ["eno.vn", "www.eno.vn"];
 
 /** Next's cookie parser, byte for byte (next/dist/compiled/@edge-runtime/cookies parseCookie):
@@ -263,6 +279,9 @@ function variantFor(request) {
  * English for everyone, and every other path negotiates (src/lib/lang-pinned.ts pinnedRoute).
  */
 function variantOf(url, request) {
+  // A live language folder is its language for everyone; the origin answers `Content-Language: <folder>` (lower case).
+  const folder = folderOfPath(url.pathname);
+  if (folder) return folder;
   if (/^\/vi(\/|$)/.test(url.pathname)) return "vi";
   // A fully-qualified `eno.vn.` is the same site (review): without the strip its pinned path would key
   // by the visitor, the origin would answer `en`, and storable() would refuse every such response.

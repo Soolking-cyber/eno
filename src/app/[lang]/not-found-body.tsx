@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { useLanguage } from '@/context/language-context'
 import { useAuthMaybe } from '@/context/auth-context'
 import type { OwnListingState } from '@/app/api/listings/[id]/status/route'
-import { LANG_VARIANTS, variantOfLanguage } from '@/lib/lang-variant'
+import { LANG_VARIANTS } from '@/lib/lang-variant'
 import { localizedHref } from '@/lib/lang-pinned'
 
 /**
@@ -124,7 +124,7 @@ export function NotFoundBody() {
       </p>
       <form
         // A Vietnamese 404 searches the `/vi` twin, not the English-pinned `/` (A1-LANG).
-        action={localizedHref('/', variantOfLanguage(lang))}
+        action={localizedHref('/', lang)}
         method="get"
         role="search"
         className="mx-auto mt-6 flex max-w-sm items-center rounded-xl bg-tint px-3 transition-shadow focus-within:ring-2 focus-within:ring-[color:var(--ring)]"
@@ -152,7 +152,7 @@ export function NotFoundBody() {
 export function NotFoundHomeLink({ className }: { className?: string }) {
   const { tr, lang } = useLanguage()
   return (
-    <Link href={localizedHref('/', variantOfLanguage(lang))} className={className}>
+    <Link href={localizedHref('/', lang)} className={className}>
       {tr('Search all listings', 'Tìm trong tất cả tin đăng')}
     </Link>
   )

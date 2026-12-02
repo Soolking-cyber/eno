@@ -51,7 +51,7 @@ describe('the pages around them', () => {
   it('/c/services offers "Post your service" into the form with Services picked; an empty page posts into itself', () => {
     const page = src('src/app/[lang]/c/[category]/(index)/page.tsx')
     expect(page).toContain("{cat.slug === 'services' && <OfferServiceLink href={postHereHref} />}")
-    expect(page).toContain("localizedHref(`/post?${new URLSearchParams({ category: cat.slug }).toString()}`, pageLang(lang))")
+    expect(page).toContain("localizedHref(`/post?${new URLSearchParams({ category: cat.slug }).toString()}`, lang)")
     expect(page).toContain("<Link href={isTeachers ? teacherJoinHref : postHereHref} className=\"px-5 py-2.5\">")
   })
 

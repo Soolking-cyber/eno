@@ -18,7 +18,6 @@ import { useFavorites } from '@/context/favorites-context'
 import { useAuth } from '@/context/auth-context'
 import { useLanguage } from '@/context/language-context'
 import { localizedHref } from '@/lib/lang-pinned'
-import { variantOfLanguage } from '@/lib/lang-variant'
 import { ListingCardSkeleton, SAVED_SKELETON_COUNT } from '@/components/marketplace/listing-card-skeleton'
 import { LISTING_GRID } from '@/components/marketplace/listing-grid'
 
@@ -27,7 +26,8 @@ export default function SavedPage() {
   const { user, loading: authLoading, openSignIn } = useAuth()
   const { tr, lang } = useLanguage()
   // A Vietnamese page goes to the `/vi` home twin, never the English-pinned `/` (A1-LANG).
-  const variant = variantOfLanguage(lang)
+  // The reader's language: links follow a live language folder's reader into it (src/lib/lang-pinned.ts localizedHref).
+  const variant = lang
   const router = useRouter()
   // Preloaded + cached in FavoritesContext — instant, no fetch-on-open.
   const list = saved ?? []

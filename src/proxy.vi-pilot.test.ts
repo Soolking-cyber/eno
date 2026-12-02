@@ -181,7 +181,7 @@ describe('eno.forum', () => {
     const { viPilotFor } = await import('@/lib/lang-pinned')
     const { IS_SERVICES } = await import('@/lib/edition')
     expect(IS_SERVICES).toBe(true)
-    expect(viPilotFor(IS_SERVICES, ['/', '/c/furniture-appliances'], ['/x'], VI_TWIN_FAMILIES)).toEqual({ live: [], retired: [], families: [], retiredFamilies: [] })
+    expect(viPilotFor(IS_SERVICES, ['/', '/c/furniture-appliances'], ['/x'], VI_TWIN_FAMILIES)).toEqual({ live: [], retired: [], families: [], retiredFamilies: [], folders: [] })
     pilot.lists = viPilotFor(IS_SERVICES, ['/', '/c/furniture-appliances'], ['/x'], VI_TWIN_FAMILIES)
     expect((await run('/vi', { host: 'www.eno.forum', app: 'https://www.eno.forum', headers: { cookie: 'lang=en' } })).rewrite).toBe('/en/~/not-found')
     expect((await run('/vi/c/rentals', { host: 'www.eno.forum', app: 'https://www.eno.forum', headers: { cookie: 'lang=en' } })).rewrite).toBe('/en/~/not-found')

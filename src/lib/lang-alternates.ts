@@ -1,8 +1,11 @@
 import type { Metadata } from 'next'
-import { hasViTwin, viTwinPath, VI_PILOT, type ViPilot } from '@/lib/lang-pinned'
+import { alternateSet, folderPath, hasFolderTwin, liveFolderOf, viTwinPath, VI_PILOT, type ViPilot } from '@/lib/lang-pinned'
 
-/** The reciprocal hreflang set every page with a `/vi` twin declares — one code for Vietnamese site-wide (`vi-VN`). */
-export type HreflangSet = Record<'en' | 'vi-VN' | 'x-default', string>
+/**
+ * The reciprocal hreflang set every page with a `/vi` twin declares — one code for Vietnamese site-wide (`vi-VN`), plus one per
+ * live language folder (lang-pinned.ts alternateSet, `hreflangOf`). Always `en`, `vi-VN` and `x-default`.
+ */
+export type HreflangSet = Record<'en' | 'vi-VN' | 'x-default', string> & Record<string, string>
 
 /**
  * Does a page's own `robots` keep it out of the index? `{ index: false }`, or a string naming `noindex` / `none`.
@@ -47,11 +50,15 @@ export function langAlternatesFor(
   origin = '',
   lists: ViPilot = VI_PILOT,
 ): { canonical: string; languages: HreflangSet } | null {
-  if (isNoindex(robots) || !hasViTwin(path, lists)) return null
+  if (isNoindex(robots)) return null
   const base = origin.replace(/\/+$/, '')
   // The root WITH its slash (Seobility, 2026-11-23: "https://eno.vn" was crawled as a link to a redirect). One URL either way.
   const at = (p: string) => (base ? `${base}${p}` : p)
-  const en = at(path)
-  const vi = at(viTwinPath(path))
-  return { canonical: lang === 'vi' ? vi : en, languages: { en, 'vi-VN': vi, 'x-default': en } }
+  const set = alternateSet(path, at, lists)
+  if (!set) return null
+  // A live folder's render is canonical at its folder (it is one of the set); a folder language without a copy of this path
+  // never renders it (the proxy 404s), so the English fallback below is not reached for one.
+  const folder = liveFolderOf(lang, lists)
+  const canonical = lang === 'vi' ? at(viTwinPath(path)) : folder && hasFolderTwin(path, lists) ? at(folderPath(folder, path)) : set.en
+  return { canonical, languages: set as HreflangSet }
 }

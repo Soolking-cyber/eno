@@ -41,8 +41,8 @@ describe('/c/<category>/<district> status contract', () => {
     const resolver = src.slice(src.indexOf('async function resolve('))
     expect(resolver).toMatch(/if \(!data\) notFound\(\)/)
     // …in the reader's language: `/vi/c/<cat>/<alias>` 308s to its /vi twin (phase-1 /vi families, critic #5).
-    expect(resolver).toMatch(/permanentRedirect\(localizedHref\(`\/c\/\$\{data\.cat\.slug\}\/\$\{canonical\}`, pageLang\(lang\)\)\)/)
-    expect(src).toMatch(/generateMetadata\(\{ params \}: Props\)[^{]*\{\s*const \{[^}]*\} = await resolve\(params\)/)
+    expect(resolver).toMatch(/permanentRedirect\(localizedHref\(`\/c\/\$\{data\.cat\.slug\}\/\$\{canonical\}`, lang\)\)/)
+    expect(src).toMatch(/baseMetadata\(\{ params \}: Props\)[^{]*\{\s*const \{[^}]*\} = await resolve\(params\)/)
     expect(src).toMatch(/CategoryDistrictPage\(\{ params \}: Props\)[^{]*\{\s*const \{[^}]*\} = await resolve\(params\)/)
   })
 
@@ -81,7 +81,7 @@ describe('/c/<category>/<district> status contract', () => {
 
   it('applies the indexing floor to its own count, in generateMetadata, and regenerates at least daily', () => {
     const src = readFileSync(join(APP, 'c/[category]/[district]/page.tsx'), 'utf8')
-    const meta = src.slice(src.indexOf('export async function generateMetadata('), src.indexOf('export default async function'))
+    const meta = src.slice(src.indexOf('async function baseMetadata('), src.indexOf('export default async function'))
     // …and a retired shelf's district page whatever its count (second-hand focus, src/lib/retired-categories.ts).
     expect(meta).toMatch(/\.\.\.\(data\.noindex \|\| isRetiredNavCategory\(data\.cat\.slug\) \? \{ robots: \{ index: false, follow: true \} \} : \{\}\)/)
     expect(src).toMatch(/live: total,\s*floor: MIN_INDEXABLE_LISTINGS,/)

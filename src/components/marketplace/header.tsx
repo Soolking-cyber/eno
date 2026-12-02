@@ -131,7 +131,7 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
   // shop (src/proxy.ts), while the plain `/?…` is that shop's own explorer, in the reader's language — what
   // a search there always opened (lang-pinned.ts hereVariant). Asked at click time only, so SSR and
   // hydration never see the host.
-  const navVariant = () => hereVariant(variant)
+  const navVariant = () => hereVariant(lang)
   const { user, openSignIn } = useAuth()
   // The saved count for the desktop heart (NAV-7) — the device's list or a signed-in account's, 0 until it hydrates (client-only).
   const savedCount = useFavoriteCount()
@@ -865,7 +865,7 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
         <Link
           // The `/vi` pilot (SEO wave B, V3b): a Vietnamese page's logo goes to `/vi` once `/` is piloted —
           // the identity while the pilot is off (lang-pinned.ts localizedHref).
-          href={localizedHref('/', variantOfLanguage(lang))}
+          href={localizedHref('/', lang)}
           prefetch={false}
           data-header-logo=""
           onClick={() => window.dispatchEvent(new CustomEvent('eno:reset-home'))}
@@ -942,7 +942,7 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
             // A Vietnamese page submits to the `/vi` twin, not the English-pinned `/` (A1-LANG, field-01).
             // ⚠️ The server's variant, because this attribute is in the cached HTML; it is only ever used
             // BEFORE hydration — after it, onSubmit routes through submitSearch, which knows a shop's host.
-            action={localizedHref('/', variant)}
+            action={localizedHref('/', lang)}
             method="get"
             // ⚠️ THE QUERY COMES FROM THE FIELD, NOT FROM REACT STATE, and that is a correctness
             // fix rather than a style choice. There is a window during hydration where the handler

@@ -21,7 +21,6 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { STROKE_MARK } from '@/lib/icon-tokens'
 import { formatInteger, moneyLocale } from '@/lib/vnd'
 import { localizedHref } from '@/lib/lang-pinned'
-import { variantOfLanguage } from '@/lib/lang-variant'
 import { inAvailabilityReview } from '@/lib/stale'
 
 // localStorage marker so the daily review only auto-shows once per day per user.
@@ -58,7 +57,7 @@ export function AvailabilityClient() {
   )
 
   useEffect(() => {
-    if (!loading && !user) router.replace(localizedHref('/', variantOfLanguage(lang)))
+    if (!loading && !user) router.replace(localizedHref('/', lang))
   }, [user, loading, router])
 
   const markDone = useCallback(() => {

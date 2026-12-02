@@ -6,8 +6,8 @@ import { classroomRedirectUrl, isClassroomHost } from '@/lib/classroom/host'
 import { docsHostRedirectUrl, docsHostServesInPlace, isDocsHost } from '@/lib/docs-host'
 import { IS_SERVICES } from '@/lib/edition'
 import { storefrontBaseHost, storefrontHandleFromHost, storefrontLabelUrl, underscoreHost } from '@/lib/storefront-host'
-import { LANG_COOKIE, langVariantFor, type LangVariant } from '@/lib/lang-variant'
-import { pinnedRoute } from '@/lib/lang-pinned'
+import { LANG_COOKIE, langVariantFor } from '@/lib/lang-variant'
+import { pinnedRoute, type RenderLang } from '@/lib/lang-pinned'
 import { IOS_APP_UNAVAILABLE } from '@/lib/ios-hide-visa'
 import { iosHideKycRefusesApi, iosHideVisaRefusesApi } from '@/lib/ios-hide-visa-api'
 import { linkJunkFreePath } from '@/lib/link-junk'
@@ -287,7 +287,12 @@ function isApi(pathname: string): boolean {
   return pathname === '/api' || pathname.startsWith('/api/')
 }
 
-function rewriteToLang(req: NextRequest, lang: LangVariant, pathname: string): NextResponse {
+/**
+ * `lang` is the language the page renders in: the negotiated variant, a pinned page's, or a live language folder's
+ * (lang-pinned.ts LIVE_FOLDERS — `/ko/c/rentals` renders at `/ko/c/rentals` with `Content-Language: ko`, and the edge Worker
+ * keys it by its folder).
+ */
+function rewriteToLang(req: NextRequest, lang: RenderLang, pathname: string): NextResponse {
   const url = req.nextUrl.clone()
   const target = INTERNAL_PREFIX.test(pathname) ? NOT_FOUND_PATH : pathname
   url.pathname = `/${lang}${target === '/' ? '' : target}`

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { folderMetadata } from '@/lib/folder-metadata'
 import Link from 'next/link'
 import { pageShare } from '@/lib/site-identity'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
@@ -52,7 +53,12 @@ const METADATA: Metadata = {
  * one says `/vi/schools`, with reciprocal hreflang; null (eno.forum) keeps METADATA as it was. The title is bilingual
  * and the share card (og:url included) the same on both variants.
  */
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+/** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
+export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
+  return folderMetadata((await props.params).lang, await baseMetadata(props))
+}
+
+async function baseMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
   const twin = langAlternatesFor(PATH, lang, METADATA.robots)
   if (!twin) return METADATA

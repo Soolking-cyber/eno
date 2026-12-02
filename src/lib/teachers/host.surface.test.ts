@@ -39,7 +39,7 @@ describe('teacherSurfaceHref', () => {
    */
   it('⛔ eno.forum: a Vietnamese reader\'s teacher links are eno.vn\'s too — localizedHref never makes a forum /vi path', async () => {
     const { localizedHref, VI_PILOT } = await import('@/lib/lang-pinned')
-    expect(VI_PILOT).toEqual({ live: [], retired: [], families: [], retiredFamilies: [] })
+    expect(VI_PILOT).toEqual({ live: [], retired: [], families: [], retiredFamilies: [], folders: [] })
     for (const href of TEACHER_HREFS) {
       expect(localizedHref(href, 'vi'), href).toBe(href)
       expect(teacherSurfaceHref(localizedHref(href, 'vi')), href).toBe(`https://eno.vn${href}`)

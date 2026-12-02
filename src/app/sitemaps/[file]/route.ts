@@ -1,6 +1,7 @@
 import { parseListingSitemapFile, urlsetXml, xmlResponse } from '@/lib/sitemap'
 import { NextResponse } from 'next/server'
 import { listingSitemapEntries } from './build'
+import { buildFolderSitemap, folderSitemapFile } from './folder'
 
 /**
  * /sitemaps/listings-<k>.xml — the k-th slice of the submitted listings (src/lib/sitemap.ts).
@@ -26,6 +27,16 @@ export async function generateStaticParams() {
 
 export async function GET(_req: Request, { params }: { params: Promise<{ file: string }> }) {
   const { file } = await params
+  // A live language folder's own sitemap (./folder.ts). None while no folder is live: `ko.xml` 404s as before.
+  const folder = folderSitemapFile(file)
+  if (folder) {
+    try {
+      return xmlResponse(await buildFolderSitemap(folder))
+    } catch (error) {
+      console.error(`Failed to generate sitemaps/${file} (the last good copy stays served):`, error)
+      throw error
+    }
+  }
   const k = parseListingSitemapFile(file)
   if (k === null) return new NextResponse('Not Found', { status: 404 })
   try {

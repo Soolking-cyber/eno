@@ -43,7 +43,6 @@ import { takesOffers, postableSubcategoriesFor, isPostableSubcategory, isPostabl
 import { CONDITION_CHOICES } from '@/lib/listing-condition'
 import { IS_MARKETPLACE } from '@/lib/edition'
 import { localizedHref } from '@/lib/lang-pinned'
-import { variantOfLanguage } from '@/lib/lang-variant'
 import { RangeSpecInput } from './range-spec-input'
 import { usePostMedia } from '@/hooks/use-post-media'
 import { parsePhotoRefusalDetail, type PhotoRefusal } from '@/lib/upload-client'
@@ -1974,7 +1973,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
               already autosaved to localStorage, so a soft nav loses nothing.
               ⛔ A VIETNAMESE SELLER EXITS TO `/vi` (nav audit N6b): the plain `/` is the English-pinned pilot
               path (lang-pinned.ts), so `href="/"` dropped them on the English home. */}
-          <Link href={localizedHref('/', variantOfLanguage(lang))} onClick={dropPublishIntent} className="relative inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-accent-foreground transition-colors cursor-pointer tap-44 post-bar:size-11 post-bar:justify-center post-bar:rounded-full post-bar:text-foreground post-bar:active:bg-tint">
+          <Link href={localizedHref('/', lang)} onClick={dropPublishIntent} className="relative inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-accent-foreground transition-colors cursor-pointer tap-44 post-bar:size-11 post-bar:justify-center post-bar:rounded-full post-bar:text-foreground post-bar:active:bg-tint">
             <ChevronLeft className="h-4 w-4 post-bar:hidden" />
             {/* ⛔ THE BARE ✕ THE OWNER SAW ON THE STILLS (cook r12 post-r12c), NOT `X`: `X` is the ringed close-circle every
                 dialog and sheet draws. `XBare` is Solar's own bar crossed at ±45° through the icon pipeline

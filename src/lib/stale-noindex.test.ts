@@ -217,7 +217,7 @@ describe('a district page under the floor of 10', () => {
  */
 describe('the category and district pages read it', () => {
   const APP = join(process.cwd(), 'src/app/[lang]/c/[category]')
-  const metadataOf = (src: string) => src.slice(src.indexOf('export async function generateMetadata('), src.indexOf('export default async function'))
+  const metadataOf = (src: string) => src.slice(src.indexOf('async function baseMetadata('), src.indexOf('export default async function'))
 
   it('/c/<slug>: its live count against one listing, over the whole category', () => {
     const meta = metadataOf(readFileSync(join(APP, '(index)/page.tsx'), 'utf8'))

@@ -821,7 +821,8 @@ export async function warmTranslations(texts: string[], langs: Lang[] = EAGER_WA
  * client renders the visitor's language SYNCHRONOUSLY — no flash, no per-request translate,
  * and no per-language cache variants (the page stays a single ISR entry). One indexed read.
  */
-export async function cachedTranslations(texts: string[], opts: { langs?: readonly string[] } = {}): Promise<Record<string, Record<string, string>>> {
+// `strict`: a database error rejects instead of answering {} (a language folder's UI dictionary must not cache English: ui-dict.server.ts).
+export async function cachedTranslations(texts: string[], opts: { langs?: readonly string[]; strict?: boolean } = {}): Promise<Record<string, Record<string, string>>> {
   const clean = Array.from(new Set(texts.filter((t) => t && t.trim().length > 0)))
   if (clean.length === 0) return {}
   const byHashSource = new Map(clean.map((t) => [hash(t), t]))
@@ -829,7 +830,7 @@ export async function cachedTranslations(texts: string[], opts: { langs?: readon
     // `langs`: only these targets (PAGE_EMBED_LANGS on a page render — the rest are not read, let alone shipped).
     where: { hash: { in: [...byHashSource.keys()] }, ...(opts.langs ? { target: { in: [...opts.langs] } } : {}) },
     select: { hash: true, target: true, value: true },
-  }).catch(() => [])
+  }).catch((e: unknown) => { if (opts.strict) throw e; return [] })
   const out: Record<string, Record<string, string>> = {}
   for (const r of rows) {
     const src = byHashSource.get(r.hash)

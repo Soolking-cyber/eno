@@ -1,4 +1,5 @@
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
+import { folderMetadata, pageTitleLang } from '@/lib/folder-metadata'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { PLACES_KIND_PARAM, RENTAL_PLACES } from '@/lib/rental-places'
 import { HOME_RENTAL_SUBCATS, HOMES_ONLY_PARAM } from '@/lib/rental-homes'
@@ -117,7 +118,12 @@ export async function generateStaticParams() {
  */
 // The loader moved to ../load-category so `../layout.tsx` shares the same cache() memo — see there.
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+/** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
+export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
+  return folderMetadata((await props.params).lang, await baseMetadata(props))
+}
+
+async function baseMetadata({ params }: Props): Promise<Metadata> {
   const { lang, category } = await params
   const loaded = await loadCategory(category)
   // ⚠️ THIS notFound() DOES NOT MAKE THE 404 BY ITSELF — trust the code and the test, not the prose;
@@ -179,7 +185,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
    * the window, retired shelf — `meta.robots`, the one this head emits) and on eno.forum: then the head is exactly V2's,
    * the plain canonical and no hreflang.
    */
-  const twin = langAlternatesFor(`/c/${cat.slug}`, pageLang(lang), meta.robots, hostUrl)
+  const twin = langAlternatesFor(`/c/${cat.slug}`, lang, meta.robots, hostUrl)
   const url = twin?.canonical ?? `${hostUrl}/c/${cat.slug}`
   return {
     ...meta,
@@ -289,7 +295,7 @@ export default async function CategoryPage({ params }: Props) {
   // Reorder THEN slice (the window's fallback paths hand back a plain top-N nobody interleaved).
   // ⚡ PAYLOAD (speed plan item 8): /vi embeds no titleI18n (vi renders from titleVi); /en embeds only `en`
   // (translate.ts PAGE_EMBED_LANGS, owner 2026-11-25); MT readers translate client-side. Same as the home + district feeds.
-  const listings = await localizeListingTitles(diversifyBySeller(raw, { sharedSeats }).slice(0, PAGE_SIZE).map(serializeListingCard), lang === 'vi' ? 'vi' : undefined)
+  const listings = await localizeListingTitles(diversifyBySeller(raw, { sharedSeats }).slice(0, PAGE_SIZE).map(serializeListingCard), pageTitleLang(lang))
   /**
    * ⛔ /c/teachers: EVERY LIVE PROFILE THE GRID DOES NOT SHOW, AS A PLAIN LINK UNDER IT (SEO plan §3(a) item 12;
    * teacher-links.tsx has the three designs and why this one). Show-more is a button, and crawlers do not click
@@ -338,7 +344,7 @@ export default async function CategoryPage({ params }: Props) {
    * (Show-more, sort) is what honours it today.
    */
   const homesQuery: Record<string, string> = homes ? { [HOMES_ONLY_PARAM.key]: HOMES_ONLY_PARAM.value } : {}
-  const explorerHref = localizedHref(`/?${new URLSearchParams({ category: cat.slug, ...homesQuery }).toString()}`, pageLang(lang))
+  const explorerHref = localizedHref(`/?${new URLSearchParams({ category: cat.slug, ...homesQuery }).toString()}`, lang)
   /**
    * The Filters button under the grid only where the grid does not hold the whole scope, or where no sort strip carries
    * Filters (2026-11-07 audit). Under a grid that shows everything (3, 7, 9 cards) the strip's own Filters chip is a screen
@@ -358,14 +364,14 @@ export default async function CategoryPage({ params }: Props) {
    */
   const goods = isGoodsCategory(cat.slug)
   // N8: the teaching cross-links, in the page's language (localizedHref — the `/vi` twin on a Vietnamese page).
-  const teachingJobsHref = localizedHref(`/?${new URLSearchParams(TEACHING_JOBS).toString()}`, pageLang(lang))
+  const teachingJobsHref = localizedHref(`/?${new URLSearchParams(TEACHING_JOBS).toString()}`, lang)
   // On eno.forum the sign-up form — like every teacher page, the "Other categories" chip to /c/teachers included — is
   // eno.vn's, linked directly rather than through the forum's 308 (teacherSurfaceHref, src/lib/teachers/surface.ts); on
   // eno.vn every href is exactly what it was.
-  const teacherJoinHref = teacherSurfaceHref(localizedHref('/teachers/join', pageLang(lang)))
+  const teacherJoinHref = teacherSurfaceHref(localizedHref('/teachers/join', lang))
   // The post form with THIS category already picked (the wizard preselects a postable `?category=` when there is no
   // draft to resume) — /c/services' "Post your service" line and every empty page's "Post a listing".
-  const postHereHref = localizedHref(`/post?${new URLSearchParams({ category: cat.slug }).toString()}`, pageLang(lang))
+  const postHereHref = localizedHref(`/post?${new URLSearchParams({ category: cat.slug }).toString()}`, lang)
   /**
    * ⛔ TEACHERS FIRST ON A PHONE (UI climb batch 91, 2026-11-14; blind A/B on live eno.vn, Opus +0.18/+0.18, GPT +0.23; owner
    * 2026-10-18 "products first on a phone's first screen", 2026-11-13 "only whats necessary"). /c/teachers serves the schools and
@@ -484,7 +490,7 @@ export default async function CategoryPage({ params }: Props) {
           {/* prefetch={false}: every chip in view was a district page request on every category view — two on a phone,
               up to 41 on a desktop row (speed plan item 7, measured on production 2026-10-16). */}
           {districts.map((d) => (
-            <Badge key={d.slug} size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}/${d.slug}`, pageLang(lang))} prefetch={false} />} className="relative shrink-0 whitespace-nowrap px-3.5 py-1.5 font-semibold text-body hover:bg-accent hover:text-accent-foreground">
+            <Badge key={d.slug} size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}/${d.slug}`, lang)} prefetch={false} />} className="relative shrink-0 whitespace-nowrap px-3.5 py-1.5 font-semibold text-body hover:bg-accent hover:text-accent-foreground">
               {/* English place names on English pages ("District 2", not "Quận 2"). */}
               <PlaceName en={d.label.en} vi={d.label.vi} />
               {/* The category after the place, for screen readers and crawlers: "Binh Thanh District" alone was one anchor for
@@ -579,7 +585,7 @@ export default async function CategoryPage({ params }: Props) {
                   <>
                     <CategoryMapChip slug={cat.slug} homesOnly={!!homes} lang={pageLang(lang)} className={STRIP_MAP_CHIP} glyphClassName="size-4.5" />
                     {districts.map((d) => (
-                      <Badge key={d.slug} size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}/${d.slug}`, pageLang(lang))} prefetch={false} />} className={STRIP_PLACE_CHIP}>
+                      <Badge key={d.slug} size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}/${d.slug}`, lang)} prefetch={false} />} className={STRIP_PLACE_CHIP}>
                         <PlaceName en={d.label.en} vi={d.label.vi} />
                         <span className="sr-only"> — <Bilingual en={cat.name} vi={cat.nameVi || cat.name} /></span>
                       </Badge>
@@ -604,7 +610,7 @@ export default async function CategoryPage({ params }: Props) {
           {/* /c/teachers on a phone: the teachers' two lines right after the grid (batch 91, above). `mt-6` collapses with
               the first line's own `mt-3`, so 24px under the grid. */}
           {teacherLines && <div className="mt-6 sm:hidden">{teacherLines}</div>}
-          {homes && <OtherRentalsLink n={homes.offices} href={localizedHref('/?category=rentals&subcategory=office-rental', pageLang(lang))} />}
+          {homes && <OtherRentalsLink n={homes.offices} href={localizedHref('/?category=rentals&subcategory=office-rental', lang)} />}
           {/* /c/jobs on a phone: centred, 24px under the list (owner-approved 2026-11-14, cook r06 jobs). */}
           {gridEndFilters && <div className={cn('mt-8', jobsPhoneHead && 'max-sm:mt-6 max-sm:flex max-sm:justify-center')}>
             {/* The strip's own Filters glyph at h-4, gap-1.5 on the BUTTON (asChild concatenates the child's className). */}
@@ -642,7 +648,7 @@ export default async function CategoryPage({ params }: Props) {
             <h2 className={cn('h-section text-foreground', goods && 'max-sm:[--text-section:var(--text-t-h2)]')}><Tr text="Other categories" /></h2>
             <div className={cn('mt-4 flex flex-wrap gap-2', goods && 'max-sm:mt-3')}>
               {otherCats.map((c) => (
-                <Badge key={c.slug} size="md" interactive render={<Link href={teacherSurfaceHref(localizedHref(`/c/${c.slug}`, pageLang(lang)))} />} className={OTHER_CATEGORY_CHIP}>
+                <Badge key={c.slug} size="md" interactive render={<Link href={teacherSurfaceHref(localizedHref(`/c/${c.slug}`, lang))} />} className={OTHER_CATEGORY_CHIP}>
                   <Bilingual en={c.name} vi={c.nameVi || c.name} />
                 </Badge>
               ))}
@@ -699,7 +705,7 @@ export default async function CategoryPage({ params }: Props) {
                   <span className="text-xs font-semibold text-ink-4"><Tr text="Explore other categories" /></span>
                   <div className="flex flex-wrap justify-center gap-2">
                     {otherCats.map((c) => (
-                      <Badge key={c.slug} size="md" interactive render={<Link href={teacherSurfaceHref(localizedHref(`/c/${c.slug}`, pageLang(lang)))} />} className={OTHER_CATEGORY_CHIP}>
+                      <Badge key={c.slug} size="md" interactive render={<Link href={teacherSurfaceHref(localizedHref(`/c/${c.slug}`, lang))} />} className={OTHER_CATEGORY_CHIP}>
                         <Bilingual en={c.name} vi={c.nameVi || c.name} />
                       </Badge>
                     ))}

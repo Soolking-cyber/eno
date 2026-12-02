@@ -53,6 +53,9 @@ const RESERVED = new Set([
   'developers', 'dispute', 'disputes', 'guide', 'help', 'listings', 'listing-images', 'messages', 'onboard', 'post', 'privacy',
   'prohibited', 'regulations', 'reports', 'returns', 'safety', 'saved', 'search', 'sellers',
   'register', 'signin', 'signup', 'sitemap', 'sitemaps', 'teachers', 'terms', 'trust',
+  // Language folders (src/lib/lang-pinned.ts, 2026-12-02): `eno.vn/<code>` is a language's home page once its folder is live.
+  // Only a three-letter code is handle-shaped (the rest are two letters or carry a hyphen); none was held on 2026-12-02.
+  'fil',
   // teacher.eno.vn is the teacher sign-up form (2026-09-30); a seller holding `teacher` would own that host.
   'teacher',
   // /oauth/authorize is "Sign in with eno" (2026-11-13): a shop holding `oauth` would sit beside the consent screen.

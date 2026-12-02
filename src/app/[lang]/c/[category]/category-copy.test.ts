@@ -442,7 +442,7 @@ describe('categoryMetadata in both languages (V2, CS-3)', () => {
   /** The wiring: the count the page's robots decision and its lede read (load-category.ts, one cache()'d call per render). */
   it('teachers: (index)/page.tsx hands categoryMetadata its live count (source contract)', () => {
     const src = readFileSync(join(process.cwd(), 'src/app/[lang]/c/[category]/(index)/page.tsx'), 'utf8')
-    const meta = src.slice(src.indexOf('export async function generateMetadata('), src.indexOf('export default async function'))
+    const meta = src.slice(src.indexOf('async function baseMetadata('), src.indexOf('export default async function'))
     expect(meta).toMatch(/const \{ cat, live \} = loaded\n/)
     expect(meta).toMatch(/categoryMetadata\(cat, live > 0 \? linkedTier\(await loadLinkedCount\(cat\.id\), live\) : 'none', SITE_NAME, pageLang\(lang\), live\)/)
   })
@@ -622,7 +622,7 @@ describe('crumbNames (V2-7, V2-11, V2-12)', () => {
     for (const f of ['(index)/layout.tsx', '[district]/page.tsx']) {
       const s = read(f)
       // The category index's crumb carries prefetch={false} since speed plan item 7 (2026-10-16).
-      expect(s, f).toMatch(/<BreadcrumbLink render=\{<Link href=\{localizedHref\('\/', lang\)\}(?: prefetch=\{false\})? \/>\} className="[^"]*">\{SITE_NAME\}<\/BreadcrumbLink>/)
+      expect(s, f).toMatch(/<BreadcrumbLink render=\{<Link href=\{localizedHref\('\/', (?:lang|seg)\)\}(?: prefetch=\{false\})? \/>\} className="[^"]*">\{SITE_NAME\}<\/BreadcrumbLink>/)
       expect(s, f).not.toContain('<Tr text="Home" />')
     }
     // Batch 64: the category index's trail is off below sm (CSS, never [hidden]); a district page keeps its own at every width.

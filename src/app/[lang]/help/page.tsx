@@ -1,4 +1,5 @@
 import { SITE_NAME } from '@/lib/edition'
+import { folderMetadata } from '@/lib/folder-metadata'
 import type { Metadata } from 'next'
 import { cookies, headers } from 'next/headers'
 import { withShare } from '@/lib/site-identity'
@@ -25,7 +26,12 @@ const METADATA: Metadata = withShare({
 // ⛔ So does the canonical (phase-1 /vi families, 2026-11-19 — src/lib/lang-alternates.ts): the Vietnamese variant says
 // `/vi/help`, with reciprocal hreflang; eno.forum keeps the plain canonical alone. The share card (og:url included)
 // stays the English one above on both variants.
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+/** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
+export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
+  return folderMetadata((await props.params).lang, await baseMetadata(props))
+}
+
+async function baseMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params
   // The Vietnamese variant's description in Vietnamese too (OpenSEO audit 2026-11-26: it repeated the English one).
   const meta = lang === 'vi'

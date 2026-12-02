@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { SlidersHorizontal } from '@/components/ui/icons'
 import { useLanguage } from '@/context/language-context'
 import { localizedHref } from '@/lib/lang-pinned'
-import { variantOfLanguage } from '@/lib/lang-variant'
 import { cn } from '@/lib/utils'
 
 /**
@@ -44,7 +43,7 @@ export function CategoryFiltersLink({ slug, query, className, glyphClassName = '
   for (const [k, v] of Object.entries(query ?? {})) if (v) params.set(k, v)
   return (
     <Link
-      href={localizedHref(`/?${params.toString()}`, variantOfLanguage(lang))}
+      href={localizedHref(`/?${params.toString()}`, lang)}
       rel="nofollow"
       prefetch={false}
       className={cn('relative tap-44 inline-flex items-center gap-1.5 whitespace-nowrap py-2.5 text-sm font-semibold text-accent-foreground hover:underline', className)}

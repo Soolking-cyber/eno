@@ -1,4 +1,5 @@
 import { IS_SERVICES } from '@/lib/edition'
+import { LANGS, type Language } from '@/lib/i18n/langs'
 import type { LangVariant } from '@/lib/lang-variant'
 
 /**
@@ -162,6 +163,55 @@ export const VI_TWIN_FAMILIES: readonly RegExp[] = [
 export const VI_RETIRED_FAMILIES: readonly RegExp[] = []
 
 /**
+ * ⛔ LANGUAGE FOLDERS (owner 2026-12-02: "indexing needs it so we can index it in all these languages fully"; step 1 of
+ * ~/eno-i18n-11-languages-plan-2026-12-01.md). `/<folder>` + a plain path with a `/vi` twin (`hasFolderTwin`: `hasViTwin`
+ * minus FOLDER_EXCLUDE) renders that page in a machine-translated language FOR EVERYONE, on the server, so a crawler reads
+ * the language — at the internal `[lang]` = the Language code: `/ko/c/rentals` → `[lang]=ko`, `/zh-hans/c/rentals` →
+ * `[lang]=zh-Hans`. The folder is the code in lower case (folderOf). Like `/vi`: path-based only, never a redirect from a
+ * cookie or Accept-Language, and a plain URL keeps negotiating en|vi (a `ko` cookie still gets English plus the client swap).
+ * ⛔ LIVE_FOLDERS IS THE SWITCH. Empty, nothing changes anywhere: `/ko…` 404s as before, no head names a folder, no sitemap
+ * lists one. A language's week adds its code here AND to the edge Worker's FOLDERS (infra/cloudflare/eno-html-edge-cache.js —
+ * edge-worker.test.ts holds them equal; deploy the Worker first), then its sitemap goes to Search Console.
+ * ⛔ NEVER REMOVE A CODE THAT WAS LIVE: its URLs may be indexed. Withdrawing one needs a retired list that 308s to the plain
+ * path (as VI_RETIRED_PATHS) — not built until it is needed.
+ * A LANGUAGE'S FOLDER WEEK, IN ORDER: (1) warm its pages' heads — the English titles and descriptions of the folder pages
+ * (src/lib/folder-metadata.ts reads them from `Translation`); (2) preview with the code added here and measure how much of
+ * each folder page's text is in the language (server-component text that branches `lang === 'vi' ? vi : en` stays English);
+ * (3) add the code here AND to the Worker's FOLDERS, deploy the Worker, then the app; (4) submit /sitemaps/<folder>.xml in
+ * Search Console. A staged language (langs.ts STAGED_LANGUAGES) goes live as a Language first.
+ * ⚠️ eno.vn ONLY (viPilotFor): the forum never pilots.
+ */
+export type FolderLang = Exclude<Language, 'en' | 'vi'>
+export const FOLDER_LANGS: readonly FolderLang[] = LANGS.filter((l): l is FolderLang => l !== 'en' && l !== 'vi')
+export const LIVE_FOLDERS: readonly FolderLang[] = []
+
+/**
+ * ⛔ TWIN FAMILIES THAT GET NO FOLDER YET: their body is AUTHORED in English and Vietnamese (the rent tools, the tools Reach
+ * writes, the rent index, the coffee price list — `<Bilingual>` / spec text, not tr()), so under a folder they would render
+ * English prose in translated chrome — a thin copy of the English page. Their content step (guides and tools, plan step 3)
+ * takes each out of here. lang-pinned.test.ts holds every entry to a real family.
+ */
+export const FOLDER_EXCLUDE: readonly RegExp[] = [
+  /^\/hcmc-rent-index$/,
+  /^\/(?:rent-affordability-calculator|move-in-cost-calculator|rental-cost-comparison|vietnamese-price-converter)$/,
+  /^\/tools(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?$/,
+  /^\/robusta-coffee-price-vietnam$/,
+]
+
+/** A folder as a URL segment: the code in lower case. It is both the public folder and the internal `[lang]` value. */
+export type FolderSeg = Lowercase<FolderLang>
+
+/** The folder of a language: its code in lower case (`zh-Hans` → `zh-hans`). */
+export function folderOf(lang: FolderLang): FolderSeg {
+  return lang.toLowerCase() as FolderSeg
+}
+
+/** A folder language's copy of a plain path: `/` → `/ko`, `/c/x` → `/ko/c/x`. Pure string work — ask `hasFolderTwin` first. */
+export function folderPath(lang: FolderLang, plain: string): string {
+  return plain === '/' ? `/${folderOf(lang)}` : `/${folderOf(lang)}${plain}`
+}
+
+/**
  * The lists, passed as a parameter so the pure functions can be tested on, off and retired. `families` /
  * `retiredFamilies` are optional: a `{live, retired}` value is the pilot alone, as before phase 1.
  */
@@ -170,6 +220,8 @@ export type ViPilot = {
   readonly retired: readonly string[]
   readonly families?: readonly RegExp[]
   readonly retiredFamilies?: readonly RegExp[]
+  /** The live language folders (LIVE_FOLDERS); absent or empty = none. */
+  readonly folders?: readonly FolderLang[]
 }
 
 /**
@@ -182,15 +234,18 @@ export function viPilotFor(
   retired: readonly string[],
   families: readonly RegExp[] = [],
   retiredFamilies: readonly RegExp[] = [],
+  folders: readonly FolderLang[] = [],
 ): ViPilot {
-  return isServices ? { live: [], retired: [], families: [], retiredFamilies: [] } : { live, retired, families, retiredFamilies }
+  return isServices
+    ? { live: [], retired: [], families: [], retiredFamilies: [], folders: [] }
+    : { live, retired, families, retiredFamilies, folders }
 }
 /**
  * The marketplace's lists whatever edition this build is. ⚠️ FOR TESTS: vitest runs as the services edition
  * (vitest.config.ts), where `VI_PILOT` is empty — pass this to see what eno.vn does.
  */
-export const VI_PILOT_MARKETPLACE: ViPilot = viPilotFor(false, VI_PREFIX_PATHS, VI_RETIRED_PATHS, VI_TWIN_FAMILIES, VI_RETIRED_FAMILIES)
-export const VI_PILOT: ViPilot = viPilotFor(IS_SERVICES, VI_PREFIX_PATHS, VI_RETIRED_PATHS, VI_TWIN_FAMILIES, VI_RETIRED_FAMILIES)
+export const VI_PILOT_MARKETPLACE: ViPilot = viPilotFor(false, VI_PREFIX_PATHS, VI_RETIRED_PATHS, VI_TWIN_FAMILIES, VI_RETIRED_FAMILIES, LIVE_FOLDERS)
+export const VI_PILOT: ViPilot = viPilotFor(IS_SERVICES, VI_PREFIX_PATHS, VI_RETIRED_PATHS, VI_TWIN_FAMILIES, VI_RETIRED_FAMILIES, LIVE_FOLDERS)
 
 const matches = (path: string, patterns: readonly RegExp[] | undefined) => !!patterns?.some((re) => re.test(path))
 
@@ -202,6 +257,75 @@ const matches = (path: string, patterns: readonly RegExp[] | undefined) => !!pat
  */
 export function hasViTwin(pathname: string, lists: ViPilot = VI_PILOT): boolean {
   return lists.live.includes(pathname) || matches(pathname, lists.families)
+}
+
+/**
+ * ⛔ DOES THIS PUBLIC PLAIN PATH HAVE LANGUAGE FOLDERS? A `/vi` twin (`hasViTwin`) outside FOLDER_EXCLUDE, on a build with at
+ * least one live folder. Every live folder covers the same pages, so one answer holds for all of them.
+ */
+export function hasFolderTwin(pathname: string, lists: ViPilot = VI_PILOT): boolean {
+  return !!lists.folders?.length && hasViTwin(pathname, lists) && !matches(pathname, FOLDER_EXCLUDE)
+}
+
+/**
+ * What the `[lang]` segment holds — the language a page RENDERS in: a negotiated variant (en | vi) or a live folder
+ * (`ko`, `zh-hans`: lower case, the same string the public URL has, so a server render's usePathname and the browser's
+ * agree). languageOfSegment turns it into the Language for `<html lang>` and the provider.
+ */
+export type RenderLang = LangVariant | FolderSeg
+
+/**
+ * `/ko`, `/ko/c/x` of a LIVE folder → its language and the plain path (`/`, `/c/x`); anything else → null. Says nothing
+ * about whether the plain path has a folder copy (hasFolderTwin). Exact lower-case folder: `/KO/…` and `/zh-Hans/…` are not one.
+ */
+export function folderPrefixed(pathname: string, lists: ViPilot = VI_PILOT): { lang: FolderLang; plain: string } | null {
+  for (const lang of lists.folders ?? []) {
+    const f = `/${folderOf(lang)}`
+    if (pathname === f) return { lang, plain: '/' }
+    // `/ko/` is not `/ko` (exact, as for `/vi`): Next strips the slash before the proxy runs.
+    if (pathname.startsWith(`${f}/`) && pathname.length > f.length + 1) return { lang, plain: pathname.slice(f.length) }
+  }
+  return null
+}
+
+/**
+ * A language's `hreflang` value. Google takes ISO 639-1 codes, optionally with an ISO 15924 script ("zh-Hans", "zh-Hant") —
+ * "codes that aren't listed in those standards … aren't supported" (developers.google.com/search/docs/specialty/international/
+ * localized-versions, read 2026-12-02) — so Filipino, a three-letter code, is declared as `tl` while its folder stays `/fil`.
+ * Vietnamese keeps the `vi-VN` every twin page has declared since 2026-11-19.
+ */
+const HREFLANG_OVERRIDE: Readonly<Record<string, string>> = { vi: 'vi-VN', fil: 'tl' }
+export function hreflangOf(lang: string): string {
+  return Object.hasOwn(HREFLANG_OVERRIDE, lang) ? HREFLANG_OVERRIDE[lang] : lang
+}
+
+/**
+ * ⛔ THE ONE ALTERNATE SET OF A PLAIN PATH — what its head (lang-alternates.ts) and its sitemap entries (sitemap.ts) both
+ * declare, so they cannot disagree: `en` (the plain URL), `vi-VN` (the `/vi` twin), one entry per live folder when the path
+ * has folder copies, and `x-default` (the plain URL), in that order. Google: "Each language version must list itself as
+ * well as all other language versions" — every URL in the set renders this same set. `null` when the path has no twin.
+ * `at` makes a public path absolute (or leaves it root-relative). With no live folder it is exactly the old three entries.
+ */
+export function alternateSet(path: string, at: (p: string) => string, lists: ViPilot = VI_PILOT): Record<string, string> | null {
+  if (!hasViTwin(path, lists)) return null
+  const en = at(path)
+  const set: Record<string, string> = { en, 'vi-VN': at(viTwinPath(path)) }
+  if (hasFolderTwin(path, lists)) for (const lang of lists.folders ?? []) set[hreflangOf(lang)] = at(folderPath(lang, path))
+  set['x-default'] = en
+  return set
+}
+
+/**
+ * The live folder language `s` names — its Language code (a client's `lang`: `zh-Hans`) or its folder (a page's `[lang]`
+ * param: `zh-hans`) — or null.
+ */
+export function liveFolderOf(s: string, lists: ViPilot = VI_PILOT): FolderLang | null {
+  return (lists.folders ?? []).find((l) => l === s || folderOf(l) === s) ?? null
+}
+
+/** The Language a `[lang]` segment renders: a live folder's code (`zh-hans` → `zh-Hans`), else the variant itself. */
+export function languageOfSegment(seg: RenderLang, lists: ViPilot = VI_PILOT): Language {
+  return (lists.folders ?? []).find((l) => folderOf(l) === seg) ?? (seg === 'vi' ? 'vi' : 'en')
 }
 
 /** A `/vi…` twin that was withdrawn (rollback V-R): it 308s to the plain path. */
@@ -224,7 +348,7 @@ export function viTwinPath(pathname: string): string {
 const viTwin = viTwinPath
 
 /** What the proxy does with a path: render a fixed variant (at the internal path), 308, or negotiate (null). */
-export type PinnedRoute = { variant: LangVariant; internalPath: string } | { redirect: string }
+export type PinnedRoute = { variant: RenderLang; internalPath: string } | { redirect: string }
 
 /**
  * The fixed variant of a public path, with the internal path the proxy rewrites it to; a `{redirect}` for
@@ -245,6 +369,11 @@ export type PinnedRoute = { variant: LangVariant; internalPath: string } | { red
  */
 export function pinnedRoute(pathname: string, lists: ViPilot = VI_PILOT): PinnedRoute | null {
   if (!pathname.startsWith('/')) return null
+  // A live language folder: its language for everyone, at the plain path's own entry under that `[lang]`. A folder path
+  // without a folder copy → null, and the proxy renders it under the visitor's variant, where no route matches: a 404,
+  // exactly as before the folder existed (a non-twin `/vi…` 404s the same way).
+  const folder = folderPrefixed(pathname, lists)
+  if (folder) return hasFolderTwin(folder.plain, lists) ? { variant: folderOf(folder.lang), internalPath: folder.plain } : null
   const plain = viPrefixed(pathname)
   if (plain !== null) {
     if (hasViTwin(plain, lists)) return { variant: 'vi', internalPath: plain }
@@ -265,7 +394,7 @@ export function pinnedRoute(pathname: string, lists: ViPilot = VI_PILOT): Pinned
 }
 
 /** The variant a path is pinned to, or null (a negotiating path, or a pilot redirect). */
-export function pinnedVariant(pathname: string, lists: ViPilot = VI_PILOT): LangVariant | null {
+export function pinnedVariant(pathname: string, lists: ViPilot = VI_PILOT): RenderLang | null {
   const r = pinnedRoute(pathname, lists)
   return r && 'variant' in r ? r.variant : null
 }
@@ -277,6 +406,9 @@ export function pinnedVariant(pathname: string, lists: ViPilot = VI_PILOT): Lang
  * there to `viTwinPath` itself.
  */
 export function pinnedPair(pathname: string, lists: ViPilot = VI_PILOT): string | null {
+  // A folder page's other language is its plain path (language-context.tsx sends a pick to the exact URL: pathInLanguage).
+  const folder = folderPrefixed(pathname, lists)
+  if (folder) return hasFolderTwin(folder.plain, lists) ? folder.plain : null
   const plain = viPrefixed(pathname)
   if (plain !== null) return hasViTwin(plain, lists) ? plain : null
   if (lists.live.includes(pathname)) return viTwin(pathname)
@@ -297,6 +429,9 @@ export function pinnedPair(pathname: string, lists: ViPilot = VI_PILOT): string 
  */
 export function stripViPrefix<T extends string | null | undefined>(pathname: T, lists: ViPilot = VI_PILOT): T | string {
   if (!pathname) return pathname
+  // A live folder's page compares as its plain path too.
+  const folder = folderPrefixed(pathname, lists)
+  if (folder && hasFolderTwin(folder.plain, lists)) return folder.plain
   const plain = viPrefixed(pathname)
   return plain !== null && hasViTwin(plain, lists) ? plain : pathname
 }
@@ -310,10 +445,33 @@ export function stripViPrefix<T extends string | null | undefined>(pathname: T, 
  * ⛔ It never produces a `/vi` path that does not render (lang-pinned.test.ts).
  */
 export function localizedHref(href: string, variant: string, lists: ViPilot = VI_PILOT): string {
-  if (variant !== 'vi' || !href.startsWith('/') || href.startsWith('//')) return href
+  if (!href.startsWith('/') || href.startsWith('//')) return href
   const cut = href.search(/[?#]/)
   const path = cut === -1 ? href : href.slice(0, cut)
-  return hasViTwin(path, lists) ? viTwin(path) + (cut === -1 ? '' : href.slice(cut)) : href
+  const rest = cut === -1 ? '' : href.slice(cut)
+  // ⛔ A FOLDER PAGE LINKS INTO ITS OWN FOLDER where the target has a copy, so a reader — and Googlebot, which discovers the
+  // folder by these links — stays in the language; a target without one is the plain URL. `variant` is a page's `[lang]`
+  // or a reader's language, so a live folder's reader on a PLAIN page is sent into the folder too (its pages render their
+  // language on the server); every other reader's links are as before.
+  const folder = liveFolderOf(variant, lists)
+  if (folder) return hasFolderTwin(path, lists) ? folderPath(folder, path) + rest : href
+  if (variant !== 'vi') return href
+  return hasViTwin(path, lists) ? viTwin(path) + rest : href
+}
+
+/**
+ * The public URL of the page at `pathname` (a plain path, a `/vi` twin or a live folder page) in `lang`: the `/vi` twin, the
+ * live folder copy, or the plain path (English, and a language without a folder, which the plain URL serves through its
+ * cookie). Query and hash are the caller's. Used by the language picker on a folder page (language-context.tsx).
+ */
+export function pathInLanguage(pathname: string, lang: string, lists: ViPilot = VI_PILOT): string {
+  const folder = folderPrefixed(pathname, lists)
+  const vi = viPrefixed(pathname)
+  const plain = folder ? folder.plain : vi !== null && hasViTwin(vi, lists) ? vi : pathname
+  if (lang === 'vi') return hasViTwin(plain, lists) ? viTwin(plain) : plain
+  const target = liveFolderOf(lang, lists)
+  if (target && hasFolderTwin(plain, lists)) return folderPath(target, plain)
+  return plain
 }
 
 /**

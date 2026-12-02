@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { folderMetadata } from '@/lib/folder-metadata'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { pageShare, withinResult } from '@/lib/site-identity'
@@ -52,7 +53,12 @@ async function load(slug: string) {
 /** What the page has of its own — the one input to its index rule and its title (page-seo.ts). */
 const contentOf = (page: SchoolPage): SchoolPageContent => ({ reviews: page.reviews.length, jobs: page.jobs.length })
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+/** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
+export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
+  return folderMetadata((await props.params).lang, await baseMetadata(props))
+}
+
+async function baseMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params
   const page = await load(slug)
   if (!page) return { title: `Not found | ${SITE_NAME}`, robots: { index: false } }

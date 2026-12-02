@@ -1,5 +1,6 @@
 import { revalidatePath } from 'next/cache'
 import { LANG_VARIANTS } from './lang-variant'
+import { VI_PILOT, folderOf, hasFolderTwin } from './lang-pinned'
 
 /**
  * ⛔ PURGE A PUBLIC PATH IN EVERY LANGUAGE — `revalidatePath('/listings/x')` NO LONGER PURGES ANYTHING.
@@ -19,4 +20,8 @@ export function revalidatePublicPath(path: string, type?: 'page' | 'layout'): vo
     return
   }
   for (const lang of LANG_VARIANTS) revalidatePath(`/${lang}${path === '/' ? '' : path}`, type)
+  // ⛔ AND EVERY LIVE LANGUAGE FOLDER'S COPY (src/lib/lang-pinned.ts LIVE_FOLDERS): `/ko/c/rentals` is the ISR entry
+  // `/ko/c/rentals`, which neither variant's tag reaches. Only for a path that has folder copies (hasFolderTwin), which is
+  // the only kind a folder renders; none while no folder is live.
+  if (hasFolderTwin(path, VI_PILOT)) for (const lang of VI_PILOT.folders ?? []) revalidatePath(`/${folderOf(lang)}${path === '/' ? '' : path}`, type)
 }

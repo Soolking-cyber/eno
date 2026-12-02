@@ -5,7 +5,6 @@ import { useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/context/language-context'
 import { hereVariant, localizedHref } from '@/lib/lang-pinned'
-import { variantOfLanguage } from '@/lib/lang-variant'
 import { JOB_CARD_LIST, JobCardRowSkeleton } from './job-card-row-skeleton'
 import type { SerializedListingCard } from '@/lib/types'
 
@@ -46,7 +45,7 @@ export function JobRailRows({ listings, hideEmployerNamed }: {
   const open = useCallback((l: SerializedListingCard) => router.push(`/listings/${l.id}`), [router])
   const prefetch = useCallback((id: string) => router.prefetch(`/listings/${id}`), [router])
   /** The row's "Show on map" is a `sm:` control and these rows are phone-only; it still goes where the card's does. */
-  const locate = useCallback((id: string) => router.push(localizedHref(`/?focus=${id}`, hereVariant(variantOfLanguage(lang)))), [router, lang])
+  const locate = useCallback((id: string) => router.push(localizedHref(`/?focus=${id}`, hereVariant(lang))), [router, lang])
   return (
     <div data-job-rows="" className={JOB_RAIL_LIST}>
       {listings.slice(0, JOB_RAIL_ROWS).map((l, i) => (

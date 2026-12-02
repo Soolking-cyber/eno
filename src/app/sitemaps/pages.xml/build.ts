@@ -36,7 +36,8 @@ import { RENTAL_CITIES } from '@/lib/rental-cities'
 import { districtPageRows } from '@/lib/district-page-base'
 import { provinceWhere } from '@/lib/province-match'
 import { isIndexableCount } from '@/lib/index-floor'
-import { langUrlEntries, submittedListingWhere, urlsetXml, siteOrigin } from '@/lib/sitemap'
+import { langUrlEntries, sitemapViLists, submittedListingWhere, urlsetXml, siteOrigin } from '@/lib/sitemap'
+import { folderPath } from '@/lib/lang-pinned'
 import { RENT_TOOL_SLUGS } from '@/lib/rent-tools/registry'
 import { liveTools } from '@/lib/tools/content'
 import { storefrontCanonicals } from '@/lib/storefront'
@@ -408,6 +409,9 @@ export async function buildPagesSitemap(opts: { rentIndex: RentIndexMode }): Pro
    */
   // The root WITH its slash (Seobility, 2026-11-23: the bare origin is a redirect to it).
   urls.push(`  <url><loc>${hostUrl.replace(/\/+$/, '')}/</loc>${lm(siteLastmod)}</url>\n`)
+  // Each live language folder's home (src/lib/lang-pinned.ts LIVE_FOLDERS: `/ko`), one plain entry each like the root's — its
+  // head carries the alternates, and V-c keeps `/vi` out of the sitemap. None while no folder is live.
+  for (const lang of sitemapViLists().folders ?? []) urls.push(`  <url><loc>${hostUrl.replace(/\/+$/, '')}${folderPath(lang, '/')}</loc>${lm(siteLastmod)}</url>\n`)
 
   // Static info pages — no lastmod, deliberately (see the note at the top of this file).
   //

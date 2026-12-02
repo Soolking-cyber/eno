@@ -9,7 +9,6 @@ import { useFavorites, type SavedUnavailable } from '@/context/favorites-context
 import { useLanguage } from '@/context/language-context'
 import { useLocalized } from '@/components/marketplace/listing-content'
 import { localizedHref } from '@/lib/lang-pinned'
-import { variantOfLanguage } from '@/lib/lang-variant'
 import { categoryBrowsePath } from '@/lib/retired-categories'
 import { isListingImageUrl, isMockImageUrl } from '@/lib/listing-image'
 
@@ -46,7 +45,8 @@ export function SavedUnavailableSection({ items }: { items: SavedUnavailable[] }
 function UnavailableRow({ item }: { item: SavedUnavailable }) {
   const { tr, lang } = useLanguage()
   const { toggle } = useFavorites()
-  const variant = variantOfLanguage(lang)
+  // The reader's language: links follow a live language folder's reader into it (src/lib/lang-pinned.ts localizedHref).
+  const variant = lang
   const card = item.card
   const localized = useLocalized(card?.title ?? '', card?.titleVi ?? null, card?.titleI18n)
   const title = localized || tr('A saved listing', 'Một tin đã lưu')

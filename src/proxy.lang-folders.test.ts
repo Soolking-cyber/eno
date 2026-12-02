@@ -1,0 +1,59 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { VI_PILOT_MARKETPLACE, type ViPilot } from '@/lib/lang-pinned'
+
+/**
+ * ⛔ THE PROXY AND THE LANGUAGE FOLDERS (src/lib/lang-pinned.ts LIVE_FOLDERS). A live folder's page renders its language for
+ * everyone — cookie and Accept-Language play no part — at the internal `[lang]` = the folder; a folder path without a copy,
+ * or a folder that is not live, ends on the same 404 as before. The lists are injected (the shipped state has none live).
+ */
+const pilot = vi.hoisted(() => ({ lists: null as null | import('@/lib/lang-pinned').ViPilot }))
+vi.mock('@/lib/lang-pinned', async (importOriginal) => {
+  const real = await importOriginal<typeof import('@/lib/lang-pinned')>()
+  return { ...real, pinnedRoute: (p: string, l?: Parameters<typeof real.pinnedRoute>[1]) => real.pinnedRoute(p, l ?? pilot.lists ?? real.VI_PILOT_MARKETPLACE) }
+})
+afterEach(() => { vi.unstubAllEnvs(); pilot.lists = null })
+
+const run = async (path: string, headers: Record<string, string> = {}, host = 'eno.vn') => {
+  vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://eno.vn')
+  const { NextRequest } = await import('next/server')
+  const { proxy } = await import('./proxy')
+  const res = proxy(new NextRequest(`https://${host}${path}`, { headers: { host, ...headers } }))
+  const target = res.headers.get('x-middleware-rewrite')
+  return { status: res.status, rewrite: target ? new URL(target).pathname + new URL(target).search : null, contentLanguage: res.headers.get('content-language'), location: res.headers.get('location') }
+}
+
+const ON: ViPilot = { ...VI_PILOT_MARKETPLACE, folders: ['ko', 'zh-Hans'] }
+
+describe('language folders in the proxy', () => {
+  it('off (as shipped): `/ko/c/rentals` renders nothing new — the visitor\'s variant, where no route matches', async () => {
+    expect(await run('/ko/c/rentals', { cookie: 'lang=ko' })).toMatchObject({ rewrite: '/en/ko/c/rentals', contentLanguage: 'en' })
+    expect((await run('/ko', { 'accept-language': 'vi' })).rewrite).toBe('/vi/ko')
+  })
+
+  it('on: the folder\'s language for everyone, at the plain path, query kept', async () => {
+    pilot.lists = ON
+    const each: Record<string, string>[] = [{}, { cookie: 'lang=vi' }, { 'accept-language': 'en-US' }, { cookie: 'lang=fr', 'accept-language': 'vi' }]
+    for (const headers of each) {
+      expect(await run('/ko/c/rentals?sort=new', headers)).toMatchObject({ rewrite: '/ko/c/rentals?sort=new', contentLanguage: 'ko' })
+    }
+    expect(await run('/zh-hans')).toMatchObject({ rewrite: '/zh-hans', contentLanguage: 'zh-hans' })
+    expect((await run('/zh-hans/help/how-to-post')).rewrite).toBe('/zh-hans/help/how-to-post')
+  })
+
+  it('on: a path without a folder copy, a folder not live, or another spelling is not a folder page', async () => {
+    pilot.lists = ON
+    expect((await run('/ko/listings/abc', { cookie: 'lang=en' })).rewrite).toBe('/en/ko/listings/abc')
+    expect((await run('/ko/tools', { cookie: 'lang=en' })).rewrite).toBe('/en/ko/tools')
+    expect((await run('/ja/c/rentals', { cookie: 'lang=en' })).rewrite).toBe('/en/ja/c/rentals')
+    expect((await run('/zh-Hans/c/rentals', { cookie: 'lang=en' })).rewrite).toBe('/en/zh-Hans/c/rentals')
+    // Plain URLs keep negotiating: a Korean cookie is still the English variant (the client swaps it), never a redirect.
+    expect(await run('/c/rentals', { cookie: 'lang=ko' })).toMatchObject({ rewrite: '/en/c/rentals', status: 200, location: null })
+  })
+
+  it('on: a shop\'s host sends a folder page to the apex, like any page but its own `/`', async () => {
+    pilot.lists = ON
+    const r = await run('/ko/c/rentals', {}, 'apple.eno.vn')
+    expect(r.status).toBe(301)
+    expect(r.location).toBe('https://eno.vn/ko/c/rentals')
+  })
+})

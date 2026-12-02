@@ -190,15 +190,15 @@ describe('<LangPilotSwitch> (CS-3 V3b-4, V3b-5)', () => {
 describe('localizedHref at each link site (source contract)', () => {
   const src = (f: string) => readFileSync(join(process.cwd(), f), 'utf8')
   const SITES: [string, RegExp[]][] = [
-    ['src/components/marketplace/header.tsx', [/href=\{localizedHref\('\/', variantOfLanguage\(lang\)\)\}\s*prefetch=\{false\}\s*data-header-logo/]],
+    ['src/components/marketplace/header.tsx', [/href=\{localizedHref\('\/', lang\)\}\s*prefetch=\{false\}\s*data-header-logo/]],
     // The prefetch reads the (vi-stripped) pathname directly since 2026-11-29: at() waited for `mounted`, so the home prefetched itself.
-    ['src/components/marketplace/mobile-nav.tsx', [/<Link href=\{localizedHref\('\/', variantOfLanguage\(lang\)\)\} prefetch=\{pathname === '\/' \? false : undefined\}/]],
+    ['src/components/marketplace/mobile-nav.tsx', [/<Link href=\{localizedHref\('\/', lang\)\} prefetch=\{pathname === '\/' \? false : undefined\}/]],
     // Inside teacherSurfaceHref since 2026-10-20: on eno.forum "Find a teacher" is eno.vn's page (src/lib/teachers/surface.ts);
     // on eno.vn it hands back the localized href untouched (src/lib/teachers/host.surface.test.ts).
-    ['src/components/marketplace/footer.tsx', [/<a href=\{siteHref\(teacherSurfaceHref\(localizedHref\(`\/c\/\$\{cat\.slug\}`, variantOfLanguage\(lang\)\)\)\)\}/]],
+    ['src/components/marketplace/footer.tsx', [/<a href=\{siteHref\(teacherSurfaceHref\(localizedHref\(`\/c\/\$\{cat\.slug\}`, lang\)\)\)\}/]],
     // prefetch={false} since speed plan item 7 (the PDP crumbs' rule).
     ['src/app/[lang]/c/[category]/(index)/layout.tsx', [/<Link href=\{localizedHref\('\/', lang\)\} prefetch=\{false\} \/>/]],
-    ['src/app/[lang]/c/[category]/[district]/page.tsx', [/<Link href=\{localizedHref\('\/', lang\)\} \/>/, /<Link href=\{localizedHref\(`\/c\/\$\{cat\.slug\}`, lang\)\} \/>/, /<Link href=\{localizedHref\(`\/c\/\$\{cat\.slug\}`, lang\)\} className=/]],
+    ['src/app/[lang]/c/[category]/[district]/page.tsx', [/<Link href=\{localizedHref\('\/', seg\)\} \/>/, /<Link href=\{localizedHref\(`\/c\/\$\{cat\.slug\}`, seg\)\} \/>/, /<Link href=\{localizedHref\(`\/c\/\$\{cat\.slug\}`, seg\)\} className=/]],
     // The category crumb goes through categoryBrowsePath since 2026-10-03 (a retired shelf crumbs to the explorer).
     ['src/app/[lang]/listings/[id]/(pdp)/page.tsx', [/<Link href=\{localizedHref\('\/', pageVariant\)\}/, /<Link href=\{localizedHref\(categoryBrowsePath\(rawListing\.category\.slug\), pageVariant\)\}/]],
   ]
@@ -208,11 +208,11 @@ describe('localizedHref at each link site (source contract)', () => {
   })
   it('the sibling-category badges on the category page, both of them', () => {
     // Inside teacherSurfaceHref, like the footer's (the chip to /c/teachers is eno.vn's page on eno.forum).
-    expect(src('src/app/[lang]/c/[category]/(index)/page.tsx').match(/render=\{<Link href=\{teacherSurfaceHref\(localizedHref\(`\/c\/\$\{c\.slug\}`, pageLang\(lang\)\)\)\} \/>\}/g)).toHaveLength(2)
+    expect(src('src/app/[lang]/c/[category]/(index)/page.tsx').match(/render=\{<Link href=\{teacherSurfaceHref\(localizedHref\(`\/c\/\$\{c\.slug\}`, lang\)\)\} \/>\}/g)).toHaveLength(2)
   })
   it('the category head takes the twin alternates (langAlternatesFor is null off the lists, on a noindex page, and on eno.forum)', () => {
     const s = src('src/app/[lang]/c/[category]/(index)/page.tsx')
-    expect(s).toMatch(/const twin = langAlternatesFor\(`\/c\/\$\{cat\.slug\}`, pageLang\(lang\), meta\.robots, hostUrl\)/)
+    expect(s).toMatch(/const twin = langAlternatesFor\(`\/c\/\$\{cat\.slug\}`, lang, meta\.robots, hostUrl\)/)
     expect(s).toMatch(/const url = twin\?\.canonical \?\? `\$\{hostUrl\}\/c\/\$\{cat\.slug\}`/)
     expect(s).toMatch(/alternates: twin \?\? \{ canonical: url \}/)
     expect(s).toMatch(/pageShare\(\{ title, description, url \}\)/)
@@ -223,7 +223,7 @@ describe('localizedHref at each link site (source contract)', () => {
     expect(src('src/app/[lang]/c/[category]/[district]/page.tsx').match(chip)).toHaveLength(2)
   })
   it('district chips keep the reader\'s language: on /vi they link the /vi twin (phase-1 families, 2026-11-19)', () => {
-    expect(src('src/app/[lang]/c/[category]/[district]/page.tsx')).toMatch(/<Link href=\{localizedHref\(`\/c\/\$\{cat\.slug\}\/\$\{d\.slug\}`, pageLang\(lang\)\)\} prefetch=\{false\} \/>/)
+    expect(src('src/app/[lang]/c/[category]/[district]/page.tsx')).toMatch(/<Link href=\{localizedHref\(`\/c\/\$\{cat\.slug\}\/\$\{d\.slug\}`, seg\)\} prefetch=\{false\} \/>/)
   })
 })
 

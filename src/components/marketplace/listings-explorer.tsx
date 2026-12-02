@@ -64,7 +64,7 @@ import { clearPlaceForTypedDistrict, queryAfterAreaPick } from './explorer-place
 import { warmListing } from '@/lib/warm-listing'
 import { isFocusVisible } from '@/lib/focus-visible'
 import { applyFilterParams, CAT_ROW_ATTR, FOLD_ATTR, isSeededFeed, LANES_OFF_ATTR, readExplorerUrl, recentSearchTerms, RECENTS_ATTR, type ExplorerSort, type ExplorerView, type FilterHrefParam } from '@/lib/explorer-url'
-import { publicPathname, variantOfLanguage } from '@/lib/lang-variant'
+import { publicPathname } from '@/lib/lang-variant'
 import { localizedHref } from '@/lib/lang-pinned'
 import { handBackAfterLeaving, holdScrollRestoration, pinnedChromeBottom, releaseScrollRestoration, runRestore } from './feed-restore'
 import { ENTRY_KEY, OVERLAY_KEY, VIEW_KEY, currentHistoryState, hasUserActivation, liveOverlayOnTop, newHistoryKey, popIsLayerClose, stripOverlayEntry, viewStamp, whenLayerPopSettles } from '@/lib/back-to-close'
@@ -1053,7 +1053,7 @@ export function ListingsExplorer({
    * The server variant and the first client render
    * agree (the provider starts at the variant the server rendered), so the href hydrates as rendered.
    */
-  const tileVariant = sellerId ? 'en' : variantOfLanguage(lang)
+  const tileVariant = sellerId ? 'en' : lang
   // Subcategory, brand and model chips link the same way (owner, 2026-11-07: "Open link in new tab" on a chip): the path
   // down the ladder they stand for, each step only when given — the explorer reads every one back (explorer-url.ts).
   const tileHref = useCallback((param: FilterHrefParam | null) => {

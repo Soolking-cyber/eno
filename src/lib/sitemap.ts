@@ -2,7 +2,7 @@ import { Prisma } from '@/generated/prisma/client'
 import { db } from '@/lib/db'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { IS_SERVICES } from '@/lib/edition'
-import { VI_PILOT_MARKETPLACE, hasViTwin, viPilotFor, viTwinPath, type ViPilot } from '@/lib/lang-pinned'
+import { VI_PILOT_MARKETPLACE, alternateSet, viPilotFor, type ViPilot } from '@/lib/lang-pinned'
 import { teacherSitemapScope } from '@/lib/teachers/search-index'
 import { MIN_IMPORT_DESCRIPTION_CHARS } from '@/lib/thin-import'
 import { DUPLICATE_IMPORT_SQL } from '@/lib/duplicate-import'
@@ -184,14 +184,11 @@ export function sitemapViLists(): ViPilot {
  */
 export function langUrlEntries(origin: string, path: string, lastmod = '', lists: ViPilot = sitemapViLists()): string[] {
   const at = (p: string) => (p === '/' ? origin : `${origin}${p}`)
-  if (!hasViTwin(path, lists)) return [`  <url><loc>${at(path)}</loc>${lastmod}</url>\n`]
-  const en = at(path)
-  const vi = at(viTwinPath(path))
-  const links =
-    `<xhtml:link rel="alternate" hreflang="en" href="${en}"/>` +
-    `<xhtml:link rel="alternate" hreflang="vi-VN" href="${vi}"/>` +
-    `<xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>`
-  return [en, vi].map((loc) => `  <url><loc>${loc}</loc>${lastmod}${links}</url>\n`)
+  const set = alternateSet(path, at, lists)
+  if (!set) return [`  <url><loc>${at(path)}</loc>${lastmod}</url>\n`]
+  const links = Object.entries(set).map(([hl, href]) => `<xhtml:link rel="alternate" hreflang="${hl}" href="${href}"/>`).join('')
+  // Every language's URL once (x-default repeats the English one), each carrying the whole set — a live folder's copy too.
+  return [...new Set(Object.values(set))].map((loc) => `  <url><loc>${loc}</loc>${lastmod}${links}</url>\n`)
 }
 
 /**

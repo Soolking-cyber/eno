@@ -11,7 +11,6 @@ import { IconButton } from '@/components/ui/icon-button'
 import { Tooltip } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import { localizedHref } from '@/lib/lang-pinned'
-import { variantOfLanguage } from '@/lib/lang-variant'
 import { describeParams, paramsFromUrl } from '@/lib/saved-search'
 import { isPlainClick } from '@/lib/plain-click'
 
@@ -87,9 +86,9 @@ export function SavedSearches() {
                 shop's host the proxy sends that twin on to the apex — where a marketplace-wide search belongs. */}
             <Button asChild variant="bare" size="none" className="rounded-2xl flex min-w-0 flex-1 shrink items-center justify-start gap-2.5 px-2 text-left cursor-pointer">
               <a
-                href={localizedHref(s.url, variantOfLanguage(lang))}
+                href={localizedHref(s.url, lang)}
                 draggable={false}
-                onClick={(e) => { if (!isPlainClick(e)) return; e.preventDefault(); router.push(localizedHref(s.url, variantOfLanguage(lang))) }}
+                onClick={(e) => { if (!isPlainClick(e)) return; e.preventDefault(); router.push(localizedHref(s.url, lang)) }}
               >
                 <Search className="h-4 w-4 shrink-0 text-accent-foreground" />
                 <span className="truncate text-sm font-medium text-foreground group-hover:underline">{labelOf(s)}</span>
