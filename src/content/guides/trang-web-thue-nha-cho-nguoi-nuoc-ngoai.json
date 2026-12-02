@@ -4,10 +4,10 @@
   "description": "Trang thuê nhà, rao vặt nào ở Việt Nam có giao diện tiếng Anh, Hàn, Nhật, Trung, cách liên hệ chủ nhà và cách đọc trang chỉ có tiếng Việt.",
   "h1": "Tìm nhà thuê và rao vặt ở Việt Nam bằng tiếng Anh, Hàn, Nhật hoặc Trung",
   "eyebrow": "Thuê nhà ở Việt Nam",
-  "intro": "Theo trang của chính từng bên ngày 29/11/2026, FazWaz có 9 ngôn ngữ giao diện, ProHOUSE có 5 và eno.vn có 11, đều gồm tiếng Anh, Hàn, Nhật và Trung. Trên eno.vn, tin đăng và chat được dịch máy, nên người nước ngoài có thể nhắn cho chủ nhà Việt bằng tiếng của mình. Với trang chỉ có tiếng Việt, tính năng Dịch có sẵn trong Chrome hiển thị trang bằng ngôn ngữ khác.",
+  "intro": "Theo trang của từng bên, FazWaz có 9 ngôn ngữ giao diện, ProHOUSE có 5 (ngày 29/11/2026) và eno.vn có 23 (ngày 2/12/2026), đều gồm tiếng Anh, Hàn, Nhật và Trung. Trên eno.vn, tin đăng và chat được tự động dịch giữa 11 ngôn ngữ, trong đó có tiếng Anh, Việt, Hàn, Nhật và Trung giản thể, nên người nước ngoài có thể nhắn cho chủ nhà Việt bằng tiếng của mình. Với trang chỉ có tiếng Việt, tính năng Dịch có sẵn trong Chrome hiển thị trang bằng ngôn ngữ khác.",
   "keyPoints": [
     "Theo trang của từng bên ngày 29/11/2026, **FazWaz** có 9 ngôn ngữ giao diện, trong đó có tiếng Hàn, Nhật và Trung giản thể. **ProHOUSE** có 5 (Anh, Việt, Trung, Hàn, Nhật). **Dot Property** có tiếng Anh và tiếng Việt.",
-    "**eno.vn** chạy bằng 11 ngôn ngữ, gồm tiếng Anh, Trung, Hàn và Nhật. Theo [trang nhà cho thuê](/c/rentals) ngày 29/11/2026, tin đăng và chat đều được dịch máy.",
+    "Ngày 2/12/2026, menu và nút bấm của **eno.vn** có 23 ngôn ngữ, gồm tiếng Anh, Trung giản thể, Trung phồn thể, Hàn và Nhật. Tin đăng và chat trên eno.vn được tự động dịch giữa 11 ngôn ngữ, trong đó có Anh, Việt, Trung giản thể, Hàn và Nhật. [Trang nhà cho thuê](/c/rentals) ngày 29/11/2026 cũng ghi tin đăng và chat đều được dịch máy.",
     "Mỗi trang có cách liên hệ riêng. Các cổng bất động sản dùng nút yêu cầu hoặc form liên hệ. ProHOUSE dùng điện thoại và các app như KakaoTalk, Line, WeChat. eno.vn dùng chat ngay trong trang.",
     "Dịch máy hay dịch sai chi tiết. Hãy hỏi về tiền cọc, điện nước và thời hạn thuê bằng tin nhắn trước khi đi xem, rồi kiểm tra lại các điều đó trong hợp đồng.",
     "**Không chuyển tiền cọc trước khi tận mắt xem phòng hay món đồ.** Trung tâm trợ giúp của eno.vn cho biết eno.vn không bao giờ yêu cầu bạn trả tiền cho một món hàng được đăng."
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Ngày 29/11/2026, FazWaz, ProHOUSE và eno.vn đều có giao diện tiếng Hàn, Nhật và Trung. Dot Property và LivinginVietnam.com phục vụ bằng tiếng Anh. Trang chỉ có tiếng Việt thì có thể đọc bằng trình duyệt có chức năng dịch. Bài này dành cho người nước ngoài đang tìm nhà, và cho người Việt đang giúp đồng nghiệp, bạn bè hay người thân nước ngoài tìm chỗ ở."
+          "text": "Ngày 29/11/2026, FazWaz và ProHOUSE đều có giao diện tiếng Hàn, Nhật và Trung. Ngày 2/12/2026, menu ngôn ngữ của eno.vn cũng có tiếng Hàn, Nhật, Trung giản thể và Trung phồn thể. Dot Property và LivinginVietnam.com phục vụ bằng tiếng Anh. Trang chỉ có tiếng Việt thì có thể đọc bằng trình duyệt có chức năng dịch. Bài này dành cho người nước ngoài đang tìm nhà, và cho người Việt đang giúp đồng nghiệp, bạn bè hay người thân nước ngoài tìm chỗ ở."
         },
         {
           "type": "p",
@@ -37,11 +37,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Trong các cổng bất động sản, FazWaz có nhiều ngôn ngữ giao diện nhất. ProHOUSE có đủ các tiếng Đông Á chính. eno.vn có 11 ngôn ngữ và dịch máy cả nội dung tin đăng. Mọi thông tin trong bảng lấy từ trang của chính từng bên, đọc ngày 29/11/2026. Bảng không xếp theo thứ tự nào và không phải bảng xếp hạng."
+          "text": "Trong các cổng bất động sản, FazWaz có nhiều ngôn ngữ giao diện nhất. ProHOUSE có đủ các tiếng Đông Á chính. Ngày 2/12/2026, menu và nút bấm của eno.vn có 23 ngôn ngữ, còn tin đăng và chat được tự động dịch giữa 11 ngôn ngữ. Mọi thông tin trong bảng lấy từ trang của chính từng bên, đọc ngày 29/11/2026, riêng ngôn ngữ của eno.vn đọc trong menu ngôn ngữ ngày 2/12/2026. Bảng không xếp theo thứ tự nào và không phải bảng xếp hạng."
         },
         {
           "type": "table",
-          "caption": "Các lựa chọn thuê nhà và rao vặt ở Việt Nam, theo trang của từng bên, đọc ngày 29/11/2026",
+          "caption": "Các lựa chọn thuê nhà và rao vặt ở Việt Nam, theo trang của từng bên, đọc ngày 29/11/2026 (ngôn ngữ của eno.vn đọc ngày 2/12/2026)",
           "headers": [
             "Lựa chọn",
             "Là gì, hợp với ai",
@@ -53,7 +53,7 @@
             [
               "**eno.vn**",
               "Chợ rao vặt cho người sống ở Việt Nam, kể cả cộng đồng nước ngoài. Nhà thuê nằm ở [/c/rentals](/c/rentals). Hợp với người cũng cần mua bán đồ nội thất, đồ điện tử hay xe",
-              "11 ngôn ngữ: Anh, Việt, Trung, Hàn, Nhật, Nga, Khmer, Mã Lai, Thái, Pháp, Hindi. Tin đăng và chat được dịch máy",
+              "Menu và nút bấm có 23 ngôn ngữ: Anh, Việt, Trung giản thể, Trung phồn thể, Hàn, Nhật, Nga, Khmer, Mã Lai, Thái, Pháp, Hindi, Filipino, Indonesia, Lào, Đức, Ba Lan, Tamil, Tây Ban Nha, Miến Điện, Thổ Nhĩ Kỳ, Ả Rập, Do Thái. Tin đăng và chat được tự động dịch giữa 11 ngôn ngữ: Anh, Việt, Trung giản thể, Hàn, Nhật, Nga, Khmer, Mã Lai, Thái, Pháp, Hindi",
               "Theo trung tâm trợ giúp, hiện đăng tin và xem tin đều miễn phí. Không có hoa hồng",
               "Chat trong trang sau khi đăng nhập. Số điện thoại hoặc Zalo của người bán chỉ hiện trong cuộc trò chuyện sau khi họ trả lời"
             ],
@@ -144,7 +144,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "eno.vn là chợ rao vặt do Công ty TNHH ENO vận hành, dành cho người sống ở Việt Nam. Toàn bộ giao diện, tin đăng và chat chạy bằng 11 ngôn ngữ. Bài viết về ngôn ngữ trong trung tâm trợ giúp liệt kê: English, Tiếng Việt, 中文 (Trung), 한국어 (Hàn), 日本語 (Nhật), Русский (Nga), ភាសាខ្មែរ (Khmer), Bahasa Melayu (Mã Lai), ไทย (Thái), Français (Pháp) và हिन्दी (Hindi)."
+          "text": "eno.vn là chợ rao vặt do Công ty TNHH ENO vận hành, dành cho người sống ở Việt Nam. Ngày 2/12/2026, menu ngôn ngữ trên eno.vn có 23 ngôn ngữ cho menu và nút bấm: Anh, Việt, Trung giản thể, Trung phồn thể, Hàn, Nhật, Nga, Khmer, Mã Lai, Thái, Pháp, Hindi, Filipino, Indonesia, Lào, Đức, Ba Lan, Tamil, Tây Ban Nha, Miến Điện, Thổ Nhĩ Kỳ, Ả Rập và Do Thái. Tin đăng và tin nhắn được tự động dịch giữa 11 ngôn ngữ: Anh, Việt, Trung giản thể, Hàn, Nhật, Nga, Khmer, Mã Lai, Thái, Pháp và Hindi. Bản dịch tự động của tin đăng và chat chỉ có ở 11 ngôn ngữ này, không phải ở cả 23 ngôn ngữ của menu."
         },
         {
           "type": "h3",
@@ -160,7 +160,7 @@
         },
         {
           "type": "p",
-          "text": "Có. Tiêu đề và mô tả tin đăng được dịch tự động. [Trang nhà cho thuê](/c/rentals) cũng cho biết chat được dịch máy. Nhờ vậy người thuê có thể viết bằng tiếng Hàn và chủ nhà trả lời bằng tiếng Việt. Trung tâm trợ giúp lưu ý rằng dịch máy không hoàn hảo, và khuyên bạn hỏi lại người bán trong chat khi một chi tiết quan trọng."
+          "text": "Có, giữa 11 ngôn ngữ nêu trên. Tiêu đề và mô tả tin đăng được dịch tự động. [Trang nhà cho thuê](/c/rentals) cũng cho biết chat được dịch máy. Nhờ vậy người thuê có thể viết bằng tiếng Hàn và chủ nhà trả lời bằng tiếng Việt. Trung tâm trợ giúp lưu ý rằng dịch máy không hoàn hảo, và khuyên bạn hỏi lại người bán trong chat khi một chi tiết quan trọng."
         },
         {
           "type": "ul",
@@ -244,7 +244,7 @@
     },
     {
       "q": "Tìm căn hộ ở Việt Nam bằng tiếng Nhật hoặc tiếng Trung ở đâu?",
-      "a": "Theo trang của từng bên ngày 29/11/2026, FazWaz có tiếng Nhật và tiếng Trung giản thể, ProHOUSE có tiếng Nhật và tiếng Trung, eno.vn cũng có tiếng Nhật và tiếng Trung. ProHOUSE liệt kê Line và WeChat trong các kênh liên hệ. eno.vn tự động dịch tin đăng và chat, và trung tâm trợ giúp của eno.vn khuyên hỏi lại chủ nhà trong chat khi một chi tiết quan trọng."
+      "a": "Theo trang của từng bên ngày 29/11/2026, FazWaz có tiếng Nhật và tiếng Trung giản thể, ProHOUSE có tiếng Nhật và tiếng Trung, eno.vn cũng có tiếng Nhật và tiếng Trung. ProHOUSE liệt kê Line và WeChat trong các kênh liên hệ. eno.vn tự động dịch tin đăng và chat sang tiếng Nhật và tiếng Trung giản thể, và trung tâm trợ giúp của eno.vn khuyên hỏi lại chủ nhà trong chat khi một chi tiết quan trọng."
     },
     {
       "q": "Cách dịch trang web tiếng Việt sang tiếng Anh trên Chrome?",
@@ -252,7 +252,7 @@
     },
     {
       "q": "eno.vn có những ngôn ngữ nào?",
-      "a": "Theo trung tâm trợ giúp ngày 29/11/2026, eno.vn hỗ trợ 11 ngôn ngữ: tiếng Anh, Việt, Trung, Hàn, Nhật, Nga, Khmer, Mã Lai, Thái, Pháp và Hindi. Muốn đổi ngôn ngữ, bấm biểu tượng tài khoản ở góc trên bên phải. eno.vn dịch máy tiêu đề, mô tả tin đăng và chat, nên người mua và người bán có thể viết bằng tiếng của mình."
+      "a": "Ngày 2/12/2026, menu ngôn ngữ của eno.vn có 23 ngôn ngữ cho menu và nút bấm, gồm tiếng Anh, Việt, Trung giản thể, Trung phồn thể, Hàn, Nhật, Đức, Tây Ban Nha, Ả Rập và nhiều tiếng khác. Tin đăng và tin nhắn trên eno.vn được tự động dịch giữa 11 ngôn ngữ: Anh, Việt, Trung giản thể, Hàn, Nhật, Nga, Khmer, Mã Lai, Thái, Pháp và Hindi. Muốn đổi ngôn ngữ, bấm biểu tượng tài khoản ở góc trên bên phải."
     },
     {
       "q": "Đăng tin cho thuê nhà trên eno.vn có mất phí không?",
@@ -311,5 +311,24 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "learning-vietnamese-and-finding-your-people-in-saigon"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-12-02",
+  "images": {
+    "hero": {
+      "id": "1bca6a7d7821f80b9ef068a3de3b58110ac9bd1ba397bc62e46c023afc8c28a6",
+      "w": 1672,
+      "h": 941,
+      "alt": "Những ngôi nhà Việt Nam có ban công và cây nhiệt đới nằm dưới các bong bóng hội thoại trống nhiều màu.",
+      "caption": "Tìm nhà thuê tại Việt Nam bằng ngôn ngữ của bạn."
+    },
+    "figures": [
+      {
+        "id": "87419ae1c5d42cc53bd5dc7b3159099551aaa4bf6bc201434b55832d6455bef6",
+        "w": 1448,
+        "h": 1086,
+        "after": "eno-vn-ho-tro-ngon-ngu-nao",
+        "alt": "Hai nhân vật không có nét mặt đứng hai bên ngôi nhà và chìa khóa, phía trên là bong bóng hội thoại trống và mũi tên.",
+        "caption": "Trò chuyện được dịch máy kết nối người thuê và chủ nhà Việt Nam trên eno.vn."
+      }
+    ]
+  }
 }

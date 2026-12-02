@@ -4,10 +4,10 @@
   "description": "Which Vietnam rental and classifieds sites work in English, Korean, Japanese or Chinese, how you contact landlords, and reading Vietnamese-only sites.",
   "h1": "Finding Vietnam rentals and classifieds in English, Korean, Japanese or Chinese",
   "eyebrow": "Renting in Vietnam",
-  "intro": "Several Vietnam rental sites have their own English, Korean, Japanese or Chinese interfaces: FazWaz offers nine languages, ProHOUSE five and eno.vn eleven, according to each site's own pages on 29 November 2026. On eno.vn, listings and chat are machine-translated, so you can message a Vietnamese landlord in your own language. For a site that is only in Vietnamese, the Translate option built into Chrome shows the page in your language.",
+  "intro": "Several Vietnam rental sites have their own English, Korean, Japanese or Chinese interfaces: FazWaz offers nine languages and ProHOUSE five, according to their own pages on 29 November 2026, and eno.vn 23 on 2 December 2026. On eno.vn, listings and chat are machine-translated between 11 of them, so you can message a Vietnamese landlord in your own language. For a site that is only in Vietnamese, the Translate option built into Chrome shows the page in your language.",
   "keyPoints": [
     "According to their own pages on 29 November 2026, **FazWaz** has nine interface languages including Korean, Japanese and Simplified Chinese, **ProHOUSE** has five (English, Vietnamese, Chinese, Korean, Japanese) and **Dot Property** has English and Vietnamese.",
-    "**eno.vn** runs in 11 languages, including English, Chinese, Korean and Japanese. Listing titles and descriptions are machine-translated, and so is the chat, according to its [rentals page](/c/rentals) on 29 November 2026.",
+    "**eno.vn** has menus and buttons in 23 languages, according to its language menu on 2 December 2026. Listing titles, descriptions and chat are machine-translated between 11 of them, including English, Simplified Chinese, Korean and Japanese. In the other languages, listings show in English, except Traditional Chinese, which shows the Simplified Chinese text.",
     "You contact the other side in different ways: a request or enquiry form on the portals, phone and messaging apps such as KakaoTalk, Line and WeChat at ProHOUSE, and in-app chat on eno.vn.",
     "Machine translation gets details wrong. Ask about the deposit, the bills and the length of the lease in writing before you view, and get the answers confirmed in the contract.",
     "**Never pay a deposit before you have seen the room or item in person.** eno.vn's help centre says it never asks you for money for a listed item."
@@ -37,11 +37,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "FazWaz has the widest range of interface languages among the portals, and ProHOUSE covers the main East Asian languages. eno.vn runs in 11 languages and machine-translates the listings themselves. Every fact in the table comes from that option's own pages, read on 29 November 2026. The table is in no particular order and does not rank the sites."
+          "text": "FazWaz has the widest range of interface languages among the portals, and ProHOUSE covers the main East Asian languages. eno.vn has menus in 23 languages, and it machine-translates the listings themselves between 11 of them. Every fact in the table comes from that option's own pages, read on 29 November 2026, except eno.vn's languages, which were read in its live language menu on 2 December 2026. The table is in no particular order and does not rank the sites."
         },
         {
           "type": "table",
-          "caption": "Rental and classifieds options in Vietnam, from each option's own pages, read on 29 November 2026",
+          "caption": "Rental and classifieds options in Vietnam, from each option's own pages, read on 29 November 2026 (eno.vn's languages read on 2 December 2026)",
           "headers": [
             "Option",
             "What it is and who it suits",
@@ -53,7 +53,7 @@
             [
               "**eno.vn**",
               "Classifieds marketplace for people living in Vietnam, including the international community. Rentals are in [/c/rentals](/c/rentals). It suits people who also want to buy or sell furniture, electronics or vehicles",
-              "11: English, Vietnamese, Chinese, Korean, Japanese, Russian, Khmer, Malay, Thai, French, Hindi. Listings and chat are machine-translated",
+              "Menus and buttons in 23 languages, as of 2 December 2026. Listings and chat are machine-translated between 11: English, Vietnamese, Simplified Chinese, Korean, Japanese, Russian, Khmer, Malay, Thai, French, Hindi. In the other languages, listings show in English (Traditional Chinese shows the Simplified Chinese text)",
               "The help centre says posting and browsing are currently free, with no commission",
               "In-app chat after signing in. The seller's phone or Zalo number appears in the chat only after the seller has replied once"
             ],
@@ -144,7 +144,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "eno.vn is a classifieds marketplace run by Công ty TNHH ENO, for people living in Vietnam. Its whole interface, its listings and its chat work in 11 languages. The help centre's languages article lists them: English, Tiếng Việt, 中文 (Chinese), 한국어 (Korean), 日本語 (Japanese), Русский (Russian), ភាសាខ្មែរ (Khmer), Bahasa Melayu, ไทย (Thai), Français and हिन्दी (Hindi)."
+          "text": "eno.vn is a classifieds marketplace run by Công ty TNHH ENO, for people living in Vietnam. Its menus and buttons come in 23 languages, according to its live language menu on 2 December 2026: English, Vietnamese, Simplified Chinese, Traditional Chinese, Korean, Japanese, Russian, Khmer, Malay, Thai, French, Hindi, Filipino, Indonesian, Lao, German, Polish, Tamil, Spanish, Burmese, Turkish, Arabic and Hebrew."
+        },
+        {
+          "type": "p",
+          "text": "Listings and messages are translated automatically between 11 of those languages: English, Vietnamese, Simplified Chinese, Korean, Japanese, Russian, Khmer, Malay, Thai, French and Hindi. In the other languages, listings show in English, except Traditional Chinese, which shows the Simplified Chinese text."
         },
         {
           "type": "h3",
@@ -160,7 +164,7 @@
         },
         {
           "type": "p",
-          "text": "Yes. Listing titles and descriptions are translated automatically. The [rentals page](/c/rentals) also says the chat is machine-translated, so you can write to a Vietnamese landlord in Korean and the landlord can reply in Vietnamese. The help centre warns that machine translation is not perfect and suggests you ask the seller in the chat whenever a detail matters."
+          "text": "Yes, between the 11 translated languages listed above. Listing titles and descriptions are translated automatically. The [rentals page](/c/rentals) also says the chat is machine-translated, so you can write to a Vietnamese landlord in Korean and the landlord can reply in Vietnamese. The help centre warns that machine translation is not perfect and suggests you ask the seller in the chat whenever a detail matters."
         },
         {
           "type": "ul",
@@ -245,7 +249,7 @@
     },
     {
       "q": "Can I find apartments in Vietnam listed in Japanese or Chinese?",
-      "a": "Yes. FazWaz offers Japanese and Simplified Chinese, ProHOUSE offers Japanese and Chinese, and eno.vn offers Japanese and Chinese, according to each site's pages on 29 November 2026. ProHOUSE lists Line and WeChat as contact options. eno.vn translates its listings and chat automatically, and its help centre suggests confirming any important detail with the landlord in the chat."
+      "a": "Yes. FazWaz offers Japanese and Simplified Chinese, and ProHOUSE offers Japanese and Chinese, according to each site's pages on 29 November 2026. ProHOUSE lists Line and WeChat as contact options. As of 2 December 2026, eno.vn has Japanese, Simplified Chinese and Traditional Chinese menus, and translates listings and chat automatically into Japanese and Simplified Chinese. In Traditional Chinese, eno.vn listings show the Simplified Chinese text. The eno.vn help centre suggests confirming any important detail with the landlord in the chat."
     },
     {
       "q": "How do I translate a Vietnamese rental listing?",
@@ -253,7 +257,7 @@
     },
     {
       "q": "Which languages does eno.vn support?",
-      "a": "eno.vn supports 11 languages: English, Vietnamese, Chinese, Korean, Japanese, Russian, Khmer, Malay, Thai, French and Hindi, according to its help centre on 29 November 2026. You switch language from the account icon at the top right. eno.vn machine-translates listing titles, descriptions and chat, so buyers and sellers can each write in their own language."
+      "a": "As of 2 December 2026, eno.vn's menus and buttons come in 23 languages, according to its live language menu. Listings and messages are translated automatically between 11 of them: English, Vietnamese, Simplified Chinese, Korean, Japanese, Russian, Khmer, Malay, Thai, French and Hindi. In the other languages, such as German, Spanish and Arabic, eno.vn listings show in English, except Traditional Chinese, which shows the Simplified Chinese text. You switch language from the account icon at the top right."
     },
     {
       "q": "Is it free to post a rental on eno.vn?",
@@ -312,5 +316,32 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "learning-vietnamese-and-finding-your-people-in-saigon"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-12-02",
+  "images": {
+    "hero": {
+      "id": "1bca6a7d7821f80b9ef068a3de3b58110ac9bd1ba397bc62e46c023afc8c28a6",
+      "w": 1672,
+      "h": 941,
+      "alt": "Illustrated Vietnamese homes with balconies and tropical plants sit beneath colorful empty speech bubbles.",
+      "caption": "Finding a rental in Vietnam in your language."
+    },
+    "figures": [
+      {
+        "id": "34fd25a33addd04524013dfb187cad656a142f59527b1ca521db8e9668324e8a",
+        "w": 1448,
+        "h": 1086,
+        "after": "translate-vietnamese-only-sites",
+        "alt": "Two matching house symbols in different colored shapes are connected by an arrow beneath empty speech bubbles.",
+        "caption": "Browser translation helps you read Vietnamese-only rental sites."
+      },
+      {
+        "id": "87419ae1c5d42cc53bd5dc7b3159099551aaa4bf6bc201434b55832d6455bef6",
+        "w": 1448,
+        "h": 1086,
+        "after": "eno-vn-in-your-language",
+        "alt": "Two faceless figures flank a rental home and key, with empty speech bubbles and arrows above them.",
+        "caption": "Machine-translated chat connects renters and Vietnamese landlords on eno.vn."
+      }
+    ]
+  }
 }

@@ -170,9 +170,9 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'rent-car-motorbike-hanoi', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '034141a1ead817b2', pair: 'thue-xe-may-o-to-tu-lai-ha-noi' },
   { slug: 'review-trung-tam-tieng-anh-tphcm', lang: 'vi', published: '2026-11-29', updated: '2026-11-30', released: '2026-11-29', reviewed: '2026-11-30', reviewedDigest: '229782b7362a3831' },
   { slug: 'mua-lexus-rx350-2019-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '0261fd91b13dc971', pair: '2019-lexus-rx-350-for-sale' },
-  { slug: 'vietnam-listings-in-your-language', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '7e9f13e0bb89adc4', pair: 'trang-web-thue-nha-cho-nguoi-nuoc-ngoai' },
+  { slug: 'vietnam-listings-in-your-language', lang: 'en', published: '2026-11-29', updated: '2026-12-02', released: '2026-11-29', reviewed: '2026-12-02', reviewedDigest: 'ffa0eb89f659e305', pair: 'trang-web-thue-nha-cho-nguoi-nuoc-ngoai' },
   { slug: '2019-lexus-rx-350-for-sale', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'fe3069eae6c9c03d', pair: 'mua-lexus-rx350-2019-cu' },
-  { slug: 'trang-web-thue-nha-cho-nguoi-nuoc-ngoai', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: 'b44ae3c4e9dba433', pair: 'vietnam-listings-in-your-language' },
+  { slug: 'trang-web-thue-nha-cho-nguoi-nuoc-ngoai', lang: 'vi', published: '2026-11-29', updated: '2026-12-02', released: '2026-11-29', reviewed: '2026-12-02', reviewedDigest: '7ea5f3ea3fa7876d', pair: 'vietnam-listings-in-your-language' },
   { slug: 'mitsubishi-pajero-v6-3-0-for-sale', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '97d4ca5f1b7d43c7', pair: 'mua-ban-pajero-v6-3-0-cu' },
   { slug: 'mua-ban-pajero-v6-3-0-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '2e99af0ec520357f', pair: 'mitsubishi-pajero-v6-3-0-for-sale' },
   { slug: 'english-teaching-jobs-in-vietnam', lang: 'en', published: '2026-11-30', reviewed: '2026-11-30', reviewedDigest: 'ab3037a31fa23dfd', pair: 'tim-viec-day-tieng-anh-o-viet-nam' },
@@ -205,6 +205,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'cua-hang-ban-iphone-gan-day', lang: 'vi', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: '6de01fcc55edc1dd', pair: 'iphones-for-sale-near-me' },
   { slug: 'iphones-for-sale-near-me', lang: 'en', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: 'edaef90a8a2e0ab9', pair: 'cua-hang-ban-iphone-gan-day' },
   { slug: 'free-classifieds-vietnam', lang: 'en', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: '164220113c2fdc02', pair: 'dang-tin-rao-vat-mien-phi' },
+  { slug: 'thay-man-hinh-macbook-quan-thu-duc', lang: 'vi', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: '53021d687bb93cb9' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
