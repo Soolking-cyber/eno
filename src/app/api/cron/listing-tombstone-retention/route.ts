@@ -8,7 +8,7 @@ export const maxDuration = 300 // up to 1,000 scrubs, each one audit append; eno
 
 // Retention end for LISTING TOMBSTONES (src/lib/core/listing-tombstone-retention.ts): a removed
 // listing past its retention period has its personal content blanked and its media queued for the
-// storage sweep, journaled in compliance_audit. Nothing is eligible before 2029-10-01 (no tombstone
+// storage sweep, journaled in compliance_audit. Nothing is eligible before 2027-10-02 (no tombstone
 // existed before 2026-10-01).
 //
 // Installed as a systemd timer by infra/vn-node/cron/install-cron-timers.sh; the box calls it on

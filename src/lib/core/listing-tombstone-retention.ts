@@ -1,4 +1,5 @@
 import 'server-only'
+import type { Prisma } from '@/generated/prisma/client'
 import { db } from '@/lib/db'
 import { appendAudit } from '@/lib/compliance/audit'
 import { LISTING_REMOVED } from '@/lib/listing-removed'
@@ -10,9 +11,8 @@ import { listingObjectKey } from '@/lib/listing-image'
  * ── THE RETENTION END OF A LISTING TOMBSTONE ─────────────────────────────────────────────────────
  *
  * Since 2026-10-01 a removed listing is a TOMBSTONE that keeps what was posted (src/lib/listing-removed.ts)
- * — Law 122/2025 Art 17.1(e) keeps posted information for at least a year, and the published Quy chế
- * keeps the platform's records "at least 3 years from the date they arise" (regulations/page.tsx,
- * Article 4 and the data-protection article). But the Privacy Policy also says personal data is kept
+ * — Law 122/2025 Art 17.1(e) keeps posted information for at least a year; a transaction's records are kept at least three
+ * (regulations/page.tsx, Article 4 and the data-protection article). Until 2026-12-02 every tombstone kept three. But the Privacy Policy also says personal data is kept
  * "only while the purpose it was collected for still exists" and deleted when it is fulfilled
  * (privacy/page.tsx, "How long we keep your data"). With no end, a tombstone would make that false the
  * day its retention lapsed. This is the end (2026-10-01, review).
@@ -37,13 +37,20 @@ import { listingObjectKey } from '@/lib/listing-image'
  * src/lib/core/listing-tombstone.ts). A tombstone without one (a status set by hand) falls back to its
  * updatedAt — never earlier than the real removal, so the fallback can only keep data LONGER.
  *
- * ⚠️ NOTHING IS ELIGIBLE BEFORE 2029-10-01: no tombstone existed before 2026-10-01 (measured that day:
+ * ⚠️ NOTHING IS ELIGIBLE BEFORE 2027-10-02 (a year after the first possible tombstone; three years for a sold one): no tombstone existed before 2026-10-01 (measured that day:
  * 0 rows with status 'removed', 0 `listing.removed` audit rows). The job is installed now so that date
  * does not depend on anyone remembering it.
  */
 
-/** ≥ 3 years ("at least 3 years from the date they arise"), plus the leap day a 3-year span can hold. */
-export const LISTING_TOMBSTONE_RETENTION_DAYS = 3 * 365 + 1
+/**
+ * A removed listing's information is kept a YEAR (owner, 2026-12-02: "make it a year only info no photos"; Law 122/2025 Art
+ * 17.1(e)), plus the leap day a year can hold — its photos and video go with it at the latest.
+ */
+export const LISTING_TOMBSTONE_RETENTION_DAYS = 366
+/** A listing that was SOLD, ordered or agreed on in chat is part of a transaction's record: ≥ 3 years, as the Quy chế keeps those. */
+export const SOLD_TOMBSTONE_RETENTION_DAYS = 3 * 365 + 1
+/** A conversation in which the two sides agreed: an accepted offer, or a rental / lesson / service the seller confirmed. */
+const AGREED = { OR: [{ messages: { some: { kind: 'offer', offerStatus: 'accepted' } } }, { dealConfirmation: { is: { confirmedAt: { not: null } } } }] } satisfies Prisma.ConversationWhereInput
 const DAY_MS = 24 * 60 * 60 * 1000
 const PAGE = 500
 /** Scrubs per run. Each is one audit append on the chain's advisory lock — bounded, and retried tomorrow. */
@@ -65,9 +72,11 @@ export type ListingRetentionResult = {
 const SCRUBBED = { AND: [{ title: PERSONAL_SCRUB_DATA.title }, { description: '' }, { images: '[]' }, { video: null }, { searchText: '' }] }
 
 export async function sweepListingTombstoneRetention(now: Date = new Date()): Promise<ListingRetentionResult> {
-  const cutoff = new Date(now.getTime() - LISTING_TOMBSTONE_RETENTION_DAYS * DAY_MS)
+  const daysAgo = (days: number) => new Date(now.getTime() - days * DAY_MS)
+  const listingCutoff = daysAgo(LISTING_TOMBSTONE_RETENTION_DAYS)
+  const soldCutoff = daysAgo(SOLD_TOMBSTONE_RETENTION_DAYS)
   const result: ListingRetentionResult = { scrubbed: 0, held: 0, remaining: 0, noAuditRow: 0 }
-  const eligible: { id: string; removedAt: Date }[] = []
+  const eligible: { id: string; removedAt: Date; retentionDays: number }[] = []
   let cursor: string | undefined
   for (;;) {
     // edition-lint-allow: a retention sweep over every tombstone, both editions' — they share one
@@ -77,7 +86,7 @@ export async function sweepListingTombstoneRetention(now: Date = new Date()): Pr
       orderBy: { id: 'asc' },
       take: PAGE,
       ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
-      select: { id: true, updatedAt: true },
+      select: { id: true, updatedAt: true, soldAt: true, soldToProfileId: true, _count: { select: { orders: true, conversations: { where: AGREED } } } },
     })
     if (!page.length) break
     cursor = page[page.length - 1].id
@@ -91,9 +100,11 @@ export async function sweepListingTombstoneRetention(now: Date = new Date()): Pr
     }
     for (const l of page) {
       const at = removedAt.get(l.id)
+      const transacted = !!l.soldAt || !!l.soldToProfileId || l._count.orders > 0 || l._count.conversations > 0
+      const cutoff = transacted ? soldCutoff : listingCutoff
       if (!at) {
-        if (l.updatedAt < cutoff) { result.noAuditRow++; eligible.push({ id: l.id, removedAt: l.updatedAt }) }
-      } else if (at < cutoff) eligible.push({ id: l.id, removedAt: at })
+        if (l.updatedAt < cutoff) { result.noAuditRow++; eligible.push({ id: l.id, removedAt: l.updatedAt, retentionDays: transacted ? SOLD_TOMBSTONE_RETENTION_DAYS : LISTING_TOMBSTONE_RETENTION_DAYS }) }
+      } else if (at < cutoff) eligible.push({ id: l.id, removedAt: at, retentionDays: transacted ? SOLD_TOMBSTONE_RETENTION_DAYS : LISTING_TOMBSTONE_RETENTION_DAYS })
     }
   }
   if (!eligible.length) return result
@@ -149,7 +160,7 @@ export async function sweepListingTombstoneRetention(now: Date = new Date()): Pr
       const scrubbed = before.filter((b) => done.has(b.id))
       const refs = scrubbed.flatMap(mediaUrlsOf).map((u) => listingObjectKey(u)!).map((k) => ({ bucket: k.bucket, path: k.key }))
       if (refs.length) await writeTombstones(tx, refs, 'listing_retention_expired')
-      const at = new Map(go.map((e) => [e.id, e.removedAt]))
+      const at = new Map(go.map((e) => [e.id, e]))
       for (const b of scrubbed) {
         await appendAudit(tx, {
           actorType: 'system',
@@ -157,7 +168,7 @@ export async function sweepListingTombstoneRetention(now: Date = new Date()): Pr
           action: 'listing.purged',
           subjectType: 'listing',
           subjectId: b.id,
-          detail: { reason: 'retention_expired', removedAt: at.get(b.id)!.toISOString(), retentionDays: LISTING_TOMBSTONE_RETENTION_DAYS, mediaQueued: mediaUrlsOf(b).length },
+          detail: { reason: 'retention_expired', removedAt: at.get(b.id)!.removedAt.toISOString(), retentionDays: at.get(b.id)!.retentionDays, mediaQueued: mediaUrlsOf(b).length },
           legalBasis: 'ecommerceLaw',
         })
       }

@@ -39,7 +39,7 @@ vi.mock('@/lib/db', () => {
       rows = rows.sort((x, y) => (x.id < y.id ? -1 : 1))
       if (a.cursor) rows = rows.filter((l) => l.id > a.cursor.id)
       if (a.take) rows = rows.slice(0, a.take)
-      return rows.map((l) => ({ ...l, seller: { ownerId: l.ownerId ?? null, owner: l.owner ?? null } }))
+      return rows.map((l) => ({ ...l, seller: { ownerId: l.ownerId ?? null, owner: l.owner ?? null }, soldAt: l.soldAt ?? null, soldToProfileId: l.soldToProfileId ?? null, _count: { orders: l.orderCount ?? 0, conversations: l.agreed ?? 0 } }))
     },
     updateManyAndReturn: async (a: Row) => {
       const hit = h.listings.filter((l) => a.where.id.in.includes(l.id) && l.status === a.where.status && !openOn(l.id))
@@ -68,7 +68,7 @@ vi.mock('@/lib/listing-image', () => ({
   },
 }))
 
-const { sweepListingTombstoneRetention, LISTING_TOMBSTONE_RETENTION_DAYS } = await import('./listing-tombstone-retention')
+const { sweepListingTombstoneRetention, LISTING_TOMBSTONE_RETENTION_DAYS, SOLD_TOMBSTONE_RETENTION_DAYS } = await import('./listing-tombstone-retention')
 
 const tomb = (id: string, extra: Row = {}): Row => ({
   id, status: 'removed', sellerId: 's1', ownerId: 'p1', owner: { enforcementState: 'good_standing', complianceFlag: null },
@@ -82,8 +82,22 @@ const removedAudit = (id: string, at: Date) => ({ action: 'listing.removed', sub
 beforeEach(() => { h.listings = []; h.audits = []; h.reports = []; h.appended = []; h.storage = []; h.deletes = 0 })
 
 describe('sweepListingTombstoneRetention', () => {
-  it('the period is at least three years', () => {
-    expect(LISTING_TOMBSTONE_RETENTION_DAYS).toBeGreaterThanOrEqual(3 * 365)
+  it('a removed listing is kept at least a year (and not two); one that was sold, ordered or agreed on in chat, at least three', () => {
+    expect(LISTING_TOMBSTONE_RETENTION_DAYS).toBeGreaterThanOrEqual(365)
+    expect(LISTING_TOMBSTONE_RETENTION_DAYS).toBeLessThan(2 * 365)
+    expect(SOLD_TOMBSTONE_RETENTION_DAYS).toBeGreaterThanOrEqual(3 * 365)
+  })
+
+  it('⛔ a removed listing that was sold or ordered is a transaction\'s record: kept past the year, scrubbed after three', async () => {
+    const aged = (days: number) => ['sold', 'bought', 'ordered', 'agreed', 'plain'].map((id) => removedAudit(id, ago(days)))
+    h.listings = [tomb('sold', { soldAt: ago(500) }), tomb('bought', { soldToProfileId: 'p9' }), tomb('ordered', { orderCount: 1 }), tomb('agreed', { agreed: 1 }), tomb('plain')]
+    h.audits = aged(LISTING_TOMBSTONE_RETENTION_DAYS + 1)
+    expect(await sweepListingTombstoneRetention(NOW)).toMatchObject({ scrubbed: 1 })
+    expect(h.listings.filter((l) => l.title === '[removed]').map((l) => l.id)).toEqual(['plain'])
+    h.audits = aged(SOLD_TOMBSTONE_RETENTION_DAYS + 1)
+    h.appended = []
+    expect(await sweepListingTombstoneRetention(NOW)).toMatchObject({ scrubbed: 4 })
+    expect(h.appended.map((a) => a.detail.retentionDays)).toEqual(Array(4).fill(SOLD_TOMBSTONE_RETENTION_DAYS))
   })
 
   it('scrubs a tombstone removed longer ago than the period — and only that one; never deletes a row', async () => {

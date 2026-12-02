@@ -1,4 +1,7 @@
 import 'server-only'
+import { createHash, randomUUID } from 'node:crypto'
+import { promisify } from 'node:util'
+import { brotliCompress, constants as zlib } from 'node:zlib'
 import { Prisma } from '@/generated/prisma/client'
 import { db } from '@/lib/db'
 import { appendAudit } from '@/lib/compliance/audit'
@@ -14,7 +17,13 @@ import { CAP_POOL_TABLE } from '@/lib/secondhand-showcase'
  * cleanup", "also we should have auto delete option for fast moving partner stores like rentals so we dont keep dead
  * stock in memory". Asked, the owner chose "Delete outright" over archive-then-delete, told that it departs from Law
  * 122/2025 Art 17.1(e) (posted information kept at least a year) and the published Quy chế's "at least 3 years" — the
- * owner's call. The nightly database dump (/opt/eno/backups, and off the box) is the only way back.
+ * owner's call. The same day the owner settled the record: "make it a year only info no photos".
+ *
+ * ⛔ SO EVERY DELETE SAVES THE TEXT FIRST, IN THE SAME TRANSACTION: one `ListingArchive` row per batch (scripts/
+ * listing-archive.mjs) — each listing's row as JSON without images, video and searchText, brotli-compressed (~170 bytes a
+ * listing against ~3 photos of ~100 KB) — kept DEAD_STOCK.archiveDays and then deleted by this job. If the copy cannot be
+ * written the batch is rolled back. `node scripts/listing-archive.mjs find <listing id>` reads one back. The 133,769 rows
+ * deleted before this existed were saved from that morning's dump as one `tsv+zst` row.
  *
  * WHAT GOES: an IMPORTED row (externalId set — a partner's catalogue copy, never a listing a person posted here) SEEN
  * DEAD by this job for DEAD_STOCK.fastDays (expired / stale: the partner no longer lists it, or it was not refreshed) or
@@ -54,6 +63,8 @@ export const DEAD_STOCK = {
   activeImporterDays: 30,
   /** longer than this between two runs and every clock restarts */
   gapMs: 24 * 60 * 60 * 1000,
+  /** the deleted listings' text is kept this long (a year, plus the leap day a year can hold), then deleted */
+  archiveDays: 366,
   batch: 500,
   /** rows per run; the timer (every 15 minutes) drains a backlog */
   maxPerRun: 20_000,
@@ -81,7 +92,10 @@ export const DEAD_STOCK_SEED_UNTIL = new Date('2026-12-10T00:00:00Z')
 /** The eSIM shelf: scripts/import-esim.ts writes `esim:<carrier>:<offer>` and `plan:<carrier>:<CODE>`. */
 export const DEAD_STOCK_PROTECTED_EXTERNAL_PREFIXES: readonly string[] = ['esim:', 'plan:']
 
+const compress = promisify(brotliCompress)
 const DAY_MS = 24 * 60 * 60 * 1000
+/** What the archive keeps of a listing: its whole row but the media and the derived search text. */
+export const ARCHIVED_INFO = Prisma.sql`to_jsonb(l) - array['images', 'video', 'searchText']`
 /** A `timestamp` (UTC wall clock, as Prisma writes it) — never left to the session's time zone (+07 on this box). */
 const utc = (d: Date) => Prisma.sql`(${d.toISOString()}::timestamptz at time zone 'utc')`
 const daysBefore = (now: Date, days: number) => utc(new Date(now.getTime() - days * DAY_MS))
@@ -124,13 +138,13 @@ export const deadStockAged = (now: Date): Prisma.Sql => Prisma.sql`${deadStockBa
 export const deadStockWhere = (now: Date): Prisma.Sql =>
   Prisma.sql`${deadStockAged(now)} and exists (select 1 from "DeadStockSeen" s where s."listingId" = l.id and s."firstSeenAt" < ${cutoff(now)})`
 
-export type DeadStockResult = { deleted: number; mediaQueued: number; seen: number; revived: number; remaining: number; dryRun: boolean; ifSeeded?: number }
+export type DeadStockResult = { archiveExpired: number; deleted: number; mediaQueued: number; seen: number; revived: number; remaining: number; dryRun: boolean; ifSeeded?: number }
 
 export async function purgeDeadStock(now = new Date(), opts: { dryRun?: boolean; maxRows?: number; seedFromUpdatedAt?: boolean } = {}): Promise<DeadStockResult> {
   const base = deadStockBase(now)
   const where = deadStockWhere(now)
   const count = async (w = where) => Number((await db.$queryRaw<{ n: bigint }[]>`select count(*) as n from "Listing" l where ${w}`)[0]?.n ?? 0)
-  if (opts.dryRun) return { deleted: 0, mediaQueued: 0, seen: 0, revived: 0, remaining: await count(), dryRun: true, ifSeeded: await count(deadStockAged(now)) }
+  if (opts.dryRun) return { archiveExpired: 0, deleted: 0, mediaQueued: 0, seen: 0, revived: 0, remaining: await count(), dryRun: true, ifSeeded: await count(deadStockAged(now)) }
 
   const seeding = !!opts.seedFromUpdatedAt && now < DEAD_STOCK_SEED_UNTIL && !(await db.$queryRaw<unknown[]>`select 1 from "DeadStockSeen" limit 1`).length
   // ⛔ A CLOCK IS ONLY WORTH WHAT IT WATCHED (opus, commit gate): after a gap (the timer off) a row may have lived and died
@@ -147,6 +161,8 @@ export async function purgeDeadStock(now = new Date(), opts: { dryRun?: boolean;
   // Written last: a run whose clock statements failed watched nothing.
   await db.$executeRaw`insert into "DeadStockRun" ("id", "lastRunAt") values (1, ${utc(now)}) on conflict ("id") do update set "lastRunAt" = excluded."lastRunAt"`
 
+  const archiveExpired = await db.$executeRaw`delete from "ListingArchive" where "keepUntil" < ${utc(now)}`
+
   const started = Date.now()
   const maxRows = Math.min(opts.maxRows ?? DEAD_STOCK.maxPerRun, DEAD_STOCK.maxPerRun)
   let deleted = 0
@@ -161,9 +177,15 @@ export async function purgeDeadStock(now = new Date(), opts: { dryRun?: boolean;
       // the rows (a new chat's FK check waits for it, then finds no listing); the DELETE that follows is a new statement
       // with a new snapshot, so it sees every chat, order and report committed before the lock.
       await tx.$queryRaw`select l.id from "Listing" l where l.id = any(${ids}::text[]) for update`
-      const gone = await tx.$queryRaw<{ id: string; images: string | null; video: string | null }[]>`
-        delete from "Listing" l where l.id = any(${ids}::text[]) and ${where} returning l.id, l.images, l.video`
+      const gone = await tx.$queryRaw<{ id: string; images: string | null; video: string | null; info: unknown }[]>`
+        delete from "Listing" l where l.id = any(${ids}::text[]) and ${where}
+        returning l.id, l.images, l.video, ${ARCHIVED_INFO} as info`
       if (!gone.length) return { rows: 0, media: 0 }
+      // ⛔ ASYNC, AND NOT THE DEFAULT QUALITY 11 (opus, commit gate): this runs in the process that serves eno.vn. Off the event
+      // loop, quality 5 packs a 500-listing batch in tens of milliseconds.
+      const data = await compress(Buffer.from(gone.map((g) => JSON.stringify(g.info)).join('\n') + '\n', 'utf8'), { params: { [zlib.BROTLI_PARAM_QUALITY]: 5 } })
+      await tx.$executeRaw`insert into "ListingArchive" ("id", "archivedAt", "keepUntil", "encoding", "rows", "sha256", "data")
+        values (${randomUUID()}, ${utc(now)}, ${utc(new Date(now.getTime() + DEAD_STOCK.archiveDays * DAY_MS))}, 'jsonl+br', ${gone.length}, ${createHash('sha256').update(data).digest('hex')}, ${data})`
       const refs = gone.flatMap(mediaUrlsOf).map((u) => listingObjectKey(u)).filter((k): k is NonNullable<typeof k> => !!k).map((k) => ({ bucket: k.bucket, path: k.key }))
       // 1,000 at a time: one upsert binds three values a row, and a batch of photo-heavy rentals would pass the limit.
       for (let i = 0; i < refs.length; i += 1000) await writeTombstones(tx, refs.slice(i, i + 1000), 'dead_stock')
@@ -181,5 +203,5 @@ export async function purgeDeadStock(now = new Date(), opts: { dryRun?: boolean;
     mediaQueued += done.media
     if (done.rows === 0) break // the select's rows all gained a reason to stay — nothing more to do this run
   }
-  return { deleted, mediaQueued, seen, revived, remaining: await count(), dryRun: false }
+  return { archiveExpired, deleted, mediaQueued, seen, revived, remaining: await count(), dryRun: false }
 }

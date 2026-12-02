@@ -13,7 +13,7 @@ export const maxDuration = 300 // row batches stop starting at 120 s, the media 
 // `?seed=1` — ONCE, for the 2026-12-02 backlog the owner reviewed: rows already dead are seen as of their updatedAt;
 // ignored once DeadStockSeen holds a row. The dry run's `ifSeeded` is what that first run would take.
 //
-// Response: `{ ok, deleted, mediaQueued, seen, revived, remaining, dryRun, media, checkedAt }`. A backlog is not a failure:
+// Response: `{ ok, archiveExpired, deleted, mediaQueued, seen, revived, remaining, dryRun, media, checkedAt }`. A backlog is not a failure:
 // the next run carries on. Auth failures are `route()`'s 401.
 export const GET = route({ auth: 'cron' }, async ({ req }) => {
   const q = new URL(req.url).searchParams

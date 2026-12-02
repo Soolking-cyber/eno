@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { brotliDecompressSync } from 'node:zlib'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 /**
@@ -13,7 +15,7 @@ const DAY = 24 * 60 * 60 * 1000
 const ago = (d: number) => new Date(NOW.getTime() - d * DAY)
 const STORE = 'https://sb.eno.vn/storage/v1/object/public/'
 
-const h = vi.hoisted(() => ({ queries: [] as string[], ids: [] as string[][], gone: [] as Row[][], storage: [] as Row[], audits: [] as Row[], counts: [] as number[], seen: false, ran: true }))
+const h = vi.hoisted(() => ({ archive: [] as unknown[][], archiveFails: false, queries: [] as string[], ids: [] as string[][], gone: [] as Row[][], storage: [] as Row[], audits: [] as Row[], counts: [] as number[], seen: false, ran: true }))
 
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/db', () => {
@@ -21,6 +23,7 @@ vi.mock('@/lib/db', () => {
   const run = async (strings: TemplateStringsArray, values: unknown[]) => {
     const text = strings.reduce((acc, str, i) => acc + str + (i < values.length ? ((values[i] as { sql?: string })?.sql ?? '?') : ''), '')
     h.queries.push(text)
+    if (/^\s*insert into "ListingArchive"/.test(text)) { if (h.archiveFails) throw new Error('archive down'); h.archive.push(values) }
     if (/^\s*select count/.test(text)) return [{ n: BigInt(h.counts.shift() ?? 0) }]
     if (/^\s*select l\.id[\s\S]*for update/.test(text)) return []
     if (/^\s*select l\.id/.test(text)) return (h.ids.shift() ?? []).map((id) => ({ id }))
@@ -45,7 +48,7 @@ vi.mock('@/lib/listing-image', () => ({
   },
 }))
 
-const { DEAD_STOCK, DEAD_STOCK_CLEARED_HIDDEN, DEAD_STOCK_OWNED_FEEDS, DEAD_STOCK_PROTECTED_SELLERS, DEAD_STOCK_SEED_UNTIL, deadStockAged, deadStockWhere, purgeDeadStock } = await import('./dead-stock')
+const { ARCHIVED_INFO, DEAD_STOCK, DEAD_STOCK_CLEARED_HIDDEN, DEAD_STOCK_OWNED_FEEDS, DEAD_STOCK_PROTECTED_SELLERS, DEAD_STOCK_SEED_UNTIL, deadStockAged, deadStockWhere, purgeDeadStock } = await import('./dead-stock')
 
 type Pg = { exec: (sql: string) => Promise<unknown>; query: (sql: string, params?: unknown[]) => Promise<{ rows: Row[] }> }
 const pglite = await (async (): Promise<{ PGlite: { create: () => Promise<Pg> } } | null> => {
@@ -127,29 +130,34 @@ describe.skipIf(!pglite)('deadStockWhere — EXECUTED in PGlite', () => {
     await pg.query(`update "Listing" set "updatedAt" = $1::timestamptz at time zone 'utc' where id = 'cleared'`, [ago(90).toISOString()])
     // the age-only count (the dry run's ifSeeded) adds exactly the rows whose clock has not run
     const a = deadStockAged(NOW)
+    // what the archive keeps: the whole row but the media and the derived search text — EXECUTED
+    await pg.exec(`alter table "Listing" add images text default '["x"]', add video text default 'v', add "searchText" text default 's', add title text default 'Căn hộ'`)
+    const info = (await pg.query(`select ${ARCHIVED_INFO.text} as info from "Listing" l where l.id = 'expired-8d'`)).rows[0].info
+    expect(info).toMatchObject({ id: 'expired-8d', status: 'expired', externalId: 'bds:1', title: 'Căn hộ' })
+    for (const k of ['images', 'video', 'searchText']) expect(info).not.toHaveProperty(k)
     const aged = (await pg.query(`select l.id from "Listing" l where ${a.text}`, a.values)).rows.map((r) => r.id)
     expect(aged.filter((id) => !got.includes(id)).sort()).toEqual(['not-seen', 'seen-yesterday'])
   }, 60_000)
 })
 
 describe('purgeDeadStock — the run', () => {
-  beforeEach(() => { h.queries = []; h.ids = []; h.gone = []; h.storage = []; h.audits = []; h.counts = []; h.seen = false; h.ran = true })
+  beforeEach(() => { h.archive = []; h.archiveFails = false; h.queries = []; h.ids = []; h.gone = []; h.storage = []; h.audits = []; h.counts = []; h.seen = false; h.ran = true })
 
   it('a dry run only counts', async () => {
     h.counts = [0, 130_000]
-    expect(await purgeDeadStock(NOW, { dryRun: true })).toEqual({ deleted: 0, mediaQueued: 0, seen: 0, revived: 0, remaining: 0, dryRun: true, ifSeeded: 130_000 })
+    expect(await purgeDeadStock(NOW, { dryRun: true })).toEqual({ archiveExpired: 0, deleted: 0, mediaQueued: 0, seen: 0, revived: 0, remaining: 0, dryRun: true, ifSeeded: 130_000 })
     expect(h.queries.some((q) => /delete|insert/.test(q))).toBe(false)
   })
 
   it('deletes under the rule, queues first-party media only, journals each batch, and stops when nothing is left', async () => {
     h.ids = [['a', 'b'], []]
     h.gone = [[
-      { id: 'a', images: JSON.stringify([`${STORE}listings/imported/a1.webp`, 'https://cdn.partner.vn/x.jpg']), video: null },
-      { id: 'b', images: JSON.stringify([`${STORE}listings/imported/b1.webp`]), video: `${STORE}listing-videos/b.mp4` },
+      { id: 'a', info: { id: 'a', title: 'Căn hộ Q1', price: 12000000 }, images: JSON.stringify([`${STORE}listings/imported/a1.webp`, 'https://cdn.partner.vn/x.jpg']), video: null },
+      { id: 'b', info: { id: 'b', title: 'Xe\nmáy' }, images: JSON.stringify([`${STORE}listings/imported/b1.webp`]), video: `${STORE}listing-videos/b.mp4` },
     ]]
     h.counts = [0]
     const r = await purgeDeadStock(NOW)
-    expect(r).toEqual({ deleted: 2, mediaQueued: 3, seen: 0, revived: 0, remaining: 0, dryRun: false })
+    expect(r).toEqual({ archiveExpired: 0, deleted: 2, mediaQueued: 3, seen: 0, revived: 0, remaining: 0, dryRun: false })
     expect(h.storage).toEqual([
       { bucket: 'listings', path: 'imported/a1.webp', reason: 'dead_stock' },
       { bucket: 'listings', path: 'imported/b1.webp', reason: 'dead_stock' },
@@ -157,6 +165,14 @@ describe('purgeDeadStock — the run', () => {
     ])
     expect(h.audits).toHaveLength(1)
     expect(h.audits[0]).toMatchObject({ action: 'listing.dead_stock_deleted', subjectType: 'listing', detail: { count: 2, ids: ['a', 'b'], mediaQueued: 3 } })
+    // ⛔ the text is saved in the same transaction: one compressed row, every deleted listing in it, its own checksum
+    expect(h.archive).toHaveLength(1)
+    const data = h.archive[0].find((v): v is Buffer => Buffer.isBuffer(v))!
+    expect(brotliDecompressSync(data).toString('utf8').trimEnd().split('\n').map((l) => JSON.parse(l))).toEqual([
+      { id: 'a', title: 'Căn hộ Q1', price: 12000000 }, { id: 'b', title: 'Xe\nmáy' },
+    ])
+    expect(h.archive[0]).toContain(2)
+    expect(h.archive[0]).toContain(createHash('sha256').update(data).digest('hex'))
     // the delete carries the whole rule again, not only the ids
     const del = h.queries.find((q) => /delete from "Listing"/.test(q))!
     // ⛔ and the rows are locked by an EARLIER statement, so the delete's snapshot sees every chat committed before the lock
@@ -196,6 +212,21 @@ describe('purgeDeadStock — the run', () => {
     h.queries = []; h.ran = false
     await purgeDeadStock(NOW)
     expect(h.queries.some((q) => /^\s*delete from "DeadStockSeen"\s*$/.test(q))).toBe(true)
+  })
+
+  it('⛔ no copy, no delete: a failed archive write fails the batch (its transaction rolls back) before any photo is queued', async () => {
+    h.ids = [['a']]
+    h.gone = [[{ id: 'a', info: { id: 'a' }, images: JSON.stringify([`${STORE}listings/a.webp`]), video: null }]]
+    h.archiveFails = true
+    await expect(purgeDeadStock(NOW)).rejects.toThrow('archive down')
+    expect(h.storage).toEqual([])
+    expect(h.audits).toEqual([])
+  })
+
+  it('the archive drops what is past its year, every run', async () => {
+    await purgeDeadStock(NOW)
+    expect(h.queries.some((q) => /delete from "ListingArchive" where "keepUntil" </.test(q))).toBe(true)
+    expect(DEAD_STOCK.archiveDays).toBe(366)
   })
 
   it('the rule\'s ages', () => {

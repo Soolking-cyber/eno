@@ -208,9 +208,9 @@ declare -A SCHED=(
 # ⚠️ indexnow reaches OUT to www.bing.com with at most a few hundred URLs, twice a day, and only once a
 # key is set. It writes only its own kv rows (indexnow:*). A guard trip exits non-zero on purpose (409):
 # the unit then shows in `systemctl --failed` until the hold re-baselines or someone runs ?rebaseline=1.
-# ⚠️ listing-tombstone-retention is SAFE to enable now because it cannot act for three years: no listing
+# ⚠️ listing-tombstone-retention is SAFE to enable now because it cannot act before a year is up: no listing
 # tombstone existed before 2026-10-01 (measured that day: 0 rows with status 'removed', 0 listing.removed
-# audit rows), so nothing can be past its retention before 2029-10-01. It is enabled now precisely so
+# audit rows), so nothing can be past its retention before 2027-10-02. It is enabled now precisely so
 # that date does not depend on anyone remembering it. Until then every run is a 200 with {scrubbed:0}.
 # ⚠️ teacher-draft-retention is SAFE to enable at once: it deletes only TeacherDraft rows untouched for 90 days — the
 # table reaches production empty, so for 90 days it cannot delete anything.
