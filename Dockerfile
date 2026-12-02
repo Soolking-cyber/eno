@@ -31,6 +31,9 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+# The type check inside `next build` needs a little over Node's default heap (4,288 MB on the box): on 2026-12-02 it died at 4,083 MB
+# ("Ineffective mark-compacts near heap limit"); it needs 3.9–4.1 GB. Kept low: the box also serves production. This stage only; the runtime image sets its own.
+ENV NODE_OPTIONS=--max-old-space-size=4608
 # Build-time env arrives as a BuildKit secret (docker build --secret id=buildenv,src=…):
 # NEXT_PUBLIC_* values are INLINED into the client bundle, and DATABASE_URL is read if
 # any route pre-renders against the DB. A secret mount — unlike --build-arg — never
