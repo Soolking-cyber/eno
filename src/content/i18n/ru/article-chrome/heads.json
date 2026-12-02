@@ -14,6 +14,10 @@
     "{name} in Vietnam | {site}": "{name} во Вьетнаме | {site}",
     "{name} in Vietnam: live listings with prices, photos and locations on {site}. Filter by area and price.": "{name} во Вьетнаме: актуальные объявления с ценами, фото и локациями на {site}. Фильтруйте по району и цене.",
     "{name}: {place} | {site}": "{name}: {place} | {site}",
-    "{name}, {place}: live listings with prices, photos and locations on {site}. Filter by price.": "{name}, {place}: актуальные объявления с ценами, фото и локациями на {site}. Фильтруйте по цене."
+    "{name}, {place}: live listings with prices, photos and locations on {site}. Filter by price.": "{name}, {place}: актуальные объявления с ценами, фото и локациями на {site}. Фильтруйте по цене.",
+    "{name}: open teaching jobs | {site}": "{name}: открытые вакансии для преподавателей | {site}",
+    "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "Открытые вакансии для преподавателей в {name}, Хошимин. Отзывов и данных о зарплате от преподавателей пока нет.",
+    "{name}: teacher reviews, pay and jobs | {site}": "{name}: отзывы преподавателей, зарплата и вакансии | {site}",
+    "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "Что преподаватели говорят о {name}, Хошимин: голоса, плюсы и минусы, зарплата по данным преподавателей и открытые вакансии."
   }
 }
