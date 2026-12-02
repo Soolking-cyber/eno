@@ -4,13 +4,13 @@
   "description": "Thay màn hình MacBook ở Thủ Đức: trung tâm ủy quyền Apple hay cửa hàng ngoài, bảng giá theo đời máy tháng 10/2026, bảo hành 90 ngày hay 6 tháng.",
   "h1": "Thay màn hình MacBook ở quận Thủ Đức: nơi sửa, bảng giá theo đời máy và bảo hành",
   "eyebrow": "Sửa chữa điện tử",
-  "intro": "Ở Thủ Đức, bạn có thể thay màn hình MacBook tại CareS, trung tâm ủy quyền Apple ở 139 Trần Não, với linh kiện được bảo hành 90 ngày, hoặc ở cửa hàng ngoài như Điện Thoại Vui (25 Võ Văn Ngân), nơi bảo hành 6 tháng. Giá tại trung tâm ủy quyền phụ thuộc vào đời máy. Màn MacBook Pro 16 inch đời mới là loại đắt nhất. Trước khi thay, hãy sao lưu dữ liệu và yêu cầu báo giá rõ ràng.",
+  "intro": "Ở Thủ Đức, bạn có thể thay màn hình MacBook tại CareS ở 139 Trần Não, theo CellphoneS (đơn vị vận hành CareS) là trung tâm ủy quyền Apple, với linh kiện được bảo hành 90 ngày, hoặc ở cửa hàng ngoài như Điện Thoại Vui (25 Võ Văn Ngân), nơi bảo hành 6 tháng. Giá tại trung tâm ủy quyền phụ thuộc vào đời máy. Màn MacBook Pro 16 inch đời mới là loại đắt nhất. Trước khi thay, hãy sao lưu dữ liệu và yêu cầu báo giá rõ ràng.",
   "keyPoints": [
     "Theo bài viết của CellphoneS cập nhật ngày 15/06/2026, CareS (trung tâm bảo hành ủy quyền Apple) có chi nhánh ở 139 Trần Não, khu Quận 2 cũ thuộc Thủ Đức. Chi nhánh mở cửa 8:30–20:00 từ thứ Hai đến thứ Bảy và 8:30–18:00 Chủ nhật.",
-    "Theo bảng giá TopCare (AASP do Thế Giới Di Động vận hành) cập nhật ngày 14/10/2026, thay màn MacBook Air M1 hết {{vnd:11100000}}, còn MacBook Pro 16 inch từ 2021 trở đi hết {{vnd:22800000}}.",
+    "Theo bảng giá TopCare (AASP do Thế Giới Di Động vận hành) cập nhật ngày 14/10/2026, thay màn MacBook Air M1 hết {{vnd:11100000}}, còn MacBook Pro 16 inch từ 2021 trở đi hết {{vnd:22800000}}. Đây là giá riêng của TopCare, nơi không có chi nhánh ở Thủ Đức. CareS không đăng giá và có thể tính khác.",
     "Theo điều khoản sửa chữa của Apple, linh kiện thay tại Apple hoặc trung tâm ủy quyền được bảo hành **90 ngày**. Theo trang sửa Mac của Apple, các trung tâm ủy quyền tự quyết định phí. AASP báo giá ước tính sau khi kiểm tra máy.",
     "Bảo hành 1 năm của Apple không áp dụng cho màn vỡ do rơi, va đập hay vào nước. Máy đã sửa ở nơi không được Apple ủy quyền cũng có thể mất bảo hành cho phần hư hỏng do lần sửa đó gây ra.",
-    "Cửa hàng ngoài thường báo giá thấp hơn: Điện Thoại Vui Thủ Đức ghi thay màn MacBook **từ {{vnd:3000000}}**, bảo hành 6 tháng, nhưng không nói rõ loại màn."
+    "Điện Thoại Vui Thủ Đức ghi thay màn MacBook **từ {{vnd:3000000}}**, giá khởi điểm thấp hơn, nhưng trang không có giá theo từng đời máy và không nói rõ loại màn. Cửa hàng này bảo hành 6 tháng, so với 90 ngày ở trung tâm ủy quyền."
   ],
   "sections": [
     {
@@ -73,7 +73,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Theo bảng giá TopCare cập nhật ngày 14/10/2026, tại trung tâm ủy quyền Apple, thay màn MacBook Air có giá từ {{vnd:11100000}} đến {{vnd:15300000}}, còn MacBook Pro từ {{vnd:15100000}} đến {{vnd:22800000}}. Giá đã gồm cả cụm màn hình. Kính và tấm nền của MacBook được ép liền thành một khối, nên vỡ kính thường phải thay cả cụm."
+          "text": "Theo bảng giá TopCare cập nhật ngày 14/10/2026, thay màn MacBook Air tại TopCare có giá từ {{vnd:11100000}} đến {{vnd:15300000}}, còn MacBook Pro từ {{vnd:15100000}} đến {{vnd:22800000}}. Đây là giá của riêng TopCare, trung tâm ủy quyền Apple do Thế Giới Di Động vận hành, và TopCare không có chi nhánh ở Thủ Đức. CareS ở Trần Não không đăng giá và có thể tính khác. Giá đã gồm cả cụm màn hình. Kính và tấm nền của MacBook được ép liền thành một khối, nên vỡ kính thường phải thay cả cụm."
         },
         {
           "type": "table",
@@ -145,7 +145,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Thay ở trung tâm ủy quyền đắt hơn, nhưng bạn được dùng linh kiện Apple và được bảo hành 90 ngày. AASP báo giá ước tính sau khi kiểm tra máy. Thay ở cửa hàng ngoài rẻ hơn và bảo hành lâu hơn, nhưng loại màn và chất lượng tùy từng nơi."
+          "text": "Thay ở trung tâm ủy quyền đắt hơn, nhưng bạn được dùng linh kiện Apple và được bảo hành 90 ngày. AASP báo giá ước tính sau khi kiểm tra máy. Với cửa hàng ngoài, bài này chỉ đọc trang của một nơi là Điện Thoại Vui: giá khởi điểm của cửa hàng này thấp hơn, nhưng trang không có giá theo từng đời máy và không ghi loại màn. Điện Thoại Vui bảo hành 6 tháng, so với 90 ngày ở trung tâm ủy quyền."
         },
         {
           "type": "table",
@@ -180,7 +180,7 @@
         },
         {
           "type": "p",
-          "text": "Theo [điều khoản sửa chữa của Apple](https://www.apple.com/legal/sales-support/terms/repair/generalservice/servicetermsvi/), mọi linh kiện dùng để sửa được bảo hành 90 ngày đối với lỗi vật liệu và gia công. [Bảo hành giới hạn của Apple](https://www.apple.com/legal/warranty/products/embedded-mac-warranty-rest-of-apac-vietnamese.html) không áp dụng cho hư hỏng do người không phải Apple hoặc nhà cung cấp ủy quyền sửa, và cho hư hỏng do dùng linh kiện bên thứ ba. Vì vậy, nếu máy còn bảo hành, bạn nên mang tới trung tâm ủy quyền trước."
+          "text": "Theo [điều khoản sửa chữa của Apple](https://www.apple.com/legal/sales-support/terms/repair/generalservice/servicetermsvi/), mọi linh kiện dùng để sửa được bảo hành 90 ngày đối với lỗi vật liệu và gia công. [Bảo hành giới hạn của Apple](https://www.apple.com/legal/warranty/products/embedded-mac-warranty-rest-of-apac-vietnamese.html) không áp dụng cho hư hỏng do người không phải Apple hoặc nhà cung cấp ủy quyền sửa, và cho hư hỏng do dùng linh kiện bên thứ ba không đạt chuẩn, tức là không đáp ứng thông số kỹ thuật của Apple. Vì vậy, nếu máy còn bảo hành, bạn nên mang tới trung tâm ủy quyền trước."
         },
         {
           "type": "h3",
@@ -321,7 +321,7 @@
     },
     {
       "q": "Thay màn hình MacBook Air M1 bao nhiêu tiền?",
-      "a": "Giá thay màn MacBook Air M1 ở trung tâm ủy quyền Apple nằm trong bảng giá TopCare cập nhật ngày 14/10/2026, ở mục giá phía trên bài. Có đời máy phải thay thêm cảm biến nắp, và phần này được tính thêm. Cửa hàng độc lập ở Thủ Đức thường báo giá thấp hơn, nhưng loại màn tùy từng nơi. Bạn nên hỏi báo giá bằng văn bản cho đúng mã máy trước khi đồng ý thay."
+      "a": "Theo bảng giá TopCare cập nhật ngày 14/10/2026, MacBook Air M1 (2020) là đời máy có giá thay màn thấp nhất trong bảng giá MacBook của TopCare, chưa bằng một nửa giá thay màn MacBook Pro 16 inch từ 2021. Đây là giá riêng của TopCare, trung tâm ủy quyền Apple do Thế Giới Di Động vận hành và không có chi nhánh ở Thủ Đức. CareS ở Trần Não không đăng giá và có thể tính khác. Hãy xin báo giá bằng văn bản cho đúng mã máy."
     },
     {
       "q": "Thay màn hình MacBook ngoài có mất bảo hành Apple không?",

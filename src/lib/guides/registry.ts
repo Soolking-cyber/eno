@@ -50,7 +50,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'tuyen-giao-vien-nuoc-ngoai', lang: 'vi', published: '2026-11-18', reviewed: '2026-11-18', reviewedDigest: 'aea55f964498b609' },
   { slug: 'vietnam-school-leaders-english-requirements', lang: 'en', published: '2026-11-18', reviewed: '2026-11-18', reviewedDigest: '6e97925fe752ec81', pair: 'hieu-truong-phai-biet-tieng-anh-thong-tu-94' },
   { slug: 'mua-iphone-o-viet-nam-co-re-hon-khong', lang: 'vi', published: '2026-11-19', reviewed: '2026-11-19', reviewedDigest: '114e27d673d69420', pair: 'is-it-cheaper-to-buy-iphone-in-vietnam' },
-  { slug: 'is-it-cheaper-to-buy-iphone-in-vietnam', lang: 'en', published: '2026-11-19', reviewed: '2026-11-19', reviewedDigest: 'e0c124aa9c5dbdbc', pair: 'mua-iphone-o-viet-nam-co-re-hon-khong' },
+  { slug: 'is-it-cheaper-to-buy-iphone-in-vietnam', lang: 'en', published: '2026-11-19', updated: '2026-12-02', released: '2026-11-19', reviewed: '2026-12-02', reviewedDigest: '6785ce9052f76b81', pair: 'mua-iphone-o-viet-nam-co-re-hon-khong' },
   { slug: 'rent-your-apartment-to-foreigners-ho-chi-minh-city', lang: 'en', published: '2026-11-19', reviewed: '2026-11-19', reviewedDigest: 'de3f0b715cf2b9d1', pair: 'cho-thue-can-ho-nguoi-nuoc-ngoai-tphcm' },
   { slug: 'apartment-for-rent-in-tay-ho', lang: 'en', published: '2026-11-19', updated: '2026-11-26', released: '2026-11-19', reviewed: '2026-11-26', reviewedDigest: '8ad9843cd2d6e4fe', pair: 'thue-can-ho-tay-ho' },
   { slug: 'thue-can-ho-tay-ho', lang: 'vi', published: '2026-11-19', updated: '2026-11-26', released: '2026-11-19', reviewed: '2026-11-26', reviewedDigest: '5d457955344c0d0c', pair: 'apartment-for-rent-in-tay-ho' },
@@ -205,7 +205,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'cua-hang-ban-iphone-gan-day', lang: 'vi', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: '6de01fcc55edc1dd', pair: 'iphones-for-sale-near-me' },
   { slug: 'iphones-for-sale-near-me', lang: 'en', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: 'edaef90a8a2e0ab9', pair: 'cua-hang-ban-iphone-gan-day' },
   { slug: 'free-classifieds-vietnam', lang: 'en', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: '164220113c2fdc02', pair: 'dang-tin-rao-vat-mien-phi' },
-  { slug: 'thay-man-hinh-macbook-quan-thu-duc', lang: 'vi', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: '53021d687bb93cb9' },
+  { slug: 'thay-man-hinh-macbook-quan-thu-duc', lang: 'vi', published: '2026-12-02', updated: '2026-12-02', released: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: '57c80ae40ad47fb9' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
