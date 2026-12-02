@@ -8,7 +8,7 @@ import { COVER_CONSENT_VERSION } from '@/lib/teachers/cover'
 import { TEACHING_JOB_WHERE, provinceToCitySlug } from '@/lib/teachers/match-io'
 import { JOB_BOARDS } from '@/lib/job-listing'
 import { NOT_A_REVIEW_SEATS_LISTING } from '@/lib/review-seat-accounts'
-import { JOBS_DESK_SELLER_ID, JOB_DMS_MODE_KEY, JOB_DM_RULES, type JobDmsMode } from './constants'
+import { JOBS_DESK_SELLER_ID, JOB_DMS_MODE_KEY, JOB_DM_RULES, type JobDmsMode, broadcastOf } from './constants'
 import { JOB_DM_ON_VERSIONS, defaultOnTeacherWhere, enrolDefaultOn } from './consent'
 import { RULES_VERSION, foldPost, readPost, titleNamesOtherSubject, type RuleFacts } from './extract'
 import { decide } from './facts'
@@ -358,6 +358,7 @@ export function jobFromListing(l: ListingRow): Job | null {
   const pay = l.salaryM ? { min: l.salaryM * 1_000_000, max: l.salaryM * 1_000_000, unit: 'month' as const, text: '' } : f.pay
   return {
     key: `listing:${l.id}`, kind: 'job_offer', employment: f.employment.filter((e) => e !== 'cover'), places, pay, schedule: null,
+    ...(broadcastOf(l) ? { audience: broadcastOf(l) } : {}),
     ageGroups: f.ageGroups, subjects: f.subjects, languages: f.languages, requirements: f.requirements, postedAt: l.createdAt,
     item: {
       title: l.title.slice(0, 120), pay: payText(pay),

@@ -328,7 +328,12 @@
  * (no untick any more), and Google's news.google.com code loads once a page asked Google for an ad, not while the notice
  * shows. Outside any amendment, so this date moves; if the deploy slips past 2026-12-01 ICT, re-date it to that day.
  */
-export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-01'
+// 2026-12-02 (owner: "up the cap to 5 messages until techer replies"): eno.vn's jobs desk may send a teacher at most FIVE
+// messages until the teacher replies (was two; every other account keeps two) — the teacher-messaging and job-messages
+// paragraphs; and one job the team picks may go to every job-messages teacher living in Vietnam (JOB_DM_BROADCAST).
+// Live with the deploy, as the other job-messages changes. ⛔ If that deploy slips past 2026-12-02 ICT, re-date
+// this to the day it runs and retake the fingerprint.
+export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-02'
 
 /**
  * ⛔ THE TEXT THAT DATE DATES — a fingerprint of /privacy as rendered (both editions, English and Vietnamese), checked
@@ -354,4 +359,4 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-01'
 // after 2026-11-30 ICT, re-date PRIVACY_TEXT_PUBLISHED to that day. Retaken then.
 // 2026-12-01: "Remove ads" beside every ad replaces the cookie notice's "No ads" tick (the AdSense paragraph's exception, the
 // "Small reminders" row, when news.google.com's code loads) — dated above, outside any amendment. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = '13109ca2d04ab2c7'
+export const PRIVACY_TEXT_FINGERPRINT = 'edd5ea8e6c075a3d'

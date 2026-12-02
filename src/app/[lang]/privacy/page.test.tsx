@@ -294,12 +294,12 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
   it('is dated on its own: the Terms did not change, so the later date is PRIVACY_TEXT_PUBLISHED', async () => {
     const { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT } = await import('@/lib/compliance/legal-amendment')
     const { PRIVACY_TEXT_PUBLISHED } = await import('@/lib/compliance/privacy-updated')
-    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-01')
-    // "Remove ads" beside every ad (owner, 2026-12-01) is outside any amendment: the policy's own date moves past the Quy chế's
+    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-02')
+    // The jobs desk's cap of five (owner, 2026-12-02), like "Remove ads" beside every ad (2026-12-01), is outside any amendment: the policy's own date moves past the Quy chế's
     // version 10 (2026-11-30), re-dated to the deploy day if it slips.
     expect(PRIVACY_TEXT_PUBLISHED > REGULATIONS_AMENDMENT.published).toBe(true)
     expect(PRIVACY_TEXT_PUBLISHED > LEGAL_AMENDMENT.published).toBe(true)
-    expect(await policy('marketplace')).toContain('Last updated: 1 December 2026')
+    expect(await policy('marketplace')).toContain('Last updated: 2 December 2026')
   })
 })
 
@@ -1043,9 +1043,9 @@ describe('/privacy — the listing photo check', () => {
 describe('/privacy — the one-time Zalo invite', () => {
   it('both editions, both languages', async () => {
     for (const site of ['marketplace', 'services'] as const) {
-      expect(await policy(site), site).toContain('And once, if your cover lessons are on and you have never given a Zalo number for urgent cover, we tell you about it: in that chat when job messages are on and no message from us there is waiting for your reply — it then counts toward the two messages until you reply — otherwise in the app only, and never while job messages are paused; we keep when we told you, and it is included when you download your data.')
+      expect(await policy(site), site).toContain('And once, if your cover lessons are on and you have never given a Zalo number for urgent cover, we tell you about it: in that chat when job messages are on and no message from us there is waiting for your reply — it then counts toward the five messages until you reply — otherwise in the app only, and never while job messages are paused; we keep when we told you, and it is included when you download your data.')
       cleanup()
-      expect(await policy(site, 'vi'), site).toContain('Và một lần, nếu bạn đang bật dạy thay và chưa từng đưa số Zalo cho dạy thay khẩn, chúng tôi sẽ thông báo cho bạn về mục này: trong cuộc trò chuyện đó khi tin nhắn việc làm đang bật và không có tin nhắn nào của chúng tôi ở đó đang chờ bạn trả lời — khi đó tin nhắn này được tính vào hai tin nhắn cho đến khi bạn trả lời — nếu không thì chỉ trong ứng dụng, và không bao giờ khi tin nhắn việc làm đang tạm dừng; chúng tôi lưu thời điểm đã thông báo cho bạn, và thông tin này được đưa vào khi bạn tải xuống dữ liệu của mình.')
+      expect(await policy(site, 'vi'), site).toContain('Và một lần, nếu bạn đang bật dạy thay và chưa từng đưa số Zalo cho dạy thay khẩn, chúng tôi sẽ thông báo cho bạn về mục này: trong cuộc trò chuyện đó khi tin nhắn việc làm đang bật và không có tin nhắn nào của chúng tôi ở đó đang chờ bạn trả lời — khi đó tin nhắn này được tính vào năm tin nhắn cho đến khi bạn trả lời — nếu không thì chỉ trong ứng dụng, và không bao giờ khi tin nhắn việc làm đang tạm dừng; chúng tôi lưu thời điểm đã thông báo cho bạn, và thông tin này được đưa vào khi bạn tải xuống dữ liệu của mình.')
       cleanup()
     }
   })
@@ -1066,7 +1066,7 @@ describe('/privacy — teacher job messages (the jobs desk)', () => {
     'if a reply may be asking us to stop, we pause the messages and ask you — tap “Keep sending jobs” to get them again, and if you don’t, they switch off after 14 days.',
     'To choose the jobs for you we use where you live (in Vietnam or abroad), the places you can teach, the work you want, your subjects, age groups, English level, degree, certificate types, years of experience and expected salary — and, while cover lessons are on, your cover areas, free periods and hourly rate.',
     'This runs on our own server in Vietnam: no AI company outside Vietnam receives your profile for it.',
-    'You get at most one jobs message and one cover-lesson message a day, each with at most five jobs, and at most two messages until you reply',
+    'You get at most one jobs message and one cover-lesson message a day, each with at most five jobs, and at most five messages until you reply',
     'We keep the time job messages were switched on for you — by us, or by you with the version of the notice shown beside the switch — and the time they were switched off; reply STOP in that chat, or switch them off on the same page, at any time: the first message says how.',
     'We also tell each teacher once, in the app only, that job messages are on and where to switch them off.',
     'For every teacher profile, as part of the teacher service, until the teacher switches it off on the “Job messages” page or replies STOP: to send them automatic messages in eno.vn chat about jobs and cover lessons that fit their profile',
@@ -1082,7 +1082,7 @@ describe('/privacy — teacher job messages (the jobs desk)', () => {
     'không bao giờ được công khai — trừ một việc làm được đăng trong email thông báo việc làm của LinkedIn, dành cho giáo viên nước ngoài, có thể được đăng thêm trong mục Việc làm của eno.vn như các việc làm chúng tôi dẫn link từ các trang tuyển dụng: tiêu đề, nhà tuyển dụng, thành phố và đường link tới tin gốc, kèm ngày của thông báo; khi việc làm kết thúc, tin được ẩn và lưu lại, còn tiêu đề, nhà tuyển dụng và thành phố được giữ trong lịch sử tin tuyển dụng của chúng tôi tối đa 24 tháng.',
     'và nội dung được xóa sau 30 ngày kể từ khi chúng tôi nhận được — chỉ giữ mã định danh của tin tại nguồn, tối đa 6 tháng, để không gửi trùng một tin.',
     'không có công ty AI nào ngoài Việt Nam nhận hồ sơ của bạn cho việc này.',
-    'Bạn nhận tối đa một tin nhắn việc làm và một tin nhắn dạy thay mỗi ngày, mỗi tin tối đa năm việc, và tối đa hai tin nhắn cho đến khi bạn trả lời',
+    'Bạn nhận tối đa một tin nhắn việc làm và một tin nhắn dạy thay mỗi ngày, mỗi tin tối đa năm việc, và tối đa năm tin nhắn cho đến khi bạn trả lời',
     'bạn có thể trả lời STOP trong cuộc trò chuyện đó, hoặc tắt tại cùng trang đó, bất cứ lúc nào: tin nhắn đầu tiên sẽ hướng dẫn cách tắt.',
     'Với mọi hồ sơ giáo viên, như một phần của dịch vụ dành cho giáo viên, cho đến khi giáo viên tắt tại trang “Tin nhắn việc làm” hoặc trả lời STOP: để gửi cho giáo viên tin nhắn tự động',
     'chỉ đọc các tin tuyển dụng và không bao giờ đọc hồ sơ của giáo viên, và kết quả đọc của mô hình chỉ được ghi lại',
@@ -1097,7 +1097,7 @@ describe('/privacy — teacher job messages (the jobs desk)', () => {
     expect(JOB_DM_RULES.pauseToWithdrawDays).toBe(14) // "they switch off after 14 days"
     expect(JOB_DM_RULES.perDayPerKind).toBe(1) // "one jobs message and one cover-lesson message a day"
     expect(JOB_DM_RULES.jobsPerDm).toBe(5) // "each with at most five jobs"
-    expect(JOB_DM_RULES.unansweredMax).toBe(2) // "at most two messages until you reply"
+    expect(JOB_DM_RULES.unansweredMax).toBe(5) // "at most five messages until you reply" (owner, 2026-12-02)
   })
 
   it('⛔ both editions, both languages: the switch, the sources, the 30-day posts, what is used, on our own server, the caps, STOP', async () => {

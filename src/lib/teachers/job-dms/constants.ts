@@ -44,10 +44,12 @@ export const JOB_DM_RULES = {
   /** one JOBS message and one COVER message per teacher per Vietnam day, at most */
   perDayPerKind: 1,
   /**
-   * ⛔ /privacy: "an account can send a teacher at most two messages until the teacher replies" — the jobs desk is an
-   * account. Desk messages since the teacher's last message in the thread; at the cap the desk waits for a reply.
+   * ⛔ /privacy: the jobs desk may send a teacher at most FIVE messages until the teacher replies (owner, 2026-12-02: "up
+   * the cap to 5 messages until teacher replies" — 158 of 197 live teachers sat at the old two). Every other account
+   * keeps the two of the teacher-messaging paragraph (dm-quota.ts). Desk messages since the teacher's last message in
+   * the thread; at the cap the desk waits for a reply.
    */
-  unansweredMax: 2,
+  unansweredMax: 5,
   /** sends per run (the cron runs every 30 minutes in the daytime) */
   maxDmsPerRun: 60,
   /** a regular job is offered only this long after it was posted */
@@ -67,6 +69,24 @@ export const JOB_DM_RULES = {
 
 /** kv_store key of the send mode. kv_store is UNLOGGED: after a crash the key is gone and the mode falls back to shadow. */
 export const JOB_DMS_MODE_KEY = 'job-dms:mode'
+/**
+ * eno.vn job listings the owner sends to EVERY job-messages teacher living in Vietnam, not only to those whose areas, job type,
+ * age groups and pay fit (gates.ts fit, audience 'in-vietnam'). Owner, 2026-12-02, of La Mia Casa Montessori's preschool job:
+ * "send to everyone". Nationality is never a criterion (Labour Code art 3(8); Decree 283/2026 art 10(1)). Every other rule
+ * still holds: consent, STOP and pauses, quiet hours, one jobs message a day, unansweredMax, never the same job twice, and
+ * the listing's own 14 days (run.ts loadJobs).
+ */
+export const JOB_DM_BROADCAST: Readonly<Record<string, { audience: 'in-vietnam'; title: string }>> = {
+  // La Mia Casa Montessori, preschool English teacher, Gia Định (2026-12-02). Pinned to its TITLE: an edit that makes it another
+  // job ends the broadcast (opus, commit gate) — it is then matched like any other listing.
+  cmx5kf8qi00dv01mrj6fvsfs1: { audience: 'in-vietnam', title: 'Preschool English Teacher – La Mia Casa Montessori (Gia Dinh Ward, HCMC)' },
+}
+/** The broadcast audience of an eno.vn listing, while its title is still the one the owner chose to send. */
+export const broadcastOf = (l: { id: string; title: string }): 'in-vietnam' | undefined => {
+  const b = JOB_DM_BROADCAST[l.id]
+  return b && b.title === l.title ? b.audience : undefined
+}
+
 export type JobDmsMode = 'shadow' | 'live'
 
 export type JobSource = 'fb' | 'linkedin' | 'intake'

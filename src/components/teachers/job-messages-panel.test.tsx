@@ -107,7 +107,7 @@ describe('the job-messages page', () => {
       'on eno’s own server in Vietnam — no AI company outside Vietnam receives your profile for this',
       'English level, degree, certificate types, years of experience and expected salary',
       'your cover areas, free periods and hourly rate',
-      'At most one jobs message and one cover-lesson message a day, with at most 5 jobs in each, and at most two messages until you reply',
+      'At most one jobs message and one cover-lesson message a day, with at most 5 jobs in each, and at most five messages until you reply',
       'Reply STOP, or switch this off here, at any time.',
     ]) expect(notice, s).toContain(s)
     expect(screen.getByRole('link', { name: 'Privacy Policy' }).getAttribute('href')).toBe('/privacy')

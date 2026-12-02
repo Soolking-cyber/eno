@@ -55,6 +55,8 @@ export type MatchJob = {
   languages?: readonly string[]
   requirements: Requirements
   postedAt: Date
+  /** 'in-vietnam': the owner sends this job to every teacher living in Vietnam (constants.ts JOB_DM_BROADCAST) */
+  audience?: 'in-vietnam'
 }
 
 export type Fit = {
@@ -97,6 +99,13 @@ export function fit(t: MatchTeacher, job: MatchJob, now: Date): Fit {
   const no = (blocker: string): Fit => ({ ok: false, score: 0, reasons, notes, blocker })
   const cover = job.kind === 'cover_request'
   const online = onlineFor(t, job)
+
+  // ── 0. A job the owner sends to every teacher living in Vietnam (constants.ts JOB_DM_BROADCAST): where they live is the
+  //       only test; first in the message (the top score) ────────────────────────────────────────────────────────────────
+  if (job.audience === 'in-vietnam' && !cover) {
+    if (t.livesIn !== 'city' && t.livesIn !== 'elsewhere') return no('not-in-vietnam')
+    return { ok: true, score: 100, reasons: ['everyone-in-vietnam'], notes, blocker: null }
+  }
 
   // ── 1. The kind of work ───────────────────────────────────────────────────────────────────────────────────────────
   if (cover) {

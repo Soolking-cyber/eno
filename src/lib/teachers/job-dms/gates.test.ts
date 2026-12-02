@@ -59,6 +59,30 @@ describe('fit — cover requests', () => {
   })
 })
 
+describe('fit — a job sent to everyone in Vietnam (constants.ts JOB_DM_BROADCAST, owner 2026-12-02)', () => {
+  const job = { ...jobOf('Full-time preschool English teacher in Binh Thanh. 25-28 million VND/month.', 'listing:x'), audience: 'in-vietnam' as const }
+  it('fits every teacher living in Vietnam, whatever their areas, job type, ages and pay, first in the message', () => {
+    const hanoi = teacher({ livesIn: 'city', currentCity: 'ha-noi', teachAreas: ['ha-noi'], jobTypes: ['parttime'], ageGroups: ['adults'], expectedSalaryM: 60 })
+    expect(fit(hanoi, job, NOW)).toMatchObject({ ok: true, score: 100, reasons: ['everyone-in-vietnam'] })
+    expect(fit(teacher({ livesIn: 'elsewhere', jobTypes: [] }), job, NOW).ok).toBe(true)
+  })
+  it('not a teacher living abroad, nor one whose home is unknown', () => {
+    expect(fit(teacher({ livesIn: 'abroad' }), job, NOW).blocker).toBe('not-in-vietnam')
+    expect(fit(teacher({ livesIn: null }), job, NOW).blocker).toBe('not-in-vietnam')
+  })
+  it('only while the listing keeps the title the owner chose (an edit makes it another job)', async () => {
+    const { broadcastOf } = await import('./constants')
+    const title = 'Preschool English Teacher – La Mia Casa Montessori (Gia Dinh Ward, HCMC)'
+    expect(broadcastOf({ id: 'cmx5kf8qi00dv01mrj6fvsfs1', title })).toBe('in-vietnam')
+    expect(broadcastOf({ id: 'cmx5kf8qi00dv01mrj6fvsfs1', title: 'Sales manager' })).toBeUndefined()
+    expect(broadcastOf({ id: 'other', title })).toBeUndefined()
+  })
+  it('without the setting, the same job still meets the ordinary gates', () => {
+    const { audience: _, ...plain } = job
+    expect(fit(teacher({ teachAreas: ['ha-noi'], jobTypes: ['fulltime'] }), plain, NOW).ok).toBe(false)
+  })
+})
+
 describe('fit — jobs', () => {
   const FT = 'We are hiring a full-time English teacher in Da Nang. Bachelor degree and TEFL required, 2 years experience. Salary 25-30 million VND/month.'
   const dn = teacher({ currentCity: 'da-nang', teachAreas: ['da-nang'], jobTypes: ['fulltime'], expectedSalaryM: 25 })
