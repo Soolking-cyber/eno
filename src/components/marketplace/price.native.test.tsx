@@ -88,10 +88,10 @@ describe('<Price native>', () => {
     expect(text(<Price native price={2_600_000} currency="₫" priceUnit="VND" />)).toBe('2,600,000 đ')
   })
 
-  it('the detail price (not native) still leads with the pick, and its "≈" stays dollars', () => {
+  it('the detail price leads with đồng too, beside the pick: never foreign money alone', () => {
     state.currency = 'EUR'
     state.rates = { USD: 1 / 26_000, EUR: 0.9 / 26_000 }
-    expect(text(<Price price={2_600_000} currency="₫" priceUnit="VND" />)).toBe('€90≈ $100')
+    expect(text(<Price price={2_600_000} currency="₫" priceUnit="VND" />)).toBe('2,600,000 đ≈ €90')
   })
 
   it('draws no second figure when the rate is unusable', () => {

@@ -7,6 +7,8 @@ import { approxCurrency, perVndRate, vndPerUsd } from './fx-band'
 const LIVE: Record<string, number> = {
   VND: 1, USD: 3.9e-05, EUR: 3.5e-05, GBP: 3e-05, CNY: 0.00026, KRW: 0.052088, JPY: 0.006159, THB: 0.001317,
   MYR: 0.00016, SGD: 5e-05, INR: 0.003595, RUB: 0.00318, AUD: 5.8e-05, KHR: 0.157933,
+  // the currencies added 2026-12-02, as it answered that day
+  TWD: 0.001268, HKD: 0.000302, PHP: 0.002458, IDR: 0.706768, LAK: 0.865636, PLN: 0.000158, MMK: 0.081089, TRY: 0.001958, AED: 0.000141, SAR: 0.000144, ILS: 0.000125,
 }
 
 describe('perVndRate — the band every picker currency must pass before it is drawn as an "≈"', () => {
@@ -54,6 +56,7 @@ describe('currencyMark — the map pin prints the mark the popup\'s "≈" prints
   it('a symbol where Intl has one, the code and a space where it has not', async () => {
     const { currencyMark } = await import('./currencies')
     expect(['USD', 'EUR', 'GBP', 'KRW', 'JPY', 'CNY', 'AUD', 'INR'].map(currencyMark)).toEqual(['$', '€', '£', '₩', '¥', 'CN¥', 'A$', '₹'])
-    expect(['THB', 'MYR', 'SGD', 'RUB', 'KHR'].map(currencyMark)).toEqual(['THB ', 'MYR ', 'SGD ', 'RUB ', 'KHR '])
+    expect(['THB', 'MYR', 'SGD', 'KHR', 'PHP', 'PLN'].map(currencyMark)).toEqual(['THB ', 'MYR ', 'SGD ', 'KHR ', 'PHP ', 'PLN '])
+    expect(currencyMark('RUB')).toBe('₽')
   })
 })

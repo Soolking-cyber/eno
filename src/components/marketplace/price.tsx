@@ -2,7 +2,7 @@
 
 import { useLanguage, useTr } from '@/context/language-context'
 import { useCurrency } from '@/context/currency-context'
-import { approxCurrency, vndPerUsd } from '@/lib/fx-band'
+import { approxCurrency } from '@/lib/fx-band'
 import { compactVnd, compactVndStep, formatMoneyFull, HUGE_VND, moneyLocale } from '@/lib/vnd'
 import { formatMoney } from '@/lib/currencies'
 import { priceUnitSuffix } from '@/lib/price-unit'
@@ -170,7 +170,7 @@ function FigureRun({ fabAvoid, children }: { fabAvoid?: boolean; children: React
 
 export function Price({ price, currency, priceUnit, compact = false, compactAbove = HUGE_VND, dual = true, unit: showUnit = true, native = false, className, approxClassName, unitClassName, listingType, linked, jobMeta, fabAvoid, shortUnit = false, cardWords = false }: Props) {
   const { lang, tr } = useLanguage()
-  const { currency: displayCur, rates, ratesPending, format } = useCurrency()
+  const { currency: displayCur, rates, ratesPending } = useCurrency()
   const locale = moneyLocale(lang)
   // A zero price is FREE, not "0 VND". Rendering the number was actively misleading on the one
   // surface that has one — the trip-planning service, where planning genuinely costs nothing and
@@ -205,7 +205,7 @@ export function Price({ price, currency, priceUnit, compact = false, compactAbov
   // A LINKED job only — an employer's own job keeps "Salary: negotiable" (see `jobMeta`).
   const jobSlot = noFigure && listingType === 'job' && linked !== false && jobMeta !== undefined
   const step = compactVndStep(price)
-  const compacted = compact && currency === '₫' && price >= compactAbove && (native || displayCur === 'VND')
+  const compacted = compact && currency === '₫' && price >= compactAbove
   const shown = price % step === 0 ? price : Math.round(price / step) * step
   // ⚠️ SHORT ON SCREEN, EVERY DIGIT SPOKEN (UI climb batch 94, 2026-11-14 — batch 81's `shortUnit` pattern applied to the
   // figure): a native card's or row's millions figure, "12.8M đ" / "≈ 8.556M đ" / "1280万 đ", is aria-hidden and an sr-only
@@ -237,7 +237,9 @@ export function Price({ price, currency, priceUnit, compact = false, compactAbov
     // the next card (opus, two rounds, 2026-10-05). The PDP shows the exact digits either way.
     : compacted
       ? (price % step === 0 ? compactVnd(price, lang) : `≈ ${compactVnd(shown, lang)}`)
-    : currency === '₫' && !native ? format(price, locale) : formatMoneyFull(price, currency, locale)
+    // ⛔ ĐỒNG LEADS ON EVERY SURFACE (owner 2026-12-02, "vnd price alongside ruble"; NĐ 340/2025): a page that led with the pick
+    // showed rubles and dollars and no đồng at all.
+    : formatMoneyFull(price, currency, locale)
   // ⚠️ NO LEADING SPACE — the space that separates the suffix from the amount is rendered as its
   // own text node OUTSIDE both nowrap spans, because that space is the ONLY break opportunity the
   // price line has. See the suffix markup below.
@@ -267,20 +269,17 @@ export function Price({ price, currency, priceUnit, compact = false, compactAbov
   // `dual`/`unit` of 'fit' are truthy here on purpose: the element is always RENDERED and hidden
   // by a container query in CSS. Deciding it in JS would need the container's width, which is not
   // known at render and would tear on resize.
-  const perUsd = vndPerUsd(rates)
   // The "≈" currency. ⛔ ON A `native` SURFACE IT IS THE VIEWER'S PICK (2026-11-23, owner: "the currency change is not
   // working"): đồng still leads, and a EUR viewer reads "2.25M đ ≈ €78" instead of a "≈ $" that ignored the picker — every
   // scan surface (cards, rows, popups) looked dead to a switch. Dollars for a đồng or USD viewer, and whenever the pick's
-  // rate fails its band (approxCurrency). A non-native price (the PDP) already leads with the pick, so its "≈" stays $.
-  const est = native ? approxCurrency(displayCur, rates) : perUsd ? { code: 'USD', rate: rates.USD } : null
+  // rate fails its band (approxCurrency).
+  const est = approxCurrency(displayCur, rates)
   if (dual !== false && currency === '₫' && price > 0) {
-    // `native` already leads with đồng, so a USD viewer gets "đ ≈ $", never the đồng figure twice.
-    if (displayCur === 'USD' && !native) approx = formatMoneyFull(price, '₫', locale)
     // An estimate that rounds to $0 says nothing — a "1 đ, contact me" price read "≈ $0" (break-ui,
     // 2026-10-05). Under half a dollar there is no approximation; the branch still CLAIMS the rate case,
     // so a tiny price never falls through to the reserve below.
     // (Half a unit of the "≈" currency: ₩0 and ¥0 say nothing either.)
-    else if (est) { if (price * est.rate >= 0.5) approx = formatMoney(price, est.code, rates, locale) }
+    if (est) { if (price * est.rate >= 0.5) approx = formatMoney(price, est.code, rates, locale) }
     // ⚠️ ONLY WITH NO SERVER RATE SINCE 2026-11-03: the HTML normally carries the real one (lib/fx-seed.ts), and this is the fallback when that failed.
     // ⛔ THIS BRANCH RENDERS A FIGURE THAT IS NEVER SHOWN, AND THAT IS THE ENTIRE POINT.
     // /api/fx is deferred to an idle slot for the default VND viewer, so the "≈ $x" slot used to
@@ -328,7 +327,8 @@ export function Price({ price, currency, priceUnit, compact = false, compactAbov
   // displaying prices in USD is sanctionable, so the đồng figure is the last thing that may be
   // dropped for space. 'fit' therefore only ever hides a genuine approximation.
   // A reviewer caught this; the first version applied the container query unconditionally.
-  const approxIsEstimate = native || displayCur !== 'USD'
+  // ⚠️ ALWAYS AN ESTIMATE SINCE 2026-12-02: đồng leads on every surface, so the second figure is never the stored price.
+  const approxIsEstimate = true
 
   // A job's no-figure label is ONE line, truncated, never wrapped at its last space as a figure is (t35: a two-line label
   // pushed every title in a phone row out of line). It is words, not digits, so there is no unit to keep with it.

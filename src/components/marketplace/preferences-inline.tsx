@@ -4,7 +4,7 @@ import { Sun, Moon } from '@/components/ui/icons'
 import { useLanguage, LANGUAGES } from '@/context/language-context'
 import { useCurrency } from '@/context/currency-context'
 import { useTheme } from '@/context/theme-context'
-import { CURRENCIES } from '@/lib/currencies'
+import { CURRENCIES, currencyLabel } from '@/lib/currencies'
 import { Switch } from '@/components/ui/switch'
 import { CustomSelect } from './custom-select'
 import { cn } from '@/lib/utils'
@@ -36,7 +36,7 @@ export function PreferencesInline({ className, compact = false }: { className?: 
       <CustomSelect
         value={currency}
         onChange={setCurrency}
-        options={CURRENCIES.map((c) => ({ value: c.code, label: `${c.symbol}  ${c.label}` }))}
+        options={CURRENCIES.map((c) => ({ value: c.code, label: currencyLabel(c) }))}
         label={tr('Display currency', 'Tiền tệ hiển thị')}
         triggerLabel={compact ? curSymbol : undefined}
         wrapperClassName={compact ? 'shrink-0' : 'min-w-0 flex-1 sm:max-w-60'}

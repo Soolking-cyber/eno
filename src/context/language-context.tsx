@@ -572,6 +572,8 @@ function LanguageProviderInner({
    * machine-translated one) stays instant, as before.
    */
   const setLang = (newLang: Language) => {
+    // ⛔ A NEW LANGUAGE BRINGS ITS OWN CURRENCY (currency-context.tsx): an earlier currency pick ends here, before any reload.
+    if (newLang !== lang) { try { localStorage.removeItem('eno-currency') } catch { /* storage blocked */ } }
     safeSetItem('lang', newLang)
     const cookieHeld = writeLangCookie(newLang)
     writeChoiceCookie()

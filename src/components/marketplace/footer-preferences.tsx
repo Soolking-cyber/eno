@@ -2,7 +2,7 @@
 
 import { LANGUAGES, useLanguage } from '@/context/language-context'
 import { useCurrency } from '@/context/currency-context'
-import { CURRENCIES } from '@/lib/currencies'
+import { CURRENCIES, currencyLabel } from '@/lib/currencies'
 import { CustomSelect } from './custom-select'
 
 /**
@@ -65,7 +65,7 @@ export function CurrencySelect({ className = TRIGGER, wrapperClassName = 'shrink
     <CustomSelect
       value={currency}
       onChange={setCurrency}
-      options={CURRENCIES.map((c) => ({ value: c.code, label: `${c.symbol}  ${c.label}` }))}
+      options={CURRENCIES.map((c) => ({ value: c.code, label: currencyLabel(c) }))}
       label={tr('Display currency', 'Tiền tệ hiển thị')}
       wrapperClassName={wrapperClassName}
       className={className}

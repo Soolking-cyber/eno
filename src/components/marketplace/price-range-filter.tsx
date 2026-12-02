@@ -80,7 +80,8 @@ export function PriceRangeFilter({
 }) {
   const { lang, tr } = useLanguage()
   const locale = moneyLocale(lang) // labels/inputs follow the viewer's language
-  const { currency, rates } = useCurrency()
+  const { currency: shownCurrency, fromLanguage, rates } = useCurrency()
+  const currency = fromLanguage ? 'VND' : shownCurrency // typed and filtered in đồng unless the reader picked another
   const rate = currency === 'VND' || currency === '₫' ? 1 : rates[currency] || 0
   const [open, setOpen] = useState(false)
   const changeOpen = (next: boolean) => { setOpen(next); onOpenChange?.(next) }

@@ -1,4 +1,5 @@
 import 'server-only'
+import { perVndRate } from './fx-band'
 
 const FX_URL = 'https://open.er-api.com/v6/latest/VND'
 const RETRY_AFTER_FAILURE_MS = 10 * 60 * 1000
@@ -13,13 +14,18 @@ let failedAt = 0
  * starts a new cache, which is what freshens it.
  * ⚠️ 2 s and a ten-minute memory of a failure: a build or an ISR render must never wait on a rate. One failed call per process, not one per page.
  */
-export async function fxSeedUsd(): Promise<number | null> {
+export async function fxSeed(currency = 'VND'): Promise<Record<string, number> | null> {
   if (Date.now() - failedAt < RETRY_AFTER_FAILURE_MS) return null
   try {
     const res = await fetch(FX_URL, { cache: 'force-cache', signal: AbortSignal.timeout(2000) })
-    const usd = (await res.json())?.rates?.USD
+    const rates = (await res.json())?.rates
+    const usd = rates?.USD
     // The same plausibility band vndPerUsd() applies on the client: 5,000 to 100,000 đồng to the dollar.
-    if (typeof usd === 'number' && usd >= 1 / 100_000 && usd <= 1 / 5_000) return usd
+    if (typeof usd === 'number' && usd >= 1 / 100_000 && usd <= 1 / 5_000) {
+      // A language folder's page (LANG_CURRENCY) carries its own currency too, behind the same band the client applies.
+      const own = currency !== 'VND' && currency !== 'USD' ? perVndRate(rates, currency) : null
+      return own ? { USD: usd, [currency]: own } : { USD: usd }
+    }
     throw new Error('fx_unusable')
   } catch {
     failedAt = Date.now()

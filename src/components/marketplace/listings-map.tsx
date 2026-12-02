@@ -374,7 +374,9 @@ function MapCredit({ className }: { className?: string }) {
 export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedId, onHover, focusId, nearby, areaKey, onPinOpen, onMove, buildings, selectedBuilding, onSelectBuilding, feedParams, boundary, districtShapes, onSelectDistrict, approximate = null, themedBasemap = false }: Props) {
   const { lang: uiLang, tr } = useLanguage()
   const { isFavorite, toggle } = useFavorites()
-  const { currency: pickedCurrency, rates: fxRates } = useCurrency()
+  const { currency: shownCurrency, fromLanguage, rates: fxRates } = useCurrency()
+  // The language's currency is not a pick: a pin has room for one figure, and that one is đồng (currency-context `fromLanguage`).
+  const pickedCurrency = fromLanguage ? 'VND' : shownCurrency
   // A foreign pick → a pin in the popup's "≈" currency (see pinLabel): the pick, or dollars when its rate fails the band.
   // /api/fx publishes 'currency per 1 VND', so this multiplies; `approxCurrency` is the same check <Price native> uses, so a
   // pin never shows a figure the popup would refuse to. Undefined until the rates land (the pin then reads đồng).

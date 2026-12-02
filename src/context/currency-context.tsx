@@ -8,8 +8,9 @@ import React, { createContext, useCallback, useLayoutEffect, useMemo, useContext
  *  unguarded version. The layout timing is only wanted in the browser anyway — that is the whole
  *  reason it is not a plain effect. */
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
-import { formatMoney, CURRENCY_CODES } from '@/lib/currencies'
-import { vndPerUsd } from '@/lib/fx-band'
+import { formatMoney, CURRENCY_CODES, LANG_CURRENCY } from '@/lib/currencies'
+import { useLanguage } from '@/context/language-context'
+import { approxCurrency, vndPerUsd } from '@/lib/fx-band'
 // The plausibility bands live in a plain module (lib/fx-band.ts) so that a test mocking this context cannot blank them.
 export { vndPerUsd }
 import type { MoneyLocale } from '@/lib/vnd'
@@ -37,6 +38,11 @@ const FX_MAX_AGE = 12 * 60 * 60 * 1000 // refetch rates if older than 12h
 
 type CurrencyCtx = {
   currency: string
+  /**
+   * True while `currency` is the language's (LANG_CURRENCY), not the reader's own pick. A surface with room for ONE figure (a map
+   * pin, the price filter's fields) stays in đồng then: only a reader who asked for it sees foreign money alone.
+   */
+  fromLanguage?: boolean
   setCurrency: (c: string) => void
   rates: Record<string, number>
   /** True until the first rate table has either landed or failed. The ONLY consumer is layout
@@ -45,10 +51,6 @@ type CurrencyCtx = {
    *  later and dropping the whole desktop buy box by a line. It must NEVER gate a real figure —
    *  a pending rate table is not a reason to hide a price. */
   ratesPending: boolean
-  /** Format a VND amount in the active display currency. Pass the viewer's
-   *  money locale (moneyLocale(lang)) for Vietnamese-native separators; the
-   *  default 'en' keeps the international style. */
-  format: (amountVnd: number, locale?: MoneyLocale) => string
 }
 
 const CurrencyContext = createContext<CurrencyCtx | undefined>(undefined)
@@ -57,26 +59,39 @@ const CurrencyContext = createContext<CurrencyCtx | undefined>(undefined)
 const SEED_TOLERANCE = 0.01
 
 /**
- * ⛔ `seedUsd`: DOLLARS PER ĐỒNG FROM THE SERVER (lib/fx-seed.ts), SO A DEFAULT VIEWER'S "≈ $" IS IN THE FIRST PAINT AND NEVER RE-RENDERS (speed audit, 2026-11-03).
+ * ⛔ `seed`: DOLLARS (and the page language's currency) PER ĐỒNG FROM THE SERVER (lib/fx-seed.ts), SO A DEFAULT VIEWER'S "≈ $" IS IN THE FIRST PAINT AND NEVER RE-RENDERS (speed audit, 2026-11-03).
  * While the display currency is VND and a fresh rate is within SEED_TOLERANCE of the seed, the full table is kept in a ref, not state: it is only needed the
  * moment the viewer picks another currency. Absent seed = the behaviour below, unchanged.
  */
-export function CurrencyProvider({ children, seedUsd = null }: { children: React.ReactNode; seedUsd?: number | null }) {
-  const [currency, setCurrencyState] = useState('VND')
-  const [rates, setRates] = useState<Record<string, number>>(() => (seedUsd ? { USD: seedUsd } : ({} as Record<string, number>)))
+export function CurrencyProvider({ children, seed: seedNow = null }: { children: React.ReactNode; seed?: Readonly<Record<string, number>> | null }) {
+  const { lang } = useLanguage()
+  // ⚠️ THE FIRST HTML'S RATES, HELD: a refresh sends an equal object with a new identity, which would run the mount effect again.
+  const [seed] = useState(seedNow)
+  /**
+   * ⛔ THE READER'S OWN PICK, OR THEIR LANGUAGE'S CURRENCY (owner 2026-12-02: "respective currency is picked when language is
+   * selected"). A pick lasts until another language is chosen: `setLang` forgets it (language-context.tsx), so a Russian reader
+   * gets rubles beside đồng and can still choose another. The language decides on the server too, so a `/ru/` page is drawn with it.
+   */
+  const [picked, setPicked] = useState<string | null>(null)
+  const currency = picked ?? LANG_CURRENCY[lang] ?? 'VND'
+  const [rates, setRates] = useState<Record<string, number>>(() => ({ ...(seed ?? {}) }))
   const fullTable = useRef<Record<string, number> | null>(null)
-  const currencyNow = useRef('VND')
+  const currencyNow = useRef(currency)
   const fetchTable = useRef<(() => void) | null>(null)
   const adoptRates = useCallback((table: Record<string, number>) => {
     fullTable.current = table
-    const keepSeed = !!seedUsd && currencyNow.current === 'VND' && typeof table.USD === 'number' && Math.abs(table.USD - seedUsd) / seedUsd <= SEED_TOLERANCE
+    const near = (code: string) => {
+      const was = seed?.[code]
+      return !!was && typeof table[code] === 'number' && Math.abs(table[code] - was) / was <= SEED_TOLERANCE
+    }
+    const keepSeed = near('USD') && (currencyNow.current === 'VND' || near(currencyNow.current))
     if (!keepSeed) setRates(table)
-  }, [seedUsd])
+  }, [seed])
   // ⚠️ STARTS TRUE ON THE SERVER AND ON THE FIRST CLIENT RENDER, deliberately: that is what makes
   // the reserved slot part of the SSR HTML and keeps hydration identical. It is cleared the moment
   // the rates are known — including when they are known to be UNAVAILABLE, so a broken /api/fx
   // collapses the placeholder once rather than leaving a permanent blank beside every price.
-  const [ratesPending, setRatesPending] = useState(!seedUsd)
+  const [ratesPending, setRatesPending] = useState(!seed)
 
   /**
    * ⛔ THE COHORT WHOSE /api/fx NEVER ANSWERS PREVIOUSLY HAD **ZERO** MOVEMENT, AND RESERVING THE
@@ -113,7 +128,7 @@ export function CurrencyProvider({ children, seedUsd = null }: { children: React
     let deadline: ReturnType<typeof setTimeout> | null = null
     try {
       const c = localStorage.getItem(CUR_KEY)
-      if (c && CURRENCY_CODES.includes(c as never)) { currencyNow.current = c; setCurrencyState(c) }
+      if (c && CURRENCY_CODES.includes(c as never)) { currencyNow.current = c; setPicked(c) }
     } catch { /* storage blocked */ }
 
     // Paint instantly from cached rates, then refresh if stale (or always, cheap —
@@ -150,8 +165,10 @@ export function CurrencyProvider({ children, seedUsd = null }: { children: React
       // reader has started reading — unlike the 620ms drop this whole change exists to remove.
       // ⚠️ The timer is cleared by `.finally()` on the normal path and by the effect cleanup on
       // unmount, so neither the fast case nor a navigation leaves it running.
+      let asked = false // one request at a time: the mount and a currency that needs the table can both ask in the same tick
       const refresh = () => {
-        if (cancelled) return
+        if (cancelled || asked) return
+        asked = true
         return fetch('/api/fx')
           .then((r) => r.json())
           .then((d) => {
@@ -181,7 +198,7 @@ export function CurrencyProvider({ children, seedUsd = null }: { children: React
             }
           })
           .catch(() => { try { localStorage.setItem(FX_FAIL_KEY, String(Date.now())) } catch { /* ignore */ } })
-          .finally(() => { if (deadline) { clearTimeout(deadline); deadline = null } if (!cancelled) setRatesPending(false) })
+          .finally(() => { asked = false; if (deadline) { clearTimeout(deadline); deadline = null } if (!cancelled) setRatesPending(false) })
       }
       // ⛔ THE DEADLINE IS ARMED HERE, NOT INSIDE `refresh`, AND THAT WAS THE SECOND REVIEW ROUND.
       // Arming it when the fetch starts sounds right and is not: for the default VND viewer
@@ -202,26 +219,41 @@ export function CurrencyProvider({ children, seedUsd = null }: { children: React
       // Perf Phase 1: a VND user (the default) doesn't need rates to paint anything —
       // defer the refresh to a post-load idle slot so it never competes with LCP.
       // A non-VND user needs them for the very first price render → fetch now.
-      let cur = 'VND'
-      try { cur = localStorage.getItem(CUR_KEY) || 'VND' } catch { /* storage blocked */ }
-      if (cur !== 'VND') refresh()
+      // (A language's currency the server already sent can wait, like the dollar.)
+      const cur = currencyNow.current
+      if (cur !== 'VND' && !seed?.[cur]) refresh()
       else if (typeof requestIdleCallback === 'function') requestIdleCallback(() => refresh(), { timeout: 10_000 })
       else setTimeout(refresh, 4000)
     }
     return () => { cancelled = true; if (deadline) clearTimeout(deadline) }
+     
   }, [adoptRates])
+
+  // A language chosen in place: setLang has already forgotten the pick, so the new language's currency applies.
+  const langBefore = useRef(lang)
+  useEffect(() => {
+    if (langBefore.current === lang) return
+    langBefore.current = lang
+    try { if (!localStorage.getItem(CUR_KEY)) setPicked(null) } catch { setPicked(null) }
+  }, [lang])
+
+  // A currency the table in hand does not have: the kept full table, or a fetch now rather than at the next idle moment.
+  useEffect(() => {
+    currencyNow.current = currency
+    // A table already in hand is judged again for this currency: its seeded rate may be the stale one.
+    if (fullTable.current) adoptRates(fullTable.current)
+    if (currency === 'VND' || rates[currency] || fullTable.current?.[currency]) return
+    fetchTable.current?.()
+     
+  }, [currency])
 
   const setCurrency = useCallback((c: string) => {
     currencyNow.current = c
-    setCurrencyState(c)
-    // The table the seed was keeping out of state. Not fetched yet: fetch it now rather than at the next idle moment.
-    if (c !== 'VND') { if (fullTable.current) setRates(fullTable.current); else fetchTable.current?.() }
+    setPicked(c)
     try { localStorage.setItem(CUR_KEY, c) } catch { /* ignore */ }
   }, [])
 
-  const format = useCallback((amountVnd: number, locale?: MoneyLocale) => formatMoney(amountVnd, currency, rates, locale), [currency, rates])
-
-  const value = useMemo(() => ({ currency, setCurrency, rates, ratesPending, format }), [currency, setCurrency, rates, ratesPending, format])
+  const value = useMemo(() => ({ currency, fromLanguage: picked === null, setCurrency, rates, ratesPending }), [currency, picked, setCurrency, rates, ratesPending])
 
   return (
     <CurrencyContext.Provider value={value}>
@@ -237,8 +269,8 @@ export function useCurrency() {
 }
 
 /**
- * A đồng amount rendered in the viewer's display currency PLUS a quiet approximation in the other
- * one — "12.000.000 đ ≈ $456", or "$456 ≈ 12.000.000 đ" when the display already is USD.
+ * A đồng amount PLUS a quiet approximation in the reader's currency — "12.000.000 đ ≈ ₽37,000", dollars where that rate is unusable.
+ * ⛔ Đồng always leads, as on <Price> (owner 2026-12-02; NĐ 340/2025).
  *
  * ⚠️ ONE IMPLEMENTATION OF THIS RULE, ON PURPOSE. It existed in <Price> and was copied twice more
  * while making itinerary prices dual (owner, 2026-07-29) — three places that all had to agree on
@@ -250,13 +282,10 @@ export function useCurrency() {
  * Returns the plain figure when no rate has loaded — never "≈ NaN" and never a dangling "≈".
  */
 export function useDualMoney() {
-  const { currency, rates, format } = useCurrency()
+  const { currency, rates } = useCurrency()
   return useCallback((amountVnd: number, locale?: MoneyLocale) => {
-    const main = format(amountVnd, locale)
-    if (!amountVnd) return main
-    const approx = currency === 'USD'
-      ? formatMoney(amountVnd, 'VND', rates, locale)
-      : vndPerUsd(rates) ? formatMoney(amountVnd, 'USD', rates, locale) : null
-    return approx ? `${main} ≈ ${approx}` : main
-  }, [currency, rates, format])
+    const main = formatMoney(amountVnd, 'VND', rates, locale)
+    const est = amountVnd ? approxCurrency(currency, rates) : null
+    return est ? `${main} ≈ ${formatMoney(amountVnd, est.code, rates, locale)}` : main
+  }, [currency, rates])
 }

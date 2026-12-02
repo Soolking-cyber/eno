@@ -50,12 +50,12 @@ const PC_MEDIA = "(min-width: 64rem) and (pointer: fine)";
 export function Providers({
   children,
   lang,
-  fxUsd = null,
+  fxSeed = null,
 }: {
   children: React.ReactNode
   lang: Language
   /** Dollars per đồng for the first paint (lib/fx-seed.ts). */
-  fxUsd?: number | null
+  fxSeed?: Record<string, number> | null
 }) {
   return (
     <>
@@ -74,7 +74,7 @@ export function Providers({
               /prohibited's own — so there is no window to announce. legal-amendment.test.ts holds the mount to
               "some record has a window"; a windowed amendment mounts it here again, after SkipLink (the skip link
               stays the first tab stop) and inside LanguageProvider (it renders the visitor's language). */}
-          <CurrencyProvider seedUsd={fxUsd}>
+          <CurrencyProvider seed={fxSeed}>
           <AuthProvider>
             {/* Native push registration — no-op on web + until the plugin is wired (dormant). */}
             <OutsideConciergeFrame><NativePush /></OutsideConciergeFrame>

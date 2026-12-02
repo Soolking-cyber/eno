@@ -28,6 +28,7 @@ export function vndPerUsd(rates: Record<string, number> | null | undefined): num
  */
 const NOMINAL_PER_USD: Readonly<Record<string, number>> = {
   EUR: 0.9, GBP: 0.77, CNY: 7.2, KRW: 1_400, JPY: 150, THB: 34, MYR: 4.4, SGD: 1.33, INR: 86, RUB: 90, AUD: 1.5, KHR: 4_050,
+  TWD: 32, HKD: 7.8, PHP: 60, IDR: 17_500, LAK: 22_000, PLN: 4, MMK: 2_100, TRY: 48, AED: 3.67, SAR: 3.75, ILS: 3.3,
 }
 
 /**

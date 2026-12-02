@@ -146,7 +146,7 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 async function mountRail(node: React.ReactNode) {
   const { LanguageProvider } = await import('@/context/language-context')
   const { CurrencyProvider } = await import('@/context/currency-context')
-  const view = render(<LanguageProvider><CurrencyProvider seedUsd={26_000}>{node}</CurrencyProvider></LanguageProvider>)
+  const view = render(<LanguageProvider><CurrencyProvider seed={{ USD: 26_000 }}>{node}</CurrencyProvider></LanguageProvider>)
   await act(async () => { await Promise.resolve() })
   return view
 }
