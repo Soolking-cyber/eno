@@ -95,6 +95,20 @@ describe('the listing text', () => {
     expect(extraMileDescription(bike('honda-xr-150'), FX, lang)).toContain(lang === 'en' ? 'pre-deposit of 2,630,000 đ' : 'Đặt trước 2.630.000 đ')
   })
 
+  it.each(LANGS)('%s: the deposits the shop asked eno to say: every road trip, and a big bike in the city', (lang) => {
+    const road = lang === 'en' ? ': 10,000,000 đ to 20,000,000 đ' : ': 10.000.000 đ đến 20.000.000 đ'
+    const big = lang === 'en' ? 'Road-trip deposit: 10,000,000 đ to 20,000,000 đ\nCity deposit: 20,000,000 đ' : 'Cọc đi phượt: 10.000.000 đ đến 20.000.000 đ\nCọc đi trong thành phố: 20.000.000 đ'
+    for (const b of EXTRA_MILE_BIKES) {
+      const d = extraMileDescription(b, FX, lang)
+      expect(d.split(road).length - 1, b.slug).toBe(b.road ? 1 : 0)
+      expect(d.includes(big), b.slug).toBe(!b.city)
+      if (b.city) expect(d, b.slug).toContain(lang === 'en' ? 'Security deposit: 4,000,000 đ' : 'Tiền cọc: 4.000.000 đ')
+      expect(/December 2026|tháng 12\/2026/.test(d), b.slug).toBe(!!b.road)
+    }
+    expect(EXTRA_MILE_BIKES.filter((b) => b.road)).toHaveLength(20)
+    expect(EXTRA_MILE_BIKES.filter((b) => !b.city).map((b) => b.slug)).toEqual(['kawasaki-versys-x-300', 'honda-cb500x'])
+  })
+
   it('states whose prices they are and when', () => {
     for (const b of EXTRA_MILE_BIKES) {
       expect(extraMileDescription(b, FX, 'en')).toContain('as The Extra Mile publishes them, read 22 November 2026')

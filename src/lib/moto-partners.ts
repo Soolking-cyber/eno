@@ -140,6 +140,12 @@ function licenceLine(kind: ExtraMileBike['licence'], lang: Lang): string {
     : `Bằng lái: ${cls}, hoặc giấy phép lái xe quốc tế (Công ước 1968) có hạng ${kind}, mang kèm bằng lái gốc.`
 }
 
+/**
+ * The deposits its site does not print, as the shop asked eno to say (owner, 2026-12-03): a road trip takes 10 to 20 million đồng, a big
+ * bike used in the city 20 million. A scooter's city deposit (4 million) is on its own page: `city.deposit`.
+ */
+export const EXTRA_MILE_DEPOSITS = { road: [10_000_000, 20_000_000], bigBikeCity: 20_000_000 } as const
+
 /** The Extra Mile's terms (FAQ page, read 2026-11-22), one bullet each; `city` / `road` only on a bike rented that way. */
 function extraMileTerms(b: ExtraMileBike, fx: Fx, lang: Lang): string[] {
   const en = lang === 'en'
@@ -229,6 +235,8 @@ export function extraMileDescription(b: ExtraMileBike, fx: Fx, lang: Lang): stri
 
   if (b.road) {
     const r = b.road
+    const [low, high] = EXTRA_MILE_DEPOSITS.road
+    const range = en ? `${dong(low, 'en')} to ${dong(high, 'en')}` : `${dong(low, 'vi')} đến ${dong(high, 'vi')}`
     const rows = r.table
       ? [
         en ? `One day: ${fromUsd(r.firstDayUsd, fx, 'en')}` : `Một ngày: ${fromUsd(r.firstDayUsd, fx, 'vi')}`,
@@ -236,6 +244,8 @@ export function extraMileDescription(b: ExtraMileBike, fx: Fx, lang: Lang): stri
         en ? `Two weeks: ${fromUsd(r.table.d14, fx, 'en')}` : `Hai tuần: ${fromUsd(r.table.d14, fx, 'vi')}`,
         en ? `One month: ${fromUsd(r.table.d30, fx, 'en')}` : `Một tháng: ${fromUsd(r.table.d30, fx, 'vi')}`,
         en ? `Ending in another city: +${fromUsd(ONE_WAY_EXTRA_USD, fx, 'en')}` : `Trả xe ở thành phố khác: +${fromUsd(ONE_WAY_EXTRA_USD, fx, 'vi')}`,
+        en ? `Road-trip deposit: ${range}` : `Cọc đi phượt: ${range}`,
+        ...(b.city ? [] : [en ? `City deposit: ${dong(EXTRA_MILE_DEPOSITS.bigBikeCity, 'en')}` : `Cọc đi trong thành phố: ${dong(EXTRA_MILE_DEPOSITS.bigBikeCity, 'vi')}`]),
       ]
       : null
     const lines = rows
@@ -243,13 +253,17 @@ export function extraMileDescription(b: ExtraMileBike, fx: Fx, lang: Lang): stri
       : bullets([
         en ? `From ${fromUsd(r.firstDayUsd, fx, 'en')} a day, no kilometre limit; the longer the trip, the lower the price a day.`
           : `Từ ${fromUsd(r.firstDayUsd, fx, 'vi')}/ngày, không giới hạn km; đi càng lâu giá mỗi ngày càng thấp.`,
+        en ? `Security deposit: ${range}; ask the shop for the exact amount.` : `Tiền cọc: ${range}; hỏi cửa hàng số tiền cụ thể.`,
       ])
     parts.push(section(en ? 'Road trip' : 'Thuê đi phượt', lines))
   }
 
   parts.push(section(en ? 'To rent' : 'Điều kiện thuê', bullets(extraMileTerms(b, fx, lang))))
   // Every bike carries a dollar-set figure (the pre-deposit at least), so every one says how it was converted.
-  parts.push(en ? `Prices and terms as The Extra Mile publishes them, read ${READ_EN}. ${fxLine(fx, 'en')}` : `Giá và điều kiện theo The Extra Mile công bố, cập nhật ${READ_VI}. ${fxLine(fx, 'vi')}`)
+  const told = !b.road ? '' : b.city
+    ? (en ? 'Road-trip deposit from the shop, December 2026. ' : 'Tiền cọc đi phượt do cửa hàng cung cấp, tháng 12/2026. ')
+    : (en ? 'Deposits from the shop, December 2026. ' : 'Tiền cọc do cửa hàng cung cấp, tháng 12/2026. ')
+  parts.push(en ? `Prices and terms as The Extra Mile publishes them, read ${READ_EN}. ${told}${fxLine(fx, 'en')}` : `Giá và điều kiện theo The Extra Mile công bố, cập nhật ${READ_VI}. ${told}${fxLine(fx, 'vi')}`)
   return parts.join('\n\n')
 }
 
