@@ -47,7 +47,10 @@ export function GoogleFavorites() {
         <p role="status" className="text-base text-body">
           {answer === 'ineligible'
             ? tr('Google cannot add eno.vn with this account, so the ads stay.', 'Google không thể thêm eno.vn bằng tài khoản này, nên quảng cáo vẫn hiển thị.')
-            : tr('Google can then show you eno.vn more often, and its ads on eno.vn go away.', 'Google có thể cho bạn thấy eno.vn thường xuyên hơn, và quảng cáo của Google trên eno.vn sẽ tắt.')}
+            : state === 'failed'
+              // Google's own page tells us nothing, so nothing about the ads is promised.
+              ? tr('Google’s window cannot open here, so the ads stay. You can still add eno.vn on Google’s page.', 'Không mở được cửa sổ của Google tại đây, nên quảng cáo vẫn hiển thị. Bạn vẫn có thể thêm eno.vn trên trang của Google.')
+              : tr('Google can then show you eno.vn more often, and its ads on eno.vn go away.', 'Google có thể cho bạn thấy eno.vn thường xuyên hơn, và quảng cáo của Google trên eno.vn sẽ tắt.')}
         </p>
       )}
       {done && code

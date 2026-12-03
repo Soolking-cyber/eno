@@ -30,6 +30,8 @@ describe('/google-favorites', () => {
     const { container } = render(<GoogleFavorites />)
     await act(async () => { vi.advanceTimersByTime(8000) })
     expect(control(container).getAttribute('href')).toBe('https://www.google.com/preferences/favorites?q=eno.vn')
+    expect(container.textContent).toContain('so the ads stay') // ⛔ that page tells us nothing: no promise
+    expect(container.textContent).not.toContain('go away')
     cleanup()
     const again = render(<GoogleFavorites />)
     await act(async () => { ps.ready!() })

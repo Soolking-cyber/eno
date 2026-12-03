@@ -1657,6 +1657,7 @@ export const UI_STRINGS: string[] = [
   "Google opens your browser — your answers go with you, and you carry on there.",
   "Google sign-in works there. Once you sign in, your answers are saved, so you can finish on a laptop.",
   "Google’s ads are not listings: they are never ranked among listings and never change the order of the listings around them. Unless “Remove ads” turned them off, they appear for every visitor of the website and of our apps from those versions; switching on Advertising in the cookie settings only lets Google personalise them on the website — in the apps they are always non-personalised.",
+  "Google’s window cannot open here, so the ads stay. You can still add eno.vn on Google’s page.",
   "Grammar fixes",
   "Green",
   "Green Robusta coffee prices, wholesale",
