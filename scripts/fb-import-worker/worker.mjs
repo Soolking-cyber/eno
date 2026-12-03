@@ -4,7 +4,7 @@ import { chromium } from 'playwright'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
-import { findSeller, listSellerItems, readItem, setPageCounter, Walled } from './reader.mjs'
+import { afterUnreadable, findSeller, listSellerItems, readItem, setPageCounter, unread, Walled } from './reader.mjs'
 
 const HOME = join(homedir(), 'eno-fb-import')
 const PROFILE = join(HOME, 'profile')
@@ -53,15 +53,20 @@ async function runJob(context, job) {
   console.log(new Date().toISOString(), 'find', { found: !!found.sellerId, opened: found.opened })
   if (found.results === 0) return softBlock('empty_search', base)
   if (!found.sellerId) return report({ kind: 'not_found', ...base })
-  const list = await listSellerItems(page, found.sellerId, { max: job.maxItems })
-  console.log(new Date().toISOString(), 'list', { panel: list.panel, items: list.ids.length })
+  const known = job.known ?? []
+  const list = await listSellerItems(page, found.sellerId, { max: job.maxItems + known.length })
+  const ids = unread(list.ids, known, job.maxItems)
+  console.log(new Date().toISOString(), 'list', { panel: list.panel, items: list.ids.length, unread: ids.length })
   if (!list.panel) return softBlock('no_seller_panel', base)
   let unreadable = 0
   let batch = []
-  for (const id of list.ids) {
+  // One page that won't load costs that item, not the seller's whole import. A wall still stops everything.
+  const read = async (id) => {
     await wait(GAP_MS)
-    // One page that won't load costs that item, not the seller's whole import. A wall still stops everything.
-    const it = await readItem(page, id).catch((e) => { if (e instanceof Walled) throw e; console.error('item failed', e.name); return null })
+    return readItem(page, id).catch((e) => { if (e instanceof Walled) throw e; console.error('item failed', e.name); return null })
+  }
+  for (const id of ids) {
+    const it = await read(id)
     if (!it?.title) { unreadable++; continue }
     // ⛔ THE SECOND LINE: only this seller's own, live, unsold listings ever leave this computer.
     if (it.sellerId !== found.sellerId || !it.title || it.isSold || it.isHidden || it.isLive === false) continue
@@ -70,8 +75,11 @@ async function runJob(context, job) {
     if (batch.length >= 10) { await report({ kind: 'items', ...base, items: batch }); batch = [] }
   }
   if (batch.length) await report({ kind: 'items', ...base, items: batch })
-  if (list.ids.length >= 3 && unreadable === list.ids.length) return softBlock('unreadable_items', base)
-  softBlocks = 0
+  // ⛔ NOTHING READ IS NOT "NOTHING NEW": an import of one or two new listings must not hide a blocked account (reader.mjs afterUnreadable), nor clear its count.
+  // Nothing new to open says nothing about item pages either.
+  const pages = !ids.length ? (list.ids.length ? 'unknown' : 'fine') : unreadable === ids.length ? await afterUnreadable(ids, list.ids, known, async (id) => !!(await read(id))?.title) : 'fine'
+  if (pages === 'blocked') return softBlock('unreadable_items', base)
+  if (pages === 'fine') softBlocks = 0
   await report({ kind: 'finished', ...base })
 }
 

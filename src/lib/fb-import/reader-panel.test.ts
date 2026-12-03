@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { listSellerItems } from '../../../scripts/fb-import-worker/reader.mjs'
+import { afterUnreadable, listSellerItems, unread } from '../../../scripts/fb-import-worker/reader.mjs'
 
 // The reader's own page.evaluate callbacks, run against a real DOM: which dialog is the seller's panel (measured 2026-11-06: not always the first).
 const item = (id: string) => `<a href="https://www.facebook.com/marketplace/item/${id}/?ref=x">item</a>`
@@ -58,4 +58,34 @@ describe('listSellerItems: the seller\'s panel', () => {
     expect((await listSellerItems(page(), '100', { patience: 1 })).ids.sort()).toEqual(['1', '2', '3'])
   })
 
+})
+
+describe('unread: what an import opens', () => {
+  it('not what is already on eno.vn, and the limit counts new ones only', () => {
+    expect(unread(['1', '2', '3', '4'], ['1', '3'], 100)).toEqual(['2', '4'])
+    expect(unread(['1', '2', '3', '4'], ['1', '2'], 1)).toEqual(['3'])
+  })
+  it('a server that sends no list: everything, as before', () => { expect(unread(['1', '2'], undefined, 100)).toEqual(['1', '2']) })
+})
+
+describe('afterUnreadable: every new listing came back empty', () => {
+  it('⛔ one new listing, and two that are on eno.vn do not open either: the account is blocked', async () => {
+    const opens = vi.fn(async () => false)
+    expect(await afterUnreadable(['9'], ['9', '1', '2', '3'], ['1', '2', '3'], opens)).toBe('blocked')
+    expect(opens.mock.calls).toEqual([['1'], ['2']])
+  })
+  it('one page that timed out is not a block', async () => {
+    expect(await afterUnreadable(['9'], ['9', '1'], ['1'], async () => false)).toBe('unknown')
+    const opens = vi.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true)
+    expect(await afterUnreadable(['9'], ['9', '1', '2'], ['1', '2'], opens)).toBe('fine')
+  })
+  it('that one opens: only the new listings can\'t be read (Facebook is reviewing them), however many', async () => {
+    expect(await afterUnreadable(['7', '8', '9'], ['7', '8', '9', '1'], ['1'], async () => true)).toBe('fine')
+  })
+  it('none to ask, or none of them still listed: three empty pages are a block, as before; fewer say nothing', async () => {
+    const opens = vi.fn(async () => true)
+    expect(await afterUnreadable(['7', '8', '9'], ['7', '8', '9'], [], opens)).toBe('blocked')
+    expect(await afterUnreadable(['7', '8'], ['7', '8'], ['1'], opens)).toBe('unknown')
+    expect(opens).not.toHaveBeenCalled()
+  })
 })

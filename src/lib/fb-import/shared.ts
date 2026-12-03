@@ -74,6 +74,16 @@ export function priceFromUnit(amount: string | null | undefined, currency: strin
   return price >= 1000 ? price : null
 }
 
+/**
+ * A draft kept from an earlier import, after Facebook's price for it changed. A price that is still Facebook's own (as the model scaled it) follows Facebook; one the seller typed stays
+ * theirs, and the review says what Facebook says now. Blank stays blank: the seller fills it.
+ */
+export function priceAfterFacebookChange(current: number | null, was: { priceAmount: string | null; currency: string | null }, now: { priceAmount: string | null; currency: string | null }): number | null {
+  if (current === null || (was.priceAmount === now.priceAmount && was.currency === now.currency)) return current
+  const unit = (['as_is', 'thousand', 'million'] as const).find((u) => priceFromUnit(was.priceAmount, was.currency, u) === current)
+  return unit ? priceFromUnit(now.priceAmount, now.currency, unit) : current
+}
+
 export function vndFromFacebook(amount: string | null | undefined, currency: string | null | undefined): number | null {
   if (currency !== 'VND' || !amount || !VND_AMOUNT.test(amount)) return null
   const n = Math.round(Number(amount))

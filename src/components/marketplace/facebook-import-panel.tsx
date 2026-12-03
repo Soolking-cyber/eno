@@ -6,8 +6,9 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { IconButton } from '@/components/ui/icon-button'
-import { X } from '@/components/ui/icons'
+import { ChevronDown, X } from '@/components/ui/icons'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
@@ -28,7 +29,9 @@ type Item = {
   price: number | null; fbPrice: string | null; district: string | null; city: string | null; categorySlug: string | null; subcategorySlug: string | null; listingType: string | null
   attributes: Record<string, unknown> | null; reason: string | null; listingId: string | null; photo: string | null; photoCount: number
 }
-type State = { on: boolean; connected: boolean; phone: string | null; job: { id: string; status: string; createdAt: string; items: Item[] } | null }
+type Already = { id: string; title: string; titleVi: string | null }
+/** `already`: the seller's listings from earlier imports (the newest of `alreadyCount`). `known`: the same plus what eno took down, which an import leaves out too. */
+type State = { on: boolean; connected: boolean; phone: string | null; already?: Already[]; alreadyCount?: number; known?: number | null; job: { id: string; status: string; createdAt: string; items: Item[] } | null }
 
 /**
  * My listings › Import from Facebook (owner, 2026-11-04): connect if needed, read, review, publish. How it works and why it runs from a worker on the box: src/lib/fb-import/shared.ts.
@@ -270,7 +273,7 @@ function ImportPanel() {
   }
 
   // ✕ ON A DRAFT (owner, 2026-11-08: "add small x to remove unwanted imports"): the server's own skip, so it never publishes and an older import's copy
-  // doesn't come back on the next read. Gone at once, with Undo; a failed save puts it back. A later Import again reads it as a new draft.
+  // doesn't come back on the next read. Gone at once, with Undo; a failed save puts it back. A later Import again reads it from Facebook as a new draft: also how a seller starts one over.
   const remove = (id: string) => {
     const wasPicked = picked.has(id)
     const show = (on: boolean) => {
@@ -359,7 +362,9 @@ function ImportPanel() {
       {job?.status === 'not_found' && <p className="text-sm text-body">{tr('We couldn’t confirm your Facebook profile from your name and picture, so nothing was imported. A profile picture that’s visible to everyone helps.', 'Chúng tôi không xác nhận được trang Facebook của bạn từ tên và ảnh đại diện nên chưa nhập gì. Ảnh đại diện công khai sẽ giúp ích.')}</p>}
       {job?.status === 'unavailable' && <p className="text-sm text-body">{tr('Import from Facebook isn’t available right now. Please try again later.', 'Hiện chưa thể nhập từ Facebook. Vui lòng thử lại sau.')}</p>}
       {job?.status === 'failed' && <p className="text-sm text-body">{tr('That import didn’t finish. Please try again.', 'Lần nhập đó chưa hoàn tất. Vui lòng thử lại.')}</p>}
-      {job?.status === 'ready' && job.items.length === 0 && <p className="text-sm text-body">{tr('We found your profile, but no listings for sale on it.', 'Chúng tôi đã tìm thấy trang của bạn nhưng không có tin đang bán.')}</p>}
+      {/* The last sentence is the owner's own case (2026-12-03): two bikes Facebook was still reviewing, which an import can't see. */}
+      {job?.status === 'ready' && job.items.length === 0 && (state.known ?? 0) > 0 && <p className="text-sm text-body">{tr('No new listings to import. If Facebook is still reviewing one, import again once it’s approved.', 'Không có tin mới để nhập. Nếu Facebook còn đang duyệt tin nào, hãy nhập lại sau khi tin được duyệt.')}</p>}
+      {job?.status === 'ready' && job.items.length === 0 && !state.known && state.known !== null && <p className="text-sm text-body">{tr('We found your profile, but no listings for sale on it.', 'Chúng tôi đã tìm thấy trang của bạn nhưng không có tin đang bán.')}</p>}
 
       {/* Drafts stay reviewable while an import runs: a stalled sort must never hide them, nor an earlier import's (commit gate, opus). */}
       {drafts.length > 0 && (
@@ -426,6 +431,22 @@ function ImportPanel() {
             })}
           </ul>
         </section>
+      )}
+
+      {!!state.already?.length && (
+        <Collapsible>
+          <CollapsibleTrigger render={<Button variant="bare" size="none" type="button" className="group inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent-foreground hover:underline" />}>
+            {fillTemplate(tr('Already imported: {n}', 'Đã nhập: {n}'), 'Already imported: {n}', { n: String(state.alreadyCount ?? state.already.length) })}
+            <ChevronDown className="size-4 transition-transform duration-200 group-data-[panel-open]:rotate-180" aria-hidden />
+          </CollapsibleTrigger>
+          <CollapsiblePanel>
+            <ul>
+              {state.already.map((l) => (
+                <li key={l.id}><Link href={`/listings/${l.id}`} prefetch={false} className="inline-flex min-h-11 max-w-full items-center text-sm text-ink hover:underline"><span className="truncate">{(lang === 'vi' && l.titleVi) || l.title}</span></Link></li>
+              ))}
+            </ul>
+          </CollapsiblePanel>
+        </Collapsible>
       )}
     </div>
   )

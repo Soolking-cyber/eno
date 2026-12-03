@@ -8,6 +8,7 @@ import { assertCleanTexts, PublishBlockedError } from '@/lib/publish-guard'
 import { logError } from '@/lib/log'
 import { resolveSellerForPost } from '@/app/api/listings/resolve-seller'
 import { FB_IMPORT_MAX_PHOTOS, type ReportedItem } from './shared'
+import { FB_EXTERNAL_PREFIX } from './known'
 import { textProblem, translateText } from './sort'
 
 export type PublishResult = { ok: true; listingId: string } | { ok: false; code: string; detail?: string }
@@ -95,7 +96,7 @@ export async function publishImportItem(profileId: string, itemId: string, conta
     const gate = await postingGate(profileId, seller.id)
     if (gate) { await release(null); return back((gate as { error?: string }).error ?? 'posting_blocked') }
 
-    const externalId = `fb:${item.fbItemId}`
+    const externalId = `${FB_EXTERNAL_PREFIX}${item.fbItemId}`
     stamp = externalId
     const existing = await db.listing.findFirst({ where: { sellerId: seller.id, externalId }, select: { id: true, images: true } })
     if (existing) {

@@ -94,6 +94,21 @@ export async function listSellerItems(page, sellerId, { max = 200, patience = 3 
   return { ids: [...seen].slice(0, max), panel: true }
 }
 
+/** What to open: not what is already on eno.vn (its ids come with the job), so a second import reads only the new listings, and a big shop gets further each time. */
+export const unread = (ids, known = [], max = 100) => { const have = new Set(known); return ids.filter((id) => !have.has(id)).slice(0, max) }
+
+/**
+ * Every new listing came back empty: is it this account that can't see item pages, or just those listings (one Facebook is still reviewing opens for nobody else)? Up to two already on eno.vn are opened to
+ * tell. Three empty pages in all are a block, fewer say nothing: one page that timed out must not stop a seller's import.
+ * Answers 'blocked', 'fine' (a page did open) or 'unknown'.
+ */
+export async function afterUnreadable(ids, listed, known, opens) {
+  const have = new Set(known)
+  const ask = listed.filter((id) => have.has(id)).slice(0, 2)
+  for (const id of ask) if (await opens(id)) return 'fine'
+  return ids.length + ask.length >= 3 ? 'blocked' : 'unknown'
+}
+
 /**
  * Finds the person's own profile from what Facebook Login told us: name search, then the BYTES of any avatar against Login's copies of their picture at every size. A same-named stranger matched none (measured 2026-11-05).
  * ⛔ NO FACE MATCHING: it compares the picture file, so strangers in the results are never analysed as people, and nothing about them is kept.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isFacebookPhotoUrl, priceFromUnit, reportedItem, vndFromFacebook, workerReport } from './shared'
+import { isFacebookPhotoUrl, priceFromUnit, reportedItem, vndFromFacebook, workerReport, priceAfterFacebookChange } from './shared'
 
 describe('priceFromUnit', () => {
   it.each([
@@ -32,4 +32,17 @@ describe('the worker’s report is validated', () => {
     expect(workerReport.safeParse({ kind: 'items', jobId: 'j', leaseId: 'l', items: Array(26).fill(item) }).success).toBe(false)
     expect(workerReport.safeParse({ kind: 'delete_everything', jobId: 'j', leaseId: 'l' }).success).toBe(false)
   })
+})
+
+describe('priceAfterFacebookChange: a draft kept from an earlier import', () => {
+  const vnd = (priceAmount: string | null) => ({ priceAmount, currency: 'VND' })
+  it.each([
+    ['unchanged on Facebook', 33_000_000, '33000000', '33000000', 33_000_000],
+    ['cut on Facebook', 33_000_000, '33000000', '30000000', 30_000_000],
+    ['shorthand stays shorthand', 65_000_000, '65', '60', 60_000_000],
+    ['shorthand, then written out', 65_000_000, '65', '60000000', 60_000_000],
+    ['typed by the seller', 31_000_000, '33000000', '30000000', 31_000_000],
+    ['written out, then shorthand: not guessed', 33_000_000, '33000000', '30', null],
+    ['blank', null, '33000000', '30000000', null],
+  ] as const)('%s', (_n, current, was, now, out) => { expect(priceAfterFacebookChange(current, vnd(was), vnd(now))).toBe(out) })
 })

@@ -12,6 +12,7 @@ Facebook has no API for a person's Marketplace listings. This reads their pages 
 | Talks to | `POST /api/fb-import/worker/{claim,report}` on https://eno.vn with `FB_IMPORT_WORKER_TOKEN` |
 | Pace | fixed gaps, at most `FB_PAGES_PER_DAY` pages a day (300) and 100 items a seller, so about 2 to 3 sellers a day |
 | Keeps | `/opt/eno/fb-reader/home`: `profile` (the login: treat it as a password), `state/`, and the token. Logs hold job ids and counts only |
+| Reads | Only listings not on eno.vn yet: a claim carries the Facebook ids already imported (`known`). eno drops those again itself |
 | Sends | Only the matched seller's own live listings. Strangers in the search results are never sent or kept |
 
 Everything is `infra/vn-node/apply-fb-import.sh` from a Mac: no argument before a deploy, `--after-deploy` after it, `--login` to log in (also after a wall; it clears `state/STOP`), `--stop` to stop reading.
