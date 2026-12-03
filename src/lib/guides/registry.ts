@@ -214,8 +214,8 @@ export const GUIDES: readonly GuideEntry[] = [
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
   // Fact-check before release (same day): unsourced competitor claims removed (Batdongsan row, a superlative, Marketplace seller history). The digest still guards them: edit the JSON and the build stops until a person approves the new text and the digest here is updated.
-  { slug: 'muaban-net-alternative', lang: 'en', published: '2026-11-19', reviewed: '2026-11-19', reviewedDigest: 'e631d1d28fe72b4f', pair: 'thay-the-muaban-net-dang-tin-mien-phi' },
-  { slug: 'thay-the-muaban-net-dang-tin-mien-phi', lang: 'vi', published: '2026-11-19', reviewed: '2026-11-19', reviewedDigest: '6052a59772ad393a', pair: 'muaban-net-alternative' },
+  { slug: 'muaban-net-alternative', lang: 'en', published: '2026-11-19', reviewed: '2026-11-19', reviewedDigest: '9f08f6a0a7f5403b', pair: 'thay-the-muaban-net-dang-tin-mien-phi' },
+  { slug: 'thay-the-muaban-net-dang-tin-mien-phi', lang: 'vi', published: '2026-11-19', reviewed: '2026-11-19', reviewedDigest: 'b5f8b1c09eebe3f6', pair: 'muaban-net-alternative' },
 ]
 
 export const GUIDE_BASE = { en: '/guides', vi: '/huong-dan' } as const
