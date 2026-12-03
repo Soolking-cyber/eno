@@ -346,8 +346,8 @@ export const TOS_PREVIOUS_VERSION = '4'
  * page two, in the list a row after every six, up to three places in a guide's text and up to two on a listing, topic or model
  * price page — and names the “Remove ads” button, which turns them off only once Google confirms the site is in the user's
  * Google favorites (owner, 2026-12-03: "also double the frequency of adds", "look for more creative places to place ads"); a
- * Quy chế-only amendment, the Terms stay at version 5 (immediate; the owner has NOT been asked about the timing — confirm before
- * the deploy); version 12 is archived at /regulations/v12.
+ * Quy chế-only amendment, the Terms stay at version 5 (immediate; the owner, asked about the timing: "1 yes",
+ * 2026-12-03); version 12 is archived at /regulations/v12.
  * Published and in force on REGULATIONS_AMENDMENT's dates (src/lib/compliance/legal-amendment.ts); the
  * previous version is archived at /regulations/v{@link REGULATIONS_PREVIOUS_VERSION}.
  *

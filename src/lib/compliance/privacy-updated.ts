@@ -339,7 +339,7 @@
 // Google sends back, the page /google-favorites, and earlier taps and ticks no longer count; "a few" left the ad places; the
 // device-storage rows name eno:noads, eno:fav-asked and eno:fav-code. It ships with the Quy chế's version 13, on its day
 // (REGULATIONS_AMENDMENT). ⛔ If that deploy slips past 2026-12-03 ICT, re-date both, and the "3 December 2026" the paragraph
-// prints, and retake the fingerprint. ⛔ The owner has NOT been asked about the timing: confirm before the deploy.
+// prints, and retake the fingerprint. The owner, asked about the timing: "1 yes" (2026-12-03).
 export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-03'
 
 /**

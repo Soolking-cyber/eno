@@ -76,8 +76,8 @@
 // (Recommended)" — the Quy chế's version 8, and — owner, 2026-11-30: "no need to ask just serve everyone" — the Quy chế's
 // version 9, and — owner, 2026-11-30: "ios and android apps next they should show ads too", legal "Immediate" — the Quy
 // chế's version 10, and — owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled" — the Quy chế's version 11,
-// and — owner, 2026-12-02, asked: "same day" — the Quy chế's version 12, and — owner NOT YET ASKED about the timing, confirm
-// before the deploy — the Quy chế's version 13 (below). The next amendment drops the flag and gets its
+// and — owner, 2026-12-02, asked: "same day" — the Quy chế's version 12, and — owner, 2026-12-03, asked whether it may
+// start that day without notice: "1 yes" — the Quy chế's version 13 (below). The next amendment drops the flag and gets its
 // 6 days again unless the owner decides otherwise for THAT amendment. Quy chế Article 15's 5-day promise stays
 // in the text for every amendment after these.
 //
@@ -243,8 +243,8 @@ export const LEGAL_AMENDMENT: LegalAmendment = {
  * only when Google confirms the site is in the reader's Google favorites (src/lib/preferred-source.ts). CHANGES_V13 says so;
  * version 12 is archived at /regulations/v12. The Terms do not change; /privacy (under PRIVACY_TEXT_PUBLISHED, the same day),
  * /legal/ranking (dated by this record again) and /advertising-policy move with it.
- * ⛔ IMMEDIATE, LIKE VERSIONS 8 TO 12 — BUT THE OWNER HAS NOT YET BEEN ASKED ABOUT THIS AMENDMENT'S TIMING: confirm before the
- * deploy. Scoped to version 13 — do not copy the flag forward. The gate sees this one: it ships on 2026-12-03 ICT with
+ * ⛔ IMMEDIATE, LIKE VERSIONS 8 TO 12 (owner, 2026-12-03, asked whether it may start that day without the 5 days' notice: "1 yes").
+ * Scoped to version 13 — do not copy the flag forward. The gate sees this one: it ships on 2026-12-03 ICT with
  * LEGAL_AMENDMENT_IMMEDIATE=2026-12-03, or it is re-dated — both dates here, PRIVACY_TEXT_PUBLISHED, and the "3 December 2026"
  * that /privacy (the cookies paragraph) and /advertising-policy (the "Google ads" section) print.
  */
@@ -252,7 +252,7 @@ export const REGULATIONS_AMENDMENT: LegalAmendment = {
   published: '2026-12-03',
   inForce: '2026-12-03',
   // ⛔ VERSION 13 (owner, 2026-12-03: "also double the frequency of adds", "look for more creative places to place ads") — in force
-  // on the deploy day, no notice window, no announcement. ⛔ The owner has NOT been asked about the timing: confirm before the deploy.
+  // on the deploy day, no notice window, no announcement. The owner, asked: "1 yes".
   // Scoped to THIS amendment — do not copy it forward.
   immediate: true,
 }
