@@ -1334,6 +1334,12 @@
      ⚠️ The feature settings MUST be cleared here. cv01/cv11/ss01/ss03/zero and the opsz axis are
      Inter-specific; Be Vietnam Pro is a static family with axes:null, and leaving Inter's values
      inherited would ask a font for axes it does not have. */
+  /* Korean breaks a line between words, never inside one (아파트 | 를 was cut in two in a guide's heading, 2026-12-03). A word
+     longer than its box still breaks, so nothing overflows. */
+  html[lang="ko"] body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   html[lang="vi"] body {
     /* ⚠️ NO LONGER A SEPARATE FACE. Be Vietnam Pro existed because the Latin face could not
        draw Vietnamese; Open Runde can (verified per-glyph via CDP), so both languages now

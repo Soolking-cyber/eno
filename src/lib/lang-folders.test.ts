@@ -20,9 +20,9 @@ const OFF: ViPilot = { ...VI_PILOT_MARKETPLACE, folders: [] }
 const ON: ViPilot = { ...VI_PILOT_MARKETPLACE, folders: ['ko', 'zh-Hans'] }
 
 describe('no folder live: nothing changes', () => {
-  it('Russian is the live folder, and the forum never has folders', () => {
-    expect(LIVE_FOLDERS).toEqual(['ru'])
-    expect(VI_PILOT_MARKETPLACE.folders).toEqual(['ru'])
+  it('Russian and Korean are the live folders, and the forum never has folders', () => {
+    expect(LIVE_FOLDERS).toEqual(['ru', 'ko'])
+    expect(VI_PILOT_MARKETPLACE.folders).toEqual(['ru', 'ko'])
     expect(viPilotFor(true, ['/'], [], [], [], ['ko']).folders).toEqual([])
   })
 

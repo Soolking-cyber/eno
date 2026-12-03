@@ -6,7 +6,7 @@ import { useLanguage } from '@/context/language-context'
 import { LANGUAGES } from '@/lib/languages'
 import { matchLanguageTag } from '@/lib/i18n/langs'
 import { LANG_COOKIE, variantOfLanguage } from '@/lib/lang-variant'
-import { VI_PILOT, pinnedPair, stripViPrefix, type ViPilot } from '@/lib/lang-pinned'
+import { VI_PILOT, liveFolderOf, pinnedPair, stripViPrefix, type ViPilot } from '@/lib/lang-pinned'
 import { isNativeAppClient } from '@/lib/app-review-gates'
 import { clearanceStyle, useConsentClearance } from '@/lib/consent-clearance'
 
@@ -59,6 +59,8 @@ export function preferredLanguage(p: Prefs): Code | null {
 /** Which banner a page shows, if any: the target language and the twin's path. Pure, for the matrix test. */
 export function bannerFor(pathname: string, prefs: Prefs, dismissed: boolean, lists: ViPilot = VI_PILOT): { target: 'en' | 'vi'; href: string; choice: Code } | null {
   if (dismissed) return null
+  // A language folder (/ko, /ru/…) has no pair: its reader chose it, or arrived from a search in that language.
+  if (liveFolderOf(pathname.split('/')[1] ?? '', lists)) return null
   const plain = stripViPrefix(pathname, lists)
   if (!lists.live.includes(plain)) return null
   const pageVariant = plain === pathname ? 'en' : 'vi'

@@ -184,7 +184,7 @@ export const VI_RETIRED_FAMILIES: readonly RegExp[] = []
  */
 export type FolderLang = Exclude<Language, 'en' | 'vi'>
 export const FOLDER_LANGS: readonly FolderLang[] = LANGS.filter((l): l is FolderLang => l !== 'en' && l !== 'vi')
-export const LIVE_FOLDERS: readonly FolderLang[] = ['ru']
+export const LIVE_FOLDERS: readonly FolderLang[] = ['ru', 'ko']
 
 /**
  * ⛔ TWIN FAMILIES THAT GET NO FOLDER: a family goes here while its text has no translation to render. Empty since 2026-12-02 (the

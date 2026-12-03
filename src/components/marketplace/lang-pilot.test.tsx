@@ -34,6 +34,11 @@ const OFF = { live: [] as string[], retired: [] as string[] }
 const prefs = (o: Partial<{ stored: string | null; cookie: string | null; languages: string[] }> = {}) => ({ stored: null, cookie: null, languages: ['en-US'], ...o })
 
 describe('bannerFor — the visibility matrix (CS-3 V3b-7, V3b-10)', () => {
+  it('never in a language folder, whatever the visitor reads (2026-12-03: a Korean browser on /ko was offered English)', () => {
+    const folders = { ...ON, folders: ['ru', 'ko'] as const }
+    for (const path of ['/ko', '/ru', '/ko/c/furniture-appliances']) for (const l of ['ko', 'vi', 'en']) expect(bannerFor(path, prefs({ languages: [l] }), false, folders), `${path} ${l}`).toBeNull()
+    expect(bannerFor('/', prefs({ languages: ['vi'] }), false, folders)).toMatchObject({ target: 'vi' })
+  })
   it('plain piloted page, a Vietnamese visitor by stored choice, cookie or first supported browser language → the vi banner', () => {
     for (const p of [prefs({ stored: 'vi' }), prefs({ cookie: 'vi' }), prefs({ languages: ['vi-VN', 'en'] }), prefs({ languages: ['xx', 'vi'] })]) {
       expect(bannerFor('/', p, false, ON), JSON.stringify(p)).toMatchObject({ target: 'vi', href: '/vi' })

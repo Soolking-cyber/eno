@@ -122,16 +122,18 @@ describe('the files reach the server, and never the bundler', () => {
 
 /**
  * ⛔ eno.vn may not mention entry or stay documents (src/test/edition-words.ts). The translator refuses such a text when it writes it, but a file
- * can be edited by hand: this reads every committed translation, in Latin script and in Russian.
+ * can be edited by hand: this reads every committed translation, in Latin script, in Russian and in Korean.
  */
 describe('no committed translation carries a word eno.vn may not print', () => {
   const RU = /(?<!\p{L})(?:без)?(?:e-?)?виз(?:а|ы|у|е|ой|ою|ам|ами|ах|ов\p{L}*)(?!\p{L})|(?<!\p{L})(?:е-?)?виз(?!\p{L})|виза-?ран|безвиз|пейпал|внж|вид\p{L}*\s+на\s+жительство|иммигра|миграционн/iu
+  // 비자 is also the middle of 소비자 (consumer) and 준비자금 (money put by); 사증 = the formal word. 페이팔 = PayPal.
+  const KO = /(?!(?<=[준구정장설경대수])비자[료격재원금])(?<!소)비자(?!금)|사증|페이팔|거류증|외국인등록증/u
   const dir = 'src/content/i18n'
   for (const lang of readdirSync(dir)) it(lang, () => {
     const bad: string[] = []
     for (const fam of readdirSync(join(dir, lang))) for (const f of readdirSync(join(dir, lang, fam))) {
       const strings = JSON.parse(readFileSync(join(dir, lang, fam, f), 'utf8')).strings as Record<string, string>
-      for (const [en, tx] of Object.entries(strings)) if ((EDITION_BANNED.test(tx) && !EDITION_BANNED.test(en)) || RU.test(tx)) bad.push(`${fam}/${f}: ${tx.slice(0, 80)}`)
+      for (const [en, tx] of Object.entries(strings)) if ((EDITION_BANNED.test(tx) && !EDITION_BANNED.test(en)) || RU.test(tx) || KO.test(tx)) bad.push(`${fam}/${f}: ${tx.slice(0, 80)}`)
     }
     expect(bad).toEqual([])
   })
