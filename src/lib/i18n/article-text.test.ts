@@ -1,10 +1,11 @@
-import { readFileSync, readdirSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 vi.mock('server-only', () => ({}))
 import { EDITION_BANNED } from '@/test/edition-words'
-import { SKIP_KEYS, swapStrings } from './article-text'
-import { isComplete } from '../../../scripts/gen-folder-content.mjs'
+import { articleStrings, folderCopy, SKIP_KEYS, swapStrings } from './article-text'
+import { isComplete, textProblems } from '../../../scripts/gen-folder-content.mjs'
 
 const doc = {
   slug: 'a-guide', title: 'A title', description: 'A description', h1: 'A heading', intro: 'An intro',
@@ -35,6 +36,87 @@ describe('a folder article is the English document with its strings swapped', ()
     const edited = structuredClone(doc)
     edited.sections[0].blocks[0].text = 'First sentence, corrected at some length.'
     expect(isComplete(edited, ru)).toBe(false)
+  })
+})
+
+const CHROME = join(process.cwd(), 'src/content/article-chrome')
+describe('the text is read from disk, and a server without it says so', () => {
+  let root = ''
+  const put = (path: string, body: string) => { const p = join(root, 'src/content/i18n', path); mkdirSync(join(p, '..'), { recursive: true }); writeFileSync(p, body) }
+  const file = (strings: object) => JSON.stringify({ source: 'x', strings })
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'folder-text-'))
+    put('ru/article-chrome/chrome.json', file({ Sources: 'ru:Sources' }))
+    for (const f of readdirSync(CHROME)) if (f !== 'chrome.json') put(`ru/article-chrome/${f}`, file({}))
+    put('ru/guides/a-guide.json', file({ 'A title': 'ru:A title' }))
+    put('ru/teach-in-vietnam/b.json', file({}))
+    put('ru/tools/t.json', file({ 'One\n\nTwo': 'ru:One\n\nru:Two' }))
+    vi.spyOn(process, 'cwd').mockReturnValue(root)
+  })
+  afterEach(() => { vi.restoreAllMocks(); rmSync(root, { recursive: true, force: true }) })
+
+  it('reads one article, and {} for one with no translation', async () => {
+    expect(await articleStrings('ru', 'guides', 'a-guide')).toEqual({ 'A title': 'ru:A title' })
+    expect(await articleStrings('ru', 'guides', 'not-translated')).toEqual({})
+  })
+
+  it('an address never reaches another file', async () => {
+    put('secret.json', file({ a: 'b' }))
+    for (const slug of ['../../secret', '..%2f..%2fsecret', '../guides/a-guide', 'A-Guide', 'a-guide.json', '/etc/passwd', '']) expect(await articleStrings('ru', 'guides', slug), slug).toEqual({})
+    for (const lang of ['..', 'RU', 'en', 'vi', 'ru/../ru']) await expect(articleStrings(lang, 'guides', 'a-guide'), lang).rejects.toThrow('not a folder language')
+  })
+
+  it('a broken file throws, so no English page is kept for it', async () => {
+    put('ru/guides/a-guide.json', '{ "strings":')
+    await expect(articleStrings('ru', 'guides', 'a-guide')).rejects.toThrow()
+  })
+
+  it('the dictionary takes the furniture and the tools, piece by piece, and no article', async () => {
+    expect(await folderCopy('ru')).toEqual({ Sources: 'ru:Sources', 'One\n\nTwo': 'ru:One\n\nru:Two', One: 'ru:One', Two: 'ru:Two' })
+  })
+
+  it('no family may be missing or empty', async () => {
+    for (const fam of ['article-chrome', 'tools', 'guides', 'teach-in-vietnam']) {
+      const dir = join(root, 'src/content/i18n/ru', fam), names = readdirSync(dir).map((f) => [f, readFileSync(join(dir, f), 'utf8')] as const)
+      rmSync(dir, { recursive: true })
+      await expect(folderCopy('ru'), fam).rejects.toThrow()
+      mkdirSync(dir)
+      await expect(folderCopy('ru'), fam).rejects.toThrow('is empty')
+      names.forEach(([f, body]) => writeFileSync(join(dir, f), body))
+    }
+  })
+
+  it('every committed file is sound', () => {
+    vi.restoreAllMocks()
+    expect(textProblems()).toEqual([])
+  })
+
+  it('the build names each broken file', () => {
+    const at = join(root, 'src/content/i18n')
+    expect(textProblems(at, ['ru'])).toEqual([])
+    put('ru/guides/bad.json', '{'); put('ru/guides/Upper.json', file({})); put('ru/guides/none.json', '{}'); put('ru/guides/blank.json', file({ a: ' ' })); put('ru/other/a.json', file({})); put('ru/notes', 'x')
+    expect(textProblems(at, ['ru']).map((x) => x.split(':')[0]).sort()).toEqual(['ru/guides/Upper.json', 'ru/guides/bad.json', 'ru/guides/blank.json', 'ru/guides/none.json', 'ru/notes', 'ru/other'])
+    expect(textProblems(at, ['ru', 'ko']).filter((x) => x.startsWith('ko/'))).toHaveLength(4 + readdirSync(CHROME).length)
+    rmSync(join(at, 'ru/article-chrome/heads.json'))
+    expect(textProblems(at, ['ru'])).toContain('ru/article-chrome/heads.json: a live folder without it')
+  })
+})
+
+describe('the files reach the server, and never the bundler', () => {
+  it('next.config and the Dockerfile carry them', () => {
+    expect(readFileSync('next.config.ts', 'utf8')).toContain('"/*/guides": ["./src/content/i18n/**/*.json"]')
+    expect(readFileSync('Dockerfile', 'utf8')).toMatch(/^COPY --from=builder --chown=nextjs:nodejs \/app\/src\/content\/i18n \.\/src\/content\/i18n$/m)
+    expect(readFileSync('.dockerignore', 'utf8')).not.toMatch(/src|content|i18n|\.json/)
+  })
+
+  it('no code imports one', () => {
+    const bad: string[] = []
+    const walk = (d: string) => { for (const e of readdirSync(d, { withFileTypes: true })) {
+      const p = join(d, e.name)
+      if (e.isDirectory()) { if (p !== join('src', 'content', 'i18n')) walk(p) } else if (/\.[cm]?[jt]sx?$/.test(e.name) && !/\.test\.tsx?$/.test(e.name) && /(?:from|import|require)\s*\(?\s*['"`][^'"`]*content\/i18n/.test(readFileSync(p, 'utf8'))) bad.push(p)
+    } }
+    walk('src')
+    expect(bad).toEqual([])
   })
 })
 

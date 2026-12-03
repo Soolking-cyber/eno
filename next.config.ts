@@ -570,6 +570,9 @@ const nextConfig: NextConfig = {
     // leave the image without it.
     // A glob key: Next matches it against the route's path (`[...card]` would be a character class).
     "/og/teach-in-vietnam/**": ["./src/fonts/open-runde-bold.woff2"],
+    // The language folders' text, read from disk at runtime by every folder page (src/lib/i18n/article-text.ts). One route is
+    // enough to carry the files into .next/standalone; a key that matched every page would list them hundreds of times.
+    "/*/guides": ["./src/content/i18n/**/*.json"],
   },
   // Pin the workspace root so Turbopack doesn't pick up a stray lockfile higher
   // up the tree (e.g. ~/package-lock.json) as the project root.

@@ -104,6 +104,9 @@ RUN groupadd -g 1001 nodejs && useradd -u 1001 -g nodejs -m nextjs
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
+# The language folders' text is read from disk at runtime (src/lib/i18n/article-text.ts), so it is copied whole from the source tree
+# rather than left to what the file tracer picked. The check after USER nextjs reads every file as the server will.
+COPY --from=builder --chown=nextjs:nodejs /app/src/content/i18n ./src/content/i18n
 
 # ⚠️ sharp's NATIVE BINARIES COME FROM `npm ci`, NOT FROM THE FILE TRACER. This is the fix for the
 # 2026-07-27 outage, and it is one line because the tracer was the whole problem: Next decides what
@@ -153,6 +156,7 @@ COPY --from=deps --chown=nextjs:nodejs /app/node_modules/@img ./node_modules/@im
 RUN install -d -o nextjs -g nodejs /app/.next/cache /app/.next/cache/images
 
 USER nextjs
+RUN node -e "const fs=require('fs'),r='src/content/i18n',a=fs.readdirSync(r,{recursive:true}).filter(f=>f.endsWith('.json'));for(const f of a)fs.readFileSync(r+'/'+f);if(!a.length){console.error('NO FOLDER TEXT IN IMAGE');process.exit(1)}console.log('folder text OK:',a.length,'files')"
 # ⚠️ NO `require('sharp/package.json')` HERE. The guard used to print the version that way and it
 # broke the moment sharp 0.35 landed — 0.35's `exports` map does not expose ./package.json, so the
 # CHECK ITSELF would have failed the build (ERR_PACKAGE_PATH_NOT_EXPORTED). A guard that fails for
