@@ -127,7 +127,7 @@ describe('the files reach the server, and never the bundler', () => {
 describe('no committed translation carries a word eno.vn may not print', () => {
   const RU = /(?<!\p{L})(?:без)?(?:e-?)?виз(?:а|ы|у|е|ой|ою|ам|ами|ах|ов\p{L}*)(?!\p{L})|(?<!\p{L})(?:е-?)?виз(?!\p{L})|виза-?ран|безвиз|пейпал|внж|вид\p{L}*\s+на\s+жительство|иммигра|миграционн/iu
   // 비자 is also the middle of 소비자 (consumer) and 준비자금 (money put by); 사증 = the formal word. 페이팔 = PayPal.
-  const KO = /(?!(?<=[준구정장설경대수])비자[료격재원금])(?<!소)비자(?!금)|사증|페이팔|거류증|외국인등록증/u
+  const KO = /(?!(?<=[준구정장설경대수])비자[료격재원금])(?<!소)비자(?!금)|사증|페이팔|거류증|거주증|체류증|체류 ?허가|체류 ?자격|출입국|이민|영주권|외국인등록증/u
   const dir = 'src/content/i18n'
   for (const lang of readdirSync(dir)) it(lang, () => {
     const bad: string[] = []
