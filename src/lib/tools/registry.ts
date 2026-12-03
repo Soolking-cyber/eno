@@ -18,5 +18,9 @@ export const TOOLS: readonly ToolEntry[] = [
   { slug: 'roommate-rent-split-calculator', published: '2026-11-28', reviewed: '2026-11-28', reviewedDigest: '9c3e04465b0c055a' },
   { slug: 'installment-plan-true-cost-calculator', published: '2026-11-28', reviewed: '2026-11-28', reviewedDigest: '264eff4943783ea2' },
   { slug: 'rental-yield-calculator', published: '2026-11-28', reviewed: '2026-11-28', reviewedDigest: '1925a88630ecaa61' },
+  { slug: 'rental-electricity-bill-calculator', published: '2026-12-03', reviewed: '2026-12-02', reviewedDigest: 'e532b4ce6915548e' },
+  { slug: 'used-item-asking-price-calculator', published: '2026-12-03', reviewed: '2026-12-02', reviewedDigest: 'fbeae15efd50d0ea' },
+  { slug: 'air-conditioner-running-cost-calculator', published: '2026-12-03', reviewed: '2026-12-02', reviewedDigest: '581c9b8fdb6fe2c5' },
+  { slug: 'fuel-cost-per-month-calculator', published: '2026-12-03', reviewed: '2026-12-02', reviewedDigest: '4b5c0b85dae11516' },
   // </generated-tools>
 ]

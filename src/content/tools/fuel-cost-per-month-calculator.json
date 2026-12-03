@@ -1,0 +1,266 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "Fill the tank, note the odometer, ride as normal, then fill up again. Divide the litres of the second fill by the km travelled and multiply by 100. The maker's figure is a starting point, but your own reading reflects your roads and riding.",
+        "vi": "Đổ đầy bình, ghi lại số km trên đồng hồ, chạy bình thường rồi đổ đầy lại. Lấy số lít lần đổ thứ hai chia cho số km đã đi, rồi nhân 100. Thông số của hãng chỉ để tham khảo, con số bạn tự đo sát với đường sá và cách chạy của bạn hơn."
+      },
+      "q": {
+        "en": "How do I find my scooter's fuel use per 100 km?",
+        "vi": "Làm sao biết xe máy của tôi hao bao nhiêu lít cho 100 km?"
+      }
+    },
+    {
+      "a": {
+        "en": "Look at the cost per km here and the fare per km shown in your ride-hailing app for the same trip. Keep in mind that the figure here is fuel only, while a fare also covers the vehicle, its upkeep and the driver.",
+        "vi": "Xem chi phí mỗi km ở đây và giá cước mỗi km trong ứng dụng gọi xe cho cùng chuyến đi. Lưu ý con số ở đây chỉ là tiền xăng, còn giá cước đã gồm cả xe, chi phí bảo dưỡng và tài xế."
+      },
+      "q": {
+        "en": "How do I compare my fuel cost with ride-hailing?",
+        "vi": "So sánh tiền xăng với đi xe công nghệ thế nào?"
+      }
+    },
+    {
+      "a": {
+        "en": "No. It counts fuel only. Add your monthly parking, oil changes and repairs separately to see the full cost of running the vehicle.",
+        "vi": "Không. Công cụ chỉ tính tiền xăng. Hãy cộng riêng phí gửi xe, thay nhớt và sửa chữa mỗi tháng để biết toàn bộ chi phí nuôi xe."
+      },
+      "q": {
+        "en": "Does it include parking and maintenance?",
+        "vi": "Công cụ có tính phí gửi xe và bảo dưỡng không?"
+      }
+    },
+    {
+      "a": {
+        "en": "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.",
+        "vi": "Không. Công cụ chạy trên trình duyệt của bạn, và những gì bạn nhập không được lưu hay gửi đi đâu."
+      },
+      "q": {
+        "en": "Is anything I type stored?",
+        "vi": "Những gì tôi nhập có được lưu không?"
+      }
+    }
+  ],
+  "slug": "fuel-cost-per-month-calculator",
+  "intro": {
+    "en": "The monthly fuel cost is the km you ride a day times the days a month, times the litres used per 100 km divided by 100, times the price per litre. Enter how far you travel, how much fuel your scooter or car uses and what you pay at the pump, and see the cost for a month, for a year and for each km.",
+    "vi": "Tiền xăng mỗi tháng bằng số km đi mỗi ngày nhân số ngày đi trong tháng, nhân số lít hao cho 100 km rồi chia 100, nhân giá một lít xăng. Nhập quãng đường bạn đi, mức hao xăng của xe máy hoặc ô tô và giá xăng bạn đổ, rồi xem chi phí mỗi tháng, mỗi năm và cho từng km."
+  },
+  "notes": [
+    {
+      "text": {
+        "en": "With no km travelled the monthly cost is zero. The cost per km still shows what each km would cost.",
+        "vi": "Không đi km nào thì tiền xăng mỗi tháng bằng 0. Chi phí mỗi km vẫn cho biết mỗi km sẽ tốn bao nhiêu."
+      },
+      "when": "kmMonth == 0"
+    },
+    {
+      "text": {
+        "en": "These figures are fuel only. Parking, servicing and repairs come on top.",
+        "vi": "Các con số này chỉ là tiền xăng. Phí gửi xe, bảo dưỡng và sửa chữa phải tính thêm."
+      },
+      "when": "kmMonth > 0"
+    }
+  ],
+  "tests": [
+    {
+      "expect": {
+        "kmMonth": 520,
+        "costPerKm": 400,
+        "yearlyCost": 2496000,
+        "litresMonth": 10.4,
+        "monthlyCost": 208000
+      },
+      "inputs": {
+        "kmPerDay": 20,
+        "fuelPer100": 2,
+        "daysPerMonth": 26,
+        "pricePerLitre": 20000
+      }
+    },
+    {
+      "expect": {
+        "kmMonth": 880,
+        "costPerKm": 1650,
+        "yearlyCost": 17424000,
+        "litresMonth": 66,
+        "monthlyCost": 1452000
+      },
+      "inputs": {
+        "kmPerDay": 40,
+        "fuelPer100": 7.5,
+        "daysPerMonth": 22,
+        "pricePerLitre": 22000
+      }
+    },
+    {
+      "expect": {
+        "kmMonth": 0,
+        "costPerKm": 525,
+        "yearlyCost": 0,
+        "litresMonth": 0,
+        "monthlyCost": 0
+      },
+      "inputs": {
+        "kmPerDay": 0,
+        "fuelPer100": 2.5,
+        "daysPerMonth": 22,
+        "pricePerLitre": 21000
+      }
+    },
+    {
+      "expect": {
+        "kmMonth": 9300,
+        "costPerKm": 3600,
+        "yearlyCost": 401760000,
+        "litresMonth": 1116,
+        "monthlyCost": 33480000
+      },
+      "inputs": {
+        "kmPerDay": 300,
+        "fuelPer100": 12,
+        "daysPerMonth": 31,
+        "pricePerLitre": 30000
+      }
+    }
+  ],
+  "title": {
+    "en": "Fuel cost per month calculator",
+    "vi": "Tính chi phí xăng mỗi tháng"
+  },
+  "inputs": [
+    {
+      "id": "kmPerDay",
+      "max": 1000,
+      "min": 0,
+      "help": {
+        "en": "The distance you travel on a day you use the vehicle, there and back.",
+        "vi": "Quãng đường bạn đi trong một ngày có dùng xe, tính cả đi lẫn về."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Km a day",
+        "vi": "Số km mỗi ngày"
+      },
+      "default": 20
+    },
+    {
+      "id": "daysPerMonth",
+      "max": 31,
+      "min": 0,
+      "help": {
+        "en": "How many days in a month you use the vehicle.",
+        "vi": "Số ngày trong tháng bạn dùng xe."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Days a month",
+        "vi": "Số ngày đi mỗi tháng"
+      },
+      "default": 22
+    },
+    {
+      "id": "fuelPer100",
+      "max": 50,
+      "min": 0,
+      "help": {
+        "en": "From the maker's figures or your own records, for example 2.2 for 2.2 litres per 100 km.",
+        "vi": "Theo thông số của hãng hoặc bạn tự ghi lại, ví dụ 2,2 nghĩa là 2,2 lít cho 100 km."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Fuel use, litres per 100 km",
+        "vi": "Mức hao xăng, lít cho 100 km"
+      },
+      "default": 2.2
+    },
+    {
+      "id": "pricePerLitre",
+      "max": 1000000,
+      "min": 0,
+      "help": {
+        "en": "What you pay for one litre at the pump, in đồng.",
+        "vi": "Số tiền bạn trả cho một lít xăng tại cây xăng, tính bằng đồng."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Price per litre",
+        "vi": "Giá mỗi lít xăng"
+      },
+      "default": 21000
+    }
+  ],
+  "example": {
+    "inputs": {
+      "kmPerDay": 20,
+      "fuelPer100": 2,
+      "daysPerMonth": 26,
+      "pricePerLitre": 20000
+    }
+  },
+  "outputs": [
+    {
+      "id": "kmMonth",
+      "label": {
+        "en": "Km a month",
+        "vi": "Số km mỗi tháng"
+      },
+      "format": "number",
+      "formula": "kmPerDay * daysPerMonth"
+    },
+    {
+      "id": "litresMonth",
+      "label": {
+        "en": "Litres a month",
+        "vi": "Số lít xăng mỗi tháng"
+      },
+      "format": "number",
+      "formula": "kmMonth * fuelPer100 / 100"
+    },
+    {
+      "id": "monthlyCost",
+      "label": {
+        "en": "Fuel cost a month",
+        "vi": "Tiền xăng mỗi tháng"
+      },
+      "format": "money",
+      "formula": "litresMonth * pricePerLitre"
+    },
+    {
+      "id": "costPerKm",
+      "label": {
+        "en": "Fuel cost per km",
+        "vi": "Tiền xăng cho mỗi km"
+      },
+      "format": "money",
+      "formula": "fuelPer100 * pricePerLitre / 100"
+    },
+    {
+      "id": "yearlyCost",
+      "label": {
+        "en": "Fuel cost a year",
+        "vi": "Tiền xăng mỗi năm"
+      },
+      "format": "money",
+      "formula": "monthlyCost * 12"
+    }
+  ],
+  "related": [
+    "/c/vehicles",
+    "/rent-affordability-calculator",
+    "/tools"
+  ],
+  "version": 1,
+  "howItWorks": {
+    "en": "The km a day are multiplied by the days you travel in a month to give the distance for the month.\n\nThat distance times the litres used per 100 km, divided by 100, gives the litres you burn in a month. The litres times the price per litre give the monthly fuel cost, and 12 months of it give the yearly figure.\n\nThe cost per km is the litres per 100 km times the price per litre, divided by 100. It does not depend on how far you travel, so you can compare it directly with the fare per km of a ride-hailing trip.",
+    "vi": "Số km mỗi ngày nhân với số ngày đi trong tháng cho ra quãng đường cả tháng.\n\nQuãng đường đó nhân với số lít hao cho 100 km, chia 100, là số lít xăng dùng trong tháng. Số lít nhân giá mỗi lít là tiền xăng mỗi tháng, nhân 12 là con số cả năm.\n\nChi phí mỗi km bằng số lít cho 100 km nhân giá mỗi lít, chia 100. Con số này không phụ thuộc quãng đường, nên bạn có thể so trực tiếp với giá cước mỗi km khi đi xe công nghệ."
+  },
+  "description": {
+    "en": "Work out the monthly fuel cost and the cost per km of a scooter or car from your daily distance, fuel use and the price per litre.",
+    "vi": "Tính tiền xăng mỗi tháng và chi phí cho mỗi km của xe máy hoặc ô tô, dựa trên quãng đường mỗi ngày, mức hao xăng và giá xăng."
+  },
+  "limitations": {
+    "en": "It counts fuel only, not parking, oil changes, repairs, insurance or the vehicle itself.\nFuel use changes with traffic, load and riding style, so use an average figure.\nThe fuel price changes during the year: the yearly figure assumes it stays the same.",
+    "vi": "Công cụ chỉ tính tiền xăng, không gồm phí gửi xe, thay nhớt, sửa chữa, bảo hiểm hay giá xe.\nMức hao xăng thay đổi theo tình trạng đường, tải trọng và cách chạy xe, nên hãy dùng mức trung bình.\nGiá xăng thay đổi trong năm: con số cả năm giả định giá không đổi."
+  }
+}

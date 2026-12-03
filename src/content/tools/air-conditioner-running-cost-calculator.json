@@ -1,0 +1,281 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "About its rated power in kW for each hour at full power: a 1 kW unit uses about 1 kWh an hour. Once the room is cool, and especially with an inverter unit, it often uses less.",
+        "vi": "Mỗi giờ chạy hết công suất, máy dùng khoảng bằng công suất ghi trên tem tính theo kW: máy 1 kW dùng khoảng 1 kWh mỗi giờ. Khi phòng đã mát, nhất là với máy inverter, máy thường dùng ít hơn."
+      },
+      "q": {
+        "en": "How much electricity does an air conditioner use per hour?",
+        "vi": "Điều hòa tốn bao nhiêu điện mỗi giờ?"
+      }
+    },
+    {
+      "a": {
+        "en": "On the label on the indoor or outdoor unit, or in the manual, as rated input power in W or kW. Do not use the cooling capacity in BTU, which is a different figure.",
+        "vi": "Trên tem dán ở dàn lạnh hoặc dàn nóng, hoặc trong sách hướng dẫn, ở mục công suất điện tiêu thụ theo W hoặc kW. Đừng dùng công suất làm lạnh tính theo BTU, đó là một thông số khác."
+      },
+      "q": {
+        "en": "Where do I find the power of my air conditioner?",
+        "vi": "Tìm công suất điều hòa ở đâu?"
+      }
+    },
+    {
+      "a": {
+        "en": "Divide your last bill, including VAT, by the kWh on it for an average, or use the rate your landlord charges if you rent. Because household prices rise in tiers, the extra kWh from the air-con may cost more than your average.",
+        "vi": "Lấy tổng hóa đơn gần nhất (đã gồm VAT) chia cho số kWh trên hóa đơn để có giá trung bình, hoặc dùng giá chủ nhà tính nếu bạn thuê nhà. Vì giá điện sinh hoạt tăng theo bậc, phần điện thêm do điều hòa có thể đắt hơn mức trung bình."
+      },
+      "q": {
+        "en": "What price per kWh should I enter?",
+        "vi": "Nên nhập giá điện bao nhiêu?"
+      }
+    },
+    {
+      "a": {
+        "en": "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.",
+        "vi": "Không. Công cụ chạy trên trình duyệt của bạn, và những gì bạn nhập không được lưu hay gửi đi đâu."
+      },
+      "q": {
+        "en": "Is anything I type stored?",
+        "vi": "Những gì tôi nhập có được lưu không?"
+      }
+    }
+  ],
+  "slug": "air-conditioner-running-cost-calculator",
+  "intro": {
+    "en": "Monthly kWh is the unit's power in kW times the hours a day times the days a month times the average load, and the monthly cost is that kWh times your price per kWh. Enter the figures from the unit's label and your bill, and see the cost for a month, a year and each hour it runs.",
+    "vi": "Số kWh mỗi tháng bằng công suất máy tính theo kW nhân số giờ bật mỗi ngày, nhân số ngày bật trong tháng, nhân mức tải trung bình; tiền điện mỗi tháng bằng số kWh đó nhân giá mỗi kWh. Nhập thông số trên tem máy và giá điện trong hóa đơn để biết chi phí mỗi tháng, mỗi năm và mỗi giờ bật máy."
+  },
+  "notes": [
+    {
+      "text": {
+        "en": "The figures assume the unit draws less than its rated power on average, as set in the load.",
+        "vi": "Kết quả giả định máy dùng trung bình ít hơn công suất ghi trên tem, theo mức tải bạn đã nhập."
+      },
+      "when": "loadPercent < 100"
+    },
+    {
+      "text": {
+        "en": "The price per kWh is 0, so the cost shows as 0. Enter the price from your bill.",
+        "vi": "Giá điện đang là 0 nên tiền điện hiện là 0. Hãy nhập giá trong hóa đơn của bạn."
+      },
+      "when": "pricePerKwh == 0"
+    },
+    {
+      "text": {
+        "en": "The power is above 12 kW: check whether the label gives watts rather than kW.",
+        "vi": "Công suất trên 12 kW: hãy kiểm tra xem tem máy ghi theo W hay kW."
+      },
+      "when": "powerKw > 12"
+    }
+  ],
+  "tests": [
+    {
+      "expect": {
+        "monthlyKwh": 240,
+        "yearlyCost": 8640000,
+        "costPerHour": 3000,
+        "monthlyCost": 720000
+      },
+      "inputs": {
+        "powerKw": 1,
+        "hoursPerDay": 8,
+        "loadPercent": 100,
+        "pricePerKwh": 3000,
+        "daysPerMonth": 30
+      }
+    },
+    {
+      "expect": {
+        "monthlyKwh": 270,
+        "yearlyCost": 11340000,
+        "costPerHour": 5250,
+        "monthlyCost": 945000
+      },
+      "inputs": {
+        "powerKw": 2.5,
+        "hoursPerDay": 6,
+        "loadPercent": 60,
+        "pricePerKwh": 3500,
+        "daysPerMonth": 30
+      }
+    },
+    {
+      "expect": {
+        "monthlyKwh": 0,
+        "yearlyCost": 0,
+        "costPerHour": 3000,
+        "monthlyCost": 0
+      },
+      "inputs": {
+        "powerKw": 1,
+        "hoursPerDay": 0,
+        "loadPercent": 100,
+        "pricePerKwh": 3000,
+        "daysPerMonth": 30
+      }
+    },
+    {
+      "expect": {
+        "monthlyKwh": 892.8,
+        "yearlyCost": 21427200,
+        "costPerHour": 2400,
+        "monthlyCost": 1785600
+      },
+      "inputs": {
+        "powerKw": 1.2,
+        "hoursPerDay": 24,
+        "loadPercent": 100,
+        "pricePerKwh": 2000,
+        "daysPerMonth": 31
+      }
+    }
+  ],
+  "title": {
+    "en": "Air conditioner running cost calculator",
+    "vi": "Tính tiền điện chạy điều hòa"
+  },
+  "inputs": [
+    {
+      "id": "powerKw",
+      "max": 20,
+      "min": 0,
+      "help": {
+        "en": "The rated input power on the label, in kW. 1000 W is 1 kW.",
+        "vi": "Công suất điện tiêu thụ ghi trên tem máy, tính theo kW. 1000 W bằng 1 kW."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Power of the unit (kW)",
+        "vi": "Công suất máy (kW)"
+      },
+      "default": 1
+    },
+    {
+      "id": "hoursPerDay",
+      "max": 24,
+      "min": 0,
+      "help": {
+        "en": "How long the unit is switched on each day.",
+        "vi": "Thời gian bật máy mỗi ngày."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Hours a day",
+        "vi": "Số giờ bật mỗi ngày"
+      },
+      "default": 8
+    },
+    {
+      "id": "daysPerMonth",
+      "max": 31,
+      "min": 0,
+      "help": {
+        "en": "How many days in the month you switch it on.",
+        "vi": "Số ngày trong tháng bạn bật máy."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Days a month",
+        "vi": "Số ngày bật mỗi tháng"
+      },
+      "default": 30
+    },
+    {
+      "id": "loadPercent",
+      "max": 100,
+      "min": 0,
+      "help": {
+        "en": "Share of its rated power the unit draws on average while on. 100 means full power all the time.",
+        "vi": "Tỷ lệ công suất máy dùng trung bình khi bật. 100 nghĩa là luôn chạy hết công suất."
+      },
+      "kind": "percent",
+      "label": {
+        "en": "Average load",
+        "vi": "Mức tải trung bình"
+      },
+      "default": 100
+    },
+    {
+      "id": "pricePerKwh",
+      "max": 100000,
+      "min": 0,
+      "help": {
+        "en": "What you pay per kWh, including VAT, or the rate your landlord charges.",
+        "vi": "Giá bạn trả cho mỗi kWh, đã gồm VAT, hoặc giá chủ nhà tính cho bạn."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Price per kWh",
+        "vi": "Giá điện mỗi kWh"
+      },
+      "default": 3000
+    }
+  ],
+  "example": {
+    "inputs": {
+      "powerKw": 1,
+      "hoursPerDay": 8,
+      "loadPercent": 70,
+      "pricePerKwh": 3000,
+      "daysPerMonth": 30
+    }
+  },
+  "outputs": [
+    {
+      "id": "monthlyKwh",
+      "label": {
+        "en": "Electricity a month (kWh)",
+        "vi": "Điện tiêu thụ mỗi tháng (kWh)"
+      },
+      "format": "number",
+      "formula": "powerKw * hoursPerDay * daysPerMonth * loadPercent / 100"
+    },
+    {
+      "id": "monthlyCost",
+      "label": {
+        "en": "Cost a month",
+        "vi": "Tiền điện mỗi tháng"
+      },
+      "format": "money",
+      "formula": "round(monthlyKwh * pricePerKwh)"
+    },
+    {
+      "id": "yearlyCost",
+      "label": {
+        "en": "Cost a year",
+        "vi": "Tiền điện mỗi năm"
+      },
+      "format": "money",
+      "formula": "monthlyCost * 12"
+    },
+    {
+      "id": "costPerHour",
+      "label": {
+        "en": "Cost per hour switched on",
+        "vi": "Chi phí mỗi giờ bật máy"
+      },
+      "format": "money",
+      "formula": "round(powerKw * loadPercent / 100 * pricePerKwh)"
+    }
+  ],
+  "related": [
+    "/c/furniture-appliances",
+    "/c/electronics",
+    "/renting-an-apartment-vietnam-foreigner",
+    "/rent-affordability-calculator"
+  ],
+  "version": 1,
+  "howItWorks": {
+    "en": "The power in kW is multiplied by the hours a day and the days a month. That gives the energy the unit would use if it ran at full power the whole time.\n\nAn inverter unit, or any unit once the room has cooled, often runs below its full power. The load setting scales the energy down: 60% means the unit draws, on average, 60% of its rated power while it is switched on.\n\nThe monthly cost is the kWh times your price per kWh. The yearly figure is the monthly cost times 12, and the hourly figure is the power times the load times the price.",
+    "vi": "Công suất (kW) được nhân với số giờ bật mỗi ngày và số ngày bật trong tháng. Kết quả là lượng điện máy dùng nếu luôn chạy hết công suất.\n\nĐiều hòa inverter, hay bất kỳ máy nào khi phòng đã đủ mát, thường chạy dưới công suất tối đa. Mức tải giúp điều chỉnh điều này: 60% nghĩa là khi bật, trung bình máy chỉ dùng 60% công suất ghi trên tem.\n\nTiền điện mỗi tháng bằng số kWh nhân giá mỗi kWh. Con số cả năm bằng tiền mỗi tháng nhân 12, còn chi phí mỗi giờ bằng công suất nhân mức tải nhân giá điện."
+  },
+  "description": {
+    "en": "Work out how many kWh your air conditioner uses in a month and what it costs, from its power, the hours you run it and your price per kWh.",
+    "vi": "Tính số kWh điện mà điều hòa tiêu thụ mỗi tháng và số tiền phải trả, dựa trên công suất máy, số giờ bật và giá điện bạn đang trả."
+  },
+  "limitations": {
+    "en": "The load is an average you choose; the real figure depends on the room, the weather and the temperature you set.\nHousehold electricity in Vietnam is priced in tiers, so one flat price per kWh is an approximation.\nIt assumes you use the air-con the same way every month of the year.",
+    "vi": "Mức tải là con số trung bình do bạn chọn; thực tế phụ thuộc vào phòng, thời tiết và nhiệt độ cài đặt.\nGiá điện sinh hoạt ở Việt Nam tính theo bậc thang, nên dùng một mức giá cố định chỉ là ước tính.\nCông cụ giả định bạn dùng điều hòa như nhau ở mọi tháng trong năm."
+  }
+}

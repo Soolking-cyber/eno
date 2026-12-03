@@ -1,0 +1,409 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "Subtract the old reading from the new one. If the meter showed 1200 at the start of the month and 1350 at the end, you used 150 kWh. Take a photo of the meter on both days so you and the landlord work from the same figures.",
+        "vi": "Lấy chỉ số mới trừ chỉ số cũ. Nếu đầu tháng công tơ chỉ 1200 và cuối tháng chỉ 1350 thì bạn đã dùng 150 kWh. Nên chụp ảnh công tơ cả hai ngày để bạn và chủ nhà cùng dựa trên một con số."
+      },
+      "q": {
+        "en": "How do I work out my electricity use from the meter?",
+        "vi": "Làm sao tính số điện đã dùng từ công tơ?"
+      }
+    },
+    {
+      "a": {
+        "en": "A tiered bill charges the first kWh at a lower price and only the later kWh at higher prices, so its average price changes with usage. A flat price charges every kWh the same, so it can cost more at low usage and less at high usage, depending on the prices.",
+        "vi": "Tiền điện bậc thang tính những kWh đầu theo giá thấp và chỉ những kWh sau mới theo giá cao hơn, nên giá bình quân thay đổi theo lượng dùng. Giá một giá tính mọi kWh như nhau, nên tùy mức giá mà có thể đắt hơn khi dùng ít và rẻ hơn khi dùng nhiều."
+      },
+      "q": {
+        "en": "Why does a flat price per kWh differ from a tiered bill?",
+        "vi": "Vì sao giá điện một giá khác với tiền điện bậc thang?"
+      }
+    },
+    {
+      "a": {
+        "en": "Use the current household price table published by the electricity supplier, or the prices printed on a recent bill. If the table has more than three tiers, merge neighbouring tiers into three and use a price between them.",
+        "vi": "Dùng bảng giá điện sinh hoạt hiện hành do đơn vị điện lực công bố, hoặc giá in trên một hóa đơn gần đây. Nếu bảng có nhiều hơn ba bậc, hãy gộp các bậc liền nhau thành ba và dùng mức giá ở giữa."
+      },
+      "q": {
+        "en": "Where do I find the tier prices to compare with?",
+        "vi": "Tìm giá các bậc để so sánh ở đâu?"
+      }
+    },
+    {
+      "a": {
+        "en": "No. It multiplies usage by the prices you type and adds nothing. If the landlord's price includes VAT, type tier prices that include VAT too, so you compare like with like.",
+        "vi": "Không. Công cụ chỉ nhân số điện với giá bạn nhập, không cộng thêm gì. Nếu giá chủ nhà đã gồm VAT, hãy nhập giá các bậc cũng đã gồm VAT để so sánh cho đúng."
+      },
+      "q": {
+        "en": "Does the calculator include VAT?",
+        "vi": "Công cụ có tính thuế VAT không?"
+      }
+    },
+    {
+      "a": {
+        "en": "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.",
+        "vi": "Không. Công cụ chạy trên trình duyệt của bạn, và những gì bạn nhập không được lưu hay gửi đi đâu."
+      },
+      "q": {
+        "en": "Is anything I type stored?",
+        "vi": "Những gì tôi nhập có được lưu không?"
+      }
+    }
+  ],
+  "slug": "rental-electricity-bill-calculator",
+  "intro": {
+    "en": "Usage is the new meter reading minus the old one; the flat bill is usage times the landlord's price per kWh, the tiered bill charges each band of usage at its own price, and the difference is the flat bill minus the tiered bill. Type the two readings, the landlord's price and the tier prices and limits you want to compare against, and see what the gap comes to over a month and a year.",
+    "vi": "Số điện dùng bằng chỉ số công tơ mới trừ chỉ số cũ; tiền điện theo giá chủ nhà bằng số điện nhân đơn giá mỗi kWh, tiền điện bậc thang tính từng phần số điện theo giá của bậc đó, và chênh lệch bằng tiền theo giá chủ nhà trừ tiền theo bậc thang. Nhập hai chỉ số công tơ, giá chủ nhà báo và các mức giá, giới hạn bậc bạn muốn so sánh, rồi xem khoản chênh lệch mỗi tháng và cả năm."
+  },
+  "notes": [
+    {
+      "text": {
+        "en": "The new reading is lower than the old one, so usage is counted as zero. Check the readings, or whether the meter was replaced or rolled over.",
+        "vi": "Chỉ số mới thấp hơn chỉ số cũ nên số điện được tính bằng không. Hãy kiểm tra lại chỉ số, hoặc xem công tơ có được thay hay quay vòng không."
+      },
+      "when": "newReading < oldReading"
+    },
+    {
+      "text": {
+        "en": "The tier 2 limit is below the tier 1 limit, so it has been treated as equal to it and tier 2 is empty.",
+        "vi": "Giới hạn bậc 2 nhỏ hơn bậc 1 nên được coi là bằng bậc 1, và bậc 2 không có kWh nào."
+      },
+      "when": "tier2Limit < tier1Limit"
+    },
+    {
+      "text": {
+        "en": "At this usage the landlord's flat price costs more than the tiered prices you typed.",
+        "vi": "Với lượng điện này, giá chủ nhà thu cao hơn giá bậc thang bạn đã nhập."
+      },
+      "when": "differenceMonth > 0"
+    },
+    {
+      "text": {
+        "en": "At this usage the landlord's flat price costs less than the tiered prices you typed.",
+        "vi": "Với lượng điện này, giá chủ nhà thu thấp hơn giá bậc thang bạn đã nhập."
+      },
+      "when": "differenceMonth < 0"
+    },
+    {
+      "text": {
+        "en": "The landlord's price is above every tier price you typed, including the highest.",
+        "vi": "Giá chủ nhà thu cao hơn mọi mức giá bậc bạn đã nhập, kể cả bậc cao nhất."
+      },
+      "when": "usage > 0 and flatPrice > max(price1, price2, price3)"
+    }
+  ],
+  "tests": [
+    {
+      "expect": {
+        "usage": 150,
+        "flatBill": 525000,
+        "tieredBill": 325000,
+        "differenceYear": 2400000,
+        "differenceMonth": 200000,
+        "averageTieredPrice": 2166.67
+      },
+      "inputs": {
+        "price1": 2000,
+        "price2": 2500,
+        "price3": 3000,
+        "flatPrice": 3500,
+        "newReading": 1350,
+        "oldReading": 1200,
+        "tier1Limit": 100,
+        "tier2Limit": 200
+      }
+    },
+    {
+      "expect": {
+        "usage": 300,
+        "flatBill": 900000,
+        "tieredBill": 750000,
+        "differenceYear": 1800000,
+        "differenceMonth": 150000,
+        "averageTieredPrice": 2500
+      },
+      "inputs": {
+        "price1": 2000,
+        "price2": 2500,
+        "price3": 3000,
+        "flatPrice": 3000,
+        "newReading": 300,
+        "oldReading": 0,
+        "tier1Limit": 100,
+        "tier2Limit": 200
+      }
+    },
+    {
+      "expect": {
+        "usage": 0,
+        "flatBill": 0,
+        "tieredBill": 0,
+        "differenceYear": 0,
+        "differenceMonth": 0,
+        "averageTieredPrice": 0
+      },
+      "inputs": {
+        "price1": 2000,
+        "price2": 2500,
+        "price3": 3000,
+        "flatPrice": 3500,
+        "newReading": 500,
+        "oldReading": 500,
+        "tier1Limit": 100,
+        "tier2Limit": 200
+      }
+    },
+    {
+      "expect": {
+        "usage": 0,
+        "flatBill": 0,
+        "tieredBill": 0,
+        "averageTieredPrice": 0
+      },
+      "inputs": {
+        "price1": 2000,
+        "price2": 2500,
+        "price3": 3000,
+        "flatPrice": 3500,
+        "newReading": 800,
+        "oldReading": 900,
+        "tier1Limit": 100,
+        "tier2Limit": 200
+      }
+    },
+    {
+      "expect": {
+        "usage": 150,
+        "flatBill": 300000,
+        "tieredBill": 350000,
+        "differenceYear": -600000,
+        "differenceMonth": -50000,
+        "averageTieredPrice": 2333.33
+      },
+      "inputs": {
+        "price1": 2000,
+        "price2": 2500,
+        "price3": 3000,
+        "flatPrice": 2000,
+        "newReading": 1150,
+        "oldReading": 1000,
+        "tier1Limit": 100,
+        "tier2Limit": 50
+      }
+    }
+  ],
+  "title": {
+    "en": "Rental electricity bill calculator",
+    "vi": "Tính tiền điện phòng trọ, căn hộ thuê"
+  },
+  "inputs": [
+    {
+      "id": "oldReading",
+      "max": 9999999,
+      "min": 0,
+      "help": {
+        "en": "The reading at the start of the month, from the last bill or a photo of the meter.",
+        "vi": "Chỉ số đầu tháng, lấy từ hóa đơn trước hoặc ảnh chụp công tơ."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Old meter reading (kWh)",
+        "vi": "Chỉ số công tơ cũ (kWh)"
+      },
+      "default": 1200
+    },
+    {
+      "id": "newReading",
+      "max": 9999999,
+      "min": 0,
+      "help": {
+        "en": "The reading at the end of the month.",
+        "vi": "Chỉ số cuối tháng."
+      },
+      "kind": "number",
+      "label": {
+        "en": "New meter reading (kWh)",
+        "vi": "Chỉ số công tơ mới (kWh)"
+      },
+      "default": 1350
+    },
+    {
+      "id": "flatPrice",
+      "max": 100000,
+      "min": 0,
+      "help": {
+        "en": "The single price per kWh the landlord charges or quotes.",
+        "vi": "Đơn giá một kWh mà chủ nhà thu hoặc báo giá."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Landlord's price per kWh",
+        "vi": "Giá chủ nhà thu mỗi kWh"
+      },
+      "default": 3500
+    },
+    {
+      "id": "tier1Limit",
+      "max": 100000,
+      "min": 0,
+      "help": {
+        "en": "The kWh charged at the tier 1 price, counted from zero. Limits are per household; four tenants count as one, so one declared tenant gets a quarter (25 kWh), two half, three three quarters.",
+        "vi": "Số kWh tính theo giá bậc 1, tính từ số không. Giới hạn tính theo hộ, 4 người thuê tính là 1 hộ: khai 1 người được 1/4 (25 kWh), 2 người được một nửa, 3 người được 3/4."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Tier 1 limit (kWh)",
+        "vi": "Giới hạn bậc 1 (kWh)"
+      },
+      "default": 100
+    },
+    {
+      "id": "tier2Limit",
+      "max": 100000,
+      "min": 0,
+      "help": {
+        "en": "Where tier 2 ends, counted from zero, so 200 means kWh 101 to 200. Per household too: one declared tenant gets a quarter (50), two half (100), three three quarters (150).",
+        "vi": "Mức kết thúc bậc 2, tính từ số không: 200 nghĩa là từ kWh 101 đến 200. Cũng tính theo hộ: khai 1 người được 1/4 (50), 2 người được một nửa (100), 3 người được 3/4 (150)."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Tier 2 limit (kWh)",
+        "vi": "Giới hạn bậc 2 (kWh)"
+      },
+      "default": 200
+    },
+    {
+      "id": "price1",
+      "max": 100000,
+      "min": 0,
+      "help": {
+        "en": "The price per kWh for the first tier. The default is 1,901 đ for 0-100 kWh, Decision 2892/QĐ-BCT in force since 1 Nov 2026, before VAT.",
+        "vi": "Đơn giá mỗi kWh của bậc đầu tiên. Mặc định 1.901 đ cho 0-100 kWh theo Quyết định 2892/QĐ-BCT áp dụng từ 1/11/2026, chưa gồm VAT."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Tier 1 price per kWh",
+        "vi": "Giá bậc 1 mỗi kWh"
+      },
+      "default": 1901
+    },
+    {
+      "id": "price2",
+      "max": 100000,
+      "min": 0,
+      "help": {
+        "en": "The price per kWh between the two limits. The default is 2,289 đ for 101-200 kWh under Decision 2892/QĐ-BCT, before VAT.",
+        "vi": "Đơn giá mỗi kWh trong khoảng giữa hai giới hạn. Mặc định 2.289 đ cho 101-200 kWh theo Quyết định 2892/QĐ-BCT, chưa gồm VAT."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Tier 2 price per kWh",
+        "vi": "Giá bậc 2 mỗi kWh"
+      },
+      "default": 2289
+    },
+    {
+      "id": "price3",
+      "max": 100000,
+      "min": 0,
+      "help": {
+        "en": "The price per kWh above the tier 2 limit. The default is 2,894 đ, the 201-400 kWh price under Decision 2892/QĐ-BCT, before VAT.",
+        "vi": "Đơn giá mỗi kWh vượt giới hạn bậc 2. Mặc định 2.894 đ, giá cho 201-400 kWh theo Quyết định 2892/QĐ-BCT, chưa gồm VAT."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Tier 3 price per kWh",
+        "vi": "Giá bậc 3 mỗi kWh"
+      },
+      "default": 2894
+    }
+  ],
+  "example": {
+    "inputs": {
+      "price1": 2000,
+      "price2": 2500,
+      "price3": 3000,
+      "flatPrice": 3800,
+      "newReading": 2530,
+      "oldReading": 2350,
+      "tier1Limit": 100,
+      "tier2Limit": 200
+    }
+  },
+  "outputs": [
+    {
+      "id": "usage",
+      "label": {
+        "en": "Electricity used this month (kWh)",
+        "vi": "Số điện dùng trong tháng (kWh)"
+      },
+      "format": "number",
+      "formula": "max(newReading - oldReading, 0)"
+    },
+    {
+      "id": "flatBill",
+      "label": {
+        "en": "Bill at the landlord's price",
+        "vi": "Tiền điện theo giá chủ nhà"
+      },
+      "format": "money",
+      "formula": "round(usage * flatPrice)"
+    },
+    {
+      "id": "tieredBill",
+      "label": {
+        "en": "Bill at tiered prices",
+        "vi": "Tiền điện theo giá bậc thang"
+      },
+      "format": "money",
+      "formula": "round(min(usage, tier1Limit) * price1 + max(min(usage, max(tier1Limit, tier2Limit)) - tier1Limit, 0) * price2 + max(usage - max(tier1Limit, tier2Limit), 0) * price3)"
+    },
+    {
+      "id": "differenceMonth",
+      "label": {
+        "en": "Difference a month",
+        "vi": "Chênh lệch mỗi tháng"
+      },
+      "format": "money",
+      "formula": "flatBill - tieredBill"
+    },
+    {
+      "id": "differenceYear",
+      "label": {
+        "en": "Difference a year",
+        "vi": "Chênh lệch mỗi năm"
+      },
+      "format": "money",
+      "formula": "differenceMonth * 12"
+    },
+    {
+      "id": "averageTieredPrice",
+      "label": {
+        "en": "Average tiered price per kWh",
+        "vi": "Giá bậc thang bình quân mỗi kWh"
+      },
+      "format": "number",
+      "formula": "if(usage > 0, round(tieredBill / usage, 2), 0)"
+    }
+  ],
+  "related": [
+    "/c/rentals",
+    "/move-in-cost-calculator",
+    "/rent-affordability-calculator",
+    "/renting-an-apartment-vietnam-foreigner"
+  ],
+  "version": 1,
+  "howItWorks": {
+    "en": "The month's usage is the new reading minus the old reading. If the new reading is lower, usage is taken as zero.\n\nThe flat bill is the usage times the landlord's price per kWh.\n\nThe tiered bill charges the first kWh up to the tier 1 limit at the tier 1 price, the kWh above that up to the tier 2 limit at the tier 2 price, and everything above the tier 2 limit at the tier 3 price. Both limits count from zero, so a tier 1 limit of 100 and a tier 2 limit of 200 mean 100 kWh in each of the first two tiers. If the tier 2 limit is below the tier 1 limit, it is treated as equal to it.\n\nThe difference is the flat bill minus the tiered bill: a positive figure means the flat price costs more. The yearly figure is the monthly difference times 12, assuming the same usage every month. The average tiered price is the tiered bill divided by the usage.",
+    "vi": "Số điện dùng trong tháng bằng chỉ số mới trừ chỉ số cũ. Nếu chỉ số mới thấp hơn, số điện được tính bằng không.\n\nTiền điện theo giá chủ nhà bằng số điện nhân đơn giá mỗi kWh mà chủ nhà thu.\n\nTiền điện bậc thang tính các kWh đầu tiên đến giới hạn bậc 1 theo giá bậc 1, phần trên đó đến giới hạn bậc 2 theo giá bậc 2, và toàn bộ phần vượt giới hạn bậc 2 theo giá bậc 3. Hai giới hạn đều tính từ số không, nên giới hạn bậc 1 là 100 và bậc 2 là 200 nghĩa là mỗi bậc đầu có 100 kWh. Nếu giới hạn bậc 2 nhỏ hơn bậc 1, công cụ coi hai giới hạn bằng nhau.\n\nChênh lệch bằng tiền theo giá chủ nhà trừ tiền theo bậc thang: số dương nghĩa là giá chủ nhà đắt hơn. Con số cả năm bằng chênh lệch mỗi tháng nhân 12, giả định tháng nào cũng dùng như nhau. Giá bình quân bậc thang bằng tiền điện bậc thang chia cho số điện dùng."
+  },
+  "description": {
+    "en": "Work out a month's electricity use from two meter readings and compare the landlord's flat price per kWh with tiered prices, a month and a year.",
+    "vi": "Tính số điện dùng trong tháng từ hai lần đọc công tơ, rồi so giá điện chủ nhà thu theo một giá với giá bậc thang, theo tháng và theo năm."
+  },
+  "limitations": {
+    "en": "It compares three tiers only; a price table with more tiers has to be merged into three.\nIt does not add VAT or other charges, so type prices that already include them if you want them counted.\nThe yearly figure assumes every month uses the same amount as this one.\nA meter that has rolled back to zero gives a lower new reading, which counts as zero usage.",
+    "vi": "Công cụ chỉ so sánh ba bậc; bảng giá có nhiều bậc hơn cần gộp lại thành ba.\nCông cụ không cộng thuế VAT hay phụ phí, nên hãy nhập giá đã gồm các khoản đó nếu muốn tính vào.\nCon số cả năm giả định tháng nào cũng dùng lượng điện như tháng này.\nCông tơ quay vòng về số không sẽ cho chỉ số mới thấp hơn, và được tính là không dùng điện."
+  }
+}
