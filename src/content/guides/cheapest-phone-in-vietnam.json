@@ -409,5 +409,24 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-11-20"
+  "lastChecked": "2026-11-20",
+  "images": {
+    "hero": {
+      "id": "0bfd08179038680e64a9ede2914389455a431dd39515d86af28123b6e1b1f716",
+      "w": 1672,
+      "h": 941,
+      "alt": "A flat illustration shows a basic keypad phone and a smartphone beside coins beneath market awnings.",
+      "caption": "Budget phone choices in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "f259acb5bdd5f27da8db614bbd3e7435e6a8ae3c6c6838b70ad869a52d2cc541",
+        "w": 1448,
+        "h": 1086,
+        "after": "which-phones-work-in-vietnam-after-2g",
+        "alt": "A flat illustration links a keypad phone to a mobile tower through checked voice and data symbols.",
+        "caption": "Check that a cheap phone supports both 4G and VoLTE calls."
+      }
+    ]
+  }
 }

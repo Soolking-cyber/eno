@@ -1,5 +1,5 @@
 {
-  "source": "73710db5f6d6c9e8",
+  "source": "9b82d9d758c5782b",
   "strings": {
     "Cheapest phone in Vietnam: prices and 4G rules (2026)": "Самый дешёвый телефон во Вьетнаме: цены и правила 4G (2026)",
     "The cheapest basic 4G phones and smartphones on sale in Vietnam in November 2026, iPhone prices, and why a phone without VoLTE cannot make calls since 2G ended.": "Самые дешёвые простые телефоны 4G и смартфоны в продаже во Вьетнаме в ноябре 2026 года, цены на iPhone и почему телефон без VoLTE не может совершать звонки после отключения 2G.",
@@ -116,6 +116,10 @@
     "Will a phone from my home country work in Vietnam?": "Будет ли телефон из моей страны работать во Вьетнаме?",
     "A phone from abroad works in Vietnam for calls only if it supports 4G and VoLTE on Vietnamese networks. Tuổi Trẻ warned in September 2026 that phones not officially distributed in Vietnam are the most likely to fail, because some use 4G only for data and drop to 2G for calls. Test a call with a Vietnamese SIM before relying on the phone.": "Телефон из-за границы работает во Вьетнаме для звонков только в том случае, если он поддерживает 4G и VoLTE во вьетнамских сетях. Tuổi Trẻ предупредила в сентябре 2026 года, что вероятнее всего подведут телефоны, официально не поставлявшиеся во Вьетнам: некоторые используют 4G только для передачи данных и переключаются на 2G для звонков. Перед тем как рассчитывать на телефон, проверьте звонок с вьетнамской SIM-картой.",
     "Is it safe to buy a xách tay phone in Vietnam?": "Безопасно ли покупать телефон xách tay во Вьетнаме?",
-    "A xách tay phone, meaning one imported privately rather than sold through official channels, is often cheaper in Vietnam but carries more risk since 2G ended in September 2026. Tuổi Trẻ and Nhân Dân both name imported phones among those most likely to lose calls. Only buy one if the seller lets you make a test call with your own SIM first.": "Телефон xách tay, то есть ввезённый частным образом, а не через официальные каналы продаж, во Вьетнаме часто дешевле, но с сентября 2026 года, когда прекратил работу 2G, он несёт больше рисков. Tuổi Trẻ и Nhân Dân называют ввезённые телефоны среди тех, которые чаще всего теряют возможность звонить. Покупайте такой телефон, только если продавец позволит сначала совершить тестовый звонок с вашей SIM-картой."
+    "A xách tay phone, meaning one imported privately rather than sold through official channels, is often cheaper in Vietnam but carries more risk since 2G ended in September 2026. Tuổi Trẻ and Nhân Dân both name imported phones among those most likely to lose calls. Only buy one if the seller lets you make a test call with your own SIM first.": "Телефон xách tay, то есть ввезённый частным образом, а не через официальные каналы продаж, во Вьетнаме часто дешевле, но с сентября 2026 года, когда прекратил работу 2G, он несёт больше рисков. Tuổi Trẻ и Nhân Dân называют ввезённые телефоны среди тех, которые чаще всего теряют возможность звонить. Покупайте такой телефон, только если продавец позволит сначала совершить тестовый звонок с вашей SIM-картой.",
+    "A flat illustration shows a basic keypad phone and a smartphone beside coins beneath market awnings.": "Плоская иллюстрация: простой кнопочный телефон и смартфон рядом с монетами под навесами рынка.",
+    "Budget phone choices in Vietnam.": "Бюджетные телефоны во Вьетнаме.",
+    "A flat illustration links a keypad phone to a mobile tower through checked voice and data symbols.": "Плоская иллюстрация: кнопочный телефон соединён с мобильной вышкой через отмеченные галочками символы звонков и передачи данных.",
+    "Check that a cheap phone supports both 4G and VoLTE calls.": "Проверьте, поддерживает ли недорогой телефон одновременно 4G и звонки по VoLTE."
   }
 }

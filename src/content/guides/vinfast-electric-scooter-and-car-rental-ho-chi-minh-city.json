@@ -597,5 +597,14 @@
     "motorbike-licence-in-vietnam-for-foreigners",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-12"
+  "lastChecked": "2026-11-12",
+  "images": {
+    "hero": {
+      "id": "b8a1c56eab25f4a2c23b003ac96666186b683051cc2c8d7bad9cbe43522fd05e",
+      "w": 1672,
+      "h": 941,
+      "alt": "A flat illustration shows an electric scooter and car beside a charging station in a leafy Ho Chi Minh City setting.",
+      "caption": "Renting electric scooters and cars in Ho Chi Minh City."
+    }
+  }
 }

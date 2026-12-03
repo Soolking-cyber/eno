@@ -615,5 +615,24 @@
     "motorbike-licence-in-vietnam-for-foreigners",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-13"
+  "lastChecked": "2026-11-13",
+  "images": {
+    "hero": {
+      "id": "b8a1c56eab25f4a2c23b003ac96666186b683051cc2c8d7bad9cbe43522fd05e",
+      "w": 1672,
+      "h": 941,
+      "alt": "Minh họa phẳng thể hiện xe máy điện và ô tô bên trạm sạc, giữa khung cảnh TP.HCM nhiều cây xanh.",
+      "caption": "Thuê xe máy điện và ô tô điện ở TP.HCM."
+    },
+    "figures": [
+      {
+        "id": "c8d40ffa726acb79bc724d465fc55d71980cc32ebcb254e0fd203abd384b40cc",
+        "w": 1448,
+        "h": 1086,
+        "after": "tien-coc",
+        "alt": "Minh họa kết hợp bảng kiểm trống, xe máy dưới kính lúp, chìa khóa, các đồng xu và mũi tên hoàn trả.",
+        "caption": "Kiểm tra xe và việc hoàn trả tiền cọc khi thuê."
+      }
+    ]
+  }
 }

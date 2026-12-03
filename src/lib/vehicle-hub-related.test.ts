@@ -3,7 +3,8 @@ import { vehicleHubRelated } from './vehicle-hub-related'
 import { GUIDES, guideEntry, isGuideLive } from './guides/registry'
 import { VEHICLE_HUB_SLUGS } from './vehicle-hub-slugs'
 
-const NOW = new Date('2026-11-26T12:00:00Z')
+// Today, not a fixed day: a guide approved again is not live on a day before that approval (2026-12-03, new pictures).
+const NOW = new Date()
 
 describe('vehicleHubRelated — "Keep reading" under a vehicle hub (OpenSEO audit 2026-11-26)', () => {
   it('the motorbike hub leads with the motorbike guides in its own language, then the car hub', () => {

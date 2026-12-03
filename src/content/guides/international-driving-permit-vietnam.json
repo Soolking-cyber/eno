@@ -433,5 +433,24 @@
     "social-and-health-insurance-for-foreign-teachers-in-vietnam",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-05"
+  "lastChecked": "2026-11-05",
+  "images": {
+    "hero": {
+      "id": "9760094617018862738560391f56548d1203a811c5b41dbba5871a182de54543",
+      "w": 1672,
+      "h": 941,
+      "alt": "An illustrated permit booklet and licence card sit beside a helmeted motorbike rider and a car on a leafy Vietnamese street.",
+      "caption": "International driving permits and home licences for driving in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "a49a0bf92b408946461172b5f20fc83ce228a84aefd1c123b9fba9b5b5158b30",
+        "w": 1448,
+        "h": 1086,
+        "after": "motorbikes-and-cars",
+        "alt": "Motorbike and car symbols connect through check marks to matching vehicles in a flat illustration.",
+        "caption": "Your permit and home licence must cover the class of vehicle you drive."
+      }
+    ]
+  }
 }

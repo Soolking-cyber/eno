@@ -389,5 +389,24 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-11-20"
+  "lastChecked": "2026-11-20",
+  "images": {
+    "hero": {
+      "id": "05721273e29cab2ca7be0dd3c730955b6e21c0c693c2f4936e08e55c33df06a4",
+      "w": 1672,
+      "h": 941,
+      "alt": "Ba ngôi nhà có mặt cắt với kích thước khác nhau nằm bên dòng sông xanh, cùng các tòa chung cư và biểu tượng chìa khóa.",
+      "caption": "Minh họa khái niệm về nhà cho thuê tại Thành phố Hồ Chí Minh."
+    },
+    "figures": [
+      {
+        "id": "238970ee7808c06b66f418ddcdbb14ed31885ce8afb9968c601f93f51bd43016",
+        "w": 1448,
+        "h": 1086,
+        "after": "ngoai-tien-thue-con-phai-tra-gi",
+        "alt": "Tòa chung cư và chìa khóa được bao quanh bởi biểu tượng nước, điện, internet và chỗ đỗ xe, phía trên các chồng tiền xu.",
+        "caption": "Các khoản chi phí cần cân nhắc bên cạnh tiền thuê nhà."
+      }
+    ]
+  }
 }

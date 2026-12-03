@@ -350,5 +350,24 @@
     "discrimination-and-hiring-bias-in-teaching-jobs-in-vietnam",
     "requirements-to-teach-english-in-vietnam"
   ],
-  "lastChecked": "2026-11-22"
+  "lastChecked": "2026-11-22",
+  "images": {
+    "hero": {
+      "id": "8a8b495203e9c1f131a31818436c807ba992afd75ddfd33e6aa3218d980b53c1",
+      "w": 1672,
+      "h": 941,
+      "alt": "Năm giáo viên minh họa cầm tài liệu giảng dạy trước các tòa nhà giáo dục và khung cảnh thành phố nhiệt đới.",
+      "caption": "Cơ hội việc làm giáo viên tiếng Anh tại TP.HCM."
+    },
+    "figures": [
+      {
+        "id": "cd0b6e913180f925ee46db190f45744329721c138bbe37f6351e92ca638bc788",
+        "w": 1448,
+        "h": 1086,
+        "after": "khong-tra-tien-de-co-viec",
+        "alt": "Một giáo viên minh họa ôm bìa hồ sơ xanh, giơ tay từ chối bàn tay cầm tiền xu trước cửa lớp học.",
+        "caption": "Bạn không bao giờ phải trả tiền để có việc dạy học."
+      }
+    ]
+  }
 }

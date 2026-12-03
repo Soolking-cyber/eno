@@ -340,5 +340,24 @@
     "finding-a-teaching-job-in-vietnam",
     "vietnam-work-permit-for-english-teachers"
   ],
-  "lastChecked": "2026-11-18"
+  "lastChecked": "2026-11-18",
+  "images": {
+    "hero": {
+      "id": "d43fcc01d4374214185c1ca8b8d267f347b98f2d8298b060c5e909e423a34ad2",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two school leaders converse with an international visitor in a school courtyard beneath empty speech bubbles.",
+      "caption": "English communication for school leaders in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "2ea1a0da3c8313f897ac985faaa69b6385de9a1c086547a50aae98857a3bffb8",
+        "w": 1448,
+        "h": 1086,
+        "after": "circular-94-2026-level-by-level",
+        "alt": "Two scenes show one school leader and then two school leaders speaking with an international visitor.",
+        "caption": "Level 1 requires at least one leader able to work in English with foreigners; Level 3 requires two."
+      }
+    ]
+  }
 }

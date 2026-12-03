@@ -415,5 +415,14 @@
     "healthcare-and-health-insurance-in-ho-chi-minh-city",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-13"
+  "lastChecked": "2026-11-13",
+  "images": {
+    "hero": {
+      "id": "9760094617018862738560391f56548d1203a811c5b41dbba5871a182de54543",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hình minh họa sổ giấy phép và thẻ bằng lái cạnh người đội mũ bảo hiểm đi xe máy cùng ô tô trên phố Việt Nam rợp cây.",
+      "caption": "Giấy phép lái xe quốc tế và bằng lái trong nước khi lái xe tại Việt Nam."
+    }
+  }
 }

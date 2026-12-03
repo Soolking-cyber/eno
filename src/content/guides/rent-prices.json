@@ -363,5 +363,24 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-11-20"
+  "lastChecked": "2026-11-20",
+  "images": {
+    "hero": {
+      "id": "05721273e29cab2ca7be0dd3c730955b6e21c0c693c2f4936e08e55c33df06a4",
+      "w": 1672,
+      "h": 941,
+      "alt": "Three cutaway homes of different sizes sit beside a leafy urban river, with apartment buildings and key symbols.",
+      "caption": "A conceptual view of rental homes in Ho Chi Minh City."
+    },
+    "figures": [
+      {
+        "id": "238970ee7808c06b66f418ddcdbb14ed31885ce8afb9968c601f93f51bd43016",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-you-pay-on-top-of-the-rent",
+        "alt": "An apartment building and key are surrounded by water, electricity, internet and parking symbols above stacks of coins.",
+        "caption": "Expenses to consider alongside the rent."
+      }
+    ]
+  }
 }

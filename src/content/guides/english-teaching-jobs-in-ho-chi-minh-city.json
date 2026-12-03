@@ -389,5 +389,14 @@
     "english-teacher-cv-and-demo-lesson-in-vietnam",
     "discrimination-and-hiring-bias-in-teaching-jobs-in-vietnam"
   ],
-  "lastChecked": "2026-11-22"
+  "lastChecked": "2026-11-22",
+  "images": {
+    "hero": {
+      "id": "8a8b495203e9c1f131a31818436c807ba992afd75ddfd33e6aa3218d980b53c1",
+      "w": 1672,
+      "h": 941,
+      "alt": "Five illustrated teachers hold teaching materials in front of educational buildings and a tropical city skyline.",
+      "caption": "English teaching opportunities in Ho Chi Minh City."
+    }
+  }
 }

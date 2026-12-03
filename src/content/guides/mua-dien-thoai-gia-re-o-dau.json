@@ -451,5 +451,32 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-22"
+  "lastChecked": "2026-11-22",
+  "images": {
+    "hero": {
+      "id": "a40e0b918d2836a0655d28910a2c4b2ee978738734e6797059d230590d498a98",
+      "w": 1672,
+      "h": 941,
+      "alt": "Điện thoại phổ thông và điện thoại thông minh đứng cạnh những đồng xu trơn trên nền phố Việt Nam cách điệu.",
+      "caption": "Mua điện thoại giá rẻ tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "ecef1e77efbdb469849e1922fd4146c2fe6ae8573e3ba5605723316e209a7359",
+        "w": 1448,
+        "h": 1086,
+        "after": "dien-thoai-cu-co-bao-hanh",
+        "alt": "Hai bàn tay kiểm tra điện thoại cũ bên cạnh kính lúp, cáp sạc, biểu tượng pin và những đồng xu trơn.",
+        "caption": "Kiểm tra điện thoại cũ trước khi thanh toán."
+      },
+      {
+        "id": "12693e4ef41c33168859aecf67aff3c995ec67c086a4edad1138dc5146f3b98f",
+        "w": 1448,
+        "h": 1086,
+        "after": "check-volte-o-dau",
+        "alt": "Điện thoại phổ thông và điện thoại thông minh nằm hai bên trạm phát sóng, cùng nét nối chấm và biểu tượng cuộc gọi.",
+        "caption": "Kiểm tra khả năng gọi qua VoLTE sau khi tắt sóng 2G."
+      }
+    ]
+  }
 }

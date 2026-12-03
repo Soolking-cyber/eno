@@ -471,5 +471,32 @@
     "banking-and-sending-money-home-from-vietnam",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-11-22"
+  "lastChecked": "2026-11-22",
+  "images": {
+    "hero": {
+      "id": "a40e0b918d2836a0655d28910a2c4b2ee978738734e6797059d230590d498a98",
+      "w": 1672,
+      "h": 941,
+      "alt": "A basic phone and smartphone stand beside blank coins against an illustrated Vietnamese streetscape.",
+      "caption": "Budget phone shopping in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "ecef1e77efbdb469849e1922fd4146c2fe6ae8573e3ba5605723316e209a7359",
+        "w": 1448,
+        "h": 1086,
+        "after": "used-phones-with-a-warranty",
+        "alt": "Hands inspect a worn smartphone beside a magnifying glass, charging cable, battery symbol and blank coins.",
+        "caption": "Test a used phone before paying."
+      },
+      {
+        "id": "12693e4ef41c33168859aecf67aff3c995ec67c086a4edad1138dc5146f3b98f",
+        "w": 1448,
+        "h": 1086,
+        "after": "will-my-phone-work-in-vietnam",
+        "alt": "A basic phone and smartphone flank a cellular tower, with dotted connections and floating handset symbols.",
+        "caption": "Check VoLTE calling support after the 2G switch-off."
+      }
+    ]
+  }
 }

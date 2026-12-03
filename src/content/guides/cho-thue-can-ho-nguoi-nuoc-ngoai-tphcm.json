@@ -386,5 +386,24 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-19"
+  "lastChecked": "2026-11-19",
+  "images": {
+    "hero": {
+      "id": "9a886cc2eea93852a59a99b3b6421662edefc9d4c0ad80f374718b9d5d73e165",
+      "w": 1672,
+      "h": 941,
+      "alt": "Chủ nhà trao chìa khóa cho người thuê trong căn hộ nhiều cây xanh nhìn ra các tòa nhà ở Thành phố Hồ Chí Minh.",
+      "caption": "Cho người nước ngoài thuê căn hộ tại Thành phố Hồ Chí Minh."
+    },
+    "figures": [
+      {
+        "id": "f62334336b76912d580886d29385af6159b03ff010e8f1ebb243a76519b3acbb",
+        "w": 1448,
+        "h": 1086,
+        "after": "hop-dong-cho-nguoi-nuoc-ngoai-thue-nha",
+        "alt": "Hai bàn tay cầm bút trên tờ giấy trắng, xung quanh có chìa khóa, mô hình căn hộ, đồng xu, đồng hồ và hai hình người.",
+        "caption": "Thỏa thuận nội dung hợp đồng thuê căn hộ."
+      }
+    ]
+  }
 }

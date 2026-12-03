@@ -1,5 +1,5 @@
 {
-  "source": "add90bcc55883801",
+  "source": "97a22b7e25f5f1af",
   "strings": {
     "Rent prices in Ho Chi Minh City by district (2026)": "Цены на аренду в Хошимине по районам (2026)",
     "Median asking rents for studios, one- and two-bedroom flats across Ho Chi Minh City's districts, dated 19 November 2026, plus deposits and how to check a price.": "Медианные запрашиваемые цены аренды студий, квартир с одной и двумя спальнями по районам Хошимина на 19 ноября 2026 года, а также залоги и способы проверить цену.",
@@ -90,6 +90,10 @@
     "Is rent negotiable in Ho Chi Minh City?": "Можно ли торговаться по арендной плате в Хошимине?",
     "Rent in Ho Chi Minh City is often negotiable. The eno.vn Rent Index tracks asking prices, and its own page notes that negotiated rents are often lower. A tenant offering a longer lease, or several months paid up front, usually has the most room to bargain. A price already inside the district's middle-half range will have less room than one well above it.": "В Хошимине арендную плату часто можно обсуждать. Индекс аренды eno.vn отслеживает запрашиваемые цены, а на его собственной странице отмечено, что согласованная арендная плата часто ниже. Арендатор, который предлагает более долгий срок аренды или несколько месяцев оплаты вперёд, обычно имеет больше возможностей для торга. Цена, уже находящаяся в средней половине диапазона района, оставляет меньше места для торга, чем цена, заметно выше него.",
     "Is the eno.vn Rent Index the same as what people actually pay?": "Совпадает ли Индекс аренды eno.vn с тем, что люди платят на самом деле?",
-    "The eno.vn Rent Index is not the same as signed rents. It reports median asking rents for homes listed on eno.vn in Ho Chi Minh City, by district and type of home, and it is recalculated regularly. Signed leases are often lower than the asking price. A district needs at least 10 listings before the index publishes a median for it.": "Индекс аренды eno.vn — не то же самое, что арендная плата в подписанных договорах. Он показывает медианные запрашиваемые арендные цены за жильё, выставленное на eno.vn в Хошимине, по районам и типам жилья, и регулярно пересчитывается. Плата в подписанных договорах аренды часто ниже запрашиваемой цены. Индекс публикует медиану для района только при наличии не менее 10 объявлений в нём."
+    "The eno.vn Rent Index is not the same as signed rents. It reports median asking rents for homes listed on eno.vn in Ho Chi Minh City, by district and type of home, and it is recalculated regularly. Signed leases are often lower than the asking price. A district needs at least 10 listings before the index publishes a median for it.": "Индекс аренды eno.vn — не то же самое, что арендная плата в подписанных договорах. Он показывает медианные запрашиваемые арендные цены за жильё, выставленное на eno.vn в Хошимине, по районам и типам жилья, и регулярно пересчитывается. Плата в подписанных договорах аренды часто ниже запрашиваемой цены. Индекс публикует медиану для района только при наличии не менее 10 объявлений в нём.",
+    "Three cutaway homes of different sizes sit beside a leafy urban river, with apartment buildings and key symbols.": "Три дома разного размера в разрезе у зелёной городской реки, рядом жилые дома и значки ключей.",
+    "A conceptual view of rental homes in Ho Chi Minh City.": "Условное изображение съёмного жилья в Хошимине.",
+    "An apartment building and key are surrounded by water, electricity, internet and parking symbols above stacks of coins.": "Жилой дом и ключ окружены символами воды, электричества, интернета и парковки над стопками монет.",
+    "Expenses to consider alongside the rent.": "Расходы, которые нужно учесть помимо арендной платы."
   }
 }

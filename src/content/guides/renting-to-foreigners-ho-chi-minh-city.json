@@ -387,5 +387,24 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-11"
+  "lastChecked": "2026-11-11",
+  "images": {
+    "hero": {
+      "id": "012b976a7705010074e056b74420e4f2cc85fa2f08f7260939509a9bd710417f",
+      "w": 1672,
+      "h": 941,
+      "alt": "A homeowner and an international tenant discuss a rental beside a blank sheet and key in an apartment overlooking Ho Chi Minh City.",
+      "caption": "Renting a home to an international tenant in Ho Chi Minh City."
+    },
+    "figures": [
+      {
+        "id": "6d9a99a8763d90c3891b9b162e2901ff27ce2e1f837a04b915853d6c4d04f23d",
+        "w": 1448,
+        "h": 1086,
+        "after": "deposit-for-a-foreign-tenant",
+        "alt": "Two hands indicate a blank sheet and place symbolic payment tokens beside a key, with a small house in the background.",
+        "caption": "Agreeing on the rental deposit and its conditions."
+      }
+    ]
+  }
 }

@@ -303,5 +303,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "a9d12ca29031cdc62164f792cb2a1690a55a2c3bb6b4d14670a0da9faf6b2ba9",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai nhân viên chuyển nhà khiêng ghế sofa đến xe tải cạnh các thùng đồ, phía sau là nhà phố và đường chân trời Sài Gòn.",
+      "caption": "Chuyển đồ nội thất căn hộ tại Sài Gòn."
+    },
+    "figures": [
+      {
+        "id": "9b8f8b41a3001466e760ec2d909a68787ad46b35c0dfb15d1b5984e926f1e1dc",
+        "w": 1448,
+        "h": 1086,
+        "after": "chuyen-vao-chung-cu-hoac-nha-trong-hem",
+        "alt": "Nhân viên chuyển nhà khiêng ghế sofa qua cửa tòa nhà, cạnh thang máy mở cửa, cầu thang bộ, thùng đồ và xe tải.",
+        "caption": "Kiểm tra lối vào tòa nhà khi lên kế hoạch chuyển căn hộ."
+      }
+    ]
+  }
 }

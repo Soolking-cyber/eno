@@ -265,5 +265,24 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-11-18"
+  "lastChecked": "2026-11-18",
+  "images": {
+    "hero": {
+      "id": "a9d12ca29031cdc62164f792cb2a1690a55a2c3bb6b4d14670a0da9faf6b2ba9",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two movers carry a sofa toward a truck beside packed boxes, with Saigon homes and a skyline behind them.",
+      "caption": "Moving apartment furniture in Saigon."
+    },
+    "figures": [
+      {
+        "id": "9b8f8b41a3001466e760ec2d909a68787ad46b35c0dfb15d1b5984e926f1e1dc",
+        "w": 1448,
+        "h": 1086,
+        "after": "apartment-district-8",
+        "alt": "Movers carry a sofa through an apartment entrance beside an open elevator, stairs, boxes and a truck.",
+        "caption": "Checking building access when planning an apartment move."
+      }
+    ]
+  }
 }

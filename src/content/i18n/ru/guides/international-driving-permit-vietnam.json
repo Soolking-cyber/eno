@@ -1,5 +1,5 @@
 {
-  "source": "c60f009a849ee52b",
+  "source": "deaa00837e278836",
   "strings": {
     "IDP Vietnam: is your international driving permit valid?": "IDP во Вьетнаме: действительно ли ваше международное водительское удостоверение?",
     "Vietnam accepts only 1968-convention permits. See which countries qualify, what it means for motorbikes, cars and insurance, and how to convert a licence.": "Вьетнам признаёт только международные водительские удостоверения по Конвенции 1968 года. Узнайте, какие страны подходят, что это значит для мотобайков, автомобилей и страховки и как обменять водительское удостоверение.",
@@ -113,6 +113,10 @@
     "Can I exchange my international driving permit for a Vietnamese licence?": "Можно ли обменять международное водительское удостоверение на вьетнамское?",
     "No. Circular 108/2026/TT-BCA excludes international permits from exchange. You exchange the valid national licence issued in your home country.": "Нет. Циркуляр 108/2026/TT-BCA исключает обмен международных удостоверений. Меняют действующие национальные права, выданные в вашей стране.",
     "Do I need a licence for a 50 cc moped?": "Нужны ли права на мопед объёмом 50 куб. см?",
-    "The road traffic law exempts moped riders from the licence requirement, but age, health and insurance rules still apply. Check the limits in our motorbike licence guide before you assume a bike qualifies, because engine size and power both matter.": "Закон о дорожном движении освобождает водителей мопедов от требования иметь права, но правила о возрасте, состоянии здоровья и страховке по-прежнему действуют. Прежде чем считать, что ваш мотоцикл подходит, проверьте ограничения в нашем руководстве по правам на мотобайк: важны и объём двигателя, и мощность."
+    "The road traffic law exempts moped riders from the licence requirement, but age, health and insurance rules still apply. Check the limits in our motorbike licence guide before you assume a bike qualifies, because engine size and power both matter.": "Закон о дорожном движении освобождает водителей мопедов от требования иметь права, но правила о возрасте, состоянии здоровья и страховке по-прежнему действуют. Прежде чем считать, что ваш мотоцикл подходит, проверьте ограничения в нашем руководстве по правам на мотобайк: важны и объём двигателя, и мощность.",
+    "An illustrated permit booklet and licence card sit beside a helmeted motorbike rider and a car on a leafy Vietnamese street.": "Нарисованные международное удостоверение и карточка водительских прав рядом с мотоциклистом в шлеме и автомобилем на зелёной улице во Вьетнаме.",
+    "International driving permits and home licences for driving in Vietnam.": "Международное водительское удостоверение и национальные права для вождения во Вьетнаме.",
+    "Motorbike and car symbols connect through check marks to matching vehicles in a flat illustration.": "Плоская иллюстрация: значки мотобайка и автомобиля соединены галочками с такими же транспортными средствами.",
+    "Your permit and home licence must cover the class of vehicle you drive.": "Международное удостоверение и ваши национальные права должны включать категорию транспорта, которым вы управляете."
   }
 }

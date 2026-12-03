@@ -391,5 +391,24 @@
     "finding-a-teaching-job-in-vietnam",
     "vietnam-work-permit-for-english-teachers"
   ],
-  "lastChecked": "2026-11-18"
+  "lastChecked": "2026-11-18",
+  "images": {
+    "hero": {
+      "id": "d43fcc01d4374214185c1ca8b8d267f347b98f2d8298b060c5e909e423a34ad2",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai lãnh đạo nhà trường trò chuyện với một vị khách quốc tế trong sân trường dưới các bong bóng hội thoại trống.",
+      "caption": "Giao tiếp tiếng Anh dành cho lãnh đạo nhà trường tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "2ea1a0da3c8313f897ac985faaa69b6385de9a1c086547a50aae98857a3bffb8",
+        "w": 1448,
+        "h": 1086,
+        "after": "luat-cu-the-tung-muc-thong-tu-94",
+        "alt": "Hai khung cảnh lần lượt thể hiện một và hai lãnh đạo nhà trường trò chuyện với một vị khách quốc tế.",
+        "caption": "Mức độ 1 cần ít nhất một lãnh đạo làm việc bằng tiếng Anh với người nước ngoài; mức độ 3 cần hai."
+      }
+    ]
+  }
 }

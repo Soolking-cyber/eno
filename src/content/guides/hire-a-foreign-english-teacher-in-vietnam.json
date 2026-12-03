@@ -456,5 +456,24 @@
     "english-teaching-contracts-in-vietnam",
     "discrimination-and-hiring-bias-in-teaching-jobs-in-vietnam"
   ],
-  "lastChecked": "2026-11-10"
+  "lastChecked": "2026-11-10",
+  "images": {
+    "hero": {
+      "id": "dad5485fec1ddd32a1b1231b656c1780348c79d0598778cd9e88efd086af348a",
+      "w": 1672,
+      "h": 941,
+      "alt": "A school administrator and a foreign teacher meet beside blank paperwork, with an approval symbol leading toward a classroom.",
+      "caption": "Hiring a foreign English teacher in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "c0e157b92a7ee653ee3fafa44be2b46d9d6381d82ffe57aa8b57399cff3180ef",
+        "w": 1448,
+        "h": 1086,
+        "after": "work-permit-documents-for-an-english-teacher-in-vietnam",
+        "alt": "Hands arrange blank papers in a folder beneath symbols of qualifications, health checks and verification.",
+        "caption": "Preparing documents for a teacher’s work permit application."
+      }
+    ]
+  }
 }

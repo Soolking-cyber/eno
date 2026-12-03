@@ -456,5 +456,24 @@
     "english-teaching-contracts-in-vietnam",
     "tefl-tesol-and-celta-for-vietnam"
   ],
-  "lastChecked": "2026-11-11"
+  "lastChecked": "2026-11-11",
+  "images": {
+    "hero": {
+      "id": "dad5485fec1ddd32a1b1231b656c1780348c79d0598778cd9e88efd086af348a",
+      "w": 1672,
+      "h": 941,
+      "alt": "Đại diện trường và giáo viên nước ngoài trao đổi bên giấy tờ trống, với biểu tượng chấp thuận hướng đến lớp học.",
+      "caption": "Tuyển dụng giáo viên tiếng Anh nước ngoài tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "c0e157b92a7ee653ee3fafa44be2b46d9d6381d82ffe57aa8b57399cff3180ef",
+        "w": 1448,
+        "h": 1086,
+        "after": "ho-so-xin-giay-phep-lao-dong-cho-giao-vien-nuoc-ngoai",
+        "alt": "Hai bàn tay xếp giấy tờ trống vào bìa hồ sơ dưới các biểu tượng bằng cấp, khám sức khỏe và xác minh.",
+        "caption": "Chuẩn bị hồ sơ xin giấy phép lao động cho giáo viên."
+      }
+    ]
+  }
 }
