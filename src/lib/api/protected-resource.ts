@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { OAUTH_ISSUER, OAUTH_SCOPES, SIGN_IN_SCOPES } from '@/lib/api/oauth'
-import { MCP_ADS_RESOURCE, MCP_CHATGPT_RESOURCE, MCP_RESOURCE } from '@/lib/api/oauth-grant'
+import { MCP_ADS_RESOURCE, MCP_CHATGPT_RESOURCE, MCP_PILOT_RESOURCE, MCP_RESOURCE } from '@/lib/api/oauth-grant'
 import { MCP_SERVER_TITLE } from '@/lib/mcp-registry'
 
 /**
@@ -12,7 +12,8 @@ import { MCP_SERVER_TITLE } from '@/lib/mcp-registry'
  *   · mcp-chatgpt/route.ts → the ChatGPT app's address of that server (MCP_CHATGPT_RESOURCE, without the ad-buying tools,
  *     src/app/api/mcp/route.ts Surface), for /.well-known/oauth-protected-resource/api/mcp/chatgpt;
  *   · mcp-ads/route.ts → the ads address (MCP_ADS_RESOURCE, the only one with the ad-buying tools, src/lib/mcp/surfaces.ts),
- *     for /.well-known/oauth-protected-resource/api/mcp/ads.
+ *     for /.well-known/oauth-protected-resource/api/mcp/ads;
+ *   · mcp-pilot/route.ts → the checkout pilot's address (MCP_PILOT_RESOURCE, admins only, linked from nowhere).
  * ⛔ THE BARE PATH NAMES THE ORIGIN (2026-11-16). §3.1 builds the well-known URL by inserting the resource's PATH after
  * /.well-known/oauth-protected-resource, so the document at the bare path is the one for the resource with NO path — the
  * origin. It said …/api/v1 until 2026-11-16, and isitagentready.com failed it as a resource mismatch; a strict RFC 9728
@@ -28,9 +29,9 @@ import { MCP_SERVER_TITLE } from '@/lib/mcp-registry'
  * MCP server's challenge pointed at a document naming /api/v1 and MCP clients refused to sign in. The unit test called the
  * handler with the query by hand and passed. src/app/md/not-found/route.test.ts pins the rewrite now.
  */
-export function protectedResourceResponse(which: 'origin' | 'rest' | 'mcp' | 'mcp-chatgpt' | 'mcp-ads') {
-  const mcp = which === 'mcp' || which === 'mcp-chatgpt' || which === 'mcp-ads'
-  const resource = which === 'mcp' ? MCP_RESOURCE : which === 'mcp-chatgpt' ? MCP_CHATGPT_RESOURCE : which === 'mcp-ads' ? MCP_ADS_RESOURCE : which === 'origin' ? OAUTH_ISSUER : `${OAUTH_ISSUER}/api/v1`
+export function protectedResourceResponse(which: 'origin' | 'rest' | 'mcp' | 'mcp-chatgpt' | 'mcp-ads' | 'mcp-pilot') {
+  const mcp = which === 'mcp' || which === 'mcp-chatgpt' || which === 'mcp-ads' || which === 'mcp-pilot'
+  const resource = which === 'mcp' ? MCP_RESOURCE : which === 'mcp-chatgpt' ? MCP_CHATGPT_RESOURCE : which === 'mcp-ads' ? MCP_ADS_RESOURCE : which === 'mcp-pilot' ? MCP_PILOT_RESOURCE : which === 'origin' ? OAUTH_ISSUER : `${OAUTH_ISSUER}/api/v1`
   return NextResponse.json(
     {
       // Imported, never rebuilt — issuer and resource must agree with the `iss` we mint and with
@@ -42,7 +43,8 @@ export function protectedResourceResponse(which: 'origin' | 'rest' | 'mcp' | 'mc
       authorization_servers: [OAUTH_ISSUER],
       // The scopes THIS resource enforces. The MCP server also enforces the sign-in-only messaging pair
       // (MESSAGING_SCOPES, src/lib/api/oauth.ts); the REST API and the origin document do not, so they never list it.
-      scopes_supported: mcp ? [...SIGN_IN_SCOPES] : [...OAUTH_SCOPES],
+      // The checkout pilot asks for the one scope its sign-in needs (src/app/api/mcp/pilot/route.ts CHALLENGE), never the rest.
+      scopes_supported: which === 'mcp-pilot' ? ['messages:read'] : mcp ? [...SIGN_IN_SCOPES] : [...OAUTH_SCOPES],
       // resolveApiKey reads `Authorization: Bearer …` and NOTHING else — no `access_token` query
       // parameter, no form body. Advertising either would invite a client to put a credential in a
       // URL, where it lands in every access log and Referer header on the way.

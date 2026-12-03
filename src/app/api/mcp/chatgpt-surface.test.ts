@@ -116,12 +116,18 @@ describe('the three addresses of the MCP server', { timeout: 20_000 }, () => {
     }
   })
 
-  it('the authorization server accepts the three addresses as resources, and nothing near them', async () => {
+  it('the checkout pilot names its own address and asks for one scope only', async () => {
+    const { OAUTH_ISSUER } = await import('@/lib/api/oauth')
+    const meta = await (await (await import('../well-known/oauth-protected-resource/mcp-pilot/route')).GET()).json()
+    expect(meta).toMatchObject({ resource: `${OAUTH_ISSUER}/api/mcp/pilot`, scopes_supported: ['messages:read'] })
+  })
+
+  it('the authorization server accepts the four addresses as resources, and nothing near them', async () => {
     const { OAUTH_ISSUER } = await import('@/lib/api/oauth')
     const { isMcpResource } = await import('@/lib/api/oauth-grant')
     const o = OAUTH_ISSUER
-    for (const r of [`${o}/api/mcp`, `${o}/api/mcp/`, `${o}/api/mcp/chatgpt`, `${o}/api/mcp/chatgpt/`, `${o}/api/mcp/ads`, `${o}/api/mcp/ads/`]) expect(isMcpResource(r), r).toBe(true)
-    for (const r of [`${o}/api/mcp/chatgpt2`, `${o}/api/mcp/ads2`, `${o}/api/mcp/other`, o, `${o}/api/v1`, 'https://evil.test/api/mcp/ads']) expect(isMcpResource(r), r).toBe(false)
+    for (const r of [`${o}/api/mcp`, `${o}/api/mcp/`, `${o}/api/mcp/chatgpt`, `${o}/api/mcp/chatgpt/`, `${o}/api/mcp/ads`, `${o}/api/mcp/ads/`, `${o}/api/mcp/pilot`, `${o}/api/mcp/pilot/`]) expect(isMcpResource(r), r).toBe(true)
+    for (const r of [`${o}/api/mcp/chatgpt2`, `${o}/api/mcp/ads2`, `${o}/api/mcp/pilot2`, `${o}/api/mcp/other`, o, `${o}/api/v1`, 'https://evil.test/api/mcp/ads']) expect(isMcpResource(r), r).toBe(false)
   })
 
   it('the x402 offer sends ad-buying agents to the ads address', async () => {

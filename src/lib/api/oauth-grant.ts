@@ -44,7 +44,9 @@ export const CONSENT_TTL_SECONDS = 600
 export const MCP_CHATGPT_RESOURCE = `${MCP_RESOURCE}/chatgpt`
 /** The ads address (src/app/api/mcp/ads, src/lib/mcp/surfaces.ts): the only one serving the ad-buying tools. Accepted the same way. */
 export const MCP_ADS_RESOURCE = `${MCP_RESOURCE}/ads`
-export const isMcpResource = (r: string) => [MCP_RESOURCE, MCP_CHATGPT_RESOURCE, MCP_ADS_RESOURCE].some((x) => r === x || r === `${x}/`)
+/** The checkout pilot's address (src/app/api/mcp/pilot: admins only, linked from nowhere). Accepted the same way. */
+export const MCP_PILOT_RESOURCE = `${MCP_RESOURCE}/pilot`
+export const isMcpResource = (r: string) => [MCP_RESOURCE, MCP_CHATGPT_RESOURCE, MCP_ADS_RESOURCE, MCP_PILOT_RESOURCE].some((x) => r === x || r === `${x}/`)
 export const GRANT_PREFIX = 'oag_'
 /** The pending marker in `revokedAt`: the epoch. A real revocation always writes "now", so the two never meet. */
 export const PENDING_AT = new Date(0)
