@@ -4,7 +4,7 @@ import { VI_PILOT_MARKETPLACE, type ViPilot } from '@/lib/lang-pinned'
 /**
  * ⛔ THE PROXY AND THE LANGUAGE FOLDERS (src/lib/lang-pinned.ts LIVE_FOLDERS). A live folder's page renders its language for
  * everyone — cookie and Accept-Language play no part — at the internal `[lang]` = the folder; a folder path without a copy,
- * or a folder that is not live, ends on the same 404 as before. The lists are injected (the shipped state has none live).
+ * or a folder that is not live, ends on the same 404 as before. The lists are injected, except where the shipped state is asked.
  */
 const pilot = vi.hoisted(() => ({ lists: null as null | import('@/lib/lang-pinned').ViPilot }))
 vi.mock('@/lib/lang-pinned', async (importOriginal) => {
@@ -25,9 +25,16 @@ const run = async (path: string, headers: Record<string, string> = {}, host = 'e
 const ON: ViPilot = { ...VI_PILOT_MARKETPLACE, folders: ['ko', 'zh-Hans'] }
 
 describe('language folders in the proxy', () => {
-  it('off (as shipped): `/ko/c/rentals` renders nothing new — the visitor\'s variant, where no route matches', async () => {
+  it('off: `/ko/c/rentals` renders nothing new — the visitor\'s variant, where no route matches', async () => {
+    pilot.lists = { ...VI_PILOT_MARKETPLACE, folders: [] }
     expect(await run('/ko/c/rentals', { cookie: 'lang=ko' })).toMatchObject({ rewrite: '/en/ko/c/rentals', contentLanguage: 'en' })
     expect((await run('/ko', { 'accept-language': 'vi' })).rewrite).toBe('/vi/ko')
+  })
+
+  it('as shipped: the live folders render, a language whose folder is closed does not', async () => {
+    expect(await run('/ko/c/rentals', { cookie: 'lang=en' })).toMatchObject({ rewrite: '/ko/c/rentals', contentLanguage: 'ko' })
+    expect(await run('/ru/c/rentals', { cookie: 'lang=en' })).toMatchObject({ rewrite: '/ru/c/rentals', contentLanguage: 'ru' })
+    expect((await run('/ja/c/rentals', { cookie: 'lang=en' })).rewrite).toBe('/en/ja/c/rentals')
   })
 
   it('on: the folder\'s language for everyone, at the plain path, query kept', async () => {

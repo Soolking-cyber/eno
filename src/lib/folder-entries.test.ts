@@ -9,9 +9,9 @@ describe('a language folder in the sitemap', () => {
   const at = (path: string, lists: ViPilot = VI_PILOT_MARKETPLACE) => articleFolderEntries('https://eno.vn', path, '', lists)
 
   it('submits an English article once per live folder that has its translation', () => {
-    expect(at('/guides/rent-prices')).toEqual(['  <url><loc>https://eno.vn/ru/guides/rent-prices</loc></url>\n'])
-    expect(at('/guides')).toEqual(['  <url><loc>https://eno.vn/ru/guides</loc></url>\n'])
-    for (const p of FOLDER_MISSING.ru ?? []) if (p.startsWith('/guides/')) expect(at(p), p).toEqual([])
+    expect(at('/guides/rent-prices')).toEqual(LIVE_FOLDERS.map((l) => `  <url><loc>https://eno.vn/${folderOf(l)}/guides/rent-prices</loc></url>\n`))
+    expect(at('/guides')).toEqual(LIVE_FOLDERS.map((l) => `  <url><loc>https://eno.vn/${folderOf(l)}/guides</loc></url>\n`))
+    for (const l of LIVE_FOLDERS) for (const p of FOLDER_MISSING[l] ?? []) if (p.startsWith('/guides/')) expect(at(p).join(''), `${l} ${p}`).not.toContain(`/${folderOf(l)}/`)
     expect(at('/teach-in-vietnam')).toEqual([]) // the hub has no copy
     expect(at('/guides/rent-prices', { ...VI_PILOT_MARKETPLACE, folders: [] })).toEqual([])
   })
