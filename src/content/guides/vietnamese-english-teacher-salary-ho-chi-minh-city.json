@@ -1,0 +1,486 @@
+{
+  "slug": "vietnamese-english-teacher-salary-ho-chi-minh-city",
+  "title": "Vietnamese English teacher salary in HCMC (2026)",
+  "description": "How state-school pay for English teachers is worked out from the 2026 base salary, plus the hourly and monthly rates in HCMC job ads read on 2 December 2026.",
+  "h1": "English teacher salary in Ho Chi Minh City (2026): state schools, centres, private and international schools",
+  "eyebrow": "Pay and tax",
+  "intro": "In Ho Chi Minh City, a state-school English teacher is paid a salary coefficient times the base salary, plus a 40–45% teaching allowance, under Decrees 161/2026 and 182/2026. The new base salary has applied since 1 July 2026. Language centres and private schools agree their own pay by the hour or by the month. This guide is for Vietnamese teachers. Its centre figures come from job ads read on 2 December 2026, and each one names the employer and the closing date.",
+  "keyPoints": [
+    "The base salary has been {{vnd:2530000}} a month since 1 July 2026, under [Decree 161/2026/ND-CP](https://luatvietnam.vn/lao-dong/nghi-dinh-161-2026-nd-cp-quy-dinh-muc-luong-co-so-va-che-do-tien-thuong-cho-can-bo-cong-chuc-434784-d1.html) of 15 May 2026. A new lower-secondary teacher on coefficient 2.34 gets {{vnd:5920200}} a month before allowances.",
+    "Under Decree 182/2026/ND-CP, the teaching allowance is 40% for lower and upper secondary and 45% for preschool and primary, counted from 1 January 2026. It applies only to **state (public) schools**.",
+    "According to job ads on Vieclam24h, as of 2 December 2026, full-time English teacher ads in Ho Chi Minh City offered {{vnd:7000000-18000000}} a month.",
+    "According to IELTS The Tutors' part-time ad, read on 2 December 2026, Vietnamese part-time teachers are paid {{vnd:100000-230000}} an hour, depending on the class. The ad asks for IELTS 7.0 plus TESOL, TKT or CELTA.",
+    "On 3 December 2026, Vinschool's English teaching-assistant post said pay is negotiable. Its ESL teacher posts are for foreigners, so we found no stated pay for Vietnamese staff. At private and international schools, you usually find out the pay at interview."
+  ],
+  "sections": [
+    {
+      "id": "english-teacher-pay-in-tp-hcm",
+      "title": "How much do English teachers earn in TP HCM?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In TP HCM (Ho Chi Minh City), a Vietnamese English teacher's pay depends first on the kind of employer. **State schools** pay from a national pay scale set by the Government. **Language centres, private schools and international schools** pay whatever the contract says. The table below shows where each figure in this guide comes from."
+        },
+        {
+          "type": "table",
+          "caption": "How Vietnamese English teachers are paid in Ho Chi Minh City, by employer type. Sources as named in each row, read on 2 December 2026 (Vinschool on 3 December 2026).",
+          "headers": [
+            "Employer",
+            "How pay is set",
+            "What we found"
+          ],
+          "rows": [
+            [
+              "State school",
+              "Salary coefficient × base salary, plus a teaching allowance",
+              "New rank III teacher: from {{vnd:5920200}} a month before allowances (Decree 161/2026/ND-CP; Báo Gia Lai, June 2026)"
+            ],
+            [
+              "Language centre, full-time",
+              "Monthly salary in the contract",
+              "{{vnd:7000000-18000000}} a month in Vieclam24h ads"
+            ],
+            [
+              "Language centre, part-time",
+              "Hourly rate by class type",
+              "{{vnd:100000-230000}} an hour at IELTS The Tutors"
+            ],
+            [
+              "Private or international school",
+              "Labour contract, agreed with the school",
+              "Vinschool: the English teaching-assistant post says pay is negotiable; the ESL teacher posts are for foreigners, so no stated pay for Vietnamese staff"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Foreign teachers are on different terms, and this guide does not repeat their pay. See [English teacher salary in Vietnam](/teach-in-vietnam/english-teacher-salary-in-vietnam), or the Vietnamese guide [tuyển giáo viên nước ngoài dạy tiếng Anh](/huong-dan/tuyen-giao-vien-nuoc-ngoai-day-tieng-anh) for schools hiring them."
+        }
+      ]
+    },
+    {
+      "id": "state-school-pay",
+      "title": "How is a state-school English teacher's salary calculated?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A state-school English teacher is a public employee (viên chức). The monthly salary is the **salary coefficient multiplied by the base salary**, plus the teaching allowance and any other allowances. English teachers have no separate scale. They share the scale of every other teacher at the same school level."
+        },
+        {
+          "type": "p",
+          "text": "The Government sets the base salary. Under [Decree 161/2026/ND-CP](https://luatvietnam.vn/lao-dong/nghi-dinh-161-2026-nd-cp-quy-dinh-muc-luong-co-so-va-che-do-tien-thuong-cho-can-bo-cong-chuc-434784-d1.html), signed on 15 May 2026, it is {{vnd:2530000}} a month from 1 July 2026. The decree replaces Decree 73/2024/ND-CP. The [Ha Tinh provincial portal](https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-tang-luong-co-so-len-2530000-dongthang-tu-0172026) gives the same decree number, signing date and amount. Decree 161 also sets each unit's annual bonus fund at 10% of its total salary fund, not counting allowances. Each school writes its own bonus rules."
+        },
+        {
+          "type": "p",
+          "text": "Article 23 of the [Law on Teachers No. 73/2025/QH15](https://hethongphapluat.com/law-no-73-2025-qh15-dated-june-16-2025-on-educators/dieu-23) has been in force since 1 January 2026. It says state-school teachers' pay is \"ranked highest in the administrative and public-service pay scale\"."
+        },
+        {
+          "type": "table",
+          "caption": "Teacher salary coefficients by level and rank (Báo Gia Lai, 26 June 2026) × the base salary of {{vnd:2530000}} (Decree 161/2026/ND-CP). Before allowances.",
+          "headers": [
+            "Level and rank",
+            "Coefficient",
+            "Salary from coefficient, a month"
+          ],
+          "rows": [
+            [
+              "Preschool, rank III",
+              "2.10–4.89",
+              "{{vnd:5313000-12371700}}"
+            ],
+            [
+              "Preschool rank II; primary, lower and upper secondary rank III",
+              "2.34–4.98",
+              "{{vnd:5920200-12599400}}"
+            ],
+            [
+              "Preschool rank I; primary, lower and upper secondary rank II",
+              "4.00–6.38",
+              "{{vnd:10120000-16141400}}"
+            ],
+            [
+              "Primary, lower and upper secondary, rank I",
+              "4.40–6.78",
+              "{{vnd:11132000-17153400}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What is the teaching allowance for teachers in Ho Chi Minh City?"
+        },
+        {
+          "type": "p",
+          "text": "In Ho Chi Minh City's urban wards, the allowance is 40% for lower and upper secondary teachers and 45% for preschool and primary teachers. These rates come from [Decree 182/2026/ND-CP](https://luatvietnam.vn/giao-duc/nghi-dinh-182-2026-nd-cp-phu-cap-uu-dai-cho-nha-giao-va-can-bo-giao-duc-cong-lap-435346-d1.html), signed on 22 May 2026 and in force since 7 July 2026, with the rates counted from 1 January 2026. The allowance is (salary coefficient + any leadership allowance + any above-frame seniority allowance) × base salary × the allowance rate."
+        },
+        {
+          "type": "p",
+          "text": "According to the [Government's policy portal](https://xaydungchinhsach.chinhphu.vn/quy-dinh-moi-cua-chinh-phu-ve-che-do-phu-cap-uu-dai-theo-nghe-doi-voi-nha-giao-119260523231756844.htm), the decree has 9 rates, from 20% to 80%. The 80% rate is for specialised schools, boarding schools, ethnic boarding schools, schools and classes for learners with disabilities, and teachers in areas with extremely difficult socio-economic conditions."
+        },
+        {
+          "type": "h3",
+          "text": "Has the special salary coefficient for teachers started yet?"
+        },
+        {
+          "type": "p",
+          "text": "No official document had set one when Báo Gia Lai reported on 26 June 2026. The paper wrote that the [special coefficient](https://baogialai.com.vn/luong-giao-vien-tu-172026-tang-the-nao-he-so-dac-thu-da-ap-dung-chua-post590884.html) was still only in draft proposals and that teachers must wait for an official text. We found no later text today, so this guide adds no special coefficient. Ask your school's personnel office before you count on one."
+        }
+      ]
+    },
+    {
+      "id": "work-out-your-state-school-pay",
+      "title": "How to work out your own state-school pay",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You need three numbers: the coefficient on your salary decision, the current base salary and the allowance rate for your school level. The example is a new lower-secondary English teacher in an urban ward."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Find your coefficient",
+              "text": "It is on your appointment or pay-rise decision. A lower-secondary teacher at rank III, step 1, has 2.34."
+            },
+            {
+              "title": "Multiply by the base salary",
+              "text": "2.34 × {{vnd:2530000}} = {{vnd:5920200}} a month."
+            },
+            {
+              "title": "Add the teaching allowance",
+              "text": "Lower secondary gets 40%, which is {{vnd:2368080}}, for a total of {{vnd:8288280}}. A primary teacher gets 45%, which is {{vnd:2664090}}, for a total of {{vnd:8584290}}."
+            },
+            {
+              "title": "Ask about the rest",
+              "text": "Seniority allowance, position allowances (for example, head of department), overtime teaching, insurance deductions and any extra income vary from school to school. Your school's accounts office has the exact figures."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Old pay tables and new ones",
+          "text": "Pay tables from before July 2026 used the base salary of Decree 73/2024/ND-CP. If an article or payslip multiplies by that older figure, it shows pay for the first half of 2026, not pay today."
+        }
+      ]
+    },
+    {
+      "id": "language-centre-pay",
+      "title": "How much do language centres pay English teachers?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "According to job ads on Vieclam24h, as of 2 December 2026, full-time English teacher ads in Ho Chi Minh City offered {{vnd:7000000-18000000}} a month. An ad gives a range. Your final figure depends on how many classes you get, your IELTS score and your experience."
+        },
+        {
+          "type": "table",
+          "caption": "Ho Chi Minh City English teacher ads that state pay, first results page of [Vieclam24h](https://vieclam24h.vn/vieclam/giao-vien-tieng-anh-tphcm), read on 2 December 2026",
+          "headers": [
+            "Employer",
+            "Post",
+            "Pay a month",
+            "Closes"
+          ],
+          "rows": [
+            [
+              "Giáo dục Quốc tế Geb",
+              "IELTS teacher",
+              "{{vnd:12000000-18000000}}",
+              "27/12/2026"
+            ],
+            [
+              "Ngoại ngữ Không Gian",
+              "English teacher",
+              "{{vnd:10000000-15000000}}",
+              "31/12/2026"
+            ],
+            [
+              "Ngoại ngữ Không Gian",
+              "English teaching assistant",
+              "{{vnd:10000000-15000000}}",
+              "13/12/2026"
+            ],
+            [
+              "IELTS Meister",
+              "IELTS teacher, full-time and part-time (IELTS 7.5+)",
+              "{{vnd:10000000-15000000}}",
+              "04/12/2026"
+            ],
+            [
+              "Thăng Tiến Việt Nam",
+              "Full-time English teacher",
+              "{{vnd:9000000-12000000}}",
+              "31/12/2026"
+            ],
+            [
+              "Ngoại ngữ Yến Việt Mỹ",
+              "Full-time or part-time, Binh Duong",
+              "{{vnd:7000000-15000000}}",
+              "28/12/2026"
+            ],
+            [
+              "Tư vấn Giáo dục & Đào tạo Cầu Vồng",
+              "English teacher",
+              "{{vnd:7000000-15000000}}",
+              "11/12/2026"
+            ],
+            [
+              "LPA Mastery Việt Nam",
+              "B2 First exam teacher",
+              "{{vnd:2000000-6000000}}",
+              "10/12/2026"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Two other Ho Chi Minh City ads on the same page, from Giáo dục Thiên Phụng (Movers and Flyers) and Anh ngữ Tương Lai Trẻ, said \"thoả thuận\" (negotiable). Binh Duong has been part of Ho Chi Minh City since 1 July 2025. Official addresses now use new ward names, but ads often still give the old district."
+        },
+        {
+          "type": "p",
+          "text": "For what centre work is like day to day (evening and weekend timetables, contracts, placement tests), see [working at a language centre in Ho Chi Minh City](/teach-in-vietnam/language-centre-jobs-in-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "part-time-hourly-pay",
+      "title": "How much do part-time English teachers earn an hour?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In the ads we read on 2 December 2026, Vietnamese part-time English teachers in Ho Chi Minh City were offered roughly {{vnd:100000-230000}} an hour. High-level IELTS group classes paid the most. One-to-one conversation classes paid the least. Your monthly income depends on how many hours you take."
+        },
+        {
+          "type": "table",
+          "caption": "Hourly rates at IELTS The Tutors, from its [part-time IELTS teacher ad](https://ieltsthetutors.edu.vn/giao-vien-ielts-part-time) (titled December 2026), read on 2 December 2026",
+          "headers": [
+            "Class type",
+            "Pay an hour",
+            "Note"
+          ],
+          "rows": [
+            [
+              "Private IELTS, 1:1 or 1:2",
+              "{{vnd:130000-160000}}",
+              "Private classes taught online paid at 90%"
+            ],
+            [
+              "IELTS group below 6.0 (6–10 students)",
+              "{{vnd:140000-210000}}",
+              "2–3 hour lessons"
+            ],
+            [
+              "IELTS group 6.0 and above (6–10 students)",
+              "{{vnd:160000-230000}}",
+              "2–3 hour lessons"
+            ],
+            [
+              "Private conversation or VSTEP, 1–2 students",
+              "{{vnd:100000-140000}}",
+              "Private classes taught online paid at 90%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The Tutors adds {{vnd:400000-500000}} for each private IELTS class whose student reaches the target band. It asks for IELTS 7.0 or higher, TESOL, TKT or CELTA, a university degree, your own laptop and at least 35 teaching hours a month. This post also requires Monday, Wednesday and Friday evenings from 19:30 to 21:30. The ad lists branches in Phu Thanh (formerly Tan Phu), Thanh My Tay (formerly Binh Thanh), Vuon Lai (formerly District 10) and Tan Son Hoa (formerly Tan Binh)."
+        },
+        {
+          "type": "h3",
+          "text": "How much do smaller centres pay part-time teachers?"
+        },
+        {
+          "type": "p",
+          "text": "Ads that ask for no experience often pay about {{vnd:100000-125000}} an hour. Two ads that have closed but could still be read today show this:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Giáo dục Quốc tế Năm Sao** (Thu Duc and Di An branches), closed 12 February 2026: {{vnd:100000-125000}} an hour and {{vnd:7000000-11000000}} a month, depending on the number of classes. Final-year English students could apply, with a 6-month commitment ([Joboko](https://vn.joboko.com/viec-lam-giao-vien-tieng-anh-part-time-tp-hcm-xvi6260478)).",
+            "**Giáo dục và Năng lượng Đông Đô** (Binh Tan), closed 3 October 2026: from {{vnd:110000}} an hour and {{vnd:5000000-10000000}} a month, depending on classes. The ad's header gave a lower figure than its details, so confirm pay in writing ([JobsNew](https://www.jobsnew.vn/viec-lam/giao-vien-tieng-anh-part-time/1028220))."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "To compare with private tutoring or online work, see [private tutoring and online teaching](/teach-in-vietnam/private-tutoring-and-online-teaching-in-vietnam). IELTS classes are paid in their own way: see [teaching IELTS in Vietnam](/teach-in-vietnam/teaching-ielts-in-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "private-and-international-school-pay",
+      "title": "How much do private and international schools pay Vietnamese teachers?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Private and international schools do not use the state pay scale, and their own posts rarely give a figure. Under Article 23(2) of the Law on Teachers, pay in non-public schools follows labour law, which means the terms of your contract. Decree 182/2026/ND-CP's teaching allowance covers only state schools."
+        },
+        {
+          "type": "p",
+          "text": "On 3 December 2026, we found no post on a Ho Chi Minh City private or international school's own careers page that stated pay for Vietnamese staff. [Vinschool's careers page](https://tuyendung.vinschool.edu.vn/jobs?office=219) listed a primary Cambridge English teaching assistant, a secondary Cambridge ESL teacher for August 2027, and ESL teachers for kindergarten and secondary at Vinschool Grand Park (District 9) for January 2027. The [English teaching-assistant post](https://tuyendung.vinschool.edu.vn/job/tro-giang-tieng-anh-cambridge-khoi-tieu-hoc-2006) says pay is negotiable (\"thỏa thuận\") and describes it as competitive."
+        },
+        {
+          "type": "p",
+          "text": "The three ESL teacher posts are marked \"Expat Positions\". The two Grand Park posts, for [secondary ESL](https://tuyendung.vinschool.edu.vn/job/standard-programme-secondary-esl-teachers-vinschool-grand-park-district-9-thu-duc-hcmc-january-2027-8895) and kindergarten ESL, state a salary for these foreign hires, and the Cambridge ESL post says negotiable. The ESL teacher posts are for foreigners, so we found no stated pay for Vietnamese staff. Foreign teachers' pay is in [English teacher salary in Vietnam](/teach-in-vietnam/english-teacher-salary-in-vietnam)."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "What to ask when the ad says \"negotiable\"",
+          "text": "Ask for the gross monthly total, whether pay is per lesson or fixed, how many lessons a week you teach, whether there is a 13th-month payment and summer pay, and whether social insurance is paid. Ask for these in the offer letter. For what else to check, see [English teaching contracts in Vietnam](/teach-in-vietnam/english-teaching-contracts-in-vietnam)."
+        },
+        {
+          "type": "p",
+          "text": "In [the Saigon school directory](/schools), teachers who worked or interviewed at a school can write a review, including about pay. A moderator reads each review before it appears. Most schools have few or no reviews yet. For the jobs themselves, see [international school jobs in Vietnam](/teach-in-vietnam/international-school-jobs-in-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "where-to-check-real-pay",
+      "title": "Where can you see real pay before accepting a job?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The quickest way is to read job ads that state pay and reviews from teachers who worked there. The [jobs section on eno.vn](/c/jobs) has posts linked from job boards and posts made directly by employers, and you can sort it by salary from low to high. On 2 December 2026 it showed a part-time conversational English post in Ho Chi Minh City at {{vnd:5000000}} a month. Not every post says whether it is open to Vietnamese teachers, so ask."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "eno.vn has not verified any employer and does not handle applications. On a linked post, the Apply button opens the original ad.",
+            "Never pay to get a job. An employer may not keep your original documents or take a deposit from you.",
+            "You can make a teacher profile at [teacher.eno.vn](https://teacher.eno.vn) so schools and centres can find and message you. You are notified when a school messages you."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Pay for foreign teachers: see [English teacher salary in Vietnam](/teach-in-vietnam/english-teacher-salary-in-vietnam) and [tuyển giáo viên nước ngoài dạy tiếng Anh](/huong-dan/tuyen-giao-vien-nuoc-ngoai-day-tieng-anh).",
+            "Pay at one named international school, or for the 2026–27 or 2027–28 school year at a school whose posts state none: ask at interview, and check [the school directory](/schools) for reviews.",
+            "Personal income tax and insurance deductions for Vietnamese teachers: these differ for each person, so ask your school's accounts office.",
+            "Ho Chi Minh City's extra income for education staff: we found no current text, so ask your school or the Department of Education and Training."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much is a state-school English teacher's salary in Vietnam in 2026?",
+      "a": "A state-school English teacher's salary in Vietnam is the salary coefficient multiplied by the base salary under Decree 161/2026/ND-CP, which applies from 1 July 2026. Teachers also get a teaching allowance of 40% in lower and upper secondary or 45% in preschool and primary, under Decree 182/2026/ND-CP. New teachers usually start on coefficient 2.34. The guide's state-school table gives each rank's monthly figure."
+    },
+    {
+      "q": "What is the base salary for teachers from 1 July 2026?",
+      "a": "The base salary used for state-school teacher pay rose on 1 July 2026 under Decree 161/2026/ND-CP, which the Government signed on 15 May 2026. Decree 161 replaced Decree 73/2024/ND-CP, so the older base salary still applied from January to June 2026. The exact new amount, and what it means for each teacher rank, is in the state-school section of this guide."
+    },
+    {
+      "q": "Do English language centres in TP HCM pay by the hour or by the month?",
+      "a": "English language centres in TP HCM (Ho Chi Minh City) use both. Part-time teachers are usually paid by the hour, with a different rate for each class type. Full-time teachers are usually paid a monthly salary with a minimum number of teaching hours. In Vieclam24h ads read on 2 December 2026, most centres gave a monthly range. Each employer's figure is in the centre pay table."
+    },
+    {
+      "q": "How much does a part-time English teacher earn per hour in Ho Chi Minh City?",
+      "a": "A Vietnamese part-time English teacher in Ho Chi Minh City is paid by the hour, depending on class type and level. In IELTS The Tutors' ad read on 2 December 2026, high-level IELTS groups paid the most and one-to-one conversation classes the least. Private classes taught online were paid 90% of the hourly rate. The centre asks for IELTS 7.0 and a teaching certificate. Rates by class are in the part-time table."
+    },
+    {
+      "q": "How much do international schools pay Vietnamese teachers?",
+      "a": "International schools in Ho Chi Minh City pay Vietnamese teachers under a labour contract, not the state pay scale. On 3 December 2026, Vinschool's English teaching-assistant post said pay is negotiable. Vinschool's ESL teacher posts were marked Expat Positions and are for foreigners, so no stated pay for Vietnamese staff was found. To learn the figure, ask at interview and ask the school to put the gross monthly total in your offer letter."
+    },
+    {
+      "q": "Do private school teachers get the teaching allowance?",
+      "a": "Decree 182/2026/ND-CP on the teaching allowance covers only teachers at state schools. Under Article 23 of the 2025 Law on Teachers, pay at private schools follows labour law. So whether a private school teacher gets any allowance, and how much, depends on the contract with the school. Ask the school to write any allowance into the contract."
+    },
+    {
+      "q": "Is there a special salary coefficient for teachers in 2026?",
+      "a": "A special salary coefficient for teachers was still only a draft proposal when Báo Gia Lai reported on 26 June 2026, with no official document setting who gets it or when. This guide found no later document on 2 December 2026, so it adds no special coefficient to pay. Teachers should ask their school's personnel office before counting on one."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nghị định 161/2026/NĐ-CP quy định mức lương cơ sở và chế độ tiền thưởng",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/lao-dong/nghi-dinh-161-2026-nd-cp-quy-dinh-muc-luong-co-so-va-che-do-tien-thuong-cho-can-bo-cong-chuc-434784-d1.html"
+    },
+    {
+      "title": "Chính thức: Tăng lương cơ sở lên 2.530.000 đồng/tháng từ 01/7/2026",
+      "publisher": "Cổng thông tin điện tử tỉnh Hà Tĩnh",
+      "url": "https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-tang-luong-co-so-len-2530000-dongthang-tu-0172026"
+    },
+    {
+      "title": "Nghị định 182/2026/NĐ-CP: Phụ cấp ưu đãi cho nhà giáo và cán bộ giáo dục công lập",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-duc/nghi-dinh-182-2026-nd-cp-phu-cap-uu-dai-cho-nha-giao-va-can-bo-giao-duc-cong-lap-435346-d1.html"
+    },
+    {
+      "title": "Quy định mới của Chính phủ về chế độ phụ cấp ưu đãi theo nghề đối với nhà giáo",
+      "publisher": "Cổng Thông tin điện tử Chính phủ – Xây dựng chính sách",
+      "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-moi-cua-chinh-phu-ve-che-do-phu-cap-uu-dai-theo-nghe-doi-voi-nha-giao-119260523231756844.htm"
+    },
+    {
+      "title": "Điều 23 Luật Nhà giáo số 73/2025/QH15",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/law-no-73-2025-qh15-dated-june-16-2025-on-educators/dieu-23"
+    },
+    {
+      "title": "Lương giáo viên từ 1/7/2026 tăng thế nào, hệ số đặc thù đã áp dụng chưa?",
+      "publisher": "Báo Gia Lai",
+      "url": "https://baogialai.com.vn/luong-giao-vien-tu-172026-tang-the-nao-he-so-dac-thu-da-ap-dung-chua-post590884.html"
+    },
+    {
+      "title": "Careers – Vinschool Education System",
+      "publisher": "Vinschool",
+      "url": "https://tuyendung.vinschool.edu.vn/jobs?office=219"
+    },
+    {
+      "title": "Trợ giảng Tiếng Anh Cambridge khối Tiểu học",
+      "publisher": "Vinschool",
+      "url": "https://tuyendung.vinschool.edu.vn/job/tro-giang-tieng-anh-cambridge-khoi-tieu-hoc-2006"
+    },
+    {
+      "title": "[Standard Programme] Secondary ESL Teachers (Vinschool Grand Park - District 9, Thu Duc, HCMC) - January 2027",
+      "publisher": "Vinschool",
+      "url": "https://tuyendung.vinschool.edu.vn/job/standard-programme-secondary-esl-teachers-vinschool-grand-park-district-9-thu-duc-hcmc-january-2027-8895"
+    },
+    {
+      "title": "[Standard Programme] ESL Kindergarten Teacher (Vinschool Grand Park - District 9, Thu Duc, HCMC) - January 2027",
+      "publisher": "Vinschool",
+      "url": "https://tuyendung.vinschool.edu.vn/job/standard-programme-esl-kindergarten-teacher-vinschool-grand-park-district-9-thu-duc-hcmc-january-2027-13828"
+    },
+    {
+      "title": "Secondary Cambridge ESL Teacher – August 2027",
+      "publisher": "Vinschool",
+      "url": "https://tuyendung.vinschool.edu.vn/job/secondary-cambridge-esl-teacher-august-2027-16557"
+    },
+    {
+      "title": "Tuyển dụng giáo viên IELTS part time",
+      "publisher": "IELTS The Tutors",
+      "url": "https://ieltsthetutors.edu.vn/giao-vien-ielts-part-time"
+    },
+    {
+      "title": "Tuyển dụng việc làm giáo viên tiếng Anh TP.HCM",
+      "publisher": "Vieclam24h",
+      "url": "https://vieclam24h.vn/vieclam/giao-vien-tieng-anh-tphcm"
+    },
+    {
+      "title": "Tuyển Giáo Viên Tiếng Anh Part-Time – Tp.HCM, Giáo dục Quốc tế Năm Sao",
+      "publisher": "Joboko",
+      "url": "https://vn.joboko.com/viec-lam-giao-vien-tieng-anh-part-time-tp-hcm-xvi6260478"
+    },
+    {
+      "title": "Giáo Viên Tiếng Anh Part-time làm việc tại TP. Hồ Chí Minh 2026",
+      "publisher": "JobsNew",
+      "url": "https://www.jobsnew.vn/viec-lam/giao-vien-tieng-anh-part-time/1028220"
+    }
+  ],
+  "related": [
+    "english-teacher-salary-in-vietnam",
+    "language-centre-jobs-in-ho-chi-minh-city",
+    "international-school-jobs-in-vietnam",
+    "teaching-ielts-in-vietnam",
+    "english-teaching-contracts-in-vietnam"
+  ],
+  "lastChecked": "2026-12-03"
+}

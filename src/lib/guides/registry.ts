@@ -47,7 +47,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'renting-a-motorbike-in-ho-chi-minh-city', lang: 'en', published: '2026-11-18', updated: '2026-11-23', released: '2026-11-18', reviewed: '2026-11-23', reviewedDigest: '15d2e74b11c48e6c', pair: 'thue-xe-may-sai-gon-kinh-nghiem' },
   { slug: 'hieu-truong-phai-biet-tieng-anh-thong-tu-94', lang: 'vi', published: '2026-11-18', reviewed: '2026-11-18', reviewedDigest: '7af513a9f6b99a10', pair: 'vietnam-school-leaders-english-requirements' },
   { slug: 'saigonmoving', lang: 'en', published: '2026-11-18', reviewed: '2026-11-18', reviewedDigest: '7f8a13e55afda67e', pair: 'dich-vu-chuyen-nha-tron-goi-tphcm' },
-  { slug: 'tuyen-giao-vien-nuoc-ngoai', lang: 'vi', published: '2026-11-18', reviewed: '2026-11-18', reviewedDigest: 'aea55f964498b609' },
+  { slug: 'tuyen-giao-vien-nuoc-ngoai', lang: 'vi', published: '2026-11-18', reviewed: '2026-11-18', reviewedDigest: 'aea55f964498b609', pair: 'hiring-foreign-teachers-work-permit-costs-vietnam' },
   { slug: 'vietnam-school-leaders-english-requirements', lang: 'en', published: '2026-11-18', reviewed: '2026-11-18', reviewedDigest: '6e97925fe752ec81', pair: 'hieu-truong-phai-biet-tieng-anh-thong-tu-94' },
   { slug: 'mua-iphone-o-viet-nam-co-re-hon-khong', lang: 'vi', published: '2026-11-19', updated: '2026-12-02', released: '2026-11-19', reviewed: '2026-12-02', reviewedDigest: '6450a0fcb12abffb', pair: 'is-it-cheaper-to-buy-iphone-in-vietnam' },
   { slug: 'is-it-cheaper-to-buy-iphone-in-vietnam', lang: 'en', published: '2026-11-19', updated: '2026-12-02', released: '2026-11-19', reviewed: '2026-12-02', reviewedDigest: '6785ce9052f76b81', pair: 'mua-iphone-o-viet-nam-co-re-hon-khong' },
@@ -66,8 +66,8 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'mua-dien-thoai-gia-re-o-dau', lang: 'vi', published: '2026-11-22', reviewed: '2026-11-22', reviewedDigest: '7d9de566272b5e0a', pair: 'cheap-phones-in-vietnam' },
   { slug: 'buy-phone-in-vietnam', lang: 'en', published: '2026-11-22', reviewed: '2026-11-22', reviewedDigest: 'aa3ce07b0d9d4d4e', pair: 'mua-dien-thoai-o-dau-uy-tin' },
   { slug: 'cheap-phones-in-vietnam', lang: 'en', published: '2026-11-22', reviewed: '2026-11-22', reviewedDigest: 'c33f12bdc455655e', pair: 'mua-dien-thoai-gia-re-o-dau' },
-  { slug: 'giao-vien-ban-ngu-tieng-anh-tphcm', lang: 'vi', published: '2026-11-22', reviewed: '2026-11-22', reviewedDigest: '9693af977589ccc4' },
-  { slug: 'luong-giao-vien-tieng-anh-tphcm', lang: 'vi', published: '2026-11-22', reviewed: '2026-11-22', reviewedDigest: 'eba6da825eba1471' },
+  { slug: 'giao-vien-ban-ngu-tieng-anh-tphcm', lang: 'vi', published: '2026-11-22', reviewed: '2026-11-22', reviewedDigest: '9693af977589ccc4', pair: 'native-english-tutor-ho-chi-minh-city' },
+  { slug: 'luong-giao-vien-tieng-anh-tphcm', lang: 'vi', published: '2026-11-22', reviewed: '2026-11-22', reviewedDigest: 'eba6da825eba1471', pair: 'vietnamese-english-teacher-salary-ho-chi-minh-city' },
   { slug: 'international-schools-in-ho-chi-minh-city', lang: 'en', published: '2026-11-22', updated: '2026-11-29', released: '2026-11-22', reviewed: '2026-11-29', reviewedDigest: '00cdf91f15d4482e', pair: 'truong-quoc-te-tphcm' },
   { slug: 'truong-quoc-te-tphcm', lang: 'vi', published: '2026-11-22', updated: '2026-11-29', released: '2026-11-22', reviewed: '2026-11-29', reviewedDigest: '01a766bd29cb84af', pair: 'international-schools-in-ho-chi-minh-city' },
   { slug: 'mua-iphone-chinh-hang-o-dau-uy-tin', lang: 'vi', published: '2026-11-22', reviewed: '2026-11-22', reviewedDigest: '8863fa9b3cb4c266', pair: 'buy-iphone-in-vietnam' },
@@ -205,7 +205,11 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'cua-hang-ban-iphone-gan-day', lang: 'vi', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: '6de01fcc55edc1dd', pair: 'iphones-for-sale-near-me' },
   { slug: 'iphones-for-sale-near-me', lang: 'en', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: 'edaef90a8a2e0ab9', pair: 'cua-hang-ban-iphone-gan-day' },
   { slug: 'free-classifieds-vietnam', lang: 'en', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: '164220113c2fdc02', pair: 'dang-tin-rao-vat-mien-phi' },
-  { slug: 'thay-man-hinh-macbook-quan-thu-duc', lang: 'vi', published: '2026-12-02', updated: '2026-12-02', released: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: '57c80ae40ad47fb9' },
+  { slug: 'thay-man-hinh-macbook-quan-thu-duc', lang: 'vi', published: '2026-12-02', updated: '2026-12-03', released: '2026-12-02', reviewed: '2026-12-03', reviewedDigest: '33088c8c926b4f56', pair: 'macbook-screen-replacement-thu-duc' },
+  { slug: 'macbook-screen-replacement-thu-duc', lang: 'en', published: '2026-12-03', reviewed: '2026-12-03', reviewedDigest: '087f18f23eeb6679', pair: 'thay-man-hinh-macbook-quan-thu-duc' },
+  { slug: 'hiring-foreign-teachers-work-permit-costs-vietnam', lang: 'en', published: '2026-12-03', reviewed: '2026-12-03', reviewedDigest: '92b641d354e59d46', pair: 'tuyen-giao-vien-nuoc-ngoai' },
+  { slug: 'vietnamese-english-teacher-salary-ho-chi-minh-city', lang: 'en', published: '2026-12-03', reviewed: '2026-12-03', reviewedDigest: '58d9b7e1fd498b45', pair: 'luong-giao-vien-tieng-anh-tphcm' },
+  { slug: 'native-english-tutor-ho-chi-minh-city', lang: 'en', published: '2026-12-03', reviewed: '2026-12-03', reviewedDigest: '9895703f962b8c28', pair: 'giao-vien-ban-ngu-tieng-anh-tphcm' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
