@@ -9,6 +9,7 @@ import { folderText } from '@/lib/i18n/folder-copy'
 import { langAlternatesFor } from '@/lib/lang-alternates'
 import { localizedHref } from '@/lib/lang-pinned'
 import { titleWithSite } from '@/lib/meta-description'
+import { AdSenseSlot } from '@/components/marketplace/adsense-slot'
 import { RENT_TOOLS, RENT_TOOL_SLUGS, rentToolPath, type RentToolSlug } from '@/lib/rent-tools/registry'
 import { pageShare } from '@/lib/site-identity'
 import { ViTwinLink } from '@/components/marketplace/vi-twin-link'
@@ -190,6 +191,9 @@ export function ToolPageShell({ lang, path, h1, intro, introValues, calculator, 
           {calculator}
           <p className="mt-3 text-t-meta text-muted-foreground"><T c={TEXT.runs} /></p>
         </div>
+
+        {/* An inline Google ad between the calculator and how it is worked out (owner, 2026-12-03; src/lib/adsense.ts), 40px off both. */}
+        <AdSenseSlot kind="inline" className="mt-10 max-w-3xl" />
 
         <ToolSection id="how" title={TEXT.how}>{how}</ToolSection>
         <ToolSection id="example" title={TEXT.example}>{example}</ToolSection>

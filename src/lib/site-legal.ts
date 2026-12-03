@@ -342,6 +342,12 @@ export const TOS_PREVIOUS_VERSION = '4'
  * '12' since 2026-12-02: Articles 4 and 13 keep the information of removed listings one year, as text, and transaction records
  * at least three (owner, 2026-12-02: "make it a year only info no photos"); a Quy chế-only amendment, the Terms stay at
  * version 5 (immediate, owner, asked: "same day"); version 11 is archived at /regulations/v11.
+ * '13' since 2026-12-03: Article 14 gives Google's ads more places — in the grid an ad card after each block of six listings from
+ * page two, in the list a row after every six, up to three places in a guide's text and up to two on a listing, topic or model
+ * price page — and names the “Remove ads” button, which turns them off only once Google confirms the site is in the user's
+ * Google favorites (owner, 2026-12-03: "also double the frequency of adds", "look for more creative places to place ads"); a
+ * Quy chế-only amendment, the Terms stay at version 5 (immediate; the owner has NOT been asked about the timing — confirm before
+ * the deploy); version 12 is archived at /regulations/v12.
  * Published and in force on REGULATIONS_AMENDMENT's dates (src/lib/compliance/legal-amendment.ts); the
  * previous version is archived at /regulations/v{@link REGULATIONS_PREVIOUS_VERSION}.
  *
@@ -354,10 +360,10 @@ export const TOS_PREVIOUS_VERSION = '4'
  * dates into legal-archive.ts (legal-archive.test.ts says which), and set REGULATIONS_AMENDMENT's dates on
  * the DEPLOY day. If the Terms change in the same amendment, TOS_VERSION and LEGAL_AMENDMENT move too.
  */
-export const REGULATIONS_VERSION = '12'
+export const REGULATIONS_VERSION = '13'
 
 /** The Quy chế version {@link REGULATIONS_VERSION} replaced — archived, and linked from /regulations' META. */
-export const REGULATIONS_PREVIOUS_VERSION = '11'
+export const REGULATIONS_PREVIOUS_VERSION = '12'
 
 /**
  * The instant {@link TOS_VERSION} takes effect — MIDNIGHT IN VIETNAM on LEGAL_AMENDMENT.inForce,

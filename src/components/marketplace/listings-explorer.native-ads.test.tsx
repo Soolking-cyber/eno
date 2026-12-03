@@ -5,9 +5,9 @@
  * src/lib/adsense.ts feedNativeLayout, listings-explorer.tsx `gridGoogleAds`), through the REAL explorer
  * (listings-explorer.rentals-wide.test.tsx's harness). The slot itself is a marker here (adsense-slot.test.tsx pins it):
  * what is pinned is WHERE the explorer puts it, and which products wait for the next page.
- *   · grid: page one unchanged, one native ROW after it, then from product 24 blocks of a native CARD and ten products,
- *     only complete blocks while more pages come (E-ORPHAN), everything at the feed's end;
- *   · list: a native row after every ten rows;
+ *   · grid: page one unchanged, one native ROW after it, then blocks of six products and a native CARD (owner, 2026-12-03:
+ *     "double the frequency of adds"), only complete blocks while more pages come (E-ORPHAN), everything at the feed's end;
+ *   · list: a native row after every six rows;
  *   · map, video, storefronts, the Services feed, the licence aisles, visa searches: none.
  */
 import React from 'react'
@@ -182,8 +182,9 @@ afterEach(() => {
   window.history.replaceState({}, '', '/')
 })
 
-describe('the grid (owner 2026-11-30: a 2-card-wide native card, no more than 1 ad per 10 products)', () => {
-  it('page one as before + the native row; page two no ad; then card + ten products, holding the rest until the next page', async () => {
+describe('the grid (owner 2026-12-03: "double the frequency of adds": a native card after every six products)', () => {
+  const B = `${P(6)}C`
+  it('page one as before + the native row; then blocks of six products and a card', async () => {
     mountAt('/?category=electronics')
     await waitFor(() => expect(cardIds()).toHaveLength(12))
     expect(gridWord()).toBe(`${P(12)}XR`)
@@ -191,76 +192,55 @@ describe('the grid (owner 2026-11-30: a 2-card-wide native card, no more than 1 
     expect([rowAd.getAttribute('data-kind'), rowAd.getAttribute('data-shape')]).toEqual(['native', 'row'])
     expect(rowAd.className).toContain('col-span-full')
 
-    await nextPage(24) // page 2: products 12–23, no ad
-    expect(gridWord()).toBe(`${P(12)}XR${P(12)}`)
-
-    await nextPage(34) // page 3 (36 loaded): the first block — card + 24..33; 34 and 35 wait
-    expect(gridWord()).toBe(`${P(12)}XR${P(12)}C${P(10)}`)
-    expect(cardIds().at(-1)).toBe('el-33')
+    await nextPage(24) // page 2: two blocks, nothing held
+    expect(gridWord()).toBe(`${P(12)}XR${B}${B}`)
     const card = screen.getAllByTestId('gad')[1]
     expect([card.getAttribute('data-kind'), card.getAttribute('data-shape')]).toEqual(['native', 'card'])
-    expect(card.className.split(' ')).toEqual(expect.arrayContaining(['col-span-full', 'sm:col-span-2']))
-    // The card sits right before product 24.
-    expect(card.nextElementSibling?.getAttribute('data-feed-card')).toBe('el-24')
+    expect(card.className.split(' ')).toEqual(expect.arrayContaining(['col-span-full', 'lg:col-span-2']))
+    // The card sits right after product 17, never next to the native row.
+    expect(card.previousElementSibling?.getAttribute('data-feed-card')).toBe('el-17')
 
-    await nextPage(44) // page 4 (48 loaded): 4 wait
-    expect(gridWord()).toBe(`${P(12)}XR${P(12)}C${P(10)}C${P(10)}`)
-    expect(cardIds()).toEqual(SETS.electronics.slice(0, 44).map((l) => l.id)) // in order, none skipped
+    await nextPage(36)
+    expect(gridWord()).toBe(`${P(12)}XR${B.repeat(4)}`)
+    expect(cardIds()).toEqual(SETS.electronics.slice(0, 36).map((l) => l.id)) // in order, none skipped
   })
 
   it('the cards keep their elements as pages arrive (keyed by block, never by a card)', async () => {
     mountAt('/?category=electronics')
     await waitFor(() => expect(cardIds()).toHaveLength(12))
     await nextPage(24)
-    await nextPage(34)
     const first = screen.getAllByTestId('gad')[1]
-    await nextPage(44)
+    await nextPage(36)
     expect(screen.getAllByTestId('gad')[1]).toBe(first)
   })
 
-  it('⛔ while the next page is on its way, its reserve is the block it will draw: ONE card placeholder of the card\'s size, then ten cells', async () => {
+  it('⛔ while the next page is on its way, its reserve is the blocks it will draw: each ONE card placeholder of the card\'s size', async () => {
     mountAt('/?category=electronics')
     await waitFor(() => expect(cardIds()).toHaveLength(12))
     await nextPage(24)
-    await nextPage(34)
     const release = holdAnswers()
     io.scrollToSentinel()
     await waitFor(() => expect(document.querySelector('[data-feed-skeleton]')).not.toBeNull())
-    // 34 drawn + 2 held; the 12 rows on their way complete one more block (card + 10, 4 held): its card is reserved as one
-    // placeholder at the block's start, never as two product cells (the rentals phone grid: two tall square cells).
+    // Never two product cells for a card (the rentals phone grid: two tall square cells).
     const reserved = gridWord()
-    expect(reserved).toBe(`${P(12)}XR${P(12)}C${P(10)}A${'S'.repeat(10)}`)
+    expect(reserved).toBe(`${P(12)}XR${B}${B}${`${'S'.repeat(6)}A`.repeat(2)}`)
     const placeholder = document.querySelector('[data-feed-skeleton-ad]')!
     const realCard = screen.getAllByTestId('gad').find((el) => el.getAttribute('data-shape') === 'card')!
     // The real card's grid classes (the slot adds NATIVE_CARD_SLOT itself — adsense-slot.test pins it), and its height classes.
     expect(placeholder.className.split(' ')).toEqual(expect.arrayContaining([...realCard.className.split(' '), ...NATIVE_CARD_SLOT.split(' ')]))
-    expect(realCard.className).toBe('col-span-full sm:col-span-2')
+    expect(realCard.className).toBe('col-span-full lg:col-span-2')
     await release()
-    await waitFor(() => expect(cardIds()).toHaveLength(44))
-    // Every placeholder became what it stood for, in its place: the card where the card placeholder was.
-    expect(gridWord()).toBe(reserved.replace('A', 'C').replace(/S/g, 'P'))
-  })
-
-  it('a page that completes two blocks reserves both cards (24 cells), each at its block\'s start', async () => {
-    mountAt('/?category=electronics')
-    await waitFor(() => expect(cardIds()).toHaveLength(12))
-    for (const n of [24, 34, 44, 54, 64]) await nextPage(n) // 72 loaded, 8 held
-    const release = holdAnswers()
-    io.scrollToSentinel()
-    await waitFor(() => expect(document.querySelector('[data-feed-skeleton]')).not.toBeNull())
-    const reserved = gridWord()
-    expect(reserved.slice(reserved.indexOf('A'))).toBe(`A${'S'.repeat(10)}A${'S'.repeat(10)}`)
-    await release()
-    await waitFor(() => expect(cardIds()).toHaveLength(84))
+    await waitFor(() => expect(cardIds()).toHaveLength(36))
+    // Every placeholder became what it stood for, in its place.
     expect(gridWord()).toBe(reserved.replace(/A/g, 'C').replace(/S/g, 'P'))
   })
 
-  it('at the end of the feed every product is drawn; the last six get no card of their own', async () => {
+  it('at the end of the feed every product is drawn (the last page is six: one block)', async () => {
     mountAt('/?category=electronics')
     await waitFor(() => expect(cardIds()).toHaveLength(12))
-    for (const n of [24, 34, 44, 54, 64, 84]) await nextPage(n) // 36→34, 48→44, 60→54, 72→64, 84→84
-    await nextPage(TOTAL) // the last page (6): everything
-    expect(gridWord()).toBe(`${P(12)}XR${P(12)}${`C${P(10)}`.repeat(6)}${P(6)}`)
+    for (const n of [24, 36, 48, 60, 72, 84]) await nextPage(n)
+    await nextPage(TOTAL)
+    expect(gridWord()).toBe(`${P(12)}XR${B.repeat(13)}`)
     expect(cardIds()).toEqual(SETS.electronics.map((l) => l.id))
   })
 
@@ -274,8 +254,8 @@ describe('the grid (owner 2026-11-30: a 2-card-wide native card, no more than 1 
   })
 })
 
-describe('the list view: a native row after every ten rows', () => {
-  it('after rows 10, 20, 30…', async () => {
+describe('the list view: a native row after every six rows', () => {
+  it('after rows 6, 12, 18…', async () => {
     mountAt('/?category=electronics&view=compact')
     await waitFor(() => expect(rowIds()).toHaveLength(12))
     io.scrollToSentinel()
@@ -284,7 +264,7 @@ describe('the list view: a native row after every ten rows', () => {
     await waitFor(() => expect(rowIds()).toHaveLength(36))
     const list = screen.getAllByTestId('row')[0].closest('[data-feed-card]')!.parentElement!
     const word = [...list.children].map((el) => (el.hasAttribute('data-feed-card') ? 'r' : el.getAttribute('data-testid') === 'gad' ? 'R' : el.hasAttribute('data-feed-skeleton') ? 'S' : '?')).join('')
-    expect(word.replace(/S+$/, '')).toBe(`${'r'.repeat(10)}R${'r'.repeat(10)}R${'r'.repeat(10)}R${'r'.repeat(6)}`)
+    expect(word.replace(/S+$/, '')).toBe(`${'r'.repeat(6)}R`.repeat(6))
     for (const ad of screen.getAllByTestId('gad')) {
       expect([ad.getAttribute('data-kind'), ad.getAttribute('data-shape')]).toEqual(['native', 'row'])
       expect(ad.className).toContain('col-span-full')
@@ -299,7 +279,7 @@ describe('⛔ the list\'s reserve holds the native rows the next page brings (co
     return [...list.children].map((el) => (el.hasAttribute('data-feed-card') ? 'r' : el.getAttribute('data-testid') === 'gad' ? 'R'
       : el.hasAttribute('data-feed-skeleton') ? 's' : el.hasAttribute('data-feed-skeleton-ad') ? 'A' : '?')).join('')
   }
-  it('rows 24→36: the reserve is 12 rows with a native-row reserve after its sixth, exactly where the ad lands', async () => {
+  it('rows 24→36: the reserve is 12 rows with a native-row reserve after its sixth and twelfth, exactly where the ads land', async () => {
     mountAt('/?category=electronics&view=compact')
     await waitFor(() => expect(rowIds()).toHaveLength(12))
     io.scrollToSentinel()
@@ -309,7 +289,7 @@ describe('⛔ the list\'s reserve holds the native rows the next page brings (co
     io.scrollToSentinel()
     await waitFor(() => expect(document.querySelector('[data-feed-skeleton]')).not.toBeNull())
     const reserved = listWord()
-    expect(reserved).toBe(`${'r'.repeat(10)}R${'r'.repeat(10)}R${'r'.repeat(4)}${'s'.repeat(6)}A${'s'.repeat(6)}`)
+    expect(reserved).toBe(`${`${'r'.repeat(6)}R`.repeat(4)}${`${'s'.repeat(6)}A`.repeat(2)}`)
     // The reserved ad row is the native row's own height.
     const reserve = document.querySelector('[data-feed-skeleton-ad]')!
     expect(reserve.className.split(' ')).toEqual(expect.arrayContaining(['col-span-full', ...NATIVE_ROW_SLOT.split(' ')]))

@@ -10,6 +10,7 @@ import { TEACH_ROBOTS } from '@/lib/teach-guides/robots'
 import Link from 'next/link'
 import { ChevronRight } from '@/components/ui/icons'
 import { Rows, Row } from '@/components/ui/rows'
+import { AdSenseSlot } from './adsense-slot'
 import { HereLink, P, SeoArticle, type ArticleContent, type ArticleSection } from './seo-article'
 import { GuideFigure, TeachKeyPoints, teachGuideSections } from './teach-guide-body'
 import { guideImageSrc, readingMinutes, storedSize } from '@/lib/guides/guide-images'
@@ -91,6 +92,9 @@ function load(slug: string, lang: Lang, now: Date) {
 }
 
 /** Each language's list of its guides, in its own words, so no guide is reachable from the sitemap alone. A 404 until that language has one: an empty hub is a thin URL. */
+/** The guides list draws Google's ad after this many. */
+const HUB_AD_AFTER = 10
+
 const HUB = {
   en: {
     path: GUIDE_BASE.en, crumb: 'Guides', listTitle: 'All guides', toolsTitle: 'Tools', allTools: 'All tools', howTitle: 'How these are made', other: 'Hướng dẫn bằng tiếng Việt',
@@ -207,10 +211,21 @@ export async function LibraryHub({ lang, seg }: { lang: Lang; seg?: string }) {
       body: (
         <>
           <Rows bordered className="max-w-[60ch]">
-            {guides.map((e) => (
+            {guides.slice(0, HUB_AD_AFTER).map((e) => (
               <TitleRow key={e.slug} href={at(guidePath(e))} label={own(e, guideLabel(e))} blurb={own(e, guideBlurb(e))} />
             ))}
           </Rows>
+          {guides.length > HUB_AD_AFTER && (
+            <>
+              {/* An inline Google ad after the first ten guides (owner, 2026-12-03; src/lib/adsense.ts). */}
+              <AdSenseSlot kind="inline" className="my-8" />
+              <Rows bordered className="max-w-[60ch]">
+                {guides.slice(HUB_AD_AFTER).map((e) => (
+                  <TitleRow key={e.slug} href={at(guidePath(e))} label={own(e, guideLabel(e))} blurb={own(e, guideBlurb(e))} />
+                ))}
+              </Rows>
+            </>
+          )}
           {hubGuides(otherLang, now).length > 0 && <P><HereLink href={HUB[otherLang].path}>{hub.other}</HereLink></P>}
         </>
       ),

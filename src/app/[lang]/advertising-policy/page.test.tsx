@@ -7,7 +7,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
  * 2026-11-30, "no need to ask just serve everyone" — every website visitor, personalised only with Advertising; the Quy chế's
  * versions 8 and 9, Article 14; and since its version 10, the same day — owner: "ios and android apps next they should show ads
  * too" — the eno apps from iOS 1.4 and Android 1.0.6, through Google's Mobile Ads SDK, always non-personalised; and since its
- * version 11, the same day — "… no more than 1 ad per 10 products scrolled" — the feeds' native ad placements). The page names eno's own ads AND Google's: "Who advertises" is scoped to the ads eno sells
+ * version 11, the same day — "… no more than 1 ad per 10 products scrolled" — the feeds' native ad placements; and since its version
+ * 13, 2026-12-03 — "also double the frequency of adds" — more places, and "Remove ads" on Google's word). The page names eno's own ads AND Google's: "Who advertises" is scoped to the ads eno sells
  * itself (eno records no legal name for Google's advertisers), and a "Google ads" section says where they appear, who vets
  * them, what eno blocks and reviews, who sees them and what Advertising changes, and reports with removal or a block within
  * 24 hours. Both languages.
@@ -77,9 +78,10 @@ describe('/advertising-policy — Google AdSense', () => {
     const g = section(html, 'google-ads')
     for (const fact of [
       'shows ads from Google AdSense on its website and, from iOS app version 1.4 and Android app version 1.0.6, in its apps, through Google\'s Mobile Ads SDK built into the app (Google\'s WebView API for Ads) — never in earlier app versions, nor in pages an app opens in a separate sheet or in its in-app browser. In both, they appear in the same places.',
-      // The Quy chế's version 11: the feeds' places, the labels, the formats and the lazy load.
-      'In the grid view of the home feed, category and search results: one row after the first page of 12 cards, then, from the third page of listings, an ad card two listing cards wide (the full width of a phone screen) at the start of each block of 10 listings, so at least 10 listings always separate two ads.',
-      'In the list view: one row after every 10 listings. The map and video views have none, and neither do the Services category, its aisles or searches for visa, immigration, permit or legal services.',
+      // The feeds' and the public pages' places (the Quy chế's version 13), the labels, the formats and the lazy load.
+      'In the grid view of the home feed, category and search results: one row after the first page of 12 cards, then, from the second page of listings, one ad card after each block of 6 listings (a whole row of the grid on phones and tablets, two listing cards wide on a wide screen), so at least 6 listings always separate two ads.',
+      'In the list view: one row after every 6 listings. The map and video views have none, and neither do the Services category, its aisles or searches for visa, immigration, permit or legal services.',
+      'Public pages have up to three spaces in the text of a guide or article, and one more beside the end of a long one on a wide screen; up to two on a listing page (below the listing and after the “More like this” row), a topic page, a model price page and the list of guides; and one on a calculator or tool, a help article and a school page.',
       'Each is labelled "Advertisement" and carries Google\'s own ad marking (such as an "Ad" badge or the AdChoices icon).',
       'In the feeds Google may show an in-feed ad styled like the feed — a picture beside a short text — or a display ad, and an ad loads only when its place comes near the screen.',
       'None appear on the legal pages, on account, dashboard, messages, posting, sign-in or admin pages, or on a seller\'s storefront.',
@@ -87,7 +89,8 @@ describe('/advertising-policy — Google AdSense', () => {
       'Google sells these ads and verifies its advertisers under its own policies, and every Google ad carries Google\'s AdChoices mark',
       'competing classifieds sites, and Google\'s immigration-law ad category',
       'reviews ads in Google\'s Ad review center',
-      'Google\'s ads are shown to every visitor of the website, whatever they choose in the cookie settings — except where the visitor tapped “Remove ads” beside an ad (or ticked the cookie notice\'s earlier “No ads”), which opens Google\'s page for choosing eno.vn as a preferred source in Google Search',
+      'Google\'s ads are shown to every visitor of the website, whatever they choose in the cookie settings — except in a browser or app where the visitor tapped “Remove ads” beside an ad and Google confirmed that eno.vn was added to, or was already in, their Google favorites. The button opens Google\'s own confirmation; if the visitor closes it, does not sign in to Google, or Google does not accept the account, the ads stay on.',
+      'A “Remove ads” tap, or a “No ads” tick on the cookie notice, from before 3 December 2026 no longer counts, because Google never confirmed it.',
       'A visitor who has switched on Advertising, in answer to the notice that names Google AdSense, may see ads Google personalises with its cookies; everyone else sees non-personalised ads.',
       'Switching Advertising off makes the ads non-personalised from then on.',
       // The apps (the Quy chế's version 10): every user, always non-personalised, the identifiers named.
@@ -100,12 +103,14 @@ describe('/advertising-policy — Google AdSense', () => {
     const vi = section(await render('vi'), 'google-ads')
     for (const fact of [
       'hiển thị quảng cáo của Google AdSense trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng, qua Google Mobile Ads SDK của Google được tích hợp trong ứng dụng (WebView API for Ads của Google)',
-      'Ở chế độ xem lưới của bảng tin trang chủ, trang danh mục và kết quả tìm kiếm: một hàng sau trang đầu tiên gồm 12 thẻ, rồi từ trang tin đăng thứ ba, một thẻ quảng cáo rộng bằng hai thẻ tin đăng (rộng hết màn hình trên điện thoại) ở đầu mỗi nhóm 10 tin đăng, để giữa hai quảng cáo luôn có ít nhất 10 tin đăng.',
-      'Ở chế độ xem danh sách: một hàng sau mỗi 10 tin đăng.',
+      'Ở chế độ xem lưới của bảng tin trang chủ, trang danh mục và kết quả tìm kiếm: một hàng sau trang đầu tiên gồm 12 thẻ, rồi từ trang tin đăng thứ hai, một thẻ quảng cáo sau mỗi nhóm 6 tin đăng (chiếm trọn một hàng của lưới trên điện thoại và máy tính bảng, rộng bằng hai thẻ tin đăng trên màn hình rộng), để giữa hai quảng cáo luôn có ít nhất 6 tin đăng.',
+      'Ở chế độ xem danh sách: một hàng sau mỗi 6 tin đăng.',
+      'tối đa hai vị trí trên trang tin đăng (bên dưới tin đăng và sau mục “Tin tương tự”), trang chủ đề, trang giá theo mẫu sản phẩm và trang danh sách bài hướng dẫn; và một vị trí trên công cụ và trang tính toán, bài trợ giúp và trang trường học.',
       'quảng cáo chỉ được tải khi vị trí của quảng cáo đến gần màn hình',
       'Quảng cáo này không phải là tin đăng và không bao giờ làm thay đổi thứ tự của tin đăng.',
       'mỗi quảng cáo của Google đều có biểu tượng AdChoices của Google',
-      'Quảng cáo của Google được hiển thị cho mọi người truy cập website, bất kể lựa chọn trong phần cài đặt cookie — trừ khi người truy cập đã nhấn nút “Tắt quảng cáo” bên cạnh một quảng cáo (hoặc đã đánh dấu ô “Tắt quảng cáo” trước đây trên thông báo cookie)',
+      'Quảng cáo của Google được hiển thị cho mọi người truy cập website, bất kể lựa chọn trong phần cài đặt cookie — trừ trong trình duyệt hoặc ứng dụng nơi người truy cập đã nhấn nút “Tắt quảng cáo” bên cạnh một quảng cáo và Google đã xác nhận eno.vn được thêm vào, hoặc đã có sẵn trong, mục yêu thích của người đó trên Google.',
+      'trước ngày 3 tháng 12 năm 2026 không còn được tính, vì Google chưa từng xác nhận.',
       'Người truy cập đã bật Quảng cáo, theo thông báo có nêu tên Google AdSense, có thể thấy quảng cáo được Google cá nhân hóa bằng cookie của Google; mọi người khác thấy quảng cáo không được cá nhân hóa.',
       'Khi tắt Quảng cáo, quảng cáo từ đó trở đi không được cá nhân hóa.',
       'Trong ứng dụng eno.vn, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, quảng cáo của Google được hiển thị cho mọi người dùng và luôn không được cá nhân hóa',
@@ -122,6 +127,9 @@ describe('/advertising-policy — Google AdSense', () => {
     // ⛔ …and version 10's one row per page of 12 (the Quy chế's version 11 replaced it).
     expect(g).not.toContain('at the end of each page of 12 cards')
     expect(vi).not.toContain('ở cuối mỗi trang gồm 12 thẻ')
+    // ⛔ …and version 12's card per ten listings, one space per page, and the tap that removed ads by itself (version 13).
+    expect(g).not.toMatch(/10 listings|one space each|preferred source|whether or not they make that choice/)
+    expect(vi).not.toMatch(/10 tin đăng|nguồn ưu tiên|dù người đó có chọn hay không/)
   })
 
   it('keeps eno’s own ads as they were: one standard feed card, labelled "Ad" / "Quảng cáo"', async () => {

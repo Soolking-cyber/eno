@@ -333,7 +333,14 @@
 // paragraphs; and one job the team picks may go to every job-messages teacher living in Vietnam (JOB_DM_BROADCAST).
 // Live with the deploy, as the other job-messages changes. ⛔ If that deploy slips past 2026-12-02 ICT, re-date
 // this to the day it runs and retake the fingerprint.
-export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-02'
+// 2026-12-03 (owner: "also double the frequency of adds and make the remove ads button that will pop out nicely …", "if user clicks
+// button and goes back without signing in to google to prefer or is not in the list put ads back on for that user"): the AdSense
+// paragraph's exception — "Remove ads" turns Google's ads off only when Google confirms eno.vn is in the reader's favorites, what
+// Google sends back, the page /google-favorites, and earlier taps and ticks no longer count; "a few" left the ad places; the
+// device-storage rows name eno:noads, eno:fav-asked and eno:fav-code. It ships with the Quy chế's version 13, on its day
+// (REGULATIONS_AMENDMENT). ⛔ If that deploy slips past 2026-12-03 ICT, re-date both, and the "3 December 2026" the paragraph
+// prints, and retake the fingerprint. ⛔ The owner has NOT been asked about the timing: confirm before the deploy.
+export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-03'
 
 /**
  * ⛔ THE TEXT THAT DATE DATES — a fingerprint of /privacy as rendered (both editions, English and Vietnamese), checked
@@ -360,5 +367,6 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-02'
 // 2026-12-01: "Remove ads" beside every ad replaces the cookie notice's "No ads" tick (the AdSense paragraph's exception, the
 // "Small reminders" row, when news.google.com's code loads) — dated above, outside any amendment. Retaken here.
 // 2026-12-02 again (same day): "How long we keep your data" — removed listings' information one year, as text; transaction
-// records at least three — with the Quy chế's version 12, dated above. ⛔ Re-date both together if that deploy slips. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = 'a97fdcf702bd40da'
+// records at least three — with the Quy chế's version 12, dated above. ⛔ Re-date both together if that deploy slips. Retaken then.
+// 2026-12-03: more ad places and "Remove ads" on Google's word — with the Quy chế's version 13, dated above. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = 'cda1b1e5fdc353f3'

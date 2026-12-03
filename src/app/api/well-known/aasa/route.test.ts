@@ -47,6 +47,7 @@ describe('/.well-known/apple-app-site-association', () => {
       { '/': '/_*', exclude: true },
       { '/': '/classroom*', exclude: true },
       { '/': '/concierge*', exclude: true },
+      { '/': '/google-favorites*', exclude: true },
       { '/': '/*' },
     ])
   })

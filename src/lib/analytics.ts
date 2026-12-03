@@ -134,6 +134,11 @@ function viewContentBeacon(id: string, eventId: string): void {
   } catch { /* analytics must never break UX */ }
 }
 
+/** Google's answer to "Add eno.vn to favorites" (src/lib/preferred-source.ts): how many readers really added us. */
+export function trackGoogleFavorite(answer: string): void {
+  ga('google_favorite', { answer })
+}
+
 /** A buyer opens a listing detail page. GA4 view_item / Meta ViewContent. */
 export function trackViewListing(p: { id: string; title: string; price: number; currency: Currency; category: string }): void {
   ga('view_item', {

@@ -166,7 +166,7 @@ const RESERVED = new Set([
   ...MARKETPLACE_GUIDE_SLUGS,
   ...EXPAT_GUIDE_SLUGS,
   'jobs-vietnam-expats', 'motorbikes-for-sale-vietnam', 'moving-sales-vietnam',
-  'moving-to-vietnam', 'partners', 'services-for-expats-vietnam', 'unsubscribe',
+  'google-favorites', 'moving-to-vietnam', 'partners', 'services-for-expats-vietnam', 'unsubscribe',
   'vietnam-evisa', 'wholesale-green-coffee-vietnam',
   // The green-coffee price list (2026-11-30). Unclaimed when reserved (measured 2026-11-30: eno.vn/robusta-coffee-price-vietnam
   // and /robustacoffeepricevietnam both 404).

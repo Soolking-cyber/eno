@@ -248,8 +248,13 @@ function ArticleText({ lang, children }: { lang: ArticleLang | undefined; childr
   return lang ? <div lang={lang}>{children}</div> : <>{children}</>
 }
 
+/** Where an article's inline ads go: after its second, fifth and eighth section, never after its last unless it has only two. */
+export function articleAdSections(ids: readonly string[]): ReadonlySet<string> {
+  return new Set([1, 4, 7].filter((i) => i < ids.length - 1 || (i === 1 && ids.length === 2)).map((i) => ids[i]))
+}
+
 /** The prose column. Two of them only when `railAfter` puts the page-width rail between the sections. */
-function ArticleSections({ sections, className, adAfterId }: { sections: ArticleSection[]; className: string; adAfterId?: string }) {
+function ArticleSections({ sections, className, adAfter }: { sections: ArticleSection[]; className: string; adAfter: ReadonlySet<string> }) {
   return (
     <div className={`max-w-3xl space-y-10 ${className}`}>
       {sections.map((s) => (
@@ -260,9 +265,9 @@ function ArticleSections({ sections, className, adAfterId }: { sections: Article
             <h2 className="h-title mb-3 text-foreground">{s.title}</h2>
             {s.body}
           </section>
-          {/* ONE inline Google ad, after the article's second section — never between a heading
-              and its text (owner, 2026-11-29: "inline ad not annoying one"; src/lib/adsense.ts). */}
-          {s.id === adAfterId && <AdSenseSlot kind="inline" />}
+          {/* An inline Google ad after the second, fifth and eighth section (articleAdSections) — never between a heading
+              and its text (owner, 2026-11-29: "inline ad not annoying one"; 2026-12-03: "look for more creative places"). */}
+          {adAfter.has(s.id) && <AdSenseSlot kind="inline" />}
         </Fragment>
       ))}
     </div>
@@ -508,6 +513,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
 
   /** Four sections or more: the phone's "On this page" row and, from lg, the rail beside the article. */
   const hasToc = content.sections.length >= 4
+  const adAfter = articleAdSections(content.sections.map((s) => s.id))
   /**
    * The phone's "On this page" row (lg:hidden: from lg the rail beside the sections does this job). Built once, rendered in one
    * of two places below: straight under the lede when the article has a lede row, else above the first section.
@@ -621,8 +627,8 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
               floated ~450px from the 60ch prose and ~280px from a vehicle hub's grid; it now sits 48px off the column it indexes.
               2026-11-07 audit: the grid opens right under the lede, so the rail stands beside the Key points (or the CTA), where the
               phone's row sits, not a screen lower beside the first section (judges: the teach pages and the VinFast guide). From xl
-              it is 17rem, 64px off the column: fewer entries wrap, and less of a wide screen stands empty. Below lg nothing moves. */}
-          <div className={hasToc ? 'lg:grid lg:grid-cols-[minmax(0,48rem)_15rem] lg:justify-start lg:gap-x-12 xl:grid-cols-[minmax(0,48rem)_17rem] xl:gap-x-16' : undefined}>
+              it is 18.75rem (the 300px of the ad at its foot), 64px off the column: fewer entries wrap, and less of a wide screen stands empty. Below lg nothing moves. */}
+          <div className={hasToc ? 'lg:grid lg:grid-cols-[minmax(0,48rem)_15rem] lg:justify-start lg:gap-x-12 xl:grid-cols-[minmax(0,48rem)_18.75rem] xl:gap-x-16' : undefined}>
             <div className="min-w-0">
               {content.ledeRow}
               {content.cta && <ArticleCta cta={content.cta} className="mt-6" />}
@@ -637,12 +643,17 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
               )}
 
               {content.ledeRow ? null : phoneToc}
-              <ArticleSections sections={leadSections} className="mt-10" adAfterId={content.sections[1]?.id} />
+              <ArticleSections sections={leadSections} className="mt-10" adAfter={adAfter} />
             </div>
             {hasToc && (
               // Level with the first block beside it: a lede row, the CTA and the disclosure open 24px down, the first section 40px.
               // Scrolls on its own when a guide's question sub-headings make it taller than the screen (lg:max-h…): every entry stays reachable. The
               // 8px padding (and -mx-2 to keep its place) holds the list's own -mx-2 rows inside the scroll box: no clipped wash, no sideways scroll.
+              // The column is two parts: the contents, which stick beside the text, and at its foot a 300×600 Google ad on a wide screen
+              // (owner, 2026-12-03: "look for more creative places to place ads"), beside the article's last screens. ⛔ Never sticky:
+              // Google bans floating ads. A long article only, so the column never outgrows the text.
+              <div className="hidden lg:flex lg:flex-col">
+              <div className="flex-1">
               <nav aria-label={chrome.onThisPage} className={`hidden self-start lg:sticky lg:top-24 lg:block lg:-mx-2 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:overflow-x-hidden lg:px-2 ${content.ledeRow || content.cta || content.disclosure ? 'lg:mt-6' : 'lg:mt-10'}`}>
                 <p className="eyebrow mb-2 text-ink-4">{chrome.onThisPage}</p>
                 {/* 2026-11-07 audit: ContentPage's rail rows (px-2, a wash under the pointer), the list pulled out 8px so the labels keep
@@ -664,6 +675,9 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
                   ))}
                 </ul>
               </nav>
+              </div>
+              {content.sections.length >= 6 && !content.railAfter && <AdSenseSlot kind="side" className="mt-12 hidden xl:flex" />}
+              </div>
             )}
           </div>
         </ArticleText>
@@ -678,7 +692,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
         {rail && <SeoListingRail {...rail} lang={textLang === 'en' || textLang === 'vi' ? textLang : undefined} className="mt-14" heading="h-title" />}
 
         <ArticleText lang={textLang}>
-          {restSections.length > 0 && <ArticleSections sections={restSections} className="mt-14" adAfterId={content.sections[1]?.id} />}
+          {restSections.length > 0 && <ArticleSections sections={restSections} className="mt-14" adAfter={adAfter} />}
 
           {content.afterSections}
 

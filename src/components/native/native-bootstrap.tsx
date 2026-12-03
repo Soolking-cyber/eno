@@ -698,6 +698,12 @@ export function NativeBootstrap() {
           window.location.assign(authPath)
           return
         }
+        // "Back to the eno app" on /google-favorites, after Google's yes (src/lib/preferred-source.ts): the page under it is the reader's own.
+        if (url.startsWith('enovn://favorite-added')) {
+          void import('@capacitor/browser').then(({ Browser }) => Browser.close().catch(() => {}))
+          void import('@/lib/preferred-source').then((m) => m.favoriteFromDeepLink(url))
+          return
+        }
         routeDeepLink(url)
       }
       adopt(await App.addListener('appUrlOpen', ({ url }) => dispatch(url)))

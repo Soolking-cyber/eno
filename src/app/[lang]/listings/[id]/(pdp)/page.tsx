@@ -687,6 +687,8 @@ export default async function ListingPage({ params }: Props) {
   const roleHeading = isJob ? roleOnlyHeading({ title: listing.title, titleVi: listing.titleVi, i18n: i18n[listing.title], employer: listing.attributes?.employer, storefront: listing.seller.name }) : null
   // Translated into all the site's languages: a reader of the newest twelve may be shown a saved row (listing-content.tsx).
   const fresh = inEveryLanguage(rawListing.createdAt.getTime(), rawListing.sellerId)
+  /** Google's ads on this page (the two places below say why not). */
+  const googleAds = rawListing.seller.officialPartner !== true && !(LICENCE_CHECK_SUBCATEGORIES as readonly string[]).includes(rawListing.subcategorySlug ?? '')
   const h1Text = roleHeading ?? { title: listing.title, titleVi: listing.titleVi, i18n: i18n[listing.title] ?? null }
   // The apply-by day's year (JobApplyLine), decided from the DATA, never the clock (the page is ISR-cached for 30 days): only
   // when the posting's own day is in another year, so a job posted in December that closes on 5 January says "5 Jan 2027".
@@ -2339,11 +2341,12 @@ export default async function ListingPage({ params }: Props) {
             employer does not repeat it (`hideEmployerNamed`, per card — a job board's rail keeps every other employer). */}
         <SameSellerShelf listings={moreFromSeller} sellerHref={sellerHref} sellerName={listing.seller.name} phoneGrid={goodsSheet} sectionClassName={goodsSheet ? GOODS_SHELF_GAP : isJob ? JOB_SHELF_GAP : undefined} hideEmployerNamed={isJob ? listing.seller.name : undefined} />
 
-        {/* ONE inline Google ad (owner, 2026-11-29: "you can put in all pages"; src/lib/adsense.ts), below the listing and its
-            seller's own row, above the broader shelf. ⛔ NEVER ON AN OFFICIAL PARTNER'S LISTING: a signed partner's page must not
+        {/* An inline Google ad (owner, 2026-11-29: "you can put in all pages"; src/lib/adsense.ts), below the listing and its
+            seller's own row, above the broader shelf — and a second after that shelf, only when it has cards (RelatedListings
+            `after`; owner, 2026-12-03), so two ads never touch. ⛔ NEVER ON AN OFFICIAL PARTNER'S LISTING: a signed partner's page must not
             carry a Google ad that may be a rival shop's. ⛔ NOR ON e-VISA OR LEGAL & PERMITS (LICENCE_CHECK_SUBCATEGORIES): a visa ad
             beside a licence-checked listing would bypass that check (commit gate 2026-11-29). */}
-        {rawListing.seller.officialPartner !== true && !(LICENCE_CHECK_SUBCATEGORIES as readonly string[]).includes(rawListing.subcategorySlug ?? '') && <AdSenseSlot kind="inline" className="mt-10" />}
+        {googleAds && <AdSenseSlot kind="inline" className="mt-10" />}
 
         {/* More like this — same-category listings (client-fetched, ISR-safe). Without the seller's own
             rows whenever the seller rail above is showing (it needs two), so the two never repeat a card. */}
@@ -2355,6 +2358,7 @@ export default async function ListingPage({ params }: Props) {
           excludeSellerId={moreFromSeller.length >= 2 ? listing.sellerId : undefined}
           phoneGrid={goodsSheet}
           sectionClassName={isJob ? JOB_SHELF_GAP : undefined}
+          after={googleAds ? <AdSenseSlot kind="inline" className="mt-10" /> : undefined}
         />
 
         {/* The buyer's own recently-viewed trail (excludes this listing). mt-12 matches the

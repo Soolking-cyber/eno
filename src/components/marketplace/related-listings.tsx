@@ -21,7 +21,7 @@ const PHONE_GRID_CAP = 6
  *  (IO-gated) so this below-fold call never competes with the gallery LCP image for bandwidth.
  *  Uses the STANDARD grid-matched card size (2/3/4 per view, like the home rails +
  *  "Recently viewed") so all rails read as one family. */
-export function RelatedListings({ listingId, categorySlug, subcategorySlug, brandSlug, model, excludeSellerId, variant = 'pdp', phoneGrid = false, sectionClassName: sectionClassNameProp }: {
+export function RelatedListings({ listingId, categorySlug, subcategorySlug, brandSlug, model, excludeSellerId, variant = 'pdp', phoneGrid = false, sectionClassName: sectionClassNameProp, after }: {
   listingId: string; categorySlug: string; subcategorySlug?: string | null; brandSlug?: string | null
   /** The catalogue model ("A6c"). Read by the 'gone' variant only, whose first pass is brand + model. */
   model?: string | null
@@ -44,6 +44,8 @@ export function RelatedListings({ listingId, categorySlug, subcategorySlug, bran
   phoneGrid?: boolean
   /** The PDP section's own top gap, when the page sets it (a linked job: `mt-8 md:mt-12`, owner-approved 2026-11-14, cook r06 jobs). */
   sectionClassName?: string
+  /** Drawn after the shelf, only when the shelf has cards (the listing page's second ad place: never beside the first). */
+  after?: React.ReactNode
 }) {
   const router = useRouter()
   const { tr, lang } = useLanguage()
@@ -217,8 +219,9 @@ export function RelatedListings({ listingId, categorySlug, subcategorySlug, bran
   if (!items || items.length === 0) return <div ref={ref} aria-hidden="true" className="absolute h-0 w-0" />
 
   return (
-    // Shelf's SECTION_TITLE already carries the app-wide text-lg font-semibold header tier;
-    // the See-all into the category page gives every PDP shelf the same header + See-all shape.
+    <>
+    {/* Shelf's SECTION_TITLE already carries the app-wide text-lg font-semibold header tier;
+        the See-all into the category page gives every PDP shelf the same header + See-all shape. */}
     <Shelf
       title={title}
       seeAllHref={seeAllHref}
@@ -234,5 +237,7 @@ export function RelatedListings({ listingId, categorySlug, subcategorySlug, bran
         </div>
       ))}
     </Shelf>
+    {after}
+    </>
   )
 }

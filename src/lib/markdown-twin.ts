@@ -24,7 +24,7 @@
  */
 export const TWIN_DENY: ReadonlySet<string> = new Set([
   'account', 'account-deletion', 'admin', 'api', 'app', 'ask', 'auth', 'brands', 'c', 'classroom', 'concierge', 'dashboard',
-  'disputes', 'dispute', 'forum', 'listing-images', 'md', 'messages', 'oauth', 'og', 'onboard', 'post', 'reports',
+  'disputes', 'dispute', 'forum', 'google-favorites', 'listing-images', 'md', 'messages', 'oauth', 'og', 'onboard', 'post', 'reports',
   'saved', 'search', 'signin', 'signup', 'sitemaps', 'teacher', 'teachers', 'unsubscribe', '_next',
 ])
 

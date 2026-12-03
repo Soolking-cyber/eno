@@ -13,6 +13,7 @@
 // ⚠️ Both editions. This is not visa/itinerary-gated.
 
 import { RANK } from '@/lib/ranking-formula'
+import { REGULATIONS_AMENDMENT } from '@/lib/compliance/legal-amendment'
 
 /** A disclosed ranking factor: what it is, how much it counts, and what it actually measures. */
 export type RankingFactor = {
@@ -116,11 +117,13 @@ export const FEATURED_BOOST_PCT = Math.round(RANK.FEATURED_BOOST * 100)
  * Android 1.0.6, always non-personalised there), on the same record and day.
  * ⛔ AND KEPT FOR THE QUY CHẾ'S VERSION 11 (2026-11-30, the same day once more — owner: "… no more than 1 ad per 10 products
  * scrolled"): its deploy changes this page again ("Ads and commission": the feeds' native ad placements), on the same record.
+ * (A literal 2026-11-30 while version 12 — Articles 4 and 13, retention, 2026-12-02 — held the record: it changed nothing here.)
+ * ⛔ AND TIED AGAIN FOR THE QUY CHẾ'S VERSION 13 (2026-12-03 — owner: "also double the frequency of adds", "look for more creative
+ * places to place ads"): its deploy changes this page ("Ads and commission": the places of Google's ads, and “Remove ads”).
  * ⚠️ THE TIE IS FOR THESE CHANGES ONLY. The next change to this page that ships WITHOUT a Quy chế amendment replaces it with
  * its own literal deploy day; a later Quy chế amendment that does not change this page must not move it either — before
- * that amendment re-uses REGULATIONS_AMENDMENT, type version 11's real publication day here (legal-copy.test.tsx holds the
- * tie only while REGULATIONS_VERSION is '11').
- * ✅ DONE 2026-12-02: version 12 (Articles 4 and 13, retention) re-used the record and changes nothing here — a literal below.
+ * that amendment re-uses REGULATIONS_AMENDMENT, type version 13's real publication day here (legal-copy.test.tsx holds the
+ * tie only while REGULATIONS_VERSION is '13').
  * (Before: 29/10/2026, the Quy chế's version 4 — the home page's in-app rule, src/lib/in-app-listing.ts — a literal through
  * versions 5, 6 and 7, which did not change this page.)
  *
@@ -131,4 +134,4 @@ export const FEATURED_BOOST_PCT = Math.round(RANK.FEATURED_BOOST * 100)
  * ⚠️ Typed, never read from the clock: the page prerenders (revalidate 3600), and a build-time date
  * would move with every rebuild.
  */
-export const RANKING_DISCLOSURE_UPDATED: string = '2026-11-30' // the Quy chế's versions 8 to 11 — a literal since version 12, which does not change this page
+export const RANKING_DISCLOSURE_UPDATED: string = REGULATIONS_AMENDMENT.published // the Quy chế's version 13 — see above

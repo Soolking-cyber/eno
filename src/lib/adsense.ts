@@ -118,51 +118,48 @@ export function copyRecordNamesAds(raw: string | null | undefined, answerTs: num
   return m[2] >= ADSENSE_COPY_VERSION && m[2] <= currentCopyVersion
 }
 
-/** Grid cells in one in-feed block: a two-cell ad card, then NATIVE_BLOCK_PRODUCTS products. */
-export const NATIVE_BLOCK_CELLS = 12
-/** Products after each ad card: the owner's "no more than 1 ad per 10 products scrolled". */
-export const NATIVE_BLOCK_PRODUCTS = 10
+/** Products before each ad card in the grid (owner, 2026-12-03: "double the frequency of adds"; it was one per ten). */
+export const NATIVE_BLOCK_PRODUCTS = 6
 
 export interface FeedNativeLayout {
   /** How many of the products to draw, from the first: the rest wait for the next page (E-ORPHAN). */
   drawn: number
-  /** The product indices an ad card is drawn right BEFORE — block k's card precedes product `start + 10k`. */
-  adsBefore: number[]
-  /** The grid cells the drawn products and ad cards take: a product is one cell, an ad card two. */
-  cells: number
+  /** The product indices an ad card is drawn right AFTER — block k's card follows product `start + 6k + 5`. */
+  adsAfter: number[]
 }
 
 /**
- * ⛔ WHERE THE GRID DRAWS ITS AD CARDS, AND WHICH PRODUCTS WAIT (owner, 2026-11-30; listings-explorer.tsx). A pure helper so
- * the arithmetic is pinned by tests rather than re-derived in the landmine file.
+ * ⛔ WHERE THE GRID DRAWS ITS AD CARDS, AND WHICH PRODUCTS WAIT (owner, 2026-11-30; twice as often since 2026-12-03;
+ * listings-explorer.tsx). A pure helper so the arithmetic is pinned by tests rather than re-derived in the landmine file.
  *
  * `count` is the products the grid has (after its own page-one rule), `hasMore` whether more pages will come, `start` the index
- * of the first product of page three (the explorer's `shelfAfter + 1 + FIRST_PAGE_SIZE`: 24, or 23 when a creative ad takes
- * a cell of page one). Everything before `start` is drawn as the grid always drew it: page one, the full-width rows after it
- * (the teacher shelf, the guest row, Google's native ROW), then page two's twelve products — so the cells before `start`
- * fill complete rows at 2, 3 and 4 columns. From `start` the grid is blocks of NATIVE_BLOCK_CELLS (12) cells: one ad card
- * two cells wide (the whole row of a two-column phone grid), then ten products. Twelve divides 2, 3 and 4, so every block
- * starts a row and every row is full at every width.
- *   · ⛔ WHILE `hasMore`, ONLY COMPLETE BLOCKS ARE DRAWN: the products past the last complete block wait for the next page
- *     (pages bring twelve, a block takes ten), so the grid never ends on a half row while the next page's reserved cells
- *     append below it.
- *   · AT THE END OF THE FEED everything is drawn; a last, partial run of products gets no ad card of its own — an ad card
- *     only ever precedes ten products, so the feed never shows more than one Google ad per ten products.
- * Spacing: the full-width row after page one precedes page two's twelve products, and each card ten, so there are always at
- * least ten products between two of Google's ads.
+ * of page two's first product (the explorer's `shelfAfter + 1`: 12, or 11 when a creative ad takes a cell of page one).
+ * Everything before `start` is drawn as the grid always drew it: page one, then the full-width rows after it (the teacher shelf,
+ * the guest row, Google's native ROW). From `start` the grid is blocks of six products and then one ad card, so the card never
+ * stands next to that row. The card is the whole row of a two- or three-column grid and two cells of a four-column one
+ * (listings-explorer.tsx AD_CARD_SPAN), so a block is 8, 9 or 8 cells: complete rows at every width.
+ * ⛔ SIX, NOT FIVE: on a phone five products leave a half row, and four would make the page about a third ads — Chrome stops
+ * showing ANY ad on a site whose phone pages are over 30 % ads (Better Ads Standards). Six is three rows: about 23 %.
+ *   · ⛔ WHILE `hasMore`, ONLY COMPLETE BLOCKS ARE DRAWN: the products past the last complete block wait for the next page. A page
+ *     brings twelve — two blocks — so only page one's thirteenth row ever waits.
+ *   · AT THE END OF THE FEED everything is drawn; a last, partial run of products gets no ad card.
  */
 export function feedNativeLayout(count: number, hasMore: boolean, start: number): FeedNativeLayout {
   const n = Math.max(0, Math.floor(count))
-  if (n <= start) return { drawn: n, adsBefore: [], cells: n }
+  if (n <= start) return { drawn: n, adsAfter: [] }
   const blocks = Math.floor((n - start) / NATIVE_BLOCK_PRODUCTS)
-  const drawn = hasMore ? start + blocks * NATIVE_BLOCK_PRODUCTS : n
-  const adsBefore = Array.from({ length: blocks }, (_, k) => start + k * NATIVE_BLOCK_PRODUCTS)
-  return { drawn, adsBefore, cells: drawn + 2 * blocks }
+  return {
+    drawn: hasMore ? start + blocks * NATIVE_BLOCK_PRODUCTS : n,
+    adsAfter: Array.from({ length: blocks }, (_, k) => start + (k + 1) * NATIVE_BLOCK_PRODUCTS - 1),
+  }
 }
 
-/** The list view: a native row after every NATIVE_BLOCK_PRODUCTS rows (after rows 10, 20, 30…) — its number, or null. */
+/** Rows of the list view before each native row (owner, 2026-12-03; it was ten). */
+export const LIST_BLOCK_ROWS = 6
+
+/** The list view: a native row after every LIST_BLOCK_ROWS rows (after rows 6, 12, 18… — even, so the two-column desktop list has no half row) — its number, or null. */
 export function listAdAfter(index: number): number | null {
-  return (index + 1) % NATIVE_BLOCK_PRODUCTS === 0 ? (index + 1) / NATIVE_BLOCK_PRODUCTS - 1 : null
+  return (index + 1) % LIST_BLOCK_ROWS === 0 ? (index + 1) / LIST_BLOCK_ROWS - 1 : null
 }
 
 /**
@@ -209,61 +206,72 @@ export function adsReaskDue(answerTs: number | null, record: string | null | und
 export const ADSENSE_COOKIES = ['__gads', '__gpi', '__eoi'] as const
 
 /**
- * ⛔ "REMOVE ADS" — A BUTTON ON EVERY AD'S LABEL LINE (owner, 2026-12-01: "the tick in cookie that removes ad, remove from cookie
- * and put next to every adsense ad and mobi ads in apps as a button that says remove ads — prefer eno.vn on Google";
- * adsense-slot.tsx LabelRow). It replaced the cookie card's "No ads" tick (2026-11-30, aa97a19f7), and the device's choice is
- * the same one, so a tick already given still counts. One tap turns Google's ads off in this browser or app — the website and,
- * through the same slots, the apps' WebView API for Ads ("AdMob") — and opens Google's preferred-source flow for eno.vn
- * (Google's own deeplink, developers.google.com/search/docs/appearance/preferred-sources; eno.vn is listed there).
- * ⚠️ NOT the whole phone: localStorage is per origin and per engine, so a tap in Safari leaves the app's ads, and the reverse.
- * ⚠️ AN HONOUR SYSTEM: Google reports nothing back (no callback or API says whether the reader chose eno.vn), so the tap itself
- * removes the ads. Kept in localStorage until the site's data is cleared (/privacy, "Small reminders"); only the tap's own
- * "Undo" toast brings them back (restoreAds). The pre-paint head script (NO_ADS_HEAD_JS) puts `no-ads` on <html>, and
- * globals.css hides every slot before the first frame.
+ * ⛔ "REMOVE ADS" — A BUTTON ON EVERY AD'S LABEL LINE (owner, 2026-12-01; adsense-slot.tsx LabelRow). ⛔ SINCE 2026-12-03 THE ADS GO
+ * ONLY WHEN GOOGLE CONFIRMS THE READER ADDED eno.vn TO THEIR FAVORITES (src/lib/preferred-source.ts; owner: "put ads back on for that
+ * user"): the stored value is '2'. A '1' — a tap or a cookie-card tick of 11-30 to 12-03, which nobody confirmed — no longer
+ * counts, so those readers see ads again until they add eno.vn.
+ * ⚠️ NOT the whole phone: localStorage is per origin and per engine, so a yes in Safari leaves the app's ads, and the reverse.
+ * Kept until the site's data is cleared (/privacy, "Small reminders"). The pre-paint head script (NO_ADS_HEAD_JS) puts `no-ads`
+ * on <html>, and globals.css hides every slot before the first frame.
  */
 export const NO_ADS_KEY = 'eno:noads'
-/** Fired on this page when the reader removes ads (the feed drops its ad cards at once: adsense-slot.tsx useGoogleAdCells). */
+const NO_ADS_CONFIRMED = '2'
+/** Fired on this page when the ads go (the feed drops its ad cards at once: adsense-slot.tsx useGoogleAdCells). */
 export const NO_ADS_EVENT = 'eno:noads'
-/** Google's deeplink to choose eno.vn as a preferred source. */
-export const PREFERRED_SOURCE_URL = 'https://www.google.com/preferences/source?q=eno.vn'
 /** The head script's part: `no-ads` on <html> before the first paint, so no slot ever shows its reserved box. */
-export const NO_ADS_HEAD_JS = `try{if(localStorage.getItem('${NO_ADS_KEY}')==='1')document.documentElement.classList.add('no-ads')}catch(e){}`
+export const NO_ADS_HEAD_JS = `try{if(localStorage.getItem('${NO_ADS_KEY}')==='${NO_ADS_CONFIRMED}')document.documentElement.classList.add('no-ads')}catch(e){}`
 
-/**
- * This PAGE's answer: read once (from the head script's class, then storage), then changed only by a tap on "Remove ads"
- * or its Undo (removeAds / restoreAds fire NO_ADS_EVENT, and every slot and the feed's cells follow it at once, both ways).
- * It also holds where storage is blocked.
- */
+/** This PAGE's answer: read once, then changed only by removeAds. It also holds where storage is blocked. */
 let pageNoAds: boolean | null = null
 
 /** The stored choice (this browser or app only: localStorage is per origin and engine). */
 export function adsRemovedStored(): boolean {
-  try { return localStorage.getItem(NO_ADS_KEY) === '1' } catch { return false }
+  try { return localStorage.getItem(NO_ADS_KEY) === NO_ADS_CONFIRMED } catch { return false }
 }
 
-/** Does THIS page show no Google ads? (Steady for the page's life once read, except that "Remove ads" turns it on.) */
+/** Does THIS page show no Google ads? (Steady for the page's life once read, except that a yes turns it on.) */
 export function adsRemoved(): boolean {
-  // Seeded from what the head script drew (`no-ads` on <html>, before any slot): the page never asks Google into a slot its CSS
-  // hides, even if the site's data was cleared in another tab before this read (commit gate, 2026-11-30).
-  if (pageNoAds === null) pageNoAds = document.documentElement.classList.contains('no-ads') || adsRemovedStored()
+  if (pageNoAds === null) {
+    pageNoAds = adsRemovedStored()
+    // <html> says the same (a page cached before 2026-12-03 reads the old value): never an ad into a slot its CSS hides.
+    document.documentElement.classList.toggle('no-ads', pageNoAds)
+  }
   return pageNoAds
-}
-
-/** Undo a "Remove ads" tap made by mistake (its toast's Undo, adsense-slot.tsx), at once: the slots that waited ask Google when
- *  near, and the feed redraws its cells. */
-export function restoreAds(): void {
-  pageNoAds = false
-  try { localStorage.removeItem(NO_ADS_KEY) } catch { /* blocked storage: nothing was kept */ }
-  document.documentElement.classList.remove('no-ads')
-  window.dispatchEvent(new Event(NO_ADS_EVENT))
 }
 
 /** Remove Google's ads on this device, at once on this page too. */
 export function removeAds(): void {
+  try { localStorage.setItem(NO_ADS_KEY, NO_ADS_CONFIRMED) } catch { /* blocked storage: this page only */ }
+  hideAds()
+}
+
+/**
+ * Every ad on this page goes. ⛔ THE READER'S PLACE STAYS: the answer arrives seconds after the tap, so ads above the reader
+ * collapse without a gesture, and Safari has no scroll anchoring. The text at the middle of the screen is put back where it was.
+ */
+function hideAds(): void {
+  const el = typeof document.elementFromPoint === 'function' ? document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2) : null
+  const anchor = el?.closest('[data-adsense-slot]') ? null : el
+  const top = anchor?.getBoundingClientRect().top ?? 0
   pageNoAds = true
-  try { localStorage.setItem(NO_ADS_KEY, '1') } catch { /* blocked storage: this page only */ }
   document.documentElement.classList.add('no-ads')
   window.dispatchEvent(new Event(NO_ADS_EVENT))
+  requestAnimationFrame(() => {
+    if (!anchor?.isConnected) return
+    const moved = anchor.getBoundingClientRect().top - top
+    if (Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: 'instant' })
+  })
+}
+
+/** The yes may come in another tab (/google-favorites) or while this page slept in the back cache: this tab follows it. */
+export function watchNoAds(): () => void {
+  const read = () => { if (!adsRemoved() && adsRemovedStored()) hideAds() }
+  window.addEventListener('storage', read)
+  window.addEventListener('pageshow', read)
+  return () => {
+    window.removeEventListener('storage', read)
+    window.removeEventListener('pageshow', read)
+  }
 }
 
 /**

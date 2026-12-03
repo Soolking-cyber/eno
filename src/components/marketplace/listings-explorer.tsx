@@ -482,9 +482,9 @@ const FacetBar = dynamic(() => import('./facet-bar').then((m) => m.FacetBar), { 
  *  "Near you" path deliberately pulls a broader set — it distance-filters client-side —
  *  and is the one caller that overrides it. */
 const FIRST_PAGE_SIZE = 12
-/** Where a native ad card sits in the grid: two cells from `sm`, the whole row of a phone grid (two columns, or the rentals
- *  feed's one). Its placeholder in the next page's reserve carries the same classes (`gridPending`). */
-const AD_CARD_SPAN = 'col-span-full sm:col-span-2'
+/** Where a native ad card sits in the grid: the whole row of a two- or three-column grid (and of the rentals phone feed's one),
+ *  two cells of the four-column one. Its placeholder in the next page's reserve carries the same classes (`gridPending`). */
+const AD_CARD_SPAN = 'col-span-full lg:col-span-2'
 /** A search the e-Visa or Legal & permits aisles answer: no Google ad on it (`feedGoogleAds`). */
 // Residence cards, passports and TRC (commit gate 2026-11-30): those searches surface Legal & permits rows too.
 const VISA_QUERY_RE = /visa|thị thực|thi thuc|nhập cảnh|nhap canh|thường trú|thuong tru|immigra|permit|giấy phép|giay phep|luật|luat|lawyer|legal|\blaws?\b|pháp lý|phap ly|di trú|di tru|công chứng|cong chung|notar|\btrc\b|tạm trú|tam tru|residence|hộ chiếu|ho chieu|passport/i
@@ -1318,9 +1318,9 @@ export function ListingsExplorer({
    * products scrolled" → a 2-card-wide native ad card; src/lib/adsense.ts). Google's in-feed units, in the marketplace's home,
    * category and search feeds only:
    *   · the GRID: page one as it was, then one full-width native ROW after it (at `shelfAfter`, where the display row of
-   *     2026-11-29 stood), then from the first product of page three blocks of twelve cells — a native CARD two cells wide,
-   *     then ten products (`nativeLayout` below, feedNativeLayout's contract);
-   *   · the LIST: a native row after every ten rows;
+   *     2026-11-29 stood), then from page two blocks of six products and a native CARD (`nativeLayout` below, feedNativeLayout's
+   *     contract; owner, 2026-12-03: "double the frequency of adds" — it was one card per ten products from page three);
+   *   · the LIST: a native row after every six rows (even: two columns from `lg`);
    *   · never the map or the video view, nor a storefront.
    *   ⛔ A ROW carries a fixed-size display banner, a CARD the in-feed unit (adsense-slot.tsx; owner's screenshots 2026-11-30:
    *     the in-feed ad clipped in a row's box).
@@ -3986,13 +3986,12 @@ export function ListingsExplorer({
   const pageRows = page === 1 && hasMore && drawnRows.length > shelfAfter + 1 && drawnRows.length <= FIRST_PAGE_SIZE + 1 ? drawnRows.slice(0, shelfAfter + 1) : drawnRows
   /**
    * ⛔ GOOGLE'S AD CARDS, AND THE PRODUCTS THAT WAIT FOR THEM (owner, 2026-11-30; `gridGoogleAds` above). From the first product
-   * of page three (`nativeStart`: page one's cells and page two's twelve products before it fill complete rows) the grid is
-   * blocks of twelve cells, a two-cell native card then ten products — src/lib/adsense.ts feedNativeLayout, whose tests pin
-   * the arithmetic. ⛔ E-ORPHAN: while more pages are coming only complete blocks are drawn, and the products past the last one
-   * wait for the next page (a page brings twelve, a block takes ten); the end of a feed draws every product. Without Google's
-   * ads here (`gridGoogleAds` false) the grid is exactly `pageRows`, as before.
+   * of page two (`nativeStart`: page one's cells before it fill complete rows) the grid is blocks of six products and a native
+   * card — src/lib/adsense.ts feedNativeLayout, whose tests pin the arithmetic. ⛔ E-ORPHAN: while more pages are coming only
+   * complete blocks are drawn, and the products past the last one wait for the next page (a page brings twelve — two blocks);
+   * the end of a feed draws every product. Without Google's ads here (`gridGoogleAds` false) the grid is exactly `pageRows`.
    */
-  const nativeStart = shelfAfter + 1 + FIRST_PAGE_SIZE
+  const nativeStart = shelfAfter + 1
   const nativeLayout = gridGoogleAds ? feedNativeLayout(pageRows.length, hasMore, nativeStart) : null
   const gridRows = nativeLayout && nativeLayout.drawn < pageRows.length ? pageRows.slice(0, nativeLayout.drawn) : pageRows
   // The cells the first live answer changed (seedSwapRef): before the frame paints, so the new card never shows bare. Cleared
@@ -4024,8 +4023,8 @@ export function ListingsExplorer({
     const t = setTimeout(() => setCellFades(null), CROSSFADE_PHOTO_WAIT_MS + CROSSFADE_MS + 1000)
     return () => clearTimeout(t)
   }, [cellFades])
-  /** The ad card drawn before the product at an index: its block's number. */
-  const adCardBlock = new Map((nativeLayout?.adsBefore ?? []).map((at, block) => [at, block]))
+  /** The ad card drawn after the product at an index: its block's number. */
+  const adCardBlock = new Map((nativeLayout?.adsAfter ?? []).map((at, block) => [at, block]))
   /**
    * ⛔ THE NEXT ROWS ARE RESERVED IN THE GRID THE MOMENT THEY ARE ASKED FOR — as skeleton cells in the
    * SAME grid, so a page that is on its way already has its height.
@@ -4071,7 +4070,7 @@ export function ListingsExplorer({
   /**
    * The grid's reserve, item by item: `cell` a product's placeholder, `ad` an ad card's. While Google's ad cards are in the grid
    * it is what the rows on their way WILL draw once laid out by feedNativeLayout — the held products, the next page's rows and
-   * the ad cards that complete their blocks, each card at its block's start — not the bare row count. ⛔ AN AD CARD IS RESERVED
+   * the ad cards that complete their blocks, each card at its block's end — not the bare row count. ⛔ AN AD CARD IS RESERVED
    * AS ONE PLACEHOLDER OF THE CARD'S OWN SIZE (AD_CARD_SPAN + NATIVE_CARD_SLOT, commit gate 2026-11-30), never as two product
    * cells: in the rentals feed's one-column phone grid two cells were two tall square rental placeholders (~900px) for a card
    * of max(278px, 50vw + 65px). Whole blocks while more will come, so the reserve still appends after complete rows at 2, 3
@@ -4083,11 +4082,11 @@ export function ListingsExplorer({
     const lagging = shownListings.length > gridListings.length
     const moreAfter = lagging ? hasMore : hasMore && listings.length + pendingRows < totalCount
     const after = feedNativeLayout(pageRows.length + pendingRows, moreAfter, nativeStart)
-    const adAt = new Set(after.adsBefore)
+    const adAt = new Set(after.adsAfter)
     const items: Array<'cell' | 'ad'> = []
     for (let i = nativeLayout.drawn; i < after.drawn; i++) {
-      if (adAt.has(i)) items.push('ad')
       items.push('cell')
+      if (adAt.has(i)) items.push('ad')
     }
     return items
   })()
@@ -6304,15 +6303,12 @@ export function ListingsExplorer({
                 <FrozenUntilNear data-feed-restoring={restoring || undefined} className={cn('feed-grid', rentalsWide ? LISTING_GRID_WIDE : LISTING_GRID, rentalsWide ? 'max-sm:[&>.col-span-full]:px-3' : (goodsGrid || sellerId) ? 'max-sm:[&>.col-span-full:not([data-capture-panel])]:px-3' : 'max-sm:[&>.col-span-full]:px-3', goodsGrid && 'max-sm:gap-y-10')} frozenWhen={freezeGrid && showHomeLanes ? PHONE_MEDIA : NEVER_MEDIA}>
                   {/* The creative ad: one sibling BEFORE the rows, never one of them (see `showAdCreative`). */}
                   {showAdCreative && <AdCreativeCard ad={adCreative!} />}
-                  {/* ⛔ flatMap, so each Google ad — the native card before a block's first product (`adCardBlock`), the native row
+                  {/* ⛔ flatMap, so each Google ad — the native card after a block's last product (`adCardBlock`), the native row
                       after page one (feedAdRow) — is its OWN keyed sibling, never inside a row's Fragment, whose key changes with
                       the card at that index: a re-keyed <ins> is a new ad request without a user action
-                      (src/components/marketplace/adsense-slot.tsx). The card is two cells from `sm` and the whole row of a phone
-                      grid (two columns, or the one of the rentals feed); every block starts a row (feedNativeLayout). */}
+                      (src/components/marketplace/adsense-slot.tsx). The card's span is AD_CARD_SPAN; every block fills its rows
+                      (feedNativeLayout). */}
                   {gridRows.flatMap((l, index) => [
-                    adCardBlock.has(index)
-                      ? <AdSenseSlot key={`adsense-card:${gridRun.generation}:${adCardBlock.get(index)}`} kind="native" shape="card" className={AD_CARD_SPAN} />
-                      : null,
                     <Fragment key={`${gridRun.generation}:${l.id}`}>
                       {/* data-feed-card = the back-nav restore ANCHOR. The return-to-feed
                           effect realigns this exact element, which is what makes "put me
@@ -6449,6 +6445,9 @@ export function ListingsExplorer({
                       )}
                     </Fragment>,
                     feedAdRow(index),
+                    adCardBlock.has(index)
+                      ? <AdSenseSlot key={`adsense-card:${gridRun.generation}:${adCardBlock.get(index)}`} kind="native" shape="card" className={AD_CARD_SPAN} />
+                      : null,
                   ])}
                   {/* The next page's reserved cells — see `pendingRows` (`gridPending` while Google's ad cards are in the grid).
                       Decorative: the rows they stand in for announce themselves when they land. */}
@@ -6705,7 +6704,7 @@ export function ListingsExplorer({
                    skeleton (compact-listing-row-skeleton.tsx) — a replacement needs the same
                    pair or the column collapses and rebounds while the chunk arrives. */
                 <div data-feed-restoring={restoring || undefined} className={cn(COMPACT_LIST_GRID, jobsOnScreen && JOB_ROWS_RULED)}>
-                  {/* flatMap, as the grid: the native row after every ten rows (`listGoogleAds`, listAdAfter) is its own keyed
+                  {/* flatMap, as the grid: the native row after every six rows (`listGoogleAds`, listAdAfter) is its own keyed
                       sibling, never inside a row's Fragment (a re-keyed <ins> would be a new ad request). Ten is even, so the
                       two-column list from `lg` stays full above every row. */}
                   {drawnRows.flatMap((l, index) => [

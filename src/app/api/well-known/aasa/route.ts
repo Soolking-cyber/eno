@@ -75,6 +75,9 @@ export async function GET() {
               // is a 404), so these two cover every classroom link.
               { "/": "/classroom*", exclude: true },
               { "/": "/concierge*", exclude: true },
+              // "Remove ads" in the in-app browser (src/lib/preferred-source.ts): Google sends the reader back here, and the page must
+              // stay in that browser — the app's own web view is refused by Google's sign-in.
+              { "/": "/google-favorites*", exclude: true },
               // Everything else first-party deep-links into the app (storefronts, profiles,
               // dashboard, messages, post, listings, categories, brands …).
               { "/": "/*" },

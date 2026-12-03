@@ -73,7 +73,8 @@ export function canonicalAppPath(
     if (!spellings || spellings.some((p) => p.includes('\\'))) return null
     if (mayReachFrameworkPath(resolved.pathname)) return null
     // /auth + /signin rejected so a crafted link can't drive OAuth/sign-in routes.
-    if (opts.blockAuthPaths && spellings.some((p) => p.startsWith('/auth') || p.startsWith('/signin'))) return null
+    // (/google-favorites works only in the in-app browser: Google refuses its sign-in in the app's own web view.)
+    if (opts.blockAuthPaths && spellings.some((p) => p.startsWith('/auth') || p.startsWith('/signin') || p.startsWith('/google-favorites'))) return null
     return resolved.pathname + resolved.search + resolved.hash
   } catch {
     return null

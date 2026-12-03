@@ -562,6 +562,8 @@ const EXCLUDED_PREFIX = [
   '/classroom',
   // Arrived from an email link; not browsing.
   '/unsubscribe',
+  // "Remove ads" in the in-app browser (src/lib/preferred-source.ts): one button, then back to the app.
+  '/google-favorites',
 ]
 const LISTING_EDIT = /^\/listings\/[^/]+\/edit(?:\/|$)/
 

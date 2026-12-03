@@ -85,7 +85,7 @@ export function copyRecordNamesClarity(raw: string | null | undefined, answerTs:
  */
 const PRIVATE_PREFIXES = [
   'account', 'account-deletion', 'admin', 'appeal', 'auth', 'checkout', 'classroom', 'concierge', 'dashboard', 'disputes',
-  'itinerary', 'messages', 'oauth', 'onboard', 'reports', 'signin', 'unsubscribe', 'visa',
+  'google-favorites', 'itinerary', 'messages', 'oauth', 'onboard', 'reports', 'signin', 'unsubscribe', 'visa',
   'teachers/check-in', 'teachers/cover', 'teachers/cover-zalo', 'teachers/edit', 'teachers/job-messages',
 ] as const
 
@@ -107,7 +107,7 @@ export function clarityPathAllowed(pathname: string): boolean {
  * 2026-11-25: join page → public page → Back would upload the join code). With the tab sealed at the first sight of
  * such an address, Clarity is never running when that Back happens.
  */
-const SECRET_ADDRESS_PREFIXES = ['auth', 'classroom', 'oauth', 'unsubscribe'] as const
+const SECRET_ADDRESS_PREFIXES = ['auth', 'classroom', 'google-favorites', 'oauth', 'unsubscribe'] as const
 
 /** Note the page now shown; seal the tab (and stop Clarity) when its address may carry a secret. */
 export function noteClarityPath(pathname: string): void {

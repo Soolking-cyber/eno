@@ -218,11 +218,20 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
         'https://policies.google.com/technologies/partner-sites',
         'We send Google nothing from your account.',
         // The purposes: showing them, for everyone (no basis claimed); personalising them, with consent.
-        'For every visitor of the website, whatever they choose in the cookie settings, and in the eno apps from iOS app version 1.4 and Android app version 1.0.6: to show Google’s ads (Google AdSense) in a few fixed, labelled places — non-personalised unless Advertising is on, and always non-personalised in the apps',
+        'For every visitor of the website, whatever they choose in the cookie settings, and in the eno apps from iOS app version 1.4 and Android app version 1.0.6: to show Google’s ads (Google AdSense) in fixed, labelled places — non-personalised unless Advertising is on, and always non-personalised in the apps',
         'and to let Google personalise the ads it shows on this site (Google AdSense)',
         'and except Google’s ads on the website and in the eno apps, which are shown to every visitor whatever they choose — only their personalisation depends on your Advertising choice, and in the apps they are never personalised',
         // The cookies section.
-        'Google’s ads on this site (Google AdSense) are shown to every visitor, in a few fixed, labelled places on the website and, from iOS app version 1.4 and Android app version 1.0.6, in the same places in the eno apps — whatever you choose here, and before you choose.',
+        'Google’s ads on this site (Google AdSense) are shown to every visitor, in fixed, labelled places on the website and, from iOS app version 1.4 and Android app version 1.0.6, in the same places in the eno apps — whatever you choose here, and before you choose.',
+        // "Remove ads" on Google's word (the Quy chế's version 13, owner 2026-12-03), and what is kept for it.
+        'it opens Google’s own confirmation for adding eno.vn to your Google favorites (Google used to call them preferred sources), and Google’s ads are turned off in the browser or app where you tapped it only when Google tells the page that eno.vn was added to your favorites or was already in them.',
+        'If you close it, do not sign in to Google, or Google cannot add eno.vn with your account, the ads stay.',
+        'That one answer — added, already added or not possible — is all Google sends us, and we never learn which Google account it was; with Analytics on, we also record the answer in Google Analytics.',
+        'from before 3 December 2026 no longer counts, because Google never confirmed it',
+        'the button opens our page /google-favorites (in the apps, in the in-app browser), which asks the same and shows no ads',
+        'once a page of the website has asked Google for an ad, and on /google-favorites, your browser also loads Google’s code for it from news.google.com',
+        'whether Google’s ads are off here because Google confirmed your “Remove ads” choice (eno:noads)',
+        'when you tapped “Remove ads” (eno:fav-asked, used for 30 minutes, so that Google’s answer is matched to your tap) and, when you tapped it in the app, a one-time code (eno:fav-code, so that the app knows the reply comes from the page it opened)',
         'What Advertising changes is personalisation',
         'a yes given to earlier wording does not count',
         'Everyone else gets non-personalised ads, for which Google still uses its cookies to prevent fraud and invalid traffic',
@@ -262,6 +271,10 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
         'Inside the eno mobile app, Analytics and Advertising are always off, whatever is stored.',
         // Before the slots loaded lazily (the Quy chế's version 11).
         'when a page with an ad space loads',
+        // The tap that removed the ads by itself (until the Quy chế's version 13).
+        'so the tap is enough',
+        'undo it straight after the tap',
+        'a few fixed, labelled places',
       ]) expect(en, `${site}: gone — ${gone.slice(0, 50)}`).not.toContain(gone)
       const vi = (await policy(site, 'vi')).replace(/\s+/g, ' ')
       cleanup()
@@ -271,6 +284,11 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
         'chúng tôi chỉ yêu cầu Google hiển thị quảng cáo không được cá nhân hóa',
         'tại Khu vực Kinh tế châu Âu, Vương quốc Anh và Thụy Sĩ, chính Google có thể chỉ hiển thị quảng cáo giới hạn',
         'Quảng cáo của Google trên website này (Google AdSense) được hiển thị cho mọi người truy cập',
+        'quảng cáo của Google chỉ được tắt trong trình duyệt hoặc ứng dụng nơi bạn đã nhấn khi Google báo cho trang biết eno.vn đã được thêm vào, hoặc đã có sẵn trong, mục yêu thích của bạn.',
+        'Google chỉ gửi cho chúng tôi một câu trả lời đó — đã thêm, đã có sẵn hoặc không thể thêm — và chúng tôi không bao giờ biết đó là tài khoản Google nào',
+        'trước ngày 3 tháng 12 năm 2026 không còn được tính, vì Google chưa từng xác nhận',
+        'nút này mở trang /google-favorites của chúng tôi (trong ứng dụng, trang mở trong trình duyệt tích hợp)',
+        'một mã dùng một lần (eno:fav-code, để ứng dụng biết câu trả lời đến từ đúng trang mà ứng dụng đã mở)',
         'Mục Quảng cáo chỉ quyết định việc cá nhân hóa',
         'lựa chọn đồng ý theo nội dung thông báo trước đó không được tính',
         'Nếu bạn tắt Quảng cáo, quảng cáo từ đó trở đi không được cá nhân hóa',
@@ -280,7 +298,7 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
         'sau đó chúng tôi hỏi lại — hoặc sớm hơn, nếu nội dung chúng tôi hỏi thay đổi, như ngày 30 tháng 11 năm 2026 khi quảng cáo của Google được bổ sung',
         'mỗi mục đều tắt cho đến khi bạn bật',
       ]) expect(vi, `${site}/vi: ${fact.slice(0, 50)}`).toContain(fact)
-      for (const gone of ['chỉ khi bạn bật Quảng cáo', 'Mục Quảng cáo cũng bao gồm quảng cáo của Google', 'chúng tôi xóa các cookie quảng cáo của Google được lưu cho website này', 'cho phép Google hiển thị quảng cáo trên website này', 'không bao giờ trong ứng dụng eno', 'Chỉ trên website']) {
+      for (const gone of ['chỉ khi bạn bật Quảng cáo', 'Mục Quảng cáo cũng bao gồm quảng cáo của Google', 'chúng tôi xóa các cookie quảng cáo của Google được lưu cho website này', 'cho phép Google hiển thị quảng cáo trên website này', 'không bao giờ trong ứng dụng eno', 'Chỉ trên website', 'nên chỉ cần nhấn nút', 'hoàn tác ngay sau khi nhấn', 'một số vị trí cố định']) {
         if (gone === 'chỉ khi bạn bật Quảng cáo') {
           // Meta's and TikTok's rows keep it; Google AdSense's no longer does.
           expect(vi, `${site}/vi`).not.toContain('Google (Google AdSense) — chỉ khi bạn bật Quảng cáo')
@@ -294,13 +312,13 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
   it('is dated on its own: the Terms did not change, so the later date is PRIVACY_TEXT_PUBLISHED', async () => {
     const { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT } = await import('@/lib/compliance/legal-amendment')
     const { PRIVACY_TEXT_PUBLISHED } = await import('@/lib/compliance/privacy-updated')
-    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-02')
+    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-03')
     // The jobs desk's cap of five (owner, 2026-12-02), like "Remove ads" beside every ad (2026-12-01), is outside any amendment: the policy's own date moves past the Quy chế's
-    // versions 8 to 11 (2026-11-30). Since 2026-12-02 it is also the Quy chế's version 12's day ("How long we keep your data"):
-    // the two are re-dated together if that deploy slips.
+    // versions 8 to 11 (2026-11-30). On 2026-12-02 it was also the Quy chế's version 12's day ("How long we keep your data"), and
+    // on 2026-12-03 it is version 13's ("Remove ads" on Google's word): the two are re-dated together if that deploy slips.
     expect(PRIVACY_TEXT_PUBLISHED).toBe(REGULATIONS_AMENDMENT.published)
     expect(PRIVACY_TEXT_PUBLISHED > LEGAL_AMENDMENT.published).toBe(true)
-    expect(await policy('marketplace')).toContain('Last updated: 2 December 2026')
+    expect(await policy('marketplace')).toContain('Last updated: 3 December 2026')
   })
 })
 

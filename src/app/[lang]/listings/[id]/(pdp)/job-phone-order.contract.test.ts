@@ -98,7 +98,7 @@ describe('the action and the counsel', () => {
 describe('the end of the page', () => {
   it('the rails 32px apart below md, the page\'s employer handed to the seller rail', () => {
     expect(PAGE).toContain("sectionClassName={goodsSheet ? GOODS_SHELF_GAP : isJob ? JOB_SHELF_GAP : undefined} hideEmployerNamed={isJob ? listing.seller.name : undefined} />")
-    expect(PAGE).toMatch(/<RelatedListings\b[^]*?sectionClassName=\{isJob \? JOB_SHELF_GAP : undefined\}\s*\/>/)
+    expect(PAGE).toMatch(/<RelatedListings\b[^]*?sectionClassName=\{isJob \? JOB_SHELF_GAP : undefined\}\s*after=\{googleAds \?/)
   })
   it('the question lines: max-md:hidden in their slot on a job, an md:hidden copy after the rails, before </main>', () => {
     expect(PAGE).toContain("className={cn('order-12 flex items-start gap-2 text-sm', isJob && 'max-md:hidden')}")
