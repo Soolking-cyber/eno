@@ -1,4 +1,4 @@
-import { EVERY_LANGUAGE_FROM, type Language } from './langs'
+import { inEveryLanguage, type Language } from './langs'
 
 /**
  * THE SAVED TRANSLATION OF A NEW LISTING'S TEXT, FOR A READER OF ONE OF THE TWELVE NEW LANGUAGES (langs.ts UI_ONLY_LANGS). What they see today
@@ -13,8 +13,8 @@ const readers = new Set<() => void>()
 /** The most texts one call may carry (/api/translate). */
 export const SAVED_TEXTS_PER_CALL = 200
 
-/** A listing posted before the new languages has no rows in them: its card asks for none. (`postedAt` is never before the creation date.) */
-export const mayHaveSavedRow = (postedAt: string) => Date.parse(postedAt) >= EVERY_LANGUAGE_FROM
+/** A listing posted before the new languages has no rows in them, unless its shop's have: its card asks for none. (`postedAt` is never before the creation date.) */
+export const mayHaveSavedRow = (postedAt: string, sellerId: string | null | undefined) => inEveryLanguage(Date.parse(postedAt), sellerId)
 
 export const savedRow = (text: string, lang: Language): string | undefined => rows.get(`${lang} ${text}`)
 export function subscribeSaved(cb: () => void): () => void {

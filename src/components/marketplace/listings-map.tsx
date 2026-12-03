@@ -1697,7 +1697,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
                     <span className="min-w-0 flex-1">
                       {/* Same order as <ListingCard>: price → one-line title (owner, 2026-09-13). */}
                       <Price native price={card.price} currency={card.currency} priceUnit={card.priceUnit} listingType={card.listingType} linked={card.isPartnerBooking} className="block text-sm leading-tight" />
-                      <span className="block truncate text-xs text-foreground"><LocalizedText text={card.title} vi={card.titleVi} i18n={card.titleI18n} fresh={mayHaveSavedRow(card.postedAt)} /></span>
+                      <span className="block truncate text-xs text-foreground"><LocalizedText text={card.title} vi={card.titleVi} i18n={card.titleI18n} fresh={mayHaveSavedRow(card.postedAt, card.sellerId)} /></span>
                       <span className="mt-0.5 block"><MapTravel to={getListingCoordinates(card)} userLoc={userLoc} state={locState} onRequest={requestLoc} compact /></span>
                     </span>
                   </a>
@@ -1757,7 +1757,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
                         amount, as on the cards and the pin — see pinLabel. */}
                     <div className="flex flex-col gap-0.5 p-3 pb-1.5">
                       <Price native price={card.price} currency={card.currency} priceUnit={card.priceUnit} listingType={card.listingType} linked={card.isPartnerBooking} className="text-lg leading-tight" />
-                      <p className="truncate text-sm leading-snug text-foreground"><LocalizedText text={card.title} vi={card.titleVi} i18n={card.titleI18n} fresh={mayHaveSavedRow(card.postedAt)} /></p>
+                      <p className="truncate text-sm leading-snug text-foreground"><LocalizedText text={card.title} vi={card.titleVi} i18n={card.titleI18n} fresh={mayHaveSavedRow(card.postedAt, card.sellerId)} /></p>
                       <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <span className="min-w-0 flex-1 truncate"><PopupPlace district={card.district} location={card.location} /></span>
                         {/* PARTNER REPLACES TRUST, as on the card — a partner must read the same one tap later.

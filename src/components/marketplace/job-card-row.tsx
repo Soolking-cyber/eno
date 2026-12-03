@@ -66,7 +66,7 @@ const PAY_TAG = 'rounded-lg bg-muted px-2.5 py-1'
 export const JobCardRow = memo(function JobCardRow({ listing: l, onOpen, onPrefetch, clockInHtml = false, hideEmployerNamed }: JobCardRowProps) {
   const { lang, tr } = useLanguage()
   const router = useRouter()
-  const displayTitle = useLocalized(l.title, l.titleVi, l.titleI18n, 'title', mayHaveSavedRow(l.postedAt))
+  const displayTitle = useLocalized(l.title, l.titleVi, l.titleI18n, 'title', mayHaveSavedRow(l.postedAt, l.sellerId))
   const place = l.district || l.city || ''
   const linkedJob = l.isPartnerBooking === true
   const jobMeta = linkedJob && l.price === 0 ? (l.jobEmployer || null) : undefined

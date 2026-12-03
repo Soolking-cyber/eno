@@ -21,6 +21,7 @@ vi.mock('@/lib/db', () => ({
 vi.mock('@/lib/edition-scope', () => ({ scopedListingWhere: async (w: object) => w }))
 vi.mock('@/lib/translate', () => ({ spelledPlace: (t: string, l: string) => (t === 'Quận 7' ? (l === 'en' ? 'District 7' : 'Quận 7') : null) }))
 
+import { EVERY_LANGUAGE_SELLERS } from '@/lib/i18n/langs'
 import { mtHash, mtJobAuthorized, mtJobToken, mtRowId, mtTodo, mtWrite, refusal, resetMtJobCacheForTests, targetsFor } from './mt-job'
 
 const EN = 'Studio for rent near Lotte Mart, fully furnished, 8 million per month'
@@ -28,8 +29,8 @@ const VI = 'Cho thuê căn hộ studio gần Lotte Mart, đầy đủ nội th�
 // Live before the new languages: its texts keep the eleven (EVERY_LANGUAGE_FROM).
 const OLD = new Date('2026-12-01T23:59:59.999+07:00')
 const NEW = new Date('2026-12-02T00:00:00+07:00')
-const listing = (id: string, title: string, description: string, titleVi: string | null = null, descriptionVi: string | null = null, createdAt = OLD) =>
-  ({ id, title, description, titleVi, descriptionVi, createdAt })
+const listing = (id: string, title: string, description: string, titleVi: string | null = null, descriptionVi: string | null = null, createdAt = OLD, sellerId = 'a-shop') =>
+  ({ id, title, description, titleVi, descriptionVi, createdAt, sellerId })
 
 beforeEach(() => {
   resetMtJobCacheForTests()
@@ -405,6 +406,14 @@ describe('a listing created from 2 December 2026 on is translated into every lan
       expect((await targets(EN)).filter((l) => TWELVE.includes(l))).toHaveLength(12)
       expect((await targets(OLD_ONLY)).filter((l) => TWELVE.includes(l))).toHaveLength(0)
     }
+  })
+  it("an old listing of a shop translated into every language needs all 23, and its rows are written; another shop's old listing does not", async () => {
+    const [shop] = EVERY_LANGUAGE_SELLERS
+    h.listings = [listing('old', EN, OLD_ONLY, null, null, OLD, shop), listing('other', VI, 'x y z')]
+    expect((await targets(EN)).filter((l) => TWELVE.includes(l))).toHaveLength(12)
+    expect((await targets(OLD_ONLY)).filter((l) => TWELVE.includes(l))).toHaveLength(12)
+    expect((await targets(VI)).filter((l) => TWELVE.includes(l))).toHaveLength(0)
+    expect((await mtWrite([{ hash: mtHash(EN), target: 'de', value: 'Studio zu vermieten nahe Lotte Mart, voll möbliert, 8 Millionen im Monat' }])).written).toBe(1)
   })
   it('a row already written for a new language is not asked for again', async () => {
     h.listings = [listing('new', EN, 'x y z', null, null, NEW)]

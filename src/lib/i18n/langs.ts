@@ -78,6 +78,11 @@ export const RTL_LANGS: readonly AnyLanguage[] = ['ar', 'he']
 
 /** A listing created from this moment on is translated into every site language, an older one into LISTING_LANGS (the rule: src/lib/mt-job.ts). */
 export const EVERY_LANGUAGE_FROM = Date.parse('2026-12-02T00:00:00+07:00')
+/** …and every listing of these shops, whenever it was created (owner, 2026-12-03: "translate to all languages"): The Extra Mile, by seller id. */
+export const EVERY_LANGUAGE_SELLERS: ReadonlySet<string> = new Set(['ebb51bf3-1153-49bb-ad79-9e5935f46dda'])
+/** Is a listing's text translated into all the site's languages? `at`: when it was created (ms). One rule for the job, the page and the cards. */
+export const inEveryLanguage = (at: number, sellerId: string | null | undefined): boolean =>
+  at >= EVERY_LANGUAGE_FROM || (!!sellerId && EVERY_LANGUAGE_SELLERS.has(sellerId))
 
 /**
  * ⛔ UI-ONLY LANGUAGES: live for the interface, NOT YET for listings (owner 2026-12-01: "currently we translate just ui ux parts …

@@ -65,7 +65,7 @@ import { LocalizedTitle, LocalizedTitleHeading, LocalizedText, ListingDescriptio
 import { hideRepeatedFacts } from '@/components/marketplace/rich-text'
 import { CalendarDay } from '@/components/marketplace/calendar-day'
 import { cachedTranslations, PAGE_EMBED_LANGS } from '@/lib/translate'
-import { EVERY_LANGUAGE_FROM } from '@/lib/i18n/langs'
+import { inEveryLanguage } from '@/lib/i18n/langs'
 import { detectContentLang, mayBeVietnamese, titleShownTranslatedInEnglish } from '@/lib/detect-lang'
 import { cn } from '@/lib/utils'
 import { pdpSafetyNoteKind } from '@/lib/pdp-safety-note'
@@ -686,7 +686,7 @@ export default async function ListingPage({ params }: Props) {
   // read the full `listing.title`.
   const roleHeading = isJob ? roleOnlyHeading({ title: listing.title, titleVi: listing.titleVi, i18n: i18n[listing.title], employer: listing.attributes?.employer, storefront: listing.seller.name }) : null
   // Translated into all the site's languages: a reader of the newest twelve may be shown a saved row (listing-content.tsx).
-  const fresh = rawListing.createdAt.getTime() >= EVERY_LANGUAGE_FROM
+  const fresh = inEveryLanguage(rawListing.createdAt.getTime(), rawListing.sellerId)
   const h1Text = roleHeading ?? { title: listing.title, titleVi: listing.titleVi, i18n: i18n[listing.title] ?? null }
   // The apply-by day's year (JobApplyLine), decided from the DATA, never the clock (the page is ISR-cached for 30 days): only
   // when the posting's own day is in another year, so a job posted in December that closes on 5 January says "5 Jan 2027".

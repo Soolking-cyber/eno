@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { EVERY_LANGUAGE_SELLERS } from './langs'
 import { __resetSavedForTests, askSaved, mayHaveSavedRow, savedRow, SAVED_TEXTS_PER_CALL, subscribeSaved } from './mt-saved'
 
 // The saved translation of a new listing's text, for the twelve new languages: one cached-only request, fire and forget (owner, 2026-12-02).
@@ -65,6 +66,11 @@ describe('mt-saved', () => {
   })
 
   it('a listing posted before the new languages asks for nothing', () => {
-    expect(['2026-12-01T16:59:59.000Z', '2026-12-01T17:00:00.000Z', ''].map(mayHaveSavedRow)).toEqual([false, true, false])
+    expect(['2026-12-01T16:59:59.000Z', '2026-12-01T17:00:00.000Z', ''].map((at) => mayHaveSavedRow(at, 'a-shop'))).toEqual([false, true, false])
+  })
+
+  it("a shop translated into every language asks, whenever its listing was posted; a listing with no shop does not", () => {
+    for (const id of EVERY_LANGUAGE_SELLERS) expect(mayHaveSavedRow('2026-11-22T09:00:00.000Z', id)).toBe(true)
+    for (const id of [null, undefined, '', 'a-shop']) expect(mayHaveSavedRow('2026-11-22T09:00:00.000Z', id)).toBe(false)
   })
 })

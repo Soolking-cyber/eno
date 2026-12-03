@@ -2,7 +2,7 @@ import 'server-only'
 import { createHash, timingSafeEqual } from 'node:crypto'
 import { db } from '@/lib/db'
 import { detectContentLang, mayBeVietnamese, readsAsVietnamese, VI_DIACRITIC, vietnameseWordShare } from '@/lib/detect-lang'
-import { EVERY_LANGUAGE_FROM, LANGS, LISTING_LANGS, type AnyLanguage, type Lang } from '@/lib/i18n/langs'
+import { EVERY_LANGUAGE_FROM, inEveryLanguage, LANGS, LISTING_LANGS, type AnyLanguage, type Lang } from '@/lib/i18n/langs'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { bareLetters, inLatin, isNewListingLang, MESSENGERS, NEW_CARD, NEW_CURRENCIES, NEW_FORBIDDEN, NEW_LATIN, NEW_LISTING_LANGS, NEW_UNITS, type NewListingLang, otherChinese, PERMIT_SOURCE, REGISTER_SOURCE, wrongLanguage } from '@/lib/mt-job-words'
 import { publicListingWhere } from '@/lib/storefront-gone'
@@ -85,7 +85,8 @@ export { EVERY_LANGUAGE_FROM }
 
 /**
  * The languages a text needs rows in (see the header). `allHaveViTwin`: every listing showing it has its reviewed Vietnamese column.
- * `isNew`: a listing showing it was created at or after EVERY_LANGUAGE_FROM — all the site's languages, not only LISTING_LANGS.
+ * `isNew`: a listing showing it was created at or after EVERY_LANGUAGE_FROM, or is one of EVERY_LANGUAGE_SELLERS' — all the site's languages,
+ * not only LISTING_LANGS.
  */
 export function targetsFor(text: string, allHaveViTwin: boolean, isNew = false): Lang[] {
   const own = DETECTED[detectContentLang(text) ?? '']
@@ -114,7 +115,7 @@ async function liveSources(): Promise<SourceMap> {
     // What a visitor of THIS edition can open (publicListingWhere, scoped: eno.vn never sends its hidden visa desk's text), sold ones
     // aside: no text of a held or unverified listing leaves. Teacher profiles included: their pages show in every language too.
     where: await scopedListingWhere({ ...publicListingWhere(), status: 'active' }, { teachers: true }),
-    select: { id: true, title: true, description: true, titleVi: true, descriptionVi: true, createdAt: true },
+    select: { id: true, title: true, description: true, titleVi: true, descriptionVi: true, createdAt: true, sellerId: true },
     orderBy: { createdAt: 'desc' },
   })
   const map: SourceMap = new Map()
@@ -125,7 +126,7 @@ async function liveSources(): Promise<SourceMap> {
       const s = map.get(h) ?? { text, listingIds: [], twinAll: true, isNew: false }
       s.listingIds.push(r.id)
       s.twinAll &&= !!twin?.trim()
-      s.isNew ||= r.createdAt.getTime() >= EVERY_LANGUAGE_FROM
+      s.isNew ||= inEveryLanguage(r.createdAt.getTime(), r.sellerId)
       map.set(h, s)
     }
   }

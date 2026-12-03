@@ -172,7 +172,7 @@ export function MapBuildingCard({
                             leading-tight line. 10px keeps the estimate a step below the price. */}
                         <Price native price={u.price} currency={u.currency} priceUnit={u.priceUnit} className="mt-1 block text-xs leading-tight" approxClassName="text-3xs" />
                         <span className="block truncate text-2xs text-body">
-                          <LocalizedText text={u.title} vi={u.titleVi} i18n={u.titleI18n} fresh={mayHaveSavedRow(u.postedAt)} />
+                          <LocalizedText text={u.title} vi={u.titleVi} i18n={u.titleI18n} fresh={mayHaveSavedRow(u.postedAt, u.sellerId)} />
                         </span>
                       </a>
                     </Button>

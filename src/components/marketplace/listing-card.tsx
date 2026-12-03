@@ -284,7 +284,7 @@ function ListingCardImpl({
   // card's first photo is held). Shared with its blurred fill (photo-fill.tsx), so the two load, and are held, together.
   const slideLoad = (i: number): { loading: 'eager' | 'lazy' } & Record<`data-${string}`, string> =>
     ({ loading: i === 0 ? (priority || lcpMedia ? 'eager' : 'lazy') : 'eager', ...(i === 0 && !priority && !lcpMedia && holdPhoto ? { [HELD_PHOTO_ATTR]: '' } : {}) })
-  const localizedTitle = useLocalized(isTeacher ? '' : listing.title, isTeacher ? null : listing.titleVi, isTeacher ? null : listing.titleI18n, 'title', mayHaveSavedRow(listing.postedAt))
+  const localizedTitle = useLocalized(isTeacher ? '' : listing.title, isTeacher ? null : listing.titleVi, isTeacher ? null : listing.titleI18n, 'title', mayHaveSavedRow(listing.postedAt, listing.sellerId))
   const displayTitle = isTeacher ? listing.title : localizedTitle
   /**
    * ⚠️ THE VISIBLE ONE-LINE TITLE — and therefore also the card link's accessible name (WCAG 2.5.3 Label in

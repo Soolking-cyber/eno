@@ -74,7 +74,7 @@ export const CompactListingRow = memo(function CompactListingRow({ listing: l, i
   // API call; falls back to lazy MT for langs without an embedded value.
   // ⛔ …EXCEPT A TEACHER'S, WHICH IS THEIR NAME: never machine-translated, in any language (ListingCard's rule, 2026-10-16
   // — the "Identity verified" tick sits beside it). The hook runs with '', its no-op; the name prints as stored.
-  const localizedTitle = useLocalized(teacher ? '' : l.title, teacher ? null : l.titleVi, teacher ? null : l.titleI18n, 'title', mayHaveSavedRow(l.postedAt))
+  const localizedTitle = useLocalized(teacher ? '' : l.title, teacher ? null : l.titleVi, teacher ? null : l.titleI18n, 'title', mayHaveSavedRow(l.postedAt, l.sellerId))
   const displayTitle = teacher ? l.title : localizedTitle
   // Where it is: the district, else the city. ⚠️ A TEACHER ABROAD HAS NEITHER (teacher onboarding redesign, 2026-10-08 —
   // city '' by design, projection.ts teacherHome): their location is the fact ("Not in Vietnam yet · Online"), so it
