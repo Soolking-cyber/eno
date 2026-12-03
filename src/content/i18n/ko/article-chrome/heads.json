@@ -1,0 +1,23 @@
+{
+ "source": "586bf1b1a3f8381b",
+ "strings": {
+  "Ho Chi Minh City Rent Prices by District": "호찌민시 군별 임대료 시세",
+  "Ho Chi Minh City Rent Prices by District, {month}": "호찌민시 군별 임대료 시세, {month}",
+  "Median asking rent in Ho Chi Minh City, {day}: {figures} a month. By district, from {count} listings, updated daily.": "호찌민시 {day} 기준 호가 임대료 중앙값은 월 {figures}입니다. 군별로 {count}개 매물을 바탕으로 하며, 매일 업데이트됩니다.",
+  "Median asking rent by district in Ho Chi Minh City for apartments, houses and rooms, recalculated every day from live listings and free to cite.": "호찌민시 아파트, 주택, 방의 군별 호가 임대료 중앙값입니다. 실시간 매물을 바탕으로 매일 다시 계산하며, 자유롭게 인용할 수 있습니다.",
+  "1-bedroom {price}": "침실 1개 {price}",
+  "2-bedroom {price}": "침실 2개 {price}",
+  "Green Robusta Coffee Price per kg, Vietnam": "베트남 생두 로부스타 커피 kg당 가격",
+  "Green Robusta Coffee Price per kg, Vietnam ({month})": "베트남 생두 로부스타 커피 kg당 가격 ({month})",
+  "eno Trading's wholesale green Robusta listed on {site}, {day}: {low} – {high} per kg, {lowBag} – {highBag} per 60 kg bag. From one bag, by screen grade.": "{site}에 올라온 eno Trading의 도매 생두 로부스타: {day} 기준 kg당 {low} – {high}, 60kg 자루당 {lowBag} – {highBag}. 한 자루부터 구매할 수 있으며, 스크린 등급별로 나뉩니다.",
+  "Wholesale green Robusta from Đắk Lắk listed on {site}: prices per kg, per 60 kg bag and per tonne, by screen grade and defect ratio.": "{site}에 올라온 Đắk Lắk 도매 생두 로부스타: kg당, 60kg 자루당, 톤당 가격. 스크린 등급과 결점 비율별로 나뉩니다.",
+  "{name} in Vietnam | {site}": "베트남의 {name} | {site}",
+  "{name} in Vietnam: live listings with prices, photos and locations on {site}. Filter by area and price.": "베트남의 {name}: {site}에 올라온 실시간 매물, 가격, 사진, 위치. 지역과 가격으로 필터링할 수 있습니다.",
+  "{name}: {place} | {site}": "{name}: {place} | {site}",
+  "{name}, {place}: live listings with prices, photos and locations on {site}. Filter by price.": "{name}, {place}: {site}에 올라온 실시간 매물, 가격, 사진, 위치. 가격으로 필터링할 수 있습니다.",
+  "{name}: open teaching jobs | {site}": "{name}: 채용 중인 교사 일자리 | {site}",
+  "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "호찌민시 {name}의 채용 중인 교사 일자리입니다. 아직 교사들의 후기나 급여 보고가 없습니다.",
+  "{name}: teacher reviews, pay and jobs | {site}": "{name}: 교사 후기, 급여, 일자리 | {site}",
+  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "호찌민시 {name}에 대한 교사들의 이야기: 투표, 좋은 점과 나쁜 점, 교사들이 보고한 급여, 채용 중인 일자리."
+ }
+}
