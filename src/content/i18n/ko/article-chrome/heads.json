@@ -3,7 +3,7 @@
  "strings": {
   "Ho Chi Minh City Rent Prices by District": "호찌민시 군별 임대료 시세",
   "Ho Chi Minh City Rent Prices by District, {month}": "호찌민시 군별 임대료 시세, {month}",
-  "Median asking rent in Ho Chi Minh City, {day}: {figures} a month. By district, from {count} listings, updated daily.": "호찌민시 {day} 기준 호가 임대료 중앙값은 월 {figures}입니다. 군별로 {count}개 매물을 바탕으로 하며, 매일 업데이트됩니다.",
+  "Median asking rent in Ho Chi Minh City, {day}: {figures} a month. By district, from {count} listings, updated daily.": "호찌민시 {day} 기준 호가 임대료 중앙값은 월 {figures}입니다. 총 {count}개 매물을 바탕으로 한 군별 시세이며, 매일 업데이트됩니다.",
   "Median asking rent by district in Ho Chi Minh City for apartments, houses and rooms, recalculated every day from live listings and free to cite.": "호찌민시 아파트, 주택, 방의 군별 호가 임대료 중앙값입니다. 실시간 매물을 바탕으로 매일 다시 계산하며, 자유롭게 인용할 수 있습니다.",
   "1-bedroom {price}": "침실 1개 {price}",
   "2-bedroom {price}": "침실 2개 {price}",
