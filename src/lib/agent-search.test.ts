@@ -19,7 +19,7 @@ describe('agent search (the free stand-in for /.well-known/search)', () => {
   })
 
   it('matches live guides by their own titles and links each to its page', () => {
-    const g = matchGuides('apartment rent district 1', GUIDES, new Date('2026-11-27T12:00:00Z'))
+    const g = matchGuides('apartment rent district 1', GUIDES) // today: a fixed past date drops every guide re-approved since (2026-12-04)
     expect(g.length).toBeGreaterThan(0)
     for (const x of g) expect(x.url).toMatch(/^https:\/\/eno\.vn\/(guides|huong-dan)\//)
     expect(matchGuides('the and of', GUIDES)).toEqual([])
