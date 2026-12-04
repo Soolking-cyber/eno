@@ -360,5 +360,14 @@
     "moving-to-vietnam-with-family-as-a-teacher",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-26"
+  "lastChecked": "2026-11-26",
+  "images": {
+    "hero": {
+      "id": "d4df5b9800ee7116dc8a3ef15008b7246ffa37270385159ca3945a60ddccca22",
+      "w": 1672,
+      "h": 941,
+      "alt": "Tranh minh họa các tòa căn hộ bên dòng kênh rợp cây, với người đi bộ, người đạp xe và một cây cầu nhỏ.",
+      "caption": "Minh họa khái niệm về không gian sống khi tìm nhà thuê tại Quận 7."
+    }
+  }
 }

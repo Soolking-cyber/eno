@@ -341,5 +341,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-26"
+  "lastChecked": "2026-11-26",
+  "images": {
+    "hero": {
+      "id": "ccc9e8b877e9d6d35ed059974a853cadf9926092e55461ddc9be86a2ea169642",
+      "w": 1672,
+      "h": 941,
+      "alt": "Điện thoại cách điệu nằm cạnh mũi tên tái sử dụng, kính lúp, pin và khiên, với một chiếc trên bàn tay.",
+      "caption": "Hiểu về CPO cần xem xét cả chiếc điện thoại, không chỉ nhãn gọi."
+    },
+    "figures": [
+      {
+        "id": "dc5ec51d41e70f5787efb7a07b8f0c569a8cbd972643cd9f6a239f3c0fe372b5",
+        "w": 1448,
+        "h": 1086,
+        "after": "cach-kiem-tra-iphone-cpo",
+        "alt": "Hai bàn tay kiểm tra điện thoại cách điệu bằng kính lúp, xung quanh là biểu tượng pin, máy ảnh, loa và ổ khóa mở.",
+        "caption": "Kiểm tra tình trạng và chức năng của điện thoại trước khi thanh toán."
+      }
+    ]
+  }
 }

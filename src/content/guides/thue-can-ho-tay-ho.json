@@ -338,5 +338,24 @@
     "hanoi-vs-ho-chi-minh-city-for-teachers",
     "where-to-live-in-ho-chi-minh-city-as-a-teacher"
   ],
-  "lastChecked": "2026-11-26"
+  "lastChecked": "2026-11-26",
+  "images": {
+    "hero": {
+      "id": "ec3ea65a6d36f2de0ef0b0a839f376b21c484d50b1ca9379dcc13bdd87d8b3f3",
+      "w": 1672,
+      "h": 941,
+      "alt": "Minh họa phẳng thể hiện nhà căn hộ nhỏ, các tòa chung cư và căn hộ có ban công bên hồ với nhiều cây xanh.",
+      "caption": "Các lựa chọn căn hộ quanh Hồ Tây, Hà Nội."
+    },
+    "figures": [
+      {
+        "id": "602083e179a63d5a22bc9f59069d4b9e4cb405c104e141f5d779b271834c153a",
+        "w": 1448,
+        "h": 1086,
+        "after": "gia-thue-can-ho-tay-ho",
+        "alt": "Hai căn hộ được minh họa mở mái, một nhỏ và một rộng, cạnh các tòa nhà khác nhau và những nhóm đồng xu.",
+        "caption": "Loại tòa nhà và diện tích căn hộ giúp giải thích chênh lệch giá thuê."
+      }
+    ]
+  }
 }

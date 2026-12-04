@@ -405,5 +405,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-24"
+  "lastChecked": "2026-11-24",
+  "images": {
+    "hero": {
+      "id": "425e04c831d09200225b4da0c54ec635ab5f68150af368579689a1d650604855",
+      "w": 1672,
+      "h": 941,
+      "alt": "A television sits on a cabinet, with arrows showing the screen diagonal and the space around the set.",
+      "caption": "Screen diagonal and overall TV dimensions are different measurements."
+    },
+    "figures": [
+      {
+        "id": "4121791d960c3caa1f855fd5cfdbef8a221b48b7c4bbe8c21bce2e06c940ea91",
+        "w": 1448,
+        "h": 1086,
+        "after": "measuring-checklist",
+        "alt": "Front and side views of a television show arrows for the cabinet opening and the stand's depth.",
+        "caption": "Check the available width, height and depth against the exact model's specifications."
+      }
+    ]
+  }
 }

@@ -432,5 +432,24 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-11-26"
+  "lastChecked": "2026-11-26",
+  "images": {
+    "hero": {
+      "id": "774458588f29976835877a6caa9417cb8909245cf357a5489c343abcb2da77ba",
+      "w": 1672,
+      "h": 941,
+      "alt": "An illustrated streetscape combines leafy balconies, historic buildings, modern towers, pedestrians and scooters.",
+      "caption": "A conceptual view of District 1 and its urban surroundings."
+    },
+    "figures": [
+      {
+        "id": "3cd7ecfacfd3d5d05dacdf8b233b67d7154c88a04e3fc0776ccc390f20b5dd6d",
+        "w": 1448,
+        "h": 1086,
+        "after": "messaging-checklist-before-you-view",
+        "alt": "Two people talk at an apartment doorway beside symbols of a key, utilities and sheltered scooter parking.",
+        "caption": "Topics to discuss with a landlord before arranging a viewing."
+      }
+    ]
+  }
 }

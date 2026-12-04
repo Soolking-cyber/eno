@@ -318,5 +318,24 @@
     "where-to-live-in-ho-chi-minh-city-as-a-teacher",
     "finding-a-teaching-job-in-vietnam"
   ],
-  "lastChecked": "2026-11-26"
+  "lastChecked": "2026-11-26",
+  "images": {
+    "hero": {
+      "id": "ec3ea65a6d36f2de0ef0b0a839f376b21c484d50b1ca9379dcc13bdd87d8b3f3",
+      "w": 1672,
+      "h": 941,
+      "alt": "A flat illustration shows narrow apartment buildings, residential towers and balcony apartments beside a leafy lake.",
+      "caption": "Apartment options around Hanoi’s West Lake."
+    },
+    "figures": [
+      {
+        "id": "602083e179a63d5a22bc9f59069d4b9e4cb405c104e141f5d779b271834c153a",
+        "w": 1448,
+        "h": 1086,
+        "after": "tay-ho-apartment-rent-prices",
+        "alt": "Two apartment cutaways show a compact studio and a larger home beside different buildings and groups of coins.",
+        "caption": "Building type and apartment size help explain differences in rent."
+      }
+    ]
+  }
 }

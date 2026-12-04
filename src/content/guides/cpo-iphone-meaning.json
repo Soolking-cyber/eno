@@ -354,5 +354,24 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-11-26"
+  "lastChecked": "2026-11-26",
+  "images": {
+    "hero": {
+      "id": "ccc9e8b877e9d6d35ed059974a853cadf9926092e55461ddc9be86a2ea169642",
+      "w": 1672,
+      "h": 941,
+      "alt": "Stylized phones appear beside reuse arrows, a magnifying glass, a battery and a shield, with one phone resting on a hand.",
+      "caption": "Understanding CPO means looking beyond the label and checking the phone."
+    },
+    "figures": [
+      {
+        "id": "dc5ec51d41e70f5787efb7a07b8f0c569a8cbd972643cd9f6a239f3c0fe372b5",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-check-a-cpo-or-used-iphone",
+        "alt": "Hands inspect a stylized phone with a magnifying glass, surrounded by battery, camera, speaker and open padlock icons.",
+        "caption": "Check the phone’s condition and functions before you pay."
+      }
+    ]
+  }
 }

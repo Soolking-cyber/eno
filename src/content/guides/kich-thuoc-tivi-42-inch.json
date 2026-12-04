@@ -404,5 +404,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-24"
+  "lastChecked": "2026-11-24",
+  "images": {
+    "hero": {
+      "id": "425e04c831d09200225b4da0c54ec635ab5f68150af368579689a1d650604855",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một chiếc tivi đặt trên kệ, với các mũi tên chỉ đường chéo màn hình và khoảng không quanh máy.",
+      "caption": "Đường chéo màn hình và kích thước toàn bộ tivi là những số đo khác nhau."
+    },
+    "figures": [
+      {
+        "id": "4121791d960c3caa1f855fd5cfdbef8a221b48b7c4bbe8c21bce2e06c940ea91",
+        "w": 1448,
+        "h": 1086,
+        "after": "do-cho-dat-tivi",
+        "alt": "Hình minh họa tivi nhìn từ trước và bên cạnh có mũi tên chỉ kích thước hộc tủ và chiều sâu chân đế.",
+        "caption": "Đối chiếu chiều rộng, cao và sâu của chỗ đặt với thông số của đúng mẫu tivi."
+      }
+    ]
+  }
 }

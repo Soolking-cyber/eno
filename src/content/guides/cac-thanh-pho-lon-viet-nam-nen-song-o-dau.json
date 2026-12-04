@@ -394,5 +394,24 @@
     "getting-around-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-11-26"
+  "lastChecked": "2026-11-26",
+  "images": {
+    "hero": {
+      "id": "8425a93291eb5106fabeb6b7079ee847d49616ad126913f4c9557839c5be5771",
+      "w": 1672,
+      "h": 941,
+      "alt": "Dải lụa uốn lượn nối khung cảnh ven hồ xanh mát, đô thị nhộn nhịp và thành phố biển tựa núi.",
+      "caption": "Lựa chọn giữa Hà Nội, Thành phố Hồ Chí Minh và Đà Nẵng."
+    },
+    "figures": [
+      {
+        "id": "cf439f4675b6b1333bcf1720bf1a014cd416abd3f9661c5f8392ba19f83a16a7",
+        "w": 1448,
+        "h": 1086,
+        "after": "thoi-tiet-cac-thanh-pho",
+        "alt": "Mặt trời, mây, mưa và những nét gió lượn trên các đô thị cách điệu, với hai chiếc ô ở phía trước.",
+        "caption": "Khí hậu là một yếu tố khi chọn thành phố để sinh sống tại Việt Nam."
+      }
+    ]
+  }
 }

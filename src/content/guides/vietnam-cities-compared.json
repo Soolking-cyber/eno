@@ -394,5 +394,24 @@
     "finding-a-teaching-job-in-vietnam",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-11-26"
+  "lastChecked": "2026-11-26",
+  "images": {
+    "hero": {
+      "id": "8425a93291eb5106fabeb6b7079ee847d49616ad126913f4c9557839c5be5771",
+      "w": 1672,
+      "h": 941,
+      "alt": "A flowing ribbon connects a leafy lakeside, a busy urban skyline and a coastal city backed by mountains.",
+      "caption": "Choosing between Hanoi, Ho Chi Minh City and Da Nang."
+    },
+    "figures": [
+      {
+        "id": "cf439f4675b6b1333bcf1720bf1a014cd416abd3f9661c5f8392ba19f83a16a7",
+        "w": 1448,
+        "h": 1086,
+        "after": "weather-in-vietnam-cities",
+        "alt": "Sun, clouds, rain and curling wind lines float above stylized city skylines, with umbrellas in the foreground.",
+        "caption": "Climate is one factor when choosing a Vietnamese city to live in."
+      }
+    ]
+  }
 }

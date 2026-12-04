@@ -333,5 +333,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-23"
+  "lastChecked": "2026-11-23",
+  "images": {
+    "hero": {
+      "id": "1269cc9fadb0e4f8d8986e3e06fe05735f10fd956ffdbc85a430dadedeca2b7b",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một chiếc sofa cũ màu xanh trong căn hộ thành phố, cạnh các hình minh họa khung gỗ, đệm và đường may.",
+      "caption": "Mua sofa cũ tại Thành phố Hồ Chí Minh."
+    },
+    "figures": [
+      {
+        "id": "cfbad5ffd05e5805a2003f6218efd987951e4e062a31edf91da96fd82136ae67",
+        "w": 1448,
+        "h": 1086,
+        "after": "kiem-tra-sofa-cu",
+        "alt": "Hình minh họa bàn tay thử khung sofa và soi đường may tìm rệp giường, bên cạnh một người ngửi đệm.",
+        "caption": "Kiểm tra khung, mùi đệm và đường may trước khi bốc sofa lên xe."
+      }
+    ]
+  }
 }

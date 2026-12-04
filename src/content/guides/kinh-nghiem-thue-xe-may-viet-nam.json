@@ -401,5 +401,24 @@
     "healthcare-and-health-insurance-in-ho-chi-minh-city",
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-11-24"
+  "lastChecked": "2026-11-24",
+  "images": {
+    "hero": {
+      "id": "2094e29360898ccca47f9cd3117dc8be88c57a5c4f35bf08c3e53c9987e1866f",
+      "w": 1672,
+      "h": 941,
+      "alt": "Xe tay ga, mũ bảo hiểm, các đồng xu và dấu kiểm nằm trước khung cảnh phố và hồ cách điệu ở Việt Nam.",
+      "caption": "Thuê xe máy ở Việt Nam: chi phí và kiểm tra trước khi đi."
+    },
+    "figures": [
+      {
+        "id": "25d9fbed39d6005abd38df5cd9021c03ad9f6805f402233aae0b6348fbcc65e4",
+        "w": 1448,
+        "h": 1086,
+        "after": "cach-kiem-tra-xe",
+        "alt": "Một chiếc xe tay ga được bao quanh bởi các hình tròn phóng to tay phanh, đèn trước, gai lốp và vết xước.",
+        "caption": "Kiểm tra xe thuê trước khi lên đường."
+      }
+    ]
+  }
 }

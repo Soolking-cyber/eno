@@ -373,5 +373,24 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-26"
+  "lastChecked": "2026-11-26",
+  "images": {
+    "hero": {
+      "id": "32bc57c41f94515f38931230c0f1dbdc8ddbb17fa2df813bc84a8e5834a1db48",
+      "w": 1672,
+      "h": 941,
+      "alt": "Các tòa căn hộ cao thấp nằm bên dòng sông xanh mát, phía trước là ban công có cây cảnh và chìa khóa thuê nhà.",
+      "caption": "Tìm hiểu căn hộ cho thuê theo quận tại Thành phố Hồ Chí Minh."
+    },
+    "figures": [
+      {
+        "id": "785813d625ab6767f99627f27c02c8adfd3e48115fdbe0c66fceaf30de8678b3",
+        "w": 1448,
+        "h": 1086,
+        "after": "nen-thue-can-ho-quan-nao",
+        "alt": "Ba cụm tòa căn hộ nằm phía trên các đồng xu trống, với chiếc ví và chìa khóa nhà ở phía trước.",
+        "caption": "So sánh ngân sách thuê khi chọn khu vực sinh sống."
+      }
+    ]
+  }
 }

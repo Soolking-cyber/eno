@@ -426,5 +426,24 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-11-26"
+  "lastChecked": "2026-11-26",
+  "images": {
+    "hero": {
+      "id": "774458588f29976835877a6caa9417cb8909245cf357a5489c343abcb2da77ba",
+      "w": 1672,
+      "h": 941,
+      "alt": "Tranh minh họa phố xá với ban công xanh, kiến trúc cổ, cao ốc hiện đại, người đi bộ và xe máy.",
+      "caption": "Góc nhìn minh họa về Quận 1 và không gian đô thị."
+    },
+    "figures": [
+      {
+        "id": "3cd7ecfacfd3d5d05dacdf8b233b67d7154c88a04e3fc0776ccc390f20b5dd6d",
+        "w": 1448,
+        "h": 1086,
+        "after": "can-hoi-gi-truoc-khi-xem-nha",
+        "alt": "Hai người trò chuyện ở cửa căn hộ, bên cạnh biểu tượng chìa khóa, điện nước và chỗ đậu xe máy có mái che.",
+        "caption": "Những điều cần trao đổi với chủ nhà trước khi hẹn xem chỗ ở."
+      }
+    ]
+  }
 }

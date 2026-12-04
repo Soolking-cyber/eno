@@ -394,5 +394,24 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-11-24"
+  "lastChecked": "2026-11-24",
+  "images": {
+    "hero": {
+      "id": "9c554d847fdac4f3fc79f7f982a000c90364f77da1d7746575fd08590ea5436b",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two stylized people exchange a key and a coin in front of a house, with a clock above them.",
+      "caption": "A lease connects the lessor and lessee through use of a property, rent and an agreed term."
+    },
+    "figures": [
+      {
+        "id": "b63e9dd2079ee215f74e2bc9548a490bfba91686964b22eeef87ac4997ede01a",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-is-granted-and-returned",
+        "alt": "Hands pass a key, arrows lead past a house and hourglass, and another pair of hands returns the key.",
+        "caption": "Receiving the property, using it for an agreed term and returning it."
+      }
+    ]
+  }
 }

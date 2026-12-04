@@ -448,5 +448,14 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-26"
+  "lastChecked": "2026-11-26",
+  "images": {
+    "hero": {
+      "id": "8ba083faa02da577b397ae112970c2370ea5d2c5bc1d5de286a6373066a697c0",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two people consider apartment buildings beside a winding path and tropical trees, with a key in a thought bubble.",
+      "caption": "Exploring apartment rentals in Ho Chi Minh City."
+    }
+  }
 }

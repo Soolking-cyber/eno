@@ -368,5 +368,24 @@
     "hanoi-vs-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-09"
+  "lastChecked": "2026-11-09",
+  "images": {
+    "hero": {
+      "id": "2094e29360898ccca47f9cd3117dc8be88c57a5c4f35bf08c3e53c9987e1866f",
+      "w": 1672,
+      "h": 941,
+      "alt": "A scooter, helmet, coins and a checkmark appear against a stylized Vietnamese city street and lakeside backdrop.",
+      "caption": "Renting a motorbike in Vietnam: costs and checks before riding."
+    },
+    "figures": [
+      {
+        "id": "25d9fbed39d6005abd38df5cd9021c03ad9f6805f402233aae0b6348fbcc65e4",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-check-a-bike",
+        "alt": "A scooter is surrounded by close-up circles showing a brake lever, headlamp, tyre tread and body scratches.",
+        "caption": "Check the rental bike before you ride off."
+      }
+    ]
+  }
 }

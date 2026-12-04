@@ -362,5 +362,32 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-25"
+  "lastChecked": "2026-11-25",
+  "images": {
+    "hero": {
+      "id": "779e4865183292278061578f6f8c0f78de7d6bd6915887e39b096da990b515fa",
+      "w": 1672,
+      "h": 941,
+      "alt": "Máy tính xách tay minh họa đặt trên bàn cạnh một tờ giấy trắng và ba lô, phía sau có cây nhiệt đới.",
+      "caption": "Máy tính xách tay 14 inch trong không gian làm việc hằng ngày."
+    },
+    "figures": [
+      {
+        "id": "6e38b9a9673225afc8fee100c4414e8971f00ce387269c140af18f505a97dfda",
+        "w": 1448,
+        "h": 1086,
+        "after": "14-inch-la-do-cai-gi",
+        "alt": "Mũi tên chéo màu cam nối hai góc đối diện bên trong màn hình xanh của máy tính xách tay minh họa.",
+        "caption": "Kích thước màn hình được đo theo đường chéo của vùng hiển thị."
+      },
+      {
+        "id": "8d5548c6498b6270faae6222cfc61959cdcf6623fb327caa2ff1be22f0823e44",
+        "w": 1448,
+        "h": 1086,
+        "after": "bo-vua-balo-va-ban-lam-viec",
+        "alt": "Một máy tính gập kín nằm trong ngăn ba lô, bên cạnh là máy tính đang mở và chuột trên bàn nhỏ.",
+        "caption": "Cân nhắc cả kích thước ngăn ba lô và diện tích bàn có thể sử dụng."
+      }
+    ]
+  }
 }

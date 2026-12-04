@@ -408,5 +408,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-24"
+  "lastChecked": "2026-11-24",
+  "images": {
+    "hero": {
+      "id": "9c554d847fdac4f3fc79f7f982a000c90364f77da1d7746575fd08590ea5436b",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai nhân vật cách điệu trao chìa khóa và đồng xu trước một ngôi nhà, phía trên có đồng hồ.",
+      "caption": "Hợp đồng thuê gắn bên cho thuê và bên thuê với việc sử dụng tài sản, tiền thuê và thời hạn."
+    },
+    "figures": [
+      {
+        "id": "b63e9dd2079ee215f74e2bc9548a490bfba91686964b22eeef87ac4997ede01a",
+        "w": 1448,
+        "h": 1086,
+        "after": "thue-duoc-gi-bao-lau-tra-lai",
+        "alt": "Các bàn tay trao chìa khóa, mũi tên đi qua ngôi nhà và đồng hồ cát, rồi chìa khóa được trao lại.",
+        "caption": "Nhận tài sản, sử dụng trong thời hạn đã thỏa thuận và hoàn trả."
+      }
+    ]
+  }
 }

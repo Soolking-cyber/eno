@@ -345,5 +345,24 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-25"
+  "lastChecked": "2026-11-25",
+  "images": {
+    "hero": {
+      "id": "32bc57c41f94515f38931230c0f1dbdc8ddbb17fa2df813bc84a8e5834a1db48",
+      "w": 1672,
+      "h": 941,
+      "alt": "Apartment buildings of different heights line a leafy river, with plants and rental keys on a balcony in the foreground.",
+      "caption": "Exploring apartment rentals across Ho Chi Minh City's districts."
+    },
+    "figures": [
+      {
+        "id": "785813d625ab6767f99627f27c02c8adfd3e48115fdbe0c66fceaf30de8678b3",
+        "w": 1448,
+        "h": 1086,
+        "after": "which-district-fits-my-budget",
+        "alt": "Three groups of apartment buildings sit above blank coin tokens, with a wallet and house keys in the foreground.",
+        "caption": "Compare rental budgets when choosing an area to live."
+      }
+    ]
+  }
 }

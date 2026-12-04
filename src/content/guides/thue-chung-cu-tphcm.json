@@ -418,5 +418,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-26"
+  "lastChecked": "2026-11-26",
+  "images": {
+    "hero": {
+      "id": "8ba083faa02da577b397ae112970c2370ea5d2c5bc1d5de286a6373066a697c0",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai người cân nhắc các tòa chung cư bên lối đi uốn cong và cây nhiệt đới, với chiếc chìa khóa trong bóng suy nghĩ.",
+      "caption": "Tìm hiểu việc thuê chung cư tại TP.HCM."
+    },
+    "figures": [
+      {
+        "id": "c792943ea178d51fb6c6212928cd00212fb7f022cdf117cafdc8c5743a860a34",
+        "w": 1448,
+        "h": 1086,
+        "after": "cach-tim-can-ho-chung-cu",
+        "alt": "Các mô hình nhà, ghim vị trí và chồng tiền xu bao quanh kính lúp bên cạnh những bóng hội thoại trống.",
+        "caption": "Lọc theo khu vực và mức giá, rồi nhắn tin hỏi căn còn trống."
+      }
+    ]
+  }
 }

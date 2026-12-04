@@ -328,5 +328,24 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-11-23"
+  "lastChecked": "2026-11-23",
+  "images": {
+    "hero": {
+      "id": "1269cc9fadb0e4f8d8986e3e06fe05735f10fd956ffdbc85a430dadedeca2b7b",
+      "w": 1672,
+      "h": 941,
+      "alt": "A green used sofa sits in a city apartment beside illustrated details of its wooden frame, cushion and seam.",
+      "caption": "Buying a used sofa in Ho Chi Minh City."
+    },
+    "figures": [
+      {
+        "id": "cfbad5ffd05e5805a2003f6218efd987951e4e062a31edf91da96fd82136ae67",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-to-check-on-a-used-sofa",
+        "alt": "Illustrated hands test a sofa frame and inspect a seam for bed bugs while a person smells a cushion.",
+        "caption": "Check the frame, cushion smell and seams before the sofa is loaded."
+      }
+    ]
+  }
 }

@@ -364,5 +364,32 @@
     "getting-around-ho-chi-minh-city",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-25"
+  "lastChecked": "2026-11-25",
+  "images": {
+    "hero": {
+      "id": "779e4865183292278061578f6f8c0f78de7d6bd6915887e39b096da990b515fa",
+      "w": 1672,
+      "h": 941,
+      "alt": "An illustrated laptop sits on a desk beside a blank sheet of paper and a backpack, with tropical plants behind.",
+      "caption": "A 14-inch laptop in an everyday workspace."
+    },
+    "figures": [
+      {
+        "id": "6e38b9a9673225afc8fee100c4414e8971f00ce387269c140af18f505a97dfda",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-14-inch-measures",
+        "alt": "An orange diagonal arrow connects opposite corners inside the blue display of an illustrated laptop.",
+        "caption": "Screen size is measured diagonally across the display."
+      },
+      {
+        "id": "8d5548c6498b6270faae6222cfc61959cdcf6623fb327caa2ff1be22f0823e44",
+        "w": 1448,
+        "h": 1086,
+        "after": "bag-and-desk-fit",
+        "alt": "A closed laptop rests inside a backpack compartment beside an open laptop and mouse on a small desk.",
+        "caption": "Consider both the bag compartment and available desk space."
+      }
+    ]
+  }
 }

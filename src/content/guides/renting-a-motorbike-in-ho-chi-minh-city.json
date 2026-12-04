@@ -441,5 +441,14 @@
     "is-ho-chi-minh-city-safe",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-24"
+  "lastChecked": "2026-11-24",
+  "images": {
+    "hero": {
+      "id": "3c735eb3691d9d361211dd55b4179b904466cad461a46380a4a0c55e71401d46",
+      "w": 1672,
+      "h": 941,
+      "alt": "A renter and attendant stand beside three motorbikes, with blank paperwork, cash and a helmet on a counter.",
+      "caption": "Preparing to rent a motorbike in Saigon."
+    }
+  }
 }

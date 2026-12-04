@@ -356,5 +356,24 @@
     "moving-to-vietnam-with-family-as-a-teacher",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-26"
+  "lastChecked": "2026-11-26",
+  "images": {
+    "hero": {
+      "id": "d4df5b9800ee7116dc8a3ef15008b7246ffa37270385159ca3945a60ddccca22",
+      "w": 1672,
+      "h": 941,
+      "alt": "An illustration of apartment buildings beside a tree-lined canal, with walkers, cyclists and a small bridge.",
+      "caption": "A conceptual view of the setting for a District 7 rental search."
+    },
+    "figures": [
+      {
+        "id": "75206ee5915712e6254a3c090c149fb37d56e34fab4d97ca25484b886641bd55",
+        "w": 1448,
+        "h": 1086,
+        "after": "district-7-rent-by-area-and-price",
+        "alt": "A conceptual illustration shows an apartment building balanced against plain coins on a green scale.",
+        "caption": "Weighing housing choices against a rental budget."
+      }
+    ]
+  }
 }

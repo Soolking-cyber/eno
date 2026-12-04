@@ -360,5 +360,24 @@
     "is-ho-chi-minh-city-safe",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-24"
+  "lastChecked": "2026-11-24",
+  "images": {
+    "hero": {
+      "id": "3c735eb3691d9d361211dd55b4179b904466cad461a46380a4a0c55e71401d46",
+      "w": 1672,
+      "h": 941,
+      "alt": "Người thuê và nhân viên đứng bên ba chiếc xe máy, cạnh quầy có giấy tờ để trống, tiền và mũ bảo hiểm.",
+      "caption": "Chuẩn bị thuê xe máy ở Sài Gòn."
+    },
+    "figures": [
+      {
+        "id": "149f02f47c96e419e4dd6c9d6ea1768faeea64bcac0ad3bc4e514d82335d198c",
+        "w": 1448,
+        "h": 1086,
+        "after": "kiem-tra-xe-truoc-khi-nhan",
+        "alt": "Hai người kiểm tra và quay video xe tay ga, với các chi tiết phóng to của lốp, tay phanh và vết xước trên thân xe.",
+        "caption": "Kiểm tra và quay video tình trạng xe trước khi nhận."
+      }
+    ]
+  }
 }
