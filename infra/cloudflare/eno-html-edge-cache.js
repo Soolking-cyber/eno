@@ -218,7 +218,7 @@ const PINNED_EN_PATHS = ["/", "/c/furniture-appliances"];
  * that lists a new folder: an older Worker passes `/ko/…` through uncached (correct, only slower). Exact `/ko` or `/ko/…`,
  * never a `/ko` prefix (`/kopi-…`).
  */
-const FOLDERS = ["ru", "ko"];
+const FOLDERS = ["ru", "ko", "fr", "zh-hans", "zh-hant", "ja", "km", "ms", "th", "hi", "fil", "id", "lo", "de", "pl", "ta", "es", "my", "tr", "ar", "he"];
 
 /** The live folder a path is in, or null. */
 function folderOfPath(p) {

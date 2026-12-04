@@ -1,0 +1,33 @@
+{
+ "source": "c7e7ad6936372aea",
+ "strings": {
+  "Fill the tank, note the odometer, ride as normal, then fill up again. Divide the litres of the second fill by the km travelled and multiply by 100. The maker's figure is a starting point, but your own reading reflects your roads and riding.": "Faites le plein, notez le kilométrage au compteur, roulez normalement, puis refaites le plein. Divisez les litres ajoutés lors du second plein par les km parcourus, puis multipliez par 100. Le chiffre du constructeur sert de point de départ, mais votre propre relevé reflète vos routes et votre façon de conduire.",
+  "How do I find my scooter's fuel use per 100 km?": "Comment connaître la consommation de mon scooter aux 100 km ?",
+  "Look at the cost per km here and the fare per km shown in your ride-hailing app for the same trip. Keep in mind that the figure here is fuel only, while a fare also covers the vehicle, its upkeep and the driver.": "Comparez le coût par km indiqué ici avec le tarif par km affiché dans votre application VTC pour le même trajet. Gardez à l'esprit que le chiffre ici ne concerne que le carburant, alors qu'une course couvre aussi le véhicule, son entretien et le chauffeur.",
+  "How do I compare my fuel cost with ride-hailing?": "Comment comparer mon coût de carburant avec une course en VTC ?",
+  "No. It counts fuel only. Add your monthly parking, oil changes and repairs separately to see the full cost of running the vehicle.": "Non. Il ne prend en compte que le carburant. Ajoutez séparément vos frais de stationnement mensuels, vidanges et réparations pour obtenir le coût complet d'utilisation du véhicule.",
+  "Does it include parking and maintenance?": "Le calcul inclut-il le stationnement et l'entretien ?",
+  "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.": "Non. Le calculateur fonctionne dans votre navigateur, et rien de ce que vous saisissez n'est enregistré ni envoyé ailleurs.",
+  "Is anything I type stored?": "Ce que je saisis est-il enregistré ?",
+  "The monthly fuel cost is the km you ride a day times the days a month, times the litres used per 100 km divided by 100, times the price per litre. Enter how far you travel, how much fuel your scooter or car uses and what you pay at the pump, and see the cost for a month, for a year and for each km.": "Le coût mensuel de carburant correspond aux km parcourus par jour, multipliés par le nombre de jours par mois, puis multipliés par les litres consommés aux 100 km divisés par 100, et enfin par le prix du litre. Indiquez la distance parcourue, la consommation de votre scooter ou de votre voiture et le prix payé à la pompe, pour voir le coût par mois, par an et par km.",
+  "With no km travelled the monthly cost is zero. The cost per km still shows what each km would cost.": "Sans km parcourus, le coût mensuel est nul. Le coût par km indique tout de même ce que coûterait chaque km.",
+  "These figures are fuel only. Parking, servicing and repairs come on top.": "Ces montants ne concernent que le carburant. Le stationnement, l'entretien et les réparations s'y ajoutent.",
+  "Fuel cost per month calculator": "Calculateur du coût de carburant par mois",
+  "The distance you travel on a day you use the vehicle, there and back.": "La distance parcourue un jour où vous utilisez le véhicule, aller et retour.",
+  "Km a day": "Km par jour",
+  "How many days in a month you use the vehicle.": "Le nombre de jours dans un mois où vous utilisez le véhicule.",
+  "Days a month": "Jours par mois",
+  "From the maker's figures or your own records, for example 2.2 for 2.2 litres per 100 km.": "Selon les chiffres du constructeur ou vos propres relevés, par exemple 2.2 pour 2.2 litres aux 100 km.",
+  "Fuel use, litres per 100 km": "Consommation, litres aux 100 km",
+  "What you pay for one litre at the pump, in đồng.": "Ce que vous payez pour un litre à la pompe, en đồng.",
+  "Price per litre": "Prix du litre",
+  "Km a month": "Km par mois",
+  "Litres a month": "Litres par mois",
+  "Fuel cost a month": "Coût de carburant par mois",
+  "Fuel cost per km": "Coût de carburant par km",
+  "Fuel cost a year": "Coût de carburant par an",
+  "The km a day are multiplied by the days you travel in a month to give the distance for the month.\n\nThat distance times the litres used per 100 km, divided by 100, gives the litres you burn in a month. The litres times the price per litre give the monthly fuel cost, and 12 months of it give the yearly figure.\n\nThe cost per km is the litres per 100 km times the price per litre, divided by 100. It does not depend on how far you travel, so you can compare it directly with the fare per km of a ride-hailing trip.": "Les km parcourus par jour sont multipliés par le nombre de jours où vous roulez dans un mois, pour obtenir la distance mensuelle.\n\nCette distance, multipliée par les litres consommés aux 100 km, puis divisée par 100, donne les litres brûlés dans le mois. Les litres multipliés par le prix du litre donnent le coût mensuel de carburant, et 12 mois de ce coût donnent le montant annuel.\n\nLe coût par km correspond aux litres consommés aux 100 km, multipliés par le prix du litre, puis divisés par 100. Il ne dépend pas de la distance parcourue, vous pouvez donc le comparer directement au tarif par km d'une course en application de VTC.",
+  "Work out the monthly fuel cost and the cost per km of a scooter or car from your daily distance, fuel use and the price per litre.": "Calculez le coût mensuel de carburant et le coût par km d'un scooter ou d'une voiture à partir de votre distance quotidienne, de votre consommation et du prix du litre.",
+  "It counts fuel only, not parking, oil changes, repairs, insurance or the vehicle itself.\nFuel use changes with traffic, load and riding style, so use an average figure.\nThe fuel price changes during the year: the yearly figure assumes it stays the same.": "Le calcul ne tient compte que du carburant, pas du stationnement, des vidanges, des réparations, de l'assurance ni du véhicule lui-même.\nLa consommation varie selon la circulation, la charge et le style de conduite : utilisez donc une valeur moyenne.\nLe prix du carburant évolue au cours de l'année : le montant annuel suppose qu'il reste identique."
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "source": "c7e7ad6936372aea",
+ "strings": {
+  "Fill the tank, note the odometer, ride as normal, then fill up again. Divide the litres of the second fill by the km travelled and multiply by 100. The maker's figure is a starting point, but your own reading reflects your roads and riding.": "מלאו את המיכל, רשמו את מד הקילומטראז׳, רכבו כרגיל ואז מלאו שוב. חלקו את מספר הליטרים של המילוי השני במספר הקילומטרים שעברתם וכפלו ב-100. המספר של היצרן הוא נקודת התחלה, אבל המספר שתמדדו משקף את הכבישים והרכיבה שלכם.",
+  "How do I find my scooter's fuel use per 100 km?": "איך מוצאים את צריכת הדלק של הקטנוע שלי ל-100 ק״מ?",
+  "Look at the cost per km here and the fare per km shown in your ride-hailing app for the same trip. Keep in mind that the figure here is fuel only, while a fare also covers the vehicle, its upkeep and the driver.": "הסתכלו על עלות לק״מ כאן ועל התעריף לק״מ שמוצג באפליקציית הזמנת נסיעות לאותה נסיעה. זכרו שהמספר כאן כולל דלק בלבד, ואילו התעריף כולל גם את הרכב, התחזוקה שלו והנהג.",
+  "How do I compare my fuel cost with ride-hailing?": "איך משווים את עלות הדלק שלי לנסיעה באפליקציית הזמנת נסיעות?",
+  "No. It counts fuel only. Add your monthly parking, oil changes and repairs separately to see the full cost of running the vehicle.": "לא. המחשבון סופר דלק בלבד. הוסיפו בנפרד את החניה החודשית, החלפות השמן והתיקונים כדי לראות את העלות המלאה של הפעלת הרכב.",
+  "Does it include parking and maintenance?": "האם זה כולל חניה ותחזוקה?",
+  "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.": "לא. המחשבון פועל בדפדפן שלכם, ושום דבר שתקלידו לא נשמר או נשלח לשום מקום.",
+  "Is anything I type stored?": "האם דבר ממה שאני מקליד נשמר?",
+  "The monthly fuel cost is the km you ride a day times the days a month, times the litres used per 100 km divided by 100, times the price per litre. Enter how far you travel, how much fuel your scooter or car uses and what you pay at the pump, and see the cost for a month, for a year and for each km.": "עלות הדלק החודשית היא מספר הקילומטרים שאתם רוכבים ביום, כפול מספר הימים בחודש, כפול הליטרים שנצרכים ל-100 ק״מ חלקי 100, כפול מחיר הליטר. הזינו כמה אתם נוסעים, כמה דלק הקטנוע או המכונית צורכים ומה אתם משלמים בתחנת הדלק, וראו את העלות לחודש, לשנה ולכל ק״מ.",
+  "With no km travelled the monthly cost is zero. The cost per km still shows what each km would cost.": "אם לא נסעתם ק״מ, העלות החודשית היא אפס. עלות לק״מ עדיין מוצגת ומראה כמה היה עולה כל ק״מ.",
+  "These figures are fuel only. Parking, servicing and repairs come on top.": "הנתונים האלה כוללים דלק בלבד. חניה, טיפולים ותיקונים מתווספים מעל לכך.",
+  "Fuel cost per month calculator": "מחשבון עלות דלק חודשית",
+  "The distance you travel on a day you use the vehicle, there and back.": "המרחק שאתם נוסעים ביום שבו אתם משתמשים ברכב, הלוך וחזור.",
+  "Km a day": "ק״מ ליום",
+  "How many days in a month you use the vehicle.": "כמה ימים בחודש אתם משתמשים ברכב.",
+  "Days a month": "ימים בחודש",
+  "From the maker's figures or your own records, for example 2.2 for 2.2 litres per 100 km.": "מנתוני היצרן או מהרישומים שלכם, למשל 2.2 עבור 2.2 ליטרים ל-100 ק״מ.",
+  "Fuel use, litres per 100 km": "צריכת דלק, ליטרים ל-100 ק״מ",
+  "What you pay for one litre at the pump, in đồng.": "מה שאתם משלמים על ליטר אחד בתחנת הדלק, ב-đồng.",
+  "Price per litre": "מחיר לליטר",
+  "Km a month": "ק״מ בחודש",
+  "Litres a month": "ליטרים בחודש",
+  "Fuel cost a month": "עלות דלק בחודש",
+  "Fuel cost per km": "עלות דלק לק״מ",
+  "Fuel cost a year": "עלות דלק בשנה",
+  "The km a day are multiplied by the days you travel in a month to give the distance for the month.\n\nThat distance times the litres used per 100 km, divided by 100, gives the litres you burn in a month. The litres times the price per litre give the monthly fuel cost, and 12 months of it give the yearly figure.\n\nThe cost per km is the litres per 100 km times the price per litre, divided by 100. It does not depend on how far you travel, so you can compare it directly with the fare per km of a ride-hailing trip.": "ק״מ ליום מוכפלים בימים שבהם אתם נוסעים בחודש, כדי לקבל את המרחק לחודש.\n\nהמרחק הזה כפול הליטרים שנצרכים ל-100 ק״מ, חלקי 100, נותן את מספר הליטרים שנשרפים בחודש. הליטרים כפול מחיר הליטר נותנים את עלות הדלק החודשית, ו-12 חודשים של עלות זו נותנים את הנתון השנתי.\n\nעלות לק״מ היא הליטרים ל-100 ק״מ כפול מחיר הליטר, חלקי 100. היא אינה תלויה במרחק שאתם נוסעים, ולכן אפשר להשוות אותה ישירות לתעריף לק״מ של נסיעה באפליקציית הזמנת נסיעות.",
+  "Work out the monthly fuel cost and the cost per km of a scooter or car from your daily distance, fuel use and the price per litre.": "חשבו את עלות הדלק החודשית ואת עלות הק״מ של קטנוע או מכונית, לפי המרחק היומי, צריכת הדלק ומחיר הליטר.",
+  "It counts fuel only, not parking, oil changes, repairs, insurance or the vehicle itself.\nFuel use changes with traffic, load and riding style, so use an average figure.\nThe fuel price changes during the year: the yearly figure assumes it stays the same.": "המחשבון סופר דלק בלבד, לא חניה, החלפות שמן, תיקונים, ביטוח או הרכב עצמו.\nצריכת הדלק משתנה לפי התנועה, המשא וסגנון הרכיבה, לכן השתמשו בנתון ממוצע.\nמחיר הדלק משתנה במהלך השנה: הנתון השנתי מניח שהמחיר נשאר זהה."
+ }
+}

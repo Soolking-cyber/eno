@@ -1,0 +1,33 @@
+{
+ "source": "c7e7ad6936372aea",
+ "strings": {
+  "Fill the tank, note the odometer, ride as normal, then fill up again. Divide the litres of the second fill by the km travelled and multiply by 100. The maker's figure is a starting point, but your own reading reflects your roads and riding.": "Punuan ang tangke, itala ang odometer, magmaneho nang karaniwan, at punuan ulit. Hatiin ang litro ng ikalawang pagpuno sa km na nilakbay at i-multiply sa 100. Ang datos ng gumawa ay panimulang punto lamang, ngunit ang sarili mong obserbasyon ay sumasalamin sa mga kalsada at paraan ng pagmamaneho mo.",
+  "How do I find my scooter's fuel use per 100 km?": "Paano ko malalaman ang fuel use ng scooter ko kada 100 km?",
+  "Look at the cost per km here and the fare per km shown in your ride-hailing app for the same trip. Keep in mind that the figure here is fuel only, while a fare also covers the vehicle, its upkeep and the driver.": "Tingnan ang gastos kada km dito at ang pamasahe kada km na nakikita sa ride-hailing app mo para sa parehong biyahe. Tandaan na ang figure dito ay gasolina lamang, habang ang pamasahe ay sumasaklaw din sa sasakyan, pagpapanatili nito, at drayber.",
+  "How do I compare my fuel cost with ride-hailing?": "Paano ko ihahambing ang gastos ko sa gasolina sa ride-hailing?",
+  "No. It counts fuel only. Add your monthly parking, oil changes and repairs separately to see the full cost of running the vehicle.": "Hindi. Gasolina lamang ang binibilang nito. Idagdag nang hiwalay ang buwanang parking, pagpapalit ng langis, at pagkukumpuni para makita ang buong gastos sa pagpapatakbo ng sasakyan.",
+  "Does it include parking and maintenance?": "Kasama ba ang parking at maintenance?",
+  "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.": "Hindi. Tumatakbo ang calculator sa browser mo, at walang anumang itinatype mo ang itinatabi o ipinapadala kahit saan.",
+  "Is anything I type stored?": "May itinatabi ba sa anumang itinatype ko?",
+  "The monthly fuel cost is the km you ride a day times the days a month, times the litres used per 100 km divided by 100, times the price per litre. Enter how far you travel, how much fuel your scooter or car uses and what you pay at the pump, and see the cost for a month, for a year and for each km.": "Ang buwanang gastos sa gasolina ay ang km na binibiyahe mo kada araw, i-multiply sa bilang ng araw sa isang buwan, i-multiply sa litrong nagagamit kada 100 km na hinati sa 100, at i-multiply sa presyo kada litro. Ilagay kung gaano kalayo ang biyahe mo, kung gaano karaming gasolina ang nagagamit ng scooter o kotse mo, at kung magkano ang binabayaran mo sa gasolinahan, at makikita mo ang gastos para sa isang buwan, para sa isang taon, at para sa bawat km.",
+  "With no km travelled the monthly cost is zero. The cost per km still shows what each km would cost.": "Kapag walang km na binibiyahe, zero ang buwanang gastos. Makikita pa rin ang gastos kada km kung magkano ang bawat km.",
+  "These figures are fuel only. Parking, servicing and repairs come on top.": "Gasolina lamang ang mga figure na ito. Dagdag pa rito ang parking, serbisyo, at pagkukumpuni.",
+  "Fuel cost per month calculator": "Calculator ng buwanang gastos sa gasolina",
+  "The distance you travel on a day you use the vehicle, there and back.": "Ang layong binibiyahe mo sa araw na ginagamit mo ang sasakyan, papunta at pabalik.",
+  "Km a day": "Km kada araw",
+  "How many days in a month you use the vehicle.": "Ilang araw sa isang buwan ginagamit mo ang sasakyan.",
+  "Days a month": "Araw kada buwan",
+  "From the maker's figures or your own records, for example 2.2 for 2.2 litres per 100 km.": "Mula sa datos ng gumawa o sa sarili mong talaan, halimbawa 2.2 para sa 2.2 litro kada 100 km.",
+  "Fuel use, litres per 100 km": "Fuel use, litro kada 100 km",
+  "What you pay for one litre at the pump, in đồng.": "Magkano ang binabayaran mo para sa isang litro sa gasolinahan, sa đồng.",
+  "Price per litre": "Presyo kada litro",
+  "Km a month": "Km kada buwan",
+  "Litres a month": "Litro kada buwan",
+  "Fuel cost a month": "Gastos sa gasolina kada buwan",
+  "Fuel cost per km": "Gastos sa gasolina kada km",
+  "Fuel cost a year": "Gastos sa gasolina kada taon",
+  "The km a day are multiplied by the days you travel in a month to give the distance for the month.\n\nThat distance times the litres used per 100 km, divided by 100, gives the litres you burn in a month. The litres times the price per litre give the monthly fuel cost, and 12 months of it give the yearly figure.\n\nThe cost per km is the litres per 100 km times the price per litre, divided by 100. It does not depend on how far you travel, so you can compare it directly with the fare per km of a ride-hailing trip.": "Ang km kada araw ay i-multiply sa mga araw na binibiyahe mo sa isang buwan para makuha ang layo para sa buwan.\n\nAng layong iyon, i-multiply sa litrong nagagamit kada 100 km, na hinati sa 100, ay nagbibigay ng litrong nasusunog mo sa isang buwan. Ang litro na i-multiply sa presyo kada litro ay nagbibigay ng buwanang gastos sa gasolina, at ang 12 buwan nito ay nagbibigay ng taunang figure.\n\nAng gastos kada km ay ang litrong nagagamit kada 100 km, i-multiply sa presyo kada litro, at hatiin sa 100. Hindi ito nakadepende sa layo ng biyahe mo, kaya maihahambing mo ito nang direkta sa pamasahe kada km ng biyahe sa ride-hailing.",
+  "Work out the monthly fuel cost and the cost per km of a scooter or car from your daily distance, fuel use and the price per litre.": "Kalkulahin ang buwanang gastos sa gasolina at gastos kada km ng scooter o kotse mula sa araw-araw mong layo, paggamit ng gasolina, at presyo kada litro.",
+  "It counts fuel only, not parking, oil changes, repairs, insurance or the vehicle itself.\nFuel use changes with traffic, load and riding style, so use an average figure.\nThe fuel price changes during the year: the yearly figure assumes it stays the same.": "Gasolina lamang ang binibilang nito, hindi ang parking, pagpapalit ng langis, pagkukumpuni, insurance, o mismong sasakyan.\nNag-iiba ang paggamit ng gasolina depende sa trapiko, bigat ng dala, at estilo ng pagmamaneho, kaya gumamit ng average na figure.\nNagbabago ang presyo ng gasolina sa buong taon: ipinapalagay ng taunang figure na mananatili ito."
+ }
+}

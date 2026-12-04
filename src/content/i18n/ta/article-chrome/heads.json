@@ -1,0 +1,23 @@
+{
+ "source": "586bf1b1a3f8381b",
+ "strings": {
+  "Ho Chi Minh City Rent Prices by District": "மாவட்ட வாரியாக ஹோ சி மின் நகரம் வாடகை விலைகள்",
+  "Ho Chi Minh City Rent Prices by District, {month}": "மாவட்ட வாரியாக ஹோ சி மின் நகரம் வாடகை விலைகள், {month}",
+  "Median asking rent in Ho Chi Minh City, {day}: {figures} a month. By district, from {count} listings, updated daily.": "{day} நிலவரப்படி ஹோ சி மின் நகரத்தில் கேட்கப்படும் வாடகையின் நடுநிலை மதிப்பு: மாதத்திற்கு {figures}. மாவட்ட வாரியாக, {count} விளம்பரங்களிலிருந்து; தினமும் புதுப்பிக்கப்படுகிறது.",
+  "Median asking rent by district in Ho Chi Minh City for apartments, houses and rooms, recalculated every day from live listings and free to cite.": "அடுக்குமாடி குடியிருப்புகள், வீடுகள் மற்றும் அறைகளுக்கு ஹோ சி மின் நகரத்தில் மாவட்ட வாரியாக கேட்கப்படும் வாடகையின் நடுநிலை மதிப்பு; நேரடி விளம்பரங்களிலிருந்து தினமும் மீண்டும் கணக்கிடப்படுகிறது; மேற்கோள் காட்டுவதற்கு இலவசம்.",
+  "1-bedroom {price}": "1 படுக்கையறை {price}",
+  "2-bedroom {price}": "2 படுக்கையறை {price}",
+  "Green Robusta Coffee Price per kg, Vietnam": "வியட்நாம் பச்சை ரோபஸ்டா காபி கிலோவுக்கான விலை",
+  "Green Robusta Coffee Price per kg, Vietnam ({month})": "வியட்நாம் பச்சை ரோபஸ்டா காபி கிலோவுக்கான விலை ({month})",
+  "eno Trading's wholesale green Robusta listed on {site}, {day}: {low} – {high} per kg, {lowBag} – {highBag} per 60 kg bag. From one bag, by screen grade.": "eno Trading-இன் மொத்த பச்சை ரோபஸ்டா, {site} தளத்தில் பட்டியலிடப்பட்டது, {day} நிலவரப்படி: கிலோவுக்கு {low} – {high}, 60 கிலோ மூட்டைக்கு {lowBag} – {highBag}. ஒரு மூட்டையிலிருந்து, திரை தரத்தின் அடிப்படையில்.",
+  "Wholesale green Robusta from Đắk Lắk listed on {site}: prices per kg, per 60 kg bag and per tonne, by screen grade and defect ratio.": "Đắk Lắk மாகாணத்திலிருந்து மொத்த பச்சை ரோபஸ்டா, {site} தளத்தில் பட்டியலிடப்பட்டது: கிலோவுக்கு, 60 கிலோ மூட்டைக்கு மற்றும் டன்னுக்கு விலைகள், திரை தரம் மற்றும் குறைபாட்டு விகிதத்தின் அடிப்படையில்.",
+  "{name} in Vietnam | {site}": "வியட்நாமில் {name} | {site}",
+  "{name} in Vietnam: live listings with prices, photos and locations on {site}. Filter by area and price.": "வியட்நாமில் {name}: {site} தளத்தில் விலைகள், புகைப்படங்கள் மற்றும் இடங்களுடன் நேரடி விளம்பரங்கள். பகுதி மற்றும் விலையின் அடிப்படையில் வடிகட்டுங்கள்.",
+  "{name}: {place} | {site}": "{name}: {place} | {site}",
+  "{name}, {place}: live listings with prices, photos and locations on {site}. Filter by price.": "{name}, {place}: {site} தளத்தில் விலைகள், புகைப்படங்கள் மற்றும் இடங்களுடன் நேரடி விளம்பரங்கள். விலையின் அடிப்படையில் வடிகட்டுங்கள்.",
+  "{name}: open teaching jobs | {site}": "{name}: தற்போது உள்ள ஆசிரியர் வேலைவாய்ப்புகள் | {site}",
+  "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "{name}-இல் தற்போது உள்ள ஆசிரியர் வேலைவாய்ப்புகள், ஹோ சி மின் நகரம். ஆசிரியர்களிடமிருந்து இதுவரை மதிப்புரைகளோ ஊதிய அறிக்கைகளோ இல்லை.",
+  "{name}: teacher reviews, pay and jobs | {site}": "{name}: ஆசிரியர் மதிப்புரைகள், ஊதியம் மற்றும் வேலைகள் | {site}",
+  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "ஹோ சி மின் நகரத்தில் {name} பற்றி ஆசிரியர்கள் என்ன சொல்கிறார்கள்: வாக்குகள், நல்லது மற்றும் கெட்டது எது, ஆசிரியர்கள் தெரிவித்த ஊதியம் மற்றும் தற்போது உள்ள வேலைவாய்ப்புகள்."
+ }
+}

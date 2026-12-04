@@ -169,6 +169,12 @@ const UNREVIEWABLE = [
   // scripts/gen-chat-lang-data.py (2026-10-20) — ~110KB with no logic. Its reader (vi-restore.ts), its generator and
   // a shape test are reviewed normally. (chat-lang-data.ts ships to browsers, so it is NOT excluded.)
   ':(exclude)src/lib/vi-restore-data.ts',
+  // The language folders' text (owner 2026-12-04, "1 a"): src/content/i18n/<lang>/**.json, machine-written by
+  // scripts/translate-content.mjs, ~150 MB for 21 languages, far past any reviewer's input. Still HASHED. Guarded instead by
+  // src/lib/i18n/article-text.test.ts (every file sound; no visa, residence or immigration word in any language) and by
+  // gen-folder-content.mjs (an incomplete page gets no folder copy). ⚠️ A hand correction to one of these files is hidden
+  // from the reviewer too: say in the commit what changed, and keep the reader (article-text.ts) visible.
+  ':(exclude)src/content/i18n/**/*.json',
 ]
 
 /**
@@ -188,7 +194,9 @@ const UNREVIEWABLE = [
 
 /** The exact content being committed. `--cached` so it matches what the hook will see. */
 export function stagedHash() {
-  const diff = execFileSync('git', ['diff', '--cached'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+  // 512 MB for the HASHED diff (2026-12-04): the 21 language folders' text staged at once is ~130 MB and the old 64 MB cap
+  // threw ENOBUFS before any review. Only the hash reads it; the reviewers read the trimmed `reviewable` below.
+  const diff = execFileSync('git', ['diff', '--cached'], { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 })
   const reviewable = execFileSync('git', ['diff', '--cached', '--', '.', ...UNREVIEWABLE], {
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,

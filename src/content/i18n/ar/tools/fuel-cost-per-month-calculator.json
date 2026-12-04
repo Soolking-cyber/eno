@@ -1,0 +1,33 @@
+{
+ "source": "c7e7ad6936372aea",
+ "strings": {
+  "Fill the tank, note the odometer, ride as normal, then fill up again. Divide the litres of the second fill by the km travelled and multiply by 100. The maker's figure is a starting point, but your own reading reflects your roads and riding.": "املأ الخزان، وسجّل قراءة عداد المسافات، واركب كالمعتاد، ثم اِملأ الخزان مرة أخرى. اقسم لترات التعبئة الثانية على الكيلومترات المقطوعة، ثم اضربها في 100. رقم الشركة المصنّعة نقطة انطلاق، لكن قراءتك الخاصة تعكس طرقك وطريقة قيادتك.",
+  "How do I find my scooter's fuel use per 100 km?": "كيف أحسب استهلاك وقود دراجتي النارية لكل 100 كم؟",
+  "Look at the cost per km here and the fare per km shown in your ride-hailing app for the same trip. Keep in mind that the figure here is fuel only, while a fare also covers the vehicle, its upkeep and the driver.": "قارن تكلفة الكيلومتر هنا مع سعر الكيلومتر الظاهر في تطبيق نقل الركاب لنفس الرحلة. تذكّر أن الرقم هنا يشمل الوقود فقط، بينما يشمل سعر الرحلة أيضًا المركبة وصيانتها والسائق.",
+  "How do I compare my fuel cost with ride-hailing?": "كيف أقارن تكلفة الوقود مع نقل الركاب عبر التطبيقات؟",
+  "No. It counts fuel only. Add your monthly parking, oil changes and repairs separately to see the full cost of running the vehicle.": "لا. يحتسب الوقود فقط. أضف رسوم الركن الشهرية وتغيير الزيت والإصلاحات بشكل منفصل لتعرف التكلفة الكاملة لتشغيل المركبة.",
+  "Does it include parking and maintenance?": "هل يشمل الحساب الركن والصيانة؟",
+  "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.": "لا. تعمل الحاسبة داخل متصفحك، ولا يُخزَّن أو يُرسَل أي شيء تكتبه إلى أي جهة.",
+  "Is anything I type stored?": "هل يُخزَّن أي شيء أكتبه؟",
+  "The monthly fuel cost is the km you ride a day times the days a month, times the litres used per 100 km divided by 100, times the price per litre. Enter how far you travel, how much fuel your scooter or car uses and what you pay at the pump, and see the cost for a month, for a year and for each km.": "تكلفة الوقود الشهرية هي الكيلومترات التي تقطعها يوميًا × عدد أيام الشهر × اللترات المستهلكة لكل 100 كم ÷ 100 × سعر اللتر. أدخل المسافة التي تقطعها، واستهلاك الوقود لدراجتك النارية أو سيارتك، وما تدفعه عند المضخة، لتظهر لك التكلفة لشهر ولسنة ولكل كيلومتر.",
+  "With no km travelled the monthly cost is zero. The cost per km still shows what each km would cost.": "إذا لم تقطع أي كيلومترات، تكون التكلفة الشهرية صفرًا. وتظل تكلفة الكيلومتر تُظهر ما سيكلّفه كل كيلومتر.",
+  "These figures are fuel only. Parking, servicing and repairs come on top.": "هذه الأرقام تشمل الوقود فقط. تُضاف الركن والصيانة والإصلاحات إليها.",
+  "Fuel cost per month calculator": "حاسبة تكلفة الوقود الشهرية",
+  "The distance you travel on a day you use the vehicle, there and back.": "المسافة التي تقطعها في يوم تستخدم فيه المركبة، ذهابًا وإيابًا.",
+  "Km a day": "كيلومترات في اليوم",
+  "How many days in a month you use the vehicle.": "عدد أيام الشهر التي تستخدم فيها المركبة.",
+  "Days a month": "أيام في الشهر",
+  "From the maker's figures or your own records, for example 2.2 for 2.2 litres per 100 km.": "من أرقام الشركة المصنّعة أو من سجلاتك الخاصة، مثل 2.2 لتعني 2.2 لتر لكل 100 كم.",
+  "Fuel use, litres per 100 km": "استهلاك الوقود، لترات لكل 100 كم",
+  "What you pay for one litre at the pump, in đồng.": "ما تدفعه مقابل لتر واحد عند المضخة، بالدونغ.",
+  "Price per litre": "سعر اللتر",
+  "Km a month": "كيلومترات في الشهر",
+  "Litres a month": "لترات في الشهر",
+  "Fuel cost a month": "تكلفة الوقود في الشهر",
+  "Fuel cost per km": "تكلفة الوقود لكل كيلومتر",
+  "Fuel cost a year": "تكلفة الوقود في السنة",
+  "The km a day are multiplied by the days you travel in a month to give the distance for the month.\n\nThat distance times the litres used per 100 km, divided by 100, gives the litres you burn in a month. The litres times the price per litre give the monthly fuel cost, and 12 months of it give the yearly figure.\n\nThe cost per km is the litres per 100 km times the price per litre, divided by 100. It does not depend on how far you travel, so you can compare it directly with the fare per km of a ride-hailing trip.": "تُضرب الكيلومترات في اليوم في أيام السفر في الشهر للحصول على المسافة الشهرية.\n\nثم تُضرب تلك المسافة في اللترات المستهلكة لكل 100 كم، وتُقسم على 100، فتعطي اللترات التي تحرقها في الشهر. وتُضرب اللترات في سعر اللتر فتعطي تكلفة الوقود الشهرية، وتُضرب 12 شهرًا من هذه التكلفة فتعطي الرقم السنوي.\n\nتكلفة الكيلومتر هي اللترات لكل 100 كم × سعر اللتر ÷ 100. وهي لا تعتمد على طول المسافة التي تقطعها، لذا يمكنك مقارنتها مباشرة بسعر الكيلومتر في رحلة نقل ركاب.",
+  "Work out the monthly fuel cost and the cost per km of a scooter or car from your daily distance, fuel use and the price per litre.": "احسب تكلفة الوقود الشهرية وتكلفة الكيلومتر لدراجة نارية أو سيارة، انطلاقًا من المسافة اليومية واستهلاك الوقود وسعر اللتر.",
+  "It counts fuel only, not parking, oil changes, repairs, insurance or the vehicle itself.\nFuel use changes with traffic, load and riding style, so use an average figure.\nThe fuel price changes during the year: the yearly figure assumes it stays the same.": "يحتسب الوقود فقط، لا الركن أو تغيير الزيت أو الإصلاحات أو التأمين أو قيمة المركبة نفسها.\nيتغير استهلاك الوقود بحسب الازدحام والحمولة وأسلوب القيادة، لذا استخدم رقمًا متوسطًا.\nيتغير سعر الوقود خلال العام: يفترض الرقم السنوي أن السعر يبقى ثابتًا."
+ }
+}

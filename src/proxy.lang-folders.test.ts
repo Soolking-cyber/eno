@@ -31,10 +31,12 @@ describe('language folders in the proxy', () => {
     expect((await run('/ko', { 'accept-language': 'vi' })).rewrite).toBe('/vi/ko')
   })
 
-  it('as shipped: the live folders render, a language whose folder is closed does not', async () => {
-    expect(await run('/ko/c/rentals', { cookie: 'lang=en' })).toMatchObject({ rewrite: '/ko/c/rentals', contentLanguage: 'ko' })
-    expect(await run('/ru/c/rentals', { cookie: 'lang=en' })).toMatchObject({ rewrite: '/ru/c/rentals', contentLanguage: 'ru' })
-    expect((await run('/ja/c/rentals', { cookie: 'lang=en' })).rewrite).toBe('/en/ja/c/rentals')
+  it('as shipped: every language folder renders (all live since 2026-12-04), and another spelling does not', async () => {
+    for (const f of ['ko', 'ru', 'ja', 'zh-hans', 'ar']) {
+      expect(await run(`/${f}/c/rentals`, { cookie: 'lang=en' })).toMatchObject({ rewrite: `/${f}/c/rentals`, contentLanguage: f })
+    }
+    expect((await run('/zh-Hans/c/rentals', { cookie: 'lang=en' })).rewrite).toBe('/en/zh-Hans/c/rentals')
+    expect((await run('/xx/c/rentals', { cookie: 'lang=en' })).rewrite).toBe('/en/xx/c/rentals')
   })
 
   it('on: the folder\'s language for everyone, at the plain path, query kept', async () => {

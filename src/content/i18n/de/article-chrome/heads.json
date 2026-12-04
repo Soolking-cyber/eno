@@ -1,0 +1,23 @@
+{
+ "source": "586bf1b1a3f8381b",
+ "strings": {
+  "Ho Chi Minh City Rent Prices by District": "Mietpreise nach Distrikt in Ho-Chi-Minh-Stadt",
+  "Ho Chi Minh City Rent Prices by District, {month}": "Mietpreise nach Distrikt in Ho-Chi-Minh-Stadt, {month}",
+  "Median asking rent in Ho Chi Minh City, {day}: {figures} a month. By district, from {count} listings, updated daily.": "Median der Angebotsmiete in Ho-Chi-Minh-Stadt, {day}: {figures} pro Monat. Nach Distrikt, aus {count} Anzeigen, täglich aktualisiert.",
+  "Median asking rent by district in Ho Chi Minh City for apartments, houses and rooms, recalculated every day from live listings and free to cite.": "Median der Angebotsmiete nach Distrikt in Ho-Chi-Minh-Stadt für Wohnungen, Häuser und Zimmer, jeden Tag aus aktuellen Anzeigen neu berechnet und frei zitierbar.",
+  "1-bedroom {price}": "Mit 1 Schlafzimmer {price}",
+  "2-bedroom {price}": "Mit 2 Schlafzimmern {price}",
+  "Green Robusta Coffee Price per kg, Vietnam": "Preis für grünen Robusta-Kaffee pro kg, Vietnam",
+  "Green Robusta Coffee Price per kg, Vietnam ({month})": "Preis für grünen Robusta-Kaffee pro kg, Vietnam ({month})",
+  "eno Trading's wholesale green Robusta listed on {site}, {day}: {low} – {high} per kg, {lowBag} – {highBag} per 60 kg bag. From one bag, by screen grade.": "Großhandelspreise für grünen Robusta von eno Trading, veröffentlicht auf {site}, {day}: {low} – {high} pro kg, {lowBag} – {highBag} pro 60-kg-Sack. Ab einem Sack, nach Siebgröße.",
+  "Wholesale green Robusta from Đắk Lắk listed on {site}: prices per kg, per 60 kg bag and per tonne, by screen grade and defect ratio.": "Großhandelspreise für grünen Robusta aus Đắk Lắk, veröffentlicht auf {site}: Preise pro kg, pro 60-kg-Sack und pro Tonne, nach Siebgröße und Fehleranteil.",
+  "{name} in Vietnam | {site}": "{name} in Vietnam | {site}",
+  "{name} in Vietnam: live listings with prices, photos and locations on {site}. Filter by area and price.": "{name} in Vietnam: aktuelle Anzeigen mit Preisen, Fotos und Standorten auf {site}. Nach Gegend und Preis filtern.",
+  "{name}: {place} | {site}": "{name}: {place} | {site}",
+  "{name}, {place}: live listings with prices, photos and locations on {site}. Filter by price.": "{name}, {place}: aktuelle Anzeigen mit Preisen, Fotos und Standorten auf {site}. Nach Preis filtern.",
+  "{name}: open teaching jobs | {site}": "{name}: offene Stellen für Lehrkräfte | {site}",
+  "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "Offene Stellen für Lehrkräfte bei {name} in Ho-Chi-Minh-Stadt. Bisher gibt es keine Bewertungen oder Gehaltsberichte von Lehrkräften.",
+  "{name}: teacher reviews, pay and jobs | {site}": "{name}: Bewertungen von Lehrkräften, Gehalt und Stellen | {site}",
+  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "Was Lehrkräfte über {name} in Ho-Chi-Minh-Stadt sagen: Stimmen, was gut und was schlecht ist, von Lehrkräften gemeldetes Gehalt und offene Stellen."
+ }
+}

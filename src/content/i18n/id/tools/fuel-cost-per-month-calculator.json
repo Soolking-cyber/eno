@@ -1,0 +1,33 @@
+{
+ "source": "c7e7ad6936372aea",
+ "strings": {
+  "Fill the tank, note the odometer, ride as normal, then fill up again. Divide the litres of the second fill by the km travelled and multiply by 100. The maker's figure is a starting point, but your own reading reflects your roads and riding.": "Isi penuh tangki, catat angka odometer, berkendara seperti biasa, lalu isi penuh lagi. Bagi jumlah liter pada pengisian kedua dengan jarak yang ditempuh (km), lalu kalikan 100. Angka dari pabrikan hanya titik awal, tetapi hasil pengukuran Anda sendiri mencerminkan kondisi jalan dan cara berkendara Anda.",
+  "How do I find my scooter's fuel use per 100 km?": "Bagaimana cara mengetahui konsumsi bahan bakar skuter saya per 100 km?",
+  "Look at the cost per km here and the fare per km shown in your ride-hailing app for the same trip. Keep in mind that the figure here is fuel only, while a fare also covers the vehicle, its upkeep and the driver.": "Lihat biaya per km di sini dan tarif per km yang tertera di aplikasi ojek daring Anda untuk perjalanan yang sama. Perlu diingat bahwa angka di sini hanya bahan bakar, sedangkan tarif juga mencakup kendaraan, perawatannya, dan pengemudi.",
+  "How do I compare my fuel cost with ride-hailing?": "Bagaimana cara membandingkan biaya bahan bakar saya dengan ojek daring?",
+  "No. It counts fuel only. Add your monthly parking, oil changes and repairs separately to see the full cost of running the vehicle.": "Tidak. Angka ini hanya menghitung bahan bakar. Tambahkan biaya parkir, ganti oli, dan perbaikan bulanan Anda secara terpisah untuk melihat biaya penuh menjalankan kendaraan.",
+  "Does it include parking and maintenance?": "Apakah termasuk parkir dan perawatan?",
+  "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.": "Tidak. Kalkulator ini berjalan di peramban Anda, dan apa pun yang Anda ketik tidak disimpan atau dikirim ke mana pun.",
+  "Is anything I type stored?": "Apakah data yang saya ketik disimpan?",
+  "The monthly fuel cost is the km you ride a day times the days a month, times the litres used per 100 km divided by 100, times the price per litre. Enter how far you travel, how much fuel your scooter or car uses and what you pay at the pump, and see the cost for a month, for a year and for each km.": "Biaya bahan bakar per bulan adalah km yang Anda tempuh per hari dikali jumlah hari dalam sebulan, dikali liter yang dipakai per 100 km dibagi 100, dikali harga per liter. Masukkan jarak yang Anda tempuh, berapa banyak bahan bakar yang dipakai skuter atau mobil Anda, dan berapa yang Anda bayar di SPBU, lalu lihat biayanya untuk satu bulan, satu tahun, dan setiap km.",
+  "With no km travelled the monthly cost is zero. The cost per km still shows what each km would cost.": "Jika tidak ada km yang ditempuh, biaya bulanan adalah nol. Biaya per km tetap menunjukkan berapa biaya setiap km.",
+  "These figures are fuel only. Parking, servicing and repairs come on top.": "Angka-angka ini hanya bahan bakar. Biaya parkir, servis, dan perbaikan masih ditambahkan.",
+  "Fuel cost per month calculator": "Kalkulator biaya bahan bakar per bulan",
+  "The distance you travel on a day you use the vehicle, there and back.": "Jarak yang Anda tempuh pada hari Anda menggunakan kendaraan, pergi dan pulang.",
+  "Km a day": "Km per hari",
+  "How many days in a month you use the vehicle.": "Berapa hari dalam sebulan Anda menggunakan kendaraan.",
+  "Days a month": "Hari per bulan",
+  "From the maker's figures or your own records, for example 2.2 for 2.2 litres per 100 km.": "Dari angka pabrikan atau catatan Anda sendiri, misalnya 2.2 untuk 2.2 liter per 100 km.",
+  "Fuel use, litres per 100 km": "Konsumsi bahan bakar, liter per 100 km",
+  "What you pay for one litre at the pump, in đồng.": "Yang Anda bayar untuk satu liter di SPBU, dalam đồng.",
+  "Price per litre": "Harga per liter",
+  "Km a month": "Km per bulan",
+  "Litres a month": "Liter per bulan",
+  "Fuel cost a month": "Biaya bahan bakar per bulan",
+  "Fuel cost per km": "Biaya bahan bakar per km",
+  "Fuel cost a year": "Biaya bahan bakar per tahun",
+  "The km a day are multiplied by the days you travel in a month to give the distance for the month.\n\nThat distance times the litres used per 100 km, divided by 100, gives the litres you burn in a month. The litres times the price per litre give the monthly fuel cost, and 12 months of it give the yearly figure.\n\nThe cost per km is the litres per 100 km times the price per litre, divided by 100. It does not depend on how far you travel, so you can compare it directly with the fare per km of a ride-hailing trip.": "Km per hari dikalikan jumlah hari Anda bepergian dalam sebulan untuk mendapatkan jarak tempuh per bulan.\n\nJarak tersebut dikalikan liter yang dipakai per 100 km, dibagi 100, menghasilkan liter yang dibakar dalam sebulan. Liter dikalikan harga per liter menghasilkan biaya bahan bakar bulanan, dan 12 bulan darinya menghasilkan angka tahunan.\n\nBiaya per km adalah liter per 100 km dikalikan harga per liter, dibagi 100. Angka ini tidak bergantung pada seberapa jauh Anda bepergian, sehingga Anda bisa langsung membandingkannya dengan tarif per km perjalanan ojek daring.",
+  "Work out the monthly fuel cost and the cost per km of a scooter or car from your daily distance, fuel use and the price per litre.": "Hitung biaya bahan bakar bulanan dan biaya per km untuk skuter atau mobil dari jarak harian, konsumsi bahan bakar, dan harga per liter Anda.",
+  "It counts fuel only, not parking, oil changes, repairs, insurance or the vehicle itself.\nFuel use changes with traffic, load and riding style, so use an average figure.\nThe fuel price changes during the year: the yearly figure assumes it stays the same.": "Angka ini hanya menghitung bahan bakar, bukan parkir, ganti oli, perbaikan, asuransi, atau kendaraannya sendiri.\nKonsumsi bahan bakar berubah tergantung lalu lintas, beban, dan gaya berkendara, jadi gunakan angka rata-rata.\nHarga bahan bakar berubah sepanjang tahun: angka tahunan mengasumsikan harganya tetap."
+ }
+}

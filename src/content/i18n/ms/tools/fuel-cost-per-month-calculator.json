@@ -1,0 +1,33 @@
+{
+ "source": "c7e7ad6936372aea",
+ "strings": {
+  "Fill the tank, note the odometer, ride as normal, then fill up again. Divide the litres of the second fill by the km travelled and multiply by 100. The maker's figure is a starting point, but your own reading reflects your roads and riding.": "Isi tangki, catat bacaan odometer, tunggang seperti biasa, kemudian isi semula. Bahagikan liter isian kedua dengan km yang dilalui dan darabkan hasilnya dengan 100. Angka pengilang ialah titik permulaan, tetapi bacaan anda sendiri mencerminkan jalan dan cara tunggangan anda.",
+  "How do I find my scooter's fuel use per 100 km?": "Bagaimanakah saya mencari penggunaan bahan api skuter saya bagi setiap 100 km?",
+  "Look at the cost per km here and the fare per km shown in your ride-hailing app for the same trip. Keep in mind that the figure here is fuel only, while a fare also covers the vehicle, its upkeep and the driver.": "Lihat kos setiap km di sini dan tambang setiap km yang ditunjukkan dalam aplikasi tumpangan anda untuk perjalanan yang sama. Ingat bahawa angka di sini hanya untuk bahan api, manakala tambang juga merangkumi kenderaan, penyelenggaraannya dan pemandu.",
+  "How do I compare my fuel cost with ride-hailing?": "Bagaimanakah saya membandingkan kos bahan api saya dengan tumpangan?",
+  "No. It counts fuel only. Add your monthly parking, oil changes and repairs separately to see the full cost of running the vehicle.": "Tidak. Ia hanya mengira bahan api. Tambahkan tempat letak kereta bulanan, pertukaran minyak dan pembaikan anda secara berasingan untuk melihat kos penuh menjalankan kenderaan.",
+  "Does it include parking and maintenance?": "Adakah ia termasuk tempat letak kereta dan penyelenggaraan?",
+  "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.": "Tidak. Kalkulator ini berjalan dalam pelayar anda, dan apa-apa yang anda taip tidak disimpan atau dihantar ke mana-mana.",
+  "Is anything I type stored?": "Adakah apa-apa yang saya taip disimpan?",
+  "The monthly fuel cost is the km you ride a day times the days a month, times the litres used per 100 km divided by 100, times the price per litre. Enter how far you travel, how much fuel your scooter or car uses and what you pay at the pump, and see the cost for a month, for a year and for each km.": "Kos bahan api bulanan ialah km yang anda tunggang sehari didarabkan dengan bilangan hari dalam sebulan, kemudian didarabkan dengan liter yang digunakan bagi setiap 100 km dibahagi 100, dan didarabkan dengan harga setiap liter. Masukkan jarak perjalanan anda, berapa banyak bahan api yang digunakan oleh skuter atau kereta anda dan apa yang anda bayar di stesen minyak, dan lihat kos bagi sebulan, bagi setahun dan bagi setiap km.",
+  "With no km travelled the monthly cost is zero. The cost per km still shows what each km would cost.": "Jika tiada km dilalui, kos bulanan ialah sifar. Kos setiap km tetap dipaparkan, menunjukkan kos bagi setiap km.",
+  "These figures are fuel only. Parking, servicing and repairs come on top.": "Angka-angka ini hanya bahan api. Tempat letak kereta, servis dan pembaikan adalah tambahan di atas angka ini.",
+  "Fuel cost per month calculator": "Kalkulator kos bahan api bulanan",
+  "The distance you travel on a day you use the vehicle, there and back.": "Jarak yang anda tempuh pada hari anda menggunakan kenderaan, pergi dan balik.",
+  "Km a day": "Km sehari",
+  "How many days in a month you use the vehicle.": "Berapa hari dalam sebulan anda menggunakan kenderaan.",
+  "Days a month": "Hari sebulan",
+  "From the maker's figures or your own records, for example 2.2 for 2.2 litres per 100 km.": "Daripada angka pengilang atau rekod anda sendiri, contohnya 2.2 bagi 2.2 liter setiap 100 km.",
+  "Fuel use, litres per 100 km": "Penggunaan bahan api, liter setiap 100 km",
+  "What you pay for one litre at the pump, in đồng.": "Apa yang anda bayar bagi satu liter di stesen minyak, dalam đồng.",
+  "Price per litre": "Harga setiap liter",
+  "Km a month": "Km sebulan",
+  "Litres a month": "Liter sebulan",
+  "Fuel cost a month": "Kos bahan api sebulan",
+  "Fuel cost per km": "Kos bahan api setiap km",
+  "Fuel cost a year": "Kos bahan api setahun",
+  "The km a day are multiplied by the days you travel in a month to give the distance for the month.\n\nThat distance times the litres used per 100 km, divided by 100, gives the litres you burn in a month. The litres times the price per litre give the monthly fuel cost, and 12 months of it give the yearly figure.\n\nThe cost per km is the litres per 100 km times the price per litre, divided by 100. It does not depend on how far you travel, so you can compare it directly with the fare per km of a ride-hailing trip.": "Km sehari didarabkan dengan bilangan hari anda menggunakan kenderaan dalam sebulan untuk mendapatkan jarak bagi sebulan.\n\nJarak itu didarabkan dengan liter yang digunakan bagi setiap 100 km, dibahagi 100, memberikan liter yang dibakar dalam sebulan. Liter didarabkan dengan harga setiap liter memberikan kos bahan api bulanan, dan 12 bulan daripadanya memberikan angka tahunan.\n\nKos setiap km ialah liter bagi setiap 100 km didarabkan dengan harga setiap liter, dibahagi 100. Ia tidak bergantung pada jarak yang anda tempuh, jadi anda boleh membandingkannya terus dengan tambang setiap km bagi perjalanan tumpangan.",
+  "Work out the monthly fuel cost and the cost per km of a scooter or car from your daily distance, fuel use and the price per litre.": "Kira kos bahan api bulanan dan kos setiap km bagi skuter atau kereta daripada jarak harian anda, penggunaan bahan api dan harga setiap liter.",
+  "It counts fuel only, not parking, oil changes, repairs, insurance or the vehicle itself.\nFuel use changes with traffic, load and riding style, so use an average figure.\nThe fuel price changes during the year: the yearly figure assumes it stays the same.": "Ia hanya mengira bahan api, bukan tempat letak kereta, pertukaran minyak, pembaikan, insurans atau kenderaan itu sendiri.\nPenggunaan bahan api berubah mengikut kesesakan lalu lintas, muatan dan gaya tunggangan, jadi gunakan angka purata.\nHarga bahan api berubah sepanjang tahun: angka tahunan mengandaikan harga itu kekal sama."
+ }
+}

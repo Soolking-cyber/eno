@@ -1,0 +1,23 @@
+{
+ "source": "586bf1b1a3f8381b",
+ "strings": {
+  "Ho Chi Minh City Rent Prices by District": "מחירי שכירות בהו צ'י מין סיטי לפי רובע",
+  "Ho Chi Minh City Rent Prices by District, {month}": "מחירי שכירות בהו צ'י מין סיטי לפי רובע, {month}",
+  "Median asking rent in Ho Chi Minh City, {day}: {figures} a month. By district, from {count} listings, updated daily.": "חציון השכירות המבוקשת בהו צ'י מין סיטי, {day}: {figures} לחודש. לפי רובע, מתוך {count} מודעות, מתעדכן מדי יום.",
+  "Median asking rent by district in Ho Chi Minh City for apartments, houses and rooms, recalculated every day from live listings and free to cite.": "חציון השכירות המבוקשת לפי רובע בהו צ'י מין סיטי, לדירות, לבתים ולחדרים, מחושב מחדש מדי יום מהמודעות החיות, וניתן לצטט בחופשיות.",
+  "1-bedroom {price}": "עם 1 חדר שינה {price}",
+  "2-bedroom {price}": "עם 2 חדרי שינה {price}",
+  "Green Robusta Coffee Price per kg, Vietnam": "מחיר קפה רובוסטה ירוק לק״ג, וייטנאם",
+  "Green Robusta Coffee Price per kg, Vietnam ({month})": "מחיר קפה רובוסטה ירוק לק״ג, וייטנאם ({month})",
+  "eno Trading's wholesale green Robusta listed on {site}, {day}: {low} – {high} per kg, {lowBag} – {highBag} per 60 kg bag. From one bag, by screen grade.": "רובוסטה ירוקה סיטונאית של eno Trading המופיעה ב-{site}, {day}: {low} – {high} לק״ג, {lowBag} – {highBag} לשק של 60 ק״ג. החל משק אחד, לפי דרגת גודל הגרגר.",
+  "Wholesale green Robusta from Đắk Lắk listed on {site}: prices per kg, per 60 kg bag and per tonne, by screen grade and defect ratio.": "רובוסטה ירוקה סיטונאית מ-Đắk Lắk המופיעה ב-{site}: מחירים לק״ג, לשק של 60 ק״ג ולטון, לפי דרגת גודל הגרגר ושיעור הפגמים.",
+  "{name} in Vietnam | {site}": "{name} בוייטנאם | {site}",
+  "{name} in Vietnam: live listings with prices, photos and locations on {site}. Filter by area and price.": "{name} בוייטנאם: מודעות חיות עם מחירים, תמונות ומיקומים ב-{site}. סננו לפי אזור ומחיר.",
+  "{name}: {place} | {site}": "{name}: {place} | {site}",
+  "{name}, {place}: live listings with prices, photos and locations on {site}. Filter by price.": "{name}, {place}: מודעות חיות עם מחירים, תמונות ומיקומים ב-{site}. סננו לפי מחיר.",
+  "{name}: open teaching jobs | {site}": "{name}: משרות הוראה פתוחות | {site}",
+  "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "משרות הוראה פתוחות ב-{name}, הו צ'י מין סיטי. עדיין אין ביקורות או דיווחי שכר ממורים.",
+  "{name}: teacher reviews, pay and jobs | {site}": "{name}: ביקורות מורים, שכר ומשרות | {site}",
+  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "מה המורים אומרים על {name}, הו צ'י מין סיטי: הצבעות, מה טוב ומה רע, שכר שדיווחו עליו מורים ומשרות פתוחות."
+ }
+}

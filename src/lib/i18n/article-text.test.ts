@@ -122,18 +122,50 @@ describe('the files reach the server, and never the bundler', () => {
 
 /**
  * ⛔ eno.vn may not mention entry or stay documents (src/test/edition-words.ts). The translator refuses such a text when it writes it, but a file
- * can be edited by hand: this reads every committed translation, in Latin script, in Russian and in Korean.
+ * can be edited by hand: this reads every committed translation, in Latin script, in Russian, in Korean and in French, and since every
+ * language opened (2026-12-04) the visa, residence and immigration words of each of the others (OTHER).
  */
 describe('no committed translation carries a word eno.vn may not print', () => {
   const RU = /(?<!\p{L})(?:без)?(?:e-?)?виз(?:а|ы|у|е|ой|ою|ам|ами|ах|ов\p{L}*)(?!\p{L})|(?<!\p{L})(?:е-?)?виз(?!\p{L})|виза-?ран|безвиз|пейпал|внж|вид\p{L}*\s+на\s+жительство|иммигра|миграционн/iu
   // 비자 is also the middle of 소비자 (consumer) and 준비자금 (money put by); 사증 = the formal word. 페이팔 = PayPal.
   const KO = /(?!(?<=[준구정장설경대수])비자[료격재원금])(?<!소)비자(?!금)|사증|페이팔|거류증|거주증|체류증|체류 ?허가|체류 ?자격|출입국|이민|영주권|외국인등록증/u
+  // French says "titre de séjour" for a residence permit and "itinéraire de voyage" for an itinerary (as eno Reach refuses them); visa and PayPal are in EDITION_BANNED.
+  const FR = /(?:titre|carte|permis|autorisation|document)s? de (?:séjour|résident|résidence)|résiden(?:ce|t|te|ts|tes) permanent\p{L}*|(?<!\p{L})(?:imm|ém)igr\p{L}*|(?<!\p{L})migratoires?|programme\s+de\s+voyage|itinéraire\s+de\s+voyage/iu
+  // The words for visa, residence permit and immigration in the other languages, held to the same rule as French: banned unless the English
+  // sentence itself is one EDITION_BANNED allows through. Polish `wiz…` stops before a letter, so `wizyta` (a visit) passes;
+  // Tamil விசா before a letter or mark is விசாரணை (an enquiry). Inflected forms count (Turkish vizesi, German Arbeitsvisum, Arabic
+  // تأشيرات, Hebrew ויזות; but Arabic تأشير alone = pointing, a touchpad, and Hebrew מאשרת = approves); Filipino `bisa` is left out (Indonesian `bisa` = can), its `visa` is EDITION_BANNED's.
+  const OTHER = /ビザ|査証|在留(?:カード|資格)|永住|入国管理|出入国|签证|簽證|居留[证證许許]|移民|出入境|贝宝|貝寶|วีซ่า|ตรวจคนเข้าเมือง|वीज़ा|वीजा|आव्रजन|आप्रवासन|अप्रवासन|ទិដ្ឋាការ|ວີຊາ|ဗီဇာ|விசா(?![\p{L}\p{M}])|குடியேற்ற|تأشير(?:ة|ات|ت)\p{L}*|فيزا|هجرة|إقامة دائمة|تصريح إقامة|ויז(?:ה|ות)|(?<!\p{L})[הובל]?אשר(?:ה|ות|ת)(?!\p{L})|הגירה|\p{L}*visum\p{L}*|visums|(?<!\p{L})(?:visados?|vize\p{L}*|wiz(?:a|y|ę|ie|ą|om|ami|ach)|(?:bez)?wizow\p{L}*|aufenthalts(?:titel|erlaubnis|genehmigung)\p{L}*|einwander\p{L}*|inmigraci\p{L}*|imigra\p{L}*|imigrasi|imigrasyon|oturma izni|ikamet izni|izin tinggal|karta pobytu|permiso de residencia)(?!\p{L})/iu
+  // EDITION_BANNED's `evisa` has no word edge (it catches "eVisa" in English copy), so in a translation it also hits Spanish "revisar" (to check):
+  // here it must start a word.
+  const BANNED = new RegExp(EDITION_BANNED.source.replace('evisa', '\\bevisa'), EDITION_BANNED.flags)
   const dir = 'src/content/i18n'
   for (const lang of readdirSync(dir)) it(lang, () => {
     const bad: string[] = []
     for (const fam of readdirSync(join(dir, lang))) for (const f of readdirSync(join(dir, lang, fam))) {
       const strings = JSON.parse(readFileSync(join(dir, lang, fam, f), 'utf8')).strings as Record<string, string>
-      for (const [en, tx] of Object.entries(strings)) if ((EDITION_BANNED.test(tx) && !EDITION_BANNED.test(en)) || RU.test(tx) || KO.test(tx)) bad.push(`${fam}/${f}: ${tx.slice(0, 80)}`)
+      for (const [en, tx] of Object.entries(strings)) if ((BANNED.test(tx) && !EDITION_BANNED.test(en)) || RU.test(tx) || KO.test(tx) || (lang === 'fr' && FR.test(tx) && !EDITION_BANNED.test(en)) || (OTHER.test(tx) && !EDITION_BANNED.test(en))) bad.push(`${fam}/${f}: ${tx.slice(0, 80)}`)
+    }
+    expect(bad).toEqual([])
+  })
+})
+
+/**
+ * ⛔ A TRANSLATION LINKS ONLY WHERE ITS ENGLISH DOES (2026-12-04). These files are hidden from the commit reviewer (scripts/second-opinion.mjs
+ * UNREVIEWABLE), so a hand edit adding a link, or a translator inventing one, would reach eno.vn unread: every link target and bare web
+ * address in a translated string must appear in its English source.
+ */
+describe('no committed translation adds a link its English does not have', () => {
+  const targets = (t: string) => [...t.matchAll(/\]\(([^)\s]+)\)|https?:\/\/[^\s)\]>"']+/g)].map((m) => (m[1] ?? m[0]).replace(/[.,;:!?]+$/, ''))
+  const dir = 'src/content/i18n'
+  for (const lang of readdirSync(dir)) it(lang, () => {
+    const bad: string[] = []
+    for (const fam of readdirSync(join(dir, lang))) for (const f of readdirSync(join(dir, lang, fam))) {
+      const strings = JSON.parse(readFileSync(join(dir, lang, fam, f), 'utf8')).strings as Record<string, string>
+      for (const [en, tx] of Object.entries(strings)) {
+        const known = new Set(targets(en))
+        for (const t of targets(tx)) if (!known.has(t) && !en.includes(t)) bad.push(`${fam}/${f}: ${t}`)
+      }
     }
     expect(bad).toEqual([])
   })

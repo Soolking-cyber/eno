@@ -1,0 +1,33 @@
+{
+ "source": "c7e7ad6936372aea",
+ "strings": {
+  "Fill the tank, note the odometer, ride as normal, then fill up again. Divide the litres of the second fill by the km travelled and multiply by 100. The maker's figure is a starting point, but your own reading reflects your roads and riding.": "เติมน้ำมันให้เต็มถัง จดเลขระยะทางที่หน้าปัด ขับตามปกติ แล้วเติมน้ำมันให้เต็มอีกครั้ง นำจำนวนลิตรของการเติมครั้งที่สองหารด้วยระยะทางที่ขับ (กม.) แล้วคูณด้วย 100 ตัวเลขจากผู้ผลิตเป็นเพียงจุดเริ่มต้น แต่ค่าที่คุณวัดได้เองจะสะท้อนถนนและลักษณะการขับขี่ของคุณ",
+  "How do I find my scooter's fuel use per 100 km?": "ฉันจะหาอัตราการใช้น้ำมันต่อ 100 กม. ของสกูตเตอร์ได้อย่างไร",
+  "Look at the cost per km here and the fare per km shown in your ride-hailing app for the same trip. Keep in mind that the figure here is fuel only, while a fare also covers the vehicle, its upkeep and the driver.": "ดูค่าใช้จ่ายต่อ กม. ที่นี่ และค่าโดยสารต่อ กม. ที่แสดงในแอปเรียกรถสำหรับการเดินทางเดียวกัน โปรดจำไว้ว่าตัวเลขที่นี่คิดเฉพาะค่าน้ำมัน ส่วนค่าโดยสารยังครอบคลุมตัวรถ ค่าดูแลรักษา และค่าคนขับด้วย",
+  "How do I compare my fuel cost with ride-hailing?": "ฉันจะเปรียบเทียบค่าน้ำมันของฉันกับบริการเรียกรถได้อย่างไร",
+  "No. It counts fuel only. Add your monthly parking, oil changes and repairs separately to see the full cost of running the vehicle.": "ไม่ใช่ ตัวเลขนี้นับเฉพาะค่าน้ำมัน หากต้องการดูค่าใช้จ่ายทั้งหมดในการใช้รถ ให้บวกค่าที่จอดรถรายเดือน ค่าเปลี่ยนน้ำมันเครื่อง และค่าซ่อมเพิ่มเข้าไปแยกต่างหาก",
+  "Does it include parking and maintenance?": "ตัวเลขนี้รวมค่าที่จอดรถและค่าบำรุงรักษาด้วยหรือไม่",
+  "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.": "ไม่มี เครื่องคิดเลขทำงานบนเบราว์เซอร์ของคุณ และข้อมูลที่คุณพิมพ์จะไม่ถูกจัดเก็บหรือส่งไปที่ใดเลย",
+  "Is anything I type stored?": "ข้อมูลที่ฉันพิมพ์จะถูกจัดเก็บไว้หรือไม่",
+  "The monthly fuel cost is the km you ride a day times the days a month, times the litres used per 100 km divided by 100, times the price per litre. Enter how far you travel, how much fuel your scooter or car uses and what you pay at the pump, and see the cost for a month, for a year and for each km.": "ค่าน้ำมันรายเดือนคือ จำนวน กม.ต่อวัน คูณด้วยจำนวนวันต่อเดือน คูณด้วยจำนวนลิตรที่ใช้ต่อ 100 กม. หารด้วย 100 แล้วคูณด้วยราคาต่อลิตร ป้อนระยะทางที่คุณเดินทาง ปริมาณน้ำมันที่สกูตเตอร์หรือรถยนต์ของคุณใช้ และราคาที่คุณจ่ายที่ปั๊มน้ำมัน แล้วดูค่าใช้จ่ายรายเดือน รายปี และต่อ กม.",
+  "With no km travelled the monthly cost is zero. The cost per km still shows what each km would cost.": "หากไม่มีระยะทางที่ขับ ค่าใช้จ่ายรายเดือนจะเป็นศูนย์ ส่วนค่าต่อ กม. ยังแสดงให้เห็นว่าแต่ละ กม. จะมีค่าใช้จ่ายเท่าไร",
+  "These figures are fuel only. Parking, servicing and repairs come on top.": "ตัวเลขเหล่านี้คิดเฉพาะค่าน้ำมัน ค่าที่จอดรถ ค่าบำรุงรักษา และค่าซ่อม ต้องจ่ายเพิ่มเติมจากนี้",
+  "Fuel cost per month calculator": "เครื่องคิดเลขค่าน้ำมันต่อเดือน",
+  "The distance you travel on a day you use the vehicle, there and back.": "ระยะทางไปกลับที่คุณเดินทางในวันที่ใช้รถ",
+  "Km a day": "กม.ต่อวัน",
+  "How many days in a month you use the vehicle.": "จำนวนวันในหนึ่งเดือนที่คุณใช้รถ",
+  "Days a month": "จำนวนวันต่อเดือน",
+  "From the maker's figures or your own records, for example 2.2 for 2.2 litres per 100 km.": "จากตัวเลขของผู้ผลิตหรือบันทึกของคุณเอง เช่น 2.2 หมายถึง 2.2 ลิตรต่อ 100 กม.",
+  "Fuel use, litres per 100 km": "การใช้น้ำมัน ลิตรต่อ 100 กม.",
+  "What you pay for one litre at the pump, in đồng.": "ราคาที่คุณจ่ายต่อลิตรที่ปั๊มน้ำมัน หน่วยเป็น đồng",
+  "Price per litre": "ราคาต่อลิตร",
+  "Km a month": "กม.ต่อเดือน",
+  "Litres a month": "ลิตรต่อเดือน",
+  "Fuel cost a month": "ค่าน้ำมันต่อเดือน",
+  "Fuel cost per km": "ค่าน้ำมันต่อ กม.",
+  "Fuel cost a year": "ค่าน้ำมันต่อปี",
+  "The km a day are multiplied by the days you travel in a month to give the distance for the month.\n\nThat distance times the litres used per 100 km, divided by 100, gives the litres you burn in a month. The litres times the price per litre give the monthly fuel cost, and 12 months of it give the yearly figure.\n\nThe cost per km is the litres per 100 km times the price per litre, divided by 100. It does not depend on how far you travel, so you can compare it directly with the fare per km of a ride-hailing trip.": "นำจำนวน กม.ต่อวัน คูณด้วยจำนวนวันที่คุณเดินทางในหนึ่งเดือน เพื่อให้ได้ระยะทางของเดือนนั้น\n\nระยะทางนั้นคูณด้วยจำนวนลิตรที่ใช้ต่อ 100 กม. แล้วหารด้วย 100 จะได้จำนวนลิตรที่ใช้ไปในหนึ่งเดือน จำนวนลิตรคูณด้วยราคาต่อลิตรจะได้ค่าน้ำมันรายเดือน และค่าน้ำมันรายเดือนคูณด้วย 12 เดือนจะได้ตัวเลขรายปี\n\nค่าน้ำมันต่อ กม. คือจำนวนลิตรต่อ 100 กม. คูณด้วยราคาต่อลิตร แล้วหารด้วย 100 ค่านี้ไม่ขึ้นกับระยะทางที่คุณเดินทาง คุณจึงเปรียบเทียบได้โดยตรงกับค่าโดยสารต่อ กม. ของการเดินทางด้วยบริการเรียกรถ",
+  "Work out the monthly fuel cost and the cost per km of a scooter or car from your daily distance, fuel use and the price per litre.": "คำนวณค่าน้ำมันรายเดือนและค่าน้ำมันต่อ กม. ของสกูตเตอร์หรือรถยนต์ จากระยะทางต่อวัน การใช้น้ำมัน และราคาต่อลิตรของคุณ",
+  "It counts fuel only, not parking, oil changes, repairs, insurance or the vehicle itself.\nFuel use changes with traffic, load and riding style, so use an average figure.\nThe fuel price changes during the year: the yearly figure assumes it stays the same.": "ตัวเลขนี้นับเฉพาะค่าน้ำมัน ไม่รวมค่าที่จอดรถ ค่าเปลี่ยนน้ำมันเครื่อง ค่าซ่อม ค่าประกันภัย หรือตัวรถเอง\nการใช้น้ำมันเปลี่ยนแปลงตามสภาพการจราจร น้ำหนักที่บรรทุก และรูปแบบการขับขี่ ดังนั้นควรใช้ค่าเฉลี่ย\nราคาน้ำมันเปลี่ยนแปลงตลอดทั้งปี ตัวเลขรายปีสมมติว่าราคาคงที่"
+ }
+}

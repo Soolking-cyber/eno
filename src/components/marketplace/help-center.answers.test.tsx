@@ -95,6 +95,7 @@ describe('/help — the hub lists articles', () => {
   it('helpHref: the reader\'s variant, an id encoded', () => {
     expect(helpHref('help-how-offers-work', 'en')).toBe('/help/help-how-offers-work')
     expect(helpHref('help-how-offers-work', 'vi')).toBe('/vi/help/help-how-offers-work')
-    expect(helpHref('help-how-offers-work', 'fr')).toBe('/help/help-how-offers-work')
+    expect(helpHref('help-how-offers-work', 'fr')).toBe('/fr/help/help-how-offers-work')
+    expect(helpHref('help-how-offers-work', 'zh-Hans')).toBe('/zh-hans/help/help-how-offers-work')
   })
 })

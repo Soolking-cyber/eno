@@ -1,0 +1,33 @@
+{
+ "source": "c7e7ad6936372aea",
+ "strings": {
+  "Fill the tank, note the odometer, ride as normal, then fill up again. Divide the litres of the second fill by the km travelled and multiply by 100. The maker's figure is a starting point, but your own reading reflects your roads and riding.": "加满油箱，记下里程表读数，正常骑行，然后再次加满。用第二次加油的升数除以行驶的公里数，再乘以 100。厂家给出的数字只是一个起点，但你自己的实测数据更能反映你的路况和骑行习惯。",
+  "How do I find my scooter's fuel use per 100 km?": "如何查看我的踏板摩托车每 100 公里的油耗？",
+  "Look at the cost per km here and the fare per km shown in your ride-hailing app for the same trip. Keep in mind that the figure here is fuel only, while a fare also covers the vehicle, its upkeep and the driver.": "请对比这里显示的每公里成本，以及网约车应用中同一趟行程显示的每公里车费。注意，这里的数字只包括燃油，而车费还涵盖车辆本身、维护费用以及司机的成本。",
+  "How do I compare my fuel cost with ride-hailing?": "我怎样把自己的燃油成本和网约车做比较？",
+  "No. It counts fuel only. Add your monthly parking, oil changes and repairs separately to see the full cost of running the vehicle.": "不包括。这里只计算燃油。如果想了解用车的全部成本，请另外加上每月的停车费、换机油和维修费用。",
+  "Does it include parking and maintenance?": "这里的计算包括停车费和维护费用吗？",
+  "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.": "不会。计算器在你的浏览器中运行，你输入的任何内容都不会被存储或发送到任何地方。",
+  "Is anything I type stored?": "我输入的内容会被存储吗？",
+  "The monthly fuel cost is the km you ride a day times the days a month, times the litres used per 100 km divided by 100, times the price per litre. Enter how far you travel, how much fuel your scooter or car uses and what you pay at the pump, and see the cost for a month, for a year and for each km.": "每月油费等于你每天骑行的公里数，乘以每月的天数，再乘以每 100 公里耗油量（升）除以 100，最后乘以每升油价。输入你的行驶距离、踏板摩托车或汽车的耗油量，以及你在加油站付的每升油价，即可查看每月、每年以及每公里的费用。",
+  "With no km travelled the monthly cost is zero. The cost per km still shows what each km would cost.": "没有行驶的公里数时，每月费用为零。每公里费用仍会显示每一公里的成本。",
+  "These figures are fuel only. Parking, servicing and repairs come on top.": "这些数字只包括燃油。停车、保养和维修费用需另外加上。",
+  "Fuel cost per month calculator": "每月燃油成本计算器",
+  "The distance you travel on a day you use the vehicle, there and back.": "你用车当天的行驶距离，含往返。",
+  "Km a day": "每天公里数",
+  "How many days in a month you use the vehicle.": "每月用车的天数。",
+  "Days a month": "每月用车天数",
+  "From the maker's figures or your own records, for example 2.2 for 2.2 litres per 100 km.": "数据可参考制造商提供的数值，或你自己的记录，例如填写 2.2 表示每 100 公里耗油 2.2 升。",
+  "Fuel use, litres per 100 km": "每 100 公里油耗（升）",
+  "What you pay for one litre at the pump, in đồng.": "在加油站每升的实付价格，以越南盾计。",
+  "Price per litre": "每升油价",
+  "Km a month": "每月公里数",
+  "Litres a month": "每月耗油量（升）",
+  "Fuel cost a month": "每月燃油成本",
+  "Fuel cost per km": "每公里燃油成本",
+  "Fuel cost a year": "每年燃油成本",
+  "The km a day are multiplied by the days you travel in a month to give the distance for the month.\n\nThat distance times the litres used per 100 km, divided by 100, gives the litres you burn in a month. The litres times the price per litre give the monthly fuel cost, and 12 months of it give the yearly figure.\n\nThe cost per km is the litres per 100 km times the price per litre, divided by 100. It does not depend on how far you travel, so you can compare it directly with the fare per km of a ride-hailing trip.": "每天的公里数乘以你每月的出行天数，得出每月的总行驶距离。\n\n该距离乘以每 100 公里耗油量（升），再除以 100，即得出每月耗油量（升）。耗油量乘以每升油价，即为每月油费；再将其乘以 12 个月，即得年度费用。\n\n每公里费用等于每 100 公里耗油量（升）乘以每升油价，再除以 100。它与你的行驶距离无关，因此可以直接与网约车每公里的票价进行比较。",
+  "Work out the monthly fuel cost and the cost per km of a scooter or car from your daily distance, fuel use and the price per litre.": "根据你每天的行驶距离、油耗和每升油价，计算踏板摩托车或汽车的每月燃油成本和每公里成本。",
+  "It counts fuel only, not parking, oil changes, repairs, insurance or the vehicle itself.\nFuel use changes with traffic, load and riding style, so use an average figure.\nThe fuel price changes during the year: the yearly figure assumes it stays the same.": "这里只计算燃油，不包括停车费、换机油、维修费、保险费或车辆本身的花费。\n油耗会因交通状况、载重和骑行方式而变化，因此请使用平均值。\n油价会在一年中变动：年度数字假设油价保持不变。"
+ }
+}

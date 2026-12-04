@@ -1,0 +1,23 @@
+{
+ "source": "586bf1b1a3f8381b",
+ "strings": {
+  "Ho Chi Minh City Rent Prices by District": "Ho Chi Minh Şehri Bölgelere Göre Kira Fiyatları",
+  "Ho Chi Minh City Rent Prices by District, {month}": "Ho Chi Minh Şehri Bölgelere Göre Kira Fiyatları, {month}",
+  "Median asking rent in Ho Chi Minh City, {day}: {figures} a month. By district, from {count} listings, updated daily.": "Ho Chi Minh Şehri'nde ilanlarda istenen medyan kira, {day}: ayda {figures}. Bölgelere göre, {count} ilandan, her gün güncellenir.",
+  "Median asking rent by district in Ho Chi Minh City for apartments, houses and rooms, recalculated every day from live listings and free to cite.": "Daireler, evler ve odalar için Ho Chi Minh Şehri'nde bölgelere göre ilanlarda istenen medyan kira; canlı ilanlardan her gün yeniden hesaplanır ve alıntılanması ücretsizdir.",
+  "1-bedroom {price}": "1 yatak odalı {price}",
+  "2-bedroom {price}": "2 yatak odalı {price}",
+  "Green Robusta Coffee Price per kg, Vietnam": "Vietnam, Green Robusta Coffee kg Başına Fiyatı",
+  "Green Robusta Coffee Price per kg, Vietnam ({month})": "Vietnam, Green Robusta Coffee kg Başına Fiyatı ({month})",
+  "eno Trading's wholesale green Robusta listed on {site}, {day}: {low} – {high} per kg, {lowBag} – {highBag} per 60 kg bag. From one bag, by screen grade.": "eno Trading'in {site} üzerinde listelenen toptan yeşil Robusta kahvesi, {day}: kg başına {low} – {high}, 60 kg'lık çuval başına {lowBag} – {highBag}. Tek çuvaldan itibaren, elek sınıfına göre.",
+  "Wholesale green Robusta from Đắk Lắk listed on {site}: prices per kg, per 60 kg bag and per tonne, by screen grade and defect ratio.": "{site} üzerinde listelenen Đắk Lắk'tan toptan yeşil Robusta kahvesi: kg başına, 60 kg'lık çuval başına ve ton başına fiyatlar; elek sınıfına ve kusur oranına göre.",
+  "{name} in Vietnam | {site}": "Vietnam'da {name} | {site}",
+  "{name} in Vietnam: live listings with prices, photos and locations on {site}. Filter by area and price.": "{site} üzerinde Vietnam'daki {name} için fiyatlı, fotoğraflı ve konumlu canlı ilanlar. Bölge ve fiyata göre filtreleyin.",
+  "{name}: {place} | {site}": "{name}: {place} | {site}",
+  "{name}, {place}: live listings with prices, photos and locations on {site}. Filter by price.": "{name}, {place}: {site} üzerinde fiyatlı, fotoğraflı ve konumlu canlı ilanlar. Fiyata göre filtreleyin.",
+  "{name}: open teaching jobs | {site}": "{name}: açık öğretmenlik ilanları | {site}",
+  "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "Ho Chi Minh Şehri'ndeki {name} için açık öğretmenlik ilanları. Henüz öğretmenlerden yorum veya maaş bildirimi yok.",
+  "{name}: teacher reviews, pay and jobs | {site}": "{name}: öğretmen yorumları, maaş ve ilanlar | {site}",
+  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "Öğretmenlerin {name} hakkında söyledikleri, Ho Chi Minh Şehri: oylar, iyi ve kötü yönler, öğretmenlerin bildirdiği maaşlar ve açık ilanlar."
+ }
+}

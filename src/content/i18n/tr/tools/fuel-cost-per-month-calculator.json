@@ -1,0 +1,33 @@
+{
+ "source": "c7e7ad6936372aea",
+ "strings": {
+  "Fill the tank, note the odometer, ride as normal, then fill up again. Divide the litres of the second fill by the km travelled and multiply by 100. The maker's figure is a starting point, but your own reading reflects your roads and riding.": "Depoyu doldurun, kilometre sayacını not edin, normal şekilde sürün, sonra yeniden doldurun. İkinci dolumdaki litreyi kat edilen km'ye bölün ve 100 ile çarpın. Üreticinin rakamı bir başlangıç noktasıdır, ancak kendi ölçümünüz yollarınızı ve sürüş tarzınızı yansıtır.",
+  "How do I find my scooter's fuel use per 100 km?": "Skuterimin 100 km başına yakıt tüketimini nasıl bulurum?",
+  "Look at the cost per km here and the fare per km shown in your ride-hailing app for the same trip. Keep in mind that the figure here is fuel only, while a fare also covers the vehicle, its upkeep and the driver.": "Buradaki km başına maliyete ve aynı yolculuk için ride-hailing uygulamanızda gösterilen km başına ücrete bakın. Buradaki rakamın yalnızca yakıt olduğunu, ücrette ise aracın, bakımının ve sürücünün de bulunduğunu unutmayın.",
+  "How do I compare my fuel cost with ride-hailing?": "Yakıt maliyetimi ride-hailing ile nasıl karşılaştırırım?",
+  "No. It counts fuel only. Add your monthly parking, oil changes and repairs separately to see the full cost of running the vehicle.": "Hayır. Yalnızca yakıtı sayar. Aracın tam maliyetini görmek için aylık park ücretinizi, yağ değişimlerini ve onarımları ayrıca ekleyin.",
+  "Does it include parking and maintenance?": "Park ve bakımı içeriyor mu?",
+  "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.": "Hayır. Hesaplayıcı tarayıcınızda çalışır ve yazdığınız hiçbir şey saklanmaz veya bir yere gönderilmez.",
+  "Is anything I type stored?": "Yazdığınız bir şey saklanıyor mu?",
+  "The monthly fuel cost is the km you ride a day times the days a month, times the litres used per 100 km divided by 100, times the price per litre. Enter how far you travel, how much fuel your scooter or car uses and what you pay at the pump, and see the cost for a month, for a year and for each km.": "Aylık yakıt maliyeti; günde sürdüğünüz km, ayda kullandığınız gün sayısı, 100 km başına kullanılan litrenin 100'e bölümü ve litre başına fiyatın çarpımıdır. Ne kadar yol yaptığınızı, skuterinizin veya arabanızın ne kadar yakıt tükettiğini ve istasyonda litre başına ne ödediğinizi girin; bir ay, bir yıl ve her km için maliyeti görün.",
+  "With no km travelled the monthly cost is zero. The cost per km still shows what each km would cost.": "Hiç km yol yapılmazsa aylık maliyet sıfırdır. Km başına maliyet yine de her km'nin ne kadara mal olacağını gösterir.",
+  "These figures are fuel only. Parking, servicing and repairs come on top.": "Bu rakamlar yalnızca yakıtı kapsar. Park, servis ve onarımlar bunlara ek olarak gelir.",
+  "Fuel cost per month calculator": "Aylık yakıt maliyeti hesaplayıcısı",
+  "The distance you travel on a day you use the vehicle, there and back.": "Aracı kullandığınız bir günde gidip dönerek kat ettiğiniz mesafe.",
+  "Km a day": "Günde km",
+  "How many days in a month you use the vehicle.": "Aracı ayda kaç gün kullandığınız.",
+  "Days a month": "Ayda gün",
+  "From the maker's figures or your own records, for example 2.2 for 2.2 litres per 100 km.": "Üretici rakamlarından veya kendi kayıtlarınızdan, örneğin 100 km başına 2.2 litre için 2.2.",
+  "Fuel use, litres per 100 km": "Yakıt tüketimi, 100 km başına litre",
+  "What you pay for one litre at the pump, in đồng.": "Istasyonda bir litre için ödediğiniz tutar, đồng cinsinden.",
+  "Price per litre": "Litre başına fiyat",
+  "Km a month": "Ayda km",
+  "Litres a month": "Ayda litre",
+  "Fuel cost a month": "Aylık yakıt maliyeti",
+  "Fuel cost per km": "Km başına yakıt maliyeti",
+  "Fuel cost a year": "Yıllık yakıt maliyeti",
+  "The km a day are multiplied by the days you travel in a month to give the distance for the month.\n\nThat distance times the litres used per 100 km, divided by 100, gives the litres you burn in a month. The litres times the price per litre give the monthly fuel cost, and 12 months of it give the yearly figure.\n\nThe cost per km is the litres per 100 km times the price per litre, divided by 100. It does not depend on how far you travel, so you can compare it directly with the fare per km of a ride-hailing trip.": "Günlük km, ayda seyahat ettiğiniz gün sayısıyla çarpılarak ayın toplam mesafesi bulunur.\n\nBu mesafe, 100 km başına kullanılan litreyle çarpılıp 100'e bölünürse bir ayda yakılan litre bulunur. Litreler litre başına fiyatla çarpılınca aylık yakıt maliyeti, bunun 12 katı ise yıllık rakam çıkar.\n\nKm başına maliyet, 100 km başına litre ile litre başına fiyatın çarpımının 100'e bölünmesiyle bulunur. Yolculuk mesafesine bağlı değildir, bu yüzden doğrudan ride-hailing yolculuğunun km başına ücretiyle karşılaştırabilirsiniz.",
+  "Work out the monthly fuel cost and the cost per km of a scooter or car from your daily distance, fuel use and the price per litre.": "Günlük mesafenizden, yakıt tüketiminizden ve litre başına fiyattan bir skuterin veya arabanın aylık yakıt maliyetini ve km başına maliyetini hesaplayın.",
+  "It counts fuel only, not parking, oil changes, repairs, insurance or the vehicle itself.\nFuel use changes with traffic, load and riding style, so use an average figure.\nThe fuel price changes during the year: the yearly figure assumes it stays the same.": "Yalnızca yakıtı sayar; park, yağ değişimi, onarım, sigorta ya da aracın kendisini saymaz.\nYakıt tüketimi trafiğe, yüke ve sürüş tarzına göre değişir, bu yüzden ortalama bir değer kullanın.\nYakıt fiyatı yıl içinde değişir: yıllık rakam, fiyatın aynı kalacağını varsayar."
+ }
+}

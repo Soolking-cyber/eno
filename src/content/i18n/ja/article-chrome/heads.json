@@ -1,0 +1,23 @@
+{
+ "source": "586bf1b1a3f8381b",
+ "strings": {
+  "Ho Chi Minh City Rent Prices by District": "ホーチミン市の区別家賃相場",
+  "Ho Chi Minh City Rent Prices by District, {month}": "ホーチミン市の区別家賃相場、{month}",
+  "Median asking rent in Ho Chi Minh City, {day}: {figures} a month. By district, from {count} listings, updated daily.": "{day}時点のホーチミン市の希望家賃の中央値：月額{figures}。物件掲載{count}件から区別に算出し、毎日更新。",
+  "Median asking rent by district in Ho Chi Minh City for apartments, houses and rooms, recalculated every day from live listings and free to cite.": "アパート、一戸建て、部屋を対象とした、ホーチミン市の区別の希望家賃の中央値。リアルタイムの掲載情報から毎日再計算。引用は無料。",
+  "1-bedroom {price}": "1ベッドルーム {price}",
+  "2-bedroom {price}": "2ベッドルーム {price}",
+  "Green Robusta Coffee Price per kg, Vietnam": "ベトナムのグリーン・ロブスタコーヒー生豆価格（kg当たり）",
+  "Green Robusta Coffee Price per kg, Vietnam ({month})": "ベトナムのグリーン・ロブスタコーヒー生豆価格（kg当たり）（{month}）",
+  "eno Trading's wholesale green Robusta listed on {site}, {day}: {low} – {high} per kg, {lowBag} – {highBag} per 60 kg bag. From one bag, by screen grade.": "{site}に掲載されている、eno Tradingのグリーン・ロブスタ生豆の卸売価格。{day}時点：kg当たり{low}～{high}、60kg袋当たり{lowBag}～{highBag}。一袋から、スクリーン等級別に購入可能。",
+  "Wholesale green Robusta from Đắk Lắk listed on {site}: prices per kg, per 60 kg bag and per tonne, by screen grade and defect ratio.": "{site}に掲載されている、Đắk Lắk省産のグリーン・ロブスタ生豆の卸売価格：kg当たり、60kg袋当たり、トン当たりの価格。スクリーン等級と欠点豆の割合別。",
+  "{name} in Vietnam | {site}": "ベトナムの{name} | {site}",
+  "{name} in Vietnam: live listings with prices, photos and locations on {site}. Filter by area and price.": "{site}で見る、ベトナムの{name}のリアルタイム掲載情報。価格、写真、所在地を掲載。エリアと価格で絞り込み可能。",
+  "{name}: {place} | {site}": "{name}：{place} | {site}",
+  "{name}, {place}: live listings with prices, photos and locations on {site}. Filter by price.": "{name}、{place}の{site}上のリアルタイム掲載情報。価格、写真、所在地を掲載。価格で絞り込み可能。",
+  "{name}: open teaching jobs | {site}": "{name}：募集中の教師の仕事 | {site}",
+  "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "ホーチミン市の{name}で募集中の教師の仕事。教師からの口コミや給与報告は、まだありません。",
+  "{name}: teacher reviews, pay and jobs | {site}": "{name}：教師の口コミ、給与、仕事 | {site}",
+  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "ホーチミン市の{name}について教師が語る内容：投票、良い点と悪い点、教師から報告された給与、募集中の仕事。"
+ }
+}
