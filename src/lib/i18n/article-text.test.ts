@@ -135,7 +135,7 @@ describe('no committed translation carries a word eno.vn may not print', () => {
   // sentence itself is one EDITION_BANNED allows through. Polish `wiz…` stops before a letter, so `wizyta` (a visit) passes;
   // Tamil விசா before a letter or mark is விசாரணை (an enquiry). Inflected forms count (Turkish vizesi, German Arbeitsvisum, Arabic
   // تأشيرات, Hebrew ויזות; but Arabic تأشير alone = pointing, a touchpad, and Hebrew מאשרת = approves); Filipino `bisa` is left out (Indonesian `bisa` = can), its `visa` is EDITION_BANNED's.
-  const OTHER = /ビザ|査証|在留(?:カード|資格)|永住|入国管理|出入国|签证|簽證|居留[证證许許]|移民|出入境|贝宝|貝寶|วีซ่า|ตรวจคนเข้าเมือง|वीज़ा|वीजा|आव्रजन|आप्रवासन|अप्रवासन|ទិដ្ឋាការ|ວີຊາ|ဗီဇာ|விசா(?![\p{L}\p{M}])|குடியேற்ற|تأشير(?:ة|ات|ت)\p{L}*|فيزا|هجرة|إقامة دائمة|تصريح إقامة|ויז(?:ה|ות)|(?<!\p{L})[הובל]?אשר(?:ה|ות|ת)(?!\p{L})|הגירה|\p{L}*visum\p{L}*|visums|(?<!\p{L})(?:visados?|vize\p{L}*|wiz(?:a|y|ę|ie|ą|om|ami|ach)|(?:bez)?wizow\p{L}*|aufenthalts(?:titel|erlaubnis|genehmigung)\p{L}*|einwander\p{L}*|inmigraci\p{L}*|imigra\p{L}*|imigrasi|imigrasyon|oturma izni|ikamet izni|izin tinggal|karta pobytu|permiso de residencia)(?!\p{L})/iu
+  const OTHER = /ビザ|査証|在留(?:カード|資格)|永住|入国管理|出入国|签证|簽證|居留[证證许許]|移民|出入境|贝宝|貝寶|ペイパル|เพย์พาล|पेपैल|पेपाल|(?<!\p{L})با?ي ?بال(?!\p{L})|פייפאל|பேபால்|วีซ่า|ตรวจคนเข้าเมือง|वीज़ा|वीजा|आव्रजन|आप्रवासन|अप्रवासन|ទិដ្ឋាការ|ວີຊາ|ဗီဇာ|விசா(?![\p{L}\p{M}])|குடியேற்ற|تأشير(?:ة|ات|ت)\p{L}*|فيزا|هجرة|إقامة دائمة|تصريح إقامة|ויז(?:ה|ות)|(?<!\p{L})[הובל]?אשר(?:ה|ות|ת)(?!\p{L})|הגירה|\p{L}*visum\p{L}*|visums|(?<!\p{L})(?:visados?|vize\p{L}*|wiz(?:a|y|ę|ie|ą|om|ami|ach)|(?:bez)?wizow\p{L}*|aufenthalts(?:titel|erlaubnis|genehmigung)\p{L}*|einwander\p{L}*|inmigraci\p{L}*|imigra\p{L}*|imigrasi|imigrasyon|oturma izni|ikamet izni|izin tinggal|karta pobytu|permiso de residencia)(?!\p{L})/iu
   // EDITION_BANNED's `evisa` has no word edge (it catches "eVisa" in English copy), so in a translation it also hits Spanish "revisar" (to check):
   // here it must start a word.
   const BANNED = new RegExp(EDITION_BANNED.source.replace('evisa', '\\bevisa'), EDITION_BANNED.flags)
@@ -155,8 +155,11 @@ describe('no committed translation carries a word eno.vn may not print', () => {
  * UNREVIEWABLE), so a hand edit adding a link, or a translator inventing one, would reach eno.vn unread: every link target and bare web
  * address in a translated string must appear in its English source.
  */
-describe('no committed translation adds a link its English does not have', () => {
+describe('no committed translation adds a link or web address its English does not have', () => {
   const targets = (t: string) => [...t.matchAll(/\]\(([^)\s]+)\)|https?:\/\/[^\s)\]>"']+/g)].map((m) => (m[1] ?? m[0]).replace(/[.,;:!?]+$/, ''))
+  // A bare web address (eno.forum, t.me/x, www.site.com) needs no link markup to send a reader somewhere.
+  // An email's domain counts too (support@eno.forum); `eno.vn.other.xyz` is read whole, never as eno.vn.
+  const bare = (t: string) => [...t.matchAll(/(?<![\p{L}\p{N}/.-])(?:www\.)?(?:[a-z0-9-]+\.)+(?:forum|vn|com|net|org|io|me|app|co|info|ly|gl|gle|ru|de|xyz|shop|link|site|online)(?:\/[a-z0-9\-._~%+=&?#/:]*)?(?![a-z0-9]|\.[a-z0-9])/giu)].map((m) => m[0].toLowerCase().replace(/[\p{P}]+$/u, ''))
   const dir = 'src/content/i18n'
   for (const lang of readdirSync(dir)) it(lang, () => {
     const bad: string[] = []
@@ -164,7 +167,13 @@ describe('no committed translation adds a link its English does not have', () =>
       const strings = JSON.parse(readFileSync(join(dir, lang, fam, f), 'utf8')).strings as Record<string, string>
       for (const [en, tx] of Object.entries(strings)) {
         const known = new Set(targets(en))
-        for (const t of targets(tx)) if (!known.has(t) && !en.includes(t)) bad.push(`${fam}/${f}: ${t}`)
+        for (const t of targets(tx)) if (!known.has(t)) bad.push(`${fam}/${f}: ${t}`)
+        const enLower = en.toLowerCase()
+        // A translation may name eno.vn (its own site) anywhere; any other address must be in its English as written.
+        for (const t of bare(tx)) {
+          const host = t.split('/')[0].replace(/^www\./, '')
+          if (host !== 'eno.vn' && !enLower.includes(t)) bad.push(`${fam}/${f}: ${t}`)
+        }
       }
     }
     expect(bad).toEqual([])
