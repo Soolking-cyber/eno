@@ -18,6 +18,12 @@ describe('tool input names (Anthropic directory check "tool-input-names-snake-ca
     expect(bad).toEqual([])
   })
 
+  it('no tool description at /api/mcp tells an agent to send an old name', () => {
+    const inputOnly = ['salaryM', 'avatarUrl', 'adId']
+    const bad = mainToolDescriptors().flatMap((t) => inputOnly.filter((n) => JSON.stringify(t).includes(n)).map((n) => `${t.name}: ${n}`))
+    expect(bad).toEqual([])
+  })
+
   it('the old camelCase names still arrive as the new ones, at the top and in each row of `listings`', () => {
     expect(currentArgNames({ categorySlug: 'jobs', listingType: 'job', salaryM: 25, title: 't' })).toEqual({ args: { category_slug: 'jobs', listing_type: 'job', salary_m: 25, title: 't' } })
     expect(currentArgNames({ avatarUrl: '' })).toEqual({ args: { avatar_url: '' } })
