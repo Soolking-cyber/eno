@@ -302,5 +302,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "a90e98ef5f1933b440914a3b94574b30e01298c93d84b5bdcbd9ee336d26b515",
+      "w": 1672,
+      "h": 941,
+      "alt": "A clothing rail, four blank tags and a shopper inspecting a blouse illustrate identifying and checking clothing.",
+      "caption": "Identify the label and check the clothing before buying."
+    },
+    "figures": [
+      {
+        "id": "c1398779015acdf2e43d9e93b9b4e4c3e8e33b6543ec5b367034ee8b6ef1c617",
+        "w": 1448,
+        "h": 1086,
+        "after": "buying-secondhand",
+        "alt": "Hands inspect a blouse's cuff and seam beside a magnified button, with a folded garment handover below.",
+        "caption": "Inspect secondhand clothing and pay at handover."
+      }
+    ]
+  }
 }

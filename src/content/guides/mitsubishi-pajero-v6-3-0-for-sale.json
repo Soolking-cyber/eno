@@ -430,5 +430,24 @@
     "getting-around-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "b1724ed504fa0392c01f33ea9529a5eef25a01fc54f6f706a9297a5a23b5a2a8",
+      "w": 1672,
+      "h": 941,
+      "alt": "A flat illustration shows an older green SUV on a Vietnamese street beside a magnifying glass, key and blank papers.",
+      "caption": "Buying a used Pajero: vehicle condition and paperwork checks."
+    },
+    "figures": [
+      {
+        "id": "1f03f99d106b63043df6552abdefff63940576a14fba39209676024045eca983",
+        "w": 1448,
+        "h": 1086,
+        "after": "inspect-an-older-pajero",
+        "alt": "An illustrated SUV has its hood open, with circular close-ups of the engine, tire and rust on the underside.",
+        "caption": "Areas to inspect when assessing an older Pajero."
+      }
+    ]
+  }
 }

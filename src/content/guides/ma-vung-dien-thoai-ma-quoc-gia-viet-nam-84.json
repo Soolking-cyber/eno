@@ -530,5 +530,14 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "f5289fb8edf6e648246abbe4757a856f98b02d2694241165f412a19255ef7a53",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một ống nghe điện thoại lớn kết nối quả địa cầu với các tòa nhà thành thị và nhà ở nông thôn Việt Nam cách điệu.",
+      "caption": "Gọi điện đến Việt Nam từ nước ngoài."
+    }
+  }
 }

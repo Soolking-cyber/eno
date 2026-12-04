@@ -392,5 +392,14 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-11-24"
+  "lastChecked": "2026-11-24",
+  "images": {
+    "hero": {
+      "id": "a7b2beaf582dc0b5e23fb915db91ef1e57fca1e84b89a290ee98727539fa7739",
+      "w": 1672,
+      "h": 941,
+      "alt": "Đường chân trời TP.HCM được cách điệu phía sau những ngôi nhà rợp cây bên dòng sông uốn lượn có cầu bắc qua.",
+      "caption": "Minh họa khái niệm về các khu dân cư đa dạng của TP.HCM."
+    }
+  }
 }

@@ -374,5 +374,24 @@
     "where-to-live-in-ho-chi-minh-city-as-a-teacher",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-01"
+  "lastChecked": "2026-12-01",
+  "images": {
+    "hero": {
+      "id": "8821ac7d8fbe5ac340a1d150819ab57314a24308d1dd59fc63fcffaf87ed73a7",
+      "w": 1672,
+      "h": 941,
+      "alt": "A furniture resale shop sits beside a large phone outline displaying chairs and a table, with a sofa and cabinet nearby.",
+      "caption": "Buying used furniture through resale shops and online marketplaces in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "21c6d0cdd67484c739ad65e707514bdca9cb178a8f729de9c829fb998e29ae49",
+        "w": 1448,
+        "h": 1086,
+        "after": "checks-before-you-pay",
+        "alt": "A chair and open drawer sit beside enlarged details showing a loose joint, holes in wood and damaged upholstery.",
+        "caption": "Inspecting the condition of used furniture before buying."
+      }
+    ]
+  }
 }

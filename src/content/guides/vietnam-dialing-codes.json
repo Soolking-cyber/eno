@@ -492,5 +492,24 @@
     "healthcare-and-health-insurance-in-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "f5289fb8edf6e648246abbe4757a856f98b02d2694241165f412a19255ef7a53",
+      "w": 1672,
+      "h": 941,
+      "alt": "A large telephone handset connects a globe with stylized Vietnamese city buildings and rural homes.",
+      "caption": "Calling Vietnam from abroad."
+    },
+    "figures": [
+      {
+        "id": "144ec08096a9039a6196843b8d98d860b7e4736492366bafdd85dfa7763fff2f",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-are-the-area-codes-in-vietnam",
+        "alt": "A landline telephone connects through three branching lines to stylized city buildings, tiled houses and rural hills.",
+        "caption": "Area codes for landline calls in Vietnam."
+      }
+    ]
+  }
 }

@@ -355,5 +355,24 @@
     "teaching-job-scams-in-vietnam",
     "vietnam-work-permit-for-english-teachers"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "3fea7c320c83f47619c5aa1f10ffded1cc0410b142038115c851e87f8a26370f",
+      "w": 1672,
+      "h": 941,
+      "alt": "A teacher gestures beside an abstract board as three learners sit in a classroom overlooking school buildings.",
+      "caption": "Finding English teaching work in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "3e9639ebcc389af3c2561951cde21638a58726c8893c7a86ac2e89c36d18084e",
+        "w": 1448,
+        "h": 1086,
+        "after": "where-to-find-english-teaching-jobs-in-vietnam",
+        "alt": "Arrows connect a teacher holding a folder with job icons, a school website symbol and two people talking outside a centre.",
+        "caption": "Explore specialist job boards, school careers pages and direct contact with centres."
+      }
+    ]
+  }
 }

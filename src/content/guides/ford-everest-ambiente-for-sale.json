@@ -421,5 +421,24 @@
     "getting-around-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "42127ece6cc0c70a14bb4210213543534c82c0c74c8d5bdcb0e0c49b7a5fe954",
+      "w": 1672,
+      "h": 941,
+      "alt": "Three illustrated SUVs stand against green hills, with blank papers, a magnifying glass and a car key in the foreground.",
+      "caption": "Choosing a used Everest Ambiente and preparing the checks before purchase."
+    },
+    "figures": [
+      {
+        "id": "e7a8e43ae1eb723ad7a5b2344cc328d6f6ba0b6db4327cb2764758ae3dbd47f5",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-to-check",
+        "alt": "An illustrated SUV with its hood raised is surrounded by close-ups of an engine, tire, brake, blank papers and a key.",
+        "caption": "Check the vehicle’s condition and compare its papers with the car."
+      }
+    ]
+  }
 }

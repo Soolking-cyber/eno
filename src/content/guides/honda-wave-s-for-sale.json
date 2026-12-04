@@ -367,5 +367,14 @@
     "motorbike-licence-in-vietnam-for-foreigners",
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "acd40614d06d2728b5cdfa5aa8b4f0c739e184b51f4ba128e353d21852d3a5ae",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two faceless figures inspect a commuter motorcycle in a leafy courtyard, with blank papers and a key nearby.",
+      "caption": "Buying and inspecting a used Wave S before transferring ownership."
+    }
+  }
 }

@@ -444,5 +444,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-02"
+  "lastChecked": "2026-12-02",
+  "images": {
+    "hero": {
+      "id": "5fc296825405a0cc51a7d1a1069e42c8c4d3ba88079fa28ae7e5f5b3dd3f4a24",
+      "w": 1672,
+      "h": 941,
+      "alt": "Điện thoại lớn nằm giữa các cửa hàng minh họa, lối đi uốn lượn, ghim vị trí và một chiếc cân.",
+      "caption": "Tìm cửa hàng iPhone gần bạn và so sánh giá tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "65db5bebed6129db07168e3c94fe278476b3bd1ec6d7e041b908e9b6f530674a",
+        "w": 1448,
+        "h": 1086,
+        "after": "mua-iphone-cu-cua-nguoi-dung",
+        "alt": "Một bàn tay cầm điện thoại trống, xung quanh là biểu tượng kính lúp, pin, máy ảnh, loa và ổ khóa mở.",
+        "caption": "Kiểm tra trực tiếp iPhone cũ trước khi thanh toán."
+      }
+    ]
+  }
 }

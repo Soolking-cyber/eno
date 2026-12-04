@@ -318,5 +318,24 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "learning-vietnamese-and-finding-your-people-in-saigon"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "ec7a22c310b10743abab6396898b0e69f7301a991eccf8dbd21deb0cc9a70e62",
+      "w": 1672,
+      "h": 941,
+      "alt": "A cleaner and a repairer stand beside an oversized phone with household service icons in a Vietnamese apartment.",
+      "caption": "Finding cleaning and home services in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "e051c93e5e07080324bea7b8fc9ec1d8c122f1f7de8363e50c8778b5793399b3",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-find-a-repairer-in-vietnam",
+        "alt": "A homeowner and a repairer discuss home repairs beneath speech bubbles showing a wrench and a dripping tap.",
+        "caption": "Contacting a local provider to discuss a repair job."
+      }
+    ]
+  }
 }

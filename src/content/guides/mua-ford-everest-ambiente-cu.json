@@ -411,5 +411,24 @@
     "getting-around-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "42127ece6cc0c70a14bb4210213543534c82c0c74c8d5bdcb0e0c49b7a5fe954",
+      "w": 1672,
+      "h": 941,
+      "alt": "Ba chiếc SUV minh họa nằm trước những ngọn đồi xanh, với giấy trắng, kính lúp và chìa khóa xe ở phía trước.",
+      "caption": "Chọn Everest Ambiente cũ và chuẩn bị kiểm tra trước khi mua."
+    },
+    "figures": [
+      {
+        "id": "e7a8e43ae1eb723ad7a5b2344cc328d6f6ba0b6db4327cb2764758ae3dbd47f5",
+        "w": 1448,
+        "h": 1086,
+        "after": "kiem-tra-xe-everest-cu",
+        "alt": "Một chiếc SUV minh họa mở nắp ca pô, xung quanh là hình động cơ, lốp, phanh, giấy trắng và chìa khóa.",
+        "caption": "Kiểm tra tình trạng xe và đối chiếu giấy tờ với xe."
+      }
+    ]
+  }
 }

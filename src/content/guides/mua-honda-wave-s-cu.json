@@ -364,5 +364,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "acd40614d06d2728b5cdfa5aa8b4f0c739e184b51f4ba128e353d21852d3a5ae",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai nhân vật không có nét mặt kiểm tra xe máy trong sân có cây xanh, bên cạnh là giấy trắng và chìa khóa.",
+      "caption": "Mua và kiểm tra Wave S cũ trước khi sang tên."
+    },
+    "figures": [
+      {
+        "id": "88881b1e03c4d93f084a2693ebf0ff0284a3c04c543212eb4214e38427bd2bcb",
+        "w": 1448,
+        "h": 1086,
+        "after": "kiem-tra-giay-to",
+        "alt": "Kính lúp làm nổi bật khung và máy xe bên cạnh thẻ đăng ký tượng trưng để trắng và biểu tượng ổ khóa.",
+        "caption": "Đối chiếu số khung, số máy với giấy đăng ký và kiểm tra tình trạng thế chấp."
+      }
+    ]
+  }
 }

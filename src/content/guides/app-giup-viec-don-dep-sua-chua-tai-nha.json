@@ -317,5 +317,24 @@
     "where-to-live-in-ho-chi-minh-city-as-a-teacher",
     "cost-of-living-in-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "ec7a22c310b10743abab6396898b0e69f7301a991eccf8dbd21deb0cc9a70e62",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một người dọn dẹp và một thợ sửa chữa đứng cạnh điện thoại khổ lớn có biểu tượng dịch vụ trong căn hộ Việt Nam.",
+      "caption": "Tìm dịch vụ dọn dẹp và sửa chữa nhà ở tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "e051c93e5e07080324bea7b8fc9ec1d8c122f1f7de8363e50c8778b5793399b3",
+        "w": 1448,
+        "h": 1086,
+        "after": "tim-tho-sua-dien-nuoc-tai-nha",
+        "alt": "Chủ nhà và thợ sửa chữa trao đổi dưới các bong bóng hội thoại có biểu tượng cờ lê và vòi nước nhỏ giọt.",
+        "caption": "Liên hệ người cung cấp dịch vụ tại địa phương để trao đổi việc sửa chữa."
+      }
+    ]
+  }
 }

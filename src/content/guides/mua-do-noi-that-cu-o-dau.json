@@ -362,5 +362,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-30"
+  "lastChecked": "2026-11-30",
+  "images": {
+    "hero": {
+      "id": "8821ac7d8fbe5ac340a1d150819ab57314a24308d1dd59fc63fcffaf87ed73a7",
+      "w": 1672,
+      "h": 941,
+      "alt": "Cửa hàng đồ nội thất thanh lý nằm cạnh khung điện thoại lớn có hình bàn ghế, bên ngoài là ghế sofa và tủ gỗ.",
+      "caption": "Mua đồ nội thất cũ qua cửa hàng thanh lý và các nền tảng mua bán trực tuyến tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "21c6d0cdd67484c739ad65e707514bdca9cb178a8f729de9c829fb998e29ae49",
+        "w": 1448,
+        "h": 1086,
+        "after": "kiem-tra-truoc-khi-mua",
+        "alt": "Ghế và ngăn kéo mở nằm cạnh các hình phóng to cho thấy mối nối lỏng, lỗ trên gỗ và lớp bọc ghế bị hỏng.",
+        "caption": "Kiểm tra tình trạng đồ nội thất cũ trước khi mua."
+      }
+    ]
+  }
 }

@@ -379,5 +379,14 @@
     "teaching-job-scams-in-vietnam",
     "vietnam-work-permit-for-english-teachers"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "3fea7c320c83f47619c5aa1f10ffded1cc0410b142038115c851e87f8a26370f",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một giáo viên đứng cạnh bảng có các hình trừu tượng, trước ba học viên trong lớp nhìn ra các tòa nhà trường học.",
+      "caption": "Tìm việc dạy tiếng Anh tại Việt Nam."
+    }
+  }
 }

@@ -392,5 +392,24 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-11-24"
+  "lastChecked": "2026-11-24",
+  "images": {
+    "hero": {
+      "id": "a7b2beaf582dc0b5e23fb915db91ef1e57fca1e84b89a290ee98727539fa7739",
+      "w": 1672,
+      "h": 941,
+      "alt": "A stylized Ho Chi Minh City skyline rises behind leafy homes along a winding river crossed by bridges.",
+      "caption": "Ho Chi Minh City's varied neighborhoods, illustrated conceptually."
+    },
+    "figures": [
+      {
+        "id": "4ca260699275d7cd513d3282396b09593109bebc01a0324a7330b7197b12d13e",
+        "w": 1448,
+        "h": 1086,
+        "after": "ho-chi-minh-district-map",
+        "alt": "An abstract city diagram shows clusters of buildings linked by paths and bridges across a curving river.",
+        "caption": "A conceptual view of neighborhoods, rivers and connections."
+      }
+    ]
+  }
 }

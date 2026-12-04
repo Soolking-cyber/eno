@@ -425,5 +425,24 @@
     "banking-and-sending-money-home-from-vietnam",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-02"
+  "lastChecked": "2026-12-02",
+  "images": {
+    "hero": {
+      "id": "5fc296825405a0cc51a7d1a1069e42c8c4d3ba88079fa28ae7e5f5b3dd3f4a24",
+      "w": 1672,
+      "h": 941,
+      "alt": "An oversized phone stands among illustrated neighborhood shops, winding paths, location pins and a balance scale.",
+      "caption": "Finding nearby iPhone shops and comparing prices in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "65db5bebed6129db07168e3c94fe278476b3bd1ec6d7e041b908e9b6f530674a",
+        "w": 1448,
+        "h": 1086,
+        "after": "checking-a-used-iphone-before-you-pay",
+        "alt": "A hand holds a blank phone surrounded by symbols for inspection, battery, camera, sound and an unlocked padlock.",
+        "caption": "Check a used iPhone in person before you pay."
+      }
+    ]
+  }
 }

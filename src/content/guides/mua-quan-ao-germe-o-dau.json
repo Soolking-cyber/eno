@@ -302,5 +302,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "a90e98ef5f1933b440914a3b94574b30e01298c93d84b5bdcbd9ee336d26b515",
+      "w": 1672,
+      "h": 941,
+      "alt": "Giá treo quần áo, bốn thẻ trống và người mua đang kiểm tra áo minh họa việc nhận diện và xem xét quần áo.",
+      "caption": "Xác định nhãn hàng và kiểm tra quần áo trước khi mua."
+    },
+    "figures": [
+      {
+        "id": "c1398779015acdf2e43d9e93b9b4e4c3e8e33b6543ec5b367034ee8b6ef1c617",
+        "w": 1448,
+        "h": 1086,
+        "after": "mua-do-cu-an-toan",
+        "alt": "Hai bàn tay kiểm tra cổ tay và đường may áo cạnh hình cúc áo phóng to, bên dưới là cảnh giao áo đã gấp.",
+        "caption": "Kiểm tra quần áo cũ và chỉ thanh toán khi nhận hàng."
+      }
+    ]
+  }
 }

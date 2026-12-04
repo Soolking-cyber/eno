@@ -357,5 +357,24 @@
     "motorbike-licence-in-vietnam-for-foreigners",
     "the-teaching-year-in-vietnam"
   ],
-  "lastChecked": "2026-11-27"
+  "lastChecked": "2026-11-27",
+  "images": {
+    "hero": {
+      "id": "a4e68d6d7f7c2553962c91591de31038741063612b95a7fdd872e633b5b7fd14",
+      "w": 1672,
+      "h": 941,
+      "alt": "Flat illustration of terracotta Cham temple ruins surrounded by green trees and layered hills at My Son Sanctuary.",
+      "caption": "The Cham temple ruins of My Son Sanctuary."
+    },
+    "figures": [
+      {
+        "id": "78b6c52008d41fc647d93ddb59996414768e19ff9aaf762f17f5a1b45f05bfbb",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-get-to-my-son-sanctuary",
+        "alt": "Flat illustration of a car and motorbike beside a winding road leading toward brick temple ruins among green hills.",
+        "caption": "Car and motorbike options for reaching My Son Sanctuary."
+      }
+    ]
+  }
 }
