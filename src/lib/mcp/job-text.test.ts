@@ -13,6 +13,7 @@ type Row = Record<string, any>
 const h = vi.hoisted(() => ({
   update: { ok: true } as Row,
   createError: null as Error | null,
+  syncRows: null as unknown[] | null,
   status: { ok: true, status: 'active' } as Row,
   createBodies: [] as Row[],
   updateBodies: [] as Row[],
@@ -38,7 +39,7 @@ vi.mock('@/lib/db', () => ({
 vi.mock('@/lib/serialize', () => ({ serializeListing: () => ({}) }))
 vi.mock('@/lib/ssrf', () => ({ assertSafeUrl: async () => {} }))
 vi.mock('@/lib/core/bulk', () => ({ bulkImportCore: async () => ({}), rehostListingImage: async () => null, claimRehostedImages: async () => {}, discardRehostedImages: async () => {}, BULK_MAX_ROWS: 200 }))
-vi.mock('@/lib/core/sync', () => ({ syncListingsCore: async () => ({}), SYNC_MAX_ROWS: 200 }))
+vi.mock('@/lib/core/sync', () => ({ syncListingsCore: async (_s: unknown, rows: unknown[]) => { h.syncRows = rows; return { created: 0, updated: 1, retired: 0, failed: 0, results: [] } }, SYNC_MAX_ROWS: 200 }))
 vi.mock('@/lib/core/seller', () => ({ updateSellerCore: async () => ({ ok: true }) }))
 vi.mock('@/lib/enforcement', () => ({ postingGate: async () => null }))
 vi.mock('@/lib/listing-analytics', () => ({ getListingAnalytics: async () => ({}) }))
@@ -59,8 +60,30 @@ beforeEach(() => {
   h.updateBodies = []
 })
 
+describe('sync_catalogue — a row reaches the sync with its id and category, under the names it reads', () => {
+  it('external_id and category_slug arrive as externalId and categorySlug; a field the row left out stays out', async () => {
+    await tool('sync_catalogue').handler(AUTH as never, { mode: 'full', listings: [{ external_id: 'SKU-1', category_slug: 'electronics', title: 'A phone', price: 1 }, { external_id: 'SKU-2', title: 'B', price: 2 }] } as never)
+    expect(h.syncRows).toEqual([
+      { externalId: 'SKU-1', categorySlug: 'electronics', title: 'A phone', price: 1 },
+      { externalId: 'SKU-2', title: 'B', price: 2 },
+    ])
+  })
+})
+
+describe('create_listing — a job\'s salary', () => {
+  it('reaches the listing under salary_m, and under the old name salaryM through the server', async () => {
+    await tool('create_listing').handler(AUTH as never, { title: 'English teacher, District 7', category_slug: 'jobs', listing_type: 'job', salary_m: 25 } as never)
+    expect(h.createBodies[0]).toMatchObject({ salaryM: 25, listingType: 'job' })
+    const { currentArgNames } = await import('./arg-names')
+    const named = currentArgNames({ title: 'English teacher, District 7', categorySlug: 'jobs', listingType: 'job', salaryM: 30 })
+    const parsed = tool('create_listing').input.parse((named as { args: unknown }).args)
+    await tool('create_listing').handler(AUTH as never, parsed as never)
+    expect(h.createBodies[1]).toMatchObject({ salaryM: 30, listingType: 'job' })
+  })
+})
+
 describe('create_listing — a hiring post the job-text screen refused', () => {
-  const go = () => tool('create_listing').handler(AUTH as never, { title: 'English teacher, District 7', categorySlug: 'jobs', listingType: 'job', description: 'Visa support provided.' } as never)
+  const go = () => tool('create_listing').handler(AUTH as never, { title: 'English teacher, District 7', category_slug: 'jobs', listing_type: 'job', description: 'Visa support provided.' } as never)
 
   it.each(JOB_TEXT_BLOCK_CODES)('⛔ %s → a ToolError with the code, the rule’s sentence and the field and words — not internal_error', async (code) => {
     h.createError = new PublishBlockedError(code, 'description:Visa')
@@ -108,7 +131,7 @@ describe('update_listing — a hiring post’s edit the job-text screen refused'
  */
 describe('MCP and an attribute row a job ad may not carry', () => {
   it('create_listing and update_listing never pass an attribute on to the core', async () => {
-    await tool('create_listing').handler(AUTH as never, { title: 'English teacher, District 7', categorySlug: 'jobs', listingType: 'job', description: 'Teach adults.', attributes: { visaSponsorship: 'yes' } } as never)
+    await tool('create_listing').handler(AUTH as never, { title: 'English teacher, District 7', category_slug: 'jobs', listing_type: 'job', description: 'Teach adults.', attributes: { visaSponsorship: 'yes' } } as never)
     await tool('update_listing').handler(AUTH as never, { id: 'L1', title: 'English teacher, District 7', attributes: { visaSponsorship: 'yes' } } as never)
     expect(h.createBodies).toHaveLength(1)
     expect(h.createBodies[0]).not.toHaveProperty('attributes')

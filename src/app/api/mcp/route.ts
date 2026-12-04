@@ -1,5 +1,6 @@
 import { SITE_NAME } from '@/lib/edition'
 import { OAUTH_ISSUER } from '@/lib/api/oauth'
+import { currentArgNames } from '@/lib/mcp/arg-names'
 import { MCP_RESOURCE } from '@/lib/api/oauth-grant'
 import { NextRequest } from 'next/server'
 import { resolveApiKey } from '@/lib/api/auth'
@@ -254,7 +255,10 @@ async function handleMessage(msg: Rpc, auth: ApiAuth | null, ip: string, surface
       const rawArgs = msg.params?.arguments
       const retired = tool.retired && rawArgs && typeof rawArgs === 'object' ? Object.keys(tool.retired).find((k) => (rawArgs as Record<string, unknown>)[k] != null) : undefined
       if (retired) return toolErr(msg.id, 'invalid_input', tool.retired![retired])
-      const parsed = tool.input.safeParse(msg.params?.arguments ?? {})
+      // The six inputs that were camelCase until 2026-12-04 are taken in either spelling (arg-names.ts).
+      const named = currentArgNames(msg.params?.arguments ?? {})
+      if ('conflict' in named) return toolErr(msg.id, 'invalid_input', named.conflict)
+      const parsed = tool.input.safeParse(named.args)
       if (!parsed.success) {
         return toolErr(msg.id, 'invalid_input', parsed.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`).join('; '))
       }

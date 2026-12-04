@@ -12,7 +12,7 @@ const tool = (n: string) => TOOLS.find((t) => t.name === n)!
 
 describe('described-string inputs are checked by the handler', () => {
   it('sync_catalogue refuses a mode that is not partial or full, before any row is synced', async () => {
-    const row = { categorySlug: 'electronics', title: 'A phone', price: 1, externalId: 'a' }
+    const row = { category_slug: 'electronics', title: 'A phone', price: 1, external_id: 'a' }
     await expect(tool('sync_catalogue').handler(AUTH, { mode: 'Full', listings: [row] })).rejects.toMatchObject({ code: 'invalid_input' })
     await expect(tool('sync_catalogue').handler(AUTH, { mode: 'mirror', listings: [row] })).rejects.toBeInstanceOf(ToolError)
   })
@@ -25,14 +25,14 @@ describe('described-string inputs are checked by the handler', () => {
     }
   })
   it('sync_catalogue refuses a row status it does not know, naming the row, before any row is synced', async () => {
-    const ok = { categorySlug: 'electronics', title: 'A phone', price: 1, externalId: 'a', status: 'sold' }
-    const bad = { ...ok, externalId: 'b', status: 'out_of_stock' }
+    const ok = { category_slug: 'electronics', title: 'A phone', price: 1, external_id: 'a', status: 'sold' }
+    const bad = { ...ok, external_id: 'b', status: 'out_of_stock' }
     await expect(tool('sync_catalogue').handler(AUTH, { listings: [ok, bad] })).rejects.toMatchObject({ code: 'invalid_input', message: 'Row 2: status must be active, sold or hidden.' })
   })
-  it('create_listing and update_listing refuse a salaryM that is not a whole number of millions, 0 or more', async () => {
-    for (const salaryM of [2.5, -1, Number.NaN, 151, 25_000_000, 1e300]) {
-      await expect(tool('create_listing').handler(AUTH, { categorySlug: 'jobs', title: 'English teacher', salaryM })).rejects.toMatchObject({ code: 'invalid_input' })
-      await expect(tool('update_listing').handler(AUTH, { id: 'L1', salaryM })).rejects.toMatchObject({ code: 'invalid_input' })
+  it('create_listing and update_listing refuse a salary_m that is not a whole number of millions, 0 or more', async () => {
+    for (const salary_m of [2.5, -1, Number.NaN, 151, 25_000_000, 1e300]) {
+      await expect(tool('create_listing').handler(AUTH, { category_slug: 'jobs', title: 'English teacher', salary_m })).rejects.toMatchObject({ code: 'invalid_input' })
+      await expect(tool('update_listing').handler(AUTH, { id: 'L1', salary_m })).rejects.toMatchObject({ code: 'invalid_input' })
     }
   })
   it('no published input carries a minimum or an integer type, and the only enum is list_listings\' status filter', () => {
@@ -43,7 +43,7 @@ describe('described-string inputs are checked by the handler', () => {
     expect(json).not.toContain('"integer"')
   })
   it('bulk_create_listings and sync_catalogue refuse no rows or more than 200, before anything is read; the schema carries no item bounds', async () => {
-    const row = { categorySlug: 'electronics', title: 'A phone', price: 1, externalId: 'a' }
+    const row = { category_slug: 'electronics', title: 'A phone', price: 1, external_id: 'a' }
     for (const name of ['bulk_create_listings', 'sync_catalogue']) {
       await expect(tool(name).handler(AUTH, { listings: [] })).rejects.toMatchObject({ code: 'invalid_input', message: 'Send at least one row in `listings`.' })
       await expect(tool(name).handler(AUTH, { listings: Array.from({ length: 201 }, () => row) })).rejects.toMatchObject({ code: 'invalid_input', message: 'Send at most 200 rows in one call; send the rest in further calls.' })

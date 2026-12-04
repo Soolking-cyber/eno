@@ -77,7 +77,7 @@ async function rehostAll(urls: string[] | undefined, sellerId: string): Promise<
 // One partner-supplied listing item → BulkRow (shared by bulk + sync mapping).
 const listingItem = z.object({
   // list_categories (the same server since 2026-11-23) names exactly the postable set: TAXONOMY less 'teachers' on both sides.
-  categorySlug: z.string().describe('The category\'s slug from list_categories, e.g. "electronics"; rooms and flats to let go under "rentals"'),
+  category_slug: z.string().describe('The category\'s slug from list_categories, e.g. "electronics"; rooms and flats to let go under "rentals"'),
   // Its minimum length is the server's (create_listing's handler, bulk.ts per row): a short title in a bulk call fails its row, not the batch.
   title: z.string().describe('The headline buyers see first: the item and what sets it apart, e.g. "Honda Vision 2022, 8,000 km"'),
   // A negative price is refused per row by bulk.ts ("Invalid price") and by updateListingCore (invalid_price): no schema bound.
@@ -86,7 +86,7 @@ const listingItem = z.object({
   district: z.string().optional().describe('Where the item is, as a district or area buyers recognise, e.g. "Thảo Điền, Thủ Đức". A new listing needs it (else `location_required`)'),
   condition: z.string().optional().describe('The item\'s condition: "new", "like_new" or "used" (other words kept as written); ignored for a job. Leave it out when it does not apply'),
   images: z.array(z.string()).optional().describe('Photos as public image URLs, in display order, the cover first; eno copies them. Too few is refused with `photos_min` (a service with none: `photo_required`); leave it out only for a job'),
-  externalId: z.string().optional().describe('Your own id for this listing, such as your SKU, echoed back in the results so you can match each row to your system; leave it out if you have none'),
+  external_id: z.string().optional().describe('Your own id for this listing, such as your SKU, echoed back in the results so you can match each row to your system; leave it out if you have none'),
 })
 
 /** bulk_create_listings' and sync_catalogue's row: listingItem's fields and types, with short descriptions that point at
@@ -94,14 +94,14 @@ const listingItem = z.object({
  *  full texts repeated three times cost ~2,000 characters. tool-list-budget.test.ts holds the line. */
 const rowItem = listingItem.extend({
   // Where the value comes from (Manufact 11-24 scored "as create_listing takes it" 82/86: "Clarify … where to obtain this value").
-  categorySlug: z.string().describe('The category\'s slug from list_categories, e.g. "electronics"'),
+  category_slug: z.string().describe('The category\'s slug from list_categories, e.g. "electronics"'),
   title: z.string().describe('The headline buyers see first, as in create_listing'),
   description: z.string().optional().describe('The listing page\'s text, in the seller\'s words. Leave it out for no text'),
   district: z.string().optional().describe('Where the item is, as a district or area buyers recognise; a new listing needs it'),
   // The values themselves (Manufact 11-27 on bulk's condition: "Clarify units, where to obtain this value, or conventions").
   condition: z.string().optional().describe('The item\'s condition: "new", "like_new" or "used". Leave it out when it does not apply'),
   images: z.array(z.string()).optional().describe('Photos as public image URLs, in display order, as create_listing takes them'),
-  externalId: z.string().optional().describe('Your own id for the row, such as a SKU, echoed back in the results'),
+  external_id: z.string().optional().describe('Your own id for the row, such as a SKU, echoed back in the results'),
 })
 
 /** MCP tool annotations (spec 2025-06-18): hints a client uses to tell a read from a write before calling, e.g. to ask
@@ -179,10 +179,10 @@ function rowCountArg(v: unknown, max: number): void {
 }
 function checkSalaryArg(v: unknown): void {
   if (v === undefined || v === null) return
-  if (typeof v !== 'number' || !Number.isInteger(v) || v < 0) throw new ToolError('invalid_input', 'salaryM must be a whole number of millions of VND, 0 or more: 25 means 25.000.000 đ a month.')
+  if (typeof v !== 'number' || !Number.isInteger(v) || v < 0) throw new ToolError('invalid_input', 'salary_m must be a whole number of millions of VND, 0 or more: 25 means 25.000.000 đ a month.')
   // createListingCore/updateListingCore clamp it to the job facet's range (taxonomy.ts: 0–100 or 0–150, clampRangeFacets),
   // so nothing overflows; above 150 every value would be silently cut to the top (a salary sent in đồng, typically).
-  if (v > 150) throw new ToolError('invalid_input', 'salaryM is in millions of VND and at most 150 (150.000.000 đ a month): send 25 for 25.000.000 đ.')
+  if (v > 150) throw new ToolError('invalid_input', 'salary_m is in millions of VND and at most 150 (150.000.000 đ a month): send 25 for 25.000.000 đ.')
 }
 
 /** The listing as MCP answers it: the fields a seller's agent acts on, by name (serializeListing writes ~60, most for the
@@ -233,7 +233,7 @@ const LISTING_OUT = z.strictObject({
   images: z.array(z.string()).describe('Photo URLs in display order. update_listing keeps them when you leave its `images` out; send a complete list there only to replace the set'),
   video: z.string().nullable().describe('The listing\'s video as a full URL, played on its page before the photos; null when it has none (videos are added on the site, not through these tools)'),
   category: z.strictObject({
-    slug: z.string().describe('The category\'s slug, e.g. "electronics" or "rentals": the value create_listing takes as categorySlug, and the one to compare listings by'),
+    slug: z.string().describe('The category\'s slug, e.g. "electronics" or "rentals": the value create_listing takes as category_slug, and the one to compare listings by'),
     name: z.string().describe('The category\'s English name, as buyers see it on the site, e.g. "Electronics"; use it when you name the category to the seller'),
   }).describe('The category the listing is filed under, which decides where buyers find it on the site'),
   subcategorySlug: z.string().nullable().describe('The subcategory within that category, as a slug, e.g. "phones-tablets" in electronics; null when the listing is filed under the category alone'),
@@ -443,11 +443,13 @@ export const TOOLS: McpTool[] = [
       name: z.string().optional().describe('The shop\'s public name, shown on its page and beside its listings. Leave it out to keep the current name'),
       bio: z.string().optional().describe('About the shop in a few sentences for its page: what it sells, how it serves buyers. An empty string clears it; leave it out to keep it'),
       location: z.string().optional().describe('Where the shop is, as a district or area, e.g. "Thảo Điền, Thủ Đức". An empty string clears it; leave it out to keep it'),
-      avatarUrl: z.string().optional().describe('The shop\'s logo: an image URL already on eno\'s storage, e.g. from a listing\'s images. An empty string removes it; leave it out to keep it'),
+      avatar_url: z.string().optional().describe('The shop\'s logo: an image URL already on eno\'s storage, e.g. from a listing\'s images. An empty string removes it; leave it out to keep it'),
       phone: z.string().optional().describe('The contact phone, a Vietnamese mobile such as 0901 234 567; eno shares it with a buyer only in chat, never on the page. Leave it out to keep it'),
     }),
     handler: async (auth, args) => {
-      const res = await updateSellerCore(auth.sellerId, auth.profileId, args)
+      // The shop's core takes its fields by their stored names.
+      const { avatar_url, ...rest } = args
+      const res = await updateSellerCore(auth.sellerId, auth.profileId, { ...rest, ...(avatar_url !== undefined ? { avatarUrl: avatar_url } : {}) })
       if (!res.ok) throw new ToolError(res.error, res.error)
       // The change is SAVED: a read-back that fails (or would not fit SHOP_OUT) answers null, never an error the agent
       // would retry.
@@ -501,25 +503,25 @@ export const TOOLS: McpTool[] = [
     scope: 'listings:write',
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({ listing: CREATED_OUT }).describe('The new listing\'s id and whether it is public yet'),
-    input: listingItem.omit({ externalId: true }).extend({
+    input: listingItem.omit({ external_id: true }).extend({
       // Optional HERE because a job needs none; every other listing still has to send one (checked below).
-      price: z.number().optional().describe('The asking price in VND; needed except for a job, whose pay is `salaryM` (a job sent with only a price has it read as the monthly salary)'),
+      price: z.number().optional().describe('The asking price in VND; needed except for a job, whose pay is `salary_m` (a job sent with only a price has it read as the monthly salary)'),
       negotiable: z.boolean().optional().describe('Whether buyers may send offers below the price (yes unless you say no); services and jobs never take offers'),
-      listingType: z.string().optional().describe('What the listing offers: "sell" or "rent" where the category allows it ("job" or "wanted" in jobs); otherwise the category\'s usual one is used'),
+      listing_type: z.string().optional().describe('What the listing offers: "sell" or "rent" where the category allows it ("job" or "wanted" in jobs); otherwise the category\'s usual one is used'),
       brand: z.string().optional().describe('The brand, matched to eno\'s brand list even with typos; only for categories with brands'),
       model: z.string().optional().describe('The model within that brand; kept only when the brand was recognised. Leave it out when unknown'),
-      salaryM: z.number().optional().describe('A job\'s monthly salary in whole millions of VND: 25 means 25.000.000 đ a month. Leave it out when the pay is agreed with the candidate'),
+      salary_m: z.number().optional().describe('A job\'s monthly salary in whole millions of VND: 25 means 25.000.000 đ a month. Leave it out when the pay is agreed with the candidate'),
     }),
     handler: async (auth, args) => {
-      checkSalaryArg(args.salaryM)
+      checkSalaryArg(args.salary_m)
       const title = cutText(String(args.title || '').trim(), 140)
-      // A job is paid a salary: its price is derived from `salaryM` in createListingCore (taxonomy.ts
+      // A job is paid a salary: its price is derived from `salary_m` in createListingCore (taxonomy.ts
       // paysSalary), so it needs no price — one it sends is passed on and read as the salary there.
-      const price = paysSalary(resolveListingType(String(args.categorySlug || ''), args.listingType)) ? 0 : Number(args.price)
+      const price = paysSalary(resolveListingType(String(args.category_slug || ''), args.listing_type)) ? 0 : Number(args.price)
       if (title.length < 3 || !Number.isFinite(price) || price < 0 || price > 1e12) throw new ToolError('invalid_input', 'A title (≥3 chars) and a valid price are required.')
       if (containsPhoneNumber(title) || containsPhoneNumber(String(args.description || ''))) throw new ToolError('no_phone_in_listing', 'Phone numbers are not allowed in the title or description.')
-      const category = await db.category.findUnique({ where: { slug: String(args.categorySlug || '') }, select: { id: true, slug: true, name: true, nameVi: true } })
-      if (!category) throw new ToolError('unknown_category', `Unknown category "${args.categorySlug}".`)
+      const category = await db.category.findUnique({ where: { slug: String(args.category_slug || '') }, select: { id: true, slug: true, name: true, nameVi: true } })
+      if (!category) throw new ToolError('unknown_category', `Unknown category "${args.category_slug}".`)
       const seller = await db.seller.findUnique({ where: { id: auth.sellerId }, select: { id: true, ownerId: true, trustTier: true, trustScore: true, phone: true } })
       if (!seller) throw new ToolError('not_found', 'Shop not found.')
       // Enforcement ladder — same gate as POST /api/listings (audit P0 #3: the MCP
@@ -529,7 +531,7 @@ export const TOOLS: McpTool[] = [
         if (gate) throw new ToolError(gate.error, 'Posting is blocked for this account right now.')
       }
       const { images, fresh } = await rehostAll(args.images as string[] | undefined, auth.sellerId)
-      const body = { description: args.description, images, district: args.district, condition: args.condition, negotiable: args.negotiable, listingType: args.listingType, brand: args.brand, model: args.model, salaryM: args.salaryM, price: args.price }
+      const body = { description: args.description, images, district: args.district, condition: args.condition, negotiable: args.negotiable, listingType: args.listing_type, brand: args.brand, model: args.model, salaryM: args.salary_m, price: args.price }
       // Never a guest (an API key authenticated this call) — an ownerless shop is a platform import,
       // as on /api/v1 and in bulk_import / sync_listings.
       try {
@@ -579,14 +581,15 @@ export const TOOLS: McpTool[] = [
       district: z.string().optional().describe('Where the item is, as a district or area. An empty string clears it; leave it out to keep it'),
       condition: z.string().optional().describe('The item\'s condition: "new", "like_new" or "used". An empty string clears it; leave it out to keep it'),
       images: z.array(z.string()).optional().describe('Leave it out when the photos are not changing: the current set stays. Send it only to replace the set, as the complete new list of photo URLs in display order (to add one, read get_listing\'s `images` just before and send them plus it)'),
-      salaryM: z.number().nullable().optional().describe('A job\'s monthly salary in whole millions of VND (25 = 25.000.000 đ); it wins over `price`. Send null to remove it, or leave it out to keep it'),
+      salary_m: z.number().nullable().optional().describe('A job\'s monthly salary in whole millions of VND (25 = 25.000.000 đ); it wins over `price`. Send null to remove it, or leave it out to keep it'),
     }),
     handler: async (auth, args) => {
-      checkSalaryArg(args.salaryM)
+      checkSalaryArg(args.salary_m)
       const id = String(args.id)
       await ownedListing(id, auth.sellerId)
       const body: Record<string, unknown> = {}
-      for (const k of ['title', 'description', 'price', 'district', 'condition', 'salaryM'] as const) if (args[k] !== undefined) body[k] = args[k]
+      for (const k of ['title', 'description', 'price', 'district', 'condition'] as const) if (args[k] !== undefined) body[k] = args[k]
+      if (args.salary_m !== undefined) body.salaryM = args.salary_m
       let fresh: string[] = []
       if (Array.isArray(args.images)) { const r = await rehostAll(args.images as string[], auth.sellerId); body.images = r.images; fresh = r.fresh }
       const res = await updateListingCore(id, body)
@@ -691,8 +694,8 @@ export const TOOLS: McpTool[] = [
       const seller = await db.seller.findUnique({ where: { id: auth.sellerId }, select: { id: true, ownerId: true, trustTier: true, trustScore: true } })
       if (!seller) throw new ToolError('not_found', 'Shop not found.')
       const rows: BulkRow[] = (args.listings as z.infer<typeof listingItem>[]).map((x) => ({
-        category_slug: x.categorySlug, title: x.title, description: x.description, price: x.price, district: x.district, condition: x.condition,
-        image_urls: x.images?.length ? x.images.join('|') : undefined, external_id: x.externalId,
+        category_slug: x.category_slug, title: x.title, description: x.description, price: x.price, district: x.district, condition: x.condition,
+        image_urls: x.images?.length ? x.images.join('|') : undefined, external_id: x.external_id,
       }))
       const result = await bulkImportCore(seller, rows)
       // The identity gate refused the whole batch (nothing was created) — a tool ERROR carrying the
@@ -706,12 +709,12 @@ export const TOOLS: McpTool[] = [
   {
     name: 'sync_catalogue',
     title: 'Sync shop catalogue',
-    description: 'Sync this shop\'s listings with your own catalogue, matched by your externalId: a new externalId creates a listing, a known one updates it in place, and a row\'s status can mark it sold or hidden.\n\nIn mode "full", every active listing whose externalId is missing from this payload is also hidden; listings without an externalId are never touched. Each row follows create_listing\'s rules. When the account may not publish, new rows are refused while edits still apply.\n\nReturns counts of `created`, `updated`, `retired` and `failed` rows; `results`, one per row, with its `external_id`, the listing `id`, the `action` taken and any `error` and `detail`; and `publish_blocked` (its `code` and `message`) when new rows were refused, null otherwise. Not for a one-off post (use create_listing) or new listings without your own ids (use bulk_create_listings).',
+    description: 'Sync this shop\'s listings with your own catalogue, matched by your external_id: a new external_id creates a listing, a known one updates it in place, and a row\'s status can mark it sold or hidden.\n\nIn mode "full", every active listing whose external_id is missing from this payload is also hidden; listings without an external_id are never touched. Each row follows create_listing\'s rules. When the account may not publish, new rows are refused while edits still apply.\n\nReturns counts of `created`, `updated`, `retired` and `failed` rows; `results`, one per row, with its `external_id`, the listing `id`, the `action` taken and any `error` and `detail`; and `publish_blocked` (its `code` and `message`) when new rows were refused, null otherwise. Not for a one-off post (use create_listing) or new listings without your own ids (use bulk_create_listings).',
     scope: 'listings:write',
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({
-      created: z.number().describe('How many rows had a new externalId and became new listings'),
-      updated: z.number().describe('How many rows matched an existing listing by externalId and changed it in place'),
+      created: z.number().describe('How many rows had a new external_id and became new listings'),
+      updated: z.number().describe('How many rows matched an existing listing by external_id and changed it in place'),
       retired: z.number().describe('Listings hidden because a full sync did not include them; 0 in partial mode'),
       failed: z.number().describe('How many rows were refused and changed nothing; each one\'s reason is in its result\'s error'),
       results: z.array(SYNC_ROW_OUT).describe('One result for every row you sent, in the same order, with the action taken on it'),
@@ -724,9 +727,9 @@ export const TOOLS: McpTool[] = [
       // The tool's description already says what full hides; this says when to pick which (shorter for the ora budget, 11-27).
       mode: z.string().optional().describe(`partial (when left out) leaves listings you did not send alone; full hides them, so eno mirrors your catalogue. Use full only for a catalogue that fits in one call: separate full calls hide each other's rows`),
       listings: z.array(rowItem.extend({
-        externalId: z.string().describe('Your own id (SKU) for the row: how it finds its existing listing, unique within your shop'),
+        external_id: z.string().describe('Your own id (SKU) for the row: how it finds its existing listing, unique within your shop'),
         status: z.string().optional().describe('active, sold or hidden: puts the listing on sale, marks it sold or hides it. Leave it out to keep its status; a new row ignores it'),
-      }).describe('One catalogue row')).describe('Your rows, matched by externalId. Every row needs categorySlug, title and price, a known one too: send its current values when they are not changing (list_listings has all three). Any other field a known row leaves out keeps its value'),
+      }).describe('One catalogue row')).describe('Your rows, matched by external_id. Every row needs category_slug, title and price, a known one too: send its current values when they are not changing (list_listings has all three). Any other field a known row leaves out keeps its value'),
     }),
     handler: async (auth, args) => {
       rowCountArg(args.listings, SYNC_MAX_ROWS)
@@ -737,7 +740,12 @@ export const TOOLS: McpTool[] = [
       if (args.mode !== undefined && args.mode !== 'partial' && args.mode !== 'full') throw new ToolError('invalid_input', 'mode must be partial or full.')
       for (const [i, r] of (args.listings as SyncRow[]).entries()) checkStatusArg(r.status, `Row ${i + 1}: `)
       const mode = args.mode === 'full' ? 'full' : 'partial'
-      const out = await syncListingsCore(seller, args.listings as SyncRow[], mode)
+      // The sync core takes a row's fields by their stored names.
+      // A key is set only when the row sent it. (SyncRow has external_id too, and the core reads either: src/lib/core/sync.ts.)
+      const rows = (args.listings as (SyncRow & { category_slug?: string })[]).map(({ category_slug, external_id, ...r }) => ({
+        ...r, ...(category_slug !== undefined ? { categorySlug: category_slug } : {}), ...(external_id !== undefined ? { externalId: external_id } : {}),
+      }))
+      const out = await syncListingsCore(seller, rows, mode)
       // A partial success, not a tool error: edits and sold/hidden rows applied. But the identity
       // gate's refusal of the creates/revives is named once with its copy, the way /api/v1 does it
       // (`publish_blocked`), so the agent can tell the seller what to do instead of parsing codes.

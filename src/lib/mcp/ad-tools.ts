@@ -320,10 +320,10 @@ export const AD_TOOLS: McpTool[] = [
     description: 'One ad\'s live figures: impressions, clicks, CTR, reach, spend, eCPM, eCPC, hourly.\n\nReturns `totals` and `hourly`.',
     scope: 'analytics:read',
     annotations: READ_ONLY,
-    input: z.object({ adId: z.string().describe('The ad\'s id from list_ads') }),
+    input: z.object({ ad_id: z.string().describe('The ad\'s id from list_ads') }),
     output: FIGURES_OUT,
     handler: async (auth, args) => {
-      const f = await shopAdFigures(String(args.adId || '').trim(), auth.sellerId)
+      const f = await shopAdFigures(String(args.ad_id || '').trim(), auth.sellerId)
       if (!f) throw new ToolError('not_found', 'Ad not found in this shop.')
       return { ...f, status: asAdStatus(AD_STATUS_ANY, f.status) }
     },

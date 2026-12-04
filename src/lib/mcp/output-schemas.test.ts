@@ -145,12 +145,12 @@ const ARGS: Record<string, Row> = {
   update_shop: { bio: 'Hello' },
   list_listings: { limit: 1 },
   get_listing: { id: 'l1' },
-  create_listing: { categorySlug: 'electronics', title: 'A phone', price: 100 },
+  create_listing: { category_slug: 'electronics', title: 'A phone', price: 100 },
   update_listing: { id: 'l1', title: 'A phone' },
   set_listing_status: { id: 'l1', status: 'sold' },
   delete_listing: { id: 'l1' },
-  bulk_create_listings: { listings: [{ categorySlug: 'electronics', title: 'A phone', price: 100 }] },
-  sync_catalogue: { listings: [{ categorySlug: 'electronics', title: 'A phone', price: 100, externalId: 'a' }] },
+  bulk_create_listings: { listings: [{ category_slug: 'electronics', title: 'A phone', price: 100 }] },
+  sync_catalogue: { listings: [{ category_slug: 'electronics', title: 'A phone', price: 100, external_id: 'a' }] },
   analytics_summary: {},
   analytics_listings: {},
   list_webhooks: {},
@@ -166,7 +166,7 @@ const ARGS: Record<string, Row> = {
   promote_listing: { listingId: 'l1', hours: 1 },
   create_ad: { creative: { advertiserName: 'Bean', legalName: 'Bean Co', taxCode: '0312345678', headline: 'Fresh coffee', imageUrl: 'https://cdn.example/a.jpg', clickUrl: 'https://bean.vn' }, hours: 24 },
   list_ads: {},
-  get_ad_stats: { adId: 'ad1' },
+  get_ad_stats: { ad_id: 'ad1' },
 }
 
 describe('every MCP tool answers in the shape its outputSchema declares', () => {

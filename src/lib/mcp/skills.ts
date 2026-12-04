@@ -63,8 +63,8 @@ Start with get_shop to confirm which shop this connection acts for.
 
 ## Post one listing
 
-1. Take \`categorySlug\` from list_categories; rooms and flats to let go under "rentals".
-2. create_listing with a title that names the item and what sets it apart, the price in VND (a job's pay as \`salaryM\`, millions a month), the \`district\`, and photos as public image URLs: 3 from different angles for most categories, 1 for a service, none for a job. Write the description in the seller's words. No phone number in the title and no contact details in the text: eno shares the shop's phone with a buyer in chat.
+1. Take \`category_slug\` from list_categories; rooms and flats to let go under "rentals".
+2. create_listing with a title that names the item and what sets it apart, the price in VND (a job's pay as \`salary_m\`, millions a month), the \`district\`, and photos as public image URLs: 3 from different angles for most categories, 1 for a service, none for a job. Write the description in the seller's words. No phone number in the title and no contact details in the text: eno shares the shop's phone with a buyer in chat.
 3. Read the answer: \`verified\` true means it is public now; \`held\` true means it waits for eno's licence check; otherwise eno checks it first. Give the seller its \`url\`.
 4. A refusal names its reason and creates nothing: \`photos_min\` or \`photo_required\` (add photos), \`location_required\` (add the district), \`duplicate_listing\` (update that listing instead), contact details in the text (take them out).
 
@@ -77,7 +77,7 @@ Start with get_shop to confirm which shop this connection acts for.
 ## Many listings
 
 - bulk_create_listings for new rows without ids of your own; a bad row fails alone, with its reason.
-- sync_catalogue matches your own \`externalId\`. Mode "partial" is the default; "full" hides every active listing missing from the payload, so confirm with the seller before using it.
+- sync_catalogue matches your own \`external_id\`. Mode "partial" is the default; "full" hides every active listing missing from the payload, so confirm with the seller before using it.
 - register_webhook to be told when listings change, once the shop owner has confirmed the address and the events: a delivery cannot be recalled. The signing secret is never given to you: send the owner to its \`secret_page\` to copy it.
 
 ## Measure
