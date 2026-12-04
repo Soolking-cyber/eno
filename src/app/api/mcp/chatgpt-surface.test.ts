@@ -27,7 +27,7 @@ const INIT = { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVe
 describe('the three addresses of the MCP server', { timeout: 20_000 }, () => {
   beforeEach(() => vi.resetModules())
 
-  it('/api/mcp and /api/mcp/chatgpt list every tool but the three ad-buying ones; /api/mcp/ads lists them all', async () => {
+  it('/api/mcp and /api/mcp/chatgpt list every tool but the three ad-buying ones; /api/mcp/ads lists those three and leaves out the docs tools', async () => {
     const main = await names(await (await import('./route')).POST(post('/api/mcp', LIST)))
     const chatgpt = await names(await (await import('./chatgpt/route')).POST(post('/api/mcp/chatgpt', LIST)))
     const ads = await names(await (await import('./ads/route')).POST(post('/api/mcp/ads', LIST)))
@@ -36,7 +36,9 @@ describe('the three addresses of the MCP server', { timeout: 20_000 }, () => {
       expect(main).not.toContain(n)
       expect(chatgpt).not.toContain(n)
     }
-    expect(main).toEqual(ads.filter((n) => !HIDDEN.includes(n)))
+    const DOCS = ['search_docs', 'get_doc']
+    for (const n of DOCS) { expect(main).toContain(n); expect(ads).not.toContain(n) }
+    expect(main.filter((n) => !DOCS.includes(n))).toEqual(ads.filter((n) => !HIDDEN.includes(n)))
     expect(chatgpt).toEqual(main)
     expect(main).toEqual(expect.arrayContaining(['search_listings', 'list_ads', 'get_ad_stats', 'send_message']))
   })
@@ -46,6 +48,8 @@ describe('the three addresses of the MCP server', { timeout: 20_000 }, () => {
       const { tools } = (await (await (await import(mod)).POST(post(path, LIST))).json()).result as { tools: { name: string }[] }
       for (const t of tools) for (const n of HIDDEN) expect(JSON.stringify(t), `${path} ${t.name} names ${n}`).not.toContain(n)
     }
+    const { tools } = (await (await (await import('./ads/route')).POST(post('/api/mcp/ads', LIST))).json()).result as { tools: { name: string }[] }
+    for (const t of tools) for (const n of ['search_docs', 'get_doc']) expect(JSON.stringify(t), `/api/mcp/ads ${t.name} names ${n}`).not.toContain(n)
   })
 
   it('a trailing slash is the same address', async () => {

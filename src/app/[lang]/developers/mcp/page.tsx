@@ -198,7 +198,7 @@ Authorization: Bearer eno_live_…`}</Code></div>
             <a href="#search" className="font-semibold text-accent-foreground underline">search and docs tools</a> need no key. The shop tools are scoped like their REST endpoints; the chat tools need <C>messages:read</C> or{' '}
             <C>messages:write</C>, which only a sign-in grants (never an API key) and any account can give, with or without a shop, and
             every message they send shows as written by an AI assistant. A call that lacks the scope shown is refused with <C>insufficient_scope</C>.
-            The {AD_BUYING_TOOLS.size} that buy ads ({[...AD_BUYING_TOOLS].map((n, i) => <span key={n}>{i ? ', ' : ''}<C>{n}</C></span>)}) are served at <C>{ADS_ENDPOINT}</C>, the same server&apos;s ads address, not at <C>{ENDPOINT}</C>.
+            The {AD_BUYING_TOOLS.size} that buy ads ({[...AD_BUYING_TOOLS].map((n, i) => <span key={n}>{i ? ', ' : ''}<C>{n}</C></span>)}) are served at <C>{ADS_ENDPOINT}</C>, the same server&apos;s ads address, not at <C>{ENDPOINT}</C>. That address leaves out the docs tools, which also have their own at <C>{`${SITE_ORIGIN}/api/mcp/docs`}</C>.
           </p>
           <ul className="mt-4 space-y-3">
             {TOOLS.map((t) => (
