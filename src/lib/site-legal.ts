@@ -358,7 +358,8 @@ export const TOS_PREVIOUS_VERSION = '4'
  * WHEN THE QUY CHẾ CHANGES AGAIN: move this value to REGULATIONS_PREVIOUS_VERSION, set the new one here,
  * archive the outgoing text at src/app/[lang]/regulations/v<N>/page.tsx, type the replaced version's real
  * dates into legal-archive.ts (legal-archive.test.ts says which), and set REGULATIONS_AMENDMENT's dates on
- * the DEPLOY day. If the Terms change in the same amendment, TOS_VERSION and LEGAL_AMENDMENT move too.
+ * the DEPLOY day. If the Terms change in the same amendment, TOS_VERSION and LEGAL_AMENDMENT move too. Its Article 17 entry
+ * goes last in src/app/[lang]/regulations/change-log.ts, which also says how the outgoing text's Article 17 is archived.
  */
 export const REGULATIONS_VERSION = '13'
 

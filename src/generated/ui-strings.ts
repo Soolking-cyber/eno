@@ -1575,6 +1575,7 @@ export const UI_STRINGS: string[] = [
   "Front, screen on",
   "Fuel",
   "Full",
+  "Full change history",
   "Full home",
   "Full name",
   "Full-time",

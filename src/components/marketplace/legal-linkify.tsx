@@ -37,7 +37,7 @@ import { COMPANY, OPERATOR_REGISTERED } from '@/lib/site-legal'
 // Only for a REGISTERED operator, /contact's own rule for its tel: button (2026-11-06 review): before registration the
 // number stays text wherever the prose prints it.
 const PHONE = OPERATOR_REGISTERED && /^0\d{8,10}$/.test(COMPANY.phone) ? COMPANY.phone : null
-const PATH = String.raw`(\/(?:(?:regulations|terms)(?:\/v\d+)?|privacy|prohibited|returns|disputes|contact|trust|safety|legal\/ranking))(?![\w/-])`
+const PATH = String.raw`(\/(?:regulations\/changes|(?:regulations|terms)(?:\/v\d+)?|privacy|prohibited|returns|disputes|contact|trust|safety|legal\/ranking))(?![\w/-])`
 const TOKEN = new RegExp(
   String.raw`([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(^|[^\w/.])(?:${PATH}${PHONE ? String.raw`|(${PHONE})(?!\d)` : ''})`,
   'g',

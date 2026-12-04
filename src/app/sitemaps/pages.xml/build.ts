@@ -43,6 +43,7 @@ import { liveTools } from '@/lib/tools/content'
 import { storefrontCanonicals } from '@/lib/storefront'
 import { awardYearsForSitemap, schoolsForSitemap } from '@/lib/schools/queries'
 import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
+import { changeLogParts, changeLogPath } from '@/app/[lang]/regulations/change-log'
 
 /**
  * THE BODY OF /sitemaps/pages.xml, MOVED OUT OF ITS ROUTE FILE (SEO wave B, I4) SO A SECOND CALLER CAN
@@ -438,6 +439,8 @@ export async function buildPagesSitemap(opts: { rentIndex: RentIndexMode }): Pro
   for (const p of ['about', 'safety', 'help', 'guide', 'trust', 'terms', 'privacy', 'regulations', 'returns', 'prohibited', 'advertising-policy', 'brands', 'developers', 'developers/mcp', 'developers/cli', 'developers/versioning', 'contact', 'partners', 'legal/ranking']) {
     urls.push(...langUrlEntries(hostUrl, `/${p}`))
   }
+  // Article 17 of /regulations in full, on as many pages as it needs (2026-12-04).
+  changeLogParts().forEach((_, i) => urls.push(...langUrlEntries(hostUrl, changeLogPath(i + 1))))
 
   /**
    * Help answers. Their own block rather than joining the static list: these have a REAL date, so

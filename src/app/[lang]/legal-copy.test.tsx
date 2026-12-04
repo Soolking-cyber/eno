@@ -651,7 +651,14 @@ describe('/partners', () => {
 describe('/regulations', () => {
   async function regs(edition: 'marketplace' | 'services' = 'marketplace') {
     const mod = await page<{ default: () => React.ReactElement }>('./regulations/page', 'en', edition)
-    return renderToStaticMarkup(mod.default())
+    // The whole document: Article 17 is printed in full on its own page (change-log.ts), and goes back in its place here.
+    const { ChangeLogPage } = await import('./regulations/change-log-page')
+    const { changeLogParts } = await import('./regulations/change-log')
+    const log = changeLogParts().map((_, i) => section(renderToStaticMarkup(<ChangeLogPage n={i + 1} />), 'changelog')).join('').replace(/<\/section><section id="changelog">/g, '')
+    const html = renderToStaticMarkup(mod.default())
+    expect(section(html, 'changelog')).not.toBe('')
+    expect(log).not.toBe('')
+    return html.replace(section(html, 'changelog'), () => log)
   }
   const section = (html: string, id: string) => html.match(new RegExp(`<section id="${id}">[\\s\\S]*?</section>`))?.[0] ?? ''
   /** Article 17's entries as rendered — each `<p lang>` that carries a numbered list, in source order. */

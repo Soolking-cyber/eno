@@ -245,7 +245,7 @@ describe('legal-amendment', () => {
       walk('src')
       expect(readers.sort()).toEqual([
         'src/app/[lang]/prohibited/page.tsx',
-        'src/app/[lang]/regulations/page.tsx', // Article 17's entry for it (eno.vn)
+        'src/app/[lang]/regulations/change-log.ts', // Article 17's entry for it (eno.vn)
         'src/components/marketplace/tos-change-notice.tsx',
         'src/lib/compliance/legal-amendment-notice.ts',
       ])
