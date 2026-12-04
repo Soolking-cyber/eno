@@ -210,6 +210,8 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'hiring-foreign-teachers-work-permit-costs-vietnam', lang: 'en', published: '2026-12-03', reviewed: '2026-12-03', reviewedDigest: '92b641d354e59d46', pair: 'tuyen-giao-vien-nuoc-ngoai' },
   { slug: 'vietnamese-english-teacher-salary-ho-chi-minh-city', lang: 'en', published: '2026-12-03', reviewed: '2026-12-03', reviewedDigest: '58d9b7e1fd498b45', pair: 'luong-giao-vien-tieng-anh-tphcm' },
   { slug: 'native-english-tutor-ho-chi-minh-city', lang: 'en', published: '2026-12-03', reviewed: '2026-12-03', reviewedDigest: '9895703f962b8c28', pair: 'giao-vien-ban-ngu-tieng-anh-tphcm' },
+  { slug: 'apartment-for-rent-district-12-ho-chi-minh-city', lang: 'en', published: '2026-12-05', reviewed: '2026-12-04', reviewedDigest: '4d072b20a6e51209', pair: 'thue-can-ho-quan-12' },
+  { slug: 'thue-can-ho-quan-12', lang: 'vi', published: '2026-12-05', reviewed: '2026-12-04', reviewedDigest: '6cdd29d272164826', pair: 'apartment-for-rent-district-12-ho-chi-minh-city' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
