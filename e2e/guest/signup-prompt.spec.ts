@@ -32,7 +32,7 @@ test.describe('Guest · Join eno prompt', () => {
     const dialog = page.getByRole('dialog', { name: JOIN })
     await expect(dialog).toBeVisible()
     await expect(dialog.getByRole('button', { name: 'Continue with Google' })).toBeVisible()
-    await expect(dialog.getByRole('button', { name: 'Use email instead' })).toBeVisible()
+    await expect(dialog.getByRole('button', { name: 'More options' })).toBeVisible()
     // ⛔ No "Maybe later" (owner, 2026-10-01): the only way out is the × in the top-right corner.
     await expect(dialog.getByRole('button', { name: /maybe later/i })).toHaveCount(0)
     const x = dialog.getByRole('button', { name: 'Close' })
@@ -124,7 +124,7 @@ test.describe('Guest · Join eno prompt', () => {
     }
   })
 
-  test('“Use email instead” opens the email form in the same card — no navigation', async ({ page }) => {
+  test('“More options” opens the email form in the same card — no navigation', async ({ page }) => {
     await getOnly(page)
     await forcePrompt(page)
     await page.goto('/')
@@ -132,10 +132,10 @@ test.describe('Guest · Join eno prompt', () => {
     await expect(dialog).toBeVisible()
     await page.waitForTimeout(450)
     const before = page.url()
-    await dialog.getByRole('button', { name: 'Use email instead' }).click()
-    const email = dialog.getByRole('textbox', { name: 'Email' })
-    await expect(email).toBeVisible()
-    await expect(email).toBeFocused()
+    const more = dialog.getByRole('button', { name: 'More options' })
+    await more.click()
+    await expect(more).toHaveAttribute('aria-expanded', 'true')
+    await expect(dialog.getByRole('textbox', { name: 'Email' })).toBeVisible()
     expect(page.url()).toBe(before)
   })
 

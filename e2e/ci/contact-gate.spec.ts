@@ -86,6 +86,9 @@ test('a guest who taps Chat gets the sign-in dialog, stays on the listing, and s
 
   const dialog = page.getByRole('dialog', { name: GATE_TITLE })
   await expect(dialog).toBeVisible({ timeout: 15_000 })
+  // Google alone on top, the email form under "More options" (2026-12-06).
+  await expect(dialog.getByRole('button', { name: /^(Continue with Google|Tiếp tục với Google)$/ })).toBeVisible()
+  await dialog.getByRole('button', { name: /^(More options|Thêm tùy chọn)$/ }).click()
   await expect(dialog.locator('input[type="email"]')).toBeVisible()
 
   // Decided at once: the signed-in path stashes the compose payload synchronously before it navigates.
