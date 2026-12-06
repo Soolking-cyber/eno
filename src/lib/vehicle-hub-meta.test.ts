@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { PriceSummary } from '@/lib/vehicle-hub-stats'
 import type { VehicleHubData } from '@/lib/vehicle-hubs'
-import { bikeHubDescription, carHubDescription } from './vehicle-hub-meta'
+import { bikeHubDescription, carHubDescription, carHubTitle } from './vehicle-hub-meta'
 
 const band = (median: number, p25: number, p75: number, n = 40): PriceSummary => ({ kind: 'band', n, median, p25, p75, min: p25, max: p75 })
 
@@ -77,5 +77,23 @@ describe('bikeHubDescription — a price first, only one the page prints (OpenSE
   it('no day figure on the page, no price in the description', () => {
     expect(bikeHubDescription(bikes({ kind: 'too-few', n: 4 }), 'vi', 'FALLBACK')).toBe('FALLBACK')
     expect(bikeHubDescription({ ...bikes({ kind: 'too-few', n: 0 }), cohorts: [] }, 'en', 'FALLBACK')).toBe('FALLBACK')
+  })
+})
+
+describe('carHubTitle (OpenSEO audit 2026-11-26 finding 6: the search, then a price, as page 1 does)', () => {
+  const range = (min: number, max: number): PriceSummary => ({ kind: 'range', n: 8, min, max } as PriceSummary)
+  it('a band: about its median, the search first', () => {
+    expect(carHubTitle(hub(band(1_000_000, 900_000, 1_200_000), band(1_000_000, 900_000, 1_200_000)), 'en', FALLBACK)).toBe('Car Rental in Ho Chi Minh City: about 1,000,000 đ a Day')
+    expect(carHubTitle(hub(band(1_000_000, 900_000, 1_200_000), band(1_000_000, 900_000, 1_200_000)), 'vi', FALLBACK)).toBe('Thuê Xe Tự Lái TP.HCM: Khoảng 1.000.000 đ/Ngày, 4, 5 Và 7 Chỗ')
+  })
+  it('a range: from its low end', () => {
+    expect(carHubTitle(hub(range(800_000, 1_700_000), { kind: 'too-few', n: 1 } as PriceSummary), 'en', FALLBACK)).toBe('Car Rental in Ho Chi Minh City from 800,000 đ a Day')
+    expect(carHubTitle(hub(range(800_000, 1_700_000), { kind: 'too-few', n: 1 } as PriceSummary), 'vi', FALLBACK)).toBe('Thuê Xe Tự Lái TP.HCM Từ 800.000 đ/Ngày, 4, 5 Và 7 Chỗ')
+  })
+  it('no figure on the page: the old title', () => {
+    expect(carHubTitle(hub({ kind: 'too-few', n: 2 } as PriceSummary, { kind: 'too-few', n: 0 } as PriceSummary), 'en', FALLBACK)).toBe(FALLBACK)
+  })
+  it('fits a result: the English one within 60 characters at a 7-digit price', () => {
+    expect(carHubTitle(hub(band(1_000_000, 900_000, 1_200_000), band(1_000_000, 900_000, 1_200_000)), 'en', FALLBACK).length).toBeLessThanOrEqual(60)
   })
 })
