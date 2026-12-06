@@ -39,7 +39,7 @@ describe('chatgptFeedItem', () => {
       store_country: 'VN',
       is_eligible_search: true,
       is_eligible_checkout: false,
-      product_category: 'Electronics > phones tablets',
+      product_category: 'Electronics > Phones',
     })
   })
 
@@ -86,5 +86,26 @@ describe('chatgptFeedItem', () => {
   it('carries no seller contact data, whatever the row holds', () => {
     const it0 = item(row({ seller: { id: 's1', name: 'Shop', phone: '0901234567', email: 'a@b.vn' } as unknown as ChatgptFeedRow['seller'] }))
     expect(JSON.stringify(it0)).not.toMatch(/0901234567|a@b\.vn/)
+  })
+
+  it('names the subcategory as the site does, and falls back to the category alone', () => {
+    expect(item(row({ subcategorySlug: 'laptops-pcs' })).product_category).toMatch(/^Electronics > \S/)
+    expect(item(row({ subcategorySlug: 'laptops-pcs' })).product_category).not.toContain('laptops pcs')
+    expect(item(row({ subcategorySlug: null })).product_category).toBe('Electronics')
+    expect(item(row({ subcategorySlug: 'no-such-shelf' })).product_category).toBe('Electronics')
+  })
+
+  it("a partner shop's row links that shop's own return policy, and states nothing else about returns", () => {
+    const it0 = item(row({ seller: { id: 'cmt78nvif0000gpq48kvzmxjw', name: 'CellphoneS' } } as Partial<ChatgptFeedRow>))
+    expect(it0.return_policy).toMatch(/^https:\/\/cellphones\.com\.vn\//)
+    expect(it0).not.toHaveProperty('accepts_returns')
+    expect(it0).not.toHaveProperty('return_deadline_in_days')
+    expect(it0).not.toHaveProperty('seller_privacy_policy')
+    expect(it0).not.toHaveProperty('seller_tos')
+  })
+
+  it('any other seller carries no return policy, including an id that names an Object.prototype key', () => {
+    expect(item(row())).not.toHaveProperty('return_policy')
+    expect(item(row({ seller: { id: 'constructor', name: 'x' } } as Partial<ChatgptFeedRow>))).not.toHaveProperty('return_policy')
   })
 })

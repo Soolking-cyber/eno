@@ -1,5 +1,7 @@
+import { PARTNER_RETURN_POLICIES } from '@/lib/partner-return-policies'
 import { feedExcluded, feedIdentifiers, isMockImages } from '@/lib/product-feed'
 import { plainSnippet } from '@/lib/strip-md'
+import { TAXONOMY } from '@/lib/taxonomy'
 import type { SerializedFeedListing } from '@/lib/serialize'
 
 /**
@@ -12,6 +14,13 @@ import type { SerializedFeedListing } from '@/lib/serialize'
  * feedExcluded), because ChatGPT's product surface answers to the same kind of policy — a product page whose purchase
  * happens elsewhere is not a product page. Search only: eno has no checkout, so `is_eligible_checkout` is false.
  * ⛔ No seller contact data: seller_name is the shop's public name, seller_url its public storefront.
+ *
+ * 2026-12-06 (owner "1 by 1 go", after the agentic-commerce audit): a PARTNER SHOP's row links its own return policy
+ * (`return_policy`, src/lib/partner-return-policies.ts — the same pages UCP links). ⛔ LINK ONLY: no `accepts_returns`,
+ * no `return_deadline_in_days` — eno does not restate a shop's terms (owner 2026-11-28). And `product_category` names
+ * the subcategory as the site does ("Electronics > Phones"), not its slug ("Electronics > phones tablets").
+ * ⛔ NOT `seller_privacy_policy` / `seller_tos`: OpenAI asks for them only for checkout, and eno's own documents are
+ * not a partner shop's — sending them as the seller's would misstate whose terms apply.
  */
 export type ChatgptFeedRow = SerializedFeedListing & { seller: { id: string; name: string } }
 
@@ -35,6 +44,14 @@ export type ChatgptFeedItem = {
   is_eligible_checkout: false
   gtin?: string
   mpn?: string
+  return_policy?: string
+}
+
+/** "Electronics > Phones": the category and, when the row has one this taxonomy knows, its subcategory's name. */
+function categoryPath(row: { category: { name: string; slug?: string }; subcategorySlug?: string | null }): string {
+  const cat = TAXONOMY.find((c) => c.slug === row.category.slug)
+  const sub = row.subcategorySlug ? cat?.subcategories.find((s) => s.slug === row.subcategorySlug) : undefined
+  return sub ? `${row.category.name} > ${sub.name}` : row.category.name
 }
 
 const TITLE_MAX = 150
@@ -90,13 +107,14 @@ export function chatgptFeedItem(
       // VND has no minor unit: a whole number of đồng.
       price: `${Math.round(row.price)} VND`,
       condition,
-      product_category: [row.category.name, row.subcategorySlug ? row.subcategorySlug.replace(/-/g, ' ') : null].filter(Boolean).join(' > '),
+      product_category: categoryPath(row),
       target_countries: ['VN'],
       store_country: 'VN',
       is_eligible_search: true,
       is_eligible_checkout: false,
       ...(ident.gtin ? { gtin: ident.gtin } : {}),
       ...(ident.mpn ? { mpn: ident.mpn } : {}),
+      ...(Object.hasOwn(PARTNER_RETURN_POLICIES, row.seller.id) ? { return_policy: PARTNER_RETURN_POLICIES[row.seller.id].url } : {}),
     },
   }
 }
