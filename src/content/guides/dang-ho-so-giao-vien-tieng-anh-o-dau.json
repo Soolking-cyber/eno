@@ -364,5 +364,24 @@
     "teaching-job-scams-in-vietnam",
     "tefl-tesol-and-celta-for-vietnam"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "56f5bf6c1853a743d24d97ff8a965700ab0ce5bbdba2e211b3f02a9056066d14",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một giáo viên hướng tay về các thẻ hồ sơ nối với trường học, xung quanh là cây lá nhiệt đới.",
+      "caption": "Hồ sơ kết nối giáo viên tiếng Anh với các trường tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "79790ecca71881a7dfa3619f503de0c2a46dd27426516b7532d467a5bbe191e6",
+        "w": 1448,
+        "h": 1086,
+        "after": "dang-lich-ranh-nhan-day-thay",
+        "alt": "Một giáo viên chỉ vào bảng lịch trống cách điệu với các ô xanh nối bằng đường chấm tới trường học.",
+        "caption": "Chia sẻ lịch trống để nhận lớp dạy thay."
+      }
+    ]
+  }
 }

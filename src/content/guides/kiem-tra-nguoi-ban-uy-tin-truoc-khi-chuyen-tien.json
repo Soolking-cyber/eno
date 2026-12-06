@@ -146,7 +146,7 @@
             ],
             [
               "eno.vn",
-              "Giao diện 11 ngôn ngữ, tin đăng được dịch máy",
+              "Giao diện 23 ngôn ngữ, tin đăng được dịch máy",
               "Xem tin, đăng tin và liên hệ người bán hiện miễn phí",
               "Chat trong app eno.vn, không hiện thông tin liên lạc công khai. Tin liên kết mở bài đăng gốc trên trang nguồn"
             ]
@@ -377,5 +377,5 @@
     "banking-and-sending-money-home-from-vietnam",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-12-06"
 }

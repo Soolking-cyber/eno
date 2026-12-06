@@ -146,7 +146,7 @@
             ],
             [
               "eno.vn",
-              "Interface in 11 languages, with listings machine-translated",
+              "Interface in 23 languages, with listings machine-translated",
               "Browsing, posting and contacting sellers are currently free",
               "In-app chat on eno.vn. A linked listing opens the original posting on its source site"
             ]
@@ -369,5 +369,24 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "banking-and-sending-money-home-from-vietnam"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-12-06",
+  "images": {
+    "hero": {
+      "id": "987991341a38d7a53c9ea55d2ec8ddc3dda01a4fb9ec76e4c58abde8be2366ab",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two faceless figures inspect a kettle beside an abstract seller profile, with coins set aside on the table.",
+      "caption": "Check seller information and inspect the item before paying."
+    },
+    "figures": [
+      {
+        "id": "35398ca01acae444cfe79df889acf2349e3b8a78a001bbd2c6e0d3fcb405e1d5",
+        "w": 1448,
+        "h": 1086,
+        "after": "seller-labels-compared",
+        "alt": "A magnifying glass enlarges star, identity shield and shop symbols beneath three abstract seller profiles.",
+        "caption": "Read what each platform's seller labels actually check."
+      }
+    ]
+  }
 }

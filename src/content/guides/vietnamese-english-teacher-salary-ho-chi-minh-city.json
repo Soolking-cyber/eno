@@ -8,7 +8,7 @@
   "keyPoints": [
     "The base salary has been {{vnd:2530000}} a month since 1 July 2026, under [Decree 161/2026/ND-CP](https://luatvietnam.vn/lao-dong/nghi-dinh-161-2026-nd-cp-quy-dinh-muc-luong-co-so-va-che-do-tien-thuong-cho-can-bo-cong-chuc-434784-d1.html) of 15 May 2026. A new lower-secondary teacher on coefficient 2.34 gets {{vnd:5920200}} a month before allowances.",
     "Under Decree 182/2026/ND-CP, the teaching allowance is 40% for lower and upper secondary and 45% for preschool and primary, counted from 1 January 2026. It applies only to **state (public) schools**.",
-    "According to job ads on Vieclam24h, as of 2 December 2026, full-time English teacher ads in Ho Chi Minh City offered {{vnd:7000000-18000000}} a month.",
+    "According to job ads on Vieclam24h, as of 2 December 2026, English teacher ads in Ho Chi Minh City offered {{vnd:7000000-18000000}} a month in the ads we read, some full-time, some full-time or part-time, some without hours. One more ad, LPA Mastery Việt Nam's B2 First exam teacher post, offered less: {{vnd:2000000-6000000}} a month.",
     "According to IELTS The Tutors' part-time ad, read on 2 December 2026, Vietnamese part-time teachers are paid {{vnd:100000-230000}} an hour, depending on the class. The ad asks for IELTS 7.0 plus TESOL, TKT or CELTA.",
     "On 3 December 2026, Vinschool's English teaching-assistant post said pay is negotiable. Its ESL teacher posts are for foreigners, so we found no stated pay for Vietnamese staff. At private and international schools, you usually find out the pay at interview."
   ],
@@ -36,9 +36,9 @@
               "New rank III teacher: from {{vnd:5920200}} a month before allowances (Decree 161/2026/ND-CP; Báo Gia Lai, June 2026)"
             ],
             [
-              "Language centre, full-time",
+              "Language centre, monthly pay",
               "Monthly salary in the contract",
-              "{{vnd:7000000-18000000}} a month in Vieclam24h ads"
+              "{{vnd:7000000-18000000}} a month in the Vieclam24h ads we read, some full-time, some full-time or part-time, some without hours; LPA Mastery Việt Nam's B2 First post offered less, {{vnd:2000000-6000000}}"
             ],
             [
               "Language centre, part-time",
@@ -170,7 +170,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "According to job ads on Vieclam24h, as of 2 December 2026, full-time English teacher ads in Ho Chi Minh City offered {{vnd:7000000-18000000}} a month. An ad gives a range. Your final figure depends on how many classes you get, your IELTS score and your experience."
+          "text": "According to job ads on Vieclam24h, as of 2 December 2026, English teacher ads in Ho Chi Minh City offered {{vnd:7000000-18000000}} a month in the ads we read, some full-time, some full-time or part-time, some without hours. One more ad, LPA Mastery Việt Nam's B2 First exam teacher post, offered less: {{vnd:2000000-6000000}} a month. An ad gives a range. Your final figure depends on how many classes you get, your IELTS score and your experience."
         },
         {
           "type": "table",
@@ -482,5 +482,5 @@
     "teaching-ielts-in-vietnam",
     "english-teaching-contracts-in-vietnam"
   ],
-  "lastChecked": "2026-12-03"
+  "lastChecked": "2026-12-06"
 }

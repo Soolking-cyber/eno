@@ -82,7 +82,7 @@
               "eno.vn ([Electronics](/c/electronics))",
               "Classifieds marketplace for expats and locals. It also lists used devices from official partner shops",
               "Readers who want to search and chat in English or Vietnamese",
-              "11 languages, including English and Vietnamese, with machine-translated listings and chat. Listing is free ([post an ad](/post))",
+              "Menus and buttons in 23 languages, including English and Vietnamese, and machine-translated listings and chat. Listing is free ([post an ad](/post))",
               "Signed-in chat with the seller in eno.vn. A seller's phone or Zalo appears in the chat only after the seller replies"
             ]
           ]
@@ -256,7 +256,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Yes, on eno.vn. eno.vn is a classifieds marketplace for expats and locals in Vietnam that works in 11 languages, including English and Vietnamese, with machine-translated listings and chat. The four chains and the other two classifieds sites publish their pages in Vietnamese."
+          "text": "Yes, on eno.vn. eno.vn is a classifieds marketplace for expats and locals in Vietnam. It has menus and buttons in 23 languages, including English and Vietnamese, and machine-translated listings and chat. The four chains and the other two classifieds sites publish their pages in Vietnamese."
         },
         {
           "type": "p",
@@ -375,7 +375,7 @@
     },
     {
       "q": "Can foreigners buy used electronics in Vietnam in English?",
-      "a": "Foreigners can buy used electronics in Vietnam in English on eno.vn, a classifieds marketplace for expats and locals that works in 11 languages, with machine-translated listings and chat. eno.vn also lists used phones and laptops from official partner shops. The chain stores and the other classifieds sites compared in this guide publish their pages in Vietnamese, so a translation app helps there."
+      "a": "Foreigners can buy used electronics in Vietnam in English on eno.vn, a classifieds marketplace for expats and locals with menus and buttons in 23 languages, including English and Vietnamese, and machine-translated listings and chat. eno.vn also lists used phones and laptops from official partner shops. The chain stores and the other classifieds sites compared in this guide publish their pages in Vietnamese, so a translation app helps there."
     },
     {
       "q": "How much does a used iPhone cost in Vietnam?",
@@ -449,5 +449,24 @@
     "leaving-vietnam-checklist-for-teachers",
     "banking-and-sending-money-home-from-vietnam"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-12-06",
+  "images": {
+    "hero": {
+      "id": "1ddf150720ac2bf7e895414c6149ee7c47207fbe224ab14de77d839fc5d39d03",
+      "w": 1672,
+      "h": 941,
+      "alt": "A flat illustration shows phones and laptops at a shop counter beside two people inspecting a phone together.",
+      "caption": "Buying used electronics from shops and private sellers in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "f4e27743ad9ec28264a463e54135b9867568adab4ccaea4085cc66a424bc8e96",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-check-a-used-phone-or-laptop",
+        "alt": "Hands test a laptop keyboard and hold a phone beside a magnifying glass, a power cable and a speaker.",
+        "caption": "Checking a used phone or laptop before buying."
+      }
+    ]
+  }
 }

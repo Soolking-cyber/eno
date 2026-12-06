@@ -23,7 +23,7 @@
         },
         {
           "type": "p",
-          "text": "Today's rules come from [Decree 219/2025/ND-CP](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html). It has been in force since 7 August 2025 and replaced Decrees 152/2020 and 70/2023. The government issued [Decree 393/2026/ND-CP](https://hungyen.gov.vn/quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-c287882.html) on 20 October 2026. It takes effect on 5 December 2026, and from that day Decree 219 stops applying. According to [EY](https://www.ey.com/en_vn/technical/tax/tax-and-law-updates/new-regulations-on-foreign-workers-working-in-vietnam) (October 2026 alert), applications submitted before 5 December 2026 are still reviewed and processed under the previous rules. EY also says that work permits already issued remain valid until they expire."
+          "text": "[Decree 219/2025/ND-CP](https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html) applied from 7 August 2025 until 4 December 2026. It replaced Decrees 152/2020 and 70/2023. The government issued [Decree 393/2026/ND-CP](https://hungyen.gov.vn/quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-c287882.html) on 20 October 2026. Decree 393 applies from 5 December 2026 and replaces Decree 219. According to [EY](https://www.ey.com/en_vn/technical/tax/tax-and-law-updates/new-regulations-on-foreign-workers-working-in-vietnam) (October 2026 alert), applications submitted before 5 December 2026 are still reviewed and processed under the previous rules. EY also says that work permits already issued remain valid until they expire."
         },
         {
           "type": "h3",
@@ -332,7 +332,7 @@
           "items": [
             "**Teacher profiles on eno.vn**: browse [teachers](/c/teachers). Each profile shows subjects, learner ages, experience and where the teacher can work. Any signed-in account can message teachers, up to a daily limit of new teachers: 3 for an unverified account and 30 for a verified business. A teacher's phone, email and CV appear only when the teacher chooses to share them.",
             "**Job ads**: a centre can [post a job](/post) in eno.vn's [jobs category](/c/jobs) at no charge. eno.vn does not handle applications.",
-            "**Cover teachers**: business accounts can send cover requests to teachers who have marked themselves free ([cover lessons](/teachers/cover)). A cover teacher still needs a valid work permit.",
+            "**Cover teachers**: business accounts can send cover requests to teachers who have marked themselves free ([cover lessons](/teachers/cover)). A cover teacher still needs a valid work permit that names your centre, the centre that gives the lesson. A work permit held for another centre is not enough. From 5 December 2026 a centre may not borrow teachers from another employer, as the section \"No borrowed teachers from 5 December 2026\" says.",
             "**The school directory**: [Saigon schools](/schools) shows which employers are hiring, which helps you benchmark your offer."
           ]
         },
@@ -476,5 +476,5 @@
     "getting-your-degree-authenticated-for-vietnam",
     "english-teaching-contracts-in-vietnam"
   ],
-  "lastChecked": "2026-12-03"
+  "lastChecked": "2026-12-06"
 }

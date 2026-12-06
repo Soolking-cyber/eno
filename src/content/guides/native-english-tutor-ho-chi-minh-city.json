@@ -150,7 +150,7 @@
         },
         {
           "type": "p",
-          "text": "Decree 393/2026/ND-CP was issued on 20 October 2026 and replaces Decree 219/2025 from 5 December 2026. Permits issued under the earlier rules stay valid until they expire. According to the [Đồng Nai Department of Home Affairs](https://snv.dongnai.gov.vn/vi/news/thong-tin-chi-dao-dieu-hanh/nhung-diem-moi-cua-nghi-dinh-so-393-2026-nd-cp-ve-quy-dinh-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-352.html), the new decree adds criteria for teaching experts. It also bans employers from subleasing foreign workers to other parties. That summary does not list the new criteria for teachers."
+          "text": "Decree 393/2026/ND-CP was issued on 20 October 2026 and replaces Decree 219/2025 from 5 December 2026. Permits issued under the earlier rules stay valid until they expire. According to the [Đồng Nai Department of Home Affairs](https://snv.dongnai.gov.vn/vi/news/thong-tin-chi-dao-dieu-hanh/nhung-diem-moi-cua-nghi-dinh-so-393-2026-nd-cp-ve-quy-dinh-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-352.html), the new decree adds criteria for teaching experts. It also bans employers from subleasing foreign workers to other parties. Under Article 4(3)(đ) of [the decree's text on the National Legal Portal](https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484), an expert in teaching, research or academic exchange at an education institution who meets the standards set by the Government or by education law counts as an expert, and Article 20(3)(đ) accepts a letter from the education institution confirming this as proof. The other routes include a bachelor's degree plus at least 2 years of relevant experience (Article 4(3)(a)) or at least 5 years of relevant experience (Article 4(3)(e))."
         },
         {
           "type": "callout",
@@ -327,7 +327,7 @@
           "items": [
             "How a centre or school employs a foreign teacher: see [hiring a foreign English teacher in Vietnam](/guides/hire-a-foreign-english-teacher-in-vietnam).",
             "Whether Vietnam's labour rules apply to a tutor teaching online from abroad. The sources we read do not cover that case.",
-            "The detailed criteria for teaching experts under Decree 393/2026/ND-CP: read the full decree once it takes effect, or ask the authority that issues work permits.",
+            "The detailed criteria for teaching experts under Decree 393/2026/ND-CP: read the full decree, or ask the authority that issues work permits.",
             "Tutoring rates in Hanoi, Da Nang and other provinces."
           ]
         }
@@ -385,6 +385,11 @@
       "url": "https://luatvietnam.vn/lao-dong/nghi-dinh-219-2025-nd-cp-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-tai-viet-nam-407607-d1.html"
     },
     {
+      "title": "Nghị định số 393/2026/NĐ-CP Quy định về người lao động nước ngoài làm việc tại Việt Nam",
+      "publisher": "Cổng Pháp luật quốc gia",
+      "url": "https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484"
+    },
+    {
       "title": "Những điểm mới của Nghị định số 393/2026/NĐ-CP về quy định người lao động nước ngoài làm việc tại Việt Nam",
       "publisher": "Sở Nội vụ tỉnh Đồng Nai",
       "url": "https://snv.dongnai.gov.vn/vi/news/thong-tin-chi-dao-dieu-hanh/nhung-diem-moi-cua-nghi-dinh-so-393-2026-nd-cp-ve-quy-dinh-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-352.html"
@@ -431,5 +436,5 @@
     "vietnam-work-permit-for-english-teachers",
     "requirements-to-teach-english-in-vietnam"
   ],
-  "lastChecked": "2026-12-03"
+  "lastChecked": "2026-12-06"
 }

@@ -219,11 +219,11 @@
         },
         {
           "type": "p",
-          "text": "According to Dien Thoai Vui, as of 3 December 2026, each listing shows a 6-month warranty. The questions and answers on the same page give 6 to 12 months. Most listings also show a student discount of {{vnd:300000}}, which is not taken off the prices above."
+          "text": "According to Dien Thoai Vui, as of 3 December 2026, each listing shows a 6-month warranty. The questions and answers on the same page give 6 to 12 months. Most listings also show a student discount of {{vnd:300000}}, which is not taken off the prices above. According to Dien Thoai Vui's price list, as of 6 December 2026, its prices include VAT and it issues an e-invoice that names the part."
         },
         {
           "type": "p",
-          "text": "Where the list names a screen brand, it names GenALap, not Apple. A panel only and a whole assembly are different repairs, and TopCare's prices are for an Apple display assembly, so compare like with like. Ask for the price for your exact model number (for example A2337 or A2442), the screen type and grade, the warranty in writing, and whether you get a VAT invoice."
+          "text": "Where the list names a screen brand, it names GenALap, not Apple. A panel only and a whole assembly are different repairs, and TopCare's prices are for an Apple display assembly, so compare like with like. Ask for the price for your exact model number (for example A2337 or A2442), the screen type and grade, the warranty in writing, and the VAT e-invoice."
         }
       ]
     },
@@ -233,7 +233,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "If your Mac is still under warranty, use an Apple authorised provider, and check its status on Apple Support first. An authorised provider fits Apple parts, and its repair is covered for 90 days, or for the rest of your Apple warranty if that is longer. This guide read the Thu Duc page and price list of one other shop, Dien Thoai Vui, a chain in the CellphoneS group. Its price list gives a price for many models. Every screen in the table below is GenALap, A+ or Pro; a few other listings name no brand or screen type. It shows 6 months on each listing and 6 to 12 months in its questions and answers."
+          "text": "If your Mac is still under warranty, use an Apple authorised provider, and check its status on Apple Support first. An authorised provider fits Apple parts, and its repair is covered for 90 days, or for the rest of your Apple warranty if that is longer. This guide read the Thu Duc page and price list of one other shop, Dien Thoai Vui, a chain in the CellphoneS group. Its price list gives a price for many models. Every screen in the Dien Thoai Vui price table above is GenALap, A+ or Pro; a few other listings name no brand or screen type. It shows 6 months on each listing and 6 to 12 months in its questions and answers."
         },
         {
           "type": "table",
@@ -512,5 +512,5 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-03"
+  "lastChecked": "2026-12-06"
 }

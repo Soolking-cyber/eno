@@ -364,5 +364,24 @@
     "teaching-job-scams-in-vietnam",
     "private-tutoring-and-online-teaching-in-vietnam"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "56f5bf6c1853a743d24d97ff8a965700ab0ce5bbdba2e211b3f02a9056066d14",
+      "w": 1672,
+      "h": 941,
+      "alt": "A teacher gestures toward floating profile cards connected to a school, surrounded by tropical greenery.",
+      "caption": "Teacher profiles connect English teachers with schools in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "79790ecca71881a7dfa3619f503de0c2a46dd27426516b7532d467a5bbe191e6",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-show-cover-teaching-availability",
+        "alt": "A teacher points to an abstract availability grid with green slots linked by a dotted line to a school.",
+        "caption": "Sharing availability for cover lessons."
+      }
+    ]
+  }
 }
