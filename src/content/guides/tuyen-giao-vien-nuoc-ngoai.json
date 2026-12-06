@@ -192,7 +192,7 @@
         },
         {
           "type": "p",
-          "text": "Tại TP.HCM, lệ phí cấp giấy phép lao động là 0 đồng khi nộp hồ sơ trực tuyến, theo nghị quyết HĐND thành phố ngày 29/9/2025 ([VnEconomy](https://vneconomy.vn/tpho-chi-minh-mien-5-loai-le-phi-khi-lam-thu-tuc-hanh-chinh-truc-tuyen.htm)); nộp hồ sơ giấy là {{vnd:600000}}. Mức phí do HĐND thành phố quyết định và có thể thay đổi, nên hãy xem lại mức phí trên cổng dịch vụ công khi nộp."
+          "text": "Tại TP.HCM, lệ phí cấp giấy phép lao động là {{vnd:0}} khi nộp hồ sơ trực tuyến, theo nghị quyết HĐND thành phố ngày 29/9/2025 ([VnEconomy](https://vneconomy.vn/tpho-chi-minh-mien-5-loai-le-phi-khi-lam-thu-tuc-hanh-chinh-truc-tuyen.htm)); nộp hồ sơ giấy là {{vnd:600000}}. Mức phí do HĐND thành phố quyết định và có thể thay đổi, nên hãy xem lại mức phí trên cổng dịch vụ công khi nộp."
         },
         {
           "type": "table",
@@ -418,5 +418,24 @@
     "getting-your-degree-authenticated-for-vietnam",
     "english-teaching-contracts-in-vietnam"
   ],
-  "lastChecked": "2026-11-18"
+  "lastChecked": "2026-11-18",
+  "images": {
+    "hero": {
+      "id": "481c9b98f7ab329d5a732495d6bbe1a21f0d048ed5278f6b518168fafc693935",
+      "w": 1672,
+      "h": 941,
+      "alt": "Giáo viên và nhân viên trung tâm được cách điệu bên bàn có giấy trắng, sách, tiền xu và biểu tượng khiên có dấu tích.",
+      "caption": "Tuyển giáo viên nước ngoài: hồ sơ, giấy phép lao động và chi phí."
+    },
+    "figures": [
+      {
+        "id": "b3cca4cac8ea4e97678bbdb0c219305e47777d1d0d9cb33267b8541df732cfac",
+        "w": 1448,
+        "h": 1086,
+        "after": "quy-trinh-xin-giay-phep",
+        "alt": "Các mũi tên nối tập giấy trắng trong bìa hồ sơ, cảnh bàn giao hồ sơ và giáo viên cách điệu cầm tờ giấy có dấu tích.",
+        "caption": "Minh họa việc chuẩn bị, nộp hồ sơ và nhận giấy phép lao động."
+      }
+    ]
+  }
 }

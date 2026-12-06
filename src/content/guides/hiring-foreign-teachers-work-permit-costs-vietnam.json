@@ -476,5 +476,14 @@
     "getting-your-degree-authenticated-for-vietnam",
     "english-teaching-contracts-in-vietnam"
   ],
-  "lastChecked": "2026-12-06"
+  "lastChecked": "2026-12-06",
+  "images": {
+    "hero": {
+      "id": "481c9b98f7ab329d5a732495d6bbe1a21f0d048ed5278f6b518168fafc693935",
+      "w": 1672,
+      "h": 941,
+      "alt": "Stylized teachers and an administrator gather around a desk with blank papers, books, coins and a check-mark shield.",
+      "caption": "Hiring foreign teachers: paperwork, work permits and costs."
+    }
+  }
 }

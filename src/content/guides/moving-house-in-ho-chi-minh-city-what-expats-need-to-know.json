@@ -430,5 +430,32 @@
     "leaving-vietnam-checklist-for-teachers",
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-06"
+  "lastChecked": "2026-12-06",
+  "images": {
+    "hero": {
+      "id": "48b0cbe4f7fd8a8112da29a3e6d763bd8036ac94a1858ddafe97802081e76700",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two people carry boxes beside a moving truck on a leafy street lined with homes in Ho Chi Minh City.",
+      "caption": "Moving house in Ho Chi Minh City."
+    },
+    "figures": [
+      {
+        "id": "92dbd2e8fe13f7ac03662e19a50b9898a5ab68205b48c22e3b11c170cf94b94e",
+        "w": 1448,
+        "h": 1086,
+        "after": "apartment-building-rules-on-moving-day",
+        "alt": "A resident speaks with a building attendant while a mover pushes boxes toward an open elevator.",
+        "caption": "Coordinating with your building on moving day."
+      },
+      {
+        "id": "d6c254d2723c92007c7c979ee52ca8a9855b83a3dfc8e601fd662235b2dbdc8d",
+        "w": 1448,
+        "h": 1086,
+        "after": "which-address-to-give-in-ho-chi-minh-city",
+        "alt": "Two location symbols connect to the same house, with a truck carrying boxes parked beside it.",
+        "caption": "Give your mover the new address and the old district name."
+      }
+    ]
+  }
 }

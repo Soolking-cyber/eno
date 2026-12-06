@@ -430,5 +430,32 @@
     "leaving-vietnam-checklist-for-teachers",
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-06"
+  "lastChecked": "2026-12-06",
+  "images": {
+    "hero": {
+      "id": "48b0cbe4f7fd8a8112da29a3e6d763bd8036ac94a1858ddafe97802081e76700",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai người bê thùng cạnh xe chuyển nhà trên con phố nhiều cây xanh, giữa các ngôi nhà ở Thành phố Hồ Chí Minh.",
+      "caption": "Chuyển nhà tại Thành phố Hồ Chí Minh."
+    },
+    "figures": [
+      {
+        "id": "92dbd2e8fe13f7ac03662e19a50b9898a5ab68205b48c22e3b11c170cf94b94e",
+        "w": 1448,
+        "h": 1086,
+        "after": "apartment-building-rules-on-moving-day",
+        "alt": "Một cư dân trao đổi với bảo vệ tòa nhà trong khi nhân viên chuyển nhà đẩy xe chở thùng đến thang máy đang mở.",
+        "caption": "Phối hợp với ban quản lý tòa nhà vào ngày chuyển nhà."
+      },
+      {
+        "id": "d6c254d2723c92007c7c979ee52ca8a9855b83a3dfc8e601fd662235b2dbdc8d",
+        "w": 1448,
+        "h": 1086,
+        "after": "which-address-to-give-in-ho-chi-minh-city",
+        "alt": "Hai biểu tượng vị trí cùng nối đến một ngôi nhà, bên cạnh là xe tải chở các thùng đồ.",
+        "caption": "Cung cấp cho đơn vị chuyển nhà địa chỉ mới và tên quận cũ."
+      }
+    ]
+  }
 }

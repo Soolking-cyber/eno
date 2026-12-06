@@ -432,5 +432,24 @@
     "vietnam-work-permit-for-english-teachers",
     "requirements-to-teach-english-in-vietnam"
   ],
-  "lastChecked": "2026-11-23"
+  "lastChecked": "2026-11-23",
+  "images": {
+    "hero": {
+      "id": "66dfadfa4ea60a2c52ea97d660cbc8fe6ff49034c7e417d753ac00323bc43dc2",
+      "w": 1672,
+      "h": 941,
+      "alt": "Giáo viên và học viên trò chuyện bên bàn có sách và quả địa cầu, phía sau là cây nhiệt đới và đường chân trời thành phố.",
+      "caption": "Học cùng giáo viên bản ngữ tại TP.HCM."
+    },
+    "figures": [
+      {
+        "id": "4a2ed0b0f2b7d7ff3e00fab49d68b96e29d3a5724c2128ab783018ceb7d6b2ea",
+        "w": 1448,
+        "h": 1086,
+        "after": "gia-thue-giao-vien-ban-ngu",
+        "alt": "Chiếc cân tượng trưng đặt tiền xu và đồng hồ ở hai bên, cạnh quyển sách, phía sau có ngôi nhà và bong bóng thoại trống.",
+        "caption": "Cân nhắc học phí và thời lượng buổi học khi thuê giáo viên tại nhà."
+      }
+    ]
+  }
 }

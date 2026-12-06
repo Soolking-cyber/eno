@@ -436,5 +436,14 @@
     "vietnam-work-permit-for-english-teachers",
     "requirements-to-teach-english-in-vietnam"
   ],
-  "lastChecked": "2026-12-06"
+  "lastChecked": "2026-12-06",
+  "images": {
+    "hero": {
+      "id": "66dfadfa4ea60a2c52ea97d660cbc8fe6ff49034c7e417d753ac00323bc43dc2",
+      "w": 1672,
+      "h": 941,
+      "alt": "A teacher and learner talk across a table with books and a globe, with tropical plants and a city skyline behind them.",
+      "caption": "Learning with a native-language teacher in Ho Chi Minh City."
+    }
+  }
 }
