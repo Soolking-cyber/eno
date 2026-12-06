@@ -3,8 +3,12 @@ import { OAUTH_ISSUER } from '@/lib/api/oauth'
 import { db } from '@/lib/db'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { logError } from '@/lib/log'
+import { conditionChoice } from '@/lib/listing-condition'
 import { PARTNER_RETURN_POLICIES, type PartnerReturnPolicy } from '@/lib/partner-return-policies'
+import { feedIdentifiers, gpcFor } from '@/lib/product-feed'
+import { stripMarkdown } from '@/lib/strip-md'
 import { TAXONOMY } from '@/lib/taxonomy'
+import { redactContact } from '@/lib/vehicle-rental-listing'
 import type { BankPeriod } from '@/lib/ads/bank-periods'
 import { adProduct, adTarget, parseAdId } from './ad-item'
 import { CHECKOUT_VERSION, UCP_CHECKOUT } from './agent'
@@ -30,6 +34,19 @@ import { CHECKOUT_VERSION, UCP_CHECKOUT } from './agent'
  * A PARTNER SHOP'S product names the shop and links its own return policy (src/lib/partner-return-policies.ts, owner
  * 2026-11-28): `variants[].seller` {name, links: refund_policy} and a response `policies` entry
  * (dev.ucp.shopping.policy.return) whose `applies_to` points at those products. Other sellers carry neither.
+ *
+ * WHAT AN AGENT FILTERS ON (owner 2026-12-06, "1 by 1 go" after the UCP data audit). The 2026-08-25 product has no
+ * condition, brand or place field, and on a second-hand marketplace those are what a buyer asks for, so they travel in
+ * the schema's own extension points instead of only inside the description text:
+ *  · `tags`: the condition word (new / like_new / used), `negotiable`, `sponsored`;
+ *  · `metadata`: condition, brand, model, mpn, location {area, district, city, country VN}, negotiable, posted_at;
+ *  · `categories`: the marketplace path (taxonomy `merchant`, "Electronics > Phones & Tablets") and the Google product
+ *    category id the Merchant feed sends (`gpcFor`, taxonomy `google_product_category`);
+ *  · `variants[].barcodes`: a GTIN only where an importer stored a real one (`feedIdentifiers` checks the digit);
+ *  · `media[].alt_text`: the title.
+ * ⛔ NO GUESSED FACT: no condition when the seller gave none, no barcode from a shop's own sku, no options (a listing is
+ * one item; its storage or colour is free text). Brand, model and identifiers come from one extra scoped read
+ * (`listingFacts`), and the model passes the same contact filter as every other seller-typed field.
  */
 export const UCP_VERSION = '2026-08-25'
 const SPEC = `https://ucp.dev/${UCP_VERSION}`
@@ -83,10 +100,50 @@ export class UcpRequestError extends Error {
 const money = (amount: number) => ({ amount: Math.round(amount), currency: 'VND' })
 const priced = (r: { price: unknown }) => typeof r.price === 'number' && Number.isFinite(r.price) && r.price > 0
 
-type Row = { id: string; title: string; price: number; condition: string | null; location: string | null; district: string | null; city: string | null; category: string; images: string[]; sponsored: boolean; url: string; description?: string }
+type Row = {
+  id: string; title: string; price: number; condition: string | null; location: string | null; district: string | null; city: string | null
+  category: string; subcategory?: string | null; negotiable?: boolean; posted_at?: string; images: string[]; sponsored: boolean; url: string; description?: string
+}
 
-function categoryName(slug: string): string {
-  return TAXONOMY.find((c) => c.slug === slug)?.name ?? slug
+/** The marketplace path in the request's language: "Electronics > Phones & Tablets", or the category alone. */
+function categoryPath(slug: string, sub: string | null | undefined, lang: Lang): string {
+  const c = TAXONOMY.find((x) => x.slug === slug)
+  if (!c) return slug
+  const s = sub ? c.subcategories.find((x) => x.slug === sub) : undefined
+  const name = (x: { name: string; nameVi: string }) => (lang === 'vi' ? x.nameVi : x.name)
+  return s ? `${name(c)} > ${name(s)}` : name(c)
+}
+
+/** Seller text as it may leave the site (the MCP search's own rule): no markdown, no contact details. */
+const offSiteOrNull = (v: unknown) => {
+  const t = typeof v === 'string' ? redactContact(stripMarkdown(v)).replace(/[ \t]+/g, ' ').trim() : ''
+  return t || null
+}
+
+type Facts = { brand: string | null; model: string | null; mpn?: string; gtin?: string }
+/**
+ * Brand (display name), model and identifiers for these listings — one scoped read, plus the brand names. Degrades to
+ * nothing on a failure: the products still go out, without these fields.
+ */
+async function listingFacts(ids: string[]): Promise<Map<string, Facts>> {
+  if (!ids.length) return new Map()
+  try {
+    const where = await scopedListingWhere({ id: { in: ids } })
+    const rows = await db.listing.findMany({ where, select: { id: true, brandSlug: true, model: true, attributes: true } })
+    const slugs = [...new Set(rows.map((r) => r.brandSlug).filter((s): s is string => !!s))]
+    const brands = slugs.length ? await db.brand.findMany({ where: { slug: { in: slugs } }, select: { slug: true, name: true } }) : []
+    const brandName = new Map(brands.map((b) => [b.slug, b.name]))
+    return new Map(rows.map((r) => {
+      const model = offSiteOrNull(r.model)
+      const ident = feedIdentifiers({ model, attributes: r.attributes, brandSlug: r.brandSlug })
+      // An MPN that only repeats the model says nothing new; one an importer stored is sent (filtered like any seller text).
+      const mpn = ident.mpn && ident.mpn !== model ? offSiteOrNull(ident.mpn) : null
+      return [r.id, { brand: (r.brandSlug && brandName.get(r.brandSlug)) || null, model, ...(mpn ? { mpn } : {}), ...(ident.gtin ? { gtin: ident.gtin } : {}) }] as const
+    }))
+  } catch (e) {
+    logError(e, { where: 'ucp.listing-facts' })
+    return new Map()
+  }
 }
 
 /**
@@ -138,11 +195,14 @@ function returnPolicies(targets: { path: string; policy: PartnerReturnPolicy | u
 }
 
 /** One listing → a UCP product with its single variant (a listing is one item; its id is both). */
-function toProduct(r: Row, inputs?: { id: string; match: string }[], policy?: PartnerReturnPolicy, lang: Lang = 'en') {
+function toProduct(r: Row, inputs?: { id: string; match: string }[], policy?: PartnerReturnPolicy, lang: Lang = 'en', facts?: Facts) {
   const where = [r.location, r.district, r.city].filter(Boolean).join(', ')
   // Required and non-empty (description.json minProperties 1): the seller's text when the read has it, else what the card shows.
   const plain = r.description?.trim() || [r.title, r.condition && `Condition: ${r.condition}`, where].filter(Boolean).join('. ')
   const price = money(r.price)
+  // The form's three words (new / like_new / used) when the seller picked one; otherwise the seller's own words, as written.
+  const condition = r.condition ? (conditionChoice(r.condition)?.value ?? r.condition) : null
+  const gpc = gpcFor(r.category, r.subcategory)
   const variant: Json = {
     id: r.id,
     title: r.title,
@@ -150,6 +210,7 @@ function toProduct(r: Row, inputs?: { id: string; match: string }[], policy?: Pa
     url: r.url,
     price,
     availability: { available: true, status: 'in_stock' },
+    ...(facts?.gtin ? { barcodes: [{ type: 'GTIN', value: facts.gtin }] } : {}),
     // `seller` only for a partner shop (its public name and its own return policy); a private seller is named on the page.
     ...(policy ? { seller: { name: policy.name, links: [{ type: 'refund_policy', url: policy.url, title: policyTitle(policy.name, lang) }] } } : {}),
     ...(inputs ? { inputs } : {}),
@@ -159,10 +220,26 @@ function toProduct(r: Row, inputs?: { id: string; match: string }[], policy?: Pa
     title: r.title,
     description: { plain },
     url: r.url,
-    categories: [{ value: categoryName(r.category) }],
+    categories: [
+      { value: categoryPath(r.category, r.subcategory, lang), taxonomy: 'merchant' },
+      ...(gpc ? [{ value: gpc, taxonomy: 'google_product_category' }] : []),
+    ],
     price_range: { min: price, max: price },
-    media: r.images.map((url) => ({ type: 'image', url })),
-    tags: r.sponsored ? ['sponsored'] : [],
+    media: r.images.map((url, i) => ({ type: 'image', url, alt_text: i ? `${r.title} (${i + 1})` : r.title })),
+    tags: [
+      ...(condition && conditionChoice(condition) ? [condition] : []),
+      ...(r.negotiable ? ['negotiable'] : []),
+      ...(r.sponsored ? ['sponsored'] : []),
+    ],
+    metadata: {
+      ...(condition ? { condition } : {}),
+      ...(facts?.brand ? { brand: facts.brand } : {}),
+      ...(facts?.model ? { model: facts.model } : {}),
+      ...(facts?.mpn ? { mpn: facts.mpn } : {}),
+      location: { ...(r.location ? { area: r.location } : {}), ...(r.district ? { district: r.district } : {}), ...(r.city ? { city: r.city } : {}), country: 'VN' },
+      ...(typeof r.negotiable === 'boolean' ? { negotiable: r.negotiable } : {}),
+      ...(r.posted_at ? { posted_at: r.posted_at } : {}),
+    },
     variants: [variant],
   }
 }
@@ -217,8 +294,8 @@ export async function ucpSearch(body: unknown) {
     lang,
   })) as { total: number; listings: (Omit<Row, 'images'> & { image: string | null })[]; next_offset: number | null }
   const rows = out.listings.filter(priced)
-  const partners = await partnerPolicies(rows.map((l) => l.id))
-  const products = rows.map((l) => toProduct({ ...l, images: l.image ? [l.image] : [] }, undefined, partners.get(l.id), lang))
+  const [partners, facts] = await Promise.all([partnerPolicies(rows.map((l) => l.id)), listingFacts(rows.map((l) => l.id))])
+  const products = rows.map((l) => toProduct({ ...l, images: l.image ? [l.image] : [] }, undefined, partners.get(l.id), lang, facts.get(l.id)))
   const policies = returnPolicies(rows.map((l, i) => ({ path: `$.products[${i}]`, policy: partners.get(l.id) })), lang)
   // The MCP search already stops at offset 200; held here too, so a cursor this catalog issues always decodes.
   const hasNext = out.next_offset !== null && out.next_offset <= OFFSET_MAX
@@ -264,9 +341,10 @@ export async function ucpLookup(body: unknown) {
   const adHits = await Promise.all([...adGroups].map(async ([listingId, g]) => [g, await adTarget(listingId)] as const))
   const found = await Promise.all(unique.filter((id) => !parseAdId(id)).map(async (id) => [id, await readOne(id)] as const))
   const hits = found.filter(([, r]) => r)
-  const partners = await partnerPolicies(hits.map(([, r]) => r!.id))
+  const hitIds = hits.map(([, r]) => r!.id)
+  const [partners, facts] = await Promise.all([partnerPolicies(hitIds), listingFacts(hitIds)])
   const lang = langOf(req)
-  const products = hits.map(([id, r]) => toProduct(r!, [{ id, match: 'exact' }], partners.get(r!.id), lang))
+  const products = hits.map(([id, r]) => toProduct(r!, [{ id, match: 'exact' }], partners.get(r!.id), lang, facts.get(r!.id)))
   const policies = returnPolicies(hits.map(([, r], i) => ({ path: `$.products[${i}]`, policy: partners.get(r!.id) })), lang)
   for (const [g, t] of adHits) if (t) products.push(adProduct(t, lang, g) as unknown as (typeof products)[number])
   const adMissing = adHits.filter(([, t]) => !t).flatMap(([g]) => [...g.values()].flat().map((i) => i.id))
@@ -293,8 +371,9 @@ export async function ucpProduct(body: unknown): Promise<{ status: number; body:
   const r = await readOne(id)
   // A business outcome, not a transport failure: HTTP 200 with ucp.status "error" (the catalog REST binding's rule).
   if (!r) return { status: 200, body: ucpError(UCP_LOOKUP, 'not_found', `No live listing for sale has the id ${id}.`) }
-  const policy = (await partnerPolicies([r.id])).get(r.id)
+  const [partners, facts] = await Promise.all([partnerPolicies([r.id]), listingFacts([r.id])])
+  const policy = partners.get(r.id)
   const lang = langOf(req)
   const policies = returnPolicies([{ path: '$.product', policy }], lang)
-  return { status: 200, body: { ucp: meta(UCP_LOOKUP), product: toProduct(r, undefined, policy, lang), ...(policies.length ? { policies } : {}) } }
+  return { status: 200, body: { ucp: meta(UCP_LOOKUP), product: toProduct(r, undefined, policy, lang, facts.get(r.id)), ...(policies.length ? { policies } : {}) } }
 }

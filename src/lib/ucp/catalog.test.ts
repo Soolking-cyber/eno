@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const h = vi.hoisted(() => ({ searchArgs: [] as unknown[], search: vi.fn(), detail: vi.fn(), findMany: vi.fn(), findUnique: vi.fn(), adCheck: vi.fn() }))
+const h = vi.hoisted(() => ({ searchArgs: [] as unknown[], search: vi.fn(), detail: vi.fn(), findMany: vi.fn(), findUnique: vi.fn(), brandFindMany: vi.fn(), adCheck: vi.fn() }))
 
-vi.mock('@/lib/db', () => ({ db: { listing: { findMany: h.findMany, findUnique: h.findUnique } } }))
+vi.mock('@/lib/db', () => ({ db: { listing: { findMany: h.findMany, findUnique: h.findUnique }, brand: { findMany: h.brandFindMany } } }))
 vi.mock('@/lib/ads/book', () => ({ checkAdListing: h.adCheck }))
 vi.mock('@/lib/log', () => ({ logError: vi.fn() }))
 vi.mock('@/lib/edition-scope', () => ({ scopedListingWhere: async (w: object) => ({ AND: [w, { scope: 'marketplace' }] }) }))
@@ -32,6 +32,8 @@ beforeEach(() => {
   h.detail.mockReset()
   h.findMany.mockReset()
   h.findMany.mockResolvedValue([])
+  h.brandFindMany.mockReset()
+  h.brandFindMany.mockResolvedValue([])
 })
 
 const CPS = 'cmt78nvif0000gpq48kvzmxjw' // CellphoneS
@@ -60,7 +62,7 @@ describe('catalog search', () => {
     expect(p.description.plain.length).toBeGreaterThan(0)
     expect(p.variants).toHaveLength(1)
     expect(p.variants[0]).toMatchObject({ id: 'a', price: { amount: 12_000_000, currency: 'VND' }, availability: { available: true } })
-    expect(out.products[1].tags).toEqual(['sponsored'])
+    expect(out.products[1].tags).toEqual(['used', 'negotiable', 'sponsored'])
     expect(out.pagination).toMatchObject({ has_next_page: true, total_count: 31 })
     // The cursor reads back as the next offset.
     h.search.mockResolvedValue({ total: 31, listings: [row('c')], next_offset: null })
@@ -195,5 +197,100 @@ describe('catalog lookup and product', () => {
     expect(out.body).toMatchObject({ ucp: { status: 'error' }, messages: [{ type: 'error', code: 'not_found', severity: 'unrecoverable' }] })
     h.detail.mockResolvedValue(full('ok'))
     expect((await ucpProduct({ id: 'ok' })).body).toMatchObject({ ucp: { status: 'success' }, product: { id: 'ok' } })
+  })
+})
+
+/** The listing reads: the partner-policy read selects `sellerId`, the facts read selects `attributes`. */
+function reads(facts: Record<string, unknown>[], partners: Record<string, unknown>[] = []) {
+  h.findMany.mockImplementation(async ({ select }: { select: Record<string, unknown> }) => (select.attributes ? facts : partners))
+}
+const EAN = '4006381333931' // a valid EAN-13 (check digit 1)
+
+describe('what an agent filters on: condition, brand, place, category, barcode (owner 2026-12-06)', () => {
+  it('a search product carries the condition tag, metadata, the category path + Google id, a real GTIN and alt text', async () => {
+    reads([{ id: 'a', brandSlug: 'apple', model: 'iPhone 15 Pro', attributes: JSON.stringify({ gtin: EAN }) }])
+    h.brandFindMany.mockResolvedValue([{ slug: 'apple', name: 'Apple' }])
+    h.search.mockResolvedValue({ total: 1, listings: [row('a')], next_offset: null })
+    const p = (await ucpSearch({ query: 'iphone' })).products[0] as Record<string, any>
+    expect(p.tags).toEqual(['used', 'negotiable'])
+    expect(p.categories).toEqual([{ value: 'Electronics > Phones', taxonomy: 'merchant' }, { value: '267', taxonomy: 'google_product_category' }])
+    expect(p.metadata).toEqual({
+      condition: 'used', brand: 'Apple', model: 'iPhone 15 Pro',
+      location: { area: 'Thảo Điền', district: 'Quận 2', city: 'Hồ Chí Minh', country: 'VN' },
+      negotiable: true, posted_at: '2026-11-27T00:00:00.000Z',
+    })
+    expect(p.variants[0].barcodes).toEqual([{ type: 'GTIN', value: EAN }])
+    expect(p.media).toEqual([{ type: 'image', url: 'https://eno.vn/img/a.webp', alt_text: 'Phone a' }])
+    // The facts read is scoped like every public listing read, and asks only for these ids.
+    const factsCall = h.findMany.mock.calls.find(([a]) => a.select.attributes)![0]
+    expect(factsCall.where).toEqual({ AND: [{ id: { in: ['a'] } }, { scope: 'marketplace' }] })
+    expect(h.brandFindMany).toHaveBeenCalledWith({ where: { slug: { in: ['apple'] } }, select: { slug: true, name: true } })
+  })
+
+  it('states no guessed fact: no condition when none was given, the seller\'s own words untagged, no barcode from a bad number', async () => {
+    reads([
+      { id: 'n', brandSlug: null, model: null, attributes: JSON.stringify({ gtin: '1234567890123', sku: 'CPS-778' }) },
+      { id: 'g', brandSlug: null, model: null, attributes: null },
+    ])
+    h.search.mockResolvedValue({ total: 2, listings: [row('n', { condition: null, negotiable: false }), row('g', { condition: 'Good' })], next_offset: null })
+    const [n, g] = (await ucpSearch({})).products as Record<string, any>[]
+    expect(n.tags).toEqual([])
+    expect(n.metadata.condition).toBeUndefined()
+    expect(n.metadata.brand).toBeUndefined()
+    expect(n.metadata).not.toHaveProperty('mpn')
+    expect(n.variants[0].barcodes).toBeUndefined()
+    expect(g.metadata.condition).toBe('Good')
+    expect(g.tags).toEqual(['negotiable'])
+  })
+
+  it('like new is its own word; an importer\'s MPN is sent and a model that is only the MPN fallback is not repeated', async () => {
+    reads([{ id: 'l', brandSlug: 'honda', model: 'Vision 2022', attributes: { mpn: 'BJ18A-RD' } }])
+    h.brandFindMany.mockResolvedValue([{ slug: 'honda', name: 'Honda' }])
+    h.search.mockResolvedValue({ total: 1, listings: [row('l', { condition: 'like_new', category: 'vehicles', subcategory: null })], next_offset: null })
+    const p = (await ucpSearch({})).products[0] as Record<string, any>
+    expect(p.tags[0]).toBe('like_new')
+    expect(p.metadata).toMatchObject({ condition: 'like_new', brand: 'Honda', model: 'Vision 2022', mpn: 'BJ18A-RD' })
+    expect(p.categories).toEqual([{ value: 'Vehicles', taxonomy: 'merchant' }, { value: '888', taxonomy: 'google_product_category' }])
+  })
+
+  it('a contact line typed into the model never leaves the site', async () => {
+    reads([{ id: 'c', brandSlug: 'apple', model: 'iPhone 15\nLiên hệ Zalo 0909 123 456', attributes: null }])
+    h.brandFindMany.mockResolvedValue([{ slug: 'apple', name: 'Apple' }])
+    h.search.mockResolvedValue({ total: 1, listings: [row('c')], next_offset: null })
+    const p = (await ucpSearch({})).products[0] as Record<string, any>
+    expect(p.metadata.model).toBe('iPhone 15')
+    expect(JSON.stringify(p)).not.toContain('0909')
+  })
+
+  it('Vietnamese requests get the Vietnamese category path', async () => {
+    h.search.mockResolvedValue({ total: 1, listings: [row('v')], next_offset: null })
+    const p = (await ucpSearch({ context: { language: 'vi-VN' } })).products[0] as Record<string, any>
+    expect(p.categories[0]).toEqual({ value: 'Điện tử > Điện thoại', taxonomy: 'merchant' })
+  })
+
+  it('a failed facts read degrades: the products still go out, without brand or barcode', async () => {
+    h.findMany.mockImplementation(async ({ select }: { select: Record<string, unknown> }) => {
+      if (select.attributes) throw new Error('db down')
+      return []
+    })
+    h.search.mockResolvedValue({ total: 1, listings: [row('d')], next_offset: null })
+    const p = (await ucpSearch({})).products[0] as Record<string, any>
+    expect(p.id).toBe('d')
+    expect(p.metadata.brand).toBeUndefined()
+    expect(p.metadata.condition).toBe('used')
+    expect(p.variants[0].barcodes).toBeUndefined()
+  })
+
+  it('lookup and product carry the same fields from the detail read', async () => {
+    reads([{ id: 'ok', brandSlug: 'apple', model: 'iPhone 15 Pro', attributes: { barcode: EAN } }])
+    h.brandFindMany.mockResolvedValue([{ slug: 'apple', name: 'Apple' }])
+    h.detail.mockResolvedValue({ listing: { ...row('ok'), images: ['https://eno.vn/1.webp', 'https://eno.vn/2.webp'], status: 'active', description: 'Full text' } })
+    const l = (await ucpLookup({ ids: ['ok'] })).products[0] as Record<string, any>
+    expect(l.metadata).toMatchObject({ brand: 'Apple', model: 'iPhone 15 Pro', condition: 'used' })
+    expect(l.variants[0].barcodes).toEqual([{ type: 'GTIN', value: EAN }])
+    expect(l.media.map((m: { alt_text: string }) => m.alt_text)).toEqual(['Phone ok', 'Phone ok (2)'])
+    const one = (await ucpProduct({ id: 'ok' })).body.product as Record<string, any>
+    expect(one.metadata.brand).toBe('Apple')
+    expect(one.categories[1]).toEqual({ value: '267', taxonomy: 'google_product_category' })
   })
 })
