@@ -32,16 +32,56 @@ export function grokClientDocument() {
   }
 }
 
-/** Every client document eno publishes itself, by exact client_id. */
-export const HOSTED_CLIENT_IDS: ReadonlySet<string> = new Set([GROK_CLIENT_ID])
+/**
+ * ── GROK BUILD (CURSOR'S EDITOR, xAI) — 2026-12-06, owner: "close the gaps" → "Build it" ──
+ *
+ * Grok Build signs in to a remote MCP server with dynamic client registration, which eno does not offer, or with a static
+ * `auth.CLIENT_ID` in the plugin's mcp.json (docs.grok.com/build/agents-window/mcp, "Static OAuth for remote servers",
+ * read 2026-12-06). Its callbacks are fixed: https://www.cursor.com/agents/mcp/oauth/callback for the web and its cloud
+ * agents, http://localhost:8787/callback for the desktop app (with a static CLIENT_ID the desktop app sends only that one).
+ * The eno.vn plugin (github.com/Soolking-cyber/eno-vn-plugin, cursor/mcp.json) names GROK_BUILD_CLIENT_ID.
+ *
+ * ⚠️ THE ONE HOSTED CLIENT WITH A LOOPBACK ADDRESS, chosen by the owner knowing the cost (2026-12-06): any program on a
+ * person's computer can start a sign-in under the name "Grok Build" and receive the code on localhost. PKCE still binds
+ * the code to whoever started the sign-in, the consent screen still needs the person's own tap, and every grant shows in
+ * Settings › Privacy to disconnect — the same exposure every desktop client already has with its own document
+ * (redirectMatches: any loopback port). Grok's document above stays without one.
+ */
+export const GROK_BUILD_CLIENT_ID = `${OAUTH_ISSUER}/api/mcp/clients/grok-build`
+export const GROK_BUILD_REDIRECT_URIS = ['https://www.cursor.com/agents/mcp/oauth/callback', 'http://localhost:8787/callback'] as const
+
+export function grokBuildClientDocument() {
+  return {
+    client_id: GROK_BUILD_CLIENT_ID,
+    client_name: 'Grok Build',
+    client_uri: 'https://cursor.com',
+    redirect_uris: [...GROK_BUILD_REDIRECT_URIS],
+    grant_types: ['authorization_code', 'refresh_token'],
+    response_types: ['code'],
+    token_endpoint_auth_method: 'none',
+  }
+}
+
+/**
+ * Every client document eno publishes itself, by exact client_id, with the site of the app it names. That site is what
+ * the consent screen asks the person to recognise when the code returns to a computer of their own (loopback), where
+ * there is no return host to show.
+ */
+const HOSTED_APP_HOST: ReadonlyMap<string, string> = new Map([
+  [GROK_CLIENT_ID, 'grok.com'],
+  [GROK_BUILD_CLIENT_ID, 'cursor.com'],
+])
+export const HOSTED_CLIENT_IDS: ReadonlySet<string> = new Set(HOSTED_APP_HOST.keys())
 
 /**
  * The address the consent screen asks the person to recognise. Normally the client's own host (its client_id URL). A
  * document eno publishes itself (above) names an app on ANOTHER site, so there the app's return address is its identity:
- * "the app you started from: eno.vn" would be false for someone who came from grok.com.
+ * "the app you started from: eno.vn" would be false for someone who came from grok.com. Returning to their own computer
+ * (Grok Build's desktop app), it is the app's site from HOSTED_APP_HOST.
  * ⛔ KEYED ON THE EXACT client_id, NEVER ON THE HOST: any other eno URL that happened to serve a passing document must keep
  * showing eno's own host, never borrow its return address as an identity (review 2026-11-16).
  */
 export function consentIdentityHost(clientId: string, clientHost: string, returnHost: string | null): string {
-  return returnHost && HOSTED_CLIENT_IDS.has(clientId) ? returnHost : clientHost
+  const app = HOSTED_APP_HOST.get(clientId)
+  return app ? (returnHost ?? app) : clientHost
 }

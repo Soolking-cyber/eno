@@ -424,6 +424,31 @@ describe('the client document eno publishes for Grok', () => {
     expect(consentIdentityHost(`${OAUTH_ISSUER}/api/something-else`, own, 'evil.example')).toBe(own)
     expect(consentIdentityHost('https://claude.ai/oauth/claude-code-client-metadata', 'claude.ai', 'claude.ai')).toBe('claude.ai')
     expect(consentIdentityHost('https://client.example/meta', 'client.example', 'other.example')).toBe('client.example')
-    expect(consentIdentityHost(GROK_CLIENT_ID, own, null)).toBe(own)
+    // Grok never returns to a loopback address; if it did, the app's own site is shown, never eno's.
+    expect(consentIdentityHost(GROK_CLIENT_ID, own, null)).toBe('grok.com')
+  })
+})
+
+describe('the client document eno publishes for Grok Build (Cursor\'s editor)', () => {
+  it('passes the same checks as any client document; only cursor.com\'s callback and the desktop app\'s localhost one receive a code', async () => {
+    const { GET } = await import('@/app/api/mcp/clients/grok-build/route')
+    const { GROK_BUILD_CLIENT_ID, GROK_BUILD_REDIRECT_URIS } = await import('./oauth-hosted-clients')
+    const res = GET()
+    expect(res.headers.get('content-type')).toMatch(/^application\/json/)
+    h.docs.set(GROK_BUILD_CLIENT_ID, { status: 200, body: await res.text() })
+    expect(await G.loadClient(GROK_BUILD_CLIENT_ID)).toMatchObject({ clientId: GROK_BUILD_CLIENT_ID, name: 'Grok Build', redirectUris: [...GROK_BUILD_REDIRECT_URIS] })
+    // The desktop app listens on 8787 (docs.grok.com); a loopback address matches on any port (RFC 8252 §7.3), never another path or host.
+    for (const redirect_uri of ['https://www.cursor.com/agents/mcp/oauth/callback', 'http://localhost:8787/callback', 'http://localhost:51234/callback']) {
+      expect((await G.checkAuthRequest(q({ client_id: GROK_BUILD_CLIENT_ID, redirect_uri }))).ok, redirect_uri).toBe(true)
+    }
+    for (const redirect_uri of ['https://cursor.com/agents/mcp/oauth/callback', 'https://www.cursor.com.evil.example/agents/mcp/oauth/callback', 'http://www.cursor.com/agents/mcp/oauth/callback', 'http://localhost:8787/other', 'http://127.0.0.1:8787/callback', 'https://evil.example/cb']) {
+      expect((await G.checkAuthRequest(q({ client_id: GROK_BUILD_CLIENT_ID, redirect_uri }))).ok, redirect_uri).toBe(false)
+    }
+  })
+  it('the consent screen asks the person to recognise cursor.com — www.cursor.com on the web, cursor.com from the desktop app', async () => {
+    const { consentIdentityHost, GROK_BUILD_CLIENT_ID } = await import('./oauth-hosted-clients')
+    const own = new URL((await import('./oauth')).OAUTH_ISSUER).host
+    expect(consentIdentityHost(GROK_BUILD_CLIENT_ID, own, 'www.cursor.com')).toBe('www.cursor.com')
+    expect(consentIdentityHost(GROK_BUILD_CLIENT_ID, own, null)).toBe('cursor.com')
   })
 })
