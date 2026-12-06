@@ -2,12 +2,13 @@
 
 import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { resumesInPlace } from '@/lib/onboarding-gate'
-import { Mail, Phone, Loader2, ExternalLink, Eye, EyeOff } from '@/components/ui/icons'
+import { Mail, Phone, Loader2, ExternalLink, Eye, EyeOff, ChevronDown } from '@/components/ui/icons'
 import { STROKE_DISPLAY } from '@/lib/icon-tokens'
 import { useLanguage } from '@/context/language-context'
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Input } from '@/components/ui/input'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { cn } from '@/lib/utils'
@@ -237,19 +238,9 @@ function OrRule({ label, className }: { label: string; className?: string }) {
   )
 }
 
-export function SignInForm({ className, collapseEmail = false, onMethod, gate = 'page', resume = null, emailLead = false, facebookAction }: {
+export function SignInForm({ className, onMethod, gate = 'page', resume = null, emailLead = false, facebookAction }: {
   className?: string
-  /**
-   * THE JOIN PRESENTATION (the "Join eno" prompt, signup-prompt.tsx): Google (and Apple, where it runs)
-   * first, and the email tabs folded behind one "Use email instead" button that opens them IN PLACE — the
-   * same form, the same state, no navigation (agy + opus, plan review: a link to /signin would be a second
-   * surface).
-   * ⚠️ IGNORED WHERE NO PROVIDER CAN FINISH HERE — hidden (the native iOS tabs, iOS build 2) or blocked (an
-   * in-app browser, where the emailed code leads and Google is the quiet link under it): there the email
-   * form shows at once.
-   */
-  collapseEmail?: boolean
-  /** Told which method the visitor reached for — Google or Apple pressed, or email opened. Analytics only. */
+  /** Told which method the visitor reached for — Google, Apple or Facebook pressed, or a first email send. Analytics only. */
   onMethod?: (method: SignInMethod) => void
   /**
    * Which gate opened this sign-in (UX3 J1's per-gate counters). The /signin page passes nothing and is
@@ -419,9 +410,28 @@ export function SignInForm({ className, collapseEmail = false, onMethod, gate = 
   const showFacebook = facebookOn && facebookHere && !emailLead
   // Any provider is offered here. The divider, and the join presentation's fold, key on this.
   const providersShown = !hideGoogle || showApple || showFacebook
-  // The join presentation's fold — see `collapseEmail`. Opening it is one-way for this form's life.
-  const [emailOpened, setEmailOpened] = useState(false)
-  const emailCollapsed = collapseEmail && !emailOpened && providersShown && !oauthBlocked
+  /**
+   * ⛔ ONE BUTTON, THE REST UNDER "More options" (owner 2026-12-06: "leave top sign up option and hide rest under an arrow
+   * with small more options message", acting on the counts). Measured 11-07..12-06 (signin-gates.ts, signup-prompt-report.ts):
+   * of 96 finished sign-ins, Google 67, email 18, Apple 6, Facebook 5. So wherever Google can finish (a real browser, the
+   * Android app, the iOS app beside Apple) Google is the one button, and Apple, Facebook and the emailed code fold under it.
+   * · The iOS app keeps Apple BESIDE Google (Guideline 4.8 + HIG: Apple no less prominent than Google) — `appleLeads`.
+   * · Not where Google cannot run (`emailFirst`: in-app browsers, an iOS home-screen app) or is hidden (`hideGoogle`): there
+   *   the form is as it was. Those browsers finished 2 sign-ins in 30 days, too few to pick a lead by.
+   * · Opens by itself for a visitor whose last sign-in here was a folded way (the "Last used" tag), after Facebook withheld an
+   *   email (`emailLead`), and from "Other ways to sign in".
+   * Replaces the join prompt's "Use email instead" fold, which hid only the email.
+   * ⚠️ Known first frames (commit gate, opus): the server cannot know the context, so it renders the closed fold; an in-app
+   * browser re-lays to the email-first form after mount (it always re-laid), and an iOS build-2 binary (no EnoSignIn) shows
+   * no button until then. ⚠️ From this change the join prompt counts `email` at the first send, not at opening the fold.
+   */
+  const [moreOpen, setMoreOpen] = useState(emailLead)
+  /**
+   * Apple sits beside Google, outside the fold, only in the iOS app. TRUE until mount, so the server's first frame carries the
+   * lead node, hidden by `apple-native-only` everywhere but that binary (globals.css); the mount effect settles it, and on the
+   * web the node goes (it never showed) and Apple renders inside the fold.
+   */
+  const [appleLeads, setAppleLeads] = useState(true)
   // `facebookAction`'s one-button presentation, until "Other ways to sign in" (one-way), Facebook withholds an email, or a start
   // fails — then today's whole form, which is where every error and notice is printed (commit gate, opus: a failed tap here
   // showed nothing).
@@ -439,6 +449,8 @@ export function SignInForm({ className, collapseEmail = false, onMethod, gate = 
    * the hand-off. The code (not a link) is already forced here — see `autoCode`.
    */
   const emailFirst = oauthBlocked
+  // The fold above ("More options"): wherever Google is the button.
+  const foldOthers = !hideGoogle && !emailFirst
   /**
    * ⛔ FACEBOOK LEADS INSIDE FACEBOOK'S OWN BROWSER (owner 2026-11-17, "Facebook first in FB's browser", after the measured ad
    * funnel: the eno_fb_marketplace_import_10d visitors are almost all in Facebook's browser, already signed in to Facebook,
@@ -457,14 +469,6 @@ export function SignInForm({ className, collapseEmail = false, onMethod, gate = 
   // The form's own box, so the fold can find its email field (ui/input takes no ref).
   const formRef = useRef<HTMLDivElement>(null)
   /**
-   * ⚠️ FOCUS FOLLOWS THE FOLD. The button that was just pressed unmounts as the tabs replace it, so
-   * without this a keyboard user's focus falls to the dialog's edge and a screen reader is told nothing
-   * opened. The email field is where they were going.
-   */
-  useEffect(() => {
-    if (emailOpened) formRef.current?.querySelector<HTMLInputElement>('input[type="email"]')?.focus({ preventScroll: true })
-  }, [emailOpened])
-  /**
    * The email field is FOCUSED where it leads (J2) — on the /signin page here; inside the popup the
    * dialog's own `initialFocus` does it (sign-in-dialog.tsx), because Base UI moves focus after this
    * effect and on a touch open would otherwise park it on the popup itself.
@@ -475,10 +479,7 @@ export function SignInForm({ className, collapseEmail = false, onMethod, gate = 
     if (!form || form.closest('[role="dialog"]')) return
     form.querySelector<HTMLInputElement>('input[type="email"]')?.focus({ preventScroll: true })
   }, [emailFirst])
-  /**
-   * Email is reported ONCE per form, at the first sign of choosing it: opening the fold, or — where
-   * there is no fold (Google hidden or blocked, so the email form shows at once) — the first send.
-   */
+  /** Email is reported ONCE per form, at its first send (opening "More options" is not a choice of email). */
   const emailReported = useRef(false)
   /**
    * The gate's method (UX3 J1): the FIRST choice in this form only, as the prompt counts one outcome per
@@ -493,11 +494,16 @@ export function SignInForm({ className, collapseEmail = false, onMethod, gate = 
     noteGateMethod(gate, m)
   }
   const reportEmail = () => { reportGateMethod('email'); if (emailReported.current) return; emailReported.current = true; onMethod?.('email') }
-  const openEmail = () => { setEmailOpened(true); reportEmail() }
   // "Last used" (src/lib/last-signin-method.ts). After mount, as the page's HTML cannot know this device; the tag is absolute, so nothing
   // moves when it appears. Not in the apps: Apple reviews the look of its button there, and an app stays signed in anyway.
   const [lastMethod, setLastMethod] = useState<SignInMethod | null>(null)
-  useEffect(() => { if (!isNativeApp()) setLastMethod(lastSignInMethod()) }, [])
+  useEffect(() => {
+    if (isNativeApp()) return
+    const m = lastSignInMethod()
+    setLastMethod(m)
+    // Their way was folded: open it, so the "Last used" tag is on screen.
+    if (m && m !== 'google') setMoreOpen(true)
+  }, [])
   const lastUsedTag = (m: SignInMethod) => lastMethod === m && <LastUsedTag label={t('Last used', 'Dùng lần trước')} />
   // ⚠️ ONLY ON THE BUTTON THAT WEARS THE TAG: ui/button is `relative` only while loading, and without a tag the markup stays as it was
   // (sign-in-app-gates.test.tsx holds Google's classes byte for byte).
@@ -514,6 +520,7 @@ export function SignInForm({ className, collapseEmail = false, onMethod, gate = 
     setHideGoogle((isNativeTabs() && !isNativeApp()) || iosGoogleHidden() || inAppSheetDocument())
     const appleHere = appleAvailableHere()
     setShowApple(appleHere)
+    setAppleLeads(iosNativeAppleReady())
     setFacebookHere(facebookAvailableHere() || facebookSignInInIosApp())
     setAppleWebHere(appleWebEnabled())
     // ⛔ RECONCILE THE PRE-PAINT CLASS (commit gate, codex + opus): `no-apple-web` is set once per document
@@ -1506,6 +1513,26 @@ export function SignInForm({ className, collapseEmail = false, onMethod, gate = 
     )
   }
 
+  // Apple's button: beside Google (no fold, or the iOS app) or inside "More options" (the web). `hooks`: its first-frame classes.
+  const appleButton = (hooks: string) => (
+    <Button variant="bare" size="none" disabled={loading} loading={appleBusy} onClick={pressApple} className={cn(APPLE_BUTTON, hooks, tagAnchor('apple'))}>
+      <AppleIcon />
+      <span className={PROVIDER_TITLE}>{t('Continue with Apple', 'Tiếp tục với Apple')}</span>
+      {lastUsedTag('apple')}
+    </Button>
+  )
+  // "More options" (`foldOthers`): a Base UI disclosure under Google; its panel unmounts while closed. A plain call, never a
+  // component, so the email form keeps its identity across renders. `ios-nosiwa-hidden` like Google's: never alone in that app.
+  const fold = (body: ReactNode) => !foldOthers ? body : (
+    <Collapsible open={moreOpen} onOpenChange={setMoreOpen} className="space-y-3">
+      <CollapsibleTrigger render={<Button variant="bare" size="none" type="button" className={cn('group flex min-h-11 w-full items-center justify-center gap-1 text-sm font-medium text-muted-foreground cursor-pointer', gateGoogle && 'ios-nosiwa-hidden')} />}>
+        {t('More options', 'Thêm tùy chọn')}
+        <ChevronDown className="size-4 transition-transform duration-200 group-data-[panel-open]:rotate-180" aria-hidden />
+      </CollapsibleTrigger>
+      <CollapsiblePanel className="space-y-3">{body}</CollapsiblePanel>
+    </Collapsible>
+  )
+
   return (
     <div ref={formRef} className={cn('space-y-3', className)}>
       {/* `facebookAction`: the one action, then a quiet way to everything else (see the prop). */}
@@ -1516,7 +1543,7 @@ export function SignInForm({ className, collapseEmail = false, onMethod, gate = 
           <Button variant="cta" size="lg" disabled={loading} loading={facebookBusy} onClick={pressFacebook} className="w-full min-h-11 whitespace-normal text-center" data-provider="facebook">
             {facebookAction}
           </Button>
-          <Button variant="bare" size="none" onClick={() => setOtherWays(true)} className="flex min-h-11 w-full items-center justify-center text-sm font-medium text-muted-foreground cursor-pointer">
+          <Button variant="bare" size="none" onClick={() => { setOtherWays(true); setMoreOpen(true) }} className="flex min-h-11 w-full items-center justify-center text-sm font-medium text-muted-foreground cursor-pointer">
             {t('Other ways to sign in', 'Cách đăng nhập khác')}
           </Button>
         </div>
@@ -1529,7 +1556,6 @@ export function SignInForm({ className, collapseEmail = false, onMethod, gate = 
           `min-h-11 w-full rounded-xl`, the same `loading` busy state — so neither outweighs the other
           (Apple HIG: "no smaller than other sign-in buttons"; Google: "approximately the same size"). */}
       {providersShown && !emailFirst && (
-        <>
           <ProviderPair pair={restyleGoogle} firstFrameHook={gateGoogle}>
             {/* ⛔ OUR OWN BUTTON, AND OUR OWN OAUTH FLOW BEHIND IT — the third and final shape.
                 Google prints the redirect HOST on its consent screen, so the only way to have both
@@ -1573,14 +1599,15 @@ export function SignInForm({ className, collapseEmail = false, onMethod, gate = 
                 hydration it shows only where the head script found the plugin and `ios` (`native-siwa`).
                 `apple-native-only` while `web` is not in the flag: the server's node is then for that iOS
                 binary alone, until the mount effect finds a `web-test` tester here. */}
-            {showApple && (
-              <Button variant="bare" size="none" disabled={loading} loading={appleBusy} onClick={pressApple} className={cn(APPLE_BUTTON, 'ios-nosiwa-hidden', appleWebAll && 'apple-web', !appleWebAll && !appleWebHere && 'apple-native-only', tagAnchor('apple'))}>
-                <AppleIcon />
-                <span className={PROVIDER_TITLE}>{t('Continue with Apple', 'Tiếp tục với Apple')}</span>
-                {lastUsedTag('apple')}
-              </Button>
-            )}
+            {showApple && (!foldOthers || appleLeads) && appleButton(foldOthers
+              ? 'ios-nosiwa-hidden apple-native-only'
+              : cn('ios-nosiwa-hidden', appleWebAll && 'apple-web', !appleWebAll && !appleWebHere && 'apple-native-only'))}
           </ProviderPair>
+      )}
+      {fold(<>
+      {providersShown && !emailFirst && (
+        <>
+          {showApple && foldOthers && !appleLeads && appleButton('')}
           {/* CONTINUE WITH FACEBOOK, after Google and Apple in a real browser (src/lib/facebook-signin.ts: offered, not
               leading, until it is seen to finish in Facebook's own browser). Google's shape and type, so no provider
               outweighs another (D6); Facebook's own blue "f" on it. In the eno apps only the iOS app's, beside Apple (facebookSignInInIosApp). */}
@@ -1594,13 +1621,11 @@ export function SignInForm({ className, collapseEmail = false, onMethod, gate = 
 
           {/* The divider shows whenever a provider does, with Google's own first-frame hook: under the gate
               in the iOS app, a provider can only paint with `native-siwa`. */}
-          {!emailCollapsed && (
-            <div className={cn('flex items-center gap-3 py-1', gateGoogle && 'ios-nosiwa-hidden')}>
-              <span className="h-px flex-1 bg-border" />
-              <span className="text-xs text-ink-4">{t('or', 'hoặc')}</span>
-              <span className="h-px flex-1 bg-border" />
-            </div>
-          )}
+          <div className={cn('flex items-center gap-3 py-1', gateGoogle && 'ios-nosiwa-hidden')}>
+            <span className="h-px flex-1 bg-border" />
+            <span className="text-xs text-ink-4">{t('or', 'hoặc')}</span>
+            <span className="h-px flex-1 bg-border" />
+          </div>
         </>
       )}
 
@@ -1615,16 +1640,6 @@ export function SignInForm({ className, collapseEmail = false, onMethod, gate = 
         </>
       )}
 
-      {/* The join presentation's fold (`collapseEmail`): one quiet button where the email tabs go.
-          `outline`, a real 44px target, and quieter than Google's — Google is the ask, email the
-          alternative. Opening it renders the tabs below in this same form and moves focus into them. */}
-      {emailCollapsed ? (
-        <Button variant="outline" size="none" onClick={openEmail} className={cn('flex min-h-11 w-full items-center justify-center rounded-xl px-4 text-sm font-semibold text-foreground cursor-pointer', tagAnchor('email'))}>
-          {t('Use email instead', 'Dùng email')}
-          {lastUsedTag('email')}
-        </Button>
-      ) : (
-      <>
       {/* Email / Phone tabs — real tab semantics (role=tablist/tab/tabpanel, aria-selected,
           roving arrow-key focus) via ui/tabs, CONTROLLED by our own `tab` state: the OTP
           flow below is driven by that state + `stage`, not by Tabs' internal value.
@@ -1943,8 +1958,7 @@ export function SignInForm({ className, collapseEmail = false, onMethod, gate = 
           )}
         </TabsContent>
       </Tabs>
-      </>
-      )}
+      </>)}
 
       {error && <p role="alert" className="text-center text-xs font-semibold text-destructive">{signInErrorText(error, t)}</p>}
 
@@ -2016,8 +2030,11 @@ export function SignInForm({ className, collapseEmail = false, onMethod, gate = 
       </>
       )}
       {/* Invisible Turnstile — renders a visible challenge only if one is required. Only the email/phone
-          SENDS need its token (OAuth is not gated), so the folded join form and the one-action form leave it unmounted. */}
-      {!emailCollapsed && !actionLeads && <Turnstile />}
+          SENDS need its token (OAuth is not gated), so the one-action form leaves it unmounted.
+          ⛔ MOUNTED WHILE "More options" IS CLOSED (commit gate, opus): getToken() answers undefined while the widget is not up
+          yet, so mounting it on open let an autofilled Send in the first second go out with no token; and outside the panel,
+          closing the fold never remounts it mid-code. */}
+      {!actionLeads && <Turnstile />}
       <p className="pt-1 text-center text-2xs text-ink-4">
         {t('By continuing you confirm you are 18 or older and agree to our', 'Tiếp tục nghĩa là bạn xác nhận đủ 18 tuổi và đồng ý với')}{' '}
         {/* ⚠️ THE QUY CHẾ IS PART OF WHAT IS ACCEPTED (2026-10-01). Opening an account binds the user to the

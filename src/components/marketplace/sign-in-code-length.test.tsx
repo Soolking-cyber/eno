@@ -47,6 +47,7 @@ async function reachCodeScreen() {
       <SignInDialog open onOpenChange={() => {}} />
     </LanguageProvider>,
   )
+  fireEvent.click(screen.getByRole('button', { name: 'More options' }))
   fireEvent.change(document.querySelector<HTMLInputElement>('input[type="email"]')!, { target: { value: 'lan@example.com' } })
   fireEvent.click(screen.getByRole('button', { name: 'Use a code' }))
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^Send code$/ })) })

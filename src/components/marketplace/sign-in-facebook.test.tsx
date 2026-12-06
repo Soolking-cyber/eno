@@ -50,7 +50,14 @@ function popup(lang: 'en' | 'vi' = 'en') {
     </LanguageProvider>,
   )
 }
-const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 0)) })
+// In a real browser everything but Google sits under "More options" (2026-12-06): settling opens it, so every assertion
+// here (present, absent, order) reads the whole form, never a fold that merely hides Facebook.
+const settle = async () => {
+  await act(async () => { await new Promise((r) => setTimeout(r, 0)) })
+  for (const b of screen.queryAllByRole('button', { name: /^(More options|Thêm tùy chọn)$/ })) {
+    if (b.getAttribute('aria-expanded') === 'false') fireEvent.click(b)
+  }
+}
 const after = (a: Element, b: Element) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
 
 beforeEach(() => {

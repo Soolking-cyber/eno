@@ -74,13 +74,20 @@ function testerCookie(on: boolean) {
   document.cookie = on ? 'eno-siwa-test=1; path=/' : 'eno-siwa-test=; path=/; max-age=0'
 }
 
-async function renderForm(props: Partial<React.ComponentProps<typeof SignInForm>> = {}) {
+/**
+ * Mounted, then "More options" opened where there is one (everything but Google folds under it wherever Google is the
+ * button, 2026-12-06) — so every assertion here reads the whole form, and an absent button is absent, not folded.
+ * `{ fold: 'closed' }` leaves it as the visitor first sees it.
+ */
+async function renderForm(props: Partial<React.ComponentProps<typeof SignInForm>> = {}, { fold = 'open' }: { fold?: 'open' | 'closed' } = {}) {
   render(
     <LanguageProvider initialLang="en" initialViDict={{}}>
       <SignInForm {...props} />
     </LanguageProvider>,
   )
   await act(async () => {}) // let the mount effect read the platform
+  const more = screen.queryByRole('button', { name: 'More options' })
+  if (fold === 'open' && more?.getAttribute('aria-expanded') === 'false') fireEvent.click(more)
 }
 /** The server's markup for the same flags: renderToString runs no effect, exactly like SSR. */
 function ssr(props: Partial<React.ComponentProps<typeof SignInForm>> = {}): HTMLElement {
@@ -205,12 +212,13 @@ describe('Sign in with Apple — the flag EMPTY is the dark deploy: the markup i
     else expect(google()).toBeNull()
   })
 
-  it('the server markup: Google with the old classes, the divider, and no Apple at all', () => {
+  it('the server markup: Google with the old classes, "More options" under the same hook, and no Apple at all', () => {
     flags('ios-hide-google', '')
     const html = ssr()
     expect(byText(html, 'Continue with Apple')).toBeNull()
     expect(byText(html, 'Continue with Google')!.className).toBe(googleToday('ios-nosiwa-hidden'))
-    expect(html.querySelector('.ios-nosiwa-hidden.flex.items-center.gap-3.py-1')).toBeTruthy()
+    // never alone in an iOS binary that hides Google (build 2): it hides with Google
+    expect(byText(html, 'More options')!.className).toContain('ios-nosiwa-hidden')
     expect(html.innerHTML).not.toMatch(/apple-native-only|data-loading|#747775/)
   })
 
@@ -236,8 +244,8 @@ describe('Sign in with Apple — iOS build 2 (no EnoSignIn), gate on, even with 
     expect(byText(html, 'Continue with Google')!.className).toContain('ios-nosiwa-hidden')
     const a = byText(html, 'Continue with Apple')!
     expect(a.className).toContain('ios-nosiwa-hidden')
-    // `web` is in the flag: the server node is for everyone (no apple-native-only); the iOS hook still hides it.
-    expect(a.className).not.toContain('apple-native-only')
+    // Beside Google, the server's Apple is the iOS app's alone, even with `web`: a browser gets its Apple inside "More options".
+    expect(a.className).toContain('apple-native-only')
   })
 
   it('a tap that reaches either button anyway starts nothing (the guards ask the platform at tap time)', async () => {
@@ -420,9 +428,9 @@ describe('Sign in with Apple — the Android app and browsers (GoTrue’s Apple 
     expect(google()!.className).toContain('text-black')
   })
 
-  it('the two buttons are ONE PAIR: equal rows, so a wrapped label grows both — the flag EMPTY keeps the old markup', async () => {
-    flags('', 'ios,web')
-    context('web')
+  it('the two buttons are ONE PAIR where both lead (the iOS app): equal rows, so a wrapped label grows both — the flag EMPTY keeps the old markup', async () => {
+    flags('ios-hide-google', 'ios,web')
+    context('ios-app', { plugin: true })
     await renderForm()
     const pair = google()!.parentElement!
     expect(apple()!.parentElement).toBe(pair)
@@ -454,6 +462,71 @@ describe('Sign in with Apple — the Android app and browsers (GoTrue’s Apple 
     await renderForm({ onMethod })
     fireEvent.click(apple()!)
     expect(onMethod).toHaveBeenCalledWith('apple')
+  })
+})
+
+/**
+ * ONE BUTTON, THE REST UNDER "More options" (owner 2026-12-06, on 30 days of finished sign-ins: Google 67 of 96).
+ * The iOS app is the exception the App Store makes: Apple stays beside Google, outside the fold.
+ */
+describe('"More options": Google alone on top wherever it is the button', () => {
+  it('a browser: Google, then a closed "More options" — Apple, Facebook and the email form inside', async () => {
+    flags('', 'web')
+    context('web')
+    await renderForm({}, { fold: 'closed' })
+    const more = screen.getByRole('button', { name: 'More options' })
+    expect(more.getAttribute('aria-expanded')).toBe('false')
+    expect(google()!.compareDocumentPosition(more) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(apple()).toBeNull()
+    expect(screen.queryByRole('textbox', { name: 'Email' })).toBeNull()
+    fireEvent.click(more)
+    expect(more.getAttribute('aria-expanded')).toBe('true')
+    expect(apple()).toBeTruthy()
+    expect(google()!.parentElement).not.toBe(apple()!.parentElement)
+    expect(screen.getByRole('textbox', { name: 'Email' })).toBeTruthy()
+  })
+
+  it('the Android app: the same fold (no Apple there without `web`)', async () => {
+    flags('', 'ios')
+    context('android-app')
+    await renderForm({}, { fold: 'closed' })
+    expect(google()).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'More options' }).getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('⛔ the iOS app: Apple BESIDE Google before anything is opened (Guideline 4.8, HIG prominence)', async () => {
+    flags('ios-hide-google', 'ios,web')
+    context('ios-app', { plugin: true })
+    await renderForm({}, { fold: 'closed' })
+    expect(google()).toBeTruthy()
+    expect(apple()).toBeTruthy()
+    expect(apple()!.parentElement).toBe(google()!.parentElement)
+    expect(screen.getByRole('button', { name: 'More options' }).getAttribute('aria-expanded')).toBe('false')
+    // …and never twice once it is opened
+    fireEvent.click(screen.getByRole('button', { name: 'More options' }))
+    expect(screen.getAllByRole('button', { name: /Continue with Apple/ })).toHaveLength(1)
+  })
+
+  it('no fold where Google cannot finish (an in-app browser) or is hidden (iOS build 2): the form as it was', async () => {
+    flags('', 'web')
+    context('web', { ua: FBAN_UA })
+    await renderForm({}, { fold: 'closed' })
+    expect(screen.queryByRole('button', { name: 'More options' })).toBeNull()
+    expect(screen.getByRole('textbox', { name: 'Email' })).toBeTruthy()
+    cleanup()
+    flags('ios-hide-google', 'ios,web')
+    context('ios-app')
+    await renderForm({}, { fold: 'closed' })
+    expect(screen.queryByRole('button', { name: 'More options' })).toBeNull()
+    expect(screen.getByRole('textbox', { name: 'Email' })).toBeTruthy()
+  })
+
+  it('opens by itself after Facebook withheld an email (the code is what is left)', async () => {
+    flags('', 'web')
+    context('web')
+    await renderForm({ emailLead: true }, { fold: 'closed' })
+    expect(screen.getByRole('button', { name: 'More options' }).getAttribute('aria-expanded')).toBe('true')
+    expect(screen.getByRole('textbox', { name: 'Email' })).toBeTruthy()
   })
 })
 
@@ -573,10 +646,11 @@ describe('⛔ THE INVARIANT — in the iOS app, Google is never visible without 
 // ── `no-apple-web` (src/lib/apple-web-head.ts): the pre-paint class is set once per document; the form's mount effect
 // keeps it in step with appleAvailableHere(), so a client-side navigation can never leave it stale (commit gate). ──
 describe('Sign in with Apple — `web`: the mount reconciles the pre-paint class', () => {
-  it('the server node carries `apple-web` (the class the pre-paint rule hides)', () => {
+  it('the server node is the iOS app\'s (the web\'s Apple renders inside "More options", after mount)', () => {
     flags('', 'ios,web')
     const apple = byText(ssr(), 'Continue with Apple')
-    expect(apple?.className).toContain('apple-web')
+    expect(apple?.className).toContain('apple-native-only')
+    expect(apple?.className).not.toContain('apple-web')
   })
 
   it('a stale `no-apple-web` (left by the in-app sheet\'s URL) is removed where Apple is allowed — the button shows', async () => {

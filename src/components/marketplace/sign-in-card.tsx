@@ -104,7 +104,7 @@ export function SignInCard({
             <span>{tr('Post your own listings for free', 'Đăng tin bán miễn phí')}</span>
           </li>
         </ul>
-        <SignInForm className="mt-4" collapseEmail onMethod={join.onMethod} gate="timed" />
+        <SignInForm className="mt-4" onMethod={join.onMethod} gate="timed" />
       </div>
     )
   }

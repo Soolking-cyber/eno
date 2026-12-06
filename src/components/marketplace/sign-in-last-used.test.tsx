@@ -55,10 +55,17 @@ describe('the sign-in window marks the way this device last signed in', () => {
     expect(screen.getAllByText('Last used')).toHaveLength(1)
   })
 
-  it('email in the join presentation: on the quiet "Use email instead" button, as the field is folded away', async () => {
+  it('a folded way (email): "More options" opens by itself, and the mark sits on Send', async () => {
     localStorage.setItem('eno:signin-last', 'email')
     await open({ onMethod: vi.fn(), onDismiss: vi.fn() })
-    expect(tagOn(/use email instead/i)).toBe(true)
+    expect(screen.getByRole('button', { name: 'More options' }).getAttribute('aria-expanded')).toBe('true')
+    expect(tagOn(/send magic link/i)).toBe(true)
+  })
+  it('Google last: "More options" stays closed', async () => {
+    localStorage.setItem('eno:signin-last', 'google')
+    await open()
+    expect(screen.getByRole('button', { name: 'More options' }).getAttribute('aria-expanded')).toBe('false')
+    expect(screen.queryByRole('textbox', { name: 'Email' })).toBeNull()
   })
 
   it('a method this window does not offer shows nothing rather than a mark on the wrong button', async () => {

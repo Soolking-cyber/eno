@@ -79,11 +79,11 @@ describe('Join eno — what it says', () => {
     expect(text).toContain('Get alerts when new listings match a search you save')
     expect(text).toContain('Post your own listings for free')
     expect(btn(/^Continue with Google$/)).toBeTruthy()
-    expect(btn(/^Use email instead$/)).toBeTruthy()
+    expect(btn(/^More options$/)).toBeTruthy()
     // ⛔ No "Maybe later" button (owner, 2026-10-01): the only way out is the × (plus Esc / backdrop).
     expect(screen.queryByRole('button', { name: /maybe later/i })).toBeNull()
     expect(btn(/^Close$/)).toBeTruthy()
-    // The email form is folded: no field until it is asked for.
+    // Everything but Google is folded under "More options": no field until it is asked for.
     expect(dialog.querySelector('input[type="email"]')).toBeNull()
     // The 18+ / Terms line still sits under the Google button — tapping it makes an account.
     expect(text).toMatch(/By continuing you confirm you are 18 or older and agree to our/)
@@ -99,7 +99,7 @@ describe('Join eno — what it says', () => {
   it('in Vietnamese', async () => {
     join('vi')
     expect(screen.getByRole('dialog', { name: 'Tham gia eno — miễn phí' })).toBeTruthy()
-    expect(btn(/^Dùng email$/)).toBeTruthy()
+    expect(btn(/^Thêm tùy chọn$/)).toBeTruthy()
     expect(screen.queryByRole('button', { name: /^Để sau$/ })).toBeNull()
     expect(btn(/^Đóng$/)).toBeTruthy()
     expect(btn(/^Tiếp tục với Google$/)).toBeTruthy()
@@ -127,16 +127,17 @@ describe('Join eno — Continue with Google is the sign-in form’s own action',
 })
 
 describe('Join eno — email, in place', () => {
-  it('⛔ "Use email instead" opens the email form IN THIS CARD (no navigation) and moves focus into it', async () => {
+  it('⛔ "More options" opens the email form IN THIS CARD (no navigation); opening it is not a choice of email', async () => {
     join()
     await arm()
-    fireEvent.click(btn(/^Use email instead$/))
+    const more = btn(/^More options$/)
+    expect(more.getAttribute('aria-expanded')).toBe('false')
+    fireEvent.click(more)
     await act(async () => { vi.advanceTimersByTime(0) })
-    const field = screen.getByRole('textbox', { name: 'Email' })
-    expect(document.activeElement).toBe(field)
-    expect(onMethod).toHaveBeenCalledWith('email')
+    expect(more.getAttribute('aria-expanded')).toBe('true')
+    expect(screen.getByRole('textbox', { name: 'Email' })).toBeTruthy()
+    expect(onMethod).not.toHaveBeenCalled()
     expect(assign).not.toHaveBeenCalled()
-    expect(screen.queryByRole('button', { name: /^Use email instead$/ })).toBeNull()
     // Google stays above it.
     expect(btn(/^Continue with Google$/)).toBeTruthy()
   })
@@ -187,7 +188,7 @@ describe('Join eno — the frame', () => {
 
   it('every action is a real 44px target', async () => {
     join()
-    for (const n of [/^Continue with Google$/, /^Use email instead$/]) {
+    for (const n of [/^Continue with Google$/, /^More options$/]) {
       expect((btn(n).getAttribute('class') ?? '').split(/\s+/)).toContain('min-h-11')
     }
     // The × is 24px drawn and 44px to the finger (ui/dialog's tap-44 pseudo-element).
@@ -195,8 +196,8 @@ describe('Join eno — the frame', () => {
   })
 })
 
-describe('the ordinary sign-in popup is unchanged', () => {
-  it('no prompt: "Log in or sign up", the email form at once, no fold', async () => {
+describe('the ordinary sign-in popup', () => {
+  it('no prompt: "Log in or sign up", Google, and the rest under "More options" like the prompt', async () => {
     render(
       <LanguageProvider initialLang="en" initialViDict={VI_DICT}>
         <SignInDialog open onOpenChange={onOpenChange} />
@@ -204,8 +205,10 @@ describe('the ordinary sign-in popup is unchanged', () => {
     )
     // The generic title names no site since auth-04 (2026-10-04): one form both signs in and signs up.
     expect(screen.getByRole('dialog', { name: 'Log in or sign up' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /^Continue with Google$/ })).toBeTruthy()
+    expect(screen.queryByRole('textbox', { name: 'Email' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /^More options$/ }))
     expect(screen.getByRole('textbox', { name: 'Email' })).toBeTruthy()
-    expect(screen.queryByRole('button', { name: /^Use email instead$/ })).toBeNull()
   })
 })
 
@@ -221,6 +224,7 @@ describe('the email checks', () => {
         <SignInDialog open onOpenChange={onOpenChange} />
       </LanguageProvider>,
     )
+    fireEvent.click(screen.getByRole('button', { name: /^More options$/ }))
     return {
       field: screen.getByRole('textbox', { name: 'Email' }) as HTMLInputElement,
       send: screen.getByRole('button', { name: /Send magic link/ }) as HTMLButtonElement,
