@@ -506,6 +506,18 @@ export function pathInLanguage(pathname: string, lang: string, lists: ViPilot = 
 }
 
 /**
+ * ⛔ THE FOOTER LANGUAGE PICKER'S LINKS (crawlable language links, owner "a", 2026-12-06): the public URL, in `lang`, of the page a
+ * render's usePathname names. A server render of a negotiated page sees the proxy's rewrite (`/en/x`, or `/vi/x` for a reader
+ * with a Vietnamese cookie) where the browser sees `/x`, so that segment goes first: `/en` and `/vi` are never a public page of
+ * their own (a public `/en/…` 404s; `/vi` alone is the home page's twin, whose plain path is `/`), and a public `/vi` twin strips to
+ * the same plain path pathInLanguage would find. A folder page (`/ko/x`) is pathInLanguage's own. Same answer on both sides.
+ */
+export function pickerHref(pathname: string, lang: string, lists: ViPilot = VI_PILOT): string {
+  const variant = /^\/(?:en|vi)(?=\/|$)/.exec(pathname)
+  return pathInLanguage(variant ? pathname.slice(variant[0].length) || '/' : pathname, lang, lists)
+}
+
+/**
  * Does the `/vi` pilot exist on this HOST? Not on a storefront's own host (`<label>.<apex>`): src/proxy.ts
  * pins nothing there — its `/` is the shop — and only sends a live `/vi` twin on to the apex with a 308
  * (proxy.vi-pilot.test.ts). The apex, its `www`, localhost and any unrelated host keep it. ⚠️ FOR

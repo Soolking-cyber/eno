@@ -3,6 +3,7 @@
 import { Fragment, Suspense, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Select as SelectPrimitive } from '@base-ui/react/select'
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox'
+import { NavigationMenu as NavigationMenuPrimitive } from '@base-ui/react/navigation-menu'
 import { ChevronsUpDown, ChevronDown, Check, Search } from '@/components/ui/icons'
 import { Button } from '@/components/ui/button'
 import { retryingLazy, sheetTriggerHandlers, useSheetHistory, useSheetSurface } from '@/components/ui/picker-sheet-kit'
@@ -655,6 +656,155 @@ function PlainSelect({
       {picker.surface === 'sheet' && (
         <Suspense fallback={null}>
           <LazyOptionSheet {...picker.sheet} title={label} options={options} value={value} searchable={false} />
+        </Suspense>
+      )}
+    </div>
+  )
+}
+
+/**
+ * ⛔ THE PICKER WHOSE OPTIONS ARE LINKS (crawlable language links, owner "a", 2026-12-06: "same-looking picker, but its choices
+ * become real links in the page HTML"). Every English page declared its 21 language copies in hreflang only: the footer's
+ * Language picker was a Select whose options exist only while it is open (a portal), so no page linked to a folder page with an
+ * `<a href>`, and Googlebot spent ~100 fetches a day on 4,800 of them (GSC + box log, 2026-12-06).
+ *
+ * ⚠️ BASE UI NAVIGATION MENU, not Select or Combobox: its `Content keepMounted` is the one part that renders a closed menu's
+ * contents on the SERVER ("Ensures the content is present during server-side rendering for web crawlers", its own d.ts), inline
+ * and `hidden`, and keeps them in the DOM after it moves them into the kept-mounted Viewport — so the links are in the HTML a
+ * crawler reads first AND in the page it renders (plan review, Opus: links that vanish once the page renders carry little).
+ * A Select/Combobox popup is portaled and renders nothing until opened.
+ *
+ * Looks and acts as CustomSelect: the same trigger box and glyph, the same detached card on its scrim from `sm` up, the same
+ * search field, and on a phone the same bottom sheet (`usePickerOpen` — the menu itself never opens there). It opens on press
+ * only: a hover-open (NavigationMenu's default) is ignored, as a select does not open on hover. A plain click on a row does
+ * not follow the link: it calls `onChange` (the language picker's setLang, which owns the cookie, the reload and the twin), as
+ * a pick always did; a middle-click or ⌘-click opens the href.
+ */
+export function LinkSelect({
+  value, onChange, options, hrefOf, label, className, activeClassName, wrapperClassName,
+}: Pick<CustomSelectProps, 'value' | 'onChange' | 'options' | 'label' | 'className' | 'activeClassName' | 'wrapperClassName'> & {
+  /** The row's link: its href, and its hrefLang/lang when the option names a language. */
+  hrefOf: (value: string) => { href: string; hrefLang?: string; lang?: string }
+}) {
+  const { tr } = useLanguage()
+  const picker = usePickerOpen(value, onChange)
+  const [query, setQuery] = useState('')
+  const searchRef = useRef<HTMLInputElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
+  const selectedOption = options.find((o) => o.value === value)
+  const MENU = 'picker'
+  const q = fold(query.trim())
+  const matches = (o: SelectOption) => !q || fold(o.label).includes(q)
+  // Typing goes to the search on open, and the list shows the current row, as in the Combobox card. A frame later: the
+  // Content moves into the Viewport as the popup opens.
+  useEffect(() => {
+    if (!picker.popoverOpen) return
+    const f = requestAnimationFrame(() => {
+      searchRef.current?.focus({ preventScroll: true })
+      const list = listRef.current
+      const current = list?.querySelector<HTMLElement>('[aria-current]')
+      if (list && current) list.scrollTop = current.offsetTop - (list.clientHeight - current.offsetHeight) / 2
+    })
+    return () => cancelAnimationFrame(f)
+  }, [picker.popoverOpen])
+  return (
+    <div className={cn('relative', wrapperClassName ?? 'w-full')}>
+      <NavigationMenuPrimitive.Root
+        value={picker.popoverOpen ? MENU : null}
+        onValueChange={(next, details) => {
+          if (details.reason === 'trigger-hover') return
+          if (!next) setQuery('')
+          picker.onRootOpenChange(next === MENU)
+        }}
+        aria-label={label}
+      >
+        <NavigationMenuPrimitive.List className="contents">
+          <NavigationMenuPrimitive.Item value={MENU} className="contents">
+            <NavigationMenuPrimitive.Trigger
+              ref={picker.triggerRef}
+              aria-label={`${label}: ${selectedOption?.label ?? ''}`}
+              {...picker.triggerProps}
+              render={<Button type="button" variant="bare" size="none" className={triggerClassName(picker.popoverOpen, value, activeClassName, className)} />}
+            >
+              <span className="truncate">{selectedOption?.label}</span>
+              <TriggerGlyph open={picker.open} />
+            </NavigationMenuPrimitive.Trigger>
+            <NavigationMenuPrimitive.Content keepMounted className="w-64">
+              <div className="flex items-center gap-2 border-b border-border px-3 py-2.5">
+                <Search className="h-4 w-4 shrink-0 text-ink-4" aria-hidden="true" />
+                <input
+                  ref={searchRef}
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  // The Combobox card's keys: ↓ goes to the first row shown, Enter picks it once something is typed, and every
+                  // other key edits the text (←/→/Home/End move the caret, not the menu's focus: the Content is a composite).
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape' || e.key === 'Tab') return
+                    e.stopPropagation()
+                    const first = listRef.current?.querySelector<HTMLAnchorElement>('li:not([hidden]) a')
+                    if (e.key === 'ArrowDown' && first) { e.preventDefault(); first.focus() }
+                    if (e.key === 'Enter' && first && q) { e.preventDefault(); first.click() }
+                  }}
+                  placeholder={tr('Search', 'Tìm kiếm')}
+                  aria-label={label}
+                  className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-ink-4"
+                />
+              </div>
+              {!options.some(matches) && (
+                <p className="px-3 py-6 text-center text-sm text-body">{tr('No matches', 'Không có kết quả')}</p>
+              )}
+              <ul ref={listRef} className="relative max-h-60 overflow-y-auto overflow-x-hidden p-1.5 scroll-thin">
+                {options.map((o) => {
+                  const isActive = o.value === value
+                  const link = hrefOf(o.value)
+                  return (
+                    <li key={o.value} hidden={!matches(o)}>
+                      <NavigationMenuPrimitive.Link
+                        href={link.href}
+                        hrefLang={link.hrefLang}
+                        lang={link.lang}
+                        active={isActive}
+                        onClick={(e) => {
+                          if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+                          e.preventDefault()
+                          setQuery('')
+                          picker.onRootOpenChange(false)
+                          if (!isActive) onChange(o.value)
+                        }}
+                        className={itemClassName(isActive)}
+                      >
+                        <span className="truncate">{o.label}</span>
+                        {isActive && <Check className="h-4 w-4 shrink-0" />}
+                      </NavigationMenuPrimitive.Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </NavigationMenuPrimitive.Content>
+          </NavigationMenuPrimitive.Item>
+        </NavigationMenuPrimitive.List>
+        <NavigationMenuPrimitive.Portal keepMounted>
+          <NavigationMenuPrimitive.Backdrop className={BACKDROP_Z} />
+          {/* ⚠️ THE SIZE VARIABLES ARE NOT DECORATION. The menu measures its content and places the card from them (an adaptive
+              origin, so a flipped card stays anchored while it resizes); a card that does not take them was placed a whole card
+              height above the trigger, and below it once the search shrank the list (measured on the preview, 2026-12-06). */}
+          <NavigationMenuPrimitive.Positioner
+            side="bottom"
+            align="start"
+            sideOffset={6}
+            collisionPadding={8}
+            className={cn(POSITIONER_Z, 'h-(--positioner-height) w-(--positioner-width) max-w-(--available-width)')}
+          >
+            <NavigationMenuPrimitive.Popup className={cn(POPUP_CARD, 'relative h-(--popup-height) w-(--popup-width)')}>
+              <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
+            </NavigationMenuPrimitive.Popup>
+          </NavigationMenuPrimitive.Positioner>
+        </NavigationMenuPrimitive.Portal>
+      </NavigationMenuPrimitive.Root>
+      {picker.surface === 'sheet' && (
+        <Suspense fallback={null}>
+          <LazyOptionSheet {...picker.sheet} title={label} options={options} value={value} searchable />
         </Suspense>
       )}
     </div>

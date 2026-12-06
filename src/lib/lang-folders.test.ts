@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import {
   FOLDER_EXCLUDE, FOLDER_LANGS, LIVE_FOLDERS, VI_PILOT_MARKETPLACE, alternateSet, folderOf, folderPath, folderPrefixed, hasFolderTwin,
-  hasViTwin, hreflangOf, languageOfSegment, liveFolderOf, localizedHref, pathInLanguage, pinnedPair, pinnedRoute, pinnedVariant,
+  hasViTwin, hreflangOf, languageOfSegment, liveFolderOf, localizedHref, pathInLanguage, pickerHref, pinnedPair, pinnedRoute, pinnedVariant,
   stripViPrefix, viPilotFor, folderPathTag, type ViPilot,
 } from './lang-pinned'
 import { pathTag } from '../../scripts/gen-folder-content.mjs'
@@ -110,6 +110,26 @@ describe('folders on (Korean and Simplified Chinese)', () => {
     expect(pathInLanguage('/listings/abc', 'ko', ON)).toBe('/listings/abc')
     expect(pinnedPair('/ko/c/rentals', ON)).toBe('/c/rentals')
     expect(stripViPrefix('/ko/c/rentals', ON)).toBe('/c/rentals')
+  })
+
+  it('the footer picker\'s links: the same URL whether the server saw the rewrite or the browser saw the public path', () => {
+    // A server render of a negotiated page sees `/en/x` or `/vi/x`; the browser sees `/x`. Every pair answers alike.
+    for (const lang of ['en', 'vi', 'ko', 'zh-Hans', 'fr']) {
+      expect(pickerHref('/en/c/rentals', lang, ON)).toBe(pickerHref('/c/rentals', lang, ON))
+      expect(pickerHref('/vi/c/rentals', lang, ON)).toBe(pickerHref('/c/rentals', lang, ON))
+      expect(pickerHref('/en', lang, ON)).toBe(pickerHref('/', lang, ON))
+      expect(pickerHref('/vi', lang, ON)).toBe(pickerHref('/', lang, ON))
+      // A page with no twin, rendered for a Vietnamese reader: never the public `/vi/listings/…` (a 404).
+      expect(pickerHref('/vi/listings/abc', lang, ON)).toBe('/listings/abc')
+    }
+    expect(pickerHref('/en/c/rentals', 'ko', ON)).toBe('/ko/c/rentals')
+    expect(pickerHref('/en/c/rentals', 'vi', ON)).toBe('/vi/c/rentals')
+    expect(pickerHref('/ko/c/rentals', 'zh-Hans', ON)).toBe('/zh-hans/c/rentals')
+    expect(pickerHref('/ko/c/rentals', 'en', ON)).toBe('/c/rentals')
+    expect(pickerHref('/en/listings/abc', 'ko', ON)).toBe('/listings/abc')
+    // Whole segments only: a plain path that merely starts with the letters is its own.
+    expect(pickerHref('/english-teachers', 'en', ON)).toBe('/english-teachers')
+    expect(pickerHref('/vietnam-visa', 'en', ON)).toBe('/vietnam-visa')
   })
 
   it('the segment, the language and the hreflang value', () => {

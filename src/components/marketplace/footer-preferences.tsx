@@ -3,7 +3,10 @@
 import { LANGUAGES, useLanguage } from '@/context/language-context'
 import { useCurrency } from '@/context/currency-context'
 import { CURRENCIES, currencyLabel } from '@/lib/currencies'
-import { CustomSelect } from './custom-select'
+import { usePathname } from 'next/navigation'
+import { hreflangOf, pickerHref } from '@/lib/lang-pinned'
+import { CustomSelect, LinkSelect } from './custom-select'
+import { useSiteHref } from './site-href'
 
 /**
  * Language + display currency, in the footer, for EVERYONE — a guest included.
@@ -82,8 +85,42 @@ export function FooterPreferences() {
       aria-label={tr('Language and currency', 'Ngôn ngữ và tiền tệ')}
       className="flex flex-wrap items-center justify-center gap-2 lg:justify-end"
     >
-      <LanguageSelect />
+      <FooterLanguage />
       <CurrencySelect />
     </div>
+  )
+}
+
+/**
+ * ⛔ THE FOOTER'S LANGUAGE PICKER IS ALSO THIS PAGE'S LINKS TO ITSELF IN EVERY LANGUAGE (owner "a", 2026-12-06): LanguageSelect's
+ * options and its setLang, in LinkSelect (custom-select.tsx), whose rows are `<a href hreflang>` in the server HTML — this page's
+ * `/vi` twin and folder copies where they exist (pickerHref → pathInLanguage → hasFolderTwin, the test the head's hreflang and the
+ * sitemap ask), the plain URL otherwise. Crawlers follow them; a reader's click is the same setLang as before.
+ * ⚠️ NOT ON A SHOP'S OR THE TEACHER HOST (useSiteHref names the apex there): their `/` is the shop or the teacher site, so eno.vn's
+ * folder paths are not this page in another language — they keep LanguageSelect. The guest Account sheet keeps it too (a client
+ * sheet, nothing to crawl).
+ */
+function FooterLanguage() {
+  const { tr, lang, setLang } = useLanguage()
+  const pathname = usePathname() ?? '/'
+  const onSubdomain = useSiteHref()('/') !== '/'
+  if (onSubdomain) return <LanguageSelect />
+  return (
+    <LinkSelect
+      value={lang}
+      onChange={(v) => setLang(v as typeof lang)}
+      options={LANGUAGES.map((l) => ({ value: l.code, label: l.native }))}
+      hrefOf={(code) => {
+        // hreflang only on a link that IS this page in that language: a language with no copy of it links the plain URL
+        // (its cookie decides there), which is not that language's page (gate review).
+        const href = pickerHref(pathname, code)
+        const own = code === 'en' || href !== pickerHref(pathname, 'en')
+        return { href, hrefLang: own ? hreflangOf(code) : undefined, lang: code }
+      }}
+      label={tr('Language', 'Ngôn ngữ')}
+      wrapperClassName="shrink-0"
+      className={TRIGGER}
+      activeClassName={TRIGGER}
+    />
   )
 }
