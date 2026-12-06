@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { SITE_ROBOTS } from '@/lib/site-robots'
 
 /**
  * /sellers/<id> — a teacher-only storefront carries its profile's search verdict (owner decisions 7 and 14, 2026-10-20;
@@ -44,6 +45,6 @@ describe('/sellers/<id> generateMetadata — the teacher-storefront rule', () =>
     h.seller = { ...h.seller!, _count: { listings: 5 } }
     const m = await meta()
     expect(h.asked).toEqual([['s1', 5]])
-    expect(m.robots).toBeUndefined()
+    expect(m.robots).toEqual(SITE_ROBOTS)
   })
 })

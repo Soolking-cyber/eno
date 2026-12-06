@@ -1,5 +1,6 @@
 import { SITE_NAME } from '@/lib/edition'
 import { shopTitle } from '@/lib/meta-description'
+import { SITE_ROBOTS } from '@/lib/site-robots'
 import { notFound, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { loadSeller, SellerStorefront, storefrontMetaDescription } from '@/components/marketplace/seller-storefront'
@@ -48,8 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ...pageShare({ title: shopTitle(seller.name, SITE_NAME, lang), description, url: canonical }),
     alternates: { canonical },
     // ⛔ A teacher-only storefront carries its profile's search verdict (src/lib/teachers/search-index.ts) — the 111
-    // storefronts the sitemap submitted on 2026-10-20 were all of this kind. Undefined for every other shop.
-    robots: await storefrontTeacherRobots(id, seller._count.listings),
+    // storefronts the sitemap submitted on 2026-10-20 were all of this kind. Every other shop gets SITE_ROBOTS.
+    robots: (await storefrontTeacherRobots(id, seller._count.listings)) ?? SITE_ROBOTS, // never undefined: that drops the layout's SITE_ROBOTS
   }
 }
 

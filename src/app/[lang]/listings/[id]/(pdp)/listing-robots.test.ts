@@ -1,11 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
+import { SITE_ROBOTS } from '@/lib/site-robots'
 import { mapStagedJob, type StagedJob } from '@/lib/job-listing'
 
 /**
  * The listing page's `robots` (generateMetadata) — teacher visibility plan item 18, owner decision 10 (applied 2026-10-20):
  * a LINKED job, an imported posting whose Apply button opens the original (job-listing.ts isLinkedJobReference), is live
  * but `noindex, follow`, beside the imported vehicle hire it follows (rental-places.ts isVehicleHireReference). An
- * employer's own job, and every other live listing, still carries no robots tag — it is indexed.
+ * employer's own job, and every other live listing, is indexed: it carries SITE_ROBOTS (since 2026-12-06 named here, not left
+ * undefined — an undefined `robots` drops the layout's large-image-preview default).
  */
 const row = vi.hoisted(() => ({ current: null as Record<string, unknown> | null }))
 vi.mock('./get-listing', () => ({
@@ -54,22 +56,22 @@ describe('the listing page\'s robots', () => {
   })
 
   it('an employer\'s OWN job post keeps no robots tag — it is indexed', async () => {
-    expect(await robotsOf({ affiliateUrl: null })).toBeUndefined()
-    expect(await robotsOf({ affiliateUrl: null }, 'vi')).toBeUndefined()
-    expect(await robotsOf({ affiliateUrl: null, subcategorySlug: 'hospitality', attributes: '{}' })).toBeUndefined()
+    expect(await robotsOf({ affiliateUrl: null })).toEqual(SITE_ROBOTS)
+    expect(await robotsOf({ affiliateUrl: null }, 'vi')).toEqual(SITE_ROBOTS)
+    expect(await robotsOf({ affiliateUrl: null, subcategorySlug: 'hospitality', attributes: '{}' })).toEqual(SITE_ROBOTS)
   })
 
   it('a link-out row that is not a JOB is not a linked job: a Wanted ad, an imported home and a shop item keep their indexing', async () => {
-    expect(await robotsOf({ listingType: 'wanted' })).toBeUndefined()
+    expect(await robotsOf({ listingType: 'wanted' })).toEqual(SITE_ROBOTS)
     const home = { listingType: 'rent', category: { name: 'Rentals', slug: 'rentals' }, subcategorySlug: 'apartment-rental', attributes: '{}', priceUnit: 'VND/month' }
-    expect(await robotsOf({ ...home, affiliateUrl: 'https://rever.vn/x' })).toBeUndefined()
-    expect(await robotsOf({ listingType: 'sell', category: { name: 'Electronics', slug: 'electronics' }, subcategorySlug: null, attributes: '{}', priceUnit: 'VND', affiliateUrl: 'https://tiki.vn/x' })).toBeUndefined()
+    expect(await robotsOf({ ...home, affiliateUrl: 'https://rever.vn/x' })).toEqual(SITE_ROBOTS)
+    expect(await robotsOf({ listingType: 'sell', category: { name: 'Electronics', slug: 'electronics' }, subcategorySlug: null, attributes: '{}', priceUnit: 'VND', affiliateUrl: 'https://tiki.vn/x' })).toEqual(SITE_ROBOTS)
   })
 
   it('⛔ the vehicle-hire precedent is unchanged: an imported car is noindex, a car a person posts is not', async () => {
     const car = { listingType: 'rent', category: { name: 'Rentals', slug: 'rentals' }, subcategorySlug: 'car-rental', attributes: '{}', priceUnit: 'VND/day' }
     expect(await robotsOf({ ...car, affiliateUrl: 'https://www.mioto.vn/car/vinfast-vf5-2026/KJJRTU' })).toEqual(NOINDEX)
-    expect(await robotsOf({ ...car, affiliateUrl: null })).toBeUndefined()
+    expect(await robotsOf({ ...car, affiliateUrl: null })).toEqual(SITE_ROBOTS)
   })
 
   it('a sold linked job is noindex too — the sold page answers first, as for every listing', async () => {
@@ -82,12 +84,12 @@ describe('the listing page\'s robots', () => {
     expect(await robotsOf({ ...room, externalId: 'goplus:123', description: goplus })).toEqual(NOINDEX)
     expect(await robotsOf({ ...room, externalId: 'goplus:123', description: goplus }, 'vi')).toEqual(NOINDEX)
     expect(await robotsOf({ ...room, externalId: 'goplus:123', description: 'x'.repeat(199) })).toEqual(NOINDEX)
-    expect(await robotsOf({ ...room, externalId: 'goplus:123', description: 'x'.repeat(200) })).toBeUndefined()
-    expect(await robotsOf({ ...room, externalId: null, description: 'Short post.' })).toBeUndefined()
-    expect(await robotsOf({ ...room, externalId: 'fb:999', description: 'Short post.' })).toBeUndefined()
+    expect(await robotsOf({ ...room, externalId: 'goplus:123', description: 'x'.repeat(200) })).toEqual(SITE_ROBOTS)
+    expect(await robotsOf({ ...room, externalId: null, description: 'Short post.' })).toEqual(SITE_ROBOTS)
+    expect(await robotsOf({ ...room, externalId: 'fb:999', description: 'Short post.' })).toEqual(SITE_ROBOTS)
     // Characters, not UTF-16 units, as Postgres length() counts them: 199 emoji (398 units) are thin, 200 are not.
     expect(await robotsOf({ ...room, externalId: 'goplus:1', description: '🏠'.repeat(199) })).toEqual(NOINDEX)
-    expect(await robotsOf({ ...room, externalId: 'goplus:1', description: '🏠'.repeat(200) })).toBeUndefined()
+    expect(await robotsOf({ ...room, externalId: 'goplus:1', description: '🏠'.repeat(200) })).toEqual(SITE_ROBOTS)
     // An empty externalId is an import, as the sitemap's SQL reads it (`IS NOT NULL`).
     expect(await robotsOf({ ...room, externalId: '', description: 'Short.' })).toEqual(NOINDEX)
   })
@@ -99,6 +101,6 @@ describe('a repeated import (src/lib/duplicate-import.ts)', () => {
     dup.current = true
     expect(await robotsOf(longImport)).toEqual(NOINDEX)
     dup.current = false
-    expect(await robotsOf(longImport)).toBeUndefined()
+    expect(await robotsOf(longImport)).toEqual(SITE_ROBOTS)
   })
 })

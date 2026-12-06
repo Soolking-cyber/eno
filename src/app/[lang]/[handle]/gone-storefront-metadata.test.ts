@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { SITE_ROBOTS } from '@/lib/site-robots'
 import type { Metadata } from 'next'
 
 /**
@@ -86,7 +87,7 @@ describe('eno.vn/<handle> generateMetadata', () => {
     h.loaded = { id: 'seller-1', _count: { listings: 4 } }
     const m = await meta(handlePage, 'supersports')
     expect(String(m.title)).toContain('SuperSports')
-    expect(m.robots).toBeUndefined()
+    expect(m.robots).toEqual(SITE_ROBOTS)
   })
 
   // ⛔ A TEACHER-ONLY STOREFRONT CARRIES ITS PROFILE'S SEARCH VERDICT (owner decisions 7 and 14, 2026-10-20): the route
@@ -116,7 +117,7 @@ describe('<handle>.eno.vn (/s/<handle>) generateMetadata', () => {
     h.loaded = { id: 'seller-1', _count: { listings: 4 } }
     const m = await meta(subdomainPage, 'supersports')
     expect(String(m.title)).toContain('SuperSports')
-    expect(m.robots).toBeUndefined()
+    expect(m.robots).toEqual(SITE_ROBOTS)
   })
 
   it('asks the teacher-storefront rule with the seller and its own count — and uses its answer', async () => {

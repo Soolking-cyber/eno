@@ -1,5 +1,6 @@
 import { SITE_NAME } from '@/lib/edition'
 import { shopTitle } from '@/lib/meta-description'
+import { SITE_ROBOTS } from '@/lib/site-robots'
 import type { Metadata } from 'next'
 import { cache } from 'react'
 import { notFound, redirect } from 'next/navigation'
@@ -108,8 +109,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // crop keeps only the middle 45% of that artwork — a sliver of the creative, words cut mid-line.
       ...pageShare({ title: shopTitle(seller.name, SITE_NAME, lang), description, url: canonical }),
       // ⛔ A teacher-only storefront carries its profile's search verdict (src/lib/teachers/search-index.ts); the
-      // cache()d loadSeller above (non-null here) holds the shop's own live count. Undefined for every other shop.
-      robots: await storefrontTeacherRobots(seller.id, (await loadSeller(seller.id))?._count.listings ?? 0),
+      // cache()d loadSeller above (non-null here) holds the shop's own live count. Every other shop gets SITE_ROBOTS.
+      robots: (await storefrontTeacherRobots(seller.id, (await loadSeller(seller.id))?._count.listings ?? 0)) ?? SITE_ROBOTS, // never undefined: that drops the layout's SITE_ROBOTS
     }
   }
   return {

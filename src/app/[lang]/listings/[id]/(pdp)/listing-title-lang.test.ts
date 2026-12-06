@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { SITE_ROBOTS } from '@/lib/site-robots'
 
 /**
  * SEO wave B, V2b (copy sheet CS-3 V2b-1…5, approved by the owner 2026-10-01): the listing page's
@@ -192,14 +193,14 @@ describe('a teacher profile\'s <title>', () => {
  */
 describe('a teacher profile\'s robots tag', () => {
   it('30 words of About: indexable (no robots override)', async () => {
-    expect((await tmeta('en')).robots).toBeUndefined()
+    expect((await tmeta('en')).robots).toEqual(SITE_ROBOTS)
   })
   it('29 words and no video: noindex, follow', async () => {
     expect((await tmeta('en', { bio: Array.from({ length: 29 }, () => 'w').join(' ') })).robots).toEqual({ index: false, follow: true })
   })
   it('an intro video the page plays lifts it — the profile\'s or the listing\'s; a private one does not', async () => {
-    expect((await tmeta('en', { bio: '', videoUrl: 'https://x/v.mp4' })).robots).toBeUndefined()
-    expect((await tmeta('en', { bio: '' }, { video: 'https://x/l.mp4' })).robots).toBeUndefined()
+    expect((await tmeta('en', { bio: '', videoUrl: 'https://x/v.mp4' })).robots).toEqual(SITE_ROBOTS)
+    expect((await tmeta('en', { bio: '' }, { video: 'https://x/l.mp4' })).robots).toEqual(SITE_ROBOTS)
     expect((await tmeta('en', { bio: '', videoUrl: 'https://x/v.mp4', videoOnRequest: true })).robots).toEqual({ index: false, follow: true })
   })
   it('⛔ a masked name, or the teacher\'s own switch: noindex, follow — whatever else the profile holds', async () => {
@@ -208,7 +209,7 @@ describe('a teacher profile\'s robots tag', () => {
   })
   it('a listing that is not a teacher never reads a profile row, and keeps its own rule', async () => {
     teacher.reads = []
-    expect((await meta('en')).robots).toBeUndefined()
+    expect((await meta('en')).robots).toEqual(SITE_ROBOTS)
     expect(teacher.reads).toEqual([])
     await tmeta('en')
     expect(teacher.reads).toEqual(['L1'])

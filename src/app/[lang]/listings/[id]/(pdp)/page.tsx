@@ -1,5 +1,6 @@
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { localizedHref } from '@/lib/lang-pinned'
+import { SITE_ROBOTS } from '@/lib/site-robots'
 import { PdpBackButton } from '@/components/marketplace/pdp-back-button'
 import { PdpActionBar } from '@/components/marketplace/pdp-action-bar'
 import { categoryBrowsePath } from '@/lib/retired-categories'
@@ -381,14 +382,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // ⚠️ A change here reaches every page with the deploy that ships it: the ISR cache is keyed by BUILD_ID
     // (cache-handler.cjs), so each page's first request after a deploy renders anew, and the deploy's own `eno-html` tag
     // purge (infra/vn-node/eno-deploy.sh) drops the edge copy — nothing to purge by hand, unless it ran --skip-purge.
+    // ⛔ SITE_ROBOTS, NEVER `undefined`, for an indexed listing: a page's `robots` key set to undefined REPLACES the root
+    // layout's SITE_ROBOTS with nothing (measured on eno.vn after 461b3ce5: a live listing carried no robots meta at all), so
+    // the large image preview has to be named here.
     robots: listing.verified && listing.status === 'active'
-      ? (teacherSearch ? teacherRobots(teacherSearch)
+      ? (teacherSearch ? (teacherRobots(teacherSearch) ?? SITE_ROBOTS)
         : isVehicleHireReference({ affiliateUrl: listing.affiliateUrl, subcategorySlug: listing.subcategorySlug, categorySlug: listing.category.slug })
           || isLinkedJobReference({ affiliateUrl: listing.affiliateUrl, listingType: listing.listingType })
           || isThinImport(listing)
           || duplicateImport
           ? { index: false, follow: true }
-          : undefined)
+          : SITE_ROBOTS)
       : { index: false, follow: true },
     alternates: {
       canonical: `${hostUrl}/listings/${id}`,
