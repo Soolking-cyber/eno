@@ -1,0 +1,328 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "With a shared load, your goods travel in a container alongside other people's and you pay for the cubic metres you use. With a full container, you pay one price for the whole container, however much of it you fill.",
+        "vi": "Khi gửi hàng ghép, đồ của bạn đi chung container với hàng của người khác và bạn trả theo số khối sử dụng. Khi thuê nguyên container, bạn trả một giá cho cả container, dù chất đầy hay không."
+      },
+      "q": {
+        "en": "What is the difference between a shared load and a full container?",
+        "vi": "Gửi hàng ghép và thuê nguyên container khác nhau thế nào?"
+      }
+    },
+    {
+      "a": {
+        "en": "Shipping companies usually survey your home and give a volume in their quote. You can also measure each packed box and item, multiply length by width by height in metres, and add them up.",
+        "vi": "Các công ty vận chuyển thường khảo sát nhà và ghi số khối trong báo giá. Bạn cũng có thể đo từng thùng, từng món đã đóng gói, nhân dài, rộng, cao theo mét rồi cộng lại."
+      },
+      "q": {
+        "en": "How do I know how many cubic metres my goods take up?",
+        "vi": "Làm sao biết đồ đạc của tôi chiếm bao nhiêu khối?"
+      }
+    },
+    {
+      "a": {
+        "en": "It is the volume at which both options cost the same with your quotes. If your goods take up more than that, a full container costs less; if they take up less, a shared load costs less.",
+        "vi": "Đó là số khối mà hai cách có chi phí bằng nhau theo báo giá của bạn. Nếu đồ đạc nhiều hơn mức đó, thuê nguyên container rẻ hơn; nếu ít hơn, gửi ghép rẻ hơn."
+      },
+      "q": {
+        "en": "What does the break-even volume mean?",
+        "vi": "Số khối hòa vốn có nghĩa là gì?"
+      }
+    },
+    {
+      "a": {
+        "en": "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.",
+        "vi": "Không. Công cụ chạy trên trình duyệt của bạn, và những gì bạn nhập không được lưu hay gửi đi đâu."
+      },
+      "q": {
+        "en": "Is anything I type stored?",
+        "vi": "Những gì tôi nhập có được lưu không?"
+      }
+    }
+  ],
+  "slug": "shared-or-full-container-shipping-calculator",
+  "intro": {
+    "en": "A shared load costs the price per cubic metre times your volume plus its fixed fees, a full container costs one price plus its fixed fees, and a full container becomes cheaper above the volume where the two are equal. Enter the figures from your shipping quotes and see both costs side by side.",
+    "vi": "Gửi hàng ghép tốn đơn giá mỗi khối nhân với số khối hàng cộng các phí cố định, thuê nguyên container tốn một giá trọn gói cộng các phí cố định, và nguyên container bắt đầu rẻ hơn khi số khối vượt mức mà hai cách bằng nhau. Nhập các con số trong báo giá vận chuyển của bạn để xem hai mức chi phí cạnh nhau."
+  },
+  "notes": [
+    {
+      "text": {
+        "en": "At this volume a full container costs less than a shared load.",
+        "vi": "Với số khối này, thuê nguyên container rẻ hơn gửi hàng ghép."
+      },
+      "when": "sharedCost > fullCost"
+    },
+    {
+      "text": {
+        "en": "At this volume a shared load costs the same as or less than a full container.",
+        "vi": "Với số khối này, gửi hàng ghép bằng hoặc rẻ hơn thuê nguyên container."
+      },
+      "when": "sharedCost <= fullCost"
+    },
+    {
+      "text": {
+        "en": "Your volume is more than the usable space in one container, so the full container cost shown is for one container only.",
+        "vi": "Số khối của bạn vượt dung tích một container, nên chi phí nguyên container ở đây chỉ tính cho một container."
+      },
+      "when": "containerCapacity > 0 and volume > containerCapacity"
+    },
+    {
+      "text": {
+        "en": "With no price per cubic metre, the break-even volume cannot be worked out and shows 0.",
+        "vi": "Khi đơn giá mỗi khối bằng 0, không tính được số khối hòa vốn nên kết quả hiện 0."
+      },
+      "when": "sharedRate == 0"
+    },
+    {
+      "text": {
+        "en": "The break-even volume is more than fits in the container, so a shared load costs less for any volume that fits.",
+        "vi": "Số khối hòa vốn lớn hơn dung tích container, nên với mọi khối lượng vừa container, gửi ghép đều rẻ hơn."
+      },
+      "when": "sharedRate > 0 and containerCapacity > 0 and breakEven > containerCapacity"
+    }
+  ],
+  "tests": [
+    {
+      "expect": {
+        "fullCost": 68000000,
+        "breakEven": 21,
+        "spaceUsed": 53.6,
+        "difference": -18000000,
+        "sharedCost": 50000000
+      },
+      "inputs": {
+        "volume": 15,
+        "sharedFees": 5000000,
+        "sharedRate": 3000000,
+        "containerFees": 8000000,
+        "containerPrice": 60000000,
+        "containerCapacity": 28
+      }
+    },
+    {
+      "expect": {
+        "fullCost": 80000000,
+        "breakEven": 21.71,
+        "spaceUsed": 51.7,
+        "difference": 29000000,
+        "sharedCost": 109000000
+      },
+      "inputs": {
+        "volume": 30,
+        "sharedFees": 4000000,
+        "sharedRate": 3500000,
+        "containerFees": 10000000,
+        "containerPrice": 70000000,
+        "containerCapacity": 58
+      }
+    },
+    {
+      "expect": {
+        "fullCost": 55000000,
+        "breakEven": 0,
+        "spaceUsed": 0,
+        "difference": -53000000,
+        "sharedCost": 2000000
+      },
+      "inputs": {
+        "volume": 10,
+        "sharedFees": 2000000,
+        "sharedRate": 0,
+        "containerFees": 5000000,
+        "containerPrice": 50000000,
+        "containerCapacity": 0
+      }
+    },
+    {
+      "expect": {
+        "fullCost": 55000000,
+        "breakEven": 0,
+        "spaceUsed": 17.9,
+        "difference": 20000000,
+        "sharedCost": 75000000
+      },
+      "inputs": {
+        "volume": 5,
+        "sharedFees": 70000000,
+        "sharedRate": 1000000,
+        "containerFees": 5000000,
+        "containerPrice": 50000000,
+        "containerCapacity": 28
+      }
+    }
+  ],
+  "title": {
+    "en": "Shared or full container shipping calculator",
+    "vi": "Tính phí gửi hàng ghép hay thuê nguyên container"
+  },
+  "inputs": [
+    {
+      "id": "volume",
+      "max": 200,
+      "min": 0,
+      "help": {
+        "en": "The cubic metres in your survey or quote, packed.",
+        "vi": "Số khối ghi trong biên bản khảo sát hoặc báo giá, sau khi đóng gói."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Volume of your goods (m³)",
+        "vi": "Thể tích đồ đạc (m³)"
+      },
+      "default": 15
+    },
+    {
+      "id": "sharedRate",
+      "max": 1000000000,
+      "min": 0,
+      "help": {
+        "en": "The price per cubic metre quoted for a shared load.",
+        "vi": "Đơn giá mỗi khối trong báo giá gửi hàng ghép."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Shared load price per m³",
+        "vi": "Đơn giá hàng ghép mỗi m³"
+      },
+      "default": 3000000
+    },
+    {
+      "id": "sharedFees",
+      "max": 10000000000,
+      "min": 0,
+      "help": {
+        "en": "Packing, paperwork, handling and delivery charged once, added up.",
+        "vi": "Đóng gói, chứng từ, bốc dỡ và giao hàng tính một lần, cộng lại."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Shared load fixed fees",
+        "vi": "Phí cố định của hàng ghép"
+      },
+      "default": 5000000
+    },
+    {
+      "id": "containerPrice",
+      "max": 100000000000,
+      "min": 0,
+      "help": {
+        "en": "The price quoted for the whole container.",
+        "vi": "Giá trong báo giá cho cả container."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Full container price",
+        "vi": "Giá thuê nguyên container"
+      },
+      "default": 60000000
+    },
+    {
+      "id": "containerFees",
+      "max": 10000000000,
+      "min": 0,
+      "help": {
+        "en": "Packing, paperwork, handling and delivery for the full container, added up.",
+        "vi": "Đóng gói, chứng từ, bốc dỡ và giao hàng cho nguyên container, cộng lại."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Full container fixed fees",
+        "vi": "Phí cố định của nguyên container"
+      },
+      "default": 8000000
+    },
+    {
+      "id": "containerCapacity",
+      "max": 200,
+      "min": 0,
+      "help": {
+        "en": "The cubic metres the quote says fit in the container.",
+        "vi": "Số khối mà báo giá cho biết container chứa được."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Usable space in the container (m³)",
+        "vi": "Dung tích sử dụng của container (m³)"
+      },
+      "default": 28
+    }
+  ],
+  "example": {
+    "inputs": {
+      "volume": 15,
+      "sharedFees": 5000000,
+      "sharedRate": 3000000,
+      "containerFees": 8000000,
+      "containerPrice": 60000000,
+      "containerCapacity": 28
+    }
+  },
+  "outputs": [
+    {
+      "id": "sharedCost",
+      "label": {
+        "en": "Shared load cost",
+        "vi": "Chi phí gửi hàng ghép"
+      },
+      "format": "money",
+      "formula": "sharedRate * volume + sharedFees"
+    },
+    {
+      "id": "fullCost",
+      "label": {
+        "en": "Full container cost",
+        "vi": "Chi phí nguyên container"
+      },
+      "format": "money",
+      "formula": "containerPrice + containerFees"
+    },
+    {
+      "id": "difference",
+      "label": {
+        "en": "Shared load minus full container",
+        "vi": "Hàng ghép trừ nguyên container"
+      },
+      "format": "money",
+      "formula": "sharedCost - fullCost"
+    },
+    {
+      "id": "breakEven",
+      "label": {
+        "en": "Volume where a full container is cheaper (m³)",
+        "vi": "Số khối từ đó nguyên container rẻ hơn (m³)"
+      },
+      "format": "number",
+      "formula": "if(sharedRate > 0, round(max(0, (fullCost - sharedFees) / sharedRate), 2), 0)"
+    },
+    {
+      "id": "spaceUsed",
+      "label": {
+        "en": "Container space used",
+        "vi": "Tỷ lệ chiếm chỗ trong container"
+      },
+      "format": "percent",
+      "formula": "if(containerCapacity > 0, round(volume / containerCapacity * 100, 1), 0)"
+    }
+  ],
+  "related": [
+    "/selling-up-before-you-leave-vietnam",
+    "/c/furniture-appliances",
+    "/furnishing-a-home-in-vietnam",
+    "/tools"
+  ],
+  "version": 1,
+  "howItWorks": {
+    "en": "The shared load cost is the price per cubic metre multiplied by the volume of your goods, plus the fixed fees for a shared load, such as packing, paperwork and handling at each end.\n\nThe full container cost is the container price plus its own fixed fees. It assumes everything fits into one container.\n\nThe break-even volume is the full container cost minus the shared load fees, divided by the price per cubic metre. Above that volume a full container costs less; below it a shared load costs less.\n\nThe space used compares your volume with the usable space of the container you were quoted.",
+    "vi": "Chi phí hàng ghép bằng đơn giá mỗi khối nhân với số khối đồ đạc, cộng các phí cố định của hàng ghép như đóng gói, chứng từ và bốc dỡ ở hai đầu.\n\nChi phí nguyên container bằng giá container cộng các phí cố định riêng của nó. Công cụ giả định toàn bộ đồ đạc vừa trong một container.\n\nSố khối hòa vốn bằng chi phí nguyên container trừ phí cố định của hàng ghép, rồi chia cho đơn giá mỗi khối. Trên mức đó, thuê nguyên container rẻ hơn; dưới mức đó, gửi ghép rẻ hơn.\n\nTỷ lệ chiếm chỗ so sánh số khối của bạn với dung tích sử dụng được của loại container trong báo giá."
+  },
+  "description": {
+    "en": "Compare the cost of shipping household goods as a shared load or in a full container, and find the volume where a full container becomes cheaper.",
+    "vi": "So sánh chi phí gửi đồ đạc gia đình theo hàng ghép hay thuê nguyên container, và tìm số khối mà từ đó thuê nguyên container rẻ hơn."
+  },
+  "limitations": {
+    "en": "It assumes one container; if your goods need two, the full container cost is too low.\nShared loads often have a minimum charge, which this tool does not apply.\nDuties, taxes and insurance at the destination are not included unless you add them to the fees.\nTransit time and how goods are handled differ between the two options and are not priced here.",
+    "vi": "Công cụ giả định chỉ dùng một container; nếu cần hai container thì chi phí nguyên container bị tính thiếu.\nHàng ghép thường có mức phí tối thiểu, công cụ không áp dụng mức này.\nThuế, phí hải quan và bảo hiểm ở nơi đến không được tính, trừ khi bạn cộng vào phí cố định.\nThời gian vận chuyển và cách xử lý hàng khác nhau giữa hai cách, nhưng không được quy ra tiền ở đây."
+  }
+}

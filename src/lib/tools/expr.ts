@@ -265,6 +265,14 @@ export function roundTo(x: number, digits = 0): number {
   return r === 0 ? 0 : x < 0 ? -r : r
 }
 
+/**
+ * A whole number that binary arithmetic missed by a hair, made whole again before floor or ceil (gate, 2026-12-06: 3 rooms × 2.1 m³ is
+ * 6.300000000000001, and ceil(6.300000000000001 / 6.3) said 2 truck trips for one full load). Within 16 machine epsilons of its size,
+ * which is rounding error and nothing a person typed: 1.0000000000000002 is 1, while 1.000001, and 1,500,000,000.7 đồng, keep
+ * their floor and ceil (a tolerance of 1e-9 × the size rounded billions wrong: gate, same day).
+ */
+const whole = (x: number): number => { const r = Math.round(x); return Math.abs(x - r) <= 16 * Number.EPSILON * Math.max(1, Math.abs(x)) ? r : x }
+
 const sound = (v: number): number | null => (Number.isFinite(v) && Math.abs(v) <= MAX_MAGNITUDE ? (v === 0 ? 0 : v) : null)
 
 /**
@@ -319,8 +327,8 @@ export function evaluate(node: Node, values: Readonly<Record<string, Value>>): V
           case 'min': return Math.min(...xs)
           case 'max': return Math.max(...xs)
           case 'round': return sound(roundTo(xs[0], n.args[1] ? digitsOf(n.args[1]) ?? 0 : 0))
-          case 'floor': return sound(Math.floor(xs[0]))
-          case 'ceil': return sound(Math.ceil(xs[0]))
+          case 'floor': return sound(Math.floor(whole(xs[0])))
+          case 'ceil': return sound(Math.ceil(whole(xs[0])))
           case 'abs': return sound(Math.abs(xs[0]))
         }
       }

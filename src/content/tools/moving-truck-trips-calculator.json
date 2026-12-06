@@ -1,0 +1,293 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "Measure the large items, such as the bed, wardrobe, sofa and fridge, multiply length by width by height for each, and add an allowance for boxes. Divide the total across your rooms to get an average per room.",
+        "vi": "Đo các món lớn như giường, tủ quần áo, sofa và tủ lạnh, nhân dài với rộng với cao cho từng món, rồi cộng thêm phần thùng carton. Chia tổng cho số phòng để có mức trung bình mỗi phòng."
+      },
+      "q": {
+        "en": "How do I estimate the cubic metres in a room?",
+        "vi": "Làm sao ước tính số mét khối đồ trong một phòng?"
+      }
+    },
+    {
+      "a": {
+        "en": "A truck that leaves part full still costs a full trip, so 3.2 loads means 4 trips. The calculator always rounds up to the next whole trip.",
+        "vi": "Xe chở chưa đầy vẫn phải trả tiền cả chuyến, nên 3,2 lượt xe nghĩa là 4 chuyến. Công cụ luôn làm tròn lên chuyến nguyên kế tiếp."
+      },
+      "q": {
+        "en": "Why are the trips rounded up?",
+        "vi": "Vì sao số chuyến được làm tròn lên?"
+      }
+    },
+    {
+      "a": {
+        "en": "Ask the mover for the inside length, width and height of the cargo box and multiply them. A box 3.1 m long, 1.6 m wide and 1.6 m high holds about 7.9 cubic metres.",
+        "vi": "Hỏi bên vận chuyển chiều dài, rộng và cao bên trong thùng xe rồi nhân lại. Thùng dài 3,1 m, rộng 1,6 m, cao 1,6 m chứa khoảng 7,9 mét khối."
+      },
+      "q": {
+        "en": "How do I find a truck's cargo volume?",
+        "vi": "Làm sao biết thể tích thùng xe?"
+      }
+    },
+    {
+      "a": {
+        "en": "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.",
+        "vi": "Không. Công cụ chạy trên trình duyệt của bạn, và những gì bạn nhập không được lưu hay gửi đi đâu."
+      },
+      "q": {
+        "en": "Is anything I type stored?",
+        "vi": "Những gì tôi nhập có được lưu không?"
+      }
+    }
+  ],
+  "slug": "moving-truck-trips-calculator",
+  "intro": {
+    "en": "The number of trips is the number of rooms times the cubic metres per room, divided by the space you can fill on one truck and rounded up, and the total price is the trips times the price per trip. Enter your rooms, the truck's cargo volume and the price the mover quotes, and see the trips, the total and the cost per cubic metre.",
+    "vi": "Số chuyến bằng số phòng nhân số mét khối đồ mỗi phòng, chia cho thể tích chất được trên một xe rồi làm tròn lên, còn tổng tiền bằng số chuyến nhân giá mỗi chuyến. Nhập số phòng, thể tích thùng xe và giá bên vận chuyển báo, rồi xem số chuyến, tổng tiền và chi phí cho mỗi mét khối."
+  },
+  "notes": [
+    {
+      "text": {
+        "en": "With no belongings entered, no trips are needed.",
+        "vi": "Chưa nhập lượng đồ đạc nên không cần chuyến nào."
+      },
+      "when": "totalVolume == 0"
+    },
+    {
+      "text": {
+        "en": "The belongings do not fit in one load, so the truck makes more than one trip or more trucks are needed.",
+        "vi": "Đồ đạc không vừa một lượt xe, nên xe phải chạy nhiều chuyến hoặc cần thêm xe."
+      },
+      "when": "trips > 1"
+    },
+    {
+      "text": {
+        "en": "At 100% every cubic metre of the cargo box is counted as filled, with no gaps between items.",
+        "vi": "Ở mức 100%, toàn bộ thể tích thùng xe được tính là chất đầy, không có khoảng trống giữa các món đồ."
+      },
+      "when": "fillPercent == 100"
+    }
+  ],
+  "tests": [
+    {
+      "expect": {
+        "trips": 4,
+        "costPerM3": 133333.33,
+        "totalPrice": 3200000,
+        "totalVolume": 24,
+        "volumePerTrip": 6.4
+      },
+      "inputs": {
+        "rooms": 3,
+        "m3PerRoom": 8,
+        "fillPercent": 80,
+        "truckVolume": 8,
+        "pricePerTrip": 800000
+      }
+    },
+    {
+      "expect": {
+        "trips": 0,
+        "costPerM3": 0,
+        "totalPrice": 0,
+        "totalVolume": 0
+      },
+      "inputs": {
+        "rooms": 1,
+        "m3PerRoom": 0,
+        "fillPercent": 80,
+        "truckVolume": 8,
+        "pricePerTrip": 800000
+      }
+    },
+    {
+      "expect": {
+        "trips": 1,
+        "costPerM3": 100000,
+        "totalPrice": 1000000,
+        "totalVolume": 10,
+        "volumePerTrip": 10
+      },
+      "inputs": {
+        "rooms": 2,
+        "m3PerRoom": 5,
+        "fillPercent": 100,
+        "truckVolume": 10,
+        "pricePerTrip": 1000000
+      }
+    },
+    {
+      "expect": {
+        "trips": 7,
+        "costPerM3": 210000,
+        "totalPrice": 10500000,
+        "totalVolume": 50,
+        "volumePerTrip": 7.5
+      },
+      "inputs": {
+        "rooms": 5,
+        "m3PerRoom": 10,
+        "fillPercent": 50,
+        "truckVolume": 15,
+        "pricePerTrip": 1500000
+      }
+    }
+  ],
+  "title": {
+    "en": "Moving truck trips calculator",
+    "vi": "Tính số chuyến xe chuyển nhà"
+  },
+  "inputs": [
+    {
+      "id": "rooms",
+      "max": 20,
+      "min": 1,
+      "help": {
+        "en": "Rooms with things to move, including the kitchen and living room.",
+        "vi": "Các phòng có đồ cần chuyển, tính cả bếp và phòng khách."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Number of rooms",
+        "vi": "Số phòng"
+      },
+      "default": 3
+    },
+    {
+      "id": "m3PerRoom",
+      "max": 50,
+      "min": 0,
+      "help": {
+        "en": "Your estimate of the volume of belongings in an average room.",
+        "vi": "Ước tính thể tích đồ đạc trong một phòng trung bình."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Cubic metres per room",
+        "vi": "Số mét khối đồ mỗi phòng"
+      },
+      "default": 8
+    },
+    {
+      "id": "truckVolume",
+      "max": 100,
+      "min": 1,
+      "help": {
+        "en": "Length times width times height of the cargo box, as the mover states it.",
+        "vi": "Dài nhân rộng nhân cao của thùng xe, theo thông tin bên vận chuyển."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Truck cargo volume in m³",
+        "vi": "Thể tích thùng xe (m³)"
+      },
+      "default": 8
+    },
+    {
+      "id": "fillPercent",
+      "max": 100,
+      "min": 10,
+      "help": {
+        "en": "How much of the cargo space you expect to use on each trip.",
+        "vi": "Phần thể tích thùng xe bạn dự kiến dùng được mỗi chuyến."
+      },
+      "kind": "percent",
+      "label": {
+        "en": "Share of the truck filled",
+        "vi": "Tỷ lệ chất đầy thùng xe"
+      },
+      "default": 80
+    },
+    {
+      "id": "pricePerTrip",
+      "max": 1000000000,
+      "min": 0,
+      "help": {
+        "en": "The price the mover quotes for one trip, in đồng.",
+        "vi": "Giá bên vận chuyển báo cho một chuyến, tính bằng đồng."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Price per trip",
+        "vi": "Giá mỗi chuyến"
+      },
+      "default": 800000
+    }
+  ],
+  "example": {
+    "inputs": {
+      "rooms": 3,
+      "m3PerRoom": 8,
+      "fillPercent": 80,
+      "truckVolume": 8,
+      "pricePerTrip": 800000
+    }
+  },
+  "outputs": [
+    {
+      "id": "totalVolume",
+      "label": {
+        "en": "Volume of belongings in m³",
+        "vi": "Thể tích đồ đạc (m³)"
+      },
+      "format": "number",
+      "formula": "rooms * m3PerRoom"
+    },
+    {
+      "id": "volumePerTrip",
+      "label": {
+        "en": "Volume carried per trip in m³",
+        "vi": "Thể tích chở mỗi chuyến (m³)"
+      },
+      "format": "number",
+      "formula": "truckVolume * fillPercent / 100"
+    },
+    {
+      "id": "trips",
+      "label": {
+        "en": "Truck trips needed",
+        "vi": "Số chuyến xe cần"
+      },
+      "format": "number",
+      "formula": "ceil(totalVolume / volumePerTrip)"
+    },
+    {
+      "id": "totalPrice",
+      "label": {
+        "en": "Total price of all trips",
+        "vi": "Tổng tiền tất cả các chuyến"
+      },
+      "format": "money",
+      "formula": "trips * pricePerTrip"
+    },
+    {
+      "id": "costPerM3",
+      "label": {
+        "en": "Cost per cubic metre",
+        "vi": "Chi phí mỗi mét khối"
+      },
+      "format": "money",
+      "formula": "if(totalVolume > 0, totalPrice / totalVolume, 0)"
+    }
+  ],
+  "related": [
+    "/move-in-cost-calculator",
+    "/c/vehicles",
+    "/furnishing-a-home-in-vietnam",
+    "/selling-up-before-you-leave-vietnam"
+  ],
+  "version": 1,
+  "howItWorks": {
+    "en": "First the volume of your belongings is the number of rooms times the cubic metres of things in each room.\n\nThe space used on each trip is the truck's cargo volume times the share you expect to fill. Furniture, boxes and appliances leave gaps, so this share lets you allow for space that cannot be used.\n\nThe trips are the volume of your belongings divided by the space used on each trip, rounded up to a whole trip, because a part-full truck still costs a full trip. The total price is the trips times the price per trip, and the cost per cubic metre is the total price divided by the volume of your belongings.",
+    "vi": "Trước hết, thể tích đồ đạc bằng số phòng nhân số mét khối đồ trong mỗi phòng.\n\nThể tích dùng được mỗi chuyến bằng thể tích thùng xe nhân tỷ lệ bạn dự kiến chất đầy. Bàn ghế, thùng carton và đồ điện tử luôn để lại khoảng trống, nên tỷ lệ này giúp trừ đi phần không dùng được.\n\nSố chuyến bằng thể tích đồ đạc chia cho thể tích dùng được mỗi chuyến, làm tròn lên thành chuyến nguyên, vì xe chở chưa đầy vẫn tính tiền cả chuyến. Tổng tiền bằng số chuyến nhân giá mỗi chuyến, còn chi phí mỗi mét khối bằng tổng tiền chia cho thể tích đồ đạc."
+  },
+  "description": {
+    "en": "Work out how many truck trips your house move needs from the rooms and the truck size, and what all the trips cost together.",
+    "vi": "Tính số chuyến xe tải cần cho lần chuyển nhà theo số phòng và cỡ thùng xe, cùng tổng chi phí của tất cả các chuyến."
+  },
+  "limitations": {
+    "en": "It treats every room as holding the same volume: use an average across your rooms.\nIt ignores long or heavy items that need a bigger truck whatever the volume.\nIt adds no extra fees for stairs, packing, waiting time or distance.\nThe price per trip is whatever you type: quotes vary between movers.",
+    "vi": "Công cụ coi mọi phòng có lượng đồ như nhau: hãy dùng mức trung bình của các phòng.\nCông cụ không tính đến đồ dài hoặc nặng cần xe lớn hơn, bất kể thể tích.\nCông cụ không cộng phí leo cầu thang, đóng gói, chờ đợi hay quãng đường.\nGiá mỗi chuyến là số bạn nhập: mỗi bên vận chuyển báo giá khác nhau."
+  }
+}

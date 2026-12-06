@@ -22,5 +22,7 @@ export const TOOLS: readonly ToolEntry[] = [
   { slug: 'used-item-asking-price-calculator', published: '2026-12-03', reviewed: '2026-12-02', reviewedDigest: 'fbeae15efd50d0ea' },
   { slug: 'air-conditioner-running-cost-calculator', published: '2026-12-03', reviewed: '2026-12-02', reviewedDigest: '581c9b8fdb6fe2c5' },
   { slug: 'fuel-cost-per-month-calculator', published: '2026-12-03', reviewed: '2026-12-02', reviewedDigest: '4b5c0b85dae11516' },
+  { slug: 'moving-truck-trips-calculator', published: '2026-12-06', reviewed: '2026-12-06', reviewedDigest: 'af062c24427791d9' },
+  { slug: 'shared-or-full-container-shipping-calculator', published: '2026-12-06', reviewed: '2026-12-06', reviewedDigest: 'caa95c573ef58ec1' },
   // </generated-tools>
 ]

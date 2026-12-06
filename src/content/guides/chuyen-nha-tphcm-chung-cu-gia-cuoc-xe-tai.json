@@ -1,0 +1,434 @@
+{
+  "slug": "chuyen-nha-tphcm-chung-cu-gia-cuoc-xe-tai",
+  "title": "Chuyển nhà ở TP HCM: người nước ngoài cần biết gì",
+  "description": "Chuyển nhà ở TP HCM: thông báo theo Luật Nhà ở 2023, bảng giá đơn vị chuyển nhà, quy định giờ xe tải đề xuất, nội quy tòa nhà và chuyển internet FPT.",
+  "h1": "Chuyển nhà ở TP HCM: thông báo, đơn vị chuyển nhà, tòa nhà và hóa đơn",
+  "eyebrow": "Sống ở Sài Gòn",
+  "intro": "Để chuyển nhà ở TP HCM, hãy báo trước cho chủ nhà ít nhất 30 ngày, trừ khi hợp đồng thuê có quy định khác; đặt đơn vị chuyển nhà hoặc xe tải; đăng ký với cả hai tòa nhà; và chuyển internet cùng điện. Đơn vị chuyển nhà tính giá theo từng công việc dựa trên kích thước xe, quãng đường, số người bốc xếp và điều kiện tiếp cận, nên hãy yêu cầu báo giá bằng văn bản. Từ ngày 1 tháng 7 năm 2025, địa chỉ hành chính chính thức dùng tên phường mới, vì vậy hãy cung cấp cho đơn vị chuyển nhà cả địa chỉ mới lẫn tên quận cũ.",
+  "keyPoints": [
+    "Theo Điều 172 Luật Nhà ở 2023, bên chấm dứt hợp đồng thuê sớm phải báo trước cho bên kia ít nhất **30 ngày báo trước** trừ khi hợp đồng có quy định khác. Người thuê chỉ được tự chấm dứt hợp đồng trong 3 trường hợp.",
+    "Theo mức giá thông thường của Saigon Moving tính đến tháng 11 năm 2026, từ bảng giá của họ trên eno.vn, gói chuyển nhỏ nhất có giá {{vnd:1250000}}: xe van 800 kg cho 10 km đầu cộng bốc xếp ở cả hai đầu.",
+    "Dự thảo của thành phố được Tuoi Tre đưa tin ngày 28 tháng 8 năm 2026 sẽ cấm xe tải và xe chuyên dùng chở trên 1 tấn vào khu vực hạn chế nội thành từ 6:00 đến 22:00. Dự thảo chưa có hiệu lực, vì vậy hãy hỏi đơn vị chuyển nhà họ sẽ áp dụng khung giờ nào.",
+    "Mỗi tòa chung cư có quy định riêng về chuyển nhà. Hãy đăng ký việc chuyển nhà với ban quản lý ở **cả hai** đầu và đặt trước thang máy.",
+    "FPT chỉ chuyển dịch vụ internet đến địa chỉ trong cùng tỉnh hoặc thành phố. Phí phụ thuộc vào chi nhánh và thời gian bạn đã sử dụng dịch vụ."
+  ],
+  "sections": [
+    {
+      "id": "how-does-house-moving-work-in-hcm",
+      "title": "Việc chuyển nhà ở TP HCM diễn ra thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Việc chuyển nhà ở TP HCM gồm 5 phần: thông báo, báo giá, thủ tục tòa nhà, ngày chuyển và bàn giao. Hầu hết vấn đề phát sinh từ các bước trước khi xe tải đến. Ví dụ như bỏ lỡ hạn thông báo, tòa nhà không cho xe tải bốc hàng vào buổi trưa, hoặc báo giá không tính tiền thang bộ."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đọc hợp đồng thuê và thông báo",
+              "text": "Tìm các điều khoản về thông báo và chấm dứt sớm. Sau đó, hãy thông báo ít nhất 30 ngày trước, trừ khi hợp đồng thuê có quy định khác (xem phần tiếp theo). Gửi thông báo bằng văn bản để có bằng chứng. Thống nhất ngày bàn giao trong cùng tin nhắn đó."
+            },
+            {
+              "title": "Lấy 2 hoặc 3 báo giá bằng văn bản",
+              "text": "Gửi ảnh cho từng đơn vị chuyển nhà hoặc yêu cầu họ khảo sát. So sánh các báo giá cùng kích thước xe, số người bốc xếp, số tầng và việc đóng gói. Hỏi xem đã bao gồm VAT chưa."
+            },
+            {
+              "title": "Đăng ký với cả hai tòa nhà",
+              "text": "Hỏi ban quản lý của cả hai tòa cách đăng ký việc chuyển nhà, được dùng thang máy hoặc bãi bốc hàng vào khung giờ nào, và có cần bọc bảo vệ sàn hoặc đặt cọc không."
+            },
+            {
+              "title": "Xử lý đồ đạc không mang theo",
+              "text": "Bán hoặc cho đi đồ nội thất trước khi chuyển, không phải sau. Xem [bán đồ nội thất cũ ở TP HCM](/secondhand-furniture-ho-chi-minh-city)."
+            },
+            {
+              "title": "Chuyển internet và kiểm tra cách tính tiền điện",
+              "text": "Yêu cầu nhà mạng internet chuyển đường truyền, và hỏi chủ nhà mới cách tính tiền điện và nước (xem phần hóa đơn bên dưới)."
+            },
+            {
+              "title": "Chuyển đi, rồi bàn giao",
+              "text": "Tự mang theo laptop, giấy tờ và tiền mặt. Chụp ảnh căn hộ cũ khi đã trống, trả chìa khóa và thẻ, rồi yêu cầu điều khoản hoàn cọc bằng văn bản. Xem [nhận lại tiền cọc thuê nhà](/rental-deposit-vietnam)."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn chưa tìm được nhà mới, hãy bắt đầu với [thuê căn hộ ở Việt Nam dành cho người nước ngoài](/renting-an-apartment-vietnam-foreigner). Để so sánh các khu vực, xem [Chỉ số giá thuê eno.vn](/hcmc-rent-index), cung cấp giá thuê niêm yết trung vị theo quận và loại nhà cho các nhà được rao trên eno.vn."
+        }
+      ]
+    },
+    {
+      "id": "how-much-notice-to-give-your-landlord",
+      "title": "Bạn cần báo trước cho chủ nhà bao nhiêu ngày ở TP HCM?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nếu bạn chấm dứt hợp đồng thuê sớm, mặc định là **báo trước ít nhất 30 ngày** trừ khi hợp đồng quy định thời hạn khác. Quy định này đến từ Điều 172 Luật Nhà ở 2023, [được tóm tắt bởi LuatVietnam](https://luatvietnam.vn/dat-dai-nha-o/cham-dut-hop-dong-thue-nha-567-25888-article.html). Bên nào không thông báo đúng cách phải bồi thường mọi thiệt hại do vi phạm gây ra. Điều luật không yêu cầu thông báo phải bằng văn bản, nhưng thông báo bằng văn bản sẽ có ghi nhận ngày tháng."
+        },
+        {
+          "type": "h3",
+          "text": "Người thuê có thể chấm dứt hợp đồng sớm mà không cần sự đồng ý của chủ nhà không?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ trong 3 trường hợp theo Điều 172 khoản 3. Đó là khi chủ nhà không sửa chữa hư hỏng nghiêm trọng, khi chủ nhà tăng tiền thuê không hợp lý hoặc không báo trước theo yêu cầu của hợp đồng, và khi bên thứ ba hạn chế việc sử dụng nhà của bạn. Trong mọi trường hợp khác, việc rời đi sớm phụ thuộc vào thỏa thuận hoặc điều khoản chấm dứt sớm trong hợp đồng thuê. Điều khoản đó thường quyết định tiền cọc của bạn ra sao."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Chuyển đi trước khi hết hạn hợp đồng",
+          "text": "Nếu bạn rời đi trước khi hết hạn hợp đồng và trường hợp không thuộc 3 trường hợp trên, nhiều hợp đồng quy định bạn sẽ mất tiền cọc. Hãy thống nhất việc rời đi bằng văn bản, ghi rõ ngày và số tiền cọc sẽ hoàn lại, trước khi đặt xe tải. Chi tiết xem [nhận lại tiền cọc thuê nhà](/rental-deposit-vietnam)."
+        },
+        {
+          "type": "p",
+          "text": "Nếu hợp đồng chỉ đơn giản hết hạn đúng ngày, hợp đồng sẽ chấm dứt vào ngày đó. Bạn vẫn cần thống nhất giờ bàn giao và buổi kiểm tra nhà với chủ nhà."
+        }
+      ]
+    },
+    {
+      "id": "what-does-house-moving-cost-in-tp-hcm",
+      "title": "Chuyển nhà ở TP HCM tốn bao nhiêu tiền?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ở TP HCM, việc chuyển nhà được tính giá theo từng công việc. Tổng chi phí gồm tiền xe tải cộng bốc xếp, cộng thêm các khoản phát sinh. Hai bảng giá công khai cho bạn một mức khởi điểm thực tế. Hai bảng khác nhau trong cách tính tiền bốc xếp, nên hãy so sánh tổng số tiền mỗi đơn vị báo giá, không so sánh từng dòng riêng lẻ."
+        },
+        {
+          "type": "table",
+          "caption": "Saigon Moving (đối tác chính thức của eno.vn), mức giá thông thường tính đến tháng 11 năm 2026, từ bảng giá trên eno.vn",
+          "headers": [
+            "Xe tải",
+            "Thùng hàng (Dài × Rộng × Cao)",
+            "10 km đầu",
+            "Mỗi km, từ 11–50 km",
+            "Bốc và dỡ hàng, hai đầu"
+          ],
+          "rows": [
+            [
+              "Transit van 800 kg",
+              "2.4 × 1.5 × 1.5 m",
+              "{{vnd:550000}}",
+              "{{vnd:25000}}",
+              "{{vnd:700000}}"
+            ],
+            [
+              "Xe tải 1 tấn",
+              "3 × 1.6 × 1.6 m",
+              "{{vnd:600000}}",
+              "{{vnd:25000}}",
+              "{{vnd:900000}}"
+            ],
+            [
+              "Xe tải 1.4 tấn",
+              "3.4 × 1.65 × 1.6 m",
+              "{{vnd:630000}}",
+              "{{vnd:30000}}",
+              "{{vnd:1200000}}"
+            ],
+            [
+              "Xe tải 1.9 tấn",
+              "4.38 × 1.85 × 1.8 m",
+              "{{vnd:700000}}",
+              "{{vnd:40000}}",
+              "{{vnd:1700000}}"
+            ],
+            [
+              "Xe tải 1.9 tấn có thang nâng",
+              "4.4 × 1.9 × 1.9 m",
+              "{{vnd:950000}}",
+              "{{vnd:55000}}",
+              "{{vnd:2000000}}"
+            ],
+            [
+              "Xe tải 2.2 tấn",
+              "4.5 × 2 × 2 m",
+              "{{vnd:750000}}",
+              "{{vnd:45000}}",
+              "{{vnd:1900000}}"
+            ],
+            [
+              "Xe tải dài 2 tấn",
+              "6.2 × 2 × 2 m",
+              "{{vnd:1200000}}",
+              "{{vnd:55000}}",
+              "{{vnd:2500000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Theo mức giá thông thường của Saigon Moving tính đến tháng 11 năm 2026, từ bảng giá trên eno.vn, các khoản phát sinh như sau. Thùng carton 60 × 40 × 35 cm có giá {{vnd:18000}}. Cuộn màng bọc PE 2.4 kg có giá {{vnd:150000}}. Tháo và lắp lại máy lạnh có giá {{vnd:400000}} mỗi máy, chưa gồm vệ sinh, gas hoặc vật tư lắp đặt. Thời gian chờ có giá {{vnd:100000-200000}} mỗi giờ, tùy kích thước xe. Thang bộ không có thang máy, hẻm nhỏ, tầng hầm và lắp ráp đồ nội thất được tính giá theo từng công việc. Saigon Moving cho biết giá sẽ được xác nhận sau khảo sát miễn phí, có thể thực hiện tại nhà bạn hoặc từ ảnh gửi qua tin nhắn."
+        },
+        {
+          "type": "table",
+          "caption": "Mức giá tham khảo của Saigon Express (SEC Group), trang cập nhật ngày 19 tháng 9 năm 2026, chưa gồm VAT",
+          "headers": [
+            "Xe tải",
+            "10 km đầu",
+            "Mỗi km sau 10 km",
+            "Bốc xếp, mỗi người, hai đầu"
+          ],
+          "rows": [
+            [
+              "500 kg",
+              "{{vnd:400000}}",
+              "{{vnd:10000-25000}}",
+              "{{vnd:300000}}"
+            ],
+            [
+              "750 kg",
+              "{{vnd:500000}}",
+              "{{vnd:12000-27000}}",
+              "{{vnd:300000}}"
+            ],
+            [
+              "1.4 tấn",
+              "{{vnd:600000}}",
+              "{{vnd:15000-30000}}",
+              "{{vnd:350000}}"
+            ],
+            [
+              "1.9 tấn",
+              "{{vnd:800000}}",
+              "{{vnd:17000-30000}}",
+              "{{vnd:450000}}"
+            ],
+            [
+              "1 tấn có thang nâng",
+              "{{vnd:800000}}",
+              "{{vnd:20000-30000}}",
+              "{{vnd:350000}}"
+            ],
+            [
+              "2 tấn (thùng dài 6.2 m)",
+              "{{vnd:1200000}}",
+              "{{vnd:20000-30000}}",
+              "{{vnd:750000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Theo [Saigon Express](https://secgroup.vn/en/news/moving-service-in-district-6-363), tính đến ngày 19 tháng 9 năm 2026, thời gian chờ có giá {{vnd:100000}} mỗi giờ cho mọi loại xe tải. Thùng tiêu chuẩn có giá {{vnd:20000}}, còn màng co PE thì miễn phí. Tháo máy lạnh có giá {{vnd:100000}} và lắp đặt có giá {{vnd:200000}}. Công ty gọi đây là mức giá cơ sở và sẽ chốt giá cuối cùng sau khi khảo sát. Để biết thêm về cách chọn đơn vị chuyển nhà, xem [chuyển căn hộ và nội thất ở Sài Gòn](/huong-dan/dich-vu-chuyen-nha-tron-goi-tphcm)."
+        },
+        {
+          "type": "h3",
+          "text": "Xe van ứng dụng có đủ để chuyển nhỏ không?"
+        },
+        {
+          "type": "p",
+          "text": "Xe tải nhỏ của ứng dụng có thể đủ để chở thùng hàng và vài món đồ nội thất, nhưng có giới hạn về kích thước. Theo [trang của Grab về dịch vụ xe tải và xe van GrabExpress](https://www.grab.com/vn/en/blog/driver/grabexpress-taivan/), đọc ngày 2 tháng 12 năm 2026, mỗi chuyến chở tối đa 500 kg (1.6 × 1.2 × 1.2 m) hoặc 1,000 kg (2 × 1.5 × 1.5 m). Mỗi kiện hàng không được nặng quá 50 kg. Giá cước có thể tăng khi nhu cầu cao, và việc bốc xếp sẽ tốn thêm phí. Phí cầu đường và phí đỗ xe không nằm trong giá cước. Tủ quần áo, tủ lạnh hoặc khung giường thường cần đơn vị chuyển nhà có nhân công đi kèm."
+        }
+      ]
+    },
+    {
+      "id": "are-there-truck-hours-in-ho-chi-minh-city",
+      "title": "Có giờ cấm xe tải khi chuyển nhà ở TP HCM không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có. Xe tải bị hạn chế trong nội thành, và một quy định nghiêm ngặt hơn đã được đề xuất. Theo Tuoi Tre ngày 28 tháng 8 năm 2026, Sở Xây dựng thành phố đang hoàn thiện dự thảo để trình Ủy ban Nhân dân. Theo dự thảo, xe tải và xe chuyên dùng chở trên 1 tấn không được vào khu vực hạn chế từ 6:00 đến 22:00 hàng ngày. Xe tải và xe chuyên dùng chở từ 1 tấn trở xuống sẽ bị hạn chế từ 6:00 đến 9:00 và từ 15:00 đến 20:00 ([Tuoi Tre](https://tuoitre.vn/de-xuat-cam-xe-tai-tren-1-tan-vao-noi-thanh-tu-6h-22h-can-can-nhac-anh-huong-luu-thong-hang-hoa-100260828141502627.htm))."
+        },
+        {
+          "type": "p",
+          "text": "Đến ngày đó, dự thảo chưa được ban hành, và điều luật không xác định khu vực hạn chế. Chúng tôi không thể xác nhận khung giờ hiện hành từ trang chính thức. Các xe tải 1.4 tấn, 1.9 tấn và 2 tấn thường dùng cho căn hộ đều trên 1 tấn. Hãy hỏi đơn vị chuyển nhà họ sẽ dùng khung giờ nào cho tuyến đường của bạn. Sau đó, đối chiếu khung giờ đó với giờ chuyển nhà của tòa nhà, vì xe chạy buổi tối sẽ vô dụng nếu thang máy chỉ được đặt vào buổi sáng."
+        }
+      ]
+    },
+    {
+      "id": "apartment-building-rules-on-moving-day",
+      "title": "Tòa chung cư yêu cầu gì vào ngày chuyển nhà?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hầu hết chung cư yêu cầu đăng ký trước việc chuyển nhà với ban quản lý. Họ cũng quy định giờ được dùng thang máy để chuyển đồ đạc. Không có quy định chung nào của thành phố ấn định các giờ này, nên nội quy của từng tòa sẽ quyết định. Hãy hỏi cả hai tòa, tòa bạn rời đi và tòa bạn chuyển đến."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Đăng ký:** hỏi xem ban quản lý có cần mẫu đơn, bản sao hợp đồng thuê hay văn bản chấp thuận của chủ nhà không, và cần đăng ký trước bao nhiêu ngày.",
+            "**Thang máy và bãi bốc hàng:** hỏi thang máy nào được chở hàng, có thể đặt vào khung giờ nào, và xe tải có thể đỗ ở lối vào hay phải dùng tầng hầm. Chiều cao xe tải quan trọng với tầng hầm.",
+            "**Bảo vệ sàn và thang máy:** các tòa thường yêu cầu và có thể tính phí nếu gây hư hỏng. Hỏi xem đơn vị chuyển nhà có mang theo tấm bảo vệ không.",
+            "**Giấy ra cổng:** một số tòa đối chiếu đồ đạc rời khỏi tòa với đăng ký của người thuê. Hỏi xem chủ nhà có cần báo cho ban quản lý rằng các món đồ là của bạn không.",
+            "**Thẻ và chìa khóa:** trả thẻ ra vào cho đúng người và giữ bằng chứng rằng bạn đã làm việc đó."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nhà trong hẻm (hẻm) gặp vấn đề khác. Hẻm nhỏ có thể nghĩa là xe tải phải đỗ trên đường lớn và người bốc xếp phải khiêng mọi thứ vào tay. Đơn vị chuyển nhà tính giá theo từng công việc, nên hãy nói rõ điều này khi bạn xin báo giá. Để kiểm tra trước khi thuê nhà riêng thay vì căn hộ, xem [nhà cho thuê ở Việt Nam](/huong-dan/thue-nha-nguyen-can-biet-thu-o-viet-nam)."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Máy lạnh thuộc về căn hộ",
+          "text": "Trong nhà thuê có sẵn đồ đạc, máy lạnh thường được giữ lại. Đơn vị chuyển nhà tính phí tháo và lắp lại một máy, nên chỉ đặt dịch vụ này cho máy thuộc sở hữu của bạn. Hãy có sự đồng ý của chủ nhà trước khi ai đó tháo thiết bị khỏi tường."
+        }
+      ]
+    },
+    {
+      "id": "moving-internet-and-electricity",
+      "title": "Làm sao chuyển internet và điện đến địa chỉ mới?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Internet thường đi theo bạn, còn điện thường gắn với căn hộ. Với FPT, bạn chỉ có thể chuyển dịch vụ đến địa chỉ trong cùng tỉnh hoặc thành phố. Theo [hướng dẫn thủ tục của FPT](https://fpt.vn/en/personal/support/information-support/procedure-guides), đọc ngày 2 tháng 12 năm 2026, người nước ngoài mang theo hộ chiếu và hợp đồng (nếu có). Việc chuyển dịch vụ có thể miễn phí hoặc tính phí, tùy chi nhánh và thời gian bạn đã sử dụng dịch vụ. Trang này có mẫu đơn đổi địa điểm, và cho biết đường dây nóng và cửa hàng của FPT sẽ trả lời các thắc mắc về phí. Với nhà mạng khác, hãy hỏi trực tiếp họ. Chúng tôi chưa kiểm tra quy định của họ."
+        },
+        {
+          "type": "p",
+          "text": "Điện trong căn hộ thuê thường được đứng tên chủ nhà. Quy định cho người thuê nằm ở Điều 12 khoản 5 của [Thông tư 60/2025/TT-BCT](https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html) của Bộ Công Thương. Quy định về hộ gia đình áp dụng từ ngày thay đổi giá điện 1 tháng 11 năm 2026. Chủ nhà phải cung cấp cho công ty điện lực thông tin khai báo nơi ở của người sử dụng."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Gia đình thuê nhà** được 1 suất hộ gia đình đầy đủ cho các bậc giá điện sinh hoạt rẻ hơn (khoản 5b).",
+            "**Sinh viên và người lao động không cùng một gia đình:** nếu chủ nhà khai báo đầy đủ mọi người ở, cứ 4 người ở được tính là 1 hộ. Nếu hợp đồng dưới 12 tháng và chủ nhà không thể khai báo đầy đủ mọi người ở, toàn bộ điện của công tơ sẽ được tính theo giá điện sinh hoạt bậc 2 (101–200 kWh)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trước khi ký, hãy hỏi chủ nhà mới cách tính tiền điện và nước, và tính theo mức giá nào."
+        },
+        {
+          "type": "h3",
+          "text": "Chủ nhà mới có cần khai báo nơi ở cho bạn không?"
+        },
+        {
+          "type": "p",
+          "text": "Có. Chủ nhà mới phải khai báo nơi ở cho bạn tại địa chỉ mới. Đây là vấn đề thuê nhà, và [thuê căn hộ ở Việt Nam dành cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) giải thích việc này. Nơi làm việc của bạn cũng có thể cần địa chỉ mới. Hãy hỏi họ cần những gì."
+        },
+        {
+          "type": "p",
+          "text": "Để giữ số điện thoại không đổi qua các lần chuyển, xem [hướng dẫn eSIM](/esim-vietnam-guide). Với người dọn dẹp và thợ sửa chữa tại chỗ ở mới, xem [ứng dụng dịch vụ gia đình ở Việt Nam](/huong-dan/app-giup-viec-don-dep-sua-chua-tai-nha)."
+        }
+      ]
+    },
+    {
+      "id": "which-address-to-give-in-ho-chi-minh-city",
+      "title": "Bạn ghi địa chỉ nào ở TP HCM sau thay đổi năm 2025?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy ghi địa chỉ hành chính chính thức mới trong hợp đồng thuê và tên quận cũ mà mọi người vẫn dùng. Theo [Nghị quyết 1685/NQ-UBTVQH15](https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html), TP HCM có 168 đơn vị hành chính cấp phường và xã từ ngày 1 tháng 7 năm 2025, và các quận không còn tồn tại chính thức. Tài xế, đơn vị chuyển nhà và tin đăng vẫn ghi \"District 1\", \"Binh Thanh\" hoặc \"District 7\"."
+        },
+        {
+          "type": "table",
+          "caption": "Hai ví dụ về tên cũ và phường mới, từ Nghị quyết 1685/NQ-UBTVQH15",
+          "headers": [
+            "Tên cũ người ta vẫn dùng",
+            "Phường mới",
+            "Được hợp nhất từ"
+          ],
+          "rows": [
+            [
+              "Thao Dien (District 2, Thu Duc)",
+              "An Khanh",
+              "Thao Dien, An Khanh, Thu Thiem, An Loi Dong và phần còn lại của An Phu"
+            ],
+            [
+              "Tan Phu, District 7 (một phần của Phu My Hung)",
+              "Tan My",
+              "Tan Phu (District 7) và phần còn lại của Phu My (District 7)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cập nhật địa chỉ mới với ngân hàng, nơi làm việc, các ứng dụng giao hàng và những ai gửi thư cho bạn. Để biết các quận cũ tương ứng với các phường mới ra sao và chi phí thuê mỗi nơi, xem [các quận TP HCM: tên cũ và phường mới](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Hướng dẫn này không bao gồm những gì",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Chuyển đến thành phố khác hoặc ra khỏi Việt Nam: xem [Rời Việt Nam: danh sách kiểm tra](/teach-in-vietnam/leaving-vietnam-checklist-for-teachers) và [bán hết tài sản trước khi rời Việt Nam](/selling-up-before-you-leave-vietnam).",
+            "Tranh chấp về tiền cọc chưa được hoàn hoặc việc rời đi sớm mà chủ nhà không chấp nhận: chỉ luật sư mới có thể tư vấn về hợp đồng của bạn.",
+            "Chọn khu phố tiếp theo: xem [nên sống ở đâu tại TP HCM](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Việc chuyển nhà ở TP HCM diễn ra thế nào?",
+      "a": "Chuyển nhà ở TP HCM gồm 5 bước. Báo cho chủ nhà, tốt nhất bằng văn bản; lấy 2 hoặc 3 báo giá bằng văn bản từ đơn vị chuyển nhà; và đăng ký việc chuyển với ban quản lý của cả hai tòa. Chuyển internet và kiểm tra cách chủ nhà mới tính tiền điện. Sau đó chuyển đi, chụp ảnh căn hộ đã trống và thống nhất bằng văn bản về việc hoàn cọc. Đơn vị chuyển nhà tính giá từng công việc theo kích thước xe, quãng đường, số người bốc xếp, số tầng và việc tiếp cận hẻm hoặc tầng hầm."
+    },
+    {
+      "q": "Tôi cần báo trước cho chủ nhà bao nhiêu ngày ở TP HCM?",
+      "a": "Theo Điều 172 Luật Nhà ở 2023 của Việt Nam, bên chấm dứt hợp đồng thuê sớm phải báo trước ít nhất 30 ngày, trừ khi hợp đồng quy định thời hạn khác. Người thuê chỉ có thể chấm dứt hợp đồng mà không cần thỏa thuận khi chủ nhà không sửa chữa hư hỏng nghiêm trọng, tăng tiền thuê không hợp lý, hoặc khi việc sử dụng nhà của người thuê bị bên thứ ba hạn chế. Ngoài ra, việc rời đi sớm phụ thuộc vào hợp đồng và thường khiến bạn mất tiền cọc."
+    },
+    {
+      "q": "Đơn vị chuyển nhà ở TP HCM tốn bao nhiêu tiền?",
+      "a": "Đơn vị chuyển nhà ở TP HCM tính giá từng công việc theo kích thước xe, quãng đường, số người bốc xếp và điều kiện tiếp cận. Theo mức giá thông thường của Saigon Moving tính đến tháng 11 năm 2026, từ bảng giá trên eno.vn, gói chuyển nhỏ nhất của họ là xe van 800 kg cho 10 km đầu cộng bốc xếp ở cả hai đầu. Saigon Express công bố mức giá cơ sở ngày 19 tháng 9 năm 2026. Cả hai bảng giá đều có trong phần chi phí của hướng dẫn này. Hãy yêu cầu giá cuối cùng bằng văn bản sau khi khảo sát."
+    },
+    {
+      "q": "Xe tải có được chạy ban ngày ở TP HCM không?",
+      "a": "Xe tải bị hạn chế ở trung tâm TP HCM, và một quy định nghiêm ngặt hơn đã được đề xuất năm 2026. Tuoi Tre đưa tin ngày 28 tháng 8 năm 2026 rằng dự thảo của thành phố sẽ cấm xe tải và xe chuyên dùng chở trên 1 tấn vào khu vực hạn chế từ 6:00 đến 22:00. Xe tải và xe chuyên dùng chở từ 1 tấn trở xuống sẽ bị hạn chế từ 6:00 đến 9:00 và từ 15:00 đến 20:00. Dự thảo chưa có hiệu lực, vì vậy hãy hỏi đơn vị chuyển nhà họ dùng khung giờ nào."
+    },
+    {
+      "q": "Tôi có cần báo cho ban quản lý tòa nhà trước khi chuyển khỏi căn hộ ở TP HCM không?",
+      "a": "Có. Hầu hết chung cư ở TP HCM yêu cầu đăng ký việc chuyển nhà trước với ban quản lý. Họ quy định giờ được dùng thang máy hoặc bãi bốc hàng để chuyển đồ đạc. Mỗi tòa có nội quy riêng, nên hãy hỏi cả tòa cũ và tòa mới về mẫu đơn, thời hạn báo trước, giờ giấc, việc bảo vệ sàn, và liệu chủ nhà có phải xác nhận đồ đạc là của bạn không."
+    },
+    {
+      "q": "Tôi có thể chuyển internet FPT đến địa chỉ mới ở TP HCM không?",
+      "a": "Có. FPT chỉ chuyển đường truyền internet đến địa chỉ mới trong cùng tỉnh hoặc thành phố. Theo hướng dẫn thủ tục của FPT, đọc ngày 2 tháng 12 năm 2026, khách hàng nước ngoài mang theo hộ chiếu và hợp đồng dịch vụ, nếu có. FPT cho biết việc chuyển đường truyền có thể miễn phí hoặc tính phí, tùy chi nhánh và thời gian dịch vụ đã được sử dụng. Đường dây nóng và cửa hàng của FPT sẽ trả lời thắc mắc về phí."
+    },
+    {
+      "q": "Phường mới của Thao Dien ở TP HCM là gì?",
+      "a": "Thao Dien nay thuộc phường An Khanh. Theo Nghị quyết 1685/NQ-UBTVQH15, Thao Dien, An Khanh, Thu Thiem, An Loi Dong và phần còn lại của An Phu được nhập vào phường An Khanh từ ngày 1 tháng 7 năm 2025. TP HCM hiện có 168 đơn vị hành chính cấp phường và xã, và không còn quận chính thức. Đơn vị chuyển nhà và tài xế vẫn dùng tên cũ, vì vậy hãy cung cấp cả hai."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Thông tư 60/2025/TT-BCT quy định về thực hiện giá bán điện",
+      "publisher": "Hệ thống Pháp luật (text of the Ministry of Industry and Trade circular)",
+      "url": "https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html"
+    },
+    {
+      "title": "Procedure guides (Location change)",
+      "publisher": "FPT Telecom",
+      "url": "https://fpt.vn/en/personal/support/information-support/procedure-guides"
+    },
+    {
+      "title": "GrabExpress Xe Tải/Van",
+      "publisher": "Grab Vietnam",
+      "url": "https://www.grab.com/vn/en/blog/driver/grabexpress-taivan/"
+    },
+    {
+      "title": "Nghị quyết 1685/NQ-UBTVQH15 2025 sắp xếp đơn vị hành chính cấp xã TP Hồ Chí Minh",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+    },
+    {
+      "title": "7 trường hợp chấm dứt hợp đồng thuê nhà ở",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/dat-dai-nha-o/cham-dut-hop-dong-thue-nha-567-25888-article.html"
+    },
+    {
+      "title": "Đề xuất cấm xe tải trên 1 tấn vào nội thành từ 6h-22h cần cân nhắc ảnh hưởng lưu thông hàng hóa",
+      "publisher": "Tuoi Tre",
+      "url": "https://tuoitre.vn/de-xuat-cam-xe-tai-tren-1-tan-vao-noi-thanh-tu-6h-22h-can-can-nhac-anh-huong-luu-thong-hang-hoa-100260828141502627.htm"
+    },
+    {
+      "title": "Cheap Full-Service Moving in District 6 [2026]",
+      "publisher": "Saigon Express (SEC Group)",
+      "url": "https://secgroup.vn/en/news/moving-service-in-district-6-363"
+    },
+    {
+      "title": "EVN thông tin về việc thực hiện chính sách giá điện từ ngày 1/11/2026",
+      "publisher": "Giáo dục Việt Nam",
+      "url": "https://giaoduc.net.vn/evn-thong-tin-ve-viec-thuc-hien-chinh-sach-gia-dien-tu-ngay-1112026-post263825.gd"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "leaving-vietnam-checklist-for-teachers",
+    "getting-around-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-06"
+}

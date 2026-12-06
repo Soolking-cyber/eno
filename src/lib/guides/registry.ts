@@ -212,9 +212,11 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'native-english-tutor-ho-chi-minh-city', lang: 'en', published: '2026-12-03', updated: '2026-12-06', released: '2026-12-03', reviewed: '2026-12-06', reviewedDigest: '970430dfb8a719e5', pair: 'giao-vien-ban-ngu-tieng-anh-tphcm' },
   { slug: 'apartment-for-rent-district-12-ho-chi-minh-city', lang: 'en', published: '2026-12-05', reviewed: '2026-12-04', reviewedDigest: '4d072b20a6e51209', pair: 'thue-can-ho-quan-12' },
   { slug: 'thue-can-ho-quan-12', lang: 'vi', published: '2026-12-05', reviewed: '2026-12-04', reviewedDigest: '6cdd29d272164826', pair: 'apartment-for-rent-district-12-ho-chi-minh-city' },
-  { slug: 'apartment-for-rent-district-8-ho-chi-minh-city', lang: 'en', published: '2026-12-06', reviewed: '2026-12-04', reviewedDigest: '5e1b19ce0c32b240' },
-  { slug: 'moving-house-in-ho-chi-minh-city-what-expats-need-to-know', lang: 'en', published: '2026-12-06', reviewed: '2026-12-06', reviewedDigest: '92749c5f99a09bc3' },
+  { slug: 'apartment-for-rent-district-8-ho-chi-minh-city', lang: 'en', published: '2026-12-06', reviewed: '2026-12-04', reviewedDigest: '5e1b19ce0c32b240', pair: 'thue-can-ho-quan-8' },
+  { slug: 'moving-house-in-ho-chi-minh-city-what-expats-need-to-know', lang: 'en', published: '2026-12-06', reviewed: '2026-12-06', reviewedDigest: '92749c5f99a09bc3', pair: 'chuyen-nha-tphcm-chung-cu-gia-cuoc-xe-tai' },
   { slug: 'choosing-an-english-centre-in-ho-chi-minh-city', lang: 'en', published: '2026-12-06', reviewed: '2026-12-06', reviewedDigest: 'bdf6cab037433eec', pair: 'review-trung-tam-tieng-anh-tphcm' },
+  { slug: 'thue-can-ho-quan-8', lang: 'vi', published: '2026-12-06', reviewed: '2026-12-06', reviewedDigest: 'fafdc6c888f34fd3', pair: 'apartment-for-rent-district-8-ho-chi-minh-city' },
+  { slug: 'chuyen-nha-tphcm-chung-cu-gia-cuoc-xe-tai', lang: 'vi', published: '2026-12-06', reviewed: '2026-12-06', reviewedDigest: '989bcb6779ec312a', pair: 'moving-house-in-ho-chi-minh-city-what-expats-need-to-know' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
