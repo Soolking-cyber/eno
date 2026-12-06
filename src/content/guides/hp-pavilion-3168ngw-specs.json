@@ -1,10 +1,10 @@
 {
   "slug": "hp-pavilion-3168ngw-specs",
-  "title": "HP Pavilion 3168NGW Specs: What the Label Really Means",
+  "title": "HP 3168NGW Laptop Specs: What the Pavilion Label Means",
   "description": "3168NGW is an Intel Wi-Fi card, not an HP laptop model. See what the card does, how to find the real Pavilion model and which specs to check before buying used.",
-  "h1": "HP Pavilion 3168NGW specs: what the name covers and what to check before you buy",
+  "h1": "HP 3168NGW laptop specs: what the Pavilion label covers and what to check before you buy",
   "eyebrow": "Buying used electronics",
-  "intro": "There is no HP Pavilion 3168NGW laptop: 3168NGW is the label of Intel's Dual Band Wireless-AC 3168, a Wi-Fi 5 and Bluetooth 4.2 card launched in 2016 and fitted inside some HP Pavilion notebooks. A listing titled this way tells you the Wi-Fi card and nothing else. Before you compare prices, get the laptop's real product number from HP System Information or the label underneath it.",
+  "intro": "3168NGW is not an HP laptop model: it is the label of Intel's Dual Band Wireless-AC 3168, a Wi-Fi 5 and Bluetooth 4.2 card launched in 2016 and fitted inside some HP Pavilion notebooks. The laptop's real model and product number are printed on the label underneath it, and in Windows you can see them in under a minute by pressing Fn + Esc to open HP System Information. A listing titled 3168NGW tells you the Wi-Fi card and nothing else.",
   "keyPoints": [
     "**3168NGW is a Wi-Fi card.** It matches Intel's Dual Band Wireless-AC 3168 (ordering code 3168.NGWG.S), not an HP laptop model.",
     "Intel's spec page lists the card as **Wi-Fi 5 (802.11ac), 1x1, up to 433 Mbps, Bluetooth 4.2**, launched in Q1 2016 and now discontinued.",
@@ -23,7 +23,7 @@
         },
         {
           "type": "p",
-          "text": "The mix-up usually starts when someone reads the name from Windows or from a sticker on the card and treats it as the laptop's model. Sellers then copy it into a listing title. A Pavilion with this card could be any of several Pavilion generations. The card says nothing about the processor, memory, storage or screen."
+          "text": "The mix-up usually starts when someone reads the name from Windows or from a sticker on the card and treats it as the laptop's model. Sellers then copy it into a listing title. Searches such as \"HP 3168NGW laptop\", \"HP laptop 3168NGW\" or \"HP model 3168NGW laptop\" all lead back to this card. \"3168NGV\" is a misreading of the same label. A Pavilion with this card could be any of several Pavilion generations. The card says nothing about the processor, memory, storage or screen."
         },
         {
           "type": "callout",
@@ -290,6 +290,10 @@
       "a": "HP Pavilion 3168NGW is not a laptop model. The name 3168NGW refers to the Intel Dual Band Wireless-AC 3168, a Wi-Fi 5 and Bluetooth 4.2 card that Intel launched in 2016 and HP fitted inside some Pavilion notebooks. To identify the laptop itself, press Fn + Esc to open HP System Information or read the product number on the label underneath the laptop."
     },
     {
+      "q": "What model is the HP 3168NGW laptop?",
+      "a": "The HP 3168NGW laptop has no model of its own, because 3168NGW is the label of the Intel Dual Band Wireless-AC 3168 Wi-Fi card inside it. The laptop's real model and product number are printed on the label on the bottom of the laptop. In Windows, pressing Fn + Esc opens HP System Information, which shows the product name and product number in under a minute."
+    },
+    {
       "q": "What is the price of a 3168NGW HP laptop?",
       "a": "A 3168NGW HP laptop has no single price, because 3168NGW is the Intel Wi-Fi card fitted to many different HP Pavilion models. The price depends on the real model's processor, RAM, storage, screen, battery health and warranty. Get the HP product number first, then compare live asking prices for laptops with the same configuration."
     },
@@ -347,7 +351,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-25",
+  "lastChecked": "2026-12-06",
   "images": {
     "hero": {
       "id": "ccf52655e9577a7d01546b537a36e0cd6f2ee38c71f35485b82eb2fd0a6a1b73",

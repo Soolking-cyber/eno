@@ -1,15 +1,15 @@
 {
   "slug": "samsung-galaxy-s26-ultra-colors",
-  "title": "Galaxy S26 Ultra colors: all 6 shades + 2 Samsung exclusives",
-  "description": "The six Galaxy S26 Ultra colours, the two sold only by Samsung, what Samsung Vietnam and FPT Shop list, and how to check the colours on sale in your country.",
-  "h1": "Galaxy S26 Ultra colours: the six official shades, the two Samsung exclusives and what Vietnam sells",
+  "title": "Samsung Galaxy S26 Ultra colors: all 6, with 2 exclusives",
+  "description": "All six Galaxy S26 Ultra colours, the two sold only by Samsung, whether each is sold in Vietnam and where, and how to check the colours on sale in your country.",
+  "h1": "Samsung Galaxy S26 Ultra colors: the six shades, the two Samsung exclusives and what Vietnam sells",
   "eyebrow": "Phones and electronics",
-  "intro": "Samsung lists six colours for the Galaxy S26 Ultra as of November 2026: Cobalt Violet, Sky Blue, Black and White as standard, plus Pink Gold and Silver Shadow as Samsung.com exclusives. In Vietnam, Samsung sells the two exclusive colours only on samsung.com/vn and at Samsung West Lake and Samsung 68. The phone went on sale on 11 March 2026. Many articles from January 2026 use other colour names, which came from leaks before launch.",
+  "intro": "The Samsung Galaxy S26 Ultra comes in six colours: Cobalt Violet, Sky Blue, Black and White as standard, plus Pink Gold and Silver Shadow, which Samsung sells only through its own channels (Samsung buy pages, December 2026). In Vietnam, Samsung's buy page says the two exclusive colours are sold only at Samsung.com, Samsung West Lake and Samsung 68. The phone went on sale on 11 March 2026. Many articles from January 2026 use other colour names, which came from leaks before launch.",
   "keyPoints": [
-    "The Galaxy S26 Ultra has **six official colours**: Cobalt Violet, Sky Blue, Black, White, Pink Gold and Silver Shadow (Samsung newsroom, 27 February 2026).",
-    "**Pink Gold and Silver Shadow are Samsung's own exclusives.** In Vietnam the buy page names only Samsung.com, Samsung West Lake and Samsung 68 as sellers, checked 24 November 2026.",
+    "The Galaxy S26 Ultra has **six colours**: Cobalt Violet, Sky Blue, Black, White, Pink Gold and Silver Shadow (Samsung newsroom UK, 27 February 2026; Samsung buy pages, checked 6 December 2026).",
+    "**Pink Gold and Silver Shadow are Samsung's own exclusives.** In Vietnam the buy page names only Samsung.com, Samsung West Lake and Samsung 68 as sellers, checked 6 December 2026.",
     "Samsung Vietnam's colour names are **Tím Cobalt, Xanh Sky Blue, Đen Classic, Trắng Classic, Vàng Hồng and Bạc Shadow**.",
-    "FPT Shop's S26 Ultra page listed only the four standard colours on 24 November 2026.",
+    "FPT Shop's S26 Ultra page listed only the four standard colours on 6 December 2026.",
     "Black Shadow, White Shadow, Galactical Blue and Ultraviolet were **names from leaks** before launch. Samsung did not use them.",
     "Samsung's own footnote says colour availability **may vary by country or carrier**, so check your country's Samsung buy page before you choose."
   ],
@@ -20,59 +20,70 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The Galaxy S26 Ultra comes in six colours. Four are standard: **Cobalt Violet, Sky Blue, Black and White**. Two are exclusive to Samsung: **Pink Gold and Silver Shadow**. Samsung Electronics makes and sells the phone. It announced the Galaxy S26 series at Galaxy Unpacked in San Francisco on 25 February 2026."
-        },
-        {
-          "type": "p",
-          "text": "Samsung's UK newsroom wrote on 27 February 2026 that the S26, S26+ and S26 Ultra share a unified design language and the same colour options. It also gave the dates: pre-orders opened on 25 February and the Ultra went on sale on 11 March 2026. Samsung Vietnam's newsroom also gives 11 March as the start of sales through carriers, retailers and Samsung.com."
+          "text": "The Galaxy S26 Ultra comes in six colours. Four are standard: **Cobalt Violet, Sky Blue, Black and White**. Two are exclusive to Samsung: **Pink Gold and Silver Shadow**."
         },
         {
           "type": "table",
-          "caption": "Galaxy S26 Ultra colours with Samsung Vietnam's names and where each is sold in Vietnam (samsung.com/vn buy page and FPT Shop product page, checked 24 November 2026)",
+          "caption": "All Galaxy S26 Ultra colours: type, whether each is sold in Vietnam, where, and price differences (samsung.com/vn buy page; FPT Shop's product page for other shops; both checked 6 December 2026)",
           "headers": [
-            "Colour",
-            "Name on samsung.com/vn",
-            "Type",
-            "Where it is sold in Vietnam"
+            "Colour (name on samsung.com/vn)",
+            "Official or Samsung exclusive",
+            "Sold in Vietnam?",
+            "Where in Vietnam",
+            "Price difference"
           ],
           "rows": [
             [
-              "Cobalt Violet",
-              "Tím Cobalt",
-              "Standard",
-              "Samsung.com/vn; also listed by FPT Shop"
+              "Cobalt Violet (Tím Cobalt)",
+              "Official, standard",
+              "Yes, listed on samsung.com/vn",
+              "Samsung.com/vn; also listed by FPT Shop",
+              "Samsung.com/vn showed no prices; FPT Shop charges the same as its other colours"
             ],
             [
-              "Sky Blue",
-              "Xanh Sky Blue",
-              "Standard",
-              "Samsung.com/vn; also listed by FPT Shop"
+              "Sky Blue (Xanh Sky Blue)",
+              "Official, standard",
+              "Yes, listed on samsung.com/vn",
+              "Samsung.com/vn; also listed by FPT Shop",
+              "Samsung.com/vn showed no prices; FPT Shop charges the same as its other colours"
             ],
             [
-              "Black",
-              "Đen Classic",
-              "Standard",
-              "Samsung.com/vn; also listed by FPT Shop"
+              "Black (Đen Classic)",
+              "Official, standard",
+              "Yes, listed on samsung.com/vn",
+              "Samsung.com/vn; also listed by FPT Shop",
+              "Samsung.com/vn showed no prices; FPT Shop charges the same as its other colours"
             ],
             [
-              "White",
-              "Trắng Classic",
-              "Standard",
-              "Samsung.com/vn; also listed by FPT Shop"
+              "White (Trắng Classic)",
+              "Official, standard",
+              "Yes, listed on samsung.com/vn",
+              "Samsung.com/vn; also listed by FPT Shop",
+              "Samsung.com/vn showed no prices; FPT Shop charges the same as its other colours"
             ],
             [
-              "Pink Gold",
-              "Vàng Hồng",
+              "Pink Gold (Vàng Hồng)",
               "Samsung exclusive (Special Edition)",
-              "Only Samsung.com, Samsung West Lake and Samsung 68"
+              "Yes, listed on samsung.com/vn",
+              "Only Samsung.com, Samsung West Lake and Samsung 68",
+              "Not shown: samsung.com/vn showed no prices"
             ],
             [
-              "Silver Shadow",
-              "Bạc Shadow",
+              "Silver Shadow (Bạc Shadow)",
               "Samsung exclusive (Special Edition)",
-              "Only Samsung.com, Samsung West Lake and Samsung 68"
+              "Yes, listed on samsung.com/vn",
+              "Only Samsung.com, Samsung West Lake and Samsung 68",
+              "Not shown: samsung.com/vn showed no prices"
             ]
           ]
+        },
+        {
+          "type": "p",
+          "text": "Samsung Electronics makes and sells the phone. It announced the Galaxy S26 series at Galaxy Unpacked in San Francisco on 25 February 2026."
+        },
+        {
+          "type": "p",
+          "text": "Samsung's UK newsroom wrote on 27 February 2026 that the S26, S26+ and S26 Ultra share a unified design language and the same colour options. It also gave the dates: pre-orders opened on 25 February and the Ultra went on sale on 11 March 2026."
         },
         {
           "type": "callout",
@@ -96,7 +107,7 @@
         },
         {
           "type": "p",
-          "text": "In Vietnam you can buy Pink Gold (Vàng Hồng) and Silver Shadow (Bạc Shadow) only from Samsung's own outlets. On 24 November 2026, [Samsung Vietnam's buy page](https://www.samsung.com/vn/smartphones/galaxy-s26-ultra/buy/) said the exclusive colours are \"Chỉ có tại Samsung.com, Samsung West Lake, Samsung 68\" (only at Samsung.com, Samsung West Lake and Samsung 68). The page lists them under \"Màu độc quyền\" (exclusive colours), so in Vietnam they are Samsung exclusives rather than online-only: two physical Samsung stores sell them as well. Ask the store directly about stock and opening hours before you go."
+          "text": "In Vietnam you can buy Pink Gold (Vàng Hồng) and Silver Shadow (Bạc Shadow) only from Samsung's own outlets. On 6 December 2026, [Samsung Vietnam's buy page](https://www.samsung.com/vn/smartphones/galaxy-s26-ultra/buy/) said the exclusive colours are \"Chỉ có tại Samsung.com, Samsung West Lake, Samsung 68\" (only at Samsung.com, Samsung West Lake and Samsung 68). The page lists them under \"Màu độc quyền\" (exclusive colours), so in Vietnam they are Samsung exclusives rather than online-only: two physical Samsung stores sell them as well. Ask the store directly about stock and opening hours before you go."
         },
         {
           "type": "h3",
@@ -104,7 +115,7 @@
         },
         {
           "type": "p",
-          "text": "No. The list of outlets differs from country to country. On 24 November 2026, [Samsung US's buy page](https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/) said \"Only available at Samsung.com and Samsung Experience Stores\", so in the US Samsung's own shops sell them too. Vietnam names its own outlets, listed above. Other countries may name different ones."
+          "text": "No. The list of outlets differs from country to country. On 6 December 2026, [Samsung US's buy page](https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/) showed an \"Online Exclusive\" label with the words \"Only available at Samsung.com and Samsung Experience Stores\", so in the US Samsung's own shops sell exclusive colours too. Vietnam names its own outlets, listed above. Other countries may name different ones."
         },
         {
           "type": "h3",
@@ -112,7 +123,7 @@
         },
         {
           "type": "p",
-          "text": "FPT Shop did not list them on 24 November 2026. [Its S26 Ultra page](https://fptshop.com.vn/dien-thoai/samsung-galaxy-s26-ultra) showed purple, blue, black and white, with the full names Tím Cobalt, Xanh Sky Blue, Đen Classic and Trắng Classic in the spec table. If another shop advertises an exclusive colour, ask where the phone came from and check it before you pay."
+          "text": "FPT Shop did not list them on 6 December 2026. [Its S26 Ultra page](https://fptshop.com.vn/dien-thoai/samsung-galaxy-s26-ultra) showed purple, blue, black and white, with the full names Tím Cobalt, Xanh Sky Blue, Đen Classic and Trắng Classic in the spec table. If another shop advertises an exclusive colour, ask where the phone came from and check it before you pay."
         }
       ]
     },
@@ -122,11 +133,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Samsung.com/vn sells all six colours. FPT Shop sells only the four standard colours. Samsung's own page also offers more storage sizes than FPT Shop showed on 24 November 2026."
+          "text": "Samsung.com/vn sells all six colours. FPT Shop sells only the four standard colours. Samsung's own page also offers more storage sizes than FPT Shop showed on 6 December 2026."
         },
         {
           "type": "table",
-          "caption": "Galaxy S26 Ultra colours and storage by seller in Vietnam (seller pages, checked 24 November 2026)",
+          "caption": "Galaxy S26 Ultra colours and storage by seller in Vietnam (seller pages, checked 6 December 2026)",
           "headers": [
             "Seller",
             "Colours listed",
@@ -156,13 +167,13 @@
         },
         {
           "type": "p",
-          "text": "Samsung's page did not say. On 24 November 2026 it showed \"Bộ sản phẩm không khả dụng\" (product set unavailable) on some menu options without saying which colour or storage size was affected. Choose your colour, then each storage size, and confirm the exact combination appears as in stock before you pay."
+          "text": "Samsung's page did not say. On 6 December 2026 it showed \"Bộ sản phẩm không khả dụng\" (product set unavailable) on some menu options without saying which colour or storage size was affected. Choose your colour, then each storage size, and confirm the exact combination appears as in stock before you pay."
         },
         {
           "type": "callout",
           "tone": "warning",
           "title": "Order limits on Samsung's page",
-          "text": "On 24 November 2026 Samsung Vietnam's S26 Ultra page showed \"Sản phẩm có sẵn\" (in stock) next to \"Đã đạt số lượng đặt hàng tối đa cho sản phẩm này\" (maximum order quantity reached for this product). If you need more than one phone, or the message stops you checking out, contact Samsung Vietnam's customer service before you try another seller."
+          "text": "On 6 December 2026 Samsung Vietnam's S26 Ultra page showed \"Sản phẩm có sẵn\" (in stock) next to \"Đã đạt số lượng đặt hàng tối đa cho sản phẩm này\" (maximum order quantity reached for this product). If you need more than one phone, or the message stops you checking out, contact Samsung Vietnam's customer service before you try another seller."
         },
         {
           "type": "h3",
@@ -170,7 +181,7 @@
         },
         {
           "type": "p",
-          "text": "FPT Shop's page says each storage size costs the same in all four of its colours. We did not confirm whether Samsung charges more for the Special Edition colours. Select each colour on Samsung's page and compare the total at checkout. FPT Shop's page also gave two different prices for the 256 GB model on 24 November 2026, so treat the price shown at checkout as the real one. For where to buy a phone in Vietnam in general, and the 4G rules, see [buying a phone in Vietnam](/guides/buy-phone-in-vietnam)."
+          "text": "FPT Shop's page says each storage size costs the same in all four of its colours. Samsung Vietnam's buy page showed no prices when we read it on 6 December 2026, so we could not confirm whether Samsung charges more for the Special Edition colours. Select each colour on Samsung's page and compare the total at checkout. FPT Shop's page also gave two different prices for the 256 GB model on 6 December 2026, so treat the price shown at checkout as the real one. For where to buy a phone in Vietnam in general, and the 4G rules, see [buying a phone in Vietnam](/guides/buy-phone-in-vietnam)."
         },
         {
           "type": "p",
@@ -296,15 +307,15 @@
   "faqs": [
     {
       "q": "What colours does the S26 Ultra come in?",
-      "a": "The Samsung Galaxy S26 Ultra comes in six colours. Cobalt Violet, Sky Blue, Black and White are the standard colours, and Pink Gold and Silver Shadow are Samsung.com exclusives. This is according to Samsung's newsroom on 27 February 2026 and Samsung's buy pages checked on 24 November 2026. Samsung says colour availability may vary by country or carrier."
+      "a": "The Samsung Galaxy S26 Ultra comes in six colours. Cobalt Violet, Sky Blue, Black and White are the standard colours, and Pink Gold and Silver Shadow are Samsung.com exclusives. This is according to Samsung's newsroom on 27 February 2026 and Samsung's buy pages checked on 6 December 2026. Samsung says colour availability may vary by country or carrier."
     },
     {
       "q": "What are the S26 Ultra exclusive colours?",
-      "a": "The Galaxy S26 Ultra's exclusive colours are Pink Gold and Silver Shadow, sold only through Samsung's own channels. On 24 November 2026, Samsung Vietnam listed them as Special Editions sold only at Samsung.com, Samsung West Lake and Samsung 68. Samsung US said they are available only at Samsung.com and Samsung Experience Stores. Other shops, such as FPT Shop in Vietnam, list only the four standard colours."
+      "a": "The Galaxy S26 Ultra's exclusive colours are Pink Gold and Silver Shadow, sold only through Samsung's own channels. On 6 December 2026, Samsung Vietnam listed them as Special Editions sold only at Samsung.com, Samsung West Lake and Samsung 68. Samsung US said its online exclusives are available only at Samsung.com and Samsung Experience Stores. Other shops, such as FPT Shop in Vietnam, list only the four standard colours."
     },
     {
       "q": "Can I buy the S26 Ultra in Pink Gold in Vietnam?",
-      "a": "Yes. In Vietnam the Galaxy S26 Ultra in Pink Gold, called Vàng Hồng on Samsung's site, is sold through Samsung's own channels. On 24 November 2026, Samsung Vietnam's buy page said Vàng Hồng and Bạc Shadow are available only at Samsung.com, Samsung West Lake and Samsung 68. FPT Shop's S26 Ultra page listed only the four standard colours on the same day."
+      "a": "Yes. In Vietnam the Galaxy S26 Ultra in Pink Gold, called Vàng Hồng on Samsung's site, is sold through Samsung's own channels. On 6 December 2026, Samsung Vietnam's buy page said Vàng Hồng and Bạc Shadow are available only at Samsung.com, Samsung West Lake and Samsung 68. FPT Shop's S26 Ultra page listed only the four standard colours on the same day."
     },
     {
       "q": "Is Ultraviolet an official S26 Ultra colour?",
@@ -316,11 +327,11 @@
     },
     {
       "q": "What are the S26 Ultra colours called in Vietnamese?",
-      "a": "On Samsung Vietnam's buy page, checked on 24 November 2026, the Galaxy S26 Ultra colours are Tím Cobalt (Cobalt Violet), Xanh Sky Blue (Sky Blue), Đen Classic (Black) and Trắng Classic (White). The two Special Edition colours are Vàng Hồng (Pink Gold) and Bạc Shadow (Silver Shadow). Vietnamese retailers such as FPT Shop use the same names for the four standard colours."
+      "a": "On Samsung Vietnam's buy page, checked on 6 December 2026, the Galaxy S26 Ultra colours are Tím Cobalt (Cobalt Violet), Xanh Sky Blue (Sky Blue), Đen Classic (Black) and Trắng Classic (White). The two Special Edition colours are Vàng Hồng (Pink Gold) and Bạc Shadow (Silver Shadow). Vietnamese retailers such as FPT Shop use the same names for the four standard colours."
     },
     {
       "q": "When did the Galaxy S26 Ultra go on sale?",
-      "a": "The Samsung Galaxy S26 Ultra went on sale on 11 March 2026, according to Samsung's UK newsroom. Samsung announced it at Galaxy Unpacked in San Francisco on 25 February 2026, and pre-orders opened that day. Samsung Vietnam's newsroom also gives 11 March as the start of sales through carriers, retailers and Samsung.com."
+      "a": "The Samsung Galaxy S26 Ultra went on sale on 11 March 2026, according to Samsung's UK newsroom. Samsung announced the Galaxy S26 Ultra at Galaxy Unpacked in San Francisco on 25 February 2026, and pre-orders opened that day. Samsung's UK newsroom published these dates in an article on 27 February 2026."
     }
   ],
   "sources": [
@@ -333,11 +344,6 @@
       "title": "[Galaxy Unpacked 2026] A First Look at the Galaxy S26 Series: Samsung's Most Intuitive AI Phone Yet",
       "publisher": "Samsung Newsroom UK",
       "url": "https://news.samsung.com/uk/galaxy-unpacked-2026-a-first-look-at-the-galaxy-s26-series-samsungs-most-intuitive-ai-phone-yet"
-    },
-    {
-      "title": "Samsung Galaxy S26 series và Galaxy Buds4 series chính thức mở bán trên toàn cầu",
-      "publisher": "Samsung Newsroom Vietnam",
-      "url": "https://news.samsung.com/vn/samsung-galaxy-s26-series-va-galaxy-buds4-series-chinh-thuc-mo-ban-tren-toan-cau"
     },
     {
       "title": "Galaxy S26 Ultra – Specs",
@@ -366,7 +372,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-25",
+  "lastChecked": "2026-12-06",
   "images": {
     "hero": {
       "id": "54ec1db4f25e943188478255ba9d882a88abd6e3bb83f758a40af01bbbd59a9d",

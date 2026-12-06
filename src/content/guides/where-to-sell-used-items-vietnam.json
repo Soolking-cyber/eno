@@ -71,7 +71,7 @@
               "**eno.vn**",
               "A classifieds marketplace for expats and locals in Vietnam",
               "Expats and locals selling furniture, electronics and vehicles, or renting out homes",
-              "An interface in 11 languages. Listings and chat are machine-translated."
+              "An interface in 23 languages. Listings and chat are machine-translated."
             ]
           ]
         },
@@ -287,7 +287,7 @@
     },
     {
       "q": "Is there an English website to sell things in Vietnam?",
-      "a": "Yes. eno.vn has an interface in 11 languages and machine-translates listings and chat, so a listing written in English reaches Vietnamese buyers. Oreka and Voggee each have an English switch, though most of their content is in Vietnamese. SafeMart Vietnam says it is built for expats. Chợ Tốt is in Vietnamese."
+      "a": "Yes. eno.vn has an interface in 23 languages and machine-translates listings and chat, so a listing written in English reaches Vietnamese buyers. Oreka and Voggee each have an English switch, though most of their content is in Vietnamese. SafeMart Vietnam says it is built for expats. Chợ Tốt is in Vietnamese."
     },
     {
       "q": "How do I sell everything before leaving Vietnam?",
@@ -357,5 +357,32 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-12-06",
+  "images": {
+    "hero": {
+      "id": "785e22eb38e95769ad92b32e914fa98db2696ffd291001acf0ce8db182f0c366",
+      "w": 1672,
+      "h": 941,
+      "alt": "Faceless figures browse used furniture and household items beneath scenes of local exchange, delivery and handbag appraisal.",
+      "caption": "Ways to sell used belongings in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "319f0116eb59004330c9e84dc6ad69ae4356b770689953d8ec2cde1c331f7f20",
+        "w": 1448,
+        "h": 1086,
+        "after": "which-option-suits-what-you-are-selling",
+        "alt": "Three illustrated groups show furniture beside buyers, small items above a parcel, and accessories being examined.",
+        "caption": "Match your belongings to a suitable selling option."
+      },
+      {
+        "id": "911c083788947c9581a1f3c2cada6c7fd82d7ee3f1b41f4ea71264f2fd60c968",
+        "w": 1448,
+        "h": 1086,
+        "after": "safe-handover",
+        "alt": "A buyer inspects a used desk lamp while the seller waits beside a table in an open public space.",
+        "caption": "Meet in person and inspect the item before any payment or deposit."
+      }
+    ]
+  }
 }

@@ -8,7 +8,7 @@
   "keyPoints": [
     "On 29 November 2026, **Chợ Tốt** showed 4,744 Hanoi listings for furniture and household goods and 1,345 for tables, chairs and sofas. You contact sellers by in-app chat or a reveal-number button.",
     "**Chợ Đồ Cũ Thưởng Thưởng**, at the Bac Thang Long wholesale market in Dong Anh, sells used restaurant, home and office furniture and appliances. Its site says it will hold an item for 48 hours while you come to see it.",
-    "**eno.vn** listings and browsing are currently free, with no commission. Titles and descriptions are translated automatically into 11 languages.",
+    "**eno.vn** listings and browsing are currently free, with no commission. Titles and descriptions are translated automatically.",
     "Used prices vary a lot. On 29 November 2026, Chợ Tốt's Hanoi sofa listings ran from {{vnd:600000}} to {{vnd:13500000}}.",
     "Never send a deposit to hold an item. Pay only when it is in your hands and you have checked it."
   ],
@@ -60,7 +60,7 @@
             [
               "[eno.vn](/c/furniture-appliances)",
               "Classifieds marketplace for expats and locals in Vietnam, with listings from private sellers and official partner shops.",
-              "11 languages. Listing titles and descriptions are translated automatically",
+              "23 languages. Listing titles and descriptions are translated automatically",
               "Listing and browsing are currently free, with no commission, according to eno.vn's help centre as of 29 Nov 2026",
               "In-app chat after you sign in. The seller's phone or Zalo number appears in the chat once the seller has replied"
             ]
@@ -83,7 +83,7 @@
         {
           "type": "ul",
           "items": [
-            "**Translated listings:** the site is available in 11 languages, including English and Vietnamese. Listing titles and descriptions are translated automatically. The help centre warns that machine translation is not perfect, so confirm the details that matter with the seller in chat.",
+            "**Translated listings:** the site is available in 23 languages, including English and Vietnamese. Listing titles and descriptions are translated automatically. The help centre warns that machine translation is not perfect, so confirm the details that matter with the seller in chat.",
             "**Chat:** you need to be signed in to send a message. Each chat covers one buyer, one seller and one listing. The seller's phone or Zalo number appears in the conversation once the seller has replied to you at least once.",
             "**Official partners:** some listings carry an \"Official partner\" tag. On 29 November 2026, the category had two Hanoi listings, both from one official partner shop: a used dual-monitor desk mount and a used Xiaomi robot vacuum."
           ]
@@ -385,5 +385,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-12-06",
+  "images": {
+    "hero": {
+      "id": "7c6399443b09faa7263450cd91faa54bda070424352a8b2b4025e09d09109780",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two people inspect a wooden chair beside a sofa, cabinet and refrigerator on a stylized Hanoi street.",
+      "caption": "Shopping for used furniture and appliances in Hanoi."
+    },
+    "figures": [
+      {
+        "id": "4c6faa7b26be2d30c09a8992e20d76089b4d5024417d488f00987dd729aa23bc",
+        "w": 1448,
+        "h": 1086,
+        "after": "checking-condition",
+        "alt": "A person examines a chair beside an open cabinet and refrigerator, with enlarged views of a joint and door seal.",
+        "caption": "Inspecting furniture joints, hinges and appliance seals before buying."
+      }
+    ]
+  }
 }

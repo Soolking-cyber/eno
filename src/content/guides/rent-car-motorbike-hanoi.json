@@ -77,7 +77,7 @@
             [
               "**eno.vn**: classifieds marketplace for expats and locals",
               "Anyone wanting to message a private owner or shop in their own language",
-              "Interface in 11 languages, with listings and chat machine-translated",
+              "Interface in 23 languages, with listings and chat machine-translated",
               "Posting is currently free. Each listing shows the seller's own price",
               "In-app chat on the listing. Browse [vehicles](/c/vehicles) or [post what you need](/post)"
             ]
@@ -356,5 +356,24 @@
     "motorbike-licence-in-vietnam-for-foreigners",
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-12-06",
+  "images": {
+    "hero": {
+      "id": "ecf7a01bdb8b0139da7a5c1d535919de8a254570a74c664a80e9080d365ef4c3",
+      "w": 1672,
+      "h": 941,
+      "alt": "A flat illustration shows a car, a motorbike and a floating key beside a leafy lake in Hanoi.",
+      "caption": "Car and motorbike rental options in Hanoi."
+    },
+    "figures": [
+      {
+        "id": "cf88f96bd7b4033f66651b0d92af6c9cf8db22b6f17eac8f182c64857b2ae5ec",
+        "w": 1448,
+        "h": 1086,
+        "after": "deposits-and-safety",
+        "alt": "A flat illustration shows a magnifying glass over motorbike scratches, a hand holding a key and stacked coins.",
+        "caption": "Checking vehicle condition and considering the rental deposit."
+      }
+    ]
+  }
 }

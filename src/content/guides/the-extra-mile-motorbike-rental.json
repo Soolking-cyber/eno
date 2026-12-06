@@ -1,0 +1,395 @@
+{
+  "slug": "the-extra-mile-motorbike-rental",
+  "title": "The Extra Mile motorbike rental: prices and deposit",
+  "description": "The Extra Mile's monthly and short-term scooter prices in Saigon, its deposit and document rules, delivery areas and the licence each bike needs.",
+  "h1": "The Extra Mile in Ho Chi Minh City: monthly prices, deposit, delivery and licences",
+  "eyebrow": "Getting around",
+  "intro": "The Extra Mile is a Ho Chi Minh City motorbike rental company, running since 2014, that rents scooters and motorbikes mainly by the month to expats, with city rentals from 2 days. It is an official eno.vn partner. Its office is in the old District 2, and it delivers to central districts. It does not keep your passport as a deposit.",
+  "keyPoints": [
+    "The Extra Mile is **an official eno.vn partner**. You can see its bikes and message the shop at [/theextramile](/theextramile).",
+    "According to The Extra Mile's website, as of December 2026, monthly city rentals start at {{vnd:2800000}} for a Honda Vision v2, Yamaha Janus, Yamaha Freego S or Kymco Candy 50cc.",
+    "According to The Extra Mile's website, as of December 2026, the city-rental security deposit for a Honda Vision v2 is {{vnd:4000000}}. The shop does not hold passports.",
+    "The Extra Mile's FAQ says you pay the first month and the security deposit upfront for a monthly rental, and that renters must be at least 21.",
+    "Under Article 57 of Law 36/2024/QH15, a class A1 licence covers bikes up to 125cc. The Honda SH 150i, Vario 160 and PCX 160 need class A."
+  ],
+  "sections": [
+    {
+      "id": "what-is-the-extra-mile",
+      "title": "What is The Extra Mile?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**The Extra Mile is a motorbike rental business in Ho Chi Minh City.** It rents scooters, electric scooters and larger motorbikes, mostly by the month to people living and working in Vietnam. It also rents bikes for road trips. According to [its website](https://theextramile.co/), it has operated since 2014. The website gives its office as Saigon Mystery Villas, 2 N1 Street, Binh Trung Tay, in the old District 2."
+        },
+        {
+          "type": "p",
+          "text": "The Extra Mile is an official eno.vn partner. Its storefront at [eno.vn/theextramile](/theextramile) is where you pick a bike and message the shop in eno.vn chat. You can also book through the shop's own website."
+        },
+        {
+          "type": "p",
+          "text": "A note on addresses: since 1 July 2025, official addresses in Ho Chi Minh City use the city's 168 new wards and communes, under [Resolution 1685/NQ-UBTVQH15](https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html). Binh Trung Tay is now part of Binh Trung ward. Shops and riders still say \"District 1\" or \"District 2\", and this guide does the same."
+        }
+      ]
+    },
+    {
+      "id": "the-extra-mile-prices",
+      "title": "How much does The Extra Mile charge?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "According to [The Extra Mile's city rental price page](https://theextramile.co/city-rental-prices/), as of December 2026, a month costs {{vnd:2800000}} for the cheapest scooters and {{vnd:5500000}} for a Honda SH 150i ABS. The site says all prices include VAT. These are the prices the site showed on 6 December 2026, and they can change."
+        },
+        {
+          "type": "table",
+          "caption": "The Extra Mile monthly city rental prices (30 days or more), as read on theextramile.co on 6 December 2026",
+          "headers": [
+            "Model",
+            "Price a month",
+            "Licence class (Law 36/2024, Art. 57)"
+          ],
+          "rows": [
+            [
+              "Honda Vision v2 (2019-2020), Yamaha Janus (2021-2022), Yamaha Freego S (2021)",
+              "{{vnd:2800000}}",
+              "A1"
+            ],
+            [
+              "Kymco Candy 50cc (2025-2026), SYM Shark 50cc",
+              "{{vnd:2800000}}",
+              "The Extra Mile says no licence is needed for 50cc; ask the shop"
+            ],
+            [
+              "VinFast Klara S V1 (electric, 2021-2023)",
+              "{{vnd:3000000}}",
+              "The Extra Mile says e-bikes need no licence; ask the shop"
+            ],
+            [
+              "Honda Lead 125 (2017-2021)",
+              "{{vnd:3000000}}",
+              "A1"
+            ],
+            [
+              "Honda PCX 125 (2015-2018)",
+              "{{vnd:3500000}}",
+              "A1"
+            ],
+            [
+              "Yamaha NVX 155 ABS v1 (2017-2018), Honda Winner X (2022)",
+              "{{vnd:3500000}}",
+              "A"
+            ],
+            [
+              "Honda PCX 150 (2019-2020), Yamaha NVX 155 ABS v2 (2022), Honda Vario 160 (2023)",
+              "{{vnd:4500000}}",
+              "A"
+            ],
+            [
+              "Honda SH 150i ABS (2021), Honda PCX 160 (2022), Yamaha XSR 155 (2020-2022)",
+              "{{vnd:5500000}}",
+              "A"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Two pages, two prices for the ADV",
+          "text": "On 6 December 2026 the shop's fleet page and its price page gave different monthly prices for the Honda ADV 150 and ADV 160. Ask for the price in writing before you book either bike."
+        },
+        {
+          "type": "h3",
+          "text": "Can I rent for less than a month?"
+        },
+        {
+          "type": "p",
+          "text": "Yes. The Extra Mile's FAQ says city rentals start at 2 days. Its price page gives a total for every length of rental from 2 to 30 days, and from 31 days it uses the 30-day rate. The optional Damage Waiver adds to each total."
+        },
+        {
+          "type": "table",
+          "caption": "The Extra Mile city rental totals for two price bands, without and with Damage Waiver, as read on theextramile.co on 6 December 2026",
+          "headers": [
+            "Length",
+            "Vision v2, Janus band",
+            "Same, with Damage Waiver",
+            "SH 150i, PCX 160 band",
+            "Same, with Damage Waiver"
+          ],
+          "rows": [
+            [
+              "2 days",
+              "{{vnd:560000}}",
+              "{{vnd:696000}}",
+              "{{vnd:1100000}}",
+              "{{vnd:1366000}}"
+            ],
+            [
+              "7 days",
+              "{{vnd:1360000}}",
+              "{{vnd:1670000}}",
+              "{{vnd:2670000}}",
+              "{{vnd:3279000}}"
+            ],
+            [
+              "15 days",
+              "{{vnd:2030000}}",
+              "{{vnd:2477000}}",
+              "{{vnd:3960000}}",
+              "{{vnd:4831000}}"
+            ],
+            [
+              "30 days",
+              "{{vnd:2800000}}",
+              "{{vnd:3394000}}",
+              "{{vnd:5500000}}",
+              "{{vnd:6666000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Does The Extra Mile rent bigger bikes?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, for road trips. According to [The Extra Mile's fleet page](https://theextramile.co/premium-motorbike-rental/), as of December 2026, the Kawasaki Versys X 300, Honda CB500X and Honda CRF150L are offered for road trips only, priced in US dollars a day. The Honda CB500X is listed at US$60 a day. All of these need a class A licence."
+        }
+      ]
+    },
+    {
+      "id": "how-much-is-a-motorbike-in-vietnam",
+      "title": "How much is a motorbike in Vietnam to rent by the month?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In Ho Chi Minh City, a monthly rental of an everyday scooter starts at a few million đồng, and a large scooter costs about twice that. According to The Extra Mile's website, as of December 2026, a Honda Vision v2 or Yamaha Janus costs {{vnd:2800000}} a month. A Honda SH 150i ABS costs {{vnd:5500000}} a month."
+        },
+        {
+          "type": "p",
+          "text": "Renting by the month costs much less per day. On The Extra Mile's [Honda Vision v2 page](https://theextramile.co/motorbikes/honda-vision-v2-2019-2020/), the first day costs {{vnd:280000}}. The 30-day price of {{vnd:2800000}} works out at about {{vnd:93000}} a day. For anything longer than about two weeks, compare the 15-day and 30-day totals in the table above before you choose."
+        },
+        {
+          "type": "p",
+          "text": "The price is not the whole cost. Add the optional Damage Waiver, any delivery outside the shop's zones, and a card fee if you pay by card: the shop's FAQ lists a 3% processing fee for card payments. Ask for the full total, including the deposit, before you agree."
+        }
+      ]
+    },
+    {
+      "id": "deposit-documents-delivery",
+      "title": "What deposit and documents does The Extra Mile need?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The Extra Mile takes a security deposit, and it does not hold passports. According to its Honda Vision v2 page, as of December 2026, the city-rental security deposit for that bike is {{vnd:4000000}}. Its [FAQ](https://theextramile.co/faqs/) says that for a monthly city rental you pay the first month and the security deposit upfront."
+        },
+        {
+          "type": "p",
+          "text": "The FAQ also says it asks for a US$100 pre-deposit when you book, which counts towards the rental. A card payment may be held as a pre-authorisation, which the shop says is not a charge and is cancelled when the rental ends. To book, the shop asks for a photo of your passport, an address in Vietnam (a hotel is fine) and a phone number. The minimum age is 21."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Keep your original passport",
+          "text": "The Extra Mile's FAQ says the shop does not keep passports or other important documents. If any rental shop asks for your original passport, offer a photocopy or a cash deposit instead, and get a receipt that shows the amount and when you get it back."
+        },
+        {
+          "type": "h3",
+          "text": "Does The Extra Mile deliver the bike?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, for city rentals of 3 days or more. According to the shop's FAQ, as of December 2026, delivery is free between 9:30 and 17:00 to Thu Duc (including the old Districts 2 and 9), Binh Thanh, Phu Nhuan, Tan Binh and Districts 1, 3, 4 and 7. Its price page also lists Districts 5, 10 and 11, while the FAQ does not, so confirm your address first. Delivery outside working hours costs extra, and on Sundays visits are by appointment."
+        },
+        {
+          "type": "h3",
+          "text": "What happens if the bike is damaged or stolen?"
+        },
+        {
+          "type": "p",
+          "text": "You pay, unless a waiver covers it. The FAQ says the Damage Waiver covers damage to the bike, but not third-party damage, injury, theft or loss. If the bike is stolen, you pay the bike's value stated in the contract. If police impound it, you pay the fines and related fees. The shop recommends private travel insurance and a guarded car park."
+        }
+      ]
+    },
+    {
+      "id": "how-to-rent-a-motorbike",
+      "title": "How do I rent a bike from The Extra Mile?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You can book The Extra Mile by signing in to eno.vn, opening [/theextramile](/theextramile) and messaging the shop. You can also book through [its own website](https://theextramile.co/). In both cases the steps are the same."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Choose a bike your licence covers",
+              "text": "Match the bike to the licence class you actually hold (see the table above). A 125cc scooter is enough for city commuting."
+            },
+            {
+              "title": "Ask for the price and terms",
+              "text": "Give the model, your dates or number of months, and where you want the bike. Ask for the total price, the deposit and when you get it back, and whether you want the Damage Waiver. Also ask who pays for damage, theft or an impounded bike."
+            },
+            {
+              "title": "Get the answers in writing",
+              "text": "Keep the whole arrangement in one eno.vn chat, or in email with the shop, so you have a written record."
+            },
+            {
+              "title": "Check the bike at handover",
+              "text": "Film the bike all round. Check the plate against the registration certificate, test the brakes, horn and lights, and make sure the helmets fit."
+            },
+            {
+              "title": "Return it as agreed",
+              "text": "Bring the bike back on time. Get your deposit back at the handover, or a written reason for any deduction."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For the general handover checks and how deposits work in the city, see [renting a motorbike in Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "licence-for-a-rental-motorbike",
+      "title": "Which licence do I need to ride a rented motorbike?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For a scooter up to 125cc you need a class A1 licence. Anything larger, such as the Honda SH 150i or the Vario 160, needs class A. [Article 57 of Law 36/2024/QH15](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57) sets A1 at up to 125cc or an electric motor of up to 11 kW. Class A covers anything above that."
+        },
+        {
+          "type": "p",
+          "text": "The same article accepts some foreign licences, for the vehicle type they cover. It also accepts an international driving permit issued by a country in the 1968 Vienna Convention. You must carry the permit together with your valid home licence, and the permit cannot outlast that licence. The Extra Mile's Honda Vision v2 page asks for \"A1 or IDP 1968 with category A1\". To check whether yours counts, see [the international driving permit in Vietnam](/guides/international-driving-permit-vietnam)."
+        },
+        {
+          "type": "p",
+          "text": "A rental shop does not decide whether you are riding legally. The licence you hold decides that. If you are staying long term, a Vietnamese licence is the lasting answer: see [getting a motorbike licence in Vietnam as a foreigner](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)."
+        }
+      ]
+    },
+    {
+      "id": "which-to-choose",
+      "title": "Should I rent by the day or by the month?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Rent for a few days at first, and by the month once you ride to work every day. If you only make a few trips a week, ride-hailing or the metro may cost less."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**A few days:** The Extra Mile's city rentals start at 2 days, but delivery starts at 3 days. See [getting around Ho Chi Minh City](/teach-in-vietnam/getting-around-ho-chi-minh-city).",
+            "**A month or more:** the 30-day rate applies from day 30 onwards, so you can compare models on [The Extra Mile's eno.vn storefront](/theextramile) before you message.",
+            "**Bigger scooters:** the SH 150i and PCX 160 are comfortable for longer rides but need class A.",
+            "**Buying instead:** if you are staying a year or more, compare a rental with a used bike in [Vehicles](/c/vehicles)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Renting outside Ho Chi Minh City. See [motorbike rental in Vietnam](/guides/renting-a-motorbike-in-vietnam).",
+            "Traffic fines and what to do after an accident. See the [Ho Chi Minh City motorbike rental guide](/guides/renting-a-motorbike-in-ho-chi-minh-city).",
+            "The Extra Mile's road-trip prices and guided tours. Ask the shop for a quote."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is The Extra Mile motorbike rental?",
+      "a": "The Extra Mile is a motorbike rental company in Ho Chi Minh City, running since 2014, with its office in the old District 2. The Extra Mile rents scooters, electric scooters and larger motorbikes, mostly by the month to expats, and also for road trips. The Extra Mile is an official eno.vn partner, so you can message the shop on eno.vn or book through its own website."
+    },
+    {
+      "q": "How much is The Extra Mile per month?",
+      "a": "The Extra Mile's monthly price depends on the bike. Small scooters such as the Honda Vision v2 and Yamaha Janus are the cheapest, the Honda Lead and PCX 125 cost a little more, and the Honda SH 150i ABS costs about twice the cheapest. The exact figures, as read on The Extra Mile's website on 6 December 2026, are in the price table in this guide."
+    },
+    {
+      "q": "How much is a motorbike in Vietnam to rent per month?",
+      "a": "A monthly motorbike rental in Ho Chi Minh City is cheapest for a small scooter and roughly double for a large scooter such as the Honda SH 150i. Renting by the month costs much less per day than renting by the day. The tables in this guide give The Extra Mile's monthly and short-term prices, as read on its website on 6 December 2026."
+    },
+    {
+      "q": "Does The Extra Mile take a passport as a deposit?",
+      "a": "No. The Extra Mile's FAQ says the shop does not keep passports or other important documents. The Extra Mile takes a security deposit instead, paid upfront with the first month on a monthly rental, and asks for a passport photo, an address in Vietnam and a phone number to book. The deposit amount depends on the bike, so ask before you pay."
+    },
+    {
+      "q": "Does The Extra Mile deliver bikes?",
+      "a": "Yes. The Extra Mile delivers city rentals of 3 days or more, and delivery is free on weekdays to Thu Duc, Binh Thanh, Phu Nhuan, Tan Binh and Districts 1, 3, 4 and 7, according to its FAQ in December 2026. Delivery outside working hours costs extra. Confirm your address with The Extra Mile before booking, because its pages list slightly different areas."
+    },
+    {
+      "q": "What licence do I need to rent a Honda SH in Vietnam?",
+      "a": "A Honda SH 150i is over 125cc, so in Vietnam it needs a class A licence under Article 57 of Law 36/2024/QH15. A class A1 licence covers only bikes up to 125cc or electric motors up to 11 kW. A foreigner may instead carry an international driving permit together with a valid home licence that covers the same class."
+    },
+    {
+      "q": "Is The Extra Mile on eno.vn?",
+      "a": "Yes. The Extra Mile is an official eno.vn partner with a storefront at eno.vn/theextramile. You sign in, choose a bike and message The Extra Mile in eno.vn chat about price, deposit and delivery. The Extra Mile sets its own terms, so keep the price, the deposit and the return date in writing in that chat."
+    }
+  ],
+  "sources": [
+    {
+      "title": "City Rental Prices",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/city-rental-prices/"
+    },
+    {
+      "title": "FAQs",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/faqs/"
+    },
+    {
+      "title": "Honda Vision v2 (2019-2020)",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/motorbikes/honda-vision-v2-2019-2020/"
+    },
+    {
+      "title": "View Rental Motorbikes Ho Chi Minh City",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/premium-motorbike-rental/"
+    },
+    {
+      "title": "The Extra Mile",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/"
+    },
+    {
+      "title": "Luật Trật tự, an toàn giao thông đường bộ 2024, Điều 57",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
+    {
+      "title": "Resolution 1685/NQ-UBTVQH15 2025 reorganization of commune-level administrative divisions of Ho Chi Minh in 2025",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-06",
+  "images": {
+    "hero": {
+      "id": "78237097a158729f203bfc64a90b535167a6934ce1e0264fd957044ef99c060e",
+      "w": 1672,
+      "h": 941,
+      "alt": "A flat illustration shows a scooter and a semi-automatic motorbike beside a leafy Ho Chi Minh City streetscape.",
+      "caption": "Motorbike rental in Ho Chi Minh City."
+    },
+    "figures": [
+      {
+        "id": "2d4f9d892d972500be7554387515d1b2665d3ab87672ab5a7e19ea6fa523b0f0",
+        "w": 1448,
+        "h": 1086,
+        "after": "deposit-documents-delivery",
+        "alt": "A conceptual illustration groups a motorbike key, blank papers and coin shapes beneath two empty speech bubbles.",
+        "caption": "Ask about the deposit and required documents before paying."
+      }
+    ]
+  }
+}
