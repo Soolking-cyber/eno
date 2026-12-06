@@ -101,8 +101,13 @@ export function TeacherProfileLink({ href, className }: { href: string; classNam
  * a linked job is applied for on another site. NOT the plan's "your FULL job ad": a pasted ad is rarely publishable whole —
  * the publish guard refuses contact details in the text (phone, email, links, handles), and the job-text screen refuses
  * the lines a job ad may not carry (job-listing.ts jobTextProblem, which ships with this prompt) — so "full" would promise
- * what the Publish button then refuses. NOT "…and appear in Google's job search": eno marks up no job yet, and the plan
- * adds that clause only once first-party JobPosting is live.
+ * what the Publish button then refuses.
+ * GOOGLE'S JOB SEARCH (owner 2026-12-06, "add it", once first-party JobPosting went live in listing-jsonld.ts jobLd):
+ * the paragraph adds "Ads from business accounts can also appear in Google's job search". ⛔ BUSINESS ACCOUNTS, BECAUSE
+ * THAT IS THE PART A READER CAN ACT ON: a JobPosting needs an Organization as the employer, so a private person's job
+ * publishes none (jobLd; an official partner and a storefront eno set up for an employer count as organisations too). "CAN" because Google decides what it shows (its job search covers Vietnam: developers.google.com/search/
+ * docs/appearance/structured-data/job-posting, Region availability, read 2026-12-06). The compact /schools `row` keeps
+ * the one-line link.
  * ⚠️ "FREE" ONLY THROUGH POSTING_IS_FREE (site-identity.ts — the fee clauses of the Terms and the Regulations, both
  * editions), in two literal tr() pairs as the footer has them: the day a fee is announced, the word goes with the flag.
  * ⚠️ prefetch={false}, WARMED ON INTENT: /post is prerendered, so Next's viewport prefetch fetches the wizard's route for
@@ -135,6 +140,8 @@ export function PostJobLink({ href, row = false, className }: { href: string; ro
       <Link href={href} prefetch={false} onPointerDown={warm} onMouseEnter={warm} data-cross-link="post-job" className="font-bold text-accent-foreground underline decoration-1 underline-offset-3">
         {act}
       </Link>
+      {'. '}
+      {tr('Ads from business accounts can also appear in Google\'s job search.', 'Tin của tài khoản doanh nghiệp cũng có thể xuất hiện trên mục việc làm của Google.')}
     </p>
   )
 }

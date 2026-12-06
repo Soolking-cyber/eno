@@ -290,6 +290,7 @@ export const UI_STRINGS: string[] = [
   "Adoring",
   "Ads",
   "Ads and commission",
+  "Ads from business accounts can also appear in Google's job search.",
   "Ads removed",
   "Ads sold by the platform itself — an advertiser’s own ad card, or a listing its shop pays to promote — appear only in the places set out at /advertising-policy, and always carry an “Ad” label. Paying for one does not change any listing’s score.",
   "Adult",

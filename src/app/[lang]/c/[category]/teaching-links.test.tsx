@@ -262,8 +262,8 @@ async function promptWithFee(free: boolean): Promise<{ en: string; vi: string; e
 describe('<PostJobLink> — on a teaching job, /c/jobs and /schools', () => {
   it('asks a school to post its job, "free" while POSTING_IS_FREE holds, in each language and both forms', async () => {
     expect(await promptWithFee(true)).toEqual({
-      en: 'Hiring? Post your job ad free on eno',
-      vi: 'Bạn cần tuyển người? Đăng tin tuyển dụng miễn phí trên eno',
+      en: 'Hiring? Post your job ad free on eno. Ads from business accounts can also appear in Google\'s job search.',
+      vi: 'Bạn cần tuyển người? Đăng tin tuyển dụng miễn phí trên eno. Tin của tài khoản doanh nghiệp cũng có thể xuất hiện trên mục việc làm của Google.',
       enRow: 'Hiring? Post your job ad free on eno',
       viRow: 'Bạn cần tuyển người? Đăng tin tuyển dụng miễn phí trên eno',
     })
@@ -272,8 +272,8 @@ describe('<PostJobLink> — on a teaching job, /c/jobs and /schools', () => {
   it('drops "free" the moment POSTING_IS_FREE does — the flag is the one place a fee is decided', async () => {
     const paid = await promptWithFee(false)
     expect(paid).toEqual({
-      en: 'Hiring? Post your job ad on eno',
-      vi: 'Bạn cần tuyển người? Đăng tin tuyển dụng trên eno',
+      en: 'Hiring? Post your job ad on eno. Ads from business accounts can also appear in Google\'s job search.',
+      vi: 'Bạn cần tuyển người? Đăng tin tuyển dụng trên eno. Tin của tài khoản doanh nghiệp cũng có thể xuất hiện trên mục việc làm của Google.',
       enRow: 'Hiring? Post your job ad on eno',
       viRow: 'Bạn cần tuyển người? Đăng tin tuyển dụng trên eno',
     })
@@ -286,9 +286,16 @@ describe('<PostJobLink> — on a teaching job, /c/jobs and /schools', () => {
     expect(text('vi', <PostJobLink href={POST_JOB} />)).toBe(want.vi)
   })
 
-  it('promises a post on eno — nothing about Google or job search (no first-party JobPosting yet)', async () => {
+  it('Google\'s job search only in the paragraph, only for business accounts, and only as "can" (first-party JobPosting, 2026-12-06)', async () => {
     for (const free of [true, false]) {
-      for (const s of Object.values(await promptWithFee(free))) expect(s).not.toMatch(/google|search|tìm kiếm/i)
+      const p = await promptWithFee(free)
+      expect(p.en).toMatch(/Ads from business accounts can also appear in Google's job search\.$/)
+      expect(p.vi).toMatch(/tài khoản doanh nghiệp cũng có thể xuất hiện trên mục việc làm của Google\.$/)
+      // The compact /schools row keeps the one-line link.
+      expect(p.enRow).not.toMatch(/google/i)
+      expect(p.viRow).not.toMatch(/google/i)
+      // Never a promise for every ad: Google decides, and a personal account's job carries no JobPosting.
+      expect(p.en).not.toMatch(/will appear|your (job )?ad (will )?appears?/i)
     }
   })
 
@@ -302,8 +309,9 @@ describe('<PostJobLink> — on a teaching job, /c/jobs and /schools', () => {
     const a = anchor('vi', <PostJobLink href={POST_JOB} />)
     expect(a?.getAttribute('href')).toBe(POST_JOB)
     expect(a?.getAttribute('data-cross-link')).toBe('post-job')
-    // The question stays outside the link; the link is the action.
-    expect(text('vi', <PostJobLink href={POST_JOB} />)).toBe(`Bạn cần tuyển người? ${(a?.textContent ?? '').trim()}`)
+    // The question stays outside the link; the link is the action; the Google line follows it, outside the link too.
+    expect(text('vi', <PostJobLink href={POST_JOB} />)).toBe(`Bạn cần tuyển người? ${(a?.textContent ?? '').trim()}. Tin của tài khoản doanh nghiệp cũng có thể xuất hiện trên mục việc làm của Google.`)
+    expect(a?.textContent).not.toMatch(/Google/)
     expect(a?.textContent).toMatch(/^Đăng /)
     expect(html('en', <PostJobLink href={POST_JOB} className="order-12 mt-0" />)).toMatch(/^<p class="[^"]*order-12 mt-0/)
   })
