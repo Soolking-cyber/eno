@@ -38,7 +38,8 @@ export function carHubTitle(data: VehicleHubData, lang: 'en' | 'vi', fallback: s
   const all = data.cohorts.find((c) => c.key === 'all')?.summary
   if (!all || all.kind === 'too-few') return fallback
   const money = formatMoneyFull(all.kind === 'range' ? all.min : all.median, '₫', lang)
-  if (lang === 'vi') return all.kind === 'range' ? `Thuê Xe Tự Lái TP.HCM Từ ${money}/Ngày, 4, 5 Và 7 Chỗ` : `Thuê Xe Tự Lái TP.HCM: Khoảng ${money}/Ngày, 4, 5 Và 7 Chỗ`
+  // Vietnamese without "4, 5 Và 7 Chỗ": with them the title passed what a result shows, and withinResult cut it to its head, "Thuê Xe Tự Lái TP.HCM", price gone (live 2026-12-06).
+  if (lang === 'vi') return all.kind === 'range' ? `Thuê Xe Tự Lái TP.HCM Từ ${money}/Ngày` : `Thuê Xe Tự Lái TP.HCM: Khoảng ${money}/Ngày`
   return all.kind === 'range' ? `Car Rental in Ho Chi Minh City from ${money} a Day` : `Car Rental in Ho Chi Minh City: about ${money} a Day`
 }
 
