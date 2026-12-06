@@ -72,6 +72,12 @@ describe('LinkSelect · the links', () => {
     expect(box.querySelector('a[href="/vi/c/rentals"]')?.getAttribute('hreflang')).toBe('vi-VN')
     expect(box.querySelector('a[href="/ko/c/rentals"]')?.getAttribute('lang')).toBe('ko')
     expect(box.querySelector('a[href="/ko/c/rentals"]')?.textContent).toBe('한국어')
+    // ⛔ Collapsed by CSS, never under the `hidden` attribute (e2e/ci/crawler-html.spec.ts: no word under [hidden]).
+    expect([...box.querySelectorAll('a[href]')].filter((a) => a.closest('[hidden]'))).toEqual([])
+    // …by the class that collapses the Content where it sits inline, in the Item (the server HTML).
+    const ko = box.querySelector('a[href="/ko/c/rentals"]')
+    expect(ko?.closest('[data-link-select-inline]')).not.toBeNull()
+    expect(ko?.closest('[class~="in-data-link-select-inline:hidden"]')).not.toBeNull()
   })
 
   it('the links stay in the DOM before, during and after an open', async () => {

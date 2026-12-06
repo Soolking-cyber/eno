@@ -719,7 +719,7 @@ export function LinkSelect({
         aria-label={label}
       >
         <NavigationMenuPrimitive.List className="contents">
-          <NavigationMenuPrimitive.Item value={MENU} className="contents">
+          <NavigationMenuPrimitive.Item value={MENU} className="contents" data-link-select-inline="">
             <NavigationMenuPrimitive.Trigger
               ref={picker.triggerRef}
               aria-label={`${label}: ${selectedOption?.label ?? ''}`}
@@ -729,7 +729,13 @@ export function LinkSelect({
               <span className="truncate">{selectedOption?.label}</span>
               <TriggerGlyph open={picker.open} />
             </NavigationMenuPrimitive.Trigger>
-            <NavigationMenuPrimitive.Content keepMounted className="w-64">
+            {/* ⛔ COLLAPSED BY CSS, NEVER BY THE `hidden` ATTRIBUTE (Seobility crawl 7, 2026-11-25: a crawler skipped the
+                footer's links under [hidden]; e2e/ci/crawler-html.spec.ts fails any word under [hidden] in the HTML a crawler
+                reads). Base UI marks a closed keepMounted Content `hidden`; `hidden={false}` overrides it (element props merge
+                last) and the class collapses it instead — WHERE IT SITS INLINE, in this Item: the server HTML and the page before
+                the menu first opens. Moved into the popup it is shown, and the popup's own open state and exit animation decide
+                (the Positioner's, as Base UI intends), so the rows fade with the card instead of vanishing on its first frame. */}
+            <NavigationMenuPrimitive.Content keepMounted hidden={false} className="w-64 in-data-link-select-inline:hidden">
               <div className="flex items-center gap-2 border-b border-border px-3 py-2.5">
                 <Search className="h-4 w-4 shrink-0 text-ink-4" aria-hidden="true" />
                 <input
