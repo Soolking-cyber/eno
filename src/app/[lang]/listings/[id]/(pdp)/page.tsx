@@ -924,8 +924,9 @@ export default async function ListingPage({ params }: Props) {
 
   /**
    * THE ONE ITEM THIS PAGE PUBLISHES, BY KIND (src/lib/listing-jsonld.ts, SEO wave B, S3): a Product
-   * for goods, a RealEstateListing for a rental, a Service for a service, and nothing for a job, a
-   * wanted post, an event, a short stay or vehicle hire. It replaced one Product+Offer on every
+   * for goods, a RealEstateListing for a rental, a Service for a service, a JobPosting for a job an
+   * employer posted here (2026-12-06; a linked job gets none), and nothing for a wanted post, an
+   * event, a short stay or vehicle hire. It replaced one Product+Offer on every
    * listing but a job, which said rentals were for sale, services were used products, an unset
    * condition was "used", every price expired after 90 days, and own listings shipped free with no
    * returns. The builder is pure; this page only hands it the row's fields.
@@ -1539,10 +1540,10 @@ export default async function ListingPage({ params }: Props) {
       {/* JSON-LD — indexable listings only (no rich snippets for hidden/sold/pending) */}
       {indexable && (
         <>
-          {/* ⛔ NO ITEM ON A JOB — an employer's own post included: a salary is not a price and a job is
-              not a product, and Google reads Product markup on one as misrepresentation. The same
-              holds for a wanted post, an event, a short stay and vehicle hire: listingJsonLd returns
-              null for each, and the breadcrumb stays. */}
+          {/* ⛔ NO PRODUCT ON A JOB: a salary is not a price and a job is not a product, and Google reads
+              Product markup on one as misrepresentation. An employer's own job publishes a JobPosting
+              instead (2026-12-06); a linked job, a wanted post, an event, a short stay and vehicle hire
+              publish nothing: listingJsonLd returns null for each, and the breadcrumb stays. */}
           {itemLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(itemLd) }} />}
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbLd) }} />
         </>

@@ -301,7 +301,7 @@ describe('services → Service', () => {
 })
 
 describe('everything else → nothing', () => {
-  it('14. job, wanted and event publish nothing; goods marked sold are SoldOut', () => {
+  it('14. wanted and event publish nothing, nor a private person\'s job; goods marked sold are SoldOut', () => {
     for (const listingType of ['job', 'wanted', 'event', 'auction']) expect(listingJsonLd(input({ listingType })), listingType).toBeNull()
     expect(offersOf(ld(input({ status: 'sold' }))).availability).toBe('https://schema.org/SoldOut')
   })
@@ -362,5 +362,96 @@ describe('15. the sweep: the old block\'s false statements never come back', () 
       expect(o).not.toHaveProperty('price')
       expect(refQtyOf(o).value).toBe(1)
     }
+  })
+})
+
+/** A job an employer posted on eno.vn: a school's storefront, monthly salary, full-time, in a Hanoi district. */
+function job(over: Partial<ListingLdInput> = {}): ListingLdInput {
+  return input({
+    id: 'job-1',
+    title: 'Preschool English Teacher',
+    description: '**Duties:**\n- Teach ages 3–6\n- 25 hours a week',
+    images: [],
+    price: 25_000_000,
+    priceUnit: 'VND/month',
+    listingType: 'job',
+    categorySlug: 'jobs',
+    categoryName: 'Jobs',
+    subcategorySlug: 'teaching',
+    sellerId: 'school-1',
+    sellerName: 'La Mia Casa',
+    sellerHasOwner: true,
+    sellerIsBusiness: true,
+    attributes: { jobtype: 'fulltime', workMode: 'on-site' },
+    district: 'Quận Tây Hồ',
+    city: 'Hà Nội',
+    postedAt: '2026-12-02T03:00:00.000Z',
+    ...over,
+  })
+}
+
+describe('an employer\'s own job → JobPosting (2026-12-06)', () => {
+  it('states the title, text, date, employer, type, place and monthly salary the page shows', () => {
+    expect(listingLdKind({ listingType: 'job', categorySlug: 'jobs' })).toBe('job')
+    expect(ld(job())).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'JobPosting',
+      url: URL_OF('job-1'),
+      title: 'Preschool English Teacher',
+      description: 'Duties: Teach ages 3–6. 25 hours a week',
+      datePosted: '2026-12-02T03:00:00.000Z',
+      hiringOrganization: { '@type': 'Organization', name: 'La Mia Casa' },
+      employmentType: 'FULL_TIME',
+      jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Quận Tây Hồ', addressRegion: 'Hà Nội', addressCountry: 'VN' } },
+      baseSalary: { '@type': 'MonetaryAmount', currency: 'VND', value: { '@type': 'QuantitativeValue', value: 25_000_000, unitText: 'MONTH' } },
+    })
+  })
+
+  it('a linked job, a job no longer active, and a private person\'s post publish nothing', () => {
+    expect(listingJsonLd(job({ imported: true, sellerHasOwner: false }))).toBeNull()
+    for (const status of ['sold', 'expired', 'stale', 'hidden']) expect(listingJsonLd(job({ status })), status).toBeNull()
+    expect(listingJsonLd(job({ sellerIsBusiness: false }))).toBeNull()
+  })
+
+  it('an organisation is a business account, an official partner, or a storefront nobody owns', () => {
+    expect(ld(job({ sellerIsBusiness: false, sellerOfficialPartner: true }))['@type']).toBe('JobPosting')
+    expect(ld(job({ sellerIsBusiness: false, sellerHasOwner: false }))['@type']).toBe('JobPosting')
+  })
+
+  it('a remote job is TELECOMMUTE beside the place the post gives, and never a country rule nobody set', () => {
+    for (const j of [job({ attributes: { jobtype: 'parttime', workMode: 'remote' } }), job({ attributes: { jobtype: 'remote' } }), job({ subcategorySlug: 'remote-freelance', attributes: {} })]) {
+      const n = ld(j)
+      expect(n.jobLocationType).toBe('TELECOMMUTE')
+      expect((n.jobLocation as Node).address).toMatchObject({ addressRegion: 'Hà Nội', addressCountry: 'VN' })
+      expect(n).not.toHaveProperty('applicantLocationRequirements')
+    }
+    expect(ld(job())).not.toHaveProperty('jobLocationType')
+  })
+
+  it('a remote job with no place publishes nothing (valid markup would need a country nobody stated)', () => {
+    expect(listingJsonLd(job({ attributes: { workMode: 'remote' }, district: null, city: null }))).toBeNull()
+    // An on-site job with no place still states the country, as the rentals do.
+    expect((ld(job({ district: null, city: null })).jobLocation as Node).address).toEqual({ '@type': 'PostalAddress', addressCountry: 'VN' })
+  })
+
+  it('employment types map from the form; the Internship shelf is INTERN; an unknown type states none', () => {
+    expect(ld(job({ attributes: { jobtype: 'parttime' } })).employmentType).toBe('PART_TIME')
+    expect(ld(job({ attributes: { jobtype: 'freelance' } })).employmentType).toBe('CONTRACTOR')
+    expect(ld(job({ subcategorySlug: 'internship', attributes: { jobtype: 'parttime' } })).employmentType).toEqual(['PART_TIME', 'INTERN'])
+    expect(ld(job({ attributes: { jobtype: 'toString' } }))).not.toHaveProperty('employmentType')
+    expect(ld(job({ attributes: null }))).not.toHaveProperty('employmentType')
+  })
+
+  it('salary: a bare unit is a month (as the page prints it), an hour stays an hour; none at 0 or beside the seller\'s own words', () => {
+    expect((ld(job({ priceUnit: 'VND' })).baseSalary as Node).value).toMatchObject({ unitText: 'MONTH' })
+    expect((ld(job({ priceUnit: 'VND/hour', price: 250_000 })).baseSalary as Node).value).toMatchObject({ value: 250_000, unitText: 'HOUR' })
+    expect(ld(job({ price: 0 }))).not.toHaveProperty('baseSalary')
+    expect(ld(job({ priceUnit: 'VND/kg' }))).not.toHaveProperty('baseSalary')
+    expect(ld(job({ attributes: { jobtype: 'fulltime', salaryText: '20–30 million / month' } }))).not.toHaveProperty('baseSalary')
+  })
+
+  it('no closing date, no one-step apply, and never a Product or an Offer', () => {
+    const n = ld(job())
+    for (const k of ['validThrough', 'directApply', 'offers', 'brand', 'aggregateRating']) expect(n, k).not.toHaveProperty(k)
   })
 })

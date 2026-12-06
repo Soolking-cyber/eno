@@ -28,7 +28,8 @@ import { plainSnippet } from '@/lib/strip-md'
  *               LeaseOut Offer priced per unit. Short stays and vehicle hire → null.
  *   goods     → Product with an Offer (a booking: an AggregateOffer with `lowPrice`).
  *   services  → Service, with an Offer only when there is a price.
- *   job, wanted, event, anything else → null. The page keeps its BreadcrumbList either way.
+ *   jobs      → JobPosting, only for a job an EMPLOYER posted on eno.vn (below). A linked job is null.
+ *   wanted, event, anything else → null. The page keeps its BreadcrumbList either way.
  *
  * ⛔ NONE OF THEM CARRIES RETURN OR SHIPPING TERMS. Both described how *eno* fulfils a sale, and eno
  * fulfils none: publishing "returns not permitted" for a product we do not sell is a claim we have
@@ -87,7 +88,7 @@ export type ListingLdInput = {
   postedAt: string
 }
 
-export type ListingLdKind = 'rental' | 'goods' | 'service'
+export type ListingLdKind = 'rental' | 'goods' | 'service' | 'job'
 
 const LEASE_OUT = 'http://purl.org/goodrelations/v1#LeaseOut'
 
@@ -110,7 +111,8 @@ const RENTAL_ENTITY: ReadonlyMap<string, 'Apartment' | 'House' | 'Room' | 'Place
 /** Which of the three shapes a listing takes, or null when it publishes no item at all. */
 export function listingLdKind(l: Pick<ListingLdInput, 'listingType' | 'categorySlug'>): ListingLdKind | null {
   const t = l.listingType
-  if (t === 'job' || t === 'wanted' || t === 'event') return null
+  if (t === 'job') return 'job'
+  if (t === 'wanted' || t === 'event') return null
   /**
    * ⚠️ THE CATEGORY COUNTS AS WELL AS THE TYPE. Every production rental is `rent`, but the CI fixture
    * `ci-l-4` is a `sell` row in rentals with the bare unit 'month' (scripts/ci-fixtures.ts), and the
@@ -347,12 +349,95 @@ function serviceLd(l: ListingLdInput): Record<string, unknown> {
   }
 }
 
+/**
+ * ── A JOB AN EMPLOYER POSTED HERE → JobPosting (owner 2026-12-06, "1 by 1 go": the agentic-commerce audit found that
+ * first-party jobs carried no structured data, so Google's job search and the agents that read it could not see them).
+ *
+ * ⛔ ONLY A FIRST-PARTY, LIVE JOB FROM AN ORGANISATION. Null for:
+ *   · a LINKED job (`imported`: the posting lives on a board or a school's careers site and is applied for there — eno
+ *     marked those up never, on purpose: jobs-vietnam-expats/page.tsx);
+ *   · a job that is not `active` (Google's policy: a filled or closed job must not stay marked up);
+ *   · a private person's post (a tutor wanted by a parent): `hiringOrganization` is an Organization in Google's guide,
+ *     and a person published as one is a false statement. Organisation = the seller rule `sellerNode` uses.
+ * WHAT IT STATES, all of it already on the page: the title, the seller's text, the posting date, the employer (the
+ * storefront's name), the employment type the form records (`jobtype`; the Internship shelf is INTERN), the place
+ * (district, city, Vietnam), TELECOMMUTE beside it for a remote job, and the salary when the price has a period.
+ * ⛔ NO validThrough (a direct post stores no closing date, and a guessed one is a claim), NO directApply (applying means
+ * signing in to chat, not a one-step form), NO salary for a price of 0, a unit with no period, or a row whose page
+ * prints the seller's salary words (`salaryText`) instead of the figure.
+ */
+const EMPLOYMENT_TYPE: ReadonlyMap<string, string> = new Map([
+  ['fulltime', 'FULL_TIME'],
+  ['parttime', 'PART_TIME'],
+  ['contract', 'CONTRACTOR'],
+  ['freelance', 'CONTRACTOR'],
+  ['temporary', 'TEMPORARY'],
+])
+/** UN/CEFACT unit (UNIT_CODES) → the salary period Google's `unitText` takes. */
+const SALARY_PERIOD: ReadonlyMap<string, string> = new Map([['HUR', 'HOUR'], ['DAY', 'DAY'], ['WEE', 'WEEK'], ['MON', 'MONTH']])
+
+/** The attribute's value(s) as strings: the form stores one string, an older row may hold a list. */
+function attrValues(attributes: Record<string, unknown> | null, key: string): string[] {
+  const v = attributes?.[key]
+  if (typeof v === 'string') return [v]
+  return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []
+}
+
+function jobLd(l: ListingLdInput): Record<string, unknown> | null {
+  if (l.imported || l.status !== 'active') return null
+  if (l.sellerHasOwner && !l.sellerIsBusiness && !l.sellerOfficialPartner) return null
+  const types = attrValues(l.attributes, 'jobtype')
+  const employmentType = [
+    ...new Set([...types.map((t) => EMPLOYMENT_TYPE.get(t)), l.subcategorySlug === 'internship' ? 'INTERN' : undefined].filter((x): x is string => !!x)),
+  ]
+  const remote = types.includes('remote') || attrValues(l.attributes, 'workMode').includes('remote') || l.subcategorySlug === 'remote-freelance'
+  /**
+   * ⛔ A REMOTE JOB STATES THE PLACE THE POST GIVES, PLUS TELECOMMUTE — NEVER A COUNTRY RULE NOBODY SET. Google's own
+   * example ("at a work site in Detroit, or at home") is jobLocation + TELECOMMUTE; `applicantLocationRequirements`
+   * says where applicants may live, which no employer told us (review 2026-12-06: "Vietnam only" was invented). A remote
+   * job with no place at all would need that country to be valid, so it publishes nothing rather than a guess.
+   */
+  if (remote && !l.district && !l.city) return null
+  // A job's price is its MONTHLY salary by construction (taxonomy.ts salaryPriceFor), so a bare unit is a month — the
+  // page prints " / month" after it the same way. When the page prints the seller's own salary words instead
+  // (`salaryText`), the markup states no figure: the number would not be what the reader sees.
+  const unit = unitCodeOf(l.priceUnit)
+  const period = unit === '' ? 'MONTH' : SALARY_PERIOD.get(unit ?? '')
+  const salaryText = typeof l.attributes?.salaryText === 'string' && l.attributes.salaryText.trim() !== ''
+  const salary = !salaryText && period && Number.isFinite(l.price) && l.price > 0
+    ? { '@type': 'MonetaryAmount', currency: l.currency, value: { '@type': 'QuantitativeValue', value: l.price, unitText: period } }
+    : null
+  const description = plainSnippet(l.description)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    url: l.url,
+    title: l.title,
+    description: description || l.title,
+    datePosted: l.postedAt,
+    hiringOrganization: { '@type': 'Organization', name: l.sellerName },
+    ...(employmentType.length ? { employmentType: employmentType.length === 1 ? employmentType[0] : employmentType } : {}),
+    jobLocation: {
+      '@type': 'Place',
+      address: {
+        '@type': 'PostalAddress',
+        ...(l.district ? { addressLocality: l.district } : {}),
+        ...(l.city ? { addressRegion: l.city } : {}),
+        addressCountry: 'VN',
+      },
+    },
+    ...(remote ? { jobLocationType: 'TELECOMMUTE' } : {}),
+    ...(salary ? { baseSalary: salary } : {}),
+  }
+}
+
 /** The one JSON-LD item a listing page publishes, or null for none. */
 export function listingJsonLd(l: ListingLdInput): Record<string, unknown> | null {
   switch (listingLdKind(l)) {
     case 'rental': return rentalLd(l)
     case 'goods': return goodsLd(l)
     case 'service': return serviceLd(l)
+    case 'job': return jobLd(l)
     default: return null
   }
 }
