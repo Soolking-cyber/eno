@@ -24,5 +24,7 @@ export const TOOLS: readonly ToolEntry[] = [
   { slug: 'fuel-cost-per-month-calculator', published: '2026-12-03', reviewed: '2026-12-02', reviewedDigest: '4b5c0b85dae11516' },
   { slug: 'moving-truck-trips-calculator', published: '2026-12-06', reviewed: '2026-12-06', reviewedDigest: 'af062c24427791d9' },
   { slug: 'shared-or-full-container-shipping-calculator', published: '2026-12-06', reviewed: '2026-12-06', reviewedDigest: 'caa95c573ef58ec1' },
+  { slug: 'break-lease-early-cost-calculator', published: '2026-12-07', reviewed: '2026-12-06', reviewedDigest: '4e1d97db11459242' },
+  { slug: 'cleaner-or-live-in-helper-cost-calculator', published: '2026-12-07', reviewed: '2026-12-06', reviewedDigest: 'f3d8b6e7b5e67373' },
   // </generated-tools>
 ]

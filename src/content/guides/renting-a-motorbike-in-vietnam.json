@@ -1,30 +1,64 @@
 {
   "slug": "renting-a-motorbike-in-vietnam",
-  "title": "Motorbike rental in Vietnam: costs, deposits, checks (2026)",
-  "description": "Motorbike rental prices in Saigon, Hanoi and Da Nang, with dated sources, plus the deposits and papers shops ask for, licence rules, fines and bike checks.",
-  "h1": "Renting a motorbike in Vietnam: what it costs, what shops ask for and what to check",
+  "title": "Scooter and motorbike rental in Vietnam: prices (2026)",
+  "description": "Scooter and motorbike rental prices in Saigon, Hanoi and Da Nang by bike type, with dated sources, plus deposits, papers, licence rules, fines and bike checks.",
+  "h1": "Scooter and motorbike rental in Vietnam: prices, deposits and what to check (2026)",
   "eyebrow": "Getting around",
-  "intro": "In late 2025 and 2026, day rates for a basic automatic scooter depended on the city and the model (see the price table below). Monthly rates cost much less per day. Most shops want a cash deposit or your passport. Before you pay, check that you hold the right licence: Vietnam accepts only a 1968-convention international permit with your home licence, and if you ride without a valid licence your insurer can refuse to pay.",
+  "intro": "You can rent a scooter in Vietnam by the day or by the month, and on 6 December 2026 a month at one Saigon shop cost about a third of 30 day rates. Most shops ask for a cash deposit or your passport. To ride legally you need a licence that covers the bike, and Vietnam accepts a foreign licence only with a 1968-convention international permit.",
   "keyPoints": [
-    "Day rates read on 9 November 2026 from one Saigon shop: {{vnd:160000}} for an older Yamaha Nouvo, up to {{vnd:300000}} for a Honda PCX. Hanoi and Da Nang guides from December 2025 put a standard scooter at about {{vnd:100000-190000}} a day.",
-    "Renting by the month cuts the cost a lot. The same Saigon shop listed a new Honda Airblade 125 at {{vnd:250000}} a day or {{vnd:2600000}} a month.",
-    "Expect a cash deposit of about {{vnd:1000000-3000000}} for a scooter, or a request to hold your passport. A cash deposit is the safer option.",
-    "Under Law 36/2024/QH15, an **A1** licence covers bikes up to 125 cc and an **A** licence covers bikes above that. Riding a bike of 125 cc or less without a valid licence is fined {{vnd:2000000-4000000}}. Above 125 cc the fine is {{vnd:6000000-8000000}}.",
-    "Vietnam accepts an international driving permit issued under the 1968 Vienna Convention, carried with your home motorcycle licence. A permit issued under the 1949 Geneva Convention has no legal effect in Vietnam.",
-    "Ask for the bike's registration certificate and its compulsory insurance certificate before you ride. Not carrying either one is fined {{vnd:200000-300000}}."
+    "Shop price pages and eno.vn listings were read on 6 December 2026. In Saigon they put a common automatic scooter at {{vnd:160000-300000}} a day and {{vnd:1500000-5500000}} a month. Guides from December 2025 put a standard scooter in Hanoi and Da Nang at about {{vnd:100000-150000}} a day.",
+    "Renting by the month costs much less per day. On 6 December 2026, Saigon Motorcycles listed a new Honda Airblade 125 at {{vnd:250000}} a day or {{vnd:2600000}} a month.",
+    "Expect a cash deposit of about {{vnd:1000000-3000000}} for a scooter, or a request to hold your passport. Saigon Motorcycles asked {{vnd:2000000}} for its city scooters on 6 December 2026.",
+    "Under Law 36/2024/QH15, an **A1** licence covers bikes up to 125 cc and an **A** licence covers bikes above that. Riding without a valid licence is fined {{vnd:2000000-4000000}} on a bike up to 125 cc and {{vnd:6000000-8000000}} above that.",
+    "Vietnam accepts an international driving permit only if it was issued under the 1968 Vienna Convention and you carry it with your home motorcycle licence. A 1949 Geneva Convention permit has no legal effect in Vietnam.",
+    "Ask for the bike's registration certificate and compulsory insurance certificate before you ride. Not carrying either one is fined {{vnd:200000-300000}}."
   ],
   "sections": [
     {
-      "id": "what-it-costs",
-      "title": "What renting a motorbike costs in Vietnam",
+      "id": "how-much-to-rent-a-scooter",
+      "title": "How much does it cost to rent a scooter or motorbike in Vietnam?",
       "blocks": [
         {
           "type": "p",
-          "text": "Prices depend on the city, the model and its age, and how long you rent for. Shops publish few prices, and the ones that do rarely date them, so the figures below show the source and date for each one. Treat them as a starting point for asking around, not as fixed rates."
+          "text": "On 6 December 2026, a common automatic scooter in Saigon cost {{vnd:160000-300000}} a day at Saigon Motorcycles, according to its own price page. A month cost {{vnd:1500000-3500000}} there. On the same day, most scooters in the [Saigon motorbike listings on eno.vn](/motorbike-rental-ho-chi-minh-city) cost {{vnd:2800000-5500000}} a month. In guides dated December 2025, a standard scooter cost about {{vnd:100000-150000}} a day in Hanoi and Da Nang."
         },
         {
           "type": "table",
-          "caption": "Published motorbike rental prices by city (each figure comes from the source and date named)",
+          "caption": "Scooter and motorbike rental prices by city and bike type, from the sources and dates in the detailed table below",
+          "headers": [
+            "City",
+            "Automatic scooter",
+            "Semi-automatic",
+            "Manual"
+          ],
+          "rows": [
+            [
+              "Saigon",
+              "{{vnd:160000-300000}} a day, {{vnd:1500000-3500000}} a month (Saigon Motorcycles); {{vnd:2800000-5500000}} a month (eno.vn listings)",
+              "Honda Wave: {{vnd:170000}} a day, {{vnd:1600000}} a month (Saigon Motorcycles)",
+              "Honda XR150: {{vnd:650000}} a day, {{vnd:11740000}} a month (Saigon Motorcycles); {{vnd:6000000}} a month (eno.vn listings)"
+            ],
+            [
+              "Hanoi",
+              "About {{vnd:150000}} a day, from {{vnd:100000}} at the cheapest shop; no monthly price published",
+              "Not published separately",
+              "Not published separately"
+            ],
+            [
+              "Da Nang",
+              "{{vnd:100000-150000}} a day, {{vnd:600000-900000}} a week",
+              "{{vnd:80000-120000}} a day, {{vnd:500000-800000}} a week",
+              "{{vnd:250000-350000}} a day, {{vnd:1500000-2200000}} a week"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Prices depend on the city, the model, the bike's age and how long you rent for. Few shops publish prices, and fewer date them, so each figure below names its source and date. Use them as a starting point when you ask shops for a quote."
+        },
+        {
+          "type": "table",
+          "caption": "Published rental prices by city and bike, each from the source and date named",
           "headers": [
             "City",
             "Bike",
@@ -38,27 +72,76 @@
               "Yamaha Nouvo 4 (scooter)",
               "{{vnd:160000}}",
               "{{vnd:800000}} a week, {{vnd:1500000}} a month",
-              "Saigon Motorcycles rentals page, read 9 November 2026"
+              "Saigon Motorcycles, read 6 December 2026"
+            ],
+            [
+              "Saigon",
+              "Honda Vision 110 (new)",
+              "{{vnd:220000}}",
+              "{{vnd:900000}} a week, {{vnd:2000000}} a month",
+              "Saigon Motorcycles, read 6 December 2026"
             ],
             [
               "Saigon",
               "Honda Airblade 125 (new)",
               "{{vnd:250000}}",
               "{{vnd:1200000}} a week, {{vnd:2600000}} a month",
-              "Saigon Motorcycles, read 9 November 2026"
+              "Saigon Motorcycles, read 6 December 2026"
             ],
             [
               "Saigon",
               "Honda PCX",
               "{{vnd:300000}}",
               "{{vnd:1400000}} a week, {{vnd:3500000}} a month",
-              "Saigon Motorcycles, read 9 November 2026"
+              "Saigon Motorcycles, read 6 December 2026"
+            ],
+            [
+              "Saigon",
+              "Honda Wave (semi-automatic)",
+              "{{vnd:170000}}",
+              "{{vnd:800000}} a week, {{vnd:1600000}} a month",
+              "Saigon Motorcycles, read 6 December 2026"
+            ],
+            [
+              "Saigon",
+              "Honda XR150 (manual)",
+              "{{vnd:650000}}",
+              "{{vnd:4570000}} a week, {{vnd:11740000}} a month",
+              "Saigon Motorcycles, read 6 December 2026"
+            ],
+            [
+              "Saigon",
+              "Honda Vision v2 (2019-2020)",
+              "Not listed",
+              "{{vnd:2800000}} a month",
+              "The Extra Mile, in eno.vn's Saigon motorbike listings, read 6 December 2026"
+            ],
+            [
+              "Saigon",
+              "Honda PCX 160 (2022)",
+              "Not listed",
+              "{{vnd:5500000}} a month",
+              "The Extra Mile, in eno.vn's Saigon motorbike listings, read 6 December 2026"
+            ],
+            [
+              "Saigon",
+              "Honda XR 150",
+              "Not listed",
+              "{{vnd:6000000}} a month",
+              "The Extra Mile, in eno.vn's Saigon motorbike listings, read 6 December 2026"
+            ],
+            [
+              "Saigon",
+              "Honda Air Blade, Scomadi TT125i or vintage Vespa",
+              "{{vnd:260000}}",
+              "Not listed",
+              "Saigon Scooter Centre, in eno.vn's Saigon motorbike listings, read 6 December 2026"
             ],
             [
               "Hanoi",
               "Standard scooter",
-              "about {{vnd:150000}} (shops listed from {{vnd:100000}} to {{vnd:190000}})",
-              "Some shops discount longer rentals but published no amounts",
+              "about {{vnd:150000}}, from {{vnd:100000}} at the cheapest shop listed",
+              "Some shops discount long rentals; no amounts published",
               "VinWonders, 4 December 2025"
             ],
             [
@@ -84,7 +167,7 @@
             ],
             [
               "Da Nang",
-              "Manual (e.g. Honda XR150)",
+              "Manual (e.g. Honda XR 150)",
               "{{vnd:250000-350000}}",
               "{{vnd:1500000-2200000}} a week",
               "Motorbike Tour Expert, updated 9 December 2025"
@@ -92,97 +175,117 @@
           ]
         },
         {
-          "type": "p",
-          "text": "**Monthly rentals are where you save money.** At the Saigon shop above, a new Airblade cost {{vnd:2600000}} a month, about a third of 30 day rates. Shops in all three cities say they discount long rentals, so if you are staying for a while, ask for a monthly price instead of paying day by day."
+          "type": "h3",
+          "text": "Is it cheaper to rent a scooter by the month?"
         },
         {
           "type": "p",
-          "text": "Other costs to add: fuel (bikes often come with little in the tank), any damage you cause, and late-return fees. Some shops also sell a damage waiver. Saigon Motorcycles' waiver only applies to its larger touring bikes, such as the Honda XR150 and CB500X, and it does not cover theft or damage to third parties."
+          "text": "Yes, a monthly rental costs much less per day. At Saigon Motorcycles on 6 December 2026, a new Airblade 125 cost {{vnd:2600000}} a month, about a third of 30 day rates at {{vnd:250000}}. Shops in Hanoi also say they discount long rentals, so ask for a monthly price if you are staying a while. [The Extra Mile](/theextramile), an official eno.vn partner, lists most of its Saigon bikes at a monthly price."
+        },
+        {
+          "type": "h3",
+          "text": "What else do you pay for?"
+        },
+        {
+          "type": "p",
+          "text": "Add fuel, any damage you cause and any late-return fee. VinWonders lists these extra costs for Hanoi shops. Some shops sell an optional damage waiver. On 6 December 2026, Saigon Motorcycles offered one only on its larger touring bikes, such as the XR150 and CB500X. Its waiver uses the deposit as the excess and does not cover theft or damage to third parties."
         }
       ]
     },
     {
-      "id": "deposits-and-documents",
-      "title": "Deposits and documents rental shops ask for",
+      "id": "how-to-rent-a-motorbike-deposits-and-documents",
+      "title": "How to rent a motorbike in Vietnam: deposits and documents",
       "blocks": [
         {
           "type": "p",
-          "text": "Most shops want either a cash deposit or your passport. In the guides read for this page, a scooter deposit usually came to about {{vnd:1000000-3000000}}. Saigon Motorcycles listed {{vnd:2000000}} for its city scooters and said the deposit is refunded when the bike comes back. It takes cash, card or online payment in advance."
+          "text": "To rent a motorbike in Vietnam, you usually leave a cash deposit or your passport, show a licence and sign a rental contract. Motorbike Tour Expert put a scooter deposit at about {{vnd:1000000-3000000}} in December 2025. On 6 December 2026, Saigon Motorcycles asked {{vnd:2000000}} for city scooters, {{vnd:3000000}} for touring scooters and {{vnd:5000000}} for bikes such as the XR150. Its deposit is refundable and can be paid in cash, by card or online in advance."
         },
         {
           "type": "ul",
           "items": [
-            "**Your licence**, plus a 1968-convention international permit if your licence is foreign (see the licence section below). Many shops never ask, but the police can.",
-            "**Your passport or ID**, which some shops hold until you return the bike. Others take a cash deposit instead.",
-            "**A signed rental contract.** Read it for what you pay if the bike is damaged or stolen, and whether the shop helps if it breaks down."
+            "**Your licence**, plus a 1968-convention international permit if your licence is foreign (see the licence section below). Some shops never ask for it, but the police can.",
+            "**Your passport or ID**, which some shops keep until you return the bike. VinWonders says Hanoi shops ask for this, and some also want a money deposit.",
+            "**A signed rental contract.** Check what you pay if the bike is damaged or stolen, and whether the shop helps if the bike breaks down."
           ]
         },
         {
           "type": "callout",
           "tone": "warning",
           "title": "Pay a cash deposit instead of leaving your passport",
-          "text": "If a shop holds your passport, it has leverage in any dispute over damage, and you may need your passport elsewhere, for example at a bank or when you sign a [lease](/renting-an-apartment-vietnam-foreigner). Ask to pay a cash deposit instead, or offer a photocopy, and get a written receipt that states the amount and the condition for getting it back."
+          "text": "A shop that holds your passport has the upper hand in any dispute over damage. You may also need your passport elsewhere, for example at a bank or to sign a [lease](/renting-an-apartment-vietnam-foreigner). Ask to pay a cash deposit instead, and get a written receipt that states the amount and the terms for getting it back."
         },
         {
           "type": "p",
-          "text": "Also ask for two papers that should stay with the bike: the **registration certificate** (giấy đăng ký xe) and the **compulsory civil liability insurance certificate**. Under Decree 168/2024/ND-CP, not carrying either one is fined {{vnd:200000-300000}}. Check that the plate number on the registration certificate matches the bike, and that the plate itself is readable: since 15 August 2026, a missing, covered or altered plate on a motorbike is fined {{vnd:4000000-6000000}}."
+          "text": "Two papers should stay with the bike: the **registration certificate** (giấy đăng ký xe) and the **compulsory civil liability insurance certificate**. Under Decree 168/2024/ND-CP, not carrying either one is fined {{vnd:200000-300000}}. Check that the plate number on the registration certificate matches the bike. Also check that the plate itself is clean and readable. Since 15 August 2026, a covered, unreadable or altered plate on a motorbike is fined {{vnd:4000000-6000000}}."
         }
       ]
     },
     {
-      "id": "how-to-check-a-bike",
+      "id": "how-to-check-a-rental-bike",
       "title": "How to check a rental bike before you ride off",
       "blocks": [
+        {
+          "type": "p",
+          "text": "Check the brakes, tyres, lights, papers and helmet, and photograph the bike, before you pay. These steps take ten minutes and protect your deposit."
+        },
         {
           "type": "steps",
           "items": [
             {
               "title": "Photograph and film the bike",
-              "text": "Take photos of every side, the mirrors, the seat and the dashboard while the shop owner is there. Most deposit disputes are about scratches that were already on the bike."
+              "text": "Photograph every side, the mirrors, the seat and the dashboard while the shop owner is there. This is your proof of any scratches that were already on the bike."
             },
             {
               "title": "Test both brakes",
-              "text": "Squeeze each lever and walk the bike forward. The brakes should bite firmly before the lever reaches the handlebar."
+              "text": "Squeeze each lever and push the bike forward. The brakes should hold firmly before the lever reaches the handlebar."
             },
             {
               "title": "Look at the tyres",
-              "text": "Check the tread depth and look for cracks or bulges. Bald tyres are dangerous on wet roads, especially in the rainy season."
+              "text": "Check the tread and look for cracks or bulges. Worn tyres are dangerous on wet roads."
             },
             {
               "title": "Check the lights and horn",
-              "text": "Test the headlight, brake light, indicators and horn. You will use the horn constantly in city traffic."
+              "text": "Test the headlight, brake light, indicators and horn."
             },
             {
-              "title": "Note the fuel level and mileage",
-              "text": "Write both down or photograph the dashboard, so it is clear what you owe when you return the bike."
+              "title": "Note the fuel and mileage",
+              "text": "Photograph the dashboard so it is clear what you owe when you return the bike."
             },
             {
               "title": "Check the papers and the helmet",
-              "text": "Make sure the registration and insurance certificates are under the seat and match the plate. Then check that the helmet fits and its strap fastens. Without a properly fastened helmet, the fine under Decree 168/2024/ND-CP is {{vnd:400000-600000}}, and the same fine applies to a passenger."
+              "text": "Make sure the registration and insurance certificates are with the bike and match the plate. Check that the helmet fits and the strap fastens. Under Decree 168/2024/ND-CP, a helmet not worn or not fastened is fined {{vnd:400000-600000}}, for the rider and for a passenger."
             },
             {
-              "title": "Get the breakdown number",
-              "text": "Save the shop's phone or Zalo number before you leave. Reputable shops usually help when a bike breaks down, but ask how. You need a working local number for this, which our [SIM and eSIM guide](/esim-vietnam-guide) covers."
+              "title": "Save the shop's number",
+              "text": "Save the shop's phone or Zalo number and ask what happens if the bike breaks down. You need a working local number for this, which our [SIM and eSIM guide](/esim-vietnam-guide) covers."
             }
           ]
         }
       ]
     },
     {
-      "id": "licence-and-insurance",
-      "title": "Licence and insurance: what makes riding legal",
+      "id": "do-you-need-a-licence",
+      "title": "Do you need a licence to rent a motorbike in Vietnam?",
       "blocks": [
         {
           "type": "p",
-          "text": "The [Law on Road Traffic Order and Safety (Law 36/2024/QH15)](https://luatvietnam.vn/giao-thong/luat-trat-tu-an-toan-giao-thong-duong-bo-2024-quy-dinh-nhu-the-nao-ve-giay-phep-lai-xe-hang-a1-863-100479-article.html) has applied since 1 January 2025. Under it, a **class A1** licence covers two-wheelers up to 125 cc (or electric motors up to 11 kW), and a **class A** licence covers bikes above that. A1 and A licences have no expiry date. A Vietnamese A1 licence issued before 2025 and not yet exchanged still covers bikes from 50 cc to under 175 cc."
+          "text": "You need a licence to ride a motorbike in Vietnam, even when the rental shop does not ask for one. A shop renting you a bike does not make riding it legal. The [Law on Road Traffic Order and Safety (Law 36/2024/QH15)](https://luatvietnam.vn/giao-thong/luat-trat-tu-an-toan-giao-thong-duong-bo-2024-quy-dinh-nhu-the-nao-ve-giay-phep-lai-xe-hang-a1-863-100479-article.html) has applied since 1 January 2025. Under it, a **class A1** licence covers two-wheelers up to 125 cc or electric motors up to 11 kW. A **class A** licence covers bikes above that. A1 and A licences have no expiry date."
         },
         {
           "type": "p",
-          "text": "With a foreign licence, you need two things together: a home licence that covers motorcycles, and an **international driving permit issued under the 1968 Vienna Convention**. Permits issued under the 1949 Geneva Convention, the kind the US and Canada mainly issue, have no legal effect in Vietnam. Websites that sell an \"international driving licence\" give you a document with no legal standing. A car licence does not cover a scooter."
+          "text": "A Vietnamese A1 licence issued before 2025 and not yet exchanged still covers bikes from 50 cc to under 175 cc. Most rental scooters, such as the Vision, Wave and Airblade 125, are 125 cc or less. A PCX 160, ADV160 or XR150 needs a class A licence."
+        },
+        {
+          "type": "h3",
+          "text": "Can you ride in Vietnam on a foreign licence?"
+        },
+        {
+          "type": "p",
+          "text": "You can ride in Vietnam on a foreign licence only with two documents together: a home licence that covers motorcycles, and an **international driving permit issued under the 1968 Vienna Convention**. An international driving permit is a translation of your licence, issued in your home country. [Vietcetera reports](https://vietcetera.com/en/why-many-foreigners-ride-illegally-in-vietnam-without-realizing-it) that permits issued under the 1949 Geneva Convention, the kind the US and Canada mainly issue, have no legal effect in Vietnam. It also says \"international driving licences\" sold online have no legal standing. Our [international driving permit guide](/guides/international-driving-permit-vietnam) has more detail."
         },
         {
           "type": "table",
-          "caption": "Fines for licence and paperwork offences on a motorbike under Decree 168/2024/ND-CP, as summarised by Thư viện Nhà đất and read on 9 November 2026",
+          "caption": "Motorbike fines under Decree 168/2024/ND-CP, as summarised by Thư viện Nhà đất and read on 6 December 2026",
           "headers": [
             "Offence",
             "Fine"
@@ -209,46 +312,46 @@
               "{{vnd:200000-300000}}"
             ],
             [
-              "Helmet not worn or not fastened",
+              "Helmet not worn or not fastened (rider or passenger)",
               "{{vnd:400000-600000}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Decree 238/2026/ND-CP amended parts of Decree 168 from 15 August 2026. [Phu Tho provincial police's summary](https://congan.phutho.gov.vn/article/Tu-1582026-Nhung-thay-doi-dang-chu-y-ve-xu-31345-36), read on 9 November 2026, mentions no change to the licence, insurance or helmet fines; the changes it lists include the plate fine above. The police officer who stops you has the final word."
+          "text": "Decree 238/2026/ND-CP amended parts of Decree 168 from 15 August 2026. [Phu Tho provincial police's summary](https://congan.phutho.gov.vn/article/Tu-1582026-Nhung-thay-doi-dang-chu-y-ve-xu-31345-36) of the changes was read on 6 December 2026. For motorbikes, it lists the new plate fine above and a change to the rule for riders aged 16 to under 18. It does not mention the insurance or helmet fines. The traffic police apply the rules in each case."
         },
         {
           "type": "h3",
-          "text": "Insurance: what covers you and what doesn't"
+          "text": "Does the rental bike's insurance cover you?"
         },
         {
           "type": "p",
-          "text": "Every bike must have **compulsory civil liability insurance** under Decree 67/2023/ND-CP. [Chubb lists the premium](https://www.chubb.com/vn-en/assurance/products/motorbike-ctpl.html) at {{vnd:60000}} a year for a bike over 50 cc, before 10% VAT. It pays up to {{vnd:150000000}} per person per accident for death or injury to other people, including your passenger, and up to {{vnd:50000000}} per accident for damage to their property. It does not pay out if the rider has no valid licence. It is not cover for your own injuries."
+          "text": "The rental bike's compulsory insurance covers other people, not you. Every bike must carry **compulsory civil liability insurance** under Decree 67/2023/ND-CP. [Chubb Vietnam lists the premium](https://www.chubb.com/vn-en/assurance/products/motorbike-ctpl.html) at {{vnd:60000}} a year for a bike over 50 cc, before 10% VAT. Chubb says the insurance pays up to {{vnd:150000000}} per person per accident for death or injury, and up to {{vnd:50000000}} per accident for property damage. It does not pay out if the rider has no valid licence."
         },
         {
           "type": "callout",
           "tone": "warning",
           "title": "No valid licence usually means no medical cover",
-          "text": "Most travel and health policies only cover a motorbike accident if you held a licence valid in Vietnam when it happened, and insurers can refuse claims on that basis. Read your policy before you ride. Our guide to [healthcare and health insurance in Ho Chi Minh City](/teach-in-vietnam/healthcare-and-health-insurance-in-ho-chi-minh-city) explains what treatment can cost."
-        },
-        {
-          "type": "p",
-          "text": "Many shops skip licence checks. That a shop let you rent a bike does not mean you are legal to ride it. If you are staying long-term, getting a Vietnamese licence is the lasting fix, and our guide to the [motorbike licence in Vietnam for foreigners](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners) covers conversion and the test."
+          "text": "Vietcetera reports that most travel and medical policies require a licence valid in Vietnam, and that insurers can refuse claims if you ride without one. Read your policy before you ride. Our guide to [healthcare and health insurance in Ho Chi Minh City](/teach-in-vietnam/healthcare-and-health-insurance-in-ho-chi-minh-city) explains what treatment costs. If you are staying long-term, a Vietnamese licence is the lasting fix: see the [motorbike licence in Vietnam for foreigners](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)."
         }
       ]
     },
     {
       "id": "saigon-hanoi-da-nang",
-      "title": "What differs in Saigon, Hanoi and Da Nang",
+      "title": "Renting a motorbike in Saigon, Hanoi and Da Nang: what differs",
       "blocks": [
+        {
+          "type": "p",
+          "text": "Saigon had the most published monthly prices of the three cities, Da Nang had the lowest day rates, and Hanoi has weekend traffic limits in its centre. The details follow."
+        },
         {
           "type": "h3",
           "text": "Saigon (Ho Chi Minh City)"
         },
         {
           "type": "p",
-          "text": "Saigon had the most published monthly prices of the three cities in the sources read, and shops there rent to long-stay customers. On 9 November 2026, Saigon Motorcycles priced older versions of a model lower than newer ones: {{vnd:160000}} a day for a Nouvo 4 against {{vnd:220000}} for a Nouvo 6. For shops and longer-term deals in the city, see our [motorbike rental guide for Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city), and for the alternatives (Grab, the metro, buses) see [getting around Ho Chi Minh City](/teach-in-vietnam/getting-around-ho-chi-minh-city). If you need four wheels, see [car rental in Ho Chi Minh City](/car-rental-ho-chi-minh-city)."
+          "text": "Saigon shops published monthly prices and rent to people staying for months. Older versions of a model cost less. On 6 December 2026, Saigon Motorcycles charged {{vnd:160000}} a day for a Nouvo 4 and {{vnd:220000}} for a Nouvo 6. For shops in the city, including [Saigon Scooter Centre](/saigonscootercentre), an official eno.vn partner, see our [motorbike rental guide for Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city). For Grab, the metro and buses, see [getting around Ho Chi Minh City](/teach-in-vietnam/getting-around-ho-chi-minh-city)."
         },
         {
           "type": "h3",
@@ -256,11 +359,11 @@
         },
         {
           "type": "p",
-          "text": "Day rates in Hanoi were similar to Da Nang in the December 2025 guide, from about {{vnd:100000}} at the cheapest shops. Shops there mention discounts for long rentals but published none. Hanoi also restricts traffic in the centre. [Báo Công lý reported on 22 October 2026](https://congly.vn/ha-noi-hoan-thien-va-mo-rong-vung-phat-thai-thap-544266.html) that a low-emission zone pilot has run in Hoan Kiem ward since 1 July 2026 and lasts until 31 December 2026. It covers the Old Quarter and the area around Hoan Kiem Lake, with motor vehicles kept out of the walking zone from Friday evening to the end of Sunday."
+          "text": "VinWonders put a standard scooter in Hanoi at about {{vnd:150000}} a day in December 2025. Our guide to [renting a car or motorbike in Hanoi](/guides/rent-car-motorbike-hanoi) covers the city's options. [Báo Công lý reported on 22 October 2026](https://congly.vn/ha-noi-hoan-thien-va-mo-rong-vung-phat-thai-thap-544266.html) that a low-emission zone pilot runs in Hoan Kiem ward from 1 July to 31 December 2026. It covers the Old Quarter and the area around Hoan Kiem Lake, with motorbikes and cars kept out of the lakeside area from Friday evening to Sunday. Báo Công lý said formal fines had not yet been applied."
         },
         {
           "type": "p",
-          "text": "An earlier draft would have banned petrol motorbikes on 11 Old Quarter streets, but [the revised plan reported by Dân trí on 30 May 2026](https://dantri.com.vn/thoi-su/ha-noi-doi-phuong-an-du-kien-chua-cam-xe-may-xang-o-vung-loi-hoan-kiem-20260530140808961.htm) dropped that. Instead it proposed barring all motor vehicles, petrol and electric alike, from the core zone from 7pm to midnight on Fridays, Saturdays and Sundays. Wider phases are planned for 2027 and 2028-2029. Báo Công lý said formal fines had not yet been applied in October."
+          "text": "The plan [reported by Dân trí on 30 May 2026](https://dantri.com.vn/thoi-su/ha-noi-doi-phuong-an-du-kien-chua-cam-xe-may-xang-o-vung-loi-hoan-kiem-20260530140808961.htm) proposed barring all road vehicles from a core area of about 0.5 km² from 7pm to midnight on Fridays, Saturdays and Sundays. Wider phases were planned for 2027 and for 2028-2029."
         },
         {
           "type": "callout",
@@ -273,35 +376,54 @@
         },
         {
           "type": "p",
-          "text": "Da Nang was the cheapest city in the published figures. A semi-automatic cost from {{vnd:80000}} a day in December 2025, and a manual bike for longer trips cost {{vnd:250000-350000}}. A manual bike suits experienced riders on longer routes such as the Hai Van Pass. If you are not used to long-distance riding, the same guide suggests a guided ride. September to December is the rainy season, when roads get slippery, so check the tyres with extra care then. To compare the cities as places to live, see [Hanoi vs Ho Chi Minh City (and Da Nang)](/teach-in-vietnam/hanoi-vs-ho-chi-minh-city-for-teachers)."
+          "text": "Da Nang had the lowest published day rates. According to Motorbike Tour Expert, as of December 2025, a semi-automatic cost from {{vnd:80000}} a day and a manual bike {{vnd:250000-350000}} a day. The same guide gives weekly prices but no monthly ones, so ask shops directly for a monthly rate. To compare the cities as places to live, see [Hanoi vs Ho Chi Minh City (and Da Nang)](/teach-in-vietnam/hanoi-vs-ho-chi-minh-city-for-teachers)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Renting a car or hiring a driver: see [car rental in Ho Chi Minh City](/car-rental-ho-chi-minh-city).",
+            "Getting or converting a Vietnamese licence: see the [motorbike licence in Vietnam for foreigners](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners).",
+            "Buying a used bike instead of renting: see [buying a used Honda Wave S](/guides/honda-wave-s-for-sale).",
+            "Monthly prices in Hanoi and Da Nang: the sources we read published none, so ask shops there directly."
+          ]
         }
       ]
     }
   ],
   "faqs": [
     {
-      "q": "Can I rent a motorbike in Vietnam without a licence?",
-      "a": "Many shops will rent you one, but riding without a valid licence is illegal. The fines, set out in the table above, are higher for bikes over 125 cc, and your insurer can refuse to pay after an accident."
+      "q": "How much to rent a scooter in Vietnam?",
+      "a": "Scooter rental prices in Vietnam depend on the city, the model and how long you rent for. Shop price pages and eno.vn listings were read on 6 December 2026. At one Saigon shop, a month cost about a third of 30 day rates. Da Nang had the lowest day rates in guides dated December 2025. The price table in the costs section above gives day and month figures by city and bike type, each with its source."
+    },
+    {
+      "q": "Can I rent a motorbike in Vietnam?",
+      "a": "Yes, foreigners can rent a motorbike in Vietnam from rental shops in Saigon, Hanoi, Da Nang and elsewhere. Shops usually ask for a cash deposit or your passport, and you sign a rental contract. To ride legally you also need a licence that covers the bike: a Vietnamese licence, or a home motorcycle licence carried with a 1968-convention international driving permit."
+    },
+    {
+      "q": "Do you need a license to rent a motorbike in Vietnam?",
+      "a": "Some rental shops in Vietnam do not check, but you need a valid licence to ride a motorbike legally. A class A1 licence covers bikes up to 125 cc, and a class A licence covers bikes above that. Riding without a valid licence brings a fine, and the compulsory insurance and most travel insurance policies will not pay out."
     },
     {
       "q": "Is my international driving permit valid in Vietnam?",
-      "a": "Only if it was issued under the 1968 Vienna Convention, it covers motorcycles, and you carry it with your home licence. Vietnam does not recognise a permit issued under the 1949 Geneva Convention."
+      "a": "An international driving permit is valid in Vietnam only if it was issued under the 1968 Vienna Convention, it covers motorcycles, and you carry it with your home licence. Vietnam does not recognise permits issued under the 1949 Geneva Convention, the kind the US and Canada mainly issue. International driving licences sold online have no legal standing."
     },
     {
-      "q": "Do I need an A1 or an A licence for a rental scooter?",
-      "a": "Most rental scooters, such as the Honda Vision, Wave or Airblade 125, are 125 cc or less, so class A1 covers them. Bikes above 125 cc, such as a PCX 160, ADV160 or XR150, need class A."
-    },
-    {
-      "q": "Should I leave my passport as a rental deposit?",
-      "a": "It is better not to. Offer a cash deposit instead, and get a written receipt that states the amount and when you get it back. Some shops insist on the passport, so compare shops before you agree."
+      "q": "Should I leave my passport as a motorbike rental deposit?",
+      "a": "It is better not to leave your passport as a motorbike rental deposit in Vietnam. Offer a cash deposit instead, and get a written receipt that states the amount and the terms for getting it back. Some shops insist on keeping the passport, so compare a few shops before you agree."
     },
     {
       "q": "Does the rental bike's insurance cover me if I crash?",
-      "a": "The compulsory insurance covers injury to other people, damage to their property and your passenger, up to set limits. It is not cover for your own injuries, and it does not pay out if you ride without a valid licence."
+      "a": "The compulsory insurance on a rental motorbike in Vietnam covers death, injury and property damage you cause to other people, up to set limits. It is not cover for your own injuries, and it does not pay out if the rider has no valid licence. Check what your travel or health insurance pays for a motorbike accident before you ride."
     },
     {
-      "q": "Can I ride a petrol scooter in Hanoi's Old Quarter?",
-      "a": "On weekdays, generally yes. Since 1 July 2026 a pilot zone in Hoan Kiem ward has kept motor vehicles out of the lake and Old Quarter area from Friday evening to Sunday, so follow the signs and ask the rental shop."
+      "q": "Can I ride a scooter in Hanoi's Old Quarter at the weekend?",
+      "a": "Since 1 July 2026, a low-emission zone pilot in Hanoi's Hoan Kiem ward has kept motorbikes and cars out of the lakeside area from Friday evening to Sunday. Reports differ on exactly which vehicles and hours are covered. Follow the signs at the zone's checkpoints, and ask the rental shop before you ride into the Old Quarter at the weekend."
     }
   ],
   "sources": [
@@ -309,11 +431,6 @@
       "title": "Luật Trật tự, an toàn giao thông đường bộ 2024 quy định như thế nào về GPLX hạng A1?",
       "publisher": "LuatVietnam",
       "url": "https://luatvietnam.vn/giao-thong/luat-trat-tu-an-toan-giao-thong-duong-bo-2024-quy-dinh-nhu-the-nao-ve-giay-phep-lai-xe-hang-a1-863-100479-article.html"
-    },
-    {
-      "title": "Nghị định 168 đối với xe máy: 10 mức phạt cần biết",
-      "publisher": "Thư viện Nhà đất",
-      "url": "https://thuviennhadat.vn/phap-luat/nghi-dinh-168-doi-voi-xe-may-10-muc-phat-can-biet-632712.html"
     },
     {
       "title": "Từ 15/8/2026: Những thay đổi đáng chú ý về xử phạt giao thông",
@@ -331,6 +448,16 @@
       "url": "https://saigonmotorcycles.com/rentals/"
     },
     {
+      "title": "Motorbike rental in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/motorbike-rental-ho-chi-minh-city"
+    },
+    {
+      "title": "Nghị định 168 đối với xe máy: 10 mức phạt cần biết",
+      "publisher": "Thư viện Nhà đất",
+      "url": "https://thuviennhadat.vn/phap-luat/nghi-dinh-168-doi-voi-xe-may-10-muc-phat-can-biet-632712.html"
+    },
+    {
       "title": "Motorbike rental in Hanoi: Requirements, costs and more",
       "publisher": "VinWonders",
       "url": "https://vinwonders.com/en/wonderpedia/news/motorbike-rental-in-hanoi/"
@@ -344,11 +471,6 @@
       "title": "Why Many Foreigners Ride Illegally In Vietnam Without Realizing It?",
       "publisher": "Vietcetera",
       "url": "https://vietcetera.com/en/why-many-foreigners-ride-illegally-in-vietnam-without-realizing-it"
-    },
-    {
-      "title": "Renting a motorbike in Vietnam: the legal truth nobody tells tourists",
-      "publisher": "Vietnam Tourism",
-      "url": "https://vietnamtourism.com/en/renting-a-motorbike-in-vietnam-the-legal-truth-nobody-tells-tourists"
     },
     {
       "title": "Hà Nội hoàn thiện và mở rộng vùng phát thải thấp",
@@ -368,7 +490,7 @@
     "hanoi-vs-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-09",
+  "lastChecked": "2026-12-06",
   "images": {
     "hero": {
       "id": "2094e29360898ccca47f9cd3117dc8be88c57a5c4f35bf08c3e53c9987e1866f",
@@ -382,7 +504,7 @@
         "id": "25d9fbed39d6005abd38df5cd9021c03ad9f6805f402233aae0b6348fbcc65e4",
         "w": 1448,
         "h": 1086,
-        "after": "how-to-check-a-bike",
+        "after": "how-to-check-a-rental-bike",
         "alt": "A scooter is surrounded by close-up circles showing a brake lever, headlamp, tyre tread and body scratches.",
         "caption": "Check the rental bike before you ride off."
       }

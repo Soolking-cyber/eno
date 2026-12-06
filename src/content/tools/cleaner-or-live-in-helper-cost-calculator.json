@@ -1,0 +1,276 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "It depends on how many hours you need. Below the break-even hours a week the hourly cleaner costs less; above them the live-in helper costs less. Enter your own rate and salary to see where that line falls for you.",
+        "vi": "Còn tùy số giờ bạn cần. Dưới số giờ hòa vốn mỗi tuần thì thuê theo giờ rẻ hơn; vượt qua mức đó thì người ở lại rẻ hơn. Hãy nhập giá và mức lương của bạn để xem ranh giới nằm ở đâu."
+      },
+      "q": {
+        "en": "Is an hourly cleaner cheaper than a live-in helper?",
+        "vi": "Thuê giúp việc theo giờ có rẻ hơn người giúp việc ở lại không?"
+      }
+    },
+    {
+      "a": {
+        "en": "You enter it as months of salary, for example 1 for one extra month. The calculator divides it by 12 and adds that share to every month, so the yearly bonus is spread evenly.",
+        "vi": "Bạn nhập thưởng Tết theo số tháng lương, ví dụ 1 là thêm một tháng lương. Công cụ chia con số này cho 12 rồi cộng vào mỗi tháng, để khoản thưởng được rải đều cả năm."
+      },
+      "q": {
+        "en": "How is the Tết bonus counted?",
+        "vi": "Thưởng Tết được tính thế nào?"
+      }
+    },
+    {
+      "a": {
+        "en": "A year has 52 weeks and 12 months, so a month averages about 4.33 weeks. Using that average gives a fair monthly figure instead of counting every month as exactly four weeks.",
+        "vi": "Một năm có 52 tuần và 12 tháng, nên mỗi tháng trung bình khoảng 4,33 tuần. Dùng mức trung bình này cho ra chi phí mỗi tháng sát thực tế hơn là coi mỗi tháng đúng bốn tuần."
+      },
+      "q": {
+        "en": "Why multiply by 52 and divide by 12?",
+        "vi": "Vì sao lại nhân 52 rồi chia 12?"
+      }
+    },
+    {
+      "a": {
+        "en": "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.",
+        "vi": "Không. Công cụ chạy trên trình duyệt của bạn, và những gì bạn nhập không được lưu hay gửi đi đâu."
+      },
+      "q": {
+        "en": "Is anything I type stored?",
+        "vi": "Những gì tôi nhập có được lưu không?"
+      }
+    }
+  ],
+  "slug": "cleaner-or-live-in-helper-cost-calculator",
+  "intro": {
+    "en": "An hourly cleaner costs the hours a week times the hourly rate times 52, divided by 12; a live-in helper costs the monthly salary plus food and room plus the Tết bonus spread over 12 months. Enter your own figures to see both monthly costs, the gap between them, and the hours a week at which they cost the same.",
+    "vi": "Giúp việc theo giờ tốn số giờ mỗi tuần nhân giá mỗi giờ nhân 52, chia 12; giúp việc ở lại tốn lương tháng cộng tiền ăn ở cộng thưởng Tết chia đều cho 12 tháng. Nhập số liệu của gia đình bạn để xem chi phí mỗi tháng của từng cách, chênh lệch giữa hai cách, và số giờ mỗi tuần mà hai cách tốn bằng nhau."
+  },
+  "notes": [
+    {
+      "text": {
+        "en": "At these hours the hourly cleaner costs more a month than the live-in helper.",
+        "vi": "Với số giờ này, thuê giúp việc theo giờ tốn hơn mỗi tháng so với người ở lại."
+      },
+      "when": "difference < 0"
+    },
+    {
+      "text": {
+        "en": "At these hours the hourly cleaner costs less a month than the live-in helper.",
+        "vi": "Với số giờ này, thuê giúp việc theo giờ tốn ít hơn mỗi tháng so với người ở lại."
+      },
+      "when": "difference > 0 and hourlyRate > 0"
+    },
+    {
+      "text": {
+        "en": "With an hourly rate of 0 the break-even hours cannot be worked out, so 0 is shown.",
+        "vi": "Khi giá mỗi giờ bằng 0 thì không tính được số giờ hòa vốn, nên công cụ hiển thị 0."
+      },
+      "when": "hourlyRate == 0"
+    }
+  ],
+  "tests": [
+    {
+      "expect": {
+        "difference": 7590000,
+        "helperMonthly": 11750000,
+        "breakEvenHours": 33.9,
+        "cleanerMonthly": 4160000,
+        "differenceYear": 91080000
+      },
+      "inputs": {
+        "tetBonus": 1,
+        "allowance": 2000000,
+        "hourlyRate": 80000,
+        "helperSalary": 9000000,
+        "hoursPerWeek": 12
+      }
+    },
+    {
+      "expect": {
+        "difference": 8000000,
+        "helperMonthly": 8000000,
+        "breakEvenHours": 0,
+        "cleanerMonthly": 0
+      },
+      "inputs": {
+        "tetBonus": 0,
+        "allowance": 0,
+        "hourlyRate": 0,
+        "helperSalary": 8000000,
+        "hoursPerWeek": 0
+      }
+    },
+    {
+      "expect": {
+        "difference": -2466667,
+        "helperMonthly": 9666667,
+        "breakEvenHours": 31.9,
+        "cleanerMonthly": 12133333,
+        "differenceYear": -29600000
+      },
+      "inputs": {
+        "tetBonus": 2,
+        "allowance": 1500000,
+        "hourlyRate": 70000,
+        "helperSalary": 7000000,
+        "hoursPerWeek": 40
+      }
+    }
+  ],
+  "title": {
+    "en": "Hourly cleaner or live-in helper cost calculator",
+    "vi": "So sánh chi phí giúp việc theo giờ và giúp việc ở lại"
+  },
+  "inputs": [
+    {
+      "id": "hoursPerWeek",
+      "max": 100,
+      "min": 0,
+      "help": {
+        "en": "All the hours the hourly cleaner works in a week, added up.",
+        "vi": "Tổng số giờ người giúp việc theo giờ làm trong một tuần."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Cleaner hours a week",
+        "vi": "Số giờ dọn dẹp mỗi tuần"
+      },
+      "default": 12
+    },
+    {
+      "id": "hourlyRate",
+      "max": 10000000,
+      "min": 0,
+      "help": {
+        "en": "What you pay the cleaner or the agency for one hour.",
+        "vi": "Số tiền bạn trả cho người dọn dẹp hoặc công ty cho một giờ làm."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Hourly rate",
+        "vi": "Giá mỗi giờ"
+      },
+      "default": 80000
+    },
+    {
+      "id": "helperSalary",
+      "max": 1000000000,
+      "min": 0,
+      "help": {
+        "en": "The cash salary agreed with the live-in helper each month.",
+        "vi": "Tiền lương thỏa thuận trả cho người giúp việc ở lại mỗi tháng."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Live-in helper monthly salary",
+        "vi": "Lương tháng của người ở lại"
+      },
+      "default": 9000000
+    },
+    {
+      "id": "allowance",
+      "max": 1000000000,
+      "min": 0,
+      "help": {
+        "en": "What the helper's food, room and other monthly extras cost you.",
+        "vi": "Chi phí ăn uống, chỗ ở và các khoản phụ khác của người giúp việc mỗi tháng."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Food and room a month",
+        "vi": "Tiền ăn ở mỗi tháng"
+      },
+      "default": 2000000
+    },
+    {
+      "id": "tetBonus",
+      "max": 12,
+      "min": 0,
+      "help": {
+        "en": "1 means one extra month's salary a year; 0 if there is no bonus.",
+        "vi": "1 nghĩa là thêm một tháng lương mỗi năm; nhập 0 nếu không có thưởng."
+      },
+      "kind": "months",
+      "label": {
+        "en": "Tết bonus in months of salary",
+        "vi": "Thưởng Tết tính theo tháng lương"
+      },
+      "default": 1
+    }
+  ],
+  "example": {
+    "inputs": {
+      "tetBonus": 1,
+      "allowance": 2000000,
+      "hourlyRate": 80000,
+      "helperSalary": 9000000,
+      "hoursPerWeek": 12
+    }
+  },
+  "outputs": [
+    {
+      "id": "cleanerMonthly",
+      "label": {
+        "en": "Hourly cleaner a month",
+        "vi": "Giúp việc theo giờ mỗi tháng"
+      },
+      "format": "money",
+      "formula": "hoursPerWeek * hourlyRate * 52 / 12"
+    },
+    {
+      "id": "helperMonthly",
+      "label": {
+        "en": "Live-in helper a month",
+        "vi": "Giúp việc ở lại mỗi tháng"
+      },
+      "format": "money",
+      "formula": "helperSalary + allowance + helperSalary * tetBonus / 12"
+    },
+    {
+      "id": "difference",
+      "label": {
+        "en": "Helper minus cleaner, a month",
+        "vi": "Người ở lại trừ theo giờ, mỗi tháng"
+      },
+      "format": "money",
+      "formula": "helperMonthly - cleanerMonthly"
+    },
+    {
+      "id": "differenceYear",
+      "label": {
+        "en": "Helper minus cleaner, a year",
+        "vi": "Người ở lại trừ theo giờ, mỗi năm"
+      },
+      "format": "money",
+      "formula": "difference * 12"
+    },
+    {
+      "id": "breakEvenHours",
+      "label": {
+        "en": "Hours a week where they cost the same",
+        "vi": "Số giờ mỗi tuần để chi phí bằng nhau"
+      },
+      "format": "number",
+      "formula": "if(hourlyRate > 0, round(helperMonthly * 12 / (52 * hourlyRate), 1), 0)"
+    }
+  ],
+  "related": [
+    "/tools",
+    "/c/jobs",
+    "/rent-affordability-calculator"
+  ],
+  "version": 1,
+  "howItWorks": {
+    "en": "The hourly cleaner's monthly cost is the hours a week times the hourly rate, times 52 weeks, divided by 12 months. This evens out months with four and five weeks.\n\nThe live-in helper's monthly cost is the salary plus the monthly food and room allowance, plus the Tết bonus. The bonus is entered as months of salary, so 1 means one extra month's salary a year, and it is divided by 12 to spread it over the year.\n\nThe break-even hours are the helper's monthly cost times 12, divided by 52 times the hourly rate. Below that many hours a week the cleaner costs less; above it the helper costs less.",
+    "vi": "Chi phí mỗi tháng của giúp việc theo giờ bằng số giờ mỗi tuần nhân giá mỗi giờ, nhân 52 tuần, rồi chia 12 tháng. Cách tính này san đều những tháng có bốn hay năm tuần.\n\nChi phí mỗi tháng của giúp việc ở lại bằng tiền lương cộng tiền ăn ở mỗi tháng, cộng phần thưởng Tết. Thưởng Tết được nhập theo số tháng lương, ví dụ 1 nghĩa là thêm một tháng lương mỗi năm, rồi chia 12 để rải đều ra cả năm.\n\nSố giờ hòa vốn bằng chi phí mỗi tháng của người ở lại nhân 12, chia cho 52 nhân giá mỗi giờ. Ít giờ hơn mức đó thì thuê theo giờ rẻ hơn; nhiều giờ hơn thì thuê người ở lại rẻ hơn."
+  },
+  "description": {
+    "en": "Compare the monthly cost of an hourly cleaner with a live-in helper, including food, room and the Tết bonus, and find the hours where they cost the same.",
+    "vi": "So sánh chi phí mỗi tháng giữa thuê giúp việc theo giờ và giúp việc ở lại, tính cả ăn ở và thưởng Tết, và xem bao nhiêu giờ thì hai cách tốn như nhau."
+  },
+  "limitations": {
+    "en": "It compares money only, not the hours a live-in helper actually works or is on call.\nIt leaves out insurance, holiday pay, travel home at Tết and other extras unless you add them to the allowance.\nCleaning agencies may charge a minimum number of hours a visit, which this does not model.\nFood and room are entered as one monthly figure: estimate what they really cost your household.",
+    "vi": "Công cụ chỉ so sánh tiền, không tính số giờ người ở lại thực sự làm hay phải túc trực.\nCông cụ không tính bảo hiểm, ngày nghỉ có lương, tiền xe về quê ăn Tết và các khoản khác, trừ khi bạn cộng vào tiền ăn ở.\nCông ty dọn dẹp có thể tính số giờ tối thiểu mỗi lần, công cụ không mô phỏng điều này.\nTiền ăn ở được nhập thành một con số mỗi tháng: hãy ước tính đúng mức gia đình bạn thực sự chi."
+  }
+}

@@ -2,27 +2,31 @@
 // Validated at module load by src/lib/tools/content.ts (src/lib/tools/spec.ts).
 
 import t0 from '@/content/tools/air-conditioner-running-cost-calculator.json'
-import t1 from '@/content/tools/fuel-cost-per-month-calculator.json'
-import t2 from '@/content/tools/home-loan-payment-calculator.json'
-import t3 from '@/content/tools/installment-plan-true-cost-calculator.json'
-import t4 from '@/content/tools/motorbike-rent-vs-buy-calculator.json'
-import t5 from '@/content/tools/moving-truck-trips-calculator.json'
-import t6 from '@/content/tools/rental-electricity-bill-calculator.json'
-import t7 from '@/content/tools/rental-yield-calculator.json'
-import t8 from '@/content/tools/roommate-rent-split-calculator.json'
-import t9 from '@/content/tools/shared-or-full-container-shipping-calculator.json'
-import t10 from '@/content/tools/used-item-asking-price-calculator.json'
+import t1 from '@/content/tools/break-lease-early-cost-calculator.json'
+import t2 from '@/content/tools/cleaner-or-live-in-helper-cost-calculator.json'
+import t3 from '@/content/tools/fuel-cost-per-month-calculator.json'
+import t4 from '@/content/tools/home-loan-payment-calculator.json'
+import t5 from '@/content/tools/installment-plan-true-cost-calculator.json'
+import t6 from '@/content/tools/motorbike-rent-vs-buy-calculator.json'
+import t7 from '@/content/tools/moving-truck-trips-calculator.json'
+import t8 from '@/content/tools/rental-electricity-bill-calculator.json'
+import t9 from '@/content/tools/rental-yield-calculator.json'
+import t10 from '@/content/tools/roommate-rent-split-calculator.json'
+import t11 from '@/content/tools/shared-or-full-container-shipping-calculator.json'
+import t12 from '@/content/tools/used-item-asking-price-calculator.json'
 
 export const TOOL_CONTENT: Readonly<Record<string, unknown>> = {
   'air-conditioner-running-cost-calculator': t0,
-  'fuel-cost-per-month-calculator': t1,
-  'home-loan-payment-calculator': t2,
-  'installment-plan-true-cost-calculator': t3,
-  'motorbike-rent-vs-buy-calculator': t4,
-  'moving-truck-trips-calculator': t5,
-  'rental-electricity-bill-calculator': t6,
-  'rental-yield-calculator': t7,
-  'roommate-rent-split-calculator': t8,
-  'shared-or-full-container-shipping-calculator': t9,
-  'used-item-asking-price-calculator': t10,
+  'break-lease-early-cost-calculator': t1,
+  'cleaner-or-live-in-helper-cost-calculator': t2,
+  'fuel-cost-per-month-calculator': t3,
+  'home-loan-payment-calculator': t4,
+  'installment-plan-true-cost-calculator': t5,
+  'motorbike-rent-vs-buy-calculator': t6,
+  'moving-truck-trips-calculator': t7,
+  'rental-electricity-bill-calculator': t8,
+  'rental-yield-calculator': t9,
+  'roommate-rent-split-calculator': t10,
+  'shared-or-full-container-shipping-calculator': t11,
+  'used-item-asking-price-calculator': t12,
 }
