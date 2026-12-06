@@ -11,6 +11,8 @@ import { Bilingual } from '@/components/marketplace/bilingual'
 import { consentIdentityHost } from '@/lib/api/oauth-hosted-clients'
 import { alreadyGranted, checkAuthRequest, connectTarget, issueConsentTicket, verifiedProfileId } from '@/lib/api/oauth-grant'
 import { db } from '@/lib/db'
+import { emailLoginHint, wrongAccountForHint } from '@/lib/api/oauth-login-hint'
+import { SwitchAccountButton } from '@/components/marketplace/switch-account-button'
 
 /**
  * /oauth/authorize — "SIGN IN WITH ENO", THE CONSENT SCREEN (2026-11-13; src/lib/api/oauth-grant.ts is the mechanism).
@@ -79,6 +81,29 @@ export default async function AuthorizePage({ searchParams }: { searchParams: Pr
   const returnHost = ['localhost', '127.0.0.1', '[::1]'].includes(ret.hostname) ? null : ret.host
   // A client document eno serves itself (Grok's) names an app on another site: that site is what the person must recognise.
   const identityHost = consentIdentityHost(client.clientId, client.host, returnHost)
+  // Which account this connects, so a person with two never connects the wrong one without seeing it.
+  const me = await db.profile.findUnique({ where: { id: profileId }, select: { displayName: true, email: true } })
+  const who = me?.displayName || me?.email || null
+  // ⛔ THE APP ASKED FOR ANOTHER ACCOUNT (login_hint): no ticket, so no Allow — switch first (src/lib/api/oauth-login-hint.ts).
+  const hint = emailLoginHint(q.get('login_hint'))
+  if (hint && wrongAccountForHint(hint, me?.email)) {
+    return (
+      <Shell>
+        <p className="text-sm font-semibold text-body"><Tr text="Sign in with eno" /></p>
+        <h1 className="mt-1 h-title text-foreground">{client.name}</h1>
+        <p className="mt-2 text-sm leading-relaxed text-body"><Tr text="Check that this is the app you started from:" /> <strong className="font-mono text-foreground">{identityHost}</strong></p>
+        <p className="mt-5 text-sm leading-relaxed text-body"><Bilingual en="This app asked you to sign in as" vi="Ứng dụng này yêu cầu bạn đăng nhập bằng" /> <strong className="text-foreground">{hint}</strong></p>
+        {who ? <p className="mt-1 text-sm leading-relaxed text-body"><Tr text="Signed in as" /> <strong className="text-foreground">{who}</strong></p> : null}
+        <p className="mt-3 text-sm leading-relaxed text-body"><Bilingual en="Switch to that account to continue." vi="Hãy chuyển sang tài khoản đó để tiếp tục." /></p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <SwitchAccountButton next={`/oauth/authorize?${q.toString()}`} />
+          <form method="post" action="/api/oauth/authorize">
+            <Button type="submit" name="cancel" value={new URLSearchParams({ client_id: req.clientId, redirect_uri: req.redirectUri, state: req.state }).toString()} variant="outline"><Tr text="Back to the app" /></Button>
+          </form>
+        </div>
+      </Shell>
+    )
+  }
   // Who this connects (owner 2026-11-17, "ok to agents for all"): the shop, or the person alone with the chat scopes —
   // oauth-grant.ts connectTarget, the same call the Allow repeats. The ticket seals the scopes THIS screen lists.
   const target = await connectTarget(profileId, req.scopes)
@@ -87,9 +112,6 @@ export default async function AuthorizePage({ searchParams }: { searchParams: Pr
   // ONE TAP when this app already holds all of it for this account (a reconnect): the same sealed form, shorter words.
   // ⛔ Never skipped altogether — alreadyGranted says why.
   const again = target.ok ? await alreadyGranted(profileId, client.clientId, shop ? shop.id : null, target.scopes) : false
-  // Which account this connects, so a person with two never connects the wrong one without seeing it.
-  const me = await db.profile.findUnique({ where: { id: profileId }, select: { displayName: true, email: true } })
-  const who = me?.displayName || me?.email || null
 
   return (
     <Shell>
