@@ -1,0 +1,33 @@
+{
+ "source": "c7e7ad6936372aea",
+ "strings": {
+  "Fill the tank, note the odometer, ride as normal, then fill up again. Divide the litres of the second fill by the km travelled and multiply by 100. The maker's figure is a starting point, but your own reading reflects your roads and riding.": "Заправьте полный бак, запишите показания одометра, поездите как обычно, затем снова заправьтесь. Разделите количество литров при второй заправке на пройденные километры и умножьте на 100. Цифра производителя — это отправная точка, но ваш собственный замер отражает ваши дороги и манеру езды.",
+  "How do I find my scooter's fuel use per 100 km?": "Как узнать расход топлива моего скутера на 100 км?",
+  "Look at the cost per km here and the fare per km shown in your ride-hailing app for the same trip. Keep in mind that the figure here is fuel only, while a fare also covers the vehicle, its upkeep and the driver.": "Сравните стоимость одного километра, показанную здесь, со стоимостью километра в вашем приложении для такси для той же поездки. Помните, что здесь учитывается только топливо, а тариф поездки также покрывает автомобиль, его обслуживание и водителя.",
+  "How do I compare my fuel cost with ride-hailing?": "Как сравнить мои затраты на топливо с такси через приложение?",
+  "No. It counts fuel only. Add your monthly parking, oil changes and repairs separately to see the full cost of running the vehicle.": "Нет. Учитываются только затраты на топливо. Чтобы увидеть полную стоимость эксплуатации транспорта, добавьте отдельно ежемесячную парковку, замену масла и ремонт.",
+  "Does it include parking and maintenance?": "Учитываются ли парковка и обслуживание?",
+  "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.": "Нет. Калькулятор работает в вашем браузере, и ничего из введённого не сохраняется и никуда не отправляется.",
+  "Is anything I type stored?": "Сохраняется ли то, что я ввожу?",
+  "The monthly fuel cost is the km you ride a day times the days a month, times the litres used per 100 km divided by 100, times the price per litre. Enter how far you travel, how much fuel your scooter or car uses and what you pay at the pump, and see the cost for a month, for a year and for each km.": "Месячные затраты на топливо равны: километры в день × дни в месяц × литры на 100 км ÷ 100 × цена за литр. Укажите, сколько вы проезжаете, сколько топлива расходует ваш скутер или автомобиль и сколько вы платите на заправке, и посмотрите стоимость за месяц, за год и за каждый километр.",
+  "With no km travelled the monthly cost is zero. The cost per km still shows what each km would cost.": "Если километров не проезжено, месячные затраты равны нулю. Стоимость одного километра всё равно показывается: сколько стоил бы каждый километр.",
+  "These figures are fuel only. Parking, servicing and repairs come on top.": "Эти цифры учитывают только топливо. Парковка, обслуживание и ремонт оплачиваются дополнительно.",
+  "Fuel cost per month calculator": "Калькулятор расхода топлива в месяц",
+  "The distance you travel on a day you use the vehicle, there and back.": "Расстояние, которое вы проезжаете в день использования транспорта, туда и обратно.",
+  "Km a day": "Километров в день",
+  "How many days in a month you use the vehicle.": "Сколько дней в месяце вы пользуетесь транспортом.",
+  "Days a month": "Дней в месяц",
+  "From the maker's figures or your own records, for example 2.2 for 2.2 litres per 100 km.": "Из данных производителя или ваших записей, например 2.2 для 2.2 литра на 100 км.",
+  "Fuel use, litres per 100 km": "Расход топлива, литров на 100 км",
+  "What you pay for one litre at the pump, in đồng.": "Сколько вы платите за один литр на заправке, в донгах.",
+  "Price per litre": "Цена за литр",
+  "Km a month": "Километров в месяц",
+  "Litres a month": "Литров в месяц",
+  "Fuel cost a month": "Затраты на топливо в месяц",
+  "Fuel cost per km": "Затраты на топливо за км",
+  "Fuel cost a year": "Затраты на топливо в год",
+  "The km a day are multiplied by the days you travel in a month to give the distance for the month.\n\nThat distance times the litres used per 100 km, divided by 100, gives the litres you burn in a month. The litres times the price per litre give the monthly fuel cost, and 12 months of it give the yearly figure.\n\nThe cost per km is the litres per 100 km times the price per litre, divided by 100. It does not depend on how far you travel, so you can compare it directly with the fare per km of a ride-hailing trip.": "Километры в день умножаются на количество дней в месяце, когда вы ездите, и получается пробег за месяц.\n\nЭтот пробег, умноженный на литры на 100 км и делённый на 100, даёт количество литров, сожжённых за месяц. Литры, умноженные на цену за литр, дают месячные затраты на топливо, а 12 месяцев — годовую сумму.\n\nСтоимость одного километра равна литрам на 100 км, умноженным на цену за литр, и делённым на 100. Она не зависит от того, сколько вы проезжаете, поэтому её можно напрямую сравнить со стоимостью километра поездки на такси через приложение.",
+  "Work out the monthly fuel cost and the cost per km of a scooter or car from your daily distance, fuel use and the price per litre.": "Расчёт месячных затрат на топливо и стоимости одного километра для скутера или автомобиля по дневному пробегу, расходу топлива и цене за литр.",
+  "It counts fuel only, not parking, oil changes, repairs, insurance or the vehicle itself.\nFuel use changes with traffic, load and riding style, so use an average figure.\nThe fuel price changes during the year: the yearly figure assumes it stays the same.": "Учитываются только затраты на топливо, без парковки, замены масла, ремонта, страховки и самой техники.\nРасход топлива меняется в зависимости от трафика, загрузки и стиля езды, поэтому используйте средний показатель.\nЦена на топливо меняется в течение года: годовая сумма предполагает, что она останется прежней."
+ }
+}
