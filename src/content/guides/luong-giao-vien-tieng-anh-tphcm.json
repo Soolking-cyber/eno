@@ -428,5 +428,24 @@
     "teaching-ielts-in-vietnam",
     "english-teaching-contracts-in-vietnam"
   ],
-  "lastChecked": "2026-11-23"
+  "lastChecked": "2026-11-23",
+  "images": {
+    "hero": {
+      "id": "3cd0f1e33763d265f57de6f8c92fa0a518c9948cd153998cab7d2c10c481bec7",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một giáo viên không có nét mặt cầm sách giữa ba tòa nhà trường học, các chồng xu và đồng hồ trên nền thành phố cách điệu.",
+      "caption": "Lương giáo viên tiếng Anh tại trường công, trung tâm và trường tư ở TP.HCM."
+    },
+    "figures": [
+      {
+        "id": "869d4447f8c650e586a1e6fc9d3411580484e6c72431f252eb97adfd2d1f1953",
+        "w": 1448,
+        "h": 1086,
+        "after": "tu-tinh-luong-truong-cong",
+        "alt": "Một giáo viên nhìn hai luồng đồng xu và khối hình nhập vào chiếc bát khi một bàn tay thêm khối hình.",
+        "caption": "Kết hợp các thành phần để tính lương giáo viên trường công."
+      }
+    ]
+  }
 }

@@ -1,5 +1,5 @@
 {
- "source": "42553b975129efc3",
+ "source": "2f83243b7d977d11",
  "strings": {
   "Moving house in Ho Chi Minh City: what expats need to know": "การย้ายบ้านในนครโฮจิมินห์: สิ่งที่ชาวต่างชาติควรรู้",
   "Moving flat in HCMC: notice under the 2023 Housing Law, mover price lists, the proposed daytime truck limits, building rules, and moving FPT internet.": "การย้ายห้องในนครโฮจิมินห์: การแจ้งล่วงหน้าตามกฎหมายที่อยู่อาศัยปี 2023 ราคาบริการขนย้าย ข้อเสนอจำกัดเวลารถบรรทุกช่วงกลางวัน กฎอาคาร และการย้ายอินเทอร์เน็ต FPT",
@@ -112,6 +112,12 @@
   "Can I move my FPT internet to a new address in Ho Chi Minh City?": "ฉันย้ายอินเทอร์เน็ต FPT ไปยังที่อยู่ใหม่ในนครโฮจิมินห์ได้หรือไม่",
   "Yes. FPT moves an internet line only to a new address in the same province or city. According to FPT's procedure guide, read on 2 December 2026, a foreign customer brings a passport and the service contract, if there is one. FPT says moving the line may be free or charged, depending on the branch and how long the service has been used. FPT's hotline and stores answer questions about the fee.": "ได้ FPT ย้ายสายอินเทอร์เน็ตได้เฉพาะไปยังที่อยู่ใหม่ในจังหวัดหรือเมืองเดียวกัน ตามคู่มือขั้นตอนของ FPT ที่อ่านเมื่อ 2 ธันวาคม 2026 ลูกค้าต่างชาติต้องนำหนังสือเดินทางและสัญญาบริการมาด้วย หากมี FPT ระบุว่าการย้ายสายอาจฟรีหรือเสียค่าใช้จ่าย ขึ้นอยู่กับสาขาและระยะเวลาที่ใช้บริการ สายด่วนและร้านของ FPT ตอบคำถามเรื่องค่าธรรมเนียม",
   "What is the new ward for Thao Dien in Ho Chi Minh City?": "ตำบลใหม่ของ Thao Dien ในนครโฮจิมินห์คืออะไร",
-  "Thao Dien is now part of An Khanh ward. Under Resolution 1685/NQ-UBTVQH15, Thao Dien, An Khanh, Thu Thiem, An Loi Dong and the rest of An Phu were merged into An Khanh ward from 1 July 2025. Ho Chi Minh City now has 168 ward and commune-level units and no official districts. Movers and drivers still use the old names, so give them both.": "Thao Dien ตอนนี้เป็นส่วนหนึ่งของตำบล An Khanh ตามมติ 1685/NQ-UBTVQH15 Thao Dien, An Khanh, Thu Thiem, An Loi Dong และส่วนที่เหลือของ An Phu ถูกรวมเป็นตำบล An Khanh นับตั้งแต่วันที่ 1 กรกฎาคม 2025 นครโฮจิมินห์มีหน่วยระดับตำบลและระดับคอมมูน 168 หน่วย และไม่มีเขตอย่างเป็นทางการ ผู้ให้บริการขนย้ายและคนขับยังคงใช้ชื่อเก่า ดังนั้นให้แจ้งทั้งสองชื่อให้พวกเขา"
+  "Thao Dien is now part of An Khanh ward. Under Resolution 1685/NQ-UBTVQH15, Thao Dien, An Khanh, Thu Thiem, An Loi Dong and the rest of An Phu were merged into An Khanh ward from 1 July 2025. Ho Chi Minh City now has 168 ward and commune-level units and no official districts. Movers and drivers still use the old names, so give them both.": "Thao Dien ตอนนี้เป็นส่วนหนึ่งของตำบล An Khanh ตามมติ 1685/NQ-UBTVQH15 Thao Dien, An Khanh, Thu Thiem, An Loi Dong และส่วนที่เหลือของ An Phu ถูกรวมเป็นตำบล An Khanh นับตั้งแต่วันที่ 1 กรกฎาคม 2025 นครโฮจิมินห์มีหน่วยระดับตำบลและระดับคอมมูน 168 หน่วย และไม่มีเขตอย่างเป็นทางการ ผู้ให้บริการขนย้ายและคนขับยังคงใช้ชื่อเก่า ดังนั้นให้แจ้งทั้งสองชื่อให้พวกเขา",
+  "Two people carry boxes beside a moving truck on a leafy street lined with homes in Ho Chi Minh City.": "คนสองคนแบกกล่องอยู่ข้างรถขนย้ายบนถนนร่มรื่นที่มีบ้านเรียงรายใน นครโฮจิมินห์",
+  "Moving house in Ho Chi Minh City.": "การย้ายบ้านในนครโฮจิมินห์",
+  "A resident speaks with a building attendant while a mover pushes boxes toward an open elevator.": "ผู้อาศัยพูดคุยกับพนักงานดูแลอาคาร ขณะที่พนักงานขนย้ายเข็นกล่องไปทางลิฟต์ที่เปิดอยู่",
+  "Coordinating with your building on moving day.": "ประสานงานกับอาคารของคุณในวันย้ายบ้าน",
+  "Two location symbols connect to the same house, with a truck carrying boxes parked beside it.": "สัญลักษณ์ตำแหน่งสองอันชี้ไปยังบ้านหลังเดียวกัน โดยมีรถบรรทุกที่บรรจุกล่องจอดอยู่ข้างๆ",
+  "Give your mover the new address and the old district name.": "แจ้งที่อยู่ใหม่และชื่อเขตเดิมให้ผู้ขนย้ายทราบ"
  }
 }

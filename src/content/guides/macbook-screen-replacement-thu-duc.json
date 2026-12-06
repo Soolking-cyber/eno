@@ -512,5 +512,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-06"
+  "lastChecked": "2026-12-06",
+  "images": {
+    "hero": {
+      "id": "2a4060180de0c7797d850a3666dfd388ceed125175e63c4f48f79486370aa77d",
+      "w": 1672,
+      "h": 941,
+      "alt": "A flat illustration shows a cracked laptop, a replacement screen and repair tools against a leafy urban backdrop.",
+      "caption": "MacBook screen replacement in Thủ Đức."
+    },
+    "figures": [
+      {
+        "id": "f50968ade29449db1cf6465ac79127d4d1b57a50221533e1fd434cda99cf2827",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-much-does-a-macbook-screen-replacement-cost",
+        "alt": "Three illustrated groups show a laptop backup, hands holding a blank estimate sheet and a detached replacement screen.",
+        "caption": "Back up data and request a clear quote before replacing the screen."
+      }
+    ]
+  }
 }

@@ -480,5 +480,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-03"
+  "lastChecked": "2026-12-03",
+  "images": {
+    "hero": {
+      "id": "2a4060180de0c7797d850a3666dfd388ceed125175e63c4f48f79486370aa77d",
+      "w": 1672,
+      "h": 941,
+      "alt": "Minh họa phẳng thể hiện máy tính xách tay bị nứt màn hình, màn thay thế và dụng cụ sửa chữa bên khung cảnh đô thị nhiều cây.",
+      "caption": "Thay màn hình MacBook ở Thủ Đức."
+    },
+    "figures": [
+      {
+        "id": "f50968ade29449db1cf6465ac79127d4d1b57a50221533e1fd434cda99cf2827",
+        "w": 1448,
+        "h": 1086,
+        "after": "cac-buoc-thay-man-hinh-macbook",
+        "alt": "Ba nhóm hình minh họa việc sao lưu máy tính, đôi tay cầm tờ báo giá tượng trưng và màn hình thay thế được tháo rời.",
+        "caption": "Sao lưu dữ liệu và yêu cầu báo giá rõ ràng trước khi thay màn hình."
+      }
+    ]
+  }
 }

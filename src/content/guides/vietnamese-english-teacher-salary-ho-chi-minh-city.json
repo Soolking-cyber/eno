@@ -482,5 +482,24 @@
     "teaching-ielts-in-vietnam",
     "english-teaching-contracts-in-vietnam"
   ],
-  "lastChecked": "2026-12-06"
+  "lastChecked": "2026-12-06",
+  "images": {
+    "hero": {
+      "id": "3cd0f1e33763d265f57de6f8c92fa0a518c9948cd153998cab7d2c10c481bec7",
+      "w": 1672,
+      "h": 941,
+      "alt": "A faceless teacher holds books among three school buildings, coin stacks and a clock against a simplified city skyline.",
+      "caption": "English teacher pay across public schools, language centers and private schools in Ho Chi Minh City."
+    },
+    "figures": [
+      {
+        "id": "869d4447f8c650e586a1e6fc9d3411580484e6c72431f252eb97adfd2d1f1953",
+        "w": 1448,
+        "h": 1086,
+        "after": "work-out-your-state-school-pay",
+        "alt": "A teacher watches two streams of coins and blocks merge into a bowl as a hand adds another block.",
+        "caption": "Combining the components used to calculate public school teacher pay."
+      }
+    ]
+  }
 }
