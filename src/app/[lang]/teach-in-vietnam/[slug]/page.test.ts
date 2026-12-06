@@ -165,12 +165,12 @@ describe('the "Data" line under the key points', () => {
   })
 })
 
-describe('no layout above these pages sets robots', () => {
-  // Next REPLACES a parent segment's `robots` with the page's own (it does not merge them), so a sitewide robots value
-  // added to a layout later — a noindex for a preview host, a googleBot block — would silently skip the hub and every
-  // guide, which set TEACH_ROBOTS. Today no layout sets one; this fails first if one does (in any segment above these
-  // pages, a layout added later included), so the two get merged. A robots value built in a helper the layout imports
-  // is beyond a source check; the root layout's metadata is a literal object today.
+describe('no layout above these pages sets an index rule', () => {
+  // Next REPLACES a parent segment's `robots` with the page's own (it does not merge them), so a sitewide index rule added to
+  // a layout later — a noindex for a preview host, a googleBot block — would silently skip the hub and every guide, which set
+  // TEACH_ROBOTS. The ONE robots a layout may set is SITE_ROBOTS (src/lib/site-robots.ts, 2026-12-06), whose only key is the
+  // preview directive TEACH_ROBOTS carries too, so the replacement loses nothing. Anything else fails here first (in any
+  // segment above these pages, a layout added later included), so the two get merged.
   const app = fileURLToPath(new URL('../../../', import.meta.url))
   const layouts = ['', '[lang]/', '[lang]/teach-in-vietnam/', '[lang]/teach-in-vietnam/[slug]/']
     .flatMap((dir) => ['tsx', 'ts', 'jsx', 'js'].map((ext) => `${app}${dir}layout.${ext}`))
@@ -178,9 +178,24 @@ describe('no layout above these pages sets robots', () => {
   it('the layouts above the hub and the guides are found', () => {
     expect(layouts.map((f) => f.slice(app.length))).toEqual(['[lang]/layout.tsx'])
   })
-  it.each(layouts.map((f) => [f.slice(app.length), f]))('%s sets no robots', (_, file) => {
-    const code = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '')
-    expect(code).not.toMatch(/\brobots\b/)
+  it.each(layouts.map((f) => [f.slice(app.length), f]))('%s sets no robots but SITE_ROBOTS', (_, file) => {
+    // Comments out, and the one import of the constant (its module path says "site-robots"), then every `robots` left
+    // must be the key set to SITE_ROBOTS.
+    // A layout that names SITE_ROBOTS must take it from that module, not declare its own (Opus, diff review). A source check
+    // only: a value built in a helper the layout imports, or a key hidden on a line the comment stripping eats, is beyond it.
+    const raw = readFileSync(file, 'utf8')
+    const IMPORT = /^import \{ SITE_ROBOTS \} from ["']@\/lib\/site-robots["'];?$/m
+    if (/\bSITE_ROBOTS\b/.test(raw)) expect(raw).toMatch(IMPORT)
+    const code = raw.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '').replace(IMPORT, '')
+    expect(code).not.toMatch(/\b(?:const|let|var|function)\s+SITE_ROBOTS\b/)
+    const uses = code.match(/\brobots\b[^,\n}]*/g) ?? []
+    expect(uses.map((u) => u.trim()).filter((u) => !/^robots:\s*SITE_ROBOTS$/.test(u))).toEqual([])
+  })
+  it('SITE_ROBOTS is the preview directive alone, the same one TEACH_ROBOTS sets', async () => {
+    const { SITE_ROBOTS } = await import('@/lib/site-robots')
+    const { TEACH_ROBOTS } = await import('@/lib/teach-guides/robots')
+    expect(SITE_ROBOTS).toEqual({ 'max-image-preview': 'large' })
+    expect(TEACH_ROBOTS).toEqual(SITE_ROBOTS)
   })
 })
 

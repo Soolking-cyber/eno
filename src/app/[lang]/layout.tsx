@@ -29,6 +29,7 @@ import { STORE_OS_HEAD_JS } from "@/lib/app-store-links";
 import { NO_ADS_HEAD_JS } from "@/lib/adsense";
 import { SESSION_COOKIE_NAME_JS } from "@/lib/supabase/session-cookie";
 import { MARKETPLACE_TAGLINE, SITE_TITLE } from "@/lib/site-title";
+import { SITE_ROBOTS } from "@/lib/site-robots";
 // The Organization/WebSite JSON-LD's entity fields (@id, sameAs, legalName…) — see that block below.
 import { marketplaceOrganizationFields, ogLocaleFor, organizationAliasNode, organizationBrandFields, ORGANIZATION_TYPE, organizationId, MARKETPLACE_DESCRIPTION, POSTING_IS_FREE, registeredOperatorFields, SHARE_CARD, SHARE_CARD_ALT, toE164VN, websiteId } from "@/lib/site-identity";
 // The content-hashed sprite URL, from the generated shim — never a literal here, or a glyph edit
@@ -377,6 +378,9 @@ export const metadata: Metadata = {
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  // Large image previews on every page that sets no robots of its own (src/lib/site-robots.ts): the preview key only, never
+  // index/follow — a page's own `robots` replaces this one, so every noindex page stays exactly as it is.
+  robots: SITE_ROBOTS,
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
   // ⛔ NO `itunes` (Safari's Smart App Banner), DELIBERATELY (review 2026-11-08, codex): Safari paints it on the FIRST page of a
   // visit, beside the cookie bar, and no page code can delay or count it — the owner's "one per visit" (2026-10-18) rule
