@@ -1,5 +1,5 @@
 {
- "source": "2e7f564ddf6ab285",
+ "source": "20a7905c1cbf6254",
  "strings": {
   "Vietnamese English teacher salary in HCMC (2026)": "เงินเดือนครูสอนภาษาอังกฤษชาวเวียดนามในนครโฮจิมินห์ (2026)",
   "How state-school pay for English teachers is worked out from the 2026 base salary, plus the hourly and monthly rates in HCMC job ads read on 2 December 2026.": "วิธีคำนวณเงินเดือนครูภาษาอังกฤษในโรงเรียนรัฐจากเงินเดือนพื้นฐานปี 2026 พร้อมอัตราค่าจ้างรายชั่วโมงและรายเดือนที่อ่านได้จากประกาศรับสมัครงานในนครโฮจิมินห์ เมื่อ 2 ธันวาคม 2026",
@@ -129,6 +129,10 @@
   "Do private school teachers get the teaching allowance?": "ครูโรงเรียนเอกชนได้รับเงินเพิ่มการสอนหรือไม่?",
   "Decree 182/2026/ND-CP on the teaching allowance covers only teachers at state schools. Under Article 23 of the 2025 Law on Teachers, pay at private schools follows labour law. So whether a private school teacher gets any allowance, and how much, depends on the contract with the school. Ask the school to write any allowance into the contract.": "ดิกรี 182/2026/ND-CP ว่าด้วยเงินเพิ่มการสอนครอบคลุมเฉพาะครูในโรงเรียนของรัฐ ตามมาตรา 23 ของกฎหมายว่าด้วยครู ปี 2025 ค่าจ้างในโรงเรียนเอกชนเป็นไปตามกฎหมายแรงงาน ดังนั้นครูโรงเรียนเอกชนจะได้เงินเพิ่มหรือไม่ และเท่าใด ขึ้นอยู่กับสัญญากับโรงเรียน ให้ขอให้โรงเรียนเขียนเงินเพิ่มใด ๆ ลงในสัญญา",
   "Is there a special salary coefficient for teachers in 2026?": "มีค่าสัมประสิทธิ์เงินเดือนพิเศษสำหรับครูในปี 2026 หรือไม่?",
-  "A special salary coefficient for teachers was still only a draft proposal when Báo Gia Lai reported on 26 June 2026, with no official document setting who gets it or when. This guide found no later document on 2 December 2026, so it adds no special coefficient to pay. Teachers should ask their school's personnel office before counting on one.": "ค่าสัมประสิทธิ์เงินเดือนพิเศษสำหรับครูยังเป็นเพียงข้อเสนอร่างเมื่อ Báo Gia Lai รายงานเมื่อ 26 มิถุนายน 2026 โดยไม่มีเอกสารทางการกำหนดว่าใครจะได้รับหรือเมื่อใด คู่มือนี้ไม่พบเอกสารฉบับหลังเมื่อ 2 ธันวาคม 2026 จึงไม่เพิ่มค่าสัมประสิทธิ์พิเศษลงในค่าจ้าง ครูควรถามฝ่ายบุคคลของโรงเรียนก่อนคาดหวังค่าสัมประสิทธิ์นี้"
+  "A special salary coefficient for teachers was still only a draft proposal when Báo Gia Lai reported on 26 June 2026, with no official document setting who gets it or when. This guide found no later document on 2 December 2026, so it adds no special coefficient to pay. Teachers should ask their school's personnel office before counting on one.": "ค่าสัมประสิทธิ์เงินเดือนพิเศษสำหรับครูยังเป็นเพียงข้อเสนอร่างเมื่อ Báo Gia Lai รายงานเมื่อ 26 มิถุนายน 2026 โดยไม่มีเอกสารทางการกำหนดว่าใครจะได้รับหรือเมื่อใด คู่มือนี้ไม่พบเอกสารฉบับหลังเมื่อ 2 ธันวาคม 2026 จึงไม่เพิ่มค่าสัมประสิทธิ์พิเศษลงในค่าจ้าง ครูควรถามฝ่ายบุคคลของโรงเรียนก่อนคาดหวังค่าสัมประสิทธิ์นี้",
+  "A faceless teacher holds books among three school buildings, coin stacks and a clock against a simplified city skyline.": "ครูที่ไม่มีใบหน้าถือหนังสืออยู่ท่ามกลางอาคารโรงเรียนสามหลัง กองเหรียญ และนาฬิกา หน้าเส้นขอบฟ้าเมืองแบบเรียบง่าย",
+  "English teacher pay across public schools, language centers and private schools in Ho Chi Minh City.": "ค่าตอบแทนครูสอนภาษาอังกฤษในโรงเรียนรัฐ ศูนย์ภาษา และโรงเรียนเอกชนในนครโฮจิมินห์",
+  "A teacher watches two streams of coins and blocks merge into a bowl as a hand adds another block.": "ครูกำลังดูกระแสเหรียญและบล็อกสองสายไหลรวมลงในชาม ขณะที่มือหนึ่งเติมบล็อกเพิ่มอีกอัน",
+  "Combining the components used to calculate public school teacher pay.": "การรวมองค์ประกอบที่ใช้คำนวณค่าตอบแทนครูในโรงเรียนรัฐ"
  }
 }

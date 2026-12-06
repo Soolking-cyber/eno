@@ -1,5 +1,5 @@
 {
- "source": "da21b66ea7ac6a78",
+ "source": "d5e805ca1a17314a",
  "strings": {
   "Native English tutor in Ho Chi Minh City: who, where, cost": "ครูสอนภาษาอังกฤษเจ้าของภาษาในนครโฮจิมินห์: เป็นใคร สอนที่ไหน และค่าใช้จ่ายเท่าไร",
   "Who counts as a native English teacher in Vietnam, which qualifications to ask a tutor for, the work-permit rules and HCMC tutoring rates read 2 December 2026.": "ใครนับเป็นครูสอนภาษาอังกฤษเจ้าของภาษาในเวียดนาม ควรขอวุฒิอะไรจากครูสอนพิเศษ กฎใบอนุญาตทำงาน และอัตราค่าสอนพิเศษในนครโฮจิมินห์ ณ วันที่ 2 ธันวาคม 2026",
@@ -143,6 +143,8 @@
   "What is the difference between TEFL and CELTA?": "TEFL กับ CELTA ต่างกันอย่างไร?",
   "CELTA is an English-teaching certificate awarded by Cambridge. A CELTA course has at least 120 hours of study and usually takes 4 to 5 weeks full time. It includes teaching real classes while a trainer observes and assesses you. Many different providers issue TEFL certificates, so the hours and quality vary. With a TEFL certificate, ask about its hours, the provider and whether it included observed teaching practice.": "CELTA เป็นใบรับรองการสอนภาษาอังกฤษที่ออกโดยเคมบริดจ์ หลักสูตร CELTA มีการศึกษาอย่างน้อย 120 ชั่วโมง และปกติใช้เวลา 4 ถึง 5 สัปดาห์แบบเต็มเวลา รวมถึงการสอนในห้องเรียนจริงขณะที่ผู้ฝึกอบรมสังเกตและประเมินคุณ ผู้ให้บริการจำนวนมากออกใบรับรอง TEFL ดังนั้นจำนวนชั่วโมงและคุณภาพจึงแตกต่างกัน สำหรับใบรับรอง TEFL ให้ถามเรื่องจำนวนชั่วโมง ผู้ให้บริการ และว่ามีการฝึกสอนที่มีผู้สังเกตหรือไม่",
   "Can I book a native English teacher on eno.vn?": "ฉันจองครูสอนภาษาอังกฤษเจ้าของภาษาบน eno.vn ได้หรือไม่?",
-  "eno.vn has no booking or payment for lessons. On eno.vn's teacher profiles you can see each teacher's subjects, the ages they teach and their districts. Once signed in, you can message teachers, within a daily limit on new teachers. A teacher's phone number and email appear only if the teacher chooses to share them. You and the teacher agree the schedule and fees directly.": "eno.vn ไม่มีระบบจองหรือชำระเงินสำหรับบทเรียน ในโปรไฟล์ครูบน eno.vn คุณดูวิชาที่ครูสอน ช่วงอายุที่สอน และเขตได้ เมื่อเข้าสู่ระบบแล้ว คุณส่งข้อความถึงครูได้ ภายในขีดจำกัดรายวันสำหรับครูใหม่ หมายเลขโทรศัพท์และอีเมลของครูจะปรากฏเฉพาะเมื่อครูเลือกแชร์ คุณกับครูตกลงตารางเรียนและค่าสอนกันโดยตรง"
+  "eno.vn has no booking or payment for lessons. On eno.vn's teacher profiles you can see each teacher's subjects, the ages they teach and their districts. Once signed in, you can message teachers, within a daily limit on new teachers. A teacher's phone number and email appear only if the teacher chooses to share them. You and the teacher agree the schedule and fees directly.": "eno.vn ไม่มีระบบจองหรือชำระเงินสำหรับบทเรียน ในโปรไฟล์ครูบน eno.vn คุณดูวิชาที่ครูสอน ช่วงอายุที่สอน และเขตได้ เมื่อเข้าสู่ระบบแล้ว คุณส่งข้อความถึงครูได้ ภายในขีดจำกัดรายวันสำหรับครูใหม่ หมายเลขโทรศัพท์และอีเมลของครูจะปรากฏเฉพาะเมื่อครูเลือกแชร์ คุณกับครูตกลงตารางเรียนและค่าสอนกันโดยตรง",
+  "A teacher and learner talk across a table with books and a globe, with tropical plants and a city skyline behind them.": "ครูและผู้เรียนนั่งคุยกันข้ามโต๊ะที่มีหนังสือและลูกโลกวางอยู่ ด้านหลังมีต้นไม้เขตร้อนและเส้นขอบฟ้าของเมือง",
+  "Learning with a native-language teacher in Ho Chi Minh City.": "เรียนกับครูเจ้าของภาษาในนครโฮจิมินห์"
  }
 }

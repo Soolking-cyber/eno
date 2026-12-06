@@ -1,5 +1,5 @@
 {
- "source": "2e7f564ddf6ab285",
+ "source": "20a7905c1cbf6254",
  "strings": {
   "Vietnamese English teacher salary in HCMC (2026)": "ベトナムの英語教師の給与（ホーチミン市、2026年）",
   "How state-school pay for English teachers is worked out from the 2026 base salary, plus the hourly and monthly rates in HCMC job ads read on 2 December 2026.": "2026年の基本給から公立学校の英語教師の給与がどう算出されるか、また2026年12月2日に確認したホーチミン市の求人広告に載る時給と月給をまとめたガイドです。",
@@ -129,6 +129,10 @@
   "Do private school teachers get the teaching allowance?": "私立学校の教師には教育手当が支払われますか？",
   "Decree 182/2026/ND-CP on the teaching allowance covers only teachers at state schools. Under Article 23 of the 2025 Law on Teachers, pay at private schools follows labour law. So whether a private school teacher gets any allowance, and how much, depends on the contract with the school. Ask the school to write any allowance into the contract.": "政令182/2026/ND-CPの教育手当は、公立学校の教師のみを対象としています。2025年教員法第23条により、私立学校の給与は労働法に従います。そのため、私立学校の教師が手当を受けるかどうか、またいくらかは、学校との契約によります。手当がある場合は、契約書に明記するよう学校に求めてください。",
   "Is there a special salary coefficient for teachers in 2026?": "2026年に教師向けの特別な給与係数はありますか？",
-  "A special salary coefficient for teachers was still only a draft proposal when Báo Gia Lai reported on 26 June 2026, with no official document setting who gets it or when. This guide found no later document on 2 December 2026, so it adds no special coefficient to pay. Teachers should ask their school's personnel office before counting on one.": "教師向けの特別給与係数は、2026年6月26日にBáo Gia Laiが報じた時点でまだ草案にすぎず、誰が対象になるか、いつ適用されるかを定める公式文書はありませんでした。このガイドは、2026年12月2日時点で後続の文書を確認できなかったため、給与に特別係数を加算していません。頼りにする前に、教師は学校の人事部門に確認してください。"
+  "A special salary coefficient for teachers was still only a draft proposal when Báo Gia Lai reported on 26 June 2026, with no official document setting who gets it or when. This guide found no later document on 2 December 2026, so it adds no special coefficient to pay. Teachers should ask their school's personnel office before counting on one.": "教師向けの特別給与係数は、2026年6月26日にBáo Gia Laiが報じた時点でまだ草案にすぎず、誰が対象になるか、いつ適用されるかを定める公式文書はありませんでした。このガイドは、2026年12月2日時点で後続の文書を確認できなかったため、給与に特別係数を加算していません。頼りにする前に、教師は学校の人事部門に確認してください。",
+  "A faceless teacher holds books among three school buildings, coin stacks and a clock against a simplified city skyline.": "顔の描かれていない教師が、単純化された都市のスカイラインを背景に、三つの校舎、コインの山、時計のそばで本を抱えている。",
+  "English teacher pay across public schools, language centers and private schools in Ho Chi Minh City.": "ホーチミン市の公立学校、語学センター、私立学校における英語教師の給与。",
+  "A teacher watches two streams of coins and blocks merge into a bowl as a hand adds another block.": "教師が、二筋のコインと積み木の流れが一つの器に合流するのを見守っており、そこへ別の積み木を手が加えている。",
+  "Combining the components used to calculate public school teacher pay.": "公立学校教師の給与の計算に使われる構成要素を組み合わせたもの。"
  }
 }
