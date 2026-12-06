@@ -275,7 +275,7 @@
         },
         {
           "type": "p",
-          "text": "Under Circular 60/2025/TT-BCT, every four tenants count as one household for the tiers, according to both LuatVietnam and Báo Văn hóa. A person living alone gets a quarter of a household's allowance in each tier. For this, the landlord has to tell the power company how many people live there. The two sources differ on what happens when the landlord does not. According to Báo Văn hóa, the whole meter reading is then charged at the tier 3 price. LuatVietnam describes a fallback only for leases under 12 months, where all the electricity is charged at the tier 2 price. That LuatVietnam article refers to the old six-tier tariff, in which tier 2 was 51-100 kWh at {{vnd:2050}} per kWh, so it is not the new tier 2 price in the table above. If a listing quotes one flat electricity price, ask how it compares with the bill. Overcharging can be reported to the power company's hotline or to the ward People's Committee."
+          "text": "Under [Circular 60/2025/TT-BCT](https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html), Article 12 clause 5, a family that rents counts as one household and gets one full allowance in each tier. For students and workers who are not one family, every four tenants count as one household for the tiers. A person living alone gets a quarter of a household's allowance in each tier. For this, the landlord has to tell the power company how many people live there. When the lease is under 12 months and the landlord cannot declare all the occupants, the whole meter reading is charged at the tier 2 price, for 101-200 kWh. According to LuatVietnam, as of November 2026, that price has been {{vnd:2289}} per kWh before VAT since 1 November 2026. If a listing quotes one flat electricity price, ask how it compares with the bill. Overcharging can be reported to the power company's hotline or to the ward People's Committee."
         },
         {
           "type": "h3",
@@ -385,14 +385,19 @@
       "url": "https://eno.vn/hcmc-rent-index"
     },
     {
+      "title": "Thông tư 60/2025/TT-BCT quy định về thực hiện giá bán điện",
+      "publisher": "Bộ Công Thương (text on Hệ thống Pháp luật)",
+      "url": "https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html"
+    },
+    {
       "title": "Từ 25/5/2026, thu tiền điện của người thuê cao hơn quy định, chủ nhà bị phạt đến 30 triệu đồng",
       "publisher": "LuatVietnam",
       "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html"
     },
     {
-      "title": "Cách tính tiền điện sinh hoạt của người thuê nhà từ 02/12/2025 thế nào?",
+      "title": "Bảng giá điện sinh hoạt",
       "publisher": "LuatVietnam",
-      "url": "https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html"
+      "url": "https://luatvietnam.vn/linh-vuc-khac/bang-gia-dien-sinh-hoat-883-96993-article.html"
     },
     {
       "title": "Người thuê trọ được tính tiền điện thế nào theo biểu giá 5 bậc mới?",
@@ -441,7 +446,7 @@
     "hanoi-vs-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-01",
+  "lastChecked": "2026-12-04",
   "images": {
     "hero": {
       "id": "ba03cb591c5ad92b922674aacfdc53d2f87e40cc9e19efd524487302685b050b",

@@ -320,11 +320,11 @@
         },
         {
           "type": "p",
-          "text": "Không. Theo [tóm tắt của LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html) về Thông tư 60/2025/TT-BCT, nếu người thuê không trực tiếp ký hợp đồng mua điện thì tổng tiền điện chủ nhà thu không được vượt quá tiền điện trên hóa đơn hằng tháng của bên bán điện. Bài tóm tắt đó cũng ghi rằng với hợp đồng thuê dưới 12 tháng mà chủ nhà không kê khai được đủ số người sử dụng điện, toàn bộ số điện đo được tính theo giá bậc 2. Đó là bậc 2 của biểu giá 6 bậc cũ (từ 51 đến 100 kWh, {{vnd:2050}} mỗi kWh), không còn áp dụng từ 1/11/2026."
+          "text": "Không. Theo [tóm tắt của LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html) về Thông tư 60/2025/TT-BCT, nếu người thuê không trực tiếp ký hợp đồng mua điện thì tổng tiền điện chủ nhà thu không được vượt quá tiền điện trên hóa đơn hằng tháng của bên bán điện. Bài tóm tắt đó cũng ghi rằng với hợp đồng thuê dưới 12 tháng mà chủ nhà không kê khai được đủ số người sử dụng điện, toàn bộ số điện đo được tính theo giá bậc 2."
         },
         {
           "type": "p",
-          "text": "Theo [Báo Văn hóa](https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html) ngày 2/11/2026, với biểu giá 5 bậc mới, nếu chủ nhà không kê khai được số người thì toàn bộ số điện đo ở công tơ tổng tính theo giá bậc 3 (từ 201 đến 400 kWh), là {{vnd:2894}} mỗi kWh, chưa gồm thuế giá trị gia tăng."
+          "text": "Theo [Điều 12 khoản 5 Thông tư 60/2025/TT-BCT](https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html), nếu hợp đồng thuê dưới 12 tháng và chủ nhà không kê khai được đủ số người sử dụng điện thì toàn bộ số điện đo ở công tơ tính theo giá bậc 2 (từ 101 đến 200 kWh). Theo [bảng giá điện sinh hoạt của LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/bang-gia-dien-sinh-hoat-883-96993-article.html), từ 1/11/2026 giá bậc 2 là {{vnd:2289}} mỗi kWh, chưa gồm thuế giá trị gia tăng."
         },
         {
           "type": "p",
@@ -476,7 +476,7 @@
     },
     {
       "q": "Tiền điện căn hộ thuê ở HCM tính thế nào?",
-      "a": "Tiền điện căn hộ thuê ở TP.HCM tính theo biểu giá điện sinh hoạt 5 bậc của EVN, áp dụng từ 1/11/2026. Theo Thông tư 60/2025/TT-BCT, chủ nhà thu hộ không được thu quá hóa đơn hằng tháng của bên bán điện. Theo Báo Văn hóa ngày 2/11/2026, nếu chủ nhà không kê khai được số người ở, toàn bộ số điện tính theo giá bậc 3 của biểu giá mới, chưa gồm thuế giá trị gia tăng. Mức bậc 2 trong một số bài tóm tắt là của biểu giá 6 bậc cũ."
+      "a": "Tiền điện căn hộ thuê ở TP.HCM tính theo biểu giá điện sinh hoạt 5 bậc của EVN, áp dụng từ 1/11/2026. Theo Thông tư 60/2025/TT-BCT, chủ nhà thu hộ không được thu quá hóa đơn hằng tháng của bên bán điện. Cũng theo Điều 12 khoản 5 Thông tư 60/2025/TT-BCT, nếu hợp đồng thuê dưới 12 tháng và chủ nhà không kê khai được đủ số người ở, toàn bộ số điện tính theo giá bậc 2 (từ 101 đến 200 kWh), chưa gồm thuế giá trị gia tăng."
     },
     {
       "q": "Thuê căn hộ dịch vụ ở HCM có phải đặt cọc không?",
@@ -495,14 +495,19 @@
       "url": "https://www.discoverasr.com/en/somerset-serviced-residence/vietnam/somerset-ho-chi-minh-city"
     },
     {
+      "title": "Thông tư 60/2025/TT-BCT quy định về thực hiện giá bán điện do Bộ trưởng Bộ Công Thương ban hành",
+      "publisher": "Bộ Công Thương (văn bản đăng trên Hệ thống Pháp luật)",
+      "url": "https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html"
+    },
+    {
       "title": "Chi tiết giá bán lẻ điện áp dụng từ ngày 1-11-2026",
       "publisher": "Sài Gòn Giải Phóng (SGGP)",
       "url": "https://www.sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html"
     },
     {
-      "title": "Giá điện giảm, người thuê trọ có được giảm tiền điện?",
-      "publisher": "Báo Văn hóa",
-      "url": "https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html"
+      "title": "Bảng giá điện sinh hoạt",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/linh-vuc-khac/bang-gia-dien-sinh-hoat-883-96993-article.html"
     },
     {
       "title": "Cách tính tiền điện sinh hoạt của người thuê nhà từ 02/12/2025 thế nào?",
@@ -521,7 +526,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-02",
+  "lastChecked": "2026-12-04",
   "images": {
     "hero": {
       "id": "68b4b5bbd7b515a680bd87cbd5845278f69102beee4a79ad18d989a0159e2386",

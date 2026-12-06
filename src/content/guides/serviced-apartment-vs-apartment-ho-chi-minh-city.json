@@ -316,7 +316,7 @@
         },
         {
           "type": "p",
-          "text": "No. Under Circular 60/2025/TT-BCT, a landlord who collects electricity from a tenant who has not signed directly with the supplier may not charge more than the monthly bill the supplier issued, according to [LuatVietnam's summary](https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html). Where the landlord cannot declare how many people live there, the whole meter reading is charged at the tier-3 household price, {{vnd:2894}} a kWh before VAT, according to [Báo Văn hóa](https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html) on 2 November 2026."
+          "text": "No. Under Circular 60/2025/TT-BCT, a landlord who collects electricity from a tenant who has not signed directly with the supplier may not charge more than the monthly bill the supplier issued, according to [LuatVietnam's summary](https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html). Under [Article 12 clause 5 of the circular](https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html), a family that rents gets one full household allowance, and for students and workers who are not one family, four people count as one household. Where the lease is under 12 months and the landlord cannot declare all the occupants, the whole meter reading is charged at the tier-2 household price (101-200 kWh). According to [LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/bang-gia-dien-sinh-hoat-883-96993-article.html), as of December 2026, that price is {{vnd:2289}} a kWh before VAT, in force since 1 November 2026."
         },
         {
           "type": "callout",
@@ -468,7 +468,7 @@
     },
     {
       "q": "How is electricity charged in a rented apartment in Ho Chi Minh City?",
-      "a": "Electricity in a rented apartment in Ho Chi Minh City is charged on EVN's five-tier household tariff, in force since 1 November 2026, with prices quoted before VAT. Under Circular 60/2025/TT-BCT, a landlord who collects electricity from a tenant may not charge more than the supplier's monthly bill. Where the landlord cannot declare the occupants, all usage is billed at the tier-3 price, according to Báo Văn hóa on 2 November 2026."
+      "a": "Electricity in a rented apartment in Ho Chi Minh City is charged on EVN's five-tier household tariff, in force since 1 November 2026, with prices quoted before VAT. Under Circular 60/2025/TT-BCT, a landlord who collects electricity from a tenant may not charge more than the supplier's monthly bill. Where the lease is under 12 months and the landlord cannot declare all the occupants, all usage is billed at the tier-2 price for 101-200 kWh, under Article 12 of the circular."
     },
     {
       "q": "Do I pay a deposit for a serviced apartment in HCM?",
@@ -487,14 +487,19 @@
       "url": "https://www.discoverasr.com/en/somerset-serviced-residence/vietnam/somerset-ho-chi-minh-city"
     },
     {
+      "title": "Thông tư 60/2025/TT-BCT quy định về thực hiện giá bán điện",
+      "publisher": "Bộ Công Thương (text via Hệ thống Pháp luật)",
+      "url": "https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html"
+    },
+    {
       "title": "Chi tiết giá bán lẻ điện áp dụng từ ngày 1-11-2026",
       "publisher": "Sài Gòn Giải Phóng (SGGP)",
       "url": "https://www.sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html"
     },
     {
-      "title": "Giá điện giảm, người thuê trọ có được giảm tiền điện?",
-      "publisher": "Báo Văn hóa",
-      "url": "https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html"
+      "title": "Bảng giá điện sinh hoạt",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/linh-vuc-khac/bang-gia-dien-sinh-hoat-883-96993-article.html"
     },
     {
       "title": "Cách tính tiền điện sinh hoạt của người thuê nhà từ 02/12/2025 thế nào?",
@@ -518,7 +523,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "moving-to-vietnam-with-family-as-a-teacher"
   ],
-  "lastChecked": "2026-12-02",
+  "lastChecked": "2026-12-04",
   "images": {
     "hero": {
       "id": "68b4b5bbd7b515a680bd87cbd5845278f69102beee4a79ad18d989a0159e2386",

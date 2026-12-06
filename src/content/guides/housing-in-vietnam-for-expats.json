@@ -309,7 +309,7 @@
         },
         {
           "type": "p",
-          "text": "No. Where the landlord buys power at the household price, the landlord may not charge tenants more than the regulated price. Decree 133/2026/NĐ-CP, in force since 25 May 2026, fines a landlord who does this {{vnd:20000000-30000000}}. According to Báo Văn Hóa, the landlord must also refund the overcharge. Tenants count as households at four people per household. If the landlord cannot declare how many people live there, EVN bills the whole meter at the tier 3 price of {{vnd:2894}} per kWh before VAT."
+          "text": "No. Where the landlord buys power at the household price, the landlord may not charge tenants more than the regulated price. Decree 133/2026/NĐ-CP, in force since 25 May 2026, fines a landlord who does this {{vnd:20000000-30000000}}. According to Báo Văn Hóa, the landlord must also refund the overcharge. The occupant rules are in [Circular 60/2025/TT-BCT](https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html), Article 12 clause 5. A family that rents gets one full household allowance. For students and workers who are not one family, every four people count as one household. When the lease is under 12 months and the landlord cannot declare all the occupants, the whole meter is charged at the tier 2 price (101–200 kWh). According to LuatVietnam, the tier 2 price has been {{vnd:2289}} per kWh before VAT since 1 November 2026."
         },
         {
           "type": "callout",
@@ -393,7 +393,7 @@
     },
     {
       "q": "Can a landlord in Vietnam charge more for electricity than EVN?",
-      "a": "No. A landlord in Vietnam who buys power at the household price may not charge tenants more than the regulated price. Decree 133/2026/NĐ-CP, in force since 25 May 2026, fines a landlord who does, and the landlord must refund the difference. If occupants are not declared, EVN bills the whole meter at the tier 3 price."
+      "a": "No. A landlord in Vietnam who buys power at the household price may not charge tenants more than the regulated price. Decree 133/2026/NĐ-CP, in force since 25 May 2026, fines a landlord who does, and the landlord must refund the difference. Under Circular 60/2025/TT-BCT, when the lease is under 12 months and the landlord cannot declare all the occupants, the whole meter is charged at the tier 2 price."
     },
     {
       "q": "Is the management fee included in rent in Vietnam?",
@@ -405,6 +405,16 @@
       "title": "HCMC Rent Index",
       "publisher": "eno.vn",
       "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Thông tư 60/2025/TT-BCT quy định về thực hiện giá bán điện",
+      "publisher": "Bộ Công Thương (Ministry of Industry and Trade), via Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html"
+    },
+    {
+      "title": "Bảng giá điện sinh hoạt mới nhất 2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/linh-vuc-khac/bang-gia-dien-sinh-hoat-883-96993-article.html"
     },
     {
       "title": "Người thuê trọ được tính tiền điện thế nào theo biểu giá 5 bậc mới?",
@@ -439,7 +449,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "moving-to-vietnam-with-family-as-a-teacher"
   ],
-  "lastChecked": "2026-12-01",
+  "lastChecked": "2026-12-04",
   "images": {
     "hero": {
       "id": "09211b51fb000093bc2cbd6a49f0db028a49348659928a78f819fd10038a0d18",

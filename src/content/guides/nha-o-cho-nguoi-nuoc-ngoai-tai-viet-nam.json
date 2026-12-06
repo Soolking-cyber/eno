@@ -314,7 +314,7 @@
         },
         {
           "type": "p",
-          "text": "Không. Chủ nhà mua điện theo giá sinh hoạt thì không được thu của người thuê cao hơn giá quy định. [Nghị định 133/2026/NĐ-CP](https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html), hiệu lực từ 25/5/2026, phạt hành vi này {{vnd:20000000-30000000}}. Theo Báo Văn Hóa, chủ nhà còn phải trả lại số tiền thu sai cho người thuê. Cứ 4 người thuê được tính là một hộ để chia định mức; nếu chủ nhà không kê khai được số người ở, toàn bộ điện năng qua công tơ tính theo giá bậc 3 là {{vnd:2894}} một kWh, chưa gồm VAT."
+          "text": "Không. Chủ nhà mua điện theo giá sinh hoạt thì không được thu của người thuê cao hơn giá quy định. [Nghị định 133/2026/NĐ-CP](https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html), hiệu lực từ 25/5/2026, phạt hành vi này {{vnd:20000000-30000000}}. Theo Báo Văn Hóa, chủ nhà còn phải trả lại số tiền thu sai cho người thuê. Theo Điều 12 khoản 5 [Thông tư 60/2025/TT-BCT](https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html) của Bộ Công Thương, một gia đình thuê nhà được tính một định mức đầy đủ; sinh viên và người lao động thuê nhà không cùng một gia đình thì cứ 4 người được tính là một hộ để chia định mức. Nếu thời hạn thuê dưới 12 tháng và chủ nhà không kê khai được đầy đủ số người ở, toàn bộ điện năng qua công tơ tính theo giá bậc 2 (từ 101 đến 200 kWh), là {{vnd:2289}} một kWh, chưa gồm VAT, từ 1/11/2026."
         },
         {
           "type": "callout",
@@ -404,7 +404,7 @@
     },
     {
       "q": "Chủ nhà thu tiền điện cao hơn giá EVN có bị phạt không?",
-      "a": "Có. Chủ nhà mua điện theo giá sinh hoạt mà thu tiền điện của người thuê cao hơn giá quy định sẽ bị phạt theo Nghị định 133/2026/NĐ-CP, hiệu lực từ 25/5/2026, và theo Báo Văn Hóa phải trả lại phần thu sai. Nếu chủ nhà không kê khai số người ở, toàn bộ công tơ tính theo giá bậc 3. Người thuê có thể báo tổng đài điện lực hoặc UBND phường."
+      "a": "Có. Chủ nhà mua điện theo giá sinh hoạt mà thu tiền điện của người thuê cao hơn giá quy định sẽ bị phạt theo Nghị định 133/2026/NĐ-CP, hiệu lực từ 25/5/2026, và theo Báo Văn Hóa phải trả lại phần thu sai. Theo Thông tư 60/2025/TT-BCT, nếu hợp đồng thuê dưới 12 tháng và chủ nhà không kê khai đủ số người ở, toàn bộ công tơ tính theo giá bậc 2 (từ 101 đến 200 kWh). Người thuê có thể báo tổng đài điện lực hoặc UBND phường."
     },
     {
       "q": "Thuê nhà ở TP.HCM, Hà Nội hay Đà Nẵng rẻ hơn?",
@@ -426,9 +426,19 @@
       "url": "https://eno.vn/hcmc-rent-index"
     },
     {
+      "title": "Thông tư 60/2025/TT-BCT quy định về thực hiện giá bán điện",
+      "publisher": "Bộ Công Thương (văn bản đăng trên Hệ Thống Pháp Luật)",
+      "url": "https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html"
+    },
+    {
       "title": "Cơ cấu biểu giá bán lẻ điện sinh hoạt giảm còn 5 bậc",
       "publisher": "Tạp chí Công Thương (Bộ Công Thương)",
       "url": "https://tapchicongthuong.vn/co-cau-bieu-gia-ban-le-dien-sinh-hoat-giam-con-5-bac-141127.htm"
+    },
+    {
+      "title": "[Cập nhật] Bảng giá điện sinh hoạt mới nhất 2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/linh-vuc-khac/bang-gia-dien-sinh-hoat-883-96993-article.html"
     },
     {
       "title": "Người thuê trọ được tính tiền điện thế nào theo biểu giá 5 bậc mới?",
@@ -458,7 +468,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "moving-to-vietnam-with-family-as-a-teacher"
   ],
-  "lastChecked": "2026-12-01",
+  "lastChecked": "2026-12-04",
   "images": {
     "hero": {
       "id": "09211b51fb000093bc2cbd6a49f0db028a49348659928a78f819fd10038a0d18",
