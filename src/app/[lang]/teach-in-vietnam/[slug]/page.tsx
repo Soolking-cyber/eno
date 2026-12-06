@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { SITE_NAME } from '@/lib/edition'
+import { SEARCH_TITLE } from '@/lib/teach-guides/search-titles'
 import { pageShare, withinResult } from '@/lib/site-identity'
 import { SeoArticle, type ArticleContent } from '@/components/marketplace/seo-article'
 import { TEACH_PROFILE_CTA, TeachDataLink, TeachKeyPoints, TeachNextStep, teachGuideSections } from '@/components/marketplace/teach-guide-body'
@@ -54,7 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const plain = teachPath(slug)
   const folder = folderFor(seg, plain)
   const guide = folder ? swapStrings(hit.guide, await articleStrings(folder, 'teach-in-vietnam', slug)) : hit.guide
-  const fullTitle = `${guide.title} | ${SITE_NAME}`
+  const fullTitle = `${(!folder && SEARCH_TITLE[slug]?.text) || guide.title} | ${SITE_NAME}`
   const { title, description } = withinResult(fullTitle, guide.description)
   const path = folder ? folderPath(folder, plain) : plain
   const folders = (VI_PILOT.folders ?? []).filter((f) => hasFolderTwin(plain, f))
