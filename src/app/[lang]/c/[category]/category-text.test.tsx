@@ -294,6 +294,17 @@ describe('CategoryGuides', () => {
 
   it('renders nothing when the category has no guides', () => {
     expect(html('en', <CategoryGuides guides={[]} />)).toBe('')
+    expect(html('en', <CategoryGuides guides={[]} phoneGuidesHref="/guides#phones" />)).toBe('')
+  })
+
+  // OpenSEO audit 2026-12-07: /c/electronics shows four of eighteen phone guides; the line under them leads to the rest.
+  it('ends on the guides hub\'s phone section when given one, in the page\'s language', () => {
+    const guides = guidesForCategory('electronics', 'en')
+    const en = html('en', <CategoryGuides guides={guides} phoneGuidesHref="/guides#phones" />)
+    expect(en).toMatch(/<a[^>]*href="\/guides#phones"[^>]*>All phone guides/)
+    const vi = html('vi', <CategoryGuides guides={guidesForCategory('electronics', 'vi')} phoneGuidesHref="/huong-dan#phones" />)
+    expect(vi).toMatch(/<a[^>]*href="\/huong-dan#phones"[^>]*>Tất cả hướng dẫn về điện thoại/)
+    expect(html('en', <CategoryGuides guides={guides} />)).not.toContain('#phones')
   })
 
   /**

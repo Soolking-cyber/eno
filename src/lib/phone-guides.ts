@@ -369,6 +369,9 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   },
 ] as const
 
+/** The section of the guides hubs (/guides, /huong-dan) that lists the phone guides — `#phones` (library-guide.tsx). */
+export const PHONE_GUIDES_SECTION = 'phones'
+
 /** Every phone-guide path, for the sitemap. */
 export const PHONE_GUIDE_PATHS: readonly string[] = PHONE_GUIDES.map((g) => g.slug)
 

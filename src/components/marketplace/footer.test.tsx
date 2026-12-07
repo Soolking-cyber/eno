@@ -112,6 +112,9 @@ describe('Footer links', () => {
       // The guides hub in the reader's language (2026-11-22: Search Console had it "unknown to Google").
       expect(hrefs).toContain(lang === 'vi' ? '/huong-dan' : '/guides')
       expect(hrefs).not.toContain(lang === 'vi' ? '/guides' : '/huong-dan')
+      // The tools hub in the reader's language (OpenSEO audit 2026-12-07: only the guides hubs linked it).
+      expect(hrefs).toContain(lang === 'vi' ? '/vi/tools' : '/tools')
+      expect(container.textContent).toContain(lang === 'vi' ? 'Công cụ khi thuê, mua và chuyển nhà' : 'Tools for renting, buying and moving')
       // The teacher-ranked school directory (2026-10-04).
       expect(hrefs).toContain('/schools')
       expect(container.textContent).toContain(lang === 'vi' ? 'Trường ở Sài Gòn do giáo viên xếp hạng' : 'Saigon schools ranked by teachers')

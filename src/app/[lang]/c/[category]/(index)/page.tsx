@@ -25,7 +25,7 @@ import { leadFirst } from '@/lib/category-lead'
 import { CategoryLedeBlock } from './category-lede-block'
 import { LEDE_PLACEMENT, ledePlacementFor } from './lede-placement'
 import { isGoodsCategory } from '@/lib/goods-surface'
-import { guidesForCategory } from '@/lib/category-guides'
+import { categoryGuidesHub, guidesForCategory } from '@/lib/category-guides'
 import { MIN_CATEGORY_LISTINGS } from '@/lib/index-floor'
 import { UNLINKED_CATEGORIES, isRetiredNavCategory } from '@/lib/retired-categories'
 import { staleBelowFloor } from '@/lib/stale-noindex'
@@ -354,6 +354,8 @@ export default async function CategoryPage({ params }: Props) {
   // ⚠️ MARKETPLACE ONLY: on eno.forum these links would promote its self-canonical COPIES of eno.vn's
   // guides before the owner decides the cross-host canonicals — /llms.txt and the footer omit them there.
   const guides = total > 0 && !IS_SERVICES ? folderGuides(guidesForCategory(cat.slug, pageLang(lang)), lang) : []
+  // The rest of the category's guides, on the guides hub (category-guides.ts categoryGuidesHub): en|vi only, under a shown block.
+  const guidesHub = guides.length > 0 && !liveFolderOf(lang) ? categoryGuidesHub(cat.slug, pageLang(lang)) : undefined
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
   // The crumb names follow the page's language, equal to the visible crumbs in `(index)/layout.tsx` (V2).
   const crumbs = crumbNames(cat, pageLang(lang))
@@ -658,7 +660,7 @@ export default async function CategoryPage({ params }: Props) {
               under the grid, before Guides, in the DOM (the keyboard meets it where the eye does), inline in the first HTML. */}
           {ledePlacementFor(cat.slug) === 'after-grid' && <CategoryLedeBlock slug={cat.slug} placement="after-grid" />}
           {/* Goods (`goods`): plain rows on a phone — the title and its arrow, no blurb, no rule over the section. */}
-          <CategoryGuides guides={guides} compactOnPhone={goods} />
+          <CategoryGuides guides={guides} compactOnPhone={goods} phoneGuidesHref={guidesHub} />
           {/* /c/teachers: a plain, followed link to every live profile the grid above does not show — what Show-more
               loads on a tap, in the HTML for crawlers (teacher-links.tsx). AFTER the guide rail, so a reader who finished
               the grid meets the guides first, not a long block of names. Nothing on any other category. */}

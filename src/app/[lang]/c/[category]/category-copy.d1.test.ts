@@ -7,8 +7,9 @@ import { describe, expect, it, vi } from 'vitest'
  */
 
 import {
-  RENTAL_KINDS, RENTALS_LINKED_SENTENCE, RENTALS_PLACE_LABEL, districtMetadata, homeFacts, listsHomesOnly, rentalsPlaceLabel, type DistrictFacts,
+  RENTAL_KINDS, RENTALS_LINKED_SENTENCE, RENTALS_PLACE_LABEL, districtMetadata, districtRentSentence, homeFacts, listsHomesOnly, rentalsPlaceLabel, type DistrictFacts,
 } from './category-copy'
+import type { RentCell } from '@/lib/district-rent-cells'
 import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
 
 const D7 = { en: 'District 7 (Phu My Hung)', vi: 'Quận 7 (Phú Mỹ Hưng)' }
@@ -116,7 +117,44 @@ describe('the homes description (CS-2 D1-7)', () => {
   })
   it('lists only kinds with stock, singular at one, and no linked sentence when nothing is linked', () => {
     const d = districtMetadata(facts({ 'apartment-rental': 1 }, { homesLinked: 'none' }), 'en', 'eno.vn').description
-    expect(d).toBe('1 home for rent in District 7 (Phu My Hung), HCMC — 1 apartment.')
+    expect(d).toBe('1 apartment for rent in District 7 (Phu My Hung), HCMC.')
+  })
+  // OpenSEO audit 2026-12-07: "230 homes for rent in District 1, HCMC — 230 apartments." said the count twice.
+  it('one kind is counted once, by its own noun', () => {
+    const one = facts({ 'apartment-rental': 230 }, { homesLinked: 'none' })
+    expect(districtMetadata(one, 'en', 'eno.vn').description).toBe('230 apartments for rent in District 7 (Phu My Hung), HCMC.')
+    expect(districtMetadata(one, 'vi', 'eno.vn').description).toBe('230 căn hộ cho thuê tại Quận 7 (Phú Mỹ Hưng), TP.HCM.')
+  })
+})
+
+describe('the district rent figures in the description (OpenSEO audit 2026-12-07)', () => {
+  // District 1's block on 2026-12-07: studio 5.8, 1 bedroom 23, 2 bedrooms 36.1 million đ.
+  // Rounded, as the page hands them over (rent-index.ts roundForDisplay).
+  const D1_RENT: RentCell[] = [{ kind: 'studio', median: 5_800_000, n: 44 }, { kind: 'br1', median: 23_000_000, n: 77 }, { kind: 'br2', median: 36_100_000, n: 53 }]
+  const D1 = { en: 'District 1', vi: 'Quận 1' }
+
+  it('names each figure in millions, in both languages', () => {
+    expect(districtRentSentence(D1_RENT, 'en')).toBe('Median asking rent a month: studio 5.8 million đ, 1 bedroom 23 million đ, 2 bedrooms 36.1 million đ.')
+    expect(districtRentSentence(D1_RENT, 'vi')).toBe('Giá thuê chào trung vị mỗi tháng: studio 5,8 triệu đ, 1 phòng ngủ 23 triệu đ, 2 phòng ngủ 36,1 triệu đ.')
+    expect(districtRentSentence(D1_RENT, 'en', 1)).toBe('Median asking rent a month: studio 5.8 million đ.')
+    expect(districtRentSentence([], 'en')).toBe('')
+  })
+
+  it('goes between the count and the linked sentence, as many figures as fit 155 characters', () => {
+    const d1 = facts({ 'apartment-rental': 230 }, { place: D1, homesLinked: 'none', rent: D1_RENT })
+    expect(districtMetadata(d1, 'en', 'eno.vn').description).toBe(
+      '230 apartments for rent in District 1, HCMC. Median asking rent a month: studio 5.8 million đ, 1 bedroom 23 million đ, 2 bedrooms 36.1 million đ.',
+    )
+    // D7's four kinds and D-f's sentence leave no room for a figure: the description is as it was.
+    const d7 = facts(D7_STOCK, { rent: D1_RENT })
+    expect(districtMetadata(d7, 'en', 'eno.vn').description).toBe(districtMetadata(facts(D7_STOCK), 'en', 'eno.vn').description)
+    for (const lang of ['en', 'vi'] as const) {
+      for (const f of [d1, facts({ 'apartment-rental': 501, 'house-rental': 53 }, { place: RENTALS_PLACE_LABEL.d2, homesLinked: 'none', rent: D1_RENT })]) {
+        const d = districtMetadata(f, lang, 'eno.vn').description
+        expect(d.length, d).toBeLessThanOrEqual(155)
+        expect(d, d).toMatch(lang === 'vi' ? /Giá thuê chào trung vị mỗi tháng: studio 5,8 triệu đ/ : /Median asking rent a month: studio 5\.8 million đ/)
+      }
+    }
   })
   it('fits 160 characters before the linked sentence in the longest case (District 7, five-digit counts)', () => {
     const big = facts({ 'apartment-rental': 33333, 'house-rental': 33333, 'room-rental': 33333 }, { homesLinked: 'none' })

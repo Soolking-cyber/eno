@@ -16,6 +16,8 @@ import { GuideFigure, TeachKeyPoints, teachGuideSections } from './teach-guide-b
 import { guideImageSrc, readingMinutes, storedSize } from '@/lib/guides/guide-images'
 import { titleWithSite } from '@/lib/meta-description'
 import { RENT_TOOLS, RENT_TOOL_SLUGS, rentToolPath } from '@/lib/rent-tools/registry'
+import { MARKETPLACE_GUIDES, expatGuidePath } from '@/lib/expat-guides'
+import { PHONE_GUIDES_SECTION, phoneGuidesIn } from '@/lib/phone-guides'
 import { VI_PILOT, folderPath, hasFolderTwin, hreflangOf, liveFolderOf, localizedHref, type FolderLang } from '@/lib/lang-pinned'
 import { articleStrings, swapStrings, type ArticleStrings } from '@/lib/i18n/article-text'
 import { folderText } from '@/lib/i18n/folder-copy'
@@ -97,14 +99,14 @@ const HUB_AD_AFTER = 10
 
 const HUB = {
   en: {
-    path: GUIDE_BASE.en, crumb: 'Guides', listTitle: 'All guides', toolsTitle: 'Tools', allTools: 'All tools', howTitle: 'How these are made', other: 'Hướng dẫn bằng tiếng Việt',
+    path: GUIDE_BASE.en, crumb: 'Guides', listTitle: 'All guides', phonesTitle: 'Phones and tablets', marketTitle: 'Buying, selling and renting', toolsTitle: 'Tools', allTools: 'All tools', howTitle: 'How these are made', other: 'Hướng dẫn bằng tiếng Việt',
     title: 'Guides to living and doing business in Vietnam',
     // The H1's "doing business" in the text (Seobility crawl 9); within 155 characters.
     description: 'Practical guides from eno.vn on renting, hiring, selling and doing business in Vietnam, checked against their sources and approved by the eno.vn team.',
     how: 'Each guide is drafted with AI from pages it cites, its key facts are checked against those pages, and a person on the eno.vn team reads and approves it before it goes live. Every guide lists its sources, the day they were last checked and the day it was approved; a guide changed after that is approved again.',
   },
   vi: {
-    path: GUIDE_BASE.vi, crumb: 'Hướng dẫn', listTitle: 'Tất cả bài hướng dẫn', toolsTitle: 'Công cụ', allTools: 'Tất cả công cụ', howTitle: 'Cách các bài này được viết', other: 'Guides in English',
+    path: GUIDE_BASE.vi, crumb: 'Hướng dẫn', listTitle: 'Tất cả bài hướng dẫn', phonesTitle: 'Điện thoại và máy tính bảng', marketTitle: 'Mua, bán và thuê', toolsTitle: 'Công cụ', allTools: 'Tất cả công cụ', howTitle: 'Cách các bài này được viết', other: 'Guides in English',
     title: 'Hướng dẫn về cuộc sống và kinh doanh ở Việt Nam',
     description: 'Hướng dẫn thực tế từ eno.vn về thuê nhà, đi lại, tuyển dụng và bán hàng ở Việt Nam, được kiểm tra với nguồn và do đội ngũ eno.vn duyệt trước khi đăng.',
     how: 'Mỗi bài được AI soạn từ các trang mà bài trích dẫn, các thông tin chính được đối chiếu với chính các trang đó, rồi một người trong đội ngũ eno.vn đọc và duyệt trước khi đăng. Mỗi bài đều ghi nguồn, ngày kiểm tra nguồn gần nhất và ngày được duyệt; bài sửa sau đó phải được duyệt lại.',
@@ -164,6 +166,34 @@ export function rentToolsHubSection(lang: Lang): ArticleSection[] {
       ),
     },
   ]
+}
+
+/**
+ * The guides that live at the site root, outside this library: the phone guides (src/lib/phone-guides.ts) and the marketplace
+ * guides (src/lib/expat-guides.ts MARKETPLACE_GUIDES), each hub listing its own language's, at their own addresses, in the
+ * library's row shape. OpenSEO audit 2026-12-07: only their siblings and the four a category page shows linked them, so the
+ * crawl reached most at four or five clicks from the home page; the hub is one click from every page (the footer).
+ * MARKETPLACE ONLY, like the Tools section. A folder hub gets neither: these guides have no folder copies.
+ */
+export function rootGuidesHubSections(lang: Lang): ArticleSection[] {
+  if (IS_SERVICES) return []
+  const groups = [
+    { id: PHONE_GUIDES_SECTION, title: HUB[lang].phonesTitle, guides: phoneGuidesIn(lang) },
+    { id: 'buying-selling-renting', title: HUB[lang].marketTitle, guides: MARKETPLACE_GUIDES.filter((g) => (g.lang ?? 'en') === lang) },
+  ]
+  return groups
+    .filter((g) => g.guides.length > 0)
+    .map((g) => ({
+      id: g.id,
+      title: g.title,
+      body: (
+        <Rows bordered className="max-w-[60ch]">
+          {g.guides.map((e) => (
+            <TitleRow key={e.slug} href={expatGuidePath(e.slug)} label={e.label} blurb={e.blurb} />
+          ))}
+        </Rows>
+      ),
+    }))
 }
 
 /**
@@ -230,7 +260,9 @@ export async function LibraryHub({ lang, seg }: { lang: Lang; seg?: string }) {
         </>
       ),
     },
-    // The tools' own names are not in the article text: a folder hub lists them once their pages have folder copies.
+    // The phone and marketplace guides at the site root, then the tools. Neither on a folder hub: their pages have no folder
+    // copies, and the tools' own names are not in the article text.
+    ...(folder ? [] : rootGuidesHubSections(lang)),
     ...(folder ? [] : rentToolsHubSection(lang)),
     { id: 'how', title: w(hub.howTitle), body: <P>{folder ? w(HUB_FOLDER.how) : hub.how}</P> },
   ]

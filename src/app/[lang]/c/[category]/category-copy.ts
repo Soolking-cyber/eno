@@ -2,7 +2,8 @@ import type { DistrictChip } from '@/lib/district-canonical'
 import { SITE_NAME } from '@/lib/edition'
 import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
 import { POSTING_IS_FREE } from '@/lib/site-identity'
-import { formatInteger } from '@/lib/vnd'
+import { formatInteger, vndWords } from '@/lib/vnd'
+import type { RentCell, RentCellKind } from '@/lib/district-rent-cells'
 import { firstThatFits, fitsDescription } from '@/lib/meta-description'
 import { LICENCE_CHECK_SUBCATEGORIES, POST_HIDDEN_ON_MARKETPLACE, SUBCATEGORIES, type SubcatDefLegacy } from '@/lib/taxonomy'
 
@@ -626,20 +627,64 @@ export function homeKindsList(kinds: RentalsFacts['kinds'], lang: PageLang): str
   return joinList(kinds.map((k) => `${formatCountFull(k.count, lang)} ${rentalKindNoun(k.slug, k.count, lang)}`), lang)
 }
 
+/** A rent-index figure's kind as a description names it: the rent block's labels (district-rent.tsx), short enough for a result. */
+const RENT_CELL_SHORT: Record<RentCellKind, Record<PageLang, string>> = {
+  studio: { en: 'studio', vi: 'studio' },
+  br1: { en: '1 bedroom', vi: '1 phòng ngủ' },
+  br2: { en: '2 bedrooms', vi: '2 phòng ngủ' },
+  br3plus: { en: '3+ bedrooms', vi: 'từ 3 phòng ngủ' },
+  apartment: { en: 'apartment', vi: 'căn hộ' },
+  house: { en: 'house', vi: 'nhà nguyên căn' },
+  room: { en: 'room', vi: 'phòng trọ' },
+}
+
+/**
+ * "Median asking rent a month: studio 5.8 million đ, 1 bedroom 23 million đ." — the first `k` of the figures the district's
+ * rent block prints (district-rent-cells.ts publishableCells, in its order). '' with none.
+ * ⚠️ THE CALLER ROUNDS (rent-index.ts roundForDisplay, as the block does): this file ships to the browser in category-text.tsx,
+ * and the rent index's module does not need to.
+ */
+export function districtRentSentence(cells: readonly RentCell[], lang: PageLang, k = cells.length): string {
+  const parts = cells.slice(0, k).map((c) => `${RENT_CELL_SHORT[c.kind][lang]} ${vndWords(c.median, lang)}`)
+  if (!parts.length) return ''
+  return lang === 'vi' ? `Giá thuê chào trung vị mỗi tháng: ${parts.join(', ')}.` : `Median asking rent a month: ${parts.join(', ')}.`
+}
+
 /**
  * The homes description (CS-2 D1-7 / D1b-1): count, place, kinds, then D-f's sentence. Before that sentence it fits 160
  * characters in the longest case (category-copy.test.ts). (It also promised the free availability check until that feature was
  * removed on 2026-11-25.)
  * `city` is the ", HCMC" suffix or ''.
+ * ⛔ ONE KIND IS COUNTED ONCE, by its own noun (OpenSEO audit 2026-12-07: 38 district pages read "230 homes for rent in District
+ * 1, HCMC — 230 apartments."). `rent`, a district page's rent-index figures (empty elsewhere), goes between the head and D-f's
+ * sentence, as many figures as keep the whole within the result (fitsDescription, 155): what a searcher asks of an "apartment
+ * for rent district 1" result is what it costs. With none that fits, the description is as it was.
  */
-export function homesDescription(h: HomeFacts, place: { en: string; vi: string }, city: Record<PageLang, string>, linked: LinkedTier, lang: PageLang): string {
+export function homesDescription(
+  h: HomeFacts,
+  place: { en: string; vi: string },
+  city: Record<PageLang, string>,
+  linked: LinkedTier,
+  lang: PageLang,
+  rent: readonly RentCell[] = [],
+): string {
   const n = formatCountFull(h.total, lang)
   const tail = rentalsLinkedSentence(linked, h.total, lang)
-  const head =
-    lang === 'vi'
-      ? `${n} chỗ ở cho thuê tại ${place.vi}${city.vi} — ${homeKindsList(h.kinds, 'vi')}.`
-      : `${n} ${h.total === 1 ? 'home' : 'homes'} for rent in ${place.en}${city.en} — ${homeKindsList(h.kinds, 'en')}.`
-  return tail ? `${head} ${tail}` : head
+  const where = lang === 'vi' ? `tại ${place.vi}${city.vi}` : `in ${place.en}${city.en}`
+  const one = h.kinds.length === 1 ? h.kinds[0] : null
+  const head = one
+    ? lang === 'vi'
+      ? `${n} ${rentalKindNoun(one.slug, h.total, 'vi')} cho thuê ${where}.`
+      : `${n} ${rentalKindNoun(one.slug, h.total, 'en')} for rent ${where}.`
+    : lang === 'vi'
+      ? `${n} chỗ ở cho thuê ${where} — ${homeKindsList(h.kinds, 'vi')}.`
+      : `${n} ${h.total === 1 ? 'home' : 'homes'} for rent ${where} — ${homeKindsList(h.kinds, 'en')}.`
+  const join = (...parts: string[]) => parts.filter(Boolean).join(' ')
+  for (let k = rent.length; k > 0; k--) {
+    const s = join(head, districtRentSentence(rent, lang, k), tail)
+    if (fitsDescription(s)) return s
+  }
+  return join(head, tail)
 }
 
 export type DistrictFacts = {
@@ -662,6 +707,8 @@ export type DistrictFacts = {
    */
   homes?: HomeFacts | null
   homesLinked?: LinkedTier
+  /** Rentals in HCMC: the rent block's figures (district-rent-cells.ts publishableCells), rounded as it prints them. */
+  rent?: readonly RentCell[]
 }
 
 /**
@@ -723,7 +770,7 @@ export function districtMetadata(f: DistrictFacts, lang: PageLang, siteName: str
     const named = f.inHcmc ? HCMC_SHORT : f.city ?? null
     const short = named ? { en: `, ${named.en}`, vi: `, ${named.vi}` } : { en: '', vi: '' }
     const headline = districtRentalsHeadline(homes)
-    const description = homesDescription(homes, f.place, short, f.homesLinked ?? 'none', lang)
+    const description = homesDescription(homes, f.place, short, f.homesLinked ?? 'none', lang, f.rent)
     if (headline) {
       const place = lang === 'vi' ? f.place.vi : f.place.en
       // Within ~60 characters: the site's name goes first, then ", HCMC" (Seobility, 2026-11-23: 621 px against ~580).

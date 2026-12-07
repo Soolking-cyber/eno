@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { CATEGORY_GUIDE_LIMIT, guidesForCategory } from './category-guides'
+import { CATEGORY_GUIDE_LIMIT, categoryGuidesHub, guidesForCategory } from './category-guides'
 import { MARKETPLACE_GUIDES } from './expat-guides'
 import { PHONE_GUIDES } from './phone-guides'
 import { TEACH_BASE, TEACH_GUIDES, guideEntry, isLiveTeachHref, teachPath } from './teach-guides/registry'
@@ -148,5 +148,14 @@ describe('guidesForCategory', () => {
         }
       }
     }
+  })
+})
+
+// OpenSEO audit 2026-12-07: /c/electronics shows four of eighteen phone guides a language; the rest are on the hub.
+describe('categoryGuidesHub', () => {
+  it('sends electronics to the guides hub\'s phone section in its language, and no other category anywhere', () => {
+    expect(categoryGuidesHub('electronics', 'en')).toBe('/guides#phones')
+    expect(categoryGuidesHub('electronics', 'vi')).toBe('/huong-dan#phones')
+    for (const c of ['rentals', 'furniture-appliances', 'vehicles', 'jobs', 'services']) expect(categoryGuidesHub(c, 'en'), c).toBeUndefined()
   })
 })

@@ -1,5 +1,5 @@
 import { MARKETPLACE_GUIDES, expatGuidePath } from './expat-guides'
-import { PHONE_GUIDES, phoneGuideCategories } from './phone-guides'
+import { PHONE_GUIDES, PHONE_GUIDES_SECTION, phoneGuideCategories } from './phone-guides'
 import { teachGuideLinks } from './teach-guides/site-links'
 
 /**
@@ -67,4 +67,15 @@ export function guidesForCategory(category: string, lang: 'en' | 'vi', limit = C
     on.filter((x) => x.g.lang === l).sort((a, b) => a.rank - b.rank || a.i - b.i).slice(0, Math.max(0, limit))
   const own = inLang(lang)
   return (own.length ? own : inLang('en')).map(({ g }) => ({ href: g.href, label: g.label, blurb: g.blurb, lang: g.lang }))
+}
+
+/**
+ * Where the rest of a category's guides are listed, when the block above shows only some of them: /c/electronics has
+ * eighteen phone guides a language and shows four, so its block ends on the guides hub's phone section (OpenSEO audit
+ * 2026-12-07). The hub paths are GUIDE_BASE's (src/lib/guides/registry.ts), written out so this module does not pull in the
+ * library's content. English and Vietnamese only: a folder hub has no phone section (library-guide.tsx).
+ */
+export function categoryGuidesHub(category: string, lang: 'en' | 'vi'): string | undefined {
+  if (category !== 'electronics') return undefined
+  return `${lang === 'vi' ? '/huong-dan' : '/guides'}#${PHONE_GUIDES_SECTION}`
 }

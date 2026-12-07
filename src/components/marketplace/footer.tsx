@@ -351,6 +351,9 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
               // ⛔ THE GUIDES HUB (2026-11-22): Search Console had /guides "unknown to Google" and /huong-dan "discovered, not
               // indexed" — nothing but the guides themselves linked them. Each hub lists every guide in its language.
               { label: tr('Guides to living in Vietnam', 'Hướng dẫn cuộc sống ở Việt Nam'), href: lang === 'vi' ? '/huong-dan' : '/guides' },
+              // The tools hub (OpenSEO audit 2026-12-07): only the guides hubs linked it, so the calculators sat three to five
+              // clicks from the home page. Through localizedHref, like the map link: the Vietnamese one is /vi/tools.
+              { label: tr('Tools for renting, buying and moving', 'Công cụ khi thuê, mua và chuyển nhà'), href: localizedHref('/tools', lang) },
             ]),
         /* ⚠️ SERVICES EDITION ONLY. eno.vn is a licensed sàn TMĐT and may not advertise visa,
            itinerary or PayPal services. The footer is the highest-frequency leak in the repo:

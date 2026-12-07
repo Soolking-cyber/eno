@@ -39,7 +39,7 @@ vi.mock('@/lib/guides/registry', async (orig) => {
 })
 
 vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://sb.eno.test')
-const { LibraryGuide, LibraryHub, libraryGuideMetadata, libraryHubMetadata, rentToolsHubSection } = await import('./library-guide')
+const { LibraryGuide, LibraryHub, libraryGuideMetadata, libraryHubMetadata, rentToolsHubSection, rootGuidesHubSections } = await import('./library-guide')
 
 describe('a page in the general guide library', () => {
   beforeEach(() => vi.setSystemTime(new Date('2026-11-04T05:00:00Z')))
@@ -139,12 +139,32 @@ describe('a page in the general guide library', () => {
     expect(en.indexOf('<h2>Tools</h2>')).toBeLessThan(en.indexOf('<h2>How these are made</h2>'))
   })
 
+  // OpenSEO audit 2026-12-07: the guides at the site root sat four or five clicks from the home page.
+  it('each hub lists its language’s phone and marketplace guides at their own addresses, before Tools', async () => {
+    const en = renderToStaticMarkup(await LibraryHub({ lang: 'en' }))
+    expect(en).toContain('<h2>Phones and tablets</h2>')
+    expect(en).toContain('<h2>Buying, selling and renting</h2>')
+    for (const href of ['/iphone-vs-samsung-vietnam', '/phones-under-10-million-vietnam', '/esim-vietnam-guide', '/selling-up-before-you-leave-vietnam', '/renting-an-apartment-vietnam-foreigner']) expect(en).toContain(`href="${href}"`)
+    for (const href of ['/nen-mua-iphone-hay-samsung', '/dang-tin-ban-hang-mien-phi']) expect(en).not.toContain(`href="${href}"`)
+    expect(en.indexOf('<h2>Phones and tablets</h2>')).toBeGreaterThan(en.indexOf('<h2>All guides</h2>'))
+    expect(en.indexOf('<h2>Buying, selling and renting</h2>')).toBeLessThan(en.indexOf('<h2>Tools</h2>'))
+    const vi = renderToStaticMarkup(await LibraryHub({ lang: 'vi' }))
+    expect(vi).toContain('<h2>Điện thoại và máy tính bảng</h2>')
+    expect(vi).toContain('<h2>Mua, bán và thuê</h2>')
+    for (const href of ['/nen-mua-iphone-hay-samsung', '/dien-thoai-duoi-10-trieu', '/dang-tin-ban-hang-mien-phi', '/ban-do-cu-o-dau-duoc-gia', '/do-cu-cua-nguoi-nuoc-ngoai']) expect(vi).toContain(`href="${href}"`)
+    expect(vi).not.toContain('href="/iphone-vs-samsung-vietnam"')
+    // The phone section is the one /c/electronics links to (category-guides.ts categoryGuidesHub).
+    expect(rootGuidesHubSections('en')[0].id).toBe('phones')
+    expect(rootGuidesHubSections('vi').map((s) => s.id)).toEqual(['phones', 'buying-selling-renting'])
+  })
+
   it('the services build gets no Tools section: the tool pages 404 there', async () => {
     expect(rentToolsHubSection('en')).toHaveLength(1)
     edition.services = true
     try {
       expect(rentToolsHubSection('en')).toEqual([])
       expect(rentToolsHubSection('vi')).toEqual([])
+      expect(rootGuidesHubSections('en')).toEqual([])
       // …and the hub itself is a 404 there, so no render carries one either.
       await expect(LibraryHub({ lang: 'en' })).rejects.toThrow('NOT_FOUND')
     } finally {

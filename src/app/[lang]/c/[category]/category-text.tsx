@@ -508,7 +508,7 @@ export function RentIndexLink() {
  * ⚠️ THE LINK TEXT IS THE GUIDE'S OWN LABEL IN THE GUIDE'S OWN LANGUAGE, never translated, and it
  * carries `lang` when that differs from the page's, so a screen reader pronounces it correctly.
  */
-export function CategoryGuides({ guides, compactOnPhone = false }: {
+export function CategoryGuides({ guides, compactOnPhone = false, phoneGuidesHref }: {
   guides: CategoryGuide[]
   /**
    * ⛔ A GOODS CATEGORY ON A PHONE (owner-approved 2026-11-14, cook r06 goods; (index)/page.tsx `goods`): one heading, then PLAIN
@@ -519,6 +519,11 @@ export function CategoryGuides({ guides, compactOnPhone = false }: {
    * width from sm keep it. From sm the audit's layout, unchanged.
    */
   compactOnPhone?: boolean
+  /**
+   * The guides hub's phone section (category-guides.ts categoryGuidesHub), linked under the rows: /c/electronics shows four of
+   * eighteen phone guides (OpenSEO audit 2026-12-07). Absent on every other category and on folder pages.
+   */
+  phoneGuidesHref?: string
 }) {
   const { lang, tr } = useLanguage()
   if (!guides.length) return null
@@ -549,6 +554,14 @@ export function CategoryGuides({ guides, compactOnPhone = false }: {
           </Row>
         ))}
       </Rows>
+      {/* The rest, in one line under the rows: a 24px target (WCAG 2.2 AA), in the link ink like the school page's links. */}
+      {phoneGuidesHref && (
+        <p className="mt-4">
+          <Link href={phoneGuidesHref} className="inline-flex min-h-6 items-center gap-1 text-sm font-semibold text-accent-foreground hover:underline">
+            {tr('All phone guides', 'Tất cả hướng dẫn về điện thoại')} <ArrowRight className="h-4 w-4 shrink-0" />
+          </Link>
+        </p>
+      )}
     </section>
   )
 }

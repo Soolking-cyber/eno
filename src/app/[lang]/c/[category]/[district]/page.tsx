@@ -3,6 +3,7 @@ import { folderHead, folderMetadata, pageTitleLang } from '@/lib/folder-metadata
 import { liveFolderOf } from '@/lib/lang-pinned'
 import { isRetiredNavCategory } from '@/lib/retired-categories'
 import { loadRentIndex, type RentIndexLookup } from '../../../hcmc-rent-index/load-rent-index'
+import { roundForDisplay } from '@/lib/rent-index'
 import { publishableCells, type RentCell } from '@/lib/district-rent-cells'
 import { rentIndexRetrySoon } from '@/lib/rent-index-retry'
 import { formatCalendarDay } from '@/lib/calendar-day'
@@ -315,11 +316,15 @@ export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]
 async function baseMetadata({ params }: Props): Promise<Metadata> {
   const { lang, seg, district, data } = await resolve(params)
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
+  // The rent block's figures for the description (OpenSEO audit 2026-12-07): the page's own read, shared through
+  // loadRentIndex's cache. A miss leaves the description as it was.
+  const rent = data.cat.slug === 'rentals' && data.inHcmc && data.homes && !IS_SERVICES ? await districtRent(district) : null
   // ⚠️ "— Trusted" IS GONE from the title: over linked stock it was a claim the page cannot make.
   const { title, description } = districtMetadata(
     {
       category: { slug: data.cat.slug, name: data.cat.name, nameVi: data.cat.nameVi }, place: data.searchPlace, inHcmc: data.inHcmc, city: data.cityShort,
       total: data.total, linked: data.linked, homes: data.homes, homesLinked: data.homesLinked,
+      rent: (rent?.cells ?? []).map((c) => ({ ...c, median: roundForDisplay(c.median) })),
     },
     lang,
     SITE_NAME,
