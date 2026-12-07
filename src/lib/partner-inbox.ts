@@ -43,6 +43,8 @@ export const PARTNER_INBOX_HANDLES = [
   'cvr',
   // HAGA Smartech (owner, 2026-11-25; src/lib/haga-partner.ts): repairs and used devices, official, chat-only, an eno-held login.
   'hagasmartech',
+  // Ô Tô Lướt Sài Gòn (owner, 2026-12-07; src/lib/otoluot-partner.ts): a used-car showroom, official, chat-only, an eno-held login.
+  'otoluotsaigon',
   // JHouse (owner, 2026-11-25; src/lib/housing-partners.ts): official, chat-only, an eno-held login.
   'jhouse',
   // FPT Telecom (owner, 2026-11-27; src/lib/fpt-internet-partner.ts): home internet, official, chat-only, an eno-held login —

@@ -350,6 +350,21 @@ const PARTNERS = {
     avatarColor: '#E3141B',
     dailyReminderOptIn: false,
   },
+  // ── USED CARS (owner, 2026-12-07: "https://www.otoluotsaigon.com/ add them as a partner"). eno's first partner that SELLS
+  // cars: a showroom on Nguyễn Ảnh Thủ (Trung Mỹ Tây, Ho Chi Minh City). scripts/import-otoluot.ts writes its cars once
+  // (src/lib/otoluot-partner.ts).
+  otoluotsaigon: {
+    email: 'support+otoluotsaigon@eno.vn',
+    handle: 'otoluotsaigon',
+    name: 'Ô Tô Lướt Sài Gòn',
+    // ⚠️ NULL ON PURPOSE: the site prints no registered company name (its footer: "© 2026 Ô TÔ LƯỚT SÀI GÒN", read 2026-12-07).
+    legalName: null,
+    bio: 'A used-car showroom in Ho Chi Minh City (Trung Mỹ Tây): nearly-new and used MPVs, SUVs and sedans from Toyota, Mitsubishi, Hyundai, Kia, VinFast and more, each checked before it is listed. See the car and test-drive it before you decide; the showroom handles the transfer of ownership and can arrange a bank loan. Open 7:30–19:00 every day. Message the showroom here on eno to ask about a car or book a viewing. eno introduces Ô Tô Lướt Sài Gòn; the sale contract is with them.',
+    avatarUrl: null,
+    // The red of its logo's "SÀI GÒN".
+    avatarColor: '#E50319',
+    dailyReminderOptIn: false,
+  },
   // ── HOME INTERNET (owner, 2026-11-27: "let's import next partner services" — FPT's price sheet and service doc). An eno-held
   // login like the other partners: customers chat here, eno's staff answer in the admin partner inbox and hand the lead to
   // FPT. scripts/import-fpt-internet.ts writes its nine plan listings once (src/lib/fpt-internet-partner.ts).

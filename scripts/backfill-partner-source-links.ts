@@ -23,6 +23,7 @@
  *     rent-to-own plan (src/lib/moto-partners.ts HIMOTO_MODELS, HIMOTO_OWN);
  *   · HAGA Smartech: ~/eno-haga-partner-2026-11-25/data.json records[].url for a used device; its repair list
  *     (/dich-vu-sua-chua/) for a grouped repair listing;
+ *   · Ô Tô Lướt Sài Gòn: ~/eno-otoluot-partner-2026-12-07/data.json cars[].url, keyed by each car's `key` (src/lib/otoluot-partner.ts);
  *   · FPT Telecom: no research to read — every listing is one of its plans, so each takes its `home`, FPT's home-internet
  *     page (src/lib/fpt-internet-partner.ts FPT.site);
  *   · everything else (one-page partners, a listing the partner posted itself, a page the research lacks): the partner's
@@ -40,6 +41,7 @@ import { journalDirProblem } from '../src/lib/honeycomb-listing'
 import { HOUSING_PARTNERS, housingExternalId } from '../src/lib/housing-partners'
 import { HAGA, HAGA_EXTERNAL_PREFIX, SERVICE_GROUPS } from '../src/lib/haga-partner'
 import { EXTRA_MILE_BIKES, HIMOTO_MODELS, HIMOTO_OWN } from '../src/lib/moto-partners'
+import { OTOLUOT, OTOLUOT_CARS } from '../src/lib/otoluot-partner'
 import { PARTNER_SOURCES, partnerSourceUrlOk } from '../src/lib/partner-source-link'
 import { saigoncribsExternalId } from '../src/lib/saigoncribs-listing'
 
@@ -87,6 +89,12 @@ function researchPages(): Map<string, Map<string, string>> {
     const d = readJson(join(H, 'eno-haga-partner-2026-11-25', 'data.json')) as { records?: { slug: string; url: string; kind: string }[] }
     for (const r of d.records ?? []) if (r.kind === 'used') put('hagasmartech', `${HAGA_EXTERNAL_PREFIX}${r.slug.replace(/\.html$/, '')}`, r.url)
     for (const g of SERVICE_GROUPS) put('hagasmartech', `${HAGA_EXTERNAL_PREFIX}service-${g.key}`, `${HAGA.site}/dich-vu-sua-chua/`)
+  }
+  if (wanted.includes('otoluotsaigon')) {
+    // Ô Tô Lướt Sài Gòn (scripts/import-otoluot.ts): each car's own page, keyed by the research key the module carries.
+    const d = readJson(join(H, 'eno-otoluot-partner-2026-12-07', 'data.json')) as { cars?: { key: string; url?: string }[] }
+    const byKey = new Map((d.cars ?? []).map((c) => [c.key, c.url]))
+    for (const c of OTOLUOT_CARS) put('otoluotsaigon', `${OTOLUOT.handle}:${c.key}`, byKey.get(c.key))
   }
   if (wanted.includes('himoto')) {
     for (const m of HIMOTO_MODELS) put('himoto', `himoto:${m.slug}`, 'https://himoto.com.vn/bang-gia-thue-xe-may/')

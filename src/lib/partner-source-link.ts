@@ -46,6 +46,8 @@ export const PARTNER_SOURCES: Readonly<Record<string, PartnerSource>> = {
   // HIMOTO (Hà Nội, 2026-11-30): its price page, where every model's figures were read (rent-to-own → /thue-so-huu/).
   himoto: { hosts: ['himoto.com.vn'], home: 'https://himoto.com.vn/bang-gia-thue-xe-may/' },
   hagasmartech: { hosts: ['hagasmartech.com'], home: 'https://hagasmartech.com/' },
+  // Ô Tô Lướt Sài Gòn (2026-12-07; used cars for sale): each car's own /xe/ page (data.json cars[].url in the research).
+  otoluotsaigon: { hosts: ['otoluotsaigon.com'], home: 'https://www.otoluotsaigon.com/mua-ban-o-to' },
   blvck: { hosts: ['thuexemaysaigon.vn'], home: 'https://thuexemaysaigon.vn/' },
   // Services
   saigonmoving: { hosts: ['saigonmoving.com'], home: 'https://saigonmoving.com/bang-gia.htm' },
