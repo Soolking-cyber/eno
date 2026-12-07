@@ -256,27 +256,33 @@ describe('a job-only page is titled for its jobs', () => {
     expect(vi_.title).toBe(`Jobs Only Centre: việc làm giáo viên đang tuyển | ${SITE_NAME}`)
     expect(vi_.openGraph?.title).toBe(en.title)
     expect(vi_.twitter?.title).toBe(en.title)
-    expect(vi_.description).toBe(en.description)
+    // The page's own description follows the variant (OpenSEO audit 2026-12-07); the share card's stays English.
+    expect(vi_.description).toBe('Việc làm giáo viên đang tuyển tại Jobs Only Centre (trung tâm Anh ngữ, TP.HCM). Chưa có đánh giá hay báo cáo lương nào từ giáo viên.')
+    expect(vi_.openGraph?.description).toBe(en.description)
   })
 
-  it('never promises reviews or pay it does not have; a page with a review keeps its title on both variants', async () => {
+  it('never promises reviews or pay it does not have; a page with a review is titled for them, in its variant\'s language', async () => {
     expect(String((await meta('jobs-only-centre')).title)).not.toMatch(/review|pay/i)
-    for (const lang of ['en', 'vi']) {
-      expect((await meta('reviewed-school', lang)).title, lang).toBe(`Reviewed School: teacher reviews, pay and jobs | ${SITE_NAME}`)
-      expect((await meta('both-school', lang)).title, lang).toBe(`Both School: teacher reviews, pay and jobs | ${SITE_NAME}`)
+    for (const [lang, said] of [['en', 'teacher reviews, pay and jobs'], ['vi', 'đánh giá, lương và việc làm']]) {
+      expect((await meta('reviewed-school', lang)).title, lang).toBe(`Reviewed School: ${said} | ${SITE_NAME}`)
+      expect((await meta('both-school', lang)).title, lang).toBe(`Both School: ${said} | ${SITE_NAME}`)
     }
   })
 
   it('the "no reviews yet" description is for a jobs-only page alone — never over a review, never over no job', async () => {
-    const said = (name: string, kind: string) => `What teachers say about ${name} (${kind}, Ho Chi Minh City): votes, what is good and bad, pay reported by teachers and open jobs.`
-    for (const lang of ['en', 'vi']) {
-      expect((await meta('reviewed-school', lang)).description, lang).toBe(said('Reviewed School', 'international school'))
-      expect((await meta('both-school', lang)).description, lang).toBe(said('Both School', 'bilingual school'))
-      expect((await meta('agency-co', lang)).description, lang).toBe(said('Agency Co', 'teacher agency'))
-      // A thin entry (noindex) lists no job, so it keeps the title and description it had (verifier, 2026-10-20).
+    const saidEn = (name: string, kind: string) => `What teachers say about ${name} (${kind}, Ho Chi Minh City): votes, what is good and bad, pay reported by teachers and open jobs.`
+    const saidVi = (name: string, kind: string) => `Giáo viên nói gì về ${name} (${kind}, TP.HCM): bình chọn, điểm tốt và chưa tốt, mức lương giáo viên báo cáo và việc làm đang tuyển.`
+    const kinds = { en: ['international school', 'bilingual school', 'teacher agency', 'language centre'], vi: ['trường quốc tế', 'trường song ngữ', 'công ty cung ứng giáo viên', 'trung tâm Anh ngữ'] }
+    for (const lang of ['en', 'vi'] as const) {
+      const said = lang === 'vi' ? saidVi : saidEn
+      const [intl, bilingual, agency, centre] = kinds[lang]
+      expect((await meta('reviewed-school', lang)).description, lang).toBe(said('Reviewed School', intl))
+      expect((await meta('both-school', lang)).description, lang).toBe(said('Both School', bilingual))
+      expect((await meta('agency-co', lang)).description, lang).toBe(said('Agency Co', agency))
+      // A thin entry (noindex) lists no job, so it keeps the reviews title and description (verifier, 2026-10-20).
       const thin = await meta('empty-school', lang)
-      expect(thin.title, lang).toBe(`Empty School: teacher reviews, pay and jobs | ${SITE_NAME}`)
-      expect(thin.description, lang).toBe(said('Empty School', 'language centre'))
+      expect(thin.title, lang).toBe(lang === 'vi' ? `Empty School: đánh giá, lương và việc làm | ${SITE_NAME}` : `Empty School: teacher reviews, pay and jobs | ${SITE_NAME}`)
+      expect(thin.description, lang).toBe(said('Empty School', centre))
     }
   })
 })

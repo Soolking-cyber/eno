@@ -32,11 +32,12 @@ export function schoolPageJobsOnly(c: SchoolPageContent): boolean {
 /**
  * The <title> before " | <site>". A jobs-only page is titled for what it has — it used to promise "teacher reviews,
  * pay and jobs" over "Reviews from teachers (0)" and "Not enough pay reports yet". It follows the `[lang]` variant the
- * proxy served, as /contact and /rentals/check do; every other page keeps the title it had (English on both variants).
+ * proxy served, as /contact and /rentals/check do. The reviews title follows it too (OpenSEO audit 2026-12-07: /vi/schools/<slug>
+ * is its own indexed page, canonical to itself, with a Vietnamese body under an English head).
  */
 export function schoolPageTitle(name: string, c: SchoolPageContent, lang: string): string {
   if (schoolPageJobsOnly(c)) return lang === 'vi' ? `${name}: việc làm giáo viên đang tuyển` : `${name}: open teaching jobs`
-  return `${name}: teacher reviews, pay and jobs`
+  return lang === 'vi' ? `${name}: đánh giá, lương và việc làm` : `${name}: teacher reviews, pay and jobs`
 }
 
 /**

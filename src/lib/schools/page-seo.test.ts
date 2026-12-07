@@ -32,11 +32,11 @@ describe('schoolPageTitle', () => {
     expect(schoolPageTitle('ILA Vietnam', { reviews: 0, jobs: 1 }, 'ko')).toBe('ILA Vietnam: open teaching jobs')
   })
 
-  it('keeps every other page as it was — the reviews title, English on both variants', () => {
-    for (const lang of ['en', 'vi']) {
-      expect(schoolPageTitle('VUS', { reviews: 2, jobs: 0 }, lang)).toBe('VUS: teacher reviews, pay and jobs')
-      expect(schoolPageTitle('VUS', { reviews: 2, jobs: 4 }, lang)).toBe('VUS: teacher reviews, pay and jobs')
-      expect(schoolPageTitle('VUS', { reviews: 0, jobs: 0 }, lang)).toBe('VUS: teacher reviews, pay and jobs')
+  it('gives every other page the reviews title, in the language the page renders', () => {
+    for (const [lang, said] of [['en', 'VUS: teacher reviews, pay and jobs'], ['vi', 'VUS: đánh giá, lương và việc làm'], ['ko', 'VUS: teacher reviews, pay and jobs']]) {
+      expect(schoolPageTitle('VUS', { reviews: 2, jobs: 0 }, lang), lang).toBe(said)
+      expect(schoolPageTitle('VUS', { reviews: 2, jobs: 4 }, lang), lang).toBe(said)
+      expect(schoolPageTitle('VUS', { reviews: 0, jobs: 0 }, lang), lang).toBe(said)
     }
   })
 })

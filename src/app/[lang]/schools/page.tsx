@@ -40,6 +40,9 @@ const TITLE_VI = `Đánh giá trường tại TP.HCM | ${SITE_NAME}`
 // ≤150 characters (Seobility, 2026-11-24: 1073 px against ~1000).
 const DESCRIPTION =
   'English centres, international schools and recruiters in Ho Chi Minh City, rated by teachers who worked there, with pay ranges and open jobs.'
+// The Vietnamese variant's own (OpenSEO audit 2026-12-07: /vi/schools repeated the English one under TITLE_VI); same ≤150 rule.
+const DESCRIPTION_VI =
+  'Trung tâm tiếng Anh, trường quốc tế và đơn vị tuyển dụng tại TP.HCM, do giáo viên từng làm ở đó đánh giá, kèm mức lương và việc đang tuyển.'
 
 const METADATA: Metadata = {
   title: TITLE,
@@ -62,7 +65,7 @@ async function baseMetadata({ params }: { params: Promise<{ lang: string }> }): 
   const { lang } = await params
   const twin = langAlternatesFor(PATH, lang, METADATA.robots)
   if (!twin) return METADATA
-  return lang === 'vi' ? { ...METADATA, title: TITLE_VI, alternates: twin } : { ...METADATA, alternates: twin }
+  return lang === 'vi' ? { ...METADATA, title: TITLE_VI, description: DESCRIPTION_VI, alternates: twin } : { ...METADATA, alternates: twin }
 }
 
 export default async function SchoolsPage({ params }: { params: Promise<{ lang: string }> }) {

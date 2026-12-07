@@ -75,11 +75,17 @@ async function baseMetadata({ params }: Props): Promise<Metadata> {
   const description = schoolPageJobsOnly(content)
     ? `Open teaching jobs at ${school.name} (${kind}). No reviews or pay reports from teachers yet.`
     : `What teachers say about ${school.name} (${kind}): votes, what is good and bad, pay reported by teachers and open jobs.`
+  // The Vietnamese variant's own description (OpenSEO audit 2026-12-07: it repeated the English one under a Vietnamese title,
+  // as /vi/help did until 2026-11-26). Only the page's description follows the variant; the share card's stays English.
+  const kindVi = `${KIND_LABEL[school.kind].vi.charAt(0).toLowerCase()}${KIND_LABEL[school.kind].vi.slice(1)}, TP.HCM`
+  const descriptionVi = schoolPageJobsOnly(content)
+    ? `Việc làm giáo viên đang tuyển tại ${school.name} (${kindVi}). Chưa có đánh giá hay báo cáo lương nào từ giáo viên.`
+    : `Giáo viên nói gì về ${school.name} (${kindVi}): bình chọn, điểm tốt và chưa tốt, mức lương giáo viên báo cáo và việc làm đang tuyển.`
   const path = `/schools/${school.slug}`
   const meta: Metadata = {
     // Within a result (Seobility crawl 7: a Vietnamese school title past 580 px).
     title: withinResult(lang === 'vi' ? `${schoolPageTitle(school.name, content, 'vi')} | ${SITE_NAME}` : title, '').title,
-    description,
+    description: lang === 'vi' ? descriptionVi : description,
     ...(schoolPageIndexable(content) ? {} : { robots: { index: false, follow: true } }),
     ...pageShare({ title, description, url: path }),
   }
