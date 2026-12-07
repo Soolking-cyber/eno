@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { SITE_NAME } from '@/lib/edition'
+import { LIVE_FOLDERS, folderOf } from '@/lib/lang-pinned'
 
 /**
  * /robots.txt — served by a ROUTE, not from public/, and the reason is a leak that was LIVE.
@@ -38,7 +39,8 @@ import { SITE_NAME } from '@/lib/edition'
 
 const SITE_ORIGIN = process.env.NEXT_PUBLIC_APP_URL || `https://${SITE_NAME}`
 
-const BODY = `# Public marketplace pages (home, listings, categories, seller storefronts, SEO
+/** The "User-agent: *" group (everyone, and the AI crawlers named in it). SEARCH_GROUP below repeats its rules. */
+const MAIN_GROUP = `# Public marketplace pages (home, listings, categories, seller storefronts, SEO
 # landings) are crawlable. Private/app/API paths are not — and consolidating to a
 # single group closes a leak where named bots (Googlebot/Bingbot) previously had
 # no Disallow and could crawl /admin.
@@ -127,16 +129,19 @@ Disallow: /disputes
 Disallow: /appeal
 Disallow: /reports
 Disallow: /unsubscribe
+`
 
+const REST = `
 # Pure-scraper and dataset crawlers that ingest our content (incl. listing photos) but send no traffic back — blocked
 # entirely. ⛔ CCBot and Bytespider are NOT here since 2026-11-17 (owner: "allow these too"): with GPTBot, ClaudeBot and
 # Meta-ExternalAgent they fall under "User-agent: *" — public pages, ai-train=yes. ⛔ Nor Diffbot (its Knowledge Graph feeds
 # AI answers) and ImagesiftBot since 2026-11-25 (Seobility's AI-bot check, "AI Bots Blocked: Diffbot, ImagesiftBot"; the
 # owner: "also address these") — the same decision as CCBot's. AI *search / answer* crawlers
-# (OAI-SearchBot, Claude-SearchBot, ChatGPT-User, PerplexityBot, Applebot, Bingbot, and Meta/social
+# (OAI-SearchBot, Claude-SearchBot, ChatGPT-User, PerplexityBot, and Meta/social
 # link-preview bots) are intentionally NOT listed here, so they fall under
 # "User-agent: *" above and keep indexing public pages — ${SITE_NAME} stays
-# discoverable in search AND in AI answers.
+# discoverable in search AND in AI answers. Googlebot, Bingbot and Yeti (and Applebot, which follows Googlebot's rules)
+# have the group above this note: the same rules, plus the home-page filter URLs.
 # Google-Extended is named in the first group, with its rules, and it is not a search crawler: it is a
 # control token with no user agent of its own (Google fetches as Googlebot). Per
 # Google's documentation it governs Gemini model TRAINING as well as grounding in
@@ -174,6 +179,38 @@ Sitemap: ${SITE_ORIGIN}/sitemap.xml
 # The page sitemap is also named directly: /sitemap.xml lists every URL itself while the site is small, and becomes an index of its children once it is not.
 Sitemap: ${SITE_ORIGIN}/sitemaps/pages.xml
 `
+
+/**
+ * ⛔ THE HOME PAGE'S FILTER, SEARCH AND MAP URLS ARE CLOSED TO THE SEARCH ENGINES ONLY (owner, 2026-12-07: "clean up that
+ * index page", choosing "hide filter links"). Every filter, search and view link on the site points at a language's home
+ * page — `/?category=…&brand=…`, `/?q=…`, `/?view=map`, `/vi?…`, `/ru?…` (measured on the live HTML 2026-12-07: /brands
+ * alone carries 80) — and each of those pages names the bare home page as its canonical. Search Console listed ~1,650 of
+ * them under "Alternate page with proper canonical tag" and "Page with redirect". Google's faceted-navigation guidance
+ * (developers.google.com/crawling/docs/faceted-navigation): when filtered URLs need not be indexed, disallow them.
+ *
+ * ⚠️ WHY A GROUP OF ITS OWN AND NOT A LINE IN "*": link-preview fetchers (facebookexternalhit, Twitterbot, Zalo…) obey
+ * robots.txt too, and members share these URLs — the group posts link `eno.vn/?utm_source=…`. A Disallow in "*" would
+ * strip those previews. So the rule reaches only the crawlers named here.
+ * ⛔ GENERATED FROM MAIN_GROUP'S RULES, NEVER TYPED: under RFC 9309 a crawler obeys only its most specific group, so a
+ * hand-written Googlebot group would drop every rule it forgot (the leak the comment at the top of MAIN_GROUP describes).
+ * Only the bare `/` and the language homes: `/c/…`, `/listings/…` and the `/_next/…` files a renderer fetches keep their
+ * queries.
+ */
+const HOME_ROOTS = ['', 'vi', ...LIVE_FOLDERS.map(folderOf)]
+const SEARCH_GROUP = [
+  '# Search engines: every rule above, plus the home pages\' filter, search and map URLs (they canonicalise to the home page).',
+  '# Applebot reads this group too: Apple\'s crawler follows the Googlebot rules when it is not named itself.',
+  'User-agent: Googlebot',
+  'User-agent: Bingbot',
+  'User-agent: Yeti',
+  ...MAIN_GROUP.split('\n').filter((l) => /^(Allow|Disallow|Content-Signal):/.test(l)),
+  ...HOME_ROOTS.map((r) => `Disallow: /${r}?`),
+  // The group posts link `eno.vn/?utm_source=…` from outside: kept fetchable, a crawler reads its canonical (the home page)
+  // instead of listing a blocked URL as "Indexed, though blocked by robots.txt". Longer than `/?`, so it wins.
+  'Allow: /?utm_',
+].join('\n')
+
+const BODY = `${MAIN_GROUP}\n${SEARCH_GROUP}\n${REST}`
 
 export const revalidate = 86400
 

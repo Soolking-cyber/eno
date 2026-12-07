@@ -63,6 +63,30 @@ describe('/robots.txt', () => {
       'Disallow: /reports',
       'Disallow: /unsubscribe',
       '',
+      // The search engines (2026-12-07, owner "clean up that index page"): the rules above, generated, plus the home pages'
+      // filter, search and map URLs — never in "*", where link-preview fetchers would lose shared filter links.
+      'User-agent: Googlebot',
+      'User-agent: Bingbot',
+      'User-agent: Yeti',
+      'Allow: /',
+      'Content-Signal: search=yes, ai-input=yes, ai-train=yes',
+      'Disallow: /admin',
+      'Disallow: /api',
+      'Allow: /api/v1/status',
+      'Allow: /api/category-rails',
+      'Allow: /api/home/cards',
+      'Allow: /api/brand-logo/',
+      'Disallow: /md/',
+      'Disallow: /disputes',
+      'Disallow: /appeal',
+      'Disallow: /reports',
+      'Disallow: /unsubscribe',
+      'Disallow: /?',
+      'Disallow: /vi?',
+      ...['ru', 'ko', 'fr', 'zh-hans', 'zh-hant', 'ja', 'km', 'ms', 'th', 'hi', 'fil', 'id', 'lo', 'de', 'pl', 'ta', 'es', 'my', 'tr', 'ar', 'he'].map((f) => `Disallow: /${f}?`),
+      // Links from outside (the group posts' UTM links) stay readable, so their canonical is seen.
+      'Allow: /?utm_',
+      '',
       // Diffbot and ImagesiftBot left this group 2026-11-25 (owner, after Seobility's AI-bot check): they read the public pages.
       'User-agent: img2dataset',
       'User-agent: Omgilibot',
@@ -77,6 +101,28 @@ describe('/robots.txt', () => {
       // not know. The Schema Map is linked from /llms.txt (src/lib/llms-txt.ts).
       '',
     ])
+  })
+
+  it('the search engines get every "*" rule, plus only the home pages\' query URLs (2026-12-07)', async () => {
+    const lines = (await bodyOf()).split('\n')
+    const group = (opener: string) => {
+      const at = lines.indexOf(opener)
+      const out: string[] = []
+      for (let i = at + 1; i < lines.length && lines[i] !== ''; i++) if (/^(Allow|Disallow|Content-Signal):/.test(lines[i])) out.push(lines[i])
+      return out
+    }
+    const everyone = group('User-agent: Google-Extended')
+    const engines = group('User-agent: Yeti')
+    // A crawler obeys only its most specific group: dropping one "*" rule here would open it to Googlebot.
+    expect(engines.slice(0, everyone.length)).toEqual(everyone)
+    const extra = engines.slice(everyone.length)
+    // Only a home page with a query: never a wildcard, so /_next/image?…&q=75, /c/…?… and /listings/…?… stay fetchable.
+    for (const rule of extra) expect(rule).toMatch(/^(Disallow: \/([a-z-]+)?\?|Allow: \/\?utm_)$/)
+    expect(extra).toContain('Disallow: /?')
+    expect(extra).toContain('Disallow: /vi?')
+    expect(extra).toContain('Disallow: /zh-hans?')
+    // Link-preview fetchers and the AI crawlers keep "*": a shared /?utm_source=… link still previews.
+    expect(everyone.some((r) => r.includes('?'))).toBe(false)
   })
 
   it('names three sitemaps, the Vietnamese one first (2026-11-27)', async () => {
