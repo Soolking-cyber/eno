@@ -510,6 +510,16 @@ export function Methodology({ index, locale, snapshot }: { index: RentIndex | nu
               vi="Từ ngày 21/10/2026, căn hộ studio hoặc duplex được tách thành nhóm riêng (Studio); trước đó, những căn này nếu được đăng 1 phòng ngủ thì được tính vào nhóm 1 phòng ngủ, nên số liệu 1 phòng ngủ trước ngày này không so sánh được với số liệu sau đó."
             />
           </li>
+          {/* ⛔ THE NOVEMBER SOURCES AND GOPLUS'S 14 DAYS, DATED LIKE 16/20 OCTOBER (2026-12-07, before the index was pitched
+              to the press): each partner's first listing (Saigon Cribs 18 Nov, Housing Saigon 21 Nov, JHouse 25 Nov) and the
+              GoPlus fresh-only import's first run (1 Dec, 4249b319b: a GoPlus room is published only while GoPlus edited it
+              within 14 days). The teacher index's December edition is a series break for the same reason. */}
+          <li>
+            <Bilingual
+              en="Between 18 and 25 November 2026 eno.vn added listings from three partner agencies: Saigon Cribs, Housing Saigon and JHouse. From 1 December 2026 a GoPlus listing counts only while GoPlus has updated it in the last 14 days. Figures from before these dates are not comparable with later ones."
+              vi="Từ ngày 18 đến 25/11/2026, eno.vn bổ sung tin đăng của ba đơn vị đối tác: Saigon Cribs, Housing Saigon và JHouse. Từ ngày 1/12/2026, tin của GoPlus chỉ được tính khi GoPlus đã cập nhật tin đó trong 14 ngày gần nhất. Số liệu trước các mốc này không so sánh được với số liệu sau đó."
+            />
+          </li>
           <li><Tr text="Districts 2 and 9 were merged into Thu Duc City in 2021, but many listings still use the old names. They get their own rows and are also counted in Thu Duc City, so the district rows do not add up to the city total." /></li>
           <li><Tr text="District names are the ones listings still carry: Vietnam replaced city districts with wards in July 2025, and the city now also covers the former Binh Duong and Ba Ria–Vung Tau provinces. A listing counts when its own city field says Ho Chi Minh City; one that names no district listed here counts toward the city-wide figures only." /></li>
           <li><Tr text="A district's listings page can show more listings than its row here: it also matches the free-text address, which this index does not." /></li>

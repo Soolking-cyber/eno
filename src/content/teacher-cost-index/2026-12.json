@@ -1,0 +1,1458 @@
+{
+  "edition": "2026-12",
+  "frozenAt": "2026-12-07T05:57:05.666Z",
+  "note": null,
+  "seriesBreak": "The Rent Index added three partner agencies' listings between 18 and 25 November 2026 and, from 1 December 2026, counts a GoPlus listing only while GoPlus has updated it in the last 14 days, so this edition's figures are not comparable with October's.",
+  "rent": {
+    "source": "https://eno.vn/hcmc-rent-index.csv",
+    "csvSha256": "d84df5ee149ae9f6ebec380a16da95ccd968260f894222063e09fd95c7440d73",
+    "snapshotUtc": "2026-12-07T05:29:03.027Z",
+    "rulesVersion": 5,
+    "sources": "GoPlus (an official eno.vn partner's own listings) · Housing Saigon (an official eno.vn partner's own listings) · JHouse (an official eno.vn partner's own listings) · Saigon Cribs (an official eno.vn partner's own listings) · listings posted by eno.vn members",
+    "minCellN": 10,
+    "cells": [
+      {
+        "scope": "city",
+        "districtSlug": "all",
+        "districtName": "Ho Chi Minh City",
+        "partOf": null,
+        "band": "studio",
+        "n": 2629,
+        "medianVnd": 4400000
+      },
+      {
+        "scope": "city",
+        "districtSlug": "all",
+        "districtName": "Ho Chi Minh City",
+        "partOf": null,
+        "band": "br1",
+        "n": 478,
+        "medianVnd": 10300000
+      },
+      {
+        "scope": "city",
+        "districtSlug": "all",
+        "districtName": "Ho Chi Minh City",
+        "partOf": null,
+        "band": "br2",
+        "n": 572,
+        "medianVnd": 23720000
+      },
+      {
+        "scope": "city",
+        "districtSlug": "all",
+        "districtName": "Ho Chi Minh City",
+        "partOf": null,
+        "band": "br3plus",
+        "n": 271,
+        "medianVnd": 54140000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "thu-duc",
+        "districtName": "Thu Duc City",
+        "partOf": null,
+        "band": "studio",
+        "n": 100,
+        "medianVnd": 4300000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "thu-duc",
+        "districtName": "Thu Duc City",
+        "partOf": null,
+        "band": "br1",
+        "n": 78,
+        "medianVnd": 24365000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "thu-duc",
+        "districtName": "Thu Duc City",
+        "partOf": null,
+        "band": "br2",
+        "n": 279,
+        "medianVnd": 28000000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d1",
+        "districtName": "District 1",
+        "partOf": null,
+        "band": "studio",
+        "n": 44,
+        "medianVnd": 5800000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d1",
+        "districtName": "District 1",
+        "partOf": null,
+        "band": "br1",
+        "n": 77,
+        "medianVnd": 23000000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d1",
+        "districtName": "District 1",
+        "partOf": null,
+        "band": "br2",
+        "n": 53,
+        "medianVnd": 36100000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d2",
+        "districtName": "District 2 (Thu Duc)",
+        "partOf": "thu-duc",
+        "band": "studio",
+        "n": 0,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d2",
+        "districtName": "District 2 (Thu Duc)",
+        "partOf": "thu-duc",
+        "band": "br1",
+        "n": 72,
+        "medianVnd": 24875000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d2",
+        "districtName": "District 2 (Thu Duc)",
+        "partOf": "thu-duc",
+        "band": "br2",
+        "n": 253,
+        "medianVnd": 30000000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d3",
+        "districtName": "District 3",
+        "partOf": null,
+        "band": "studio",
+        "n": 31,
+        "medianVnd": 6000000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d3",
+        "districtName": "District 3",
+        "partOf": null,
+        "band": "br1",
+        "n": 14,
+        "medianVnd": 11095000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d3",
+        "districtName": "District 3",
+        "partOf": null,
+        "band": "br2",
+        "n": 7,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d4",
+        "districtName": "District 4",
+        "partOf": null,
+        "band": "studio",
+        "n": 5,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d4",
+        "districtName": "District 4",
+        "partOf": null,
+        "band": "br1",
+        "n": 11,
+        "medianVnd": 13920000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d4",
+        "districtName": "District 4",
+        "partOf": null,
+        "band": "br2",
+        "n": 24,
+        "medianVnd": 22950000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d5",
+        "districtName": "District 5",
+        "partOf": null,
+        "band": "studio",
+        "n": 11,
+        "medianVnd": 5100000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d5",
+        "districtName": "District 5",
+        "partOf": null,
+        "band": "br1",
+        "n": 8,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d5",
+        "districtName": "District 5",
+        "partOf": null,
+        "band": "br2",
+        "n": 0,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d6",
+        "districtName": "District 6",
+        "partOf": null,
+        "band": "studio",
+        "n": 21,
+        "medianVnd": 4500000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d6",
+        "districtName": "District 6",
+        "partOf": null,
+        "band": "br1",
+        "n": 1,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d6",
+        "districtName": "District 6",
+        "partOf": null,
+        "band": "br2",
+        "n": 6,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d7",
+        "districtName": "District 7 (Phu My Hung)",
+        "partOf": null,
+        "band": "studio",
+        "n": 49,
+        "medianVnd": 5700000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d7",
+        "districtName": "District 7 (Phu My Hung)",
+        "partOf": null,
+        "band": "br1",
+        "n": 2,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d7",
+        "districtName": "District 7 (Phu My Hung)",
+        "partOf": null,
+        "band": "br2",
+        "n": 20,
+        "medianVnd": 16375000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d8",
+        "districtName": "District 8",
+        "partOf": null,
+        "band": "studio",
+        "n": 16,
+        "medianVnd": 4500000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d8",
+        "districtName": "District 8",
+        "partOf": null,
+        "band": "br1",
+        "n": 0,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d8",
+        "districtName": "District 8",
+        "partOf": null,
+        "band": "br2",
+        "n": 0,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d9",
+        "districtName": "District 9 (Thu Duc)",
+        "partOf": "thu-duc",
+        "band": "studio",
+        "n": 0,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d9",
+        "districtName": "District 9 (Thu Duc)",
+        "partOf": "thu-duc",
+        "band": "br1",
+        "n": 2,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d9",
+        "districtName": "District 9 (Thu Duc)",
+        "partOf": "thu-duc",
+        "band": "br2",
+        "n": 20,
+        "medianVnd": 14140000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d10",
+        "districtName": "District 10",
+        "partOf": null,
+        "band": "studio",
+        "n": 59,
+        "medianVnd": 6000000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d10",
+        "districtName": "District 10",
+        "partOf": null,
+        "band": "br1",
+        "n": 16,
+        "medianVnd": 8900000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d10",
+        "districtName": "District 10",
+        "partOf": null,
+        "band": "br2",
+        "n": 9,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d11",
+        "districtName": "District 11",
+        "partOf": null,
+        "band": "studio",
+        "n": 8,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d11",
+        "districtName": "District 11",
+        "partOf": null,
+        "band": "br1",
+        "n": 1,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d11",
+        "districtName": "District 11",
+        "partOf": null,
+        "band": "br2",
+        "n": 1,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d12",
+        "districtName": "District 12",
+        "partOf": null,
+        "band": "studio",
+        "n": 130,
+        "medianVnd": 3800000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d12",
+        "districtName": "District 12",
+        "partOf": null,
+        "band": "br1",
+        "n": 8,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "d12",
+        "districtName": "District 12",
+        "partOf": null,
+        "band": "br2",
+        "n": 2,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "binh-tan",
+        "districtName": "Binh Tan District",
+        "partOf": null,
+        "band": "studio",
+        "n": 109,
+        "medianVnd": 2700000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "binh-tan",
+        "districtName": "Binh Tan District",
+        "partOf": null,
+        "band": "br1",
+        "n": 1,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "binh-tan",
+        "districtName": "Binh Tan District",
+        "partOf": null,
+        "band": "br2",
+        "n": 1,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "binh-thanh",
+        "districtName": "Binh Thanh District",
+        "partOf": null,
+        "band": "studio",
+        "n": 532,
+        "medianVnd": 5400000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "binh-thanh",
+        "districtName": "Binh Thanh District",
+        "partOf": null,
+        "band": "br1",
+        "n": 123,
+        "medianVnd": 10300000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "binh-thanh",
+        "districtName": "Binh Thanh District",
+        "partOf": null,
+        "band": "br2",
+        "n": 61,
+        "medianVnd": 12000000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "go-vap",
+        "districtName": "Go Vap District",
+        "partOf": null,
+        "band": "studio",
+        "n": 642,
+        "medianVnd": 4150000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "go-vap",
+        "districtName": "Go Vap District",
+        "partOf": null,
+        "band": "br1",
+        "n": 36,
+        "medianVnd": 5750000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "go-vap",
+        "districtName": "Go Vap District",
+        "partOf": null,
+        "band": "br2",
+        "n": 40,
+        "medianVnd": 7000000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "phu-nhuan",
+        "districtName": "Phu Nhuan District",
+        "partOf": null,
+        "band": "studio",
+        "n": 148,
+        "medianVnd": 6200000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "phu-nhuan",
+        "districtName": "Phu Nhuan District",
+        "partOf": null,
+        "band": "br1",
+        "n": 27,
+        "medianVnd": 7500000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "phu-nhuan",
+        "districtName": "Phu Nhuan District",
+        "partOf": null,
+        "band": "br2",
+        "n": 24,
+        "medianVnd": 9000000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "tan-binh",
+        "districtName": "Tan Binh District",
+        "partOf": null,
+        "band": "studio",
+        "n": 139,
+        "medianVnd": 4900000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "tan-binh",
+        "districtName": "Tan Binh District",
+        "partOf": null,
+        "band": "br1",
+        "n": 42,
+        "medianVnd": 6950000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "tan-binh",
+        "districtName": "Tan Binh District",
+        "partOf": null,
+        "band": "br2",
+        "n": 19,
+        "medianVnd": 8300000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "tan-phu",
+        "districtName": "Tan Phu District",
+        "partOf": null,
+        "band": "studio",
+        "n": 48,
+        "medianVnd": 4450000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "tan-phu",
+        "districtName": "Tan Phu District",
+        "partOf": null,
+        "band": "br1",
+        "n": 6,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "tan-phu",
+        "districtName": "Tan Phu District",
+        "partOf": null,
+        "band": "br2",
+        "n": 4,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "binh-chanh",
+        "districtName": "Binh Chanh District",
+        "partOf": null,
+        "band": "studio",
+        "n": 7,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "binh-chanh",
+        "districtName": "Binh Chanh District",
+        "partOf": null,
+        "band": "br1",
+        "n": 0,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "binh-chanh",
+        "districtName": "Binh Chanh District",
+        "partOf": null,
+        "band": "br2",
+        "n": 0,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "hoc-mon",
+        "districtName": "Hoc Mon District",
+        "partOf": null,
+        "band": "studio",
+        "n": 2,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "hoc-mon",
+        "districtName": "Hoc Mon District",
+        "partOf": null,
+        "band": "br1",
+        "n": 0,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "hoc-mon",
+        "districtName": "Hoc Mon District",
+        "partOf": null,
+        "band": "br2",
+        "n": 0,
+        "medianVnd": null
+      },
+      {
+        "scope": "district",
+        "districtSlug": "nha-be",
+        "districtName": "Nha Be District",
+        "partOf": null,
+        "band": "studio",
+        "n": 81,
+        "medianVnd": 6500000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "nha-be",
+        "districtName": "Nha Be District",
+        "partOf": null,
+        "band": "br1",
+        "n": 25,
+        "medianVnd": 6200000
+      },
+      {
+        "scope": "district",
+        "districtSlug": "nha-be",
+        "districtName": "Nha Be District",
+        "partOf": null,
+        "band": "br2",
+        "n": 22,
+        "medianVnd": 16260000
+      }
+    ]
+  },
+  "model": {
+    "version": 1,
+    "inputs": {
+      "year": 2026,
+      "law": "PIT Law 109/2025/QH15",
+      "assumptions": "tax resident, 12-month labour contract, no dependants",
+      "referenceGrossVnd": [
+        40000000,
+        45000000
+      ],
+      "insurancePerMille": {
+        "pension": 80,
+        "health": 15
+      },
+      "insuranceSalaryCapVnd": 50600000,
+      "personalDeductionVnd": 15500000,
+      "taxBrackets": [
+        [
+          10000000,
+          5
+        ],
+        [
+          30000000,
+          10
+        ],
+        [
+          60000000,
+          20
+        ],
+        [
+          100000000,
+          30
+        ],
+        [
+          null,
+          35
+        ]
+      ]
+    },
+    "takeHome": [
+      {
+        "grossVnd": 40000000,
+        "insuranceVnd": 3800000,
+        "taxVnd": 1570000,
+        "takeHomeVnd": 34630000
+      },
+      {
+        "grossVnd": 45000000,
+        "insuranceVnd": 4275000,
+        "taxVnd": 2022500,
+        "takeHomeVnd": 38702500
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "scope": "city",
+      "districtSlug": "all",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 12.7,
+      "sharePctWhole": 13,
+      "leftAfterRentVnd": 30230000
+    },
+    {
+      "scope": "city",
+      "districtSlug": "all",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 11.4,
+      "sharePctWhole": 11,
+      "leftAfterRentVnd": 34302500
+    },
+    {
+      "scope": "city",
+      "districtSlug": "all",
+      "band": "br1",
+      "grossVnd": 40000000,
+      "sharePct": 29.7,
+      "sharePctWhole": 30,
+      "leftAfterRentVnd": 24330000
+    },
+    {
+      "scope": "city",
+      "districtSlug": "all",
+      "band": "br1",
+      "grossVnd": 45000000,
+      "sharePct": 26.6,
+      "sharePctWhole": 27,
+      "leftAfterRentVnd": 28402500
+    },
+    {
+      "scope": "city",
+      "districtSlug": "all",
+      "band": "br2",
+      "grossVnd": 40000000,
+      "sharePct": 68.5,
+      "sharePctWhole": 68,
+      "leftAfterRentVnd": 10910000
+    },
+    {
+      "scope": "city",
+      "districtSlug": "all",
+      "band": "br2",
+      "grossVnd": 45000000,
+      "sharePct": 61.3,
+      "sharePctWhole": 61,
+      "leftAfterRentVnd": 14982500
+    },
+    {
+      "scope": "city",
+      "districtSlug": "all",
+      "band": "br3plus",
+      "grossVnd": 40000000,
+      "sharePct": 156.3,
+      "sharePctWhole": 156,
+      "leftAfterRentVnd": -19510000
+    },
+    {
+      "scope": "city",
+      "districtSlug": "all",
+      "band": "br3plus",
+      "grossVnd": 45000000,
+      "sharePct": 139.9,
+      "sharePctWhole": 140,
+      "leftAfterRentVnd": -15437500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "thu-duc",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 12.4,
+      "sharePctWhole": 12,
+      "leftAfterRentVnd": 30330000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "thu-duc",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 11.1,
+      "sharePctWhole": 11,
+      "leftAfterRentVnd": 34402500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "thu-duc",
+      "band": "br1",
+      "grossVnd": 40000000,
+      "sharePct": 70.4,
+      "sharePctWhole": 70,
+      "leftAfterRentVnd": 10265000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "thu-duc",
+      "band": "br1",
+      "grossVnd": 45000000,
+      "sharePct": 63,
+      "sharePctWhole": 63,
+      "leftAfterRentVnd": 14337500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "thu-duc",
+      "band": "br2",
+      "grossVnd": 40000000,
+      "sharePct": 80.9,
+      "sharePctWhole": 81,
+      "leftAfterRentVnd": 6630000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "thu-duc",
+      "band": "br2",
+      "grossVnd": 45000000,
+      "sharePct": 72.3,
+      "sharePctWhole": 72,
+      "leftAfterRentVnd": 10702500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d1",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 16.7,
+      "sharePctWhole": 17,
+      "leftAfterRentVnd": 28830000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d1",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 15,
+      "sharePctWhole": 15,
+      "leftAfterRentVnd": 32902500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d1",
+      "band": "br1",
+      "grossVnd": 40000000,
+      "sharePct": 66.4,
+      "sharePctWhole": 66,
+      "leftAfterRentVnd": 11630000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d1",
+      "band": "br1",
+      "grossVnd": 45000000,
+      "sharePct": 59.4,
+      "sharePctWhole": 59,
+      "leftAfterRentVnd": 15702500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d1",
+      "band": "br2",
+      "grossVnd": 40000000,
+      "sharePct": 104.2,
+      "sharePctWhole": 104,
+      "leftAfterRentVnd": -1470000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d1",
+      "band": "br2",
+      "grossVnd": 45000000,
+      "sharePct": 93.3,
+      "sharePctWhole": 93,
+      "leftAfterRentVnd": 2602500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d2",
+      "band": "br1",
+      "grossVnd": 40000000,
+      "sharePct": 71.8,
+      "sharePctWhole": 72,
+      "leftAfterRentVnd": 9755000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d2",
+      "band": "br1",
+      "grossVnd": 45000000,
+      "sharePct": 64.3,
+      "sharePctWhole": 64,
+      "leftAfterRentVnd": 13827500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d2",
+      "band": "br2",
+      "grossVnd": 40000000,
+      "sharePct": 86.6,
+      "sharePctWhole": 87,
+      "leftAfterRentVnd": 4630000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d2",
+      "band": "br2",
+      "grossVnd": 45000000,
+      "sharePct": 77.5,
+      "sharePctWhole": 78,
+      "leftAfterRentVnd": 8702500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d3",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 17.3,
+      "sharePctWhole": 17,
+      "leftAfterRentVnd": 28630000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d3",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 15.5,
+      "sharePctWhole": 16,
+      "leftAfterRentVnd": 32702500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d3",
+      "band": "br1",
+      "grossVnd": 40000000,
+      "sharePct": 32,
+      "sharePctWhole": 32,
+      "leftAfterRentVnd": 23535000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d3",
+      "band": "br1",
+      "grossVnd": 45000000,
+      "sharePct": 28.7,
+      "sharePctWhole": 29,
+      "leftAfterRentVnd": 27607500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d4",
+      "band": "br1",
+      "grossVnd": 40000000,
+      "sharePct": 40.2,
+      "sharePctWhole": 40,
+      "leftAfterRentVnd": 20710000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d4",
+      "band": "br1",
+      "grossVnd": 45000000,
+      "sharePct": 36,
+      "sharePctWhole": 36,
+      "leftAfterRentVnd": 24782500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d4",
+      "band": "br2",
+      "grossVnd": 40000000,
+      "sharePct": 66.3,
+      "sharePctWhole": 66,
+      "leftAfterRentVnd": 11680000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d4",
+      "band": "br2",
+      "grossVnd": 45000000,
+      "sharePct": 59.3,
+      "sharePctWhole": 59,
+      "leftAfterRentVnd": 15752500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d5",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 14.7,
+      "sharePctWhole": 15,
+      "leftAfterRentVnd": 29530000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d5",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 13.2,
+      "sharePctWhole": 13,
+      "leftAfterRentVnd": 33602500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d6",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 13,
+      "sharePctWhole": 13,
+      "leftAfterRentVnd": 30130000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d6",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 11.6,
+      "sharePctWhole": 12,
+      "leftAfterRentVnd": 34202500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d7",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 16.5,
+      "sharePctWhole": 16,
+      "leftAfterRentVnd": 28930000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d7",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 14.7,
+      "sharePctWhole": 15,
+      "leftAfterRentVnd": 33002500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d7",
+      "band": "br2",
+      "grossVnd": 40000000,
+      "sharePct": 47.3,
+      "sharePctWhole": 47,
+      "leftAfterRentVnd": 18255000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d7",
+      "band": "br2",
+      "grossVnd": 45000000,
+      "sharePct": 42.3,
+      "sharePctWhole": 42,
+      "leftAfterRentVnd": 22327500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d8",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 13,
+      "sharePctWhole": 13,
+      "leftAfterRentVnd": 30130000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d8",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 11.6,
+      "sharePctWhole": 12,
+      "leftAfterRentVnd": 34202500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d9",
+      "band": "br2",
+      "grossVnd": 40000000,
+      "sharePct": 40.8,
+      "sharePctWhole": 41,
+      "leftAfterRentVnd": 20490000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d9",
+      "band": "br2",
+      "grossVnd": 45000000,
+      "sharePct": 36.5,
+      "sharePctWhole": 37,
+      "leftAfterRentVnd": 24562500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d10",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 17.3,
+      "sharePctWhole": 17,
+      "leftAfterRentVnd": 28630000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d10",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 15.5,
+      "sharePctWhole": 16,
+      "leftAfterRentVnd": 32702500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d10",
+      "band": "br1",
+      "grossVnd": 40000000,
+      "sharePct": 25.7,
+      "sharePctWhole": 26,
+      "leftAfterRentVnd": 25730000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d10",
+      "band": "br1",
+      "grossVnd": 45000000,
+      "sharePct": 23,
+      "sharePctWhole": 23,
+      "leftAfterRentVnd": 29802500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d12",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 11,
+      "sharePctWhole": 11,
+      "leftAfterRentVnd": 30830000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "d12",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 9.8,
+      "sharePctWhole": 10,
+      "leftAfterRentVnd": 34902500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "binh-tan",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 7.8,
+      "sharePctWhole": 8,
+      "leftAfterRentVnd": 31930000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "binh-tan",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 7,
+      "sharePctWhole": 7,
+      "leftAfterRentVnd": 36002500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "binh-thanh",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 15.6,
+      "sharePctWhole": 16,
+      "leftAfterRentVnd": 29230000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "binh-thanh",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 14,
+      "sharePctWhole": 14,
+      "leftAfterRentVnd": 33302500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "binh-thanh",
+      "band": "br1",
+      "grossVnd": 40000000,
+      "sharePct": 29.7,
+      "sharePctWhole": 30,
+      "leftAfterRentVnd": 24330000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "binh-thanh",
+      "band": "br1",
+      "grossVnd": 45000000,
+      "sharePct": 26.6,
+      "sharePctWhole": 27,
+      "leftAfterRentVnd": 28402500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "binh-thanh",
+      "band": "br2",
+      "grossVnd": 40000000,
+      "sharePct": 34.7,
+      "sharePctWhole": 35,
+      "leftAfterRentVnd": 22630000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "binh-thanh",
+      "band": "br2",
+      "grossVnd": 45000000,
+      "sharePct": 31,
+      "sharePctWhole": 31,
+      "leftAfterRentVnd": 26702500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "go-vap",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 12,
+      "sharePctWhole": 12,
+      "leftAfterRentVnd": 30480000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "go-vap",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 10.7,
+      "sharePctWhole": 11,
+      "leftAfterRentVnd": 34552500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "go-vap",
+      "band": "br1",
+      "grossVnd": 40000000,
+      "sharePct": 16.6,
+      "sharePctWhole": 17,
+      "leftAfterRentVnd": 28880000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "go-vap",
+      "band": "br1",
+      "grossVnd": 45000000,
+      "sharePct": 14.9,
+      "sharePctWhole": 15,
+      "leftAfterRentVnd": 32952500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "go-vap",
+      "band": "br2",
+      "grossVnd": 40000000,
+      "sharePct": 20.2,
+      "sharePctWhole": 20,
+      "leftAfterRentVnd": 27630000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "go-vap",
+      "band": "br2",
+      "grossVnd": 45000000,
+      "sharePct": 18.1,
+      "sharePctWhole": 18,
+      "leftAfterRentVnd": 31702500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "phu-nhuan",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 17.9,
+      "sharePctWhole": 18,
+      "leftAfterRentVnd": 28430000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "phu-nhuan",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 16,
+      "sharePctWhole": 16,
+      "leftAfterRentVnd": 32502500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "phu-nhuan",
+      "band": "br1",
+      "grossVnd": 40000000,
+      "sharePct": 21.7,
+      "sharePctWhole": 22,
+      "leftAfterRentVnd": 27130000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "phu-nhuan",
+      "band": "br1",
+      "grossVnd": 45000000,
+      "sharePct": 19.4,
+      "sharePctWhole": 19,
+      "leftAfterRentVnd": 31202500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "phu-nhuan",
+      "band": "br2",
+      "grossVnd": 40000000,
+      "sharePct": 26,
+      "sharePctWhole": 26,
+      "leftAfterRentVnd": 25630000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "phu-nhuan",
+      "band": "br2",
+      "grossVnd": 45000000,
+      "sharePct": 23.3,
+      "sharePctWhole": 23,
+      "leftAfterRentVnd": 29702500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "tan-binh",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 14.1,
+      "sharePctWhole": 14,
+      "leftAfterRentVnd": 29730000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "tan-binh",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 12.7,
+      "sharePctWhole": 13,
+      "leftAfterRentVnd": 33802500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "tan-binh",
+      "band": "br1",
+      "grossVnd": 40000000,
+      "sharePct": 20.1,
+      "sharePctWhole": 20,
+      "leftAfterRentVnd": 27680000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "tan-binh",
+      "band": "br1",
+      "grossVnd": 45000000,
+      "sharePct": 18,
+      "sharePctWhole": 18,
+      "leftAfterRentVnd": 31752500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "tan-binh",
+      "band": "br2",
+      "grossVnd": 40000000,
+      "sharePct": 24,
+      "sharePctWhole": 24,
+      "leftAfterRentVnd": 26330000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "tan-binh",
+      "band": "br2",
+      "grossVnd": 45000000,
+      "sharePct": 21.4,
+      "sharePctWhole": 21,
+      "leftAfterRentVnd": 30402500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "tan-phu",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 12.9,
+      "sharePctWhole": 13,
+      "leftAfterRentVnd": 30180000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "tan-phu",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 11.5,
+      "sharePctWhole": 11,
+      "leftAfterRentVnd": 34252500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "nha-be",
+      "band": "studio",
+      "grossVnd": 40000000,
+      "sharePct": 18.8,
+      "sharePctWhole": 19,
+      "leftAfterRentVnd": 28130000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "nha-be",
+      "band": "studio",
+      "grossVnd": 45000000,
+      "sharePct": 16.8,
+      "sharePctWhole": 17,
+      "leftAfterRentVnd": 32202500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "nha-be",
+      "band": "br1",
+      "grossVnd": 40000000,
+      "sharePct": 17.9,
+      "sharePctWhole": 18,
+      "leftAfterRentVnd": 28430000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "nha-be",
+      "band": "br1",
+      "grossVnd": 45000000,
+      "sharePct": 16,
+      "sharePctWhole": 16,
+      "leftAfterRentVnd": 32502500
+    },
+    {
+      "scope": "district",
+      "districtSlug": "nha-be",
+      "band": "br2",
+      "grossVnd": 40000000,
+      "sharePct": 47,
+      "sharePctWhole": 47,
+      "leftAfterRentVnd": 18370000
+    },
+    {
+      "scope": "district",
+      "districtSlug": "nha-be",
+      "band": "br2",
+      "grossVnd": 45000000,
+      "sharePct": 42,
+      "sharePctWhole": 42,
+      "leftAfterRentVnd": 22442500
+    }
+  ]
+}
