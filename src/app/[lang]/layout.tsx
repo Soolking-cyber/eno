@@ -361,6 +361,12 @@ const SEOBILITY_VERIFICATION = IS_SERVICES ? null : "e35970af5979c8fa2b1410606de
  */
 const ADSENSE_ACCOUNT = IS_SERVICES ? null : "ca-pub-8024177228787683";
 
+/**
+ * Naver Search Advisor site ownership (owner, 2026-12-07: Naver for the Korean folder /ko). Registered as https://eno.vn,
+ * the "HTML 태그" option. ⛔ eno.vn ONLY, per site like the tags above; a public ownership proof, not a secret.
+ */
+const NAVER_VERIFICATION = IS_SERVICES ? null : "798c8817f1fc4ab88447110078ffc7744248e9ee";
+
 // The sitewide <title> (SITE_TITLE) and the marketplace's card line live in src/lib/site-title.ts.
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://eno.vn"),
@@ -373,6 +379,7 @@ export const metadata: Metadata = {
       ...(PINTEREST_VERIFICATION ? { "p:domain_verify": PINTEREST_VERIFICATION } : {}),
       ...(SEOBILITY_VERIFICATION ? { seobility: SEOBILITY_VERIFICATION } : {}),
       ...(ADSENSE_ACCOUNT ? { "google-adsense-account": ADSENSE_ACCOUNT } : {}),
+      ...(NAVER_VERIFICATION ? { "naver-site-verification": NAVER_VERIFICATION } : {}),
     },
   },
   title: SITE_TITLE,
