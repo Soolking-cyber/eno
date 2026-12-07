@@ -216,6 +216,31 @@ describe('the strip\'s pills: 36px, tinted, a 44px hit area', () => {
     expect(tokens(good)).toEqual(expect.arrayContaining(['min-h-9', 'rounded-full', 'relative', 'tap-44', 'bg-background', 'border-line-strong', 'data-pressed:bg-success', 'data-pressed:border-success', 'data-pressed:text-background']))
     expect(tokens(good)).not.toContain('h-[42px]')
   })
+
+  // ⛔ CLS 0.25–0.28 on the desktop home at 1024–1100px (production, 2026-12-07): the toggle came ~1.7 s in and wrapped the
+  // strip. Where it may come, an invisible copy holds its exact slot from lg until it does.
+  it('holds Good price\'s slot from lg where it may come, in its own pill and words, hidden from everyone', () => {
+    const at = (offered: boolean, mayCome?: boolean) => (
+      <SortStrip sort="newest" onPickSort={() => {}} goodPrice={false} onGoodPrice={() => {}} goodPriceOffered={offered} goodPriceMayCome={mayCome} leading={<div data-facet-pills="" />} />
+    )
+    const reserveIn = (c: HTMLElement) => c.querySelector('span[aria-hidden="true"].invisible')
+    const { container, rerender } = render(at(false, true))
+    expect(screen.queryByRole('button', { name: 'Good price' })).toBeNull()
+    const reserve = reserveIn(container)!
+    expect(reserve.textContent).toBe('Good price')
+    expect(tokens(reserve)).toEqual(expect.arrayContaining(['min-h-9', 'rounded-full', 'px-3.5', 'border', 'hidden', 'lg:flex', 'shrink-0']))
+    // The toggle's own slot: last in the sort row, after the tabs, so nothing beside it moves when the toggle replaces it.
+    expect(reserve.previousElementSibling?.getAttribute('role')).toBe('tablist')
+    expect(reserve.nextElementSibling).toBeNull()
+    rerender(at(true, true))
+    const good = screen.getByRole('button', { name: 'Good price' })
+    expect(good.previousElementSibling?.getAttribute('role')).toBe('tablist')
+    expect(reserveIn(container)).toBeNull()
+    // A view that cannot carry good prices holds nothing.
+    rerender(at(false))
+    expect(reserveIn(container)).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Good price' })).toBeNull()
+  })
 })
 
 /**

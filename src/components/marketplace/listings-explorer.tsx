@@ -5749,6 +5749,9 @@ export function ListingsExplorer({
             // every cold Electronics link, moving the sort tabs 111px — and from 1110 to 1180px its width was what wrapped the
             // pending strip onto two lines and back (0.44 at 1180, production). The audit's own rule: what vanishes stays away.
             goodPriceOffered={facetCounts.deal === undefined ? false : offeredKeys(facetCounts.deal, ['good'], null, { hideNoOp: true }).length > 0}
+            // Its place is held from lg where it may come (explorer-toolbar.tsx `goodPriceMayCome`): the views that can hold
+            // Electronics, the only listings with market bands. Without it the toggle wrapped the desktop strip ~1.7 s in.
+            goodPriceMayCome={!activeCategory || activeCategory === 'all' || activeCategory === 'electronics'}
             onHeaderHidden={headerHiddenSignal.set}
             // ⛔ The rentals feed's phone row stays pinned when the header leaves (owner-approved 2026-11-14, cook r06 rentals-a;
             // explorer-toolbar.tsx `stayPinned`) — ⛔ and so does the goods strip (owner-approved 2026-11-15 (build 8), cook r08 goods:
