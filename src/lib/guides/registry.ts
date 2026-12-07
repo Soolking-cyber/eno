@@ -217,7 +217,8 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'choosing-an-english-centre-in-ho-chi-minh-city', lang: 'en', published: '2026-12-06', reviewed: '2026-12-06', reviewedDigest: 'bdf6cab037433eec', pair: 'review-trung-tam-tieng-anh-tphcm' },
   { slug: 'thue-can-ho-quan-8', lang: 'vi', published: '2026-12-06', reviewed: '2026-12-06', reviewedDigest: 'fafdc6c888f34fd3', pair: 'apartment-for-rent-district-8-ho-chi-minh-city' },
   { slug: 'chuyen-nha-tphcm-chung-cu-gia-cuoc-xe-tai', lang: 'vi', published: '2026-12-06', updated: '2026-12-06', released: '2026-12-06', reviewed: '2026-12-06', reviewedDigest: '94b971d1137814f6', pair: 'moving-house-in-ho-chi-minh-city-what-expats-need-to-know' },
-  { slug: 'the-extra-mile-motorbike-rental', lang: 'en', published: '2026-12-06', reviewed: '2026-12-06', reviewedDigest: '3613a890e46b64bb' },
+  { slug: 'the-extra-mile-motorbike-rental', lang: 'en', published: '2026-12-06', reviewed: '2026-12-06', reviewedDigest: '3613a890e46b64bb', pair: 'thue-xe-may-sai-gon-the-extra-mile-gia-tien-coc' },
+  { slug: 'thue-xe-may-sai-gon-the-extra-mile-gia-tien-coc', lang: 'vi', published: '2026-12-07', reviewed: '2026-12-07', reviewedDigest: '3e496ab2e27fa2ee', pair: 'the-extra-mile-motorbike-rental' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

@@ -1,0 +1,395 @@
+{
+  "slug": "thue-xe-may-sai-gon-the-extra-mile-gia-tien-coc",
+  "title": "Thuê xe máy The Extra Mile: giá thuê và tiền cọc",
+  "description": "Giá thuê xe ga theo tháng và theo ngày ngắn của The Extra Mile tại Sài Gòn, quy định tiền cọc và giấy tờ, khu vực giao xe và bằng lái cho từng loại xe.",
+  "h1": "The Extra Mile tại Thành phố Hồ Chí Minh: giá theo tháng, tiền cọc, giao xe và bằng lái",
+  "eyebrow": "Di chuyển",
+  "intro": "The Extra Mile là công ty cho thuê xe máy tại Thành phố Hồ Chí Minh, hoạt động từ năm 2014, chủ yếu cho người nước ngoài thuê xe ga và xe máy theo tháng, và cho thuê trong thành phố từ 2 ngày. Đây là đối tác chính thức của eno.vn. Văn phòng ở quận 2 cũ và shop giao xe đến các quận trung tâm. Shop không giữ hộ chiếu của bạn làm tiền cọc.",
+  "keyPoints": [
+    "The Extra Mile là **đối tác chính thức của eno.vn**. Bạn có thể xem xe và nhắn tin cho shop tại [/theextramile](/theextramile).",
+    "Theo trang web của The Extra Mile, tính đến tháng 12 năm 2026, giá thuê theo tháng trong thành phố bắt đầu từ {{vnd:2800000}} cho Honda Vision v2, Yamaha Janus, Yamaha Freego S hoặc Kymco Candy 50cc.",
+    "Theo trang web của The Extra Mile, tính đến tháng 12 năm 2026, tiền cọc thuê trong thành phố cho Honda Vision v2 là {{vnd:4000000}}. Shop không giữ hộ chiếu.",
+    "Mục hỏi đáp của The Extra Mile cho biết khi thuê theo tháng, bạn trả trước tháng đầu và tiền cọc, và người thuê phải từ 21 tuổi trở lên.",
+    "Theo Điều 57 Luật 36/2024/QH15, bằng hạng A1 điều khiển được xe đến 125cc. Honda SH 150i, Vario 160 và PCX 160 cần bằng hạng A."
+  ],
+  "sections": [
+    {
+      "id": "what-is-the-extra-mile",
+      "title": "The Extra Mile là gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**The Extra Mile là doanh nghiệp cho thuê xe máy tại Thành phố Hồ Chí Minh.** Shop cho thuê xe ga, xe máy điện và xe máy lớn hơn, chủ yếu theo tháng cho người sống và làm việc tại Việt Nam. Shop cũng cho thuê xe cho các chuyến đi đường dài. Theo [trang web của shop](https://theextramile.co/), shop hoạt động từ năm 2014. Trang web ghi địa chỉ văn phòng là Saigon Mystery Villas, 2 N1 Street, Binh Trung Tay, quận 2 cũ."
+        },
+        {
+          "type": "p",
+          "text": "The Extra Mile là đối tác chính thức của eno.vn. Gian hàng của shop tại [eno.vn/theextramile](/theextramile) là nơi bạn chọn xe và nhắn tin cho shop qua trò chuyện trên eno.vn. Bạn cũng có thể đặt xe qua trang web riêng của shop."
+        },
+        {
+          "type": "p",
+          "text": "Lưu ý về địa chỉ: từ ngày 1 tháng 7 năm 2025, địa chỉ hành chính chính thức tại Thành phố Hồ Chí Minh dùng 168 phường, xã mới, theo [Nghị quyết 1685/NQ-UBTVQH15](https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html). Binh Trung Tay nay thuộc phường Binh Trung. Shop và người lái xe vẫn nói “quận 1” hoặc “quận 2”, và hướng dẫn này cũng dùng cách gọi đó."
+        }
+      ]
+    },
+    {
+      "id": "the-extra-mile-prices",
+      "title": "The Extra Mile tính giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Theo [trang giá thuê trong thành phố của The Extra Mile](https://theextramile.co/city-rental-prices/), tính đến tháng 12 năm 2026, một tháng có giá {{vnd:2800000}} cho xe ga rẻ nhất và {{vnd:5500000}} cho Honda SH 150i ABS. Trang web ghi rằng mọi giá đã bao gồm VAT. Đây là giá trang web hiển thị ngày 6 tháng 12 năm 2026 và có thể thay đổi."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê theo tháng trong thành phố của The Extra Mile (từ 30 ngày trở lên), theo trang theextramile.co ngày 6 tháng 12 năm 2026",
+          "headers": [
+            "Mẫu xe",
+            "Giá mỗi tháng",
+            "Hạng bằng (Luật 36/2024, Điều 57)"
+          ],
+          "rows": [
+            [
+              "Honda Vision v2 (2019-2020), Yamaha Janus (2021-2022), Yamaha Freego S (2021)",
+              "{{vnd:2800000}}",
+              "A1"
+            ],
+            [
+              "Kymco Candy 50cc (2025-2026), SYM Shark 50cc",
+              "{{vnd:2800000}}",
+              "The Extra Mile cho biết không cần bằng cho xe 50cc; hãy hỏi shop"
+            ],
+            [
+              "VinFast Klara S V1 (điện, 2021-2023)",
+              "{{vnd:3000000}}",
+              "The Extra Mile cho biết xe đạp điện không cần bằng; hãy hỏi shop"
+            ],
+            [
+              "Honda Lead 125 (2017-2021)",
+              "{{vnd:3000000}}",
+              "A1"
+            ],
+            [
+              "Honda PCX 125 (2015-2018)",
+              "{{vnd:3500000}}",
+              "A1"
+            ],
+            [
+              "Yamaha NVX 155 ABS v1 (2017-2018), Honda Winner X (2022)",
+              "{{vnd:3500000}}",
+              "A"
+            ],
+            [
+              "Honda PCX 150 (2019-2020), Yamaha NVX 155 ABS v2 (2022), Honda Vario 160 (2023)",
+              "{{vnd:4500000}}",
+              "A"
+            ],
+            [
+              "Honda SH 150i ABS (2021), Honda PCX 160 (2022), Yamaha XSR 155 (2020-2022)",
+              "{{vnd:5500000}}",
+              "A"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Hai trang, hai giá cho ADV",
+          "text": "Ngày 6 tháng 12 năm 2026, trang danh sách xe và trang giá của shop ghi giá theo tháng khác nhau cho Honda ADV 150 và ADV 160. Hãy hỏi giá bằng văn bản trước khi đặt xe nào."
+        },
+        {
+          "type": "h3",
+          "text": "Có thể thuê dưới một tháng không?"
+        },
+        {
+          "type": "p",
+          "text": "Có. Mục hỏi đáp của The Extra Mile cho biết thuê trong thành phố bắt đầu từ 2 ngày. Trang giá của shop đưa ra tổng tiền cho mọi độ dài thuê từ 2 đến 30 ngày, và từ 31 ngày trở đi dùng giá 30 ngày. Tùy chọn Damage Waiver được cộng vào mỗi tổng tiền."
+        },
+        {
+          "type": "table",
+          "caption": "Tổng tiền thuê trong thành phố của The Extra Mile theo hai nhóm giá, không và có Damage Waiver, theo trang theextramile.co ngày 6 tháng 12 năm 2026",
+          "headers": [
+            "Thời gian",
+            "Vision v2, nhóm Janus",
+            "Tương tự, có Damage Waiver",
+            "SH 150i, nhóm PCX 160",
+            "Tương tự, có Damage Waiver"
+          ],
+          "rows": [
+            [
+              "2 ngày",
+              "{{vnd:560000}}",
+              "{{vnd:696000}}",
+              "{{vnd:1100000}}",
+              "{{vnd:1366000}}"
+            ],
+            [
+              "7 ngày",
+              "{{vnd:1360000}}",
+              "{{vnd:1670000}}",
+              "{{vnd:2670000}}",
+              "{{vnd:3279000}}"
+            ],
+            [
+              "15 ngày",
+              "{{vnd:2030000}}",
+              "{{vnd:2477000}}",
+              "{{vnd:3960000}}",
+              "{{vnd:4831000}}"
+            ],
+            [
+              "30 ngày",
+              "{{vnd:2800000}}",
+              "{{vnd:3394000}}",
+              "{{vnd:5500000}}",
+              "{{vnd:6666000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "The Extra Mile có cho thuê xe lớn hơn không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, cho các chuyến đi đường dài. Theo [trang xe của The Extra Mile](https://theextramile.co/premium-motorbike-rental/), tính đến tháng 12 năm 2026, Kawasaki Versys X 300, Honda CB500X và Honda CRF150L chỉ cho thuê cho chuyến đi đường dài, tính giá bằng đô la Mỹ mỗi ngày. Honda CB500X được niêm yết ở mức US$60 mỗi ngày. Tất cả các xe này cần bằng hạng A."
+        }
+      ]
+    },
+    {
+      "id": "how-much-is-a-motorbike-in-vietnam",
+      "title": "Thuê xe máy theo tháng ở Việt Nam bao nhiêu tiền?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tại Thành phố Hồ Chí Minh, thuê theo tháng một chiếc xe ga thông dụng bắt đầu từ vài triệu đồng, còn xe ga lớn thì khoảng gấp đôi. Theo trang web của The Extra Mile, tính đến tháng 12 năm 2026, Honda Vision v2 hoặc Yamaha Janus có giá {{vnd:2800000}} một tháng. Honda SH 150i ABS có giá {{vnd:5500000}} một tháng."
+        },
+        {
+          "type": "p",
+          "text": "Thuê theo tháng có giá mỗi ngày thấp hơn nhiều. Trên [trang Honda Vision v2 của The Extra Mile](https://theextramile.co/motorbikes/honda-vision-v2-2019-2020/), ngày đầu tiên có giá {{vnd:280000}}. Giá 30 ngày là {{vnd:2800000}}, tương đương khoảng {{vnd:93000}} mỗi ngày. Nếu thuê lâu hơn khoảng hai tuần, hãy so sánh tổng tiền 15 ngày và 30 ngày trong bảng trên trước khi chọn."
+        },
+        {
+          "type": "p",
+          "text": "Giá thuê không phải là toàn bộ chi phí. Hãy cộng thêm tùy chọn Damage Waiver, phí giao xe ngoài khu vực của shop, và phí thẻ nếu bạn trả bằng thẻ: mục hỏi đáp của shop ghi phí xử lý 3% cho thanh toán thẻ. Hãy hỏi tổng số tiền đầy đủ, kể cả tiền cọc, trước khi đồng ý."
+        }
+      ]
+    },
+    {
+      "id": "deposit-documents-delivery",
+      "title": "The Extra Mile cần tiền cọc và giấy tờ gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The Extra Mile thu tiền cọc và không giữ hộ chiếu. Theo trang Honda Vision v2 của shop, tính đến tháng 12 năm 2026, tiền cọc thuê trong thành phố cho xe này là {{vnd:4000000}}. [Mục hỏi đáp](https://theextramile.co/faqs/) của shop cho biết khi thuê theo tháng trong thành phố, bạn trả trước tháng đầu và tiền cọc."
+        },
+        {
+          "type": "p",
+          "text": "Mục hỏi đáp cũng cho biết shop yêu cầu tiền đặt cọc trước US$100 khi đặt xe, và khoản này được trừ vào tiền thuê. Thanh toán bằng thẻ có thể bị giữ tiền trước (pre-authorisation); shop cho biết đây không phải khoản thu phí và sẽ được hủy khi kết thúc thuê. Để đặt xe, shop cần ảnh hộ chiếu của bạn, địa chỉ ở Việt Nam (khách sạn cũng được) và số điện thoại. Tuổi tối thiểu là 21."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Giữ lại hộ chiếu gốc của bạn",
+          "text": "Mục hỏi đáp của The Extra Mile cho biết shop không giữ hộ chiếu hay giấy tờ quan trọng khác. Nếu bất kỳ cửa hàng cho thuê nào yêu cầu hộ chiếu gốc, hãy đề nghị bản photo hoặc tiền cọc bằng tiền mặt, và yêu cầu biên nhận ghi rõ số tiền và thời điểm bạn nhận lại."
+        },
+        {
+          "type": "h3",
+          "text": "The Extra Mile có giao xe không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, cho các đơn thuê trong thành phố từ 3 ngày trở lên. Theo mục hỏi đáp của shop, tính đến tháng 12 năm 2026, giao xe miễn phí từ 9:30 đến 17:00 đến Thu Duc (gồm quận 2 cũ và quận 9), Binh Thanh, Phu Nhuan, Tan Binh và quận 1, 3, 4, 7. Trang giá của shop còn liệt kê quận 5, 10 và 11, trong khi mục hỏi đáp không ghi, nên hãy xác nhận địa chỉ trước. Giao xe ngoài giờ làm việc tốn thêm phí, và vào Chủ nhật phải hẹn trước."
+        },
+        {
+          "type": "h3",
+          "text": "Điều gì xảy ra nếu xe bị hư hỏng hoặc mất trộm?"
+        },
+        {
+          "type": "p",
+          "text": "Bạn phải trả, trừ khi gói Damage Waiver chi trả. Mục hỏi đáp cho biết Damage Waiver bao gồm hư hỏng cho xe, nhưng không bao gồm hư hỏng của bên thứ ba, thương tích, mất trộm hoặc thất lạc. Nếu xe bị mất trộm, bạn trả giá trị xe ghi trong hợp đồng. Nếu cảnh sát tạm giữ xe, bạn trả tiền phạt và các phí liên quan. Shop khuyên mua bảo hiểm du lịch cá nhân và gửi xe ở bãi có người trông giữ."
+        }
+      ]
+    },
+    {
+      "id": "how-to-rent-a-motorbike",
+      "title": "Tôi thuê xe của The Extra Mile như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn có thể đặt The Extra Mile bằng cách đăng nhập eno.vn, mở [/theextramile](/theextramile) và nhắn tin cho shop. Bạn cũng có thể đặt qua [trang web riêng của shop](https://theextramile.co/). Cả hai cách đều có các bước giống nhau."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Chọn xe phù hợp với bằng lái của bạn",
+              "text": "Chọn xe đúng với hạng bằng bạn thực sự có (xem bảng trên). Xe ga 125cc đủ cho việc đi lại trong thành phố."
+            },
+            {
+              "title": "Hỏi giá và điều khoản",
+              "text": "Cho biết mẫu xe, ngày thuê hoặc số tháng, và nơi bạn muốn nhận xe. Hỏi tổng giá, tiền cọc và khi nào bạn nhận lại, và có muốn chọn Damage Waiver hay không. Cũng hỏi ai chịu trách nhiệm nếu xe bị hư hỏng, mất trộm hoặc bị tạm giữ."
+            },
+            {
+              "title": "Nhận câu trả lời bằng văn bản",
+              "text": "Giữ toàn bộ thỏa thuận trong một cuộc trò chuyện trên eno.vn, hoặc qua email với shop, để có bản ghi bằng văn bản."
+            },
+            {
+              "title": "Kiểm tra xe khi nhận",
+              "text": "Quay video toàn bộ xe. Đối chiếu biển số với giấy đăng ký xe, thử phanh, còi và đèn, và đảm bảo mũ bảo hiểm vừa đầu."
+            },
+            {
+              "title": "Trả xe đúng thỏa thuận",
+              "text": "Trả xe đúng hạn. Nhận lại tiền cọc khi bàn giao, hoặc nhận lý do bằng văn bản nếu bị trừ tiền."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Về các bước kiểm tra xe khi bàn giao và cách tiền cọc hoạt động trong thành phố, xem [thuê xe máy tại Thành phố Hồ Chí Minh](/motorbike-rental-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "licence-for-a-rental-motorbike",
+      "title": "Tôi cần bằng lái nào để lái xe máy thuê?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Với xe ga đến 125cc, bạn cần bằng hạng A1. Xe lớn hơn, như Honda SH 150i hay Vario 160, cần bằng hạng A. [Điều 57 Luật 36/2024/QH15](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57) quy định hạng A1 cho xe đến 125cc hoặc động cơ điện đến 11 kW. Hạng A áp dụng cho xe trên mức đó."
+        },
+        {
+          "type": "p",
+          "text": "Cùng điều luật này chấp nhận một số bằng lái nước ngoài, theo loại xe mà bằng đó cho phép. Điều luật cũng chấp nhận giấy phép lái xe quốc tế do quốc gia thuộc Công ước Vienna 1968 cấp. Bạn phải mang theo giấy phép cùng với bằng lái nước ngoài còn hiệu lực, và giấy phép không được có hiệu lực lâu hơn bằng lái đó. Trang Honda Vision v2 của The Extra Mile yêu cầu “A1 hoặc IDP 1968 với hạng A1”. Để kiểm tra bằng của bạn có được chấp nhận không, xem [giấy phép lái xe quốc tế tại Việt Nam](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam)."
+        },
+        {
+          "type": "p",
+          "text": "Shop cho thuê không quyết định bạn có lái xe hợp pháp hay không. Bằng bạn đang có mới quyết định điều đó. Nếu bạn ở lâu dài, bằng lái Việt Nam là giải pháp lâu bền: xem [lấy bằng lái xe máy tại Việt Nam cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)."
+        }
+      ]
+    },
+    {
+      "id": "which-to-choose",
+      "title": "Nên thuê theo ngày hay theo tháng?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Lúc đầu hãy thuê vài ngày, và thuê theo tháng khi bạn đi làm bằng xe mỗi ngày. Nếu bạn chỉ đi vài chuyến mỗi tuần, xe công nghệ hoặc tàu điện metro có thể rẻ hơn."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Vài ngày:** xe thuê trong thành phố của The Extra Mile bắt đầu từ 2 ngày, nhưng giao xe bắt đầu từ 3 ngày. Xem [di chuyển tại Thành phố Hồ Chí Minh](/teach-in-vietnam/getting-around-ho-chi-minh-city).",
+            "**Một tháng trở lên:** giá 30 ngày áp dụng từ ngày thứ 30, nên bạn có thể so sánh các mẫu xe trên [gian hàng eno.vn của The Extra Mile](/theextramile) trước khi nhắn tin.",
+            "**Xe lớn hơn:** SH 150i và PCX 160 thoải mái cho chuyến đi dài hơn nhưng cần bằng hạng A.",
+            "**Mua thay vì thuê:** nếu bạn ở từ một năm trở lên, hãy so sánh việc thuê với xe cũ trong mục [Phương tiện](/c/vehicles)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Hướng dẫn này không đề cập điều gì",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Thuê xe ngoài Thành phố Hồ Chí Minh. Xem [thuê xe máy tại Việt Nam](/huong-dan/kinh-nghiem-thue-xe-may-viet-nam).",
+            "Phạt giao thông và việc cần làm sau tai nạn. Xem [hướng dẫn thuê xe máy tại Thành phố Hồ Chí Minh](/huong-dan/thue-xe-may-sai-gon-kinh-nghiem).",
+            "Giá chuyến đi đường dài và tour có hướng dẫn viên của The Extra Mile. Hãy hỏi shop để nhận báo giá."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "The Extra Mile cho thuê xe máy là gì?",
+      "a": "The Extra Mile là công ty cho thuê xe máy tại Thành phố Hồ Chí Minh, hoạt động từ năm 2014, văn phòng ở quận 2 cũ. Shop cho thuê xe ga, xe máy điện và xe máy lớn hơn, chủ yếu theo tháng cho người nước ngoài, và cũng cho chuyến đi đường dài. The Extra Mile là đối tác chính thức của eno.vn, nên bạn có thể nhắn tin cho shop trên eno.vn hoặc đặt qua trang web riêng của shop."
+    },
+    {
+      "q": "The Extra Mile giá bao nhiêu một tháng?",
+      "a": "Giá theo tháng của The Extra Mile tùy vào xe. Xe ga nhỏ như Honda Vision v2 và Yamaha Janus rẻ nhất, Honda Lead và PCX 125 đắt hơn một chút, còn Honda SH 150i ABS khoảng gấp đôi mức rẻ nhất. Con số chính xác, theo trang web của The Extra Mile ngày 6 tháng 12 năm 2026, nằm trong bảng giá của hướng dẫn này."
+    },
+    {
+      "q": "Thuê xe máy ở Việt Nam theo tháng bao nhiêu tiền?",
+      "a": "Thuê xe máy theo tháng tại Thành phố Hồ Chí Minh rẻ nhất với xe ga nhỏ và khoảng gấp đôi với xe ga lớn như Honda SH 150i. Thuê theo tháng có giá mỗi ngày thấp hơn nhiều so với thuê theo ngày. Các bảng trong hướng dẫn này đưa ra giá theo tháng và giá ngắn hạn của The Extra Mile, theo trang web của shop ngày 6 tháng 12 năm 2026."
+    },
+    {
+      "q": "The Extra Mile có giữ hộ chiếu làm tiền cọc không?",
+      "a": "Không. Mục hỏi đáp của The Extra Mile cho biết shop không giữ hộ chiếu hay giấy tờ quan trọng khác. Thay vào đó, shop thu tiền cọc, trả cùng tháng đầu khi thuê theo tháng, và yêu cầu ảnh hộ chiếu, địa chỉ ở Việt Nam và số điện thoại để đặt xe. Số tiền cọc tùy vào xe, nên hãy hỏi trước khi trả."
+    },
+    {
+      "q": "The Extra Mile có giao xe không?",
+      "a": "Có. The Extra Mile giao xe cho các đơn thuê trong thành phố từ 3 ngày trở lên, và giao xe miễn phí vào ngày thường đến Thu Duc, Binh Thanh, Phu Nhuan, Tan Binh và quận 1, 3, 4, 7, theo mục hỏi đáp của shop tháng 12 năm 2026. Giao xe ngoài giờ làm việc tốn thêm phí. Hãy xác nhận địa chỉ với The Extra Mile trước khi đặt, vì các trang của shop liệt kê khu vực hơi khác nhau."
+    },
+    {
+      "q": "Cần bằng lái gì để thuê Honda SH ở Việt Nam?",
+      "a": "Honda SH 150i trên 125cc, nên ở Việt Nam cần bằng hạng A theo Điều 57 Luật 36/2024/QH15. Bằng hạng A1 chỉ áp dụng cho xe đến 125cc hoặc động cơ điện đến 11 kW. Người nước ngoài có thể thay vào đó mang giấy phép lái xe quốc tế cùng với bằng lái nước ngoài còn hiệu lực cho cùng hạng."
+    },
+    {
+      "q": "The Extra Mile có trên eno.vn không?",
+      "a": "Có. The Extra Mile là đối tác chính thức của eno.vn, có gian hàng tại eno.vn/theextramile. Bạn đăng nhập, chọn xe và nhắn tin cho The Extra Mile trong trò chuyện eno.vn về giá, tiền cọc và giao xe. Shop tự đặt điều khoản riêng, nên hãy ghi lại giá, tiền cọc và ngày trả xe bằng văn bản trong cuộc trò chuyện đó."
+    }
+  ],
+  "sources": [
+    {
+      "title": "City Rental Prices",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/city-rental-prices/"
+    },
+    {
+      "title": "FAQs",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/faqs/"
+    },
+    {
+      "title": "Honda Vision v2 (2019-2020)",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/motorbikes/honda-vision-v2-2019-2020/"
+    },
+    {
+      "title": "View Rental Motorbikes Ho Chi Minh City",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/premium-motorbike-rental/"
+    },
+    {
+      "title": "The Extra Mile",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/"
+    },
+    {
+      "title": "Luật Trật tự, an toàn giao thông đường bộ 2024, Điều 57",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
+    {
+      "title": "Resolution 1685/NQ-UBTVQH15 2025 reorganization of commune-level administrative divisions of Ho Chi Minh in 2025",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-06",
+  "images": {
+    "hero": {
+      "id": "78237097a158729f203bfc64a90b535167a6934ce1e0264fd957044ef99c060e",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hình minh họa phẳng cho thấy một chiếc xe ga và một chiếc xe số cạnh con phố xanh rợp cây ở Thành phố Hồ Chí Minh.",
+      "caption": "Thuê xe máy tại Thành phố Hồ Chí Minh."
+    },
+    "figures": [
+      {
+        "id": "2d4f9d892d972500be7554387515d1b2665d3ab87672ab5a7e19ea6fa523b0f0",
+        "w": 1448,
+        "h": 1086,
+        "after": "deposit-documents-delivery",
+        "alt": "Hình minh họa ý tưởng gồm chìa khóa xe máy, giấy trắng và đồng xu bên dưới hai bong bóng hội thoại trống.",
+        "caption": "Hỏi về tiền cọc và giấy tờ cần thiết trước khi trả tiền."
+      }
+    ]
+  }
+}
