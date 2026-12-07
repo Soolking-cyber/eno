@@ -595,6 +595,7 @@ export const UI_STRINGS: string[] = [
   "Ben Nghe",
   "Ben Thanh",
   "Best for",
+  "Between 18 and 25 November 2026 eno.vn added listings from three partner agencies: Saigon Cribs, Housing Saigon and JHouse. From 1 December 2026 a GoPlus listing counts only while GoPlus has updated it in the last 14 days. Figures from before these dates are not comparable with later ones.",
   "Bicycle",
   "Bien Hoa",
   "Big smile",
