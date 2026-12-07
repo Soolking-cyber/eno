@@ -85,7 +85,7 @@ const listingItem = z.object({
   description: z.string().optional().describe('The listing page\'s text, in the seller\'s words: what it is, its state and what comes with it. Leave it out for no text'),
   district: z.string().optional().describe('Where the item is, as a district or area buyers recognise, e.g. "Thảo Điền, Thủ Đức". A new listing needs it (else `location_required`)'),
   condition: z.string().optional().describe('The item\'s condition: "new", "like_new" or "used" (other words kept as written); ignored for a job. Leave it out when it does not apply'),
-  images: z.array(z.string()).optional().describe('Photos as public image URLs, in display order, the cover first; eno copies them. Too few is refused with `photos_min` (a service with none: `photo_required`); leave it out only for a job'),
+  images: z.array(z.string().describe('A public image URL')).optional().describe('Photos as public image URLs, in display order, the cover first; eno copies them. Too few is refused with `photos_min` (a service with none: `photo_required`); leave it out only for a job'),
   external_id: z.string().optional().describe('Your own id for this listing, such as your SKU, echoed back in the results so you can match each row to your system; leave it out if you have none'),
 })
 
@@ -100,7 +100,7 @@ const rowItem = listingItem.extend({
   district: z.string().optional().describe('Where the item is, as a district or area buyers recognise; a new listing needs it'),
   // The values themselves (Manufact 11-27 on bulk's condition: "Clarify units, where to obtain this value, or conventions").
   condition: z.string().optional().describe('The item\'s condition: "new", "like_new" or "used". Leave it out when it does not apply'),
-  images: z.array(z.string()).optional().describe('Photos as public image URLs, in display order, as create_listing takes them'),
+  images: z.array(z.string().describe('A public image URL')).optional().describe('Photos as public image URLs, in display order, as create_listing takes them'),
   external_id: z.string().optional().describe('Your own id for the row, such as a SKU, echoed back in the results'),
 })
 
@@ -580,7 +580,7 @@ export const TOOLS: McpTool[] = [
       price: z.number().optional().describe('The new asking price in VND (for a job: its monthly salary in VND). Leave it out to keep the current price'),
       district: z.string().optional().describe('Where the item is, as a district or area. An empty string clears it; leave it out to keep it'),
       condition: z.string().optional().describe('The item\'s condition: "new", "like_new" or "used". An empty string clears it; leave it out to keep it'),
-      images: z.array(z.string()).optional().describe('Leave it out when the photos are not changing: the current set stays. Send it only to replace the set, as the complete new list of photo URLs in display order (to add one, read get_listing\'s `images` just before and send them plus it)'),
+      images: z.array(z.string().describe('A public image URL')).optional().describe('Leave it out when the photos are not changing: the current set stays. Send it only to replace the set, as the complete new list of photo URLs in display order (to add one, read get_listing\'s `images` just before and send them plus it)'),
       salary_m: z.number().nullable().optional().describe('A job\'s monthly salary in whole millions of VND (25 = 25.000.000 đ); it wins over `price`. Send null to remove it, or leave it out to keep it'),
     }),
     handler: async (auth, args) => {
@@ -830,7 +830,7 @@ export const TOOLS: McpTool[] = [
     // recalled, so this is not a purely additive write; a client asks before calling.
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({ webhook: REGISTERED_WEBHOOK_OUT }).describe('The new webhook, and where its owner finds the signing secret'),
-    input: z.object({ url: z.string().describe('Your public HTTPS address that will receive each event as a signed POST'), events: z.array(z.string()).optional().describe('Which changes to be told about, by event name: listing.created, listing.updated, listing.status_changed (e.g. sold or hidden) or listing.deleted. Leave it out to receive every event') }),
+    input: z.object({ url: z.string().describe('Your public HTTPS address that will receive each event as a signed POST'), events: z.array(z.string().describe('An event name')).optional().describe('Which changes to be told about, by event name: listing.created, listing.updated, listing.status_changed (e.g. sold or hidden) or listing.deleted. Leave it out to receive every event') }),
     handler: async (auth, args) => {
       const url = String(args.url || '').trim()
       // `events` is a list of described strings (no enum input): an unknown name is refused here, as /api/v1/webhooks does.

@@ -269,7 +269,7 @@ export const AD_TOOLS: McpTool[] = [
         imageUrl: z.string().describe('Public URL of the square picture'),
         clickUrl: z.string().describe('Landing page a tap opens'),
         permitRef: z.string().describe('Sector permit no. if the product needs one'),
-      }).partial().describe('The ad'),
+      }).partial().describe('The ad card: who runs it, its words, picture and landing page'),
       hours: HOURS,
     }),
     output: z.strictObject({
