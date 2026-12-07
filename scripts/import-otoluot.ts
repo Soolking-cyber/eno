@@ -236,7 +236,8 @@ async function main() {
         console.log(`  created ${made.id}  ${row.title}  (${distinct.length} photos)`)
       }
     } finally {
-      await enqueuePhotoChecks(db, photoIds.splice(0))
+      // An --apply run only reaches here (the dry run returned above); the guard keeps the shape every importer shares.
+      if (APPLY) await enqueuePhotoChecks(db, photoIds.splice(0))
     }
 
     // The showroom's address is the storefront's (a listing text may not carry one). An admin's own stands.
