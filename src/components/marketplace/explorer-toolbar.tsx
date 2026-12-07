@@ -256,7 +256,7 @@ export function SortStrip({
    */
   goodPriceOffered?: boolean
   /**
-   * The view can carry good prices at all, so the toggle may still come (it is held a place from lg until it does: the
+   * The view can carry good prices at all, so the toggle may still come (it is held a place from 1200px until it does: the
    * reserve at its render). The explorer says so for the views that can hold Electronics — the home, a search and the
    * category itself — the only listings with market bands (production, 2026-12-07: 892 banded, every other category 0).
    * Elsewhere nothing is held and the strip keeps its own width. Default false.
@@ -552,10 +552,13 @@ export function SortStrip({
           dropped from two lines to one under every result when its own answer landed: CLS 0.16 on /?category=electronics
           and 0.18 on /?category=rentals at 820px. One shape at every tablet width moves nothing and hides no pill (a
           one-line strip was tried: the pills had to scroll, and a search lost "Any condition" to fix a jump it never had).
-          From lg the row may share one line again, when it fits: the pills and the sort row with Good price (or its reserve,
-          below) side by side need ~1110px on the home, a search and Electronics; a category without it, ≤1002px (production,
-          2026-12-07). */}
-      {leading ? <div className="min-w-0 basis-full max-sm:shrink-0 max-sm:basis-auto lg:flex-1 lg:basis-auto">{leading}</div> : null}
+          ⛔ AND SO IT IS UP TO 1200px (2026-12-07). The pills and the sort row with Good price (or its reserve, below) side
+          by side need ~1112px on the home, a search and Electronics (+~15px while the web font is still the fallback), a
+          category ≤1002px — so between lg and ~1112 the same seed swap took the strip from two lines to one (cold
+          /?category=rentals, jobs, teachers: CLS 0.27 at 1060px; furniture 0.21–0.62), and Good price arriving took the home
+          from one to two (0.25–0.28 at 1024–1100). From 1200px every view and language measured fits on one line, so it may
+          share one line there, and only there. */}
+      {leading ? <div className="min-w-0 basis-full max-sm:shrink-0 max-sm:basis-auto min-[1200px]:flex-1 min-[1200px]:basis-auto">{leading}</div> : null}
       {/* ⚠️ THE TABLIST AND THE GOOD-PRICE TOGGLE SHARE ONE FLEX ROW, AND THE WRAPPER IS WHAT KEEPS THEM
           ON ONE LINE. The TabsList is `w-full` on a phone (its own line, see `leading`); as a direct child
           of the wrapping row above, anything after it would wrap onto a third line. Inside this row the
@@ -722,13 +725,12 @@ export function SortStrip({
         {tr('Good price', 'Giá tốt')}
       </Toggle>
       ) : goodPriceMayCome ? (
-        // ⛔ FROM lg ITS PLACE IS HELD UNTIL IT COMES (production RUM 11-23..12-06: 30–40% of desktop home loads shifted > 0.1).
-        // The toggle is drawn only once facets.deal says it narrows the feed, which the server cannot know; on the home and a
-        // search it came ~1.7 s in, and from 1024 to ~1110px its 113px wrapped the one-line strip onto two, dropping the whole
-        // feed 36px (CLS 0.25–0.28 at 1024/1060/1100, measured on production). This invisible copy, in the toggle's own pill and
-        // words (so any language measures the same), stands in its exact slot: the strip has the same lines before and after,
-        // and nothing beside it moves when the toggle replaces it. Below lg the sort row has a line of its own: nothing wraps.
-        <span aria-hidden="true" className={cn(PILL_BOX, PILL_REST, 'invisible hidden shrink-0 items-center lg:flex')}>
+        // ITS PLACE IS HELD UNTIL IT COMES, where the strip shares one line (from 1200px: the `leading` note). The toggle is
+        // drawn only once facets.deal says it narrows the feed, which the server cannot know, ~1.7 s in; on one shared line it
+        // would push the right-aligned tabs 113px left. This invisible copy, in the toggle's own pill and words (so any language
+        // measures the same — 104.95px both, measured), stands in its exact slot, so nothing moves when the toggle replaces it.
+        // Below 1200px the sort row has a line of its own and the toggle only extends it.
+        <span aria-hidden="true" className={cn(PILL_BOX, PILL_REST, 'invisible hidden shrink-0 items-center min-[1200px]:flex')}>
           {tr('Good price', 'Giá tốt')}
         </span>
       ) : null}

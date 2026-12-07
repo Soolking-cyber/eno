@@ -218,8 +218,9 @@ describe('the strip\'s pills: 36px, tinted, a 44px hit area', () => {
   })
 
   // ⛔ CLS 0.25–0.28 on the desktop home at 1024–1100px (production, 2026-12-07): the toggle came ~1.7 s in and wrapped the
-  // strip. Where it may come, an invisible copy holds its exact slot from lg until it does.
-  it('holds Good price\'s slot from lg where it may come, in its own pill and words, hidden from everyone', () => {
+  // strip, and a cold /?category= link's strip went from the home's two lines to one. Below 1200px the strip is two lines
+  // for every view; from 1200px, where it shares one, an invisible copy holds Good price's exact slot until it comes.
+  it('is two lines below 1200px for every view, and from 1200px holds Good price\'s slot where it may come', () => {
     const at = (offered: boolean, mayCome?: boolean) => (
       <SortStrip sort="newest" onPickSort={() => {}} goodPrice={false} onGoodPrice={() => {}} goodPriceOffered={offered} goodPriceMayCome={mayCome} leading={<div data-facet-pills="" />} />
     )
@@ -228,7 +229,11 @@ describe('the strip\'s pills: 36px, tinted, a 44px hit area', () => {
     expect(screen.queryByRole('button', { name: 'Good price' })).toBeNull()
     const reserve = reserveIn(container)!
     expect(reserve.textContent).toBe('Good price')
-    expect(tokens(reserve)).toEqual(expect.arrayContaining(['min-h-9', 'rounded-full', 'px-3.5', 'border', 'hidden', 'lg:flex', 'shrink-0']))
+    expect(tokens(reserve)).toEqual(expect.arrayContaining(['min-h-9', 'rounded-full', 'px-3.5', 'border', 'hidden', 'min-[1200px]:flex', 'shrink-0']))
+    // The pills keep a line of their own below 1200px (basis-full), and share it only from there.
+    const pills = container.querySelector('[data-facet-pills]')!.parentElement!
+    expect(tokens(pills)).toEqual(expect.arrayContaining(['basis-full', 'min-[1200px]:flex-1', 'min-[1200px]:basis-auto']))
+    expect(tokens(pills).filter((t) => t.startsWith('lg:'))).toEqual([])
     // The toggle's own slot: last in the sort row, after the tabs, so nothing beside it moves when the toggle replaces it.
     expect(reserve.previousElementSibling?.getAttribute('role')).toBe('tablist')
     expect(reserve.nextElementSibling).toBeNull()
@@ -337,12 +342,13 @@ describe('SortStrip follows the header on its own', () => {
 })
 
 describe('on a tablet the strip is always two lines (UI climb 2026-11-10: a cold category link no longer drops a line under its results)', () => {
-  it('the pills take their own line from sm to lg, on every feed; only from lg may the tabs sit beside them', () => {
+  it('the pills take their own line from sm to 1200px, on every feed; only from 1200px may the tabs sit beside them', () => {
     const { container } = render(strip('newest'))
     const lead = container.querySelector('[data-facet-pills]')!.parentElement!
-    expect(lead.className.split(' ')).toEqual(expect.arrayContaining(['basis-full', 'lg:flex-1', 'lg:basis-auto']))
-    // ⚠️ a `sm:` flex-1/basis-auto would let the home's seed and a category's answer wrap differently again
-    expect(lead.className).not.toMatch(/(^|\s)(sm|md):(flex-1|basis-auto)(\s|$)/)
+    expect(lead.className.split(' ')).toEqual(expect.arrayContaining(['basis-full', 'min-[1200px]:flex-1', 'min-[1200px]:basis-auto']))
+    // ⚠️ an `sm:`/`md:`/`lg:` flex-1/basis-auto would let the home's seed and a category's answer wrap differently again
+    // (2026-12-07: from lg it did — cold /?category= links 0.27 at 1060px, the home 0.25–0.28 when Good price came)
+    expect(lead.className).not.toMatch(/(^|\s)(sm|md|lg):(flex-1|basis-auto)(\s|$)/)
   })
 })
 
