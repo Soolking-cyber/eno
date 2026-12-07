@@ -56,6 +56,7 @@ describe('/robots.txt', () => {
       'Allow: /api/v1/status',
       'Allow: /api/category-rails',
       'Allow: /api/home/cards',
+      'Allow: /api/brand-logo/',
       'Disallow: /md/',
       'Disallow: /disputes',
       'Disallow: /appeal',

@@ -96,6 +96,9 @@ Allow: /api/v1/status
 # Both are public, read-only card lists (browser-cached; Cloudflare does not cache them).
 Allow: /api/category-rails
 Allow: /api/home/cards
+# …and the brand marks the pages draw (2026-12-07): Search Console listed 38 /api/brand-logo/<slug> URLs under "Blocked by
+# robots.txt" — the brand rows paint them, so a renderer that may not fetch them drew blank chips. Public, immutable SVG.
+Allow: /api/brand-logo/
 # ⛔ /md/* ARE THE MARKDOWN REPRESENTATIONS OF '/', '/privacy' AND '/terms', AND THEY ARE REAL,
 # DIRECTLY FETCHABLE URLs — not merely internal rewrite destinations. 'GET /md/home' with no Accept
 # header returns 200 text/markdown carrying the same content as the home page. Without this line

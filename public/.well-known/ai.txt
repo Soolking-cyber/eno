@@ -12,6 +12,7 @@ User-Agent: *
 Allow: /api/v1/status
 Allow: /api/category-rails
 Allow: /api/home/cards
+Allow: /api/brand-logo/
 Disallow: /admin
 Disallow: /api
 Disallow: /appeal

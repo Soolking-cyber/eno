@@ -51,6 +51,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ slug: st
       // text/html. The scripting guard itself is in sanitize() above, NOT a CSP header here:
       // the app-wide CSP overrides anything this route sets. Read the note on sanitize().
       'X-Content-Type-Options': 'nosniff',
+      // ⛔ CRAWLABLE, NOT INDEXABLE (2026-12-07). robots.txt lets crawlers fetch these so a rendered page draws its brand
+      // chips; a bare trademark SVG is not an eno.vn search result of its own, so it stays out of Image search.
+      'X-Robots-Tag': 'noindex',
     },
   })
 }
