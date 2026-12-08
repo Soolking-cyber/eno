@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExter
 import Link from 'next/link'
 import { useLanguage } from '@/context/language-context'
 import { Button } from '@/components/ui/button'
-import { Star } from '@/components/ui/icons'
+import { GoogleGDisc } from './google-g'
 import { IS_MARKETPLACE } from '@/lib/edition'
 import { hasAdsenseConsent, isNativeContext } from '@/lib/consent'
 import { inAppSheetDocument } from '@/lib/app-review-gates'
@@ -291,7 +291,8 @@ function HousePanel({ variant }: { variant: Variant }) {
 /**
  * ⛔ "REMOVE ADS" BESIDE EVERY AD (owner, 2026-12-01: "remove from cookie and put next to every adsense ad and mobi ads in apps …
  * should support all our languages"; 2026-12-03: "make the remove ads button that will pop out nicely primary goal is to make users
- * to add us to google preference"). A brand pill with a star; the apps' ads are these same slots, so one button serves both.
+ * to add us to google preference"). A brand pill with Google's G on a white disc (2026-12-08: "change the remove ads icon to
+ * googles icon so it looks credible"); the apps' ads are these same slots, so one button serves both.
  *   · ON THE LABEL'S LINE, AT ITS END — never a line of its own: the server's Reserve draws the same 32px line, so nothing shifts.
  *     12px off Google's box (LABEL_TO_BOX); its tap area grows 8px UPWARD only, never toward the ad. ⛔ Nothing about it points
  *     at the ad (no arrow, no motion): Google bans drawing attention to ads.
@@ -365,14 +366,14 @@ function LabelRow({ label, state, variant }: { label: string; state: State; vari
               data-remove-ads=""
               className={cn('relative min-w-0 shrink after:absolute after:inset-x-0 after:-top-2 after:bottom-0 after:content-[\'\']', PILL)}
             >
-              <Star className="size-3.5 shrink-0" />
+              <GoogleGDisc />
               {fixed
                 ? <span className="truncate">{short}</span>
                 : <span className="truncate"><span className="sm:hidden">{short}</span><span className="max-sm:hidden">{fits ? full : short}</span></span>}
             </Button>
             {/* The whole pill, measured off-screen in the button's own type (a zero box: it never widens the page). */}
             <span aria-hidden="true" className="pointer-events-none absolute size-0 overflow-hidden">
-              <span ref={whole} className={cn('inline-flex items-center whitespace-nowrap font-bold', PILL)}><span className="size-3.5 shrink-0" />{full}</span>
+              <span ref={whole} className={cn('inline-flex items-center whitespace-nowrap font-bold', PILL)}><span className="size-5 shrink-0" />{full}</span>
             </span>
           </>
         )}

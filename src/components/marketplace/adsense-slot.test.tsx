@@ -503,6 +503,12 @@ describe('"Remove ads" beside every ad', () => {
     expect(caption(blocks[0]).getAttribute('aria-hidden')).toBe('true')
     // Above the label line: the line next to Google's box is the label and the pill, never the caption.
     for (const b of blocks) expect(b.firstElementChild!.hasAttribute('data-remove-ads-caption')).toBe(true)
+    // Google's own G on a white disc (owner 2026-12-08: "like googles official button"), never a generic star.
+    for (const b of blocks) {
+      const disc = pill(b).querySelector('span.bg-white.rounded-full')!
+      expect(disc.querySelector('svg path[fill="#4285F4"]')).not.toBeNull()
+      expect(disc.getAttribute('aria-hidden')).toBe('true')
+    }
   })
 
   it('⛔ every box still holds the ad it asks for under the 32px line and its 12px gap (a short box would ask Google for nothing)', async () => {

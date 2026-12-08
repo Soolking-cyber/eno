@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { LocalizedLink } from '@/components/marketplace/localized-link'
-import { Star } from '@/components/ui/icons'
+import { GoogleGDisc } from './google-g'
 import { useLanguage } from '@/context/language-context'
 import { isAdLabTool } from '@/lib/adsense'
 import {
@@ -37,7 +37,7 @@ export function GoogleFavorites() {
   // Straight back to the app, so a reader who closes the browser instead of pressing the button loses nothing. A browser that
   // refuses a link nobody pressed (Android) leaves the button below.
   useEffect(() => { if (done && code) window.location.assign(favoriteAppLink(code)) }, [done, code])
-  const label = <><Star />{tr('Add to favorites', 'Thêm vào mục yêu thích', 'google-ads')}</>
+  const label = <><GoogleGDisc />{tr('Add to favorites', 'Thêm vào mục yêu thích', 'google-ads')}</>
   return (
     <div className="flex max-w-md flex-col items-center gap-6 text-center">
       <h1 className="h-title text-foreground">
