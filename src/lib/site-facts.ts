@@ -144,7 +144,9 @@ async function readFacts(): Promise<SiteFacts> {
   // seller lookups are not request-cached, so that is one desk round trip per query, in a row.
   const [liveWhere, linkedWhere, motorbikeWhere, hcmcWhere, hanoiWhere, daNangWhere] = await Promise.all([
     scopedListingWhere(LIVE),
-    scopedListingWhere({ ...LIVE, affiliateUrl: { not: null } }),
+    // `gt: ''` = has a link, the same test the home feed applies (in-app-listing.ts IN_APP_ONLY counts '' as no link), so
+    // /llms.txt's "the home page's count is live − linked" is exact.
+    scopedListingWhere({ ...LIVE, affiliateUrl: { gt: '' } }),
     scopedListingWhere({ ...LIVE, category: { slug: 'vehicles' }, subcategorySlug: 'motorbike' }),
     scopedListingWhere({ ...LIVE, ...provinceWhere(CITY_PROVINCES.hcmc) }),
     scopedListingWhere({ ...LIVE, ...provinceWhere(CITY_PROVINCES.hanoi) }),

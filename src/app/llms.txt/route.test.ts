@@ -286,6 +286,8 @@ describe('/llms.txt on the marketplace', () => {
     it('says linked listings link to their source instead of implying in-app chat for all', async () => {
       const body = await bodyOf()
       expect(body).toContain('101,000 of 103,966 live listings are linked from source sites')
+      // The home feed's count is the live count minus these (in-app-listing.ts IN_APP_ONLY): said, so the two never look like a contradiction.
+      expect(body).toContain("The home page's default feed leaves them out (it shows only listings dealt on eno.vn), so the count it shows is 101,000 lower.")
       // "Partner" means a signed agreement since 2026-10-01; no linked source is called one (review P2).
       expect(body).not.toMatch(/partner sites?\b/i)
       expect(body).toContain('links to the original posting')
@@ -302,7 +304,7 @@ describe('/llms.txt on the marketplace', () => {
     it('claims no price on every listing, and dates its counts', async () => {
       const body = await bodyOf()
       expect(body).not.toContain('Every listing shows its asking price')
-      expect(body).toMatch(/counts are as of \d{4}-\d{2}-\d{2} \d{2}:\d{2} ICT \(\d{2}:\d{2} UTC\), read live from the marketplace; this file is rebuilt at least every 20 minutes\./)
+      expect(body).toMatch(/counts are as of \d{4}-\d{2}-\d{2} \d{2}:\d{2} ICT \(\d{2}:\d{2} UTC\)\. eno\.vn builds this file on every request from counts at most 10 minutes old; a copy dated earlier than that came from a cache, so fetch it again\./)
     })
   })
 
@@ -320,7 +322,7 @@ describe('/llms.txt on the marketplace', () => {
 
     it('says a CDN may keep them five minutes, never the section files\' day and week', async () => {
       const { LLMS_LIVE_HEADERS, LLMS_HEADERS, llmsIndexResponse, fullLlms } = await load()
-      expect(LLMS_LIVE_HEADERS['cache-control']).toBe('public, max-age=0, s-maxage=300, stale-while-revalidate=60, stale-if-error=86400')
+      expect(LLMS_LIVE_HEADERS['cache-control']).toBe('no-cache')
       expect(llmsIndexResponse().headers.get('cache-control')).toBe(LLMS_LIVE_HEADERS['cache-control'])
       expect(fullLlms().headers.get('cache-control')).toBe(LLMS_LIVE_HEADERS['cache-control'])
       expect(LLMS_HEADERS['cache-control']).toContain('s-maxage=86400')

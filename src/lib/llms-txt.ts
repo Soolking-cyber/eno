@@ -287,7 +287,7 @@ function marketplaceAbout(f: SiteFacts | null): string {
     const elsewhere = CITY_KEYS.filter((k) => k !== 'hcmc')
       .map((k) => `${CITY_NAMES[k]} ${fmt(inCity(f, k))} (rentals: ${fmt(inCity(f, k, 'rentals'))})`)
     lines.push(`- Where: ${fmt(hcmc)} of ${fmt(f.live)} live listings (${pct(hcmc, f.live)}) are in Ho Chi Minh City${rentalsPart}. Elsewhere: ${elsewhere.join('; ')}.`)
-    lines.push(`- Linked listings: ${fmt(f.linked)} of ${fmt(f.live)} live listings are linked from source sites (other listing sites, job boards and shops' online catalogues). Each has a page here that says where it is listed and links to the original posting. Listings posted directly on ${SITE_NAME} carry the seller's public trust score (an official partner shows a partner badge instead) and are answered in in-app chat.`)
+    lines.push(`- Linked listings: ${fmt(f.linked)} of ${fmt(f.live)} live listings are linked from source sites (other listing sites, job boards and shops' online catalogues). Each has a page here that says where it is listed and links to the original posting. The home page's default feed leaves them out (it shows only listings dealt on ${SITE_NAME}), so the count it shows is ${fmt(f.linked)} lower. Listings posted directly on ${SITE_NAME} carry the seller's public trust score (an official partner shows a partner badge instead) and are answered in in-app chat.`)
   }
   lines.push(`- Languages: the interface is available in ${joinWith(LANGUAGE_NAMES_EN, 'and')}.`)
   lines.push(
@@ -324,10 +324,11 @@ function marketplaceCategories(f: SiteFacts | null): string {
     })
   // ⚠️ DATED TO THE MINUTE, from when the counts were READ (site-facts.ts memo), not when this copy was built. Until 2026-12-08 the file
   // was ISR for a day and edge-cached for a week, so an agent could read "54 jobs" days after there were 18 (owner: "all data there
-  // should reflect the marketplace actual data on that day"); it is force-dynamic now. Worst case: memo 10 min + CDN 5 + its 1 min
-  // stale-while-revalidate = 16 min, inside the "20" promised. During an origin outage a CDN may serve the last copy longer
-  // (stale-if-error), still stamped with its true read time.
-  return [`Only categories with live listings are listed; counts are as of ${countsStamp(siteFactsReadAt(f) ?? Date.now())}, read live from the marketplace; this file is rebuilt at least every 20 minutes.`, '', ...rows].join('\n')
+  // should reflect the marketplace actual data on that day"); it is force-dynamic now and says `no-cache` (LLMS_LIVE_HEADERS).
+  // ⛔ THE SENTENCE MAKES NO PROMISE A KEPT COPY WOULD BREAK: a fetcher held a 2026-11-25 copy for two weeks, and a copy repeats
+  // whatever this says. It says what eno.vn does (a fresh read on every request, at most 10 minutes old — the memo) and tells a
+  // reader holding an older stamp that the copy came from a cache.
+  return [`Only categories with live listings are listed; counts are as of ${countsStamp(siteFactsReadAt(f) ?? Date.now())}. ${SITE_NAME} builds this file on every request from counts at most 10 minutes old; a copy dated earlier than that came from a cache, so fetch it again.`, '', ...rows].join('\n')
 }
 
 /**
@@ -566,13 +567,16 @@ export const LLMS_HEADERS = {
   'cache-control': 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800',
 }
 
-/** How long a CDN may keep /llms.txt or /llms-full.txt: their counts are live (memo 10 min + this + 1 min SWR ≤ 16 min old). */
-export const LLMS_LIVE_MAX_AGE_S = 300
-/** /llms.txt and /llms-full.txt carry the marketplace's live counts: never the day + week of LLMS_HEADERS (2026-12-08). */
+/**
+ * /llms.txt and /llms-full.txt carry the marketplace's live counts: never the day + week of LLMS_HEADERS (2026-12-08).
+ * ⛔ `no-cache`, NOT a short s-maxage: a cache may keep a copy but must ask this server before every use. An agent's fetcher
+ * kept a 2026-11-25 copy for two weeks (owner, 2026-12-08: "Set Cache-Control: no-cache … so middle caches revalidate").
+ * Costs no edge hit: Cloudflare never stored this file (cf-cache-status DYNAMIC); each request builds it from the
+ * site-facts memo (10 minutes), so the database sees at most one read per 10 minutes whatever the request rate.
+ */
 export const LLMS_LIVE_HEADERS = {
   'content-type': 'text/plain; charset=utf-8',
-  // stale-if-error: an origin outage serves the last copy (its stamp says when it was read) rather than nothing.
-  'cache-control': `public, max-age=0, s-maxage=${LLMS_LIVE_MAX_AGE_S}, stale-while-revalidate=60, stale-if-error=86400`,
+  'cache-control': 'no-cache',
 }
 
 /** /llms.txt itself (src/app/llms.txt/route.ts — a route module may export only its handlers, so the builders live here). */
