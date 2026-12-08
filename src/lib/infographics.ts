@@ -206,7 +206,7 @@ export function coffeeChart(list: { lots: readonly CoffeeLotLike[]; pricedAt: st
         subtitle: `Giá mỗi kg niêm yết trên ${SITE_NAME}, mỗi đường là một lô đã đổi giá. Giá người bán đưa ra, không phải giá thị trường.`,
         series, days, lo, hi, loText: money(lo, l), hiText: money(hi, l), firstDay, lastDay,
         source: `Nguồn: ${SITE_NAME}/vi/robusta-coffee-price-vietnam`,
-        alt: `Biểu đồ: giá chào bán mỗi kg của ${all.length} lô cà phê Robusta nhân xanh bán sỉ niêm yết trên ${SITE_NAME}, ${firstDay} – ${lastDay}, cập nhật ${date}.`,
+        alt: `Biểu đồ: giá chào bán mỗi kg của ${extra ? `${moving.length} trong số ${all.length}` : moving.length} lô cà phê Robusta nhân xanh bán sỉ niêm yết trên ${SITE_NAME}, ${firstDay} – ${lastDay}, cập nhật ${date}.`,
         asOf: list.pricedAt,
       }
     : {

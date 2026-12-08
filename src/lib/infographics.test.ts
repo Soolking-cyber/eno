@@ -108,6 +108,7 @@ describe('the coffee chart', () => {
     expect(c.series[11].legend).toMatch(/^12  Robusta lot 12:/)
     expect(c.more).toBe('+3 more lots on eno.vn')
     expect(c.alt).toContain('12 of 15 wholesale')
+    expect(coffeeChart(many, 'vi')!.alt).toContain('12 trong số 15 lô')
     expect(coffeeChart({ ...many, lots: many.lots.slice(0, 2) }, 'en')!.more).toBeNull()
   })
   it('drops what the face cannot draw from seller text, and clips a long name before its price', () => {
