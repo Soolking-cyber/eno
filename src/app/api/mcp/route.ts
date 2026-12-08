@@ -239,10 +239,11 @@ async function handleMessage(msg: Rpc, auth: ApiAuth | null, ip: string, surface
       // so a future change to that ordering fails here loudly rather than calling a tool with no
       // caller. ⚠️ An earlier comment here claimed the refusal happens per-message in the RPC
       // envelope; it does not, and two reviewers caught the contradiction.
-      if (!auth) return toolErr(msg.id, 'unauthorized', 'This tool needs an API key. Send it as `Authorization: Bearer eno_live_…`.')
+      // An unknown name first: -32602 whoever asks (the transport lets it through without a credential, above).
       const name = String(msg.params?.name || '')
       const tool = TOOLS_BY_NAME.get(name)
-      if (!tool) return rpcError(msg.id, -32602, `Unknown tool: ${name}`)
+      if (!tool) return rpcError(msg.id, -32602, `Unknown tool: ${name || '(no name given)'}. tools/list names every tool here.`)
+      if (!auth) return toolErr(msg.id, 'unauthorized', 'This tool needs an API key. Send it as `Authorization: Bearer eno_live_…`.')
       if (!auth.scopes.has(tool.scope)) {
         // A chat-only connection (person-only grant: sellerId '') asking for a SHOP tool: say what would fix it.
         if (!auth.sellerId && !tool.scope.startsWith('messages:')) {
@@ -467,8 +468,9 @@ export async function POST(req: NextRequest) {
   }
 
   // A credential is required to EXECUTE a shop, chat or ad tool. Discovery and the search/docs tools need none.
-  // A tool this address hides is unknown here, so it never sends anyone to sign in (handleMessage answers it).
-  const needsAuth = messages.some((m) => m && typeof m === 'object' && (m as Rpc).method === 'tools/call' && !publicTool(toolName(m)) && !surface.hidden.has(toolName(m)))
+  // A tool this address hides is unknown here, so it never sends anyone to sign in (handleMessage answers it) — nor does a
+  // name no tool has (orank's error probe, 2026-12-08): that is -32602 "Unknown tool", signed in or not, never a 401.
+  const needsAuth = messages.some((m) => m && typeof m === 'object' && (m as Rpc).method === 'tools/call' && !publicTool(toolName(m)) && !surface.hidden.has(toolName(m)) && TOOLS_BY_NAME.has(toolName(m)))
   if (needsAuth && !auth) {
     // ⚠️ The caller's id is preserved when there is exactly one message, so a client can still
     // correlate the failure — `id: null` on a single request violates JSON-RPC 2.0. codex's catch.

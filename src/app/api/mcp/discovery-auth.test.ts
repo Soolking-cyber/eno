@@ -295,6 +295,21 @@ describe('MCP execution stays closed', () => {
     expect(res.headers.get('access-control-expose-headers')).toContain('WWW-Authenticate')
   })
 
+  it('an unknown tool is -32602 "Unknown tool" without a credential too — never a sign-in 401 (orank\'s error probe, 2026-12-08)', async () => {
+    const { POST } = await import('./route')
+    const res = await POST(post({ jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name: 'no_such_tool', arguments: {} } }))
+    expect(res.status).toBe(200)
+    const body = await res.json()
+    expect(body.id).toBe(7)
+    expect(body.error.code).toBe(-32602)
+    expect(body.error.message).toMatch(/^Unknown tool: no_such_tool\. tools\/list names every tool here\.$/)
+    // No name at all is an unknown tool as well.
+    const none = await (await POST(post({ jsonrpc: '2.0', id: 8, method: 'tools/call', params: { arguments: {} } }))).json()
+    expect(none.error.code).toBe(-32602)
+    // A real shop tool still asks for a credential.
+    expect((await POST(post({ jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'list_listings', arguments: {} } }))).status).toBe(401)
+  })
+
   it('⛔ a batch mixing open and gated methods does not smuggle the gated one through', async () => {
     const { POST } = await import('./route')
     const res = await POST(post([
