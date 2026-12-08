@@ -1544,7 +1544,11 @@ describe('on a phone the applied chips lead the filter row, and the results row 
     expect(document.getElementById('results')!.className).toContain('max-sm:sr-only')
     const row = scope.parentElement!
     expect(row.firstElementChild!.contains(within(row).getByRole('combobox', { name: /View/ }))).toBe(true)
-    expect(row.firstElementChild!.nextElementSibling).toBe(scope)
+    // Once the listings and their map are in, the floated Map's host follows the circle: `max-sm:contents`, no box of its own on a phone (listings-explorer.tsx
+    // ViewChoices), so the chip is still the next thing seen. Whether the listings arrive before this look is timing: CI saw the host twice (2026-12-09).
+    let next = row.firstElementChild!.nextElementSibling as HTMLElement | null
+    if (next?.classList.contains('group/mapfloat')) { expect(next.classList.contains('max-sm:contents')).toBe(true); next = next.nextElementSibling as HTMLElement | null }
+    expect(next).toBe(scope)
     expect(scope.compareDocumentPosition(chips) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
   it('from sm: the chips stay on the result line, as before', async () => {
