@@ -80,6 +80,8 @@ export async function sendDealRequestReminders(now: Date = new Date()): Promise<
       })
       if (already) continue
       const [listing, blocked] = await Promise.all([
+        // edition-lint-allow: one listing's own state by id (a takedown, a licence hold) for a reminder about a deal on it — never
+        // rendered, and no desk thread (where a hidden storefront lives) ever holds a deal row (the deal route's desk check).
         db.listing.findUnique({ where: { id: r.listingId }, select: { complianceStatus: true, verified: true, verificationNotes: true } }),
         isBlockedBetween(r.sellerProfileId, r.buyerProfileId),
       ])
