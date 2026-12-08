@@ -76,17 +76,29 @@ const SIDE_BOX = 'w-[300px] h-[600px]'
 const LABEL_TO_BOX = 'gap-3'
 
 /**
- * A native card's height on a phone, where it is the grid's whole row and no product card beside it sets one: a product row's
- * height (globals.css guesses a phone card at 50vw + 65px), and never under 294px — the label line's 44px and a 250px box, so
- * the unit can also take Google's 300×250 display ads ("display ads allowed"), its best-paying size on a phone. From `sm` to
- * `lg` (three columns) it is the whole row as well, so it has its own height there too; from `lg` the products set it.
+ * ⛔ THE "REMOVE ADS" CAPTION LINE (owner, 2026-12-08: "on mobile apps and mobile web this button doesnt have full disclosure add a
+ * small disclosure that fits the screen"). Where the whole phrase cannot sit on the label line — an inline or side slot (300 /
+ * 336px wide) always, a feed card or row on a phone — the pill says "Remove ads" and an 18px line ABOVE the label line says
+ * what it offers ("Add eno.vn to Google favorites"); the line next to Google's box stays the label and the pill. ⛔ DECIDED BY CSS AND THE VARIANT, NEVER MEASURED: the server's Reserve draws
+ * the same line, so nothing shifts when the slot mounts. The boxes below keep their sizes: the phone heights grow by the 18px.
  */
-const NATIVE_CARD_H = 'max-sm:h-[max(294px,calc(50vw+65px))] sm:max-lg:h-[294px] lg:min-h-[294px]'
+const CAPTION_H = 'h-[18px]'
+/** Where the caption line exists: always beside a fixed box; on a phone only for the feed's card and row. */
+const CAPTION_AT: Record<Variant, string> = { inline: '', side: '', card: 'sm:hidden', row: 'sm:hidden' }
 
-/** A native row's height: the label line's 44px over a box that holds the banner it gets — 320×100 on a phone, at most 90px
- *  tall from `sm`. Exported for the list's reserved rows (listings-explorer.tsx: the next page's reserve holds the rows its ads
- *  will take, at this same height). */
-export const NATIVE_ROW_SLOT = 'h-[148px] sm:h-[136px]'
+/**
+ * A native card's height on a phone, where it is the grid's whole row and no product card beside it sets one: a product row's
+ * height (globals.css guesses a phone card at 50vw + 65px), and never under 312px — the label line's 32px, the caption's 18px
+ * and the 12px gap over a 250px box, so the unit can also take Google's 300×250 display ads ("display ads allowed"), its
+ * best-paying size on a phone. From `sm` to `lg` (three columns) it is the whole row as well, so it has its own height there
+ * too (no caption there: 44px over 250); from `lg` the products set it.
+ */
+const NATIVE_CARD_H = 'max-sm:h-[max(312px,calc(50vw+65px))] sm:max-lg:h-[294px] lg:min-h-[294px]'
+
+/** A native row's height: the label line (32px), on a phone the caption (18px), and the 12px gap over a box that holds the
+ *  banner it gets — 320×100 on a phone, at most 90px tall from `sm`. Exported for the list's reserved rows
+ *  (listings-explorer.tsx: the next page's reserve holds the rows its ads will take, at this same height). */
+export const NATIVE_ROW_SLOT = 'h-[166px] sm:h-[136px]'
 /** A native card's own height classes — exported for the grid's reserved ad card (listings-explorer.tsx: the next page's reserve
  *  holds the card it will bring as ONE placeholder of this same size, not two product cells). */
 export const NATIVE_CARD_SLOT = NATIVE_CARD_H
@@ -283,8 +295,9 @@ function HousePanel({ variant }: { variant: Variant }) {
  *   · ON THE LABEL'S LINE, AT ITS END — never a line of its own: the server's Reserve draws the same 32px line, so nothing shifts.
  *     12px off Google's box (LABEL_TO_BOX); its tap area grows 8px UPWARD only, never toward the ad. ⛔ Nothing about it points
  *     at the ad (no arrow, no motion): Google bans drawing attention to ads.
- *   · The whole phrase where the line holds it, "Remove ads" alone where it does not — MEASURED, so it holds in every language
- *     and at every width. The accessible name is always the whole phrase.
+ *   · The whole phrase where the line holds it — a feed card or row from `sm`, MEASURED there, so it holds in every language and
+ *     at every width — and elsewhere "Remove ads" over the caption line that says the rest (CAPTION_AT, 2026-12-08). The
+ *     accessible name is always the whole phrase.
  *   · ⛔ THE TAP ITSELF REMOVES NOTHING: it opens Google's one-tap confirmation, and the ads go when Google says eno.vn is in the
  *     reader's favorites (src/lib/preferred-source.ts). Google shows its own toast, so we show none.
  *   · Copy keyed `@google-ads` (src/lib/i18n/glossary.ts): "ads" also means listings on a classifieds site.
@@ -296,6 +309,10 @@ function LabelRow({ label, state, variant }: { label: string; state: State; vari
   const { tr } = useLanguage()
   const full = tr('Remove ads: add eno.vn to Google favorites', 'Tắt quảng cáo: thêm eno.vn vào mục yêu thích trên Google', 'google-ads')
   const short = tr('Remove ads', 'Tắt quảng cáo', 'google-ads')
+  // What the button offers, never a claim that it did it: the tap opens Google's confirmation, and nothing changes without a yes.
+  const caption = tr('Add eno.vn to Google favorites', 'Thêm eno.vn vào mục yêu thích trên Google', 'google-ads')
+  /** Beside a fixed box the whole phrase never fits (300 / 336px): always the short pill over the caption. */
+  const fixed = variant === 'inline' || variant === 'side'
   const offer = state !== 'pending'
   const row = useRef<HTMLDivElement | null>(null)
   const name = useRef<HTMLParagraphElement | null>(null)
@@ -303,7 +320,7 @@ function LabelRow({ label, state, variant }: { label: string; state: State; vari
   const [fits, setFits] = useState(true)
   useLayoutEffect(() => {
     const r = row.current, n = name.current, w = whole.current
-    if (!offer || !r || !n || !w) return
+    if (!offer || fixed || !r || !n || !w) return
     const measure = () => {
       const cs = getComputedStyle(r)
       const room = r.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0)
@@ -318,34 +335,48 @@ function LabelRow({ label, state, variant }: { label: string; state: State; vari
     ro.observe(r)
     ro.observe(w)
     return () => ro.disconnect()
-  }, [offer, full])
+  }, [offer, fixed, full])
   const ask = () => {
     if (isNativeContext()) void askFavoriteInApp()
     // The library is not ready yet (a slow network): the page that asks, in a new tab. This tab hears its yes (watchNoAds).
     else if (!askFavorite()) window.open(FAVORITES_PATH, '_blank', 'noopener')
   }
   return (
-    <div ref={row} className={cn('relative flex h-8 shrink-0 items-center justify-between gap-3', variant === 'inline' && 'w-[300px] sm:w-[336px]', variant === 'side' && 'w-[300px]', variant === 'card' && 'sm:px-3')}>
-      <p ref={name} data-adsense-state={state} className="shrink-0 text-t-meta leading-4 text-muted-foreground">{label}</p>
-      {offer && (
-        <>
-          <Button
-            variant="cta"
-            size="none"
-            onClick={ask}
-            aria-label={fits ? undefined : full}
-            data-remove-ads=""
-            className={cn('relative min-w-0 shrink after:absolute after:inset-x-0 after:-top-2 after:bottom-0 after:content-[\'\']', PILL)}
-          >
-            <Star className="size-3.5 shrink-0" />
-            <span className="truncate">{fits ? full : short}</span>
-          </Button>
-          {/* The whole pill, measured off-screen in the button's own type (a zero box: it never widens the page). */}
-          <span aria-hidden="true" className="pointer-events-none absolute size-0 overflow-hidden">
-            <span ref={whole} className={cn('inline-flex items-center whitespace-nowrap font-bold', PILL)}><span className="size-3.5 shrink-0" />{full}</span>
-          </span>
-        </>
-      )}
+    <div className={cn('flex shrink-0 flex-col', variant === 'inline' && 'w-[300px] sm:w-[336px]', variant === 'side' && 'w-[300px]')}>
+      {/* The caption line (CAPTION_AT): what the button offers, ABOVE the label line — the line next to Google's box stays the
+          "Advertisement" label and the pill, so nothing reads as the ad's own heading (commit gate, 2026-12-08). Its line is drawn
+          while no button shows too (the Reserve's, a pending slot), so nothing moves when one appears. aria-hidden: the button's
+          name is the whole phrase. */}
+      <p aria-hidden="true" data-remove-ads-caption="" className={cn(CAPTION_H, 'shrink-0 truncate text-right text-t-meta text-muted-foreground', CAPTION_AT[variant])}>
+        {offer ? caption : null}
+      </p>
+      <div ref={row} className={cn('relative flex h-8 shrink-0 items-center justify-between gap-3', variant === 'card' && 'sm:px-3')}>
+        <p ref={name} data-adsense-state={state} className="shrink-0 text-t-meta leading-4 text-muted-foreground">{label}</p>
+        {offer && (
+          <>
+            <Button
+              variant="cta"
+              size="none"
+              onClick={ask}
+              aria-label={full}
+              // A feed card from `sm` whose phrase did not fit (a narrow desktop in a long language): no caption line there (it is
+              // reserved by CSS, never by a measurement), so the whole phrase is the pointer's title.
+              title={fixed || fits ? undefined : full}
+              data-remove-ads=""
+              className={cn('relative min-w-0 shrink after:absolute after:inset-x-0 after:-top-2 after:bottom-0 after:content-[\'\']', PILL)}
+            >
+              <Star className="size-3.5 shrink-0" />
+              {fixed
+                ? <span className="truncate">{short}</span>
+                : <span className="truncate"><span className="sm:hidden">{short}</span><span className="max-sm:hidden">{fits ? full : short}</span></span>}
+            </Button>
+            {/* The whole pill, measured off-screen in the button's own type (a zero box: it never widens the page). */}
+            <span aria-hidden="true" className="pointer-events-none absolute size-0 overflow-hidden">
+              <span ref={whole} className={cn('inline-flex items-center whitespace-nowrap font-bold', PILL)}><span className="size-3.5 shrink-0" />{full}</span>
+            </span>
+          </>
+        )}
+      </div>
     </div>
   )
 }
@@ -394,7 +425,10 @@ function SlotInner({ variant, onLabel }: { variant: Variant; onLabel: (label: st
 function Reserve({ variant }: { variant: Variant }) {
   return (
     <>
-      <div aria-hidden="true" className="h-8 shrink-0" />
+      <div aria-hidden="true" className="flex shrink-0 flex-col">
+        <div className={cn(CAPTION_H, 'shrink-0', CAPTION_AT[variant])} />
+        <div className="h-8 shrink-0" />
+      </div>
       <div aria-hidden="true" className={FIXED_BOX[variant] ?? 'min-h-0 w-full flex-1'} />
     </>
   )

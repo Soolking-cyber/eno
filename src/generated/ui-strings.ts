@@ -258,6 +258,7 @@ export const UI_STRINGS: string[] = [
   "Add at least 1 photo",
   "Add at least 3 photos from different angles",
   "Add details to your report",
+  "Add eno.vn to Google favorites",
   "Add eno.vn to your Google favorites",
   "Add more to stand out",
   "Add my number",
