@@ -94,13 +94,13 @@ describe('/robots.txt', () => {
       '',
       // Agentmap (2026-12-08, owner "add agentmap"): back once Lighthouse 13.7 safelisted it; points at the ARD catalogue.
       'Agentmap: https://eno.vn/.well-known/ai-catalog.json',
+      // Back 2026-12-08 (owner: "add now", orank Schema Feeds), accepting PageSpeed SEO 92 until Lighthouse ships schemamap (#17617).
+      'Schemamap: https://eno.vn/schemamap.xml',
       // The Vietnamese pages first (2026-11-27, owner — for Cốc Cốc, which reads sitemaps only from here): a subset of pages.xml.
       'Sitemap: https://eno.vn/sitemaps/vi.xml',
       'Sitemap: https://eno.vn/sitemap.xml',
       // The page sitemap, named directly (2026-10-18): a crawler that reads the index need not open it.
       'Sitemap: https://eno.vn/sitemaps/pages.xml',
-      // ⛔ No `schemamap:` line since 2026-11-19 (owner: Lighthouse SEO 100): Lighthouse fails the file on any line it does
-      // not know. The Schema Map is linked from /llms.txt (src/lib/llms-txt.ts).
       '',
     ])
   })
@@ -154,7 +154,7 @@ describe('/robots.txt', () => {
     expect(body).toContain('Sitemap: https://www.eno.forum/sitemaps/vi.xml')
     expect(body).toContain('Sitemap: https://www.eno.forum/sitemap.xml')
     expect(body).toContain('Sitemap: https://www.eno.forum/sitemaps/pages.xml')
-    expect(body).not.toMatch(/^schemamap:/im)
+    expect(body).toContain('Schemamap: https://www.eno.forum/schemamap.xml')
     expect(body).toContain('Agentmap: https://www.eno.forum/.well-known/ai-catalog.json')
     expect(body).not.toContain('https://eno.vn')
   })

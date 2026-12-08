@@ -23,11 +23,11 @@ import { LIVE_FOLDERS, folderOf } from '@/lib/lang-pinned'
  * the note about /messages and /saved carrying meta-noindex, and the `Allow: /api/v1/status`
  * exception). Only the Sitemap lines vary.
  *
- * ⛔ NO `schemamap:` LINE (owner, 2026-11-19: Lighthouse SEO 100 over ora's 1-point nlweb-schema-feeds check). Lighthouse
- * fails robots.txt on any line it does not know, and this one took SEO from 100 to 92 (PageSpeed, phone and desktop,
- * 2026-11-19). The Schema Map stays at /schemamap.xml, linked from /llms.txt. Re-add the line only once Lighthouse knows
- * the directive, as it learned content-signal in 13.2. ⏳ It will: eno's PR GoogleChrome/lighthouse#17617 adding `schemamap` to the
- * safelist was merged 2026-12-07 and ships in the release after 13.7.0; add the line once PageSpeed runs that release.
+ * ⚠️ THE `Schemamap:` LINE IS BACK (owner, 2026-12-08: "add now", for orank's Schema Feeds check), KNOWING THE COST: Lighthouse
+ * 13.7.0 fails robots.txt on any line it does not know, and this one took PageSpeed SEO from 100 to 92 on 2026-11-19, when the
+ * owner chose SEO 100 instead. eno's PR GoogleChrome/lighthouse#17617 (merged 2026-12-07) puts `schemamap` in the safelist; once
+ * PageSpeed runs the release after 13.7.0, the robots.txt audit passes again with no change here. Google's own parser ignores the
+ * line, so crawling never depended on it. It points at /schemamap.xml (src/app/schemamap.xml/route.ts), also linked from /llms.txt.
  *
  * ⚠️ THREE SITEMAP LINES SINCE 2026-11-27. Two since 2026-10-18 (teacher visibility plan): /sitemap.xml (an index then; one
  * flat urlset while the site is small since 2026-11-18, src/app/sitemap.xml/build.ts), and the page sitemap it lists — which
@@ -167,6 +167,8 @@ Disallow: /
 # HTML <link rel="ai-catalog">, a DNS SVCB record, and this line. ${SITE_ORIGIN}/.well-known/ai-catalog.json stays the
 # primary mechanism; this line only points at it. A line outside any group, like Sitemap.
 Agentmap: ${SITE_ORIGIN}/.well-known/ai-catalog.json
+# NLWeb Schema Feeds (github.com/nlweb-ai/website, SCHEMA_SPEC.md): a sitemap-format list of this site's schema.org feeds.
+Schemamap: ${SITE_ORIGIN}/schemamap.xml
 # The Vietnamese pages first: every URL in this one is also in the two below.
 Sitemap: ${SITE_ORIGIN}/sitemaps/vi.xml
 Sitemap: ${SITE_ORIGIN}/sitemap.xml
