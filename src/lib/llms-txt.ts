@@ -15,7 +15,7 @@ import { AGENT_SKILLS_REPO_URL, AGENT_SKILLS_SH_URL } from '@/lib/agent-skills'
 import { RETIRED_NAV_CATEGORIES } from '@/lib/retired-categories'
 import { COMPANY, OPERATOR_REGISTERED } from '@/lib/site-legal'
 import { DISAMBIGUATING_DESCRIPTION, POSTING_IS_FREE } from '@/lib/site-identity'
-import { CITY_KEYS, CITY_NAMES, inCity, loadSiteFacts, type SiteFacts } from '@/lib/site-facts'
+import { CITY_KEYS, CITY_NAMES, inCity, loadSiteFacts, siteFactsReadAt, type SiteFacts } from '@/lib/site-facts'
 
 /** The day every new listing started being translated into every language, as an English reader writes it: "2 December 2026". */
 const EVERY_LANGUAGE_DAY = new Date(EVERY_LANGUAGE_FROM).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' })
@@ -38,8 +38,9 @@ const EVERY_LANGUAGE_DAY = new Date(EVERY_LANGUAGE_FROM).toLocaleDateString('en-
  * licensing problem.
  */
 
-// ⚠️ THE DAILY REBUILD (`export const revalidate = 86400`) IS DECLARED IN EACH ROUTE FILE that serves these builders —
-// Next reads route settings only from the route module itself (commit gate, codex + opus).
+// ⚠️ ROUTE SETTINGS ARE DECLARED IN EACH ROUTE FILE that serves these builders — Next reads them only from the route module
+// itself (commit gate, codex + opus). /llms.txt and /llms-full.txt are force-dynamic (live counts, 2026-12-08); the section
+// files keep `revalidate = 86400`.
 
 // ⚠️ SAME DERIVATION AS layout.tsx:33, deliberately. next.config.ts asserts NEXT_PUBLIC_APP_URL
 // matches the edition, so this is the one value that is guaranteed to describe THIS deployment —
@@ -300,6 +301,13 @@ function marketplaceAbout(f: SiteFacts | null): string {
   return lines.join('\n')
 }
 
+/** "2026-12-08 13:42 ICT (06:42 UTC)": Vietnam time first, the marketplace's own clock, with UTC for everyone else. */
+export function countsStamp(ms: number): string {
+  const d = new Date(ms)
+  const ict = new Date(ms + 7 * 3_600_000).toISOString()
+  return `${ict.slice(0, 10)} ${ict.slice(11, 16)} ICT (${d.toISOString().slice(11, 16)} UTC)`
+}
+
 function marketplaceCategories(f: SiteFacts | null): string {
   if (!f || !Object.keys(f.byCategory).length) {
     return `- Browse every category from the [home page](${SITE_ORIGIN}/).`
@@ -314,8 +322,12 @@ function marketplaceCategories(f: SiteFacts | null): string {
       const label = copy?.label ?? CATEGORY_BY_SLUG[slug]?.name ?? slug
       return `- [${label}](${SITE_ORIGIN}/c/${slug})${copy ? `: ${copy.blurb}` : ''} — ${fmt(n)} live ${n === 1 ? 'listing' : 'listings'}.`
     })
-  // ⚠️ DATED: this file is edge-cached for a day and may be served stale for a week after that.
-  return [`Only categories with live listings are listed; counts are as of ${new Date().toISOString().slice(0, 10)} (UTC), when this file was generated.`, '', ...rows].join('\n')
+  // ⚠️ DATED TO THE MINUTE, from when the counts were READ (site-facts.ts memo), not when this copy was built. Until 2026-12-08 the file
+  // was ISR for a day and edge-cached for a week, so an agent could read "54 jobs" days after there were 18 (owner: "all data there
+  // should reflect the marketplace actual data on that day"); it is force-dynamic now. Worst case: memo 10 min + CDN 5 + its 1 min
+  // stale-while-revalidate = 16 min, inside the "20" promised. During an origin outage a CDN may serve the last copy longer
+  // (stale-if-error), still stamped with its true read time.
+  return [`Only categories with live listings are listed; counts are as of ${countsStamp(siteFactsReadAt(f) ?? Date.now())}, read live from the marketplace; this file is rebuilt at least every 20 minutes.`, '', ...rows].join('\n')
 }
 
 /**
@@ -548,17 +560,27 @@ function marketplaceBodyStream(full = false): ReadableStream<Uint8Array> {
   })
 }
 
+/** The section files (/guides/llms.txt, /teach-in-vietnam/llms.txt): guide text only, which changes with a deploy, so a day is fine. */
 export const LLMS_HEADERS = {
   'content-type': 'text/plain; charset=utf-8',
   'cache-control': 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800',
 }
 
+/** How long a CDN may keep /llms.txt or /llms-full.txt: their counts are live (memo 10 min + this + 1 min SWR ≤ 16 min old). */
+export const LLMS_LIVE_MAX_AGE_S = 300
+/** /llms.txt and /llms-full.txt carry the marketplace's live counts: never the day + week of LLMS_HEADERS (2026-12-08). */
+export const LLMS_LIVE_HEADERS = {
+  'content-type': 'text/plain; charset=utf-8',
+  // stale-if-error: an origin outage serves the last copy (its stamp says when it was read) rather than nothing.
+  'cache-control': `public, max-age=0, s-maxage=${LLMS_LIVE_MAX_AGE_S}, stale-while-revalidate=60, stale-if-error=86400`,
+}
+
 /** /llms.txt itself (src/app/llms.txt/route.ts — a route module may export only its handlers, so the builders live here). */
 export function llmsIndexResponse() {
-  return new NextResponse(IS_SERVICES ? SERVICES_BODY : marketplaceBodyStream(), { headers: LLMS_HEADERS })
+  return new NextResponse(IS_SERVICES ? SERVICES_BODY : marketplaceBodyStream(), { headers: LLMS_LIVE_HEADERS })
 }
 
 /** /llms-full.txt: the index with every guide inline. The services body is short already, so it is the same there. */
 export function fullLlms() {
-  return new NextResponse(IS_SERVICES ? SERVICES_BODY : marketplaceBodyStream(true), { headers: LLMS_HEADERS })
+  return new NextResponse(IS_SERVICES ? SERVICES_BODY : marketplaceBodyStream(true), { headers: LLMS_LIVE_HEADERS })
 }

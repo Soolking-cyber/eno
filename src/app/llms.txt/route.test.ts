@@ -302,7 +302,35 @@ describe('/llms.txt on the marketplace', () => {
     it('claims no price on every listing, and dates its counts', async () => {
       const body = await bodyOf()
       expect(body).not.toContain('Every listing shows its asking price')
-      expect(body).toMatch(/counts are as of \d{4}-\d{2}-\d{2} \(UTC\)/)
+      expect(body).toMatch(/counts are as of \d{4}-\d{2}-\d{2} \d{2}:\d{2} ICT \(\d{2}:\d{2} UTC\), read live from the marketplace; this file is rebuilt at least every 20 minutes\./)
+    })
+  })
+
+  // Owner 2026-12-08: an agent read "54 jobs" when there were 18. The file was ISR for a day and edge-cached for a week; the
+  // first visitor after a quiet spell got the old copy. Now it is built per request and a CDN may keep it five minutes.
+  describe('live counts, never a stale day-old copy', () => {
+    it('/llms.txt and /llms-full.txt are force-dynamic, with no revalidate window', async () => {
+      const index = await import('./route')
+      const full = await import('../md/llms-full/route')
+      for (const mod of [index, full] as Record<string, unknown>[]) {
+        expect(mod.dynamic).toBe('force-dynamic')
+        expect(mod.revalidate).toBeUndefined()
+      }
+    })
+
+    it('says a CDN may keep them five minutes, never the section files\' day and week', async () => {
+      const { LLMS_LIVE_HEADERS, LLMS_HEADERS, llmsIndexResponse, fullLlms } = await load()
+      expect(LLMS_LIVE_HEADERS['cache-control']).toBe('public, max-age=0, s-maxage=300, stale-while-revalidate=60, stale-if-error=86400')
+      expect(llmsIndexResponse().headers.get('cache-control')).toBe(LLMS_LIVE_HEADERS['cache-control'])
+      expect(fullLlms().headers.get('cache-control')).toBe(LLMS_LIVE_HEADERS['cache-control'])
+      expect(LLMS_HEADERS['cache-control']).toContain('s-maxage=86400')
+    })
+
+    it('stamps the counts in Vietnam time to the minute, with UTC beside it', async () => {
+      const { countsStamp } = await load()
+      expect(countsStamp(Date.UTC(2026, 11, 8, 6, 42, 30))).toBe('2026-12-08 13:42 ICT (06:42 UTC)')
+      // Past 17:00 UTC it is already the next day in Vietnam.
+      expect(countsStamp(Date.UTC(2026, 11, 8, 17, 5))).toBe('2026-12-09 00:05 ICT (17:05 UTC)')
     })
   })
 

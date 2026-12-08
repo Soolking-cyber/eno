@@ -122,8 +122,8 @@ export function shareOf(part: number, whole: number): Share | null {
 }
 
 /**
- * ⚠️ MEMOIZED, BECAUSE ONE CALLER IS PER-REQUEST. /about and /llms.txt are ISR, but /md/home and
- * /md/index are force-dynamic and re-serve /llms.txt's bytes on every `Accept: text/markdown` hit, and
+ * ⚠️ MEMOIZED, BECAUSE SOME CALLERS ARE PER-REQUEST. /about is ISR, but /llms.txt and /llms-full.txt (2026-12-08) and
+ * /md/home and /md/index are force-dynamic, and
  * these are full-table aggregates. Ten minutes of drift in a sentence like "every rental is in Ho Chi
  * Minh City" is invisible; a database round of aggregates per agent request is not. Same shape as the
  * demand cache in src/lib/categories.ts: a failed read is never cached, and concurrent callers share
@@ -133,6 +133,8 @@ const TTL_MS = 10 * 60_000
 /** How long a caller waits for the counts before describing the site without them. */
 export const READ_BUDGET_MS = 8_000
 let memo: { at: number; facts: SiteFacts } | null = null
+/** When each facts object was read, keyed by the object itself, so a caller dates exactly the counts it holds (siteFactsReadAt). */
+const readAt = new WeakMap<SiteFacts, number>()
 let inFlight: Promise<SiteFacts> | null = null
 
 async function readFacts(): Promise<SiteFacts> {
@@ -179,6 +181,7 @@ export async function loadSiteFacts(): Promise<SiteFacts | null> {
     inFlight = readFacts()
       .then((facts) => {
         memo = { at: Date.now(), facts }
+        readAt.set(facts, memo.at)
         return facts
       })
       .finally(() => {
@@ -206,6 +209,16 @@ export async function loadSiteFacts(): Promise<SiteFacts | null> {
   } finally {
     clearTimeout(timer)
   }
+}
+
+/**
+ * When THESE facts were read (ms since epoch): the moment their read finished, or null for an object loadSiteFacts never
+ * returned. /llms.txt dates its counts with this, not with the request time — a memoized answer can be up to TTL_MS older than
+ * the request — and asks by the object, never "the latest read", so another request refreshing the memo meanwhile cannot
+ * re-date counts it did not print.
+ */
+export function siteFactsReadAt(facts: SiteFacts): number | null {
+  return readAt.get(facts) ?? null
 }
 
 /** Test hook: forget the memo. */

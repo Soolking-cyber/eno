@@ -186,6 +186,23 @@ describe('loadSiteFacts', () => {
     expect(h.calls.groupBy.length + h.calls.count.length + h.calls.category).toBe(before)
   })
 
+  it('says when the memoized counts were read, and keeps that time while it serves them (/llms.txt dates its counts by it)', async () => {
+    const { loadSiteFacts, resetSiteFactsMemo, siteFactsReadAt } = await load()
+    resetSiteFactsMemo()
+    const t0 = Date.now()
+    const facts = await loadSiteFacts()
+    expect(facts).not.toBeNull()
+    const at = siteFactsReadAt(facts!)
+    expect(at).not.toBeNull()
+    expect(at!).toBeGreaterThanOrEqual(t0)
+    // The memoized answer is the same object, dated by its own read, not by this call.
+    const again = await loadSiteFacts()
+    expect(again).toBe(facts)
+    expect(siteFactsReadAt(again!)).toBe(at)
+    // An object it never returned has no read time.
+    expect(siteFactsReadAt({ ...facts! })).toBeNull()
+  })
+
   it('answers null on failure, never throws, and does not cache the failure', async () => {
     const { loadSiteFacts, resetSiteFactsMemo } = await load()
     resetSiteFactsMemo()
