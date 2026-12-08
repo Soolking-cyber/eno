@@ -81,7 +81,7 @@ describe('the general guide library', () => {
 
   describe('one guide\'s exception (owner, 2026-12-09: the partner\'s name and the TRC), and nothing wider', () => {
     const SLUG = 'evisa-saigon-work-permit-and-trc-ho-chi-minh-city'
-    const ALLOWED = ['Evisa Saigon', '/evisasaigon', 'TRC', 'temporary residence card', 'residence card', 'thẻ tạm trú']
+    const ALLOWED = ['Evisa Saigon', '[the shop](/evisasaigon)', 'TRC', 'temporary residence card', 'residence card', 'thẻ tạm trú']
     const STILL = ['visa', 'e-visa', 'evisa.gov.vn', 'immigration', 'temporary residence', 'đăng ký tạm trú', 'residence permit', 'PayPal']
     const say = (w: string) => `Một câu có ${w} ở đây`
 
@@ -93,12 +93,17 @@ describe('the general guide library', () => {
 
     it('lets that guide name the partner, its shop address and the card, however the file spells them', () => {
       for (const w of ALLOWED) expect(bannedWordIn(say(w), SLUG), w).toBeNull()
-      for (const w of ['TRCs', 'Temporary Residence Cards', 'a TRC-holder', 'evisa-saigon', 'evisa_saigon', 'EVISA SAIGON', 'Thẻ tạm trú', 'thẻ tạm trú'.normalize('NFD'), '**TRC**', '[Evisa Saigon](https://eno.vn/evisasaigon)', 'temporary-residence-card']) {
+      for (const w of ['TRCs', 'Temporary Residence Cards', 'a TRC-holder', 'EVISA SAIGON', 'Thẻ tạm trú', 'thẻ tạm trú'.normalize('NFD'), '**TRC**', '[Evisa Saigon](/evisasaigon)', 'temporary-residence-card']) {
         expect(bannedWordIn(say(w), SLUG), w).toBeNull()
       }
       // A whole guide, as content.ts reads it, and its own address.
       expect(bannedWordIn({ slug: SLUG, h1: 'Evisa Saigon: work permit and TRC in Ho Chi Minh City', faqs: [{ q: 'What is a TRC?', a: 'A temporary residence card (thẻ tạm trú).' }], related: [] }, SLUG)).toBeNull()
       expect(bannedWordIn(SLUG, SLUG)).toBeNull()
+      // A Vietnamese twin's own address may end with the name: a slug is read as a string of its own (content.ts), never inside a sentence.
+      expect(bannedWordIn('giay-phep-lao-dong-va-the-tam-tru-evisa-saigon', SLUG)).toBeNull()
+      // Blanked, not rewritten: a phrase leaves a space, never the replace() offset a pattern without a group would hand over.
+      expect(blankException('Một câu có TRC ở đây', SLUG)).toBe('Một câu có   ở đây')
+      expect(blankException('[Evisa Saigon](/evisasaigon)', SLUG)).toBe('[ ] ')
     })
 
     it('still refuses every other banned word inside that guide, beside an allowed one too', () => {
@@ -110,6 +115,13 @@ describe('the general guide library', () => {
       expect(bannedWordIn('a residence permit card', SLUG)).toMatch(/residence permit/i)
       expect(bannedWordIn('evisa', SLUG)).toMatch(/evisa/i)
       expect(bannedWordIn('e-visa saigon', SLUG)).not.toBeNull()
+      // Narrowed on review (2026-12-09): the name never inside an address, the shop only as a link's target, and only a temporary residence card.
+      for (const w of ['[Evisa Saigon](https://evisasaigon.com)', 'see evisasaigon.com', 'https://evisa-saigon.vn', 'Evisa Saigon.com', '/evisasaigon', 'https://eno.vn/evisasaigon', 'a permanent residence card',
+        'Write to evisa-saigon@gmail.com', '[map](https://www.google.com/maps/search/?api=1&query=evisa-saigon)', '[x](https://example.com/#evisa-saigon)', 'Evisa Saigon (/evisasaigon) is open',
+        '[x](https://example.com/guide-evisa-saigon)', '[map](https://www.google.com/maps/search/?api=1&query=x-evisa-saigon)', 'https://site.com/~evisa-saigon', 'https://site.com/a,evisa_saigon/page',
+        'permanent **residence card**', 'permanent-residence card', 'permanent _residence card_', 'https://zalo.me/vn_evisa_saigon', '[x](https://example.com/hcm_evisa-saigon)',
+        'Zalo: evisa_saigon', 'Zalo: vn_evisa_saigon', 'evisa-saigon', 'evisa_saigon', '[x](evisa-saigon)', 'evisa-saigon:8080', 'evisa saigon[.]com', 'evisa saigon。vn', 'Evisa-Saigon office'])
+        expect(bannedWordIn(say(w), SLUG), w).not.toBeNull()
       for (const w of ['itinerary', 'overstay', 'border run', 'entry permit', 'exit permit', 'thị thực', 'nhập cảnh']) expect(bannedWordIn(say(w), SLUG), w).not.toBeNull()
     })
 

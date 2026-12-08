@@ -23,10 +23,16 @@ export const GUIDE_EXCEPTIONS: ReadonlyMap<string, readonly RegExp[]> = new Map(
   [
     'evisa-saigon-work-permit-and-trc-ho-chi-minh-city',
     [
-      /evisa[\s_-]*saigon/giu, // the partner's name and its shop address: Evisa Saigon, evisa-saigon, /evisasaigon
+      // ⛔ NO LOOKBEHIND in these (the marketplace build's chunk-lookbehind-guard: Safari 16.0–16.3 cannot parse one). What a phrase needs before it is its group 1,
+      // which blankException keeps; only the rest is blanked.
+      // The partner's name as two words (after the start, a space or an opening mark), never inside an address or a handle: there it follows a character of one
+      // (/ - _ = ~ , …) or is joined by - or _, so the text as written keeps "evisa" and is refused (evisasaigon.com, /guide-evisa-saigon, vn_evisa_saigon, evisa-saigon:8080).
+      /(^|[\s[(*"'“‘])evisa\s+saigon(?![\w-]*(?:[.@:。]|\[\.\])\w)/gimu,
+      /^([a-z0-9-]*?)evisa-saigon(?=[a-z0-9-]*$)/gimu, // a line that is nothing but a slug (lowercase, digits, hyphens): its own, or a Vietnamese twin's
+      /(\])\(\/evisasaigon\/?\)/giu, // its shop on eno.vn, only as a link's own target: [Evisa Saigon](/evisasaigon)
       /\bTRCs?\b/giu,
       /\btemporary\s+residence\s+cards?\b/giu,
-      /\bresidence\s+cards?\b/giu,
+      /(permanent\s+residence\s+cards?)|\bresidence\s+cards?\b/giu, // a temporary one only: "permanent residence card" is kept whole, so it is refused
       /thẻ\s+tạm\s+trú/giu, // Vietnamese for a TRC; the text is NFC by then
     ],
   ],
@@ -35,7 +41,9 @@ export const GUIDE_EXCEPTIONS: ReadonlyMap<string, readonly RegExp[]> = new Map(
 /** This text with the phrases its guide's exception allows blanked (a space each, so no two words join into a new one); any other slug's text comes back as it was. */
 export function blankException(text: string, slug?: string): string {
   const allowed = slug === undefined ? undefined : GUIDE_EXCEPTIONS.get(slug)
-  return allowed ? allowed.reduce((t, re) => t.replace(re, ' '), text.normalize('NFC')) : text
+  // Group 1, where a phrase has one, is kept: what stands before it, or a match that must stay refused (see GUIDE_EXCEPTIONS).
+  // replace() hands a pattern with no group the match's offset next, a number: only a string there is a kept group.
+  return allowed ? allowed.reduce((t, re) => t.replace(re, (...a: unknown[]) => `${typeof a[1] === 'string' ? a[1] : ''} `), text.normalize('NFC')) : text
 }
 
 /**
