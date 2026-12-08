@@ -152,7 +152,7 @@ export const VI_TWIN_FAMILIES: readonly RegExp[] = [
   /^\/hcmc-rent-index$/,
   // The four rent tools (2026-11-23, src/lib/rent-tools/registry.ts): authored in both languages. lang-pinned.test.ts
   // holds this literal equal to RENT_TOOL_SLUGS.
-  /^\/(?:rent-affordability-calculator|move-in-cost-calculator|rental-cost-comparison|vietnamese-price-converter)$/,
+  /^\/(?:rent-affordability-calculator|move-in-cost-calculator|rental-cost-comparison|vietnamese-price-converter|hcmc-rent-check)$/,
   // The tools hub and the tools eno Reach writes (2026-11-23, src/lib/tools/registry.ts): every word authored in both languages.
   new RegExp(`^/tools(?:/${SEG})?$`),
   // The wholesale green-coffee price list (owner 2026-11-30): every word authored in both languages (<Bilingual>), and the

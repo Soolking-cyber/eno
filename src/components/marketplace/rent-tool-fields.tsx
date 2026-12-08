@@ -6,6 +6,7 @@ import { fillBilingual } from '@/components/marketplace/bilingual'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Radio, RadioGroup } from '@/components/ui/radio-group'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { groupVnd, moneyLocale } from '@/lib/vnd'
 import type { Field, FieldError } from '@/lib/rent-tools/calc'
 
@@ -201,6 +202,27 @@ export function ChoiceField({ id, label, value, onChange, choices, hint }: { id:
           </Radio>
         ))}
       </RadioGroup>
+      {hint && <p id={`${id}-hint`} className="text-t-meta text-body">{hint}</p>}
+    </div>
+  )
+}
+
+/**
+ * One of many fixed answers (a district, a phone model: too many for radio chips): Base UI's select, named by a real <label>
+ * through aria-labelledby. `items` lets the trigger print the picked answer's words in the server HTML.
+ */
+export function SelectField({ id, label, value, onChange, choices, hint }: { id: string; label: string; value: string; onChange: (v: string) => void; choices: readonly { value: string; label: string }[]; hint?: string }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-1.5">
+      <Label id={`${id}-label`} htmlFor={id} className="text-sm font-bold leading-5 text-foreground">{label}</Label>
+      <Select value={value} onValueChange={(v) => onChange(String(v ?? ''))} items={choices.map((c) => ({ value: c.value, label: c.label }))}>
+        <SelectTrigger id={id} aria-labelledby={`${id}-label`} aria-describedby={hint ? `${id}-hint` : undefined} className="w-full">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {choices.map((c) => <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>)}
+        </SelectContent>
+      </Select>
       {hint && <p id={`${id}-hint`} className="text-t-meta text-body">{hint}</p>}
     </div>
   )

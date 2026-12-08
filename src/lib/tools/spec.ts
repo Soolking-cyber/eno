@@ -106,6 +106,7 @@ export const TOOL_LINKS: Readonly<Record<string, Copy>> = {
   '/move-in-cost-calculator': { en: 'Move-in cost calculator', vi: 'Tính tiền cần có khi ký hợp đồng thuê' },
   '/rental-cost-comparison': { en: 'Rental cost comparison', vi: 'So sánh chi phí thuê nhà' },
   '/vietnamese-price-converter': { en: 'Vietnamese price converter', vi: 'Đổi giá viết tắt ra số tiền' },
+  '/hcmc-rent-check': { en: 'HCMC rent check', vi: 'Kiểm tra giá thuê nhà TP.HCM' },
   '/hcmc-rent-index': { en: 'HCMC rent index: median asking rent by district', vi: 'Chỉ số giá thuê nhà TP.HCM: giá thuê trung vị theo quận' },
   '/c/rentals': { en: 'Homes for rent on eno.vn', vi: 'Nhà cho thuê trên eno.vn' },
   '/c/vehicles': { en: 'Motorbikes and cars on eno.vn', vi: 'Xe máy và ô tô trên eno.vn' },

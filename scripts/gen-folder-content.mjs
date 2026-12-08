@@ -17,7 +17,7 @@ process.chdir(ROOT)
 const I18N = 'src/content/i18n'
 const PATHS = { guides: '/guides', 'teach-in-vietnam': '/teach-in-vietnam', tools: '/tools' }
 // Where code holds a line in two languages that the UI harvest does not take (src/generated/ui-strings.ts). Legal pages have no folder copy.
-const COPY = ['src/lib/rentals-faq.ts', 'src/app/[lang]/vietnamese-price-converter', 'src/app/[lang]/move-in-cost-calculator', 'src/app/[lang]/rent-affordability-calculator', 'src/app/[lang]/rental-cost-comparison', 'src/app/[lang]/tools', 'src/app/[lang]/hcmc-rent-index', 'src/app/[lang]/robusta-coffee-price-vietnam', 'src/app/[lang]/c', 'src/app/[lang]/safety/page.tsx', 'src/components/schools', 'src/components/marketplace', 'src/lib/rent-tools', 'src/lib/tools/spec.ts', 'src/lib/partner-strip.ts', 'src/lib/i18n/place-names.ts']
+const COPY = ['src/lib/rentals-faq.ts', 'src/app/[lang]/vietnamese-price-converter', 'src/app/[lang]/move-in-cost-calculator', 'src/app/[lang]/rent-affordability-calculator', 'src/app/[lang]/rental-cost-comparison', 'src/app/[lang]/hcmc-rent-check', 'src/app/[lang]/tools', 'src/app/[lang]/hcmc-rent-index', 'src/app/[lang]/robusta-coffee-price-vietnam', 'src/app/[lang]/c', 'src/app/[lang]/safety/page.tsx', 'src/components/schools', 'src/components/marketplace', 'src/lib/rent-tools', 'src/lib/tools/spec.ts', 'src/lib/partner-strip.ts', 'src/lib/i18n/place-names.ts']
 const dirs = (d) => (existsSync(d) ? readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort() : [])
 const files = (d) => (existsSync(d) ? readdirSync(d).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort() : [])
 

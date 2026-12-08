@@ -20,6 +20,19 @@ import { RENT_TOOLS, RENT_TOOL_SLUGS, type RentToolSlug } from '@/lib/rent-tools
  */
 vi.mock('@/components/marketplace/header', () => ({ Header: () => null }))
 vi.mock('@/components/marketplace/footer', () => ({ Footer: () => null }))
+// /hcmc-rent-check reads the rent index snapshot: a fixed one here (District 7 prints 1-bedroom apartments and rooms).
+vi.mock('@/app/[lang]/hcmc-rent-index/load-rent-index', () => {
+  // Inside the factory: vi.mock is hoisted above every import, so nothing outside it may be read here.
+  const stats = (n: number, p25: number, median: number, p75: number) => ({ n, p25, median, p75, nArea: 0, medianPerM2: null })
+  const none = { n: 3, p25: null, median: null, p75: null, nArea: 0, medianPerM2: null }
+  return { loadRentIndex: async () => ({
+    known: true,
+    index: {
+      computedAt: '2026-12-08T01:00:00.000Z',
+      districts: [{ slug: 'quan-7', name: 'Quận 7', nameEn: 'District 7', partOf: null, total: 60, cells: { apartment: stats(40, 9_000_000, 12_000_000, 16_000_000), house: none, room: stats(12, 3_500_000, 4_200_000, 5_000_000) }, bands: { studio: none, br1: stats(24, 8_040_000, 10_000_000, 12_960_000), br2: none, br3plus: none } }],
+    },
+  }) }
+})
 
 type PageModule = { default: (p: { params: Promise<{ lang: string }> }) => Promise<React.ReactNode>; generateMetadata: (p: { params: Promise<{ lang: string }> }) => Promise<Metadata> }
 const pages = {} as Record<RentToolSlug, PageModule>
@@ -30,6 +43,7 @@ const load: Record<RentToolSlug, () => Promise<PageModule>> = {
   'move-in-cost-calculator': () => import('./move-in-cost-calculator/page'),
   'rental-cost-comparison': () => import('./rental-cost-comparison/page'),
   'vietnamese-price-converter': () => import('./vietnamese-price-converter/page'),
+  'hcmc-rent-check': () => import('./hcmc-rent-check/page'),
 }
 
 beforeAll(async () => {
@@ -76,8 +90,22 @@ describe('every rent tool page, in both languages', () => {
 
   it.each(CASES)('%s (%s): every control has a real <label>, and none relies on a placeholder', async (slug, lang) => {
     const { el } = await render(slug, lang)
-    const controls = [...el.querySelectorAll('input, select, textarea')]
+    // Base UI's select and radio group keep a hidden form input beside the control a person uses (aria-hidden, out of the tab order):
+    // the control itself is named through aria-labelledby (rent-tool-fields.tsx). The hidden inputs are not controls anyone meets.
+    const all = [...el.querySelectorAll('input, select, textarea')]
+    // Only Base UI's own (its generated id): a real field marked aria-hidden by mistake still needs its label.
+    for (const c of all.filter((x) => x.getAttribute('aria-hidden') === 'true')) {
+      expect(c.getAttribute('tabindex'), c.outerHTML).toBe('-1')
+      expect(c.getAttribute('id') ?? '', c.outerHTML).toMatch(/^base-ui-/)
+    }
+    const controls = all.filter((x) => x.getAttribute('aria-hidden') !== 'true')
     expect(controls.length).toBeGreaterThan(0)
+    // …and the select and radio controls those inputs stand beside are named by a real label.
+    for (const c of el.querySelectorAll('[role="combobox"], [role="radiogroup"]')) {
+      const by = c.getAttribute('aria-labelledby')
+      expect(by, c.outerHTML.slice(0, 120)).toBeTruthy()
+      expect(squash(el.querySelector(`#${by}`)?.textContent).length, by!).toBeGreaterThan(2)
+    }
     for (const c of controls) {
       const id = c.getAttribute('id')
       expect(id, c.outerHTML).toBeTruthy()
@@ -190,7 +218,7 @@ describe('every rent tool page, in both languages', () => {
   it.each(CASES)('%s (%s): money fields open the full keyboard (inputmode text), so 15tr and 500k can be typed', async (slug, lang) => {
     const { el } = await render(slug, lang)
     const MONTHS = new Set(['mi-deposit', 'mi-advance', 'rc-months'])
-    for (const i of el.querySelectorAll('input')) if (!MONTHS.has(i.id)) expect(i.getAttribute('inputmode'), i.id).toBe('text')
+    for (const i of el.querySelectorAll('input:not([aria-hidden="true"])')) if (!MONTHS.has(i.id)) expect(i.getAttribute('inputmode'), i.id).toBe('text')
     for (const i of el.querySelectorAll('input')) expect(i.getAttribute('inputmode'), i.id).not.toBe('tel')
   })
 
@@ -294,5 +322,37 @@ describe('/vietnamese-price-converter', () => {
     expect(en).toContain('Two readings: 1,500,000,000 đ if the separator groups thousands, or 1,500,000 đ if it is a decimal point')
     const vi = await exampleText('vietnamese-price-converter', 'vi')
     for (const s of ['15.000.000 đ', '1.500.000.000 đ', '15.500.000 đ', 'Có hai cách hiểu: 15.500.000 đ']) expect(vi).toContain(s)
+  })
+})
+
+describe('/hcmc-rent-check', () => {
+  it('prints the snapshot’s figures at the index’s steps, the example cell first, and only the kinds the district prints', async () => {
+    const { text } = await render('hcmc-rent-check', 'en')
+    expect(squash(text)).toContain('For a 1-bedroom apartment in District 7, the middle half of 24 listings on eno.vn ask 8,000,000 đ to 13,000,000 đ a month, and the median is 10,000,000 đ (8 December 2026)')
+    expect(squash(text)).toContain('1 bedroom')
+    expect(squash(text)).not.toContain('2 bedrooms') // printed by no district
+    const vi = squash((await render('hcmc-rent-check', 'vi')).text)
+    expect(vi).toContain('Với căn hộ 1 phòng ngủ ở Quận 7, một nửa ở giữa của 24 tin trên eno.vn chào thuê từ 8.000.000 đ đến 13.000.000 đ mỗi tháng')
+  })
+  it('a rent is below, within or above the printed range, as the listing page says it', async () => {
+    const { rentPosition } = await import('@/lib/rent-check')
+    const cell = { low: 8_000_000, median: 10_000_000, high: 13_000_000, n: 24 }
+    expect([7_999_999, 8_000_000, 13_000_000, 13_000_001].map((r) => rentPosition(cell, r))).toEqual(['below', 'within', 'within', 'above'])
+  })
+})
+
+
+describe('/hcmc-rent-check, review 1 (2026-12-08)', () => {
+  it('a kind the district does not print is said, never read against another kind’s figures', async () => {
+    vi.resetModules() // one module graph for the provider and the checker
+    const { RentChecker } = await import('./hcmc-rent-check/calculator')
+    const { LanguageProvider } = await import('@/context/language-context')
+    const data = { asOf: '2026-12-08T01:00:00.000Z', districts: [
+      { slug: 'a', en: 'A', vi: 'A', cells: { br2: { low: 15_000_000, median: 17_000_000, high: 20_000_000, n: 30 } } },
+      { slug: 'b', en: 'B', vi: 'B', cells: { studio: { low: 6_000_000, median: 7_000_000, high: 8_000_000, n: 30 } } },
+    ] }
+    const html = renderToString(<LanguageProvider initialLang="en" initialViDict={VI_OVERRIDES}><RentChecker data={data} start={{ district: 'b', kind: 'br2' }} /></LanguageProvider>)
+    expect(html).toContain('Too few listings of this kind here for a figure')
+    expect(html).not.toContain('6,000,000')
   })
 })

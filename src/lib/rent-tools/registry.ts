@@ -11,6 +11,7 @@ export const RENT_TOOL_SLUGS = [
   'move-in-cost-calculator',
   'rental-cost-comparison',
   'vietnamese-price-converter',
+  'hcmc-rent-check',
 ] as const
 
 export type RentToolSlug = (typeof RENT_TOOL_SLUGS)[number]
@@ -29,6 +30,10 @@ export const RENT_TOOLS: Record<RentToolSlug, { label: Copy; blurb: Copy }> = {
   'rental-cost-comparison': {
     label: { en: 'Rental cost comparison', vi: 'So sánh chi phí thuê nhà' },
     blurb: { en: 'Two or three homes compared over the whole lease, bills and commute included.', vi: 'So sánh hai hoặc ba căn trong suốt thời hạn thuê, tính cả phí, điện nước và đi lại.' },
+  },
+  'hcmc-rent-check': {
+    label: { en: 'HCMC rent check', vi: 'Kiểm tra giá thuê nhà TP.HCM' },
+    blurb: { en: 'How a rent compares with what similar homes in the same district ask.', vi: 'So một giá thuê với giá chào thuê của những căn tương tự trong cùng quận.' },
   },
   'vietnamese-price-converter': {
     label: { en: 'Vietnamese price converter', vi: 'Đổi giá viết tắt ra số tiền' },
