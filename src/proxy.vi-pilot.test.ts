@@ -73,9 +73,13 @@ describe('lists on (V5, locally only)', () => {
     expect((await run('/schools/awards/2026', { headers: { cookie: 'lang=vi' } })).rewrite).toBe('/vi/schools/awards/2026')
   })
 
-  it('every other /vi… and public /en… still 404 — app and form pages, listings, sellers, deeper paths', async () => {
+  it('every other /vi… still 404s, and a public /en… 308s to the path without it — app and form pages, listings, sellers, deeper paths', async () => {
     pilot.lists = ON
-    for (const p of ['/vi/vi', '/vi/en', '/en', '/en/c/furniture-appliances', '/en/c/rentals', '/vi/vi/c/furniture-appliances', '/vi/c', '/vi/c/rentals/binh-thanh/x', '/vi/dashboard', '/vi/dashboard/help', '/vi/schools/suggest', '/vi/schools/jane-doe-123/review', '/vi/help/x/y', '/vi/listings/abc', '/vi/listings/abc/edit', '/vi/sellers/x', '/vi/post', '/vi/account', '/vi/about']) {
+    // /en is not a folder (proxy.ts EN_PREFIX, 2026-12-08): it renders nothing, it redirects
+    for (const [p, to] of [['/en', '/'], ['/en/c/furniture-appliances', '/c/furniture-appliances'], ['/en/c/rentals', '/c/rentals']]) {
+      expect(await run(p, { headers: { cookie: 'lang=en' } }), p).toMatchObject({ status: 308, rewrite: null, location: `https://eno.vn${to}` })
+    }
+    for (const p of ['/vi/vi', '/vi/en', '/vi/vi/c/furniture-appliances', '/vi/c', '/vi/c/rentals/binh-thanh/x', '/vi/dashboard', '/vi/dashboard/help', '/vi/schools/suggest', '/vi/schools/jane-doe-123/review', '/vi/help/x/y', '/vi/listings/abc', '/vi/listings/abc/edit', '/vi/sellers/x', '/vi/post', '/vi/account', '/vi/about']) {
       expect((await run(p, { headers: { cookie: 'lang=en' } })).rewrite, p).toBe('/en/~/not-found')
     }
     // …and a path that merely starts with the letters is an ordinary page
