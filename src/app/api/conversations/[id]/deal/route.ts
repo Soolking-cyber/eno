@@ -151,7 +151,13 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'deal-confirm'
     // ⛔ A "NO" ON A DEAL THIS BUYER ASKED FOR IS NOT HELD AGAINST THE SELLER (plan review, 2026-12-08): the buyer said it
     // happened, the seller agreed — a later "No" is the buyer's own change of mind, so it is recorded under its own action
     // and never counted toward the seller's silent 'deal_declines' flag (three buyer accounts could otherwise flag any seller).
-    const askedByBuyer = !!(await db.dealConfirmationEvent.findFirst({ where: { conversationId: id, actorProfileId: me.id, action: 'request' }, select: { id: true } }))
+    // Only THIS confirmation counts (gate review, 2026-12-08): the buyer's latest request must be newer than the thread's latest
+    // withdraw — a seller who re-confirms alone after an undo is answered like any confirm the buyer never asked for.
+    const [lastRequest, lastWithdraw] = await Promise.all([
+      db.dealConfirmationEvent.findFirst({ where: { conversationId: id, actorProfileId: me.id, action: 'request' }, orderBy: { createdAt: 'desc' }, select: { createdAt: true } }),
+      db.dealConfirmationEvent.findFirst({ where: { conversationId: id, action: { in: ['withdraw', 'admin_withdraw'] } }, orderBy: { createdAt: 'desc' }, select: { createdAt: true } }),
+    ])
+    const askedByBuyer = !!lastRequest && (!lastWithdraw || lastRequest.createdAt > lastWithdraw.createdAt)
     try {
       await db.$transaction(async (tx) => {
         // The row's lock first, then the database's clock (dbNow's rule): the deadlines are judged after any wait.
@@ -245,6 +251,7 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'deal-confirm'
       deal: reqDeal,
       threadHasReview: reqReviewed,
       messages: { buyer: sentBy(me.id), seller: sentBy(convo.sellerProfileId) },
+      // The caller IS the buyer, and messagingGate(me.id) above already refused a suspended account.
       buyer: { createdAt: convo.buyer.createdAt, phoneVerified: reqPhone, suspended: false },
       now,
     })

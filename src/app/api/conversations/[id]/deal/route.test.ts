@@ -170,7 +170,11 @@ vi.mock('@/lib/db', () => {
       },
       create: async ({ data }: Row) => { h.events.push({ createdAt: new Date(), ...data }); return {} },
       // The decline asks whether this buyer asked for the deal themselves (a 'request' event — 2026-12-08).
-      findFirst: async ({ where }: Row) => h.events.find((e) => matches(e, where)) ?? null,
+      findFirst: async ({ where, orderBy }: Row) => {
+        const hits = h.events.filter((e) => matches(e, where))
+        if (orderBy?.createdAt === 'desc') hits.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+        return hits[0] ?? null
+      },
     },
     message: {
       groupBy: async ({ where }: Row) => {
@@ -849,5 +853,16 @@ describe('B — the buyer\'s request', () => {
     expect((await decline()).status).toBe(200)
     expect(h.events.at(-1)).toMatchObject({ action: 'declined_own_request' })
     expect(h.flags).toEqual([])
+  })
+
+  it('…but a seller who undid and then re-confirmed ALONE is answered like any confirm: the "No" is an ordinary decline', async () => {
+    await request()
+    h.events[0].createdAt = new Date(Date.now() - 5 * MIN)
+    await confirm()
+    expect((await withdraw()).status).toBe(200)
+    expect((await confirm()).status).toBe(200)
+    age()
+    expect((await decline()).status).toBe(200)
+    expect(h.events.at(-1)).toMatchObject({ action: 'declined' })
   })
 })

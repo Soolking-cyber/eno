@@ -63,7 +63,9 @@ export async function sendDealRequestReminders(now: Date = new Date()): Promise<
         updatedAt: { lte: new Date(now.getTime() - DEAL_REQUEST_REMINDER.REMIND_AFTER_HOURS * HOUR_MS), gte: new Date(now.getTime() - DEAL_REQUEST_REMINDER.GIVE_UP_DAYS * 24 * HOUR_MS) },
       },
       select: { conversationId: true, listingId: true, sellerProfileId: true, buyerProfileId: true, kind: true, updatedAt: true },
-      orderBy: { updatedAt: 'asc' },
+      // NEWEST FIRST (gate review): a request reminded on an earlier run stays in the window and is skipped only after it is
+      // read, so oldest-first would let 500 already-reminded rows starve every newer one; a daily run meets each new one first.
+      orderBy: { updatedAt: 'desc' },
       take: DEAL_REQUEST_REMINDER.MAX_PER_RUN,
     })
   } catch (e) {
