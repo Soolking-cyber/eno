@@ -30,6 +30,7 @@ import { POSTING_IS_FREE } from '@/lib/site-identity'
 import { TEACH_HUB_PATH } from '@/lib/teach-guides/hub-path'
 import { teacherSurfaceHref } from '@/lib/teachers/host'
 import { useSiteHref } from '@/components/marketplace/site-href'
+import { appPageRel } from '@/lib/noindex-app-links'
 
 /** The two app stores, in the order every "Get the app" surface lists them (src/lib/app-store-links.ts holds the URLs). */
 const STORES = [
@@ -49,7 +50,7 @@ const STORES = [
 type FooterLink = {
   label: string
   href: string
-  /** Cross-site links only — `noopener`, never nofollow. See src/lib/cross-site-links.ts. */
+  /** Cross-site links only — `noopener`, never nofollow. See src/lib/cross-site-links.ts. A link into a noindex app page gets its rel from appPageRel. */
   rel?: string
   /** eno.forum links only — routes the click through goToForum(): a plain same-tab hop that leaves the apps for the system browser. */
   forumPath?: string
@@ -765,7 +766,7 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
                             rather than being re-litigated in the footer markup. */}
                         <a
                           href={siteHref(link.href)}
-                          rel={link.rel}
+                          rel={link.rel ?? appPageRel(link.href)}
                           hrefLang={link.hrefLang}
                           onClick={link.forumPath
                             ? (e) => {

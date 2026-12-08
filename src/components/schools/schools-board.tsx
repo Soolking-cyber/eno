@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils'
 import { KIND_LABEL, SCHOOL_KINDS, isSchoolKind, type SchoolKind, areaLabel } from '@/lib/schools/constants'
 import { compareSchools, isSchoolSort, normEmployer, positivePct, type SchoolSort } from '@/lib/schools/logic'
 import type { SchoolListRow } from '@/lib/schools/queries'
+import { schoolPageIndexable } from '@/lib/schools/page-seo'
 import { SchoolLiveProvider, useSchoolLive } from './school-live'
 import { VoteControl } from './vote-control'
 import { KindLabel, PayRange, PCT_MIN_VOTES, SchoolLogo } from './school-bits'
@@ -241,7 +242,9 @@ function BoardRowItem({ row, rank }: { row: BoardRow; rank: number | null }) {
         </div>
         <p className="flex items-baseline gap-2 [grid-area:name]">
           {rank !== null && <span className="text-xs font-semibold tabular-nums text-muted-foreground">#{rank}</span>}
-          <Link href={`/schools/${row.slug}`} className="line-clamp-2 break-words text-base font-semibold text-foreground hover:underline">
+          {/* nofollow on a thin entry only: its page is noindex (page-seo.ts), and Bing flagged two of them as "important pages
+              using meta robots" because this list was a followed link to each (Webmaster Tools, 2026-12-08). Readers lose nothing. */}
+          <Link href={`/schools/${row.slug}`} rel={schoolPageIndexable(row) ? undefined : 'nofollow'} className="line-clamp-2 break-words text-base font-semibold text-foreground hover:underline">
             {row.name}
           </Link>
         </p>

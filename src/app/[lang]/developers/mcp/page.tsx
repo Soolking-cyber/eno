@@ -86,7 +86,7 @@ export default function McpServerPage() {
             </li>
             <li>
               • <strong className="text-foreground">Disconnect anytime</strong> in{' '}
-              <Link href="/dashboard/settings?tab=privacy" className="font-semibold text-accent-foreground hover:underline">Settings → Privacy → Connected apps</Link>: it
+              <Link href="/dashboard/settings?tab=privacy" rel="nofollow" className="font-semibold text-accent-foreground hover:underline">Settings → Privacy → Connected apps</Link>: it
               stops at once. It also ends by itself after 180 days or when the account is suspended — and a connection made with a shop ends,
               chat included, when the account loses that shop or stops being a business account: connect again, for chat only.
             </li>

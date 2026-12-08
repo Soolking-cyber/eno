@@ -60,6 +60,7 @@ import { COMPANY } from '@/lib/site-legal'
 import { useAuth } from '@/context/auth-context'
 import { useOpenSupportThread } from '@/components/marketplace/use-open-support-thread'
 import { SITE_NAME } from '@/lib/edition'
+import { appPageRel } from '@/lib/noindex-app-links'
 
 // The Help Center body — shared by the public /help page AND the dashboard "Help" tab.
 //
@@ -737,6 +738,7 @@ export function HelpCenter({ data, i18n, titleLevel = 'display' }: { data: HelpC
             <Link
               key={label}
               href={href}
+              rel={appPageRel(href)}
               className="group flex items-center gap-1 border-b border-border/60 py-3 text-sm font-semibold text-foreground transition-colors hover:text-accent-foreground"
             >
               <Tr text={label} />

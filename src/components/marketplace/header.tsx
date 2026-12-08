@@ -1591,6 +1591,9 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
             >
               <Link
                 href={siteHref(localizedHref('/saved', variant))}
+                // nofollow, as the bottom bar's Saved (mobile-nav.tsx): /saved is noindex, and Bing listed it as an "important
+                // page using meta robots" because this sitewide link was the one it followed (Webmaster Tools, 2026-12-08).
+                rel="nofollow"
                 prefetch={false}
                 aria-label={savedCount > 0 ? `${tr('Saved', 'Đã lưu')}, ${savedCount}` : tr('Saved', 'Đã lưu')}
                 // Hydration-gated like the Sign in link's `?next=`: the server's pathname can be the internal
@@ -1692,6 +1695,8 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
             <Button asChild variant="commerce" size="none" className="gap-1.5 font-semibold">
               <Link
                 href={siteHref(user ? '/dashboard?tab=post' : '/post')}
+                // nofollow: both targets are noindex app pages (see the Saved link above).
+                rel="nofollow"
                 prefetch={false}
                 className="px-4 py-2 text-sm inline-flex cursor-pointer"
               >

@@ -33,7 +33,7 @@ export function BlockedSellerNotice({ sellerId, kind, className }: { sellerId: s
         </p>
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-1 text-sm font-semibold">
           <Link href={localizedHref('/', lang)} className="text-accent-foreground hover:underline">{tr('Back to browsing', 'Quay lại trang chủ')}</Link>
-          <Link href="/dashboard/settings?tab=privacy" className="text-accent-foreground hover:underline">{tr('Manage blocked users', 'Quản lý người đã chặn')}</Link>
+          <Link href="/dashboard/settings?tab=privacy" rel="nofollow" className="text-accent-foreground hover:underline">{tr('Manage blocked users', 'Quản lý người đã chặn')}</Link>
         </div>
       </div>
     </div>
