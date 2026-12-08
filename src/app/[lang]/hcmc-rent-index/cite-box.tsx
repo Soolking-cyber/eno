@@ -66,7 +66,7 @@ export function CiteBox({ url, htmlSnippet, citation, english = false, chart }: 
         <h3 className="text-sm font-bold text-foreground">{tr('Link to this page (HTML)', 'Liên kết đến trang này (HTML)')}</h3>
         {copyButton('html', tr('Copy HTML', 'Sao chép HTML'))}
       </div>
-      <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-all rounded-xl bg-tint p-3 font-mono text-xs text-foreground">
+      <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-all rounded-xl bg-tint p-3 font-mono text-t-meta text-foreground">
         <code>{htmlSnippet}</code>
       </pre>
 
@@ -84,7 +84,7 @@ export function CiteBox({ url, htmlSnippet, citation, english = false, chart }: 
           </div>
           {/* A plain <img>: a live picture at its own address, never through the image optimiser. Its size is fixed (1200x630). */}
           <img src={chart.src} alt={chart.alt} width={1200} height={630} loading="lazy" decoding="async" className="mt-2 h-auto w-full rounded-xl border border-border" />
-          <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-all rounded-xl bg-tint p-3 font-mono text-xs text-foreground">
+          <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-all rounded-xl bg-tint p-3 font-mono text-t-meta text-foreground">
             <code>{chart.snippet}</code>
           </pre>
         </>
