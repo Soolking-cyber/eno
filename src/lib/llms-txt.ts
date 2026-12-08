@@ -264,7 +264,7 @@ function marketplaceWhenToUse(f: SiteFacts | null): string {
   if (goods.length) lines.push(`- Someone wants to buy ${joinWith(goods, 'or')}, new or used: listings show the asking price and the location, and the condition where the seller gives it.`)
   if (has('moving-sale')) lines.push(`- Someone is leaving Vietnam and selling up, or buying from someone who is: [Moving sales](${SITE_ORIGIN}/c/moving-sale).`)
   if (has('jobs')) lines.push(`- Someone is looking for work in Vietnam: [Jobs](${SITE_ORIGIN}/c/jobs).`)
-  lines.push(`- Someone wants to browse and talk to sellers in their own language: the interface is available in ${LANGUAGES.length} languages, chat is machine-translated, and listings are in ${LISTING_LANGS.length} of them.`)
+  lines.push(`- Someone wants to browse and talk to sellers in their own language: the interface is available in ${LANGUAGES.length} languages, chat is machine-translated, and listings posted since ${EVERY_LANGUAGE_DAY} are in all of them (older ones in ${LISTING_LANGS.length}).`)
   return [
     ...lines,
     '',

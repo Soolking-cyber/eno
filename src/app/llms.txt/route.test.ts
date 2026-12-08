@@ -336,6 +336,8 @@ describe('/llms.txt on the marketplace', () => {
       '- Languages: the interface is available in English, Vietnamese, Simplified Chinese, Traditional Chinese, Korean, Japanese, Russian, Khmer, Malay, Thai, French, Hindi, Filipino, Indonesian, Lao, German, Polish, Tamil, Spanish, Burmese, Turkish, Arabic and Hebrew.',
     )
     expect(body).toContain('The interface is available in 23 languages. Listings posted since 2 December 2026 are machine-translated into all 23, older ones into 11 of them.')
+    expect(body).toContain('chat is machine-translated, and listings posted since 2 December 2026 are in all of them (older ones in 11).')
+    expect(body).not.toContain('listings are in 11 of them')
   })
 
   it('states the operator only from the registry, and only once registered', async () => {
