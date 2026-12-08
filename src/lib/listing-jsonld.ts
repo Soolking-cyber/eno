@@ -391,12 +391,19 @@ function jobLd(l: ListingLdInput): Record<string, unknown> | null {
   const employmentType = [
     ...new Set([...types.map((t) => EMPLOYMENT_TYPE.get(t)), l.subcategorySlug === 'internship' ? 'INTERN' : undefined].filter((x): x is string => !!x)),
   ]
-  const remote = types.includes('remote') || attrValues(l.attributes, 'workMode').includes('remote') || l.subcategorySlug === 'remote-freelance'
+  // Remote by the WORK MODE the employer chose, every value of it "remote" — the row the page prints as "Remote (Vietnam)".
+  // Never a hybrid or on-site job: Google takes TELECOMMUTE for fully remote work only (review, 2026-12-08). With no work mode, a
+  // job type of "remote" or the Remote/Freelance shelf (where on-site freelance work sits too) leaves it unknown whether there is
+  // a work site at all, so the job publishes nothing rather than a guess either way.
+  const modes = attrValues(l.attributes, 'workMode')
+  if (!modes.length && (types.includes('remote') || l.subcategorySlug === 'remote-freelance')) return null
+  const remote = modes.length > 0 && modes.every((m) => m === 'remote')
   /**
    * ⛔ A REMOTE JOB IS TELECOMMUTE FOR APPLICANTS IN VIETNAM (owner, 2026-12-08: "applicants in Vietnam ok"). Google refuses a
    * TELECOMMUTE job without `applicantLocationRequirements` (Search Console on Axcela's post, 2026-12-08: "Missing field",
    * so no job box at all). eno.vn is a job board for Vietnam, so the country is the board's, stated as eno.vn's own rule —
-   * it replaces the 2026-12-06 call that left it out as a claim no employer made. The place the post gives stays beside it
+   * it replaces the 2026-12-06 call that left it out as a claim no employer made. The page says it too, as Google requires: the
+   * work mode's Remote option reads "Remote (Vietnam)" on the job page and in the posting form (taxonomy.ts). The place the post gives stays beside it
    * (Google's "a work site in Detroit, or at home"); a remote job with no place states the country alone, which Google
    * takes for a fully remote job.
    */

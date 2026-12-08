@@ -3200,6 +3200,7 @@ export const UI_STRINGS: string[] = [
   "Reload the page",
   "Reload the page to call — one of you has an older version of eno.",
   "Remote",
+  "Remote (Vietnam)",
   "Removal and refunds",
   "Remove",
   "Remove ads",

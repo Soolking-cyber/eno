@@ -1305,7 +1305,8 @@ export const TAXONOMY: CategoryDef[] = [
       ] },
       { key: 'workMode', label: 'Work mode', labelVi: 'Hình thức', kind: 'toggle', options: [
         { value: 'on-site', label: 'On-site', labelVi: 'Tại chỗ' },
-        { value: 'remote', label: 'Remote', labelVi: 'Từ xa' },
+        // "(Vietnam)": a remote job's markup states applicants in Vietnam, and Google wants the page to say it (listing-jsonld.ts jobLd).
+        { value: 'remote', label: 'Remote (Vietnam)', labelVi: 'Từ xa (Việt Nam)' },
         { value: 'hybrid', label: 'Hybrid', labelVi: 'Kết hợp' },
       ] },
       // ⚠️ OPTIONAL — IT HAS ONE OPTION. As a required facet the only way to publish a job was to

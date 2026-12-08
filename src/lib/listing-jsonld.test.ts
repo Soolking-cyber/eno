@@ -419,7 +419,7 @@ describe('an employer\'s own job → JobPosting (2026-12-06)', () => {
   })
 
   it('a remote job is TELECOMMUTE for applicants in Vietnam, beside the place the post gives (owner, 2026-12-08)', () => {
-    for (const j of [job({ attributes: { jobtype: 'parttime', workMode: 'remote' } }), job({ attributes: { jobtype: 'remote' } }), job({ subcategorySlug: 'remote-freelance', attributes: {} })]) {
+    for (const j of [job({ attributes: { jobtype: 'parttime', workMode: 'remote' } }), job({ attributes: { jobtype: 'remote', workMode: ['remote'] } })]) {
       const n = ld(j)
       expect(n.jobLocationType).toBe('TELECOMMUTE')
       expect((n.jobLocation as Node).address).toMatchObject({ addressRegion: 'Hà Nội', addressCountry: 'VN' })
@@ -427,6 +427,30 @@ describe('an employer\'s own job → JobPosting (2026-12-06)', () => {
     }
     expect(ld(job())).not.toHaveProperty('jobLocationType')
     expect(ld(job())).not.toHaveProperty('applicantLocationRequirements')
+    // A district alone or a city alone is still the work site beside it.
+    expect((ld(job({ attributes: { workMode: 'remote' }, city: null })).jobLocation as Node).address).toMatchObject({ addressCountry: 'VN' })
+    expect((ld(job({ attributes: { workMode: 'remote' }, district: null })).jobLocation as Node).address).toMatchObject({ addressRegion: 'Hà Nội' })
+  })
+
+  it('only a fully remote work mode is TELECOMMUTE; remote with no work mode is unknown and publishes nothing (review, 2026-12-08)', () => {
+    for (const j of [job({ subcategorySlug: 'remote-freelance', attributes: {} }), job({ attributes: { jobtype: 'remote' } }), job({ attributes: { jobtype: 'remote' }, district: null, city: null })]) {
+      expect(listingJsonLd(j)).toBeNull()
+    }
+    // An on-site job on the shelf with no place is the country alone, as any on-site job.
+    expect((ld(job({ subcategorySlug: 'remote-freelance', attributes: { workMode: 'on-site', jobtype: 'freelance' }, district: null, city: null })).jobLocation as Node).address)
+      .toEqual({ '@type': 'PostalAddress', addressCountry: 'VN' })
+    for (const j of [
+      job({ subcategorySlug: 'remote-freelance', attributes: { workMode: 'on-site' } }),
+      job({ attributes: { workMode: 'hybrid' } }),
+      job({ attributes: { jobtype: 'remote', workMode: 'hybrid' } }),
+      job({ attributes: { jobtype: ['remote'], workMode: 'on-site' } }),
+      job({ attributes: { workMode: ['remote', 'hybrid'] } }),
+    ]) {
+      const n = ld(j)
+      expect(n).not.toHaveProperty('jobLocationType')
+      expect(n).not.toHaveProperty('applicantLocationRequirements')
+      expect(n).toHaveProperty('jobLocation')
+    }
   })
 
   it('a remote job with no place is fully remote: the country of its applicants, no work site', () => {
