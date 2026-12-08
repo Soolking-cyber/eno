@@ -27,8 +27,8 @@ export function Connect({ mcpUrl, ucpUrl }: { mcpUrl: string; ucpUrl: string }) 
   return (
     <Tabs value={tab} onValueChange={(v) => { setTab(String(v)); setCopied(false) }} className="gap-0 overflow-hidden rounded-2xl bg-brand-deeper text-primary-foreground shadow-xl">
       <div className="flex items-center gap-3 border-b border-brand-deep px-4 py-2">
-        <span aria-hidden className="flex gap-1.5"><i className="size-2.5 rounded-full bg-brand-deep" /><i className="size-2.5 rounded-full bg-brand-deep" /><i className="size-2.5 rounded-full bg-brand-deep" /></span>
-        <TabsList variant="line" className="h-auto gap-1 bg-transparent p-0" aria-label={tr('Ways to connect', 'Cách kết nối')}>
+        <span aria-hidden className="hidden gap-1.5 sm:flex"><i className="size-2.5 rounded-full bg-brand-deep" /><i className="size-2.5 rounded-full bg-brand-deep" /><i className="size-2.5 rounded-full bg-brand-deep" /></span>
+        <TabsList variant="line" className="h-auto min-w-0 gap-1 overflow-x-auto bg-transparent p-0" aria-label={tr('Ways to connect', 'Cách kết nối')}>
           {ways.map((w) => (
             <TabsTrigger
               key={w.id}

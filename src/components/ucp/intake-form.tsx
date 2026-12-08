@@ -72,10 +72,10 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
 
   const err = (which: typeof problem, text: string) => (problem === which ? <p id={`${id}-${which}-err`} className="mt-1.5 text-t-meta text-destructive">{text}</p> : null)
   return (
-    <form id={id} onSubmit={submit} noValidate className="mx-auto w-full max-w-3xl text-left" aria-label={tr('Add your shop to eno', 'Thêm cửa hàng của bạn vào eno')}>
+    <form id={id} onSubmit={submit} noValidate className="@container mx-auto w-full max-w-3xl text-left" aria-label={tr('Add your shop to eno', 'Thêm cửa hàng của bạn vào eno')}>
       <div className="rounded-2xl border border-line-strong bg-card p-2 shadow-lg shadow-brand/10 focus-within:border-brand">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-          <label className="flex min-w-0 flex-[1.4] items-center gap-2 rounded-xl px-3 py-2.5 sm:py-1.5">
+        <div className="flex flex-col gap-2 @lg:flex-row @lg:flex-wrap @lg:items-center @3xl:flex-nowrap">
+          <label className="flex min-w-0 items-center gap-2 rounded-xl px-3 py-2.5 @lg:flex-[1.4] @lg:py-1.5">
             <Store className="size-5 shrink-0 text-ink-4" aria-hidden />
             <span className="sr-only">{tr('Your website, Facebook page or online shop link', 'Website, trang Facebook hoặc link gian hàng của bạn')}</span>
             <Input
@@ -90,8 +90,8 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
               className="min-w-0 flex-1 text-base"
             />
           </label>
-          <span aria-hidden className="hidden h-7 w-px bg-border sm:block" />
-          <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl px-3 py-2.5 sm:py-1.5">
+          <span aria-hidden className="hidden h-7 w-px bg-border @lg:block" />
+          <label className="flex min-w-0 items-center gap-2 rounded-xl px-3 py-2.5 @lg:flex-1 @lg:py-1.5">
             <span className="sr-only">{tr('Email or phone number (Zalo)', 'Email hoặc số điện thoại (Zalo)')}</span>
             <Input
               variant="unstyled"
@@ -104,7 +104,7 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
               className="min-w-0 flex-1 text-base"
             />
           </label>
-          <Button type="submit" variant="cta" size="lg" disabled={state === 'sending'} className="w-full sm:w-auto">
+          <Button type="submit" variant="cta" size="lg" disabled={state === 'sending'} className="w-full @lg:basis-full @3xl:w-auto @3xl:basis-auto">
             {state === 'sending' ? tr('Sending…', 'Đang gửi…') : tr('Import my products', 'Nhập sản phẩm của tôi')}
             <ArrowRight className="size-4" aria-hidden />
           </Button>

@@ -4,6 +4,7 @@ import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 import { folderText } from '@/lib/i18n/folder-copy'
 import { LIVE_FOLDERS, hreflangOf, languageOfSegment, type RenderLang } from '@/lib/lang-pinned'
 import { loadSiteFacts } from '@/lib/site-facts'
+import { loadAgentScores, type AgentScore } from '@/lib/ucp-scores'
 import { formatInteger, formatMoneyFull, moneyLocale } from '@/lib/vnd'
 import { apexOrigin } from '@/lib/teachers/host'
 import { ucpUrl } from '@/lib/ucp-host'
@@ -11,24 +12,34 @@ import { organizationId, pageShare } from '@/lib/site-identity'
 import { COMPANY } from '@/lib/site-legal'
 import { Button } from '@/components/ui/button'
 import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from '@/components/ui/accordion'
-import { ArrowRight, Bot, Building2, CreditCard, Languages, MessageCircle, PackageOpen, Search, Store, Truck } from '@/components/ui/icons'
+import { ArrowRight, ArrowUpRight, Check, Code, CreditCard, Phone, Sparkles, Truck } from '@/components/ui/icons'
 import { IntakeForm } from '@/components/ucp/intake-form'
-import { Plaza } from '@/components/ucp/plaza'
+import { AgentDemo } from '@/components/ucp/agent-demo'
 import { Connect } from '@/components/ucp/connect'
 import { UcpLangPicker } from '@/components/ucp/lang-picker'
 import { Render, type RenderName } from '@/components/ucp/renders'
 
 /**
- * ucp.eno.vn — "eno for business" (owner, 2026-12-09: "grand vision is to become the agentic commerce discovery layer for
- * local SMEs … sell it via landing page … in 23 languages"). The page sells the hybrid model: a shop sends its website, eno
- * imports the catalogue by hand, and every product becomes a page people read on eno.vn in 23 languages AND an offer AI
- * assistants can search (MCP, UCP, llms.txt). Served only on ucp.<base> (src/lib/ucp-host.ts; eno.vn/ucp 308s there).
+ * ucp.eno.vn — "eno for business". Owner, 2026-12-09: "become the agentic commerce discovery layer for local SMEs", then "this
+ * page need professional glow up … clearly show that we are the agentic discovery layer for Vietnamese businesses, mention
+ * manufact leaderboard, ora leaderboard, mcps, plugins … people should feel money … pricing 1% for successful sale, and free
+ * until payment is introduced". A shop sends its website, eno imports the catalogue by hand, and every product becomes a page
+ * on eno.vn in 23 languages AND an offer AI assistants search (eno's ChatGPT app, Claude connector, MCP, UCP). Served only on
+ * ucp.<base> (src/lib/ucp-host.ts; eno.vn/ucp 308s there). Pictures: path traced offline (scripts/ucp/render-pt.mjs).
  *
- * ⛔ ONLY TRUE CLAIMS. No checkout exists (buyers pay the seller directly), so payments and delivery are "Coming soon" with no
- * provider named as a partner: methods only (VietQR is the interbank QR standard, which eno's own staff checkout pilot already
- * uses; no switch, wallet or courier company is named — NAPAS was, until the 2026-12-09 gate review); no assistant is said to "recommend" or "rank" anything; live counts come from the catalogue
- * (site-facts.ts), never typed. ⛔ Vietnam's Law on Advertising art. 8: no "best", "#1", "nhất", no named competitor.
- * Structure and kind of motion follow the page the owner pointed at (siml.sh); every word, picture and line of code is eno's.
+ * ⛔ ONLY TRUE CLAIMS (plan review, 2026-12-09):
+ * - Plain benefits first, for a shop owner who sells on Facebook, Zalo and Shopee; protocols and scores lower down.
+ * - Scores are LIVE from each scorer (src/lib/ucp-scores.ts), dated and linked; never a rank (Advertising Law art. 8: no
+ *   "nhất / số một / #1").
+ * - "Where eno is live" lists only listings that exist today, by their exact names (ChatGPT app published 2026-11-29, Claude's
+ *   connectors directory since 2026-11-14, the official MCP Registry, the open-source Gemini CLI extension); nothing "in
+ *   review". Product names are their owners'; the footnote says eno is not affiliated with or endorsed by them.
+ * - No checkout exists (buyers pay the seller directly): payments and delivery are "Coming soon", methods only, no company
+ *   named (no NAPAS, no VietQR brand: "QR bank transfer").
+ * - Pricing is the PLANNED fee: 1% of each order paid through eno once payments (with licensed payment partners) launch, set
+ *   in eno's Regulations with notice. ⚠️ The Regulations (Quy chế) do not state it yet: that is the owner's / counsel's step
+ *   before any fee is charged.
+ * - The chat demo is a neutral window, labelled "Illustration" on its face.
  *
  * Copy: `tr(en, vi)` below is a local helper (English and Vietnamese written here; the 21 language folders read the
  * Translation rows scripts/gen-ui-strings.mjs harvests from these literal calls and scripts/warm-ui-haiku.ts fills).
@@ -39,6 +50,8 @@ type Params = { params: Promise<{ lang: string }> }
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL
 
 const copyIn = (code: string) => (en: string, vi: string) => (code === 'vi' ? vi : folderText(en, code))
+/** `{key}` in a translated template, filled; a machine translation that dropped the token still shows the value (appended). */
+const fill = (t: string, key: string, value: string) => (t.includes(`{${key}}`) ? t.replace(`{${key}}`, value) : `${t} ${value}`)
 
 function alternates(code: string): NonNullable<Metadata['alternates']> {
   const languages: Record<string, string> = { en: ucpUrl('en', APP_URL), 'vi-VN': ucpUrl('vi', APP_URL) }
@@ -52,27 +65,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const code = languageOfSegment(seg as RenderLang)
   await primeFolderCopy(seg)
   const tr = copyIn(code)
-  const title = tr('eno for business: your shop, ready for AI shopping in Vietnam', 'eno cho doanh nghiệp: cửa hàng của bạn, sẵn sàng cho mua sắm bằng AI')
+  const title = tr('eno for business: let ChatGPT and Claude find your products', 'eno cho doanh nghiệp: để ChatGPT và Claude tìm thấy sản phẩm của bạn')
   const description = tr(
-    'Send your website and eno imports your products for free: listed on eno.vn in 23 languages and searchable by AI assistants over MCP and UCP.',
-    'Gửi website, eno nhập sản phẩm của bạn miễn phí: đăng trên eno.vn bằng 23 ngôn ngữ và trợ lý AI tìm được qua MCP và UCP.',
+    'eno is the AI discovery layer for Vietnamese businesses. Send your website: we import your products for free, list them on eno.vn in 23 languages and make them findable by AI assistants.',
+    'eno là lớp khám phá AI cho doanh nghiệp Việt. Gửi website: chúng tôi nhập sản phẩm miễn phí, đăng trên eno.vn bằng 23 ngôn ngữ và giúp trợ lý AI tìm thấy.',
   )
   return { title: { absolute: title }, description, alternates: alternates(code), ...pageShare({ title, description, url: ucpUrl(code, APP_URL) }) }
 }
-
-// The hero's floating renders: [name, css width, side, top %, inset %, resting tilt, duration s, delay s].
-type Float = [RenderName, number, 'left' | 'right', number, number, number, number, number]
-const FLOATS: Float[] = [
-  ['phone', 78, 'left', 4, 9, -8, 6.4, 0],
-  ['coffee', 104, 'left', 33, 1, 4, 7.6, 0.8],
-  ['hat', 156, 'left', 63, 8, -6, 8.2, 1.6],
-  ['keys', 72, 'left', 80, 4, 10, 6.8, 0.4], // left of the form's edge: at 20 % it covered the consent line
-  ['lantern', 92, 'right', 2, 7, 6, 7.2, 0.3],
-  ['laptop', 128, 'right', 30, 0, -5, 8.4, 1.1],
-  ['helmet', 120, 'right', 60, 9, 4, 7.0, 0.6],
-  ['bag', 88, 'right', 79, 19, -4, 6.6, 1.9],
-]
-const PHONE_ROW: RenderName[] = ['phone', 'hat', 'lantern', 'coffee', 'scooter']
 
 export default async function UcpPage({ params }: Params) {
   const { lang: seg } = await params
@@ -80,18 +79,20 @@ export default async function UcpPage({ params }: Params) {
   await primeFolderCopy(seg)
   const tr = copyIn(code)
   const apex = apexOrigin(APP_URL) || ''
-  const facts = await loadSiteFacts()
+  const [facts, scores] = await Promise.all([loadSiteFacts(), loadAgentScores()])
   const money = moneyLocale(code)
-  const n = (v: number) => formatInteger(v, money)
   const mcpUrl = `${apex || 'https://eno.vn'}/api/mcp`
   const ucpDiscovery = `${apex || 'https://eno.vn'}/.well-known/ucp`
+  const day = (iso: string) => new Intl.DateTimeFormat(hreflangOf(code), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(iso))
+  const addShop = tr('Add my shop', 'Thêm cửa hàng')
 
   const faqs: [string, string][] = [
-    [tr('What do you need from me?', 'Tôi cần gửi gì?'), tr('Your website, Facebook page or online shop link, and an email or phone number. We import your products by hand, list them on eno.vn and show you how to edit them.', 'Website, trang Facebook hoặc link gian hàng, cùng email hoặc số điện thoại. Chúng tôi nhập sản phẩm thủ công, đăng lên eno.vn và hướng dẫn bạn cách chỉnh sửa.')],
-    [tr('Which AI assistants can find my products?', 'Trợ lý AI nào tìm được sản phẩm của tôi?'), tr('Any assistant or app that connects to an MCP server or reads a UCP catalog can search eno, for example Claude, ChatGPT with connectors, Cursor and Gemini CLI. What an assistant shows is its own choice.', 'Mọi trợ lý hoặc ứng dụng kết nối được với máy chủ MCP hoặc đọc danh mục UCP đều tìm được trên eno, ví dụ Claude, ChatGPT có connectors, Cursor và Gemini CLI. Hiển thị gì là lựa chọn của trợ lý.')],
-    [tr('Can buyers pay through eno?', 'Người mua có thanh toán qua eno được không?'), tr('Not yet. Buyers message you on eno, in their language and yours, and pay you directly. Online payment and delivery are coming.', 'Chưa. Người mua nhắn tin với bạn trên eno, mỗi bên dùng ngôn ngữ của mình, và thanh toán trực tiếp cho bạn. Thanh toán trực tuyến và giao hàng sắp có.')],
+    [tr('What do you need from me?', 'Tôi cần gửi gì?'), tr('Your website, Facebook page or online shop link, and an email or phone number. We contact you, confirm the shop is yours and import your products. You approve them before they go live.', 'Website, trang Facebook hoặc link gian hàng, cùng email hoặc số điện thoại. Chúng tôi liên hệ, xác nhận cửa hàng là của bạn rồi nhập sản phẩm. Bạn duyệt trước khi tin được đăng.')],
+    [tr('Do I have to stop selling on Facebook or Shopee?', 'Tôi có phải ngừng bán trên Facebook hay Shopee không?'), tr('No. eno is one more channel. Keep your shop, your page and your marketplaces exactly as they are.', 'Không. eno là thêm một kênh. Cửa hàng, trang và các sàn của bạn vẫn giữ nguyên.')],
+    [tr('Which AI assistants can find my products?', 'Trợ lý AI nào tìm được sản phẩm của tôi?'), tr('eno has a published app in ChatGPT and is listed in Claude’s connectors directory. Any app that connects to an MCP server or reads a UCP catalog can search eno too, such as Cursor and Gemini CLI. What an assistant shows is its own choice.', 'eno có ứng dụng đã xuất bản trên ChatGPT và có trong danh mục connectors của Claude. Mọi ứng dụng kết nối được với máy chủ MCP hoặc đọc danh mục UCP cũng tìm được trên eno, như Cursor và Gemini CLI. Hiển thị gì là lựa chọn của trợ lý.')],
+    [tr('Can buyers pay through eno?', 'Người mua có thanh toán qua eno được không?'), tr('Not yet. Buyers message you on eno, in their language and yours, and pay you directly. Payments through eno, with licensed payment partners, and delivery are coming.', 'Chưa. Người mua nhắn tin với bạn trên eno, mỗi bên dùng ngôn ngữ của mình, và thanh toán trực tiếp cho bạn. Thanh toán qua eno, cùng đối tác thanh toán được cấp phép, và giao hàng sắp ra mắt.')],
+    [tr('What does it cost?', 'Chi phí bao nhiêu?'), tr('Nothing today: import, listings, translation, AI discovery and chat are free. When payments through eno launch, the planned fee is 1% of each order paid through eno. It will be set in eno’s Regulations, with notice before it applies. Orders paid to you directly stay free.', 'Hiện tại không mất phí: nhập sản phẩm, đăng tin, dịch, hiển thị với AI và nhắn tin đều miễn phí. Khi thanh toán qua eno ra mắt, mức phí dự kiến là 1% trên mỗi đơn thanh toán qua eno. Mức phí sẽ được quy định trong Quy chế của eno và thông báo trước khi áp dụng. Đơn người mua trả trực tiếp cho bạn vẫn miễn phí.')],
     [tr('Who controls my listings?', 'Ai quản lý tin đăng của tôi?'), tr('You do. You can edit, pause or remove any listing at any time from your eno account.', 'Bạn. Bạn có thể sửa, tạm ẩn hoặc xoá bất kỳ tin nào, bất cứ lúc nào, trong tài khoản eno.')],
-    [tr('What does it cost?', 'Chi phí bao nhiêu?'), tr('Listing, import, translation and chat are free.', 'Đăng tin, nhập sản phẩm, dịch và nhắn tin đều miễn phí.')],
   ]
 
   const jsonLd = [
@@ -107,7 +108,7 @@ export default async function UcpPage({ params }: Params) {
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: tr('Product import and AI discovery for shops in Vietnam', 'Nhập sản phẩm và hiển thị với AI cho cửa hàng tại Việt Nam'),
+      name: tr('Product import and AI discovery for businesses in Vietnam', 'Nhập sản phẩm và hiển thị với AI cho doanh nghiệp tại Việt Nam'),
       serviceType: 'Online marketplace listing',
       areaServed: { '@type': 'Country', name: 'Vietnam' },
       provider: { '@id': organizationId(apex || 'https://eno.vn') },
@@ -120,10 +121,14 @@ export default async function UcpPage({ params }: Params) {
     },
   ]
 
-  const nav: [string, string][] = [['#how', tr('How it works', 'Cách hoạt động')], ['#developers', tr('For AI apps', 'Cho ứng dụng AI')], ['#pricing', tr('Pricing', 'Chi phí')], ['#faq', tr('FAQ', 'Hỏi đáp')]]
-  const copyright = ['©', new Date().getFullYear(), LEGAL_NAME].join(' ')
-  const H2 = 'ucp-h2 font-bold text-ink'
+  const nav: [string, string][] = [['#how', tr('How it works', 'Cách hoạt động')], ['#ai', tr('For AI apps', 'Cho ứng dụng AI')], ['#pricing', tr('Pricing', 'Chi phí')], ['#faq', tr('FAQ', 'Hỏi đáp')]]
+  const H2 = 'ucp-h2 font-bold'
   const EYEBROW = 'text-sm font-bold text-brand'
+  const call = PHONE ? (
+    <a href={`tel:${PHONE.tel}`} className="inline-flex items-center gap-1.5 font-bold underline-offset-4 hover:underline">
+      <Phone className="size-4" aria-hidden />{PHONE.shown}
+    </a>
+  ) : null
 
   return (
     <div className="ucp-page flex min-h-page flex-col bg-background text-ink">
@@ -131,311 +136,310 @@ export default async function UcpPage({ params }: Params) {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(node).replace(/</g, '\\u003c') }} />
       ))}
 
-      <header className="sticky top-0 z-40 border-b border-border bg-background">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
-          <a href={apex || '/'} className="flex items-baseline gap-1.5 text-ink" aria-label={tr('eno.vn home', 'Trang chủ eno.vn')}>
-            <span className="text-t-h2 font-bold text-brand">eno</span>
-            <span className="text-sm font-bold">{tr('for business', 'cho doanh nghiệp')}</span>
+      <header className="ucp-header sticky top-0 z-40 text-primary-foreground">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
+          <a href={apex || '/'} className="flex items-baseline gap-1.5" aria-label={tr('eno.vn home', 'Trang chủ eno.vn')}>
+            <span className="text-t-h2 font-bold">eno</span>
+            <span className="ucp-muted text-sm font-bold">{tr('for business', 'cho doanh nghiệp')}</span>
           </a>
           <nav className="ml-6 hidden items-center gap-1 md:flex" aria-label={tr('Sections', 'Các phần')}>
-            {nav.map(([href, label]) => <a key={href} href={href} className="rounded-full px-3 py-2 text-sm text-body hover:bg-muted hover:text-ink">{label}</a>)}
+            {nav.map(([href, label]) => <a key={href} href={href} className="ucp-muted rounded-full px-3 py-2 text-sm hover:bg-primary-foreground/10 hover:text-primary-foreground">{label}</a>)}
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <UcpLangPicker />
-            <Button asChild variant="cta" size="sm" className="hidden sm:inline-flex"><a href="#start">{tr('Add my shop', 'Thêm cửa hàng')}</a></Button>
+            <UcpLangPicker tone="dark" />
+            <Button asChild variant="cta" size="sm" className="hidden sm:inline-flex"><a href="#start">{addShop}</a></Button>
           </div>
         </div>
       </header>
 
       <main id="main" tabIndex={-1} className="flex-1">
         {/* ── Hero ─────────────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-gradient-to-b from-brand-50 to-background" aria-hidden />
-          <div className="relative mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 sm:pt-16 lg:pt-24 lg:pb-24">
-            <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>
-              {FLOATS.map(([name, w, side, top, inset, r, d, delay]) => (
-                <div key={name} className="ucp-float absolute" style={{ [side]: `${inset}%`, top: `${top}%`, width: w, ['--r' as string]: `${r}deg`, ['--d' as string]: `${d}s`, ['--delay' as string]: `-${delay}s` }}>
-                  <Render name={name} cssWidth={`${w}px`} />
-                </div>
-              ))}
-            </div>
-            <div className="mb-6 flex items-end justify-center gap-3 lg:hidden" aria-hidden>
-              {PHONE_ROW.map((name, i) => (
-                <div key={name} className="ucp-float w-14 sm:w-16" style={{ ['--d' as string]: `${6.5 + i * 0.6}s`, ['--delay' as string]: `-${i * 0.7}s`, ['--r' as string]: `${i % 2 ? 5 : -5}deg` }}>
-                  <Render name={name} cssWidth="64px" />
-                </div>
-              ))}
-            </div>
-            <div className="relative mx-auto max-w-3xl text-center">
-              <p className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-t-meta text-body">
-                <span className="size-2 rounded-full bg-success" aria-hidden />
-                {tr('eno for business · Vietnam', 'eno cho doanh nghiệp · Việt Nam')}
-              </p>
-              <h1 className="h-display ucp-hero-title text-ink">
-                {heroTitle(tr('Your shop, ready for {ai} shopping', 'Cửa hàng của bạn, sẵn sàng cho mua sắm bằng {ai}'), tr('AI', 'AI'))}
-              </h1>
-              <p className="ucp-lead mx-auto mt-5 max-w-2xl text-body">
-                {tr('Send us your website. We import your products for free, list them on eno.vn for buyers in 23 languages, and make them searchable by AI assistants.', 'Gửi website cho chúng tôi. Chúng tôi nhập sản phẩm miễn phí, đăng trên eno.vn cho người mua bằng 23 ngôn ngữ, và để trợ lý AI tìm được.')}
-              </p>
-              <div className="mt-8"><IntakeForm privacyHref={`${apex}/privacy`} /></div>
-              <p className="mt-4 text-t-meta text-ink-4">{tr('Free. No card. We import by hand, so it works for any shop.', 'Miễn phí. Không cần thẻ. Chúng tôi nhập thủ công, phù hợp với mọi cửa hàng.')}</p>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Live strip ───────────────────────────────────────────────────── */}
-        <section className="border-y border-border bg-tint" aria-label={tr('eno today', 'eno hôm nay')}>
-          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-4 sm:px-6 md:grid-cols-4">
-            {[
-              facts ? [n(facts.live), tr('live listings on eno.vn', 'tin đang hiển thị trên eno.vn')] : null,
-              ['23', tr('languages, with translated chat', 'ngôn ngữ, có dịch tin nhắn')],
-              ['MCP', tr('server for AI assistants', 'máy chủ cho trợ lý AI')],
-              ['UCP', tr('catalog for AI shopping agents', 'danh mục cho tác tử mua sắm AI')],
-            ].filter((x): x is string[] => x !== null).map(([big, small]) => (
-              <div key={big} className="px-2 py-6 text-center">
-                <dt className="sr-only">{small}</dt>
-                <dd className="text-t-figure text-ink">{big}</dd>
-                <dd className="mt-1 text-t-meta text-body" aria-hidden>{small}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        {/* ── Two doors ────────────────────────────────────────────────────── */}
-        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28" id="how">
-          <p className={EYEBROW}>{tr('One catalogue, two ways in', 'Một danh mục, hai lối vào')}</p>
-          <h2 className={`${H2} mt-3 max-w-3xl`}>{tr('A marketplace people use, and a layer AI can read', 'Một sàn người dùng, và một lớp dữ liệu AI đọc được')}</h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            <div className="ucp-rise flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-8">
-              <span className="flex size-11 items-center justify-center rounded-full bg-brand-50 text-brand"><Store className="size-5" /></span>
-              <h3 className="mt-5 text-t-h3 text-ink">{tr('For shops in Vietnam', 'Cho cửa hàng tại Việt Nam')}</h3>
-              <p className="mt-2 text-base text-body">{tr('Send your website or Facebook page. We import your catalogue, translate it into 23 languages and put it where buyers and AI assistants both look.', 'Gửi website hoặc trang Facebook. Chúng tôi nhập danh mục, dịch sang 23 ngôn ngữ và đặt sản phẩm ở nơi cả người mua lẫn trợ lý AI cùng tìm.')}</p>
-              <div className="mt-6"><Button asChild variant="cta"><a href="#start">{tr('Add my shop', 'Thêm cửa hàng')}<ArrowRight className="size-4" /></a></Button></div>
-            </div>
-            <div className="ucp-rise flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-8">
-              <span className="flex size-11 items-center justify-center rounded-full bg-brand-50 text-brand"><Bot className="size-5" /></span>
-              <h3 className="mt-5 text-t-h3 text-ink">{tr('For AI apps and developers', 'Cho ứng dụng AI và lập trình viên')}</h3>
-              <p className="mt-2 text-base text-body">{tr('Search live listings from local sellers in Vietnam over MCP or UCP: prices in đồng, places, photos and the seller’s own words.', 'Tìm tin đăng thật từ người bán tại Việt Nam qua MCP hoặc UCP: giá bằng đồng, địa điểm, ảnh và lời mô tả của chính người bán.')}</p>
-              <div className="mt-6"><Button asChild variant="outline"><a href={`${apex}/developers`}>{tr('Read the docs', 'Xem tài liệu')}<ArrowRight className="size-4" /></a></Button></div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Plaza ────────────────────────────────────────────────────────── */}
-        <section className="bg-tint">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
-            <p className={EYEBROW}>{tr('How buyers find you', 'Người mua tìm thấy bạn thế nào')}</p>
-            <h2 className={`${H2} mt-3 max-w-3xl`}>{tr('Someone asks. A local shop answers.', 'Có người hỏi. Một cửa hàng địa phương trả lời.')}</h2>
-            <p className="ucp-lead mt-4 max-w-2xl text-body">{tr('People ask assistants for things in Vietnam every day. An assistant connected to eno searches real listings and sends the buyer to the seller.', 'Mỗi ngày, mọi người hỏi trợ lý AI về hàng hoá và dịch vụ ở Việt Nam. Trợ lý kết nối với eno tìm trong tin đăng thật và đưa người mua đến người bán.')}</p>
-            <div className="mt-12"><Plaza apex={apex} /></div>
-          </div>
-        </section>
-
-        {/* ── Connect (developers) ─────────────────────────────────────────── */}
-        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28" id="developers">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
+        <section className="ucp-dark ucp-glow relative -mt-16 overflow-hidden pt-16">
+          <div className="ucp-grid pointer-events-none absolute inset-0" aria-hidden />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:pt-20 lg:pb-24">
             <div>
-              <p className={EYEBROW}>{tr('For AI apps', 'Cho ứng dụng AI')}</p>
-              <h2 className={`${H2} mt-3`}>{tr('Add Vietnam’s local shops to your agent in one line', 'Thêm cửa hàng địa phương Việt Nam vào tác tử AI chỉ với một dòng')}</h2>
-              <p className="ucp-lead mt-4 text-body">{tr('eno’s MCP server is listed in the MCP Registry as vn.eno/commerce, and its UCP catalog is published at /.well-known/ucp. No key is needed to search.', 'Máy chủ MCP của eno có trong MCP Registry với tên vn.eno/commerce, danh mục UCP được công bố tại /.well-known/ucp. Tìm kiếm không cần khoá.')}</p>
-              <ul className="mt-6 space-y-2.5 text-base text-ink">
-                {[tr('Search and look up listings by place, price and category', 'Tìm và tra cứu tin theo địa điểm, giá và danh mục'), tr('Prices in đồng, places and photos, with a link to each listing', 'Giá bằng đồng, địa điểm và ảnh, kèm link đến từng tin đăng'), tr('Every result links the seller’s page, where buyers message the seller', 'Mỗi kết quả dẫn đến trang người bán, nơi người mua nhắn tin cho người bán')].map((t) => (
-                  <li key={t} className="flex gap-2.5"><Search className="mt-1 size-4 shrink-0 text-brand" aria-hidden />{t}</li>
-                ))}
-              </ul>
+              <p className="ucp-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-t-meta">
+                <Sparkles className="size-3.5 text-brand-light" aria-hidden />
+                {tr('Agentic commerce for Vietnamese businesses', 'Thương mại AI cho doanh nghiệp Việt')}
+              </p>
+              <h1 className="h-display ucp-hero-title mt-6">
+                {highlight(tr('Let {ai} find your products', 'Để {ai} tìm thấy sản phẩm của bạn'), tr('ChatGPT and Claude', 'ChatGPT và Claude'))}
+              </h1>
+              <p className="ucp-lead ucp-muted mt-6 max-w-xl">
+                {tr('eno is the AI discovery layer for Vietnamese businesses. Send us your website: we import your products for free, list them on eno.vn in 23 languages and make them findable by AI assistants.', 'eno là lớp khám phá AI cho doanh nghiệp Việt. Gửi website cho chúng tôi: chúng tôi nhập sản phẩm miễn phí, đăng trên eno.vn bằng 23 ngôn ngữ và giúp trợ lý AI tìm thấy.')}
+              </p>
+              <div className="mt-8 max-w-2xl rounded-3xl bg-card p-3 text-ink shadow-2xl sm:p-4">
+                <IntakeForm privacyHref={`${apex}/privacy`} />
+              </div>
+              <p className="ucp-muted mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+                {call ? <>{tr('Free. No card. Prefer to talk? Call', 'Miễn phí. Không cần thẻ. Muốn trao đổi trực tiếp? Gọi')} {call}</> : tr('Free. No card.', 'Miễn phí. Không cần thẻ.')}
+              </p>
+              <p className="ucp-faint mt-2 text-t-meta">{tr('Keep selling on Facebook, Zalo and Shopee. eno adds a channel and replaces none.', 'Vẫn bán trên Facebook, Zalo và Shopee. eno thêm một kênh, không thay thế kênh nào.')}</p>
+            </div>
+            <div className="ucp-drift mx-auto w-full max-w-md lg:max-w-none" aria-hidden>
+              <Render name="layer" cssWidth="(min-width: 1024px) 600px, 90vw" priority />
+            </div>
+          </div>
+
+          {/* ── Proof: live scores, live counts, where eno is listed ───────── */}
+          <div className="relative mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-20" id="proof">
+            <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <Score s={scores.ora} label={tr('ORA agent-readiness', 'Điểm sẵn sàng cho AI của ORA')} note={`${scores.ora.grade ? `${scores.ora.grade} · ` : ''}${fill(tr('checked {date}', 'kiểm tra {date}'), 'date', day(scores.ora.checkedAt))}`} />
+              <Score s={scores.manufact} label={tr('Manufact MCP quality', 'Chất lượng MCP theo Manufact')} note={fill(tr('checked {date}', 'kiểm tra {date}'), 'date', day(scores.manufact.checkedAt))} />
+              {facts ? <Fact big={formatInteger(facts.live, money)} label={tr('live listings on eno.vn', 'tin đang hiển thị trên eno.vn')} /> : null}
+              <Fact big={LANG_COUNT} label={tr('languages, with translated chat', 'ngôn ngữ, có dịch tin nhắn')} />
+            </dl>
+            <div className="mt-8 flex flex-wrap items-center gap-2.5">
+              <span className="ucp-faint mr-1 text-sm">{tr('Where eno is live', 'eno đang có mặt')}</span>
+              {[
+                [LIVE[0], tr('app, published', 'ứng dụng đã xuất bản')],
+                [LIVE[1], tr('connectors directory', 'danh mục connectors')],
+                [LIVE[2], REGISTRY_NAME],
+                [LIVE[3], tr('open-source extension', 'tiện ích mã nguồn mở')],
+              ].map(([name, what]) => (
+                <span key={name} className="ucp-glass inline-flex items-center gap-2 rounded-full py-1.5 pr-3.5 pl-2 text-sm">
+                  <span className="flex size-5 items-center justify-center rounded-full bg-success text-success-foreground"><Check className="size-3" aria-hidden /></span>
+                  <span className="font-bold">{name}</span>
+                  <span className="ucp-muted">{what}</span>
+                </span>
+              ))}
+            </div>
+            <p className="ucp-faint mt-4 max-w-3xl text-t-meta">{tr('Scores from each scorer’s public page. Product names belong to their owners; eno is not affiliated with or endorsed by them.', 'Điểm lấy từ trang công khai của từng đơn vị chấm. Tên sản phẩm thuộc về chủ sở hữu; eno không liên kết hay được họ bảo trợ.')}</p>
+          </div>
+        </section>
+
+        {/* ── How it works ─────────────────────────────────────────────────── */}
+        <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28" id="how">
+          <p className={`${EYEBROW} text-center`}>{tr('How it works', 'Cách hoạt động')}</p>
+          <h2 className={`${H2} mx-auto mt-3 max-w-3xl text-center text-ink`}>{tr('You send a link. eno does the rest.', 'Bạn gửi một đường link. eno lo phần còn lại.')}</h2>
+          <div className="relative mt-14">
+            <div className="ucp-flow-line absolute top-24 right-[16%] left-[16%] hidden h-0.5 rounded-full md:block" aria-hidden />
+            <ol className="relative grid gap-10 md:grid-cols-3 md:gap-6">
+              {([
+                ['flow-shop', tr('Send your shop', 'Gửi cửa hàng của bạn'), tr('A website, a Facebook page, or a Shopee or Lazada shop. Or call us.', 'Website, trang Facebook, hoặc gian hàng Shopee, Lazada. Hoặc gọi cho chúng tôi.')],
+                ['flow-layer', tr('We build your AI-ready catalogue', 'Chúng tôi dựng danh mục sẵn sàng cho AI'), tr('We import your products by hand, translate them into 23 languages and structure them for AI. You approve before anything goes live.', 'Chúng tôi nhập sản phẩm thủ công, dịch sang 23 ngôn ngữ và chuẩn hoá cho AI. Bạn duyệt trước khi tin được đăng.')],
+                ['flow-agents', tr('Buyers and AI find you', 'Người mua và AI tìm thấy bạn'), tr('People ask ChatGPT, Claude and other assistants. Assistants that use eno search your products, and buyers message you directly.', 'Mọi người hỏi ChatGPT, Claude và các trợ lý khác. Trợ lý dùng eno tìm trong sản phẩm của bạn, người mua nhắn tin trực tiếp cho bạn.')],
+              ] as [RenderName, string, string][]).map(([pic, title, body], i) => (
+                <li key={pic} className="ucp-rise flex flex-col items-center text-center">
+                  <div className="flex h-48 w-56 items-center justify-center" aria-hidden><Render name={pic} cssWidth="224px" fit className="block size-full" /></div>
+                  <span className="mt-4 flex size-8 items-center justify-center rounded-full bg-brand text-sm font-bold text-primary-foreground">{i + 1}</span>
+                  <h3 className="mt-3 text-t-h3 text-ink">{title}</h3>
+                  <p className="mt-2 max-w-xs text-base text-body">{body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ── Demo ─────────────────────────────────────────────────────────── */}
+        <section className="bg-tint">
+          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+            <p className={EYEBROW}>{tr('See it work', 'Xem cách hoạt động')}</p>
+            <h2 className={`${H2} mt-3 max-w-3xl text-ink`}>{tr('Someone asks. Your shop answers.', 'Có người hỏi. Cửa hàng của bạn trả lời.')}</h2>
+            <p className="ucp-lead mt-4 max-w-2xl text-body">{tr('Every day people ask AI assistants for things in Vietnam. An assistant connected to eno searches real listings and sends the buyer to the seller.', 'Mỗi ngày mọi người hỏi trợ lý AI về hàng hoá và dịch vụ ở Việt Nam. Trợ lý kết nối với eno tìm trong tin đăng thật và đưa người mua đến người bán.')}</p>
+            <div className="mt-12"><AgentDemo apex={apex} /></div>
+          </div>
+        </section>
+
+        {/* ── For AI apps ──────────────────────────────────────────────────── */}
+        <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28" id="ai">
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <div>
+              <p className={EYEBROW}>{tr('For AI apps and developers', 'Cho ứng dụng AI và lập trình viên')}</p>
+              <h2 className={`${H2} mt-3 text-ink`}>{tr('Vietnam’s local shops, one line away', 'Cửa hàng địa phương Việt Nam, chỉ cách một dòng lệnh')}</h2>
+              <p className="ucp-lead mt-4 text-body">{tr('An open MCP server and a UCP catalog, live today. Search needs no key; selling tools sign in with OAuth.', 'Máy chủ MCP mở và danh mục UCP, đang hoạt động. Tìm kiếm không cần khoá; công cụ bán hàng đăng nhập bằng OAuth.')}</p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {STANDARDS.map((s) => <span key={s} className="rounded-full border border-border bg-card px-3 py-1.5 font-mono text-t-meta text-ink">{s}</span>)}
+              </div>
+              <p className="mt-6 text-sm text-body">{fill(tr('Works with any MCP client, such as {apps}.', 'Dùng được với mọi ứng dụng MCP, như {apps}.'), 'apps', CLIENTS.join(', '))}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button asChild variant="outline"><a href={`${apex}/developers`}><Code className="size-4" />{tr('Read the docs', 'Xem tài liệu')}</a></Button>
+                <Button asChild variant="ghost"><a href={scores.manufact.href} target="_blank" rel="noopener">{tr('Manufact report', 'Báo cáo Manufact')}<ArrowUpRight className="size-4" /></a></Button>
+              </div>
             </div>
             <Connect mcpUrl={mcpUrl} ucpUrl={ucpDiscovery} />
           </div>
-          <div className="ucp-marquee mt-14">
-            <div className="ucp-marquee-track gap-3" aria-hidden>
-              {[...WORKS_WITH, ...WORKS_WITH].map((name, i) => (
-                <span key={i} className="rounded-full border border-border bg-card px-4 py-2 text-sm font-bold whitespace-nowrap text-body">{name}</span>
-              ))}
-            </div>
-            <p className="sr-only">{tr('Works with assistants that speak MCP or UCP', 'Dùng được với trợ lý hỗ trợ MCP hoặc UCP')}: {WORKS_WITH.join(', ')}</p>
-          </div>
         </section>
 
-        {/* ── What a shop gets ─────────────────────────────────────────────── */}
+        {/* ── Payments and delivery ────────────────────────────────────────── */}
         <section className="bg-tint">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
-            <p className={EYEBROW}>{tr('What your shop gets', 'Cửa hàng của bạn nhận được gì')}</p>
-            <h2 className={`${H2} mt-3 max-w-3xl`}>{tr('Everything from catalogue to conversation', 'Từ danh mục sản phẩm đến cuộc trò chuyện')}</h2>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <Bento icon={<PackageOpen className="size-5" />} title={tr('Import by hand', 'Nhập sản phẩm thủ công')} body={tr('Website, Facebook page, Shopee or Lazada: we copy your products, photos and prices into eno.', 'Website, trang Facebook, Shopee hay Lazada: chúng tôi đưa sản phẩm, ảnh và giá của bạn vào eno.')}>
-                <MiniImport tr={tr} price={(v) => formatMoneyFull(v, '₫', money)} />
-              </Bento>
-              <Bento icon={<Search className="size-5" />} title={tr('Found by people and AI', 'Người và AI đều tìm thấy')} body={tr('Each product gets a page on eno.vn, structured data for search engines and an offer AI assistants can query.', 'Mỗi sản phẩm có một trang trên eno.vn, dữ liệu có cấu trúc cho công cụ tìm kiếm và thông tin trợ lý AI truy vấn được.')}>
-                <MiniSearch tr={tr} />
-              </Bento>
-              <Bento icon={<Languages className="size-5" />} title={tr('23 languages', '23 ngôn ngữ')} body={tr('Your listings read in Korean, Chinese, Japanese, Russian, English and 18 more languages.', 'Tin của bạn hiển thị bằng tiếng Hàn, Trung, Nhật, Nga, Anh và 18 ngôn ngữ khác.')}>
-                <div className="flex flex-wrap gap-1.5" aria-hidden>{['Tiếng Việt', 'English', '한국어', '简体中文', '日本語', 'Русский', 'Français', 'ไทย'].map((l) => <span key={l} className="rounded-full bg-tint px-2.5 py-1 text-t-meta text-ink">{l}</span>)}</div>
-              </Bento>
-              <Bento icon={<MessageCircle className="size-5" />} title={tr('Translated chat', 'Nhắn tin có dịch')} body={tr('A buyer writes in their language, you read and answer in Vietnamese.', 'Người mua viết bằng ngôn ngữ của họ, bạn đọc và trả lời bằng tiếng Việt.')}>
-                <div className="space-y-1.5 text-sm" aria-hidden>
-                  <p className="w-fit rounded-2xl rounded-bl-lg bg-tint px-3 py-1.5 text-ink">{CHAT_DEMO[0]}</p>
-                  <p className="w-fit rounded-2xl rounded-bl-lg bg-brand-50 px-3 py-1.5 text-ink">{CHAT_DEMO[1]}</p>
-                </div>
-              </Bento>
-              <Bento icon={<CreditCard className="size-5" />} soon={tr('Coming soon', 'Sắp có')} title={tr('Payments', 'Thanh toán')} body={tr('VietQR bank transfer, Vietnamese e-wallets and cards. Today buyers pay you directly.', 'Chuyển khoản VietQR, ví điện tử Việt Nam và thẻ. Hiện tại người mua thanh toán trực tiếp cho bạn.')}>
-                <div className="flex flex-wrap gap-1.5" aria-hidden>{['VietQR', tr('Bank transfer', 'Chuyển khoản'), tr('E-wallets', 'Ví điện tử'), tr('Cards', 'Thẻ')].map((l) => <span key={l} className="rounded-full border border-border px-2.5 py-1 text-t-meta text-body">{l}</span>)}</div>
-              </Bento>
-              <Bento icon={<Truck className="size-5" />} soon={tr('Coming soon', 'Sắp có')} title={tr('Delivery', 'Giao hàng')} body={tr('Booking a Vietnamese courier from the order. Today you arrange delivery with the buyer.', 'Đặt đơn vị vận chuyển Việt Nam ngay từ đơn hàng. Hiện tại bạn tự thoả thuận giao hàng với người mua.')}>
-                <div className="flex flex-wrap gap-1.5" aria-hidden>{[tr('Same-day in the city', 'Giao trong ngày nội thành'), tr('Nationwide', 'Toàn quốc'), tr('Cash on delivery', 'Thu hộ (COD)')].map((l) => <span key={l} className="rounded-full border border-border px-2.5 py-1 text-t-meta text-body">{l}</span>)}</div>
-              </Bento>
-            </div>
-          </div>
-        </section>
-
-        {/* ── The hybrid model ─────────────────────────────────────────────── */}
-        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
-          <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-            <div className="mx-auto w-40 sm:w-48 lg:w-56"><Render name="shophouse" cssWidth="224px" /></div>
-            <div>
-              <p className={EYEBROW}>{tr('Why a marketplace', 'Vì sao là một sàn')}</p>
-              <h2 className={`${H2} mt-3`}>{tr('Real shops make the AI layer worth trusting', 'Cửa hàng thật làm lớp AI đáng tin')}</h2>
-              <p className="ucp-lead mt-4 text-body">{tr('An assistant is only as good as what it can find. eno is a live marketplace first: real listings, verified partner shops and moderation. The AI layer reads the same catalogue, so what an assistant finds is what a buyer can actually get.', 'Trợ lý AI chỉ tốt khi tìm được dữ liệu tốt. eno trước hết là một sàn đang hoạt động: tin đăng thật, cửa hàng đối tác đã xác minh và kiểm duyệt nội dung. Lớp AI đọc cùng danh mục đó, nên điều trợ lý tìm thấy là thứ người mua thực sự mua được.')}</p>
-              <ol className="mt-8 grid gap-3 sm:grid-cols-3">
-                {[
-                  [<Store key="s" className="size-5" />, tr('Your shop', 'Cửa hàng của bạn'), tr('Website, Facebook or marketplace link', 'Website, Facebook hoặc link gian hàng')],
-                  [<Building2 key="b" className="size-5" />, 'eno', tr('Import, translation, checks', 'Nhập, dịch, kiểm tra')],
-                  [<Bot key="o" className="size-5" />, tr('People and AI', 'Người và AI'), tr('eno.vn, MCP, UCP, search engines', 'eno.vn, MCP, UCP, công cụ tìm kiếm')],
-                ].map(([icon, title, body], i) => (
-                  <li key={i} className="relative rounded-2xl border border-border bg-card p-4">
-                    <span className="flex size-9 items-center justify-center rounded-full bg-brand text-primary-foreground">{icon}</span>
-                    <p className="mt-3 text-sm font-bold text-ink">{title}</p>
-                    <p className="mt-1 text-t-meta text-body">{body}</p>
-                  </li>
-                ))}
-              </ol>
+          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
+            <p className={EYEBROW}>{tr('Coming soon', 'Sắp ra mắt')}</p>
+            <h2 className={`${H2} mt-3 max-w-3xl text-ink`}>{tr('Payments and delivery, built for Vietnam', 'Thanh toán và giao hàng, thiết kế cho Việt Nam')}</h2>
+            <p className="ucp-lead mt-4 max-w-2xl text-body">{tr('Today buyers message you and pay you directly. Next: checkout and delivery inside eno.', 'Hiện tại người mua nhắn tin và thanh toán trực tiếp cho bạn. Sắp tới: thanh toán và giao hàng ngay trên eno.')}</p>
+            <div className="mt-12 grid gap-5 md:grid-cols-2">
+              <Rail
+                pics={['qr', 'phone']}
+                icon={<CreditCard className="size-5" />}
+                title={tr('Payments', 'Thanh toán')}
+                body={tr('Checkout inside eno, through licensed payment partners.', 'Thanh toán ngay trên eno, qua đối tác thanh toán được cấp phép.')}
+                chips={[tr('QR bank transfer', 'Chuyển khoản QR'), tr('E-wallets', 'Ví điện tử'), tr('Cards', 'Thẻ')]}
+                soon={tr('Coming soon', 'Sắp có')}
+              />
+              <Rail
+                pics={['truck', 'parcel']}
+                icon={<Truck className="size-5" />}
+                title={tr('Delivery', 'Giao hàng')}
+                body={tr('Book a Vietnamese courier from the order.', 'Đặt đơn vị vận chuyển Việt Nam ngay từ đơn hàng.')}
+                chips={[tr('Same-day in the city', 'Giao trong ngày nội thành'), tr('Nationwide', 'Toàn quốc'), tr('Cash on delivery', 'Thu hộ (COD)')]}
+                soon={tr('Coming soon', 'Sắp có')}
+              />
             </div>
           </div>
         </section>
 
         {/* ── Pricing ──────────────────────────────────────────────────────── */}
-        <section className="bg-tint" id="pricing">
-          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
-            <p className={`${EYEBROW} text-center`}>{tr('Pricing', 'Chi phí')}</p>
-            <h2 className={`${H2} mt-3 text-center`}>{tr('Free to start', 'Bắt đầu miễn phí')}</h2>
-            <div className="mx-auto mt-10 grid max-w-4xl gap-5 md:grid-cols-2">
-              <Price title={tr('Shops', 'Cửa hàng')} price={formatMoneyFull(0, '₫', money)} note={tr('per month', 'mỗi tháng')} items={[tr('Hand import of your catalogue', 'Nhập danh mục thủ công'), tr('Listings in 23 languages', 'Tin đăng bằng 23 ngôn ngữ'), tr('Translated chat with buyers', 'Nhắn tin có dịch với người mua'), tr('Search over MCP and UCP', 'Hiển thị qua MCP và UCP')]} cta={<Button asChild variant="cta" className="w-full"><a href="#start">{tr('Add my shop', 'Thêm cửa hàng')}</a></Button>} />
-              <Price title={tr('AI apps and developers', 'Ứng dụng AI và lập trình viên')} price={tr('Free', 'Miễn phí')} note={tr('to connect', 'để kết nối')} items={[tr('MCP server, no key to search', 'Máy chủ MCP, không cần khoá để tìm'), tr('UCP catalog and llms.txt', 'Danh mục UCP và llms.txt'), tr('Live counts, refreshed every few minutes', 'Số liệu trực tiếp, cập nhật vài phút một lần')]} cta={<Button asChild variant="outline" className="w-full"><a href={`${apex}/developers`}>{tr('Read the docs', 'Xem tài liệu')}</a></Button>} />
+        <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28" id="pricing">
+          <p className={`${EYEBROW} text-center`}>{tr('Pricing', 'Chi phí')}</p>
+          <h2 className={`${H2} mx-auto mt-3 max-w-3xl text-center text-ink`}>{tr('Free until payments launch', 'Miễn phí cho đến khi có thanh toán')}</h2>
+          <div className="mx-auto mt-12 grid max-w-5xl overflow-hidden rounded-3xl border border-border shadow-xl md:grid-cols-2">
+            <div className="flex flex-col bg-card p-7 sm:p-10">
+              <p className="text-sm font-bold text-brand">{tr('Today', 'Hiện tại')}</p>
+              <p className="mt-3 flex items-baseline gap-2"><span className="ucp-figure font-bold text-ink">{formatMoneyFull(0, '₫', money)}</span><span className="text-sm text-body">{tr('no monthly fee', 'không phí hàng tháng')}</span></p>
+              <Ticks items={[tr('Hand import of your catalogue', 'Nhập danh mục thủ công'), tr('Listings in 23 languages', 'Tin đăng bằng 23 ngôn ngữ'), tr('Found by AI assistants', 'Trợ lý AI tìm thấy'), tr('Translated chat with buyers', 'Nhắn tin có dịch với người mua')]} />
+              <div className="mt-8"><Button asChild variant="cta" className="w-full"><a href="#start">{addShop}</a></Button></div>
+            </div>
+            <div className="ucp-dark ucp-glow flex flex-col p-7 sm:p-10">
+              <p className="text-sm font-bold text-brand-light">{tr('Planned, when payments through eno launch', 'Dự kiến, khi thanh toán qua eno ra mắt')}</p>
+              <p className="mt-3 flex items-baseline gap-2"><span className="ucp-figure font-bold">{FEE}</span><span className="ucp-muted text-sm">{tr('of each order paid through eno', 'trên mỗi đơn thanh toán qua eno')}</span></p>
+              <Ticks dark items={[tr('Nothing on listings, imports or chat', 'Không thu phí đăng tin, nhập sản phẩm hay nhắn tin'), tr('Orders paid to you directly stay free', 'Đơn người mua trả trực tiếp cho bạn vẫn miễn phí'), tr('Through licensed payment partners', 'Qua đối tác thanh toán được cấp phép'), tr('Will be set in eno’s Regulations, with notice before it applies', 'Sẽ được quy định trong Quy chế của eno, thông báo trước khi áp dụng')]} />
             </div>
           </div>
+          <p className="mt-6 text-center text-sm text-body">{tr('AI apps and developers connect for free.', 'Ứng dụng AI và lập trình viên kết nối miễn phí.')}</p>
         </section>
 
         {/* ── FAQ ──────────────────────────────────────────────────────────── */}
-        <section className="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:py-28" id="faq">
-          <h2 className={`${H2} text-center`}>{tr('Questions', 'Câu hỏi thường gặp')}</h2>
-          <Accordion className="mt-8">
-            {faqs.map(([q, a], i) => (
-              <AccordionItem key={i} value={i}>
-                <AccordionTrigger className="text-left text-base font-bold text-ink">{q}</AccordionTrigger>
-                <AccordionPanel className="text-base text-body">{a}</AccordionPanel>
-              </AccordionItem>
-            ))}
-          </Accordion>
+        <section className="bg-tint" id="faq">
+          <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:py-28">
+            <h2 className={`${H2} text-center text-ink`}>{tr('Questions', 'Câu hỏi thường gặp')}</h2>
+            <Accordion className="mt-10 rounded-3xl border border-border bg-card px-5 sm:px-7">
+              {faqs.map(([q, a], i) => (
+                <AccordionItem key={i} value={i}>
+                  <AccordionTrigger className="text-left text-base font-bold text-ink">{q}</AccordionTrigger>
+                  <AccordionPanel className="text-base text-body">{a}</AccordionPanel>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
         </section>
 
-        {/* ── Mission + map ────────────────────────────────────────────────── */}
-        <section className="bg-brand-deeper text-primary-foreground">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:py-24">
+        {/* ── Close: mission + map ─────────────────────────────────────────── */}
+        <section className="ucp-dark ucp-glow relative overflow-hidden">
+          <div className="ucp-grid pointer-events-none absolute inset-0" aria-hidden />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:py-28">
             <div>
-              <h2 className="ucp-h2 font-bold">{tr('Every local shop in Vietnam, findable in any language', 'Mọi cửa hàng địa phương tại Việt Nam, ai cũng tìm được, bằng mọi ngôn ngữ')}</h2>
-              <p className="ucp-lead mt-4 opacity-80">{tr('By the people who live here, the people who visit, and the assistants they ask.', 'Bởi người sống ở đây, người đến thăm, và những trợ lý AI mà họ hỏi.')}</p>
-              <div className="mt-8"><Button asChild variant="cta"><a href="#start">{tr('Add my shop', 'Thêm cửa hàng')}<ArrowRight className="size-4" /></a></Button></div>
+              <h2 className={H2}>{tr('Every local shop in Vietnam, findable in any language', 'Mọi cửa hàng địa phương tại Việt Nam, ai cũng tìm được, bằng mọi ngôn ngữ')}</h2>
+              <p className="ucp-lead ucp-muted mt-4 max-w-xl">{tr('By the people who live here, the people who visit, and the assistants they ask.', 'Bởi người sống ở đây, người đến thăm, và những trợ lý AI mà họ hỏi.')}</p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Button asChild variant="cta" size="lg"><a href="#start">{addShop}<ArrowRight className="size-4" /></a></Button>
+                {call ? <span className="ucp-muted text-sm">{call}</span> : null}
+              </div>
             </div>
             <div className="relative mx-auto w-full max-w-xs" aria-hidden>
               <img src="/ucp/vietnam-dots.svg" width={623} height={754} alt="" loading="lazy" className="block h-auto w-full" />
-              {CITIES.map(([left, top]) => <span key={left} className="ucp-pulse absolute size-3 rounded-full bg-brand" style={{ left: `${left}%`, top: `${top}%`, transform: 'translate(-50%, -50%)' }} />)}
+              {CITIES.map(([left, top]) => <span key={left} className="ucp-pulse absolute size-3 rounded-full bg-brand-light" style={{ left: `${left}%`, top: `${top}%`, transform: 'translate(-50%, -50%)' }} />)}
             </div>
           </div>
         </section>
       </main>
 
       <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-6 text-t-meta text-body sm:px-6">
-          <span className="font-bold text-ink">eno.vn</span>
-          <a href={apex || '/'} className="hover:text-ink">{tr('Marketplace', 'Sàn')}</a>
-          <a href={`${apex}/developers`} className="hover:text-ink">{tr('Developers', 'Lập trình viên')}</a>
-          <a href={`${apex}/privacy`} className="hover:text-ink">{tr('Privacy', 'Quyền riêng tư')}</a>
-          <a href={`${apex}/terms`} className="hover:text-ink">{tr('Terms', 'Điều khoản')}</a>
-          <span className="ml-auto">{copyright}</span>
+        <div className="mx-auto max-w-7xl px-4 py-8 text-t-meta text-body sm:px-6">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className="font-bold text-ink">eno.vn</span>
+            <a href={apex || '/'} className="hover:text-ink">{tr('Marketplace', 'Sàn')}</a>
+            <a href={`${apex}/developers`} className="hover:text-ink">{tr('Developers', 'Lập trình viên')}</a>
+            <a href={`${apex}/regulations`} className="hover:text-ink">{tr('Regulations', 'Quy chế')}</a>
+            <a href={`${apex}/privacy`} className="hover:text-ink">{tr('Privacy', 'Quyền riêng tư')}</a>
+            <a href={`${apex}/terms`} className="hover:text-ink">{tr('Terms', 'Điều khoản')}</a>
+          </div>
+          <p className="mt-4">{operatorLine()}</p>
+          {COMPANY.registered ? <p className="mt-1">{fill(tr('Business registration no. {erc}', 'Mã số doanh nghiệp {erc}'), 'erc', COMPANY.erc)}</p> : null}
         </div>
       </footer>
     </div>
   )
 }
 
-// Demo strings: a buyer's Korean and the seller's Vietnamese reading of it (not copy to translate), a shop's page address, the company.
-const CHAT_DEMO = ['이 소파 아직 있나요?', '→ Sofa này còn không ạ?']
-const DEMO_SOURCE = 'facebook.com/cuahang'
-// The operator as /about and /contact name it (src/lib/site-legal.ts), never a second copy here.
-const LEGAL_NAME = COMPANY.registered ? COMPANY.nameEn : 'eno.vn'
-const WORKS_WITH = ['Claude', 'ChatGPT', 'Cursor', 'VS Code', 'Gemini CLI', 'Windsurf', 'MCP', 'UCP', 'schema.org', 'llms.txt']
+// Names, codes and figures (not copy to translate). Why each live listing is claimed: this file's header.
+const LIVE = ['ChatGPT', 'Claude', 'MCP Registry', 'Gemini CLI']
+const REGISTRY_NAME = 'vn.eno/commerce'
+const STANDARDS = ['MCP', 'UCP', 'WebMCP', 'llms.txt', 'schema.org', 'Web Bot Auth']
+const CLIENTS = ['Claude', 'ChatGPT', 'Cursor', 'VS Code', 'Windsurf', 'Gemini CLI']
+const LANG_COUNT = '23'
+const FEE = '1%'
+// The operator as /about and /contact name it (src/lib/site-legal.ts), never a second copy here. The year per render, not per process.
+const operatorLine = () => (COMPANY.registered ? `© ${new Date().getFullYear()} ${COMPANY.nameEn} · ${COMPANY.address}` : `© ${new Date().getFullYear()} eno.vn`)
+// The public phone, only when it is a real Vietnamese number (an unregistered operator's reads "đang cập nhật").
+const PHONE = COMPANY.registered && /^0\d{9}$/.test(COMPANY.phone) ? { tel: `+84${COMPANY.phone.slice(1)}`, shown: COMPANY.phone.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3') } : null
 // Hanoi, Da Nang, Ho Chi Minh City on public/ucp/vietnam-dots.svg (printed by scripts/ucp/vietnam-map.mjs).
 const CITIES: [number, number][] = [[29.25, 16.36], [46.81, 48.06], [35.55, 81.61]]
 
-/** The H1 with its one pill word: the template's `{ai}` marks where the pill goes in each language's word order. */
-function heroTitle(template: string, pill: string) {
-  const [before, after = ''] = template.includes('{ai}') ? template.split('{ai}') : [template.replace(/[.!]$/, '') + ' ', '']
+/** The H1 with its highlighted words: the template's `{ai}` marks where they go in each language's word order. */
+function highlight(template: string, words: string) {
+  const [before, after = ''] = template.includes('{ai}') ? template.split('{ai}') : [`${template} `, '']
   return (
     <>
       {before}
-      <span className="ucp-pill">{pill}</span>
+      <span className="ucp-shine">{words}</span>
       {after}
-      <span className="ucp-caret" aria-hidden />
     </>
   )
 }
 
-function Bento({ icon, title, body, soon, children }: { icon: React.ReactNode; title: string; body: string; soon?: string; children?: React.ReactNode }) {
+function Score({ s, label, note }: { s: AgentScore; label: string; note: string }) {
   return (
-    <div className="ucp-rise flex flex-col rounded-2xl border border-border bg-card p-5">
-      <div className="flex items-center gap-3">
-        <span className="flex size-10 items-center justify-center rounded-full bg-brand-50 text-brand">{icon}</span>
-        <h3 className="text-t-h3 text-ink">{title}</h3>
-        {soon ? <span className="ml-auto rounded-full bg-tint px-2.5 py-0.5 text-t-meta text-body">{soon}</span> : null}
-      </div>
-      <p className="mt-3 text-sm text-body">{body}</p>
-      {children ? <div className="mt-4 rounded-xl border border-border bg-background p-3">{children}</div> : null}
+    // The whole card is the link (stretched over it), so the <dl> keeps only <div>/<dt>/<dd> children.
+    <div className="ucp-glass group relative flex flex-col rounded-2xl p-5 transition-colors hover:bg-primary-foreground/10">
+      <dt className="ucp-muted order-2 mt-2 text-sm font-bold">
+        <a href={s.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1 after:absolute after:inset-0 after:rounded-2xl">{label}<ArrowUpRight className="size-3.5 opacity-60 transition-opacity group-hover:opacity-100" aria-hidden /></a>
+      </dt>
+      <dd className="ucp-figure order-1 font-bold">{outOf(s)}</dd>
+      <dd className="ucp-faint order-3 mt-1 text-t-meta">{note}</dd>
     </div>
   )
 }
 
-function MiniImport({ tr, price }: { tr: (en: string, vi: string) => string; price: (v: number) => string }) {
+const outOf = (s: AgentScore) => [s.score, s.max].join('/')
+
+function Fact({ big, label }: { big: string; label: string }) {
   return (
-    <div className="space-y-2" aria-hidden>
-      <p className="truncate rounded-lg bg-tint px-2.5 py-1.5 font-mono text-t-meta text-body">{DEMO_SOURCE}</p>
-      {[tr('Linen shirt', 'Áo sơ mi linen'), tr('Ceramic vase', 'Bình gốm'), tr('Rattan lamp', 'Đèn mây')].map((t, i) => (
-        <div key={t} className="flex items-center gap-2">
-          <span className="size-7 shrink-0 rounded-lg bg-brand-100" />
-          <span className="flex-1 truncate text-t-meta text-ink">{t}</span>
-          <span className="text-t-meta font-bold text-ink">{price([350_000, 220_000, 480_000][i])}</span>
-        </div>
+    <div className="ucp-glass flex flex-col rounded-2xl p-5">
+      <dt className="ucp-muted order-2 mt-2 text-sm font-bold">{label}</dt>
+      <dd className="ucp-figure order-1 font-bold">{big}</dd>
+    </div>
+  )
+}
+
+function Ticks({ items, dark = false }: { items: string[]; dark?: boolean }) {
+  return (
+    <ul className="mt-7 flex-1 space-y-3 text-base">
+      {items.map((t) => (
+        <li key={t} className="flex gap-3">
+          <span className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full ${dark ? 'bg-brand-light text-brand-deeper' : 'bg-brand-50 text-brand'}`}><Check className="size-3" aria-hidden /></span>
+          <span className={dark ? 'ucp-muted' : 'text-ink'}>{t}</span>
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }
 
-function MiniSearch({ tr }: { tr: (en: string, vi: string) => string }) {
+function Rail({ pics, icon, title, body, chips, soon }: { pics: [RenderName, RenderName]; icon: React.ReactNode; title: string; body: string; chips: string[]; soon: string }) {
   return (
-    <div aria-hidden>
-      <p className="flex items-center gap-2 rounded-full bg-tint px-3 py-1.5 text-t-meta text-body"><Search className="size-3.5" />{tr('rattan lamp in Hoi An', 'đèn mây ở Hội An')}</p>
-      <div className="mt-2 flex gap-1.5">{['eno.vn', 'MCP', 'UCP', 'schema.org'].map((x) => <span key={x} className="rounded-full bg-brand-50 px-2 py-0.5 text-t-meta text-brand">{x}</span>)}</div>
-    </div>
-  )
-}
-
-function Price({ title, price, note, items, cta }: { title: string; price: string; note: string; items: string[]; cta: React.ReactNode }) {
-  return (
-    <div className="flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-8">
-      <h3 className="text-t-h3 text-ink">{title}</h3>
-      <p className="mt-4 flex items-baseline gap-2"><span className="text-t-figure text-ink">{price}</span><span className="text-sm text-body">{note}</span></p>
-      <ul className="mt-6 flex-1 space-y-2.5 text-sm text-ink">
-        {items.map((t) => <li key={t} className="flex gap-2"><span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden />{t}</li>)}
-      </ul>
-      <div className="mt-8">{cta}</div>
+    <div className="ucp-rise flex flex-col overflow-hidden rounded-3xl border border-border bg-card">
+      <div className="relative flex h-52 items-end justify-center gap-4 bg-gradient-to-b from-brand-50 to-card px-6 pt-6" aria-hidden>
+        <div className="h-40 w-36"><Render name={pics[0]} cssWidth="144px" fit className="block size-full" /></div>
+        <div className="h-32 w-36"><Render name={pics[1]} cssWidth="144px" fit className="block size-full" /></div>
+      </div>
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <div className="flex items-center gap-3">
+          <span className="flex size-10 items-center justify-center rounded-full bg-brand-50 text-brand">{icon}</span>
+          <h3 className="text-t-h3 text-ink">{title}</h3>
+          <span className="ml-auto rounded-full bg-tint px-2.5 py-1 text-t-meta text-body">{soon}</span>
+        </div>
+        <p className="mt-3 text-base text-body">{body}</p>
+        <div className="mt-5 flex flex-wrap gap-2">{chips.map((c) => <span key={c} className="rounded-full border border-border px-3 py-1 text-t-meta text-ink">{c}</span>)}</div>
+      </div>
     </div>
   )
 }
