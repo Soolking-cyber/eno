@@ -5,7 +5,9 @@ import { SERVICE_DEAL } from '@/lib/service-deal'
  * A — "CHATTED WITH THIS SELLER" (owner, 2026-12-08: "both go now"). A buyer who talked with a seller here may rate how the
  * seller dealt with them, without any sale. The review is written with Review.basis = 'chat', reads "Chatted with this
  * seller / Đã trò chuyện với người bán" (never "Verified"), and is ⛔ NEVER A TRUST INPUT (trust.ts reads basis NULL only;
- * the review POST skips recordReview). It still counts in the storefront's shown rating and count, like a confirmed rental.
+ * the review POST skips recordReview). ⛔ NOR IN THE STARS (owner, 2026-12-08: "yes" to keeping chat reviews out of the star
+ * rating): it is listed with the seller's reviews, but Seller.rating and Seller.reviewCount (the shown stars and count, and the
+ * business rail's order) leave it out — starReviewsWhere(), used by every recompute. A rival's aged accounts cannot move them.
  *
  * ⛔ A CHAT REVIEW IS FINAL FOR ITS THREAD (plan review, 2026-12-08): one review per conversation (Review.conversationId is
  * unique), so a later sale, accepted offer or confirmed deal in that thread cannot add a "Verified buyer" review there. That
@@ -34,6 +36,13 @@ export const CHAT_REVIEW = {
 } as const
 
 const IN_FORCE_MS = Date.parse(`${CHAT_REVIEW.IN_FORCE}T00:00:00+07:00`)
+
+/**
+ * The reviews the shown stars and review count are made of (Seller.rating, Seller.reviewCount): every review but a chat one.
+ * ⚠️ `basis: { not: 'chat' }` alone would drop the NULL-basis rows too (SQL: NULL <> 'chat' is not true), hence the OR.
+ * Spread into each recompute's where: `{ sellerId, ...starReviewsWhere() }`.
+ */
+export const starReviewsWhere = () => ({ OR: [{ basis: null }, { basis: { not: 'chat' } }] })
 
 const DAY_MS = 86_400_000
 

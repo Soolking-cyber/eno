@@ -25,6 +25,7 @@ const h = vi.hoisted(() => ({
   /** What the listing reads as under the lock, when it changed since the rule read (a sale that landed meanwhile). */
   saleInTx: null as Row | null,
   offersInTx: null as number | null,
+  sellerUpdates: [] as Row[],
 }))
 
 vi.mock('@/lib/admin', () => ({
@@ -52,10 +53,14 @@ vi.mock('@/lib/db', () => {
         h.reviews.push(r)
         return { id: r.id }
       },
-      aggregate: async () => ({ _avg: { rating: 4 }, _count: { _all: h.reviews.length } }),
+      // Applies the where's OR the way Postgres would (NULL basis kept, 'chat' out), so dropping starReviewsWhere() fails a test.
+      aggregate: async ({ where }: Row) => {
+        const rows = h.reviews.filter((r) => r.sellerId === where.sellerId && (!where.OR || (r.basis ?? null) === null || r.basis !== 'chat'))
+        return { _avg: { rating: rows.length ? rows.reduce((a, r) => a + r.rating, 0) / rows.length : null }, _count: { _all: rows.length } }
+      },
       findFirst: async ({ where }: Row) => h.reviews.find((r) => r.sellerId === where.sellerId && r.authorProfileId === where.authorProfileId && r.basis === where.basis) ?? null,
     },
-    seller: { findUnique: async () => ({ ownerId: 'seller-p' }), update: async () => ({}) },
+    seller: { findUnique: async () => ({ ownerId: 'seller-p' }), update: async ({ data }: Row) => { h.sellerUpdates.push(data); return {} } },
     dealConfirmation: {
       findUnique: async () => (h.deal ? { ...h.deal } : null),
       updateMany: async () => ({ count: 0 }),
@@ -106,7 +111,7 @@ const chatted = (over: Row = {}): Row => ({
 beforeEach(() => {
   h.listing = goods(); h.acceptedOffers = 0; h.deal = null; h.dealInTx = null; h.facts = chatted()
   h.held = { complianceStatus: null, verified: true, verificationNotes: null }
-  h.reviews = []; h.events = []; h.trustCalls = []; h.locks = []; h.saleInTx = null; h.offersInTx = null
+  h.reviews = []; h.events = []; h.trustCalls = []; h.locks = []; h.saleInTx = null; h.offersInTx = null; h.sellerUpdates = []
 })
 
 describe('A — the chat review', () => {
@@ -116,6 +121,8 @@ describe('A — the chat review', () => {
     expect(h.locks).toEqual(['conversation', `pair:eno-chat-review:${BUYER}:shop-1`])
     expect(h.trustCalls).toEqual([])
     expect(h.events).toEqual([])
+    // ⛔ Nor the stars: Seller.rating / reviewCount are not recomputed for a chat review (owner 2026-12-08).
+    expect(h.sellerUpdates).toEqual([])
   })
 
   it('⛔ not before the seller\'s first reply is 3 days old, nor without one — 403 not_transacted, nothing written', async () => {
@@ -145,6 +152,14 @@ describe('A — the chat review', () => {
     expect((await review()).status).toBe(201)
     expect(h.reviews[0]).not.toHaveProperty('basis')
     expect(h.trustCalls).toEqual(['seller-p'])
+    expect(h.sellerUpdates).toHaveLength(1)
+  })
+
+  it('⛔ the stars leave an earlier chat review out: a later "Verified buyer" review recomputes over the star reviews only', async () => {
+    h.reviews = [{ id: 'r0', sellerId: 'shop-1', authorProfileId: 'someone', conversationId: 'c0', basis: 'chat', rating: 1 }]
+    h.listing = goods({ status: 'sold', soldChannel: 'eno', soldToProfileId: BUYER, soldAt: new Date() })
+    expect((await review()).status).toBe(201)
+    expect(h.sellerUpdates).toEqual([{ rating: 4, reviewCount: 1 }])
   })
 
   it('⛔ a sale to this buyer, their "No" or an accepted offer that landed since the rule read refuses it under the lock', async () => {

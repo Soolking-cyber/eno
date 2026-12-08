@@ -27,7 +27,9 @@ export function ReviewsPreview({
   sellerHref: string
 }) {
   const { tr } = useLanguage()
-  if (total === 0 || reviews.length === 0) return null
+  // `total` / `avg` are the stars (Seller.reviewCount / rating), which leave "Chatted with this seller" reviews out
+  // (chat-review.ts): a seller with only those still shows them, under a heading with no count or stars.
+  if (reviews.length === 0) return null
 
   return (
     // No outer margin: the PDP wrapper owns this block's spacing (hairline + pt), so a
@@ -37,14 +39,16 @@ export function ReviewsPreview({
           drop to text-sm so the heading word carries the weight, aligned on the baseline. */}
       <h2 className={`mb-3 flex items-baseline gap-1.5 ${SECTION_TITLE}`}>
         {tr('Buyer reviews', 'Đánh giá về người bán')}
-        <span className="text-sm font-medium text-muted-foreground">({total})</span>
+        {total > 0 && <span className="text-sm font-medium text-muted-foreground">({total})</span>}
         {/* self-center: an inline-flex box's baseline comes from its FIRST item — the star SVG,
             whose "baseline" is its bottom edge — so baseline-aligning this chip lifts the number
             off the heading's baseline. Optically centering the icon+number pair is the stable way. */}
-        <span className="ml-1 inline-flex items-center gap-0.5 self-center text-sm font-medium text-body">
-          <Star className="h-4 w-4 fill-rating text-rating" aria-hidden />
-          <RatingValue value={avg} />
-        </span>
+        {total > 0 && (
+          <span className="ml-1 inline-flex items-center gap-0.5 self-center text-sm font-medium text-body">
+            <Star className="h-4 w-4 fill-rating text-rating" aria-hidden />
+            <RatingValue value={avg} />
+          </span>
+        )}
       </h2>
 
       <ul className="space-y-3">

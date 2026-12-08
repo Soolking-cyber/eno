@@ -2191,7 +2191,9 @@ export default async function ListingPage({ params }: Props) {
                   which earned a full gap unit and doubled the spacing after the safety strip
                   whenever the seller had no reviews. The hairline replaces the old <Separator>
                   (same rule, one idiom: border-t + rhythm, per the flat-surface canon). */}
-              {reviewsPreview.total > 0 && reviewsPreview.reviews.length > 0 && (
+              {/* The review list, not the star count, decides: "Chatted with this seller" reviews are left out of `total`
+                  (chat-review.ts starReviewsWhere) yet are shown — a seller with only those still has a section. */}
+              {reviewsPreview.reviews.length > 0 && (
                 <div className="order-10 border-t border-border pt-4">
                   <ReviewsPreview reviews={reviewsPreview.reviews} total={reviewsPreview.total} avg={reviewsPreview.avg} sellerHref={sellerHref} />
                 </div>

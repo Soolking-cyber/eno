@@ -11,7 +11,7 @@ import { mayReviewDeal } from '@/lib/trade-loop'
 import { isSellerHiddenHere } from '@/lib/edition-scope'
 import { SERVICE_DEAL, isDealKind, mayReviewServiceDeal, reviewBasisForDeal, undoCutoff, type DealKind, type DealRow, type ReviewBasis } from '@/lib/service-deal'
 import { dbNow, dealListingCompliance, isMissingRelation, lockDealRow, readDealConfirmation } from '@/lib/service-deal-server'
-import { mayReviewChat, saleClosesChat } from '@/lib/chat-review'
+import { mayReviewChat, saleClosesChat, starReviewsWhere } from '@/lib/chat-review'
 import { readChatReviewFacts } from '@/lib/chat-review-server'
 import { threadKind } from '@/lib/thread-kind'
 
@@ -333,18 +333,20 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'review-create
   // verified-review trust event. Guest sellers (ownerId null) have no Profile to
   // attach an event to → skip trust silently (penalizeSeller's convention).
   after(async () => {
+    // ⛔ A chat review moves neither the stars nor the count (chat-review.ts starReviewsWhere) nor trust: nothing to do.
+    if (basis === 'chat') return
     try {
       const [seller, agg] = await Promise.all([
         db.seller.findUnique({ where: { id }, select: { ownerId: true } }),
-        db.review.aggregate({ where: { sellerId: id }, _avg: { rating: true }, _count: { _all: true } }),
+        db.review.aggregate({ where: { sellerId: id, ...starReviewsWhere() }, _avg: { rating: true }, _count: { _all: true } }),
       ])
       await db.seller.update({
         where: { id },
         data: { rating: agg._avg.rating ?? rating, reviewCount: agg._count._all },
       })
-      // ⛔ NOT for a service-deal review (spec v3 A4) nor a chat review (A, 2026-12-08): no trust input at all — no
-      // positive_review event, no positiveInteractions tick. It still moved the shown rating and count just above. A
-      // purchase deal's review (basis NULL) IS one, as a named-buyer sale's is.
+      // ⛔ NOT for a service-deal review (spec v3 A4): no trust input at all — no positive_review event, no
+      // positiveInteractions tick. It still moved the shown rating and count just above. A purchase deal's review (basis
+      // NULL) IS one, as a named-buyer sale's is.
       if (seller?.ownerId && !basis) await recordReview(seller.ownerId)
     } catch (err) {
       console.error('[reviews] post-create denorm/trust failed', err)

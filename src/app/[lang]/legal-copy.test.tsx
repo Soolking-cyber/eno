@@ -1104,12 +1104,12 @@ describe('/regulations', () => {
         'tin nhắn trả lời đầu tiên của người bán trong cuộc trò chuyện đó đã được gửi từ ít nhất 3 ngày trước; tài khoản của người mua đã được tạo từ ít nhất 7 ngày trước hoặc có số điện thoại đã xác minh;',
         'chưa ghi nhận đề nghị giá được chấp nhận, yêu cầu xác nhận hay xác nhận nào theo đoạn trên; người mua chưa cho biết mình không mua; và người mua chưa để lại đánh giá như vậy cho người bán đó.',
         'Đánh giá này được ghi “Đã trò chuyện với người bán”.',
-        'nhưng không bao giờ được tính vào điểm uy tín, và là đánh giá duy nhất của cuộc trò chuyện đó, kể cả khi sau này có giao dịch được ghi nhận trong cuộc trò chuyện.',
+        'Đánh giá này được hiển thị cùng các đánh giá của người bán nhưng không được tính vào điểm đánh giá, số lượt đánh giá hiển thị hay điểm uy tín của người bán, và là đánh giá duy nhất của cuộc trò chuyện đó, kể cả khi sau này có giao dịch được ghi nhận trong cuộc trò chuyện.',
         'A buyer may also rate how a seller dealt with them in a conversation on the platform where no transaction is recorded, provided that:',
         'provided that: the buyer has written at least twice in that conversation;',
         'the seller’s first reply in that conversation is at least 3 days old; the buyer’s account is at least 7 days old or has a verified phone number;',
         'the listing has not been marked sold to the buyer, and no accepted offer, request or confirmation under the previous paragraph is recorded in that conversation; the buyer has not said they did not buy; and the buyer has not already left such a review of that seller. Such a review reads “Chatted with this seller”.',
-        'It counts in the seller’s shown rating and number of reviews but never toward the trust score, and it remains that conversation’s only review, even if a transaction is recorded there later.',
+        'It is shown with the seller’s reviews but counts neither in the seller’s shown rating and number of reviews nor toward the trust score, and it remains that conversation’s only review, even if a transaction is recorded there later.',
       ]) expect(a6, `${edition}: ${fact.slice(0, 40)}`).toContain(fact)
       // Version 13's words are gone from the text in force (Article 17 quotes them as history).
       expect(a6, edition).not.toMatch(/sau khi giao dịch hoàn tất; và|after a completed transaction; and/)
@@ -1127,7 +1127,7 @@ describe('/regulations', () => {
       expect(v14en, edition).toContain(`Amendments published on and in force from ${REGULATIONS_AMENDED.inForceEn}; the previous text (version 13) is archived at <a href="/regulations/v13"`)
       expect(v14en, edition).toContain('(1) amend the buyers’ rights in Article 6: a buyer may review a seller as set out in the two paragraphs that follow (it previously said that a buyer may review a seller after a completed transaction)')
       expect(v14en, edition).toContain('a review after a purchase, including one the seller confirmed at the buyer’s request, reads “Verified buyer” and counts toward the seller’s trust score, and one after a confirmed rental, lesson or service does not')
-      expect(v14en, edition).toContain('such a review reads “Chatted with this seller”, counts in the seller’s shown rating and number of reviews but never toward the trust score, and remains that conversation’s only review')
+      expect(v14en, edition).toContain('such a review reads “Chatted with this seller”, is shown with the seller’s reviews but counts neither in the seller’s shown rating and number of reviews nor toward the trust score, and remains that conversation’s only review')
       expect(v14en, edition).toContain('(4) amend Step 6 of Article 7: afterwards the seller marks the listing sold, or confirms in the conversation that the purchase, rental, lesson or service took place, and the buyer may review the seller as set out in Article 6 (it previously said that the seller marks the listing sold and the buyer may review the seller)')
       expect(`${v14vi} ${v14en}`, edition).not.toMatch(/eno\.forum|itinerar|PayPal/i)
     }

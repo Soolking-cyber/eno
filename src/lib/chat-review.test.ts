@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CHAT_REVIEW, mayReviewChat, type ChatReviewContext } from './chat-review'
+import { CHAT_REVIEW, mayReviewChat, starReviewsWhere, type ChatReviewContext } from './chat-review'
 import { REGULATIONS_AMENDMENT } from './compliance/legal-amendment'
 import { REGULATIONS_VERSION } from './site-legal'
 
@@ -82,5 +82,11 @@ describe('mayReviewChat', () => {
     expect(mayReviewChat({ ...base, buyer: young })).toEqual({ ok: false, reason: 'not_yet_reviewable' })
     expect(mayReviewChat({ ...base, buyer: { ...young, phoneVerified: true } })).toEqual({ ok: true })
     expect(mayReviewChat({ ...base, buyer: { ...base.buyer, suspended: true } })).toEqual({ ok: false, reason: 'not_yet_reviewable' })
+  })
+})
+
+describe('starReviewsWhere — what the shown stars and count are made of', () => {
+  it('every review but a chat one, and ⛔ the NULL-basis ("Verified buyer") rows stay in (a bare `not` would drop them)', () => {
+    expect(starReviewsWhere()).toEqual({ OR: [{ basis: null }, { basis: { not: 'chat' } }] })
   })
 })

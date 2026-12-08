@@ -10,6 +10,7 @@ import { reporterStanding } from '@/lib/enforcement-machine'
 import { REFILE_COOLDOWN_STATUSES, refileSuppressed } from '@/lib/report-refile'
 import { contentToken, parseContentPointer, type ContentKind } from '@/lib/reported-content-pointer'
 import { revalidatePublicPath } from '@/lib/revalidate-lang'
+import { starReviewsWhere } from '@/lib/chat-review'
 
 /**
  * REPORTS ON A SELLER REVIEW, A HELP-CENTRE COMMENT OR A HELP-CENTRE POST — App Store Guideline 1.2,
@@ -315,7 +316,8 @@ async function removeContent(
       if (!(await claim(tx, reportId, decide))) return { decided: false, pages: null }
       const { count } = await tx.review.deleteMany({ where: { id: p.id } })
       if (!count) return { decided: !!decide, pages: null }
-      const agg = await tx.review.aggregate({ where: { sellerId: r.sellerId }, _avg: { rating: true }, _count: { _all: true } })
+      // The shown stars and count leave chat reviews out (chat-review.ts starReviewsWhere).
+      const agg = await tx.review.aggregate({ where: { sellerId: r.sellerId, ...starReviewsWhere() }, _avg: { rating: true }, _count: { _all: true } })
       // No review left → the schema default a never-reviewed shop carries (Seller.rating @default(5); the
       // storefront shows no rating at reviewCount 0).
       await tx.seller.update({ where: { id: r.sellerId }, data: { rating: agg._avg.rating ?? 5, reviewCount: agg._count._all } })
