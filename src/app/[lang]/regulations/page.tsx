@@ -58,10 +58,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
  * legal-archive.ts V10_SUPERSEDED); version 10's, 9's, 8's, 7's, 6's, 5's and 4's are literals now
  * (V9_SUPERSEDED, V8_SUPERSEDED, V7_SUPERSEDED, V6_SUPERSEDED, V5_SUPERSEDED, V4_SUPERSEDED, V3_SUPERSEDED).
  * ⚠️ AND IN 2026-12: version 12 (02/12/2026 — Articles 4 and 13: removed listings' information kept one year, as text; both
- * editions, Quy chế-only, `immediate`) and version 13 (03/12/2026 — Article 14: more places for Google's ads, and the
- * “Remove ads” button; both editions, Quy chế-only, `immediate` pending the owner's word). Version 13's dates are
- * REGULATIONS_AMENDMENT's (META directly, its Article 17 entry through V12_SUPERSEDED); version 12's and 11's are literals now
- * (V11_SUPERSEDED, V10_SUPERSEDED).
+ * editions, Quy chế-only, `immediate`), version 13 (03/12/2026 — Article 14: more places for Google's ads, and the
+ * “Remove ads” button; both editions, Quy chế-only, `immediate`) and version 14 (08/12/2026 — Articles 6 and 7: who may review
+ * a seller, and when; both editions, Quy chế-only, `immediate` pending the owner's word on the timing). Version 14's dates are
+ * REGULATIONS_AMENDMENT's (META directly, its Article 17 entry in change-log.ts through V13_SUPERSEDED); version 13's, 12's and
+ * 11's are literals now (V12_SUPERSEDED, V11_SUPERSEDED, V10_SUPERSEDED).
  * By default `published` = the real deploy day and in force ≥ 6 calendar days later, because the 5-day
  * notice (Article 15) does not count the publication day; Article 15 still promises that notice for
  * every future amendment.
@@ -160,7 +161,7 @@ const INTRO: Para = {
 // 2026-10-07 — the same number, a different amendment).
 // The version line names the document as the H1 does (Seobility, crawl 10: the H1's "Operating" was in no text — 2026-11-26).
 // ⛔ THE ARTICLES' TABLES ARE NOT TOUCHED FOR SEOBILITY: their repeated deadline/fee cells are binding text (of versions 6 to 10
-// then, version 13 now), and merging rows is an amendment (Article 17's notice), not a presentation change (commit gate 2026-11-26).
+// then, version 14 now), and merging rows is an amendment (Article 17's notice), not a presentation change (commit gate 2026-11-26).
 const META: Para = REGULATIONS_AMENDMENT.immediate
   ? {
       vi: `Quy chế hoạt động, phiên bản ${REGULATIONS_VERSION}, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi} (xem Điều 17). Phiên bản trước được lưu tại ${archivedPath('regulations', REGULATIONS_PREVIOUS_VERSION)}. Bản tiếng Việt là bản có giá trị pháp lý; bản tiếng Anh là bản dịch tham khảo. Mọi sửa đổi được công bố trên sàn ít nhất 5 ngày trước ngày có hiệu lực.`,
@@ -404,8 +405,29 @@ const ARTICLES: Article[] = [
     titleEn: 'Article 6. Rights and duties of buyers',
     body: [
       {
-        vi: `Người mua được tìm kiếm, xem tin đăng và liên hệ người bán miễn phí; được yêu cầu người bán cung cấp thông tin về hàng hoá, dịch vụ và về chính người bán trước khi giao dịch; được đánh giá người bán sau khi giao dịch hoàn tất; và được báo cáo tin đăng, người bán hoặc cuộc trò chuyện có dấu hiệu vi phạm.`,
-        en: `Buyers may search, view listings and contact sellers free of charge; may ask a seller for information about the goods or service and about the seller before dealing; may review a seller after a completed transaction; and may report a listing, a seller or a conversation that appears to breach the rules.`,
+        // ⚖️ VERSION 14 (owner, 2026-12-08: "both go now"): who may review a seller is the next two paragraphs. Version 13 said
+        // "after a completed transaction" here — at /regulations/v13 (CHANGES_V14 (1)).
+        vi: `Người mua được tìm kiếm, xem tin đăng và liên hệ người bán miễn phí; được yêu cầu người bán cung cấp thông tin về hàng hoá, dịch vụ và về chính người bán trước khi giao dịch; được đánh giá người bán theo hai đoạn dưới đây; và được báo cáo tin đăng, người bán hoặc cuộc trò chuyện có dấu hiệu vi phạm.`,
+        en: `Buyers may search, view listings and contact sellers free of charge; may ask a seller for information about the goods or service and about the seller before dealing; may review a seller as set out in the next two paragraphs; and may report a listing, a seller or a conversation that appears to breach the rules.`,
+      },
+      {
+        // ⚖️ VERSION 14, B — "I bought this" (CHANGES_V14 (2)). Code facts: a sale named to the buyer or an accepted offer
+        // (trade-loop.ts mayReviewDeal) and a buyer-asked, seller-confirmed purchase (service-deal.ts DEAL_KINDS 'purchase',
+        // POST /api/conversations/[id]/deal {action:'request'}, reviewBasisForDeal → NULL) write basis NULL: "Verified buyer"
+        // (storefront label; vi-overrides "Người mua đã xác minh"), a trust input (trust.ts reads basis NULL only). A confirmed
+        // rental / lesson / service writes basis = its kind: "Confirmed …", never a trust input (spec v3 A1/A4, 2026-11-11).
+        vi: `Người mua được đánh giá người bán sau khi giao dịch hoàn tất. Trong cuộc trò chuyện giữa hai bên trên sàn, người mua có thể yêu cầu người bán xác nhận việc mua hàng, thuê, học hoặc sử dụng dịch vụ đã diễn ra; khi người bán xác nhận, giao dịch được coi là đã hoàn tất và được cả hai bên xác nhận. Đánh giá sau khi mua hàng, kể cả khi người bán xác nhận việc mua theo yêu cầu của người mua, được ghi “Người mua đã xác minh” và được tính vào điểm uy tín của người bán; đánh giá sau khi việc thuê, học hoặc sử dụng dịch vụ đã được xác nhận được ghi “Thuê đã xác nhận”, “Buổi học đã xác nhận” hoặc “Dịch vụ đã xác nhận” và không được tính vào điểm uy tín.`,
+        en: `A buyer may review a seller after a completed transaction. In their conversation on the platform, the buyer may ask the seller to confirm that a purchase, rental, lesson or service took place; once the seller confirms, the transaction counts as completed and confirmed by both parties. A review after a purchase, including one the seller confirmed at the buyer’s request, reads “Verified buyer” and counts toward the seller’s trust score; a review after a confirmed rental, lesson or service reads “Confirmed rental”, “Confirmed lesson” or “Confirmed service” and does not count toward it.`,
+      },
+      {
+        // ⚖️ VERSION 14, A — "Chatted with this seller" (CHANGES_V14 (3)). Code facts: src/lib/chat-review.ts mayReviewChat
+        // (CHAT_REVIEW.SELLER_REPLY_AGE_DAYS 3; SERVICE_DEAL.MIN_BUYER_ACCOUNT_DAYS 7 or a verified phone; refused on a sale naming
+        // the buyer, an accepted offer, ANY deal row — asked, confirmed, withdrawn or declined — or the buyer's "No"), the review
+        // POST's path 5c (basis 'chat', no recordReview), trust.ts (basis NULL only), Review.conversationId unique (one review per
+        // conversation: a later sale or deal there cannot add a "Verified buyer" one). Labels: reviews-preview.tsx /
+        // seller-storefront.tsx "Chatted with this seller" / "Đã trò chuyện với người bán".
+        vi: `Người mua cũng được đánh giá cách người bán trao đổi với mình trong một cuộc trò chuyện trên sàn chưa ghi nhận giao dịch nào, với điều kiện: người mua đã nhắn ít nhất 2 tin trong cuộc trò chuyện đó; tin nhắn trả lời đầu tiên của người bán trong cuộc trò chuyện đó đã được gửi từ ít nhất 3 ngày trước; tài khoản của người mua đã được tạo từ ít nhất 7 ngày trước hoặc có số điện thoại đã xác minh; tin đăng chưa được đánh dấu đã bán cho người mua, và trong cuộc trò chuyện đó chưa ghi nhận đề nghị giá được chấp nhận, yêu cầu xác nhận hay xác nhận nào theo đoạn trên; người mua chưa cho biết mình không mua; và người mua chưa để lại đánh giá như vậy cho người bán đó. Đánh giá này được ghi “Đã trò chuyện với người bán”. Đánh giá này được tính vào điểm đánh giá và số lượt đánh giá hiển thị của người bán nhưng không bao giờ được tính vào điểm uy tín, và là đánh giá duy nhất của cuộc trò chuyện đó, kể cả khi sau này có giao dịch được ghi nhận trong cuộc trò chuyện.`,
+        en: `A buyer may also rate how a seller dealt with them in a conversation on the platform where no transaction is recorded, provided that: the buyer has written at least twice in that conversation; the seller’s first reply in that conversation is at least 3 days old; the buyer’s account is at least 7 days old or has a verified phone number; the listing has not been marked sold to the buyer, and no accepted offer, request or confirmation under the previous paragraph is recorded in that conversation; the buyer has not said they did not buy; and the buyer has not already left such a review of that seller. Such a review reads “Chatted with this seller”. It counts in the seller’s shown rating and number of reviews but never toward the trust score, and it remains that conversation’s only review, even if a transaction is recorded there later.`,
       },
       {
         vi: `Người mua có nghĩa vụ cung cấp thông tin trung thực khi liên hệ, tự kiểm tra hàng hoá, dịch vụ và tư cách của người bán trước khi thanh toán, tuân thủ pháp luật và Quy chế này, không quấy rối người bán, không đăng đánh giá sai sự thật, và không sử dụng thông tin liên hệ có được trên sàn cho mục đích khác như quảng cáo hay thu thập dữ liệu.`,
@@ -428,8 +450,10 @@ const ARTICLES: Article[] = [
         en: `Step 1 — Registration: the seller creates an account and verifies a phone number or email. Step 2 — Posting: the seller enters a title, description, category, area, a price in Vietnamese dong and real photographs (each category has a minimum photo count); conditional goods and services must also supply the documents required by Article 5. Step 3 — Review: the listing passes automated checks (prohibited-keyword filter, infringing content, duplicates, contact details embedded in the text, photo requirements) before it appears; listings showing risk signals go to manual review and may be held until that review is complete.`,
       },
       {
-        vi: `Bước 4 — Liên hệ: người mua tìm thấy tin đăng qua tìm kiếm hoặc duyệt danh mục và liên hệ người bán qua kênh nhắn tin trên sàn; nếu người bán cho phép thương lượng, người mua có thể gửi đề nghị giá. Bước 5 — Chốt giao dịch: hai bên tự thoả thuận giá cuối cùng, phương thức thanh toán, thời điểm và địa điểm bàn giao, và tự thực hiện giao dịch ngoài sàn. Bước 6 — Sau giao dịch: người bán đánh dấu tin đã bán; người mua có thể đánh giá người bán; mọi vướng mắc được xử lý theo Điều 12.`,
-        en: `Step 4 — Contact: the buyer finds the listing by searching or browsing and contacts the seller through the platform’s messaging; where the seller has allowed negotiation, the buyer may send an offer. Step 5 — Closing: the two parties agree the final price, the payment method and the time and place of handover between themselves, and carry the transaction out off the platform. Step 6 — Afterwards: the seller marks the listing sold; the buyer may review the seller; anything that goes wrong is handled under Article 12.`,
+        // ⚖️ VERSION 14: Step 6 names the seller's confirmation in the conversation and points to Article 6's review rules
+        // (CHANGES_V14 (4)); version 13's Step 6 is at /regulations/v13.
+        vi: `Bước 4 — Liên hệ: người mua tìm thấy tin đăng qua tìm kiếm hoặc duyệt danh mục và liên hệ người bán qua kênh nhắn tin trên sàn; nếu người bán cho phép thương lượng, người mua có thể gửi đề nghị giá. Bước 5 — Chốt giao dịch: hai bên tự thoả thuận giá cuối cùng, phương thức thanh toán, thời điểm và địa điểm bàn giao, và tự thực hiện giao dịch ngoài sàn. Bước 6 — Sau giao dịch: người bán đánh dấu tin đã bán, hoặc xác nhận trong cuộc trò chuyện việc mua hàng, thuê, học hoặc sử dụng dịch vụ đã diễn ra; người mua có thể đánh giá người bán theo Điều 6; mọi vướng mắc được xử lý theo Điều 12.`,
+        en: `Step 4 — Contact: the buyer finds the listing by searching or browsing and contacts the seller through the platform’s messaging; where the seller has allowed negotiation, the buyer may send an offer. Step 5 — Closing: the two parties agree the final price, the payment method and the time and place of handover between themselves, and carry the transaction out off the platform. Step 6 — Afterwards: the seller marks the listing sold, or confirms in the conversation that the purchase, rental, lesson or service took place; the buyer may review the seller as set out in Article 6; anything that goes wrong is handled under Article 12.`,
       },
       ...(IS_MARKETPLACE
         ? [
@@ -948,8 +972,8 @@ export default function RegulationsPage() {
       title="Quy chế hoạt động (Operating Regulations)"
       meta={
         <div className="mt-3 max-w-[70ch] space-y-1">
-          {/* Linkified: META names where the previous version is published (/regulations/v12 since
-              version 13 — the version in force during a notice window, if an amendment has one), and
+          {/* Linkified: META names where the previous version is published (/regulations/v13 since
+              version 14 — the version in force during a notice window, if an amendment has one), and
               Article 15 promises the version in force is always one step away. */}
           <p className="text-sm text-ink-4" lang="vi">{linkifyLegal(META.vi)}</p>
           <p className="text-sm text-ink-4" lang="en">{linkifyLegal(META.en)}</p>

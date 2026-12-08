@@ -322,9 +322,11 @@ function ReviewCard({ review }: { review: HelpReview }) {
               // ⛔ A SELLER-CONFIRMED rental / lesson / service (Review.basis, spec v3 A1): "Confirmed …", never
               // "Verified", and never the seal — a confirmation plus the buyer's "yes" is not proof of fulfilment.
               <Badge variant="brand" size="sm">
-                <CheckCircle2 className="size-3" />
+                {/* A — 'chat' (src/lib/chat-review.ts): the buyer talked with the seller here, no sale; the chat glyph, no check. */}
+                {review.basis === 'chat' ? <MessageCircle className="size-3" /> : <CheckCircle2 className="size-3" />}
                 {review.basis === 'rental' ? <Tr text="Confirmed rental" />
                   : review.basis === 'lesson' ? <Tr text="Confirmed lesson" />
+                  : review.basis === 'chat' ? <Tr text="Chatted with this seller" />
                   : <Tr text="Confirmed service" />}
               </Badge>
             ) : (

@@ -22,13 +22,15 @@
 //     version-2 note in /terms' change log. A text that read LEGAL_AMENDMENT for a date version 3 did not
 //     give it would now print 7 October for an October-1 change. (/prohibited read them too until its own
 //     amendment, 2026-10-14 — PROHIBITED_AMENDMENT below.)
-//   · REGULATIONS_AMENDMENT — the Quy chế's OWN newest amendment: since 2026-12-03 version 13 (Article 14 — more places for
-//     Google's ads, and the “Remove ads” button; a Quy chế-only amendment, the Terms stay at version 5). /regulations (META +
-//     Article 17's newest entry) and the /regulations/v12 archive ("replaced from …", through legal-archive.ts
-//     V12_SUPERSEDED_BY) read it, and so does /legal/ranking's "Last updated", as for versions 8 to 11 (ranking-disclosure.ts
-//     RANKING_DISCLOSURE_UPDATED: the page changes in the same deploy). It switches nothing at runtime: Profile.tosVersion stamps the TERMS version.
-//     ⚠️ Versions 4 (29/10/2026), 5 (03/11/2026), 6 (25/11/2026), 7 (29/11/2026), 8, 9, 10 and 11 (all 30/11/2026) and 12
-//     (02/12/2026) used this record before; their dates are LITERALS in legal-archive.ts (V3_SUPERSEDED_BY to V11_SUPERSEDED_BY).
+//   · REGULATIONS_AMENDMENT — the Quy chế's OWN newest amendment: since 2026-12-08 version 14 (Articles 6 and 7 — who may review
+//     a seller, and when: the buyer's "I bought this" and the "Chatted with this seller" review; a Quy chế-only amendment, the
+//     Terms stay at version 5). /regulations (META + Article 17's newest entry) and the /regulations/v13 archive ("replaced from
+//     …", through legal-archive.ts V13_SUPERSEDED_BY) read it; /legal/ranking's "Last updated" read it for versions 8 to 11 and
+//     13 and is a literal since (ranking-disclosure.ts RANKING_DISCLOSURE_UPDATED: version 14 does not change that page). It
+//     switches nothing at runtime: Profile.tosVersion stamps the TERMS version.
+//     ⚠️ Versions 4 (29/10/2026), 5 (03/11/2026), 6 (25/11/2026), 7 (29/11/2026), 8, 9, 10 and 11 (all 30/11/2026), 12
+//     (02/12/2026) and 13 (03/12/2026) used this record before; their dates are LITERALS in legal-archive.ts (V3_SUPERSEDED_BY
+//     to V12_SUPERSEDED_BY).
 //     ⚠️ IT USED TO BE VERSION 3 (Article 14 — UX program 2's ranking; published and in force 05/10/2026,
 //     immediate). Re-using the record for version 4 moved those dates out of it: they are LITERALS now, in
 //     legal-archive.ts (V2_SUPERSEDED_BY), which the /regulations/v2 archive and version 3's Article 17 entry read.
@@ -77,7 +79,8 @@
 // version 9, and — owner, 2026-11-30: "ios and android apps next they should show ads too", legal "Immediate" — the Quy
 // chế's version 10, and — owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled" — the Quy chế's version 11,
 // and — owner, 2026-12-02, asked: "same day" — the Quy chế's version 12, and — owner, 2026-12-03, asked whether it may
-// start that day without notice: "1 yes" — the Quy chế's version 13 (below). The next amendment drops the flag and gets its
+// start that day without notice: "1 yes" — the Quy chế's version 13, and — owner NOT YET ASKED about the timing, confirm
+// before the deploy — the Quy chế's version 14 (below). The next amendment drops the flag and gets its
 // 6 days again unless the owner decides otherwise for THAT amendment. Quy chế Article 15's 5-day promise stays
 // in the text for every amendment after these.
 //
@@ -133,7 +136,7 @@ export const LEGAL_AMENDMENT: LegalAmendment = {
 }
 
 /**
- * THE QUY CHẾ'S NEWEST AMENDMENT — VERSION 13 SINCE 2026-12-03 (the last ⛔ below). The record was first written for
+ * THE QUY CHẾ'S NEWEST AMENDMENT — VERSION 14 SINCE 2026-12-08 (the last ⛔ below). The record was first written for
  * THE QUY CHẾ'S VERSION 4 — a Quy chế-only amendment of Article 14: the home page shows only listings dealt on the
  * platform. Its default feed, its Outstanding businesses and per-category rails, and the For You rail wherever it
  * appears leave out listings whose button takes the user to another website (Article 3's linked listings and partner bookings) (src/lib/in-app-listing.ts —
@@ -149,7 +152,8 @@ export const LEGAL_AMENDMENT: LegalAmendment = {
  * corrects it again the same day (Google's ads in the apps), and for version 11, which corrects it once more (the feeds'
  * native ad placements): one date to set. A literal (2026-11-30) while version 12, which did not change that page, held this
  * record. ⛔ It is tied here ONCE MORE for version 13, whose deploy changes "Ads and commission"; legal-copy.test.tsx holds the
- * tie only while REGULATIONS_VERSION is '13'.
+ * tie only while REGULATIONS_VERSION is '13'. A literal (2026-12-03) since version 14, which does not change that page, holds
+ * this record.
  *
  * ⛔ IMMEDIATE — THE OWNER'S DECISION (2026-10-28, AskUserQuestion: "The marketplace rules (Quy chế, Article 14)
  * currently say no home-page listing is hidden … When should it take effect?" → "Immediately (Recommended)" — in force
@@ -244,15 +248,28 @@ export const LEGAL_AMENDMENT: LegalAmendment = {
  * version 12 is archived at /regulations/v12. The Terms do not change; /privacy (under PRIVACY_TEXT_PUBLISHED, the same day),
  * /legal/ranking (dated by this record again) and /advertising-policy move with it.
  * ⛔ IMMEDIATE, LIKE VERSIONS 8 TO 12 (owner, 2026-12-03, asked whether it may start that day without the 5 days' notice: "1 yes").
- * Scoped to version 13 — do not copy the flag forward. The gate sees this one: it ships on 2026-12-03 ICT with
- * LEGAL_AMENDMENT_IMMEDIATE=2026-12-03, or it is re-dated — both dates here, PRIVACY_TEXT_PUBLISHED, and the "3 December 2026"
- * that /privacy (the cookies paragraph) and /advertising-policy (the "Google ads" section) print.
+ * Scoped to version 13 — do not copy the flag forward. Version 13 took effect on 03/12/2026; those dates are literals in
+ * legal-archive.ts (V12_SUPERSEDED_BY) since the re-use below.
+ * ⛔ SINCE 2026-12-08 THIS RECORD IS VERSION 14, a Quy chế-only amendment of Articles 6 and 7, on BOTH editions (owner,
+ * 2026-12-08: "both go now"): who may review a seller, and when. In the chat the buyer may ask the seller to confirm that a
+ * purchase, rental, lesson or service took place, and once the seller confirms the buyer may review them; a purchase's review
+ * reads "Verified buyer" and counts toward the trust score, a rental's, lesson's or service's reads "Confirmed …" and does not
+ * (src/lib/service-deal.ts DEAL_KINDS 'purchase', POST /api/conversations/[id]/deal {action:'request'}). Where no transaction
+ * is recorded, the buyer may rate how the seller dealt with them in a conversation — the seller's first reply there at least 3
+ * days old, the buyer's account at least 7 days old or phone-verified, no sale to them, accepted offer, request or
+ * confirmation in that conversation, and no "No" from them — a review labelled "Chatted with this seller" that counts in the
+ * shown rating and count, never toward the trust score, and is the conversation's one review (src/lib/chat-review.ts
+ * mayReviewChat). CHANGES_V14 says so; version 13 is archived at /regulations/v13. The Terms, /privacy and /legal/ranking do
+ * not change (RANKING_DISCLOSURE_UPDATED is a literal again).
+ * ⛔ IMMEDIATE, LIKE VERSIONS 8 TO 13 — BUT THE OWNER HAS NOT BEEN ASKED ABOUT THIS AMENDMENT'S TIMING: confirm before the
+ * deploy. Scoped to version 14 — do not copy the flag forward. The gate sees this one: it ships on 2026-12-08 ICT with
+ * LEGAL_AMENDMENT_IMMEDIATE=2026-12-08, or it is re-dated (both dates here) to the day it ships.
  */
 export const REGULATIONS_AMENDMENT: LegalAmendment = {
-  published: '2026-12-03',
-  inForce: '2026-12-03',
-  // ⛔ VERSION 13 (owner, 2026-12-03: "also double the frequency of adds", "look for more creative places to place ads") — in force
-  // on the deploy day, no notice window, no announcement. The owner, asked: "1 yes".
+  published: '2026-12-08',
+  inForce: '2026-12-08',
+  // ⛔ VERSION 14 (owner, 2026-12-08: "both go now" — who may review a seller, and when) — in force on the deploy day, no notice
+  // window, no announcement. ⛔ The owner has NOT been asked about the timing: confirm before the deploy.
   // Scoped to THIS amendment — do not copy it forward.
   immediate: true,
 }

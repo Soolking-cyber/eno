@@ -104,7 +104,10 @@
 //   · V11_SUPERSEDED_BY — LITERALS since the Quy chế's version 13 re-used REGULATIONS_AMENDMENT (2026-12-03): version 12's real
 //     dates, published and in force 02/12/2026 (immediate). They also date version 12's Article 17 entry and the META of the
 //     /regulations/v12 archive;
-//   · V12_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '13'.
+//   · V12_SUPERSEDED_BY — LITERALS since the Quy chế's version 14 re-used REGULATIONS_AMENDMENT (2026-12-08): version 13's real
+//     dates, published and in force 03/12/2026 (immediate). They also date version 13's Article 17 entry and the META of the
+//     /regulations/v13 archive;
+//   · V13_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '14'.
 //   ⚠️ SAME-DAY SUCCESSORS (versions 9, 10 and 11 on version 8's day): V7_SUPERSEDED_BY to V10_SUPERSEDED_BY print the same
 //   date, which is true. Only the order is held strictly (legal-archive.test.ts): a later version is never
 //   dated BEFORE an earlier one.
@@ -114,6 +117,10 @@
 // ⚠️ THE QUY CHẾ'S VERSION 12 IS ARCHIVED SINCE ITS VERSION 13 (2026-12-03, a Quy chế-only amendment of Article 14: more places for
 // Google's ads, and the “Remove ads” button; IMMEDIATE): src/app/[lang]/regulations/v12, the Quy chế in force from 02/12/2026
 // until version 13's deploy. Permanently, like the others.
+// ⚠️ THE QUY CHẾ'S VERSION 13 IS ARCHIVED SINCE ITS VERSION 14 (2026-12-08, a Quy chế-only amendment of Articles 6 and 7: who may
+// review a seller, and when — the buyer's "I bought this" and the "Chatted with this seller" review; IMMEDIATE):
+// src/app/[lang]/regulations/v13, the Quy chế in force from 03/12/2026 until version 14's deploy. Permanently, like the others.
+// It prints Article 17 in full on its one page (the live page has printed only its newest entry since 2026-12-04).
 
 import { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT, dateEn, dateVi } from './legal-amendment'
 
@@ -473,13 +480,13 @@ export const V12_PATHS = { regulations: archivedPath('regulations', V12) } as co
 /**
  * The amendment that replaced the Quy chế's version 12: version 13 (Article 14 — more places for Google's ads in the listing feeds
  * and on the public content pages, and the “Remove ads” button, which turns them off only on Google's confirmation; owner,
- * 2026-12-03: "also double the frequency of adds", "look for more creative places to place ads"). See the ⛔ above before
- * touching REGULATIONS_AMENDMENT.
+ * 2026-12-03: "also double the frequency of adds", "look for more creative places to place ads").
+ * ⛔ LITERALS: REGULATIONS_AMENDMENT moved on to version 14 (see the ⛔ above); these never change again.
  */
 export const V12_SUPERSEDED_BY = {
   version: '13',
-  published: REGULATIONS_AMENDMENT.published,
-  inForce: REGULATIONS_AMENDMENT.inForce,
+  published: '2026-12-03',
+  inForce: '2026-12-03',
 } as const
 
 export const V12_SUPERSEDED = {
@@ -487,4 +494,29 @@ export const V12_SUPERSEDED = {
   publishedEn: dateEn(V12_SUPERSEDED_BY.published),
   inForceVi: dateVi(V12_SUPERSEDED_BY.inForce),
   inForceEn: dateEn(V12_SUPERSEDED_BY.inForce),
+} as const
+
+/** The Quy chế's version 13 — a literal for the same reason as V1 to V12. */
+export const V13 = '13'
+
+/** Where the Quy chế's version 13 is published. The Quy chế only: the Terms never had a version 13. */
+export const V13_PATHS = { regulations: archivedPath('regulations', V13) } as const
+
+/**
+ * The amendment that replaced the Quy chế's version 13: version 14 (Articles 6 and 7 — who may review a seller, and when: the
+ * buyer may ask the seller to confirm a purchase, rental, lesson or service, and where no transaction is recorded may rate how
+ * the seller dealt with them in a conversation, a review that never counts toward the trust score; owner, 2026-12-08: "both go
+ * now"). See the ⛔ above before touching REGULATIONS_AMENDMENT.
+ */
+export const V13_SUPERSEDED_BY = {
+  version: '14',
+  published: REGULATIONS_AMENDMENT.published,
+  inForce: REGULATIONS_AMENDMENT.inForce,
+} as const
+
+export const V13_SUPERSEDED = {
+  publishedVi: dateVi(V13_SUPERSEDED_BY.published),
+  publishedEn: dateEn(V13_SUPERSEDED_BY.published),
+  inForceVi: dateVi(V13_SUPERSEDED_BY.inForce),
+  inForceEn: dateEn(V13_SUPERSEDED_BY.inForce),
 } as const

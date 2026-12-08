@@ -30,8 +30,10 @@ const reviews: SellerReviewPreview[] = [
   { author: 'Bao', rating: 5, text: 'Great teacher', verified: true, basis: 'lesson', createdAt: '2026-11-01T00:00:00.000Z' },
   { author: 'Chi', rating: 4, text: 'Fast fix', verified: true, basis: 'service', createdAt: '2026-11-01T00:00:00.000Z' },
   { author: 'Dung', rating: 4, text: 'Good bike', verified: true, createdAt: '2026-11-01T00:00:00.000Z' },
+  // A (2026-12-08): a review from a chat alone — "Chatted with this seller", never "Verified".
+  { author: 'Em', rating: 3, text: 'Slow replies', verified: true, basis: 'chat', createdAt: '2026-11-01T00:00:00.000Z' },
 ]
-const view = () => render(<ReviewsPreview reviews={reviews} total={4} avg={4.5} sellerHref="/sellers/s1" />)
+const view = () => render(<ReviewsPreview reviews={reviews} total={5} avg={4.2} sellerHref="/sellers/s1" />)
 const badgeOf = (author: string) => screen.getByText(author).parentElement!.textContent!.replace(author, '').trim()
 
 afterEach(() => { cleanup(); lang.code = 'en' })
@@ -43,17 +45,19 @@ describe('the listing page\'s review badge', () => {
     expect(badgeOf('Bao')).toBe('Confirmed lesson')
     expect(badgeOf('Chi')).toBe('Confirmed service')
     expect(badgeOf('Dung')).toBe('Verified buyer')
-    for (const a of ['An', 'Bao', 'Chi']) expect(badgeOf(a)).not.toMatch(/verified/i)
+    expect(badgeOf('Em')).toBe('Chatted with this seller')
+    for (const a of ['An', 'Bao', 'Chi', 'Em']) expect(badgeOf(a)).not.toMatch(/verified/i)
   })
 
-  it('Vietnamese: Thuê / Buổi học / Dịch vụ đã xác nhận — never "xác minh"; no basis keeps Đã mua', () => {
+  it('Vietnamese: Thuê / Buổi học / Dịch vụ đã xác nhận — never "xác minh"; no basis is Người mua đã xác minh, Article 6\'s own words (v14)', () => {
     lang.code = 'vi'
     view()
     expect(badgeOf('An')).toBe('Thuê đã xác nhận')
     expect(badgeOf('Bao')).toBe('Buổi học đã xác nhận')
     expect(badgeOf('Chi')).toBe('Dịch vụ đã xác nhận')
-    expect(badgeOf('Dung')).toBe('Đã mua')
-    for (const a of ['An', 'Bao', 'Chi']) expect(badgeOf(a)).not.toMatch(/xác minh/)
+    expect(badgeOf('Dung')).toBe('Người mua đã xác minh')
+    expect(badgeOf('Em')).toBe('Đã trò chuyện với người bán')
+    for (const a of ['An', 'Bao', 'Chi', 'Em']) expect(badgeOf(a)).not.toMatch(/xác minh/)
   })
 })
 
@@ -66,16 +70,18 @@ describe('the storefront\'s review badge (source pin + curated Vietnamese)', () 
     expect(src).toMatch(/r\.basis === 'rental' \? <Tr text="Confirmed rental" \/>/)
     expect(src).toMatch(/r\.basis === 'lesson' \? <Tr text="Confirmed lesson" \/>/)
     expect(src).toMatch(/r\.basis === 'service' \? <Tr text="Confirmed service" \/>/)
+    expect(src).toMatch(/r\.basis === 'chat' \? <Tr text="Chatted with this seller" \/>/)
     expect(src).toMatch(/: <Tr text="Verified buyer" \/>/)
     expect(src).not.toMatch(/Verified (renter|student|client)/)
     // …and the seal only for "Verified buyer".
-    expect(src).toMatch(/\{r\.basis \? <CheckCircle2 aria-hidden className="h-3 w-3" \/> : <ShieldCheck aria-hidden className="h-3 w-3" \/>\}/)
+    expect(src).toMatch(/\{r\.basis === 'chat' \? <MessageCircle aria-hidden className="h-3 w-3" \/> : r\.basis \? <CheckCircle2 aria-hidden className="h-3 w-3" \/> : <ShieldCheck aria-hidden className="h-3 w-3" \/>\}/)
   })
   it('each has curated Vietnamese; the retired "Verified renter / student / client" have none', () => {
     expect(VI_OVERRIDES['Confirmed rental']).toBe('Thuê đã xác nhận')
     expect(VI_OVERRIDES['Confirmed lesson']).toBe('Buổi học đã xác nhận')
     expect(VI_OVERRIDES['Confirmed service']).toBe('Dịch vụ đã xác nhận')
     expect(VI_OVERRIDES['Verified buyer']).toBe('Người mua đã xác minh')
+    expect(VI_OVERRIDES['Chatted with this seller']).toBe('Đã trò chuyện với người bán')
     for (const k of ['Verified renter', 'Verified student', 'Verified client']) expect(VI_OVERRIDES[k]).toBeUndefined()
   })
 })
@@ -83,7 +89,7 @@ describe('the storefront\'s review badge (source pin + curated Vietnamese)', () 
 describe('the Help center\'s review badge (source pin)', () => {
   const src = code('src/components/marketplace/help-center.tsx')
   it('a basis review reads Confirmed …, with no seal; no basis keeps the sealed Verified buyer', () => {
-    expect(src).toMatch(/review\.basis \? \(\s*<Badge variant="brand" size="sm">\s*<CheckCircle2 className="size-3" \/>\s*\{review\.basis === 'rental' \? <Tr text="Confirmed rental" \/>\s*: review\.basis === 'lesson' \? <Tr text="Confirmed lesson" \/>\s*: <Tr text="Confirmed service" \/>\}/)
+    expect(src).toMatch(/review\.basis \? \(\s*<Badge variant="brand" size="sm">\s*\{review\.basis === 'chat' \? <MessageCircle className="size-3" \/> : <CheckCircle2 className="size-3" \/>\}\s*\{review\.basis === 'rental' \? <Tr text="Confirmed rental" \/>\s*: review\.basis === 'lesson' \? <Tr text="Confirmed lesson" \/>\s*: review\.basis === 'chat' \? <Tr text="Chatted with this seller" \/>\s*: <Tr text="Confirmed service" \/>\}/)
     expect(src).toMatch(/<ShieldCheck className="size-3" \/>\s*<Tr text="Verified buyer" \/>/)
   })
 })

@@ -2,7 +2,7 @@ import { IS_MARKETPLACE, SITE_NAME } from '@/lib/edition'
 import { OPERATOR_REGISTERED, PRELAUNCH } from '@/lib/site-legal'
 import { LEGAL_BASIS } from '@/lib/compliance/legal-basis'
 import { PROHIBITED_AMENDED, PROHIBITED_AMENDMENT } from '@/lib/compliance/legal-amendment'
-import { V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V2_SUPERSEDED, V3, V3_PATHS, V3_SUPERSEDED, V4, V4_PATHS, V4_SUPERSEDED, V5, V5_PATHS, V5_SUPERSEDED, V6, V6_PATHS, V6_SUPERSEDED, V7, V7_PATHS, V7_SUPERSEDED, V8, V8_PATHS, V8_SUPERSEDED, V9, V9_PATHS, V9_SUPERSEDED, V10, V10_PATHS, V10_SUPERSEDED, V11, V11_PATHS, V11_SUPERSEDED, V12, V12_PATHS, V12_SUPERSEDED } from '@/lib/compliance/legal-archive'
+import { V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V2_SUPERSEDED, V3, V3_PATHS, V3_SUPERSEDED, V4, V4_PATHS, V4_SUPERSEDED, V5, V5_PATHS, V5_SUPERSEDED, V6, V6_PATHS, V6_SUPERSEDED, V7, V7_PATHS, V7_SUPERSEDED, V8, V8_PATHS, V8_SUPERSEDED, V9, V9_PATHS, V9_SUPERSEDED, V10, V10_PATHS, V10_SUPERSEDED, V11, V11_PATHS, V11_SUPERSEDED, V12, V12_PATHS, V12_SUPERSEDED, V13, V13_PATHS, V13_SUPERSEDED } from '@/lib/compliance/legal-archive'
 
 /**
  * ARTICLE 17 OF THE QUY CHẾ — THE CHANGE LOG, AND THE PAGES THAT PRINT IT (owner, 2026-12-04: "fix regulations page … make it
@@ -17,8 +17,9 @@ import { V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V2_SUPERSEDED, V3, V3_PATHS,
  * (Article 15: "the version in force is always published at /regulations"); regulations-size.test.tsx holds that.
  * ⛔ TOO LONG AGAIN? MOVE TEXT TO ANOTHER PAGE THE SAME WAY. Never shorten or drop a word of the legal text to fit: that is an
  * amendment (Article 15). regulations-size.test.tsx fails before a page can go over.
- * ⛔ WHEN VERSION 13 IS ARCHIVED (regulations/v13), its Article 17 prints every entry up to its own version, typed into that file,
- * like /regulations/v12: never only the one entry the live page prints, and never this live list, which later versions lengthen.
+ * ⛔ WHEN A VERSION IS ARCHIVED (regulations/v<N>), its Article 17 prints every entry up to its own version, typed into that file,
+ * like /regulations/v12 and /regulations/v13 (2026-12-08, version 14): never only the one entry the live page prints, and never
+ * this live list, which later versions lengthen. regulations-size.test.tsx checks every archive from version 13.
  */
 const S = SITE_NAME
 /** Law 122/2025 and its implementing Decree 248/2026 — typed once, in legal-basis.ts. */
@@ -332,6 +333,31 @@ const CHANGES_V13: Para[] = [
   },
 ]
 
+/**
+ * VERSION 14's entry (owner, 2026-12-08: "both go now" — who may review a seller, and when). Same rule as the lists above: one
+ * item per substantive edit, saying what the text now says and, for an amended sentence, what it said before. ⛔ BOTH EDITIONS:
+ * Articles 6 and 7 are the same on both. Item (1) is Article 6's rights sentence; (2) and (3) are the two paragraphs it now points
+ * to — B, the buyer's "I bought this", and A, "Chatted with this seller"; (4) is Article 7's Step 6.
+ */
+const CHANGES_V14: Para[] = [
+  {
+    vi: 'sửa đổi quyền của người mua tại Điều 6: người mua được đánh giá người bán theo hai đoạn tiếp theo của Điều này (trước đây ghi là người mua được đánh giá người bán sau khi giao dịch hoàn tất)',
+    en: 'amend the buyers’ rights in Article 6: a buyer may review a seller as set out in the two paragraphs that follow (it previously said that a buyer may review a seller after a completed transaction)',
+  },
+  {
+    vi: 'bổ sung tại Điều 6 đoạn về đánh giá sau giao dịch: người mua được đánh giá người bán sau khi giao dịch hoàn tất; trong cuộc trò chuyện giữa hai bên trên sàn, người mua có thể yêu cầu người bán xác nhận việc mua hàng, thuê, học hoặc sử dụng dịch vụ đã diễn ra, và khi người bán xác nhận, giao dịch được coi là đã hoàn tất và được cả hai bên xác nhận; đánh giá sau khi mua hàng, kể cả khi người bán xác nhận việc mua theo yêu cầu của người mua, được ghi “Người mua đã xác minh” và được tính vào điểm uy tín của người bán, còn đánh giá sau khi việc thuê, học hoặc sử dụng dịch vụ đã được xác nhận thì không',
+    en: 'add to Article 6 the paragraph on reviews after a transaction: a buyer may review a seller after a completed transaction; in their conversation on the platform the buyer may ask the seller to confirm that a purchase, rental, lesson or service took place, and once the seller confirms, the transaction counts as completed and confirmed by both parties; a review after a purchase, including one the seller confirmed at the buyer’s request, reads “Verified buyer” and counts toward the seller’s trust score, and one after a confirmed rental, lesson or service does not',
+  },
+  {
+    vi: 'bổ sung tại Điều 6 đoạn về đánh giá cuộc trò chuyện: người mua cũng được đánh giá cách người bán trao đổi với mình trong một cuộc trò chuyện trên sàn chưa ghi nhận giao dịch nào, khi người mua đã nhắn ít nhất 2 tin trong cuộc trò chuyện đó, tin nhắn trả lời đầu tiên của người bán trong cuộc trò chuyện đó đã được gửi từ ít nhất 3 ngày trước, tài khoản của người mua đã được tạo từ ít nhất 7 ngày trước hoặc có số điện thoại đã xác minh, tin đăng chưa được đánh dấu đã bán cho người mua, trong cuộc trò chuyện chưa ghi nhận đề nghị giá được chấp nhận, yêu cầu xác nhận hay xác nhận nào, người mua chưa cho biết mình không mua, và người mua chưa để lại đánh giá như vậy cho người bán đó; đánh giá này được ghi “Đã trò chuyện với người bán”, được tính vào điểm đánh giá và số lượt đánh giá hiển thị của người bán nhưng không bao giờ được tính vào điểm uy tín, và là đánh giá duy nhất của cuộc trò chuyện đó',
+    en: 'add to Article 6 the paragraph on reviews of a conversation: a buyer may also rate how a seller dealt with them in a conversation on the platform where no transaction is recorded, once the buyer has written at least twice in that conversation, the seller’s first reply in that conversation is at least 3 days old, if the buyer’s account is at least 7 days old or has a verified phone number, the listing has not been marked sold to the buyer, no accepted offer, request or confirmation is recorded in the conversation, the buyer has not said they did not buy, and the buyer has not already left such a review of that seller; such a review reads “Chatted with this seller”, counts in the seller’s shown rating and number of reviews but never toward the trust score, and remains that conversation’s only review',
+  },
+  {
+    vi: 'sửa đổi Bước 6 tại Điều 7: sau giao dịch, người bán đánh dấu tin đã bán, hoặc xác nhận trong cuộc trò chuyện việc mua hàng, thuê, học hoặc sử dụng dịch vụ đã diễn ra, và người mua có thể đánh giá người bán theo Điều 6 (trước đây ghi là người bán đánh dấu tin đã bán và người mua có thể đánh giá người bán)',
+    en: 'amend Step 6 of Article 7: afterwards the seller marks the listing sold, or confirms in the conversation that the purchase, rental, lesson or service took place, and the buyer may review the seller as set out in Article 6 (it previously said that the seller marks the listing sold and the buyer may review the seller)',
+  },
+]
+
 const numbered = (changes: Para[], lang: 'vi' | 'en') => changes.map((c, i) => `(${i + 1}) ${c[lang]}`).join('; ')
 
 // ⚠️ APPEND-ONLY. One dated entry per amendment, newest last; never rewrite an old entry. Dates are
@@ -458,13 +484,21 @@ IS_MARKETPLACE
   vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V11_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V11}) được lưu tại ${V11_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V12, 'vi')}.`,
   en: `Amendments published on and in force from ${V11_SUPERSEDED.inForceEn}; the previous text (version ${V11}) is archived at ${V11_PATHS.regulations}. They: ${numbered(CHANGES_V12, 'en')}.`,
 },
-// VERSION 13's entry (owner, 2026-12-03: "also double the frequency of adds") — immediate pending the owner's word on the
-// timing (legal-amendment.ts), so one date. BOTH editions (CHANGES_V13). Dated through V12_SUPERSEDED:
-// REGULATIONS_AMENDMENT's dates today, a literal once a version 14 re-uses that record (legal-archive.test.ts).
+// VERSION 13's entry (owner, 2026-12-03: "also double the frequency of adds") — immediate (the owner, asked: "1 yes"), so one
+// date. BOTH editions (CHANGES_V13). Dated through V12_SUPERSEDED: a literal 03/12/2026 since version 14 re-used
+// REGULATIONS_AMENDMENT.
 {
   version: '13',
   vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V12_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V12}) được lưu tại ${V12_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V13, 'vi')}.`,
   en: `Amendments published on and in force from ${V12_SUPERSEDED.inForceEn}; the previous text (version ${V12}) is archived at ${V12_PATHS.regulations}. They: ${numbered(CHANGES_V13, 'en')}.`,
+},
+// VERSION 14's entry (owner, 2026-12-08: "both go now") — immediate, the owner NOT YET ASKED about the timing (legal-amendment.ts),
+// so one date. BOTH editions (CHANGES_V14). Dated through V13_SUPERSEDED: REGULATIONS_AMENDMENT's dates today, a literal once a
+// version 15 re-uses that record (legal-archive.test.ts).
+{
+  version: '14',
+  vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V13_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V13}) được lưu tại ${V13_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V14, 'vi')}.`,
+  en: `Amendments published on and in force from ${V13_SUPERSEDED.inForceEn}; the previous text (version ${V13}) is archived at ${V13_PATHS.regulations}. They: ${numbered(CHANGES_V14, 'en')}.`,
 },
 ]
 

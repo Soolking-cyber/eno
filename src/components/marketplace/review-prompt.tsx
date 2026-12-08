@@ -29,12 +29,17 @@ import type { DealKind } from '@/lib/service-deal'
  * the card closes for good. The buyer still writes the review; the seller never can. The card is offered only once the
  * seller's 10-minute undo has closed (spec v3 A2 — the server's `review_not_open` otherwise), and a refusal on a service
  * deal is worded for a rental / lesson / service, never with the goods sentence about "the buyer of this item".
+ *
+ * A CHAT REVIEW (`chat` — A, owner 2026-12-08, src/lib/chat-review.ts): no sale, the buyer talked with the seller here.
+ * The stars come at once under "How did {seller} deal with you?", with one line saying how it will show ("Chatted with this
+ * seller"). Its ✕ is REMEMBERED for this chat (localStorage, best-effort): an optional review must not come back every visit.
  */
 export function ReviewPrompt({
   sellerId,
   sellerName,
   conversationId,
   dealKind,
+  chat = false,
   className,
 }: {
   sellerId: string
@@ -42,10 +47,29 @@ export function ReviewPrompt({
   conversationId: string
   /** Set when the card is open on the strength of a seller-confirmed service deal: the "did you…?" question comes first. */
   dealKind?: DealKind | null
+  /** A: the card is open on the strength of the chat alone (the thread's `mayReviewChat`). */
+  chat?: boolean
   className?: string
 }) {
   const { tr } = useLanguage()
-  const [state, setState] = useState<'question' | 'declining' | 'ask' | 'sending' | 'done' | 'dismissed'>(dealKind ? 'question' : 'ask')
+  // A chat card's ✕ is kept per chat, on this device (/privacy: "whether you dismissed a prompt"). Read in the first render too,
+  // so a closed card never flashes back: the thread loads client-side, after hydration, so storage is there to read (it can
+  // throw — private mode — and then the card shows). The effect covers a card reused for another chat.
+  const chatDismissKey = `eno:chat-review-dismissed:${conversationId}`
+  const [state, setState] = useState<'question' | 'declining' | 'ask' | 'sending' | 'done' | 'dismissed'>(() => {
+    if (chat && typeof window !== 'undefined') {
+      try { if (window.localStorage.getItem(chatDismissKey) === '1') return 'dismissed' } catch { /* storage blocked: the card shows */ }
+    }
+    return dealKind ? 'question' : 'ask'
+  })
+  useEffect(() => {
+    if (!chat) return
+    try { if (window.localStorage.getItem(chatDismissKey) === '1') setState('dismissed') } catch { /* storage blocked: the card shows */ }
+  }, [chat, chatDismissKey])
+  const dismiss = () => {
+    setState('dismissed')
+    if (chat) { try { window.localStorage.setItem(chatDismissKey, '1') } catch { /* best-effort */ } }
+  }
   const [rating, setRating] = useState(0)
   const [text, setText] = useState('')
   /**
@@ -131,8 +155,9 @@ export function ReviewPrompt({
       // Retrying cannot help, so say why and put the card away rather than "try again".
       if (res.status === 403 && err === 'not_transacted') {
         setState('dismissed')
-        toast.error(dealKind
+        toast.error(dealKind || chat
           // A deal (a service or a buyer-asked purchase): the confirmation stopped counting (withdrawn by an admin, taken down).
+          // A chat: a deal or a sale started on the thread meanwhile, or the listing was taken down.
           ? tr('This can no longer be reviewed from this chat.', 'Không thể đánh giá từ cuộc trò chuyện này nữa.')
           : tr('Only the buyer of this item can review the seller.', 'Chỉ người mua món hàng này mới có thể đánh giá người bán.'))
         return
@@ -194,7 +219,7 @@ export function ReviewPrompt({
             <p className="min-w-0 flex-1 text-xs font-medium text-foreground">{question.replace('{seller}', () => sellerName)}</p>
             <IconButton
               size="xs"
-              onClick={() => setState('dismissed')}
+              onClick={dismiss}
               aria-label={tr('Dismiss', 'Đóng')}
               className="h-auto w-auto p-1 text-ink-4 transition-colors hover:text-foreground"
             >
@@ -231,11 +256,14 @@ export function ReviewPrompt({
       <div className="rounded-2xl bg-tint px-3 py-2.5 duration-200 ease-out animate-in fade-in">
         <div className="flex items-start gap-1.5">
           <p className="min-w-0 flex-1 text-xs font-medium text-foreground">
-            {tr('How was your experience with {seller}?', 'Trải nghiệm của bạn với {seller} thế nào?').replace('{seller}', sellerName)}
+            {(chat ? tr('How did {seller} deal with you?', '{seller} trao đổi với bạn thế nào?') : tr('How was your experience with {seller}?', 'Trải nghiệm của bạn với {seller} thế nào?')).replace('{seller}', () => sellerName)}
+            {chat && (
+              <span className="block font-normal text-muted-foreground">{tr('Shows as “Chatted with this seller”', 'Hiển thị là “Đã trò chuyện với người bán”')}</span>
+            )}
           </p>
           <IconButton
             size="xs"
-            onClick={() => setState('dismissed')}
+            onClick={dismiss}
             aria-label={tr('Dismiss', 'Đóng')}
             className="h-auto w-auto p-1 text-ink-4 transition-colors hover:text-foreground"
           >

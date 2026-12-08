@@ -23,6 +23,7 @@ export function DealRequestPrompt({
   kind,
   sellerName,
   onAsked,
+  onDismiss,
   className,
 }: {
   conversationId: string
@@ -32,6 +33,8 @@ export function DealRequestPrompt({
   sellerName: string
   /** Reload the thread: its next read says 'pending' and the card goes. */
   onAsked: () => void
+  /** The ✕: the page may then offer the chat review in its place (A). */
+  onDismiss?: () => void
   className?: string
 }) {
   const { tr } = useLanguage()
@@ -110,7 +113,7 @@ export function DealRequestPrompt({
         </Button>
         <IconButton
           size="xs"
-          onClick={() => setState('dismissed')}
+          onClick={() => { setState('dismissed'); onDismiss?.() }}
           aria-label={tr('Dismiss', 'Đóng')}
           className="h-auto w-auto p-1 text-ink-4 transition-colors hover:text-foreground"
         >

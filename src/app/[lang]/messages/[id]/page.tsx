@@ -388,6 +388,9 @@ type Thread = {
   hasReviewed?: boolean // buyer side: this conversation already produced a review → no prompt
   mayReviewSale?: boolean // buyer side: the seller named ME as the buyer and I never said "No" (the server's mayReviewDeal)
   mayReviewOffer?: boolean // buyer side: an accepted offer here would count (not taken down; I never said "No")
+  /** A (2026-12-08): the buyer may rate the seller from this chat alone ("Chatted with this seller"). Sent on the one-time
+   *  open only (`?opened=1`); a poll omits it and fetchThread keeps the open's answer. */
+  mayReviewChat?: boolean
   /**
    * THE SERVICE-DEAL LOOP (src/lib/service-deal.ts) — present only on a rental / lesson / service thread, and only on its
    * side: the BUYER gets `mayReviewService` (the seller confirmed it here and the card may open) and `dealKind` (what the
@@ -586,6 +589,8 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
    * on every bubble). One shared boolean could not express that, and trying to made the bar unreachable.
    */
   const [actionsFor, setActionsFor] = useState<string | null>(null)
+  /** B's "I bought this" card was ✕'d in this thread (this visit) — the chat review card may take its place (A). */
+  const [dealAskDismissedFor, setDealAskDismissedFor] = useState<string | null>(null)
 
   /**
    * ⛔ ONE CLOSE TIMER PER MESSAGE. There used to be a single anonymous timer for the whole thread:
@@ -977,6 +982,8 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
     // mid-POST can't render the message twice (server-confirmed wins).
     setThread((prev) => {
       const fresh: Thread = { ...data, messages: overlayOfferChoices(data.messages as Msg[], choices) }
+      // A: `mayReviewChat` comes with the one-time open only — a poll of the same thread keeps what the open said.
+      if (fresh.mayReviewChat === undefined && prev && prev.id === fresh.id && prev.mayReviewChat !== undefined) fresh.mayReviewChat = prev.mayReviewChat
       if (!prev) return fresh
       const temps = prev.messages.filter((m) => String(m.id).startsWith('temp-'))
       if (!temps.length) return fresh
@@ -2510,10 +2517,18 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
    */
   const dealTalk = (mine: boolean) => (thread?.messages ?? []).filter((m) => m.mine === mine && !m.deleted && !m.pending && !m.failed &&
     (!m.kind || m.kind === 'text' || m.kind === 'offer')).length
-  const showDealRequest = !!thread && !thread.iAmSeller && thread.dealRequest === 'available' && !!thread.dealKind && !!thread.listing &&
+  const showDealRequest = !!thread && !thread.iAmSeller && thread.dealRequest === 'available' && !!thread.dealKind && !!thread.listing && dealAskDismissedFor !== thread.id &&
     thread.kind === 'listing' && !thread.closed && !showReviewPrompt && !hasAcceptedOffer && !declinedHere &&
     (!askBuyerAboutSales || saleQuestionState === 'none') &&
     dealTalk(true) >= SERVICE_DEAL.MIN_BUYER_MESSAGES && dealTalk(false) >= SERVICE_DEAL.MIN_SELLER_MESSAGES
+  /**
+   * A (owner 2026-12-08) — "Chatted with this seller": the server's one-time answer (`mayReviewChat`, chat-review.ts), and only
+   * while no stronger card is open — the review card, the seller's "did you buy this?", B's "I bought this" (✕ it, and this
+   * one may follow) — nor a request waiting on the seller, an accepted offer, a "No" here, or a closed chat. Lowest of all.
+   */
+  const showChatReview = !!thread && !thread.iAmSeller && thread.mayReviewChat === true && !thread.hasReviewed && !!thread.counterpart.sellerId &&
+    thread.kind === 'listing' && !thread.closed && !showReviewPrompt && !showDealRequest && thread.dealRequest !== 'pending' &&
+    thread.mayReviewService !== true && !hasAcceptedOffer && !declinedHere && (!askBuyerAboutSales || saleQuestionState === 'none')
 
   // Safety interjections — pure render-time, no fetch/send involvement. THREE moments now:
   // the thread's first breath, the first off-platform lure, and the moment a price is agreed.
@@ -3910,6 +3925,17 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
               kind={thread.dealKind}
               sellerName={thread.counterpart.name}
               onAsked={() => { void load() }}
+              onDismiss={() => setDealAskDismissedFor(thread.id)}
+              className="px-4 pt-1.5"
+            />
+          )}
+          {showChatReview && thread && (
+            <ReviewPrompt
+              key={`chat:${thread.id}`}
+              sellerId={thread.counterpart.sellerId!}
+              sellerName={thread.counterpart.name}
+              conversationId={thread.id}
+              chat
               className="px-4 pt-1.5"
             />
           )}

@@ -20,6 +20,9 @@ const h = vi.hoisted(() => ({
   dealFails: null as null | Error,
   review: null as Row | null,
   reviewReads: 0,
+  /** A: the chat-review facts (readChatReviewFacts), and how often they were read. */
+  chatFacts: null as Row | null,
+  chatReads: 0,
 }))
 
 vi.mock('next/server', async (orig) => {
@@ -43,6 +46,8 @@ vi.mock('@/lib/messages', () => ({ MESSAGE_ROW_SELECT: {}, serializeMessage: (m:
 vi.mock('@/lib/storefront-gone', () => ({ isPublicListing: () => true, isStorefrontGone: async () => false }))
 vi.mock('@/lib/teachers/writer-verified', () => ({ writerVerified: async () => 'identity' }))
 vi.mock('@/lib/teachers/identity-mark', () => ({ IDENTITY_MARK_TP_SELECT: {}, identityMarkShownOnCard: async () => false }))
+vi.mock('@/lib/chat-review-server', () => ({ readChatReviewFacts: async () => { h.chatReads++; return h.chatFacts } }))
+vi.mock('@/lib/enforcement', () => ({ messagingGate: async () => null }))
 vi.mock('@/lib/db', () => ({
   db: {
     conversation: { findUnique: async () => h.convo, update: async () => ({}) },
@@ -90,6 +95,11 @@ const DEAL_KEYS = ['deal', 'mayReviewService', 'dealKind']
 
 beforeEach(() => {
   h.convo = thread(); h.kind = 'listing'; h.deal = null; h.dealReads = 0; h.dealFails = null; h.review = null; h.reviewReads = 0
+  h.chatFacts = {
+    sellerFirstReplyAt: new Date(Date.now() - 4 * 86_400_000), buyerMessages: 2, acceptedOffer: false, hasDealRow: false, sellerChatReviewed: false, blocked: false, enoDesk: false,
+    buyerCreatedAt: new Date(Date.now() - 30 * 86_400_000), phoneVerified: false,
+  }
+  h.chatReads = 0
 })
 
 describe('the seller side of an in-scope thread: `deal`', () => {
@@ -346,3 +356,54 @@ describe('⛔ review round 5 — the seller is offered a fresh confirm only wher
   })
 })
 
+
+/**
+ * A — "Chatted with this seller" (owner 2026-12-08): the buyer's `mayReviewChat`, asked on the page's one-time OPEN only.
+ * ⚠️ The open's own writes (the unread clear) are not this file's subject: it reads with `?peek=1` everywhere else, and the
+ * one-time open is answered here only far enough to read the key.
+ */
+describe('A — mayReviewChat, on the one-time open only', () => {
+  const open = async (as: string) => {
+    h.me = as
+    const res = await GET(new Request('http://localhost/api/conversations/thread-1?opened=1'), { params: Promise.resolve({ id: 'thread-1' }) })
+    return { status: res.status, body: (await res.json()) as Row }
+  }
+
+  it('the buyer\'s open: true when the rule holds; a poll carries no key and reads nothing', async () => {
+    expect((await open('buyer-1')).body.mayReviewChat).toBe(true)
+    expect(h.chatReads).toBe(1)
+    const poll = await get('buyer-1')
+    expect(poll.body).not.toHaveProperty('mayReviewChat')
+    expect(h.chatReads).toBe(1)
+  })
+
+  it('false when the facts refuse it (the seller replied a day ago)', async () => {
+    h.chatFacts = { ...h.chatFacts, sellerFirstReplyAt: new Date(Date.now() - 86_400_000) }
+    expect((await open('buyer-1')).body.mayReviewChat).toBe(false)
+  })
+
+  it('never asked for the seller, on a reviewed thread, or on a desk thread — no key, no read', async () => {
+    expect((await open('seller-1')).body).not.toHaveProperty('mayReviewChat')
+    h.review = { id: 'r1' }
+    expect((await open('buyer-1')).body).not.toHaveProperty('mayReviewChat')
+    h.review = null
+    h.kind = 'visa'
+    expect((await open('buyer-1')).body).not.toHaveProperty('mayReviewChat')
+    expect(h.chatReads).toBe(0)
+  })
+
+  it('⛔ a poll that sees a deal row (asked, then declined) says false, so the page drops the open\'s answer — still no chat read', async () => {
+    expect((await open('buyer-1')).body.mayReviewChat).toBe(true)
+    h.deal = confirmedAgo(3 * MIN, { confirmedAt: null, declinedAt: new Date() })
+    const poll = await get('buyer-1')
+    expect(poll.body.mayReviewChat).toBe(false)
+    expect(h.chatReads).toBe(1)
+  })
+
+  it('a failed read fails soft: 200, false', async () => {
+    h.chatFacts = null
+    const r = await open('buyer-1')
+    expect(r.status).toBe(200)
+    expect(r.body.mayReviewChat).toBe(false)
+  })
+})

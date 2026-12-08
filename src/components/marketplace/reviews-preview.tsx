@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Star, ChevronRight, ShieldCheck, CheckCircle2 } from "@/components/ui/icons"
+import { Star, ChevronRight, ShieldCheck, CheckCircle2, MessageCircle } from "@/components/ui/icons"
 import { useLanguage, Tr } from '@/context/language-context'
 import { Badge } from '@/components/ui/badge'
 import { getInitials } from '@/lib/utils'
@@ -65,11 +65,12 @@ export function ReviewsPreview({
                     {/* What the review is OF (Review.basis, a seller-confirmed service deal): ⛔ "Confirmed …", never
                         "Verified", and no seal (spec v3 A1) — the storefront's words. No basis: a goods sale or an
                         accepted offer, as before. */}
-                    {r.basis ? <CheckCircle2 aria-hidden className="h-3 w-3" /> : <ShieldCheck aria-hidden className="h-3 w-3" />}
+                    {r.basis === 'chat' ? <MessageCircle aria-hidden className="h-3 w-3" /> : r.basis ? <CheckCircle2 aria-hidden className="h-3 w-3" /> : <ShieldCheck aria-hidden className="h-3 w-3" />}
                     {r.basis === 'rental' ? tr('Confirmed rental', 'Thuê đã xác nhận')
                       : r.basis === 'lesson' ? tr('Confirmed lesson', 'Buổi học đã xác nhận')
                       : r.basis === 'service' ? tr('Confirmed service', 'Dịch vụ đã xác nhận')
-                      : tr('Verified buyer', 'Đã mua')}
+                      : r.basis === 'chat' ? tr('Chatted with this seller', 'Đã trò chuyện với người bán')
+                      : tr('Verified buyer', 'Người mua đã xác minh')}
                   </Badge>
                 )}
               </div>

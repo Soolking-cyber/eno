@@ -5,7 +5,7 @@ import { HELP_TOPIC_SLUGS } from '@/lib/help-center'
 import { forumAuthorSelect, serializeForumPost } from '@/lib/forum/serialize'
 import { liveStorefrontWhere } from '@/lib/storefront-gone'
 import { storefrontAvatarUrl } from '@/lib/storefront-avatar'
-import { isMissingRelation, reviewBasis, type ServiceDealKind } from '@/lib/service-deal'
+import { isMissingRelation, reviewBasis, type ReviewBasis } from '@/lib/service-deal'
 
 // Server-side reads for the Help Center at /help.
 //
@@ -36,7 +36,7 @@ export type HelpReview = {
    * src/lib/service-deal.ts): the badge then reads "Confirmed rental / lesson / service" — ⛔ never "Verified" (spec v3
    * A1). Null for a goods sale or an accepted offer, which keep "Verified buyer".
    */
-  basis: ServiceDealKind | null
+  basis: ReviewBasis | null
   createdAt: string
 }
 

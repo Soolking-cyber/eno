@@ -145,7 +145,7 @@ export default function TrustPage() {
       </ContentSection>
 
       <ContentSection id="reviews" title="Reviews that can't be gamed" titleVi="Đánh giá không thể gian lận">
-          <p className="text-base leading-relaxed text-body"><Tr text="Only verified buyers — people who actually completed a deal through eno chat — can review, and each buyer counts once per 90 days. Ratings are statistically smoothed toward the platform average, so two perfect ratings can never beat two hundred near-perfect ones. Reply speed is judged the same way: a proven rate over many conversations beats a lucky streak of three." /></p>
+          <p className="text-base leading-relaxed text-body"><Tr text="Only verified buyers — people who completed a purchase through eno chat that the seller recorded or confirmed — count toward the score, and each buyer counts once per 90 days. Reviews of a confirmed rental, lesson or service, and “Chatted with this seller” reviews from buyers who only talked with the seller, show on the storefront but never count toward it." />{' '}<Tr text="Ratings are statistically smoothed toward the platform average, so two perfect ratings can never beat two hundred near-perfect ones. Reply speed is judged the same way: a proven rate over many conversations beats a lucky streak of three." /></p>
           <p className="text-base leading-relaxed text-body"><Tr text="Who says it matters too: reviews and reports from established, verified accounts carry full weight, while a day-old account carries very little — so burner accounts can neither inflate a friend nor sink a rival." /></p>
       </ContentSection>
 

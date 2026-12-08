@@ -116,7 +116,7 @@ describe('the log divides itself', () => {
 
   it('the published entries keep their order: later ones only follow', async () => {
     const { CHANGE_LOG } = (await load('marketplace')).log
-    expect(CHANGE_LOG.slice(0, 13).map((e) => e.version)).toEqual(['2', '3', null, '4', '5', '6', '7', '8', '9', '10', '11', '12', '13'])
+    expect(CHANGE_LOG.slice(0, 14).map((e) => e.version)).toEqual(['2', '3', null, '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14'])
   })
 
   it('the entry /regulations prints is found by its version, with any later one, and must exist', async () => {

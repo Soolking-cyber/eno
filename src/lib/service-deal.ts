@@ -439,9 +439,16 @@ export function localizeDealLine(text: string, lang: string): string {
   return text
 }
 
-/** Review.basis as stored: one of the three kinds, or null (a goods sale / accepted offer). Anything else reads as null. */
-export function reviewBasis(v: unknown): ServiceDealKind | null {
-  return isServiceDealKind(v) ? v : null
+/**
+ * What a review is OF, as Review.basis stores it: a seller-confirmed rental / lesson / service, or 'chat' — A, "Chatted with
+ * this seller" (owner 2026-12-08, src/lib/chat-review.ts) — or NULL: a goods sale, an accepted offer or a buyer-asked
+ * purchase, the "Verified buyer" reviews. ⛔ Every non-null basis is no trust input and never reads "Verified".
+ */
+export type ReviewBasis = ServiceDealKind | 'chat'
+
+/** Review.basis as stored: one of the kinds above, or null. Anything else reads as null. */
+export function reviewBasis(v: unknown): ReviewBasis | null {
+  return isServiceDealKind(v) || v === 'chat' ? v : null
 }
 
 /**

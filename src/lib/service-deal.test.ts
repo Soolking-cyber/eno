@@ -402,3 +402,11 @@ describe('B (2026-12-08) — the buyer asks, the seller confirms; goods join as 
     expect(isSellerDealLineKind('deal_requested')).toBe(false)
   })
 })
+
+describe('A (2026-12-08) — a chat review\'s basis', () => {
+  it('reads as \'chat\', and the JSON API never sends it as "verified" (the shipped apps print "Verified buyer" for it)', () => {
+    expect(reviewBasis('chat')).toBe('chat')
+    expect(reviewBasis('purchase')).toBeNull()
+    expect(apiReviewPreview({ verified: true, basis: 'chat' })).toEqual({ verified: false, basis: 'chat' })
+  })
+})

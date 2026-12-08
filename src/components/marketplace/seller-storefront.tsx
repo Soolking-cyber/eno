@@ -6,7 +6,7 @@ import { CalendarDay } from '@/components/marketplace/calendar-day'
 import { NOT_GOVERNMENT } from '@/lib/visa-provider'
 import { cache } from 'react'
 import { notFound } from 'next/navigation'
-import { AlertTriangle, Star, ShieldCheck, CheckCircle2 } from "@/components/ui/icons"
+import { AlertTriangle, Star, ShieldCheck, CheckCircle2, MessageCircle } from "@/components/ui/icons"
 import { db } from '@/lib/db'
 import { Button } from '@/components/ui/button'
 import { serializeListingCard, LISTING_CARD_SELECT } from '@/lib/serialize'
@@ -643,10 +643,11 @@ export async function SellerStorefront({ id }: { id: string }) {
                         {/* Worded by what the review is OF (Review.basis — curated VI in vi-overrides.ts). ⛔ A
                             seller-confirmed rental / lesson / service is "Confirmed …", never "Verified", and carries
                             no seal (spec v3 A1): a confirmation plus the buyer's "yes" is not proof of fulfilment. */}
-                        {r.basis ? <CheckCircle2 aria-hidden className="h-3 w-3" /> : <ShieldCheck aria-hidden className="h-3 w-3" />}{' '}
+                        {r.basis === 'chat' ? <MessageCircle aria-hidden className="h-3 w-3" /> : r.basis ? <CheckCircle2 aria-hidden className="h-3 w-3" /> : <ShieldCheck aria-hidden className="h-3 w-3" />}{' '}
                         {r.basis === 'rental' ? <Tr text="Confirmed rental" />
                           : r.basis === 'lesson' ? <Tr text="Confirmed lesson" />
                           : r.basis === 'service' ? <Tr text="Confirmed service" />
+                          : r.basis === 'chat' ? <Tr text="Chatted with this seller" />
                           : <Tr text="Verified buyer" />}
                       </Badge>
                     )}

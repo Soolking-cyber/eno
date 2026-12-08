@@ -13,7 +13,6 @@
 // ⚠️ Both editions. This is not visa/itinerary-gated.
 
 import { RANK } from '@/lib/ranking-formula'
-import { REGULATIONS_AMENDMENT } from '@/lib/compliance/legal-amendment'
 
 /** A disclosed ranking factor: what it is, how much it counts, and what it actually measures. */
 export type RankingFactor = {
@@ -124,6 +123,8 @@ export const FEATURED_BOOST_PCT = Math.round(RANK.FEATURED_BOOST * 100)
  * its own literal deploy day; a later Quy chế amendment that does not change this page must not move it either — before
  * that amendment re-uses REGULATIONS_AMENDMENT, type version 13's real publication day here (legal-copy.test.tsx holds the
  * tie only while REGULATIONS_VERSION is '13').
+ * ✅ DONE 2026-12-08: version 14 (Articles 6 and 7, who may review a seller) re-used the record and changes nothing here — a
+ * literal below.
  * (Before: 29/10/2026, the Quy chế's version 4 — the home page's in-app rule, src/lib/in-app-listing.ts — a literal through
  * versions 5, 6 and 7, which did not change this page.)
  *
@@ -134,4 +135,4 @@ export const FEATURED_BOOST_PCT = Math.round(RANK.FEATURED_BOOST * 100)
  * ⚠️ Typed, never read from the clock: the page prerenders (revalidate 3600), and a build-time date
  * would move with every rebuild.
  */
-export const RANKING_DISCLOSURE_UPDATED: string = REGULATIONS_AMENDMENT.published // the Quy chế's version 13 — see above
+export const RANKING_DISCLOSURE_UPDATED: string = '2026-12-03' // the Quy chế's version 13 — a literal since version 14, which does not change this page

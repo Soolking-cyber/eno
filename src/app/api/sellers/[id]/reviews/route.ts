@@ -9,8 +9,11 @@ import { refuseObjectionable } from '@/lib/ugc-filter'
 import { SALE_FACTS_SELECT, saleFacts } from '@/lib/core/sale-loop'
 import { mayReviewDeal } from '@/lib/trade-loop'
 import { isSellerHiddenHere } from '@/lib/edition-scope'
-import { SERVICE_DEAL, isDealKind, mayReviewServiceDeal, reviewBasisForDeal, undoCutoff, type DealKind, type DealRow, type ServiceDealKind } from '@/lib/service-deal'
+import { SERVICE_DEAL, isDealKind, mayReviewServiceDeal, reviewBasisForDeal, undoCutoff, type DealKind, type DealRow, type ReviewBasis } from '@/lib/service-deal'
 import { dbNow, dealListingCompliance, isMissingRelation, lockDealRow, readDealConfirmation } from '@/lib/service-deal-server'
+import { mayReviewChat, saleClosesChat } from '@/lib/chat-review'
+import { readChatReviewFacts } from '@/lib/chat-review-server'
+import { threadKind } from '@/lib/thread-kind'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -19,6 +22,8 @@ export const dynamic = 'force-dynamic'
 /** The deal's listing was taken down, licence-held or unpublished after the rule read it (re-read under the lock). */
 class DealListingClosed extends Error {}
 class DealLockLost extends Error {}
+/** A — a deal row appeared on the thread (B's request, a seller's confirm) between the chat rule and its write. */
+class ChatPathClosed extends Error {}
 
 /**
  * The service branch's refusals → the wire (spec v3 A3). ⚠️ ONE LITERAL `ApiError(…)` PER CODE (errors.test.ts harvests
@@ -56,6 +61,12 @@ function lostLockReason(row: DealRow | null, now: Date): string {
 //      dedup (P2002 → 409 'already_reviewed')
 //   0. ⛔ THE EDITION BOUNDARY FIRST (spec v3 A7): a seller this edition hides (isSellerHiddenHere) is a 404 not_found on
 //      EVERY path — goods, offer and service — exactly as the thread GET and the deal route answer for it.
+//   5c. OR A CHAT (A — owner 2026-12-08, src/lib/chat-review.ts): neither 5 nor 5b, and NO deal row on the thread — the
+//      buyer talked with the seller here (the seller's first reply ≥ 3 days old), with no sale naming them, no accepted
+//      offer and no "No" on record (mayReviewChat, the thread GET's card asks the same). Written with basis 'chat'
+//      ("Chatted with this seller"), ⛔ NO TRUST INPUT (no recordReview), and FINAL for the thread (one review per
+//      conversation). The write takes the Conversation lock the deal route's request and confirm take, and re-reads the
+//      deal row under it, so a chat review and a deal on the same thread cannot both land. Refused → 403 not_transacted.
 //   5b. OR A SERVICE DEAL (owner 2026-11-11, SUPERSEDING rule 1 of the 2026-10-25 decision for rentals, services and
 //      lessons only — goods keep 5): the SELLER confirmed in this thread that the rental / lesson / service happened
 //      (POST /api/conversations/[id]/deal) and mayReviewServiceDeal holds — the deal's buyer, confirmed, not withdrawn,
@@ -120,7 +131,7 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'review-create
 
   const convo = await db.conversation.findUnique({
     where: { id: conversationId },
-    select: { id: true, buyerProfileId: true, listing: { select: { id: true, sellerId: true, listingType: true, verified: true, verificationNotes: true, category: { select: { slug: true } }, ...SALE_FACTS_SELECT } } },
+    select: { id: true, buyerProfileId: true, sellerProfileId: true, listing: { select: { id: true, sellerId: true, listingType: true, verified: true, verificationNotes: true, category: { select: { slug: true } }, ...SALE_FACTS_SELECT } } },
   })
   if (!convo) throw new ApiError('not_found', 404)
   // Only the conversation's BUYER may review (the seller is the subject).
@@ -159,16 +170,35 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'review-create
   // ⚠️ A BUYER-ASKED PURCHASE (2026-12-08) is a deal too: the same lock and windows, but its review is written with basis NULL
   // ("Verified buyer", a trust input — the named-buyer loop the other way round; service-deal.ts DEAL_KINDS).
   let serviceKind: DealKind | null = null
+  /** 5c — the chat path (header): the only way in left when no sale, offer or deal stands. */
+  let chatPath = false
   if (!transacted) {
     // The deal is this caller's only way in, so an unreadable row is the retryable 500, never a "can't review" answer
     // that would put the buyer's card away for good.
     if (dealReadError) throw dealReadError
-    const kind = deal && isDealKind(deal.kind) ? deal.kind : null
-    const service = deal && kind
-      ? mayReviewServiceDeal(deal, me.id, { sellerId: id, complianceStatus: await dealListingCompliance(deal, convo.listing) }, now)
-      : null
-    if (!service?.ok) refuseServiceDeal(service && !service.ok ? service.reason : null)
-    serviceKind = kind
+    if (deal) {
+      const kind = isDealKind(deal.kind) ? deal.kind : null
+      const service = kind
+        ? mayReviewServiceDeal(deal, me.id, { sellerId: id, complianceStatus: await dealListingCompliance(deal, convo.listing) }, now)
+        : null
+      if (!service?.ok) refuseServiceDeal(service && !service.ok ? service.reason : null)
+      serviceKind = kind
+    } else {
+      const listing = convo.listing
+      const f = await readChatReviewFacts({ conversationId, buyerProfileId: me.id, sellerProfileId: convo.sellerProfileId, sellerId: id, listingId: listing.id })
+      const chat = mayReviewChat({
+        actorProfileId: me.id, buyerProfileId: convo.buyerProfileId, sellerProfileId: convo.sellerProfileId,
+        threadKind: (await threadKind({ listingId: listing.id })) ?? '', enoDesk: f.enoDesk,
+        listing: { complianceStatus: listing.complianceStatus, verified: listing.verified, verificationNotes: listing.verificationNotes },
+        sellerFirstReplyAt: f.sellerFirstReplyAt, buyerMessages: f.buyerMessages,
+        // messagingGate above already refused a suspended account.
+        buyer: { createdAt: me.createdAt, phoneVerified: f.phoneVerified, suspended: false },
+        blocked: f.blocked, threadHasReview: false, hasDealRow: f.hasDealRow, sale: facts, acceptedOffer: f.acceptedOffer,
+        sellerChatReviewed: f.sellerChatReviewed, now,
+      })
+      if (!chat.ok) throw new ApiError('not_transacted', 403)
+      chatPath = true
+    }
   }
   // A review a moderator REMOVED (App Store gate `ugc-safety`, plan R5) does not come straight back. The
   // removal deleted the row (Review has no status column), which freed this conversation's one-review slot;
@@ -189,7 +219,7 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'review-create
   // Never expose the email local part on a PUBLIC surface (it's often a full name).
   const author = me.displayName || maskEmailHandle(me.email) || 'Buyer'
   let review: { id: string } | null = null
-  let basis: ServiceDealKind | null = null
+  let basis: ReviewBasis | null = null
   /** The review came through the deal row (its 'reviewed' event below) — a purchase's too, whose basis is NULL. */
   let viaDeal = false
   if (serviceKind && deal) {
@@ -234,6 +264,36 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'review-create
       // the goods path already answers before its own migration.
       if (isMissingRelation(e)) throw new ApiError('migration_pending', 503)
       if (code === 'P2002') throw new ApiError('already_reviewed', 409)
+      throw e
+    }
+  } else if (chatPath) {
+    try {
+      review = await db.$transaction(async (tx) => {
+        // The lock the deal route's request and confirm take: whichever comes second sees the other (they re-check for a
+        // review under it; this re-reads the deal row, the listing's sale and the thread's offers under it).
+        await tx.$queryRaw`SELECT 1 FROM "Conversation" WHERE "id" = ${conversationId} FOR UPDATE`
+        // One chat review per buyer and seller (chat-review.ts): two threads with the same seller race on this pair lock.
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`eno-chat-review:${me.id}:${id}`}, 0))`
+        const row = await tx.dealConfirmation.findUnique({ where: { conversationId }, select: { conversationId: true } })
+          .catch((e) => { if (isMissingRelation(e)) return null; throw e })
+        if (row) throw new ChatPathClosed()
+        const held = await tx.listing.findUnique({ where: { id: convo.listing!.id }, select: { verified: true, verificationNotes: true, ...SALE_FACTS_SELECT } })
+        if (!held || held.complianceStatus === 'taken_down' || held.verified === false || held.verificationNotes === 'licence:held') throw new ChatPathClosed()
+        // A sale to this buyer, their "No", or an accepted offer that landed since the rule read: the stronger way in wins.
+        if (saleClosesChat(saleFacts(held), me.id)) throw new ChatPathClosed()
+        if ((await tx.message.count({ where: { conversationId, kind: 'offer', offerStatus: 'accepted' } })) > 0) throw new ChatPathClosed()
+        if (await tx.review.findFirst({ where: { sellerId: id, authorProfileId: me.id, basis: 'chat' }, select: { id: true } })) throw new ApiError('already_reviewed', 409)
+        return tx.review.create({
+          data: { sellerId: id, author, rating, text, authorProfileId: me.id, listingId: convo.listing!.id, conversationId, basis: 'chat' },
+          select: { id: true },
+        })
+      })
+      basis = 'chat'
+    } catch (e) {
+      const code = (e as { code?: string })?.code
+      if (e instanceof ChatPathClosed) throw new ApiError('not_transacted', 403)
+      if (code === 'P2002') throw new ApiError('already_reviewed', 409)
+      if (isMissingRelation(e)) throw new ApiError('migration_pending', 503)
       throw e
     }
   } else {
@@ -282,9 +342,9 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'review-create
         where: { id },
         data: { rating: agg._avg.rating ?? rating, reviewCount: agg._count._all },
       })
-      // ⛔ NOT for a service-deal review (spec v3 A4): it is no trust input at all — no positive_review event, no
-      // positiveInteractions tick. It still moved the shown rating and count just above. A purchase deal's review (basis
-      // NULL) IS one, as a named-buyer sale's is.
+      // ⛔ NOT for a service-deal review (spec v3 A4) nor a chat review (A, 2026-12-08): no trust input at all — no
+      // positive_review event, no positiveInteractions tick. It still moved the shown rating and count just above. A
+      // purchase deal's review (basis NULL) IS one, as a named-buyer sale's is.
       if (seller?.ownerId && !basis) await recordReview(seller.ownerId)
     } catch (err) {
       console.error('[reviews] post-create denorm/trust failed', err)

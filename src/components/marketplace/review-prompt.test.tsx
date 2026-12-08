@@ -5,6 +5,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { renderToString } from 'react-dom/server'
 import userEvent from '@testing-library/user-event'
 
 const toastError = vi.hoisted(() => vi.fn())
@@ -206,5 +207,55 @@ describe('ReviewPrompt — spec v3 wording and the service-deal refusals', () =>
     await user.click(screen.getByRole('button', { name: NO_EN }))
     await waitFor(() => expect(toastError).toHaveBeenCalledWith('Minh Shop can still undo the confirmation for a few minutes — please try again shortly.'))
     expect(screen.getByText(QUESTION.rental)).toBeTruthy()
+  })
+})
+
+describe('ReviewPrompt — A, the chat review (2026-12-08)', () => {
+  const chatUi = () => (
+    <LanguageProvider>
+      <ReviewPrompt sellerId="s1" sellerName="Minh Shop" conversationId="c-chat" chat />
+    </LanguageProvider>
+  )
+  // This jsdom has no usable localStorage (an opaque origin): a Map stands in for it.
+  beforeEach(() => {
+    const store = new Map<string, string>()
+    vi.stubGlobal('localStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => { store.set(k, v) }, removeItem: (k: string) => { store.delete(k) }, clear: () => store.clear() })
+  })
+
+  it('asks how the seller dealt with you and says how it will show', () => {
+    render(chatUi())
+    expect(screen.getByText(/How did Minh Shop deal with you\?/)).toBeTruthy()
+    expect(screen.getByText('Shows as “Chatted with this seller”')).toBeTruthy()
+  })
+
+  it('its ✕ is remembered for this chat: the card does not come back', async () => {
+    render(chatUi())
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Dismiss' }))
+    expect(screen.queryByText(/How did Minh Shop deal with you\?/)).toBeNull()
+    cleanup()
+    render(chatUi())
+    await waitFor(() => expect(screen.queryByText(/How did Minh Shop deal with you\?/)).toBeNull())
+  })
+
+  it('a closed card never flashes back: the first render already reads the ✕', () => {
+    localStorage.setItem('eno:chat-review-dismissed:c-flash', '1')
+    // renderToString runs no effect: what it returns is the first render, the frame a reader would see before any effect.
+    const first = renderToString(
+      <LanguageProvider><ReviewPrompt sellerId="s1" sellerName="Minh Shop" conversationId="c-flash" chat /></LanguageProvider>,
+    )
+    expect(first).not.toMatch(/How did Minh Shop deal with you/)
+    // Not closed here: the first render draws the card.
+    expect(renderToString(
+      <LanguageProvider><ReviewPrompt sellerId="s1" sellerName="Minh Shop" conversationId="c-open" chat /></LanguageProvider>,
+    )).toMatch(/How did Minh Shop deal with you/)
+  })
+
+  it('a refusal words it for the chat, never "the buyer of this item"', async () => {
+    answer(403, { error: 'not_transacted' })
+    render(chatUi())
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('radio', { name: '4 stars' }))
+    await user.click(screen.getByRole('button', { name: 'Submit' }))
+    await waitFor(() => expect(toastError).toHaveBeenCalledWith('This can no longer be reviewed from this chat.'))
   })
 })

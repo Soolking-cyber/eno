@@ -32,6 +32,9 @@ import { SALE_FACTS_SELECT, saleFacts } from '@/lib/core/sale-loop'
 import { mayReviewDeal } from '@/lib/trade-loop'
 import { confirmsLeft, dealInScope, dealRequested, dealState, isDealKind, mayReviewServiceDeal, withdrawUntil, type DealKind } from '@/lib/service-deal'
 import { dealListingCompliance, readDealConfirmation } from '@/lib/service-deal-server'
+import { mayReviewChat } from '@/lib/chat-review'
+import { readChatReviewFacts } from '@/lib/chat-review-server'
+import { messagingGate } from '@/lib/enforcement'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -433,8 +436,11 @@ export const GET = route({ auth: 'userId', agent: true }, async ({ req, params, 
   // from the join already made (opus, round 6 of 2026-11-11), for both sides.
   const deskStorefront = HIDDEN_DESK_OWNER_EMAILS.includes(convo.seller.owner?.email?.toLowerCase() ?? '')
   let dealPayload: Record<string, unknown> = {}
+  /** A deal row on the thread, as this (buyer's) read saw it — every poll reads it here; A's card answer follows it below. */
+  let buyerSawDealRow = false
   if (iAmBuyer && !iAmSeller && dealThread && convo.listing && (dealKindHere || !hasReviewed)) {
     const dealRow = await readDealConfirmation(id, { failSoft: true })
+    buyerSawDealRow = !!dealRow
     const rowKind: DealKind | null = dealRow && isDealKind(dealRow.kind) ? dealRow.kind : null
     const shownKind = rowKind ?? dealKindHere ?? (purchaseHere && !hasReviewed ? 'purchase' : null)
     if (shownKind) {
@@ -515,6 +521,35 @@ export const GET = route({ auth: 'userId', agent: true }, async ({ req, params, 
    * payload is byte-for-byte what it was.
    */
   const blockState = iAmSupport ? 'none' : await blockStateBetween(meId, iAmBuyer ? convo.sellerProfileId : convo.buyerProfileId)
+  /**
+   * A — "CHATTED WITH THIS SELLER" (owner 2026-12-08, src/lib/chat-review.ts): may the buyer rate the seller from this chat,
+   * with no sale? The review POST's own rule over the same facts (readChatReviewFacts). ⚠️ ASKED ON THE ONE-TIME OPEN ONLY
+   * (`?opened=1`): it costs a handful of reads, and the polled route stays as it was — the page keeps the answer between
+   * polls (messages/[id]/page.tsx). Only an ordinary listing thread's buyer, unreviewed and open; the key is omitted on
+   * every other read, so those payloads are byte-identical.
+   */
+  let mayReviewChatHere: boolean | undefined
+  if (opened && iAmBuyer && !iAmSeller && kind === 'listing' && convo.listing && !isDeskThread && !deskStorefront && !hasReviewed && blockState === 'none') {
+    try {
+      const f = await readChatReviewFacts({ conversationId: id, buyerProfileId: meId, sellerProfileId: convo.sellerProfileId, sellerId: convo.seller.id, listingId: convo.listing.id })
+      mayReviewChatHere = !!f.buyerCreatedAt && mayReviewChat({
+        actorProfileId: meId, buyerProfileId: convo.buyerProfileId, sellerProfileId: convo.sellerProfileId, threadKind: kind, enoDesk: f.enoDesk,
+        listing: { complianceStatus: convo.listing.complianceStatus, verified: convo.listing.verified, verificationNotes: convo.listing.verificationNotes },
+        sellerFirstReplyAt: f.sellerFirstReplyAt, buyerMessages: f.buyerMessages,
+        buyer: { createdAt: f.buyerCreatedAt, phoneVerified: f.phoneVerified, suspended: !!(await messagingGate(meId)) },
+        blocked: f.blocked, threadHasReview: hasReviewed, hasDealRow: f.hasDealRow, sale: reviewFacts, acceptedOffer: f.acceptedOffer,
+        sellerChatReviewed: f.sellerChatReviewed, now: new Date(),
+      }).ok
+    } catch (e) {
+      // Fails soft: the card stays away for this visit, the chat never fails over it.
+      console.error('[conversations] chat-review read failed', e)
+      mayReviewChatHere = false
+    }
+  }
+  // ⛔ A poll that sees a deal row (the buyer asked "I bought this", the seller confirmed, declined or withdrew) says false, so the
+  // page drops the answer the open gave: the review POST refuses a chat review wherever a row stands (commit gate, 2026-12-08 —
+  // a declined ask must not bring back a card that can only fail).
+  if (mayReviewChatHere === undefined && buyerSawDealRow) mayReviewChatHere = false
   /**
    * WHO IS WRITING, FOR THE TEACHER ONLY (teacher DM ladder, owner 2026-10-13): any account may now start a teacher chat,
    * so the teacher sees whether this one is a verified business, has a live identity check, or is not verified yet —
@@ -668,6 +703,7 @@ export const GET = route({ auth: 'userId', agent: true }, async ({ req, params, 
     hasReviewed,
     mayReviewSale,
     mayReviewOffer,
+    ...(mayReviewChatHere === undefined ? {} : { mayReviewChat: mayReviewChatHere }),
     // The service-deal loop (above): `deal` on the seller side, `mayReviewService` + `dealKind` on the buyer side — present
     // only on an in-scope thread.
     ...dealPayload,

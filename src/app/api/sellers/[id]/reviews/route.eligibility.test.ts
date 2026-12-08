@@ -30,6 +30,13 @@ vi.mock('@/lib/db', () => ({
   },
 }))
 
+// A — the chat path (5c) is the last way in: these tests are about the others, so the chat facts here never qualify (the
+// seller never replied). Its own tests: route.chat.test.ts.
+vi.mock('@/lib/chat-review-server', () => ({
+  readChatReviewFacts: async () => ({ sellerFirstReplyAt: null, buyerMessages: 0, acceptedOffer: false, hasDealRow: false, sellerChatReviewed: false, blocked: false, enoDesk: false, buyerCreatedAt: null, phoneVerified: false }),
+}))
+vi.mock('@/lib/thread-kind', () => ({ threadKind: async () => 'listing' }))
+
 const { POST } = await import('./route')
 
 const sold = (patch: Row = {}): Row => ({

@@ -6,7 +6,7 @@ import { db } from '@/lib/db'
 import { serializeListingCard, LISTING_CARD_SELECT } from '@/lib/serialize'
 import { dayCoarse } from '@/lib/last-seen'
 import type { SerializedListingCard } from '@/lib/types'
-import { isMissingRelation, reviewBasis, type ServiceDealKind } from '@/lib/service-deal'
+import { isMissingRelation, reviewBasis, type ReviewBasis } from '@/lib/service-deal'
 
 // ── Seller display metrics (SellerCard / storefront / PDP) ───────────────────────
 //
@@ -171,7 +171,7 @@ export type SellerReviewPreview = {
    * 'service', src/lib/service-deal.ts): the badge then reads "Confirmed rental / lesson / service" — never "Verified"
    * (spec v3 A1). Present ONLY when set, so a goods review's preview is byte-for-byte what it was.
    */
-  basis?: ServiceDealKind
+  basis?: ReviewBasis
   createdAt: string
 }
 

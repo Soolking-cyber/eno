@@ -348,6 +348,13 @@ export const TOS_PREVIOUS_VERSION = '4'
  * Google favorites (owner, 2026-12-03: "also double the frequency of adds", "look for more creative places to place ads"); a
  * Quy chế-only amendment, the Terms stay at version 5 (immediate; the owner, asked about the timing: "1 yes",
  * 2026-12-03); version 12 is archived at /regulations/v12.
+ * '14' since 2026-12-08: Articles 6 and 7 say who may review a seller, and when — in the chat the buyer may ask the seller to
+ * confirm that a purchase, rental, lesson or service took place, and once the seller confirms may review them (a purchase's
+ * review reads "Verified buyer" and counts toward the trust score; a rental's, lesson's or service's does not); where no
+ * transaction is recorded, the buyer may rate how the seller dealt with them in a conversation, a review labelled "Chatted with
+ * this seller" that never counts toward the trust score (owner, 2026-12-08: "both go now"); a Quy chế-only amendment, the Terms
+ * stay at version 5 (immediate; the owner has NOT been asked about the timing — confirm before the deploy); version 13 is
+ * archived at /regulations/v13.
  * Published and in force on REGULATIONS_AMENDMENT's dates (src/lib/compliance/legal-amendment.ts); the
  * previous version is archived at /regulations/v{@link REGULATIONS_PREVIOUS_VERSION}.
  *
@@ -361,10 +368,10 @@ export const TOS_PREVIOUS_VERSION = '4'
  * the DEPLOY day. If the Terms change in the same amendment, TOS_VERSION and LEGAL_AMENDMENT move too. Its Article 17 entry
  * goes last in src/app/[lang]/regulations/change-log.ts, which also says how the outgoing text's Article 17 is archived.
  */
-export const REGULATIONS_VERSION = '13'
+export const REGULATIONS_VERSION = '14'
 
 /** The Quy chế version {@link REGULATIONS_VERSION} replaced — archived, and linked from /regulations' META. */
-export const REGULATIONS_PREVIOUS_VERSION = '12'
+export const REGULATIONS_PREVIOUS_VERSION = '13'
 
 /**
  * The instant {@link TOS_VERSION} takes effect — MIDNIGHT IN VIETNAM on LEGAL_AMENDMENT.inForce,

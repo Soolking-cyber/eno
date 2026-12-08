@@ -623,6 +623,8 @@ const ON_DEVICE: Table = {
       // · adsense.ts NO_ADS_KEY 'eno:noads' (localStorage '2' since 2026-12-03: Google confirmed the "Remove ads" choice — a '1', a
       // tap or a cookie-card tick before then, is ignored; never sent anywhere; read by the head script before the first paint)
       // — "whether Google’s ads are off here" below.
+      // · review-prompt.tsx 'eno:chat-review-dismissed:<conversation id>' (localStorage '1', 2026-12-08: the "Chatted with this
+      // seller" review card closed on this device; never sent anywhere) — "whether you dismissed a prompt" below.
       { en: 'Small reminders', vi: 'Ghi nhớ nhỏ' },
       { en: 'Whether you dismissed a prompt or already saw it, whether Google’s ads are off here because Google confirmed your “Remove ads” choice (eno:noads), whether chat translation is on for a conversation, where to take you back to after signing in, which way you last signed in (Google, Apple, Facebook or email, not which account), and similar flags.', vi: 'Bạn đã đóng hay đã xem một lời nhắc chưa, quảng cáo của Google có đang tắt tại đây vì Google đã xác nhận lựa chọn “Tắt quảng cáo” của bạn không (eno:noads), dịch tin nhắn có đang bật cho từng cuộc trò chuyện không, trang cần đưa bạn quay lại sau khi đăng nhập, cách đăng nhập bạn dùng lần trước (Google, Apple, Facebook hoặc email, không phải tài khoản nào), và các ghi nhớ tương tự.' },
       { en: 'When you clear this site’s data in your browser.', vi: 'Khi bạn xóa dữ liệu của website trong trình duyệt.' },
