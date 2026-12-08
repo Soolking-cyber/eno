@@ -30,6 +30,14 @@ describe('/robusta-coffee-price-vietnam', () => {
     expect(PAGE).toContain('sourced in Cư M’gar, Đắk Lắk')
   })
 
+  it('offers "Cite this data" with the chart (owner 2026-12-09), only with lots, and the Dataset points at it', () => {
+    expect(PAGE).toMatch(/\{cite && <CiteBox url=\{URL_\} htmlSnippet=\{cite\.htmlSnippet\} citation=\{cite\.citation\} chart=\{cite\.chart\} \/>\}/)
+    expect(PAGE).toMatch(/const cite = list\?\.lots\.length/)
+    expect(PAGE.match(/usageInfo: `\$\{vi \? `\$\{ORIGIN\}\/vi\$\{PATH\}` : URL_\}#cite`/g)).toHaveLength(2)
+    // The snippet's one link is the brand (decision 9), and it is English on both languages.
+    expect(PAGE).toContain('(<a href="${URL_}">${SITE_NAME}</a>)')
+  })
+
   it('⛔ prints no USD figure on the server (ND 340/2025)', () => {
     for (const src of [PAGE, SECTIONS]) expect(src).not.toMatch(/USD|\$\{?\s*usd|'\$'/i)
   })

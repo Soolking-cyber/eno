@@ -13,7 +13,8 @@ import { Footer } from '@/components/marketplace/footer'
 import { ViTwinLink } from '@/components/marketplace/vi-twin-link'
 import { BAG_KG, CONTAINER_BAGS } from '@/lib/coffee-prices'
 import { loadCoffeePrices, type CoffeePriceList } from './load-coffee-prices'
-import { chartImageObject, chartShareImage, coffeeChart } from '@/lib/infographics'
+import { chartEmbedSnippet, chartImageObject, chartPath, chartShareImage, coffeeChart } from '@/lib/infographics'
+import { CiteBox } from '@/app/[lang]/hcmc-rent-index/cite-box'
 import { PriceChart, PriceTable, chartLots } from './coffee-price-sections'
 import { faqPageJsonLd } from './faq'
 import { coffeePriceMeta } from './meta'
@@ -85,13 +86,15 @@ function jsonLd(list: CoffeePriceList | null, lang: string): Record<string, unkn
       : `Asking price per kg in Vietnamese đồng of the wholesale green Robusta lots eno Trading lists on ${SITE_NAME}, with the price per ${BAG_KG} kg bag, per tonne and each lot's daily price history. A seller's asking prices, not a market benchmark.`,
     url: vi ? `${ORIGIN}/vi${PATH}` : URL_,
     creator: { '@type': 'Organization', name: SITE_NAME, url: ORIGIN },
+    // The terms' one home: the page's cite box (owner, 2026-12-09: "yes for coffee page"), as on the rent index.
+    usageInfo: `${vi ? `${ORIGIN}/vi${PATH}` : URL_}#cite`,
     isAccessibleForFree: true,
     dateModified: list.pricedAt,
     spatialCoverage: { '@type': 'Place', name: 'Đắk Lắk, Vietnam' },
     variableMeasured: ['asking price per kg (VND)', `price per ${BAG_KG} kg bag (VND)`, 'price per tonne (VND)'],
     keywords: ['Robusta', 'green coffee', 'cà phê nhân xanh', 'Vietnam', 'Đắk Lắk', 'wholesale coffee price'],
-    // The page's chart as a picture, only when the page draws one. No `usageInfo`: this page has no cite box to point at.
-    ...(chart ? { image: chartImageObject({ origin: ORIGIN, name: 'robusta-coffee-price-vietnam', lang, chart }) } : {}),
+    // The page's chart as a picture, only when the page draws one, on the cite box's terms.
+    ...(chart ? { image: chartImageObject({ origin: ORIGIN, name: 'robusta-coffee-price-vietnam', lang, chart, usageInfo: `${vi ? `${ORIGIN}/vi${PATH}` : URL_}#cite` }) } : {}),
   })
   return nodes
 }
@@ -109,6 +112,23 @@ export default async function CoffeePricePage({ params }: { params: Promise<{ la
     <LocalizedDate iso={iso} options={opts} enText={new Date(iso).toLocaleDateString('en-GB', opts)} viText={new Date(iso).toLocaleDateString('vi-VN', opts)} />
   )
   const moved = chartLots(commercial).length > 0
+  /**
+   * "Cite this data" (owner, 2026-12-09: "decision yes for coffee page"): the rent index's box, its terms and its rules — the
+   * snippet and the citation are ENGLISH on both languages (pasted into other people's articles), dated in Ho Chi Minh City
+   * time from the read, and the snippet's one link is the brand. The chart is offered to embed when the page draws one.
+   */
+  const hcmc = (opts: Intl.DateTimeFormatOptions) => new Date(list?.readAt ?? Date.now()).toLocaleDateString('en-GB', { ...opts, timeZone: 'Asia/Ho_Chi_Minh' })
+  const citedOn = hcmc({ day: 'numeric', month: 'long', year: 'numeric' })
+  const cite = list?.lots.length
+    ? {
+        htmlSnippet: `Wholesale green Robusta prices, ${hcmc({ month: 'long', year: 'numeric' })} (<a href="${URL_}">${SITE_NAME}</a>)`,
+        citation: `${SITE_NAME} (${citedOn.slice(-4)}). eno Trading wholesale green Robusta prices, ${citedOn}. ${URL_}`,
+        chart: (() => {
+          const shown = coffeeChart(list, lang), en = coffeeChart(list, 'en')
+          return shown && en ? { src: chartPath('robusta-coffee-price-vietnam', lang), alt: shown.alt, snippet: chartEmbedSnippet({ origin: ORIGIN, name: 'robusta-coffee-price-vietnam', pageUrl: URL_, alt: en.alt }) } : undefined
+        })(),
+      }
+    : null
 
   return (
     <div className="flex min-h-page flex-col blob-bg">
@@ -218,6 +238,8 @@ export default async function CoffeePricePage({ params }: { params: Promise<{ la
             </div>
           </div>
         </section>
+
+        {cite && <CiteBox url={URL_} htmlSnippet={cite.htmlSnippet} citation={cite.citation} chart={cite.chart} />}
 
         <ViTwinLink path={PATH} lang={lang} name="Giá cà phê nhân xanh Robusta bán sỉ" />
       </main>
