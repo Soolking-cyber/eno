@@ -8,7 +8,8 @@ import { teachGuideSchema } from '@/lib/teach-guides/schema'
 import { pinnedPair, pinnedRoute, pinnedVariant } from '@/lib/lang-pinned'
 import { EDITION_BANNED } from '@/test/edition-words'
 import { GUIDE_CONTENT } from './content.generated'
-import { bannedWordIn, GUIDE_BANNED } from './edition'
+import { editionSlug } from './content'
+import { bannedWordIn, blankException, GUIDE_BANNED, GUIDE_EXCEPTIONS } from './edition'
 import { GUIDES, guideDates, guidePath, isGuideLive, liveGuides, type GuideEntry } from './registry'
 
 const ROOT = process.cwd()
@@ -74,8 +75,61 @@ describe('the general guide library', () => {
   })
 
   it('the edition rule holds over every guide and registry value', () => {
-    expect(GUIDES.map((e) => e.slug).filter((t) => bannedWordIn(t))).toEqual([])
-    for (const slug of Object.keys(GUIDE_CONTENT)) expect(bannedWordIn(JSON.parse(readFileSync(join(ROOT, `src/content/guides/${slug}.json`), 'utf8'))), slug).toBeNull()
+    expect(GUIDES.map((e) => e.slug).filter((t) => bannedWordIn(t, editionSlug(t)))).toEqual([])
+    for (const slug of Object.keys(GUIDE_CONTENT)) expect(bannedWordIn(JSON.parse(readFileSync(join(ROOT, `src/content/guides/${slug}.json`), 'utf8')), editionSlug(slug)), slug).toBeNull()
+  })
+
+  describe('one guide\'s exception (owner, 2026-12-09: the partner\'s name and the TRC), and nothing wider', () => {
+    const SLUG = 'evisa-saigon-work-permit-and-trc-ho-chi-minh-city'
+    const ALLOWED = ['Evisa Saigon', '/evisasaigon', 'TRC', 'temporary residence card', 'residence card', 'thẻ tạm trú']
+    const STILL = ['visa', 'e-visa', 'evisa.gov.vn', 'immigration', 'temporary residence', 'đăng ký tạm trú', 'residence permit', 'PayPal']
+    const say = (w: string) => `Một câu có ${w} ở đây`
+
+    it('is this one guide alone', () => {
+      expect([...GUIDE_EXCEPTIONS.keys()]).toEqual([SLUG])
+      // The table's own keys only: a slug named like an object's built-in property finds no exception either.
+      for (const other of ['a-guide', 'constructor', 'evisa-saigon', `${SLUG}-2`]) expect(blankException('Evisa Saigon and a TRC', other), other).toBe('Evisa Saigon and a TRC')
+    })
+
+    it('lets that guide name the partner, its shop address and the card, however the file spells them', () => {
+      for (const w of ALLOWED) expect(bannedWordIn(say(w), SLUG), w).toBeNull()
+      for (const w of ['TRCs', 'Temporary Residence Cards', 'a TRC-holder', 'evisa-saigon', 'evisa_saigon', 'EVISA SAIGON', 'Thẻ tạm trú', 'thẻ tạm trú'.normalize('NFD'), '**TRC**', '[Evisa Saigon](https://eno.vn/evisasaigon)', 'temporary-residence-card']) {
+        expect(bannedWordIn(say(w), SLUG), w).toBeNull()
+      }
+      // A whole guide, as content.ts reads it, and its own address.
+      expect(bannedWordIn({ slug: SLUG, h1: 'Evisa Saigon: work permit and TRC in Ho Chi Minh City', faqs: [{ q: 'What is a TRC?', a: 'A temporary residence card (thẻ tạm trú).' }], related: [] }, SLUG)).toBeNull()
+      expect(bannedWordIn(SLUG, SLUG)).toBeNull()
+    })
+
+    it('still refuses every other banned word inside that guide, beside an allowed one too', () => {
+      for (const w of STILL) {
+        expect(bannedWordIn(say(w), SLUG), w).not.toBeNull()
+        expect(bannedWordIn(`Evisa Saigon and the TRC: ${w}`, SLUG), `${w} beside the allowed phrases`).not.toBeNull()
+      }
+      expect(bannedWordIn('[Evisa Saigon](https://evisa.gov.vn)', SLUG), 'the government site behind an allowed name').toMatch(/evisa/i)
+      expect(bannedWordIn('a residence permit card', SLUG)).toMatch(/residence permit/i)
+      expect(bannedWordIn('evisa', SLUG)).toMatch(/evisa/i)
+      expect(bannedWordIn('e-visa saigon', SLUG)).not.toBeNull()
+      for (const w of ['itinerary', 'overstay', 'border run', 'entry permit', 'exit permit', 'thị thực', 'nhập cảnh']) expect(bannedWordIn(say(w), SLUG), w).not.toBeNull()
+    })
+
+    it('every other slug, and no slug, still fails on the partner\'s name and on TRC', () => {
+      for (const slug of [undefined, 'a-guide', 'evisa-saigon']) {
+        for (const w of ['Evisa Saigon', 'TRC', '/evisasaigon', 'thẻ tạm trú', 'temporary residence card']) expect(bannedWordIn(say(w), slug), `${w} in ${slug}`).not.toBeNull()
+      }
+      expect(bannedWordIn(SLUG), 'the address, read as any other guide\'s').not.toBeNull()
+    })
+
+    it('reaches its Vietnamese twin only through a pair both lines name, in two languages', () => {
+      const en: GuideEntry = { slug: SLUG, lang: 'en', published: '2026-12-09', pair: 'evisa-saigon-the-tam-tru' }
+      const vi: GuideEntry = { slug: 'evisa-saigon-the-tam-tru', lang: 'vi', published: '2026-12-09', pair: SLUG }
+      expect(editionSlug(SLUG, [en, vi])).toBe(SLUG)
+      expect(editionSlug(vi.slug, [en, vi])).toBe(SLUG)
+      expect(editionSlug(vi.slug, [{ ...en, pair: undefined }, vi]), 'one-way').toBe(vi.slug)
+      expect(editionSlug(vi.slug, [en, { ...vi, lang: 'en' }]), 'same language').toBe(vi.slug)
+      expect(editionSlug('other-guide', [en, vi, { slug: 'other-guide', lang: 'vi', published: '2026-12-09', pair: 'x' }])).toBe('other-guide')
+      expect(editionSlug('not-listed', [en, vi])).toBe('not-listed')
+    })
   })
 
   it('money follows the article\'s language everywhere inline text allows it, and the default stays English', () => {

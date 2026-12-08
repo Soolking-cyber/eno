@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 vi.mock('server-only', () => ({}))
 import { EDITION_BANNED } from '@/test/edition-words'
+import { blankException } from '@/lib/guides/edition'
 import { articleStrings, folderCopy, SKIP_KEYS, swapStrings } from './article-text'
 import { isComplete, textProblems } from '../../../scripts/gen-folder-content.mjs'
 import vectors from '@/lib/tools/test-vectors.json'
@@ -171,14 +172,38 @@ describe('no committed translation carries a word eno.vn may not print', () => {
   // EDITION_BANNED's `evisa` has no word edge (it catches "eVisa" in English copy), so in a translation it also hits Spanish "revisar" (to check):
   // here it must start a word.
   const BANNED = new RegExp(EDITION_BANNED.source.replace('evisa', '\\bevisa'), EDITION_BANNED.flags)
+  /**
+   * Whether eno.vn may not print this translation. ⛔ One guide's own exception (src/lib/guides/edition.ts GUIDE_EXCEPTIONS, keyed by its English slug, which names its folder file):
+   * its allowed phrases are blanked from the English and the translation alike, so an English sentence naming the partner or the card opens the door to no other word.
+   */
+  const refused = (lang: string, slug: string | undefined, source: string, said: string) => {
+    const en = blankException(source, slug), tx = blankException(said, slug)
+    return (BANNED.test(tx) && !EDITION_BANNED.test(en)) || RU.test(tx) || KO.test(tx) || (lang === 'fr' && FR.test(tx) && !EDITION_BANNED.test(en)) || (OTHER.test(tx) && !EDITION_BANNED.test(en))
+  }
   const dir = 'src/content/i18n'
   for (const lang of readdirSync(dir)) it(lang, () => {
     const bad: string[] = []
     for (const fam of readdirSync(join(dir, lang))) for (const f of readdirSync(join(dir, lang, fam))) {
       const strings = JSON.parse(readFileSync(join(dir, lang, fam, f), 'utf8')).strings as Record<string, string>
-      for (const [en, tx] of Object.entries(strings)) if ((BANNED.test(tx) && !EDITION_BANNED.test(en)) || RU.test(tx) || KO.test(tx) || (lang === 'fr' && FR.test(tx) && !EDITION_BANNED.test(en)) || (OTHER.test(tx) && !EDITION_BANNED.test(en))) bad.push(`${fam}/${f}: ${tx.slice(0, 80)}`)
+      const slug = fam === 'guides' ? f.replace(/\.json$/, '') : undefined
+      for (const [en, tx] of Object.entries(strings)) if (refused(lang, slug, en, tx)) bad.push(`${fam}/${f}: ${tx.slice(0, 80)}`)
     }
     expect(bad).toEqual([])
+  })
+
+  it('one guide\'s exception reaches its translations, and no other word rides in on it', () => {
+    const SLUG = 'evisa-saigon-work-permit-and-trc-ho-chi-minh-city'
+    const en = 'Evisa Saigon helps you get a TRC (temporary residence card).'
+    expect(refused('ja', SLUG, en, 'Evisa SaigonはTRC(temporary residence card)の取得を手伝います。')).toBe(false)
+    expect(refused('es', SLUG, en, 'Evisa Saigon le ayuda a obtener una TRC (temporary residence card).')).toBe(false)
+    // The English names the partner and the card, which used to excuse whatever the translation said.
+    expect(refused('ja', SLUG, en, 'Evisa Saigonはビザの取得を手伝います。'), 'visa in Japanese').toBe(true)
+    expect(refused('de', SLUG, en, 'Evisa Saigon hilft Ihnen beim Visum.'), 'visa in German').toBe(true)
+    expect(refused('es', SLUG, en, 'Evisa Saigon le ayuda con la visa.'), 'visa in Latin script').toBe(true)
+    expect(refused('es', SLUG, en, 'Evisa Saigon: evisa.gov.vn'), 'the government site').toBe(true)
+    expect(refused('ko', SLUG, en, 'Evisa Saigon은 체류증 발급을 돕습니다.'), 'Korean is refused as before').toBe(true)
+    // Any other guide, and the other families, read as before.
+    for (const slug of ['a-guide', undefined]) expect(refused('es', slug, 'A shop helps you.', 'Evisa Saigon le ayuda a obtener una TRC.'), String(slug)).toBe(true)
   })
 })
 

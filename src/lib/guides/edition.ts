@@ -11,22 +11,54 @@ export const GUIDE_BANNED = /\bvisas?\b|\be-?visas?\b|evisa|thị\s+thực|itine
 /** What a reader sees: bold markers and a link's address vanish on the page, so **vi**sa and Pay[Pal](/x) both print the word. So do characters nobody sees. */
 const visible = (s: string) => s.replace(/\p{Cf}/gu, '').replace(/\*\*/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
 
-/** The first banned word anywhere in this value, one string at a time (serialised JSON turns a newline into "\\n", which hides the word after it): as printed and as written, which holds the addresses, each with its hyphens read as the spaces they stand for. */
-export function bannedWordIn(value: unknown): string | null {
+/**
+ * ⛔ ONE GUIDE'S EXCEPTION, AND ONLY THESE PHRASES (owner, 2026-12-09: "exception for it", choosing "Name + TRC", told that the rule above exists because eno.vn is a licensed
+ * marketplace and may not mention entry or stay documents). A partner's guide may name the partner and its shop address, and the temporary residence card the guide is about:
+ * these phrases are blanked before GUIDE_BANNED reads the text, in every form bannedWordIn reads, and nothing else is. Everything else stays banned inside the guide too: visa,
+ * e-visa and "evisa" alone (evisa.gov.vn), thị thực, immigration, nhập cảnh, "temporary residence" without "card", residence permit, "tạm trú" without "thẻ" (đăng ký tạm trú),
+ * PayPal and the rest. Keyed by the guide's English slug: the guide, its address, its language-folder translations (article-text.test.ts) and a Vietnamese twin paired with it
+ * (content.ts editionSlug). The same table as eno Reach's. Every other guide, page and tool reads GUIDE_BANNED unchanged.
+ */
+export const GUIDE_EXCEPTIONS: ReadonlyMap<string, readonly RegExp[]> = new Map([
+  [
+    'evisa-saigon-work-permit-and-trc-ho-chi-minh-city',
+    [
+      /evisa[\s_-]*saigon/giu, // the partner's name and its shop address: Evisa Saigon, evisa-saigon, /evisasaigon
+      /\bTRCs?\b/giu,
+      /\btemporary\s+residence\s+cards?\b/giu,
+      /\bresidence\s+cards?\b/giu,
+      /thẻ\s+tạm\s+trú/giu, // Vietnamese for a TRC; the text is NFC by then
+    ],
+  ],
+])
+
+/** This text with the phrases its guide's exception allows blanked (a space each, so no two words join into a new one); any other slug's text comes back as it was. */
+export function blankException(text: string, slug?: string): string {
+  const allowed = slug === undefined ? undefined : GUIDE_EXCEPTIONS.get(slug)
+  return allowed ? allowed.reduce((t, re) => t.replace(re, ' '), text.normalize('NFC')) : text
+}
+
+/**
+ * The first banned word anywhere in this value, one string at a time (serialised JSON turns a newline into "\\n", which hides the word after it): as printed and as written, which holds the
+ * addresses, each with its hyphens read as the spaces they stand for. `slug` is the guide the value belongs to, whose exception (GUIDE_EXCEPTIONS) is blanked from each of those forms first.
+ */
+export function bannedWordIn(value: unknown, slug?: string): string | null {
   if (typeof value === 'string') {
     const raw = value.normalize('NFC')
     for (const text of [visible(raw), raw]) {
-      const hit = text.match(GUIDE_BANNED) ?? text.replace(/[-_]+/g, ' ').match(GUIDE_BANNED)
-      if (hit) return hit[0]
+      for (const form of [text, text.replace(/[-_]+/g, ' ')]) {
+        const hit = blankException(form, slug).match(GUIDE_BANNED)
+        if (hit) return hit[0]
+      }
     }
     return null
   }
   if (Array.isArray(value)) {
     for (const v of value) {
-      const word = bannedWordIn(v)
+      const word = bannedWordIn(v, slug)
       if (word) return word
     }
     return null
   }
-  return value && typeof value === 'object' ? bannedWordIn(Object.values(value)) : null
+  return value && typeof value === 'object' ? bannedWordIn(Object.values(value), slug) : null
 }
