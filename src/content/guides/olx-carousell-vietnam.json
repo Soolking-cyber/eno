@@ -4,12 +4,12 @@
   "description": "OLX has no Vietnam site; Carousell's Vietnamese business is Chợ Tốt. Compare Chợ Tốt, Muaban.net, Facebook, Zalo and eno.vn, and how to buy safely.",
   "h1": "Is there OLX or Carousell in Vietnam? What to use instead, and how to buy secondhand safely",
   "eyebrow": "Buying and selling",
-  "intro": "As of November 2026, neither OLX nor Carousell runs its own marketplace in Vietnam. OLX lists no Vietnam site, and Carousell's Vietnamese business is Chợ Tốt, which it took over in a merger announced on 21 November 2019. Places to buy and sell used goods in Vietnam include Chợ Tốt, Muaban.net, Facebook, Zalo and eno.vn (in English, Vietnamese and nine other languages). The safe way to buy is the same on all of them: meet, check the item, then pay.",
+  "intro": "As of November 2026, neither OLX nor Carousell runs its own marketplace in Vietnam. OLX lists no Vietnam site, and Carousell's Vietnamese business is Chợ Tốt, which it took over in a merger announced on 21 November 2019. Places to buy and sell used goods in Vietnam include Chợ Tốt, Muaban.net, Facebook, Zalo and eno.vn (in 23 languages, including English and Vietnamese). The safe way to buy is the same on all of them: meet, check the item, then pay.",
   "keyPoints": [
     "**OLX:** on 30 November 2026 OLX's global page listed nine country sites, and Vietnam was not one of them. The old vietnam.olx.com address now opens that global page.",
     "**Carousell:** you cannot use the Carousell app to trade in Vietnam. Carousell's Vietnamese brand is **Chợ Tốt**. It became part of Carousell through the 701Search merger, announced on 21 November 2019, and it kept its own name.",
     "**Chợ Tốt** has nothing to do with OLX. It was launched by 701Search, and Telenor took full control of it in 2017, before the Carousell merger.",
-    "**eno.vn** translates listings and chat automatically between its 11 languages, so you can deal with a Vietnamese seller in English.",
+    "**eno.vn** works in 23 languages and translates chat automatically, so you can deal with a Vietnamese seller in English. According to [eno.vn's home page](/), as of 8 December 2026, listings posted since 2 December 2026 are machine-translated into all 23 languages, and older listings into 11.",
     "**Never send a deposit straight to a seller to hold an item.** The only exception is Chợ Tốt's own 'Thanh toán đảm bảo' checkout, where Chợ Tốt holds the money until you confirm the item has arrived."
   ],
   "sections": [
@@ -69,11 +69,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Places to buy and sell used goods in Vietnam include Chợ Tốt, Muaban.net, Facebook (Marketplace and buy-and-sell groups), Zalo and eno.vn. They differ mainly in language, in who sees your listing, and in whether anything protects your payment. The table below sets out what each platform's own pages said on 30 November 2026, and for Muaban.net and Chợ Tốt's posting fees on 1 December 2026."
+          "text": "Places to buy and sell used goods in Vietnam include Chợ Tốt, Muaban.net, Facebook (Marketplace and buy-and-sell groups), Zalo and eno.vn. They differ mainly in language, in who sees your listing, and in whether anything protects your payment. The table below sets out what each platform's own pages said on 30 November 2026, for Muaban.net and Chợ Tốt's posting fees on 1 December 2026, and for eno.vn on 8 December 2026."
         },
         {
           "type": "table",
-          "caption": "Secondhand platforms in Vietnam compared, from each platform's own pages as read on 30 November 2026 (Muaban.net and Chợ Tốt's posting fees on 1 December 2026)",
+          "caption": "Secondhand platforms in Vietnam compared, from each platform's own pages as read on 30 November 2026 (Muaban.net and Chợ Tốt's posting fees on 1 December 2026; eno.vn on 8 December 2026)",
           "headers": [
             "Platform",
             "Who runs it",
@@ -113,7 +113,7 @@
             [
               "**eno.vn**",
               "Classifieds marketplace for expats and locals in Vietnam",
-              "11 languages; listings and chat translated automatically",
+              "23 interface languages; chat translated automatically; listings posted since 2 December 2026 machine-translated into all 23, older ones into 11",
               "No checkout, escrow or buyer protection; you pay the seller directly",
               "Dealing with Vietnamese sellers without speaking Vietnamese; expat move-outs"
             ]
@@ -149,7 +149,7 @@
         },
         {
           "type": "p",
-          "text": "eno.vn is a classifieds marketplace for expats and locals in Vietnam. According to [its about page](/about), as of November 2026, it works in 11 languages, including English, Vietnamese, Chinese, Korean and Japanese, and listings and chat are translated automatically. In practice, you write in English and a Vietnamese seller reads Vietnamese, and it works the same way in reverse. Machine translation is not perfect, so ask again in the chat whenever a detail matters."
+          "text": "eno.vn is a classifieds marketplace for expats and locals in Vietnam. According to [its about page](/about), as of December 2026, its interface and chat work in 23 languages, including English, Vietnamese, Chinese, Korean and Japanese, and listings and chat are translated automatically. According to [its home page](/), as of 8 December 2026, listings posted since 2 December 2026 are machine-translated into all 23 languages, and older listings into 11 of them. In practice, you write in English and a Vietnamese seller reads Vietnamese, and it works the same way in reverse. Machine translation is not perfect, so ask again in the chat whenever a detail matters."
         },
         {
           "type": "p",
@@ -272,7 +272,7 @@
     },
     {
       "q": "What is the Vietnamese version of OLX or Carousell?",
-      "a": "Chợ Tốt (chotot.com) is the closest Vietnamese equivalent of OLX or Carousell. Chợ Tốt is a general classifieds site for property, vehicles, electronics, furniture and more, and Carousell Group has owned it since 2019. Chợ Tốt is in Vietnamese. eno.vn is an alternative that translates listings and chat automatically between English, Vietnamese and nine other languages."
+      "a": "Chợ Tốt (chotot.com) is the closest Vietnamese equivalent of OLX or Carousell. Chợ Tốt is a general classifieds site for property, vehicles, electronics, furniture and more, and Carousell Group has owned it since 2019. Chợ Tốt is in Vietnamese. eno.vn is an alternative that works in 23 languages and translates listings and chat automatically, including between English and Vietnamese."
     },
     {
       "q": "Did Chợ Tốt used to be OLX?",
@@ -353,6 +353,11 @@
       "url": "https://eno.vn/about"
     },
     {
+      "title": "eno.vn – classifieds for expats and locals in Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/"
+    },
+    {
       "title": "Zalo",
       "publisher": "Zalo",
       "url": "https://zalo.me/"
@@ -364,7 +369,7 @@
     "is-ho-chi-minh-city-safe",
     "banking-and-sending-money-home-from-vietnam"
   ],
-  "lastChecked": "2026-12-02",
+  "lastChecked": "2026-12-08",
   "images": {
     "hero": {
       "id": "3c59fb2d089fbcb99bbd426f30467af3bd72db808d4278283e7c94bad2a88c2f",
