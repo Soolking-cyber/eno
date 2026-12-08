@@ -119,13 +119,20 @@ export async function GET(req: Request, { params }: { params: Promise<{ file: st
   const spec = JSON.stringify(chart)
   let png = drawn.get(key)?.spec === spec ? drawn.get(key)!.png : null
   if (!png) {
+    // A renderer that throws on some shape of the data is a 503 nobody keeps, never a bare 500 (gate review).
     png = await new ImageResponse(chart.kind === 'bars' ? <Bars c={chart} /> : <Lines c={chart} />, {
       ...CHART_SIZE,
       fonts: [
         { name: 'Open Runde', data: face.bold, weight: 700, style: 'normal' },
         { name: 'Open Runde', data: face.regular, weight: 400, style: 'normal' },
       ],
-    }).arrayBuffer()
+    })
+      .arrayBuffer()
+      .catch((e: unknown) => {
+        console.error(`[og/charts] ${key} render failed`, e)
+        return null
+      })
+    if (!png) return UNAVAILABLE()
     drawn.set(key, { spec, png })
   }
   return new Response(png, { headers: { 'Content-Type': 'image/png', 'Cache-Control': CACHE_CONTROL } })
@@ -195,7 +202,9 @@ function Lines({ c }: { c: LineChart }) {
   const x = (day: string) => ((at.get(day) ?? 0) / Math.max(1, c.days.length - 1)) * (plotW - 24) + 4
   const y = (v: number) => 10 + (1 - (v - c.lo) / span) * (PLOT_H - 20)
   const legendSize = c.series.length > 10 ? 14 : 16
-  const PLOT_H = LINES_BODY_H - 30 - Math.ceil(c.series.length / 2) * Math.round(legendSize * 1.35) - 8
+  const legendLines = Math.ceil((c.series.length + (c.more ? 1 : 0)) / 2)
+  // Never under 140 px: the lots drawn are capped (COFFEE_CHART_LOTS), and this floor holds even if that cap is raised.
+  const PLOT_H = Math.max(140, LINES_BODY_H - 30 - legendLines * Math.round(legendSize * 1.35) - 8)
   return (
     <Frame c={c}>
       <div style={{ display: 'flex' }}>
@@ -224,6 +233,7 @@ function Lines({ c }: { c: LineChart }) {
         {c.series.map((s) => (
           <div key={s.n} style={{ display: 'flex', width: '50%', fontSize: legendSize, lineHeight: 1.35, color: C.body }}>{s.legend}</div>
         ))}
+        {c.more && <div style={{ display: 'flex', width: '50%', fontSize: legendSize, lineHeight: 1.35, color: C.muted }}>{c.more}</div>}
       </div>
     </Frame>
   )

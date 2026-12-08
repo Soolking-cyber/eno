@@ -27,7 +27,7 @@ import {
 const stats = (n: number, median: number | null, p25: number | null = median && median * 0.7, p75: number | null = median && median * 1.4): Stats =>
   ({ n, median, p25, p75, nArea: n, medianPerM2: null })
 const district = (slug: string, nameEn: string, name: string, n: number, median: number | null) =>
-  ({ slug, name, nameEn, partOf: null, total: n, cells: { apartment: stats(n, median) }, bands: {} })
+  ({ slug, name, nameEn, partOf: null as string | null, total: n, cells: { apartment: stats(n, median) }, bands: {} })
 const index = (districts: ReturnType<typeof district>[]) =>
   ({ computedAt: '2026-12-08T19:02:16.427Z', cityWide: { apartment: stats(4132, 5_500_000) }, districts }) as unknown as RentIndex
 
@@ -63,6 +63,10 @@ describe('the rent index chart', () => {
     expect(c.subtitle).toMatch(/^9 December 2026\. .*The 14 districts with the most listings \(1,036\)\.$/)
     expect(c.asOf).toBe('2026-12-08T19:02:16.427Z')
   })
+  it('counts a district inside a shown umbrella once (District 2 inside Thu Duc City)', () => {
+    const rows = [district('thu-duc', 'Thu Duc City', 'TP. Thủ Đức', 650, 27_000_000), { ...district('d2', 'District 2 (Thu Duc)', 'Quận 2', 499, 33_000_000), partOf: 'thu-duc' }, district('d1', 'District 1', 'Quận 1', 228, 31_000_000)]
+    expect(rentChart(index(rows), 'en')!.subtitle).toContain('listings (878).')
+  })
   it('prints a district only where the page prints its median, and no chart with fewer than three', () => {
     const thin = index([district('a', 'A', 'A', 50, 9_000_000), district('b', 'B', 'B', 4, 8_000_000), district('c', 'C', 'C', 40, null), district('d', 'D', 'D', 30, 7_000_000)])
     expect(rentChart(thin, 'en')).toBeNull()
@@ -96,6 +100,15 @@ describe('the coffee chart', () => {
     expect(c.subtitle).toContain('as listed on eno.vn')
     expect(c.subtitle).not.toMatch(/Vietnam's price|farm/i)
     expect(coffeeChart({ ...list, lots: [list.lots[3]] }, 'en')).toBeNull()
+  })
+  it('draws at most twelve lots, numbered as the page numbers them, and says how many more there are', () => {
+    const many = { pricedAt: '2026-12-01T00:00:00Z', lots: Array.from({ length: 15 }, (_, i) => lot(`l${i}`, `Robusta lot ${i + 1}`, 'commercial', [90_000 + i, 91_000 + i])) }
+    const c = coffeeChart(many, 'en')!
+    expect(c.series).toHaveLength(12)
+    expect(c.series[11].legend).toMatch(/^12  Robusta lot 12:/)
+    expect(c.more).toBe('+3 more lots on eno.vn')
+    expect(c.alt).toContain('12 of 15 wholesale')
+    expect(coffeeChart({ ...many, lots: many.lots.slice(0, 2) }, 'en')!.more).toBeNull()
   })
   it('drops what the face cannot draw from seller text, and clips a long name before its price', () => {
     const list = { pricedAt: '2026-12-01T00:00:00Z', lots: [lot('a', 'Robusta ☕ S18 grade one, wet polished, export quality, Cư M’gar', 'commercial', [95_000, 96_000])] }

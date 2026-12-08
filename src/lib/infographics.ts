@@ -102,7 +102,9 @@ export function rentChart(index: RentIndex, lang: string): BarChart | null {
   })
   const city = index.cityWide.apartment
   const reference = city.median != null ? { value: roundForDisplay(city.median), text: money(roundForDisplay(city.median), locale) } : null
-  const listings = shown.reduce((n, r) => n + r.s.n, 0)
+  // A district inside an umbrella row that is also shown (District 2 inside Thu Duc City) is counted once, in the umbrella.
+  const shownSlugs = new Set(shown.map(({ d }) => d.slug))
+  const listings = shown.reduce((n, r) => n + (r.d.partOf && shownSlugs.has(r.d.partOf) ? 0 : r.s.n), 0)
   const date = dayIn(index.computedAt, l, LONG)
   return l === 'vi'
     ? {
@@ -139,6 +141,8 @@ export const chartLots = <T extends { title: string; series: readonly DayPrice[]
 export type LineSeries = { n: number; points: readonly DayPrice[]; legend: string }
 export type LineChart = {
   kind: 'lines'
+  /** Lots that moved beyond the COFFEE_CHART_LOTS drawn: the legend's last line says so. */
+  more: string | null
   eyebrow: string
   title: string
   subtitle: string
@@ -156,6 +160,12 @@ export type LineChart = {
 }
 
 const LEGEND_NAME_MAX = 40
+/**
+ * The most lots one picture draws: two a legend line, so twelve leave the plot its height. The page numbers its lots in this
+ * same order, so the picture's 1–12 are the page's 1–12; any more are named as a count (gate review: ~32 lots gave the plot
+ * no height at all).
+ */
+export const COFFEE_CHART_LOTS = 12
 
 type CoffeeLotLike = { id: string; title: string; titleVi: string | null; kind: string; price: number; series: readonly DayPrice[] }
 
@@ -168,8 +178,10 @@ type CoffeeLotLike = { id: string; title: string; titleVi: string | null; kind: 
  */
 export function coffeeChart(list: { lots: readonly CoffeeLotLike[]; pricedAt: string }, lang: string, keep: (char: string) => boolean = () => true): LineChart | null {
   const l = chartLang(lang)
-  const moving = chartLots(list.lots.filter((x) => x.kind === 'commercial'))
-  if (!moving.length) return null
+  const all = chartLots(list.lots.filter((x) => x.kind === 'commercial'))
+  if (!all.length) return null
+  const moving = all.slice(0, COFFEE_CHART_LOTS)
+  const extra = all.length - moving.length
   const days = [...new Set(moving.flatMap((x) => x.series.map((p) => p.day)))].sort()
   const prices = moving.flatMap((x) => x.series.map((p) => p.price))
   const lo = Math.min(...prices), hi = Math.max(...prices)
@@ -188,22 +200,24 @@ export function coffeeChart(list: { lots: readonly CoffeeLotLike[]; pricedAt: st
   return l === 'vi'
     ? {
         kind: 'lines',
+        more: extra ? `+${extra} lô khác trên ${SITE_NAME}` : null,
         eyebrow: 'eno Trading · Robusta nhân xanh',
         title: 'Giá chào bán cà phê Robusta nhân xanh bán sỉ',
         subtitle: `Giá mỗi kg niêm yết trên ${SITE_NAME}, mỗi đường là một lô đã đổi giá. Giá người bán đưa ra, không phải giá thị trường.`,
         series, days, lo, hi, loText: money(lo, l), hiText: money(hi, l), firstDay, lastDay,
         source: `Nguồn: ${SITE_NAME}/vi/robusta-coffee-price-vietnam`,
-        alt: `Biểu đồ: giá chào bán mỗi kg của ${moving.length} lô cà phê Robusta nhân xanh bán sỉ niêm yết trên ${SITE_NAME}, ${firstDay} – ${lastDay}, cập nhật ${date}.`,
+        alt: `Biểu đồ: giá chào bán mỗi kg của ${all.length} lô cà phê Robusta nhân xanh bán sỉ niêm yết trên ${SITE_NAME}, ${firstDay} – ${lastDay}, cập nhật ${date}.`,
         asOf: list.pricedAt,
       }
     : {
         kind: 'lines',
+        more: extra ? `+${extra} more lot${extra === 1 ? '' : 's'} on ${SITE_NAME}` : null,
         eyebrow: 'eno Trading · Green Robusta',
         title: 'Wholesale green Robusta asking prices',
         subtitle: `Price per kg as listed on ${SITE_NAME}, one line per lot whose price changed. A seller's asking prices, not a market benchmark.`,
         series, days, lo, hi, loText: money(lo, l), hiText: money(hi, l), firstDay, lastDay,
         source: `Source: ${SITE_NAME}/robusta-coffee-price-vietnam`,
-        alt: `Chart: asking price per kg of ${moving.length} wholesale green Robusta lots listed on ${SITE_NAME}, ${firstDay} – ${lastDay}, updated ${date}.`,
+        alt: `Chart: asking price per kg of ${extra ? `${moving.length} of ${all.length}` : moving.length} wholesale green Robusta lots listed on ${SITE_NAME}, ${firstDay} – ${lastDay}, updated ${date}.`,
         asOf: list.pricedAt,
       }
 }
