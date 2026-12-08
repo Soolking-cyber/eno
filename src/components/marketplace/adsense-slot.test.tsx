@@ -477,16 +477,17 @@ describe('"Remove ads" beside every ad', () => {
     expect(container.querySelector('[data-remove-ads-caption]')).toBeNull()
   })
 
-  it('⛔ one pill, the longest phrase its line holds (owner 2026-12-08: "make it shorter and fit in mobile as 1 button")', async () => {
-    const MID = 'Remove ads via Google'
-    const MID_NAME = 'Remove ads via Google: add eno.vn to Google favorites'
-    // jsdom has no layout: the label is 90px, the whole pills 330 / 200px, and each line as wide as the test says.
+  it('⛔ one pill, the longest phrase its line holds — the same words, shorter (owner 2026-12-08: "Remove ads: add us to Google <3")', async () => {
+    const US = 'Remove ads: add us to Google'
+    const HEART = 'Remove ads: add us to Google ♡'
+    // jsdom has no layout: the label is 90px, the whole pills 330 / 230 / 215px, and each line as wide as the test says.
     let lineW = 0
     vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(function (this: HTMLElement) {
       return this.querySelector(':scope > [data-adsense-state]') ? lineW : 0
     })
+    const WIDTH: Record<string, number> = { [FULL]: 330, [HEART]: 230, [US]: 215 }
     vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
-      const width = this.hasAttribute('data-adsense-state') ? 90 : this.textContent === FULL ? 330 : this.textContent === MID ? 200 : 0
+      const width = this.hasAttribute('data-adsense-state') ? 90 : WIDTH[this.textContent ?? ''] ?? 0
       return { width, height: 0, x: 0, y: 0, top: 0, left: 0, right: width, bottom: 0, toJSON: () => ({}) } as DOMRect
     })
     const AdSenseSlot = await freshSlot()
@@ -501,11 +502,14 @@ describe('"Remove ads" beside every ad', () => {
     }
     // A wide line: the whole phrase, no title. 90 + 8 + 330 = 428.
     expect(await pillAt(500)).toEqual({ text: FULL, phrase: 'full', title: null, aria: FULL })
-    // An inline slot or a phone from 375px: "Remove ads via Google". 90 + 8 + 200 = 298 ≤ 300.
-    // Its name starts with its own words (Label in Name), then says the rest.
-    expect(await pillAt(300)).toEqual({ text: MID, phrase: 'mid', title: MID_NAME, aria: MID_NAME })
-    // The narrowest phones: "Remove ads" — still one pill, the whole phrase as its name and title.
-    expect(await pillAt(290)).toEqual({ text: 'Remove ads', phrase: 'short', title: FULL, aria: FULL })
+    // A phone from 390px: the heart. 90 + 8 + 230 = 328. Its name: the same words without the symbol (Label in Name).
+    expect(await pillAt(340)).toEqual({ text: HEART, phrase: 'heart', title: FULL, aria: US })
+    // 375px: without the heart. 90 + 8 + 215 = 313.
+    expect(await pillAt(320)).toEqual({ text: US, phrase: 'us', title: FULL, aria: US })
+    // The narrowest: "Remove ads" — still one pill, the whole phrase as its name and title.
+    expect(await pillAt(300)).toEqual({ text: 'Remove ads', phrase: 'short', title: FULL, aria: FULL })
+    // ⛔ Never another phrase (the owner: "'Remove ads via Google' is not the same").
+    expect(document.body.innerHTML).not.toContain('via Google')
   })
 
   it('Google\'s own G on a white disc on every pill (owner 2026-12-08: "like googles official button"), never a generic star', async () => {

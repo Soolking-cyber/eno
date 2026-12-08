@@ -284,12 +284,12 @@ function HousePanel({ variant }: { variant: Variant }) {
  *   · ON THE LABEL'S LINE, AT ITS END — never a line of its own: the server's Reserve draws the same 32px line, so nothing shifts.
  *     12px off Google's box (LABEL_TO_BOX); its tap area grows 8px UPWARD only, never toward the ad. ⛔ Nothing about it points
  *     at the ad (no arrow, no motion): Google bans drawing attention to ads.
- *   · ONE PILL, THE LONGEST PHRASE THE LINE HOLDS (owner, 2026-12-08: "make it shorter and fit in mobile as 1 button" — the
- *     caption line it replaced was "not similar to desktop"): "Remove ads: add eno.vn to Google favorites" where it fits (a
- *     feed card or row from `sm`), else "Remove ads via Google" (an inline slot, a phone from 375px), else "Remove ads" (the
- *     narrowest phones). MEASURED, so it holds in every language and at every width (open-runde 13px bold: the middle phrase
- *     needs 296px beside "Advertisement", the inline slot gives 300). The accessible name, and the title wherever the pill
- *     is shorter, is the whole phrase, starting with the pill's own words.
+ *   · ONE PILL, THE LONGEST PHRASE THE LINE HOLDS — THE SAME WORDS, SHORTER (owner, 2026-12-08: "make it shorter and fit in
+ *     mobile as 1 button", then "'Remove ads via Google' is not the same do it Remove ads: add us to Google <3"):
+ *     "Remove ads: add eno.vn to Google favorites" (a feed card or row from `sm`), else "Remove ads: add us to Google ♡" (a
+ *     phone from 390px: 352px beside "Advertisement" in open-runde 13px bold), else the same without the heart (375px), else
+ *     "Remove ads" (360px phones and the 300px inline slot). MEASURED (PHRASES), so it holds in every language and at every
+ *     width. The accessible name starts with the pill's own words; the title is the whole phrase wherever the pill is shorter.
  *   · ⛔ THE TAP ITSELF REMOVES NOTHING: it opens Google's one-tap confirmation, and the ads go when Google says eno.vn is in the
  *     reader's favorites (src/lib/preferred-source.ts). Google shows its own toast, so we show none.
  *   · Copy keyed `@google-ads` (src/lib/i18n/glossary.ts): "ads" also means listings on a classifieds site.
@@ -300,48 +300,52 @@ const PILL = 'h-8 gap-1.5 px-3 text-t-meta'
 function LabelRow({ label, state, variant }: { label: string; state: State; variant: Variant }) {
   const { tr } = useLanguage()
   const full = tr('Remove ads: add eno.vn to Google favorites', 'Tắt quảng cáo: thêm eno.vn vào mục yêu thích trên Google', 'google-ads')
-  // What the button offers, never a claim that it did it: the tap opens Google's confirmation, and nothing changes without a yes.
-  const mid = tr('Remove ads via Google', 'Tắt quảng cáo qua Google', 'google-ads')
-  // The middle pill's name starts with its own words (WCAG 2.5.3 Label in Name: "tap Remove ads via Google" must match), then
-  // says the rest. "Remove ads" and the whole phrase already start `full`.
-  const midName = tr('Remove ads via Google: add eno.vn to Google favorites', 'Tắt quảng cáo qua Google: thêm eno.vn vào mục yêu thích trên Google', 'google-ads')
+  // The same words, shorter (owner 2026-12-08: "Remove ads: add us to Google <3 or something like this" — never another phrase
+  // such as "via Google"). What the button offers, never a claim that it did it: the tap opens Google's confirmation.
+  const us = tr('Remove ads: add us to Google', 'Tắt quảng cáo: thêm eno vào Google', 'google-ads')
+  const heart = tr('Remove ads: add us to Google ♡', 'Tắt quảng cáo: thêm eno vào Google ♡', 'google-ads')
   const short = tr('Remove ads', 'Tắt quảng cáo', 'google-ads')
+  /** Longest first; the last always fits (it truncates). Each name starts with the pill's own words (WCAG 2.5.3 Label in
+   *  Name: the heart is a symbol, so "add us to Google" is the heart pill's name too). */
+  const PHRASES = [
+    { key: 'full', text: full, name: full },
+    { key: 'heart', text: heart, name: us },
+    { key: 'us', text: us, name: us },
+    { key: 'short', text: short, name: full },
+  ] as const
   const offer = state !== 'pending'
   const row = useRef<HTMLDivElement | null>(null)
   const name = useRef<HTMLParagraphElement | null>(null)
-  const wholeFull = useRef<HTMLSpanElement | null>(null)
-  const wholeMid = useRef<HTMLSpanElement | null>(null)
-  const [pick, setPick] = useState<'full' | 'mid' | 'short'>('full')
+  /** The three longer pills, measured off-screen (the last needs no measuring). */
+  const wholes = useRef<Array<HTMLSpanElement | null>>([])
+  const [pick, setPick] = useState(0)
   useLayoutEffect(() => {
-    const r = row.current, n = name.current, f = wholeFull.current, m = wholeMid.current
-    if (!offer || !r || !n || !f || !m) return
+    const r = row.current, n = name.current, ws = wholes.current.slice(0, PHRASES.length - 1)
+    if (!offer || !r || !n || ws.length < PHRASES.length - 1 || ws.some((w) => !w)) return
     const measure = () => {
       const cs = getComputedStyle(r)
       const room = r.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0)
       // A row with no width yet (hidden, not laid out) decides nothing.
       if (room <= 0) return
       const before = Math.ceil(n.getBoundingClientRect().width) + LABEL_GAP_PX
-      setPick(before + Math.ceil(f.getBoundingClientRect().width) <= room ? 'full'
-        : before + Math.ceil(m.getBoundingClientRect().width) <= room ? 'mid' : 'short')
+      const i = ws.findIndex((w) => before + Math.ceil(w!.getBoundingClientRect().width) <= room)
+      setPick(i === -1 ? PHRASES.length - 1 : i)
     }
     measure()
     if (typeof ResizeObserver === 'undefined') return
     // The row (a rotation, a resize) and the phrases themselves (the web font arriving, a language swap).
     const ro = new ResizeObserver(measure)
     ro.observe(r)
-    ro.observe(f)
-    ro.observe(m)
+    for (const w of ws) ro.observe(w!)
     return () => ro.disconnect()
     // `label` too: the words before the pill (a language swap, the ad vs eno's own panel) change the room it has.
-  }, [offer, full, mid, label])
+  }, [offer, full, heart, us, label])
   const ask = () => {
     if (isNativeContext()) void askFavoriteInApp()
     // The library is not ready yet (a slow network): the page that asks, in a new tab. This tab hears its yes (watchNoAds).
     else if (!askFavorite()) window.open(FAVORITES_PATH, '_blank', 'noopener')
   }
-  const measured = (ref: typeof wholeFull, text: string) => (
-    <span ref={ref} className={cn('inline-flex items-center whitespace-nowrap font-bold', PILL)}><span className="size-5 shrink-0" />{text}</span>
-  )
+  const shown = PHRASES[pick]
   return (
     <div ref={row} className={cn('relative flex h-8 shrink-0 items-center justify-between gap-2', variant === 'inline' && 'w-[300px] sm:w-[336px]', variant === 'side' && 'w-[300px]', variant === 'card' && 'sm:px-3')}>
       <p ref={name} data-adsense-state={state} className="shrink-0 text-t-meta leading-4 text-muted-foreground">{label}</p>
@@ -351,19 +355,22 @@ function LabelRow({ label, state, variant }: { label: string; state: State; vari
             variant="cta"
             size="none"
             onClick={ask}
-            aria-label={pick === 'mid' ? midName : full}
-            title={pick === 'full' ? undefined : pick === 'mid' ? midName : full}
+            aria-label={shown.name}
+            title={pick === 0 ? undefined : full}
             data-remove-ads=""
-            data-remove-ads-phrase={pick}
+            data-remove-ads-phrase={shown.key}
             className={cn('relative min-w-0 shrink after:absolute after:inset-x-0 after:-top-2 after:bottom-0 after:content-[\'\']', PILL)}
           >
             <GoogleGDisc />
-            <span className="truncate">{pick === 'full' ? full : pick === 'mid' ? mid : short}</span>
+            <span className="truncate">{shown.text}</span>
           </Button>
-          {/* The two longer pills, measured off-screen in the button's own type (a zero box: it never widens the page). */}
+          {/* The longer pills, measured off-screen in the button's own type (a zero box: it never widens the page). */}
           <span aria-hidden="true" className="pointer-events-none absolute size-0 overflow-hidden">
-            {measured(wholeFull, full)}
-            {measured(wholeMid, mid)}
+            {PHRASES.slice(0, -1).map((p, i) => (
+              <span key={p.key} ref={(el) => { wholes.current[i] = el }} className={cn('inline-flex items-center whitespace-nowrap font-bold', PILL)}>
+                <span className="size-5 shrink-0" />{p.text}
+              </span>
+            ))}
           </span>
         </>
       )}
