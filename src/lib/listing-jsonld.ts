@@ -361,7 +361,8 @@ function serviceLd(l: ListingLdInput): Record<string, unknown> {
  *     and a person published as one is a false statement. Organisation = the seller rule `sellerNode` uses.
  * WHAT IT STATES, all of it already on the page: the title, the seller's text, the posting date, the employer (the
  * storefront's name), the employment type the form records (`jobtype`; the Internship shelf is INTERN), the place
- * (district, city, Vietnam), TELECOMMUTE beside it for a remote job, and the salary when the price has a period.
+ * (district, city, Vietnam), TELECOMMUTE beside it for a remote job with applicants in Vietnam (below), and the salary when the price
+ * has a period.
  * ⛔ NO validThrough (a direct post stores no closing date, and a guessed one is a claim), NO directApply (applying means
  * signing in to chat, not a one-step form), NO salary for a price of 0, a unit with no period, or a row whose page
  * prints the seller's salary words (`salaryText`) instead of the figure.
@@ -392,12 +393,14 @@ function jobLd(l: ListingLdInput): Record<string, unknown> | null {
   ]
   const remote = types.includes('remote') || attrValues(l.attributes, 'workMode').includes('remote') || l.subcategorySlug === 'remote-freelance'
   /**
-   * ⛔ A REMOTE JOB STATES THE PLACE THE POST GIVES, PLUS TELECOMMUTE — NEVER A COUNTRY RULE NOBODY SET. Google's own
-   * example ("at a work site in Detroit, or at home") is jobLocation + TELECOMMUTE; `applicantLocationRequirements`
-   * says where applicants may live, which no employer told us (review 2026-12-06: "Vietnam only" was invented). A remote
-   * job with no place at all would need that country to be valid, so it publishes nothing rather than a guess.
+   * ⛔ A REMOTE JOB IS TELECOMMUTE FOR APPLICANTS IN VIETNAM (owner, 2026-12-08: "applicants in Vietnam ok"). Google refuses a
+   * TELECOMMUTE job without `applicantLocationRequirements` (Search Console on Axcela's post, 2026-12-08: "Missing field",
+   * so no job box at all). eno.vn is a job board for Vietnam, so the country is the board's, stated as eno.vn's own rule —
+   * it replaces the 2026-12-06 call that left it out as a claim no employer made. The place the post gives stays beside it
+   * (Google's "a work site in Detroit, or at home"); a remote job with no place states the country alone, which Google
+   * takes for a fully remote job.
    */
-  if (remote && !l.district && !l.city) return null
+  const place = !!(l.district || l.city)
   // A job's price is its MONTHLY salary by construction (taxonomy.ts salaryPriceFor), so a bare unit is a month — the
   // page prints " / month" after it the same way. When the page prints the seller's own salary words instead
   // (`salaryText`), the markup states no figure: the number would not be what the reader sees.
@@ -417,16 +420,18 @@ function jobLd(l: ListingLdInput): Record<string, unknown> | null {
     datePosted: l.postedAt,
     hiringOrganization: { '@type': 'Organization', name: l.sellerName },
     ...(employmentType.length ? { employmentType: employmentType.length === 1 ? employmentType[0] : employmentType } : {}),
-    jobLocation: {
-      '@type': 'Place',
-      address: {
-        '@type': 'PostalAddress',
-        ...(l.district ? { addressLocality: l.district } : {}),
-        ...(l.city ? { addressRegion: l.city } : {}),
-        addressCountry: 'VN',
+    ...(place || !remote ? {
+      jobLocation: {
+        '@type': 'Place',
+        address: {
+          '@type': 'PostalAddress',
+          ...(l.district ? { addressLocality: l.district } : {}),
+          ...(l.city ? { addressRegion: l.city } : {}),
+          addressCountry: 'VN',
+        },
       },
-    },
-    ...(remote ? { jobLocationType: 'TELECOMMUTE' } : {}),
+    } : {}),
+    ...(remote ? { jobLocationType: 'TELECOMMUTE', applicantLocationRequirements: { '@type': 'Country', name: 'Vietnam' } } : {}),
     ...(salary ? { baseSalary: salary } : {}),
   }
 }

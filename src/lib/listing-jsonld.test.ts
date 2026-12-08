@@ -418,18 +418,22 @@ describe('an employer\'s own job → JobPosting (2026-12-06)', () => {
     expect(ld(job({ sellerIsBusiness: false, sellerHasOwner: false }))['@type']).toBe('JobPosting')
   })
 
-  it('a remote job is TELECOMMUTE beside the place the post gives, and never a country rule nobody set', () => {
+  it('a remote job is TELECOMMUTE for applicants in Vietnam, beside the place the post gives (owner, 2026-12-08)', () => {
     for (const j of [job({ attributes: { jobtype: 'parttime', workMode: 'remote' } }), job({ attributes: { jobtype: 'remote' } }), job({ subcategorySlug: 'remote-freelance', attributes: {} })]) {
       const n = ld(j)
       expect(n.jobLocationType).toBe('TELECOMMUTE')
       expect((n.jobLocation as Node).address).toMatchObject({ addressRegion: 'Hà Nội', addressCountry: 'VN' })
-      expect(n).not.toHaveProperty('applicantLocationRequirements')
+      expect(n.applicantLocationRequirements).toEqual({ '@type': 'Country', name: 'Vietnam' })
     }
     expect(ld(job())).not.toHaveProperty('jobLocationType')
+    expect(ld(job())).not.toHaveProperty('applicantLocationRequirements')
   })
 
-  it('a remote job with no place publishes nothing (valid markup would need a country nobody stated)', () => {
-    expect(listingJsonLd(job({ attributes: { workMode: 'remote' }, district: null, city: null }))).toBeNull()
+  it('a remote job with no place is fully remote: the country of its applicants, no work site', () => {
+    const n = ld(job({ attributes: { workMode: 'remote' }, district: null, city: null }))
+    expect(n).not.toHaveProperty('jobLocation')
+    expect(n.jobLocationType).toBe('TELECOMMUTE')
+    expect(n.applicantLocationRequirements).toEqual({ '@type': 'Country', name: 'Vietnam' })
     // An on-site job with no place still states the country, as the rentals do.
     expect((ld(job({ district: null, city: null })).jobLocation as Node).address).toEqual({ '@type': 'PostalAddress', addressCountry: 'VN' })
   })
