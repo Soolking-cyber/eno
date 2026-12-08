@@ -22,6 +22,7 @@ import sharp from 'sharp'
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..')
 const TOOLS = process.env.ENO_RENDER_TOOLS || path.join(os.homedir(), 'eno-render-tools', 'node_modules')
 const OUT = path.join(ROOT, 'public', 'ucp', '3d')
+const RENDER_DIR = path.join(ROOT, 'scripts', 'ucp', 'render')
 const TMP = path.join(os.tmpdir(), 'ucp-render-pt')
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const SAMPLES = Number(process.env.SAMPLES || 0) // 0 = each job's own
@@ -39,11 +40,11 @@ if (!existsSync(path.join(TOOLS, 'three-gpu-pathtracer'))) { console.error(`no p
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.wgsl': 'text/plain' }
 const server = createServer(async (req, res) => {
   const url = decodeURIComponent(new URL(req.url, 'http://x').pathname)
-  // Only the render page's folder and the tools: nothing else in the repo is served, even on localhost.
+  // Only the render page's folder and the tools, even on localhost. Checked on the RESOLVED path: a decoded `..%2f` in the URL
+  // would pass a prefix test on the URL itself.
+  const [base, rel] = url.startsWith('/tools/') ? [TOOLS, url.slice(7)] : [RENDER_DIR, url.replace(/^\/scripts\/ucp\/render\//, '')]
+  const p = path.resolve(base, '.' + path.sep + rel)
   if (!url.startsWith('/tools/') && !url.startsWith('/scripts/ucp/render/')) { res.writeHead(403).end(); return }
-  const [base, rel] = url.startsWith('/tools/') ? [TOOLS, url.slice(7)] : [ROOT, url]
-  const p = path.join(base, rel)
-  // Inside the root (with the separator, so a sibling like <root>-x is out) and no dotfile anywhere (.env stays unserved).
   if (!p.startsWith(base + path.sep) || p.slice(base.length).split(path.sep).some((seg) => seg.startsWith('.'))) { res.writeHead(403).end(); return }
   try { const b = await readFile(p); res.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' }).end(b) } catch { res.writeHead(404).end() }
 })
@@ -84,12 +85,15 @@ await cdp('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, 
 const manifestPath = path.join(OUT, 'manifest.json')
 const manifest = existsSync(manifestPath) ? JSON.parse(await readFile(manifestPath, 'utf8')) : {}
 const only = process.argv.slice(2)
+const failed = []
 for (const [name, query, w, h, widths, samples] of JOBS) {
   if (only.length && !only.includes(name)) continue
   const n = SAMPLES || samples
   await cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false })
   logs.length = 0
   const t0 = Date.now()
+  // The last page's title still reads "done" until the new page replaces it: clear it first, so a poll cannot save the wrong picture.
+  await evaluate("document.title = 'loading'")
   await cdp('Page.navigate', { url: `http://127.0.0.1:${port}/scripts/ucp/render/pt.html?${query}&w=${w}&h=${h}&samples=${n}` })
   let state = ''
   for (let i = 0; i < 3600; i++) { // ≤ 30 min a picture
@@ -97,7 +101,7 @@ for (const [name, query, w, h, widths, samples] of JOBS) {
     state = String(await evaluate('document.title'))
     if (state === 'done' || state.startsWith('error')) break
   }
-  if (state !== 'done') { console.error(`${name}: ${state}\n${logs.slice(-8).join('\n')}`); continue }
+  if (state !== 'done') { console.error(`${name}: ${state}\n${logs.slice(-8).join('\n')}`); failed.push(name); continue }
   const shot = await cdp('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: w, height: h, scale: 1 } })
   const png = path.join(TMP, `${name}.png`)
   await writeFile(png, Buffer.from(shot.result.data, 'base64'))
@@ -115,3 +119,4 @@ await writeFile(manifestPath, JSON.stringify(manifest, null, 1) + '\n')
 ws.close()
 browser.kill()
 server.close()
+if (failed.length) { console.error(`failed: ${failed.join(', ')}`); process.exitCode = 1 }
