@@ -161,11 +161,11 @@ export type LineChart = {
 
 const LEGEND_NAME_MAX = 40
 /**
- * The most lots one picture draws: two a legend line, so twelve leave the plot its height. The page numbers its lots in this
- * same order, so the picture's 1–12 are the page's 1–12; any more are named as a count (gate review: ~32 lots gave the plot
- * no height at all).
+ * The most lots one picture draws. Ten: their stacked numbers (10 × LABEL_STEP = 170 px) still fit the plot the legend
+ * leaves (five lines plus the "more" line: 202 px); twelve would not (gate review). The page numbers its lots in this same
+ * order, so the picture's 1–10 are the page's 1–10; any more are named as a count.
  */
-export const COFFEE_CHART_LOTS = 12
+export const COFFEE_CHART_LOTS = 10
 
 type CoffeeLotLike = { id: string; title: string; titleVi: string | null; kind: string; price: number; series: readonly DayPrice[] }
 
@@ -242,8 +242,7 @@ export const LABEL_STEP = 17
  * same price would print their numbers on top of each other (eleven live lots did, 2026-12-09), and pushing each down from
  * the top drifted the low numbers far from their lines. So numbers that would collide form a group, stacked LABEL_STEP apart
  * and centred on their lines' mean; groups that then touch merge, and the result is kept on the plot. ⚠️ Kept on the plot
- * only while every number fits in its height: COFFEE_CHART_LOTS (12 × LABEL_STEP = 204 px) under the route's 140 px floor
- * would not, so raise the floor with the cap.
+ * only while every number fits in its height: COFFEE_CHART_LOTS is set so they do; raise it only with the route's room.
  */
 export function endLabels(series: readonly LineSeries[], x: (day: string) => number, y: (v: number) => number, plotH: number) {
   const ends = series

@@ -21,6 +21,7 @@ import {
   chartShareImage,
   coffeeChart,
   endLabels,
+  COFFEE_CHART_LOTS,
   LABEL_STEP,
   parseChartFile,
   rentChart,
@@ -103,14 +104,14 @@ describe('the coffee chart', () => {
     expect(c.subtitle).not.toMatch(/Vietnam's price|farm/i)
     expect(coffeeChart({ ...list, lots: [list.lots[3]] }, 'en')).toBeNull()
   })
-  it('draws at most twelve lots, numbered as the page numbers them, and says how many more there are', () => {
+  it('draws at most ten lots, numbered as the page numbers them, and says how many more there are', () => {
     const many = { pricedAt: '2026-12-01T00:00:00Z', lots: Array.from({ length: 15 }, (_, i) => lot(`l${i}`, `Robusta lot ${i + 1}`, 'commercial', [90_000 + i, 91_000 + i])) }
     const c = coffeeChart(many, 'en')!
-    expect(c.series).toHaveLength(12)
-    expect(c.series[11].legend).toMatch(/^12  Robusta lot 12:/)
-    expect(c.more).toBe('+3 more lots on eno.vn')
-    expect(c.alt).toContain('12 of 15 wholesale')
-    expect(coffeeChart(many, 'vi')!.alt).toContain('12 trong số 15 lô')
+    expect(c.series).toHaveLength(10)
+    expect(c.series[9].legend).toMatch(/^10  Robusta lot 10:/)
+    expect(c.more).toBe('+5 more lots on eno.vn')
+    expect(c.alt).toContain('10 of 15 wholesale')
+    expect(coffeeChart(many, 'vi')!.alt).toContain('10 trong số 15 lô')
     expect(coffeeChart({ ...many, lots: many.lots.slice(0, 2) }, 'en')!.more).toBeNull()
   })
   it('names a lot by its grade, the part of the seller title before " - "', () => {
@@ -134,6 +135,8 @@ describe('the coffee chart', () => {
     const tops = labels.map((l) => l.top).sort((a, b) => a - b)
     for (let i = 1; i < tops.length; i++) expect(tops[i] - tops[i - 1]).toBeGreaterThanOrEqual(LABEL_STEP)
     expect(tops.at(-1)! + LABEL_STEP).toBeLessThanOrEqual(320)
+    // The cap's sum: ten numbers fit the plot five legend lines and the "more" line leave (route: 372 − 30 − 6 × 22 − 8).
+    expect(COFFEE_CHART_LOTS * LABEL_STEP).toBeLessThanOrEqual(372 - 30 - 6 * Math.round(16 * 1.35) - 8)
     expect(tops[0]).toBeGreaterThanOrEqual(0)
   })
   it('drops what the face cannot draw from seller text, and clips a long name before its price', () => {
