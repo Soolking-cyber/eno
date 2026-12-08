@@ -6,6 +6,7 @@ vi.mock('server-only', () => ({}))
 import { EDITION_BANNED } from '@/test/edition-words'
 import { articleStrings, folderCopy, SKIP_KEYS, swapStrings } from './article-text'
 import { isComplete, textProblems } from '../../../scripts/gen-folder-content.mjs'
+import vectors from '@/lib/tools/test-vectors.json'
 
 const doc = {
   slug: 'a-guide', title: 'A title', description: 'A description', h1: 'A heading', intro: 'An intro',
@@ -22,6 +23,37 @@ describe('a folder article is the English document with its strings swapped', ()
     expect(out.sections[0].blocks[1].text).toBe('ru:Second sentence.')
     expect([out.slug, out.related, out.sources, out.sections[0].id, out.sections[0].blocks[0].type]).toEqual([doc.slug, doc.related, doc.sources, 'one', 'p'])
     expect(SKIP_KEYS.has('sources')).toBe(true)
+  })
+
+  it('a checklist’s words are its section titles, items and whys; an item’s link is a path, never words (2026-12-08)', async () => {
+    const { leaves } = await import('../../../scripts/translate-content.mjs')
+    const list = vectors.checklist.spec
+    const got: string[] = [...leaves(list)]
+    expect(got).toEqual(expect.arrayContaining(list.sections.flatMap((s) => [s.title.en, ...s.items.flatMap((it) => [it.text.en, it.why.en])])))
+    expect(got.filter((t) => t.startsWith('/'))).toEqual([])
+    const linked = list.sections[1].items[0]
+    expect(swapStrings(list, { [linked.link!]: 'x', [linked.text.en]: 'ru:text' }).sections[1].items[0]).toEqual({ ...linked, text: { ...linked.text, en: 'ru:text' } })
+    // A section title is a heading: without its translation the page is not in the folder.
+    const all = Object.fromEntries(got.map((t) => [t, `ru:${t}`]))
+    expect(isComplete(list, all)).toBe(true)
+    const { [list.sections[0].title.en]: _gone, ...noTitle } = all
+    expect(isComplete(list, noTitle)).toBe(false)
+  })
+
+  it('no article uses a key named link: SKIP_KEYS took it for a checklist item’s path (2026-12-08), and an article’s words under it would stay English', () => {
+    const bad: string[] = []
+    const walk = (d: string) => { for (const e of readdirSync(d, { withFileTypes: true })) {
+      const p = join(d, e.name)
+      if (e.isDirectory()) { if (p !== join('src', 'content', 'i18n') && p !== join('src', 'content', 'tools')) walk(p) } else if (e.name.endsWith('.json') && /"link"\s*:/.test(readFileSync(p, 'utf8'))) bad.push(p)
+    } }
+    walk(join('src', 'content'))
+    expect(bad).toEqual([])
+  })
+
+  it('the translator skips exactly the keys the server skips', () => {
+    const src = readFileSync('scripts/translate-content.mjs', 'utf8')
+    const set = /const SKIP_KEYS = new Set\((\[[^\]]*\])\)/.exec(src)![1]
+    expect(new Set(JSON.parse(set.replace(/'/g, '"')) as string[])).toEqual(SKIP_KEYS)
   })
 
   it('an edited English sentence shows in English, never as its old translation', () => {

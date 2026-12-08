@@ -69,6 +69,15 @@ describe('planning a carry', () => {
     expect(planToolCarry([row()], [], { ...rules, files: new Set([SPEC.slug]) }).problems.join(' ')).toMatch(/already exists/)
   })
 
+  it('a checklist is carried the same way: approved, valid by eno.vn’s rules, the digest it was approved under', () => {
+    const list = vectors.checklist.spec
+    const plan = planToolCarry([row({ slug: list.slug, spec: list, digest: toolDigest(list) })], [], rules)
+    expect(plan.problems).toEqual([])
+    expect(plan.entries).toEqual([{ slug: list.slug, published: '2026-11-23', reviewed: '2026-11-23', reviewedDigest: vectors.checklist.digest }])
+    const banned = { ...list, sections: [{ ...list.sections[0], items: [{ ...list.sections[0].items[0], why: { ...list.sections[0].items[0].why, en: 'A buyer wants to know about the visa it came with.' } }, list.sections[0].items[1]] }, list.sections[1]] }
+    expect(planToolCarry([row({ slug: list.slug, spec: banned, digest: toolDigest(banned) })], [], rules).problems.join(' ')).toMatch(/eno.vn refuses its spec/)
+  })
+
   it('eno.vn’s ctx, as the script builds it, is the one the build uses', () => {
     expect(toolCtx(spec, GUIDE_BANNED)).toEqual(TOOL_CTX)
   })
@@ -122,9 +131,12 @@ describe('writing a carry', () => {
     let slug = 'carry-dry-run-tool'
     while (TOOLS.some((e) => e.slug === slug) || slug in TOOL_CONTENT) slug += '-x'
     const fresh = { ...SPEC, slug }
-    const ok = run([...held, row({ slug, spec: fresh, digest: toolDigest(fresh) })])
+    // And a checklist, read by the same script through eno.vn's TypeScript validator.
+    const list = { ...vectors.checklist.spec, slug: `${slug}-list` }
+    const ok = run([...held, row({ slug, spec: fresh, digest: toolDigest(fresh) }), row({ slug: list.slug, spec: list, digest: toolDigest(list) })])
     expect(ok.status, ok.stderr).toBe(0)
     expect(ok.stdout).toContain(`would carry https://eno.vn/tools/${slug}`)
+    expect(ok.stdout).toContain(`would carry https://eno.vn/tools/${list.slug}`)
     const bad = run([...held, row({ slug, spec: fresh, digest: '0000000000000000' })])
     expect(bad.status).toBe(1)
     expect(bad.stderr).toContain('Nothing written')

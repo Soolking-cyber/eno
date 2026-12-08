@@ -14,7 +14,7 @@ import { liveTools, TOOL_CTX } from './content'
 import { checkFormula, constantsIn, evaluate, FORMULA_LIMITS, namesIn, parseFormula, roundTo, type Kind, type Value } from './expr'
 import { TOOLS } from './registry'
 import { formatAsOf, formatOutput, formatRate, runTool } from './run'
-import { officialSourceProblem, TOOL_INTERNALS_BANNED, TOOL_LINKS, TOOL_SPEC_VERSION, validateToolSpec, type ToolCtx, type ToolSpec } from './spec'
+import { CHECKLIST_LIMITS, isChecklist, officialSourceProblem, TOOL_INTERNALS_BANNED, TOOL_LINKS, TOOL_SPEC_VERSION, validateToolSpec, type CalculatorSpec, type ChecklistSpec, type ToolCtx } from './spec'
 import vectors from './test-vectors.json'
 
 /**
@@ -23,7 +23,8 @@ import vectors from './test-vectors.json'
  * against its verbatim copy of these modules: the two must agree case by case.
  */
 const ROOT = join(__dirname, '..', '..', '..')
-const SPEC = vectors.spec as unknown as ToolSpec
+const SPEC = vectors.spec as unknown as CalculatorSpec
+const CHECKLIST = vectors.checklist.spec as unknown as ChecklistSpec
 const VECTOR_CTX: ToolCtx = { relatedPaths: vectors.ctx.relatedPaths, banned: [...vectors.ctx.banned.map((s) => new RegExp(s, 'i')), TOOL_INTERNALS_BANNED] }
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T
 const set = (o: unknown, path: (string | number)[], value: unknown) => {
@@ -55,6 +56,18 @@ describe('the shared test vectors (eno Reach runs the same file)', () => {
   it('each mutation is refused for its reason (or, with none, passes)', () => {
     for (const m of vectors.mutations) {
       const s = clone(SPEC)
+      for (const [path, value] of m.set as [(string | number)[], unknown][]) set(s, path, value)
+      const got = validateToolSpec(s, VECTOR_CTX)
+      if (m.problem === null) expect(got, m.name).toEqual([])
+      else expect(got.some((p) => p.includes(m.problem!)), `${m.name}: ${JSON.stringify(got)}`).toBe(true)
+    }
+  })
+
+  it('the checklist vector spec is valid, has its digest, and each of its mutations is refused for its reason', () => {
+    expect(validateToolSpec(CHECKLIST, VECTOR_CTX)).toEqual([])
+    expect(toolDigest(CHECKLIST)).toBe(vectors.checklist.digest)
+    for (const m of vectors.checklist.mutations) {
+      const s = clone(CHECKLIST)
       for (const [path, value] of m.set as [(string | number)[], unknown][]) set(s, path, value)
       const got = validateToolSpec(s, VECTOR_CTX)
       if (m.problem === null) expect(got, m.name).toEqual([])
@@ -168,7 +181,7 @@ describe('the spec validator', () => {
   })
 
   it('refuses a spec over 20 KB', () => {
-    const s = clone(SPEC) as ToolSpec & { [k: string]: unknown }
+    const s = clone(SPEC) as CalculatorSpec & { [k: string]: unknown }
     s.faqs = Array.from({ length: 5 }, () => ({ q: SPEC.faqs[0].q, a: { en: 'x'.repeat(700), vi: 'ạ'.repeat(690) } }))
     s.howItWorks = { en: 'y'.repeat(1500), vi: 'ạ'.repeat(1500) }
     s.intro = { en: 'z'.repeat(600), vi: 'ạ'.repeat(600) }
@@ -298,7 +311,7 @@ describe('official figures (owner 2026-12-08, "1 yes": a rate a Vietnamese autho
   it('a spec with an official rate a formula reads passes, and the rate is in the run', () => {
     const s = withRate()
     expect(validateToolSpec(s, { ...VECTOR_CTX, today: '2026-12-08' })).toEqual([])
-    expect(runTool(s as unknown as ToolSpec, { rent: 12000000, bills: 1500000, people: 2 }).outputs.fee).toBe(1200000)
+    expect(runTool(s as unknown as CalculatorSpec, { rent: 12000000, bills: 1500000, people: 2 }).outputs.fee).toBe(1200000)
   })
   it('refuses a source that is not an official site, or not https', () => {
     expect(validateToolSpec(withRate((s) => set(s, ['rates', 0, 'source', 'url'], 'https://thuvienphapluat.vn/van-ban/x')), VECTOR_CTX).join('\n')).toMatch(/rates\[0\]\.source\.url is on thuvienphapluat\.vn/)
@@ -343,5 +356,68 @@ describe('official figures, review 1 (2026-12-08)', () => {
   it('an official figure is never stood for by a typed value', () => {
     const spec = { outputs: [{ id: 'x', label: { en: 'x', vi: 'x' }, formula: 'rate * 2', format: 'number' as const }], notes: [], rates: [{ id: 'rate', label: { en: 'r', vi: 'r' }, value: 10, unit: 'percent' as const, source: { name: 'x', url: 'https://mof.gov.vn/' }, asOf: '2026-01-01' }] }
     expect(runTool(spec, { rate: 99 }).outputs.x).toBe(20)
+  })
+})
+
+describe('checklists (owner 2026-12-04, "a b c perfect": tools beyond calculators)', () => {
+  const item = (n: number) => ({ text: { en: `Check thing number ${n}`, vi: `Kiểm tra mục số ${n}` }, why: { en: `Thing number ${n} is what a buyer asks about.`, vi: `Mục số ${n} là điều người mua sẽ hỏi.` } })
+  const sized = (sections: number, items: number) => ({ ...clone(CHECKLIST), sections: Array.from({ length: sections }, (_, i) => ({ title: { en: `Part ${i + 1}`, vi: `Phần ${i + 1}` }, items: Array.from({ length: items }, (_, j) => item(i * 100 + j)) })) })
+
+  it('a spec with no kind is a calculator, and every tool eno.vn has is one kind or the other', () => {
+    expect(isChecklist(SPEC)).toBe(false)
+    expect(isChecklist(CHECKLIST)).toBe(true)
+    // A carried spec without `kind` is a calculator, as every one before checklists was; with it, a checklist (content.ts validated both).
+    for (const { spec } of liveTools()) expect(isChecklist(spec) ? spec.sections.length : spec.inputs.length, spec.slug).toBeGreaterThan(0)
+  })
+
+  it('eno.vn’s own rules: its edition words and internals in any item, and only TOOL_LINKS paths as an item’s link', () => {
+    expect(validateToolSpec(CHECKLIST, TOOL_CTX)).toEqual([])
+    for (const [w, path] of [['visa', ['sections', 0, 'items', 1, 'why', 'en']], ['tạm trú', ['sections', 1, 'items', 0, 'text', 'vi']], ['trust score', ['sections', 0, 'title', 'en']]] as const) {
+      const s = clone(CHECKLIST) as unknown as Record<string, unknown>
+      const was = String((path as readonly (string | number)[]).reduce<unknown>((o, k) => (o as Record<string | number, unknown>)[k], s))
+      set(s, [...path], `${was} ${w}`.slice(0, 150))
+      expect(validateToolSpec(s, TOOL_CTX).join(' | '), w).toMatch(/may not appear on eno\.vn/)
+    }
+    for (const link of Object.keys(TOOL_LINKS)) {
+      const s = clone(CHECKLIST)
+      s.sections[0].items[0].link = link
+      expect(validateToolSpec(s, TOOL_CTX), link).toEqual([])
+    }
+    for (const link of ['/c/rentals/', 'https://eno.vn/c/rentals', '/listings/abc', 1]) {
+      const s = clone(CHECKLIST) as unknown as Record<string, unknown>
+      set(s, ['sections', 0, 'items', 0, 'link'], link)
+      expect(validateToolSpec(s, TOOL_CTX).join(' | '), String(link)).toMatch(/is not a path a tool may link/)
+    }
+  })
+
+  it(`holds its size: ${CHECKLIST_LIMITS.sections.join('-')} sections of ${CHECKLIST_LIMITS.items.join('-')} items, at most ${CHECKLIST_LIMITS.total} in all`, () => {
+    expect(validateToolSpec(sized(1, 2), VECTOR_CTX)).toEqual([])
+    expect(validateToolSpec(sized(5, 8), VECTOR_CTX)).toEqual([])
+    expect(validateToolSpec(sized(6, 7), VECTOR_CTX).join(' | ')).toMatch(/sections hold 42 items, at most 40/)
+    expect(validateToolSpec(sized(7, 2), VECTOR_CTX).join(' | ')).toMatch(/sections must be a list of 1-6/)
+    expect(validateToolSpec(sized(1, 13), VECTOR_CTX).join(' | ')).toMatch(/sections\[0\]\.items must be a list of 2-12/)
+  })
+
+  it('refuses one over 20 KB, like a calculator', () => {
+    const s = sized(5, 8)
+    for (const sec of s.sections) for (const it of sec.items) it.why = { en: `${it.why.en} ${'w'.repeat(250)}`, vi: `${it.why.vi} ${'ạ'.repeat(250)}` }
+    expect(validateToolSpec(s, VECTOR_CTX).join(' | ')).toMatch(/bytes, at most 20480/)
+  })
+
+  it('refuses every calculator field on a checklist, and a checklist’s sections on a calculator', () => {
+    const s = { ...clone(CHECKLIST), inputs: SPEC.inputs, outputs: SPEC.outputs, notes: [], example: SPEC.example, tests: SPEC.tests }
+    const got = validateToolSpec(s, VECTOR_CTX)
+    for (const k of ['inputs', 'outputs', 'notes', 'example', 'tests']) expect(got, k).toContain(`spec: a checklist has no "${k}" (only a calculator does)`)
+    expect(validateToolSpec({ ...clone(SPEC), sections: CHECKLIST.sections }, VECTOR_CTX)).toEqual(['spec: unknown field "sections"'])
+    const { sections: _s, ...none } = clone(CHECKLIST)
+    expect(validateToolSpec(none, VECTOR_CTX)).toEqual(['spec: missing field "sections"'])
+  })
+
+  it('never throws, whatever its sections are', () => {
+    const junk: unknown[] = [{ ...CHECKLIST, sections: 'x' }, { ...CHECKLIST, sections: [null, 1, 'x'] }, { ...CHECKLIST, sections: [{ title: 1, items: 'x' }] },
+      { ...CHECKLIST, sections: [{ title: CHECKLIST.sections[0].title, items: [null, 1, [], { text: null, why: [] }] }] },
+      { ...CHECKLIST, sections: [{ title: CHECKLIST.sections[0].title, items: [{ text: { en: { toString: null }, vi: { toString: null } }, why: { en: 1, vi: 2 }, link: { toString: null } }, item(1)] }] },
+      { ...CHECKLIST, kind: { toString: null } }, { ...CHECKLIST, kind: null }]
+    for (const j of junk) expect(validateToolSpec(j, TOOL_CTX).length, JSON.stringify(j)?.slice(0, 80)).toBeGreaterThan(0)
   })
 })

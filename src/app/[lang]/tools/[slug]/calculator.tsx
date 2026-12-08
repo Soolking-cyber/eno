@@ -7,7 +7,7 @@ import { ChoiceField, MoneyField, MonthsField, NumberField, ResultWell, regroup,
 import { MAX_ONE_OFF_VND, readMoney, readMonths, type Field } from '@/lib/rent-tools/calc'
 import { formatInputValue, INPUT_DECIMALS as DECIMALS } from '@/lib/tools/input-format'
 import { formatOutput, runTool } from '@/lib/tools/run'
-import type { ToolInput, ToolSpec } from '@/lib/tools/spec'
+import type { CalculatorSpec, ToolInput } from '@/lib/tools/spec'
 import { moneyLocale } from '@/lib/vnd'
 
 /**
@@ -87,7 +87,7 @@ export function readPlain(text: string, decimals: number, lang: 'en' | 'vi' = 'e
   return { ok: true, value: Number(`${m[1]}${int}.${frac || '0'}`) }
 }
 
-export function GeneratedToolCalculator({ spec }: { spec: ToolSpec }) {
+export function GeneratedToolCalculator({ spec }: { spec: CalculatorSpec }) {
   const { tr, lang: uiLang } = useLanguage()
   const lang = moneyLocale(uiLang)
   const [text, setText] = useState<Record<string, string>>(() => Object.fromEntries(spec.inputs.map((i) => [i.id, startText(i, lang)])))
@@ -131,7 +131,7 @@ export function GeneratedToolCalculator({ spec }: { spec: ToolSpec }) {
   const values = reads.every((x) => x.read.ok) ? Object.fromEntries(reads.map((x) => [x.input.id, x.read.ok ? x.read.value : 0])) : null
   const run = values ? runTool(spec, values) : null
   const [first, ...rest] = spec.outputs
-  const shown = (v: number | null | undefined, format: ToolSpec['outputs'][number]['format']) =>
+  const shown = (v: number | null | undefined, format: CalculatorSpec['outputs'][number]['format']) =>
     v === null || v === undefined ? tr('Cannot compute with these figures', 'Không tính được với các số này') : formatOutput(v, format, lang)
 
   return (

@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import vectors from '@/lib/tools/test-vectors.json'
 import { MAX_ONE_OFF_VND } from '@/lib/rent-tools/calc'
-import type { ToolSpec } from '@/lib/tools/spec'
+import type { CalculatorSpec } from '@/lib/tools/spec'
 
 /**
  * A GENERATED TOOL'S CALCULATOR, DRIVEN LIKE A READER DRIVES IT (the rent tools' harness): it starts from the spec's defaults,
@@ -17,7 +17,7 @@ vi.mock('@/context/language-context', () => ({
 }))
 const { GeneratedToolCalculator } = await import('./calculator')
 
-const SPEC = vectors.spec as unknown as ToolSpec
+const SPEC = vectors.spec as unknown as CalculatorSpec
 beforeEach(() => { lang.value = 'en' })
 afterEach(() => cleanup())
 const well = (c: HTMLElement) => c.querySelector('[aria-live="polite"]')!.textContent!.replace(/\s+/g, ' ')
@@ -63,7 +63,7 @@ describe('a generated tool’s calculator', () => {
   })
 
   it('an output that cannot be computed says so, in the page’s language', () => {
-    const spec = JSON.parse(JSON.stringify(SPEC)) as ToolSpec
+    const spec = JSON.parse(JSON.stringify(SPEC)) as CalculatorSpec
     spec.outputs[0].formula = '(rent + bills) / (people - 2)'
     lang.value = 'vi'
     const { container } = render(<GeneratedToolCalculator spec={spec} />)
@@ -73,7 +73,7 @@ describe('a generated tool’s calculator', () => {
   })
 
   it('a plain number field: its decimals, its range, written back as read', () => {
-    const spec = JSON.parse(JSON.stringify(SPEC)) as ToolSpec
+    const spec = JSON.parse(JSON.stringify(SPEC)) as CalculatorSpec
     spec.inputs.push({ id: 'rate', kind: 'percent', label: { en: 'Yearly increase', vi: 'Mức tăng mỗi năm' }, help: { en: 'What the contract says.', vi: 'Theo hợp đồng.' }, default: 5, min: 0, max: 50 })
     spec.outputs.push({ id: 'next', label: { en: 'Rent next year', vi: 'Tiền thuê năm sau' }, formula: 'rent * (100 + rate) / 100', format: 'money' })
     const { container } = render(<GeneratedToolCalculator spec={spec} />)
@@ -88,7 +88,7 @@ describe('a generated tool’s calculator', () => {
   })
 
   it('a money input takes every amount up to its max — the spec’s ceiling is the reader’s (100 tỷ) — and names its range past it', () => {
-    const spec = JSON.parse(JSON.stringify(SPEC)) as ToolSpec
+    const spec = JSON.parse(JSON.stringify(SPEC)) as CalculatorSpec
     // spec.ts allows a money input up to 100 tỷ (tools.test.ts holds that), and readMoney's ceiling here is the same figure.
     spec.inputs[0].max = 100_000_000_000
     expect(MAX_ONE_OFF_VND).toBe(100_000_000_000)
@@ -102,7 +102,7 @@ describe('a generated tool’s calculator', () => {
   })
 
   it('a range is said at the input’s own precision: 0.25% to 7.25%, never 0.3% to 7.3%', () => {
-    const spec = JSON.parse(JSON.stringify(SPEC)) as ToolSpec
+    const spec = JSON.parse(JSON.stringify(SPEC)) as CalculatorSpec
     spec.inputs.push({ id: 'rate', kind: 'percent', label: { en: 'Yearly increase', vi: 'Mức tăng mỗi năm' }, help: { en: 'What the contract says.', vi: 'Theo hợp đồng.' }, default: 5, min: 0.25, max: 7.25 })
     spec.outputs.push({ id: 'next', label: { en: 'Rent next year', vi: 'Tiền thuê năm sau' }, formula: 'rent * (100 + rate) / 100', format: 'money' })
     render(<GeneratedToolCalculator spec={spec} />)

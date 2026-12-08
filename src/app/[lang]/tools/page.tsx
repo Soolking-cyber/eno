@@ -12,7 +12,7 @@ import { ViTwinLink } from '@/components/marketplace/vi-twin-link'
 
 /**
  * /tools (and /vi/tools): every tool on eno.vn — the four rent tools written by hand, then the ones eno Reach wrote and a person
- * approved (src/lib/tools/registry.ts), oldest first. With none of those it still lists the four, so it is never an empty page.
+ * approved (src/lib/tools/registry.ts), calculators and checklists alike, oldest first. With none of those it still lists the four, so it is never an empty page.
  * MARKETPLACE ONLY, like every tool: the services build answers 404.
  */
 export const revalidate = 3600
@@ -28,9 +28,10 @@ const META = {
 const H1 = { en: 'Tools for renting, buying and moving', vi: 'Công cụ khi thuê, mua và chuyển nhà' }
 const INTRO = {
   // "These tools": the H1's "Tools" is in the text (Seobility crawl 9, H1 words not in the page's text).
-  en: 'These tools work on the figures you type and nothing else: nothing is stored or sent, and none of them assumes what is usual.',
+  // "or tick", and no "stored": a checklist (spec.ts `kind`) keeps its ticks in the reader's browser (2026-12-08).
+  en: 'These tools work on what you type or tick and nothing else: nothing is sent, and none of them assumes what is usual.',
   // "tính toán": the Vietnamese title's words (Seobility crawl 10: "toán" was in no text on /vi/tools).
-  vi: 'Mỗi công cụ chỉ tính toán từ số liệu bạn nhập: không lưu hay gửi đi đâu, và không giả định mức nào là phổ biến.',
+  vi: 'Mỗi công cụ chỉ tính toán từ những gì bạn nhập hoặc đánh dấu: không gửi đi đâu, và không giả định mức nào là phổ biến.',
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {

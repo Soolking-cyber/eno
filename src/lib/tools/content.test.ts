@@ -57,6 +57,18 @@ describe('which generated tools eno.vn shows', () => {
     await expect(load()).rejects.toThrow(/hand-built tool/)
   })
 
+  it('a reviewed checklist shows as its kind; one changed after its review stops the build', async () => {
+    const LIST = vectors.checklist.spec
+    state.content = { [SLUG]: SPEC, [LIST.slug]: LIST }
+    state.tools = [entry(), { slug: LIST.slug, published: '2026-12-08', reviewed: '2026-12-08', reviewedDigest: toolDigest(LIST) }]
+    const c = await load()
+    expect(c.liveTool(LIST.slug)).toMatchObject({ kind: 'checklist', sections: LIST.sections })
+    expect(c.liveTools().map((t) => t.entry.slug)).toEqual([SLUG, LIST.slug])
+    state.content = { [LIST.slug]: { ...LIST, sections: [LIST.sections[1], LIST.sections[0]] } }
+    state.tools = [{ slug: LIST.slug, published: '2026-12-08', reviewed: '2026-12-08', reviewedDigest: toolDigest(LIST) }]
+    await expect(load()).rejects.toThrow(/changed after its review/)
+  })
+
   it('a tool listed twice stops the build', async () => {
     state.content = { [SLUG]: SPEC }
     state.tools = [entry(), entry()]

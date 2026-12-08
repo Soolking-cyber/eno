@@ -403,7 +403,7 @@ const TOOLS_SECTION = RENT_TOOL_SLUGS.map((s) => `- [${RENT_TOOLS[s].label.en}](
 const toolsSection = (full: boolean) => [
   TOOLS_SECTION,
   ...(full ? liveTools().map(({ spec }) => `- [${spec.title.en}](${SITE_ORIGIN}/tools/${spec.slug}): ${spec.description.en}`) : []),
-  `- [All tools](${SITE_ORIGIN}/tools): every calculator on one page.`,
+  `- [All tools](${SITE_ORIGIN}/tools): every calculator and checklist on one page.`,
 ].join('\n')
 
 /**

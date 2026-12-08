@@ -1,5 +1,5 @@
 import { evaluate, parseFormula, type Node, type Value } from './expr'
-import type { OutputFormat, ToolSpec } from './spec'
+import type { CalculatorSpec, OutputFormat } from './spec'
 
 /**
  * A generated tool, run: its outputs in order for the values typed, and which of its notes apply. The same function prints the
@@ -26,7 +26,7 @@ export type ToolRun = {
   notes: number[]
 }
 
-export function runTool(spec: Pick<ToolSpec, 'outputs' | 'notes' | 'rates'>, inputs: Readonly<Record<string, number>>): ToolRun {
+export function runTool(spec: Pick<CalculatorSpec, 'outputs' | 'notes' | 'rates'>, inputs: Readonly<Record<string, number>>): ToolRun {
   // What the reader typed, then the official figures (spec.ts: their ids never meet an input's; last, so no typed value can stand for one).
   const env: Record<string, Value> = { ...inputs, ...Object.fromEntries((spec.rates ?? []).map((r) => [r.id, r.value])) }
   const outputs: Record<string, number | null> = {}

@@ -9,21 +9,26 @@ import { EDITION_BANNED } from '@/test/edition-words'
 import { RENT_TOOL_SLUGS } from '@/lib/rent-tools/registry'
 import { toolDigest } from '@/lib/tools/canonical'
 import vectors from '@/lib/tools/test-vectors.json'
+import { TOOL_LINKS } from '@/lib/tools/spec'
+import { localizedHref } from '@/lib/lang-pinned'
 
 /**
  * THE GENERATED TOOL PAGE AND THE TOOLS HUB, AS RENDERED (the rent tool pages' harness): the spec's words as text, the FAQPage
  * node against the FAQ the page prints, a real <label> for every control, the worked example computed on the server in each
  * language's grouping, and the gate — an unregistered slug and the services build are 404s. A stand-in registry holds the
- * shared vector spec, since eno.vn ships with no generated tool; `state.none` empties it for the hub.
+ * shared vector specs (the calculator, then the checklist), so the page is tested whatever has been carried; `state.none` empties it for the hub.
  */
 vi.mock('@/components/marketplace/header', () => ({ Header: () => null }))
 vi.mock('@/components/marketplace/footer', () => ({ Footer: () => null }))
 const state = vi.hoisted(() => ({ none: false, services: false, spec: null as null | Record<string, unknown> }))
-vi.mock('@/lib/tools/content.generated', () => ({ get TOOL_CONTENT() { return state.none ? {} : { [vectors.spec.slug]: state.spec ?? vectors.spec } } }))
+vi.mock('@/lib/tools/content.generated', () => ({ get TOOL_CONTENT() { return state.none ? {} : { [vectors.spec.slug]: state.spec ?? vectors.spec, [vectors.checklist.spec.slug]: vectors.checklist.spec } } }))
 vi.mock('@/lib/tools/registry', async () => {
   const { toolDigest: digest } = await import('@/lib/tools/canonical')
   const v = (await import('@/lib/tools/test-vectors.json')).default
-  return { get TOOLS() { return state.none ? [] : [{ slug: v.spec.slug, published: '2026-11-23', reviewed: '2026-11-23', reviewedDigest: digest(state.spec ?? v.spec) }] } }
+  return { get TOOLS() { return state.none ? [] : [
+    { slug: v.spec.slug, published: '2026-11-23', reviewed: '2026-11-23', reviewedDigest: digest(state.spec ?? v.spec) },
+    { slug: v.checklist.spec.slug, published: '2026-12-08', reviewed: '2026-12-08', reviewedDigest: v.checklist.digest },
+  ] } }
 })
 vi.mock('@/lib/edition', async (orig) => ({ ...(await orig<object>()), get IS_SERVICES() { return state.services } }))
 vi.mock('next/navigation', async (orig) => ({ ...(await orig<object>()), notFound: () => { throw new Error('NOT_FOUND') } }))
@@ -34,6 +39,7 @@ let tool: ToolModule
 let hub: HubModule
 let LanguageProvider: typeof import('@/context/language-context').LanguageProvider
 const SLUG = vectors.spec.slug
+const LIST = vectors.checklist.spec
 
 beforeAll(async () => {
   vi.stubEnv('NEXT_PUBLIC_ENO_EDITION', 'marketplace')
@@ -151,12 +157,12 @@ describe('the tools hub', () => {
   it('lists the four rent tools, then the generated ones, at each language’s address', async () => {
     const en = await html(await hub.default({ params: Promise.resolve({ lang: 'en' }) }), 'en')
     const hrefs = [...en.el.querySelectorAll('main a:not([hreflang])')].map((a) => a.getAttribute('href'))
-    expect(hrefs).toEqual([...RENT_TOOL_SLUGS.map((s) => `/${s}`), `/tools/${SLUG}`])
+    expect(hrefs).toEqual([...RENT_TOOL_SLUGS.map((s) => `/${s}`), `/tools/${SLUG}`, `/tools/${LIST.slug}`])
     expect(en.text).toContain(vectors.spec.title.en)
     // The English hub links its /vi twin once (vi-twin-link.tsx; owner 2026-11-24), and the Vietnamese hub links no twin back.
     expect([...en.el.querySelectorAll('main a[hreflang]')].map((a) => a.getAttribute('href'))).toEqual(['/vi/tools'])
     const vi = await html(await hub.default({ params: Promise.resolve({ lang: 'vi' }) }), 'vi')
-    expect([...vi.el.querySelectorAll('main a:not([hreflang])')].map((a) => a.getAttribute('href'))).toEqual([...RENT_TOOL_SLUGS.map((s) => `/vi/${s}`), `/vi/tools/${SLUG}`])
+    expect([...vi.el.querySelectorAll('main a:not([hreflang])')].map((a) => a.getAttribute('href'))).toEqual([...RENT_TOOL_SLUGS.map((s) => `/vi/${s}`), `/vi/tools/${SLUG}`, `/vi/tools/${LIST.slug}`])
     expect(vi.el.querySelectorAll('h1')).toHaveLength(1)
     expect(vi.el.querySelectorAll('main a[hreflang]')).toHaveLength(0)
   })
@@ -201,5 +207,73 @@ describe('input values at the input’s precision', () => {
     } finally {
       state.spec = null
     }
+  })
+})
+
+describe('a generated checklist page, in both languages', () => {
+  it.each(['en', 'vi'] as const)('%s: one h1, the answer, then every section and item printed by the server, unticked', async (lang) => {
+    const { el } = await render(lang, LIST.slug)
+    const h1s = el.querySelectorAll('h1')
+    expect(h1s).toHaveLength(1)
+    expect(squash(h1s[0].textContent)).toBe(LIST.title[lang])
+    expect(squash(h1s[0].nextElementSibling!.textContent)).toBe(LIST.intro[lang])
+    const list = el.querySelector('[role="group"]')!
+    expect(h1s[0].compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect([...list.querySelectorAll('h2')].map((h) => squash(h.textContent))).toEqual(LIST.sections.map((s) => s.title[lang]))
+    const items = [...list.querySelectorAll('li')]
+    expect(items.map((li) => squash(li.querySelector('label')!.textContent))).toEqual(LIST.sections.flatMap((s) => s.items.map((it) => it.text[lang])))
+    expect(items.map((li) => squash(li.querySelector('p')!.textContent))).toEqual(LIST.sections.flatMap((s) => s.items.map((it) => (it.link ? `${it.why[lang]} ${squash(TOOL_LINKS[it.link][lang])}` : it.why[lang]))))
+    // Every box is a checkbox named by its words and described by its why, and none is ticked before the browser says so.
+    const boxes = [...list.querySelectorAll('[role="checkbox"]')]
+    expect(boxes).toHaveLength(items.length)
+    boxes.forEach((b, i) => {
+      expect(b.getAttribute('aria-checked')).toBe('false')
+      expect(squash(el.querySelector(`#${b.getAttribute('aria-labelledby')}`)!.textContent)).toBe(squash(items[i].querySelector('label')!.textContent))
+      expect(el.querySelector(`#${b.getAttribute('aria-describedby')}`)).toBe(items[i].querySelector('p'))
+    })
+    expect(squash(list.querySelector('p')!.textContent)).toBe(lang === 'en' ? `0 of ${items.length} done` : `Đã xong 0/${items.length}`)
+    // No calculator on it, and no form.
+    expect(el.querySelector('form')).toBeNull()
+  })
+
+  it.each(['en', 'vi'] as const)('%s: an item’s link goes to its eno.vn page in the page’s language, underlined, outside the box’s label', async (lang) => {
+    const { el } = await render(lang, LIST.slug)
+    const links = [...el.querySelectorAll('[role="group"] li a')]
+    const want = LIST.sections.flatMap((s) => s.items.filter((it) => it.link).map((it) => localizedHref(it.link!, lang)))
+    expect(want).toContain(lang === 'vi' ? '/vi/c/furniture-appliances' : '/c/furniture-appliances')
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(want)
+    for (const a of links) {
+      expect(a.closest('label'), a.outerHTML).toBeNull()
+      expect(a.className).toContain('underline')
+    }
+  })
+
+  it.each(['en', 'vi'] as const)('%s: the same FAQPage node and nothing more (no HowTo), how to use it with its limitations, no worked example', async (lang) => {
+    const { el, nodes } = await render(lang, LIST.slug)
+    expect(nodes.map((n) => n['@type'])).toEqual(['FAQPage'])
+    const faq = nodes[0] as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] }
+    expect(faq.mainEntity.map((e) => e.name)).toEqual(LIST.faqs.map((f) => f.q[lang]))
+    const how = el.querySelector('section[aria-labelledby="how"]')!
+    expect(squash(how.querySelector('h2')!.textContent)).toBe(lang === 'en' ? 'How to use it' : 'Cách dùng')
+    expect([...how.querySelectorAll('p')].map((p) => squash(p.textContent))).toEqual(LIST.howItWorks[lang].split('\n\n'))
+    expect([...how.querySelectorAll('li')].map((li) => squash(li.textContent))).toEqual(LIST.limitations[lang].split('\n'))
+    expect(how.querySelector('dl')).toBeNull()
+    expect(el.querySelector('section[aria-labelledby="example"]')).toBeNull()
+    // The line under the list says where the ticks are, not that a calculator runs.
+    expect(el.textContent).toContain(lang === 'en' ? 'Your ticks stay in this browser and are never sent.' : 'Các mục bạn đánh dấu chỉ lưu trên trình duyệt này, không gửi đi đâu.')
+    expect(el.textContent).not.toMatch(/The calculator runs|Công cụ chạy ngay/)
+  })
+
+  it('metadata, links on and the gate are a calculator’s', async () => {
+    const en = await tool.generateMetadata({ params: Promise.resolve({ lang: 'en', slug: LIST.slug }) })
+    expect(String(en.title)).toContain(LIST.title.en)
+    expect(en.description).toBe(LIST.description.en)
+    expect((en.alternates as { canonical: string }).canonical).toBe(`/tools/${LIST.slug}`)
+    const more = [...(await render('vi', LIST.slug)).el.querySelector('section[aria-labelledby="more"]')!.querySelectorAll('a')].map((a) => a.getAttribute('href'))
+    expect(more.slice(0, 2)).toEqual(LIST.related.map((p) => localizedHref(p, 'vi')))
+    expect(more).toContain('/vi/tools')
+    state.services = true
+    try { await expect(render('en', LIST.slug)).rejects.toThrow('NOT_FOUND') } finally { state.services = false }
+    for (const lang of ['en', 'vi'] as const) expect((await render(lang, LIST.slug)).text).not.toMatch(EDITION_BANNED)
   })
 })

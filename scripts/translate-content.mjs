@@ -40,8 +40,9 @@ export const LANG = {
     banned: /(?<![\p{L}])(?:e-?)?виз(?:а|ы|у|е|ой|ою|ам|ами|ах|ов(?:ый|ая|ое|ые|ого|ой|ому|ым|ых|ую)?)(?![\p{L}])|(?<![\p{L}])ВНЖ(?![\p{L}])|вид(?:а|у|ом|е)?\s+на\s+жительство|иммигра|миграционн|(?<![\p{L}])(?:е-?)?виз(?![\p{L}])|виза-?ран|paypal|пейпал/iu,
   },
 }
-// The same set as src/lib/i18n/article-text.ts SKIP_KEYS and scripts/carry-translations.mjs (source, asOf: an official figure's page and date, 2026-12-08).
-const SKIP_KEYS = new Set(['id', 'slug', 'url', 'href', 'related', 'after', 'type', 'tone', 'kind', 'format', 'formula', 'when', 'lastChecked', 'sources', 'vi', 'unit', 'source', 'asOf'])
+// The same set as src/lib/i18n/article-text.ts SKIP_KEYS and scripts/carry-translations.mjs (source, asOf: an official figure's page and date, 2026-12-08;
+// link: a checklist item's eno.vn path, 2026-12-08).
+const SKIP_KEYS = new Set(['id', 'slug', 'url', 'href', 'related', 'after', 'type', 'tone', 'kind', 'format', 'formula', 'when', 'lastChecked', 'sources', 'vi', 'unit', 'source', 'asOf', 'link'])
 
 /** Every string a reader sees, in order, once. */
 export function leaves(o, out = new Set(), key = '') {

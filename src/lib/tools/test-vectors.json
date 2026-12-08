@@ -1,5 +1,5 @@
 {
-  "$comment": "Shared by eno.vn (src/lib/tools) and eno Reach (app/api/_tool-spec): both run every case, with ctx.banned (a stand-in list) plus TOOL_INTERNALS_BANNED. Each app tests its own edition list separately. Change both copies together.",
+  "$comment": "Shared by eno.vn (src/lib/tools) and eno Reach (app/api/_tool-spec): both run every case, with ctx.banned (a stand-in list) plus TOOL_INTERNALS_BANNED. Each app tests its own edition list separately. Change both copies together. \"checklist\" holds a checklist spec (kind \"checklist\"), its digest and its mutations, run the same way.",
   "version": 1,
   "ctx": {
     "relatedPaths": [
@@ -892,8 +892,493 @@
           "rent / (bills - bills)"
         ]
       ]
+    },
+    {
+      "name": "a calculator that says it is a checklist",
+      "problem": "a checklist has no \"inputs\"",
+      "set": [
+        [
+          [
+            "kind"
+          ],
+          "checklist"
+        ]
+      ]
+    },
+    {
+      "name": "a calculator with kind calculator",
+      "problem": "kind, when given, must be \"checklist\"",
+      "set": [
+        [
+          [
+            "kind"
+          ],
+          "calculator"
+        ]
+      ]
+    },
+    {
+      "name": "a calculator with sections",
+      "problem": "spec: unknown field \"sections\"",
+      "set": [
+        [
+          [
+            "sections"
+          ],
+          []
+        ]
+      ]
     }
   ],
+  "checklist": {
+    "spec": {
+      "version": 1,
+      "kind": "checklist",
+      "slug": "selling-a-used-fridge-checklist",
+      "title": {
+        "en": "Selling a used fridge: checklist",
+        "vi": "Bán tủ lạnh cũ: danh sách kiểm tra"
+      },
+      "description": {
+        "en": "What to check before you list a used fridge for sale: how it runs, what it is, and what a buyer asks first.",
+        "vi": "Những điều cần kiểm tra trước khi đăng bán tủ lạnh cũ: máy chạy thế nào, là loại gì, và người mua hỏi gì đầu tiên."
+      },
+      "intro": {
+        "en": "Go through these checks before you list a used fridge: each one is a question a buyer asks, and an answer in the listing saves a wasted visit.",
+        "vi": "Hãy làm theo các bước sau trước khi đăng bán tủ lạnh cũ: mỗi bước là một câu người mua sẽ hỏi, và trả lời sẵn trong tin đăng giúp tránh những lần xem hàng vô ích."
+      },
+      "howItWorks": {
+        "en": "Tick each check as you do it. Your ticks stay in this browser, so you can come back to the list later.\n\nEach check says why it matters to a buyer, and some link to the matching listings on eno.vn.",
+        "vi": "Đánh dấu từng mục khi bạn làm xong. Các dấu tích được lưu trên trình duyệt này, nên bạn có thể quay lại danh sách sau.\n\nMỗi mục cho biết vì sao người mua quan tâm, và một số mục dẫn đến các tin đăng phù hợp trên eno.vn."
+      },
+      "limitations": {
+        "en": "It does not check the fridge for you.\nA buyer may still ask about things this list leaves out.",
+        "vi": "Danh sách không kiểm tra tủ lạnh thay bạn.\nNgười mua vẫn có thể hỏi những điều danh sách này chưa nêu."
+      },
+      "sections": [
+        {
+          "title": {
+            "en": "How it runs",
+            "vi": "Máy chạy thế nào"
+          },
+          "items": [
+            {
+              "text": {
+                "en": "Run it empty for a day",
+                "vi": "Chạy máy không tải một ngày"
+              },
+              "why": {
+                "en": "A buyer wants to know it still gets cold, and a day of running shows it.",
+                "vi": "Người mua muốn biết máy còn làm lạnh tốt, và chạy thử một ngày sẽ cho thấy điều đó."
+              }
+            },
+            {
+              "text": {
+                "en": "Listen for loud noises",
+                "vi": "Nghe xem máy có kêu to không"
+              },
+              "why": {
+                "en": "A loud hum or click often means a worn part, and a buyer hears it at once.",
+                "vi": "Tiếng ù hay tiếng tách lớn thường là dấu hiệu linh kiện đã mòn, người mua sẽ nghe thấy ngay."
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "What it is",
+            "vi": "Thông tin máy"
+          },
+          "items": [
+            {
+              "text": {
+                "en": "Note the model and its size",
+                "vi": "Ghi lại mẫu máy và dung tích"
+              },
+              "why": {
+                "en": "Buyers search by size in litres, so the size in the title brings the right ones.",
+                "vi": "Người mua tìm theo dung tích tính bằng lít, nên ghi dung tích ở tiêu đề sẽ đến đúng người cần."
+              },
+              "link": "/c/furniture-appliances"
+            },
+            {
+              "text": {
+                "en": "Take photos of the inside",
+                "vi": "Chụp ảnh bên trong tủ"
+              },
+              "why": {
+                "en": "Clean shelves and seals in the photos answer the first question before it is asked.",
+                "vi": "Kệ và gioăng sạch sẽ trong ảnh trả lời câu hỏi đầu tiên trước khi người mua kịp hỏi."
+              }
+            }
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": {
+            "en": "Do I need the receipt to sell it?",
+            "vi": "Có cần hóa đơn để bán không?"
+          },
+          "a": {
+            "en": "No, but a receipt or the warranty card shows its age, and a buyer trusts an age they can see.",
+            "vi": "Không, nhưng hóa đơn hoặc phiếu bảo hành cho thấy tuổi máy, và người mua tin những gì họ thấy được."
+          }
+        },
+        {
+          "q": {
+            "en": "Should I clean it before a viewing?",
+            "vi": "Có nên lau tủ trước khi người mua đến xem?"
+          },
+          "a": {
+            "en": "Yes: a clean, dry fridge with the door open is the easiest way to show it has been looked after.",
+            "vi": "Có: một chiếc tủ sạch, khô và mở cửa là cách dễ nhất để cho thấy máy được giữ gìn cẩn thận."
+          }
+        },
+        {
+          "q": {
+            "en": "Who moves the fridge?",
+            "vi": "Ai sẽ chuyển tủ lạnh đi?"
+          },
+          "a": {
+            "en": "Say in the listing whether the buyer collects it or you can help, so nobody is surprised on the day.",
+            "vi": "Hãy ghi rõ trong tin đăng người mua tự đến lấy hay bạn hỗ trợ chuyển, để không ai bất ngờ vào hôm giao."
+          }
+        }
+      ],
+      "related": [
+        "/c/furniture-appliances",
+        "/selling-up-before-you-leave-vietnam"
+      ]
+    },
+    "digest": "f1945566965b9bc8",
+    "mutations": [
+      {
+        "name": "another item link the tool may print",
+        "problem": null,
+        "set": [
+          [
+            [
+              "sections",
+              0,
+              "items",
+              0,
+              "link"
+            ],
+            "/c/electronics"
+          ]
+        ]
+      },
+      {
+        "name": "a kind that is not checklist",
+        "problem": "kind, when given, must be \"checklist\"",
+        "set": [
+          [
+            [
+              "kind"
+            ],
+            "quiz"
+          ]
+        ]
+      },
+      {
+        "name": "a checklist with inputs",
+        "problem": "a checklist has no \"inputs\"",
+        "set": [
+          [
+            [
+              "inputs"
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "a checklist with official figures",
+        "problem": "a checklist has no \"rates\"",
+        "set": [
+          [
+            [
+              "rates"
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "a checklist with no sections",
+        "problem": "sections must be a list of 1-6",
+        "set": [
+          [
+            [
+              "sections"
+            ],
+            []
+          ]
+        ]
+      },
+      {
+        "name": "a section of one item",
+        "problem": "sections[0].items must be a list of 2-12",
+        "set": [
+          [
+            [
+              "sections",
+              0,
+              "items"
+            ],
+            [
+              {
+                "text": {
+                  "en": "Run it empty for a day",
+                  "vi": "Chạy máy không tải một ngày"
+                },
+                "why": {
+                  "en": "A buyer wants to know it still gets cold, and a day of running shows it.",
+                  "vi": "Người mua muốn biết máy còn làm lạnh tốt, và chạy thử một ngày sẽ cho thấy điều đó."
+                }
+              }
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "an item text too short",
+        "problem": "sections[0].items[0].text.en is 3 characters, must be 5-160",
+        "set": [
+          [
+            [
+              "sections",
+              0,
+              "items",
+              0,
+              "text",
+              "en"
+            ],
+            "Run"
+          ]
+        ]
+      },
+      {
+        "name": "a why too short",
+        "problem": "sections[0].items[0].why.en is 11 characters, must be 20-300",
+        "set": [
+          [
+            [
+              "sections",
+              0,
+              "items",
+              0,
+              "why",
+              "en"
+            ],
+            "It matters."
+          ]
+        ]
+      },
+      {
+        "name": "a section title too long",
+        "problem": "sections[1].title.en is 71 characters, must be 3-70",
+        "set": [
+          [
+            [
+              "sections",
+              1,
+              "title",
+              "en"
+            ],
+            "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+          ]
+        ]
+      },
+      {
+        "name": "an item link that is not a page a tool may link",
+        "problem": "sections[0].items[0].link \"/c/anything\" is not a path a tool may link",
+        "set": [
+          [
+            [
+              "sections",
+              0,
+              "items",
+              0,
+              "link"
+            ],
+            "/c/anything"
+          ]
+        ]
+      },
+      {
+        "name": "an item with a field of its own",
+        "problem": "sections[0].items[0]: unknown field \"price\"",
+        "set": [
+          [
+            [
+              "sections",
+              0,
+              "items",
+              0,
+              "price"
+            ],
+            1
+          ]
+        ]
+      },
+      {
+        "name": "an item with no why",
+        "problem": "sections[0].items[1]: missing field \"why\"",
+        "set": [
+          [
+            [
+              "sections",
+              0,
+              "items",
+              1
+            ],
+            {
+              "text": {
+                "en": "Listen for loud noises",
+                "vi": "Nghe xem máy có kêu to không"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "name": "an item's Vietnamese without its marks",
+        "problem": "sections[0].items[0].why.vi has no Vietnamese diacritics",
+        "set": [
+          [
+            [
+              "sections",
+              0,
+              "items",
+              0,
+              "why",
+              "vi"
+            ],
+            "Nguoi mua muon biet may con lam lanh tot."
+          ]
+        ]
+      },
+      {
+        "name": "markdown in an item",
+        "problem": "sections[0].items[0].text.en has markdown",
+        "set": [
+          [
+            [
+              "sections",
+              0,
+              "items",
+              0,
+              "text",
+              "en"
+            ],
+            "**Run** it empty for a day"
+          ]
+        ]
+      },
+      {
+        "name": "a web address in a why",
+        "problem": "sections[0].items[0].why.en has a web address",
+        "set": [
+          [
+            [
+              "sections",
+              0,
+              "items",
+              0,
+              "why",
+              "en"
+            ],
+            "Look the model up on example.com before you list it."
+          ]
+        ]
+      },
+      {
+        "name": "a phone number in a why",
+        "problem": "sections[0].items[0].why.en has a phone number",
+        "set": [
+          [
+            [
+              "sections",
+              0,
+              "items",
+              0,
+              "why",
+              "en"
+            ],
+            "Call 0903 123 456 to ask about the model first."
+          ]
+        ]
+      },
+      {
+        "name": "a stand-in banned word in a why",
+        "problem": "may not appear on eno.vn",
+        "set": [
+          [
+            [
+              "sections",
+              0,
+              "items",
+              0,
+              "why",
+              "en"
+            ],
+            "A buyer wants to know it still gets cold, not a lottery."
+          ]
+        ]
+      },
+      {
+        "name": "the internals list in an item",
+        "problem": "may not appear on eno.vn",
+        "set": [
+          [
+            [
+              "sections",
+              0,
+              "items",
+              0,
+              "text",
+              "en"
+            ],
+            "Pass the listing guard first"
+          ]
+        ]
+      },
+      {
+        "name": "one item listed twice",
+        "problem": "sections[1].items[0].text.en is an item listed twice",
+        "set": [
+          [
+            [
+              "sections",
+              1,
+              "items",
+              0,
+              "text"
+            ],
+            {
+              "en": "Run it empty for a day",
+              "vi": "Chạy máy không tải một ngày"
+            }
+          ]
+        ]
+      },
+      {
+        "name": "free in a checklist's title",
+        "problem": "title says \"free\"",
+        "set": [
+          [
+            [
+              "title",
+              "en"
+            ],
+            "Selling a used fridge: a free checklist"
+          ]
+        ]
+      }
+    ]
+  },
   "canonical": [
     {
       "value": {

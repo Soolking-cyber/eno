@@ -7,16 +7,19 @@ import { RENT_TOOLS, RENT_TOOL_SLUGS, rentToolPath } from '@/lib/rent-tools/regi
 import { liveTool } from '@/lib/tools/content'
 import { formatInputValue } from '@/lib/tools/input-format'
 import { formatAsOf, formatOutput, formatRate, runTool } from '@/lib/tools/run'
-import { TOOL_LINKS, type Copy } from '@/lib/tools/spec'
+import { isChecklist, TOOL_LINKS, type Copy } from '@/lib/tools/spec'
 import { moneyLocale } from '@/lib/vnd'
 import { ExampleRows, Inputs, Limits, P, T, ToolPageShell, toolPageMetadata, type MoreLink } from '@/components/marketplace/rent-tool-page'
 import { GeneratedToolCalculator } from './calculator'
+import { GeneratedToolChecklist } from './checklist'
 
 /**
  * /tools/<slug> (and /vi/tools/<slug>): a tool eno Reach wrote and a person approved (src/lib/tools/registry.ts), rendered from
  * its spec by the same page as the four rent tools: the answer, the calculator, how it works, a worked example the SERVER
  * computes (so the page answers without JavaScript), the FAQ with its FAQPage node, and links on. Every word is the spec's, as
  * text. An unregistered or unreviewed slug is a 404, and so is every tool on the services build (marketplace only, like the rent tools).
+ * A checklist (spec.ts `kind`) has the same page with its list in the calculator's place, every item printed by the server, and no
+ * worked example: the same FAQPage node and nothing more (no HowTo).
  */
 export const revalidate = 3600
 
@@ -28,6 +31,9 @@ const TEXT = {
   // Official figures (spec.ts `rates`, owner 2026-12-08): each shown with the official page it was read on and when.
   rates: { en: 'The official figures this tool uses, each with the official page it was read on:', vi: 'Các số liệu chính thức công cụ này dùng, kèm trang chính thức đã đọc:' },
   asOf: { en: 'read on {date}', vi: 'tra cứu ngày {date}' },
+  // A checklist's line under its list, and its "how it works" heading: "Cách tính" (how it is worked out) would be wrong for one.
+  ticks: { en: 'Your ticks stay in this browser and are never sent.', vi: 'Các mục bạn đánh dấu chỉ lưu trên trình duyệt này, không gửi đi đâu.' },
+  howToUse: { en: 'How to use it', vi: 'Cách dùng' },
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -45,7 +51,6 @@ export default async function Page({ params }: Params) {
   const spec = liveTool(slug)
   if (!spec) notFound()
   const locale = moneyLocale(lang)
-  const ex = runTool(spec, spec.example.inputs)
   const paragraphs = (c: Copy) => {
     const en = c.en.split(/\n\s*\n/)
     const vi = c.vi.split(/\n\s*\n/)
@@ -62,6 +67,34 @@ export default async function Page({ params }: Params) {
     ...RENT_TOOL_SLUGS.filter((s) => !spec.related.includes(`/${s}`)).map((s) => ({ href: rentToolPath(s, lang), label: RENT_TOOLS[s].label, blurb: RENT_TOOLS[s].blurb })),
   ]
   if (!spec.related.includes('/tools')) more.push({ href: localizedHref('/tools', lang), label: TOOL_LINKS['/tools'] })
+
+  if (isChecklist(spec)) {
+    // Each item's page in this language, and the words its link prints, resolved here: the list's client code never loads spec.ts.
+    const sections = spec.sections.map((sec) => ({
+      title: sec.title,
+      items: sec.items.map((it) => ({ text: it.text, why: it.why, ...(it.link && TOOL_LINKS[it.link] ? { href: localizedHref(it.link, lang), linkLabel: TOOL_LINKS[it.link] } : {}) })),
+    }))
+    return (
+      <ToolPageShell
+        lang={lang}
+        path={`/tools/${slug}`}
+        h1={spec.title}
+        intro={spec.intro}
+        calculator={<GeneratedToolChecklist slug={spec.slug} title={spec.title} sections={sections} />}
+        runs={TEXT.ticks}
+        howTitle={TEXT.howToUse}
+        how={
+          <>
+            {paragraphs(spec.howItWorks).map((c, i) => <P key={i} c={c} />)}
+            <Limits items={lines(spec.limitations)} />
+          </>
+        }
+        faqs={spec.faqs}
+        more={more}
+      />
+    )
+  }
+  const ex = runTool(spec, spec.example.inputs)
 
   return (
     <ToolPageShell
