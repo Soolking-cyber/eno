@@ -78,7 +78,7 @@ describe('language rewrite into the hidden [lang] segment', () => {
     const { proxy } = await import('./proxy')
     const res = proxy(new NextRequest(`https://eno.vn${path}`, { method: init.method ?? 'GET', headers: { host: 'eno.vn', ...(init.headers ?? {}) } }))
     const target = res.headers.get('x-middleware-rewrite')
-    return { status: res.status, rewrite: target ? new URL(target).pathname : null, contentLanguage: res.headers.get('content-language'), setCookie: res.headers.get('set-cookie') }
+    return { status: res.status, rewrite: target ? new URL(target).pathname : null, contentLanguage: res.headers.get('content-language'), setCookie: res.headers.get('set-cookie') , location: res.headers.get('location') }
   }
 
   it('renders Vietnamese for a Vietnamese browser and English otherwise', async () => {
@@ -121,7 +121,10 @@ describe('language rewrite into the hidden [lang] segment', () => {
 
   it('⛔ a public /en/… or /vi/… is not a second URL for the page', async () => {
     expect((await run('/vi/c/rentals', { headers: { 'accept-language': 'vi' } })).rewrite).toBe('/vi/~/not-found')
-    expect((await run('/en', { headers: { 'accept-language': 'en' } })).rewrite).toBe('/en/~/not-found')
+    // /en is English, the root: it 308s there, path and query kept, and renders nothing itself
+    expect(await run('/en', { headers: { 'accept-language': 'vi' } })).toMatchObject({ status: 308, location: 'https://eno.vn/', rewrite: null })
+    expect(await run('/en/c/rentals?q=1', { headers: { 'accept-language': 'en' } })).toMatchObject({ status: 308, location: 'https://eno.vn/c/rentals?q=1', rewrite: null })
+    expect((await run('/english-teacher', { headers: { 'accept-language': 'en' } })).rewrite).toBe('/en/english-teacher')
     // …but a path that merely starts with those letters is an ordinary page
     expect((await run('/vietnam-evisa', { headers: { 'accept-language': 'en' } })).rewrite).toBe('/en/vietnam-evisa')
   })
@@ -266,7 +269,7 @@ describe('fixed-language guides', () => {
   })
 
   it('a public /en/<guide> is still not a second URL', async () => {
-    expect((await run(`/en${VI}`, { headers: { cookie: 'lang=en' } })).rewrite).toBe('/en/~/not-found')
+    expect(await run(`/en${VI}`, { headers: { cookie: 'lang=en' } })).toMatchObject({ status: 308, location: `https://eno.vn${VI}`, rewrite: null })
   })
 
   it('the cross-origin write guard still runs first', async () => {

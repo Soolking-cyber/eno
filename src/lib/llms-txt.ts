@@ -6,7 +6,7 @@ import { PHONE_GUIDES } from '@/lib/phone-guides'
 import { releasedGuides, TEACH_BASE, TEACH_CLUSTERS, teachPath } from '@/lib/teach-guides/registry'
 import { guideBlurb, guideLabel, guidePath, liveGuides } from '@/lib/guides/registry'
 import { TEACHER_COST_INDEX_CSV_PATH, TEACHER_COST_INDEX_NAME, TEACHER_COST_INDEX_PATH } from '@/lib/teacher-cost-index'
-import { LANGUAGES, LISTING_LANGS } from '@/lib/i18n/langs'
+import { EVERY_LANGUAGE_FROM, LANGUAGES, LISTING_LANGS } from '@/lib/i18n/langs'
 import { CATEGORY_BY_SLUG } from '@/lib/taxonomy'
 import { RENT_TOOLS, RENT_TOOL_SLUGS } from '@/lib/rent-tools/registry'
 import { liveTools } from '@/lib/tools/content'
@@ -16,6 +16,9 @@ import { RETIRED_NAV_CATEGORIES } from '@/lib/retired-categories'
 import { COMPANY, OPERATOR_REGISTERED } from '@/lib/site-legal'
 import { DISAMBIGUATING_DESCRIPTION, POSTING_IS_FREE } from '@/lib/site-identity'
 import { CITY_KEYS, CITY_NAMES, inCity, loadSiteFacts, type SiteFacts } from '@/lib/site-facts'
+
+/** The day every new listing started being translated into every language, as an English reader writes it: "2 December 2026". */
+const EVERY_LANGUAGE_DAY = new Date(EVERY_LANGUAGE_FROM).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' })
 
 /**
  * /llms.txt — what an agent reads to decide whether this site can answer a question.
@@ -239,8 +242,9 @@ function marketplaceSummary(f: SiteFacts | null): string {
     `${SITE_NAME} is a classifieds marketplace for expats, internationals and locals in Vietnam${scope}.`,
     POSTING_IS_FREE ? 'Browsing and posting are currently free.' : '',
     `Listings posted here are answered in in-app chat, and a seller who posts from an account shows a public trust score (an official partner shows a partner badge instead); a listing linked from a source site has a page here that says where it is listed and links to the original posting.`,
-    // Listings only in LISTING_LANGS: a UI-only language (langs.ts UI_ONLY_LANGS) reads a listing as an English reader does.
-    `The interface is available in ${LANGUAGES.length} languages, and listings are machine-translated into ${LISTING_LANGS.length} of them.`,
+    // Older listings only in LISTING_LANGS (a UI-only language reads them as an English reader does); every listing created since EVERY_LANGUAGE_FROM in all
+    // of them (langs.ts, src/lib/mt-job.ts). An AI read the old "11 of them" as the whole story (openaeo trial, 2026-12-08).
+    `The interface is available in ${LANGUAGES.length} languages. Listings posted since ${EVERY_LANGUAGE_DAY} are machine-translated into all ${LANGUAGES.length}, older ones into ${LISTING_LANGS.length} of them.`,
   ].filter(Boolean).join(' ')
 }
 

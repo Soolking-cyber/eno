@@ -265,7 +265,8 @@ const NOT_FOUND_PATH = '/~/not-found'
 /**
  * ⛔ A PUBLIC `/en/…` or `/vi/…` IS NOT A SECOND URL FOR THE SAME PAGE. Without this, `/vi/c/rentals`
  * would render — a duplicate of `/c/rentals` for crawlers, and a way to force a variant past the
- * cookie. It 404s in the visitor's own language instead.
+ * cookie. It 404s in the visitor's own language instead — except a public `/en…`, which 308s to the path without it
+ * (EN_PREFIX, 2026-12-08).
  * ⚠️ THE PLACES A VARIANT IS NOT THE VISITOR'S ARE A FIXED-LANGUAGE GUIDE (SEO wave B, V1), decided by the
  * PATH it already has — `/thanh-ly-do-gia-dung-cu-tphcm` renders Vietnamese for everyone — and the `/vi` twin
  * of a path that has one (V3a's pilot, and since 2026-11-19 the phase-1 families: `/vi/c/rentals`,
@@ -273,6 +274,8 @@ const NOT_FOUND_PATH = '/~/not-found'
  * `/vi…` it does not pin (an app or form page, a listing, a seller) still 404s here.
  */
 const INTERNAL_PREFIX = /^\/(en|vi)(\/|$)/
+/** A public `/en` or `/en/…`: redirected to the path without it (proxy(), below). */
+const EN_PREFIX = /^\/en(?:\/|$)/
 /** A `/vi` or `/vi/…` path — the only shape a pilot twin can have (pinnedRoute decides whether it is live). */
 const VI_TWIN_PATH = /^\/vi(?:\/|$)/
 
@@ -610,6 +613,19 @@ export function proxy(req: NextRequest) {
         res.headers.set('Cache-Control', 'private, no-store')
         return withCors(res, origin)
       }
+    }
+    /**
+     * `/en` IS NOT A FOLDER (2026-12-08): a public `/en…` 308s to the same path without it, query kept, instead of the 404
+     * INTERNAL_PREFIX gives `/vi…`. It does not force English: the path it lands on picks its language as any page does
+     * (only the pinned pages are English for everyone). Still never a second URL for a page — a redirect renders nothing —
+     * but an AI agent asked about eno.vn tried `/en` and reported "not found" (the openaeo trial). GET/HEAD only (a Server
+     * Action posts to its own URL); bounded like the rollback 308 below, so a cached one never strands a future `/en` page.
+     */
+    if (!handle && (req.method === 'GET' || req.method === 'HEAD') && EN_PREFIX.test(req.nextUrl.pathname)) {
+      const to = `${apexOrigin(process.env.NEXT_PUBLIC_APP_URL) || req.nextUrl.origin}${req.nextUrl.pathname.slice(3) || '/'}${req.nextUrl.search}`
+      const res = NextResponse.redirect(to, 308)
+      res.headers.set('Cache-Control', 'public, max-age=86400')
+      return withCors(res, origin)
     }
     const pinned = handle ? null : pinnedRoute(req.nextUrl.pathname)
     if (pinned && 'redirect' in pinned) {
