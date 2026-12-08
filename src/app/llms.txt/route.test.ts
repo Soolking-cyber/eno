@@ -132,15 +132,16 @@ describe('/llms.txt on the marketplace', () => {
     h.facts = MEASURED
   })
 
-  it('lists the four rent tools under Tools, then the hub; the tools eno Reach wrote one by one in the full file only', async () => {
-    const converter = '](https://eno.vn/vietnamese-price-converter): Read 15tr, 1,5 tỷ or 800k as an exact amount in đồng.'
+  it('lists the hand-built tools under Tools, then the hub; the tools eno Reach wrote one by one in the full file only', async () => {
+    // The last hand-built tool (RENT_TOOL_SLUGS' order): the hub follows it.
+    const converter = '](https://eno.vn/hcmc-rent-check): How a rent compares with what similar homes in the same district ask.'
     const toolUrls = (body: string) => [...new Set([...body.matchAll(/https:\/\/eno\.vn\/tools\/([a-z0-9-]+)/g)].map((m) => m[1]))].sort()
     const [root, full] = [await bodyOf(), await fullBodyOf()]
     for (const body of [root, full]) {
       expect(body).toContain('## Tools\n\n- [Rent affordability calculator](https://eno.vn/rent-affordability-calculator): ')
-      for (const s of ['move-in-cost-calculator', 'rental-cost-comparison', 'vietnamese-price-converter']) expect(body).toContain(`](https://eno.vn/${s}): `)
+      for (const s of ['move-in-cost-calculator', 'rental-cost-comparison', 'vietnamese-price-converter', 'hcmc-rent-check']) expect(body).toContain(`](https://eno.vn/${s}): `)
     }
-    // The root keeps under its 30,000 characters however many tools Reach writes: the four, then the hub, never one line per tool.
+    // The root keeps under its 30,000 characters however many tools Reach writes: the hand-built ones, then the hub, never one line per tool.
     expect(root).toContain(`${converter}\n- [All tools](https://eno.vn/tools): `)
     expect(toolUrls(root)).toEqual([])
     // The full file lists every tool the registry has live (none when eno.vn first ships), between the four and the hub.
