@@ -316,8 +316,8 @@ describe('the in-feed (native) unit (owner 2026-11-30: "ads look like normal pro
     const [card, row] = [...container.querySelectorAll('aside')]
     expect(card.getAttribute('data-adsense-shape')).toBe('card')
     expect(card.className).toContain('col-span-full sm:col-span-2')
-    expect(card.className).toContain('max-sm:h-[max(312px,calc(50vw+65px))] sm:max-lg:h-[294px] lg:min-h-[294px]')
-    expect(row.className).toContain('h-[166px] sm:h-[136px]')
+    expect(card.className).toContain('max-sm:h-[max(294px,calc(50vw+65px))] sm:max-lg:h-[294px] lg:min-h-[294px]')
+    expect(row.className).toContain('h-[148px] sm:h-[136px]')
     // The feed's reserves copy these exact classes (listings-explorer.tsx: the grid's card placeholder, the list's row one).
     const { NATIVE_CARD_SLOT, NATIVE_ROW_SLOT } = await import('./adsense-slot')
     for (const c of NATIVE_CARD_SLOT.split(' ')) expect(card.className.split(' ')).toContain(c)
@@ -328,11 +328,7 @@ describe('the in-feed (native) unit (owner 2026-11-30: "ads look like normal pro
       const inner = a.firstElementChild!.firstElementChild!
       expect(inner.className).toContain('absolute inset-0 flex flex-col gap-3')
       expect(inner.children[0].querySelector('[data-adsense-state]')!.textContent).toBe('Advertisement')
-      // The label block: the 32px label line, then the caption line (a phone only, for the feed's card and row — 2026-12-08).
-      // The caption line first (it never sits next to Google's box), then the label line over the box.
-      expect(inner.children[0].children[0].className).toContain('h-[18px]')
-      expect(inner.children[0].children[0].className).toContain('sm:hidden')
-      expect(inner.children[0].children[1].className).toContain('h-8')
+      expect(inner.children[0].className).toContain('h-8')
       expect(inner.children[1].className).toContain('flex-1')
     }
   })
@@ -352,18 +348,17 @@ describe('on the server', () => {
     const row = renderToStaticMarkup(<AdSenseSlot kind="native" shape="row" className="col-span-full" />)
     const card = renderToStaticMarkup(<AdSenseSlot kind="native" shape="card" />)
     for (const html of [row, card]) expect(html).not.toMatch(/Advertise|Advertisement|adsbygoogle/)
-    expect(row).toContain('h-[166px] sm:h-[136px]')
-    expect(card).toContain('max-sm:h-[max(312px,calc(50vw+65px))]')
+    expect(row).toContain('h-[148px] sm:h-[136px]')
+    expect(card).toContain('max-sm:h-[max(294px,calc(50vw+65px))]')
   })
-  it('⛔ the caption line is reserved on the server exactly where the client draws it (2026-12-08): no shift when a slot mounts', async () => {
+  it('⛔ every kind reserves the one 32px label line the client draws, and nothing above it (no caption line since 2026-12-08)', async () => {
     const AdSenseSlot = await freshSlot()
     const { renderToStaticMarkup } = await import('react-dom/server')
-    const server = (el: React.ReactElement) => renderToStaticMarkup(el)
-    // Beside a fixed box: always. A feed card or row: on a phone only.
-    expect(server(<AdSenseSlot kind="inline" />)).toMatch(/<div class="h-\[18px\] shrink-0"><\/div>/)
-    expect(server(<AdSenseSlot kind="side" />)).toMatch(/<div class="h-\[18px\] shrink-0"><\/div>/)
-    expect(server(<AdSenseSlot kind="native" shape="row" />)).toContain('h-[18px] shrink-0 sm:hidden')
-    expect(server(<AdSenseSlot kind="native" shape="card" />)).toContain('h-[18px] shrink-0 sm:hidden')
+    for (const el of [<AdSenseSlot key="i" kind="inline" />, <AdSenseSlot key="s" kind="side" />, <AdSenseSlot key="r" kind="native" shape="row" />, <AdSenseSlot key="c" kind="native" shape="card" />]) {
+      const html = renderToStaticMarkup(el)
+      expect(html).toContain('<div aria-hidden="true" class="h-8 shrink-0"></div>')
+      expect(html).not.toContain('h-[18px]')
+    }
   })
 })
 
@@ -472,40 +467,55 @@ describe('"Remove ads" beside every ad', () => {
     expect(rows).toHaveLength(4)
     for (const r of rows) {
       expect(r.className).toContain('h-8')
-      // The accessible name is always the whole phrase.
+      // jsdom has no layout, so nothing is measured and the whole phrase shows, as its name (the picks: the test below).
       expect(r.querySelector('button[data-remove-ads]')!.getAttribute('aria-label')).toBe(FULL)
     }
-    // The inline slot's label block is the box's width, so the button ends where the ad does.
-    expect(rows[0].parentElement!.className).toContain('w-[300px] sm:w-[336px]')
-    expect(rows[3].parentElement!.className).toContain('w-[300px]')
+    // The inline slot's line is the box's width, so the button ends where the ad does.
+    expect(rows[0].className).toContain('w-[300px] sm:w-[336px]')
+    expect(rows[3].className).toContain('w-[300px]')
+    // ⛔ ONE pill on the line, no caption line of its own (owner 2026-12-08: "fit in mobile as 1 button").
+    expect(container.querySelector('[data-remove-ads-caption]')).toBeNull()
   })
 
-  it('⛔ full disclosure where the phrase cannot fit (owner 2026-12-08): "Remove ads" over a caption saying what the tap does', async () => {
+  it('⛔ one pill, the longest phrase its line holds (owner 2026-12-08: "make it shorter and fit in mobile as 1 button")', async () => {
+    const MID = 'Remove ads via Google'
+    const MID_NAME = 'Remove ads via Google: add eno.vn to Google favorites'
+    // jsdom has no layout: the label is 90px, the whole pills 330 / 200px, and each line as wide as the test says.
+    let lineW = 0
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.querySelector(':scope > [data-adsense-state]') ? lineW : 0
+    })
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      const width = this.hasAttribute('data-adsense-state') ? 90 : this.textContent === FULL ? 330 : this.textContent === MID ? 200 : 0
+      return { width, height: 0, x: 0, y: 0, top: 0, left: 0, right: width, bottom: 0, toJSON: () => ({}) } as DOMRect
+    })
+    const AdSenseSlot = await freshSlot()
+    const pillAt = async (w: number) => {
+      lineW = w
+      const { container, unmount } = render(<AdSenseSlot kind="native" shape="row" />)
+      await act(async () => {})
+      const b = button(container)!
+      const out = { text: b.textContent, phrase: b.getAttribute('data-remove-ads-phrase'), title: b.getAttribute('title'), aria: b.getAttribute('aria-label') }
+      unmount()
+      return out
+    }
+    // A wide line: the whole phrase, no title. 90 + 8 + 330 = 428.
+    expect(await pillAt(500)).toEqual({ text: FULL, phrase: 'full', title: null, aria: FULL })
+    // An inline slot or a phone from 375px: "Remove ads via Google". 90 + 8 + 200 = 298 ≤ 300.
+    // Its name starts with its own words (Label in Name), then says the rest.
+    expect(await pillAt(300)).toEqual({ text: MID, phrase: 'mid', title: MID_NAME, aria: MID_NAME })
+    // The narrowest phones: "Remove ads" — still one pill, the whole phrase as its name and title.
+    expect(await pillAt(290)).toEqual({ text: 'Remove ads', phrase: 'short', title: FULL, aria: FULL })
+  })
+
+  it('Google\'s own G on a white disc on every pill (owner 2026-12-08: "like googles official button"), never a generic star', async () => {
     const AdSenseSlot = await freshSlot()
     const { container } = render(<><AdSenseSlot kind="inline" /><AdSenseSlot kind="native" shape="card" /><AdSenseSlot kind="native" shape="row" /><AdSenseSlot kind="side" /></>)
     await act(async () => {})
-    const blocks = [...container.querySelectorAll('[data-adsense-state]')].map((p) => p.parentElement!.parentElement!)
-    const caption = (b: Element) => b.querySelector('[data-remove-ads-caption]')!
-    const pill = (b: Element) => b.querySelector('button[data-remove-ads]')!
-    // Beside a fixed box (300 / 336px): always the short pill and the caption.
-    for (const b of [blocks[0], blocks[3]]) {
-      expect(pill(b).textContent).toBe('Remove ads')
-      expect(caption(b).textContent).toBe('Add eno.vn to Google favorites')
-      expect(caption(b).className).not.toContain('sm:hidden')
-    }
-    // A feed card or row: the short pill and the caption on a phone; from sm the measured phrase, and no caption.
-    for (const b of [blocks[1], blocks[2]]) {
-      expect(pill(b).querySelector('.sm\\:hidden')!.textContent).toBe('Remove ads')
-      expect(pill(b).querySelector('.max-sm\\:hidden')!.textContent).toBe(FULL)
-      expect(caption(b).textContent).toBe('Add eno.vn to Google favorites')
-      expect(caption(b).className).toContain('sm:hidden')
-    }
-    expect(caption(blocks[0]).getAttribute('aria-hidden')).toBe('true')
-    // Above the label line: the line next to Google's box is the label and the pill, never the caption.
-    for (const b of blocks) expect(b.firstElementChild!.hasAttribute('data-remove-ads-caption')).toBe(true)
-    // Google's own G on a white disc (owner 2026-12-08: "like googles official button"), never a generic star.
-    for (const b of blocks) {
-      const disc = pill(b).querySelector('span.bg-white.rounded-full')!
+    const pills = [...container.querySelectorAll('button[data-remove-ads]')]
+    expect(pills).toHaveLength(4)
+    for (const p of pills) {
+      const disc = p.querySelector('span.bg-white.rounded-full')!
       expect(disc.querySelector('svg path[fill="#4285F4"]')).not.toBeNull()
       expect(disc.getAttribute('aria-hidden')).toBe('true')
     }
@@ -514,13 +524,10 @@ describe('"Remove ads" beside every ad', () => {
   it('⛔ every box still holds the ad it asks for under the 32px line and its 12px gap (a short box would ask Google for nothing)', async () => {
     const { NATIVE_CARD_SLOT, NATIVE_ROW_SLOT } = await import('./adsense-slot')
     const { rowBannerSize } = await import('@/lib/adsense')
-    // On a phone the caption line (18px) sits under the label line too (2026-12-08); from sm it does not.
-    const [phoneH, wideH] = [...NATIVE_ROW_SLOT.matchAll(/h-\[(\d+)px\]/g)].map((m) => Number(m[1]))
-    expect(rowBannerSize(366, phoneH - 32 - 18 - 12)).toEqual({ w: 320, h: 100 })
-    expect(rowBannerSize(1296, wideH - 32 - 12)).toEqual({ w: 728, h: 90 })
-    const phoneCard = Number(/max-sm:h-\[max\((\d+)px/.exec(NATIVE_CARD_SLOT)![1])
-    expect(phoneCard - 32 - 18 - 12).toBeGreaterThanOrEqual(250)
-    for (const m of NATIVE_CARD_SLOT.matchAll(/(?:sm:max-lg:h|lg:min-h)-\[(\d+)px\]/g)) expect(Number(m[1]) - 32 - 12).toBeGreaterThanOrEqual(250)
+    const [phone, wide] = [...NATIVE_ROW_SLOT.matchAll(/h-\[(\d+)px\]/g)].map((m) => Number(m[1]) - 32 - 12)
+    expect(rowBannerSize(366, phone)).toEqual({ w: 320, h: 100 })
+    expect(rowBannerSize(1296, wide)).toEqual({ w: 728, h: 90 })
+    for (const m of NATIVE_CARD_SLOT.matchAll(/(\d+)px[,\]]/g)) if (Number(m[1]) > 100) expect(Number(m[1]) - 32 - 12).toBeGreaterThanOrEqual(250)
   })
 
   it('beside eno\'s own panel too (a robot, an unfilled slot): the place is an ad place either way', async () => {
