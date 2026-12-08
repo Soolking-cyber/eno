@@ -98,13 +98,13 @@ export function DealRequestPrompt({
   return (
     <div className={className}>
       <div className="flex items-center gap-2 rounded-2xl bg-tint px-3 py-2 duration-200 ease-out animate-in fade-in">
-        <p className="min-w-0 flex-1 text-xs font-medium text-foreground [overflow-wrap:anywhere]">{named(question)}</p>
+        <p className="min-w-0 flex-1 text-t-meta font-medium text-foreground [overflow-wrap:anywhere]">{named(question)}</p>
         <Button
           variant="outline"
           size="none"
           onClick={() => { void ask() }}
           loading={state === 'sending'}
-          className="relative shrink-0 tap-44 rounded-full px-3 py-1.5 text-xs font-bold"
+          className="relative shrink-0 tap-44 rounded-full px-3 py-1.5 text-t-meta font-bold"
         >
           {action}
         </Button>
