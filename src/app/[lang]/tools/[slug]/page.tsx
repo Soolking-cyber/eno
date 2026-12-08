@@ -6,10 +6,10 @@ import { localizedHref } from '@/lib/lang-pinned'
 import { RENT_TOOLS, RENT_TOOL_SLUGS, rentToolPath } from '@/lib/rent-tools/registry'
 import { liveTool } from '@/lib/tools/content'
 import { formatInputValue } from '@/lib/tools/input-format'
-import { formatOutput, runTool } from '@/lib/tools/run'
+import { formatAsOf, formatOutput, formatRate, runTool } from '@/lib/tools/run'
 import { TOOL_LINKS, type Copy } from '@/lib/tools/spec'
 import { moneyLocale } from '@/lib/vnd'
-import { ExampleRows, Inputs, Limits, P, ToolPageShell, toolPageMetadata, type MoreLink } from '@/components/marketplace/rent-tool-page'
+import { ExampleRows, Inputs, Limits, P, T, ToolPageShell, toolPageMetadata, type MoreLink } from '@/components/marketplace/rent-tool-page'
 import { GeneratedToolCalculator } from './calculator'
 
 /**
@@ -25,6 +25,9 @@ type Params = { params: Promise<{ lang: string; slug: string }> }
 const TEXT = {
   example: { en: 'With these figures:', vi: 'Với các số sau:' },
   cannot: { en: 'Cannot compute with these figures', vi: 'Không tính được với các số này' },
+  // Official figures (spec.ts `rates`, owner 2026-12-08): each shown with the official page it was read on and when.
+  rates: { en: 'The official figures this tool uses, each with the official page it was read on:', vi: 'Các số liệu chính thức công cụ này dùng, kèm trang chính thức đã đọc:' },
+  asOf: { en: 'read on {date}', vi: 'tra cứu ngày {date}' },
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -72,6 +75,22 @@ export default async function Page({ params }: Params) {
           {paragraphs(spec.howItWorks).map((c, i) => <P key={i} c={c} />)}
           <Inputs items={spec.inputs.map((i) => ({ term: i.label, def: i.help }))} />
           <Limits items={lines(spec.limitations)} />
+          {spec.rates?.length ? (
+            <>
+              <P c={TEXT.rates} />
+              <dl className="mt-3 divide-y divide-border border-y border-border">
+                {spec.rates.map((r) => (
+                  <div key={r.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5">
+                    <dt className="text-base text-body"><T c={r.label} /></dt>
+                    <dd className="shrink-0 text-base font-bold text-foreground">{formatRate(r.value, r.unit, locale)}</dd>
+                    <dd className="w-full text-sm text-muted-foreground">
+                      <a href={r.source.url} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">{r.source.name}</a>, <T c={TEXT.asOf} values={{ date: formatAsOf(r.asOf, locale) }} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          ) : null}
         </>
       }
       example={

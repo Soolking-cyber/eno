@@ -35,7 +35,7 @@ export const articleStrings = cache(async (lang: string, family: ArticleFamily, 
 })
 
 /** Keys whose strings are not words a reader sees — the same set scripts/translate-content.mjs skips (article-text.test.ts). */
-export const SKIP_KEYS: ReadonlySet<string> = new Set(['id', 'slug', 'url', 'href', 'related', 'after', 'type', 'tone', 'kind', 'format', 'formula', 'when', 'lastChecked', 'sources', 'vi', 'unit'])
+export const SKIP_KEYS: ReadonlySet<string> = new Set(['id', 'slug', 'url', 'href', 'related', 'after', 'type', 'tone', 'kind', 'format', 'formula', 'when', 'lastChecked', 'sources', 'vi', 'unit', 'source', 'asOf'])
 
 export function swapStrings<T>(doc: T, strings: ArticleStrings, key = ''): T {
   if (SKIP_KEYS.has(key)) return doc

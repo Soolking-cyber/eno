@@ -8,8 +8,11 @@ import { PRINTED_UNIT, runTool } from './run'
  * A person approves a spec in Reach (by its digest, canonical.ts), scripts/carry-tools.mjs carries it, and src/lib/tools/content.ts
  * refuses to build one whose text changed since.
  *
- * ⛔ ARITHMETIC ON WHAT THE READER TYPES, NOTHING ELSE: a real-world rate, price, fee or tax is an input the reader fills in, never
- * a number in a formula (ALLOWED_CONSTANTS: units and plain maths only). A tool never claims what is "usual" in Vietnam.
+ * ⛔ ARITHMETIC ON WHAT THE READER TYPES, AND ON OFFICIAL FIGURES ONLY: a price or anything "usual" is an input the reader fills in,
+ * never a number in a formula (ALLOWED_CONSTANTS: units and plain maths only). The one exception (owner, 2026-12-08, "1 yes"): an
+ * OFFICIAL figure a Vietnamese authority publishes (a tax bracket, an EVN price tier, a registration fee rate) goes in `rates`, each
+ * with the official page it was read on and the date it was read (OFFICIAL_SOURCE_HOSTS), and the page shows all of them with their
+ * sources. Formulas read a rate by its id; a tier's limit is a rate too, never a bare number.
  * ⛔ No HTML, markdown, link or {placeholder} in any text (the page prints them through <Bilingual>, which reads {x} as a slot).
  *
  * ⚠️ PURE AND DEPENDENCY-FREE, COPIED VERBATIM into eno Reach (app/api/_tool-spec/) with expr.ts, run.ts and canonical.ts: the
@@ -26,6 +29,9 @@ export type ToolInput = { id: string; kind: InputKind; label: Copy; help: Copy; 
 export type ToolOutput = { id: string; label: Copy; formula: string; format: OutputFormat }
 export type ToolNote = { when: string; text: Copy }
 export type ToolTest = { inputs: Record<string, number>; expect: Record<string, number> }
+export type RateUnit = 'money' | 'percent' | 'number'
+/** An official figure: what it is, its value (money in whole đồng, a percent as 10 for 10%), the official page it was read on, and when. */
+export type ToolRate = { id: string; label: Copy; value: number; unit: RateUnit; source: { name: string; url: string }; asOf: string }
 export type ToolSpec = {
   version: number
   slug: string
@@ -43,10 +49,40 @@ export type ToolSpec = {
   tests: ToolTest[]
   faqs: { q: Copy; a: Copy }[]
   related: string[]
+  /** Official figures the formulas read (none when absent). */
+  rates?: ToolRate[]
 }
 
 /** What the two apps supply: the eno.vn paths a tool may link, and the words it may not say (each app's edition rule + TOOL_INTERNALS_BANNED). */
-export type ToolCtx = { relatedPaths: readonly string[]; banned: readonly RegExp[] }
+export type ToolCtx = { relatedPaths: readonly string[]; banned: readonly RegExp[]; today?: string }
+
+/**
+ * Where an official figure may come from: the government's own sites and EVN's. A host is one of these or below one of them
+ * (gdt.gov.vn, congbao.chinhphu.vn, evnhcmc.vn's own pages are its host). Never a law database, a news site or a bank.
+ */
+export const OFFICIAL_SOURCE_HOSTS: readonly string[] = ['gov.vn', 'chinhphu.vn', 'vbpl.vn', 'quochoi.vn', 'evn.com.vn', 'evnhcmc.vn', 'evnhanoi.vn', 'evnspc.vn', 'evncpc.vn', 'evnnpc.vn']
+/** Whether a web address is an https page on an official host, or why not. */
+export function officialSourceProblem(url: unknown): string | null {
+  if (typeof url !== 'string' || url.length > 300) return 'must be the official page\'s https address, at most 300 characters'
+  let u: URL
+  try { u = new URL(url) } catch { return 'is not a web address' }
+  if (u.protocol !== 'https:' || u.username || u.password || u.port) return 'must be a plain https address'
+  const host = u.hostname.toLowerCase()
+  if (!OFFICIAL_SOURCE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) return `is on ${host}: an official figure comes from ${OFFICIAL_SOURCE_HOSTS.join(', ')} or a site below one of them`
+  // Written as a browser reads it, so what the page links is what was checked.
+  if (u.href !== url) return `must be written exactly as ${u.href}`
+  return null
+}
+const RATE_UNITS: readonly RateUnit[] = ['money', 'percent', 'number']
+const DATE = /^(\d{4})-(\d{2})-(\d{2})$/
+/** A real calendar date, YYYY-MM-DD. */
+const realDate = (s: unknown): s is string => {
+  if (typeof s !== 'string') return false
+  const m = DATE.exec(s)
+  if (!m) return false
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]))
+  return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3]
+}
 
 /**
  * Words about how eno.vn judges people and listings: a tool that explains or simulates them teaches spammers what to dodge
@@ -114,6 +150,9 @@ function plainProblem(s: string, lines: boolean): string | null {
   if (/[{}]/.test(s)) return 'has { or }: the page would read them as a placeholder'
   if (/[*_`#]|\]\(|\[[^\]]*\]|^\s*[-+•]\s/m.test(s)) return 'has markdown (* _ ` # [ ] or a list mark): plain text only'
   const noSite = s.replace(/\beno\.vn\b/gi, '')
+  // A Vietnamese phone number (0903 123 456, +84 903 123 456, (+84) 903…, a 1900/1800 line): a tool never sends a reader to someone (review,
+  // 2026-12-08: the writer reads the web now).
+  if (/(?:^|[^\d.,])(?:\(?\+84\)?[\s.-]?|0)[1-9](?:[\s.-]?\d){7,9}(?!\d)|(?:^|[^\d.,])1[89]00[\s.]?\d{3,4}(?!\d)/.test(s)) return 'has a phone number: a tool never gives one'
   if (/\b[a-z][a-z0-9+.-]*:\/\/|\b(?:mailto|tel|javascript|data):|www\.|\b[a-z0-9-]+\.(?:com|vn|net|org|io|co|info|biz|asia|app|dev|me|xyz|site|online|store|shop|link|top|club|ai|gg|tv|cc|ly|to|us|uk|edu|gov)\b|\S+@\S+\.\S+/i.test(noSite)) return 'has a web address or an email: links go in "related"'
   return null
 }
@@ -149,7 +188,8 @@ export function validateToolSpec(spec: unknown, ctx: ToolCtx): string[] {
     for (const k of Object.keys(o)) if (!allowed.includes(k)) errs.push(`${at}: unknown field "${k}"`)
     for (const k of required) if (!(k in o)) errs.push(`${at}: missing field "${k}"`)
   }
-  keys(spec, 'spec', ['version', 'slug', 'title', 'description', 'intro', 'howItWorks', 'limitations', 'inputs', 'outputs', 'notes', 'example', 'tests', 'faqs', 'related'])
+  const FIELDS = ['version', 'slug', 'title', 'description', 'intro', 'howItWorks', 'limitations', 'inputs', 'outputs', 'notes', 'example', 'tests', 'faqs', 'related']
+  keys(spec, 'spec', [...FIELDS, 'rates'], FIELDS)
   if (errs.length) return out()
   const s = spec as Record<string, unknown>
 
@@ -201,6 +241,39 @@ export function validateToolSpec(spec: unknown, ctx: ToolCtx): string[] {
     ids.add(id)
     return true
   }
+  // ── official figures: read before the inputs, so an input cannot take a rate's id ────────────────────────────────────────
+  const rates: ToolRate[] = []
+  if ('rates' in s) {
+    if (!Array.isArray(s.rates) || s.rates.length < 1 || s.rates.length > 16) errs.push('rates, when given, must be a list of 1-16 official figures')
+    else s.rates.forEach((x, i) => {
+      const at = `rates[${i}]`
+      if (!isObj(x)) { errs.push(`${at} must be an object`); return }
+      const before = errs.length
+      keys(x, at, ['id', 'label', 'value', 'unit', 'source', 'asOf'])
+      const okId = idProblem(x.id, at)
+      copy(x.label, `${at}.label`, TEXT.label)
+      if (!RATE_UNITS.includes(x.unit as RateUnit)) errs.push(`${at}.unit must be one of ${RATE_UNITS.join(', ')}`)
+      if (!isNum(x.value) || Math.abs(x.value) > MONEY_MAX) errs.push(`${at}.value must be a number`)
+      else if (x.unit === 'money' && (x.value < 0 || !Number.isInteger(x.value))) errs.push(`${at}.value: a money figure is whole đồng, 0 or more`)
+      else if (x.unit === 'percent' && (x.value < -100 || x.value > 1000 || !decimals(x.value, 3))) errs.push(`${at}.value: a percent is -100 to 1000 (10 means 10%), at most 3 decimals`)
+      else if (x.unit === 'number' && !decimals(x.value, 4)) errs.push(`${at}.value: at most 4 decimals`)
+      if (!isObj(x.source)) errs.push(`${at}.source must be { "name", "url" }`)
+      else {
+        keys(x.source, `${at}.source`, ['name', 'url'])
+        const name = x.source.name
+        if (typeof name !== 'string' || name.trim().length < 2 || name.trim().length > 80) errs.push(`${at}.source.name must be the publisher's name, 2-80 characters`)
+        else { const bad = plainProblem(name, false); if (bad) errs.push(`${at}.source.name ${bad}`) }
+        const bad = officialSourceProblem(x.source.url)
+        if (bad) errs.push(`${at}.source.url ${bad}`)
+      }
+      if (!realDate(x.asOf) || x.asOf < '2020-01-01') errs.push(`${at}.asOf must be the date the figure was read on its official page, YYYY-MM-DD`)
+      else if (ctx.today && x.asOf > ctx.today) errs.push(`${at}.asOf ${x.asOf} is after today (${ctx.today})`)
+      if (errs.length > before || !okId) return
+      rates.push(x as unknown as ToolRate)
+      names.set(x.id as string, 'number')
+    })
+  }
+
   const inputs: ToolInput[] = []
   if (!Array.isArray(s.inputs) || s.inputs.length < 1 || s.inputs.length > 8) errs.push('inputs must be a list of 1-8')
   else s.inputs.forEach((x, i) => {
@@ -246,9 +319,9 @@ export function validateToolSpec(spec: unknown, ctx: ToolCtx): string[] {
   // ── outputs, in order: each reads the inputs and the outputs before it ───────────────────────────────────────────────────
   const outputs: ToolOutput[] = []
   const constants = (formula: string, node: Parameters<typeof constantsIn>[0], at: string) => {
-    for (const c of constantsIn(node)) if (!ALLOWED_CONSTANTS.includes(c)) errs.push(`${at}: the number ${c} in "${formula}" is not a unit constant (${ALLOWED_CONSTANTS.join(', ')}). A rate, price, fee or tax must be an input the reader types`)
+    for (const c of constantsIn(node)) if (!ALLOWED_CONSTANTS.includes(c)) errs.push(`${at}: the number ${c} in "${formula}" is not a unit constant (${ALLOWED_CONSTANTS.join(', ')}). A price must be an input the reader types; an official figure (and a tier's limit) goes in "rates" and is read by its id`)
     const op = constantArithmetic(node)
-    if (op) errs.push(`${at}: "${formula}" does arithmetic between numbers alone (${op}): every operation must read an input or an output. A rate, price, fee or tax must be an input the reader types`)
+    if (op) errs.push(`${at}: "${formula}" does arithmetic between numbers alone (${op}): every operation must read an input, a rate or an output. A price must be an input the reader types; an official figure goes in "rates"`)
   }
   if (!Array.isArray(s.outputs) || s.outputs.length < 1 || s.outputs.length > 6) errs.push('outputs must be a list of 1-6')
   else s.outputs.forEach((x, i) => {
@@ -288,13 +361,14 @@ export function validateToolSpec(spec: unknown, ctx: ToolCtx): string[] {
   })
 
   // Every input and output read: only then can anything be computed (a wrong title does not stop the tests being checked).
-  const sound = Array.isArray(s.inputs) && inputs.length === s.inputs.length && Array.isArray(s.outputs) && outputs.length === s.outputs.length
+  const sound = Array.isArray(s.inputs) && inputs.length === s.inputs.length && Array.isArray(s.outputs) && outputs.length === s.outputs.length && (!('rates' in s) || (Array.isArray(s.rates) && rates.length === s.rates.length))
   // An input nothing reads is a question the reader answers for nothing.
   if (sound) {
     const read = new Set<string>()
     for (const o of outputs) { const p = parseFormula(o.formula); if (p.ok) namesIn(p.node).forEach((n) => read.add(n)) }
     for (const n of Array.isArray(s.notes) ? s.notes : []) { const p = isObj(n) ? parseFormula(n.when) : null; if (p?.ok) namesIn(p.node).forEach((x) => read.add(x)) }
     for (const inp of inputs) if (!read.has(inp.id)) errs.push(`input "${inp.id}" is not used by any formula`)
+    for (const r of rates) if (!read.has(r.id)) errs.push(`rate "${r.id}" is not used by any formula: the page would show a figure nothing reads`)
   }
 
   // ── the example and the worked tests: values the page could take, answers worked out independently ──────────────────────
@@ -313,7 +387,7 @@ export function validateToolSpec(spec: unknown, ctx: ToolCtx): string[] {
   else {
     keys(s.example, 'example', ['inputs'])
     if (complete(s.example.inputs, 'example.inputs') && sound) {
-      const run = runTool({ outputs, notes: [] }, s.example.inputs)
+      const run = runTool({ outputs, notes: [], rates }, s.example.inputs)
       for (const o of outputs) if (run.outputs[o.id] === null) errs.push(`example: "${o.id}" cannot be computed from the example's figures, and the page prints the example`)
     }
   }
@@ -337,7 +411,7 @@ export function validateToolSpec(spec: unknown, ctx: ToolCtx): string[] {
         if (!isNum(v)) errs.push(`${at}.expect.${k} must be a number`)
       }
       if (!okInputs || !sound) return
-      const run = runTool({ outputs, notes: [] }, x.inputs as Record<string, number>)
+      const run = runTool({ outputs, notes: [], rates }, x.inputs as Record<string, number>)
       for (const [k, want] of Object.entries(e)) {
         const o = outputs.find((y) => y.id === k)
         if (!o || !isNum(want)) continue

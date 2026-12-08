@@ -65,7 +65,8 @@ export function planToolCarry(rows, entries, { today, validate, digest, files = 
   for (const e of entries) {
     const r = bySlug.get(e.slug)
     if (!r) problems.push(`${e.slug} is in the registry but not in Reach.`)
-    else if (r.status !== 'approved' && r.status !== 'published') problems.push(`${e.slug} is in the registry, but Reach has it as "${r.status}": a person took it back. Decide whether to remove it.`)
+    // `live`: on eno.vn and being rewritten in Reach (an official figure changed, owner 2026-12-08): the version here stays until the new one is approved.
+    else if (r.status !== 'approved' && r.status !== 'published' && !(r.live === true && r.status !== 'rejected')) problems.push(`${e.slug} is in the registry, but Reach has it as "${r.status}": a person took it back. Decide whether to remove it.`)
   }
   const carry = []
   const merged = [...entries]

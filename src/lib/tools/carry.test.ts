@@ -51,6 +51,10 @@ describe('planning a carry', () => {
     expect(planToolCarry([], [line], rules).problems.join(' ')).toMatch(/in the registry but not in Reach/)
     expect(planToolCarry([row({ status: 'rejected' })], [line], rules).problems.join(' ')).toMatch(/a person took it back/)
     expect(planToolCarry([row({ status: 'published' })], [line], rules).problems).toEqual([])
+    // A live tool Reach is rewriting (an official figure changed, owner 2026-12-08) keeps its version here, and nothing is carried for it.
+    for (const status of ['idea', 'writing', 'draft', 'failed']) expect(planToolCarry([row({ status, live: true })], [line], rules)).toMatchObject({ problems: [], carry: [] })
+    expect(planToolCarry([row({ status: 'draft' })], [line], rules).problems.join(' ')).toMatch(/a person took it back/)
+    expect(planToolCarry([row({ status: 'rejected', live: true })], [line], rules).problems.join(' ')).toMatch(/a person took it back/)
   })
 
   it('already carried is nothing to do; a newly approved version keeps the day it first went live', () => {

@@ -13,8 +13,8 @@ import { TOOL_CONTENT } from './content.generated'
 import { liveTools, TOOL_CTX } from './content'
 import { checkFormula, constantsIn, evaluate, FORMULA_LIMITS, namesIn, parseFormula, roundTo, type Kind, type Value } from './expr'
 import { TOOLS } from './registry'
-import { formatOutput, runTool } from './run'
-import { TOOL_INTERNALS_BANNED, TOOL_LINKS, TOOL_SPEC_VERSION, validateToolSpec, type ToolCtx, type ToolSpec } from './spec'
+import { formatAsOf, formatOutput, formatRate, runTool } from './run'
+import { officialSourceProblem, TOOL_INTERNALS_BANNED, TOOL_LINKS, TOOL_SPEC_VERSION, validateToolSpec, type ToolCtx, type ToolSpec } from './spec'
 import vectors from './test-vectors.json'
 
 /**
@@ -283,5 +283,65 @@ describe('the registry gate', () => {
     expect(src).toContain('  // <generated-tools>\n')
     expect(src).toContain('  // </generated-tools>\n')
     expect(readdirSync(__dirname)).toContain('test-vectors.json')
+  })
+})
+
+describe('official figures (owner 2026-12-08, "1 yes": a rate a Vietnamese authority publishes, with its page and date)', () => {
+  const withRate = (patch: (s: Record<string, unknown>) => void = () => {}) => {
+    const s = clone(SPEC) as unknown as Record<string, unknown>
+    s.rates = [{ id: 'serviceRate', label: { en: 'Service charge rate', vi: 'Tỷ lệ phí dịch vụ' }, value: 10, unit: 'percent', source: { name: 'Bộ Tài chính', url: 'https://mof.gov.vn/webcenter/portal/page' }, asOf: '2026-07-01' }]
+    ;(s.outputs as unknown[]).push({ id: 'fee', label: { en: 'Service charge', vi: 'Phí dịch vụ' }, formula: 'rent * serviceRate / 100', format: 'money' })
+    ;((s.tests as { expect: Record<string, number> }[])[0]).expect.fee = 1200000
+    patch(s)
+    return s
+  }
+  it('a spec with an official rate a formula reads passes, and the rate is in the run', () => {
+    const s = withRate()
+    expect(validateToolSpec(s, { ...VECTOR_CTX, today: '2026-12-08' })).toEqual([])
+    expect(runTool(s as unknown as ToolSpec, { rent: 12000000, bills: 1500000, people: 2 }).outputs.fee).toBe(1200000)
+  })
+  it('refuses a source that is not an official site, or not https', () => {
+    expect(validateToolSpec(withRate((s) => set(s, ['rates', 0, 'source', 'url'], 'https://thuvienphapluat.vn/van-ban/x')), VECTOR_CTX).join('\n')).toMatch(/rates\[0\]\.source\.url is on thuvienphapluat\.vn/)
+    expect(validateToolSpec(withRate((s) => set(s, ['rates', 0, 'source', 'url'], 'http://mof.gov.vn/x')), VECTOR_CTX).join('\n')).toMatch(/plain https address/)
+    expect(validateToolSpec(withRate((s) => set(s, ['rates', 0, 'source', 'url'], 'https://notgov.vn.example.com/x')), VECTOR_CTX).join('\n')).toMatch(/is on notgov\.vn\.example\.com/)
+    expect(validateToolSpec(withRate((s) => set(s, ['rates', 0, 'source', 'url'], 'https://evnhcmc.vn/bang-gia')), VECTOR_CTX)).toEqual([])
+  })
+  it('refuses a rate nothing reads, an id an input has, a date that is not real or is after today', () => {
+    expect(validateToolSpec(withRate((s) => set(s, ['outputs', 3, 'formula'], 'rent / 12')), VECTOR_CTX).join('\n')).toMatch(/rate "serviceRate" is not used/)
+    expect(validateToolSpec(withRate((s) => set(s, ['rates', 0, 'id'], 'rent')), VECTOR_CTX).join('\n')).toMatch(/"rent" is used twice/)
+    expect(validateToolSpec(withRate((s) => set(s, ['rates', 0, 'asOf'], '2026-02-30')), VECTOR_CTX).join('\n')).toMatch(/asOf must be the date/)
+    expect(validateToolSpec(withRate(), { ...VECTOR_CTX, today: '2026-06-30' }).join('\n')).toMatch(/asOf 2026-07-01 is after today/)
+  })
+  it('still refuses a bare tier limit in a formula: a limit is a rate too', () => {
+    expect(validateToolSpec(withRate((s) => set(s, ['outputs', 3, 'formula'], 'min(rent, 50) * serviceRate / 100')), VECTOR_CTX).join('\n')).toMatch(/the number 50 .* an official figure \(and a tier's limit\) goes in "rates"/)
+  })
+  it('prints a rate and its date the way a reader writes them', () => {
+    expect(formatRate(1.5, 'percent', 'en')).toBe('1.5%')
+    expect(formatRate(1.5, 'percent', 'vi')).toBe('1,5%')
+    expect(formatRate(2984, 'money', 'vi')).toBe('2.984 đ')
+    expect(formatAsOf('2026-01-05', 'en')).toBe('5 January 2026')
+  })
+})
+
+describe('official figures, review 1 (2026-12-08)', () => {
+  it('refuses a phone number anywhere a reader reads, and a source address not written as a browser reads it', () => {
+    const s = clone(SPEC) as unknown as Record<string, unknown>
+    set(s, ['faqs', 0, 'a', 'en'], `${(SPEC.faqs[0].a as { en: string }).en} Call 0903 123 456 for help.`)
+    expect(validateToolSpec(s, VECTOR_CTX).join('\n')).toMatch(/faqs\[0\]\.a\.en has a phone number/)
+    for (const phone of ['+84 903 123 456', '(+84) 903 123 456', '0903.123.456', '1900 1234', '1800.5678']) {
+      set(s, ['faqs', 0, 'a', 'en'], `${(SPEC.faqs[0].a as { en: string }).en} Call ${phone} for help.`)
+      expect(validateToolSpec(s, VECTOR_CTX).join('\n'), phone).toMatch(/has a phone number/)
+    }
+    for (const figure of ['12,000,000 đ', '12.000.000 đ', '0.5%', 'in 2026', '84.000.000 đ', '1,900,000 đ']) {
+      set(s, ['faqs', 0, 'a', 'en'], `${(SPEC.faqs[0].a as { en: string }).en} It comes to ${figure} here.`)
+      expect(validateToolSpec(s, VECTOR_CTX).join('\n'), figure).not.toMatch(/has a phone number/)
+    }
+    expect(officialSourceProblem('https://MOF.gov.vn/page')).toMatch(/must be written exactly as https:\/\/mof\.gov\.vn\/page/)
+    expect(officialSourceProblem('https://mof.gov.vn')).toMatch(/exactly as https:\/\/mof\.gov\.vn\//)
+    expect(officialSourceProblem('https://mof.gov.vn/page')).toBeNull()
+  })
+  it('an official figure is never stood for by a typed value', () => {
+    const spec = { outputs: [{ id: 'x', label: { en: 'x', vi: 'x' }, formula: 'rate * 2', format: 'number' as const }], notes: [], rates: [{ id: 'rate', label: { en: 'r', vi: 'r' }, value: 10, unit: 'percent' as const, source: { name: 'x', url: 'https://mof.gov.vn/' }, asOf: '2026-01-01' }] }
+    expect(runTool(spec, { rate: 99 }).outputs.x).toBe(20)
   })
 })

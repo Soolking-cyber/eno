@@ -26,8 +26,9 @@ export type ToolRun = {
   notes: number[]
 }
 
-export function runTool(spec: Pick<ToolSpec, 'outputs' | 'notes'>, inputs: Readonly<Record<string, number>>): ToolRun {
-  const env: Record<string, Value> = { ...inputs }
+export function runTool(spec: Pick<ToolSpec, 'outputs' | 'notes' | 'rates'>, inputs: Readonly<Record<string, number>>): ToolRun {
+  // What the reader typed, then the official figures (spec.ts: their ids never meet an input's; last, so no typed value can stand for one).
+  const env: Record<string, Value> = { ...inputs, ...Object.fromEntries((spec.rates ?? []).map((r) => [r.id, r.value])) }
   const outputs: Record<string, number | null> = {}
   for (const o of spec.outputs) {
     const node = formulaNode(o.formula)
@@ -59,4 +60,17 @@ export function formatOutput(value: number, format: OutputFormat, lang: 'en' | '
     case 'months': return lang === 'vi' ? `${nf(1).format(value)} tháng` : `${nf(1).format(value)} ${value === 1 ? 'month' : 'months'}`
     case 'number': return nf(2).format(value)
   }
+}
+
+/** An official figure as the page prints it: a percent to three decimals (0.5%, 1.5%), money to the đồng, a number to four. */
+export function formatRate(value: number, unit: 'money' | 'percent' | 'number', lang: 'en' | 'vi'): string {
+  const nf = (max: number) => new Intl.NumberFormat(lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: max })
+  if (unit === 'money') return formatOutput(value, 'money', lang)
+  return unit === 'percent' ? `${nf(3).format(value)}%` : nf(4).format(value)
+}
+
+/** The date an official figure was read, as a reader writes it: 1 January 2026 / 1 tháng 1, 2026. */
+export function formatAsOf(iso: string, lang: 'en' | 'vi'): string {
+  const [y, m, d] = iso.split('-').map(Number)
+  return new Intl.DateTimeFormat(lang === 'vi' ? 'vi-VN' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, d)))
 }
