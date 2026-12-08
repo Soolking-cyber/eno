@@ -1,5 +1,6 @@
 'use client'
 
+import { onUcpHost } from '@/lib/ucp-host'
 import { cn } from '@/lib/utils'
 import { fillTemplate } from '@/lib/i18n/placeholders'
 import { useEffect, useState } from 'react'
@@ -112,7 +113,8 @@ export function InstallHint() {
     return () => { if (timer) clearTimeout(timer) }
   }, [])
 
-  if (!mode || inClassroom) return null
+  // Not on ucp.<base> (eno for business): a landing page for shops, not the app to install.
+  if (!mode || inClassroom || onUcpHost()) return null
   const url = mode === 'ios' ? IOS_URL : ANDROID_URL
 
   const dismiss = () => {

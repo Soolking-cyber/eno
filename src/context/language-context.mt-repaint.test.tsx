@@ -224,3 +224,23 @@ describe('⛔ a text a failed request left in English (2026-11-11)', () => {
     await vi.waitFor(() => expect(text()).toBe(LATE_KO))
   })
 })
+
+/**
+ * ⛔ A LANGUAGE FOLDER'S PAGE KEEPS THE SERVER'S TRANSLATIONS WHEN THE DICTIONARY REQUEST FAILS (2026-12-09). The page ships
+ * the strings it rendered (mtSeedScript → drainMtSeed); the catalogue warm-up's failed chunk used to write the English over
+ * them, so one 403 or 429 flipped a rendered Korean page back to English (found on ucp.eno.vn's preview).
+ */
+describe('⛔ a folder page and a failed dictionary request (2026-12-09)', () => {
+  beforeEach(() => { trCache.clear() })
+  it('a failed chunk leaves the seeded Korean in place, and still caches English only for what it never had', async () => {
+    const UNSEEDED = 'A catalogue entry the page did not render'
+    catalogue.push(LABEL, UNSEEDED)
+    ;(globalThis as { __enoMt?: unknown }).__enoMt = [['ko', { [LABEL]: KO[LABEL] }]]
+    vi.stubGlobal('fetch', () => Promise.resolve({ ok: false, status: 403, json: async () => ({ error: 'Forbidden' }) }))
+    await mount(<Label />, { initialLang: 'ko' })
+    await settle()
+    expect(text()).toBe(KO[LABEL])
+    expect(trCache.get(`ko ${LABEL}`)).toBe(KO[LABEL])
+    expect(trCache.get(`ko ${UNSEEDED}`)).toBe(UNSEEDED)
+  })
+})

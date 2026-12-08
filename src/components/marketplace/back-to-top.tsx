@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
+import { onUcpHost } from '@/lib/ucp-host'
 import { usePathname } from 'next/navigation'
 import { ChevronUp } from '@/components/ui/icons'
 import { STROKE_FLOAT } from '@/lib/icon-tokens'
@@ -303,6 +304,9 @@ export function BackToTop() {
   // "Ask" bar), and its panes don't page-scroll — so the floating "?" / back-to-top
   // would only overlay the composer. Suppress the whole cluster there.
   if (pathname?.startsWith('/messages')) return null
+  // ucp.<base> (eno for business, 2026-12-09) is a landing page with no session: no support thread can open there, and the
+  // page is short sections with its own header. After mount, like the line above, so there is no server HTML to disagree with.
+  if (onUcpHost()) return null
 
   return createPortal(
     <>

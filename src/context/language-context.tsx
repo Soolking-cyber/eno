@@ -61,6 +61,16 @@ function readCookie(name: string): string | null {
   const m = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`))
   return m ? decodeURIComponent(m[1]) : null
 }
+/**
+ * A language picked on a page that does not go through setLang (ucp.<base>'s picker, src/components/ucp/lang-picker.tsx, where
+ * the address is the language): the same three records setLang leaves, so the next negotiated page (`/` there) renders it.
+ * Without them a visitor whose browser asks for Vietnamese picked English, landed on `/`, and got Vietnamese again.
+ */
+export function rememberLanguageChoice(lang: Language) {
+  writeLangCookie(lang)
+  writeChoiceCookie()
+  safeSetItem('lang', lang)
+}
 function chosenCookieLanguage(): Language | null {
   if (readCookie(LANG_CHOICE_COOKIE) !== '1') return null
   const v = readCookie(LANG_COOKIE)
@@ -527,7 +537,11 @@ function LanguageProviderInner({
         let anyFail = false
         results.forEach((res, ci) => {
           if (!res || res.partial) anyFail = true
-          chunks[ci].forEach((s, i) => { map[s] = res ? (res.translations[i] ?? s) : s })
+          // ⛔ A FAILED CHUNK KEEPS WHAT IS ALREADY CACHED (2026-12-09): a language folder's page seeds trCache with the
+          // server's own translations (drainMtSeed), and writing the English over them here flipped a rendered German page
+          // back to English the moment one chunk failed (a 403 or 429) — found on ucp.eno.vn's preview. Unknown strings
+          // still fall back to the English, as before, so a failure never starts a per-string request cascade.
+          chunks[ci].forEach((s, i) => { map[s] = res ? (res.translations[i] ?? s) : (trCache.get(`${lang} ${s}`) ?? s) })
         })
         seedFromMap(lang, map)
         // Cache only a COMPLETE, actually-translated dictionary — never persist a

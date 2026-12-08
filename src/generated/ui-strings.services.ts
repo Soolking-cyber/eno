@@ -393,7 +393,6 @@ export const UI_STRINGS_SERVICES: string[] = [
   "Tell us where you're going, how long you have and roughly what you want to spend. You get a day-by-day itinerary with real places, times and rough costs — every stop plotted on a map, so you can see whether a day makes sense before you're standing in it.",
   "Test environment",
   "That change could not be saved. Please try again.",
-  "That did not go through. Please try again.",
   "That did not save. Check the numbers and try again.",
   "That did not work. Please try again.",
   "That request has already moved on — reload to see where it is.",

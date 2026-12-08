@@ -58,6 +58,8 @@ const RESERVED = new Set([
   'fil',
   // teacher.eno.vn is the teacher sign-up form (2026-09-30); a seller holding `teacher` would own that host.
   'teacher',
+  // ucp.eno.vn is "eno for business" (2026-12-09, src/lib/ucp-host.ts); eno.vn/ucp 308s there.
+  'ucp',
   // /oauth/authorize is "Sign in with eno" (2026-11-13): a shop holding `oauth` would sit beside the consent screen.
   'oauth',
   // The MCP servers live at /api/mcp and /api/mcp/search; `/mcp` is the address an assistant or a person guesses first,

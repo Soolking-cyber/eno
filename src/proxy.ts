@@ -7,7 +7,8 @@ import { docsHostRedirectUrl, docsHostServesInPlace, isDocsHost } from '@/lib/do
 import { IS_SERVICES } from '@/lib/edition'
 import { storefrontBaseHost, storefrontHandleFromHost, storefrontLabelUrl, underscoreHost } from '@/lib/storefront-host'
 import { LANG_COOKIE, langVariantFor } from '@/lib/lang-variant'
-import { pinnedRoute, type RenderLang } from '@/lib/lang-pinned'
+import { folderOf, pinnedRoute, type RenderLang } from '@/lib/lang-pinned'
+import { UCP_ROUTE, isUcpHost, ucpOrigin, ucpRoute } from '@/lib/ucp-host'
 import { IOS_APP_UNAVAILABLE } from '@/lib/ios-hide-visa'
 import { iosHideKycRefusesApi, iosHideVisaRefusesApi } from '@/lib/ios-hide-visa-api'
 import { linkJunkFreePath } from '@/lib/link-junk'
@@ -182,14 +183,15 @@ function writeOrigins(): Set<string> | null {
  * ⛔ WHOEVER WIDENS THE SESSION COOKIE TO THE SUBDOMAINS must re-prove "acts as nobody" with a request carrying that cookie
  * to each of the five paths on a storefront host. The source scan in src/proxy.test.ts is a tripwire, not a proof.
  */
-export const SUBDOMAIN_SELF_WRITES: ReadonlySet<string> = new Set(['/api/site-stats', '/api/translate', '/api/consent', '/api/signup-prompt', '/api/page-speed'])
+// '/api/business-intake': ucp.<base>'s lead form (2026-12-09) — anonymous by design, it never reads a session (src/lib/ucp-host.ts).
+export const SUBDOMAIN_SELF_WRITES: ReadonlySet<string> = new Set(['/api/site-stats', '/api/translate', '/api/consent', '/api/signup-prompt', '/api/page-speed', '/api/business-intake'])
 
 function subdomainSelfWrite(req: NextRequest, origin: string): boolean {
   if (req.method !== 'POST' || !SUBDOMAIN_SELF_WRITES.has(req.nextUrl.pathname)) return false
   const host = req.headers.get('host')
   if (!host) return false
   const app = process.env.NEXT_PUBLIC_APP_URL
-  if (!isTeacherHost(host, app) && !storefrontHandleFromHost(host, canonicalHost())) return false
+  if (!isTeacherHost(host, app) && !isUcpHost(host, app) && !storefrontHandleFromHost(host, canonicalHost())) return false
   try {
     const o = new URL(origin)
     // A serialized origin and nothing else — `https://x@apple.eno.vn`, a path or a query parse to the same hostname.
@@ -411,7 +413,8 @@ export function proxy(req: NextRequest) {
   // App-link files are not in APEX_FILE: they stay on the shop host (Apple's and Google's fetchers do not follow redirects).
   if (APEX_FILE.test(req.nextUrl.pathname) && !underscoreHost(host, canonicalHost())) {
     const apex = apexOrigin(process.env.NEXT_PUBLIC_APP_URL)
-    if (apex && (req.method === 'GET' || req.method === 'HEAD') && storefrontHandleFromHost(host, canonicalHost())) {
+    // ucp.<base> too (2026-12-09): its `/.well-known/ucp`, `/llms.txt` … are eno.vn's, never a copy on the page's own host.
+    if (apex && (req.method === 'GET' || req.method === 'HEAD') && (storefrontHandleFromHost(host, canonicalHost()) || isUcpHost(host, process.env.NEXT_PUBLIC_APP_URL))) {
       const res = NextResponse.redirect(`${apex}${req.nextUrl.pathname}${req.nextUrl.search}`, 301)
       res.headers.set('Cache-Control', 'private, no-store')
       return res
@@ -438,6 +441,32 @@ export function proxy(req: NextRequest) {
     // must not depend on that.)
     const origin = (apexOrigin(process.env.NEXT_PUBLIC_APP_URL) || req.nextUrl.origin).replace(/\/+$/, '')
     return NextResponse.redirect(`${origin}${req.nextUrl.pathname}${req.nextUrl.search}`, 301)
+  }
+
+  /**
+   * ⛔ ucp.<base> — "eno for business", ONE PAGE IN EVERY LANGUAGE (owner, 2026-12-09; src/lib/ucp-host.ts). `/` negotiates
+   * en|vi like any plain path; `/vi` and `/<folder>` are that language for everyone; `/en` 308s to `/`; every other page path
+   * 301s to the apex, concatenated (the teacher host's rule above: never a second copy of the site). A page write is a 405 —
+   * the page's one write is POST /api/business-intake, which passes like every `/api/*`. ⚠️ BEFORE the storefront branch:
+   * `ucp` is reserved in handle-format.ts and an infra label in storefront-host.ts. MARKETPLACE ONLY (the services edition is
+   * not built since 2026-11-26).
+   */
+  if (!IS_SERVICES && isUcpHost(req.headers.get('host'), process.env.NEXT_PUBLIC_APP_URL) && !isApi(req.nextUrl.pathname)) {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return new NextResponse('Method Not Allowed', { status: 405, headers: { allow: 'GET, HEAD' } })
+    const r = ucpRoute(req.nextUrl.pathname)
+    if ('render' in r) {
+      const variant: RenderLang = r.render === 'negotiate'
+        ? langVariantFor(req.cookies.get(LANG_COOKIE)?.value, req.headers.get('accept-language'))
+        : r.render === 'vi' ? 'vi' : folderOf(r.render)
+      return rewriteToLang(req, variant, UCP_ROUTE)
+    }
+    if ('home' in r) {
+      const res = NextResponse.redirect(`${ucpOrigin(process.env.NEXT_PUBLIC_APP_URL) || req.nextUrl.origin}/${req.nextUrl.search}`, 308)
+      res.headers.set('Cache-Control', 'public, max-age=86400')
+      return res
+    }
+    const apex = (apexOrigin(process.env.NEXT_PUBLIC_APP_URL) || req.nextUrl.origin).replace(/\/+$/, '')
+    return NextResponse.redirect(`${apex}${req.nextUrl.pathname}${req.nextUrl.search}`, 301)
   }
 
   /**
@@ -626,6 +655,15 @@ export function proxy(req: NextRequest) {
       const res = NextResponse.redirect(to, 308)
       res.headers.set('Cache-Control', 'public, max-age=86400')
       return withCors(res, origin)
+    }
+    /** `eno.vn/ucp` is the address people guess for ucp.<base>: one home for the page (src/lib/ucp-host.ts). Bounded, like the 308s above. */
+    if (!handle && !IS_SERVICES && (req.method === 'GET' || req.method === 'HEAD') && /^\/ucp\/?$/.test(req.nextUrl.pathname)) {
+      const to = ucpOrigin(process.env.NEXT_PUBLIC_APP_URL)
+      if (to) {
+        const res = NextResponse.redirect(`${to}/${req.nextUrl.search}`, 308)
+        res.headers.set('Cache-Control', 'public, max-age=86400')
+        return withCors(res, origin)
+      }
     }
     const pinned = handle ? null : pinnedRoute(req.nextUrl.pathname)
     if (pinned && 'redirect' in pinned) {

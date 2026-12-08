@@ -41,6 +41,7 @@ const INFRA_SUBDOMAINS = new Set([
   'www',
   'sb', // Supabase gateway vhost on the origin box — see above
   'teacher', // teacher.eno.vn = the teacher sign-up form, rewritten in proxy.ts (2026-09-30)
+  'ucp', // ucp.eno.vn = eno for business, rewritten in proxy.ts (2026-12-09, src/lib/ucp-host.ts)
   'api',
   'cdn',
   'static',
