@@ -26,7 +26,8 @@ import { LIVE_FOLDERS, folderOf } from '@/lib/lang-pinned'
  * ⛔ NO `schemamap:` LINE (owner, 2026-11-19: Lighthouse SEO 100 over ora's 1-point nlweb-schema-feeds check). Lighthouse
  * fails robots.txt on any line it does not know, and this one took SEO from 100 to 92 (PageSpeed, phone and desktop,
  * 2026-11-19). The Schema Map stays at /schemamap.xml, linked from /llms.txt. Re-add the line only once Lighthouse knows
- * the directive, as it learned content-signal in 13.2.
+ * the directive, as it learned content-signal in 13.2. ⏳ It will: eno's PR GoogleChrome/lighthouse#17617 adding `schemamap` to the
+ * safelist was merged 2026-12-07 and ships in the release after 13.7.0; add the line once PageSpeed runs that release.
  *
  * ⚠️ THREE SITEMAP LINES SINCE 2026-11-27. Two since 2026-10-18 (teacher visibility plan): /sitemap.xml (an index then; one
  * flat urlset while the site is small since 2026-11-18, src/app/sitemap.xml/build.ts), and the page sitemap it lists — which
@@ -79,9 +80,8 @@ Allow: /
 # Content Signals (contentsignals.org; IETF draft-romm-aipref-contentsignals): the policy the groups in
 # this file already enforce, stated as a preference. search=yes and ai-input=yes: search and AI answer
 # engines may use the public pages, as this group allows. ai-train=yes (owner 2026-11-17: "allow these too" — Bytespider,
-# ClaudeBot, CCBot, GPTBot and Meta-ExternalAgent, then "training yes"): the public pages may train models too. Unlike
-# 'Agentmap:' (see below), Lighthouse accepts this line: 'content-signal' is in its robots.txt safelist since 13.2, and
-# PageSpeed ran 13.6.0 on 2026-11-16.
+# ClaudeBot, CCBot, GPTBot and Meta-ExternalAgent, then "training yes"): the public pages may train models too. Lighthouse
+# accepts this line: 'content-signal' is in its robots.txt safelist since 13.2, and PageSpeed ran 13.6.0 on 2026-11-16.
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Disallow: /admin
 Disallow: /api
@@ -158,21 +158,15 @@ Disallow: /
 # What the old group kept from training, and is now open by that decision: the home feed's listings and photos (68
 # listings, ~360 photo URLs on 2026-11-16) and the teacher-profile photo rails under /teach-in-vietnam/<article>.
 #
-# ⛔ NO 'Agentmap:' DIRECTIVE HERE. IT WAS ADDED 2026-08-23 AND REMOVED THE SAME DAY, BECAUSE
-# LIGHTHOUSE FAILS THE FILE ON IT.
-# The ARD spec (agenticresourcediscovery.org/spec, v0.9) lists four ways to advertise a catalogue:
-# the well-known URI, an HTML <link rel="ai-catalog">, a DNS SVCB record, and an 'Agentmap:' line
-# here. Adding the line looked free once this file became a route (an absolute URL is safe when
-# ${SITE_ORIGIN} is edition-derived). It is not free: Lighthouse SEO reported
-#   "robots.txt is not valid — 1 error found · line 94 · Agentmap: … · Unknown directive"
-# and dropped the SEO score to 92. That is Lighthouse's validator, not Google's parser: Google's
-# robots.txt documentation says it ignores invalid lines and uses only the valid ones, so the
-# Disallow rules would have kept working. The line stays out because the validator flags it and
-# the catalogue is already discoverable without it — not because it would break crawling.
-# ⚠️ THE TRADE IS THE WHOLE LESSON: ~1.7 points of agent-readiness against a validator error on the
-# file that governs how the entire site is crawled. The well-known URI at
-# ${SITE_ORIGIN}/.well-known/ai-catalog.json is the primary mechanism, it already works, and every
-# ARD client checks it. Do not re-add this for a score.
+# 'Agentmap:' IS BACK (owner, 2026-12-08: "add agentmap"), now that Lighthouse knows it. It was added 2026-08-23 and removed
+# the same day because Lighthouse failed the file on it ("robots.txt is not valid · Agentmap: … · Unknown directive", SEO 92).
+# Lighthouse 13.7.0 (released 2026-12-02, GoogleChrome/lighthouse#17484) put 'agentmap' in its robots.txt safelist.
+# PageSpeed already runs it: "Emulated Moto G Power with Lighthouse 13.7.0" (pagespeed.web.dev, measured 2026-12-08), so the
+# robots.txt audit passes. Google's own parser ignores lines it does not know, so crawling never depended on this.
+# The ARD spec (agenticresourcediscovery.org/spec, v0.9) lists four ways to advertise a catalogue: the well-known URI, an
+# HTML <link rel="ai-catalog">, a DNS SVCB record, and this line. ${SITE_ORIGIN}/.well-known/ai-catalog.json stays the
+# primary mechanism; this line only points at it. A line outside any group, like Sitemap.
+Agentmap: ${SITE_ORIGIN}/.well-known/ai-catalog.json
 # The Vietnamese pages first: every URL in this one is also in the two below.
 Sitemap: ${SITE_ORIGIN}/sitemaps/vi.xml
 Sitemap: ${SITE_ORIGIN}/sitemap.xml
