@@ -1,0 +1,402 @@
+{
+  "slug": "chuyen-nha-tphcm-checklist-chi-phi-xe-tai",
+  "title": "Checklist chuyển nhà ở Ho Chi Minh City (2026)",
+  "description": "Checklist theo mốc thời gian khi chuyển nhà ở Ho Chi Minh City: báo chủ nhà, chi phí xe tải và Grab, giờ xe tải, đặt thang máy, internet và điện.",
+  "h1": "Chuyển nhà ở Ho Chi Minh City: checklist từ lúc báo chủ nhà đến đêm đầu tiên",
+  "eyebrow": "Sống ở Saigon",
+  "intro": "Muốn chuyển nhà ở Ho Chi Minh City, hãy bắt đầu ít nhất 30 ngày trước: báo chủ nhà bằng văn bản, đặt xe tải hoặc xe qua ứng dụng, đặt trước thang máy ở cả hai tòa nhà, và thu xếp internet và điện trước ngày chuyển. Các bước dưới đây theo đúng thứ tự đó và đưa ra giá dịch vụ chuyển nhà tính đến ngày 7 tháng 12 năm 2026.",
+  "keyPoints": [
+    "Luật yêu cầu người thuê nhà tự chấm dứt hợp đồng phải báo trước **ít nhất 30 ngày**, trừ khi hợp đồng có quy định khác, theo LuatVietnam (Housing Law 2023, Điều 172).",
+    "Giá chuyển nhà được tính theo kích cỡ xe, quãng đường và số nhân công khuân vác: Saigon Express niêm yết xe 500 kg ở mức {{vnd:400000}} cho 10 km đầu, chưa gồm VAT (trang cập nhật ngày 19 tháng 9 năm 2026).",
+    "Xe GrabExpress 500 kg chở tối đa hàng kích thước 1,6 × 1,2 × 1,2 m, và không kiện nào nặng quá 50 kg, theo Grab (đọc ngày 7 tháng 12 năm 2026).",
+    "Lệnh cấm xe tải nội thành chặt hơn (cấm xe trên 1 tấn từ 6:00–22:00) mới chỉ là dự thảo vào ngày 28 tháng 8 năm 2026, theo Tuoi Tre. Hãy hỏi đơn vị chuyển nhà của bạn họ áp dụng khung giờ nào.",
+    "FPT chỉ chuyển dịch vụ internet trong cùng tỉnh hoặc thành phố, và phí phụ thuộc vào chi nhánh cùng thời gian bạn đã là khách hàng, theo FPT Telecom."
+  ],
+  "sections": [
+    {
+      "id": "moving-house-checklist-hcmc",
+      "title": "Checklist chuyển nhà ở Ho Chi Minh City",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hầu hết các vụ chuyển nhà ở HCMC hỏng việc trong 30 ngày trước khi xe tải đến, chứ không phải ngay ngày chuyển. Hãy làm theo danh sách này đúng thứ tự. Các mục bên dưới giải thích chi tiết từng bước."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Trước 30+ ngày: báo bằng văn bản",
+              "text": "Gửi cho chủ nhà thông báo bằng văn bản kèm ngày bàn giao nhà. Trong cùng tin nhắn, thỏa thuận cách thức và thời điểm hoàn trả tiền cọc. Quy định về báo trước được nêu trong phần về chấm dứt hợp đồng thuê bên dưới."
+            },
+            {
+              "title": "Trước 3–4 tuần: lấy hai hoặc ba báo giá chuyển nhà",
+              "text": "Gửi cho từng đơn vị ảnh chụp đồ đạc và tầng bạn đang ở. Cho họ biết mỗi địa chỉ có thang máy, hẻm hay tầng hầm không. Cầu thang, hẻm nhỏ và tầng hầm thường được báo giá riêng."
+            },
+            {
+              "title": "Trước 2 tuần: đặt chỗ ở cả hai tòa nhà",
+              "text": "Hỏi ban quản lý của từng tòa nhà cách đăng ký chuyển đồ, được chuyển vào khung giờ nào và có bắt buộc đặt thang máy không. Mỗi tòa nhà có quy định riêng."
+            },
+            {
+              "title": "Trước 2 tuần: thu xếp internet và điện",
+              "text": "Nhờ nhà mạng internet chuyển đường truyền và chốt ngày. Hỏi chủ nhà mới hợp đồng điện đứng tên ai và bạn sẽ được tính tiền thế nào."
+            },
+            {
+              "title": "Trước 1 tuần: bán, phân loại và đóng gói",
+              "text": "Bán những món bạn không mang theo, hoặc đăng lên danh mục [nội thất và đồ gia dụng](/c/furniture-appliances) của eno.vn. Đóng đồ có giá trị và giấy tờ vào túi bạn tự xách."
+            },
+            {
+              "title": "Ngày chuyển nhà: chụp ảnh và chốt số đồng hồ",
+              "text": "Chụp ảnh căn nhà cũ khi đã trống, cùng đồng hồ điện và nước. Trả chìa khóa và thẻ theo biên bản bàn giao có chữ ký. Kiểm tra tương tự tại nhà mới trước khi dỡ đồ."
+            },
+            {
+              "title": "Tuần đầu tiên: cập nhật địa chỉ",
+              "text": "Chủ nhà mới phải khai báo bạn đang ở địa chỉ mới; xem [thuê nhà khi là người nước ngoài](/renting-an-apartment-vietnam-foreigner). Gửi địa chỉ mới cho ngân hàng, nơi làm việc và các ứng dụng giao hàng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-much-moving-house-hcm-costs",
+      "title": "Chuyển nhà ở HCM tốn bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Việc chuyển nhà ở Ho Chi Minh City được tính theo kích cỡ xe, quãng đường, số nhân công khuân vác và mức độ khó tiếp cận của từng tòa nhà. Chuyển một căn studio nhỏ có thể gói trong xe 500 kg. Một căn hai phòng ngủ có đồ thường cần xe tải 1,4 đến 2 tấn."
+        },
+        {
+          "type": "p",
+          "text": "Bảng dưới đây là giá tham khảo đã công bố của một đơn vị chuyển nhà. Theo Saigon Express (SEC Group), tại trang cập nhật ngày 19 tháng 9 năm 2026, các mức giá này chưa gồm VAT, và báo giá cuối cùng sẽ dựa trên khảo sát căn nhà của bạn."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chuyển nhà tham khảo của Saigon Express tại Ho Chi Minh City, chưa gồm VAT (secgroup.vn, cập nhật ngày 19 tháng 9 năm 2026)",
+          "headers": [
+            "Xe tải",
+            "10 km đầu",
+            "Mỗi km sau 10 km",
+            "Khuân vác, mỗi người"
+          ],
+          "rows": [
+            [
+              "500 kg",
+              "{{vnd:400000}}",
+              "{{vnd:10000-25000}}",
+              "{{vnd:300000}}"
+            ],
+            [
+              "750 kg",
+              "{{vnd:500000}}",
+              "{{vnd:12000-27000}}",
+              "{{vnd:300000}}"
+            ],
+            [
+              "1,4 tấn",
+              "{{vnd:600000}}",
+              "{{vnd:15000-30000}}",
+              "{{vnd:350000}}"
+            ],
+            [
+              "1,9 tấn",
+              "{{vnd:800000}}",
+              "{{vnd:17000-30000}}",
+              "{{vnd:450000}}"
+            ],
+            [
+              "1 tấn có thang nâng",
+              "{{vnd:800000}}",
+              "{{vnd:20000-30000}}",
+              "{{vnd:350000}}"
+            ],
+            [
+              "2 tấn",
+              "{{vnd:1200000}}",
+              "{{vnd:20000-30000}}",
+              "{{vnd:750000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cùng trang đó liệt kê các khoản phụ phí. Thời gian chờ là {{vnd:100000}} mỗi giờ với mọi loại xe. Một thùng tiêu chuẩn (60 × 40 × 35 cm) là {{vnd:20000}}, còn màng căng PE thì miễn phí. Tháo máy lạnh là {{vnd:100000}}, và lắp lại là {{vnd:200000}}."
+        },
+        {
+          "type": "h3",
+          "text": "Saigon Moving tính giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Saigon Moving niêm yết một gói chuyển nhà trọn gói, có trụ sở ở Binh Thanh, với giá {{vnd:1250000}} trên gian hàng eno.vn của họ, tính đến ngày 7 tháng 12 năm 2026. Saigon Moving là công ty chuyển nhà và là đối tác chính thức của eno.vn. Niêm yết không nói gói bao gồm những gì, nên hãy hỏi qua chat tại [gian hàng Saigon Moving](/saigonmoving) trước khi đặt. Giá thay đổi theo từng lần chuyển. Các đơn vị khác có ở [danh mục dịch vụ](/c/services) của eno.vn."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Kiểm tra máy lạnh trước",
+          "text": "Trong căn hộ có sẵn đồ, máy lạnh thường thuộc về chủ nhà. Hãy hỏi trước khi đơn vị chuyển tháo máy, nếu không chi phí có thể bị trừ vào tiền cọc."
+        }
+      ]
+    },
+    {
+      "id": "grab-van-or-moving-company",
+      "title": "Xe Grab có chuyển được nhà nhỏ ở Saigon không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xe Grab phù hợp với căn studio hoặc phòng chỉ có vài thùng, nệm và vài món nhỏ. Xe không chở được đồ nội thất lớn. Theo Grab Vietnam, tính đến ngày 7 tháng 12 năm 2026, xe 500 kg chở tổng hàng tối đa 1,6 × 1,2 × 1,2 m, còn xe 1.000 kg chở tối đa 2 × 1,5 × 1,5 m."
+        },
+        {
+          "type": "p",
+          "text": "Grab cũng nói không kiện đơn lẻ nào được nặng quá 50 kg. Tài xế có thể không khiêng đồ lên cầu thang hoặc tháo giường, tủ được. Công ty chuyển nhà có nhân công khuân vác và dụng cụ. Trang của Grab liệt kê Ho Chi Minh City, kể cả khu vực trước đây thuộc Binh Duong, là khu vực phục vụ của dịch vụ xe này."
+        },
+        {
+          "type": "table",
+          "caption": "Xe Grab hay công ty chuyển nhà tại Ho Chi Minh City (trang Grab Vietnam và SEC Group, đọc ngày 7 tháng 12 năm 2026)",
+          "headers": [
+            "Nhu cầu",
+            "Xe GrabExpress",
+            "Công ty chuyển nhà"
+          ],
+          "rows": [
+            [
+              "Studio, thùng và nệm",
+              "Vừa xe 500 kg",
+              "Vừa xe tải 500 kg"
+            ],
+            [
+              "Sofa, tủ quần áo, giường",
+              "Quá to hoặc quá nặng với nhiều xe",
+              "Có nhân công khuân vác và tháo lắp, báo giá theo việc"
+            ],
+            [
+              "Cầu thang hoặc hẻm nhỏ",
+              "Hỏi tài xế trước",
+              "Báo giá riêng"
+            ],
+            [
+              "Tháo máy lạnh",
+              "Không nhận",
+              "Ghi là phụ phí"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when-to-move-trucks-and-lifts",
+      "title": "Ngày nào và giờ nào được chuyển nhà ở HCMC?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đơn vị chuyển nhà sẽ biết khung giờ nào áp dụng cho xe của họ trên tuyến đường của bạn, nên hãy hỏi họ dùng khung giờ nào. Sau đó đối chiếu khung giờ đó với quy định thang máy ở cả hai tòa nhà."
+        },
+        {
+          "type": "p",
+          "text": "Tháng 8 năm 2026, Sở Xây dựng thành phố đề xuất các quy định chặt hơn. Theo Tuoi Tre, tính đến ngày 28 tháng 8 năm 2026, dự thảo sẽ cấm xe chở trên 1 tấn vào khu vực nội thành bị hạn chế từ 6:00 đến 22:00. Xe từ 1 tấn trở xuống sẽ bị hạn chế từ 6:00 đến 9:00 và từ 15:00 đến 20:00. Vào ngày đó, quy định mới chỉ là dự thảo chờ Ủy ban Nhân dân thông qua, chưa có hiệu lực."
+        },
+        {
+          "type": "h3",
+          "text": "Chung cư có quy định khi chuyển đồ không?"
+        },
+        {
+          "type": "p",
+          "text": "Có. Mỗi tòa chung cư tự đặt quy định chuyển đồ vào và ra. Nhiều nơi yêu cầu bạn đăng ký việc chuyển với ban quản lý, đặt thang máy và cung cấp tên đơn vị chuyển nhà. Một số nơi yêu cầu chủ nhà xác nhận bằng văn bản rằng bạn được phép mang đồ đạc ra. Hãy hỏi cả hai bên ít nhất hai tuần trước. Một tòa ở District 1, District 7 (Phu My Hung) hoặc Thao Dien cũng có thể đặt giờ cho khu bốc dỡ."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Đưa cho đơn vị chuyển nhà cả hai dạng địa chỉ",
+          "text": "Từ ngày 1 tháng 7 năm 2025, địa chỉ chính thức ở Ho Chi Minh City dùng tên phường mới, và quận không còn tồn tại trên văn bản chính thức. Tài xế vẫn dùng tên quận cũ, nên hãy đưa cả địa chỉ mới lẫn quận cũ. [Hướng dẫn các quận TPHCM và phường mới](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau) của chúng tôi có bảng đối chiếu."
+        }
+      ]
+    },
+    {
+      "id": "ending-the-lease-saigon",
+      "title": "Phải báo chủ nhà trước bao lâu ở Saigon?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy báo bằng văn bản ít nhất 30 ngày, trừ khi hợp đồng quy định thời hạn khác. Theo LuatVietnam, Điều 172 của Housing Law 2023 đặt quy định 30 ngày này cho bên tự chấm dứt hợp đồng thuê."
+        },
+        {
+          "type": "p",
+          "text": "LuatVietnam chỉ liệt kê ba trường hợp người thuê được tự chấm dứt hợp đồng. Thứ nhất là khi chủ nhà không sửa chữa hư hỏng nghiêm trọng. Thứ hai là khi tăng tiền thuê không hợp lý hoặc không được thông báo đúng như hợp đồng yêu cầu. Thứ ba là khi việc sử dụng căn nhà của người thuê bị hạn chế do bên thứ ba. Ngoài các trường hợp đó, việc rời đi sớm theo hợp đồng, và bên vi phạm phải bồi thường."
+        },
+        {
+          "type": "p",
+          "text": "Trên thực tế, hãy thỏa thuận việc rời đi bằng văn bản trước khi đặt xe tải. Ghi rõ ngày bàn giao, tình trạng nhà mong đợi và khi nào tiền cọc được hoàn lại. Hướng dẫn [tiền cọc thuê nhà tại Việt Nam](/rental-deposit-vietnam) của chúng tôi đề cập đến các khoản khấu trừ và tranh chấp."
+        }
+      ]
+    },
+    {
+      "id": "internet-and-electricity-in-tp-hcm",
+      "title": "Chuyển internet và điện sang nhà mới ở TP HCM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Internet thường có thể chuyển theo bạn. Điện thường gắn với căn nhà và đứng tên chủ nhà, nên bạn thỏa thuận cách tính tiền với chủ nhà mới."
+        },
+        {
+          "type": "h3",
+          "text": "Làm thế nào để chuyển internet FPT sang địa chỉ mới?"
+        },
+        {
+          "type": "p",
+          "text": "Gọi FPT theo số 1900 6600, hoặc đến cửa hàng FPT với giấy tờ tùy thân của chủ hợp đồng hoặc hộ chiếu, cùng hợp đồng. Theo FPT Telecom, tính đến ngày 7 tháng 12 năm 2026, chỉ có thể đổi địa điểm trong cùng tỉnh hoặc thành phố. Phí phụ thuộc vào chi nhánh và thời gian bạn đã sử dụng dịch vụ, và việc chuyển có thể miễn phí. Nếu người khác đi thay bạn, họ cần giấy tờ tùy thân của chính họ và của chủ hợp đồng."
+        },
+        {
+          "type": "h3",
+          "text": "Người thuê có trả giá điện sinh hoạt thông thường không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, nếu chủ nhà khai báo tất cả những người sống trong nhà. Theo LuatVietnam, theo Circular 60/2025/TT-BCT (có hiệu lực từ ngày 2 tháng 12 năm 2025), cứ 4 người sinh sống được tính là một hộ cho giá điện bậc thang. Một người được hưởng một phần tư định mức của một hộ, hai người được một nửa, và cứ thế tiếp tục."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Hợp đồng thuê trên 12 tháng và bạn được khai báo tại địa chỉ:** chủ nhà ký hợp đồng điện, hoặc bạn ký thay chủ nhà.",
+            "**Hợp đồng thuê dưới 12 tháng và người ở chưa được khai báo đầy đủ:** toàn bộ điện có đồng hồ sẽ được tính theo **giá điện hộ gia đình bậc 2**.",
+            "**Bạn không tự ký với EVNHCMC:** tổng số tiền chủ nhà thu từ người thuê không được vượt quá hóa đơn điện hàng tháng."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "EVNHCMC, công ty điện lực của Ho Chi Minh City, xử lý hợp đồng điện qua trang web evnhcmc.vn và ứng dụng di động. Trước khi ký, hãy xin chủ nhà hóa đơn điện gần nhất để xem áp dụng giá nào. Nước cũng tương tự: hỏi chủ nhà hợp đồng nước đứng tên ai và đăng ký cho bao nhiêu người."
+        }
+      ]
+    },
+    {
+      "id": "first-day-at-the-new-home",
+      "title": "Cần kiểm tra gì trong ngày đầu ở nhà mới",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kiểm tra nhà mới trước khi mang thùng vào, vì khi nhà đã đầy đồ thì rất khó chứng minh hư hại. Dùng danh sách này ngay ở cửa."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Chụp ảnh từng phòng, tường, sàn và từng thiết bị, có hiển thị ngày.",
+            "Đọc đồng hồ điện và nước, chụp ảnh và gửi số liệu cho chủ nhà.",
+            "Thử máy lạnh, nước nóng, bếp, máy giặt và mọi ổ khóa.",
+            "Đếm chìa khóa, thẻ cửa và thẻ thang máy, ghi rõ số lượng đã nhận.",
+            "Xác nhận ngày chủ nhà sẽ làm khai báo nơi ở cho bạn; xem [thuê căn hộ khi là người nước ngoài](/renting-an-apartment-vietnam-foreigner).",
+            "Tìm quy định của tòa nhà về rác, đỗ xe và thẻ xe máy."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu sau khi chuyển bạn cần đồ nội thất, xem [cách trang bị nhà ở Việt Nam](/furnishing-a-home-in-vietnam) và [nội thất đã qua sử dụng tại Ho Chi Minh City](/secondhand-furniture-ho-chi-minh-city). Nếu bạn vẫn đang chọn khu vực, xem [nên sống ở đâu tại Ho Chi Minh City](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher) và [Chỉ số Giá thuê eno.vn](/hcmc-rent-index), nơi đưa ra giá thuê trung vị theo quận cho nhà đăng trên eno.vn."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Hướng dẫn này không bao gồm những gì",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Chuyển giữa Hà Nội và Ho Chi Minh City, hoặc sang tỉnh khác. Các đơn vị chuyển đường dài báo giá riêng cho những chuyến này.",
+            "Chuyển ra khỏi Việt Nam. Xem [rời Việt Nam: một checklist](/teach-in-vietnam/leaving-vietnam-checklist-for-teachers) và [bán tài sản trước khi rời đi](/selling-up-before-you-leave-vietnam).",
+            "Tranh chấp về tiền cọc hoặc việc rời đi sớm mà bạn không thể thỏa thuận với chủ nhà. Việc đó cần luật sư, hoặc văn phòng Ủy ban Nhân dân phường nơi có căn nhà.",
+            "Khung giờ xe tải nào áp dụng trên tuyến chính xác của bạn. Hãy hỏi đơn vị chuyển nhà, vì quy định nội thành đang được xem xét trong năm 2026."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Chuyển nhà ở HCM tốn bao nhiêu?",
+      "a": "Chuyển nhà ở Ho Chi Minh City được tính theo kích cỡ xe, quãng đường, nhân công khuân vác và mức độ dễ tiếp cận của từng tòa nhà. Saigon Express đã công bố giá tham khảo cho xe tải từ 500 kg đến 2 tấn, chưa gồm VAT, trên trang cập nhật ngày 19 tháng 9 năm 2026. Cầu thang, hẻm nhỏ, tầng hầm và việc tháo đồ được báo giá riêng. Bảng giá trong hướng dẫn này có các con số. Hãy lấy hai hoặc ba báo giá bằng văn bản kèm ảnh đồ đạc."
+    },
+    {
+      "q": "Có lệnh cấm xe tải khi chuyển nhà ở Ho Chi Minh City không?",
+      "a": "Ho Chi Minh City hạn chế xe tải ở nội thành vào một số giờ nhất định. Ngày 28 tháng 8 năm 2026, Tuoi Tre đưa tin về một dự thảo sẽ cấm xe chở trên 1 tấn vào khu vực hạn chế từ 6:00 đến 22:00. Xe nhẹ hơn sẽ bị hạn chế vào giờ cao điểm sáng và chiều. Quy định đó mới là dự thảo, chưa có hiệu lực. Hãy hỏi công ty chuyển nhà họ dùng khung giờ nào trên tuyến của bạn."
+    },
+    {
+      "q": "Tôi phải báo chủ nhà ở Saigon trước bao lâu?",
+      "a": "Người thuê nhà ở Saigon tự chấm dứt hợp đồng phải báo chủ nhà ít nhất 30 ngày, trừ khi hợp đồng có quy định khác. Quy định này nằm ở Điều 172 của Housing Law 2023, theo LuatVietnam giải thích. Luật chỉ cho phép người thuê tự chấm dứt hợp đồng trong ba trường hợp, ví dụ hư hỏng nghiêm trọng mà chủ nhà không sửa. Hãy báo bằng văn bản và đồng thời thỏa thuận việc hoàn tiền cọc."
+    },
+    {
+      "q": "Tôi có thể dùng xe Grab để chuyển nhà ở HCMC không?",
+      "a": "Xe GrabExpress phù hợp với việc chuyển nhỏ ở Ho Chi Minh City, ví dụ căn studio có vài thùng và nệm. Theo Grab Vietnam, xe 500 kg chở hàng tối đa 1,6 × 1,2 × 1,2 m, còn xe 1.000 kg tối đa 2 × 1,5 × 1,5 m. Không kiện nào được nặng quá 50 kg. Với sofa, tủ quần áo hoặc giường, hãy đặt công ty chuyển nhà có nhân công khuân vác."
+    },
+    {
+      "q": "Làm thế nào để chuyển internet FPT sang địa chỉ mới ở TP HCM?",
+      "a": "FPT Telecom chỉ chuyển dịch vụ internet sang địa chỉ mới trong cùng tỉnh hoặc thành phố. Gọi FPT theo số 1900 6600, hoặc đến cửa hàng FPT với giấy tờ tùy thân của chủ hợp đồng hoặc hộ chiếu, cùng hợp đồng. FPT cho biết phí đổi địa điểm phụ thuộc vào chi nhánh và thời gian bạn là khách hàng, và việc chuyển có thể miễn phí. Hãy đặt lịch chuyển khoảng hai tuần trước khi rời đi."
+    },
+    {
+      "q": "Saigon Moving trên eno.vn là gì?",
+      "a": "Saigon Moving là công ty chuyển nhà tại Ho Chi Minh City và là đối tác chính thức của eno.vn. Gian hàng eno.vn của họ niêm yết một gói chuyển nhà trọn gói có trụ sở ở Binh Thanh. Niêm yết không nói rõ gói gồm những gì, và giá cuối cùng thay đổi theo từng lần chuyển. Hãy gửi cho Saigon Moving ảnh đồ đạc và cả hai địa chỉ qua chat của eno.vn, rồi yêu cầu báo giá bằng văn bản."
+    },
+    {
+      "q": "Người thuê nhà ở Ho Chi Minh City có trả giá điện sinh hoạt thông thường không?",
+      "a": "Người thuê ở Ho Chi Minh City trả giá điện hộ gia đình theo bậc thang nếu chủ nhà khai báo tất cả người sống trong nhà. Theo Circular 60/2025/TT-BCT, cứ bốn người sinh sống được tính là một hộ. Nếu hợp đồng thuê dưới 12 tháng và người ở chưa được khai báo đầy đủ, toàn bộ điện sẽ được tính theo giá hộ bậc 2. Chủ nhà không được thu của người thuê nhiều hơn hóa đơn điện hàng tháng."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Procedure guides (location change)",
+      "publisher": "FPT Telecom",
+      "url": "https://fpt.vn/en/personal/support/information-support/procedure-guides"
+    },
+    {
+      "title": "GrabExpress: Triển khai dịch vụ GrabExpress Xe Tải/Van",
+      "publisher": "Grab Vietnam",
+      "url": "https://www.grab.com/vn/en/blog/driver/grabexpress-taivan/"
+    },
+    {
+      "title": "Cách tính tiền điện sinh hoạt của người thuê nhà từ 02/12/2025 thế nào?",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html"
+    },
+    {
+      "title": "7 trường hợp chấm dứt hợp đồng thuê nhà ở",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/dat-dai-nha-o/cham-dut-hop-dong-thue-nha-567-25888-article.html"
+    },
+    {
+      "title": "Cheap Full-Service Moving in District 6 [2026]",
+      "publisher": "Saigon Express (SEC Group)",
+      "url": "https://secgroup.vn/en/news/moving-service-in-district-6-363"
+    },
+    {
+      "title": "Đề xuất cấm xe tải trên 1 tấn vào nội thành từ 6h-22h cần cân nhắc ảnh hưởng lưu thông hàng hóa",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/de-xuat-cam-xe-tai-tren-1-tan-vao-noi-thanh-tu-6h-22h-can-can-nhac-anh-huong-luu-thong-hang-hoa-100260828141502627.htm"
+    },
+    {
+      "title": "Đảm bảo người thuê nhà sử dụng điện đúng giá quy định",
+      "publisher": "Sài Gòn Giải Phóng",
+      "url": "https://www.sggp.org.vn/dam-bao-nguoi-thue-nha-su-dung-dien-dung-gia-quy-dinh-post797260.html"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-07",
+  "images": {
+    "hero": {
+      "id": "3f853b6bf80ea5551c278044d920f6cee00deb01656e81c2bef349b19dc2b5c7",
+      "w": 1672,
+      "h": 941,
+      "alt": "Nhân viên chuyển nhà khiêng thùng bên cạnh xe tải trước các căn hộ, với cây nhiệt đới và đường chân trời Ho Chi Minh City phía sau.",
+      "caption": "Chuẩn bị chuyển nhà tại Ho Chi Minh City."
+    },
+    "figures": [
+      {
+        "id": "9f981f8ca46a2764b19916ea93eb9d17feb635b9afabf7bd882780b4a284a216",
+        "w": 1448,
+        "h": 1086,
+        "after": "when-to-move-trucks-and-lifts",
+        "alt": "Một cư dân đẩy xe đẩy chất đầy thùng và tấm thảm cuộn về phía thang máy căn hộ đang mở.",
+        "caption": "Thu xếp thang máy ở cả hai tòa nhà trước ngày chuyển."
+      }
+    ]
+  }
+}

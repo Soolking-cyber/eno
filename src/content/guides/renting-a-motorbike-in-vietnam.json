@@ -40,7 +40,7 @@
             ],
             [
               "Hanoi",
-              "About {{vnd:150000}} a day, from {{vnd:100000}} at the cheapest shop; no monthly price published",
+              "{{vnd:100000-150000}} a day at the shops VinWonders lists; no monthly price published",
               "Not published separately",
               "Not published separately"
             ],
@@ -140,7 +140,7 @@
             [
               "Hanoi",
               "Standard scooter",
-              "about {{vnd:150000}}, from {{vnd:100000}} at the cheapest shop listed",
+              "{{vnd:100000-150000}} at the shops listed",
               "Some shops discount long rentals; no amounts published",
               "VinWonders, 4 December 2025"
             ],
@@ -359,7 +359,7 @@
         },
         {
           "type": "p",
-          "text": "VinWonders put a standard scooter in Hanoi at about {{vnd:150000}} a day in December 2025. Our guide to [renting a car or motorbike in Hanoi](/guides/rent-car-motorbike-hanoi) covers the city's options. [Báo Công lý reported on 22 October 2026](https://congly.vn/ha-noi-hoan-thien-va-mo-rong-vung-phat-thai-thap-544266.html) that a low-emission zone pilot runs in Hoan Kiem ward from 1 July to 31 December 2026. It covers the Old Quarter and the area around Hoan Kiem Lake, with motorbikes and cars kept out of the lakeside area from Friday evening to Sunday. Báo Công lý said formal fines had not yet been applied."
+          "text": "According to VinWonders, as of December 2025, a standard scooter cost {{vnd:100000-150000}} a day at the Hanoi shops it listed. Our guide to [renting a car or motorbike in Hanoi](/guides/rent-car-motorbike-hanoi) covers the city's options. [Báo Công lý reported on 22 October 2026](https://congly.vn/ha-noi-hoan-thien-va-mo-rong-vung-phat-thai-thap-544266.html) that a low-emission zone pilot runs in Hoan Kiem ward from 1 July 2026. The pilot is due to end on 31 December 2026. It covers the Old Quarter and the area around Hoan Kiem Lake, with motorbikes and cars kept out of the lakeside area from Friday evening to Sunday. In its report of 22 October 2026, Báo Công lý said formal fines had not yet been applied."
         },
         {
           "type": "p",
@@ -423,7 +423,7 @@
     },
     {
       "q": "Can I ride a scooter in Hanoi's Old Quarter at the weekend?",
-      "a": "Since 1 July 2026, a low-emission zone pilot in Hanoi's Hoan Kiem ward has kept motorbikes and cars out of the lakeside area from Friday evening to Sunday. Reports differ on exactly which vehicles and hours are covered. Follow the signs at the zone's checkpoints, and ask the rental shop before you ride into the Old Quarter at the weekend."
+      "a": "Since 1 July 2026, a low-emission zone pilot in Hanoi's Hoan Kiem ward has kept motorbikes and cars out of the lakeside area from Friday evening to Sunday. The pilot is due to end on 31 December 2026. Reports differ on exactly which vehicles and hours are covered. Follow the signs at the zone's checkpoints, and ask the rental shop before you ride into the Old Quarter at the weekend."
     }
   ],
   "sources": [
@@ -490,7 +490,7 @@
     "hanoi-vs-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-06",
+  "lastChecked": "2026-12-07",
   "images": {
     "hero": {
       "id": "2094e29360898ccca47f9cd3117dc8be88c57a5c4f35bf08c3e53c9987e1866f",

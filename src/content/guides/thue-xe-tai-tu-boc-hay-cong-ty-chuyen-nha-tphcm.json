@@ -1,0 +1,355 @@
+{
+  "slug": "thue-xe-tai-tu-boc-hay-cong-ty-chuyen-nha-tphcm",
+  "title": "Chuyển nhà TP.HCM: công ty hay xe tải tự bốc hàng?",
+  "description": "Giá xe tải Lalamove tại TP.HCM, giờ xe tải nhẹ được vào nội thành, dịch vụ công ty chuyển nhà bao gồm gì và cách chọn giữa công ty chuyển nhà và xe tải tự bốc.",
+  "h1": "Chuyển nhà ở TP.HCM: nên thuê công ty chuyển nhà hay xe tải tự bốc hàng?",
+  "eyebrow": "Chuyển nhà",
+  "intro": "Ở TP.HCM, xe tải tự bốc hàng rẻ hơn cho một phòng hoặc căn studio vừa với xe tải 1 tấn (4 mét khối). Với cả căn hộ, cầu thang, hẻm nhỏ hoặc đồ đạc phải tháo rời, công ty chuyển nhà thường là lựa chọn tốt hơn. Xe tải qua ứng dụng như Lalamove có tài xế nhưng không đóng gói hay tháo dỡ đồ. Công ty chuyển nhà sẽ khảo sát nhà, đóng gói, tháo đồ nội thất và bốc vác toàn bộ.",
+  "keyPoints": [
+    "Theo trang giá của Lalamove tại TP.HCM, xem ngày 7 tháng 12 năm 2026, xe tải 1 tấn chở được **4 mét khối** và gói đặt 3 giờ trọn gói có giá {{vnd:1069200}}.",
+    "Theo câu hỏi thường gặp của Lalamove, hãng không cung cấp thùng carton hay băng keo và không tháo đồ nội thất. Bạn phải đóng gói mọi thứ trước khi tài xế đến.",
+    "Theo Giao Hàng Nhanh (tháng 5 năm 2026), xe tải nhẹ không được vào nội thành từ 6:00 đến 9:00 và từ 16:00 đến 20:00. Theo Sở Xây dựng TP.HCM (tháng 3 năm 2026), xe van dưới 950 kg và xe bán tải có thể chạy mọi giờ.",
+    "Lalamove tính phí chờ sau 15 phút đầu tiên, và hủy khi tài xế đã trên đường đi sẽ mất 50% cước.",
+    "Công ty chuyển nhà báo giá sau khi khảo sát nhà. Hãy yêu cầu báo giá bằng văn bản, chi tiết từng món, trước khi đặt cọc."
+  ],
+  "sections": [
+    {
+      "id": "which-is-better",
+      "title": "Chuyển nhà ở TP.HCM: nên thuê công ty chuyển nhà hay xe tải tự bốc hàng?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Xe tải tự bốc hàng tốt hơn khi bạn có ít đồ cần chuyển, có thang máy ở cả hai đầu và có thời gian đóng gói.** Công ty chuyển nhà tốt hơn khi bạn có căn hộ đầy đủ đồ, nhà trong hẻm có cầu thang, tủ quần áo lớn hoặc giường phải tháo rời, hoặc không có thời gian. Khác biệt nằm ở nhân công. Giá xe tải chỉ gồm việc chở. Đóng gói, tháo dỡ và bốc vác là việc của bạn, trừ khi bạn trả thêm để được hỗ trợ."
+        },
+        {
+          "type": "p",
+          "text": "Ở Sài Gòn, tự bốc hàng hiếm khi nghĩa là tự lái xe tải. Hầu hết mọi người đặt xe tải kèm tài xế, gọi là taxi tải, qua ứng dụng như Lalamove hoặc trực tiếp với đơn vị vận chuyển địa phương. Lalamove là nền tảng giao hàng kết nối bạn với tài xế xe máy, xe van và xe tải độc lập. Bạn xem được giá cước trong ứng dụng hoặc trang web trước khi đặt."
+        },
+        {
+          "type": "table",
+          "caption": "Xe tải tự bốc qua ứng dụng hay công ty chuyển nhà tại TP.HCM: phạm vi từng loại (Lalamove, xem ngày 7 tháng 12 năm 2026)",
+          "headers": [
+            "Bạn nhận được gì",
+            "Xe tải tự bốc (ví dụ Lalamove)",
+            "Công ty chuyển nhà (trọn gói)"
+          ],
+          "rows": [
+            [
+              "Vật liệu đóng gói",
+              "Bạn tự mua thùng carton và băng keo. Lalamove không cung cấp.",
+              "Thường có sẵn hoặc công ty bán. Hãy yêu cầu trong báo giá."
+            ],
+            [
+              "Tháo đồ nội thất",
+              "Không thực hiện. Lalamove không tháo dỡ hàng hóa.",
+              "Thường có. Hỏi về tủ quần áo, giường và máy lạnh."
+            ],
+            [
+              "Bốc vác",
+              "Bạn tự làm, hoặc thuê thêm: tài xế và phụ xe bốc và dỡ hàng",
+              "Đội nhân công của công ty chuyển nhà"
+            ],
+            [
+              "Cách tính giá",
+              "Hiển thị trong ứng dụng theo loại xe, quãng đường và dịch vụ thêm",
+              "Báo giá sau khảo sát: khối lượng, quãng đường, số tầng, khả năng vào hẻm"
+            ],
+            [
+              "Khi hư hỏng",
+              "Người dùng cá nhân báo qua Live Chat kèm bằng chứng",
+              "Tùy hợp đồng. Đọc điều khoản bồi thường trước khi ký."
+            ],
+            [
+              "Phù hợp nhất",
+              "Studio, một phòng, thùng hàng, vài món đồ nội thất",
+              "Căn hộ hoặc nhà đầy đủ đồ, có cầu thang, đồ dễ vỡ hoặc nặng"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Kiểm tra nhanh",
+          "text": "Nếu đồ đạc của bạn vừa khoảng 4 mét khối và cả hai tòa nhà đều có thang máy, hãy đặt xe tải 1 tấn qua ứng dụng. Nếu bạn cần chở hai chuyến hoặc cần nhân công khuân đồ xuống bốn tầng, hãy so sánh báo giá bằng văn bản của công ty chuyển nhà với giá xe tải cộng phụ xe trước khi quyết định."
+        }
+      ]
+    },
+    {
+      "id": "how-much-does-a-truck-cost",
+      "title": "Chuyển nhà bằng xe tải ở TP.HCM tốn bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Theo trang giá của Lalamove tại TP.HCM, xem ngày 7 tháng 12 năm 2026, gói đặt 3 giờ trọn gói có giá {{vnd:702000}} cho xe tải 500 kg và {{vnd:1069200}} cho xe tải 1 tấn. Xe tải 2 tấn có giá {{vnd:1371600}}. Các giá này đã bao gồm VAT. Chuyến ngắn cũng có thể đặt theo quãng đường, gồm cước cơ bản cộng phí theo kilômét."
+        },
+        {
+          "type": "table",
+          "caption": "Kích thước và giá xe tải Lalamove tại TP.HCM, đã gồm VAT (trang xe và trang giá của Lalamove, xem ngày 7 tháng 12 năm 2026)",
+          "headers": [
+            "Loại xe",
+            "Không gian chở",
+            "Cước cơ bản",
+            "Trọn gói 3 giờ"
+          ],
+          "rows": [
+            [
+              "Xe tải 500 kg",
+              "2 m³, 130×120×130 cm",
+              "{{vnd:122904}}",
+              "{{vnd:702000}}"
+            ],
+            [
+              "Xe tải 1 tấn",
+              "4 m³, 210×140×150 cm",
+              "{{vnd:190501}}",
+              "{{vnd:1069200}}"
+            ],
+            [
+              "Xe tải 1,5 tấn",
+              "không được liệt kê",
+              "{{vnd:247037}}",
+              "{{vnd:1231200}}"
+            ],
+            [
+              "Xe tải 2 tấn",
+              "10 m³, 320×170×150 cm",
+              "{{vnd:324000}}",
+              "{{vnd:1371600}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Những khoản phụ phí nào có thể đẩy giá lên?"
+        },
+        {
+          "type": "p",
+          "text": "Thời gian chờ, dịch vụ thêm và phí cầu đường là các khoản phụ phí chính. Theo cùng trang Lalamove, thời gian chờ miễn phí trong 15 phút sau khi tài xế đến. Sau đó, xe van và xe tải bị tính {{vnd:45360}} cho mỗi 15 phút thêm. Dịch vụ bổ sung có giá từ {{vnd:5400}} đến {{vnd:2192400}}, tùy bạn chọn gì. Phí cầu đường không nằm trong cước cơ bản. Trang này cũng nói giá có thể thay đổi theo lưu lượng xe, nhu cầu và thay đổi đơn hàng, nên giá lúc đặt mới là giá có giá trị."
+        },
+        {
+          "type": "p",
+          "text": "Dịch vụ hỗ trợ bốc xếp của Lalamove nghĩa là tài xế và một phụ xe bốc và dỡ hàng cho bạn. Theo câu hỏi thường gặp của hãng, bạn có thể chọn bốc từ mặt đất lên xe, hoặc hỗ trợ tận cửa trong khoảng 50 mét từ điểm đã thỏa thuận. Bạn thêm dịch vụ này khi chọn xe, và giá hiển thị trong ứng dụng."
+        },
+        {
+          "type": "h3",
+          "text": "Công ty chuyển nhà tính phí thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Các công ty chuyển nhà ở Sài Gòn báo giá từng lần chuyển sau khảo sát, dựa trên khối lượng đồ, quãng đường, số tầng và khả năng tiếp cận đường. Một ví dụ là [Saigon Moving](/saigonmoving), đối tác chính thức của eno.vn. Ngày 7 tháng 12 năm 2026, gian hàng trên eno.vn của đơn vị này niêm yết dịch vụ chuyển nhà trọn gói tại TP.HCM với giá {{vnd:1250000}}. Giá này thay đổi theo từng lần chuyển, nên hãy yêu cầu báo giá cho nhà của bạn. Về cách xây dựng giá trọn gói, xem [hướng dẫn chuyển nhà trọn gói](/huong-dan/dich-vu-chuyen-nha-tron-goi-tphcm) (bằng tiếng Việt)."
+        }
+      ]
+    },
+    {
+      "id": "when-can-a-truck-drive",
+      "title": "Xe tải được chạy vào nội thành TP.HCM vào lúc nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Xe van dưới 950 kg và xe bán tải có thể vào nội thành mọi lúc. Xe tải lớn hơn bị giới hạn thời gian.** Theo một quan chức Sở Xây dựng được Znews trích dẫn ngày 26 tháng 3 năm 2026, giới hạn xe tải vào nội thành đến từ Quyết định 23/2018 của UBND Thành phố, được sửa đổi bởi Quyết định 23/2019. Vị quan chức này cũng nói các giới hạn không áp dụng cho xe van dưới 950 kg hoặc xe bán tải. Xe bán tải vẫn phải tuân theo biển báo làn xe tải và giới hạn tốc độ xe tải."
+        },
+        {
+          "type": "table",
+          "caption": "Giờ vào nội thành theo kích cỡ xe, theo Giao Hàng Nhanh (cập nhật 19 tháng 5 năm 2026). Biển báo và chính quyền quyết định cuối cùng.",
+          "headers": [
+            "Loại xe",
+            "Bị cấm trong nội thành",
+            "Được phép"
+          ],
+          "rows": [
+            [
+              "Xe van dưới 950 kg, hoặc xe bán tải",
+              "Không bao giờ",
+              "Mọi lúc"
+            ],
+            [
+              "Xe tải nhẹ dưới 2.500 kg",
+              "6:00–9:00 và 16:00–20:00",
+              "9:00–16:00 và 20:00–6:00"
+            ],
+            [
+              "Xe tải từ 2.500 kg trở lên",
+              "6:00–22:00",
+              "22:00–6:00"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trong thực tế, xe tải 1 tấn hoặc 2 tấn chuyển giữa các khu nội thành như Quận 1, Quận 3 hoặc Bình Thạnh nên bốc hàng từ 9:00 đến 16:00, hoặc buổi tối sau 20:00. Công ty chuyển nhà sẽ lên kế hoạch các giờ này cho bạn. Nếu bạn đặt xe tải qua ứng dụng, hãy chọn giờ lấy hàng để xe đến sau 9:00 và xong trước 16:00. Giao Hàng Nhanh lưu ý giờ có thể thay đổi theo quyết định của chính quyền thành phố, nên hãy kiểm tra trước dịp lễ."
+        },
+        {
+          "type": "p",
+          "text": "Mọi người vẫn dùng tên quận cũ, như hướng dẫn này. Từ tháng 7 năm 2025, địa chỉ chính thức dùng tên phường mới, nên hãy cho tài xế địa chỉ đường đầy đủ và ghim bản đồ."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Hỏi tòa nhà trước khi đặt",
+          "text": "Nhiều tòa căn hộ chỉ cho chuyển đồ vào giờ quy định, yêu cầu đặt trước thang máy hàng và giữ tiền cọc đền bù hư hỏng. Hãy hỏi ban quản lý tòa nhà ở cả hai đầu trước. Sau đó chọn giờ phù hợp cả quy định của họ lẫn giờ xe tải được phép."
+        }
+      ]
+    },
+    {
+      "id": "how-to-move-with-a-truck",
+      "title": "Làm sao để chuyển nhà bằng xe tải tự bốc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đặt xe tải đúng cỡ trước, đóng gói mọi thứ trước khi xe đến và sắp xếp việc bốc vác. Lalamove cho phép bạn đặt lịch lấy hàng trước từ 30 phút đến 30 ngày. Đơn đặt lịch có thể hủy không mất phí đến 45 phút trước giờ lấy hàng. Khi tài xế đã trên đường, hủy sẽ mất 50% cước, theo câu hỏi thường gặp của hãng."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đo những gì bạn có",
+              "text": "Cộng lại các món đồ lớn. Không gian xe tải 1 tấn là 210×140×150 cm. Của xe tải 2 tấn là 320×170×150 cm. Ghế sofa hay tủ quần áo quá lớn sẽ quyết định cỡ xe, không phải trọng lượng."
+            },
+            {
+              "title": "Đóng gói và tháo đồ trước",
+              "text": "Lalamove không cung cấp thùng carton và không tháo đồ nội thất. Hãy tự tháo giường và kệ, rồi bỏ ốc vít vào túi. Nhờ kỹ thuật viên tháo máy lạnh."
+            },
+            {
+              "title": "Đặt thang máy và thời gian",
+              "text": "Đặt thang máy hàng ở cả hai tòa nhà. Chọn giờ lấy hàng trong khung giờ xe tải của bạn được phép vào nội thành."
+            },
+            {
+              "title": "Đặt xe tải và nhân công",
+              "text": "Chọn loại xe trong ứng dụng và thêm dịch vụ bốc xếp nếu bạn không tự khuân đồ. Thêm dịch vụ phí cầu đường nếu tuyến của bạn có trạm thu phí, và kiểm tra tổng tiền trước khi xác nhận."
+            },
+            {
+              "title": "Sẵn sàng khi xe đến",
+              "text": "Chuẩn bị mọi thứ ở cửa. Thời gian chờ được tính phí sau 15 phút đầu tiên."
+            },
+            {
+              "title": "Kiểm tra khi nhận hàng",
+              "text": "Mở các thùng đồ dễ vỡ và thử thiết bị điện trước khi tài xế rời đi. Lalamove yêu cầu bằng chứng, như ảnh, khi bạn báo hư hỏng qua Live Chat."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn chuyển nhà vì đã tìm được căn hộ mới, xem [thuê căn hộ với tư cách người nước ngoài](/renting-an-apartment-vietnam-foreigner) và [lấy lại tiền cọc](/rental-deposit-vietnam). Nếu bạn không muốn chuyển đồ nội thất, [nội thất đã qua sử dụng ở TP.HCM](/secondhand-furniture-ho-chi-minh-city) giải thích cách bán và mua lại."
+        }
+      ]
+    },
+    {
+      "id": "choosing-a-moving-company",
+      "title": "Nên kiểm tra gì trước khi thuê công ty chuyển nhà ở Sài Gòn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Hãy yêu cầu báo giá bằng văn bản sau khảo sát, chi tiết từng món, và đọc kỹ những gì không bao gồm.** Rủi ro thường gặp với công ty rẻ là báo giá qua điện thoại thấp nhưng bị cộng thêm khi dỡ hàng. Các khoản đó thường là cầu thang, khuân đồ dài qua hẻm, tháo máy lạnh và thêm thùng carton."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Yêu cầu khảo sát, trực tiếp hoặc qua video, và báo giá liệt kê xe, đội nhân công, vật liệu đóng gói, tháo lắp, số tầng và khuân đồ qua hẻm.",
+            "Kiểm tra công ty đúng là công ty như họ nói. Dùng số điện thoại trên trang web hoặc gian hàng chính thức của công ty.",
+            "Hỏi điều gì xảy ra nếu có đồ bị hỏng, và có câu trả lời trong hợp đồng.",
+            "Chỉ đặt cọc khi đã có báo giá bằng văn bản. Đọc [cách kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien).",
+            "Thống nhất ngày và khung giờ, phải phù hợp giờ xe tải và giờ chuyển đồ của tòa nhà."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bạn cũng có thể tìm công ty chuyển nhà và các dịch vụ gia đình khác trong mục [Dịch vụ](/c/services). Muốn xem danh sách kiểm tra đầy đủ hơn khi chuyển giữa các căn hộ, xem [chuyển nhà ở TP.HCM](/huong-dan/chuyen-nha-tphcm-chung-cu-gia-cuoc-xe-tai)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Hướng dẫn này không đề cập điều gì",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Chuyển đến tỉnh hoặc thành phố khác. Giá xe tải theo quãng đường có trên trang giá của Lalamove, và công ty chuyển nhà báo giá riêng cho chuyến đường dài.",
+            "Bán hoặc gửi đồ đạc khi bạn rời Việt Nam. Xem [bán đồ trước khi rời Việt Nam](/selling-up-before-you-leave-vietnam).",
+            "Thuê ô tô hoặc xe van để tự lái. Xem [thuê xe ô tô ở TP.HCM](/car-rental-ho-chi-minh-city).",
+            "Quy định chuyển nhà và tiền cọc riêng của tòa nhà bạn. Hỏi ban quản lý tòa nhà ở cả hai đầu."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Thuê công ty chuyển nhà hay xe tải ở TP.HCM rẻ hơn?",
+      "a": "Xe tải tự bốc hàng rẻ hơn ở TP.HCM khi bạn có một phòng hoặc studio và có thang máy ở cả hai đầu. Bạn chỉ trả tiền xe. Công ty chuyển nhà đắt hơn vì họ tính thêm đóng gói, tháo lắp và đội nhân công. Với căn hộ đầy đủ đồ có cầu thang hoặc phải vào hẻm, chênh lệch thu hẹp khi bạn trả thêm phụ xe trên xe tải qua ứng dụng. Hãy so sánh báo giá bằng văn bản của công ty với giá ứng dụng cộng các dịch vụ thêm."
+    },
+    {
+      "q": "Tài xế Lalamove có giúp khuân đồ nội thất ở Sài Gòn không?",
+      "a": "Tài xế Lalamove ở Sài Gòn chỉ giúp khuân nếu bạn thêm dịch vụ hỗ trợ bốc xếp trả phí khi đặt xe. Khi đó, tài xế và một phụ xe sẽ bốc và dỡ hàng. Theo câu hỏi thường gặp của Lalamove, dịch vụ không cung cấp thùng carton hay băng keo và không tháo đồ nội thất, nên hãy đóng gói và tháo mọi thứ trước khi xe đến. Giá dịch vụ thêm hiển thị trong ứng dụng."
+    },
+    {
+      "q": "Tôi cần xe tải cỡ nào để chuyển một căn studio ở TP.HCM?",
+      "a": "Một căn studio ở TP.HCM thường vừa xe tải 1 tấn, mà Lalamove liệt kê là 4 mét khối với không gian 210×140×150 cm. Căn hộ một phòng ngủ có sofa, giường và tủ quần áo có thể cần xe tải 2 tấn, 10 mét khối. Món đồ lớn nhất thường quyết định cỡ xe, nên hãy đo trước khi đặt."
+    },
+    {
+      "q": "Xe tải được vào nội thành TP.HCM vào lúc nào?",
+      "a": "Xe tải nhẹ dưới 2.500 kg có thể không được vào nội thành TP.HCM từ 6:00 đến 9:00 hoặc từ 16:00 đến 20:00, theo Giao Hàng Nhanh (tháng 5 năm 2026). Xe tải từ 2.500 kg trở lên chỉ được vào từ 22:00 đến 6:00. Xe van dưới 950 kg và xe bán tải có thể chạy mọi lúc, theo Sở Xây dựng thành phố (tháng 3 năm 2026)."
+    },
+    {
+      "q": "Chuyển nhà ở Sài Gòn tốn bao nhiêu?",
+      "a": "Chi phí chuyển nhà ở Sài Gòn phụ thuộc vào khối lượng đồ, quãng đường, số tầng và khả năng tiếp cận đường. Giá xe tải qua ứng dụng hiển thị trong app Lalamove theo loại xe và quãng đường. Công ty chuyển nhà báo giá sau khảo sát. Xem các mức giá của Lalamove tháng 12 năm 2026 và giá niêm yết của một công ty chuyển nhà ở trên, và luôn yêu cầu báo giá bằng văn bản, chi tiết từng khoản, trước khi đặt cọc."
+    },
+    {
+      "q": "Tôi có thể hủy đặt xe tải Lalamove tại TP.HCM mà không mất phí không?",
+      "a": "Đơn đặt xe tải Lalamove theo lịch tại TP.HCM có thể hủy không mất phí đến 45 phút trước giờ lấy hàng, theo câu hỏi thường gặp của hãng. Đơn đặt ngay có thể hủy không mất phí trong 15 phút sau khi tài xế nhận đơn. Nếu tài xế đã trên đường hoặc đã đến, hủy sẽ mất 50% phí đơn hàng."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vehicle & Pricing Details",
+      "publisher": "Lalamove",
+      "url": "https://www.lalamove.com/en-vn/all-vehicle-pricing-detail"
+    },
+    {
+      "title": "Frequently asked questions",
+      "publisher": "Lalamove",
+      "url": "https://www.lalamove.com/en-vn/faq"
+    },
+    {
+      "title": "Lalamove for personal use: vehicles",
+      "publisher": "Lalamove",
+      "url": "https://www.lalamove.com/en-vn/personal"
+    },
+    {
+      "title": "Sở Xây dựng TP.HCM: Bán tải có thể lưu thông nội đô",
+      "publisher": "Znews",
+      "url": "https://tech.zingnews.vn/so-xay-dung-tphcm-ban-tai-co-the-luu-thong-noi-do-post1638216.html"
+    },
+    {
+      "title": "Giờ cấm tải TPHCM",
+      "publisher": "Giao Hàng Nhanh (GHN)",
+      "url": "https://ghn.vn/blogs/thong-tin-giao-hang/gio-cam-tai-tphcm"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "getting-around-ho-chi-minh-city",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-07",
+  "images": {
+    "hero": {
+      "id": "44f7e9f5990ac4e647458181982cd3885492377dbe660168884a8cd6a44d35bc",
+      "w": 1672,
+      "h": 941,
+      "alt": "Cư dân chất thùng lên xe tải nhỏ, trong khi nhân viên chuyển nhà khuân ghế sofa bọc màng bên cầu thang chung cư ở TP.HCM.",
+      "caption": "Chọn giữa xe tải tự bốc và công ty chuyển nhà tại TP.HCM."
+    },
+    "figures": [
+      {
+        "id": "2e337090cf5d16df0deb7214389ad712e7aa38a5d7bfa1b43ba2368485844ff8",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-move-with-a-truck",
+        "alt": "Hai cư dân khiêng thùng đến một chiếc xe tải mở có đồ đạc được cố định, còn tài xế đợi trong cabin.",
+        "caption": "Chất đồ đạc lên xe tải có kèm tài xế."
+      }
+    ]
+  }
+}

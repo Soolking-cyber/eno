@@ -1,0 +1,380 @@
+{
+  "slug": "thue-xe-tai-chuyen-nha-tphcm-kich-thuoc-gio-cam",
+  "title": "Xe tải chuyển nhà TP.HCM: kích thước và giờ cấm (2026)",
+  "description": "Kích thước thùng, thể tích (m³) và nhà phù hợp với xe tải 500 kg đến 2,5 tấn tại TP.HCM, cùng giờ xe tải vào nội thành theo Quyết định 23/2018/QĐ-UBND.",
+  "h1": "Xe tải chuyển nhà tại TP.HCM: kích thước, phù hợp với gì và khi nào xe được vào nội thành",
+  "eyebrow": "Chuyển nhà",
+  "intro": "Chuyển nhà tại TP.HCM thường dùng xe tải nhẹ từ 500 kg đến 2,5 tấn, và Quyết định 23/2018/QĐ-UBND cấm các xe này vào nội thành từ 6:00 đến 9:00 và từ 16:00 đến 20:00. Phòng trọ thường vừa một xe 500 kg. Căn hộ nhỏ thường cần xe từ 1 đến 1,5 tấn. Một dự thảo sẽ cấm xe trên 1 tấn từ 6:00 đến 22:00. Tính đến ngày 7 tháng 12 năm 2026, chúng tôi chưa thấy báo cáo nào cho biết dự thảo đã được ký.",
+  "keyPoints": [
+    "Theo Quyết định 23/2018/QĐ-UBND, được sửa đổi bởi Quyết định 23/2019/QĐ-UBND, xe tải đến 2,5 tấn không được vào nội thành từ **6:00 đến 9:00** hoặc **16:00 đến 20:00**. Xe trên 2,5 tấn bị cấm từ **6:00 đến 22:00**.",
+    "Xe bán tải và xe van chở dưới 950 kg nằm ngoài quyết định. Sở Xây dựng TP.HCM cho biết vào tháng 3 năm 2026 rằng tài xế vẫn phải tuân theo biển cấm xe tải trên từng tuyến đường.",
+    "Xe tải 500 kg có khoảng 3,2–3,5 m³ không gian, đủ cho một phòng trọ. Xe 1,5 tấn có khoảng 7,5–9,3 m³, đủ cho một căn hộ nhỏ. Kích thước khác nhau giữa các hãng, nên hãy hỏi kích thước lòng thùng.",
+    "Một dự thảo quyết định sẽ cấm xe trên 1 tấn vào nội thành từ 6:00 đến 22:00. Xe từ 1 tấn trở xuống sẽ bị cấm từ 6:00 đến 9:00 và từ 15:00 đến 20:00. Tính đến ngày 7 tháng 12 năm 2026, chúng tôi chưa thấy báo cáo nào cho biết dự thảo đã được ký.",
+    "Nội thành là khu vực bên trong vòng đường tạo bởi Quốc lộ 1 cũ, Xa lộ Hà Nội, Mai Chí Thọ, Đồng Văn Cống, Võ Chí Công, cầu Phú Mỹ và Nguyễn Văn Linh."
+  ],
+  "sections": [
+    {
+      "id": "truck-sizes-table",
+      "title": "Tôi cần xe tải chuyển nhà cỡ nào ở TP.HCM?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phòng trọ hoặc studio cho 1–2 người vừa một xe 500 kg. Căn hộ một phòng ngủ đầy đủ nội thất thường cần xe 1 tấn hoặc 1,5 tấn. Xe 2,5 tấn có không gian gần gấp đôi xe 1,5 tấn. Bảng dưới đây so sánh bốn cỡ xe tải nhẹ mà các hãng tại TP.HCM cung cấp cho chuyển nhà."
+        },
+        {
+          "type": "table",
+          "caption": "Xe tải nhẹ chuyển nhà TP.HCM: kích thước thùng, thể tích, giờ vào nội thành. Nguồn: các hãng (7 tháng 12 năm 2026), Quyết định 23/2018.",
+          "headers": [
+            "Xe tải",
+            "Thùng hàng (D × R × C) và thể tích",
+            "Thường chở được",
+            "Giờ vào nội thành hiện nay"
+          ],
+          "rows": [
+            [
+              "**500 kg**",
+              "1,9 × 1,3 × 1,3 m, khoảng 3,2–3,5 m³ (trang của một hãng chuyển nhà, tháng 7 năm 2026). Xe van 500 kg của Lalamove: 1,2 × 1,0 × 1,2 m, ghi là 1,2 m³",
+              "Phòng trọ, hoặc sinh viên hay cặp đôi: tủ lạnh 150–250 L, máy giặt 7–9 kg, 1–2 nệm, bếp gas và 10–15 thùng carton",
+              "Cấm 6:00–9:00 và 16:00–20:00. Xe van chở dưới 950 kg được miễn"
+            ],
+            [
+              "**1 tấn**",
+              "3,0 × 1,65 × 1,7 m, ghi là 8,4 m³ (Vận Tải Hùng Vương). Xe 1 tấn của Lalamove: 2,1 × 1,4 × 1,5 m, ghi là 4 m³",
+              "Một phòng đầy đủ nội thất, theo Vận Tải Hùng Vương",
+              "Cấm 6:00–9:00 và 16:00–20:00"
+            ],
+            [
+              "**1,5 tấn**",
+              "Lalamove: 3,2 × 1,6 × 1,7 m, ghi là 7,5 m³. Vận Tải Hùng Vương: 3,3 × 1,65 × 1,7 m, ghi là 9,3 m³",
+              "Một căn hộ nhỏ. Ví dụ tải của Lalamove: máy giặt trên 10 kg, tủ lạnh 200 L cao dưới 1,5 m, tủ quần áo đã tháo rời, bộ sofa hoặc bàn ghế và bốn thùng 50 cm",
+              "Cấm 6:00–9:00 và 16:00–20:00"
+            ],
+            [
+              "**2,5 tấn**",
+              "Lalamove: 4,3 × 1,8 × 2,0 m, khoảng 15,5 m³ theo tính toán của chúng tôi. Proship cho cùng kích thước điển hình",
+              "Chúng tôi không thấy trang nào gắn xe này với một quy mô nhà cụ thể. Thùng xe khoảng gấp đôi thùng 1,5 tấn, nên hợp với căn hộ hoặc nhà lớn hơn. Hãy hỏi đơn vị chuyển nhà",
+              "Cấm 6:00–9:00 và 16:00–20:00. Xe trên 2,5 tấn bị cấm 6:00–22:00"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Theo trang Lalamove tại TP.HCM, tính đến tháng 12 năm 2026, xe 1,5 tấn của hãng chở được 1.500 kg và có thùng 320 × 160 × 170 cm. Các thể tích được công bố không phải lúc nào cũng khớp với số đo. Ví dụ, 320 × 160 × 170 cm tương đương khoảng 8,7 m³, không phải 7,5 m³. Hãy coi mọi con số m³ chỉ là ước tính sơ bộ."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao hai hãng cho cùng một loại xe nhưng kích thước khác nhau?"
+        },
+        {
+          "type": "p",
+          "text": "Cỡ xe tải được gọi theo **tải trọng**, không theo kích thước thùng. Cùng một hạng 1 tấn có thể có thùng ngắn hoặc dài, thùng hở hoặc kín. Thùng xe 1 tấn của Lalamove là 4 m³. Xe 1 tấn của Vận Tải Hùng Vương được ghi là 8,4 m³. Trước khi đặt, hãy hỏi hãng chiều dài, chiều rộng và chiều cao lòng thùng của xe sẽ điều đến."
+        },
+        {
+          "type": "h3",
+          "text": "Món đồ dài nhất của tôi có vừa không?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra chiều dài thùng với món đồ dài nhất trước tiên. Thùng 500 kg dài khoảng 1,9–2,1 m. Hãng công bố số liệu 500 kg này cho biết đồ đạc dài hơn khoảng 1,9–2,1 m, hoặc rộng hơn khoảng 1,3 m, cần xe 1 tấn hoặc 1,5 tấn. Khung giường 1,8 m hoặc ghế sofa dài có thể đẩy bạn lên một cỡ xe lớn hơn dù phần hàng còn lại ít."
+        }
+      ]
+    },
+    {
+      "id": "truck-hours-inner-city",
+      "title": "Xe tải có thể vào nội thành TP.HCM vào lúc nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xe tải đến 2,5 tấn được vào nội thành bất cứ lúc nào, **trừ 6:00–9:00 và 16:00–20:00** hằng ngày. Xe trên 2,5 tấn không được vào từ **6:00 đến 22:00**. Quy định này đến từ [Quyết định 23/2018/QĐ-UBND](https://english.luatvietnam.vn/decision-no-23-2018-qd-ubnd-dated-july-19-2018-of-the-peoples-committee-of-ho-chi-minh-city-on-the-restriction-of-cargo-vehicles-and-trucks-and-gra-169430-doc2.html), do UBND TP.HCM ban hành ngày 19 tháng 7 năm 2018 và có hiệu lực từ ngày 1 tháng 8 năm 2018."
+        },
+        {
+          "type": "p",
+          "text": "[Quyết định 23/2019/QĐ-UBND](https://luatvietnam.vn/giao-thong/quyet-dinh-23-2019-qd-ubnd-uy-ban-nhan-dan-tp-hcm-176931-d2.html) sửa đổi quyết định trên vào ngày 16 tháng 9 năm 2019. Quyết định này có hiệu lực từ ngày 26 tháng 9 năm 2019. Sửa đổi đưa xe bán tải và xe van chở dưới 950 kg ra ngoài quy định. Tháng 3 năm 2026, Sở Xây dựng thành phố nói với [Nhân Dân](https://nhandan.vn/thanh-pho-ho-chi-minh-khong-cam-xe-ban-tai-xe-van-duoi-950kg-vao-noi-do-post951118.html) rằng quyết định này, đã sửa đổi, vẫn áp dụng cho xe tải trong nội thành."
+        },
+        {
+          "type": "table",
+          "caption": "Giờ xe tải vào nội thành TP.HCM theo Quyết định 23/2018/QĐ-UBND (đã sửa bởi 23/2019/QĐ-UBND), xem ngày 7 tháng 12 năm 2026",
+          "headers": [
+            "Phương tiện",
+            "Không được vào nội thành",
+            "Được vào"
+          ],
+          "rows": [
+            [
+              "Xe tải đến 2,5 tấn (cả bốn cỡ chuyển nhà ở trên)",
+              "6:00–9:00 và 16:00–20:00, hằng ngày",
+              "9:00–16:00 và 20:00–6:00"
+            ],
+            [
+              "Xe tải trên 2,5 tấn",
+              "6:00–22:00, hằng ngày",
+              "22:00–6:00, trừ trên một số tuyến hành lang nhất định"
+            ],
+            [
+              "Xe bán tải, hoặc xe van chở dưới 950 kg",
+              "Nằm ngoài quy định; vẫn tuân theo biển báo trên đường",
+              "Bất cứ lúc nào biển báo trên đường cho phép"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Biển báo trên đường có quyền quyết định cuối cùng",
+          "text": "Tháng 3 năm 2026, Sở Xây dựng cho biết Thông tư 53/2024/TT-BGTVT điều chỉnh biển báo đường bộ, và theo đó xe bán tải được tính là xe tải. Biển cấm xe tải trên một con đường hoặc ngõ vẫn có hiệu lực ngay cả khi giờ chung toàn thành phố cho phép xe chạy. Hãy kiểm tra biển báo trên đường bạn ở và trên tuyến xe sẽ đi."
+        },
+        {
+          "type": "p",
+          "text": "Lalamove nói trên trang TP.HCM của họ rằng xe bán tải và xe van 1 tấn của hãng không bị ảnh hưởng bởi giờ hạn chế. Điều này khớp với ngoại lệ cho xe van dưới 950 kg. Nó không áp dụng cho xe tải thùng 1 tấn thông thường, nên hãy hỏi bạn sẽ nhận loại xe nào."
+        }
+      ]
+    },
+    {
+      "id": "inner-city-area",
+      "title": "Những khu vực nào của TP.HCM bị cấm xe tải?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Giờ xe tải áp dụng trong một vòng đường, không phải toàn bộ quận. Theo Điều 4 của quyết định năm 2018, nội thành được giới hạn bởi Quốc lộ 1 từ Xa lộ Hà Nội đến Nguyễn Văn Linh. Vòng này tiếp tục dọc Xa lộ Hà Nội đến nút Cát Lái, Mai Chí Thọ, Đồng Văn Cống và Võ Chí Công, rồi đến cầu Phú Mỹ và Nguyễn Văn Linh."
+        },
+        {
+          "type": "p",
+          "text": "VnExpress gọi đoạn Quốc lộ 1 cũ bằng tên hiện nay: Đỗ Mười, Lê Đức Anh và Lê Khả Phiêu. Xe tải có thể đi trên chính các đường ranh giới. Hạn chế áp dụng khi xe rẽ vào bên trong. Từ tháng 7 năm 2025, địa chỉ chính thức dùng tên phường mới thay cho quận, nhưng ranh giới vẫn được mô tả bằng tên đường. [Hướng dẫn về tên quận cũ và phường mới](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau) giúp bạn xác định địa chỉ nằm bên nào của vòng đường."
+        },
+        {
+          "type": "h3",
+          "text": "Giờ có quan trọng nếu tôi chuyển nhà trong một khu ngoại ô nằm ngoài vòng đường?"
+        },
+        {
+          "type": "p",
+          "text": "Các giờ trong quyết định chỉ áp dụng cho những chuyến đi có vào nội thành. Nếu cả hai địa chỉ và tuyến đường đều nằm ngoài vòng, các giờ này không áp dụng, nhưng biển báo trên đường và nội quy tòa nhà của bạn vẫn áp dụng. Hãy hỏi ban quản lý tòa nhà khi nào xe được chất hàng tại cổng hoặc tầng hầm."
+        }
+      ]
+    },
+    {
+      "id": "draft-new-rules",
+      "title": "TP.HCM có đang thay đổi quy định về xe tải không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có, một thay đổi đã được lên kế hoạch nhưng chưa có hiệu lực khi chúng tôi kiểm tra ngày 7 tháng 12 năm 2026. Sở Xây dựng thành phố đã soạn thảo một quyết định mới của UBND. Theo dự thảo, xe tải trên 1 tấn sẽ không được vào nội thành từ 6:00 đến 22:00. Điều này sẽ bao gồm các xe chuyển nhà 1,5 tấn và 2,5 tấn."
+        },
+        {
+          "type": "p",
+          "text": "VnExpress đưa tin về dự thảo đầu tiên vào ngày 14 tháng 5 năm 2026. [Thanh Niên đưa tin về dự thảo đã điều chỉnh](https://thanhnien.vn/de-xuat-siet-thoi-gian-mo-rong-loai-xe-tai-han-che-vao-noi-do-tphcm-185260826074347515.htm) vào ngày 26 tháng 8 năm 2026. Bản điều chỉnh giữ xe từ 1 tấn trở xuống ngoài nội thành từ 6:00 đến 9:00 và chuyển lệnh cấm buổi chiều sớm hơn, thành 15:00–20:00. Theo [Tuổi Trẻ](https://tuoitre.vn/tphcm-de-xuat-cam-xe-tai-tren-1-tan-vao-noi-thanh-tu-6h-den-22h-100260825165139228.htm) ngày 25 tháng 8 năm 2026, sở đã đề nghị UBND ban hành quyết định trong tháng 9 năm 2026. Trong các báo chúng tôi đọc ngày 7 tháng 12 năm 2026, chúng tôi không thấy báo nào nói quyết định đã được ký."
+        },
+        {
+          "type": "table",
+          "caption": "Quy định hiện hành so với dự thảo, theo VnExpress (tháng 5 năm 2026), Tuổi Trẻ và Thanh Niên (tháng 8 năm 2026)",
+          "headers": [
+            "Xe tải",
+            "Quy định hiện hành (Quyết định 23/2018, đã sửa đổi)",
+            "Dự thảo (chưa có hiệu lực ngày 7 tháng 12 năm 2026)"
+          ],
+          "rows": [
+            [
+              "500 kg và 1 tấn",
+              "Cấm 6:00–9:00 và 16:00–20:00",
+              "Cấm 6:00–9:00 và 15:00–20:00"
+            ],
+            [
+              "1,5 tấn và 2,5 tấn",
+              "Cấm 6:00–9:00 và 16:00–20:00",
+              "Cấm 6:00–22:00"
+            ],
+            [
+              "Trên 2,5 tấn",
+              "Cấm 6:00–22:00",
+              "Cấm 6:00–22:00"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Thanh Niên cũng đưa tin dự thảo sẽ mở rộng khu vực kiểm soát đến Xa lộ Hà Nội và Võ Nguyên Giáp từ ngày 1 tháng 1 năm 2028. Nếu dự thảo trở thành luật, việc chuyển nhà 1,5 tấn hoặc 2,5 tấn vào trung tâm sẽ phải thực hiện vào ban đêm. Hai chuyến xe 1 tấn sẽ là phương án thay thế ban ngày."
+        }
+      ]
+    },
+    {
+      "id": "plan-the-move",
+      "title": "Cách đặt xe tải chuyển nhà quanh giờ hạn chế",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy đặt loại xe nhỏ nhất vẫn chở được món đồ dài nhất của bạn, và đặt giờ xuất phát sao cho xe không chạy trong vòng đường vào giờ bị hạn chế. Trên thực tế điều này nghĩa là xuất phát lúc 9:00 và xe đã chở hàng phải ra khỏi nội thành trước 16:00, hoặc chuyển sau 20:00."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Liệt kê đồ đạc lớn",
+              "text": "Ghi lại tủ lạnh, máy giặt, giường, tủ quần áo và sofa, cùng chiều dài của món dài nhất. Đếm số thùng carton."
+            },
+            {
+              "title": "Đối chiếu danh sách với bảng",
+              "text": "Chọn cỡ xe từ bảng trên. Hỏi hãng chiều dài, chiều rộng và chiều cao lòng thùng của xe sẽ điều đến. Các hạng xe được gọi theo tải trọng, không theo thể tích."
+            },
+            {
+              "title": "Kiểm tra cả hai địa chỉ và tuyến đường",
+              "text": "Xác định xem điểm lấy hàng, điểm trả hàng hay tuyến đường có băng qua các đường vòng không. Sau đó tìm biển cấm xe tải ngay trên các con đường."
+            },
+            {
+              "title": "Chọn khung giờ cố định",
+              "text": "Trong vòng đường, xe tải nhẹ có thể chạy 9:00–16:00 hoặc sau 20:00. Hãy tính thời gian bốc hàng, đặt thang máy và lối vào hẻm, vì xe tải lớn không thể vào mọi hẻm."
+            },
+            {
+              "title": "Xác nhận nội quy của tòa nhà",
+              "text": "Nhiều chung cư tự đặt giờ chuyển đồ nội thất và yêu cầu bạn đặt thang máy. Hãy hỏi ban quản lý trước khi chốt ngày."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saigon-moving",
+      "title": "Chuyển nhà Sài Gòn: đặt xe tải với ai",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn có thể đặt xe van hoặc xe tải qua ứng dụng theo kích thước, thuê xe tải kèm tài xế và bốc vác, hoặc thuê đơn vị chuyển nhà trọn gói đóng gói và tháo dỡ. Ứng dụng hoặc xe tải trơn phù hợp với phòng trọ hoặc studio. Đơn vị trọn gói phù hợp với căn hộ đầy đủ nội thất có tủ quần áo và giường cần tháo rời."
+        },
+        {
+          "type": "p",
+          "text": "Saigon Moving là đối tác chính thức của eno.vn về chuyển nhà. Gian hàng của họ nằm tại [/saigonmoving](/saigonmoving). Giá được hiển thị trên trang riêng của họ và thay đổi theo từng lần chuyển. [Hướng dẫn chuyển căn hộ và đồ đạc ở Sài Gòn](/huong-dan/dich-vu-chuyen-nha-tron-goi-tphcm) của chúng tôi giải thích cách một lần chuyển như vậy diễn ra. Để xem thêm các hãng khác, hãy xem [dịch vụ trên eno.vn](/c/services)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "[Chuyển nhà tại TP.HCM: người nước ngoài cần biết gì](/huong-dan/chuyen-nha-tphcm-chung-cu-gia-cuoc-xe-tai): toàn bộ quá trình chuyển nhà, từ báo trước đến bàn giao.",
+            "[Chuyển nhà trọn gói TP.HCM: bảng giá và lưu ý](/huong-dan/dich-vu-chuyen-nha-tron-goi-tphcm): giá chuyển nhà trọn gói, bằng tiếng Việt.",
+            "[Chuyển nhà ở TP HCM: chung cư, giá cước xe tải](/huong-dan/chuyen-nha-tphcm-chung-cu-gia-cuoc-xe-tai): chuyển căn hộ và giá cước xe tải, bằng tiếng Việt.",
+            "Nếu hàng quá lớn, [bán đồ nội thất đã qua sử dụng](/secondhand-furniture-ho-chi-minh-city) trước khi chuyển, hoặc xem [bán tài sản trước khi rời Việt Nam](/selling-up-before-you-leave-vietnam)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Hướng dẫn này không đề cập đến",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Giờ xe tải tại Hà Nội hoặc Đà Nẵng, vì các nơi này có quy định riêng. Hãy hỏi Sở Xây dựng địa phương.",
+            "Giấy phép cho xe vào trong giờ hạn chế. Giấy phép này dành cho các mục đích cụ thể trong quyết định, không phải chuyển nhà. Nếu bạn cho rằng mình đủ điều kiện, hãy hỏi Sở Xây dựng TP.HCM.",
+            "Giá chuyển nhà. Xem [gian hàng Saigon Moving](/saigonmoving) và [hướng dẫn giá tiếng Việt](/huong-dan/dich-vu-chuyen-nha-tron-goi-tphcm).",
+            "Giờ chuyển đồ và đặt thang máy riêng của tòa nhà bạn, vốn khác nhau. Hãy hỏi ban quản lý tòa nhà."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Tôi cần xe tải cỡ nào để chuyển nhà ở TP.HCM?",
+      "a": "Với phòng trọ hoặc studio, xe tải 500 kg có khoảng 3,2–3,5 m³ không gian thường chở được tủ lạnh, máy giặt, một hoặc hai nệm và 10–15 thùng carton. Căn hộ một phòng ngủ đầy đủ nội thất thường cần xe 1 tấn hoặc 1,5 tấn, khoảng 7,5–9,3 m³. Các hãng tại TP.HCM phân cỡ xe theo tải trọng, nên hãy hỏi kích thước lòng thùng."
+    },
+    {
+      "q": "Xe tải có thể vào nội thành TP.HCM vào lúc nào?",
+      "a": "Theo Quyết định 23/2018/QĐ-UBND, đã sửa đổi năm 2019, xe tải đến 2,5 tấn không được vào nội thành TP.HCM từ 6:00 đến 9:00 hoặc từ 16:00 đến 20:00 hằng ngày. Xe trên 2,5 tấn không được vào từ 6:00 đến 22:00. Xe bán tải và xe van chở dưới 950 kg nằm ngoài quyết định, nhưng biển báo trên đường vẫn áp dụng."
+    },
+    {
+      "q": "Xe tải trên 1 tấn có bị cấm ở TP.HCM không?",
+      "a": "Chưa, tính đến ngày 7 tháng 12 năm 2026. Sở Xây dựng TP.HCM đã soạn một quyết định sẽ cấm xe tải trên 1 tấn vào nội thành từ 6:00 đến 22:00. Sở đề nghị ban hành quyết định vào tháng 9 năm 2026. Trong các báo chúng tôi đọc ngày 7 tháng 12 năm 2026, chúng tôi không thấy báo nào nói đã được ký. Ngưỡng 2,5 tấn của Quyết định 23/2018/QĐ-UBND vẫn còn hiệu lực."
+    },
+    {
+      "q": "Xe bán tải hoặc xe van có được chạy ở TP.HCM trong giờ cấm xe tải không?",
+      "a": "Xe bán tải và xe van chở dưới 950 kg nằm ngoài quyết định về giờ xe tải của TP.HCM, Quyết định 23/2018/QĐ-UBND đã sửa đổi năm 2019. Tháng 3 năm 2026, Sở Xây dựng thành phố cho biết xe bán tải vẫn được tính là xe tải theo quy định biển báo, nên biển cấm xe tải trên đường hoặc ngõ áp dụng cho xe này. Hãy kiểm tra biển báo trên tuyến đường của bạn."
+    },
+    {
+      "q": "Khu vực cấm xe tải nội thành TP.HCM nằm ở đâu?",
+      "a": "Khu vực nội thành cấm xe tải của TP.HCM là vùng đất bên trong một vòng đường. Vòng này chạy dọc Quốc lộ 1 cũ (nay là Đỗ Mười, Lê Đức Anh và Lê Khả Phiêu), Xa lộ Hà Nội, Mai Chí Thọ và Đồng Văn Cống, rồi đến Võ Chí Công, cầu Phú Mỹ và Nguyễn Văn Linh. Xe tải có thể chạy trên các đường ranh giới đó. Giờ hạn chế áp dụng khi xe rẽ vào bên trong."
+    },
+    {
+      "q": "Xe tải 1,5 tấn ở Sài Gòn lớn cỡ nào?",
+      "a": "Lalamove liệt kê xe 1,5 tấn của hãng tại TP.HCM với thùng 320 × 160 × 170 cm, ghi là 7,5 m³. Vận Tải Hùng Vương ghi 3,3 × 1,65 × 1,7 m và 9,3 m³. Ví dụ tải của Lalamove gồm một máy giặt, một tủ lạnh 200 lít, tủ quần áo đã tháo rời, bộ sofa hoặc bàn ghế và bốn thùng. Đó xấp xỉ một căn hộ nhỏ."
+    },
+    {
+      "q": "Tôi có thể chuyển nhà vào ban đêm ở TP.HCM không?",
+      "a": "Có. Quyết định về giờ xe tải của TP.HCM cho phép xe tải đến 2,5 tấn vào nội thành sau 20:00 và trước 6:00, cũng như từ 9:00 đến 16:00. Xe trên 2,5 tấn chỉ được vào từ 22:00 đến 6:00, trừ một số tuyến hành lang nhất định. Các chung cư thường tự đặt giờ chuyển đồ, nên hãy hỏi ban quản lý tòa nhà trước khi đặt chuyển đêm."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Thành phố Hồ Chí Minh không cấm xe bán tải, xe van dưới 950kg vào nội đô",
+      "publisher": "Nhân Dân (quoting the Ho Chi Minh City Department of Construction)",
+      "url": "https://nhandan.vn/thanh-pho-ho-chi-minh-khong-cam-xe-ban-tai-xe-van-duoi-950kg-vao-noi-do-post951118.html"
+    },
+    {
+      "title": "Decision No. 23/2018/QD-UBND of the People's Committee of Ho Chi Minh City on the restriction of cargo vehicles and trucks in the inner city",
+      "publisher": "Ho Chi Minh City People's Committee (text on LuatVietnam)",
+      "url": "https://english.luatvietnam.vn/decision-no-23-2018-qd-ubnd-dated-july-19-2018-of-the-peoples-committee-of-ho-chi-minh-city-on-the-restriction-of-cargo-vehicles-and-trucks-and-gra-169430-doc2.html"
+    },
+    {
+      "title": "Quyết định 23/2019/QĐ-UBND sửa đổi, bổ sung Quyết định 23/2018/QĐ-UBND",
+      "publisher": "Ho Chi Minh City People's Committee (text on LuatVietnam)",
+      "url": "https://luatvietnam.vn/giao-thong/quyet-dinh-23-2019-qd-ubnd-uy-ban-nhan-dan-tp-hcm-176931-d2.html"
+    },
+    {
+      "title": "Dịch vụ xe tải chở hàng tại TPHCM và bảng giá chi tiết",
+      "publisher": "Lalamove",
+      "url": "https://www.lalamove.com/vi-vn/xe-tai-cho-hang-tphcm"
+    },
+    {
+      "title": "Xe tải trên một tấn có thể bị cấm vào nội đô TP HCM từ 6h đến 22h",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/xe-tai-tren-mot-tan-co-the-bi-cam-vao-noi-do-tp-hcm-tu-6h-den-22h-5073586.html"
+    },
+    {
+      "title": "TP.HCM đề xuất cấm xe tải trên 1 tấn vào nội thành từ 6h đến 22h",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/tphcm-de-xuat-cam-xe-tai-tren-1-tan-vao-noi-thanh-tu-6h-den-22h-100260825165139228.htm"
+    },
+    {
+      "title": "Đề xuất siết thời gian, mở rộng loại xe tải hạn chế vào nội đô TP.HCM",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/de-xuat-siet-thoi-gian-mo-rong-loai-xe-tai-han-che-vao-noi-do-tphcm-185260826074347515.htm"
+    },
+    {
+      "title": "Dịch vụ xe tải chuyển nhà TPHCM",
+      "publisher": "Vận Tải Hùng Vương",
+      "url": "https://vantaihungvuong.com/dich-vu-xe-tai-chuyen-nha.html"
+    },
+    {
+      "title": "Dịch Vụ Cho Thuê Xe Tải 500kg Giá Rẻ, Uy Tín",
+      "publisher": "Dịch Vụ Chuyển Nhà Trọn Gói",
+      "url": "https://dichvuchuyennhatrongoi.com.vn/dich-vu-cho-thue-xe-tai-500kg-gia-re-uy-tin-247-express"
+    },
+    {
+      "title": "What is the common size of a 2.5 ton truck?",
+      "publisher": "Proship",
+      "url": "https://proship.vn/en/news/kich-thuoc-thung-xe-tai-2-5-tan-bao-nhieu"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "getting-around-ho-chi-minh-city",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-07",
+  "images": {
+    "hero": {
+      "id": "d74b1ce7fd45353ba3ce584c065ab3f4be1ecf2acca253a3df3fed7704c48747",
+      "w": 1672,
+      "h": 941,
+      "alt": "Nhân viên bốc vác chất thùng và đồ đạc lên xe tải bên cạnh những ngôi nhà có cây xanh và đường chân trời TP.HCM cách điệu.",
+      "caption": "Lên kế hoạch chuyển nhà bằng xe tải tại TP.HCM."
+    },
+    "figures": [
+      {
+        "id": "6167e5cff16233620b44575f2505740dd52746eabf4cc18677fae5decc833c3b",
+        "w": 1448,
+        "h": 1086,
+        "after": "truck-sizes-table",
+        "alt": "Hai xe tải cỡ khác nhau đậu cạnh các đống thùng, chăn nệm, đồ nội thất và đồ gia dụng khác nhau.",
+        "caption": "So sánh đồ đạc của một phòng trọ và một căn hộ nhỏ khi chọn xe tải."
+      }
+    ]
+  }
+}

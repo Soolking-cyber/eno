@@ -37,11 +37,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "According to [The Extra Mile's city rental price page](https://theextramile.co/city-rental-prices/), as of December 2026, a month costs {{vnd:2800000}} for the cheapest scooters and {{vnd:5500000}} for a Honda SH 150i ABS. The site says all prices include VAT. These are the prices the site showed on 6 December 2026, and they can change."
+          "text": "According to [The Extra Mile's city rental price page](https://theextramile.co/city-rental-prices/), as of December 2026, a month costs {{vnd:2800000}} for the cheapest scooters and {{vnd:5500000}} for a Honda SH 150i ABS. These are the prices the site showed on 7 December 2026, and they can change."
         },
         {
           "type": "table",
-          "caption": "The Extra Mile monthly city rental prices (30 days or more), as read on theextramile.co on 6 December 2026",
+          "caption": "The Extra Mile monthly city rental prices (30 days or more), as read on theextramile.co on 7 December 2026",
           "headers": [
             "Model",
             "Price a month",
@@ -54,14 +54,14 @@
               "A1"
             ],
             [
-              "Kymco Candy 50cc (2025-2026), SYM Shark 50cc",
+              "Kymco Candy 50cc (2025-2026)",
               "{{vnd:2800000}}",
               "The Extra Mile says no licence is needed for 50cc; ask the shop"
             ],
             [
               "VinFast Klara S V1 (electric, 2021-2023)",
               "{{vnd:3000000}}",
-              "The Extra Mile says e-bikes need no licence; ask the shop"
+              "A1: the 2022 Klara S is rated at 78 km/h, so it is a motorbike, not an e-bike (see the licence section)"
             ],
             [
               "Honda Lead 125 (2017-2021)",
@@ -106,7 +106,7 @@
         },
         {
           "type": "table",
-          "caption": "The Extra Mile city rental totals for two price bands, without and with Damage Waiver, as read on theextramile.co on 6 December 2026",
+          "caption": "The Extra Mile city rental totals for two price bands, without and with Damage Waiver, as read on theextramile.co on 7 December 2026",
           "headers": [
             "Length",
             "Vision v2, Janus band",
@@ -197,7 +197,7 @@
         },
         {
           "type": "p",
-          "text": "Yes, for city rentals of 3 days or more. According to the shop's FAQ, as of December 2026, delivery is free between 9:30 and 17:00 to Thu Duc (including the old Districts 2 and 9), Binh Thanh, Phu Nhuan, Tan Binh and Districts 1, 3, 4 and 7. Its price page also lists Districts 5, 10 and 11, while the FAQ does not, so confirm your address first. Delivery outside working hours costs extra, and on Sundays visits are by appointment."
+          "text": "Yes, for city rentals of 3 days or more. According to the shop's FAQ, as of December 2026, delivery is free from 9:30 to 17:00, Monday to Saturday, to Thu Duc (including the old Districts 2 and 9), Binh Thanh, Phu Nhuan, Tan Binh and Districts 1, 3, 4 and 7. On Sundays there is no delivery: you collect the bike from the shop. The FAQ says it does not deliver to far districts such as Districts 5, 6, 8 and 10, while its price page lists Districts 5, 10 and 11 as free, so confirm your address first. Delivery outside those hours or areas costs extra: the FAQ gives overtime fees of {{vnd:200000}} or {{vnd:300000}}, depending on the time and place."
         },
         {
           "type": "h3",
@@ -257,6 +257,14 @@
           "text": "For a scooter up to 125cc you need a class A1 licence. Anything larger, such as the Honda SH 150i or the Vario 160, needs class A. [Article 57 of Law 36/2024/QH15](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57) sets A1 at up to 125cc or an electric motor of up to 11 kW. Class A covers anything above that."
         },
         {
+          "type": "h3",
+          "text": "Do I need a licence for the VinFast Klara S?"
+        },
+        {
+          "type": "p",
+          "text": "Yes: the 2022 VinFast Klara S needs a class A1 licence. Under [Article 34 of the same law](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-34), a moped (xe gắn máy) is designed for no more than 50 km/h, with an engine of up to 50cc or an electric motor of up to 4 kW. Anything faster or more powerful is a motorbike (xe mô tô). According to [VietNamNet in May 2022](https://vietnamnet.vn/vinfast-klara-s-2022-di-gan-200km-lan-sac-xung-tam-doi-thu-xe-may-xang-2017518.html), the 2022 Klara S has a top speed of 78 km/h and a maximum motor power of 3,000 W. That makes it an electric motorbike, not an e-bike, and its 3,000 W motor is within the 11 kW limit for class A1. The same article says the earlier Klara S reached 48 km/h, so ask The Extra Mile which version you would get."
+        },
+        {
           "type": "p",
           "text": "The same article accepts some foreign licences, for the vehicle type they cover. It also accepts an international driving permit issued by a country in the 1968 Vienna Convention. You must carry the permit together with your valid home licence, and the permit cannot outlast that licence. The Extra Mile's Honda Vision v2 page asks for \"A1 or IDP 1968 with category A1\". To check whether yours counts, see [the international driving permit in Vietnam](/guides/international-driving-permit-vietnam)."
         },
@@ -307,11 +315,11 @@
     },
     {
       "q": "How much is The Extra Mile per month?",
-      "a": "The Extra Mile's monthly price depends on the bike. Small scooters such as the Honda Vision v2 and Yamaha Janus are the cheapest, the Honda Lead and PCX 125 cost a little more, and the Honda SH 150i ABS costs about twice the cheapest. The exact figures, as read on The Extra Mile's website on 6 December 2026, are in the price table in this guide."
+      "a": "The Extra Mile's monthly price depends on the bike. Small scooters such as the Honda Vision v2 and Yamaha Janus are the cheapest, the Honda Lead and PCX 125 cost a little more, and the Honda SH 150i ABS costs about twice the cheapest. The exact figures, as read on The Extra Mile's website on 7 December 2026, are in the price table in this guide."
     },
     {
       "q": "How much is a motorbike in Vietnam to rent per month?",
-      "a": "A monthly motorbike rental in Ho Chi Minh City is cheapest for a small scooter and roughly double for a large scooter such as the Honda SH 150i. Renting by the month costs much less per day than renting by the day. The tables in this guide give The Extra Mile's monthly and short-term prices, as read on its website on 6 December 2026."
+      "a": "A monthly motorbike rental in Ho Chi Minh City is cheapest for a small scooter and roughly double for a large scooter such as the Honda SH 150i. Renting by the month costs much less per day than renting by the day. The tables in this guide give The Extra Mile's monthly and short-term prices, as read on its website on 7 December 2026."
     },
     {
       "q": "Does The Extra Mile take a passport as a deposit?",
@@ -319,7 +327,7 @@
     },
     {
       "q": "Does The Extra Mile deliver bikes?",
-      "a": "Yes. The Extra Mile delivers city rentals of 3 days or more, and delivery is free on weekdays to Thu Duc, Binh Thanh, Phu Nhuan, Tan Binh and Districts 1, 3, 4 and 7, according to its FAQ in December 2026. Delivery outside working hours costs extra. Confirm your address with The Extra Mile before booking, because its pages list slightly different areas."
+      "a": "Yes. The Extra Mile delivers city rentals of 3 days or more. According to its FAQ in December 2026, delivery is free from 9:30 to 17:00, Monday to Saturday, to Thu Duc, Binh Thanh, Phu Nhuan, Tan Binh and Districts 1, 3, 4 and 7. On Sundays you collect the bike from the shop. Delivery outside those hours or areas costs extra. Confirm your address with The Extra Mile before booking, because its pages list slightly different areas."
     },
     {
       "q": "What licence do I need to rent a Honda SH in Vietnam?",
@@ -362,6 +370,16 @@
       "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
     },
     {
+      "title": "Luật Trật tự, an toàn giao thông đường bộ 2024, Điều 34",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-34"
+    },
+    {
+      "title": "VinFast Klara S 2022 đi gần 200km/lần sạc, xứng tầm đối thủ xe máy xăng",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/vinfast-klara-s-2022-di-gan-200km-lan-sac-xung-tam-doi-thu-xe-may-xang-2017518.html"
+    },
+    {
       "title": "Resolution 1685/NQ-UBTVQH15 2025 reorganization of commune-level administrative divisions of Ho Chi Minh in 2025",
       "publisher": "LuatVietnam",
       "url": "https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html"
@@ -372,7 +390,7 @@
     "getting-around-ho-chi-minh-city",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-06",
+  "lastChecked": "2026-12-07",
   "images": {
     "hero": {
       "id": "78237097a158729f203bfc64a90b535167a6934ce1e0264fd957044ef99c060e",

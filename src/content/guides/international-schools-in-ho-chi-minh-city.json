@@ -1,10 +1,10 @@
 {
   "slug": "international-schools-in-ho-chi-minh-city",
   "title": "Vietnam international school fees: HCMC 2026-2027",
-  "description": "International school fees in Ho Chi Minh City for 2026-2027, from each school's own fee page, with curriculum, ward, ages and accreditation for ten schools.",
+  "description": "International school fees in Ho Chi Minh City for 2026-2027, from the fee pages of nine schools, with curriculum, ward, ages and accreditation.",
   "h1": "International school fees in Ho Chi Minh City 2026-2027: curriculum, area and tuition",
   "eyebrow": "Schools for your children",
-  "intro": "This guide compares international school fees in Vietnam, and its table covers Ho Chi Minh City: on 6 December 2026 eno.vn read the 2026-2027 fee pages of ten international and bilingual schools. Four of them, ISHCMC, The American School, ABCIS and BVIS, publish their yearly tuition as text on a web page. The others use a PDF, an image or a lookup tool, and the SSIS page could not be read. None of the pages eno.vn read quotes tuition in US dollars.",
+  "intro": "This guide compares international school fees in Vietnam, and its table covers Ho Chi Minh City: on 6 December 2026 eno.vn read the 2026-2027 fee pages of nine international and bilingual schools. Four of them, ISHCMC, The American School, ABCIS and BVIS, publish their yearly tuition as text on a web page. The other five use a PDF, an image or a lookup tool, and the SSIS page could not be read. None of the pages eno.vn read quotes tuition in US dollars.",
   "keyPoints": [
     "According to each school's own 2026-2027 fee schedule, read on 6 December 2026, yearly tuition at the four schools that publish figures as text runs from {{vnd:196350000-1055300000}}. The amount depends on the school, the year group and how you pay.",
     "Tuition is not the whole bill. New pupils pay one-off fees too. The American School charges a registration fee of {{vnd:30000000-55000000}}, depending on grade. ISHCMC's admissions fee is {{vnd:50000000}} for Grades 1-12.",
@@ -123,7 +123,7 @@
               "[ABCIS](https://www.theabcis.com/admission/school-fees/)",
               "{{vnd:196350000}} (Pre-Nursery, Nursery, half day, paid annually)",
               "{{vnd:837930000}} (Years 12-13, paid annually)",
-              "The yearly figures are for one payment by 1 August 2026. Paying in 3 instalments costs more. Registration fee {{vnd:14500000-38400000}}. The deposit is refunded on the pupil's last day, less anything owed, only if parents give 90 days' written notice. IGCSE exams cost {{vnd:4800000}} a subject. ABCIS says its fees may change without notice because of currency movements."
+              "The yearly figures are for one payment by 1 August 2026. Paying in 3 instalments costs more. Registration fee {{vnd:14500000-38400000}}. IGCSE exams cost {{vnd:4800000}} a subject. ABCIS says its fees may change without notice because of currency movements."
             ],
             [
               "[BVIS](https://www.nordangliaeducation.com/vi/bvis-hcmc/admissions/tuition-fees)",
@@ -309,7 +309,7 @@
         },
         {
           "type": "p",
-          "text": "For the first year of elementary (primary) school, these four schools charge from {{vnd:489400000}} (BVIS Grade 1) to {{vnd:769900000}} (ISHCMC Grades 1-2). ABCIS charges {{vnd:531190000}} for Year 1, paid annually, and TAS charges {{vnd:564600000}} for Grade 1. BIS HCMC publishes a separate PDF fee schedule for its Early Years Foundation Stage and Fundinotots, and BVIS takes babies from birth in Fundinotots (0-36 months)."
+          "text": "For the first year of elementary (primary) school, these four schools charge from {{vnd:489400000}} (BVIS Year 1) to {{vnd:769900000}} (ISHCMC Grades 1-2). ABCIS charges {{vnd:531190000}} for Year 1, paid annually, and TAS charges {{vnd:564600000}} for Grade 1. BIS HCMC publishes a separate PDF fee schedule for its Early Years Foundation Stage and Fundinotots, and BVIS takes babies from birth in Fundinotots (0-36 months)."
         }
       ]
     },
@@ -494,7 +494,7 @@
   "faqs": [
     {
       "q": "How much are international school fees in Vietnam?",
-      "a": "International school fees in Vietnam vary a great deal between schools and year groups. eno.vn read the 2026-2027 fee pages of ten Ho Chi Minh City schools on 6 December 2026. ISHCMC, The American School, ABCIS and BVIS publish yearly tuition as text, and the fees table on this page shows each school's range. The others publish fees as a PDF, an image or a lookup tool. New pupils also pay one-off application, registration or enrolment fees."
+      "a": "International school fees in Vietnam vary a great deal between schools and year groups. On 6 December 2026 eno.vn read the 2026-2027 fee pages of nine Ho Chi Minh City schools, and could not open a tenth, SSIS. ISHCMC, The American School, ABCIS and BVIS publish yearly tuition as text, and the fees table on this page shows each school's range. The other five publish fees as a PDF, an image or a lookup tool. New pupils also pay one-off application, registration or enrolment fees."
     },
     {
       "q": "What is the best international school in Ho Chi Minh City?",
@@ -638,24 +638,5 @@
     "international-school-jobs-in-vietnam",
     "healthcare-and-health-insurance-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-06",
-  "images": {
-    "hero": {
-      "id": "735290450ef505d9271e21aedb55a25c0d0aed654ebe4fd859f1403c9bc140e5",
-      "w": 1672,
-      "h": 941,
-      "alt": "Families walk through an imagined leafy school campus, with a globe, books and building blocks in the foreground.",
-      "caption": "Exploring international school choices in Ho Chi Minh City."
-    },
-    "figures": [
-      {
-        "id": "0231110ee390f9552e2f01480c4a8a39f8e6edcc02c0196efbb1dec692129181",
-        "w": 1448,
-        "h": 1086,
-        "after": "schools-near-me-by-area",
-        "alt": "A parent and child follow a winding path between an imagined home and school pavilion surrounded by greenery.",
-        "caption": "Considering the journey between home and school."
-      }
-    ]
-  }
+  "lastChecked": "2026-12-07"
 }

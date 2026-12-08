@@ -1,0 +1,380 @@
+{
+  "slug": "don-nha-thanh-ly-tu-quan-ao",
+  "title": "Bán, thanh lý tủ quần áo cũ khi dọn nhà ở TP.HCM",
+  "description": "Dọn nhà, thanh lý tủ quần áo cũ tại TP.HCM: chuyển, bán, tặng hoặc xử lý. Xem giá rao đồ cũ, kích thước xe tải và quy định rác cồng kềnh của thành phố.",
+  "h1": "Thanh lý tủ quần áo cũ khi dọn nhà ở TP.HCM",
+  "eyebrow": "Dọn nhà",
+  "intro": "Khi dọn sạch một căn nhà ở TP.HCM, tủ quần áo cũ có bốn cách xử lý: chuyển theo, bán, cho tặng, hoặc trả tiền để người thu gom mang đi theo quy định rác cồng kềnh của thành phố, Quyết định 36/2024. Tủ quần áo là món đồ bán lâu nhất và khó đưa qua cửa nhất, nên hãy quyết định sớm. Hãy đăng bán tủ khoảng 6 tuần trước khi chuyển, và đo tủ so với xe tải và thang máy trước khi trả tiền chuyển.",
+  "keyPoints": [
+    "Tủ quần áo có giá rao bán trung vị cao nhất trong số đồ nội thất cũ trên eno.vn, trong mẫu khảo sát ngày 23 tháng 9 năm 2026: **{{vnd:6200000}}**. Đó là giá người bán rao, không phải giá người mua đã trả.",
+    "Một món còn tốt, đã dùng từ 1 đến 2 năm, thường bán được khoảng **1/3 đến 1/2 giá mua mới**. Những món phải tháo rời mới đưa ra khỏi tòa nhà thì bán với giá thấp hơn.",
+    "Hãy đăng bán tủ quần áo **khoảng 6 tuần** trước ngày chuyển, kèm chiều rộng, chiều sâu, chiều cao, tầng nhà và việc có thang máy hay không.",
+    "Theo quy định rác cồng kềnh của thành phố, bạn phải tự mang tủ không dùng đến điểm tập kết, hoặc trả tiền cho người thu gom mang đi. **Để tủ trên vỉa hè là vi phạm.**",
+    "CITENCO, công ty môi trường đô thị của thành phố, thu gom rác cồng kềnh theo hợp đồng và tiếp nhận tại các trạm trung chuyển của mình."
+  ],
+  "sections": [
+    {
+      "id": "what-to-do-with-an-old-wardrobe-when-moving",
+      "title": "Bạn có thể làm gì với tủ quần áo cũ khi dọn nhà?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn có năm lựa chọn. Bạn có thể chuyển tủ đi, đăng bán, bán cho người thu mua đồ cũ đến lấy, cho tặng, hoặc trả tiền để tủ được thu gom như rác cồng kềnh. Lựa chọn nào hiệu quả nhất tùy thuộc vào chất liệu và tình trạng tủ, thời gian bạn có, và tủ có vừa với nhà mới hay không."
+        },
+        {
+          "type": "table",
+          "caption": "Các cách xử lý tủ quần áo cũ khi dọn nhà ở TP.HCM",
+          "headers": [
+            "Cách làm",
+            "Bạn nhận được gì",
+            "Bạn phải chi gì",
+            "Phù hợp nhất với"
+          ],
+          "rows": [
+            [
+              "Chuyển theo nhà",
+              "Bạn giữ được chiếc tủ quen thuộc",
+              "Chi phí xe tải, bốc vác, và có thể phải tháo rời rồi lắp lại. Đơn vị chuyển nhà tính phí lắp ráp theo từng việc",
+              "Tủ chắc chắn, làm tốt, vừa với phòng mới"
+            ],
+            [
+              "Đăng bán",
+              "Giá tốt nhất, sau một chút thương lượng",
+              "Tốn thời gian: tủ bán chậm. Bạn cũng phải sắp xếp ngày đến lấy",
+              "Tủ còn tốt, khi bạn có 4-6 tuần"
+            ],
+            [
+              "Bán cho người thu mua đồ cũ",
+              "Bán nhanh và họ mang đi",
+              "Giá thấp hơn bán cá nhân. Người thu mua không công bố giá thu",
+              "Khi bạn gấp thời gian"
+            ],
+            [
+              "Cho tặng",
+              "Tủ được đưa đi, không tốn chi phí",
+              "Bạn tự sắp xếp việc lấy tủ với người nhận",
+              "Tủ đã cũ nhưng vẫn dùng được"
+            ],
+            [
+              "Thu gom rác cồng kềnh",
+              "Mặt bằng được dọn sạch",
+              "Phí thu gom thỏa thuận với đơn vị thu gom",
+              "Tủ hỏng hoặc bị nước làm hư"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn cũng bán các đồ nội thất khác, hãy lên kế hoạch bán cùng lúc. [Bán đồ trước khi rời Việt Nam](/selling-up-before-you-leave-vietnam) đưa ra các mốc thời gian cho cả một căn hộ."
+        }
+      ]
+    },
+    {
+      "id": "move-or-sell-the-wardrobe",
+      "title": "Nên chuyển tủ đi hay bán?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chỉ nên chuyển tủ nếu tủ vừa với phòng mới, với thang máy hoặc cầu thang của tòa nhà mới và xe tải, đồng thời có thể chịu được việc tháo rời. Nếu không, thường bán tủ rồi mua cái khác vừa vặn sẽ rẻ hơn. Hãy đo trước khi xin báo giá. Trong hướng dẫn của eno.vn về [đồ nội thất cũ ở TP.HCM](/secondhand-furniture-ho-chi-minh-city), một chiếc tủ không qua được góc cua được gọi là lỗi kinh điển ở Sài Gòn."
+        },
+        {
+          "type": "h3",
+          "text": "Tủ có lọt vào thùng xe tải không?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy so chiều cao tủ với chiều cao lòng thùng xe. Tủ cao hơn thùng xe sẽ không đứng thẳng được trong đó. Khi đó phải để nằm hoặc tháo rời. Theo danh sách của Saigon Moving trên eno.vn, tính đến tháng 12 năm 2026, đây là kích thước thùng và mức giá thông thường cho các xe của hãng."
+        },
+        {
+          "type": "table",
+          "caption": "Kích thước thùng và giá tham khảo của Saigon Moving, theo danh sách trên eno.vn ngày 7 tháng 12 năm 2026 (giá xác nhận sau khảo sát)",
+          "headers": [
+            "Xe tải",
+            "Lòng thùng (Dài × Rộng × Cao)",
+            "10 km đầu",
+            "Bốc xếp, hai đầu"
+          ],
+          "rows": [
+            [
+              "Xe van tải, 800 kg",
+              "2,4 × 1,5 × 1,5 m",
+              "{{vnd:550000}}",
+              "{{vnd:700000}}"
+            ],
+            [
+              "Xe tải 1 tấn",
+              "3 × 1,6 × 1,6 m",
+              "{{vnd:600000}}",
+              "{{vnd:900000}}"
+            ],
+            [
+              "Xe tải 1,4 tấn",
+              "3,4 × 1,65 × 1,6 m",
+              "{{vnd:630000}}",
+              "{{vnd:1200000}}"
+            ],
+            [
+              "Xe tải 1,9 tấn",
+              "4,38 × 1,85 × 1,8 m",
+              "{{vnd:700000}}",
+              "{{vnd:1700000}}"
+            ],
+            [
+              "Xe tải 2,2 tấn",
+              "4,5 × 2 × 2 m",
+              "{{vnd:750000}}",
+              "{{vnd:1900000}}"
+            ],
+            [
+              "Xe tải dài, 2 tấn",
+              "6,2 × 2 × 2 m",
+              "{{vnd:1200000}}",
+              "{{vnd:2500000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Từ km thứ 11 đến km thứ 50, danh sách tính {{vnd:25000}} đến {{vnd:55000}} mỗi km, tùy loại xe. Một số việc được tính giá riêng: cầu thang không có thang máy, hẻm nhỏ, hầm để xe và lắp ráp đồ nội thất. Thời gian chờ tính {{vnd:100000-200000}} mỗi giờ. Danh sách cho biết Saigon Moving tháo rời đồ nội thất, bọc và chất lên xe. Hãng cũng khảo sát miễn phí, tại nhà bạn hoặc từ ảnh gửi qua chat."
+        },
+        {
+          "type": "h3",
+          "text": "Tủ có phải tháo rời không?"
+        },
+        {
+          "type": "p",
+          "text": "Thường là có. Hẻm nhỏ khiến đoạn cuối phải khiêng bằng tay, và thang máy cũ có thể quá nhỏ cho tủ nguyên chiều cao. Tháo rời làm tăng công việc ở cả hai đầu. Hãy hỏi đơn vị chuyển xem tủ đó có tháo rời và lắp lại được không, rồi nhận báo giá trước ngày chuyển. Nếu câu trả lời là không, bán tủ thường là lựa chọn tốt hơn."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Gửi cho đơn vị chuyển ba số đo",
+          "text": "Gửi chiều cao tủ, chỗ hẹp nhất của cửa hoặc khúc cua cầu thang, và lòng thang máy, kèm ảnh. Báo giá sẽ tính đúng cho chiếc tủ. Bạn có thể nhắn tin cho Saigon Moving, đối tác chính thức của eno.vn, qua [gian hàng của hãng](/saigonmoving)."
+        }
+      ]
+    },
+    {
+      "id": "how-much-is-a-used-wardrobe-worth",
+      "title": "Bán một chiếc tủ quần áo cũ ở TP.HCM được bao nhiêu tiền?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tủ quần áo có giá rao cao nhất trong số đồ nội thất cũ trong mẫu 300 tin đăng ở TP.HCM của eno.vn, lấy ngày 23 tháng 9 năm 2026. Tủ có giá rao trung vị là **{{vnd:6200000}}**. Nửa giữa các tin đăng tủ rao từ {{vnd:3980000}} đến {{vnd:7800000}}. Đây là giá người bán rao, không phải giá người mua đã trả. Phần lớn hàng đến từ một số ít đại lý."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao trung vị đồ nội thất cũ ở TP.HCM, mẫu 300 tin đăng của eno.vn, ngày 23 tháng 9 năm 2026",
+          "headers": [
+            "Mặt hàng",
+            "Giá rao trung vị",
+            "Nửa giữa các tin đăng"
+          ],
+          "rows": [
+            [
+              "Tủ quần áo",
+              "{{vnd:6200000}}",
+              "{{vnd:3980000-7800000}}"
+            ],
+            [
+              "Sofa",
+              "{{vnd:2515000}}",
+              "{{vnd:1390000-4510000}}"
+            ],
+            [
+              "Kệ và tủ",
+              "{{vnd:1980000}}",
+              "Không có số liệu"
+            ],
+            [
+              "Bàn và bàn làm việc",
+              "{{vnd:1650000}}",
+              "Không có số liệu"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Người bán cá nhân thường nhận được ít hơn các con số này. Theo hướng dẫn bán đồ trước khi chuyển đi của eno.vn, một món còn tốt, đã dùng từ 1 đến 2 năm, thường bán được khoảng **1/3 đến 1/2 số tiền mua mới**. Những món phải tháo rời mới ra khỏi tòa nhà sẽ bán với giá thấp hơn. Người mua không quan tâm bạn đã trả bao nhiêu. Hãy định giá tủ so với các tủ tương tự đang rao, cao hơn mục tiêu của bạn một chút, và chuẩn bị cho một vòng thương lượng."
+        },
+        {
+          "type": "h3",
+          "text": "Người thu mua đồ cũ trả bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Các đại lý thu mua đồ cũ và đến lấy hàng không công bố giá thu mua trên bất kỳ trang nào được đọc để soạn hướng dẫn này. Mức giá họ đưa ra phải chừa chỗ cho việc thu gom và bán lại, nên hãy kỳ vọng thấp hơn bán cá nhân. Gửi cùng ảnh và số đo cho hai hoặc ba đại lý, rồi so sánh báo giá với những gì bạn có thể đạt được khi đăng tin."
+        }
+      ]
+    },
+    {
+      "id": "how-to-sell-a-wardrobe-before-moving",
+      "title": "Làm sao bán tủ trước ngày chuyển nhà?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đăng tin tủ sớm, mô tả để người mua kiểm tra được tủ có vừa nhà họ không, và chốt chi tiết việc lấy tủ trước khi ai đi lại. Các bước này theo hướng dẫn bán đồ và đồ nội thất cũ của eno.vn."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đăng tin khoảng 6 tuần trước khi chuyển",
+              "text": "Tủ, sofa và giường bán chậm, nên đăng trước. Nếu sau vài tuần chưa bán được, hãy giảm giá thay vì đăng lại."
+            },
+            {
+              "title": "Chụp ảnh và đo kích thước",
+              "text": "Chụp ảnh ngoài trời có ánh sáng ban ngày khi tủ đã trống. Ghi chiều rộng, chiều sâu, chiều cao, chất liệu và mọi hư hỏng như tấm ván phồng hoặc cánh cửa lỏng."
+            },
+            {
+              "title": "Nói rõ cách tủ rời khỏi tòa nhà",
+              "text": "Ghi quận, tầng, có thang máy hay không, và tủ có phải tháo rời không. Người mua sẽ tính cả chi phí khiêng vác vào giá."
+            },
+            {
+              "title": "Đăng ở nơi người mua tìm",
+              "text": "Bạn có thể [đăng tin trên eno.vn](/post) trong mục [nội thất và đồ điện gia dụng](/c/furniture-appliances). Hướng dẫn của eno.vn về [nơi bán đồ cũ ở Việt Nam](/huong-dan/ban-do-cu-o-dau-web-app-thanh-ly) so sánh các trang khác."
+            },
+            {
+              "title": "Thống nhất chi tiết bằng văn bản",
+              "text": "Trong cuộc trò chuyện nhắn tin, thống nhất giá, giờ lấy tủ và ai sẽ khiêng tủ xuống. Thường người mua trả chi phí vận chuyển."
+            },
+            {
+              "title": "Đặt thang máy",
+              "text": "Nhiều tòa nhà yêu cầu đặt trước khi chuyển đồ lớn. Hư hỏng tường thang máy sẽ tính cho người đã đặt thang, nên hãy bảo vệ tường và khung cửa."
+            },
+            {
+              "title": "Thanh toán khi tủ rời đi",
+              "text": "Nhận tiền trực tiếp khi tủ rời đi. Không gửi hay nhận tiền cọc qua đường link."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Kiểm tra hợp đồng thuê trước",
+          "text": "Nếu tủ đi kèm căn hộ, nó thuộc về chủ nhà. Bán tủ có thể khiến bạn mất nhiều hơn số tiền thu được, qua tiền cọc của bạn. Xem [lấy lại tiền cọc thuê nhà](/rental-deposit-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "how-to-get-rid-of-an-unwanted-wardrobe",
+      "title": "Làm gì với tủ không ai cần?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Theo quy định rác cồng kềnh của TP.HCM, bạn phải tự mang tủ không dùng đến điểm tập kết được chỉ định, hoặc trả tiền cho người thu gom mang đi. Không được để tủ ở ngoài đường. Tuoi Tre đưa tin việc này vào tháng 6 năm 2024, khi Quyết định 36/2024/QĐ-UBND sắp có hiệu lực từ ngày 6 tháng 7 năm 2024. Thông tư 02/2022 của Chính phủ định nghĩa rác cồng kềnh, bao gồm tủ, giường, nệm, bàn và ghế."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Tự tháo rời hoặc trả tiền để người khác làm.** Theo [báo cáo của Tuoi Tre tháng 6 năm 2024](https://tuoitre.vn/rac-cong-kenh-nhu-tu-giuong-nem-ban-ghe-thu-gom-ra-sao-20240627172225776.htm), hộ gia đình phải tự tháo rời hoặc giảm kích thước đồ lớn. Nếu không làm được, họ trả tiền cho người thu gom làm việc đó, theo mức giá hai bên thỏa thuận.",
+            "**Phí thu gom do người thu gom thỏa thuận.** Hộ gia đình và người thu gom thống nhất mức phí mang món đồ đến điểm tập kết. Phí vận chuyển và xử lý theo quy định giá của thành phố.",
+            "**Tái sử dụng được ưu tiên trước.** Quy định khuyến khích tặng đồ cho người hoặc tổ chức sẽ tái sử dụng trước khi bỏ đi.",
+            "**Không đổ rác trái phép.** Để rác cồng kềnh trên vỉa hè hoặc lòng đường là vi phạm, có thể bị phạt. Đổ xuống sông hoặc kênh rạch bị cấm."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Ai thu gom rác cồng kềnh ở TP.HCM?"
+        },
+        {
+          "type": "p",
+          "text": "CITENCO, công ty môi trường đô thị của thành phố, thu gom rác cồng kềnh theo hợp đồng. Thông báo tháng 10 năm 2023 của công ty nêu rõ họ tư vấn trước, khảo sát hiện trường, ký hợp đồng rồi mới thu gom. Các trạm trung chuyển ở Tong Van Tran và Le Dai Hanh (Quận 11), và ở Quang Trung (Go Vap) đã tiếp nhận rác cồng kềnh, nhân viên tại đó tháo nhỏ, phân loại và tái chế. Thông tin liên lạc có trong [thông báo của CITENCO](https://www.citenco.com.vn/public/tin-tuc-su-kien/tin-moi-truong/thu-gom-va-xu-ly-chat-thai-cong-kenh-tai-tp-hcm). Hãy gọi trước khi mang bất cứ thứ gì đến đó."
+        },
+        {
+          "type": "p",
+          "text": "Đơn vị thu gom rác địa phương của bạn là một lựa chọn khác. Đơn vị thu gom phải công bố số điện thoại và quy trình thu gom. Từ ngày 1 tháng 7 năm 2025, TP.HCM không còn chính quyền cấp quận, và địa chỉ hành chính dùng tên phường mới. Văn phòng phường là nơi hỏi điểm tập kết gần nhất. Ban quản lý tòa nhà cũng có thể cho biết đơn vị nào phục vụ tòa nhà."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Hướng dẫn này không đề cập đến",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Toàn bộ chi phí và danh mục khi dọn nhà: xem [dọn nhà ở TP.HCM](/huong-dan/chuyen-nha-tphcm-chung-cu-gia-cuoc-xe-tai) và bảng giá của Saigon Moving trên [gian hàng của hãng](/saigonmoving).",
+            "Mua tủ thay thế: xem [đồ nội thất cũ ở TP.HCM](/secondhand-furniture-ho-chi-minh-city).",
+            "Giá CITENCO hoặc đơn vị thu gom địa phương thu cho một chiếc tủ hiện nay. Không tìm thấy giá công bố, vì vậy hãy hỏi họ để nhận báo giá.",
+            "Dọn nhà ở Hà Nội hoặc thành phố khác, nơi áp dụng quy định địa phương và đơn vị thu gom khác."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Đơn vị chuyển nhà có mang đi tủ cũ tôi không cần nữa không?",
+      "a": "Danh sách của Saigon Moving trên eno.vn, đọc vào tháng 12 năm 2026, bao gồm tháo rời đồ nội thất, bọc, chất lên xe và dỡ xuống tại nhà mới. Danh sách không nhắc đến việc xử lý đồ không dùng. Hãy hỏi đơn vị chuyển qua chat xem họ có nhận tủ không cần dùng không, và mang đi đâu. Theo quy định rác cồng kềnh của TP.HCM, tủ phải được mang đến điểm tập kết được chỉ định. Không được để tủ trên đường."
+    },
+    {
+      "q": "Tôi có thể để tủ quần áo cũ trên vỉa hè ở TP.HCM không?",
+      "a": "Không. Theo quy định rác cồng kềnh của TP.HCM, để tủ, giường hoặc nệm trên vỉa hè hay lòng đường là vi phạm, có thể bị phạt. Đổ xuống sông hoặc kênh rạch bị cấm. Bạn phải tự mang tủ không dùng đến điểm tập kết được chỉ định, hoặc trả tiền cho người thu gom với mức phí thỏa thuận. CITENCO, công ty môi trường của thành phố, cũng thu gom rác cồng kềnh theo hợp đồng."
+    },
+    {
+      "q": "Tủ quần áo cũ ở Sài Gòn có giá bao nhiêu?",
+      "a": "Tủ quần áo cũ có giá rao trung vị cao nhất trong số các loại đồ nội thất trong mẫu 300 tin đăng ở TP.HCM của eno.vn, lấy ngày 23 tháng 9 năm 2026. Con số đó là giá người bán rao, không phải giá người mua đã trả. Một chiếc tủ còn tốt, đã dùng từ 1 đến 2 năm, thường bán cá nhân với khoảng 1/3 đến 1/2 giá mua mới. Tủ phải tháo rời mới ra khỏi tòa nhà sẽ bán với giá thấp hơn."
+    },
+    {
+      "q": "Có nên tháo tủ trước khi dọn nhà không?",
+      "a": "Tủ quần áo thường phải tháo rời trước khi dọn nhà ở TP.HCM. Hẻm nhỏ, thang máy cũ nhỏ và chiều cao thùng xe đều có thể khiến tủ nguyên chiều cao không đưa đi được. Hãy đo tủ, chỗ hẹp nhất của cửa hoặc cầu thang và thang máy. Sau đó hỏi đơn vị chuyển xem tủ có tháo rời và lắp lại được không, và chi phí lắp ráp là bao nhiêu."
+    },
+    {
+      "q": "Tôi có thể bán tủ quần áo cũ ở TP.HCM ở đâu?",
+      "a": "Bạn có thể đăng tin tủ cũ trên các trang rao vặt như eno.vn, trong mục nội thất và đồ điện gia dụng, hoặc bán cho người thu mua đồ cũ. Đăng tin thường được giá tốt hơn nhưng lâu hơn. Đại lý thì nhanh hơn nhưng trả ít hơn. Hãy ghi chiều rộng, chiều sâu, chiều cao, tầng nhà và có thang máy hay không, rồi thống nhất ai là người khiêng tủ xuống."
+    },
+    {
+      "q": "Ai thu gom rác nội thất cồng kềnh ở TP.HCM?",
+      "a": "CITENCO, công ty môi trường đô thị của TP.HCM, thu gom rác cồng kềnh như tủ, giường và nệm theo hợp đồng sau khi khảo sát hiện trường. Thông báo tháng 10 năm 2023 của công ty nêu các trạm trung chuyển ở Quận 11 và Go Vap tiếp nhận rác cồng kềnh. Các đơn vị thu gom rác địa phương cũng nhận đồ cồng kềnh với phí thỏa thuận. Văn phòng phường hoặc ban quản lý tòa nhà có thể cho biết điểm tập kết gần nhất."
+    },
+    {
+      "q": "Tôi nên bán đồ nội thất trước khi dọn nhà bao lâu?",
+      "a": "Hãy đăng tin đồ nội thất lớn, bán chậm như tủ, sofa và giường khoảng 6 tuần trước khi dọn nhà. Đồ nhỏ hơn thì đăng theo bộ khoảng 3 tuần trước. Còn một tuần, hãy giảm giá món nào chưa bán thay vì đăng lại. Sắp xếp việc cho tặng hoặc xử lý những gì còn lại trong những ngày cuối. Việc thu gom và xử lý thường mất lâu hơn người ta nghĩ."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Thu gom và xử lý chất thải cồng kềnh tại TP.HCM",
+      "publisher": "CITENCO (Ho Chi Minh City Urban Environment Company)",
+      "url": "https://www.citenco.com.vn/public/tin-tuc-su-kien/tin-moi-truong/thu-gom-va-xu-ly-chat-thai-cong-kenh-tai-tp-hcm"
+    },
+    {
+      "title": "Rác cồng kềnh như tủ, giường, nệm, bàn, ghế... thu gom ra sao?",
+      "publisher": "Tuổi Trẻ Online",
+      "url": "https://tuoitre.vn/rac-cong-kenh-nhu-tu-giuong-nem-ban-ghe-thu-gom-ra-sao-20240627172225776.htm"
+    },
+    {
+      "title": "Secondhand furniture in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/secondhand-furniture-ho-chi-minh-city"
+    },
+    {
+      "title": "Selling up before you leave Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/selling-up-before-you-leave-vietnam"
+    }
+  ],
+  "related": [
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-07",
+  "images": {
+    "hero": {
+      "id": "9bcfb84bba8cff397e8840d8984cc3b1d839b272e3ea376a34bb5c5f7bb01891",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một chiếc tủ quần áo cũ đứng giữa các thùng đồ dọn nhà, xung quanh là cảnh chuyển đi, bán, tặng và thu gom.",
+      "caption": "Bốn cách xử lý tủ quần áo cũ khi dọn nhà ở TP.HCM."
+    },
+    "figures": [
+      {
+        "id": "6f94a50fb8e387cf4b6a855c588eeab38e68078382caeaed6419501cbd04f909",
+        "w": 1448,
+        "h": 1086,
+        "after": "move-or-sell-the-wardrobe",
+        "alt": "Các mũi tên so sánh chiều rộng và chiều cao của tủ quần áo cũ với lối vào thang máy và thùng xe tải.",
+        "caption": "Đo tủ so với thang máy và xe tải trước khi trả tiền chuyển."
+      }
+    ]
+  }
+}
