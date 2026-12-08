@@ -7,6 +7,7 @@ import {
   CHART_COLORS as C,
   CHART_SIZE,
   coffeeChart,
+  endLabels,
   parseChartFile,
   rentChart,
   type BarChart,
@@ -192,6 +193,8 @@ function Bars({ c }: { c: BarChart }) {
 }
 
 const AXIS_W = 150
+/** Room right of the lines for their numbers: two digits at 15 px and a gap. */
+const LABEL_GUTTER = 34
 /** The room under the subtitle: the plot takes what the legend (two lots a line) leaves. */
 const LINES_BODY_H = 372
 
@@ -199,7 +202,8 @@ function Lines({ c }: { c: LineChart }) {
   const plotW = INNER - AXIS_W
   const at = new Map(c.days.map((d, i) => [d, i]))
   const span = c.hi - c.lo || 1
-  const x = (day: string) => ((at.get(day) ?? 0) / Math.max(1, c.days.length - 1)) * (plotW - 24) + 4
+  // The lines stop LABEL_GUTTER short of the plot's right edge, so a lot's number sits past its line, never on it.
+  const x = (day: string) => ((at.get(day) ?? 0) / Math.max(1, c.days.length - 1)) * (plotW - LABEL_GUTTER - 4) + 4
   const y = (v: number) => 10 + (1 - (v - c.lo) / span) * (PLOT_H - 20)
   const legendSize = c.series.length > 10 ? 14 : 16
   const legendLines = Math.ceil((c.series.length + (c.more ? 1 : 0)) / 2)
@@ -219,10 +223,9 @@ function Lines({ c }: { c: LineChart }) {
               <polyline key={s.n} points={s.points.map((p) => `${x(p.day)},${y(p.price)}`).join(' ')} fill="none" stroke={C.brand} strokeWidth={3} strokeLinejoin="round" />
             ))}
           </svg>
-          {c.series.map((s) => {
-            const end = s.points[s.points.length - 1]
-            return <div key={s.n} style={{ position: 'absolute', left: Math.min(plotW - 20, x(end.day) + 4), top: Math.max(0, y(end.price) - 22), fontSize: 15, fontWeight: 700, color: C.brand }}>{String(s.n)}</div>
-          })}
+          {endLabels(c.series, x, y, PLOT_H).map((l) => (
+            <div key={l.n} style={{ position: 'absolute', left: l.x + 8, top: l.top, fontSize: 15, lineHeight: 1, fontWeight: 700, color: C.brand }}>{String(l.n)}</div>
+          ))}
         </div>
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginLeft: AXIS_W, marginTop: 4, fontSize: 15, color: C.muted }}>

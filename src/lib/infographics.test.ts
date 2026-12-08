@@ -20,6 +20,8 @@ import {
   chartPath,
   chartShareImage,
   coffeeChart,
+  endLabels,
+  LABEL_STEP,
   parseChartFile,
   rentChart,
 } from './infographics'
@@ -110,6 +112,29 @@ describe('the coffee chart', () => {
     expect(c.alt).toContain('12 of 15 wholesale')
     expect(coffeeChart(many, 'vi')!.alt).toContain('12 trong số 15 lô')
     expect(coffeeChart({ ...many, lots: many.lots.slice(0, 2) }, 'en')!.more).toBeNull()
+  })
+  it('names a lot by its grade, the part of the seller title before " - "', () => {
+    const list = { pricedAt: '2026-12-01T00:00:00Z', lots: [lot('a', 'Robusta S18 Clean 2% Black & Broken - Robusta Coffee Screen 18, Dak Lak', 'commercial', [95_000, 86_000])] }
+    expect(coffeeChart(list, 'en')!.series[0].legend).toBe('1  Robusta S18 Clean 2% Black & Broken: 86,000 đ')
+  })
+  it('tells apart two lots of the same grade by the end of their titles', () => {
+    const list = { pricedAt: '2026-12-01T00:00:00Z', lots: [
+      lot('a', 'Robusta Clean 25% Black & Broken - Robusta Coffee Screen 16 Dak Lak', 'commercial', [95_000, 58_000]),
+      lot('b', 'Robusta Clean 25% Black & Broken - Robusta Coffee Screen 13 Gia Lai', 'commercial', [95_000, 73_000]),
+    ] }
+    const [one, two] = coffeeChart(list, 'en')!.series.map((s) => s.legend)
+    expect(one).not.toBe(two.replace(/^2/, '1').replace('73,000', '58,000'))
+    expect(one).toBe('1  Robusta Clean 25… Screen 16 Dak Lak: 58,000 đ')
+    expect(two).toMatch(/Gia Lai: 73,000 đ$/)
+  })
+  it('stacks line-end numbers so none overlap, and keeps the column on the plot', () => {
+    // Eleven lots ending within a few đồng of each other on the same day (the live chart, 2026-12-09).
+    const series = Array.from({ length: 11 }, (_, i) => ({ n: i + 1, legend: '', points: [{ day: '2026-12-09', price: 86_000 + (i % 3) * 100 }] }))
+    const labels = endLabels(series, () => 900, (v) => 300 - (v - 86_000) / 10, 320)
+    const tops = labels.map((l) => l.top).sort((a, b) => a - b)
+    for (let i = 1; i < tops.length; i++) expect(tops[i] - tops[i - 1]).toBeGreaterThanOrEqual(LABEL_STEP)
+    expect(tops.at(-1)! + LABEL_STEP).toBeLessThanOrEqual(320)
+    expect(tops[0]).toBeGreaterThanOrEqual(0)
   })
   it('drops what the face cannot draw from seller text, and clips a long name before its price', () => {
     const list = { pricedAt: '2026-12-01T00:00:00Z', lots: [lot('a', 'Robusta ☕ S18 grade one, wet polished, export quality, Cư M’gar', 'commercial', [95_000, 96_000])] }

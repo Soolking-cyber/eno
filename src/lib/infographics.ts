@@ -185,15 +185,27 @@ export function coffeeChart(list: { lots: readonly CoffeeLotLike[]; pricedAt: st
   const days = [...new Set(moving.flatMap((x) => x.series.map((p) => p.day)))].sort()
   const prices = moving.flatMap((x) => x.series.map((p) => p.price))
   const lo = Math.min(...prices), hi = Math.max(...prices)
-  // A lot's name, clipped so its line in the two-column legend keeps the price at its end.
-  const clean = (s: string) => {
-    const t = [...s].filter(keep).join('').replace(/\s+/g, ' ').trim()
-    return t.length > LEGEND_NAME_MAX ? `${t.slice(0, LEGEND_NAME_MAX - 1).trimEnd()}…` : t
+  // A lot's name, clipped so its line in the two-column legend keeps the price at its end. The seller's titles run
+  // "Robusta S18 Clean 2% Black & Broken - Robusta Coffee Screen 18 …": the grade before " - " usually tells lots apart.
+  // Where two lots share a grade (two live lots did, 2026-12-09), each keeps the end of its own title as well, where the
+  // screen and the province are.
+  const tidy = (s: string) => [...s].filter(keep).join('').replace(/\s+/g, ' ').trim()
+  const headOf = (s: string) => { const h = tidy(s.split(' - ')[0]); return h.length >= 8 ? h : tidy(s) }
+  const clip = (t: string) => (t.length > LEGEND_NAME_MAX ? `${t.slice(0, LEGEND_NAME_MAX - 1).trimEnd()}…` : t)
+  const titleOf = (x: CoffeeLotLike) => (l === 'vi' && x.titleVi ? x.titleVi : x.title)
+  const heads = moving.map((x) => headOf(titleOf(x)))
+  const clean = (x: CoffeeLotLike, i: number) => {
+    const head = heads[i]
+    if (heads.filter((h) => h === head).length === 1) return clip(head)
+    const full = tidy(titleOf(x))
+    if (full === head) return clip(head)
+    const tail = full.slice(-(LEGEND_NAME_MAX - 18)).replace(/^\S*\s/, '')
+    return `${head.slice(0, 16).trimEnd()}… ${tail}`
   }
   const dayLabel = (d: string) => dayIn(`${d}T12:00:00Z`, l, { day: 'numeric', month: 'short' })
   const series = moving.map((x, i) => {
     const last = x.series[x.series.length - 1]
-    return { n: i + 1, points: x.series, legend: `${i + 1}  ${clean(l === 'vi' && x.titleVi ? x.titleVi : x.title)}: ${money(last.price, l)}` }
+    return { n: i + 1, points: x.series, legend: `${i + 1}  ${clean(x, i)}: ${money(last.price, l)}` }
   })
   const firstDay = dayLabel(days[0]), lastDay = dayLabel(days[days.length - 1])
   const date = dayIn(list.pricedAt, l, LONG)
@@ -220,6 +232,41 @@ export function coffeeChart(list: { lots: readonly CoffeeLotLike[]; pricedAt: st
         alt: `Chart: asking price per kg of ${extra ? `${moving.length} of ${all.length}` : moving.length} wholesale green Robusta lots listed on ${SITE_NAME}, ${firstDay} – ${lastDay}, updated ${date}.`,
         asOf: list.pricedAt,
       }
+}
+
+/** A line-end number's height: two numbers never sit closer than this. */
+export const LABEL_STEP = 17
+
+/**
+ * Where each line's number goes: as near its line's end as it can be with no two overlapping. Lots that end at nearly the
+ * same price would print their numbers on top of each other (eleven live lots did, 2026-12-09), and pushing each down from
+ * the top drifted the low numbers far from their lines. So numbers that would collide form a group, stacked LABEL_STEP apart
+ * and centred on their lines' mean; groups that then touch merge, and the result is kept on the plot. ⚠️ Kept on the plot
+ * only while every number fits in its height: COFFEE_CHART_LOTS (12 × LABEL_STEP = 204 px) under the route's 140 px floor
+ * would not, so raise the floor with the cap.
+ */
+export function endLabels(series: readonly LineSeries[], x: (day: string) => number, y: (v: number) => number, plotH: number) {
+  const ends = series
+    .map((s) => { const e = s.points[s.points.length - 1]; return { n: s.n, x: x(e.day), want: y(e.price) - LABEL_STEP / 2 } })
+    .sort((a, b) => a.want - b.want || a.n - b.n)
+  type Group = { items: typeof ends; top: number }
+  const place = (items: typeof ends): Group => {
+    const mean = items.reduce((t, e) => t + e.want, 0) / items.length
+    const top = Math.min(Math.max(0, mean - ((items.length - 1) * LABEL_STEP) / 2), Math.max(0, plotH - items.length * LABEL_STEP))
+    return { items, top }
+  }
+  let groups = ends.map((e) => place([e]))
+  for (let merged = true; merged; ) {
+    merged = false
+    for (let i = 0; i + 1 < groups.length; i++) {
+      if (groups[i].top + groups[i].items.length * LABEL_STEP > groups[i + 1].top) {
+        groups = [...groups.slice(0, i), place([...groups[i].items, ...groups[i + 1].items]), ...groups.slice(i + 2)]
+        merged = true
+        break
+      }
+    }
+  }
+  return groups.flatMap((g) => g.items.map((e, k) => ({ n: e.n, x: e.x, top: Math.round(g.top + k * LABEL_STEP) })))
 }
 
 // ── What the pages say about the picture ───────────────────────────────────────
