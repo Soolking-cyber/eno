@@ -387,7 +387,8 @@ function attrValues(attributes: Record<string, unknown> | null, key: string): st
 function jobLd(l: ListingLdInput): Record<string, unknown> | null {
   if (l.imported || l.status !== 'active') return null
   if (l.sellerHasOwner && !l.sellerIsBusiness && !l.sellerOfficialPartner) return null
-  const types = attrValues(l.attributes, 'jobtype')
+  // Case-blind, as the page reads a value (facet-value.tsx): an API's 'Remote' is the same option.
+  const types = attrValues(l.attributes, 'jobtype').map((t) => t.trim().toLowerCase()).filter(Boolean)
   const employmentType = [
     ...new Set([...types.map((t) => EMPLOYMENT_TYPE.get(t)), l.subcategorySlug === 'internship' ? 'INTERN' : undefined].filter((x): x is string => !!x)),
   ]
@@ -395,7 +396,7 @@ function jobLd(l: ListingLdInput): Record<string, unknown> | null {
   // Never a hybrid or on-site job: Google takes TELECOMMUTE for fully remote work only (review, 2026-12-08). With no work mode, a
   // job type of "remote" or the Remote/Freelance shelf (where on-site freelance work sits too) leaves it unknown whether there is
   // a work site at all, so the job publishes nothing rather than a guess either way.
-  const modes = attrValues(l.attributes, 'workMode')
+  const modes = attrValues(l.attributes, 'workMode').map((m) => m.trim().toLowerCase()).filter(Boolean)
   if (!modes.length && (types.includes('remote') || l.subcategorySlug === 'remote-freelance')) return null
   const remote = modes.length > 0 && modes.every((m) => m === 'remote')
   /**

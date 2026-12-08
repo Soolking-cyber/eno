@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { listingJsonLd, listingLdKind, type ListingLdInput } from './listing-jsonld'
+import { TAXONOMY } from './taxonomy'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // The listing page's structured data (SEO wave B, S3). Each case below is one real shape from
@@ -430,6 +431,16 @@ describe('an employer\'s own job → JobPosting (2026-12-06)', () => {
     // A district alone or a city alone is still the work site beside it.
     expect((ld(job({ attributes: { workMode: 'remote' }, city: null })).jobLocation as Node).address).toMatchObject({ addressCountry: 'VN' })
     expect((ld(job({ attributes: { workMode: 'remote' }, district: null })).jobLocation as Node).address).toMatchObject({ addressRegion: 'Hà Nội' })
+  })
+
+  it('the page states what the markup does: the work mode\'s Remote option names Vietnam in both languages', () => {
+    const facet = TAXONOMY.find((c) => c.slug === 'jobs')!.facets!.find((f) => f.key === 'workMode')!
+    const remote = facet.options.find((o) => o.value === 'remote')!
+    expect(remote.label).toMatch(/Vietnam/)
+    expect(remote.labelVi).toMatch(/Việt Nam/)
+    // An API's capitalised value is the same option on the page, so the same remote job here.
+    expect(ld(job({ attributes: { workMode: ' Remote ' } })).jobLocationType).toBe('TELECOMMUTE')
+    expect(listingJsonLd(job({ attributes: { jobtype: 'Remote' } }))).toBeNull()
   })
 
   it('only a fully remote work mode is TELECOMMUTE; remote with no work mode is unknown and publishes nothing (review, 2026-12-08)', () => {
