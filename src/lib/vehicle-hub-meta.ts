@@ -65,9 +65,15 @@ function phrase(s: PriceSummary | undefined, lang: 'en' | 'vi', money: (n: numbe
  * description never states a price the page does not show; `fallback` (the page's old wording) below that.
  * ⚠️ The Vietnamese one still opens with "Thuê xe máy Sài Gòn", the page's biggest search word for word (its page.tsx).
  */
+/** Whether the hub's day block prints a figure: the description then leads with it, and the title may promise daily prices. */
+export function printsDayFigure(data: VehicleHubData): boolean {
+  const day = data.cohorts.find((c) => c.key === 'daily-all')?.summary
+  return !!day && day.kind !== 'too-few'
+}
+
 export function bikeHubDescription(data: VehicleHubData, lang: 'en' | 'vi', fallback: string): string {
   const day = data.cohorts.find((c) => c.key === 'daily-all')?.summary
-  if (!day || day.kind === 'too-few') return fallback
+  if (!day || day.kind === 'too-few') return fallback // printsDayFigure's rule, kept inline so `day` narrows
   // ⛔ ONLY A FIGURE THE DAY BLOCK PRINTS (commit-gate review, Opus): a range prints its low end, so "from" it; a band prints
   // its median and middle half, never its minimum, so "about" the median.
   const vi = lang === 'vi'

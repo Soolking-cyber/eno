@@ -81,6 +81,9 @@ const CONTENT: ArticleContent = {
             and posts it, so the flat you save on Monday reappears three times by Friday at three prices.
             Matching photos across listings before you message anyone is the single cheapest hour in the
             whole search: it tells you the real asking price and it tells you who is closest to the owner.
+            Listings still use the old district names, such as District 1 or District 7, although Vietnam
+            replaced city districts with wards in July 2025:{' '}
+            <HereLink href="/guides/ho-chi-minh-city-districts">what each old district name covers now</HereLink>.
           </P>
           <P>
             Viewings are clustered, not booked one by one. An agent will line up four or five units in one

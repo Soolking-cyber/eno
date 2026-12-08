@@ -158,9 +158,10 @@ const CONTENT: ArticleContent = {
 }
 
 export const metadata: Metadata = withShare({
-  title: titleWithSite(`eSIM Viettel, VinaPhone, MobiFone — chuyển đổi và giữ nguyên số`, SITE_NAME),
+  // ⚠️ The old title did not fit with " | eno.vn" and was cut to "…chuyển đổi và giữ…" (live, 2026-12-08). This one fits whole (54 characters).
+  title: titleWithSite(`Đổi SIM sang eSIM giữ số: Viettel, VinaPhone, MobiFone`, SITE_NAME),
   description:
-    'Cách chuyển SIM vật lý sang eSIM mà giữ nguyên số, giấy tờ cần mang, máy nào hỗ trợ eSIM, và điều quan trọng nhất khi đổi điện thoại mới để không mất số.',
+    'Cách đổi SIM vật lý sang eSIM giữ nguyên số ở Viettel, VinaPhone, MobiFone, Vietnamobile: làm ở đâu, giấy tờ, máy hỗ trợ, và khi đổi điện thoại mới.',
   alternates: phoneGuideAlternates(SLUG),
 }, { type: 'article' })
 

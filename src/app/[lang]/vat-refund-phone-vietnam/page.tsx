@@ -181,7 +181,8 @@ const CONTENT: ArticleContent = {
             doing it is that the refund scales with the purchase and the queue does not. On a
             mid-range handset it is a decent meal; on a current flagship it is a meaningful fraction
             of an accessory budget, and it costs the same three-quarters of an hour either way. Apple Vietnam&rsquo;s prices for the current iPhones are on{' '}
-            <HereLink href="/iphone-18-vietnam">the iPhone 18 price page</HereLink>, if you want to work
+            <HereLink href="/iphone-18-vietnam">the iPhone 18 price page</HereLink> (the largest model&rsquo;s on{' '}
+            <HereLink href="/iphone-18-pro-max-vietnam">the iPhone 18 Pro Max page</HereLink>), if you want to work
             the arithmetic against your own departure.
           </P>
           <P>

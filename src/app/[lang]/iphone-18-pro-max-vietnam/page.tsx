@@ -10,6 +10,8 @@ const CFG: ModelPageConfig = {
   model: 'iPhone 18 Pro Max',
   slug: 'iphone-18-pro-max-vietnam',
   eyebrow: 'Apple · Vietnam',
+  // Search Console, 2026-12-08 (660 impressions at 13.2): "256 gb … price", "used", "buy". Fits a result without the site's name.
+  title: 'iPhone 18 Pro Max Price in Vietnam: 256GB–2TB, New & Used',
   h1: 'iPhone 18 Pro Max price in Vietnam',
   intro:
     'The iPhone 18 Pro Max is Apple’s largest 2026 flagship — a 6.9-inch phone that reached Vietnamese buyers on 18 September 2026, in four storage tiers from 256GB to 2TB, and the most expensive non-folding iPhone sold here.',
@@ -68,9 +70,13 @@ const CFG: ModelPageConfig = {
   ],
 }
 
+// Guarded as the hub's fromPrice is: a price-guard.ts without this model fails the build instead of printing a broken price in the snippet.
+const MAX_FROM = APPLE_VN_FROM_PRICE['iPhone 18 Pro Max']
+if (typeof MAX_FROM !== 'number' || !Number.isFinite(MAX_FROM) || MAX_FROM <= 0) throw new Error('price-guard.ts has no Apple Vietnam price for iPhone 18 Pro Max')
+
 export const metadata: Metadata = modelMeta(
   CFG,
-  'What an iPhone 18 Pro Max costs in Vietnam: Apple Vietnam’s price, what second-hand units are listed for here, whether the size is worth the premium over the Pro, and what “chính hãng VN/A” means.',
+  `iPhone 18 Pro Max price in Vietnam: Apple Vietnam from ${formatMoneyFull(MAX_FROM, '₫')}, every storage size from 256GB to 2TB, and what used units are listed for here.`,
 )
 
 export default function IPhone18ProMaxVietnamPage() {

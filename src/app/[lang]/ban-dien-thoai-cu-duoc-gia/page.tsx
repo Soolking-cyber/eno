@@ -137,7 +137,8 @@ const CONTENT: ArticleContent = {
             <li>Sao lưu trước, và kiểm tra bản sao lưu đã chạy xong thật.</li>
             <li>
               <strong>Chuyển eSIM sang máy mới trước tiên.</strong> Xóa eSIM khỏi máy cũ mà chưa
-              chuyển thường đồng nghĩa với việc phải ra nhà mạng xin cấp lại.
+              chuyển thường đồng nghĩa với việc phải ra nhà mạng xin cấp lại. Cách làm với từng nhà mạng:{' '}
+              <HereLink href="/esim-viettel-vinaphone-mobifone">đổi SIM sang eSIM giữ số</HereLink>.
             </li>
             <li>Hủy ghép Apple Watch, phải làm từ chiếc iPhone còn đang đăng nhập.</li>
             <li>

@@ -37,7 +37,9 @@ const CONTENT: ArticleContent = {
             &ldquo;99%&rdquo; handsets can differ by a year of battery life.
           </P>
           <P>
-            Set your price against what the same model currently costs new. If a used unit is within
+            Set your price against what the same model currently costs new (for the current models,{' '}
+            <HereLink href="/iphone-18-vietnam">iPhone 18 prices in Vietnam</HereLink> and{' '}
+            <HereLink href="/iphone-18-pro-max-vietnam">the iPhone 18 Pro Max price</HereLink>). If a used unit is within
             about 20% of a new VN/A price, the used discount is not paying you for the missing
             warranty. Agree the meeting place in advance: somewhere public, well lit, with Wi-Fi —
             you need a network to complete several of the checks below.

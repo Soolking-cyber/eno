@@ -132,7 +132,8 @@ const CONTENT: ArticleContent = {
             flagship or a strong mid-range phone bought with cash often costs less than the finance
             charges on the newest model, and leaves you owning it outright on day one. Current prices
             for the newest line are on{' '}
-            <HereLink href="/iphone-18-vietnam">the iPhone 18 price page</HereLink>.
+            <HereLink href="/iphone-18-vietnam">the iPhone 18 price page</HereLink>, and the largest model&rsquo;s on{' '}
+            <HereLink href="/iphone-18-pro-max-vietnam">the iPhone 18 Pro Max page</HereLink>.
           </P>
         </>
       ),

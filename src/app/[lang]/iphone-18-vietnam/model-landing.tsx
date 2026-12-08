@@ -32,6 +32,8 @@ export type ModelPageConfig = {
   /** Route segment, without the leading slash. ⚠️ Must ALSO be added to RESERVED in handle-format.ts and to sitemap.xml. */
   slug: string
   eyebrow: string
+  /** The <title> when it should say more than the h1 (searches for storage tiers and used prices, 2026-12-08). Without it: "<h1> | <site>". */
+  title?: string
   h1: string
   /** Appended after the live-price clause, which this module writes. */
   intro: string
@@ -176,7 +178,7 @@ export function modelContent(
 /** The shared title/description pair, so a route file cannot drift from the page it describes. */
 // ⚠️ NO "— live prices" IN THE TITLE (2026-10-03): it promised a table that is empty until second-hand units appear.
 export const modelMeta = (cfg: ModelPageConfig, description: string) => ({
-  title: `${cfg.h1} | ${SITE_NAME}`,
+  title: cfg.title ?? `${cfg.h1} | ${SITE_NAME}`,
   // Within a result (Seobility crawl 4, 2026-11-25: three model pages at 1,240–1,262 px of 1,000); the card keeps it all.
   description: sentenceDescription(description),
   alternates: { canonical: `/${cfg.slug}` },

@@ -28,7 +28,9 @@ import { APPLE_VN_FROM_PRICE, APPLE_VN_DUO_2TB_PRICE } from './price-guard'
  */
 export const revalidate = 3600
 
-const TITLE = `iPhone 18 Price in Vietnam — Pro, Pro Max & iPhone Duo | ${SITE_NAME}`
+// Search Console, 2026-12-08 (90 days: 4,902 impressions at position 14.4): the searches ask for storage tiers and used prices, which the
+// old title did not say. With " | eno.vn" it no longer fits a result, so it goes without (fitMeta would drop it anyway).
+const TITLE = 'iPhone 18 Price in Vietnam: Pro, Pro Max, Duo, New & Used'
 /**
  * ⚠️ THE PRICES FIRST, IN THE SNIPPET TOO (2026-11-15): Search Console showed 0 clicks in 28 days on searches like
  * "iphone 18 pro max price in vietnam 256gb" where the page sat at positions 4–10 — the result named prices it did
@@ -43,7 +45,7 @@ const fromPrice = (model: 'iPhone 18 Pro' | 'iPhone 18 Pro Max' | 'iPhone Duo') 
   return formatMoneyFull(p, '₫')
 }
 const DESCRIPTION =
-  `Apple Vietnam prices: iPhone 18 Pro from ${fromPrice('iPhone 18 Pro')}, Pro Max from ${fromPrice('iPhone 18 Pro Max')}, iPhone Duo from ${fromPrice('iPhone Duo')}. Second-hand prices today, and what VN/A means.`
+  `Apple Vietnam prices for iPhone 18 Pro (from ${fromPrice('iPhone 18 Pro')}), Pro Max (${fromPrice('iPhone 18 Pro Max')}) and Duo (${fromPrice('iPhone Duo')}) at every storage size, plus used prices.`
 
 export const metadata: Metadata = fitMeta({
   title: TITLE,
