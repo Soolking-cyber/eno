@@ -66,7 +66,9 @@ describe('POST /api/business-intake', () => {
     h.limited.add('business-intake')
     expect((await post(OK)).status).toBe(429)
     h.limited.clear(); h.limited.add('business-intake-day')
-    expect((await post(OK)).status).toBe(429)
+    const day = await post(OK)
+    expect(day.status).toBe(429)
+    expect(await day.json()).toEqual({ error: 'busy' }) // the form names the email, not "too many tries from this connection"
     expect(h.create).not.toHaveBeenCalled()
   })
 

@@ -23,6 +23,11 @@ const OUTLINE = [
 // Island groups: a few dots each, at their real positions.
 const HOANG_SA = [[111.6, 16.53], [111.75, 16.45], [112.0, 16.67], [112.33, 16.83], [112.2, 16.97], [111.2, 15.78], [112.55, 16.35]]
 const TRUONG_SA = [[114.33, 11.43], [114.0, 11.06], [114.29, 10.72], [113.85, 10.38], [114.4, 10.38], [115.0, 9.9], [112.9, 9.72], [113.4, 8.85], [111.92, 8.65], [114.1, 9.0]]
+// The coastal islands the outline's 0.2° grid is too coarse to catch, so a reader never sees a Vietnam without Phú Quốc
+// (gate review, 2026-12-09): Phú Quốc, Nam Du, Thổ Chu, Hòn Khoai, Côn Đảo, Phú Quý, Lý Sơn, Cù Lao Chàm, Cát Bà, Cô Tô,
+// Bạch Long Vĩ.
+const COASTAL = [[103.93, 10.38], [103.97, 10.22], [104.02, 10.06], [104.35, 9.68], [103.47, 9.3], [104.83, 8.43], [106.6, 8.69],
+  [106.63, 8.75], [108.94, 10.52], [109.12, 15.38], [108.52, 15.95], [107.05, 20.78], [107.77, 20.98], [107.73, 20.13]]
 const CITIES = { hanoi: [105.85, 21.03], daNang: [108.22, 16.05], hcmc: [106.7, 10.78] }
 
 const LON0 = 101.9, LON1 = 115.4, LAT0 = 7.9, LAT1 = 23.6
@@ -47,7 +52,7 @@ for (let lat = LAT0; lat <= LAT1; lat += STEP * KX) {
 }
 const r = 2.6
 const circles = dots.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`).join('')
-const islands = [...HOANG_SA, ...TRUONG_SA].map((p) => { const [x, y] = px(p); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>` }).join('')
+const islands = [...COASTAL, ...HOANG_SA, ...TRUONG_SA].map((p) => { const [x, y] = px(p); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>` }).join('')
 const label = (p, text) => { const [x, y] = px(p); return `<text x="${x.toFixed(0)}" y="${y.toFixed(0)}">${text}</text>` }
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">` +
   `<g fill="#9db8d6">${circles}</g><g fill="#9db8d6">${islands}</g>` +

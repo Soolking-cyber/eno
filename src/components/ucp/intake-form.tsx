@@ -7,6 +7,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { ArrowRight, Check, Store } from '@/components/ui/icons'
 import { normaliseWebsite, parseContact } from '@/lib/business-intake'
+import { COMPANY } from '@/lib/site-legal'
 
 /**
  * The hero's ask bar (the owner's "ora.ai style search bar"): a shop's website and an email or Vietnamese phone number, then
@@ -16,6 +17,7 @@ import { normaliseWebsite, parseContact } from '@/lib/business-intake'
  * The hidden `company_url` field is a honeypot; `ms` is how long the form was open — both answered by the server as a
  * success and saved nowhere when they say "bot".
  */
+const SUPPORT_EMAIL = COMPANY.email
 const HONEYPOT_LABEL = 'Leave this field empty' // never shown. No autofill type matches its name or label (a "company" one did)
 
 export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string; id?: string }) {
@@ -24,7 +26,7 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
   const [contact, setContact] = useState('')
   const [consent, setConsent] = useState(false)
   const [hp, setHp] = useState('')
-  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error' | 'limited' | 'fast'>('idle')
+  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error' | 'limited' | 'fast' | 'busy'>('idle')
   const [problem, setProblem] = useState<'website' | 'contact' | 'consent' | null>(null)
   const opened = useRef(0)
   useEffect(() => { opened.current = Date.now() }, [])
@@ -42,9 +44,9 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ website, contact, consent, lang, hp, ms: Date.now() - opened.current }),
       })
-      if (res.status === 429) { setState('limited'); return }
       if (!res.ok) {
         const j = (await res.json().catch(() => ({}))) as { error?: string }
+        if (res.status === 429) { setState(j.error === 'busy' ? 'busy' : 'limited'); return }
         if (j.error === 'website' || j.error === 'contact' || j.error === 'consent') { setProblem(j.error); setState('idle'); return }
         if (j.error === 'too_fast') { setState('fast'); return }
         setState('error')
@@ -124,6 +126,7 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
       {err('consent', tr('Tick the box so we may contact you.', 'Hãy đánh dấu ô để chúng tôi được liên hệ với bạn.'))}
       {state === 'limited' ? <p role="alert" className="mt-2 text-t-meta text-destructive">{tr('Too many tries from this connection. Please try again in an hour.', 'Quá nhiều lần gửi từ kết nối này. Vui lòng thử lại sau một giờ.')}</p> : null}
       {state === 'fast' ? <p role="alert" className="mt-2 text-t-meta text-destructive">{tr('That was quicker than we expected. Please check your details and send again.', 'Bạn gửi nhanh hơn chúng tôi nghĩ. Vui lòng kiểm tra thông tin và gửi lại.')}</p> : null}
+      {state === 'busy' ? <p role="alert" className="mt-2 text-t-meta text-destructive">{tr('We’ve had a lot of requests today. Please try again tomorrow, or email', 'Hôm nay chúng tôi nhận rất nhiều yêu cầu. Vui lòng thử lại vào ngày mai, hoặc gửi email tới')} <a href={`mailto:${SUPPORT_EMAIL}`} className="font-bold underline">{SUPPORT_EMAIL}</a></p> : null}
       {state === 'error' ? <p role="alert" className="mt-2 text-t-meta text-destructive">{tr('That did not go through. Please try again.', 'Chưa gửi được. Vui lòng thử lại.')}</p> : null}
     </form>
   )

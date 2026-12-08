@@ -8,6 +8,7 @@ import { formatInteger, formatMoneyFull, moneyLocale } from '@/lib/vnd'
 import { apexOrigin } from '@/lib/teachers/host'
 import { ucpUrl } from '@/lib/ucp-host'
 import { organizationId, pageShare } from '@/lib/site-identity'
+import { COMPANY } from '@/lib/site-legal'
 import { Button } from '@/components/ui/button'
 import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from '@/components/ui/accordion'
 import { ArrowRight, Bot, Building2, CreditCard, Languages, MessageCircle, PackageOpen, Search, Store, Truck } from '@/components/ui/icons'
@@ -24,7 +25,8 @@ import { Render, type RenderName } from '@/components/ucp/renders'
  * assistants can search (MCP, UCP, llms.txt). Served only on ucp.<base> (src/lib/ucp-host.ts; eno.vn/ucp 308s there).
  *
  * ⛔ ONLY TRUE CLAIMS. No checkout exists (buyers pay the seller directly), so payments and delivery are "Coming soon" with no
- * provider named as a partner; no assistant is said to "recommend" or "rank" anything; live counts come from the catalogue
+ * provider named as a partner: methods only (VietQR is the interbank QR standard, which eno's own staff checkout pilot already
+ * uses; no switch, wallet or courier company is named — NAPAS was, until the 2026-12-09 gate review); no assistant is said to "recommend" or "rank" anything; live counts come from the catalogue
  * (site-facts.ts), never typed. ⛔ Vietnam's Law on Advertising art. 8: no "best", "#1", "nhất", no named competitor.
  * Structure and kind of motion follow the page the owner pointed at (siml.sh); every word, picture and line of code is eno's.
  *
@@ -193,7 +195,7 @@ export default async function UcpPage({ params }: Params) {
               <div key={big} className="px-2 py-6 text-center">
                 <dt className="sr-only">{small}</dt>
                 <dd className="text-t-figure text-ink">{big}</dd>
-                <dd className="mt-1 text-t-meta text-body">{small}</dd>
+                <dd className="mt-1 text-t-meta text-body" aria-hidden>{small}</dd>
               </div>
             ))}
           </dl>
@@ -244,13 +246,13 @@ export default async function UcpPage({ params }: Params) {
             </div>
             <Connect mcpUrl={mcpUrl} ucpUrl={ucpDiscovery} />
           </div>
-          <div className="ucp-marquee mt-14" aria-label={tr('Works with assistants that speak MCP or UCP', 'Dùng được với trợ lý hỗ trợ MCP hoặc UCP')}>
+          <div className="ucp-marquee mt-14">
             <div className="ucp-marquee-track gap-3" aria-hidden>
               {[...WORKS_WITH, ...WORKS_WITH].map((name, i) => (
                 <span key={i} className="rounded-full border border-border bg-card px-4 py-2 text-sm font-bold whitespace-nowrap text-body">{name}</span>
               ))}
             </div>
-            <p className="sr-only">{WORKS_WITH.join(', ')}</p>
+            <p className="sr-only">{tr('Works with assistants that speak MCP or UCP', 'Dùng được với trợ lý hỗ trợ MCP hoặc UCP')}: {WORKS_WITH.join(', ')}</p>
           </div>
         </section>
 
@@ -276,7 +278,7 @@ export default async function UcpPage({ params }: Params) {
                 </div>
               </Bento>
               <Bento icon={<CreditCard className="size-5" />} soon={tr('Coming soon', 'Sắp có')} title={tr('Payments', 'Thanh toán')} body={tr('VietQR bank transfer, Vietnamese e-wallets and cards. Today buyers pay you directly.', 'Chuyển khoản VietQR, ví điện tử Việt Nam và thẻ. Hiện tại người mua thanh toán trực tiếp cho bạn.')}>
-                <div className="flex flex-wrap gap-1.5" aria-hidden>{['VietQR', 'NAPAS', tr('E-wallets', 'Ví điện tử'), tr('Cards', 'Thẻ')].map((l) => <span key={l} className="rounded-full border border-border px-2.5 py-1 text-t-meta text-body">{l}</span>)}</div>
+                <div className="flex flex-wrap gap-1.5" aria-hidden>{['VietQR', tr('Bank transfer', 'Chuyển khoản'), tr('E-wallets', 'Ví điện tử'), tr('Cards', 'Thẻ')].map((l) => <span key={l} className="rounded-full border border-border px-2.5 py-1 text-t-meta text-body">{l}</span>)}</div>
               </Bento>
               <Bento icon={<Truck className="size-5" />} soon={tr('Coming soon', 'Sắp có')} title={tr('Delivery', 'Giao hàng')} body={tr('Booking a Vietnamese courier from the order. Today you arrange delivery with the buyer.', 'Đặt đơn vị vận chuyển Việt Nam ngay từ đơn hàng. Hiện tại bạn tự thoả thuận giao hàng với người mua.')}>
                 <div className="flex flex-wrap gap-1.5" aria-hidden>{[tr('Same-day in the city', 'Giao trong ngày nội thành'), tr('Nationwide', 'Toàn quốc'), tr('Cash on delivery', 'Thu hộ (COD)')].map((l) => <span key={l} className="rounded-full border border-border px-2.5 py-1 text-t-meta text-body">{l}</span>)}</div>
@@ -368,7 +370,8 @@ export default async function UcpPage({ params }: Params) {
 // Demo strings: a buyer's Korean and the seller's Vietnamese reading of it (not copy to translate), a shop's page address, the company.
 const CHAT_DEMO = ['이 소파 아직 있나요?', '→ Sofa này còn không ạ?']
 const DEMO_SOURCE = 'facebook.com/cuahang'
-const LEGAL_NAME = 'ENO COMPANY LIMITED'
+// The operator as /about and /contact name it (src/lib/site-legal.ts), never a second copy here.
+const LEGAL_NAME = COMPANY.registered ? COMPANY.nameEn : 'eno.vn'
 const WORKS_WITH = ['Claude', 'ChatGPT', 'Cursor', 'VS Code', 'Gemini CLI', 'Windsurf', 'MCP', 'UCP', 'schema.org', 'llms.txt']
 // Hanoi, Da Nang, Ho Chi Minh City on public/ucp/vietnam-dots.svg (printed by scripts/ucp/vietnam-map.mjs).
 const CITIES: [number, number][] = [[29.25, 16.36], [46.81, 48.06], [35.55, 81.61]]

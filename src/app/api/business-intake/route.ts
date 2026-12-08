@@ -37,8 +37,10 @@ export async function POST(req: NextRequest) {
   // refused form never spends it (gate review, 2026-12-09). Reached, the form says "try later" — visible, never a fake success.
   const perDay = await rateLimit('business-intake-day', 'all', 300, '1 d', { strict: true })
   if (!perDay.success) {
+    // 'busy', not 'rate_limited': the per-IP message ("too many tries from this connection") would be false for this sender,
+    // and the form offers the email address instead, so a real lead still has a way in.
     console.warn('[business-intake] site-wide day cap reached')
-    return NextResponse.json({ error: 'rate_limited' }, { status: 429 })
+    return NextResponse.json({ error: 'busy' }, { status: 429 })
   }
 
   try {

@@ -59,7 +59,7 @@ export function validateIntake(b: IntakeInput): IntakeResult {
   if (typeof b.hp === 'string' && b.hp.trim() !== '') return { ok: 'drop' }
   // ⚠️ TOO FAST IS ASKED AGAIN, NEVER DROPPED (gate review, 2026-12-09): a person who pastes, autofills and clicks can beat the
   // timer, and a silent drop told them their shop was queued. The form says so and the second send passes (the timer counts
-  // from page load).
+  // from when the form became interactive, so a resend is always later than the first).
   if (typeof b.ms === 'number' && b.ms < INTAKE_MIN_FILL_MS) return { ok: false, error: 'too_fast' }
   const website = normaliseWebsite(b.website)
   if (!website) return { ok: false, error: 'website' }
