@@ -31,7 +31,7 @@ export type GuideEntry = {
 
 export const GUIDES: readonly GuideEntry[] = [
   // <generated-guides>
-  { slug: 'international-driving-permit-vietnam', lang: 'en', published: '2026-11-05', updated: '2026-12-03', released: '2026-11-05', reviewed: '2026-12-03', reviewedDigest: 'c282d821a8b7934a', pair: 'bang-lai-xe-quoc-te-lai-xe-o-viet-nam' },
+  { slug: 'international-driving-permit-vietnam', lang: 'en', published: '2026-11-05', updated: '2026-12-08', released: '2026-11-05', reviewed: '2026-12-08', reviewedDigest: '851d9cde5d5de35e', pair: 'bang-lai-xe-quoc-te-lai-xe-o-viet-nam' },
   { slug: 'thue-xe-dien-vinfast-tphcm', lang: 'vi', published: '2026-11-05', updated: '2026-12-03', released: '2026-11-05', reviewed: '2026-12-03', reviewedDigest: '62396f675352ea01', pair: 'vinfast-electric-scooter-and-car-rental-ho-chi-minh-city' },
   { slug: 'thue-xe-may-sai-gon-kinh-nghiem', lang: 'vi', published: '2026-11-06', updated: '2026-12-04', released: '2026-11-06', reviewed: '2026-12-04', reviewedDigest: 'c102ad1a3b54e6aa', pair: 'renting-a-motorbike-in-ho-chi-minh-city' },
   { slug: 'renting-a-motorbike-in-vietnam', lang: 'en', published: '2026-11-09', updated: '2026-12-07', released: '2026-11-09', reviewed: '2026-12-07', reviewedDigest: 'ad8559455f641914', pair: 'kinh-nghiem-thue-xe-may-viet-nam' },
@@ -44,7 +44,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'bang-lai-xe-quoc-te-lai-xe-o-viet-nam', lang: 'vi', published: '2026-11-13', updated: '2026-12-03', released: '2026-11-13', reviewed: '2026-12-03', reviewedDigest: 'cfccb73420ba7275', pair: 'international-driving-permit-vietnam' },
   { slug: 'thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm', lang: 'vi', published: '2026-11-17', updated: '2026-11-18', released: '2026-11-17', reviewed: '2026-11-18', reviewedDigest: '68e1a40dcb3ad2f1', pair: 'car-rental-with-driver-ho-chi-minh-city' },
   { slug: 'car-rental-with-driver-ho-chi-minh-city', lang: 'en', published: '2026-11-17', updated: '2026-11-29', released: '2026-11-17', reviewed: '2026-11-29', reviewedDigest: '972a0765dea505cb', pair: 'thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm' },
-  { slug: 'renting-a-motorbike-in-ho-chi-minh-city', lang: 'en', published: '2026-11-18', updated: '2026-12-04', released: '2026-11-18', reviewed: '2026-12-04', reviewedDigest: '1299271d69a622c7', pair: 'thue-xe-may-sai-gon-kinh-nghiem' },
+  { slug: 'renting-a-motorbike-in-ho-chi-minh-city', lang: 'en', published: '2026-11-18', updated: '2026-12-08', released: '2026-11-18', reviewed: '2026-12-08', reviewedDigest: '16019d7336517b27', pair: 'thue-xe-may-sai-gon-kinh-nghiem' },
   { slug: 'hieu-truong-phai-biet-tieng-anh-thong-tu-94', lang: 'vi', published: '2026-11-18', updated: '2026-12-03', released: '2026-11-18', reviewed: '2026-12-03', reviewedDigest: 'f6accf755460944b', pair: 'vietnam-school-leaders-english-requirements' },
   { slug: 'saigonmoving', lang: 'en', published: '2026-11-18', updated: '2026-12-07', released: '2026-11-18', reviewed: '2026-12-07', reviewedDigest: '8e9999149bb81dd8', pair: 'dich-vu-chuyen-nha-tron-goi-tphcm' },
   { slug: 'tuyen-giao-vien-nuoc-ngoai', lang: 'vi', published: '2026-11-18', updated: '2026-12-06', released: '2026-11-18', reviewed: '2026-12-06', reviewedDigest: 'c0c86aa9ac6ddca7', pair: 'hiring-foreign-teachers-work-permit-costs-vietnam' },
@@ -73,7 +73,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'mua-iphone-chinh-hang-o-dau-uy-tin', lang: 'vi', published: '2026-11-22', reviewed: '2026-11-22', reviewedDigest: '8863fa9b3cb4c266', pair: 'buy-iphone-in-vietnam' },
   { slug: 'mua-sofa-cu-tphcm', lang: 'vi', published: '2026-11-22', updated: '2026-12-04', released: '2026-11-22', reviewed: '2026-12-04', reviewedDigest: '21dca20963ef7701', pair: 'used-sofa' },
   { slug: 'used-sofa', lang: 'en', published: '2026-11-22', updated: '2026-12-04', released: '2026-11-22', reviewed: '2026-12-04', reviewedDigest: '5307f8d9211f3713', pair: 'mua-sofa-cu-tphcm' },
-  { slug: 'ho-chi-minh-city-districts', lang: 'en', published: '2026-11-23', updated: '2026-12-04', released: '2026-11-23', reviewed: '2026-12-04', reviewedDigest: 'ed298e331b440b90', pair: 'cac-quan-tphcm-nen-thue-nha-o-dau' },
+  { slug: 'ho-chi-minh-city-districts', lang: 'en', published: '2026-11-23', updated: '2026-12-08', released: '2026-11-23', reviewed: '2026-12-08', reviewedDigest: '3c86af1ce64f4b8e', pair: 'cac-quan-tphcm-nen-thue-nha-o-dau' },
   { slug: 'cac-quan-tphcm-nen-thue-nha-o-dau', lang: 'vi', published: '2026-11-23', updated: '2026-12-04', released: '2026-11-23', reviewed: '2026-12-04', reviewedDigest: '1de1dd0f2ac2f0cc', pair: 'ho-chi-minh-city-districts' },
   { slug: '42-inch-tv-dimensions', lang: 'en', published: '2026-11-23', updated: '2026-12-04', released: '2026-11-23', reviewed: '2026-12-04', reviewedDigest: '921f83494dfb7104', pair: 'kich-thuoc-tivi-42-inch' },
   { slug: 'what-is-a-lease', lang: 'en', published: '2026-11-23', updated: '2026-12-04', released: '2026-11-23', reviewed: '2026-12-04', reviewedDigest: 'ecbbffcf093e7970', pair: 'hop-dong-thue-la-gi-ben-cho-thue-ben-thue' },

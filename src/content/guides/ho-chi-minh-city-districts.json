@@ -1,18 +1,59 @@
 {
   "slug": "ho-chi-minh-city-districts",
-  "title": "HCMC districts: old names, new wards since 2025 and rents",
-  "description": "The old HCMC district names, the new wards behind them since July 2025, how the city map fits together and what apartments in each area were listed at.",
+  "title": "How many districts in HCMC? The 22 old names and new wards",
+  "description": "Before July 2025 HCMC had 22 districts: 16 urban, 5 rural and Thu Duc City. Now 168 ward-level units replace them. District 1 vs 2, the map and rents.",
   "h1": "Ho Chi Minh City districts: what the old names mean now, and where to stay or rent",
   "eyebrow": "Living in Saigon",
-  "intro": "Ho Chi Minh City has officially had no districts since 1 July 2025, when 168 wards, communes and a special zone replaced them, but listings and locals still use the old names such as District 1 and Thu Duc. This guide explains what each old district name covers today, how the areas fit on a map, and what each part of the city is like to rent in, with asking rents from the eno.vn Rent Index dated 23 November 2026.",
+  "intro": "Before 1 July 2025 Ho Chi Minh City had 22 district-level units: 16 urban districts, 5 rural districts and Thu Duc City. Since then 168 wards, communes and one special zone have replaced them. Listings and locals still use the old names, such as District 1 and Thu Duc. This guide explains what each old name covers today, how the areas fit on a map and what each part of the city is like to rent in, with asking rents from the eno.vn Rent Index snapshot of 8 December 2026.",
   "keyPoints": [
+    "From 2021 until mid-2025 Ho Chi Minh City had **22 districts**: 16 urban districts (quận), 5 rural districts (huyện) and Thu Duc City, according to [VnExpress](https://vnexpress.net/7-lan-tach-nhap-dia-gioi-o-tp-hcm-4232566.html).",
     "Since **1 July 2025** Ho Chi Minh City has two tiers of local government, the city and **168 wards, communes and one special zone**. Districts no longer exist officially, but listings still use the old district names.",
     "Your lease and any official form use the **new ward name**. Thao Dien, for example, is now part of An Khanh ward, and most of District 1 is now Saigon, Ben Thanh, Tan Dinh and Cau Ong Lanh wards.",
-    "On **23 November 2026** the eno.vn Rent Index put the median apartment asking rent at {{vnd:11000000}} in District 1, {{vnd:8000000}} in District 3, {{vnd:14000000}} in District 7 and {{vnd:4900000}} in Go Vap.",
-    "\"Mon district\" is **Hoc Mon**, a former rural district on the north-west edge of the city. Its area is now split into communes, and apartment asking rents there were among the lowest in the index on 23 November 2026.",
+    "On **8 December 2026** the [eno.vn Rent Index](/hcmc-rent-index) put the median apartment asking rent at {{vnd:31000000}} in District 1, {{vnd:33500000}} in District 2, {{vnd:8200000}} in District 3, {{vnd:7200000}} in District 7 and {{vnd:4400000}} in Go Vap.",
+    "\"Mon district\" is **Hoc Mon**, a former rural district on the north-west edge of the city. Its area is now split into communes. On 8 December 2026 the eno.vn Rent Index had too few apartment listings there to give a median.",
     "Since the 2025 merger the city also covers the former **Binh Duong and Ba Ria-Vung Tau** provinces, so an address saying \"Ho Chi Minh City\" can be a long way from the centre."
   ],
   "sections": [
+    {
+      "id": "how-many-districts-in-ho-chi-minh-city",
+      "title": "How many districts are in Ho Chi Minh City?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ho Chi Minh City had 22 district-level units before 1 July 2025, and officially it has none now. According to [VnExpress](https://vnexpress.net/7-lan-tach-nhap-dia-gioi-o-tp-hcm-4232566.html), from 1 January 2021 the city had one city (Thu Duc), 16 urban districts and 5 rural districts. [Vietnam Tourism's district map](https://www.vietnamtourism.com/vi/ban-do/cac-quan-huyen-thanh-pho-ho-chi-minh) shows the same 22 units for the period from 2021 to mid-2025."
+        },
+        {
+          "type": "p",
+          "text": "On 1 July 2025 that whole level was abolished. The enlarged city is now divided into 168 wards, communes and one special zone, which the next section explains. The 22 old names are still the ones you will see in listings and on most maps."
+        },
+        {
+          "type": "table",
+          "caption": "The 22 district-level units of Ho Chi Minh City from 2021 to 30 June 2025 (VnExpress; Vietnam Tourism)",
+          "headers": [
+            "Type",
+            "Number",
+            "Names"
+          ],
+          "rows": [
+            [
+              "Urban districts (quận)",
+              "16",
+              "Districts 1, 3, 4, 5, 6, 7, 8, 10, 11 and 12, Binh Thanh, Binh Tan, Go Vap, Phu Nhuan, Tan Binh, Tan Phu"
+            ],
+            [
+              "City (thành phố)",
+              "1",
+              "Thu Duc City, formed in 2021 from Districts 2 and 9 and Thu Duc district"
+            ],
+            [
+              "Rural districts (huyện)",
+              "5",
+              "Binh Chanh, Can Gio, Cu Chi, Hoc Mon, Nha Be"
+            ]
+          ]
+        }
+      ]
+    },
     {
       "id": "why-listings-use-old-district-names",
       "title": "Why does a rental listing name a district that no longer exists?",
@@ -23,7 +64,7 @@
         },
         {
           "type": "p",
-          "text": "The change came from two decisions. [Resolution 202/2025/QH15](https://english.luatvietnam.vn/co-cau-to-chuc/resolution-202-2025-qh15-reorganization-of-provincial-level-administrative-divisions-402728-d1.html) of the National Assembly merged Ho Chi Minh City with Binh Duong and Ba Ria-Vung Tau provinces. According to that resolution, the merged city covers 6,772.59 km² and had a population of 14,002,598. Then [Resolution 1685/NQ-UBTVQH15](https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html) of the National Assembly Standing Committee, adopted on 16 June 2025, redrew the city into 168 units: 113 wards (phường), 54 communes (xã) and one special zone (đặc khu, Con Dao). Both took effect from 1 July 2025."
+          "text": "The change came from two decisions. [Resolution 202/2025/QH15](https://english.luatvietnam.vn/co-cau-to-chuc/resolution-202-2025-qh15-reorganization-of-provincial-level-administrative-divisions-402728-d1.html) of the National Assembly merged Ho Chi Minh City with Binh Duong and Ba Ria-Vung Tau provinces. According to that resolution, the merged city covers 6,772.59 km² and had a population of 14,002,598. Then [Resolution 1685/NQ-UBTVQH15](https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html) of the National Assembly Standing Committee, adopted on 16 June 2025, redrew the city into 168 units: 113 wards (phường), 54 communes (xã) and one special zone (đặc khu, Con Dao). The new local governments began work on 1 July 2025."
         },
         {
           "type": "callout",
@@ -57,8 +98,16 @@
           ]
         },
         {
+          "type": "h3",
+          "text": "What district am I in right now?"
+        },
+        {
           "type": "p",
-          "text": "[Metro Line 1](https://www.jica.go.jp/english/information/press/2024/20241225_21.html) is the one fixed line on the map worth knowing. According to JICA, which co-financed the line, it began commercial operation on 22 December 2024. It runs 19.7 km with 14 stations, from Ben Thanh in the city centre to Suoi Tien in the north-east. If you will commute east, a home near that line makes a real difference. The [getting around guide](/teach-in-vietnam/getting-around-ho-chi-minh-city) covers the rest of the city's transport."
+          "text": "Open Google Maps on your phone, tap your blue location dot and read the address: it usually shows the old district name, such as \"Quận 1\" or \"Bình Thạnh\". Street signs and shop signs often show it too. A recent official address shows the new ward instead, so if you see a ward name you do not recognise, look it up in the table below or ask a local which old district it is."
+        },
+        {
+          "type": "p",
+          "text": "[Metro Line 1](https://www.jica.go.jp/english/information/press/2024/20241225_21.html) is the one fixed line on the map worth knowing. According to JICA, which co-financed the line, it began commercial operation on 22 December 2024. It runs 19.7 km with 14 stations, from Ben Thanh in the city centre to Suoi Tien in the north-east. If you will commute east, a home near that line makes a real difference. For everything else, most newcomers use ride-hailing or a scooter: see [motorbike rental in Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city), and the [getting around guide](/teach-in-vietnam/getting-around-ho-chi-minh-city) for the rest of the city's transport."
         },
         {
           "type": "table",
@@ -114,15 +163,65 @@
       "blocks": [
         {
           "type": "p",
-          "text": "District 1 and District 3 are the easiest places to start: everything is close, and Ben Thanh station is at the start of Metro Line 1. You pay for that. On 23 November 2026 the eno.vn Rent Index put the median apartment asking rent at {{vnd:11000000}} in District 1 and {{vnd:8000000}} in District 3, against a citywide apartment median of {{vnd:4600000}}."
+          "text": "District 1 and District 3 are the easiest places to start: everything is close, and Ben Thanh station is at the start of Metro Line 1. You pay for that, especially in District 1. On 8 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) put the median apartment asking rent at {{vnd:31000000}} in District 1 and {{vnd:8200000}} in District 3, against a citywide apartment median of {{vnd:5500000}}."
         },
         {
           "type": "p",
-          "text": "District 1 is now four wards: Sài Gòn, Bến Thành, Tân Định and Cầu Ông Lãnh. It suits a first month, or anyone whose work and social life are in the centre. District 3 sits right beside it to the west and north, with Bàn Cờ, Xuân Hòa and Nhiêu Lộc wards. It is still central, usually a little quieter and, going by the index, a step cheaper."
+          "text": "District 1 is now four wards: Sài Gòn, Bến Thành, Tân Định and Cầu Ông Lãnh. It suits a first month, or anyone whose work and social life are in the centre. District 3 sits right beside it to the west and north, with Bàn Cờ, Xuân Hòa and Nhiêu Lộc wards. It is still central, usually a little quieter and, going by the index on 8 December 2026, much cheaper."
         },
         {
           "type": "p",
-          "text": "Browse homes by the old names: [District 1 rentals](/c/rentals/d1) and [District 3 rentals](/c/rentals/d3)."
+          "text": "Browse homes by the old names: [District 1 rentals](/c/rentals/d1) and [District 3 rentals](/c/rentals/d3). For more on the centre, see the [District 1 guide](/guides/district-1-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "district-1-vs-district-2",
+      "title": "District 1 vs District 2: which should I live in?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Choose District 1 if you want the city centre on your doorstep, and District 2 (Thao Dien and An Phu, now part of Thu Duc) if you want newer apartment blocks across the river with a metro link back to the centre. On 8 December 2026 the two areas had similar median apartment asking rents in the [eno.vn Rent Index](/hcmc-rent-index), so the choice is mostly about location and daily routine."
+        },
+        {
+          "type": "table",
+          "caption": "District 1 and District 2 compared. Rents: eno.vn Rent Index snapshot of 8 December 2026. Stations: Tuoi Tre News station list",
+          "headers": [
+            "What you get",
+            "District 1",
+            "District 2 (Thao Dien, An Phu)"
+          ],
+          "rows": [
+            [
+              "Median apartment asking rent",
+              "{{vnd:31000000}}",
+              "{{vnd:33500000}} (Thu Duc City, all listings: {{vnd:27100000}})"
+            ],
+            [
+              "Where it is",
+              "City centre, west bank of the Saigon River",
+              "East bank, across the river from District 1"
+            ],
+            [
+              "Metro Line 1",
+              "Ben Thanh and Opera House stations",
+              "Thao Dien and An Phu stations, the 6th and 7th stops from Ben Thanh"
+            ],
+            [
+              "New ward names",
+              "Sài Gòn, Bến Thành, Tân Định, Cầu Ông Lãnh",
+              "Mainly An Khánh, also Bình Trưng"
+            ],
+            [
+              "Character",
+              "The old centre: offices, markets, older buildings, everything a short ride away",
+              "Mostly newer areas with apartment blocks, a bridge or a metro ride from the centre"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The metro makes the trip predictable. According to the [Vietnam Government Portal](https://en.baochinhphu.vn/first-metro-line-starts-operation-in-ho-chi-minh-city-111241223160018449.htm), as of December 2024, the whole line from Ben Thanh to Suoi Tien takes about 30 minutes. [Tuoi Tre News](https://news.tuoitre.vn/a-quick-glimpse-at-ho-chi-minh-city-metro-stations-10379629.htm) lists Thao Dien and An Phu as elevated stations on that line. By road, the time depends on the bridge and the hour, so test the trip at rush hour by scooter or ride-hailing before you sign. [Motorbike rental in Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city) shows what a bike costs by the day or the month."
         }
       ]
     },
@@ -148,11 +247,11 @@
         },
         {
           "type": "p",
-          "text": "District 7 is now four wards: Tân Mỹ, Tân Hưng, Tân Thuận and Phú Thuận. Phu My Hung, the planned area that most listings mean, falls mainly in Tân Mỹ and Phú Thuận, which were formed from the old Phú Mỹ and Tân Phú wards. Browse [District 7 rentals](/c/rentals/d7)."
+          "text": "District 7 is now four wards: Tân Mỹ, Tân Hưng, Tân Thuận and Phú Thuận. Phu My Hung, the planned area that most listings mean, falls mainly in Tân Mỹ and Phú Thuận, which were formed from the old Phú Mỹ and Tân Phú wards. Browse [District 7 rentals](/c/rentals/d7), or read the [District 7 guide](/guides/district-7-ho-chi-minh-city)."
         },
         {
           "type": "table",
-          "caption": "Median apartment asking rent a month, eastern and southern areas, eno.vn Rent Index snapshot of 23 November 2026",
+          "caption": "Median apartment asking rent a month, eastern and southern areas, eno.vn Rent Index snapshot of 8 December 2026",
           "headers": [
             "Area in listings",
             "Median apartment asking rent"
@@ -160,11 +259,11 @@
           "rows": [
             [
               "District 2 (Thu Duc)",
-              "{{vnd:34800000}}"
+              "{{vnd:33500000}}"
             ],
             [
               "District 7 (Phu My Hung)",
-              "{{vnd:14000000}}"
+              "{{vnd:7200000}}"
             ],
             [
               "District 9 (Thu Duc)",
@@ -172,7 +271,7 @@
             ],
             [
               "Thu Duc City, all listings",
-              "{{vnd:8000000}}"
+              "{{vnd:27100000}}"
             ]
           ]
         },
@@ -180,7 +279,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "Read a median for what it is",
-          "text": "On 23 November 2026 the District 2 median was far above District 1's. That reflects which homes happened to be listed with that tag, not a rule that Thao Dien costs three times the centre. The index uses asking prices, not signed leases, and its page says negotiated rents are often lower. Compare homes of the same size and type, not district averages."
+          "text": "On 8 December 2026 the District 2 median was above District 1's, and District 7's was below District 3's. That reflects which homes happened to be listed with each tag, not a fixed price order between areas. The index uses asking prices, not signed leases, and its page says negotiated rents are often lower. Compare homes of the same size and type, not district averages."
         }
       ]
     },
@@ -194,7 +293,7 @@
         },
         {
           "type": "table",
-          "caption": "Median apartment asking rent a month, inner districts, eno.vn Rent Index snapshot of 23 November 2026",
+          "caption": "Median apartment asking rent a month, inner districts, eno.vn Rent Index snapshot of 8 December 2026",
           "headers": [
             "Area in listings",
             "Position",
@@ -204,47 +303,47 @@
             [
               "[Binh Thanh](/c/rentals/binh-thanh)",
               "North-east of District 1, on the river",
-              "{{vnd:6300000}}"
+              "{{vnd:6000000}}"
             ],
             [
               "[Phu Nhuan](/c/rentals/phu-nhuan)",
               "Between District 3 and the airport",
-              "{{vnd:5500000}}"
+              "{{vnd:7200000}}"
             ],
             [
               "[Tan Binh](/c/rentals/tan-binh)",
               "Around Tan Son Nhat airport",
-              "{{vnd:6000000}}"
+              "{{vnd:5600000}}"
             ],
             [
               "[Go Vap](/c/rentals/go-vap)",
               "North of Phu Nhuan and Tan Binh",
-              "{{vnd:4900000}}"
+              "{{vnd:4400000}}"
             ],
             [
               "[District 10](/c/rentals/d10)",
               "West of District 3",
-              "{{vnd:7200000}}"
+              "{{vnd:6500000}}"
             ],
             [
               "[District 5](/c/rentals/d5)",
               "West, the Cho Lon area",
-              "{{vnd:6500000}}"
+              "{{vnd:8000000}}"
             ],
             [
               "[District 4](/c/rentals/d4)",
               "South of District 1, across the canal",
-              "{{vnd:20200000}}"
+              "{{vnd:21900000}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "District 4's median on 23 November 2026 was above District 1's. As with District 2, that is the mix of listings talking: apartment towers on the District 1 side of the canal pull the median up. District 5 is now Chợ Quán, An Đông and Chợ Lớn wards. District 4 is Vĩnh Hội, Khánh Hội and Xóm Chiếu."
+          "text": "District 4's median on 8 December 2026 was far above its neighbours'. As with District 2, that is the mix of listings talking: apartment towers on the District 1 side of the canal pull the median up. District 5 is now Chợ Quán, An Đông and Chợ Lớn wards. District 4 is Vĩnh Hội, Khánh Hội and Xóm Chiếu."
         },
         {
           "type": "p",
-          "text": "For how these areas compare for a working day, see [where to live in Ho Chi Minh City](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher). For a whole monthly budget, see the [cost of living guide](/teach-in-vietnam/cost-of-living-in-ho-chi-minh-city-for-teachers)."
+          "text": "Districts 8 and 12 have their own guides: [apartments in District 8](/guides/apartment-for-rent-district-8-ho-chi-minh-city) and [apartments in District 12](/guides/apartment-for-rent-district-12-ho-chi-minh-city). For how these areas compare for a working day, see [where to live in Ho Chi Minh City](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher). For a whole monthly budget, see the [cost of living guide](/teach-in-vietnam/cost-of-living-in-ho-chi-minh-city-for-teachers)."
         }
       ]
     },
@@ -254,14 +353,14 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hoc Mon, the \"mon district\" people search for, is one of the former rural districts on the city's north-western edge. Cu Chi lies beyond it, Binh Chanh is to the south-west and Can Gio is on the coast to the south-east. Since 1 July 2025 these areas are mostly communes (xã) rather than wards. They are cheaper to rent in but far from the centre, which suits you only if your work is out there too."
+          "text": "Hoc Mon, the \"mon district\" people search for, is one of the former rural districts on the city's north-western edge. Cu Chi lies beyond it, Binh Chanh is to the south-west and Can Gio is on the coast to the south-east. Since 1 July 2025 these areas are mostly communes (xã) rather than wards. They are far from the centre, and few of their apartments were listed on eno.vn on 8 December 2026, so living there suits you mainly if your work is out there too."
         },
         {
           "type": "ul",
           "items": [
-            "**Hoc Mon:** now communes including Hóc Môn, Bà Điểm and Xuân Thới Sơn. Median apartment asking rent {{vnd:3400000}} on 23 November 2026, according to the eno.vn Rent Index. [Hoc Mon rentals](/c/rentals/hoc-mon).",
-            "**Binh Chanh:** now communes including Bình Chánh, Hưng Long and Bình Hưng. Median apartment asking rent {{vnd:3900000}} on 23 November 2026. [Binh Chanh rentals](/c/rentals/binh-chanh).",
-            "**Nha Be:** south of District 7. Median apartment asking rent {{vnd:3600000}} on 23 November 2026. [Nha Be rentals](/c/rentals/nha-be).",
+            "**Hoc Mon:** now communes including Hóc Môn, Bà Điểm and Xuân Thới Sơn. On 8 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) had 2 apartment listings there, below its 10-listing minimum for a median. [Hoc Mon rentals](/c/rentals/hoc-mon).",
+            "**Binh Chanh:** now communes including Bình Chánh, Hưng Long and Bình Hưng. On 8 December 2026 the index had 7 apartment listings there, also below the minimum. [Binh Chanh rentals](/c/rentals/binh-chanh).",
+            "**Nha Be:** south of District 7. Median apartment asking rent {{vnd:6200000}} on 8 December 2026. [Nha Be rentals](/c/rentals/nha-be).",
             "**Cu Chi:** now seven communes, including Củ Chi, Tân An Hội and An Nhơn Tây. Too few listings for an index figure.",
             "**Can Gio:** coastal communes including Cần Giờ, and Thạnh An island, which Resolution 1685 left unchanged. Too few listings for an index figure."
           ]
@@ -286,7 +385,7 @@
           "items": [
             {
               "title": "Fix your anchor point",
-              "text": "Find your workplace or school on a map and note how far it is from each candidate area at rush hour. Ask whether the trip runs along Metro Line 1."
+              "text": "Find your workplace or school on a map and note how far it is from each candidate area at rush hour. Ask whether the trip runs along Metro Line 1, or whether you will need a scooter: see [motorbike rental](/motorbike-rental-ho-chi-minh-city)."
             },
             {
               "title": "Pick two or three old district names",
@@ -330,16 +429,20 @@
   ],
   "faqs": [
     {
+      "q": "How many districts are in Ho Chi Minh City?",
+      "a": "Ho Chi Minh City had 22 district-level units from 2021 until 1 July 2025: 16 urban districts, 5 rural districts and Thu Duc City, according to VnExpress. Since 1 July 2025 Ho Chi Minh City officially has no districts. The city is divided into 168 units: 113 wards, 54 communes and the Con Dao special zone, under Resolution 1685/NQ-UBTVQH15. Rental listings and maps still use the old district names."
+    },
+    {
       "q": "What is Hoc Mon district in Ho Chi Minh City?",
-      "a": "Hoc Mon is a former rural district on the north-western edge of Ho Chi Minh City, between the inner districts and Cu Chi. Since 1 July 2025 Hoc Mon has had no district government. Its area is split into communes, including Hóc Môn, Bà Điểm and Xuân Thới Sơn. Rental listings still say \"Hoc Mon\", and apartment asking rents there were among the lowest in the eno.vn Rent Index snapshot of 23 November 2026."
+      "a": "Hoc Mon is a former rural district on the north-western edge of Ho Chi Minh City, between the inner districts and Cu Chi. Since 1 July 2025 Hoc Mon has had no district government. Its area is split into communes, including Hóc Môn, Bà Điểm and Xuân Thới Sơn. Rental listings still say Hoc Mon. On 8 December 2026 the eno.vn Rent Index had too few Hoc Mon apartment listings to give a median rent."
     },
     {
-      "q": "How many districts are in Ho Chi Minh City now?",
-      "a": "Ho Chi Minh City officially has no districts. Since 1 July 2025 the city has been divided into 168 units: 113 wards, 54 communes and the Con Dao special zone, under Resolution 1685/NQ-UBTVQH15. People, rental listings and maps still use the old district names, such as District 1, Binh Thanh and Thu Duc, so you will need both the old and the new names."
+      "q": "I'm new in Saigon and keep hearing district names. How do I find out what district I am in?",
+      "a": "To find out what district you are in within Ho Chi Minh City, open Google Maps, tap your location dot and read the address. Google Maps usually shows the old district name, such as Quận 1 or Bình Thạnh. Since 1 July 2025 official addresses use new ward names instead, so if an address shows an unfamiliar ward, ask a local or check which old district that ward came from."
     },
     {
-      "q": "Which district in Ho Chi Minh City is best for foreigners to live in?",
-      "a": "No single district in Ho Chi Minh City is best for foreigners. Newcomers often start in District 1 or District 3 for central access, in Thao Dien (old District 2) or District 7 (Phu My Hung) for newer apartment blocks, or in Binh Thanh, Phu Nhuan and Go Vap for lower rents. The right choice depends mostly on your daily commute."
+      "q": "I'm moving to Ho Chi Minh City for work. Which district is best for foreigners to live in?",
+      "a": "No single district in Ho Chi Minh City is best for foreigners. Newcomers often start in District 1 or District 3 for central access, in Thao Dien (old District 2) or District 7 (Phu My Hung) for newer apartment blocks, or in Binh Thanh, Phu Nhuan and Go Vap for lower rents. The right choice depends mostly on your daily commute and whether Metro Line 1 serves it."
     },
     {
       "q": "Where can I find a Ho Chi Minh City district map?",
@@ -370,6 +473,16 @@
       "url": "https://english.luatvietnam.vn/co-cau-to-chuc/resolution-202-2025-qh15-reorganization-of-provincial-level-administrative-divisions-402728-d1.html"
     },
     {
+      "title": "7 lần tách nhập địa giới ở TP HCM",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/7-lan-tach-nhap-dia-gioi-o-tp-hcm-4232566.html"
+    },
+    {
+      "title": "Bản đồ quận huyện TP. Hồ Chí Minh: 22 quận huyện cũ",
+      "publisher": "Vietnam Tourism (vietnamtourism.com)",
+      "url": "https://www.vietnamtourism.com/vi/ban-do/cac-quan-huyen-thanh-pho-ho-chi-minh"
+    },
+    {
       "title": "First metro line starts operation in Ho Chi Minh City",
       "publisher": "Vietnam Government Portal",
       "url": "https://en.baochinhphu.vn/first-metro-line-starts-operation-in-ho-chi-minh-city-111241223160018449.htm"
@@ -378,6 +491,11 @@
       "title": "Inauguration of Vietnam's First Underground Urban Metro Line in Ho Chi Minh City",
       "publisher": "Japan International Cooperation Agency (JICA)",
       "url": "https://www.jica.go.jp/english/information/press/2024/20241225_21.html"
+    },
+    {
+      "title": "A quick glimpse at Ho Chi Minh City metro stations",
+      "publisher": "Tuoi Tre News",
+      "url": "https://news.tuoitre.vn/a-quick-glimpse-at-ho-chi-minh-city-metro-stations-10379629.htm"
     },
     {
       "title": "HCMC Rent Index",
@@ -392,7 +510,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-11-24",
+  "lastChecked": "2026-12-08",
   "images": {
     "hero": {
       "id": "a7b2beaf582dc0b5e23fb915db91ef1e57fca1e84b89a290ee98727539fa7739",
@@ -406,7 +524,7 @@
         "id": "4ca260699275d7cd513d3282396b09593109bebc01a0324a7330b7197b12d13e",
         "w": 1448,
         "h": 1086,
-        "after": "ho-chi-minh-district-map",
+        "after": "why-listings-use-old-district-names",
         "alt": "An abstract city diagram shows clusters of buildings linked by paths and bridges across a curving river.",
         "caption": "A conceptual view of neighborhoods, rivers and connections."
       }

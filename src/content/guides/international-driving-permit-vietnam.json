@@ -1,13 +1,14 @@
 {
   "slug": "international-driving-permit-vietnam",
-  "title": "IDP Vietnam: is your international driving permit valid?",
-  "description": "Vietnam accepts only 1968-convention permits. See which countries qualify, what it means for motorbikes, cars and insurance, and how to convert a licence.",
+  "title": "International Driving Permit & Licence in Vietnam (2026)",
+  "description": "Is your IDP valid in Vietnam? Only 1968-convention permits count. Country list, India and US answers, IDP costs, insurance and licence conversion.",
   "h1": "International driving permit in Vietnam: is yours valid?",
   "eyebrow": "Driving in Vietnam",
-  "intro": "Your international driving permit is valid in Vietnam only if a country that is party to the 1968 Vienna Convention issued it, and only when carried with your home licence for the same class of vehicle. A permit from a non-party such as the US, Canada or Australia does not count, so you risk being treated as unlicensed and your insurer may refuse to pay. A domestic licence from an ASEAN member may work: ask the traffic police. A permit suits a short stay; people living here should exchange their licence.",
+  "intro": "Your IDP (international driving permit, often called an international driving licence) is valid in Vietnam only if a country party to the 1968 Vienna Convention issued it and you carry your home licence for the same vehicle class. A permit from a non-party such as the US, Canada, Australia or India does not count, and your insurer may refuse to pay. An ASEAN domestic licence may work: ask the traffic police. People living here should exchange their licence.",
   "keyPoints": [
     "Vietnam recognises permits from **1968 Vienna Convention** countries. The UK, France, Germany, South Africa and the Philippines are parties; the US, Canada, Australia, New Zealand, Japan, India and Ireland are not. A domestic licence from an ASEAN member may work without a permit under a 1985 regional agreement, but we could not open the agreement itself, so ask the traffic police before relying on it.",
     "A valid permit still needs your home licence with it, and it only covers the classes on that licence. A car-only licence does not let you ride a motorbike.",
+    "An IDP costs £5.50 in the UK according to [GOV.UK](https://www.gov.uk/driving-abroad/international-driving-permit), US$20 from [AAA](https://www.aaa.com/vacation/idpf.html), C$32 from [CAA](https://www.caa.ca/idp) and Rs 1,000 in Delhi according to [Delhi's Transport Department](https://transport.delhi.gov.in/transport/international-driving-permit), all read on 8 December 2026. Of these, only the UK's 1968 permit counts in Vietnam.",
     "Riding a motorbike that needs a licence without a valid one costs {{vnd:2000000-4000000}} up to 125 cc and {{vnd:6000000-8000000}} above that. Driving a car without one costs {{vnd:18000000-20000000}}. For mopeds, see the moped question in the FAQs.",
     "Decree 67/2023/ND-CP lists having no valid licence as an exclusion from compulsory third-party cover, but it has since been amended and we could not read a consolidated version, so check your own certificate. Vietcetera reports that most travel and medical policies require a locally valid licence, and we did not review individual policies. Get your insurer's answer in writing.",
     "People who live, work or study here can apply to exchange a valid home licence for a Vietnamese one. Article 24 of Circular 108/2026 does not limit exchange to Convention countries, so a valid licence from elsewhere can qualify. Reporting on the fee schedule gives {{vnd:115000}}, but we could not open the schedule itself, so confirm the amount when you file. An international permit cannot be exchanged."
@@ -15,19 +16,19 @@
   "sections": [
     {
       "id": "which-permits-vietnam-recognises",
-      "title": "Which permits Vietnam recognises",
+      "title": "Which IDP is valid in Vietnam?",
       "blocks": [
         {
           "type": "p",
-          "text": "Vietnam [joined the 1968 Convention on Road Traffic on 20 August 2014](https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en). The [road traffic law, Article 57(8)](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57), defines an international permit as one issued by a competent authority of a Vienna Convention member. It lasts up to 3 years and cannot outlast the national licence behind it."
+          "text": "Vietnam recognises the 1968 international driving permit issued by a country that is party to the 1968 Vienna Convention, carried with your home licence. Vietnam [joined the 1968 Convention on Road Traffic on 20 August 2014](https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en). The [road traffic law, Article 57(8)](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57), defines an international permit as one issued by a competent authority of a Vienna Convention member. It lasts up to 3 years and cannot outlast the national licence behind it."
         },
         {
           "type": "p",
-          "text": "So the test is **who issued the permit and under which convention**, not what the booklet is called or where you bought it. The table shows the [UN treaty record](https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en) as read on 5 November 2026, when it listed 91 parties."
+          "text": "So the test is **who issued the permit and under which convention**, not what the booklet is called or where you bought it. The table shows the [UN treaty record](https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en) as read on 8 December 2026, when it listed 91 parties."
         },
         {
           "type": "table",
-          "caption": "Status of common licence countries under the 1968 Convention (UN Treaty Collection, read 5 November 2026)",
+          "caption": "Status of common licence countries under the 1968 Convention (UN Treaty Collection, read 8 December 2026)",
           "headers": [
             "Status",
             "Countries",
@@ -83,7 +84,83 @@
         },
         {
           "type": "p",
-          "text": "Viet Nam News reports that Vietnam joined the 1985 ASEAN agreement on domestic licences on 22 January 1997, and that members can use a domestic licence in other member countries without a permit. It names the Philippines, Singapore, Malaysia and Thailand among them. We could not open the agreement itself, so ask the traffic police before relying on it, particularly for the class you want to ride or drive."
+          "text": "Viet Nam News reports that Vietnam joined the 1985 ASEAN agreement on domestic licences on 22 January 1997, and that members can use a domestic licence in other member countries without a permit. We could not open the agreement itself, so ask the traffic police before relying on it, particularly for the class you want to ride or drive."
+        }
+      ]
+    },
+    {
+      "id": "india-us-and-other-countries",
+      "title": "Is an international driving licence from India valid in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No. India is not a party to the 1968 Vienna Convention on the [UN treaty record](https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en), read on 8 December 2026, so a permit from an Indian transport office is not recognised under the Convention in Vietnam. India is not an ASEAN member either, so the regional agreement above does not help."
+        },
+        {
+          "type": "p",
+          "text": "According to [Delhi's Transport Department](https://transport.delhi.gov.in/transport/international-driving-permit), read on 8 December 2026, an Indian permit is applied for on Form 4A with a copy of your licence, a medical certificate and photographs, and is valid for one year. That permit can be useful in countries that accept it, but not for riding or driving in Vietnam. If you live, work or study here, exchange your Indian licence instead, as set out in the conversion section below."
+        },
+        {
+          "type": "h3",
+          "text": "What about a US, Canadian or Australian permit?"
+        },
+        {
+          "type": "p",
+          "text": "These do not count either. [AAA](https://www.aaa.com/vacation/idpf.html), which issues US permits, says its permit is issued under the 1949 Geneva Convention, and only to holders of a valid US licence. [Vietcetera](https://vietcetera.com/en/why-many-foreigners-ride-illegally-in-vietnam-without-realizing-it) reports that 1949 Geneva permits have no legal effect in Vietnam."
+        },
+        {
+          "type": "p",
+          "text": "[CAA](https://www.caa.ca/idp) says it is the only body authorised to issue permits in Canada, and Canada is not a 1968 party on the UN record. Australia, New Zealand, Japan and Ireland are not parties either. A valid licence from any of these countries can still be considered for exchange if you live here."
+        }
+      ]
+    },
+    {
+      "id": "idp-cost",
+      "title": "What does an international driving permit cost?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "An IDP costs from £5.50 in the UK to C$32 in Canada, according to the issuers' own pages read on 8 December 2026. Only a 1968 permit from a Convention country is worth buying for Vietnam, so check the table before you pay."
+        },
+        {
+          "type": "table",
+          "caption": "IDP prices from official issuers and whether the permit counts in Vietnam (pages read 8 December 2026)",
+          "headers": [
+            "Country",
+            "Issuer and price",
+            "Valid in Vietnam?"
+          ],
+          "rows": [
+            [
+              "UK",
+              "£5.50 at certain shops with PayPoint, according to [GOV.UK](https://www.gov.uk/driving-abroad/international-driving-permit)",
+              "Yes, the 1968 version, with your UK licence"
+            ],
+            [
+              "US",
+              "US$20 permit fee from AAA, plus a US$10 photo fee and shipping for online applications, according to [AAA](https://www.aaa.com/vacation/idpf.html)",
+              "No: a 1949 permit from a non-party"
+            ],
+            [
+              "Canada",
+              "C$32 from CAA since 1 December 2025, varying by province, according to [CAA](https://www.caa.ca/idp)",
+              "No: Canada is not a 1968 party"
+            ],
+            [
+              "India",
+              "Rs 1,000 from zonal transport offices in Delhi, according to [Delhi's Transport Department](https://transport.delhi.gov.in/transport/international-driving-permit); we read Delhi's page only",
+              "No: India is not a 1968 party"
+            ],
+            [
+              "Australia",
+              "We could not open an official fee page today, so ask the issuer",
+              "No: Australia is not a 1968 party"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Fees elsewhere are set by each country's issuing body, so check its own page. A booklet bought online from a site that is not your country's issuer has [no legal standing](https://vietcetera.com/en/why-many-foreigners-ride-illegally-in-vietnam-without-realizing-it), whatever it costs."
         }
       ]
     },
@@ -97,7 +174,7 @@
         },
         {
           "type": "table",
-          "caption": "Your position by licence and vehicle (Law 36/2024/QH15 and Circular 108/2026/TT-BCA, read 5 November 2026)",
+          "caption": "Your position by licence and vehicle (Law 36/2024/QH15 and Circular 108/2026/TT-BCA, read 8 December 2026)",
           "headers": [
             "What you hold",
             "Motorbike",
@@ -153,7 +230,7 @@
         },
         {
           "type": "table",
-          "caption": "Fines for driving without a valid licence, on motorbikes that need a licence and on cars, Decree 168/2024/ND-CP, as of November 2026. For mopeds, see the moped question in the FAQs",
+          "caption": "Fines for driving without a valid licence, on motorbikes that need a licence and on cars, Decree 168/2024/ND-CP, as of December 2026. For mopeds, see the moped question in the FAQs",
           "headers": [
             "Vehicle",
             "Fine"
@@ -179,11 +256,11 @@
         },
         {
           "type": "p",
-          "text": "These bands come from [Article 18 of Decree 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm), read on 5 November 2026 on a Vietnamese government site: clauses 5, 7 and 9 for the licence fines and clause 2 for insurance. Clauses 5 and 7 name motorbikes, not mopeds, while clause 2 names both."
+          "text": "These bands come from [Article 18 of Decree 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm), read on 8 December 2026 on a Vietnamese government site: clauses 5, 7 and 9 for the licence fines and clause 2 for insurance. Clauses 5 and 7 name motorbikes, not mopeds, while clause 2 names both."
         },
         {
           "type": "p",
-          "text": "[Decree 238/2026/ND-CP](https://ketoananpha.vn/nghi-dinh-238-2026-nd-cp) amended Decree 168 from 15 August 2026. We read its text as reproduced by an accounting firm, because a [government page](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-so-238-2026-nd-cp-sua-doi-quy-dinh-xu-phat-vi-pham-giao-thong-duong-bo-tru-diem-phuc-hoi-diem-giay-phep-lai-xe-119260630142033452.htm) sets out only selected provisions, none of them on Article 18, and attaches a scan of the signed decree that we could not read as text. In Article 18 the decree changes only clause 4(a), on riders aged 16 to under 18, and one phrase in clause 3(c), so it did not change the no-licence fines."
+          "text": "[Decree 238/2026/ND-CP](https://ketoananpha.vn/nghi-dinh-238-2026-nd-cp) amended Decree 168 from 15 August 2026. We read its text as reproduced by an accounting firm, because a [government page](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-so-238-2026-nd-cp-sua-doi-quy-dinh-xu-phat-vi-pham-giao-thong-duong-bo-tru-diem-phuc-hoi-diem-giay-phep-lai-xe-119260630142033452.htm) sets out only selected provisions, none of them on Article 18, and attaches a scan of the signed decree that we could not read as text. In Article 18 the decree changes clause 4(a), on riders aged 16 to under 18, and not the no-licence fines."
         },
         {
           "type": "p",
@@ -273,7 +350,7 @@
         },
         {
           "type": "p",
-          "text": "This is the good news for non-Convention licences: the article does not limit exchange to Convention countries, so a valid US or Australian licence can qualify even though the permit from those countries does not. You convert the **home licence**. Article 24 excludes international permits, temporary licences, expired or altered licences, and licences not issued by a competent authority."
+          "text": "This is the good news for non-Convention licences: the article does not limit exchange to Convention countries, so a valid US, Indian or Australian licence can qualify even though the permit from those countries does not. You convert the **home licence**. Article 24 excludes international permits, temporary licences, expired or altered licences, and licences not issued by a competent authority."
         },
         {
           "type": "steps",
@@ -315,12 +392,20 @@
   ],
   "faqs": [
     {
-      "q": "Is an IDP from AAA or another US motoring club valid in Vietnam?",
-      "a": "No. The US is not a party to the 1968 Convention on the UN record, and Vietnamese law recognises permits issued by Convention members. A valid US licence can still be considered for exchange if you live, work or study here."
+      "q": "I'm American and got an IDP from AAA. Is it valid in Vietnam?",
+      "a": "No. An AAA international driving permit is issued under the 1949 Geneva Convention, according to AAA, and the US is not a party to the 1968 Convention on the UN record. Vietnamese law recognises permits issued by 1968 Convention members. A valid US licence can still be considered for exchange if you live, work or study here."
+    },
+    {
+      "q": "I have an Indian driving licence and an international driving permit from my RTO. Can I ride a scooter in Vietnam?",
+      "a": "No, not on that permit. India is not a party to the 1968 Vienna Convention on the UN treaty record, read on 8 December 2026, so an Indian international driving permit is not recognised under the Convention in Vietnam. India is not an ASEAN member either. An Indian living, working or studying in Vietnam can apply to exchange a valid Indian licence for a Vietnamese one with the traffic police."
+    },
+    {
+      "q": "How much does an international driving permit cost?",
+      "a": "The price of an international driving permit depends on the issuing country. As of December 2026, a UK permit costs £5.50 at certain PayPoint shops according to GOV.UK, a US permit costs a US$20 fee according to AAA, a Canadian permit costs C$32 according to CAA, and an Indian permit costs Rs 1,000 according to Delhi's Transport Department. Of these, only the UK's 1968 permit is recognised in Vietnam."
     },
     {
       "q": "Is a UK international driving permit valid in Vietnam?",
-      "a": "Yes, if it is the 1968 version and you carry your UK licence with it. It suits a short stay and only covers the classes on your UK licence, and people living here should exchange their licence. The UK government lists Vietnam as a 1968 country. The permit costs £5.50 from certain PayPoint shops."
+      "a": "Yes, if it is the 1968 version and you carry your UK licence with it. It suits a short stay and only covers the classes on your UK licence, and people living here should exchange their licence. The UK government lists Vietnam as a 1968 country. According to GOV.UK, as of December 2026, the permit costs £5.50 from certain PayPoint shops."
     },
     {
       "q": "Can I drive in Vietnam on my home licence alone?",
@@ -386,6 +471,21 @@
       "url": "https://www.gov.uk/driving-abroad/international-driving-permit"
     },
     {
+      "title": "International Driving Permit",
+      "publisher": "Transport Department, Government of NCT of Delhi",
+      "url": "https://transport.delhi.gov.in/transport/international-driving-permit"
+    },
+    {
+      "title": "International Driving Permit: fees and application",
+      "publisher": "AAA",
+      "url": "https://www.aaa.com/vacation/idpf.html"
+    },
+    {
+      "title": "International Driving Permit",
+      "publisher": "Canadian Automobile Association",
+      "url": "https://www.caa.ca/idp"
+    },
+    {
       "title": "Using the roads in Việt Nam as a foreigner",
       "publisher": "Viet Nam News",
       "url": "https://vietnamnews.vn/life-style/1781747/using-the-roads-in-viet-nam-as-a-foreigner.html"
@@ -433,7 +533,7 @@
     "social-and-health-insurance-for-foreign-teachers-in-vietnam",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-05",
+  "lastChecked": "2026-12-08",
   "images": {
     "hero": {
       "id": "9760094617018862738560391f56548d1203a811c5b41dbba5871a182de54543",
@@ -447,7 +547,7 @@
         "id": "a49a0bf92b408946461172b5f20fc83ce228a84aefd1c123b9fba9b5b5158b30",
         "w": 1448,
         "h": 1086,
-        "after": "motorbikes-and-cars",
+        "after": "india-us-and-other-countries",
         "alt": "Motorbike and car symbols connect through check marks to matching vehicles in a flat illustration.",
         "caption": "Your permit and home licence must cover the class of vehicle you drive."
       }

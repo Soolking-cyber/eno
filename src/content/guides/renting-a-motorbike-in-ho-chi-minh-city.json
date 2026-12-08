@@ -1,17 +1,16 @@
 {
   "slug": "renting-a-motorbike-in-ho-chi-minh-city",
-  "title": "Motorbike rental in HCMC: prices, deposit and papers (2026)",
-  "description": "Ho Chi Minh City motorbike rental prices by bike, delivery, a fair deposit, the ID-card rule, the papers and fines, and what to do after a crash in the city.",
-  "h1": "Renting a motorbike in Ho Chi Minh City: prices, deposits and what to check before you ride off",
+  "title": "Renting a motorbike in HCMC: deposit, papers, licence",
+  "description": "Deposit, papers and licence for renting a motorbike in HCMC: a cash deposit, the ID-card rule, fines, checking the bike and what to do after a crash.",
+  "h1": "Renting a motorbike in Ho Chi Minh City: deposit, papers, licence and what to check before you ride off",
   "eyebrow": "Getting around Saigon",
-  "intro": "Renting a motorbike in Ho Chi Minh City costs least for a manual Wave Alpha, most for a Honda SH, and far less by the month, according to a 25 September 2026 list on the travel site vietnamtourism.com. Some shops deliver within the city for a fee. You need an A1 licence for bikes up to 125 cc, plus the shop's registration paper and insurance certificate. Pay a cash deposit instead of leaving your ID card, film the bike before riding off, and after a crash stop, help, call 113 or 115 and tell the shop.",
+  "intro": "Renting a motorbike safely in Ho Chi Minh City comes down to three things: a cash deposit instead of your ID card or passport, the bike's registration and insurance papers, and an A1 licence for bikes up to 125 cc. For a bike and current prices, see the motorbike rental in Ho Chi Minh City page on eno.vn. This guide covers the deposit, the papers, the licence, checking the bike, and what to do after a crash: stop, help, call 113 or 115 and tell the shop.",
   "keyPoints": [
-    "According to the travel site vietnamtourism.com (25 September 2026), a Wave Alpha in Saigon costs {{vnd:90000-120000}} a day, a Honda Vision {{vnd:120000-150000}}, an Air Blade {{vnd:150000-180000}} and a Honda SH {{vnd:250000-350000}}. Fuel is not included, and delivery within the city costs about {{vnd:50000-100000}} at shops that charge for it.",
-    "Monthly hire is much cheaper: a Vision runs {{vnd:1500000-1800000}} a month and an Air Blade {{vnd:1800000-2200000}} a month, according to the same list.",
-    "Leave a cash deposit, not your documents. The same source suggests {{vnd:2000000-5000000}} and calls anything above {{vnd:5000000}} for an ordinary bike a red flag. Pawning a Vietnamese ID card is banned by law.",
-    "After a crash the law says stop, keep the scene as it is, help anyone hurt and stay until the police arrive. You may leave only for emergency care or if your own life or health is threatened, and must then report to the nearest police straight away (Article 80, Law 36/2024/QH15).",
+    "Leave a cash deposit, not your documents. [The travel site vietnamtourism.com](https://www.vietnamtourism.com/vi/thue-xe-may-theo-thang-o-sai-gon-bang-gia-moi-nhat-va-cach-c) (25 September 2026) suggests {{vnd:2000000-5000000}} and calls anything above {{vnd:5000000}} for an ordinary bike a red flag. Pawning a Vietnamese ID card is banned by law.",
+    "You must carry the bike's **registration certificate** and the **compulsory civil liability insurance certificate**, so get both from the shop before you leave.",
     "Bikes up to 125 cc need an **A1** licence; above 125 cc needs an **A** licence. Riding a bike up to 125 cc with no licence is fined {{vnd:2000000-4000000}}.",
-    "You must carry the bike's **registration certificate** and the **compulsory civil liability insurance certificate**, so get both from the shop before you leave."
+    "After a crash the law says stop, keep the scene as it is, help anyone hurt and stay until the police arrive. You may leave only for emergency care or if your own life or health is threatened, and must then report to the nearest police straight away (Article 80, Law 36/2024/QH15).",
+    "According to [the travel site vietnamtourism.com](https://www.vietnamtourism.com/vi/thue-xe-may-theo-thang-o-sai-gon-bang-gia-moi-nhat-va-cach-c) (25 September 2026), reference prices run from {{vnd:90000-120000}} a day for a Wave Alpha to {{vnd:250000-350000}} for a Honda SH. For bikes and current prices, see [motorbike rental in Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city)."
   ],
   "sections": [
     {
@@ -20,7 +19,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "A manual Wave Alpha is the cheapest bike to rent in Ho Chi Minh City and a Honda SH the most expensive. Monthly rates cost a fraction of paying day by day. The figures below come from a reference price list for Saigon that the travel site vietnamtourism.com updated on 25 September 2026. Every shop sets its own prices, so use the list to judge whether a quote is fair, not as a fixed tariff."
+          "text": "For bikes you can rent now and their current day and month prices, see [motorbike rental in Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city). This guide covers how to rent safely: the deposit, the papers and licence, checking the bike, and what to do after a crash. Use the figures below only to judge whether a quote is fair."
+        },
+        {
+          "type": "p",
+          "text": "A manual Wave Alpha is the cheapest bike to rent in Ho Chi Minh City and a Honda SH the most expensive. Monthly rates cost a fraction of paying day by day. The figures below come from a reference price list for Saigon that [the travel site vietnamtourism.com](https://www.vietnamtourism.com/vi/thue-xe-may-theo-thang-o-sai-gon-bang-gia-moi-nhat-va-cach-c) updated on 25 September 2026. Every shop sets its own prices."
         },
         {
           "type": "table",
@@ -60,35 +63,11 @@
         },
         {
           "type": "p",
-          "text": "Extras come on top. According to [the travel site vietnamtourism.com](https://www.vietnamtourism.com/vi/thue-xe-may-theo-thang-o-sai-gon-bang-gia-moi-nhat-va-cach-c) (September 2026), some shops charge **{{vnd:50000-100000}} to deliver the bike** within the inner city, and a raincoat costs {{vnd:10000-20000}} if hired separately. The same page says helmets usually come free but are often poor quality. It suggests buying your own for about {{vnd:150000-300000}}, for example along Bùi Viện or at Chợ Nhật Tảo."
+          "text": "Extras come on top. According to [the travel site vietnamtourism.com](https://www.vietnamtourism.com/vi/thue-xe-may-theo-thang-o-sai-gon-bang-gia-moi-nhat-va-cach-c) (September 2026), some shops charge **{{vnd:50000-100000}} to deliver the bike** within the inner city, and a raincoat costs {{vnd:10000-20000}} if hired separately. Helmets usually come free. If you want a better one, the page suggests buying your own for about {{vnd:150000-300000}}, for example along Bùi Viện or at Chợ Nhật Tảo. It treats a price far below the list as a warning sign and cites an Air Blade offered at {{vnd:800000}} a month."
         },
         {
           "type": "p",
-          "text": "The same page treats a price far below the list as a warning sign: it cites an Air Blade offered at {{vnd:800000}} a month. Before you agree, ask what the price covers, what late return costs, and how much fuel the shop expects in the tank when you bring the bike back."
-        },
-        {
-          "type": "callout",
-          "tone": "tip",
-          "title": "Ask for the monthly rate first",
-          "text": "If you need a bike for more than a couple of weeks, ask for the monthly price straight away. On the list above, a month on an Air Blade costs about the same as 12 separate days."
-        }
-      ]
-    },
-    {
-      "id": "where-to-rent-thue-xe-may-tphcm",
-      "title": "Where to rent: searching \"thue xe may tphcm\"",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Most rental shops in Ho Chi Minh City advertise in Vietnamese, so searching **thuê xe máy TP.HCM** (typed as \"thue xe may tphcm\") turns up far more local shops than an English search. Thuê xe máy means motorbike rental, and TP.HCM is the Vietnamese abbreviation for Ho Chi Minh City."
-        },
-        {
-          "type": "p",
-          "text": "On eno.vn, you can browse the [motorbike rental listings for Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city), the [motorbike rental listings in Vietnamese](/thue-xe-may-tphcm) and [vehicles for sale or hire](/c/vehicles). Wherever you rent, the deposit, paperwork and checks below still apply."
-        },
-        {
-          "type": "p",
-          "text": "If the shop delivers, do the checks below on your doorstep before the driver leaves, and pay the deposit only against a signed receipt. Renting outside the city or riding between provinces is covered in [our guide to renting a motorbike across Vietnam](/guides/renting-a-motorbike-in-vietnam)."
+          "text": "Before you agree, ask what the price covers, what late return costs, and how much fuel the shop expects in the tank when you bring the bike back."
         }
       ]
     },
@@ -98,7 +77,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "No law sets the deposit amount, so each shop decides. A guide on the travel site vietnamtourism.com, updated 25 September 2026, suggests a **cash deposit of {{vnd:2000000-5000000}}** instead of handing over your original passport. The same guide calls a deposit above {{vnd:5000000}} for an ordinary bike a warning sign."
+          "text": "No law sets the deposit amount, so each shop decides. A guide on [the travel site vietnamtourism.com](https://www.vietnamtourism.com/vi/thue-xe-may-theo-thang-o-sai-gon-bang-gia-moi-nhat-va-cach-c), updated 25 September 2026, suggests a **cash deposit of {{vnd:2000000-5000000}}** instead of handing over your original passport. The same guide calls a deposit above {{vnd:5000000}} for an ordinary bike a warning sign."
         },
         {
           "type": "p",
@@ -111,59 +90,6 @@
             "For cash, get a signed receipt showing the amount and when you get it back.",
             "Ask up front when the deposit comes back, what can be deducted from it, and who pays for repairs caused by normal wear."
           ]
-        }
-      ]
-    },
-    {
-      "id": "what-to-do-after-a-motorbike-accident",
-      "title": "What to do after an accident on a rented motorbike in Ho Chi Minh City",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Stop, help anyone injured, call for help and stay until the police arrive. [Article 80 of Law 36/2024/QH15](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-80) puts these duties on any driver involved. You may leave only if you are injured and need emergency care, to take an injured person for emergency care, or if your own life or health is threatened. Anyone who leaves must report straight away to the nearest police or People's Committee. Leaving the scene for any other reason makes everything after it harder, including the insurance claim."
-        },
-        {
-          "type": "steps",
-          "items": [
-            {
-              "title": "Stop and warn others",
-              "text": "Stop immediately, warn traffic behind you, keep the scene as it is and help anyone hurt."
-            },
-            {
-              "title": "Call for help",
-              "text": "Call **115** for an ambulance and **113** for the police. According to [VOH](https://voh.com.vn/xa-hoi/112-tro-thanh-so-dien-thoai-khan-cap-quoc-gia-619717.html), **112** is the national emergency number, calls to it are free, and it passes calls straight on to 113, 114 or 115."
-            },
-            {
-              "title": "Stay at the scene",
-              "text": "The law requires you to stay until the police arrive and to give them information that identifies you. The only exceptions are emergency care for you or an injured person, or a threat to your own life or health; then report to the nearest police straight away."
-            },
-            {
-              "title": "Take photos and notes",
-              "text": "Photograph where the vehicles are, the plates, the damage and the road surface. Ask witnesses for a phone number if they are willing."
-            },
-            {
-              "title": "Tell the rental shop straight away",
-              "text": "According to CafeF (28 July 2026), a compulsory-insurance claim needs a written claim request, the registration certificate, the rider's licence and ID, and the insurance certificate. Some of these belong to the bike's owner, so you need the shop's cooperation."
-            },
-            {
-              "title": "Don't sign or pay in a hurry",
-              "text": "Don't sign anything accepting full blame while fault is unclear. Agree compensation only with the police present or with the agreement written down."
-            }
-          ]
-        },
-        {
-          "type": "p",
-          "text": "The compulsory insurance under Decree 67/2023/ND-CP is **civil liability cover for harm to other people**. According to [CafeF (28 July 2026)](https://cafef.vn/tat-ca-nguoi-dan-dang-di-xe-may-chu-y-muc-boi-thuong-bao-hiem-bat-buoc-moi-nhat-2026-188260728055117848.chn), injury payouts follow the decree's injury table. Property payouts follow the actual damage and each rider's share of fault, up to the insurer's limit. Damage to the rented bike itself is usually governed by your rental agreement, so settle that before you take the bike."
-        },
-        {
-          "type": "callout",
-          "tone": "warning",
-          "title": "The most common mistake",
-          "text": "After a minor crash, renters often push the bike back to the shop and only then report it. By then there is no police record and no scene, and the shop can take the whole repair bill from your deposit. Call the police and the shop from the scene."
-        },
-        {
-          "type": "p",
-          "text": "If you need a doctor afterwards, see [healthcare and health insurance in Ho Chi Minh City](/teach-in-vietnam/healthcare-and-health-insurance-in-ho-chi-minh-city)."
         }
       ]
     },
@@ -292,6 +218,77 @@
       ]
     },
     {
+      "id": "what-to-do-after-a-motorbike-accident",
+      "title": "What to do after an accident on a rented motorbike in Ho Chi Minh City",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Stop, help anyone injured, call for help and stay until the police arrive. [Article 80 of Law 36/2024/QH15](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-80) puts these duties on any driver involved. You may leave only if you are injured and need emergency care, to take an injured person for emergency care, or if your own life or health is threatened. Anyone who leaves must report straight away to the nearest police or People's Committee. Leaving the scene for any other reason makes everything after it harder, including the insurance claim."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Stop and warn others",
+              "text": "Stop immediately, warn traffic behind you, keep the scene as it is and help anyone hurt."
+            },
+            {
+              "title": "Call for help",
+              "text": "Call **115** for an ambulance and **113** for the police. According to [VOH](https://voh.com.vn/xa-hoi/112-tro-thanh-so-dien-thoai-khan-cap-quoc-gia-619717.html), **112** is the national emergency number, calls to it are free, and it passes calls straight on to 113, 114 or 115."
+            },
+            {
+              "title": "Stay at the scene",
+              "text": "The law requires you to stay until the police arrive and to give them information that identifies you. The only exceptions are emergency care for you or an injured person, or a threat to your own life or health; then report to the nearest police straight away."
+            },
+            {
+              "title": "Take photos and notes",
+              "text": "Photograph where the vehicles are, the plates, the damage and the road surface. Ask witnesses for a phone number if they are willing."
+            },
+            {
+              "title": "Tell the rental shop straight away",
+              "text": "According to CafeF (28 July 2026), a compulsory-insurance claim needs a written claim request, the registration certificate, the rider's licence and ID, and the insurance certificate. Some of these belong to the bike's owner, so you need the shop's cooperation."
+            },
+            {
+              "title": "Don't sign or pay in a hurry",
+              "text": "Don't sign anything accepting full blame while fault is unclear. Agree compensation only with the police present or with the agreement written down."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The compulsory insurance under Decree 67/2023/ND-CP is **civil liability cover for harm to other people**. According to [CafeF (28 July 2026)](https://cafef.vn/tat-ca-nguoi-dan-dang-di-xe-may-chu-y-muc-boi-thuong-bao-hiem-bat-buoc-moi-nhat-2026-188260728055117848.chn), injury payouts follow the decree's injury table. Property payouts follow the actual damage and each rider's share of fault, up to the insurer's limit. Damage to the rented bike itself is usually governed by your rental agreement, so settle that before you take the bike."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "The most common mistake",
+          "text": "After a minor crash, renters often push the bike back to the shop and only then report it. By then there is no police record and no scene, and the shop can take the whole repair bill from your deposit. Call the police and the shop from the scene."
+        },
+        {
+          "type": "p",
+          "text": "If you need a doctor afterwards, see [healthcare and health insurance in Ho Chi Minh City](/teach-in-vietnam/healthcare-and-health-insurance-in-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "where-to-rent-thue-xe-may-tphcm",
+      "title": "What \"thue xe may tphcm\" means and where to find shops",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most rental shops in Ho Chi Minh City advertise in Vietnamese, so searching **thuê xe máy TP.HCM** (typed as \"thue xe may tphcm\" or \"thue xe may hcm\") turns up far more local shops than an English search. Thuê xe máy means motorbike rental, and TP.HCM is the Vietnamese abbreviation for Ho Chi Minh City."
+        },
+        {
+          "type": "p",
+          "text": "On eno.vn, you can browse the [motorbike rental listings for Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city), the [motorbike rental listings in Vietnamese](/thue-xe-may-tphcm) and [vehicles for sale or hire](/c/vehicles). Wherever you rent, the deposit, paperwork and checks above still apply."
+        },
+        {
+          "type": "p",
+          "text": "If the shop delivers, do the checks above on your doorstep before the driver leaves, and pay the deposit only against a signed receipt. Renting outside the city or riding between provinces is covered in [our guide to renting a motorbike across Vietnam](/guides/renting-a-motorbike-in-vietnam)."
+        }
+      ]
+    },
+    {
       "id": "when-not-to-rent-a-motorbike",
       "title": "When another way of getting around makes more sense",
       "blocks": [
@@ -304,12 +301,16 @@
   ],
   "faqs": [
     {
-      "q": "How much is it to rent a motorbike in Ho Chi Minh City per day?",
-      "a": "Motorbike rental in Ho Chi Minh City depends on the bike. According to a 25 September 2026 list on the travel site vietnamtourism.com, a manual Wave Alpha is the cheapest, Honda Vision and Air Blade scooters sit in the middle, and a Honda SH costs roughly three times as much as a Wave. Fuel, raincoat hire and delivery are extra. The exact daily and monthly ranges are in the price table on this page."
-    },
-    {
       "q": "Can I rent a motorbike in HCMC without a licence?",
       "a": "Some shops in Ho Chi Minh City will rent a motorbike to anyone, but the rider pays the fine, not the shop. Under Article 18 of Decree 168/2024/ND-CP, riding a motorbike without a licence is fined, and the fine is higher for bikes over 125 cc. A moped needs no licence: it has a design speed of no more than 50 km/h and up to 50 cm3 with a petrol engine or up to 4 kW with an electric motor. The rider must be at least 16. Mopeds are rare in rental shops."
+    },
+    {
+      "q": "The shop in Saigon wants to keep my passport as the motorbike deposit. Should I leave it?",
+      "a": "Leaving a passport as a motorbike deposit in Saigon is best avoided. A September 2026 guide on the travel site vietnamtourism.com suggests a cash deposit instead, or a notarised photocopy of the passport, and treats a very high deposit for an ordinary bike as a warning sign. For Vietnamese citizens, the 2023 Law on Identification bans pawning ID cards and holding them unlawfully. Get a signed receipt for any cash deposit."
+    },
+    {
+      "q": "I just crashed a rented motorbike in Ho Chi Minh City. What should I do now?",
+      "a": "After a crash on a rented motorbike in Ho Chi Minh City, stop, warn traffic, help anyone hurt and stay until the police arrive, as Article 80 of Law 36/2024/QH15 requires. Call 115 for an ambulance and 113 for the police, or 112, the free national emergency number. Photograph the scene and the plates, tell the rental shop from the scene, and do not sign anything accepting full blame while fault is unclear."
     },
     {
       "q": "Can I ride a rented motorbike in Vietnam with an international driving permit?",
@@ -320,12 +321,12 @@
       "a": "Yes. An A1 licence issued before 1 January 2025 that has not been exchanged still covers two-wheelers from 50 cm3 up to under 175 cm3, under Article 89 of the Law on Road Traffic Order and Safety. A new A1 licence issued under the current law covers only bikes up to 125 cm3. A 150 cc scooter on a new licence needs class A."
     },
     {
-      "q": "What does thue xe may tphcm mean?",
-      "a": "Thuê xe máy TP.HCM is Vietnamese for motorbike rental in Ho Chi Minh City. Thuê means rent, xe máy means motorbike, and TP.HCM is the short form of Thành phố Hồ Chí Minh. Searching thue xe may tphcm finds many more local rental shops than English searches do, because most shops advertise only in Vietnamese."
+      "q": "How much is it to rent a motorbike in Ho Chi Minh City per day?",
+      "a": "Motorbike rental in Ho Chi Minh City depends on the bike. According to a 25 September 2026 list on the travel site vietnamtourism.com, a manual Wave Alpha is the cheapest, Honda Vision and Air Blade scooters sit in the middle, and a Honda SH costs roughly three times as much as a Wave. Fuel, raincoat hire and delivery are extra. For bikes and current daily and monthly prices, see the motorbike rental in Ho Chi Minh City page on eno.vn."
     },
     {
-      "q": "Should I leave my passport as a deposit for a motorbike rental in Saigon?",
-      "a": "Leaving a passport as a deposit is best avoided. A September 2026 guide on the travel site vietnamtourism.com suggests a cash deposit instead and treats a very high deposit for an ordinary bike as a warning sign. For Vietnamese citizens, the 2023 Law on Identification bans pawning ID cards and holding them unlawfully. Get a signed receipt for any cash deposit."
+      "q": "What does thue xe may tphcm mean?",
+      "a": "Thuê xe máy TP.HCM is Vietnamese for motorbike rental in Ho Chi Minh City. Thuê means rent, xe máy means motorbike, and TP.HCM is the short form of Thành phố Hồ Chí Minh. Searching thue xe may tphcm or thue xe may hcm finds many more local rental shops than English searches do, because most shops advertise only in Vietnamese."
     },
     {
       "q": "Who pays if a rented motorbike is stolen in Ho Chi Minh City?",
@@ -441,14 +442,5 @@
     "is-ho-chi-minh-city-safe",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-24",
-  "images": {
-    "hero": {
-      "id": "3c735eb3691d9d361211dd55b4179b904466cad461a46380a4a0c55e71401d46",
-      "w": 1672,
-      "h": 941,
-      "alt": "A renter and attendant stand beside three motorbikes, with blank paperwork, cash and a helmet on a counter.",
-      "caption": "Preparing to rent a motorbike in Saigon."
-    }
-  }
+  "lastChecked": "2026-12-08"
 }
