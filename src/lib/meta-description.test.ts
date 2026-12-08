@@ -144,10 +144,18 @@ describe('titleWithPrice with an official partner shop (owner 2026-11-30, "shop 
     expect(b).toBe('iPhone 18 Pro 512GB — 44,490,000 đ · Hoàng Hà Mobile')
     expect(a).not.toBe(b)
   })
-  it('cuts a long title before it drops the price or the shop, and stays within 60 characters', () => {
+  it('drops the shop before it cuts a long title’s words, and stays within 60 characters (OpenSEO audit, 2026-12-07)', () => {
     const t = titleWithPrice('MacBook Air M5 13 inch 2026 10CPU 8GPU 16GB 512GB Midnight', '40,390,000 đ', 'eno.vn', 60, 'Hoàng Hà Mobile')
-    expect(t.endsWith(' — 40,390,000 đ · Hoàng Hà Mobile')).toBe(true)
+    expect(t).not.toContain('Hoàng Hà Mobile')
+    expect(t.endsWith(' — 40,390,000 đ')).toBe(true)
     expect(t.length).toBeLessThanOrEqual(60)
+    const plans = ['FPT Home Internet Giga 1Gbps for apartments and houses', 'FPT Home Internet Sky 1Gbps with a Wi-Fi 6 router']
+      .map((x) => titleWithPrice(x, '345,000 đ / month', 'eno.vn', 60, 'FPT Telecom'))
+    expect(plans[0]).not.toBe(plans[1])
+    for (const p of plans) {
+      expect(p.endsWith(' — 345,000 đ / month')).toBe(true)
+      expect(p.length).toBeLessThanOrEqual(60)
+    }
   })
   it('without a shop, nothing changes', () => {
     expect(titleWithPrice('iPhone 18 Pro 512GB', '44,490,000 đ', 'eno.vn')).toBe('iPhone 18 Pro 512GB — 44,490,000 đ | eno.vn')

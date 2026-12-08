@@ -117,22 +117,15 @@ export function titleWithPrice(title: string, price: string, siteName: string, m
   /**
    * ⛔ AN OFFICIAL PARTNER'S LISTING NAMES ITS SHOP IN PLACE OF THE SITE (owner 2026-11-30, "shop name ok"): two shops list the same
    * phone at the same price ("iPhone 18 Pro 512GB — 44,490,000 đ | eno.vn" twice, Seobility duplicate titles + identical anchors), and
-   * the shop is the useful word ("… · CellphoneS"). The shop takes the site name's place, never the price's; a title too long for
-   * both is cut first (the same floor as below); a shop that still does not fit falls back to the rule without it.
+   * the shop is the useful word ("… · CellphoneS"). The shop takes the site name's place, never the price's, and only on a title that
+   * fits WHOLE beside it.
+   * ⛔ THE PRODUCT'S OWN WORDS COME BEFORE THE SHOP: a title too long for both drops the shop before it loses a word (OpenSEO audit,
+   * 2026-12-07: 42 of 1,270 listings shared a title, the item's words cut while the shop stayed — three FPT plans all "FPT Home
+   * Internet… — 345,000 đ / month · FPT Telecom"). Measured on the 7,961 live partner listings that day: listings sharing a title
+   * 3,563 → 3,452 (one shop's own items 3,545 → 3,408; one item at two shops at one price 18 → 44, the cost of this choice).
    */
   const shopName = shop?.replace(/\s+/g, ' ').trim()
-  if (shopName) {
-    const withShop = `${tail} · ${shopName}`
-    if (fitsTitle(`${title}${withShop}`, max)) return `${title}${withShop}`
-    // ⛔ THE PRODUCT'S OWN WORDS COME BEFORE THE SHOP (commit gate, opus): a whole "title — price" is kept rather than cut to fit the shop,
-    // or one shop's "… Deep Blue" and "… Cosmic Orange" at one price would both end "iPhone 17 Pro Max 256GB…". The shop goes on a title
-    // that was going to be cut anyway.
-    // A title that fits whole with its price keeps the rule below ("| site" when it fits too).
-    if (!fitsTitle(`${title}${tail}`, max)) {
-      const clipped = `${clipTitle(title, Math.max(24, max - withShop.length), Math.max(200, TITLE_MAX_PX - titlePx(withShop)))}${withShop}`
-      if (fitsTitle(clipped, max)) return clipped
-    }
-  }
+  if (shopName && fitsTitle(`${title}${tail} · ${shopName}`, max)) return `${title}${tail} · ${shopName}`
   const withSite = `${title}${tail} | ${siteName}`
   if (fitsTitle(withSite, max)) return withSite
   if (fitsTitle(`${title}${tail}`, max)) return `${title}${tail}`

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { formatMoneyFull } from '@/lib/vnd'
+import { SITE_NAME } from '@/lib/edition'
 import { ModelLanding, modelMeta, type ModelPageConfig } from '../iphone-18-vietnam/model-landing'
 import { IPHONE_DUO_MODEL } from '../iphone-18-vietnam/lowest-prices'
 import { APPLE_VN_DUO_2TB_PRICE, APPLE_VN_FROM_PRICE, VAT_REFUND_MIN_VND } from '../iphone-18-vietnam/price-guard'
@@ -17,6 +18,9 @@ const CFG: ModelPageConfig = {
   slug: 'iphone-duo-vietnam',
   eyebrow: 'Apple · Vietnam',
   h1: 'iPhone Duo price in Vietnam',
+  // Its searches ask the price ("iphone duo price", "iphone duo vnd": Reach's weekly refresh plan, 2026-12-08): the title answers it, from
+  // Apple Vietnam's own price (price-guard.ts), so a correction there lands here too.
+  title: `iPhone Duo Price in Vietnam: From ${formatMoneyFull(APPLE_VN_FROM_PRICE[IPHONE_DUO_MODEL], '₫')} | ${SITE_NAME}`,
   intro:
     'The iPhone Duo is Apple’s first folding iPhone — sold under that name rather than as an “iPhone 18 Fold” — announced alongside the Pro models on 9 September 2026 and on sale in Vietnam from 23 October, with pre-orders from 7pm on 16 October. It is the first iPhone officially sold here above 100 million đồng at its top tier.',
   rrp: APPLE_VN_FROM_PRICE[IPHONE_DUO_MODEL],
@@ -80,7 +84,7 @@ const CFG: ModelPageConfig = {
 
 export const metadata: Metadata = modelMeta(
   CFG,
-  'What Apple’s folding iPhone Duo costs in Vietnam: Apple Vietnam’s prices by storage tier, the 23 October on-sale date, repair costs to ask about before buying, and how it compares with the Galaxy Z Fold.',
+  `Apple Vietnam’s iPhone Duo price: from ${formatMoneyFull(APPLE_VN_FROM_PRICE[IPHONE_DUO_MODEL], '₫')} for 256GB to ${formatMoneyFull(APPLE_VN_DUO_2TB_PRICE, '₫')} for 2TB. On sale since 23 October 2026, with the repair costs to ask about.`,
 )
 
 export default function IPhoneDuoVietnamPage() {

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
+import { titleWithSite } from '@/lib/meta-description'
 import { guideDates } from '@/lib/expat-guides'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
@@ -203,10 +204,12 @@ const CONTENT: ArticleContent = {
   related: phoneGuidesIn('en', SLUG).map((g) => ({ href: `/${g.slug}`, label: g.label, blurb: g.blurb })),
 }
 
+// The title says the searches it is found for, "best place to buy iphone in vietnam" and "buy iphone in vietnam" (Search Console,
+// Reach's weekly refresh plan, 2026-12-08: 801 impressions at position 8.2, "place" missing from the old title).
 export const metadata: Metadata = withShare({
-  title: `Where to buy an iPhone in Vietnam: new and used | ${SITE_NAME}`,
+  title: titleWithSite('Best Place to Buy an iPhone in Vietnam: New or Used', SITE_NAME, 60),
   description:
-    'Compare used iPhone asking prices, see how to order from a partner shop, find an authorised reseller and check warranty coverage before paying.',
+    'Where to buy an iPhone in Vietnam: compare used asking prices, find an Apple authorised reseller and check the warranty before you pay.',
   alternates: phoneGuideAlternates(SLUG),
 }, { type: 'article' })
 
