@@ -353,7 +353,7 @@ export const TOS_PREVIOUS_VERSION = '4'
  * review reads "Verified buyer" and counts toward the trust score; a rental's, lesson's or service's does not); where no
  * transaction is recorded, the buyer may rate how the seller dealt with them in a conversation, a review labelled "Chatted with
  * this seller" that never counts toward the trust score (owner, 2026-12-08: "both go now"); a Quy chế-only amendment, the Terms
- * stay at version 5 (immediate; the owner has NOT been asked about the timing — confirm before the deploy); version 13 is
+ * stay at version 5 (immediate — the owner's decision, 2026-12-09: "a"); version 13 is
  * archived at /regulations/v13.
  * Published and in force on REGULATIONS_AMENDMENT's dates (src/lib/compliance/legal-amendment.ts); the
  * previous version is archived at /regulations/v{@link REGULATIONS_PREVIOUS_VERSION}.

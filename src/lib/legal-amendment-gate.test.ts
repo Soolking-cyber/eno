@@ -116,18 +116,18 @@ const OCT: Dates = ['2026-10-01', '2026-10-07']
 const NOW: Dates = ['2026-10-01', '2026-10-01', true]
 
 describe('legal-amendment-gate.sh', () => {
-  // ⛔ THE STATE VERSION 14'S DEPLOY MEETS (2026-12-08): the box's deployed commit carries the Quy chế's version 13 (03/12,
-  // immediate) and the Terms' version 5 (29/11); the working tree is the real module's records — REGULATIONS_AMENDMENT on 08/12,
-  // IMMEDIATE (the owner's word on the timing to be confirmed before the deploy). So
+  // ⛔ THE STATE VERSION 14'S DEPLOY MEETS (2026-12-09): the box's deployed commit carries the Quy chế's version 13 (03/12,
+  // immediate) and the Terms' version 5 (29/11); the working tree is the real module's records — REGULATIONS_AMENDMENT on 09/12,
+  // IMMEDIATE (the owner's decision, 2026-12-09: "a"). So
   // the Terms' and /prohibited's records are routine, and the Quy chế's publishes on its own day ONLY with the owner's waiver
-  // acked: LEGAL_AMENDMENT_IMMEDIATE=2026-12-08.
+  // acked: LEGAL_AMENDMENT_IMMEDIATE=2026-12-09.
   it('reads the dates and the flags the module exports, in the state version 14’s deploy meets', () => {
     expect(LEGAL_AMENDMENT.immediate).toBe(true)
     expect(REGULATIONS_AMENDMENT.immediate).toBe(true)
     const prod = setRecord(SOURCE, 'REGULATIONS_AMENDMENT', ['2026-12-03', '2026-12-03', true])
     const at = boxSrc(SOURCE, prod)
     const day = REGULATIONS_AMENDMENT.published
-    expect(day).toBe('2026-12-08')
+    expect(day).toBe('2026-12-09')
     expect(REGULATIONS_AMENDMENT).toEqual({ published: day, inForce: day, immediate: true })
     // A Quy chế-only amendment: the Terms' record keeps version 5's day.
     expect(LEGAL_AMENDMENT).toEqual({ published: '2026-11-29', inForce: '2026-11-29', immediate: true })
@@ -180,7 +180,7 @@ describe('legal-amendment-gate.sh', () => {
   // legal-amendment.ts (REGULATIONS_AMENDMENT) and privacy-updated.ts warn about. This test pins that behaviour so the warning
   // stays true; if the gate learns versions, change both together.
   it('sees a same-day successor (as the Quy chế’s versions 9 to 11 were on version 8’s day) as already live — on that day and, the blind spot, after it', () => {
-    expect(REGULATIONS_AMENDMENT).toEqual({ published: '2026-12-08', inForce: '2026-12-08', immediate: true })
+    expect(REGULATIONS_AMENDMENT).toEqual({ published: '2026-12-09', inForce: '2026-12-09', immediate: true })
     // /privacy moves on its own too (2026-12-01, "Remove ads" beside every ad; 2026-12-02, the jobs desk's five messages — outside any amendment); the deployed copy
     // here carries the working tree's date, whatever it is, so only the Quy chế's record is under test.
     expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-03')
@@ -194,18 +194,18 @@ describe('legal-amendment-gate.sh', () => {
     writeFileSync(join(dir, PF), PRIVACY)
     git(dir, 'add', F, PF)
     const sha = git(dir, 'commit-tree', git(dir, 'write-tree'), '-m', 'deployed')
-    for (const d of ['2026-12-08', '2026-12-09']) {
+    for (const d of ['2026-12-09', '2026-12-10']) {
       const r = gate({ dir, sha }, d)
       expect(r.status, `${d}: ${r.out}`).toBe(0)
-      expect(r.out, d).toContain('Quy chế amendment (REGULATIONS_AMENDMENT) published 2026-12-08 (in force 2026-12-08, immediate) is already live')
+      expect(r.out, d).toContain('Quy chế amendment (REGULATIONS_AMENDMENT) published 2026-12-09 (in force 2026-12-09, immediate) is already live')
       expect(r.out, d).toContain(`/privacy's own text dated ${PRIVACY_TEXT_PUBLISHED} is already live`)
       expect(r.out, d).not.toContain('LEGAL_AMENDMENT_IMMEDIATE=')
     }
     // Re-dated by hand for a later deploy day (the fix the module's note asks for), the gate holds it again.
-    const redated = setRecord(SOURCE, 'REGULATIONS_AMENDMENT', ['2026-12-09', '2026-12-09', true])
+    const redated = setRecord(SOURCE, 'REGULATIONS_AMENDMENT', ['2026-12-10', '2026-12-10', true])
     writeFileSync(join(dir, F), redated)
-    expect(gate({ dir, sha }, '2026-12-09').status).toBe(1)
-    expect(gate({ dir, sha }, '2026-12-09', { LEGAL_AMENDMENT_IMMEDIATE: '2026-12-09' }).status).toBe(0)
+    expect(gate({ dir, sha }, '2026-12-10').status).toBe(1)
+    expect(gate({ dir, sha }, '2026-12-10', { LEGAL_AMENDMENT_IMMEDIATE: '2026-12-10' }).status).toBe(0)
     rmSync(dir, { recursive: true, force: true })
   }, 30_000)
 

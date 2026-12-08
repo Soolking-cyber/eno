@@ -1436,7 +1436,7 @@ describe('/legal/ranking', () => {
   // "Ads and commission" again and keeps the tie, and so do version 10 (the same day again: Google's ads in the apps) and version
   // 11 (the same day once more: the feeds' native ad placements). Version 12 (02/12/2026, retention) left the page on their day.
   // Version 13 (03/12/2026: more places for Google's ads, and "Remove ads") changes "Ads and commission" and ties it again. Only
-  // while version 13 is current: a later Quy chế amendment must not re-date this page — version 14 (08/12/2026, who may review a
+  // while version 13 is current: a later Quy chế amendment must not re-date this page — version 14 (09/12/2026, who may review a
   // seller) leaves it on version 13's 03/12/2026, a literal. (Versions 5 to 7 left it on version 4's 29/10/2026.)
   it('is dated with the Quy chế’s version 13 — and stays there when a later version leaves the page alone', () => {
     if ((REGULATIONS_VERSION as string) === '13') expect(RANKING_DISCLOSURE_UPDATED).toBe(REGULATIONS_AMENDMENT.published)

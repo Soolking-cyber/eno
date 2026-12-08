@@ -492,7 +492,7 @@ IS_MARKETPLACE
   vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V12_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V12}) được lưu tại ${V12_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V13, 'vi')}.`,
   en: `Amendments published on and in force from ${V12_SUPERSEDED.inForceEn}; the previous text (version ${V12}) is archived at ${V12_PATHS.regulations}. They: ${numbered(CHANGES_V13, 'en')}.`,
 },
-// VERSION 14's entry (owner, 2026-12-08: "both go now") — immediate, the owner NOT YET ASKED about the timing (legal-amendment.ts),
+// VERSION 14's entry (owner, 2026-12-08: "both go now") — immediate, the owner's decision (2026-12-09: "a", legal-amendment.ts),
 // so one date. BOTH editions (CHANGES_V14). Dated through V13_SUPERSEDED: REGULATIONS_AMENDMENT's dates today, a literal once a
 // version 15 re-uses that record (legal-archive.test.ts).
 {

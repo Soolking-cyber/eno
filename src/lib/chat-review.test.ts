@@ -6,7 +6,7 @@ import { REGULATIONS_VERSION } from './site-legal'
 // A — "Chatted with this seller" (owner 2026-12-08): the rule the thread GET's card and the review POST's write both ask.
 
 const DAY = 86_400_000
-const now = new Date('2026-12-08T10:00:00Z')
+const now = new Date('2026-12-09T10:00:00Z')
 const base: ChatReviewContext = {
   actorProfileId: 'b', buyerProfileId: 'b', sellerProfileId: 's', threadKind: 'listing', enoDesk: false,
   listing: { complianceStatus: null, verified: true, verificationNotes: null },

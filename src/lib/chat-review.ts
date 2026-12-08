@@ -32,7 +32,7 @@ export const CHAT_REVIEW = {
    * 2026-12-08). A LITERAL, equal to REGULATIONS_AMENDMENT.inForce while REGULATIONS_VERSION is '14' (chat-review.test.ts):
    * re-date BOTH on the deploy day, and keep this one when the record is re-used for version 15.
    */
-  IN_FORCE: '2026-12-08',
+  IN_FORCE: '2026-12-09',
 } as const
 
 const IN_FORCE_MS = Date.parse(`${CHAT_REVIEW.IN_FORCE}T00:00:00+07:00`)

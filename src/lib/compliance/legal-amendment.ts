@@ -79,8 +79,8 @@
 // version 9, and — owner, 2026-11-30: "ios and android apps next they should show ads too", legal "Immediate" — the Quy
 // chế's version 10, and — owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled" — the Quy chế's version 11,
 // and — owner, 2026-12-02, asked: "same day" — the Quy chế's version 12, and — owner, 2026-12-03, asked whether it may
-// start that day without notice: "1 yes" — the Quy chế's version 13, and — owner NOT YET ASKED about the timing, confirm
-// before the deploy — the Quy chế's version 14 (below). The next amendment drops the flag and gets its
+// start that day without notice: "1 yes" — the Quy chế's version 13, and — owner, 2026-12-09, asked "immediately, or after
+// the 5 days' notice": "a" (immediately) — the Quy chế's version 14 (below). The next amendment drops the flag and gets its
 // 6 days again unless the owner decides otherwise for THAT amendment. Quy chế Article 15's 5-day promise stays
 // in the text for every amendment after these.
 //
@@ -261,16 +261,18 @@ export const LEGAL_AMENDMENT: LegalAmendment = {
  * shown rating and count, never toward the trust score, and is the conversation's one review (src/lib/chat-review.ts
  * mayReviewChat). CHANGES_V14 says so; version 13 is archived at /regulations/v13. The Terms, /privacy and /legal/ranking do
  * not change (RANKING_DISCLOSURE_UPDATED is a literal again).
- * ⛔ IMMEDIATE, LIKE VERSIONS 8 TO 13 — BUT THE OWNER HAS NOT BEEN ASKED ABOUT THIS AMENDMENT'S TIMING: confirm before the
- * deploy. Scoped to version 14 — do not copy the flag forward. The gate sees this one: it ships on 2026-12-08 ICT with
- * LEGAL_AMENDMENT_IMMEDIATE=2026-12-08, or it is re-dated (both dates here) to the day it ships.
+ * ⛔ IMMEDIATE, LIKE VERSIONS 8 TO 13 — THE OWNER'S DECISION (2026-12-09, asked "immediately, or after the 5 days' notice our
+ * rules promise?": "a", immediately). Scoped to version 14 — do not copy the flag forward. The gate sees this one: it ships
+ * on 2026-12-09 ICT with LEGAL_AMENDMENT_IMMEDIATE=2026-12-09, or it is re-dated (both dates here, and CHAT_REVIEW.IN_FORCE)
+ * to the day it ships.
  */
 export const REGULATIONS_AMENDMENT: LegalAmendment = {
-  published: '2026-12-08',
-  inForce: '2026-12-08',
+  published: '2026-12-09',
+  inForce: '2026-12-09',
   // ⛔ VERSION 14 (owner, 2026-12-08: "both go now" — who may review a seller, and when) — in force on the deploy day, no notice
-  // window, no announcement. ⛔ The owner has NOT been asked about the timing: confirm before the deploy.
-  // Scoped to THIS amendment — do not copy it forward.
+  // window, no announcement: THE OWNER'S DECISION (2026-12-09, asked "immediately, or after the 5 days' notice our rules
+  // promise?" — answered "a", immediately). The deploy carries LEGAL_AMENDMENT_IMMEDIATE=2026-12-09. Scoped to THIS amendment
+  // — do not copy it forward.
   immediate: true,
 }
 

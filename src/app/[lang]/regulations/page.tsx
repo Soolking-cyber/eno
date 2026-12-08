@@ -59,8 +59,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
  * (V9_SUPERSEDED, V8_SUPERSEDED, V7_SUPERSEDED, V6_SUPERSEDED, V5_SUPERSEDED, V4_SUPERSEDED, V3_SUPERSEDED).
  * ⚠️ AND IN 2026-12: version 12 (02/12/2026 — Articles 4 and 13: removed listings' information kept one year, as text; both
  * editions, Quy chế-only, `immediate`), version 13 (03/12/2026 — Article 14: more places for Google's ads, and the
- * “Remove ads” button; both editions, Quy chế-only, `immediate`) and version 14 (08/12/2026 — Articles 6 and 7: who may review
- * a seller, and when; both editions, Quy chế-only, `immediate` pending the owner's word on the timing). Version 14's dates are
+ * “Remove ads” button; both editions, Quy chế-only, `immediate`) and version 14 (09/12/2026 — Articles 6 and 7: who may review
+ * a seller, and when; both editions, Quy chế-only, `immediate` — the owner's decision, 2026-12-09: "a"). Version 14's dates are
  * REGULATIONS_AMENDMENT's (META directly, its Article 17 entry in change-log.ts through V13_SUPERSEDED); version 13's, 12's and
  * 11's are literals now (V12_SUPERSEDED, V11_SUPERSEDED, V10_SUPERSEDED).
  * By default `published` = the real deploy day and in force ≥ 6 calendar days later, because the 5-day

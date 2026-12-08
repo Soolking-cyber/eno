@@ -315,7 +315,7 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
     expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-03')
     // The jobs desk's cap of five (owner, 2026-12-02), like "Remove ads" beside every ad (2026-12-01), is outside any amendment: the policy's own date moves past the Quy chế's
     // versions 8 to 11 (2026-11-30). On 2026-12-02 it was also the Quy chế's version 12's day ("How long we keep your data"), and
-    // on 2026-12-03 it was version 13's ("Remove ads" on Google's word). Version 14 (2026-12-08, Articles 6 and 7 — who may review
+    // on 2026-12-03 it was version 13's ("Remove ads" on Google's word). Version 14 (2026-12-09, Articles 6 and 7 — who may review
     // a seller) does not change /privacy, so the policy keeps version 13's day and the Quy chế's record moves on alone.
     expect(PRIVACY_TEXT_PUBLISHED < REGULATIONS_AMENDMENT.published).toBe(true)
     expect(PRIVACY_TEXT_PUBLISHED > LEGAL_AMENDMENT.published).toBe(true)

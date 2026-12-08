@@ -187,7 +187,7 @@ describe('legal-amendment', () => {
     // literal). Versions 8's to 10's own days are V7_SUPERSEDED_BY's to V9_SUPERSEDED_BY's literals now — this record's day.
     it('is its own record, on its own day, while the Terms keep version 5’s', async () => {
       const { V6_SUPERSEDED_BY, V7_SUPERSEDED_BY, V8_SUPERSEDED_BY, V9_SUPERSEDED_BY } = await import('./legal-archive')
-      expect(REGULATIONS_AMENDMENT).toEqual({ published: '2026-12-08', inForce: '2026-12-08', immediate: true })
+      expect(REGULATIONS_AMENDMENT).toEqual({ published: '2026-12-09', inForce: '2026-12-09', immediate: true })
       expect(LEGAL_AMENDMENT).toEqual({ published: '2026-11-29', inForce: '2026-11-29', immediate: true })
       expect(V6_SUPERSEDED_BY).toEqual({ version: '7', published: LEGAL_AMENDMENT.published, inForce: LEGAL_AMENDMENT.inForce })
       expect(V7_SUPERSEDED_BY).toEqual({ version: '8', published: '2026-11-30', inForce: '2026-11-30' })
@@ -230,7 +230,7 @@ describe('legal-amendment', () => {
 
     it('moves neither the Terms’ runtime switch nor the Quy chế’s record', () => {
       expect(LEGAL_AMENDMENT).toEqual({ published: '2026-11-29', inForce: '2026-11-29', immediate: true })
-      expect(REGULATIONS_AMENDMENT).toEqual({ published: '2026-12-08', inForce: '2026-12-08', immediate: true })
+      expect(REGULATIONS_AMENDMENT).toEqual({ published: '2026-12-09', inForce: '2026-12-09', immediate: true })
       expect(PROHIBITED_AMENDMENT.published).not.toBe(LEGAL_AMENDMENT.published)
     })
 
