@@ -16,6 +16,7 @@ import { VEHICLE_HUB_SLUGS, VEHICLE_HUB_SUBCAT } from '@/lib/vehicle-hub-slugs'
 import { hubTypeChips } from '@/lib/vehicle-hub-chips'
 import { VehicleHubFilterRow } from './vehicle-hub-filter-row'
 import { vietnameseTitlesFirst } from '@/lib/vehicle-hub-order'
+import { bikeHubAnswer } from '@/lib/vehicle-hub-meta'
 
 /**
  * THE HCMC VEHICLE-HIRE HUBS — four URLs, one component: {car, motorbike} × {en, vi}.
@@ -468,7 +469,8 @@ export function vehicleHubContent(data: VehicleHubData, lang: Lang, published: s
   const vi = lang === 'vi'
   const isCar = data.kind === 'car'
   const copy = hubCopy(data, lang)
-  const intro = hubIntro(copy)
+  // A bike's price right after what the page is (bikeHubAnswer): the answer, not only the promise of one.
+  const intro = isCar ? hubIntro(copy) : [hubIntro(copy), bikeHubAnswer(data, lang)].filter(Boolean).join(' ')
   const disclosure = hubDisclosure(copy)
   const { facet, types } = hubTypeChips(data)
 

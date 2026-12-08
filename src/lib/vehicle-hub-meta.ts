@@ -58,6 +58,12 @@ function phrase(s: PriceSummary | undefined, lang: 'en' | 'vi', money: (n: numbe
   return `about ${money(s.median)}${unit}${middle ? ` (middle half ${span(s.p25, s.p75)})` : ''}`
 }
 
+/** Whether the hub's day block prints a figure: the description then leads with it, and the title may promise daily prices. */
+export function printsDayFigure(data: VehicleHubData): boolean {
+  const day = data.cohorts.find((c) => c.key === 'daily-all')?.summary
+  return !!day && day.kind !== 'too-few'
+}
+
 /**
  * The motorbike hub's meta description, a price first (OpenSEO audit 2026-11-26: every result above this page on Google's
  * first page for "thuê xe máy sài gòn" leads with one, "từ 50k/ngày"; this one named none). The lowest day price of the day
@@ -65,12 +71,6 @@ function phrase(s: PriceSummary | undefined, lang: 'en' | 'vi', money: (n: numbe
  * description never states a price the page does not show; `fallback` (the page's old wording) below that.
  * ⚠️ The Vietnamese one still opens with "Thuê xe máy Sài Gòn", the page's biggest search word for word (its page.tsx).
  */
-/** Whether the hub's day block prints a figure: the description then leads with it, and the title may promise daily prices. */
-export function printsDayFigure(data: VehicleHubData): boolean {
-  const day = data.cohorts.find((c) => c.key === 'daily-all')?.summary
-  return !!day && day.kind !== 'too-few'
-}
-
 export function bikeHubDescription(data: VehicleHubData, lang: 'en' | 'vi', fallback: string): string {
   const day = data.cohorts.find((c) => c.key === 'daily-all')?.summary
   if (!day || day.kind === 'too-few') return fallback // printsDayFigure's rule, kept inline so `day` narrows
@@ -83,4 +83,25 @@ export function bikeHubDescription(data: VehicleHubData, lang: 'en' | 'vi', fall
   return vi
     ? `Thuê xe máy Sài Gòn (TP.HCM) ${price}: ${n} xe ga và xe số từ các cửa hàng, giá theo ngày và theo tháng từ các tin đang có.`
     : `Motorbike rental in Ho Chi Minh City (Saigon), ${price}: ${n} scooters and bikes from local shops, day and month prices from live listings.`
+}
+
+/**
+ * The motorbike hub's answer, the sentence after its intro: what a bike costs a day and a month, in the figures its price block
+ * prints (vehicle-hub.tsx summaryText: a range's two ends, a band's median), so it never states a price the page does not show;
+ * '' when neither block prints one. AEO 2026-12-08: Claude, asked "how much is a motorbike rental per month in saigon", named no
+ * site, while this page had the month prices only far down it.
+ */
+export function bikeHubAnswer(data: VehicleHubData, lang: 'en' | 'vi'): string {
+  const vi = lang === 'vi'
+  const money = (n: number) => formatMoneyFull(n, '₫', lang)
+  const part = (key: string, per: string): string | null => {
+    const s = data.cohorts.find((c) => c.key === key)?.summary
+    if (!s || s.kind === 'too-few') return null
+    if (s.kind === 'band') return vi ? `khoảng ${money(s.median)}/${per} (trung vị)` : `about ${money(s.median)} a ${per} (the median)`
+    if (s.min === s.max) return vi ? `là ${money(s.min)}/${per}` : `${money(s.min)} a ${per}`
+    return vi ? `từ ${money(s.min)} đến ${money(s.max)}/${per}` : `from ${money(s.min)} to ${money(s.max)} a ${per}`
+  }
+  const parts = [part('daily-all', vi ? 'ngày' : 'day'), part('monthly-all', vi ? 'tháng' : 'month')].filter((x): x is string => !!x)
+  if (!parts.length) return ''
+  return vi ? `Giá thuê xe máy tại đây ${parts.join(', hoặc ')}.` : `Renting a motorbike here costs ${parts.join(', or ')}.`
 }

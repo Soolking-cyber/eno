@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { PriceSummary } from '@/lib/vehicle-hub-stats'
 import type { VehicleHubData } from '@/lib/vehicle-hubs'
-import { bikeHubDescription, carHubDescription, carHubTitle } from './vehicle-hub-meta'
+import { bikeHubAnswer, bikeHubDescription, carHubDescription, carHubTitle } from './vehicle-hub-meta'
 import { withinResult } from './site-identity'
 import { SITE_NAME } from './edition'
 
@@ -79,6 +79,25 @@ describe('bikeHubDescription — a price first, only one the page prints (OpenSE
   it('no day figure on the page, no price in the description', () => {
     expect(bikeHubDescription(bikes({ kind: 'too-few', n: 4 }), 'vi', 'FALLBACK')).toBe('FALLBACK')
     expect(bikeHubDescription({ ...bikes({ kind: 'too-few', n: 0 }), cohorts: [] }, 'en', 'FALLBACK')).toBe('FALLBACK')
+  })
+})
+
+describe('bikeHubAnswer — the day and month price in the intro, only figures the page prints (AEO 2026-12-08)', () => {
+  const bikes = (day: PriceSummary | null, month: PriceSummary | null) =>
+    ({ kind: 'motorbike', total: 22, cohorts: [...(day ? [{ key: 'daily-all', summary: day }] : []), ...(month ? [{ key: 'monthly-all', summary: month }] : [])] }) as unknown as VehicleHubData
+  const range = (min: number, max: number): PriceSummary => ({ kind: 'range', n: 9, min, max })
+  it('a range gives both ends, a band its median, day then month', () => {
+    expect(bikeHubAnswer(bikes(range(100_000, 700_000), range(2_800_000, 7_000_000)), 'en')).toBe('Renting a motorbike here costs from 100,000 đ to 700,000 đ a day, or from 2,800,000 đ to 7,000,000 đ a month.')
+    expect(bikeHubAnswer(bikes(band(150_000, 120_000, 200_000), range(2_800_000, 7_000_000)), 'vi')).toBe('Giá thuê xe máy tại đây khoảng 150.000 đ/ngày (trung vị), hoặc từ 2.800.000 đ đến 7.000.000 đ/tháng.')
+  })
+  it("never a band's minimum, which the page does not print", () => {
+    expect(bikeHubAnswer(bikes({ kind: 'band', n: 40, median: 450_000, p25: 300_000, p75: 550_000, min: 90_000, max: 1_550_000 }, null), 'en')).not.toContain('90,000')
+  })
+  it('only the month when the day block has no figure; equal ends once; nothing when neither has one', () => {
+    expect(bikeHubAnswer(bikes({ kind: 'too-few', n: 3 }, range(3_000_000, 3_000_000)), 'en')).toBe('Renting a motorbike here costs 3,000,000 đ a month.')
+    expect(bikeHubAnswer(bikes(null, range(3_000_000, 3_000_000)), 'vi')).toBe('Giá thuê xe máy tại đây là 3.000.000 đ/tháng.')
+    expect(bikeHubAnswer(bikes({ kind: 'too-few', n: 3 }, { kind: 'too-few', n: 0 }), 'vi')).toBe('')
+    expect(bikeHubAnswer(bikes(null, null), 'en')).toBe('')
   })
 })
 

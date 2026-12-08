@@ -102,6 +102,27 @@ describe('motorbike hub with imported rows and month prices keeps its lines', ()
   })
 })
 
+describe('the intro answers the price, in figures the price block prints (AEO 2026-12-08)', () => {
+  it.each(['en', 'vi'] as const)('%s: every amount in the intro is on the page; none when no block has a figure', (lang) => {
+    const rows = [...SHOP_POSTED, ...[2_800_000, 3_000_000, 3_500_000, 5_000_000, 7_000_000].map((p) => row(p, 'automatic', 'monthly'))]
+    const data = hub(rows, rows.length)
+    const intro = vehicleHubContent(data, lang, '2026-09-30').intro as string
+    const amounts = intro.match(/\d{1,3}(?:[.,]\d{3})+ đ/g) ?? []
+    expect(amounts.length).toBeGreaterThanOrEqual(2)
+    const t = pageText(data, lang)
+    for (const a of amounts) expect(t).toContain(a)
+    expect(intro).toMatch(lang === 'vi' ? /\/tháng\.$/ : / a month\.$/)
+    // A band (BAND_MIN rows and up): its median, as the price block prints it.
+    const many = hub(Array.from({ length: 24 }, (_, i) => row(100_000 + 10_000 * i, i % 2 ? 'manual' : 'automatic')), 24)
+    const bandIntro = vehicleHubContent(many, lang, '2026-09-30').intro as string
+    const median = bandIntro.match(/\d{1,3}(?:[.,]\d{3})+ đ/g) ?? []
+    expect(median).toHaveLength(1)
+    expect(pageText(many, lang)).toContain(median[0])
+    const few = hub([row(100_000, 'manual')], 1)
+    expect(vehicleHubContent(few, lang, '2026-09-30').intro as string).not.toMatch(/\d đ/)
+  })
+})
+
 describe('the month sentence and the period bullet read one count', () => {
   it('a monthly-only hub shows the month link alone and never says none are priced by the month', () => {
     const rows = [row(2_000_000, 'automatic', 'monthly'), row(1_500_000, 'manual', 'monthly')]
