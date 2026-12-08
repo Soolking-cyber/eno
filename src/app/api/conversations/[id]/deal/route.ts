@@ -8,10 +8,12 @@ import { isSellerHiddenHere } from '@/lib/edition-scope'
 import { isBlockedBetween } from '@/lib/user-blocks'
 import { reviewSeatMeetsTeacher } from '@/lib/review-seat-listings'
 import {
-  DEAL_WITHDRAWN_LINE, SERVICE_DEAL, canConfirmDeal, canWithdrawDeal, confirmsLeft, dealConfirmedLine, dealState, declinesWarrantFlag,
-  mayReviewServiceDeal, reviewBasis, serviceDealInScope, undoCutoff, withdrawUntil, type DealRow, type ServiceDealDenyReason, type ServiceDealKind,
+  DEAL_WITHDRAWN_LINE, SERVICE_DEAL, canConfirmDeal, canRequestDeal, canWithdrawDeal, confirmsLeft, dealConfirmedLine, dealInScope, dealRequested,
+  dealRequestedLine, dealState, declinesWarrantFlag, isDealKind, mayReviewServiceDeal, undoCutoff, withdrawUntil, type DealKind, type DealRow,
+  type ServiceDealDenyReason,
 } from '@/lib/service-deal'
 import { DEAL_ROW_SELECT, dbNow, dealListingCompliance, isEnoDeskThread, isMissingRelation, lockDealRow, readDealConfirmation } from '@/lib/service-deal-server'
+import { notifyDealRequest } from '@/lib/deal-request-reminders'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -28,6 +30,14 @@ export const dynamic = 'force-dynamic'
  *                  next message no longer closes it). After that the confirmation stands; only an admin removes it, through
  *                  a Report on the thread: Admin › Moderation's ⋯ "Undo the seller's confirmation" (POST
  *                  /api/admin/moderate 'withdraw-deal' → service-deal-server.ts adminWithdrawDeal — not this route).
+ *   · 'request'  — the BUYER's "I bought this / I rented this / I had a lesson / I used this service" (owner, 2026-12-08: "both
+ *                  go now", choosing B). `listingId` is the snapshot, as for 'confirm'. canRequestDeal decides (the confirm's
+ *                  own thresholds, one waiting request per thread, a claimed storefront); the write takes the confirm's locks
+ *                  (the Conversation row, then the deal row) and leaves a row with nothing standing on it (dealRequested) —
+ *                  a new one, or a withdrawn one re-opened (revokedAt cleared: the 'withdraw' EVENT keeps the history) — plus
+ *                  a 'request' event and the buyer's 'deal_requested' line, whose ordinary unread / push / email path tells
+ *                  the seller. A PURCHASE (goods) can be confirmed only after such a request (the confirm below refuses a
+ *                  purchase with no row), so a goods thread gets no seller control until the buyer asks.
  *   · 'decline'  — the BUYER's "No, this didn't happen" from the review card, which opens only when now >= confirmedAt +
  *                  WITHDRAW_WINDOW_MINUTES (A2 — undo and review never overlap): the deal is marked declined by a
  *                  CONDITIONAL update (A3), no review is possible on it and it can never be confirmed again, and 3 declines
@@ -76,6 +86,7 @@ function refuse(reason: ServiceDealDenyReason): never {
     case 'withdraw_window_closed': throw new ApiError('withdraw_window_closed', 409)
     case 'review_not_open': throw new ApiError('review_not_open', 403)
     case 'review_window_closed': throw new ApiError('review_window_closed', 409)
+    case 'already_confirmed': throw new ApiError('already_confirmed', 409)
   }
 }
 
@@ -101,15 +112,15 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'deal-confirm'
   let body: { action?: unknown; listingId?: unknown }
   try { body = await req.json() } catch { throw new ApiError('bad_request', 400) }
   const action = body?.action
-  if (action !== 'confirm' && action !== 'withdraw' && action !== 'decline') throw new ApiError('bad_request', 400)
+  if (action !== 'confirm' && action !== 'withdraw' && action !== 'decline' && action !== 'request') throw new ApiError('bad_request', 400)
   const snapshot = typeof body.listingId === 'string' && body.listingId ? body.listingId : null
-  if (action === 'confirm' && !snapshot) throw new ApiError('bad_request', 400)
+  if ((action === 'confirm' || action === 'request') && !snapshot) throw new ApiError('bad_request', 400)
 
   const convo = await db.conversation.findUnique({
     where: { id },
     select: {
       id: true, listingId: true, buyerProfileId: true, sellerProfileId: true,
-      listing: { select: { id: true, sellerId: true, listingType: true, status: true, complianceStatus: true, verified: true, verificationNotes: true, category: { select: { slug: true } } } },
+      listing: { select: { id: true, sellerId: true, listingType: true, status: true, complianceStatus: true, verified: true, verificationNotes: true, affiliateUrl: true, category: { select: { slug: true } } } },
       seller: { select: { id: true, ownerId: true } },
       // Read for the confirm rule only, and only as an age — never sent to anyone. ⛔ NOT Profile.phone: PATCH /api/profile
       // writes it without an OTP (admin.ts getVerifiedPhone). The verified phone is the trust event read below.
@@ -137,6 +148,10 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'deal-confirm'
     }
     if (await db.review.findUnique({ where: { conversationId: id }, select: { id: true } })) refuse('already_reviewed')
     const d = deal!
+    // ⛔ A "NO" ON A DEAL THIS BUYER ASKED FOR IS NOT HELD AGAINST THE SELLER (plan review, 2026-12-08): the buyer said it
+    // happened, the seller agreed — a later "No" is the buyer's own change of mind, so it is recorded under its own action
+    // and never counted toward the seller's silent 'deal_declines' flag (three buyer accounts could otherwise flag any seller).
+    const askedByBuyer = !!(await db.dealConfirmationEvent.findFirst({ where: { conversationId: id, actorProfileId: me.id, action: 'request' }, select: { id: true } }))
     try {
       await db.$transaction(async (tx) => {
         // The row's lock first, then the database's clock (dbNow's rule): the deadlines are judged after any wait.
@@ -158,7 +173,7 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'deal-confirm'
         })
         if (r.count !== 1) throw new DealRaceLost()
         await tx.dealConfirmationEvent.create({
-          data: { conversationId: id, listingId: d.listingId, sellerId: d.sellerId, actorProfileId: me.id, buyerProfileId: me.id, action: 'declined' },
+          data: { conversationId: id, listingId: d.listingId, sellerId: d.sellerId, actorProfileId: me.id, buyerProfileId: me.id, action: askedByBuyer ? 'declined_own_request' : 'declined' },
         })
       })
     } catch (e) {
@@ -179,7 +194,7 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'deal-confirm'
     // dashboard / appeal reads exclude it; the console labels it). ⛔ COUNTED FROM THE EVENTS ('declined' by storefront,
     // rolling 90 days), never from DealConfirmation rows: account erasure deletes the rows but keeps the events (spec v3
     // A5), so a buyer erasing their account cannot wipe a seller's record. After the response, never failing it.
-    after(async () => {
+    if (!askedByBuyer) after(async () => {
       try {
         const since = new Date(now.getTime() - SERVICE_DEAL.DECLINE_FLAG_WINDOW_DAYS * DAY_MS)
         const declines = await db.dealConfirmationEvent.count({ where: { sellerId: d.sellerId, action: 'declined', createdAt: { gte: since } } })
@@ -189,6 +204,113 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'deal-confirm'
       }
     })
     return { ok: true, state: 'declined' }
+  }
+
+  // ── THE BUYER'S REQUEST ("I bought this — please confirm") ──────────────────────────────────────────────────────────────
+  if (action === 'request') {
+    if (convo.buyerProfileId !== me.id) throw new ApiError('forbidden', 403)
+    // A review seat writes no line into a teacher's thread (the seller branch's rule, the other way round).
+    if (await reviewSeatMeetsTeacher(me.id, convo.sellerProfileId, { actorEmail: me.email ?? null })) throw new ApiError('forbidden', 403)
+    if (convo.listingId !== snapshot) throw new ApiError('listing_changed', 409)
+    // ⛔ SCOPE — the same predicate as the seller's confirm (dealInScope), plus the desk check by seller AND listing.
+    const reqThreadKind = convo.listing ? await threadKind({ listingId: convo.listing.id }) : null
+    const reqDesk = await isEnoDeskThread(convo.seller.id, convo.listing?.id ?? null)
+    const reqScope = dealInScope({
+      listing: convo.listing ? { listingType: convo.listing.listingType, categorySlug: convo.listing.category?.slug ?? null, complianceStatus: convo.listing.complianceStatus, verified: convo.listing.verified, verificationNotes: convo.listing.verificationNotes, affiliateUrl: convo.listing.affiliateUrl } : null,
+      threadKind: reqThreadKind,
+      enoDesk: reqDesk,
+    })
+    if (!reqScope || !convo.listing) refuse('not_reviewable')
+    const reqListing = convo.listing!
+    const reqKind = reqScope as DealKind
+    const [reqDeal, reqReviewed, reqBlocked, reqBySender, reqPhone] = await Promise.all([
+      readDealConfirmation(id),
+      db.review.findUnique({ where: { conversationId: id }, select: { id: true } }).then((r) => !!r),
+      isBlockedBetween(me.id, convo.sellerProfileId),
+      db.message.groupBy({
+        by: ['senderProfileId'],
+        where: { conversationId: id, deletedAt: null, kind: { in: ['text', 'offer'] }, senderProfileId: { in: [me.id, ...(convo.sellerProfileId ? [convo.sellerProfileId] : [])] } },
+        _count: { _all: true },
+      }),
+      db.trustEvent.findFirst({ where: { subjectProfileId: me.id, reason: 'phone_verified' }, select: { id: true } }).then((e) => !!e),
+    ])
+    const sentBy = (pid: string | null) => (pid ? reqBySender.find((g) => g.senderProfileId === pid)?._count._all ?? 0 : 0)
+    const decision = canRequestDeal({
+      actorProfileId: me.id,
+      buyerProfileId: convo.buyerProfileId,
+      threadSellerProfileId: convo.sellerProfileId,
+      sellerOwnerId: convo.seller.ownerId,
+      kind: reqKind,
+      blocked: reqBlocked,
+      deal: reqDeal,
+      threadHasReview: reqReviewed,
+      messages: { buyer: sentBy(me.id), seller: sentBy(convo.sellerProfileId) },
+      buyer: { createdAt: convo.buyer.createdAt, phoneVerified: reqPhone, suspended: false },
+      now,
+    })
+    if (!decision.ok) {
+      if (decision.reason === 'not_yet_confirmable') throw new ApiError('not_yet_requestable', 403)
+      refuse(decision.reason)
+    }
+    const pending = { request: { kind: reqKind, state: 'pending' as const } }
+    if (decision.ok && decision.noop) return pending
+    const sellerProfileId = convo.sellerProfileId!
+    const fields = { listingId: reqListing.id, sellerId: convo.seller.id, sellerProfileId, buyerProfileId: me.id, kind: reqKind }
+    try {
+      await db.$transaction(async (tx) => {
+        // The confirm's locks, in its order: the thread row (a retarget or a concurrent confirm waits), then the listing re-read.
+        const locked = await tx.$queryRaw<{ listingId: string | null }[]>`SELECT "listingId" FROM "Conversation" WHERE "id" = ${id} FOR UPDATE`
+        if (locked[0]?.listingId !== reqListing.id) throw new ListingMoved()
+        // The listing re-read UNDER the lock and asked the scope question again (gate review, 2026-12-08): a seller who switched
+        // its type, added a partner link or had it taken down after the read above leaves nothing to ask about.
+        const held = await tx.listing.findUnique({ where: { id: reqListing.id }, select: { complianceStatus: true, verified: true, verificationNotes: true, listingType: true, affiliateUrl: true, category: { select: { slug: true } } } })
+        if (!held || dealInScope({ listing: { ...held, categorySlug: held.category?.slug ?? null }, threadKind: reqThreadKind, enoDesk: reqDesk }) !== reqKind) throw new ListingClosed()
+        if (await tx.review.findUnique({ where: { conversationId: id }, select: { id: true } })) throw new AlreadyReviewed()
+        // The row as it stands UNDER the lock (a confirm that landed meanwhile has set confirmedAt — then nothing is asked).
+        const row = await tx.dealConfirmation.findUnique({ where: { conversationId: id }, select: { conversationId: true } })
+        if (!row) {
+          await tx.dealConfirmation.create({ data: { conversationId: id, ...fields, confirmedAt: null, confirmCount: 0 } })
+        } else {
+          // ⚠️ CONDITIONAL: only a row with nothing standing that a confirm could still take — a withdrawn one is re-opened
+          // (revokedAt cleared; the 'withdraw' event keeps the history), never a confirmed, declined or reviewed one.
+          const r = await tx.dealConfirmation.updateMany({
+            where: { conversationId: id, confirmedAt: null, reviewId: null, declinedAt: null, confirmCount: { lt: SERVICE_DEAL.MAX_CONFIRMS_PER_THREAD } },
+            data: { ...fields, revokedAt: null },
+          })
+          if (r.count !== 1) throw new DealRaceLost()
+        }
+        await tx.dealConfirmationEvent.create({ data: { conversationId: id, listingId: reqListing.id, sellerId: convo.seller.id, actorProfileId: me.id, buyerProfileId: me.id, action: 'request' } })
+      })
+    } catch (e) {
+      const code = (e as { code?: string } | null)?.code
+      if (e instanceof ListingMoved) throw new ApiError('listing_changed', 409)
+      if (e instanceof ListingClosed) refuse('not_reviewable')
+      if (e instanceof AlreadyReviewed) refuse('already_reviewed')
+      if (e instanceof DealRaceLost || code === 'P2002') {
+        const again = await readDealConfirmation(id)
+        if (dealRequested(again)) return pending // the other tap won
+        refuse(again?.reviewId ? 'already_reviewed' : again?.declinedAt ? 'deal_declined' : again?.confirmedAt ? 'already_confirmed' : 'confirm_budget_spent')
+      }
+      if (isMissingRelation(e)) throw new ApiError('migration_pending', 503)
+      throw e
+    }
+    // The buyer's line, after the commit — its ordinary unread / push / email path is what tells the seller. Best effort: the
+    // row is the truth (the seller's control follows it on their next read).
+    try {
+      await insertMessage({ id, buyerProfileId: convo.buyerProfileId, sellerProfileId: convo.sellerProfileId, listingId: convo.listingId }, me.id, dealRequestedLine(reqKind), { kind: 'deal_requested' })
+    } catch (err) {
+      console.error('[deal] request line failed', err)
+    }
+    // ⚠️ A PLAIN LINE ONLY MOVES THE UNREAD BADGE (insertMessage notifies offers alone), so the seller is told here: a bell row
+    // and a push, after the response flushes (deal-request-reminders.ts — the 48 h reminder is its own type).
+    after(async () => {
+      try {
+        await notifyDealRequest({ sellerProfileId, conversationId: id, listingId: reqListing.id, kind: reqKind }, false)
+      } catch (err) {
+        console.error('[deal] request notify failed', err)
+      }
+    })
+    return pending
   }
 
   // ── THE SELLER: confirm / withdraw ────────────────────────────────────────────────────────────────────────────────────
@@ -201,26 +323,27 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'deal-confirm'
   if (await reviewSeatMeetsTeacher(me.id, convo.buyerProfileId, { actorEmail: me.email ?? null })) throw new ApiError('forbidden', 403)
   if (action === 'confirm' && convo.listingId !== snapshot) throw new ApiError('listing_changed', 409)
 
-  // ⛔ SCOPE — the one predicate the thread GET also asks (serviceDealInScope), plus the desk check by seller AND listing,
-  // which only this write path pays for. A missing check here cannot be caught by a value test, so a source-level test
-  // pins it (deal/route.scope.test.ts).
+  // ⛔ SCOPE — the one predicate the thread GET also asks (dealInScope: serviceDealInScope + a buyer-asked purchase), plus the
+  // desk check by seller AND listing, which only this write path pays for. A missing check here cannot be caught by a value
+  // test, so a source-level test pins it (deal/route.scope.test.ts).
   const kindOfThread = convo.listing ? await threadKind({ listingId: convo.listing.id }) : null
   const enoDesk = await isEnoDeskThread(convo.seller.id, convo.listing?.id ?? null)
-  let kind = serviceDealInScope({
-    listing: convo.listing ? { listingType: convo.listing.listingType, categorySlug: convo.listing.category?.slug ?? null, complianceStatus: convo.listing.complianceStatus, verified: convo.listing.verified, verificationNotes: convo.listing.verificationNotes } : null,
+  let kind: DealKind | null = dealInScope({
+    listing: convo.listing ? { listingType: convo.listing.listingType, categorySlug: convo.listing.category?.slug ?? null, complianceStatus: convo.listing.complianceStatus, verified: convo.listing.verified, verificationNotes: convo.listing.verificationNotes, affiliateUrl: convo.listing.affiliateUrl } : null,
     threadKind: kindOfThread,
     enoDesk,
   })
   // ⛔ THE UNDO FOLLOWS THE STORED DEAL (codex + opus, 2026-11-11): a seller who switched the listing's type inside the 10
   // minutes keeps the undo the confirm dialog promised, as the buyer's side follows the row. Never on a desk, never off a
-  // 'listing' thread; a confirm is a new act and still needs a rental / lesson / service listing.
-  if (action === 'withdraw' && !kind && !enoDesk && kindOfThread === 'listing' && convo.listing) {
+  // 'listing' thread; a confirm is a new act and still needs a deal listing. ⚠️ THE STORED KIND WINS WHENEVER THERE IS A ROW
+  // (2026-12-08): a confirmed rental switched to goods is now in scope as a 'purchase', and the undo must still name a rental.
+  if (action === 'withdraw' && !enoDesk && kindOfThread === 'listing' && convo.listing) {
     const stored = await readDealConfirmation(id)
-    kind = stored ? reviewBasis(stored.kind) : null
+    if (stored && isDealKind(stored.kind)) kind = stored.kind
   }
   if (!kind || !convo.listing) refuse('not_reviewable')
   const listing = convo.listing!
-  const dealKind = kind as ServiceDealKind
+  const dealKind = kind as DealKind
 
   const [deal, threadHasReview, blocked] = await Promise.all([
     readDealConfirmation(id),
@@ -235,12 +358,19 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'deal-confirm'
         kind: dealKind,
         state: dealState(row, threadHasReview),
         confirmsLeft: confirmsLeft(row),
+        ...(dealRequested(row) ? { requested: true } : {}),
         ...(until ? { withdrawUntil: until.toISOString() } : {}),
       },
     }
   }
 
   if (action === 'confirm') {
+    // ⛔ A PURCHASE ONLY AFTER THE BUYER ASKED (2026-12-08): goods keep the named-buyer loop ("Who bought it?") for a seller who
+    // acts first; this loop exists for the buyer's "I bought this". So a waiting request, or a purchase row the seller undid
+    // (a re-confirm) — never a fresh row, nor a withdrawn rental whose listing became goods.
+    if (dealKind === 'purchase' && deal?.kind !== 'purchase') refuse('not_reviewable')
+    // A request names what the buyer said happened: a listing switched since (a rental asked, now goods) cannot confirm it.
+    if (dealRequested(deal) && deal!.kind !== dealKind) refuse('not_reviewable')
     const since24h = new Date(now.getTime() - DAY_MS)
     let confirmsLast24h: number
     try {
@@ -303,7 +433,10 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'deal-confirm'
         const at = await dbNow(tx)
         const recount = await tx.dealConfirmationEvent.count({ where: { actorProfileId: me.id, action: 'confirm', createdAt: { gte: since24h } } })
         if (recount >= SERVICE_DEAL.DAILY_CONFIRMS_PER_SELLER) throw new ConfirmCapReached()
-        if (!deal) {
+        // The row as it stands UNDER the thread lock (plan review, 2026-12-08): a buyer's request takes the same lock, so a row it
+        // created after the read above is seen here and updated, never re-created (a P2002 that would read as "no confirms left").
+        const rowNow = await tx.dealConfirmation.findUnique({ where: { conversationId: id }, select: { conversationId: true } })
+        if (!rowNow) {
           // P2002 on conversationId (a double tap that both read "no row") is caught below and answered idempotently.
           await tx.dealConfirmation.create({ data: { conversationId: id, ...fields, confirmedAt: at, confirmCount: 1 } })
         } else {

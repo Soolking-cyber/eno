@@ -23,6 +23,8 @@
 // client component. Callers do the reads and the writes; this file decides. Every rule checks IDENTITY BEFORE OUTCOME, so
 // a stranger gets one reason whatever state the deal is in.
 
+import { isGoodsSale } from '@/lib/trade-loop'
+
 const MINUTE_MS = 60_000
 const DAY_MS = 86_400_000
 
@@ -63,6 +65,25 @@ export type ServiceDealKind = (typeof SERVICE_DEAL_KINDS)[number]
 export const isServiceDealKind = (v: unknown): v is ServiceDealKind => typeof v === 'string' && (SERVICE_DEAL_KINDS as readonly string[]).includes(v)
 
 /**
+ * ⚠️ GOODS JOIN THE LOOP AS 'purchase' (owner, 2026-12-08: "both go now", choosing B — "an 'I bought this' button for the
+ * buyer; the seller confirms with one tap, and the existing review card then opens … every goods review stays 'Verified
+ * buyer' and counts toward trust"). A purchase deal is the named-buyer loop (trade-loop.ts) the other way round — the buyer
+ * asks, the seller confirms — so its review is written with basis NULL: "Verified buyer", a trust input like a named sale
+ * (reviewBasisForDeal). ⛔ It never marks the listing sold (a shop with stock keeps selling); it binds this thread only.
+ * ⛔ A purchase deal exists only because the BUYER asked (canRequestDeal): the seller's confirm refuses a purchase with no row
+ * (deal/route.ts), and the seller's control is sent only once a row exists — goods threads get no new control otherwise.
+ * Rentals, lessons and services keep spec v3 A1/A4 unchanged: "Confirmed …", never "Verified", no trust input.
+ */
+export const DEAL_KINDS = [...SERVICE_DEAL_KINDS, 'purchase'] as const
+export type DealKind = (typeof DEAL_KINDS)[number]
+export const isDealKind = (v: unknown): v is DealKind => typeof v === 'string' && (DEAL_KINDS as readonly string[]).includes(v)
+
+/** What a DealConfirmation row's kind means for its review: NULL ("Verified buyer", a trust input) for a purchase. */
+export function reviewBasisForDeal(kind: DealKind): ServiceDealKind | null {
+  return kind === 'purchase' ? null : kind
+}
+
+/**
  * Is this listing a RENTAL, a LESSON or a SERVICE — the only listings the service-deal loop describes?
  *   · 'rental'  — the rentals category (a rental whatever the type says — listingLdKind's guard), or listingType 'rent';
  *   · 'lesson'  — a teacher profile (listingType 'teacher');
@@ -85,8 +106,8 @@ export function serviceDealKind(l: { listingType?: string | null; categorySlug?:
 
 /** The facts serviceDealInScope reads — all of them already on the thread, no extra query. */
 export type ServiceDealScope = {
-  /** The thread's anchor listing; null on a support / desk thread. */
-  listing: { listingType?: string | null; categorySlug?: string | null; complianceStatus?: string | null; verified?: boolean | null; verificationNotes?: string | null } | null
+  /** The thread's anchor listing; null on a support / desk thread. `affiliateUrl`: dealInScope's partner rule. */
+  listing: { listingType?: string | null; categorySlug?: string | null; complianceStatus?: string | null; verified?: boolean | null; verificationNotes?: string | null; affiliateUrl?: string | null } | null
   /** threadKind — only an ordinary 'listing' thread (never the visa or itinerary desk). */
   threadKind: string | null
   /** The thread's seller is one of eno's own desks (rental / jobs / support, or the visa / trip desk storefront). */
@@ -104,6 +125,20 @@ export function serviceDealInScope(s: ServiceDealScope): ServiceDealKind | null 
   return serviceDealKind(s.listing)
 }
 
+/**
+ * The kind of deal THIS THREAD can carry — serviceDealInScope, plus 'purchase' on a goods sale (trade-loop.ts isGoodsSale,
+ * the "Who bought it?" sheet's own rule). ⛔ NOT A LINKED LISTING: a listing with an outbound link (a partner's "Buy now",
+ * an imported shop) is bought at the merchant, never through eno — trust.ts keeps those out of every sale count too.
+ */
+export function dealInScope(s: ServiceDealScope): DealKind | null {
+  const service = serviceDealInScope(s)
+  if (service) return service
+  if (!s.listing || s.threadKind !== 'listing' || s.enoDesk) return null
+  if (s.listing.complianceStatus === 'taken_down' || s.listing.verified === false || s.listing.verificationNotes === 'licence:held') return null
+  if (s.listing.affiliateUrl) return null
+  return isGoodsSale(s.listing) ? 'purchase' : null
+}
+
 /** The stored row, as the rules read it (DealConfirmation, prisma/schema.prisma). */
 export type DealRow = {
   listingId: string
@@ -116,6 +151,16 @@ export type DealRow = {
   declinedAt: Date | null
   confirmCount: number
   reviewId: string | null
+  /** The row's last write — for a REQUESTED row, when the buyer asked (dealRequested). Optional: older fixtures omit it. */
+  updatedAt?: Date | null
+}
+
+/**
+ * THE BUYER ASKED AND THE SELLER HAS NOT ANSWERED: a row with nothing standing on it. A confirm always sets confirmedAt, an
+ * undo sets revokedAt, a "No" declinedAt and a review reviewId, so this state exists only through canRequestDeal's write.
+ */
+export function dealRequested(deal: DealRow | null | undefined): boolean {
+  return !!deal && !deal.confirmedAt && !deal.revokedAt && !deal.declinedAt && !deal.reviewId
 }
 
 /** The seller's view of the deal: 'reviewed' wins (any review of this thread — an offer-path one too), then 'declined'. */
@@ -162,6 +207,7 @@ export type ServiceDealDenyReason =
   | 'review_not_open'
   | 'review_window_closed'
   | 'listing_unavailable'
+  | 'already_confirmed'
 
 export type ServiceDealDecision = { ok: true } | { ok: false; reason: ServiceDealDenyReason }
 const ALLOW = { ok: true } as const
@@ -182,8 +228,8 @@ export type ConfirmContext = {
   buyerProfileId: string
   /** Seller.ownerId of the thread's storefront. */
   sellerOwnerId: string | null
-  /** serviceDealInScope for this thread (null = out of scope). */
-  kind: ServiceDealKind | null
+  /** dealInScope for this thread (null = out of scope); a 'purchase' only once the buyer asked (deal/route.ts). */
+  kind: DealKind | null
   /** A block either way between the two (user-blocks.ts). */
   blocked: boolean
   deal: DealRow | null
@@ -220,6 +266,48 @@ export function canConfirmDeal(ctx: ConfirmContext): { ok: true; noop: boolean }
   const ageMs = ctx.now.getTime() - ctx.buyer.createdAt.getTime()
   if (ctx.buyer.suspended || (!ctx.buyer.phoneVerified && ageMs < SERVICE_DEAL.MIN_BUYER_ACCOUNT_DAYS * DAY_MS)) return deny('not_yet_confirmable')
   if (ctx.confirmsLast24h >= SERVICE_DEAL.DAILY_CONFIRMS_PER_SELLER) return deny('confirm_cap')
+  return { ok: true, noop: false }
+}
+
+export type RequestContext = {
+  actorProfileId: string | null
+  /** Conversation.buyerProfileId / sellerProfileId, and Seller.ownerId of the thread's storefront. */
+  buyerProfileId: string
+  threadSellerProfileId: string | null
+  sellerOwnerId: string | null
+  /** dealInScope for this thread (null = out of scope). */
+  kind: DealKind | null
+  blocked: boolean
+  deal: DealRow | null
+  threadHasReview: boolean
+  messages: { buyer: number; seller: number }
+  /** The asking buyer's own account (the seller's confirm would refuse a younger one — never ask for a confirm that cannot come). */
+  buyer: { createdAt: Date; phoneVerified: boolean; suspended: boolean }
+  now: Date
+}
+
+/**
+ * May the BUYER ask the seller to confirm ("I bought this" / "I rented this" / …)? `noop: true` = a request is already
+ * waiting — an idempotent re-tap, no second line. ⛔ ONE WAITING REQUEST PER THREAD, and a new one only while the thread has a
+ * confirm left (an undone confirm leaves one; a moderator's undo spends them all), so a buyer cannot spam the seller.
+ * ⛔ THE SAME THRESHOLDS THE SELLER'S CONFIRM APPLIES (canConfirmDeal): a request the seller could not confirm is refused
+ * here, never left hanging. ⛔ A CLAIMED STOREFRONT ONLY: the thread's seller profile must own it (the row's seller is NOT NULL).
+ */
+export function canRequestDeal(ctx: RequestContext): { ok: true; noop: boolean } | { ok: false; reason: ServiceDealDenyReason } {
+  if (!ctx.actorProfileId || ctx.actorProfileId !== ctx.buyerProfileId) return deny('not_the_buyer')
+  if (!ctx.threadSellerProfileId || !ctx.sellerOwnerId || ctx.threadSellerProfileId !== ctx.sellerOwnerId) return deny('not_reviewable')
+  if (ctx.threadSellerProfileId === ctx.actorProfileId) return deny('buyer_is_seller')
+  if (!ctx.kind) return deny('not_reviewable')
+  if (ctx.blocked) return deny('blocked')
+  const state = dealState(ctx.deal, ctx.threadHasReview)
+  if (state === 'reviewed') return deny('already_reviewed')
+  if (state === 'declined') return deny('deal_declined')
+  if (state === 'confirmed') return deny('already_confirmed')
+  if (dealRequested(ctx.deal)) return { ok: true, noop: true }
+  if (confirmsLeft(ctx.deal) <= 0) return deny('confirm_budget_spent')
+  if (ctx.messages.buyer < SERVICE_DEAL.MIN_BUYER_MESSAGES || ctx.messages.seller < SERVICE_DEAL.MIN_SELLER_MESSAGES) return deny('too_few_messages')
+  const ageMs = ctx.now.getTime() - ctx.buyer.createdAt.getTime()
+  if (ctx.buyer.suspended || (!ctx.buyer.phoneVerified && ageMs < SERVICE_DEAL.MIN_BUYER_ACCOUNT_DAYS * DAY_MS)) return deny('not_yet_confirmable')
   return { ok: true, noop: false }
 }
 
@@ -293,26 +381,47 @@ export function declinesWarrantFlag(declinesInWindow: number): boolean {
 // 'text' may be recalled, so these stay as the in-thread record for both people and for an admin reading a reported thread.
 // Each viewer sees their own language's half (localizeDealLine) — the offer-lines.ts pattern. Client-safe.
 
-export const DEAL_CONFIRMED_LINES: Record<ServiceDealKind, { vi: string; en: string }> = {
+export const DEAL_CONFIRMED_LINES: Record<DealKind, { vi: string; en: string }> = {
   rental: { vi: 'Đã xác nhận cho thuê', en: 'Rental confirmed' },
   lesson: { vi: 'Đã xác nhận buổi học', en: 'Lesson confirmed' },
   service: { vi: 'Đã xác nhận dịch vụ', en: 'Service confirmed' },
+  purchase: { vi: 'Đã xác nhận mua bán', en: 'Purchase confirmed' },
+}
+/**
+ * THE BUYER'S REQUEST LINE (message kind 'deal_requested', 2026-12-08) — the 'deal_confirmed' class, but BUYER-authored
+ * (messages.ts insertMessage checks the author is the thread's buyer and the body canonical). Its ordinary unread / push /
+ * email path is what tells the seller.
+ */
+export const DEAL_REQUESTED_LINES: Record<DealKind, { vi: string; en: string }> = {
+  rental: { vi: 'Tôi đã thuê — vui lòng xác nhận', en: 'I rented this — please confirm' },
+  lesson: { vi: 'Tôi đã học — vui lòng xác nhận', en: 'I had a lesson — please confirm' },
+  service: { vi: 'Tôi đã dùng dịch vụ — vui lòng xác nhận', en: 'I used this service — please confirm' },
+  purchase: { vi: 'Tôi đã mua — vui lòng xác nhận', en: 'I bought this — please confirm' },
 }
 export const DEAL_WITHDRAWN_LINE_PARTS = { vi: 'Đã rút lại xác nhận', en: 'Confirmation withdrawn' } as const
 
 const CONFIRMED_MARK = '✅'
 const WITHDRAWN_MARK = '↩️'
+const REQUESTED_MARK = '🙋'
 
 /** The persisted bilingual body of a 'deal_confirmed' line. */
-export function dealConfirmedLine(kind: ServiceDealKind): string {
+export function dealConfirmedLine(kind: DealKind): string {
   const l = DEAL_CONFIRMED_LINES[kind]
   return `${CONFIRMED_MARK} ${l.vi} · ${l.en}`
+}
+/** The persisted bilingual body of a 'deal_requested' line. */
+export function dealRequestedLine(kind: DealKind): string {
+  const l = DEAL_REQUESTED_LINES[kind]
+  return `${REQUESTED_MARK} ${l.vi} · ${l.en}`
 }
 /** The persisted bilingual body of a 'deal_withdrawn' line. */
 export const DEAL_WITHDRAWN_LINE = `${WITHDRAWN_MARK} ${DEAL_WITHDRAWN_LINE_PARTS.vi} · ${DEAL_WITHDRAWN_LINE_PARTS.en}`
 
-const DEAL_LINE_KINDS = new Set<string>(['deal_confirmed', 'deal_withdrawn'])
+const DEAL_LINE_KINDS = new Set<string>(['deal_confirmed', 'deal_withdrawn', 'deal_requested'])
+/** Every server-written deal line (rendered as a centred note). The AUTHOR rule differs: see isSellerDealLineKind. */
 export const isDealLineKind = (kind: string | null | undefined): boolean => !!kind && DEAL_LINE_KINDS.has(kind)
+/** The SELLER's lines (confirmed / withdrawn); 'deal_requested' is the buyer's. */
+export const isSellerDealLineKind = (kind: string | null | undefined): boolean => kind === 'deal_confirmed' || kind === 'deal_withdrawn'
 
 /**
  * A deal line in the viewer's language: '✅ Đã xác nhận cho thuê' for a Vietnamese reader, '✅ Rental confirmed' for every
@@ -322,8 +431,9 @@ export const isDealLineKind = (kind: string | null | undefined): boolean => !!ki
  */
 export function localizeDealLine(text: string, lang: string): string {
   const vi = lang === 'vi'
-  for (const k of SERVICE_DEAL_KINDS) {
+  for (const k of DEAL_KINDS) {
     if (text === dealConfirmedLine(k)) return `${CONFIRMED_MARK} ${vi ? DEAL_CONFIRMED_LINES[k].vi : DEAL_CONFIRMED_LINES[k].en}`
+    if (text === dealRequestedLine(k)) return `${REQUESTED_MARK} ${vi ? DEAL_REQUESTED_LINES[k].vi : DEAL_REQUESTED_LINES[k].en}`
   }
   if (text === DEAL_WITHDRAWN_LINE) return `${WITHDRAWN_MARK} ${vi ? DEAL_WITHDRAWN_LINE_PARTS.vi : DEAL_WITHDRAWN_LINE_PARTS.en}`
   return text

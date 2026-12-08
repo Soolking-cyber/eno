@@ -20,10 +20,12 @@ describe('the deal route carries every exclusion', () => {
     expect(route).toMatch(/if \(await isSellerHiddenHere\(convo\.seller\.id\)\) throw new ApiError\('not_found', 404\)/)
   })
 
-  it('scope = serviceDealInScope over the thread kind and the desk check by seller AND listing', () => {
+  it('scope = dealInScope (serviceDealInScope + a buyer-asked purchase) over the thread kind and the desk check by seller AND listing', () => {
     expect(route).toMatch(/await threadKind\(\{ listingId: convo\.listing\.id \}\)/)
     expect(route).toMatch(/await isEnoDeskThread\(convo\.seller\.id, convo\.listing\?\.id \?\? null\)/)
-    expect(route).toMatch(/serviceDealInScope\(\{[\s\S]*?threadKind: kindOfThread,[\s\S]*?enoDesk,[\s\S]*?\}\)/)
+    expect(route).toMatch(/dealInScope\(\{[\s\S]*?threadKind: kindOfThread,[\s\S]*?enoDesk,[\s\S]*?\}\)/)
+    // The buyer's request asks the same predicate, with its own desk check (2026-12-08).
+    expect(route).toMatch(/dealInScope\(\{[\s\S]*?threadKind: reqThreadKind,[\s\S]*?enoDesk: reqDesk,[\s\S]*?\}\)/)
     expect(route).toMatch(/if \(!kind \|\| !convo\.listing\) refuse\('not_reviewable'\)/)
   })
 
@@ -49,7 +51,7 @@ describe('the desk check itself', () => {
 
   it('the thread GET asks the same rule, never on a desk thread or the support operator\'s side', () => {
     expect(threadGet).toMatch(/const dealThread = \(iAmBuyer \|\| iAmSeller\) && !isDeskThread && kind === 'listing' && !!convo\.listing\n/)
-    expect(threadGet).toMatch(/const dealKindHere = dealThread\s*\?\s*serviceDealInScope\(/)
+    expect(threadGet).toMatch(/const scopeHere: DealKind \| null = dealThread\s*\?\s*dealInScope\(/)
     expect(threadGet).toMatch(/threadKind: kind,/)
     // ⛔ THE ROW DECIDES on the buyer side, but only on such a thread — the row is never read on a desk / support thread.
     expect(threadGet).toMatch(/if \(iAmBuyer && !iAmSeller && dealThread && convo\.listing && \(dealKindHere \|\| !hasReviewed\)\) \{/)

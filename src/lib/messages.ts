@@ -29,7 +29,7 @@ import {
   RENTAL_CHECK_REQUEST_ID_RE, type AvailabilityRequestMeta,
 } from '@/lib/rental-check/shared'
 import { cutText } from '@/lib/feed-text'
-import { DEAL_WITHDRAWN_LINE, SERVICE_DEAL_KINDS, dealConfirmedLine, isDealLineKind } from '@/lib/service-deal'
+import { DEAL_KINDS, DEAL_WITHDRAWN_LINE, dealConfirmedLine, dealRequestedLine, isDealLineKind } from '@/lib/service-deal'
 import { PARTNER_BUY_LINE, PARTNER_WELCOME_LINES } from './partner-welcome-line'
 
 // ---------------------------------------------------------------------------
@@ -92,6 +92,9 @@ export const MESSAGE_KINDS = [
   // 'text' is recallable, so these stay as the in-thread record for both people and for an admin reading a reported thread.
   'deal_confirmed',
   'deal_withdrawn',
+  // ⚠️ THE BUYER'S REQUEST LINE (2026-12-08, "I bought this — please confirm"): the same class, but written for the thread's
+  // BUYER by POST /api/conversations/[id]/deal {action:'request'}; insertMessage refuses any other author or body.
+  'deal_requested',
   // ⚠️ THE PARTNER WELCOME (src/lib/partner-welcome.ts, owner 2026-11-18) — the deal lines' class: no metaJson, one fixed
   // bilingual body (PARTNER_WELCOME_LINE), shown in the viewer's language. SERVER-AUTHORED ONLY, by maybeSendPartnerWelcome
   // after a customer's message to a partner shop: insertMessage below refuses it unless the sender is the thread's seller and
@@ -935,8 +938,12 @@ export async function insertMessage(convo: ConvoForSend, senderId: string, text:
   // THE SERVICE-DEAL LINES (see MESSAGE_KINDS): only the thread's seller, only a canonical bilingual body. Gate zero (no
   // route forwards a client kind) is an absence, so it is not trusted alone — the visa gates' rule.
   if (isDealLineKind(kind)) {
-    if (!convo.sellerProfileId || convo.sellerProfileId !== senderId) throw new Error('deal_line_author_forbidden')
-    const canonical = kind === 'deal_withdrawn' ? text === DEAL_WITHDRAWN_LINE : SERVICE_DEAL_KINDS.some((k) => text === dealConfirmedLine(k))
+    // The buyer's request line is the buyer's; the confirmed / withdrawn lines are the seller's.
+    const author = kind === 'deal_requested' ? convo.buyerProfileId : convo.sellerProfileId
+    if (!author || author !== senderId) throw new Error('deal_line_author_forbidden')
+    const canonical = kind === 'deal_withdrawn' ? text === DEAL_WITHDRAWN_LINE
+      : kind === 'deal_requested' ? DEAL_KINDS.some((k) => text === dealRequestedLine(k))
+      : DEAL_KINDS.some((k) => text === dealConfirmedLine(k))
     if (!canonical) throw new Error('deal_line_body_invalid')
   }
   if (kind === 'partner_welcome') {

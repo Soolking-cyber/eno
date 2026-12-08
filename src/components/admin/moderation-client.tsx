@@ -79,7 +79,7 @@ export type ModCase = {
    * liveDealsFor). Its presence puts "Undo the seller's confirmation" in the ⋯ menu; `confirmedAt` is sent back so the
    * server undoes exactly the confirmation shown here.
    */
-  dealConfirmation?: { kind: 'rental' | 'lesson' | 'service'; confirmedAt: string } | null
+  dealConfirmation?: { kind: 'rental' | 'lesson' | 'service' | 'purchase'; confirmedAt: string } | null
 }
 
 const REASON_LABEL: Record<string, string> = {

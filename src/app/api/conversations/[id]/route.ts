@@ -30,7 +30,7 @@ import { isEVisaProductListing } from '@/lib/evisa-listing'
 import { storefrontAvatarUrl } from '@/lib/storefront-avatar'
 import { SALE_FACTS_SELECT, saleFacts } from '@/lib/core/sale-loop'
 import { mayReviewDeal } from '@/lib/trade-loop'
-import { confirmsLeft, dealState, mayReviewServiceDeal, reviewBasis, serviceDealInScope, withdrawUntil } from '@/lib/service-deal'
+import { confirmsLeft, dealInScope, dealRequested, dealState, isDealKind, mayReviewServiceDeal, withdrawUntil, type DealKind } from '@/lib/service-deal'
 import { dealListingCompliance, readDealConfirmation } from '@/lib/service-deal-server'
 
 export const runtime = 'nodejs'
@@ -196,7 +196,7 @@ export const GET = route({ auth: 'userId', agent: true }, async ({ req, params, 
       // (`identityMarkNotice` — a scalar of the row already read, so no round-trip of its own) are read for the school's
       // ONE boolean below (`teacherIdentityVerified`) and never sent — not the account id, the name, the hide or the
       // cached version (the `listing` below is built field by field).
-      listing: { select: { id: true, title: true, images: true, price: true, currency: true, priceUnit: true, negotiable: true, availabilityConfirmedAt: true, ...SALE_FACTS_SELECT, status: true, listingType: true, verified: true, verificationNotes: true, subcategorySlug: true, identityMarkNotice: true, category: { select: { slug: true } }, teacherProfile: { select: { status: true, videoOnRequest: true, ...IDENTITY_MARK_TP_SELECT, private: { select: { videoPath: true, phone: true } } } } } },
+      listing: { select: { id: true, title: true, images: true, price: true, currency: true, priceUnit: true, negotiable: true, availabilityConfirmedAt: true, ...SALE_FACTS_SELECT, status: true, listingType: true, verified: true, affiliateUrl: true, verificationNotes: true, subcategorySlug: true, identityMarkNotice: true, category: { select: { slug: true } }, teacherProfile: { select: { status: true, videoOnRequest: true, ...IDENTITY_MARK_TP_SELECT, private: { select: { videoPath: true, phone: true } } } } } },
       // Teachers (2026-09-30): the teacher's revocable share — decides the thread's contact strip.
       teacherContactShare: { select: { revokedAt: true, phoneShared: true } },
       // …and the intro video sent on request (2026-10-07): its own grant, and the school's ask.
@@ -418,18 +418,25 @@ export const GET = route({ auth: 'userId', agent: true }, async ({ req, params, 
    * listing as it is now: a confirm is a new act about a rental / lesson / service, and the deal route refuses any other.
    */
   const dealThread = (iAmBuyer || iAmSeller) && !isDeskThread && kind === 'listing' && !!convo.listing
-  const dealKindHere = dealThread
-    ? serviceDealInScope({
-      listing: convo.listing ? { listingType: convo.listing.listingType, categorySlug: convo.listing.category?.slug ?? null, complianceStatus: convo.listing.complianceStatus, verified: convo.listing.verified, verificationNotes: convo.listing.verificationNotes } : null,
+  const scopeHere: DealKind | null = dealThread
+    ? dealInScope({
+      listing: convo.listing ? { listingType: convo.listing.listingType, categorySlug: convo.listing.category?.slug ?? null, complianceStatus: convo.listing.complianceStatus, verified: convo.listing.verified, verificationNotes: convo.listing.verificationNotes, affiliateUrl: convo.listing.affiliateUrl } : null,
       threadKind: kind,
       enoDesk: false,
     })
     : null
+  // The rental / lesson / service the listing is NOW (the 2026-11-11 rules, unchanged), and apart from it a goods sale that a
+  // buyer may ASK about (B, 2026-12-08) — a purchase is never the seller's to start, so it never counts as `dealKindHere`.
+  const dealKindHere: DealKind | null = scopeHere === 'purchase' ? null : scopeHere
+  const purchaseHere = scopeHere === 'purchase'
+  // The visa / trip storefront (a HIDDEN_DESK_OWNER_EMAILS account's) takes no deal — the deal route's own desk check, answered
+  // from the join already made (opus, round 6 of 2026-11-11), for both sides.
+  const deskStorefront = HIDDEN_DESK_OWNER_EMAILS.includes(convo.seller.owner?.email?.toLowerCase() ?? '')
   let dealPayload: Record<string, unknown> = {}
   if (iAmBuyer && !iAmSeller && dealThread && convo.listing && (dealKindHere || !hasReviewed)) {
     const dealRow = await readDealConfirmation(id, { failSoft: true })
-    const rowKind = reviewBasis(dealRow?.kind)
-    const shownKind = rowKind ?? dealKindHere
+    const rowKind: DealKind | null = dealRow && isDealKind(dealRow.kind) ? dealRow.kind : null
+    const shownKind = rowKind ?? dealKindHere ?? (purchaseHere && !hasReviewed ? 'purchase' : null)
     if (shownKind) {
       let mayReviewService = false
       if (!hasReviewed && dealRow && rowKind) {
@@ -441,13 +448,28 @@ export const GET = route({ auth: 'userId', agent: true }, async ({ req, params, 
           console.error('[conversations] deal listing read failed', e)
         }
       }
-      dealPayload = { mayReviewService, dealKind: shownKind }
+      /**
+       * B — THE BUYER'S "I BOUGHT THIS" (owner 2026-12-08): 'pending' while their request waits on the seller; 'available' on a
+       * claimed storefront (the thread's seller profile owns it — a row's seller is NOT NULL) while nothing stands on the
+       * thread and a confirm is left (deal route canRequestDeal; the message thresholds are the client's to show and the
+       * route's to refuse). Omitted otherwise, and a goods thread with nothing to ask sends no deal keys at all.
+       */
+      const claimed = !!convo.sellerProfileId && convo.seller.ownerId === convo.sellerProfileId && !deskStorefront
+      const dealRequest = hasReviewed ? undefined
+        : dealRequested(dealRow) ? 'pending'
+        : claimed && (!!dealKindHere || purchaseHere) && dealState(dealRow, false) === 'none' && confirmsLeft(dealRow) > 0 ? 'available'
+        : undefined
+      if (rowKind || shownKind !== 'purchase' || dealRequest) {
+        dealPayload = { mayReviewService, dealKind: shownKind, ...(dealRequest ? { dealRequest } : {}) }
+      }
     }
   } else if (iAmSeller && dealThread) {
     // ⛔ THE SELLER'S CONTROL FOLLOWS THE STORED DEAL TOO (codex + opus, 2026-11-11): a confirmed rental switched to 'sell'
     // inside the 10 minutes keeps its undo (the deal route takes it from the row). No row and an out-of-scope listing: no keys.
     const dealRow = await readDealConfirmation(id, { failSoft: true })
-    const shownKind = reviewBasis(dealRow?.kind) ?? dealKindHere
+    // ⛔ A PURCHASE ONLY ONCE THE BUYER ASKED: with no row, a goods thread gets no control — nor this Review read (shownKind is
+    // null there, as before 2026-12-08).
+    const shownKind = (dealRow && isDealKind(dealRow.kind) ? dealRow.kind : null) ?? dealKindHere
     if (shownKind) {
       let threadReviewed = false
       try {
@@ -462,8 +484,12 @@ export const GET = route({ auth: 'userId', agent: true }, async ({ req, params, 
       // account owns (deskSellerIds), and this thread's seller row already carries its owner — so the same question is
       // answered from the join already made, with NO query on this polled route (opus, round 6). Its visa and trip
       // threads never get here: they are 'visa' / 'itinerary' threads where those run, and that seller is hidden where not.
-      const ownerEmail = convo.seller.owner?.email?.toLowerCase() ?? ''
-      const confirmable = !!dealKindHere && (!!dealRow || !HIDDEN_DESK_OWNER_EMAILS.includes(ownerEmail))
+      // A purchase is confirmable only on the buyer's request, or as the re-confirm of a purchase row (the seller's own undo
+      // within its 10 minutes) — the deal route's rule; a withdrawn rental switched to goods offers nothing.
+      // And a waiting request is confirmable only as what the buyer asked (a rental asked, the listing now goods: nothing).
+      const purchaseAsked = purchaseHere && dealRow?.kind === 'purchase'
+      const askedFits = !dealRequested(dealRow) || dealRow?.kind === scopeHere
+      const confirmable = askedFits && (!!dealKindHere || purchaseAsked) && (!!dealRow || !deskStorefront)
       if (confirmable || state !== 'none') {
         dealPayload = {
           deal: {
@@ -471,6 +497,8 @@ export const GET = route({ auth: 'userId', agent: true }, async ({ req, params, 
             state,
             confirmsLeft: confirmsLeft(dealRow),
             ...(until ? { withdrawUntil: until.toISOString() } : {}),
+            // B: the buyer asked and is waiting — the chat shows "{name} says they bought this — Confirm?".
+            ...(state === 'none' && dealRequested(dealRow) ? { requested: true } : {}),
           },
         }
       }

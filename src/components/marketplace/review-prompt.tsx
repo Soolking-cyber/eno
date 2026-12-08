@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input'
 import { useLanguage } from '@/context/language-context'
 import { haptic } from '@/lib/haptics'
 import { OBJECTIONABLE_CONTENT, objectionableCopy } from '@/lib/ugc-copy'
-import type { ServiceDealKind } from '@/lib/service-deal'
+import type { DealKind } from '@/lib/service-deal'
 
 /**
  * Post-transaction review prompt for the BUYER, shared by the full thread page
@@ -41,7 +41,7 @@ export function ReviewPrompt({
   sellerName: string
   conversationId: string
   /** Set when the card is open on the strength of a seller-confirmed service deal: the "did you…?" question comes first. */
-  dealKind?: ServiceDealKind | null
+  dealKind?: DealKind | null
   className?: string
 }) {
   const { tr } = useLanguage()
@@ -132,7 +132,7 @@ export function ReviewPrompt({
       if (res.status === 403 && err === 'not_transacted') {
         setState('dismissed')
         toast.error(dealKind
-          // A SERVICE deal: no "item", no "buyer" — the confirmation stopped counting (withdrawn by an admin, taken down).
+          // A deal (a service or a buyer-asked purchase): the confirmation stopped counting (withdrawn by an admin, taken down).
           ? tr('This can no longer be reviewed from this chat.', 'Không thể đánh giá từ cuộc trò chuyện này nữa.')
           : tr('Only the buyer of this item can review the seller.', 'Chỉ người mua món hàng này mới có thể đánh giá người bán.'))
         return
@@ -179,7 +179,9 @@ export function ReviewPrompt({
   }
 
   if (state === 'question' || state === 'declining') {
-    const question = dealKind === 'lesson'
+    const question = dealKind === 'purchase'
+      ? tr('Did you buy from {seller}?', 'Bạn đã mua của {seller} chưa?')
+      : dealKind === 'lesson'
       ? tr('Did you have a lesson with {seller}?', 'Bạn đã học với {seller} chưa?')
       : dealKind === 'service'
         ? tr("Did you use {seller}'s service?", 'Bạn đã dùng dịch vụ của {seller} chưa?')

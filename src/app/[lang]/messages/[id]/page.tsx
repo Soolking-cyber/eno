@@ -29,7 +29,7 @@ import { refusalToast } from '@/lib/refusal-toast'
 import { ACCOUNT_CHANGED, actingAccountHeaders } from '@/lib/api/acting-account'
 import { haptic } from '@/lib/haptics'
 import { localizeOfferLine } from '@/lib/offer-lines'
-import { isDealLineKind, localizeDealLine, type ServiceDealKind } from '@/lib/service-deal'
+import { SERVICE_DEAL, isDealLineKind, localizeDealLine, type DealKind } from '@/lib/service-deal'
 import { isPartnerBuyMessage, localizePartnerWelcome } from '@/lib/partner-welcome-line'
 import { localizeChatText, localizeSystemLine } from '@/lib/chat-phrases'
 import { containsPhoneNumber } from '@/lib/phone'
@@ -57,6 +57,7 @@ import { isStopReply } from '@/lib/teachers/job-dms/replies'
 import { enoMessageLinks, jobsDeskLinks } from '@/lib/chat-links'
 import { MarkSoldFlow, soldSheetApplies, type MarkSoldRequest } from '@/components/marketplace/mark-sold-flow'
 import { ReviewPrompt } from '@/components/marketplace/review-prompt'
+import { DealRequestPrompt } from '@/components/marketplace/deal-request-prompt'
 import { SaleQuestions, type SaleQuestionsState } from '@/components/marketplace/sale-questions'
 import { ChatComposer, type ChatComposerHandle } from '@/components/marketplace/chat-composer'
 import { useSafeBack } from '@/lib/safe-back'
@@ -394,8 +395,11 @@ type Thread = {
    * a cached / pending payload, which then shows nothing.
    */
   mayReviewService?: boolean
-  dealKind?: ServiceDealKind | null
-  deal?: { kind: ServiceDealKind; state: 'none' | 'confirmed' | 'reviewed' | 'declined'; confirmsLeft: number; withdrawUntil?: string } | null
+  dealKind?: DealKind | null
+  /** B (2026-12-08) — the BUYER's "I bought this": 'available' to ask, 'pending' while the seller has not answered. */
+  dealRequest?: 'available' | 'pending'
+  /** `requested`: the buyer asked and waits — the strip shows the confirm as a pill, never only inside a menu. */
+  deal?: { kind: DealKind; state: 'none' | 'confirmed' | 'reviewed' | 'declined'; confirmsLeft: number; withdrawUntil?: string; requested?: boolean } | null
   // The e-Visa case this thread is bound to + the desk state its cards render against
   // (mode · picked product · server-issued USD quote · live payment providers). Absent on
   // every ordinary conversation.
@@ -818,7 +822,7 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
   // The seller's service-deal confirm / undo (the strip's 'Xác nhận…'): the dialog works on a SNAPSHOT taken at the tap —
   // the 15s poll can retarget a thread while it is open, and the POST sends the listing it showed (409 listing_changed
   // otherwise) — and one request at a time.
-  const [dealDialog, setDealDialog] = useState<{ mode: 'confirm' | 'withdraw'; threadId: string; listingId: string; title: string; name: string; kind: ServiceDealKind; confirmsLeft: number } | null>(null)
+  const [dealDialog, setDealDialog] = useState<{ mode: 'confirm' | 'withdraw'; threadId: string; listingId: string; title: string; name: string; kind: DealKind; confirmsLeft: number } | null>(null)
   const [dealBusy, setDealBusy] = useState(false)
   // Open/closed apart from the snapshot, so the dialog's words stay put through its own close animation.
   const [dealDialogOpen, setDealDialogOpen] = useState(false)
@@ -2499,6 +2503,17 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
     reviewableDeal && (!askBuyerAboutSales || saleQuestionState === 'none')
   // ⚠️ NOT gated by a block, on purpose (runbook §6, R3): a seller who could close the thread could otherwise veto the
   // buyer's post-sale review. The block hides the sale QUESTION (askBuyerAboutSales), never the review card.
+  /**
+   * B (owner 2026-12-08) — the buyer's "I bought this": only while the server offers it, no other card is open (the review
+   * card, the seller's "did you buy this?"), no accepted offer (its review card is the way in), the chat is open, and both
+   * people have written here — the seller's confirm needs it (SERVICE_DEAL's thresholds; the route refuses otherwise).
+   */
+  const dealTalk = (mine: boolean) => (thread?.messages ?? []).filter((m) => m.mine === mine && !m.deleted && !m.pending && !m.failed &&
+    (!m.kind || m.kind === 'text' || m.kind === 'offer')).length
+  const showDealRequest = !!thread && !thread.iAmSeller && thread.dealRequest === 'available' && !!thread.dealKind && !!thread.listing &&
+    thread.kind === 'listing' && !thread.closed && !showReviewPrompt && !hasAcceptedOffer && !declinedHere &&
+    (!askBuyerAboutSales || saleQuestionState === 'none') &&
+    dealTalk(true) >= SERVICE_DEAL.MIN_BUYER_MESSAGES && dealTalk(false) >= SERVICE_DEAL.MIN_SELLER_MESSAGES
 
   // Safety interjections — pure render-time, no fetch/send involvement. THREE moments now:
   // the thread's first breath, the first off-platform lure, and the moment a price is agreed.
@@ -2593,7 +2608,9 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
    * markSoldFromStrip's discipline: an optimistic flip, a rollback on refusal (only if nothing newer replaced it), the
    * refusal's own words in a toast, and load() to reconcile.
    */
-  const dealKindShown: ServiceDealKind = thread?.deal?.kind ?? 'service'
+  const dealKindShown: DealKind = thread?.deal?.kind ?? 'service'
+  /** B: the buyer asked ("I bought this — please confirm") and nothing stands yet — the confirm is a pill, not a menu item. */
+  const dealAsked = thread?.deal?.state === 'none' && thread.deal.requested === true
   const dealCanUndo = thread?.deal?.state === 'confirmed' && !!thread.deal.withdrawUntil && Date.parse(thread.deal.withdrawUntil) > Date.now()
   const dealName = thread?.counterpart.name ?? ''
   const dealDeclined = thread?.deal?.state === 'declined'
@@ -2601,10 +2618,12 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
   const dealDeclinedLine = tr('{name} said this didn’t happen', '{name} cho biết việc này không diễn ra').replace('{name}', () => dealName)
   /** The pill's full label — its accessible name at every width ('Xác nhận' alone is the visible word below sm). */
   const dealPillLabel = dealKindShown === 'rental' ? tr('Confirm rental', 'Xác nhận đã cho thuê')
+    : dealKindShown === 'purchase' ? tr('Confirm sale', 'Xác nhận đã bán')
     : dealKindShown === 'lesson' ? tr('Confirm lesson', 'Xác nhận buổi học')
     : tr('Confirm service', 'Xác nhận dịch vụ')
   /** The menu item on a live listing. A replacer FUNCTION: a name with `$&` in it is not a pattern. */
   const dealMenuLabel = (dealKindShown === 'rental' ? tr('Confirm {name} rented it', 'Xác nhận {name} đã thuê')
+    : dealKindShown === 'purchase' ? tr('Confirm {name} bought it', 'Xác nhận {name} đã mua')
     : dealKindShown === 'lesson' ? tr('Confirm lesson', 'Xác nhận buổi học')
     : tr('Confirm the service for {name}', 'Xác nhận đã cung cấp dịch vụ cho {name}')).replace('{name}', () => dealName)
   const openDealDialog = (mode: 'confirm' | 'withdraw') => {
@@ -2662,6 +2681,7 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
         ? tr('Confirmation withdrawn', 'Đã rút lại xác nhận')
         // A2: the review opens only once the 10-minute undo has closed — the toast says when, never "now".
         : (d.kind === 'rental' ? tr('Rental confirmed — {name} can review you in 10 minutes', 'Đã xác nhận cho thuê — {name} có thể đánh giá bạn sau 10 phút')
+          : d.kind === 'purchase' ? tr('Sale confirmed — {name} can review you in 10 minutes', 'Đã xác nhận bán — {name} có thể đánh giá bạn sau 10 phút')
           : d.kind === 'lesson' ? tr('Lesson confirmed — {name} can review you in 10 minutes', 'Đã xác nhận buổi học — {name} có thể đánh giá bạn sau 10 phút')
           : tr('Service confirmed — {name} can review you in 10 minutes', 'Đã xác nhận dịch vụ — {name} có thể đánh giá bạn sau 10 phút')).replace('{name}', () => d.name))
     } catch (e) {
@@ -2939,7 +2959,8 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
                     render={
                       <Button
                         ref={stripMenuRef}
-                        variant="cta"
+                        // One brand CTA in the strip: while a buyer's request waits, the "Confirm sale" pill beside it is the one.
+                        variant={dealAsked ? 'outline' : 'cta'}
                         size="none"
                         // `loading`, not disabled: a dialog's Confirm / Withdraw returns focus here while it saves.
                         loading={markingSold || dealBusy}
@@ -2953,7 +2974,7 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
                   <DropdownMenuContent align="end" sideOffset={6} sheetTitle={stripTitle} className="min-w-60">
                     {/* A8: the buyer said it didn't happen — the deal's place in the menu is that line, disabled; no
                         confirm (a declined deal is never confirmed again). */}
-                    {dealDeclined ? (
+                    {dealAsked ? null : dealDeclined ? (
                       <DropdownMenuItem disabled className="rounded-lg">
                         {dealDeclinedLine}
                       </DropdownMenuItem>
@@ -2983,7 +3004,7 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
                   name at every width (the offer pill's pattern); 'Đã xác nhận' once confirmed — a button only while the
                   undo is open. A8: once the buyer declined, the slot holds only the line "{name} said this didn't
                   happen" — plain text, nothing to tap. */}
-              {!stripSold && stripDeal && (dealDeclined ? (
+              {(!stripSold || dealAsked) && stripDeal && (dealDeclined ? (
                 <span className="line-clamp-2 min-w-0 max-w-48 shrink text-xs leading-tight text-muted-foreground [overflow-wrap:anywhere]">
                   {dealDeclinedLine}
                 </span>
@@ -3060,6 +3081,7 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
                       <AlertDialogHeader>
                         <AlertDialogTitle className="[overflow-wrap:anywhere]">
                           {(dealDialog.kind === 'rental' ? tr('Confirm {name} rented "{title}"?', 'Xác nhận {name} đã thuê "{title}"?')
+                            : dealDialog.kind === 'purchase' ? tr('Confirm {name} bought "{title}"?', 'Xác nhận {name} đã mua "{title}"?')
                             : dealDialog.kind === 'lesson' ? tr('Confirm you taught {name}?', 'Xác nhận bạn đã dạy {name}?')
                             : tr('Confirm you provided "{title}" to {name}?', 'Xác nhận bạn đã cung cấp "{title}" cho {name}?')
                           ).replace('{name}', () => dealDialog.name).replace('{title}', () => dealDialog.title)}
@@ -3877,6 +3899,17 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
               // The service question only when the SERVICE path is what opens the card: with a sale to me or an accepted offer the
               // review POST writes the plain review (the offer wins), so asking "did you rent it?" — and a "No" — would contradict it.
               dealKind={serviceReview && !(thread?.mayReviewSale === true || (hasAcceptedOffer && thread?.mayReviewOffer === true)) ? (thread.dealKind ?? 'service') : null}
+              className="px-4 pt-1.5"
+            />
+          )}
+          {showDealRequest && thread && thread.listing && thread.dealKind && (
+            <DealRequestPrompt
+              key={`${thread.id}:${thread.listing.id}`}
+              conversationId={thread.id}
+              listingId={thread.listing.id}
+              kind={thread.dealKind}
+              sellerName={thread.counterpart.name}
+              onAsked={() => { void load() }}
               className="px-4 pt-1.5"
             />
           )}

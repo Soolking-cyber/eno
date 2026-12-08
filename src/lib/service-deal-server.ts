@@ -6,7 +6,7 @@ import { LICENCE_HELD_NOTE } from '@/lib/licence-stamp'
 import { RENTAL_DESK_SELLER_IDS } from '@/lib/rental-check/desk-ids'
 import { JOBS_DESK_SELLER_ID } from '@/lib/teachers/job-dms/constants'
 import { SUPPORT_SELLER_ID } from '@/lib/support-thread'
-import { SERVICE_DEAL, isMissingRelation, isServiceDealKind, type DealRow, type ServiceDealKind } from '@/lib/service-deal'
+import { SERVICE_DEAL, isDealKind, isMissingRelation, type DealKind, type DealRow } from '@/lib/service-deal'
 
 /**
  * THE SERVICE-DEAL LOOP'S READS (src/lib/service-deal.ts holds the rules). Server-only.
@@ -20,7 +20,7 @@ import { SERVICE_DEAL, isMissingRelation, isServiceDealKind, type DealRow, type 
 /** The columns the rules read (service-deal.ts DealRow). */
 export const DEAL_ROW_SELECT = {
   listingId: true, sellerId: true, sellerProfileId: true, buyerProfileId: true, kind: true,
-  confirmedAt: true, revokedAt: true, declinedAt: true, confirmCount: true, reviewId: true,
+  confirmedAt: true, revokedAt: true, declinedAt: true, confirmCount: true, reviewId: true, updatedAt: true,
 } as const
 
 // isMissingRelation lives in the pure module (service-deal.ts) so non-server readers (seller-metrics, the storefront, the Help
@@ -192,13 +192,13 @@ export async function adminWithdrawDeal(
 }
 
 /** A live confirmation as the moderation queue shows it. */
-export type LiveDeal = { kind: ServiceDealKind; confirmedAt: Date }
+export type LiveDeal = { kind: DealKind; confirmedAt: Date }
 
 /**
  * The LIVE confirmations among these conversations — confirmed, not withdrawn, not declined, not reviewed — for the
  * moderation queue's "Undo the seller's confirmation" item. One DealConfirmation read for the page, then one Review read
  * that drops any thread holding a review (an offer-path one that was never linked to the deal too; Review.conversationId
- * is unique). Only the three service kinds. FAIL-SOFT: the moderation page must never 500 over it — a missing table reads
+ * is unique). Every deal kind, a buyer-asked purchase too (2026-12-08). FAIL-SOFT: the moderation page must never 500 over it — a missing table reads
  * as no deals, silently; any other failure is logged and reads as no deals.
  */
 export async function liveDealsFor(conversationIds: string[]): Promise<Map<string, LiveDeal>> {
@@ -211,7 +211,7 @@ export async function liveDealsFor(conversationIds: string[]): Promise<Map<strin
       select: { conversationId: true, kind: true, confirmedAt: true },
     })
     const hits: Array<{ conversationId: string } & LiveDeal> = []
-    for (const r of rows) if (r.confirmedAt && isServiceDealKind(r.kind)) hits.push({ conversationId: r.conversationId, kind: r.kind, confirmedAt: r.confirmedAt })
+    for (const r of rows) if (r.confirmedAt && isDealKind(r.kind)) hits.push({ conversationId: r.conversationId, kind: r.kind, confirmedAt: r.confirmedAt })
     if (!hits.length) return out
     const reviewed = await db.review.findMany({ where: { conversationId: { in: hits.map((h) => h.conversationId) } }, select: { conversationId: true } })
     const gone = new Set(reviewed.map((r) => r.conversationId))

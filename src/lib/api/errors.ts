@@ -346,6 +346,8 @@ export type NicheApiErrorCode =
   | 'confirm_budget_spent'
   | 'too_few_messages'
   | 'not_yet_confirmable'
+  | 'not_yet_requestable'                // 2026-12-08 — the buyer's "I bought this": their own account is too new to ask yet
+  | 'already_confirmed'                  // 2026-12-08 — the buyer asked, but the seller has already confirmed it
   | 'confirm_cap'
   | 'withdraw_window_closed'
   | 'deal_withdrawn'
@@ -937,6 +939,8 @@ const ALL = [
   'confirm_budget_spent',
   'too_few_messages',
   'not_yet_confirmable',
+  'not_yet_requestable',
+  'already_confirmed',
   'confirm_cap',
   'withdraw_window_closed',
   'deal_withdrawn',

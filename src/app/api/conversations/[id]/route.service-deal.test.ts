@@ -169,11 +169,42 @@ describe('the buyer side of an in-scope thread: `mayReviewService` + `dealKind`'
 
 const goods = () => thread({ listing: { ...thread().listing, listingType: 'sell', category: { slug: 'electronics' } } })
 const OUT_OF_SCOPE_LISTINGS: [string, () => void][] = [
-  ['a goods thread', () => { h.convo = goods() }],
+  // A goods thread is no longer out of scope for the BUYER since 2026-12-08 (B — "I bought this"): its own describe below.
+  ['a partner\'s linked goods listing (bought at the merchant)', () => { h.convo = thread({ listing: { ...goods().listing, affiliateUrl: 'https://shop.example/p/1' } }) }],
   ['a job thread', () => { h.convo = thread({ listing: { ...thread().listing, listingType: 'job', category: { slug: 'jobs' } } }) }],
   ['a wanted post', () => { h.convo = thread({ listing: { ...thread().listing, listingType: 'wanted' } }) }],
   ['a taken-down listing', () => { h.convo = thread({ listing: { ...thread().listing, complianceStatus: 'taken_down' } }) }],
 ]
+
+describe('B (2026-12-08) — a goods thread: the buyer may ASK ("I bought this"); the seller sees nothing until they do', () => {
+  it('no row: the seller gets no keys and no Review read; the buyer is offered the request, worded as a purchase', async () => {
+    h.convo = goods()
+    const seller = await get('seller-1')
+    for (const k of DEAL_KEYS) expect(seller.body).not.toHaveProperty(k)
+    expect(h.reviewReads).toBe(0)
+    const buyer = await get('buyer-1')
+    expect(buyer.body).toMatchObject({ mayReviewService: false, dealKind: 'purchase', dealRequest: 'available' })
+  })
+  it('the buyer asked (a row with nothing standing): the seller gets the confirm, marked requested; the buyer sees it pending', async () => {
+    h.convo = goods()
+    h.deal = { ...confirmedAgo(11 * MIN), kind: 'purchase', confirmedAt: null, confirmCount: 0 }
+    const seller = await get('seller-1')
+    expect(seller.body.deal).toEqual({ kind: 'purchase', state: 'none', confirmsLeft: 2, requested: true })
+    const buyer = await get('buyer-1')
+    expect(buyer.body).toMatchObject({ mayReviewService: false, dealKind: 'purchase', dealRequest: 'pending' })
+  })
+  it('an unclaimed storefront (no owner): nothing to ask — the row\'s seller could never be named', async () => {
+    h.convo = { ...goods(), seller: { ...goods().seller, ownerId: null } }
+    const buyer = await get('buyer-1')
+    for (const k of [...DEAL_KEYS, 'dealRequest']) expect(buyer.body).not.toHaveProperty(k)
+  })
+  it('a reviewed goods thread: no read, no keys', async () => {
+    h.convo = goods(); h.review = { id: 'r1' }
+    const buyer = await get('buyer-1')
+    for (const k of [...DEAL_KEYS, 'dealRequest']) expect(buyer.body).not.toHaveProperty(k)
+    expect(h.dealReads).toBe(0)
+  })
+})
 
 describe('⛔ every other thread with no deal: no keys (byte-identical)', () => {
   it.each(OUT_OF_SCOPE_LISTINGS)('%s: no keys on either side; both sides read the row (the row decides once it exists)', async (_what, set) => {

@@ -199,6 +199,16 @@ describe('a review after a confirmed rental / lesson / service', () => {
     expect(Math.abs(w.confirmedAt.gte.getTime() - (Date.now() - 30 * DAY))).toBeLessThan(5_000)
   })
 
+  it('B (2026-12-08): a buyer-asked PURCHASE deal writes basis NULL — "Verified buyer", a trust input — and still locks the deal', async () => {
+    h.listing = rental({ listingType: 'sell', category: { slug: 'electronics' } })
+    h.deal = confirmed({ kind: 'purchase' })
+    expect((await review()).status).toBe(201)
+    expect(h.reviews[0]!.basis ?? null).toBeNull()
+    expect(h.deal!.reviewId).toBe(h.reviews[0]!.id)
+    expect(h.trustCalls).toEqual(['seller-p'])
+    expect(h.events.map((e) => e.action)).toEqual(['reviewed'])
+  })
+
   it('⛔ A4: a basis review moves the shown rating but writes NO trust event; a goods review still does', async () => {
     expect((await review()).status).toBe(201)
     expect(h.trustCalls).toEqual([])

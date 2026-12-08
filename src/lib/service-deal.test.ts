@@ -3,6 +3,7 @@ import {
   DEAL_WITHDRAWN_LINE, SERVICE_DEAL, SERVICE_DEAL_KINDS, apiReviewPreview, apiReviewsPayload, canConfirmDeal, canWithdrawDeal, confirmsLeft, dealConfirmedLine, dealState,
   declinesWarrantFlag, isDealLineKind, localizeDealLine, mayReviewServiceDeal, reviewBasis, serviceDealInScope, serviceDealKind,
   undoCutoff, withdrawUntil, type ConfirmContext, type DealRow, type WithdrawContext,
+  canRequestDeal, dealInScope, dealRequested, dealRequestedLine, isDealKind, isSellerDealLineKind, reviewBasisForDeal,
 } from './service-deal'
 import { isGoodsSale } from './trade-loop'
 import { LISTING_TYPES, TAXONOMY } from './taxonomy'
@@ -329,5 +330,75 @@ describe('apiReviewPreview / apiReviewsPayload — the native apps\' "Verified" 
       .toEqual({ reviews: [{ ...goods, basis: 'lesson', verified: false }, goods], total: 2, avg: 4 })
     expect(apiReviewsPayload([])).toEqual([])
     expect(apiReviewsPayload(null)).toBeNull()
+  })
+})
+
+describe('B (2026-12-08) — the buyer asks, the seller confirms; goods join as a purchase', () => {
+  const listing = (over: Record<string, unknown> = {}) => ({ listingType: 'sell', categorySlug: 'electronics', complianceStatus: null, verified: true, verificationNotes: null, affiliateUrl: null, ...over })
+  const scope = (over: Record<string, unknown> = {}) => dealInScope({ listing: listing(over), threadKind: 'listing', enoDesk: false })
+
+  it('dealInScope: a goods sale is a purchase; a rental/lesson/service keeps its kind; never a linked listing, a desk, a job, a takedown', () => {
+    expect(scope()).toBe('purchase')
+    expect(scope({ listingType: 'wholesale' })).toBe('purchase')
+    expect(scope({ listingType: 'rent', categorySlug: 'rentals' })).toBe('rental')
+    expect(scope({ listingType: 'service', categorySlug: 'services' })).toBe('service')
+    expect(scope({ affiliateUrl: 'https://shop.example/p/1' })).toBeNull()
+    expect(scope({ listingType: 'job', categorySlug: 'jobs' })).toBeNull()
+    expect(scope({ listingType: 'wanted' })).toBeNull()
+    expect(scope({ complianceStatus: 'taken_down' })).toBeNull()
+    expect(scope({ verificationNotes: 'licence:held' })).toBeNull()
+    expect(dealInScope({ listing: listing(), threadKind: 'listing', enoDesk: true })).toBeNull()
+    expect(dealInScope({ listing: listing(), threadKind: 'visa', enoDesk: false })).toBeNull()
+  })
+
+  it('a purchase review is basis NULL ("Verified buyer"); the service kinds keep theirs', () => {
+    expect(reviewBasisForDeal('purchase')).toBeNull()
+    expect(reviewBasisForDeal('rental')).toBe('rental')
+    expect(isDealKind('purchase')).toBe(true)
+    expect(isDealKind('chat')).toBe(false)
+  })
+
+  const now = new Date('2026-12-08T10:00:00Z')
+  const base = {
+    actorProfileId: 'b', buyerProfileId: 'b', threadSellerProfileId: 's', sellerOwnerId: 's', kind: 'purchase' as const, blocked: false,
+    deal: null, threadHasReview: false, messages: { buyer: 2, seller: 1 }, buyer: { createdAt: new Date(now.getTime() - 30 * 86_400_000), phoneVerified: false, suspended: false }, now,
+  }
+  const row = (over: Record<string, unknown> = {}) => ({
+    listingId: 'L1', sellerId: 'shop', sellerProfileId: 's', buyerProfileId: 'b', kind: 'purchase', confirmedAt: null, revokedAt: null, declinedAt: null, confirmCount: 0, reviewId: null, ...over,
+  })
+
+  it('canRequestDeal: the thread\'s buyer, a claimed storefront, the confirm\'s thresholds; a waiting request is a noop', () => {
+    expect(canRequestDeal(base)).toEqual({ ok: true, noop: false })
+    expect(canRequestDeal({ ...base, deal: row() })).toEqual({ ok: true, noop: true })
+    expect(canRequestDeal({ ...base, actorProfileId: 's' })).toEqual({ ok: false, reason: 'not_the_buyer' })
+    expect(canRequestDeal({ ...base, sellerOwnerId: null })).toEqual({ ok: false, reason: 'not_reviewable' })
+    expect(canRequestDeal({ ...base, kind: null })).toEqual({ ok: false, reason: 'not_reviewable' })
+    expect(canRequestDeal({ ...base, blocked: true })).toEqual({ ok: false, reason: 'blocked' })
+    expect(canRequestDeal({ ...base, messages: { buyer: 1, seller: 1 } })).toEqual({ ok: false, reason: 'too_few_messages' })
+    expect(canRequestDeal({ ...base, buyer: { ...base.buyer, createdAt: new Date(now.getTime() - 86_400_000) } })).toEqual({ ok: false, reason: 'not_yet_confirmable' })
+    expect(canRequestDeal({ ...base, buyer: { ...base.buyer, createdAt: new Date(now.getTime() - 86_400_000), phoneVerified: true } })).toEqual({ ok: true, noop: false })
+    expect(canRequestDeal({ ...base, threadHasReview: true })).toEqual({ ok: false, reason: 'already_reviewed' })
+    expect(canRequestDeal({ ...base, deal: row({ confirmedAt: now, confirmCount: 1 }) })).toEqual({ ok: false, reason: 'already_confirmed' })
+    expect(canRequestDeal({ ...base, deal: row({ declinedAt: now }) })).toEqual({ ok: false, reason: 'deal_declined' })
+    expect(canRequestDeal({ ...base, deal: row({ revokedAt: now, confirmCount: 2 }) })).toEqual({ ok: false, reason: 'confirm_budget_spent' })
+    expect(canRequestDeal({ ...base, deal: row({ revokedAt: now, confirmCount: 1 }) })).toEqual({ ok: true, noop: false })
+  })
+
+  it('dealRequested: only a row with nothing standing on it', () => {
+    expect(dealRequested(row())).toBe(true)
+    expect(dealRequested(row({ confirmedAt: now }))).toBe(false)
+    expect(dealRequested(row({ revokedAt: now }))).toBe(false)
+    expect(dealRequested(row({ declinedAt: now }))).toBe(false)
+    expect(dealRequested(row({ reviewId: 'r1' }))).toBe(false)
+    expect(dealRequested(null)).toBe(false)
+  })
+
+  it('the request and purchase lines localize by their whole body', () => {
+    expect(dealRequestedLine('purchase')).toBe('🙋 Tôi đã mua — vui lòng xác nhận · I bought this — please confirm')
+    expect(localizeDealLine(dealRequestedLine('purchase'), 'vi')).toBe('🙋 Tôi đã mua — vui lòng xác nhận')
+    expect(localizeDealLine(dealRequestedLine('lesson'), 'en')).toBe('🙋 I had a lesson — please confirm')
+    expect(localizeDealLine(dealConfirmedLine('purchase'), 'en')).toBe('✅ Purchase confirmed')
+    expect(isDealLineKind('deal_requested')).toBe(true)
+    expect(isSellerDealLineKind('deal_requested')).toBe(false)
   })
 })

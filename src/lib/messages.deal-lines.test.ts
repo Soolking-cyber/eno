@@ -26,7 +26,7 @@ vi.mock('./db', () => {
 })
 
 import { MESSAGE_KINDS, insertMessage } from './messages'
-import { DEAL_WITHDRAWN_LINE, dealConfirmedLine } from './service-deal'
+import { DEAL_WITHDRAWN_LINE, dealConfirmedLine, dealRequestedLine } from './service-deal'
 
 const convo = { id: 'c1', buyerProfileId: 'buyer-p', sellerProfileId: 'seller-p', listingId: 'L1' }
 
@@ -46,6 +46,14 @@ describe('the deal lines are message kinds the server writes', () => {
       ['deal_withdrawn', '↩️ Đã rút lại xác nhận · Confirmation withdrawn', null],
     ])
     expect(h.notifications).toEqual([])
+  })
+
+  it('B (2026-12-08): the BUYER\'s request line — only the thread\'s buyer, only a canonical body; the purchase confirmed line is canonical', async () => {
+    await insertMessage(convo, 'buyer-p', dealRequestedLine('purchase'), { kind: 'deal_requested' })
+    await insertMessage(convo, 'seller-p', dealConfirmedLine('purchase'), { kind: 'deal_confirmed' })
+    await expect(insertMessage(convo, 'seller-p', dealRequestedLine('purchase'), { kind: 'deal_requested' })).rejects.toThrow('deal_line_author_forbidden')
+    await expect(insertMessage(convo, 'buyer-p', '🙋 I bought this — and I want a refund', { kind: 'deal_requested' })).rejects.toThrow('deal_line_body_invalid')
+    await expect(insertMessage(convo, 'buyer-p', dealConfirmedLine('purchase'), { kind: 'deal_requested' })).rejects.toThrow('deal_line_body_invalid')
   })
 
   it('⛔ never from the buyer, never with a hand-made body, never a withdrawn line under the confirmed kind', async () => {

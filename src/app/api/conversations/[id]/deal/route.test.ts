@@ -64,6 +64,8 @@ const h = vi.hoisted(() => ({
   /** The profiles that own a TeacherProfile, and every TeacherProfile read made. */
   teachers: [] as string[],
   teacherReads: [] as string[],
+  /** notifyDealRequest calls (the seller's bell row + push for a buyer's request). */
+  notified: [] as Row[],
 }))
 
 /** Prisma's where, as far as the route uses it on these rows. */
@@ -107,6 +109,9 @@ vi.mock('@/lib/thread-kind', () => ({ threadKind: async () => h.threadKind }))
 vi.mock('@/lib/user-blocks', () => ({ isBlockedBetween: async () => h.blocked }))
 vi.mock('@/lib/messages', () => ({
   insertMessage: async (convo: Row, senderId: string, text: string, opts?: Row) => { h.inserted.push({ conversationId: convo.id, senderId, text, kind: opts?.kind }); return { id: `m${h.inserted.length}` } },
+}))
+vi.mock('@/lib/deal-request-reminders', () => ({
+  notifyDealRequest: async (r: Row, reminder: boolean) => { h.notified.push({ ...r, reminder }); return 1 },
 }))
 vi.mock('next/server', async (orig) => ({ ...(await orig<Record<string, unknown>>()), after: (fn: () => unknown) => { void fn() } }))
 vi.mock('@/lib/db', () => {
@@ -164,6 +169,8 @@ vi.mock('@/lib/db', () => {
         return h.events.filter((e) => matches(e, where)).length
       },
       create: async ({ data }: Row) => { h.events.push({ createdAt: new Date(), ...data }); return {} },
+      // The decline asks whether this buyer asked for the deal themselves (a 'request' event — 2026-12-08).
+      findFirst: async ({ where }: Row) => h.events.find((e) => matches(e, where)) ?? null,
     },
     message: {
       groupBy: async ({ where }: Row) => {
@@ -223,7 +230,7 @@ beforeEach(() => {
   h.dealListing = null; h.flags = []; h.visaListingIds = []; h.tripAnchor = null; h.deskSellers = []
   h.phoneVerified = false; h.lockKeys = []; h.onLock = null; h.txLog = []; h.inTx = false; h.updates = []; h.staleRead = null
   h.dbNow = undefined; h.lockedListingId = undefined; h.whileLocked = null
-  h.email = 'me@example.com'; h.teachers = []; h.teacherReads = []
+  h.email = 'me@example.com'; h.teachers = []; h.teacherReads = []; h.notified = []
   h.messages = [msg(BUYER), msg(BUYER), msg(SELLER)]
   h.convo = {
     id: 'c1', listingId: 'L1', buyerProfileId: BUYER, sellerProfileId: SELLER,
@@ -722,3 +729,125 @@ describe('⛔ review round 3 — re-checks under the locks', () => {
   })
 })
 
+
+/**
+ * B (owner, 2026-12-08: "both go now") — THE BUYER ASKS ("I bought this — please confirm"); the seller confirms with one tap.
+ * Goods join the loop as 'purchase', confirmable only after the buyer asked.
+ */
+describe('B — the buyer\'s request', () => {
+  const request = (as: string | null = BUYER, listingId = 'L1') => post({ action: 'request', listingId }, as)
+  const goodsListing = (over: Row = {}): Row => ({ id: 'L1', sellerId: 'shop-1', listingType: 'sell', status: 'active', complianceStatus: null, category: { slug: 'electronics' }, ...over })
+
+  it('the thread\'s buyer asks: a row with nothing standing, a request event, and the buyer\'s own line', async () => {
+    h.convo!.listing = goodsListing()
+    const r = await request()
+    expect(r).toEqual({ status: 200, body: { request: { kind: 'purchase', state: 'pending' } } })
+    expect(h.deal).toMatchObject({ kind: 'purchase', confirmedAt: null, revokedAt: null, declinedAt: null, reviewId: null, confirmCount: 0, buyerProfileId: BUYER, sellerProfileId: SELLER })
+    expect(h.events.map((e) => e.action)).toEqual(['request'])
+    expect(h.inserted).toEqual([{ conversationId: 'c1', senderId: BUYER, text: '🙋 Tôi đã mua — vui lòng xác nhận · I bought this — please confirm', kind: 'deal_requested' }])
+    // A plain line only moves the unread badge — the seller is told by a bell row + push (not a reminder).
+    expect(h.notified).toEqual([{ sellerProfileId: SELLER, conversationId: 'c1', listingId: 'L1', kind: 'purchase', reminder: false }])
+  })
+
+  it('a request whose listing changed kind under the lock (switched to a job) is refused, nothing written', async () => {
+    h.convo!.listing = goodsListing()
+    h.dealListing = goodsListing({ listingType: 'job', category: { slug: 'jobs' } })
+    expect(await request()).toEqual({ status: 403, body: { error: 'not_reviewable' } })
+    expect(h.deal).toBeNull()
+    expect(h.inserted).toEqual([])
+    expect(h.notified).toEqual([])
+  })
+
+  it('a rental asked, the listing then switched to goods: the seller cannot confirm it as a sale', async () => {
+    await request()
+    h.convo!.listing = goodsListing()
+    expect(await confirm()).toEqual({ status: 403, body: { error: 'not_reviewable' } })
+    expect(h.deal).toMatchObject({ kind: 'rental', confirmedAt: null })
+  })
+
+  it('a rental is asked as a rental', async () => {
+    expect((await request()).body).toEqual({ request: { kind: 'rental', state: 'pending' } })
+    expect(h.inserted[0].text).toContain('I rented this')
+  })
+
+  it('a re-tap while it waits is idempotent: no second event, no second line', async () => {
+    h.convo!.listing = goodsListing()
+    await request()
+    expect(await request()).toEqual({ status: 200, body: { request: { kind: 'purchase', state: 'pending' } } })
+    expect(h.events).toHaveLength(1)
+    expect(h.inserted).toHaveLength(1)
+  })
+
+  it('⛔ only the thread\'s buyer, on a claimed storefront, with the listing the card showed', async () => {
+    expect(await request(SELLER)).toEqual({ status: 403, body: { error: 'forbidden' } })
+    expect(await request('stranger')).toEqual({ status: 403, body: { error: 'forbidden' } })
+    expect(await request(BUYER, 'L-other')).toEqual({ status: 409, body: { error: 'listing_changed' } })
+    h.convo!.seller.ownerId = null
+    expect(await request()).toEqual({ status: 403, body: { error: 'not_reviewable' } })
+    expect(h.deal).toBeNull()
+    expect(h.inserted).toEqual([])
+  })
+
+  it('⛔ the seller\'s confirm thresholds apply to the ask: too few messages, a new account without a verified phone, a block', async () => {
+    h.messages = [msg(BUYER), msg(SELLER)]
+    expect(await request()).toEqual({ status: 403, body: { error: 'too_few_messages' } })
+    h.messages = [msg(BUYER), msg(BUYER), msg(SELLER)]
+    h.convo!.buyer.createdAt = new Date(Date.now() - 2 * DAY)
+    expect(await request()).toEqual({ status: 403, body: { error: 'not_yet_requestable' } })
+    h.phoneVerified = true
+    expect((await request()).status).toBe(200)
+    h.deal = null; h.events = []; h.inserted = []
+    h.blocked = true
+    expect(await request()).toEqual({ status: 403, body: { error: 'blocked' } })
+  })
+
+  it('⛔ not a partner\'s linked listing (bought at the merchant), not a job, not a reviewed or confirmed thread', async () => {
+    h.convo!.listing = goodsListing({ affiliateUrl: 'https://shop.example/p/1' })
+    expect(await request()).toEqual({ status: 403, body: { error: 'not_reviewable' } })
+    h.convo!.listing = goodsListing({ listingType: 'job', category: { slug: 'jobs' } })
+    expect(await request()).toEqual({ status: 403, body: { error: 'not_reviewable' } })
+    h.convo!.listing = goodsListing()
+    h.review = { id: 'r1' }
+    expect(await request()).toEqual({ status: 409, body: { error: 'already_reviewed' } })
+    h.review = null
+    h.deal = { conversationId: 'c1', listingId: 'L1', sellerId: 'shop-1', sellerProfileId: SELLER, buyerProfileId: BUYER, kind: 'purchase', confirmedAt: new Date(Date.now() - MIN), revokedAt: null, declinedAt: null, confirmCount: 1, reviewId: null }
+    expect(await request()).toEqual({ status: 409, body: { error: 'already_confirmed' } })
+  })
+
+  it('⛔ a purchase is confirmable only after the request; then the seller\'s confirm writes the purchase line', async () => {
+    h.convo!.listing = goodsListing()
+    expect(await confirm()).toEqual({ status: 403, body: { error: 'not_reviewable' } })
+    expect(h.deal).toBeNull()
+    await request()
+    const c = await confirm()
+    expect(c.status).toBe(200)
+    expect(c.body.deal).toMatchObject({ kind: 'purchase', state: 'confirmed', confirmsLeft: 1 })
+    expect(h.deal).toMatchObject({ kind: 'purchase', confirmCount: 1 })
+    expect(h.inserted.map((m) => m.kind)).toEqual(['deal_requested', 'deal_confirmed'])
+    expect(h.inserted[1]).toMatchObject({ senderId: SELLER, text: '✅ Đã xác nhận mua bán · Purchase confirmed' })
+  })
+
+  it('a withdrawn deal with a confirm left can be asked again (the withdraw stays in the events); a moderator-spent one cannot', async () => {
+    h.convo!.listing = goodsListing()
+    h.deal = { conversationId: 'c1', listingId: 'L1', sellerId: 'shop-1', sellerProfileId: SELLER, buyerProfileId: BUYER, kind: 'purchase', confirmedAt: null, revokedAt: new Date(Date.now() - DAY), declinedAt: null, confirmCount: 1, reviewId: null }
+    expect((await request()).status).toBe(200)
+    expect(h.deal).toMatchObject({ revokedAt: null, confirmedAt: null, confirmCount: 1 })
+    h.deal = { ...h.deal, revokedAt: new Date(), confirmCount: 2 }
+    h.events = []; h.inserted = []
+    expect(await request()).toEqual({ status: 409, body: { error: 'confirm_budget_spent' } })
+    expect(h.inserted).toEqual([])
+  })
+
+  it('⛔ a "No" on a deal this buyer asked for is recorded under its own action and never counts toward the seller flag', async () => {
+    await request()
+    await confirm()
+    age()
+    h.events.push(
+      { sellerId: 'shop-1', action: 'declined', createdAt: new Date(Date.now() - DAY) },
+      { sellerId: 'shop-1', action: 'declined', createdAt: new Date(Date.now() - 2 * DAY) },
+    )
+    expect((await decline()).status).toBe(200)
+    expect(h.events.at(-1)).toMatchObject({ action: 'declined_own_request' })
+    expect(h.flags).toEqual([])
+  })
+})

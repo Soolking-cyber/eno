@@ -9,7 +9,7 @@ import { refuseObjectionable } from '@/lib/ugc-filter'
 import { SALE_FACTS_SELECT, saleFacts } from '@/lib/core/sale-loop'
 import { mayReviewDeal } from '@/lib/trade-loop'
 import { isSellerHiddenHere } from '@/lib/edition-scope'
-import { SERVICE_DEAL, mayReviewServiceDeal, reviewBasis, undoCutoff, type DealRow, type ServiceDealKind } from '@/lib/service-deal'
+import { SERVICE_DEAL, isDealKind, mayReviewServiceDeal, reviewBasisForDeal, undoCutoff, type DealKind, type DealRow, type ServiceDealKind } from '@/lib/service-deal'
 import { dbNow, dealListingCompliance, isMissingRelation, lockDealRow, readDealConfirmation } from '@/lib/service-deal-server'
 
 export const runtime = 'nodejs'
@@ -156,12 +156,14 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'review-create
     dealReadError = e
   }
   // ⛔ THE OFFER PATH WINS (header): 5b only when 5 does not qualify.
-  let serviceKind: ServiceDealKind | null = null
+  // ⚠️ A BUYER-ASKED PURCHASE (2026-12-08) is a deal too: the same lock and windows, but its review is written with basis NULL
+  // ("Verified buyer", a trust input — the named-buyer loop the other way round; service-deal.ts DEAL_KINDS).
+  let serviceKind: DealKind | null = null
   if (!transacted) {
     // The deal is this caller's only way in, so an unreadable row is the retryable 500, never a "can't review" answer
     // that would put the buyer's card away for good.
     if (dealReadError) throw dealReadError
-    const kind = deal ? reviewBasis(deal.kind) : null
+    const kind = deal && isDealKind(deal.kind) ? deal.kind : null
     const service = deal && kind
       ? mayReviewServiceDeal(deal, me.id, { sellerId: id, complianceStatus: await dealListingCompliance(deal, convo.listing) }, now)
       : null
@@ -188,8 +190,11 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'review-create
   const author = me.displayName || maskEmailHandle(me.email) || 'Buyer'
   let review: { id: string } | null = null
   let basis: ServiceDealKind | null = null
+  /** The review came through the deal row (its 'reviewed' event below) — a purchase's too, whose basis is NULL. */
+  let viaDeal = false
   if (serviceKind && deal) {
     const kind = serviceKind
+    const writtenBasis = reviewBasisForDeal(kind)
     try {
       review = await db.$transaction(async (tx) => {
         await lockDealRow(tx, conversationId)
@@ -199,7 +204,7 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'review-create
         const held = await tx.listing.findUnique({ where: { id: deal.listingId }, select: { complianceStatus: true, verified: true, verificationNotes: true } })
         if (!held || held.complianceStatus === 'taken_down' || held.verified === false || held.verificationNotes === 'licence:held') throw new DealListingClosed()
         const r = await tx.review.create({
-          data: { sellerId: id, author, rating, text, authorProfileId: me.id, listingId: deal.listingId, conversationId, basis: kind },
+          data: { sellerId: id, author, rating, text, authorProfileId: me.id, listingId: deal.listingId, conversationId, basis: writtenBasis },
           select: { id: true },
         })
         // ⛔ THE LOCK (spec v3 A3). Conditional on everything the rule read — not reviewed, not withdrawn, not declined,
@@ -216,7 +221,8 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'review-create
         if (lock.count !== 1) throw new DealLockLost()
         return r
       })
-      basis = kind
+      basis = writtenBasis
+      viaDeal = true
     } catch (e) {
       const code = (e as { code?: string })?.code
       // The seller's undo, the buyer's "No" (another device) or a window won — the refusal names what stands now. (No
@@ -277,13 +283,14 @@ export const POST = route({ auth: 'profile', rateLimit: { bucket: 'review-create
         data: { rating: agg._avg.rating ?? rating, reviewCount: agg._count._all },
       })
       // ⛔ NOT for a service-deal review (spec v3 A4): it is no trust input at all — no positive_review event, no
-      // positiveInteractions tick. It still moved the shown rating and count just above.
+      // positiveInteractions tick. It still moved the shown rating and count just above. A purchase deal's review (basis
+      // NULL) IS one, as a named-buyer sale's is.
       if (seller?.ownerId && !basis) await recordReview(seller.ownerId)
     } catch (err) {
       console.error('[reviews] post-create denorm/trust failed', err)
     }
-    // The service deal's audit line (DealConfirmationEvent — the row itself was locked in the transaction).
-    if (basis && deal) {
+    // The deal's audit line (DealConfirmationEvent — the row itself was locked in the transaction).
+    if (viaDeal && deal) {
       try {
         await db.dealConfirmationEvent.create({
           data: { conversationId, listingId: deal.listingId, sellerId: id, actorProfileId: me.id, buyerProfileId: me.id, action: 'reviewed' },
