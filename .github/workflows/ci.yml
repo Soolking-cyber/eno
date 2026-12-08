@@ -82,6 +82,10 @@ jobs:
         run: node scripts/gen-icons.mjs
 
       - name: Typecheck
+        # The whole project, tests included, needs ~4.3 GB (measured 2026-12-09, 2bfb89520 and 9ced8e33a alike): over Node's default heap here, it died
+        # "heap out of memory" twice on 9ced8e33a. The runner has 16 GB. The box's build checks without tests (Dockerfile, 3.5 GB ceiling).
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: npx tsc --noEmit
 
       # ⚠️ `npm run lint`, NOT `npx eslint .` — the difference is the legal boundary.
