@@ -13,6 +13,7 @@ import { teachGuideLinks } from '@/lib/teach-guides/site-links'
 import { Header } from '@/components/marketplace/header'
 import { Footer } from '@/components/marketplace/footer'
 import { MIN_CELL_N, type RentIndex } from '@/lib/rent-index'
+import { chartEmbedSnippet, chartImageObject, chartPath, chartShareImage, rentChart } from '@/lib/infographics'
 import { TEACHER_COST_INDEX_NAME, TEACHER_COST_INDEX_PATH } from '@/lib/teacher-cost-index'
 import { loadRentIndex } from './load-rent-index'
 import { BedroomTable, DistrictTable, Headline, Methodology, Unavailable } from './rent-index-sections'
@@ -54,11 +55,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   // eno.forum answers 404 here (the page body's notFound), so it never reads the snapshot for a head nobody sees.
   const lookup = IS_SERVICES ? ({ known: false } as const) : await loadRentIndex()
   const { title, description } = rentIndexMeta(lookup.known ? lookup.index : null, lang)
+  // The share picture is the page's own chart (src/lib/infographics.ts) when the snapshot has one; else the site's card.
+  const chart = lookup.known ? rentChart(lookup.index, lang) : null
   const metadata: Metadata = {
     title,
     description,
     alternates: { canonical: PATH },
-    ...pageShare({ title, description, url: PATH }),
+    ...pageShare({ title, description, url: PATH, ...(chart ? { images: [chartShareImage('hcmc-rent-index', lang, chart.alt)] } : {}) }),
   }
   /** The canonical follows the variant (src/lib/lang-alternates.ts): the Vietnamese render says `/vi/hcmc-rent-index`, with reciprocal hreflang. */
   const twin = langAlternatesFor(PATH, lang, metadata.robots)
@@ -89,6 +92,7 @@ function jsonLd(index: RentIndex | null, lang: string): Record<string, unknown>[
    * what is actually known — when this snapshot was computed.
    */
   if (index) {
+    const chart = rentChart(index, lang)
     nodes.push({
       '@context': 'https://schema.org',
       '@type': 'Dataset',
@@ -116,6 +120,8 @@ function jsonLd(index: RentIndex | null, lang: string): Record<string, unknown>[
         encodingFormat: 'text/csv',
         contentUrl: `${ORIGIN}/hcmc-rent-index.csv`,
       },
+      // The chart of these figures, as a picture others may reuse on the cite box's terms (no licence: see `usageInfo`).
+      ...(chart ? { image: chartImageObject({ origin: ORIGIN, name: 'hcmc-rent-index', lang, chart, usageInfo: `${URL_}#cite` }) } : {}),
     })
   }
   return nodes
@@ -165,6 +171,11 @@ export default async function HcmcRentIndexPage({ params }: { params: Promise<{ 
   // Teacher Cost & Pay Index's does) — the dataset's name stays in the text beside the link, where it credits without
   // optimising an anchor. It used to link the words "HCMC Rent Index, eno.vn (October 2026)".
   const htmlSnippet = `HCMC Rent Index, ${citedMonth} (<a href="${URL_}">${SITE_NAME}</a>)`
+  // The chart to embed: shown in the visitor's language, its snippet English like the citation (src/lib/infographics.ts).
+  const chart = index ? rentChart(index, lang) : null
+  const chartEmbed = index && chart
+    ? { src: chartPath('hcmc-rent-index', lang), alt: chart.alt, snippet: chartEmbedSnippet({ origin: ORIGIN, name: 'hcmc-rent-index', pageUrl: URL_, alt: rentChart(index, 'en')?.alt ?? chart.alt }) }
+    : undefined
 
   return (
     <div className="flex min-h-page flex-col blob-bg">
@@ -229,7 +240,7 @@ export default async function HcmcRentIndexPage({ params }: { params: Promise<{ 
           </div>
         </section>
 
-        <CiteBox url={URL_} htmlSnippet={htmlSnippet} citation={citation} />
+        <CiteBox url={URL_} htmlSnippet={htmlSnippet} citation={citation} chart={chartEmbed} />
 
         <p className="mt-12 max-w-3xl text-sm text-body">
           <Link href="/housing-vietnam-expats" className="font-semibold text-accent-foreground hover:underline">

@@ -136,8 +136,8 @@ const snapshot = unstable_cache(
  * every CSV fetch would start its own 25,000-row read — a few curl loops against the CSV turning a slow
  * database into a down one (opus, diff review). Concurrent callers share one in-flight read, and
  * after a failure callers get `known: false` for FAILURE_HOLD_MS without touching the database.
- * ⚠️ PER BUNDLE, NOT PER PROCESS: the page and the CSV route each compile their own copy of this
- * module, so each keeps its own flag — at worst two reads at once, never one per request (agy).
+ * ⚠️ PER BUNDLE, NOT PER PROCESS: the page, the CSV route and the chart picture (/og/charts) each compile their own copy
+ * of this module, so each keeps its own flag — at worst three reads at once, never one per request (agy).
  * Nothing about the failure is written to the shared cache.
  * ⚠️ WHAT THIS DOES NOT COVER: the daily refresh. Once the entry is stale, `unstable_cache` returns it
  * at once and recomputes in the background, deduped only within one request (`pendingRevalidates` in

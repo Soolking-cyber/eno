@@ -26,20 +26,25 @@ import { copyText } from '@/lib/copy-text'
  * (src/app/[lang]/hcmc-teacher-cost-pay-index). That page prints the same English on both language variants until
  * counsel answers (src/lib/teacher-cost-index.ts), so it passes `english` and the box says every word in English
  * there — the same pairs, their English half.
+ *
+ * `chart` (owner, 2026-12-09: infographics "where it makes sense … seamless integration"): the page's figures as a picture
+ * (src/lib/infographics.ts), offered INSIDE this box rather than as a section of its own — the same terms, one more thing to
+ * copy. Its snippet is English like the others, and its one link is the brand.
  */
-export function CiteBox({ url, htmlSnippet, citation, english = false }: { url: string; htmlSnippet: string; citation: string; english?: boolean }) {
+type ChartEmbed = { src: string; alt: string; snippet: string }
+export function CiteBox({ url, htmlSnippet, citation, english = false, chart }: { url: string; htmlSnippet: string; citation: string; english?: boolean; chart?: ChartEmbed }) {
   const { tr: visitorTr } = useLanguage()
   const tr: typeof visitorTr = english ? (en) => en : visitorTr
-  const [copied, setCopied] = useState<'html' | 'text' | null>(null)
+  const [copied, setCopied] = useState<'html' | 'text' | 'chart' | null>(null)
 
-  const copy = async (which: 'html' | 'text') => {
-    if (await copyText(which === 'html' ? htmlSnippet : citation)) {
+  const copy = async (which: 'html' | 'text' | 'chart') => {
+    if (await copyText(which === 'html' ? htmlSnippet : which === 'chart' ? chart?.snippet ?? '' : citation)) {
       setCopied(which)
       setTimeout(() => setCopied((c) => (c === which ? null : c)), 1800)
     }
   }
 
-  const copyButton = (which: 'html' | 'text', label: string) => (
+  const copyButton = (which: 'html' | 'text' | 'chart', label: string) => (
     <Button variant="outline" size="sm" onClick={() => copy(which)} className="shrink-0 gap-1.5">
       {copied === which ? <Check className="size-4 text-success" aria-hidden /> : <Copy className="size-4" aria-hidden />}
       {copied === which ? tr('Copied', 'Đã sao chép') : label}
@@ -70,6 +75,20 @@ export function CiteBox({ url, htmlSnippet, citation, english = false }: { url: 
         {copyButton('text', tr('Copy citation', 'Sao chép trích dẫn'))}
       </div>
       <p className="mt-2 rounded-xl bg-tint p-3 text-sm text-foreground">{citation}</p>
+
+      {chart && (
+        <>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm font-bold text-foreground">{tr('Embed this chart', 'Nhúng biểu đồ này')}</h3>
+            {copyButton('chart', tr('Copy embed code', 'Sao chép mã nhúng'))}
+          </div>
+          {/* A plain <img>: a live picture at its own address, never through the image optimiser. Its size is fixed (1200x630). */}
+          <img src={chart.src} alt={chart.alt} width={1200} height={630} loading="lazy" decoding="async" className="mt-2 h-auto w-full rounded-xl border border-border" />
+          <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-all rounded-xl bg-tint p-3 font-mono text-xs text-foreground">
+            <code>{chart.snippet}</code>
+          </pre>
+        </>
+      )}
 
       <p className="sr-only" aria-live="polite">{copied ? tr('Copied', 'Đã sao chép') : ''}</p>
     </section>

@@ -13,6 +13,7 @@ import { Footer } from '@/components/marketplace/footer'
 import { ViTwinLink } from '@/components/marketplace/vi-twin-link'
 import { BAG_KG, CONTAINER_BAGS } from '@/lib/coffee-prices'
 import { loadCoffeePrices, type CoffeePriceList } from './load-coffee-prices'
+import { chartImageObject, chartShareImage, coffeeChart } from '@/lib/infographics'
 import { PriceChart, PriceTable, chartLots } from './coffee-price-sections'
 import { faqPageJsonLd } from './faq'
 import { coffeePriceMeta } from './meta'
@@ -43,12 +44,14 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   // ⚠️ NO LOTS → NOINDEX (gate review): a read that worked and found nothing is a price page with no prices. A failed read
   // (null) stays indexable — one bad request must not drop the page from search.
   const empty = list !== null && list.lots.length === 0
+  // The share picture is the page's chart (src/lib/infographics.ts) when the page draws one; else the site's card.
+  const chart = list ? coffeeChart(list, lang) : null
   const metadata: Metadata = {
     title,
     description,
     alternates: { canonical: PATH },
     ...(empty ? { robots: { index: false, follow: true } } : {}),
-    ...pageShare({ title, description, url: PATH }),
+    ...pageShare({ title, description, url: PATH, ...(chart ? { images: [chartShareImage('robusta-coffee-price-vietnam', lang, chart.alt)] } : {}) }),
   }
   const twin = langAlternatesFor(PATH, lang, metadata.robots)
   return twin ? { ...metadata, alternates: twin } : metadata
@@ -68,6 +71,7 @@ function jsonLd(list: CoffeePriceList | null, lang: string): Record<string, unkn
   ]
   if (!list?.lots.length) return nodes
   nodes.push(faqPageJsonLd(lang))
+  const chart = coffeeChart(list, lang)
   /**
    * ⚠️ NO `license` (the rent index's rule R-f): nothing here grants an open licence. ⚠️ NO `temporalCoverage`: the series
    * starts at each lot's own creation, so any single range would be invented; `dateModified` is what is known.
@@ -86,6 +90,8 @@ function jsonLd(list: CoffeePriceList | null, lang: string): Record<string, unkn
     spatialCoverage: { '@type': 'Place', name: 'Đắk Lắk, Vietnam' },
     variableMeasured: ['asking price per kg (VND)', `price per ${BAG_KG} kg bag (VND)`, 'price per tonne (VND)'],
     keywords: ['Robusta', 'green coffee', 'cà phê nhân xanh', 'Vietnam', 'Đắk Lắk', 'wholesale coffee price'],
+    // The page's chart as a picture, only when the page draws one. No `usageInfo`: this page has no cite box to point at.
+    ...(chart ? { image: chartImageObject({ origin: ORIGIN, name: 'robusta-coffee-price-vietnam', lang, chart }) } : {}),
   })
   return nodes
 }

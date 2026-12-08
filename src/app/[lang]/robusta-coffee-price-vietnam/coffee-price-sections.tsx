@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import { Bilingual } from '@/components/marketplace/bilingual'
 import { formatMoneyFull, type MoneyLocale } from '@/lib/vnd'
-import { changeOver, hasMovement, isDefectLot } from '@/lib/coffee-prices'
+import { changeOver } from '@/lib/coffee-prices'
 import type { CoffeeLot } from './load-coffee-prices'
+import { chartLots } from '@/lib/infographics'
 
 const money = (v: number, locale: MoneyLocale) => formatMoneyFull(v, '₫', locale)
 
@@ -69,7 +70,8 @@ const LABEL_SIZE = 18
  * ⚠️ NUMBERED, WITH A LEGEND: one colour token for every line, so each line ends in its number and the list under the chart
  * names it — a hover `<title>` alone names nothing on a phone (gate review, round 4).
  */
-export const chartLots = (lots: readonly CoffeeLot[]) => lots.filter((l) => !isDefectLot(l.title) && hasMovement(l.series))
+// The rule lives in src/lib/infographics.ts, so the page's chart and its picture (/og/charts) can never pick different lots.
+export { chartLots }
 
 export function PriceChart({ lots, lang, locale }: { lots: readonly CoffeeLot[]; lang: string; locale: MoneyLocale }) {
   const moving = chartLots(lots)
