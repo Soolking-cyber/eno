@@ -1,11 +1,11 @@
+import { DATA_LICENCE_URL } from '@/lib/data-licence'
 import { IS_SERVICES } from '@/lib/edition'
 import { rentIndexCsv } from '@/lib/rent-index'
 import { loadRentIndex } from '@/app/[lang]/hcmc-rent-index/load-rent-index'
 
 /**
- * /hcmc-rent-index.csv — the table on /hcmc-rent-index as a file, on the same terms: free to cite and
- * quote, crediting eno.vn; a link to the page is welcome and may be nofollow, never required (owner decision 9 —
- * the terms live in the page's cite box, #cite). No open licence is claimed here or anywhere (owner, 2026-09-27).
+ * /hcmc-rent-index.csv — the table on /hcmc-rent-index as a file, under the page's licence: CC BY 4.0, credit eno.vn
+ * with a link (nofollow is fine) — owner, 2026-12-09 (src/lib/data-licence.ts); the terms live in the page's cite box, #cite.
  *
  * ⛔ THE SAME SNAPSHOT AS THE PAGE, NOT A SECOND QUERY. Both call `loadRentIndex()`, which reads one
  * cached daily computation; neither route keeps an ISR copy of its own, so there is no second clock
@@ -38,7 +38,7 @@ export async function GET() {
       // served from the cached snapshot, so revalidating costs one cache read, not a query.
       'Cache-Control': 'no-cache',
       // Points a script that fetched only the file at the page that states the citation terms.
-      Link: '<https://eno.vn/hcmc-rent-index#cite>; rel="describedby"',
+      Link: `<https://eno.vn/hcmc-rent-index#cite>; rel="describedby", <${DATA_LICENCE_URL}>; rel="license"`,
     },
   })
 }

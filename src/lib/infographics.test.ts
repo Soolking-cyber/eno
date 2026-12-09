@@ -149,10 +149,9 @@ describe('the coffee chart', () => {
 
 describe('what the pages say about the picture', () => {
   const chart = rentChart(index(twenty), 'en')!
-  it('describes it without a licence: credit, creator and the terms page only (owner ruling R-f)', () => {
+  it('describes it under CC BY 4.0 (owner, 2026-12-09): the licence, the page that explains it, credit and creator', () => {
     const node = chartImageObject({ origin: 'https://eno.vn', name: 'hcmc-rent-index', lang: 'en', chart, usageInfo: 'https://eno.vn/hcmc-rent-index#cite' })
-    expect(node).not.toHaveProperty('license')
-    expect(node).not.toHaveProperty('acquireLicensePage')
+    expect(node).toMatchObject({ license: 'https://creativecommons.org/licenses/by/4.0/', acquireLicensePage: 'https://eno.vn/hcmc-rent-index#cite' })
     expect(node).toMatchObject({
       '@type': 'ImageObject',
       contentUrl: 'https://eno.vn/og/charts/hcmc-rent-index.png',
@@ -168,10 +167,10 @@ describe('what the pages say about the picture', () => {
   it('gives the share card its size and words', () => {
     expect(chartShareImage('hcmc-rent-index', 'vi', 'x')).toEqual({ url: '/og/charts/hcmc-rent-index.vi.png', ...CHART_SIZE, alt: 'x' })
   })
-  it('embeds the English picture with one link, and that link says eno.vn (decision 9: a brand anchor)', () => {
+  it('embeds the English picture with one credit link, which says eno.vn (decision 9: a brand anchor), and the licence beside it', () => {
     const html = chartEmbedSnippet({ origin: 'https://eno.vn', name: 'hcmc-rent-index', pageUrl: 'https://eno.vn/hcmc-rent-index', alt: 'Chart: "rents"' })
-    expect(html.match(/<a /g)).toHaveLength(1)
-    expect(html).toContain('<a href="https://eno.vn/hcmc-rent-index">eno.vn</a>')
+    expect(html.match(/<a /g)).toHaveLength(2)
+    expect(html).toContain('<p>Source: <a href="https://eno.vn/hcmc-rent-index">eno.vn</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>')
     expect(html).toContain('src="https://eno.vn/og/charts/hcmc-rent-index.png"')
     expect(html).toContain('alt="Chart: &quot;rents&quot;"')
     expect(html).not.toMatch(/<a [^>]*>\s*<img/)

@@ -1,3 +1,4 @@
+import { DATA_LICENCE_URL, LICENCE_HTML } from '@/lib/data-licence'
 import { SITE_NAME } from '@/lib/edition'
 import { organizationId } from '@/lib/site-identity'
 import { OPERATORS } from '@/lib/site-legal'
@@ -11,9 +12,8 @@ import { hasMovement, isDefectLot, type DayPrice } from '@/lib/coffee-prices'
  * query, never a model's picture (numbers must be exact) — served as a PNG at /og/charts/<page>[.vi].png
  * (src/app/og/charts/[file]/route.tsx), used as the page's share picture, described by an ImageObject in its Dataset, and,
  * on a page with a "Cite this data" box, offered there as an embed. Reuse is what it is for: each copy carries the credit.
- * ⛔ THE TERMS ARE THE PAGE'S, NOTHING MORE (owner ruling R-f, restated by decision 9): free to cite and quote, credit eno.vn,
- * a link welcome and may be nofollow. So NO `license` and NO `acquireLicensePage` here — an ImageObject naming a licence
- * would grant more than the page does. `usageInfo` points at the cite box where it exists, as the Dataset's does.
+ * ⛔ THE TERMS ARE THE PAGE'S: CC BY 4.0 (owner, 2026-12-09, reversing ruling R-f; src/lib/data-licence.ts). The ImageObject
+ * names the licence, and `acquireLicensePage` is the cite box where the page has one (Google Images' "Licensable" details).
  * ⛔ A BRAND ANCHOR IN THE EMBED, NEVER A KEYWORD ONE (decision 9): the picture is not wrapped in a link (its alt would be
  * the anchor); the one link is "eno.vn" in the credit line.
  * Pure: the route draws a spec, the pages read paths and JSON-LD from here, and the tests check both without a renderer.
@@ -272,8 +272,8 @@ export function endLabels(series: readonly LineSeries[], x: (day: string) => num
 /**
  * The picture as schema.org describes an image: what it shows, who made it and how to credit it. Nested in the page's Dataset
  * (`image`) rather than a node of its own: the data pages' JSON-LD tests pin their top-level nodes.
- * ⛔ NO `license`, NO `acquireLicensePage` (header). `copyrightNotice` names the company as its registration does
- * (site-legal.ts); `creditText` is the credit the cite box asks for.
+ * `license` is the data's (header); `acquireLicensePage` and `usageInfo` the cite box, where the page has one. `copyrightNotice` names
+ * the company as its registration does (site-legal.ts); `creditText` is the credit the licence asks for.
  */
 export function chartImageObject(opts: { origin: string; name: ChartName; lang: string; chart: { title: string; alt: string; asOf: string }; usageInfo?: string }): Record<string, unknown> {
   const contentUrl = `${opts.origin}${chartPath(opts.name, opts.lang)}`
@@ -291,7 +291,8 @@ export function chartImageObject(opts: { origin: string; name: ChartName; lang: 
     creator: { '@id': organizationId(opts.origin) },
     creditText: SITE_NAME,
     copyrightNotice: `© ${new Date(opts.chart.asOf).getUTCFullYear()} ${OPERATORS.marketplace.nameEn}`,
-    ...(opts.usageInfo ? { usageInfo: opts.usageInfo } : {}),
+    // The licence only beside the page that writes its terms out (the nofollow allowance included: src/lib/data-licence.ts).
+    ...(opts.usageInfo ? { license: DATA_LICENCE_URL, usageInfo: opts.usageInfo, acquireLicensePage: opts.usageInfo } : {}),
   }
 }
 
@@ -303,5 +304,5 @@ export const chartShareImage = (name: ChartName, lang: string, alt: string) => (
  * the citing page does not jump, and a credit line whose one link is the brand. Not wrapped in a link: see the header.
  */
 export function chartEmbedSnippet(opts: { origin: string; name: ChartName; pageUrl: string; alt: string }): string {
-  return `<img src="${opts.origin}${chartPath(opts.name, 'en')}" alt="${opts.alt.replace(/"/g, '&quot;')}" width="${CHART_SIZE.width}" height="${CHART_SIZE.height}" loading="lazy">\n<p>Source: <a href="${opts.pageUrl}">${SITE_NAME}</a></p>`
+  return `<img src="${opts.origin}${chartPath(opts.name, 'en')}" alt="${opts.alt.replace(/"/g, '&quot;')}" width="${CHART_SIZE.width}" height="${CHART_SIZE.height}" loading="lazy">\n<p>Source: <a href="${opts.pageUrl}">${SITE_NAME}</a>, ${LICENCE_HTML}</p>`
 }

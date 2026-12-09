@@ -1,3 +1,4 @@
+import { DATA_LICENCE_URL } from '@/lib/data-licence'
 import { z } from 'zod'
 import {
   APARTMENT_BANDS, BAND_CSV_TYPE, CSV_COLUMNS as RENT_INDEX_CSV_COLUMNS, MIN_CELL_N, RENT_INDEX_RULES_VERSION, csvField,
@@ -585,10 +586,9 @@ export function teacherCostIndexBreadcrumb(origin: string, edition?: string): Re
 
 /**
  * ONE Dataset for the series, on the series page only — never one per edition.
- * ⛔ NO `license` (owner ruling R-f, restated by owner decision 9): the terms are free to cite and quote, credit eno.vn,
- * a link welcome and allowed to be nofollow — not an open licence. `usageInfo` points at the cite box, the one place
- * they are written. Google lists `license` as recommended, not required, so the Rich Results Test's warning about it is
- * expected. ⚠️ No `temporalCoverage`, as on the Rent Index: when the listings were posted is not known here.
+ * CC BY 4.0 (owner, 2026-12-09: "pick one for maximum backlinks", reversing ruling R-f; src/lib/data-licence.ts). `usageInfo`
+ * points at the cite box, the one place the terms are written out.
+ * ⚠️ No `temporalCoverage`, as on the Rent Index: when the listings were posted is not known here.
  */
 export function teacherCostIndexDataset(editions: readonly Edition[], site: { origin: string; name: string }, errata: readonly Erratum[] = []): Record<string, unknown> {
   const sorted = [...editions].sort(newestFirst)
@@ -608,6 +608,7 @@ export function teacherCostIndexDataset(editions: readonly Edition[], site: { or
     version: latest.edition,
     creator: { '@type': 'Organization', name: site.name, url: site.origin },
     isAccessibleForFree: true,
+    license: DATA_LICENCE_URL,
     usageInfo: `${url}#cite`,
     datePublished: first.frozenAt,
     dateModified: modified,

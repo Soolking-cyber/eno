@@ -11,8 +11,7 @@ import { APARTMENT_BANDS, RENT_INDEX_RULES_VERSION, RENT_TYPES, type RentIndex, 
  * guide links are stand-ins; the JSON-LD, the FAQ, the methodology and the cite box are the real ones.
  * ⛔ WITHOUT FIGURES THERE IS NO FAQPage AND NO Dataset NODE: the first FAQ answer points at "the figures at the top of
  * this page", which a could-not-read render does not show, and a Dataset would describe data the page is not showing.
- * ⛔ NO `license` KEY IN ANY NODE (owner ruling R-f, restated by owner decision 9) — checked on the PARSED nodes, so no
- * spelling of the key in the source (a computed `['license']`, a spread) gets past it.
+ * ⛔ CC BY 4.0 (owner, 2026-12-09, reversing ruling R-f): the Dataset and its chart name it, checked on the PARSED nodes.
  * ⚠️ `language-context` IS IMPORTED AFTER `vi.resetModules()`, like the page: a provider from a module instance the
  * page does not share would hand its <Tr>s a context nobody provided.
  */
@@ -72,11 +71,12 @@ const keysDeep = (v: unknown): string[] =>
       : []
 
 describe('/hcmc-rent-index JSON-LD, as rendered', () => {
-  it.each(['en', 'vi'] as const)('%s: with figures — the breadcrumb, the FAQ and the Dataset, and no licence key in any node', async (lang) => {
+  it.each(['en', 'vi'] as const)('%s: with figures — the breadcrumb, the FAQ and the Dataset, under CC BY 4.0', async (lang) => {
     const { nodes } = await render(lang)
     expect(nodes.map((n) => n['@type'])).toEqual(['BreadcrumbList', 'FAQPage', 'Dataset'])
-    expect(keysDeep(nodes).filter((k) => /licen[cs]e/i.test(k))).toEqual([])
     const dataset = nodes.find((n) => n['@type'] === 'Dataset')!
+    expect(dataset.license).toBe('https://creativecommons.org/licenses/by/4.0/')
+    expect(keysDeep(nodes).filter((k) => /licen[cs]e/i.test(k))).toEqual(['license', ...(dataset.image ? ['license', 'acquireLicensePage'] : [])])
     expect(dataset.usageInfo).toBe('https://eno.vn/hcmc-rent-index#cite')
     // Rules v5: the bands the page and the CSV publish, Studio among them.
     expect(dataset.description).toContain('for apartments (also for studios and by 1, 2 and 3+ bedrooms), houses and rooms')
@@ -95,19 +95,19 @@ describe('/hcmc-rent-index JSON-LD, as rendered', () => {
       .map((q) => ({ name: q.textContent, text: q.nextElementSibling!.textContent }))
     expect(faq.mainEntity.map((e) => ({ name: e.name, text: e.acceptedAnswer.text }))).toEqual(shown)
     expect(shown).toHaveLength(3)
-    // The third answer is the decision-9 terms, in the page's language.
+    // The third answer is the CC BY 4.0 terms, in the page's language.
     expect(shown[2].text).toContain(lang === 'vi'
-      ? 'Vui lòng ghi nguồn eno.vn; chúng tôi hoan nghênh liên kết đến https://eno.vn/hcmc-rent-index, kể cả liên kết nofollow.'
-      : 'Please credit eno.vn; a link to https://eno.vn/hcmc-rent-index is welcome and may be nofollow.')
+      ? 'vui lòng ghi nguồn eno.vn kèm liên kết đến https://eno.vn/hcmc-rent-index (liên kết nofollow cũng được).'
+      : 'credit eno.vn with a link to https://eno.vn/hcmc-rent-index (a nofollow link is fine).')
   })
 })
 
 describe('/hcmc-rent-index words, as rendered', () => {
-  it.each(['en', 'vi'] as const)('%s: the cite box states the decision-9 terms and the method names the snapshot\'s sources', async (lang) => {
+  it.each(['en', 'vi'] as const)('%s: the cite box states the CC BY 4.0 terms and the method names the snapshot\'s sources', async (lang) => {
     const { el } = await render(lang)
     expect(el.querySelector('#cite p')!.textContent).toBe(lang === 'vi'
-      ? 'Được tự do trích dẫn. Vui lòng ghi nguồn eno.vn; chúng tôi hoan nghênh liên kết, kể cả liên kết nofollow.'
-      : 'Free to cite and quote. Please credit eno.vn; a link is welcome and may be nofollow.')
+      ? 'Được tự do sử dụng lại theo giấy phép CC BY 4.0: vui lòng ghi nguồn eno.vn kèm liên kết đến trang này (liên kết nofollow cũng được). Xem giấy phép'
+      : 'Free to reuse under the CC BY 4.0 licence: credit eno.vn with a link to this page (a nofollow link is fine). Read the licence')
     const method = el.querySelector('section[aria-labelledby="method"]')!
     const line = [...method.querySelectorAll('p')].map((p) => p.textContent).find((t) => /Sources in this snapshot|Nguồn của số liệu lần này/.test(t!))
     expect(line).toBe(lang === 'vi'
@@ -125,10 +125,10 @@ describe('/hcmc-rent-index words, as rendered', () => {
   it.each(['en', 'vi'] as const)('%s: the HTML snippet links "eno.vn", with the dataset’s name and month beside the link', async (lang) => {
     const { el } = await render(lang)
     const snippet = el.querySelector('#cite pre code')!.textContent!
-    expect(snippet).toBe('HCMC Rent Index, October 2026 (<a href="https://eno.vn/hcmc-rent-index">eno.vn</a>)')
+    expect(snippet).toBe('HCMC Rent Index, October 2026 (<a href="https://eno.vn/hcmc-rent-index">eno.vn</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)')
     const parsed = document.createElement('div')
     parsed.innerHTML = snippet
-    expect([...parsed.querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')])).toEqual([['eno.vn', 'https://eno.vn/hcmc-rent-index']])
+    expect([...parsed.querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')])).toEqual([['eno.vn', 'https://eno.vn/hcmc-rent-index'], ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/']])
   })
 
   it.each(['en', 'vi'] as const)('%s: links the HCMC Teacher Cost & Pay Index beside the teacher guides, marked English on every render', async (lang) => {

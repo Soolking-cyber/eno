@@ -82,10 +82,11 @@ const squash = (t: string | null) => (t ?? '').replace(/\s+/g, ' ').trim()
 const blocks = (el: Element) => squash([...el.children].map((c) => c.textContent).join(' '))
 
 describe('the series page', () => {
-  it.each(['en', 'vi'] as const)('%s: the breadcrumb and the ONE Dataset, with no licence key in any node', async (lang) => {
+  it.each(['en', 'vi'] as const)('%s: the breadcrumb and the ONE Dataset, under CC BY 4.0 (owner, 2026-12-09)', async (lang) => {
     const { nodes } = await renderSeries(lang)
     expect(nodes.map((n) => n['@type'])).toEqual(['BreadcrumbList', 'Dataset'])
-    expect(keysDeep(nodes).filter((k) => /licen[cs]e/i.test(k))).toEqual([])
+    expect(keysDeep(nodes).filter((k) => /licen[cs]e/i.test(k))).toEqual(['license'])
+    expect(nodes[1].license).toBe('https://creativecommons.org/licenses/by/4.0/')
     const ds = nodes[1]
     expect(ds.usageInfo).toBe(`${ORIGIN}/hcmc-teacher-cost-pay-index#cite`)
     expect(ds.version).toBe(real[0].edition)
@@ -203,14 +204,14 @@ describe('the cite box', () => {
     const { el } = await renderEdition('2026-10', lang)
     const box = el.querySelector('#cite')!
     expect(box.querySelector('h2')!.textContent).toBe('Cite this data')
-    expect(box.querySelector('p')!.textContent).toBe('Free to cite and quote. Please credit eno.vn; a link is welcome and may be nofollow.')
-    expect([...box.querySelectorAll('p a')].map((a) => [a.getAttribute('href'), a.textContent])).toEqual([[OCT_URL, OCT_URL]])
+    expect(box.querySelector('p')!.textContent).toBe('Free to reuse under the CC BY 4.0 licence: credit eno.vn with a link to this page (a nofollow link is fine). Read the licence')
+    expect([...box.querySelectorAll('p a')].map((a) => [a.getAttribute('href'), a.textContent])).toEqual([['https://creativecommons.org/licenses/by/4.0/', 'Read the licence'], [OCT_URL, OCT_URL]])
     const snippet = box.querySelector('pre code')!.textContent!
-    expect(snippet).toBe(`HCMC Teacher Cost &amp; Pay Index, October 2026 (<a href="${OCT_URL}">eno.vn</a>)`)
+    expect(snippet).toBe(`HCMC Teacher Cost &amp; Pay Index, October 2026 (<a href="${OCT_URL}">eno.vn</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)`)
     const parsed = document.createElement('div')
     parsed.innerHTML = snippet
-    expect([...parsed.querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')])).toEqual([['eno.vn', OCT_URL]])
-    expect(parsed.textContent).toBe('HCMC Teacher Cost & Pay Index, October 2026 (eno.vn)')
+    expect([...parsed.querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')])).toEqual([['eno.vn', OCT_URL], ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/']])
+    expect(parsed.textContent).toBe('HCMC Teacher Cost & Pay Index, October 2026 (eno.vn, CC BY 4.0)')
     expect(box.textContent).toContain(`eno.vn (2026). HCMC Teacher Cost & Pay Index, October 2026 edition. ${OCT_URL}`)
   })
 })
@@ -299,7 +300,7 @@ describe('canonical, superseded editions and the 404s', () => {
     expect(res.status).toBe(200)
     expect(res.headers.get('content-type')).toBe('text/csv; charset=utf-8')
     expect(res.headers.get('cache-control')).toBe('no-cache')
-    expect(res.headers.get('link')).toBe(`<${ORIGIN}/hcmc-teacher-cost-pay-index#cite>; rel="describedby"`)
+    expect(res.headers.get('link')).toBe(`<${ORIGIN}/hcmc-teacher-cost-pay-index#cite>; rel="describedby", <https://creativecommons.org/licenses/by/4.0/>; rel="license"`)
     expect(res.headers.get('content-disposition')).toBe('inline; filename="hcmc-teacher-cost-pay-index.csv"')
     const { ERRATA } = await import('@/lib/teacher-cost-index-editions')
     expect(await res.text()).toBe(teacherCostIndexCsv(real, ERRATA))

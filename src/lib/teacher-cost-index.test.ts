@@ -584,8 +584,9 @@ describe('the Dataset JSON-LD (one, for the series)', () => {
   const keysDeep = (v: unknown): string[] =>
     Array.isArray(v) ? v.flatMap(keysDeep) : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => [k, ...keysDeep(x)]) : []
 
-  it('⛔ has no licence key at any depth (owner ruling R-f, restated by decision 9) and points its terms at the cite box', () => {
-    expect(keysDeep(ld).filter((k) => /licen[cs]e/i.test(k))).toEqual([])
+  it('⛔ names CC BY 4.0 once (owner, 2026-12-09, reversing ruling R-f) and points its terms at the cite box', () => {
+    expect(keysDeep(ld).filter((k) => /licen[cs]e/i.test(k))).toEqual(['license'])
+    expect(ld.license).toBe('https://creativecommons.org/licenses/by/4.0/')
     expect(ld.usageInfo).toBe(`https://eno.vn${TEACHER_COST_INDEX_PATH}#cite`)
     expect(ld.isAccessibleForFree).toBe(true)
   })

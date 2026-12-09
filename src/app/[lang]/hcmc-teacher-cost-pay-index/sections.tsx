@@ -1,3 +1,4 @@
+import { LICENCE_HTML, LICENCE_TEXT } from '@/lib/data-licence'
 import { Fragment } from 'react'
 import Link from 'next/link'
 import { ArrowRight } from '@/components/ui/icons'
@@ -430,8 +431,8 @@ export function TeacherCostIndexMain({ e, editions, errata, origin, siteName, se
    * keyword one, and English on both variants (the Rent Index's precedent: it is pasted into somebody else's page).
    */
   const url = `${origin}${editionPath(e.edition)}`
-  const citation = `${siteName} (${e.edition.slice(0, 4)}). ${TEACHER_COST_INDEX_NAME}, ${month} edition. ${url}`
-  const htmlSnippet = `${TEACHER_COST_INDEX_NAME.replace(/&/g, '&amp;')}, ${month} (<a href="${url}">${siteName}</a>)`
+  const citation = `${siteName} (${e.edition.slice(0, 4)}). ${TEACHER_COST_INDEX_NAME}, ${month} edition. ${url} ${LICENCE_TEXT}`
+  const htmlSnippet = `${TEACHER_COST_INDEX_NAME.replace(/&/g, '&amp;')}, ${month} (<a href="${url}">${siteName}</a>, ${LICENCE_HTML})`
   const guides = teachGuideLinks(TEACHER_COST_INDEX_GUIDES)
   const hub = teachHubLink()
   const related: { href: string; label: string }[] = [

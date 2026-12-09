@@ -13,6 +13,7 @@ import { teachGuideLinks } from '@/lib/teach-guides/site-links'
 import { Header } from '@/components/marketplace/header'
 import { Footer } from '@/components/marketplace/footer'
 import { MIN_CELL_N, type RentIndex } from '@/lib/rent-index'
+import { DATA_LICENCE_URL, LICENCE_HTML, LICENCE_TEXT } from '@/lib/data-licence'
 import { chartEmbedSnippet, chartImageObject, chartPath, chartShareImage, rentChart } from '@/lib/infographics'
 import { TEACHER_COST_INDEX_NAME, TEACHER_COST_INDEX_PATH } from '@/lib/teacher-cost-index'
 import { loadRentIndex } from './load-rent-index'
@@ -101,10 +102,9 @@ function jsonLd(index: RentIndex | null, lang: string): Record<string, unknown>[
         `Median, 25th and 75th percentile monthly asking rent in Vietnamese đồng for apartments (also for studios and by 1, 2 and 3+ bedrooms), houses and rooms in each Ho Chi Minh City district, computed daily by ${SITE_NAME} from live rental listings. Houses with no bedroom count are left out as commercial. Cells with fewer than ${MIN_CELL_N} listings are not published. Asking prices, not signed leases.`,
       url: URL_,
       creator: { '@type': 'Organization', name: SITE_NAME, url: ORIGIN },
-      // ⚠️ NO `license` (owner, 2026-09-27; ruling R-f, restated by owner decision 9): the terms are "free to cite
-      // and quote; credit eno.vn; a link is welcome and may be nofollow", which is not an open licence, and naming
-      // CC BY here would grant more than the page does. hcmc-rent-index.test.ts fails if a `license` key appears.
-      // `usageInfo` points at the one place the terms are written: the cite box.
+      // CC BY 4.0 (owner, 2026-12-09, "pick one for maximum backlinks"; src/lib/data-licence.ts), and `usageInfo` points at
+      // the one place the terms are written out: the cite box.
+      license: DATA_LICENCE_URL,
       usageInfo: `${URL_}#cite`,
       isAccessibleForFree: true,
       dateModified: index.computedAt,
@@ -120,7 +120,7 @@ function jsonLd(index: RentIndex | null, lang: string): Record<string, unknown>[
         encodingFormat: 'text/csv',
         contentUrl: `${ORIGIN}/hcmc-rent-index.csv`,
       },
-      // The chart of these figures, as a picture others may reuse on the cite box's terms (no licence: see `usageInfo`).
+      // The chart of these figures, as a picture others may reuse under the same licence.
       ...(chart ? { image: chartImageObject({ origin: ORIGIN, name: 'hcmc-rent-index', lang, chart, usageInfo: `${URL_}#cite` }) } : {}),
     })
   }
@@ -165,12 +165,12 @@ export default async function HcmcRentIndexPage({ params }: { params: Promise<{ 
   const citedOn = hcmc({ day: 'numeric', month: 'long', year: 'numeric' })
   const citedMonth = hcmc({ month: 'long', year: 'numeric' })
   const citation = index
-    ? `${SITE_NAME} (${citedOn.slice(-4)}). Ho Chi Minh City Rent Index, ${citedOn}. ${URL_}`
-    : `${SITE_NAME}. Ho Chi Minh City Rent Index. ${URL_}`
+    ? `${SITE_NAME} (${citedOn.slice(-4)}). Ho Chi Minh City Rent Index, ${citedOn}. ${URL_} ${LICENCE_TEXT}`
+    : `${SITE_NAME}. Ho Chi Minh City Rent Index. ${URL_} ${LICENCE_TEXT}`
   // ⛔ A BRAND ANCHOR, NEVER A KEYWORD ONE (owner decision 9 and the D1 plan: the copy-snippet links "eno.vn", as the
   // Teacher Cost & Pay Index's does) — the dataset's name stays in the text beside the link, where it credits without
   // optimising an anchor. It used to link the words "HCMC Rent Index, eno.vn (October 2026)".
-  const htmlSnippet = `HCMC Rent Index, ${citedMonth} (<a href="${URL_}">${SITE_NAME}</a>)`
+  const htmlSnippet = `HCMC Rent Index, ${citedMonth} (<a href="${URL_}">${SITE_NAME}</a>, ${LICENCE_HTML})`
   // The chart to embed: shown in the visitor's language, its snippet English like the citation (src/lib/infographics.ts).
   const chart = index ? rentChart(index, lang) : null
   const chartEmbed = index && chart
@@ -235,7 +235,7 @@ export default async function HcmcRentIndexPage({ params }: { params: Promise<{ 
             </div>
             <div>
               <h3 className="text-sm font-bold text-foreground"><Tr text="Can I use this data in an article or report?" /></h3>
-              <p className="mt-1 text-sm leading-relaxed text-body"><Bilingual en="Yes. The figures are free to cite and quote. Please credit eno.vn; a link to https://eno.vn/hcmc-rent-index is welcome and may be nofollow. The full table is available as a CSV download, with the snapshot time on every row." vi="Có. Các số liệu được tự do trích dẫn. Vui lòng ghi nguồn eno.vn; chúng tôi hoan nghênh liên kết đến https://eno.vn/hcmc-rent-index, kể cả liên kết nofollow. Toàn bộ bảng có thể tải về dưới dạng CSV, mỗi dòng đều ghi thời điểm số liệu." /></p>
+              <p className="mt-1 text-sm leading-relaxed text-body"><Bilingual en="Yes. The figures are free to reuse under the CC BY 4.0 licence: credit eno.vn with a link to https://eno.vn/hcmc-rent-index (a nofollow link is fine). The full table is available as a CSV download, with the snapshot time on every row." vi="Có. Các số liệu được tự do sử dụng lại theo giấy phép CC BY 4.0: vui lòng ghi nguồn eno.vn kèm liên kết đến https://eno.vn/hcmc-rent-index (liên kết nofollow cũng được). Toàn bộ bảng có thể tải về dưới dạng CSV, mỗi dòng đều ghi thời điểm số liệu." /></p>
             </div>
           </div>
         </section>

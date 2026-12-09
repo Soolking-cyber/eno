@@ -5,9 +5,9 @@ import { LanguageProvider } from '@/context/language-context'
 import { CiteBox } from './cite-box'
 
 /**
- * ⛔ OWNER DECISION 9 (the original-data terms, 2026-10): "free to cite; a credit link is welcome and may be nofollow".
- * The box used to ask readers to credit eno.vn "with a link"; a link required as the price of using content is what
- * Google's spam policies list as link spam, so the link is now welcome, never asked for, and may be nofollow.
+ * ⛔ CC BY 4.0 (owner, 2026-12-09: "pick one for maximum backlinks", reversing decision 9's "a link welcome"): credit eno.vn with
+ * a link, AND the same sentence says the link may be nofollow — terms requiring a link the linking site may not qualify are
+ * what Google's spam policies list as link spam.
  */
 const PAGE_URL = 'https://eno.vn/hcmc-rent-index'
 type Chart = { src: string; alt: string; snippet: string }
@@ -23,17 +23,18 @@ const render = (lang: 'en' | 'vi', chart?: Chart) => {
 
 describe('the cite box', () => {
   it.each([
-    ['en', 'Free to cite and quote. Please credit eno.vn; a link is welcome and may be nofollow.'],
-    ['vi', 'Được tự do trích dẫn. Vui lòng ghi nguồn eno.vn; chúng tôi hoan nghênh liên kết, kể cả liên kết nofollow.'],
-  ] as const)('%s: states the decision-9 terms in one sentence, and never asks for a link', (lang, terms) => {
+    ['en', 'Free to reuse under the CC BY 4.0 licence: credit eno.vn with a link to this page (a nofollow link is fine).', 'Read the licence'],
+    ['vi', 'Được tự do sử dụng lại theo giấy phép CC BY 4.0: vui lòng ghi nguồn eno.vn kèm liên kết đến trang này (liên kết nofollow cũng được).', 'Xem giấy phép'],
+  ] as const)('%s: states the CC BY 4.0 terms in one sentence, a nofollow link allowed in it, and links the licence', (lang, terms, label) => {
     const el = render(lang)
     const first = el.querySelector('#cite p')!
-    expect(first.textContent).toBe(terms)
-    expect(el.textContent).not.toMatch(/with a link to|kèm liên kết đến/)
+    expect(first.textContent).toBe(`${terms} ${label}`)
+    const licence = first.querySelector('a')!
+    expect([licence.getAttribute('href'), licence.getAttribute('rel')]).toEqual(['https://creativecommons.org/licenses/by/4.0/', 'license noopener'])
   })
 
   it.each(['en', 'vi'] as const)('%s: still shows the address to credit, as a link, under the terms', (lang) => {
-    const links = [...render(lang).querySelectorAll('#cite p a')]
+    const links = [...render(lang).querySelectorAll('#cite p a')].slice(1)
     expect(links.map((a) => [a.getAttribute('href'), a.textContent])).toEqual([[PAGE_URL, PAGE_URL]])
   })
 
@@ -44,7 +45,7 @@ describe('the cite box', () => {
     expect([img.getAttribute('src'), img.getAttribute('alt'), img.getAttribute('width'), img.getAttribute('height')]).toEqual([chart.src, 'Biểu đồ', '1200', '630'])
     expect([...el.querySelectorAll('#cite code')].map((c) => c.textContent)).toContain(chart.snippet)
     expect(el.textContent).toContain('Nhúng biểu đồ này')
-    expect(el.querySelectorAll('#cite p a')).toHaveLength(1)
+    expect(el.querySelectorAll('#cite p a'), 'the licence and the address, no second credit link').toHaveLength(2)
     expect(render('en').querySelector('#cite img'), 'no chart, no picture').toBeNull()
   })
 })

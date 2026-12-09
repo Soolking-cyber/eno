@@ -38,20 +38,18 @@ describe('/hcmc-rent-index FAQ', () => {
   })
 
   /**
-   * ⛔ OWNER DECISION 9 (the original-data terms): free to cite; a credit link is welcome and may be nofollow —
-   * never a link required as the price of using the data (Google's spam policies list that as link spam).
+   * ⛔ CC BY 4.0 (owner, 2026-12-09, reversing decision 9 / ruling R-f): credit with a link, and a nofollow link is fine —
+   * said in the same answer, because terms requiring a link the linking site may not qualify are link spam to Google.
    */
-  it('states the decision-9 citation terms, in both languages, and no longer asks for a link', () => {
+  it('states the CC BY 4.0 terms in both languages, a nofollow link allowed', () => {
     const cite = FAQS.find((e) => e.q === 'Can I use this data in an article or report?')!
-    expect(cite.a).toContain('Please credit eno.vn; a link to https://eno.vn/hcmc-rent-index is welcome and may be nofollow.')
-    expect(cite.aVi).toContain('Vui lòng ghi nguồn eno.vn; chúng tôi hoan nghênh liên kết đến https://eno.vn/hcmc-rent-index, kể cả liên kết nofollow.')
-    expect(src).not.toContain('credit eno.vn with a link')
+    expect(cite.a).toContain('free to reuse under the CC BY 4.0 licence: credit eno.vn with a link to https://eno.vn/hcmc-rent-index (a nofollow link is fine).')
+    expect(cite.aVi).toContain('theo giấy phép CC BY 4.0: vui lòng ghi nguồn eno.vn kèm liên kết đến https://eno.vn/hcmc-rent-index (liên kết nofollow cũng được).')
   })
 
-  it('declares no Dataset licence (owner ruling R-f, restated by decision 9)', () => {
-    // Comments may name the field; code may not set it.
+  it('declares the CC BY 4.0 licence on the Dataset, and points the terms at the cite box', () => {
     const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
-    expect(code).not.toMatch(/['"]?license['"]?\s*:/)
+    expect(code).toContain('license: DATA_LICENCE_URL,')
     expect(code).toContain("usageInfo: `${URL_}#cite`")
   })
 })

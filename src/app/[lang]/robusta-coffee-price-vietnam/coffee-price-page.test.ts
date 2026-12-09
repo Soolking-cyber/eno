@@ -22,11 +22,9 @@ describe('/robusta-coffee-price-vietnam', () => {
     expect((faqPageJsonLd('vi').mainEntity as { name: string }[])[0].name).toBe(FAQS[0].qVi)
   })
 
-  it('⛔ claims no farm-direct origin, no market benchmark and no licence (owner 2026-11-30)', () => {
-    for (const src of [PAGE, SECTIONS, JSON.stringify(FAQS)]) {
-      expect(src).not.toMatch(/direct from (the )?farm|farm[- ]direct|trực tiếp từ (nông trại|vườn)/i)
-      expect(src).not.toMatch(/['"]license['"]\s*:/)
-    }
+  it('⛔ claims no farm-direct origin and no market benchmark (owner 2026-11-30); the data is CC BY 4.0 (owner 2026-12-09)', () => {
+    for (const src of [PAGE, SECTIONS, JSON.stringify(FAQS)]) expect(src).not.toMatch(/direct from (the )?farm|farm[- ]direct|trực tiếp từ (nông trại|vườn)/i)
+    expect(PAGE).toContain('license: DATA_LICENCE_URL,')
     expect(PAGE).toContain('sourced in Cư M’gar, Đắk Lắk')
   })
 
@@ -35,7 +33,7 @@ describe('/robusta-coffee-price-vietnam', () => {
     expect(PAGE).toMatch(/const cite = list\?\.lots\.length/)
     expect(PAGE.match(/usageInfo: `\$\{vi \? `\$\{ORIGIN\}\/vi\$\{PATH\}` : URL_\}#cite`/g)).toHaveLength(2)
     // The snippet's one link is the brand (decision 9), and it is English on both languages.
-    expect(PAGE).toContain('(<a href="${URL_}">${SITE_NAME}</a>)')
+    expect(PAGE).toContain('(<a href="${URL_}">${SITE_NAME}</a>, ${LICENCE_HTML})')
   })
 
   it('⛔ prints no USD figure on the server (ND 340/2025)', () => {
