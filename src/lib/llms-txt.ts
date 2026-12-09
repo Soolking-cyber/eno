@@ -101,7 +101,8 @@ const DEVELOPER_SECTION = `## For developers and agents
 - [Search for agents](${SITE_ORIGIN}/.well-known/search?q=studio%20district%201): a GET with the query in \`q\`, a search
   over every public page of this site (listings, guides, categories) that answers in Markdown passages with their source
   URLs, no key. When its monthly allowance is used up it redirects (307) to this site's own search at \`/api/agent-search\`,
-  which answers the same way and names the MCP server above.` : ''}
+  which answers the same way and names the MCP server above. It takes \`page\` for more results (each answer ends with
+  a ready-to-fetch "More:" link), and a \`-word\` in \`q\` leaves out listings with that word.` : ''}
 - [eno-vn CLI](${SITE_ORIGIN}/developers/cli) — the command-line client on npm (${SITE_ORIGIN === 'https://eno.vn' ? '' : `\`export ENO_BASE_URL=${SITE_ORIGIN}\` then `}\`npx eno-vn status\`): listings,
   catalogue sync, photos, analytics and webhooks from a terminal or a script; one API call per command (--all
   follows every page).
