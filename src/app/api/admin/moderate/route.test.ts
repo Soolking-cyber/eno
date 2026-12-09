@@ -1523,7 +1523,8 @@ describe('the accepted wire change — and what it must NOT swallow', () => {
  * did before, and nothing is read for it. Both languages, beside the home page.
  */
 describe('/c/teachers — every moderation takedown of a teacher profile purges it, and only then', () => {
-  const TEACHER_PAGES = ['/en/c/teachers', '/vi/c/teachers']
+  // …and its later pages (`?page=N`, src/lib/category-pages.ts), by the paged route's own pattern (revalidate-lang.ts).
+  const TEACHER_PAGES = ['/en/c/teachers', '/vi/c/teachers', '/[lang]/c/[category]/(index)/~p/[page]']
   const rep = (over: Row = {}) => ({ id: 'r1', status: 'open', targetProfileId: 'p1', targetSellerId: null, listingId: 'l1', severity: null, reporterProfileId: null, ...over })
 
   it('unpublish: a teacher profile → its page, the home page and /c/teachers; another listing → no /c/teachers', async () => {

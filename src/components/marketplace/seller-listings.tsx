@@ -28,6 +28,7 @@ import { useLanguage } from '@/context/language-context'
 import { hereVariant, localizedHref } from '@/lib/lang-pinned'
 import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
 import { PHONE_COUNT_TYPE, groupedIn, headingCountText, phoneCountText, usePublishHeadingCount } from './heading-count'
+import { MAX_CATEGORY_PAGE, categoryPageHref } from '@/lib/category-pages'
 
 /**
  * ⚠️ ENGLISH PLURALISES, VIETNAMESE DOES NOT — and the count line read "1 listings." until an
@@ -153,8 +154,12 @@ export function SellerListings({
    * ⚠️ `total` IS THE SCOPE'S TRUE SIZE, and the first page still arrives server-rendered in
    * `listings` — so a crawler and a cold visitor see real cards, and nothing is fetched until
    * someone actually searches, sorts or asks for more.
+   * ⛔ `paging` — A /c PAGE'S `?page=N` (2026-12-10, src/lib/category-pages.ts): `listings` is page `page` of the scope, the API's
+   * own offset (page−1)×pageSize, so Show more continues from there (not from 0), shows only while rows remain past it, and is
+   * an `<a href>` to the next page at `base` — a link an agent or a crawler follows, which a click still takes over in place.
+   * Only in the page's own order: a sort or a search has no address, and there it stays the button.
    */
-  serverScope?: { params: Record<string, string>; total: number; pageSize?: number }
+  serverScope?: { params: Record<string, string>; total: number; pageSize?: number; paging?: { page: number; base: string } }
   /**
    * PIN THE SORT STRIP UNDER THE HEADER, the way Home's toolbar is pinned (UI climb 2026-11-09, phone UX hunt): on /c pages the
    * strip scrolled away with the first cards, so re-sorting 1,130 Gò Vấp rentals or switching 181 teachers to Newest meant
@@ -323,6 +328,16 @@ export function SellerListings({
    */
   const serverMode = !!serverScope
   const pageSize = serverScope?.pageSize ?? 48
+  /** Where the server-rendered rows start in the scope: 0, or page N's (N−1)×pageSize (`paging`). */
+  const baseOffset = serverScope?.paging ? (serverScope.paging.page - 1) * pageSize : 0
+  /**
+   * The page past what is on screen, for Show more's href (`paging`): rounded UP, so a page whose repeat was dropped in place still
+   * names the next one, not one on screen. Null past the last page the proxy renders (MAX_CATEGORY_PAGE): there it is the button.
+   */
+  const nextPage = (shownCount: number) => {
+    const n = serverScope?.paging ? serverScope.paging.page + Math.max(1, Math.ceil(shownCount / pageSize)) : null
+    return n !== null && n <= MAX_CATEGORY_PAGE ? n : null
+  }
   // /c/teachers and /c/teachers/<district>: every cell is a teacher card, so a sort's placeholders reserve its proof line
   // (listing-card-skeleton.tsx `teacher`, batch 80) and nothing jumps 18px when the answer lands.
   const teacherCells = serverScope?.params.category === TEACHERS_CATEGORY_SLUG
@@ -410,7 +425,8 @@ export function SellerListings({
     inFlight.current = req
     setLoading(true)
     setMoreError(false)
-    fetch(requestUrl(current.length))
+    // The page's own order continues from where its server-rendered rows start (`paging`); a sort or a search began at 0.
+    fetch(requestUrl((isInitialView ? baseOffset : 0) + current.length))
       .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() })
       .then((d) => {
         if (inFlight.current !== req) return
@@ -426,7 +442,7 @@ export function SellerListings({
       })
       .catch(() => { if (inFlight.current === req) setMoreError(true) })
       .finally(() => { if (inFlight.current === req) setLoading(false) })
-  }, [serverMode, loading, queryKey, remote, listings, requestUrl])
+  }, [serverMode, loading, queryKey, remote, listings, requestUrl, isInitialView, baseOffset])
 
   const shown = useMemo(() => {
     if (serverMode) {
@@ -755,7 +771,7 @@ export function SellerListings({
    * page: measured 24 cards of 76,000 and no way to reach the rest. District pages pass serverScope with
    * sorting off when they hold ≤1 listing; they have nothing further to load and keep the bare grid.
    */
-  if (!searchable && !sortable && !(serverMode && serverScope!.total > listings.length)) {
+  if (!searchable && !sortable && !(serverMode && serverScope!.total > baseOffset + listings.length)) {
     return phoneHead ? <><div className="mb-4 sm:hidden">{headBlock(false)}</div>{grid}</> : grid
   }
 
@@ -838,14 +854,35 @@ export function SellerListings({
         </div>
       )}
 
-      {/* Load more, only when the scope genuinely holds more than is on screen. */}
-      {serverMode && !loadError && shown.length > 0 && shown.length < resultTotal && (
+      {/* Load more, only when the scope genuinely holds more than is on screen (past where it starts, on a `paging` page N). */}
+      {serverMode && !loadError && shown.length > 0 && (isInitialView ? baseOffset : 0) + shown.length < resultTotal && (
         <div className="flex flex-col items-center gap-2 pt-2">
           {/* A failed page says so HERE, under the rows it kept — and the button retries that page. */}
           {moreError && <p role="alert" className="text-sm text-ink-3">{tr("Couldn't load more listings.", 'Không tải thêm được tin đăng.')}</p>}
-          <Button variant="outline" size="none" onClick={loadMore} disabled={loading} className="rounded-xl border-line-strong px-5 py-2.5 text-sm font-bold hover:bg-muted hover:text-foreground">
-            {loading ? tr('Loading…', 'Đang tải…') : moreError ? tr('Try again', 'Thử lại') : tr('Show more', 'Xem thêm')}
-          </Button>
+          {/* ⛔ ON A /c PAGE IN ITS OWN ORDER IT IS A LINK TO THE NEXT PAGE (`paging`, 2026-12-10): the same box and words, an
+              `<a href="…?page=N">` an agent or a crawler follows and a reader without script lands on. A plain click is taken over
+              (preventDefault) and loads in place exactly as the button does; a modified click opens the page where asked. The
+              href names the first page past what is on screen, so it follows the rows loaded in place; past the last page the
+              proxy renders it is the button. */}
+          {serverScope?.paging && isInitialView && nextPage(shown.length) !== null ? (
+            <Button asChild variant="outline" size="none" className="rounded-xl border-line-strong px-5 py-2.5 text-sm font-bold hover:bg-muted hover:text-foreground aria-disabled:opacity-50">
+              <a
+                href={categoryPageHref(serverScope.paging.base, nextPage(shown.length)!)}
+                aria-disabled={loading || undefined}
+                onClick={(e) => {
+                  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+                  e.preventDefault()
+                  loadMore()
+                }}
+              >
+                {loading ? tr('Loading…', 'Đang tải…') : moreError ? tr('Try again', 'Thử lại') : tr('Show more', 'Xem thêm')}
+              </a>
+            </Button>
+          ) : (
+            <Button variant="outline" size="none" onClick={loadMore} disabled={loading} className="rounded-xl border-line-strong px-5 py-2.5 text-sm font-bold hover:bg-muted hover:text-foreground">
+              {loading ? tr('Loading…', 'Đang tải…') : moreError ? tr('Try again', 'Thử lại') : tr('Show more', 'Xem thêm')}
+            </Button>
+          )}
         </div>
       )}
     </div>

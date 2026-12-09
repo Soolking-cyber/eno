@@ -16,7 +16,8 @@ import { describe, expect, it } from 'vitest'
  */
 const APP = join(process.cwd(), 'src/app/[lang]')
 // '..' is src/app itself: a root loading.tsx above [lang] would wrap this route just the same (opus review).
-const ANCESTORS = ['..', '', 'c', 'c/[category]', 'c/[category]/[district]']
+// …and the `?page=N` route under each page (src/lib/category-pages.ts), whose 404 past the last page is a real status the same way.
+const ANCESTORS = ['..', '', 'c', 'c/[category]', 'c/[category]/[district]', 'c/[category]/[district]/~p', 'c/[category]/[district]/~p/[page]', 'c/[category]/(index)/~p', 'c/[category]/(index)/~p/[page]']
 
 describe('/c/<category>/<district> status contract', () => {
   it.each(ANCESTORS)('no loading boundary at src/app/[lang]/%s', (dir) => {
@@ -41,7 +42,11 @@ describe('/c/<category>/<district> status contract', () => {
     const resolver = src.slice(src.indexOf('async function resolve('))
     expect(resolver).toMatch(/if \(!data\) notFound\(\)/)
     // …in the reader's language: `/vi/c/<cat>/<alias>` 308s to its /vi twin (phase-1 /vi families, critic #5).
-    expect(resolver).toMatch(/permanentRedirect\(localizedHref\(`\/c\/\$\{data\.cat\.slug\}\/\$\{canonical\}`, lang\)\)/)
+    // …keeping the page asked for (`?page=N`, src/lib/category-pages.ts).
+    expect(resolver).toMatch(/permanentRedirect\(categoryPageHref\(localizedHref\(`\/c\/\$\{data\.cat\.slug\}\/\$\{canonical\}`, lang\), page\)\)/)
+    // A page past the last is the same real 404, decided in the same resolver.
+    expect(resolver).toMatch(/if \(page === null\) notFound\(\)/)
+    expect(resolver).toMatch(/if \(page > lastPage\) notFound\(\)/)
     expect(src).toMatch(/baseMetadata\(\{ params \}: Props\)[^{]*\{\s*const \{[^}]*\} = await resolve\(params\)/)
     expect(src).toMatch(/CategoryDistrictPage\(\{ params \}: Props\)[^{]*\{\s*const \{[^}]*\} = await resolve\(params\)/)
   })

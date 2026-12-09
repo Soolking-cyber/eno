@@ -30,7 +30,8 @@ import { MIN_CATEGORY_LISTINGS } from '@/lib/index-floor'
 import { UNLINKED_CATEGORIES, isRetiredNavCategory } from '@/lib/retired-categories'
 import { staleBelowFloor } from '@/lib/stale-noindex'
 import { db } from '@/lib/db'
-import { diverseFeedWindow } from '@/lib/feed-window'
+import { diverseFeedWindow, feedPageAfterHead } from '@/lib/feed-window'
+import { CATEGORY_PAGE_SIZE, categoryPageHref, categoryPageNumber, lastCategoryPage, pagedCategoryHead } from '@/lib/category-pages'
 import { diversifyBySeller, sharedSeatsFor } from '@/lib/feed-diversity'
 import { serializeListingCard, LISTING_CARD_SELECT } from '@/lib/serialize'
 import { localizeListingTitles } from '@/lib/translate'
@@ -59,7 +60,8 @@ import { Tr } from '@/context/language-context'
 
 export const revalidate = 21600 // 6h — client fetches live listings; ISR HTML is first-paint+SEO only
 
-type Props = { params: Promise<{ lang: string; category: string }> }
+/** `page`: only on the `~p/[page]` route (src/lib/category-pages.ts — the proxy's `?page=N`, N ≥ 2), absent on page 1. */
+type Props = { params: Promise<{ lang: string; category: string; page?: string }> }
 
 /** "By area" chips on the category page — every canonical place at the indexing floor, busiest first. */
 const DISTRICT_CHIPS = 80
@@ -123,11 +125,28 @@ export async function generateStaticParams() {
 
 /** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
 export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
-  const { lang, category } = await props.params
+  const { lang, category, page: rawPage } = await props.params
+  // Before anything renders, as in the page body: a page the proxy never produces, or past the last, is a 404.
+  const page = categoryPageNumber(rawPage)
+  if (page === null) notFound()
   const md = await folderMetadata(lang, await baseMetadata(props))
   // The English head counts its stock in the sentence, which no stored translation can match: a folder says it without the counts.
-  const loaded = liveFolderOf(lang) ? await loadCategory(category) : null
-  return loaded ? folderHead(lang, md, 'category', { name: loaded.cat.name }) : md
+  const loaded = await loadCategory(category)
+  if (!loaded) notFound()
+  const head = liveFolderOf(lang) ? await folderHead(lang, md, 'category', { name: loaded.cat.name }) : md
+  const lastPage = lastCategoryPage(await gridTotal(loaded.cat, loaded.live))
+  if (page > lastPage) notFound()
+  // rel=prev/next on every page; from page 2 the canonical, hreflang and og:url are the page's own (src/lib/category-pages.ts).
+  return pagedCategoryHead(head, page, lastPage, pageLang(lang))
+}
+
+/**
+ * THE GRID'S SCOPE TOTAL — what `serverScope.total` hands the grid below, so the last page here is the last page Show more reaches:
+ * the homes while any is live on /c/rentals (D1b), else its places, else the whole category. The same cached reads as the page body.
+ */
+async function gridTotal(cat: { id: string; slug: string }, live: number): Promise<number> {
+  const facts = cat.slug === 'rentals' && live > 0 ? await loadRentalsFacts(cat.id, live) : null
+  return facts?.homes && facts.homes.total > 0 ? facts.homes.total : facts?.total ?? live
 }
 
 /** A folder page's guide cards: the name and line in its language, at the guide's folder address where it has one. */
@@ -215,7 +234,10 @@ async function baseMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CategoryPage({ params }: Props) {
-  const { lang, category } = await params
+  const { lang, category, page: rawPage } = await params
+  // `?page=N` (src/lib/category-pages.ts): 1 on this route, N on `~p/[page]`, which renders this same component.
+  const page = categoryPageNumber(rawPage)
+  if (page === null) notFound()
   // Before any folderText() below (folder-copy.ts): generateMetadata primes it too, but nothing orders that before this body.
   await primeFolderCopy(lang)
   // Same cached loader generateMetadata used, so within this request the category lookup and the
@@ -230,7 +252,7 @@ export default async function CategoryPage({ params }: Props) {
   // districts come from a light separate aggregate so the "by area" chips
   // still reflect the whole category.
   // 24 server-rendered cards, not 48 (owner, 2026-11-26: "Trims + 24 cards" — Seobility flags a page over ~500 KB of HTML and a card costs 8–18 KB; the rest load as the reader scrolls).
-  const PAGE_SIZE = 24
+  const PAGE_SIZE = CATEGORY_PAGE_SIZE
   /**
    * ⛔ THE FIRST PAGE IS /api/listings AT offset 0, NOT A PLAIN RANK ORDER. Sort and Show-more are
    * scoped API queries now (`serverScope` below), and under DEFAULT_FEED_SORT the API serves
@@ -268,6 +290,9 @@ export default async function CategoryPage({ params }: Props) {
    * "Also here" link below the grid. Composed through AND, like RENTAL_PLACES.
    */
   const homes = rentalsFacts?.homes && rentalsFacts.homes.total > 0 ? rentalsFacts.homes : null
+  // A page past the grid's last (`serverScope.total` below; gridTotal() for the head) is a 404, before any listing read.
+  const lastPage = lastCategoryPage(homes?.total ?? rentalsFacts?.total ?? total)
+  if (page > lastPage) notFound()
   const scopedWhere = await scopedListingWhere(
     homes ? { AND: [base, RENTAL_PLACES, { subcategorySlug: { in: [...HOME_RENTAL_SUBCATS] } }] }
     : rentalsFacts ? { AND: [base, RENTAL_PLACES] } : base, { teachers: true })
@@ -315,7 +340,12 @@ export default async function CategoryPage({ params }: Props) {
   // Reorder THEN slice (the window's fallback paths hand back a plain top-N nobody interleaved).
   // ⚡ PAYLOAD (speed plan item 8): /vi embeds no titleI18n (vi renders from titleVi); /en embeds only `en`
   // (translate.ts PAGE_EMBED_LANGS, owner 2026-11-25); MT readers translate client-side. Same as the home + district feeds.
-  const listings = await localizeListingTitles(diversifyBySeller(raw, { sharedSeats }).slice(0, PAGE_SIZE).map(serializeListingCard), pageTitleLang(lang))
+  // Page N ≥ 2 (src/lib/category-pages.ts) is the API's own offset (N−1)×PAGE_SIZE over the same dealt head (feedPageAfterHead).
+  const head = diversifyBySeller(raw, { sharedSeats })
+  const pageRows = page === 1
+    ? head.slice(0, PAGE_SIZE)
+    : await feedPageAfterHead(head, scopedWhere, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { offset: (page - 1) * PAGE_SIZE, limit: PAGE_SIZE }, { teachers: true })
+  const listings = await localizeListingTitles(pageRows.map(serializeListingCard), pageTitleLang(lang))
   /**
    * ⛔ /c/teachers: EVERY LIVE PROFILE THE GRID DOES NOT SHOW, AS A PLAIN LINK UNDER IT (SEO plan §3(a) item 12;
    * teacher-links.tsx has the three designs and why this one). Show-more is a button, and crawlers do not click
@@ -448,7 +478,8 @@ export default async function CategoryPage({ params }: Props) {
       {
         '@type': 'ItemList',
         itemListElement: listings.slice(0, 20).map((l, i) => ({
-          '@type': 'ListItem', position: i + 1, url: `${hostUrl}/listings/${l.id}`, name: l.title,
+          // Positions run on across pages: page 2's first listing is the 25th.
+          '@type': 'ListItem', position: (page - 1) * PAGE_SIZE + i + 1, url: `${hostUrl}/listings/${l.id}`, name: l.title,
         })),
       },
     ],
@@ -586,6 +617,9 @@ export default async function CategoryPage({ params }: Props) {
                 },
                 total: homes?.total ?? rentals?.total ?? total,
                 pageSize: PAGE_SIZE,
+                // Page N's rows start at the API's offset (N−1)×PAGE_SIZE, and Show more is the link to the next page
+                // (src/lib/category-pages.ts): this category's own address in the page's language, as every chip here links.
+                paging: { page, base: localizedHref(`/c/${cat.slug}`, lang) },
               }}
               // The strip's Filters, as the browse chip (owner, 2026-10-18: the home's sort pill + Filters chip on /c).
               // On /c/rentals' phone its glyph is the strip's 18px (owner-approved 2026-11-14, cook r06 rentals-a).
@@ -655,7 +689,8 @@ export default async function CategoryPage({ params }: Props) {
           {rentals && <RentalsDistricts allHcmc={rentals.allHcmc} top={rentals.top} />}
           {/* /c/rentals only: five questions AI assistants were asked and did not answer with eno.vn (owner 2026-11-29, the AI-
               visibility plan; src/lib/rentals-faq.ts), as an accordion and FAQPage JSON-LD, before the guides. */}
-          {cat.slug === 'rentals' && <RentalsFaq lang={pageLang(lang)} />}
+          {/* Page 1 only: its FAQPage JSON-LD marks up one instance of the questions, as Google asks of repeated FAQ content. */}
+          {cat.slug === 'rentals' && page === 1 && <RentalsFaq lang={pageLang(lang)} />}
           {/* ⛔ A GOODS CATEGORY'S LEDE CLOSES THE LISTINGS (owner-approved 2026-11-14, cook r06 goods — lede-placement.ts): whole, right
               under the grid, before Guides, in the DOM (the keyboard meets it where the eye does), inline in the first HTML. */}
           {ledePlacementFor(cat.slug) === 'after-grid' && <CategoryLedeBlock slug={cat.slug} placement="after-grid" />}

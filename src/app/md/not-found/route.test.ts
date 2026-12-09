@@ -135,6 +135,31 @@ describe('404 markdown negotiation — rewrite wiring', () => {
    * real pages, so an `afterFiles`/`fallback` entry for them would never once fire (see the comment
    * at the head of `rewrites()`), silently.
    */
+  /**
+   * ⛔ THE CATEGORY AND DISTRICT PAGES NEGOTIATE TOO (2026-12-10, src/app/md/category): every shape the proxy renders them at —
+   * their `?page=N` is the hidden `~p/N` (src/lib/category-pages.ts) — in beforeFiles (real pages), to path params, and NEVER
+   * /c/teachers. Run through Next's own source matcher and destination compiler, not read as strings.
+   */
+  it('the category pages and their ~p pages go to /md/category, never /c/teachers, never a folder', async () => {
+    const { getPathMatch } = await import('next/dist/shared/lib/router/utils/path-match')
+    const { prepareDestination } = await import('next/dist/shared/lib/router/utils/prepare-destination')
+    const rules = rewrites.beforeFiles.filter((r) => r.destination.startsWith('/md/category/'))
+    expect(rules).toHaveLength(4)
+    for (const r of rules) expect(markdownHas(r)).toBe(markdownHas(rewrites.beforeFiles.find((x) => x.destination === '/md/home')))
+    const to = (path: string) => {
+      for (const r of rules) {
+        const params = getPathMatch(r.source, { strict: true, removeUnnamedParams: true })(path)
+        if (params) return prepareDestination({ appendParamsToQuery: true, destination: r.destination, params, query: {} }).parsedDestination.pathname
+      }
+      return null
+    }
+    expect(to('/en/c/jobs')).toBe('/md/category/en/jobs')
+    expect(to('/en/c/jobs/~p/2')).toBe('/md/category/en/jobs/~p/2')
+    expect(to('/vi/c/rentals/d2')).toBe('/md/category/vi/rentals/d2')
+    expect(to('/vi/c/rentals/d2/~p/13')).toBe('/md/category/vi/rentals/d2/~p/13')
+    for (const no of ['/en/c/teachers', '/en/c/teachers/d7', '/en/c/teachers/~p/2', '/ko/c/jobs', '/en/c/jobs/a/b', '/en/c', '/en/listings/x']) expect(to(no), no).toBeNull()
+  })
+
   it('leaves the /, /privacy and /terms negotiation intact and in beforeFiles', () => {
     const pairs = rewrites.beforeFiles.map((r) => [r.source, r.destination])
     expect(pairs).toEqual(
@@ -154,12 +179,13 @@ describe('404 markdown negotiation — rewrite wiring', () => {
    * matched `text/markdown-preview`) plus a q=0 refusal case. A second hand-rolled copy is a second
    * place for those to come back, so identity is asserted rather than behaviour-per-entry.
    */
-  it('reuses the identical Accept matcher on all four negotiated entries', () => {
+  // Eight since 2026-12-10: the category and district pages and their `~p` pages (src/app/md/category).
+  it('reuses the identical Accept matcher on all eight negotiated entries', () => {
     const values = [
       ...rewrites.beforeFiles.filter((r) => r.destination.startsWith('/md/')),
       ...rewrites.fallback,
     ].map(markdownHas)
-    expect(values).toHaveLength(4)
+    expect(values).toHaveLength(8)
     expect(new Set(values).size).toBe(1)
   })
 })

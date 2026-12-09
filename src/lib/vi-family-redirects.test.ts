@@ -23,7 +23,8 @@ describe('redirects inside the /vi families', () => {
       const src = readFileSync(f, 'utf8')
       for (const m of src.matchAll(/\b(?:permanentRedirect|redirect)\(([^\n]*)/g)) {
         calls.push(`${f}: ${m[0]}`)
-        expect(m[1].trimStart().startsWith('localizedHref('), `${f}: ${m[0]}`).toBe(true)
+        // …or that target with its page kept (`categoryPageHref(localizedHref(…), page)`: `?page=N`, src/lib/category-pages.ts).
+        expect(/^(?:categoryPageHref\()?localizedHref\(/.test(m[1].trimStart()), `${f}: ${m[0]}`).toBe(true)
       }
     }
     // the two known today (district alias → canonical slug, awards → the open year); a third must be added here

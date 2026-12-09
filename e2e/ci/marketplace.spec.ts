@@ -399,8 +399,12 @@ test.describe('marketplace, against known fixtures', () => {
     await expect(cards.first()).toBeVisible()
     // One page first (24 since 2026-11-26, the owner's "24 cards"; 48 before), so the count below can only come from the click.
     await expect(cards).toHaveCount(24)
-    // Scoped to the grid: on a phone the lede has its own "Show more" (clamped-lede.tsx).
-    await page.locator('[data-listings-ready="true"]').getByRole('button', { name: 'Show more' }).click()
+    // Scoped to the grid: on a phone the lede has its own "Show more" (clamped-lede.tsx). A link to ?page=2 since 2026-12-10
+    // (src/lib/category-pages.ts), which the grid takes over on a plain click and loads in place.
+    const more = page.locator('[data-listings-ready="true"]').getByRole('link', { name: 'Show more' })
+    await expect(more).toHaveAttribute('href', '/c/electronics?page=2')
+    await more.click()
+    await expect(page).toHaveURL(/\/c\/electronics$/)
     // Two pages of 24 (the page renders 24 since 2026-11-26, the owner's "24 cards"; 48 before).
     await expect.poll(async () => cards.count(), { timeout: 15_000 }).toBe(48)
     const hrefs = await page.locator('[data-card-root] a[href^="/listings/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))

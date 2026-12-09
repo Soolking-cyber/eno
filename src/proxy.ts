@@ -12,6 +12,7 @@ import { UCP_ROUTE, isUcpHost, ucpOrigin, ucpRoute } from '@/lib/ucp-host'
 import { IOS_APP_UNAVAILABLE } from '@/lib/ios-hide-visa'
 import { iosHideKycRefusesApi, iosHideVisaRefusesApi } from '@/lib/ios-hide-visa-api'
 import { linkJunkFreePath } from '@/lib/link-junk'
+import { categoryRenderPath } from '@/lib/category-pages'
 
 // Edge-ingress guard. When EDGE_SECRET is set, every /api/* request (except crons,
 // which are invoked off-Cloudflare with their own CRON_SECRET bearer) must carry the
@@ -299,7 +300,10 @@ function isApi(pathname: string): boolean {
  */
 function rewriteToLang(req: NextRequest, lang: RenderLang, pathname: string): NextResponse {
   const url = req.nextUrl.clone()
-  const target = INTERNAL_PREFIX.test(pathname) ? NOT_FOUND_PATH : pathname
+  // A category or district page's `?page=N` renders at its hidden `~p/N` route (src/lib/category-pages.ts); a page past the
+  // cap, or a public path naming that segment, is the 404 (null). Any other path comes back as it went in.
+  const paged = INTERNAL_PREFIX.test(pathname) ? null : categoryRenderPath(pathname, req.nextUrl.searchParams)
+  const target = paged ?? NOT_FOUND_PATH
   url.pathname = `/${lang}${target === '/' ? '' : target}`
   const res = NextResponse.rewrite(url)
   res.headers.set('Content-Language', lang)

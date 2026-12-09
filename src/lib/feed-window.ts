@@ -613,6 +613,34 @@ export function feedPagePlan(headLength: number, offset: number, limit: number) 
   return { fromHead, tailSkip: 0, tailTake: limit - taken }
 }
 
+/**
+ * ONE PAGE OF THE DEFAULT FEED AT ANY OFFSET, CUT FROM A HEAD THE SEAT RULES HAVE ALREADY DEALT (diverseFeedHead, or the window +
+ * diversifyBySeller a category page renders its first page from) — what /api/listings serves for Show more
+ * (src/app/api/listings/feed-payload.ts, the `diversityAppliesTo(sort)` branch, calls this): rows inside the head are sliced from it, rows
+ * past it come from a tail query in the same order that EXCLUDES the head (feedPagePlan has both defects that ruled out
+ * anything simpler). A server-rendered `?page=N` (src/lib/category-pages.ts) is therefore the API's own offset (N−1)×size,
+ * so Show more from it continues the same sequence, as it does from page 1.
+ * `teachers`: the teacher decision the caller's `where` already made (the API's `teachersIn`; the category and district pages'
+ * `{ teachers: true }`), passed to the tail's scope as given.
+ */
+export async function feedPageAfterHead<S extends Prisma.ListingSelect & { id: true }>(
+  head: readonly Prisma.ListingGetPayload<{ select: S }>[],
+  where: Prisma.ListingWhereInput,
+  orderBy: Prisma.ListingOrderByWithRelationInput[],
+  select: S,
+  page: { offset: number; limit: number },
+  opts?: { teachers?: boolean },
+): Promise<Prisma.ListingGetPayload<{ select: S }>[]> {
+  const plan = feedPagePlan(head.length, page.offset, page.limit)
+  const fromHead = plan.fromHead ? head.slice(plan.fromHead.start, plan.fromHead.end) : []
+  if (plan.tailTake <= 0) return fromHead
+  const tail = await db.listing.findMany({
+    where: { AND: [await scopedListingWhere(where, opts), { id: { notIn: head.map((r) => (r as { id: string }).id) } }] },
+    orderBy, skip: plan.tailSkip, take: plan.tailTake, select,
+  })
+  return [...fromHead, ...(tail as Prisma.ListingGetPayload<{ select: S }>[])]
+}
+
 /** Testing seam: the window is memoized for a minute, which a test must be able to reset. */
 export function __resetFeedWindowCache() {
   windowCache.clear()

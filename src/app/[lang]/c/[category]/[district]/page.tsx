@@ -21,7 +21,8 @@ import { HOME_RENTAL_SUBCATS, HOMES_ONLY_PARAM } from '@/lib/rental-homes'
 import { cache } from 'react'
 import { db } from '@/lib/db'
 import { serializeListingCard, LISTING_CARD_SELECT } from '@/lib/serialize'
-import { diverseFeedWindow } from '@/lib/feed-window'
+import { diverseFeedWindow, feedPageAfterHead } from '@/lib/feed-window'
+import { CATEGORY_PAGE_SIZE, categoryPageHref, categoryPageNumber, lastCategoryPage, pagedCategoryHead } from '@/lib/category-pages'
 import { diversifyBySeller, sharedSeatsFor } from '@/lib/feed-diversity'
 import { localizeListingTitles } from '@/lib/translate'
 import { adminPrefixTarget, districtScopeForSlug } from '@/lib/district-slug'
@@ -63,7 +64,8 @@ import type { Prisma } from '@/generated/prisma/client'
  */
 export const revalidate = 86400
 
-type Props = { params: Promise<{ lang: string; category: string; district: string }> }
+/** `page`: only on the `~p/[page]` route (src/lib/category-pages.ts — the proxy's `?page=N`, N ≥ 2), absent on page 1. */
+type Props = { params: Promise<{ lang: string; category: string; district: string; page?: string }> }
 
 // Render district pages on-demand (ISR), NOT at build. Prerendering all
 // district combos in parallel during the Vercel build bursts the pooled
@@ -75,7 +77,7 @@ export async function generateStaticParams() {
 }
 
 /** Cards rendered into the HTML. Everything past it is reachable through the scoped query below. 24, not 48 (owner, 2026-11-26: "Trims + 24 cards" — Seobility flags a page over ~500 KB of HTML and a card costs 8–18 KB; the rest load as the reader scrolls). */
-const DISTRICT_PAGE_SIZE = 24
+const DISTRICT_PAGE_SIZE = CATEGORY_PAGE_SIZE
 /** Sibling "By area" chips. A category can carry hundreds of districts; a chip row cannot. */
 const SIBLING_DISTRICTS = 24
 
@@ -175,7 +177,9 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
   // process-local and no purge clears it, so a regeneration right after a teacher purge re-baked the old rows into
   // this page's 24h ISR HTML. Every other category keeps the memo.
   const head = await diverseFeedWindow(listed, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { sharedSeats, teachers: true, fresh: categorySlug === TEACHERS_CATEGORY_SLUG })
-  const rows = diversifyBySeller(head, { sharedSeats }).slice(0, DISTRICT_PAGE_SIZE)
+  // The dealt head is kept (`dealt`): page N ≥ 2 is cut from it at the API's own offset (feedPageAfterHead, below).
+  const dealt = diversifyBySeller(head, { sharedSeats })
+  const rows = dealt.slice(0, DISTRICT_PAGE_SIZE)
   if (rows.length === 0) return null
   /**
    * RENTALS: THE CITY THIS PAGE IS IN (rental-cities.ts) — the page's own on a city page; Ho Chi Minh City for a curated district;
@@ -235,7 +239,7 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
   const linkedAll = linked.reduce((n, g) => n + g._count._all, 0)
   const linkedHomes = linked.reduce((n, g) => n + ((HOME_RENTAL_SUBCATS as readonly (string | null)[]).includes(g.subcategorySlug) ? g._count._all : 0), 0)
   return {
-    cat, matched: rows, total, linked: linkedTier(linkedAll, total), place, inHcmc: isCuratedDistrict(districtSlug), districts, noindex,
+    cat, matched: rows, dealt, listed, total, linked: linkedTier(linkedAll, total), place, inHcmc: isCuratedDistrict(districtSlug), districts, noindex,
     city, cityPage: !!cityPage,
     // The city named after a non-HCMC-curated district's name (title, H1); none on a city page, whose place is the city.
     cityShort: !cityPage && !isCuratedDistrict(districtSlug) && city ? city.short : null,
@@ -280,7 +284,10 @@ async function dominantCity(where: Prisma.ListingWhereInput): Promise<RentalCity
  * per-request rendering; a twin URL carrying one is not worth that.
  */
 async function resolve(params: Props['params']) {
-  const { lang, category, district } = await params
+  const { lang, category, district, page: rawPage } = await params
+  // `?page=N` (src/lib/category-pages.ts): 1 on this route, N on `~p/[page]`, which renders this same component.
+  const page = categoryPageNumber(rawPage)
+  if (page === null) notFound()
   let raw = district
   try {
     raw = decodeURIComponent(district)
@@ -298,19 +305,24 @@ async function resolve(params: Props['params']) {
   if (!data) notFound()
   // ⛔ In the reader's language (localizedHref): `/vi/c/<cat>/<alias>` renders at this same vi entry, and a plain
   // target would hand the Vietnamese twin to the English URL (phase-1 /vi families, 2026-11-19).
-  if (canonical !== district) permanentRedirect(localizedHref(`/c/${data.cat.slug}/${canonical}`, lang))
+  // …keeping the page asked for: `/c/rentals/quan-2?page=2` is page 2 of `/c/rentals/d2`.
+  if (canonical !== district) permanentRedirect(categoryPageHref(localizedHref(`/c/${data.cat.slug}/${canonical}`, lang), page))
+  // A page past the grid's last (`serverScope.total` below: the homes while the grid is homes) is a 404 like an unknown place.
+  const lastPage = lastCategoryPage(data.homes ? data.homes.total : data.total)
+  if (page > lastPage) notFound()
   // `lang` is the copy's language (en | vi); `seg` the `[lang]` segment itself, which a live language folder's page (`ko`) keeps
   // for its canonical and its links (src/lib/lang-pinned.ts LIVE_FOLDERS) — with no folder live they are the same.
-  return { lang: pageLang(lang), seg: lang, district: canonical, data }
+  return { lang: pageLang(lang), seg: lang, district: canonical, data, page, lastPage }
 }
 
 /** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
 export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
   const { lang } = await props.params
   const md = await folderMetadata(lang, await baseMetadata(props))
-  if (!liveFolderOf(lang)) return md
-  const { data } = await resolve(props.params)
-  return folderHead(lang, md, 'place', { name: data.cat.name, place: data.searchPlace.en })
+  const { lang: copyLang, data, page, lastPage } = await resolve(props.params)
+  const head = liveFolderOf(lang) ? await folderHead(lang, md, 'place', { name: data.cat.name, place: data.searchPlace.en }) : md
+  // rel=prev/next on every page; from page 2 the canonical, hreflang and og:url are the page's own (src/lib/category-pages.ts).
+  return pagedCategoryHead(head, page, lastPage, copyLang)
 }
 
 async function baseMetadata({ params }: Props): Promise<Metadata> {
@@ -394,8 +406,8 @@ async function districtRent(slug: string): Promise<{ cells: RentCell[]; asOf: { 
 }
 
 export default async function CategoryDistrictPage({ params }: Props) {
-  const { lang, seg, district, data } = await resolve(params)
-  const { cat, matched, total, linked, place, districts, homes, homesLinked, searchPlace, wards, city, cityPage, cityShort } = data
+  const { lang, seg, district, data, page } = await resolve(params)
+  const { cat, matched, dealt, listed, total, linked, place, districts, homes, homesLinked, searchPlace, wards, city, cityPage, cityShort } = data
   const rentals = cat.slug === 'rentals'
   const headline = rentals ? districtRentalsHeadline(homes) : null
   // What the grid lists: homes while there are any (D1), else every rental in scope.
@@ -421,7 +433,11 @@ export default async function CategoryDistrictPage({ params }: Props) {
   // The city pages at the floor (cached per request; [] off rentals) — the breadcrumb's city link reads it.
   const cityPagesP = city && !cityPage ? loadRentalCityChips(cat.id, cat.slug) : Promise.resolve([])
   // ⚡ PAYLOAD (speed plan item 8): /vi embeds no titleI18n (vi renders from titleVi); /en only `en` (PAGE_EMBED_LANGS).
-  const listings = await localizeListingTitles(matched.map(serializeListingCard), pageTitleLang(seg))
+  // Page N ≥ 2 (src/lib/category-pages.ts) is the API's own offset (N−1)×DISTRICT_PAGE_SIZE over the same dealt head.
+  const pageRows = page === 1
+    ? matched
+    : await feedPageAfterHead(dealt, listed, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { offset: (page - 1) * DISTRICT_PAGE_SIZE, limit: DISTRICT_PAGE_SIZE }, { teachers: true })
+  const listings = await localizeListingTitles(pageRows.map(serializeListingCard), pageTitleLang(seg))
   const [rent, cityPages] = await Promise.all([rentP, cityPagesP])
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
   // All three crumb names follow the page's language, equal to the visible crumbs below (V2; the
@@ -447,7 +463,8 @@ export default async function CategoryDistrictPage({ params }: Props) {
       {
         '@type': 'ItemList',
         itemListElement: listings.slice(0, 20).map((l, i) => ({
-          '@type': 'ListItem', position: i + 1, url: `${hostUrl}/listings/${l.id}`, name: l.title,
+          // Positions run on across pages: page 2's first listing is the 25th.
+          '@type': 'ListItem', position: (page - 1) * DISTRICT_PAGE_SIZE + i + 1, url: `${hostUrl}/listings/${l.id}`, name: l.title,
         })),
       },
     ],
@@ -555,6 +572,9 @@ export default async function CategoryDistrictPage({ params }: Props) {
                 ...(homes ? { [HOMES_ONLY_PARAM.key]: HOMES_ONLY_PARAM.value } : {}),
               },
               total: listedTotal, pageSize: DISTRICT_PAGE_SIZE,
+              // Page N's rows start at the API's offset, and Show more links the next page (src/lib/category-pages.ts) at this
+              // place's own address in the page's language.
+              paging: { page, base: localizedHref(`/c/${cat.slug}/${district}`, seg) },
             }}
           />
         </div>

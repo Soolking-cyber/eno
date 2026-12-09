@@ -32,7 +32,7 @@ vi.mock('./edition-scope', () => ({
   },
 }))
 
-const { diverseFeedHead, diverseFeedWindow, __resetFeedWindowCache } = await import('./feed-window')
+const { diverseFeedHead, diverseFeedWindow, feedPageAfterHead, __resetFeedWindowCache } = await import('./feed-window')
 
 const RANK_DESC = [{ rankScore: 'desc' as const }, { id: 'desc' as const }]
 const SELECT = { id: true } as const
@@ -827,5 +827,43 @@ describe('a window full of one cover photo', () => {
     expect(rows.map((r) => (r as { id: string }).id).slice(0, 2)).toEqual(['unit-1', 'other-1'])
     expect(rows).toHaveLength(win.length)
     err.mockRestore()
+  })
+})
+
+/**
+ * ⛔ A SERVER-RENDERED `?page=N` (src/lib/category-pages.ts, 2026-12-10) IS THE API'S OWN OFFSET (N−1)×size over the same dealt
+ * head: page 2 is not page 1, consecutive pages tile the feed with no repeat and no gap, and past the head the tail query
+ * excludes the head (feedPagePlan's two defects) — so Show more from page N continues exactly where page N stops.
+ */
+describe('feedPageAfterHead — page N of the dealt head, as /api/listings cuts it', () => {
+  const head = [...stock('a', 30), ...stock('b', 30)]
+  const tail = stock('c', 100)
+  const page = (n: number) => feedPageAfterHead(head, { categoryId: 'jobs' }, RANK_DESC, SELECT, { offset: (n - 1) * 24, limit: 24 }, { teachers: true })
+
+  beforeEach(() => {
+    findMany.mockImplementation(async (a: { skip: number; take: number }) => tail.slice(a.skip, a.skip + a.take))
+  })
+
+  it('page 2 is the head\'s rows 25–48, not page 1\'s, with no query', async () => {
+    const two = await page(2)
+    expect(two.map((r) => r.id)).toEqual(head.slice(24, 48).map((r) => r.id))
+    expect(two.map((r) => r.id)).not.toEqual(head.slice(0, 24).map((r) => r.id))
+    expect(findMany).not.toHaveBeenCalled()
+  })
+
+  it('pages 1–4 tile head + tail: every row once, in order', async () => {
+    const all = [head.slice(0, 24), await page(2), await page(3), await page(4)].flat().map((r) => r.id)
+    expect(all).toEqual([...head, ...tail.slice(0, 36)].map((r) => r.id))
+    expect(new Set(all).size).toBe(96)
+  })
+
+  it('past the head the tail is scoped (teacher decision kept), excludes the head, and is measured from its end', async () => {
+    await page(4)
+    expect(findMany).toHaveBeenCalledTimes(1)
+    const args = findMany.mock.calls[0][0] as { where: { AND: unknown[] }; orderBy: unknown; skip: number; take: number; select: unknown }
+    expect(args.where.AND[0]).toEqual({ AND: [{ categoryId: 'jobs' }, { sellerId: { notIn: ['desk'] } }] })
+    expect(args.where.AND[1]).toEqual({ id: { notIn: head.map((r) => r.id) } })
+    expect(scopeOpts).toEqual([{ teachers: true }])
+    expect(args).toMatchObject({ orderBy: RANK_DESC, skip: 12, take: 24, select: SELECT })
   })
 })

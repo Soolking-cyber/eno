@@ -1,8 +1,7 @@
 import 'server-only'
 import { db } from '@/lib/db'
 import { diversityAppliesTo, goodsSeatsFor, sharedSeatsFor } from '@/lib/feed-diversity'
-import { diverseFeedHead, feedPagePlan } from '@/lib/feed-window'
-import { scopedListingWhere } from '@/lib/edition-scope'
+import { diverseFeedHead, feedPageAfterHead } from '@/lib/feed-window'
 import { inAppOnly } from '@/lib/in-app-listing'
 import { serializeListingCard, LISTING_CARD_SELECT } from '@/lib/serialize'
 import { localizeListingTitles } from '@/lib/translate'
@@ -290,27 +289,20 @@ export async function buildFeedPayload(searchParams: URLSearchParams, opts: { no
              * bounded however deep the reader scrolls, and the window query itself is the same bounded
              * read on every page — one extra query past the head, not a growing one.
              */
-            .then(async (head) => {
-              const plan = feedPagePlan(head.length, offset, limit)
-              /**
-               * ⛔ THE TAIL IS FETCHED WITH `skip` ALREADY APPLIED, so it must NOT then be indexed
-               * as if it began at row 0 of the feed. The first cut did exactly that —
-               * `[...head, ...tail].slice(offset, …)` after fetching the tail at `skip: offset-60`
-               * — which counts the offset twice and serves rows 120-179 where 60-119 belong.
-               * Measured both before and after that attempt: 240 rows holding 217 distinct
-               * listings, 23 repeats, unchanged. Two index spaces, and only one of them may carry
-               * the offset.
-               */
-              const fromHead = plan.fromHead ? head.slice(plan.fromHead.start, plan.fromHead.end) : []
-              if (plan.tailTake <= 0) return fromHead
-              const tail = await db.listing.findMany({
-                // `teachersIn`: the decision `where` carries (buildFeedFilters) — the default exclusion here
-                // would drop every /c/teachers row past the head window.
-                where: { AND: [await scopedListingWhere(feedWhere, { teachers: teachersIn }), { id: { notIn: head.map((r) => r.id) } }] },
-                orderBy, skip: plan.tailSkip, take: plan.tailTake, select: LISTING_CARD_SELECT,
-              })
-              return [...fromHead, ...tail]
-            })
+            /**
+             * ⛔ THE TAIL IS FETCHED WITH `skip` ALREADY APPLIED, so it must NOT then be indexed
+             * as if it began at row 0 of the feed. The first cut did exactly that —
+             * `[...head, ...tail].slice(offset, …)` after fetching the tail at `skip: offset-60`
+             * — which counts the offset twice and serves rows 120-179 where 60-119 belong.
+             * Measured both before and after that attempt: 240 rows holding 217 distinct
+             * listings, 23 repeats, unchanged. Two index spaces, and only one of them may carry
+             * the offset — feedPagePlan's, which feedPageAfterHead follows.
+             * ⛔ ONE CUT FOR THIS FEED AND THE CATEGORY PAGES' `?page=N` (src/lib/category-pages.ts, 2026-12-10): their page N is
+             * this offset (N−1)×24, so Show more from it continues this sequence — one function, so the two cannot drift.
+             * `teachersIn`: the decision `where` carries (buildFeedFilters) — the default exclusion in the tail
+             * would drop every /c/teachers row past the head window.
+             */
+            .then((head) => feedPageAfterHead(head, feedWhere, orderBy, LISTING_CARD_SELECT, { offset, limit }, { teachers: teachersIn }))
         // edition-lint-allow: the same `where`, edition scope included (resolveFeedFilters → marketplaceListingScope).
         : db.listing.findMany({
             where: feedWhere,

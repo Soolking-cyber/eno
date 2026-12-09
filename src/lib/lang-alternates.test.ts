@@ -112,7 +112,17 @@ describe('the /vi families: every page calls langAlternatesFor (route-tree guard
       'schools/awards/page.tsx',
       'schools/page.tsx',
     ])
-    expect(files.filter((f) => !twins.includes(f)).map(rel).sort()).toEqual(['schools/[slug]/review/page.tsx', 'schools/suggest/page.tsx'])
+    // The two `~p/[page]` routes are no address of their own (src/lib/category-pages.ts: the proxy renders a twin page's
+    // `?page=N` there), so their sample path is no twin; they re-export the twin page's own head, which the next test reads.
+    expect(files.filter((f) => !twins.includes(f)).map(rel).sort()).toEqual([
+      'c/[category]/(index)/~p/[page]/page.tsx',
+      'c/[category]/[district]/~p/[page]/page.tsx',
+      'schools/[slug]/review/page.tsx',
+      'schools/suggest/page.tsx',
+    ])
+    for (const paged of ['c/[category]/(index)/~p/[page]/page.tsx', 'c/[category]/[district]/~p/[page]/page.tsx']) {
+      expect(readFileSync(join(APP, paged), 'utf8'), paged).toMatch(/^import \w+, \{ generateMetadata \} from '\.\.\/\.\.\/page'$/m)
+    }
   })
 
   it.each(twins.map(rel))('%s builds its head with langAlternatesFor and the robots it emits', (file) => {

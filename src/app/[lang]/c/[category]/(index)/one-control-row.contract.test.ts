@@ -22,11 +22,22 @@ const page = code('page.tsx')
 const at = (s: string, needle: string) => { const i = s.indexOf(needle); expect(i, needle).toBeGreaterThan(-1); return i }
 
 describe('(index)/ holds one route, so the layout may lean on it', () => {
-  it('page.tsx and layout.tsx are its only route files, and it has no nested segment', () => {
+  const special = /^(?:page|layout|route|default|error|global-error|not-found|forbidden|unauthorized|loading|template)\.(?:tsx|ts|jsx|js|mdx)$/
+  it('page.tsx and layout.tsx are its only route files, and its one nested segment is the page itself (`~p/[page]`)', () => {
     const entries = readdirSync(IDX, { withFileTypes: true })
-    expect(entries.filter((e) => e.isDirectory()).map((e) => e.name)).toEqual([])
-    const special = /^(?:page|layout|route|default|error|global-error|not-found|forbidden|unauthorized|loading|template)\.(?:tsx|ts|jsx|js|mdx)$/
+    // ⚠️ `~p/[page]` (2026-12-10, src/lib/category-pages.ts) is this same page at `?page=N`: it re-exports page.tsx, so the
+    // layout still wraps exactly one page component — the next test holds it to that.
+    expect(entries.filter((e) => e.isDirectory()).map((e) => e.name)).toEqual(['~p'])
     expect(entries.filter((e) => special.test(e.name)).map((e) => e.name).sort()).toEqual(['layout.tsx', 'page.tsx'])
+  })
+
+  it('`~p/[page]` is page.tsx re-exported — its own component and its only route file, with no boundary', () => {
+    expect(readdirSync(join(IDX, '~p'))).toEqual(['[page]'])
+    expect(readdirSync(join(IDX, '~p/[page]')).filter((n) => special.test(n))).toEqual(['page.tsx'])
+    const paged = code('~p/[page]/page.tsx')
+    expect(paged).toMatch(/^import CategoryPage, \{ generateMetadata \} from '\.\.\/\.\.\/page'$/m)
+    expect(paged).toMatch(/^export default CategoryPage$/m)
+    expect(paged).not.toMatch(/<|Suspense/)
   })
 })
 
