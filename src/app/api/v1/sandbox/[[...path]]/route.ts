@@ -7,6 +7,7 @@ import { readJsonCapped } from '@/lib/api/body'
 import { ApiError } from '@/lib/api/api-error'
 import { rateLimit, type RateLimitSnapshot } from '@/lib/ratelimit'
 import { clientIp } from '@/lib/client-ip'
+import { DOC_PATHS, docUrl } from '@/lib/api/discovery-links'
 import {
   SANDBOX_CATEGORIES, SANDBOX_KEYS_PER_IP_PER_HOUR, SANDBOX_KEY_TTL_SEC, SANDBOX_LISTINGS, SANDBOX_RATE_PER_MIN,
   checkSandboxListing, mintSandboxKey, readSandboxJob, startSandboxJob, verifySandboxKey,
@@ -18,7 +19,8 @@ export const dynamic = 'force-dynamic'
 /**
  * /api/v1/sandbox/* — the Partner API's sandbox (owner 2026-11-18). One dispatcher, because every route here shares the
  * same test-key guard, the same sandbox marking and the same refusals; the mechanism (keys, jobs, fixtures, input checks)
- * and why it stores nothing is in src/lib/api/sandbox.ts. Documented in the OpenAPI document under `/sandbox/*`.
+ * and why it stores nothing is in src/lib/api/sandbox.ts. Documented in the OpenAPI document under `/sandbox/*`, and alone at
+ * ./openapi.json (a static route beside this catch-all, so it never reaches the dispatcher).
  * ⛔ EVERY RESPONSE, A REFUSAL INCLUDED, CARRIES `X-Sandbox: true` AND `"sandbox": true`, and `no-store`: an agent must
  * never mistake fixture data for the live catalogue, and a minted key must never sit in a shared cache.
  * Read with `new URL(req.url)`, not `req.nextUrl`: the tests (and any plain Request) carry no nextUrl.
@@ -49,6 +51,15 @@ function allowed(seg: string[]): string[] | null {
   return null
 }
 
+/**
+ * The 404 for a listing id the fixture lacks (2026-12-10, Netlify AXIS: an agent created a listing, read its id back and got
+ * a bare 404). ⚠️ AN EXPLANATION, NOT A READABLE CREATED ID, BY CHOICE: a signed id carrying the echoed listing would make
+ * the sandbox serve, from this origin, whatever text anyone posted (a free key is one call away, so the signature proves
+ * nothing about the content), would outgrow the 100-character id the document allows (a description runs to 5,000), and
+ * would read as storage in a sandbox whose contract is that nothing is stored. The id is not echoed back.
+ */
+const NOT_FOUND_LISTING = `No sandbox listing has that id. The sandbox stores nothing: an id from POST /listings is never saved, and the create response already echoed that listing under \`received\`. GET and PATCH work on the sample listings, whose ids GET ${ORIGIN_BASE}/listings returns (${SANDBOX_LISTINGS.map((l) => l.id).join(', ')}).`
+
 function index(): NextResponse {
   return out({
     service: `${SITE_NAME} Partner API sandbox`,
@@ -58,7 +69,9 @@ function index(): NextResponse {
     rate_limit: { limit: SANDBOX_RATE_PER_MIN, window_seconds: 60, keyed_by: 'ip' },
     endpoints: ['GET /listings', 'POST /listings', 'GET /listings/{id}', 'PATCH /listings/{id}', 'GET /categories', 'POST /exports', 'GET /exports/{jobId}'],
     base_url: ORIGIN_BASE,
-    openapi: `${OAUTH_ISSUER}/openapi.json`,
+    // The sandbox's own short document first (2026-12-10: the full one is ~220 KB, past a fetch tool's cut).
+    openapi: docUrl(DOC_PATHS.sandboxOpenapi),
+    openapi_full: `${OAUTH_ISSUER}/openapi.json`,
     docs: `${OAUTH_ISSUER}/developers#sandbox`,
   })
 }
@@ -126,7 +139,7 @@ async function handle(req: Request): Promise<NextResponse> {
 
   // listings
   const listing = id ? SANDBOX_LISTINGS.find((l) => l.id === id) : undefined
-  if (id && !listing) return fail(404, 'not_found', 'No sandbox listing with that id. GET /listings lists them.', rate)
+  if (id && !listing) return fail(404, 'not_found', NOT_FOUND_LISTING, rate)
   if (method === 'GET' && listing) return out({ listing }, 200, rate)
   if (method === 'GET') {
     const p = url.searchParams
@@ -154,7 +167,12 @@ async function handle(req: Request): Promise<NextResponse> {
   if (!checked.ok) return fail(checked.status, checked.code, checked.message, rate)
   // The live answers: update `{ ok: true }`, create 201 `{ listing: { id, verified } }`. Here `received` echoes what passed.
   if (listing) return out({ ok: true, stored: false, received: checked.value }, 200, rate)
-  return out({ listing: { id: `sbx_new_${crypto.randomBytes(6).toString('hex')}`, verified: true }, stored: false, received: checked.value }, 201, rate)
+  return out({
+    listing: { id: `sbx_new_${crypto.randomBytes(6).toString('hex')}`, verified: true },
+    stored: false,
+    received: checked.value,
+    note: 'Checked, not stored: this id does not read back (GET answers 404). `received` is the listing as it would have been created.',
+  }, 201, rate)
 }
 
 export { handle as GET, handle as POST, handle as PATCH, handle as PUT, handle as DELETE }

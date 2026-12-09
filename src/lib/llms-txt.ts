@@ -147,6 +147,7 @@ const DEVELOPER_SECTION = `## For developers and agents
   \`POST ${SITE_ORIGIN}/api/v1/sandbox/keys\` returns an \`eno_test_\` key (24 hours) that works only under
   ${SITE_ORIGIN}/api/v1/sandbox — sample listings and categories in the live shapes, create and update calls
   that store nothing, and an export that runs as an async job (202 Accepted + Location, then poll).
+- [Sandbox OpenAPI](${SITE_ORIGIN}/api/v1/sandbox/openapi.json) — the sandbox operations alone, a short document a fetch tool reads whole.
 - ⚠️ Every OTHER operation is AUTHENTICATED, and needs either an \`eno_live_\` key or a token minted
   from one at ${SITE_ORIGIN}/api/v1/oauth/token (OAuth 2.0 client credentials); test keys never work there.
   An agent without a live key can read the spec, the OAuth metadata and the service status and use the

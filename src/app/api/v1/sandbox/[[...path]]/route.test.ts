@@ -135,6 +135,42 @@ describe('/api/v1/sandbox', () => {
     expect((await (await call(route, 'GET', '/listings/sbx_lst_1', { key })).json()).listing.price).toBe(9_500_000)
   })
 
+  it('⛔ reading back a created id is a 404 that explains itself: nothing is stored, the create echoed it, the sample ids read', async () => {
+    // 2026-12-10, Netlify AXIS: an agent created a listing, GET its id, and got a bare "not found" it could not act on.
+    const { route } = await load()
+    const key = await mint(route)
+    const created = await call(route, 'POST', '/listings', { key, body: JSON.stringify({ categorySlug: 'vehicles', title: 'Honda Wave', price: 9_000_000 }) })
+    const body = await created.json()
+    expect(body.note).toMatch(/not stored/)
+    const id = body.listing.id as string
+    expect(id).toMatch(/^sbx_new_/)
+    for (const method of ['GET', 'PATCH'] as const) {
+      const res = await call(route, method, `/listings/${id}`, { key, body: method === 'PATCH' ? '{"price":1}' : undefined })
+      expect(res.status, method).toBe(404)
+      expect(res.headers.get('x-sandbox')).toBe('true')
+      const { error } = await res.json()
+      expect(error.code).toBe('not_found')
+      expect(error.message).toContain('stores nothing')
+      expect(error.message).toContain('`received`')
+      expect(error.message).toContain('GET https://eno.vn/api/v1/sandbox/listings')
+      for (const n of [1, 2, 3, 4, 5, 6]) expect(error.message).toContain(`sbx_lst_${n}`)
+      // The id the caller sent is not echoed back.
+      expect(error.message).not.toContain(id)
+    }
+    // …and every id the message names does read.
+    expect((await call(route, 'GET', '/listings/sbx_lst_6', { key })).status).toBe(200)
+  })
+
+  it('the service document links the sandbox-only OpenAPI document, served by a static route beside this catch-all', async () => {
+    const { existsSync } = await import('node:fs')
+    const { join } = await import('node:path')
+    const { route } = await load()
+    const doc = await (await call(route, 'GET', '')).json()
+    expect(doc.openapi).toBe('https://eno.vn/api/v1/sandbox/openapi.json')
+    expect(doc.openapi_full).toBe('https://eno.vn/openapi.json')
+    expect(existsSync(join(process.cwd(), 'src/app', new URL(doc.openapi).pathname, 'route.ts'))).toBe(true)
+  })
+
   it('the export is a 202 + Location job, pending → running → done, readable only by its own key for an hour', async () => {
     const { route } = await load()
     const key = await mint(route)

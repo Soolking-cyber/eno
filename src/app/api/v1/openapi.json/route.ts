@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { SITE_NAME } from '@/lib/edition'
 import { OAUTH_SCOPES } from '@/lib/api/oauth'
 import { SANDBOX_CATEGORIES, SANDBOX_KEYS_PER_IP_PER_HOUR, SANDBOX_KEY_TTL_SEC, SANDBOX_RATE_PER_MIN } from '@/lib/api/sandbox'
+import { markdownSection, openapiSubset } from '@/lib/api/openapi-subset'
 
 // ⚠️ SAME DERIVATION AS layout.tsx, llms.txt AND src/lib/api/oauth.ts. next.config.ts asserts
 // NEXT_PUBLIC_APP_URL matches the edition (`eno.vn` for marketplace, `www.eno.forum` for
@@ -231,7 +232,7 @@ const SANDBOX_BAD_BODY: Obj = {
   '413': sbxFail('The body is over 16 KB.', ['payload_too_large']),
   '422': sbxFail('A field failed the same checks the live create runs. Nothing was stored either way.', ['invalid_input', 'unknown_category', 'no_phone_in_listing']),
 }
-const SANDBOX_NOT_FOUND = sbxFail('No sandbox listing with that id.', ['not_found'])
+const SANDBOX_NOT_FOUND = sbxFail('No sandbox listing with that id. That includes every id `createSandboxListing` returns: the sandbox stores nothing, so those never resolve. The message says so and names the sample ids `listSandboxListings` returns, which do.', ['not_found'])
 const SANDBOX_LISTING_FIELDS: Obj = {
   categorySlug: { type: 'string', enum: SANDBOX_CATEGORIES.map((c) => c.slug), description: 'One of the sandbox categories (`listSandboxCategories`).' },
   title: { type: 'string', minLength: 3, description: 'Cut to 140 characters, as on the live API. No phone numbers.' },
@@ -265,7 +266,7 @@ const SANDBOX_PATHS = {
         '200': {
           description: 'The sandbox document.',
           headers: { ...ID_ONLY, ...SBX },
-          content: json(sbxBody({ service: { type: 'string' }, description: { type: 'string' }, get_a_key: { type: 'string' }, base_url: { type: 'string', format: 'uri' }, endpoints: { type: 'array', items: { type: 'string' } } }, ['service', 'get_a_key', 'base_url', 'endpoints'])),
+          content: json(sbxBody({ service: { type: 'string' }, description: { type: 'string' }, get_a_key: { type: 'string' }, base_url: { type: 'string', format: 'uri' }, endpoints: { type: 'array', items: { type: 'string' } }, openapi: { type: 'string', format: 'uri', description: 'The sandbox operations alone, as an OpenAPI document.' }, openapi_full: { type: 'string', format: 'uri', description: 'The whole Partner API document.' }, docs: { type: 'string', format: 'uri' } }, ['service', 'get_a_key', 'base_url', 'endpoints'])),
         },
       },
     },
@@ -309,11 +310,11 @@ const SANDBOX_PATHS = {
     post: {
       operationId: 'createSandboxListing',
       summary: 'Try a create — checked, never stored',
-      description: 'Runs the live create\'s field checks and answers in its shape (`201 { listing: { id, verified } }`), plus `stored: false` and the `received` fields. The id is new each time and resolves nowhere.',
+      description: 'Runs the live create\'s field checks and answers in its shape (`201 { listing: { id, verified } }`), plus `stored: false` and the `received` fields. Nothing is stored: the id is new each time and `getSandboxListing` answers 404 for it, so keep what you need from this response (`received` is the listing as checked).',
       security: SANDBOX_SEC,
       requestBody: { required: true, content: json({ type: 'object', required: ['categorySlug', 'title', 'price'], properties: SANDBOX_LISTING_FIELDS }) },
       responses: {
-        '201': sbxOk('Checked; nothing stored.', sbxBody({ listing: { type: 'object', properties: { id: { type: 'string' }, verified: { type: 'boolean' } } }, stored: { type: 'boolean', const: false }, received: { type: 'object' } }, ['listing', 'stored', 'received'])),
+        '201': sbxOk('Checked; nothing stored.', sbxBody({ listing: { type: 'object', properties: { id: { type: 'string', description: 'New each time and never stored: reading it back answers 404.' }, verified: { type: 'boolean' } } }, stored: { type: 'boolean', const: false }, received: { type: 'object', description: 'The fields that passed the checks: the listing as it would have been created.' }, note: { type: 'string' } }, ['listing', 'stored', 'received'])),
         ...SANDBOX_BAD_BODY,
         ...sandboxFailures(),
       },
@@ -324,7 +325,7 @@ const SANDBOX_PATHS = {
       operationId: 'getSandboxListing',
       summary: 'Get one sandbox listing',
       security: SANDBOX_SEC,
-      parameters: [ID_PARAM('id', 'A sandbox listing id (`sbx_lst_…`).')],
+      parameters: [ID_PARAM('id', 'A sample listing id (`sbx_lst_…`) from `listSandboxListings`. An id from `createSandboxListing` (`sbx_new_…`) was never stored and answers 404.')],
       responses: {
         '200': sbxOk('The listing, in the live `getListing` shape.', sbxBody({ listing: schemaRef('Listing') }, ['listing'])),
         '404': SANDBOX_NOT_FOUND,
@@ -336,7 +337,7 @@ const SANDBOX_PATHS = {
       summary: 'Try an update — checked, never stored',
       description: 'Sparse: send at least one field. Answers the live `{ ok: true }` plus `stored: false` and the `received` fields; the listing does not change.',
       security: SANDBOX_SEC,
-      parameters: [ID_PARAM('id', 'A sandbox listing id (`sbx_lst_…`).')],
+      parameters: [ID_PARAM('id', 'A sample listing id (`sbx_lst_…`) from `listSandboxListings`. An id from `createSandboxListing` (`sbx_new_…`) was never stored and answers 404.')],
       requestBody: { required: true, content: json({ type: 'object', minProperties: 1, properties: SANDBOX_LISTING_FIELDS }) },
       responses: {
         '200': sbxOk('Checked; nothing stored.', sbxBody({ ok: { type: 'boolean', const: true }, stored: { type: 'boolean', const: false }, received: { type: 'object' } }, ['ok', 'stored', 'received'])),
@@ -455,6 +456,7 @@ export const SPEC = {
       '',
       '## Sandbox',
       `Try the API without an account or real data. \`POST ${CANONICAL_ORIGIN}/api/v1/sandbox/keys\` returns an \`eno_test_\` key (no sign-up, ${SANDBOX_KEY_TTL_SEC / 3600} hours) that works only on the \`/sandbox/*\` operations: sample listings and categories in the live shapes, create and update calls that run the live checks and store nothing, and an export that runs as an asynchronous job. Every sandbox response carries \`X-Sandbox: true\` and \`"sandbox": true\`. Live operations refuse test keys, and the sandbox refuses live keys.`,
+      `The sandbox operations alone, with the components they use, are a short document of their own: \`${CANONICAL_ORIGIN}/api/v1/sandbox/openapi.json\`. A created listing is checked and echoed, never stored, so its id does not read back; the sample listings' ids do.`,
       '',
       '## Long-running operations',
       'The asynchronous pattern is `202 Accepted` with a `Location` header and a body holding `jobId`, `status` and `statusUrl`; poll the status URL (it says `Retry-After`) until `status` is `done`, and the result is in that response. `startSandboxExport` runs it today. No live operation answers 202: each returns its result in its own response, `POST /listings/bulk` and `POST /listings/sync` included.',
@@ -473,6 +475,7 @@ export const SPEC = {
       '## Discovery',
       `- \`${CANONICAL_ORIGIN}/api/v1/status\` — unauthenticated service document: which edition answered, the API version, and a machine-readable index of every link below. Start here.`,
       `- \`${CANONICAL_ORIGIN}/openapi.json\` — this document (also at \`${CANONICAL_ORIGIN}/api/v1/openapi.json\`).`,
+      `- \`${CANONICAL_ORIGIN}/api/v1/sandbox/openapi.json\` — the sandbox operations alone, small enough for a fetch tool to read whole.`,
       `- \`${CANONICAL_ORIGIN}/.well-known/oauth-authorization-server\` — RFC 8414 authorization-server metadata for the token endpoint below.`,
       `- \`${CANONICAL_ORIGIN}/.well-known/oauth-protected-resource/api/v1\` — RFC 9728 metadata for this API as a protected resource.`,
       `- \`${CANONICAL_ORIGIN}/.well-known/api-catalog\` — RFC 9727 catalogue of this host's APIs (this one and the MCP server).`,
@@ -1901,6 +1904,28 @@ export const SPEC = {
     ...SANDBOX_PATHS,
   },
 } as const
+
+/**
+ * /api/v1/sandbox/openapi.json — THE SANDBOX OPERATIONS ALONE (2026-12-10, Netlify AXIS: a Claude agent's fetch tool cut
+ * the ~220 KB document above off before its /sandbox paths). CUT FROM `SPEC`, NEVER WRITTEN TWICE: the same path objects
+ * and the components they reach (src/lib/api/openapi-subset.ts), so the two documents cannot disagree; route.test.ts
+ * beside the subset route holds them equal. Its `info` keeps the full description's Sandbox and Long-running sections.
+ */
+const SANDBOX_INFO = [
+  `The \`/sandbox/*\` operations of the ${SITE_NAME} Partner API, cut from the full document (\`${CANONICAL_ORIGIN}/openapi.json\`) with the components they use, so one fetch reads it whole. Start with \`createSandboxKey\`: no account, no credential.`,
+  ...['Sandbox', 'Long-running operations'].map((h) => markdownSection(SPEC.info.description, h) ?? ''),
+  '## Errors',
+  'Every failure is `{"error":{"code":"…","message":"…"}}` with a matching HTTP status, as on the live API. Branch on `code`; the message is prose and says what to do next.',
+].filter(Boolean).join('\n\n')
+export const SANDBOX_SPEC = openapiSubset(SPEC as unknown as Record<string, unknown>, (p) => p === '/sandbox' || p.startsWith('/sandbox/'), {
+  info: {
+    title: `${SITE_NAME} Partner API sandbox`,
+    summary: 'Test keys with no account, sample listings in the live shapes, writes that are checked and never stored, and an async export job.',
+    description: SANDBOX_INFO,
+  },
+  security: SANDBOX_SEC,
+  externalDocs: { description: `${SITE_NAME} Partner API sandbox guide`, url: `${CANONICAL_ORIGIN}/developers#sandbox` },
+})
 
 export function GET() {
   return NextResponse.json(SPEC, {

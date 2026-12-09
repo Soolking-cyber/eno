@@ -20,6 +20,8 @@ export const DOC_PATHS = {
   versioning: '/developers/versioning',
   /** The API sandbox (src/app/[lang]/developers/sandbox); /sandbox and /docs/sandbox serve it too (next.config.ts). */
   sandbox: '/developers/sandbox',
+  /** The sandbox operations alone, cut from the OpenAPI document (src/app/api/v1/sandbox/openapi.json/route.ts). */
+  sandboxOpenapi: '/api/v1/sandbox/openapi.json',
   /** The OpenAPI 3.1 document (src/app/openapi.json/route.ts). */
   openapi: '/openapi.json',
   /** RFC 9727 API catalogue (rewrite in next.config.ts → src/app/api/well-known/api-catalog). */

@@ -449,6 +449,12 @@ describe('/llms.txt on the marketplace', () => {
     expect(existsSync(join(process.cwd(), 'src/app/api/well-known/api-catalog/route.ts'))).toBe(true)
   })
 
+  it('links the sandbox-only OpenAPI document under developers, a real route (2026-12-10: the full one is past a fetch tool\'s cut)', async () => {
+    const dev = (await bodyOf()).split('## For developers and agents')[1]
+    expect(dev).toContain('[Sandbox OpenAPI](https://eno.vn/api/v1/sandbox/openapi.json)')
+    expect(existsSync(join(process.cwd(), 'src/app/api/v1/sandbox/openapi.json/route.ts'))).toBe(true)
+  })
+
   it('lists the data pages and both CSVs under Data feeds, each as a link', async () => {
     const body = await bodyOf()
     const feeds = body.split('## Data feeds')[1].split('## Notes')[0]

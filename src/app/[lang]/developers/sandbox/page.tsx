@@ -51,7 +51,7 @@ export default function SandboxPage() {
           <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-body">
             <li>• Six sample listings in three categories (electronics, vehicles and rentals) come with the same fields as a live listing, and <C>GET /categories</C> lists the three.</li>
             <li>• <C>GET /listings</C> filters by <C>q</C> and <C>categorySlug</C>, and pages with <C>limit</C> (up to 100) and <C>cursor</C>, as the live list does.</li>
-            <li>• Create and update calls run the live checks, echo what passed under <C>received</C>, and store nothing: <C>stored</C> is always <C>false</C>.</li>
+            <li>• Create and update calls run the live checks, echo what passed under <C>received</C>, and store nothing: <C>stored</C> is always <C>false</C>, and a created id does not read back (404).</li>
             <li>• An export runs as an async job: <C>202 Accepted</C> with a <C>Location</C> to poll. The job moves from pending to running to done in about five seconds, and its id expires after an hour.</li>
             <li>• Every response, an error included, carries <C>X-Sandbox: true</C> and <C>Cache-Control: no-store</C>.</li>
           </ul>
@@ -82,7 +82,8 @@ curl -i -X POST ${BASE}/sandbox/exports -H "Authorization: Bearer eno_test_…"
             <Link href="/dashboard/settings?tab=developers" className="font-semibold text-accent-foreground hover:underline">dashboard → Developers</Link>, and it acts on
             your real shop from the first call. The full reference is on the{' '}
             <Link href={`${DOC_PATHS.developers}#sandbox`} className="font-semibold text-accent-foreground hover:underline">developer page</Link>{' '}
-            and in the <a href={DOC_PATHS.openapi} className="font-semibold text-accent-foreground hover:underline">OpenAPI document</a>.
+            and in the <a href={DOC_PATHS.openapi} className="font-semibold text-accent-foreground hover:underline">OpenAPI document</a>, whose
+            sandbox operations are also a <a href={DOC_PATHS.sandboxOpenapi} className="font-semibold text-accent-foreground hover:underline">short document of their own</a>.
           </p>
         </section>
       </main>

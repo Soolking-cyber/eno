@@ -9,9 +9,10 @@ import { Footer } from '@/components/marketplace/footer'
 import { Badge } from '@/components/ui/badge'
 import { ChevronDown } from '@/components/ui/icons'
 import { API_BASE, API_NAME, API_TITLE_NAME, DISCOVERY, MEDIA_ORIGIN, SCOPES, SITE_ORIGIN, SUPPORT_EMAIL } from './reference'
-import { Code } from './doc-parts'
+import { C, Code } from './doc-parts'
 import { DOC_PATHS } from '@/lib/api/discovery-links'
 import { TOOLS } from '@/lib/mcp/tools'
+import { SANDBOX_CATEGORIES } from '@/lib/api/sandbox'
 
 /**
  * ⚠️ EVERY SELF-NAMING VALUE ON THIS PAGE COMES FROM ./reference, WHICH DERIVES IT FROM THE
@@ -245,10 +246,28 @@ export default function DevelopersPage() {
             carries <code className="font-mono text-foreground">X-Sandbox: true</code>. Step by step:{' '}
             <Link href={DOC_PATHS.sandbox} className="font-semibold text-accent-foreground hover:underline">the sandbox page</Link>.
           </p>
+          {/* 2026-12-10 (Netlify AXIS: an agent writing a client from this page alone found only the key flow): every sandbox
+              route, with the create's required fields. The categories come from the fixture the route checks against. */}
+          <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-body">
+            <li>• <C>POST /keys</C> — a test key, no credential needed.</li>
+            <li>• <C>GET /listings</C> (<C>q</C>, <C>categorySlug</C>, <C>limit</C>, <C>cursor</C>) and <C>{'GET /listings/{id}'}</C> — the sample listings, and <C>GET /categories</C>.</li>
+            <li>
+              • <C>POST /listings</C> needs <C>categorySlug</C> ({SANDBOX_CATEGORIES.map((c) => c.slug).join(', ')}), <C>title</C> (3 characters or more)
+              and <C>price</C> (VND); <C>description</C> and <C>listingType</C> are optional. <C>{'PATCH /listings/{id}'}</C> takes any of them.
+            </li>
+            <li>• <strong className="text-foreground">Nothing is stored:</strong> a write is checked and echoed under <C>received</C>, so a created id does not read back (404). Read and update the sample ids.</li>
+            <li>• <C>POST /exports</C> answers 202 with a job; poll <C>{'GET /exports/{jobId}'}</C> until it is done.</li>
+          </ul>
+          <p className="mt-3 text-sm leading-relaxed text-body">
+            The sandbox alone, as a short OpenAPI document:{' '}
+            <a href={DOC_PATHS.sandboxOpenapi} className="font-mono font-semibold text-accent-foreground hover:underline">{DOC_PATHS.sandboxOpenapi}</a>.
+          </p>
           <div className="mt-3"><Code>{`curl -X POST ${BASE}/sandbox/keys
 # → { "key": "eno_test_…", "type": "test", "expires_at": "…", "base_url": "${BASE}/sandbox", "sandbox": true }
 
-curl "${BASE}/sandbox/listings?q=honda" -H "Authorization: Bearer eno_test_…"
+curl -X POST ${BASE}/sandbox/listings -H "Authorization: Bearer eno_test_…" \\
+  -H "Content-Type: application/json" -d '{"categorySlug":"electronics","title":"iPhone 13, 128 GB","price":9000000}'
+# → 201 { "listing": { "id": "sbx_new_…", "verified": true }, "stored": false, "received": { … }, "note": "…", "sandbox": true }
 
 curl -i -X POST ${BASE}/sandbox/exports -H "Authorization: Bearer eno_test_…"
 # → 202 Accepted, Location: ${BASE}/sandbox/exports/job_…
