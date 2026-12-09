@@ -4,6 +4,7 @@ import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 import { folderText } from '@/lib/i18n/folder-copy'
 import { LIVE_FOLDERS, hreflangOf, languageOfSegment, type RenderLang } from '@/lib/lang-pinned'
 import { loadAgentScores, type AgentScore } from '@/lib/ucp-scores'
+import { loadUcpCounts } from '@/lib/ucp-counts'
 import { formatInteger, formatMoneyFull, moneyLocale } from '@/lib/vnd'
 import { apexOrigin } from '@/lib/teachers/host'
 import { ucpUrl } from '@/lib/ucp-host'
@@ -11,6 +12,7 @@ import { organizationId, pageShare } from '@/lib/site-identity'
 import { COMPANY } from '@/lib/site-legal'
 import { ArrowRight, ArrowUpRight, Check, MessageCircle, Mic, Plus } from '@/components/ui/icons'
 import { AddShop } from '@/components/ucp/add-shop'
+import { IntakeForm } from '@/components/ucp/intake-form'
 import { PressWord } from '@/components/ucp/press-word'
 import { Plaza } from '@/components/ucp/plaza'
 import { Connect } from '@/components/ucp/connect'
@@ -83,7 +85,7 @@ export default async function UcpPage({ params }: Params) {
   await primeFolderCopy(seg)
   const tr = copyIn(code)
   const apex = apexOrigin(APP_URL) || ''
-  const scores = await loadAgentScores()
+  const [scores, counts] = await Promise.all([loadAgentScores(), loadUcpCounts()])
   const money = moneyLocale(code)
   const vnd = (n: number) => formatMoneyFull(n, '₫', money)
   const mcpUrl = `${apex || 'https://eno.vn'}/api/mcp`
@@ -126,8 +128,7 @@ export default async function UcpPage({ params }: Params) {
       <header className="ucp-header sticky top-0 z-40">
         <div className="ucp-wrap flex h-16 items-center gap-4">
           <a href={apex || '/'} className="flex items-baseline gap-1.5" aria-label={tr('eno.vn home', 'Trang chủ eno.vn')}>
-            <span className="text-t-h2 font-bold text-brand">{WORDMARK}</span>
-            <span className="hidden text-sm font-bold whitespace-nowrap text-muted-foreground sm:inline">{tr('for business', 'cho doanh nghiệp')}</span>
+            <span className="text-t-h2 font-bold text-brand">{SITE}</span>
           </a>
           <nav className="mx-auto hidden items-center gap-1 lg:flex" aria-label={tr('Sections', 'Các phần')}>
             {nav.map(([href, label]) => <a key={href} href={href} className="rounded-full px-3.5 py-2 text-base text-ink hover:bg-tint">{label}</a>)}
@@ -158,10 +159,17 @@ export default async function UcpPage({ params }: Params) {
             <p className="ucp-sub mt-6 max-w-3xl text-body">
               {tr('Your products, found by AI assistants through eno’s ChatGPT app, Claude connector and MCP server. We import your shop for free.', 'Sản phẩm của bạn được trợ lý AI tìm thấy qua ứng dụng ChatGPT, connector Claude và máy chủ MCP của eno. Chúng tôi nhập cửa hàng của bạn miễn phí.')}
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <AddShop privacyHref={privacyHref} />
-              {call}
+            {/* ora.ai's way (owner 12-09): one field, website then email or phone, and the live count under it. */}
+            <div className="mt-9 w-full max-w-2xl">
+              <IntakeForm privacyHref={privacyHref} id="start" />
             </div>
+            {counts ? (
+              <p className="ucp-stat mt-1 flex flex-col items-center gap-y-1 text-lg text-body sm:flex-row sm:items-baseline sm:justify-center sm:gap-x-3">
+                <span><span className="text-t-h2 font-bold text-ink">{formatInteger(counts.partners, money)}</span> {tr('partner shops', 'cửa hàng đối tác')}</span>
+                <span aria-hidden className="hidden text-ink-4 sm:inline">{DOT}</span>
+                <span><span className="text-t-h2 font-bold text-ink">{formatInteger(counts.imported, money)}</span> {tr('products imported', 'sản phẩm đã nhập')}</span>
+              </p>
+            ) : null}
           </div>
         </section>
 
@@ -405,7 +413,7 @@ export default async function UcpPage({ params }: Params) {
                   <div key={pic} className={`ucp-rule px-6 pb-10 sm:px-8 ${i ? 'border-t md:border-t-0 md:border-l' : ''}`}>
                     <div className="relative">
                       <div className="ucp-dots absolute inset-0" aria-hidden />
-                      <div className="ucp-pop relative mx-auto max-w-80 py-6" aria-hidden><Render name={pic} cssWidth="(min-width: 768px) 320px, 80vw" /></div>
+                      <div className="ucp-pop relative mx-auto max-w-96 py-4" aria-hidden><Render name={pic} cssWidth="(min-width: 768px) 384px, 86vw" /></div>
                     </div>
                     <h3 className="ucp-h4 text-ink">{title}</h3>
                     <p className="mt-3 text-base text-body">{body}</p>
@@ -445,7 +453,7 @@ export default async function UcpPage({ params }: Params) {
         <div className="ucp-wrap relative py-14">
           <div className="grid gap-10 px-6 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div>
-              <p className="text-t-h2 font-bold text-brand">{WORDMARK}</p>
+              <p className="text-t-h2 font-bold text-brand">{SITE}</p>
               <p className="mt-2 text-sm text-body">{tr('Agentic commerce for Vietnamese SMEs', 'Thương mại AI cho SME Việt Nam')}</p>
             </div>
             <FootCol title={tr('Product', 'Sản phẩm')} links={[['#how', tr('How it works', 'Cách hoạt động')], ['#products', tr('Features', 'Tính năng')], ['#pricing', tr('Pricing', 'Chi phí')]]} />
@@ -465,6 +473,9 @@ export default async function UcpPage({ params }: Params) {
 
 // Names, codes and figures (not copy to translate). Why each live listing is claimed: this file's header.
 const WORDMARK = 'eno'
+// The header and footer name the site itself (owner 12-09: "top left just eno.vn our website"), linked to eno.vn.
+const SITE = 'eno.vn'
+const DOT = '·'
 const LIVE: [AiMarkKey, string, 'app' | 'dir' | 'reg' | 'ext'][] = [['chatgpt', 'ChatGPT', 'app'], ['claude', 'Claude', 'dir'], ['modelcontextprotocol', 'MCP Registry', 'reg'], ['googlegemini', 'Gemini CLI', 'ext']]
 const REGISTRY_NAME = 'vn.eno/commerce'
 // The clients that connect to any MCP server (the logo row and the distribution card). ChatGPT by name only (no mark).

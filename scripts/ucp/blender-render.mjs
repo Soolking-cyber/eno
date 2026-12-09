@@ -44,14 +44,15 @@ const SKELETON_CSS = `
 const T = (widths, trim = true, opaque = false) => ({ widths, trim, opaque })
 const JOBS = {
   'hero-front': T([1200, 2400], false), 'hero-back': T([1200, 2400], false), 'hero-phone': T([600, 1200], false),
-  'pz-shop': T([320, 640], false), 'pz-shop-bubble': T([320, 640], false), 'pz-tile-on': T([320, 640], false),
+  'pz-shop': T([320, 640], false), 'pz-shop-bubble': T([320, 640], false),
   'pz-cafe': T([320, 640], false), 'pz-moto': T([320, 640], false), 'pz-phone': T([320, 640], false), 'pz-lantern': T([320, 640], false),
   'pz-teach': T([320, 640], false), 'pz-home': T([320, 640], false), 'pz-van': T([320, 640], false), 'pz-rent': T([320, 640], false),
-  'price-pay': T([440, 880]), 'price-steps': T([440, 880]), 'price-yours': T([440, 880]),
+  // Pricing and API tiles keep their shared canvas (scenes.py TILE_TARGET): trimmed, each tile came out a different size.
+  'price-pay': T([440, 880], false), 'price-steps': T([440, 880], false), 'price-yours': T([440, 880], false),
   'mission-shop': T([640, 1280]), 'mission-b1': T([200, 400]), 'mission-b2': T([200, 400]), 'mission-b3': T([200, 400]),
-  'api-search': T([480, 960]), 'api-listing': T([480, 960]), 'api-contact': T([480, 960]), 'api-offer': T([480, 960]), 'api-sell': T([480, 960]), 'api-webhook': T([480, 960]),
-  'buy-coffee': T([1040, 2080], false, true), 'buy-crafts': T([1040, 2080], false, true), 'buy-moto': T([1040, 2080], false, true),
-  'buy-phones': T([1040, 2080], false, true), 'buy-home': T([1040, 2080], false, true), 'buy-fashion': T([1040, 2080], false, true),
+  'api-search': T([480, 960], false), 'api-listing': T([480, 960], false), 'api-contact': T([480, 960], false), 'api-offer': T([480, 960], false), 'api-sell': T([480, 960], false), 'api-webhook': T([480, 960], false),
+  'buy-coffee': T([1040, 2080], false), 'buy-crafts': T([1040, 2080], false), 'buy-moto': T([1040, 2080], false),
+  'buy-phones': T([1040, 2080], false), 'buy-home': T([1040, 2080], false), 'buy-fashion': T([1040, 2080], false),
 }
 const GROUPS = {
   hero: ['hero-front', 'hero-back', 'hero-phone'],
@@ -103,9 +104,14 @@ for (const name of names) {
   }
   if (pct !== 100) { console.log(`· ${name} preview ${png} (${((Date.now() - t0) / 1000).toFixed(0)} s)`); continue }
   // The shadow catcher leaves a faint alpha haze (a few /255) over the whole canvas: invisible alone, a grey box once nine tiles
-  // stack. Alpha under 8/255 is cleared to 0; real contact shadows are far above that.
+  // stack. Alpha under 8/255 is cleared to 0, and the faint band above it (8–48) eases down to 0 with it: the soft shadow's long
+  // tail read on the page as a grey cloud round each object (owner 12-09: "not a grey mess"); contact shadows sit above 48.
   const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
-  for (let i = 3; i < data.length; i += 4) if (data[i] < 8) data[i] = 0
+  for (let i = 3; i < data.length; i += 4) {
+    const a = data[i]
+    if (a < 8) data[i] = 0
+    else if (a < 48) { const k = (a - 8) / 40; data[i] = Math.round(a * k * k * (3 - 2 * k)) }
+  }
   // The catcher's soft shadow also runs off the canvas, and the cut showed on the page as a straight grey edge. Every picture
   // that floats on the page (not the hero layers, whose objects are cropped by the frame on purpose, nor the opaque stills)
   // fades its alpha to 0 over the outer 7% of the canvas, so a shadow ends softly wherever the canvas does.

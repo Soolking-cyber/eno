@@ -9,7 +9,7 @@ def tile(m, name='tile', size=2.0, parent=None, on=False, loc=(0, 0, 0)):
     rrect_slab(name + '_wood', size * 0.97, size * 0.97, 0.16, 0.42, 0.05, m['wood'], parent=g)
     line_m = mat_emit('glowline', '#4d9bff', 6.0, '#0060df') if on else m['blue']
     rrect_slab(name + '_line', size * 0.995, size * 0.995, 0.04, 0.44, 0.014, line_m, loc=(0, 0, 0.15), parent=g)
-    rrect_slab(name + '_top', size, size, 0.25, 0.45, 0.1, m['white'], loc=(0, 0, 0.175), parent=g, bseg=8)
+    rrect_slab(name + '_top', size, size, 0.25, 0.45, 0.1, m['tiletop'], loc=(0, 0, 0.175), parent=g, bseg=8)
     if on:
         pts = rr_pts(size - 0.16, size - 0.16, 0.38, 12)
         tube(name + '_glow', [(x, y, TILE_TOP + 0.005) for x, y in pts] + [(pts[0][0], pts[0][1], TILE_TOP + 0.005)], 0.022,
@@ -106,10 +106,10 @@ def phone(m, name='phone', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None,
 def laptop(m, name='laptop', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None, screen=None, angle=108):
     g = group(name, loc, rot, scale, parent)
     W, D, T = 1.6, 1.08, 0.05
-    alu = m['alu']
+    alu = m['space']
     rrect_slab(name + '_base', W, D, T, 0.06, 0.018, alu, parent=g)
     plane(name + '_keys', 1.36, 0.46, mat_brick_keys(), loc=(0, 0.17, T + 0.0015), parent=g)
-    rrect_slab(name + '_pad', 0.56, 0.32, 0.002, 0.03, 0.0, mat_metal('alu2', '#b8bec7', 0.38), loc=(0, -0.27, T), parent=g)
+    rrect_slab(name + '_pad', 0.56, 0.32, 0.002, 0.03, 0.0, mat_metal('space2', '#6c7683', 0.42), loc=(0, -0.27, T), parent=g)
     lid = group(name + '_lidg', loc=(0, D / 2 - 0.01, T), rot=(-angle, 0, 0), parent=g)
     rrect_slab(name + '_lid', W, D - 0.02, 0.03, 0.06, 0.012, alu, loc=(0, -(D - 0.02) / 2, 0), parent=lid)
     rrect_slab(name + '_bez', W - 0.03, D - 0.05, 0.003, 0.05, 0.0, m['black'], loc=(0, -(D - 0.02) / 2, -0.002), parent=lid)
@@ -174,7 +174,7 @@ def stool(m, name='stool', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None,
 
 def low_table(m, name='table', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None):
     g = group(name, loc, rot, scale, parent)
-    rrect_slab(name + '_top', 0.9, 0.62, 0.05, 0.08, 0.02, m['white'], loc=(0, 0, 0.62), parent=g)
+    rrect_slab(name + '_top', 0.9, 0.62, 0.05, 0.08, 0.02, m['wood'], loc=(0, 0, 0.62), parent=g)
     for sx, sy in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
         rbox(name + '_leg', (0.06, 0.06, 0.62), 0.02, m['alu'], loc=(sx * 0.36, sy * 0.23, 0.31), parent=g)
     return g
@@ -207,7 +207,7 @@ def shophouse(m, name='shop', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=No
     """A narrow Vietnamese tube house: shop on the ground floor, blue shutters, a balcony, the flag on the roof."""
     g = group(name, loc, rot, scale, parent)
     wm = m['white']
-    rbox(name + '_body', (W, D, H), 0.04, wm, base=True, parent=g)
+    rbox(name + '_body', (W, D, H), 0.04, m['ochre'], base=True, parent=g)
     fy = -D / 2
     # ground floor: a lit shop behind glass, two mullions
     plane(name + '_shopin', W - 0.22, 0.72, m['warm'], loc=(0, fy - 0.003, 0.42), rot=(90, 0, 0), parent=g)
@@ -313,7 +313,7 @@ def banknote(m, name='note', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=Non
 
 def qr_stand(m, name='qr', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None):
     g = group(name, loc, rot, scale, parent)
-    rrect_slab(name + '_base', 0.62, 0.3, 0.07, 0.08, 0.025, m['white'], parent=g)
+    rrect_slab(name + '_base', 0.62, 0.3, 0.07, 0.08, 0.025, m['wood'], parent=g)
     pl = group(name + '_pl', loc=(0, 0.02, 0.07), rot=(84, 0, 0), parent=g)
     rrect_slab(name + '_plate', 0.52, 0.72, 0.035, 0.06, 0.012, m['white'], loc=(0, 0.36, 0), parent=pl, base=False)
     rrect_slab(name + '_hdr', 0.52, 0.12, 0.036, 0.06, 0.012, m['blue'], loc=(0, 0.66, 0.002), parent=pl, base=False)
@@ -323,10 +323,10 @@ def qr_stand(m, name='qr', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None)
 def magnifier(m, name='mag', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None):
     """Lens in the XZ plane facing -Y, handle down-right."""
     g = group(name, loc, rot, scale, parent)
-    torus(name + '_rim', 0.34, 0.06, m['white'], rot=(90, 0, 0), parent=g)
+    torus(name + '_rim', 0.34, 0.06, m['navy'], rot=(90, 0, 0), parent=g)
     cyl(name + '_lens', 0.3, 0.025, m['glass'], rot=(90, 0, 0), parent=g, bev=0.01, base=False)
     h = group(name + '_h', loc=(0.3, 0, -0.3), rot=(0, 45, 0), parent=g)
-    cyl(name + '_col', 0.075, 0.12, m['white'], loc=(0, 0, -0.1), parent=h, bev=0.02)
+    cyl(name + '_col', 0.075, 0.12, m['navy'], loc=(0, 0, -0.1), parent=h, bev=0.02)
     cyl(name + '_han', 0.07, 0.5, m['blue'], loc=(0, 0, -0.6), parent=h, bev=0.04)
     return g
 
@@ -361,7 +361,7 @@ def bell(m, name='bell', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None):
 
 def globe(m, name='globe', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None):
     g = group(name, loc, rot, scale, parent)
-    cyl(name + '_base', 0.2, 0.05, m['white'], parent=g, bev=0.02)
+    cyl(name + '_base', 0.2, 0.05, m['wood_dark'], parent=g, bev=0.02)
     cyl(name + '_stem', 0.03, 0.12, m['steel'], loc=(0, 0, 0.05), parent=g, bev=0.0)
     gm = mat_globe()
     sphere(name + '_ball', 0.32, gm, loc=(0, 0, 0.52), rot=(0, 23, 0), parent=g)
@@ -377,7 +377,7 @@ def mat_globe():
     l.new(co, noise.inputs['Vector'])
     ramp = n.new('ShaderNodeValToRGB')
     ramp.color_ramp.interpolation = 'CONSTANT'
-    ramp.color_ramp.elements[0].color = lin('#f4f6f9'); ramp.color_ramp.elements[1].position = 0.56; ramp.color_ramp.elements[1].color = lin(BLUE_LIGHT)
+    ramp.color_ramp.elements[0].color = lin('#3f86e0'); ramp.color_ramp.elements[1].position = 0.56; ramp.color_ramp.elements[1].color = lin('#efe2c2')
     l.new(noise.outputs['Fac'], ramp.inputs['Fac'])
     l.new(ramp.outputs['Color'], p.inputs['Base Color'])
     _set(p, rough=0.35, coat=0.4)
@@ -398,9 +398,9 @@ def books(m, name='books', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None,
 
 def earbuds(m, name='buds', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None):
     g = group(name, loc, rot, scale, parent)
-    gl = mat_plastic('budwhite', '#f6f7f9', 0.2, 0.6)
+    gl = mat_plastic('budnavy', NAVY, 0.25, 0.6)
     rbox(name + '_case', (0.44, 0.22, 0.34), 0.1, gl, base=True, parent=g)
-    rbox(name + '_seam', (0.445, 0.225, 0.006), 0.003, mat_clay('seam', '#cfd3da'), loc=(0, 0, 0.25), parent=g)
+    rbox(name + '_seam', (0.445, 0.225, 0.006), 0.003, mat_clay('seam', '#152238'), loc=(0, 0, 0.25), parent=g)
     sphere(name + '_led', 0.012, mat_emit('led', '#6fd36f', 2.0) if False else mat_emit('ledb', '#5aa4ff', 3.0), loc=(0, -0.112, 0.16), parent=g)
     for sx in (-1, 1):
         b = group(name + '_b%d' % sx, loc=(sx * 0.42, -0.05, 0.08), rot=(0, sx * 20, sx * 30), parent=g)
@@ -440,9 +440,9 @@ def pampas(m, name='pampas', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=Non
     return g
 
 def van(m, name='van', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None):
-    """A small white delivery van with an eno-blue stripe; front toward +X."""
+    """A small butter-yellow delivery van with an eno-blue stripe; front toward +X."""
     g = group(name, loc, rot, scale, parent)
-    body = mat_plastic('vanwhite', '#f5f6f8', 0.3, 0.7)
+    body = mat_plastic('vanbutter', '#f2dfa6', 0.32, 0.6)
     rbox(name + '_box', (1.25, 0.78, 0.82), 0.1, body, loc=(-0.2, 0, 0.68), parent=g)
     rbox(name + '_cab', (0.55, 0.76, 0.6), 0.12, body, loc=(0.6, 0, 0.56), parent=g)
     rbox(name + '_hood', (0.3, 0.74, 0.3), 0.1, body, loc=(0.78, 0, 0.42), parent=g)
@@ -478,17 +478,17 @@ def keys_ring(m, name='keys', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=No
 
 def house_model(m, name='house', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None):
     g = group(name, loc, rot, scale, parent)
-    rbox(name + '_body', (0.7, 0.6, 0.48), 0.04, m['white'], base=True, parent=g)
+    rbox(name + '_body', (0.7, 0.6, 0.48), 0.04, m['creamy'], base=True, parent=g)
     roof = group(name + '_roof', loc=(0, 0, 0.48), parent=g)
     shape_slab(name + '_rf', [(-0.42, -0.02), (0.42, -0.02), (0.0, 0.36)], 0.7, 0.025, m['blue'], rot=(90, 0, 0), loc=(0, 0.35, 0), parent=roof, base=True)
     rbox(name + '_door', (0.16, 0.02, 0.26), 0.03, m['blued'], loc=(0.12, -0.305, 0.13), parent=g)
     rbox(name + '_win', (0.16, 0.02, 0.14), 0.02, m['warm'], loc=(-0.16, -0.305, 0.28), parent=g)
-    rbox(name + '_chim', (0.1, 0.1, 0.2), 0.02, m['white'], loc=(0.18, 0.1, 0.72), parent=g)
+    rbox(name + '_chim', (0.1, 0.1, 0.2), 0.02, m['creamy'], loc=(0.18, 0.1, 0.72), parent=g)
     return g
 
 def cash_register(m, name='reg', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None):
     g = group(name, loc, rot, scale, parent)
-    w = m['white']
+    w = m['creamy']
     rbox(name + '_base', (1.1, 0.95, 0.36), 0.06, w, base=True, parent=g)
     kp = group(name + '_kp', loc=(0, -0.08, 0.36), rot=(16, 0, 0), parent=g)
     rbox(name + '_kpb', (1.04, 0.62, 0.16), 0.06, w, base=True, parent=kp)
@@ -511,7 +511,7 @@ def cash_register(m, name='reg', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent
 
 def push_button(m, name='btn', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None):
     g = group(name, loc, rot, scale, parent)
-    rrect_slab(name + '_base', 0.9, 0.9, 0.2, 0.24, 0.07, m['white'], parent=g)
+    rrect_slab(name + '_base', 0.9, 0.9, 0.2, 0.24, 0.07, m['creamy'], parent=g)
     cyl(name + '_ring', 0.36, 0.08, m['alu'], loc=(0, 0, 0.18), parent=g, bev=0.03)
     lathe(name + '_cap', [(0, 0.38), (0.15, 0.375), (0.25, 0.35), (0.3, 0.3), (0.31, 0.24), (0.3, 0.2), (0, 0.2)], mat_plastic('btnblue', BLUE, 0.2, 0.9), seg=96, parent=g)
     return g
@@ -558,7 +558,7 @@ def arrow(m, name='arrow', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None,
 
 def stall(m, name='stall', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None):
     g = group(name, loc, rot, scale, parent)
-    rbox(name + '_counter', (1.2, 0.6, 0.55), 0.05, m['white'], base=True, parent=g)
+    rbox(name + '_counter', (1.2, 0.6, 0.55), 0.05, m['wood'], base=True, parent=g)
     rbox(name + '_front', (1.22, 0.02, 0.3), 0.02, m['blue'], loc=(0, -0.31, 0.32), parent=g)
     for sx in (-1, 1):
         cyl(name + '_post%d' % sx, 0.03, 0.75, m['wood'], loc=(sx * 0.55, 0.22, 0.55), parent=g, bev=0.008)
@@ -586,9 +586,10 @@ def lantern_frame(m, name='lframe', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, par
 
 def phone_stand(m, name='pstand', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None, screen=None, tilt=72):
     g = group(name, loc, rot, scale, parent)
-    rrect_slab(name + '_base', 0.62, 0.5, 0.05, 0.1, 0.02, m['white'], parent=g)
-    rbox(name + '_back', (0.42, 0.05, 0.62), 0.02, m['white'], loc=(0, 0.12, 0.33), rot=(-(90 - tilt), 0, 0), parent=g)
-    rbox(name + '_lip', (0.5, 0.08, 0.06), 0.02, m['white'], loc=(0, -0.13, 0.08), parent=g)
+    # Wood, so the stand reads against the tile; the back plate stays below the phone's top edge (it used to poke out above).
+    rrect_slab(name + '_base', 0.62, 0.5, 0.05, 0.1, 0.02, m['wood'], parent=g)
+    rbox(name + '_back', (0.34, 0.05, 0.42), 0.02, m['wood'], loc=(0, 0.1, 0.25), rot=(-(90 - tilt), 0, 0), parent=g)
+    rbox(name + '_lip', (0.5, 0.08, 0.06), 0.02, m['wood'], loc=(0, -0.13, 0.08), parent=g)
     phone(m, name + '_ph', loc=(0, -0.08, 0.06), rot=(tilt, 0, 0), parent=g, screen=screen)
     return g
 
@@ -647,13 +648,13 @@ def coffee_beans(m, name='beans', n=14, spread=0.8, loc=(0, 0, 0), parent=None, 
         sphere(name + '_%d' % i, size, bean, loc=(x, y, z), rot=(random.random() * 360, random.random() * 360, 0), scale=(1.0, 0.72, 0.55), parent=g, seg=24)
     return g
 
-def cyclorama(m, name='cyc', color='#e8ecf1', z=0.0, size=60):
-    """A seamless backdrop: a floor curving up into a back wall (the product-photo look)."""
+def cyclorama(m, name='cyc', color='#e8ecf1', z=0.0, size=60, R=6.0):
+    """A seamless backdrop: a floor curving up into a back wall (the product-photo look). A large R hides the bend: a small one
+    showed in the stills as a horizon line."""
     bm = bmesh.new()
-    R = 6.0
     pts = [(-size, 0.0), (8.0, 0.0)]
-    for i in range(1, 13):
-        a = radians(90 * i / 12)
+    for i in range(1, 25):
+        a = radians(90 * i / 24)
         pts.append((8.0 + R * sin(a), R - R * cos(a)))
     pts.append((8.0 + R, 40.0))
     rows = []
@@ -675,15 +676,37 @@ def ao_dai_hanger(m, name='aodai', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, pare
     body = [(0.0, 2.62), (0.11, 2.6), (0.2, 2.52), (0.46, 2.42), (0.86, 1.98), (0.98, 1.66), (0.86, 1.6), (0.56, 2.0), (0.34, 1.98),
             (0.3, 1.62), (0.28, 1.34), (0.33, 1.2), (0.36, 0.4), (0.3, 0.0)]
     pts = body + [(-x, y) for (x, y) in reversed(body)]
-    shape_slab(name + '_dress', pts, 0.06, 0.03, silk, rot=(90, 0, 0), loc=(0, 0.0, 0.0), parent=g, base=False)
+    # Puffy like the rest of the clay set (a thin slab read as a paper cut-out): 0.15 thick, rims rounded 0.065.
+    shape_slab(name + '_dress', pts, 0.15, 0.065, silk, rot=(90, 0, 0), loc=(0, 0.0, 0.0), parent=g, base=False, bseg=8)
     # the side slit: white trousers showing below the waist
     for sx in (-1, 1):
         shape_slab(name + '_pant%d' % sx, [(sx * 0.03, 1.18), (sx * 0.32, 1.18), (sx * 0.36, -0.35), (sx * 0.06, -0.35)] if sx > 0 else [(sx * 0.06, -0.35), (sx * 0.36, -0.35), (sx * 0.32, 1.18), (sx * 0.03, 1.18)],
-                   0.05, 0.02, m['white'], rot=(90, 0, 0), loc=(0, 0.04, 0.0), parent=g, base=False)
-    torus(name + '_collar', 0.1, 0.03, silk, loc=(0, -0.02, 2.6), rot=(90, 0, 0), parent=g)
+                   0.09, 0.035, m['creamy'], rot=(90, 0, 0), loc=(0, 0.07, 0.0), parent=g, base=False)
+    torus(name + '_collar', 0.1, 0.035, silk, loc=(0, -0.06, 2.6), rot=(90, 0, 0), parent=g)
     for k in range(4):
-        sphere(name + '_btn%d' % k, 0.022, m['white'], loc=(0.12 + k * 0.05, -0.04, 2.5 - k * 0.07), parent=g)
+        sphere(name + '_btn%d' % k, 0.024, m['white'], loc=(0.12 + k * 0.05, -0.085, 2.5 - k * 0.07), parent=g)
     # hanger
     tube(name + '_hgr', [(-0.62, 0.0, 2.45), (0.0, 0.0, 2.72), (0.62, 0.0, 2.45)], 0.03, m['wood'], parent=g, smooth_path=False)
     tube(name + '_hook', [(0.0, 0.0, 2.72), (0.0, 0.0, 2.9), (0.07, 0.0, 2.98), (0.12, 0.0, 2.92)], 0.012, m['steel'], parent=g)
+    return g
+
+
+PODIUM_TOP = 0.335
+
+def podium(m, name='podium', r=1.2, loc=(0, 0, 0), parent=None):
+    """A round display plinth in the plaza tiles' layers (wood foot, the blue line, a tinted top): the carousel stills stand
+    their main object on it, centred, the way a product shot does. Its top is PODIUM_TOP above loc."""
+    g = group(name, loc=loc, parent=parent)
+    cyl(name + '_wood', r * 0.97, 0.12, m['wood'], parent=g, bev=0.03, seg=128)
+    cyl(name + '_line', r * 0.99, 0.03, m['blue'], loc=(0, 0, 0.11), parent=g, bev=0.01, seg=128)
+    cyl(name + '_top', r, 0.2, m['tiletop'], loc=(0, 0, 0.135), parent=g, bev=0.06, seg=128)
+    return g
+
+def garment_rail(m, name='rail', W=2.0, H=3.45, loc=(0, 0, 0), rot=(0, 0, 0), parent=None):
+    """A wooden clothes rail: two posts on feet and a steel bar at height H."""
+    g = group(name, loc, rot, 1.0, parent)
+    for sx in (-1, 1):
+        cyl(name + '_post%d' % sx, 0.04, H, m['wood'], loc=(sx * W / 2, 0, 0.05), parent=g, bev=0.012, seg=32)
+        rbox(name + '_foot%d' % sx, (0.1, 0.8, 0.07), 0.025, m['wood'], loc=(sx * W / 2, 0, 0.035), parent=g)
+    cyl(name + '_bar', 0.032, W + 0.12, m['steel'], loc=(-(W + 0.12) / 2, 0, H), rot=(0, 90, 0), parent=g, bev=0.012, seg=32)
     return g

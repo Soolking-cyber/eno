@@ -35,15 +35,6 @@
   ],
   "trim": false
  },
- "pz-tile-on": {
-  "w": 640,
-  "h": 600,
-  "widths": [
-   320,
-   640
-  ],
-  "trim": false
- },
  "pz-cafe": {
   "w": 640,
   "h": 600,
@@ -117,32 +108,35 @@
   "trim": false
  },
  "price-pay": {
-  "w": 743,
-  "h": 410,
+  "w": 900,
+  "h": 860,
   "widths": [
    440,
    880
-  ]
+  ],
+  "trim": false
  },
  "price-steps": {
-  "w": 675,
-  "h": 509,
+  "w": 900,
+  "h": 860,
   "widths": [
    440,
    880
-  ]
+  ],
+  "trim": false
  },
  "price-yours": {
-  "w": 787,
-  "h": 666,
+  "w": 900,
+  "h": 860,
   "widths": [
    440,
    880
-  ]
+  ],
+  "trim": false
  },
  "mission-shop": {
-  "w": 956,
-  "h": 989,
+  "w": 955,
+  "h": 988,
   "widths": [
    640,
    1280
@@ -182,52 +176,58 @@
   "trim": false
  },
  "api-search": {
-  "w": 793,
-  "h": 533,
+  "w": 900,
+  "h": 860,
   "widths": [
    480,
    960
-  ]
+  ],
+  "trim": false
  },
  "api-listing": {
-  "w": 750,
-  "h": 507,
+  "w": 900,
+  "h": 860,
   "widths": [
    480,
    960
-  ]
+  ],
+  "trim": false
  },
  "api-contact": {
-  "w": 750,
-  "h": 582,
+  "w": 900,
+  "h": 860,
   "widths": [
    480,
    960
-  ]
+  ],
+  "trim": false
  },
  "api-offer": {
-  "w": 706,
-  "h": 528,
+  "w": 900,
+  "h": 860,
   "widths": [
    480,
    960
-  ]
+  ],
+  "trim": false
  },
  "api-sell": {
-  "w": 786,
-  "h": 632,
+  "w": 900,
+  "h": 860,
   "widths": [
    480,
    960
-  ]
+  ],
+  "trim": false
  },
  "api-webhook": {
-  "w": 651,
-  "h": 407,
+  "w": 900,
+  "h": 860,
   "widths": [
    480,
    960
-  ]
+  ],
+  "trim": false
  },
  "buy-coffee": {
   "w": 2000,

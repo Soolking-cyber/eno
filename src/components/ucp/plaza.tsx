@@ -56,15 +56,11 @@ export function Plaza() {
   const [on, setOn] = useState(0)
   const a = asks[on]
   const tiles = Object.keys(PLACES).sort((x, y) => BOXES.box(x).depth - BOXES.box(y).depth)
-  const lit = BOXES.box(a.tile)
   return (
     <div>
       <div className="relative px-4 pt-6 pb-2 sm:px-8">
         <div className="ucp-dots absolute inset-0" aria-hidden />
         <div className="ucp-plaza mx-auto max-w-176" style={{ aspectRatio: BOXES.ratio }}>
-          <div className="ucp-tile-glow" data-on="" style={{ left: lit.left, top: lit.top, width: lit.width, zIndex: lit.depth + 10 }} aria-hidden>
-            <Render name="pz-tile-on" cssWidth="(min-width: 1024px) 200px, 34vw" />
-          </div>
           {tiles.map((name) => {
             const b = BOXES.box(name)
             const i = asks.findIndex((x) => x.tile === name)

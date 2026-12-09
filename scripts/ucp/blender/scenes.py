@@ -113,10 +113,6 @@ def pz_shop_bubble():
     bubble(m, 'bub', loc=(-0.95, -0.2, T0 + 2.2), rot=(0, 0, 45), scale=0.75)
 
 @job
-def pz_tile_on():
-    pz_base(on=True)
-
-@job
 def pz_cafe():
     m = pz_base()
     low_table(m, 'tbl', loc=(0.1, 0.16, T0), rot=(0, 0, 45), scale=1.15)
@@ -174,7 +170,12 @@ def pz_rent():
     rent_sign(m, 'sg', loc=(-0.55, -0.62, T0), rot=(0, 0, 45), scale=1.1)
 
 # ---------- pricing / api: one object group on a tile, trimmed ----------
-def tile_scene(w=900, h=860, scale=4.6, target=(0, 0, 1.25), on=False):
+# ⛔ ONE FRAME FOR EVERY TILE PICTURE (owner 12-09: "alignment issues … symmetrical"): pricing and API tiles are NOT trimmed and
+# all share this canvas, camera and target, so the tile is the same size in the same place in each and the text under a row of
+# them lines up. Keep everything on a tile within the frame rather than moving the camera for one scene.
+TILE_TARGET = (0, 0, 1.3)
+
+def tile_scene(w=900, h=860, scale=4.6, target=TILE_TARGET, on=False):
     m = M()
     world('#eef2f8', 0.5)
     studio(0.8, (0, 0, 0.8))
@@ -202,34 +203,32 @@ def price_steps():
 
 @job
 def price_yours():
-    m = tile_scene(target=(0, 0, 1.45))
+    m = tile_scene()
     shophouse(m, 'shop', loc=(0.0, 0.1, T0), H=2.0, W=1.0, D=1.1, heart=True)
     parcel(m, 'pc', size=(0.34, 0.3, 0.26), loc=(-0.6, -0.62, T0), rot=(0, 0, 14))
 
 @job
 def api_search():
-    m = tile_scene(target=(0, 0, 1.35))
-    lantern(m, 'ln', loc=(-0.5, 0.45, T0 + 0.24), scale=0.62, string=0)
-    cyl('lnstand', 0.11, 0.2, m['wood_dark'], loc=(-0.5, 0.45, T0), bev=0.03)
+    m = tile_scene()
     phin_cup(m, 'ph', loc=(0.55, 0.3, T0), scale=0.7)
     coffee_bag(m, 'bag', loc=(-0.05, -0.55, T0), rot=(0, 0, 40), scale=0.75)
     magnifier(m, 'mg', loc=(0.25, -0.35, T0 + 1.45), rot=(-14, 0, 45), scale=1.35)
 
 @job
 def api_listing():
-    m = tile_scene(target=(0, 0, 1.35))
+    m = tile_scene()
     phone_stand(m, 'st', loc=(-0.25, 0.3, T0), rot=(0, 0, 45), scale=1.9, screen=MOBILE)
     price_tag(m, 'tg', loc=(0.45, -0.45, T0 + 0.95), rot=(0, -14, 45), scale=1.25, mat=m['blue'], label_mat=m['white'])
 
 @job
 def api_contact():
-    m = tile_scene(target=(0, 0, 1.4))
+    m = tile_scene()
     bubble(m, 'b1', loc=(-0.3, 0.35, T0 + 1.45), rot=(0, 0, 45), scale=0.95)
-    bubble(m, 'b2', loc=(0.4, -0.4, T0 + 0.7), rot=(0, 0, 45), scale=0.8, mat=m['awnl'], dot_mat=m['blue'], tail='right')
+    bubble(m, 'b2', loc=(0.4, -0.4, T0 + 0.7), rot=(0, 0, 45), scale=0.8, mat=m['navy'], dot_mat=m['white'], tail='right')
 
 @job
 def api_offer():
-    m = tile_scene(target=(0, 0, 1.35))
+    m = tile_scene()
     price_tag(m, 'tg', loc=(-0.35, 0.3, T0 + 1.15), rot=(0, -12, 45), scale=1.2, mat=m['blue'], label_mat=m['white'])
     arrow(m, 'ar', loc=(0.55, -0.05, T0 + 1.0), rot=(0, 0, 45), scale=1.2)
     for i in range(5):
@@ -239,14 +238,14 @@ def api_offer():
 
 @job
 def api_sell():
-    m = tile_scene(target=(0, 0, 1.45))
+    m = tile_scene()
     stall(m, 'st', loc=(0.0, 0.2, T0), rot=(0, 0, 45), scale=1.1)
     parcel(m, 'pc', size=(0.46, 0.38, 0.38), loc=(-0.05, -0.15, T0 + 1.95), rot=(10, -8, 30))
     arrow(m, 'ar', loc=(0.62, -0.5, T0 + 1.05), rot=(0, 0, 45), scale=0.95, down=False)
 
 @job
 def api_webhook():
-    m = tile_scene(target=(0, 0, 1.3))
+    m = tile_scene()
     bell(m, 'bl', loc=(-0.3, 0.3, T0), scale=1.55)
     parcel(m, 'pc', size=(0.62, 0.52, 0.44), loc=(0.5, -0.5, T0), rot=(0, 0, 30))
 
@@ -296,60 +295,69 @@ def mission_b3():
     small_bubble(mk)
 
 # ---------- "what people ask for": opaque product photos on a pale seamless backdrop ----------
-def buy_scene(target=(0, 0, 1.6)):
+def buy_scene(target=(0, 0, 1.1)):
+    """A product still (owner 12-09: "professionally center … like a 100k agency"): the main object CENTRED on a podium, the
+    supporting objects grounded on the floor either side, all inside the middle of the frame (x within ±2.7 at lens 68, where
+    the frame edge is ±3.4). Transparent, with soft contact shadows: the carousel card's own tint is the backdrop, so there is
+    no floor-to-wall line and the stills match the page."""
     m = M()
-    world('#f1f4f8', 0.9)
-    cyclorama(m, z=0.0, color='#eef1f5')
-    studio(1.8, target)
-    persp_camera((0, -11, 2.2), target, lens=50)
-    finish(2000, 1000, transparent=False, exposure=0.05)
+    world('#eef3fa', 0.75)
+    shadow_catcher()
+    studio(1.6, target)
+    persp_camera((0, -12.5, 3.2), target, lens=68)
+    finish(2000, 1000, exposure=0.15, look='AgX - Punchy')
     return m
 
 @job
 def buy_coffee():
     m = buy_scene()
-    coffee_bag(m, 'bag', loc=(-1.7, 0.6, 0.5), rot=(6, 10, -14), scale=2.0)
-    phin_cup(m, 'pc', loc=(1.0, 0.0, 0.55), rot=(8, -6, 16), scale=1.7)
-    coffee_beans(m, 'beans', n=24, spread=2.8, loc=(-0.2, -0.9, 1.9), size=0.08)
-    coffee_bag(m, 'bag2', loc=(3.0, 1.8, 0.75), rot=(-6, -12, 22), scale=1.45, label='ARABICA')
+    podium(m, 'pd', r=1.1, loc=(0, 0.2, 0))
+    phin_cup(m, 'pc', loc=(0, 0.2, PODIUM_TOP), rot=(0, 0, 18), scale=1.55)
+    coffee_bag(m, 'bag', loc=(-2.25, 0.55, 0), rot=(0, 0, 24), scale=1.5)
+    coffee_bag(m, 'bag2', loc=(2.25, 0.6, 0), rot=(0, 0, -24), scale=1.3, label='ARABICA')
 
 @job
 def buy_crafts():
     m = buy_scene()
-    vase(m, 'vs', loc=(-1.3, 0.6, 0.4), rot=(6, 8, 0), scale=1.45)
-    lantern(m, 'ln', loc=(1.15, 0.0, 1.25), rot=(4, 10, 0), scale=1.35, string=0)
-    lacquer_box(m, 'lq', loc=(3.0, 0.4, 0.7), rot=(16, -10, 24), scale=1.6)
-    hat(m, 'hat', loc=(-3.4, 1.4, 1.7), rot=(14, -26, 8), scale=1.15)
+    podium(m, 'pd', r=1.0, loc=(0, 0.2, 0))
+    vase(m, 'vs', loc=(0, 0.2, PODIUM_TOP), rot=(0, 0, 10), scale=1.2)
+    cyl('lnstand', 0.17, 0.36, m['wood_dark'], loc=(2.2, 0.55, 0), bev=0.04)
+    lantern(m, 'ln', loc=(2.2, 0.55, 0.36), rot=(0, 0, 10), scale=1.05, string=0)
+    lacquer_box(m, 'lq', loc=(-2.1, 0.25, 0), rot=(0, 0, 22), scale=1.55)
 
 @job
 def buy_moto():
     m = buy_scene()
-    scooter(m, 'sc', loc=(-0.7, 0.6, 0.45), rot=(4, -6, -28), scale=1.7)
-    helmet(m, 'hm', loc=(2.6, -0.4, 1.35), rot=(22, -18, -30), scale=1.3)
+    podium(m, 'pd', r=1.95, loc=(-0.35, 0.5, 0))
+    scooter(m, 'sc', loc=(-0.35, 0.5, PODIUM_TOP), rot=(0, 0, -30), scale=1.35)
+    helmet(m, 'hm', loc=(2.2, -1.0, 0), rot=(0, 0, -36), scale=0.9)
 
 @job
 def buy_phones():
     m = buy_scene()
-    phone(m, 'p1', loc=(-0.8, 0.4, 1.25), rot=(72, 12, -18), scale=2.3, screen=MOBILE)
-    phone(m, 'p2', loc=(1.3, 1.0, 1.05), rot=(78, -16, 20), scale=2.2)
-    earbuds(m, 'eb', loc=(3.0, -0.5, 0.8), rot=(14, 10, -24), scale=1.5)
-    laptop(m, 'lt', loc=(-3.4, 1.8, 0.55), rot=(10, 0, 26), scale=1.4, screen=DESK)
+    podium(m, 'pd', r=1.05, loc=(0, 0.2, 0))
+    phone_stand(m, 'st', loc=(0, 0.25, PODIUM_TOP), rot=(0, 0, 0), scale=2.5, screen=MOBILE)
+    laptop(m, 'lt', loc=(-2.25, 0.8, 0), rot=(0, 0, 24), scale=1.0, screen=DESK)
+    earbuds(m, 'eb', loc=(2.2, -0.1, 0), rot=(0, 0, -22), scale=1.2)
 
 @job
 def buy_home():
     m = buy_scene()
-    house_model(m, 'hs', loc=(-1.2, 0.6, 0.55), rot=(8, 6, -16), scale=2.2)
-    keys_ring(m, 'ky', loc=(0.9, -0.7, 1.75), rot=(58, 8, 18), scale=1.8)
-    floor_lamp(m, 'lp', loc=(3.4, 1.8, 0.0), scale=1.6)
-    pampas(m, 'pm', loc=(-3.5, 1.4, 0.0), scale=1.5)
+    podium(m, 'pd', r=1.1, loc=(0, 0.2, 0))
+    house_model(m, 'hs', loc=(0, 0.2, PODIUM_TOP), rot=(0, 0, -18), scale=1.95)
+    keys_ring(m, 'ky', loc=(1.45, -1.15, 0.03), rot=(0, 0, 28), scale=1.5)
+    floor_lamp(m, 'lp', loc=(2.45, 1.2, 0), scale=1.45)
+    pampas(m, 'pm', loc=(-2.35, 0.8, 0), scale=1.5)
 
 @job
 def buy_fashion():
     m = buy_scene()
-    ao_dai_hanger(m, 'ad', loc=(-0.7, 0.6, 0.25), rot=(4, 6, -10), scale=1.05)
-    hat(m, 'hat', loc=(1.15, 0.8, 1.65), rot=(14, 22, -8), scale=1.15)
-    sandal(m, 's1', loc=(2.45, -0.6, 0.5), rot=(30, 10, -30), scale=1.3)
-    sandal(m, 's2', loc=(2.95, -0.2, 0.75), rot=(36, -6, -14), scale=1.3)
+    RH, S = 2.45, 0.72
+    garment_rail(m, 'rail', W=1.9, H=RH, loc=(0, 0.6, 0))
+    ao_dai_hanger(m, 'ad', loc=(0, 0.6, RH - 2.92 * S), rot=(0, 0, 0), scale=S)
+    hat(m, 'hat', loc=(-2.1, 0.5, 0.7 * 0.92), rot=(46, 0, 30), scale=0.92)
+    sandal(m, 's1', loc=(1.6, -0.95, 0), rot=(0, 0, -22), scale=1.2)
+    sandal(m, 's2', loc=(2.15, -0.7, 0), rot=(0, 0, -8), scale=1.2)
 
 @job
 def hero_phone():

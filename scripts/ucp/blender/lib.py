@@ -20,6 +20,9 @@ def lin(h, a=1.0):
 
 BLUE, BLUE_DARK, BLUE_LIGHT = '#0060df', '#004bb0', '#8fbfe8'
 WHITE, OFFWHITE, RED, YELLOW = '#f3f4f6', '#e9ebef', '#da251d', '#ffcd00'
+# Quiet accents (owner 12-09: "some coloring but subtle … not a grey mess"): every object that used to be white on the white
+# tile now carries one of these, and the tile top is a cool tint, so a pale object never sits on a ground of its own colour.
+TILE, OCHRE, SAND, CREAM, NAVY, SPACE = '#dfe7f2', '#ebc46e', '#ead9b9', '#f3ead8', '#22345a', '#7c8794'
 
 # ---------- scene ----------
 def reset():
@@ -87,13 +90,16 @@ def look_at(o, target):
     o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
 
 def studio(scale=1.0, target=(0, 0, 0.6), warm=True, key=1.0):
-    """Soft clay studio: a big warm key from the top-left front, a cool fill, a top soft box and a faint back rim."""
+    """Product-shot rig. The key is large and HIGH (front-left, 60° up), so shadows fall short and soft under each object
+    instead of streaking across the canvas (the grey smear on the page); a cool fill from the right; an overhead soft box; and a
+    stronger rim from behind that draws a bright edge round pale objects so they lift off a pale ground."""
     t = Vector(target)
     k = scale
-    area_light('key', t + Vector((-5, -6, 9)) * k, t, 7 * k, 1100 * k * k * key, (1.0, 0.955, 0.9) if warm else (1, 1, 1))
-    area_light('fill', t + Vector((8, -3, 4)) * k, t, 8 * k, 380 * k * k * key, (0.92, 0.95, 1.0))
-    area_light('top', t + Vector((0, 0, 11)) * k, t, 10 * k, 520 * k * k * key, (1, 1, 1), 'SQUARE')
-    area_light('rim', t + Vector((3, 9, 5)) * k, t, 6 * k, 260 * k * k * key, (0.95, 0.97, 1.0))
+    area_light('key', t + Vector((-3.6, -5.2, 11.5)) * k, t, 9 * k, 1250 * k * k * key, (1.0, 0.96, 0.91) if warm else (1, 1, 1))
+    area_light('top', t + Vector((0, 0.5, 12)) * k, t, 10 * k, 430 * k * k * key, (1, 1, 1), 'SQUARE')
+    # Fill and rim light the objects but cast no shadow: the rim, from behind, threw a grey smear toward the viewer.
+    area_light('fill', t + Vector((8, -4, 5)) * k, t, 9 * k, 330 * k * k * key, (0.9, 0.94, 1.0)).data.use_shadow = False
+    area_light('rim', t + Vector((2.5, 9, 6.5)) * k, t, 5 * k, 560 * k * k * key, (0.93, 0.96, 1.0)).data.use_shadow = False
 
 def shadow_catcher(size=60, z=0.0):
     bpy.ops.mesh.primitive_plane_add(size=size, location=(0, 0, z))
@@ -712,4 +718,10 @@ def M():
         'note': mat_clay('note', '#9cc6ea', rough=0.5, sheen=0.1),
         'black': mat_clay('black', '#15171b', rough=0.25, coat=0.5),
         'awnl': mat_clay('awnl', '#cfe3f5', rough=0.5),
+        'tiletop': mat_clay('tiletop', TILE, rough=0.62, sheen=0.1),
+        'ochre': mat_clay('ochre', OCHRE, rough=0.62, sheen=0.1),
+        'sand': mat_clay('sand', SAND, rough=0.55),
+        'creamy': mat_clay('creamy', CREAM, rough=0.55, sheen=0.15),
+        'navy': mat_clay('navy', NAVY, rough=0.38, coat=0.25),
+        'space': mat_metal('space', SPACE, 0.34),
     }

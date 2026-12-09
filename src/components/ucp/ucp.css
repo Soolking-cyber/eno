@@ -178,6 +178,18 @@
 @keyframes ucp-ring { from { opacity: 0.6; transform: scale(1); } to { opacity: 0; transform: scale(1.14, 1.45); } }
 
 /* ── Cards, panels, the dotted ground under 3D ──────────────────────────────────────────── */
+/* The hero's ask bar (ora.ai's single field): one roomy pill, the CTA inside it, a brand ring when typing. */
+.ucp-ask {
+  position: relative;
+  border-radius: 1.25rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-line-strong);
+  box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--color-brand) 35%, transparent), 0 2px 6px color-mix(in oklab, var(--color-ink) 6%, transparent);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.ucp-ask:focus-within { border-color: var(--color-brand); box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-brand) 16%, transparent), 0 18px 40px -18px color-mix(in oklab, var(--color-brand) 35%, transparent); }
+.ucp-stat { font-variant-numeric: tabular-nums; }
+
 .ucp-card { background: var(--color-tint); border: 1px solid var(--u-rule); border-radius: 1.25rem; }
 .ucp-door { position: relative; overflow: hidden; transition: border-color 0.2s ease; }
 .ucp-door::after {
@@ -262,8 +274,6 @@
 .ucp-tile img { display: block; width: 100%; height: auto; pointer-events: none; }
 .ucp-tile[data-on] { transform: translateY(-4.5%); filter: drop-shadow(0 18px 22px color-mix(in oklab, var(--color-cta-dark) 22%, transparent)); }
 .ucp-tile-hit { position: absolute; pointer-events: auto; cursor: pointer; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.ucp-tile-glow { position: absolute; opacity: 0; transition: opacity 0.45s ease; pointer-events: none; }
-.ucp-tile-glow[data-on] { opacity: 1; }
 /* The shophouse's chat bubble drops onto it as the plaza scrolls in (scroll-linked; still where view timelines are missing). */
 @supports (animation-timeline: view()) {
   .ucp-drop { animation: ucp-drop linear both; animation-timeline: view(); animation-range: entry 30% cover 45%; }
