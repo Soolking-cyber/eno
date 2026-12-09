@@ -6,9 +6,8 @@ TILE_TOP = 0.42
 
 def tile(m, name='tile', size=2.0, parent=None, on=False, loc=(0, 0, 0)):
     g = group(name, loc=loc, parent=parent)
-    rrect_slab(name + '_wood', size * 0.97, size * 0.97, 0.16, 0.42, 0.05, m['wood'], parent=g)
-    line_m = mat_emit('glowline', '#4d9bff', 6.0, '#0060df') if on else m['blue']
-    rrect_slab(name + '_line', size * 0.995, size * 0.995, 0.04, 0.44, 0.014, line_m, loc=(0, 0, 0.15), parent=g)
+    # v3: two clean layers — a light brand-tint top on an eno-blue foot (the striped wood foot read as cheap at icon size).
+    rrect_slab(name + '_base', size * 0.965, size * 0.965, 0.22, 0.42, 0.06, m['blue'], parent=g, bseg=6)
     rrect_slab(name + '_top', size, size, 0.25, 0.45, 0.1, m['tiletop'], loc=(0, 0, 0.175), parent=g, bseg=8)
     if on:
         pts = rr_pts(size - 0.16, size - 0.16, 0.38, 12)
@@ -183,24 +182,27 @@ def scooter(m, name='scooter', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=N
     """Front toward +X."""
     g = group(name, loc, rot, scale, parent)
     bm_ = body or mat_plastic('scooterblue', BLUE, 0.25, 0.8)
-    for x, nm in ((0.78, 'f'), (-0.66, 'r')):
-        torus(name + '_tire' + nm, 0.22, 0.085, m['rubber'], loc=(x, 0, 0.3), rot=(90, 0, 0), parent=g)
-        cyl(name + '_hub' + nm, 0.15, 0.13, m['white'], loc=(x, 0.065, 0.3), rot=(90, 0, 0), parent=g, bev=0.03)
-    sphere(name + '_rear', 0.5, bm_, loc=(-0.48, 0, 0.62), scale=(1.18, 0.62, 0.62), parent=g)
-    rbox(name + '_floor', (0.82, 0.42, 0.08), 0.03, bm_, loc=(0.12, 0, 0.36), parent=g)
-    rbox(name + '_mat', (0.66, 0.34, 0.012), 0.005, m['rubber'], loc=(0.12, 0, 0.405), parent=g)
-    rbox(name + '_shield', (0.14, 0.54, 0.86), 0.06, bm_, loc=(0.55, 0, 0.78), rot=(0, -14, 0), parent=g)
-    sphere(name + '_fender', 0.3, bm_, loc=(0.79, 0, 0.56), scale=(1.05, 0.62, 0.5), parent=g)
-    rbox(name + '_col', (0.08, 0.08, 0.36), 0.03, m['white'], loc=(0.66, 0, 1.18), rot=(0, -14, 0), parent=g)
-    rbox(name + '_head', (0.26, 0.5, 0.13), 0.05, bm_, loc=(0.7, 0, 1.36), parent=g)
-    cyl(name + '_lamp', 0.085, 0.05, m['steel'], loc=(0.83, 0, 1.36), rot=(0, 90, 0), parent=g, bev=0.015)
-    sphere(name + '_lens', 0.07, mat_emit('lampglow', '#fff6e0', 1.5), loc=(0.875, 0, 1.36), scale=(0.45, 1, 1), parent=g)
+    # v3: a chunky toy Vespa. The rear cowl is one wide, heavily rounded body that covers the top of the rear wheel (it was an
+    # egg floating over it), the leg shield is wide, and the steering column is body-coloured and thick (a thin white stick read
+    # as broken). Fat little wheels; nothing thinner than a mirror stem.
+    for x, nm in ((0.8, 'f'), (-0.66, 'r')):
+        torus(name + '_tire' + nm, 0.2, 0.1, m['rubber'], loc=(x, 0, 0.3), rot=(90, 0, 0), parent=g)
+        cyl(name + '_hub' + nm, 0.13, 0.15, m['white'], loc=(x, 0.075, 0.3), rot=(90, 0, 0), parent=g, bev=0.035)
+    rbox(name + '_rear', (1.0, 0.58, 0.52), 0.24, bm_, loc=(-0.45, 0, 0.63), parent=g, segs=8)
+    rbox(name + '_floor', (0.74, 0.46, 0.1), 0.045, bm_, loc=(0.13, 0, 0.38), parent=g)
+    rbox(name + '_mat', (0.6, 0.36, 0.012), 0.005, m['rubber'], loc=(0.12, 0, 0.435), parent=g)
+    rbox(name + '_shield', (0.18, 0.62, 0.92), 0.08, bm_, loc=(0.57, 0, 0.82), rot=(0, -12, 0), parent=g, segs=8)
+    sphere(name + '_fender', 0.31, bm_, loc=(0.81, 0, 0.55), scale=(1.05, 0.66, 0.5), parent=g)
+    rbox(name + '_col', (0.15, 0.17, 0.4), 0.065, bm_, loc=(0.68, 0, 1.25), rot=(0, -12, 0), parent=g)
+    rbox(name + '_head', (0.32, 0.64, 0.17), 0.075, bm_, loc=(0.71, 0, 1.46), parent=g, segs=8)
+    cyl(name + '_lamp', 0.1, 0.06, m['steel'], loc=(0.86, 0, 1.46), rot=(0, 90, 0), parent=g, bev=0.02)
+    sphere(name + '_lens', 0.08, mat_emit('lampglow', '#fff6e0', 1.5), loc=(0.915, 0, 1.46), scale=(0.45, 1, 1), parent=g)
     for sy in (-1, 1):
-        cyl(name + '_grip', 0.035, 0.16, m['rubber'], loc=(0.66, sy * 0.25, 1.36), rot=(90, 0, 0), parent=g, base=True if sy < 0 else True)
-        tube(name + '_mstem', [(0.68, sy * 0.2, 1.42), (0.64, sy * 0.28, 1.6)], 0.012, m['steel'], parent=g)
-        sphere(name + '_mir', 0.07, m['steel'], loc=(0.64, sy * 0.3, 1.63), scale=(0.5, 1.0, 0.8), parent=g)
-    rbox(name + '_seat', (0.78, 0.36, 0.13), 0.06, m['dark'], loc=(-0.38, 0, 0.97), parent=g)
-    rbox(name + '_tail', (0.06, 0.16, 0.06), 0.02, m['white'], loc=(-1.04, 0, 0.7), parent=g)
+        cyl(name + '_grip%d' % sy, 0.045, 0.14, m['rubber'], loc=(0.7, sy * 0.38, 1.46), rot=(90, 0, 0), parent=g, bev=0.015)
+        tube(name + '_mstem%d' % sy, [(0.7, sy * 0.24, 1.53), (0.66, sy * 0.3, 1.66)], 0.018, m['steel'], parent=g)
+        cyl(name + '_mir%d' % sy, 0.075, 0.03, m['steel'], loc=(0.66, sy * 0.31, 1.7), rot=(0, 90, 0), parent=g, bev=0.012)
+    rbox(name + '_seat', (0.72, 0.44, 0.15), 0.07, m['dark'], loc=(-0.4, 0, 0.95), parent=g, segs=8)
+    rbox(name + '_tail', (0.07, 0.2, 0.08), 0.03, m['red'], loc=(-0.96, 0, 0.72), parent=g)
     return g
 
 def shophouse(m, name='shop', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None, flag=True, heart=False, tank=True, W=1.05, D=1.15, H=2.2):
@@ -571,15 +573,17 @@ def stall(m, name='stall', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None)
         cyl(name + '_sc%d' % i, sw / 2, 0.035, mt, loc=(-0.65 + sw * (i + 0.5), -0.7, -0.0175), parent=aw, bev=0.01, seg=48)
     return g
 
-def lantern_frame(m, name='lframe', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None, H=1.45, W=1.55):
-    """Hội An: three red lanterns on a wooden frame."""
+def lantern_frame(m, name='lframe', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None, H=1.35, W=1.55):
+    """Hội An: three red lanterns under a wooden arch (v3: the square frame read as a gallows)."""
     g = group(name, loc, rot, scale, parent)
+    A = 0.32  # how far the arch rises above the post tops
     for sx in (-1, 1):
-        rbox(name + '_post%d' % sx, (0.08, 0.08, H), 0.02, m['wood_dark'], loc=(sx * W / 2, 0, H / 2), parent=g)
-        rbox(name + '_foot%d' % sx, (0.14, 0.3, 0.05), 0.02, m['wood_dark'], loc=(sx * W / 2, 0, 0.025), parent=g)
-    rbox(name + '_beam', (W + 0.2, 0.09, 0.09), 0.025, m['wood_dark'], loc=(0, 0, H), parent=g)
-    for i, (x, drop, s) in enumerate(((-0.47, 0.32, 0.46), (0.02, 0.16, 0.54), (0.49, 0.38, 0.44))):
-        top = H - 0.045
+        cyl(name + '_post%d' % sx, 0.06, H, m['wood_dark'], loc=(sx * W / 2, 0, 0.06), parent=g, bev=0.025, seg=32)
+        cyl(name + '_foot%d' % sx, 0.15, 0.07, m['wood_dark'], loc=(sx * W / 2, 0, 0), parent=g, bev=0.025, seg=48)
+    arch = [(x, 0, H + A * (1 - (2 * x / W) ** 2)) for x in [(-W / 2) + W * i / 24 for i in range(25)]]
+    tube(name + '_arch', arch, 0.055, m['wood_dark'], parent=g)
+    for i, (x, drop, s) in enumerate(((-0.42, 0.18, 0.5), (0.0, 0.1, 0.6), (0.42, 0.22, 0.48))):
+        top = H + A * (1 - (2 * x / W) ** 2) - 0.05
         z = top - drop - 1.18 * s
         lantern(m, name + '_l%d' % i, loc=(x, 0, z), scale=s, string=drop / s)
     return g
@@ -694,11 +698,10 @@ def ao_dai_hanger(m, name='aodai', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, pare
 PODIUM_TOP = 0.335
 
 def podium(m, name='podium', r=1.2, loc=(0, 0, 0), parent=None):
-    """A round display plinth in the plaza tiles' layers (wood foot, the blue line, a tinted top): the carousel stills stand
+    """A round display plinth in the plaza tiles' layers (an eno-blue foot, a tinted top): the carousel stills stand
     their main object on it, centred, the way a product shot does. Its top is PODIUM_TOP above loc."""
     g = group(name, loc=loc, parent=parent)
-    cyl(name + '_wood', r * 0.97, 0.12, m['wood'], parent=g, bev=0.03, seg=128)
-    cyl(name + '_line', r * 0.99, 0.03, m['blue'], loc=(0, 0, 0.11), parent=g, bev=0.01, seg=128)
+    cyl(name + '_base', r * 0.965, 0.16, m['blue'], parent=g, bev=0.04, seg=128)
     cyl(name + '_top', r, 0.2, m['tiletop'], loc=(0, 0, 0.135), parent=g, bev=0.06, seg=128)
     return g
 

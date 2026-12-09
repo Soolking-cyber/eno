@@ -115,7 +115,7 @@ export default async function UcpPage({ params }: Params) {
     },
   ]
 
-  const nav: [string, string][] = [['#products', tr('Product', 'Sản phẩm')], ['#businesses', tr('Businesses', 'Doanh nghiệp')], ['#agents', tr('Developers', 'Lập trình viên')], ['#pricing', tr('Pricing', 'Chi phí')]]
+  const nav: [string, string][] = [['#products', tr('Product', 'Sản phẩm')], ['#businesses', tr('Businesses', 'Doanh nghiệp')], ['#api', tr('Developers', 'Lập trình viên')], ['#pricing', tr('Pricing', 'Chi phí')]]
   const call = PHONE ? <a href={`tel:${PHONE.tel}`} className="ucp-btn ucp-btn-light inline-flex items-center justify-center">{fill(tr('Call {phone}', 'Gọi {phone}'), 'phone', PHONE.shown)}</a> : null
   const [pressBefore, pressAfter = ''] = splitPress(tr('Agentic {press} for Vietnamese SMEs', 'Thương mại {press} cho SME Việt Nam'))
 
@@ -184,7 +184,7 @@ export default async function UcpPage({ params }: Params) {
               go={tr('See how it works', 'Xem cách hoạt động')}
             />
             <Door
-              href="#agents"
+              href="#api"
               kicker={tr('For AI apps and developers', 'Cho ứng dụng AI và lập trình viên')}
               title={tr('Add Vietnamese shopping to your agent.', 'Thêm mua sắm tại Việt Nam vào agent của bạn.')}
               body={tr('One MCP server gives your app or agent live listings from shops across Vietnam: search, details, messages and offers. Free to connect.', 'Một máy chủ MCP mang đến cho ứng dụng hoặc agent của bạn tin đang bán của các cửa hàng khắp Việt Nam: tìm kiếm, chi tiết, nhắn tin và trả giá. Kết nối miễn phí.')}
@@ -207,30 +207,57 @@ export default async function UcpPage({ params }: Params) {
           </div>
         </section>
 
-        {/* ── For AI apps: one line ───────────────────────────────────────── */}
-        <section className="ucp-sec" id="agents">
+        {/* ── For businesses: run the shop from the AI app (owner 12-09: "this page is for businesses so promote how they can
+            manage their shops through these places"). Every line maps to a selling tool on the MCP server (tools.ts,
+            messaging-tools.ts), all behind the shop's own eno sign-in (OAuth); the chat is drawn and says so. ──────── */}
+        <section className="ucp-sec" id="manage">
           <div className="ucp-wrap">
             <div className="ucp-rule grid border-y lg:grid-cols-2">
               <div className="ucp-rise flex flex-col justify-center px-6 py-12 sm:px-8 lg:py-20">
-                <h2 className="ucp-h2 max-w-xl text-ink">{tr('Add Vietnamese shopping to your agent in one line.', 'Thêm mua sắm tại Việt Nam vào agent chỉ với một dòng lệnh.')}</h2>
-                <p className="ucp-lead mt-6 max-w-xl text-body">{tr('Everything eno does works from your agent: find the listing, read it, message the seller, make an offer. Search needs no key; selling tools sign in with OAuth.', 'Mọi thứ eno làm đều chạy được từ agent của bạn: tìm tin, đọc tin, nhắn người bán, trả giá. Tìm kiếm không cần khoá; công cụ bán hàng đăng nhập bằng OAuth.')}</p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a href={`${apex}/developers`} className="ucp-btn ucp-btn-light inline-flex items-center justify-center">{tr('Read the docs', 'Xem tài liệu')}</a>
+                <h2 className="ucp-h2 max-w-xl text-ink">{tr('Run your shop from ChatGPT and Claude.', 'Quản lý cửa hàng ngay trong ChatGPT và Claude.')}</h2>
+                <p className="ucp-lead mt-6 max-w-xl text-body">{tr('Connect eno to the AI app you already use and sign in with your eno account. Then ask in plain words, in Vietnamese or English.', 'Kết nối eno với ứng dụng AI bạn đang dùng và đăng nhập bằng tài khoản eno. Rồi chỉ cần nói bằng lời thường, tiếng Việt hay tiếng Anh.')}</p>
+                <ul className="mt-8 grid max-w-xl gap-x-6 gap-y-3 sm:grid-cols-2">
+                  {[
+                    tr('Add a product', 'Thêm sản phẩm'),
+                    tr('Change a price or photos', 'Đổi giá hoặc ảnh'),
+                    tr('Mark it sold or hide it', 'Đánh dấu đã bán hoặc ẩn tin'),
+                    tr('Read and answer buyers', 'Đọc và trả lời người mua'),
+                    tr('Decline or counter an offer', 'Từ chối hoặc trả giá lại'),
+                    tr('See views and leads', 'Xem lượt xem và khách quan tâm'),
+                    tr('Edit your shop page', 'Sửa trang cửa hàng'),
+                    tr('Sync your whole catalogue', 'Đồng bộ cả danh mục sản phẩm'),
+                  ].map((t) => (
+                    <li key={t} className="flex items-start gap-2.5 text-base text-ink"><Check className="mt-1 size-4 shrink-0 text-brand" aria-hidden />{t}</li>
+                  ))}
+                </ul>
+                <div className="mt-10 flex flex-wrap gap-3">
+                  <AddShop privacyHref={privacyHref} />
+                  <a href={`${apex}/developers#mcp`} className="ucp-btn ucp-btn-light inline-flex items-center justify-center">{tr('How to connect', 'Cách kết nối')}</a>
                 </div>
-                <dl className="mt-10 grid max-w-md grid-cols-2 gap-6">
-                  <Score s={scores.ora} label={tr('ORA agent readiness', 'Điểm sẵn sàng cho AI của ORA')} note={`${scores.ora.grade ? `${scores.ora.grade} · ` : ''}${fill(tr('checked {date}', 'kiểm tra {date}'), 'date', day(scores.ora.checkedAt))}`} />
-                  <Score s={scores.manufact} label={tr('Manufact MCP quality', 'Chất lượng MCP theo Manufact')} note={fill(tr('checked {date}', 'kiểm tra {date}'), 'date', day(scores.manufact.checkedAt))} />
-                </dl>
               </div>
-              <div className="ucp-rule border-t px-6 py-10 sm:px-8 lg:border-t-0 lg:border-l lg:py-14">
-                <Connect mcpUrl={mcpUrl} ucpUrl={ucpDiscovery} />
-                <p className="mt-8 text-sm text-muted-foreground">{tr('Live today', 'Đang hoạt động')}</p>
+              <div className="ucp-rule flex flex-col justify-center border-t px-6 py-10 sm:px-8 lg:border-t-0 lg:border-l lg:py-14">
+                <div className="mx-auto w-full max-w-lg overflow-hidden rounded-3xl border border-border bg-card shadow-lg">
+                  <p className="ucp-rule flex items-center gap-2 border-b px-5 py-3.5 text-sm font-bold text-ink"><MessageCircle className="size-4 text-brand" aria-hidden />{tr('Your AI app', 'Ứng dụng AI của bạn')}<span className="ml-auto rounded-full bg-tint px-2.5 py-1 text-t-meta font-normal text-body">{illustration}</span></p>
+                  <div className="space-y-3 bg-tint/40 p-5 text-base">
+                    {[
+                      [fill(tr('Change the Robusta 60 kg bag to {price}.', 'Đổi giá bao Robusta 60 kg thành {price}.'), 'price', vnd(5200000)), T_UPDATE, fill(tr('Done. The Robusta 60 kg bag now shows {price} on eno.', 'Xong. Bao Robusta 60 kg giờ hiện giá {price} trên eno.'), 'price', vnd(5200000))],
+                      [tr('Any new messages?', 'Có tin nhắn mới không?'), T_CONVERSATIONS, tr('One unread: a café in District 3 asks if you deliver to Thủ Đức.', 'Một tin chưa đọc: một quán cà phê ở Quận 3 hỏi bạn có giao tới Thủ Đức không.')],
+                      [tr('Reply: yes, tomorrow morning.', 'Trả lời: có, sáng mai giao.'), T_SEND, tr('Sent.', 'Đã gửi.')],
+                    ].map(([ask, tool, answer]) => (
+                      <div key={tool} className="space-y-2">
+                        <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-primary-foreground">{ask}</p>
+                        <p className="flex w-fit items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 font-mono text-t-meta text-body"><Check className="size-3.5 text-brand" aria-hidden />{ENO_TOOL}{tool}</p>
+                        <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-md border border-border bg-card px-4 py-2.5 text-ink">{answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <p className="mt-8 text-sm text-muted-foreground">{tr('Works in', 'Dùng được trong')}</p>
                 <ul className="mt-3 flex flex-wrap gap-2">
-                  {LIVE.map(([mark, name, what]) => (
-                    <li key={name} className="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pr-3.5 pl-2.5 text-sm">
-                      <Mark k={mark} />
-                      <span className="font-bold text-ink">{name}</span>
-                      <span className="text-muted-foreground">{what === 'app' ? tr('app, published', 'ứng dụng đã xuất bản') : what === 'dir' ? tr('connectors directory', 'danh mục connectors') : what === 'ext' ? tr('open-source extension', 'tiện ích mã nguồn mở') : REGISTRY_NAME}</span>
+                  {MANAGE_IN.map((k) => (
+                    <li key={k} className="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pr-3.5 pl-2.5 text-sm text-ink">
+                      <Mark k={k} />
+                      {k === 'googlegemini' ? GEMINI_CLI : k === 'modelcontextprotocol' ? tr('Any app that connects over MCP', 'Mọi ứng dụng kết nối qua MCP') : AI_MARKS[k].name}
                     </li>
                   ))}
                 </ul>
@@ -319,11 +346,36 @@ export default async function UcpPage({ params }: Params) {
           </div>
         </section>
 
-        {/* ── The API, tool by tool ───────────────────────────────────────── */}
+        {/* ── For AI apps and developers: one line, then the API tool by tool ── */}
         <section className="ucp-sec" id="api">
           <div className="ucp-wrap">
-            <div className="ucp-rule border-y">
-              <h2 className="ucp-h2xl ucp-rise px-6 pt-12 pb-10 sm:px-8 lg:pt-16">{tr('Build Vietnamese commerce into any agent.', 'Đưa thương mại Việt Nam vào mọi agent.')}</h2>
+            <div className="ucp-rule grid border-y lg:grid-cols-2">
+              <div className="ucp-rise flex flex-col justify-center px-6 py-12 sm:px-8 lg:py-20">
+                <h2 className="ucp-h2 max-w-xl text-ink">{tr('Add Vietnamese shopping to your agent in one line.', 'Thêm mua sắm tại Việt Nam vào agent chỉ với một dòng lệnh.')}</h2>
+                <p className="ucp-lead mt-6 max-w-xl text-body">{tr('Everything eno does works from your agent: find the listing, read it, message the seller, make an offer. Search needs no key; selling tools sign in with OAuth.', 'Mọi thứ eno làm đều chạy được từ agent của bạn: tìm tin, đọc tin, nhắn người bán, trả giá. Tìm kiếm không cần khoá; công cụ bán hàng đăng nhập bằng OAuth.')}</p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a href={`${apex}/developers`} className="ucp-btn ucp-btn-light inline-flex items-center justify-center">{tr('Read the docs', 'Xem tài liệu')}</a>
+                </div>
+                <dl className="mt-10 grid max-w-md grid-cols-2 gap-6">
+                  <Score s={scores.ora} label={tr('ORA agent readiness', 'Điểm sẵn sàng cho AI của ORA')} note={`${scores.ora.grade ? `${scores.ora.grade} · ` : ''}${fill(tr('checked {date}', 'kiểm tra {date}'), 'date', day(scores.ora.checkedAt))}`} />
+                  <Score s={scores.manufact} label={tr('Manufact MCP quality', 'Chất lượng MCP theo Manufact')} note={fill(tr('checked {date}', 'kiểm tra {date}'), 'date', day(scores.manufact.checkedAt))} />
+                </dl>
+              </div>
+              <div className="ucp-rule border-t px-6 py-10 sm:px-8 lg:border-t-0 lg:border-l lg:py-14">
+                <Connect mcpUrl={mcpUrl} ucpUrl={ucpDiscovery} />
+                <p className="mt-8 text-sm text-muted-foreground">{tr('Live today', 'Đang hoạt động')}</p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {LIVE.map(([mark, name, what]) => (
+                    <li key={name} className="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pr-3.5 pl-2.5 text-sm">
+                      <Mark k={mark} />
+                      <span className="font-bold text-ink">{name}</span>
+                      <span className="text-muted-foreground">{what === 'app' ? tr('app, published', 'ứng dụng đã xuất bản') : what === 'dir' ? tr('connectors directory', 'danh mục connectors') : what === 'ext' ? tr('open-source extension', 'tiện ích mã nguồn mở') : REGISTRY_NAME}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="ucp-rule border-b">
               <ApiTabs mcpPath={MCP_PATH} prices={{ month: vnd(3500000), offer: vnd(3200000) }} />
             </div>
           </div>
@@ -457,7 +509,7 @@ export default async function UcpPage({ params }: Params) {
               <p className="mt-2 text-sm text-body">{tr('Agentic commerce for Vietnamese SMEs', 'Thương mại AI cho SME Việt Nam')}</p>
             </div>
             <FootCol title={tr('Product', 'Sản phẩm')} links={[['#how', tr('How it works', 'Cách hoạt động')], ['#products', tr('Features', 'Tính năng')], ['#pricing', tr('Pricing', 'Chi phí')]]} />
-            <FootCol title={tr('Developers', 'Lập trình viên')} links={[[`${apex}/developers`, tr('Docs', 'Tài liệu')], ['#agents', tr('Connect over MCP', 'Kết nối qua MCP')], [apex || '/', tr('Marketplace', 'Sàn')]]} />
+            <FootCol title={tr('Developers', 'Lập trình viên')} links={[[`${apex}/developers`, tr('Docs', 'Tài liệu')], ['#api', tr('Connect over MCP', 'Kết nối qua MCP')], [apex || '/', tr('Marketplace', 'Sàn')]]} />
             <FootCol title={tr('Legal', 'Pháp lý')} links={[[`${apex}/regulations`, tr('Regulations', 'Quy chế')], [`${apex}/privacy`, tr('Privacy', 'Quyền riêng tư')], [`${apex}/terms`, tr('Terms', 'Điều khoản')]]} />
           </div>
           <div className="ucp-rule mt-14 border-t px-6 pt-6 text-t-meta text-body sm:px-8">
@@ -491,6 +543,13 @@ const STANDARDS = 'MCP · UCP · llms.txt'
 const LANG_COUNT = '23'
 const FEE = '1%'
 const MCP_PATH = 'eno.vn/api/mcp'
+// The run-your-shop chat: real tool names on eno's MCP server (code, not copy).
+const ENO_TOOL = 'eno · '
+const T_UPDATE = 'update_listing'
+const T_CONVERSATIONS = 'list_conversations'
+const T_SEND = 'send_message'
+// Where a shop can run itself today: eno's ChatGPT app, the Claude connector, Gemini CLI, and any MCP client.
+const MANAGE_IN: AiMarkKey[] = ['chatgpt', 'claude', 'googlegemini', 'modelcontextprotocol']
 // The search card's two results: model names, not copy.
 const RESULTS: [string, number][] = [['Honda Vision 2022', 3500000], ['Yamaha Janus', 3200000]]
 // The translated-chat card shows one real pair of languages on purpose (English in, Vietnamese out), so it is not translated.

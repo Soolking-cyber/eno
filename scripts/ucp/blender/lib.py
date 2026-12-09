@@ -22,7 +22,11 @@ BLUE, BLUE_DARK, BLUE_LIGHT = '#0060df', '#004bb0', '#8fbfe8'
 WHITE, OFFWHITE, RED, YELLOW = '#f3f4f6', '#e9ebef', '#da251d', '#ffcd00'
 # Quiet accents (owner 12-09: "some coloring but subtle … not a grey mess"): every object that used to be white on the white
 # tile now carries one of these, and the tile top is a cool tint, so a pale object never sits on a ground of its own colour.
-TILE, OCHRE, SAND, CREAM, NAVY, SPACE = '#dfe7f2', '#ebc46e', '#ead9b9', '#f3ead8', '#22345a', '#7c8794'
+TILE, OCHRE, SAND, CREAM, NAVY, SPACE = '#e0eafb', '#ebc46e', '#ead9b9', '#f3ead8', '#22345a', '#7c8794'
+# v3 look (owner 12-09 "renderings are still ass"): Khronos PBR Neutral renders a base colour as authored — AgX had turned the
+# brand blue periwinkle and every pale surface grey. It wants no look, and exposure 0 is its neutral point.
+VIEW = 'Khronos PBR Neutral'
+EXPOSURE = -0.15
 
 # ---------- scene ----------
 def reset():
@@ -59,9 +63,10 @@ def setup_render(w, h, samples=128, transparent=True, look='AgX - Medium High Co
     s.render.image_settings.file_format = 'PNG'
     s.render.image_settings.color_mode = 'RGBA' if transparent else 'RGB'
     s.render.image_settings.color_depth = '8'
-    s.view_settings.view_transform = 'AgX'
-    s.view_settings.look = look
-    s.view_settings.exposure = exposure
+    s.view_settings.view_transform = VIEW
+    s.view_settings.look = look if VIEW == 'AgX' else 'None'
+    # Scene offsets were tuned for AgX's −0.3 baseline; under Khronos they apply around EXPOSURE.
+    s.view_settings.exposure = (exposure + 0.3 + EXPOSURE) if VIEW != 'AgX' else exposure
     return s
 
 def world(color='#eef2f8', strength=0.55):
@@ -90,16 +95,17 @@ def look_at(o, target):
     o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
 
 def studio(scale=1.0, target=(0, 0, 0.6), warm=True, key=1.0):
-    """Product-shot rig. The key is large and HIGH (front-left, 60° up), so shadows fall short and soft under each object
-    instead of streaking across the canvas (the grey smear on the page); a cool fill from the right; an overhead soft box; and a
-    stronger rim from behind that draws a bright edge round pale objects so they lift off a pale ground."""
+    """Product-shot rig, v3. ONE dominant key (smaller and nearer than before, high front-left), so every object has a lit top, a
+    mid left face and a darker right face — the value steps that make a shape read; the old four big soft boxes lit every face
+    the same and flattened it to grey. A weak cool fill and a back rim (both shadowless) keep the dark side and the edges from
+    dying, and the world is kept low."""
     t = Vector(target)
     k = scale
-    area_light('key', t + Vector((-3.6, -5.2, 11.5)) * k, t, 9 * k, 1250 * k * k * key, (1.0, 0.96, 0.91) if warm else (1, 1, 1))
-    area_light('top', t + Vector((0, 0.5, 12)) * k, t, 10 * k, 430 * k * k * key, (1, 1, 1), 'SQUARE')
-    # Fill and rim light the objects but cast no shadow: the rim, from behind, threw a grey smear toward the viewer.
-    area_light('fill', t + Vector((8, -4, 5)) * k, t, 9 * k, 330 * k * k * key, (0.9, 0.94, 1.0)).data.use_shadow = False
-    area_light('rim', t + Vector((2.5, 9, 6.5)) * k, t, 5 * k, 560 * k * k * key, (0.93, 0.96, 1.0)).data.use_shadow = False
+    area_light('key', t + Vector((-3.0, -3.8, 10.0)) * k, t, 3.6 * k, 980 * k * k * key, (1.0, 0.97, 0.93) if warm else (1, 1, 1))
+    fill = area_light('fill', t + Vector((7.5, -5.5, 3.5)) * k, t, 6 * k, 170 * k * k * key, (0.86, 0.92, 1.0))
+    fill.data.use_shadow = False
+    rim = area_light('rim', t + Vector((3.0, 8.5, 5.5)) * k, t, 3.0 * k, 520 * k * k * key, (0.92, 0.95, 1.0))
+    rim.data.use_shadow = False
 
 def shadow_catcher(size=60, z=0.0):
     bpy.ops.mesh.primitive_plane_add(size=size, location=(0, 0, z))
@@ -235,12 +241,13 @@ def mat_wood(name='wood', light='#d7ad7c', dark='#b98552', scale=6.0):
     co = _coord(n)
     mp = n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, 14)
     l.new(co, mp.inputs['Vector'])
+    # A fine straight grain with little contrast: the old distorted bands read as zebra stripes at icon size.
     w = n.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'X'
-    w.inputs['Scale'].default_value = scale; w.inputs['Distortion'].default_value = 6; w.inputs['Detail'].default_value = 3
+    w.inputs['Scale'].default_value = scale * 0.6; w.inputs['Distortion'].default_value = 1.2; w.inputs['Detail'].default_value = 1
     l.new(mp.outputs['Vector'], w.inputs['Vector'])
     ramp = n.new('ShaderNodeValToRGB')
     ramp.color_ramp.elements[0].color = lin(dark); ramp.color_ramp.elements[1].color = lin(light)
-    ramp.color_ramp.elements[0].position = 0.25; ramp.color_ramp.elements[1].position = 0.85
+    ramp.color_ramp.elements[0].position = 0.1; ramp.color_ramp.elements[1].position = 0.95
     l.new(w.outputs['Fac'], ramp.inputs['Fac'])
     l.new(ramp.outputs['Color'], p.inputs['Base Color'])
     _set(p, rough=0.48, spec=0.4, coat=0.15)
@@ -691,13 +698,13 @@ def M():
     return {
         'white': mat_clay('white', WHITE, rough=0.55, sheen=0.2),
         'off': mat_clay('off', OFFWHITE, rough=0.6),
-        'blue': mat_clay('blue', BLUE, rough=0.42, coat=0.15),
+        'blue': mat_clay('blue', BLUE, rough=0.34, coat=0.35, spec=0.5),
         'bluep': mat_plastic('bluep', '#1c6fe0'),
         'blued': mat_clay('blued', BLUE_DARK, rough=0.45),
         'bluel': mat_clay('bluel', BLUE_LIGHT, rough=0.5),
-        'red': mat_clay('red', RED, rough=0.42, coat=0.2),
+        'red': mat_clay('red', RED, rough=0.34, coat=0.35, spec=0.5),
         'yellow': mat_clay('yellow', YELLOW, rough=0.45),
-        'wood': mat_wood(),
+        'wood': mat_wood('wood', '#dcb383', '#c99b65'),
         'wood_dark': mat_wood('wood_dark', '#9a6a3f', '#7a4f2c', 8),
         'steel': mat_metal('steel', '#dfe3e8', 0.2),
         'alu': mat_metal('alu', '#c9ced6', 0.32),
@@ -718,7 +725,7 @@ def M():
         'note': mat_clay('note', '#9cc6ea', rough=0.5, sheen=0.1),
         'black': mat_clay('black', '#15171b', rough=0.25, coat=0.5),
         'awnl': mat_clay('awnl', '#cfe3f5', rough=0.5),
-        'tiletop': mat_clay('tiletop', TILE, rough=0.62, sheen=0.1),
+        'tiletop': mat_clay('tiletop', TILE, rough=0.5, sheen=0.05, coat=0.1),
         'ochre': mat_clay('ochre', OCHRE, rough=0.62, sheen=0.1),
         'sand': mat_clay('sand', SAND, rough=0.55),
         'creamy': mat_clay('creamy', CREAM, rough=0.55, sheen=0.15),

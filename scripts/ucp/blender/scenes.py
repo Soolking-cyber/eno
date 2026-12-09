@@ -126,8 +126,8 @@ def pz_cafe():
 @job
 def pz_moto():
     m = pz_base()
-    scooter(m, 'sc', loc=(0.0, 0.05, T0), rot=(0, 0, 28), scale=0.95)
-    helmet(m, 'hm', loc=(0.6, -0.62, T0 + 0.02), rot=(0, 0, 60), scale=0.42)
+    scooter(m, 'sc', loc=(-0.02, 0.08, T0), rot=(0, 0, 30), scale=1.02)
+    helmet(m, 'hm', loc=(0.62, -0.6, T0 + 0.02), rot=(0, 0, 60), scale=0.5)
 
 @job
 def pz_phone():
@@ -158,7 +158,7 @@ def pz_home():
 @job
 def pz_van():
     m = pz_base()
-    van(m, 'van', loc=(-0.02, 0.1, T0), rot=(0, 0, -30), scale=1.05)
+    van(m, 'van', loc=(0.04, 0.12, T0), rot=(0, 0, -30), scale=1.15)
     parcel(m, 'p1', size=(0.34, 0.3, 0.26), loc=(-0.66, -0.55, T0), rot=(0, 0, 14))
     parcel(m, 'p2', size=(0.26, 0.22, 0.2), loc=(-0.66, -0.55, T0 + 0.26), rot=(0, 0, -6))
 
@@ -305,7 +305,7 @@ def buy_scene(target=(0, 0, 1.1)):
     shadow_catcher()
     studio(1.6, target)
     persp_camera((0, -12.5, 3.2), target, lens=68)
-    finish(2000, 1000, exposure=0.15, look='AgX - Punchy')
+    finish(2000, 1000, exposure=-0.2, look='AgX - Punchy')
     return m
 
 @job
