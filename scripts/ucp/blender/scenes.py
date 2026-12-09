@@ -216,42 +216,50 @@ def api_search():
     m = tile_scene()
     # The search the caption names (a scooter in Da Nang, 3.5 million a month): the scooter, found under the magnifier.
     scooter(m, 'sc', loc=(-0.1, 0.25, T0), rot=(0, 0, 30), scale=0.66)
-    magnifier(m, 'mg', loc=(0.3, -0.5, T0 + 1.2), rot=(-20, 0, 45), scale=1.2)
+    magnifier(m, 'mg', loc=(0.15, -0.45, T0 + 1.35), rot=(-18, 0, 45), scale=1.15)
 
+# Every API picture is grounded (owner 12-09: "alignment issues … realistic compositions"): things rest on the tile or on each
+# other, parts connect, and the group sits centred on the tile. Two things hover on purpose, as siml's icons do: the search
+# magnifier and the arriving chat bubble.
 @job
 def api_listing():
     m = tile_scene()
-    phone_stand(m, 'st', loc=(-0.25, 0.3, T0), rot=(0, 0, 45), scale=1.9, screen=MOBILE)
-    price_tag(m, 'tg', loc=(0.45, -0.45, T0 + 0.95), rot=(0, -14, 45), scale=1.25, mat=m['blue'], label_mat=m['white'])
+    phone_stand(m, 'st', loc=(-0.12, 0.22, T0), rot=(0, 0, 45), scale=1.9, screen=MOBILE)
+    # The price tag stands propped in front of the stand, on the tile (no string: standing up it read as an antenna).
+    price_tag(m, 'tg', loc=(0.5, -0.32, T0 + 0.24), rot=(-22, 0, 45), scale=1.05, mat=m['blue'], label_mat=m['white'], string=False)
 
 @job
 def api_contact():
     m = tile_scene()
-    bubble(m, 'b1', loc=(-0.3, 0.35, T0 + 1.45), rot=(0, 0, 45), scale=0.95)
-    bubble(m, 'b2', loc=(0.4, -0.4, T0 + 0.7), rot=(0, 0, 45), scale=0.8, mat=m['navy'], dot_mat=m['white'], tail='right')
+    # Message the seller: the seller's shop, and the buyer's message arriving at its door.
+    shophouse(m, 'sh', loc=(-0.25, 0.3, T0), rot=(0, 0, 0), scale=0.62, flag=False, tank=False)
+    bubble(m, 'b1', loc=(0.62, 0.22, T0 + 1.3), rot=(0, 0, 45), scale=0.78, tail='left')
 
 @job
 def api_offer():
     m = tile_scene()
-    price_tag(m, 'tg', loc=(-0.35, 0.3, T0 + 1.15), rot=(0, -12, 45), scale=1.2, mat=m['blue'], label_mat=m['white'])
-    arrow(m, 'ar', loc=(0.55, -0.05, T0 + 1.0), rot=(0, 0, 45), scale=1.2)
-    for i in range(5):
-        coin(m, 'c%d' % i, loc=(0.45, -0.55, T0 + i * 0.05), rot=(0, 0, i * 17), scale=1.3)
-    coin(m, 'c9', loc=(-0.5, -0.5, T0), scale=1.3)
-    coin(m, 'c8', loc=(-0.15, -0.75, T0), rot=(0, 0, 40), scale=1.3)
+    # A price offer: two coin stacks, the price tag standing propped in front of them.
+    for i in range(10):
+        coin(m, 'a%d' % i, loc=(-0.32, 0.3, T0 + i * 0.065), rot=(0, 0, i * 17), scale=1.7)
+    for i in range(6):
+        coin(m, 'b%d' % i, loc=(0.3, 0.52, T0 + i * 0.065), rot=(0, 0, i * 23), scale=1.7)
+    price_tag(m, 'tg', loc=(0.15, -0.38, T0 + 0.27), rot=(-22, 0, 45), scale=1.2, mat=m['blue'], label_mat=m['white'], string=False)
 
 @job
 def api_sell():
     m = tile_scene()
-    stall(m, 'st', loc=(0.0, 0.2, T0), rot=(0, 0, 45), scale=1.1)
-    parcel(m, 'pc', size=(0.46, 0.38, 0.38), loc=(-0.05, -0.15, T0 + 1.95), rot=(10, -8, 30))
-    arrow(m, 'ar', loc=(0.62, -0.5, T0 + 1.05), rot=(0, 0, 45), scale=0.95, down=False)
+    # List a product: the stall, with the goods ON its counter (nothing floats).
+    stall(m, 'st', loc=(0.0, 0.15, T0), rot=(0, 0, 45), scale=1.1)
+    parcel(m, 'pc', size=(0.34, 0.3, 0.26), loc=(-0.12, 0.2, T0 + 0.6), rot=(0, 0, 38))
+    coffee_bag(m, 'bag', loc=(0.2, 0.42, T0 + 0.6), rot=(0, 0, 30), scale=0.42)
+    parcel(m, 'p2', size=(0.4, 0.34, 0.3), loc=(0.62, -0.55, T0), rot=(0, 0, 22))
 
 @job
 def api_webhook():
     m = tile_scene()
-    bell(m, 'bl', loc=(-0.3, 0.3, T0), scale=1.55)
-    parcel(m, 'pc', size=(0.62, 0.52, 0.44), loc=(0.5, -0.5, T0), rot=(0, 0, 30))
+    # A notification: the reception bell, and the parcel the event is about, apart on the tile.
+    bell(m, 'bl', loc=(-0.38, -0.22, T0), scale=1.4)
+    parcel(m, 'pc', size=(0.5, 0.42, 0.36), loc=(0.42, 0.42, T0), rot=(0, 0, 26))
 
 # ---------- mission: bubble-shaped shop windows ----------
 def mission_scene(w, h, cam_loc, target, lens=50):

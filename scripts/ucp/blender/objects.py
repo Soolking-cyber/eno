@@ -323,20 +323,25 @@ def qr_stand(m, name='qr', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None)
     return g
 
 def magnifier(m, name='mag', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None):
-    """Lens in the XZ plane facing -Y, handle down-right. v3 (owner 12-09 "what is this supposed to be, magnifying glass?"):
-    a thick eno-blue rim, a TINTED glass lens with a white glint (clear glass over the page read as an empty ring), and a
-    chunky navy handle on a steel collar."""
+    """Lens in the XZ plane facing -Y, handle out at 45° down-right IN THE LENS PLANE — the standard 3D magnifier icon (owner
+    12-09: "still off … handle and circle part"; the handle group was turned +45° about Y, so the handle left the rim at the
+    lower right but ran back down-left and read as a loose stick). Proportions of the common icon: a thick ring; a short neck in
+    the ring's colour; a steel ferrule; a chunky rounded handle about one ring diameter long."""
     g = group(name, loc, rot, scale, parent)
-    torus(name + '_rim', 0.36, 0.075, m['bluep'], rot=(90, 0, 0), parent=g, seg=128)
-    cyl(name + '_lens', 0.31, 0.035, mat_glass('lensglass', '#cfe1ff', 0.02, 1.35), rot=(90, 0, 0), parent=g, bev=0.012, base=False)
+    R, T = 0.36, 0.085                       # ring radius (to the tube centre) and tube radius
+    torus(name + '_rim', R, T, m['bluep'], rot=(90, 0, 0), parent=g, seg=128)
+    cyl(name + '_lens', R - 0.02, 0.035, mat_glass('lensglass', '#cfe1ff', 0.02, 1.35), rot=(90, 0, 0), parent=g, bev=0.012, base=False)
     gl = group(name + '_glint', loc=(0, -0.03, 0), rot=(0, -125, 0), parent=g)
     torus(name + '_glintarc', 0.22, 0.02, mat_emit('glint', '#ffffff', 1.2), rot=(90, 0, 0), parent=gl, seg=48, arc=70)
-    h = group(name + '_h', loc=(0.3, 0, -0.3), rot=(0, 45, 0), parent=g)
-    cyl(name + '_col', 0.09, 0.16, m['steel'], loc=(0, 0, -0.14), parent=h, bev=0.025)
-    cyl(name + '_han', 0.08, 0.56, m['navy'], loc=(0, 0, -0.7), parent=h, bev=0.06)
+    # The handle assembly runs along its local −Z; turned −45° about Y, −Z points down-right in the lens plane.
+    e = R + T * 0.6                          # starts inside the tube, so the neck grows out of the ring with no seam
+    h = group(name + '_h', loc=(e * 0.7071, 0, -e * 0.7071), rot=(0, -45, 0), parent=g)
+    cyl(name + '_neck', 0.07, 0.16, m['bluep'], loc=(0, 0, -0.16), parent=h, bev=0.02)
+    cyl(name + '_ferrule', 0.095, 0.08, m['steel'], loc=(0, 0, -0.22), parent=h, bev=0.02)
+    cyl(name + '_han', 0.1, 0.62, m['navy'], loc=(0, 0, -0.82), parent=h, bev=0.09)
     return g
 
-def price_tag(m, name='tag', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None, label='₫', mat=None, label_mat=None):
+def price_tag(m, name='tag', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None, label='₫', mat=None, label_mat=None, string=True):
     """Face toward -Y, the hole at the left point."""
     g = group(name, loc, rot, scale, parent)
     W, Hh = 0.8, 0.46
@@ -354,7 +359,8 @@ def price_tag(m, name='tag', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=Non
     torus(name + '_eye', 0.045, 0.014, m['brass'], loc=(-W / 2 + 0.13, -0.03, 0), rot=(90, 0, 0), parent=g)
     if label:
         text(name + '_t', label, 0.26, label_mat or m['blue'], extrude=0.008, loc=(0.1, -0.035, -0.0), rot=(90, 0, 0), parent=g)
-    tube(name + '_str', [(-W / 2 + 0.13, 0, 0.03), (-W / 2 - 0.05, -0.02, 0.2), (-W / 2 - 0.12, 0.0, 0.42)], 0.008, m['dark'], parent=g)
+    # A tag resting on something has no string: standing up it read as an antenna (owner 12-09, "alignment issues").
+    if string: tube(name + '_str', [(-W / 2 + 0.13, 0, 0.03), (-W / 2 - 0.05, -0.02, 0.2), (-W / 2 - 0.12, 0.0, 0.42)], 0.008, m['dark'], parent=g)
     return g
 
 def bell(m, name='bell', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None):
@@ -566,9 +572,11 @@ def stall(m, name='stall', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None)
     g = group(name, loc, rot, scale, parent)
     rbox(name + '_counter', (1.2, 0.6, 0.55), 0.05, m['wood'], base=True, parent=g)
     rbox(name + '_front', (1.22, 0.02, 0.3), 0.02, m['blue'], loc=(0, -0.31, 0.32), parent=g)
+    # Posts start INSIDE the counter and stop inside the awning: the puffy counter's rounded top edge left a gap under them
+    # (owner 12-09: alignment issues, "realistic compositions").
     for sx in (-1, 1):
-        cyl(name + '_post%d' % sx, 0.03, 0.75, m['wood'], loc=(sx * 0.55, 0.22, 0.55), parent=g, bev=0.008)
-    aw = group(name + '_aw', loc=(0, 0.25, 1.3), rot=(-22, 0, 0), parent=g)
+        cyl(name + '_post%d' % sx, 0.045, 1.0, m['wood'], loc=(sx * 0.52, 0.16, 0.32), parent=g, bev=0.012)
+    aw = group(name + '_aw', loc=(0, 0.25, 1.28), rot=(-22, 0, 0), parent=g)
     n = 7
     for i in range(n):
         sw = 1.3 / n
