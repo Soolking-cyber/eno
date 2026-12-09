@@ -50,6 +50,10 @@ final class PostModel {
     var condition: String? // 'new' | 'used' — the taxonomy's ONLY condition values
     var attributes: [String: String] = [:]  // chip-facet key → option value
     var rangeTexts: [String: String] = [:]  // range column → raw numeric text
+    /// A hiring post's "Apply by" day, YYYY-MM-DD in Vietnam (ApplyBy.swift) — nil until the seller picks one: no prefill.
+    /// Kept OUT of `attributes` so a subcategory change (which prunes those to the shelf's facets) keeps it, as the web
+    /// keeps it across Jobs shelves; it joins the attributes payload only on a hiring post (submit).
+    var applyBy: String?
     var contactName = ""
     var contactPhone = ""
     var provinces: [GeoUnit] = []
@@ -91,6 +95,13 @@ final class PostModel {
         (catMeta?.facets ?? []).filter { $0.kind == "range" && $0.applies(toSubcategory: subcategory?.slug) }
     }
     var types: [CategoriesResponse.TypeOption] { catMeta?.types ?? [] }
+    /// The form asks a hiring post its "Apply by" day — on the intent the server will store: an unset one is the
+    /// category's first type (taxonomy.ts resolveListingType), which in Jobs is `job`, also while the taxonomy loads.
+    var applyByAsked: Bool {
+        ApplyBy.isHiringPost(categorySlug: category?.slug, listingType: listingType ?? types.first?.value ?? "job")
+    }
+    /// What keeps the day from posting, or nil — required on a hiring post, from tomorrow to 180 days ahead.
+    var applyByProblem: ApplyBy.Problem? { applyByAsked ? ApplyBy.problem(applyBy) : nil }
     var brandable: Bool { catMeta?.brandable ?? false }
 
     var uploadedUrls: [String] { photos.compactMap(\.url) }
@@ -102,6 +113,7 @@ final class PostModel {
         descriptionText.trimmingCharacters(in: .whitespacesAndNewlines).count >= 20 &&
         (conditionFacet == nil || condition != nil) &&
         chipFacets.allSatisfy { !(attributes[$0.key] ?? "").isEmpty } &&
+        applyByProblem == nil &&
         Int(priceText.filter(\.isNumber)) != nil &&
         contactPhone.filter(\.isNumber).count >= 9 && !submitting && !videoUploading
     }
@@ -118,7 +130,8 @@ final class PostModel {
         if title.trimmingCharacters(in: .whitespaces).count < 3 ||
            descriptionText.trimmingCharacters(in: .whitespacesAndNewlines).count < 20 { m.append(.details) }
         if (conditionFacet != nil && condition == nil) ||
-           !chipFacets.allSatisfy({ !(attributes[$0.key] ?? "").isEmpty }) { m.append(.specifics) }
+           !chipFacets.allSatisfy({ !(attributes[$0.key] ?? "").isEmpty }) ||
+           applyByProblem != nil { m.append(.specifics) }
         if Int(priceText.filter(\.isNumber)) == nil { m.append(.price) }
         if contactPhone.filter(\.isNumber).count < 9 { m.append(.contact) }
         return m
@@ -184,6 +197,9 @@ final class PostModel {
     // Populate the form from a classify result (shared by both on-device + server).
     private func apply(_ r: ClassifyResult) async {
         if let slug = r.categorySlug, let cat = Categories.bySlug(slug) {
+            // The seller's "Apply by" day stays through a fill that keeps the post in Jobs — no photo says when
+            // applications close — and goes with a move out of it (web post-wizard keptApplyBy).
+            if cat.slug != "jobs" { applyBy = nil }
             category = cat
             let meta = await Taxonomy.shared.category(for: slug)
             catMeta = meta
@@ -215,6 +231,7 @@ final class PostModel {
         brand = ""
         model = ""
         listingType = nil
+        applyBy = nil
         Task {
             let meta = await Taxonomy.shared.category(for: cat.slug)
             // Ignore a stale load if the user already switched category again.
@@ -522,7 +539,10 @@ final class PostModel {
         if let subcategory { body["subcategorySlug"] = subcategory.slug }
         if let listingType { body["listingType"] = listingType }
         if let condition { body["condition"] = condition }
-        let filledAttributes = attributes.filter { !$0.value.isEmpty }
+        var filledAttributes = attributes.filter { !$0.value.isEmpty }
+        // ⛔ The "Apply by" day travels with a HIRING post only (web post-wizard-payload.ts attributesPayload `hiring`):
+        // flipped to "Looking for work", the form stops asking it, and a day the seller can no longer see is not sent.
+        if applyByAsked, let applyBy { filledAttributes[ApplyBy.key] = applyBy }
         if !filledAttributes.isEmpty { body["attributes"] = filledAttributes }
         for facet in rangeFacets {
             guard let range = facet.range, let raw = rangeTexts[range.column], !raw.isEmpty else { continue }
@@ -591,6 +611,7 @@ final class PostModel {
         rangeTexts = [:]
         brand = ""
         model = ""
+        applyBy = nil
         videoURL = nil
         videoError = nil
     }
@@ -656,6 +677,10 @@ final class PostModel {
             return L10n.tr("Too many listings for now — try again later.", "Bạn đăng hơi nhiều — thử lại sau nhé.")
         case "unknown_category":
             return L10n.tr("Pick a category and try again.", "Chọn danh mục rồi thử lại.")
+        // A hiring post's "Apply by" day (apply-by.ts): the form checks the same window first, so these come only from a form
+        // left open across midnight in Vietnam — or a server that has started requiring the day of this app too.
+        case "apply_by_required", "apply_by_invalid":
+            return ApplyBy.errorText
         case "invalid_input":
             return L10n.tr("Check the title, price and phone number, then try again.",
                            "Kiểm tra tiêu đề, giá và số điện thoại rồi thử lại.")

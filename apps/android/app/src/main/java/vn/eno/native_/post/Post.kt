@@ -47,6 +47,8 @@ class PostViewModel : ViewModel() {
     var priceText by mutableStateOf("")
     var negotiable by mutableStateOf(true)
     var condition by mutableStateOf<String?>(null)
+    /** A hiring post's "Apply by" day, YYYY-MM-DD in Vietnam (ApplyBy.kt) — null until the seller picks one: no prefill. */
+    var applyBy by mutableStateOf<String?>(null)
     var contactPhone by mutableStateOf("")
     val provinces = mutableStateListOf<GeoUnit>()
     val wards = mutableStateListOf<GeoUnit>()
@@ -89,7 +91,8 @@ class PostViewModel : ViewModel() {
                                             "Chưa nhận ra món đồ — chọn danh mục bên dưới.")
                     return@launch
                 }
-                r.categorySlug?.let { slug -> if (Categories.all.any { it.slug == slug }) categorySlug = slug }
+                // The seller's "Apply by" day stays through a fill that keeps the post in Jobs, and goes with a move out.
+                r.categorySlug?.let { slug -> if (Categories.all.any { it.slug == slug }) pickCategory(slug) }
                 r.condition?.let { if (it == "new" || it == "used") condition = it }
                 if (title.trim().isEmpty()) r.title?.let { if (it.isNotBlank()) title = it.take(140) }
             } finally {
@@ -98,11 +101,26 @@ class PostViewModel : ViewModel() {
         }
     }
 
+    /**
+     * The form asks a hiring post its "Apply by" day. This form sends no intent, so the server stores the category's first
+     * type (taxonomy.ts resolveListingType) — `job` in Jobs: every Jobs post from here is a hiring post.
+     */
+    val applyByAsked: Boolean get() = ApplyBy.isHiringPost(categorySlug, "job")
+    /** What keeps the day from posting, or null — required on a hiring post, from tomorrow to 180 days ahead. */
+    val applyByProblem: ApplyBy.Problem? get() = if (applyByAsked) ApplyBy.problem(applyBy) else null
+
+    /** A category change forgets the day of the one before (the web's category reset); Jobs → Jobs keeps it. */
+    fun pickCategory(slug: String) {
+        if (slug != "jobs") applyBy = null
+        categorySlug = slug
+    }
+
     val uploadedUrls: List<String> get() = photos.mapNotNull { it.url }
     val canSubmit: Boolean
         get() = uploadedUrls.size >= 3 && categorySlug != null &&
             title.trim().length >= 3 &&
             description.trim().length >= 20 &&
+            applyByProblem == null &&
             priceText.filter { it.isDigit() }.isNotEmpty() &&
             contactPhone.count { it.isDigit() } >= 9 && !submitting && !videoUploading
 
@@ -263,17 +281,25 @@ class PostViewModel : ViewModel() {
                     videoUrl?.let { put("video", it) }
                     if (description.trim().isNotEmpty()) put("description", description.trim())
                     condition?.let { put("condition", it) }
+                    // ⛔ The "Apply by" day travels with a hiring post only (web post-wizard-payload.ts attributesPayload).
+                    if (applyByAsked) applyBy?.let { put("attributes", JSONObject(ApplyBy.attributesWith(emptyMap(), it))) }
                     province?.let {
                         put("city", it.name)
                         put("district", ward?.name ?: it.name)
                         put("location", ward?.name ?: it.name)
                     }
                 }
-                val r = Api.post<CreateListingResponse>("api/listings", body.toString())
-                createdId = r.id
-                reset()
-            } catch (e: ApiHttpException) {
-                errorMessage = explain(e.code)
+                // sendForBody, not post: a refusal's machine code (an apply-by one) is in the body.
+                val (code, raw) = Api.sendForBody("POST", "api/listings", body.toString())
+                if (code in 200..299 && raw != null) {
+                    createdId = Api.json.decodeFromString<CreateListingResponse>(raw).id
+                    reset()
+                } else {
+                    val error = raw?.let { runCatching { JSONObject(it).optString("error") }.getOrNull() }
+                    // A hiring post's day (apply-by.ts): the form checks the same window first, so this comes only from a
+                    // form left open across midnight in Vietnam.
+                    errorMessage = if (ApplyBy.isRefusal(error)) ApplyBy.errorText else explain(code)
+                }
             } catch (e: Exception) {
                 errorMessage = L10n.tr("Could not post. Check your connection and try again.",
                     "Không đăng được. Kiểm tra kết nối rồi thử lại.")
@@ -284,7 +310,7 @@ class PostViewModel : ViewModel() {
     }
 
     private fun reset() {
-        photos.clear(); title = ""; description = ""; priceText = ""; negotiable = true; condition = null
+        photos.clear(); title = ""; description = ""; priceText = ""; negotiable = true; condition = null; applyBy = null
         videoUrl = null; videoError = null
     }
 

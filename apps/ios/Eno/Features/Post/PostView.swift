@@ -327,8 +327,14 @@ struct PostView: View {
     // ── specifics (condition + per-category facets, mirroring the web wizard) ──
     @ViewBuilder
     private var specificsSection: some View {
-        if model.conditionFacet != nil || !model.chipFacets.isEmpty || !model.rangeFacets.isEmpty {
+        if model.conditionFacet != nil || !model.chipFacets.isEmpty || !model.rangeFacets.isEmpty || model.applyByAsked {
             Section(L10n.tr("Specifics", "Thông số")) {
+                // A hiring post's "Apply by" day (ApplyBy.swift), first, as the web wizard shows it: required, no prefill.
+                // A missing one counts as a missing specific (missingFields), so a failed Post tap tints this section and
+                // scrolls here like every other required field.
+                if model.applyByAsked {
+                    ApplyByField(day: $model.applyBy, showError: attemptedSubmit)
+                }
                 if let cond = model.conditionFacet {
                     Picker(cond.displayLabel, selection: Binding(
                         get: { model.condition ?? "" },

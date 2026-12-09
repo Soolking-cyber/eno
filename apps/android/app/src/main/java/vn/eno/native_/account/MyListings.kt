@@ -27,7 +27,12 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import vn.eno.native_.core.*
+import vn.eno.native_.post.ApplyBy
+import vn.eno.native_.post.ApplyByField
 
 // Native seller self-service (Android port of apps/ios MyListingsView): own
 // listings from GET /api/dashboard, stats strip, per-listing actions over the
@@ -46,8 +51,27 @@ data class MyListing(
     // Prefill fields for the native quick-edit (#131) — the dashboard carries them.
     val description: String = "",
     val negotiable: Boolean = true,
+    // A job's quick-edit asks its "Apply by" day (post/ApplyBy.kt), so the row says whether it is a hiring post — its
+    // category and intent, and whether it is a LINKED import (`affiliateUrl`: the job board's day, never asked) — and
+    // carries its stored attributes, which a save that sends the day sends back WHOLE: `attributes` is a replace on PATCH.
+    val listingType: String? = null,
+    val category: CategoryRef? = null,
+    val affiliateUrl: String? = null,
+    // Any JSON shape: read leniently (storedAttributes), so one odd row never fails the whole dashboard decode.
+    val attributes: JsonElement? = null,
 ) {
     val displayTitle: String get() = if (L10n.isVi) (titleVi ?: title) else title
+
+    @Serializable data class CategoryRef(val slug: String? = null)
+
+    /** The stored attributes as strings — the only values the server keeps there (core/listings.ts sanitizeAttributes). */
+    val storedAttributes: Map<String, String>
+        get() = (attributes as? JsonObject)?.mapNotNull { (k, v) ->
+            (v as? JsonPrimitive)?.takeIf { it.isString }?.content?.let { k to it }
+        }?.toMap() ?: emptyMap()
+
+    /** A hiring post that is not a linked import — the server's own exemption (core/listings.ts updateListingCore). */
+    val asksApplyBy: Boolean get() = ApplyBy.isHiringPost(category?.slug, listingType) && affiliateUrl == null
 }
 
 /// DELETE /api/listings/{id} when the server HID the listing instead of deleting it (the account is on
@@ -148,18 +172,25 @@ fun MyListingsScreen(onBack: () -> Unit) {
             t,
             onDismiss = { editTarget = null },
             onMoreOptions = { editTarget = null; editId = t.id },
-            // Returns true only on a 2xx PATCH; the sheet stays open + shows an
-            // error otherwise. runCatching keeps an airplane-mode IOException from
+            // Returns null only on a 2xx PATCH, else the words to show; the sheet stays
+            // open with them. runCatching keeps an airplane-mode IOException from
             // escaping the coroutine (which would crash the app).
-            onSave = { title, price, description, negotiable ->
-                val body = org.json.JSONObject()
+            onSave = { title, price, description, negotiable, applyBy ->
+                val json = org.json.JSONObject()
                     .put("title", title).put("description", description)
                     .put("price", price).put("negotiable", negotiable)
-                    .toString()
-                val code = runCatching { Api.send("PATCH", "api/listings/${t.id}", body) }.getOrNull()
-                val ok = code != null && code in 200..299
-                if (ok) load()
-                ok
+                // ⛔ `attributes` IS A REPLACE ON PATCH: a job's day goes with every other stored attribute, sent back
+                // as stored, or the save would wipe the job's specifics.
+                applyBy?.let { json.put("attributes", org.json.JSONObject(ApplyBy.attributesWith(t.storedAttributes, it))) }
+                val (code, raw) = runCatching { Api.sendForBody("PATCH", "api/listings/${t.id}", json.toString()) }.getOrNull() ?: (0 to null)
+                if (code in 200..299) {
+                    load()
+                    null
+                } else {
+                    val error = raw?.let { runCatching { org.json.JSONObject(it).optString("error") }.getOrNull() }
+                    if (ApplyBy.isRefusal(error)) ApplyBy.errorText
+                    else L10n.tr("Couldn't save — check the fields and your connection.", "Không lưu được — kiểm tra thông tin và kết nối.")
+                }
             },
         )
     }
@@ -283,9 +314,12 @@ private fun EditSheet(
     l: MyListing,
     onDismiss: () -> Unit,
     onMoreOptions: () -> Unit,
-    onSave: suspend (String, Long, String, Boolean) -> Boolean,
+    onSave: suspend (String, Long, String, Boolean, String?) -> String?,
 ) {
     var title by remember { mutableStateOf(l.title) }
+    // A hiring post's "Apply by" day (post/ApplyBy.kt) — the stored one, kept while it is still in the window; an older
+    // job with none, or one already past, gets a new one before it saves (the web wizard's edit rule).
+    var applyBy by remember { mutableStateOf(l.storedAttributes[ApplyBy.KEY]) }
     var priceText by remember { mutableStateOf(l.price.toString()) }
     var description by remember { mutableStateOf(l.description) }
     var negotiable by remember { mutableStateOf(l.negotiable) }
@@ -294,7 +328,8 @@ private fun EditSheet(
     val scope = rememberCoroutineScope()
     // Never save a 0đ (free) listing: the price must be a positive number.
     val priceVal = priceText.filter { it.isDigit() }.toLongOrNull()
-    val valid = title.trim().length >= 3 && priceVal != null && priceVal > 0
+    val valid = title.trim().length >= 3 && priceVal != null && priceVal > 0 &&
+        (!l.asksApplyBy || ApplyBy.problem(applyBy) == null)
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 24.dp)
@@ -318,6 +353,10 @@ private fun EditSheet(
             Spacer(Modifier.height(10.dp))
             OutlinedTextField(value = description, onValueChange = { description = it },
                 label = { Text(L10n.tr("Description", "Mô tả")) }, minLines = 3, maxLines = 8, modifier = Modifier.fillMaxWidth())
+            if (l.asksApplyBy) {
+                Spacer(Modifier.height(10.dp))
+                ApplyByField(applyBy, onPick = { applyBy = it })
+            }
             Spacer(Modifier.height(6.dp))
             TextButton(onClick = onMoreOptions) {
                 Text(L10n.tr("More options (photos, category…)", "Thêm tùy chọn (ảnh, danh mục…)"))
@@ -331,10 +370,9 @@ private fun EditSheet(
                     if (!valid || saving) return@Button
                     saving = true; error = null
                     scope.launch {
-                        val ok = onSave(title.trim(), priceVal ?: 0L, description.trim(), negotiable)
+                        val failed = onSave(title.trim(), priceVal ?: 0L, description.trim(), negotiable, applyBy.takeIf { l.asksApplyBy })
                         saving = false
-                        if (ok) onDismiss()
-                        else error = L10n.tr("Couldn't save — check the fields and your connection.", "Không lưu được — kiểm tra thông tin và kết nối.")
+                        if (failed == null) onDismiss() else error = failed
                     }
                 },
                 enabled = valid && !saving, modifier = Modifier.fillMaxWidth(),

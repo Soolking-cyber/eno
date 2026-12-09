@@ -164,7 +164,13 @@ fun PostScreen() {
         Dropdown(
             value = Categories.all.firstOrNull { it.slug == vm.categorySlug }?.name ?: L10n.tr("Choose…", "Chọn…"),
             options = Categories.all.map { it.name to it.slug },
-        ) { vm.categorySlug = it }
+        ) { vm.pickCategory(it) }
+        // A hiring post's "Apply by" day (ApplyBy.kt), right under the category that asks it: required, no prefill. Until
+        // it is set the field says what it needs and Post stays off (canSubmit), as the description's count does.
+        if (vm.applyByAsked) {
+            Spacer(Modifier.height(8.dp))
+            ApplyByField(vm.applyBy, onPick = { vm.applyBy = it })
+        }
 
         SectionTitle(L10n.tr("Details", "Chi tiết"))
         OutlinedTextField(vm.title, { vm.title = it }, label = { Text(L10n.tr("Title", "Tiêu đề")) }, singleLine = true, modifier = Modifier.fillMaxWidth())

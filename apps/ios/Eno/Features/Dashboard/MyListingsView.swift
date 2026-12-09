@@ -23,8 +23,49 @@ struct MyListing: Codable, Identifiable {
     // carries them; optional so an older payload still decodes.
     let description: String?
     let negotiable: Bool?
+    // A job's quick-edit asks its "Apply by" day (ApplyBy.swift), so the row says whether it is a hiring post — its
+    // category and intent, and whether it is a LINKED import (`affiliateUrl`: the job board's day, never asked) — and
+    // carries its stored attributes, which a save that sends the day sends back WHOLE: `attributes` is a replace on PATCH.
+    // All optional, so an older payload still decodes.
+    let listingType: String?
+    let category: CategoryRef?
+    let affiliateUrl: String?
+    let attributes: StoredAttributes?
+
+    struct CategoryRef: Codable { let slug: String? }
 
     var displayTitle: String { L10n.isVi ? (titleVi ?? title) : title }
+}
+
+/// A dashboard row's stored `attributes` as strings — the only values the server keeps there (core/listings.ts
+/// sanitizeAttributes). Lenient on purpose: a value of any other shape (a legacy row) is skipped, never thrown — one odd
+/// row must not fail the whole My Listings decode.
+struct StoredAttributes: Codable {
+    let values: [String: String]
+
+    private struct Key: CodingKey {
+        let stringValue: String
+        var intValue: Int? { nil }
+        init?(stringValue: String) { self.stringValue = stringValue }
+        init?(intValue: Int) { nil }
+    }
+
+    init(values: [String: String]) { self.values = values }
+
+    init(from decoder: Decoder) throws {
+        var out: [String: String] = [:]
+        if let c = try? decoder.container(keyedBy: Key.self) {
+            for k in c.allKeys {
+                if let v = try? c.decode(String.self, forKey: k) { out[k.stringValue] = v }
+            }
+        }
+        values = out
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var c = encoder.singleValueContainer()
+        try c.encode(values)
+    }
 }
 
 struct DashboardResponse: Codable {
