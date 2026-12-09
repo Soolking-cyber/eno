@@ -13,6 +13,7 @@ import { requestNow } from '@/lib/teach-guides/request-clock'
 import { TEACH_ROBOTS } from '@/lib/teach-guides/robots'
 import { teachCardImage, teachCardPaths } from '@/lib/teach-guides/share-cards'
 import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
+import { GuidePromoShelf } from '@/components/marketplace/guide-promo'
 import { articleStrings, swapStrings, type ArticleStrings } from '@/lib/i18n/article-text'
 import { VI_PILOT, folderPath, hasFolderTwin, hreflangOf, liveFolderOf, type FolderLang } from '@/lib/lang-pinned'
 
@@ -106,6 +107,9 @@ export default async function TeachGuidePage({ params }: Props) {
     eyebrow: guide.eyebrow,
     h1: guide.h1,
     intro: guide.intro,
+    // Under the intro (owner 2026-12-09), what this guide's reader can do on eno.vn: a guide about living here, the homes to
+    // rent; every other teach guide is for a teacher, so the teaching jobs and a free teacher profile.
+    promo: <GuidePromoShelf promo={entry.rail === 'homes' ? { topic: 'homes' } : { topic: 'teaching-jobs', action: 'join' }} />,
     canonical: at(teachPath(slug)),
     // The Article JSON-LD `image`: the guide's card in Google's three shapes, 16x9, 4x3 and 1x1.
     image: teachCardPaths(slug),

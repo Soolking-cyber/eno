@@ -227,6 +227,13 @@ export type ArticleContent = {
    * "On this page", and a repeated block inside the prose column would read as boilerplate in the text.
    */
   afterSections?: React.ReactNode
+  /**
+   * The eno.vn product or service the article is about, directly under the intro (owner 2026-12-09: "show nicely on top part of
+   * each article after first paragraph of intro"): a guide's GuidePromoShelf (guide-promo.tsx) — one swipeable lane of the
+   * listings, or a partner's shop. Not a section: it is not part of the article, so it stays out of "On this page".
+   * The node brings its own top margin.
+   */
+  promo?: React.ReactNode
 }
 
 /**
@@ -614,6 +621,9 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
           {/* 2026-11-07 audit: the lede at the body's 60ch measure and, from lg, its 18px. In the 3xl column it ran ~95 characters
               a line on a desktop, longer than any paragraph under it. */}
           <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-body lg:text-lg">{content.intro}</p>
+          {/* The guide's own product or service, right after the intro (owner 2026-12-09): before the contents row and the Key points,
+              so the reader learns in the first screen that what the article explains is on eno.vn. */}
+          {content.promo}
           {/* 2026-11-06 audit: with a lede row (a guide's Key points, the teach hub's facts, a vehicle hub's filters) the phone's
               contents row comes first, straight under the lede. Below a long Key points box it landed a screen or more down,
               behind the summary a reader may want to skip (judges: teach pages, the VinFast and driving-permit guides). With no

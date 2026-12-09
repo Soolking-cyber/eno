@@ -11,6 +11,8 @@ import Link from 'next/link'
 import { ChevronRight } from '@/components/ui/icons'
 import { Rows, Row } from '@/components/ui/rows'
 import { AdSenseSlot } from './adsense-slot'
+import { GuidePromoShelf } from './guide-promo'
+import { guidePromo } from '@/lib/guides/promo'
 import { HereLink, P, SeoArticle, type ArticleContent, type ArticleSection } from './seo-article'
 import { GuideFigure, TeachKeyPoints, teachGuideSections } from './teach-guide-body'
 import { guideImageSrc, readingMinutes, storedSize } from '@/lib/guides/guide-images'
@@ -324,10 +326,13 @@ export async function LibraryGuide({ slug, lang, seg }: { slug: string; lang: La
   const shown = folder ?? lang
   const liveHref = (href: string) => isLiveHref(href, now)
   const pair = entry.pair ? guideEntry(entry.pair) : null
+  // What the guide sells, under its intro (src/lib/guides/promo.ts): read from the slug, the same on every language's page.
+  const promo = guidePromo(slug)
   const content: ArticleContent = {
     eyebrow: guide.eyebrow,
     h1: guide.h1,
     intro: guide.intro,
+    ...(promo ? { promo: <GuidePromoShelf promo={promo} /> } : {}),
     canonical: at(guidePath(entry)),
     lang: shown,
     ...(folder ? { words, translationOf: guidePath(entry) } : {}),

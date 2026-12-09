@@ -37,6 +37,8 @@ vi.mock('./seo-listing-rail', () => ({
   ),
 }))
 // HereLink localises its href through the language context; a plain anchor here, as in hub-page.test.tsx.
+// The guide's promo lane reads the database (an async server component), like the rail above.
+vi.mock('@/components/marketplace/guide-promo', () => ({ GuidePromoShelf: () => null }))
 vi.mock('./here-link', () => ({ HereLink: ({ href, children }: { href: string; children: ReactNode }) => <a href={href}>{children}</a> }))
 // The real pages' clock and data reads (hub-page.test.tsx replaces the same ones).
 vi.mock('@/lib/teach-guides/request-clock', () => ({ requestNow: () => h.now }))
