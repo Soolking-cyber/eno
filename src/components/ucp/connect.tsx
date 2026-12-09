@@ -18,7 +18,7 @@ export function Connect({ mcpUrl, ucpUrl }: { mcpUrl: string; ucpUrl: string }) 
     { id: 'claude', label: 'Claude Code', mark: 'claude', code: `claude mcp add --transport http eno ${mcpUrl}` },
     { id: 'cursor', label: 'Cursor', mark: 'cursor', code: `# ~/.cursor/mcp.json\n${JSON.stringify({ mcpServers: { eno: { url: mcpUrl } } }, null, 2)}` },
     { id: 'gemini', label: 'Gemini CLI', mark: 'googlegemini', code: `gemini mcp add --transport http eno ${mcpUrl}` },
-    { id: 'vscode', label: 'GitHub Copilot', mark: 'githubcopilot', code: `code --add-mcp '${JSON.stringify({ name: 'eno', type: 'http', url: mcpUrl })}'` },
+    { id: 'vscode', label: 'Copilot in VS Code', mark: 'githubcopilot', code: `code --add-mcp '${JSON.stringify({ name: 'eno', type: 'http', url: mcpUrl })}'` },
     { id: 'ucp', label: 'UCP', mark: null, code: `curl ${ucpUrl}` },
   ]
   const [tab, setTab] = useState('claude')

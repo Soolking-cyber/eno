@@ -86,7 +86,7 @@ export function Plaza() {
         </div>
       </div>
       <p className="ucp-rule border-t px-6 py-6 text-lg text-muted-foreground sm:px-8" aria-live="polite">
-        <span className="font-bold text-ink">{quoted(a.q)}</span> {tr('Found on eno, in the chat.', 'Tìm thấy trên eno, ngay trong khung chat.')}
+        <span className="font-bold text-ink">{quoted(a.q)}</span> {tr('An example of what people ask.', 'Một ví dụ về điều mọi người hỏi.')}
       </p>
       <Tabs value={on} onValueChange={(v) => setOn(Number(v))}>
         <TabsList variant="line" className="ucp-tabrow h-auto w-full justify-start rounded-none bg-transparent p-0" aria-label={tr('Example questions', 'Câu hỏi ví dụ')}>

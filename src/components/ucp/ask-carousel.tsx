@@ -16,7 +16,7 @@ type Slide = { pic: RenderName; name: string; line: string }
 export function AskCarousel() {
   const { tr } = useLanguage()
   const slides: Slide[] = [
-    { pic: 'buy-coffee', name: tr('Coffee', 'Cà phê'), line: tr('A café owner asks for Robusta by the 60 kg bag. eno finds the wholesalers in Dak Lak, and the buyer asks them for a price.', 'Chủ quán hỏi mua Robusta theo bao 60 kg. eno tìm nhà bán sỉ ở Đắk Lắk, và người mua hỏi giá trực tiếp.') },
+    { pic: 'buy-coffee', name: tr('Coffee', 'Cà phê'), line: tr('A café owner asks for Robusta by the 60 kg bag. eno finds wholesalers who list on eno, and the buyer asks them for a price.', 'Chủ quán hỏi mua Robusta theo bao 60 kg. eno tìm nhà bán sỉ đăng tin trên eno, và người mua hỏi giá trực tiếp.') },
     { pic: 'buy-crafts', name: tr('Crafts', 'Thủ công'), line: tr('Someone asks for silk lanterns and Bát Tràng vases for a new shop. eno finds the makers, and the buyer messages them.', 'Ai đó tìm đèn lồng lụa và bình gốm Bát Tràng cho cửa hàng mới. eno tìm người làm, và người mua nhắn tin cho họ.') },
     { pic: 'buy-moto', name: tr('Vehicles', 'Xe cộ'), line: tr('A visitor asks for a scooter and a helmet for a month in Da Nang. eno finds the rental shops, and they arrange it directly.', 'Du khách cần thuê xe máy và mũ bảo hiểm một tháng ở Đà Nẵng. eno tìm cửa hàng cho thuê, và hai bên thoả thuận trực tiếp.') },
     { pic: 'buy-phones', name: tr('Electronics', 'Điện tử'), line: tr('Someone asks for a used iPhone 15, unlocked, under 15 million. eno returns the phones that fit, and the buyer asks the seller.', 'Ai đó tìm iPhone 15 cũ, bản quốc tế, dưới 15 triệu. eno trả về các máy phù hợp, và người mua hỏi người bán.') },
@@ -52,7 +52,10 @@ export function AskCarousel() {
           ))}
         </CarouselContent>
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-10">
-          <p className="ucp-h4 w-40 shrink-0 text-ink">{s.name}</p>
+          <div className="w-40 shrink-0">
+            <p className="ucp-h4 text-ink">{s.name}</p>
+            <span className="mt-2 inline-block rounded-full bg-tint px-2.5 py-1 text-t-meta text-body">{tr('Illustration', 'Minh hoạ')}</span>
+          </div>
           <p className="max-w-xl flex-1 text-lg text-body" aria-live="polite">{s.line}</p>
           <div className="flex gap-2 sm:ml-auto">
             <CarouselPrevious variant="outline" size="icon" className="static size-11 translate-none rounded-full" />
