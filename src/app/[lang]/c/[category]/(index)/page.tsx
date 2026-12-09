@@ -32,6 +32,7 @@ import { staleBelowFloor } from '@/lib/stale-noindex'
 import { db } from '@/lib/db'
 import { diverseFeedWindow, feedPageAfterHead } from '@/lib/feed-window'
 import { CATEGORY_PAGE_SIZE, categoryPageHref, categoryPageNumber, lastCategoryPage, pagedCategoryHead } from '@/lib/category-pages'
+import { pastLastPage, tagPagedRender } from '@/lib/category-pages-server'
 import { diversifyBySeller, sharedSeatsFor } from '@/lib/feed-diversity'
 import { serializeListingCard, LISTING_CARD_SELECT } from '@/lib/serialize'
 import { localizeListingTitles } from '@/lib/translate'
@@ -135,7 +136,8 @@ export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]
   if (!loaded) notFound()
   const head = liveFolderOf(lang) ? await folderHead(lang, md, 'category', { name: loaded.cat.name }) : md
   const lastPage = lastCategoryPage(await gridTotal(loaded.cat, loaded.live))
-  if (page > lastPage) notFound()
+  // Past the last page: a 404 kept a minute, not this page's 6 h (category-pages-server.ts).
+  if (page > lastPage) await pastLastPage()
   // rel=prev/next on every page; from page 2 the canonical, hreflang and og:url are the page's own (src/lib/category-pages.ts).
   return pagedCategoryHead(head, page, lastPage, pageLang(lang))
 }
@@ -290,9 +292,12 @@ export default async function CategoryPage({ params }: Props) {
    * "Also here" link below the grid. Composed through AND, like RENTAL_PLACES.
    */
   const homes = rentalsFacts?.homes && rentalsFacts.homes.total > 0 ? rentalsFacts.homes : null
-  // A page past the grid's last (`serverScope.total` below; gridTotal() for the head) is a 404, before any listing read.
+  // A page past the grid's last (`serverScope.total` below; gridTotal() for the head) is a 404, before any listing read — kept a
+  // minute, not 6 h, so a next link made when stock grows never lands on it (category-pages-server.ts).
   const lastPage = lastCategoryPage(homes?.total ?? rentalsFacts?.total ?? total)
-  if (page > lastPage) notFound()
+  if (page > lastPage) await pastLastPage()
+  // Page N ≥ 2 carries this category's tag, so a purge of /c/<category> reaches it (revalidate-lang.ts) and no other category's.
+  if (page > 1) await tagPagedRender(cat.slug)
   const scopedWhere = await scopedListingWhere(
     homes ? { AND: [base, RENTAL_PLACES, { subcategorySlug: { in: [...HOME_RENTAL_SUBCATS] } }] }
     : rentalsFacts ? { AND: [base, RENTAL_PLACES] } : base, { teachers: true })

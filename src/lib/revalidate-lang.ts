@@ -1,7 +1,7 @@
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 import { LANG_VARIANTS } from './lang-variant'
 import { VI_PILOT, folderOf, hasFolderTwin } from './lang-pinned'
-import { PAGE_SEGMENT } from './category-pages'
+import { pagedTag } from './category-pages'
 
 /**
  * ⛔ PURGE A PUBLIC PATH IN EVERY LANGUAGE — `revalidatePath('/listings/x')` NO LONGER PURGES ANYTHING.
@@ -26,16 +26,14 @@ export function revalidatePublicPath(path: string, type?: 'page' | 'layout'): vo
   // the only kind a folder renders; none while no folder is live.
   for (const lang of VI_PILOT.folders ?? []) if (hasFolderTwin(path, lang, VI_PILOT)) revalidatePath(`/${folderOf(lang)}${path === '/' ? '' : path}`, type)
   // ⛔ AND A CATEGORY OR DISTRICT PAGE'S LATER PAGES (src/lib/category-pages.ts, 2026-12-10): `/c/teachers?page=2` is the ISR
-  // entry `/en/c/teachers/~p/2`, which no path above names, and its page number is not known here. Purged by the paged route's
-  // own pattern instead — every category's (or every district's) later pages at once, since the tag carries no slug; that costs
-  // them one regeneration each on their next request. The tag is Next's own (revalidate-lang.test.ts derives it from the files).
-  const paged = pagedRouteOf(path)
-  if (paged) revalidatePath(paged, 'page')
+  // entry `/en/c/teachers/~p/2`, which no path above names, and its page number is not known here. Every later page of a category
+  // (and of its districts) carries the category's own tag (pagedTag, category-pages-server.ts tagPagedRender), expired here at
+  // once — like a path purge — and no other category's: /c/teachers is purged on every teacher save (teachers/revalidate.ts).
+  const slug = pagedCategoryOf(path)
+  if (slug) revalidateTag(pagedTag(slug), { expire: 0 })
 }
 
-/** The `~p/[page]` route under a public category (`/c/x`) or district (`/c/x/y`) path, or null for any other path. */
-export function pagedRouteOf(path: string): string | null {
-  if (/^\/c\/[^/[\]]+$/.test(path)) return `/[lang]/c/[category]/(index)/${PAGE_SEGMENT}/[page]`
-  if (/^\/c\/[^/[\]]+\/[^/[\]]+$/.test(path)) return `/[lang]/c/[category]/[district]/${PAGE_SEGMENT}/[page]`
-  return null
+/** The category of a public category (`/c/x`) or district (`/c/x/y`) path, or null for any other path (and for a pattern). */
+export function pagedCategoryOf(path: string): string | null {
+  return /^\/c\/([^/[\]]+)(?:\/[^/[\]]+)?$/.exec(path)?.[1] ?? null
 }

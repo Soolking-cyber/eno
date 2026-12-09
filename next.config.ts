@@ -1161,17 +1161,6 @@ const nextConfig: NextConfig = {
         { source: "/:lang(en|vi)", has: acceptsMarkdown(), destination: "/md/home" },
         { source: "/:lang(en|vi)/privacy", has: acceptsMarkdown(), destination: "/md/privacy" },
         { source: "/:lang(en|vi)/terms", has: acceptsMarkdown(), destination: "/md/terms" },
-        /**
-         * ── THE CATEGORY AND DISTRICT PAGES, AND THEIR LATER PAGES (2026-12-10, src/app/md/category) ──────────────────────
-         * Each shape the proxy renders them at: `/c/x`, `/c/x/~p/N` (its `?page=N`, src/lib/category-pages.ts), `/c/x/y` and
-         * `/c/x/y/~p/N`. Real pages, so beforeFiles, as `/` above. To path params, never a destination query (a route handler
-         * does not see one — the protected-resource note below). ⛔ NEVER /c/teachers (the lookahead): its cards are people's
-         * profiles, which no agent surface serves; the route refuses it too. Live language folders (`/ko/c/…`) keep their HTML.
-         */
-        { source: "/:lang(en|vi)/c/:category((?!teachers(?![a-z0-9-]))[a-z0-9-]+)", has: acceptsMarkdown(), destination: "/md/category/:lang/:category" },
-        { source: "/:lang(en|vi)/c/:category((?!teachers(?![a-z0-9-]))[a-z0-9-]+)/~p/:page([0-9]+)", has: acceptsMarkdown(), destination: "/md/category/:lang/:category/~p/:page" },
-        { source: "/:lang(en|vi)/c/:category((?!teachers(?![a-z0-9-]))[a-z0-9-]+)/:district([a-z0-9-]+)", has: acceptsMarkdown(), destination: "/md/category/:lang/:category/:district" },
-        { source: "/:lang(en|vi)/c/:category((?!teachers(?![a-z0-9-]))[a-z0-9-]+)/:district([a-z0-9-]+)/~p/:page([0-9]+)", has: acceptsMarkdown(), destination: "/md/category/:lang/:category/:district/~p/:page" },
       ],
       afterFiles: [
         {

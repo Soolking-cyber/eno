@@ -1,51 +1,39 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { join, relative, sep } from 'node:path'
-import { readdirSync } from 'node:fs'
 
 /**
- * ⛔ A CATEGORY PURGE REACHES ITS LATER PAGES (2026-12-10, src/lib/category-pages.ts). `/c/teachers?page=2` is the ISR entry
- * `/en/c/teachers/~p/2`, which the path purge cannot name — and /c/teachers carries a purge that must withdraw a profile
- * (an identity decision, a takedown). The paged route's own pattern does it; this checks the tag against Next's own derivation
- * from the real route files, so moving them cannot quietly turn the purge into a no-op.
+ * ⛔ A CATEGORY PURGE REACHES ITS LATER PAGES, AND NO OTHER CATEGORY'S (2026-12-10, src/lib/category-pages.ts). `/c/teachers?page=2`
+ * is the ISR entry `/en/c/teachers/~p/2`, which the path purge cannot name — and /c/teachers carries a purge that must withdraw a
+ * profile (an identity decision, a takedown). Every later page carries its category's tag (category-pages-server.test.ts holds
+ * that the render takes it), expired here; the paged ROUTE's tag would have expired every category's later pages on every
+ * teacher save (teachers/revalidate.ts).
  */
-const purged = vi.hoisted(() => [] as [string, string | undefined][])
-vi.mock('next/cache', () => ({ revalidatePath: (p: string, t?: string) => { purged.push([p, t]) } }))
+const purged = vi.hoisted(() => [] as unknown[][])
+vi.mock('next/cache', () => ({
+  revalidatePath: (p: string, t?: string) => { purged.push(['path', p, t]) },
+  revalidateTag: (tag: string, profile: unknown) => { purged.push(['tag', tag, profile]) },
+}))
 
-const { revalidatePublicPath, pagedRouteOf } = await import('./revalidate-lang')
+const { revalidatePublicPath, pagedCategoryOf } = await import('./revalidate-lang')
 
 beforeEach(() => { purged.length = 0 })
 
 describe('revalidatePublicPath — a category or district page\'s later pages', () => {
-  it('/c/teachers: both variants, then every category\'s later pages by the paged route\'s pattern', () => {
+  it('/c/teachers: both variants, then the later pages of /c/teachers alone, at once', () => {
     revalidatePublicPath('/c/teachers')
-    expect(purged).toEqual([['/en/c/teachers', undefined], ['/vi/c/teachers', undefined], ['/[lang]/c/[category]/(index)/~p/[page]', 'page']])
+    expect(purged).toEqual([['path', '/en/c/teachers', undefined], ['path', '/vi/c/teachers', undefined], ['tag', 'c-paged:teachers', { expire: 0 }]])
   })
 
-  it('a district: the district pages\' later pages', () => {
+  it('a district: its category\'s later pages (district pages carry the category\'s tag)', () => {
     revalidatePublicPath('/c/teachers/d7')
-    expect(purged.at(-1)).toEqual(['/[lang]/c/[category]/[district]/~p/[page]', 'page'])
+    expect(purged.at(-1)).toEqual(['tag', 'c-paged:teachers', { expire: 0 }])
   })
 
   it('any other path, and a pattern, purge nothing more', () => {
     revalidatePublicPath('/listings/x')
     revalidatePublicPath('/c/[category]', 'page')
     revalidatePublicPath('/')
-    expect(purged.map(([p]) => p)).toEqual(['/en/listings/x', '/vi/listings/x', '/[lang]/c/[category]', '/en', '/vi'])
-    for (const p of ['/c', '/c/x/y/z', '/listings/x', '/c/[category]']) expect(pagedRouteOf(p), p).toBeNull()
-  })
-
-  it('the pattern is a tag each paged page really carries (Next\'s own derivation from the route files)', async () => {
-    const { getImplicitTags } = await import('next/dist/server/lib/implicit-tags')
-    const root = join(process.cwd(), 'src/app')
-    const cases: [string, string, string][] = [
-      ['[lang]/c/[category]/(index)/~p/[page]', '/c/teachers', '/en/c/teachers/~p/2'],
-      ['[lang]/c/[category]/[district]/~p/[page]', '/c/teachers/d7', '/vi/c/teachers/d7/~p/3'],
-    ]
-    for (const [dir, path, pathname] of cases) {
-      expect(readdirSync(join(root, dir))).toContain('page.tsx')
-      const routeKey = '/' + relative(root, join(root, dir, 'page')).split(sep).join('/')
-      const { tags } = await getImplicitTags(routeKey, pathname, null)
-      expect(tags, routeKey).toContain(`_N_T_${pagedRouteOf(path)}/page`)
-    }
+    expect(purged.map(([, p]) => p)).toEqual(['/en/listings/x', '/vi/listings/x', '/[lang]/c/[category]', '/en', '/vi'])
+    for (const p of ['/c', '/c/x/y/z', '/listings/x', '/c/[category]', '/c/x/[district]']) expect(pagedCategoryOf(p), p).toBeNull()
+    expect(pagedCategoryOf('/c/rentals/d2')).toBe('rentals')
   })
 })

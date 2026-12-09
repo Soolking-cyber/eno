@@ -20,8 +20,18 @@ export const PAGE_PARAM = 'page'
 export const PAGE_SEGMENT = '~p'
 /** Cards a category or district page server-renders, and Show more's step ((index)/page.tsx, [district]/page.tsx). */
 export const CATEGORY_PAGE_SIZE = 24
-/** No reader pages this far; at 24 a page it is 12,000 listings. A page past it is a 404 before any render. */
-export const MAX_CATEGORY_PAGE = 500
+/**
+ * The deepest page any scope has: 4,800 listings at 24 a page (2026-12-10: /c/rentals, the deepest, holds ~193). A page past it is a
+ * 404 before any render, so a crawler walking rel=next cannot turn the series into thousands of deep-OFFSET reads on the live DB.
+ */
+export const MAX_CATEGORY_PAGE = 200
+
+/**
+ * THE TAG EVERY LATER PAGE (`?page=N`, N ≥ 2) OF ONE CATEGORY CARRIES — its own and its districts' (category-pages-server.ts
+ * tagPagedRender). A purge of `/c/<category>` or one of its districts expires them by it (revalidate-lang.ts): their page numbers
+ * are not known at purge time, and the paged ROUTE's tag would expire every category's later pages on every teacher save.
+ */
+export const pagedTag = (categorySlug: string) => `c-paged:${categorySlug}`
 
 /** `/c/<category>` or `/c/<category>/<district>` — the two pages that take `?page`. */
 const CATEGORY_PATH = /^\/c\/[^/]+(?:\/[^/]+)?$/
@@ -93,7 +103,7 @@ export function pagedCategoryHead(md: Metadata, page: number, lastPage: number, 
   const languages = md.alternates?.languages
     ? Object.fromEntries(Object.entries(md.alternates.languages).map(([k, v]) => [k, typeof v === 'string' ? categoryPageHref(v, page) : v]))
     : undefined
-  // The description opens with the page, so 500 pages of one scope are not 500 identical descriptions (review 2026-12-10).
+  // The description opens with the page, so a scope's pages are not one description 200 times (review 2026-12-10).
   const lead = (d: unknown) => (typeof d === 'string' && d ? `${lang === 'vi' ? 'Trang' : 'Page'} ${page}: ${d}` : d)
   const shared = (o: object) => {
     const x = o as { title?: unknown; description?: unknown }

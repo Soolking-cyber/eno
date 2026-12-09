@@ -52,8 +52,10 @@ describe('the page number, the last page, the address', () => {
     for (const raw of ['1', '0', '02', 'x', '', String(MAX_CATEGORY_PAGE + 1), '9999999']) expect(categoryPageNumber(raw), raw).toBeNull()
   })
 
-  it('lastCategoryPage: 24 a page, at least 1, at most the cap', () => {
+  it('lastCategoryPage: 24 a page, at least 1, at most the cap (200: /c/rentals, the deepest, is ~193)', () => {
     expect(CATEGORY_PAGE_SIZE).toBe(24)
+    expect(MAX_CATEGORY_PAGE).toBe(200)
+    expect(lastCategoryPage(4_632)).toBe(193)
     expect(lastCategoryPage(0)).toBe(1)
     expect(lastCategoryPage(24)).toBe(1)
     expect(lastCategoryPage(26)).toBe(2)
@@ -96,7 +98,7 @@ describe('pagedCategoryHead — canonical, robots, hreflang, prev/next, title', 
     expect((md.openGraph as { url?: string }).url).toBe('https://eno.vn/c/jobs?page=2')
     expect(md.pagination).toEqual({ previous: 'https://eno.vn/c/jobs', next: 'https://eno.vn/c/jobs?page=3' })
     expect(md.title).toBe(`Jobs in Vietnam: Teaching, Hospitality, Sales — page 2 | ${SITE_NAME}`)
-    // …and in the description and the share card's title, so the series is not one description 500 times.
+    // …and in the description and the share card's title, so the series is not one description 200 times.
     expect(md.description).toBe('Page 2: 26 jobs.')
     expect((md.openGraph as { title?: string }).title).toBe('Jobs — page 2')
     // Page 1 keeps its own words.

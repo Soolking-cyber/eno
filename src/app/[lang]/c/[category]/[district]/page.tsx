@@ -23,6 +23,7 @@ import { db } from '@/lib/db'
 import { serializeListingCard, LISTING_CARD_SELECT } from '@/lib/serialize'
 import { diverseFeedWindow, feedPageAfterHead } from '@/lib/feed-window'
 import { CATEGORY_PAGE_SIZE, categoryPageHref, categoryPageNumber, lastCategoryPage, pagedCategoryHead } from '@/lib/category-pages'
+import { pastLastPage, tagPagedRender } from '@/lib/category-pages-server'
 import { diversifyBySeller, sharedSeatsFor } from '@/lib/feed-diversity'
 import { localizeListingTitles } from '@/lib/translate'
 import { adminPrefixTarget, districtScopeForSlug } from '@/lib/district-slug'
@@ -307,9 +308,10 @@ async function resolve(params: Props['params']) {
   // target would hand the Vietnamese twin to the English URL (phase-1 /vi families, 2026-11-19).
   // …keeping the page asked for: `/c/rentals/quan-2?page=2` is page 2 of `/c/rentals/d2`.
   if (canonical !== district) permanentRedirect(categoryPageHref(localizedHref(`/c/${data.cat.slug}/${canonical}`, lang), page))
-  // A page past the grid's last (`serverScope.total` below: the homes while the grid is homes) is a 404 like an unknown place.
+  // A page past the grid's last (`serverScope.total` below: the homes while the grid is homes) is a 404 like an unknown place —
+  // kept a minute, not 24 h, so a next link made when stock grows never lands on it (category-pages-server.ts).
   const lastPage = lastCategoryPage(data.homes ? data.homes.total : data.total)
-  if (page > lastPage) notFound()
+  if (page > lastPage) await pastLastPage()
   // `lang` is the copy's language (en | vi); `seg` the `[lang]` segment itself, which a live language folder's page (`ko`) keeps
   // for its canonical and its links (src/lib/lang-pinned.ts LIVE_FOLDERS) — with no folder live they are the same.
   return { lang: pageLang(lang), seg: lang, district: canonical, data, page, lastPage }
@@ -434,6 +436,8 @@ export default async function CategoryDistrictPage({ params }: Props) {
   const cityPagesP = city && !cityPage ? loadRentalCityChips(cat.id, cat.slug) : Promise.resolve([])
   // ⚡ PAYLOAD (speed plan item 8): /vi embeds no titleI18n (vi renders from titleVi); /en only `en` (PAGE_EMBED_LANGS).
   // Page N ≥ 2 (src/lib/category-pages.ts) is the API's own offset (N−1)×DISTRICT_PAGE_SIZE over the same dealt head.
+  // Page N ≥ 2 carries its category's tag, so a purge of /c/<category>/<district> reaches it (revalidate-lang.ts).
+  if (page > 1) await tagPagedRender(cat.slug)
   const pageRows = page === 1
     ? matched
     : await feedPageAfterHead(dealt, listed, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { offset: (page - 1) * DISTRICT_PAGE_SIZE, limit: DISTRICT_PAGE_SIZE }, { teachers: true })

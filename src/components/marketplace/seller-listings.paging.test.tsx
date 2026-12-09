@@ -96,8 +96,8 @@ describe('SellerListings with `paging` — Show more is the next page', () => {
     await waitFor(() => expect(screen.getAllByTestId('card')).toHaveLength(47))
     expect(screen.getByRole('link', { name: 'Show more' }).getAttribute('href')).toBe('/c/rentals/d2?page=3')
     cleanup()
-    // Page 500 of a scope that holds more: no ?page=501 (the proxy's 404); the button still loads in place.
-    renderPage(500, rows(11_976, 24), 20_000)
+    // Page 200 of a scope that holds more: no ?page=201 (the proxy's 404); the button still loads in place.
+    renderPage(200, rows(4_776, 24), 20_000)
     expect(screen.queryByRole('link', { name: 'Show more' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Show more' })).toBeTruthy()
   })

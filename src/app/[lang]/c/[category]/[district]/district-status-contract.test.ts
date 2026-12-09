@@ -46,7 +46,7 @@ describe('/c/<category>/<district> status contract', () => {
     expect(resolver).toMatch(/permanentRedirect\(categoryPageHref\(localizedHref\(`\/c\/\$\{data\.cat\.slug\}\/\$\{canonical\}`, lang\), page\)\)/)
     // A page past the last is the same real 404, decided in the same resolver.
     expect(resolver).toMatch(/if \(page === null\) notFound\(\)/)
-    expect(resolver).toMatch(/if \(page > lastPage\) notFound\(\)/)
+    expect(resolver).toMatch(/if \(page > lastPage\) await pastLastPage\(\)/)
     expect(src).toMatch(/baseMetadata\(\{ params \}: Props\)[^{]*\{\s*const \{[^}]*\} = await resolve\(params\)/)
     expect(src).toMatch(/CategoryDistrictPage\(\{ params \}: Props\)[^{]*\{\s*const \{[^}]*\} = await resolve\(params\)/)
   })

@@ -268,7 +268,7 @@ vi.mock('@/lib/service-deal-server', async () => ({
 }))
 vi.mock('@/lib/mail', () => ({ sendMail: async () => true, mailEnabled: () => false }))
 vi.mock('@/lib/log', () => ({ logError: () => {}, logWarn: () => {}, logInfo: () => {} }))
-vi.mock('next/cache', () => ({ revalidatePath: (p: string) => { h.revalidated.push(p) } }))
+vi.mock('next/cache', () => ({ revalidatePath: (p: string) => { h.revalidated.push(p) }, revalidateTag: (t: string) => { h.revalidated.push(`tag:${t}`) } }))
 vi.mock('next/server', async (orig) => ({
   ...(await orig<Record<string, unknown>>()),
   after: (fn: () => unknown) => { void fn() },
@@ -1523,8 +1523,8 @@ describe('the accepted wire change — and what it must NOT swallow', () => {
  * did before, and nothing is read for it. Both languages, beside the home page.
  */
 describe('/c/teachers — every moderation takedown of a teacher profile purges it, and only then', () => {
-  // …and its later pages (`?page=N`, src/lib/category-pages.ts), by the paged route's own pattern (revalidate-lang.ts).
-  const TEACHER_PAGES = ['/en/c/teachers', '/vi/c/teachers', '/[lang]/c/[category]/(index)/~p/[page]']
+  // …and its later pages (`?page=N`, src/lib/category-pages.ts), by the category's paged tag (revalidate-lang.ts).
+  const TEACHER_PAGES = ['/en/c/teachers', '/vi/c/teachers', 'tag:c-paged:teachers']
   const rep = (over: Row = {}) => ({ id: 'r1', status: 'open', targetProfileId: 'p1', targetSellerId: null, listingId: 'l1', severity: null, reporterProfileId: null, ...over })
 
   it('unpublish: a teacher profile → its page, the home page and /c/teachers; another listing → no /c/teachers', async () => {

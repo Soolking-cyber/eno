@@ -42,7 +42,8 @@ describe('?page=N on a category or district page', () => {
   })
 
   it('⛔ a page past the cap, and the hidden segment asked for by name, end on the 404 page', async () => {
-    expect((await run('/c/jobs?page=501', { 'accept-language': 'en' })).rewrite).toBe('/en/~/not-found?page=501')
+    expect((await run('/c/jobs?page=200', { 'accept-language': 'en' })).rewrite).toBe('/en/c/jobs/~p/200?page=200')
+    expect((await run('/c/jobs?page=201', { 'accept-language': 'en' })).rewrite).toBe('/en/~/not-found?page=201')
     expect((await run('/c/jobs/~p/2', { 'accept-language': 'en' })).rewrite).toBe('/en/~/not-found')
     expect((await run('/c/rentals/d2/%7Ep/2', { 'accept-language': 'en' })).rewrite).toBe('/en/~/not-found')
     // A /vi or folder spelling of it is no twin, so it 404s the way any such path does.

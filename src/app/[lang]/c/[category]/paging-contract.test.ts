@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
  * ⛔ `?page=N` ON THE CATEGORY AND DISTRICT PAGES (2026-12-10, src/lib/category-pages.ts) — read as source, because these are
  * async server pages over a live database (scope-parity-contract.test.ts's reason). The behaviour under each rule is unit-tested
  * where it lives: the rows (feed-window.test.ts feedPageAfterHead), the head (category-pages.test.ts), the proxy
- * (proxy.category-pages.test.ts), Show more (seller-listings.paging.test.tsx), the markdown (md/category).
+ * (proxy.category-pages.test.ts), Show more (seller-listings.paging.test.tsx), the short-lived 404 (category-pages-server.test.ts).
  */
 const DIR = join(process.cwd(), 'src/app/[lang]/c/[category]')
 const code = (f: string) => readFileSync(join(DIR, f), 'utf8').replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
@@ -28,14 +28,21 @@ describe.each(PAGES)('$file', ({ file, size, revalidate }) => {
     expect(src).toMatch(/page === 1\s*\?/)
   })
 
+  it('page N ≥ 2 carries its category\'s tag, so a purge of the category reaches it (revalidate-lang.ts)', () => {
+    expect(src).toMatch(/if \(page > 1\) await tagPagedRender\(cat\.slug\)/)
+  })
+
   it('the grid knows its page: Show more continues from it and links the next one at the page\'s own address', () => {
     expect(src).toMatch(/paging: \{ page, base: localizedHref\(`\/c\/\$\{cat\.slug\}(?:\/\$\{district\})?`, (lang|seg)\) \}/)
   })
 
-  it('the head is paged (rel=prev/next; canonical, hreflang and og:url from page 2), and a page past the last is a 404', () => {
+  it('the head is paged (rel=prev/next; canonical, hreflang and og:url from page 2), and a page past the last is a SHORT-LIVED 404', () => {
     expect(src).toMatch(/return pagedCategoryHead\(head, page, lastPage, (pageLang\(lang\)|copyLang)\)/)
     expect(src).toMatch(/if \(page === null\) notFound\(\)/)
-    expect(src).toMatch(/if \(page > lastPage\) notFound\(\)/)
+    // ⛔ Never a plain notFound() past the last page: that 404 would be stored for the page's whole ISR window.
+    expect(src).toMatch(/if \(page > lastPage\) await pastLastPage\(\)/)
+    expect(src).not.toMatch(/if \(page > lastPage\) notFound\(\)/)
+    expect(src).toMatch(/import \{ pastLastPage, tagPagedRender \} from '@\/lib\/category-pages-server'/)
   })
 
   it('its `~p/[page]` route is this page, on this page\'s ISR window', () => {
