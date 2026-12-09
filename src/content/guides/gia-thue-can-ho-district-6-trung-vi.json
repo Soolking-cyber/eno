@@ -1,0 +1,425 @@
+{
+  "slug": "gia-thue-can-ho-district-6-trung-vi",
+  "title": "Giá thuê căn hộ District 6: trung vị và giá theo m² (2026)",
+  "description": "Giá thuê căn hộ chào bán tại District 6, Ho Chi Minh City ngày 8 tháng 12 năm 2026 theo eno.vn Rent Index: trung vị, nửa giữa, studio và giá theo m².",
+  "h1": "Giá thuê căn hộ tại District 6, Ho Chi Minh City: trung vị, studio và giá thuê theo m²",
+  "eyebrow": "Giá thuê theo khu vực",
+  "intro": "Vào ngày 8 tháng 12 năm 2026, giá thuê chào bán trung vị của căn hộ tại District 6, Ho Chi Minh City thấp hơn khoảng 12% so với trung vị toàn thành phố, theo eno.vn Rent Index, dựa trên 28 tin đăng. Trong số 28 tin đó có 21 tin studio, và trung vị giá thuê studio của District 6 bằng trung vị studio toàn thành phố. Đây là giá chào bán trên các tin đăng eno.vn đang hoạt động, được tính lại mỗi ngày, chứ không phải hợp đồng thuê đã ký. Trang cho thuê District 6 trên eno.vn hiển thị cùng các mức trung vị như hiện tại.",
+  "keyPoints": [
+    "Vào ngày 8 tháng 12 năm 2026, [eno.vn Rent Index](/hcmc-rent-index) ghi nhận căn hộ trung vị ở District 6 có giá **{{vnd:4850000}} mỗi tháng**, với nửa giữa từ {{vnd:4200000-6975000}}, dựa trên 28 tin đăng.",
+    "Vào ngày 8 tháng 12 năm 2026, trung vị giá thuê studio ở District 6 là {{vnd:4500000}} mỗi tháng, dựa trên 21 tin đăng. Mức này bằng trung vị studio toàn thành phố cùng ngày.",
+    "Vào ngày 8 tháng 12 năm 2026, căn hộ trung vị ở District 6 chào giá {{vnd:250000}} mỗi m² mỗi tháng, bằng trung vị căn hộ toàn thành phố.",
+    "Vào ngày 8 tháng 12 năm 2026, District 6 có 1 tin căn hộ 1 phòng ngủ, 6 tin 2 phòng ngủ và 0 tin 3 phòng ngủ. Chỉ số không công bố trung vị khi có dưới 10 tin, nên hướng dẫn này không đưa ra mức nào cho các loại đó.",
+    "Để xem giá hiện tại, mở [trang cho thuê District 6 trên eno.vn](/c/rentals/d6). Trang đó tính lại cùng các mức trung vị mỗi ngày."
+  ],
+  "sections": [
+    {
+      "id": "average-apartment-rent-in-district-6",
+      "title": "Giá thuê căn hộ trung bình ở District 6 là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trung vị giá thuê chào bán của căn hộ ở District 6 là **{{vnd:4850000}} mỗi tháng** vào ngày 8 tháng 12 năm 2026, theo [eno.vn Rent Index](/hcmc-rent-index). Nửa giữa các tin đăng chào giá từ {{vnd:4200000}} đến {{vnd:6975000}} mỗi tháng. Các con số này lấy từ 28 tin đăng căn hộ."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê chào bán mỗi tháng ở District 6, [eno.vn Rent Index](/hcmc-rent-index), ngày 8 tháng 12 năm 2026. 28 căn hộ, 21 studio. Loại dưới 10 tin bị loại khỏi bảng.",
+          "headers": [
+            "Loại",
+            "Số tin đăng",
+            "Trung vị giá chào thuê",
+            "Nửa giữa (phân vị 25–75)",
+            "Trung vị theo m²"
+          ],
+          "rows": [
+            [
+              "Mọi căn hộ",
+              "28",
+              "{{vnd:4850000}}",
+              "{{vnd:4200000-6975000}}",
+              "{{vnd:250000}}"
+            ],
+            [
+              "Studio",
+              "21",
+              "{{vnd:4500000}}",
+              "{{vnd:4000000-5000000}}",
+              "{{vnd:231000}}"
+            ],
+            [
+              "1 phòng ngủ",
+              "1",
+              "chưa công bố (dưới 10)",
+              "–",
+              "–"
+            ],
+            [
+              "2 phòng ngủ",
+              "6",
+              "chưa công bố (dưới 10)",
+              "–",
+              "–"
+            ],
+            [
+              "3+ phòng ngủ",
+              "0",
+              "chưa công bố (dưới 10)",
+              "–",
+              "–"
+            ],
+            [
+              "**Toàn thành phố, mọi căn hộ**",
+              "4,132",
+              "{{vnd:5500000}}",
+              "{{vnd:3900000-10285000}}",
+              "{{vnd:250000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chỉ số dùng **trung vị**, không dùng trung bình. Trung vị là mức giá chào ở giữa: một nửa tin đăng chào thấp hơn và nửa còn lại cao hơn. Người tìm “giá thuê căn hộ trung bình” thường cần con số này. Vài tin đắt tiền có thể kéo trung bình lên nhiều, nhưng hầu như không làm trung vị thay đổi."
+        },
+        {
+          "type": "p",
+          "text": "Các số liệu ở đây lấy từ tệp CSV của chỉ số, làm tròn đến gần {{vnd:1000}}. Trang [Rent Index](/hcmc-rent-index) làm tròn giá thuê đến gần {{vnd:100000}}. Vào ngày 8 tháng 12 năm 2026, trang đó hiển thị trung vị District 6 là {{vnd:4900000}} và đầu nửa giữa là {{vnd:7000000}}. Cả hai đều lấy từ cùng một dữ liệu."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Các số liệu này có mốc thời gian",
+          "text": "Mọi con số trong hướng dẫn này tính đến ảnh chụp dữ liệu ngày **8 tháng 12 năm 2026**. Chỉ số được tính lại mỗi ngày một lần, nên khi bạn đọc, các số liệu có thể đã thay đổi. Để xem trung vị hôm nay, mở [trang cho thuê District 6 trên eno.vn](/c/rentals/d6)."
+        }
+      ]
+    },
+    {
+      "id": "district-6-compared-with-the-city",
+      "title": "Giá thuê ở District 6 so với thành phố và các quận khác thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vào ngày 8 tháng 12 năm 2026, căn hộ District 6 chào giá thấp hơn khoảng 12% so với trung vị căn hộ toàn thành phố, theo [eno.vn Rent Index](/hcmc-rent-index). Giá thuê theo m² ngang bằng thành phố, đều là {{vnd:250000}} mỗi m² mỗi tháng. Vì vậy trung vị thấp hơn của District 6 đến từ những căn nhỏ hơn, chứ không phải do không gian rẻ hơn."
+        },
+        {
+          "type": "p",
+          "text": "Phần lớn khoảng cách đến từ cơ cấu căn hộ. Vào ngày 8 tháng 12 năm 2026, 21 trên 28 tin căn hộ District 6 là studio, tức 75%. Trên toàn thành phố, studio chiếm 2.750 trên 4.132 tin căn hộ, khoảng 67%. Khi một khu có nhiều căn nhỏ hơn, trung vị chung của khu đó giảm, dù giá mỗi m² vẫn như nhau."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê chào bán mỗi tháng theo khu vực, [eno.vn Rent Index](/hcmc-rent-index), ngày 8 tháng 12 năm 2026. Số tin chỉ tính cho ngày đó.",
+          "headers": [
+            "Khu vực",
+            "Số tin đăng căn hộ",
+            "Trung vị giá chào thuê",
+            "Nửa giữa",
+            "Trung vị theo m²"
+          ],
+          "rows": [
+            [
+              "**District 6**",
+              "28",
+              "{{vnd:4850000}}",
+              "{{vnd:4200000-6975000}}",
+              "{{vnd:250000}}"
+            ],
+            [
+              "Ho Chi Minh City (tất cả)",
+              "4,132",
+              "{{vnd:5500000}}",
+              "{{vnd:3900000-10285000}}",
+              "{{vnd:250000}}"
+            ],
+            [
+              "District 5",
+              "25",
+              "{{vnd:8000000}}",
+              "{{vnd:5200000-10000000}}",
+              "{{vnd:340000}}"
+            ],
+            [
+              "District 8",
+              "14",
+              "{{vnd:4600000}}",
+              "{{vnd:4425000-4800000}}",
+              "{{vnd:230000}}"
+            ],
+            [
+              "District 11",
+              "10",
+              "{{vnd:6100000}}",
+              "{{vnd:5125000-6450000}}",
+              "{{vnd:256000}}"
+            ],
+            [
+              "Binh Tan",
+              "113",
+              "{{vnd:2700000}}",
+              "{{vnd:2400000-3700000}}",
+              "{{vnd:135000}}"
+            ],
+            [
+              "Tan Phu",
+              "60",
+              "{{vnd:4750000}}",
+              "{{vnd:3700000-5850000}}",
+              "{{vnd:220000}}"
+            ],
+            [
+              "District 1",
+              "228",
+              "{{vnd:31000000}}",
+              "{{vnd:12255000-51570000}}",
+              "{{vnd:457000}}"
+            ],
+            [
+              "District 2 (Thu Duc)",
+              "499",
+              "{{vnd:33520000}}",
+              "{{vnd:24875000-46800000}}",
+              "{{vnd:384000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Căn hộ cho thuê ở District 2 có đắt hơn District 6 không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, và chênh lệch lớn. Vào ngày 8 tháng 12 năm 2026, trung vị căn hộ District 2 là {{vnd:33520000}} mỗi tháng, gần gấp bảy lần trung vị District 6, theo [eno.vn Rent Index](/hcmc-rent-index). Ngày đó District 2 không có tin studio nào, nên con số phản ánh các căn lớn hơn. Tính theo m², District 2 chào {{vnd:384000}} so với {{vnd:250000}} ở District 6. Về các quận khác, xem [căn hộ cho thuê ở Ho Chi Minh City theo quận](/huong-dan/cho-thue-can-ho-tphcm) và [giá thuê theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan)."
+        },
+        {
+          "type": "h3",
+          "text": "Những khu vực nào trong bảng rẻ hơn District 6?"
+        },
+        {
+          "type": "p",
+          "text": "Trong các khu vực có trong bảng, Binh Tan, District 8 và Tan Phu có trung vị căn hộ thấp hơn District 6 vào ngày 8 tháng 12 năm 2026. Ngày đó cả 14 tin căn hộ District 8 đều là studio, và 111 trên 113 tin ở Binh Tan là studio. Trung vị của họ phần lớn là giá studio. Thêm thông tin về quận lân cận, xem [căn hộ cho thuê ở District 8](/huong-dan/thue-can-ho-quan-8)."
+        }
+      ]
+    },
+    {
+      "id": "studio-1-bedroom-2-bedroom-3-bedroom",
+      "title": "Studio, 1 phòng ngủ, 2 phòng ngủ hay 3 phòng ngủ ở District 6 giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chỉ có studio là có số liệu ở District 6. Vào ngày 8 tháng 12 năm 2026, trung vị studio District 6 chào giá **{{vnd:4500000}} mỗi tháng**, với nửa giữa từ {{vnd:4000000-5000000}}, dựa trên 21 tin đăng, theo [eno.vn Rent Index](/hcmc-rent-index). Cùng ngày đó, District 6 có 1 tin 1 phòng ngủ, 6 tin 2 phòng ngủ và không có tin 3 phòng ngủ. Chỉ số không công bố trung vị khi có dưới 10 tin, nên không có trung vị District 6 cho các loại đó."
+        },
+        {
+          "type": "h3",
+          "text": "Chỉ số tính studio như thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Trong chỉ số, studio là căn hộ được đăng là Studio, hoặc là Duplex có 1 phòng ngủ, hoặc có Studio ở mục số phòng ngủ. Căn hộ dịch vụ và căn hộ mini được tính trong nhóm số phòng ngủ của chúng. Studio có nhóm riêng từ ngày 21 tháng 10 năm 2026, nên số liệu 1 phòng ngủ trước ngày đó không thể so với sau đó. Về khác biệt giữa căn hộ dịch vụ và căn hộ thường, xem [căn hộ dịch vụ hay căn hộ thường ở Ho Chi Minh City](/huong-dan/can-ho-dich-vu-hay-can-ho-thuong-tphcm)."
+        },
+        {
+          "type": "h3",
+          "text": "Làm sao đánh giá giá chào thuê căn 1 phòng ngủ hoặc 2 phòng ngủ ở District 6?"
+        },
+        {
+          "type": "p",
+          "text": "Dùng giá thuê theo m². Vào ngày 8 tháng 12 năm 2026, căn hộ trung vị District 6 chào {{vnd:250000}} mỗi m² mỗi tháng. Với mức đó, căn 30 m² có giá {{vnd:7500000}} mỗi tháng và căn 40 m² là {{vnd:10000000}}. Đây là phép tính đơn giản từ trung vị, không phải số của chỉ số. Giá chào thực tế sẽ khác nhau tùy tòa nhà, tầng và nội thất."
+        },
+        {
+          "type": "p",
+          "text": "Các nhóm toàn thành phố có đủ tin đăng. Vào ngày 8 tháng 12 năm 2026, trung vị 1 phòng ngủ toàn thành phố là {{vnd:10400000}} mỗi tháng (484 tin), trung vị 2 phòng ngủ là {{vnd:23720000}} (578 tin). Trung vị 3+ phòng ngủ là {{vnd:54140000}} (271 tin). Các số này lấy từ tệp CSV của [eno.vn Rent Index](/hcmc-rent-index). Chúng bao gồm District 1 và District 2, làm đẩy các mức này lên, nên hãy xem đây là mức trần cho District 6 hơn là hướng dẫn cho khu vực này."
+        }
+      ]
+    },
+    {
+      "id": "how-the-rent-index-works",
+      "title": "eno.vn Rent Index hoạt động như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eno.vn Rent Index do eno.vn vận hành, một sàn rao vặt dành cho người nước ngoài và người địa phương tại Việt Nam. Chỉ số đưa ra trung vị giá thuê chào bán của các nhà được đăng trên eno.vn tại Ho Chi Minh City, theo quận và loại nhà. Theo [trang chỉ số](/hcmc-rent-index), chỉ số được tính lại mỗi ngày từ mọi tin cho thuê đã đăng trên eno.vn trong thành phố. **Các con số là giá chào bán, không phải hợp đồng thuê đã ký.** Chúng cho thấy chủ nhà và môi giới chào giá bao nhiêu, chứ không phải người thuê cuối cùng trả bao nhiêu."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Nguồn:** ảnh chụp ngày 8 tháng 12 năm 2026 nêu GoPlus, Housing Saigon, JHouse và Saigon Cribs (tin đăng riêng của các đối tác eno.vn) cùng các tin do thành viên eno.vn đăng. Nguồn đã thay đổi vào ngày 16 và 20 tháng 10 năm 2026, giữa ngày 18 và 25 tháng 11 năm 2026, và ngày 1 tháng 12 năm 2026. Trang ghi rõ số liệu trước những ngày đó không thể so sánh.",
+            "**Khoảng giá:** chỉ tính giá thuê hằng tháng bằng đồng nằm giữa {{vnd:1000000}} và {{vnd:500000000}}. Không cắt bớt mức nào trong khoảng này.",
+            "**Số tin tối thiểu:** trung vị chỉ được công bố khi có ít nhất 10 tin đứng sau. Dưới mức đó, trang hiển thị dấu gạch ngang và số tin.",
+            "**Tin trùng:** tin của các người bán khác nhau được tính một lần nếu ảnh trùng nhau. Tin đăng chéo sang nguồn thứ hai cũng bị loại bỏ.",
+            "**Theo m²:** chỉ dùng diện tích từ 5 đến 2.000 m², và chỉ kết quả từ {{vnd:10000}} đến {{vnd:2000000}} mỗi m².",
+            "**Quận:** mỗi tin được tính vào quận mà tin ghi. Tin ghi hai quận, hoặc không quận nào chỉ số nhận ra, chỉ được tính trong số liệu toàn thành phố."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Số lượng nhỏ thay đổi nhanh",
+          "text": "Vào ngày 8 tháng 12 năm 2026, District 6 có 28 tin căn hộ. Khi số tin ít như vậy, vài căn mới hoặc bị gỡ có thể làm trung vị thay đổi rõ rệt từ ngày này sang ngày khác. Hãy đọc số tin bên cạnh trung vị trước khi dựa vào con số."
+        }
+      ]
+    },
+    {
+      "id": "where-district-6-apartments-are",
+      "title": "Căn hộ cho thuê ở District 6 ở đâu, và tên phường mới là gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Từ ngày 1 tháng 7 năm 2025, về mặt chính thức không còn quận nữa. Địa chỉ hành chính chính thức ở khu District 6 cũ nay dùng bốn tên phường: Binh Tay, Binh Tien, Binh Phu và Phu Lam. Các tên này theo [Resolution 1685/NQ-UBTVQH15](https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html) ngày 16 tháng 6 năm 2025. Tin đăng và Rent Index vẫn dùng tên “District 6”. Nhiều chủ nhà vẫn ghi số phường cũ."
+        },
+        {
+          "type": "table",
+          "caption": "Phường cũ của District 6 và phường mới hình thành, theo Resolution 1685/NQ-UBTVQH15 (16 tháng 6 năm 2025), hiệu lực từ 1 tháng 7 năm 2025.",
+          "headers": [
+            "Phường mới",
+            "Được hình thành từ"
+          ],
+          "rows": [
+            [
+              "Binh Tay",
+              "Phường 2 và 9 (District 6)"
+            ],
+            [
+              "Binh Tien",
+              "Phường 1, 7 và 8 (District 6)"
+            ],
+            [
+              "Binh Phu",
+              "Phường 10 và 11 (District 6), cùng một phần Phường 16 (District 8)"
+            ],
+            [
+              "Phu Lam",
+              "Phường 12, 13 và 14 (District 6)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vào ngày 8 tháng 12 năm 2026, [trang cho thuê District 6](/c/rentals/d6) nêu Binh Phu, Phu Lam, Binh Tien và Binh Tay là các phường có nhiều tin nhất. Nếu bạn tìm “căn hộ cho thuê gần tôi”, hãy tìm một trong các tên phường này, hoặc số phường cũ, để tìm tin đăng."
+        }
+      ]
+    },
+    {
+      "id": "todays-district-6-rents",
+      "title": "Tìm căn hộ cho thuê ở District 6 hôm nay ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Để xem số liệu hôm nay, dùng [trang cho thuê District 6 trên eno.vn](/c/rentals/d6). Trang liệt kê các căn cho thuê ở District 6 và hiển thị cùng trung vị, được tính lại mỗi ngày. Bảng đầy đủ cho mọi quận nằm trên [eno.vn Rent Index](/hcmc-rent-index)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Kiểm tra trung vị hôm nay",
+              "text": "Mở [Cho thuê District 6](/c/rentals/d6) và ghi lại trung vị cùng số tin của loại bạn cần."
+            },
+            {
+              "title": "So sánh theo m²",
+              "text": "Với tin có diện tích, lấy giá thuê chia cho số m², rồi so kết quả với trung vị theo m² của District 6 trên [Rent Index](/hcmc-rent-index)."
+            },
+            {
+              "title": "Hỏi chủ nhà hoặc môi giới",
+              "text": "Để kiểm tra nhà còn trống không, nhắn cho chủ nhà, môi giới hoặc đối tác trong chat của eno.vn. Nút của tin liên kết sẽ mở bài đăng gốc trên trang nguồn."
+            },
+            {
+              "title": "Đọc điều khoản hợp đồng và tiền cọc",
+              "text": "Trước khi trả bất kỳ khoản nào, đọc [thuê căn hộ ở Việt Nam dành cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) và [tiền cọc thuê nhà ở Việt Nam](/rental-deposit-vietnam)."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu muốn so sánh thêm các trang khác, [trang web thuê căn hộ uy tín ở Ho Chi Minh City](/huong-dan/trang-web-thue-can-ho-tphcm-uy-tin) đặt chúng cạnh nhau. Để chọn khu vực trước, đọc [nên sống ở đâu tại Ho Chi Minh City](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Hướng dẫn này không đề cập điều gì",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Nhà và phòng ở District 6:** vào ngày 8 tháng 12 năm 2026, chỉ số không có tin nhà hay phòng nào ở đó. [Rent Index](/hcmc-rent-index) sẽ cho biết khi nào điều đó thay đổi.",
+            "**Giá thuê đã ký và thương lượng:** chỉ số chỉ ghi giá chào bán. Mức chủ nhà chấp nhận là việc giữa bạn và họ.",
+            "**Các quận khác chi tiết:** xem [giá thuê theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan) hoặc [Rent Index](/hcmc-rent-index) đầy đủ.",
+            "**Hợp đồng, tiền cọc và giấy khai báo của chủ nhà:** xem [thuê căn hộ ở Việt Nam dành cho người nước ngoài](/renting-an-apartment-vietnam-foreigner)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Giá thuê căn hộ trung bình ở District 6, Ho Chi Minh City là bao nhiêu?",
+      "a": "eno.vn Rent Index dùng trung vị giá thuê chào bán thay vì trung bình. Vào ngày 8 tháng 12 năm 2026, trung vị căn hộ District 6 thấp hơn khoảng 12% so với trung vị Ho Chi Minh City, dựa trên 28 tin đăng. Giá thuê theo m² ngày đó ngang bằng trung vị thành phố. Con số cụ thể của District 6 có trên eno.vn Rent Index và trang cho thuê District 6, cả hai đều được tính lại mỗi ngày."
+    },
+    {
+      "q": "Căn hộ studio ở District 6 giá bao nhiêu?",
+      "a": "Theo eno.vn Rent Index, vào ngày 8 tháng 12 năm 2026, trung vị studio District 6 chào đúng bằng mức trung vị studio toàn thành phố. Con số đó lấy từ 21 tin studio ở District 6, và studio chiếm phần lớn tin căn hộ District 6 ngày đó. Đây là giá chào bán, không phải hợp đồng đã ký. Trang cho thuê District 6 trên eno.vn hiển thị trung vị studio hiện tại."
+    },
+    {
+      "q": "Vì sao không có giá thuê 1 phòng ngủ hay 2 phòng ngủ ở District 6?",
+      "a": "eno.vn Rent Index chỉ công bố trung vị khi có ít nhất 10 tin đứng sau. Vào ngày 8 tháng 12 năm 2026, District 6 có 1 tin căn hộ 1 phòng ngủ, 6 tin 2 phòng ngủ và không có tin 3 phòng ngủ trên eno.vn, nên chỉ số hiển thị dấu gạch ngang cho các loại đó. Để đánh giá giá chào của căn 1 hoặc 2 phòng ngủ ở District 6, so sánh giá thuê theo m² với trung vị theo m² của District 6."
+    },
+    {
+      "q": "Căn hộ ở District 6 có rẻ hơn District 2 không?",
+      "a": "Có. Vào ngày 8 tháng 12 năm 2026, eno.vn Rent Index ghi trung vị căn hộ District 2 gần gấp bảy lần trung vị District 6. District 2 không có tin studio nào ngày đó, trong khi 21 trên 28 tin căn hộ District 6 là studio. Tính theo m², District 2 cũng chào cao hơn đáng kể so với District 6. Cả hai quận đều có trên eno.vn Rent Index."
+    },
+    {
+      "q": "Các số của eno.vn Rent Index có phải là giá người thuê thực sự trả không?",
+      "a": "Không. eno.vn Rent Index ghi giá chào bán trên các tin cho thuê đang hoạt động của eno.vn, không phải hợp đồng đã ký. eno.vn tính lại chỉ số mỗi ngày một lần từ mọi tin cho thuê đã đăng tại Ho Chi Minh City. Chỉ số chỉ công bố trung vị khi có ít nhất 10 tin, và loại bỏ các tin trùng dùng cùng ảnh. Giá cuối cùng phụ thuộc vào điều chủ nhà và người thuê thống nhất."
+    },
+    {
+      "q": "Tôi sắp chuyển đến Saigon với ngân sách eo hẹp và đang xem District 6. Căn hộ ở đó có rẻ hơn mức trung bình của thành phố không?",
+      "a": "District 6 chào thấp hơn thành phố một chút. Vào ngày 8 tháng 12 năm 2026, eno.vn Rent Index ghi trung vị căn hộ District 6 thấp hơn khoảng 12% so với trung vị Ho Chi Minh City. Giá thuê theo m² ngang bằng thành phố. Khoảng cách chủ yếu đến từ việc District 6 có nhiều studio nhỏ hơn, chứ không phải không gian rẻ hơn. Binh Tan có trung vị thấp hơn District 6 cùng ngày."
+    },
+    {
+      "q": "Tôi thấy một căn 1 phòng ngủ 30 m² ở District 6. Làm sao biết giá chào có hợp lý không?",
+      "a": "Lấy giá thuê chia cho 30 để có giá thuê theo m², rồi so với trung vị giá thuê theo m² của District 6 trên eno.vn Rent Index. Vào ngày 8 tháng 12 năm 2026, trung vị căn hộ District 6 theo m² khớp với trung vị toàn thành phố. Chỉ số có quá ít tin 1 phòng ngủ ở District 6 nên không công bố trung vị cho loại này. Nội thất, tầng và tòa nhà có thể làm giá lên hoặc xuống."
+    },
+    {
+      "q": "Hiện nay District 6, Ho Chi Minh City được chia thành những phường nào?",
+      "a": "Từ ngày 1 tháng 7 năm 2025, khu District 6 cũ được bao gồm bốn phường: Binh Tay, Binh Tien, Binh Phu và Phu Lam, theo Resolution 1685/NQ-UBTVQH15. Binh Phu cũng nhận một phần Phường 16 cũ của District 8. Tin cho thuê và eno.vn Rent Index vẫn dùng tên District 6, và nhiều chủ nhà vẫn ghi số phường cũ."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ho Chi Minh City Rent Index: median asking rents by district",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "HCMC Rent Index data (CSV)",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index.csv"
+    },
+    {
+      "title": "Nghị quyết 1685/NQ-UBTVQH15 2025 sắp xếp đơn vị hành chính cấp xã TP Hồ Chí Minh",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-08",
+  "images": {
+    "hero": {
+      "id": "fdc2ce07829a6a5d65a88946b4b11085851ca0d429b715a513778666a2e8f47f",
+      "w": 1672,
+      "h": 941,
+      "alt": "Các tòa nhà căn hộ phong cách hóa với ban công xanh bao quanh sân yên tĩnh, có chìa khóa thuê ở tiền cảnh.",
+      "caption": "Minh họa khái niệm việc thuê căn hộ ở District 6."
+    },
+    "figures": [
+      {
+        "id": "7b9b70661270e437e286248bd0b435f3e6e11629433f9aff7ecbbbf9ca354e89",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-the-rent-index-works",
+        "alt": "Năm biểu tượng tòa nhà tăng dần chiều cao, tòa giữa được làm nổi bật bên dưới các mũi tên làm mới tròn.",
+        "caption": "Minh họa khái niệm về trung vị và các lần cập nhật hằng ngày của Rent Index."
+      }
+    ]
+  }
+}

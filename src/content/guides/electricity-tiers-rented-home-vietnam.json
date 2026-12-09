@@ -1,0 +1,497 @@
+{
+  "slug": "electricity-tiers-rented-home-vietnam",
+  "title": "Electricity price per kWh in Vietnam: tiers for renters",
+  "description": "EVN's five household tiers since 1 November 2026 in one table, the rule that caps what a landlord can charge, per-person quotas and a worked 1-bedroom bill.",
+  "h1": "Electricity price per kWh in Vietnam: EVN's household tiers and what a landlord may bill you",
+  "eyebrow": "Bills and utilities",
+  "intro": "Since 1 November 2026, Vietnamese households pay for electricity in five tiers set by the Ministry of Industry and Trade's Decision 2892/QĐ-BCT, and a landlord may not charge a tenant more than the EVN bill. Prices rise with each band of kWh used in a month. VAT is added on top. The tiers below were read from EVN's Southern Power Corporation tariff page on 8 December 2026.",
+  "keyPoints": [
+    "According to [EVN's Southern Power Corporation](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), as of December 2026, household electricity costs {{vnd:1901}} per kWh for the first 100 kWh and rises to {{vnd:3844}} per kWh above 700 kWh, before VAT.",
+    "The five tiers come from Ministry of Industry and Trade **Decision 2892/QĐ-BCT** of 31 October 2026. They apply from 1 November 2026 and replaced the old six-tier tariff.",
+    "Under **Circular 60/2025/TT-BCT**, a tenant without their own electricity contract cannot be charged more in total than the monthly bill issued by the power company. A landlord can add no mark-up.",
+    "In rented rooms and dormitories, every 4 declared tenants count as one household quota. If the lease is under 12 months, or the landlord does not declare everyone, all the electricity is billed at the tier 2 price of {{vnd:2289}} per kWh.",
+    "Worked example: 250 kWh in a month costs {{vnd:563700}} before VAT on EVN's tiers. At a flat {{vnd:4000}} per kWh the same 250 kWh comes to {{vnd:1000000}}."
+  ],
+  "sections": [
+    {
+      "id": "electricity-price-per-kwh-vietnam",
+      "title": "What is the electricity price per kWh in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Households in Vietnam pay for electricity on a five-tier scale. According to [EVN's Southern Power Corporation](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), as of December 2026, prices run from {{vnd:1901}} per kWh for the first 100 kWh in a month to {{vnd:3844}} per kWh above 700 kWh, before VAT. Each price applies only to the kWh inside its band, so a bigger bill does not reprice the first 100 kWh."
+        },
+        {
+          "type": "p",
+          "text": "The tariff is set by the **Ministry of Industry and Trade (Bộ Công Thương)** and billed by EVN, the state power group, through its regional power companies. According to [LuatVietnam's summary of the decision](https://luatvietnam.vn/tin-van-ban-moi/quyet-dinh-2892-qd-bct-gia-dien-sinh-hoat-ap-dung-5-bac-tu-ngay-01-11-2026-186-115107-article.html), every price in Decision 2892/QĐ-BCT excludes value added tax. VAT appears as a separate line on the bill."
+        },
+        {
+          "type": "table",
+          "caption": "EVN household electricity tiers from 1 November 2026, before VAT (Decision 2892/QĐ-BCT, dated 31 October 2026). Read on EVNSPC's tariff page on 8 December 2026. The last column is eno.vn's arithmetic.",
+          "headers": [
+            "Tier",
+            "kWh used in the month",
+            "Price per kWh (before VAT)",
+            "Cost of the full band"
+          ],
+          "rows": [
+            [
+              "1",
+              "0–100",
+              "{{vnd:1901}}",
+              "{{vnd:190100}}"
+            ],
+            [
+              "2",
+              "101–200",
+              "{{vnd:2289}}",
+              "{{vnd:228900}}"
+            ],
+            [
+              "3",
+              "201–400",
+              "{{vnd:2894}}",
+              "{{vnd:578800}}"
+            ],
+            [
+              "4",
+              "401–700",
+              "{{vnd:3456}}",
+              "{{vnd:1036800}}"
+            ],
+            [
+              "5",
+              "701 and above",
+              "{{vnd:3844}}",
+              "each extra kWh"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What is the average electricity price in Vietnam?"
+        },
+        {
+          "type": "p",
+          "text": "The average retail price across all customer groups is {{vnd:2159}} per kWh before VAT, rounded down to the whole đồng. According to [Năng lượng Việt Nam](https://nangluongvietnam.vn/gia-dien-khong-chi-giam-2-ma-di-cung-nhieu-thay-doi-ve-co-cau-gia-36868.html), as of November 2026, this average applies from 1 November 2026 and is 2% lower than before. The average is a planning figure for the whole system. Your own bill follows the tiers above, not the average."
+        }
+      ]
+    },
+    {
+      "id": "what-changed-november-2026",
+      "title": "What changed on 1 November 2026?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The household tariff went from six tiers to five. Every tier is cheaper than before except the top tier. According to [Năng lượng Việt Nam](https://nangluongvietnam.vn/gia-dien-khong-chi-giam-2-ma-di-cung-nhieu-thay-doi-ve-co-cau-gia-36868.html), the highest price rose from {{vnd:3460}} to {{vnd:3844}} per kWh. The same source says households using under 900 kWh a month pay less than before. Only 1.77% of households use more than that."
+        },
+        {
+          "type": "table",
+          "caption": "The old six-tier household tariff (Decision 1279/QĐ-BCT, used until 31 October 2026), as listed by LuatVietnam. Prices before VAT.",
+          "headers": [
+            "Old tier",
+            "kWh used in the month",
+            "Price per kWh (before VAT)"
+          ],
+          "rows": [
+            [
+              "1",
+              "0–50",
+              "{{vnd:1984}}"
+            ],
+            [
+              "2",
+              "51–100",
+              "{{vnd:2050}}"
+            ],
+            [
+              "3",
+              "101–200",
+              "{{vnd:2380}}"
+            ],
+            [
+              "4",
+              "201–300",
+              "{{vnd:2998}}"
+            ],
+            [
+              "5",
+              "301–400",
+              "{{vnd:3350}}"
+            ],
+            [
+              "6",
+              "401 and above",
+              "{{vnd:3460}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Sources: [LuatVietnam on Circular 60/2025](https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html) for the old tiers, and [Dân trí](https://dantri.com.vn/kinh-doanh/chi-tiet-bieu-gia-dien-sinh-hoat-5-bac-moi-cao-nhat-3844-dongkwh-20261104112937175.htm) for the effect on bills. Dân trí reported that the biggest saving is about {{vnd:77900}} a month. A household using 1,000 kWh pays about {{vnd:37600}} more."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Bills that straddle 1 November",
+          "text": "If your meter-reading period started before 1 November 2026, part of that bill may have been worked out on the old tariff. The sources read for this guide do not say how EVN splits such a period. Ask your local power company if a bill looks wrong."
+        }
+      ]
+    },
+    {
+      "id": "what-landlords-can-charge",
+      "title": "What can a landlord charge for electricity in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A landlord can charge no more than the power company's bill. Under [Circular 60/2025/TT-BCT](https://songray.dongnai.gov.vn/vi/news/thong-tin-tuyen-truyen/thong-tu-so-60-2025-tt-bct-cua-bo-cong-thuong-hieu-dung-ve-gia-dien-cho-nguoi-thue-tro-239.html), Article 12(5), the cap applies when a tenant has no electricity contract of their own. The total the landlord collects from tenants must not exceed the monthly bill issued by the electricity retailer. The circular has been in force since 2 December 2025."
+        },
+        {
+          "type": "p",
+          "text": "In a building with many rooms, this means the combined charges to all tenants must stay within the one bill for that address. Under the same article, the power company signs only **one electricity contract per rented address**, not one per room."
+        },
+        {
+          "type": "h3",
+          "text": "What flat rates do landlords actually charge?"
+        },
+        {
+          "type": "p",
+          "text": "Many landlords charge a single flat rate per kWh instead of passing on the tiered bill. According to [Dân trí](https://dantri.com.vn/kinh-doanh/quy-dinh-moi-ve-tien-dien-nha-tro-chung-cu-mini-cam-chu-nha-thu-chenh-20251217185413644.htm), in December 2025 many Hanoi landlords set {{vnd:4000-5000}} per kWh, and most charged {{vnd:4000-4500}}. Those rates were above the highest tier at that time, {{vnd:3460}}. Dân trí's figures are for Hanoi rooming houses only. This guide has no published survey for Ho Chi Minh City."
+        },
+        {
+          "type": "p",
+          "text": "A flat rate is legal only if the total collected stays within the EVN bill. Today's top tier is {{vnd:3844}} per kWh. A flat rate above that cannot match the bill for any amount of use, before VAT."
+        },
+        {
+          "type": "h3",
+          "text": "Can I see the landlord's EVN bill?"
+        },
+        {
+          "type": "p",
+          "text": "The circular sets the cap but none of the pages read for this guide gives a tenant a right to see the bill. Ask for it in writing before you sign. Put \"electricity billed at the EVN tariff, with the monthly bill shown\" into the lease. Our guide to [renting an apartment in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner) covers what else to put in writing."
+        }
+      ]
+    },
+    {
+      "id": "per-person-quota",
+      "title": "How does the per-person quota work in rented rooms?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In rooming houses, dormitories and housing for students or workers, **every 4 tenants count as one household**. The 4 tenants then share one set of tiers. According to the [Sông Ray commune portal (Đồng Nai)](https://songray.dongnai.gov.vn/vi/news/thong-tin-tuyen-truyen/thong-tu-so-60-2025-tt-bct-cua-bo-cong-thuong-hieu-dung-ve-gia-dien-cho-nguoi-thue-tro-239.html), as of January 2026, 1 tenant gets one-quarter of a household quota, 2 get half, 3 get three-quarters and 4 get a full quota."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Lease of 12 months or more, tenants declared**: the landlord signs the electricity contract or authorises a tenant representative to sign it, and the quota follows the number of tenants. This depends on the [landlord's residence declaration](/renting-an-apartment-vietnam-foreigner) for the tenants.",
+            "**Lease under 12 months, or the landlord does not declare everyone**: all the electricity on the meter is billed at the tier 2 price (101–200 kWh), now {{vnd:2289}} per kWh before VAT.",
+            "**A home rented whole to a family**: according to [Dân trí](https://dantri.com.vn/kinh-doanh/quy-dinh-moi-ve-tien-dien-nha-tro-chung-cu-mini-cam-chu-nha-thu-chenh-20251217185413644.htm), the family is billed as one household with one full quota.",
+            "**When the number of tenants changes**: the landlord must tell the power company so it can change the quota."
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Tier bands per month by number of declared tenants. This is eno.vn's arithmetic, applying the one-quarter-per-person rule in Circular 60/2025/TT-BCT to the tiers in Decision 2892/QĐ-BCT. Your power company's bill has the final figure.",
+          "headers": [
+            "Tier (price before VAT)",
+            "1 tenant",
+            "2 tenants",
+            "3 tenants",
+            "4 tenants"
+          ],
+          "rows": [
+            [
+              "1 ({{vnd:1901}})",
+              "0–25 kWh",
+              "0–50 kWh",
+              "0–75 kWh",
+              "0–100 kWh"
+            ],
+            [
+              "2 ({{vnd:2289}})",
+              "26–50 kWh",
+              "51–100 kWh",
+              "76–150 kWh",
+              "101–200 kWh"
+            ],
+            [
+              "3 ({{vnd:2894}})",
+              "51–100 kWh",
+              "101–200 kWh",
+              "151–300 kWh",
+              "201–400 kWh"
+            ],
+            [
+              "4 ({{vnd:3456}})",
+              "101–175 kWh",
+              "201–350 kWh",
+              "301–525 kWh",
+              "401–700 kWh"
+            ],
+            [
+              "5 ({{vnd:3844}})",
+              "176 kWh and above",
+              "351 kWh and above",
+              "526 kWh and above",
+              "701 kWh and above"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "A smaller quota is not always worse",
+          "text": "For one tenant using 150 kWh, the quarter quota works out at {{vnd:422250}} before VAT. The flat tier 2 price for the same 150 kWh is {{vnd:343350}}. Ask your landlord which method the power company uses for your address."
+        }
+      ]
+    },
+    {
+      "id": "worked-bill-one-bedroom",
+      "title": "What does electricity cost a month in a 1-bedroom apartment?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "At 250 kWh a month, a 1-bedroom apartment on EVN's household tiers costs {{vnd:563700}} before VAT. The 250 kWh is an example, not a measured average. Your use depends mostly on how many hours the air-conditioner runs. The tiers are from Decision 2892/QĐ-BCT, read on 8 December 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Worked monthly bill for 250 kWh on the household tiers, before VAT. eno.vn's arithmetic, using the prices in Decision 2892/QĐ-BCT.",
+          "headers": [
+            "Band",
+            "kWh",
+            "Price per kWh",
+            "Cost"
+          ],
+          "rows": [
+            [
+              "Tier 1",
+              "100",
+              "{{vnd:1901}}",
+              "{{vnd:190100}}"
+            ],
+            [
+              "Tier 2",
+              "100",
+              "{{vnd:2289}}",
+              "{{vnd:228900}}"
+            ],
+            [
+              "Tier 3",
+              "50",
+              "{{vnd:2894}}",
+              "{{vnd:144700}}"
+            ],
+            [
+              "Total",
+              "250",
+              "tiers 1 to 3 combined",
+              "{{vnd:563700}} plus VAT"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "To check the arithmetic, use EVN's own example. According to [Bnews](https://bnews.vn/evn-thong-tin-chi-tiet-cach-tinh-tien-dien-theo-bieu-gia-5-bac-moi/443070.html), as of November 2026, EVN works 300 kWh out at {{vnd:708400}} before VAT."
+        },
+        {
+          "type": "table",
+          "caption": "The same apartment billed four ways, before VAT. The flat rates are the Hanoi range reported by Dân trí in December 2025. The other figures are eno.vn's arithmetic on Decision 2892/QĐ-BCT.",
+          "headers": [
+            "How the landlord bills",
+            "200 kWh",
+            "250 kWh",
+            "400 kWh"
+          ],
+          "rows": [
+            [
+              "EVN household tiers (full quota)",
+              "{{vnd:419000}}",
+              "{{vnd:563700}}",
+              "{{vnd:997800}}"
+            ],
+            [
+              "Tier 2 on everything (lease under 12 months)",
+              "{{vnd:457800}}",
+              "{{vnd:572250}}",
+              "{{vnd:915600}}"
+            ],
+            [
+              "Flat {{vnd:4000}} per kWh",
+              "{{vnd:800000}}",
+              "{{vnd:1000000}}",
+              "{{vnd:1600000}}"
+            ],
+            [
+              "Flat {{vnd:4500}} per kWh",
+              "{{vnd:900000}}",
+              "{{vnd:1125000}}",
+              "{{vnd:1800000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For rents to set against these bills, the [eno.vn Rent Index](/hcmc-rent-index) gives median asking rents by district for homes listed on eno.vn. Our guide to the [cost of living in Ho Chi Minh City](/teach-in-vietnam/cost-of-living-in-ho-chi-minh-city-for-teachers) puts electricity next to your other monthly costs."
+        }
+      ]
+    },
+    {
+      "id": "check-your-electricity-bill",
+      "title": "How do I check the electricity on my rent bill?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Compare three numbers: the kWh on the meter, the amount on the power company's bill, and the amount your landlord asks for. Do it on the first bill, when a dispute is easiest to settle."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Photograph the meter on move-in day",
+              "text": "Note the reading with the date, and send it to the landlord in a message so both of you have it."
+            },
+            {
+              "title": "Agree the method in the lease",
+              "text": "Write whether you pay the EVN bill as issued or a flat rate per kWh. Write that the total will not exceed the power company's bill. See [renting an apartment in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner)."
+            },
+            {
+              "title": "Ask for the monthly bill",
+              "text": "Ask the landlord for the bill or its photo each month. Check the kWh and the total before VAT against the tier table above."
+            },
+            {
+              "title": "Work out a flat rate",
+              "text": "Multiply your kWh by the landlord's rate. If the total is higher than the bill for the address, it breaks Article 12(5) of Circular 60/2025/TT-BCT."
+            },
+            {
+              "title": "Settle it before move-out",
+              "text": "Raise any overcharge while you still live there. Unpaid utility claims are a common reason for deductions, covered in our guide to [getting your rental deposit back](/rental-deposit-vietnam)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Short leases change the price",
+          "text": "In rooming houses, a lease under 12 months moves all the electricity onto the tier 2 price. Check the lease length before you sign a 6-month contract."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Business, office or shop electricity. These use other prices and peak-hour rates in Decision 2892/QĐ-BCT. Ask your local EVN power company.",
+            "The VAT rate on your bill. The sources read for this guide do not say which rate applies to household electricity, or what it will be in 2027. Check the VAT line on the bill.",
+            "Fines for a landlord who overcharges, and how to take a complaint further. The pages read for this guide do not confirm a current penalty. Ask your local EVN power company or a lawyer.",
+            "Water, internet and service charges in a rented flat. See [renting an apartment in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner), and find homes to compare in [Ho Chi Minh City rentals on eno.vn](/c/rentals)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Electricity price per kWh in Vietnam?",
+      "a": "Vietnam's household electricity price per kWh depends on how much a home uses in the month. EVN uses five tiers set by Ministry of Industry and Trade Decision 2892/QĐ-BCT, in force since 1 November 2026. Tier 1 covers the first 100 kWh and is the cheapest. Tier 5 starts at 701 kWh and is the most expensive. Each tier's price applies only to the kWh inside its band. All the prices exclude VAT, and the exact figures are in the table above."
+    },
+    {
+      "q": "How much is 1 kWh of electricity in Vietnam?",
+      "a": "One kWh of household electricity in Vietnam costs a different amount in each of EVN's five tiers. The cheapest kWh are the first 100 in a month, and the dearest are those above 700. The average retail price across all customers fell by 2% on 1 November 2026, according to the Ministry of Industry and Trade's Decision 2892/QĐ-BCT. Prices exclude VAT. Each tier's price is in the table above."
+    },
+    {
+      "q": "Can a landlord in Vietnam charge more than the EVN price for electricity?",
+      "a": "A landlord in Vietnam may not charge tenants more in total than the monthly electricity bill when the tenants have no electricity contract of their own. That cap is in Article 12(5) of Circular 60/2025/TT-BCT, in force since 2 December 2025. A flat rate per kWh is therefore allowed only if the total stays within the bill. Ask to see the power company's bill if a rate looks high."
+    },
+    {
+      "q": "How does the electricity quota per person work for renters in Vietnam?",
+      "a": "In Vietnamese rooming houses and dormitories, every 4 declared tenants count as one household for EVN's tiers. One tenant gets a quarter of the household quota, two get half, three get three-quarters and four get the full quota. This applies to leases of 12 months or more where the landlord declares the tenants. Shorter leases, or undeclared tenants, are billed entirely at the tier 2 price."
+    },
+    {
+      "q": "I'm renting a 1-bedroom apartment in Saigon and my landlord charges a flat rate per kWh. How do I know if it's fair?",
+      "a": "A flat electricity rate in a Saigon rental is fair only if the total it produces is no higher than the EVN bill for the apartment. Circular 60/2025/TT-BCT sets that cap. Multiply your monthly kWh by the landlord's rate, then compare the result with the bill. A rate above EVN's top tier, which starts at 701 kWh, cannot match the bill before VAT. The worked costs above show the difference."
+    },
+    {
+      "q": "I'm signing a 6-month lease for a room in Vietnam. Will I pay more for electricity?",
+      "a": "A room lease in Vietnam shorter than 12 months changes how electricity is billed under Circular 60/2025/TT-BCT. All the electricity on the meter is charged at the tier 2 price, for 101 to 200 kWh, instead of starting at tier 1. For light use that costs more than the tiers. For heavy use above about 300 kWh it can cost less. The comparison table above shows both cases."
+    },
+    {
+      "q": "Is electricity cheap in Vietnam?",
+      "a": "Whether Vietnamese electricity is cheap depends on the tier and on how the landlord bills it. EVN's first 100 kWh each month are the cheapest band. Prices rise through five tiers, and since 1 November 2026 the top tier costs more than before. A renter on a landlord's flat rate can pay well above the EVN tiers. Dân trí found Hanoi landlords charging above the top tier in December 2025."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Biểu giá điện (household electricity tariff)",
+      "publisher": "EVN Southern Power Corporation (EVNSPC)",
+      "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054"
+    },
+    {
+      "title": "Thông tư số 60/2025/TT-BCT của Bộ Công Thương: Hiểu đúng về giá điện cho người thuê trọ",
+      "publisher": "Sông Ray Commune People's Committee, Đồng Nai",
+      "url": "https://songray.dongnai.gov.vn/vi/news/thong-tin-tuyen-truyen/thong-tu-so-60-2025-tt-bct-cua-bo-cong-thuong-hieu-dung-ve-gia-dien-cho-nguoi-thue-tro-239.html"
+    },
+    {
+      "title": "Quyết định 2892/QĐ-BCT: Giá điện sinh hoạt áp dụng 5 bậc từ ngày 01/11/2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/quyet-dinh-2892-qd-bct-gia-dien-sinh-hoat-ap-dung-5-bac-tu-ngay-01-11-2026-186-115107-article.html"
+    },
+    {
+      "title": "Giá điện không chỉ giảm 2%, mà đi cùng nhiều thay đổi về cơ cấu giá",
+      "publisher": "Năng lượng Việt Nam",
+      "url": "https://nangluongvietnam.vn/gia-dien-khong-chi-giam-2-ma-di-cung-nhieu-thay-doi-ve-co-cau-gia-36868.html"
+    },
+    {
+      "title": "Cách tính tiền điện sinh hoạt của người thuê nhà từ 02/12/2025 thế nào?",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html"
+    },
+    {
+      "title": "Quy định mới về tiền điện nhà trọ, chung cư mini: Cấm chủ nhà \"thu chênh\"",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/kinh-doanh/quy-dinh-moi-ve-tien-dien-nha-tro-chung-cu-mini-cam-chu-nha-thu-chenh-20251217185413644.htm"
+    },
+    {
+      "title": "Chi tiết biểu giá điện sinh hoạt 5 bậc mới, cao nhất 3.844 đồng/kWh",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/kinh-doanh/chi-tiet-bieu-gia-dien-sinh-hoat-5-bac-moi-cao-nhat-3844-dongkwh-20261104112937175.htm"
+    },
+    {
+      "title": "EVN thông tin chi tiết cách tính tiền điện theo biểu giá 5 bậc mới",
+      "publisher": "Bnews (Vietnam News Agency)",
+      "url": "https://bnews.vn/evn-thong-tin-chi-tiet-cach-tinh-tien-dien-theo-bieu-gia-5-bac-moi/443070.html"
+    },
+    {
+      "title": "Từ tháng 12-2025: Áp dụng quy định mới nhất về cách tính tiền điện đối với người thuê nhà",
+      "publisher": "An ninh Thủ đô",
+      "url": "https://anninhthudo.vn/tu-thang-12-2025-ap-dung-quy-dinh-moi-nhat-ve-cach-tinh-tien-dien-doi-voi-nguoi-thue-nha-post631719.antd"
+    }
+  ],
+  "related": [
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-08",
+  "images": {
+    "hero": {
+      "id": "9760efb1c3550ddb4bcb8eee6b7c350d8da845e648be1c9ab4b06f9bcd2c7305",
+      "w": 1672,
+      "h": 941,
+      "alt": "A rental apartment with household appliances connects to a stylized electricity meter and five ascending colored blocks.",
+      "caption": "Electricity use and pricing tiers in a rented home."
+    },
+    "figures": [
+      {
+        "id": "4b1802d676ae90b8ea50d3a7f9904a3326717e5b2f8f2478e7514971168f7544",
+        "w": 1448,
+        "h": 1086,
+        "after": "check-your-electricity-bill",
+        "alt": "A magnifying glass highlights five ascending blocks beside a stylized electricity meter and an abstract billing card.",
+        "caption": "Reviewing electricity usage and charges on a rental bill."
+      }
+    ]
+  }
+}

@@ -199,7 +199,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'facebook-marketplace-alternatives-vietnam', lang: 'en', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '19f569fcf9cb0c2f', pair: 'thay-the-facebook-marketplace-o-viet-nam' },
   { slug: 'dang-tin-rao-vat-mien-phi', lang: 'vi', published: '2026-12-01', reviewed: '2026-12-01', reviewedDigest: '7acd4a632df75b87', pair: 'free-classifieds-vietnam' },
   { slug: 'olx-carousell-vietnam', lang: 'en', published: '2026-12-02', updated: '2026-12-08', released: '2026-12-02', reviewed: '2026-12-08', reviewedDigest: 'c8ced431613a8f12', pair: 'olx-carousell-o-viet-nam' },
-  { slug: 'olx-carousell-o-viet-nam', lang: 'vi', published: '2026-12-02', reviewed: '2026-12-02', reviewedDigest: 'f3ebd256c7fa02d4', pair: 'olx-carousell-vietnam' },
+  { slug: 'olx-carousell-o-viet-nam', lang: 'vi', published: '2026-12-02', updated: '2026-12-09', released: '2026-12-02', reviewed: '2026-12-09', reviewedDigest: '86bb4f46193a6e89', pair: 'olx-carousell-vietnam' },
   { slug: 'can-ho-dich-vu-hay-can-ho-thuong-tphcm', lang: 'vi', published: '2026-12-02', updated: '2026-12-04', released: '2026-12-02', reviewed: '2026-12-04', reviewedDigest: 'da85582449e4f087', pair: 'serviced-apartment-vs-apartment-ho-chi-minh-city' },
   { slug: 'serviced-apartment-vs-apartment-ho-chi-minh-city', lang: 'en', published: '2026-12-02', updated: '2026-12-04', released: '2026-12-02', reviewed: '2026-12-04', reviewedDigest: '55ab569e755ae5aa', pair: 'can-ho-dich-vu-hay-can-ho-thuong-tphcm' },
   { slug: 'cua-hang-ban-iphone-gan-day', lang: 'vi', published: '2026-12-02', updated: '2026-12-04', released: '2026-12-02', reviewed: '2026-12-04', reviewedDigest: 'e37dda73a734c0d8', pair: 'iphones-for-sale-near-me' },
@@ -243,6 +243,18 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'don-nha-thanh-ly-tu-quan-ao', lang: 'vi', published: '2026-12-08', reviewed: '2026-12-08', reviewedDigest: '4c3d3e48e8978c2c', pair: 'selling-an-old-wardrobe-when-moving-house-ho-chi-minh-city' },
   { slug: 'thue-xe-tai-tu-boc-hay-cong-ty-chuyen-nha-tphcm', lang: 'vi', published: '2026-12-08', reviewed: '2026-12-08', reviewedDigest: '91f3b7e235d29346', pair: 'moving-company-or-a-truck-you-load-yourself-in-ho-chi-minh-city-which-is-better' },
   { slug: 'thue-xe-tai-chuyen-nha-tphcm-kich-thuoc-gio-cam', lang: 'vi', published: '2026-12-08', reviewed: '2026-12-08', reviewedDigest: 'be1ac431fdbb1709', pair: 'moving-truck-sizes-ho-chi-minh-city' },
+  { slug: 'tan-phu-apartment-rents-ho-chi-minh-city', lang: 'en', published: '2026-12-09', reviewed: '2026-12-08', reviewedDigest: 'b21460a203ef013c', pair: 'gia-thue-can-ho-tan-phu-tphcm' },
+  { slug: 'district-3-apartment-rents-ho-chi-minh-city', lang: 'en', published: '2026-12-09', reviewed: '2026-12-08', reviewedDigest: '771abbaba34a0fb0', pair: 'gia-thue-can-ho-quan-3-tphcm' },
+  { slug: 'best-classifieds-site-in-vietnam-for-expats', lang: 'en', published: '2026-12-09', reviewed: '2026-12-08', reviewedDigest: '0b0313261da677e1', pair: 'trang-rao-vat-cho-nguoi-nuoc-ngoai-viet-nam' },
+  { slug: 'district-6-apartment-rents-ho-chi-minh-city', lang: 'en', published: '2026-12-09', reviewed: '2026-12-08', reviewedDigest: 'dbfda34ea643c1c2', pair: 'gia-thue-can-ho-district-6-trung-vi' },
+  { slug: 'district-4-apartment-rents-ho-chi-minh-city', lang: 'en', published: '2026-12-09', reviewed: '2026-12-08', reviewedDigest: '7fb24b3107bd310f', pair: 'gia-thue-can-ho-quan-4-tphcm' },
+  { slug: 'electricity-tiers-rented-home-vietnam', lang: 'en', published: '2026-12-09', reviewed: '2026-12-08', reviewedDigest: 'c93c89089d38a258', pair: 'gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue' },
+  { slug: 'gia-thue-can-ho-quan-4-tphcm', lang: 'vi', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: '7e3986c93f852f08', pair: 'district-4-apartment-rents-ho-chi-minh-city' },
+  { slug: 'gia-thue-can-ho-district-6-trung-vi', lang: 'vi', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: '0d098d476049fd60', pair: 'district-6-apartment-rents-ho-chi-minh-city' },
+  { slug: 'gia-thue-can-ho-tan-phu-tphcm', lang: 'vi', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: '0077a0cd797c1e31', pair: 'tan-phu-apartment-rents-ho-chi-minh-city' },
+  { slug: 'gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue', lang: 'vi', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: 'd3a8054ceb25dc03', pair: 'electricity-tiers-rented-home-vietnam' },
+  { slug: 'trang-rao-vat-cho-nguoi-nuoc-ngoai-viet-nam', lang: 'vi', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: '81bc949419eff09e', pair: 'best-classifieds-site-in-vietnam-for-expats' },
+  { slug: 'gia-thue-can-ho-quan-3-tphcm', lang: 'vi', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: '2bc31040e8be95ba', pair: 'district-3-apartment-rents-ho-chi-minh-city' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

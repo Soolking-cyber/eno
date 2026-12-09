@@ -1,0 +1,350 @@
+{
+  "slug": "gia-thue-can-ho-quan-4-tphcm",
+  "title": "Giá thuê căn hộ Quận 4 TP.HCM: trung vị theo diện tích (2026)",
+  "description": "Giá thuê căn hộ rao tại Quận 4 theo Chỉ số Giá thuê eno.vn ngày 8 tháng 12 năm 2026: trung vị, nửa giữa, 1 và 2 phòng ngủ, theo m², so với cả thành phố.",
+  "h1": "Giá thuê căn hộ tại Quận 4, TP. Hồ Chí Minh: trung vị theo diện tích và theo m² (Chỉ số Giá thuê eno.vn)",
+  "eyebrow": "Giá thuê theo quận",
+  "intro": "Ngày 8 tháng 12 năm 2026, Chỉ số Giá thuê eno.vn ghi nhận giá thuê rao trung vị căn hộ ở Quận 4 khoảng gấp bốn lần trung vị toàn thành phố, dựa trên 47 tin đăng. Tính theo m², giá rao ở Quận 4 cao hơn thành phố khoảng 26%. Căn 1 phòng ngủ cao hơn trung vị thành phố khoảng một phần ba, còn căn 2 phòng ngủ gần bằng. Đây là giá rao trên các tin đăng eno.vn đang hoạt động, được tính lại hằng ngày, không phải hợp đồng đã ký.",
+  "keyPoints": [
+    "Ngày 8 tháng 12 năm 2026, [Chỉ số Giá thuê eno.vn](/hcmc-rent-index) ghi nhận căn hộ Quận 4 có giá trung vị **{{vnd:21920000}} mỗi tháng**, nửa giữa từ {{vnd:18820000-24815000}}, từ 47 tin đăng.",
+    "Ngày 8 tháng 12 năm 2026, căn 1 phòng ngủ ở Quận 4 có giá trung vị {{vnd:13920000}} mỗi tháng (11 tin đăng), còn căn 2 phòng ngủ là {{vnd:22950000}} (24 tin đăng).",
+    "Ngày 8 tháng 12 năm 2026, giá trung vị theo m² ở Quận 4 là {{vnd:316000}} mỗi tháng, so với {{vnd:250000}} của toàn thành phố.",
+    "Chênh lệch lớn so với trung vị thành phố ({{vnd:5500000}} ngày 8 tháng 12 năm 2026) chủ yếu do căn studio. Hôm đó studio chiếm hai phần ba tin đăng căn hộ của thành phố, nhưng Quận 4 chỉ có 3.",
+    "Studio (3 tin đăng) và căn từ 3 phòng ngủ trở lên (9 tin đăng) quá ít tin để tính trung vị vào ngày 8 tháng 12 năm 2026. Xem số liệu hôm nay tại [Cho thuê Quận 4](/c/rentals/d4)."
+  ],
+  "sections": [
+    {
+      "id": "average-apartment-rent-district-4",
+      "title": "Giá thuê căn hộ trung bình ở Quận 4 là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Theo [Chỉ số Giá thuê eno.vn](/hcmc-rent-index), tính đến ngày 8 tháng 12 năm 2026, giá thuê rao trung vị của căn hộ ở Quận 4 là **{{vnd:21920000}} mỗi tháng**. Con số này lấy từ 47 tin đăng căn hộ. Nửa giữa các giá rao nằm trong khoảng từ {{vnd:18820000}} đến {{vnd:24815000}}."
+        },
+        {
+          "type": "p",
+          "text": "Chỉ số Giá thuê eno.vn do eno.vn, sàn rao vặt cho người nước ngoài và người Việt tại Việt Nam, vận hành. Chỉ số đưa ra giá thuê rao trung vị theo quận và loại nhà, dựa trên các nhà đăng trên eno.vn. Số liệu dưới đây lấy từ tệp CSV của chỉ số, làm tròn đến {{vnd:1000}} gần nhất. Trang chỉ số làm tròn giá thuê đến {{vnd:100000}} gần nhất."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê căn hộ Quận 4/tháng, [eno.vn Rent Index](/hcmc-rent-index) 8/12/2026: 47 tin (3 studio, 11 một PN, 24 hai PN, 9 từ 3 PN). Dưới 10 tin: không trung vị; m²: 45/47 tin.",
+          "headers": [
+            "Loại",
+            "Số tin",
+            "Giá thuê rao trung vị",
+            "Nửa giữa (phân vị 25–75)",
+            "Trung vị theo m²"
+          ],
+          "rows": [
+            [
+              "Tất cả căn hộ",
+              "47",
+              "{{vnd:21920000}}",
+              "{{vnd:18820000-24815000}}",
+              "{{vnd:316000}}"
+            ],
+            [
+              "Studio",
+              "3",
+              "Không công bố (dưới 10 tin)",
+              "–",
+              "–"
+            ],
+            [
+              "1 phòng ngủ",
+              "11",
+              "{{vnd:13920000}}",
+              "{{vnd:11445000-19080000}}",
+              "{{vnd:329000}}"
+            ],
+            [
+              "2 phòng ngủ",
+              "24",
+              "{{vnd:22950000}}",
+              "{{vnd:20630000-24653000}}",
+              "{{vnd:313000}}"
+            ],
+            [
+              "3 phòng ngủ trở lên",
+              "9",
+              "Không công bố (dưới 10 tin)",
+              "–",
+              "–"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Giá trung vị có giống giá thuê trung bình không?"
+        },
+        {
+          "type": "p",
+          "text": "Không. Giá trung vị là giá rao ở vị trí giữa khi xếp tất cả tin đăng theo thứ tự. Giá trung bình thì cộng lại rồi chia. Một căn penthouse xa xỉ có thể kéo giá trung bình lên rất cao nhưng hầu như không làm trung vị thay đổi. Vì vậy chỉ số dùng trung vị. Nửa giữa cho thấy khoảng chứa 50% giá rao ở giữa."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Các số liệu này tính đến ngày 8 tháng 12 năm 2026",
+          "text": "Mọi con số trên trang này được lấy từ chỉ số ngày 8 tháng 12 năm 2026. [Trang Cho thuê Quận 4](/c/rentals/d4) liệt kê căn hộ cho thuê ở Quận 4 và hiển thị cùng các trung vị từ chỉ số, được tính lại mỗi ngày. Hãy xem trang đó để có số liệu hôm nay."
+        }
+      ]
+    },
+    {
+      "id": "district-4-vs-city-median",
+      "title": "Giá thuê Quận 4 so với trung vị TP. Hồ Chí Minh thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Theo [Chỉ số Giá thuê eno.vn](/hcmc-rent-index), tính đến ngày 8 tháng 12 năm 2026, tính theo m² thì căn hộ Quận 4 được rao cao hơn toàn thành phố khoảng 26%. Chênh lệch tổng thể trông rộng hơn nhiều, khoảng gấp bốn lần trung vị thành phố. Nguyên nhân chủ yếu là số liệu của thành phố bị chi phối bởi căn studio."
+        },
+        {
+          "type": "table",
+          "caption": "Quận 4 so với cả TP. Hồ Chí Minh, trung vị giá thuê/tháng, [eno.vn Rent Index](/hcmc-rent-index) 8/12/2026: toàn thành phố 4.132 tin (2.750 studio, 484, 578, 271 từ 3 PN); Quận 4: 47.",
+          "headers": [
+            "Loại",
+            "Trung vị Quận 4",
+            "Trung vị thành phố",
+            "Nửa giữa thành phố",
+            "Quận 4 so với thành phố"
+          ],
+          "rows": [
+            [
+              "Tất cả căn hộ",
+              "{{vnd:21920000}}",
+              "{{vnd:5500000}}",
+              "{{vnd:3900000-10285000}}",
+              "Khoảng gấp 4 lần"
+            ],
+            [
+              "1 phòng ngủ",
+              "{{vnd:13920000}}",
+              "{{vnd:10400000}}",
+              "{{vnd:6500000-18950000}}",
+              "Cao hơn khoảng 34%"
+            ],
+            [
+              "2 phòng ngủ",
+              "{{vnd:22950000}}",
+              "{{vnd:23720000}}",
+              "{{vnd:12200000-33715000}}",
+              "Thấp hơn khoảng 3%"
+            ],
+            [
+              "Theo m² (tất cả căn hộ)",
+              "{{vnd:316000}}",
+              "{{vnd:250000}}",
+              "–",
+              "Cao hơn khoảng 26%"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao chênh lệch chung của tất cả căn hộ lại lớn như vậy?"
+        },
+        {
+          "type": "p",
+          "text": "Studio chiếm phần lớn tin đăng của thành phố nhưng hiếm ở Quận 4. Ngày 8 tháng 12 năm 2026, 2.750 trên tổng 4.132 tin căn hộ của thành phố là studio, với trung vị thành phố là {{vnd:4500000}} mỗi tháng. Chỉ 3 trên 47 tin ở Quận 4 là studio. Phần lớn tin ở Quận 4 là căn 1 và 2 phòng ngủ, nên trung vị chung của quận gần với trung vị căn 2 phòng ngủ."
+        },
+        {
+          "type": "p",
+          "text": "So sánh công bằng hơn là theo số phòng ngủ và theo m². Ngày 8 tháng 12 năm 2026, căn 1 phòng ngủ ở Quận 4 được rao cao hơn căn 1 phòng ngủ thành phố khoảng một phần ba. Căn 2 phòng ngủ được rao thấp hơn một chút. Theo m², Quận 4 cao hơn khoảng một phần tư."
+        }
+      ]
+    },
+    {
+      "id": "rent-by-bedroom-count",
+      "title": "Căn hộ 1 hoặc 2 phòng ngủ cho thuê ở Quận 4 giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Theo [Chỉ số Giá thuê eno.vn](/hcmc-rent-index), tính đến ngày 8 tháng 12 năm 2026, căn 1 phòng ngủ ở Quận 4 có giá thuê rao trung vị {{vnd:13920000}} mỗi tháng, còn căn 2 phòng ngủ là {{vnd:22950000}} mỗi tháng. Cả hai con số đều dựa trên mẫu nhỏ, nên hãy xem cả nửa giữa chứ không chỉ trung vị."
+        },
+        {
+          "type": "h3",
+          "text": "Số liệu căn 1 phòng ngủ đáng tin đến mức nào?"
+        },
+        {
+          "type": "p",
+          "text": "Trung vị căn 1 phòng ngủ dựa trên 11 tin đăng, chỉ hơn mức tối thiểu 10 tin của chỉ số một chút. Ngày 8 tháng 12 năm 2026, nửa giữa của nó nằm trong khoảng từ {{vnd:11445000}} đến {{vnd:19080000}}, một độ trải rộng lớn. Vài tin đăng xuất hiện hoặc biến mất cũng có thể làm trung vị thay đổi rõ rệt từ ngày này sang ngày khác. Từ ngày 21 tháng 10 năm 2026, studio và phòng duplex có nhóm riêng trong chỉ số. Số liệu căn 1 phòng ngủ trước ngày đó tính cả chúng vào căn 1 phòng ngủ nên không so sánh được."
+        },
+        {
+          "type": "h3",
+          "text": "Còn số liệu căn 2 phòng ngủ thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Với 24 tin đăng, số liệu căn 2 phòng ngủ là con số ổn định nhất của Quận 4 vào ngày 8 tháng 12 năm 2026. Nửa giữa của nó hẹp, từ {{vnd:20630000}} đến {{vnd:24653000}}. Một nửa giá rao căn 2 phòng ngủ chênh nhau trong khoảng {{vnd:4000000}}."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao không có số liệu studio hoặc căn 3 phòng ngủ?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ số không công bố trung vị cho loại có dưới 10 tin đăng. Ngày 8 tháng 12 năm 2026, Quận 4 có 3 tin studio và 9 tin từ 3 phòng ngủ trở lên. Trung vị dựa trên số nhà ít như vậy sẽ mô tả những căn cụ thể đó hơn là cả quận. [Trang Cho thuê Quận 4](/c/rentals/d4) sẽ hiện trung vị cho các loại này khi đạt 10 tin đăng."
+        }
+      ]
+    },
+    {
+      "id": "rent-per-square-metre",
+      "title": "Giá thuê theo m² của căn hộ ở Quận 4 là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Theo [Chỉ số Giá thuê eno.vn](/hcmc-rent-index), tính đến ngày 8 tháng 12 năm 2026, căn hộ Quận 4 trung vị được rao {{vnd:316000}} mỗi m² mỗi tháng, từ 45 tin có ghi diện tích. Trung vị toàn thành phố là {{vnd:250000}} mỗi m², từ 3.854 tin đăng."
+        },
+        {
+          "type": "p",
+          "text": "Theo m² là chỉ số hữu ích nhất để so sánh hai căn có diện tích khác nhau. Cách dùng: nhân trung vị với diện tích căn bạn đang xem. Căn 70 m² theo trung vị Quận 4 sẽ được rao khoảng {{vnd:22120000}} mỗi tháng. Sau đó xem tin đăng đang cao hơn hay thấp hơn mức đó. Ngày 8 tháng 12 năm 2026, trung vị theo m² là {{vnd:329000}} với căn 1 phòng ngủ (11 tin đăng) và {{vnd:313000}} với căn 2 phòng ngủ (23 tin đăng)."
+        },
+        {
+          "type": "p",
+          "text": "Chỉ số chỉ dùng diện tích sàn từ 5 đến 2.000 m². Các kết quả theo m² nằm ngoài {{vnd:10000-2000000}} sẽ bị loại. Tin có diện tích không hợp lý vẫn được tính vào số liệu giá thuê."
+        }
+      ]
+    },
+    {
+      "id": "how-the-rent-index-works",
+      "title": "Chỉ số Giá thuê eno.vn hoạt động thế nào",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chỉ số là trung vị của **giá rao trên các tin đăng eno.vn đang hoạt động**, được tính lại mỗi ngày một lần. Đây không phải bản ghi các hợp đồng đã ký. Phương pháp được trình bày tại [trang chỉ số](/hcmc-rent-index) mục \"Cách chỉ số được tính\", và các số liệu có thể được trích dẫn với ghi công eno.vn."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Giá rao, không phải giá đã thỏa thuận.** Chỉ số đếm giá thuê mà chủ nhà và môi giới đưa ra. Người thuê thường thỏa thuận mức khác sau khi xem nhà và thương lượng.",
+            "**Tính lại hằng ngày.** Chỉ số được dựng lại mỗi ngày từ mọi tin cho thuê tại TP. Hồ Chí Minh đã đăng trên eno.vn. Ảnh chụp Quận 4 trên trang này được lấy ngày 8 tháng 12 năm 2026.",
+            "**Tối thiểu 10 tin đăng.** Quận và loại nhà có dưới 10 tin đăng sẽ hiện dấu gạch ngang và số lượng tin thay vì trung vị.",
+            "**Những gì bị loại trừ.** Văn phòng, cho thuê xe, thuê theo đêm, người tìm chỗ thuê, giá không bằng đồng và giá thuê hằng tháng ngoài khoảng {{vnd:1000000-500000000}}. Các tin trùng lặp có ảnh khớp nhau được tính một lần.",
+            "**Quy tắc thay đổi.** Ngày 8 tháng 12 năm 2026, chỉ số dùng quy tắc phiên bản 5. Trang chỉ số liệt kê các thay đổi vào ngày 16, 20 và 21 tháng 10, 18–25 tháng 11 và 1 tháng 12 năm 2026, và cho biết số liệu trước những thay đổi đó không so sánh được với số liệu sau."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ngày 8 tháng 12 năm 2026, trang chỉ số ghi ảnh chụp lấy từ tin đăng của GoPlus, Housing Saigon, JHouse và Saigon Cribs, đều là đối tác chính thức của eno.vn, cộng với tin do thành viên eno.vn đăng. Các nguồn này đã từng thay đổi. Trang chỉ số nêu tên nguồn của từng ảnh chụp."
+        }
+      ]
+    },
+    {
+      "id": "district-4-apartments-for-rent-today",
+      "title": "Hôm nay tôi có thể tìm căn hộ cho thuê ở Quận 4 gần mình ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[Trang Cho thuê Quận 4](/c/rentals/d4) liệt kê căn hộ cho thuê ở Quận 4 trên eno.vn. Trang cũng hiển thị trung vị hiện tại, được tính lại mỗi ngày. Ngày 8 tháng 12 năm 2026, trang liệt kê 47 căn ở Quận 4, tất cả đều là căn hộ. Để hỏi xem căn nào còn trống, hãy nhắn tin cho chủ nhà, môi giới hoặc đối tác qua chat eno.vn. Nút của tin liên kết sẽ mở bài đăng gốc trên trang nguồn."
+        },
+        {
+          "type": "p",
+          "text": "Từ ngày 1 tháng 7 năm 2025, TP. Hồ Chí Minh không còn các quận chính thức. Theo [Nghị quyết 1685/NQ-UBTVQH15](https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html), ba phường mới được hình thành từ các phường cũ của Quận 4: **Xóm Chiếu**, **Khánh Hội** và **Vĩnh Hội**. Tin đăng, chủ nhà và Chỉ số Giá thuê vẫn ghi Quận 4, nên hãy tìm theo cả tên quận cũ lẫn tên phường mới."
+        },
+        {
+          "type": "h3",
+          "text": "Tôi tìm căn hộ cho thuê ở D2. Số liệu đó ở đâu?"
+        },
+        {
+          "type": "p",
+          "text": "Trang này chỉ nói về Quận 4. [Căn hộ cho thuê ở TP. Hồ Chí Minh theo quận](/huong-dan/cho-thue-can-ho-tphcm) và [giá thuê nhà theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan) so sánh các khu vực. [Chỉ số Giá thuê](/hcmc-rent-index) liệt kê mọi quận có đủ tin để tính trung vị, và [tất cả nhà cho thuê](/c/rentals) nằm trên một trang. Các lựa chọn gần đó gồm [Quận 1](/huong-dan/quan-1-tphcm-thue-can-ho), [Quận 7](/huong-dan/thue-nha-quan-7-phu-my-hung) và [Quận 8](/huong-dan/thue-can-ho-quan-8)."
+        },
+        {
+          "type": "p",
+          "text": "Khi đã có danh sách ngắn, [thuê căn hộ ở Việt Nam với tư cách người nước ngoài](/renting-an-apartment-vietnam-foreigner) hướng dẫn xem nhà, hợp đồng và hóa đơn. [Tiền đặt cọc thuê nhà](/rental-deposit-vietnam) giải thích cách đặt cọc hoạt động và cách lấy lại. Nếu bạn chuyển đến vì công việc giảng dạy, [nên sống ở đâu tại TP. Hồ Chí Minh](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher) sẽ so sánh các quận theo quãng đường đi làm."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những nội dung hướng dẫn này không bao gồm",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Giá thuê theo hợp đồng đã ký. Chỉ số chỉ đếm giá rao. Môi giới và chủ nhà biết mức cuối cùng đã thỏa thuận.",
+            "Trung vị studio và 3 phòng ngủ trở lên ở Quận 4, vì ngày 8 tháng 12 năm 2026 có quá ít tin. Xem [trang Cho thuê Quận 4](/c/rentals/d4) để biết khi nào đạt 10 tin.",
+            "Nhà nguyên căn và phòng ở Quận 4. Ngày 8 tháng 12 năm 2026 chỉ số không ghi nhận tin nào ở đó.",
+            "Các quận khác. Xem [Chỉ số Giá thuê](/hcmc-rent-index) và [căn hộ cho thuê theo quận](/huong-dan/cho-thue-can-ho-tphcm)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Giá thuê căn hộ trung bình ở Quận 4, TP. Hồ Chí Minh là bao nhiêu?",
+      "a": "Ngày 8 tháng 12 năm 2026, Chỉ số Giá thuê eno.vn cho thấy giá thuê rao trung vị căn hộ Quận 4 khoảng gấp bốn lần trung vị toàn thành phố của mọi căn hộ, dựa trên 47 tin đăng. Chỉ số dùng trung vị, tức tin ở giữa, thay vì trung bình cộng, nên một căn rất đắt không kéo con số lên. Mức giá theo số phòng ngủ có trong bảng Quận 4 trên trang này."
+    },
+    {
+      "q": "Căn hộ 1 phòng ngủ cho thuê ở Quận 4 giá bao nhiêu?",
+      "a": "Ngày 8 tháng 12 năm 2026, Chỉ số Giá thuê eno.vn cho giá thuê rao trung vị căn 1 phòng ngủ ở Quận 4 dựa trên 11 tin đăng, cao hơn trung vị thành phố cho căn 1 phòng ngủ khoảng một phần ba. Nửa giữa của 11 giá rao đó khá rộng, nên hãy so sánh cả từng tin. Các mức giá có trong bảng Quận 4 trên trang này. Hôm đó studio chỉ có 3 tin, quá ít để công bố trung vị."
+    },
+    {
+      "q": "Quận 4 có đắt hơn mức trung bình của TP. Hồ Chí Minh không?",
+      "a": "Tính theo mét vuông, căn hộ Quận 4 được rao cao hơn trung vị TP. Hồ Chí Minh khoảng 26% vào ngày 8 tháng 12 năm 2026, theo Chỉ số Giá thuê eno.vn. Chênh lệch tổng thể trông lớn hơn, khoảng gấp bốn lần, vì hôm đó hai phần ba tin căn hộ của thành phố là studio, còn Quận 4 chỉ có 3 studio. Căn 2 phòng ngủ của Quận 4 được rao thấp hơn trung vị căn 2 phòng ngủ của thành phố khoảng 3%."
+    },
+    {
+      "q": "Số liệu Chỉ số Giá thuê eno.vn có phải là giá người thuê thực trả không?",
+      "a": "Không. Chỉ số Giá thuê eno.vn được tổng hợp từ giá rao trên các tin đăng eno.vn đang hoạt động, không phải hợp đồng đã ký. Chỉ số được tính lại mỗi ngày một lần, và trung vị chỉ được công bố khi quận và loại nhà có ít nhất 10 tin đăng. Người thuê thường thỏa thuận mức khác sau khi xem nhà và thương lượng, và phần giá đã bao gồm gì cũng khác nhau giữa các tin."
+    },
+    {
+      "q": "Tháng sau tôi chuyển đến Sài Gòn và muốn thuê căn hộ Quận 4. Xem giá thuê hôm nay ở đâu thay vì số liệu trong hướng dẫn?",
+      "a": "Số liệu trong hướng dẫn Quận 4 này tính đến ngày 8 tháng 12 năm 2026. Trang Cho thuê Quận 4 của eno.vn, tại eno.vn/c/rentals/d4, liệt kê căn hộ cho thuê ở đó và hiển thị giá thuê rao trung vị được tính lại mỗi ngày. Chỉ số Giá thuê eno.vn đầy đủ, tại eno.vn/hcmc-rent-index, bao gồm mọi quận có đủ tin đăng. Để hỏi xem một căn đã đăng còn trống không, hãy nhắn tin cho chủ nhà, môi giới hoặc đối tác qua chat eno.vn."
+    },
+    {
+      "q": "Tôi tìm căn hộ cho thuê ở D2 và thấy trang Quận 4 này. Số liệu Quận 2 ở đâu?",
+      "a": "Hướng dẫn này của eno.vn chỉ nói về Quận 4. Với Quận 2 và các khu vực khác, Chỉ số Giá thuê eno.vn tại eno.vn/hcmc-rent-index liệt kê giá thuê rao trung vị cho mọi quận có ít nhất 10 tin đăng. Hướng dẫn căn hộ cho thuê ở TP. Hồ Chí Minh theo quận của eno.vn so sánh các khu vực cạnh nhau. Mục nhà cho thuê của eno.vn hiển thị nhà cho thuê trên toàn thành phố."
+    },
+    {
+      "q": "Quận 4 bây giờ tên gọi là gì sau thay đổi năm 2025?",
+      "a": "Từ ngày 1 tháng 7 năm 2025, TP. Hồ Chí Minh không còn các quận chính thức. Theo Nghị quyết 1685/NQ-UBTVQH15, ba phường mới được hình thành từ các phường cũ của Quận 4: Xóm Chiếu, Khánh Hội và Vĩnh Hội. Tin cho thuê, chủ nhà và Chỉ số Giá thuê eno.vn vẫn dùng tên Quận 4, nên khi tìm căn hộ hãy tìm theo cả tên quận cũ lẫn tên phường mới."
+    }
+  ],
+  "sources": [
+    {
+      "title": "HCMC Rent Index data (CSV), snapshot 8 December 2026",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index.csv"
+    },
+    {
+      "title": "Ho Chi Minh City Rent Index: how the index is calculated",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Resolution 1685/NQ-UBTVQH15 on the reorganisation of commune-level administrative units of Ho Chi Minh City in 2025",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html"
+    },
+    {
+      "title": "Khánh Hội, Ho Chi Minh City",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kh%C3%A1nh_H%E1%BB%99i,_Ho_Chi_Minh_City"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-08",
+  "images": {
+    "hero": {
+      "id": "7daa099985dc00d44c359a1970346c9f5e0d251b8205bc9146823a9eec4efbab",
+      "w": 1672,
+      "h": 941,
+      "alt": "Minh họa khái niệm các tòa căn hộ bên cạnh một con kênh, với cây nhiệt đới và tầm nhìn mở vào không gian sinh hoạt.",
+      "caption": "Khung cảnh minh họa cho hướng dẫn giá thuê căn hộ Quận 4."
+    },
+    "figures": [
+      {
+        "id": "0ac3258a3ff3f9cdedcb7b0e260cb361bfe1622677c3788f9ad2b1773b659b02",
+        "w": 1448,
+        "h": 1086,
+        "after": "rent-by-bedroom-count",
+        "alt": "Hai mặt cắt căn hộ minh họa, một bố cục 1 phòng ngủ đặt cạnh bố cục 2 phòng ngủ, có bếp và khu sinh hoạt.",
+        "caption": "Bố cục minh họa để so sánh giá thuê căn 1 và 2 phòng ngủ."
+      }
+    ]
+  }
+}

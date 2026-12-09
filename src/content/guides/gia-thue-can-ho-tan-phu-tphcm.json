@@ -1,0 +1,361 @@
+{
+  "slug": "gia-thue-can-ho-tan-phu-tphcm",
+  "title": "Giá thuê căn hộ Tan Phu: trung vị theo loại (tháng 12/2026)",
+  "description": "Giá thuê căn hộ Tan Phu District từ eno.vn Rent Index ngày 8 tháng 12 năm 2026: trung vị, nửa giữa, studio, giá trên m² và trung vị Ho Chi Minh City.",
+  "h1": "Giá thuê căn hộ tại Tan Phu District, Ho Chi Minh City: trung vị, studio và theo m²",
+  "eyebrow": "Giá thuê theo quận",
+  "intro": "Ngày 8 tháng 12 năm 2026, eno.vn Rent Index ghi nhận giá chào thuê căn hộ trung vị ở Tan Phu District thấp hơn khoảng 14% so với trung vị của Ho Chi Minh City, dựa trên 60 tin đăng. Studio ở Tan Phu có trung vị bằng studio trên toàn thành phố. eno.vn Rent Index do eno.vn, một sàn rao vặt, vận hành. Chỉ số lấy giá chào thuê trung vị của các căn nhà đăng trên eno.vn, theo quận và loại nhà. Số liệu trên trang này là của ngày 8 tháng 12 năm 2026. Chỉ số tính lại mỗi ngày.",
+  "keyPoints": [
+    "Ngày 8 tháng 12 năm 2026, [eno.vn Rent Index](/hcmc-rent-index) ghi nhận giá chào thuê trung vị {{vnd:4750000}} mỗi tháng cho căn hộ ở Tan Phu. Nửa giữa nằm trong khoảng từ {{vnd:3700000}} đến {{vnd:5850000}}, dựa trên 60 tin đăng.",
+    "Ngày 8 tháng 12 năm 2026, giá trung vị studio ở Tan Phu là {{vnd:4500000}} mỗi tháng, dựa trên 46 tin đăng. Con số này bằng giá trung vị studio toàn thành phố vào ngày đó.",
+    "Ngày 8 tháng 12 năm 2026, căn hộ ở Tan Phu có giá chào thuê trung vị {{vnd:220000}} mỗi m² mỗi tháng. Trung vị toàn thành phố là {{vnd:250000}} mỗi m².",
+    "Ngày 8 tháng 12 năm 2026, Tan Phu có quá ít tin đăng để tính số liệu cho căn 1 phòng ngủ (7), 2 phòng ngủ (5) và từ 3 phòng ngủ trở lên (0). Chỉ số cần ít nhất 10 tin đăng.",
+    "Đây là giá chào thuê trên các tin đăng đang hoạt động trên eno.vn, không phải hợp đồng đã ký. Để xem số liệu hôm nay, hãy vào [nhà cho thuê Tan Phu](/c/rentals/tan-phu), nơi trung vị được tính lại mỗi ngày."
+  ],
+  "sections": [
+    {
+      "id": "average-apartment-rent-tan-phu",
+      "title": "Giá thuê căn hộ trung bình ở Tan Phu là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 8 tháng 12 năm 2026, theo [eno.vn Rent Index](/hcmc-rent-index), giá chào thuê trung vị của căn hộ ở Tan Phu District là {{vnd:4750000}} mỗi tháng. Nửa giữa của giá chào thuê nằm trong khoảng từ {{vnd:3700000}} đến {{vnd:5850000}}. Trung vị là mức giá chào thuê ở giữa: một nửa tin đăng hỏi thấp hơn và một nửa hỏi cao hơn. Nửa giữa là khoảng nằm giữa phân vị thứ 25 và phân vị thứ 75. Studio chiếm phần lớn số tin đăng."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào thuê căn hộ Tan Phu, 8 tháng 12 năm 2026: 60 tin đăng, 46 là studio. Nguồn: tệp CSV của [eno.vn Rent Index](/hcmc-rent-index).",
+          "headers": [
+            "Loại (số tin đăng)",
+            "Trung vị Tan Phu mỗi tháng",
+            "Nửa giữa Tan Phu",
+            "Trung vị Tan Phu mỗi m²",
+            "Trung vị thành phố mỗi tháng"
+          ],
+          "rows": [
+            [
+              "Tất cả căn hộ (60)",
+              "{{vnd:4750000}}",
+              "{{vnd:3700000-5850000}}",
+              "{{vnd:220000}}",
+              "{{vnd:5500000}}"
+            ],
+            [
+              "Studio (46)",
+              "{{vnd:4500000}}",
+              "{{vnd:3275000-5250000}}",
+              "{{vnd:218000}}",
+              "{{vnd:4500000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ngày 8 tháng 12 năm 2026, [eno.vn Rent Index](/hcmc-rent-index) có 7 tin đăng căn 1 phòng ngủ ở Tan Phu, 5 tin căn 2 phòng ngủ và không có tin nào từ 3 phòng ngủ trở lên. Mỗi loại này đều dưới mức tối thiểu 10 tin của chỉ số, nên trang này không đưa ra số liệu cho chúng. Số trung vị theo m² chỉ tính các tin có ghi diện tích sàn: 57 trong số 60 căn hộ và cả 46 studio."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Số liệu làm tròn trên trang chỉ số",
+          "text": "Trang [eno.vn Rent Index](/hcmc-rent-index) làm tròn giá thuê đến {{vnd:100000}} gần nhất. Ngày 8 tháng 12 năm 2026, trang đó hiển thị trung vị căn hộ Tan Phu là {{vnd:4800000}} và nửa giữa là {{vnd:3700000-5900000}}. Hướng dẫn này trích từ tệp CSV của chỉ số, tệp này cho số liệu đến {{vnd:1000}} gần nhất."
+        }
+      ]
+    },
+    {
+      "id": "tan-phu-vs-city-average",
+      "title": "Giá thuê ở Tan Phu so với giá thuê căn hộ trung bình ở Ho Chi Minh City thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 8 tháng 12 năm 2026, căn hộ ở Tan Phu rẻ hơn toàn thành phố, nhưng studio có giá ngang nhau. Theo [eno.vn Rent Index](/hcmc-rent-index), trung vị giá chào thuê căn hộ toàn thành phố là {{vnd:5500000}} mỗi tháng, dựa trên 4.132 tin đăng. Trung vị Tan Phu là {{vnd:4750000}}, thấp hơn khoảng 14%. Tính theo m², Tan Phu thấp hơn khoảng 12%: {{vnd:220000}} so với {{vnd:250000}}."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao trung vị Tan Phu thấp hơn khi studio có giá ngang nhau?"
+        },
+        {
+          "type": "p",
+          "text": "Phần lớn chênh lệch đến từ cơ cấu nhà. Ngày 8 tháng 12 năm 2026, 46 trong số 60 tin đăng căn hộ ở Tan Phu là studio, khoảng 77%. Trên toàn thành phố, 2.750 trong số 4.132 tin đăng căn hộ là studio, khoảng 67%. Thành phố cũng có nhiều căn lớn, đắt tiền, nên nửa giữa của họ kéo dài tới {{vnd:10285000}} ở đầu trên. Ở Tan Phu, đầu trên của nửa giữa là {{vnd:5850000}}."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào thuê căn hộ Ho Chi Minh City theo loại, ngày 8 tháng 12 năm 2026. Nguồn: tệp CSV của [eno.vn Rent Index](/hcmc-rent-index).",
+          "headers": [
+            "Loại",
+            "Số tin đăng",
+            "Trung vị thành phố mỗi tháng",
+            "Nửa giữa thành phố",
+            "Trung vị thành phố mỗi m²"
+          ],
+          "rows": [
+            [
+              "Tất cả căn hộ",
+              "4,132",
+              "{{vnd:5500000}}",
+              "{{vnd:3900000-10285000}}",
+              "{{vnd:250000}}"
+            ],
+            [
+              "Studio",
+              "2,750",
+              "{{vnd:4500000}}",
+              "{{vnd:3300000-5600000}}",
+              "{{vnd:233000}}"
+            ],
+            [
+              "1 phòng ngủ",
+              "484",
+              "{{vnd:10400000}}",
+              "{{vnd:6500000-18950000}}",
+              "{{vnd:310000}}"
+            ],
+            [
+              "2 phòng ngủ",
+              "578",
+              "{{vnd:23720000}}",
+              "{{vnd:12200000-33715000}}",
+              "{{vnd:302000}}"
+            ],
+            [
+              "3 phòng ngủ trở lên",
+              "271",
+              "{{vnd:54140000}}",
+              "{{vnd:38000000-79070000}}",
+              "{{vnd:417000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Số liệu toàn thành phố cho căn 1, 2 và từ 3 phòng ngủ không phải số liệu của Tan Phu. Trung vị của các loại này gồm cả những quận trung tâm có giá thuê cao hơn nhiều, nên một căn cùng loại ở Tan Phu có thể hỏi thấp hơn. Ngày 8 tháng 12 năm 2026, Tan Phu chưa đủ tin đăng để biết thấp hơn bao nhiêu. Để xem giá thuê theo từng quận, hãy xem [giá thuê nhà Ho Chi Minh City theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan)."
+        }
+      ]
+    },
+    {
+      "id": "studio-and-1br-apartments-tan-phu",
+      "title": "Studio và căn hộ 1 phòng ngủ cho thuê ở Tan Phu giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 8 tháng 12 năm 2026, studio ở Tan Phu có giá chào thuê trung vị {{vnd:4500000}} mỗi tháng, theo [eno.vn Rent Index](/hcmc-rent-index). Nửa giữa của giá chào thuê studio nằm trong khoảng từ {{vnd:3275000}} đến {{vnd:5250000}}. Studio có giá chào trung vị {{vnd:218000}} mỗi m² mỗi tháng. Con số này thấp hơn một chút so với trung vị studio toàn thành phố là {{vnd:233000}} mỗi m² cùng ngày."
+        },
+        {
+          "type": "h3",
+          "text": "Có số liệu cho căn hộ 1 phòng ngủ ở Tan Phu không?"
+        },
+        {
+          "type": "p",
+          "text": "Không. Ngày 8 tháng 12 năm 2026, chỉ số có 7 tin đăng căn 1 phòng ngủ ở Tan Phu, trong khi số liệu cho một quận cần ít nhất 10 tin. Bảy mức giá chào là quá ít để có một trung vị đáng tin cậy. Để xem giá chào căn 1 phòng ngủ, hãy xem các căn 1 phòng ngủ đăng trên [nhà cho thuê Tan Phu](/c/rentals/tan-phu). Đối chiếu chúng với trung vị căn 1 phòng ngủ toàn thành phố trong bảng ở trên. Lưu ý rằng số liệu thành phố có bao gồm các quận trung tâm."
+        },
+        {
+          "type": "h3",
+          "text": "Nửa giữa cho tôi biết gì khi lập ngân sách?"
+        },
+        {
+          "type": "p",
+          "text": "Nửa giữa cho thấy khoảng giá chào thuê mà phần lớn tin đăng rơi vào. Ngày 8 tháng 12 năm 2026, một nửa tin đăng studio ở Tan Phu hỏi từ {{vnd:3275000}} đến {{vnd:5250000}} mỗi tháng. Một phần tư hỏi thấp hơn và một phần tư hỏi cao hơn. Một studio có giá gần đáy khoảng đó là rẻ đối với Tan Phu vào ngày đó. Trước khi đồng ý, hãy kiểm tra giá thuê đã bao gồm những gì và điều khoản đặt cọc. Các hướng dẫn về [thuê căn hộ với tư cách người nước ngoài](/renting-an-apartment-vietnam-foreigner) và [tiền đặt cọc thuê nhà](/rental-deposit-vietnam) có các nội dung kiểm tra này."
+        }
+      ]
+    },
+    {
+      "id": "how-the-rent-index-works",
+      "title": "eno.vn Rent Index hoạt động như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[eno.vn Rent Index](/hcmc-rent-index) lấy giá chào thuê trung vị của các tin cho thuê được đăng trên eno.vn tại Ho Chi Minh City, theo quận và loại nhà. Trang chỉ số ghi chú rằng nó được tính lại mỗi ngày một lần. Số liệu là giá chào trên các tin đang hoạt động, không phải giá thuê trong hợp đồng đã ký. Người thuê có thể thỏa thuận mức giá khác sau khi thương lượng."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Tiêu chí tính:** căn hộ, nhà và phòng có giá hằng tháng từ {{vnd:1000000}} đến {{vnd:500000000}}, theo [trang chỉ số](/hcmc-rent-index) đọc vào ngày 8 tháng 12 năm 2026.",
+            "**Mức tối thiểu:** số liệu của một quận chỉ xuất hiện khi quận và loại nhà đó có ít nhất 10 tin đăng. Dưới mức đó, chỉ số hiển thị dấu gạch ngang.",
+            "**Làm tròn:** trang chỉ số làm tròn giá thuê đến {{vnd:100000}} gần nhất. Tệp CSV cho số liệu đến {{vnd:1000}} gần nhất.",
+            "**Theo m²:** trung vị giá thuê mỗi mét vuông chỉ dùng các tin có ghi diện tích sàn.",
+            "**Ảnh chụp ngày 8 tháng 12 năm 2026:** [trang chỉ số](/hcmc-rent-index) cho biết ảnh chụp đó đọc được 4.330 tin cho thuê và bao gồm 4.199 tin. Các tin này đến từ GoPlus, Housing Saigon, JHouse, Saigon Cribs và từ các tin do thành viên eno.vn đăng. Nguồn có thể thay đổi giữa các ảnh chụp."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Số liệu thay đổi theo từng ngày",
+          "text": "Mọi số liệu trên trang này lấy từ ảnh chụp ngày 8 tháng 12 năm 2026. Ở một quận có 60 tin đăng, vài tin mới hoặc bị gỡ có thể làm trung vị thay đổi. Để có số liệu hiện tại, hãy xem [nhà cho thuê Tan Phu](/c/rentals/tan-phu), nơi trung vị được tính lại mỗi ngày. [Rent Index](/hcmc-rent-index) hiển thị mọi quận."
+        }
+      ]
+    },
+    {
+      "id": "apartments-for-rent-tan-phu-today",
+      "title": "Hôm nay tôi tìm căn hộ cho thuê ở Tan Phu ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vào [nhà cho thuê Tan Phu trên eno.vn](/c/rentals/tan-phu). Trang liệt kê các căn nhà ở Tan Phu đang cho thuê trên eno.vn. Trang cũng hiển thị trung vị của quận tại thời điểm bạn mở. Ngày 8 tháng 12 năm 2026, chỉ số đếm được 60 căn nhà ở Tan Phu, tất cả đều là căn hộ."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Kiểm tra trung vị hôm nay",
+              "text": "Mở [nhà cho thuê Tan Phu](/c/rentals/tan-phu) và ghi lại trung vị trang hiển thị cho loại bạn cần, kèm ngày của nó."
+            },
+            {
+              "title": "So sánh các tin đăng",
+              "text": "So sánh giá chào thuê và diện tích sàn của từng tin với trung vị đó. Làm tương tự với số liệu theo m² trong [Rent Index](/hcmc-rent-index)."
+            },
+            {
+              "title": "Hỏi xem còn trống không",
+              "text": "Nhắn tin cho chủ nhà, môi giới hoặc đối tác qua chat của eno.vn. Nút của tin đăng có liên kết sẽ mở bài gốc trên trang nguồn."
+            },
+            {
+              "title": "Kiểm tra hợp đồng và tiền cọc",
+              "text": "Trước khi thanh toán bất cứ khoản nào, hãy đọc [thuê căn hộ tại Việt Nam với tư cách người nước ngoài](/renting-an-apartment-vietnam-foreigner) và [tiền đặt cọc thuê nhà](/rental-deposit-vietnam)."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Tôi có thể tìm căn hộ cho thuê 'gần tôi' hoặc ở District 2 thay thế không?"
+        },
+        {
+          "type": "p",
+          "text": "Được. Chỉ số và các trang cho thuê được tổ chức theo quận, nên hãy bắt đầu từ quận bạn muốn thay vì tìm kiếm kiểu 'gần tôi'. Toàn bộ tin cho thuê ở Ho Chi Minh City nằm ở [cho thuê](/c/rentals). Giá thuê ở các quận khác, gồm District 2 (Thao Dien), được so sánh trong [căn hộ cho thuê Ho Chi Minh City theo quận](/huong-dan/cho-thue-can-ho-tphcm). Để được gợi ý chọn khu vực, xem [nên ở đâu tại Ho Chi Minh City](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher)."
+        }
+      ]
+    },
+    {
+      "id": "tan-phu-new-ward-names",
+      "title": "Tan Phu còn là một quận không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Không chính thức. Từ ngày 1 tháng 7 năm 2025, Ho Chi Minh City không còn quận, và địa chỉ hành chính chính thức dùng tên phường mới. Tin đăng, người dân và eno.vn Rent Index vẫn dùng 'Tan Phu District'. [Resolution 1685/NQ-UBTVQH15](https://luatvietnam.vn/hanh-chinh/danh-sach-163-don-vi-hanh-chinh-cap-xa-tai-tphcm-tu-01-7-2025-570-102739-article.html) ngày 16 tháng 6 năm 2025 đã sáp nhập các phường cũ của Tan Phu thành năm phường mới. [Bài viết Wikipedia về Tan Phu](https://en.wikipedia.org/wiki/T%C3%A2n_Ph%C3%BA_district,_Ho_Chi_Minh_City) nêu cùng năm phường đó."
+        },
+        {
+          "type": "table",
+          "caption": "Các phường mới từ Tan Phu District cũ, theo Resolution 1685/NQ-UBTVQH15, có hiệu lực từ 1 tháng 7 năm 2025. Nguồn: [LuatVietnam](https://luatvietnam.vn/hanh-chinh/danh-sach-163-don-vi-hanh-chinh-cap-xa-tai-tphcm-tu-01-7-2025-570-102739-article.html).",
+          "headers": [
+            "Phường mới",
+            "Hình thành từ"
+          ],
+          "rows": [
+            [
+              "Tây Thạnh",
+              "Tây Thạnh và một phần Sơn Kỳ"
+            ],
+            [
+              "Tân Sơn Nhì",
+              "Tân Sơn Nhì và phần còn lại của Sơn Kỳ, với một phần Tân Quý và Tân Thành"
+            ],
+            [
+              "Phú Thọ Hòa",
+              "Phú Thọ Hòa và một phần Tân Thành"
+            ],
+            [
+              "Tân Phú",
+              "Phú Trung, Hòa Thạnh và một phần Tân Thới Hòa"
+            ],
+            [
+              "Phú Thạnh",
+              "Hiệp Tân, Phú Thạnh và phần còn lại của Tân Thới Hòa"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Phường Tân Phú mới không giống Tan Phu District cũ. Nó chỉ bao gồm một phần của quận cũ. Cũng đừng nhầm với phường Tân Phú cũ ở District 7. Nếu hợp đồng hay tin đăng có ghi địa chỉ, hãy kiểm tra xem địa chỉ dùng tên phường cũ hay tên phường mới."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Trang này không đề cập những gì",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Nhà và phòng ở Tan Phu: ngày 8 tháng 12 năm 2026, chỉ số không có tin nào thuộc hai loại này ở đó. Xem [nhà cho thuê](/c/rentals) cho các khu vực khác.",
+            "Giá thuê đã ký, hoặc mức có thể thương lượng. Chỉ số chỉ ghi giá chào.",
+            "Giá thuê ở các quận khác: xem [giá thuê theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan) và [Rent Index](/hcmc-rent-index).",
+            "Ngân sách hằng tháng đầy đủ: xem [chi phí sinh hoạt ở Ho Chi Minh City](/teach-in-vietnam/cost-of-living-in-ho-chi-minh-city-for-teachers)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Giá thuê căn hộ trung bình ở Tan Phu là bao nhiêu?",
+      "a": "Ngày 8 tháng 12 năm 2026, eno.vn Rent Index cho thấy giá chào thuê trung vị của căn hộ tại Tan Phu District thấp hơn khoảng 14% so với trung vị của Ho Chi Minh City. Trung vị được tính từ 60 tin đăng, phần lớn là studio. Số liệu chính xác nằm trong bảng gần đầu trang này. Trang nhà cho thuê Tan Phu trên eno.vn hiển thị cùng các trung vị, được tính lại mỗi ngày."
+    },
+    {
+      "q": "Căn studio cho thuê ở Tan Phu giá bao nhiêu?",
+      "a": "Ngày 8 tháng 12 năm 2026, theo eno.vn Rent Index, trung vị giá chào thuê studio ở Tan Phu bằng trung vị studio trên toàn Ho Chi Minh City. Trung vị được tính từ 46 tin đăng studio ở Tan Phu. Trang này đưa ra trung vị và nửa giữa của giá chào thuê. Giá chào không phải giá thuê đã ký, và chúng thay đổi hằng ngày."
+    },
+    {
+      "q": "Có trung vị giá thuê cho căn hộ 1 phòng ngủ ở Tan Phu không?",
+      "a": "Không. Ngày 8 tháng 12 năm 2026, eno.vn Rent Index chỉ có 7 tin đăng căn 1 phòng ngủ ở Tan Phu, 5 tin căn 2 phòng ngủ và không có tin nào từ 3 phòng ngủ trở lên. Chỉ số chỉ đưa ra số liệu cho một quận khi loại nhà đó có ít nhất 10 tin. Hãy xem các tin căn 1 phòng ngủ riêng lẻ trên trang nhà cho thuê Tan Phu trên eno.vn, và so sánh với trung vị căn 1 phòng ngủ toàn thành phố."
+    },
+    {
+      "q": "Tan Phu có rẻ hơn phần còn lại của Ho Chi Minh City với căn hộ không?",
+      "a": "Xét chung căn hộ, có: ngày 8 tháng 12 năm 2026, eno.vn Rent Index cho thấy trung vị căn hộ Tan Phu thấp hơn trung vị thành phố khoảng 14%, và giá thuê mỗi m² thấp hơn khoảng 12%. Studio ở Tan Phu có trung vị bằng studio toàn thành phố. Phần lớn chênh lệch đến từ cơ cấu tin đăng của Tan Phu: khoảng 77% là studio, so với khoảng 67% toàn thành phố."
+    },
+    {
+      "q": "Tôi chuyển đến Ho Chi Minh City với ngân sách vừa phải. Studio ở Tan Phu có thực tế không?",
+      "a": "Ngày 8 tháng 12 năm 2026, Tan Phu có 46 tin đăng studio trên eno.vn, đủ để eno.vn Rent Index đưa ra trung vị. Một nửa số studio đó hỏi trong một khoảng giữa khá hẹp, thể hiện trong bảng của trang này. Studio là loại căn hộ được đăng nhiều nhất ở Tan Phu. Trước khi đặt ngân sách, hãy kiểm tra tin đăng và trung vị hôm nay trên trang nhà cho thuê Tan Phu."
+    },
+    {
+      "q": "Số liệu Rent Index có phải là số tiền người thuê thực sự trả ở Tan Phu không?",
+      "a": "Không. eno.vn Rent Index dùng giá chào thuê trên các tin cho thuê đang hoạt động trên eno.vn. Chỉ số không ghi lại giá trong hợp đồng đã ký. Chỉ số được tính lại mỗi ngày một lần và đếm các giá hằng tháng nằm trong giới hạn ghi trên trang của nó. Người thuê khi thương lượng có thể đồng ý một mức khác. Hãy xem trung vị như hướng dẫn về giá chào, không phải giá cố định."
+    },
+    {
+      "q": "Sau cải cách năm 2025, Tan Phu có còn được gọi là một quận không?",
+      "a": "Không chính thức. Từ ngày 1 tháng 7 năm 2025, Resolution 1685/NQ-UBTVQH15 đã tách Tan Phu District cũ thành năm phường: Tây Thạnh, Tân Sơn Nhì, Phú Thọ Hòa, Phú Thạnh và Tân Phú. Tin đăng và eno.vn Rent Index vẫn dùng tên Tan Phu District. Địa chỉ chính thức trong hợp đồng thuê dùng tên phường mới."
+    }
+  ],
+  "sources": [
+    {
+      "title": "HCMC Rent Index (CSV data)",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index.csv"
+    },
+    {
+      "title": "Ho Chi Minh City Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Danh sách đơn vị hành chính cấp xã tại TP.HCM từ 01/7/2025",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/hanh-chinh/danh-sach-163-don-vi-hanh-chinh-cap-xa-tai-tphcm-tu-01-7-2025-570-102739-article.html"
+    },
+    {
+      "title": "Tân Phú district, Ho Chi Minh City",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/T%C3%A2n_Ph%C3%BA_district,_Ho_Chi_Minh_City"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-08",
+  "images": {
+    "hero": {
+      "id": "67362394250ebca29a7fc79968fd00fa637b22f1213f62b5e1781dde13f49c5b",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hình minh họa các tòa nhà căn hộ có ban công, cây nhiệt đới và bóng dáng xe máy nhỏ dọc con đường yên tĩnh.",
+      "caption": "Thuê căn hộ ở Tan Phu, minh họa mang tính khái niệm."
+    },
+    "figures": [
+      {
+        "id": "da203328995b1e00489d4d3a1310bda841d2361a161a15cf2b4fd8c2970ea3c4",
+        "w": 1448,
+        "h": 1086,
+        "after": "studio-and-1br-apartments-tan-phu",
+        "alt": "Hai nội thất căn hộ minh họa: một studio mở bên cạnh căn nhà có phòng ngủ riêng, tông màu trầm.",
+        "caption": "Nội thất minh họa mang tính khái niệm cho loại studio và căn 1 phòng ngủ."
+      }
+    ]
+  }
+}

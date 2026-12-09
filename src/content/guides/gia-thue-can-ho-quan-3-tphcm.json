@@ -1,0 +1,375 @@
+{
+  "slug": "gia-thue-can-ho-quan-3-tphcm",
+  "title": "Giá thuê căn hộ quận 3: trung vị theo diện tích và mỗi m²",
+  "description": "Giá chào thuê căn hộ quận 3 TP.HCM theo eno.vn Rent Index ngày 8 tháng 12 năm 2026: trung vị, nửa giữa, studio, 1 phòng ngủ, mỗi m² và so với cả thành phố.",
+  "h1": "Giá thuê căn hộ quận 3 TP.HCM: eno.vn Rent Index cho thấy điều gì",
+  "eyebrow": "Dữ liệu eno.vn Rent Index",
+  "intro": "Ngày 8 tháng 12 năm 2026, eno.vn Rent Index ghi nhận trung vị giá chào thuê căn hộ quận 3 cao hơn trung vị TP. Hồ Chí Minh khoảng 49%, dựa trên 64 tin đăng ở quận 3. Studio cao hơn trung vị studio toàn thành phố khoảng một phần ba. Căn 1 phòng ngủ thấp hơn trung vị 1 phòng ngủ toàn thành phố khoảng 7%. eno.vn tính chỉ số từ giá chào thuê của các tin đăng đang hoạt động trên eno.vn, không phải hợp đồng đã ký, và cập nhật mỗi ngày. Mọi số liệu dưới đây tính đến ngày 8 tháng 12 năm 2026.",
+  "keyPoints": [
+    "Ngày 8 tháng 12 năm 2026, trung vị giá chào thuê căn hộ quận 3 là {{vnd:8200000}} mỗi tháng, và nửa giữa các tin đăng chào thuê từ {{vnd:5875000-12525000}}, theo [eno.vn Rent Index](/hcmc-rent-index). Số liệu lấy từ 64 tin đăng.",
+    "Studio ở quận 3 có trung vị {{vnd:6000000}} mỗi tháng (37 tin đăng), còn căn 1 phòng ngủ có trung vị {{vnd:9690000}} (15 tin đăng). Cả hai số liệu đều lấy từ bản chụp ngày 8 tháng 12 năm 2026.",
+    "Ngày 8 tháng 12 năm 2026, trung vị giá thuê căn hộ quận 3 là {{vnd:295000}} mỗi m² mỗi tháng. Trung vị toàn thành phố là {{vnd:250000}}.",
+    "Căn hộ 2 phòng ngủ (7 tin đăng) và 3 phòng ngủ trở lên (3 tin đăng) ở quận 3 không đủ ngưỡng 10 tin đăng của chỉ số vào ngày 8 tháng 12 năm 2026, nên không có trung vị ở đây.",
+    "Đây là giá chào thuê, không phải giá thuê đã ký. Để xem trung vị hiện tại, xem [Cho thuê quận 3](/c/rentals/d3), trang cập nhật các số liệu này mỗi ngày."
+  ],
+  "sections": [
+    {
+      "id": "what-is-the-median-apartment-rent-in-district-3",
+      "title": "Trung vị giá thuê căn hộ ở quận 3 là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 8 tháng 12 năm 2026, trung vị giá chào thuê căn hộ ở quận 3 là **{{vnd:8200000}} mỗi tháng**, theo [eno.vn Rent Index](/hcmc-rent-index). Nửa giữa của 64 tin đăng chào thuê từ {{vnd:5875000}} đến {{vnd:12525000}} mỗi tháng."
+        },
+        {
+          "type": "p",
+          "text": "Nửa giữa là khoảng từ phân vị 25 đến phân vị 75. Một phần tư tin đăng chào thuê thấp hơn và một phần tư cao hơn. Với mẫu nhỏ của một quận, khoảng này cho bạn thông tin hơn một mức trung bình đơn lẻ, vì vài căn lớn hoặc có dịch vụ có thể kéo trung bình lên cao."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê chào bán Quận 3, theo [Chỉ số eno.vn](/hcmc-rent-index) 8 tháng 12 năm 2026. 64 căn: 37 studio, 15 căn 1 PN. Bỏ 2 PN (7) và 3+ PN (3): mỗi loại dưới 10 tin.",
+          "headers": [
+            "Loại",
+            "Số tin đăng",
+            "Trung vị giá thuê mỗi tháng",
+            "Nửa giữa (phân vị 25–75)",
+            "Trung vị mỗi m² mỗi tháng"
+          ],
+          "rows": [
+            [
+              "Tất cả căn hộ",
+              "64",
+              "{{vnd:8200000}}",
+              "{{vnd:5875000-12525000}}",
+              "{{vnd:295000}} (63 có diện tích)"
+            ],
+            [
+              "Studio",
+              "37",
+              "{{vnd:6000000}}",
+              "{{vnd:5000000-8200000}}",
+              "{{vnd:300000}}"
+            ],
+            [
+              "1 phòng ngủ",
+              "15",
+              "{{vnd:9690000}}",
+              "{{vnd:8215000-13235000}}",
+              "{{vnd:257000}} (14 có diện tích)"
+            ],
+            [
+              "2 phòng ngủ",
+              "7",
+              "Quá ít tin đăng",
+              "—",
+              "—"
+            ],
+            [
+              "3+ phòng ngủ",
+              "3",
+              "Quá ít tin đăng",
+              "—",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Các số liệu này tính đến ngày 8 tháng 12 năm 2026",
+          "text": "Bảng thể hiện bản chụp đọc vào ngày 8 tháng 12 năm 2026. [Cho thuê quận 3 trên eno.vn](/c/rentals/d3) hiển thị cùng các trung vị, được tính lại mỗi ngày. Hãy kiểm tra ở đó để có số liệu hôm nay trước khi báo giá hoặc thương lượng."
+        }
+      ]
+    },
+    {
+      "id": "how-does-district-3-rent-compare-with-the-city-average",
+      "title": "Giá thuê quận 3 so với toàn thành phố thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 8 tháng 12 năm 2026, căn hộ quận 3 có giá chào thuê cao hơn toàn thành phố. Trung vị quận 3 là {{vnd:8200000}} mỗi tháng, còn trung vị TP. Hồ Chí Minh là {{vnd:5500000}}, theo [eno.vn Rent Index](/hcmc-rent-index). Căn 1 phòng ngủ là ngoại lệ: trung vị 1 phòng ngủ ở quận 3 thấp hơn trung vị 1 phòng ngủ toàn thành phố một chút."
+        },
+        {
+          "type": "table",
+          "caption": "Quận 3 so với TP. HCM: giá thuê trung vị theo [Chỉ số eno.vn](/hcmc-rent-index), 8 tháng 12 năm 2026. TP: 4.132 căn, 2.750 studio, 484 căn 1 PN. Quận 3: 64 căn, 37 studio, 15 căn 1 PN.",
+          "headers": [
+            "Loại",
+            "Quận 3, trung vị mỗi tháng",
+            "TP. Hồ Chí Minh, trung vị mỗi tháng",
+            "TP. Hồ Chí Minh, nửa giữa"
+          ],
+          "rows": [
+            [
+              "Tất cả căn hộ",
+              "{{vnd:8200000}}",
+              "{{vnd:5500000}}",
+              "{{vnd:3900000-10285000}}"
+            ],
+            [
+              "Studio",
+              "{{vnd:6000000}}",
+              "{{vnd:4500000}}",
+              "{{vnd:3300000-5600000}}"
+            ],
+            [
+              "1 phòng ngủ",
+              "{{vnd:9690000}}",
+              "{{vnd:10400000}}",
+              "{{vnd:6500000-18950000}}"
+            ],
+            [
+              "Mỗi m², tất cả căn hộ",
+              "{{vnd:295000}}",
+              "{{vnd:250000}}",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chỉ số toàn thành phố gộp mọi quận. Vào ngày 8 tháng 12 năm 2026, phần lớn tin đăng là studio: 2.750 trên 4.132. Điều này kéo trung vị chung của thành phố xuống. Phạm vi nửa giữa của căn 1 phòng ngủ toàn thành phố khá rộng, từ {{vnd:6500000}} đến {{vnd:18950000}}. Những khu có căn 1 phòng ngủ đắt hơn sẽ đẩy khoảng này lên cao."
+        },
+        {
+          "type": "p",
+          "text": "Vì vậy, so sánh theo cùng loại căn là đúng hơn so với trung vị chung. Studio ở quận 3 đắt hơn studio toàn thành phố. Căn 1 phòng ngủ nằm gần mức giữa của thành phố. Số liệu theo từng quận, xem [căn hộ cho thuê tại TP. Hồ Chí Minh theo quận](/huong-dan/cho-thue-can-ho-tphcm) và [giá thuê nhà theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan)."
+        }
+      ]
+    },
+    {
+      "id": "how-much-is-a-1-bedroom-or-studio-in-district-3",
+      "title": "Căn studio hoặc 1 phòng ngủ ở quận 3 giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 8 tháng 12 năm 2026, trung vị giá chào thuê studio ở quận 3 là {{vnd:6000000}} mỗi tháng, theo [eno.vn Rent Index](/hcmc-rent-index). Trung vị căn 1 phòng ngủ là {{vnd:9690000}} mỗi tháng. Nửa giữa các studio có giá chào {{vnd:5000000-8200000}}. Nửa giữa các căn 1 phòng ngủ có giá chào {{vnd:8215000-13235000}}."
+        },
+        {
+          "type": "h3",
+          "text": "Ngân sách nào thuê được căn 1 phòng ngủ ở quận 3?"
+        },
+        {
+          "type": "p",
+          "text": "Ngày 8 tháng 12 năm 2026, các tin đăng căn 1 phòng ngủ ở quận 3 bắt đầu từ khoảng {{vnd:8215000}} mỗi tháng tại phân vị 25. Nếu ngân sách của bạn thấp hơn mức đó, chỉ số gợi ý bạn xem studio. Một phần tư studio ở quận 3 có giá chào {{vnd:5000000}} trở xuống trong bản chụp đó."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao không có số liệu cho căn 2 và 3 phòng ngủ?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ số chỉ công bố trung vị khi có ít nhất 10 tin đăng hỗ trợ. Ngày 8 tháng 12 năm 2026, quận 3 có 7 tin đăng căn 2 phòng ngủ và 3 tin đăng từ 3 phòng ngủ trở lên, nên không loại nào có trung vị. Với căn hộ cỡ gia đình, số liệu toàn thành phố chỉ là tham khảo sơ bộ. Ngày 8 tháng 12 năm 2026, trung vị căn 2 phòng ngủ toàn thành phố là {{vnd:23720000}} và trung vị 3 phòng ngủ trở lên là {{vnd:54140000}}, theo [eno.vn Rent Index](/hcmc-rent-index). Các số này gộp mọi quận."
+        }
+      ]
+    },
+    {
+      "id": "what-rent-per-m2-tells-you",
+      "title": "Giá thuê mỗi m² cho bạn biết gì ở quận 3?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 8 tháng 12 năm 2026, trung vị giá chào thuê căn hộ toàn quận 3 là {{vnd:295000}} mỗi mét vuông mỗi tháng, theo [eno.vn Rent Index](/hcmc-rent-index). Con số của TP. Hồ Chí Minh là {{vnd:250000}}. Giá mỗi m² cho phép so sánh các căn có diện tích khác nhau trong cùng một quận."
+        },
+        {
+          "type": "p",
+          "text": "Trong bản chụp đó, studio ở quận 3 có giá chào {{vnd:300000}} mỗi m², còn căn 1 phòng ngủ là {{vnd:257000}}. Căn nhỏ thường có giá mỗi m² cao hơn căn lớn, và trung vị studio và 1 phòng ngủ ở quận 3 cũng theo khuôn mẫu đó."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Để kiểm tra một tin đăng, chia giá chào thuê hằng tháng cho diện tích sử dụng. Sau đó so sánh kết quả với trung vị mỗi m² của loại căn đó.",
+            "Nếu con số cao hơn nhiều so với trung vị, có thể căn đó là căn hộ có dịch vụ, tòa nhà mới hơn, hoặc tiền điện nước đã tính trong giá thuê. Hỏi chủ nhà giá thuê bao gồm những gì. Xem [căn hộ dịch vụ so với căn hộ thông thường](/huong-dan/can-ho-dich-vu-hay-can-ho-thuong-tphcm).",
+            "Không phải tin đăng nào cũng ghi diện tích. Ngày 8 tháng 12 năm 2026, 63 trên 64 căn hộ quận 3 có ghi diện tích, và 14 trên 15 căn 1 phòng ngủ có ghi."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-the-eno-vn-rent-index-works",
+      "title": "eno.vn Rent Index hoạt động thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eno.vn Rent Index do eno.vn, một sàn rao vặt tại Việt Nam, vận hành. Chỉ số đưa ra trung vị giá **chào** thuê của các nhà được rao trên eno.vn tại TP. Hồ Chí Minh, theo quận và loại nhà. Chỉ số được tính lại mỗi ngày một lần từ mọi tin đăng cho thuê đã đăng, theo [trang chỉ số](/hcmc-rent-index)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Giá chào, không phải hợp đồng đã ký.** Trang chỉ số ghi rằng chủ nhà và môi giới thường thống nhất mức thuê thấp hơn, nên số liệu cho thấy thị trường đang chào giá bao nhiêu.",
+            "**Ngưỡng 10 tin đăng.** Trung vị chỉ hiển thị khi có ít nhất 10 tin đăng hỗ trợ. Dưới mức đó, ô sẽ hiện dấu gạch ngang.",
+            "**Nguồn thay đổi.** Bản chụp ngày 8 tháng 12 năm 2026 gộp tin đăng từ bốn nguồn đối tác (GoPlus, Housing Saigon, JHouse và Saigon Cribs) và từ các tin do thành viên eno.vn đăng. Chỉ số không tách số liệu theo nguồn.",
+            "**Dữ liệu mở.** Số liệu cũng được công bố dưới dạng tệp CSV, gồm thời điểm bản chụp, số lượng tin đăng, phân vị và trung vị mỗi m² cho từng quận và loại nhà. Bạn có thể trích dẫn tự do [chỉ số](/hcmc-rent-index) kèm liên kết."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Trung vị không phải là báo giá",
+          "text": "Mẫu quận 3 còn nhỏ: 64 căn hộ vào ngày 8 tháng 12 năm 2026. Vài tin đăng mới có thể làm trung vị thay đổi từ ngày này sang ngày khác. Hãy dùng số liệu để đánh giá giá chào có nằm trong mức bình thường hay không, rồi mới thương lượng giá thuê thực tế."
+        }
+      ]
+    },
+    {
+      "id": "district-3-ward-names",
+      "title": "Quận 3 hiện nay gồm những phường nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Từ ngày 1 tháng 7 năm 2025, địa chỉ hành chính chính thức không còn dùng quận 3. Các phường của quận 3 cũ nay hợp thành các phường Bàn Cờ, Xuân Hòa và Nhiêu Lộc, theo [Nghị quyết 1685/NQ-UBTVQH15](https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html) ngày 16 tháng 6 năm 2025. Tin đăng và eno.vn Rent Index vẫn dùng tên quận 3."
+        },
+        {
+          "type": "table",
+          "caption": "Phường mới từ phường quận 3 cũ, theo Nghị quyết 1685/NQ-UBTVQH15, hiệu lực từ 1 tháng 7 năm 2025 ([Tuổi Trẻ](https://tuoitre.vn/phuong-nhieu-loc-moi-da-gan-bang-ten-2025062812470998.htm)).",
+          "headers": [
+            "Phường mới",
+            "Hợp thành từ (phường quận 3 cũ)"
+          ],
+          "rows": [
+            [
+              "Bàn Cờ",
+              "Phường 1, 2, 3 và 5, cùng một phần phường 4"
+            ],
+            [
+              "Xuân Hòa",
+              "Phường Võ Thị Sáu, cùng phần còn lại của phường 4"
+            ],
+            [
+              "Nhiêu Lộc",
+              "Phường 9, 11, 12 và 14"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hợp đồng hoặc giấy tờ của chủ nhà có thể dùng một trong hai tên. Khi xem nhà, hãy hỏi tên phường mới cùng địa chỉ cũ, vì hợp đồng và hóa đơn sẽ dùng tên mới. Về hợp đồng, lịch xem nhà và giấy khai báo của chủ nhà, xem [thuê căn hộ ở Việt Nam dành cho người nước ngoài](/renting-an-apartment-vietnam-foreigner)."
+        }
+      ]
+    },
+    {
+      "id": "apartments-for-rent-in-district-3",
+      "title": "Tìm căn hộ cho thuê ở quận 3 ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[Cho thuê quận 3](/c/rentals/d3) liệt kê căn hộ và nhà cho thuê ở quận 3 trên eno.vn, với trung vị trong ngày ở đầu trang. Bạn cũng có thể xem mọi quận tại [Cho thuê TP. Hồ Chí Minh](/c/rentals)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đặt khoảng giá từ trung vị hôm nay",
+              "text": "Mở [Cho thuê quận 3](/c/rentals/d3) và ghi lại trung vị hiện tại cho loại diện tích bạn cần. Khoảng phân vị 25–75 trong bảng trên cho thấy giá chào bình thường trông ra sao vào ngày 8 tháng 12 năm 2026."
+            },
+            {
+              "title": "Kiểm tra giá mỗi m²",
+              "text": "Chia giá chào thuê của từng căn trong danh sách rút gọn cho diện tích của căn đó. So sánh kết quả với trung vị mỗi m² của quận 3 cho loại căn đó."
+            },
+            {
+              "title": "Hỏi giá thuê bao gồm những gì",
+              "text": "Nhắn tin cho chủ nhà, môi giới hoặc đối tác trên chat eno.vn. Hỏi căn còn trống không, và phí quản lý, dọn dẹp hay tiền điện nước có được tính vào không."
+            },
+            {
+              "title": "Thống nhất tiền cọc và hợp đồng",
+              "text": "Trước khi trả bất kỳ khoản nào, đọc [cách tiền cọc thuê nhà hoạt động ở Việt Nam](/rental-deposit-vietnam). Đọc điều khoản hợp đồng trong [thuê căn hộ ở Việt Nam dành cho người nước ngoài](/renting-an-apartment-vietnam-foreigner)."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tìm \"căn hộ cho thuê gần tôi\" hiệu quả nhất khi kèm tên phường hoặc quận, vì tin đăng được gắn thẻ theo cách đó. Để so sánh các trang đăng tin, xem [trang web thuê căn hộ ở TP. Hồ Chí Minh uy tín](/huong-dan/trang-web-thue-can-ho-tphcm-uy-tin)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Hướng dẫn này không đề cập điều gì",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Các quận khác, gồm quận 2 và Thảo Điền. Xem [căn hộ cho thuê tại TP. Hồ Chí Minh theo quận](/huong-dan/cho-thue-can-ho-tphcm) và [quận 1](/huong-dan/quan-1-tphcm-thue-can-ho).",
+            "Nhà nguyên căn và phòng trọ ở quận 3. Ngày 8 tháng 12 năm 2026, chỉ số có 2 tin nhà nguyên căn và không có tin phòng nào ở đó, quá ít để tính trung vị.",
+            "Giá thuê đã ký. Chỉ số chỉ ghi giá chào. Mức bạn thống nhất với chủ nhà có thể thấp hơn.",
+            "Chuyển đến và bố trí nhà cửa. Xem [trang trí nhà ở Việt Nam](/furnishing-a-home-in-vietnam) và [danh sách kiểm tra chuyển nhà](/huong-dan/chuyen-nha-tphcm-checklist-chi-phi-xe-tai)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Giá thuê căn hộ ở quận 3 khoảng bao nhiêu?",
+      "a": "Ngày 8 tháng 12 năm 2026, eno.vn Rent Index cho thấy trung vị giá chào thuê căn hộ quận 3 cao hơn trung vị TP. Hồ Chí Minh khoảng 49%, dựa trên 64 tin đăng. Chỉ số dùng trung vị thay vì trung bình, nên vài căn đắt không làm lệch con số. Số tiền cụ thể và nửa giữa của giá nằm trong bảng trên trang này. Số liệu hôm nay có ở trang Cho thuê quận 3 trên eno.vn."
+    },
+    {
+      "q": "Căn hộ 1 phòng ngủ ở quận 3 TP. Hồ Chí Minh giá bao nhiêu?",
+      "a": "Ngày 8 tháng 12 năm 2026, eno.vn Rent Index có 15 tin đăng căn hộ 1 phòng ngủ ở quận 3. Trung vị giá chào thuê của nhóm này thấp hơn trung vị căn 1 phòng ngủ toàn thành phố khoảng 7%. Nửa giữa giá của căn 1 phòng ngủ quận 3 nằm trong một khoảng khá hẹp. Số tiền cụ thể có trong bảng quận 3 ở trên. Chỉ số ghi giá chào trên các tin đăng đang hoạt động, không phải hợp đồng đã ký."
+    },
+    {
+      "q": "Quận 3 có đắt hơn phần còn lại của TP. Hồ Chí Minh không?",
+      "a": "Vào ngày 8 tháng 12 năm 2026, căn hộ Quận 3 đắt hơn mức trung vị toàn thành phố theo Chỉ số Giá thuê eno.vn. Mức trung vị chung cao hơn khoảng 49%, căn studio cao hơn khoảng một phần ba, và giá trung vị mỗi mét vuông cao hơn khoảng 18%. Riêng căn 1 phòng ngủ Quận 3 là ngoại lệ, thấp hơn khoảng 7% so với mức trung vị căn 1 phòng ngủ của thành phố."
+    },
+    {
+      "q": "Vì sao eno.vn Rent Index không có giá thuê 2 phòng ngủ ở quận 3?",
+      "a": "eno.vn Rent Index chỉ công bố trung vị khi có ít nhất 10 tin đăng hỗ trợ. Ngày 8 tháng 12 năm 2026, quận 3 có 7 tin đăng căn hộ 2 phòng ngủ và 3 tin đăng từ 3 phòng ngủ trở lên. Cả hai loại đều không đủ tin đăng để tính trung vị, nên chỉ số để trống. Trang Cho thuê quận 3 trên eno.vn được tính lại mỗi ngày và sẽ hiển thị trung vị khi có đủ tin đăng."
+    },
+    {
+      "q": "Tôi sẽ chuyển đến Sài Gòn tháng sau và muốn thuê studio gần trung tâm. Quận 3 có khả thi với ngân sách vừa phải không?",
+      "a": "Studio ở quận 3 có giá chào cao hơn trung vị studio toàn thành phố khoảng một phần ba vào ngày 8 tháng 12 năm 2026, theo eno.vn Rent Index. Một phần tư trong 37 tin đăng studio ở quận 3 có giá chào bằng hoặc thấp hơn mức thấp trong bảng trên trang này. Hãy so sánh con số đó với ngân sách của bạn. Sau đó kiểm tra số liệu hôm nay ở trang Cho thuê quận 3 trên eno.vn, vì số liệu được tính lại mỗi ngày."
+    },
+    {
+      "q": "Chủ nhà ở quận 3 đòi giá cao hơn trung vị của Rent Index. Tôi có bị chặt chém không?",
+      "a": "Giá chào thuê cao hơn trung vị eno.vn Rent Index của quận 3 không chứng minh được là bị chặt chém. Một nửa số tin đăng chào giá cao hơn trung vị. Hãy xem giá thuê có nằm trong nửa giữa của loại căn đó không, rồi chia cho diện tích để so với trung vị mỗi m² của quận 3. Trước khi thương lượng, hỏi xem giá thuê bao gồm những gì, như phí quản lý, dọn dẹp hay tiền điện nước."
+    },
+    {
+      "q": "Quận 3 TP. Hồ Chí Minh hiện nay thuộc những phường nào?",
+      "a": "Từ ngày 1 tháng 7 năm 2025, địa chỉ hành chính chính thức không còn dùng quận 3. Theo Nghị quyết 1685/NQ-UBTVQH15, các phường của quận 3 cũ tạo thành ba phường mới: Bàn Cờ, Xuân Hòa và Nhiêu Lộc. Tin đăng, chủ nhà và eno.vn Rent Index vẫn dùng tên quận 3. Hãy hỏi cả tên phường mới, vì hợp đồng và hóa đơn sử dụng tên đó."
+    }
+  ],
+  "sources": [
+    {
+      "title": "HCMC Rent Index data (CSV)",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index.csv"
+    },
+    {
+      "title": "Ho Chi Minh City Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Nghị quyết 1685/NQ-UBTVQH15 2025 sắp xếp đơn vị hành chính cấp xã TP Hồ Chí Minh",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+    },
+    {
+      "title": "Phường Nhiêu Lộc mới đã gắn bảng tên",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/phuong-nhieu-loc-moi-da-gan-bang-ten-2025062812470998.htm"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-08",
+  "images": {
+    "hero": {
+      "id": "fd1224b76de3b373f1f13d4e4ac469dd643aa8b68e46c4279f89ff475f0e4c14",
+      "w": 1672,
+      "h": 941,
+      "alt": "Con phố nhiều cây minh họa với các tòa căn hộ có ban công và mặt cắt cho thấy phòng đã được trang bị.",
+      "caption": "Cảnh phố minh họa cho hướng dẫn thuê căn hộ quận 3."
+    },
+    "figures": [
+      {
+        "id": "13ce451a957c9764fbf2af9114a4f348a78687e5cf9ab714b6bb795049d371fd",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-much-is-a-1-bedroom-or-studio-in-district-3",
+        "alt": "Hai mặt cắt căn hộ minh họa: một studio thông thoáng bên cạnh căn hộ có phòng ngủ riêng.",
+        "caption": "Bố cục minh họa của một studio và một căn hộ 1 phòng ngủ."
+      }
+    ]
+  }
+}

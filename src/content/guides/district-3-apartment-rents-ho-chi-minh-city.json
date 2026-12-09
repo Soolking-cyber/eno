@@ -1,0 +1,375 @@
+{
+  "slug": "district-3-apartment-rents-ho-chi-minh-city",
+  "title": "District 3 apartment rent: medians by size and per m²",
+  "description": "District 3, HCMC apartment asking rents from the eno.vn Rent Index on 8 December 2026: median, middle half, studio, 1-bedroom and per m², against the city.",
+  "h1": "District 3 apartment rents in Ho Chi Minh City: what the eno.vn Rent Index shows",
+  "eyebrow": "Rent Index data",
+  "intro": "On 8 December 2026 the eno.vn Rent Index put the median asking rent for a District 3 apartment about 49% above the Ho Chi Minh City median, from 64 District 3 listings. Studios were about a third above the city studio median. One-bedrooms were about 7% below the city one-bedroom median. eno.vn runs the index from asking prices on live eno.vn listings, not signed leases, and recalculates it every day. Every figure below is as of 8 December 2026.",
+  "keyPoints": [
+    "On 8 December 2026 the median asking rent for a District 3 apartment was {{vnd:8200000}} a month, and the middle half of listings asked {{vnd:5875000-12525000}}, according to the [eno.vn Rent Index](/hcmc-rent-index). These figures come from 64 listings.",
+    "District 3 studios had a median of {{vnd:6000000}} a month (37 listings), and one-bedrooms had a median of {{vnd:9690000}} (15 listings). Both figures are from the 8 December 2026 snapshot.",
+    "On 8 December 2026 the median for a District 3 apartment was {{vnd:295000}} per m² a month. The citywide median was {{vnd:250000}}.",
+    "Two-bedroom (7 listings) and 3+ bedroom (3 listings) District 3 apartments fell under the index's 10-listing floor on 8 December 2026, so they have no median here.",
+    "These are asking prices, not signed rents. For today's medians, see [District 3 rentals](/c/rentals/d3), which recalculates the same figures every day."
+  ],
+  "sections": [
+    {
+      "id": "what-is-the-median-apartment-rent-in-district-3",
+      "title": "What is the median apartment rent in District 3?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On 8 December 2026 the median asking rent for an apartment in District 3 was **{{vnd:8200000}} a month**, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half of the 64 listings asked between {{vnd:5875000}} and {{vnd:12525000}} a month."
+        },
+        {
+          "type": "p",
+          "text": "The middle half is the range from the 25th to the 75th percentile. A quarter of listings asked less and a quarter asked more. In a small district sample, this range tells you more than one average, because a few large or serviced units can pull an average up."
+        },
+        {
+          "type": "table",
+          "caption": "District 3 apartment asking rents from the [eno.vn Rent Index](/hcmc-rent-index) snapshot of 8 December 2026. The 64 apartment listings include 37 studios and 15 one-bedrooms. Two-bedroom (7 listings) and 3+ bedroom (3 listings) apartments are left out because each had fewer than 10 listings.",
+          "headers": [
+            "Type",
+            "Listings",
+            "Median asking rent a month",
+            "Middle half (25th–75th percentile)",
+            "Median per m² a month"
+          ],
+          "rows": [
+            [
+              "All apartments",
+              "64",
+              "{{vnd:8200000}}",
+              "{{vnd:5875000-12525000}}",
+              "{{vnd:295000}} (63 with floor area)"
+            ],
+            [
+              "Studio",
+              "37",
+              "{{vnd:6000000}}",
+              "{{vnd:5000000-8200000}}",
+              "{{vnd:300000}}"
+            ],
+            [
+              "1-bedroom",
+              "15",
+              "{{vnd:9690000}}",
+              "{{vnd:8215000-13235000}}",
+              "{{vnd:257000}} (14 with floor area)"
+            ],
+            [
+              "2-bedroom",
+              "7",
+              "Too few listings",
+              "—",
+              "—"
+            ],
+            [
+              "3+ bedroom",
+              "3",
+              "Too few listings",
+              "—",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "These figures are as of 8 December 2026",
+          "text": "The table shows the snapshot read on 8 December 2026. [District 3 rentals on eno.vn](/c/rentals/d3) shows the same medians, recalculated every day. Check there for today's numbers before you quote or negotiate."
+        }
+      ]
+    },
+    {
+      "id": "how-does-district-3-rent-compare-with-the-city-average",
+      "title": "How does District 3 rent compare with the city average?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On 8 December 2026 District 3 apartments asked more than the city as a whole. The District 3 median was {{vnd:8200000}} a month and the Ho Chi Minh City median was {{vnd:5500000}}, according to the [eno.vn Rent Index](/hcmc-rent-index). One-bedroom units were the exception: the District 3 one-bedroom median was a little below the citywide one-bedroom median."
+        },
+        {
+          "type": "table",
+          "caption": "District 3 against all of Ho Chi Minh City, median asking rents from the [eno.vn Rent Index](/hcmc-rent-index) snapshot of 8 December 2026. The city had 4,132 apartment listings, including 2,750 studios and 484 one-bedrooms. District 3 had 64, including 37 studios and 15 one-bedrooms.",
+          "headers": [
+            "Type",
+            "District 3 median a month",
+            "City median a month",
+            "City middle half"
+          ],
+          "rows": [
+            [
+              "All apartments",
+              "{{vnd:8200000}}",
+              "{{vnd:5500000}}",
+              "{{vnd:3900000-10285000}}"
+            ],
+            [
+              "Studio",
+              "{{vnd:6000000}}",
+              "{{vnd:4500000}}",
+              "{{vnd:3300000-5600000}}"
+            ],
+            [
+              "1-bedroom",
+              "{{vnd:9690000}}",
+              "{{vnd:10400000}}",
+              "{{vnd:6500000-18950000}}"
+            ],
+            [
+              "Per m², all apartments",
+              "{{vnd:295000}}",
+              "{{vnd:250000}}",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The citywide figure pools every district. On 8 December 2026 most of those listings were studios: 2,750 of 4,132. That pulls the overall city median down. The citywide one-bedroom range was wide, from {{vnd:6500000}} to {{vnd:18950000}} for the middle half. Areas with more expensive one-bedrooms raise that range."
+        },
+        {
+          "type": "p",
+          "text": "So the like-for-like comparison is size by size, not the overall median. Studios in District 3 cost more than studios citywide. One-bedrooms sat near the city's middle. For district-by-district figures, see [apartments for rent in Ho Chi Minh City by district](/guides/apartments-for-rent-ho-chi-minh-city-by-district) and [rent prices by district](/guides/rent-prices)."
+        }
+      ]
+    },
+    {
+      "id": "how-much-is-a-1-bedroom-or-studio-in-district-3",
+      "title": "How much is a 1-bedroom or studio apartment in District 3?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On 8 December 2026 the median asking rent for a District 3 studio was {{vnd:6000000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The median for a one-bedroom was {{vnd:9690000}} a month. The middle half of studios asked {{vnd:5000000-8200000}}. The middle half of one-bedrooms asked {{vnd:8215000-13235000}}."
+        },
+        {
+          "type": "h3",
+          "text": "What budget gets a 1-bedroom in District 3?"
+        },
+        {
+          "type": "p",
+          "text": "On 8 December 2026 one-bedroom listings in District 3 started at about {{vnd:8215000}} a month at the 25th percentile. If your budget is below that, the index suggests looking at a studio instead. A quarter of District 3 studios asked {{vnd:5000000}} or less in that snapshot."
+        },
+        {
+          "type": "h3",
+          "text": "Why is there no figure for 2-bedroom and 3-bedroom apartments?"
+        },
+        {
+          "type": "p",
+          "text": "The index publishes a median only when at least 10 listings support it. On 8 December 2026 District 3 had 7 two-bedroom listings and 3 three-plus-bedroom listings, so neither had a median. For a family-size flat, the citywide figures are a rough guide only. On 8 December 2026 the citywide two-bedroom median was {{vnd:23720000}} and the 3+ bedroom median was {{vnd:54140000}}, according to the [eno.vn Rent Index](/hcmc-rent-index). Those figures pool every district."
+        }
+      ]
+    },
+    {
+      "id": "what-rent-per-m2-tells-you",
+      "title": "What does rent per m² tell you in District 3?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On 8 December 2026 the median asking rent across District 3 apartments was {{vnd:295000}} per square metre a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The figure for Ho Chi Minh City was {{vnd:250000}}. Price per m² lets you compare flats of different sizes in the same district."
+        },
+        {
+          "type": "p",
+          "text": "In that snapshot, District 3 studios asked {{vnd:300000}} per m² and one-bedrooms asked {{vnd:257000}}. Smaller units often ask more per square metre than larger ones, and the District 3 studio and one-bedroom medians follow that pattern."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "To check a listing, divide its monthly asking rent by its floor area. Compare the result with the per-m² median for its type.",
+            "A figure well above the median may reflect a serviced unit, a newer building or bills included in the rent. Ask the landlord what the rent covers. See [serviced apartments versus regular apartments](/guides/serviced-apartment-vs-apartment-ho-chi-minh-city).",
+            "Not every listing states its floor area. On 8 December 2026, 63 of the 64 District 3 apartments did, and 14 of the 15 one-bedrooms did."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-the-eno-vn-rent-index-works",
+      "title": "How does the eno.vn Rent Index work?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The eno.vn Rent Index is run by eno.vn, a classifieds marketplace in Vietnam. It gives median **asking** rents for the homes listed on eno.vn in Ho Chi Minh City, by district and type of home. It is recalculated once a day from every published rental listing, according to the [index page](/hcmc-rent-index)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Asking prices, not signed leases.** The index page says landlords and agents often agree lower rents, so the figures show what the market is asking.",
+            "**A 10-listing floor.** A median appears only when at least 10 listings support it. Below that, the cell shows a dash.",
+            "**Sources change.** The 8 December 2026 snapshot pooled listings from four partner sources (GoPlus, Housing Saigon, JHouse and Saigon Cribs) and from listings posted by eno.vn members. It did not break the figures down by source.",
+            "**Open data.** The figures are also published as a CSV file, with the snapshot time, listing counts, quartiles and per-m² medians for each district and type. The [index](/hcmc-rent-index) is free to cite with a link."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "A median is not a quote",
+          "text": "The District 3 sample is small: 64 apartments on 8 December 2026. A few new listings can move the median from one day to the next. Use the figures to judge whether an asking price is in the normal range, then negotiate the actual rent."
+        }
+      ]
+    },
+    {
+      "id": "district-3-ward-names",
+      "title": "Which wards make up District 3 now?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Since 1 July 2025, official addresses no longer use District 3. Wards from the old District 3 now form the wards of Bàn Cờ, Xuân Hòa and Nhiêu Lộc, under [Resolution 1685/NQ-UBTVQH15](https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html) of 16 June 2025. Listings and the Rent Index still use the name District 3."
+        },
+        {
+          "type": "table",
+          "caption": "New wards formed from old District 3 wards, under Resolution 1685/NQ-UBTVQH15, with effect from 1 July 2025 ([Tuổi Trẻ](https://tuoitre.vn/phuong-nhieu-loc-moi-da-gan-bang-ten-2025062812470998.htm)).",
+          "headers": [
+            "New ward",
+            "Formed from (old District 3 wards)"
+          ],
+          "rows": [
+            [
+              "Bàn Cờ",
+              "Wards 1, 2, 3 and 5, plus part of Ward 4"
+            ],
+            [
+              "Xuân Hòa",
+              "Võ Thị Sáu ward, plus the rest of Ward 4"
+            ],
+            [
+              "Nhiêu Lộc",
+              "Wards 9, 11, 12 and 14"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A lease or a landlord's paperwork may use either name. When you look at a flat, ask for the new ward name as well as the old address, because your contract and bills will use it. For leases, viewings and the landlord's residence declaration, see [renting an apartment in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner)."
+        }
+      ]
+    },
+    {
+      "id": "apartments-for-rent-in-district-3",
+      "title": "Where can I find apartments for rent in District 3?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[District 3 rentals](/c/rentals/d3) lists the District 3 apartments and houses for rent on eno.vn, with the day's medians at the top. You can also browse every district on [Ho Chi Minh City rentals](/c/rentals)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Set a range from today's medians",
+              "text": "Open [District 3 rentals](/c/rentals/d3) and note the current median for the size you want. The 25th–75th percentile range in the table above shows what a normal asking price looked like on 8 December 2026."
+            },
+            {
+              "title": "Check price per m²",
+              "text": "Divide each shortlisted asking rent by its floor area. Compare the result with the District 3 per-m² median for that type."
+            },
+            {
+              "title": "Ask what the rent includes",
+              "text": "Message the landlord, agent or partner in eno.vn chat. Ask whether the home is still free, and whether management fees, cleaning or bills are included."
+            },
+            {
+              "title": "Agree the deposit and the contract",
+              "text": "Before you pay anything, read [how rental deposits work in Vietnam](/rental-deposit-vietnam). Read the lease terms in [renting an apartment in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner)."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Searching for an \"apartment for rent near me\" works best with a ward or district name, because listings are tagged that way. To compare listing sites, see [websites to rent an apartment in Ho Chi Minh City](/guides/best-apartment-rental-websites-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Other districts, including District 2 and Thao Dien. See [apartments for rent in Ho Chi Minh City by district](/guides/apartments-for-rent-ho-chi-minh-city-by-district) and [District 1](/guides/district-1-ho-chi-minh-city).",
+            "Houses and rooms in District 3. On 8 December 2026 the index had 2 house listings and no room listings there, too few for a median.",
+            "Signed rents. The index records asking prices only. What you agree with a landlord may be lower.",
+            "Moving in and setting up a home. See [furnishing a home in Vietnam](/furnishing-a-home-in-vietnam) and the [moving house checklist](/guides/moving-house-checklist-for-ho-chi-minh-city)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the average rent for an apartment in District 3?",
+      "a": "On 8 December 2026 the eno.vn Rent Index put the median asking rent for a District 3 apartment about 49% above the Ho Chi Minh City median, from 64 listings. The index uses a median rather than an average, so a few expensive units do not skew the figure. The exact amounts and the middle half of prices are in the table on this page. Today's figures are on the eno.vn District 3 rentals page."
+    },
+    {
+      "q": "How much is a 1 bedroom apartment in District 3 Ho Chi Minh City?",
+      "a": "On 8 December 2026 the eno.vn Rent Index had 15 one-bedroom apartment listings in District 3. Their median asking rent was about 7% below the median for one-bedrooms across Ho Chi Minh City. The middle half of District 3 one-bedrooms asked a fairly narrow range of prices. The exact amounts are in the District 3 table above. The index records asking prices on live listings, not signed rents."
+    },
+    {
+      "q": "Is District 3 more expensive to rent than the rest of Ho Chi Minh City?",
+      "a": "On 8 December 2026 District 3 apartments were more expensive than the citywide median, according to the eno.vn Rent Index. The overall median was about 49% higher, studios were about a third higher, and the median per square metre was about 18% higher. District 3 one-bedrooms were the exception, at about 7% below the city one-bedroom median."
+    },
+    {
+      "q": "Why does the eno.vn Rent Index show no 2-bedroom rent for District 3?",
+      "a": "The eno.vn Rent Index publishes a median only when at least 10 listings support it. On 8 December 2026 District 3 had 7 two-bedroom apartment listings and 3 with three or more bedrooms. Neither type had enough listings for a median, so the index left both blank. The eno.vn District 3 rentals page recalculates every day and shows a median once enough listings appear."
+    },
+    {
+      "q": "I'm moving to Saigon next month and want a studio close to the centre. Is District 3 realistic on a modest budget?",
+      "a": "District 3 studios asked about a third more than the citywide studio median on 8 December 2026, according to the eno.vn Rent Index. A quarter of the 37 District 3 studio listings asked at or below the lower figure in the table on this page. Compare that figure with your budget. Then check today's numbers on the eno.vn District 3 rentals page, because the figures are recalculated every day."
+    },
+    {
+      "q": "A landlord in District 3 is asking more than the Rent Index median. Am I being overcharged?",
+      "a": "An asking rent above the eno.vn Rent Index median for District 3 is not proof of overcharging. Half of all listings ask more than the median. Check whether the rent falls inside the middle half for its type, and divide it by the floor area to compare with the District 3 median per square metre. Ask what the rent includes, such as management fees, cleaning or bills, before you negotiate."
+    },
+    {
+      "q": "What ward is District 3 Ho Chi Minh City now?",
+      "a": "Since 1 July 2025, official addresses no longer use District 3. Under Resolution 1685/NQ-UBTVQH15, wards of the old District 3 form three new wards: Bàn Cờ, Xuân Hòa and Nhiêu Lộc. Listings, landlords and the eno.vn Rent Index still use the name District 3. Ask for the new ward name too, because contracts and bills use it."
+    }
+  ],
+  "sources": [
+    {
+      "title": "HCMC Rent Index data (CSV)",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index.csv"
+    },
+    {
+      "title": "Ho Chi Minh City Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Nghị quyết 1685/NQ-UBTVQH15 2025 sắp xếp đơn vị hành chính cấp xã TP Hồ Chí Minh",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+    },
+    {
+      "title": "Phường Nhiêu Lộc mới đã gắn bảng tên",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/phuong-nhieu-loc-moi-da-gan-bang-ten-2025062812470998.htm"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-08",
+  "images": {
+    "hero": {
+      "id": "fd1224b76de3b373f1f13d4e4ac469dd643aa8b68e46c4279f89ff475f0e4c14",
+      "w": 1672,
+      "h": 941,
+      "alt": "An illustrated leafy street has apartment buildings with balconies and cutaway views of furnished rooms.",
+      "caption": "A conceptual streetscape for the District 3 apartment rental guide."
+    },
+    "figures": [
+      {
+        "id": "13ce451a957c9764fbf2af9114a4f348a78687e5cf9ab714b6bb795049d371fd",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-much-is-a-1-bedroom-or-studio-in-district-3",
+        "alt": "Two illustrated apartment cutaways show an open studio beside an apartment with a separate bedroom.",
+        "caption": "Conceptual layouts of a studio and a one-bedroom apartment."
+      }
+    ]
+  }
+}
