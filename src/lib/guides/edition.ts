@@ -25,9 +25,10 @@ export const GUIDE_EXCEPTIONS: ReadonlyMap<string, readonly RegExp[]> = new Map(
     [
       // ⛔ NO LOOKBEHIND in these (the marketplace build's chunk-lookbehind-guard: Safari 16.0–16.3 cannot parse one). What a phrase needs before it is its group 1,
       // which blankException keeps; only the rest is blanked.
-      // The partner's name as two words (after the start, a space or an opening mark), never inside an address or a handle: there it follows a character of one
-      // (/ - _ = ~ , …) or is joined by - or _, so the text as written keeps "evisa" and is refused (evisasaigon.com, /guide-evisa-saigon, vn_evisa_saigon, evisa-saigon:8080).
-      /(^|[\s[(*"'“‘])evisa\s+saigon(?![\w-]*(?:[.@:。]|\[\.\])\w)/gimu,
+      // The partner's name as two words, said in a sentence: on one line, between the start, a space, an opening mark or a letter of a script written without spaces (a translation's
+      // 「Evisa Saigon」は) and the end, a space, closing marks or dashes, 's, its own shop link or such a letter. Anything else around it (a dot, @, :, -, /, an invisible
+      // character, or a dot after a space) is an address or a handle, and the text as written keeps "evisa" and is refused. A list of what may stand there, not of what may not (review, 2026-12-09).
+      /(^|[\s[(*_~`"'“‘«»„‚¿¡「『【\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}\p{sc=Thai}\p{sc=Lao}\p{sc=Khmer}\p{sc=Myanmar}])evisa[ \t]+saigon(?=(?:['’]s)?(?:\]\(\/evisasaigon\/?\))?(?:[)\]*_`"'”’“»«‹›,;:!?…—–」』】、。.]*(?:\s|$|[—–])|[)\]*_`"'”’“»«‹›,;:!?…—–」』】、。]*[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}\p{sc=Thai}\p{sc=Lao}\p{sc=Khmer}\p{sc=Myanmar}](?![\p{L}\p{N}\p{M}\p{DI}_-]{0,12}(?:[.@:/]|\[\.\])[\s\p{DI}]*[\p{L}\p{N}])))(?![)\]*_`"'”’“»«‹›,;:!?…—–」』】、。.]*[\s\p{DI}]+[.@。])/gimu,
       /^([a-z0-9-]*?)evisa-saigon(?=[a-z0-9-]*$)/gimu, // a line that is nothing but a slug (lowercase, digits, hyphens): its own, or a Vietnamese twin's
       /(\])\(\/evisasaigon\/?\)/giu, // its shop on eno.vn, only as a link's own target: [Evisa Saigon](/evisasaigon)
       /\bTRCs?\b/giu,
@@ -43,7 +44,11 @@ export function blankException(text: string, slug?: string): string {
   const allowed = slug === undefined ? undefined : GUIDE_EXCEPTIONS.get(slug)
   // Group 1, where a phrase has one, is kept: what stands before it, or a match that must stay refused (see GUIDE_EXCEPTIONS).
   // replace() hands a pattern with no group the match's offset next, a number: only a string there is a kept group.
-  return allowed ? allowed.reduce((t, re) => t.replace(re, (...a: unknown[]) => `${typeof a[1] === 'string' ? a[1] : ''} `), text.normalize('NFC')) : text
+  if (!allowed) return text
+  // Read with compatibility forms folded (．＠ → .@), for the guide with an exception alone. A bidi override can draw text in another order than it is stored,
+  // so a text that holds one gets no exception: every word is read as written. Invisible characters stay, and the name's own rule sees through them.
+  const seen = text.normalize('NFKC')
+  return /[\u202A-\u202E\u2066-\u2069]/u.test(seen) ? seen : allowed.reduce((t, re) => t.replace(re, (...a: unknown[]) => `${typeof a[1] === 'string' ? a[1] : ''} `), seen)
 }
 
 /**

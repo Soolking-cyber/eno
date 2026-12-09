@@ -93,7 +93,8 @@ describe('the general guide library', () => {
 
     it('lets that guide name the partner, its shop address and the card, however the file spells them', () => {
       for (const w of ALLOWED) expect(bannedWordIn(say(w), SLUG), w).toBeNull()
-      for (const w of ['TRCs', 'Temporary Residence Cards', 'a TRC-holder', 'EVISA SAIGON', 'Thẻ tạm trú', 'thẻ tạm trú'.normalize('NFD'), '**TRC**', '[Evisa Saigon](/evisasaigon)', 'temporary-residence-card']) {
+      for (const w of ['TRCs', 'Temporary Residence Cards', 'a TRC-holder', 'EVISA SAIGON', 'Thẻ tạm trú', 'thẻ tạm trú'.normalize('NFD'), '**TRC**', '[Evisa Saigon](/evisasaigon)', 'temporary-residence-card', "Evisa Saigon's team", '**Evisa Saigon**', '(Evisa Saigon)', 'Evisa Saigon, then',
+        'Evisa Saigon.', 'Evisa Saigonのサービス', '通过Evisa Saigon办理', '「Evisa Saigon」', 'Evisa Saigon은', 'ผ่าน Evisa Saigonได้', 'Evisa Saigon—a licensed agency', '«Evisa Saigon»', '„Evisa Saigon“', '¿Evisa Saigon?', '_Evisa Saigon_', '`Evisa Saigon`', '»Evisa Saigon«', 'Evisa Saigon，次に', 'Evisa Saigonのサービスです。次に', 'ผ่าน Evisa Saigonได้ 2.5']) {
         expect(bannedWordIn(say(w), SLUG), w).toBeNull()
       }
       // A whole guide, as content.ts reads it, and its own address.
@@ -120,7 +121,10 @@ describe('the general guide library', () => {
         'Write to evisa-saigon@gmail.com', '[map](https://www.google.com/maps/search/?api=1&query=evisa-saigon)', '[x](https://example.com/#evisa-saigon)', 'Evisa Saigon (/evisasaigon) is open',
         '[x](https://example.com/guide-evisa-saigon)', '[map](https://www.google.com/maps/search/?api=1&query=x-evisa-saigon)', 'https://site.com/~evisa-saigon', 'https://site.com/a,evisa_saigon/page',
         'permanent **residence card**', 'permanent-residence card', 'permanent _residence card_', 'https://zalo.me/vn_evisa_saigon', '[x](https://example.com/hcm_evisa-saigon)',
-        'Zalo: evisa_saigon', 'Zalo: vn_evisa_saigon', 'evisa-saigon', 'evisa_saigon', '[x](evisa-saigon)', 'evisa-saigon:8080', 'evisa saigon[.]com', 'evisa saigon。vn', 'Evisa-Saigon office'])
+        'Zalo: evisa_saigon', 'Zalo: vn_evisa_saigon', 'evisa-saigon', 'evisa_saigon', '[x](evisa-saigon)', 'evisa-saigon:8080', 'evisa saigon[.]com', 'evisa saigon。vn', 'Evisa Saigonđa.vn', 'Evisa-Saigon office',
+        'Evisa Saigon\u200b.vn', 'Evisa Saigon\u00ad.vn', 'Evisa Saigona\u0301.vn', 'Evisa Saigon．vn', 'Evisa Saigon｡vn', 'Evisa Saigon＠gmail.com', 'Evisa Saigon .com', 'Evisa Saigon(.)com', 'Evisa Saigon/vn', 'Evisa Saigon . com', 'Evisa Saigon \u200b.com', 'evisa\nsaigon.com', 'Evisa Saigon-vn',
+        'Zalo: evisa\ufeffsaigon', 'Evisa Saigon网.com', 'Evisa Saigonก.com', 'Evisa Saigon.中国', 'Evisa Saigon.\ufeffcom', 'Evisa Saigon) .com',
+        'Evisa Saigon\u202e moc.', 'Evisa Saigon \u202emoc.', 'Evisa Saigon \u034f.com', 'Evisa Saigon \ufe0f.com', 'Evisa Saigon网[.]com', 'Evisa Saigon\u3164.com'])
         expect(bannedWordIn(say(w), SLUG), w).not.toBeNull()
       for (const w of ['itinerary', 'overstay', 'border run', 'entry permit', 'exit permit', 'thị thực', 'nhập cảnh']) expect(bannedWordIn(say(w), SLUG), w).not.toBeNull()
     })
