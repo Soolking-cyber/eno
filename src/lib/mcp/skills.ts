@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { SITE_NAME } from '@/lib/edition'
 import { AGENT_LIMITS } from '@/lib/mcp/messaging-tools'
+import { APPLY_BY_MAX_DAYS } from '@/lib/apply-by'
 
 /**
  * ── SKILLS OVER MCP (owner, 2026-12-01: "Skills over MCP resources are readable — Server does not advertise the Skills over
@@ -22,7 +23,8 @@ import { AGENT_LIMITS } from '@/lib/mcp/messaging-tools'
  * ⛔ EACH SKILL IS ONE FILE, BUILT FROM ITS FRONTMATTER. The SKILL.md text is generated from `name` and `description`, so the
  * frontmatter in an entry is the frontmatter in the file by construction (the spec's MUST; skills.test.ts parses it back).
  * The description is written as a JSON string, which is a valid YAML double-quoted scalar.
- * ⛔ A LIMIT IS INTERPOLATED, NEVER RETYPED: the chat limits come from AGENT_LIMITS, the figures the tools enforce and state.
+ * ⛔ A LIMIT IS INTERPOLATED, NEVER RETYPED: the chat limits come from AGENT_LIMITS, a job's apply-by window from APPLY_BY_MAX_DAYS
+ *    (src/lib/apply-by.ts), the figures the tools enforce and state.
  * ⛔ A SKILL FOLLOWS ITS ADDRESS'S TOOLS: `ads` skills are served only where the ad tools are (route.ts Surface — the ChatGPT
  * address hides them), at skills/list, skills/get, resources/list and resources/read alike.
  */
@@ -65,6 +67,7 @@ Start with get_shop to confirm which shop this connection acts for.
 
 1. Take \`category_slug\` from list_categories; rooms and flats to let go under "rentals".
 2. create_listing with a title that names the item and what sets it apart, the price in VND (a job's pay as \`salary_m\`, millions a month), the \`district\`, and photos as public image URLs: 3 from different angles for most categories, 1 for a service, none for a job. Write the description in the seller's words. No phone number in the title and no contact details in the text: eno shares the shop's phone with a buyer in chat.
+   For a job, \`apply_by\` is the last day to apply (YYYY-MM-DD, Vietnam time, tomorrow to ${APPLY_BY_MAX_DAYS} days ahead): Google Jobs shows the job until that day.
 3. Read the answer: \`verified\` true means it is public now; \`held\` true means it waits for eno's licence check; otherwise eno checks it first. Give the seller its \`url\`.
 4. A refusal names its reason and creates nothing: \`photos_min\` or \`photo_required\` (add photos), \`location_required\` (add the district), \`duplicate_listing\` (update that listing instead), contact details in the text (take them out).
 

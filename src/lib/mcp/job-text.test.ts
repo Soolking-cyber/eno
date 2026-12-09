@@ -126,6 +126,8 @@ describe('update_listing — a hiring post’s edit the job-text screen refused'
 /**
  * { visaSponsorship: 'yes' } AND MCP (2026-10-19). The create and edit tools send no attributes — their inputs have no such
  * field, and each handler builds the core's body field by field — so an attribute an agent adds never reaches a row there.
+ * The one exception is a hiring post's `apply_by` (2026-12-09), sent as attributes.applyBy and nothing else beside it but the
+ * row's own stored attributes on an edit (apply-by.test.ts, against the real cores).
  * The one MCP door to a stored attribute is a RELIST (set_listing_status 'active'), which setStatusCore screens like an edit
  * (core/listings.job-text-reactivate.test.ts): its refusal comes back as a ToolError with the code, the sentence and `detail`.
  */
@@ -137,6 +139,11 @@ describe('MCP and an attribute row a job ad may not carry', () => {
     expect(h.createBodies[0]).not.toHaveProperty('attributes')
     expect(h.updateBodies).toHaveLength(1)
     expect(h.updateBodies[0]).not.toHaveProperty('attributes')
+  })
+
+  it('a job\'s apply_by is the only attribute create_listing sends, and an agent\'s own attributes still never ride with it', async () => {
+    await tool('create_listing').handler(AUTH as never, { title: 'English teacher, District 7', category_slug: 'jobs', listing_type: 'job', description: 'Teach adults.', apply_by: '2027-01-15', attributes: { visaSponsorship: 'yes' } } as never)
+    expect(h.createBodies[0].attributes).toEqual({ applyBy: '2027-01-15' })
   })
 
   it('⛔ set_listing_status: a relist refused for a stored { visaSponsorship: "yes" } → a ToolError with the code, the sentence and `detail`', async () => {

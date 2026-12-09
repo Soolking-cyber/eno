@@ -21,7 +21,8 @@ import { after } from 'next/server'
 import { isIdentityBlockCode, publishBlockedBody } from '@/lib/compliance/publish-block-response'
 import { isJobTextBlockCode, PublishBlockedError } from '@/lib/publish-guard'
 import { publishBlockedApiMessage } from '@/lib/api/publish-blocked-message'
-import { JOB_TEXT_REFUSAL } from '@/lib/job-listing'
+import { isHiringPost, JOB_TEXT_REFUSAL } from '@/lib/job-listing'
+import { APPLY_BY_KEY, APPLY_BY_MAX_DAYS, type ApplyByCode } from '@/lib/apply-by'
 import { RELEASED_CHARGE_CAP_MESSAGE } from '@/lib/released-charge-copy'
 import { LICENCE_CHECK_REQUIRED_COPY, LISTING_CHANGED_COPY } from '@/lib/licence-check-copy'
 import { REVIEW_SEAT_LISTING_COPY } from '@/lib/review-seat-accounts'
@@ -183,6 +184,38 @@ function checkSalaryArg(v: unknown): void {
   // createListingCore/updateListingCore clamp it to the job facet's range (taxonomy.ts: 0–100 or 0–150, clampRangeFacets),
   // so nothing overflows; above 150 every value would be silently cut to the top (a salary sent in đồng, typically).
   if (v > 150) throw new ToolError('invalid_input', 'salary_m is in millions of VND and at most 150 (150.000.000 đ a month): send 25 for 25.000.000 đ.')
+}
+
+/**
+ * ⛔ A JOB'S "APPLY BY" DAY — `apply_by` (or `applyBy`, arg-names.ts) → attributes.applyBy (2026-12-09, src/lib/apply-by.ts).
+ * Optional here, as on every path but the post wizard's; createListingCore / updateListingCore judge a day that is sent (a
+ * real day from tomorrow to APPLY_BY_MAX_DAYS ahead in Vietnam, else `apply_by_invalid` with the window as `detail`), and
+ * this layer checks nothing itself. It is passed on ONLY where the core judges it: a first-party HIRING post (isHiringPost,
+ * and not a linked job — the core's own condition). Anywhere else the core stores it unjudged, and the page would print it as
+ * a stray "Apply by" detail row on a phone or a "Looking for work" post; so it is dropped there, and the one attribute these
+ * tools ever write is a day the core has judged (job-text.test.ts, apply-by.test.ts).
+ */
+const applyByAttrs = (v: unknown, hiring: boolean): { attributes: Record<string, unknown> } | null =>
+  hiring && v !== undefined ? { attributes: { [APPLY_BY_KEY]: v } } : null
+const isApplyByCode = (c: string): c is ApplyByCode => c === 'apply_by_invalid' || c === 'apply_by_required'
+/** The core's apply-by refusal in this server's words (the field is `apply_by` here, attributes.applyBy on /api/v1), with
+ *  the window the day had to fall in, as of the refusal. `apply_by_required` is the wizard's route's alone; named anyway. */
+function applyByRefusal(code: ApplyByCode, detail?: string): ToolError {
+  const window = detail && /^\d{4}-\d{2}-\d{2}\.\.\d{4}-\d{2}-\d{2}$/.test(detail) ? ` (${detail.replace('..', ' to ')})` : ''
+  const rule = `from tomorrow to ${APPLY_BY_MAX_DAYS} days ahead in Vietnam time${window}`
+  return new ToolError(code, code === 'apply_by_required'
+    ? `This job needs apply_by: the last day to apply, written YYYY-MM-DD, ${rule}.`
+    : `apply_by must be a real day written YYYY-MM-DD, ${rule}; leave it out if the job has no closing date.`, detail)
+}
+/** A stored attributes column as an object to add the day to: update_listing's `attributes` REPLACE the row's (core), so the
+ *  day goes in beside what the row already holds. An unreadable column (no writer makes one) reads as none. */
+function storedAttributes(raw: string | null): Record<string, unknown> {
+  try {
+    const v: unknown = raw ? JSON.parse(raw) : null
+    return v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : {}
+  } catch {
+    return {}
+  }
 }
 
 /** The listing as MCP answers it: the fields a seller's agent acts on, by name (serializeListing writes ~60, most for the
@@ -499,7 +532,7 @@ export const TOOLS: McpTool[] = [
   {
     name: 'create_listing',
     title: 'Create marketplace listing',
-    description: 'Create one new listing for this shop: something to sell or rent out, a service, or a job. It is a classified ad: eno takes no payment for it, and buyers contact and pay the shop directly.\n\nGive a category, a title, the price (a job\'s pay goes in `salary_m`) and the district. Photos are public image URLs: most categories need 3 of different angles, services 1, jobs none; the first 8 are kept.\n\nIt goes live at once unless eno must check it first; text longer than the page shows is shortened, not refused. It is refused with a reason code, and nothing is created, when photos or the district are missing, the title holds a phone number or the text contact details, the category is unknown, the account may not post, or the same listing is still active (`duplicate_listing`, with its id).\n\nReturns `listing` with the new `id`, `verified` (true when already public), `held` (true while it waits for eno\'s licence check) and its page `url`. To post many at once, use bulk_create_listings.',
+    description: 'Create one new listing for this shop: something to sell or rent out, a service, or a job. It is a classified ad: eno takes no payment for it, and buyers contact and pay the shop directly.\n\nGive a category, a title, the price (a job\'s pay goes in `salary_m`) and the district. Photos: most categories need 3 of different angles, services 1, jobs none; the first 8 are kept.\n\nIt goes live at once unless eno must check it first; text longer than the page shows is shortened, not refused. It is refused with a reason code, and nothing is created, when photos or the district are missing, the title holds a phone number or the text contact details, the category is unknown, the account may not post, or the same listing is still active (`duplicate_listing`, with its id).\n\nReturns `listing` with the new `id`, `verified` (true when already public), `held` (true while it waits for eno\'s licence check) and its page `url`. To post many at once, use bulk_create_listings.',
     scope: 'listings:write',
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({ listing: CREATED_OUT }).describe('The new listing\'s id and whether it is public yet'),
@@ -511,13 +544,17 @@ export const TOOLS: McpTool[] = [
       brand: z.string().optional().describe('The brand, matched to eno\'s brand list even with typos; only for categories with brands'),
       model: z.string().optional().describe('The model within that brand; kept only when the brand was recognised. Leave it out when unknown'),
       salary_m: z.number().optional().describe('A job\'s monthly salary in whole millions of VND: 25 means 25.000.000 đ a month. Leave it out when the pay is agreed with the candidate'),
+      // Every other listing ignores it (applyByAttrs). Short for the ora budget (tool-list-budget.test.ts), as update_listing's.
+      apply_by: z.string().optional().describe(`A job's last day to apply, YYYY-MM-DD in Vietnam, tomorrow to ${APPLY_BY_MAX_DAYS} days ahead; Google Jobs shows the job until then`),
     }),
     handler: async (auth, args) => {
       checkSalaryArg(args.salary_m)
       const title = cutText(String(args.title || '').trim(), 140)
+      // The intent exactly as createListingCore resolves it (taxonomy.ts resolveListingType on the same two values).
+      const listingType = resolveListingType(String(args.category_slug || ''), args.listing_type)
       // A job is paid a salary: its price is derived from `salary_m` in createListingCore (taxonomy.ts
       // paysSalary), so it needs no price — one it sends is passed on and read as the salary there.
-      const price = paysSalary(resolveListingType(String(args.category_slug || ''), args.listing_type)) ? 0 : Number(args.price)
+      const price = paysSalary(listingType) ? 0 : Number(args.price)
       if (title.length < 3 || !Number.isFinite(price) || price < 0 || price > 1e12) throw new ToolError('invalid_input', 'A title (≥3 chars) and a valid price are required.')
       if (containsPhoneNumber(title) || containsPhoneNumber(String(args.description || ''))) throw new ToolError('no_phone_in_listing', 'Phone numbers are not allowed in the title or description.')
       const category = await db.category.findUnique({ where: { slug: String(args.category_slug || '') }, select: { id: true, slug: true, name: true, nameVi: true } })
@@ -531,7 +568,8 @@ export const TOOLS: McpTool[] = [
         if (gate) throw new ToolError(gate.error, 'Posting is blocked for this account right now.')
       }
       const { images, fresh } = await rehostAll(args.images as string[] | undefined, auth.sellerId)
-      const body = { description: args.description, images, district: args.district, condition: args.condition, negotiable: args.negotiable, listingType: args.listing_type, brand: args.brand, model: args.model, salaryM: args.salary_m, price: args.price }
+      // `attributes` only for a hiring post's apply_by (applyByAttrs): nothing else this tool takes is an attribute.
+      const body = { description: args.description, images, district: args.district, condition: args.condition, negotiable: args.negotiable, listingType: args.listing_type, brand: args.brand, model: args.model, salaryM: args.salary_m, price: args.price, ...applyByAttrs(args.apply_by, isHiringPost(category.slug, listingType)) }
       // Never a guest (an API key authenticated this call) — an ownerless shop is a platform import,
       // as on /api/v1 and in bulk_import / sync_listings.
       try {
@@ -555,6 +593,8 @@ export const TOOLS: McpTool[] = [
         // on — the code, its rule's sentence and `detail` '<field>:<snippet>' (the words to take out) — never the route's
         // internal_error, which told it nothing and logged a crash.
         if (e instanceof PublishBlockedError && isJobTextBlockCode(e.code)) throw new ToolError(e.code, JOB_TEXT_REFUSAL[e.code].en, e.detail)
+        // ⛔ A JOB'S apply_by OUTSIDE THE WINDOW (2026-12-09): the core's code and window, worded for the field as sent here.
+        if (e instanceof PublishBlockedError && isApplyByCode(e.code)) throw applyByRefusal(e.code, e.detail)
         throw e
       }
     },
@@ -564,7 +604,7 @@ export const TOOLS: McpTool[] = [
     title: 'Update marketplace listing',
     // ⚠️ No aisle named here: tools/list is published to anonymous callers on both editions, and eno.vn's must carry no
     // visa vocabulary (src/app/api/mcp/discovery-auth.test.ts, the licensing pin).
-    description: 'Update one of this shop\'s listings: its title, text, price, district, condition, photos or a job\'s salary.\n\nSend its id and only the fields to change; changes are saved at once. Photos you send replace the whole set. A phone number in the title or contact details in the text are refused, and long text is shortened. A refused edit changes nothing and returns its reason code (e.g. `invalid_price`). It cannot change a subcategory or the licence values, nor the category or status (set_listing_status changes the status).\n\nReturns `held` and `unpublished`, which say when the saved edit is not public yet (`held: true` while the listing waits for eno\'s licence check), and `listing` as it now stands, with get_listing\'s fields.',
+    description: 'Update one of this shop\'s listings: its title, text, price, district, condition, photos or a job\'s salary.\n\nSend its id and only the fields to change; changes are saved at once. A phone number in the title or contact details in the text are refused, and long text is shortened. A refused edit changes nothing and returns its reason code (e.g. `invalid_price`). It cannot change a subcategory or the licence values, nor the category or status (set_listing_status changes the status).\n\nReturns `held` and `unpublished`, which say when the saved edit is not public yet (`held: true` while the listing waits for eno\'s licence check), and `listing` as it now stands, with get_listing\'s fields.',
     scope: 'listings:write',
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: true },
     output: z.strictObject({
@@ -582,6 +622,7 @@ export const TOOLS: McpTool[] = [
       condition: z.string().optional().describe('The item\'s condition: "new", "like_new" or "used". An empty string clears it; leave it out to keep it'),
       images: z.array(z.string().describe('A public image URL')).optional().describe('Leave it out when the photos are not changing: the current set stays. Send it only to replace the set, as the complete new list of photo URLs in display order (to add one, read get_listing\'s `images` just before and send them plus it)'),
       salary_m: z.number().nullable().optional().describe('A job\'s monthly salary in whole millions of VND (25 = 25.000.000 đ); it wins over `price`. Send null to remove it, or leave it out to keep it'),
+      apply_by: z.string().optional().describe('A job\'s last day to apply, as in create_listing'),
     }),
     handler: async (auth, args) => {
       checkSalaryArg(args.salary_m)
@@ -590,6 +631,16 @@ export const TOOLS: McpTool[] = [
       const body: Record<string, unknown> = {}
       for (const k of ['title', 'description', 'price', 'district', 'condition'] as const) if (args[k] !== undefined) body[k] = args[k]
       if (args.salary_m !== undefined) body.salaryM = args.salary_m
+      // A job's apply_by (applyByAttrs), read before any photo is stored. This tool cannot change the intent, so the row's is
+      // the one the core judges on. The core's `attributes` replace the row's, so the day goes in beside the stored ones —
+      // a read-modify-write, last writer wins, as an /api/v1 client's is. An empty string clears the day (the core reads ''
+      // as none, and sanitizeAttributes drops it).
+      if (args.apply_by !== undefined) {
+        const row = await db.listing.findUnique({ where: { id }, select: { listingType: true, affiliateUrl: true, attributes: true, category: { select: { slug: true } } } })
+        if (!row) throw new ToolError('not_found', 'Listing not found.')
+        const day = applyByAttrs(args.apply_by, isHiringPost(row.category.slug, row.listingType) && row.affiliateUrl == null)
+        if (day) body.attributes = { ...storedAttributes(row.attributes), ...day.attributes }
+      }
       let fresh: string[] = []
       if (Array.isArray(args.images)) { const r = await rehostAll(args.images as string[], auth.sellerId); body.images = r.images; fresh = r.fresh }
       const res = await updateListingCore(id, body)
@@ -601,6 +652,8 @@ export const TOOLS: McpTool[] = [
         if (isJobTextBlockCode(res.error)) throw new ToolError(res.error, JOB_TEXT_REFUSAL[res.error].en, res.detail)
         // A refused photo: the sentence, and `detail` '<rule>:<url> …' naming the images to drop.
         if (res.error === 'photo_not_allowed') throw new ToolError(res.error, publishBlockedApiMessage(res.error, res.detail), res.detail)
+        // A job's apply_by outside the window (2026-12-09): the core's code, the sentence and `detail`, the window.
+        if (isApplyByCode(res.error)) throw applyByRefusal(res.error, res.detail)
         throw new ToolError(res.error, res.error === 'listing_changed' ? LISTING_CHANGED_COPY.en : res.error)
       }
       // `held`: an e-Visa / Legal & permits listing still waiting for eno's licence check — unpublished, as on /api/v1.
