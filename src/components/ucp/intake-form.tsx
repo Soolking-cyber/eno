@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '@/context/language-context'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { ArrowRight, Check, X } from '@/components/ui/icons'
+import { ArrowRight, Check, Link2, X } from '@/components/ui/icons'
 import { normaliseWebsite, parseContact } from '@/lib/business-intake'
 import { COMPANY } from '@/lib/site-legal'
 
@@ -107,7 +107,8 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
             <Button type="button" variant="ghost" size="icon-xs" onClick={back} disabled={state === 'sending'} aria-label={tr('Change the website', 'Đổi website')} className="rounded-full"><X aria-hidden /></Button>
           </span>
         )}
-        <label className="min-w-0 flex-1 basis-40">
+        <label className="flex min-w-0 flex-1 basis-40 items-center">
+          {onSite && <Link2 className="ml-2 size-5 shrink-0 text-brand" aria-hidden />}
           <span className="sr-only">{onSite ? tr('Your shop’s website, Facebook page or online shop link', 'Website, trang Facebook hoặc link gian hàng của bạn') : tr('Email or phone number (Zalo)', 'Email hoặc số điện thoại (Zalo)')}</span>
           <Input
             id={fieldId}
@@ -122,7 +123,7 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
             placeholder={onSite ? tr('yourshop.vn', 'cuahangcuaban.vn') : tr('Email or phone (Zalo)', 'Email hoặc số điện thoại (Zalo)')}
             aria-invalid={problem ? true : undefined}
             aria-describedby={problem ? errId : undefined}
-            className="h-12 min-w-0 px-3 text-lg"
+            className="h-12 w-full min-w-0 px-2 text-base"
           />
         </label>
         <Button type="submit" variant="cta" disabled={state === 'sending'} className="ucp-btn shrink-0 max-sm:w-full">
@@ -134,7 +135,7 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
           <label>{HONEYPOT_LABEL}<Input variant="unstyled" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} name="eno_hp" /></label>
         </div>
       </div>
-      <div className="mt-3 min-h-10 px-2 text-center text-t-meta text-body" aria-live="polite">
+      <div className="mt-2 min-h-5 px-2 text-center text-t-meta text-body" aria-live="polite">
         {problem === 'website' ? <p id={errId} className="text-destructive">{tr('Enter your shop’s website or page, for example shop.vn or facebook.com/yourshop.', 'Nhập website hoặc trang của cửa hàng, ví dụ shop.vn hoặc facebook.com/cuahang.')}</p> : null}
         {problem === 'contact' ? <p id={errId} className="text-destructive">{tr('Enter an email address or a Vietnamese phone number.', 'Nhập email hoặc số điện thoại Việt Nam.')}</p> : null}
         {state === 'limited' ? <p role="alert" className="text-destructive">{tr('Too many tries from this connection. Please try again in an hour.', 'Quá nhiều lần gửi từ kết nối này. Vui lòng thử lại sau một giờ.')}</p> : null}

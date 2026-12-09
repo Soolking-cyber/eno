@@ -5,6 +5,7 @@ import { useLanguage } from '@/context/language-context'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ArrowRight, Sparkles } from '@/components/ui/icons'
 import { asksOf } from './asks'
+import { InView } from './motion'
 import { AddShop } from './add-shop'
 import { Render, type RenderName } from './renders'
 
@@ -44,18 +45,18 @@ export function ShopDemo({ apex, privacyHref }: { apex: string; privacyHref: str
           </div>
         </div>
 
-        <div key={a.key} className="ucp-rule flex flex-col border-t bg-tint lg:border-t-0 lg:border-l">
+        <InView key={a.key} className="ucp-shop-chat ucp-rule flex flex-col border-t lg:border-t-0 lg:border-l">
           <div className="ucp-rule flex items-center gap-2.5 border-b bg-card px-5 py-3.5">
             <span className="flex size-8 items-center justify-center rounded-full bg-brand text-primary-foreground"><Sparkles className="size-4" aria-hidden /></span>
             <p className="text-sm font-bold text-ink">{tr('AI assistant, connected to eno', 'Trợ lý AI, kết nối với eno')}</p>
-            <span className="ml-auto rounded-full bg-tint px-2.5 py-1 text-t-meta text-body">{tr('Illustration', 'Minh hoạ')}</span>
+            <span className="ucp-sample ml-auto">{tr('Illustration', 'Minh hoạ')}</span>
           </div>
           <div className="flex flex-1 flex-col justify-end gap-3 p-5 sm:p-6">
-            <p className="ucp-msg ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-sm text-primary-foreground">{a.q}</p>
-            <p className="ucp-msg ucp-msg-2 max-w-[92%] rounded-2xl rounded-tl-md bg-card px-4 py-3 text-sm text-ink">
+            <p className="ucp-seq ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-sm text-primary-foreground">{a.q}</p>
+            <p className="ucp-seq ucp-msg-2 max-w-[92%] rounded-2xl rounded-tl-md bg-card px-4 py-3 text-sm text-ink">
               {tr('Here is what local sellers on eno have. Each listing opens the seller’s page, where you can message them in your own language.', 'Đây là những gì người bán địa phương trên eno đang có. Mỗi tin mở trang người bán, nơi bạn nhắn tin bằng ngôn ngữ của mình.')}
             </p>
-            <a href={`${apex}/c/${a.cat}`} className="ucp-msg ucp-msg-3 group flex items-center gap-4 rounded-2xl border border-border bg-card p-3 transition-shadow hover:shadow-md">
+            <a href={`${apex}/c/${a.cat}`} className="ucp-seq ucp-msg-3 group flex items-center gap-4 rounded-2xl border border-border bg-card p-3 transition-shadow hover:shadow-md">
               <span className="flex size-20 shrink-0 items-center justify-center rounded-xl bg-tint" aria-hidden>
                 <Render name={a.tile as RenderName} cssWidth="80px" className="block size-full" fit />
               </span>
@@ -69,11 +70,11 @@ export function ShopDemo({ apex, privacyHref }: { apex: string; privacyHref: str
               </span>
             </a>
           </div>
-        </div>
+        </InView>
 
-        <div className="ucp-rule flex flex-col border-t lg:border-t-0 lg:border-l">
-          <p className="ucp-rule flex items-center border-b px-5 py-4 text-sm font-bold text-ink">{tr('Your messages', 'Tin nhắn của bạn')}<span className="ml-auto rounded-full bg-tint px-2.5 py-1 text-t-meta font-normal text-body">{tr('Illustration', 'Minh hoạ')}</span></p>
-          <div key={a.key} className="ucp-msg ucp-msg-4 m-4 rounded-2xl border border-border bg-card p-4">
+        <InView key={`inbox-${a.key}`} className="ucp-rule flex flex-col border-t lg:border-t-0 lg:border-l">
+          <p className="ucp-rule flex items-center border-b px-5 py-4 text-sm font-bold text-ink">{tr('Your messages', 'Tin nhắn của bạn')}<span className="ucp-sample ml-auto">{tr('Illustration', 'Minh hoạ')}</span></p>
+          <div key={a.key} className="ucp-seq ucp-msg-4 m-4 rounded-xl border border-border bg-card p-4 shadow-sm">
             <div className="flex items-center gap-3">
               <span className="flex size-9 items-center justify-center rounded-full bg-brand-50 text-sm font-bold text-brand" aria-hidden>{BUYER_INITIAL}</span>
               <span className="min-w-0">
@@ -84,7 +85,7 @@ export function ShopDemo({ apex, privacyHref }: { apex: string; privacyHref: str
             <p className="mt-3 text-base text-ink">{tr('Hello, is this still available?', 'Chào bạn, tin này còn không?')}</p>
             <p className="mt-2 text-t-meta text-muted-foreground">{tr('Translated by eno into your language', 'eno đã dịch sang ngôn ngữ của bạn')}</p>
           </div>
-        </div>
+        </InView>
       </div>
       <Tabs value={on} onValueChange={(v) => setOn(Number(v))}>
         <TabsList variant="line" className="ucp-tabrow h-auto w-full justify-start rounded-none bg-transparent p-0" aria-label={tr('Aisles', 'Danh mục')}>

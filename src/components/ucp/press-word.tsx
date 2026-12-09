@@ -14,7 +14,9 @@ export function PressWord({ children }: { children: string }) {
     const el = ref.current
     if (!el) return
     const timers: ReturnType<typeof setTimeout>[] = []
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     const push = () => {
+      if (reduced.matches) return
       el.classList.add('down')
       el.classList.remove('pop')
       void el.offsetWidth
@@ -22,9 +24,9 @@ export function PressWord({ children }: { children: string }) {
       timers.push(setTimeout(() => el.classList.remove('down'), 150))
     }
     el.addEventListener('pointerdown', push)
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!reduced.matches) {
       timers.push(setTimeout(() => {
-        if (document.hidden) return
+        if (document.hidden || reduced.matches) return
         el.classList.add('go')
         timers.push(setTimeout(push, 1050))
       }, 1100))

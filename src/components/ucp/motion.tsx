@@ -82,22 +82,37 @@ export function InView({ children, className }: { children: ReactNode; className
   return <div ref={ref} className={className} data-arm={state === 'armed' ? '' : undefined} data-in={state === 'in' ? '' : undefined}>{children}</div>
 }
 
-/** Text that types itself when it scrolls into view (the whole text is there before hydration and under reduced motion). */
+const REDUCE = '(prefers-reduced-motion: reduce)'
+function subscribeReduced(callback: () => void) {
+  const query = window.matchMedia(REDUCE)
+  query.addEventListener('change', callback)
+  return () => query.removeEventListener('change', callback)
+}
+const readReduced = () => window.matchMedia(REDUCE).matches
+const serverReduced = () => true
+
+/** The invisible full line reserves its final wrapping from the server render onwards. */
 export function Typed({ text, caret = true, className }: { text: string; caret?: boolean; className?: string }) {
   const [ref, state] = useInView<HTMLSpanElement>(0.6)
-  const [n, setN] = useState(text.length)
+  const reduced = useSyncExternalStore(subscribeReduced, readReduced, serverReduced)
+  const [n, setN] = useState(0) // 0, not the full text: at "in" the first painted frame must be empty, not the whole line (gate 12-09)
   useEffect(() => {
-    if (state === 'armed') setN(0)
-    if (state !== 'in' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { if (state === 'in') setN(text.length); return }
-    let i = 0
-    setN(0)
-    const t = setInterval(() => { i += 1; setN(i); if (i >= text.length) clearInterval(t) }, Math.max(18, Math.min(42, 1300 / text.length)))
-    return () => clearInterval(t)
-  }, [state, text])
+    if (state !== 'in' || reduced) return
+    const start = performance.now()
+    let frame = 0
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - start) / 1250)
+      setN(Math.round(progress * text.length))
+      if (progress < 1) frame = requestAnimationFrame(step)
+    }
+    frame = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frame)
+  }, [state, text, reduced])
+  const visible = reduced || state === 'idle' ? text : state === 'armed' ? '' : text.slice(0, n)
   return (
-    <span ref={ref} className={className}>
-      {text.slice(0, n)}
-      {caret ? <span className="ucp-caret ucp-loop" aria-hidden /> : null}
+    <span ref={ref} className={`ucp-typed ${className ?? ''}`}>
+      <span aria-hidden className="invisible">{text}{caret && <span className="ucp-caret-space" />}</span>
+      <span>{visible}{caret && <span className="ucp-caret ucp-loop" aria-hidden />}</span>
     </span>
   )
 }
@@ -106,10 +121,11 @@ export function Typed({ text, caret = true, className }: { text: string; caret?:
 export function CountUp({ value, locale }: { value: number; locale: MoneyLocale }) {
   const [ref, state] = useInView<HTMLSpanElement>(0.6)
   const [v, setV] = useState(value)
+  const reduced = useSyncExternalStore(subscribeReduced, readReduced, serverReduced)
   useEffect(() => {
     if (state === 'armed') setV(0)
     if (state !== 'in') return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setV(value); return }
+    if (reduced) return
     const t0 = performance.now()
     let raf = 0
     const step = (t: number) => {
@@ -119,6 +135,6 @@ export function CountUp({ value, locale }: { value: number; locale: MoneyLocale 
     }
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
-  }, [state, value])
-  return <span ref={ref} className="tabular-nums">{formatInteger(v, locale)}</span>
+  }, [state, value, reduced])
+  return <span ref={ref} className="tabular-nums">{formatInteger(reduced ? value : v, locale)}</span>
 }

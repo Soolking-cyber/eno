@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useLanguage } from '@/context/language-context'
+import { MessageCircle } from '@/components/ui/icons'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import geometry from '../../../public/ucp/3d/plaza.json'
@@ -12,8 +13,7 @@ import { Render, type RenderName } from './renders'
  * "How it works": siml's isometric plaza, in Vietnam — eight aisles around eno's shophouse, each a Blender tile rendered alone
  * from ONE orthographic camera (scripts/ucp/blender/), so tiles stack on a grid read from plaza.json. Picking an aisle (its tab,
  * or a tap on its tile) lifts the tile onto a lit slab and shows the question it stands for. Nothing changes by itself: the
- * shophouse's chat bubble drops onto it as the block scrolls in (scroll-linked), then bobs gently (a `ucp-loop`: the page's motion
- * switch stops it, WCAG 2.2.2).
+ * shophouse's chat bubble bobs gently. The page's motion switch pauses it.
  */
 // plaza.json (written by scripts/ucp/blender-render.mjs): tile (i, j)'s centre sits at tileCenter + i*stepI + j*stepJ, in px of
 // the canvas every tile shares; +i runs right-and-down on screen, +j right-and-up, so a larger i - j is nearer the viewer.
@@ -59,7 +59,7 @@ export function Plaza() {
   const tiles = Object.keys(PLACES).sort((x, y) => BOXES.box(x).depth - BOXES.box(y).depth)
   return (
     <div>
-      <div className="relative px-4 pt-6 pb-2 sm:px-8">
+      <div className="ucp-plaza-stage relative px-3 pt-5 pb-2 sm:px-6">
         <div className="ucp-dots absolute inset-0" aria-hidden />
         <div className="ucp-plaza mx-auto max-w-192" style={{ aspectRatio: BOXES.ratio }}>
           {tiles.map((name) => {
@@ -70,7 +70,7 @@ export function Plaza() {
             return i < 0 ? (
               <div key={name} className="ucp-tile pointer-events-none" style={{ left: b.left, top: b.top, width: b.width, zIndex: b.depth + 10 }} aria-hidden>
                 {pic}
-                <div className="ucp-drop absolute inset-0"><Render name="pz-shop-bubble" cssWidth="(min-width: 1024px) 200px, 34vw" className="ucp-float-s ucp-loop block" /></div>
+                <div className="absolute inset-0"><Render name="pz-shop-bubble" cssWidth="(min-width: 1024px) 200px, 34vw" className="ucp-float-s ucp-loop block" /></div>
               </div>
             ) : (
               // A shortcut for the pointer only: the tab row below is the control (keyboard and screen readers use it).
@@ -82,9 +82,13 @@ export function Plaza() {
           })}
         </div>
       </div>
-      <p className="ucp-rule border-t px-6 py-6 text-lg text-muted-foreground sm:px-8" aria-live="polite">
-        <span className="font-bold text-ink">{quoted(a.q)}</span> {tr('An example of what people ask.', 'Một ví dụ về điều mọi người hỏi.')}
-      </p>
+      <div className="ucp-plaza-caption ucp-rule border-t px-4 py-4 sm:px-7">
+        <MessageCircle className="size-5" aria-hidden />
+        <div>
+          <p className="text-base text-ink sm:text-lg" aria-live="polite">{quoted(a.q)}</p>
+          <span className="ucp-sample">{tr('Illustration', 'Minh hoạ')}</span>
+        </div>
+      </div>
       <Tabs value={on} onValueChange={(v) => setOn(Number(v))}>
         <TabsList variant="line" className="ucp-tabrow h-auto w-full justify-start rounded-none bg-transparent p-0" aria-label={tr('Example questions', 'Câu hỏi ví dụ')}>
           {asks.map((x, i) => <TabsTrigger key={x.key} value={i} className="ucp-tab">{x.catName}</TabsTrigger>)}

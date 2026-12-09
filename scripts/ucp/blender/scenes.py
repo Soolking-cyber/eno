@@ -44,6 +44,8 @@ def hero_scene(layer):
     studio(2.4, (0, 0, -0.6))
     persp_camera((0, -24, 0.4), (0, 0, 0.4), lens=50)
     F = collection('front')
+    # ⛔ src/components/ucp/hero-scene.tsx CROPS each object out of these two layers by hand-measured boxes (quarter-size px) so each
+    # can float on its own (Codex pass 12-09): after ANY change here, re-measure its OBJECTS crops against the new renders.
     # v5 "zen" composition (owner 12-09: "the background composition is not good enough make it super zen", siml for ideas).
     # siml floats ~10 small objects on one calm smile-shaped arc under the copy, each whole, none touching, a muted palette.
     # Measured copy box (1280–1920 wide, art bottom-anchored at 24:10.5): the copy holds |x| < 4.6 down to z ≈ −0.3 (form

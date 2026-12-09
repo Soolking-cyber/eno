@@ -41,11 +41,11 @@ export function AskCarousel() {
           ))}
         </TabsList>
       </Tabs>
-      <Carousel setApi={setApi} opts={{ align: 'center' }} className="mt-8">
+      <Carousel setApi={setApi} opts={{ align: 'center', breakpoints: { '(prefers-reduced-motion: reduce)': { duration: 0 } } }} className="mt-8">
         <CarouselContent className="-ml-4" viewportClassName="ucp-peek">
           {slides.map((x, i) => (
             <CarouselItem key={x.pic} className="basis-[86%] pl-4 lg:basis-[79%]">
-              <div className="overflow-hidden rounded-2xl bg-tint" aria-hidden={i !== on}>
+              <div className="ucp-aisle-art overflow-hidden" data-cool={i % 2 === 1 || undefined} aria-hidden={i !== on}>
                 <Render name={x.pic} cssWidth="(min-width: 1320px) 1040px, 82vw" />
               </div>
             </CarouselItem>
@@ -54,7 +54,7 @@ export function AskCarousel() {
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-10">
           <div className="w-40 shrink-0">
             <p className="ucp-h4 text-ink">{s.name}</p>
-            <span className="mt-2 inline-block rounded-full bg-tint px-2.5 py-1 text-t-meta text-body">{tr('Illustration', 'Minh hoạ')}</span>
+            <span className="ucp-sample mt-2">{tr('Illustration', 'Minh hoạ')}</span>
           </div>
           <p className="max-w-xl flex-1 text-lg text-body" aria-live="polite">{s.line}</p>
           <div className="flex gap-2 sm:ml-auto">

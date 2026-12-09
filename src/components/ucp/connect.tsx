@@ -16,9 +16,9 @@ export function Connect({ mcpUrl, ucpUrl, example }: { mcpUrl: string; ucpUrl: s
   const { tr } = useLanguage()
   const ways: { id: string; label: string; mark: AiMarkKey | null; code: string }[] = [
     { id: 'claude', label: 'Claude Code', mark: 'claude', code: `claude mcp add --transport http eno ${mcpUrl}` },
-    { id: 'cursor', label: 'Cursor', mark: 'cursor', code: `# ~/.cursor/mcp.json\n${JSON.stringify({ mcpServers: { eno: { url: mcpUrl } } }, null, 2)}` },
+    { id: 'cursor', label: 'Cursor', mark: 'cursor', code: `# ~/.cursor/mcp.json\n${JSON.stringify({ mcpServers: { eno: { url: mcpUrl } } })}` },
     { id: 'gemini', label: 'Gemini CLI', mark: 'googlegemini', code: `gemini mcp add --transport http eno ${mcpUrl}` },
-    { id: 'vscode', label: 'Copilot in VS Code', mark: 'githubcopilot', code: `code --add-mcp '${JSON.stringify({ name: 'eno', type: 'http', url: mcpUrl })}'` },
+    { id: 'vscode', label: tr('Copilot in VS Code', 'Copilot trong VS Code'), mark: 'githubcopilot', code: `code --add-mcp '${JSON.stringify({ name: 'eno', type: 'http', url: mcpUrl })}'` },
     { id: 'ucp', label: 'UCP', mark: null, code: `curl ${ucpUrl}` },
   ]
   const [tab, setTab] = useState('claude')
@@ -32,32 +32,36 @@ export function Connect({ mcpUrl, ucpUrl, example }: { mcpUrl: string; ucpUrl: s
       <div className="ucp-terminal overflow-hidden">
         <div className="ucp-terminal-bar relative flex items-center justify-center px-3 py-2.5">
           <span className="ucp-terminal-dim ucp-mono text-t-meta">{SHELL}</span>
-          <Button type="button" variant="ghost" size="sm" onClick={copy} className="ucp-terminal-dim absolute right-2 rounded-lg px-2.5 hover:bg-transparent hover:text-background">
+          <Button type="button" variant="ghost" size="sm" onClick={copy} className="ucp-terminal-dim absolute right-2 rounded-lg border border-primary-foreground/20 px-2.5 hover:bg-primary-foreground/10 hover:text-primary-foreground">
             {copied ? <Check className="size-3.5" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}
             {copied ? tr('Copied', 'Đã chép') : tr('Copy', 'Chép')}
           </Button>
         </div>
-        <pre className="ucp-mono overflow-x-auto px-5 pt-5 pb-3 text-sm leading-relaxed whitespace-pre-wrap" aria-live="polite"><span className="ucp-terminal-dim select-none">{PROMPT}</span>{code}</pre>
+        <div className="ucp-connect-command" aria-live="polite">
+          {ways.map((w) => (
+            <pre key={w.id} aria-hidden={w.id !== tab} className="ucp-mono px-4 py-4 text-sm leading-relaxed whitespace-pre-wrap sm:px-5"><span className="ucp-terminal-dim select-none">{PROMPT}</span>{w.code}</pre>
+          ))}
+        </div>
         {/* What a session looks like once connected (siml shows one): real tool names; the ask and the answer are drawn. */}
-        <div className="ucp-mono px-5 pb-6 text-sm leading-relaxed" aria-label={tr('Example session', 'Phiên mẫu')}>
-          <p><span className="text-background">{ENO}</span> <span className="ucp-terminal-dim">{tr('connected', 'đã kết nối')}</span></p>
-          <dl className="mt-1 grid grid-cols-[4.5rem_10.5rem_1fr] gap-x-3 max-sm:grid-cols-[4.5rem_1fr]">
+        <div className="ucp-connect-output ucp-mono mx-4 pb-5 text-t-meta leading-relaxed sm:mx-5" aria-label={tr('Example session', 'Phiên mẫu')}>
+          <p><span className="text-primary-foreground">{ENO}</span> <span className="ucp-terminal-dim">{tr('connected', 'đã kết nối')}</span> <span className="ucp-terminal-dim">{ILLUSTRATION_DIVIDER} {tr('Illustration', 'Minh hoạ')}</span></p>
+          <dl className="mt-3 grid gap-x-3 gap-y-1">
             {[
               [tr('FIND', 'TÌM'), 'search_listings', tr('Live listings, priced in đồng', 'Tin đang bán, giá bằng đồng')],
-              [tr('READ', 'XEM'), 'get_listing', tr('One listing, in full', 'Một tin, đầy đủ')],
+              [tr('READ', 'XEM'), 'get_listing_details', tr('One listing, in full', 'Một tin, đầy đủ')],
               [tr('ASK', 'HỎI'), 'contact_seller', tr('A message to the seller (sign-in)', 'Nhắn người bán (cần đăng nhập)')],
               [tr('OFFER', 'TRẢ GIÁ'), 'make_offer', tr('A price offer (sign-in)', 'Trả giá (cần đăng nhập)')],
               [tr('SELL', 'BÁN'), 'create_listing', tr('List a product (sign-in)', 'Đăng sản phẩm (cần đăng nhập)')],
             ].map(([verb, tool, what]) => (
               <div key={tool} className="contents">
-                <dt className="ucp-terminal-dim pl-2">{verb}</dt>
+                <dt className="ucp-terminal-dim">{verb}</dt>
                 <dd className="ucp-terminal-tool">{tool}</dd>
                 <dd className="ucp-terminal-dim max-sm:hidden">{what}</dd>
               </div>
             ))}
           </dl>
           <p className="mt-4"><span className="ucp-terminal-dim select-none">{ASK_MARK}</span>{tr('A scooter in Da Nang, under 4 million a month', 'Xe máy ở Đà Nẵng, dưới 4 triệu một tháng')}</p>
-          <p className="pl-4">{example}<span className="ucp-terminal-dim"> · {tr('Illustration', 'Minh hoạ')}</span></p>
+          <p className="ucp-terminal-value pl-4">{example}</p>
           <p className="mt-1"><span className="ucp-terminal-dim select-none">{ASK_MARK}</span><span className="ucp-caret ucp-loop" aria-hidden /></p>
         </div>
       </div>
@@ -79,6 +83,7 @@ export function Connect({ mcpUrl, ucpUrl, example }: { mcpUrl: string; ucpUrl: s
   )
 }
 
+const ILLUSTRATION_DIVIDER = '·'
 const SHELL = '~ zsh'
 const PROMPT = '$ '
 const BRACES = '{ }'
