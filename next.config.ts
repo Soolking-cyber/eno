@@ -1049,6 +1049,18 @@ const nextConfig: NextConfig = {
       { source: '/rentals/check', destination: '/c/rentals', permanent: false },
       { source: '/vi/rentals/check', destination: '/vi/c/rentals', permanent: false },
       /**
+       * `/search?q=…` — the search URL agents and people GUESS (Netlify AXIS, 2026-12-10: eno.vn/search?q=iphone was a 404).
+       * An agent that asks for markdown (next.config's ACCEPT_MARKDOWN, the negotiation `/` already uses) goes to the
+       * agent search (/api/agent-search, Markdown passages with a More link); everyone else to the site's own search, the
+       * explorer on `/` reading `?q=`. The query string comes along (a next.config redirect keeps it). 307: both
+       * destinations may move. EXACT PATH ONLY: `search` is a reserved handle (handle-format.ts), so no storefront lives
+       * here, and no page does in any language — `/vi/search` and a language folder's `/ko/search` are not matched and
+       * answer exactly as before. ⚠️ The answer varies on Accept; neither Cloudflare's HTML cache rule nor the edge Worker
+       * caches `/search` (cacheablePath), and a Next redirect carries no Cache-Control.
+       */
+      { source: '/search', has: acceptsMarkdown(), destination: '/api/agent-search', permanent: false },
+      { source: '/search', destination: '/', permanent: false },
+      /**
        * `/travel` → `/vietnam-evisa`, SERVICES EDITION ONLY.
        *
        * Owner posted a LinkedIn campaign on 2026-08-18 pointing at `/travel?utm_source=linkedin…

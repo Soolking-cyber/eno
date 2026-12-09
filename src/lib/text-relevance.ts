@@ -217,3 +217,71 @@ export function scoreRow(row: RelevanceRow, query: ParsedQuery): { relevance: nu
   const bonus = units.length >= 2 && phrase && (f.title.includes(phrase) || f.titleVi.includes(phrase)) ? REL.PHRASE_BONUS : 0
   return { relevance: Math.min(1, sum / (REL.MAX_PER_UNIT * units.length) + bonus), strong, matchClass: named ? 'title' : 'aside' }
 }
+
+/**
+ * MODEL QUALIFIERS — "iPhone 15 Pro" is not "iPhone 15 Pro Max" (agent search, measured 2026-12-10 with Netlify AXIS:
+ * q=iPhone 15 Pro opened on eight "iPhone 15 Pro Max" listings, the 15 Pro itself from the 13th row). Every word of
+ * the query is in both titles, so relevance cannot tell them apart; the title that carries a qualifier the query does
+ * not — Max, Plus, Mini, Ultra, Lite, SE, or Pro when the query lacks it — names another model.
+ * ⛔ ONLY RIGHT AFTER THE MODEL THE QUERY NAMES. A qualifier counts when it follows a query word that holds a digit
+ * and is not a size ("15", "s24", "m2" — never "2pn" or "25m2") or another qualifier the query has ("iphone pro" → "Pro **Max**"), directly or through a run of
+ * qualifiers ("15 **Pro Max**"). So a query that names no model ("iphone") demotes nothing, and "mini" in "Căn hộ mini"
+ * or "Mini apartment, 2 bedrooms" is never read as a model of anything. "promax" (one word, as sellers often write it)
+ * is both Pro and Max.
+ * ⚠️ IT ORDERS, IT NEVER FILTERS: keyword-rank.ts puts such rows after the exact-model rows of their own tier.
+ */
+export const MODEL_QUALIFIERS: readonly string[] = ['max', 'plus', 'mini', 'ultra', 'pro', 'lite', 'se']
+const QUALIFIER = new Set(MODEL_QUALIFIERS)
+/**
+ * A word with a digit that is a size, a capacity or a room count, not a model: 256gb, 5000mah, 65w, 25m2, 2pn, 3br. It
+ * never anchors a qualifier — "Căn hộ 2PN mini" and "Phòng 25m2 mini" name no model (opus review, 2026-12-10).
+ */
+export const SPEC_WORD = /^\d+(?:[.,]\d+)?(?:gb|tb|mb|mah|wh|w|hz|inch|in|mm|cm|m2|kg|g|ml|cc|km|k|pn|br)$/
+/**
+ * The qualifiers one word carries. ⚠️ Read on the word AS WRITTEN, lowercased, not only folded: "sẽ" (Vietnamese "will",
+ * as in "sẽ trống" — available from) folds to "se", and is not the qualifier SE.
+ */
+function qualifiersOf(written: string, folded: string): string[] {
+  if (folded === 'promax') return ['pro', 'max']
+  if (folded === 'se') return written === 'se' ? ['se'] : []
+  return QUALIFIER.has(folded) ? [folded] : []
+}
+/** Each word of `s` as written (lowercased, NFC) and folded. */
+const wordsOf = (s: string) =>
+  s.normalize('NFC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).map((w) => ({ w, k: fold(w) }))
+
+/** The query's model anchors (its words with a digit that are not a size, and its qualifiers) and the qualifiers it names. */
+export type ModelContext = { anchors: ReadonlySet<string>; qualifiers: ReadonlySet<string> }
+
+/** From the query as typed (accents kept or not). */
+export function modelContext(query: string): ModelContext {
+  const words = wordsOf(query)
+  const qualifiers = new Set(words.flatMap(({ w, k }) => qualifiersOf(w, k)))
+  const anchors = new Set(words.filter(({ w, k }) => (/\d/.test(k) && !SPEC_WORD.test(k)) || qualifiersOf(w, k).length > 0).map(({ k }) => k))
+  return { anchors, qualifiers }
+}
+
+/** The query's own words, as the ranker parsed them (each unit's words as typed). */
+export function queryModelContext(query: ParsedQuery): ModelContext {
+  const typed = query.typed.join(' ').trim()
+  return modelContext(typed || query.units.map((u) => u.terms[0]).join(' '))
+}
+
+/** A title carries a model qualifier the query lacks, right after the model the query names (above). */
+export function extraQualifier(title: string, ctx: ModelContext): boolean {
+  if (!ctx.anchors.size || !title) return false
+  let anchored = false
+  for (const { w, k } of wordsOf(title)) {
+    const qs = qualifiersOf(w, k)
+    if (qs.length) {
+      if (anchored && qs.some((q) => !ctx.qualifiers.has(q))) return true
+      anchored = anchored || ctx.anchors.has(k)
+    } else anchored = ctx.anchors.has(k)
+  }
+  return false
+}
+
+/** `extraQualifier` over a row's own titles: either language naming another model is enough. */
+export function rowExtraQualifier(row: { title: string; titleVi?: string | null }, ctx: ModelContext): boolean {
+  return extraQualifier(row.title || '', ctx) || extraQualifier(row.titleVi || '', ctx)
+}

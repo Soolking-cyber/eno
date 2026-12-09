@@ -14,7 +14,7 @@ import { POSTED_FACET_KEY, postedOffered } from '@/lib/posted-filter'
 import { VIDEO_FACET_KEY, videoOffered } from '@/lib/video-filter'
 import { fold } from '@/lib/fold'
 import { commissionUrlPrefixes } from '@/lib/affiliate-commission'
-import { textPredicate } from '@/lib/search-match'
+import { exclusionPredicate, splitExclusions, textPredicate } from '@/lib/search-match'
 import { aliasesFor } from '@/generated/model-lineage'
 import { localizeListingTitles } from '@/lib/translate'
 import { DISTRICTS } from '@/components/marketplace/listings-explorer.constants'
@@ -248,7 +248,14 @@ export async function buildFeedFilters(searchParams: URLSearchParams, opts: Feed
   const subcategory = searchParams.get('subcategory') || undefined // slug
   const district = searchParams.get('district') || undefined
   const condition = searchParams.get('condition')?.trim().toLowerCase() || undefined
-  const q = searchParams.get('q')?.trim() || undefined
+  /**
+   * ⛔ A LEADING `-word` EXCLUDES, IT IS NOT TEXT (src/lib/search-match.ts splitExclusions, agent search 2026-12-10).
+   * Taken out of `q` BEFORE anything reads it — the district inference, the condition words, the text filter and both
+   * rankers see only the words to find — and pushed below as its own AND element, so the keyword path, the semantic
+   * path and the total all leave those rows out.
+   */
+  const { rest: qWithoutExclusions, excluded } = splitExclusions(searchParams.get('q') ?? '')
+  const q = qWithoutExclusions.trim() || undefined
   const sort = searchParams.get('sort') || 'newest'
   const verifiedParam = searchParams.get('verified') // 'true' | 'false' | 'all'
   const featuredOnly = searchParams.get('featured') === 'true'
@@ -499,6 +506,10 @@ export async function buildFeedFilters(searchParams: URLSearchParams, opts: Feed
     pgTextFilter = textPredicate(fold(textQ), { loose: looseMatch })
     if (pgTextFilter) andFilters.push(pgTextFilter)
   }
+  // The excluded words (above): a structural element, NOT part of `pgTextFilter`, so the semantic path, which drops the
+  // text filter, still leaves those rows out. A query that was only exclusions browses everything but them.
+  const exclusionFilter = exclusionPredicate(excluded)
+  if (exclusionFilter) andFilters.push(exclusionFilter)
 
   // Subcategory + intent (listingType) filter on dedicated columns now —
   // taxonomy-aligned, replacing the old per-category keyword heuristics. Tracked

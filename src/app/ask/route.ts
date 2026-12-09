@@ -5,7 +5,7 @@ import { SEARCH_TOOLS_BY_NAME, SearchToolError } from '@/app/api/mcp/search/tool
 import { failureBody, meta, parseAsk, sseBody, sseFailure, toResults, wantsStream, type Failure } from '@/lib/nlweb'
 
 /**
- * POST /ask — NLWeb v0.55 over the public listing search (src/lib/nlweb.ts says what it is and is not). Root-level like
+ * POST /ask (and GET /ask?q=…) — NLWeb v0.55 over the public listing search (src/lib/nlweb.ts says what it is and is not). Root-level like
  * src/app/app: proxy.ts's matcher skips `ask` exactly, and `ask` is a reserved handle (handle-format.ts), so neither the
  * [lang] rewrite nor a storefront can take the path. Measured before reserving (2026-11-16): eno.vn/ask 404 for GET and POST.
  * Skipping the proxy skips its cross-origin write guard too, which protects cookie-bearing writes: this route reads no
@@ -66,6 +66,31 @@ function failure(streaming: boolean, f: Failure, status = 200, headers: Record<s
     : json(failureBody(f), status, headers)
 }
 
+/**
+ * The request as the POST body it stands for. GET: `q` or `query` is `query.text`; `mode`, `streaming` and
+ * `response_format` are the `prefer` fields of the same names. POST: the JSON body, read capped. A Response = refused.
+ */
+async function readAsk(req: Request, early: boolean): Promise<unknown> {
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    const sp = new URL(req.url).searchParams
+    const text = sp.get('q') ?? sp.get('query') ?? ''
+    if (!text.trim()) return failure(early, { code: 'INVALID_QUERY', message: 'Add the question as ?q=… (or POST {"query": {"text": "…"}}).' }, 400)
+    const prefer: Record<string, unknown> = {}
+    const mode = sp.get('mode'), streaming = sp.get('streaming'), format = sp.get('response_format')
+    if (mode !== null) prefer.mode = mode
+    if (format !== null) prefer.response_format = format
+    if (streaming !== null) prefer.streaming = /^(1|true|yes)$/i.test(streaming.trim())
+    return { query: { text }, prefer }
+  }
+  const raw = Number(req.headers.get('content-length') ?? 0) > BODY_MAX ? null : await readCapped(req, BODY_MAX)
+  if (raw === null) return failure(early, { code: 'INVALID_QUERY', message: 'The body is too large.' }, 413)
+  try {
+    return JSON.parse(raw)
+  } catch {
+    return failure(early, { code: 'INVALID_QUERY', message: 'The body must be JSON: {"query": {"text": "…"}}.' }, 400)
+  }
+}
+
 async function answer(req: Request): Promise<Response> {
   // Before the body is read only the Accept header can say "stream"; after it, prefer.streaming can too.
   const early = wantsStream({}, req.headers.get('accept'))
@@ -73,14 +98,8 @@ async function answer(req: Request): Promise<Response> {
   const perIp = await rateLimit('nlweb-ask-ip', ip, ASKS_PER_IP_PER_MIN, '1 m')
   if (!perIp.success) return failure(early, { code: 'RATE_LIMITED', message: 'Too many questions right now. Wait a minute and try again.' }, 429, RETRY)
 
-  const raw = Number(req.headers.get('content-length') ?? 0) > BODY_MAX ? null : await readCapped(req, BODY_MAX)
-  if (raw === null) return failure(early, { code: 'INVALID_QUERY', message: 'The body is too large.' }, 413)
-  let body: unknown
-  try {
-    body = JSON.parse(raw)
-  } catch {
-    return failure(early, { code: 'INVALID_QUERY', message: 'The body must be JSON: {"query": {"text": "…"}}.' }, 400)
-  }
+  const body = await readAsk(req, early)
+  if (body instanceof Response) return body
   const prefer = body && typeof body === 'object' && (body as { prefer?: unknown }).prefer
   const streaming = wantsStream(prefer && typeof prefer === 'object' ? (prefer as Record<string, unknown>) : {}, req.headers.get('accept'))
   const fail = (f: Failure, status = 200, headers: Record<string, string> = {}) => failure(streaming, f, status, headers)
@@ -115,15 +134,19 @@ async function answer(req: Request): Promise<Response> {
   return json({ _meta: meta('answer'), results })
 }
 
-/** A browser's preflight for the cross-origin POST. */
+/** A browser's preflight for the cross-origin POST (a GET needs none). */
 export function OPTIONS() {
   return new Response(null, {
     status: 204,
-    headers: { ...CORS, 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type, accept, accept-language', 'access-control-max-age': '86400' },
+    headers: { ...CORS, 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type, accept, accept-language', 'access-control-max-age': '86400' },
   })
 }
 
-/** The protocol is POST only (spec §7.1). */
-export function GET() {
-  return json(failureBody({ code: 'INVALID_QUERY', message: 'POST a JSON body: {"query": {"text": "…"}} (NLWeb v0.55).' }), 405, { allow: 'POST' })
+/**
+ * GET /ask?q=… (or `query`) answers exactly as POST does with {"query": {"text": …}} (Netlify AXIS, 2026-12-10: an agent
+ * that can only fetch URLs got 405). NLWeb takes the query as a URL parameter too; `mode`, `streaming` and
+ * `response_format` stand for the `prefer` fields. Same limits, same envelope, same search; `no-store` like every answer.
+ */
+export async function GET(req: Request) {
+  return POST(req)
 }

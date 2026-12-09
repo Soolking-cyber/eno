@@ -15,6 +15,10 @@
 import { GUIDES, guideBlurb, guideLabel, guidePath, isGuideLive, type GuideEntry } from '@/lib/guides/registry'
 import { formatMoneyFull } from '@/lib/vnd'
 import { logError } from '@/lib/log'
+import { splitExclusions } from '@/lib/search-match'
+import { inferDistrictFromQuery } from '@/lib/district-query'
+import { splitConditionWords } from '@/lib/search-synonyms'
+import { extraQualifier, modelContext, MODEL_QUALIFIERS, SPEC_WORD } from '@/lib/text-relevance'
 
 export const AGENT_QUERY_MAX = 200
 export const AGENT_GUIDES_MAX = 3
@@ -81,19 +85,181 @@ export function listingPassage(l: AgentListing): string {
   return lines.join('\n')
 }
 
-export const FOOTER = [
-  '---',
-  'This answer comes from eno.vn\'s own free search. More free ways for AI agents to keep going, no key or sign-in needed:',
+/** The free ways an agent can keep going — every agent answer ends with them (the search's own paging line above them). */
+export const FREE_WAYS = [
+  'More free ways for AI agents to keep going, no key or sign-in needed:',
+  '- Search: https://eno.vn/api/agent-search?q=… (Markdown; `page` for more; a leading `-word` leaves out the listings that have it)',
   '- MCP server (search, listing details, categories): https://eno.vn/api/mcp/search',
-  '- NLWeb: POST https://eno.vn/ask with {"query": {"text": "…"}}',
+  '- NLWeb: GET https://eno.vn/ask?q=… or POST https://eno.vn/ask with {"query": {"text": "…"}}',
   '- Docs: https://eno.vn/developers/mcp and https://eno.vn/llms.txt',
 ].join('\n')
 
+export const FOOTER = [
+  '---',
+  'This answer comes from eno.vn\'s own free search. Add `&page=2` for the next page (or `offset`, and `limit` up to 20); a word typed with a leading dash (`-max`) leaves out the listings that have it.',
+  FREE_WAYS,
+].join('\n')
+
+/**
+ * PAGING (Netlify AXIS, 2026-12-10: "62 live listings match; the first 8:" and no way to the other 54). `page` (from 1)
+ * or `offset`, and `limit` (AGENT_LIMIT_DEFAULT, at most AGENT_LIMIT_MAX — the MCP search tool's own page, which also
+ * refuses an offset past its 200 with a sentence the answer shows). `byPage` keeps the More link in the caller's form.
+ */
+export const AGENT_LIMIT_DEFAULT = 10
+export const AGENT_LIMIT_MAX = 20
+export type AgentPaging = { offset: number; limit: number; byPage: boolean }
+
+export function readPaging(sp: URLSearchParams): AgentPaging {
+  const int = (k: string) => {
+    const v = sp.get(k)?.trim()
+    if (!v) return null
+    const n = Math.trunc(Number(v))
+    return Number.isFinite(n) ? n : null
+  }
+  const limit = Math.max(1, Math.min(int('limit') ?? AGENT_LIMIT_DEFAULT, AGENT_LIMIT_MAX))
+  const offset = int('offset')
+  if (offset !== null) return { offset: Math.max(0, offset), limit, byPage: false }
+  // A page past any real one is capped well beyond the tool's own limit, which then answers with its sentence.
+  const page = Math.min(Math.max(1, int('page') ?? 1), 1000)
+  return { offset: (page - 1) * limit, limit, byPage: true }
+}
+
+/** A ready-to-fetch URL for `q` from `offset`, in the caller's paging form; spaces as %20, never `+`. */
+export function agentSearchUrl(origin: string, q: string, offset: number, paging: AgentPaging): string {
+  const p = new URLSearchParams({ q })
+  if (paging.byPage && offset % paging.limit === 0) {
+    if (offset > 0) p.set('page', String(offset / paging.limit + 1))
+  } else p.set('offset', String(offset))
+  if (paging.limit !== AGENT_LIMIT_DEFAULT) p.set('limit', String(paging.limit))
+  return `${origin}/api/agent-search?${p.toString().replace(/\+/g, '%20')}`
+}
+
+/** One page of the listing search, as the route reads search_listings' answer. */
+export type AgentPage = { total: number; listings: AgentListing[]; next_offset: number | null; capped: boolean }
+/** The best partial matches, for a query that found little or no listing naming its model (searchWithFallback). */
+export type CloseMatches = { q: string; listings: AgentListing[]; more: string | null }
+
+/**
+ * The words the listing search reads out of `q`, as feed-query.ts takes it apart: the `-word` exclusions, a district
+ * phrase, the condition words ("used", "cũ" — never text), and the rest.
+ */
+export function queryParts(q: string): { text: string; district: string; excluded: string[] } {
+  const { rest, excluded } = splitExclusions(q)
+  const district = inferDistrictFromQuery(rest)
+  return { text: splitConditionWords(district ? district.rest : rest).rest.trim(), district: district?.phrase ?? '', excluded }
+}
+
+const isQualifierWord = (k: string) => k === 'promax' || MODEL_QUALIFIERS.includes(k)
+const isModelWord = (k: string) => isQualifierWord(k) || (/\d/.test(k) && !SPEC_WORD.test(k))
+/** The search reads the first six words of 2+ characters (search-match.ts searchUnits). */
+const READ_WORDS = 6
+
+/**
+ * OVER-SPECIFIC QUERIES DEGRADE TO THEIR BEST PARTIAL MATCHES (Netlify AXIS, 2026-12-10: "iPhone 15 Pro 256GB Used
+ * natural titanium" found only Pro Max listings, the one model with "Natural Titanium" in its titles). The search ANDs
+ * every word, so these are the same query with words left out, one more each time, at most `max`:
+ *   · NEVER the model: a word with a digit that is not a size ("15", "s24"), a qualifier (Pro, Max…), and the word
+ *     right before either ("iPhone" 15, "Galaxy" S24, "iPad" Pro);
+ *   · first the other words from the END (colours, materials, extras — "natural titanium"), then the sizes ("256GB");
+ *   · the district and the exclusions always stay; condition words never filtered anything, so they are not repeated,
+ *     and a one-character word (which the search does not read) is kept where it was, never counted as a step.
+ * At least one read word is always left; past the sixth read word the search never looked, so those are not repeated.
+ */
+export function relaxedQueries(q: string, max = 3): string[] {
+  const { text, district, excluded } = queryParts(q)
+  const key = (w: string) => fold(w).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
+  const words: string[] = []
+  let read = 0
+  for (const w of text.split(/\s+/).filter(Boolean)) {
+    if (key(w).length >= 2 && ++read > READ_WORDS) break
+    words.push(w)
+  }
+  const keys = words.map(key)
+  const keep = new Set<number>()
+  keys.forEach((k, i) => {
+    if (k.length < 2) keep.add(i)
+    if (!isModelWord(k)) return
+    keep.add(i)
+    if (i > 0 && !isModelWord(keys[i - 1])) keep.add(i - 1)
+  })
+  const fromEnd = keys.map((_, i) => keys.length - 1 - i).filter((i) => !keep.has(i))
+  const order = [...fromEnd.filter((i) => !SPEC_WORD.test(keys[i])), ...fromEnd.filter((i) => SPEC_WORD.test(keys[i]))]
+  const suffix = [district, ...excluded.map((t) => `-${t}`)].filter(Boolean)
+  const dropped = new Set<number>()
+  const out: string[] = []
+  for (const i of order) {
+    if (out.length >= max || keys.filter((k, j) => k.length >= 2 && !dropped.has(j)).length <= 1) break
+    dropped.add(i)
+    out.push([...words.filter((_, j) => !dropped.has(j)), ...suffix].join(' '))
+  }
+  return out
+}
+
+/**
+ * The asked-for page, and — on the first page only, when it is thin — the best partial matches (relaxedQueries): when
+ * fewer listings match than one page holds, or the query names a model and not one listing on the page is that model
+ * (text-relevance.ts extraQualifier: all "Pro Max" for "iPhone 15 Pro"). The first relaxed query that finds a listing
+ * naming the model is used; failing that, the first that finds anything new. At most three more searches.
+ */
+export async function searchWithFallback(
+  q: string,
+  paging: AgentPaging,
+  search: (q: string, offset: number) => Promise<AgentPage>,
+  moreUrl: (q: string, offset: number) => string,
+): Promise<{ page: AgentPage; close: CloseMatches | null }> {
+  const page = await search(q, paging.offset)
+  if (paging.offset > 0) return { page, close: null }
+  const ctx = modelContext(queryParts(q).text)
+  const exact = (l: AgentListing) => !extraQualifier(str(l.title), ctx)
+  if (page.total >= paging.limit && (!ctx.anchors.size || page.listings.some(exact))) return { page, close: null }
+  const seen = new Set(page.listings.map((l) => str(l.url)))
+  let fallback: CloseMatches | null = null
+  for (const rq of relaxedQueries(q)) {
+    // Fail-soft: the page the caller asked for is already in hand, and close matches are only extra.
+    const r = await search(rq, 0).catch((e: unknown) => {
+      logError(e, { op: 'agent-search.close-matches' })
+      return null
+    })
+    if (!r) break
+    const fresh = r.listings.filter((l) => !seen.has(str(l.url)))
+    if (!fresh.length) continue
+    const close: CloseMatches = { q: rq, listings: fresh, more: r.next_offset !== null ? moreUrl(rq, r.next_offset) : null }
+    if (!ctx.anchors.size || fresh.some(exact)) return { page, close }
+    fallback ??= close
+  }
+  return { page, close: fallback }
+}
+
+export type RenderOpts = {
+  /** Where this page starts (0 = the first page). */
+  offset?: number
+  /** The next page's URL, or null on the last page. */
+  more?: string | null
+  /** More listings match than the search pages through. */
+  capped?: boolean
+  close?: CloseMatches | null
+  /** A sentence that replaces the listings, e.g. the search's own refusal of an offset past its pages. */
+  notice?: string | null
+}
+
 /** The whole Markdown answer. */
-export function renderAnswer(q: string, listings: AgentListing[], total: number, guides: ReturnType<typeof matchGuides>): string {
+export function renderAnswer(q: string, listings: AgentListing[], total: number, guides: ReturnType<typeof matchGuides>, opts: RenderOpts = {}): string {
   const out = [`# eno.vn search: ${q}`, '']
-  if (!listings.length && !guides.length) out.push('No live listings or guides on eno.vn match that.', '')
-  if (listings.length) out.push(`${total} live listing${total === 1 ? '' : 's'} match; the first ${listings.length}:`, '', ...listings.map((l) => listingPassage(l) + '\n'))
+  const offset = opts.offset ?? 0
+  const close = opts.close?.listings.length ? opts.close : null
+  if (opts.notice) out.push(opts.notice, '')
+  else if (!listings.length && offset > 0 && total > 0) out.push(`No more listings: all ${total} matching listings are on the earlier pages.`, '')
+  else if (!listings.length && !guides.length && !close) out.push('No live listings or guides on eno.vn match that.', '')
+  if (listings.length) {
+    const range = offset === 0 ? `the first ${listings.length}` : `${offset + 1}–${offset + listings.length}`
+    out.push(`${total} live listing${total === 1 ? '' : 's'} match; ${range}:`, '', ...listings.map((l) => listingPassage(l) + '\n'))
+    if (opts.more) out.push(`More: ${opts.more}`, '')
+    else if (opts.capped) out.push('More listings match than this search pages through: add words, a district or a price to narrow it.', '')
+  }
+  if (close) {
+    out.push('# Close matches', '', `${listings.length ? 'Few listings match every word' : 'No live listing matches every word'}; these match "${str(close.q)}", with some words left out:`, '', ...close.listings.map((l) => listingPassage(l) + '\n'))
+    if (close.more) out.push(`More close matches: ${close.more}`, '')
+  }
   if (guides.length) out.push('# Guides', '', ...guides.map((g) => `## ${g.title}\n\n${g.blurb}\n\n- Source: ${g.url}\n`))
   out.push(FOOTER, '')
   return out.join('\n')

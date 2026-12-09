@@ -19,6 +19,7 @@
  */
 import type { Prisma } from '@/generated/prisma/client'
 import { unitsFor, type SearchUnit } from './search-synonyms'
+import { fold } from './fold'
 
 /**
  * The characters that start a word inside the folded `searchText` blob. fold() keeps punctuation, so a
@@ -108,4 +109,39 @@ export function textPredicate(textFolded: string, opts: { loose?: boolean } = {}
   if (!units.length) return textFolded ? { searchText: { contains: textFolded } } : null
   const clauses = units.map(unitClause)
   return opts.loose ? { OR: clauses } : { AND: clauses }
+}
+
+/**
+ * EXCLUSIONS — a word typed with a leading dash (`iphone 15 pro -max`) leaves the text and EXCLUDES every row that
+ * holds it, as a search engine reads it (agent search, measured 2026-12-10 with Netlify AXIS: "iPhone 15 Pro 128GB used
+ * -Max" answered no listing at all, because `-max` was a 4-character token every row had to CONTAIN).
+ * ⚠️ THE SAME MATCH AS A TYPED SHORT TOKEN: AT A WORD START OF `searchText` (wordStart above). A word start is a
+ * prefix, so `-max` drops "Pro Max" and also a row that says "maximum" — Prisma has no regex to anchor the end of a
+ * word. `searchText` holds the description as well as the title, exactly what the positive words are matched against.
+ * ⚠️ A DASH INSIDE A WORD IS TEXT ("t-shirt", "wi-fi"); only a token that STARTS with one is an exclusion. A dash token
+ * with no usable word after it (`-`, `-x`) is dropped rather than searched for, and a dash before a bare number or
+ * percentage ("-50%") stays text. At most EXCLUDE_MAX, the rest dropped.
+ */
+export const EXCLUDE_MAX = 5
+
+/** The query without its `-word` tokens, and those words folded (deduplicated, ≥2 characters, at most EXCLUDE_MAX). */
+export function splitExclusions(raw: string): { rest: string; excluded: string[] } {
+  const keep: string[] = []
+  const excluded: string[] = []
+  let any = false
+  for (const w of raw.trim().split(/\s+/).filter(Boolean)) {
+    // A dash before a bare number or percentage ("-50%", "-30") is a discount or a minus, not an exclusion: text, as before.
+    if (w.length > 1 && w.startsWith('-') && !/^-+[\d.,]+%?$/.test(w)) {
+      any = true
+      const t = fold(w.replace(/^-+/, '')).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
+      if (t.length >= 2 && excluded.length < EXCLUDE_MAX && !excluded.includes(t)) excluded.push(t)
+    } else keep.push(w)
+  }
+  // Untouched when there is no exclusion, so every other query reaches the filters byte for byte as before.
+  return { rest: any ? keep.join(' ') : raw, excluded }
+}
+
+/** Every excluded word OUT (none of them at a word start of `searchText`); null when there is none. */
+export function exclusionPredicate(excluded: readonly string[]): Prisma.ListingWhereInput | null {
+  return excluded.length ? { AND: excluded.map((t) => ({ NOT: wordStart(t) })) } : null
 }

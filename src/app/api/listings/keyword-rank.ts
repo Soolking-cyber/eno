@@ -17,7 +17,8 @@
  *      Phones, “Điện thoại”) — ('title'), then rows that needed their aisle's keywords or category for
  *      one ('aside' — an air conditioner filed in Appliances, whose keywords include "tủ lạnh"). Inside
  *      a tier, by the owner's searchScore (0.50 relevance · 0.40 trust · 0.10 recency — unchanged),
- *      then rankScore, then id.
+ *      then rankScore, then id. Inside each tier, a title carrying a model qualifier the query lacks ("Pro Max"
+ *      for "iphone 15 pro") follows the exact-model titles (text-relevance.ts extraQualifier, 2026-12-10).
  *   3. Exact ties only are dealt out by seller + model, so fourteen variants of one phone alternate
  *      with other models instead of arriving as a block. Relevance itself is never overruled, and no
  *      tie run crosses a tier boundary — interleaving can never lift an 'aside' row above a 'title' one.
@@ -31,7 +32,7 @@ import { scopedListingWhere } from '@/lib/edition-scope'
 import { fold } from '@/lib/fold'
 import { searchScore } from '@/lib/ranking-formula'
 import { DEFAULT_FEED_SORT, diversifyBySeller } from '@/lib/feed-diversity'
-import { parseSearchQuery, scoreRow, subcategoryIntent, type MatchClass, type ParsedQuery, type RelevanceRow } from '@/lib/text-relevance'
+import { parseSearchQuery, queryModelContext, rowExtraQualifier, scoreRow, subcategoryIntent, type MatchClass, type ParsedQuery, type RelevanceRow } from '@/lib/text-relevance'
 import { pageRankedThenTail, RANKED_SET_TTL } from './ranked-page'
 
 /** The narrow projection ranking needs — no card fields, no description. */
@@ -125,9 +126,17 @@ const byRankDesc = (a: Rankable, b: Rankable) => b.rankScore - a.rankScore || (a
 export function relevanceOrder<R extends Rankable>(rows: readonly R[], query: ParsedQuery, now: number): { strong: R[]; weak: R[]; titleCount: number } {
   const strong: { r: R; s: number; tier: number }[] = []
   const weak: R[] = []
+  const model = queryModelContext(query)
   for (const r of rows) {
     const { relevance, strong: isStrong, matchClass } = scoreRow(r, query)
-    if (isStrong) strong.push({ r, s: searchScore({ relevance, sellerTrustScore: r.sellerTrustScore, postedAt: r.postedAt }, now), tier: matchClass === 'title' ? 0 : 1 })
+    /**
+     * FOUR TIERS: 'title' (0, 1), then 'aside' (2, 3) — and inside each, the rows naming the query's model exactly
+     * before the ones that carry a qualifier the query lacks ("iPhone 15 Pro Max" for "iphone 15 pro" — text-relevance.ts
+     * extraQualifier; agent search, 2026-12-10). The matchClass split stays the outer one, so the 'title' rows are still
+     * the first `titleCount`, and searchScore still orders each tier.
+     */
+    const tier = (matchClass === 'title' ? 0 : 2) + (rowExtraQualifier(r, model) ? 1 : 0)
+    if (isStrong) strong.push({ r, s: searchScore({ relevance, sellerTrustScore: r.sellerTrustScore, postedAt: r.postedAt }, now), tier })
     else weak.push(r)
   }
   strong.sort((a, b) => a.tier - b.tier || b.s - a.s || byRankDesc(a.r, b.r))
@@ -153,7 +162,7 @@ export function relevanceOrder<R extends Rankable>(rows: readonly R[], query: Pa
     }
     i = j
   }
-  return { strong: out, weak: [...weak].sort(byRankDesc), titleCount: strong.filter((x) => x.tier === 0).length }
+  return { strong: out, weak: [...weak].sort(byRankDesc), titleCount: strong.filter((x) => x.tier <= 1).length }
 }
 
 async function rankedIdsFor(scopedWhere: Prisma.ListingWhereInput, q: string, query: ParsedQuery): Promise<RankedSet> {

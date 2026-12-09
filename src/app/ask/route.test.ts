@@ -165,7 +165,7 @@ describe('POST /ask (NLWeb v0.55)', () => {
     const { OPTIONS } = await import('./route')
     const pre = OPTIONS()
     expect(pre.status).toBe(204)
-    expect(pre.headers.get('access-control-allow-methods')).toBe('POST, OPTIONS')
+    expect(pre.headers.get('access-control-allow-methods')).toBe('GET, POST, OPTIONS') // GET /ask?q=… since 2026-12-10
     const bad = await ask({ query: {}, prefer: { streaming: true } })
     expect(bad.headers.get('content-type')).toBe('text/event-stream; charset=utf-8')
     expect(await bad.text()).toContain('"code":"INVALID_QUERY"')
@@ -203,10 +203,45 @@ describe('POST /ask (NLWeb v0.55)', () => {
     expect((await res.json())._meta.response_type).toBe('failure')
   })
 
-  it('GET is 405 with Allow: POST', async () => {
+})
+
+/**
+ * GET /ask?q=… (Netlify AXIS, 2026-12-10: an agent that can only fetch URLs got 405 Allow: POST). It answers exactly as
+ * POST does with {"query": {"text": …}}: the same search call, the same envelope, the same limits.
+ */
+describe('GET /ask', () => {
+  const get = async (qs: string, accept?: string) => {
     const { GET } = await import('./route')
-    const res = GET()
-    expect(res.status).toBe(405)
-    expect(res.headers.get('allow')).toBe('POST')
+    return GET(new Request(`https://eno.vn/ask?${qs}`, { headers: accept ? { accept } : {} }))
+  }
+
+  it('q (or query) is query.text: the same search and the same answer as the POST', async () => {
+    const viaGet = await get('q=apartment%20district%207')
+    expect(viaGet.status).toBe(200)
+    expect(h.handler).toHaveBeenLastCalledWith({ q: 'apartment district 7', lang: 'en', limit: 10 })
+    const body = await viaGet.json()
+    const viaPost = await (await ask({ query: { text: 'apartment district 7' } })).json()
+    expect(body).toEqual(viaPost)
+    expect(viaGet.headers.get('cache-control')).toBe('no-store')
+    await get('query=iphone')
+    expect(h.handler).toHaveBeenLastCalledWith({ q: 'iphone', lang: 'en', limit: 10 })
+  })
+
+  it('mode, streaming and response_format stand for the prefer fields', async () => {
+    const sum = await (await get('q=iphone&mode=list,summarize')).json()
+    expect(sum.results[0]['@type']).toBe('SearchSummary')
+    expect((await get('q=iphone&streaming=true')).headers.get('content-type')).toBe('text/event-stream; charset=utf-8')
+    expect((await get('q=iphone&streaming=false', 'text/event-stream')).headers.get('content-type')).toBe('application/json; charset=utf-8')
+    expect((await (await get('q=iphone&response_format=chatgpt_app')).json()).error.code).toBe('UNSUPPORTED_FORMAT')
+  })
+
+  it('no q is a 400 INVALID_QUERY in the NLWeb envelope; the rate limit holds; the preflight names GET', async () => {
+    const none = await get('q=%20')
+    expect(none.status).toBe(400)
+    expect((await none.json()).error.code).toBe('INVALID_QUERY')
+    h.limited = true
+    expect((await get('q=iphone')).status).toBe(429)
+    const { OPTIONS } = await import('./route')
+    expect(OPTIONS().headers.get('access-control-allow-methods')).toBe('GET, POST, OPTIONS')
   })
 })

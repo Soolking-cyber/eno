@@ -1,5 +1,8 @@
 import { GET as llmsTxt } from '@/app/llms.txt/route'
-import { markdownResponse } from '../markdown-response'
+import { markdownResponse, SITE_ORIGIN } from '../markdown-response'
+import { rateLimit } from '@/lib/ratelimit'
+import { clientIp } from '@/lib/client-ip'
+import { cardListing, homeFeedParams, homeMdPage, HOME_MD_PAGE_SIZE, isTeachersView, renderHomeListings, renderTeachersPointer, withheldCard, type HomeCard } from '@/lib/home-md-listings'
 
 /**
  * The markdown representation of `/`, reached by the Accept-header rewrite in next.config.ts.
@@ -41,7 +44,65 @@ import { markdownResponse } from '../markdown-response'
  */
 export const dynamic = 'force-dynamic'
 
-export async function GET() {
+/**
+ * ⛔ A FILTERED HOME URL ANSWERS ITS LISTINGS, NOT THE SUMMARY (Netlify AXIS, 2026-12-10: `/?category=rentals&district=d2…`
+ * gave an agent the site summary and no listing, the browser 18). The rewrite keeps the query string, so the filters are
+ * here; src/lib/home-md-listings.ts turns them into the explorer's own feed request, and the feed answers it exactly as
+ * it answers the grid. The unfiltered `/` (and any URL the explorer reads as unfiltered) stays llms.txt byte for byte.
+ * Each filtered answer is a feed query that no cache in front of this route can hold (markdown is no-store), so it is
+ * rate-limited per address like the agent search; the summary is not.
+ */
+const PER_IP_PER_MIN = 20
+
+async function listingsView(req: Request, search: URLSearchParams): Promise<Response | null> {
+  const wardOf = await wardNames(search)
+  const params = homeFeedParams(search, wardOf)
+  if (!params) return null
+  if (isTeachersView(params)) return markdownResponse(renderTeachersPointer(SITE_ORIGIN, search))
+  if (!(await rateLimit('home-md-ip', clientIp(req), PER_IP_PER_MIN, '1 m')).success) {
+    return markdownStatus('Too many requests right now. Wait a minute and try again.\n', 429, { 'retry-after': '60' })
+  }
+  const page = homeMdPage(search)
+  params.set('limit', String(HOME_MD_PAGE_SIZE))
+  params.set('offset', String((page - 1) * HOME_MD_PAGE_SIZE))
+  params.set('facets', '0')
+  const lang = search.get('lang') === 'vi' ? 'vi' : 'en'
+  try {
+    // Imported here, so the summary (and its tests) never load the feed and its database.
+    const { buildFeedPayload } = await import('@/app/api/listings/feed-payload')
+    // noAi: the keyword path, never the paid ranking, for an anonymous caller (the MCP search's rule) — and the one
+    // production answers the grid with anyway (Vertex has no credentials there). No ad slot either.
+    const { body } = await buildFeedPayload(params, { noAi: true })
+    const rows = (Array.isArray(body.listings) ? body.listings : []) as HomeCard[]
+    const total = Number(body.total) || 0
+    const listings = rows.filter((c) => !withheldCard(c)).map((c) => cardListing(c, SITE_ORIGIN, lang))
+    // Paging follows the feed's own page (rows), so a withheld row never ends it early (tools.ts does the same).
+    const more = rows.length === HOME_MD_PAGE_SIZE && page * HOME_MD_PAGE_SIZE < total
+    return markdownResponse(renderHomeListings({ origin: SITE_ORIGIN, search, page, total, listings, more }))
+  } catch (e) {
+    console.error('[md/home] filtered listings failed', e)
+    return markdownStatus('The listings are unavailable right now. Try again shortly, or use https://eno.vn/api/agent-search?q=….\n', 503, { 'retry-after': '60' })
+  }
+}
+
+/** A markdown answer with another status (markdownResponse's headers: no-store, Vary: Accept). */
+function markdownStatus(body: string, status: number, extra: Record<string, string>): Response {
+  const res = markdownResponse(body)
+  return new Response(res.body, { status, headers: { ...Object.fromEntries(res.headers), ...extra } })
+}
+
+/** The ward names for a `?ward=` code — the data /api/geo serves the explorer, read only when the URL names a ward. */
+async function wardNames(search: URLSearchParams): Promise<(province: string, ward: string) => string | null> {
+  if (!search.get('ward')) return () => null
+  const units = (await import('@/data/vn-units.json')).default as { code: string; wards: { code: string; nameEn: string }[] }[]
+  return (province, ward) => units.find((p) => p.code === province)?.wards.find((w) => w.code === ward)?.nameEn ?? null
+}
+
+export async function GET(req?: Request) {
+  if (req) {
+    const view = await listingsView(req, new URL(req.url).searchParams)
+    if (view) return view
+  }
   // llmsTxt() builds a fresh NextResponse per call, so consuming the body stream here cannot
   // starve a concurrent request for /llms.txt itself.
   const body = await llmsTxt().text()

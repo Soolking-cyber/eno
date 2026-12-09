@@ -208,3 +208,33 @@ describe('keywordRank — matchClass per row', () => {
     expect(rows.slice(30).every((x) => res.matchClassOf!(x.id) === 'aside')).toBe(true)
   })
 })
+
+/**
+ * Netlify AXIS, 2026-12-10: q=iPhone 15 Pro opened on eight "iPhone 15 Pro Max" listings — the Pro Max sellers'
+ * trust outweighed nothing, every word was in both titles. A title carrying a model qualifier the query lacks follows
+ * the exact-model titles of its own tier (text-relevance.ts extraQualifier); the 'title' tier stays a prefix.
+ */
+describe('relevanceOrder — the exact model before its qualified siblings', () => {
+  const PH = { slug: 'electronics', name: 'Electronics', nameVi: 'Điện tử' }
+  const r = (id: string, title: string, trust: number) => ({
+    id, sellerId: id, title, titleVi: null, model: null as string | null, brandSlug: 'apple', subcategorySlug: 'phones',
+    sellerTrustScore: trust, postedAt: posted, rankScore: 0.5, category: PH,
+  })
+  const now = posted.getTime()
+  const maxes = [r('m1', 'iPhone 15 Pro Max 256GB Used', 100), r('m2', 'iPhone 15 Pro Max 512GB Used', 99), r('m3', 'Apple iPhone 15 Promax 1TB', 98)]
+  const pros = [r('p1', 'iPhone 15 Pro 128GB - Used, with scratches.', 10), r('p2', 'iPhone 15 Pro 256GB - Used, in good condition', 12)]
+
+  it('"iphone 15 pro": every 15 Pro leads, however trusted the Pro Max sellers; all five stay in the title tier', () => {
+    const { strong, titleCount } = relevanceOrder([...maxes, ...pros], parseSearchQuery('iPhone 15 Pro'), now)
+    expect(strong.slice(0, 2).map((x) => x.id).sort()).toEqual(['p1', 'p2'])
+    expect(strong.slice(2).map((x) => x.id).sort()).toEqual(['m1', 'm2', 'm3'])
+    expect(titleCount).toBe(5)
+  })
+
+  it('"iphone 15 pro max" and "iphone" leave the order to searchScore, as before', () => {
+    const max = relevanceOrder([...maxes, ...pros], parseSearchQuery('iphone 15 pro max'), now)
+    expect(max.strong.map((x) => x.id).slice(0, 2).sort()).toEqual(['m1', 'm2'])
+    const any = relevanceOrder([...maxes, ...pros], parseSearchQuery('iphone'), now)
+    expect(any.strong.map((x) => x.id).slice(0, 3)).toEqual(['m1', 'm2', 'm3'])
+  })
+})
