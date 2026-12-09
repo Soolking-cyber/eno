@@ -155,7 +155,7 @@
 .ucp-press.pop .ucp-press-ring { animation: ucp-ring 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .ucp-press-hand {
   position: absolute;
-  z-index: 2;
+  z-index: 20; /* above the word itself (its span is z-10): owner 12-09 "it's behind text, make it above" */
   left: 60%;
   top: 46%;
   width: 0.5em;
