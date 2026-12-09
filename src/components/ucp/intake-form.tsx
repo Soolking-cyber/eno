@@ -42,8 +42,10 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
   const host = (() => { const w = normaliseWebsite(website); try { return w ? new URL(w).host.replace(/^www\./, '') : website } catch { return website } })()
 
   function back() {
+    if (state === 'sending') return
     moved.current = true
     setProblem(null)
+    setState('idle') // a message about the send must not stay under the website step
     setStep('site')
   }
 
@@ -102,7 +104,7 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
         {onSite ? null : (
           <span className="ml-1 flex max-w-[40%] shrink-0 items-center gap-1 rounded-full bg-tint py-1 pr-1 pl-3 text-sm text-ink">
             <span className="truncate">{host}</span>
-            <Button type="button" variant="ghost" size="icon-xs" onClick={back} aria-label={tr('Change the website', 'Đổi website')} className="rounded-full"><X aria-hidden /></Button>
+            <Button type="button" variant="ghost" size="icon-xs" onClick={back} disabled={state === 'sending'} aria-label={tr('Change the website', 'Đổi website')} className="rounded-full"><X aria-hidden /></Button>
           </span>
         )}
         <label className="min-w-0 flex-1 basis-40">
@@ -113,7 +115,8 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
             variant="unstyled"
             value={onSite ? website : contact}
             onChange={(e) => (onSite ? setWebsite(e.target.value) : setContact(e.target.value))}
-            inputMode={onSite ? 'url' : 'email'}
+            // Most contacts are a Zalo phone number: the contact step keeps the default keyboard, not an email one.
+            inputMode={onSite ? 'url' : undefined}
             autoComplete={onSite ? 'url' : 'email'}
             enterKeyHint={onSite ? 'next' : 'send'}
             placeholder={onSite ? tr('yourshop.vn', 'cuahangcuaban.vn') : tr('Email or phone (Zalo)', 'Email hoặc số điện thoại (Zalo)')}
