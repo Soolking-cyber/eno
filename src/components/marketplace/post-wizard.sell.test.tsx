@@ -266,7 +266,8 @@ describe('post wizard — brand and model on an EDIT (review, 2026-10-04)', () =
     const src = readFileSync(join(__dirname, 'post-wizard.tsx'), 'utf8')
     expect(src).toContain('const catFacets = askableFacetsFor(categorySlug, subcategorySlug)')
     // Since 2026-10-20 through attributesPayload (the apartment amenities go as a list) — which still sends every answer.
-    expect(src).toContain('attributes: attributesPayload(attrs, attrFacets),')
+    // …and a hiring post's apply-by day with it, only while the post is one (apply-by.ts, 2026-12-09).
+    expect(src).toContain('attributes: attributesPayload(attrs, attrFacets, { hiring: hiringPost }),')
     expect(attributesPayload({ visaEntryType: 'single', visaSpeed: '1H', serviceLocation: '' }, [])).toEqual({ visaEntryType: 'single', visaSpeed: '1H' })
     expect(src).not.toMatch(/VISA_PRODUCT_FACET_KEYS|officialPartner, existing/)
   })

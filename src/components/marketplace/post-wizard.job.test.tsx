@@ -42,7 +42,8 @@ vi.mock('./square-crop-dialog', () => ({ SquareCropDialog: () => null }))
 
 const { PostWizard } = await import('./post-wizard')
 const { Price } = await import('./price')
-const { rangeColumnsPayload } = await import('./post-wizard-payload')
+const { attributesPayload, rangeColumnsPayload } = await import('./post-wizard-payload')
+const { subcategoryChangeReset } = await import('./post-wizard-category')
 const { rangeFacetsFor } = await import('@/lib/taxonomy')
 
 const CATS = [
@@ -160,6 +161,53 @@ describe('the submit payload — a job edit always states its salary (review, 20
     const car = rangeFacetsFor('vehicles', 'cars')
     expect(rangeColumnsPayload(car, {}, { year: 2019, mileageKm: null }, undefined)).toEqual({ year: null })
     expect(rangeColumnsPayload(car, {}, { year: null }, undefined)).toEqual({})
+  })
+})
+
+/**
+ * ⛔ A HIRING POST ASKS ITS "APPLY BY" DAY (owner, 2026-12-09 — src/lib/apply-by.ts): Google Jobs needs a first-party job's
+ * closing date. The server's first render: a date field in Specifics, labelled as the listing page labels the row, required
+ * and never prefilled; the stored day on an edit; no field on "Looking for work" or outside Jobs. The form running (the
+ * window, the blocked save, the jump): post-wizard.apply-by.test.tsx.
+ */
+describe('post wizard — a hiring post asks its apply-by day', () => {
+  /** The `<input>` tag the field renders, or null. */
+  const dateInput = (out: string) => /<input[^>]*id="pw-applyBy"[^>]*>/.exec(out)?.[0] ?? null
+
+  it('a job renders one required date field labelled "Apply by", empty on an older job: no prefill', () => {
+    const job = html(base)
+    const input = dateInput(job)
+    expect(input).toMatch(/type="date"/)
+    expect(input).toMatch(/aria-required="true"/)
+    expect(input).toMatch(/value=""/)
+    // No window yet in the server's HTML (it is read after mount — no midnight mismatch on hydration).
+    expect(input).not.toMatch(/\b(min|max)=/)
+    // Labelled as the listing page labels the row, and not marked optional. (The label's `for` is Base UI's to register after
+    // mount — getByLabelText in post-wizard.apply-by.test.tsx.)
+    expect(job).toMatch(/<label[^>]*>Apply by<\/label><\/div><input[^>]*id="pw-applyBy"/)
+  })
+
+  it('an edit opens on the stored day', () => {
+    expect(dateInput(html({ ...base, attributes: { applyBy: '2027-01-15' } }))).toMatch(/value="2027-01-15"/)
+  })
+
+  it('"Looking for work" and every other category ask no day', () => {
+    expect(dateInput(html({ ...base, listingType: 'wanted', subcategorySlug: 'hospitality' }))).toBeNull()
+    expect(dateInput(html({ ...base, title: 'Corgi puppy, 3 months', categorySlug: 'pets', subcategorySlug: null, listingType: 'sell', price: 9_000_000, negotiable: true, salaryM: null }))).toBeNull()
+  })
+
+  it('the payload sends the day with a hiring post only (a flip to "Looking for work" leaves it behind)', () => {
+    const facets = [{ key: 'jobtype', options: [] }]
+    expect(attributesPayload({ jobtype: 'fulltime', applyBy: '2027-01-15' }, facets, { hiring: true })).toEqual({ jobtype: 'fulltime', applyBy: '2027-01-15' })
+    expect(attributesPayload({ jobtype: 'fulltime', applyBy: '2027-01-15' }, facets, { hiring: false })).toEqual({ jobtype: 'fulltime' })
+    expect(attributesPayload({ jobtype: 'fulltime', applyBy: '2027-01-15' }, facets)).toEqual({ jobtype: 'fulltime' })
+    expect(attributesPayload({ jobtype: 'fulltime', applyBy: '' }, facets, { hiring: true })).toEqual({ jobtype: 'fulltime' })
+  })
+
+  it('a move between Jobs shelves keeps the day; a move out of Jobs is a category change, which clears every answer', () => {
+    const cur = { categorySlug: 'jobs', attrs: { jobtype: 'fulltime', applyBy: '2027-01-15' }, ranges: {}, condition: '', brand: '', model: '' }
+    expect(subcategoryChangeReset(cur, 'hospitality', { brandShown: false })).toMatchObject({ attrs: { jobtype: 'fulltime', applyBy: '2027-01-15' }, lost: false })
+    expect(subcategoryChangeReset({ ...cur, categorySlug: 'pets' }, 'dogs', { brandShown: false }).attrs).not.toHaveProperty('applyBy')
   })
 })
 

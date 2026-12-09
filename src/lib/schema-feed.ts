@@ -8,6 +8,7 @@ import { feedIdentifiers } from '@/lib/product-feed'
 import { safeParse } from '@/lib/serialize'
 import { siteOrigin, submittedListingWhere } from '@/lib/sitemap'
 import { listedAt } from '@/lib/stale'
+import { vnDay } from '@/lib/apply-by'
 
 /**
  * NLWEB SCHEMA FEEDS (owner 2026-11-18, ora.ai's 'nlweb-schema-feeds' check) — the spec is the Schema Feeds draft v0.1,
@@ -42,8 +43,11 @@ const SCHEMA_FEED_SELECT = {
 
 export type SchemaFeedRow = Prisma.ListingGetPayload<{ select: typeof SCHEMA_FEED_SELECT }>
 
-/** One row → its page's JSON-LD item plus `url` (Product has none of its own), or null when the page publishes none. */
-export function schemaFeedItem(row: SchemaFeedRow, brandName: string | null, origin: string): Record<string, unknown> | null {
+/**
+ * One row → its page's JSON-LD item plus `url` (Product has none of its own), or null when the page publishes none.
+ * `today`: the Vietnamese day the feed is built on, as the PDP passes its render's — a job past its apply-by day is no line.
+ */
+export function schemaFeedItem(row: SchemaFeedRow, brandName: string | null, origin: string, today: string = vnDay(Date.now())): Record<string, unknown> | null {
   const url = `${origin}/listings/${row.id}`
   const attributes = safeParse<Record<string, unknown> | null>(row.attributes, null)
   const images = safeParse<unknown>(row.images, [])
@@ -59,7 +63,7 @@ export function schemaFeedItem(row: SchemaFeedRow, brandName: string | null, ori
     // (partnerShown), not imported, not a booking.
     sellerOfficialPartner: row.seller.officialPartner === true, imported: false, isBooking: false,
     brandName, gtin: ids.gtin, mpn: ids.mpn, areaM2: row.areaM2, attributes, district: row.district, city: row.city,
-    postedAt: listedAt(row).toISOString(),
+    postedAt: listedAt(row).toISOString(), today,
   })
   return ld && { ...ld, url }
 }
@@ -97,8 +101,9 @@ export async function schemaFeedBody(): Promise<string> {
   const brands = slugs.length ? await db.brand.findMany({ where: { slug: { in: slugs } }, select: { slug: true, name: true } }) : []
   const brandName = new Map(brands.map((b) => [b.slug, b.name]))
   const origin = siteOrigin()
+  const today = vnDay(Date.now())
   return rows.flatMap((r) => {
-    const item = schemaFeedItem(r, (r.brandSlug && brandName.get(r.brandSlug)) || null, origin)
+    const item = schemaFeedItem(r, (r.brandSlug && brandName.get(r.brandSlug)) || null, origin, today)
     return item ? [`${JSON.stringify(item)}\n`] : []
   }).join('')
 }

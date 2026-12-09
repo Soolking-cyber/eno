@@ -65,6 +65,7 @@ import { conditionChoice } from '@/lib/listing-condition'
 import { LocalizedTitle, LocalizedTitleHeading, LocalizedText, ListingDescription, PostedAgo } from '@/components/marketplace/listing-content'
 import { hideRepeatedFacts } from '@/components/marketplace/rich-text'
 import { CalendarDay } from '@/components/marketplace/calendar-day'
+import { vnDay } from '@/lib/apply-by'
 import { cachedTranslations, PAGE_EMBED_LANGS } from '@/lib/translate'
 import { inEveryLanguage } from '@/lib/i18n/langs'
 import { detectContentLang, mayBeVietnamese, titleShownTranslatedInEnglish } from '@/lib/detect-lang'
@@ -965,6 +966,8 @@ export default async function ListingPage({ params }: Props) {
         district: listing.district,
         city: listing.city,
         postedAt: listing.postedAt,
+        // The day of THIS render in Vietnam: a job whose apply-by has passed publishes no JobPosting (listing-jsonld.ts jobLd).
+        today: vnDay(Date.now()),
       })
     : null
 

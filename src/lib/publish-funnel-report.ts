@@ -109,6 +109,9 @@ export const PUBLISH_OUTCOME_COPY: Record<string, string> = {
   job_discrimination: 'Hiring post set an age, gender, race, nationality or appearance requirement',
   job_candidate_fee: 'Hiring post mentioned a fee or deposit for candidates',
   job_adult_venue: 'Hiring post mentioned karaoke, massage, nightclub or hostess work',
+  // A hiring post's "Apply by" day (apply-by.ts, owner 2026-12-09).
+  apply_by_required: 'Hiring post sent no apply-by date (the post form requires one)',
+  apply_by_invalid: 'Hiring post’s apply-by date was not a day from tomorrow to 180 days ahead',
   // ⚠️ These four come from branches OUTSIDE publish-guard — resolve-seller.ts and the
   // enforcement gate in enforcement.ts. A reviewer's privacy challenge sent me to read every
   // remaining branch of the route, which is how they were found missing: they would have shown

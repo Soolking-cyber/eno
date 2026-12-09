@@ -70,6 +70,10 @@ export function publishSteps(i: {
   /** The FIRST problem with the provider's licence values (provider-licence.ts providerLicenceProblems), or null — what
    *  the `provider` step names and jumps to. */
   provider?: { field: 'providerLegalName' | 'providerLicenceNo'; reason: string } | null
+  /** Where the specifics step jumps while its condition is answered: the first unanswered field in Specifics when that is
+   *  not a facet — a hiring post's apply-by day ('applyBy', apply-by.ts), which the form shows first. Omitted = 'details'
+   *  (the first facet's anchor). */
+  detailsTarget?: string
   t: (vi: string, en: string) => string
 }): PublishStep[] {
   const { checks, t } = i
@@ -146,7 +150,7 @@ export function publishSteps(i: {
       ok: conditionOk && ok('details'),
       name: t('Thông số', 'Specifics'),
       todo: conditionOk ? specificsTodo : t('Chọn tình trạng', 'Pick the condition'),
-      target: conditionOk ? 'details' : 'condition',
+      target: conditionOk ? i.detailsTarget ?? 'details' : 'condition',
     })
   }
 

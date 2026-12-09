@@ -15,6 +15,7 @@ import { isJobTextBlockCode } from '@/lib/publish-guard'
 import { JOB_TEXT_REFUSAL } from '@/lib/job-listing'
 import { isListingGuardCode, LISTING_GUARD_REFUSAL } from '@/lib/listing-guard-copy'
 import { serializeListing } from '@/lib/serialize'
+import { nativeFormClient } from '@/lib/apply-by'
 import { getPriceBand } from '@/lib/price-stat'
 import { topSellerReviews, sameSellerListings } from '@/lib/seller-metrics'
 import { apiReviewsPayload } from '@/lib/service-deal'
@@ -127,7 +128,9 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     }
   }
 
-  const r = await updateListingCore(id, body)
+  // The wizard's edit must leave a hiring post with its "Apply by" day (apply-by.ts, owner 2026-12-09); the native apps' own
+  // edit screens send no attributes, and are treated as API clients all the same (POST /api/listings).
+  const r = await updateListingCore(id, body, { requireApplyBy: !nativeFormClient(req.headers.get('user-agent')) })
   // A move into a teacher's job-seeker post (taxonomy.ts TEACHER_SEEKING_POST, 2026-10-12) carries its bilingual sentence,
   // as POST /api/listings does; so do the two provider-licence refusals (with `detail` '<field>:<reason>' for an invalid
   // value), `listing_changed`, the 409 of an e-Visa / Legal & permits edit that raced an approval (owner, 2026-10-14), and

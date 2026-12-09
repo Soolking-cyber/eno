@@ -11,6 +11,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ListingEditData } from './post-wizard'
 import type { SerializedCategory } from '@/lib/types'
+import { vnDay } from '@/lib/apply-by'
 
 vi.setConfig({ testTimeout: 60_000 })
 
@@ -43,6 +44,8 @@ vi.mock('@/lib/analytics', () => ({ trackPostListing: () => {} }))
 vi.mock('@/lib/normalize-image', () => ({ compressImageFile: async (f: File) => f }))
 
 const { PostWizard } = await import('./post-wizard')
+// A hiring post's "Apply by" day is required by the form (src/lib/apply-by.ts, owner 2026-12-09): a day inside its window.
+const APPLY_BY = vnDay(Date.now() + 30 * 86_400_000)
 
 const CATS = [
   { id: 'c-jobs', slug: 'jobs', name: 'Jobs', nameVi: 'Việc làm', icon: 'Briefcase', color: 'violet' },
@@ -52,7 +55,7 @@ const CATS = [
 const job: ListingEditData = {
   id: 'l1', title: 'English teacher, District 7', description: 'Teach adults in the evenings, 20 hours a week, at our centre.',
   price: 25_000_000, negotiable: false, urgent: false, categorySlug: 'jobs', subcategorySlug: 'teaching', listingType: 'job',
-  condition: null, brand: null, model: null, attributes: { jobtype: 'fulltime', experience: '1-3-years', workMode: 'on-site' },
+  condition: null, brand: null, model: null, attributes: { jobtype: 'fulltime', experience: '1-3-years', workMode: 'on-site', applyBy: APPLY_BY },
   year: null, mileageKm: null, engineL: null, engineCc: null, areaM2: null, salaryM: 25,
   district: 'Quận 7', city: 'Hồ Chí Minh', lat: null, lng: null, images: [], video: null,
 }

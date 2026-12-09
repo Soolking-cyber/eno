@@ -875,6 +875,7 @@ export const SPEC = {
               'REQUIRED for a listing in services/visa-legal (e-Visa) or services/legal-permits — picked, or inferred from the words (see `subcategorySlug`) — from any shop but eno’s own: without both, the create is refused with 422 `provider_licence_required`; with them, the listing is stored unpublished (`held`) until eno has checked them against the licence.',
               'Validated, never cut: a value that cannot be accepted (a personal ID number, a phone number or other contact details, a disallowed word, a malformed number) is refused with 422 `provider_licence_invalid`, `error.detail` "<field>:<reason>".',
               'Shown publicly on the listing page. Dropped everywhere else.',
+              'A job (`listingType` "job") may send `applyBy`: the last day to apply, "YYYY-MM-DD" in Vietnam time, from tomorrow to 180 days ahead — printed on the page as "Apply by", and the job’s closing date in its Google Jobs markup. Optional here; a value that is not a real day in that window is refused with 422 `apply_by_invalid`, `error.detail` "<first day>..<last day>".',
             ].join(' '),
           },
           negotiable: { type: 'boolean' },
@@ -935,6 +936,7 @@ export const SPEC = {
               '⚠️ EXCEPT A MULTI-SELECT FACET (`amenities` on rentals/apartment-rental): its stored picks are replaced only when this object NAMES the key — an array or comma list of option values, `[]` or `""` clearing them — and left as they are when it does not. Values are validated against the facet of the subcategory the listing will be in; a move to a subcategory without the facet, or a switch to `listingType: "wanted"`, drops the picks.',
               '⛔ On an e-Visa or Legal & permits listing (services/visa-legal, services/legal-permits) `providerLegalName` (≤160) and `providerLicenceNo` (≤60) are read too, uncut and validated as on create (422 `provider_licence_invalid`, `error.detail` "<field>:<reason>"), and shown publicly. Attributes sent WITHOUT both keys on such a listing — from any shop but eno’s own — are refused with 422 `provider_licence_required`, since a replace would otherwise drop them.',
               'A change of either value, or a move into or between the two aisles, unpublishes the listing until eno has checked them again (`held`); an edit of a listing that was never approved keeps it unpublished. An approved listing whose values and aisle stay the same stays live.',
+              'A job’s `applyBy` follows `ListingInput.attributes` (422 `apply_by_invalid` outside the window), except that the day the listing already stores may be sent back unchanged. Attributes sent without it remove it, as any replace does.',
             ].join(' '),
           },
           negotiable: { type: 'boolean', description: 'Coerced to a boolean. ⚠️ Forced to `false` for the `services` category and for a job whatever you send. Setting it false also ends an in-progress "urgent" run, because urgency promises price flexibility — except on a job, which is never negotiable and whose urgent-hiring run it leaves alone.' },
@@ -1395,7 +1397,7 @@ export const SPEC = {
             // `provider_licence_required` / `provider_licence_invalid` (2026-10-14): e-Visa / Legal & permits — see ListingInput.attributes.
             // The four `job_*` codes (2026-10-18): a hiring post's text failed the job-text screen (job-listing.ts
             // jobTextProblem), on both editions. ⚠️ The description names no rule's words: this spec is served on eno.vn.
-            ['invalid_input', 'unknown_category', 'category_not_postable', 'teacher_profile_instead', 'provider_licence_required', 'provider_licence_invalid', 'job_residence_wording', 'job_discrimination', 'job_candidate_fee', 'job_adult_venue', 'no_phone_in_listing', 'photo_required', 'photos_min', 'banned_words', 'contact_in_text', 'contact_in_name', 'location_required', 'price_required', 'price_placeholder', 'not_a_listing', 'listing_check_limit'],
+            ['invalid_input', 'unknown_category', 'category_not_postable', 'teacher_profile_instead', 'provider_licence_required', 'provider_licence_invalid', 'job_residence_wording', 'job_discrimination', 'job_candidate_fee', 'job_adult_venue', 'apply_by_invalid', 'no_phone_in_listing', 'photo_required', 'photos_min', 'banned_words', 'contact_in_text', 'contact_in_name', 'location_required', 'price_required', 'price_placeholder', 'not_a_listing', 'listing_check_limit'],
           ),
         },
       },
@@ -1434,7 +1436,7 @@ export const SPEC = {
           ),
           '422': fail(
             'Validation or a publish gate refused the edit. ⚠️ This status collapses several core-level 400s: the route maps everything that is not 404 or 409 onto 422. `provider_licence_invalid` carries `error.detail` "<field>:<reason>", and the `job_*` codes (a hiring post\'s text) "<field>:<words>" — the field and the words to take out or reword.',
-            ['title_too_short', 'invalid_price', 'no_phone_in_listing', 'photo_required', 'photos_min', 'banned_words', 'contact_in_text', 'contact_in_name', 'location_required', 'price_required', 'price_placeholder', 'not_a_listing', 'listing_check_limit', 'teacher_profile_instead', 'provider_licence_required', 'provider_licence_invalid', 'job_residence_wording', 'job_discrimination', 'job_candidate_fee', 'job_adult_venue', 'account_restricted', 'duplicate_listing', 'identity_unverified', 'identity_pending', 'identity_expired', 'identity_suspended'],
+            ['title_too_short', 'invalid_price', 'no_phone_in_listing', 'photo_required', 'photos_min', 'banned_words', 'contact_in_text', 'contact_in_name', 'location_required', 'price_required', 'price_placeholder', 'not_a_listing', 'listing_check_limit', 'teacher_profile_instead', 'provider_licence_required', 'provider_licence_invalid', 'job_residence_wording', 'job_discrimination', 'job_candidate_fee', 'job_adult_venue', 'apply_by_invalid', 'account_restricted', 'duplicate_listing', 'identity_unverified', 'identity_pending', 'identity_expired', 'identity_suspended'],
           ),
         },
       },

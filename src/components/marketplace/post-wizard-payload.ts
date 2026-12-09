@@ -1,5 +1,6 @@
 import type { FacetDef, RangeMeta } from '@/lib/taxonomy'
 import { isMultiFacetKey, multiFacetPicks } from '@/lib/multi-facet'
+import { APPLY_BY_KEY } from '@/lib/apply-by'
 
 /**
  * The `attributes` a post-wizard submit sends. Pure, so the rule below is tested rather than re-derived.
@@ -8,12 +9,15 @@ import { isMultiFacetKey, multiFacetPicks } from '@/lib/multi-facet'
  * EMPTY: the server replaces a multi facet's stored picks only when the body NAMES it (multi-facet.ts sellerFacetTokens —
  * an API client that never mentions amenities must not wipe them), so a seller who un-picks the last chip has to say
  * "none" rather than say nothing. A multi value the shelf does not ask (left from another shelf) is not sent at all.
+ * ⛔ A JOB'S "APPLY BY" DAY (apply-by.ts, owner 2026-12-09) GOES WITH A HIRING POST ONLY (`hiring`): flipped to "Looking for
+ * work", or out of Jobs, the form stops asking for it, and a day the seller can no longer see must not travel with the post.
  */
 export function attributesPayload(
   attrs: Record<string, string>,
   facets: readonly Pick<FacetDef, 'key' | 'multi' | 'options'>[],
+  opts: { hiring?: boolean } = {},
 ): Record<string, string | string[]> {
-  const out: Record<string, string | string[]> = Object.fromEntries(Object.entries(attrs).filter(([k, v]) => v && !isMultiFacetKey(k)))
+  const out: Record<string, string | string[]> = Object.fromEntries(Object.entries(attrs).filter(([k, v]) => v && !isMultiFacetKey(k) && (k !== APPLY_BY_KEY || opts.hiring)))
   for (const f of facets) if (f.multi) out[f.key] = multiFacetPicks(f, attrs[f.key])
   return out
 }

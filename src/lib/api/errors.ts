@@ -450,6 +450,9 @@ export type NicheApiErrorCode =
   | 'job_discrimination' // an age, gender, race, nationality or appearance requirement
   | 'job_candidate_fee' // a fee or deposit for candidates (an honest "no training fee" passes)
   | 'job_adult_venue' // karaoke, massage, nightclub or hostess work
+  // A hiring post's "Apply by" day (src/lib/apply-by.ts, owner 2026-12-09); `detail` is the window "<min>..<max>".
+  | 'apply_by_required' // none, on the post wizard's routes (POST /api/listings, PATCH /api/listings/[id])
+  | 'apply_by_invalid' // not a real day from tomorrow to 180 days ahead in Vietnam, on any path
   // POST /api/cron/job-posts — the teacher job-DM post door (src/lib/teachers/job-dms/ingest.ts), cron-only
   | 'too_many_posts' // more posts in one delivery than INGEST_LIMITS.posts (413)
   | 'key_in_two_sources' // one externalKey under two sources in one delivery (400)
@@ -993,6 +996,8 @@ const ALL = [
   'job_discrimination',
   'job_candidate_fee',
   'job_adult_venue',
+  'apply_by_required',
+  'apply_by_invalid',
   'too_many_posts',
   'key_in_two_sources',
   'licence_check_required',

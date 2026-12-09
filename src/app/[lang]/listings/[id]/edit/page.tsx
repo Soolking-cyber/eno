@@ -55,6 +55,8 @@ export default async function EditListingPage({ params }: Props) {
         verificationMethod: true,
         // An imported row's source (publish-guard isOnePhotoImport): the server holds some to one photo on edit — so does the form.
         externalId: true,
+        // A LINKED job (the job importer's, affiliateUrl): its apply-by day is the job board's, never asked (apply-by.ts).
+        affiliateUrl: true,
         category: { select: { slug: true } },
       },
     }),
@@ -140,6 +142,7 @@ export default async function EditListingPage({ params }: Props) {
     licence,
     photoRefused,
     onePhotoImport: isOnePhotoImport(listing.externalId),
+    linked: listing.affiliateUrl != null,
   }
 
   return (

@@ -30,21 +30,30 @@ beforeEach(() => {
 
 describe('schemaFeedItem', () => {
   it("is the page's own JSON-LD (listingJsonLd, the PDP's inputs) plus its url", () => {
-    const item = schemaFeedItem(row(), null, 'https://eno.vn')
+    const item = schemaFeedItem(row(), null, 'https://eno.vn', '2026-12-09')
     const page = listingJsonLd({
       id: 'l1', url: 'https://eno.vn/listings/l1', title: 'Sofa', description: '**Good** sofa', images: ['https://cdn.example/x.jpg'],
       price: 1_500_000, currency: 'VND', priceUnit: 'VND', listingType: 'sell', categorySlug: 'furniture', categoryName: 'Furniture',
       subcategorySlug: null, condition: 'used', status: 'active', sellerId: 's1', sellerName: 'Lan', sellerHasOwner: true,
       sellerIsBusiness: false, sellerOfficialPartner: false, imported: false, isBooking: false, brandName: null,
-      areaM2: null, attributes: null, district: 'Quận 1', city: 'Hồ Chí Minh', postedAt: '2026-11-01T00:00:00.000Z',
+      areaM2: null, attributes: null, district: 'Quận 1', city: 'Hồ Chí Minh', postedAt: '2026-11-01T00:00:00.000Z', today: '2026-12-09',
     })
     expect(item).toEqual({ ...page, url: 'https://eno.vn/listings/l1' })
     expect(item).toMatchObject({ '@context': 'https://schema.org', '@type': 'Product', offers: { price: 1_500_000, priceCurrency: 'VND' } })
   })
 
-  it('publishes nothing where the page publishes nothing (a job, a wanted post)', () => {
+  it('publishes nothing where the page publishes nothing (a private person\'s job, a wanted post)', () => {
     expect(schemaFeedItem(row({ listingType: 'job' }), null, 'https://eno.vn')).toBeNull()
     expect(schemaFeedItem(row({ listingType: 'wanted' }), null, 'https://eno.vn')).toBeNull()
+  })
+
+  it('an employer\'s job carries its apply-by day as the page does, and is no line once the day has passed (2026-12-09)', () => {
+    const job = (applyBy: string) => row({
+      listingType: 'job', priceUnit: 'VND/month', subcategorySlug: 'teaching', attributes: JSON.stringify({ jobtype: 'fulltime', workMode: 'on-site', applyBy }),
+      category: { slug: 'jobs', name: 'Jobs' }, seller: { name: 'La Mia Casa', ownerId: 'u1', officialPartner: false, owner: { accountType: 'business' } },
+    })
+    expect(schemaFeedItem(job('2026-12-31'), null, 'https://eno.vn', '2026-12-09')).toMatchObject({ '@type': 'JobPosting', validThrough: '2026-12-31T23:59:59+07:00' })
+    expect(schemaFeedItem(job('2026-12-08'), null, 'https://eno.vn', '2026-12-09')).toBeNull()
   })
 
   it('a rental is the RealEstateListing the page states; malformed images are none, not a throw', () => {

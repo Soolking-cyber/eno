@@ -44,6 +44,10 @@ export function publishBlockedApiMessage(code: PublishBlockCode, detail?: string
     case 'job_candidate_fee':
     case 'job_adult_venue':
       return JOB_TEXT_REFUSAL[code].en
+    // A hiring post's "Apply by" day (apply-by.ts, owner 2026-12-09): `detail` is the window "<min>..<max>".
+    case 'apply_by_required':
+    case 'apply_by_invalid':
+      return applyByApiMessage(code, detail)
     // The listing photo check (2026-11-15): `detail` names each refused image as '<rule>:<url>'.
     case 'photo_not_allowed': return 'Some images are flyers or show a phone number or other contact details (see detail) — remove them, then post again.'
     // The listing guard (listing-guard.ts, owner 2026-11-22): a real price, an offer rather than an advert.
@@ -57,4 +61,15 @@ export function publishBlockedApiMessage(code: PublishBlockCode, detail?: string
       return unhandled
     }
   }
+}
+
+/**
+ * The two apply-by refusals in a partner's words. Only a wizard route ever REQUIRES the day; an API client meets
+ * `apply_by_invalid` alone, for a day it did send. `detail` "<min>..<max>" is the window on the day of the refusal.
+ */
+function applyByApiMessage(code: 'apply_by_required' | 'apply_by_invalid', detail?: string): string {
+  const window = detail && /^\d{4}-\d{2}-\d{2}\.\.\d{4}-\d{2}-\d{2}$/.test(detail) ? ` (${detail.replace('..', ' to ')})` : ''
+  return code === 'apply_by_required'
+    ? `A job needs attributes.applyBy: the last day to apply, YYYY-MM-DD in Vietnam time, from tomorrow to 180 days ahead${window}.`
+    : `attributes.applyBy must be a real day written YYYY-MM-DD, from tomorrow to 180 days ahead in Vietnam time${window}; leave it out if the job has no closing date.`
 }

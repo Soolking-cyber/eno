@@ -57,6 +57,9 @@ export type PublishBlockCode = 'identity_unverified' | 'identity_pending' | 'ide
   // The listing guard (src/lib/listing-guard.ts, owner 2026-11-22): a priced intent under 1.000 đ, an advert instead of an offer,
   // a placeholder price.
   | 'price_required' | 'not_a_listing' | 'price_placeholder' | 'listing_check_limit'
+  // A hiring post's "Apply by" day (src/lib/apply-by.ts, owner 2026-12-09): none on the wizard's routes, which require it, or
+  // one that is not a real day from tomorrow to 180 days ahead in Vietnam, on any path; `detail` is the window "<min>..<max>".
+  | 'apply_by_required' | 'apply_by_invalid'
 
 // ⚠️ THE JOB-TEXT CODES (teacher visibility plan §3a item 6, approved in the plan 2026-10-18 — owner: "go with recommended";
 // they ship with the "Hiring? Post your job ad" prompt) — job-listing.ts jobTextProblem, run on every HIRING post (Jobs,

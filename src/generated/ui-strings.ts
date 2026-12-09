@@ -2920,6 +2920,7 @@ export const UI_STRINGS: string[] = [
   "Physical",
   "Pick a Ho Chi Minh City district and the kind of home, enter the rent you were asked, and see how it compares with what similar homes on eno.vn ask.",
   "Pick a category",
+  "Pick a date from tomorrow to 180 days ahead",
   "Pick a location for your job — candidates need to know where the work is.",
   "Pick a location for your listing — buyers need to know where the item is.",
   "Pick a look for your avatar.",

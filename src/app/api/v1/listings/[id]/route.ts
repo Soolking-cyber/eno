@@ -56,6 +56,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       // The job-text screen's refusal of a hiring post's edit (job-listing.ts jobTextProblem, 2026-10-18), in its rule's words.
       : isJobTextBlockCode(res.error) ? JOB_TEXT_REFUSAL[res.error].en
       : res.error === 'photo_not_allowed' ? publishBlockedApiMessage(res.error, res.detail)
+      // A hiring post's apply-by day that is not a real day in the window (apply-by.ts, 2026-12-09); `detail` the window.
+      : res.error === 'apply_by_invalid' || res.error === 'apply_by_required' ? publishBlockedApiMessage(res.error, res.detail)
       : res.error
     // `detail` ('<field>:<reason>' on provider_licence_invalid; '<field>:<snippet>' on a job-text refusal; '<rule>:<url> …' on
     // photo_not_allowed) rides in the error

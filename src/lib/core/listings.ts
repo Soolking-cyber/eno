@@ -48,6 +48,7 @@ import { assertSellerMayPublish, sellerPublishDecision, type SellerPublishDecisi
 import { assertListingGuard } from '@/lib/listing-guard'
 import { assertPublishable, assertCleanTexts, assertCleanContactName, assertEnoughAngles, isOnePhotoImport, PublishBlockedError, type IdentityBlockCode, type JobTextBlockCode, type PublishBlockCode } from '@/lib/publish-guard'
 import { isHiringPost, jobTextDetail, jobTextProblem, type JobTextField } from '@/lib/job-listing'
+import { applyByDetail, applyByOf, applyByProblem, storedApplyBy } from '@/lib/apply-by'
 import { findDuplicateListing } from '@/lib/duplicate-guard'
 import { moderateListingById } from '@/lib/ai-moderation'
 import { indexAndCheckProvenance } from '@/lib/image-provenance'
@@ -731,8 +732,10 @@ export type ListingUpdateErrorCode =
 export async function updateListingCore(
   listingId: string,
   body: Record<string, unknown>,
-  /** `photoRefusal: false` — a sync row: a refused photo is stripped by the pass, never fails the row (listing-photo-refusal.ts). */
-  opts: { photoRefusal?: boolean } = {},
+  /** `photoRefusal: false` — a sync row: a refused photo is stripped by the pass, never fails the row (listing-photo-refusal.ts).
+   *  `requireApplyBy` — the post wizard's route (PATCH /api/listings/[id]): a hiring post's save must carry its "Apply by" day
+   *  (apply-by.ts, owner 2026-12-09); every other caller leaves it unset. */
+  opts: { photoRefusal?: boolean; requireApplyBy?: boolean } = {},
 ): Promise<{ ok: true; held?: true; unpublished?: true } | { ok: false; code: number; error: ListingUpdateErrorCode; detail?: string }> {
   const current = await db.listing.findUnique({
     where: { id: listingId },
@@ -1322,6 +1325,24 @@ export async function updateListingCore(
     }))
     if (p) return { ok: false, code: 400, error: p.code, detail: jobTextDetail(p) }
   }
+  /**
+   * ⛔ …AND ITS "APPLY BY" DAY (owner, 2026-12-09 — apply-by.ts), on what this save leaves the row with. `attributes` is a
+   * replace, so a save that sends them states the day (or its absence); a save that does not leaves the stored day alone
+   * and is judged only when it MOVES a row into the job intent on the wizard's route, where the stored day must already be
+   * good. On the wizard's route (`requireApplyBy`) the day is required and always in the window — so an older job with none
+   * gets one before the wizard can save it; elsewhere it is optional, and the day the row already stores may come back
+   * unchanged (an API read-modify-write) without being judged again. A LINKED job keeps the importer's date: never judged.
+   */
+  if (isHiringPost(current.category.slug, nextType) && current.affiliateUrl == null) {
+    const required = opts.requireApplyBy === true
+    const sent = body.attributes !== undefined
+    if (sent || (required && !isHiringPost(current.category.slug, current.listingType))) {
+      const now = Date.now()
+      const stored = storedApplyBy(current.attributes)
+      const p = applyByProblem(sent ? applyByOf(body.attributes) : stored, now, { required, ...(required ? {} : { stored }) })
+      if (p) return { ok: false, code: 400, error: p, detail: applyByDetail(now) }
+    }
+  }
 
   // Rebuild the folded search blob from the new values (fall back to current).
   const newTitle = (data.title as string) ?? current.title
@@ -1606,6 +1627,11 @@ export async function createListingCore(input: {
    * (owner, 2026-11-06: "at least 2 proper translations vietnamese english"), the feed importer's layout. Screened like the rest, and one photo is enough.
    */
   imported?: { titleVi: string | null; descriptionVi: string | null }
+  /**
+   * ⛔ THE POST WIZARD'S ROUTE (POST /api/listings, owner 2026-12-09): a hiring post must carry its "Apply by" day
+   * (apply-by.ts). Every other caller leaves it unset, and a day it does send is still held to the window.
+   */
+  requireApplyBy?: boolean
 }): Promise<{ id: string; verified: boolean; held?: true }> {
   const { seller, guestCreate, category, title, price, body, headers } = input
   const categorySlug = category.slug
@@ -1752,6 +1778,15 @@ export async function createListingCore(input: {
   // since the guess comes from the poster's own words ("ESL teacher"). The route adds the bilingual refusal; the wizard
   // holds Publish on the pair and shows the way in, so this is the backstop for every other caller.
   if (isTeacherSeekingPost(categorySlug, listingType, subcategorySlug)) throw new PublishBlockedError('teacher_profile_instead')
+  // ⛔ A HIRING POST'S "APPLY BY" DAY (owner, 2026-12-09 — apply-by.ts): Google Jobs takes a first-party job's closing date
+  // from it (listing-jsonld.ts validThrough). Required on the wizard's route; on every other path optional, but a day that
+  // is sent must be a real one from tomorrow to 180 days ahead in Vietnam — refused, never cut or guessed, `detail` the
+  // window. Read off the BODY, so a non-string value is refused as malformed rather than dropped by sanitizeAttributes.
+  if (isHiringPost(categorySlug, listingType)) {
+    const now = Date.now()
+    const p = applyByProblem(applyByOf(body.attributes), now, { required: input.requireApplyBy === true })
+    if (p) throw new PublishBlockedError(p, applyByDetail(now))
+  }
   // ⛔ A photo two reads refused (listing-photo-refusal.ts). Not for a Facebook import: the pass strips it there.
   if (!input.imported) await assertNoRefusedPhotos(images, { category: categorySlug, subcategory: subcategorySlug, sellerId: seller.id })
   // Currency + price unit — ₫ for EVERY listing, unit follows the intent (monthly for

@@ -1,6 +1,7 @@
 import { priceUnitSuffix, UNIT_CODES } from '@/lib/price-unit'
 import { isMonthlyRent } from '@/lib/rent-index'
 import { plainSnippet } from '@/lib/strip-md'
+import { isIsoDay, validThroughOf } from '@/lib/apply-by'
 
 /**
  * THE LISTING PAGE'S STRUCTURED DATA — one pure function from a listing's fields to the one JSON-LD
@@ -20,8 +21,9 @@ import { plainSnippet } from '@/lib/strip-md'
  *
  * ⚠️ PURE, AND THAT IS WHY IT IS HERE AND NOT IN THE PAGE. No Prisma, no clock, no environment and no
  * edition strings, so both editions build it and a unit test covers every kind
- * (listing-jsonld.test.ts). The page passes plain fields; it stays the one place that decides
- * whether the listing is indexable at all.
+ * (listing-jsonld.test.ts). The page passes plain fields — the day of the render among them (`today`),
+ * so even the one date it compares is a value — and stays the one place that decides whether the
+ * listing is indexable at all.
  *
  * WHAT EACH KIND PUBLISHES:
  *   rentals   → RealEstateListing, whose `mainEntity` is the Apartment, House, Room or Place, with a
@@ -86,6 +88,8 @@ export type ListingLdInput = {
   city: string | null
   /** When the listing appeared on eno, as the page's "Posted" line prints it (`listedAt`), ISO. */
   postedAt: string
+  /** The Vietnamese calendar day this page is rendered on, YYYY-MM-DD (apply-by.ts vnDay) — what a job's apply-by is read against. */
+  today: string
 }
 
 export type ListingLdKind = 'rental' | 'goods' | 'service' | 'job'
@@ -359,13 +363,20 @@ function serviceLd(l: ListingLdInput): Record<string, unknown> {
  *   · a job that is not `active` (Google's policy: a filled or closed job must not stay marked up);
  *   · a private person's post (a tutor wanted by a parent): `hiringOrganization` is an Organization in Google's guide,
  *     and a person published as one is a false statement. Organisation = the seller rule `sellerNode` uses.
+ *   · a job whose "Apply by" day has passed in Vietnam (below): Google's policy again — an expired job is not marked up.
  * WHAT IT STATES, all of it already on the page: the title, the seller's text, the posting date, the employer (the
  * storefront's name), the employment type the form records (`jobtype`; the Internship shelf is INTERN), the place
- * (district, city, Vietnam), TELECOMMUTE beside it for a remote job with applicants in Vietnam (below), and the salary when the price
- * has a period.
- * ⛔ NO validThrough (a direct post stores no closing date, and a guessed one is a claim), NO directApply (applying means
- * signing in to chat, not a one-step form), NO salary for a price of 0, a unit with no period, or a row whose page
- * prints the seller's salary words (`salaryText`) instead of the figure.
+ * (district, city, Vietnam), TELECOMMUTE beside it for a remote job with applicants in Vietnam (below), the salary when the price
+ * has a period, and `validThrough` when the job states its apply-by day (below).
+ * ⛔ validThrough IS THE EMPLOYER'S OWN "APPLY BY" DAY (owner, 2026-12-09 — Search Console's Job Postings report: "Missing field
+ * validThrough"), as the page prints it: the end of that day in Vietnam, `<day>T23:59:59+07:00` (apply-by.ts validThroughOf).
+ * Until then a direct post stored no closing date, and a guessed one would have been a claim, so the markup carried none
+ * (2026-12-06); since 2026-12-09 the post form asks for the day (required from tomorrow to 180 days ahead), so the date is
+ * the employer's statement, not ours. A job posted before that, or by an API client that sends none, still carries no
+ * validThrough. ⚠️ THE PAGE IS ISR-CACHED FOR UP TO 30 DAYS: a page rendered before the day keeps its JobPosting after it,
+ * but with that validThrough, which is how Google reads a job as expired; the next render returns null.
+ * ⛔ NO directApply (applying means signing in to chat, not a one-step form), NO salary for a price of 0, a unit with no
+ * period, or a row whose page prints the seller's salary words (`salaryText`) instead of the figure.
  */
 const EMPLOYMENT_TYPE: ReadonlyMap<string, string> = new Map([
   ['fulltime', 'FULL_TIME'],
@@ -387,6 +398,11 @@ function attrValues(attributes: Record<string, unknown> | null, key: string): st
 function jobLd(l: ListingLdInput): Record<string, unknown> | null {
   if (l.imported || l.status !== 'active') return null
   if (l.sellerHasOwner && !l.sellerIsBusiness && !l.sellerOfficialPartner) return null
+  // The apply-by day as the page prints it; a value that is not a real day states nothing. Past (before today in Vietnam —
+  // the day itself still takes applications) → no JobPosting at all.
+  const stated = l.attributes?.applyBy
+  const applyBy = isIsoDay(stated) ? stated : null
+  if (applyBy && applyBy < l.today) return null
   // Case-blind, as the page reads a value (facet-value.tsx): an API's 'Remote' is the same option.
   const types = attrValues(l.attributes, 'jobtype').map((t) => t.trim().toLowerCase()).filter(Boolean)
   const employmentType = [
@@ -441,6 +457,7 @@ function jobLd(l: ListingLdInput): Record<string, unknown> | null {
     } : {}),
     ...(remote ? { jobLocationType: 'TELECOMMUTE', applicantLocationRequirements: { '@type': 'Country', name: 'Vietnam' } } : {}),
     ...(salary ? { baseSalary: salary } : {}),
+    ...(applyBy ? { validThrough: validThroughOf(applyBy) } : {}),
   }
 }
 

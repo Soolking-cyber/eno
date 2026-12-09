@@ -3,6 +3,7 @@ import { MULTI_SEP } from '@/lib/multi-facet'
 import { CONDITION_CHOICES } from '@/lib/listing-condition'
 import { providerLicenceKeysFor } from '@/lib/provider-licence'
 import { UNLINKED_CATEGORIES } from '@/lib/retired-categories'
+import { APPLY_BY_KEY } from '@/lib/apply-by'
 
 /**
  * WHAT A CATEGORY CHANGE IN THE POST WIZARD THROWS AWAY — pure, so it can be tested without
@@ -85,6 +86,8 @@ export function subcategoryChangeReset<R>(
   const asked = (k: string, v: string) =>
     freeText.includes(k) ||
     licenceKeys.includes(k) ||
+    // A hiring post's apply-by day (apply-by.ts) is asked on every Jobs shelf: a move between them keeps it.
+    (k === APPLY_BY_KEY && cur.categorySlug === 'jobs') ||
     facets.some((f) => f.key === k && f.kind !== 'range' && (f.options.length === 0 || offered(f, v)))
   const attrs = Object.fromEntries(Object.entries(cur.attrs).filter(([k, v]) => asked(k, v)))
   const ranges = Object.fromEntries(Object.entries(cur.ranges).filter(([k]) => facets.some((f) => f.key === k && f.kind === 'range'))) as Record<string, R>

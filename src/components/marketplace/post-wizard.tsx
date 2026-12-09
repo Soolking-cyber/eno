@@ -39,7 +39,8 @@ import { trackPostListing } from '@/lib/analytics'
 import { identityBlockAction, identityBlockMessage, IDENTITY_VERIFY_PATH } from '@/lib/identity-block-copy'
 import { isNativeShell } from '@/lib/native-browser'
 import { AreaFilter, findUnit, type Geo, type Nearby } from './area-filter'
-import { takesOffers, postableSubcategoriesFor, isPostableSubcategory, isPostableCategory, isTeacherSeekingPost, isLicenceCheckSlot, servicePriceBasisOf, servicePriceBasisApplies, servicePriceBasisOfUnit, typesFor, askableFacetsFor, rangeFacetsFor, categoryHasBrand, isRequiredFacet, LISTING_TYPES, paysSalary, salaryPriceFor, rentalPeriodOf, rentalPeriodOfUnit, suggestSubcategory, subcategoryMatchesText, detailRowLabel } from '@/lib/taxonomy'
+import { takesOffers, postableSubcategoriesFor, isPostableSubcategory, isPostableCategory, isTeacherSeekingPost, isLicenceCheckSlot, servicePriceBasisOf, servicePriceBasisApplies, servicePriceBasisOfUnit, typesFor, askableFacetsFor, rangeFacetsFor, categoryHasBrand, isRequiredFacet, LISTING_TYPES, paysSalary, salaryPriceFor, rentalPeriodOf, rentalPeriodOfUnit, suggestSubcategory, subcategoryMatchesText, detailRowLabel, JOB_TEXT_ATTRIBUTES } from '@/lib/taxonomy'
+import { APPLY_BY_KEY, applyByProblem, applyByWindow, isIsoDay } from '@/lib/apply-by'
 import { CONDITION_CHOICES } from '@/lib/listing-condition'
 import { IS_MARKETPLACE } from '@/lib/edition'
 import { localizedHref } from '@/lib/lang-pinned'
@@ -156,6 +157,9 @@ export type ListingEditData = {
   photoRefused?: { url: string; rule: PhotoRefusal }[]
   /** An import the server holds to ONE photo on edit (publish-guard isOnePhotoImport): the form asks for no more. */
   onePhotoImport?: boolean
+  /** A LINKED listing (an import carrying `affiliateUrl` — the job importer's): a job's apply-by day is the board's, so the
+   *  form neither asks for it nor judges it, as the server never does (core/listings.ts updateListingCore). */
+  linked?: boolean
 }
 
 /** The attributes without the provider's two licence keys (provider-licence.ts) — what an AI fill or a draft from before
@@ -328,6 +332,9 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
         // (the subcategory change's one rule), and the licence keys never from the AI — only the seller's typing writes those.
         const keepAisle = isLicenceCheckSlot(snap.categorySlug, snap.subcategorySlug) && d.categorySlug === snap.categorySlug
         const aiAttrs: Record<string, string> = d.attributes && typeof d.attributes === 'object' ? withoutProviderKeys(d.attributes) : {}
+        // …nor a hiring post's apply-by day (apply-by.ts): no photo says when applications close, so the seller's own day stays
+        // through a fill that keeps the post in Jobs.
+        const keptApplyBy: Record<string, string> = d.categorySlug === 'jobs' && snap.attrs[APPLY_BY_KEY] ? { [APPLY_BY_KEY]: snap.attrs[APPLY_BY_KEY] } : {}
         const next = {
           ...snap,
           categorySlug: d.categorySlug as string,
@@ -338,7 +345,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
                 ...subcategoryChangeReset({ categorySlug: snap.categorySlug, attrs: aiAttrs, ranges: {}, condition: '', brand: '', model: '' }, snap.subcategorySlug, { brandShown: false }).attrs,
                 ...Object.fromEntries(PROVIDER_LICENCE_KEYS.filter((k) => snap.attrs[k]).map((k) => [k, snap.attrs[k]])),
               }
-              : aiAttrs,
+              : { ...aiAttrs, ...keptApplyBy },
           ranges: rentalSub ? snap.ranges : {},
           // Editing, autofill never switches the listing type: the type chips are the seller's (a photo must not quietly
           // turn a sale into a wanted ad), and the sale/rent switch is create-only.
@@ -460,6 +467,12 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   const [subcategorySlug, setSubcategorySlug] = useState(edit?.subcategorySlug ?? '')
   const [listingType, setListingType] = useState(edit?.listingType ?? 'sell')
   const [attrs, setAttrs] = useState<Record<string, string>>(() => initAttrsFromEdit(edit))
+  // The clock a job's apply-by window is read from (apply-by.ts), taken once after mount: the server render and the
+  // hydrating client must not disagree across midnight in Saigon, and render stays pure. Until then a well-formed day passes
+  // (applyByOk) and the date field carries no min/max. A form left open past midnight is a day behind — the server's check,
+  // the same window, is the backstop.
+  const [applyByNow, setApplyByNow] = useState<number | null>(null)
+  useEffect(() => { setApplyByNow(Date.now()) }, [])
   // Precise numeric specs (range facets: year/mileage/engine) → keyed by facet key.
   const [ranges, setRanges] = useState<Record<string, number | null>>(() => initRangesFromEdit(edit))
   const [title, setTitle] = useState(edit?.title ?? '')
@@ -988,6 +1001,21 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   // two dozen chips ahead of "Bathrooms" would bury the short questions under the long one. The sort is stable.
   const facetRank = (f: (typeof attrFacets)[number]) => (isRequiredFacet(f) ? 0 : f.multi ? 2 : 1)
   const orderedFacets = [...attrFacets].filter((f) => f !== salaryFacet).sort((a, b) => facetRank(a) - facetRank(b))
+  /**
+   * ⛔ A HIRING POST'S "APPLY BY" DAY (owner, 2026-12-09 — apply-by.ts): Google Jobs needs a first-party job's closing date
+   * (Search Console: "Missing field validThrough"), so the form REQUIRES it on a hiring post — never on "Looking for work".
+   * From tomorrow to 180 days ahead in Vietnam, no prefill, and the same on an edit: an older job with none gets one before
+   * it can be saved. Stored as `attributes.applyBy`, the key the job importer writes and the listing page prints as
+   * "Apply by" (taxonomy.ts JOB_TEXT_ATTRIBUTES — the label here too). It sits in Specifics, first, and counts as one of
+   * its answers: the checklist's "Fill in the specifics: Apply by" and its jump (publishSteps `detailsTarget`).
+   */
+  // A linked job's day is the job board's (`edit.linked`): kept as stored, never asked or judged — the server's own exemption.
+  const hiringPost = salaryPaid && categorySlug === 'jobs'
+  const applyByAsked = hiringPost && !edit?.linked
+  const applyByValue = attrs[APPLY_BY_KEY] ?? ''
+  const applyByRange = applyByNow === null ? null : applyByWindow(applyByNow)
+  const applyByOk = !applyByAsked || (applyByNow === null ? isIsoDay(applyByValue) : applyByProblem(applyByValue, applyByNow, { required: true }) === null)
+  const applyByLabel = tr(JOB_TEXT_ATTRIBUTES[APPLY_BY_KEY].label, JOB_TEXT_ATTRIBUTES[APPLY_BY_KEY].labelVi)
 
   // Sale-vs-rent quick switch for rentable items (Vehicles/Property ↔ Rentals). AI
   // defaults rentable items to a sale category; one tap flips the WHOLE category to
@@ -1169,8 +1197,9 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     // that is how services/visa-legal can carry e-visa product chips without stopping an
     // ordinary work-permit or tax listing from publishing. Same predicate below in the
     // red-flagging and on the field itself, so the checklist and the errors agree.
-    ...(attrFacets.some(isRequiredFacet)
-      ? [{ key: 'details', ok: attrFacets.filter(isRequiredFacet).every((f) => !!attrs[f.key]), label: t('Điền thông số', 'Fill in the specifics') }]
+    // A hiring post's apply-by day is one of the specifics (applyByAsked).
+    ...(attrFacets.some(isRequiredFacet) || applyByAsked
+      ? [{ key: 'details', ok: attrFacets.filter(isRequiredFacet).every((f) => !!attrs[f.key]) && applyByOk, label: t('Điền thông số', 'Fill in the specifics') }]
       : []),
     // A job has no price to set — its pay is the optional salary (see salaryPaid).
     ...(salaryPaid ? [] : [{ key: 'price', ok: price.trim().length > 0, label: t('Nhập giá', 'Set a price') }]),
@@ -1195,7 +1224,9 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     checks,
     photos: photos.length,
     minPhotos,
-    missingFacetLabels: attrFacets.filter((f) => isRequiredFacet(f) && !attrs[f.key]).map((f) => tr(f.label, f.labelVi)),
+    // The apply-by day first, as the form shows it.
+    missingFacetLabels: [...(applyByOk ? [] : [applyByLabel]), ...attrFacets.filter((f) => isRequiredFacet(f) && !attrs[f.key]).map((f) => tr(f.label, f.labelVi))],
+    detailsTarget: applyByOk ? undefined : APPLY_BY_KEY,
     showContact: !authLoading && !isGuest && meLoaded,
     contactMissing: { name: contactName.trim().length < 2, phone: !phoneOk },
     provider: providerProblems[0] ?? null,
@@ -1252,6 +1283,8 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     // attempt like every other required field, not silently.
     condition: attempted && hasCondition && !condition,
     details: attempted && attrFacets.some((f) => isRequiredFacet(f) && !attrs[f.key]),
+    // A hiring post's apply-by day: on leaving the field or a failed attempt, like the title.
+    applyBy: (touched[APPLY_BY_KEY] || attempted) && !applyByOk,
     location: attempted && !hasLocation,
     // Name and phone are TWO fields. One shared `contact` flag lit both of them red when
     // only one was wrong — and pointed the screen reader at the wrong one.
@@ -1270,6 +1303,9 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     ? (description.trim().length === 0 ? t('Hãy viết mô tả — ít nhất 20 ký tự', 'Add a description — at least 20 characters') : t('Mô tả cần tối thiểu 20 ký tự', 'Description needs at least 20 characters'))
     : undefined
   const priceErr = err.price ? t('Hãy nhập giá', 'Set a price') : undefined
+  // ⚠️ "180" IS apply-by.ts APPLY_BY_MAX_DAYS, written out: gen-ui-strings harvests only literal t() pairs. Also the server's
+  // refusal's words (apply_by_required / apply_by_invalid, below).
+  const applyByErrText = t('Chọn một ngày từ ngày mai đến 180 ngày tới', 'Pick a date from tomorrow to 180 days ahead')
   // The client check and the server's code say the same thing — and on a job, candidates write in.
   const contactInTextMsg = salaryPaid
     ? t('Không ghi số điện thoại, email, link hay địa chỉ nhà trong tin — ứng viên sẽ nhắn tin cho bạn trong ứng dụng. Hãy bỏ ra để đăng.', 'Do not put a phone number, email, link or street address in your job post — candidates message you in the app. Remove it to post.')
@@ -1397,6 +1433,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     // The keyword-guess case: the subcategory the server read is not on screen, so the jump goes to the category section.
     if (code === 'teacher_profile_instead') return teacherSeeking ? 'teacher' : 'category'
     if (code === 'phone_taken') return 'contactPhone'
+    if (code === 'apply_by_required' || code === 'apply_by_invalid') return APPLY_BY_KEY
     // The provider's values (licence aisles, 2026-10-14): the field the server named, else the first the form finds at
     // fault. With no aisle on screen the server read one from the words (licenceGuess's case, should the two guesses ever
     // differ) — the jump goes to the subcategory chips, where the seller picks it and the fields appear.
@@ -1624,7 +1661,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
         listingType,
         // Answered facets — and each multi-select one (apartment amenities) as its list of picks, sent even when empty:
         // the server replaces it only when named (post-wizard-payload.ts attributesPayload).
-        attributes: attributesPayload(attrs, attrFacets),
+        attributes: attributesPayload(attrs, attrFacets, { hiring: hiringPost }),
         // Precise numeric specs → dedicated columns (year/mileageKm/engineL/salaryM). A spec cleared on
         // an edit is sent as null, and a JOB'S SALARY is sent on every edit — the rules and why are in
         // post-wizard-payload.ts.
@@ -1865,6 +1902,10 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
           // route's `message` (licence-check-copy.ts LISTING_CHANGED_COPY), so the web and the native apps say one thing.
           : msg === 'listing_changed'
           ? t('Tin này đã thay đổi trong lúc bạn chỉnh sửa — hãy tải lại rồi thử lại.', 'This listing changed while you were editing it — reload it and try again.')
+          // A hiring post's apply-by day (apply-by.ts): the form checks the same window first, so these arrive only from a
+          // form left open across midnight or a stale tab; the jump goes to the field (fieldFor).
+          : msg === 'apply_by_required' || msg === 'apply_by_invalid'
+          ? applyByErrText
           : t('Không gửi được, vui lòng thử lại.', 'Could not submit — please try again.'),
       )
       // ⚠️ THE REJECTION HAS TO BE FELT, NOT JUST PRINTED — this is the FIRST call site
@@ -2484,8 +2525,31 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
           </Section>
 
           {/* Specifics (condition + attributes) */}
-          {categorySlug && (hasCondition || attrFacets.length > 0) && (
+          {categorySlug && (hasCondition || attrFacets.length > 0 || applyByAsked) && (
             <Section title={t('Thông số', 'Specifics')} mark={sectionMark('specifics')}>
+              {/* A hiring post's apply-by day (applyByAsked), first: required, and the one specific that is a date. A native date
+                  input inside ui/input — Base UI ships no date picker (its own precedent: trip-cards.tsx, verify-client.tsx). The
+                  id is on the CONTROL, so the checklist's jump focuses it (scrollToField). */}
+              {applyByAsked && (
+                <Field label={applyByLabel} error={err.applyBy ? applyByErrText : undefined}>
+                  <FieldControl
+                    id={`pw-${APPLY_BY_KEY}`}
+                    render={
+                      <Input
+                        id={`pw-${APPLY_BY_KEY}`}
+                        type="date"
+                        value={applyByValue}
+                        min={applyByRange?.min}
+                        max={applyByRange?.max}
+                        onChange={(e) => setAttrs((prev) => ({ ...prev, [APPLY_BY_KEY]: e.target.value }))}
+                        onBlur={() => touch(APPLY_BY_KEY)}
+                        aria-required
+                        className={cn('max-w-56', err.applyBy && FIELD_INVALID)}
+                      />
+                    }
+                  />
+                </Field>
+              )}
               {hasCondition && (
                 <Field group id="pw-condition" label={t('Tình trạng', 'Condition')} error={err.condition ? t('Hãy chọn tình trạng', 'Pick the condition') : undefined}>
                   {/* The three words (owner, 2026-11-17); browse files like_new under "New / Like new". */}

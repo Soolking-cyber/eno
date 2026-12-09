@@ -12,6 +12,7 @@ import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ListingEditData } from './post-wizard'
 import type { SerializedCategory } from '@/lib/types'
+import { vnDay } from '@/lib/apply-by'
 
 const h = vi.hoisted(() => ({
   router: { push: () => {}, prefetch: () => {}, replace: () => {}, refresh: () => {}, back: () => {} },
@@ -38,6 +39,8 @@ vi.mock('./square-crop-dialog', () => ({ SquareCropDialog: () => null }))
 vi.mock('@/lib/analytics', () => ({ trackPostListing: () => {} }))
 
 const { PostWizard } = await import('./post-wizard')
+// A hiring post's "Apply by" day is required by the form (src/lib/apply-by.ts, owner 2026-12-09): a day inside its window.
+const APPLY_BY = vnDay(Date.now() + 30 * 86_400_000)
 
 const CATS = [
   { id: 'c-jobs', slug: 'jobs', name: 'Jobs', nameVi: 'Việc làm', icon: 'Briefcase', color: 'violet' },
@@ -148,7 +151,7 @@ describe('?resume=publish after a successful publish', () => {
     // A complete job post (no photos required), restored from the draft the guest typed.
     localStorage.setItem('eno-listing-draft', JSON.stringify({
       savedAt: Date.now(), draftId: 'd1', photoCount: 0, categorySlug: 'jobs', subcategorySlug: 'teaching', listingType: 'job',
-      attrs: { jobtype: 'fulltime', experience: '1-3-years', workMode: 'on-site' }, ranges: {},
+      attrs: { jobtype: 'fulltime', experience: '1-3-years', workMode: 'on-site', applyBy: APPLY_BY }, ranges: {},
       title: 'English teacher, full-time', description: 'Teach adults in the evenings, 20 hours a week.',
       price: '', negotiable: false, urgent: false, condition: '', brand: '', model: '',
       province: { code: 79, name: 'Hồ Chí Minh' }, ward: null, nearby: null,
@@ -189,7 +192,7 @@ describe('a refused save', () => {
   const EDIT: ListingEditData = {
     id: 'l1', title: 'English teacher, full-time', description: 'Teach adults in the evenings, 20 hours a week.',
     price: 45_000_000, negotiable: false, urgent: false, categorySlug: 'jobs', subcategorySlug: 'teaching', listingType: 'job',
-    condition: null, brand: null, model: null, attributes: { jobtype: 'fulltime', experience: '1-3-years', workMode: 'on-site' }, year: null, mileageKm: null, engineL: null, engineCc: null,
+    condition: null, brand: null, model: null, attributes: { jobtype: 'fulltime', experience: '1-3-years', workMode: 'on-site', applyBy: APPLY_BY }, year: null, mileageKm: null, engineL: null, engineCc: null,
     areaM2: null, salaryM: 45, district: 'Bình Thạnh', city: 'Hồ Chí Minh', lat: null, lng: null, images: [], video: null,
   }
   function refuseSave(code: string) {

@@ -22,6 +22,7 @@ import { inferDistrictFromQuery } from '@/lib/district-query'
 import { resolveSellerForPost } from './resolve-seller'
 import { publishOutcome, recordPublishOutcome } from '@/lib/publish-funnel'
 import { cutText } from '@/lib/feed-text'
+import { nativeFormClient } from '@/lib/apply-by'
 
 export const dynamic = 'force-dynamic'
 
@@ -236,7 +237,9 @@ async function createListing(req: NextRequest) {
     // signed-out poster, and it is the only caller that may set it. A signed-in poster always lands on
     // a storefront they own (resolveSellerForPost), so `!meId` and an ownerless storefront coincide
     // here — the flag just says which of the two the identity gate is actually keyed on.
-    const result = await createListingCore({ seller, guestCreate: !meId, category, title, price, body, headers: req.headers })
+    // ⛔ THE WIZARD'S ROUTE REQUIRES A HIRING POST'S "APPLY BY" DAY (owner, 2026-12-09 — apply-by.ts) — but not from the
+    // native apps' own post forms, which post here and ask no day yet: they keep posting jobs, as the API clients do.
+    const result = await createListingCore({ seller, guestCreate: !meId, category, title, price, body, headers: req.headers, requireApplyBy: !nativeFormClient(req.headers.get('user-agent')) })
     return NextResponse.json(result, { status: 201 })
   } catch (e) {
     // Restricted account / no photo / banned / contact-in-text / duplicate → a clear,

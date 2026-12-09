@@ -42,6 +42,7 @@ function input(over: Partial<ListingLdInput> = {}): ListingLdInput {
     district: null,
     city: 'Ho Chi Minh City',
     postedAt: '2026-09-24T03:00:00.000Z',
+    today: '2026-12-09',
     ...over,
   }
 }
@@ -489,8 +490,48 @@ describe('an employer\'s own job → JobPosting (2026-12-06)', () => {
     expect(ld(job({ attributes: { jobtype: 'fulltime', salaryText: '20–30 million / month' } }))).not.toHaveProperty('baseSalary')
   })
 
-  it('no closing date, no one-step apply, and never a Product or an Offer', () => {
+  it('no one-step apply, and never a Product or an Offer; no closing date when the job states none', () => {
     const n = ld(job())
     for (const k of ['validThrough', 'directApply', 'offers', 'brand', 'aggregateRating']) expect(n, k).not.toHaveProperty(k)
+  })
+})
+
+/**
+ * ⛔ THE EMPLOYER'S "APPLY BY" DAY IS THE JOB'S validThrough (owner, 2026-12-09 — Search Console: "Missing field validThrough").
+ * The end of that day in Vietnam; nothing for a value that is not a real day; and an expired job (its day before today in
+ * Vietnam) publishes no JobPosting at all, per Google's policy.
+ */
+describe('a job\'s apply-by day → validThrough (2026-12-09)', () => {
+  const withDay = (applyBy: unknown, over: Partial<ListingLdInput> = {}) => job({ attributes: { jobtype: 'fulltime', workMode: 'on-site', applyBy }, ...over })
+
+  it('states the end of the employer\'s day in Vietnam time', () => {
+    expect(ld(withDay('2026-12-31')).validThrough).toBe('2026-12-31T23:59:59+07:00')
+    // Everything else the job states stays as it was.
+    const { validThrough, ...rest } = ld(withDay('2026-12-31'))
+    expect(validThrough).toBeDefined()
+    expect(rest).toEqual(ld(job()))
+  })
+
+  it('the day itself still takes applications: a job on its last day keeps its markup', () => {
+    expect(ld(withDay('2026-12-09', { today: '2026-12-09' })).validThrough).toBe('2026-12-09T23:59:59+07:00')
+  })
+
+  it('⛔ a day already past in Vietnam publishes no JobPosting at all', () => {
+    expect(listingJsonLd(withDay('2026-12-08', { today: '2026-12-09' }))).toBeNull()
+    expect(listingJsonLd(withDay('2025-01-31', { today: '2026-12-09' }))).toBeNull()
+    // The same row read the day before is still open.
+    expect(ld(withDay('2026-12-08', { today: '2026-12-08' }))['@type']).toBe('JobPosting')
+  })
+
+  it('a value that is not a real day states no closing date and closes nothing', () => {
+    for (const bad of ['2026-02-31', '31/12/2026', '2026-12-31T10:00', '', 20261231, ['2026-12-31'], null]) {
+      const n = ld(withDay(bad))
+      expect(n['@type'], String(bad)).toBe('JobPosting')
+      expect(n, String(bad)).not.toHaveProperty('validThrough')
+    }
+  })
+
+  it('a linked job publishes nothing whatever its day (its page is the board\'s posting)', () => {
+    expect(listingJsonLd(withDay('2026-12-31', { imported: true, sellerHasOwner: false }))).toBeNull()
   })
 })

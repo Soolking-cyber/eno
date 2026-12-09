@@ -178,7 +178,8 @@ export function toBoardJob(r: BoardRow, now: number): BoardJob | null {
   if (hasVisaWord([r.title, employer].filter(Boolean).join(' '))) return null
   const applyBy = typeof a.applyBy === 'string' && ISO_DAY.test(a.applyBy) ? a.applyBy : null
   // ⚠️ THE IMPORTER'S CUTOFF IS FOR THE IMPORTER'S ROWS: `--expire` reads only the job boards' storefronts, and a
-  // direct post has no apply-by at all — it stays until its poster takes it down. A date it does carry still closes it.
+  // direct post's apply-by (asked by the post form since 2026-12-09 — apply-by.ts) closes it the day after; an older one with
+  // none stays until its poster takes it down.
   if (linked ? isExpiredJob(r.attributes, now) : applyBy !== null && applyBy < vnToday(now)) return null
 
   // ⚠️ THE CHIPS' OWN LOOKUP FIRST (job-cities.ts), so a job sits in the same province here as on /c/jobs' "By city"
