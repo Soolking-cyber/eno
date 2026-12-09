@@ -288,7 +288,8 @@
    Pause button, a pause on hover and focus, and nothing under reduced motion (WCAG 2.2.2). The right padding equals the gap, so
    moving the twice-listed row by −50% lands exactly one copy on — no seam. */
 .ucp-marquee .ucp-logos { padding-right: clamp(2.5rem, 5vw, 4.5rem); animation: ucp-marquee 40s linear infinite; }
-.ucp-marquee:hover .ucp-logos, .ucp-marquee:focus-within .ucp-logos, .ucp-marquee[data-paused] .ucp-logos { animation-play-state: paused; }
+/* Hover pauses only over the row itself, never over the button: Play must restart it while the pointer and focus are still there. */
+.ucp-marquee .ucp-logos:hover, .ucp-marquee[data-paused] .ucp-logos { animation-play-state: paused; }
 @keyframes ucp-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ── Scroll-linked motion (view timelines where supported; still elsewhere) ─────────────────── */

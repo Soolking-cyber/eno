@@ -43,11 +43,11 @@ export function Connect({ mcpUrl, ucpUrl, example }: { mcpUrl: string; ucpUrl: s
           <p><span className="text-background">{ENO}</span> <span className="ucp-terminal-dim">{tr('connected', 'đã kết nối')}</span></p>
           <dl className="mt-1 grid grid-cols-[4.5rem_10.5rem_1fr] gap-x-3 max-sm:grid-cols-[4.5rem_1fr]">
             {[
-              ['FIND', 'search_listings', tr('Live listings, priced in đồng', 'Tin đang bán, giá bằng đồng')],
-              ['READ', 'get_listing', tr('One listing, in full', 'Một tin, đầy đủ')],
-              ['ASK', 'contact_seller', tr('A message to the seller (sign-in)', 'Nhắn người bán (cần đăng nhập)')],
-              ['OFFER', 'make_offer', tr('A price offer (sign-in)', 'Trả giá (cần đăng nhập)')],
-              ['SELL', 'create_listing', tr('List a product (sign-in)', 'Đăng sản phẩm (cần đăng nhập)')],
+              [tr('FIND', 'TÌM'), 'search_listings', tr('Live listings, priced in đồng', 'Tin đang bán, giá bằng đồng')],
+              [tr('READ', 'XEM'), 'get_listing', tr('One listing, in full', 'Một tin, đầy đủ')],
+              [tr('ASK', 'HỎI'), 'contact_seller', tr('A message to the seller (sign-in)', 'Nhắn người bán (cần đăng nhập)')],
+              [tr('OFFER', 'TRẢ GIÁ'), 'make_offer', tr('A price offer (sign-in)', 'Trả giá (cần đăng nhập)')],
+              [tr('SELL', 'BÁN'), 'create_listing', tr('List a product (sign-in)', 'Đăng sản phẩm (cần đăng nhập)')],
             ].map(([verb, tool, what]) => (
               <div key={tool} className="contents">
                 <dt className="ucp-terminal-dim pl-2">{verb}</dt>

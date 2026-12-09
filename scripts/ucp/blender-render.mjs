@@ -154,12 +154,14 @@ async function capture() {
     await pg.waitForTimeout(1200)
   }
   try {
+    // A storefront that answers anything but 200 (renamed, removed) must never be photographed and published.
+    const open = async (pg) => { const r = await pg.goto(SCREEN_PAGE, { waitUntil: 'networkidle', timeout: 60000 }); if (!r || r.status() !== 200) throw new Error(`${SCREEN_PAGE} answered ${r?.status()}: no screen shot`) }
     const d = await b.newPage({ viewport: { width: 1440, height: 900 }, locale: 'en-US' })
-    await d.goto(SCREEN_PAGE, { waitUntil: 'networkidle', timeout: 60000 })
+    await open(d)
     await settle(d)
     await d.screenshot({ path: path.join(TEX, 'eno-desktop.png') })
     const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'en-US' })
-    await p.goto(SCREEN_PAGE, { waitUntil: 'networkidle', timeout: 60000 })
+    await open(p)
     await settle(p)
     await p.screenshot({ path: path.join(TEX, 'eno-mobile.png') })
   } finally {
