@@ -528,6 +528,24 @@ A2A-Version: 1.0
               page sent its partners to the other operator's inbox. */}
           Questions or need write access early? <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold text-accent-foreground hover:underline">{SUPPORT_EMAIL}</a>.
         </p>
+        {/* A tools directory's badge (owner 2026-12-09: "put this somewhere without visitors"): launched.tools lists eno.vn once
+            its badge links back from the site. Here, at the foot of the developer docs, rather than on a page a buyer reads. Their
+            markup in the design canon's tokens; a followed link, as their check asks. */}
+        <a
+          href="https://launched.tools/tools/eno"
+          target="_blank"
+          rel="noopener"
+          className="mt-6 inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-foreground hover:bg-tint"
+        >
+          <svg aria-hidden="true" width="13" height="13" viewBox="128 120 264 264" className="shrink-0">
+            <path d="M214 120 L392 120 L392 298 Z" fill="currentColor" />
+            <path d="M156 356 L322 190" stroke="currentColor" strokeWidth="78" fill="none" />
+          </svg>
+          <span className="flex flex-col leading-tight">
+            <span className="text-t-meta font-bold">Featured on launched.tools</span>
+            <span className="text-t-meta text-ink-4">Reviewed ✓</span>
+          </span>
+        </a>
       </main>
       <Footer />
     </div>
