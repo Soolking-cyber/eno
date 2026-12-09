@@ -1,113 +1,293 @@
 /*
- * ucp.eno.vn — "eno for business" (owner, 2026-12-09). The landing page's own display type, dark bands and motion, loaded on
- * that one route only. Every colour is an eno token (globals.css) or a color-mix of one; --brand-deeper does not flip per
- * theme, so the dark bands read the same in light and dark mode.
+ * ucp.eno.vn — "eno for business". Owner, 2026-12-09 (second round): "copy 1v1 the siml page … same layout, length, placements,
+ * adapted to our case … colors instead of green our blue … too many colors … no clear call to action … 1st page loudest text".
+ * So: siml.sh's structure (a ruled 1320px column, empty ruled bands between sections, big tight headings, one pressable
+ * 3D button colour) in eno's blue and Open Runde. ONE accent: --color-cta / --color-cta-dark. Everything else is ink, body grey,
+ * hairlines and white; the only red on the page is inside the 3D pictures (the flag, lanterns).
  *
  * ⚠️ DELIBERATE EXCEPTION TO THE TYPE CANON (docs/design-language.md §1, which caps headings at 30px / .h-display 40px): a
- * landing page's hero and section titles are its whole first impression (the model the owner pointed at, siml.sh, sets them
- * at ~64px). Scoped to `.ucp-*` classes on this route, so no app surface changes. Unlayered, so it outranks the utilities.
- * Motion: every animation stops under prefers-reduced-motion (the block at the end, besides globals.css's kill switch).
+ * landing page's hero and section titles are its whole first impression. Scoped to `.ucp-*` classes on this route, so no app
+ * surface changes. Unlayered, so it outranks the utilities. Weights stay 400/700 (the two Open Runde ships).
+ * Motion: entrances and the parallax are SCROLL-LINKED (the visitor drives them; nothing moves on its own for more than 5 s,
+ * WCAG 2.2.2), and all of it stops under prefers-reduced-motion (the block at the end, besides globals.css's kill switch).
  */
 
-.h-display.ucp-hero-title {
-  font-size: clamp(2.5rem, 1.35rem + 4.6vw, 4.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.038em;
+.ucp-page {
+  --u-max: 1320px;
+  --u-pad: 28px;
+  --u-gap: 80px;
+  --u-band: 64px;
+  --u-rule: color-mix(in oklab, var(--color-ink) 9%, transparent);
+  --u-rail: max(calc(var(--u-pad) / 2), calc((100% - var(--u-max)) / 2));
+  --u-ground: color-mix(in oklab, var(--color-brand-50) 55%, var(--color-background));
+  position: relative;
+  overflow-x: clip;
 }
-.ucp-h2 {
-  font-size: clamp(1.875rem, 1.2rem + 2.4vw, 3rem);
-  line-height: 1.08;
-  letter-spacing: -0.032em;
+@media (max-width: 760px) {
+  .ucp-page { --u-pad: 20px; --u-gap: 48px; --u-band: 36px; }
 }
-.ucp-lead {
-  font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
-  line-height: 1.55;
-}
-.ucp-figure {
-  font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-variant-numeric: tabular-nums;
-}
-
-/* The dark bands: brand-deeper under two soft brand glows and a faint grid that fades out at the edges. */
-.ucp-dark {
-  background-color: var(--color-brand-deeper);
-  color: var(--color-primary-foreground);
-}
-.ucp-glow {
-  background:
-    radial-gradient(55% 60% at 80% 42%, color-mix(in oklab, var(--color-brand) 55%, transparent), transparent 72%),
-    radial-gradient(45% 45% at 8% 0%, color-mix(in oklab, var(--color-brand-light) 22%, transparent), transparent 70%),
-    var(--color-brand-deeper);
-}
-.ucp-grid {
-  background-image:
-    linear-gradient(color-mix(in oklab, var(--color-primary-foreground) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--color-primary-foreground) 7%, transparent) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 62% 40%, #000 15%, transparent 78%);
-}
-/* Frosted glass on the dark bands: chips, the proof cards, the sticky header. */
-.ucp-glass {
-  background: color-mix(in oklab, var(--color-primary-foreground) 6%, transparent);
-  border: 1px solid color-mix(in oklab, var(--color-primary-foreground) 13%, transparent);
-  backdrop-filter: blur(14px);
-}
-.ucp-header {
-  background: color-mix(in oklab, var(--color-brand-deeper) 84%, transparent);
-  border-bottom: 1px solid color-mix(in oklab, var(--color-primary-foreground) 10%, transparent);
-  backdrop-filter: blur(16px) saturate(1.3);
-}
-.ucp-muted { color: color-mix(in oklab, var(--color-primary-foreground) 72%, transparent); }
-.ucp-faint { color: color-mix(in oklab, var(--color-primary-foreground) 52%, transparent); }
-/* The hero's highlighted words: brand-light running into white. */
-.ucp-shine {
-  background: linear-gradient(100deg, var(--color-brand-light) 0%, var(--color-primary-foreground) 55%, var(--color-brand-light) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* The hero picture rises into place once and settles. ⚠️ EVERY ANIMATION HERE ENDS WITHIN 5 s (WCAG 2.2.2 Pause, Stop, Hide:
-   motion that starts by itself and runs longer needs a pause control); no `infinite`. */
-.ucp-drift { animation: ucp-drift 4.8s ease-in-out 1; }
-@keyframes ucp-drift { 0% { transform: translate3d(0, 14px, 0); } 100% { transform: none; } }
-
-/* How it works: the line joining the three steps, with a light running along it. */
-.ucp-flow-line {
-  background: linear-gradient(90deg, transparent 0%, var(--color-brand) 50%, transparent 100%) 0 0 / 40% 100% no-repeat,
-    color-mix(in oklab, var(--color-brand) 18%, transparent);
-  animation: ucp-run 2.4s linear 2;
-}
-@keyframes ucp-run { from { background-position: -40% 0, 0 0; } to { background-position: 140% 0, 0 0; } }
-
-/* The map's city pulses. */
-.ucp-pulse::after {
+/* The two hairlines that frame the content column from the hero to the footer, as on siml. */
+.ucp-page::before {
   content: '';
   position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 2px solid var(--color-brand-light);
-  animation: ucp-pulse 2.2s ease-out 2;
+  z-index: 0;
+  inset-block: 0;
+  left: var(--u-rail);
+  right: var(--u-rail);
+  border-inline: 1px solid var(--u-rule);
+  pointer-events: none;
 }
-@keyframes ucp-pulse {
-  0% { transform: scale(0.5); opacity: 0.9; }
-  100% { transform: scale(2.2); opacity: 0; }
+/* A grid track sizes to its widest unbreakable child: a tab row that scrolls sideways must not widen its column past the
+   screen (it pushed the plaza off a phone's right edge). */
+.ucp-page .grid > * { min-width: 0; }
+.ucp-wrap { position: relative; max-width: var(--u-max); margin-inline: auto; padding-inline: var(--u-pad); }
+/* Each section opens with an empty ruled band. */
+.ucp-sec { position: relative; padding-top: calc(var(--u-gap) * 2 + var(--u-band)); scroll-margin-top: calc(-1 * (var(--u-gap) + var(--u-band))); }
+.ucp-sec::before {
+  content: '';
+  position: absolute;
+  top: var(--u-gap);
+  left: var(--u-rail);
+  right: var(--u-rail);
+  height: var(--u-band);
+  border-block: 1px solid var(--u-rule);
+  pointer-events: none;
+}
+.ucp-rule { border-color: var(--u-rule); }
+
+/* ── Type ─────────────────────────────────────────────────────────────────────────────────── */
+.h-display.ucp-h1 {
+  font-size: clamp(3rem, 1rem + 6.6vw, 6.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+/* Stacked Vietnamese marks (ệ, ữ) need the room a Latin line-height of 0.96 takes away. */
+.h-display.ucp-h1:lang(vi) { line-height: 1.08; letter-spacing: -0.035em; }
+.ucp-h2 {
+  font-size: clamp(2.25rem, 1.2rem + 3.2vw, 3.625rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.ucp-h2xl {
+  font-size: clamp(2.375rem, 1.1rem + 4vw, 4.125rem);
+  line-height: 1.02;
+  letter-spacing: -0.042em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.ucp-h2:lang(vi), .ucp-h2xl:lang(vi) { line-height: 1.12; letter-spacing: -0.03em; }
+.ucp-h3 { font-size: clamp(1.875rem, 1.1rem + 1.9vw, 2.75rem); line-height: 1.06; letter-spacing: -0.04em; font-weight: 700; text-wrap: balance; }
+.ucp-h3:lang(vi) { line-height: 1.14; letter-spacing: -0.025em; }
+.ucp-h4 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem); line-height: 1.12; letter-spacing: -0.03em; font-weight: 700; }
+.ucp-sub { font-size: clamp(1.1875rem, 0.95rem + 0.6vw, 1.5rem); line-height: 1.4; letter-spacing: -0.01em; }
+.ucp-lead { font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem); line-height: 1.6; }
+.ucp-figure { font-size: clamp(4rem, 2rem + 5vw, 6.5rem); line-height: 0.95; letter-spacing: -0.05em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ucp-mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+
+/* ── The one button colour: eno blue, pressable (a darker lip that flattens on press) ─────────── */
+.ucp-btn {
+  min-height: 3.375rem;
+  padding-inline: 1.625rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: inset 0 -4px 0 var(--color-cta-dark), 0 1px 2px color-mix(in oklab, var(--color-cta-dark) 25%, transparent);
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+.ucp-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.ucp-btn:active { transform: translateY(1px); box-shadow: inset 0 -1px 0 var(--color-cta-dark); }
+.ucp-btn-sm { min-height: 2.5rem; padding-inline: 1.125rem; font-size: 0.9375rem; border-radius: 0.625rem; box-shadow: inset 0 -3px 0 var(--color-cta-dark); }
+/* The quiet twin beside it: white, hairline, the same lip in grey. */
+.ucp-btn-light {
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-border), inset 0 -3px 0 color-mix(in oklab, var(--color-ink) 12%, transparent);
+}
+.ucp-btn-light:hover { filter: none; background: var(--color-card); }
+.ucp-btn-light:active { box-shadow: inset 0 0 0 1px var(--color-border), inset 0 -1px 0 color-mix(in oklab, var(--color-ink) 12%, transparent); }
+
+/* ── Header ─────────────────────────────────────────────────────────────────────────────── */
+.ucp-header {
+  background: color-mix(in oklab, var(--color-background) 82%, transparent);
+  border-bottom: 1px solid var(--u-rule);
+  backdrop-filter: blur(14px) saturate(1.4);
 }
 
-/* Entrance: content rises into place once, as it scrolls in (view timeline where supported; static elsewhere). */
+/* ── Hero: the loudest thing on the page ────────────────────────────────────────────────── */
+.ucp-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--u-ground); min-height: max(100svh, 46rem); }
+.ucp-hero-media { position: absolute; inset: auto 0 0 0; z-index: -2; }
+.ucp-hero-media picture, .ucp-hero-media img { display: block; width: 100%; height: auto; }
+.ucp-hero-layer { position: absolute; inset: 0; }
+/* Fades the top of the picture into the ground behind the headline, and its foot into the page. */
+.ucp-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--u-ground) 0%, color-mix(in oklab, var(--u-ground) 88%, transparent) 38%, transparent 58%, transparent 86%, var(--color-background) 100%);
+}
+
+/* The highlighted word is a real key: blue, a darker lip, and a pointer that comes in and presses it. */
+.ucp-press {
+  position: relative;
+  display: inline-block;
+  padding: 0.02em 0.16em 0.07em;
+  margin: 0 -0.02em;
+  border-radius: 0.2em;
+  color: var(--color-primary-foreground);
+  background: var(--color-cta);
+  box-shadow:
+    inset 0 0.012em 0 color-mix(in oklab, var(--color-primary-foreground) 18%, transparent),
+    inset 0 -0.07em 0 var(--color-cta-dark),
+    0 0.05em 0.14em color-mix(in oklab, var(--color-cta-dark) 30%, transparent);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ucp-press.down {
+  transform: translateY(0.045em);
+  box-shadow: inset 0 0.012em 0 color-mix(in oklab, var(--color-primary-foreground) 14%, transparent), inset 0 -0.02em 0 var(--color-cta-dark), 0 0.01em 0.04em color-mix(in oklab, var(--color-cta-dark) 20%, transparent);
+}
+.ucp-press-ring { position: absolute; inset: 0; border-radius: inherit; border: 0.035em solid var(--color-cta); opacity: 0; pointer-events: none; }
+.ucp-press.pop .ucp-press-ring { animation: ucp-ring 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.ucp-press-hand {
+  position: absolute;
+  z-index: 2;
+  left: 62%;
+  top: 62%;
+  width: 0.36em;
+  height: 0.36em;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0.02em 0.04em color-mix(in oklab, var(--color-ink) 35%, transparent));
+}
+.ucp-press-hand path { fill: var(--color-ink); stroke: var(--color-background); }
+.ucp-press.go .ucp-press-hand { animation: ucp-hand 2.2s cubic-bezier(0.3, 0.6, 0.2, 1) both; }
+@keyframes ucp-hand {
+  0% { opacity: 0; transform: translate(1.1em, 0.9em); }
+  18% { opacity: 1; }
+  45% { opacity: 1; transform: translate(0, 0); }
+  50% { transform: translate(0, 0) scale(0.86); }
+  58% { transform: translate(0, 0) scale(1); }
+  82% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(0.5em, 0.7em); }
+}
+@keyframes ucp-ring { from { opacity: 0.6; transform: scale(1); } to { opacity: 0; transform: scale(1.14, 1.45); } }
+
+/* ── Cards, panels, the dotted ground under 3D ──────────────────────────────────────────── */
+.ucp-card { background: var(--color-tint); border: 1px solid var(--u-rule); border-radius: 1.25rem; }
+.ucp-door { position: relative; overflow: hidden; transition: border-color 0.2s ease; }
+.ucp-door::after {
+  content: '';
+  position: absolute;
+  inset: auto -20% -60% 40%;
+  height: 120%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-cta) 12%, transparent), transparent);
+  pointer-events: none;
+}
+.ucp-door:hover { border-color: color-mix(in oklab, var(--color-ink) 18%, transparent); }
+.ucp-dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--color-ink) 16%, transparent) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 40%, transparent 85%);
+}
+.ucp-terminal { background: var(--color-ink); color: var(--color-background); border-radius: 1rem; box-shadow: 0 24px 48px -12px color-mix(in oklab, var(--color-ink) 35%, transparent); }
+.ucp-terminal-bar { border-bottom: 1px solid color-mix(in oklab, var(--color-background) 12%, transparent); }
+.ucp-terminal-dim { color: color-mix(in oklab, var(--color-background) 55%, transparent); }
+
+/* The tab rows under the plaza, the API block and the shop demo: cells split by hairlines, a blue line on the chosen one. */
+/* ui/tabs gives its list a fixed height; these lists wrap or carry taller cells, so they size to their content. */
+.ucp-page [data-slot='tabs-list'] { height: auto; }
+.ucp-tabrow { display: flex; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--u-rule); }
+.ucp-tabrow::-webkit-scrollbar { display: none; }
+.ucp-tab {
+  position: relative;
+  padding: 0.875rem 1rem;
+  color: var(--color-muted-foreground);
+  border-left: 1px solid var(--u-rule);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.ucp-tab:first-child { border-left: 0; }
+.ucp-tab:hover { color: var(--color-ink); }
+.ucp-tab[data-active] { color: var(--color-ink); }
+/* ui/tabs' own trigger look (rounded, padded, a line under it) is reset here: unlayered, so it outranks those utilities. */
+.ucp-tab { height: auto; border-radius: 0; border-top: 0; border-right: 0; border-bottom: 0; background: transparent; font-size: 0.9375rem; font-weight: 400; flex: 1 0 auto; justify-content: center; }
+.ucp-tab[data-active] { background: transparent; border-color: var(--u-rule); }
+.ucp-tab::after { content: ''; display: block; position: absolute; left: 0; right: 0; top: -1px; bottom: auto; height: 2px; opacity: 1; background: var(--color-cta); transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.ucp-tab[data-active]::after { transform: none; }
+/* A tab row that sits ABOVE its panel draws its line on the bottom edge. */
+.ucp-tabrow-top { border-top: 1px solid var(--u-rule); }
+.ucp-tabrow-top .ucp-tab::after { top: auto; bottom: -1px; }
+
+/* Pills (the carousel's aisles, the connect block's clients): hairline, white; the chosen one in ink, as on siml. */
+.ucp-pill {
+  height: auto;
+  flex: none;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  color: var(--color-body);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+.ucp-pill::after { display: none; }
+.ucp-pill:hover { color: var(--color-ink); border-color: color-mix(in oklab, var(--color-ink) 25%, transparent); }
+.ucp-pill[data-active] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-background); }
+.ucp-pill-chip[data-active] { background: var(--color-card); color: var(--color-ink); border-color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); }
+
+/* The carousel's neighbours peek in at both edges. */
+.ucp-peek { overflow: visible; }
+
+/* Chat lines and swapped pictures arrive once, when someone picks an aisle or a tool (0.45 s, never on a loop). */
+.ucp-msg, .ucp-swap { animation: ucp-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.ucp-msg-2 { animation-delay: 0.18s; }
+.ucp-msg-3 { animation-delay: 0.36s; }
+.ucp-msg-4 { animation-delay: 0.6s; }
+@keyframes ucp-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+/* ── The plaza: isometric tiles laid out from plaza.json; the chosen one lifts ─────────────── */
+.ucp-plaza { position: relative; width: 100%; }
+.ucp-tile {
+  position: absolute;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.45s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ucp-tile img { display: block; width: 100%; height: auto; pointer-events: none; }
+.ucp-tile[data-on] { transform: translateY(-4.5%); filter: drop-shadow(0 18px 22px color-mix(in oklab, var(--color-cta-dark) 22%, transparent)); }
+.ucp-tile-hit { position: absolute; pointer-events: auto; cursor: pointer; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.ucp-tile-glow { position: absolute; opacity: 0; transition: opacity 0.45s ease; pointer-events: none; }
+.ucp-tile-glow[data-on] { opacity: 1; }
+/* The shophouse's chat bubble drops onto it as the plaza scrolls in (scroll-linked; still where view timelines are missing). */
 @supports (animation-timeline: view()) {
-  .ucp-rise {
-    animation: ucp-rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 40%;
-  }
+  .ucp-drop { animation: ucp-drop linear both; animation-timeline: view(); animation-range: entry 30% cover 45%; }
 }
-@keyframes ucp-rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: none; }
+@keyframes ucp-drop { from { opacity: 0; transform: translateY(-22%); } to { opacity: 1; transform: none; } }
+
+/* ── Logos that slide as the page scrolls (driven by the scroll, never by a clock) ─────────── */
+.ucp-logos { display: flex; gap: clamp(2.5rem, 5vw, 4.5rem); width: max-content; }
+
+/* ── Scroll-linked motion (view timelines where supported; still elsewhere) ─────────────────── */
+@supports (animation-timeline: view()) {
+  .ucp-rise { animation: ucp-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  /* The hero's two layers drift apart as the visitor scrolls away: a gentle parallax, the back slower than the front. */
+  .ucp-par-back { animation: ucp-par-back linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  .ucp-par-front { animation: ucp-par-front linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  /* A 3D picture settles into place as it scrolls in: up, a touch of scale, no spin. */
+  .ucp-pop { animation: ucp-pop linear both; animation-timeline: view(); animation-range: entry 5% cover 40%; }
+  .ucp-slide { animation: ucp-slide linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
 }
+@keyframes ucp-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes ucp-par-back { from { transform: none; } to { transform: translateY(-6%) scale(0.98); } }
+@keyframes ucp-par-front { from { transform: none; } to { transform: translateY(-14%) scale(1.03); } }
+@keyframes ucp-pop { from { opacity: 0; transform: translateY(14%) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes ucp-slide { from { transform: translateX(6%); } to { transform: translateX(-46%); } }
 
 /* The app's phone tab bar and its spacer belong to eno.vn: on ucp.<base> every tab would leave for the apex and none could sign
    in (host-scoped cookies). Scoped by :has(.ucp-page), not only by this file loading on this route, so a CSS chunk that ever
@@ -116,5 +296,6 @@
 :root:has(.ucp-page) :is(.mobile-nav, .bottom-nav-spacer) { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ucp-drift, .ucp-flow-line, .ucp-pulse::after, .ucp-rise { animation: none !important; }
+  .ucp-rise, .ucp-par-back, .ucp-par-front, .ucp-pop, .ucp-slide, .ucp-drop, .ucp-msg, .ucp-swap, .ucp-press-hand, .ucp-press-ring { animation: none !important; }
+  .ucp-tile, .ucp-btn { transition: none; }
 }

@@ -1,0 +1,1 @@
+{"canvas": [640, 600], "tileCenter": [320.0, 408.4], "stepI": [231.2, 115.6], "stepJ": [231.2, -115.6], "note": "Every pz-* picture uses this canvas, untrimmed. Put tile (i, j) at tileCenter + i*stepI + j*stepJ (in px of the 640-wide canvas; scale with the rendered width). Paint back to front: larger (j - i) first. pz-shop-bubble shares pz-shop's position."}

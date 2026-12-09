@@ -1,98 +1,286 @@
 {
- "phone": {
-  "w": 307,
-  "h": 684,
+ "hero-front": {
+  "w": 2400,
+  "h": 1050,
   "widths": [
-   220,
-   440
+   1200,
+   2400
+  ],
+  "trim": false
+ },
+ "hero-back": {
+  "w": 2400,
+  "h": 1050,
+  "widths": [
+   1200,
+   2400
+  ],
+  "trim": false
+ },
+ "pz-shop": {
+  "w": 640,
+  "h": 600,
+  "widths": [
+   320,
+   640
+  ],
+  "trim": false
+ },
+ "pz-shop-bubble": {
+  "w": 640,
+  "h": 600,
+  "widths": [
+   320,
+   640
+  ],
+  "trim": false
+ },
+ "pz-tile-on": {
+  "w": 640,
+  "h": 600,
+  "widths": [
+   320,
+   640
+  ],
+  "trim": false
+ },
+ "pz-cafe": {
+  "w": 640,
+  "h": 600,
+  "widths": [
+   320,
+   640
+  ],
+  "trim": false
+ },
+ "pz-moto": {
+  "w": 640,
+  "h": 600,
+  "widths": [
+   320,
+   640
+  ],
+  "trim": false
+ },
+ "pz-phone": {
+  "w": 640,
+  "h": 600,
+  "widths": [
+   320,
+   640
+  ],
+  "trim": false
+ },
+ "pz-lantern": {
+  "w": 640,
+  "h": 600,
+  "widths": [
+   320,
+   640
+  ],
+  "trim": false
+ },
+ "pz-teach": {
+  "w": 640,
+  "h": 600,
+  "widths": [
+   320,
+   640
+  ],
+  "trim": false
+ },
+ "pz-home": {
+  "w": 640,
+  "h": 600,
+  "widths": [
+   320,
+   640
+  ],
+  "trim": false
+ },
+ "pz-van": {
+  "w": 640,
+  "h": 600,
+  "widths": [
+   320,
+   640
+  ],
+  "trim": false
+ },
+ "pz-rent": {
+  "w": 640,
+  "h": 600,
+  "widths": [
+   320,
+   640
+  ],
+  "trim": false
+ },
+ "price-pay": {
+  "w": 743,
+  "h": 410,
+  "widths": [
+   440,
+   880
   ]
  },
- "laptop": {
-  "w": 521,
-  "h": 566,
+ "price-steps": {
+  "w": 675,
+  "h": 509,
   "widths": [
-   220,
-   440
+   440,
+   880
   ]
  },
- "coffee": {
-  "w": 369,
-  "h": 520,
+ "price-yours": {
+  "w": 787,
+  "h": 666,
   "widths": [
-   220,
-   440
+   440,
+   880
   ]
  },
- "lantern": {
-  "w": 374,
-  "h": 518,
-  "widths": [
-   220,
-   440
-  ]
- },
- "scooter": {
-  "w": 461,
-  "h": 496,
-  "widths": [
-   220,
-   440
-  ]
- },
- "layer": {
-  "w": 1014,
-  "h": 1039,
+ "mission-shop": {
+  "w": 956,
+  "h": 989,
   "widths": [
    640,
    1280
   ]
  },
- "flow-shop": {
-  "w": 554,
-  "h": 722,
+ "mission-b1": {
+  "w": 520,
+  "h": 594,
   "widths": [
-   240,
-   480
+   200,
+   400
   ]
  },
- "flow-layer": {
-  "w": 821,
-  "h": 417,
+ "mission-b2": {
+  "w": 520,
+  "h": 594,
   "widths": [
-   240,
-   480
+   200,
+   400
   ]
  },
- "flow-agents": {
-  "w": 634,
-  "h": 396,
+ "mission-b3": {
+  "w": 520,
+  "h": 594,
   "widths": [
-   240,
-   480
+   200,
+   400
   ]
  },
- "qr": {
-  "w": 399,
-  "h": 693,
+ "hero-phone": {
+  "w": 1200,
+  "h": 1100,
   "widths": [
-   220,
-   440
+   600,
+   1200
+  ],
+  "trim": false
+ },
+ "api-search": {
+  "w": 793,
+  "h": 533,
+  "widths": [
+   480,
+   960
   ]
  },
- "truck": {
-  "w": 522,
-  "h": 451,
+ "api-listing": {
+  "w": 750,
+  "h": 507,
   "widths": [
-   220,
-   440
+   480,
+   960
   ]
  },
- "parcel": {
-  "w": 514,
-  "h": 449,
+ "api-contact": {
+  "w": 750,
+  "h": 582,
   "widths": [
-   220,
-   440
+   480,
+   960
   ]
+ },
+ "api-offer": {
+  "w": 706,
+  "h": 528,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "api-sell": {
+  "w": 786,
+  "h": 632,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "api-webhook": {
+  "w": 651,
+  "h": 407,
+  "widths": [
+   480,
+   960
+  ]
+ },
+ "buy-coffee": {
+  "w": 2000,
+  "h": 1000,
+  "widths": [
+   1040,
+   2080
+  ],
+  "trim": false
+ },
+ "buy-crafts": {
+  "w": 2000,
+  "h": 1000,
+  "widths": [
+   1040,
+   2080
+  ],
+  "trim": false
+ },
+ "buy-moto": {
+  "w": 2000,
+  "h": 1000,
+  "widths": [
+   1040,
+   2080
+  ],
+  "trim": false
+ },
+ "buy-phones": {
+  "w": 2000,
+  "h": 1000,
+  "widths": [
+   1040,
+   2080
+  ],
+  "trim": false
+ },
+ "buy-home": {
+  "w": 2000,
+  "h": 1000,
+  "widths": [
+   1040,
+   2080
+  ],
+  "trim": false
+ },
+ "buy-fashion": {
+  "w": 2000,
+  "h": 1000,
+  "widths": [
+   1040,
+   2080
+  ],
+  "trim": false
  }
 }

@@ -1,29 +1,34 @@
 import manifest from '../../../public/ucp/3d/manifest.json'
 
 /**
- * The page's 3D pictures: path traced once, offline (scripts/ucp/render-pt.mjs), shipped as AVIF + WebP at two widths. The
- * manifest carries each picture's trimmed size, so every <img> reserves its box (no layout shift) — the page never loads
- * a 3D library.
+ * The page's 3D pictures: modelled and rendered once, offline, in Blender (scripts/ucp/blender/, run by
+ * scripts/ucp/blender-render.mjs), shipped as AVIF + WebP at the widths the manifest lists. The manifest carries each picture's
+ * size, so every <img> reserves its box (no layout shift) — the page never loads a 3D library.
  */
 export type RenderName = keyof typeof manifest
 type Entry = { w: number; h: number; widths: number[] }
 
+// A 1×1 transparent GIF: the source a hidden picture resolves to.
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+
+const set = (name: string, m: Entry, ext: string) => m.widths.map((w) => `/ucp/3d/${name}-${w}.${ext} ${Math.min(w, m.w)}w`).join(', ')
+
 /**
  * A decorative render (alt=""): the words around it carry the meaning. `cssWidth` is the `sizes` value (a CSS width, or media
- * conditions). `fit` contains the picture in its box (a thumbnail) instead of filling the width.
- * ⚠️ LAZY UNLESS `priority`: an eager <img> inside display:none still downloads, so only the hero's picture, which shows at
- * every width, is eager. Not fetchPriority high: on a phone it sits under the form, and the heading is the LCP there.
+ * conditions). `fit` contains the picture in its box instead of filling the width.
+ * ⚠️ LAZY UNLESS `priority`: an eager <img> inside display:none still downloads. The hero's pictures are eager and each is
+ * hidden at one screen size, so `skip` names the media query where it is hidden: there the browser picks a 1×1 blank instead of
+ * fetching a picture it never shows (the desktop layers on a phone, the phone picture on a desktop).
  */
-export function Render({ name, cssWidth, className, priority = false, fit = false }: { name: RenderName; cssWidth: string; className?: string; priority?: boolean; fit?: boolean }) {
+export function Render({ name, cssWidth, className, imgClassName, priority = false, fit = false, skip }: { name: RenderName; cssWidth: string; className?: string; imgClassName?: string; priority?: boolean; fit?: boolean; skip?: string }) {
   const m = manifest[name] as Entry
-  const [small, large] = m.widths
-  const src = (w: number, ext: string) => `/ucp/3d/${name}-${w}.${ext}`
   return (
     <picture className={className}>
-      <source type="image/avif" srcSet={`${src(small, 'avif')} ${Math.min(small, m.w)}w, ${src(large, 'avif')} ${Math.min(large, m.w)}w`} sizes={cssWidth} />
+      {skip ? <source media={skip} srcSet={BLANK} /> : null}
+      <source type="image/avif" srcSet={set(name, m, 'avif')} sizes={cssWidth} />
       <img
-        src={src(small, 'webp')}
-        srcSet={`${src(small, 'webp')} ${Math.min(small, m.w)}w, ${src(large, 'webp')} ${Math.min(large, m.w)}w`}
+        src={`/ucp/3d/${name}-${m.widths[0]}.webp`}
+        srcSet={set(name, m, 'webp')}
         sizes={cssWidth}
         width={m.w}
         height={m.h}
@@ -31,10 +36,11 @@ export function Render({ name, cssWidth, className, priority = false, fit = fals
         draggable={false}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
-        className={fit ? 'block size-full object-contain select-none' : 'block h-auto w-full select-none'}
+        className={imgClassName ?? (fit ? 'block size-full object-contain select-none' : 'block h-auto w-full select-none')}
       />
     </picture>
   )
 }
 
 export const renderSize = (name: RenderName) => manifest[name] as Entry
+export const hasRender = (name: string): name is RenderName => name in manifest
