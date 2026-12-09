@@ -11,6 +11,7 @@ import { sweepDisputeWindows } from '@/lib/dispute'
 import { TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
 import { sendTeacherCheckIns } from '@/lib/teachers/check-in'
 import { sendDealRequestReminders } from '@/lib/deal-request-reminders'
+import { sendApplyByNotices } from '@/lib/apply-by-notice'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -36,9 +37,10 @@ const CONCURRENCY = 20   // bounded fan-out so we don't serialize hundreds of pu
 //   · unset CRON_SECRET, or a missing/malformed/wrong Bearer token → `{"error":"forbidden"}` 401
 //     (lowercase `forbidden`, status 401 — the mode reproduces that pairing deliberately)
 //   · success → `{"ok":true,"sellersWithStale":…,"skipped":…,"notified":…,"pushed":…,"trust":…,
-//     "responseRates":…,"reranked":…,"statRows":…,"disputeNudges":…,"teacherCheckIns":…,"dealRequestReminders":…}` 200 —
-//     "teacherCheckIns" added 2026-10-27 (the teachers' weekly check-in), "dealRequestReminders" 2026-12-08 (a buyer's
-//     "I bought this" left unanswered two days); the others keep their order.
+//     "responseRates":…,"reranked":…,"statRows":…,"disputeNudges":…,"teacherCheckIns":…,"dealRequestReminders":…,
+//     "applyByNotices":…}` 200 — "teacherCheckIns" added 2026-10-27 (the teachers' weekly check-in), "dealRequestReminders"
+//     2026-12-08 (a buyer's "I bought this" left unanswered two days), "applyByNotices" 2026-12-09 (a job whose "Apply by"
+//     day has passed, told once per day stated); the others keep their order.
 //
 // ⚠️ ONE ACCEPTED WIRE CHANGE, STATED AS A SHAPE: any unhandled throw in this handler now returns
 // `{"error":"internal_error"}` 500 instead of reaching Next's default 500 HTML page. This route
@@ -131,6 +133,10 @@ export const GET = route({ auth: 'cron' }, async () => {
   // A buyer's "I bought this" the seller left unanswered for two days: one bell row + push per request (2026-12-08).
   let dealRequestReminders = { reminded: 0, pushed: 0 }
   try { dealRequestReminders = await sendDealRequestReminders() } catch (e) { console.error('[cron] deal-request reminders', e) }
+  // A first-party job whose "Apply by" day has passed (off Google Jobs and the jobs board, still live here): one bell row to
+  // its employer, once per listing per day stated, ≤100 a run (src/lib/apply-by-notice.ts, owner 2026-12-09).
+  let applyByNotices = { notified: 0, due: 0 }
+  try { applyByNotices = await sendApplyByNotices() } catch (e) { console.error('[cron] apply-by notices', e) }
 
   // Trust maintenance v2: recompute-all-active. NO calendar drift (the old +1/day
   // recovery and inactivity dock are gone) — the daily pass re-evaluates the
@@ -160,5 +166,5 @@ export const GET = route({ auth: 'cron' }, async () => {
   let disputeNudges = 0
   try { disputeNudges = await sweepDisputeWindows() } catch (e) { console.error('[cron] dispute window sweep', e) }
 
-  return { ok: true, sellersWithStale: countByOwner.size, skipped: skippedRecent, notified, pushed, trust, responseRates, reranked, statRows, disputeNudges, teacherCheckIns, dealRequestReminders }
+  return { ok: true, sellersWithStale: countByOwner.size, skipped: skippedRecent, notified, pushed, trust, responseRates, reranked, statRows, disputeNudges, teacherCheckIns, dealRequestReminders, applyByNotices }
 })

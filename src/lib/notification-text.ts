@@ -9,7 +9,8 @@
  * is shown as written, title and body.
  *
  * Measured writers (2026-10-05, every `notification.create` under src/):
- *   system         eno's copy — admin macros, enforcement, photo-provenance and AI-moderation holds
+ *   system         eno's copy — admin macros, enforcement, photo-provenance and AI-moderation holds; a job's "Apply by"
+ *                  notice, which quotes the poster's own PUBLIC job title (src/lib/apply-by-notice.ts, 2026-12-09)
  *   dispute        eno's copy (src/lib/dispute.ts, admin/moderate)
  *   reminder       eno's copy (cron/daily-reminders)
  *   price_drop     eno's copy + the seller's PUBLIC listing title (src/lib/price-drop.ts)

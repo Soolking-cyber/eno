@@ -43,9 +43,10 @@ export const MARKETPLACE_ONLY_NOTIFICATION_TYPES = ['teacher_jobs', 'teacher_job
 
 /**
  * Rows no bell shows or deletes — a record kept with the account (the Trustpilot invite's "asked once",
- * src/lib/trustpilot-invite.ts). ⛔ Any future retention/prune job must keep them.
+ * src/lib/trustpilot-invite.ts; a job's "Apply by" notice's "told about this day", src/lib/apply-by-notice.ts).
+ * ⛔ Any future retention/prune job must keep them.
  */
-export const RECORD_ONLY_NOTIFICATION_TYPES = ['trustpilot_invited'] as const
+export const RECORD_ONLY_NOTIFICATION_TYPES = ['trustpilot_invited', 'job_apply_by_noticed'] as const
 
 /**
  * ⛔ ONE PREDICATE, USED BY EVERY QUERY THAT COUNTS OR LISTS NOTIFICATIONS. The list, the unread
