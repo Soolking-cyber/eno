@@ -27,7 +27,7 @@ export async function PATCH(req: NextRequest) {
   try { body = (await req.json()) as typeof body } catch { return NextResponse.json({ error: 'bad_body' }, { status: 400, headers: NO_STORE }) }
   const id = typeof body?.id === 'string' && body.id.length <= 64 ? body.id : null
   if (!id) return NextResponse.json({ error: 'no_id' }, { status: 400, headers: NO_STORE })
-  if (!isLeadStatus(body.status)) return NextResponse.json({ error: 'bad_status' }, { status: 400, headers: NO_STORE })
+  if (!isLeadStatus(body.status)) return NextResponse.json({ error: 'invalid_status' }, { status: 400, headers: NO_STORE })
   const r = await db.feedback.updateMany({ where: { id, kind: PARTNER_LEAD_KIND }, data: { status: body.status } })
   if (r.count === 0) return NextResponse.json({ error: 'not_found' }, { status: 404, headers: NO_STORE })
   return NextResponse.json({ ok: true, status: body.status }, { headers: NO_STORE })
