@@ -180,6 +180,21 @@ const BANNED_WORDS = [
   // fraud, documents, money
   'fake passport', 'fake id', 'counterfeit money', 'counterfeit currency', 'forged document',
   'stolen credit card', 'money laundering',
+  // ── FINANCIAL SERVICES (owner 2026-12-09: "financial services … we do not allow it"; /prohibited already bans lending,
+  // debt rollover, debt collection, currency exchange, remittance and investment schemes) ──────────────────────────────
+  // A "Global Project Financing … debt solutions" post went live on 9 Dec 2026: the list knew only "cho vay nóng" and
+  // "đáo hạn ngân hàng". ONLY PHRASES THAT ARE THE SERVICE ITSELF, each matching 0 of 9,612 live listings (read-only, 10 Dec).
+  // ⛔ NOT HERE (Opus gate 2026-12-10), because honest posts say them and the AI pass (ai-moderation.ts `finance`) reads context:
+  //   · a car or home for sale: bare 'loan' (50 live car rows: "bank loan support"), 'quick/instant loan' ("quick loan
+  //     approval"), 'loan offer(s)', 'apply for a loan', 'get a loan', 'vay vốn', 'cho vay vốn', 'hỗ trợ vay', 'trả góp';
+  //   · a bank or lender's job ad: 'personal/business loan(s)', 'loan company', 'vay tín chấp', 'cho vay tiền';
+  //   · an NGO or finance role, a business transfer: 'project funding', 'project financing';
+  //   · an office lease: 'bank guarantee'; a condotel's yield pledge: 'guaranteed returns';
+  //   · a hotel's amenity line or a teller's job ad: 'currency exchange service', 'đổi ngoại tệ', 'money transfer service',
+  //     'remittance service', 'dịch vụ chuyển tiền'.
+  'global financing', 'debt solution', 'debt solutions', 'debt consolidation', 'debt relief',
+  'private lender', 'money lender', 'loan lender', 'payday loan', 'sblc', 'standby letter of credit', 'forex signals', 'crypto investment',
+  'vay tien nhanh', 'vay tien online', 'dao han the tin dung', 'rut tien the tin dung',
   // prostitution
   'prostitute', 'prostitution', 'sex service',
   // covert surveillance / jammers
@@ -250,6 +265,8 @@ export const BANNED_ACCENTED: Readonly<Record<string, readonly string[]>> = {
   'ban hang da cap': ['bán hàng đa cấp'], 'quan phuc cong an': ['quân phục công an'], 'quan phuc quan doi': ['quân phục quân đội'],
   'may danh bac': ['máy đánh bạc'], 'sung ban ca': ['súng bắn cá'],
   'tinh dau vape': ['tinh dầu vape'], 'thuoc la the he moi': ['thuốc lá thế hệ mới'],
+  'vay tien nhanh': ['vay tiền nhanh'], 'vay tien online': ['vay tiền online'],
+  'dao han the tin dung': ['đáo hạn thẻ tín dụng'], 'rut tien the tin dung': ['rút tiền thẻ tín dụng'],
 }
 
 const COMBINING = /[̀-ͯ]/g

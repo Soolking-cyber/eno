@@ -37,6 +37,7 @@ const PROHIBITED_CATEGORIES = `
 - tobacco_vape: e-cigarettes, vapes, pods, e-liquid, heated tobacco, shisha (banned in VN since 1 Jan 2025)
 - medicine: prescription/Rx medicines, antibiotics, sedatives, weight-loss or sexual-enhancement drugs (no lawful peer-to-peer sale route)
 - fraud: counterfeit money, forged documents (fake IDs/passports/licenses/diplomas), stolen cards, red/VAT invoices, money-laundering or loan-sharking/debt-collection services
+- finance: a financial service offered as the listing itself — loans or credit of any kind (personal, business, project or "global" financing, private lenders, BG/SBLC, credit-card cash-out or debt rollover/đáo hạn), debt relief or "debt solutions", currency exchange, money transfer/remittance, and investment or trading schemes (forex/crypto signals, pooling money from the public for promised returns). NOT goods, a vehicle, a home or other property for sale or rent that mentions paying by instalments (trả góp, 0% by credit card), bank financing or a developer's rental-yield pledge; NOT a job advert at a bank or lender; NOT accounting, tax, insurance or company-registration services
 - data_sim: pre-activated/junk SIM cards, bulk personal-data / customer lists
 - surveillance: covert/spy cameras, hidden listening devices, GPS/signal jammers
 - counterfeit: fake branded goods (replica/AAA/1:1 designer items)

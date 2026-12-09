@@ -63,6 +63,26 @@ describe('findBannedWord — illegal content only', () => {
     }
   })
 
+  it('flags a financial service offered as the listing (owner 2026-12-09), never a car or home that mentions a bank loan', () => {
+    // The post that went live on 9 Dec 2026.
+    expect(findBannedWord('Your Trusted Partner in Global Project Financing! We offer you financial to help improve your business and offer debt solutions')).toBe('debt solutions')
+    expect(findBannedWord('Private lender: personal loans and business loans, fast')).toBe('private lender')
+    expect(findBannedWord('BG/SBLC monetization for your project')).toBe('sblc')
+    expect(findBannedWord('Vay tiền nhanh, giải ngân trong ngày')).toBe('vay tien nhanh')
+    expect(findBannedWord('Nhận đáo hạn thẻ tín dụng, rút tiền thẻ tín dụng phí thấp')).toBe('dao han the tin dung')
+    // A car or a flat for sale that mentions financing publishes (bare "loan" matched 50 live car rows).
+    expect(findBannedWord('Used Mitsubishi Xpander 2024, bank loan support up to 70%, fast loan approval')).toBeNull()
+    expect(findBannedWord('Căn hộ 2PN, hỗ trợ vay vốn ngân hàng 70%, trả góp 0%')).toBeNull()
+    expect(findBannedWord('Office for lease, deposit or bank guarantee accepted')).toBeNull()
+    expect(findBannedWord('Xpander 2024, quick loan approval, special loan offers from partner banks, apply for a loan online')).toBeNull()
+    expect(findBannedWord('Sales executive – personal loans, VPBank; hiring telesales for a loan company')).toBeNull()
+    expect(findBannedWord('Tuyển nhân viên tư vấn vay tín chấp, công ty tài chính cho vay tiền')).toBeNull()
+    expect(findBannedWord('Program officer: prepare project funding proposals; café transfer, no outstanding business loans')).toBeNull()
+    expect(findBannedWord('Condotel Nha Trang, guaranteed returns 10% a year')).toBeNull()
+    expect(findBannedWord('Serviced apartment: 24h front desk, laundry, currency exchange service; giặt ủi, đổi ngoại tệ')).toBeNull()
+    expect(findBannedWord('Teller – Western Union money transfer service; tuyển nhân viên dịch vụ chuyển tiền')).toBeNull()
+  })
+
   it('returns null for empty/nullish input', () => {
     expect(findBannedWord('')).toBeNull()
     expect(findBannedWord(null)).toBeNull()
