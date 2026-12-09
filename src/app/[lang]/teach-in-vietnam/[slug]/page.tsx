@@ -4,7 +4,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { SEARCH_TITLE } from '@/lib/teach-guides/search-titles'
 import { pageShare, withinResult } from '@/lib/site-identity'
 import { SeoArticle, type ArticleContent } from '@/components/marketplace/seo-article'
-import { TEACH_PROFILE_CTA, TeachDataLink, TeachKeyPoints, TeachNextStep, teachGuideSections } from '@/components/marketplace/teach-guide-body'
+import { GuideFigure, TEACH_PROFILE_CTA, TeachDataLink, TeachKeyPoints, TeachNextStep, teachGuideSections } from '@/components/marketplace/teach-guide-body'
 import { TEACHER_COST_INDEX_GUIDES, TEACHER_COST_INDEX_NAME, TEACHER_COST_INDEX_PATH } from '@/lib/teacher-cost-index'
 import { guideEntry, isLive, isLiveTeachHref, releasedGuides, TEACH_BASE, teachGuideDates, teachPath } from '@/lib/teach-guides/registry'
 import { teachGuideContent } from '@/lib/teach-guides/content'
@@ -125,6 +125,10 @@ export default async function TeachGuidePage({ params }: Props) {
     ledeRow: (
       <>
         <TeachKeyPoints g={guide} isLiveHref={isLiveHref} lang={folder ?? 'en'} words={words} />
+        {/* Its pictures (owner, 2026-12-09: "add them into queue so they will look nicer and easier to read"), drawn and approved in Reach
+            (app/api/_page-pictures.ts) and carried by scripts/carry-page-pictures.mjs: the hero here, as a library guide places it, the
+            figures after their sections. ⚠️ Not the share card or the JSON-LD image: those stay the guide's card (page.test.ts). */}
+        {guide.images?.hero ? <GuideFigure pic={guide.images.hero} lang={folder ?? 'en'} priority words={words} /> : null}
         {/* The data page built on this guide's figures, for the two guides it restates (teacher-cost-index.ts). */}
         {!folder && (TEACHER_COST_INDEX_GUIDES as readonly string[]).includes(slug) && (
           <TeachDataLink
@@ -143,7 +147,7 @@ export default async function TeachGuidePage({ params }: Props) {
      * has no use for a new profile at the top of it.
      */
     ...(slug === 'leaving-vietnam-checklist-for-teachers' ? {} : { cta: { ...TEACH_PROFILE_CTA, label: w(TEACH_PROFILE_CTA.label) } }),
-    sections: teachGuideSections(guide, isLiveHref, folder ?? 'en', { words }),
+    sections: teachGuideSections(guide, isLiveHref, folder ?? 'en', { figures: true, words }),
     afterSections: <TeachNextStep words={words} />,
     // The inventory the guide has just explained how to use (SeoArticle `rail`): it renders only with at
     // least four live listings, so a thin shelf leaves the guide ending as it would anyway.

@@ -20,6 +20,8 @@ const h = vi.hoisted(() => ({
   asked: [] as unknown[],
   /** The in-text link rule the page hands the guide body. */
   isLiveHref: null as ((href: string) => boolean) | null,
+  /** The options the page hands the guide body. */
+  sectionOpts: null as { figures?: boolean } | null,
 }))
 vi.mock('@/lib/teach-guides/request-clock', () => ({ requestNow: () => h.now }))
 vi.mock('@/lib/teach-guides/district-links', () => ({
@@ -35,8 +37,10 @@ vi.mock('@/components/marketplace/teach-guide-body', async () => ({
   TeachKeyPoints: () => null,
   TeachDataLink: () => null,
   TeachNextStep: () => null,
-  teachGuideSections: (_g: unknown, isLiveHref: (href: string) => boolean) => {
+  GuideFigure: () => null,
+  teachGuideSections: (_g: unknown, isLiveHref: (href: string) => boolean, _lang: unknown, opts: { figures?: boolean }) => {
     h.isLiveHref = isLiveHref
+    h.sectionOpts = opts
     return []
   },
 }))
@@ -162,6 +166,16 @@ describe('the "Data" line under the key points', () => {
 
   it('no other guide carries it', async () => {
     for (const e of TEACH_GUIDES.filter((g) => !D1_GUIDES.includes(g.slug))) expect(await dataLinks(e.slug), e.slug).toEqual([])
+  })
+})
+
+describe('its pictures (owner, 2026-12-09), approved in Reach and carried by scripts/carry-page-pictures.mjs', () => {
+  it('the body places each figure after its section; the share card stays the guide\'s own', async () => {
+    h.now = LIVE
+    await page.default({ params: Promise.resolve({ lang: 'en', slug: TEACH_GUIDES[0].slug }) })
+    expect(h.sectionOpts?.figures).toBe(true)
+    const m = await metadata(TEACH_GUIDES[0].slug, LIVE)
+    expect(JSON.stringify(m.openGraph?.images)).toContain('/og/teach-in-vietnam/')
   })
 })
 
