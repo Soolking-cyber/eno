@@ -1,0 +1,400 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "It depends on the size of the discount against what the cash would earn in the bank. Because you only tie up a little under half the total on average, a 5% discount on 12 months is worth roughly 12% a year, which beats most savings rates. The risk of losing prepaid rent if you leave early is a separate question.",
+        "vi": "Còn tùy mức giảm so với tiền lãi số tiền đó có thể sinh ra ở ngân hàng. Vì trung bình bạn chỉ bị giam ít hơn một nửa tổng số tiền một chút, mức giảm 5% cho 12 tháng tương đương khoảng 12% một năm, cao hơn phần lớn lãi suất tiết kiệm. Rủi ro mất tiền trả trước nếu dọn đi sớm là chuyện cần cân nhắc riêng."
+      },
+      "q": {
+        "en": "Is it worth paying 12 months of rent upfront for a discount?",
+        "vi": "Có nên trả trước 12 tháng tiền nhà để được giảm giá không?"
+      }
+    },
+    {
+      "a": {
+        "en": "If you paid monthly, you would spend the money gradually, so only part of the upfront sum would sit in the bank at any time. The discount is earned on that smaller average balance, which makes its yearly return higher than the headline percentage.",
+        "vi": "Nếu trả theo tháng, bạn chi tiền dần dần nên chỉ một phần số tiền trả trước nằm trong ngân hàng tại mỗi thời điểm. Khoản giảm được tính trên số dư trung bình nhỏ hơn đó, nên lãi suất năm tương đương cao hơn con số phần trăm ghi trên thỏa thuận."
+      },
+      "q": {
+        "en": "Why is the effective return higher than the discount percentage?",
+        "vi": "Vì sao lãi suất tương đương cao hơn phần trăm được giảm?"
+      }
+    },
+    {
+      "a": {
+        "en": "Enter the yearly rate you could actually get on a deposit you could draw on month by month, or a term close to the prepaid period. Rates differ between banks and terms, so check your own bank's current rate.",
+        "vi": "Nhập lãi suất năm bạn thực sự nhận được cho khoản tiền có thể rút dần từng tháng, hoặc kỳ hạn gần với thời gian trả trước. Lãi suất khác nhau giữa các ngân hàng và kỳ hạn, nên hãy xem mức hiện tại của ngân hàng bạn."
+      },
+      "q": {
+        "en": "Which savings rate should I enter?",
+        "vi": "Nên nhập lãi suất tiết kiệm nào?"
+      }
+    },
+    {
+      "a": {
+        "en": "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.",
+        "vi": "Không. Công cụ chạy trên trình duyệt của bạn, và những gì bạn nhập không được lưu hay gửi đi đâu."
+      },
+      "q": {
+        "en": "Is anything I type stored?",
+        "vi": "Những gì tôi nhập có được lưu không?"
+      }
+    }
+  ],
+  "slug": "prepay-rent-discount-calculator",
+  "intro": {
+    "en": "The money saved is the discount on the months paid upfront, and its effective yearly return is that discount divided by the average extra cash you hand over early, scaled to a year. Enter the monthly rent, how many months you would prepay, the discount offered and your bank's savings rate, and see whether the discount beats the interest the same cash would earn.",
+    "vi": "Số tiền tiết kiệm là khoản giảm giá cho số tháng trả trước, còn lãi suất năm tương đương bằng khoản giảm đó chia cho số tiền trung bình bạn phải bỏ ra sớm, quy về một năm. Nhập tiền thuê mỗi tháng, số tháng định trả trước, mức giảm chủ nhà đưa ra và lãi suất tiết kiệm của ngân hàng, rồi xem khoản giảm có lợi hơn tiền lãi gửi ngân hàng hay không."
+  },
+  "notes": [
+    {
+      "text": {
+        "en": "The discount is worth more than the interest the same cash would earn in savings over this period.",
+        "vi": "Khoản giảm giá lớn hơn tiền lãi mà số tiền đó có thể sinh ra khi gửi tiết kiệm trong cùng thời gian."
+      },
+      "when": "netGain > 0"
+    },
+    {
+      "text": {
+        "en": "The savings interest is worth more than the discount: paying monthly and keeping the cash in the bank comes out ahead.",
+        "vi": "Tiền lãi tiết kiệm lớn hơn khoản giảm giá: trả theo tháng và giữ tiền trong ngân hàng sẽ có lợi hơn."
+      },
+      "when": "netGain < 0"
+    },
+    {
+      "text": {
+        "en": "The discount and the savings interest come out exactly equal: prepaying and paying monthly leave you with the same money.",
+        "vi": "Khoản giảm giá và tiền lãi tiết kiệm bằng đúng nhau: trả trước hay trả theo tháng thì số tiền bạn còn lại như nhau."
+      },
+      "when": "netGain == 0"
+    },
+    {
+      "text": {
+        "en": "Paying one month or less upfront ties up no extra cash, so no yearly return is worked out.",
+        "vi": "Trả trước một tháng trở xuống không giam thêm tiền, nên không tính lãi suất năm tương đương."
+      },
+      "when": "months <= 1"
+    },
+    {
+      "text": {
+        "en": "The fixed discount is larger than the total rent for these months, so it is capped at that total: check the figures.",
+        "vi": "Số tiền giảm cố định lớn hơn tổng tiền thuê của các tháng này, nên chỉ được tính bằng tổng đó: hãy kiểm tra lại các số."
+      },
+      "when": "discountType == 2 and discountAmount > rent * months"
+    },
+    {
+      "text": {
+        "en": "The discount is about as large as the extra cash handed over early, so the yearly return is worked out on a minimum balance of 1% of the monthly rent and comes out very high.",
+        "vi": "Khoản giảm gần bằng hoặc lớn hơn số tiền phải bỏ ra sớm, nên lãi suất năm được tính trên số dư tối thiểu bằng 1% tiền thuê một tháng và ra con số rất cao."
+      },
+      "when": "months > 1 and rent * (months - 1) / 2 - discountSaved < rent / 100"
+    }
+  ],
+  "tests": [
+    {
+      "expect": {
+        "netGain": 3550000,
+        "avgCashTiedUp": 49000000,
+        "discountSaved": 6000000,
+        "upfrontPayment": 114000000,
+        "effectiveReturn": 12.245,
+        "interestForgone": 2450000
+      },
+      "inputs": {
+        "rent": 10000000,
+        "months": 12,
+        "savingsRate": 5,
+        "discountType": 1,
+        "discountAmount": 0,
+        "discountPercent": 5
+      }
+    },
+    {
+      "expect": {
+        "netGain": 1460000,
+        "avgCashTiedUp": 18000000,
+        "discountSaved": 2000000,
+        "upfrontPayment": 46000000,
+        "effectiveReturn": 22.222,
+        "interestForgone": 540000
+      },
+      "inputs": {
+        "rent": 8000000,
+        "months": 6,
+        "savingsRate": 6,
+        "discountType": 2,
+        "discountAmount": 2000000,
+        "discountPercent": 0
+      }
+    },
+    {
+      "expect": {
+        "netGain": 200000,
+        "avgCashTiedUp": 0,
+        "discountSaved": 200000,
+        "upfrontPayment": 9800000,
+        "effectiveReturn": 0,
+        "interestForgone": 0
+      },
+      "inputs": {
+        "rent": 10000000,
+        "months": 1,
+        "savingsRate": 5,
+        "discountType": 1,
+        "discountAmount": 0,
+        "discountPercent": 2
+      }
+    },
+    {
+      "expect": {
+        "netGain": -3042000,
+        "avgCashTiedUp": 80700000,
+        "discountSaved": 1800000,
+        "upfrontPayment": 178200000,
+        "effectiveReturn": 2.2305,
+        "interestForgone": 4842000
+      },
+      "inputs": {
+        "rent": 15000000,
+        "months": 12,
+        "savingsRate": 6,
+        "discountType": 1,
+        "discountAmount": 0,
+        "discountPercent": 1
+      }
+    },
+    {
+      "expect": {
+        "netGain": 0,
+        "avgCashTiedUp": 12500000,
+        "discountSaved": 0,
+        "upfrontPayment": 30000000,
+        "effectiveReturn": 0,
+        "interestForgone": 0
+      },
+      "inputs": {
+        "rent": 5000000,
+        "months": 6,
+        "savingsRate": 0,
+        "discountType": 1,
+        "discountAmount": 0,
+        "discountPercent": 0
+      }
+    },
+    {
+      "expect": {
+        "netGain": 9999583,
+        "avgCashTiedUp": 50000,
+        "discountSaved": 10000000,
+        "upfrontPayment": 0,
+        "effectiveReturn": 120000,
+        "interestForgone": 417
+      },
+      "inputs": {
+        "rent": 5000000,
+        "months": 2,
+        "savingsRate": 5,
+        "discountType": 2,
+        "discountAmount": 20000000,
+        "discountPercent": 0
+      }
+    }
+  ],
+  "title": {
+    "en": "Prepay rent discount calculator",
+    "vi": "Tính lợi ích khi trả trước tiền thuê nhà"
+  },
+  "inputs": [
+    {
+      "id": "rent",
+      "max": 10000000000,
+      "min": 100000,
+      "help": {
+        "en": "The normal rent per month if you pay monthly.",
+        "vi": "Tiền thuê mỗi tháng nếu trả theo tháng như bình thường."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Monthly rent",
+        "vi": "Tiền thuê mỗi tháng"
+      },
+      "default": 10000000
+    },
+    {
+      "id": "months",
+      "max": 36,
+      "min": 1,
+      "help": {
+        "en": "How many months of rent you would pay at once.",
+        "vi": "Số tháng tiền nhà bạn sẽ trả một lần."
+      },
+      "kind": "months",
+      "label": {
+        "en": "Months paid upfront",
+        "vi": "Số tháng trả trước"
+      },
+      "default": 12
+    },
+    {
+      "id": "discountType",
+      "max": 2,
+      "min": 1,
+      "help": {
+        "en": "Whether the landlord offers a percentage off or a fixed amount off.",
+        "vi": "Chủ nhà giảm theo phần trăm hay giảm một số tiền cố định."
+      },
+      "kind": "choice",
+      "label": {
+        "en": "Discount given as",
+        "vi": "Hình thức giảm giá"
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "A percentage",
+            "vi": "Phần trăm"
+          },
+          "value": 1
+        },
+        {
+          "label": {
+            "en": "A fixed amount",
+            "vi": "Số tiền cố định"
+          },
+          "value": 2
+        }
+      ],
+      "default": 1
+    },
+    {
+      "id": "discountPercent",
+      "max": 50,
+      "min": 0,
+      "help": {
+        "en": "Only used when the discount is a percentage of the total rent prepaid. Ignored for a fixed amount.",
+        "vi": "Chỉ dùng khi mức giảm tính theo phần trăm tổng tiền thuê trả trước. Bỏ qua nếu giảm số tiền cố định."
+      },
+      "kind": "percent",
+      "label": {
+        "en": "Discount percentage (percentage type only)",
+        "vi": "Phần trăm giảm (chỉ khi giảm theo phần trăm)"
+      },
+      "default": 5
+    },
+    {
+      "id": "discountAmount",
+      "max": 10000000000,
+      "min": 0,
+      "help": {
+        "en": "Only used when the discount is a fixed sum off the total, in đồng. Ignored for a percentage.",
+        "vi": "Chỉ dùng khi được giảm một số tiền cố định trên tổng số phải trả. Bỏ qua nếu giảm theo phần trăm."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Discount amount (fixed amount type only)",
+        "vi": "Số tiền được giảm (chỉ khi giảm số tiền cố định)"
+      },
+      "default": 0
+    },
+    {
+      "id": "savingsRate",
+      "max": 30,
+      "min": 0,
+      "help": {
+        "en": "The yearly rate your bank pays on savings for a similar term.",
+        "vi": "Lãi suất năm ngân hàng trả cho khoản tiết kiệm có kỳ hạn tương tự."
+      },
+      "kind": "percent",
+      "label": {
+        "en": "Savings interest rate a year",
+        "vi": "Lãi suất tiết kiệm mỗi năm"
+      },
+      "default": 5
+    }
+  ],
+  "example": {
+    "inputs": {
+      "rent": 10000000,
+      "months": 12,
+      "savingsRate": 5,
+      "discountType": 1,
+      "discountAmount": 0,
+      "discountPercent": 5
+    }
+  },
+  "outputs": [
+    {
+      "id": "discountSaved",
+      "label": {
+        "en": "Money saved by prepaying",
+        "vi": "Số tiền tiết kiệm khi trả trước"
+      },
+      "format": "money",
+      "formula": "min(rent * months, if(discountType == 1, rent * months * discountPercent / 100, discountAmount))"
+    },
+    {
+      "id": "upfrontPayment",
+      "label": {
+        "en": "Amount to pay upfront",
+        "vi": "Số tiền phải trả trước"
+      },
+      "format": "money",
+      "formula": "max(0, rent * months - discountSaved)"
+    },
+    {
+      "id": "avgCashTiedUp",
+      "label": {
+        "en": "Average extra cash tied up",
+        "vi": "Số tiền bị giam thêm trung bình"
+      },
+      "format": "money",
+      "formula": "if(months > 1, max(rent / 100, rent * (months - 1) / 2 - discountSaved), 0)"
+    },
+    {
+      "id": "effectiveReturn",
+      "label": {
+        "en": "Effective yearly return",
+        "vi": "Lãi suất năm tương đương"
+      },
+      "format": "percent",
+      "formula": "if(avgCashTiedUp > 0, discountSaved / avgCashTiedUp * 12 / months * 100, 0)"
+    },
+    {
+      "id": "interestForgone",
+      "label": {
+        "en": "Savings interest forgone",
+        "vi": "Tiền lãi tiết kiệm bỏ lỡ"
+      },
+      "format": "money",
+      "formula": "avgCashTiedUp * savingsRate / 100 * months / 12"
+    },
+    {
+      "id": "netGain",
+      "label": {
+        "en": "Net gain from prepaying",
+        "vi": "Lợi ích ròng khi trả trước"
+      },
+      "format": "money",
+      "formula": "discountSaved - interestForgone"
+    }
+  ],
+  "related": [
+    "/move-in-cost-calculator",
+    "/rent-affordability-calculator",
+    "/rental-deposit-vietnam",
+    "/c/rentals"
+  ],
+  "version": 1,
+  "howItWorks": {
+    "en": "The discount is either a percentage of the total rent for the months you prepay, or a fixed amount in đồng. It is capped at the total rent for those months. The upfront payment is the total rent for those months minus the discount.\n\nIf you paid monthly instead, you would keep the rest of the money in the bank and draw one month's rent at the start of each month. On average that leaves the monthly rent times the months minus one, halved, sitting in your account. Because prepaying also means handing over less by the amount of the discount, the discount is taken off that figure. The result is the average extra cash prepaying ties up, never below a small floor of 1% of the monthly rent.\n\nThe effective yearly return is the discount divided by that average extra cash, scaled from the prepaid period to 12 months. The interest forgone is that average extra cash earning your savings rate for the same period. The net gain is the discount minus the interest forgone: above zero, prepaying comes out ahead.",
+    "vi": "Khoản giảm có thể là phần trăm trên tổng tiền thuê của các tháng trả trước, hoặc một số tiền cố định, và không vượt quá tổng tiền thuê các tháng đó. Số tiền trả trước bằng tổng tiền thuê các tháng đó trừ khoản giảm.\n\nNếu trả theo tháng, bạn giữ phần tiền còn lại trong ngân hàng và rút ra một tháng tiền nhà vào đầu mỗi tháng. Tính trung bình, số dư còn trong tài khoản bằng tiền thuê một tháng nhân với số tháng trừ một, rồi chia đôi. Vì trả trước cũng giúp bạn bỏ ra ít hơn đúng bằng khoản giảm, khoản giảm được trừ khỏi con số này. Kết quả là số tiền trung bình bị giam thêm khi trả trước, không thấp hơn mức sàn nhỏ bằng 1% tiền thuê một tháng.\n\nLãi suất năm tương đương bằng khoản giảm chia cho số tiền bị giam trung bình đó, quy từ thời gian trả trước ra 12 tháng. Tiền lãi bỏ lỡ là số tiền đó hưởng lãi tiết kiệm trong cùng thời gian. Lợi ích ròng bằng khoản giảm trừ tiền lãi bỏ lỡ: nếu lớn hơn không thì trả trước có lợi hơn."
+  },
+  "description": {
+    "en": "See what a landlord's discount for paying rent months upfront saves you, the yearly return it represents, and how it compares with savings interest.",
+    "vi": "Xem khoản giảm giá khi trả trước nhiều tháng tiền nhà giúp bạn tiết kiệm bao nhiêu, tương đương lãi suất năm bao nhiêu và so với gửi tiết kiệm thì sao."
+  },
+  "limitations": {
+    "en": "It uses simple interest and ignores compounding within the period.\nIt assumes monthly rent would be paid at the start of each month.\nIt does not count the risk of losing prepaid rent if you move out early or the landlord sells.\nBank savings rates can change, and term deposits may pay less if withdrawn early.",
+    "vi": "Công cụ dùng lãi đơn, không tính lãi nhập gốc trong kỳ.\nCông cụ giả định tiền thuê hằng tháng được trả vào đầu mỗi tháng.\nCông cụ không tính rủi ro mất tiền trả trước nếu bạn dọn đi sớm hoặc chủ nhà bán nhà.\nLãi suất tiết kiệm có thể thay đổi, và rút trước hạn thường chỉ được lãi thấp hơn."
+  }
+}

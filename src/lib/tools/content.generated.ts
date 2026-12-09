@@ -9,11 +9,12 @@ import t4 from '@/content/tools/home-loan-payment-calculator.json'
 import t5 from '@/content/tools/installment-plan-true-cost-calculator.json'
 import t6 from '@/content/tools/motorbike-rent-vs-buy-calculator.json'
 import t7 from '@/content/tools/moving-truck-trips-calculator.json'
-import t8 from '@/content/tools/rental-electricity-bill-calculator.json'
-import t9 from '@/content/tools/rental-yield-calculator.json'
-import t10 from '@/content/tools/roommate-rent-split-calculator.json'
-import t11 from '@/content/tools/shared-or-full-container-shipping-calculator.json'
-import t12 from '@/content/tools/used-item-asking-price-calculator.json'
+import t8 from '@/content/tools/prepay-rent-discount-calculator.json'
+import t9 from '@/content/tools/rental-electricity-bill-calculator.json'
+import t10 from '@/content/tools/rental-yield-calculator.json'
+import t11 from '@/content/tools/roommate-rent-split-calculator.json'
+import t12 from '@/content/tools/shared-or-full-container-shipping-calculator.json'
+import t13 from '@/content/tools/used-item-asking-price-calculator.json'
 
 export const TOOL_CONTENT: Readonly<Record<string, unknown>> = {
   'air-conditioner-running-cost-calculator': t0,
@@ -24,9 +25,10 @@ export const TOOL_CONTENT: Readonly<Record<string, unknown>> = {
   'installment-plan-true-cost-calculator': t5,
   'motorbike-rent-vs-buy-calculator': t6,
   'moving-truck-trips-calculator': t7,
-  'rental-electricity-bill-calculator': t8,
-  'rental-yield-calculator': t9,
-  'roommate-rent-split-calculator': t10,
-  'shared-or-full-container-shipping-calculator': t11,
-  'used-item-asking-price-calculator': t12,
+  'prepay-rent-discount-calculator': t8,
+  'rental-electricity-bill-calculator': t9,
+  'rental-yield-calculator': t10,
+  'roommate-rent-split-calculator': t11,
+  'shared-or-full-container-shipping-calculator': t12,
+  'used-item-asking-price-calculator': t13,
 }

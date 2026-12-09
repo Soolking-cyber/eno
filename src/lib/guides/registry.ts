@@ -255,6 +255,18 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue', lang: 'vi', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: 'd3a8054ceb25dc03', pair: 'electricity-tiers-rented-home-vietnam' },
   { slug: 'trang-rao-vat-cho-nguoi-nuoc-ngoai-viet-nam', lang: 'vi', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: '81bc949419eff09e', pair: 'best-classifieds-site-in-vietnam-for-expats' },
   { slug: 'gia-thue-can-ho-quan-3-tphcm', lang: 'vi', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: '2bc31040e8be95ba', pair: 'district-3-apartment-rents-ho-chi-minh-city' },
+  { slug: 'housing-saigon-apartments-for-rent', lang: 'en', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: '49efaa1ede6a5fda', pair: 'thue-can-ho-tphcm-housing-saigon' },
+  { slug: 'jhouse-apartments-ho-chi-minh-city', lang: 'en', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: '5248f85e61784fa9', pair: 'thue-can-ho-jhouse-ho-chi-minh-gia-dieu-khoan' },
+  { slug: 'saigon-cribs-apartments-for-rent', lang: 'en', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: '5120e3c03fc9c049', pair: 'saigon-cribs-thue-can-ho-tphcm-gia-dieu-khoan' },
+  { slug: 'central-vietnam-realty-da-nang-rentals', lang: 'en', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: 'ff8990047efc91f6', pair: 'thue-can-ho-da-nang-cvr-gia-thue-dieu-kien' },
+  { slug: 'alpha-housing-hanoi-apartments', lang: 'en', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: 'a79ee9b47bbfda46', pair: 'thue-can-ho-alpha-housing-hanoi' },
+  { slug: 'evisa-saigon-work-permit-and-trc-ho-chi-minh-city', lang: 'en', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: '3cd12cf4e0f378a7', pair: 'giay-phep-lao-dong-the-trc-tphcm-evisa-saigon' },
+  { slug: 'thue-can-ho-tphcm-housing-saigon', lang: 'vi', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: 'e9a4b20fff3b2518', pair: 'housing-saigon-apartments-for-rent' },
+  { slug: 'thue-can-ho-jhouse-ho-chi-minh-gia-dieu-khoan', lang: 'vi', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: '614f415393de7ab9', pair: 'jhouse-apartments-ho-chi-minh-city' },
+  { slug: 'saigon-cribs-thue-can-ho-tphcm-gia-dieu-khoan', lang: 'vi', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: 'e2fd981b4eecc9dc', pair: 'saigon-cribs-apartments-for-rent' },
+  { slug: 'thue-can-ho-da-nang-cvr-gia-thue-dieu-kien', lang: 'vi', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: '627388d5fb287a97', pair: 'central-vietnam-realty-da-nang-rentals' },
+  { slug: 'thue-can-ho-alpha-housing-hanoi', lang: 'vi', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: '9a9a1dbda830f737', pair: 'alpha-housing-hanoi-apartments' },
+  { slug: 'giay-phep-lao-dong-the-trc-tphcm-evisa-saigon', lang: 'vi', published: '2026-12-09', reviewed: '2026-12-09', reviewedDigest: '83e2dfd434686bc8', pair: 'evisa-saigon-work-permit-and-trc-ho-chi-minh-city' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
