@@ -26,6 +26,10 @@ TILE, OCHRE, SAND, CREAM, NAVY, SPACE = '#e0eafb', '#ebc46e', '#ead9b9', '#f3ead
 # v3 look (owner 12-09 "renderings are still ass"): Khronos PBR Neutral renders a base colour as authored — AgX had turned the
 # brand blue periwinkle and every pale surface grey. It wants no look, and exposure 0 is its neutral point.
 VIEW = 'Khronos PBR Neutral'
+# v4 (owner 12-09: "all renderings in style of siml, puffed, toyish, appealing, not flat"): every rounded primitive's radius
+# is at least PUFF × its smallest dimension, with smooth many-segment profiles — siml's inflated, soft-cornered clay forms.
+# Thin parts (a lid, a screen bezel) stay thin because the floor follows the smallest dimension.
+PUFF = 0.3
 EXPOSURE = -0.15
 
 # ---------- scene ----------
@@ -473,7 +477,7 @@ def rbox(name, size, r=0.06, mat=None, loc=(0, 0, 0), rot=(0, 0, 0), parent=None
         v.co.x *= size[0]; v.co.y *= size[1]; v.co.z *= size[2]
         if base: v.co.z += size[2] / 2
     o = _mesh_obj(name, bm, mat)
-    _bevel(o, min(r, min(size) * 0.49), segs)
+    _bevel(o, min(max(r, PUFF * min(size)), min(size) * 0.49), max(segs, 10))
     return place(o, loc, rot, None, parent)
 
 def rrect_slab(name, w, d, h, cr, bev, mat=None, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, cseg=12, bseg=6, base=True):
@@ -496,7 +500,7 @@ def rrect_slab(name, w, d, h, cr, bev, mat=None, loc=(0, 0, 0), rot=(0, 0, 0), p
         bm.faces.new((bot[i], bot[j], top[j], top[i]))
     o = _mesh_obj(name, bm, mat)
     if bev > 0:
-        _bevel(o, min(bev, h * 0.49), bseg, angle=60)
+        _bevel(o, min(max(bev, PUFF * h), h * 0.49), max(bseg, 10), angle=60)
     return place(o, loc, rot, None, parent)
 
 def shape_slab(name, pts, h, bev, mat=None, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, bseg=5, base=True):
@@ -514,7 +518,7 @@ def shape_slab(name, pts, h, bev, mat=None, loc=(0, 0, 0), rot=(0, 0, 0), parent
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     o = _mesh_obj(name, bm, mat)
     if bev > 0:
-        _bevel(o, min(bev, h * 0.49), bseg, angle=50)
+        _bevel(o, min(max(bev, PUFF * 1.3 * h), h * 0.49), max(bseg, 10), angle=50)
     return place(o, loc, rot, None, parent)
 
 def lathe(name, profile, mat=None, seg=96, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, subsurf=1, radial=None, smooth=True):
@@ -557,7 +561,7 @@ def cyl(name, r, h, mat=None, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, bev=0.0
         for v in bm.verts: v.co.z += h / 2
     o = _mesh_obj(name, bm, mat)
     if bev > 0:
-        _bevel(o, min(bev, h * 0.49, r * 0.49), 5, angle=50)
+        _bevel(o, min(max(bev, PUFF * 0.5 * min(h, 2 * r)), h * 0.49, r * 0.49), 8, angle=50)
     return place(o, loc, rot, None, parent)
 
 def cone(name, r1, r2, h, mat=None, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, bev=0.01, seg=64, base=True):

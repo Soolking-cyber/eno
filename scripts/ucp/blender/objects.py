@@ -323,13 +323,17 @@ def qr_stand(m, name='qr', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None)
     return g
 
 def magnifier(m, name='mag', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None):
-    """Lens in the XZ plane facing -Y, handle down-right."""
+    """Lens in the XZ plane facing -Y, handle down-right. v3 (owner 12-09 "what is this supposed to be, magnifying glass?"):
+    a thick eno-blue rim, a TINTED glass lens with a white glint (clear glass over the page read as an empty ring), and a
+    chunky navy handle on a steel collar."""
     g = group(name, loc, rot, scale, parent)
-    torus(name + '_rim', 0.34, 0.06, m['navy'], rot=(90, 0, 0), parent=g)
-    cyl(name + '_lens', 0.3, 0.025, m['glass'], rot=(90, 0, 0), parent=g, bev=0.01, base=False)
+    torus(name + '_rim', 0.36, 0.075, m['bluep'], rot=(90, 0, 0), parent=g, seg=128)
+    cyl(name + '_lens', 0.31, 0.035, mat_glass('lensglass', '#cfe1ff', 0.02, 1.35), rot=(90, 0, 0), parent=g, bev=0.012, base=False)
+    gl = group(name + '_glint', loc=(0, -0.03, 0), rot=(0, -125, 0), parent=g)
+    torus(name + '_glintarc', 0.22, 0.02, mat_emit('glint', '#ffffff', 1.2), rot=(90, 0, 0), parent=gl, seg=48, arc=70)
     h = group(name + '_h', loc=(0.3, 0, -0.3), rot=(0, 45, 0), parent=g)
-    cyl(name + '_col', 0.075, 0.12, m['navy'], loc=(0, 0, -0.1), parent=h, bev=0.02)
-    cyl(name + '_han', 0.07, 0.5, m['blue'], loc=(0, 0, -0.6), parent=h, bev=0.04)
+    cyl(name + '_col', 0.09, 0.16, m['steel'], loc=(0, 0, -0.14), parent=h, bev=0.025)
+    cyl(name + '_han', 0.08, 0.56, m['navy'], loc=(0, 0, -0.7), parent=h, bev=0.06)
     return g
 
 def price_tag(m, name='tag', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None, label='₫', mat=None, label_mat=None):
@@ -677,18 +681,19 @@ def ao_dai_hanger(m, name='aodai', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, pare
     g = group(name, loc, rot, scale, parent)
     silk = mat_clay('silk', BLUE, rough=0.22, sheen=1.0, coat=0.25)
     # bodice + sleeves + the front panel down to the knee (a closed outline, x to the right, y up; z = 0 at the hem)
-    body = [(0.0, 2.62), (0.11, 2.6), (0.2, 2.52), (0.46, 2.42), (0.86, 1.98), (0.98, 1.66), (0.86, 1.6), (0.56, 2.0), (0.34, 1.98),
-            (0.3, 1.62), (0.28, 1.34), (0.33, 1.2), (0.36, 0.4), (0.3, 0.0)]
+    # v4: sleeves hang close to the body (outstretched arms read as a paper doll) and the panel flares a little to the hem.
+    body = [(0.0, 2.62), (0.11, 2.6), (0.2, 2.52), (0.44, 2.42), (0.62, 2.02), (0.7, 1.5), (0.55, 1.46), (0.47, 1.94), (0.35, 1.96),
+            (0.31, 1.62), (0.29, 1.34), (0.34, 1.2), (0.4, 0.4), (0.38, 0.0)]
     pts = body + [(-x, y) for (x, y) in reversed(body)]
     # Puffy like the rest of the clay set (a thin slab read as a paper cut-out): 0.15 thick, rims rounded 0.065.
-    shape_slab(name + '_dress', pts, 0.15, 0.065, silk, rot=(90, 0, 0), loc=(0, 0.0, 0.0), parent=g, base=False, bseg=8)
+    shape_slab(name + '_dress', pts, 0.3, 0.13, silk, rot=(90, 0, 0), loc=(0, 0.0, 0.0), parent=g, base=False, bseg=10)
     # the side slit: white trousers showing below the waist
     for sx in (-1, 1):
         shape_slab(name + '_pant%d' % sx, [(sx * 0.03, 1.18), (sx * 0.32, 1.18), (sx * 0.36, -0.35), (sx * 0.06, -0.35)] if sx > 0 else [(sx * 0.06, -0.35), (sx * 0.36, -0.35), (sx * 0.32, 1.18), (sx * 0.03, 1.18)],
-                   0.09, 0.035, m['creamy'], rot=(90, 0, 0), loc=(0, 0.07, 0.0), parent=g, base=False)
-    torus(name + '_collar', 0.1, 0.035, silk, loc=(0, -0.06, 2.6), rot=(90, 0, 0), parent=g)
+                   0.18, 0.07, m['creamy'], rot=(90, 0, 0), loc=(0, 0.1, 0.0), parent=g, base=False)
+    torus(name + '_collar', 0.1, 0.045, silk, loc=(0, -0.12, 2.6), rot=(90, 0, 0), parent=g)
     for k in range(4):
-        sphere(name + '_btn%d' % k, 0.024, m['white'], loc=(0.12 + k * 0.05, -0.085, 2.5 - k * 0.07), parent=g)
+        sphere(name + '_btn%d' % k, 0.03, m['white'], loc=(0.12 + k * 0.05, -0.155, 2.5 - k * 0.07), parent=g)
     # hanger
     tube(name + '_hgr', [(-0.62, 0.0, 2.45), (0.0, 0.0, 2.72), (0.62, 0.0, 2.45)], 0.03, m['wood'], parent=g, smooth_path=False)
     tube(name + '_hook', [(0.0, 0.0, 2.72), (0.0, 0.0, 2.9), (0.07, 0.0, 2.98), (0.12, 0.0, 2.92)], 0.012, m['steel'], parent=g)
@@ -709,7 +714,7 @@ def garment_rail(m, name='rail', W=2.0, H=3.45, loc=(0, 0, 0), rot=(0, 0, 0), pa
     """A wooden clothes rail: two posts on feet and a steel bar at height H."""
     g = group(name, loc, rot, 1.0, parent)
     for sx in (-1, 1):
-        cyl(name + '_post%d' % sx, 0.04, H, m['wood'], loc=(sx * W / 2, 0, 0.05), parent=g, bev=0.012, seg=32)
-        rbox(name + '_foot%d' % sx, (0.1, 0.8, 0.07), 0.025, m['wood'], loc=(sx * W / 2, 0, 0.035), parent=g)
-    cyl(name + '_bar', 0.032, W + 0.12, m['steel'], loc=(-(W + 0.12) / 2, 0, H), rot=(0, 90, 0), parent=g, bev=0.012, seg=32)
+        cyl(name + '_post%d' % sx, 0.065, H, m['wood'], loc=(sx * W / 2, 0, 0.05), parent=g, bev=0.03, seg=48)
+        rbox(name + '_foot%d' % sx, (0.16, 0.8, 0.11), 0.05, m['wood'], loc=(sx * W / 2, 0, 0.055), parent=g)
+    cyl(name + '_bar', 0.05, W + 0.12, m['steel'], loc=(-(W + 0.12) / 2, 0, H), rot=(0, 90, 0), parent=g, bev=0.012, seg=32)
     return g

@@ -12,7 +12,7 @@ import { AI_MARKS, type AiMarkKey } from './ai-marks'
  * server (MCP Registry vn.eno/commerce) and its UCP discovery file are both live. Pick a client under the terminal and the line
  * changes; Copy copies it. Commands are code, never translated.
  */
-export function Connect({ mcpUrl, ucpUrl }: { mcpUrl: string; ucpUrl: string }) {
+export function Connect({ mcpUrl, ucpUrl, example }: { mcpUrl: string; ucpUrl: string; example: string }) {
   const { tr } = useLanguage()
   const ways: { id: string; label: string; mark: AiMarkKey | null; code: string }[] = [
     { id: 'claude', label: 'Claude Code', mark: 'claude', code: `claude mcp add --transport http eno ${mcpUrl}` },
@@ -37,7 +37,28 @@ export function Connect({ mcpUrl, ucpUrl }: { mcpUrl: string; ucpUrl: string }) 
             {copied ? tr('Copied', 'Đã chép') : tr('Copy', 'Chép')}
           </Button>
         </div>
-        <pre className="ucp-mono min-h-56 overflow-x-auto px-5 py-5 text-sm leading-relaxed whitespace-pre-wrap" aria-live="polite"><span className="ucp-terminal-dim select-none">{PROMPT}</span>{code}</pre>
+        <pre className="ucp-mono overflow-x-auto px-5 pt-5 pb-3 text-sm leading-relaxed whitespace-pre-wrap" aria-live="polite"><span className="ucp-terminal-dim select-none">{PROMPT}</span>{code}</pre>
+        {/* What a session looks like once connected (siml shows one): real tool names; the ask and the answer are drawn. */}
+        <div className="ucp-mono px-5 pb-6 text-sm leading-relaxed" aria-label={tr('Example session', 'Phiên mẫu')}>
+          <p><span className="text-background">{ENO}</span> <span className="ucp-terminal-dim">{tr('connected', 'đã kết nối')}</span></p>
+          <dl className="mt-1 grid grid-cols-[4.5rem_10.5rem_1fr] gap-x-3 max-sm:grid-cols-[4.5rem_1fr]">
+            {[
+              ['FIND', 'search_listings', tr('Live listings, priced in đồng', 'Tin đang bán, giá bằng đồng')],
+              ['READ', 'get_listing', tr('One listing, in full', 'Một tin, đầy đủ')],
+              ['ASK', 'contact_seller', tr('A message to the seller (sign-in)', 'Nhắn người bán (cần đăng nhập)')],
+              ['OFFER', 'make_offer', tr('A price offer (sign-in)', 'Trả giá (cần đăng nhập)')],
+              ['SELL', 'create_listing', tr('List a product (sign-in)', 'Đăng sản phẩm (cần đăng nhập)')],
+            ].map(([verb, tool, what]) => (
+              <div key={tool} className="contents">
+                <dt className="ucp-terminal-dim pl-2">{verb}</dt>
+                <dd className="ucp-terminal-tool">{tool}</dd>
+                <dd className="ucp-terminal-dim max-sm:hidden">{what}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4"><span className="ucp-terminal-dim select-none">{ASK_MARK}</span>{tr('A scooter in Da Nang, under 4 million a month', 'Xe máy ở Đà Nẵng, dưới 4 triệu một tháng')}</p>
+          <p className="pl-4">{example}<span className="ucp-terminal-dim"> · {tr('Illustration', 'Minh hoạ')}</span></p>
+        </div>
       </div>
       <p className="mt-6 text-sm text-muted-foreground">{tr('Works with', 'Dùng được với')}</p>
       <Tabs value={tab} onValueChange={(v) => { setTab(String(v)); setCopied(false) }}>
@@ -60,3 +81,5 @@ export function Connect({ mcpUrl, ucpUrl }: { mcpUrl: string; ucpUrl: string }) 
 const SHELL = '~ zsh'
 const PROMPT = '$ '
 const BRACES = '{ }'
+const ENO = 'eno'
+const ASK_MARK = '> '

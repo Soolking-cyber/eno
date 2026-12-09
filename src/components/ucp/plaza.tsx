@@ -60,7 +60,7 @@ export function Plaza() {
     <div>
       <div className="relative px-4 pt-6 pb-2 sm:px-8">
         <div className="ucp-dots absolute inset-0" aria-hidden />
-        <div className="ucp-plaza mx-auto max-w-176" style={{ aspectRatio: BOXES.ratio }}>
+        <div className="ucp-plaza mx-auto max-w-192" style={{ aspectRatio: BOXES.ratio }}>
           {tiles.map((name) => {
             const b = BOXES.box(name)
             const i = asks.findIndex((x) => x.tile === name)

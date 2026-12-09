@@ -10,9 +10,8 @@
  *          · --reuse (re-encode the last scratch PNG, no Blender)
  *
  * Needs Blender 4.5 LTS (BLENDER env, default /Applications/Blender.app/Contents/MacOS/Blender). Cycles on the CPU with
- * OpenImageDenoise (Blender 4.5 has no Metal for the AMD GPU in this Mac). The laptop and phone screens show eno.vn's LAYOUT,
- * shot with Playwright into the scratch folder with every listing photo blanked and its words turned to skeleton bars
- * (SKELETON_CSS below): the renders are published, and sellers' photos and words are not eno's to publish.
+ * OpenImageDenoise (Blender 4.5 has no Metal for the AMD GPU in this Mac). The laptop and phone screens show one OFFICIAL PARTNER's
+ * storefront on eno.vn, fully loaded (SCREEN_PAGE below).
  */
 import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
@@ -29,16 +28,11 @@ const BLENDER = process.env.BLENDER || '/Applications/Blender.app/Contents/MacOS
 const SCRATCH = process.env.UCP_BLENDER_OUT || path.join(os.tmpdir(), 'ucp-blender')
 const TEX = path.join(SCRATCH, 'tex')
 
-// ⛔ THE SCREENS SHOW ENO'S LAYOUT, NEVER A SELLER'S LISTING (gate review, 2026-12-09): these renders are committed and
-// published, and a listing's photos (faces, homes, plates) and words are the seller's, not eno's marketing. Every photo and
-// video becomes a blank tinted slot and each listing's text a skeleton bar, before the shot is taken.
-const SKELETON_CSS = `
-  img:not([src*=".svg"]):not([src*="/icons"]):not([src*="categor"]), video, canvas { opacity: 0 !important; }
-  *:has(> img:not([src*=".svg"]):not([src*="/icons"]):not([src*="categor"])), *:has(> video) { background-color: #dbe6f5 !important; }
-  [data-card-root] * { color: transparent !important; }
-  [data-card-root] :is(p, span, h2, h3, h4, div, a, b, strong):not(:has(*)):not(.sr-only) { background: #e3e8ef !important; border-radius: 4px !important; }
-  [data-consent-auto] { display: none !important; }
-`
+// THE SCREENS (owner 12-09: "make sure the website loads fully then insert image of website inside devices"): a real, fully
+// loaded eno.vn page, and only an OFFICIAL PARTNER's storefront — a company eno has an agreement with and imports for — never a
+// private seller's listings (their photos and words are not eno's marketing; gate review 12-09). JHouse: interiors, no faces.
+const SCREEN_PAGE = 'https://eno.vn/jhouse'
+const CONSENT_CSS = '[data-consent-auto] { display: none !important; }'
 
 // name → output widths, trimmed or kept on its fixed canvas (stacked layers and the plaza tiles must keep the canvas), opaque or not
 const T = (widths, trim = true, opaque = false) => ({ widths, trim, opaque })
@@ -147,24 +141,26 @@ for (const name of names) {
 await writeFile(manifestPath, JSON.stringify(manifest, null, 1) + '\n')
 if (failed.length) { console.error(`failed: ${failed.join(', ')}`); process.exitCode = 1 }
 
-/** eno.vn as a visitor sees it, for the laptop (1440×900, the partner strip left out) and the phone (390×844 @2x). */
+/** The partner storefront as a visitor sees it once everything has loaded: the laptop (1440×900) and the phone (390×844 @2x). */
 async function capture() {
   const { chromium } = await import('playwright')
   const b = await chromium.launch()
+  // Every photo in view decoded before the shot: scroll to wake the lazy ones, come back, wait for each <img> to finish.
+  const settle = async (pg) => {
+    for (let y = 0; y < 2400; y += 400) { await pg.evaluate((v) => window.scrollTo(0, v), y); await pg.waitForTimeout(300) }
+    await pg.evaluate(() => window.scrollTo(0, 0)); await pg.waitForTimeout(600)
+    await pg.waitForFunction(() => [...document.images].filter((i) => { const r = i.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && r.width > 20 }).every((i) => i.complete && i.naturalWidth > 0), null, { timeout: 30000 })
+    await pg.addStyleTag({ content: CONSENT_CSS })
+    await pg.waitForTimeout(1200)
+  }
   try {
-    const d = await b.newPage({ viewport: { width: 1440, height: 1000 }, locale: 'en-US' })
-    await d.goto('https://eno.vn/', { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {})
-    await d.addStyleTag({ content: SKELETON_CSS })
-    await d.waitForTimeout(3000)
-    const raw = path.join(TEX, 'eno-desktop-raw.png')
-    await d.screenshot({ path: raw })
-    const top = await sharp(raw).extract({ left: 0, top: 0, width: 1440, height: 58 }).toBuffer()
-    const rest = await sharp(raw).extract({ left: 0, top: 122, width: 1440, height: 842 }).toBuffer()
-    await sharp({ create: { width: 1440, height: 900, channels: 3, background: '#ffffff' } }).composite([{ input: top, top: 0, left: 0 }, { input: rest, top: 58, left: 0 }]).png().toFile(path.join(TEX, 'eno-desktop.png'))
+    const d = await b.newPage({ viewport: { width: 1440, height: 900 }, locale: 'en-US' })
+    await d.goto(SCREEN_PAGE, { waitUntil: 'networkidle', timeout: 60000 })
+    await settle(d)
+    await d.screenshot({ path: path.join(TEX, 'eno-desktop.png') })
     const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'en-US' })
-    await p.goto('https://eno.vn/', { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {})
-    await p.addStyleTag({ content: SKELETON_CSS })
-    await p.waitForTimeout(3500)
+    await p.goto(SCREEN_PAGE, { waitUntil: 'networkidle', timeout: 60000 })
+    await settle(p)
     await p.screenshot({ path: path.join(TEX, 'eno-mobile.png') })
   } finally {
     await b.close()

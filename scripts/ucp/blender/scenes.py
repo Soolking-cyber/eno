@@ -44,17 +44,20 @@ def hero_scene(layer):
     studio(2.4, (0, 0, -0.6))
     persp_camera((0, -24, 0.4), (0, 0, 0.4), lens=50)
     F = collection('front')
-    hat(m, 'hat', loc=(-7.7, 1.4, 0.55), rot=(14, -26, 8), scale=2.1)
-    parcel(m, 'parcel', loc=(-8.2, 0.6, -4.1), rot=(14, -18, 28), scale=2.0)
-    laptop(m, 'laptop', loc=(-4.05, 0.4, -3.55), rot=(16, -4, 22), scale=3.0, screen=DESK)
-    coffee_bag(m, 'bag', loc=(-0.75, 1.0, -3.95), rot=(10, 16, -20), scale=2.4)
-    phin_cup(m, 'phin', loc=(1.65, -0.6, -4.0), rot=(12, -10, 24), scale=2.4)
-    helmet(m, 'helmet', loc=(4.6, 0.4, -2.65), rot=(30, -20, -30), scale=2.3)
-    lantern(m, 'lantern', loc=(7.05, 1.2, 0.25), rot=(0, 10, 0), scale=2.2, string=4.0)
+    # v3 composition (owner 12-09: compare with siml): an arc that dips under the form and rises at the sides, EVERY object
+    # whole inside the frame (the old bottom row sat below the camera's lower edge and was cut flat), the centre above
+    # z≈−0.3 left clear (the hero is one screen tall: the art's top 59% sits behind the copy) for the headline, subtitle and field. Frame at y=0: x ±8.6, z −3.4…4.2.
+    hat(m, 'hat', loc=(-6.7, 1.0, 1.25), rot=(18, -24, 10), scale=1.75)
+    parcel(m, 'parcel', loc=(-7.4, 0.2, -2.0), rot=(10, -14, 24), scale=1.5)
+    laptop(m, 'laptop', loc=(-4.4, 0.6, -2.0), rot=(16, -4, 22), scale=2.2, screen=DESK)
+    coffee_bag(m, 'bag', loc=(-1.35, 1.0, -2.6), rot=(10, 16, -14), scale=2.0)
+    phin_cup(m, 'phin', loc=(1.25, -0.4, -2.55), rot=(12, -10, 20), scale=2.0)
+    helmet(m, 'helmet', loc=(4.3, 0.4, -1.9), rot=(26, -20, -30), scale=1.9)
+    lantern(m, 'lantern', loc=(6.9, 1.2, 0.95), rot=(0, 10, 0), scale=1.8, string=4.2)
     B = collection('back')
-    vase(m, 'vase', loc=(-2.95, 9.0, -1.8), rot=(8, 16, -6), scale=1.6)
-    stool(m, 'stool', loc=(0.9, 9.0, -1.9), rot=(26, -24, 40), scale=2.3)
-    phone(m, 'phone', loc=(10.3, 9.0, -3.3), rot=(66, 18, -30), scale=3.0, screen=MOBILE)
+    vase(m, 'vase', loc=(-2.9, 9.0, -3.6), rot=(8, 16, -6), scale=1.5)
+    stool(m, 'stool', loc=(3.7, 9.0, -2.7), rot=(26, -24, 40), scale=2.1)
+    phone(m, 'phone', loc=(9.6, 9.0, -3.2), rot=(66, 18, -30), scale=2.7, screen=MOBILE)
     if layer == 'front':
         B.hide_render = True
     elif layer == 'back':
@@ -73,7 +76,8 @@ def hero_all():
     reset(); hero_scene('all'); finish(2400, 1050)
 
 # ---------- plaza: one orthographic camera, each tile alone on the same canvas ----------
-PZ_W, PZ_H, PZ_SCALE, PZ_TARGET, PZ_STEP = 640, 600, 4.6, (0, 0, 1.32), 2.35
+# PZ_STEP 3.05 (was 2.35): owner 12-09 "too close to each other … crowded, make a bit of space" — about half a tile between tiles.
+PZ_W, PZ_H, PZ_SCALE, PZ_TARGET, PZ_STEP = 640, 600, 4.6, (0, 0, 1.32), 3.05
 T0 = TILE_TOP
 
 def pz_base(on=False, with_tile=True):
@@ -210,9 +214,9 @@ def price_yours():
 @job
 def api_search():
     m = tile_scene()
-    phin_cup(m, 'ph', loc=(0.55, 0.3, T0), scale=0.7)
-    coffee_bag(m, 'bag', loc=(-0.05, -0.55, T0), rot=(0, 0, 40), scale=0.75)
-    magnifier(m, 'mg', loc=(0.25, -0.35, T0 + 1.45), rot=(-14, 0, 45), scale=1.35)
+    # The search the caption names (a scooter in Da Nang, 3.5 million a month): the scooter, found under the magnifier.
+    scooter(m, 'sc', loc=(-0.1, 0.25, T0), rot=(0, 0, 30), scale=0.66)
+    magnifier(m, 'mg', loc=(0.3, -0.5, T0 + 1.2), rot=(-20, 0, 45), scale=1.2)
 
 @job
 def api_listing():
@@ -353,9 +357,12 @@ def buy_home():
 def buy_fashion():
     m = buy_scene()
     RH, S = 2.45, 0.72
-    garment_rail(m, 'rail', W=1.9, H=RH, loc=(0, 0.6, 0))
-    ao_dai_hanger(m, 'ad', loc=(0, 0.6, RH - 2.92 * S), rot=(0, 0, 0), scale=S)
-    hat(m, 'hat', loc=(-2.1, 0.5, 0.7 * 0.92), rot=(46, 0, 30), scale=0.92)
+    # Turned a little so the puffy dress shows its depth and shading (square-on it read as a flat cut-out).
+    garment_rail(m, 'rail', W=1.9, H=RH, loc=(0, 0.6, 0), rot=(0, 0, -16))
+    ao_dai_hanger(m, 'ad', loc=(0, 0.6, RH - 2.92 * S), rot=(0, 0, -24), scale=S)
+    # The nón lá stands cone-up on its own small podium (lying on its side it read as a blur of straw).
+    podium(m, 'hp', r=1.0, loc=(-2.25, 0.35, 0))
+    hat(m, 'hat', loc=(-2.25, 0.35, PODIUM_TOP), rot=(0, 0, 0), scale=0.86)
     sandal(m, 's1', loc=(1.6, -0.95, 0), rot=(0, 0, -22), scale=1.2)
     sandal(m, 's2', loc=(2.15, -0.7, 0), rot=(0, 0, -8), scale=1.2)
 

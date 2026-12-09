@@ -9,7 +9,7 @@
  * landing page's hero and section titles are its whole first impression. Scoped to `.ucp-*` classes on this route, so no app
  * surface changes. Unlayered, so it outranks the utilities. Weights stay 400/700 (the two Open Runde ships).
  * Motion: entrances and the parallax are SCROLL-LINKED (the visitor drives them; nothing moves on its own for more than 5 s,
- * WCAG 2.2.2), and all of it stops under prefers-reduced-motion (the block at the end, besides globals.css's kill switch).
+ * WCAG 2.2.2) — except the logo marquee, which has its own Pause — and all of it stops under prefers-reduced-motion (the block at the end, besides globals.css's kill switch).
  */
 
 .ucp-page {
@@ -156,24 +156,25 @@
 .ucp-press-hand {
   position: absolute;
   z-index: 2;
-  left: 62%;
-  top: 62%;
-  width: 0.36em;
-  height: 0.36em;
+  left: 60%;
+  top: 46%;
+  width: 0.5em;
+  height: 0.5em;
   opacity: 0;
   pointer-events: none;
-  filter: drop-shadow(0 0.02em 0.04em color-mix(in oklab, var(--color-ink) 35%, transparent));
+  /* owner 12-09: "make the mouse clicking commerce dark so it's seen" — larger, solid ink, a thick white edge and a firm shadow */
+  filter: drop-shadow(0 0.03em 0.05em color-mix(in oklab, var(--color-ink) 55%, transparent));
 }
-.ucp-press-hand path { fill: var(--color-ink); stroke: var(--color-background); }
-.ucp-press.go .ucp-press-hand { animation: ucp-hand 2.2s cubic-bezier(0.3, 0.6, 0.2, 1) both; }
+.ucp-press-hand path { fill: var(--color-ink); stroke: var(--color-background); stroke-width: 2.2px; paint-order: stroke; }
+.ucp-press.go .ucp-press-hand { animation: ucp-hand 2.6s cubic-bezier(0.3, 0.6, 0.2, 1) both; }
 @keyframes ucp-hand {
   0% { opacity: 0; transform: translate(1.1em, 0.9em); }
-  18% { opacity: 1; }
-  45% { opacity: 1; transform: translate(0, 0); }
-  50% { transform: translate(0, 0) scale(0.86); }
-  58% { transform: translate(0, 0) scale(1); }
-  82% { opacity: 1; transform: translate(0, 0); }
-  100% { opacity: 0; transform: translate(0.5em, 0.7em); }
+  14% { opacity: 1; }
+  40% { opacity: 1; transform: translate(0, 0); }
+  46% { transform: translate(0, 0) scale(0.86); }
+  54% { transform: translate(0, 0) scale(1); }
+  90% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(0.3em, 0.4em); }
 }
 @keyframes ucp-ring { from { opacity: 0.6; transform: scale(1); } to { opacity: 0; transform: scale(1.14, 1.45); } }
 
@@ -209,6 +210,7 @@
 .ucp-terminal { background: var(--color-ink); color: var(--color-background); border-radius: 1rem; box-shadow: 0 24px 48px -12px color-mix(in oklab, var(--color-ink) 35%, transparent); }
 .ucp-terminal-bar { border-bottom: 1px solid color-mix(in oklab, var(--color-background) 12%, transparent); }
 .ucp-terminal-dim { color: color-mix(in oklab, var(--color-background) 55%, transparent); }
+.ucp-terminal-tool { color: color-mix(in oklab, var(--color-brand) 45%, var(--color-background)); }
 
 /* The tab rows under the plaza, the API block and the shop demo: cells split by hairlines, a blue line on the chosen one. */
 /* ui/tabs gives its list a fixed height; these lists wrap or carry taller cells, so they size to their content. */
@@ -282,6 +284,12 @@
 
 /* ── Logos that slide as the page scrolls (driven by the scroll, never by a clock) ─────────── */
 .ucp-logos { display: flex; gap: clamp(2.5rem, 5vw, 4.5rem); width: max-content; }
+/* The auto-scrolling logo row (owner 12-09): the one looping animation on the page, so it carries its own stop — marquee.tsx's
+   Pause button, a pause on hover and focus, and nothing under reduced motion (WCAG 2.2.2). The right padding equals the gap, so
+   moving the twice-listed row by −50% lands exactly one copy on — no seam. */
+.ucp-marquee .ucp-logos { padding-right: clamp(2.5rem, 5vw, 4.5rem); animation: ucp-marquee 40s linear infinite; }
+.ucp-marquee:hover .ucp-logos, .ucp-marquee:focus-within .ucp-logos, .ucp-marquee[data-paused] .ucp-logos { animation-play-state: paused; }
+@keyframes ucp-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ── Scroll-linked motion (view timelines where supported; still elsewhere) ─────────────────── */
 @supports (animation-timeline: view()) {
@@ -306,6 +314,6 @@
 :root:has(.ucp-page) :is(.mobile-nav, .bottom-nav-spacer) { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ucp-rise, .ucp-par-back, .ucp-par-front, .ucp-pop, .ucp-slide, .ucp-drop, .ucp-msg, .ucp-swap, .ucp-press-hand, .ucp-press-ring { animation: none !important; }
+  .ucp-marquee .ucp-logos, .ucp-rise, .ucp-par-back, .ucp-par-front, .ucp-pop, .ucp-slide, .ucp-drop, .ucp-msg, .ucp-swap, .ucp-press-hand, .ucp-press-ring { animation: none !important; }
   .ucp-tile, .ucp-btn { transition: none; }
 }

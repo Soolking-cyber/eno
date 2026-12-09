@@ -18,6 +18,7 @@ import { Plaza } from '@/components/ucp/plaza'
 import { Connect } from '@/components/ucp/connect'
 import { ApiTabs } from '@/components/ucp/api-tabs'
 import { ShopDemo } from '@/components/ucp/shop-demo'
+import { Marquee } from '@/components/ucp/marquee'
 import { AskCarousel } from '@/components/ucp/ask-carousel'
 import { UcpLangPicker } from '@/components/ucp/lang-picker'
 import { AI_MARKS, type AiMarkKey } from '@/components/ucp/ai-marks'
@@ -152,7 +153,7 @@ export default async function UcpPage({ params }: Params) {
             <Render name="hero-phone" cssWidth="100vw" priority skip={NOT_PHONE} className="ucp-par-front" />
           </div>
           <div className="ucp-hero-shade" aria-hidden />
-          <div className="ucp-wrap flex w-full flex-col items-center pt-28 pb-[60vw] text-center sm:pt-36 sm:pb-[24vw]">
+          <div className="ucp-wrap flex w-full flex-col items-center pt-28 pb-[60vw] text-center sm:pt-36 sm:pb-[18vw]">
             <h1 className="h-display ucp-h1 max-w-6xl text-ink">
               {pressBefore}<PressWord>{tr('Commerce', 'AI')}</PressWord>{pressAfter}
             </h1>
@@ -257,7 +258,7 @@ export default async function UcpPage({ params }: Params) {
                   {MANAGE_IN.map((k) => (
                     <li key={k} className="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pr-3.5 pl-2.5 text-sm text-ink">
                       <Mark k={k} />
-                      {k === 'googlegemini' ? GEMINI_CLI : k === 'modelcontextprotocol' ? tr('Any app that connects over MCP', 'Mọi ứng dụng kết nối qua MCP') : AI_MARKS[k].name}
+                      {k === 'googlegemini' ? GEMINI_CLI : k === 'modelcontextprotocol' ? tr('Any MCP app', 'Mọi ứng dụng MCP') : AI_MARKS[k].name}
                     </li>
                   ))}
                 </ul>
@@ -362,7 +363,7 @@ export default async function UcpPage({ params }: Params) {
                 </dl>
               </div>
               <div className="ucp-rule border-t px-6 py-10 sm:px-8 lg:border-t-0 lg:border-l lg:py-14">
-                <Connect mcpUrl={mcpUrl} ucpUrl={ucpDiscovery} />
+                <Connect mcpUrl={mcpUrl} ucpUrl={ucpDiscovery} example={`${RESULTS[0][0]}, ${tr('Da Nang', 'Đà Nẵng')}. ${fill(tr('{price} a month', '{price} một tháng'), 'price', vnd(RESULTS[0][1]))}`} />
                 <p className="mt-8 text-sm text-muted-foreground">{tr('Live today', 'Đang hoạt động')}</p>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {LIVE.map(([mark, name, what]) => (
@@ -394,9 +395,9 @@ export default async function UcpPage({ params }: Params) {
         {/* ── The AI apps people already ask ──────────────────────────────── */}
         <section className="ucp-sec" aria-label={tr('AI apps that work with eno', 'Ứng dụng AI dùng được với eno')}>
           <div className="ucp-wrap overflow-hidden">
-            <p className="px-6 text-base text-muted-foreground sm:px-8">{tr('Works with the AI people already ask', 'Dùng được với AI mà mọi người đang hỏi')}</p>
-            <div className="mt-8 px-6 sm:px-8">
-              <ul className="ucp-logos ucp-slide">
+            <div>
+              <Marquee label={tr('Works with the AI people already ask', 'Dùng được với AI mà mọi người đang hỏi')}>
+              <ul className="ucp-logos">
                 {[...ROW_MARKS, ...ROW_MARKS].map((k, i) => (
                   <li key={`${k}-${i}`} className="flex items-center gap-3 text-ink" aria-hidden={i >= ROW_MARKS.length}>
                     <Mark k={k} big />
@@ -404,6 +405,7 @@ export default async function UcpPage({ params }: Params) {
                   </li>
                 ))}
               </ul>
+              </Marquee>
             </div>
           </div>
         </section>
