@@ -63,6 +63,8 @@ const BRAND_HEX = new Set([
   '#4285f4', '#ea4335', '#fbbc05', '#34a853', // Google
   '#0068ff', // Zalo
   '#25d366', // WhatsApp — the official brand green; the chat contact bar offers it beside Zalo
+  '#d97757', // Claude — Anthropic's mark colour (simple-icons), on ucp.eno.vn's "works with" tiles (owner 12-09: "add more colors")
+  '#8e75b2', // Google Gemini — its simple-icons colour; the mark's gradient runs Google blue → this
 ])
 
 // ── THE PRIMITIVES GATE ───────────────────────────────────────────────────────────

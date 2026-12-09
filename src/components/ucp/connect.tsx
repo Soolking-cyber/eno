@@ -58,6 +58,7 @@ export function Connect({ mcpUrl, ucpUrl, example }: { mcpUrl: string; ucpUrl: s
           </dl>
           <p className="mt-4"><span className="ucp-terminal-dim select-none">{ASK_MARK}</span>{tr('A scooter in Da Nang, under 4 million a month', 'Xe máy ở Đà Nẵng, dưới 4 triệu một tháng')}</p>
           <p className="pl-4">{example}<span className="ucp-terminal-dim"> · {tr('Illustration', 'Minh hoạ')}</span></p>
+          <p className="mt-1"><span className="ucp-terminal-dim select-none">{ASK_MARK}</span><span className="ucp-caret ucp-loop" aria-hidden /></p>
         </div>
       </div>
       <p className="mt-6 text-sm text-muted-foreground">{tr('Works with', 'Dùng được với')}</p>

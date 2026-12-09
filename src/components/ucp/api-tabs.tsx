@@ -44,7 +44,7 @@ export function ApiTabs({ mcpPath, prices }: { mcpPath: string; prices: { month:
         <div className="ucp-rule relative flex flex-col items-center justify-center overflow-hidden border-t px-6 py-10 lg:border-t-0 lg:border-l">
           <div className="ucp-dots absolute inset-0" aria-hidden />
           <div key={w.key} className="ucp-swap relative w-full max-w-md" aria-hidden>
-            <Render name={w.pic} cssWidth="(min-width: 1024px) 448px, 80vw" />
+            <Render name={w.pic} cssWidth="(min-width: 1024px) 448px, 80vw" className="ucp-float-a ucp-loop block" />
           </div>
           <p key={`${w.key}-r`} className="ucp-swap relative mt-4 rounded-full border border-border bg-card px-5 py-2.5 text-base text-ink shadow-sm">{w.result}</p>
         </div>

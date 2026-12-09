@@ -12,7 +12,8 @@ import { Render, type RenderName } from './renders'
  * "How it works": siml's isometric plaza, in Vietnam — eight aisles around eno's shophouse, each a Blender tile rendered alone
  * from ONE orthographic camera (scripts/ucp/blender/), so tiles stack on a grid read from plaza.json. Picking an aisle (its tab,
  * or a tap on its tile) lifts the tile onto a lit slab and shows the question it stands for. Nothing changes by itself: the
- * shophouse's chat bubble drops onto it as the block scrolls in (scroll-linked), and that is all the motion (WCAG 2.2.2).
+ * shophouse's chat bubble drops onto it as the block scrolls in (scroll-linked), then bobs gently (a `ucp-loop`: the page's motion
+ * switch stops it, WCAG 2.2.2).
  */
 // plaza.json (written by scripts/ucp/blender-render.mjs): tile (i, j)'s centre sits at tileCenter + i*stepI + j*stepJ, in px of
 // the canvas every tile shares; +i runs right-and-down on screen, +j right-and-up, so a larger i - j is nearer the viewer.
@@ -69,7 +70,7 @@ export function Plaza() {
             return i < 0 ? (
               <div key={name} className="ucp-tile pointer-events-none" style={{ left: b.left, top: b.top, width: b.width, zIndex: b.depth + 10 }} aria-hidden>
                 {pic}
-                <div className="ucp-drop absolute inset-0"><Render name="pz-shop-bubble" cssWidth="(min-width: 1024px) 200px, 34vw" /></div>
+                <div className="ucp-drop absolute inset-0"><Render name="pz-shop-bubble" cssWidth="(min-width: 1024px) 200px, 34vw" className="ucp-float-s ucp-loop block" /></div>
               </div>
             ) : (
               // A shortcut for the pointer only: the tab row below is the control (keyboard and screen readers use it).

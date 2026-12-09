@@ -102,10 +102,10 @@ def phone(m, name='phone', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None,
         cyl(name + '_lens', 0.035, 0.025, m['smoke'], loc=(dx, dy, -0.04), parent=cam, bev=0.006)
     return g
 
-def laptop(m, name='laptop', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None, screen=None, angle=108):
+def laptop(m, name='laptop', loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0, parent=None, screen=None, angle=108, body='space'):
     g = group(name, loc, rot, scale, parent)
     W, D, T = 1.6, 1.08, 0.05
-    alu = m['space']
+    alu = m[body]
     rrect_slab(name + '_base', W, D, T, 0.06, 0.018, alu, parent=g)
     plane(name + '_keys', 1.36, 0.46, mat_brick_keys(), loc=(0, 0.17, T + 0.0015), parent=g)
     rrect_slab(name + '_pad', 0.56, 0.32, 0.002, 0.03, 0.0, mat_metal('space2', '#6c7683', 0.42), loc=(0, -0.27, T), parent=g)

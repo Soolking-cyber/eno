@@ -44,20 +44,30 @@ def hero_scene(layer):
     studio(2.4, (0, 0, -0.6))
     persp_camera((0, -24, 0.4), (0, 0, 0.4), lens=50)
     F = collection('front')
-    # v3 composition (owner 12-09: compare with siml): an arc that dips under the form and rises at the sides, EVERY object
-    # whole inside the frame (the old bottom row sat below the camera's lower edge and was cut flat), the centre above
-    # z≈−0.3 left clear (the hero is one screen tall: the art's top 59% sits behind the copy) for the headline, subtitle and field. Frame at y=0: x ±8.6, z −3.4…4.2.
-    hat(m, 'hat', loc=(-6.7, 1.0, 1.25), rot=(18, -24, 10), scale=1.75)
-    parcel(m, 'parcel', loc=(-7.4, 0.2, -2.0), rot=(10, -14, 24), scale=1.5)
-    laptop(m, 'laptop', loc=(-4.4, 0.6, -2.0), rot=(16, -4, 22), scale=2.2, screen=DESK)
-    coffee_bag(m, 'bag', loc=(-1.35, 1.0, -2.6), rot=(10, 16, -14), scale=2.0)
-    phin_cup(m, 'phin', loc=(1.25, -0.4, -2.55), rot=(12, -10, 20), scale=2.0)
-    helmet(m, 'helmet', loc=(4.3, 0.4, -1.9), rot=(26, -20, -30), scale=1.9)
-    lantern(m, 'lantern', loc=(6.9, 1.2, 0.95), rot=(0, 10, 0), scale=1.8, string=4.2)
+    # v5 "zen" composition (owner 12-09: "the background composition is not good enough make it super zen", siml for ideas).
+    # siml floats ~10 small objects on one calm smile-shaped arc under the copy, each whole, none touching, a muted palette.
+    # Measured copy box (1280–1920 wide, art bottom-anchored at 24:10.5): the copy holds |x| < 4.6 down to z ≈ −0.3 (form
+    # |x| < 4.5, subtitle up to |x| < 5.2 at z 2.4–3.7). So: the centre trio sits low (z ≈ −2.5), the arc rises at the sides
+    # and only the far-side pieces (|x| > 6) come up beside the subtitle. ~1 object-width of air between neighbours.
+    # Back layer (y = 9) appears ×0.727 smaller and nearer the centre: its positions are written as apparent ones.
+    def back(x, z, s):                       # apparent (x, z, scale) at y = 0 → the real ones at y = 9
+        k = 24 / 33
+        return (x / k, 9.0, 0.4 + (z - 0.4) / k), s / k
+    # Three groups of three — left column, low centre trio, right column — so nothing crowds and the eye rests on the copy.
+    # With the hero's bottom pad at 14vw (one 1440×900 screen) the copy reaches z ≈ −1.0 (counts, |x| < 2.6) and −0.55 (form,
+    # |x| < 4.0): the trio's tops stay under −1.6, the inner pieces of the columns under −0.9.
+    hat(m, 'hat', loc=(-6.8, 0.6, 1.55), rot=(24, -16, 14), scale=1.12)
+    laptop(m, 'laptop', loc=(-5.35, 0.6, -2.15), rot=(16, -4, 22), scale=1.42, screen=DESK, body='alu')
+    coffee_bag(m, 'bag', loc=(-2.3, 0.8, -2.45), rot=(10, 16, -14), scale=1.22)
+    phin_cup(m, 'phin', loc=(0.1, -0.2, -2.5), rot=(12, -10, 20), scale=1.26)
+    stool(m, 'stool', loc=(2.5, 0.4, -2.3), rot=(22, -20, 34), scale=1.26)
+    helmet(m, 'helmet', loc=(5.3, 0.4, -1.95), rot=(26, -20, -30), scale=1.18)
+    lantern(m, 'lantern', loc=(6.9, 1.0, 1.5), rot=(0, 10, 0), scale=1.12)
     B = collection('back')
-    vase(m, 'vase', loc=(-2.9, 9.0, -3.6), rot=(8, 16, -6), scale=1.5)
-    stool(m, 'stool', loc=(3.7, 9.0, -2.7), rot=(26, -24, 40), scale=2.1)
-    phone(m, 'phone', loc=(9.6, 9.0, -3.2), rot=(66, 18, -30), scale=2.7, screen=MOBILE)
+    (bl, bs) = back(-7.4, -0.45, 0.98)
+    parcel(m, 'parcel', loc=bl, rot=(14, -18, 28), scale=bs)
+    (pl, ps) = back(7.5, -0.5, 1.62)
+    phone(m, 'phone', loc=pl, rot=(66, 18, -30), scale=ps, screen=MOBILE)
     if layer == 'front':
         B.hide_render = True
     elif layer == 'back':

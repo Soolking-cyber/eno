@@ -10,7 +10,8 @@ import { apexOrigin } from '@/lib/teachers/host'
 import { ucpUrl } from '@/lib/ucp-host'
 import { organizationId, pageShare } from '@/lib/site-identity'
 import { COMPANY } from '@/lib/site-legal'
-import { ArrowRight, ArrowUpRight, Check, MessageCircle, Mic, Plus } from '@/components/ui/icons'
+import { ArrowRight, ArrowUpRight, Check, Languages, MessageCircle, Mic, Plus, ScanLine, Store } from '@/components/ui/icons'
+import { CountUp, InView, MotionToggle, Typed } from '@/components/ucp/motion'
 import { AddShop } from '@/components/ucp/add-shop'
 import { IntakeForm } from '@/components/ucp/intake-form'
 import { PressWord } from '@/components/ucp/press-word'
@@ -145,15 +146,17 @@ export default async function UcpPage({ params }: Params) {
       <main id="main" tabIndex={-1} className="relative z-10 flex-1">
         {/* ── Hero: the loudest thing on the page ─────────────────────────── */}
         <section className="ucp-hero -mt-16 flex">
-          <div className="ucp-hero-media aspect-[24/10.5] max-sm:hidden" aria-hidden>
-            <Render name="hero-back" cssWidth="100vw" priority skip={PHONE_ONLY} className="ucp-hero-layer ucp-par-back" />
-            <Render name="hero-front" cssWidth="100vw" priority skip={PHONE_ONLY} className="ucp-hero-layer ucp-par-front" />
+          <div className="ucp-hero-media ucp-drift ucp-loop aspect-[24/10.5] max-sm:hidden" aria-hidden>
+            <Render name="hero-back" cssWidth="100vw" priority skip={PHONE_ONLY} className="ucp-hero-layer ucp-par-back" imgClassName="block h-auto w-full select-none ucp-float-b ucp-loop" />
+            <Render name="hero-front" cssWidth="100vw" priority skip={PHONE_ONLY} className="ucp-hero-layer ucp-par-front" imgClassName="block h-auto w-full select-none ucp-float-f ucp-loop" />
           </div>
-          <div className="ucp-hero-media sm:hidden" aria-hidden>
-            <Render name="hero-phone" cssWidth="100vw" priority skip={NOT_PHONE} className="ucp-par-front" />
+          <div className="ucp-hero-media ucp-drift ucp-loop sm:hidden" aria-hidden>
+            <Render name="hero-phone" cssWidth="100vw" priority skip={NOT_PHONE} className="ucp-par-front" imgClassName="block h-auto w-full select-none ucp-float-f ucp-loop" />
           </div>
           <div className="ucp-hero-shade" aria-hidden />
-          <div className="ucp-wrap flex w-full flex-col items-center pt-28 pb-[60vw] text-center sm:pt-36 sm:pb-[18vw]">
+          {/* The page-wide stop for the looping animations (WCAG 2.2.2): here at the top, and again beside the logo row. */}
+          <div className="absolute bottom-4 left-4 z-10"><MotionToggle /></div>
+          <div className="ucp-wrap flex w-full flex-col items-center pt-28 pb-[60vw] text-center sm:pt-36 sm:pb-[14vw]">
             <h1 className="h-display ucp-h1 max-w-6xl text-ink">
               {pressBefore}<PressWord>{tr('Commerce', 'AI')}</PressWord>{pressAfter}
             </h1>
@@ -272,74 +275,123 @@ export default async function UcpPage({ params }: Params) {
           <div className="ucp-wrap">
             <h2 className="ucp-h2xl ucp-rise max-w-4xl px-6 sm:px-8 lg:max-w-none">{tr('Everything a sale needs.', 'Mọi thứ một đơn hàng cần.')}</h2>
             <div className="mt-12 grid gap-5 px-2 sm:px-8 md:grid-cols-2 lg:grid-cols-3">
+              {/* Each card is a small, true-to-life piece of the product, labelled Illustration, that plays once as it scrolls in
+                  (motion.tsx InView); the few loops — caret, flowing dashes, the courier — stop with the page's motion switch. */}
               <Feature tag={illustration} title={tr('Search', 'Tìm kiếm')} body={tr('Plain words in, in any of 23 languages. The listings that fit out, priced in đồng.', 'Lời nói thường, bằng một trong 23 ngôn ngữ. Trả về các tin phù hợp, giá bằng đồng.')}>
-                <div className="w-full max-w-80 space-y-2">
+                <div className="w-full max-w-80">
                   <div className="rounded-2xl border border-border bg-card p-3 shadow-sm">
-                    <p className="text-sm text-ink">{tr('A scooter in Da Nang, under 4 million a month', 'Xe máy ở Đà Nẵng, dưới 4 triệu một tháng')}</p>
-                    <div className="mt-3 flex items-center gap-2">
-                      <span className="flex size-7 items-center justify-center rounded-full border border-border text-muted-foreground" aria-hidden><Plus className="size-3.5" /></span>
-                      <span className="rounded-full border border-border px-2.5 py-0.5 text-t-meta font-bold text-brand">{WORDMARK}</span>
-                      <Mic className="ml-auto size-4 text-muted-foreground" aria-hidden />
-                      <span className="flex size-7 items-center justify-center rounded-full bg-brand text-primary-foreground" aria-hidden><ArrowRight className="size-3.5 -rotate-90" /></span>
+                    <p className="min-h-10 text-sm text-ink"><Typed text={tr('A scooter in Da Nang, under 4 million a month', 'Xe máy ở Đà Nẵng, dưới 4 triệu một tháng')} /></p>
+                    <div className="mt-2 flex items-center gap-2">
+                      <span className="flex size-7 items-center justify-center rounded-full border border-border text-muted-foreground"><Plus className="size-3.5" /></span>
+                      <span className="flex items-center gap-1.5 rounded-full border border-border px-2.5 py-0.5 text-t-meta font-bold text-brand"><span className="size-2 rounded-full bg-brand" />{WORDMARK}</span>
+                      <Mic className="ml-auto size-4 text-muted-foreground" />
+                      <span className="ucp-send flex size-7 items-center justify-center rounded-full bg-brand text-primary-foreground"><ArrowRight className="size-3.5 -rotate-90" /></span>
                     </div>
                   </div>
-                  {RESULTS.map(([name, price]) => (
-                    <div key={name} className="flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-2.5">
-                      <span className="size-8 shrink-0 rounded-lg bg-tint" aria-hidden />
-                      <span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold text-ink">{name}</span><span className="block text-t-meta text-muted-foreground">{tr('Da Nang · a month', 'Đà Nẵng · một tháng')}</span></span>
-                      <span className="text-sm font-bold text-ink">{vnd(price)}</span>
-                    </div>
-                  ))}
+                  <div className="ucp-fade-list mt-2 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+                    {RESULTS.map(([name, price], i) => (
+                      <div key={name} className={`ucp-seq flex items-center gap-3 px-3 py-2.5 ${i ? 'border-t border-border' : ''}`} style={{ '--d': `${1.5 + i * 0.18}s` } as React.CSSProperties}>
+                        <Thumb src={RESULT_THUMBS[i]} />
+                        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold text-ink">{name}</span><span className="block text-t-meta text-muted-foreground">{tr('Da Nang · Free now', 'Đà Nẵng · Còn xe')}</span></span>
+                        <span className="text-right"><span className="block text-sm font-bold text-ink">{vnd(price)}</span><span className="block text-t-meta text-muted-foreground">{tr('a month', 'một tháng')}</span></span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </Feature>
               <Feature tag={illustration} title={tr('Translated chat', 'Nhắn tin có dịch')} body={tr('Buyers write in their language and you answer in yours. eno translates both ways.', 'Người mua viết bằng ngôn ngữ của họ, bạn trả lời bằng tiếng Việt. eno dịch cả hai chiều.')}>
-                <div className="w-full max-w-80 space-y-2.5">
-                  <ChatLine side="them" lang={LANG_EN} text={DEMO_EN} />
-                  <ChatLine side="them" lang={LANG_VI} text={DEMO_VI} soft />
-                  <ChatLine side="me" lang={LANG_VI} text={DEMO_REPLY_VI} />
+                <div className="w-full max-w-80 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+                  <div className="flex items-center gap-2.5 border-b border-border px-3 py-2">
+                    <Thumb src={RESULT_THUMBS[0]} small />
+                    <span className="min-w-0 flex-1"><span className="block truncate text-t-meta font-bold text-ink">{RESULTS[0][0]}</span><span className="block text-t-meta text-muted-foreground">{vnd(RESULTS[0][1])}</span></span>
+                    <span className="flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-t-meta text-brand"><Languages className="size-3" />{tr('Translating', 'Đang dịch')}</span>
+                  </div>
+                  <div className="space-y-2 p-3">
+                    <ChatLine side="them" lang={LANG_EN} text={DEMO_EN} d="0.2s" />
+                    <ChatLine side="them" lang={LANG_VI} text={DEMO_VI} soft d="0.9s" />
+                    <div className="relative">
+                      <ChatLine side="me" lang={LANG_VI} text={DEMO_REPLY_VI} d="2.5s" />
+                      <div className="ucp-typing absolute right-9 bottom-0 flex gap-1 rounded-full bg-tint px-3 py-2.5" style={{ '--d': '1.5s' } as React.CSSProperties}><i /><i /><i /></div>
+                    </div>
+                    <p className="ucp-seq text-right text-t-meta text-muted-foreground" style={{ '--d': '2.9s' } as React.CSSProperties}>{tr('Sent in English to the buyer', 'Đã gửi cho người mua bằng tiếng Anh')}</p>
+                  </div>
                 </div>
               </Feature>
               <Feature tag={illustration} title={tr('Payments', 'Thanh toán')} soon={tr('Coming soon', 'Sắp có')} body={tr('Checkout inside the chat, through licensed payment partners.', 'Thanh toán ngay trong khung chat, qua đối tác thanh toán được cấp phép.')}>
-                <div className="w-full max-w-72 rounded-2xl border border-border bg-card p-4 shadow-sm">
-                  <div className="flex items-center justify-between text-sm"><span className="font-bold text-ink">{tr('QR bank transfer', 'Chuyển khoản QR')}</span><span className="font-bold text-ink">{vnd(3500000)}</span></div>
-                  <div className="mt-3 flex items-center gap-4">
-                    <svg viewBox="0 0 21 21" className="size-24 shrink-0 text-ink" aria-hidden focusable="false">{QR.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill="currentColor" />)}</svg>
-                    <p className="text-t-meta text-muted-foreground">{tr('Scan with any banking app.', 'Quét bằng ứng dụng ngân hàng bất kỳ.')}</p>
+                <div className="w-full max-w-80 space-y-2">
+                  <p className="ucp-seq ml-auto w-fit rounded-2xl rounded-br-md bg-brand px-3.5 py-2 text-sm text-primary-foreground" style={{ '--d': '0.2s' } as React.CSSProperties}>{tr('Great, I’ll take it. How do I pay?', 'Ok, mình lấy nhé. Thanh toán thế nào?')}</p>
+                  <div className="ucp-seq rounded-2xl border border-border bg-card p-4 shadow-sm" style={{ '--d': '0.7s' } as React.CSSProperties}>
+                    <div className="flex items-center justify-between text-sm"><span className="flex items-center gap-2 font-bold text-ink"><ScanLine className="size-4 text-brand" />{tr('QR bank transfer', 'Chuyển khoản QR')}</span><span className="font-bold text-ink">{vnd(3500000)}</span></div>
+                    <div className="mt-3 flex items-center gap-4">
+                      <span className="relative block size-24 shrink-0 overflow-hidden">
+                        <svg viewBox="0 0 21 21" className="size-24 text-ink" focusable="false">{QR.map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill="currentColor" />)}</svg>
+                        <span className="ucp-scan ucp-loop" />
+                      </span>
+                      <span className="min-w-0 space-y-1.5">
+                        <span className="block text-t-meta text-muted-foreground">{tr('Scan with any banking app.', 'Quét bằng ứng dụng ngân hàng bất kỳ.')}</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-tint px-2 py-0.5 text-t-meta whitespace-nowrap text-body"><span className="ucp-blip ucp-loop size-1.5 rounded-full bg-warning" />{tr('Awaiting transfer', 'Chờ chuyển khoản')}</span>
+                      </span>
+                    </div>
                   </div>
                 </div>
               </Feature>
               <Feature title={tr('Distribution', 'Phân phối')} body={tr('Add your shop once. Every AI app connected to eno can find it, at your price and stock.', 'Thêm cửa hàng một lần. Mọi ứng dụng AI kết nối với eno đều tìm thấy, đúng giá và tồn kho của bạn.')}>
-                <div className="flex w-full max-w-64 flex-col items-center">
-                  <span className="rounded-full border border-border bg-card px-4 py-1.5 text-sm font-bold text-ink shadow-sm">{tr('Your shop on eno', 'Cửa hàng của bạn trên eno')}</span>
-                  <span className="h-5 border-l border-dashed border-brand" aria-hidden />
-                  <div className="grid w-full grid-cols-3 gap-2.5 border-t border-dashed border-brand pt-5">
-                    {GRID_MARKS.map((k) => <span key={k} className="flex aspect-square items-center justify-center rounded-xl border border-border bg-card text-ink shadow-sm"><Mark k={k} big /></span>)}
+                <div className="flex w-full max-w-72 flex-col items-center">
+                  <span className="ucp-seq flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pr-1.5 pl-3 text-sm font-bold whitespace-nowrap text-ink shadow-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
+                    <Store className="size-4 text-brand" />{tr('Your shop on eno', 'Cửa hàng trên eno')}
+                    <span className="rounded-full bg-tint px-2 py-0.5 text-t-meta font-normal text-body">{fill(tr('{n} products', '{n} sản phẩm'), 'n', formatInteger(128, money))}</span>
+                  </span>
+                  <svg viewBox="0 0 288 34" className="h-auto w-full text-brand" focusable="false">
+                    <path d={TREE} className="ucp-flow ucp-loop" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 4" strokeLinecap="round" />
+                  </svg>
+                  <div className="grid w-full grid-cols-3 gap-2.5">
+                    {GRID_MARKS.map((k, i) => <span key={k} className="ucp-tilemark ucp-loop flex aspect-square items-center justify-center rounded-2xl border border-border bg-card text-ink shadow-sm" style={{ '--i': i } as React.CSSProperties}><Mark k={k} big color /></span>)}
                   </div>
                 </div>
               </Feature>
               <Feature tag={illustration} title={tr('Analytics', 'Thống kê')} body={tr('Views and messages for every listing, in your eno account or through your agent.', 'Lượt xem và tin nhắn của từng tin, trong tài khoản eno hoặc qua agent của bạn.')}>
                 <div className="w-full max-w-80">
                   <div className="flex gap-8">
-                    <p><span className="block text-t-meta text-muted-foreground">{tr('Views', 'Lượt xem')}</span><span className="text-t-figure font-bold text-ink">{formatInteger(1359, money)}</span></p>
-                    <p><span className="block text-t-meta text-muted-foreground">{tr('Messages', 'Tin nhắn')}</span><span className="text-t-figure font-bold text-brand">{formatInteger(193, money)}</span></p>
+                    <p><span className="block text-t-meta text-muted-foreground">{tr('Views', 'Lượt xem')}</span><span className="text-t-figure font-bold text-ink"><CountUp value={1359} locale={money} /></span></p>
+                    <p><span className="block text-t-meta text-muted-foreground">{tr('Messages', 'Tin nhắn')}</span><span className="text-t-figure font-bold text-brand"><CountUp value={193} locale={money} /></span></p>
                   </div>
-                  <svg viewBox="0 0 320 110" className="mt-3 w-full text-brand" aria-hidden focusable="false">
-                    <path d={CHART_AREA} className="fill-brand-50" />
-                    <path d={CHART_LINE} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                    <path d={CHART_BASE} fill="none" className="stroke-border" strokeWidth="1.5" strokeDasharray="3 4" />
-                  </svg>
+                  <div className="relative mt-4">
+                    <svg viewBox="0 0 320 110" className="block w-full text-brand" focusable="false">
+                      <defs><linearGradient id="ucp-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="currentColor" stopOpacity="0.24" /><stop offset="1" stopColor="currentColor" stopOpacity="0" /></linearGradient></defs>
+                      {[20, 55, 90].map((y) => <path key={y} d={`M0 ${y} H320`} className="stroke-border" strokeWidth="1" />)}
+                      <path d={CHART_AREA} fill="url(#ucp-area)" className="ucp-area" />
+                      <path d={CHART_BASE} fill="none" className="stroke-line-strong" strokeWidth="1.5" strokeDasharray="3 4" />
+                      <path d={CHART_LINE} pathLength={1} className="ucp-draw" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                      <circle cx="240" cy="30" r="9" className="ucp-ring ucp-loop fill-brand" opacity="0.18" />
+                      <circle cx="240" cy="30" r="4.5" className="ucp-point fill-card stroke-brand" strokeWidth="2.5" />
+                    </svg>
+                    <span className="ucp-tip absolute rounded-lg bg-ink px-2 py-1 text-t-meta font-bold whitespace-nowrap text-background" style={{ left: '75%', top: '27%' }}>{fill(tr('{n} views today', '{n} lượt xem hôm nay'), 'n', formatInteger(212, money))}</span>
+                  </div>
                 </div>
               </Feature>
               <Feature tag={illustration} title={tr('Delivery', 'Giao hàng')} soon={tr('Coming soon', 'Sắp có')} body={tr('Book a Vietnamese courier from the order: same day in the city, or nationwide.', 'Đặt đơn vị vận chuyển Việt Nam ngay từ đơn hàng: trong ngày nội thành, hoặc toàn quốc.')}>
                 <div className="relative w-full max-w-80 overflow-hidden rounded-2xl border border-border bg-card">
-                  <svg viewBox="0 0 320 150" className="block w-full" aria-hidden focusable="false">
-                    {MAP_STREETS.map((d) => <path key={d} d={d} className="stroke-tint" strokeWidth="9" fill="none" />)}
-                    <path d={MAP_ROUTE} fill="none" className="stroke-brand" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                    <circle cx="40" cy="118" r="5" className="fill-card stroke-brand" strokeWidth="3" />
-                    <circle cx="268" cy="36" r="6" className="fill-brand" />
+                  <svg viewBox="0 0 320 180" className="block w-full" focusable="false">
+                    <rect width="320" height="180" className="fill-tint" />
+                    <path d={MAP_RIVER} fill="none" className="stroke-brand-50" strokeWidth="22" strokeLinecap="round" />
+                    <rect x="128" y="70" width="76" height="16" rx="5" className="fill-success" opacity="0.2" />
+                    <rect x="230" y="50" width="50" height="34" rx="6" className="fill-success" opacity="0.2" />
+                    {MAP_STREETS.map((d) => <path key={d} d={d} className="stroke-card" strokeWidth="8" fill="none" />)}
+                    <path d={MAP_AVENUE} className="stroke-card" strokeWidth="12" fill="none" />
+                    <path d={MAP_ROUTE} fill="none" className="stroke-brand" strokeWidth="3" strokeDasharray="2 5" strokeLinecap="round" opacity="0.55" />
+                    <path d={MAP_ROUTE} pathLength={1} className="ucp-draw stroke-brand" fill="none" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" style={{ '--len': '0.62' } as React.CSSProperties} />
+                    <circle cx="30" cy="92" r="5" className="fill-card stroke-brand" strokeWidth="3" />
+                    <circle r="6" className="ucp-rider ucp-loop fill-brand stroke-card" strokeWidth="2.5" />
+                    <circle cx="262" cy="40" r="10" className="ucp-ring ucp-loop fill-ink" opacity="0.12" />
+                    <path d={MAP_PIN} className="fill-ink" />
+                    <circle cx="262" cy="23" r="3.5" className="fill-card" />
                   </svg>
-                  <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-2 shadow-sm">
-                    <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-ink">{tr('On the way', 'Đang giao')}</span><span className="block text-t-meta text-muted-foreground">{tr('Arrives today, by 6 PM', 'Giao hôm nay, trước 18:00')}</span></span>
+                  <div className="ucp-seq absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-2 shadow-sm" style={{ '--d': '1.2s' } as React.CSSProperties}>
+                    <Thumb src={PARCEL_THUMB} small />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-2"><span className="text-sm font-bold text-ink">{tr('On the way', 'Đang giao')}</span><span className="rounded-full bg-brand-50 px-2 py-px text-t-meta text-brand">{tr('2 stops away', 'Còn 2 điểm')}</span></span>
+                      <span className="block truncate text-t-meta text-muted-foreground">{tr('Arrives today, by 6 PM', 'Giao hôm nay, trước 18:00')}</span>
+                    </span>
                   </div>
                 </div>
               </Feature>
@@ -488,10 +540,10 @@ export default async function UcpPage({ params }: Params) {
                 <div className="mt-8 flex flex-wrap gap-3"><AddShop privacyHref={privacyHref} />{call}</div>
               </div>
               <div className="relative mx-auto w-full max-w-xl px-6 pb-12 lg:py-12" aria-hidden>
-                <div className="ucp-pop"><Render name="mission-shop" cssWidth="(min-width: 1024px) 560px, 86vw" /></div>
-                <div className="ucp-pop absolute top-4 left-4 w-1/5"><Render name="mission-b1" cssWidth="120px" /></div>
-                <div className="ucp-pop absolute top-0 right-6 w-1/5"><Render name="mission-b2" cssWidth="120px" /></div>
-                <div className="ucp-pop absolute right-0 bottom-10 w-1/6"><Render name="mission-b3" cssWidth="100px" /></div>
+                <div className="ucp-pop"><Render name="mission-shop" cssWidth="(min-width: 1024px) 560px, 86vw" className="ucp-float-m ucp-loop block" /></div>
+                <div className="ucp-pop absolute top-4 left-4 w-1/5"><Render name="mission-b1" cssWidth="120px" className="ucp-drift-b ucp-loop block" /></div>
+                <div className="ucp-pop absolute top-0 right-6 w-1/5"><Render name="mission-b2" cssWidth="120px" className="ucp-drift-b ucp-drift-2 ucp-loop block" /></div>
+                <div className="ucp-pop absolute right-0 bottom-10 w-1/6"><Render name="mission-b3" cssWidth="100px" className="ucp-drift-b ucp-drift-3 ucp-loop block" /></div>
               </div>
             </div>
           </div>
@@ -574,8 +626,19 @@ const QR: [number, number][] = (() => {
 const CHART_LINE = 'M4 92 C40 88 58 80 84 74 S130 58 160 56 S214 40 240 30 S292 14 316 8'
 const CHART_AREA = `${CHART_LINE} L316 110 L4 110 Z`
 const CHART_BASE = 'M4 100 C80 98 160 92 316 70'
-const MAP_STREETS = ['M0 30 H320', 'M0 78 H320', 'M0 124 H320', 'M60 0 V150', 'M150 0 V150', 'M238 0 V150', 'M0 150 L120 0', 'M200 150 L320 20']
-const MAP_ROUTE = 'M40 118 H150 V78 H238 V36 H268'
+const MAP_STREETS = ['M0 24 H320', 'M0 62 H320', 'M0 92 H320', 'M60 0 V180', 'M118 0 V180', 'M214 0 V180', 'M290 0 V180']
+// The courier's route on the delivery card (viewBox 320×180; the status card covers y > ~120). The rider (ucp.css) rides this same
+// path with offset-path — keep the two in step.
+const MAP_ROUTE = 'M30 92 H118 V62 H214 V40 H262'
+const MAP_AVENUE = 'M-10 168 L330 -6'
+const MAP_RIVER = 'M-20 122 C60 104 120 126 190 112 S290 84 340 96'
+// A map pin (teardrop) with its point on the route's end, (262, 40).
+const MAP_PIN = 'M262 12 a11 11 0 0 1 11 11 c0 8 -11 17 -11 17 s-11 -9 -11 -17 a11 11 0 0 1 11 -11 z'
+// The distribution tree: from the shop pill down, across, and down to the three columns of tiles (viewBox 288×34).
+const TREE = 'M144 0 V14 M144 14 H48 M144 14 H240 M48 14 V34 M144 14 V34 M240 14 V34' // every stroke runs away from the shop, so the dashes flow outward
+// Illustration photos for the sample search (generated, no brands) and the delivery card.
+const RESULT_THUMBS = ['/ucp/photo/scooter-blue-160.webp', '/ucp/photo/scooter-cream-160.webp']
+const PARCEL_THUMB = '/ucp/photo/parcel-coffee-160.webp'
 // The operator as /about and /contact name it (src/lib/site-legal.ts), never a second copy here. The year per render, not per process.
 const operatorLine = () => (COMPANY.registered ? `© ${new Date().getFullYear()} ${COMPANY.nameEn} · ${COMPANY.address}` : `© ${new Date().getFullYear()} eno.vn`)
 // The public phone, only when it is a real Vietnamese number (an unregistered operator's reads "đang cập nhật").
@@ -590,10 +653,19 @@ function splitPress(t: string): [string, string] {
   return [a, b]
 }
 
-function Mark({ k, big = false }: { k: AiMarkKey; big?: boolean }) {
+// Brand colours for the distribution tiles (owner 12-09: "add more colors"), from simple-icons; the rest stay in ink, as siml's do.
+const MARK_FILL: Partial<Record<AiMarkKey, string>> = { claude: '#d97757', googlegemini: 'url(#ucp-gemini)' }
+
+function Mark({ k, big = false, color = false }: { k: AiMarkKey; big?: boolean; color?: boolean }) {
   const m = AI_MARKS[k]
   const size = big ? 'size-7' : 'size-4'
-  if (m.path) return <svg viewBox="0 0 24 24" className={`${size} shrink-0`} aria-hidden focusable="false"><path d={m.path} fill="currentColor" /></svg>
+  const fillWith = (color && MARK_FILL[k]) || 'currentColor'
+  if (m.path) return (
+    <svg viewBox="0 0 24 24" className={`${size} shrink-0`} aria-hidden focusable="false">
+      {fillWith.startsWith('url(') ? <defs><linearGradient id="ucp-gemini" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#4285f4" /><stop offset="1" stopColor="#8e75b2" /></linearGradient></defs> : null}
+      <path d={m.path} fill={fillWith} />
+    </svg>
+  )
   // No mark for this product (see ai-marks.ts): a plain chat glyph keeps the row even.
   return <MessageCircle className={`${size} shrink-0`} aria-hidden />
 }
@@ -628,9 +700,9 @@ const outOf = (s: AgentScore) => [s.score, s.max].join('/')
 function Feature({ title, body, soon, tag, children }: { title: string; body: string; soon?: string; tag?: string; children: React.ReactNode }) {
   return (
     <div className="ucp-card ucp-rise flex flex-col overflow-hidden">
-      <div className="relative flex h-72 items-center justify-center px-6 pt-6">
+      <div className="relative flex h-84 items-center justify-center px-6 pt-12">
         {tag ? <span className="absolute top-4 right-4 rounded-full bg-tint px-2.5 py-1 text-t-meta text-body">{tag}</span> : null}
-        <div className="flex w-full items-center justify-center" aria-hidden>{children}</div>
+        <div className="flex w-full items-center justify-center" aria-hidden><InView className="flex w-full items-center justify-center">{children}</InView></div>
       </div>
       <div className="px-6 pt-4 pb-7 sm:px-7">
         <h3 className="ucp-h4 flex items-center gap-3 text-ink">{title}{soon ? <span className="rounded-full border border-border bg-card px-2.5 py-0.5 text-t-meta font-normal tracking-normal text-body">{soon}</span> : null}</h3>
@@ -640,13 +712,19 @@ function Feature({ title, body, soon, tag, children }: { title: string; body: st
   )
 }
 
-function ChatLine({ side, lang, text, soft = false }: { side: 'me' | 'them'; lang: string; text: string; soft?: boolean }) {
+function ChatLine({ side, lang, text, soft = false, d }: { side: 'me' | 'them'; lang: string; text: string; soft?: boolean; d?: string }) {
   return (
-    <div className={`flex items-end gap-2 ${side === 'me' ? 'flex-row-reverse' : ''}`}>
+    <div className={`flex items-end gap-2 ${side === 'me' ? 'flex-row-reverse' : ''} ${d ? 'ucp-seq' : ''}`} style={d ? ({ '--d': d } as React.CSSProperties) : undefined}>
       <span className="mb-1 rounded-full border border-border bg-card px-1.5 text-t-meta text-muted-foreground">{lang}</span>
       <p className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-sm ${side === 'me' ? 'rounded-br-md bg-brand text-primary-foreground' : soft ? 'rounded-bl-md border border-dashed border-brand bg-card text-ink' : 'rounded-bl-md bg-card text-ink shadow-sm'}`}>{text}</p>
     </div>
   )
+}
+
+/** A small illustration photo (generated for this page: no brands, no people), in a tinted rounded square. */
+function Thumb({ src, small = false }: { src: string; small?: boolean }) {
+  const box = small ? 'size-8' : 'size-11'
+  return <img src={src} alt="" width={160} height={160} loading="lazy" decoding="async" className={`${box} shrink-0 rounded-lg bg-tint object-cover`} />
 }
 
 function Price({ kicker, big, lead, rest, rows, note, cta, border = false }: { kicker: string; big: string; lead: string; rest: string; rows: [string, string][]; note?: string; cta: React.ReactNode; border?: boolean }) {

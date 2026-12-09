@@ -284,12 +284,12 @@
 
 /* ── Logos that slide as the page scrolls (driven by the scroll, never by a clock) ─────────── */
 .ucp-logos { display: flex; gap: clamp(2.5rem, 5vw, 4.5rem); width: max-content; }
-/* The auto-scrolling logo row (owner 12-09): the one looping animation on the page, so it carries its own stop — marquee.tsx's
-   Pause button, a pause on hover and focus, and nothing under reduced motion (WCAG 2.2.2). The right padding equals the gap, so
+/* The auto-scrolling logo row (owner 12-09): it loops, so it stops with the page's motion switch (its Pause button, motion.tsx),
+   pauses on hover, and does nothing under reduced motion (WCAG 2.2.2). The right padding equals the gap, so
    moving the twice-listed row by −50% lands exactly one copy on — no seam. */
 .ucp-marquee .ucp-logos { padding-right: clamp(2.5rem, 5vw, 4.5rem); animation: ucp-marquee 40s linear infinite; }
 /* Hover pauses only over the row itself, never over the button: Play must restart it while the pointer and focus are still there. */
-.ucp-marquee .ucp-logos:hover, .ucp-marquee[data-paused] .ucp-logos { animation-play-state: paused; }
+.ucp-marquee .ucp-logos:hover { animation-play-state: paused; }
 @keyframes ucp-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ── Scroll-linked motion (view timelines where supported; still elsewhere) ─────────────────── */
@@ -308,6 +308,71 @@
 @keyframes ucp-pop { from { opacity: 0; transform: translateY(14%) scale(0.92); } to { opacity: 1; transform: none; } }
 @keyframes ucp-slide { from { transform: translateX(6%); } to { transform: translateX(-46%); } }
 
+/* ── siml-style motion (owner 12-09: "subtle animations where needed … look at siml"; motion.tsx) ──────────────────────────
+   ONE-SHOT: a card's pieces are hidden only once JavaScript has armed the card (data-arm) and play when it scrolls in (data-in),
+   each after its own --d; all done within ~3 s. Without JavaScript, or under reduced motion, every card shows its finished state.
+   LOOPS carry `ucp-loop`: the page's motion switch pauses all of them at once (WCAG 2.2.2). Floats use the `translate`/`scale`
+   properties, so they add to the scroll-linked `transform` animations instead of replacing them. */
+[data-arm] .ucp-seq, [data-arm] .ucp-area, [data-arm] .ucp-point, [data-arm] .ucp-tip { opacity: 0; }
+[data-in] .ucp-seq { animation: ucp-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) both; }
+.ucp-draw { stroke-dasharray: var(--len, 1) 2; }
+[data-arm] .ucp-draw { stroke-dashoffset: var(--len, 1); }
+[data-in] .ucp-draw { animation: ucp-draw 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both; }
+@keyframes ucp-draw { from { stroke-dashoffset: var(--len, 1); } to { stroke-dashoffset: 0; } }
+[data-in] .ucp-area { animation: ucp-fade 0.9s ease 1s both; }
+[data-in] .ucp-point { animation: ucp-fade 0.4s ease 1.5s both; }
+.ucp-tip { translate: -50% -150%; }
+[data-in] .ucp-tip { animation: ucp-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 1.6s both; }
+@keyframes ucp-fade { from { opacity: 0; } to { opacity: 1; } }
+/* The send button presses once the query has typed itself. */
+[data-in] .ucp-send { animation: ucp-send 0.36s ease 1.35s both; }
+@keyframes ucp-send { 50% { transform: scale(0.84); } }
+/* "…is typing": shown between the translation and the reply, then gone (never in the finished state). */
+.ucp-typing { opacity: 0; pointer-events: none; }
+.ucp-typing i { display: block; width: 5px; height: 5px; border-radius: 9999px; background: var(--color-muted-foreground); }
+[data-in] .ucp-typing { animation: ucp-typing 1s ease var(--d, 0s) both; }
+[data-in] .ucp-typing i { animation: ucp-dot 0.5s ease-in-out var(--d, 0s) 2 alternate; }
+[data-in] .ucp-typing i:nth-child(2) { animation-delay: calc(var(--d, 0s) + 0.12s); }
+[data-in] .ucp-typing i:nth-child(3) { animation-delay: calc(var(--d, 0s) + 0.24s); }
+@keyframes ucp-typing { 0% { opacity: 0; } 15%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ucp-dot { to { translate: 0 -3px; opacity: 0.5; } }
+/* A blinking caret (search box, terminal). */
+.ucp-caret { display: inline-block; width: 1.5px; height: 1.05em; margin-left: 2px; vertical-align: -0.16em; background: currentColor; animation: ucp-blink 1.1s steps(1) infinite; }
+@keyframes ucp-blink { 50% { opacity: 0; } }
+/* The QR's scan line and the waiting dot. */
+.ucp-scan { position: absolute; inset: 0 0 auto 0; height: 30%; background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--color-brand) 26%, transparent)); border-bottom: 2px solid var(--color-brand); animation: ucp-scan 2.8s ease-in-out infinite; }
+@keyframes ucp-scan { 0% { translate: 0 -100%; } 70%, 100% { translate: 0 340%; } }
+.ucp-blip { animation: ucp-blip 1.2s ease-in-out infinite alternate; }
+@keyframes ucp-blip { to { opacity: 0.3; } }
+/* Distribution: dashes flow out from the shop; the tiles light up one after another. */
+.ucp-flow { animation: ucp-flow 1.1s linear infinite; }
+@keyframes ucp-flow { to { stroke-dashoffset: -7; } }
+.ucp-tilemark { animation: ucp-tile 4.8s ease-in-out calc(var(--i, 0) * 0.8s) infinite; }
+@keyframes ucp-tile { 0%, 16%, 100% { translate: 0 0; box-shadow: var(--shadow-sm, 0 1px 2px rgb(0 0 0 / 0.05)); border-color: var(--color-border); } 7% { translate: 0 -3px; box-shadow: 0 0 0 3px var(--color-brand-50), 0 10px 18px -8px color-mix(in oklab, var(--color-brand) 40%, transparent); border-color: var(--color-brand); } }
+/* A soft ring that breathes around the chart's point and the map pin. */
+.ucp-ring { transform-box: fill-box; transform-origin: center; animation: ucp-ring 2.2s ease-out infinite; }
+@keyframes ucp-ring { from { transform: scale(0.6); opacity: 0.28; } to { transform: scale(1.7); opacity: 0; } }
+/* The courier rides the rest of the route (MAP_ROUTE in page.tsx — keep in step), then starts again. */
+.ucp-rider { offset-path: path('M30 92 H118 V62 H214 V40 H262'); offset-rotate: 0deg; offset-distance: 62%; animation: ucp-ride 4.4s ease-in-out 1.6s infinite both; }
+@keyframes ucp-ride { 0% { offset-distance: 62%; opacity: 0; } 10% { opacity: 1; } 82% { offset-distance: 100%; opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@supports not (offset-path: path('M0 0')) { .ucp-rider { display: none; } }
+/* Ambient floats, siml's way: the hero's two layers breathe out of step, the whole scene drifts in slowly, and the 3D pictures
+   further down bob a few pixels. */
+.ucp-drift { transform-origin: 50% 100%; animation: ucp-drift 36s ease-in-out infinite alternate; }
+@keyframes ucp-drift { from { scale: 1; } to { scale: 1.035; } }
+.ucp-float-f { animation: ucp-float 7s ease-in-out infinite alternate; }
+.ucp-float-b { animation: ucp-float-b 9s ease-in-out infinite alternate; }
+.ucp-float-m, .ucp-float-a, .ucp-float-s { animation: ucp-float 6s ease-in-out infinite alternate; }
+.ucp-float-s { animation-duration: 2.8s; }
+.ucp-drift-b { animation: ucp-bob 6s ease-in-out infinite alternate; }
+.ucp-drift-2 { animation-duration: 6.8s; animation-delay: -2s; }
+.ucp-drift-3 { animation-duration: 7.6s; animation-delay: -4s; }
+@keyframes ucp-float { from { translate: 0 0; } to { translate: 0 -8px; } }
+@keyframes ucp-float-b { from { translate: 0 -5px; } to { translate: 0 4px; } }
+@keyframes ucp-bob { from { translate: 0 0; rotate: -2deg; } to { translate: 0 -10px; rotate: 2deg; } }
+/* The page's motion switch (motion.tsx): every loop stops where it is. */
+:root[data-ucp-motion="paused"] :is(.ucp-loop, .ucp-marquee .ucp-logos) { animation-play-state: paused !important; }
+
 /* The app's phone tab bar and its spacer belong to eno.vn: on ucp.<base> every tab would leave for the apex and none could sign
    in (host-scoped cookies). Scoped by :has(.ucp-page), not only by this file loading on this route, so a CSS chunk that ever
    merged it into a shared file still hides nothing elsewhere (gate review, 2026-12-09). (The floating back-to-top/support
@@ -315,6 +380,8 @@
 :root:has(.ucp-page) :is(.mobile-nav, .bottom-nav-spacer) { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ucp-marquee .ucp-logos, .ucp-rise, .ucp-par-back, .ucp-par-front, .ucp-pop, .ucp-slide, .ucp-drop, .ucp-msg, .ucp-swap, .ucp-press-hand, .ucp-press-ring { animation: none !important; }
+  .ucp-marquee .ucp-logos, .ucp-rise, .ucp-par-back, .ucp-par-front, .ucp-pop, .ucp-slide, .ucp-drop, .ucp-msg, .ucp-swap, .ucp-press-hand, .ucp-press-ring,
+  .ucp-loop, .ucp-seq, .ucp-draw, .ucp-area, .ucp-point, .ucp-tip, .ucp-send, .ucp-typing, .ucp-typing i { animation: none !important; }
+  .ucp-rider, .ucp-scan { display: none; }
   .ucp-tile, .ucp-btn { transition: none; }
 }
