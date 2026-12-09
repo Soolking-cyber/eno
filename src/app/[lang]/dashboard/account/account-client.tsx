@@ -10,6 +10,7 @@ import { useChat } from '@/context/chat-context'
 import { useFavorites } from '@/context/favorites-context'
 import { useDashboard } from '@/hooks/use-dashboard'
 import { usePartnerUnread } from '@/hooks/use-partner-unread'
+import { usePartnerLeads } from '@/hooks/use-admin-count'
 import { DashboardFetchError } from '@/components/marketplace/dashboard-fetch-error'
 import { Avatar } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -107,6 +108,7 @@ export function AccountClient() {
   const { count: savedCount } = useFavorites()
   // Admin > Partner inbox's badge, as on the desktop rail (the phone never mounts the rail — opus review 2026-11-12).
   const partnerUnread = usePartnerUnread(dash?.isAdmin === true)
+  const partnerLeads = usePartnerLeads(dash?.isAdmin === true)
 
   const groups = resolveNavGroups(DASHBOARD_NAV, {
     isBusiness: dash?.tier === 'business',
@@ -115,7 +117,7 @@ export function AccountClient() {
     hasTeacher: dash?.hasTeacher === true,
     teacherDraft: dash?.teacherDraft ?? null,
     seller: dash?.seller ?? null,
-    counters: { unread, saved: savedCount, partnerUnread },
+    counters: { unread, saved: savedCount, partnerUnread, partnerLeads },
     label: tr,
   })
 

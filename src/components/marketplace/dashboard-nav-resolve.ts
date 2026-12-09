@@ -51,7 +51,7 @@ export type NavResolveCtx = {
   /** The signed-in user's seller profile, when one exists (drives 'seller' role + storefront). */
   seller: { id: string; handle: string | null } | null
   /** Live badge counters, bound to config `badge` keys. */
-  counters: { unread: number; saved: number; /** Admins: chats waiting in the partner shops (src/lib/partner-inbox.ts). */ partnerUnread?: number }
+  counters: { unread: number; saved: number; /** Admins: chats waiting in the partner shops (src/lib/partner-inbox.ts). */ partnerUnread?: number; /** Admins: ucp.eno.vn leads not yet contacted (src/lib/partner-leads.ts). */ partnerLeads?: number }
   /**
    * Localizer for {en, vi} label pairs — pass the app's tr(). Only called when `vi` exists;
    * vi-less labels (admin chrome, EN-only by convention) render `en` verbatim.
@@ -101,9 +101,9 @@ const toRail = (it: NavItem, ctx: NavResolveCtx): ResolvedNavItem | null => {
     icon: it.icon,
     exact: it.exact,
     external: it.external,
-    badge: it.badge === 'unread' ? ctx.counters.unread : it.badge === 'saved' ? ctx.counters.saved : it.badge === 'partnerUnread' ? ctx.counters.partnerUnread : undefined,
+    badge: it.badge === 'unread' ? ctx.counters.unread : it.badge === 'saved' ? ctx.counters.saved : it.badge === 'partnerUnread' ? ctx.counters.partnerUnread : it.badge === 'partnerLeads' ? ctx.counters.partnerLeads : undefined,
     // Saved went grey on 2026-09-30 (O-08) and back to red the same day (owner: "make it red as before").
-    badgeTone: it.badge === 'unread' || it.badge === 'saved' || it.badge === 'partnerUnread' ? 'alert' : undefined,
+    badgeTone: it.badge === 'unread' || it.badge === 'saved' || it.badge === 'partnerUnread' || it.badge === 'partnerLeads' ? 'alert' : undefined,
     ...(it.iosAppHidden ? { iosAppHidden: true } : {}),
   }
 }

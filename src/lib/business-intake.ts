@@ -71,7 +71,7 @@ export function validateIntake(b: IntakeInput): IntakeResult {
   return { ok: true, website, name, contact, lang }
 }
 
-/** The Feedback row's message: what staff read in Admin › Insights › Feedback. */
+/** The Feedback row's message. Admin › Partners reads the fields back out of it (src/lib/partner-leads.ts parseLead). */
 export function intakeMessage(r: Extract<IntakeResult, { ok: true }>): string {
   return [
     'Business sign-up from ucp.eno.vn: import this shop\'s products',

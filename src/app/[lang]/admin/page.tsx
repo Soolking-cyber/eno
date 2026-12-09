@@ -5,6 +5,7 @@ import { AdminSectionShell } from '@/components/admin/section-shell'
 import { db } from '@/lib/db'
 import { KYC_QUEUE_WHERE } from '@/lib/kyc/queue-where'
 import { getAdmin } from '@/lib/admin'
+import { PARTNER_LEAD_KIND } from '@/lib/partner-leads'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { Card } from '@/components/ui/card'
 import { IS_SERVICES } from '@/lib/edition'
@@ -32,7 +33,7 @@ export default async function AdminOverviewPage() {
   // Real page loads, beside the accounts they turned into (src/lib/rum/page-loads.ts): the footer's "visits" count scanners too.
   // Started with the counts below, not after them.
   const loadsP = pageLoadsLastDays(7)
-  const [pendingIdentity, pendingBusiness, openReports, appeals, underEnforcement, awaitingListings, usersTotal, users7d, listings7d, openTrips, supportUnread, licence] = await Promise.all([
+  const [pendingIdentity, pendingBusiness, openReports, appeals, underEnforcement, awaitingListings, usersTotal, users7d, listings7d, openTrips, supportUnread, licence, newPartners] = await Promise.all([
     db.identityVerification.count({ where: KYC_QUEUE_WHERE }),
     db.sellerVerification.count({ where: { status: 'pending' } }),
     db.report.count({ where: { status: 'open' } }),
@@ -62,6 +63,8 @@ export default async function AdminOverviewPage() {
      */
     // A failed count must not take the whole overview down with it (commit gate): the tile says it could not count.
     licenceQueueCounts().catch(() => null),
+    // ucp.eno.vn's shop sign-ups nobody has contacted yet (Admin › Partners, src/lib/partner-leads.ts). A failed count is "—".
+    db.feedback.count({ where: { kind: PARTNER_LEAD_KIND, status: 'open' } }).catch(() => '—' as const),
   ])
   const loads = await loadsP
 
@@ -94,6 +97,7 @@ export default async function AdminOverviewPage() {
     },
     ...(IS_SERVICES ? [{ label: 'Open trip requests', count: openTrips, href: '/admin/services?tab=trips', hint: 'Trip desk' }] : []),
     { label: 'Support messages waiting', count: supportUnread, href: '/admin/support', hint: 'In-app and WhatsApp — a reply goes back to WhatsApp' },
+    { label: 'New partner shops', count: newPartners, href: '/admin/partners', hint: 'Asked to join through ucp.eno.vn — contact them, import their products' },
   ].sort((a, b) => Number(needsLook(b.count)) - Number(needsLook(a.count)))
 
   return (

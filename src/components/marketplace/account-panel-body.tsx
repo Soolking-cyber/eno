@@ -30,6 +30,7 @@ import { cn } from '@/lib/utils'
 import { useFocusTrap } from '@/lib/use-focus-trap'
 import { useDashboard } from '@/hooks/use-dashboard'
 import { usePartnerUnread } from '@/hooks/use-partner-unread'
+import { usePartnerLeads } from '@/hooks/use-admin-count'
 import { useSignInAgain } from './dashboard-fetch-error'
 import { DASHBOARD_NAV } from './dashboard-nav'
 import { resolveNavGroups, type ResolvedNavItem } from './dashboard-nav-resolve'
@@ -54,6 +55,7 @@ export function AccountPanel({ open, onClose }: { open: boolean; onClose: () => 
   // Admin > Partner inbox's badge: live, in memory only, admins only (src/hooks/use-partner-unread.ts). Above every early
   // return (rules of hooks); the server's own isAdmin, as the rail's admin group reads it.
   const partnerUnread = usePartnerUnread(dash?.isAdmin === true)
+  const partnerLeads = usePartnerLeads(dash?.isAdmin === true)
 
   // DESKTOP expand — HOVER-DRIVEN (owner 2026-07-23; the pinned toggle it replaced is gone). The
   // aside's onMouseEnter/Leave flip this; when collapsed, a hovered icon still shows its NAME as a
@@ -272,7 +274,7 @@ export function AccountPanel({ open, onClose }: { open: boolean; onClose: () => 
     hasTeacher: dash?.hasTeacher === true,
     teacherDraft: dash?.teacherDraft ?? null,
     seller: dash?.seller ?? null,
-    counters: { unread, saved: savedCount, partnerUnread },
+    counters: { unread, saved: savedCount, partnerUnread, partnerLeads },
     label: tr,
   })
 

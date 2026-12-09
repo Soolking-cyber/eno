@@ -25,7 +25,7 @@ vi.mock('@/lib/db', () => {
   return {
     db: {
       identityVerification: { count }, sellerVerification: { count }, report: { count }, profile: { count }, listing: { count },
-      tripAssistanceRequest: { count },
+      tripAssistanceRequest: { count }, feedback: { count },
       conversation: { aggregate: async () => ({ _sum: { sellerUnread: 0 } }) },
     },
   }

@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 
 /**
  * POST /api/business-intake — ucp.eno.vn's form: a shop's website and an email or Vietnamese phone number; staff import the
- * products by hand (owner, 2026-12-09). One Feedback row, kind 'business', read in Admin › Insights › Feedback.
+ * products by hand (owner, 2026-12-09). One Feedback row, kind 'business', worked in Admin › Partners (src/lib/partner-leads.ts).
  *
  * ⛔ ANONYMOUS BY DESIGN: called from ucp.<base> (proxy.ts SUBDOMAIN_SELF_WRITES admits it there), where no session exists, and
  * it never reads one — the tripwire in proxy.test.ts scans this file and its @/lib imports.
