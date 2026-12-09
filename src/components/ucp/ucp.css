@@ -135,18 +135,31 @@
 .ucp-object[data-item='helmet'] { right: 12%; bottom: 1%; width: 15%; --phase: -3s; }
 .ucp-object[data-item='lantern'] { right: 6%; bottom: min(19vw, 22rem); width: 6.6%; --phase: -4s; }
 .ucp-object[data-item='phone'] { right: -0.5%; bottom: min(5.5vw, 6rem); width: 11%; --phase: -2s; }
-.ucp-hero-mobile { display: none; }
 .ucp-hero-motion { position: absolute; left: max(0.75rem, var(--u-rail)); bottom: 0.75rem; z-index: 2; }
 .ucp-hero-motion button { width: 2.5rem; height: 2.5rem; border: 1px solid var(--u-rule); background: var(--color-card); color: var(--color-body); box-shadow: var(--u-paper-shadow); }
 .ucp-stat { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.3rem 0.75rem; font-size: 0.9375rem; color: var(--color-muted-foreground); }
 .ucp-stat strong { color: var(--color-ink); }
 .ucp-stat > span + span { padding-inline-start: 0.75rem; border-inline-start: 1px solid var(--color-line-strong); }
 @media (max-width: 39.99rem) {
-  .ucp-hero { min-height: 0; }
-  .ucp-hero-content { padding-top: 2.25rem; }
-  .ucp-hero-objects { display: none; }
-  .ucp-hero-scene { min-height: 0; height: 58vw; margin-top: 0.75rem; overflow: hidden; }
-  .ucp-hero-mobile { display: block; position: absolute; bottom: 0; width: 100%; }
+  /* Phones (owner 12-09: "fix the mobile layout properly so the 3D models don't drift below but behind the hero section"): the
+     same cut-out objects become a layer BEHIND the copy, framing it — hat and lantern in the top corners above the headline,
+     parcel and phone at the edges just above a low row of four along the bottom of the screen. The copy keeps 24vw clear at
+     the top and 54vw at the bottom, and every object's box stays inside those bands (tops ≤ 21vw, bottoms ≥ 0 and tops
+     ≤ 51vw from the hero's foot), so nothing ever sits on the text at any phone width; the hero fills the screen. */
+  .ucp-hero { min-height: calc(100svh - 4rem); }
+  .ucp-hero-content { padding-top: 24vw; padding-bottom: 54vw; }
+  .ucp-hero-scene { position: absolute; inset: 0; z-index: 0; min-height: 0; height: auto; margin: 0; }
+  .ucp-hero-objects { display: block; max-width: none; }
+  .ucp-object[data-item] { top: auto; bottom: auto; left: auto; right: auto; }
+  .ucp-object[data-item='hat'] { left: -6%; top: 2vw; width: 30%; }
+  .ucp-object[data-item='lantern'] { right: 6%; top: 1.5vw; width: 9.5%; }
+  .ucp-object[data-item='parcel'] { left: -4%; bottom: 38vw; width: 14%; }
+  .ucp-object[data-item='phone'] { right: -2%; bottom: 27vw; width: 16%; }
+  .ucp-object[data-item='laptop'] { left: -4%; bottom: 3vw; width: 40%; }
+  .ucp-object[data-item='coffee'] { left: 37%; bottom: 8vw; width: 15%; }
+  .ucp-object[data-item='phin'] { left: 54%; bottom: 4vw; width: 14%; }
+  .ucp-object[data-item='helmet'] { right: -4%; bottom: 3vw; width: 27%; }
+  .ucp-object[data-item='stool'] { display: none; }
   .ucp-stat { font-size: 0.8125rem; }
 }
 

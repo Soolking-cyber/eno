@@ -19,8 +19,6 @@ const OBJECTS: ObjectFrame[] = [
   { item: 'stool', layer: 'hero-front', crop: [367, 195, 38, 40] },
   { item: 'helmet', layer: 'hero-front', crop: [451, 188, 54, 42] },
 ]
-const PHONE_ONLY = '(max-width: 39.99rem)'
-const NOT_PHONE = '(min-width: 40rem)'
 
 export function HeroScene() {
   return (
@@ -33,11 +31,12 @@ export function HeroScene() {
             '--sheet-left': `${-x / w * 100}%`,
             '--sheet-top': `${-y / h * 100}%`,
           } as CSSProperties}>
-            <Render name={layer} className="ucp-object-sheet" cssWidth="150vw" priority skip={PHONE_ONLY} />
+            {/* Phones show these same cut-outs behind the copy (ucp.css), so no screen size skips them. The layers are mostly
+                transparent: both 2400 px WebPs come to ~70 KB. */}
+            <Render name={layer} className="ucp-object-sheet" cssWidth="(max-width: 39.99rem) 300vw, 150vw" priority />
           </div>
         ))}
       </div>
-      <Render name="hero-phone" className="ucp-hero-mobile ucp-loop" cssWidth="100vw" priority skip={NOT_PHONE} />
     </div>
   )
 }
