@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { SITE_ROBOTS } from '@/lib/site-robots'
 import { db } from '@/lib/db'
 import { isSellerHiddenHere, scopedListingWhere } from '@/lib/edition-scope'
 import { serializeListingCard, safeParse, LISTING_CARD_SELECT } from '@/lib/serialize'
@@ -27,7 +26,7 @@ import Link from 'next/link'
 import { StorefrontBanner } from '@/components/marketplace/storefront-banner'
 import { headers } from 'next/headers'
 import { canonicalAppHost, storefrontByLabel, storefrontCanonical } from '@/lib/storefront'
-import { storefrontTeacherRobots } from '@/lib/teachers/search-index'
+import { storefrontRobots } from '@/lib/storefront-robots'
 import { storefrontHandleFromHost } from '@/lib/storefront-host'
 import { apexOrigin } from '@/lib/teachers/host'
 import { shopTitle } from '@/lib/meta-description'
@@ -114,8 +113,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
      */
     alternates: { canonical: await storefrontCanonical(shop.handle, origin) },
     // ⛔ A teacher-only storefront carries its profile's search verdict (src/lib/teachers/search-index.ts); the cache()d
-    // loadSeller above (non-null here) holds the shop's own live count. Every other shop gets SITE_ROBOTS.
-    robots: (await storefrontTeacherRobots(shop.sellerId, (await loadSeller(shop.sellerId))?._count.listings ?? 0)) ?? SITE_ROBOTS, // never undefined: that drops the layout's SITE_ROBOTS
+    // loadSeller above (non-null here) holds the shop's own live count. An importer's shop is noindex; every other shop gets SITE_ROBOTS.
+    robots: await storefrontRobots(shop.sellerId, (await loadSeller(shop.sellerId))?._count.listings ?? 0), // an importer's shop is noindex; never undefined (src/lib/storefront-robots.ts)
   }
 }
 

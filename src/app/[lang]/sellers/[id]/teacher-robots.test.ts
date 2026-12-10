@@ -41,6 +41,12 @@ describe('/sellers/<id> generateMetadata — the teacher-storefront rule', () =>
     expect(m.robots).toEqual({ index: false, follow: true })
     expect(String(m.title)).toContain('Jane Doe')
   })
+  it('an importer\'s storefront is noindex, follow without asking the teacher rule (src/lib/storefront-robots.ts)', async () => {
+    h.seller = { id: 'nhatot-import-seller-0001', name: 'Nhatot.com', handle: null, _count: { listings: 44 } }
+    const m = await generateMetadata({ params: Promise.resolve({ id: 'nhatot-import-seller-0001' }) })
+    expect(m.robots).toEqual({ index: false, follow: true })
+    expect(h.asked).toEqual([])
+  })
   it('any other answer leaves the tag as it was (none)', async () => {
     h.seller = { ...h.seller!, _count: { listings: 5 } }
     const m = await meta()

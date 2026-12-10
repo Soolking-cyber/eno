@@ -1,12 +1,11 @@
 import { SITE_NAME } from '@/lib/edition'
 import { shopTitle } from '@/lib/meta-description'
-import { SITE_ROBOTS } from '@/lib/site-robots'
 import { notFound, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { loadSeller, SellerStorefront, storefrontMetaDescription } from '@/components/marketplace/seller-storefront'
 import { storefrontCanonical } from '@/lib/storefront'
 import { pageShare } from '@/lib/site-identity'
-import { storefrontTeacherRobots } from '@/lib/teachers/search-index'
+import { storefrontRobots } from '@/lib/storefront-robots'
 
 // Per-request render, like the canonical [handle] storefront (which is force-dynamic
 // on purpose). Without this the page was STATICALLY cached — no dynamic API in scope,
@@ -49,8 +48,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ...pageShare({ title: shopTitle(seller.name, SITE_NAME, lang), description, url: canonical }),
     alternates: { canonical },
     // ⛔ A teacher-only storefront carries its profile's search verdict (src/lib/teachers/search-index.ts) — the 111
-    // storefronts the sitemap submitted on 2026-10-20 were all of this kind. Every other shop gets SITE_ROBOTS.
-    robots: (await storefrontTeacherRobots(id, seller._count.listings)) ?? SITE_ROBOTS, // never undefined: that drops the layout's SITE_ROBOTS
+    // storefronts the sitemap submitted on 2026-10-20 were all of this kind. An importer's shop is noindex; every other shop gets SITE_ROBOTS.
+    robots: await storefrontRobots(id, seller._count.listings), // an importer's shop is noindex; never undefined (src/lib/storefront-robots.ts)
   }
 }
 
