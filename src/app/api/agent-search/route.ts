@@ -13,6 +13,7 @@ import { clientIp } from '@/lib/client-ip'
 import { SEARCH_TOOLS_BY_NAME, SearchToolError } from '@/app/api/mcp/search/tools'
 import { SITE_ORIGIN } from '@/app/md/markdown-response'
 import { agentSearchUrl, matchGuides, readCapped, readPaging, readQuery, renderAnswer, searchWithFallback, type AgentListing, type AgentPage, type AgentPaging } from '@/lib/agent-search'
+import { filtersFromParams, intentFilters, readIntent, type GivenFilters } from '@/lib/agent-search-intent'
 
 export const dynamic = 'force-dynamic'
 
@@ -28,27 +29,47 @@ const perIp = async (req: Request) => (await rateLimit('agent-search-ip', client
 
 /**
  * search_listings' answer as one page; a row set it does not recognise is an empty page. An input the tool's schema
- * refuses is too (as before paging: the query alone was never refused).
+ * refuses is too (as before paging: the query alone was never refused). `filters` are the ones read out of the words
+ * (agent-search-intent.ts); words that are all read leave no `q`, which browses those filters.
  */
-async function searchPage(q: string, lang: 'en' | 'vi', offset: number, limit: number): Promise<AgentPage> {
+async function searchPage(q: string, filters: Record<string, string | number>, lang: 'en' | 'vi', offset: number, limit: number): Promise<AgentPage> {
   const tool = SEARCH_TOOLS_BY_NAME.get('search_listings')!
-  const args = tool.input.safeParse({ q, lang, limit, offset })
+  const args = tool.input.safeParse({ ...(q ? { q } : {}), ...filters, lang, limit, offset })
   if (!args.success) return { total: 0, listings: [], next_offset: null, capped: false }
   const r = (await tool.handler(args.data as Record<string, unknown>)) as { total?: unknown; listings?: unknown; next_offset?: unknown; capped?: unknown }
   const listings = Array.isArray(r.listings) ? (r.listings as AgentListing[]) : []
   return { total: Number(r.total) || listings.length, listings, next_offset: typeof r.next_offset === 'number' ? r.next_offset : null, capped: r.capped === true }
 }
 
-async function answer(q: string | null, paging: AgentPaging): Promise<Response> {
+/**
+ * `given`: fields the caller passed itself (or `raw=1`, none) — then nothing is read out of the words. Otherwise the words
+ * are read (agent-search-intent.ts) and the answer says how. Either way the close matches' More link carries the fields as
+ * state; the page's own More link keeps the caller's form (the same words read again give the same reading).
+ */
+async function answer(q: string | null, paging: AgentPaging, given: GivenFilters | null): Promise<Response> {
   if (!q) return md('Add your search as ?q=… (for example /api/agent-search?q=studio%20district%201).\n', 400)
   if (!(await rateLimit('agent-search-all', 'all', GLOBAL_PER_MIN, '1 m')).success) return busy()
   const lang = /[ăâđêôơư]/i.test(q) ? 'vi' : 'en'
-  const more = (query: string, offset: number) => agentSearchUrl(SITE_ORIGIN, query, offset, paging)
   const guides = paging.offset === 0 ? matchGuides(q) : []
+  // Fields the caller gave are checked by the tool's own schema first: a wrong one ("6,000,000", "Rent") is said, not an
+  // empty search that reads as "nothing matches" (commit gate, opus).
+  if (given && Object.keys(given).length) {
+    const check = SEARCH_TOOLS_BY_NAME.get('search_listings')!.input.safeParse(given)
+    if (!check.success) return md(`These search fields are not valid: ${check.error.issues.map((i) => `${i.path.join('.')} (${i.message})`).join('; ')}. Prices are whole đồng digits (price_max=6000000); type is sell, rent, job or wanted; sort is best, recent, price-low or price-high.\n`, 400)
+  }
+  const intent = given ? null : readIntent(q)
+  const filters: Record<string, string | number> = given ?? intentFilters(intent!)
+  const words = intent ? intent.text : q
+  const more = (query: string, offset: number, state?: Record<string, string | number>) => agentSearchUrl(SITE_ORIGIN, query, offset, paging, state)
   try {
-    const { page, close } = await searchWithFallback(q, paging, (query, offset) => searchPage(query, lang, offset, paging.limit), more)
+    const { page, close } = await searchWithFallback(
+      words, paging,
+      (query, offset) => searchPage(query, filters, lang, offset, paging.limit),
+      (query, offset) => more(query, offset, filters),
+    )
     return md(renderAnswer(q, page.listings, page.total, guides, {
-      offset: paging.offset, more: page.next_offset !== null ? more(q, page.next_offset) : null, capped: page.capped, close,
+      offset: paging.offset, more: page.next_offset !== null ? more(q, page.next_offset, given ?? undefined) : null, capped: page.capped, close,
+      ...(intent?.read.length ? { read: intent.read, words: intent.text, raw: agentSearchUrl(SITE_ORIGIN, q, 0, { ...paging, offset: 0 }, {}) } : {}),
     }))
   } catch (e) {
     // The tool's own refusal (an offset past the pages it serves): its sentence is the answer, with the guides.
@@ -61,12 +82,14 @@ async function answer(q: string | null, paging: AgentPaging): Promise<Response> 
 
 /** `q`, or `query` (the name NLWeb and many agents use). */
 const queryParam = (sp: URLSearchParams) => sp.get('q') ?? sp.get('query')
+/** The fields the caller gave, or none at all with `raw=1`: either way, nothing is read out of the words. */
+const givenFilters = (sp: URLSearchParams): GivenFilters | null => filtersFromParams(sp) ?? (sp.get('raw') === '1' ? {} : null)
 
 export async function GET(req: Request) {
   try {
     if (!(await perIp(req))) return busy()
     const sp = new URL(req.url).searchParams
-    return await answer(readQuery(queryParam(sp)), readPaging(sp))
+    return await answer(readQuery(queryParam(sp)), readPaging(sp), givenFilters(sp))
   } catch (e) {
     console.error('[agent-search] failed', e)
     return md('The search failed. Try again shortly.\n', 500)
@@ -79,7 +102,7 @@ export async function POST(req: Request) {
     const text = Number(req.headers.get('content-length') ?? 0) > BODY_MAX ? null : await readCapped(req, BODY_MAX)
     if (text === null) return md('The body is too large.\n', 413)
     const sp = new URL(req.url).searchParams
-    return await answer(readQuery(queryParam(sp), { type: req.headers.get('content-type') ?? '', text }), readPaging(sp))
+    return await answer(readQuery(queryParam(sp), { type: req.headers.get('content-type') ?? '', text }), readPaging(sp), givenFilters(sp))
   } catch (e) {
     console.error('[agent-search] failed', e)
     return md('The search failed. Try again shortly.\n', 500)

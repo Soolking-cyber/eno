@@ -10,7 +10,11 @@ vi.mock('@/app/api/mcp/search/tools', async () => {
   class SearchToolError extends Error { constructor(public code: string, message: string) { super(message) } }
   // The real tool's input bounds (tools.ts), so the route's safeParse is exercised as in production.
   const { z } = await import('zod')
-  const input = z.object({ q: z.string().max(120).optional(), lang: z.enum(['en', 'vi']).optional(), limit: z.number().int().min(1).max(20).optional() })
+  const input = z.object({
+    q: z.string().max(120).optional(), lang: z.enum(['en', 'vi']).optional(), limit: z.number().int().min(1).max(20).optional(),
+    type: z.enum(['sell', 'rent', 'job', 'wanted']).optional(), category: z.string().optional(), price_min: z.number().optional(),
+    price_max: z.number().optional(), sort: z.enum(['best', 'recent', 'price-low', 'price-high']).optional(),
+  })
   return { SearchToolError, SEARCH_TOOLS_BY_NAME: new Map([['search_listings', { handler: h.handler, input }]]) }
 })
 vi.mock('@/lib/ratelimit', () => ({ rateLimit: vi.fn(async () => ({ success: !h.limited })) }))
@@ -34,6 +38,12 @@ beforeEach(() => {
 })
 
 describe('POST /ask (NLWeb v0.55)', () => {
+  it('reads "for rent", a price and "cheap" into the search\'s own fields (Netlify AXIS 2026-12-10, vi-rent)', async () => {
+    const res = await ask({ query: { text: 'cho thuê phòng trọ quận 7 dưới 6 triệu giá rẻ' } })
+    expect(res.status).toBe(200)
+    expect(h.handler).toHaveBeenCalledWith({ q: 'quận 7', type: 'rent', category: 'rentals', price_max: 6_000_000, sort: 'price-low', lang: 'en', limit: 10 })
+  })
+
   it('answers with _meta and schema.org results from the public search: a Product with its VND Offer, a JobPosting', async () => {
     const res = await ask({ query: { text: 'apartment district 7' } })
     expect(res.status).toBe(200)

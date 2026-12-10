@@ -96,7 +96,7 @@ export const FREE_WAYS = [
 
 export const FOOTER = [
   '---',
-  'This answer comes from eno.vn\'s own free search. Add `&page=2` for the next page (or `offset`, and `limit` up to 20); a word typed with a leading dash (`-max`) leaves out the listings that have it.',
+  'This answer comes from eno.vn\'s own free search. Add `&page=2` for the next page (or `offset`, and `limit` up to 20); a word typed with a leading dash (`-max`) leaves out the listings that have it. "for rent", a price ("under 6 million", "dưới 6 triệu") and "cheap" are read as filters; or pass them yourself as `type`, `category`, `subcategory`, `price_min`, `price_max`, `sort` (the MCP search\'s fields), and `raw=1` searches the words as typed.',
   FREE_WAYS,
 ].join('\n')
 
@@ -124,9 +124,18 @@ export function readPaging(sp: URLSearchParams): AgentPaging {
   return { offset: (page - 1) * limit, limit, byPage: true }
 }
 
-/** A ready-to-fetch URL for `q` from `offset`, in the caller's paging form; spaces as %20, never `+`. */
-export function agentSearchUrl(origin: string, q: string, offset: number, paging: AgentPaging): string {
+/**
+ * A ready-to-fetch URL for `q` from `offset`, in the caller's paging form; spaces as %20, never `+`.
+ * `state`: the search's fields as STATE (agent-search-intent.ts) — each one as its own parameter, and `raw=1` when there is
+ * none, so the page it opens searches exactly those words and fields and reads nothing out of them again. Without `state`
+ * the words are read, as typed: for the same `q` that is the same reading.
+ */
+export function agentSearchUrl(origin: string, q: string, offset: number, paging: AgentPaging, state?: Record<string, string | number>): string {
   const p = new URLSearchParams({ q })
+  if (state) {
+    for (const [k, v] of Object.entries(state)) p.set(k, String(v))
+    if (!Object.keys(state).length) p.set('raw', '1')
+  }
   if (paging.byPage && offset % paging.limit === 0) {
     if (offset > 0) p.set('page', String(offset / paging.limit + 1))
   } else p.set('offset', String(offset))
@@ -240,11 +249,21 @@ export type RenderOpts = {
   close?: CloseMatches | null
   /** A sentence that replaces the listings, e.g. the search's own refusal of an offset past its pages. */
   notice?: string | null
+  /** The filters read out of the words (agent-search-intent.ts), said under the heading so an agent sees what it got. */
+  read?: string[]
+  /** The words still searched as text once those were read. */
+  words?: string
+  /** The same query searched as plain words (`raw=1`), offered beside the reading. */
+  raw?: string
 }
 
 /** The whole Markdown answer. */
 export function renderAnswer(q: string, listings: AgentListing[], total: number, guides: ReturnType<typeof matchGuides>, opts: RenderOpts = {}): string {
   const out = [`# eno.vn search: ${q}`, '']
+  if (opts.read?.length) {
+    const words = str(opts.words)
+    out.push(`Read as: ${opts.read.join(' · ')}${words ? `; words searched: "${words}"` : ''}.${opts.raw ? ` As plain words instead: ${opts.raw}` : ''}`, '')
+  }
   const offset = opts.offset ?? 0
   const close = opts.close?.listings.length ? opts.close : null
   if (opts.notice) out.push(opts.notice, '')

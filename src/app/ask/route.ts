@@ -2,6 +2,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { rateLimit } from '@/lib/ratelimit'
 import { clientIp } from '@/lib/client-ip'
 import { SEARCH_TOOLS_BY_NAME, SearchToolError } from '@/app/api/mcp/search/tools'
+import { intentFilters, readIntent } from '@/lib/agent-search-intent'
 import { failureBody, meta, parseAsk, sseBody, sseFailure, toResults, wantsStream, type Failure } from '@/lib/nlweb'
 
 /**
@@ -114,7 +115,10 @@ async function answer(req: Request): Promise<Response> {
   // (route.ts: `tool.input.safeParse(...)`, then `tool.handler(parsed.data)`): the edition scope, withheld aisles and the
   // keyword-only path all live inside the handler, so this route gets the same answer and nothing more.
   const tool = SEARCH_TOOLS_BY_NAME.get('search_listings')!
-  const args = tool.input.safeParse({ q: ask.text, lang: ask.lang, limit: 10 })
+  // "for rent", a price, "cheap" read into the tool's own fields, as /api/agent-search does (agent-search-intent.ts, Netlify
+  // AXIS 2026-12-10: "phòng trọ quận 7 dưới 6 triệu" found a speaker and a moving service as words).
+  const intent = readIntent(ask.text)
+  const args = tool.input.safeParse({ ...(intent.text ? { q: intent.text } : {}), ...intentFilters(intent), lang: ask.lang, limit: 10 })
   if (!args.success) return fail({ code: 'INVALID_QUERY', message: 'That question cannot be searched.' }, 400)
   let search: { total: number; listings: never[] }
   try {
