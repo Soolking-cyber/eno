@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { useStillMotion } from './motion'
 
 /**
  * The hero's highlighted word, drawn as a key (siml.sh's hero, owner 2026-12-09: "copy 1v1 the feature with button click").
@@ -10,13 +11,13 @@ import { useEffect, useRef } from 'react'
  */
 export function PressWord({ children }: { children: string }) {
   const ref = useRef<HTMLSpanElement>(null)
+  const still = useStillMotion()
+  const played = useRef(false)
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el || still) return
     const timers: ReturnType<typeof setTimeout>[] = []
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     const push = () => {
-      if (reduced.matches) return
       el.classList.add('down')
       el.classList.remove('pop')
       void el.offsetWidth
@@ -24,15 +25,20 @@ export function PressWord({ children }: { children: string }) {
       timers.push(setTimeout(() => el.classList.remove('down'), 150))
     }
     el.addEventListener('pointerdown', push)
-    if (!reduced.matches) {
+    if (!played.current && window.matchMedia('(min-width: 768px)').matches) {
       timers.push(setTimeout(() => {
-        if (document.hidden || reduced.matches) return
+        if (document.hidden) return
+        played.current = true
         el.classList.add('go')
         timers.push(setTimeout(push, 1050))
       }, 1100))
     }
-    return () => { el.removeEventListener('pointerdown', push); timers.forEach(clearTimeout) }
-  }, [])
+    return () => {
+      el.removeEventListener('pointerdown', push)
+      timers.forEach(clearTimeout)
+      el.classList.remove('go', 'down', 'pop')
+    }
+  }, [still])
   return (
     <span ref={ref} className="ucp-press">
       <span className="relative z-10">{children}</span>

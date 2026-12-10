@@ -56,7 +56,7 @@ export function Plaza() {
   const { tr } = useLanguage()
   const asks = asksOf(tr)
   const [on, setOn] = useState(0)
-  const picker = usePicker(2800, () => setOn(i => (i + 1) % asks.length))
+  const picker = usePicker(6500, () => setOn(i => (i + 1) % asks.length))
   const ripple = useRef<Ripple | null>(null)
   const pick = (i: number) => {
     if (i === on) ripple.current?.(asks[i].tile)

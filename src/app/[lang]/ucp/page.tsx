@@ -139,7 +139,7 @@ export default async function UcpPage({ params }: Params) {
 
       <header className="ucp-header sticky top-0 z-40">
         <div className="ucp-wrap ucp-nav-inner">
-          <a href={apex || '/'} className="flex items-baseline gap-1.5" aria-label={tr('eno.vn home', 'Trang chủ eno.vn')}>
+          <a href={apex || '/'} className="inline-flex min-h-11 w-fit items-center" aria-label={tr('eno.vn home', 'Trang chủ eno.vn')}>
             <span className="text-t-h2 font-bold text-brand">{SITE}</span>
           </a>
           <nav className="hidden items-center justify-center gap-1 lg:flex" aria-label={tr('Sections', 'Các phần')}>
@@ -162,7 +162,7 @@ export default async function UcpPage({ params }: Params) {
               {pressBefore}<PressWord>{PRESS_WORD}</PressWord>{pressMark}{pressRest && <span className={code === 'en' || code === 'vi' ? 'block' : undefined}>{pressRest}</span>}
             </h1>
             <p className="ucp-sub mt-5 max-w-2xl text-body">
-              {tr('eno lists your products for free. When customers use eno in ChatGPT or Claude, they can find your products and message you.', 'eno đăng sản phẩm giúp bạn miễn phí. Khi khách dùng eno trên ChatGPT hay Claude, họ sẽ thấy hàng của bạn và nhắn tin cho bạn.')}
+              {tr('eno lists your products for free. When customers use eno in ChatGPT or Claude, they can find your products and message you.', 'eno đăng sản phẩm giúp bạn miễn phí. Khi khách dùng eno trên ChatGPT hay Claude, họ có thể thấy hàng của bạn và nhắn tin cho bạn.')}
             </p>
             {/* ora.ai's way (owner 12-09): one field, website then email or phone, and the live count under it. */}
             <div className="mt-6 w-full max-w-xl">
@@ -184,22 +184,24 @@ export default async function UcpPage({ params }: Params) {
             in the eno inbox. ─────────────────────────────────────────────────── */}
         <section className="ucp-sec" id="steps">
           <div className="ucp-wrap">
-            <div className="ucp-rule border-y">
-              <h2 className="ucp-h2xl max-w-4xl px-6 pt-12 sm:px-8 lg:pt-16">{tr('List once. Customers can find you when they ask AI.', 'Đăng một lần, khách có thể tìm thấy bạn khi hỏi AI.')}</h2>
-              <ol className="mt-10 grid md:grid-cols-3">
+            <div className="ucp-steps">
+              <h2 className="ucp-h2">{tr('List once. Customers can find you when they ask AI.', 'Đăng một lần, khách có thể tìm thấy bạn khi hỏi AI.')}</h2>
+              <ol className="ucp-step-list">
                 {([
                   [tr('Send your shop’s link', 'Gửi link shop'), tr('Your website, Facebook page or Shopee shop, then an email or Zalo number so we can reach you.', 'Link website, Facebook hoặc Shopee của shop, kèm email hoặc số Zalo để eno liên hệ.')],
                   [tr('eno lists your products', 'eno đăng sản phẩm giúp bạn'), tr('Our team imports them for free. You check them and change anything before they go live.', 'Đội eno nhập sản phẩm miễn phí. Bạn xem lại và sửa trước khi tin được đăng.')],
                   [tr('Customers message you', 'Khách nhắn tin cho bạn'), tr('When someone looks for what you sell through eno in ChatGPT or Claude, they find your listing and message you on eno. You sell as you always do.', 'Khi có người dùng eno trên ChatGPT hay Claude để tìm món bạn bán, họ thấy tin của bạn và nhắn cho bạn trên eno. Bạn bán như bình thường.')],
                 ] as const).map(([title, body], i) => (
-                  <li key={title} className={`ucp-rule ucp-step px-6 pb-12 sm:px-8 ${i ? 'border-t md:border-t-0 md:border-l' : ''}`}>
+                  <li key={title} className="ucp-step">
                     <span className="ucp-step-n" aria-hidden>{formatInteger(i + 1, money)}</span>
-                    <h3 className="ucp-h4 mt-5 text-ink">{title}</h3>
-                    <p className="mt-3 max-w-sm text-base text-body">{body}</p>
+                    <div>
+                      <h3 className="ucp-h4 text-ink">{title}</h3>
+                      <p className="mt-3 max-w-sm text-base text-body">{body}</p>
+                    </div>
                   </li>
                 ))}
               </ol>
-              <div className="ucp-rule border-t px-6 py-8 sm:px-8"><AddShop privacyHref={privacyHref} /></div>
+              <div className="ucp-steps-action"><AddShop privacyHref={privacyHref} /></div>
             </div>
           </div>
         </section>
@@ -208,7 +210,7 @@ export default async function UcpPage({ params }: Params) {
         <section className="ucp-sec" id="how">
           <div className="ucp-wrap">
             <div className="ucp-rule grid items-center border-y lg:grid-cols-[0.82fr_1.18fr]">
-              <div className="px-6 py-12 sm:px-8 lg:py-20">
+              <div className="ucp-inset py-9 lg:py-16">
                 <h2 className="ucp-h2 max-w-lg text-ink">{tr('Customers ask one question. AI takes them to the right shop.', 'Khách hỏi một câu, AI đưa họ đến đúng shop.')}</h2>
                 <p className="ucp-lead mt-6 max-w-lg text-body">{tr('Someone asks their AI for something in Vietnam. eno finds the listings that fit, in their language, and the buyer messages the seller to buy. Payment in the chat comes next.', 'Ai đó hỏi AI của họ về một món ở Việt Nam. eno tìm các tin phù hợp, bằng ngôn ngữ của họ, và người mua nhắn người bán để mua. Thanh toán ngay trong khung chat sẽ có sau.')}</p>
                 <div className="mt-8"><AddShop privacyHref={privacyHref} /></div>
@@ -225,7 +227,7 @@ export default async function UcpPage({ params }: Params) {
         <section className="ucp-sec" id="manage">
           <div className="ucp-wrap">
             <div className="ucp-rule grid border-y lg:grid-cols-2">
-              <div className="flex flex-col justify-center px-6 py-12 sm:px-8 lg:py-20">
+              <div className="ucp-inset flex flex-col justify-center py-9 lg:py-16">
                 <h2 className="ucp-h2 max-w-xl text-ink">{tr('Run your shop just by messaging ChatGPT or Claude.', 'Quản lý shop chỉ bằng cách nhắn cho ChatGPT hoặc Claude.')}</h2>
                 <p className="ucp-lead mt-6 max-w-xl text-body">{tr('Connect eno to the AI app you already use and sign in with your eno account. Then ask in plain words, in Vietnamese or English.', 'Kết nối eno với ứng dụng AI bạn đang dùng và đăng nhập bằng tài khoản eno. Rồi chỉ cần nói bằng lời thường, tiếng Việt hay tiếng Anh.')}</p>
                 <ul className="mt-8 grid max-w-xl gap-x-6 gap-y-3 sm:grid-cols-2">
@@ -280,8 +282,8 @@ export default async function UcpPage({ params }: Params) {
 
         {/* ── Everything a sale needs ─────────────────────────────────────── */}
         <section className="ucp-sec" id="products">
-          <div className="ucp-wrap">
-            <h2 className="ucp-h2xl max-w-4xl lg:max-w-none">{tr('Everything it takes to close the sale.', 'Đủ mọi thứ để chốt đơn.')}</h2>
+          <div className="ucp-wrap ucp-inset">
+            <h2 className="ucp-h2 max-w-4xl lg:max-w-none">{tr('Everything it takes to close the sale.', 'Đủ mọi thứ để chốt đơn.')}</h2>
             <div className="ucp-feature-grid">
               {/* Each card is a small, true-to-life piece of the product, labelled Illustration, that plays once as it scrolls in
                   (motion.tsx InView); the few loops — caret, flowing dashes, the courier — stop with the page's motion switch. */}
@@ -337,23 +339,23 @@ export default async function UcpPage({ params }: Params) {
                       </span>
                       <span className="min-w-0 space-y-1.5">
                         <span className="block text-t-meta text-muted-foreground">{tr('Scan with any banking app.', 'Quét bằng ứng dụng ngân hàng bất kỳ.')}</span>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-tint px-2 py-0.5 text-t-meta text-body"><span className="ucp-blip ucp-loop size-1.5 rounded-full bg-warning" />{tr('Awaiting transfer', 'Chờ chuyển khoản')}</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-tint px-2 py-0.5 text-t-meta text-body"><span className="size-1.5 rounded-full bg-warning" />{tr('Awaiting transfer', 'Chờ chuyển khoản')}</span>
                       </span>
                     </div>
                   </div>
                 </div>
               </Feature>
-              <Feature tag={illustration} title={tr('Distribution', 'Phân phối')} body={tr('List once. Customers who use eno in ChatGPT or Claude can find it, at your price.', 'Đăng một lần. Khách dùng eno trên ChatGPT hay Claude đều tìm thấy, đúng giá của bạn.')}>
+              <Feature tag={illustration} title={tr('Distribution', 'Phân phối')} body={tr('List once. Customers who use eno in ChatGPT or Claude can find it, at your price.', 'Đăng một lần. Khách dùng eno trên ChatGPT hay Claude có thể tìm thấy sản phẩm với giá bạn đã đăng.')}>
                 <div className="flex w-full max-w-72 flex-col items-center">
                   <span className="ucp-seq flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pr-1.5 pl-3 text-sm font-bold text-ink shadow-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
                     <Store className="size-4 text-brand" />{tr('Your shop on eno', 'Cửa hàng trên eno')}
                     <span className="rounded-full bg-tint px-2 py-0.5 text-t-meta font-normal text-body">{fill(tr('{n} products', '{n} sản phẩm'), 'n', formatInteger(128, money))}</span>
                   </span>
                   <svg viewBox="0 0 288 34" className="h-auto w-full text-brand" focusable="false">
-                    <path d={TREE} className="ucp-flow ucp-loop" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 4" strokeLinecap="round" />
+                    <path d={TREE} fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 4" strokeLinecap="round" />
                   </svg>
                   <div className="grid w-full grid-cols-2 gap-2.5">
-                    {GRID_MARKS.map((k, i) => <span key={k} className="ucp-tilemark ucp-loop flex aspect-[4/3] items-center justify-center rounded-2xl border border-border bg-card text-ink shadow-sm" style={{ '--i': i } as React.CSSProperties}><span className="text-t-h2 font-bold">{AI_MARKS[k].name}</span></span>)}
+                    {GRID_MARKS.map((k) => <span key={k} className="ucp-tilemark flex aspect-[4/3] items-center justify-center rounded-2xl border border-border bg-card text-ink shadow-sm"><span className="text-t-h2 font-bold">{AI_MARKS[k].name}</span></span>)}
                   </div>
                 </div>
               </Feature>
@@ -370,7 +372,7 @@ export default async function UcpPage({ params }: Params) {
                       <path d={CHART_AREA} fill="url(#ucp-area)" className="ucp-area" />
                       <path d={CHART_BASE} fill="none" className="stroke-line-strong" strokeWidth="1.5" strokeDasharray="3 4" />
                       <path d={CHART_LINE} pathLength={1} className="ucp-draw" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-                      <circle cx="240" cy="30" r="9" className="ucp-ring ucp-loop fill-brand" opacity="0.18" />
+                      <circle cx="240" cy="30" r="9" className="fill-brand" opacity="0.18" />
                       <circle cx="240" cy="30" r="4.5" className="ucp-point fill-card stroke-brand" strokeWidth="2.5" />
                     </svg>
                     <span className="ucp-tip absolute rounded-lg bg-ink px-2 py-1 text-t-meta font-bold whitespace-nowrap text-background" style={{ right: 0, top: '27%' }}>{fill(tr('{n} views today', '{n} lượt xem hôm nay'), 'n', formatInteger(212, money))}</span>
@@ -387,10 +389,10 @@ export default async function UcpPage({ params }: Params) {
                     {MAP_STREETS.map((d) => <path key={d} d={d} className="stroke-card" strokeWidth="8" fill="none" />)}
                     <path d={MAP_AVENUE} className="stroke-card" strokeWidth="12" fill="none" />
                     <path d={MAP_ROUTE} fill="none" className="stroke-brand" strokeWidth="3" strokeDasharray="2 5" strokeLinecap="round" opacity="0.55" />
-                    <path d={MAP_ROUTE} pathLength={1} className="ucp-draw stroke-brand" fill="none" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" style={{ '--len': '0.62' } as React.CSSProperties} />
+                    <path d={MAP_ROUTE} pathLength={1} className="ucp-draw stroke-brand" fill="none" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="0.62 1" />
                     <circle cx="30" cy="92" r="5" className="fill-card stroke-brand" strokeWidth="3" />
                     <circle r="6" className="ucp-rider ucp-loop fill-brand stroke-card" strokeWidth="2.5" />
-                    <circle cx="262" cy="40" r="10" className="ucp-ring ucp-loop fill-ink" opacity="0.12" />
+                    <circle cx="262" cy="40" r="10" className="fill-ink" opacity="0.12" />
                     <path d={MAP_PIN} className="fill-ink" />
                     <circle cx="262" cy="23" r="3.5" className="fill-card" />
                   </svg>
@@ -411,7 +413,7 @@ export default async function UcpPage({ params }: Params) {
         <section className="ucp-sec" id="businesses">
           <div className="ucp-wrap">
             <div className="ucp-rule border-y">
-              <h2 className="ucp-h2xl px-6 pt-12 pb-10 sm:px-8 lg:pt-16">{tr('Sell where AI does the shopping.', 'Bán hàng nơi AI đi mua sắm.')}</h2>
+              <h2 className="ucp-h2 ucp-inset pt-9 pb-7 lg:pt-14 lg:pb-9">{tr('Sell where AI does the shopping.', 'Bán hàng nơi AI đi mua sắm.')}</h2>
               <ShopDemo apex={apex} privacyHref={privacyHref} />
             </div>
           </div>
@@ -438,8 +440,8 @@ export default async function UcpPage({ params }: Params) {
         {/* ── What people ask for ─────────────────────────────────────────── */}
         <section className="ucp-sec">
           <div className="ucp-wrap">
-            <div className="px-6 sm:px-8">
-              <h2 className="ucp-h2xl">{tr('What people ask AI for', 'Mọi người hỏi AI điều gì')}</h2>
+            <div className="ucp-inset">
+              <h2 className="ucp-h2">{tr('What people ask AI for', 'Mọi người hỏi AI điều gì')}</h2>
               <div className="mt-8"><AskCarousel /></div>
             </div>
           </div>
@@ -450,12 +452,12 @@ export default async function UcpPage({ params }: Params) {
           <div className="ucp-wrap">
             <div className="ucp-rule border-y">
               {/* One plan for shop owners (the developer card left with the developer section): the heading beside the card. */}
-              <div className="grid items-start gap-10 px-6 py-12 sm:px-8 lg:grid-cols-2 lg:py-20">
+              <div className="ucp-pricing-grid grid items-start gap-8 py-10 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:py-16">
                 <div>
-                  <h2 className="ucp-h2xl max-w-3xl text-ink">{tr('Pay only when you sell. No ad spend.', 'Bán được mới tính phí, không mất tiền quảng cáo.')}</h2>
+                  <h2 className="ucp-h2 max-w-3xl text-ink">{tr('Pay only when you sell. No ad spend.', 'Bán được mới tính phí, không mất tiền quảng cáo.')}</h2>
                   <p className="ucp-lead mt-6 max-w-2xl text-body">{tr('Ads charge for every click, sale or not. eno is free today. When payments through eno launch, one planned fee applies: 1%, and only on orders paid through eno.', 'Quảng cáo tính tiền mỗi lượt nhấp, dù có bán được hay không. eno hiện miễn phí. Khi thanh toán qua eno ra mắt, chỉ có một mức phí dự kiến: 1%, và chỉ trên đơn thanh toán qua eno.')}</p>
                 </div>
-                <div className="ucp-prices">
+                <div>
                   <Price
                     kicker={tr('For businesses', 'Cho doanh nghiệp')}
                     big={vnd(0)}
@@ -478,10 +480,10 @@ export default async function UcpPage({ params }: Params) {
                   ['price-steps', tr('Ask, message, done.', 'Hỏi, nhắn, xong.'), tr('The buyer asks their AI, messages you on eno, and you sell as usual. No site to find, no cart to fill.', 'Người mua hỏi AI, nhắn bạn trên eno, và bạn bán như thường lệ. Không cần tìm trang web, không cần giỏ hàng.')],
                   ['price-yours', tr('The customer stays yours.', 'Khách vẫn là khách của bạn.'), tr('They buy from you. The message lands in your eno inbox, and you deliver as you always do.', 'Họ mua của bạn. Tin nhắn đến hộp thư eno của bạn, và bạn giao hàng như mọi khi.')],
                 ] as const).map(([pic, title, body], i) => (
-                  <div key={pic} className={`ucp-rule px-6 pb-10 sm:px-8 ${i ? 'border-t md:border-t-0 md:border-l' : ''}`}>
+                  <div key={pic} className={`ucp-benefit ucp-rule px-6 pb-10 sm:px-8 ${i ? 'border-t md:border-t-0 md:border-l' : ''}`}>
                     <div className="relative">
                       <div className="ucp-dots absolute inset-0" aria-hidden />
-                      <div className="relative mx-auto max-w-96 py-4" aria-hidden><Render name={pic} cssWidth="(min-width: 768px) 384px, 86vw" /></div>
+                      <div className="relative mx-auto max-w-96 md:py-4" aria-hidden><Render name={pic} cssWidth="(min-width: 768px) min(30vw, 384px), 80px" /></div>
                     </div>
                     <h3 className="ucp-h4 text-ink">{title}</h3>
                     <p className="mt-3 text-base text-body">{body}</p>
@@ -498,8 +500,8 @@ export default async function UcpPage({ params }: Params) {
         <section className="ucp-sec" id="faq">
           <div className="ucp-wrap">
             <div className="ucp-rule grid border-y lg:grid-cols-[0.8fr_1.2fr]">
-              <h2 className="ucp-h2 px-6 py-12 text-ink sm:px-8 lg:py-16">{tr('Questions shop owners ask', 'Chủ shop thường hỏi')}</h2>
-              <Accordion className="ucp-faq px-6 pb-10 sm:px-8 lg:py-12">
+              <h2 className="ucp-h2 px-4 pt-10 pb-6 text-ink sm:px-8 lg:py-14">{tr('Questions shop owners ask', 'Chủ shop thường hỏi')}</h2>
+              <Accordion className="ucp-faq px-4 pb-8 sm:px-8 lg:py-10">
                 {([
                   [tr('How long until my products are on eno?', 'Bao lâu thì sản phẩm của tôi lên eno?'), tr('It depends on how many products you have. After you send your link, our team contacts you by email or Zalo, and you see every listing before it goes live.', 'Tuỳ số lượng sản phẩm của bạn. Sau khi bạn gửi link, đội eno liên hệ qua email hoặc Zalo, và bạn xem từng tin trước khi đăng.')],
                   [tr('How do prices and stock stay up to date?', 'Giá và hàng còn hay hết được cập nhật thế nào?'), tr('Change a price, mark something sold or hide it in your eno account. If you connect eno to ChatGPT or Claude, you can also just ask it, or have it sync your whole catalogue.', 'Bạn đổi giá, đánh dấu đã bán hoặc ẩn tin trong tài khoản eno. Nếu kết nối eno với ChatGPT hoặc Claude, bạn chỉ cần nhắn cho nó, hoặc nhờ nó đồng bộ cả danh mục.')],
@@ -511,7 +513,7 @@ export default async function UcpPage({ params }: Params) {
                 ] as const).map(([q, a]) => (
                   <AccordionItem key={q} value={q} className="ucp-rule">
                     <AccordionTrigger className="ucp-faq-q text-ink">{q}</AccordionTrigger>
-                    <AccordionPanel><p className="max-w-2xl pb-5 text-base text-body">{a}</p></AccordionPanel>
+                    <AccordionPanel className="ucp-faq-answer"><p>{a}</p></AccordionPanel>
                   </AccordionItem>
                 ))}
               </Accordion>
@@ -535,17 +537,17 @@ export default async function UcpPage({ params }: Params) {
         {/* ── Mission ─────────────────────────────────────────────────────── */}
         <section className="ucp-sec">
           <div className="ucp-wrap">
-            <div className="ucp-rule grid items-center border-t lg:grid-cols-[0.9fr_1.1fr]">
-              <div className="px-6 py-14 sm:px-8 lg:py-24">
-                <h2 className="ucp-h2xl max-w-xl text-ink">{tr('Our mission is to put every Vietnamese shop wherever people ask AI.', 'Sứ mệnh của chúng tôi là đưa mọi cửa hàng Việt đến bất cứ nơi đâu mọi người hỏi AI.')}</h2>
-                <p className="ucp-lead mt-6 max-w-lg text-body">{tr('People used to go to the market and scroll shopping apps. Now they ask AI. We make sure every shop in Vietnam with something worth buying is there when they do.', 'Trước đây người ta đi chợ, lướt sàn. Giờ họ hỏi AI. Chúng tôi giúp mọi cửa hàng Việt Nam có món đáng mua luôn có mặt khi họ hỏi.')}</p>
+            <div className="ucp-rule grid items-center border-t lg:grid-cols-2">
+              <div className="ucp-inset py-10 lg:py-20">
+                <h2 className="ucp-h2 max-w-2xl text-ink">{tr('Our mission is to put every Vietnamese shop wherever people ask AI.', 'Sứ mệnh của chúng tôi là đưa mọi cửa hàng Việt đến bất cứ nơi đâu mọi người hỏi AI.')}</h2>
+                <p className="ucp-lead mt-6 max-w-lg text-body">{tr('People used to go to the market and scroll shopping apps. Now they ask AI. We help Vietnamese shops put their products where those customers can find them.', 'Trước đây người ta đi chợ, lướt sàn. Giờ họ hỏi AI. Chúng tôi giúp các cửa hàng Việt giới thiệu sản phẩm ở nơi những vị khách đó có thể tìm thấy.')}</p>
                 <div className="mt-8 flex flex-wrap gap-3"><AddShop privacyHref={privacyHref} />{call}</div>
               </div>
-              <div className="relative mx-auto w-full max-w-xl px-6 pb-12 lg:py-12" aria-hidden>
-                <div><Render name="mission-shop" cssWidth="(min-width: 1024px) 560px, 86vw" className="ucp-float-m ucp-loop block" /></div>
+              <div className="relative mx-auto w-full max-w-80 px-6 pb-8 sm:max-w-xl lg:py-12" aria-hidden>
+                <div><Render name="mission-shop" cssWidth="auto, (min-width: 640px) 528px, 272px" className="block" /></div>
                 <div className="absolute top-4 left-4 w-1/5"><Render name="mission-b1" cssWidth="120px" className="ucp-drift-b ucp-loop block" /></div>
-                <div className="absolute top-0 right-6 w-1/5"><Render name="mission-b2" cssWidth="120px" className="ucp-drift-b ucp-drift-2 ucp-loop block" /></div>
-                <div className="absolute right-0 bottom-10 w-1/6"><Render name="mission-b3" cssWidth="100px" className="ucp-drift-b ucp-drift-3 ucp-loop block" /></div>
+                <div className="absolute top-0 right-6 w-1/5"><Render name="mission-b2" cssWidth="120px" className="block" /></div>
+                <div className="absolute right-0 bottom-10 w-1/6"><Render name="mission-b3" cssWidth="100px" className="block" /></div>
               </div>
             </div>
           </div>
@@ -556,19 +558,19 @@ export default async function UcpPage({ params }: Params) {
       <footer className="ucp-footer ucp-rule relative z-10 overflow-hidden border-t">
         <FooterGlobe cities={CITIES} />
         <div className="ucp-wrap relative py-14">
-          <div className="grid gap-10 px-6 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-            <div>
+          <div className="ucp-footer-cols grid grid-cols-2 gap-x-4 gap-y-7 px-4 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            <div className="col-span-2 md:col-span-1">
               <p className="text-t-h2 font-bold text-brand">{SITE}</p>
-              <p className="mt-2 text-sm text-body">{tr('Customers ask AI. Your shop shows up.', 'Khách hỏi AI, shop bạn có mặt.')}</p>
+              <p className="mt-2 text-base text-body">{tr('Customers ask AI. Your shop shows up.', 'Khách hỏi AI, shop bạn có mặt.')}</p>
             </div>
             <FootCol title={tr('Product', 'Sản phẩm')} links={[['#steps', tr('How it works', 'Cách hoạt động')], ['#products', tr('Features', 'Tính năng')], ['#pricing', tr('Pricing', 'Chi phí')], ['#faq', tr('Questions', 'Câu hỏi')]]} />
             <FootCol title={tr('Developers', 'Lập trình viên')} links={[[`${apex}/developers`, tr('Docs', 'Tài liệu')], [`${apex}/developers#mcp`, tr('Connect over MCP', 'Kết nối qua MCP')], [apex || '/', tr('Marketplace', 'Sàn')]]} />
             <FootCol title={tr('Legal', 'Pháp lý')} links={[[`${apex}/regulations`, tr('Regulations', 'Quy chế')], [`${apex}/privacy`, tr('Privacy', 'Quyền riêng tư')], [`${apex}/terms`, tr('Terms', 'Điều khoản')]]} />
           </div>
-          <div className="ucp-rule mt-14 border-t px-6 pt-6 text-t-meta text-body sm:px-8">
+          <div className="ucp-rule mt-8 border-t px-4 pt-6 text-sm text-body sm:px-8 lg:mt-12">
             <p>{operatorLine()}</p>
             {COMPANY.registered ? <p className="mt-1">{fill(tr('Business registration no. {erc}', 'Mã số doanh nghiệp {erc}'), 'erc', COMPANY.erc)}</p> : null}
-            <p className="mt-3 max-w-3xl text-muted-foreground">{tr('Product names belong to their owners; eno is not affiliated with or endorsed by them.', 'Tên sản phẩm thuộc về chủ sở hữu; eno không liên kết hay được họ bảo trợ.')}</p>
+            <p className="mt-3 max-w-3xl text-base text-muted-foreground">{tr('Product names belong to their owners; eno is not affiliated with or endorsed by them.', 'Tên sản phẩm thuộc về chủ sở hữu; eno không liên kết hay được họ bảo trợ.')}</p>
           </div>
         </div>
       </footer>
@@ -617,7 +619,7 @@ const CHART_AREA = `${CHART_LINE} L316 110 L4 110 Z`
 const CHART_BASE = 'M4 100 C80 98 160 92 316 70'
 const MAP_STREETS = ['M0 24 H320', 'M0 62 H320', 'M0 92 H320', 'M60 0 V180', 'M118 0 V180', 'M214 0 V180', 'M290 0 V180']
 // The courier's route on the delivery card (viewBox 320×180; the status card covers y > ~120). The rider (ucp.css) rides this same
-// path with offset-path — keep the two in step.
+// path with a transform — keep the two in step.
 const MAP_ROUTE = 'M30 92 H118 V62 H214 V40 H262'
 const MAP_AVENUE = 'M-10 168 L330 -6'
 const MAP_RIVER = 'M-20 122 C60 104 120 126 190 112 S290 84 340 96'
@@ -667,11 +669,13 @@ function Mark({ k, big = false, color = false }: { k: AiMarkKey; big?: boolean; 
 
 function Door({ href, kicker, title, body, go }: { href: string; kicker: string; title: string; body: string; go: string }) {
   return (
-    <a href={href} className="ucp-card ucp-door group flex flex-col p-6 sm:p-9">
+    <a href={href} className="ucp-door">
       <span className="ucp-door-kicker"><Code aria-hidden />{kicker}</span>
-      <span className="ucp-h3 mt-5 max-w-md text-ink">{title}</span>
-      <span className="mt-5 max-w-xl text-base text-body">{body}</span>
-      <span className="mt-auto inline-flex items-center gap-2 pt-7 font-bold text-brand">{go}<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden /></span>
+      <span className="ucp-door-copy">
+        <span className="ucp-h4 block text-ink">{title}</span>
+        <span className="mt-2 block max-w-2xl text-base text-body">{body}</span>
+      </span>
+      <span className="ucp-door-link">{go}<ArrowRight className="size-4" aria-hidden /></span>
     </a>
   )
 }
@@ -717,13 +721,13 @@ function Price({ kicker, big, lead, rest, rows, note, cta }: { kicker: string; b
       <p className="ucp-lead mt-6 max-w-md text-body"><span className="font-bold text-ink">{lead}</span> {rest}</p>
       <dl className="mt-8 flex-1">
         {rows.map(([k, v]) => (
-          <div key={k} className="ucp-rule flex items-baseline justify-between gap-6 border-t py-3.5 last:border-b">
+          <div key={k} className="ucp-price-row ucp-rule border-t py-3.5 last:border-b">
             <dt className="text-base text-muted-foreground">{k}</dt>
-            <dd className="text-right text-base font-bold text-ink">{v}</dd>
+            <dd className="text-base font-bold text-ink">{v}</dd>
           </div>
         ))}
       </dl>
-      {note ? <p className="mt-4 text-t-meta text-muted-foreground">{note}</p> : null}
+      {note ? <p className="mt-4 text-base text-muted-foreground">{note}</p> : null}
       <div className="mt-8">{cta}</div>
     </div>
   )
@@ -732,8 +736,8 @@ function Price({ kicker, big, lead, rest, rows, note, cta }: { kicker: string; b
 function FootCol({ title, links }: { title: string; links: [string, string][] }) {
   return (
     <div>
-      <p className="text-sm text-muted-foreground">{title}</p>
-      <ul className="mt-4 space-y-3">{links.map(([href, label]) => <li key={href}><a href={href} className="text-base text-ink hover:underline">{label}</a></li>)}</ul>
+      <p className="text-sm font-bold text-body">{title}</p>
+      <ul className="mt-2">{links.map(([href, label]) => <li key={href}><a href={href} className="inline-flex min-h-11 items-center text-base text-ink underline-offset-4 hover:underline">{label}</a></li>)}</ul>
     </div>
   )
 }

@@ -22,7 +22,7 @@ export function AskCarousel() {
   ]
   const [api, setApi] = useState<CarouselApi>()
   const [on, setOn] = useState(0)
-  const picker = usePicker(2500, () => api?.scrollNext())
+  const picker = usePicker(9000, () => api?.scrollNext())
   useEffect(() => {
     if (!api) return
     const sync = () => setOn(api.selectedScrollSnap())
@@ -56,23 +56,23 @@ export function AskCarousel() {
           ))}
         </TabsList>
       </Tabs>
-      <Carousel setApi={setApi} opts={{ align: 'center', loop: true, duration: picker.still ? 0 : 28 }} className="mt-8">
+      <Carousel setApi={setApi} opts={{ align: 'center', loop: true, duration: picker.still ? 0 : 28 }} className="mt-5 sm:mt-8">
         <CarouselContent className="-ml-4" viewportClassName="ucp-peek">
           {slides.map((x, i) => (
-            <CarouselItem key={x.pic} className="basis-[86%] pl-4 lg:basis-[79%]">
+            <CarouselItem key={x.pic} className="ucp-aisle-slide pl-4">
               <Button type="button" variant="bare" size="none" tabIndex={-1} aria-label={x.name} onClick={() => api?.scrollTo(i)} className="ucp-aisle-art block w-full overflow-hidden">
-                <Photo name={x.pic} cssWidth="(min-width: 1320px) 1040px, 82vw" />
+                <Photo name={x.pic} cssWidth="auto, (min-width: 1120px) 887px, 82vw" />
               </Button>
             </CarouselItem>
           ))}
         </CarouselContent>
-        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-10">
-          <div className="w-40 shrink-0">
+        <div className="ucp-aisle-caption">
+          <div className="min-w-0">
             <p className="ucp-h4 text-ink"><StableText values={slides.map(x => x.name)} active={on} /></p>
             <span className="ucp-sample mt-2">{tr('Illustration', 'Minh hoạ')}</span>
           </div>
-          <p className="max-w-xl flex-1 text-lg text-body"><StableText values={slides.map(x => x.line)} active={on} /></p>
-          <div className="flex gap-2 sm:ml-auto">
+          <p className="max-w-xl text-base text-body"><StableText values={slides.map(x => x.line)} active={on} /></p>
+          <div className="ucp-aisle-controls">
             <CarouselPrevious variant="outline" size="icon" className="static size-11 translate-none rounded-full" />
             <CarouselNext variant="outline" size="icon" className="static size-11 translate-none rounded-full" />
           </div>

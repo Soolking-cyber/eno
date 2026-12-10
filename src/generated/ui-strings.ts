@@ -2978,7 +2978,7 @@ export const UI_STRINGS: string[] = [
   "Pensive",
   "Penthouse",
   "People ask in chat. You choose who gets it, and can stop sharing any time.",
-  "People used to go to the market and scroll shopping apps. Now they ask AI. We make sure every shop in Vietnam with something worth buying is there when they do.",
+  "People used to go to the market and scroll shopping apps. Now they ask AI. We help Vietnamese shops put their products where those customers can find them.",
   "People, local shops and official partner stores post here, so one search covers apartments and rooms, used phones and furniture, cars and motorbikes, teaching jobs and everyday services.",
   "Per 60 kg bag",
   "Per day",

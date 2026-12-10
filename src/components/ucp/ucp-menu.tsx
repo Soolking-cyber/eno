@@ -13,12 +13,12 @@ export function UcpMenu({ links, label }: { links: [string, string][]; label: st
   return (
     <div className="lg:hidden">
       <DropdownMenu>
-        <DropdownMenuTrigger render={<IconButton aria-label={label} className="text-ink" />}>
+        <DropdownMenuTrigger render={<IconButton aria-label={label} className="size-11 text-ink hover:bg-tint" />}>
           <Rows3 className="size-5" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" sheetTitle={label} className="min-w-52">
           {links.map(([href, text]) => (
-            <DropdownMenuItem key={href} render={<a href={href} />} className="px-3 py-2.5 text-base">{text}</DropdownMenuItem>
+            <DropdownMenuItem key={href} render={<a href={href} />} className="min-h-12 px-4 py-3 text-base font-normal last:font-bold focus-visible:outline-ring">{text}</DropdownMenuItem>
           ))}
         </DropdownMenuContent>
       </DropdownMenu>

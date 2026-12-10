@@ -28,6 +28,12 @@ function subscribe(cb: () => void) {
   window.addEventListener(EVT, cb)
   return () => window.removeEventListener(EVT, cb)
 }
+/** Browsers round the ratio they report at a threshold crossing (0.1999 for 0.2), and the observer does not fire again until the
+ *  next crossing, so an exact comparison could leave a card armed and blank (gate, 12-10). */
+function reached(entry: IntersectionObserverEntry, threshold: number) {
+  return entry.isIntersecting && entry.intersectionRatio >= threshold - 0.01
+}
+
 export function setMotionPaused(paused: boolean) {
   if (paused) document.documentElement.setAttribute(ATTR, 'paused')
   else document.documentElement.removeAttribute(ATTR)
@@ -54,26 +60,53 @@ export function MotionToggle({ className }: { className?: string }) {
   useRestoreChoice()
   const label = paused ? tr('Play the animations', 'Chạy hiệu ứng động') : tr('Pause the animations', 'Dừng hiệu ứng động')
   return (
-    <Button type="button" variant="ghost" size="icon-xs" onClick={() => setMotionPaused(!paused)} aria-pressed={paused} aria-label={label} title={label} className={`rounded-full motion-reduce:hidden ${className ?? ''}`}>
+    <Button type="button" variant="ghost" size="icon" onClick={() => setMotionPaused(!paused)} aria-pressed={paused} aria-label={label} title={label} className={`size-11 rounded-full motion-reduce:hidden ${className ?? ''}`}>
       {paused ? <Play aria-hidden /> : <Pause aria-hidden />}
     </Button>
   )
 }
 
-/** True once the element has been on screen (a fifth of it), then stays true. */
+const REDUCE = '(prefers-reduced-motion: reduce)'
+const STATIC_SEQUENCES = '(prefers-reduced-motion: reduce), (max-width: 767px)'
+const serverStill = () => true
+
+function subscribeMedia(query: string, callback: () => void) {
+  const media = window.matchMedia(query)
+  media.addEventListener('change', callback)
+  return () => media.removeEventListener('change', callback)
+}
+const subscribeReduced = (callback: () => void) => subscribeMedia(REDUCE, callback)
+const readReduced = () => window.matchMedia(REDUCE).matches
+const subscribeStatic = (callback: () => void) => subscribeMedia(STATIC_SEQUENCES, callback)
+const readStatic = () => window.matchMedia(STATIC_SEQUENCES).matches
+
+/** Run the sequence once. On phones and under either motion preference, render the finished illustration. */
 export function useInView<T extends Element>(threshold = 0.2) {
   const ref = useRef<T | null>(null)
+  const entered = useRef(false)
   const [state, setState] = useState<'idle' | 'armed' | 'in'>('idle')
+  const staticMedia = useSyncExternalStore(subscribeStatic, readStatic, serverStill)
+  const paused = useMotionPaused()
+  const still = staticMedia || paused
   useEffect(() => {
     const el = ref.current
-    if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof IntersectionObserver === 'undefined') { setState('in'); return }
+    if (still) {
+      setState('idle')
+      return
+    }
+    if (!el || entered.current || typeof IntersectionObserver === 'undefined') return
     setState('armed')
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setState('in'); io.disconnect() } }, { threshold })
+    const io = new IntersectionObserver(([entry]) => {
+      if (reached(entry, threshold)) {
+        entered.current = true
+        setState('in')
+        io.disconnect()
+      }
+    }, { threshold })
     io.observe(el)
     return () => io.disconnect()
-  }, [threshold])
-  return [ref, state] as const
+  }, [threshold, still])
+  return [ref, still ? 'idle' : state] as const
 }
 
 /** A block whose one-shot sequence (ucp.css `[data-in] …`) starts when it scrolls into view. */
@@ -82,22 +115,12 @@ export function InView({ children, className }: { children: ReactNode; className
   return <div ref={ref} className={className} data-arm={state === 'armed' ? '' : undefined} data-in={state === 'in' ? '' : undefined}>{children}</div>
 }
 
-const REDUCE = '(prefers-reduced-motion: reduce)'
-function subscribeReduced(callback: () => void) {
-  const query = window.matchMedia(REDUCE)
-  query.addEventListener('change', callback)
-  return () => query.removeEventListener('change', callback)
-}
-const readReduced = () => window.matchMedia(REDUCE).matches
-const serverReduced = () => true
-
 /** The invisible full line reserves its final wrapping from the server render onwards. */
 export function Typed({ text, caret = true, className }: { text: string; caret?: boolean; className?: string }) {
   const [ref, state] = useInView<HTMLSpanElement>(0.6)
-  const reduced = useSyncExternalStore(subscribeReduced, readReduced, serverReduced)
   const [n, setN] = useState(0) // 0, not the full text: at "in" the first painted frame must be empty, not the whole line (gate 12-09)
   useEffect(() => {
-    if (state !== 'in' || reduced) return
+    if (state !== 'in') return
     const start = performance.now()
     let frame = 0
     const step = (now: number) => {
@@ -107,8 +130,8 @@ export function Typed({ text, caret = true, className }: { text: string; caret?:
     }
     frame = requestAnimationFrame(step)
     return () => cancelAnimationFrame(frame)
-  }, [state, text, reduced])
-  const visible = reduced || state === 'idle' ? text : state === 'armed' ? '' : text.slice(0, n)
+  }, [state, text])
+  const visible = state === 'idle' ? text : state === 'armed' ? '' : text.slice(0, n)
   return (
     <span ref={ref} className={`ucp-typed ${className ?? ''}`}>
       <span aria-hidden className="invisible">{text}{caret && <span className="ucp-caret-space" />}</span>
@@ -121,11 +144,9 @@ export function Typed({ text, caret = true, className }: { text: string; caret?:
 export function CountUp({ value, locale }: { value: number; locale: MoneyLocale }) {
   const [ref, state] = useInView<HTMLSpanElement>(0.6)
   const [v, setV] = useState(value)
-  const reduced = useSyncExternalStore(subscribeReduced, readReduced, serverReduced)
   useEffect(() => {
     if (state === 'armed') setV(0)
     if (state !== 'in') return
-    if (reduced) return
     const t0 = performance.now()
     let raf = 0
     const step = (t: number) => {
@@ -135,13 +156,18 @@ export function CountUp({ value, locale }: { value: number; locale: MoneyLocale 
     }
     raf = requestAnimationFrame(step)
     return () => cancelAnimationFrame(raf)
-  }, [state, value, reduced])
-  return <span ref={ref} className="tabular-nums">{formatInteger(reduced ? value : v, locale)}</span>
+  }, [state, value])
+  return (
+    <span ref={ref} className="inline-grid tabular-nums">
+      <span aria-hidden className="invisible col-start-1 row-start-1">{formatInteger(value, locale)}</span>
+      <span className="col-start-1 row-start-1">{formatInteger(state === 'idle' ? value : v, locale)}</span>
+    </span>
+  )
 }
 
 export function useStillMotion() {
   const paused = useMotionPaused()
-  const reduced = useSyncExternalStore(subscribeReduced, readReduced, serverReduced)
+  const reduced = useSyncExternalStore(subscribeReduced, readReduced, serverStill)
   return paused || reduced
 }
 
@@ -155,7 +181,7 @@ export function useOnScreen<T extends Element>(threshold = 0) {
     let intersecting = false
     const sync = () => setVisible(intersecting && !document.hidden)
     const observer = new IntersectionObserver(([entry]) => {
-      intersecting = entry.isIntersecting && entry.intersectionRatio >= threshold
+      intersecting = reached(entry, threshold)
       sync()
     }, { threshold })
     observer.observe(el)

@@ -10,7 +10,7 @@ import { ucpPath } from '@/lib/ucp-host'
  * find every copy; a pick loads that copy. Not language-context's setLang: on this host the address IS the language. The pick
  * is still recorded (rememberLanguageChoice): `/` negotiates, and English lives there.
  */
-export function UcpLangPicker({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
+export function UcpLangPicker() {
   const { tr, lang } = useLanguage()
   return (
     <LinkSelect
@@ -22,12 +22,10 @@ export function UcpLangPicker({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
       // Review 12-10: "Tiếng Việt" crowded the phone header; the code is enough there, and the list still names each language.
       shortLabel={lang.split('-')[0].toUpperCase()}
       wrapperClassName="shrink-0"
-      className={tone === 'dark' ? DARK : LIGHT}
-      activeClassName={tone === 'dark' ? DARK : LIGHT}
+      className={TRIGGER}
+      activeClassName={TRIGGER}
     />
   )
 }
 
-const LIGHT = 'min-h-10 rounded-full px-3 text-sm text-body hover:bg-muted'
-// On the dark hero header: light text, a faint light wash on hover.
-const DARK = 'min-h-10 rounded-full px-3 text-sm text-primary-foreground/80 hover:bg-primary-foreground/10 hover:text-primary-foreground'
+const TRIGGER = 'min-h-11 min-w-11 rounded-full px-3 text-sm font-bold text-body hover:bg-muted'

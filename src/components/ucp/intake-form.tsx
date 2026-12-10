@@ -89,7 +89,7 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
         <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand text-primary-foreground"><Check className="size-5" /></span>
         <div>
           <p className="text-t-h3 text-ink">{tr('Thanks. Your shop is in our import queue.', 'Cảm ơn bạn. Cửa hàng của bạn đã vào hàng chờ nhập sản phẩm.')}</p>
-          <p className="mt-0.5 text-sm text-body">{tr('We will contact you to import your products and show you how to edit them.', 'Chúng tôi sẽ liên hệ để nhập sản phẩm và hướng dẫn bạn cách chỉnh sửa.')}</p>
+          <p className="mt-0.5 text-base text-body">{tr('We will contact you to import your products and show you how to edit them.', 'Chúng tôi sẽ liên hệ để nhập sản phẩm và hướng dẫn bạn cách chỉnh sửa.')}</p>
         </div>
       </div>
     )
@@ -103,7 +103,7 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
         {onSite ? null : (
           <span className="ml-1 flex max-w-[40%] shrink-0 items-center gap-1 rounded-full bg-tint py-1 pr-1 pl-3 text-sm text-ink">
             <span className="truncate">{host}</span>
-            <Button type="button" variant="ghost" size="icon-xs" onClick={back} disabled={state === 'sending'} aria-label={tr('Change the website', 'Đổi website')} className="rounded-full"><X aria-hidden /></Button>
+            <Button type="button" variant="ghost" size="icon-xs" onClick={back} disabled={state === 'sending'} aria-label={tr('Change the website', 'Đổi website')} className="size-11 rounded-full"><X aria-hidden /></Button>
           </span>
         )}
         <label className="flex min-w-0 flex-1 basis-40 items-center">
@@ -117,6 +117,8 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
             onChange={(e) => (onSite ? setWebsite(e.target.value) : setContact(e.target.value))}
             // Most contacts are a Zalo phone number: the contact step keeps the default keyboard, not an email one.
             inputMode={onSite ? 'url' : undefined}
+            autoCapitalize="none"
+            spellCheck={false}
             autoComplete={onSite ? 'url' : 'email'}
             enterKeyHint={onSite ? 'next' : 'send'}
             placeholder={onSite ? tr('yourshop.vn', 'cuahangcuaban.vn') : tr('Email or phone (Zalo)', 'Email hoặc số điện thoại (Zalo)')}
@@ -136,7 +138,7 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
           <label>{tr('Leave this field empty', 'Để trống ô này')}<Input variant="unstyled" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} name="eno_hp" /></label>
         </div>
       </div>
-      <div className="mt-2 min-h-5 px-2 text-center text-t-meta text-body" aria-live="polite">
+      <div className="mt-2 min-h-5 px-2 text-center text-base text-body" aria-live="polite">
         {problem === 'website' ? <p id={errId} className="text-destructive">{tr('Enter your shop’s website or page, for example shop.vn or facebook.com/yourshop.', 'Nhập website hoặc trang của cửa hàng, ví dụ shop.vn hoặc facebook.com/cuahang.')}</p> : null}
         {problem === 'contact' ? <p id={errId} className="text-destructive">{tr('Enter an email address or a Vietnamese phone number.', 'Nhập email hoặc số điện thoại Việt Nam.')}</p> : null}
         {state === 'limited' ? <p role="alert" className="text-destructive">{tr('Too many tries from this connection. Please try again in an hour.', 'Quá nhiều lần gửi từ kết nối này. Vui lòng thử lại sau một giờ.')}</p> : null}
@@ -148,7 +150,7 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
         {!onSite ? (
           <p>
             {tr('By sending, you agree that eno may contact you about importing your products, using these details.', 'Khi gửi, bạn đồng ý để eno liên hệ với bạn về việc nhập sản phẩm, qua thông tin này.')}{' '}
-            <a href={privacyHref} className="font-bold text-ink underline underline-offset-2">{tr('Privacy', 'Quyền riêng tư')}</a>
+            <a href={privacyHref} className="inline-flex min-h-11 items-center font-bold text-ink underline underline-offset-2">{tr('Privacy', 'Quyền riêng tư')}</a>
           </p>
         ) : null}
       </div>
