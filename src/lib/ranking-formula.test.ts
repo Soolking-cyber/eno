@@ -2,6 +2,7 @@ import { execSync } from 'node:child_process'
 import { describe, expect, it } from 'vitest'
 import { browseRankScore, RANK, rankScoreExprSql, searchScore } from './ranking-formula'
 import { TRUST } from './trust-math'
+import { TEACHER_LISTING_TYPE } from './teachers/constants'
 
 describe('rankScore single source', () => {
   // 30s timeout: the recursive grep scans the whole tree and can exceed the 5s
@@ -20,6 +21,21 @@ describe('rankScore single source', () => {
     for (const key of ['BROWSE_TRUST_W', 'BROWSE_RELEVANCE_W', 'BROWSE_RECENCY_W', 'TRUST_FLOOR', 'TRUST_SPAN', 'DEMAND_CONTACT_W', 'DEMAND_REF', 'DECAY_DAYS', 'FEATURED_BOOST'] as const) {
       expect(sql, `SQL must embed RANK.${key}`).toContain(String(RANK[key]))
     }
+  })
+
+  it('⛔ an away teacher sits below every teacher who is here (owner 2026-12-10 "Active first"): the penalty outweighs the whole composite', () => {
+    const sql = rankScoreExprSql()
+    // The SQL names the type inline (scripts import this file without a bundler); it must be the teachers' own constant.
+    expect(sql).toContain(`"listingType" IS DISTINCT FROM '${TEACHER_LISTING_TYPE}'`)
+    const maxComposite = RANK.BROWSE_TRUST_W + RANK.BROWSE_RELEVANCE_W + RANK.BROWSE_RECENCY_W + RANK.FEATURED_BOOST
+    expect(RANK.TEACHER_AWAY_PENALTY).toBeGreaterThan(maxComposite)
+    // Teacher rows only, tested before any lookup; signed in OR wrote within the window; keyed to the unaliased row.
+    expect(sql).toMatch(/CASE WHEN "listingType" IS DISTINCT FROM 'teacher' THEN 0\s+WHEN EXISTS/)
+    expect(sql).toContain(`interval '${RANK.TEACHER_AWAY_DAYS} days'`)
+    expect(sql).toContain('"lastSeenAt" >=')
+    expect(sql).toContain('FROM "Message" tm WHERE tm."senderProfileId" = tp."id"')
+    expect(sql).toContain('ts."id" = "Listing"."sellerId"')
+    expect(sql).toContain(`ELSE ${RANK.TEACHER_AWAY_PENALTY} END`)
   })
 
   it('JS browseRankScore at age 0 matches the SQL structure boundary values', () => {

@@ -6,6 +6,7 @@ import { STALE_DAYS } from '@/lib/stale'
 import { runTrustMaintenance } from '@/lib/trust'
 import { recomputeResponseRates } from '@/lib/response-rate'
 import { recomputeRankScoreAllActive } from '@/lib/ranking'
+import { expireAwayJobPosts } from '@/lib/job-post-expiry'
 import { rollupListingDailyStats } from '@/lib/listing-analytics'
 import { sweepDisputeWindows } from '@/lib/dispute'
 import { TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
@@ -152,8 +153,14 @@ export const GET = route({ auth: 'cron' }, async () => {
   let trust = { recomputed: 0, scanned: 0 }
   try { trust = await runTrustMaintenance() } catch (e) { console.error('[cron] trust maintenance', e) }
 
+  // Job posts whose poster is away 30 days leave the listings (src/lib/job-post-expiry.ts) — before the re-decay, which
+  // then skips them.
+  let jobPostsExpired = 0
+  try { jobPostsExpired = (await expireAwayJobPosts()).length } catch (e) { console.error('[cron] job post expiry', e) }
+
   // Re-decay the feed rankScore for every live listing — recency drops a little each day,
   // so without this sweep the blended order would freeze at post-time freshness.
+  // (It also moves a teacher who is away below every teacher who is here — ranking-formula.ts TEACHER_AWAY_*.)
   let reranked = 0
   try { reranked = await recomputeRankScoreAllActive() } catch (e) { console.error('[cron] rank re-decay', e) }
 
@@ -166,5 +173,5 @@ export const GET = route({ auth: 'cron' }, async () => {
   let disputeNudges = 0
   try { disputeNudges = await sweepDisputeWindows() } catch (e) { console.error('[cron] dispute window sweep', e) }
 
-  return { ok: true, sellersWithStale: countByOwner.size, skipped: skippedRecent, notified, pushed, trust, responseRates, reranked, statRows, disputeNudges, teacherCheckIns, dealRequestReminders, applyByNotices }
+  return { ok: true, sellersWithStale: countByOwner.size, skipped: skippedRecent, notified, pushed, trust, responseRates, jobPostsExpired, reranked, statRows, disputeNudges, teacherCheckIns, dealRequestReminders, applyByNotices }
 })

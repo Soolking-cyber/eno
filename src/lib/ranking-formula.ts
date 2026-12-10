@@ -49,6 +49,15 @@ export const RANK = {
   // Map a Vertex rank position (0 = most relevant) to a relevance signal: exp(-pos/12).
   // Steep so the clearly-best matches keep the top; trust only adjusts among near-ties.
   REL_POSITION_DECAY: 12,
+  // ⛔ A TEACHER WHO IS AWAY GOES BELOW EVERY TEACHER WHO IS HERE (owner, 2026-12-10: "Active first"). Measured that day: 140 of
+  // 196 live teacher profiles belonged to a teacher not seen for 30+ days, and 12 of the 19 schools and parents who wrote to a
+  // teacher in the 28 days before had no answer. "Here" = signed in (Profile.lastSeenAt, the 5-minute heartbeat) OR sent a
+  // message within TEACHER_AWAY_DAYS — a teacher answering from the email relay never signs in. The penalty is larger than
+  // the whole composite (max 1.15 with the featured boost), so the two groups never interleave; within each the usual score
+  // decides. Nobody is hidden. Applied in SQL only (rankScoreExprSql): the JS mirror runs at publish and bump, when the owner
+  // is by definition here. A returning teacher moves back up at the next recompute (the nightly sweep at the latest).
+  TEACHER_AWAY_DAYS: 30,
+  TEACHER_AWAY_PENALTY: 2,
 } as const
 
 /** Relevance signal in (0,1] from a 0-based rank position (0 = most relevant). */
@@ -111,11 +120,24 @@ export function searchScore(
 /**
  * The rankScore SQL expression, constants inlined — the ONE formula every SQL writer
  * must use (ranking.ts wraps it in Prisma.raw; seed + backfill interpolate the string).
- * Structure mirrors browseRankScore exactly; at age 0 the two produce identical values.
+ * Structure mirrors browseRankScore exactly; at age 0 the two produce identical values — except the teacher-away term
+ * (RANK.TEACHER_AWAY_PENALTY), which is SQL-only and is 0 for every row that is not a teacher profile.
+ * ⚠️ The away term names `"Listing"."sellerId"`: every caller runs this over an UNALIASED "Listing" (UPDATE "Listing" SET …,
+ * SELECT … FROM "Listing"). Its CASE tests the listing type first, so no other row ever runs the lookup.
  */
 export function rankScoreExprSql(): string {
   return `${RANK.BROWSE_TRUST_W} * LEAST(GREATEST(("sellerTrustScore"::float - ${RANK.TRUST_FLOOR}) / ${RANK.TRUST_SPAN}, 0), 1)
   + ${RANK.BROWSE_RELEVANCE_W} * (1 - EXP(- (GREATEST("contactCount", 0)::float * ${RANK.DEMAND_CONTACT_W} + GREATEST("views", 0)) / ${RANK.DEMAND_REF}::float))
   + ${RANK.BROWSE_RECENCY_W} * EXP(- GREATEST(EXTRACT(EPOCH FROM (now() - "postedAt")), 0) / 86400.0 / ${RANK.DECAY_DAYS})
-  + CASE WHEN "featured" THEN ${RANK.FEATURED_BOOST} ELSE 0 END`
+  + CASE WHEN "featured" THEN ${RANK.FEATURED_BOOST} ELSE 0 END
+  - ${teacherAwaySql()}`
+}
+
+/** RANK.TEACHER_AWAY_PENALTY for a teacher profile whose owner has neither signed in nor written within TEACHER_AWAY_DAYS. */
+function teacherAwaySql(): string {
+  const since = `now() - interval '${RANK.TEACHER_AWAY_DAYS} days'`
+  return `CASE WHEN "listingType" IS DISTINCT FROM 'teacher' THEN 0
+    WHEN EXISTS (SELECT 1 FROM "Seller" ts JOIN "Profile" tp ON tp."id" = ts."ownerId" WHERE ts."id" = "Listing"."sellerId"
+      AND (tp."lastSeenAt" >= ${since} OR EXISTS (SELECT 1 FROM "Message" tm WHERE tm."senderProfileId" = tp."id" AND tm."createdAt" >= ${since}))) THEN 0
+    ELSE ${RANK.TEACHER_AWAY_PENALTY} END`
 }

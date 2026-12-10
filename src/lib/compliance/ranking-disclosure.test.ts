@@ -1,6 +1,11 @@
-import { describe, it, expect } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, it, expect, vi } from 'vitest'
 import { RANK } from '@/lib/ranking-formula'
 import { browseFactors, searchFactors, FEATURED_BOOST_PCT } from './ranking-disclosure'
+
+vi.mock('@/lib/db', () => ({ db: {} }))
+const { JOB_POSTER_AWAY_DAYS } = await import('@/lib/job-post-expiry')
 
 // ⚠️ THIS SUITE IS THE COMPLIANCE CONTROL, NOT A UNIT TEST OF ARITHMETIC.
 // Law 122/2025/QH15 requires the published ranking parameters to be accurate. The failure mode it
@@ -59,5 +64,16 @@ describe('ranking disclosure — matches the live formula', () => {
   it('discloses the featured boost rather than hiding it inside relevance', () => {
     expect(FEATURED_BOOST_PCT).toBe(Math.round(RANK.FEATURED_BOOST * 100))
     expect(FEATURED_BOOST_PCT).toBeGreaterThan(0)
+  })
+
+  // The page's "Teachers and job posts" section states both windows as plain literals (gen-ui-strings harvests only those);
+  // a window tuned in code without the page moving would publish a false number.
+  it('⛔ the teacher and job-post windows on /legal/ranking are the live constants', () => {
+    const page = readFileSync(join(process.cwd(), 'src/app/[lang]/legal/ranking/ranking-content.tsx'), 'utf8')
+    expect(RANK.TEACHER_AWAY_DAYS).toBe(JOB_POSTER_AWAY_DAYS)
+    expect(page).toContain(`a teacher who has not signed in or sent a message on the platform for ${RANK.TEACHER_AWAY_DAYS} days`)
+    expect(page).toContain(`trong ${RANK.TEACHER_AWAY_DAYS} ngày có điểm thấp hơn`)
+    expect(page).toContain(`more than ${JOB_POSTER_AWAY_DAYS} days old and its poster has not signed in or sent a message on the platform for ${JOB_POSTER_AWAY_DAYS} days`)
+    expect(page).toContain(`tin đã đăng hơn ${JOB_POSTER_AWAY_DAYS} ngày`)
   })
 })

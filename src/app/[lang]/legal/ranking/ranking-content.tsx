@@ -245,6 +245,26 @@ export function RankingContent({ diversityWindow }: { diversityWindow: number })
         </p>
       </ContentSection>
 
+      <ContentSection id="activity" title="Teachers and job posts" titleVi="Giáo viên và tin tuyển dụng">
+        {/* src/lib/ranking-formula.ts RANK.TEACHER_AWAY_DAYS / TEACHER_AWAY_PENALTY (owner 2026-12-10 "Active first") and
+            src/lib/job-post-expiry.ts JOB_POSTER_AWAY_DAYS (owner 2026-12-10 "Expire after 30 days"). "Default order" = the stored rankScore
+            order (category, district, home, storefront, recommendation pages); a search with words uses its own score. "Signed in or sent a
+            message" is the code's "here": Profile.lastSeenAt OR a Message within the window. ranking-disclosure.test.ts holds
+            the "30" in both sentences to both constants. ⚠️ Each English string stays ≤ 400 characters and PLAIN (gen-ui-strings). */}
+        <p>
+          {tr(
+            'In the default order, wherever teacher profiles are listed, a teacher who has not signed in or sent a message on the platform for 30 days gets a lower score than every listing this rule does not lower, every teacher who has included, and so is placed after them. Within each group the order follows the score above. No profile is hidden, and a teacher who comes back moves up again within a day.',
+            'Theo thứ tự mặc định, ở mọi nơi hiển thị hồ sơ giáo viên, giáo viên không đăng nhập và không gửi tin nhắn nào trên sàn trong 30 ngày có điểm thấp hơn mọi tin không chịu quy định này, kể cả mọi giáo viên vẫn hoạt động trong thời gian đó, nên được xếp sau các tin ấy. Trong mỗi nhóm, thứ tự theo điểm nêu trên. Không hồ sơ nào bị ẩn, và giáo viên quay lại sẽ được xếp lên trong vòng một ngày.',
+          )}
+        </p>
+        <p>
+          {tr(
+            'A job post an employer wrote on the platform leaves the listings once it is more than 30 days old and its poster has not signed in or sent a message on the platform for 30 days. The poster is told in their notifications and can relist it from My listings at any time. Job posts linked from job boards are not affected.',
+            'Tin tuyển dụng do nhà tuyển dụng tự đăng trên sàn được gỡ khỏi danh sách khi tin đã đăng hơn 30 ngày và người đăng không đăng nhập, không gửi tin nhắn nào trên sàn trong 30 ngày. Người đăng được báo trong mục thông báo và có thể đăng lại tin bất cứ lúc nào tại Tin của tôi. Tin tuyển dụng dẫn từ các trang tuyển dụng không chịu quy định này.',
+          )}
+        </p>
+      </ContentSection>
+
       <ContentSection id="guides" title="On guide and topic pages" titleVi="Trên trang hướng dẫn và trang chủ đề">
         {/* seo-listing-rail.tsx `orderBy` and its photo-first partition. */}
         <p>

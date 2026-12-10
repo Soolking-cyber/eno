@@ -197,10 +197,11 @@ describe('legal-amendment', () => {
     })
 
     // Versions 8 to 11 changed /legal/ranking in their deploys; version 12 (retention) did not; version 13 did; version 14 (who may
-    // review a seller) does not, so the page keeps version 13's day, a literal.
-    it('leaves /legal/ranking on version 13’s day, the last that changed it', async () => {
+    // review a seller) does not, so the page kept version 13's day, a literal — until 2026-12-10's "Teachers and job posts", which
+    // changed the page with no amendment and so carries its own deploy day.
+    it('leaves /legal/ranking on its own last change, never this amendment’s day', async () => {
       const { RANKING_DISCLOSURE_UPDATED } = await import('./ranking-disclosure')
-      expect(RANKING_DISCLOSURE_UPDATED).toBe('2026-12-03')
+      expect(RANKING_DISCLOSURE_UPDATED).toBe('2026-12-10')
       expect(RANKING_DISCLOSURE_UPDATED).not.toBe(REGULATIONS_AMENDMENT.published)
     })
 
