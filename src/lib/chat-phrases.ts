@@ -52,6 +52,7 @@ const both = (f: (tr: (en: string, vi: string) => string) => string): Bilingual 
 /** Every one-tap pair, keyed by each half as sent. */
 export const ONE_TAP_PHRASES: readonly Bilingual[] = [
   both((t) => quickChatOpener(null, t)),
+  both((t) => quickChatOpener('job', t)),
   both((t) => teacherOpener(t, 'hire', 'person')),
   both((t) => teacherOpener(t, 'hire', 'school')),
   both((t) => teacherOpener(t, 'cover', 'school')),

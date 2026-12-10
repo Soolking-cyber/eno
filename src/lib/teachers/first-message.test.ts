@@ -16,6 +16,13 @@ describe('quickChatOpener', () => {
     expect(quickChatOpener('teacher', vi, 'person')).toContain('mình đang tìm giáo viên')
   })
 
+  it('⛔ a job post is applied for, never asked after as an item (2026-12-10: 9 of 9 job threads opened with the goods line)', () => {
+    expect(quickChatOpener('job', en)).toBe('Hello, I am interested in this job — is the position still open?')
+    expect(quickChatOpener('job', vi)).toBe('Xin chào, mình quan tâm đến công việc này — vị trí còn tuyển không ạ?')
+    expect(quickChatOpener('job', vi)).not.toMatch(/món/i)
+    expect(quickChatOpener('job', en, 'school')).toBe(quickChatOpener('job', en, 'person'))
+  })
+
   it('anything else keeps the product opener', () => {
     for (const t of ['sell', 'rent', undefined, null]) expect(quickChatOpener(t, en)).toBe('Hi! Is this still available?')
   })

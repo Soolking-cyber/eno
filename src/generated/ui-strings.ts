@@ -1814,6 +1814,7 @@ export const UI_STRINGS: string[] = [
   "Hearing you…",
   "Heart eyes",
   "Held",
+  "Hello, I am interested in this job — is the position still open?",
   "Hello, I am looking for a teacher and your profile looks like a good fit — are you open to talking?",
   "Hello, we are hiring a teacher and your profile looks like a good fit — are you open to talking?",
   "Hello, we need a cover teacher — could you cover a lesson for us? We will send the day, time and place next.",

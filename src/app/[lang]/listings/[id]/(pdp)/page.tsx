@@ -2043,6 +2043,7 @@ export default async function ListingPage({ params }: Props) {
                          the thread on THIS listing, which is the anchor the wizard is gated to, so
                          the traveller lands exactly where the planner runs. */
                       intent={isTripProduct ? 'plan' : 'buy'}
+                      listingType={listing.listingType}
                       /* A partner shares no number (phoneForSeller) — the footnote must not offer one. */
                       sellerIsPartner={listing.seller.officialPartner}
                       pinned={pinned}

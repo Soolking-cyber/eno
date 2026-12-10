@@ -9,6 +9,7 @@
 // every page) and again on every `eno:consent`.
 import { ATTR_COOKIE, ATTR_SESSION_KEY } from './attribution'
 import { GA_IDS } from './analytics'
+import { analyticsExcluded } from './analytics-exclude'
 import { consentAnswered, hasAdConsent, hasAnalyticsConsent, personalizationAllowed } from './consent'
 import { consentModeState } from './consent-value'
 import { clearViewHistory } from './reco-signals'
@@ -90,8 +91,11 @@ export function applyConsentMode(): Record<string, 'granted' | 'denied'> {
   const state = consentModeState({ a: hasAnalyticsConsent(), d: hasAdConsent() })
   if (typeof window === 'undefined') return state
   window.__enoCm = state
+  // …and for a staff browser or a preview host (src/lib/analytics-exclude.ts): a gtag.js loaded in this tab before the admin
+  // page marked it would otherwise keep sending its own page views on every client-side move until a reload.
+  const off = state.analytics_storage !== 'granted' || analyticsExcluded()
   for (const id of GA_IDS) {
-    try { (window as unknown as Record<string, unknown>)[`ga-disable-${id}`] = state.analytics_storage !== 'granted' } catch { /* noop */ }
+    try { (window as unknown as Record<string, unknown>)[`ga-disable-${id}`] = off } catch { /* noop */ }
   }
   if ((window as unknown as { dataLayer?: unknown[] }).dataLayer) gtagCommand('consent', 'update', state)
   return state

@@ -47,6 +47,7 @@ declare global {
 
 import { getAttribution } from './attribution'
 import { hasAdConsent, hasAnalyticsConsent } from './consent'
+import { analyticsExcluded } from './analytics-exclude'
 import { IS_MARKETPLACE } from './edition'
 
 export type Currency = 'VND' | 'USD'
@@ -90,7 +91,7 @@ export function currencyCode(symbol: string): Currency {
  * the page was reloaded, while /privacy promised the trackers stop "immediately".
  */
 function ga(event: string, params: Record<string, unknown>): void {
-  if (typeof window === 'undefined' || typeof window.gtag !== 'function' || !hasAnalyticsConsent()) return
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function' || !hasAnalyticsConsent() || analyticsExcluded()) return
   try { window.gtag('event', event, params) } catch { /* analytics must never break UX */ }
 }
 

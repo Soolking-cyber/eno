@@ -17,6 +17,7 @@ import { stashCompose } from '@/lib/quick-contact'
 import { hapticTap, hapticConfirm } from '@/lib/haptics'
 import { scrollBehavior } from '@/lib/reduced-motion'
 import { contactLine } from '@/lib/contact-line'
+import { openerVoice, quickChatOpener } from '@/lib/teachers/first-message'
 import {
   addressResumeKind,
   decideResume,
@@ -42,7 +43,7 @@ export { COMPOSE_KEY } from '@/lib/quick-contact' // re-export: the key + writer
  */
 export function ContactComposer({
   listingId, listingTitle, listingTitleVi = null, listingTitleI18n = null, listingImage, sellerName, price, currency, negotiable = true,
-  intent = 'buy', sellerIsPartner = false, pinned = false, barPrice, lineInPage = false,
+  intent = 'buy', listingType = null, sellerIsPartner = false, pinned = false, barPrice, lineInPage = false,
 }: {
   listingId: string
   listingTitle?: string
@@ -74,6 +75,11 @@ export function ContactComposer({
    * variant.
    */
   intent?: 'buy' | 'plan'
+  /**
+   * `Listing.listingType`, which picks the canned opener (src/lib/teachers/first-message.ts quickChatOpener): a job post is
+   * applied for, not asked after — the goods opener reached job posters as "is this item still available?" (2026-12-10).
+   */
+  listingType?: string | null
   /**
    * Seller.officialPartner. ⛔ A PARTNER NEVER SHARES A NUMBER — `phoneForSeller` returns null for one
    * (src/lib/contact.ts) and the reveal route refuses it outright with `partner_chat_only`
@@ -129,7 +135,7 @@ export function ContactComposer({
   const offerPrice = hasPrice ? Math.round(price! * (1 - discount / 100)) : 0
 
   const planning = intent === 'plan'
-  const opener = () => tr('Hi! Is this still available?', 'Chào bạn! Món này còn không?')
+  const opener = () => quickChatOpener(listingType, tr, openerVoice(accountType))
 
   // Stash the first message + optional STRUCTURED offer (offerAmount — never a baked
   // text line, so it lands as a proper offer card kind='offer'), then redirect

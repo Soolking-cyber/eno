@@ -32,7 +32,15 @@ export function teacherOpener(tr: Tr, kind: 'hire' | 'cover' = 'hire', voice: Op
     : tr('Hello, we are hiring a teacher and your profile looks like a good fit — are you open to talking?', 'Xin chào, chúng tôi đang tuyển giáo viên và hồ sơ của bạn rất phù hợp — bạn có muốn trao đổi thêm không?')
 }
 
-/** The one-tap chat's first message on any listing: a teacher is hired; anything else is asked after. */
+/**
+ * The one-tap chat's first message on any listing: a teacher is hired, a job is applied for; anything else is asked after.
+ *
+ * ⛔ A JOB IS NOT AN ITEM EITHER (measured 2026-12-10, read-only): all 9 conversations opened on job posts in the 28 days to
+ * 12-09 began with the goods opener — "Is this item still available?" in Vietnamese, "is this product still available for
+ * purchase?" in Korean — and 7 of the 9 were never answered. The job seeker's own words: interest, and whether the role is open.
+ */
 export function quickChatOpener(listingType: string | null | undefined, tr: Tr, voice: OpenerVoice = 'person'): string {
-  return listingType === TEACHER_LISTING_TYPE ? teacherOpener(tr, 'hire', voice) : tr('Hi! Is this still available?', 'Chào bạn! Món này còn không?')
+  if (listingType === TEACHER_LISTING_TYPE) return teacherOpener(tr, 'hire', voice)
+  if (listingType === 'job') return tr('Hello, I am interested in this job — is the position still open?', 'Xin chào, mình quan tâm đến công việc này — vị trí còn tuyển không ạ?')
+  return tr('Hi! Is this still available?', 'Chào bạn! Món này còn không?')
 }

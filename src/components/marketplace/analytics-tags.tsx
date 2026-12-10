@@ -9,6 +9,7 @@ import { hasAnalyticsConsent, hasClarityConsent, syncConsentStorage } from '@/li
 import { applyConsentMode, enforceConsentCleanup } from '@/lib/consent-runtime'
 import { CONSENT_V2_KEY } from '@/lib/consent-value'
 import { GA_ID, GA_IDS } from '@/lib/analytics'
+import { analyticsExcluded } from '@/lib/analytics-exclude'
 import { IS_SERVICES } from '@/lib/edition'
 import { appReviewGate, inAppSheetDocument, isNativeAppClient } from '@/lib/app-review-gates'
 
@@ -104,8 +105,10 @@ export function AnalyticsTags() {
     const refresh = () => {
       enforceConsentCleanup()
       applyConsentMode()
-      setAnalytics(hasAnalyticsConsent())
-      setClarityConsent(hasClarityConsent())
+      // A staff browser or a preview host is never counted (src/lib/analytics-exclude.ts): no gtag.js at all.
+      setAnalytics(hasAnalyticsConsent() && !analyticsExcluded())
+      // …and never recorded by Clarity either: a staff session on the public pages is not a visitor's.
+      setClarityConsent(hasClarityConsent() && !analyticsExcluded())
     }
     refresh()
     /**
