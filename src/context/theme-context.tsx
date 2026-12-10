@@ -1,6 +1,7 @@
 'use client'
 
 import React, { createContext, useCallback, useMemo, useContext, useEffect, useState } from 'react'
+import { ucpHost } from '@/lib/ucp-host'
 
 export type Theme = 'system' | 'light' | 'dark'
 
@@ -47,6 +48,14 @@ function releaseThemeFreeze(root: HTMLElement): void {
   setTimeout(release, 120)
 }
 
+/**
+ * ucp.eno.vn, the page for shop owners, is light for everyone (owner, 2026-12-10, after a review found the dark version cold and
+ * hard to read for older owners). The no-FOUC script in [lang]/layout.tsx skips `.dark` on the same host, so the two agree.
+ */
+// The same base the head script reads (SITE_ORIGIN in [lang]/layout.tsx), so the two never disagree about the host.
+const LIGHT_ONLY_HOST = ucpHost(process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn')
+const onLightOnlyHost = () => typeof window !== 'undefined' && !!LIGHT_ONLY_HOST && window.location.hostname === LIGHT_ONLY_HOST
+
 const systemPrefersDark = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
 
@@ -55,6 +64,7 @@ const systemPrefersDark = () =>
  *  (`localStorage['eno-theme']` + `prefers-color-scheme`), because the mount path below
  *  compares the two and only touches the DOM when they disagree. */
 function resolveTheme(theme: Theme): 'light' | 'dark' {
+  if (onLightOnlyHost()) return 'light'
   return theme === 'dark' || (theme === 'system' && systemPrefersDark()) ? 'dark' : 'light'
 }
 

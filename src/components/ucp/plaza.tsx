@@ -1,19 +1,20 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { usePicker, StableText } from './picker'
 import { useLanguage } from '@/context/language-context'
 import { MessageCircle } from '@/components/ui/icons'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import geometry from '../../../public/ucp/3d/plaza.json'
+import { PlazaGround, type Ripple } from './plaza-ground'
 import { asksOf } from './asks'
 import { Render, type RenderName } from './renders'
 
 /**
  * "How it works": siml's isometric plaza, in Vietnam — eight aisles around eno's shophouse, each a Blender tile rendered alone
  * from ONE orthographic camera (scripts/ucp/blender/), so tiles stack on a grid read from plaza.json. Picking an aisle (its tab,
- * or a tap on its tile) lifts the tile onto a lit slab and shows the question it stands for. Nothing changes by itself: the
- * shophouse's chat bubble bobs gently. The page's motion switch pauses it.
+ * or a tap on its tile) lifts the tile onto a lit slab and shows the question it stands for. The visible picker can also advance to the next example.
  */
 // plaza.json (written by scripts/ucp/blender-render.mjs): tile (i, j)'s centre sits at tileCenter + i*stepI + j*stepJ, in px of
 // the canvas every tile shares; +i runs right-and-down on screen, +j right-and-up, so a larger i - j is nearer the viewer.
@@ -55,12 +56,18 @@ export function Plaza() {
   const { tr } = useLanguage()
   const asks = asksOf(tr)
   const [on, setOn] = useState(0)
+  const picker = usePicker(2800, () => setOn(i => (i + 1) % asks.length))
+  const ripple = useRef<Ripple | null>(null)
+  const pick = (i: number) => {
+    if (i === on) ripple.current?.(asks[i].tile)
+    setOn(i)
+  }
   const a = asks[on]
   const tiles = Object.keys(PLACES).sort((x, y) => BOXES.box(x).depth - BOXES.box(y).depth)
   return (
-    <div>
+    <div {...picker.props}>
       <div className="ucp-plaza-stage relative px-3 pt-5 pb-2 sm:px-6">
-        <div className="ucp-dots absolute inset-0" aria-hidden />
+        <PlazaGround active={a.tile} trigger={ripple} />
         <div className="ucp-plaza mx-auto max-w-192" style={{ aspectRatio: BOXES.ratio }}>
           {tiles.map((name) => {
             const b = BOXES.box(name)
@@ -70,13 +77,14 @@ export function Plaza() {
             return i < 0 ? (
               <div key={name} className="ucp-tile pointer-events-none" style={{ left: b.left, top: b.top, width: b.width, zIndex: b.depth + 10 }} aria-hidden>
                 {pic}
-                <div className="absolute inset-0"><Render name="pz-shop-bubble" cssWidth="(min-width: 1024px) 200px, 34vw" className="ucp-float-s ucp-loop block" /></div>
+                <div key={a.key} className="ucp-bubble-hop ucp-loop absolute inset-0"><Render name="pz-shop-bubble" cssWidth="(min-width: 1024px) 200px, 34vw" className="block" /></div>
               </div>
             ) : (
               // A shortcut for the pointer only: the tab row below is the control (keyboard and screen readers use it).
-              <Button key={name} type="button" variant="bare" size="none" tabIndex={-1} aria-hidden onClick={() => setOn(i)} data-on={isOn ? '' : undefined} className="ucp-tile pointer-events-none" style={{ left: b.left, top: b.top, width: b.width, zIndex: b.depth + (isOn ? 11 : 10) }}>
+              <Button key={name} type="button" variant="bare" size="none" tabIndex={-1} aria-hidden data-aisle={name} onClick={() => pick(i)} data-on={isOn ? '' : undefined} className="ucp-tile pointer-events-none" style={{ left: b.left, top: b.top, width: b.width, zIndex: b.depth + (isOn ? 11 : 10) }}>
                 {pic}
-                <span className="ucp-tile-hit" style={HIT} />
+                {isOn && <span className="ucp-tile-life ucp-loop" aria-hidden />}
+                <span className="ucp-tile-hit" style={HIT} onPointerEnter={(e) => { if (e.pointerType === 'mouse' && matchMedia('(pointer: fine)').matches) ripple.current?.(name) }} />
               </Button>
             )
           })}
@@ -85,13 +93,13 @@ export function Plaza() {
       <div className="ucp-plaza-caption ucp-rule border-t px-4 py-4 sm:px-7">
         <MessageCircle className="size-5" aria-hidden />
         <div>
-          <p className="text-base text-ink sm:text-lg" aria-live="polite">{quoted(a.q)}</p>
+          <p className="text-base text-ink sm:text-lg"><StableText values={asks.map(x => quoted(x.q))} active={on} /></p>
           <span className="ucp-sample">{tr('Illustration', 'Minh hoạ')}</span>
         </div>
       </div>
-      <Tabs value={on} onValueChange={(v) => setOn(Number(v))}>
+      <Tabs value={on} onValueChange={(v) => pick(Number(v))}>
         <TabsList variant="line" className="ucp-tabrow h-auto w-full justify-start rounded-none bg-transparent p-0" aria-label={tr('Example questions', 'Câu hỏi ví dụ')}>
-          {asks.map((x, i) => <TabsTrigger key={x.key} value={i} className="ucp-tab">{x.catName}</TabsTrigger>)}
+          {asks.map((x, i) => <TabsTrigger key={x.key} value={i} onClick={() => { if (i === on) ripple.current?.(x.tile) }} className="ucp-tab">{x.catName}{picker.progress(i === on)}</TabsTrigger>)}
         </TabsList>
       </Tabs>
     </div>

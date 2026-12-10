@@ -61,6 +61,7 @@ const HEX_ALLOW = new Set([
 // Third-party brand-mark colors allowed anywhere (logos/pins must stay exact).
 const BRAND_HEX = new Set([
   '#4285f4', '#ea4335', '#fbbc05', '#34a853', // Google
+  '#fa520f', // Mistral AI (Le Chat) — its simple-icons colour, on ucp.eno.vn's logo row
   '#0068ff', // Zalo
   '#25d366', // WhatsApp — the official brand green; the chat contact bar offers it beside Zalo
   '#d97757', // Claude — Anthropic's mark colour (simple-icons), on ucp.eno.vn's "works with" tiles (owner 12-09: "add more colors")

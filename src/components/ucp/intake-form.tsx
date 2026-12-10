@@ -19,7 +19,6 @@ import { COMPANY } from '@/lib/site-legal'
  * saved nowhere when they say "bot".
  */
 const SUPPORT_EMAIL = COMPANY.email
-const HONEYPOT_LABEL = 'Leave this field empty' // never shown. No autofill type matches its name or label (a "company" one did)
 
 type Step = 'site' | 'contact'
 type State = 'idle' | 'sending' | 'done' | 'error' | 'limited' | 'fast' | 'busy'
@@ -132,7 +131,9 @@ export function IntakeForm({ privacyHref, id = 'start' }: { privacyHref: string;
         </Button>
         {/* A field no person sees or fills: a bot that fills every field is answered and dropped. */}
         <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-          <label>{HONEYPOT_LABEL}<Input variant="unstyled" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} name="eno_hp" /></label>
+          {/* Never shown, but in the page's language like every word on it (review 12-10: the English label sat in the Vietnamese page).
+              No autofill type matches its name or label (a "company" one did). */}
+          <label>{tr('Leave this field empty', 'Để trống ô này')}<Input variant="unstyled" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} name="eno_hp" /></label>
         </div>
       </div>
       <div className="mt-2 min-h-5 px-2 text-center text-t-meta text-body" aria-live="polite">

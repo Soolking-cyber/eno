@@ -24,7 +24,7 @@ export function AddShop({ privacyHref, size = 'lg', className }: { privacyHref: 
         <DialogHeader>
           <DialogTitle className="text-t-h2">{tr('Add your shop to eno', 'Đưa cửa hàng của bạn lên eno')}</DialogTitle>
           <DialogDescription className="text-base text-body">
-            {tr('Send your website, Facebook page or online shop and how to reach you. We import your products for free and you approve them before they go live.', 'Gửi website, trang Facebook hoặc gian hàng online và cách liên hệ. Chúng tôi nhập sản phẩm miễn phí, bạn duyệt trước khi tin được đăng.')}
+            {tr('First your shop’s link, then an email or Zalo number. We import your products for free and you approve them before they go live.', 'Gửi link shop trước, sau đó là email hoặc số Zalo. Đội eno nhập sản phẩm miễn phí, bạn duyệt trước khi tin được đăng.')}
           </DialogDescription>
         </DialogHeader>
         <IntakeForm privacyHref={privacyHref} id={`start-${id}`} />

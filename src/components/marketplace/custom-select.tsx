@@ -681,10 +681,12 @@ function PlainSelect({
  * a pick always did; a middle-click or ⌘-click opens the href.
  */
 export function LinkSelect({
-  value, onChange, options, hrefOf, label, className, activeClassName, wrapperClassName,
+  value, onChange, options, hrefOf, label, className, activeClassName, wrapperClassName, shortLabel,
 }: Pick<CustomSelectProps, 'value' | 'onChange' | 'options' | 'label' | 'className' | 'activeClassName' | 'wrapperClassName'> & {
   /** The row's link: its href, and its hrefLang/lang when the option names a language. */
   hrefOf: (value: string) => { href: string; hrefLang?: string; lang?: string }
+  /** What the trigger shows below `sm` in place of the picked row's label ("VI" for "Tiếng Việt" in a crowded phone header). */
+  shortLabel?: string
 }) {
   const { tr } = useLanguage()
   const picker = usePickerOpen(value, onChange)
@@ -726,7 +728,8 @@ export function LinkSelect({
               {...picker.triggerProps}
               render={<Button type="button" variant="bare" size="none" className={triggerClassName(picker.popoverOpen, value, activeClassName, className)} />}
             >
-              <span className="truncate">{selectedOption?.label}</span>
+              <span className={cn('truncate', shortLabel && 'max-sm:hidden')}>{selectedOption?.label}</span>
+              {shortLabel ? <span className="sm:hidden">{shortLabel}</span> : null}
               <TriggerGlyph open={picker.open} />
             </NavigationMenuPrimitive.Trigger>
             {/* ⛔ COLLAPSED BY CSS, NEVER BY THE `hidden` ATTRIBUTE (Seobility crawl 7, 2026-11-25: a crawler skipped the

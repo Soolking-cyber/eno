@@ -138,3 +138,29 @@ export function CountUp({ value, locale }: { value: number; locale: MoneyLocale 
   }, [state, value, reduced])
   return <span ref={ref} className="tabular-nums">{formatInteger(reduced ? value : v, locale)}</span>
 }
+
+export function useStillMotion() {
+  const paused = useMotionPaused()
+  const reduced = useSyncExternalStore(subscribeReduced, readReduced, serverReduced)
+  return paused || reduced
+}
+
+/** A reversible visibility gate for ongoing motion, including a backgrounded tab. */
+export function useOnScreen<T extends Element>(threshold = 0) {
+  const ref = useRef<T>(null)
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    let intersecting = false
+    const sync = () => setVisible(intersecting && !document.hidden)
+    const observer = new IntersectionObserver(([entry]) => {
+      intersecting = entry.isIntersecting && entry.intersectionRatio >= threshold
+      sync()
+    }, { threshold })
+    observer.observe(el)
+    document.addEventListener('visibilitychange', sync)
+    return () => { observer.disconnect(); document.removeEventListener('visibilitychange', sync) }
+  }, [threshold])
+  return [ref, visible] as const
+}

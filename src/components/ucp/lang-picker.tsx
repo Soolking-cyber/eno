@@ -19,6 +19,8 @@ export function UcpLangPicker({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
       options={LANGUAGES.map((l) => ({ value: l.code, label: l.native }))}
       hrefOf={(code) => ({ href: ucpPath(code), hrefLang: hreflangOf(code), lang: code })}
       label={tr('Language', 'Ngôn ngữ')}
+      // Review 12-10: "Tiếng Việt" crowded the phone header; the code is enough there, and the list still names each language.
+      shortLabel={lang.split('-')[0].toUpperCase()}
       wrapperClassName="shrink-0"
       className={tone === 'dark' ? DARK : LIGHT}
       activeClassName={tone === 'dark' ? DARK : LIGHT}

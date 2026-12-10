@@ -1,17 +1,14 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { usePicker, StableText } from './picker'
 import { useLanguage } from '@/context/language-context'
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '@/components/ui/carousel'
+import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { Render, type RenderName } from './renders'
+import { Photo, type PhotoName } from './renders'
 
-/**
- * "What people ask AI for" (siml's "What people buy"): an aisle per slide, a Blender still life of what Vietnamese shops sell
- * there, and one sentence of how an ask in that aisle ends on eno. The pills and the arrows move the same carousel (embla, the
- * app's carousel primitive); nothing advances by itself.
- */
-type Slide = { pic: RenderName; name: string; line: string }
+type Slide = { pic: PhotoName; name: string; line: string }
 
 export function AskCarousel() {
   const { tr } = useLanguage()
@@ -25,38 +22,56 @@ export function AskCarousel() {
   ]
   const [api, setApi] = useState<CarouselApi>()
   const [on, setOn] = useState(0)
+  const picker = usePicker(2500, () => api?.scrollNext())
   useEffect(() => {
     if (!api) return
     const sync = () => setOn(api.selectedScrollSnap())
-    api.on('select', sync)
-    return () => { api.off('select', sync) }
+    sync()
+    api.on('select', sync).on('reInit', sync)
+    const viewport = api.rootNode()
+    let last = 0, distance = 0, moved = false
+    const wheel = (event: WheelEvent) => {
+      if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
+      event.preventDefault()
+      if (event.timeStamp - last > 180) { distance = 0; moved = false }
+      last = event.timeStamp
+      distance += event.deltaX * (event.deltaMode === 1 ? 16 : 1)
+      if (moved || Math.abs(distance) < 28) return
+      moved = true
+      if (distance > 0) api.scrollNext()
+      else api.scrollPrev()
+    }
+    viewport.addEventListener('wheel', wheel, { passive: false })
+    return () => {
+      api.off('select', sync).off('reInit', sync)
+      viewport.removeEventListener('wheel', wheel)
+    }
   }, [api])
-  const s = slides[on]
   return (
-    <div>
-      <Tabs value={on} onValueChange={(v) => { setOn(Number(v)); api?.scrollTo(Number(v)) }}>
+    <div {...picker.props}>
+      <Tabs value={on} onValueChange={(v) => api?.scrollTo(Number(v))}>
         <TabsList className="h-auto flex-wrap justify-start gap-2 bg-transparent p-0" aria-label={tr('Aisles', 'Danh mục')}>
           {slides.map((x, i) => (
-            <TabsTrigger key={x.pic} value={i} className="ucp-pill">{x.name}</TabsTrigger>
+            <TabsTrigger key={x.pic} value={i} className="ucp-pill">{x.name}{picker.progress(i === on)}</TabsTrigger>
           ))}
         </TabsList>
       </Tabs>
-      <Carousel setApi={setApi} opts={{ align: 'center', breakpoints: { '(prefers-reduced-motion: reduce)': { duration: 0 } } }} className="mt-8">
+      <Carousel setApi={setApi} opts={{ align: 'center', loop: true, duration: picker.still ? 0 : 28 }} className="mt-8">
         <CarouselContent className="-ml-4" viewportClassName="ucp-peek">
           {slides.map((x, i) => (
             <CarouselItem key={x.pic} className="basis-[86%] pl-4 lg:basis-[79%]">
-              <div className="ucp-aisle-art overflow-hidden" data-cool={i % 2 === 1 || undefined} aria-hidden={i !== on}>
-                <Render name={x.pic} cssWidth="(min-width: 1320px) 1040px, 82vw" />
-              </div>
+              <Button type="button" variant="bare" size="none" tabIndex={-1} aria-label={x.name} onClick={() => api?.scrollTo(i)} className="ucp-aisle-art block w-full overflow-hidden">
+                <Photo name={x.pic} cssWidth="(min-width: 1320px) 1040px, 82vw" />
+              </Button>
             </CarouselItem>
           ))}
         </CarouselContent>
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-10">
           <div className="w-40 shrink-0">
-            <p className="ucp-h4 text-ink">{s.name}</p>
+            <p className="ucp-h4 text-ink"><StableText values={slides.map(x => x.name)} active={on} /></p>
             <span className="ucp-sample mt-2">{tr('Illustration', 'Minh hoạ')}</span>
           </div>
-          <p className="max-w-xl flex-1 text-lg text-body" aria-live="polite">{s.line}</p>
+          <p className="max-w-xl flex-1 text-lg text-body"><StableText values={slides.map(x => x.line)} active={on} /></p>
           <div className="flex gap-2 sm:ml-auto">
             <CarouselPrevious variant="outline" size="icon" className="static size-11 translate-none rounded-full" />
             <CarouselNext variant="outline" size="icon" className="static size-11 translate-none rounded-full" />

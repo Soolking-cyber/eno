@@ -3,26 +3,26 @@ import '@/components/ucp/ucp.css'
 import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 import { folderText } from '@/lib/i18n/folder-copy'
 import { LIVE_FOLDERS, hreflangOf, languageOfSegment, type RenderLang } from '@/lib/lang-pinned'
-import { loadAgentScores, type AgentScore } from '@/lib/ucp-scores'
 import { loadUcpCounts } from '@/lib/ucp-counts'
 import { formatInteger, formatMoneyFull, moneyLocale } from '@/lib/vnd'
 import { apexOrigin } from '@/lib/teachers/host'
 import { ucpUrl } from '@/lib/ucp-host'
 import { organizationId, pageShare } from '@/lib/site-identity'
 import { COMPANY } from '@/lib/site-legal'
-import { ArrowRight, ArrowUpRight, Check, Code, Languages, MessageCircle, Mic, Plus, ScanLine, Store } from '@/components/ui/icons'
+import { ArrowRight, Check, Code, Languages, MessageCircle, Mic, Plus, ScanLine, Store } from '@/components/ui/icons'
 import { CountUp, InView, MotionToggle, Typed } from '@/components/ucp/motion'
 import { AddShop } from '@/components/ucp/add-shop'
 import { IntakeForm } from '@/components/ucp/intake-form'
+import { FooterGlobe } from '@/components/ucp/footer-globe'
 import { HeroScene } from '@/components/ucp/hero-scene'
 import { PressWord } from '@/components/ucp/press-word'
 import { Plaza } from '@/components/ucp/plaza'
-import { Connect } from '@/components/ucp/connect'
-import { ApiTabs } from '@/components/ucp/api-tabs'
 import { ShopDemo } from '@/components/ucp/shop-demo'
 import { Marquee } from '@/components/ucp/marquee'
 import { AskCarousel } from '@/components/ucp/ask-carousel'
 import { UcpLangPicker } from '@/components/ucp/lang-picker'
+import { UcpMenu } from '@/components/ucp/ucp-menu'
+import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from '@/components/ui/accordion'
 import { AI_MARKS, type AiMarkKey } from '@/components/ucp/ai-marks'
 import { Render } from '@/components/ucp/renders'
 
@@ -30,18 +30,23 @@ import { Render } from '@/components/ucp/renders'
  * ucp.eno.vn — "eno for business". Owner, 2026-12-09: "become the agentic commerce discovery layer for local SMEs"; then, on the
  * second round, "copy 1v1 the siml page 100% similar layout length placements adapt to our case … colors instead of green our
  * blue … too many colors … no clear call to action … 1st page loudest text … the feature with button click says Agentic Commerce
- * for Vietnamese SME". So this page IS siml.sh's structure, section for section (hero with a pressed key word → two doors → a
- * plaza → the one-line connect → six product cards → the API tabs → the shop demo → the logo row → what people ask → pricing →
- * mission → footer), in eno blue, with Blender pictures of Vietnamese things (scripts/ucp/blender/). Served only on ucp.<base>
- * (src/lib/ucp-host.ts; eno.vn/ucp 308s there).
+ * for Vietnamese SME". So this page took siml.sh's structure (hero with a pressed key word → a plaza → six product cards → the
+ * shop demo → the logo row → what people ask → pricing → mission → footer), in eno blue, with Blender pictures of Vietnamese
+ * things (scripts/ucp/blender/). Served only on ucp.<base> (src/lib/ucp-host.ts; eno.vn/ucp 308s there).
+ *
+ * Owner, 2026-12-10, after an outside review scored it 7/10 for shop owners: the page is for SHOP OWNERS only. The headline
+ * says their outcome ("Customers ask AI. Your shop shows up."); three steps and a questions block replace the two doors; the
+ * developer section (connect terminal, API tabs, scores, "Live today") left the page: developers go to eno.vn/developers, which
+ * one card and the footer link to; outside the logo row only ChatGPT and Claude are named; the page is always light (src/context/theme-context.tsx).
  *
  * ⛔ ONLY TRUE CLAIMS (plan review, 2026-12-09):
- * - Scores are LIVE from each scorer (src/lib/ucp-scores.ts), dated and linked; never a rank (Advertising Law art. 8: no
- *   "nhất / số một / #1").
- * - "Live today" lists only listings that exist (ChatGPT app published 2026-11-29, Claude's connectors directory since
- *   2026-11-14, the official MCP Registry, the open-source Gemini CLI extension); nothing "in review". "Works with" names clients
- *   that connect to any MCP server. Product names and marks are their owners'; the footnote says eno is not affiliated with or
- *   endorsed by them. Marks are drawn in one ink (src/components/ucp/ai-marks.ts); OpenAI's is not used.
+ * - Never a rank (Advertising Law art. 8: no "nhất / số một / #1").
+ * - The headline is the owner's slogan; every line under it says HOW customers find a shop (eno's ChatGPT app or Claude
+ *   connector: plain ChatGPT or Claude without eno shows no listings), and "can", never "whenever" (gate review, 12-10).
+ * - The logo row names eno's ChatGPT app, the Claude connector, and clients whose own docs say they take any remote MCP server
+ *   (eno's is one); only ChatGPT and Claude are tested end to end with eno's sign-in. Product
+ *   names and marks are their owners'; the footnote says eno is not affiliated with or endorsed by them. OpenAI's mark is not
+ *   used (src/components/ucp/ai-marks.ts).
  * - No checkout exists (buyers pay the seller directly): payments and delivery are "Coming soon", methods only, no company
  *   named (no NAPAS, no VietQR brand: "QR bank transfer").
  * - Pricing is the PLANNED fee: 1% of each order paid through eno once payments (with licensed payment partners) launch, set
@@ -74,10 +79,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const code = languageOfSegment(seg as RenderLang)
   await primeFolderCopy(seg)
   const tr = copyIn(code)
-  const title = tr('eno for business: agentic commerce for Vietnamese SMEs', 'eno cho doanh nghiệp: thương mại AI cho SME Việt Nam')
+  const title = tr('eno for business: customers ask AI, your shop shows up', 'eno cho doanh nghiệp: khách hỏi AI, shop bạn có mặt')
   const description = tr(
-    'eno is the AI discovery layer for Vietnamese businesses. Send your website: we import your products for free, list them on eno.vn in 23 languages and make them findable by AI assistants.',
-    'eno là lớp khám phá AI cho doanh nghiệp Việt. Gửi website: chúng tôi nhập sản phẩm miễn phí, đăng trên eno.vn bằng 23 ngôn ngữ và giúp trợ lý AI tìm thấy.',
+    'Send your shop’s link: eno lists your products on eno.vn for free, in 23 languages, so customers who use eno in ChatGPT or Claude can find them and message you.',
+    'Gửi link shop: eno đăng sản phẩm của bạn lên eno.vn miễn phí, bằng 23 thứ tiếng, để khách dùng eno trên ChatGPT hay Claude thấy hàng của bạn và nhắn tin cho bạn.',
   )
   return { title: { absolute: title }, description, alternates: alternates(code), ...pageShare({ title, description, url: ucpUrl(code, APP_URL) }) }
 }
@@ -88,14 +93,11 @@ export default async function UcpPage({ params }: Params) {
   await primeFolderCopy(seg)
   const tr = copyIn(code)
   const apex = apexOrigin(APP_URL) || ''
-  const [scores, counts] = await Promise.all([loadAgentScores(), loadUcpCounts()])
+  const counts = await loadUcpCounts()
   const money = moneyLocale(code)
   const vnd = (n: number) => formatMoneyFull(n, '₫', money)
-  const mcpUrl = `${apex || 'https://eno.vn'}/api/mcp`
-  const ucpDiscovery = `${apex || 'https://eno.vn'}/.well-known/ucp`
   const privacyHref = `${apex}/privacy`
   const illustration = tr('Illustration', 'Minh hoạ')
-  const day = (iso: string) => new Intl.DateTimeFormat(hreflangOf(code), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date(iso))
 
   const jsonLd = [
     {
@@ -118,12 +120,19 @@ export default async function UcpPage({ params }: Params) {
     },
   ]
 
-  const nav: [string, string][] = [['#products', tr('Product', 'Sản phẩm')], ['#businesses', tr('Businesses', 'Doanh nghiệp')], ['#api', tr('Developers', 'Lập trình viên')], ['#pricing', tr('Pricing', 'Chi phí')]]
+  // Shop owners only (review 12-10): developers have eno.vn/developers, linked from one card near the end and the footer.
+  const nav: [string, string][] = [['#steps', tr('How it works', 'Cách hoạt động')], ['#products', tr('Features', 'Tính năng')], ['#pricing', tr('Pricing', 'Chi phí')], ['#faq', tr('Questions', 'Câu hỏi')]]
+  const signIn: [string, string] = [`${apex}/dashboard`, tr('Sign in', 'Đăng nhập')]
   const call = PHONE ? <a href={`tel:${PHONE.tel}`} className="ucp-btn ucp-btn-light inline-flex items-center justify-center">{fill(tr('Call {phone}', 'Gọi {phone}'), 'phone', PHONE.shown)}</a> : null
-  const [pressBefore, pressAfter = ''] = splitPress(tr('Agentic {press} for Vietnamese SMEs', 'Thương mại {press} cho SME Việt Nam'))
+  // Owner 12-10 (from the review): the shop owner's outcome, in their words; the pressed key is "AI" in every language.
+  const [pressBefore, pressAfter = ''] = splitPress(tr('Customers ask {press}. Your shop shows up.', 'Khách hỏi {press}, shop bạn có mặt.'))
+  const [pressMark, pressRest] = splitMark(pressAfter)
 
   return (
     <div className="ucp-page flex min-h-page flex-col bg-background text-ink">
+      <svg width="0" height="0" className="absolute" aria-hidden focusable="false">
+        <defs><linearGradient id="ucp-gemini" x2="100%" y2="100%"><stop stopColor="#4285f4" /><stop offset="1" stopColor="#8e75b2" /></linearGradient></defs>
+      </svg>
       {jsonLd.map((node, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(node).replace(/</g, '\\u003c') }} />
       ))}
@@ -138,8 +147,9 @@ export default async function UcpPage({ params }: Params) {
           </nav>
           <div className="ucp-nav-actions flex items-center justify-end gap-2">
             <UcpLangPicker />
-            <a href={`${apex}/dashboard`} className="hidden px-2 text-base text-ink hover:underline sm:inline">{tr('Sign in', 'Đăng nhập')}</a>
+            <a href={signIn[0]} className="hidden px-2 text-base whitespace-nowrap text-ink hover:underline lg:inline">{signIn[1]}</a>
             <AddShop privacyHref={privacyHref} size="sm" />
+            <UcpMenu links={[...nav, signIn]} label={tr('Menu', 'Menu')} />
           </div>
         </div>
       </header>
@@ -149,10 +159,10 @@ export default async function UcpPage({ params }: Params) {
         <section className="ucp-hero">
           <div className="ucp-hero-content ucp-wrap">
             <h1 className="h-display ucp-h1 max-w-6xl text-ink">
-              {pressBefore}<PressWord>{tr('Commerce', 'AI')}</PressWord>{pressAfter && <span className={code === 'en' || code === 'vi' ? 'block' : undefined}>{pressAfter}</span>}
+              {pressBefore}<PressWord>{PRESS_WORD}</PressWord>{pressMark}{pressRest && <span className={code === 'en' || code === 'vi' ? 'block' : undefined}>{pressRest}</span>}
             </h1>
             <p className="ucp-sub mt-5 max-w-2xl text-body">
-              {tr('We import your products for free. Shoppers can find them through eno’s ChatGPT app, Claude connector and MCP server.', 'eno đăng sản phẩm giúp bạn miễn phí. Khách hàng có thể tìm thấy sản phẩm qua ứng dụng eno trên ChatGPT, trình kết nối Claude và máy chủ MCP của eno.')}
+              {tr('eno lists your products for free. When customers use eno in ChatGPT or Claude, they can find your products and message you.', 'eno đăng sản phẩm giúp bạn miễn phí. Khi khách dùng eno trên ChatGPT hay Claude, họ sẽ thấy hàng của bạn và nhắn tin cho bạn.')}
             </p>
             {/* ora.ai's way (owner 12-09): one field, website then email or phone, and the live count under it. */}
             <div className="mt-6 w-full max-w-xl">
@@ -161,7 +171,7 @@ export default async function UcpPage({ params }: Params) {
             {counts ? (
               <p className="ucp-stat">
                 <span><strong>{formatInteger(counts.partners, money)}</strong> {tr('partner shops', 'cửa hàng đối tác')}</span>
-                <span><strong>{formatInteger(counts.imported, money)}</strong> {tr('products imported', 'sản phẩm đã nhập')}</span>
+                <span><strong>{formatInteger(counts.imported, money)}</strong> {tr('products on eno', 'sản phẩm đã lên eno')}</span>
               </p>
             ) : null}
           </div>
@@ -169,23 +179,28 @@ export default async function UcpPage({ params }: Params) {
           <div className="ucp-hero-motion"><MotionToggle /></div>
         </section>
 
-        {/* ── Who it is for ─────────────────────────────────────────────────── */}
-        <section className="ucp-wrap pt-6" aria-label={tr('Who eno is for', 'eno dành cho ai')}>
-          <div className="grid gap-4 md:grid-cols-2">
-            <Door
-              href="#how"
-              kicker={tr('For businesses', 'Cho doanh nghiệp')}
-              title={tr('Add your shop once. Be found where people ask AI.', 'Thêm cửa hàng một lần. Được tìm thấy ở nơi mọi người hỏi AI.')}
-              body={tr('Send a link to your website, Facebook page or Shopee shop. We import your products, list them on eno.vn in 23 languages and make them searchable by AI assistants. Buyers message you directly.', 'Gửi link website, trang Facebook hoặc gian hàng Shopee. Chúng tôi nhập sản phẩm, đăng trên eno.vn bằng 23 ngôn ngữ và giúp trợ lý AI tìm thấy. Người mua nhắn tin trực tiếp cho bạn.')}
-              go={tr('See how it works', 'Xem cách hoạt động')}
-            />
-            <Door
-              href="#api"
-              kicker={tr('For AI apps and developers', 'Cho ứng dụng AI và lập trình viên')}
-              title={tr('Add Vietnamese shopping to your agent.', 'Thêm mua sắm tại Việt Nam vào agent của bạn.')}
-              body={tr('One MCP server gives your app or agent live listings from shops across Vietnam: search, details, messages and offers. Free to connect.', 'Một máy chủ MCP mang đến cho ứng dụng hoặc agent của bạn tin đang bán của các cửa hàng khắp Việt Nam: tìm kiếm, chi tiết, nhắn tin và trả giá. Kết nối miễn phí.')}
-              go={tr('Connect over MCP', 'Kết nối qua MCP')}
-            />
+        {/* ── Three steps (review 12-10: "add a 3-step section"). Each line is what happens today: the intake form (link, then an
+            email or Zalo number), the team's free import with the owner's check before anything goes live, and buyers' messages
+            in the eno inbox. ─────────────────────────────────────────────────── */}
+        <section className="ucp-sec" id="steps">
+          <div className="ucp-wrap">
+            <div className="ucp-rule border-y">
+              <h2 className="ucp-h2xl max-w-4xl px-6 pt-12 sm:px-8 lg:pt-16">{tr('List once. Customers can find you when they ask AI.', 'Đăng một lần, khách có thể tìm thấy bạn khi hỏi AI.')}</h2>
+              <ol className="mt-10 grid md:grid-cols-3">
+                {([
+                  [tr('Send your shop’s link', 'Gửi link shop'), tr('Your website, Facebook page or Shopee shop, then an email or Zalo number so we can reach you.', 'Link website, Facebook hoặc Shopee của shop, kèm email hoặc số Zalo để eno liên hệ.')],
+                  [tr('eno lists your products', 'eno đăng sản phẩm giúp bạn'), tr('Our team imports them for free. You check them and change anything before they go live.', 'Đội eno nhập sản phẩm miễn phí. Bạn xem lại và sửa trước khi tin được đăng.')],
+                  [tr('Customers message you', 'Khách nhắn tin cho bạn'), tr('When someone looks for what you sell through eno in ChatGPT or Claude, they find your listing and message you on eno. You sell as you always do.', 'Khi có người dùng eno trên ChatGPT hay Claude để tìm món bạn bán, họ thấy tin của bạn và nhắn cho bạn trên eno. Bạn bán như bình thường.')],
+                ] as const).map(([title, body], i) => (
+                  <li key={title} className={`ucp-rule ucp-step px-6 pb-12 sm:px-8 ${i ? 'border-t md:border-t-0 md:border-l' : ''}`}>
+                    <span className="ucp-step-n" aria-hidden>{formatInteger(i + 1, money)}</span>
+                    <h3 className="ucp-h4 mt-5 text-ink">{title}</h3>
+                    <p className="mt-3 max-w-sm text-base text-body">{body}</p>
+                  </li>
+                ))}
+              </ol>
+              <div className="ucp-rule border-t px-6 py-8 sm:px-8"><AddShop privacyHref={privacyHref} /></div>
+            </div>
           </div>
         </section>
 
@@ -194,7 +209,7 @@ export default async function UcpPage({ params }: Params) {
           <div className="ucp-wrap">
             <div className="ucp-rule grid items-center border-y lg:grid-cols-[0.82fr_1.18fr]">
               <div className="px-6 py-12 sm:px-8 lg:py-20">
-                <h2 className="ucp-h2 max-w-lg text-ink">{tr('One question in. The right shop out.', 'Một câu hỏi. Đúng cửa hàng.')}</h2>
+                <h2 className="ucp-h2 max-w-lg text-ink">{tr('Customers ask one question. AI takes them to the right shop.', 'Khách hỏi một câu, AI đưa họ đến đúng shop.')}</h2>
                 <p className="ucp-lead mt-6 max-w-lg text-body">{tr('Someone asks their AI for something in Vietnam. eno finds the listings that fit, in their language, and the buyer messages the seller to buy. Payment in the chat comes next.', 'Ai đó hỏi AI của họ về một món ở Việt Nam. eno tìm các tin phù hợp, bằng ngôn ngữ của họ, và người mua nhắn người bán để mua. Thanh toán ngay trong khung chat sẽ có sau.')}</p>
                 <div className="mt-8"><AddShop privacyHref={privacyHref} /></div>
               </div>
@@ -204,13 +219,14 @@ export default async function UcpPage({ params }: Params) {
         </section>
 
         {/* ── For businesses: run the shop from the AI app (owner 12-09: "this page is for businesses so promote how they can
-            manage their shops through these places"). Every line maps to a selling tool on the MCP server (tools.ts,
-            messaging-tools.ts), all behind the shop's own eno sign-in (OAuth); the chat is drawn and says so. ──────── */}
+            manage their shops through these places"). Every line maps to a selling tool on eno's MCP server (tools.ts,
+            messaging-tools.ts), all behind the shop's own eno sign-in; the chat is drawn and says so. The receipts say what was
+            done in plain words, not the tool's name (review 12-10: shop owners, not developers). ──────── */}
         <section className="ucp-sec" id="manage">
           <div className="ucp-wrap">
             <div className="ucp-rule grid border-y lg:grid-cols-2">
               <div className="flex flex-col justify-center px-6 py-12 sm:px-8 lg:py-20">
-                <h2 className="ucp-h2 max-w-xl text-ink">{tr('Run your shop from ChatGPT and Claude.', 'Quản lý cửa hàng ngay trong ChatGPT và Claude.')}</h2>
+                <h2 className="ucp-h2 max-w-xl text-ink">{tr('Run your shop just by messaging ChatGPT or Claude.', 'Quản lý shop chỉ bằng cách nhắn cho ChatGPT hoặc Claude.')}</h2>
                 <p className="ucp-lead mt-6 max-w-xl text-body">{tr('Connect eno to the AI app you already use and sign in with your eno account. Then ask in plain words, in Vietnamese or English.', 'Kết nối eno với ứng dụng AI bạn đang dùng và đăng nhập bằng tài khoản eno. Rồi chỉ cần nói bằng lời thường, tiếng Việt hay tiếng Anh.')}</p>
                 <ul className="mt-8 grid max-w-xl gap-x-6 gap-y-3 sm:grid-cols-2">
                   {[
@@ -236,13 +252,13 @@ export default async function UcpPage({ params }: Params) {
                   <p className="ucp-rule flex items-center gap-2 border-b px-5 py-3.5 text-sm font-bold text-ink"><MessageCircle className="size-4 text-brand" aria-hidden />{tr('Your AI app', 'Ứng dụng AI của bạn')}<span className="ml-auto rounded-full bg-tint px-2.5 py-1 text-t-meta font-normal text-body">{illustration}</span></p>
                   <div className="space-y-5 p-4 text-sm sm:p-5">
                     {[
-                      [fill(tr('Change the Robusta 60 kg bag to {price}.', 'Đổi giá bao Robusta 60 kg thành {price}.'), 'price', vnd(5200000)), T_UPDATE, fill(tr('Done. The Robusta 60 kg bag now shows {price} on eno.', 'Xong. Bao Robusta 60 kg giờ hiện giá {price} trên eno.'), 'price', vnd(5200000))],
-                      [tr('Any new messages?', 'Có tin nhắn mới không?'), T_CONVERSATIONS, tr('One unread: a café in District 3 asks if you deliver to Thủ Đức.', 'Một tin chưa đọc: một quán cà phê ở Quận 3 hỏi bạn có giao tới Thủ Đức không.')],
-                      [tr('Reply: yes, tomorrow morning.', 'Trả lời: có, sáng mai giao.'), T_SEND, tr('Sent.', 'Đã gửi.')],
+                      [fill(tr('Change the Robusta 60 kg bag to {price}.', 'Đổi giá bao Robusta 60 kg thành {price}.'), 'price', vnd(5200000)), tr('Price updated on eno', 'Đã đổi giá trên eno'), fill(tr('Done. The Robusta 60 kg bag now shows {price} on eno.', 'Xong. Bao Robusta 60 kg giờ hiện giá {price} trên eno.'), 'price', vnd(5200000))],
+                      [tr('Any new messages?', 'Có tin nhắn mới không?'), tr('Read your eno inbox', 'Đã xem hộp thư eno'), tr('One unread: a café in District 3 asks if you deliver to Thủ Đức.', 'Một tin chưa đọc: một quán cà phê ở Quận 3 hỏi bạn có giao tới Thủ Đức không.')],
+                      [tr('Reply: yes, tomorrow morning.', 'Trả lời: có, sáng mai giao.'), tr('Reply sent from eno', 'Đã gửi từ eno'), tr('Sent.', 'Đã gửi.')],
                     ].map(([ask, tool, answer]) => (
                       <InView key={tool} className="space-y-2">
                         <p className="ucp-seq ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand px-4 py-2.5 text-primary-foreground">{ask}</p>
-                        <p className="ucp-seq ucp-tool-receipt"><Check className="size-3.5" aria-hidden />{ENO_TOOL}{tool}</p>
+                        <p className="ucp-seq ucp-tool-receipt"><Check className="size-3.5" aria-hidden />{tool}</p>
                         <p className="ucp-seq ucp-tool-answer w-fit max-w-[85%] rounded-2xl rounded-bl-md border border-border bg-card px-4 py-2.5 text-ink">{answer}</p>
                       </InView>
                     ))}
@@ -253,7 +269,7 @@ export default async function UcpPage({ params }: Params) {
                   {MANAGE_IN.map((k) => (
                     <li key={k} className="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pr-3.5 pl-2.5 text-sm text-ink">
                       <Mark k={k} />
-                      {k === 'googlegemini' ? GEMINI_CLI : k === 'modelcontextprotocol' ? tr('Any MCP app', 'Mọi ứng dụng MCP') : AI_MARKS[k].name}
+                      {AI_MARKS[k].name}
                     </li>
                   ))}
                 </ul>
@@ -265,11 +281,11 @@ export default async function UcpPage({ params }: Params) {
         {/* ── Everything a sale needs ─────────────────────────────────────── */}
         <section className="ucp-sec" id="products">
           <div className="ucp-wrap">
-            <h2 className="ucp-h2xl max-w-4xl lg:max-w-none">{tr('Everything a sale needs.', 'Mọi thứ một đơn hàng cần.')}</h2>
+            <h2 className="ucp-h2xl max-w-4xl lg:max-w-none">{tr('Everything it takes to close the sale.', 'Đủ mọi thứ để chốt đơn.')}</h2>
             <div className="ucp-feature-grid">
               {/* Each card is a small, true-to-life piece of the product, labelled Illustration, that plays once as it scrolls in
                   (motion.tsx InView); the few loops — caret, flowing dashes, the courier — stop with the page's motion switch. */}
-              <Feature tag={illustration} title={tr('Search', 'Tìm kiếm')} body={tr('Plain words in, in any of 23 languages. The listings that fit out, priced in đồng.', 'Lời nói thường, bằng một trong 23 ngôn ngữ. Trả về các tin phù hợp, giá bằng đồng.')}>
+              <Feature tag={illustration} title={tr('Search', 'Tìm kiếm')} body={tr('Customers ask in plain words, in any of 23 languages. eno returns the listings that fit, priced in đồng.', 'Khách hỏi bằng lời thường, bằng 1 trong 23 thứ tiếng. eno trả về đúng tin, giá tính bằng đồng.')}>
                 <div className="w-full max-w-80">
                   <div className="rounded-2xl border border-border bg-card p-3 shadow-sm">
                     <p className="min-h-10 text-sm text-ink"><Typed text={tr('A scooter in Da Nang, under 4 million a month', 'Xe máy ở Đà Nẵng, dưới 4 triệu một tháng')} /></p>
@@ -327,7 +343,7 @@ export default async function UcpPage({ params }: Params) {
                   </div>
                 </div>
               </Feature>
-              <Feature tag={illustration} title={tr('Distribution', 'Phân phối')} body={tr('Add your shop once. Every AI app connected to eno can find it, at your price and stock.', 'Thêm cửa hàng một lần. Mọi ứng dụng AI kết nối với eno đều tìm thấy, đúng giá và tồn kho của bạn.')}>
+              <Feature tag={illustration} title={tr('Distribution', 'Phân phối')} body={tr('List once. Customers who use eno in ChatGPT or Claude can find it, at your price.', 'Đăng một lần. Khách dùng eno trên ChatGPT hay Claude đều tìm thấy, đúng giá của bạn.')}>
                 <div className="flex w-full max-w-72 flex-col items-center">
                   <span className="ucp-seq flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pr-1.5 pl-3 text-sm font-bold text-ink shadow-sm" style={{ '--d': '0.1s' } as React.CSSProperties}>
                     <Store className="size-4 text-brand" />{tr('Your shop on eno', 'Cửa hàng trên eno')}
@@ -336,12 +352,12 @@ export default async function UcpPage({ params }: Params) {
                   <svg viewBox="0 0 288 34" className="h-auto w-full text-brand" focusable="false">
                     <path d={TREE} className="ucp-flow ucp-loop" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 4" strokeLinecap="round" />
                   </svg>
-                  <div className="grid w-full grid-cols-3 gap-2.5">
-                    {GRID_MARKS.map((k, i) => <span key={k} className="ucp-tilemark ucp-loop flex aspect-square items-center justify-center rounded-2xl border border-border bg-card text-ink shadow-sm" style={{ '--i': i } as React.CSSProperties}><Mark k={k} big color /></span>)}
+                  <div className="grid w-full grid-cols-2 gap-2.5">
+                    {GRID_MARKS.map((k, i) => <span key={k} className="ucp-tilemark ucp-loop flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-card text-ink shadow-sm" style={{ '--i': i } as React.CSSProperties}><Mark k={k} big color /><span className="text-sm font-bold">{AI_MARKS[k].name}</span></span>)}
                   </div>
                 </div>
               </Feature>
-              <Feature tag={illustration} title={tr('Analytics', 'Thống kê')} body={tr('Views and messages for every listing, in your eno account or through your agent.', 'Lượt xem và tin nhắn của từng tin, trong tài khoản eno hoặc qua agent của bạn.')}>
+              <Feature tag={illustration} title={tr('Analytics', 'Thống kê')} body={tr('Views and messages for every listing, in your eno account or by asking ChatGPT or Claude.', 'Lượt xem và tin nhắn của từng tin, trong tài khoản eno hoặc hỏi ChatGPT, Claude.')}>
                 <div className="w-full max-w-80">
                   <div className="flex gap-8">
                     <p><span className="block text-t-meta text-muted-foreground">{tr('Views', 'Lượt xem')}</span><span className="text-t-figure font-bold text-ink"><CountUp value={1359} locale={money} /></span></p>
@@ -391,41 +407,6 @@ export default async function UcpPage({ params }: Params) {
           </div>
         </section>
 
-        {/* ── For AI apps and developers: one line, then the API tool by tool ── */}
-        <section className="ucp-sec" id="api">
-          <div className="ucp-wrap">
-            <div className="ucp-rule grid border-y lg:grid-cols-2">
-              <div className="flex flex-col justify-center px-6 py-12 sm:px-8 lg:py-20">
-                <h2 className="ucp-h2 max-w-xl text-ink">{tr('Add Vietnamese shopping to your agent in one line.', 'Thêm mua sắm tại Việt Nam vào agent chỉ với một dòng lệnh.')}</h2>
-                <p className="ucp-lead mt-6 max-w-xl text-body">{tr('Everything eno does works from your agent: find the listing, read it, message the seller, make an offer. Search needs no key; selling tools sign in with OAuth.', 'Mọi thứ eno làm đều chạy được từ agent của bạn: tìm tin, đọc tin, nhắn người bán, trả giá. Tìm kiếm không cần khoá; công cụ bán hàng đăng nhập bằng OAuth.')}</p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a href={`${apex}/developers`} className="ucp-btn ucp-btn-light inline-flex items-center justify-center">{tr('Read the docs', 'Xem tài liệu')}</a>
-                </div>
-                <dl className="mt-10 grid max-w-md grid-cols-2 gap-6">
-                  <Score s={scores.ora} label={tr('ORA agent readiness', 'Điểm sẵn sàng cho AI của ORA')} note={`${scores.ora.grade ? `${scores.ora.grade} · ` : ''}${fill(tr('checked {date}', 'kiểm tra {date}'), 'date', day(scores.ora.checkedAt))}`} />
-                  <Score s={scores.manufact} label={tr('Manufact MCP quality', 'Chất lượng MCP theo Manufact')} note={fill(tr('checked {date}', 'kiểm tra {date}'), 'date', day(scores.manufact.checkedAt))} />
-                </dl>
-              </div>
-              <div className="ucp-rule ucp-connect-stage border-t px-4 py-8 sm:px-8 lg:border-t-0 lg:border-l lg:py-14">
-                <Connect mcpUrl={mcpUrl} ucpUrl={ucpDiscovery} example={`${RESULTS[0][0]}, ${tr('Da Nang', 'Đà Nẵng')}. ${fill(tr('{price} a month', '{price} một tháng'), 'price', vnd(RESULTS[0][1]))}`} />
-                <p className="mt-8 text-sm text-muted-foreground">{tr('Live today', 'Đang hoạt động')}</p>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {LIVE.map(([mark, name, what]) => (
-                    <li key={name} className="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pr-3.5 pl-2.5 text-sm">
-                      <Mark k={mark} />
-                      <span className="font-bold text-ink">{name}</span>
-                      <span className="text-muted-foreground">{what === 'app' ? tr('app, published', 'ứng dụng đã xuất bản') : what === 'dir' ? tr('connectors directory', 'danh mục connectors') : what === 'ext' ? tr('open-source extension', 'tiện ích mã nguồn mở') : REGISTRY_NAME}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <div className="ucp-rule border-b">
-              <ApiTabs mcpPath={MCP_PATH} prices={{ month: vnd(3500000), offer: vnd(3200000) }} />
-            </div>
-          </div>
-        </section>
-
         {/* ── For businesses: the shop demo ───────────────────────────────── */}
         <section className="ucp-sec" id="businesses">
           <div className="ucp-wrap">
@@ -444,7 +425,7 @@ export default async function UcpPage({ params }: Params) {
               <ul className="ucp-logos ucp-loop">
                 {[...ROW_MARKS, ...ROW_MARKS].map((k, i) => (
                   <li key={`${k}-${i}`} className="flex items-center gap-3 text-ink" aria-hidden={i >= ROW_MARKS.length}>
-                    <Mark k={k} big />
+                    <Mark k={k} big color />
                     <span className="text-t-display font-bold">{k === 'googlegemini' ? GEMINI_CLI : AI_MARKS[k].name}</span>
                   </li>
                 ))}
@@ -468,45 +449,34 @@ export default async function UcpPage({ params }: Params) {
         <section className="ucp-sec" id="pricing">
           <div className="ucp-wrap">
             <div className="ucp-rule border-y">
-              <div className="px-6 py-12 sm:px-8 lg:py-20">
-                <h2 className="ucp-h2xl max-w-3xl text-ink">{tr('Pay for sales, not clicks.', 'Trả tiền cho đơn hàng, không phải cho lượt nhấp.')}</h2>
-                <p className="ucp-lead mt-6 max-w-2xl text-body">{tr('Ads charge for every click, sale or not. eno is free today. When payments through eno launch, one planned fee applies: 1%, and only on orders paid through eno.', 'Quảng cáo tính tiền mỗi lượt nhấp, dù có bán được hay không. eno hiện miễn phí. Khi thanh toán qua eno ra mắt, chỉ có một mức phí dự kiến: 1%, và chỉ trên đơn thanh toán qua eno.')}</p>
-              </div>
-              <div className="ucp-prices grid gap-4 md:grid-cols-2">
-                <Price
-                  kicker={tr('For businesses', 'Cho doanh nghiệp')}
-                  big={vnd(0)}
-                  lead={tr('Today, with no ad spend.', 'Hiện tại, không tốn tiền quảng cáo.')}
-                  rest={tr('Import, listings in 23 languages, AI discovery and translated chat are free.', 'Nhập sản phẩm, đăng tin bằng 23 ngôn ngữ, hiển thị với AI và nhắn tin có dịch đều miễn phí.')}
-                  rows={[
-                    [tr('Searches and clicks', 'Lượt tìm và lượt nhấp'), vnd(0)],
-                    [tr('Product import', 'Nhập sản phẩm'), tr('Free, by our team', 'Miễn phí, đội ngũ eno làm')],
-                    [tr('Planned fee, when payments launch', 'Phí dự kiến, khi có thanh toán'), fill(tr('{fee} of orders paid through eno', '{fee} trên đơn thanh toán qua eno'), 'fee', FEE)],
-                    [tr('Orders paid to you directly', 'Đơn người mua trả trực tiếp cho bạn'), tr('Free', 'Miễn phí')],
-                  ]}
-                  note={tr('The fee will be set in eno’s Regulations, with notice before it applies.', 'Mức phí sẽ được quy định trong Quy chế của eno và thông báo trước khi áp dụng.')}
-                  cta={<AddShop privacyHref={privacyHref} />}
-                />
-                <Price
-                  kicker={tr('For AI apps and developers', 'Cho ứng dụng AI và lập trình viên')}
-                  big={tr('Free', 'Miễn phí')}
-                  lead={tr('To connect and build.', 'Để kết nối và xây dựng.')}
-                  rest={tr('Search needs no key; selling tools sign in with OAuth.', 'Tìm kiếm không cần khoá; công cụ bán hàng đăng nhập bằng OAuth.')}
-                  rows={[
-                    [tr('Listings', 'Tin đăng'), tr('Shops across Vietnam', 'Cửa hàng khắp Việt Nam')],
-                    [tr('Languages', 'Ngôn ngữ'), LANG_COUNT],
-                    [tr('Messages and offers', 'Nhắn tin và trả giá'), tr('In the seller’s eno inbox', 'Trong hộp thư eno của người bán')],
-                    [tr('Standards', 'Chuẩn'), STANDARDS],
-                  ]}
-                  cta={<a href={`${apex}/developers`} className="ucp-btn inline-flex items-center justify-center bg-cta text-primary-foreground">{tr('Read the docs', 'Xem tài liệu')}</a>}
-                  developer
-                />
+              {/* One plan for shop owners (the developer card left with the developer section): the heading beside the card. */}
+              <div className="grid items-start gap-10 px-6 py-12 sm:px-8 lg:grid-cols-2 lg:py-20">
+                <div>
+                  <h2 className="ucp-h2xl max-w-3xl text-ink">{tr('Pay only when you sell. No ad spend.', 'Bán được mới tính phí, không mất tiền quảng cáo.')}</h2>
+                  <p className="ucp-lead mt-6 max-w-2xl text-body">{tr('Ads charge for every click, sale or not. eno is free today. When payments through eno launch, one planned fee applies: 1%, and only on orders paid through eno.', 'Quảng cáo tính tiền mỗi lượt nhấp, dù có bán được hay không. eno hiện miễn phí. Khi thanh toán qua eno ra mắt, chỉ có một mức phí dự kiến: 1%, và chỉ trên đơn thanh toán qua eno.')}</p>
+                </div>
+                <div className="ucp-prices">
+                  <Price
+                    kicker={tr('For businesses', 'Cho doanh nghiệp')}
+                    big={vnd(0)}
+                    lead={tr('Today, with no ad spend.', 'Hiện tại, không tốn tiền quảng cáo.')}
+                    rest={tr('Listing in 23 languages, being found through eno in ChatGPT and Claude, and translated chat are free.', 'Đăng tin bằng 23 thứ tiếng, được tìm thấy qua eno trên ChatGPT và Claude, và nhắn tin có dịch đều miễn phí.')}
+                    rows={[
+                      [tr('Searches and clicks', 'Lượt tìm và lượt nhấp'), vnd(0)],
+                      [tr('Listing your products', 'Đăng sản phẩm'), tr('Free, our team does it', 'Miễn phí, đội eno làm giúp')],
+                      [tr('Planned fee, when payments launch', 'Phí dự kiến, khi có thanh toán'), fill(tr('{fee} of orders paid through eno', '{fee} trên đơn thanh toán qua eno'), 'fee', FEE)],
+                      [tr('Orders paid to you directly', 'Đơn người mua trả trực tiếp cho bạn'), tr('Free', 'Miễn phí')],
+                    ]}
+                    note={tr('The fee will be set in eno’s Regulations, with notice before it applies.', 'Mức phí sẽ được quy định trong Quy chế của eno và thông báo trước khi áp dụng.')}
+                    cta={<AddShop privacyHref={privacyHref} />}
+                  />
+                </div>
               </div>
               <div className="ucp-rule grid border-t md:grid-cols-3">
                 {([
                   ['price-pay', tr('Pay only when it sells.', 'Chỉ trả khi bán được.'), tr('Search ads charge for every click. eno’s planned fee is 1%, only on orders paid through eno.', 'Quảng cáo tìm kiếm tính tiền mỗi lượt nhấp. Phí dự kiến của eno là 1%, chỉ trên đơn thanh toán qua eno.')],
                   ['price-steps', tr('Ask, message, done.', 'Hỏi, nhắn, xong.'), tr('The buyer asks their AI, messages you on eno, and you sell as usual. No site to find, no cart to fill.', 'Người mua hỏi AI, nhắn bạn trên eno, và bạn bán như thường lệ. Không cần tìm trang web, không cần giỏ hàng.')],
-                  ['price-yours', tr('The customer stays yours.', 'Khách hàng vẫn là của bạn.'), tr('They buy from you. The message lands in your eno inbox, and you deliver as you always do.', 'Họ mua của bạn. Tin nhắn đến hộp thư eno của bạn, và bạn giao hàng như mọi khi.')],
+                  ['price-yours', tr('The customer stays yours.', 'Khách vẫn là khách của bạn.'), tr('They buy from you. The message lands in your eno inbox, and you deliver as you always do.', 'Họ mua của bạn. Tin nhắn đến hộp thư eno của bạn, và bạn giao hàng như mọi khi.')],
                 ] as const).map(([pic, title, body], i) => (
                   <div key={pic} className={`ucp-rule px-6 pb-10 sm:px-8 ${i ? 'border-t md:border-t-0 md:border-l' : ''}`}>
                     <div className="relative">
@@ -522,13 +492,53 @@ export default async function UcpPage({ params }: Params) {
           </div>
         </section>
 
+        {/* ── Questions shop owners ask (review 12-10). Every answer is what is true today: the Terms (you keep ownership; the
+            licence ends when you delete), Settings › Delete account, the eno inbox, the planned fee as Pricing states it. No
+            listing time is promised: it depends on the shop. ───────────────────────────────────────────────────────── */}
+        <section className="ucp-sec" id="faq">
+          <div className="ucp-wrap">
+            <div className="ucp-rule grid border-y lg:grid-cols-[0.8fr_1.2fr]">
+              <h2 className="ucp-h2 px-6 py-12 text-ink sm:px-8 lg:py-16">{tr('Questions shop owners ask', 'Chủ shop thường hỏi')}</h2>
+              <Accordion className="ucp-faq px-6 pb-10 sm:px-8 lg:py-12">
+                {([
+                  [tr('How long until my products are on eno?', 'Bao lâu thì sản phẩm của tôi lên eno?'), tr('It depends on how many products you have. After you send your link, our team contacts you by email or Zalo, and you see every listing before it goes live.', 'Tuỳ số lượng sản phẩm của bạn. Sau khi bạn gửi link, đội eno liên hệ qua email hoặc Zalo, và bạn xem từng tin trước khi đăng.')],
+                  [tr('How do prices and stock stay up to date?', 'Giá và hàng còn hay hết được cập nhật thế nào?'), tr('Change a price, mark something sold or hide it in your eno account. If you connect eno to ChatGPT or Claude, you can also just ask it, or have it sync your whole catalogue.', 'Bạn đổi giá, đánh dấu đã bán hoặc ẩn tin trong tài khoản eno. Nếu kết nối eno với ChatGPT hoặc Claude, bạn chỉ cần nhắn cho nó, hoặc nhờ nó đồng bộ cả danh mục.')],
+                  [tr('Who owns my product photos and descriptions?', 'Ảnh và mô tả sản phẩm thuộc về ai?'), tr('You do. eno only shows them so customers can find you, and that ends when you delete them. eno’s Terms say so.', 'Thuộc về bạn. eno chỉ hiển thị để khách tìm thấy bạn, và quyền đó chấm dứt khi bạn xoá. Điều khoản của eno ghi rõ điều này.')],
+                  [tr('Can I take my shop off eno?', 'Tôi có thể gỡ shop khỏi eno không?'), tr('Yes, at any time. Hide or delete any listing in your eno account, or delete the whole account in Settings.', 'Có, bất cứ lúc nào. Bạn ẩn hoặc xoá từng tin trong tài khoản eno, hoặc xoá cả tài khoản trong phần Cài đặt.')],
+                  [tr('How do customers reach me?', 'Khách liên hệ với tôi bằng cách nào?'), tr('They message you on eno, and the messages arrive in your eno inbox. They pay you directly, as they do today.', 'Khách nhắn tin cho bạn trên eno, tin nhắn về hộp thư eno của bạn. Khách trả tiền trực tiếp cho bạn như hiện nay.')],
+                  [tr('Do I need to know how to use ChatGPT?', 'Tôi có cần biết dùng ChatGPT không?'), tr('No. Your customers use eno in ChatGPT or Claude; you only answer their messages on eno. Running your shop from ChatGPT or Claude is there if you want it.', 'Không. Khách của bạn dùng eno trên ChatGPT hay Claude; bạn chỉ cần trả lời tin nhắn trên eno. Quản lý shop qua ChatGPT hay Claude là tuỳ bạn.')],
+                  [tr('Does it cost anything?', 'Có mất phí không?'), tr('Not today. When payments through eno launch, a planned 1% fee applies, only to orders paid through eno, with notice first.', 'Hiện tại không. Khi có thanh toán qua eno, mức phí dự kiến là 1%, chỉ trên đơn thanh toán qua eno, và được thông báo trước.')],
+                ] as const).map(([q, a]) => (
+                  <AccordionItem key={q} value={q} className="ucp-rule">
+                    <AccordionTrigger className="ucp-faq-q text-ink">{q}</AccordionTrigger>
+                    <AccordionPanel><p className="max-w-2xl pb-5 text-base text-body">{a}</p></AccordionPanel>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+          </div>
+        </section>
+
+        {/* ── For AI apps and developers: one card, to eno.vn/developers (owner 12-10: the terminal and the API moved there) ── */}
+        <section className="ucp-sec" aria-label={tr('For AI apps and developers', 'Cho ứng dụng AI và lập trình viên')}>
+          <div className="ucp-wrap">
+            <Door
+              href={`${apex}/developers`}
+              kicker={tr('For AI apps and developers', 'Cho ứng dụng AI và lập trình viên')}
+              title={tr('Building an AI app? Connect it to eno.', 'Bạn làm ứng dụng AI? Kết nối với eno.')}
+              body={tr('Live listings from shops across Vietnam over one MCP server. Free to connect.', 'Tin đang bán của các shop khắp Việt Nam qua một máy chủ MCP. Kết nối miễn phí.')}
+              go={tr('Read the docs', 'Xem tài liệu')}
+            />
+          </div>
+        </section>
+
         {/* ── Mission ─────────────────────────────────────────────────────── */}
         <section className="ucp-sec">
           <div className="ucp-wrap">
             <div className="ucp-rule grid items-center border-t lg:grid-cols-[0.9fr_1.1fr]">
               <div className="px-6 py-14 sm:px-8 lg:py-24">
                 <h2 className="ucp-h2xl max-w-xl text-ink">{tr('Our mission is to put every Vietnamese shop wherever people ask AI.', 'Sứ mệnh của chúng tôi là đưa mọi cửa hàng Việt đến bất cứ nơi đâu mọi người hỏi AI.')}</h2>
-                <p className="ucp-lead mt-6 max-w-lg text-body">{tr('People used to go shopping. Now they ask. We make sure that every shop in Vietnam with something worth buying is there when they do.', 'Mọi người từng đi mua sắm. Giờ họ hỏi. Chúng tôi giúp mọi cửa hàng Việt Nam có món đáng mua luôn có mặt khi họ hỏi.')}</p>
+                <p className="ucp-lead mt-6 max-w-lg text-body">{tr('People used to go to the market and scroll shopping apps. Now they ask AI. We make sure every shop in Vietnam with something worth buying is there when they do.', 'Trước đây người ta đi chợ, lướt sàn. Giờ họ hỏi AI. Chúng tôi giúp mọi cửa hàng Việt Nam có món đáng mua luôn có mặt khi họ hỏi.')}</p>
                 <div className="mt-8 flex flex-wrap gap-3"><AddShop privacyHref={privacyHref} />{call}</div>
               </div>
               <div className="relative mx-auto w-full max-w-xl px-6 pb-12 lg:py-12" aria-hidden>
@@ -542,26 +552,23 @@ export default async function UcpPage({ params }: Params) {
         </section>
       </main>
 
-      {/* ── Footer, over a dotted map of Vietnam ─────────────────────────── */}
+      {/* ── Footer, over the Vietnam-centred globe ─────────────────────────── */}
       <footer className="ucp-footer ucp-rule relative z-10 overflow-hidden border-t">
-        <div className="pointer-events-none absolute -right-16 -bottom-40 w-72 opacity-25 sm:right-0 sm:w-80" aria-hidden>
-          <img src="/ucp/vietnam-dots.svg" width={623} height={754} alt="" loading="lazy" className="block h-auto w-full" />
-          {CITIES.map(([left, top]) => <span key={left} className="absolute size-2.5 rounded-full bg-brand" style={{ left: `${left}%`, top: `${top}%`, transform: 'translate(-50%, -50%)' }} />)}
-        </div>
+        <FooterGlobe cities={CITIES} />
         <div className="ucp-wrap relative py-14">
           <div className="grid gap-10 px-6 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div>
               <p className="text-t-h2 font-bold text-brand">{SITE}</p>
-              <p className="mt-2 text-sm text-body">{tr('Agentic commerce for Vietnamese SMEs', 'Thương mại AI cho SME Việt Nam')}</p>
+              <p className="mt-2 text-sm text-body">{tr('Customers ask AI. Your shop shows up.', 'Khách hỏi AI, shop bạn có mặt.')}</p>
             </div>
-            <FootCol title={tr('Product', 'Sản phẩm')} links={[['#how', tr('How it works', 'Cách hoạt động')], ['#products', tr('Features', 'Tính năng')], ['#pricing', tr('Pricing', 'Chi phí')]]} />
-            <FootCol title={tr('Developers', 'Lập trình viên')} links={[[`${apex}/developers`, tr('Docs', 'Tài liệu')], ['#api', tr('Connect over MCP', 'Kết nối qua MCP')], [apex || '/', tr('Marketplace', 'Sàn')]]} />
+            <FootCol title={tr('Product', 'Sản phẩm')} links={[['#steps', tr('How it works', 'Cách hoạt động')], ['#products', tr('Features', 'Tính năng')], ['#pricing', tr('Pricing', 'Chi phí')], ['#faq', tr('Questions', 'Câu hỏi')]]} />
+            <FootCol title={tr('Developers', 'Lập trình viên')} links={[[`${apex}/developers`, tr('Docs', 'Tài liệu')], [`${apex}/developers#mcp`, tr('Connect over MCP', 'Kết nối qua MCP')], [apex || '/', tr('Marketplace', 'Sàn')]]} />
             <FootCol title={tr('Legal', 'Pháp lý')} links={[[`${apex}/regulations`, tr('Regulations', 'Quy chế')], [`${apex}/privacy`, tr('Privacy', 'Quyền riêng tư')], [`${apex}/terms`, tr('Terms', 'Điều khoản')]]} />
           </div>
           <div className="ucp-rule mt-14 border-t px-6 pt-6 text-t-meta text-body sm:px-8">
             <p>{operatorLine()}</p>
             {COMPANY.registered ? <p className="mt-1">{fill(tr('Business registration no. {erc}', 'Mã số doanh nghiệp {erc}'), 'erc', COMPANY.erc)}</p> : null}
-            <p className="mt-3 max-w-3xl text-muted-foreground">{tr('Scores from each scorer’s public page. Product names belong to their owners; eno is not affiliated with or endorsed by them.', 'Điểm lấy từ trang công khai của từng đơn vị chấm. Tên sản phẩm thuộc về chủ sở hữu; eno không liên kết hay được họ bảo trợ.')}</p>
+            <p className="mt-3 max-w-3xl text-muted-foreground">{tr('Product names belong to their owners; eno is not affiliated with or endorsed by them.', 'Tên sản phẩm thuộc về chủ sở hữu; eno không liên kết hay được họ bảo trợ.')}</p>
           </div>
         </div>
       </footer>
@@ -573,25 +580,20 @@ export default async function UcpPage({ params }: Params) {
 const WORDMARK = 'eno'
 // The header and footer name the site itself (owner 12-09: "top left just eno.vn our website"), linked to eno.vn.
 const SITE = 'eno.vn'
-const LIVE: [AiMarkKey, string, 'app' | 'dir' | 'reg' | 'ext'][] = [['chatgpt', 'ChatGPT', 'app'], ['claude', 'Claude', 'dir'], ['modelcontextprotocol', 'MCP Registry', 'reg'], ['googlegemini', 'Gemini CLI', 'ext']]
-const REGISTRY_NAME = 'vn.eno/commerce'
+// The pressed key in the headline: the same word in every language.
+const PRESS_WORD = 'AI'
 // The clients that connect to any MCP server (the logo row and the distribution card). ChatGPT by name only (no mark).
 // eno reaches Gemini through Gemini CLI (MCP), not the Gemini app: the row names the one that connects.
 const GEMINI_CLI = 'Gemini CLI'
-const ROW_MARKS: AiMarkKey[] = ['chatgpt', 'claude', 'googlegemini', 'cursor', 'githubcopilot', 'windsurf', 'modelcontextprotocol']
-// Only apps that connect to eno today: ChatGPT (eno's app), Claude (connector), and the MCP clients (Gemini CLI, Cursor, Copilot).
-const GRID_MARKS: AiMarkKey[] = ['chatgpt', 'claude', 'googlegemini', 'cursor', 'githubcopilot', 'modelcontextprotocol']
-const STANDARDS = 'MCP · UCP · llms.txt'
-const LANG_COUNT = '23'
+// The brand-coloured marks sit between the black ones, so the row reads in colour all the way along (owner 12-10: "the colored
+// logo for chatbots logo autoscroll strip").
+const ROW_MARKS: AiMarkKey[] = ['claude', 'cursor', 'googlegemini', 'githubcopilot', 'mistralai', 'windsurf', 'chatgpt', 'modelcontextprotocol']
+// Owner 12-10 (review: one or two names a shop owner knows): outside the logo row the page names ChatGPT (eno's app) and Claude
+// (its connector) only.
+const GRID_MARKS: AiMarkKey[] = ['chatgpt', 'claude']
 const FEE = '1%'
-const MCP_PATH = 'eno.vn/api/mcp'
-// The run-your-shop chat: real tool names on eno's MCP server (code, not copy).
-const ENO_TOOL = 'eno · '
-const T_UPDATE = 'update_listing'
-const T_CONVERSATIONS = 'list_conversations'
-const T_SEND = 'send_message'
-// Where a shop can run itself today: eno's ChatGPT app, the Claude connector, Gemini CLI, and any MCP client.
-const MANAGE_IN: AiMarkKey[] = ['chatgpt', 'claude', 'googlegemini', 'modelcontextprotocol']
+// Where a shop can run itself: eno's ChatGPT app and the Claude connector (any MCP client works too; eno.vn/developers says so).
+const MANAGE_IN: AiMarkKey[] = ['chatgpt', 'claude']
 // The search card's two results: model names, not copy.
 const RESULTS: [string, number][] = [['Honda Vision 2022', 3500000], ['Yamaha Janus', 3200000]]
 // The translated-chat card shows one real pair of languages on purpose (English in, Vietnamese out), so it is not translated.
@@ -622,7 +624,8 @@ const MAP_RIVER = 'M-20 122 C60 104 120 126 190 112 S290 84 340 96'
 // A map pin (teardrop) with its point on the route's end, (262, 40).
 const MAP_PIN = 'M262 12 a11 11 0 0 1 11 11 c0 8 -11 17 -11 17 s-11 -9 -11 -17 a11 11 0 0 1 11 -11 z'
 // The distribution tree: from the shop pill down, across, and down to the three columns of tiles (viewBox 288×34).
-const TREE = 'M144 0 V14 M144 14 H48 M144 14 H240 M48 14 V34 M144 14 V34 M240 14 V34' // every stroke runs away from the shop, so the dashes flow outward
+// To the two tiles' centres (a quarter and three quarters across); every stroke runs away from the shop, so the dashes flow outward.
+const TREE = 'M144 0 V14 M144 14 H72 M144 14 H216 M72 14 V34 M216 14 V34'
 // Illustration photos for the sample search (generated, no brands) and the delivery card.
 const RESULT_THUMBS = ['/ucp/photo/scooter-blue-160.webp', '/ucp/photo/scooter-cream-160.webp']
 const PARCEL_THUMB = '/ucp/photo/parcel-coffee-160.webp'
@@ -630,58 +633,48 @@ const PARCEL_THUMB = '/ucp/photo/parcel-coffee-160.webp'
 const operatorLine = () => (COMPANY.registered ? `© ${new Date().getFullYear()} ${COMPANY.nameEn} · ${COMPANY.address}` : `© ${new Date().getFullYear()} eno.vn`)
 // The public phone, only when it is a real Vietnamese number (an unregistered operator's reads "đang cập nhật").
 const PHONE = COMPANY.registered && /^0\d{9}$/.test(COMPANY.phone) ? { tel: `+84${COMPANY.phone.slice(1)}`, shown: COMPANY.phone.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3') } : null
-// Hanoi, Da Nang, Ho Chi Minh City on public/ucp/vietnam-dots.svg (printed by scripts/ucp/vietnam-map.mjs).
-const CITIES: [number, number][] = [[29.25, 16.36], [46.81, 48.06], [35.55, 81.61]]
+// Longitude and latitude of Hà Nội, Đà Nẵng and TP.HCM.
+const CITIES: [number, number][] = [[105.85, 21.03], [108.20, 16.05], [106.63, 10.82]]
 
 /** The H1 template split around its pressed word; a translation that lost `{press}` puts the word at the end. */
+/** The punctuation right after the pressed word stays on its line; the rest of the sentence starts the next. */
+function splitMark(t: string): [string, string] {
+  const m = /^([.,!?:;。、，！？]*)\s*([\s\S]*)$/.exec(t)
+  return m ? [m[1], m[2]] : ['', t]
+}
+
 function splitPress(t: string): [string, string] {
   if (!t.includes('{press}')) return [`${t} `, '']
   const [a, b = ''] = t.split('{press}')
   return [a, b]
 }
 
-// Brand colours for the distribution tiles (owner 12-09: "add more colors"), from simple-icons; the rest stay in ink, as siml's do.
-const MARK_FILL: Partial<Record<AiMarkKey, string>> = { claude: '#d97757', googlegemini: 'url(#ucp-gemini)' }
+// simple-icons brand colours, on the marks only. The black ones (Cursor, Copilot, Windsurf, MCP) are drawn in the ink token: the
+// same black on light, and it turns light on dark, where a literal black mark would vanish.
+const MARK_FILL: Partial<Record<AiMarkKey, string>> = {
+  claude: '#d97757', googlegemini: 'url(#ucp-gemini)', mistralai: '#fa520f',
+}
 
 function Mark({ k, big = false, color = false }: { k: AiMarkKey; big?: boolean; color?: boolean }) {
-  const m = AI_MARKS[k]
-  const size = big ? 'size-7' : 'size-4'
-  const fillWith = (color && MARK_FILL[k]) || 'currentColor'
-  if (m.path) return (
-    <svg viewBox="0 0 24 24" className={`${size} shrink-0`} aria-hidden focusable="false">
-      {fillWith.startsWith('url(') ? <defs><linearGradient id="ucp-gemini" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#4285f4" /><stop offset="1" stopColor="#8e75b2" /></linearGradient></defs> : null}
-      <path d={m.path} fill={fillWith} />
+  const { path } = AI_MARKS[k]
+  if (!path) return null
+  return (
+    <svg viewBox="0 0 24 24" className={big ? 'size-7 shrink-0' : 'size-4 shrink-0'} aria-hidden focusable="false">
+      <path d={path} fill={(color && MARK_FILL[k]) || 'currentColor'} />
     </svg>
   )
-  // No mark for this product (see ai-marks.ts): a plain chat glyph keeps the row even.
-  return <MessageCircle className={`${size} shrink-0`} aria-hidden />
 }
 
 function Door({ href, kicker, title, body, go }: { href: string; kicker: string; title: string; body: string; go: string }) {
   return (
     <a href={href} className="ucp-card ucp-door group flex flex-col p-6 sm:p-9">
-      <span className="ucp-door-kicker">{href === '#api' ? <Code aria-hidden /> : <Store aria-hidden />}{kicker}</span>
+      <span className="ucp-door-kicker"><Code aria-hidden />{kicker}</span>
       <span className="ucp-h3 mt-5 max-w-md text-ink">{title}</span>
       <span className="mt-5 max-w-xl text-base text-body">{body}</span>
       <span className="mt-auto inline-flex items-center gap-2 pt-7 font-bold text-brand">{go}<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden /></span>
     </a>
   )
 }
-
-function Score({ s, label, note }: { s: AgentScore; label: string; note: string }) {
-  return (
-    // The whole block is the link (stretched over it), so the <dl> keeps only <div>/<dt>/<dd> children.
-    <div className="group relative flex flex-col">
-      <dt className="order-2 mt-1 text-sm font-bold text-ink">
-        <a href={s.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1 after:absolute after:inset-0">{label}<ArrowUpRight className="size-3.5 opacity-60 transition-opacity group-hover:opacity-100" aria-hidden /></a>
-      </dt>
-      <dd className="order-1 text-t-figure font-bold text-brand">{outOf(s)}</dd>
-      <dd className="order-3 mt-0.5 text-t-meta text-muted-foreground">{note}</dd>
-    </div>
-  )
-}
-
-const outOf = (s: AgentScore) => [s.score, s.max].join('/')
 
 /** `tag` labels a drawn sample (figures, a chat, a route) "Illustration" on its face, so no made-up number reads as eno's. */
 function Feature({ title, body, soon, tag, children }: { title: string; body: string; soon?: string; tag: string; children: React.ReactNode }) {
@@ -716,10 +709,10 @@ function Thumb({ src, small = false }: { src: string; small?: boolean }) {
   return <img src={src} alt="" width={160} height={160} loading="lazy" decoding="async" className={`${box} shrink-0 rounded-lg bg-tint object-cover`} />
 }
 
-function Price({ kicker, big, lead, rest, rows, note, cta, developer = false }: { kicker: string; big: string; lead: string; rest: string; rows: [string, string][]; note?: string; cta: React.ReactNode; developer?: boolean }) {
+function Price({ kicker, big, lead, rest, rows, note, cta }: { kicker: string; big: string; lead: string; rest: string; rows: [string, string][]; note?: string; cta: React.ReactNode }) {
   return (
-    <div className="ucp-price flex flex-col" data-developer={developer || undefined}>
-      <p className="ucp-price-label"><span aria-hidden>{developer ? <Code /> : <Store />}</span>{kicker}</p>
+    <div className="ucp-price flex flex-col">
+      <p className="ucp-price-label"><span aria-hidden><Store /></span>{kicker}</p>
       <p className="ucp-figure mt-6 text-ink">{big}</p>
       <p className="ucp-lead mt-6 max-w-md text-body"><span className="font-bold text-ink">{lead}</span> {rest}</p>
       <dl className="mt-8 flex-1">
