@@ -19,6 +19,14 @@ export function ucpHost(appUrl: string | null | undefined): string {
   return base ? `${UCP_SUBDOMAIN}.${base}` : ''
 }
 
+/**
+ * This build's ucp host (ucp.eno.vn on eno.vn), from the same base the layout uses (NEXT_PUBLIC_APP_URL, else eno.vn). The page
+ * there is light only (owner, 2026-12-10): theme-context.tsx and the pre-paint script in [lang]/layout.tsx both read this, so
+ * they never disagree. `UCP_HOST_JS` is it as a JS string literal for that script.
+ */
+export const UCP_HOST = ucpHost(process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn')
+export const UCP_HOST_JS = JSON.stringify(UCP_HOST)
+
 /** Is this Host header the ucp host? Port and case ignored. */
 export function isUcpHost(hostHeader: string | null | undefined, appUrl: string | null | undefined): boolean {
   const want = ucpHost(appUrl)

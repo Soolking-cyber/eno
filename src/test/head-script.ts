@@ -6,6 +6,7 @@ import { CONCIERGE_FRAME_HEAD_JS } from '@/lib/concierge/frame-head'
 import { STORE_OS_HEAD_JS } from '@/lib/app-store-links'
 import { NO_ADS_HEAD_JS } from '@/lib/adsense'
 import { SESSION_COOKIE_NAME_JS, sessionCookieName } from '@/lib/supabase/session-cookie'
+import { UCP_HOST_JS } from '@/lib/ucp-host'
 
 /**
  * The pre-paint head script EXACTLY as src/app/[lang]/layout.tsx assembles it — read from the layout's source
@@ -28,6 +29,7 @@ export function headScriptSource(opts: { appleIos: boolean; homeTwin?: string; s
     APP_SHEET_HEAD_JS,
     CONCIERGE_FRAME_HEAD_JS,
     NO_ADS_HEAD_JS,
+    UCP_HOST_JS,
     SESSION_COOKIE_NAME_JS: opts.supabaseUrl !== undefined ? JSON.stringify(sessionCookieName(opts.supabaseUrl)) : SESSION_COOKIE_NAME_JS,
   }
   for (const [, name] of template.matchAll(/\$\{(\w+)\}/g)) {
