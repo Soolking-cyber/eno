@@ -13,8 +13,9 @@ import t8 from '@/content/tools/prepay-rent-discount-calculator.json'
 import t9 from '@/content/tools/rental-electricity-bill-calculator.json'
 import t10 from '@/content/tools/rental-yield-calculator.json'
 import t11 from '@/content/tools/roommate-rent-split-calculator.json'
-import t12 from '@/content/tools/shared-or-full-container-shipping-calculator.json'
-import t13 from '@/content/tools/used-item-asking-price-calculator.json'
+import t12 from '@/content/tools/school-fees-total-cost-calculator.json'
+import t13 from '@/content/tools/shared-or-full-container-shipping-calculator.json'
+import t14 from '@/content/tools/used-item-asking-price-calculator.json'
 
 export const TOOL_CONTENT: Readonly<Record<string, unknown>> = {
   'air-conditioner-running-cost-calculator': t0,
@@ -29,6 +30,7 @@ export const TOOL_CONTENT: Readonly<Record<string, unknown>> = {
   'rental-electricity-bill-calculator': t9,
   'rental-yield-calculator': t10,
   'roommate-rent-split-calculator': t11,
-  'shared-or-full-container-shipping-calculator': t12,
-  'used-item-asking-price-calculator': t13,
+  'school-fees-total-cost-calculator': t12,
+  'shared-or-full-container-shipping-calculator': t13,
+  'used-item-asking-price-calculator': t14,
 }

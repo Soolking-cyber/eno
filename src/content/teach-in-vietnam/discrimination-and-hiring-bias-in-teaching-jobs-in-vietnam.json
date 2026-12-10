@@ -433,5 +433,24 @@
   "finding-a-teaching-job-in-vietnam",
   "types-of-english-teaching-jobs-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "c53402f002ba2c346cec2a5de08b60ab4a6ba40e936ade2d6d6b25b60d931513",
+   "w": 1672,
+   "h": 941,
+   "alt": "Teachers with varied skin tones carry blank portfolios toward wide and narrow gateways leading to a classroom.",
+   "caption": "Unequal access to English-teaching jobs in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "017a7e9ea4a6d3015e4c6e66b2d38371ed0aa9016e2598143a769ae5df40662b",
+    "w": 1448,
+    "h": 1086,
+    "after": "practical-strategies",
+    "alt": "A teacher stands beside a rising path with a blank portfolio, a speech bubble and a demonstration lesson.",
+    "caption": "Presenting qualifications, language proficiency and teaching skills."
+   }
+  ]
+ }
 }

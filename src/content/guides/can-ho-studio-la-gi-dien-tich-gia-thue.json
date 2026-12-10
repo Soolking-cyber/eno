@@ -1,0 +1,487 @@
+{
+  "slug": "can-ho-studio-la-gi-dien-tich-gia-thue",
+  "title": "Căn hộ studio là gì? Diện tích và giá thuê (2026)",
+  "description": "Căn hộ studio gồm một phòng chính và phòng tắm riêng. Diện tích phổ biến, chuẩn tối thiểu 25 m² tại Việt Nam và giá thuê studio ở TP.HCM theo quận.",
+  "h1": "Căn hộ studio là gì, diện tích bao nhiêu và giá thuê ở TP.HCM là bao nhiêu?",
+  "eyebrow": "Thuê nhà ở",
+  "intro": "Căn hộ studio là nơi ở khép kín, trong đó một phòng chính dùng để sinh hoạt, ngủ và nấu ăn, cùng với phòng tắm riêng. Wikipedia ghi diện tích thường gặp là từ 20 đến 40 m² ở Úc và Áo. Tại Việt Nam, tiêu chuẩn quốc gia cho nhà chung cư quy định diện tích sử dụng tối thiểu là 25 m² cho mỗi căn hộ. Ngày 9 tháng 12 năm 2026, Chỉ số Giá thuê eno.vn ghi nhận giá thuê trung vị của studio ở TP.HCM chưa đến một nửa giá trung vị của căn hộ một phòng ngủ.",
+  "keyPoints": [
+    "Một **căn hộ studio** có một phòng chính để sinh hoạt, ngủ và nấu ăn. Phòng tắm tách riêng. Nếu phòng tắm dùng chung, tên tiếng Anh là **bedsit**.",
+    "\"Studio flat\" là tên tiếng Anh (Anh) của cùng loại hình này. Ở Mỹ, nó còn được gọi là **efficiency apartment**, còn ở Canada là **bachelor apartment**.",
+    "Tiêu chuẩn nhà chung cư của Việt Nam, QCVN 04:2021/BXD, yêu cầu diện tích sử dụng tối thiểu 25 m², một phòng và một phòng tắm cho mỗi căn hộ, theo [tóm tắt của ACC Group](https://accgroup.vn/quy-chuan-ky-thuat-quoc-gia-qcvn-042021-bxd-ve-nha-chung-cu).",
+    "Ngày 9 tháng 12 năm 2026, [Chỉ số Giá thuê eno.vn](/hcmc-rent-index) ghi nhận giá thuê rao trung vị của một studio ở TP.HCM là {{vnd:4500000}} mỗi tháng. Căn hộ một phòng ngủ có giá trung vị là {{vnd:10300000}}.",
+    "Ngày 9 tháng 12 năm 2026, giá trung vị studio theo quận dao động từ {{vnd:2700000}} ở Bình Tân đến {{vnd:6400000}} ở Phú Nhuận. Đây là giá rao, không phải giá thuê đã ký."
+  ],
+  "sections": [
+    {
+      "id": "what-is-a-studio-apartment",
+      "title": "Căn hộ studio là gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Căn hộ studio là một nơi ở nhỏ, khép kín, có một phòng chính. Phòng đó vừa là phòng khách, vừa là phòng ngủ và bếp. Phòng tắm là phòng riêng biệt. [Wikipedia](https://en.wikipedia.org/wiki/Studio_apartment) mô tả studio là nơi ở mà các chức năng thông thường của nhiều phòng, thường là phòng khách, phòng ngủ và bếp, được gộp vào một phòng, còn phòng tắm thường tách riêng."
+        },
+        {
+          "type": "p",
+          "text": "[Dictionary.com](https://www.dictionary.com/browse/studio-apartment) định nghĩa đây là \"căn hộ gồm một phòng chính, một bếp hoặc bếp nhỏ, và một phòng tắm.\" Ở nhiều studio, bếp chỉ là quầy có bếp nấu và bồn rửa dọc một bức tường của phòng chính, không phải phòng riêng."
+        },
+        {
+          "type": "p",
+          "text": "Ở Việt Nam, tin đăng ghi là **studio** hoặc **căn hộ studio**. Chủ nhà thường liệt kê studio thành một loại riêng, bên cạnh căn hộ một phòng ngủ và hai phòng ngủ. [Chỉ số Giá thuê eno.vn](/hcmc-rent-index) tính một căn là studio nếu được đăng là Studio, hoặc là Duplex có một phòng ngủ, hoặc nếu số phòng ngủ ghi là \"Studio\"."
+        },
+        {
+          "type": "h3",
+          "text": "Studio khác gì với flat?"
+        },
+        {
+          "type": "p",
+          "text": "Flat là từ tiếng Anh (Anh) chỉ căn hộ, nên studio flat là một loại flat. Theo [Wikipedia](https://en.wikipedia.org/wiki/Studio_apartment), đây là tên tiếng Anh (Anh) của căn hộ studio. Nói chung, một flat có thể có số phòng bất kỳ. Studio chỉ có một phòng chính."
+        },
+        {
+          "type": "h3",
+          "text": "Efficiency apartment nghĩa là gì?"
+        },
+        {
+          "type": "p",
+          "text": "Trong tiếng Anh (Mỹ), efficiency apartment là căn hộ studio. [Wiktionary](https://en.wiktionary.org/wiki/efficiency_apartment) đánh dấu thuật ngữ này là cách dùng ở Mỹ và cho nghĩa là \"bachelor apartment\". [Wikipedia](https://en.wikipedia.org/wiki/Studio_apartment) cho biết \"bachelor apartment\" là thuật ngữ phổ biến ở Canada."
+        }
+      ]
+    },
+    {
+      "id": "studio-vs-other-homes",
+      "title": "Studio, bedsit, efficiency hay căn một phòng ngủ: khác nhau thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Điều tạo nên khác biệt giữa các loại nhà này là số phòng và việc phòng tắm có riêng hay không. Hai yếu tố quyết định bạn đang thuê loại nào: giường có nằm chung phòng với bếp không, và bạn có dùng chung phòng tắm không."
+        },
+        {
+          "type": "table",
+          "caption": "Tên gọi các loại nhà nhỏ và ý nghĩa của từng loại. Nguồn: [Wikipedia](https://en.wikipedia.org/wiki/Studio_apartment), [Dictionary.com](https://www.dictionary.com/browse/studio-apartment), [Wiktionary](https://en.wiktionary.org/wiki/efficiency_apartment).",
+          "headers": [
+            "Tên gọi",
+            "Được dùng ở",
+            "Số phòng",
+            "Có phòng tắm riêng?"
+          ],
+          "rows": [
+            [
+              "Căn hộ studio",
+              "Quốc tế, Mỹ",
+              "Một phòng chính để sinh hoạt, ngủ và nấu ăn",
+              "Có, thường là vậy"
+            ],
+            [
+              "Studio flat",
+              "Anh",
+              "Giống căn hộ studio",
+              "Có"
+            ],
+            [
+              "Bedsit",
+              "Anh",
+              "Một phòng, thường có chỗ nấu ăn",
+              "Không, dùng chung"
+            ],
+            [
+              "Efficiency apartment",
+              "Mỹ",
+              "Giống căn hộ studio",
+              "Có"
+            ],
+            [
+              "Bachelor apartment",
+              "Canada",
+              "Giống căn hộ studio",
+              "Có"
+            ],
+            [
+              "Căn hộ một phòng ngủ",
+              "Ở mọi nơi",
+              "Một phòng ngủ riêng cùng khu sinh hoạt",
+              "Có"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tin đăng tiếng Việt ghi **duplex** thường là một căn studio có gác lửng để ngủ. eno.vn Rent Index tính căn duplex một phòng ngủ là studio. Hãy xem sơ đồ mặt bằng hoặc yêu cầu ảnh của từng tầng, vì một \"duplex\" có thể là một căn nhà lớn, cũng có thể chỉ là một phòng nhỏ có giường gác."
+        }
+      ]
+    },
+    {
+      "id": "why-called-studio",
+      "title": "Vì sao gọi là căn hộ studio?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tên gọi này bắt nguồn từ loại nhà một phòng kiểu cũ. [Dictionary.com](https://www.dictionary.com/browse/studio-apartment) ghi nhận nghĩa cũ của studio apartment: \"căn hộ một phòng có trần cao và cửa sổ lớn\", kiểu phòng nhiều ánh sáng mà họa sĩ hay nhiếp ảnh gia gọi là studio."
+        },
+        {
+          "type": "p",
+          "text": "Ngày nay, từ này chỉ có nghĩa là nhà có một phòng chính. Một studio ở TP.HCM có thể có trần thông thường và một cửa sổ. Đừng kỳ vọng có thêm ánh sáng hay chiều cao vì cái tên."
+        }
+      ]
+    },
+    {
+      "id": "how-big-is-a-studio",
+      "title": "Căn hộ studio rộng bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ở hầu hết các nước, studio rộng khoảng 20 đến 50 m², nhưng diện tích phụ thuộc vào quốc gia và tòa nhà. [Wikipedia](https://en.wikipedia.org/wiki/Studio_apartment) đưa ra các khoảng phổ biến sau:"
+        },
+        {
+          "type": "table",
+          "caption": "Diện tích studio phổ biến theo quốc gia, theo [Wikipedia](https://en.wikipedia.org/wiki/Studio_apartment), đọc ngày 9 tháng 12 năm 2026.",
+          "headers": [
+            "Quốc gia",
+            "Diện tích studio phổ biến"
+          ],
+          "rows": [
+            [
+              "Úc",
+              "20–40 m²"
+            ],
+            [
+              "Áo",
+              "20–40 m²"
+            ],
+            [
+              "Thụy Điển",
+              "Khoảng 20–50 m², có toilet và vòi sen"
+            ],
+            [
+              "Thổ Nhĩ Kỳ",
+              "30–50 m²"
+            ],
+            [
+              "Ấn Độ (căn 1RK)",
+              "19–42 m²"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Việt Nam có quy định diện tích tối thiểu cho căn hộ không?"
+        },
+        {
+          "type": "p",
+          "text": "Có. Tiêu chuẩn kỹ thuật quốc gia cho nhà chung cư của Việt Nam, QCVN 04:2021/BXD, quy định mức tối thiểu. Theo tiêu chuẩn này, căn hộ trong nhà chung cư phải có ít nhất một phòng khách và một phòng tắm, cùng diện tích sử dụng tối thiểu 25 m² có ánh sáng tự nhiên, theo [tóm tắt quy định của ACC Group](https://accgroup.vn/quy-chuan-ky-thuat-quoc-gia-qcvn-042021-bxd-ve-nha-chung-cu). Tiêu chuẩn này đi kèm Thông tư 03/2021/TT-BXD, có hiệu lực từ ngày 5 tháng 7 năm 2021."
+        },
+        {
+          "type": "p",
+          "text": "Tiêu chuẩn áp dụng cho căn hộ trong nhà chung cư. Một \"studio\" trong ngôi nhà được cải tạo hoặc tòa nhà phòng cho thuê có thể nhỏ hơn. Hãy hỏi đó là loại tòa nhà nào, và đối chiếu diện tích sàn ghi trong hợp đồng thuê với căn phòng bạn đã xem."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Đo lường những gì bạn đang trả tiền",
+          "text": "Tin đăng đôi khi ghi diện tích sàn bao gồm ban công hoặc gác lửng. Hãy hỏi diện tích sử dụng thực tế và chiều cao trần dưới gác, rồi so sánh giá thuê trên mỗi mét vuông, không so theo từng tin đăng."
+        }
+      ]
+    },
+    {
+      "id": "average-studio-apartment-cost",
+      "title": "Chi phí trung bình của căn hộ studio ở TP.HCM là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 9 tháng 12 năm 2026, [Chỉ số Giá thuê eno.vn](/hcmc-rent-index) ghi nhận giá thuê rao trung vị của studio ở TP.HCM là {{vnd:4500000}} mỗi tháng. Cùng ngày, giá trung vị của căn một phòng ngủ là {{vnd:10300000}} mỗi tháng. Cả hai đều là giá rao từ tin đăng, không phải giá thuê mà người ta thực sự đã ký."
+        },
+        {
+          "type": "p",
+          "text": "Chỉ số Giá thuê đưa ra giá thuê rao trung vị cho các nhà được đăng trên eno.vn, theo quận và loại nhà, và được cập nhật thường xuyên. Bản chụp ngày 9 tháng 12 năm 2026 dựa trên tin đăng từ GoPlus, Housing Saigon, JHouse và Saigon Cribs, tất cả là đối tác chính thức của eno.vn, và trên các tin do thành viên eno.vn đăng. Studio có nhóm giá riêng từ ngày 21 tháng 10 năm 2026, nên số liệu căn một phòng ngủ trước đó không thể so sánh với hiện nay."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê rao trung vị mỗi tháng theo quận, studio và một phòng ngủ, từ [Chỉ số Giá thuê eno.vn](/hcmc-rent-index) bản chụp ngày 9 tháng 12 năm 2026. Dấu gạch ngang nghĩa là có ít hơn 10 tin đăng.",
+          "headers": [
+            "Quận (tên cũ)",
+            "Studio",
+            "Một phòng ngủ"
+          ],
+          "rows": [
+            [
+              "Quận 1",
+              "{{vnd:5800000}}",
+              "{{vnd:23000000}}"
+            ],
+            [
+              "Quận 3",
+              "{{vnd:6000000}}",
+              "{{vnd:9700000}}"
+            ],
+            [
+              "Quận 5",
+              "{{vnd:5200000}}",
+              "{{vnd:9800000}}"
+            ],
+            [
+              "Quận 7 (Phú Mỹ Hưng)",
+              "{{vnd:5700000}}",
+              "—"
+            ],
+            [
+              "Quận 10",
+              "{{vnd:6000000}}",
+              "{{vnd:8900000}}"
+            ],
+            [
+              "Bình Thạnh",
+              "{{vnd:5500000}}",
+              "{{vnd:10000000}}"
+            ],
+            [
+              "Phú Nhuận",
+              "{{vnd:6400000}}",
+              "{{vnd:7500000}}"
+            ],
+            [
+              "Tân Bình",
+              "{{vnd:4900000}}",
+              "{{vnd:6800000}}"
+            ],
+            [
+              "Gò Vấp",
+              "{{vnd:4200000}}",
+              "{{vnd:5800000}}"
+            ],
+            [
+              "TP. Thủ Đức",
+              "{{vnd:4300000}}",
+              "{{vnd:24400000}}"
+            ],
+            [
+              "Quận 12",
+              "{{vnd:3800000}}",
+              "—"
+            ],
+            [
+              "Bình Tân",
+              "{{vnd:2700000}}",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trong các quận của bảng này, Phú Nhuận có giá trung vị studio cao nhất và Bình Tân thấp nhất vào ngày 9 tháng 12 năm 2026, theo Chỉ số Giá thuê eno.vn. Từ tháng 7 năm 2025, địa chỉ chính thức dùng tên phường mới thay cho quận. Tin đăng và chỉ số vẫn dùng tên quận cũ như hiển thị ở đây."
+        },
+        {
+          "type": "h3",
+          "text": "Vậy căn có một phòng ngủ thì giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Ngày 9 tháng 12 năm 2026, giá trung vị căn một phòng ngủ ở TP.HCM cao hơn gấp đôi studio, theo Chỉ số Giá thuê eno.vn. Chênh lệch phụ thuộc nhiều vào khu vực. Ở Tân Bình và Phú Nhuận, giá trung vị căn một phòng ngủ gần bằng studio. Ở Quận 1 và TP. Thủ Đức, nó cao gấp vài lần. Với nhà lớn hơn và nhiều quận hơn, xem [giá thuê theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan) và [chỉ số đầy đủ](/hcmc-rent-index)."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "text": "Tiền thuê không phải là chi phí duy nhất. Tiền điện, nước, internet, phí dịch vụ và tiền cọc khác nhau tùy từng chủ nhà. Trước khi ký, hãy hỏi những khoản nào đã bao gồm. Tiền cọc được đề cập trong [hướng dẫn tiền cọc thuê nhà](/rental-deposit-vietnam) và bậc giá điện trong [giá điện sinh hoạt cho người thuê](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue)."
+        }
+      ]
+    },
+    {
+      "id": "disadvantages-of-a-studio",
+      "title": "Sống trong căn hộ studio có những nhược điểm gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nhược điểm chính là mọi thứ diễn ra trong một phòng. Bạn ngủ ở chỗ nấu ăn, ăn uống và làm việc, và không có chỗ nào để đóng cửa ngăn phần còn lại của nhà. Lợi thế chính là chi phí: ngày 9 tháng 12 năm 2026, giá trung vị studio ở TP.HCM chưa đến một nửa giá trung vị căn một phòng ngủ, theo [Chỉ số Giá thuê eno.vn](/hcmc-rent-index)."
+        },
+        {
+          "type": "table",
+          "caption": "Những đánh đổi của studio so với căn hộ một phòng ngủ.",
+          "headers": [
+            "Tiêu chí",
+            "Studio",
+            "Một phòng ngủ"
+          ],
+          "rows": [
+            [
+              "Tiền thuê",
+              "Thấp hơn",
+              "Cao hơn"
+            ],
+            [
+              "Mùi nấu ăn và nhiệt",
+              "Lan tới giường và quần áo",
+              "Ở lại khu sinh hoạt"
+            ],
+            [
+              "Làm việc tại nhà",
+              "Bàn làm việc chung phòng ngủ",
+              "Có thể tách khỏi giường"
+            ],
+            [
+              "Khách hoặc bạn đời",
+              "Không có không gian riêng",
+              "Có cửa giữa các phòng"
+            ],
+            [
+              "Lưu trữ",
+              "Ít",
+              "Nhiều hơn"
+            ],
+            [
+              "Dọn dẹp và làm mát",
+              "Một phòng để dọn và làm mát",
+              "Nhiều không gian hơn để chăm sóc"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Studio hợp với một người hay đi vắng phần lớn thời gian trong ngày và muốn tiền thuê thấp, ít phải chăm sóc. Căn một phòng ngủ hợp với cặp đôi, người làm việc tại nhà, hoặc người soạn bài hay gọi điện tại nhà vào buổi tối. Để chọn khu vực, xem [nên sống ở đâu tại TP.HCM khi làm giáo viên](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher)."
+        },
+        {
+          "type": "h3",
+          "text": "Studio có khác với căn hộ dịch vụ không?"
+        },
+        {
+          "type": "p",
+          "text": "Có. Studio mô tả cách bố trí của nhà, còn dịch vụ mô tả những gì tiền thuê bao gồm, như dọn dẹp và hóa đơn. Một nhà có thể vừa là studio vừa là căn hộ dịch vụ. Sự khác biệt được giải thích trong [căn hộ dịch vụ hay căn hộ thường](/huong-dan/can-ho-dich-vu-hay-can-ho-thuong-tphcm)."
+        }
+      ]
+    },
+    {
+      "id": "apartments-near-me",
+      "title": "Tìm căn hộ studio gần tôi ở Sài Gòn hoặc Đà Nẵng ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ở TP.HCM, hãy bắt đầu từ danh sách cho thuê và thu hẹp theo quận và loại nhà. [Nhà cho thuê trên eno.vn](/c/rentals) có cả studio. Để hỏi nhà còn trống không, nhắn cho chủ nhà, môi giới hoặc đối tác qua chat của eno.vn. Nút trên tin đăng được liên kết sẽ mở bài đăng gốc trên trang nguồn."
+        },
+        {
+          "type": "p",
+          "text": "Với Đà Nẵng, Chỉ số Giá thuê eno.vn chỉ bao phủ TP.HCM, và hướng dẫn này chưa có số liệu Đà Nẵng nào được kiểm tra hôm nay. Giá thuê ở Đà Nẵng phụ thuộc vào việc nhà gần biển và trung tâm đến đâu. Về các đơn vị và khu vực, xem [nhà ở tại ba thành phố lớn của Việt Nam](/huong-dan/nha-o-cho-nguoi-nuoc-ngoai-tai-viet-nam) và [nhà cho thuê ở Đà Nẵng của Central Vietnam Realty](/huong-dan/thue-can-ho-da-nang-cvr-gia-thue-dieu-kien)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đặt ngân sách",
+              "text": "So với giá trung vị studio của quận bạn chọn trong bảng trên, rồi cộng thêm hóa đơn và tiền cọc."
+            },
+            {
+              "title": "Lọc theo loại nhà và diện tích",
+              "text": "Tìm tin đăng studio và duplex ở hai hoặc ba quận gần nơi làm việc. [Hướng dẫn giá thuê theo quận](/huong-dan/cho-thue-can-ho-tphcm) giúp bạn chọn."
+            },
+            {
+              "title": "Hỏi đúng câu hỏi",
+              "text": "Hỏi về diện tích sử dụng, phòng tắm có riêng không, đó là loại tòa nhà nào và những hóa đơn nào đã bao gồm."
+            },
+            {
+              "title": "Xem nhà trước khi trả tiền",
+              "text": "Xem nhà trực tiếp, rồi đọc hợp đồng thuê. Các bước được nêu trong [thuê căn hộ ở Việt Nam dành cho người nước ngoài](/renting-an-apartment-vietnam-foreigner)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Hướng dẫn này không đề cập những gì",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Giá thuê studio ở Hà Nội: xem [căn hộ cho thuê ở Hà Nội](/huong-dan/thue-can-ho-o-ha-noi).",
+            "Hợp đồng thuê, khai báo nơi ở của chủ nhà và hóa đơn: xem [thuê căn hộ ở Việt Nam dành cho người nước ngoài](/renting-an-apartment-vietnam-foreigner).",
+            "Trang trí nhà nhỏ: xem [trang trí nhà ở Việt Nam](/furnishing-a-home-in-vietnam).",
+            "Một tòa nhà cụ thể có đạt tiêu chuẩn QCVN 04:2021/BXD hay không: chỉ chủ đầu tư của tòa nhà hoặc cơ quan xây dựng địa phương mới xác nhận được."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Căn hộ studio là gì?",
+      "a": "Căn hộ studio là nơi ở khép kín, trong đó một phòng chính dùng để sinh hoạt, ngủ và nấu ăn, cùng với phòng tắm riêng tách biệt. Dictionary.com định nghĩa đây là căn hộ có một phòng chính, một bếp hoặc bếp nhỏ, và một phòng tắm. Ở Anh được gọi là studio flat, ở Mỹ là efficiency apartment, và ở Canada là bachelor apartment."
+    },
+    {
+      "q": "Chi phí trung bình của căn hộ studio ở TP.HCM là bao nhiêu?",
+      "a": "Ngày 9 tháng 12 năm 2026, Chỉ số Giá thuê eno.vn ghi nhận giá thuê rao trung vị của studio ở TP.HCM chưa đến một nửa giá trung vị căn một phòng ngủ. Trong số các quận có đủ tin đăng, Bình Tân có giá trung vị studio thấp nhất và Phú Nhuận cao nhất. Số liệu theo quận nằm trong bảng chi phí ở trên. Đây là giá rao, không phải giá thuê đã ký, và hóa đơn còn tính thêm."
+    },
+    {
+      "q": "Studio khác gì với flat?",
+      "a": "Flat là từ tiếng Anh (Anh) chỉ mọi loại căn hộ, còn studio flat là một loại flat. Studio flat có một phòng chính để sinh hoạt, ngủ và nấu ăn, cùng phòng tắm riêng. Các flat khác có phòng ngủ tách riêng. Nếu một nhà một phòng dùng chung phòng tắm với người thuê khác, tên tiếng Anh (Anh) của nó là bedsit, không phải studio flat."
+    },
+    {
+      "q": "Efficiency apartment nghĩa là gì?",
+      "a": "Efficiency apartment là tên tiếng Anh (Mỹ) của căn hộ studio: một nhà có một phòng chính để sinh hoạt, ngủ và nấu ăn, một bếp nhỏ và phòng tắm riêng. Wiktionary đánh dấu thuật ngữ này là cách dùng ở Mỹ và cho nghĩa là bachelor apartment. Bachelor apartment là tên thường gặp ở Canada. Ở Việt Nam, tin đăng chỉ ghi studio hoặc căn hộ studio."
+    },
+    {
+      "q": "Căn hộ studio ở Việt Nam rộng bao nhiêu?",
+      "a": "Tiêu chuẩn quốc gia cho nhà chung cư của Việt Nam, QCVN 04:2021/BXD, quy định diện tích sử dụng tối thiểu 25 m² cho mỗi căn hộ. Mỗi căn cũng phải có ít nhất một phòng khách và một phòng tắm. Tiêu chuẩn áp dụng cho căn hộ trong nhà chung cư. Studio trong nhà được cải tạo hoặc tòa nhà phòng cho thuê có thể nhỏ hơn, nên hãy kiểm tra diện tích sử dụng ghi trong hợp đồng thuê."
+    },
+    {
+      "q": "Tôi chuyển đến TP.HCM một mình để dạy học. Căn hộ studio có đủ cho tôi không?",
+      "a": "Căn hộ studio ở TP.HCM hợp với một người hay đi vắng phần lớn thời gian trong ngày và muốn tiền thuê thấp hơn. Ngày 9 tháng 12 năm 2026, Chỉ số Giá thuê eno.vn ghi nhận giá trung vị studio chưa đến một nửa căn một phòng ngủ. Nếu bạn dự định dạy tại nhà, làm việc trực tuyến vào buổi tối, hoặc thường có bạn đời ở lại, căn một phòng ngủ sẽ có cửa ngăn giữa nơi làm việc và nơi ngủ."
+    },
+    {
+      "q": "Tôi đang xem căn hộ ở Đà Nẵng. Giá studio ở đó có giống Sài Gòn không?",
+      "a": "Giá thuê studio ở Đà Nẵng không nằm trong Chỉ số Giá thuê eno.vn, vì chỉ số này chỉ theo dõi TP.HCM. Ở Đà Nẵng, giá thuê phụ thuộc vào việc nhà gần biển và trung tâm đến đâu. Hãy so sánh vài tin đăng hiện có ở khu vực bạn muốn, và hỏi từng chủ nhà những hóa đơn và dịch vụ nào đã bao gồm trong tiền thuê trước khi so giá."
+    },
+    {
+      "q": "Sống trong căn hộ studio có những nhược điểm gì?",
+      "a": "Nhược điểm chính của căn hộ studio là bạn ngủ, nấu ăn, ăn uống và làm việc trong cùng một phòng, và có ít chỗ lưu trữ. Mùi nấu ăn lan tới giường và quần áo, còn khách không có không gian riêng. Lợi thế chính là tiền thuê thấp hơn: ở TP.HCM ngày 9 tháng 12 năm 2026, giá trung vị studio chưa đến một nửa căn một phòng ngủ, theo Chỉ số Giá thuê eno.vn."
+    }
+  ],
+  "sources": [
+    {
+      "title": "HCMC Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Quy chuẩn kỹ thuật quốc gia QCVN 04:2021/BXD về Nhà chung cư",
+      "publisher": "ACC Group",
+      "url": "https://accgroup.vn/quy-chuan-ky-thuat-quoc-gia-qcvn-042021-bxd-ve-nha-chung-cu"
+    },
+    {
+      "title": "Studio apartment definition",
+      "publisher": "Dictionary.com",
+      "url": "https://www.dictionary.com/browse/studio-apartment"
+    },
+    {
+      "title": "Studio apartment",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Studio_apartment"
+    },
+    {
+      "title": "efficiency apartment",
+      "publisher": "Wiktionary",
+      "url": "https://en.wiktionary.org/wiki/efficiency_apartment"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "hanoi-vs-ho-chi-minh-city-for-teachers"
+  ],
+  "lastChecked": "2026-12-09",
+  "images": {
+    "hero": {
+      "id": "75de9d6f8068d64487897752ee9e778c5fc7689bfb8a09250d392a274b5c8778",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hình cắt lớp minh họa một studio với giường, ghế sofa và bếp nhỏ trong cùng một phòng, cùng phòng tắm riêng và ban công.",
+      "caption": "Sinh hoạt, ngủ và nấu ăn đều diễn ra trong phòng chính của căn hộ studio."
+    },
+    "figures": [
+      {
+        "id": "c417714658cc79b644bef9fb57621b4ec1788dee48292c037ff3e43a649e153d",
+        "w": 1448,
+        "h": 1086,
+        "after": "studio-vs-other-homes",
+        "alt": "Hai sơ đồ bố trí căn hộ minh họa so sánh một studio mở với căn hộ có phòng ngủ được ngăn bởi tường.",
+        "caption": "Studio kết hợp không gian sinh hoạt và ngủ; căn một phòng ngủ có phòng ngủ riêng."
+      }
+    ]
+  }
+}

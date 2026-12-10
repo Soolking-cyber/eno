@@ -551,5 +551,24 @@
   "cost-of-living-in-ho-chi-minh-city-for-teachers",
   "social-and-health-insurance-for-foreign-teachers-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "b53aac2a0f133b5a757e8cacd6ebfd0b77baebc99830620d8ea0922fe18f0f03",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher sits at a bank counter with blank documents, a phone and a fingerprint symbol, beneath a bank-to-home arc.",
+   "caption": "Opening a bank account in Vietnam and sending salary home."
+  },
+  "figures": [
+   {
+    "id": "069bdb8857738c6556a1469426a3b292f15f106ace0c94c9fc938594d22c0373",
+    "w": 1448,
+    "h": 1086,
+    "after": "sending-money-home",
+    "alt": "Blank documents, a booklet and coins sit beside arrows linking a bank building to a house.",
+    "caption": "Income documents support sending salary home through a bank."
+   }
+  ]
+ }
 }

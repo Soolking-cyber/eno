@@ -385,5 +385,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "7c6399443b09faa7263450cd91faa54bda070424352a8b2b4025e09d09109780",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai người xem xét một chiếc ghế gỗ cạnh ghế sofa, tủ gỗ và tủ lạnh trên con phố Hà Nội cách điệu.",
+      "caption": "Mua đồ nội thất và đồ gia dụng đã qua sử dụng ở Hà Nội."
+    },
+    "figures": [
+      {
+        "id": "4c6faa7b26be2d30c09a8992e20d76089b4d5024417d488f00987dd729aa23bc",
+        "w": 1448,
+        "h": 1086,
+        "after": "kiem-tra-do-cu-truoc-khi-mua",
+        "alt": "Một người kiểm tra ghế cạnh tủ gỗ và tủ lạnh đang mở, với hình phóng to mối nối và gioăng cửa.",
+        "caption": "Kiểm tra mối nối, bản lề và gioăng cửa thiết bị trước khi mua."
+      }
+    ]
+  }
 }

@@ -549,5 +549,24 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-11-18"
+  "lastChecked": "2026-11-18",
+  "images": {
+    "hero": {
+      "id": "015b98b727740f09a9d17aaa67800625fa60c1e2fbd9b32d9d3336b650b3f012",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một du khách cầm chìa khóa cạnh ô tô, bên cạnh là xe có tài xế và hành khách trên đại lộ rợp cây ở TP.HCM.",
+      "caption": "Các lựa chọn thuê xe tự lái và có tài xế tại TP.HCM."
+    },
+    "figures": [
+      {
+        "id": "5bcca982efc1ef265754def19ac76876bc3e23fbe20174564938eef436f3e0af",
+        "w": 1448,
+        "h": 1086,
+        "after": "tien-coc-va-bao-hiem-khi-thue-xe-tu-lai",
+        "alt": "Ô tô nằm trước hình chiếc khiên, cạnh bàn tay đặt đồng xu vào khay, mũi tên hoàn trả và đồng hồ cát.",
+        "caption": "Tiền đặt cọc, bảo hiểm và thời gian chờ hoàn cọc khi thuê xe."
+      }
+    ]
+  }
 }

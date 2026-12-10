@@ -357,5 +357,24 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "785e22eb38e95769ad92b32e914fa98db2696ffd291001acf0ce8db182f0c366",
+      "w": 1672,
+      "h": 941,
+      "alt": "Các nhân vật không có nét mặt xem đồ nội thất và gia dụng cũ dưới những cảnh trao đổi, giao hàng và định giá túi xách.",
+      "caption": "Các cách bán đồ đã qua sử dụng tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "911c083788947c9581a1f3c2cada6c7fd82d7ee3f1b41f4ea71264f2fd60c968",
+        "w": 1448,
+        "h": 1086,
+        "after": "giao-hang-an-toan",
+        "alt": "Người mua kiểm tra chiếc đèn bàn cũ trong khi người bán đứng chờ cạnh bàn tại một không gian công cộng thoáng đãng.",
+        "caption": "Gặp trực tiếp và kiểm tra món đồ trước khi thanh toán hoặc đặt cọc."
+      }
+    ]
+  }
 }

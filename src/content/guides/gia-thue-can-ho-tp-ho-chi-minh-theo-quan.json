@@ -1,0 +1,560 @@
+{
+  "slug": "gia-thue-can-ho-tp-ho-chi-minh-theo-quan",
+  "title": "Giá thuê căn hộ TP HCM theo quận, tháng 12 năm 2026",
+  "description": "Giá thuê chào bán trung vị của căn hộ studio, 1 và 2 phòng ngủ tại từng quận TP HCM ngày 9 tháng 12 năm 2026, kèm nơi tìm kiếm và điều cần kiểm tra.",
+  "h1": "Thuê căn hộ ở TP HCM theo quận hiện giá bao nhiêu?",
+  "eyebrow": "Thuê nhà ở Saigon",
+  "intro": "Giá thuê căn hộ ở TP HCM phụ thuộc vào quận: vào ngày 9 tháng 12 năm 2026, eno.vn Rent Index cho thấy mức trung vị giá chào thuê căn 2 phòng ngủ ở District 1 và District 2 gấp 3 đến 5 lần ở Go Vap và Tan Binh. Số liệu của từng quận nằm trong bảng bên dưới. Đây là giá chào bán, không phải hợp đồng đã ký. Dữ liệu của Batdongsan.com.vn do Nguoi Quan Sat đưa tin vào tháng 9 năm 2026 cho thấy giá thuê căn hộ tăng 7% trong quý III năm 2026 so với đầu năm.",
+  "keyPoints": [
+    "Vào ngày 9 tháng 12 năm 2026, [eno.vn Rent Index](/hcmc-rent-index) cho thấy giá thuê chào bán trung vị toàn thành phố là {{vnd:4500000}} cho studio, {{vnd:10300000}} cho căn 1 phòng ngủ và {{vnd:23100000}} cho căn 2 phòng ngủ.",
+    "Vào ngày 9 tháng 12 năm 2026, mức trung vị căn 2 phòng ngủ cao nhất thuộc về District 1 ({{vnd:36100000}}) và District 2 ({{vnd:30000000}}). Thấp nhất là Go Vap ({{vnd:7200000}}) và Tan Binh ({{vnd:8500000}}).",
+    "Mức trung vị chung của một quận phụ thuộc vào cơ cấu căn hộ ở đó. Vào ngày 9 tháng 12 năm 2026, mức trung vị chung của District 7 là {{vnd:5700000}} vì phần lớn căn hộ được rao là studio, nhưng mức trung vị căn 2 phòng ngủ là {{vnd:16800000}}.",
+    "Theo [Nguoi Quan Sat](https://nguoiquansat.vn/bat-dong-san-tai-tp-hcm-phan-hoa-manh-chung-cu-giu-gia-biet-thu-giam-9-318552.html), trích Batdongsan.com.vn vào tháng 9 năm 2026, giá thuê căn hộ đã tăng 7% từ đầu năm 2026 đến quý III.",
+    "Các quận không còn tồn tại chính thức từ ngày 1 tháng 7 năm 2025, khi thành phố được chia thành 168 phường, xã và một đặc khu. Tin đăng và chỉ số vẫn dùng tên quận cũ."
+  ],
+  "sections": [
+    {
+      "id": "rent-by-district",
+      "title": "Thuê căn hộ ở mỗi quận TP HCM giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vào ngày 9 tháng 12 năm 2026, [eno.vn Rent Index](/hcmc-rent-index) cho thấy giá thuê chào bán trung vị toàn thành phố là {{vnd:4500000}} cho studio, {{vnd:10300000}} cho căn 1 phòng ngủ, {{vnd:23100000}} cho căn 2 phòng ngủ và {{vnd:54100000}} cho căn từ 3 phòng ngủ trở lên. Cùng ngày, District 1 và District 2 (Thu Duc) có giá thuê cao nhất, còn Binh Tan, District 12 và Go Vap thấp nhất."
+        },
+        {
+          "type": "p",
+          "text": "eno.vn, chợ rao vặt dành cho người nước ngoài và người dân địa phương tại Việt Nam, vận hành eno.vn Rent Index. Chỉ số cho biết giá thuê chào bán trung vị của các căn hộ được đăng trên eno.vn, chia theo quận và loại nhà, và được cập nhật thường xuyên. Bản chụp ngày 9 tháng 12 năm 2026 dựa trên tin đăng từ 4 đối tác chính thức của eno.vn (GoPlus, Housing Saigon, JHouse và Saigon Cribs) và tin do thành viên eno.vn đăng. Số liệu được làm tròn đến {{vnd:100000}} gần nhất."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê chào bán trung vị theo tháng của căn hộ theo quận, ngày 9 tháng 12 năm 2026 (tên quận cũ). \"Quá ít\" nghĩa là dưới 10 tin đăng.",
+          "headers": [
+            "Quận",
+            "Studio",
+            "1 phòng ngủ",
+            "2 phòng ngủ",
+            "Tất cả căn hộ"
+          ],
+          "rows": [
+            [
+              "District 1",
+              "{{vnd:5800000}}",
+              "{{vnd:23000000}}",
+              "{{vnd:36100000}}",
+              "{{vnd:30500000}}"
+            ],
+            [
+              "District 2 (Thu Duc)",
+              "Quá ít",
+              "{{vnd:24900000}}",
+              "{{vnd:30000000}}",
+              "{{vnd:33500000}}"
+            ],
+            [
+              "Thu Duc City (gồm D2 và D9)",
+              "{{vnd:4300000}}",
+              "{{vnd:24400000}}",
+              "{{vnd:28000000}}",
+              "{{vnd:27000000}}"
+            ],
+            [
+              "District 3",
+              "{{vnd:6000000}}",
+              "{{vnd:9700000}}",
+              "Quá ít",
+              "{{vnd:8200000}}"
+            ],
+            [
+              "District 4",
+              "Quá ít",
+              "{{vnd:13900000}}",
+              "{{vnd:23000000}}",
+              "{{vnd:21900000}}"
+            ],
+            [
+              "District 5",
+              "{{vnd:5200000}}",
+              "{{vnd:9800000}}",
+              "Quá ít",
+              "{{vnd:8000000}}"
+            ],
+            [
+              "District 6",
+              "{{vnd:4500000}}",
+              "Quá ít",
+              "Quá ít",
+              "{{vnd:4900000}}"
+            ],
+            [
+              "District 7 (Phu My Hung)",
+              "{{vnd:5700000}}",
+              "Quá ít",
+              "{{vnd:16800000}}",
+              "{{vnd:5700000}}"
+            ],
+            [
+              "District 8",
+              "{{vnd:4600000}}",
+              "Quá ít",
+              "Quá ít",
+              "{{vnd:4600000}}"
+            ],
+            [
+              "District 9 (Thu Duc)",
+              "Quá ít",
+              "Quá ít",
+              "{{vnd:14100000}}",
+              "{{vnd:14100000}}"
+            ],
+            [
+              "District 10",
+              "{{vnd:6000000}}",
+              "{{vnd:8900000}}",
+              "Quá ít",
+              "{{vnd:6500000}}"
+            ],
+            [
+              "District 11",
+              "Quá ít",
+              "Quá ít",
+              "Quá ít",
+              "{{vnd:6000000}}"
+            ],
+            [
+              "District 12",
+              "{{vnd:3800000}}",
+              "Quá ít",
+              "Quá ít",
+              "{{vnd:3900000}}"
+            ],
+            [
+              "Binh Tan",
+              "{{vnd:2700000}}",
+              "Quá ít",
+              "Quá ít",
+              "{{vnd:2700000}}"
+            ],
+            [
+              "Binh Thanh",
+              "{{vnd:5500000}}",
+              "{{vnd:10000000}}",
+              "{{vnd:11200000}}",
+              "{{vnd:5900000}}"
+            ],
+            [
+              "Go Vap",
+              "{{vnd:4200000}}",
+              "{{vnd:5800000}}",
+              "{{vnd:7200000}}",
+              "{{vnd:4400000}}"
+            ],
+            [
+              "Phu Nhuan",
+              "{{vnd:6400000}}",
+              "{{vnd:7500000}}",
+              "{{vnd:9000000}}",
+              "{{vnd:7000000}}"
+            ],
+            [
+              "Tan Binh",
+              "{{vnd:4900000}}",
+              "{{vnd:6800000}}",
+              "{{vnd:8500000}}",
+              "{{vnd:5600000}}"
+            ],
+            [
+              "Tan Phu",
+              "{{vnd:4400000}}",
+              "Quá ít",
+              "Quá ít",
+              "{{vnd:4700000}}"
+            ],
+            [
+              "Nha Be",
+              "{{vnd:5200000}}",
+              "{{vnd:6200000}}",
+              "{{vnd:16300000}}",
+              "{{vnd:6200000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Căn hộ 3 phòng ngủ có giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Căn hộ 3 phòng ngủ chủ yếu được rao ở các quận phía đông và trung tâm. Vào ngày 9 tháng 12 năm 2026, mức trung vị của chỉ số cho căn từ 3 phòng ngủ trở lên là {{vnd:64500000}} ở District 1, {{vnd:59700000}} ở Binh Thanh, {{vnd:56700000}} ở District 2, {{vnd:55000000}} trên toàn Thu Duc City và {{vnd:27500000}} ở District 7. Ở mọi quận khác, số tin đăng quá ít để chỉ số công bố mức trung vị."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao District 7 có vẻ rẻ hơn District 3?"
+        },
+        {
+          "type": "p",
+          "text": "Mức trung vị chung của tất cả căn hộ phụ thuộc vào cơ cấu căn hộ đang có. Vào ngày 9 tháng 12 năm 2026, phần lớn căn hộ District 7 trong chỉ số là studio, nên mức trung vị chung của quận ({{vnd:5700000}}) thấp hơn của District 3 ({{vnd:8200000}}). Tuy vậy, mức trung vị căn 2 phòng ngủ của District 7 hôm đó là {{vnd:16800000}}. Khi so sánh các quận, hãy luôn dùng cột số phòng ngủ bạn cần."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Giá chào thuê, và các con số chỉ so sánh được trong cùng một giai đoạn",
+          "text": "Chỉ số đo giá chào bán, và mức thuê bạn thỏa thuận có thể thấp hơn. eno.vn đã thay đổi nguồn tin đăng vào các ngày 16 tháng 10, 20 tháng 10, 18–25 tháng 11 và 1 tháng 12 năm 2026. Trang chỉ số ghi rằng số liệu trước các thay đổi đó không so sánh được với số liệu sau. Các mức phân loại studio chỉ áp dụng từ ngày 21 tháng 10 năm 2026, nên số liệu căn 1 phòng ngủ trước ngày đó có tính cả một số studio."
+        }
+      ]
+    },
+    {
+      "id": "ho-chi-minh-city-districts",
+      "title": "Các quận của TP HCM là gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Về mặt chính thức, TP HCM không còn quận từ ngày 1 tháng 7 năm 2025. Thành phố hiện chia thành 168 đơn vị cấp phường và xã. Người dân, tin cho thuê và eno.vn Rent Index vẫn dùng tên quận cũ, nên bạn sẽ tiếp tục thấy \"District 1\", \"Binh Thanh\" và \"Thu Duc\" trong địa chỉ và quảng cáo."
+        },
+        {
+          "type": "p",
+          "text": "[Resolution 1685/NQ-UBTVQH15](https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html) của Ủy ban Thường vụ Quốc hội (ngày 16 tháng 6 năm 2025) quy định 168 đơn vị: 113 phường, 54 xã và đặc khu Con Dao. Ví dụ, quận 1 cũ nay chủ yếu thuộc các phường Sai Gon, Ben Thanh, Tan Dinh và Cau Ong Lanh. Theo [Sai Gon Giai Phong](https://www.sggp.org.vn/tphcm-giu-on-dinh-168-phuong-xa-dac-khu-post871289.html), vào ngày 11 tháng 9 năm 2026, Thường trực Thành ủy đã quyết định giữ nguyên 168 đơn vị hiện tại."
+        },
+        {
+          "type": "p",
+          "text": "Với việc thuê nhà, đây là tên quận cũ mà người dân vẫn dùng để tìm kiếm, được nhóm theo khu vực:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Trung tâm:** District 1, District 3, District 4, District 5, District 10, Binh Thanh, Phu Nhuan",
+            "**Đông (Thu Duc City):** District 2 cũ (gồm Thao Dien và Thu Thiem), District 9 và Thu Duc",
+            "**Nam:** District 7 (gồm Phu My Hung), District 8, Nha Be",
+            "**Tây và bắc:** District 6, District 11, Tan Binh, Tan Phu, Binh Tan, Go Vap, District 12",
+            "**Khu vực ngoại thành:** Binh Chanh, Hoc Mon, Cu Chi, Can Gio"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Để xem đầy đủ danh sách tên quận cũ và các phường thay thế, xem [TP HCM có bao nhiêu quận](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau)."
+        }
+      ]
+    },
+    {
+      "id": "districts-by-budget",
+      "title": "Quận nào của Sài Gòn phù hợp với ngân sách nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vào ngày 9 tháng 12 năm 2026, eno.vn Rent Index cho thấy 4 nhóm giá rõ rệt. District 1 và Thu Duc City (gồm District 2) có giá thuê cao nhất. District 4 và các quận nội thành đứng tiếp theo. Phu Nhuan, Tan Binh, Nha Be và Go Vap rẻ hơn nữa. Ở các quận ngoại thành, gần như tất cả căn hộ được rao đều là studio."
+        },
+        {
+          "type": "table",
+          "caption": "Các nhóm giá theo quận, dựa trên mức trung vị của eno.vn Rent Index ngày 9 tháng 12 năm 2026",
+          "headers": [
+            "Nhóm",
+            "Quận",
+            "Trung vị 1 phòng ngủ",
+            "Trung vị studio"
+          ],
+          "rows": [
+            [
+              "Cao nhất",
+              "District 1, District 2, Thu Duc City",
+              "{{vnd:23000000-24900000}}",
+              "{{vnd:4300000-5800000}}"
+            ],
+            [
+              "Trên trung bình",
+              "District 4, Binh Thanh, District 5, District 3, District 10",
+              "{{vnd:8900000-13900000}}",
+              "{{vnd:5200000-6000000}}"
+            ],
+            [
+              "Dưới trung bình",
+              "Phu Nhuan, Tan Binh, Nha Be, Go Vap",
+              "{{vnd:5800000-7500000}}",
+              "{{vnd:4200000-6400000}}"
+            ],
+            [
+              "Chủ yếu là studio",
+              "Binh Tan, District 12, District 6, District 8, Tan Phu",
+              "Quá ít tin đăng",
+              "{{vnd:2700000-4600000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Giá thuê ở District 1 và District 2 cao vì hai quận này có phần lớn các dự án chung cư lớn, đầy đủ nội thất. Go Vap và Tan Binh gần sân bay và trung tâm, và có nhiều tòa nhà nhỏ hơn. Để biết sinh hoạt hằng ngày ở từng khu vực, xem [District 1](/huong-dan/quan-1-tphcm-thue-can-ho), [District 7 và Phu My Hung](/huong-dan/thue-nha-quan-7-phu-my-hung) và [nơi nên sống tại TP HCM với vai trò giáo viên](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher)."
+        }
+      ]
+    },
+    {
+      "id": "rent-trend",
+      "title": "Giá thuê căn hộ ở TP HCM có đang tăng không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có, giá thuê căn hộ đã tăng trong năm 2026. Theo [Nguoi Quan Sat](https://nguoiquansat.vn/bat-dong-san-tai-tp-hcm-phan-hoa-manh-chung-cu-giu-gia-biet-thu-giam-9-318552.html), trích bản cập nhật thị trường tháng 8 năm 2026 của Batdongsan.com.vn, giá thuê căn hộ trong quý III năm 2026 cao hơn 7% so với đầu năm. Trong cùng giai đoạn, giá thuê phòng và căn hộ mini giảm 1%."
+        },
+        {
+          "type": "p",
+          "text": "Giá thuê trong các dự án lớn mang thương hiệu cao hơn nhiều so với mức trung vị của quận. Theo cùng báo cáo, tính đến tháng 8 năm 2026, căn 1 phòng ngủ tại Vinhomes Central Park khoảng {{vnd:17000000}}, căn 2 phòng ngủ khoảng {{vnd:21000000}} và căn 3 phòng ngủ khoảng {{vnd:35000000}}. Tại Vinhomes Golden River Ba Son, căn 1 phòng ngủ khoảng {{vnd:22000000}}, căn 2 phòng ngủ khoảng {{vnd:28000000}} và căn 3 phòng ngủ khoảng {{vnd:45000000}}."
+        },
+        {
+          "type": "p",
+          "text": "Theo [Kien Thuc](https://kienthuc.net.vn/video-thue-can-ho-tphcm-binh-quan-16-trieu-dong-moi-thang-post1651453.html), trong bài viết ngày 8 tháng 12 năm 2026, giá thuê trung bình của căn hộ thương mại trong thành phố ở quý III năm 2026 khoảng {{vnd:16000000}}, còn một studio tại Vinhomes Grand Park được thuê khoảng {{vnd:5000000}}. Bài viết không nêu nguồn số liệu của mình."
+        },
+        {
+          "type": "h3",
+          "text": "Mua căn hộ chung cư ở TP HCM có giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Theo [Nguoi Quan Sat](https://nguoiquansat.vn/gia-chung-cu-tp-hcm-giam-ve-muc-binh-quan-75-trieu-dong-m2-chu-dau-tu-day-manh-uu-dai-329317.html), trích báo cáo của CBRE cho quý III năm 2026, căn hộ mới bán với giá khoảng {{vnd:75000000}} mỗi mét vuông diện tích sử dụng. Căn hộ bán lại có giá khoảng {{vnd:60000000}} mỗi mét vuông. Cả hai mức giá đều thấp hơn quý trước."
+        }
+      ]
+    },
+    {
+      "id": "where-to-look",
+      "title": "Người ta tìm căn hộ ở TP HCM ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hầu hết mọi người dùng một hoặc nhiều trong số này: cổng bất động sản Việt Nam, ứng dụng rao vặt đa năng, môi giới, nền tảng thuê ngắn hạn khi đi xem nhà, hoặc chợ trực tuyến có dữ liệu giá thuê. Bảng dưới đây nêu cùng các thông tin cho từng nơi, lấy từ các trang đọc được ngày 9 tháng 12 năm 2026. Dòng eno.vn là của chính eno.vn."
+        },
+        {
+          "type": "table",
+          "caption": "Cách tìm căn hộ ở TP HCM, theo trang riêng của từng nhà cung cấp đọc được ngày 9 tháng 12 năm 2026",
+          "headers": [
+            "Lựa chọn",
+            "Chi phí với bạn",
+            "Phù hợp nhất cho",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "[Batdongsan.com.vn](https://apps.apple.com/us/app/-/id866492094) (PropertyGuru Viet Nam)",
+              "Ứng dụng miễn phí và có mua trong ứng dụng",
+              "Lọc theo khu vực, dự án, diện tích và giá. Lịch sử giá thuê 5 năm và bản đồ giá gần đó",
+              "Mô tả ứng dụng bằng tiếng Việt, và một người đánh giá đã yêu cầu hỗ trợ tiếng Anh"
+            ],
+            [
+              "[Cho Tot, mục Nha Tot](https://apps.apple.com/us/app/-/id790034666) (Cho Tot Company Limited)",
+              "Ứng dụng miễn phí và có mua trong ứng dụng",
+              "Ứng dụng rao vặt đa năng với mục bất động sản riêng cho thuê nhà",
+              "App Store chỉ liệt kê tiếng Việt là ngôn ngữ duy nhất"
+            ],
+            [
+              "[Housing Saigon](https://housingsaigon.com/) (môi giới)",
+              "Trang chủ không nêu phí nào cho người thuê",
+              "Căn hộ chung cư cao cấp đầy đủ nội thất, chủ yếu ở District 2 và Thu Thiem. Hỗ trợ thương lượng và giấy tờ",
+              "Trang chủ chỉ hiện vài mức giá, gần như tất cả ở District 2"
+            ],
+            [
+              "[Airbnb](https://www.airbnb.com/ho-chi-minh-city-vietnam/stays/apartments)",
+              "Trang căn hộ tại TP HCM không hiện giá hay phí nào",
+              "Chỗ ở đầy đủ nội thất cho vài tuần đầu khi bạn đi xem nhà, chủ yếu ở District 1",
+              "Trang đó không đề cập ưu đãi theo tháng"
+            ],
+            [
+              "eno.vn (trang này): [thuê nhà](/c/rentals) và [Rent Index](/hcmc-rent-index)",
+              "Xem, đăng tin và nhắn tin đều miễn phí. eno.vn không thu hoa hồng, và bạn trả tiền trực tiếp cho chủ nhà hoặc môi giới",
+              "So sánh một tin đăng với mức trung vị của quận đó, rồi nhắn tin cho chủ nhà, môi giới hoặc đối tác",
+              "Không kiểm tra tình trạng còn trống: bạn tự hỏi người đăng tin. Chỉ số dùng giá chào bán và không có mức trung vị ở quận nào có dưới 10 tin đăng"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn đọc được tiếng Việt và muốn khai thác tối đa thị trường địa phương, hãy bắt đầu với cổng hoặc ứng dụng rao vặt Việt Nam. Nếu bạn muốn ai đó thương lượng hợp đồng thuê cao cấp ở District 2, môi giới sẽ phù hợp hơn. Nếu vừa mới đến, thuê ngắn hạn sẽ cho bạn thời gian đi xem nhà trực tiếp. Housing Saigon cũng là đối tác chính thức của eno.vn, nên một số nhà của họ xuất hiện trong mục thuê nhà của eno.vn. Để so sánh chi tiết hơn, xem [các trang web thuê căn hộ ở TP HCM đáng tin cậy](/huong-dan/trang-web-thue-can-ho-tphcm-uy-tin)."
+        }
+      ]
+    },
+    {
+      "id": "check-a-listing",
+      "title": "Làm sao biết giá thuê của một tin đăng có hợp lý không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "So sánh tin đăng với mức trung vị của cùng quận cũ và cùng số phòng ngủ, rồi điều chỉnh theo tòa nhà và những gì tiền thuê bao gồm. Một tin đăng cao hơn nhiều so với mức trung vị không phải lúc nào cũng bị thổi giá, vì các dự án thương hiệu và căn hộ dịch vụ thường có giá cao hơn."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Tìm tên quận cũ",
+              "text": "Địa chỉ sau tháng 7 năm 2025 ghi phường mới. Hãy hỏi chủ nhà tòa nhà thuộc quận cũ nào, vì chỉ số và hầu hết tin đăng dùng tên đó."
+            },
+            {
+              "title": "So sánh cùng loại",
+              "text": "Dùng đúng cột số phòng ngủ trong [Rent Index](/hcmc-rent-index), không dùng số liệu chung cho tất cả căn hộ, và ghi lại ngày của bản chụp."
+            },
+            {
+              "title": "Tính đến tòa nhà",
+              "text": "Các dự án lớn mang thương hiệu có giá cao hơn mức trung vị của quận (xem số liệu Vinhomes ở trên). [Căn hộ dịch vụ](/huong-dan/can-ho-dich-vu-hay-can-ho-thuong-tphcm) bao gồm các dịch vụ mà hợp đồng thuê thông thường không có."
+            },
+            {
+              "title": "Hỏi tiền thuê bao gồm những gì",
+              "text": "Hỏi xem phí quản lý, internet và dọn dẹp có được tính trong giá không, và tiền điện được tính như thế nào."
+            },
+            {
+              "title": "Đưa ra đề nghị",
+              "text": "Giá chào thuê chỉ là điểm xuất phát, nên hãy trả giá thấp hơn giá chào nếu nhà đã được rao một thời gian."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costs-on-top",
+      "title": "Ngoài tiền thuê, bạn còn trả những khoản nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chuẩn bị tiền đặt cọc, tiền thuê tháng đầu trả trước và các hóa đơn hằng tháng. Theo [hướng dẫn thuê nhà cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) của eno.vn, thường đặt cọc bằng 1 tháng tiền thuê. Khoản này trả trực tiếp cho chủ nhà, cộng thêm tiền thuê tháng đầu. Đặt cọc 2 tháng là phổ biến với căn hộ dịch vụ, nhà đầy đủ nội thất có đồ đạc giá trị và hợp đồng dài hơn 1 năm. Hợp đồng thông thường kéo dài 12 tháng."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Tiền điện** được tính theo bậc thang. Hãy yêu cầu trả theo số trên đồng hồ với giá của đơn vị cung cấp, không phải giá do chủ nhà đặt. Xem [các bậc giá điện cho người thuê](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue).",
+            "**Tiền nước** có đồng hồ riêng ở nhiều tòa nhà mới, còn các tòa cũ thường tính ước theo đầu người.",
+            "**Phí quản lý** ở các tòa nhà có ban quản lý được tính theo mét vuông mỗi tháng. Hãy thỏa thuận bằng văn bản ai trả khoản này.",
+            "**Gửi xe** được tính theo từng xe mỗi tháng, và ô tô tốn nhiều hơn xe máy rất nhiều."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Về cách hoàn trả tiền đặt cọc khi kết thúc hợp đồng, xem [tiền đặt cọc thuê nhà ở Việt Nam](/rental-deposit-vietnam). Nếu bạn chuyển vào căn hộ chưa có nội thất, xem [trang trí nhà ở Việt Nam](/furnishing-a-home-in-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Hướng dẫn này không đề cập điều gì",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Giá thuê ở Hà Nội hay Đà Nẵng: xem [thuê căn hộ ở Hà Nội](/huong-dan/thue-can-ho-o-ha-noi) và [nhà ở tại ba thành phố lớn của Việt Nam](/huong-dan/nha-o-cho-nguoi-nuoc-ngoai-tai-viet-nam).",
+            "Giá thuê nhà nguyên căn và phòng đơn: bản chụp ngày 9 tháng 12 năm 2026 có quá ít tin đăng ở hầu hết các quận.",
+            "Giá thuê ở khu vực Binh Duong cũ và Ba Ria-Vung Tau cũ, cũng như Binh Chanh, Hoc Mon, Cu Chi và Can Gio: chỉ số có quá ít tin đăng ở đó để tính mức trung vị.",
+            "Toàn bộ ngân sách hằng tháng ngoài nhà ở của bạn: xem [chi phí sinh hoạt ở TP HCM](/teach-in-vietnam/cost-of-living-in-ho-chi-minh-city-for-teachers)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "TP HCM có bao nhiêu quận?",
+      "a": "TP HCM không còn quận chính thức từ ngày 1 tháng 7 năm 2025. Resolution 1685/NQ-UBTVQH15 chia thành phố thành 168 đơn vị cấp phường và xã: 113 phường, 54 xã và đặc khu Con Dao. Người dân và tin cho thuê vẫn dùng tên cũ, như District 1 đến District 12, Binh Thanh, Go Vap, Phu Nhuan, Tan Binh, Tan Phu, Binh Tan và Thu Duc."
+    },
+    {
+      "q": "Quận nào rẻ nhất để thuê căn hộ ở TP HCM?",
+      "a": "Vào ngày 9 tháng 12 năm 2026, eno.vn Rent Index cho thấy Binh Tan có mức trung vị giá chào thuê chung thấp nhất cho căn hộ ở TP HCM, tiếp theo là District 12. Gần như tất cả căn hộ được rao ở các quận này là studio. Trong các quận có đủ tin đăng 1 phòng ngủ để tính trung vị, Go Vap thấp nhất hôm đó, tiếp theo là Nha Be và Tan Binh. Số liệu nằm trong bảng ở trên."
+    },
+    {
+      "q": "Căn hộ 1 phòng ngủ ở TP HCM giá bao nhiêu?",
+      "a": "Căn hộ 1 phòng ngủ ở TP HCM có mức trung vị giá chào thuê toàn thành phố cao hơn hai lần mức trung vị studio vào ngày 9 tháng 12 năm 2026, theo eno.vn Rent Index. Mức trung vị 1 phòng ngủ hôm đó cao nhất ở District 2, Thu Duc City và District 1, và thấp nhất ở Go Vap và Nha Be. Số liệu cụ thể của từng quận nằm trong bảng ở trên."
+    },
+    {
+      "q": "Người nước ngoài có thể thuê căn hộ ở TP HCM không?",
+      "a": "Có, người nước ngoài có thể thuê căn hộ và nhà ở TP HCM. Hợp đồng thuê là một hợp đồng thông thường giữa người thuê và chủ sở hữu. Người ký phải là chủ sở hữu ghi trên giấy chứng nhận quyền sở hữu hoặc có giấy đồng ý bằng văn bản của chủ sở hữu. Chủ nhà hoặc ban quản lý tòa nhà khai báo người thuê với công an phường trong vòng 12 giờ kể từ khi chuyển vào, nên hãy hỏi ai sẽ làm việc này và giữ một bản sao."
+    },
+    {
+      "q": "Giá thuê căn hộ ở TP HCM có tăng trong năm 2026 không?",
+      "a": "Có, giá thuê căn hộ ở TP HCM đã tăng trong năm 2026. Nguoi Quan Sat, trích bản cập nhật tháng 8 năm 2026 của Batdongsan.com.vn, đưa tin giá thuê căn hộ trong quý III năm 2026 cao hơn 7% so với đầu năm. Trong cùng giai đoạn, giá thuê phòng và căn hộ mini giảm 1%. Các dự án lớn mang thương hiệu như Vinhomes Central Park có giá cao hơn nhiều so với mức trung vị của quận."
+    },
+    {
+      "q": "Tháng sau tôi chuyển đến Sài Gòn, muốn thuê căn 1 phòng ngủ gần trung tâm mà không trả giá District 1. Nên xem những quận nào?",
+      "a": "Để thuê căn 1 phòng ngủ gần trung tâm Sài Gòn mà không phải trả giá District 1, hãy xem Phu Nhuan, Tan Binh, Binh Thanh, District 3 và District 10. Vào ngày 9 tháng 12 năm 2026, eno.vn Rent Index cho thấy mức trung vị 1 phòng ngủ ở cả năm quận này đều thấp hơn nhiều so với District 1. Phu Nhuan và Tan Binh thấp nhất, còn Binh Thanh, District 3 và District 10 ở mức giữa. Hãy so sánh tin đăng với các cột phòng ngủ trong bảng ở trên."
+    },
+    {
+      "q": "Chủ nhà ở District 7 đòi giá căn 2 phòng ngủ cao hơn nhiều so với mức trung vị tôi thấy trên mạng. Có phải tôi đang bị đòi giá quá cao không?",
+      "a": "Căn 2 phòng ngủ ở District 7 có giá cao hơn mức trung vị không nhất thiết là bị thổi giá. Vào ngày 9 tháng 12 năm 2026, mức trung vị căn 2 phòng ngủ của District 7 trong eno.vn Rent Index cao hơn đáng kể so với mức trung vị chung của quận, vì phần lớn căn hộ District 7 được rao là studio. Hãy so sánh tin đăng với số liệu căn 2 phòng ngủ. Sau đó điều chỉnh theo tòa nhà, nội thất và việc phí quản lý có được tính hay không, rồi đưa ra đề nghị thấp hơn giá chào thuê."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ho Chi Minh City Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Nghị quyết 1685/NQ-UBTVQH15 2025 sắp xếp đơn vị hành chính cấp xã TP Hồ Chí Minh",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+    },
+    {
+      "title": "TPHCM giữ ổn định 168 phường, xã, đặc khu",
+      "publisher": "Sài Gòn Giải Phóng",
+      "url": "https://www.sggp.org.vn/tphcm-giu-on-dinh-168-phuong-xa-dac-khu-post871289.html"
+    },
+    {
+      "title": "Bất động sản tại TP. HCM phân hóa mạnh: Chung cư giữ giá, biệt thự giảm 9%",
+      "publisher": "Người Quan Sát",
+      "url": "https://nguoiquansat.vn/bat-dong-san-tai-tp-hcm-phan-hoa-manh-chung-cu-giu-gia-biet-thu-giam-9-318552.html"
+    },
+    {
+      "title": "Giá chung cư TP. HCM giảm về mức bình quân 75 triệu đồng/m2, chủ đầu tư đẩy mạnh ưu đãi",
+      "publisher": "Người Quan Sát",
+      "url": "https://nguoiquansat.vn/gia-chung-cu-tp-hcm-giam-ve-muc-binh-quan-75-trieu-dong-m2-chu-dau-tu-day-manh-uu-dai-329317.html"
+    },
+    {
+      "title": "Thuê căn hộ TP.HCM bình quân 16 triệu đồng mỗi tháng",
+      "publisher": "Kiến Thức",
+      "url": "https://kienthuc.net.vn/video-thue-can-ho-tphcm-binh-quan-16-trieu-dong-moi-thang-post1651453.html"
+    },
+    {
+      "title": "Batdongsan: Mua Bán & Cho Thuê",
+      "publisher": "PropertyGuru Viet Nam (App Store)",
+      "url": "https://apps.apple.com/us/app/-/id866492094"
+    },
+    {
+      "title": "Chợ Tốt: Chuyên mua bán Online",
+      "publisher": "Cho Tot Company Limited (App Store)",
+      "url": "https://apps.apple.com/us/app/-/id790034666"
+    },
+    {
+      "title": "HousingSaigon: Serviced Apartments, Condominiums for rent and for sale",
+      "publisher": "Housing Saigon",
+      "url": "https://housingsaigon.com/"
+    },
+    {
+      "title": "Ho Chi Minh City apartment rentals",
+      "publisher": "Airbnb",
+      "url": "https://www.airbnb.com/ho-chi-minh-city-vietnam/stays/apartments"
+    },
+    {
+      "title": "Homes for rent",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/c/rentals"
+    },
+    {
+      "title": "Renting an apartment in Vietnam as a foreigner",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/renting-an-apartment-vietnam-foreigner"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-09",
+  "images": {
+    "hero": {
+      "id": "11d6f1d6b0797cd3ccebbb906e93e00c575babdebb0b5a4f170df4561e20c9d2",
+      "w": 1672,
+      "h": 941,
+      "alt": "Các tòa chung cư minh họa dọc theo một con sông uốn lượn, với chiếc chìa khóa lớn và những đồng xu trống ở tiền cảnh.",
+      "caption": "Ngân sách thuê căn hộ ở các quận TP HCM."
+    },
+    "figures": [
+      {
+        "id": "5c09ef5e9f7bae47fd157a091b3b552ec169639fe635f7e951c39a45b69edfd8",
+        "w": 1448,
+        "h": 1086,
+        "after": "costs-on-top",
+        "alt": "Một tòa căn hộ và chiếc chìa khóa được bao quanh bởi đồng xu và biểu tượng điện, nước, bãi đỗ xe và bảo trì.",
+        "caption": "Chi phí căn hộ ngoài tiền thuê cần tính trước."
+      }
+    ]
+  }
+}

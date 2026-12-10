@@ -405,5 +405,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-06"
+  "lastChecked": "2026-12-06",
+  "images": {
+    "hero": {
+      "id": "3a624fe164eecb8b39c73c9f8ad49f69e5fd33b2f90bbebcfa0c403f26592a48",
+      "w": 1672,
+      "h": 941,
+      "alt": "A learner faces three illustrated language centers, surrounded by symbols of checks to make before enrolling.",
+      "caption": "Choosing an English language center in Ho Chi Minh City."
+    },
+    "figures": [
+      {
+        "id": "0831d3feae34004b087874e036877c7a5dd2a2b39eb4f16760bb8c069afd6667",
+        "w": 1448,
+        "h": 1086,
+        "after": "class-size-trial-lesson-contract",
+        "alt": "A small classroom sits on an open book beside an eye symbol, hands holding blank paper, and a return arrow.",
+        "caption": "Check class size, trial lessons, and refund terms before paying."
+      }
+    ]
+  }
 }

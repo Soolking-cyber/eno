@@ -1,0 +1,463 @@
+{
+  "slug": "gia-thue-can-ho-phu-nhuan-tphcm",
+  "title": "Giá thuê căn hộ Phu Nhuan: trung vị theo loại (12/2026)",
+  "description": "Giá thuê căn hộ rao ở Phu Nhuan từ Chỉ số Thuê eno.vn ngày 9 tháng 12 năm 2026: trung vị, studio, 1 và 2 phòng ngủ, mỗi m², so với cả thành phố.",
+  "h1": "Giá thuê căn hộ ở Phu Nhuan, Ho Chi Minh City: trung vị, từ studio đến 2 phòng ngủ và mỗi m²",
+  "eyebrow": "Giá thuê theo quận",
+  "intro": "Ngày 9 tháng 12 năm 2026, Chỉ số Thuê eno.vn cho thấy trung vị giá chào thuê căn hộ ở Phu Nhuan cao hơn khoảng 27% so với trung vị của Ho Chi Minh City, dựa trên 197 tin đăng. Studio chiếm 145 tin và đòi giá cao hơn khoảng 42% so với trung vị studio của thành phố. Căn hộ 1 và 2 phòng ngủ ở Phu Nhuan rao thấp hơn trung vị thành phố cho các diện tích đó. Đây đều là giá chào trên tin đăng của eno.vn, không phải hợp đồng đã ký.",
+  "keyPoints": [
+    "Ngày 9 tháng 12 năm 2026, theo [Chỉ số Thuê eno.vn](/hcmc-rent-index), trung vị giá chào thuê căn hộ ở Phu Nhuan là {{vnd:7000000}} mỗi tháng (197 tin), so với {{vnd:5500000}} cho cả thành phố (4.253 tin).",
+    "Ngày 9 tháng 12 năm 2026, trung vị của Phu Nhuan là {{vnd:6400000}} cho studio (145 tin), {{vnd:7500000}} cho 1 phòng ngủ (25 tin) và {{vnd:9000000}} cho 2 phòng ngủ (25 tin), theo [Chỉ số Thuê eno.vn](/hcmc-rent-index).",
+    "Ngày 9 tháng 12 năm 2026, chỉ số không có căn hộ nào ở Phu Nhuan từ 3 phòng ngủ trở lên, nên ở đây không có số liệu cho loại này.",
+    "Ngày 9 tháng 12 năm 2026, trung vị giá chào thuê mỗi m² của căn hộ ở Phu Nhuan là {{vnd:281000}} mỗi tháng, so với {{vnd:250000}} cho thành phố, theo [Chỉ số Thuê eno.vn](/hcmc-rent-index).",
+    "Số liệu ở đây tính đến ngày 9 tháng 12 năm 2026. Để xem trung vị hôm nay, hãy xem [thuê nhà Phu Nhuan](/c/rentals/phu-nhuan), nơi các số này được tính lại mỗi ngày."
+  ],
+  "sections": [
+    {
+      "id": "average-apartment-rent-in-phu-nhuan",
+      "title": "Giá thuê căn hộ trung bình ở Phu Nhuan là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 9 tháng 12 năm 2026, trung vị giá chào thuê căn hộ ở Phu Nhuan là **{{vnd:7000000}} mỗi tháng**, theo [Chỉ số Thuê eno.vn](/hcmc-rent-index). Một nửa giữa của 197 tin đăng có giá chào từ {{vnd:5500000}} đến {{vnd:8200000}} mỗi tháng."
+        },
+        {
+          "type": "p",
+          "text": "Chỉ số Thuê eno.vn do eno.vn vận hành, một sàn rao vặt dành cho người nước ngoài và người bản địa tại Việt Nam. Chỉ số cho biết trung vị giá chào thuê của các căn nhà đăng trên eno.vn, theo quận và theo loại nhà. Trung vị là mức giá ở giữa khi xếp tất cả giá chào theo thứ tự, nên vài căn rất đắt không kéo nó lên như cách chúng kéo giá trung bình."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê căn hộ đang niêm yết ở Phú Nhuận, ảnh chụp từ Chỉ số Giá thuê eno.vn ngày 9 tháng 12 năm 2026: 197 căn (145 căn studio, 25 căn 1 phòng ngủ, 25 căn 2 phòng ngủ). Căn có từ 3 phòng ngủ trở lên: 0 tin đăng, không đưa vào. Số liệu theo m² dùng các tin đăng có ghi diện tích sàn (tổng cộng 196, trong đó 24 căn 2 phòng ngủ).",
+          "headers": [
+            "Loại",
+            "Số tin",
+            "Trung vị mỗi tháng",
+            "Nửa giữa mỗi tháng",
+            "Trung vị mỗi m² mỗi tháng"
+          ],
+          "rows": [
+            [
+              "Tất cả căn hộ",
+              "197",
+              "{{vnd:7000000}}",
+              "{{vnd:5500000-8200000}}",
+              "{{vnd:281000}}"
+            ],
+            [
+              "Studio",
+              "145",
+              "{{vnd:6400000}}",
+              "{{vnd:5000000-7700000}}",
+              "{{vnd:300000}}"
+            ],
+            [
+              "1 phòng ngủ",
+              "25",
+              "{{vnd:7500000}}",
+              "{{vnd:6500000-9200000}}",
+              "{{vnd:250000}}"
+            ],
+            [
+              "2 phòng ngủ",
+              "25",
+              "{{vnd:9000000}}",
+              "{{vnd:8500000-12000000}}",
+              "{{vnd:224000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Căn hộ 1 phòng ngủ ở Phu Nhuan thuê bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Ngày 9 tháng 12 năm 2026, căn hộ 1 phòng ngủ ở Phu Nhuan có trung vị giá chào thuê là {{vnd:7500000}} mỗi tháng, theo [Chỉ số Thuê eno.vn](/hcmc-rent-index). Con số này từ 25 tin, và một nửa trong số đó rao từ {{vnd:6500000}} đến {{vnd:9200000}}. Chỉ số tính studio riêng, nên ở đây 1 phòng ngủ là căn có phòng ngủ tách biệt."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao không có số liệu cho 3 phòng ngủ?"
+        },
+        {
+          "type": "p",
+          "text": "Ngày 9 tháng 12 năm 2026, chỉ số không có căn hộ nào ở Phu Nhuan từ 3 phòng ngủ trở lên. Chỉ số chỉ công bố trung vị khi có ít nhất 10 tin đăng, nên loại nào có ít hơn sẽ hiện dấu gạch ngang và số lượng tin. Trên toàn thành phố cùng ngày, trung vị cho từ 3 phòng ngủ trở lên là {{vnd:54140000}} mỗi tháng từ 271 tin, theo [Chỉ số Thuê eno.vn](/hcmc-rent-index). Phần lớn tin đó ở các quận khác, nên con số này nói lên rất ít về Phu Nhuan."
+        }
+      ]
+    },
+    {
+      "id": "phu-nhuan-vs-city-median",
+      "title": "Giá thuê ở Phu Nhuan có cao hơn mức trung bình thành phố không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Với căn hộ nói chung, có: ngày 9 tháng 12 năm 2026, trung vị giá chào thuê ở Phu Nhuan cao hơn trung vị thành phố khoảng 27%, theo [Chỉ số Thuê eno.vn](/hcmc-rent-index). Xét theo từng loại thì bức tranh khác nhau: studio ở Phu Nhuan rao cao hơn studio của thành phố, còn căn 1 và 2 phòng ngủ ở Phu Nhuan rao thấp hơn."
+        },
+        {
+          "type": "table",
+          "caption": "Phu Nhuan so với Ho Chi Minh City: trung vị giá chào thuê mỗi tháng, ngày 9 tháng 12 năm 2026 (số tin trong ngoặc).",
+          "headers": [
+            "Loại",
+            "Phu Nhuan",
+            "Ho Chi Minh City",
+            "Phu Nhuan so với thành phố"
+          ],
+          "rows": [
+            [
+              "Tất cả căn hộ",
+              "{{vnd:7000000}} (197)",
+              "{{vnd:5500000}} (4,253)",
+              "cao hơn khoảng 27%"
+            ],
+            [
+              "Studio",
+              "{{vnd:6400000}} (145)",
+              "{{vnd:4500000}} (2,864)",
+              "cao hơn khoảng 42%"
+            ],
+            [
+              "1 phòng ngủ",
+              "{{vnd:7500000}} (25)",
+              "{{vnd:10300000}} (487)",
+              "thấp hơn khoảng 27%"
+            ],
+            [
+              "2 phòng ngủ",
+              "{{vnd:9000000}} (25)",
+              "{{vnd:23105000}} (582)",
+              "thấp hơn khoảng 61%"
+            ],
+            [
+              "Mỗi m², tất cả căn hộ",
+              "{{vnd:281000}}",
+              "{{vnd:250000}}",
+              "cao hơn khoảng 12%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Lý do của sự khác biệt là cơ cấu căn hộ. Trung vị 1 và 2 phòng ngủ của thành phố bao gồm District 1, nơi ngày 9 tháng 12 năm 2026 chỉ số ghi căn 2 phòng ngủ ở mức {{vnd:36100000}} mỗi tháng. Phần lớn tin đăng ở Phu Nhuan là studio: 145 trên 197, khoảng 74%. Vì vậy trung vị chung của Phu Nhuan chủ yếu cho biết một studio ở đó giá bao nhiêu."
+        },
+        {
+          "type": "h3",
+          "text": "Phu Nhuan so với các quận lân cận thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Ngày 9 tháng 12 năm 2026, trung vị chung của Phu Nhuan cao hơn Binh Thanh, Tan Binh và Go Vap, và thấp hơn District 3, theo [Chỉ số Thuê eno.vn](/hcmc-rent-index). Bảng dùng tên quận cũ, vì chỉ số vẫn dùng tên đó."
+        },
+        {
+          "type": "table",
+          "caption": "Trung vị giá chào thuê mỗi tháng theo quận, ngày 9 tháng 12 năm 2026 (số tin trong ngoặc). Gạch ngang là dưới 10 tin.",
+          "headers": [
+            "Quận",
+            "Tất cả căn hộ",
+            "Studio",
+            "1 phòng ngủ",
+            "2 phòng ngủ"
+          ],
+          "rows": [
+            [
+              "Phu Nhuan",
+              "{{vnd:7000000}} (197)",
+              "{{vnd:6400000}} (145)",
+              "{{vnd:7500000}} (25)",
+              "{{vnd:9000000}} (25)"
+            ],
+            [
+              "Binh Thanh",
+              "{{vnd:5900000}} (753)",
+              "{{vnd:5500000}} (536)",
+              "{{vnd:10000000}} (121)",
+              "{{vnd:11200000}} (65)"
+            ],
+            [
+              "Tan Binh",
+              "{{vnd:5600000}} (225)",
+              "{{vnd:4900000}} (155)",
+              "{{vnd:6800000}} (42)",
+              "{{vnd:8500000}} (23)"
+            ],
+            [
+              "District 3",
+              "{{vnd:8200000}} (64)",
+              "{{vnd:6000000}} (37)",
+              "{{vnd:9690000}} (15)",
+              "– (7)"
+            ],
+            [
+              "Go Vap",
+              "{{vnd:4400000}} (748)",
+              "{{vnd:4200000}} (663)",
+              "{{vnd:5750000}} (40)",
+              "{{vnd:7200000}} (39)"
+            ],
+            [
+              "District 1",
+              "{{vnd:30470000}} (234)",
+              "{{vnd:5800000}} (47)",
+              "{{vnd:23000000}} (78)",
+              "{{vnd:36100000}} (53)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Với các quận khác đầy đủ, xem [căn hộ cho thuê theo quận](/huong-dan/cho-thue-can-ho-tphcm) và [giá thuê căn hộ District 3](/huong-dan/gia-thue-can-ho-quan-3-tphcm)."
+        }
+      ]
+    },
+    {
+      "id": "rent-per-square-metre",
+      "title": "Một m² căn hộ ở Phu Nhuan có giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 9 tháng 12 năm 2026, trung vị giá chào thuê mỗi m² của căn hộ ở Phu Nhuan là {{vnd:281000}} mỗi tháng, theo [Chỉ số Thuê eno.vn](/hcmc-rent-index). Con số này từ 196 tin có ghi diện tích."
+        },
+        {
+          "type": "p",
+          "text": "Ở Phu Nhuan, căn càng lớn thì mỗi m² càng rẻ. Trung vị giá chào mỗi m² là {{vnd:300000}} với studio, {{vnd:250000}} với căn 1 phòng ngủ và {{vnd:224000}} với căn 2 phòng ngủ. Một studio nhỏ phải nhét bếp và phòng tắm vào ít m² hơn, nên mỗi m² tốn kém hơn."
+        },
+        {
+          "type": "table",
+          "caption": "Trung vị giá chào thuê mỗi m² mỗi tháng, tất cả căn hộ, Chỉ số Thuê eno.vn ngày 9 tháng 12 năm 2026 (số tin có diện tích trong ngoặc).",
+          "headers": [
+            "Khu vực",
+            "Trung vị mỗi m² mỗi tháng"
+          ],
+          "rows": [
+            [
+              "District 1",
+              "{{vnd:451000}} (231)"
+            ],
+            [
+              "District 3",
+              "{{vnd:295000}} (63)"
+            ],
+            [
+              "Phu Nhuan",
+              "{{vnd:281000}} (196)"
+            ],
+            [
+              "Binh Thanh",
+              "{{vnd:280000}} (749)"
+            ],
+            [
+              "Ho Chi Minh City",
+              "{{vnd:250000}} (3,974)"
+            ],
+            [
+              "Tan Binh",
+              "{{vnd:238000}} (162)"
+            ],
+            [
+              "Go Vap",
+              "{{vnd:230000}} (733)"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Dùng giá mỗi m² để đánh giá một tin",
+          "text": "Lấy giá chào thuê chia cho diện tích ghi trong tin, rồi so kết quả với trung vị mỗi m² của cùng loại ở trên. Căn cao hơn trung vị nhiều nên có lý do, chẳng hạn tòa nhà mới hơn, có hồ bơi hoặc đã bao gồm dọn dẹp. Hướng dẫn của chúng tôi về [căn hộ dịch vụ và căn hộ thường](/huong-dan/can-ho-dich-vu-hay-can-ho-thuong-tphcm) giải thích mỗi loại thường bao gồm những gì."
+        }
+      ]
+    },
+    {
+      "id": "how-the-index-works",
+      "title": "Chỉ số Thuê eno.vn hoạt động thế nào",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chỉ số lấy giá chào trên các tin cho thuê đang hoạt động của eno.vn tại Ho Chi Minh City, rồi tính lại trung vị mỗi ngày một lần. Chỉ số đo giá mà chủ nhà và môi giới đòi hỏi, không đo mức người thuê thực sự ký. [Trang chỉ số](/hcmc-rent-index) lưu ý rằng giá thuê thực tế thường thấp hơn sau khi thương lượng."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Giá chào, không phải hợp đồng.** Không có hợp đồng đã ký nào được đưa vào số liệu.",
+            "**Hằng ngày.** Trung vị được tính lại mỗi ngày một lần, nên số liệu trên trang này chỉ đúng đến ngày 9 tháng 12 năm 2026.",
+            "**Ít nhất 10 tin.** Loại nào có dưới 10 tin sẽ hiện dấu gạch ngang và số lượng, đó là lý do Phu Nhuan không có số liệu 3 phòng ngủ ở đây.",
+            "**Nửa giữa.** Khoảng trong bảng chạy từ phân vị thứ 25 đến phân vị thứ 75: một nửa tất cả giá chào nằm trong khoảng đó.",
+            "**Những gì bị loại.** Văn phòng, cho thuê xe và thuê theo đêm bị loại, và giá theo tháng phải nằm giữa {{vnd:1000000}} và {{vnd:500000000}} mới được tính.",
+            "**Tin lấy từ đâu.** Ngày 9 tháng 12 năm 2026, trang chỉ số ghi các tin đối tác từ GoPlus, Housing Saigon, JHouse và Saigon Cribs, cùng các tin do thành viên đăng. Các nguồn này từng thay đổi trước đây và có thể đổi tiếp; [trang chỉ số](/hcmc-rent-index) nêu rõ nguồn của từng bản chụp."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Số liệu cũ không so sánh được",
+          "text": "Bản chụp ngày 9 tháng 12 năm 2026 được tạo theo quy tắc phiên bản 5 của chỉ số. [Trang chỉ số](/hcmc-rent-index) cho biết số liệu của nó không so sánh được với các bản chụp theo quy tắc cũ hơn, hoặc với các bản chụp trước đợt thay đổi nguồn tháng 10 và tháng 11 năm 2026. Số lượng tin cũng thay đổi từng ngày."
+        },
+        {
+          "type": "p",
+          "text": "Toàn bộ dữ liệu của chỉ số cũng được công bố dưới dạng tệp CSV, mỗi dòng là một quận và một loại. [Trang chỉ số](/hcmc-rent-index) hiển thị mọi quận cạnh nhau."
+        }
+      ]
+    },
+    {
+      "id": "wards-in-phu-nhuan",
+      "title": "Hiện nay Phu Nhuan gồm những phường nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Từ ngày 1 tháng 7 năm 2025, Phu Nhuan không còn là quận hành chính: khu vực này được chia thành ba phường là Phu Nhuan, Duc Nhuan và Cau Kieu. Tin đăng và Chỉ số Thuê vẫn dùng tên \"Phu Nhuan District\", nhưng hợp đồng thuê hoặc giấy tờ của chủ nhà có thể ghi tên phường mới."
+        },
+        {
+          "type": "table",
+          "caption": "Các phường mới thay thế quận Phu Nhuan cũ, theo [Resolution 1685/NQ-UBTVQH15](https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html) ngày 16 tháng 6 năm 2025.",
+          "headers": [
+            "Phường mới",
+            "Hình thành từ các phường cũ của Phu Nhuan"
+          ],
+          "rows": [
+            [
+              "Duc Nhuan",
+              "Phường 4, 5 và 9"
+            ],
+            [
+              "Cau Kieu",
+              "Phường 1, 2 và 7, cùng một phần Phường 15"
+            ],
+            [
+              "Phu Nhuan",
+              "Phường 8, 10, 11 và 13, cùng phần còn lại của Phường 15"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Theo [Wikipedia](https://en.wikipedia.org/wiki/Ph%C3%BA_Nhu%E1%BA%ADn_district), quận cũ có diện tích khoảng 4,86 km² và nằm trên tuyến từ trung tâm thành phố ra sân bay. Nếu tin đăng ghi số phường cũ, bảng sẽ cho biết hiện nay phường đó thuộc phường mới nào."
+        }
+      ]
+    },
+    {
+      "id": "find-apartments-for-rent-in-phu-nhuan",
+      "title": "Tìm căn hộ cho thuê ở Phu Nhuan với số liệu hôm nay ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Để xem số liệu hôm nay và các tin đằng sau, hãy dùng [thuê nhà Phu Nhuan trên eno.vn](/c/rentals/phu-nhuan). Trang này hiển thị cùng các trung vị studio, 1 phòng ngủ và 2 phòng ngủ như chỉ số, được tính lại mỗi ngày, phía trên các căn hộ Phu Nhuan đang rao."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Kiểm tra trung vị hôm nay",
+              "text": "Mở [thuê nhà Phu Nhuan](/c/rentals/phu-nhuan) và ghi lại trung vị của loại bạn cần. Số liệu trên trang này tính đến ngày 9 tháng 12 năm 2026 và có thể đã thay đổi."
+            },
+            {
+              "title": "Xem các quận khác",
+              "text": "\"Gần nhà\" tùy vào nơi bạn làm việc hoặc học tập. Xem [tất cả tin cho thuê ở Ho Chi Minh City](/c/rentals) và so sánh các quận trên [Chỉ số Thuê](/hcmc-rent-index). District 2 có dòng riêng trong chỉ số."
+            },
+            {
+              "title": "Hỏi người đăng tin",
+              "text": "Để hỏi nhà còn trống không, hãy nhắn cho chủ nhà, môi giới hoặc đối tác qua chat của eno.vn. Nút của tin liên kết sẽ mở bài đăng gốc trên trang nguồn."
+            },
+            {
+              "title": "Trước khi trả bất cứ khoản nào",
+              "text": "Đọc hướng dẫn của chúng tôi về [thuê căn hộ với tư cách người nước ngoài](/renting-an-apartment-vietnam-foreigner) và [tiền đặt cọc thuê nhà](/rental-deposit-vietnam) trước khi ký hợp đồng thuê hoặc giao tiền cọc."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các nơi khác để tìm kiếm, xem [trang web thuê căn hộ ở Ho Chi Minh City uy tín](/huong-dan/trang-web-thue-can-ho-tphcm-uy-tin)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Hướng dẫn này không đề cập gì",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Nhà và phòng ở Phu Nhuan.** Ngày 9 tháng 12 năm 2026, chỉ số không có nhà hay phòng nào ở Phu Nhuan nên không đưa ra số liệu. Về nhà nguyên căn, xem [nhà cho thuê ở Việt Nam](/huong-dan/thue-nha-nguyen-can-biet-thu-o-viet-nam).",
+            "**Giá thuê đã ký.** Chỉ số chỉ đo giá chào. Mức chủ nhà chấp nhận sau thương lượng không được công bố ở đâu mà hướng dẫn này có thể kiểm chứng.",
+            "**Hóa đơn và chi phí vận hành.** Tiền điện, nước và phí quản lý được tính thêm ngoài tiền thuê; xem [giá điện sinh hoạt cho người thuê](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue).",
+            "**Chọn quận để sống.** Về việc này, xem [nơi nên ở tại Ho Chi Minh City](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Giá thuê căn hộ trung bình ở Phu Nhuan là bao nhiêu?",
+      "a": "Ngày 9 tháng 12 năm 2026, trung vị giá chào thuê căn hộ ở Phu Nhuan cao hơn trung vị của Ho Chi Minh City khoảng 27%, theo Chỉ số Thuê eno.vn, nơi đã đếm 197 căn hộ Phu Nhuan hôm đó. Trung vị là mức giá chào ở giữa trên các tin đang hoạt động của eno.vn, không phải giá thuê đã ký. Số liệu chính xác, nửa giữa và giá mỗi m² nằm trong các bảng của trang này."
+    },
+    {
+      "q": "Căn hộ 1 phòng ngủ ở Phu Nhuan giá bao nhiêu?",
+      "a": "Căn hộ 1 phòng ngủ ở Phu Nhuan có trung vị giá chào thuê thấp hơn khoảng 27% so với trung vị 1 phòng ngủ toàn thành phố vào ngày 9 tháng 12 năm 2026, theo Chỉ số Thuê eno.vn, từ 25 tin. Trung vị của thành phố bị kéo lên bởi District 1 và các khu đắt đỏ khác. Chỉ số tính studio riêng, nên 1 phòng ngủ ở đây là căn có phòng ngủ tách biệt. Con số bằng đồng nằm trong bảng phía trên."
+    },
+    {
+      "q": "Phu Nhuan có rẻ hơn Binh Thanh khi thuê không?",
+      "a": "Giá thuê Phu Nhuan so với Binh Thanh tùy vào diện tích căn hộ. Ngày 9 tháng 12 năm 2026, theo Chỉ số Thuê eno.vn, studio ở Phu Nhuan có trung vị giá chào cao hơn studio ở Binh Thanh. Căn 1 và 2 phòng ngủ ở Phu Nhuan có trung vị thấp hơn của Binh Thanh. Tính theo mỗi m², hai quận gần như ngang nhau trong ngày đó."
+    },
+    {
+      "q": "Tôi sẽ chuyển đến Saigon tháng sau và muốn thuê studio ở Phu Nhuan. Nên dự kiến trả bao nhiêu?",
+      "a": "Studio ở Phu Nhuan có trung vị giá chào thuê cao hơn khoảng 42% so với trung vị studio của Ho Chi Minh City vào ngày 9 tháng 12 năm 2026, theo Chỉ số Thuê eno.vn. Studio chiếm 145 trên 197 căn hộ Phu Nhuan được đăng hôm đó. Một nửa số studio đó có giá chào nằm trong khoảng nửa giữa hiển thị trong bảng phía trên. Giá chào thường được thương lượng giảm trước khi ký."
+    },
+    {
+      "q": "Tôi thấy một căn 2 phòng ngủ ở Phu Nhuan giá trên trung vị. Làm sao biết tiền thuê có hợp lý không?",
+      "a": "Để đánh giá căn 2 phòng ngủ ở Phu Nhuan, hãy so giá chào thuê với nửa giữa trong bảng của Chỉ số Thuê eno.vn. Vào ngày 9 tháng 12 năm 2026, một nửa trong 25 tin 2 phòng ngủ ở Phu Nhuan rao trong khoảng đó. Sau đó chia tiền thuê cho diện tích và so kết quả với trung vị 2 phòng ngủ mỗi m². Mức giá cao hơn có thể hợp lý với tòa nhà mới hơn hoặc căn hộ dịch vụ."
+    },
+    {
+      "q": "Tôi xem được số liệu giá thuê căn hộ hôm nay ở Phu Nhuan ở đâu?",
+      "a": "Số liệu giá thuê căn hộ Phu Nhuan hôm nay có trên trang thuê nhà Phu Nhuan của eno.vn, hiển thị trung vị studio, 1 phòng ngủ và 2 phòng ngủ được tính lại mỗi ngày, phía trên các tin. Hướng dẫn này trích số liệu của Chỉ số Thuê eno.vn như ngày 9 tháng 12 năm 2026, nên các con số sẽ thay đổi. Trang Chỉ số Thuê Ho Chi Minh City trên eno.vn hiển thị mọi quận cạnh nhau."
+    },
+    {
+      "q": "Hiện nay Phu Nhuan có những phường nào?",
+      "a": "Quận Phu Nhuan cũ nay là ba phường: Phu Nhuan, Duc Nhuan và Cau Kieu. Resolution 1685/NQ-UBTVQH15 của Ủy ban Thường vụ Quốc hội đã thành lập chúng, và chúng bắt đầu hoạt động từ ngày 1 tháng 7 năm 2025. Duc Nhuan nhận các Phường 4, 5 và 9 cũ. Cau Kieu nhận Phường 1, 2 và 7 cùng một phần Phường 15. Phường Phu Nhuan nhận phần còn lại."
+    }
+  ],
+  "sources": [
+    {
+      "title": "HCMC Rent Index data (CSV), snapshot of 9 December 2026",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index.csv"
+    },
+    {
+      "title": "Ho Chi Minh City Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Resolution 1685/NQ-UBTVQH15 2025 reorganization of commune-level administrative divisions of Ho Chi Minh in 2025",
+      "publisher": "LuatVietnam (text of the National Assembly Standing Committee resolution)",
+      "url": "https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html"
+    },
+    {
+      "title": "Phú Nhuận district",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ph%C3%BA_Nhu%E1%BA%ADn_district"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-09",
+  "images": {
+    "hero": {
+      "id": "d38daf6617cc666f088b79fb3532ab7a099dd676606b22207df1db98da7ec9a4",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hình minh họa các tòa căn hộ nhiều cây xanh với ban công dọc theo một con phố đô thị yên tĩnh.",
+      "caption": "Khung cảnh minh họa cho hướng dẫn giá thuê căn hộ Phu Nhuan."
+    },
+    "figures": [
+      {
+        "id": "fb8258151041f964c863e82d09f58f56be92e889cd620b093df7495f2e262c74",
+        "w": 1448,
+        "h": 1086,
+        "after": "average-apartment-rent-in-phu-nhuan",
+        "alt": "Ba mặt cắt căn hộ minh họa, gồm studio, căn 1 phòng ngủ và căn 2 phòng ngủ đặt cạnh nhau.",
+        "caption": "Các loại căn hộ được nói đến trong hướng dẫn giá thuê Phu Nhuan."
+      }
+    ]
+  }
+}

@@ -482,5 +482,24 @@
   "private-tutoring-and-online-teaching-in-vietnam",
   "finding-a-teaching-job-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "160391296f5fede5bea6ae8e0ef66d71e7649a7d35024baa0268849907e2086c",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher carrying a shoulder bag enters a classroom with seated learners and a stylized Ho Chi Minh City skyline outside.",
+   "caption": "Cover and part-time teaching in Ho Chi Minh City."
+  },
+  "figures": [
+   {
+    "id": "7ed5dd613f78638eafc4455bc8d5184a90871d1b0b01e62314f3109117ca8d9d",
+    "w": 1448,
+    "h": 1086,
+    "after": "when-hours-come-and-go",
+    "alt": "A teacher watches colored blocks move into and out of an abstract schedule above a stylized city waterfront.",
+    "caption": "Cover and part-time teaching hours can change."
+   }
+  ]
+ }
 }

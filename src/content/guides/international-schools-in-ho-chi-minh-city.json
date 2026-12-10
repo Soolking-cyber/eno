@@ -638,5 +638,24 @@
     "international-school-jobs-in-vietnam",
     "healthcare-and-health-insurance-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-07"
+  "lastChecked": "2026-12-07",
+  "images": {
+    "hero": {
+      "id": "735290450ef505d9271e21aedb55a25c0d0aed654ebe4fd859f1403c9bc140e5",
+      "w": 1672,
+      "h": 941,
+      "alt": "Families walk through an imagined leafy school campus, with a globe, books and building blocks in the foreground.",
+      "caption": "Exploring international school choices in Ho Chi Minh City."
+    },
+    "figures": [
+      {
+        "id": "0231110ee390f9552e2f01480c4a8a39f8e6edcc02c0196efbb1dec692129181",
+        "w": 1448,
+        "h": 1086,
+        "after": "schools-near-me-by-area",
+        "alt": "A parent and child follow a winding path between an imagined home and school pavilion surrounded by greenery.",
+        "caption": "Considering the journey between home and school."
+      }
+    ]
+  }
 }

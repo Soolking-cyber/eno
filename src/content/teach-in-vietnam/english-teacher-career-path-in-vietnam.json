@@ -537,5 +537,24 @@
   "vietnam-work-permit-for-english-teachers",
   "leaving-vietnam-checklist-for-teachers"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "886d772c46a94b15f29126130e9a6e757f01e3c75ba5ea495d0e1ddf1dc1c509",
+   "w": 1672,
+   "h": 941,
+   "alt": "Teachers occupy rising platforms showing classroom teaching, mentoring and academic management, with training alongside.",
+   "caption": "The English teacher career ladder in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "566dc3bb2929752dfa035332db29e987dbf38e3a8d4c4c1f8b8732cd86945bf2",
+    "w": 1448,
+    "h": 1086,
+    "after": "permits-and-promotions",
+    "alt": "A teacher stands between a classroom and a meeting table beside a blank card surrounded by renewal arrows.",
+    "caption": "A promotion that changes your job title requires a new work permit."
+   }
+  ]
+ }
 }

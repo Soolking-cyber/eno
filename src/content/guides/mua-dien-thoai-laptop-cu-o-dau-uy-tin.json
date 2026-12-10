@@ -448,5 +448,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "1ddf150720ac2bf7e895414c6149ee7c47207fbe224ab14de77d839fc5d39d03",
+      "w": 1672,
+      "h": 941,
+      "alt": "Minh họa phẳng thể hiện điện thoại và máy tính xách tay tại quầy hàng, bên cạnh hai người cùng xem một chiếc điện thoại.",
+      "caption": "Mua đồ điện tử cũ từ cửa hàng và người bán cá nhân tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "f4e27743ad9ec28264a463e54135b9867568adab4ccaea4085cc66a424bc8e96",
+        "w": 1448,
+        "h": 1086,
+        "after": "cach-kiem-tra-dien-thoai-laptop-cu",
+        "alt": "Hai bàn tay thử bàn phím máy tính xách tay và cầm điện thoại bên cạnh kính lúp, dây nguồn và loa.",
+        "caption": "Kiểm tra điện thoại hoặc máy tính xách tay cũ trước khi mua."
+      }
+    ]
+  }
 }

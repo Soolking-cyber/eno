@@ -377,5 +377,14 @@
     "banking-and-sending-money-home-from-vietnam",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-06"
+  "lastChecked": "2026-12-06",
+  "images": {
+    "hero": {
+      "id": "987991341a38d7a53c9ea55d2ec8ddc3dda01a4fb9ec76e4c58abde8be2366ab",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai nhân vật không có nét mặt kiểm tra ấm nước cạnh thẻ hồ sơ người bán trừu tượng, với tiền xu để riêng trên bàn.",
+      "caption": "Kiểm tra thông tin người bán và xem hàng trực tiếp trước khi thanh toán."
+    }
+  }
 }

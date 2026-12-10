@@ -1,5 +1,5 @@
 {
- "source": "a6fc33fbfe4cad72",
+ "source": "df0ebbbcfb91d3d8",
  "strings": {
   "Renting a motorbike in HCMC: deposit, papers, licence": "ການເຊົ່າລົດຈັກໃນ HCMC: ເງິນມັດຈຳ, ເອກະສານ, ໃບອະນຸຍາດ",
   "Deposit, papers and licence for renting a motorbike in HCMC: a cash deposit, the ID-card rule, fines, checking the bike and what to do after a crash.": "ເງິນມັດຈຳ, ເອກະສານ ແລະ ໃບອະນຸຍາດສຳລັບການເຊົ່າລົດຈັກໃນ HCMC: ເງິນມັດຈຳສົດ, ກົດລະບຽບບັດປະຈຳຕົວ, ຄ່າປັບ, ການກວດລົດ ແລະ ສິ່ງທີ່ຕ້ອງເຮັດຫຼັງເກີດອຸບັດຕິເຫດ.",
@@ -114,6 +114,8 @@
   "What does thue xe may tphcm mean?": "ຄຳວ່າ thue xe may tphcm ໝາຍເຖິງຫຍັງ?",
   "Thuê xe máy TP.HCM is Vietnamese for motorbike rental in Ho Chi Minh City. Thuê means rent, xe máy means motorbike, and TP.HCM is the short form of Thành phố Hồ Chí Minh. Searching thue xe may tphcm or thue xe may hcm finds many more local rental shops than English searches do, because most shops advertise only in Vietnamese.": "Thuê xe máy TP.HCM ເປັນພາສາຫວຽດນາມສຳລັບການເຊົ່າລົດຈັກໃນນະຄອນໂຮ່ຈີມິນ. Thuê ໝາຍເຖິງເຊົ່າ, xe máy ໝາຍເຖິງລົດຈັກ, ແລະ TP.HCM ເປັນຄຳຫຍໍ້ຂອງ Thành phố Hồ Chí Minh. ການຄົ້ນຫາ thue xe may tphcm ຫຼື thue xe may hcm ພົບຮ້ານເຊົ່າທ້ອງຖິ່ນຫຼາຍກວ່າການຄົ້ນຫາເປັນພາສາອັງກິດ ເພາະຮ້ານສ່ວນໃຫຍ່ໂຄສະນາເປັນພາສາຫວຽດນາມເທົ່ານັ້ນ.",
   "Who pays if a rented motorbike is stolen in Ho Chi Minh City?": "ຖ້າລົດຈັກທີ່ເຊົ່າຖືກລັກໃນນະຄອນໂຮ່ຈີມິນ ໃຜຈ່າຍ?",
-  "No law sets a standard payout for a stolen rental motorbike in Ho Chi Minh City. Responsibility depends on what the rental agreement says, so put it in writing before you take the bike. If the motorbike is stolen, report it to the police straight away and get written confirmation, then tell the rental shop.": "ບໍ່ມີກົດໝາຍກຳນົດຈຳນວນເງິນຊົດເຊີຍມາດຕະຖານສຳລັບລົດຈັກເຊົ່າທີ່ຖືກລັກໃນນະຄອນໂຮ່ຈີມິນ. ຄວາມຮັບຜິດຊອບຂຶ້ນກັບສິ່ງທີ່ສັນຍາເຊົ່າກຳນົດ, ສະນັ້ນໃຫ້ຂຽນໄວ້ເປັນລາຍລັກອັກສອນກ່ອນທີ່ຈະນຳລົດ. ຖ້າລົດຖືກລັກ ໃຫ້ແຈ້ງຕຳຫຼວດທັນທີ ແລະ ຂໍໃບຢືນຢັນເປັນລາຍລັກອັກສອນ, ແລ້ວຈຶ່ງແຈ້ງຮ້ານເຊົ່າ."
+  "No law sets a standard payout for a stolen rental motorbike in Ho Chi Minh City. Responsibility depends on what the rental agreement says, so put it in writing before you take the bike. If the motorbike is stolen, report it to the police straight away and get written confirmation, then tell the rental shop.": "ບໍ່ມີກົດໝາຍກຳນົດຈຳນວນເງິນຊົດເຊີຍມາດຕະຖານສຳລັບລົດຈັກເຊົ່າທີ່ຖືກລັກໃນນະຄອນໂຮ່ຈີມິນ. ຄວາມຮັບຜິດຊອບຂຶ້ນກັບສິ່ງທີ່ສັນຍາເຊົ່າກຳນົດ, ສະນັ້ນໃຫ້ຂຽນໄວ້ເປັນລາຍລັກອັກສອນກ່ອນທີ່ຈະນຳລົດ. ຖ້າລົດຖືກລັກ ໃຫ້ແຈ້ງຕຳຫຼວດທັນທີ ແລະ ຂໍໃບຢືນຢັນເປັນລາຍລັກອັກສອນ, ແລ້ວຈຶ່ງແຈ້ງຮ້ານເຊົ່າ.",
+  "A renter and attendant stand beside three motorbikes, with blank paperwork, cash and a helmet on a counter.": "ຜູ້ເຊົ່າ ແລະ ພະນັກງານຢືນຢູ່ຂ້າງລົດຈັກສາມຄັນ ມີເອກະສານເປົ່າ, ເງິນສົດ ແລະ ໝວກກັນນ໊ອກວາງຢູ່ເທິງເຄົາເຕີ.",
+  "Preparing to rent a motorbike in Saigon.": "ກຽມເຊົ່າລົດຈັກໃນ Saigon."
  }
 }

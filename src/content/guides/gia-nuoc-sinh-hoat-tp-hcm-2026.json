@@ -1,0 +1,337 @@
+{
+  "slug": "gia-nuoc-sinh-hoat-tp-hcm-2026",
+  "title": "Giá nước sinh hoạt mỗi m³ tại TP HCM năm 2026",
+  "description": "Bảng giá nước sinh hoạt 2026 của SAWACO cho TP HCM: các bậc giá, thuế VAT, phí thoát nước 30%, chủ nhà được thu bao nhiêu và ví dụ hóa đơn hai người.",
+  "h1": "Giá nước mỗi m³ tại TP HCM: bậc giá SAWACO 2026 và chủ nhà được thu bao nhiêu",
+  "eyebrow": "Sống ở Saigon",
+  "intro": "TP HCM tính tiền nước sinh hoạt theo ba bậc cho mỗi người mỗi tháng: đến 4 m³, từ 4 đến 6 m³, và trên 6 m³. Theo SAWACO, các bậc này giữ nguyên từ 1 tháng 1 đến 31 tháng 12 năm 2026. Ngoài tiền nước còn có thuế VAT 5% và phí thoát nước bằng 30% giá nước, phí này chịu thuế VAT 8%. Chủ nhà bán lại nước cho người thuê phải tính theo bậc sinh hoạt, cứ bốn người thuê được tính là một hộ. Bậc giá được tra cứu ngày 9 tháng 12 năm 2026.",
+  "keyPoints": [
+    "Bậc sinh hoạt, mỗi người mỗi tháng: đến 4 m³ giá {{vnd:6700}}, 4–6 m³ giá {{vnd:12900}}, trên 6 m³ giá {{vnd:14400}} mỗi m³, chưa gồm VAT và phí, theo [SAWACO](https://cskh.sawaco.com.vn/ho_tro/hoi_dap), tính đến tháng 12 năm 2026.",
+    "Giá được ban hành theo Quyết định 25/2019/QĐ-UBND, và [thông báo năm 2026 của SAWACO](https://cskh.sawaco.com.vn/News/Content?contentId=55uEdT5UBKI%3D&branchCode=KtSzxj0rfxc%3D) giữ nguyên từ 1 tháng 1 đến 31 tháng 12 năm 2026.",
+    "Thêm hai khoản: VAT 5% trên tiền nước, và phí thoát nước, xử lý nước thải bằng 30% giá nước cộng VAT 8% trên phí này ([Tuổi Trẻ/PLO](https://tuoitre.vn/plo/tiep-tuc-thu-ho-gia-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-theo-quy-dinh-post912144.html), tháng 6 năm 2026).",
+    "Hai người dùng 10 m³ trong một tháng trả khoảng {{vnd:109096}} tổng cộng theo giá SAWACO 2026 (hóa đơn mẫu bên dưới).",
+    "Chủ nhà mua nước để cấp cho người thuê được tính theo bậc sinh hoạt, mỗi 4 người thuê tính là một hộ ([Thông tư 145/2025/TT-BTC](https://luatvietnam.vn/tai-nguyen/thong-tu-145-2025-tt-btc-huong-dan-dinh-gia-nuoc-sach-do-nha-nuoc-dinh-gia-423159-d1.html), Điều 7(2), có hiệu lực từ 15 tháng 2 năm 2026)."
+  ],
+  "sections": [
+    {
+      "id": "water-price-per-m3-in-hcmc",
+      "title": "Giá nước mỗi m³ tại TP HCM năm 2026 là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hộ gia đình tại TP HCM trả {{vnd:6700}} mỗi m³ cho 4 m³ đầu tiên mỗi người mỗi tháng, {{vnd:12900}} cho 2 m³ tiếp theo và {{vnd:14400}} cho phần trên 6 m³. Thuế VAT và phí thoát nước được cộng thêm. Theo [SAWACO](https://cskh.sawaco.com.vn/ho_tro/hoi_dap), đây là giá hiện hành tính đến tháng 12 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "SAWACO (Tổng Công ty Cấp nước Sài Gòn) cấp nước sạch cho thành phố qua các công ty thành viên. Giá do UBND TP HCM quyết định. Giá có từ **Quyết định 25/2019/QĐ-UBND** ngày 24 tháng 10 năm 2019, định ra lộ trình giá cho giai đoạn 2019–2022. Bước cuối của lộ trình đó vẫn đang được áp dụng."
+        },
+        {
+          "type": "p",
+          "text": "[Thông báo của SAWACO cho năm 2026](https://cskh.sawaco.com.vn/News/Content?contentId=55uEdT5UBKI%3D&branchCode=KtSzxj0rfxc%3D) được đăng ngày 26 tháng 12 năm 2025. Thông báo áp dụng từ 1 tháng 1 đến 31 tháng 12 năm 2026 và cho biết giá năm 2026 không đổi so với năm 2025. Tính đến ngày 9 tháng 12 năm 2026, chưa có giá nào cho năm 2027 được công bố."
+        },
+        {
+          "type": "table",
+          "caption": "Bậc giá nước sinh hoạt hộ gia đình TP. Hồ Chí Minh, từ 1/1 đến 31/12/2026, đọc ngày 9/12/2026. Giá gốc: [SAWACO](https://cskh.sawaco.com.vn/ho_tro/hoi_dap) theo Quyết định 25/2019/QĐ-UBND. Phí thoát nước và VAT: [SGGP](https://www.sggp.org.vn/don-gia-nuoc-sinh-hoat-ho-gia-dinh-tinh-theo-dinh-muc-post787873.html) và [Tuổi Trẻ/PLO](https://tuoitre.vn/plo/tiep-tuc-thu-ho-gia-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-theo-quy-dinh-post912144.html). Cột tổng do eno.vn tự tính, đã làm tròn.",
+          "headers": [
+            "Mức dùng mỗi người mỗi tháng",
+            "Giá nước mỗi m³ (chưa VAT)",
+            "Cộng thêm",
+            "Tổng mỗi m³ (eno.vn tính)"
+          ],
+          "rows": [
+            [
+              "Đến 4 m³",
+              "{{vnd:6700}}",
+              "VAT 5% + thoát nước 30% giá nước + VAT 8% trên phí thoát nước",
+              "khoảng {{vnd:9206}}"
+            ],
+            [
+              "Trên 4 m³, đến 6 m³",
+              "{{vnd:12900}}",
+              "Như trên",
+              "khoảng {{vnd:17725}}"
+            ],
+            [
+              "Trên 6 m³",
+              "{{vnd:14400}}",
+              "Như trên",
+              "khoảng {{vnd:19786}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Giá tổng mỗi m³ được tính thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Giá tổng mỗi m³ là giá nước cộng VAT 5%, cộng phí thoát nước bằng 30% giá nước, cộng VAT 8% trên phí thoát nước đó. Với bậc đầu tiên, đây là {{vnd:6700}} + {{vnd:335}} + {{vnd:2010}} + khoảng {{vnd:161}}, tổng khoảng {{vnd:9206}} mỗi m³. Hóa đơn thực tế làm tròn theo cách riêng, nên hãy xem cột cuối là ước tính sát."
+        },
+        {
+          "type": "h3",
+          "text": "Bậc áp dụng theo từng người hay theo nhà?"
+        },
+        {
+          "type": "p",
+          "text": "Bậc áp dụng theo từng người, và người đó phải được đăng ký tại đồng hồ đó. Theo [SGGP](https://www.sggp.org.vn/don-gia-nuoc-sinh-hoat-ho-gia-dinh-tinh-theo-dinh-muc-post787873.html) (tháng 3 năm 2025), định mức mỗi người là 4 m³ mỗi tháng và gắn với số định danh cá nhân. Một người chỉ đăng ký được ở một đồng hồ nước. Nếu không ai đăng ký tại đồng hồ, định mức có thể giảm xuống 0 m³ và mỗi m³ bị tính theo bậc cao hơn. SGGP ghi nhận có hộ bị tăng gấp đôi hóa đơn vì lý do này."
+        }
+      ]
+    },
+    {
+      "id": "fees-on-top-of-the-water-price",
+      "title": "Những khoản phí nào được cộng vào hóa đơn nước ở TP HCM?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hóa đơn nước TP HCM cộng VAT 5% vào tiền nước. Hóa đơn cũng cộng phí thoát nước và xử lý nước thải bằng 30% giá nước trước VAT, và phí này chịu VAT 8%. Trang biểu giá của SAWACO cho biết giá gốc chưa gồm VAT 5% và phí thoát nước."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Phí thoát nước và xử lý nước thải (giá dịch vụ thoát nước và xử lý nước thải)**: 30% giá nước. Quyết định 17/2021/QĐ-UBND ngày 1 tháng 6 năm 2021 tăng dần lên 30% vào năm 2025. Theo [Tuổi Trẻ/PLO](https://tuoitre.vn/plo/tiep-tuc-thu-ho-gia-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-theo-quy-dinh-post912144.html) (ngày 12 tháng 6 năm 2026), thành phố giữ mức 30% cho năm 2026. Các công ty nước thu khoản này thay mặt thành phố qua hóa đơn nước.",
+            "**VAT trên tiền nước**: 5%, theo [SAWACO](https://cskh.sawaco.com.vn/ho_tro/hoi_dap).",
+            "**VAT trên phí thoát nước**: 8%. [Thông báo năm 2026 của SAWACO](https://cskh.sawaco.com.vn/News/Content?contentId=55uEdT5UBKI%3D&branchCode=KtSzxj0rfxc%3D) nêu Decree 174/2025/ND-CP làm căn cứ pháp lý cho mức 8%."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Giá cho mục đích kinh doanh",
+          "text": "Nước dùng cho kinh doanh được tính theo mức khác. Theo [SGGP](https://www.sggp.org.vn/don-gia-nuoc-sinh-hoat-ho-gia-dinh-tinh-theo-dinh-muc-post787873.html) (tháng 3 năm 2025), giá kinh doanh và dịch vụ là {{vnd:21300}} mỗi m³ trước VAT 5%, và áp dụng cho phần dùng vượt định mức sinh hoạt tại nhà vừa là cơ sở kinh doanh. Chủ nhà có đồng hồ kinh doanh trả tiền nước cao hơn, nhưng quy định về người thuê dưới đây vẫn quyết định giá cho nước chủ nhà cấp cho người thuê."
+        }
+      ]
+    },
+    {
+      "id": "worked-water-bill-for-two-people",
+      "title": "Hóa đơn nước một tháng cho hai người ở TP HCM là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hai người cùng đăng ký tại đồng hồ và dùng 10 m³ trong một tháng trả khoảng {{vnd:109096}} theo giá SAWACO 2026. Định mức bậc một của họ là 8 m³ (mỗi người 4 m³), bậc hai bao phủ 4 m³ tiếp theo, và phần trên 12 m³ rơi vào bậc ba."
+        },
+        {
+          "type": "table",
+          "caption": "Hóa đơn mẫu: hai người đã đăng ký, dùng 10 m³ trong một tháng, theo giá SAWACO 2026 (eno.vn tính, ngày 9 tháng 12 năm 2026).",
+          "headers": [
+            "Khoản mục",
+            "Cách tính",
+            "Số tiền"
+          ],
+          "rows": [
+            [
+              "Nước bậc 1",
+              "8 m³ × {{vnd:6700}}",
+              "{{vnd:53600}}"
+            ],
+            [
+              "Nước bậc 2",
+              "2 m³ × {{vnd:12900}}",
+              "{{vnd:25800}}"
+            ],
+            [
+              "Tạm tính tiền nước",
+              "8 m³ + 2 m³",
+              "{{vnd:79400}}"
+            ],
+            [
+              "VAT trên tiền nước",
+              "5% của {{vnd:79400}}",
+              "{{vnd:3970}}"
+            ],
+            [
+              "Phí thoát nước",
+              "30% của {{vnd:79400}}",
+              "{{vnd:23820}}"
+            ],
+            [
+              "VAT trên phí thoát nước",
+              "8% của {{vnd:23820}}",
+              "khoảng {{vnd:1906}}"
+            ],
+            [
+              "Tổng cộng",
+              "Tạm tính tiền nước + VAT trên tiền nước + phí thoát nước + VAT trên phí thoát nước",
+              "khoảng {{vnd:109096}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hai người này sẽ trả nhiều hơn nhiều nếu không ai đăng ký tại đồng hồ. Khi không có định mức, 8 m³ đầu tiên sẽ không được tính theo giá thấp nhất. Dùng nhiều hơn cũng làm chi phí tăng nhanh: mỗi m³ trên 12 m³ tốn khoảng {{vnd:19786}} tổng cộng, so với khoảng {{vnd:9206}} ở bậc đầu."
+        },
+        {
+          "type": "p",
+          "text": "Tiền nước thường là phần nhỏ trong chi phí hằng tháng của người thuê, bên cạnh tiền thuê nhà và tiền điện. Về bậc giá điện, xem [giá điện theo kWh ở Việt Nam](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue). Về giá thuê theo quận, [Chỉ số giá thuê TP HCM của eno.vn](/hcmc-rent-index) cho giá thuê trung vị theo tin đăng trên eno.vn."
+        }
+      ]
+    },
+    {
+      "id": "what-landlords-can-bill-for-water",
+      "title": "Chủ nhà ở TP HCM được thu tiền nước của người thuê bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quy định toàn quốc tính giá nước mà chủ nhà mua để cấp cho người thuê theo giá bậc sinh hoạt. **Cứ bốn người thuê được tính là một hộ**, và nhóm dưới bốn người còn lại cũng được tính là một hộ. Đây là Điều 7(2) của [Thông tư 145/2025/TT-BTC](https://luatvietnam.vn/tai-nguyen/thong-tu-145-2025-tt-btc-huong-dan-dinh-gia-nuoc-sach-do-nha-nuoc-dinh-gia-423159-d1.html) do Bộ Tài chính ban hành. Thông tư ban hành ngày 31 tháng 12 năm 2025, có hiệu lực từ 15 tháng 2 năm 2026 và thay thế Thông tư 44/2021/TT-BTC."
+        },
+        {
+          "type": "p",
+          "text": "Quy định nêu rõ sinh viên và người lao động thuê nhà để ở. Người thuê được tính theo thông tin nơi ở đã xác nhận tại địa phương và hợp đồng thuê. Điều 3(4) của cùng thông tư nói giá nước giống nhau cho người dùng trong nước và nước ngoài, dù là tổ chức hay cá nhân."
+        },
+        {
+          "type": "h3",
+          "text": "Quy định này có giới hạn những gì hợp đồng ghi không?"
+        },
+        {
+          "type": "p",
+          "text": "Thông tư chỉ đặt giá mà chủ nhà phải trả tiền. Nó không quy định chủ nhà phải chia hóa đơn giữa người thuê ra sao. Nhiều hợp đồng ở thành phố thu một số tiền cố định mỗi người, hoặc giá mỗi m³ theo đồng hồ phụ. Trước khi ký, hãy so sánh con số trong hợp đồng với giá tổng mỗi m³ trong bảng trên, và yêu cầu chủ nhà cho xem hóa đơn SAWACO."
+        },
+        {
+          "type": "h3",
+          "text": "Tôi có thể đăng ký định mức nước đứng tên mình không?"
+        },
+        {
+          "type": "p",
+          "text": "Có. [Câu hỏi thường gặp của SAWACO](https://cskh.sawaco.com.vn/ho_tro/hoi_dap) nêu hai cách để người thuê lấy định mức tại nơi họ đang ở. Bạn có thể đăng ký định mức tại đồng hồ bằng xác nhận nơi ở từ công an phường, hoặc bằng dữ liệu nơi ở từ VNeID hoặc Cổng dịch vụ công quốc gia. Bạn cũng có thể đứng tên hợp đồng nước với sự đồng ý có chữ ký của chủ nhà và hợp đồng thuê. Việc chủ nhà khai báo nơi ở cho bạn là một phần của thủ tục này, và [thuê căn hộ ở Việt Nam với tư cách người nước ngoài](/renting-an-apartment-vietnam-foreigner) giải thích rõ điều này."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Hỏi cách tính tiền nước trước khi ký",
+              "text": "Hỏi xem hợp đồng tính theo đầu người, theo m³ từ đồng hồ phụ, hay một khoản cố định hằng tháng, và tên ai đứng trên hợp đồng SAWACO."
+            },
+            {
+              "title": "Kiểm tra khai báo nơi ở",
+              "text": "Xác nhận chủ nhà sẽ khai báo bạn tại địa chỉ đó. Người thuê được tính vào đồng hồ sẽ giữ hóa đơn ở các bậc thấp hơn."
+            },
+            {
+              "title": "Đọc hóa đơn hằng tháng",
+              "text": "Yêu cầu xem hóa đơn của công ty nước. Hóa đơn ghi số m³ đã dùng, cách chia bậc, VAT và phí thoát nước."
+            },
+            {
+              "title": "Phản ánh chênh lệch với công ty nước",
+              "text": "Nếu số tiền bạn bị tính cao hơn nhiều so với các bậc giá, hãy liên hệ công ty nước ghi trên hóa đơn. Bộ phận chăm sóc khách hàng của công ty sẽ giải đáp về định mức và cách tính."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Ghi giá nước vào hợp đồng thuê",
+          "text": "Tiền nước và tiền điện thường là nguyên nhân tranh chấp khi trả nhà. Hãy thống nhất giá nước trong hợp đồng, và giữ số đồng hồ vào ngày bạn chuyển đến và ngày chuyển đi. [Lấy lại tiền cọc thuê nhà](/rental-deposit-vietnam) giải thích cách tất toán tiền cọc."
+        }
+      ]
+    },
+    {
+      "id": "which-areas-these-prices-cover",
+      "title": "Các giá nước này có áp dụng ở mọi nơi tại TP HCM không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Các bậc trên là giá của SAWACO cho khu vực mà các công ty thành viên cấp nước, tức thành phố trước tháng 7 năm 2025. Từ 1 tháng 7 năm 2025, TP HCM cũng bao gồm tỉnh Binh Duong và Ba Ria-Vung Tau cũ. Nhà ở đó có thể được cấp nước bởi đơn vị khác với giá khác, và hướng dẫn này chưa kiểm tra. Tên đơn vị cấp nước được in trên mọi hóa đơn nước."
+        },
+        {
+          "type": "p",
+          "text": "Người ta vẫn dùng tên quận cũ như District 1, Binh Thanh, District 7 và Thu Duc, nhưng từ tháng 7 năm 2025, địa chỉ chính thức dùng tên phường mới. Giá nước không phụ thuộc vào quận. Nó phụ thuộc vào số người đăng ký tại đồng hồ và lượng nước dùng. Để so sánh các khu vực trước khi thuê, xem [nên sống ở đâu tại TP HCM](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher) hoặc xem [nhà cho thuê trên eno.vn](/c/rentals)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Hướng dẫn này không đề cập đến những gì?",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Giá nước ở khu vực Binh Duong và Ba Ria-Vung Tau cũ: hãy kiểm tra đơn vị cấp nước ghi trên hóa đơn.",
+            "Giá nước ở Hanoi hoặc Da Nang, do UBND của hai thành phố đó quyết định.",
+            "Tranh chấp chính thức với chủ nhà về phí tiện ích: để giải quyết việc đó, hãy hỏi công ty nước ghi trên hóa đơn hoặc luật sư.",
+            "Điện: xem [giá điện theo kWh ở Việt Nam](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Giá nước mỗi m3 ở TP HCM là bao nhiêu?",
+      "a": "Nước ở TP HCM được tính theo ba bậc cho mỗi người mỗi tháng: đến 4 m³, từ 4 đến 6 m³, và trên 6 m³. Theo SAWACO, các bậc này không đổi từ 1 tháng 1 đến 31 tháng 12 năm 2026. Mỗi m³ còn chịu VAT 5% và phí thoát nước bằng 30% giá nước, phí này chịu VAT 8%. Giá từng m³ có trong bảng ở trên."
+    },
+    {
+      "q": "Hóa đơn nước ở TP HCM cho 2 người mỗi tháng là bao nhiêu?",
+      "a": "Hóa đơn nước ở TP HCM cho hai người đã đăng ký dùng 10 m³ mỗi tháng khoảng bằng tổng số trong hóa đơn mẫu ở trên, theo giá SAWACO 2026. 8 m³ đầu thuộc bậc rẻ nhất, vì mỗi người có định mức 4 m³. 2 m³ tiếp theo thuộc bậc hai. Tổng gồm VAT 5%, phí thoát nước 30% và VAT 8% trên phí đó."
+    },
+    {
+      "q": "Tôi thuê phòng ở Saigon và chủ nhà thu phí nước cố định theo đầu người. Có được không?",
+      "a": "Phí nước cố định theo đầu người khá phổ biến trong hợp đồng thuê ở Saigon, và Thông tư 145/2025/TT-BTC không quy định chủ nhà phải chia hóa đơn giữa người thuê thế nào. Theo Điều 7(2) của thông tư, nước chủ nhà mua cho người thuê được tính theo bậc sinh hoạt, cứ bốn người thuê là một hộ. Hãy so sánh phí cố định với giá theo bậc tổng của SAWACO và yêu cầu xem hóa đơn công ty nước."
+    },
+    {
+      "q": "Phí thoát nước trên hóa đơn nước TP HCM năm 2026 vẫn là 30% chứ?",
+      "a": "Đúng vậy. Phí thoát nước và xử lý nước thải trên hóa đơn nước TP HCM năm 2026 bằng 30% giá nước trước VAT. Tuổi Trẻ/PLO đưa tin vào tháng 6 năm 2026 rằng thành phố giữ mức năm 2025 theo Quyết định 17/2021/QĐ-UBND. Các công ty nước như thành viên của SAWACO thu khoản này thay thành phố, và VAT 8% được cộng thêm vào."
+    },
+    {
+      "q": "Người nước ngoài có phải trả giá nước cao hơn ở TP HCM không?",
+      "a": "Không. Người nước ngoài trả cùng giá nước với hộ gia đình Việt Nam ở TP HCM. Điều 3(4) của Thông tư 145/2025/TT-BTC, có hiệu lực từ 15 tháng 2 năm 2026, quy định giá nước được đặt không phân biệt tổ chức hay cá nhân trong nước và nước ngoài. Người thuê nước ngoài được hưởng định mức sinh hoạt khi đã đăng ký tại đồng hồ thông qua thông tin nơi ở của mình."
+    },
+    {
+      "q": "Tôi vừa chuyển vào một căn hộ ở District 7 và hóa đơn nước tăng gấp đôi. Tôi nên kiểm tra điều gì?",
+      "a": "Hóa đơn nước tăng gấp đôi ở căn hộ tại District 7, hoặc bất kỳ nơi nào ở TP HCM, thường có nghĩa là không ai đăng ký tại đồng hồ. Khi không có người đã đăng ký, định mức có thể giảm xuống 0 m³ và toàn bộ nước bị tính theo bậc cao hơn. Hãy hỏi chủ nhà xem bạn đã được khai báo nơi ở chưa, và yêu cầu công ty nước ghi trên hóa đơn đăng ký định mức cho đồng hồ đó."
+    },
+    {
+      "q": "Giá nước máy ở TP HCM có tăng vào năm 2027 không?",
+      "a": "Tính đến ngày 9 tháng 12 năm 2026, chưa có giá nước máy nào cho năm 2027 được công bố cho TP HCM. Thông báo của SAWACO chỉ áp dụng từ 1 tháng 1 đến 31 tháng 12 năm 2026 và giữ giá năm 2025. Giá sinh hoạt vẫn dựa trên Quyết định 25/2019/QĐ-UBND. Hãy kiểm tra trang chăm sóc khách hàng của SAWACO vào cuối tháng 12, khi thông báo cho năm sau thường được đăng."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hỏi đáp (customer FAQ: household water prices and allowance registration)",
+      "publisher": "SAWACO (Tổng Công ty Cấp nước Sài Gòn)",
+      "url": "https://cskh.sawaco.com.vn/ho_tro/hoi_dap"
+    },
+    {
+      "title": "Thông báo đơn giá nước sạch, dịch vụ thoát nước và xử lý nước thải từ ngày 01/01/2026 đến 31/12/2026",
+      "publisher": "SAWACO (Công ty Cổ phần Cấp nước Bến Thành)",
+      "url": "https://cskh.sawaco.com.vn/News/Content?contentId=55uEdT5UBKI%3D&branchCode=KtSzxj0rfxc%3D"
+    },
+    {
+      "title": "Thông tư 145/2025/TT-BTC hướng dẫn định giá nước sạch do Nhà nước định giá",
+      "publisher": "Ministry of Finance (text on LuatVietnam)",
+      "url": "https://luatvietnam.vn/tai-nguyen/thong-tu-145-2025-tt-btc-huong-dan-dinh-gia-nuoc-sach-do-nha-nuoc-dinh-gia-423159-d1.html"
+    },
+    {
+      "title": "Tiếp tục thu hộ giá dịch vụ thoát nước và xử lý nước thải theo quy định",
+      "publisher": "Tuổi Trẻ / Pháp Luật TP.HCM",
+      "url": "https://tuoitre.vn/plo/tiep-tuc-thu-ho-gia-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-theo-quy-dinh-post912144.html"
+    },
+    {
+      "title": "Đơn giá nước sinh hoạt: Hộ gia đình tính theo định mức",
+      "publisher": "Sài Gòn Giải Phóng",
+      "url": "https://www.sggp.org.vn/don-gia-nuoc-sinh-hoat-ho-gia-dinh-tinh-theo-dinh-muc-post787873.html"
+    }
+  ],
+  "related": [
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-09",
+  "images": {
+    "hero": {
+      "id": "eb998af8806c388c6396972b50362f9ab1a8e8db8c1d6ef32c92a569845f1cca",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một giọt nước lớn nối với vòi nước phía trên ba khối đầy nước đang dâng lên trong khu phố nhiều cây xanh.",
+      "caption": "Giá nước sinh hoạt tại TP HCM năm 2026."
+    },
+    "figures": [
+      {
+        "id": "ce2742eec2896791b3bc7b6320ff34c890c07295206cdbc3db8e5d66a5878f12",
+        "w": 1448,
+        "h": 1086,
+        "after": "fees-on-top-of-the-water-price",
+        "alt": "Giọt nước màu xanh ngọc, ống thoát nước và chồng tiền xu đơn giản minh họa các thành phần hóa đơn nước.",
+        "caption": "Hóa đơn nước gồm giá nước, phí thoát nước và VAT."
+      }
+    ]
+  }
+}

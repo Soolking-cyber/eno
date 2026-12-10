@@ -575,5 +575,24 @@
   "your-first-weeks-in-ho-chi-minh-city",
   "english-teaching-contracts-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "b0d5acb07839638fa0f495f1238753a6d13c2831648f435f67974629c93647a9",
+   "w": 1672,
+   "h": 941,
+   "alt": "A shield-marked sheet, a blank booklet and a calendar stand beside a winding path toward a stylized Vietnamese skyline.",
+   "caption": "Preparing a criminal record for a Vietnam work permit."
+  },
+  "figures": [
+   {
+    "id": "b0d0f37517ce2122dee2c70fdbacb9efea155558f5ed90cecc44a9e581b5c829",
+    "w": 1448,
+    "h": 1086,
+    "after": "apostille-and-translation",
+    "alt": "Arrows connect three symbolic sheets bearing a shield, a rosette and speech bubbles to show document preparation stages.",
+    "caption": "From a police check through an apostille to a certified translation."
+   }
+  ]
+ }
 }

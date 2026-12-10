@@ -898,5 +898,24 @@
   "social-and-health-insurance-for-foreign-teachers-in-vietnam",
   "banking-and-sending-money-home-from-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "a9fc14a5bb66818492bcd5c2ded98780e83608a3fb3fc2948b3223fb4fda27c6",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher overlooks Ho Chi Minh City from a balcony beside books, a meal, coffee, keys and coins.",
+   "caption": "Everyday living costs for teachers in Ho Chi Minh City."
+  },
+  "figures": [
+   {
+    "id": "d9f32352f36eb382edbf632d35c41d484e5de38683bd088fd6956fa467d41ae4",
+    "w": 1448,
+    "h": 1086,
+    "after": "monthly-budgets",
+    "alt": "Two apartment cutaways compare a modest room with a furnished one-bedroom home, with coins below each.",
+    "caption": "Frugal and comfortable monthly lifestyles compared."
+   }
+  ]
+ }
 }

@@ -474,5 +474,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-22"
+  "lastChecked": "2026-11-22",
+  "images": {
+    "hero": {
+      "id": "047584c39a716cdfc7397867416fd488cab5e01a440b2fbc1ffc8fd259c1fc4b",
+      "w": 1672,
+      "h": 941,
+      "alt": "Điện thoại cách điệu nằm giữa cửa hàng và máy tính xách tay, xung quanh có cây lá và biểu tượng chiếc khiên.",
+      "caption": "Mua điện thoại tại Việt Nam qua mạng hoặc tại cửa hàng."
+    },
+    "figures": [
+      {
+        "id": "7bf03c36785560d485fde5e7f2ecede8d0ffd5b8cf135a7a5a6713201ad64ed3",
+        "w": 1448,
+        "h": 1086,
+        "after": "cac-buoc-mua-dien-thoai-chinh-hang",
+        "alt": "Đường chấm nối hai điện thoại, một điện thoại dưới kính lúp và một điện thoại trong hộp cạnh chiếc khiên.",
+        "caption": "So sánh điện thoại, kiểm tra máy và điều kiện bảo hành trước khi mua."
+      }
+    ]
+  }
 }

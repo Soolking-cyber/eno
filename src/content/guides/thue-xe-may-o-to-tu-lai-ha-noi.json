@@ -351,5 +351,24 @@
     "motorbike-licence-in-vietnam-for-foreigners",
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-29"
+  "lastChecked": "2026-11-29",
+  "images": {
+    "hero": {
+      "id": "ecf7a01bdb8b0139da7a5c1d535919de8a254570a74c664a80e9080d365ef4c3",
+      "w": 1672,
+      "h": 941,
+      "alt": "Tranh minh họa phẳng vẽ ô tô, xe máy và chìa khóa bên hồ rợp bóng cây ở Hà Nội.",
+      "caption": "Các lựa chọn thuê ô tô và xe máy tại Hà Nội."
+    },
+    "figures": [
+      {
+        "id": "cf88f96bd7b4033f66651b0d92af6c9cf8db22b6f17eac8f182c64857b2ae5ec",
+        "w": 1448,
+        "h": 1086,
+        "after": "tien-coc-va-an-toan",
+        "alt": "Tranh minh họa phẳng vẽ kính lúp soi vết xước trên xe máy, bàn tay cầm chìa khóa và chồng đồng xu.",
+        "caption": "Kiểm tra tình trạng xe và cân nhắc tiền đặt cọc khi thuê."
+      }
+    ]
+  }
 }

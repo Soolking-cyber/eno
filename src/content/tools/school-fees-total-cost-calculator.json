@@ -1,0 +1,451 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "Add the yearly tuition, bus and meals for each child, raise them by the expected yearly increase for every year after the first, add all the years together, then add the one-off fees. This calculator does those steps for you.",
+        "vi": "Hãy cộng học phí, tiền xe và tiền ăn mỗi năm của từng con, tăng lên theo mức tăng dự kiến cho mỗi năm sau năm đầu, cộng tất cả các năm lại, rồi cộng thêm các khoản phí một lần. Công cụ này làm sẵn các bước đó cho bạn."
+      },
+      "q": {
+        "en": "How much does schooling cost in total over several years?",
+        "vi": "Chi phí đi học cộng lại qua nhiều năm là bao nhiêu?"
+      }
+    },
+    {
+      "a": {
+        "en": "It is compounded: each year's costs are the previous year's costs plus the increase. With 5% a year, costs of 100 become 105 in the second year and 110.25 in the third.",
+        "vi": "Mức tăng được tính lũy kế: chi phí mỗi năm bằng chi phí năm trước cộng thêm phần tăng. Với mức 5% mỗi năm, khoản 100 thành 105 ở năm thứ hai và 110,25 ở năm thứ ba."
+      },
+      "q": {
+        "en": "How is the yearly fee increase applied?",
+        "vi": "Mức tăng phí hằng năm được tính thế nào?"
+      }
+    },
+    {
+      "a": {
+        "en": "Here it reduces only the tuition of each child after the first. Bus, meals and one-off fees are counted in full. If your school discounts other fees too, lower those figures before entering them.",
+        "vi": "Trong công cụ này, ưu đãi chỉ trừ vào học phí của mỗi con từ con thứ hai. Tiền xe, tiền ăn và phí một lần được tính đủ. Nếu trường giảm cả các khoản khác, hãy trừ trước rồi mới nhập."
+      },
+      "q": {
+        "en": "Which costs does the sibling discount reduce?",
+        "vi": "Ưu đãi anh chị em được trừ vào khoản nào?"
+      }
+    },
+    {
+      "a": {
+        "en": "Yes. Enter the first school's fees and note the total, then enter the second school's fees with the same number of years and children. The totals show which costs more over the whole period.",
+        "vi": "Có. Nhập phí của trường thứ nhất và ghi lại tổng chi phí, sau đó nhập phí của trường thứ hai với cùng số năm và số con. Hai con số tổng cho thấy trường nào tốn hơn trong cả quãng thời gian."
+      },
+      "q": {
+        "en": "Can I compare two schools with it?",
+        "vi": "Có thể dùng để so sánh hai trường không?"
+      }
+    },
+    {
+      "a": {
+        "en": "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.",
+        "vi": "Không. Công cụ chạy trên trình duyệt của bạn, và những gì bạn nhập không được lưu hay gửi đi đâu."
+      },
+      "q": {
+        "en": "Is anything I type stored?",
+        "vi": "Những gì tôi nhập có được lưu không?"
+      }
+    }
+  ],
+  "slug": "school-fees-total-cost-calculator",
+  "intro": {
+    "en": "The total cost is the yearly tuition, bus and meals for every child, less the sibling discount, added up over the years with the yearly increase, plus the one-off fees for each child. Enter the figures from the school's fee schedule to see what a school really costs over the whole period, not just in the first year.",
+    "vi": "Tổng chi phí bằng học phí, tiền xe và tiền ăn mỗi năm của tất cả các con, trừ phần ưu đãi anh chị em, cộng dồn qua các năm có tính mức tăng hằng năm, rồi cộng thêm các khoản phí một lần của mỗi con. Hãy nhập số liệu trong bảng phí của trường để biết trường đó thực sự tốn bao nhiêu trong cả quãng thời gian học, chứ không chỉ năm đầu."
+  },
+  "notes": [
+    {
+      "text": {
+        "en": "The sibling discount starts from the second child, so it changes nothing with one child.",
+        "vi": "Ưu đãi anh chị em chỉ áp dụng từ con thứ hai, nên không có tác dụng khi chỉ có một con."
+      },
+      "when": "children == 1 and sibling > 0"
+    },
+    {
+      "text": {
+        "en": "With this increase, the yearly costs in the final year are at least double those of the first year.",
+        "vi": "Với mức tăng này, chi phí năm cuối cao gấp đôi năm đầu trở lên."
+      },
+      "when": "yearOne > 0 and finalYear >= yearOne * 2"
+    },
+    {
+      "text": {
+        "en": "A 100% discount means tuition is paid only for the first child.",
+        "vi": "Ưu đãi 100% nghĩa là chỉ con đầu phải đóng học phí."
+      },
+      "when": "sibling == 100 and children > 1"
+    }
+  ],
+  "tests": [
+    {
+      "expect": {
+        "total": 2001599093.75,
+        "yearOne": 355000000,
+        "finalYear": 431504718.75,
+        "yearlyTotal": 1961599093.75,
+        "perChildYear": 200159909.38,
+        "discountSaved": 82884468.75
+      },
+      "inputs": {
+        "bus": 15000000,
+        "rise": 5,
+        "meals": 20000000,
+        "years": 5,
+        "oneOff": 20000000,
+        "sibling": 10,
+        "tuition": 150000000,
+        "children": 2
+      }
+    },
+    {
+      "expect": {
+        "total": 1320000000,
+        "yearOne": 110000000,
+        "finalYear": 110000000,
+        "yearlyTotal": 1320000000,
+        "perChildYear": 110000000,
+        "discountSaved": 0
+      },
+      "inputs": {
+        "bus": 0,
+        "rise": 0,
+        "meals": 10000000,
+        "years": 12,
+        "oneOff": 0,
+        "sibling": 20,
+        "tuition": 100000000,
+        "children": 1
+      }
+    },
+    {
+      "expect": {
+        "total": 8703713508,
+        "yearOne": 400000000,
+        "finalYear": 1141246682.4,
+        "yearlyTotal": 8553713508,
+        "perChildYear": 241769819.7,
+        "discountSaved": 4276856754
+      },
+      "inputs": {
+        "bus": 0,
+        "rise": 10,
+        "meals": 0,
+        "years": 12,
+        "oneOff": 50000000,
+        "sibling": 50,
+        "tuition": 200000000,
+        "children": 3
+      }
+    },
+    {
+      "expect": {
+        "total": 220000000,
+        "yearOne": 200000000,
+        "finalYear": 200000000,
+        "yearlyTotal": 200000000,
+        "perChildYear": 110000000,
+        "discountSaved": 0
+      },
+      "inputs": {
+        "bus": 12000000,
+        "rise": 8,
+        "meals": 8000000,
+        "years": 1,
+        "oneOff": 10000000,
+        "sibling": 0,
+        "tuition": 80000000,
+        "children": 2
+      }
+    },
+    {
+      "expect": {
+        "total": 1357947691,
+        "yearOne": 100000000,
+        "finalYear": 214358881,
+        "yearlyTotal": 1357947691,
+        "perChildYear": 150883076.8
+      },
+      "inputs": {
+        "bus": 0,
+        "rise": 10,
+        "meals": 0,
+        "years": 9,
+        "oneOff": 0,
+        "sibling": 0,
+        "tuition": 100000000,
+        "children": 1
+      }
+    },
+    {
+      "expect": {
+        "yearOne": 100000000,
+        "finalYear": 127628156.25,
+        "yearlyTotal": 680191281.25,
+        "perChildYear": 113365213.54
+      },
+      "inputs": {
+        "bus": 0,
+        "rise": 5,
+        "meals": 0,
+        "years": 6,
+        "oneOff": 0,
+        "sibling": 0,
+        "tuition": 100000000,
+        "children": 1
+      }
+    }
+  ],
+  "title": {
+    "en": "School fees total cost calculator",
+    "vi": "Tính tổng chi phí học phí nhiều năm"
+  },
+  "inputs": [
+    {
+      "id": "tuition",
+      "max": 5000000000,
+      "min": 0,
+      "help": {
+        "en": "The tuition for one school year for one child, from the fee schedule.",
+        "vi": "Học phí một năm học cho một con, theo bảng phí của trường."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Yearly tuition per child",
+        "vi": "Học phí mỗi năm cho một con"
+      },
+      "default": 150000000
+    },
+    {
+      "id": "oneOff",
+      "max": 2000000000,
+      "min": 0,
+      "help": {
+        "en": "Enrolment, admission or registration fees paid once per child.",
+        "vi": "Phí ghi danh, phí nhập học hoặc phí đăng ký, trả một lần cho mỗi con."
+      },
+      "kind": "money",
+      "label": {
+        "en": "One-off fees per child",
+        "vi": "Phí một lần cho mỗi con"
+      },
+      "default": 20000000
+    },
+    {
+      "id": "bus",
+      "max": 1000000000,
+      "min": 0,
+      "help": {
+        "en": "The school bus for one child for a whole year. Enter 0 if you take them yourself.",
+        "vi": "Tiền xe đưa đón của một con trong cả năm. Nhập 0 nếu bạn tự đưa đón."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Yearly bus fee per child",
+        "vi": "Tiền xe đưa đón mỗi năm cho một con"
+      },
+      "default": 15000000
+    },
+    {
+      "id": "meals",
+      "max": 1000000000,
+      "min": 0,
+      "help": {
+        "en": "Lunches and snacks at school for one child for a whole year.",
+        "vi": "Tiền ăn trưa và ăn nhẹ ở trường của một con trong cả năm."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Yearly meals per child",
+        "vi": "Tiền ăn mỗi năm cho một con"
+      },
+      "default": 20000000
+    },
+    {
+      "id": "years",
+      "max": 12,
+      "min": 1,
+      "help": {
+        "en": "Whole years, from 1 to 12.",
+        "vi": "Số năm tròn, từ 1 đến 12."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Number of school years",
+        "vi": "Số năm học"
+      },
+      "default": 5
+    },
+    {
+      "id": "rise",
+      "max": 30,
+      "min": 0,
+      "help": {
+        "en": "How much the yearly costs go up each year, in percent. Enter 0 for no increase.",
+        "vi": "Chi phí hằng năm tăng bao nhiêu phần trăm mỗi năm. Nhập 0 nếu không tăng."
+      },
+      "kind": "percent",
+      "label": {
+        "en": "Yearly fee increase",
+        "vi": "Mức tăng phí mỗi năm"
+      },
+      "default": 5
+    },
+    {
+      "id": "children",
+      "max": 5,
+      "min": 1,
+      "help": {
+        "en": "Children at the same school.",
+        "vi": "Số con học cùng trường."
+      },
+      "kind": "choice",
+      "label": {
+        "en": "Number of children",
+        "vi": "Số con đi học"
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "1 child",
+            "vi": "1 con"
+          },
+          "value": 1
+        },
+        {
+          "label": {
+            "en": "2 children",
+            "vi": "2 con"
+          },
+          "value": 2
+        },
+        {
+          "label": {
+            "en": "3 children",
+            "vi": "3 con"
+          },
+          "value": 3
+        },
+        {
+          "label": {
+            "en": "4 children",
+            "vi": "4 con"
+          },
+          "value": 4
+        },
+        {
+          "label": {
+            "en": "5 children",
+            "vi": "5 con"
+          },
+          "value": 5
+        }
+      ],
+      "default": 2
+    },
+    {
+      "id": "sibling",
+      "max": 100,
+      "min": 0,
+      "help": {
+        "en": "The discount off tuition for each child after the first. Enter 0 if there is none.",
+        "vi": "Mức giảm học phí cho mỗi con từ con thứ hai. Nhập 0 nếu không có."
+      },
+      "kind": "percent",
+      "label": {
+        "en": "Sibling discount on tuition",
+        "vi": "Ưu đãi anh chị em trên học phí"
+      },
+      "default": 10
+    }
+  ],
+  "example": {
+    "inputs": {
+      "bus": 15000000,
+      "rise": 5,
+      "meals": 20000000,
+      "years": 5,
+      "oneOff": 20000000,
+      "sibling": 10,
+      "tuition": 150000000,
+      "children": 2
+    }
+  },
+  "outputs": [
+    {
+      "id": "yearOne",
+      "label": {
+        "en": "Yearly costs in the first year",
+        "vi": "Chi phí năm đầu tiên"
+      },
+      "format": "money",
+      "formula": "children * (tuition + bus + meals) - (children - 1) * tuition * sibling / 100"
+    },
+    {
+      "id": "finalYear",
+      "label": {
+        "en": "Yearly costs in the final year",
+        "vi": "Chi phí năm cuối cùng"
+      },
+      "format": "money",
+      "formula": "yearOne*if(years>1,1+rise/100,1)*if(years>2,1+rise/100,1)*if(years>3,1+rise/100,1)*if(years>4,1+rise/100,1)*if(years-4>1,1+rise/100,1)*if(years-4>2,1+rise/100,1)*if(years>7,1+rise/100,1)*if(years-4>4,1+rise/100,1)*if(years-7>2,1+rise/100,1)*if(years-7>3,1+rise/100,1)*if(years-7>4,1+rise/100,1)"
+    },
+    {
+      "id": "yearlyTotal",
+      "label": {
+        "en": "Yearly costs over all the years",
+        "vi": "Chi phí hằng năm cộng dồn"
+      },
+      "format": "money",
+      "formula": "if(rise == 0, yearOne * years, (finalYear * (100 + rise) - yearOne * 100) / rise)"
+    },
+    {
+      "id": "total",
+      "label": {
+        "en": "Total cost of schooling",
+        "vi": "Tổng chi phí học tập"
+      },
+      "format": "money",
+      "formula": "yearlyTotal + oneOff * children"
+    },
+    {
+      "id": "perChildYear",
+      "label": {
+        "en": "Average per child per year",
+        "vi": "Trung bình mỗi con mỗi năm"
+      },
+      "format": "money",
+      "formula": "if(children * years > 0, total / (children * years), 0)"
+    },
+    {
+      "id": "discountSaved",
+      "label": {
+        "en": "Saved by the sibling discount",
+        "vi": "Tiết kiệm nhờ ưu đãi anh chị em"
+      },
+      "format": "money",
+      "formula": "if(yearOne > 0, yearlyTotal / yearOne * (children - 1) * tuition * sibling / 100, 0)"
+    }
+  ],
+  "related": [
+    "/tools",
+    "/vietnamese-price-converter",
+    "/rent-affordability-calculator",
+    "/renting-an-apartment-vietnam-foreigner"
+  ],
+  "version": 1,
+  "howItWorks": {
+    "en": "First the yearly costs for the first year are worked out: tuition, bus and meals for each child, added together. The sibling discount is taken off the tuition of every child after the first; it does not apply to bus or meals.\n\nEach following year, the yearly costs rise by the yearly increase, compounded. The tool adds up every year from the first to the last.\n\nThe one-off fees, such as enrolment or admission fees, are added once for each child, with no increase and no discount. The cost per child per year is the total divided by the number of children and the number of years.",
+    "vi": "Trước hết, công cụ tính chi phí của năm đầu: học phí, tiền xe và tiền ăn của mỗi con, cộng lại. Ưu đãi anh chị em được trừ vào học phí của mỗi con từ con thứ hai trở đi; không áp dụng cho tiền xe và tiền ăn.\n\nMỗi năm sau, chi phí hằng năm tăng theo mức tăng đã nhập, tính lũy kế. Công cụ cộng chi phí của tất cả các năm, từ năm đầu đến năm cuối.\n\nCác khoản phí một lần như phí ghi danh hay phí nhập học được cộng một lần cho mỗi con, không tăng và không giảm. Chi phí trung bình mỗi con mỗi năm bằng tổng chi phí chia cho số con và số năm."
+  },
+  "description": {
+    "en": "Add up tuition, one-off fees, bus and meals over several years for one or more children, with a yearly fee increase and a sibling discount.",
+    "vi": "Cộng học phí, các khoản phí một lần, xe đưa đón và tiền ăn trong nhiều năm cho một hay nhiều con, có tính mức tăng hằng năm và ưu đãi anh chị em."
+  },
+  "limitations": {
+    "en": "All children are assumed to attend for the same number of years, starting together.\nThe same yearly increase is used for tuition, bus and meals every year.\nThe sibling discount is taken only off tuition, at one rate for every child after the first.\nUniforms, books, trips and exam fees are not included unless you add them to a yearly figure.\nFuture increases are an estimate: schools may change fees by a different amount.",
+    "vi": "Công cụ giả định tất cả các con học cùng số năm và bắt đầu cùng lúc.\nMức tăng hằng năm được áp dụng như nhau cho học phí, tiền xe và tiền ăn.\nƯu đãi anh chị em chỉ trừ vào học phí, cùng một mức cho mỗi con từ con thứ hai.\nĐồng phục, sách vở, dã ngoại và phí thi không được tính, trừ khi bạn cộng vào một khoản hằng năm.\nMức tăng trong tương lai chỉ là ước tính: trường có thể điều chỉnh phí khác đi."
+  }
+}

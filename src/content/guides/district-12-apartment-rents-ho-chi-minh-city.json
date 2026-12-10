@@ -1,0 +1,368 @@
+{
+  "slug": "district-12-apartment-rents-ho-chi-minh-city",
+  "title": "District 12 apartment rent: medians by type (December 2026)",
+  "description": "District 12, HCMC apartment rents from the eno.vn Rent Index on 9 December 2026: median, middle half, studio and per m² figures, set against the city median.",
+  "h1": "District 12 apartment rents in Ho Chi Minh City: median, studio and per m² from the eno.vn Rent Index",
+  "eyebrow": "Rents by district",
+  "intro": "On 9 December 2026, the eno.vn Rent Index put the median asking rent for a District 12 apartment about 29% below the Ho Chi Minh City median, from 169 listings. Studios made up 157 of those 169 listings, so the District 12 figure is mostly a studio price. eno.vn runs the index from asking prices on its own live listings and recalculates it every day. The figures here are as of 9 December 2026, and the exact amounts are in the table below.",
+  "keyPoints": [
+    "On 9 December 2026, the median asking rent for a District 12 apartment was {{vnd:3900000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half of listings asked {{vnd:3500000-4300000}}, from 169 listings.",
+    "On the same day, the Ho Chi Minh City median for all apartments was {{vnd:5500000}} a month, from 4,253 listings. District 12's median was about 29% lower.",
+    "On 9 December 2026, District 12 studios had a median of {{vnd:3800000}} a month from 157 listings. The 1-, 2- and 3+-bedroom types each had fewer than 10 listings, so the index published no median for them.",
+    "On 9 December 2026, the median District 12 apartment asked {{vnd:200000}} per m² a month. The city median was {{vnd:250000}} per m².",
+    "The index uses asking prices on live eno.vn listings, not signed leases. For today's figures, see the [District 12 rentals page](/c/rentals/d12), where the same medians are recalculated every day."
+  ],
+  "sections": [
+    {
+      "id": "what-is-the-apartment-rent-in-district-12",
+      "title": "What is the apartment rent in District 12?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On 9 December 2026, the median asking rent for an apartment in District 12 was **{{vnd:3900000}} a month**, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half of the 169 listings asked between {{vnd:3500000}} and {{vnd:4300000}}. The median is the middle price: half the listings asked less and half asked more."
+        },
+        {
+          "type": "p",
+          "text": "The eno.vn Rent Index is a set of median asking rents that eno.vn, a classifieds marketplace for expats and locals in Vietnam, publishes by district and type of home. It is built from the homes listed on eno.vn. The same figures are also published as a CSV file."
+        },
+        {
+          "type": "table",
+          "caption": "District 12 apartment asking rents from the eno.vn Rent Index snapshot of 9 December 2026: 169 apartment listings, 157 of them studios. The per m² medians come from the listings that gave a floor area (148 apartments, 139 studios). The 1-, 2- and 3+-bedroom types had fewer than 10 listings each and are left out. Source: [eno.vn Rent Index](/hcmc-rent-index).",
+          "headers": [
+            "Type of home",
+            "Listings",
+            "Median asking rent a month",
+            "Middle half",
+            "Median per m² a month"
+          ],
+          "rows": [
+            [
+              "All apartments",
+              "169",
+              "{{vnd:3900000}}",
+              "{{vnd:3500000-4300000}}",
+              "{{vnd:200000}}"
+            ],
+            [
+              "Studio",
+              "157",
+              "{{vnd:3800000}}",
+              "{{vnd:3500000-4200000}}",
+              "{{vnd:200000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Almost every apartment in this snapshot was a studio: 157 of 169 listings. So the 'all apartments' row and the studio row tell almost the same story. Do not read the 'all apartments' median as the price of a family-sized flat in District 12."
+        },
+        {
+          "type": "h3",
+          "text": "What does the middle half mean?"
+        },
+        {
+          "type": "p",
+          "text": "The middle half is the range between the 25th and 75th percentiles of asking rents. A quarter of listings asked less than the lower figure and a quarter asked more than the upper one. In District 12 on 9 December 2026 that range was narrow, only {{vnd:800000}} wide for all apartments, so most listings asked similar rents."
+        }
+      ]
+    },
+    {
+      "id": "is-district-12-cheaper-than-the-city-average",
+      "title": "Is rent in District 12 cheaper than the city average?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes. On 9 December 2026, District 12's median apartment asking rent was about 29% below the Ho Chi Minh City median, according to the [eno.vn Rent Index](/hcmc-rent-index). Per m², District 12 was about 20% below the city median. Comparing studio with studio, it was about 16% lower."
+        },
+        {
+          "type": "table",
+          "caption": "District 12 compared with all of Ho Chi Minh City, eno.vn Rent Index snapshot of 9 December 2026 (169 District 12 apartment listings, 4,253 city-wide). Source: [eno.vn Rent Index](/hcmc-rent-index).",
+          "headers": [
+            "Measure",
+            "District 12",
+            "Ho Chi Minh City"
+          ],
+          "rows": [
+            [
+              "Apartment listings",
+              "169",
+              "4,253"
+            ],
+            [
+              "Median asking rent, all apartments",
+              "{{vnd:3900000}}",
+              "{{vnd:5500000}}"
+            ],
+            [
+              "Middle half, all apartments",
+              "{{vnd:3500000-4300000}}",
+              "{{vnd:3900000-9700000}}"
+            ],
+            [
+              "Median per m² a month, all apartments",
+              "{{vnd:200000}}",
+              "{{vnd:250000}}"
+            ],
+            [
+              "Studio listings",
+              "157",
+              "2,864"
+            ],
+            [
+              "Median asking rent, studio",
+              "{{vnd:3800000}}",
+              "{{vnd:4500000}}"
+            ],
+            [
+              "Middle half, studio",
+              "{{vnd:3500000-4200000}}",
+              "{{vnd:3300000-5600000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Why is the gap smaller for studios?"
+        },
+        {
+          "type": "p",
+          "text": "Part of the 29% gap comes from the mix of homes. City-wide, studios were 2,864 of 4,253 apartment listings, about two-thirds. The rest were 1-, 2- and 3+-bedroom homes with higher rents. In District 12, studios were 157 of 169. When you compare studio with studio, the gap falls to about 16%."
+        },
+        {
+          "type": "p",
+          "text": "The lowest studio rents were not all in District 12. The city's lower quartile for studios was {{vnd:3300000}}, below District 12's {{vnd:3500000}}. District 12's upper quartile for all apartments, {{vnd:4300000}}, was still below the city median of {{vnd:5500000}}. Both figures are from 9 December 2026."
+        },
+        {
+          "type": "p",
+          "text": "The index gives medians, not averages. That matters when you search for 'average rent apartment', because a few very expensive homes can pull an average up a long way. A median stays at the middle listing. To see how other districts compare, read [apartments for rent in Ho Chi Minh City by district](/guides/apartments-for-rent-ho-chi-minh-city-by-district) and [rent prices in Ho Chi Minh City by district](/guides/rent-prices)."
+        }
+      ]
+    },
+    {
+      "id": "how-much-is-a-1-bedroom-or-2-bedroom-in-district-12",
+      "title": "How much is a 1-bedroom, 2-bedroom or 3-bedroom apartment in District 12?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On 9 December 2026, the eno.vn Rent Index had no District 12 median for 1-bedroom, 2-bedroom or 3+-bedroom apartments. Each type had fewer than 10 listings, and the [index](/hcmc-rent-index) publishes a median only when there are at least 10. A median of fewer listings would swing on one or two homes."
+        },
+        {
+          "type": "p",
+          "text": "For a rough idea of how rents rise with size, the city-wide figures for the same day are below. They cover every district in the index, not District 12 alone. District 12's studios were about 16% below the city studio median, but you cannot assume the same gap holds for bigger homes."
+        },
+        {
+          "type": "table",
+          "caption": "Ho Chi Minh City apartment asking rents by size, all districts, eno.vn Rent Index snapshot of 9 December 2026 (487 one-bedroom, 582 two-bedroom and 271 three-or-more-bedroom listings). These are not District 12 figures. Source: [eno.vn Rent Index](/hcmc-rent-index).",
+          "headers": [
+            "Type",
+            "Listings",
+            "Median asking rent a month",
+            "Middle half",
+            "Median per m² a month"
+          ],
+          "rows": [
+            [
+              "1-bedroom",
+              "487",
+              "{{vnd:10300000}}",
+              "{{vnd:6500000-18820000}}",
+              "{{vnd:310000}}"
+            ],
+            [
+              "2-bedroom",
+              "582",
+              "{{vnd:23105000}}",
+              "{{vnd:12000000-33520000}}",
+              "{{vnd:302000}}"
+            ],
+            [
+              "3+ bedroom",
+              "271",
+              "{{vnd:54140000}}",
+              "{{vnd:38000000-79070000}}",
+              "{{vnd:417000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you need a 1-bedroom or larger home in District 12, look at the live listings on the [District 12 rentals page](/c/rentals/d12). When more of these homes are listed, their medians will appear there and in the index."
+        }
+      ]
+    },
+    {
+      "id": "how-does-the-eno-vn-rent-index-work",
+      "title": "How does the eno.vn Rent Index work?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The [eno.vn Rent Index](/hcmc-rent-index) is the median of the asking rents on live eno.vn rental listings in Ho Chi Minh City, recalculated once a day. These are the prices landlords and agents ask, not the rents tenants end up signing for."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Asking prices, not leases.** A signed rent can be lower than the asking price after negotiation, or different for a longer or shorter lease.",
+            "**Recalculated daily.** The index is worked out again each day from every published rental listing on eno.vn in Ho Chi Minh City.",
+            "**What counts.** Only apartments, houses and rooms with a monthly price in đồng between {{vnd:1000000}} and {{vnd:500000000}} are included. No listings are trimmed.",
+            "**Minimum of 10.** A median is published only when there are at least 10 listings. Below that, the index shows a dash and the count.",
+            "**Rounding.** The index page rounds rents to the nearest {{vnd:100000}}. The CSV file rounds them to the nearest {{vnd:1000}}.",
+            "**Rules version.** The 9 December 2026 snapshot was made under rules version 5. Its figures are not comparable with snapshots made under earlier rules."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "According to the index page, the 9 December 2026 snapshot drew on listings from four official eno.vn partners (GoPlus, Housing Saigon, JHouse and Saigon Cribs) and on listings posted by eno.vn members. The figures were pooled and not broken down by source. The sources change over time, and the index page names the sources behind each snapshot."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "These figures are dated",
+          "text": "Every number in this guide is as of 9 December 2026. The [District 12 rentals page](/c/rentals/d12) shows the same medians, recalculated every day, so go there for today's numbers. The [Rent Index](/hcmc-rent-index) has every district on one page, and you may cite it with a link."
+        }
+      ]
+    },
+    {
+      "id": "where-to-find-apartments-for-rent-in-district-12",
+      "title": "Where can I find apartments for rent in District 12?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On eno.vn, the [District 12 rentals page](/c/rentals/d12) lists the apartments behind these medians. For every district, go to [Ho Chi Minh City rentals](/c/rentals). If you searched for 'apartments near me', start from the district you want to live in, because listings are grouped by district."
+        },
+        {
+          "type": "p",
+          "text": "District 12 has not been an official district since 1 July 2025. Its area now falls under five wards: Dong Hung Thuan, Trung My Tay, Tan Thoi Hiep, Thoi An and An Phu Dong, as [Saigon Giai Phong](https://www.sggp.org.vn/5-phuong-moi-o-quan-12-doan-ket-doi-moi-de-phuc-vu-nguoi-dan-tot-hon-post801270.html) reported in June 2025. Listings and the index still use the name 'District 12', but a lease will show the new ward name."
+        },
+        {
+          "type": "h3",
+          "text": "How do I check whether a District 12 asking rent is fair?"
+        },
+        {
+          "type": "p",
+          "text": "Compare the listing with the dated medians for its type of home. Then check the price per m², so that a large studio is not judged against a small one."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Match the type",
+              "text": "Check whether the home is a studio or has separate bedrooms. Use the studio figure only for studios."
+            },
+            {
+              "title": "Compare with the middle half",
+              "text": "On 9 December 2026, a District 12 studio asking more than {{vnd:4200000}} was in the top quarter of listings. Check the [District 12 rentals page](/c/rentals/d12) for today's figure."
+            },
+            {
+              "title": "Work out the price per m²",
+              "text": "Divide the monthly rent by the floor area. Compare the result with the median of {{vnd:200000}} per m² from 9 December 2026."
+            },
+            {
+              "title": "Ask the poster",
+              "text": "To find out whether a home is still available and what the rent covers, message the landlord, agent or partner in eno.vn chat. A linked listing's button opens the original posting on its own site."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For viewings, leases and bills, read [renting an apartment in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner). For deposits, read [rental deposits in Vietnam](/rental-deposit-vietnam). For a guide to the area itself, see [apartment for rent in District 12](/guides/apartment-for-rent-district-12-ho-chi-minh-city)."
+        },
+        {
+          "type": "h3",
+          "text": "I searched for District 2. Where are those rents?"
+        },
+        {
+          "type": "p",
+          "text": "This guide covers District 12 only. For District 2 and other districts, start with [Ho Chi Minh City rentals](/c/rentals) and the full [Rent Index](/hcmc-rent-index). The index lists every district it has enough listings for."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Houses and rooms in District 12.** The 9 December 2026 snapshot had no District 12 listings of either type. Check the [Rent Index](/hcmc-rent-index) for later figures.",
+            "**Signed rents and individual buildings.** The index uses asking prices and does not break them down by building. Only the landlord or agent can tell you what a lease will actually cost.",
+            "**Hanoi.** Some people search for 'district 12' in Hanoi. This guide is about Ho Chi Minh City only. For Hanoi, see [renting an apartment in Hanoi](/guides/renting-an-apartment-in-hanoi).",
+            "**Choosing a neighbourhood.** For how areas compare to live in, see [where to live in Ho Chi Minh City](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the average rent for an apartment in District 12?",
+      "a": "On 9 December 2026, the eno.vn Rent Index put the median asking rent for a District 12 apartment about 29% below the Ho Chi Minh City median, from 169 listings. The index gives a median rather than an average, so a few very expensive homes do not pull the figure up. Studios made up 157 of the 169 listings. The exact amounts are in the table in this guide."
+    },
+    {
+      "q": "How much is a 1 bedroom apartment in District 12?",
+      "a": "On 9 December 2026, the eno.vn Rent Index had no District 12 median for 1-bedroom apartments. There were fewer than 10 one-bedroom listings, and the index publishes a median only from 10 listings upwards. The city-wide 1-bedroom median for that day is in this guide for comparison. The District 12 rentals page on eno.vn shows the medians recalculated daily."
+    },
+    {
+      "q": "Is District 12 cheap to rent in Ho Chi Minh City?",
+      "a": "District 12 asking rents were low compared with the city on 9 December 2026, according to the eno.vn Rent Index. The median apartment asked about 29% less than the Ho Chi Minh City median. Per square metre, District 12 asked about 20% less. Comparing studio with studio, District 12 asked about 16% less. Almost all District 12 listings were studios."
+    },
+    {
+      "q": "Are eno.vn Rent Index figures real rents or asking prices?",
+      "a": "eno.vn Rent Index figures are asking prices from live rental listings on eno.vn in Ho Chi Minh City. They are not rents from signed leases. eno.vn recalculates the index once a day and publishes a median only when at least 10 listings are behind it. A signed rent can differ from the asking price after negotiation or for a different lease length."
+    },
+    {
+      "q": "I'm moving to Ho Chi Minh City on a tight budget. Is District 12 a good place to look for a studio apartment?",
+      "a": "District 12 had many studio listings and below-average rents on 9 December 2026, according to the eno.vn Rent Index. There were 157 studio listings, and their median asking rent was about 16% below the city studio median. The cheapest quarter of studios city-wide still started lower than District 12's cheapest quarter. Check studios in other districts too before you choose District 12."
+    },
+    {
+      "q": "I found a District 12 apartment listing online. How do I know if the asking rent is fair?",
+      "a": "To judge a District 12 asking rent, compare it with the eno.vn Rent Index median and middle half for the same type of home. Then divide the rent by the floor area and compare the result with the District 12 median per square metre. On 9 December 2026 that per-square-metre median was about 20% below the city figure. Today's medians are on eno.vn's District 12 rentals page."
+    },
+    {
+      "q": "What is District 12 called now after the 2025 ward changes?",
+      "a": "Since 1 July 2025, District 12 in Ho Chi Minh City is no longer an official district. Its area is split into five wards: Dong Hung Thuan, Trung My Tay, Tan Thoi Hiep, Thoi An and An Phu Dong, as Saigon Giai Phong reported in June 2025. Rental listings and the eno.vn Rent Index still use the name District 12."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ho Chi Minh City Rent Index (CSV)",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index.csv"
+    },
+    {
+      "title": "HCMC Rent Index: median asking rent by district",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "5 phường mới ở quận 12 đoàn kết, đổi mới để phục vụ người dân tốt hơn",
+      "publisher": "Saigon Giai Phong (SGGP)",
+      "url": "https://www.sggp.org.vn/5-phuong-moi-o-quan-12-doan-ket-doi-moi-de-phuc-vu-nguoi-dan-tot-hon-post801270.html"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "getting-around-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-09",
+  "images": {
+    "hero": {
+      "id": "3640018e344681bf557b1b20977a314930ba04dd6b06f9d3052847356833e323",
+      "w": 1672,
+      "h": 941,
+      "alt": "An illustrated studio apartment opens onto a leafy neighborhood of apartment buildings beneath a soft blue sky.",
+      "caption": "A conceptual view of apartment living for the District 12 rent guide."
+    },
+    "figures": [
+      {
+        "id": "7b9672dbe68637c6dcc00023b6c2e921cef7ac76b2abf6aee1e64af42d0811f2",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-is-the-apartment-rent-in-district-12",
+        "alt": "A large group of green studio cutaways sits beside a few blue apartments with separate rooms.",
+        "caption": "Studios dominate the District 12 listing sample; illustrated quantities are symbolic."
+      }
+    ]
+  }
+}

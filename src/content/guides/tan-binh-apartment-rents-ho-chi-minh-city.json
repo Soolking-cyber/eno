@@ -1,0 +1,371 @@
+{
+  "slug": "tan-binh-apartment-rents-ho-chi-minh-city",
+  "title": "Tan Binh apartment rent: medians by size and per m² (2026)",
+  "description": "Tan Binh apartment asking rents from the eno.vn Rent Index on 9 December 2026: median, middle half, studio, 1- and 2-bedroom, per m² and the city comparison.",
+  "h1": "Apartment rents in Tan Binh District, Ho Chi Minh City: what the eno.vn Rent Index shows",
+  "eyebrow": "Rents by district",
+  "intro": "On 9 December 2026 the eno.vn Rent Index put the median asking rent for a Tan Binh apartment about 2% above the Ho Chi Minh City median, based on 225 listings. Studios asked about 9% more than the city's studio median, while one- and two-bedroom flats asked far less. eno.vn runs the index from asking prices on its live listings and recalculates it every day. The figures are asking prices, not signed leases.",
+  "keyPoints": [
+    "On 9 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) put the median Tan Binh apartment at **{{vnd:5600000}} a month**, with the middle half between {{vnd:4500000}} and {{vnd:7200000}}. This is based on 225 listings.",
+    "Medians by type on 9 December 2026, according to the eno.vn Rent Index: studio {{vnd:4900000}} (155 listings), 1-bedroom {{vnd:6800000}} (42) and 2-bedroom {{vnd:8500000}} (23). There were no 3-bedroom listings, so the index gives no figure.",
+    "On 9 December 2026 the eno.vn Rent Index put the city median for all apartments at {{vnd:5500000}}. Tan Binh was about 2% above that overall. Its 1-bedroom median was about 34% below the city's and its 2-bedroom median about 63% below.",
+    "Per square metre, the median Tan Binh apartment asked {{vnd:238000}} a month on 9 December 2026, against {{vnd:250000}} for the city, according to the eno.vn Rent Index.",
+    "These are asking prices, not signed rents. [eno.vn's Tan Binh rentals page](/c/rentals/tan-binh) shows the same medians recalculated every day."
+  ],
+  "sections": [
+    {
+      "id": "average-apartment-rent-tan-binh",
+      "title": "What is the average apartment rent in Tan Binh?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On 9 December 2026 the median asking rent for an apartment in Tan Binh District was **{{vnd:5600000}} a month**, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half of the 225 listings asked between {{vnd:4500000}} and {{vnd:7200000}}. The \"middle half\" leaves out the cheapest quarter and the dearest quarter of listings. It shows what a typical flat asks better than a simple average does."
+        },
+        {
+          "type": "table",
+          "caption": "Tan Binh District apartment asking rents, eno.vn Rent Index snapshot of 9 December 2026 (225 apartment listings; per-m² medians use only the listings that gave a floor area, shown in brackets)",
+          "headers": [
+            "Type",
+            "Listings",
+            "Median asking rent a month",
+            "Middle half",
+            "Median per m² a month"
+          ],
+          "rows": [
+            [
+              "All apartments",
+              "225",
+              "{{vnd:5600000}}",
+              "{{vnd:4500000-7200000}}",
+              "{{vnd:238000}} (162)"
+            ],
+            [
+              "Studio",
+              "155",
+              "{{vnd:4900000}}",
+              "{{vnd:4000000-6400000}}",
+              "{{vnd:250000}} (115)"
+            ],
+            [
+              "1-bedroom",
+              "42",
+              "{{vnd:6800000}}",
+              "{{vnd:5625000-7875000}}",
+              "{{vnd:226000}} (27)"
+            ],
+            [
+              "2-bedroom",
+              "23",
+              "{{vnd:8500000}}",
+              "{{vnd:7650000-11100000}}",
+              "{{vnd:217000}} (17)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Studios made up 155 of the 225 Tan Binh apartment listings on 9 December 2026, which is about 69%. That is why the median for all apartments sits close to the studio figure. A household that needs a separate bedroom should use the 1-bedroom or 2-bedroom row, not the overall median."
+        },
+        {
+          "type": "h3",
+          "text": "How much is a 1-bedroom apartment for rent in Tan Binh?"
+        },
+        {
+          "type": "p",
+          "text": "A 1-bedroom apartment in Tan Binh had a median asking rent of **{{vnd:6800000}} a month** on 9 December 2026, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half asked {{vnd:5625000-7875000}}, and the figure comes from 42 listings. Since 21 October 2026 the index counts studios in their own band. 1-bedroom figures from before that date included studios, so you cannot compare them with this one."
+        },
+        {
+          "type": "h3",
+          "text": "Why is there no 3-bedroom figure for Tan Binh?"
+        },
+        {
+          "type": "p",
+          "text": "The index publishes a district median only when a type has at least 10 listings. On 9 December 2026 Tan Binh had no apartment listings with three or more bedrooms. For a rough guide, the city-wide median for 3+ bedrooms was {{vnd:54140000}} from 271 listings on the same day, according to the [eno.vn Rent Index](/hcmc-rent-index). That figure pools every district, so treat it with care."
+        }
+      ]
+    },
+    {
+      "id": "tan-binh-vs-city-median",
+      "title": "Is Tan Binh rent above or below the city average?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Overall, Tan Binh was level with the city: on 9 December 2026 its median apartment asked about 2% more than the Ho Chi Minh City median, according to the [eno.vn Rent Index](/hcmc-rent-index). The comparison changes by size. Tan Binh studios asked more than the city's studios, while its 1- and 2-bedroom apartments asked much less."
+        },
+        {
+          "type": "table",
+          "caption": "Tan Binh against Ho Chi Minh City, median asking rent a month, eno.vn Rent Index snapshot of 9 December 2026 (listing counts in brackets)",
+          "headers": [
+            "Type",
+            "Tan Binh",
+            "Ho Chi Minh City",
+            "Tan Binh vs city"
+          ],
+          "rows": [
+            [
+              "All apartments",
+              "{{vnd:5600000}} (225)",
+              "{{vnd:5500000}} (4,253)",
+              "About 2% higher"
+            ],
+            [
+              "Studio",
+              "{{vnd:4900000}} (155)",
+              "{{vnd:4500000}} (2,864)",
+              "About 9% higher"
+            ],
+            [
+              "1-bedroom",
+              "{{vnd:6800000}} (42)",
+              "{{vnd:10300000}} (487)",
+              "About 34% lower"
+            ],
+            [
+              "2-bedroom",
+              "{{vnd:8500000}} (23)",
+              "{{vnd:23105000}} (582)",
+              "About 63% lower"
+            ],
+            [
+              "Per m², all apartments",
+              "{{vnd:238000}}",
+              "{{vnd:250000}}",
+              "About 5% lower"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tan Binh's range is also narrower. The middle half of its apartments asked {{vnd:4500000-7200000}} on 9 December 2026, according to the [eno.vn Rent Index](/hcmc-rent-index). The city's middle half was {{vnd:3900000-9700000}}. The index does not explain the gaps. The city median pools every district, including areas with different kinds of building. To compare like with like, use the district medians on the [index page](/hcmc-rent-index) or the neighbouring [Tan Phu figures](/guides/tan-phu-apartment-rents-ho-chi-minh-city)."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Small samples move",
+          "text": "The Tan Binh 2-bedroom median rests on 23 listings. A few new listings can shift a median based on that few. Check [today's Tan Binh figures](/c/rentals/tan-binh) before you quote them."
+        }
+      ]
+    },
+    {
+      "id": "rent-per-m2-tan-binh",
+      "title": "What does rent per m² tell you in Tan Binh?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In Tan Binh, larger apartments asked less for each square metre. On 9 December 2026 the median per m² was {{vnd:250000}} for a studio, {{vnd:226000}} for a 1-bedroom and {{vnd:217000}} for a 2-bedroom, according to the [eno.vn Rent Index](/hcmc-rent-index)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**A studio costs the least each month but the most for its floor area.** That makes it a good fit if the monthly total matters most.",
+            "**A 1-bedroom or 2-bedroom gives more room for the money.** It suits you if you work from home or share the flat.",
+            "**Per-m² figures come only from listings that gave a floor area.** That was 162 of the 225 Tan Binh apartments on 9 December 2026, so some listings in each row were left out.",
+            "**Use per m² to test a single listing.** Divide its asking rent by its area and compare the result with the row for its type. A figure far above the median deserves a question about what is included."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-the-eno-rent-index-works",
+      "title": "How does the eno.vn Rent Index work?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The [eno.vn Rent Index](/hcmc-rent-index) is run by eno.vn, a classifieds marketplace for expats and locals in Vietnam. It gives the median asking rent by district and type of home for the rentals listed on eno.vn in Ho Chi Minh City. It is recalculated once a day, and it measures **asking prices, not signed leases**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**What it counts:** apartments, houses and rooms with a monthly price in đồng between {{vnd:1000000}} and {{vnd:500000000}}. Offices, vehicle hire and nightly stays are left out.",
+            "**Minimum sample:** a district median appears only when a type has at least 10 listings. Below that, the index shows a dash.",
+            "**Studios:** since 21 October 2026, studios and studio duplexes have their own band. Before that date they were counted as 1-bedrooms.",
+            "**The 9 December 2026 snapshot:** it read 4,463 listings and included 4,320. Its listings came from the own listings of official eno.vn partners GoPlus, Housing Saigon, JHouse and Saigon Cribs, plus homes posted by eno.vn members. The figures were pooled, not broken down by source. The index page names the sources behind each snapshot, and they change over time.",
+            "**The data file:** every figure in this guide comes from the index's CSV file, read on 9 December 2026 (snapshot time 15:13 UTC)."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "These figures are as of 9 December 2026",
+          "text": "Every number in this guide was read from the eno.vn Rent Index on 9 December 2026. [eno.vn's Tan Binh rentals page](/c/rentals/tan-binh) shows the same medians recalculated every day, so check there for today's figures. Landlords and agents often agree a rent below the asking price."
+        }
+      ]
+    },
+    {
+      "id": "tan-binh-new-ward-names",
+      "title": "Where is Tan Binh now? The new ward names",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tan Binh is no longer an official district. Since 1 July 2025 Ho Chi Minh City has had no district level, and former Tan Binh District was split into six wards. Listings, the eno.vn Rent Index and most people still say \"Tan Binh\". Official addresses on a lease now use the new ward names."
+        },
+        {
+          "type": "table",
+          "caption": "Wards formed from former Tan Binh District on 1 July 2025, according to Thư Viện Nhà Đất's summary of Ho Chi Minh City People's Council Resolution 25/NQ-HĐND (2025)",
+          "headers": [
+            "New ward",
+            "Former wards of Tan Binh"
+          ],
+          "rows": [
+            [
+              "Tân Sơn Hòa",
+              "Wards 1, 2 and 3"
+            ],
+            [
+              "Tân Sơn Nhất",
+              "Wards 4, 5 and 7"
+            ],
+            [
+              "Tân Hòa",
+              "Wards 6, 8 and 9"
+            ],
+            [
+              "Bảy Hiền",
+              "Wards 10, 11 and 12"
+            ],
+            [
+              "Tân Bình",
+              "Wards 13 and 14 and part of Ward 15"
+            ],
+            [
+              "Tân Sơn",
+              "The rest of Ward 15"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The source for this table is [Thư Viện Nhà Đất](https://thuviennhadat.vn/bat-dong-san/ban-do-quan-tan-binh-sau-sap-nhap-tu-1-7-2025-21778.html). The city's international airport, Tan Son Nhat, was in the former district, according to [Wikipedia](https://en.wikipedia.org/wiki/T%C3%A2n_B%C3%ACnh_district). A listing may give an old ward number, a new ward name or both. Ask the landlord which ward the contract will show."
+        }
+      ]
+    },
+    {
+      "id": "apartments-for-rent-near-you-in-tan-binh",
+      "title": "How do I find apartments for rent near me in Tan Binh?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Start on [eno.vn's Tan Binh rentals page](/c/rentals/tan-binh). It lists the apartments for rent in Tan Binh on eno.vn, with the current medians above the listings. Then check each listing against the figures for its type."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Check today's medians",
+              "text": "Open [the Tan Binh rentals page](/c/rentals/tan-binh) and note the current median for the type you want. The numbers in this guide date from 9 December 2026."
+            },
+            {
+              "title": "Compare each listing with its row",
+              "text": "Put a listing's asking rent and its rent per m² next to the median and middle half for its type. A price outside the middle half needs a reason, such as size, floor, furniture or what the rent includes."
+            },
+            {
+              "title": "Ask whether the home is still available",
+              "text": "Message the landlord, agent or partner in eno.vn chat. An official eno.vn partner such as [GoPlus](/goplus) answers its own listings there. A listing linked from another site opens the original posting when you tap its button."
+            },
+            {
+              "title": "View the home, then negotiate",
+              "text": "The index shows asking prices, so the first figure is often not the final one. Before you sign, read [renting an apartment in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner) and [how rental deposits work](/rental-deposit-vietnam)."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you are still choosing between areas, the [guide to apartments by district](/guides/apartments-for-rent-ho-chi-minh-city-by-district) and the [guide to rental websites in Ho Chi Minh City](/guides/best-apartment-rental-websites-ho-chi-minh-city) compare more options."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Houses and rooms in Tan Binh:** the index had no house or room listings for Tan Binh on 9 December 2026. Check [Ho Chi Minh City rentals](/c/rentals) for what is listed now.",
+            "**Rents in other districts, including District 2:** see [rent prices by district](/guides/rent-prices) and the full [eno.vn Rent Index](/hcmc-rent-index).",
+            "**Agreed rents:** no public source on this page records signed Tan Binh leases. The agreed figure depends on your negotiation with the landlord.",
+            "**Lease terms, deposits and bills:** see [renting an apartment in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the average apartment rent in Tan Binh?",
+      "a": "On 9 December 2026 the eno.vn Rent Index put the median asking rent for an apartment in Tan Binh District about 2% above the Ho Chi Minh City median, based on 225 listings. The middle half of Tan Binh asking rents was narrower than the city's. The amounts in đồng are in the tables on this page. eno.vn's Tan Binh rentals page shows the same medians recalculated every day."
+    },
+    {
+      "q": "How much is a 1 bedroom apartment for rent in Tan Binh?",
+      "a": "A one-bedroom apartment in Tan Binh District had a median asking rent about a third below the Ho Chi Minh City one-bedroom median on 9 December 2026. That figure comes from the eno.vn Rent Index and is based on 42 listings. Since 21 October 2026 the index counts studios in their own band, so Tan Binh one-bedroom figures from before that date are not comparable. The amount in đồng is in the table on this page."
+    },
+    {
+      "q": "Is Tan Binh cheaper than the Ho Chi Minh City average for rent?",
+      "a": "For apartments overall, Tan Binh District was close to the Ho Chi Minh City median on 9 December 2026: about 2% higher, according to the eno.vn Rent Index. Tan Binh studios asked about 9% more than the city's studio median. One-bedroom apartments asked about 34% less and two-bedroom apartments about 63% less. Per square metre, Tan Binh apartments asked about 5% less than the city median."
+    },
+    {
+      "q": "Are eno.vn Rent Index figures what tenants actually pay?",
+      "a": "No. The eno.vn Rent Index is built from asking prices on live eno.vn rental listings in Ho Chi Minh City and is recalculated once a day. It does not use signed leases. Landlords and agents often agree a lower rent, so the index shows what the market asks, not what tenants pay. Treat a Tan Binh median as the starting point for negotiation, not as the final price."
+    },
+    {
+      "q": "I'm moving to Saigon for a job near the airport. Is a studio or a one-bedroom in Tan Binh better value per square metre?",
+      "a": "In Tan Binh District, a one-bedroom apartment was better value per square metre on 9 December 2026, according to the eno.vn Rent Index. The median per square metre was highest for studios, lower for one-bedroom apartments and lowest for two-bedroom apartments. A Tan Binh studio costs less each month in total but more for each square metre. The per-square-metre amounts are in the table on this page."
+    },
+    {
+      "q": "I need a 3-bedroom apartment in Tan Binh for my family. Why does the eno.vn Rent Index show no figure for it?",
+      "a": "The eno.vn Rent Index publishes a district median only when a type has at least 10 listings. On 9 December 2026 it had no Tan Binh apartment listings with three or more bedrooms. A family looking for three bedrooms in Tan Binh can check eno.vn's Tan Binh rentals page for new listings. The city-wide three-bedroom median on the index page gives a rough guide, but it pools every district."
+    },
+    {
+      "q": "Where can I see today's apartment rents in Tan Binh?",
+      "a": "eno.vn's Tan Binh rentals page, at eno.vn/c/rentals/tan-binh, shows the current median asking rents for studio, one-bedroom and two-bedroom apartments in Tan Binh District. It recalculates them every day from live listings. The figures in this guide are as of 9 December 2026. The eno.vn Rent Index page, at eno.vn/hcmc-rent-index, compares every district in Ho Chi Minh City."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ho Chi Minh City Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Ho Chi Minh City Rent Index data (CSV)",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index.csv"
+    },
+    {
+      "title": "Bản đồ quận Tân Bình sau sáp nhập từ 1/7/2025",
+      "publisher": "Thư Viện Nhà Đất",
+      "url": "https://thuviennhadat.vn/bat-dong-san/ban-do-quan-tan-binh-sau-sap-nhap-tu-1-7-2025-21778.html"
+    },
+    {
+      "title": "Tân Bình district",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/T%C3%A2n_B%C3%ACnh_district"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "getting-around-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-09",
+  "images": {
+    "hero": {
+      "id": "26c65813f459e3e379bc10857fd6f73689014af8f8740337230966b88f1fee7c",
+      "w": 1672,
+      "h": 941,
+      "alt": "An illustrated residential street has leafy balconies, apartment buildings and an open living room in muted green and cream.",
+      "caption": "A conceptual neighborhood scene for the Tan Binh apartment rental guide."
+    },
+    "figures": [
+      {
+        "id": "75274978fbd872a2aba9ceb90b3a0bd31da687048e14b870114d8b06ae0a697e",
+        "w": 1448,
+        "h": 1086,
+        "after": "rent-per-m2-tan-binh",
+        "alt": "Two illustrated rooms of different sizes share highlighted floor tiles linked to a floating tile and a blank price tag.",
+        "caption": "A conceptual illustration of comparing rent by floor area."
+      }
+    ]
+  }
+}
