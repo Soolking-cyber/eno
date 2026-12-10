@@ -1,11 +1,12 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import dynamic from 'next/dynamic'
 import type { SerializedListingCard } from '@/lib/types'
 import { Tr } from '@/context/language-context'
 import { Spinner } from '@/components/ui/spinner'
 import { useNearViewport } from '@/hooks/use-near-viewport'
+import { outlineArea } from '@/lib/geo-boundary'
 import { ListingMapPreview } from './listing-map-preview'
 
 // The one placeholder, shared by BOTH deferral stages below (pre-viewport, and
@@ -44,6 +45,13 @@ type Props = {
    * 2026-09-30, P-MAP). geo.ts approximateArea builds it; null keeps the ordinary pinned map.
    */
   approximate?: { lat: number; lng: number; radiusM: number } | null
+  /**
+   * The listing's ward when no hand point places it (geo.ts unplacedWard, checked against vn-units.json by the page): the
+   * map asks /api/geo/boundary for its outline and draws the ward's own area instead of `approximate`, which is then only
+   * the city's circle (owner 2026-12-10: a Hội An listing was drawn on the Đà Nẵng city centre). No outline (OSM has none,
+   * a failure, a refusal) keeps `approximate`, as before.
+   */
+  ward?: { name: string; province: string } | null
   /** The touch preview's look (listing-map-preview.tsx): 'sheet' on the rental listing page's phone sheet (owner-approved
    *  2026-11-14, cook r05 "rental-c") — every class it adds is `max-md:`; the live map is the same for every look. */
   look?: 'default' | 'sheet'
@@ -88,13 +96,35 @@ const coarseNow = () => window.matchMedia?.(COARSE).matches ?? false
  *  full-size, so it is the natural target. The hook fails open where IntersectionObserver
  *  is missing (old WebViews, jsdom) — there the map simply mounts as it does today.
  *  The touch preview rides the same gate, so its tiles are not fetched before the reader is near. */
-export function ListingDetailMap({ listings, activeDistrict, approximate = null, look = 'default' }: Props) {
+export function ListingDetailMap({ listings, activeDistrict, approximate: cityArea = null, ward = null, look = 'default' }: Props) {
   // ⚠️ 200 px, NOT THE HOOK'S FULL VIEWPORT (SEO Site Checkup 2026-11-29): the map's heading sits ~1,400 px down a
   // 1366×900 PDP, inside a viewport's lead, so every desktop view fetched Leaflet and 16 CARTO PNG tiles (~270 KB, ~17
   // requests — the audit's "outdated image format" and "page objects") for a map most readers never scroll to. Now it mounts
   // once the reader scrolls to within 200 px of it.
   const { ref, near } = useNearViewport<HTMLDivElement>('200px 0px')
   const touch = useSyncExternalStore<boolean | null>(subscribeCoarse, coarseNow, () => null)
+  // The ward's area, once asked (only when near, as the map itself): keyed by the ward, so a stale answer is never drawn.
+  const wardKey = ward ? `${ward.province}|${ward.name}` : null
+  const [wardArea, setWardArea] = useState<{ key: string; area: Props['approximate'] } | null>(null)
+  useEffect(() => {
+    if (!ward || !wardKey || !near) return
+    // The FIRST answer is drawn and nothing after it: a late outline moving a circle already shown is the move this avoids.
+    let done = false
+    const settle = (area: Props['approximate']) => { if (!done) { done = true; setWardArea({ key: wardKey, area }) } }
+    // A cold ward waits on OpenStreetMap (≤6 s at the route); past 10 s the city's area is drawn rather than a spinner. A
+    // timer, not AbortSignal.timeout: iOS below 16 has no such call, and its readers would wait on the browser's own minute.
+    const timer = setTimeout(() => settle(null), 10_000)
+    const q = new URLSearchParams({ kind: 'ward', name: ward.name, province: ward.province })
+    fetch(`/api/geo/boundary?${q}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { boundary?: unknown } | null) => settle(outlineArea(d?.boundary as Parameters<typeof outlineArea>[0])))
+      .catch(() => settle(null))
+    return () => { done = true; clearTimeout(timer) }
+  }, [wardKey, near])
+  // Until the ward's answer is in, the placeholder: drawing the city's circle first and then moving it is the wrong place
+  // shown and taken back.
+  const wardPending = wardKey !== null && wardArea?.key !== wardKey
+  const approximate = wardKey !== null && wardArea?.key === wardKey ? (wardArea.area ?? cityArea) : cityArea
   const liveMap = () => (
     <ListingsMap
       /* No listings on an approximate map: every listing becomes a pin, and a pin is the claim being
@@ -109,7 +139,7 @@ export function ListingDetailMap({ listings, activeDistrict, approximate = null,
 
   return (
     <div ref={ref} className="w-full h-full">
-      {!near || touch === null ? (
+      {!near || touch === null || wardPending ? (
         <MapPlaceholder />
       ) : touch ? (
         // A PDP always passes its one listing; with none there is nothing to picture — and a

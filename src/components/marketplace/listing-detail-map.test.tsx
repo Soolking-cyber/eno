@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import * as React from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { SerializedListingCard } from '@/lib/types'
 
 vi.mock('@/context/language-context', () => ({
@@ -203,5 +203,90 @@ describe('ListingDetailMap look="sheet"', () => {
     render(<ListingDetailMap listings={[listing]} activeDistrict="all" look="sheet" approximate={{ lat: 12.6667, lng: 108.05, radiusM: 4000 }} />)
     const area = screen.getByRole('button', { name: 'Open map' }).querySelector('[data-map-area]')!
     expect(area.className.split(' ')).toEqual(expect.arrayContaining(['border-brand', 'bg-brand/15', 'max-md:border-foreground', 'max-md:bg-foreground/8']))
+  })
+})
+
+describe('ListingDetailMap — the ward\'s own area (owner 2026-12-10: a Hội An listing drawn on the Đà Nẵng centre)', () => {
+  const daNangCentre = { lat: 16.0471, lng: 108.2068, radiusM: 4000 }
+  const hoiAnOutline = { type: 'Polygon', coordinates: [[[108.304, 15.855], [108.361, 15.855], [108.361, 15.886], [108.304, 15.886], [108.304, 15.855]]] }
+  const ward = { name: 'Hội An', province: 'Đà Nẵng' }
+  const tileSrcs = () => Array.from(screen.getByRole('button', { name: 'Open map' }).querySelectorAll('img')).map((t) => t.getAttribute('src'))
+
+  it('asks for the ward\'s outline and draws its area — the same picture as that area given directly', async () => {
+    coarse = true
+    const asked: string[] = []
+    vi.stubGlobal('fetch', vi.fn(async (u: string) => { asked.push(u); return { ok: true, json: async () => ({ boundary: hoiAnOutline }) } }))
+    render(<ListingDetailMap listings={[listing]} activeDistrict="Hội An" approximate={daNangCentre} ward={ward} />)
+    await waitFor(() => expect(tileSrcs().length).toBeGreaterThan(0))
+    expect(asked).toEqual([`/api/geo/boundary?kind=ward&name=${encodeURIComponent('Hội An').replace(/%20/g, '+')}&province=${encodeURIComponent('Đà Nẵng').replace(/%20/g, '+')}`])
+    const viaWard = tileSrcs()
+    cleanup()
+    const { outlineArea } = await import('@/lib/geo-boundary')
+    render(<ListingDetailMap listings={[listing]} activeDistrict="Hội An" approximate={outlineArea(hoiAnOutline)} />)
+    expect(tileSrcs()).toEqual(viaWard)
+    cleanup()
+    render(<ListingDetailMap listings={[listing]} activeDistrict="Hội An" approximate={daNangCentre} />)
+    expect(tileSrcs()).not.toEqual(viaWard)
+  })
+
+  it('the placeholder until the answer is in — never the city\'s circle first', async () => {
+    coarse = true
+    let answer: (v: unknown) => void = () => {}
+    vi.stubGlobal('fetch', vi.fn(() => new Promise((r) => { answer = r })))
+    render(<ListingDetailMap listings={[listing]} activeDistrict="Hội An" approximate={daNangCentre} ward={ward} />)
+    expect(screen.queryByRole('button', { name: 'Open map' })).toBeNull()
+    expect(screen.getByText('Loading map…')).toBeTruthy()
+    await act(async () => { answer({ ok: true, json: async () => ({ boundary: hoiAnOutline }) }) })
+    expect(await screen.findByRole('button', { name: 'Open map' })).toBeTruthy()
+  })
+
+  it('no outline, a refusal or a failure keeps the city\'s area, as before', async () => {
+    coarse = true
+    render(<ListingDetailMap listings={[listing]} activeDistrict="Hội An" approximate={daNangCentre} />)
+    const before = tileSrcs()
+    cleanup()
+    for (const reply of [
+      async () => ({ ok: true, json: async () => ({ boundary: null }) }),
+      async () => ({ ok: false, json: async () => ({}) }),
+      async () => { throw new Error('offline') },
+    ]) {
+      vi.stubGlobal('fetch', vi.fn(reply))
+      render(<ListingDetailMap listings={[listing]} activeDistrict="Hội An" approximate={daNangCentre} ward={ward} />)
+      await waitFor(() => expect(tileSrcs().length).toBeGreaterThan(0))
+      expect(tileSrcs()).toEqual(before)
+      cleanup()
+    }
+  })
+
+  it('an answer that never comes: the city\'s area after 10 s, and a late outline does not move it', async () => {
+    coarse = true
+    render(<ListingDetailMap listings={[listing]} activeDistrict="Hội An" approximate={daNangCentre} />)
+    await waitFor(() => expect(tileSrcs().length).toBeGreaterThan(0))
+    const before = tileSrcs()
+    cleanup()
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    try {
+      let answer: (v: unknown) => void = () => {}
+      vi.stubGlobal('fetch', vi.fn(() => new Promise((r) => { answer = r })))
+      render(<ListingDetailMap listings={[listing]} activeDistrict="Hội An" approximate={daNangCentre} ward={ward} />)
+      expect(screen.queryByRole('button', { name: 'Open map' })).toBeNull()
+      await act(async () => { vi.advanceTimersByTime(10_000) })
+      vi.useRealTimers()
+      await waitFor(() => expect(tileSrcs().length).toBeGreaterThan(0))
+      expect(tileSrcs()).toEqual(before)
+      await act(async () => { answer({ ok: true, json: async () => ({ boundary: hoiAnOutline }) }) })
+      expect(tileSrcs()).toEqual(before)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('no ward: nothing is asked', () => {
+    coarse = true
+    const f = vi.fn()
+    vi.stubGlobal('fetch', f)
+    render(<ListingDetailMap listings={[listing]} activeDistrict="all" approximate={daNangCentre} />)
+    expect(screen.getByRole('button', { name: 'Open map' })).toBeTruthy()
+    expect(f).not.toHaveBeenCalled()
   })
 })

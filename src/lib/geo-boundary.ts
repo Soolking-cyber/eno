@@ -359,3 +359,60 @@ export function boundaryCacheKey(kind: BoundaryKind, name: string, province: str
   const norm = (v: string) => v.normalize('NFC').trim().toLowerCase().replace(/\s+/g, ' ')
   return `${kind}|${norm(province)}|${norm(name)}`
 }
+
+/**
+ * THE CIRCLE A WARD TAKES UP, from its own outline (owner 2026-12-10, a seller's report: "the map on my listing shows Da
+ * Nang city centre, but the listing is in Hoi An … The map circle seems to use a fixed Da Nang point no matter which ward
+ * is chosen"). geo.ts has hand-typed centres for a few dozen districts only; every other ward of the 3,321 fell back to its
+ * province's centre — Hội An, a ward of Đà Nẵng since the 2025 reform, was drawn on the old city centre ~25 km north. The
+ * listing page now asks /api/geo/boundary for the ward and draws this: the outline's area centroid, with the radius of a
+ * circle of the same area, so the circle sits on the ward and is about its size.
+ * ⚠️ AREA-WEIGHTED OVER EVERY OUTER RING (a MultiPolygon is islands plus mainland), holes ignored: a ward's holes are other
+ * wards' enclaves, a few percent of its area at most. Worked in metres on a local flat projection, which is exact enough
+ * across one ward.
+ * ⛔ null FOR ANYTHING THAT IS NOT A POLYGON WITH AREA IN VIETNAM'S BOX, so the caller keeps the area it had rather than
+ * drawing a guess.
+ */
+export function outlineArea(geometry: { type?: string; coordinates?: unknown } | null | undefined): { lat: number; lng: number; radiusM: number } | null {
+  const rings: Ring[] = []
+  if (geometry?.type === 'Polygon' && Array.isArray(geometry.coordinates)) rings.push((geometry.coordinates as Ring[])[0])
+  else if (geometry?.type === 'MultiPolygon' && Array.isArray(geometry.coordinates)) {
+    for (const poly of geometry.coordinates as Ring[][]) if (Array.isArray(poly)) rings.push(poly[0])
+  }
+  const valid = rings.filter((r) => Array.isArray(r) && r.length >= 4 && r.every((p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1])))
+  if (!valid.length) return null
+  const [lng0, lat0] = valid[0][0]
+  const kx = 111320 * Math.cos((lat0 * Math.PI) / 180)
+  const ky = 110540
+  let area = 0
+  let cx = 0
+  let cy = 0
+  for (const ring of valid) {
+    let a = 0
+    let x = 0
+    let y = 0
+    for (let i = 0; i < ring.length - 1; i++) {
+      const x0 = (ring[i][0] - lng0) * kx
+      const y0 = (ring[i][1] - lat0) * ky
+      const x1 = (ring[i + 1][0] - lng0) * kx
+      const y1 = (ring[i + 1][1] - lat0) * ky
+      const f = x0 * y1 - x1 * y0
+      a += f
+      x += (x0 + x1) * f
+      y += (y0 + y1) * f
+    }
+    if (a === 0) continue
+    // A ring's centroid is (x, y) / 3a; weighted by its area |a/2| that is (x, y) / 6 · sign(a).
+    const s = Math.sign(a)
+    area += Math.abs(a) / 2
+    cx += (x / 6) * s
+    cy += (y / 6) * s
+  }
+  if (!(area > 0)) return null
+  const lng = lng0 + cx / area / kx
+  const lat = lat0 + cy / area / ky
+  if (!(lat >= 8 && lat <= 24 && lng >= 102 && lng <= 118)) return null
+  // A small inner-city ward is still drawn as a readable area; a huge rural commune is still a place, not half a province.
+  const radiusM = Math.min(15000, Math.max(600, Math.sqrt(area / Math.PI)))
+  return { lat, lng, radiusM: Math.round(radiusM) }
+}

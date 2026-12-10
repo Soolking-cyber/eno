@@ -4,6 +4,7 @@ import {
   countPoints,
   districtQueryAliases,
   districtQueryCandidates,
+  outlineArea,
   pickBoundary,
   simplifyGeometry,
   simplifyRing,
@@ -408,5 +409,56 @@ describe('districtQueryCandidates', () => {
   it('collapses a duplicate scope', () => {
     const q = districtQueryCandidates('Quận 1', 'Việt Nam').map((c) => c.q)
     expect(q).toEqual(['Quận 1, Việt Nam'])
+  })
+})
+
+describe('outlineArea — the circle a ward takes up (owner 2026-12-10: a Hội An listing drawn on the Đà Nẵng centre)', () => {
+  // Hội An ward's live outline box (measured 2026-12-10): lng 108.304–108.361, lat 15.855–15.886.
+  const box = (w: number, s: number, e: number, n: number): [number, number][] => [[w, s], [e, s], [e, n], [w, n], [w, s]]
+  const hoiAn = box(108.304, 15.855, 108.361, 15.886)
+
+  it('a rectangle: its centre, and the radius of a circle of its area', () => {
+    const a = outlineArea({ type: 'Polygon', coordinates: [hoiAn] })!
+    expect(a.lat).toBeCloseTo(15.8705, 3)
+    expect(a.lng).toBeCloseTo(108.3325, 3)
+    // ~6.1 km × ~3.4 km ≈ 20.8 km² → r ≈ 2.57 km
+    const areaM2 = (108.361 - 108.304) * 111320 * Math.cos((15.855 * Math.PI) / 180) * (15.886 - 15.855) * 110540
+    expect(a.radiusM).toBeGreaterThan(Math.sqrt(areaM2 / Math.PI) * 0.97)
+    expect(a.radiusM).toBeLessThan(Math.sqrt(areaM2 / Math.PI) * 1.03)
+    // …about 25 km south of the old city-centre point the map used to draw (geo.ts PLACE_COORDS.danang).
+    expect(a.lat).toBeLessThan(16.0471 - 0.15)
+  })
+
+  it('the winding does not matter', () => {
+    const cw = outlineArea({ type: 'Polygon', coordinates: [[...hoiAn].reverse()] })!
+    const ccw = outlineArea({ type: 'Polygon', coordinates: [hoiAn] })!
+    expect(cw.lat).toBeCloseTo(ccw.lat, 6)
+    expect(cw.lng).toBeCloseTo(ccw.lng, 6)
+    expect(cw.radiusM).toBe(ccw.radiusM)
+  })
+
+  it('a MultiPolygon is weighted by area: the mainland pulls the centre, the island adds its area', () => {
+    const main = box(108.0, 15.0, 108.2, 15.2)
+    const island = box(108.5, 15.0, 108.52, 15.02)
+    const a = outlineArea({ type: 'MultiPolygon', coordinates: [[main], [island]] })!
+    const m = outlineArea({ type: 'Polygon', coordinates: [main] })!
+    expect(a.lng).toBeGreaterThan(m.lng)
+    expect(a.lng).toBeLessThan(m.lng + 0.01)
+    expect(a.radiusM).toBeGreaterThan(m.radiusM)
+  })
+
+  it('the radius is kept readable for a tiny ward and bounded for a huge commune', () => {
+    expect(outlineArea({ type: 'Polygon', coordinates: [box(106.7, 10.77, 106.701, 10.771)] })!.radiusM).toBe(600)
+    expect(outlineArea({ type: 'Polygon', coordinates: [box(107.0, 15.0, 108.0, 16.0)] })!.radiusM).toBe(15000)
+  })
+
+  it('null for anything it cannot place: no geometry, a point, a degenerate ring, junk, or outside Vietnam', () => {
+    expect(outlineArea(null)).toBeNull()
+    expect(outlineArea(undefined)).toBeNull()
+    expect(outlineArea({ type: 'Point', coordinates: [108.3, 15.8] })).toBeNull()
+    expect(outlineArea({ type: 'Polygon', coordinates: [[[108.3, 15.8], [108.4, 15.8], [108.3, 15.8], [108.3, 15.8]]] })).toBeNull()
+    expect(outlineArea({ type: 'Polygon', coordinates: 'x' })).toBeNull()
+    expect(outlineArea({ type: 'Polygon', coordinates: [[[108.3, 15.8], ['a', 15.9], [108.4, 15.9], [108.3, 15.8]]] })).toBeNull()
+    expect(outlineArea({ type: 'Polygon', coordinates: [box(2.0, 48.8, 2.1, 48.9)] })).toBeNull()
   })
 })

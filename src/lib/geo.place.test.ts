@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { normalizePlace, placeCoordinates, getListingCoordinates, approximateArea } from './geo'
+import { normalizePlace, placeCoordinates, getListingCoordinates, approximateArea, unplacedWard } from './geo'
 
 // ⛔ THE REGRESSION THIS FILE EXISTS FOR. The old city table tested `city.includes('hanoi')` —
 // no space — against city values that all carry one, so it matched nothing and every listing
@@ -119,5 +119,26 @@ describe('approximateArea — the area, never a guessed point (P-MAP, 2026-09-30
   })
   it('an unrecognised city is null — no area drawn in Saigon by default', () => {
     expect(approximateArea({ city: 'Nowhereville', district: null })).toBeNull()
+  })
+})
+
+describe('unplacedWard — the ward the listing page outlines (owner 2026-12-10)', () => {
+  it('a ward no hand point knows: Hội An, Đà Nẵng — the seller\'s report, drawn on the city centre until now', () => {
+    expect(unplacedWard({ city: 'Đà Nẵng', district: 'Hội An' })).toEqual({ name: 'Hội An', province: 'Đà Nẵng' })
+    expect(unplacedWard({ city: 'Hà Nội', district: 'Long Biên' })).toEqual({ name: 'Long Biên', province: 'Hà Nội' })
+  })
+
+  it('a hand-placed district keeps its point: nothing to ask', () => {
+    expect(unplacedWard({ city: 'Đà Nẵng', district: 'Sơn Trà' })).toBeNull()
+    expect(unplacedWard({ city: 'Hồ Chí Minh', district: 'Quận 7' })).toBeNull()
+  })
+
+  it('no district, the city repeated as its district, or a city we do not know: nothing to ask', () => {
+    expect(unplacedWard({ city: 'Đà Nẵng', district: '' })).toBeNull()
+    expect(unplacedWard({ city: 'Đà Nẵng', district: null })).toBeNull()
+    expect(unplacedWard({ city: 'Đà Nẵng', district: 'Đà Nẵng' })).toBeNull()
+    expect(unplacedWard({ city: 'Hà Nội', district: ' Ha Noi ' })).toBeNull()
+    expect(unplacedWard({ city: 'Atlantis', district: 'Hội An' })).toBeNull()
+    expect(unplacedWard({ city: '', district: 'Hội An' })).toBeNull()
   })
 })

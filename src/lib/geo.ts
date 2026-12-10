@@ -166,6 +166,23 @@ export function approximateArea(listing: { city?: string | null; district?: stri
   return { lat: p.lat, lng: p.lng, radiusM: p.byDistrict ? 1500 : 4000 }
 }
 
+/**
+ * THE WARD TO OUTLINE, for a listing whose district no hand point places (owner 2026-12-10, a seller in Hội An whose map
+ * showed the Đà Nẵng city centre): its name and province, for the listing page to ask /api/geo/boundary and draw the
+ * ward's own area (geo-boundary.ts outlineArea). null when there is no district, when it only repeats the city
+ * ("Đà Nẵng, Đà Nẵng"), when the city is not one we know (approximateArea draws no map then), or when a hand point
+ * already places it — those keep their point, as before.
+ * ⚠️ A pre-2025 district name that is now also a ward's ("Long Biên", "Cẩm Lệ") is drawn as that ward: a part of the old
+ * district rather than all of it, which is still inside it — where the city centre was not.
+ */
+export function unplacedWard(listing: { city?: string | null; district?: string | null }): { name: string; province: string } | null {
+  const name = listing.district?.trim()
+  const province = listing.city?.trim()
+  if (!name || !province || normalizePlace(name) === normalizePlace(province)) return null
+  const p = placeCoordinates(province, name)
+  return p.matched && !p.byDistrict ? { name, province } : null
+}
+
 export function getListingCoordinates(listing: Pick<SerializedListingCard, 'id' | 'lat' | 'lng' | 'city' | 'district'>) {
   if (hasRealCoords(listing.lat, listing.lng)) {
     return { lat: listing.lat as number, lng: listing.lng as number }
