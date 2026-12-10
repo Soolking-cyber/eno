@@ -129,6 +129,12 @@ export const JOB_BOARDS = {
   // pages; the pipeline (~/eno-lead-pipeline src/cli/linkedinJobs.ts) keeps the employer's own posting whenever a board above has
   // it, so only a vacancy no employer site lists is linked here. Expat roles only, scoped like every board. The id is the job id.
   linkedin: { sellerId: 'linkedin-com-import-seller-0001', name: 'LinkedIn', hosts: ['www.linkedin.com', 'linkedin.com'], id: /^\/jobs\/view\/(\d{6,15})$/ },
+  // Added 2026-12-10 on the owner's word ("you pick for me", after the 12-09 source research): three Ho Chi Minh City
+  // international schools' own WordPress job feeds. Robots allows them and no terms clause forbids reuse. The id is the
+  // post's slug; WordPress serves a language prefix (/vi/, /en/) before some of them.
+  sna: { sellerId: 'sna-edu-vn-import-seller-0001', name: 'International Schools of North America (SNA)', hosts: ['sna.edu.vn', 'www.sna.edu.vn'], id: /^\/(?:vi\/|en\/)?tuyendung\/([^/]+)\/?$/ },
+  pennschool: { sellerId: 'pennschool-edu-vn-import-seller-0001', name: 'PennSchool', hosts: ['pennschool.edu.vn', 'www.pennschool.edu.vn'], id: /^\/(?:vi\/|en\/)?careers\/([^/]+)\/?$/ },
+  wass: { sellerId: 'wass-edu-vn-import-seller-0001', name: 'WASS (Western Australian International School System)', hosts: ['wass.edu.vn', 'www.wass.edu.vn'], id: /^\/(?:vi\/|en\/)?careers\/([^/]+)\/?$/ },
 } as const satisfies Record<string, Board>
 export type BoardKey = keyof typeof JOB_BOARDS
 
@@ -140,7 +146,7 @@ export const JOB_SOURCES: Record<string, BoardKey> = {
   'tefl-org': 'teflorg', vas: 'vas', eiv: 'eiv', nordanglia: 'nordanglia', inspired: 'inspired',
   'vieclam24h-teach': 'vieclam24h', 'vieclam24h-english': 'vieclam24h', rmit: 'rmit', tta: 'tta',
   vietnamworks: 'vietnamworks', tesljobs: 'tesljobs', fpt: 'fpt', wish: 'wish', asq: 'asq', languagelink: 'languagelink', eslbase: 'eslbase',
-  linkedin: 'linkedin',
+  linkedin: 'linkedin', sna: 'sna', pennschool: 'pennschool', wass: 'wass',
 }
 
 export const JOB_SELLER_IDS: string[] = Object.values(JOB_BOARDS).map((b) => b.sellerId)
