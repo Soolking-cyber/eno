@@ -21,7 +21,7 @@ import { PopupPlace } from './place-name'
 import { useFavorites } from '@/context/favorites-context'
 import { LocalizedText } from './listing-content'
 import { mayHaveSavedRow } from '@/lib/i18n/mt-saved'
-import { getListingCoordinates } from '@/lib/geo'
+import { getListingCoordinates, hasRealCoords, wardAreaKey } from '@/lib/geo'
 import { radiusBoundingBox } from '@/lib/geo-radius'
 import { MAP_GLYPH_LABEL, MAP_GLYPH_PATH, mapGlyphFor, type MapGlyph } from '@/lib/listing-map-glyph'
 import { MapBuildingCard } from './map-building-card'
@@ -139,6 +139,11 @@ type Props = {
    * listings with it, so there is no pin. Absent everywhere but the PDP (listing-detail-map.tsx).
    */
   approximate?: { lat: number; lng: number; radiusM: number } | null
+  /**
+   * The centres of the wards no hand point places (/api/geo/ward-areas, keyed by geo.ts wardAreaKey): a row with no stored
+   * point is pinned in its ward instead of on its city's centre (owner 2026-12-10, a Hội An listing on the Đà Nẵng centre).
+   */
+  wardAreas?: Readonly<Record<string, { lat: number; lng: number }>> | null
   /** Follow the app's dark scheme with CARTO's dark basemap. PDP only — the explorer keeps light_all. */
   themedBasemap?: boolean
 }
@@ -372,7 +377,9 @@ function MapCredit({ className }: { className?: string }) {
   )
 }
 
-export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedId, onHover, focusId, nearby, areaKey, onPinOpen, onMove, buildings, selectedBuilding, onSelectBuilding, feedParams, boundary, districtShapes, onSelectDistrict, approximate = null, themedBasemap = false }: Props) {
+export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedId, onHover, focusId, nearby, areaKey, onPinOpen, onMove, buildings, selectedBuilding, onSelectBuilding, feedParams, boundary, districtShapes, onSelectDistrict, approximate = null, themedBasemap = false, wardAreas = null }: Props) {
+  // Every pin, card and travel estimate reads a row's place through this: its stored point, else its ward's centre, else its city's.
+  const coordsOf = (l: Parameters<typeof getListingCoordinates>[0]) => getListingCoordinates(l, wardAreas)
   const { lang: uiLang, tr } = useLanguage()
   const { isFavorite, toggle } = useFavorites()
   const { currency: shownCurrency, fromLanguage, rates: fxRates } = useCurrency()
@@ -438,6 +445,9 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
   const districtLayerRef = useRef<any>(null) // the pick-a-district hover/click layer
   const areaShapeRef = useRef<any>(null) // the area-search overlay — a RECTANGLE, see below
   const fitKeyRef = useRef<string>('') // last filter signature we auto-fit bounds for
+  const fittedIdsRef = useRef<Set<string>>(new Set()) // the rows that fit was made for
+  const wardFitRef = useRef(0) // of those, how many sat at their ward's centre when the view was last fitted (wardAreas)
+  const userTouchedRef = useRef(false) // the reader has pressed, scrolled or keyed the map since that fit
   const [ready, setReady] = useState(false)
   // Leaflet script failed to load (offline / blocked) — without this the overlay
   // spinner spins forever. `loadTry` re-runs the loader effect on Retry.
@@ -579,7 +589,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     const map = mapInstanceRef.current, el = mapRef.current
     if (!map || !el) return
     const { w: cw, h: ch } = cardDims()
-    const { lat, lng } = getListingCoordinates(l)
+    const { lat, lng } = coordsOf(l)
     const pt = map.latLngToContainerPoint([lat, lng])
     const W = el.clientWidth
     /**
@@ -607,7 +617,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     const map = mapInstanceRef.current, el = mapRef.current
     if (!map || !el) return
     const L = (window as any).L
-    const { lat, lng } = getListingCoordinates(l)
+    const { lat, lng } = coordsOf(l)
     const z = map.getZoom()
     const pt = map.project([lat, lng], z)
     // Push the pin BELOW centre by ~half the card height so the card — which pops ABOVE the
@@ -929,11 +939,20 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
       }
     })
     mapInstanceRef.current = map
+    // The reader's own hand on the map (a press, a wheel, a key) since the last fit: a late ward answer then never refits.
+    const touchEl = mapRef.current
+    const touched = () => { userTouchedRef.current = true }
+    touchEl?.addEventListener('pointerdown', touched)
+    touchEl?.addEventListener('wheel', touched, { passive: true })
+    touchEl?.addEventListener('keydown', touched)
     const sizer = setTimeout(() => map.invalidateSize(), 80)
     // Destroy the map + its global listeners on unmount (e.g. toggling away from
     // map view) — otherwise each toggle leaks a Leaflet instance + DOM listeners.
     return () => {
       clearTimeout(sizer)
+      touchEl?.removeEventListener('pointerdown', touched)
+      touchEl?.removeEventListener('wheel', touched)
+      touchEl?.removeEventListener('keydown', touched)
       // Halt any in-flight pan/zoom/fly animation BEFORE removing the map: an animation
       // frame that runs after remove() reads getPosition(_mapPane) on a deleted pane →
       // "Cannot read properties of undefined (reading '_leaflet_pos')". stop() cancels it.
@@ -1090,7 +1109,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     // ⚠️ With grouping on, a drilled-in tower contributes NO individual pins — its units are all at
     // the building's own coordinate and are read in the list, not on the map.
     pinnedIndividually.forEach((l) => {
-      const { lat, lng } = getListingCoordinates(l)
+      const { lat, lng } = coordsOf(l)
       bounds.push([lat, lng])
       const lGlyph = mapGlyphFor(l.subcategorySlug)
       // `eno-sid-<shop>` — the hidden-shops stylesheet (src/lib/hidden-sellers.ts) takes a blocked shop's pins off the map
@@ -1177,6 +1196,16 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     const nearKey = nearby ? `${nearby.lat.toFixed(3)},${nearby.lng.toFixed(3)},${nearby.radiusKm}` : ''
     const fitKey = `${activeDistrict}|${areaKey ?? ''}|${nearKey}|${listings[0]?.id ?? ''}`
     /**
+     * THE WARD CENTRES LANDING (wardAreas, 2026-12-10): a row's pin moves from its city's centre to its ward (Hội An is 24 km
+     * from Đà Nẵng's), out of the view just fitted. The view fits once more when more of THE FITTED ROWS sit in their ward —
+     * the rows the fit was made for, so an infinite-scroll append (above) never refits — and only while the reader has not
+     * touched the map since that fit (`userTouchedRef`), so a pan or a zoom is never undone, however late the answer (Opus gate).
+     */
+    const inWard = (l: SerializedListingCard) => !!wardAreas && !hasRealCoords(l.lat, l.lng) && !!l.district && !!wardAreas[wardAreaKey(l.city, l.district)]
+    const fitted = fitKeyRef.current === fitKey ? fittedIdsRef.current : new Set(listings.map((l) => l.id))
+    const inWards = listings.reduce((n, l) => n + (fitted.has(l.id) && inWard(l) ? 1 : 0), 0)
+    const wardsLanded = fitKeyRef.current === fitKey && !selectedBuilding && !userTouchedRef.current && inWards > wardFitRef.current
+    /**
      * ⛔ DO NOT AUTO-FIT WHILE A BUILDING IS SELECTED. `fitKey` includes `listings[0].id`, so
      * drilling into a tower changes it and would fit to `bounds` — which holds EVERY building pin,
      * zooming the map out at the exact moment the reader asked to look at one tower. The dedicated
@@ -1186,8 +1215,14 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
      */
     if (fitKeyRef.current !== fitKey && selectedBuilding) {
       fitKeyRef.current = fitKey
-    } else if (fitKeyRef.current !== fitKey) {
+      // No fit here, so nothing for a ward answer to refit to (the flyTo owns the view): the reader's place stands.
+      fittedIdsRef.current = fitted
+      wardFitRef.current = inWards
+      userTouchedRef.current = true
+    } else if (fitKeyRef.current !== fitKey || wardsLanded) {
+      if (fitKeyRef.current !== fitKey) { fittedIdsRef.current = fitted; userTouchedRef.current = false }
       fitKeyRef.current = fitKey
+      wardFitRef.current = inWards
       if (nearby && areaShapeRef.current) {
         // Fly to the selected radius — show exactly the area the buyer chose.
         map.fitBounds(areaShapeRef.current.getBounds(), { padding: [30, 30] })
@@ -1200,7 +1235,7 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     // position → the '_leaflet_pos' crash. The ref check skips a map that's been torn down.
     const sizeT = setTimeout(() => { if (mapInstanceRef.current === map) map.invalidateSize() }, 80)
     return () => clearTimeout(sizeT)
-  }, [listings, ready, activeDistrict, areaKey, nearby, locale, buildings, selectedBuilding])
+  }, [listings, ready, activeDistrict, areaKey, nearby, locale, buildings, selectedBuilding, wardAreas])
 
   // A theme flip swaps the basemap's URL in place — no new map, no lost viewport. A no-op for every
   // host that did not opt in (`tileStyle` is then always light_all).
@@ -1453,7 +1488,9 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
     if (!ready || !focusId || !mapInstanceRef.current) return
     const l = listings.find((x) => x.id === focusId)
     if (!l) return
-    const { lat, lng } = getListingCoordinates(l)
+    const { lat, lng } = coordsOf(l)
+    // A view the reader asked for: a late ward answer must not refit it away (Opus gate 2026-12-10).
+    userTouchedRef.current = true
     mapInstanceRef.current.flyTo([lat, lng], 15, { duration: 0.6 })
   }, [focusId, ready])
 
@@ -1698,13 +1735,13 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
                       {/* Same order as <ListingCard>: price → one-line title (owner, 2026-09-13). */}
                       <Price native price={card.price} currency={card.currency} priceUnit={card.priceUnit} listingType={card.listingType} linked={card.isPartnerBooking} className="block text-sm leading-tight" />
                       <span className="block truncate text-xs text-foreground"><LocalizedText text={card.title} vi={card.titleVi} i18n={card.titleI18n} fresh={mayHaveSavedRow(card.postedAt, card.sellerId)} /></span>
-                      <span className="mt-0.5 block"><MapTravel to={getListingCoordinates(card)} userLoc={userLoc} state={locState} onRequest={requestLoc} compact /></span>
+                      <span className="mt-0.5 block"><MapTravel to={coordsOf(card)} userLoc={userLoc} state={locState} onRequest={requestLoc} compact /></span>
                     </span>
                   </a>
                 </Button>
                 {/* No trust number on a browse surface (owner, 2026-11-10; listing-card.tsx has the note): the partner plate only. */}
                 {card.seller.officialPartner && <PartnerBadge asLink={false} className="shrink-0" />}
-                <MapsDirectionsButton to={getListingCoordinates(card)} className="h-8 w-8 shrink-0" />
+                <MapsDirectionsButton to={coordsOf(card)} className="h-8 w-8 shrink-0" />
               </div>
             ) : (
               <>
@@ -1774,9 +1811,9 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
                     The Google Maps directions FAB floats in the card's bottom-right corner
                     (opposite the favorite heart), clear of the short estimate text. */}
                 <div className="px-3 pb-3 pr-12">
-                  <MapTravel to={getListingCoordinates(card)} userLoc={userLoc} state={locState} onRequest={requestLoc} />
+                  <MapTravel to={coordsOf(card)} userLoc={userLoc} state={locState} onRequest={requestLoc} />
                 </div>
-                <MapsDirectionsButton to={getListingCoordinates(card)} className="absolute bottom-2.5 right-2.5 z-10 h-9 w-9" />
+                <MapsDirectionsButton to={coordsOf(card)} className="absolute bottom-2.5 right-2.5 z-10 h-9 w-9" />
               </>
             )}
           </div>

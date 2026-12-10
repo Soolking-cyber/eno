@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { normalizePlace, placeCoordinates, getListingCoordinates, approximateArea, unplacedWard } from './geo'
+import { normalizePlace, placeCoordinates, getListingCoordinates, approximateArea, unplacedWard, wardAreaKey } from './geo'
 
 // ⛔ THE REGRESSION THIS FILE EXISTS FOR. The old city table tested `city.includes('hanoi')` —
 // no space — against city values that all carry one, so it matched nothing and every listing
@@ -140,5 +140,27 @@ describe('unplacedWard — the ward the listing page outlines (owner 2026-12-10)
     expect(unplacedWard({ city: 'Hà Nội', district: ' Ha Noi ' })).toBeNull()
     expect(unplacedWard({ city: 'Atlantis', district: 'Hội An' })).toBeNull()
     expect(unplacedWard({ city: '', district: 'Hội An' })).toBeNull()
+  })
+})
+
+describe('getListingCoordinates with the browse map\'s ward centres (owner 2026-12-10)', () => {
+  const hoiAn = { id: 'abc', lat: null, lng: null, city: 'Đà Nẵng', district: 'Hội An' }
+  const areas = { [wardAreaKey('Đà Nẵng', 'Hội An')]: { lat: 15.8696, lng: 108.33 } }
+
+  it('a row in a ward with a known centre is pinned there, within the usual ±1 km', () => {
+    const p = getListingCoordinates(hoiAn as never, areas)
+    expect(Math.abs(p.lat - 15.8696)).toBeLessThan(0.01)
+    expect(Math.abs(p.lng - 108.33)).toBeLessThan(0.01)
+  })
+
+  it('without one, the city centre as before; a stored point always wins', () => {
+    const p = getListingCoordinates(hoiAn as never, {})
+    expect(Math.abs(p.lat - 16.0471)).toBeLessThan(0.01)
+    expect(getListingCoordinates({ ...hoiAn, lat: 15.88, lng: 108.32 } as never, areas)).toEqual({ lat: 15.88, lng: 108.32 })
+  })
+
+  it('the key folds spelling, so the server\'s and the map\'s agree', () => {
+    expect(wardAreaKey('Đà Nẵng', 'Hội An')).toBe('danang|hoian')
+    expect(wardAreaKey('Da Nang', 'Hoi An')).toBe('danang|hoian')
   })
 })

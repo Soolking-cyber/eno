@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type RefObject } from 'react'
 import { DISTRICTS, districtOptionLabel, districtOptionsFor, districtSlugLabel } from './listings-explorer.constants'
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
-import { LocateFixed, Loader2, Check, ChevronDown } from '@/components/ui/icons'
+import { LocateFixed, Loader2, Check, ChevronDown, MapPinned } from '@/components/ui/icons'
 import { useLanguage } from '@/context/language-context'
 import { CustomSelect } from './custom-select'
 import { EnoSlider } from './eno-slider'
@@ -78,7 +78,7 @@ function DisabledField({ label }: { label: string }) {
  * On a phone it is the filter card's bottom sheet in both modes (see the note above the sheet).
  */
 export function AreaFilter({
-  open, anchorRef, onClose, province, ward, district = 'all', onPickDistrict, nearby, onApply, onReset, mode = 'search', hideLocate = false,
+  open, anchorRef, onClose, province, ward, district = 'all', onPickDistrict, nearby, onApply, onReset, mode = 'search', hideLocate = false, onPinOnMap, pinned = false,
   districtCounts, provinceCounts, title, withDistrict = false, districtValue = null,
 }: {
   /**
@@ -124,6 +124,14 @@ export function AreaFilter({
   // Hide the in-panel "Use my current location" action (when the parent provides its
   // own quick geolocate button — e.g. the post wizard).
   hideLocate?: boolean
+  /**
+   * PICK MODE: "PIN THE EXACT SPOT ON A MAP" (owner 2026-12-10, a seller: "let sellers set the location"). In the slot the
+   * hidden locate action leaves, so the post form's location stays one control: the panel applies its picks and closes, and
+   * the parent opens its map (post-wizard.tsx, the import's ImportLocationPicker). `pinned`: a pin is set, so the action says
+   * it moves it.
+   */
+  onPinOnMap?: () => void
+  pinned?: boolean
   /**
    * Live counts (the feed's `facets.area` / `facets.province`, src/lib/facet-counts.ts), each
    * counted with every other filter applied and the place released. Given, a district or province
@@ -546,6 +554,18 @@ export function AreaFilter({
           </Button>
         )}
       </div>
+      )}
+      {mode === 'pick' && onPinOnMap && (
+        <Button
+          variant="ghost"
+          size="none"
+          // The panel's picks are applied first, so the map opens on the place the seller just chose (Opus gate).
+          onClick={() => { apply(); onPinOnMap() }}
+          className="mt-2 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold text-accent-foreground transition-colors hover:bg-muted hover:text-accent-foreground active:scale-[0.99]"
+        >
+          <MapPinned className="h-4 w-4" />
+          {pinned ? tr('Move the pin on the map', 'Di chuyển ghim trên bản đồ') : tr('Pin the exact spot on a map', 'Ghim vị trí chính xác trên bản đồ')}
+        </Button>
       )}
     </div>
   )

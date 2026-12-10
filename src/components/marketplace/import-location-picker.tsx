@@ -42,7 +42,18 @@ export async function areaAt(lat: number, lng: number, lang: string): Promise<{ 
  * an address search (Enter: OpenStreetMap's rules forbid search-as-you-type, api/geocode/search), the post form's own city and ward picker (AreaFilter),
  * "use my location", and a pin to drag or a tap on the map. A point fills the city and ward from the map; a hand-picked ward moves the pin there.
  */
-export function ImportLocationPicker({ value, onChange }: { value: ImportPlace; onChange: (next: ImportPlace) => void }) {
+export function ImportLocationPicker({ value, onChange, pinFromWard = true, withDistrict = true }: {
+  value: ImportPlace
+  onChange: (next: ImportPlace) => void
+  /** The District field (the import's, owner 2026-11-12); off on the post form, which keeps city and ward (AreaFilter). */
+  withDistrict?: boolean
+  /**
+   * A hand-picked ward puts a pin there (the import's need: every imported listing has a point). false on the post form's
+   * "exact spot" (2026-12-10): a pin there is printed as the listing's exact place, so only the seller's own tap, drag, search
+   * pick or location sets one — a ward picked by hand leaves none, and the listing page draws the ward's area.
+   */
+  pinFromWard?: boolean
+}) {
   const { tr, lang } = useLanguage()
   const [query, setQuery] = useState('')
   // PLACES AS YOU TYPE (owner, 2026-11-12: "macdonalds thao dien show exact address … like grab"): eno's own OpenStreetMap
@@ -80,10 +91,16 @@ export function ImportLocationPicker({ value, onChange }: { value: ImportPlace; 
   // If the map can't name the spot, they stay empty and the seller picks them; Publish waits either way.
   const pinTo = async (lat: number, lng: number) => {
     const mine = ++gen.current
-    latest.current.onChange({ ...latest.current.value, lat, lng, province: null, ward: null, district: null })
+    const before = latest.current.value
+    latest.current.onChange({ ...before, lat, lng, province: null, ward: null, district: null })
     const area = await areaAt(lat, lng, lang)
     if (mine !== gen.current || !area.province) return
-    latest.current.onChange({ ...latest.current.value, lat, lng, province: area.province, ward: area.ward, district: null })
+    // ⛔ ONLY ONTO THE SAME PIN (Opus gate 2026-12-10): the post form's "Remove pin" clears the point from outside, and a lookup
+    // still on its way must not put back a pin the seller removed — it would be published as their exact place. A value the
+    // host has since changed to another point (or none) wins; one it never re-rendered is still this pin's.
+    const cur = latest.current.value
+    if (cur !== before && (cur.lat !== lat || cur.lng !== lng)) return
+    latest.current.onChange({ ...cur, lat, lng, province: area.province, ward: area.ward, district: null })
   }
 
   useEffect(() => {
@@ -172,13 +189,34 @@ export function ImportLocationPicker({ value, onChange }: { value: ImportPlace; 
     m.map.setView([lat, lng], Math.max(m.map.getZoom(), 15))
   }
 
+  // NO PIN, A PLACE: the view goes to the chosen ward (or city) — never a pin (`pinFromWard` off, the post form's "exact
+  // spot") — so the seller starts where the place is, not in Saigon (Opus gate 2026-12-10). One search per place picked.
+  const viewGen = useRef(0)
+  const pendingView = useRef<[number, number, number] | null>(null)
+  const viewSpot = value.ward ?? value.district ?? null
+  const viewKey = !pinFromWard && value.lat == null && value.lng == null && value.province ? `${viewSpot?.name ?? ''}|${value.province.name}` : ''
+  useEffect(() => {
+    if (!viewKey) return
+    const mine = ++viewGen.current
+    const [spotName, provName] = viewKey.split('|')
+    const q = spotName ? `${spotName}, ${provName}` : provName
+    void fetch(`/api/geocode/search?q=${encodeURIComponent(q)}&lang=vi`).then((r) => (r.ok ? r.json() : null)).then((d: { results?: { lat: number; lng: number }[] } | null) => {
+      const p = d?.results?.[0]
+      if (!p || mine !== viewGen.current) return
+      const v: [number, number, number] = [p.lat, p.lng, spotName ? 14 : 11]
+      if (map.current) map.current.map.setView([v[0], v[1]], v[2])
+      else pendingView.current = v
+    }).catch(() => {})
+  }, [viewKey])
+
   // The map: one Leaflet instance.
   useEffect(() => {
     let gone = false
     loadLeaflet(() => {
       if (gone || !mapEl.current || map.current) return
       const L = (window as unknown as { L: LeafletNS }).L
-      const m = L.map(mapEl.current, { zoomControl: true, attributionControl: false }).setView(HCMC_CENTRE, 11)
+      const start = pendingView.current
+      const m = L.map(mapEl.current, { zoomControl: true, attributionControl: false }).setView(start ? [start[0], start[1]] : HCMC_CENTRE, start ? start[2] : 11)
       L.tileLayer(basemapTileUrl(L.Browser.retina ? '@2x' : ''), { maxZoom: 19 }).addTo(m)
       map.current = { map: m, marker: null }
       m.on('click', (e: { latlng: { lat: number; lng: number } }) => { void pinTo(e.latlng.lat, e.latlng.lng) })
@@ -294,7 +332,7 @@ export function ImportLocationPicker({ value, onChange }: { value: ImportPlace; 
         onClose={() => setAreaOpen(false)}
         province={value.province}
         ward={value.ward}
-        withDistrict
+        withDistrict={withDistrict}
         districtValue={value.ward ? null : value.district ?? null}
         // ⛔ NO PIN INTO THE POPOVER: it seeds its own from `nearby` and hands it back on Apply, so a new ward came back with the old pin (commit gate, opus).
         // This picker owns the pin; the popover's locate button is hidden.
@@ -304,10 +342,12 @@ export function ImportLocationPicker({ value, onChange }: { value: ImportPlace; 
           // A district counts only without a ward: with one, the ward is the place (and its district is implied).
           const alone = ward ? null : district ?? null
           // ⛔ A hand-picked ward drops the old pin (commit gate, codex): the search below puts one in that ward, or none if it finds nothing.
-          onChange({ ...value, province, ward, district: alone, lat: null, lng: null })
+          // The post form's "exact spot" keeps a pin the map could not name while the seller names its place (Opus gate 2026-12-10).
+          const naming = !pinFromWard && !value.province && !value.ward && value.lat != null && value.lng != null
+          onChange({ ...value, province, ward, district: alone, lat: naming ? value.lat : null, lng: naming ? value.lng : null })
           // A hand-picked ward (or district) moves the pin there: one search for it, not a stream (Nominatim's rules).
           const spot = ward ?? alone
-          if (spot && province) {
+          if (pinFromWard && spot && province) {
             const mine = gen.current
             void fetch(`/api/geocode/search?q=${encodeURIComponent(`${spot.name}, ${province.name}`)}&lang=vi`).then((r) => (r.ok ? r.json() : null)).then((d: { results?: { lat: number; lng: number }[] } | null) => {
               const p = d?.results?.[0]

@@ -128,3 +128,27 @@ describe('the import picker’s District field', () => {
     expect(screen.queryByRole('combobox', { name: /^District/, hidden: true })).toBeNull()
   })
 })
+
+describe('the post form\'s "pin the exact spot on a map" (owner 2026-12-10)', () => {
+  it('drawn in pick mode when the parent has a map: it applies the picks, closes the panel and opens the map', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    const onPinOnMap = vi.fn()
+    const onApply = renderPicker({ withDistrict: false, onClose, onPinOnMap })
+    await pick(user, /^Ward/, 'Tan Thuan Ward')
+    await user.click(await screen.findByRole('button', { name: 'Pin the exact spot on a map' }))
+    // The ward just picked is applied, not lost (Opus gate).
+    expect(onApply).toHaveBeenCalledWith(expect.objectContaining({ ward: expect.objectContaining({ code: '27000' }) }))
+    expect(onClose).toHaveBeenCalled()
+    expect(onPinOnMap).toHaveBeenCalled()
+  })
+  it('with a pin set it says it moves it', async () => {
+    renderPicker({ withDistrict: false, onPinOnMap: vi.fn(), pinned: true })
+    expect(await screen.findByRole('button', { name: 'Move the pin on the map' })).toBeTruthy()
+  })
+  it('no map from the parent: no such action', async () => {
+    renderPicker({ withDistrict: false })
+    await screen.findAllByRole('combobox', { hidden: true })
+    expect(screen.queryByRole('button', { name: /pin/i })).toBeNull()
+  })
+})

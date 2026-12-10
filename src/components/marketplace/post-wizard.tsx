@@ -39,6 +39,8 @@ import { trackPostListing } from '@/lib/analytics'
 import { identityBlockAction, identityBlockMessage, IDENTITY_VERIFY_PATH } from '@/lib/identity-block-copy'
 import { isNativeShell } from '@/lib/native-browser'
 import { AreaFilter, findUnit, type Geo, type Nearby } from './area-filter'
+import dynamic from 'next/dynamic'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { takesOffers, postableSubcategoriesFor, isPostableSubcategory, isPostableCategory, isTeacherSeekingPost, isLicenceCheckSlot, servicePriceBasisOf, servicePriceBasisApplies, servicePriceBasisOfUnit, typesFor, askableFacetsFor, rangeFacetsFor, categoryHasBrand, isRequiredFacet, LISTING_TYPES, paysSalary, salaryPriceFor, rentalPeriodOf, rentalPeriodOfUnit, suggestSubcategory, subcategoryMatchesText, detailRowLabel, JOB_TEXT_ATTRIBUTES } from '@/lib/taxonomy'
 import { APPLY_BY_KEY, applyByProblem, applyByWindow, isIsoDay } from '@/lib/apply-by'
 import { CONDITION_CHOICES } from '@/lib/listing-condition'
@@ -53,13 +55,19 @@ import { publishSteps } from './post-wizard-steps'
 import { TeacherProfileInstead, TeacherProfileLine } from './post-wizard-teacher'
 import { LicenceCheckNote, ProviderLicenceFields, licenceGuessHint, licenceHeldToast, licenceMovedOutToast, type LicenceSlot } from './post-wizard-evisa'
 import { PROVIDER_LEGAL_NAME, PROVIDER_LICENCE_KEYS, PROVIDER_LICENCE_NO, providerLicenceOf, providerLicenceProblems, sameProviderLicence } from '@/lib/provider-licence'
-import { attributesPayload, brandModelPayload, draftHasContent, rangeColumnsPayload } from './post-wizard-payload'
+import { attributesPayload, brandModelPayload, draftHasContent, placeMoved, rangeColumnsPayload } from './post-wizard-payload'
 import { multiFacetPicks, sellerMultiFacets, toggleMultiFacetValue } from '@/lib/multi-facet'
 import { categoryChangeLosesAnswers, categoryChangeReset, orderPostCategories, subcategoryChangeReset } from './post-wizard-category'
 import { postCopyFor } from '@/lib/post-copy'
 import { clearDraftPhotos, draftPhotosEpoch, loadDraftPhotos, saveDraftPhotos } from '@/lib/post-draft-photos'
 import { scrollBehavior } from '@/lib/reduced-motion'
 import { aiConsentNeeded, askAiConsent } from '@/lib/ai-consent'
+
+/**
+ * The "exact spot" map (2026-12-10), loaded when the dialog first opens: the import's picker brings Leaflet, the address search
+ * and its combobox, which no seller who never opens it should download with the post form.
+ */
+const ImportLocationPicker = dynamic(() => import('./import-location-picker').then((m) => m.ImportLocationPicker), { ssr: false })
 
 const TITLE_MAX = 140
 const DESC_MAX = 5000
@@ -513,6 +521,11 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   const [dismissedSuggestion, setDismissedSuggestion] = useState('')
   const changeCatRef = useRef<HTMLButtonElement>(null)
   const [areaOpen, setAreaOpen] = useState(false)
+  // The map to pin the exact spot on (owner 2026-12-10, a seller: "let sellers set the location"), opened from the area panel.
+  const [pinOpen, setPinOpen] = useState(false)
+  // The place before a pin emptied it: a pin dropped clears the city and ward until the map names the spot, so "Remove pin"
+  // during that lookup puts this back rather than leaving the form with no place (Opus gate).
+  const placeBeforePin = useRef<{ province: Geo | null; ward: Geo | null }>({ province: null, ward: null })
   const areaBtnRef = useRef<HTMLButtonElement>(null)
   // Seeded from the edit page's resolved units (real codes) — a code-less seed opened the picker on Ho Chi Minh City and an
   // untouched Apply moved the listing there (sweep, 2026-10-22). A name that matched no unit keeps its code-less seed.
@@ -2839,15 +2852,60 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
         province={province}
         ward={ward}
         nearby={nearby}
+        onPinOnMap={() => setPinOpen(true)}
+        pinned={!!nearby}
         onApply={({ province: p, ward: w, nearby: nb }) => {
           // Superseding an in-flight locate: its finally() won't touch the spinner once
           // it loses the generation race, so the manual apply clears it here — otherwise
           // "Use my location" spins forever after a hand-pick (same class as the
           // business-editor bug, dual-review catch 2026-07-23).
-          locReq.current++; setLocating(false); setProvince(p); setWard(w); setNearby(nb)
+          // ⛔ A hand-picked other place drops the pin (post-wizard-payload.ts placeMoved).
+          locReq.current++; setLocating(false); setProvince(p); setWard(w); setNearby(placeMoved({ province, ward }, { province: p, ward: w }) ? null : nb)
         }}
         onReset={() => { setProvince(null); setWard(null); setNearby(null) }}
       />
+      {/* THE EXACT SPOT (owner 2026-12-10): the import's map picker — an address search, the city and ward, "use my location",
+          and a pin to drag or tap — on the form's own place. A pin fills the city and ward from the map. ⛔ A hand-picked ward
+          moves only the VIEW there and drops the pin (`pinFromWard={false}`): a pin is printed as the listing's exact place, so
+          only the seller's own tap, drag, search pick or location sets one. The listing page then draws this pin instead of the
+          ward's area. */}
+      <Dialog open={pinOpen} onOpenChange={setPinOpen}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>{t('Vị trí chính xác', 'Exact spot')}</DialogTitle>
+            <DialogDescription>{t('Người mua thấy ghim này trên bản đồ của tin đăng. Không có ghim, bản đồ chỉ hiện khu vực.', 'Buyers see this pin on your listing’s map. Without one, the map shows only the area.')}</DialogDescription>
+          </DialogHeader>
+          {pinOpen && (
+            <ImportLocationPicker
+              pinFromWard={false}
+              withDistrict={false}
+              value={{ province, ward, district: null, lat: nearby?.lat ?? null, lng: nearby?.lng ?? null }}
+              onChange={(next) => {
+                if (!next.province && !next.ward && (province || ward)) placeBeforePin.current = { province, ward }
+                locReq.current++; setLocating(false)
+                setProvince(next.province)
+                setWard(next.ward)
+                setNearby(next.lat != null && next.lng != null ? { lat: next.lat, lng: next.lng, radiusKm: 5 } : null)
+              }}
+            />
+          )}
+          <DialogFooter>
+            {nearby && (
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  setNearby(null)
+                  // Removed while the map was still naming the spot: the place the form had when the map opened.
+                  if (!province && !ward) { setProvince(placeBeforePin.current.province); setWard(placeBeforePin.current.ward) }
+                }}
+              >
+                {t('Bỏ ghim', 'Remove pin')}
+              </Button>
+            )}
+            <Button variant="cta" onClick={() => setPinOpen(false)}>{tr('Done', 'Xong')}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       {/* Stands in for the mobile bar at the end of the flow — the same `lg:hidden` as the bar. The tab bar stands down on this
           path (mobile-nav.tsx), so the bar sits on the bottom edge and this spacer alone is the whole reserve. */}
       <StickyActionBarSpacer className="lg:hidden" />

@@ -1,6 +1,7 @@
 import type { FacetDef, RangeMeta } from '@/lib/taxonomy'
 import { isMultiFacetKey, multiFacetPicks } from '@/lib/multi-facet'
 import { APPLY_BY_KEY } from '@/lib/apply-by'
+import { normUnitName } from '@/lib/vn-unit-match'
 
 /**
  * The `attributes` a post-wizard submit sends. Pure, so the rule below is tested rather than re-derived.
@@ -80,4 +81,21 @@ export function brandModelPayload(i: { showBrand: boolean; brand: string; model:
  */
 export function draftHasContent(f: { title: string; description: string; price: string }, carriedDescription = ''): boolean {
   return !!(f.title.trim() || f.price || (f.description.trim() && f.description !== carriedDescription))
+}
+
+/**
+ * ⛔ A HAND-PICKED OTHER PLACE DROPS THE PIN (2026-12-10, the import picker's rule): the area panel hands its pin back on
+ * Apply, so a new city or ward kept the old pin — published with a map pin in one ward and the text naming another. True when
+ * the city or ward the seller applied differs from the one the pin was set with (by code, else by name).
+ */
+type Place = { code?: string; name?: string } | null | undefined
+export function placeMoved(before: { province: Place; ward: Place }, after: { province: Place; ward: Place }): boolean {
+  // By code when both have one; else by name, as the pickers match names (vn-unit-match.ts: no accents, case or "Phường"/"Xã"
+  // prefix, nor an English "Ward"/"Commune") — a located ward the list did not match carries no code and the geocoder's
+  // spelling, and the same ward picked from the list must not count as another (Opus gate).
+  const key = (n: string | undefined) => normUnitName((n ?? '').replace(/\b(ward|commune|town|district|city|province)\b/gi, '')).replace(/ /g, '')
+  const same = (a: Place, b: Place) => (!a && !b) || (!!a && !!b && (a.code && b.code ? a.code === b.code : key(a.name) === key(b.name)))
+  // No place before is not a move: a pin the map could not name keeps its point while the seller names its place (Opus gate).
+  if (!before.province && !before.ward) return false
+  return !same(before.province, after.province) || !same(before.ward, after.ward)
 }

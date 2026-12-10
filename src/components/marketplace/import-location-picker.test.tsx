@@ -140,6 +140,61 @@ describe('Import location picker', () => {
     expect(onChange.mock.calls[0][0]).toEqual({ province: old.province, ward, district: null, lat: null, lng: null })
     await waitFor(() => expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ lat: 10.803, lng: 106.733 })))
   })
+  it('⛔ the post form\'s "exact spot" (pinFromWard off): a ward picked by hand drops the pin and puts none — a pin there is printed as the exact place', async () => {
+    const f = vi.fn(async (u: string) => new Response(JSON.stringify(String(u).startsWith('/api/geocode/search') ? { results: [{ label: 'Thảo Điền', lat: 10.803, lng: 106.733 }] } : {})))
+    vi.stubGlobal('fetch', f)
+    const onChange = vi.fn()
+    const old = { province: HCMC, ward: { code: '1', name: 'Phường An Khánh', nameEn: 'An Khanh' }, lat: 10.8016, lng: 106.7371 }
+    render(<ImportLocationPicker value={old} onChange={onChange} pinFromWard={false} />)
+    const ward = { code: '2', name: 'Phường Thảo Điền', nameEn: 'Thao Dien' }
+    area.props!.onApply({ province: old.province, ward, nearby: null })
+    expect(onChange).toHaveBeenCalledWith({ province: old.province, ward, district: null, lat: null, lng: null })
+    await new Promise((r) => setTimeout(r, 50))
+    expect(onChange).toHaveBeenCalledTimes(1)
+    expect(asked(f, '/api/geocode/search')).toBe(0)
+  })
+  it('⛔ a pin removed from outside while its lookup is on the way stays removed (the post form\'s "Remove pin", Opus gate 2026-12-10)', async () => {
+    let release: () => void = () => {}
+    const gate = new Promise<void>((r) => { release = r })
+    vi.stubGlobal('fetch', vi.fn(async (u: string) => {
+      if (String(u).startsWith('/api/reverse-geocode')) await gate
+      return new Response(JSON.stringify(answers(String(u), { results: [MCD], available: true })))
+    }))
+    const seen: ImportPlace[] = []
+    let setOutside: (v: ImportPlace) => void = () => {}
+    function Panel() {
+      const [v, setV] = useState<ImportPlace>(EMPTY)
+      setOutside = setV
+      return <ImportLocationPicker value={v} onChange={(n) => { seen.push(n); setV(n) }} pinFromWard={false} />
+    }
+    render(<Panel />)
+    fireEvent.change(box(), { target: { value: 'mcdonalds thao dien' } })
+    fireEvent.click(await screen.findByRole('option', { name: /McDonald's.*Võ Nguyên Giáp/ }))
+    await waitFor(() => expect(seen.at(-1)).toMatchObject({ lat: MCD.lat, lng: MCD.lng }))
+    act(() => setOutside({ ...seen.at(-1)!, lat: null, lng: null }))
+    await act(async () => { release(); await new Promise((r) => setTimeout(r, 50)) })
+    expect(seen).toHaveLength(1)
+  })
+  it('the post form\'s "exact spot" with a place and no pin looks the place up once for the view, and sets no pin (Opus gate 2026-12-10)', async () => {
+    const f = vi.fn(async (u: string) => new Response(JSON.stringify(String(u).startsWith('/api/geocode/search') ? { results: [{ label: 'Hội An', lat: 15.87, lng: 108.33 }] } : {})))
+    vi.stubGlobal('fetch', f)
+    const onChange = vi.fn()
+    const DN = { code: '48', name: 'Đà Nẵng', nameEn: 'Da Nang' }
+    render(<ImportLocationPicker value={{ province: DN, ward: { code: '20410', name: 'Hội An', nameEn: 'Hoi An' }, lat: null, lng: null }} onChange={onChange} pinFromWard={false} />)
+    await waitFor(() => expect(asked(f, '/api/geocode/search')).toBe(1))
+    expect(String(f.mock.calls.find(([u]) => String(u).startsWith('/api/geocode/search'))![0])).toContain(encodeURIComponent('Hội An, Đà Nẵng'))
+    await new Promise((r) => setTimeout(r, 30))
+    expect(onChange).not.toHaveBeenCalled()
+  })
+  it('the post form\'s "exact spot": a pin the map could not name keeps its point while the seller picks its place (Opus gate 2026-12-10)', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('{}')))
+    const onChange = vi.fn()
+    render(<ImportLocationPicker value={{ province: null, ward: null, lat: 15.87, lng: 108.33 }} onChange={onChange} pinFromWard={false} />)
+    const DN = { code: '48', name: 'Đà Nẵng', nameEn: 'Da Nang' }
+    const ward = { code: '20410', name: 'Hội An', nameEn: 'Hoi An' }
+    area.props!.onApply({ province: DN, ward, nearby: null })
+    expect(onChange).toHaveBeenCalledWith({ province: DN, ward, district: null, lat: 15.87, lng: 108.33 })
+  })
   it('a district picked with no ward is the place, and the pin goes to it (owner, 2026-11-12: "city ward or district")', async () => {
     const f = vi.fn(async (u: string) => new Response(JSON.stringify(String(u).startsWith('/api/geocode/search') ? { results: [{ label: 'Quận 7', lat: 10.734, lng: 106.722 }] } : {})))
     vi.stubGlobal('fetch', f)

@@ -107,7 +107,7 @@ import { isLinkedShop, isUnratedStorefront } from '@/lib/linked-seller'
 import { SellerInfo } from '@/components/marketplace/seller-info'
 import { buildSellerInfo } from '@/lib/seller-info'
 import { approximateArea, hasRealCoords, unplacedWard } from '@/lib/geo'
-import { isWardOf } from '@/lib/vn-ward-pairs'
+import { provinceOf, wardOf } from '@/lib/vn-ward-pairs'
 import { isVehicleHireReference } from '@/lib/rental-places'
 import { isLinkedJobReference, JOB_BOARDS } from '@/lib/job-listing'
 import { VisaInAppNote, VisaPartnerNote, VisaStart, VISA_START_AVAILABLE } from '@/components/marketplace/visa-start'
@@ -1079,9 +1079,12 @@ export default async function ListingPage({ params }: Props) {
   const approxArea = !realCoords && !affiliateUrl ? approximateArea(listing) : null
   const showMap = !isJob && (realCoords || approxArea !== null)
   // The ward the map outlines when no hand point places the district (owner 2026-12-10: a Hội An listing's circle sat on the
-  // Đà Nẵng city centre) — only a real ward of that province (vn-units.json), so the map asks /api/geo/boundary nothing else.
+  // Đà Nẵng city centre) — only a real ward of the province the city names (vn-units.json; "Ho Chi Minh City", a merged
+  // "Quảng Nam" → provinceOf), so the map asks /api/geo/boundary nothing else.
   const approxWard = approxArea ? unplacedWard(listing) : null
-  const mapWard = approxWard && isWardOf(approxWard.name, approxWard.province) ? approxWard : null
+  const wardProvince = approxWard ? provinceOf(approxWard.province) : null
+  const wardName = approxWard && wardProvince ? wardOf(approxWard.name, wardProvince) : null
+  const mapWard = wardName && wardProvince ? { name: wardName, province: wardProvince } : null
   // P-CTA part B (owner, 2026-09-30): repeat the partner CTA once, after the description, on a LONG
   // partner PDP — one where the buy box is well out of sight by the end of the text. "Long" = a
   // description of 600+ characters or 8+ Details rows (the eSIM and rental imports carry both).

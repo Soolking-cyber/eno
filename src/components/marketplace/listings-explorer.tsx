@@ -78,7 +78,8 @@ import { keepCardsInPlace } from '@/lib/feed-stable'
 import { FeedCellCrossfade, CROSSFADE_MS, CROSSFADE_PHOTO_WAIT_MS } from './feed-cell-crossfade'
 import { PhoneFilterChips, ResultLine, ResultsTitle, resultCountLabel, shouldOfferSaveSearch, useSmUp } from './result-line'
 import { Spinner } from '@/components/ui/spinner'
-import { getListingCoordinates, haversineKm } from '@/lib/geo'
+import { getListingCoordinates, hasRealCoords, haversineKm, unplacedWard } from '@/lib/geo'
+import { outlineArea } from '@/lib/geo-boundary'
 import { histogramQueryFrom } from '@/lib/price-histogram'
 import { useRegisterExplorer } from '@/lib/explorer-presence'
 import { trackSearch } from '@/lib/analytics'
@@ -162,6 +163,8 @@ function answerLang(lang: string): string | null {
  * is the client-side mount the seed is for.
  */
 let explorerCommitted = false
+/** No cold wards — one array, so the cold query's key and the memo below stay put. */
+const EMPTY_COLD: readonly { keys: string[]; name: string; province: string }[] = []
 /**
  * Tests only: a fresh "document" (no explorer committed yet). A test file is ONE module instance, so
  * without this every mount after the file's first one would take the client-side-mount path and the
@@ -3186,6 +3189,62 @@ export function ListingsExplorer({
   })
 
   /**
+   * THE WARD CENTRES FOR THE MAP'S UNPLACED ROWS (owner 2026-12-10: "resolve still open", after a seller's Hội An listing sat
+   * on the Đà Nẵng city centre). A row with no stored point whose ward no hand point knows was pinned on its city's centre;
+   * /api/geo/ward-areas answers each such ward's centre from the outline cache, and the map pins the row there
+   * (listings-map `wardAreas`). A ward with no cached outline yet (`cold`, ≤3 a view) is asked of /api/geo/boundary one at a
+   * time — Nominatim's one-a-second rule — which keeps it for every later reader. Map view only; until the answer the rows
+   * stay on their city's centre, as before.
+   */
+  const wardPairs = useMemo(() => {
+    if (viewMode !== 'map') return [] as string[]
+    const out = new Set<string>()
+    for (const l of mapListings) if (!hasRealCoords(l.lat, l.lng) && unplacedWard(l)) out.add(`${l.city}|${l.district}`)
+    return [...out].sort().slice(0, 40)
+  }, [viewMode, mapListings])
+  // The cached centres first — one edge-cached read — so the pins move as soon as they can (Opus gate).
+  const { data: wardAnswer } = useQuery({
+    queryKey: ['ward-areas', wardPairs],
+    enabled: wardPairs.length > 0,
+    // The last answer stays while the next page's is on its way (Opus gate): a centre is a centre, and without it every pin
+    // went back to its city's centre and jumped again when the answer came.
+    placeholderData: (prev) => prev,
+    staleTime: Infinity,
+    gcTime: 60 * 60 * 1000,
+    queryFn: async () => {
+      const q = new URLSearchParams()
+      for (const w of wardPairs) q.append('w', w)
+      const res = await fetch(`/api/geo/ward-areas?${q}`).catch(() => null)
+      const d = (res?.ok ? await res.json().catch(() => null) : null) as { areas?: Record<string, { lat: number; lng: number }>; cold?: { keys: string[]; name: string; province: string }[] } | null
+      return { areas: d?.areas ?? {}, cold: (d?.cold ?? []).slice(0, 3) }
+    },
+  })
+  // Then the cold ones, one at a time (Nominatim's one-a-second rule), each kept by the outline route for every later reader.
+  const coldWards = wardAnswer?.cold ?? EMPTY_COLD
+  const { data: coldAreas } = useQuery({
+    // Every spelling the answer is filed under is in the key: a later page's second spelling of a cold ward asks again.
+    queryKey: ['ward-areas-cold', coldWards.map((w) => `${w.province}|${w.name}|${w.keys.join(',')}`)],
+    enabled: coldWards.length > 0,
+    staleTime: Infinity,
+    gcTime: 60 * 60 * 1000,
+    queryFn: async () => {
+      const areas: Record<string, { lat: number; lng: number }> = {}
+      for (const [i, w] of coldWards.entries()) {
+        if (i > 0) await new Promise((r) => setTimeout(r, 1100))
+        const r = await fetch(`/api/geo/boundary?${new URLSearchParams({ kind: 'ward', name: w.name, province: w.province })}`).catch(() => null)
+        const b = r?.ok ? ((await r.json().catch(() => null)) as { boundary?: unknown } | null)?.boundary : null
+        const a = outlineArea(b as Parameters<typeof outlineArea>[0])
+        if (a) for (const k of w.keys) areas[k] = a
+      }
+      return areas
+    },
+  })
+  const wardAreas = useMemo(
+    () => (wardAnswer || coldAreas ? { ...(wardAnswer?.areas ?? {}), ...(coldAreas ?? {}) } : undefined),
+    [wardAnswer, coldAreas],
+  )
+
+  /**
    * EVERY DISTRICT'S SHAPE, so the map can be used to PICK one — owner, 2026-09-24: "on district
    * mode user can click and select dirstict on map show outlines on hover".
    *
@@ -3949,6 +4008,8 @@ export function ListingsExplorer({
     // (plain record — kept from when `Map` was shadowed by a lucide icon import here)
     const dists: Record<string, number> = {}
     for (const l of shownListings) {
+      // ⚠️ Not the map's ward centres (wardAreas): they land after the list paints, and re-sorting then moves the cards under a
+      // reader's finger (Opus gate 2026-12-10). Nearest-first stays by the stored point or the city's centre, as before.
       const c = getListingCoordinates(l)
       dists[l.id] = c ? haversineKm(anchor, c) : Number.POSITIVE_INFINITY
     }
@@ -6668,6 +6729,7 @@ export function ListingsExplorer({
                     className="min-w-0 h-[60dvh] rounded-2xl overflow-hidden order-1 lg:order-2 lg:col-span-7 xl:col-span-6 scroll-mt-[calc(3.5rem+env(safe-area-inset-top))] lg:scroll-mt-24 lg:sticky lg:self-start lg:top-[var(--map-top)] lg:h-[calc(100dvh-var(--map-top)-1rem)] lg:transition-[top,height] lg:duration-[var(--duration-sticky,250ms)] lg:ease-out motion-reduce:transition-none">
                     <ListingsMap
                       listings={mapListings}
+                      wardAreas={wardAreas ?? null}
                       buildings={buildingPins}
                       selectedBuilding={selectedBuilding}
                       onSelectBuilding={handleSelectBuilding}

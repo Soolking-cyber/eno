@@ -183,12 +183,25 @@ export function unplacedWard(listing: { city?: string | null; district?: string 
   return p.matched && !p.byDistrict ? { name, province } : null
 }
 
-export function getListingCoordinates(listing: Pick<SerializedListingCard, 'id' | 'lat' | 'lng' | 'city' | 'district'>) {
+/** The key a ward's area is filed under for the browse map (`wardAreas`, /api/geo/ward-areas): city and ward, each normalised. */
+export function wardAreaKey(city: string | null | undefined, district: string | null | undefined): string {
+  return `${normalizePlace(city)}|${normalizePlace(district)}`
+}
+
+/**
+ * Where to draw a listing's pin. `wardAreas` (the browse map, from /api/geo/ward-areas): the centres of the wards no hand point
+ * places, so a listing in Hội An is pinned in Hội An and not on the Đà Nẵng city centre (owner 2026-12-10, a seller's report).
+ */
+export function getListingCoordinates(
+  listing: Pick<SerializedListingCard, 'id' | 'lat' | 'lng' | 'city' | 'district'>,
+  wardAreas?: Readonly<Record<string, { lat: number; lng: number }>> | null,
+) {
   if (hasRealCoords(listing.lat, listing.lng)) {
     return { lat: listing.lat as number, lng: listing.lng as number }
   }
 
-  const { lat: baseLat, lng: baseLng } = placeCoordinates(listing.city, listing.district)
+  const area = wardAreas && listing.district ? wardAreas[wardAreaKey(listing.city, listing.district)] : undefined
+  const { lat: baseLat, lng: baseLng } = area ?? placeCoordinates(listing.city, listing.district)
 
   // A deterministic per-listing offset (≈±1km) so several listings in one city do not stack into
   // a single unclickable pin. Derived from the id, so it never moves — in particular it does NOT

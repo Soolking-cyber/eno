@@ -1,5 +1,7 @@
 /**
  * WARD AND DISTRICT OUTLINES: choosing the right OSM result, and making it small enough to send.
+ * ⚠️ PURE AND IMPORT-FREE, so the browser may use it (the explorer and the listing map call outlineArea): the network and the
+ * cache live in /api/geo/boundary, never here. Keep it that way — no `server-only`, no db, no fetch.
  *
  * ⛔ NOTHING IN THIS REPO HAS EVER HELD A BOUNDARY. `src/data/vn-units.json` carries all 34 provinces
  * and 3,321 wards as `{code, name, nameEn}` with NO coordinates; `geo.ts` has a few dozen hand-typed
