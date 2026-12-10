@@ -129,6 +129,12 @@ Disallow: /disputes
 Disallow: /appeal
 Disallow: /reports
 Disallow: /unsubscribe
+# ⛔ NEXT.JS RSC PREFETCH URLS ARE NOT PAGES (2026-12-10, AEO audit): \`?_rsc=\` is the cache-buster a link prefetch adds; the
+# URL returns flight data (with the RSC header) or the same page again (without it), never a page of its own. Measured in the origin log over two days: 17,526 of OAI-SearchBot's 20,621 requests (85%) and 1,086 of
+# GPTBot's were \`?_rsc=\` URLs, so ChatGPT's search crawler read about 3,100 real pages. Googlebot, Bingbot, PerplexityBot and
+# ClaudeBot fetched none, so no renderer depends on them. Both spellings: \`_rsc\` as the first parameter or a later one.
+Disallow: /*?_rsc=
+Disallow: /*&_rsc=
 `
 
 const REST = `

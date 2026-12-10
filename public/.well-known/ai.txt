@@ -20,4 +20,6 @@ Disallow: /disputes
 Disallow: /md/
 Disallow: /reports
 Disallow: /unsubscribe
+Disallow: /*?_rsc=
+Disallow: /*&_rsc=
 Allow: /

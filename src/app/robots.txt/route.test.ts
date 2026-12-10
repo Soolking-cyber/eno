@@ -62,6 +62,8 @@ describe('/robots.txt', () => {
       'Disallow: /appeal',
       'Disallow: /reports',
       'Disallow: /unsubscribe',
+      'Disallow: /*?_rsc=',
+      'Disallow: /*&_rsc=',
       '',
       // The search engines (2026-12-07, owner "clean up that index page"): the rules above, generated, plus the home pages'
       // filter, search and map URLs — never in "*", where link-preview fetchers would lose shared filter links.
@@ -81,6 +83,8 @@ describe('/robots.txt', () => {
       'Disallow: /appeal',
       'Disallow: /reports',
       'Disallow: /unsubscribe',
+      'Disallow: /*?_rsc=',
+      'Disallow: /*&_rsc=',
       'Disallow: /?',
       'Disallow: /vi?',
       ...['ru', 'ko', 'fr', 'zh-hans', 'zh-hant', 'ja', 'km', 'ms', 'th', 'hi', 'fil', 'id', 'lo', 'de', 'pl', 'ta', 'es', 'my', 'tr', 'ar', 'he'].map((f) => `Disallow: /${f}?`),
@@ -123,8 +127,9 @@ describe('/robots.txt', () => {
     expect(extra).toContain('Disallow: /?')
     expect(extra).toContain('Disallow: /vi?')
     expect(extra).toContain('Disallow: /zh-hans?')
-    // Link-preview fetchers and the AI crawlers keep "*": a shared /?utm_source=… link still previews.
-    expect(everyone.some((r) => r.includes('?'))).toBe(false)
+    // Link-preview fetchers and the AI crawlers keep "*": a shared /?utm_source=… link still previews. The only query rules there
+    // are the RSC prefetch payloads (2026-12-10), which no link preview fetches.
+    expect(everyone.filter((r) => r.includes('?') && !/^Disallow: \/\*[?&]_rsc=$/.test(r))).toEqual([])
   })
 
   it('names three sitemaps, the Vietnamese one first (2026-11-27)', async () => {
