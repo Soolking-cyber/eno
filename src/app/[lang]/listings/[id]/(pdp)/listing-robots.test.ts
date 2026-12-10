@@ -55,10 +55,25 @@ describe('the listing page\'s robots', () => {
     expect(await robotsOf({ affiliateUrl: 'http://teast.co/job/power-english-esl-7f3a' })).toEqual(NOINDEX)
   })
 
-  it('an employer\'s OWN job post keeps no robots tag — it is indexed', async () => {
-    expect(await robotsOf({ affiliateUrl: null })).toEqual(SITE_ROBOTS)
-    expect(await robotsOf({ affiliateUrl: null }, 'vi')).toEqual(SITE_ROBOTS)
-    expect(await robotsOf({ affiliateUrl: null, subcategorySlug: 'hospitality', attributes: '{}' })).toEqual(SITE_ROBOTS)
+  it('an employer\'s OWN job post is indexed; a JobPosting one leaves Search at the end of its apply-by day (src/lib/listing-end.ts)', async () => {
+    // applyBy 2026-10-21 → 23:59:59 +07:00, the instant its JobPosting validThrough names.
+    const ends = { ...SITE_ROBOTS, unavailable_after: '2026-10-21T16:59:59.000Z' }
+    const school = { ownerId: 'u1', officialPartner: false, owner: { accountType: 'business' } }
+    expect(await robotsOf({ affiliateUrl: null, seller: school })).toEqual(ends)
+    expect(await robotsOf({ affiliateUrl: null, seller: school }, 'vi')).toEqual(ends)
+    expect(await robotsOf({ affiliateUrl: null, seller: { ownerId: 'u2', officialPartner: true, owner: { accountType: 'individual' } } })).toEqual(ends)
+    expect(await robotsOf({ affiliateUrl: null, seller: { ownerId: null, officialPartner: false, owner: null } })).toEqual(ends)
+    // A person's job publishes no JobPosting, so nothing tells Google when its day moves: no end. No apply-by day: no end.
+    expect(await robotsOf({ affiliateUrl: null, seller: { ownerId: 'u3', officialPartner: false, owner: { accountType: 'individual' } } })).toEqual(SITE_ROBOTS)
+    expect(await robotsOf({ affiliateUrl: null, seller: school, subcategorySlug: 'hospitality', attributes: '{}' })).toEqual(SITE_ROBOTS)
+  })
+
+  it('⛔ an imported rental gets no end date: a re-post keeps it live past any day announced ahead (review, 2026-12-10)', async () => {
+    const rental = { listingType: 'rent', category: { name: 'Rentals', slug: 'rentals' }, subcategorySlug: 'apartment', attributes: '{}', description: 'x'.repeat(400) }
+    const seller = { ownerId: null, officialPartner: false, owner: null }
+    const postedAt = new Date('2026-12-01T03:00:00Z')
+    expect(await robotsOf({ ...rental, affiliateUrl: 'https://www.nhatot.com/x.htm', sellerId: 'nhatot-import-seller-0001', externalId: 'nhatot:123456', postedAt, seller })).toEqual(SITE_ROBOTS)
+    expect(await robotsOf({ ...rental, affiliateUrl: null, sellerId: 'goplus-partner', externalId: 'goplus:r1', postedAt, seller })).toEqual(SITE_ROBOTS)
   })
 
   it('a link-out row that is not a JOB is not a linked job: a Wanted ad, an imported home and a shop item keep their indexing', async () => {

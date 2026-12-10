@@ -1,6 +1,7 @@
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { localizedHref } from '@/lib/lang-pinned'
 import { SITE_ROBOTS } from '@/lib/site-robots'
+import { listingEndsAt } from '@/lib/listing-end'
 import { PdpBackButton } from '@/components/marketplace/pdp-back-button'
 import { PdpActionBar } from '@/components/marketplace/pdp-action-bar'
 import { categoryBrowsePath } from '@/lib/retired-categories'
@@ -393,7 +394,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           || isThinImport(listing)
           || duplicateImport
           ? { index: false, follow: true }
-          : SITE_ROBOTS)
+          : withListingEnd(SITE_ROBOTS, listing))
       : { index: false, follow: true },
     alternates: {
       canonical: `${hostUrl}/listings/${id}`,
@@ -2397,4 +2398,23 @@ export default async function ListingPage({ params }: Props) {
 
     </div>
   )
+}
+
+/**
+ * An indexed job that publishes a JobPosting with an apply-by day also says `unavailable_after` (src/lib/listing-end.ts),
+ * so Google drops it when applications close (owner, 2026-12-10). Every other listing keeps the tag it had.
+ */
+function withListingEnd<T extends object>(robots: T, listing: { listingType: string | null; attributes: string | null; affiliateUrl: string | null; status: string; seller: { ownerId: string | null; officialPartner: boolean; owner: { accountType: string | null } | null } }): T | (T & { unavailable_after: string }) {
+  if (listing.listingType !== 'job') return robots
+  const end = listingEndsAt({
+    listingType: listing.listingType,
+    attributes: safeParse<Record<string, unknown>>(listing.attributes ?? '{}', {}),
+    // The same inputs the view gives listingJsonLd (below in this file), so the tag and the JobPosting agree.
+    imported: !!listing.affiliateUrl,
+    status: listing.status,
+    sellerHasOwner: listing.seller.ownerId != null,
+    sellerIsBusiness: listing.seller.owner?.accountType === 'business',
+    sellerOfficialPartner: listing.seller.officialPartner === true,
+  })
+  return end ? { ...robots, unavailable_after: end } : robots
 }

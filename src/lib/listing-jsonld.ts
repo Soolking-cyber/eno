@@ -395,9 +395,18 @@ function attrValues(attributes: Record<string, unknown> | null, key: string): st
   return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []
 }
 
+/**
+ * Whose job publishes a JobPosting: a live first-party job (not imported) of an organisation — a business account or an
+ * official partner — or of a seller with no owner account (eno's own). ONE predicate: the listing page's `unavailable_after`
+ * (src/lib/listing-end.ts) is set on exactly these pages, the ones Reach reports to Google's Indexing API when they change.
+ */
+export function publishesJobPosting(l: Pick<ListingLdInput, 'imported' | 'status' | 'sellerHasOwner' | 'sellerIsBusiness' | 'sellerOfficialPartner'>): boolean {
+  if (l.imported || l.status !== 'active') return false
+  return !(l.sellerHasOwner && !l.sellerIsBusiness && !l.sellerOfficialPartner)
+}
+
 function jobLd(l: ListingLdInput): Record<string, unknown> | null {
-  if (l.imported || l.status !== 'active') return null
-  if (l.sellerHasOwner && !l.sellerIsBusiness && !l.sellerOfficialPartner) return null
+  if (!publishesJobPosting(l)) return null
   // The apply-by day as the page prints it; a value that is not a real day states nothing. Past (before today in Vietnam —
   // the day itself still takes applications) → no JobPosting at all.
   const stated = l.attributes?.applyBy
