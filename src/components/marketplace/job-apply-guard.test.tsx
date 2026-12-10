@@ -38,7 +38,8 @@ describe('JobApplyGuard', () => {
 })
 
 const HOST = 'careers.nordanglia.com'
-/** What a reader sees: without the countdown cell's invisible, aria-hidden sizers. */
+/** What a reader sees. The sizers carry no text since 2026-12-10 (their words are a data-w attribute); dropping
+ *  aria-hidden nodes stays as a guard should text ever creep back in. */
 const seen = (el: Element) => {
   const c = el.cloneNode(true) as Element
   for (const h of c.querySelectorAll('[aria-hidden]')) h.remove()
@@ -56,11 +57,18 @@ describe('JobApplyLine — batch 95: one caption, "<host> · closes <day> (<n> d
     const [a, b, real] = [...cell.children]
     for (const sizer of [a, b]) {
       expect(sizer.getAttribute('aria-hidden')).toBe('true')
-      expect(sizer.className.split(' ')).toEqual(['invisible', '[grid-area:1/1]'])
+      expect(sizer.className.split(' ')).toEqual(['invisible', '[grid-area:1/1]', 'before:content-[attr(data-w)]'])
+      expect(sizer.textContent).toBe('')
     }
-    expect([a.textContent, b.textContent]).toEqual(['(14 days)', '(today)'])
+    expect([a.getAttribute('data-w'), b.getAttribute('data-w')]).toEqual(['(14 days)', '(today)'])
     expect(real.textContent).toBe('')
     expect(real.className).toBe('[grid-area:1/1]')
+  })
+
+  it('puts no countdown words in the page text: a tag-stripping reader sees only the day (AXIS 2026-12-10)', () => {
+    vi.setSystemTime(new Date('2026-12-10T03:00:00Z'))
+    const html = renderToString(<JobApplyLine applyBy="2026-12-22" host="recruitment.eiv.edu.vn" />)
+    expect(html.replace(/<[^>]*>/g, '')).toBe('recruitment.eiv.edu.vn · closes 22 Dec 2026 ')
   })
 
   it('after mount: the days left in the same cell, the sizers unchanged (the line keeps its width)', () => {
@@ -68,7 +76,8 @@ describe('JobApplyLine — batch 95: one caption, "<host> · closes <day> (<n> d
     const { container } = render(<JobApplyLine applyBy="2026-10-08" host={HOST} />)
     expect(seen(container)).toBe('careers.nordanglia.com · closes 8 Oct 2026 (10 days)')
     const cell = container.querySelector('[data-job-countdown]')!
-    expect([...cell.children].map((c) => c.textContent)).toEqual(['(14 days)', '(today)', '(10 days)'])
+    expect([...cell.children].map((c) => c.getAttribute('data-w') ?? c.textContent)).toEqual(['(14 days)', '(today)', '(10 days)'])
+    expect(container.textContent).toBe('careers.nordanglia.com · closes 8 Oct 2026 (10 days)')
     expect(container.querySelector('.text-warning')).toBeNull()
   })
 
@@ -104,7 +113,7 @@ describe('JobApplyLine — batch 95: one caption, "<host> · closes <day> (<n> d
     vi.setSystemTime(new Date('2026-09-29T03:00:00Z'))
     const { container } = render(<JobApplyLine applyBy="2026-10-08" host={HOST} year={false} />)
     expect(seen(container)).toBe('careers.nordanglia.com · hạn 8/10 (còn 10 ngày)')
-    expect([...container.querySelector('[data-job-countdown]')!.children].slice(0, 2).map((c) => c.textContent)).toEqual(['(còn 14 ngày)', '(hôm nay)'])
+    expect([...container.querySelector('[data-job-countdown]')!.children].slice(0, 2).map((c) => c.getAttribute('data-w'))).toEqual(['(còn 14 ngày)', '(hôm nay)'])
   })
 
   it('a host alone, a day alone, and nothing for neither (a malformed date is no date)', () => {

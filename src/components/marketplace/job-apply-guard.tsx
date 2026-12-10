@@ -65,7 +65,11 @@ export function JobApplyGuard({ applyBy, children, closed: closedView }: {
  * final fortnight, where it changes a decision; "(today)" on the last day.
  * Renders nothing with neither a host nor a well-formed date; a PAST date never reaches here, because JobApplyGuard has
  * already replaced the whole block with its closed notice.
+ * ⛔ THE SIZERS' WORDS LIVE IN A data-w ATTRIBUTE, DRAWN BY ::before — NEVER AS TEXT. As text nodes they reached every
+ * reader that strips tags: an agent fetching a job 12 days out read "closes 22 Dec (14 days) (today)" and called the page
+ * inconsistent (AXIS run 2026-12-10). Generated content takes the same width and is in no page text.
  */
+const SIZER = 'invisible [grid-area:1/1] before:content-[attr(data-w)]'
 export function JobApplyLine({ applyBy, host, year = true, className }: { applyBy: string | null; host: string | null; year?: boolean; className?: string }) {
   const { tr, lang } = useLanguage()
   const mounted = useMounted()
@@ -89,8 +93,8 @@ export function JobApplyLine({ applyBy, host, year = true, className }: { applyB
         <span className={urgent ? 'text-warning' : undefined}>
           {tr('closes', 'hạn')} <time dateTime={date}>{formatCalendarDay(date, lang, { year })}</time>{' '}
           <span data-job-countdown="" className="inline-grid tabular-nums">
-            <span aria-hidden className="invisible [grid-area:1/1]">{daysLeft(14)}</span>
-            <span aria-hidden className="invisible [grid-area:1/1]">{today}</span>
+            <span aria-hidden data-w={daysLeft(14)} className={SIZER} />
+            <span aria-hidden data-w={today} className={SIZER} />
             <span className="[grid-area:1/1]">{count}</span>
           </span>
         </span>
