@@ -99,3 +99,15 @@ export function placeMoved(before: { province: Place; ward: Place }, after: { pr
   if (!before.province && !before.ward) return false
   return !same(before.province, after.province) || !same(before.ward, after.ward)
 }
+
+/**
+ * THE PLACE TO PUT BACK ON "REMOVE PIN" (the post form's exact-spot map, 2026-12-10). A pin dropped empties the city and ward
+ * until the map names the spot; this is the place it emptied. Saved whenever a pin empties a place that HAS one — the first
+ * pin, or a drag of a pin the listing already had (an edit, a located one) — and on a first pin with no place (after a Reset:
+ * nothing to put back). A drag that empties an already-empty place keeps what was saved. undefined = keep what was saved.
+ */
+export function placeBeforePin<P>(i: { hadPin: boolean; next: { province: P | null; ward: P | null; lat: number | null }; place: { province: P | null; ward: P | null } }): { province: P | null; ward: P | null } | undefined {
+  const empties = !i.next.province && !i.next.ward && i.next.lat != null
+  const hasPlace = !!(i.place.province || i.place.ward)
+  return empties && (hasPlace || !i.hadPin) ? i.place : undefined
+}

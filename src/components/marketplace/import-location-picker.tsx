@@ -196,8 +196,9 @@ export function ImportLocationPicker({ value, onChange, pinFromWard = true, with
   const viewSpot = value.ward ?? value.district ?? null
   const viewKey = !pinFromWard && value.lat == null && value.lng == null && value.province ? `${viewSpot?.name ?? ''}|${value.province.name}` : ''
   useEffect(() => {
-    if (!viewKey) return
+    // Bumped first: a pin placed while a view search is out ends that search too, so it never pulls the map off the pin.
     const mine = ++viewGen.current
+    if (!viewKey) return
     const [spotName, provName] = viewKey.split('|')
     const q = spotName ? `${spotName}, ${provName}` : provName
     void fetch(`/api/geocode/search?q=${encodeURIComponent(q)}&lang=vi`).then((r) => (r.ok ? r.json() : null)).then((d: { results?: { lat: number; lng: number }[] } | null) => {

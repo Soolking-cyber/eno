@@ -55,7 +55,7 @@ import { publishSteps } from './post-wizard-steps'
 import { TeacherProfileInstead, TeacherProfileLine } from './post-wizard-teacher'
 import { LicenceCheckNote, ProviderLicenceFields, licenceGuessHint, licenceHeldToast, licenceMovedOutToast, type LicenceSlot } from './post-wizard-evisa'
 import { PROVIDER_LEGAL_NAME, PROVIDER_LICENCE_KEYS, PROVIDER_LICENCE_NO, providerLicenceOf, providerLicenceProblems, sameProviderLicence } from '@/lib/provider-licence'
-import { attributesPayload, brandModelPayload, draftHasContent, placeMoved, rangeColumnsPayload } from './post-wizard-payload'
+import { attributesPayload, brandModelPayload, draftHasContent, placeBeforePin as placeBeforePinFor, placeMoved, rangeColumnsPayload } from './post-wizard-payload'
 import { multiFacetPicks, sellerMultiFacets, toggleMultiFacetValue } from '@/lib/multi-facet'
 import { categoryChangeLosesAnswers, categoryChangeReset, orderPostCategories, subcategoryChangeReset } from './post-wizard-category'
 import { postCopyFor } from '@/lib/post-copy'
@@ -2881,7 +2881,8 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
               withDistrict={false}
               value={{ province, ward, district: null, lat: nearby?.lat ?? null, lng: nearby?.lng ?? null }}
               onChange={(next) => {
-                if (!next.province && !next.ward && (province || ward)) placeBeforePin.current = { province, ward }
+                const saved = placeBeforePinFor({ hadPin: !!nearby, next, place: { province, ward } })
+                if (saved) placeBeforePin.current = saved
                 locReq.current++; setLocating(false)
                 setProvince(next.province)
                 setWard(next.ward)
