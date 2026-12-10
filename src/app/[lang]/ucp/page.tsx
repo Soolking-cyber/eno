@@ -353,7 +353,7 @@ export default async function UcpPage({ params }: Params) {
                     <path d={TREE} className="ucp-flow ucp-loop" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 4" strokeLinecap="round" />
                   </svg>
                   <div className="grid w-full grid-cols-2 gap-2.5">
-                    {GRID_MARKS.map((k, i) => <span key={k} className="ucp-tilemark ucp-loop flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-card text-ink shadow-sm" style={{ '--i': i } as React.CSSProperties}><Mark k={k} big color /><span className="text-sm font-bold">{AI_MARKS[k].name}</span></span>)}
+                    {GRID_MARKS.map((k, i) => <span key={k} className="ucp-tilemark ucp-loop flex aspect-[4/3] items-center justify-center rounded-2xl border border-border bg-card text-ink shadow-sm" style={{ '--i': i } as React.CSSProperties}><span className="text-t-h2 font-bold">{AI_MARKS[k].name}</span></span>)}
                   </div>
                 </div>
               </Feature>
@@ -589,7 +589,7 @@ const GEMINI_CLI = 'Gemini CLI'
 // logo for chatbots logo autoscroll strip").
 const ROW_MARKS: AiMarkKey[] = ['claude', 'cursor', 'googlegemini', 'githubcopilot', 'mistralai', 'windsurf', 'chatgpt', 'modelcontextprotocol']
 // Owner 12-10 (review: one or two names a shop owner knows): outside the logo row the page names ChatGPT (eno's app) and Claude
-// (its connector) only.
+// (its connector) only. By name, both alike: ChatGPT has no mark here (OpenAI's is not used).
 const GRID_MARKS: AiMarkKey[] = ['chatgpt', 'claude']
 const FEE = '1%'
 // Where a shop can run itself: eno's ChatGPT app and the Claude connector (any MCP client works too; eno.vn/developers says so).
@@ -649,8 +649,8 @@ function splitPress(t: string): [string, string] {
   return [a, b]
 }
 
-// simple-icons brand colours, on the marks only. The black ones (Cursor, Copilot, Windsurf, MCP) are drawn in the ink token: the
-// same black on light, and it turns light on dark, where a literal black mark would vanish.
+// simple-icons brand colours, on the marks only. The black ones (Cursor, Copilot, Windsurf, MCP) are drawn in the ink token, not a
+// literal black (the colour lint allows brand hexes only; the page is always light, so ink is black).
 const MARK_FILL: Partial<Record<AiMarkKey, string>> = {
   claude: '#d97757', googlegemini: 'url(#ucp-gemini)', mistralai: '#fa520f',
 }
