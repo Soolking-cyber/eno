@@ -169,7 +169,8 @@ describe('page.tsx: DOM order is the phone\'s paint order', () => {
     // Costs (in the buy box, before the left column in the DOM) comes before it; the host row before Costs.
     expect(PAGE.indexOf('<RentalCosts ')).toBeLessThan(sheetLoc)
     // Owner, 2026-11-24: one map look on every listing page — the rental sheet draws the app's map, not its own card.
-    expect(PAGE).toContain("<ListingDetailMap listings={[listing]} activeDistrict={listing.district || 'all'} approximate={approxArea} />")
+    // `ward`: the listing's ward when no hand point places it, so the map draws the ward's area (2026-12-10).
+    expect(PAGE).toContain("<ListingDetailMap listings={[listing]} activeDistrict={listing.district || 'all'} approximate={approxArea} ward={mapWard} />")
     expect(PAGE).not.toContain("look={rentalSheet ? 'sheet'")
     expect(PAGE.split('data-safety-block=""').length - 1).toBe(1)
     // (`accent` is the goods sheet's own, build 7 — goods-sheet.test.ts.)
