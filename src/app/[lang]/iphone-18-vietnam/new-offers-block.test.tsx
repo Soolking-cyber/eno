@@ -102,6 +102,13 @@ describe('the four iPhone buying guides', () => {
     const src = readFileSync(`src/app/[lang]/${slug}/page.tsx`, 'utf8')
     expect(src).toMatch(/^export const revalidate = 3600$/m)
     expect(src).toContain(`lang: '${lang}',`)
-    expect(src).toContain(`offers.length ? { ...CONTENT, ledeRow: <NewIphoneBlock lang="${lang}" rows={offers} /> } : CONTENT`)
+    // The two "where to buy" pages also list the asking prices (src/lib/iphone-prices.ts, 2026-12-11), each block only with rows.
+    if (slug === 'best-place-to-buy-iphone-vietnam' || slug === 'mua-iphone-o-dau-uy-tin') {
+      expect(src).toContain('if (!offers.length && !priced) return <SeoArticle content={CONTENT} />')
+      expect(src).toContain(`{offers.length ? <NewIphoneBlock lang="${lang}" rows={offers} /> : null}`)
+      expect(src).toContain(`{priced ? <IphonePriceList lang="${lang}" prices={priced} cite="home" /> : null}`)
+    } else {
+      expect(src).toContain(`offers.length ? { ...CONTENT, ledeRow: <NewIphoneBlock lang="${lang}" rows={offers} /> } : CONTENT`)
+    }
   })
 })

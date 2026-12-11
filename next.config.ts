@@ -19,6 +19,7 @@ function twinSource(allowed: string[]): string {
 }
 import { INDEXNOW_KEY_REWRITE } from "./src/lib/indexnow-key";
 import { retiredCategoryRedirects } from "./src/lib/retired-categories";
+import { mergedGuideRedirects } from "./src/lib/guides/merged";
 import { forumTeacherRedirects } from "./src/lib/teachers/surface-redirects";
 import { unknownAppReviewGates } from "./src/lib/app-review-gates";
 import { unknownAppleSignInTokens } from "./src/lib/apple-signin";
@@ -1119,6 +1120,11 @@ const nextConfig: NextConfig = {
        * and why there is no language twin, are in src/lib/retired-categories.ts.
        */
       ...retiredCategoryRedirects(),
+      /**
+       * Guides merged into the older page Google already shows for their searches (owner, 2026-12-11), 308 like the shelves
+       * above. The list, and why a merged guide never comes back, are in src/lib/guides/merged.ts.
+       */
+      ...mergedGuideRedirects(),
     ];
   },
   async rewrites() {

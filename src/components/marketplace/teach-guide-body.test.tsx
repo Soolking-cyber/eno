@@ -67,6 +67,15 @@ describe('teach guide body', () => {
     expect(points).not.toContain('later-guide')
     expect(points).toContain('the next one')
   })
+  it('links a guide merged into an older page at that page, not as plain text (src/lib/guides/merged.ts)', () => {
+    const g = teachGuideSchema.parse({ ...guide, keyPoints: ['Read [where to buy](/guides/buy-iphone-in-vietnam) first.', ...guide.keyPoints.slice(1)] })
+    // The library's live check: a slug with no registry line is not live; the target is a page of its own, which the check passes.
+    const live = (href: string) => !href.startsWith('/guides/')
+    const out = html(<TeachKeyPoints g={g} isLiveHref={live} />)
+    expect(out).toContain('href="/best-place-to-buy-iphone-vietnam"')
+    expect(out).not.toContain('buy-iphone-in-vietnam"')
+  })
+
   it('keeps money on one line and formats it in English', () => {
     expect(points).toContain('430,000–560,000 đ')
     expect(points).toMatch(/whitespace-nowrap[^>]*>430,000–560,000 đ</)

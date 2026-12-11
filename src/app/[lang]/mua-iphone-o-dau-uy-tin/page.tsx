@@ -5,6 +5,8 @@ import { guideDates } from '@/lib/expat-guides'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { NewIphoneBlock, newIphoneOffers } from '../iphone-18-vietnam/new-offers-block'
+import { IphonePriceList } from '@/components/marketplace/iphone-price-list'
+import { loadIphonePrices } from '@/lib/iphone-prices'
 import { titleWithSite } from '@/lib/meta-description'
 
 /**
@@ -36,7 +38,7 @@ const CONTENT: ArticleContent = {
   eyebrow: 'Cẩm nang mua sắm',
   h1: 'Mua iPhone ở đâu uy tín',
   intro:
-    'Khi mua iPhone cũ, hãy so giá đúng mẫu và dung lượng rồi kiểm tra pin và bảo hành. Nếu muốn mua máy mới, bạn có thể tra đại lý ủy quyền của Apple gần nhà.',
+    'Mua iPhone mới chính hãng ở Việt Nam an toàn nhất là qua Apple Store trực tuyến (apple.com/vn) hoặc đại lý ủy quyền của Apple: máy mã VN/A, giá đã gồm thuế, bảo hành Apple 1 năm. Mua iPhone cũ thì so giá rao của đúng mẫu và dung lượng, kiểm tra pin, tra số sê-ri trên trang bảo hành của Apple và giữ giấy bảo hành của cửa hàng.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
   lang: 'vi',
@@ -173,6 +175,10 @@ const CONTENT: ArticleContent = {
   ],
   faqs: [
     {
+      q: 'Mua iPhone chính hãng ở đâu uy tín?',
+      a: 'Qua Apple Store trực tuyến (apple.com/vn, mở từ tháng 5/2023) hoặc đại lý ủy quyền của Apple, tra trên trang tìm đại lý của Apple. Hai kênh này bán iPhone mã VN/A, giá niêm yết đã gồm thuế, kèm bảo hành giới hạn 1 năm của Apple. Apple có thể chỉ bảo hành iPhone tại quốc gia nơi máy được bán lần đầu, nên dùng ở Việt Nam thì máy VN/A là chắc chắn nhất.',
+    },
+    {
       q: 'Mua iPhone ở đâu rẻ nhất?',
       a: 'Cửa hàng chuyên hàng xách tay thường có giá máy mới thấp nhất, sau đó là các chuỗi lớn trong đợt khuyến mãi. Rẻ nhất vẫn là mua lại từ người bán cá nhân, nhưng không có bảo hành. Chênh lệch so với đại lý ủy quyền thường vài triệu đồng trên máy flagship đời mới.',
     },
@@ -213,6 +219,10 @@ export const metadata: Metadata = withShare({
 
 export default async function MuaIPhoneODauUyTinPage() {
   // `ledeRow` only WITH rows: an empty one would still move the phone's "On this page" row up under the lede (SeoArticle).
-  const offers = await newIphoneOffers()
-  return <SeoArticle content={offers.length ? { ...CONTENT, ledeRow: <NewIphoneBlock lang="vi" rows={offers} /> } : CONTENT} />
+  const [offers, prices] = await Promise.all([newIphoneOffers(), loadIphonePrices().catch(() => null)])
+  // Each block only with rows (the price list fails soft: src/lib/iphone-prices.ts); with neither, no ledeRow at all, since an
+  // empty one would move the phone's "On this page" row (seo-article.tsx).
+  const priced = prices?.rows.length ? prices : null
+  if (!offers.length && !priced) return <SeoArticle content={CONTENT} />
+  return <SeoArticle content={{ ...CONTENT, ledeRow: <>{offers.length ? <NewIphoneBlock lang="vi" rows={offers} /> : null}{priced ? <IphonePriceList lang="vi" prices={priced} cite="home" /> : null}</> }} />
 }

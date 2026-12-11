@@ -56,7 +56,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'best-place-to-buy-iphone-vietnam',
     published: '2026-09-19',
-    updated: '2026-11-26',
+    // 2026-12-11: answer-first opening, the asking-price list, and the price comparison merged in from a retired guide.
+    updated: '2026-12-11',
     lang: 'en',
     pair: 'mua-iphone-o-dau-uy-tin',
     label: 'Where to buy an iPhone in Vietnam',
@@ -65,7 +66,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'mua-iphone-o-dau-uy-tin',
     published: '2026-09-19',
-    updated: '2026-11-26',
+    // 2026-12-11: answer-first opening, the asking-price list, and the price comparison merged in from a retired guide.
+    updated: '2026-12-11',
     lang: 'vi',
     pair: 'best-place-to-buy-iphone-vietnam',
     label: 'Mua iPhone ở đâu uy tín',
@@ -199,14 +201,17 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'vat-refund-phone-vietnam',
     published: '2026-09-19',
+    // 2026-12-11: the 8% rate on phones through 2026 (Decree 174/2025) and Circular 84/2026's electronic refund (owner "2 ok", fact check).
+    updated: '2026-12-11',
     lang: 'en',
     pair: 'hoan-thue-vat-mua-dien-thoai',
     label: 'Claiming the VAT refund on a phone',
-    blurb: 'How the 10% airport refund works, which invoice you need, and the threshold that decides whether it is worth the queue.',
+    blurb: 'How the airport VAT refund works, which invoice you need, and the threshold that decides whether it is worth the queue.',
   },
   {
     slug: 'hoan-thue-vat-mua-dien-thoai',
     published: '2026-09-19',
+    updated: '2026-12-11',
     lang: 'vi',
     pair: 'vat-refund-phone-vietnam',
     label: 'Hoàn thuế VAT khi mua điện thoại',

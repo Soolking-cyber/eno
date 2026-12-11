@@ -276,7 +276,8 @@ const CONTENT: ArticleContent = {
 }
 
 export const metadata: Metadata = withShare({
-  title: titleWithSite(`Cheap 5G phones in Vietnam — coverage, bands and the specs that matter`, SITE_NAME),
+  // 2026-12-11: "cheap phones" / "cheapest 5g" lead its searches, and /guides/cheapest-phone-in-vietnam now redirects here.
+  title: titleWithSite(`Cheapest Phones in Vietnam: Cheap 5G Phones and Coverage`, SITE_NAME),
   description:
     'Where Vietnamese 5G coverage actually reaches, which bands a handset needs to use it, the four budget specs that decide how long a phone lasts, and the spec-sheet claims worth ignoring.',
   alternates: phoneGuideAlternates(SLUG),

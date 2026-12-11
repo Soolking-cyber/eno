@@ -382,13 +382,14 @@ function teachSection(): string {
 }
 
 /**
- * eno.vn's own data, each page with its file: the HCMC Rent Index (daily) and the HCMC Teacher Cost & Pay Index built on
- * it (monthly, src/lib/teacher-cost-index.ts). Marketplace only, like both pages — the services body names neither.
+ * eno.vn's own data, each page with its file: the HCMC Rent Index (daily), the HCMC Teacher Cost & Pay Index built on
+ * it (monthly, src/lib/teacher-cost-index.ts) and the iPhone asking prices (hourly, src/lib/iphone-prices.ts). Marketplace only, like both pages — the services body names neither.
  * Their terms are the cite box on each page, so they are pointed at, not restated — and never with the word "free", which
  * this document reserves for the posting-fee claim (route.test.ts: it disappears the moment POSTING_IS_FREE does).
  */
 const DATA_SECTION = `- [HCMC Rent Index](${SITE_ORIGIN}/hcmc-rent-index) — median asking rent in Ho Chi Minh City by district and apartment size, recalculated daily; the table as [CSV](${SITE_ORIGIN}/hcmc-rent-index.csv), open, no auth; the citation terms are on the page.
 - [${TEACHER_COST_INDEX_NAME}](${SITE_ORIGIN}${TEACHER_COST_INDEX_PATH}) — monthly editions: those apartment rents as a share of a full-time English teacher's modelled take-home pay, by district; every edition as [CSV](${SITE_ORIGIN}${TEACHER_COST_INDEX_CSV_PATH}), open, no auth; the citation terms are on the page.
+- [iPhone asking prices](${SITE_ORIGIN}/buying-a-used-iphone-vietnam) — the typical asking price (25th to 75th percentile) of each iPhone model with enough listings here, new and used together, with the number of listings and sellers, recalculated hourly; the table as [CSV](${SITE_ORIGIN}/iphone-prices-vietnam.csv), open, no auth; the citation terms are on the page. Asking prices, not sale prices.
 - [Wholesale green Robusta prices](${SITE_ORIGIN}/robusta-coffee-price-vietnam) — the asking price of each wholesale green-coffee lot listed here, per kg, per 60 kg bag and per tonne in đồng, with each price change recorded; minimum order one 60 kg bag. Sellers' prices, not a market benchmark.`
 
 /**

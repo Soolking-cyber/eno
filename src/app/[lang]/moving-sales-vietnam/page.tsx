@@ -61,7 +61,8 @@ const RELATED_GUIDES = ['/selling-up-before-you-leave-vietnam', '/secondhand-fur
 const CONTENT: SeoContent = {
   eyebrow: 'Secondhand · Ho Chi Minh City',
   h1: 'Moving Sales & Secondhand Furniture in Vietnam',
-  intro: `Furnish your place secondhand. Used furniture, appliances and home goods in Ho Chi Minh City — sofas, wardrobes, dining sets, air conditioners, washing machines, air purifiers and robot vacuums. Most of this stock is listed by secondhand shops rather than by people moving out, and a shop’s listing links to the item on the shop’s own website, where you check stock, delivery and payment.`,
+  // 2026-12-11 (owner "2 ok"): answer-first — what is here and what it costs, then who lists it, then the seller's half of the search.
+  intro: `Used sofas, wardrobes, dining sets, air conditioners and washing machines in Ho Chi Minh City, at a median asking price of ${MEDIAN} in a 300-listing sample from September 2026. Most of this stock is listed by secondhand shops rather than by people moving out, and a shop’s listing links to the item on the shop’s own website, where you check stock, delivery and payment. Moving out yourself? Posting your own items here is free.`,
   /**
    * ⛔ `furniture-appliances` NARROWED TO USED, NOT `moving-sale`. This page pointed at the
    * `moving-sale` category, which has **zero** live listings, while 3,201 used furniture and
@@ -116,6 +117,10 @@ const CONTENT: SeoContent = {
     {
       q: 'Are these moving sales from expats leaving Vietnam?',
       a: 'Mostly not. In a 100-listing sample taken on 27 September 2026, all 100 used furniture and appliance listings came from three shops, not from people moving out. If you are moving out yourself, you can post your own items for free.',
+    },
+    {
+      q: 'How do I sell my furniture before leaving Vietnam?',
+      a: `Post each item on ${SITE_NAME} for free, with photos, measurements and a price checked against similar listings. Buyers message you in-app to ask questions and agree a pickup date. List the big, slow pieces about six weeks before you move and the small things, in bundles, about three weeks before. The selling-up guide covers the timing and the handover that protects your deposit.`,
     },
     {
       q: 'Can I arrange delivery or pickup?',

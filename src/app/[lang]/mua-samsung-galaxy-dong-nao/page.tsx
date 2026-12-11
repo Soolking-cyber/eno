@@ -282,7 +282,8 @@ const CONTENT: ArticleContent = {
 }
 
 export const metadata: Metadata = withShare({
-  title: `Mua Samsung Galaxy dòng nào — phân biệt S, A, M và Z | ${SITE_NAME}`,
+  // 2026-12-11: its most-seen search is "các dòng điện thoại samsung mới nhất hiện nay" (position 11), so the title names it.
+  title: `Các dòng điện thoại Samsung: nên mua S, A, M hay Z? | ${SITE_NAME}`,
   description:
     'Dòng S, A, M, Z và bản FE khác nhau ra sao, vì sao giá Samsung tại Việt Nam giảm sâu hơn iPhone, nên chọn S đời cũ hay A đời mới, và cách kiểm tra máy chính hãng ngay tại quầy.',
   alternates: phoneGuideAlternates(SLUG),

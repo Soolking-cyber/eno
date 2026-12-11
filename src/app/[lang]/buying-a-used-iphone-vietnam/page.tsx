@@ -4,6 +4,10 @@ import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
+import { IphonePriceList } from '@/components/marketplace/iphone-price-list'
+import { CiteBox } from '@/app/[lang]/hcmc-rent-index/cite-box'
+import { DATA_LICENCE_URL, LICENCE_HTML, LICENCE_TEXT } from '@/lib/data-licence'
+import { IPHONE_PRICES_CSV, IPHONE_PRICES_NAME, loadIphonePrices, type IphonePrices } from '@/lib/iphone-prices'
 
 /**
  * BUYING A USED iPHONE IN VIETNAM — the English half; Vietnamese half at /kinh-nghiem-mua-iphone-cu.
@@ -190,6 +194,51 @@ export const metadata: Metadata = withShare({
   alternates: phoneGuideAlternates(SLUG),
 }, { type: 'article' })
 
-export default function BuyingAUsedIPhoneVietnamPage() {
-  return <SeoArticle content={CONTENT} />
+/**
+ * ── THE PRICE TABLE AND ITS CITE BOX (owner, 2026-12-11: "3 ok") ───────────────────────────────────────────────────────────────
+ * This page is the home of "iPhone asking prices on eno.vn" (src/lib/iphone-prices.ts): the list under the intro, the terms in
+ * the cite box (#cite, CC BY 4.0, src/lib/data-licence.ts), the Dataset node, and /iphone-prices-vietnam.csv.
+ * ⚠️ FAILS SOFT: a read that fails, or no model with a claim, renders the guide exactly as before — no list, no cite box, and no
+ * Dataset (a Dataset describing figures the page does not show, the rent index's rule). Hourly, like the figures.
+ * The cite box speaks English (`english`): the page is English-only.
+ */
+export const revalidate = 3600
+
+const ORIGIN = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
+const URL_ = `${ORIGIN}/${SLUG}`
+
+function datasetLd(prices: IphonePrices): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: IPHONE_PRICES_NAME,
+    description:
+      `The typical asking price (25th to 75th percentile) in Vietnamese đồng of each iPhone model with enough live listings on ${SITE_NAME}, new and used together and every storage size, with the number of listings and of different sellers; computed hourly. A model is published only with at least 5 listings from at least 3 sellers. Asking prices, not sale prices.`,
+    url: URL_,
+    creator: { '@type': 'Organization', name: SITE_NAME, url: ORIGIN },
+    license: DATA_LICENCE_URL,
+    usageInfo: `${URL_}#cite`,
+    isAccessibleForFree: true,
+    dateModified: prices.computedAt,
+    spatialCoverage: { '@type': 'Place', name: 'Vietnam' },
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${ORIGIN}${IPHONE_PRICES_CSV}` }],
+  }
+}
+
+export default async function BuyingAUsedIPhoneVietnamPage() {
+  const prices = await loadIphonePrices().catch(() => null)
+  if (!prices?.rows.length) return <SeoArticle content={CONTENT} />
+  const day = new Date(prices.computedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' })
+  const citation = `${SITE_NAME} (${prices.computedAt.slice(0, 4)}). ${IPHONE_PRICES_NAME}, ${day}. ${URL_} ${LICENCE_TEXT}`
+  const htmlSnippet = `${IPHONE_PRICES_NAME}, ${day} (<a href="${URL_}">${SITE_NAME}</a>, ${LICENCE_HTML})`
+  return (
+    <SeoArticle
+      content={{
+        ...CONTENT,
+        ledeRow: <IphonePriceList lang="en" prices={prices} cite="here" />,
+        afterSections: <CiteBox english url={URL_} htmlSnippet={htmlSnippet} citation={citation} />,
+        jsonLd: [...(CONTENT.jsonLd ?? []), datasetLd(prices)],
+      }}
+    />
+  )
 }

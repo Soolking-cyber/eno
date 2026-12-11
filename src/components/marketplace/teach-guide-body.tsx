@@ -6,6 +6,7 @@ import type { TeachBlock, TeachGuide } from '@/lib/teach-guides/schema'
 import { formatArticleDate } from '@/lib/dates'
 import Image from 'next/image'
 import { AI_ILLUSTRATION, guideImageSrc, questionAnchors } from '@/lib/guides/guide-images'
+import { followMerged } from '@/lib/guides/merged'
 
 /**
  * THE RENDERER FOR A TEACH GUIDE'S DATA (src/lib/teach-guides/schema.ts) — server-only, no state.
@@ -79,7 +80,11 @@ function renderTokens(tokens: InlineToken[], isLiveHref: (href: string) => boole
         ? <strong key={i} className="font-semibold text-foreground">{inner}</strong>
         : <span key={i} className="font-semibold text-foreground">{inner}</span>
     }
-    if (!t.external) return isLiveHref(t.href) ? <HereLink key={i} href={t.href}>{t.label}</HereLink> : t.label
+    if (!t.external) {
+      // A guide merged into an older page (src/lib/guides/merged.ts) is linked at that page: the reviewed text keeps the old address.
+      const href = followMerged(t.href)
+      return isLiveHref(href) ? <HereLink key={i} href={href}>{t.label}</HereLink> : t.label
+    }
     if (OWN_HOST.test(t.href))
       return (
         <a key={i} href={t.href} rel="noopener" className="font-semibold text-accent-foreground hover:underline">

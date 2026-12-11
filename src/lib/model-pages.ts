@@ -205,11 +205,26 @@ export type ModelPage = {
   entry: ModelPageEntry; params: Record<string, string>; total: number; band: AskingBand | null; indexable: boolean; listings: SerializedListingCard[]
 }
 
+/** One model page's set as feed parameters: loadModelPage's, and loadModelBand's, so the price tables read exactly the page's listings. */
+export function modelPageParams(entry: ModelPageEntry): Record<string, string> {
+  return { category: entry.categorySlug, subcategory: entry.subcategorySlug, brand: entry.brandSlug, model: entry.model, type: SALE_LISTING_TYPE, priceMin: '1' }
+}
+
+/**
+ * One model page's asking band alone — the set and the numbers its own line prints — for the price tables built on the model pages
+ * (src/lib/iphone-prices.ts). One query, no cards: a table of ten models must not read 240 cards and translate their titles.
+ */
+export async function loadModelBand(entry: ModelPageEntry): Promise<AskingBand | null> {
+  const { where } = await buildFeedFilters(new URLSearchParams(modelPageParams(entry)))
+  // edition-lint-allow: where is buildFeedFilters' own (marketplaceListingScope pushed into its AND)
+  return askingBand(await db.listing.findMany({ where, select: { price: true, currency: true, sellerId: true } }))
+}
+
 /** One page's set, read fresh at each regeneration; null (a 404) for an unknown slug or an empty set. */
 export const loadModelPage = cache(async (slug: string, lang: ModelPageLang): Promise<ModelPage | null> => {
   const entry = (await modelPageIndex()).bySlug.get(slug)
   if (!entry) return null
-  const params = { category: entry.categorySlug, subcategory: entry.subcategorySlug, brand: entry.brandSlug, model: entry.model, type: SALE_LISTING_TYPE, priceMin: '1' }
+  const params = modelPageParams(entry)
   const { where } = await buildFeedFilters(new URLSearchParams(params))
   const [prices, rows] = await Promise.all([
     // edition-lint-allow: where is buildFeedFilters' own (marketplaceListingScope pushed into its AND)

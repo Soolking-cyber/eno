@@ -42,6 +42,8 @@ const ROOT = join(fileURLToPath(import.meta.url), '..', '..')
 const REGISTRY = join(ROOT, 'src/lib/guides/registry.ts')
 const CONTENT = join(ROOT, 'src/content/guides')
 const GENERATED = join(ROOT, 'src/lib/guides/content.generated.ts')
+/** Guides merged into an older page and redirected (src/lib/guides/merged.ts): never carried again, whatever Reach says. */
+const MERGED = join(ROOT, 'src/lib/guides/merged-guides.json')
 const OPEN = '  // <generated-guides>'
 const CLOSE = '  // </generated-guides>'
 const FIELDS = ['slug', 'lang', 'published', 'updated', 'released', 'reviewed', 'reviewedDigest', 'pair']
@@ -81,8 +83,9 @@ export function renderRegistry(source, entries) {
  * src/content/guides: a new guide whose address already has one, owned by no registry line, stops the run rather than write over it. (Every registry line is a Reach
  * article and Reach's addresses are unique, so a line with the same address is the same guide.)
  */
-export function planCarry(rows, entries, { today, max = 6, files = new Set() }) {
+export function planCarry(rows, entries, { today, max = 6, files = new Set(), mergedSlugs = new Set() }) {
   const problems = []
+  const mergedOut = []
   const rewriting = []
   const bySlug = new Map(rows.map((r) => [r.slug, r]))
   for (const e of entries) {
@@ -98,6 +101,8 @@ export function planCarry(rows, entries, { today, max = 6, files = new Set() }) 
     const held = entries.find((e) => e.slug === r.slug)
     // A rewrite approved while the first text was live: Reach sees the address answer and says published, but the new words are still to come over.
     if (r.status !== 'approved' && !(r.status === 'published' && held)) continue
+    // Merged into an older page (src/lib/guides/merged.ts): its address redirects there, so a re-approval in Reach carries nothing back. Said, never a stop.
+    if (mergedSlugs.has(r.slug)) { if (r.status === 'approved') mergedOut.push(r.slug); continue }
     if (held && held.lang !== r.lang) { problems.push(`${r.slug} is ${held.lang} in the registry and ${r.lang} in Reach: its address would change. Decide which is right.`); continue }
     if (!SLUG.test(r.slug)) { problems.push(`${r.slug} is not an address eno.vn can pin to its language.`); continue }
     if (r.lang !== 'en' && r.lang !== 'vi') { problems.push(`${r.slug} has no language eno.vn serves: ${r.lang}.`); continue }
@@ -140,7 +145,7 @@ export function planCarry(rows, entries, { today, max = 6, files = new Set() }) 
     merged[i] = want ? { ...line, pair: want } : line
     paired.push(e.slug)
   }
-  return { problems, rewriting, carry: carry.map((c) => c.row), waiting: todo.slice(max).map((c) => c.row.slug), entries: merged, paired }
+  return { problems, rewriting, carry: carry.map((c) => c.row), waiting: todo.slice(max).map((c) => c.row.slug), entries: merged, paired, merged: mergedOut }
 }
 
 export const guideAddress = (r) => `https://eno.vn/${r.lang === 'vi' ? 'huong-dan' : 'guides'}/${r.slug}`
@@ -303,12 +308,14 @@ async function main() {
   const rows = file ? JSON.parse(readFileSync(file, 'utf8')) : readFromBox()
   const source = readFileSync(REGISTRY, 'utf8')
   const files = new Set(readdirSync(CONTENT).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)))
-  const plan = planCarry(rows, readRegistry(source), { today, max, files })
+  const mergedSlugs = new Set(Object.keys(JSON.parse(readFileSync(MERGED, 'utf8'))))
+  const plan = planCarry(rows, readRegistry(source), { today, max, files, mergedSlugs })
   if (plan.problems.length) {
     console.error(`Nothing written:\n- ${plan.problems.join('\n- ')}`)
     process.exit(1)
   }
   if (plan.rewriting.length) console.log(`being rewritten, and their current text stays live: ${plan.rewriting.join(', ')}`)
+  if (plan.merged.length) console.log(`approved in Reach but merged into another page on eno.vn (src/lib/guides/merged-guides.json), so not carried: ${plan.merged.join(', ')}`)
   if (!plan.carry.length && !plan.paired.length) {
     console.log('No approved guide waiting to be carried.')
     return

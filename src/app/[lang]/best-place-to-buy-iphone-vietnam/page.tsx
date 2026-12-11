@@ -6,6 +6,8 @@ import { guideDates } from '@/lib/expat-guides'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { NewIphoneBlock, newIphoneOffers } from '../iphone-18-vietnam/new-offers-block'
+import { IphonePriceList } from '@/components/marketplace/iphone-price-list'
+import { loadIphonePrices } from '@/lib/iphone-prices'
 
 /**
  * WHERE TO BUY AN iPHONE IN VIETNAM — the English half of the pair; the Vietnamese half is
@@ -36,8 +38,14 @@ const CONTENT: ArticleContent = {
   eyebrow: 'Buying guide',
   h1: 'Where to buy an iPhone in Vietnam',
   intro:
-    'When buying a used iPhone, compare prices for the same model and storage and check the warranty. For a new phone, use Apple’s locator to find an authorised shop near you.',
+    'The safest places to buy a new iPhone in Vietnam are Apple’s online store (apple.com/vn) and Apple’s authorised resellers: the VN/A model, prices that include all taxes, and Apple’s one-year warranty. For a used iPhone, compare asking prices for the same model and storage, check the serial number on Apple’s coverage page, and get the shop’s warranty in writing.',
   canonical: `/${SLUG}`,
+  // 2026-12-11: the dated price comparison in the FAQ (merged in from the retired guide /guides/is-it-cheaper-to-buy-iphone-in-vietnam).
+  citations: [
+    { name: 'The Mac Index: iPhone 17 prices by country (read 2 December 2026)', url: 'https://themacindex.com/vn/products/iphone-17' },
+    { name: 'GenK: Giá iPhone 18 Pro Max tại Việt Nam đắt hay rẻ so với các thị trường khác? (14 September 2026)', url: 'https://genk.vn/gia-iphone-18-pro-max-tai-viet-nam-dat-hay-re-so-voi-cac-thi-truong-khac-165260914074642048.chn' },
+    { name: 'Apple Vietnam: Mua iPhone', url: 'https://www.apple.com/vn/shop/buy-iphone' },
+  ],
   ...guideDates(SLUG),
   lang: 'en',
   alternate: { lang: 'vi', href: '/mua-iphone-o-dau-uy-tin' },
@@ -189,8 +197,8 @@ const CONTENT: ArticleContent = {
       a: 'Yes, for an outright purchase at any retailer. Instalment plans are different: they usually require a Vietnamese ID or residence card and proof of income, because a finance company rather than the shop is taking the risk.',
     },
     {
-      q: 'Should I buy an iPhone in Vietnam or bring one from home?',
-      a: 'Compare the outright prices for the same storage, any currency conversion costs, and where you could get service after returning home. A trade-in or instalment price can make the advertised saving look larger than it is.',
+      q: 'Is it cheaper to buy an iPhone in Vietnam?',
+      a: 'Usually not for a new one. On 2 December 2026 The Mac Index ranked Apple’s Vietnam price for the iPhone 17 34th of 36 countries, with only the United Kingdom and Türkiye dearer; the US price was about 16% lower before sales tax. GenK found the iPhone 18 Pro Max cheaper at launch in the US, Japan and Thailand (14 September 2026). Apple’s Vietnam prices include all taxes, and a foreigner flying out can reclaim part of the VAT. Compare outright prices for the same storage, and where you could get service after returning home.',
     },
     {
       q: 'Do I need a Vietnamese phone number to set up an iPhone here?',
@@ -215,6 +223,10 @@ export const metadata: Metadata = withShare({
 
 export default async function BestPlaceToBuyIPhoneVietnamPage() {
   // `ledeRow` only WITH rows: an empty one would still move the phone's "On this page" row up under the lede (SeoArticle).
-  const offers = await newIphoneOffers()
-  return <SeoArticle content={offers.length ? { ...CONTENT, ledeRow: <NewIphoneBlock lang="en" rows={offers} /> } : CONTENT} />
+  const [offers, prices] = await Promise.all([newIphoneOffers(), loadIphonePrices().catch(() => null)])
+  // Each block only with rows (the price list fails soft: src/lib/iphone-prices.ts); with neither, no ledeRow at all, since an
+  // empty one would move the phone's "On this page" row (seo-article.tsx).
+  const priced = prices?.rows.length ? prices : null
+  if (!offers.length && !priced) return <SeoArticle content={CONTENT} />
+  return <SeoArticle content={{ ...CONTENT, ledeRow: <>{offers.length ? <NewIphoneBlock lang="en" rows={offers} /> : null}{priced ? <IphonePriceList lang="en" prices={priced} cite="home" /> : null}</> }} />
 }

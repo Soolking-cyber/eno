@@ -12,8 +12,10 @@
  * both (rel="describedby" the cite box, rel="license" this).
  *
  * Covers what eno.vn computes and publishes: the HCMC Rent Index (and its CSV), the HCMC Teacher Cost & Pay Index (and its CSV),
- * eno Trading's own green Robusta asking prices (eno's first-party store; no other seller's listing is in that series), and the
- * charts of them (src/lib/infographics.ts). Not other sellers' listings, photos or guides.
+ * eno Trading's own green Robusta asking prices (eno's first-party store; no other seller's listing is in that series), the iPhone
+ * asking prices (src/lib/iphone-prices.ts: P25 and P75 over at least 5 listings from at least 3 sellers — a percentile can land on
+ * one listing's price, which that listing already shows publicly; no lowest or highest listing is published),
+ * and the charts of them (src/lib/infographics.ts). Not other sellers' listings, photos or guides.
  */
 export const DATA_LICENCE_URL = 'https://creativecommons.org/licenses/by/4.0/'
 export const DATA_LICENCE_NAME = 'CC BY 4.0'
