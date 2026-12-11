@@ -217,7 +217,7 @@ describe('MCP discovery is open', { timeout: 20_000 }, () => {
     const { OAUTH_ISSUER } = await import('@/lib/api/oauth')
     const get = (accept: string) => GET(new Request('https://eno.vn/api/mcp', { headers: { accept } }) as never)
     const browser = await get('text/html,application/xhtml+xml,*/*;q=0.8')
-    expect(browser.status).toBe(302)
+    expect(browser.status).toBe(308)
     expect(browser.headers.get('location')).toBe(`${OAUTH_ISSUER}/developers/mcp`)
     const { SITE_NAME } = await import('@/lib/edition')
     expect([SITE_NAME, `www.${SITE_NAME}`]).toContain(new URL(browser.headers.get('location')!).host)

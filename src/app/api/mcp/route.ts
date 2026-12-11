@@ -505,7 +505,8 @@ export async function GET(req: Request) {
   // (`Accept: text/event-stream`, required by the transport spec) and keeps the 405 below.
   const accept = (req.headers.get('accept') ?? '').toLowerCase()
   if (!accept.includes('text/event-stream') && accept.includes('text/html')) {
-    return new Response(null, { status: 302, headers: { Location: `${OAUTH_ISSUER}/developers/mcp`, Vary: 'Accept', ...CORS } })
+    // 308, permanent (2026-12-11): links to /api/mcp (manufact.com's, for one) pass to /developers/mcp. MCP stream GETs and POSTs are untouched.
+    return new Response(null, { status: 308, headers: { Location: `${OAUTH_ISSUER}/developers/mcp`, Vary: 'Accept', ...CORS } })
   }
   // A GET that is not an MCP client's stream request (no `text/event-stream`) and carries no credential is a scanner
   // probing the URL: it gets what a protected resource answers (RFC 9728 §5.1), a 401 whose WWW-Authenticate names the

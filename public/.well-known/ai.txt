@@ -13,6 +13,7 @@ Allow: /api/v1/status
 Allow: /api/category-rails
 Allow: /api/home/cards
 Allow: /api/brand-logo/
+Allow: /api/mcp$
 Disallow: /admin
 Disallow: /api
 Disallow: /appeal
