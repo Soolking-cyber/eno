@@ -89,7 +89,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'nen-mua-laptop-14-inch-hay-15-6-inch', lang: 'vi', published: '2026-11-24', updated: '2026-11-26', released: '2026-11-24', reviewed: '2026-11-26', reviewedDigest: '3522b0f7b1e97805', pair: '14-inch-vs-15-6-inch-laptop' },
   { slug: 'nen-mua-laptop-cu-hp-hay-lenovo', lang: 'vi', published: '2026-11-24', reviewed: '2026-11-24', reviewedDigest: '23db10ad2b5ed461', pair: 'hp-vs-lenovo-used-laptop' },
   { slug: 'mau-sac-samsung-s26-ultra', lang: 'vi', published: '2026-11-26', reviewed: '2026-11-26', reviewedDigest: '5346500cb1fde0b2', pair: 'samsung-galaxy-s26-ultra-colors' },
-  { slug: 'kich-thuoc-laptop-14-inch-bao-nhieu-cm', lang: 'vi', published: '2026-11-26', updated: '2026-12-04', released: '2026-11-26', reviewed: '2026-12-04', reviewedDigest: '132ab52eb5f9cf44', pair: 'how-big-is-a-14-inch-laptop' },
+  { slug: 'kich-thuoc-laptop-14-inch-bao-nhieu-cm', lang: 'vi', published: '2026-11-26', updated: '2026-12-11', released: '2026-11-26', reviewed: '2026-12-11', reviewedDigest: '3d68af9d47872957', pair: 'how-big-is-a-14-inch-laptop' },
   { slug: 'freedos-laptop', lang: 'en', published: '2026-11-26', reviewed: '2026-11-26', reviewedDigest: 'dc1d7275edc2a9b8', pair: 'laptop-free-dos-co-nen-mua' },
   { slug: 'nen-mua-dell-inspiron-hay-vostro', lang: 'vi', published: '2026-11-26', reviewed: '2026-11-26', reviewedDigest: '3be0cd5f4f2b1346', pair: 'dell-inspiron-vs-vostro' },
   { slug: 'dell-inspiron-vs-vostro', lang: 'en', published: '2026-11-26', reviewed: '2026-11-26', reviewedDigest: '482f01f4ed25bfe3', pair: 'nen-mua-dell-inspiron-hay-vostro' },
@@ -276,6 +276,16 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'gia-nuoc-sinh-hoat-tp-hcm-2026', lang: 'vi', published: '2026-12-10', reviewed: '2026-12-10', reviewedDigest: 'cc6764e9f3f4d63b', pair: 'tap-water-tiers-ho-chi-minh-city' },
   { slug: 'gia-thue-can-ho-tp-ho-chi-minh-theo-quan', lang: 'vi', published: '2026-12-10', reviewed: '2026-12-10', reviewedDigest: '451634f7cfb56871', pair: 'how-much-is-rent-for-an-apartment-in-ho-chi-minh-city-by-district-right-now' },
   { slug: 'thue-can-ho-viet-nam-cho-nguoi-nuoc-ngoai', lang: 'vi', published: '2026-12-10', reviewed: '2026-12-10', reviewedDigest: '0c4aefd9ccbd05ef', pair: 'how-to-rent-an-apartment-in-vietnam-as-a-foreigner-step-by-step' },
+  { slug: 'district-2-apartment-rents-ho-chi-minh-city', lang: 'en', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: '1b7389a05b07881a', pair: 'gia-thue-can-ho-quan-2-tphcm-trung-vi' },
+  { slug: 'nha-be-apartment-rents-ho-chi-minh-city', lang: 'en', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: 'e56b260cc8c1c0f8', pair: 'gia-thue-can-ho-nha-be-tphcm-theo-dien-tich' },
+  { slug: 'binh-thanh-apartment-rents-ho-chi-minh-city', lang: 'en', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: '16885b0bd9932ce9', pair: 'gia-thue-can-ho-binh-thanh-theo-dien-tich' },
+  { slug: 'district-10-apartment-rents-ho-chi-minh-city', lang: 'en', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: 'd1b8cf6831b66993', pair: 'gia-thue-can-ho-quan-10-tphcm' },
+  { slug: 'karplus-car-rental-ho-chi-minh-city', lang: 'en', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: '3c24c33eed4af30e', pair: 'thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to' },
+  { slug: 'gia-thue-can-ho-quan-2-tphcm-trung-vi', lang: 'vi', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: '1a8b0adff467f9d6', pair: 'district-2-apartment-rents-ho-chi-minh-city' },
+  { slug: 'gia-thue-can-ho-binh-thanh-theo-dien-tich', lang: 'vi', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: 'a2fb7b338a1398f3', pair: 'binh-thanh-apartment-rents-ho-chi-minh-city' },
+  { slug: 'gia-thue-can-ho-nha-be-tphcm-theo-dien-tich', lang: 'vi', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: '8f32e97de25b83f4', pair: 'nha-be-apartment-rents-ho-chi-minh-city' },
+  { slug: 'gia-thue-can-ho-quan-10-tphcm', lang: 'vi', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: '396f4872978c3e61', pair: 'district-10-apartment-rents-ho-chi-minh-city' },
+  { slug: 'thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to', lang: 'vi', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: 'b1145f6d6e5b9a4d', pair: 'karplus-car-rental-ho-chi-minh-city' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

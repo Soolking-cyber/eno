@@ -1,0 +1,344 @@
+{
+  "slug": "gia-thue-can-ho-quan-10-tphcm",
+  "title": "Giá thuê căn hộ Quận 10: trung vị theo diện tích (12/2026)",
+  "description": "Giá thuê căn hộ Quận 10 theo Chỉ số Thuê eno.vn ngày 10 tháng 12 năm 2026: trung vị và nửa giữa cho studio, 1 và 2 phòng ngủ, giá mỗi m², trung vị toàn thành phố.",
+  "h1": "Giá thuê căn hộ Quận 10, Thành phố Hồ Chí Minh: trung vị theo diện tích và theo m²",
+  "eyebrow": "Giá thuê theo quận",
+  "intro": "Ngày 10 tháng 12 năm 2026, Chỉ số Thuê eno.vn cho thấy trung vị giá chào thuê căn hộ Quận 10 cao hơn khoảng 18% so với trung vị Thành phố Hồ Chí Minh, dựa trên 90 tin đăng. Studio cao hơn khoảng một phần ba so với trung vị studio của thành phố. Căn 1 phòng ngủ thấp hơn khoảng 12% so với trung vị căn 1 phòng ngủ của thành phố, còn căn 2 phòng ngủ thấp hơn khoảng 23%. Chỉ số do eno.vn vận hành. Chỉ số lấy giá chào trên các tin đăng eno.vn đang hoạt động, không phải hợp đồng đã ký, và được tính lại mỗi ngày.",
+  "keyPoints": [
+    "Theo [Chỉ số Thuê eno.vn](/hcmc-rent-index), tính đến ngày 10 tháng 12 năm 2026, căn hộ Quận 10 có giá chào trung vị {{vnd:6500000}} mỗi tháng. Nửa giữa có giá chào {{vnd:5500000-8000000}}, dựa trên 90 tin đăng.",
+    "Ngày 10 tháng 12 năm 2026, trung vị studio Quận 10 là {{vnd:6050000}} mỗi tháng (62 tin đăng), trung vị căn 1 phòng ngủ là {{vnd:8820000}} (18 tin đăng) và trung vị căn 2 phòng ngủ là {{vnd:17565000}} (10 tin đăng), theo [Chỉ số Thuê eno.vn](/hcmc-rent-index).",
+    "Ngày 10 tháng 12 năm 2026, trung vị giá trên m² của Quận 10 là {{vnd:301000}} mỗi tháng, so với {{vnd:250000}} của toàn thành phố, theo [Chỉ số Thuê eno.vn](/hcmc-rent-index).",
+    "Ngày 10 tháng 12 năm 2026, Quận 10 không có tin đăng nào từ 3 phòng ngủ trở lên, nên chỉ số không công bố trung vị cho loại đó. Trung vị căn 2 phòng ngủ dựa đúng trên 10 tin đăng, con số tối thiểu.",
+    "Những con số này là ảnh chụp tại một thời điểm. [eno.vn/c/rentals/d10](/c/rentals/d10) hiển thị cùng các trung vị, được tính lại mỗi ngày."
+  ],
+  "sections": [
+    {
+      "id": "how-much-is-apartment-rent-in-district-10",
+      "title": "Giá thuê căn hộ Quận 10 là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Theo [Chỉ số Thuê eno.vn](/hcmc-rent-index), tính đến ngày 10 tháng 12 năm 2026, trung vị giá chào thuê căn hộ ở Quận 10 là {{vnd:6500000}} mỗi tháng. Một nửa trong số 90 căn hộ Quận 10 được niêm yết hôm đó có giá chào từ {{vnd:5500000}} đến {{vnd:8000000}}."
+        },
+        {
+          "type": "p",
+          "text": "Trung vị là mức giá chào thuê ở giữa. Nửa giữa là khoảng nằm giữa phân vị thứ 25 và thứ 75, nghĩa là một phần tư tin đăng có giá thấp hơn và một phần tư có giá cao hơn. Bảng dưới đây lấy từ dữ liệu mà [trang chỉ số](/hcmc-rent-index) cung cấp để tải về cho ngày đó."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê căn hộ quận 10 mỗi tháng, chỉ số Thuê eno.vn ngày 10 tháng 12 năm 2026: 90 tin (62 studio, 18 căn 1 phòng ngủ, 10 căn 2 phòng ngủ, không căn 3+ phòng ngủ). Giá/m² lấy từ tin ghi diện tích 85, 60, 16 và 9; dưới 10 tin không công bố trung vị.",
+          "headers": [
+            "Loại",
+            "Số tin đăng",
+            "Trung vị giá thuê chào",
+            "Nửa giữa",
+            "Trung vị giá/m²"
+          ],
+          "rows": [
+            [
+              "Tất cả căn hộ",
+              "90",
+              "{{vnd:6500000}}",
+              "{{vnd:5500000-8000000}}",
+              "{{vnd:301000}}"
+            ],
+            [
+              "Studio",
+              "62",
+              "{{vnd:6050000}}",
+              "{{vnd:5000000-6950000}}",
+              "{{vnd:310000}}"
+            ],
+            [
+              "1 phòng ngủ",
+              "18",
+              "{{vnd:8820000}}",
+              "{{vnd:7350000-12575000}}",
+              "{{vnd:245000}}"
+            ],
+            [
+              "2 phòng ngủ",
+              "10",
+              "{{vnd:17565000}}",
+              "{{vnd:12223000-25523000}}",
+              "không công bố (9 tin nêu diện tích)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao không có số liệu cho 3 phòng ngủ?"
+        },
+        {
+          "type": "p",
+          "text": "Ngày 10 tháng 12 năm 2026, Quận 10 không có tin đăng căn hộ từ 3 phòng ngủ trở lên, nên chỉ số không công bố trung vị cho loại đó. Chỉ số chỉ công bố trung vị khi có ít nhất 10 tin đăng làm căn cứ. Trung vị căn 2 phòng ngủ chỉ vừa đủ ngưỡng này, với đúng 10 tin đăng. Chỉ có 9 trong số đó nêu diện tích, nên không có số giá/m² cho căn 2 phòng ngủ. Hãy xem [số liệu Quận 10 hôm nay](/c/rentals/d10): trung vị cho loại 3 phòng ngủ trở lên sẽ xuất hiện ở đó khi đủ tin đăng."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Các con số này đã cũ theo ngày",
+          "text": "Mọi con số trên trang này lấy từ ảnh chụp ngày 10 tháng 12 năm 2026. Chỉ số được tính lại mỗi ngày, nên để có trung vị của hôm nay, hãy dùng [căn hộ cho thuê Quận 10 trên eno.vn](/c/rentals/d10), nơi hiển thị cùng cách tính được cập nhật mỗi ngày."
+        }
+      ]
+    },
+    {
+      "id": "is-district-10-rent-above-the-city-average",
+      "title": "Giá thuê Quận 10 có cao hơn mức trung bình của Thành phố Hồ Chí Minh không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 10 tháng 12 năm 2026, căn hộ Quận 10 nói chung có giá chào cao hơn trung vị thành phố, nhưng căn 1 và 2 phòng ngủ ở Quận 10 lại thấp hơn. Theo [Chỉ số Thuê eno.vn](/hcmc-rent-index), tính đến ngày 10 tháng 12 năm 2026, trung vị căn hộ toàn thành phố là {{vnd:5500000}} mỗi tháng, từ 4.389 tin đăng. Trung vị của Quận 10 là {{vnd:6500000}}."
+        },
+        {
+          "type": "table",
+          "caption": "Quận 10 và thành phố, giá chào trung vị mỗi tháng, 10/12/2026 (thành phố: 4.389 căn; 2.945 studio; 518 căn 1 PN; 605 căn 2 PN).",
+          "headers": [
+            "Chỉ tiêu",
+            "Quận 10",
+            "Thành phố Hồ Chí Minh",
+            "Quận 10 so với thành phố"
+          ],
+          "rows": [
+            [
+              "Tất cả căn hộ",
+              "{{vnd:6500000}}",
+              "{{vnd:5500000}}",
+              "cao hơn khoảng 18%"
+            ],
+            [
+              "Studio",
+              "{{vnd:6050000}}",
+              "{{vnd:4500000}}",
+              "cao hơn khoảng 34%"
+            ],
+            [
+              "1 phòng ngủ",
+              "{{vnd:8820000}}",
+              "{{vnd:10000000}}",
+              "thấp hơn khoảng 12%"
+            ],
+            [
+              "2 phòng ngủ",
+              "{{vnd:17565000}}",
+              "{{vnd:22820000}}",
+              "thấp hơn khoảng 23%"
+            ],
+            [
+              "Tất cả căn hộ, giá/m²",
+              "{{vnd:301000}}",
+              "{{vnd:250000}}",
+              "cao hơn khoảng 20%"
+            ],
+            [
+              "Studio, giá/m²",
+              "{{vnd:310000}}",
+              "{{vnd:235000}}",
+              "cao hơn khoảng 32%"
+            ],
+            [
+              "1 phòng ngủ, giá/m²",
+              "{{vnd:245000}}",
+              "{{vnd:310000}}",
+              "thấp hơn khoảng 21%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy so sánh cùng loại căn hộ, không so trung vị chung. Studio chiếm 62 trong số 90 tin đăng căn hộ ở Quận 10 ngày 10 tháng 12 năm 2026, nên con số chung của Quận 10 chủ yếu là con số của studio. Khoảng giá của căn 1 phòng ngủ ở thành phố rất rộng. Theo [Chỉ số Thuê eno.vn](/hcmc-rent-index), tính đến ngày 10 tháng 12 năm 2026, nửa giữa của căn 1 phòng ngủ toàn thành phố là {{vnd:6500000-17990000}}. Trung vị căn 1 phòng ngủ của Quận 10 nằm trong khoảng đó."
+        },
+        {
+          "type": "p",
+          "text": "Chỉ số đưa ra trung vị, không phải trung bình cộng. Những ai tìm \"giá thuê căn hộ trung bình\" thường muốn biết mức giá điển hình, và trung vị thể hiện điều đó tốt hơn: vài căn penthouse rất đắt không thể làm nó thay đổi."
+        }
+      ]
+    },
+    {
+      "id": "studio-and-1br-apartments-for-rent-in-district-10",
+      "title": "Studio, căn 1 phòng ngủ và căn 2 phòng ngủ cho thuê ở Quận 10 có giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 10 tháng 12 năm 2026, theo [Chỉ số Thuê eno.vn](/hcmc-rent-index), một studio ở Quận 10 có trung vị giá chào thuê {{vnd:6050000}} mỗi tháng, căn 1 phòng ngủ có trung vị {{vnd:8820000}} và căn 2 phòng ngủ có trung vị {{vnd:17565000}}. Studio là loại căn hộ được niêm yết nhiều nhất ở Quận 10 hôm đó."
+        },
+        {
+          "type": "h3",
+          "text": "Một studio ở Quận 10 giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Theo [Chỉ số Thuê eno.vn](/hcmc-rent-index), tính đến ngày 10 tháng 12 năm 2026, một nửa trong số 62 tin đăng studio ở Quận 10 có giá chào {{vnd:5000000-6950000}} mỗi tháng. Đây là khoảng khá hẹp. Một studio có giá chào nằm ngoài khoảng này thường có lý do, chẳng hạn diện tích, tòa nhà hoặc những gì tiền thuê bao gồm, và nên hỏi chủ nhà vì sao."
+        },
+        {
+          "type": "h3",
+          "text": "Căn 1 phòng ngủ ở Quận 10 giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Theo [Chỉ số Thuê eno.vn](/hcmc-rent-index), tính đến ngày 10 tháng 12 năm 2026, một nửa trong số 18 tin đăng căn 1 phòng ngủ ở Quận 10 có giá chào {{vnd:7350000-12575000}} mỗi tháng. Mức cao nhất cách xa trung vị, nên căn 1 phòng ngủ biến động nhiều hơn studio rất nhiều. Trung vị giá/m² của các căn 1 phòng ngủ này là {{vnd:245000}}, thấp hơn {{vnd:310000}} của studio. Căn lớn hơn thường có giá trên mỗi mét vuông thấp hơn."
+        },
+        {
+          "type": "h3",
+          "text": "Căn 2 phòng ngủ ở Quận 10 giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Theo [Chỉ số Thuê eno.vn](/hcmc-rent-index), tính đến ngày 10 tháng 12 năm 2026, một nửa trong số 10 tin đăng căn 2 phòng ngủ ở Quận 10 có giá chào {{vnd:12223000-25523000}} mỗi tháng. Mười tin đăng là số ít nhất mà chỉ số công bố trung vị, nên con số căn 2 phòng ngủ có thể thay đổi nhiều khi thêm hoặc bớt vài tin đăng. Nửa giữa của căn 2 phòng ngủ toàn thành phố hôm đó là {{vnd:11300000-33000000}}."
+        },
+        {
+          "type": "h3",
+          "text": "Tôi dùng giá trên m² như thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Nhân diện tích căn hộ với trung vị giá/m² để xem giá chào có nằm gần mức giữa của thị trường không. Ví dụ, một studio 30 m² với trung vị studio Quận 10 là {{vnd:310000}} mỗi m² vào ngày 10 tháng 12 năm 2026 sẽ ra {{vnd:9300000}}. Con số này cao hơn trung vị giá thuê studio, vì nhiều studio được niêm yết có diện tích nhỏ hơn 30 m². Hãy xem kết quả này là phép kiểm tra sơ bộ, không phải mức giá hợp lý."
+        }
+      ]
+    },
+    {
+      "id": "how-the-eno-vn-rent-index-works",
+      "title": "Chỉ số Thuê eno.vn hoạt động như thế nào",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chỉ số Thuê eno.vn là tập hợp các trung vị giá thuê chào, do eno.vn công bố, cho các nhà ở được niêm yết trên eno.vn tại Thành phố Hồ Chí Minh. Mỗi trung vị được chia theo quận và loại nhà. Theo [trang chỉ số](/hcmc-rent-index), chỉ số được tính lại mỗi ngày một lần từ các tin đăng cho thuê đã công bố trên eno.vn trong thành phố."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Giá chào, không phải hợp đồng.** Các con số là mức giá mà chủ nhà và môi giới đưa ra trên tin đăng eno.vn đang hoạt động. Giá thuê cuối cùng bạn ký có thể thấp hơn hoặc cao hơn.",
+            "**Trung vị và nửa giữa.** Trung vị là giá chào thuê ở giữa. Nửa giữa chạy từ phân vị thứ 25 đến phân vị thứ 75.",
+            "**Ngưỡng 10.** Trung vị chỉ được công bố khi có ít nhất 10 tin đăng làm căn cứ. Đó là lý do trang này không có số liệu 3 phòng ngủ của Quận 10 và không có số giá/m² cho căn 2 phòng ngủ.",
+            "**Giá/m².** Giá trên m² chỉ dùng các tin đăng có nêu diện tích trong các khoảng đã định. Ngày 10 tháng 12 năm 2026, con số này là 85 trong số 90 căn hộ của Quận 10.",
+            "**Nguồn thay đổi.** [Trang chỉ số](/hcmc-rent-index) nêu các nguồn đứng sau mỗi ảnh chụp. Với ảnh chụp ngày 10 tháng 12 năm 2026, trang nêu tin đăng của GoPlus, đối tác chính thức của eno.vn, các tin đăng đối tác của Housing Saigon, JHouse và Saigon Cribs, và các tin đăng do thành viên eno.vn đăng. Số liệu được gộp chung và không tách theo nguồn.",
+            "**Được trích dẫn tự do.** [Trang chỉ số](/hcmc-rent-index) cho biết các số liệu được tái sử dụng miễn phí theo giấy phép CC BY 4.0, với ghi công eno.vn và liên kết đến trang chỉ số. Cùng trang đó giải thích phương pháp và cung cấp dữ liệu để tải về."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Cách trích dẫn các số liệu này",
+          "text": "Nếu bạn trích dẫn một số liệu của Quận 10, hãy ghi ngày ảnh chụp, ví dụ \"10 tháng 12 năm 2026\". Chỉ số thay đổi hằng ngày, và một con số không kèm ngày sẽ nhanh chóng trở nên sai."
+        }
+      ]
+    },
+    {
+      "id": "where-to-find-apartments-for-rent-in-district-10",
+      "title": "Tìm căn hộ cho thuê ở Quận 10 hoặc gần bạn ở đâu",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Các nhà ở Quận 10 đứng sau những trung vị này được niêm yết tại [căn hộ cho thuê Quận 10 trên eno.vn](/c/rentals/d10), và trang đó cũng hiển thị trung vị của ngày hiện tại. Với phần còn lại của thành phố, [nhà cho thuê Thành phố Hồ Chí Minh](/c/rentals) cho phép bạn xem theo quận, đây là cách gần nhất với tìm kiếm \"căn hộ cho thuê gần tôi\". Để so sánh các trang cho thuê, xem [trang web thuê căn hộ tại Thành phố Hồ Chí Minh](/huong-dan/trang-web-thue-can-ho-tphcm-uy-tin)."
+        },
+        {
+          "type": "p",
+          "text": "Để hỏi xem một nhà còn trống không, hãy nhắn tin cho chủ nhà, môi giới hoặc đối tác qua chat của eno.vn. Tin đăng được dẫn từ trang khác sẽ mở bài gốc trên trang đó. eno.vn không kiểm tra nhà thay bạn, vì vậy hãy xem căn hộ trực tiếp trước khi thanh toán bất cứ khoản nào. Hướng dẫn [thuê căn hộ tại Việt Nam cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) trình bày việc xem nhà, hợp đồng và các thủ tục khai báo do chủ nhà thực hiện. Hướng dẫn [tiền đặt cọc thuê nhà](/rental-deposit-vietnam) trình bày chủ nhà thường yêu cầu bao nhiêu và cách nhận lại."
+        },
+        {
+          "type": "h3",
+          "text": "Những địa chỉ nào hiện thuộc Quận 10?"
+        },
+        {
+          "type": "p",
+          "text": "Tin đăng và chỉ số vẫn dùng tên cũ \"Quận 10\", nhưng địa chỉ hành chính chính thức đã thay đổi từ ngày 1 tháng 7 năm 2025. Theo [Nghị quyết 1685/NQ-UBTVQH15](https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html), các phường cũ của Quận 10 được sáp nhập vào các phường mới, gồm Dien Hong, Vuon Lai và Hoa Hung. Hợp đồng thuê hoặc hóa đơn tiện ích có thể ghi một trong các tên phường này thay vì \"Quận 10\"."
+        },
+        {
+          "type": "h3",
+          "text": "Còn căn hộ cho thuê ở Quận 2 hoặc khu vực khác thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Các quận khác có số liệu riêng. Xem [giá thuê nhà theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan) và [căn hộ cho thuê theo quận](/huong-dan/cho-thue-can-ho-tphcm) cho Quận 2 và phần còn lại của thành phố. Các quận lân cận có trang riêng, như [Quận 3](/huong-dan/gia-thue-can-ho-quan-3-tphcm) và [Tân Phú](/huong-dan/gia-thue-can-ho-tan-phu-tphcm). Để được gợi ý chọn khu vực, xem [nên sống ở đâu tại Thành phố Hồ Chí Minh](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Hướng dẫn này không đề cập điều gì",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Giá hôm nay.** Trang này hiển thị ảnh chụp ngày 10 tháng 12 năm 2026. Để xem trung vị hiện tại, hãy xem [căn hộ cho thuê Quận 10 trên eno.vn](/c/rentals/d10) và [Chỉ số Thuê eno.vn](/hcmc-rent-index).",
+            "**Hợp đồng đã ký.** Chỉ số chỉ ghi nhận giá chào. Không có nguồn công khai nào được đọc cho hướng dẫn này đưa ra giá thuê thực sự đã thỏa thuận trong hợp đồng thuê ở Quận 10.",
+            "**Hóa đơn và phí dịch vụ.** Tiền điện, nước và phí tòa nhà không thuộc các trung vị này. Về chi phí điện, xem [bậc giá điện cho người thuê](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue).",
+            "**Nhà nguyên căn và phòng.** Ngày 10 tháng 12 năm 2026, chỉ số không có tin đăng nhà nguyên căn hay phòng nào ở Quận 10, nên hướng dẫn này chỉ đề cập căn hộ."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Giá thuê căn hộ trung bình ở Quận 10 là bao nhiêu?",
+      "a": "Chỉ số Thuê eno.vn đưa ra trung vị, không phải trung bình. Ngày 10 tháng 12 năm 2026, trung vị giá chào thuê căn hộ Quận 10 cao hơn khoảng 18% so với trung vị Thành phố Hồ Chí Minh, dựa trên 90 tin đăng trên eno.vn. Trung vị là mức giá chào ở giữa, nên vài căn rất đắt không thể kéo nó lên. Các con số chính xác nằm trong bảng của hướng dẫn này, còn eno.vn/c/rentals/d10 hiển thị trung vị được tính lại mỗi ngày."
+    },
+    {
+      "q": "Căn hộ 1 phòng ngủ ở Quận 10 Thành phố Hồ Chí Minh giá bao nhiêu?",
+      "a": "Ngày 10 tháng 12 năm 2026, Chỉ số Thuê eno.vn cho thấy trung vị giá chào thuê căn 1 phòng ngủ ở Quận 10 thấp hơn khoảng 12% so với trung vị căn 1 phòng ngủ của Thành phố Hồ Chí Minh, dựa trên 18 tin đăng. Giá chào thuê căn 1 phòng ngủ ở Quận 10 biến động nhiều hơn giá studio rất nhiều. Các số tiền bằng đồng nằm trong bảng của hướng dẫn này, còn eno.vn/c/rentals/d10 hiển thị con số hiện tại."
+    },
+    {
+      "q": "Căn hộ 2 phòng ngủ ở Quận 10 giá bao nhiêu?",
+      "a": "Ngày 10 tháng 12 năm 2026, Chỉ số Thuê eno.vn cho thấy trung vị giá chào thuê căn 2 phòng ngủ ở Quận 10 thấp hơn khoảng 23% so với trung vị căn 2 phòng ngủ của Thành phố Hồ Chí Minh. Con số của Quận 10 chỉ dựa trên đúng 10 tin đăng, mức tối thiểu để chỉ số công bố trung vị, nên nó có thể thay đổi nhiều từ ngày này sang ngày khác. Các số tiền nằm trong bảng của hướng dẫn này, còn eno.vn/c/rentals/d10 hiển thị con số hiện tại."
+    },
+    {
+      "q": "Số liệu Chỉ số Thuê có phải là số tiền người thuê thực sự trả ở Quận 10 không?",
+      "a": "Không. Chỉ số Thuê eno.vn dùng giá chào trên tin đăng eno.vn đang hoạt động, không phải hợp đồng đã ký. Giá thuê mà người thuê thỏa thuận ở Quận 10 có thể thấp hơn hoặc cao hơn giá chào. Chỉ số cũng không tính tiền điện, nước và phí tòa nhà. Các số liệu cho thấy giá chào đang ở mức nào và so với phần còn lại của Thành phố Hồ Chí Minh ra sao, giúp ích trước khi xem nhà hoặc thương lượng."
+    },
+    {
+      "q": "Tôi sắp làm việc gần Quận 10 vào tháng sau và muốn thuê studio với ngân sách vừa phải. Thuê studio ở Quận 10 có đắt không?",
+      "a": "Ngày 10 tháng 12 năm 2026, studio ở Quận 10 có trung vị giá chào thuê cao hơn khoảng một phần ba so với trung vị studio Thành phố Hồ Chí Minh, theo Chỉ số Thuê eno.vn. Studio cũng là loại căn hộ được niêm yết nhiều nhất ở Quận 10 hôm đó, với 62 tin đăng, và một nửa trong số đó có giá nằm trong khoảng hẹp. Các số tiền nằm trong bảng của hướng dẫn này. eno.vn/c/rentals/d10 liệt kê các studio hiện có ở Quận 10."
+    },
+    {
+      "q": "Tôi thấy một căn hộ Quận 10 có giá chào cao hơn nhiều so với trung vị. Làm sao biết giá chào có hợp lý không?",
+      "a": "Hãy so sánh căn hộ Quận 10 với nửa giữa của loại nhà đó trong Chỉ số Thuê eno.vn, và với trung vị giá trên m² nhân với diện tích của căn hộ. Nếu giá chào cao hơn hẳn cả hai, hãy hỏi chủ nhà điều gì lý giải chênh lệch, chẳng hạn diện tích, tòa nhà hoặc những gì tiền thuê bao gồm. Chỉ số chỉ thể hiện giá chào, nên so sánh này chỉ là hướng dẫn, không phải kết luận."
+    },
+    {
+      "q": "Tôi có thể tìm căn hộ cho thuê gần tôi ở Thành phố Hồ Chí Minh ở đâu?",
+      "a": "eno.vn liệt kê nhà cho thuê tại Thành phố Hồ Chí Minh ở eno.vn/c/rentals, nơi bạn có thể xem theo quận, còn căn hộ Quận 10 ở eno.vn/c/rentals/d10. Chỉ số Thuê eno.vn tại eno.vn/hcmc-rent-index cho biết trung vị giá chào thuê của từng quận, nhờ đó bạn biết khu vực lân cận có giá thế nào trước khi xem nhà. Để hỏi xem một nhà còn trống không, hãy nhắn tin cho chủ nhà hoặc môi giới qua chat của eno.vn."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ho Chi Minh City Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Resolution 1685/NQ-UBTVQH15 on the reorganisation of commune-level administrative units of Ho Chi Minh City in 2025",
+      "publisher": "LuatVietnam (text of the National Assembly Standing Committee resolution)",
+      "url": "https://english.luatvietnam.vn/co-cau-to-chuc/resolution-1685-nq-ubtvqh15-2025-reorganization-of-commune-level-administrative-divisions-of-ho-chi-minh-in-2025-403012-d1.html"
+    },
+    {
+      "title": "Ho Chi Minh City homes for rent",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/c/rentals"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-10",
+  "images": {
+    "hero": {
+      "id": "3237fe5059f976bd11556509bd84560bd87cfaa908f38b50abfbc23d61d0e1b5",
+      "w": 1672,
+      "h": 941,
+      "alt": "Cửa căn hộ minh họa có chìa khóa, nhìn ra con đường nhiều cây xanh với các tòa nhà chung cư được vẽ điệu đà.",
+      "caption": "Thuê căn hộ ở Quận 10, minh họa mang tính khái niệm."
+    },
+    "figures": [
+      {
+        "id": "df0574b09ccb20745b5971fef51037fe34c7757cf5a69bbfb69eb65a94cfd4ff",
+        "w": 1448,
+        "h": 1086,
+        "after": "studio-and-1br-apartments-for-rent-in-district-10",
+        "alt": "Ba hình minh họa căn hộ cắt lớp: một studio, một căn 1 phòng ngủ và một căn 2 phòng ngủ.",
+        "caption": "Căn studio, 1 phòng ngủ và 2 phòng ngủ, minh họa mang tính khái niệm."
+      }
+    ]
+  }
+}

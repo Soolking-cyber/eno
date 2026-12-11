@@ -1,0 +1,337 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "Estimate how much of the truck the piece fills, by size or weight. A wardrobe that fills a fifth of the load takes 20 percent of the moving bill; a small chair might take 1 or 2 percent.",
+        "vi": "Ước tính món đồ chiếm bao nhiêu phần xe, theo kích thước hoặc cân nặng. Một chiếc tủ quần áo chiếm một phần năm xe thì chịu 20 phần trăm tiền chuyển nhà; một chiếc ghế nhỏ có thể chỉ 1 hoặc 2 phần trăm."
+      },
+      "q": {
+        "en": "How do I work out an item's share of the moving cost?",
+        "vi": "Làm sao ước tính phần chi phí chuyển nhà của một món đồ?"
+      }
+    },
+    {
+      "a": {
+        "en": "It depends on the piece. Bulky items that are cheap to replace are often cheaper to sell, while compact or costly items are often cheaper to move. Enter your own figures to compare each one.",
+        "vi": "Tùy từng món. Đồ cồng kềnh mà mua lại rẻ thường bán đi lợi hơn, còn đồ gọn hoặc đắt tiền thường chở đi lợi hơn. Hãy nhập số liệu của bạn để so sánh từng món."
+      },
+      "q": {
+        "en": "Is it cheaper to sell furniture or move it?",
+        "vi": "Bán đồ nội thất hay chở đi thì rẻ hơn?"
+      }
+    },
+    {
+      "a": {
+        "en": "Enter 0 as the replacement price. Selling then makes money: the tool shows the resale price as money made by selling, and selling will usually beat moving it.",
+        "vi": "Nhập giá mua món thay thế bằng 0. Khi đó bán đi là có lời: công cụ hiển thị giá bán lại là tiền dư khi bán, và bán đi thường sẽ lợi hơn chở đi."
+      },
+      "q": {
+        "en": "What if I do not plan to replace the item?",
+        "vi": "Nếu tôi không định mua lại món đó thì sao?"
+      }
+    },
+    {
+      "a": {
+        "en": "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.",
+        "vi": "Không. Công cụ chạy trên trình duyệt của bạn, và những gì bạn nhập không được lưu hay gửi đi đâu."
+      },
+      "q": {
+        "en": "Is anything I type stored?",
+        "vi": "Những gì tôi nhập có được lưu không?"
+      }
+    }
+  ],
+  "slug": "sell-or-move-furniture-calculator",
+  "intro": {
+    "en": "Moving an item costs its share of the moving bill plus packing, disassembly or repair, while selling it costs the replacement price minus the resale price, and the tool shows which is lower and the difference. Work through your items one at a time, or several identical pieces together, before moving day.",
+    "vi": "Chở một món đồ đi tốn phần chi phí chuyển nhà của món đó cộng tiền đóng gói, tháo lắp hay sửa chữa, còn bán đi thì tốn giá mua món thay thế trừ số tiền bán được; công cụ cho biết cách nào thấp hơn và chênh lệch bao nhiêu. Hãy tính lần lượt từng món, hoặc gộp các món giống nhau, trước ngày chuyển nhà."
+  },
+  "notes": [
+    {
+      "text": {
+        "en": "Moving is cheaper, by the amount saved shown above.",
+        "vi": "Chở đi rẻ hơn, chênh lệch đúng bằng số tiền tiết kiệm ở trên."
+      },
+      "when": "moveCost < sellCost - sellGain"
+    },
+    {
+      "text": {
+        "en": "Selling and buying again is cheaper, by the amount saved shown above.",
+        "vi": "Bán đi rồi mua lại rẻ hơn, chênh lệch đúng bằng số tiền tiết kiệm ở trên."
+      },
+      "when": "moveCost > sellCost - sellGain"
+    },
+    {
+      "text": {
+        "en": "They cost the same with these figures.",
+        "vi": "Với các số này, hai cách tốn như nhau."
+      },
+      "when": "moveCost == sellCost - sellGain"
+    },
+    {
+      "text": {
+        "en": "This item makes money if sold: the resale price is above the replacement price, so selling and buying again leaves money over.",
+        "vi": "Món này bán đi thì có lời: giá bán lại cao hơn giá mua món thay thế, nên bán rồi mua lại vẫn còn dư tiền."
+      },
+      "when": "resalePrice > replacementPrice"
+    }
+  ],
+  "tests": [
+    {
+      "expect": {
+        "moveCost": 900000,
+        "sellCost": 4500000,
+        "sellGain": 0,
+        "totalSaved": 3600000
+      },
+      "inputs": {
+        "quantity": 1,
+        "extraCost": 300000,
+        "movingCost": 6000000,
+        "resalePrice": 3500000,
+        "sharePercent": 10,
+        "replacementPrice": 8000000
+      }
+    },
+    {
+      "expect": {
+        "moveCost": 1500000,
+        "sellCost": 1200000,
+        "totalSaved": 300000
+      },
+      "inputs": {
+        "quantity": 1,
+        "extraCost": 500000,
+        "movingCost": 5000000,
+        "resalePrice": 800000,
+        "sharePercent": 20,
+        "replacementPrice": 2000000
+      }
+    },
+    {
+      "expect": {
+        "moveCost": 1000000,
+        "sellCost": 1000000,
+        "totalSaved": 0
+      },
+      "inputs": {
+        "quantity": 1,
+        "extraCost": 0,
+        "movingCost": 4000000,
+        "resalePrice": 500000,
+        "sharePercent": 25,
+        "replacementPrice": 1500000
+      }
+    },
+    {
+      "expect": {
+        "moveCost": 440000,
+        "sellCost": 2000000,
+        "totalSaved": 1560000
+      },
+      "inputs": {
+        "quantity": 4,
+        "extraCost": 50000,
+        "movingCost": 3000000,
+        "resalePrice": 200000,
+        "sharePercent": 2,
+        "replacementPrice": 700000
+      }
+    },
+    {
+      "expect": {
+        "moveCost": 400000,
+        "sellCost": 0,
+        "sellGain": 0,
+        "totalSaved": 400000
+      },
+      "inputs": {
+        "quantity": 2,
+        "extraCost": 200000,
+        "movingCost": 0,
+        "resalePrice": 1000000,
+        "sharePercent": 10,
+        "replacementPrice": 1000000
+      }
+    },
+    {
+      "expect": {
+        "moveCost": 600000,
+        "sellCost": 0,
+        "sellGain": 500000,
+        "totalSaved": 1100000
+      },
+      "inputs": {
+        "quantity": 1,
+        "extraCost": 100000,
+        "movingCost": 5000000,
+        "resalePrice": 2500000,
+        "sharePercent": 10,
+        "replacementPrice": 2000000
+      }
+    }
+  ],
+  "title": {
+    "en": "Sell or move your furniture calculator",
+    "vi": "Tính nên bán hay chuyển đồ nội thất"
+  },
+  "inputs": [
+    {
+      "id": "movingCost",
+      "max": 10000000000,
+      "min": 0,
+      "help": {
+        "en": "The whole quote for the truck and movers.",
+        "vi": "Toàn bộ giá thuê xe và người bốc xếp."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Total moving cost",
+        "vi": "Tổng chi phí chuyển nhà"
+      },
+      "default": 6000000
+    },
+    {
+      "id": "sharePercent",
+      "max": 100,
+      "min": 0,
+      "help": {
+        "en": "How much of the truck one piece takes, by size or weight.",
+        "vi": "Một món chiếm bao nhiêu phần xe, theo kích thước hoặc cân nặng."
+      },
+      "kind": "percent",
+      "label": {
+        "en": "Share of the load per piece",
+        "vi": "Phần xe mỗi món chiếm"
+      },
+      "default": 10
+    },
+    {
+      "id": "extraCost",
+      "max": 1000000000,
+      "min": 0,
+      "help": {
+        "en": "Anything you pay only if you move it, for one piece.",
+        "vi": "Các khoản chỉ phải trả nếu chở đi, tính cho một món."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Packing, disassembly or repair per piece",
+        "vi": "Đóng gói, tháo lắp, sửa chữa mỗi món"
+      },
+      "default": 300000
+    },
+    {
+      "id": "replacementPrice",
+      "max": 10000000000,
+      "min": 0,
+      "help": {
+        "en": "What a similar piece costs near the new home.",
+        "vi": "Giá một món tương tự ở gần nhà mới."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Replacement price per piece",
+        "vi": "Giá mua món thay thế"
+      },
+      "default": 8000000
+    },
+    {
+      "id": "resalePrice",
+      "max": 10000000000,
+      "min": 0,
+      "help": {
+        "en": "What you expect to get for the old piece.",
+        "vi": "Số tiền bạn dự kiến bán được món cũ."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Expected resale price per piece",
+        "vi": "Giá dự kiến bán được"
+      },
+      "default": 3500000
+    },
+    {
+      "id": "quantity",
+      "max": 100,
+      "min": 1,
+      "help": {
+        "en": "For example 4 matching dining chairs.",
+        "vi": "Ví dụ 4 chiếc ghế ăn giống nhau."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Number of identical pieces",
+        "vi": "Số món giống nhau"
+      },
+      "default": 1
+    }
+  ],
+  "example": {
+    "inputs": {
+      "quantity": 1,
+      "extraCost": 300000,
+      "movingCost": 6000000,
+      "resalePrice": 3500000,
+      "sharePercent": 10,
+      "replacementPrice": 8000000
+    }
+  },
+  "outputs": [
+    {
+      "id": "moveCost",
+      "label": {
+        "en": "Cost to move",
+        "vi": "Chi phí chở đi"
+      },
+      "format": "money",
+      "formula": "(movingCost * sharePercent / 100 + extraCost) * quantity"
+    },
+    {
+      "id": "sellCost",
+      "label": {
+        "en": "Cost to sell and replace",
+        "vi": "Chi phí bán và mua lại"
+      },
+      "format": "money",
+      "formula": "max(replacementPrice - resalePrice, 0) * quantity"
+    },
+    {
+      "id": "sellGain",
+      "label": {
+        "en": "Money made by selling and replacing",
+        "vi": "Tiền dư khi bán và mua lại"
+      },
+      "format": "money",
+      "formula": "max(resalePrice - replacementPrice, 0) * quantity"
+    },
+    {
+      "id": "totalSaved",
+      "label": {
+        "en": "Amount saved",
+        "vi": "Số tiền tiết kiệm"
+      },
+      "format": "money",
+      "formula": "abs(moveCost - (sellCost - sellGain))"
+    }
+  ],
+  "related": [
+    "/c/furniture-appliances",
+    "/selling-up-before-you-leave-vietnam",
+    "/furnishing-a-home-in-vietnam",
+    "/move-in-cost-calculator"
+  ],
+  "version": 1,
+  "howItWorks": {
+    "en": "The cost of moving one piece is the total moving bill times the share of the load that piece takes, plus what you spend on packing, taking it apart, putting it back together or repairing it. That is multiplied by the number of identical pieces.\n\nThe cost of selling one piece is the price of a replacement at the new home minus what you expect to get for the old one. That is also multiplied by the number of pieces. If the resale price is above the replacement price, selling costs nothing and the tool shows the money you make instead.\n\nThe amount saved is the difference between moving and selling, counting any money made by selling. The note under the result says in words which choice is cheaper, or that they cost the same.",
+    "vi": "Chi phí chở một món bằng tổng tiền thuê chuyển nhà nhân với phần xe mà món đó chiếm, cộng tiền đóng gói, tháo ra, lắp lại hay sửa chữa. Kết quả được nhân với số món giống nhau.\n\nChi phí bán một món bằng giá mua món thay thế ở nhà mới trừ số tiền bạn dự kiến bán được món cũ. Kết quả cũng được nhân với số món. Nếu giá bán lại cao hơn giá mua mới, bán đi không tốn gì và công cụ hiển thị số tiền bạn còn dư.\n\nSố tiền tiết kiệm là chênh lệch giữa chở đi và bán đi, có tính cả số tiền dư khi bán. Ghi chú bên dưới kết quả cho biết bằng lời cách nào rẻ hơn, hay hai cách tốn như nhau."
+  },
+  "description": {
+    "en": "Compare the cost of moving a piece of furniture or an appliance with selling it and buying a replacement, and see which is cheaper and by how much.",
+    "vi": "So sánh chi phí chở một món đồ nội thất hay thiết bị sang nhà mới với việc bán đi rồi mua cái khác, xem cách nào rẻ hơn và rẻ hơn bao nhiêu."
+  },
+  "limitations": {
+    "en": "The share of the load is your own estimate, by size or weight on the truck.\nIt does not count your time spent selling or shopping for a replacement.\nThe resale price is what you expect, not a guaranteed sale.\nIt does not value attachment to an item, or the risk of damage in transit.",
+    "vi": "Phần xe mà món đồ chiếm là do bạn tự ước tính, theo kích thước hoặc cân nặng.\nCông cụ không tính thời gian bạn bỏ ra để bán đồ hay đi mua đồ mới.\nGiá bán lại là mức bạn dự kiến, không chắc chắn bán được.\nCông cụ không tính giá trị tình cảm hay rủi ro hư hỏng khi vận chuyển."
+  }
+}
