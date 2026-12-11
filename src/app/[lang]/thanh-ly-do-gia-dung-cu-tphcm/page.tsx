@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { pageShare, fitMeta } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates, marketplaceGuideAlternates, marketplaceGuidesExcept } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { LiveCounts } from '@/components/marketplace/live-count'
 import { localizedHref } from '@/lib/lang-pinned'
@@ -45,6 +46,7 @@ const CONTENT: ArticleContent = {
     'Riêng ở TP.HCM, sàn này đang có 3.201 tin bán đồ gia dụng và nội thất cũ, nên việc khó không phải là tìm hàng mà là biết món đó đáng bao nhiêu và có còn chạy được không. Bài này đưa ra khoảng giá lấy từ các tin đang rao tại TP.HCM, cách kiểm tra máy lạnh, máy giặt, sofa và tủ trong vài phút, cách thanh lý gọn khi chuyển nhà, và lý do một cửa hàng thu mua sẽ không bao giờ trả bạn đúng mức giá mà chính họ rao lại.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'vi',
   alternate: { lang: 'en', href: '/secondhand-furniture-ho-chi-minh-city' },
   /**

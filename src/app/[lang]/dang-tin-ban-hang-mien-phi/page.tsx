@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { pageShare, fitMeta } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates, marketplaceGuidesExcept } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { LiveCounts } from '@/components/marketplace/live-count'
 import { localizedHref } from '@/lib/lang-pinned'
@@ -53,6 +54,7 @@ const CONTENT: ArticleContent = {
     `Trên ${SITE_NAME}, đăng tin miễn phí ở mọi danh mục: không phí đăng, không phí theo tháng, không gói đẩy tin, không vị trí trả tiền. Nhưng miễn phí không đồng nghĩa với đăng gì cũng được. Bài này nói rõ tin phải đạt những điều kiện nào mới lên sàn, bộ lọc trùng tin chạy theo tiêu chí nào, thứ hạng được tính bằng công thức ra sao, và mặt bằng giá đọc từ chính tin rao đang chạy trên sàn.`,
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'vi',
   /**
    * A11-SEO-CTA (sell-05): a seller's guide that never offered the button. The one brand CTA under the lede

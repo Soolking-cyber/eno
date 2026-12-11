@@ -1,18 +1,9 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { ImageResponse } from 'next/og'
 import { IS_SERVICES } from '@/lib/edition'
 import { fontMetrics, woff2ToSfnt, type FontMetrics } from '@/lib/sfnt'
-import {
-  fitTitle,
-  parseTeachCard,
-  teachCardParams,
-  teachCardText,
-  TEACH_CARD_COLORS as C,
-  TEACH_CARD_SERIES_TRACKING,
-  TEACH_CARD_TITLE_LEADING,
-  TEACH_CARD_TITLE_TRACKING,
-} from '@/lib/teach-guides/share-cards'
+import { drawShareCard } from '@/app/og/share-card-draw'
+import { parseTeachCard, teachCardParams, teachCardText } from '@/lib/teach-guides/share-cards'
 
 /**
  * /og/teach-in-vietnam/<slug>/<w>x<h>.png and /og/teach-in-vietnam/<w>x<h>.png — the share cards of the teach guides
@@ -45,8 +36,6 @@ export function generateStaticParams() {
   return IS_SERVICES ? [] : teachCardParams()
 }
 
-const CACHE_CONTROL = 'public, max-age=3600, s-maxage=2592000, stale-while-revalidate=86400'
-
 /**
  * Open Runde Bold, the app's own face and the eno.vn wordmark's — decoded once per process (src/lib/sfnt.ts: the renderer
  * reads no WOFF2). ⚠️ THE ONLY FACE THE RENDERER IS GIVEN, so a character it lacks would send next/og to fetch a fallback
@@ -75,62 +64,5 @@ export async function GET(_req: Request, { params }: { params: Promise<{ card: s
   if (!card || !text) return new Response('Not found', { status: 404 })
   const { shape } = card
   const { data, metrics } = await brandFace()
-  const title = fitTitle(text.title, shape, metrics)
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          width: '100%',
-          height: '100%',
-          padding: `${shape.pad.top}px ${shape.pad.x}px ${shape.pad.bottom}px`,
-          backgroundColor: C.brand,
-          backgroundImage: `linear-gradient(150deg, ${C.brand} 45%, ${C.brandDark} 135%)`,
-          color: C.ink,
-          fontFamily: 'Open Runde',
-          fontWeight: 700,
-        }}
-      >
-        {/* The series line over the title, as the eyebrow sits over a guide's H1 — the pair centred in the room above the
-            wordmark, so a one-line name and a five-line one sit the same way, and a centre crop keeps the title. */}
-        <div style={{ display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'center', paddingBottom: shape.gap }}>
-          <div
-            style={{
-              display: 'flex',
-              fontSize: shape.series,
-              lineHeight: 1,
-              letterSpacing: `${TEACH_CARD_SERIES_TRACKING}em`,
-              textTransform: 'uppercase',
-              color: C.brand100,
-            }}
-          >
-            {text.series}
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', marginTop: shape.gap }}>
-            {title.lines.map((line, i) => (
-              <div
-                key={i}
-                style={{
-                  display: 'flex',
-                  fontSize: title.size,
-                  lineHeight: TEACH_CARD_TITLE_LEADING,
-                  letterSpacing: `${TEACH_CARD_TITLE_TRACKING}em`,
-                }}
-              >
-                {line}
-              </div>
-            ))}
-          </div>
-        </div>
-        <div style={{ display: 'flex', fontSize: shape.mark, lineHeight: 1 }}>{text.mark}</div>
-      </div>
-    ),
-    {
-      width: shape.width,
-      height: shape.height,
-      fonts: [{ name: 'Open Runde', data, weight: 700, style: 'normal' }],
-      headers: { 'Cache-Control': CACHE_CONTROL },
-    },
-  )
+  return drawShareCard(text, shape, data, metrics)
 }

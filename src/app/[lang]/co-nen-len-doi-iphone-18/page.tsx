@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { titleWithSite } from '@/lib/meta-description'
@@ -26,6 +27,7 @@ const CONTENT: ArticleContent = {
     'Với phần lớn người đang dùng iPhone 17 Pro, câu trả lời là chưa cần. Câu hỏi đáng quan tâm hơn là nên làm gì thay vào đó. Thị trường máy cũ trong nước rất sâu, nên chi phí thật của việc lên đời không phải giá máy mới, mà là khoản chênh giữa giá máy mới và số tiền bán được máy đang dùng trong tháng này.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'vi',
   alternate: { lang: 'en', href: '/iphone-18-vs-iphone-17-vietnam' },
   sections: [

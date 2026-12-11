@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 
@@ -33,6 +34,7 @@ const CONTENT: ArticleContent = {
     'Chữ cái đứng trước con số mới là thứ quyết định chiếc máy, không phải con số. Bài này phân biệt bốn dòng S, A, M và Z, giải thích vì sao giá Samsung tại Việt Nam giảm sâu hơn giá iPhone, trả lời câu hỏi kinh điển “S đời cũ hay A đời mới”, và chỉ cách kiểm tra máy ngay tại quầy.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'vi',
   alternate: { lang: 'en', href: '/samsung-galaxy-buying-guide-vietnam' },
   sections: [

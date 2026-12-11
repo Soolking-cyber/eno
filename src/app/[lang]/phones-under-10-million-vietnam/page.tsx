@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 
@@ -34,6 +35,7 @@ const CONTENT: ArticleContent = {
     'This is the most contested budget in the Vietnamese phone market, and it splits cleanly in two: a brand-new mid-range Android with a warranty and a full battery, or a flagship from two to four years ago that somebody else has already used. They are different phones with different failure modes, and which one is better depends far more on how you use a phone than on any spec sheet.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'en',
   alternate: { lang: 'vi', href: '/dien-thoai-duoi-10-trieu' },
   railAfter: 'what-second-hand-buys',

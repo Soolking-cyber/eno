@@ -571,6 +571,7 @@ const nextConfig: NextConfig = {
     // leave the image without it.
     // A glob key: Next matches it against the route's path (`[...card]` would be a character class).
     "/og/teach-in-vietnam/**": ["./src/fonts/open-runde-bold.woff2"],
+    "/og/guide/**": ["./src/fonts/open-runde-bold.woff2"],
     // The data pages' charts (src/app/og/charts/[file]/route.tsx) read both weights at runtime, the same way.
     "/og/charts/**": ["./src/fonts/open-runde-bold.woff2", "./src/fonts/open-runde-regular.woff2"],
     // The language folders' text, read from disk at runtime by every folder page (src/lib/i18n/article-text.ts). One route is

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { seoBrowseHref } from '@/components/marketplace/seo-landing-href'
@@ -39,6 +40,7 @@ const CONTENT: ArticleContent = {
     'Every Vietnamese network issues eSIM, which makes an eSIM-capable phone genuinely useful here: you can keep your home number live on the physical SIM or a second profile and run a local number for banking, delivery and ride-hailing apps that will not accept a foreign number. This guide covers the networks and the compatible handsets, what getting one registered requires, and the traps worth knowing before you switch.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'en',
   alternate: { lang: 'vi', href: '/esim-viettel-vinaphone-mobifone' },
   sections: [

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { pageShare, fitMeta } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates, marketplaceGuidesExcept } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { localizedHref } from '@/lib/lang-pinned'
 
@@ -81,6 +82,7 @@ const CONTENT: ArticleContent = {
     'Cùng một cái máy lạnh, một bộ sofa hay một cái tủ quần áo, bốn kênh bán cho ra bốn con số khác hẳn nhau. Phần lớn khoảng chênh đó không đến từ tài trả giá mà từ chỗ bạn bán ở đâu, bạn có biết món của mình đang được rao bao nhiêu hay không, và bạn còn bao nhiêu ngày. Bài này đưa ra khoảng giá thật đang niêm yết trên sàn, giải thích vì sao bán xô cho cửa hàng thu mua luôn thấp hơn, và nói thẳng cả những lúc bán xô mới là lựa chọn đúng.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'vi',
   /**
    * The seller's way in, under the lede (UI climb 2026-11-09, phone UX hunt): a resale guide that never offered the button —

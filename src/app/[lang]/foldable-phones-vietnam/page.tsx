@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 
@@ -23,6 +24,7 @@ const CONTENT: ArticleContent = {
     'Apple’s foldable iPhone Duo goes on sale in Vietnam on 23 October 2026, up against a Samsung line that has been iterating since 2019 and is now in its seventh generation. This guide covers what folding phones actually cost here, what fails on them, what a repair costs when it does, and the specific reasons to wait for a second generation rather than buy a first.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'en',
   alternate: { lang: 'vi', href: '/dien-thoai-gap-nen-mua-loai-nao' },
   sections: [

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { IphonePriceList } from '@/components/marketplace/iphone-price-list'
@@ -26,6 +27,7 @@ const CONTENT: ArticleContent = {
     'Vietnam has one of the deepest second-hand iPhone markets anywhere, and most of it is honest. The risk is concentrated in a few specific failures — an activation-locked handset, a swapped screen, a tired battery sold as new — and every one of them shows up in a ten-minute check with the phone in your hand. This is that inspection, in the order that matters.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'en',
   alternate: { lang: 'vi', href: '/kinh-nghiem-mua-iphone-cu' },
   sections: [

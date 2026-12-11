@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 
@@ -29,6 +30,7 @@ const CONTENT: ArticleContent = {
     'Cùng một chiếc máy, bốn kênh bán cho ra bốn con số khác hẳn nhau — và phần lớn khoảng chênh đó không đến từ tài trả giá, mà từ việc bạn chọn kênh nào, máy còn zin đến đâu, xóa tài khoản có đúng cách không, và bán vào tuần nào. Bài này đi qua đủ bốn thứ đó.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'vi',
   alternate: { lang: 'en', href: '/selling-your-phone-vietnam' },
   sections: [

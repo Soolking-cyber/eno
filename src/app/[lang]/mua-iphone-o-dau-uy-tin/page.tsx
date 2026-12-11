@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { NewIphoneBlock, newIphoneOffers } from '../iphone-18-vietnam/new-offers-block'
@@ -41,6 +42,7 @@ const CONTENT: ArticleContent = {
     'Mua iPhone mới chính hãng ở Việt Nam an toàn nhất là qua Apple Store trực tuyến (apple.com/vn) hoặc đại lý ủy quyền của Apple: máy mã VN/A, giá đã gồm thuế, bảo hành Apple 1 năm. Mua iPhone cũ thì so giá rao của đúng mẫu và dung lượng, kiểm tra pin, tra số sê-ri trên trang bảo hành của Apple và giữ giấy bảo hành của cửa hàng.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'vi',
   alternate: { lang: 'en', href: '/best-place-to-buy-iphone-vietnam' },
   railAfter: 'dia-chi-mua',

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { pageShare, fitMeta } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates, marketplaceGuideAlternates, marketplaceGuidesExcept } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { LiveCounts } from '@/components/marketplace/live-count'
 import { localizedHref } from '@/lib/lang-pinned'
@@ -56,6 +57,7 @@ const CONTENT: ArticleContent = {
     'Used furniture in Saigon is cheap and plentiful, and almost nobody publishes what it actually sells for — so most people negotiate blind. This guide is built from 3,201 used furniture and appliance listings live in Ho Chi Minh City: the real price band for each kind of item, what to test on a used air conditioner, washing machine or sofa before money moves, what delivery up a stairwell really costs, and who is on the other side of the chat.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'en',
   alternate: { lang: 'vi', href: '/thanh-ly-do-gia-dung-cu-tphcm' },
   /**

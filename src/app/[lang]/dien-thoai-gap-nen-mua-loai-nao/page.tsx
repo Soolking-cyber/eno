@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { titleWithSite } from '@/lib/meta-description'
@@ -24,6 +25,7 @@ const CONTENT: ArticleContent = {
     'iPhone Duo — máy gập đầu tiên của Apple — mở bán tại Việt Nam từ 23 tháng 10 năm 2026, bước vào phân khúc mà Samsung đã làm từ 2019. Bài này nói về giá thực tế của máy gập trong nước, những bộ phận thường hỏng, chi phí thay màn khi hết bảo hành, và vì sao đời đầu thường nên chờ.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'vi',
   alternate: { lang: 'en', href: '/foldable-phones-vietnam' },
   sections: [

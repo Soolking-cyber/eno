@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { titleWithSite } from '@/lib/meta-description'
@@ -35,6 +36,7 @@ const CONTENT: ArticleContent = {
     'Samsung sells four separate phone lines here and the letter in front of the number tells you more than the number does. This guide explains what S, A, M and Z actually are, why a Galaxy loses value faster in Vietnam than an iPhone does, and which line fits which kind of buyer — including what changes if you are only here for a year.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'en',
   alternate: { lang: 'vi', href: '/mua-samsung-galaxy-dong-nao' },
   sections: [

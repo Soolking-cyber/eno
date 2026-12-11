@@ -3,6 +3,7 @@ import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { titleWithSite } from '@/lib/meta-description'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { NewIphoneBlock, newIphoneOffers } from '../iphone-18-vietnam/new-offers-block'
@@ -47,6 +48,7 @@ const CONTENT: ArticleContent = {
     { name: 'Apple Vietnam: Mua iPhone', url: 'https://www.apple.com/vn/shop/buy-iphone' },
   ],
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'en',
   alternate: { lang: 'vi', href: '/mua-iphone-o-dau-uy-tin' },
   railAfter: 'where-to-shop',

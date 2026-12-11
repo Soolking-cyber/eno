@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { pageShare, fitMeta } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates, marketplaceGuidesExcept } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { LiveCounts } from '@/components/marketplace/live-count'
 import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
@@ -46,6 +47,7 @@ const CONTENT: ArticleContent = {
     'A rental deposit here is normally one month of rent, handed over at signing and returned within days of a clean handover. When it is not returned, the argument is almost never about the law — it is about who has the photographs, who has the keys, and what a scratched wardrobe is actually worth. This guide covers what a deposit may legitimately cover, where the wear-and-tear line sits in this climate, the handover routine that ends the argument before it starts, and the escalation path when the money does not come back.',
   canonical: '/rental-deposit-vietnam',
   ...guideDates('rental-deposit-vietnam'),
+  image: guideCardPaths('rental-deposit-vietnam'),
   sections: [
     {
       id: 'what-the-deposit-is-for',

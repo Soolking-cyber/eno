@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { titleWithSite } from '@/lib/meta-description'
@@ -32,6 +33,7 @@ const CONTENT: ArticleContent = {
     '5G has fallen a long way down the price list in Vietnam, and the entry ticket now costs a fraction of a flagship. What has not fallen is the amount of coverage, which is concentrated in a handful of places. This guide covers where Vietnamese 5G is genuinely usable, which bands your handset needs to reach it, and which specs at the bottom of the range decide whether the phone is still worth carrying in three years.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'en',
   alternate: { lang: 'vi', href: '/dien-thoai-5g-gia-re' },
   sections: [

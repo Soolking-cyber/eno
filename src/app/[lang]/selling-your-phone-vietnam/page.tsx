@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 
@@ -30,6 +31,7 @@ const CONTENT: ArticleContent = {
     'Vietnam resells phones at a scale that surprises people arriving from markets where an old handset goes in a drawer. Three routes will take yours off your hands and they pay very differently — and most of the gap between the best and worst outcome is not negotiation, it is which route you pick, what state the phone is in, and the week you decide to sell.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'en',
   alternate: { lang: 'vi', href: '/ban-dien-thoai-cu-duoc-gia' },
   sections: [

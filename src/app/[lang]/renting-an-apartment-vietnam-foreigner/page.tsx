@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { pageShare, fitMeta } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates, marketplaceGuidesExcept } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { LiveCounts } from '@/components/marketplace/live-count'
 import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
@@ -62,6 +63,7 @@ const CONTENT: ArticleContent = {
     'Almost everything written about renting here is written by someone who earns a commission when you sign. This guide is the other half: how renting in Ho Chi Minh City actually works, from the first viewing to getting your deposit back.',
   canonical: '/renting-an-apartment-vietnam-foreigner',
   ...guideDates('renting-an-apartment-vietnam-foreigner'),
+  image: guideCardPaths('renting-an-apartment-vietnam-foreigner'),
   /**
    * THE GUIDE'S WAY IN, UNDER THE LEDE (UI climb 2026-11-09, phone UX hunt): two phone screens held nothing to act on — the
    * only rental link sat inline in the second. The one brand CTA, as the sibling guides carry it; not repeated at the end,

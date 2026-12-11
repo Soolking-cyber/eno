@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 
@@ -32,6 +33,7 @@ const CONTENT: ArticleContent = {
     'Chữ 5G đã rơi xuống tận phân khúc phổ thông, nhưng vùng phủ sóng thì chưa theo kịp. Bài này nói rõ 5G ở Việt Nam hiện dùng được ở đâu, SIM đang dùng có cần đổi không, bốn thông số quyết định máy giá rẻ trụ được mấy năm, và những dòng ghi trên tờ thông số chỉ để cho dài.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'vi',
   alternate: { lang: 'en', href: '/budget-5g-phones-vietnam' },
   sections: [

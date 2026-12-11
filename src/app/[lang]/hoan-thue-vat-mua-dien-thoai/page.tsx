@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { titleWithSite } from '@/lib/meta-description'
@@ -37,6 +38,7 @@ const CONTENT: ArticleContent = {
     'Cụm từ “hoàn thuế VAT mua điện thoại” thực ra trỏ tới hai chuyện khác hẳn nhau: hoàn thuế tại sân bay cho người mang hộ chiếu nước ngoài khi xuất cảnh, và khấu trừ thuế GTGT đầu vào cho doanh nghiệp trong nước. Người Việt mang hộ chiếu Việt Nam không thuộc diện thứ nhất. Bài này nói rõ ai được hoàn, hóa đơn phải đứng tên ai nếu bạn mua hộ người thân sắp bay, và khi nào tấm hóa đơn đỏ mới thực sự có giá trị với chính bạn.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'vi',
   alternate: { lang: 'en', href: '/vat-refund-phone-vietnam' },
   sections: [

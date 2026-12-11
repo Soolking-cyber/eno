@@ -32,14 +32,16 @@ describe('the [lang] segment', () => {
     // every URL under it has a dot, which proxy.ts's matcher already excludes, so no page is lost.
     // `hcmc-rent-index.csv` is the rent index's data file — a dotted route handler, like robots.txt — and
     // `hcmc-teacher-cost-pay-index.csv` the Teacher Cost & Pay Index's (D1), the same shape.
-    // `og` holds only `.png` route handlers, like `sitemaps` its `.xml` ones: the teach guides' share cards
-    // (/og/teach-in-vietnam/<slug>/1200x630.png, src/lib/teach-guides/share-cards.ts); the matcher skips `og/` itself too.
+    // `og` holds only `.png` route handlers, like `sitemaps` its `.xml` ones: the teach guides' and the hand-written guides' cards
+    // (/og/teach-in-vietnam/<slug>/1200x630.png, /og/guide/<slug>/1200x675.png; src/lib/teach-guides/share-cards.ts, src/lib/guide-cards.ts)
+    // and the drawing they share (src/app/og/share-card-draw.tsx, no route); the matcher skips `og/` itself too.
     // `webmcp.js` is the WebMCP script's route handler (src/lib/webmcp-script.ts) — dotted, so the matcher skips it too.
     // `ask` is NLWeb's POST /ask handler (src/app/ask/route.ts) — excluded from the matcher by name, like `app`.
     // `schemamap.xml` and `schema-feed.jsonl` are dotted route handlers like robots.txt: the NLWeb Schema Feeds pair (owner, 2026-11-18).
     // `ads.txt` is AdSense's sellers file (src/app/ads.txt/route.ts, owner 2026-11-27) — a dotted route handler like robots.txt.
     // `app-ads.txt` is the same for the apps' ad inventory (src/app/app-ads.txt/route.ts, owner 2026-11-30).
-    const ALLOWED = new Set(['[lang]', 'api', 'app', 'ask', 'md', 'llms.txt', 'ads.txt', 'app-ads.txt', 'webmcp.js', 'openapi.json', 'robots.txt', 'sitemap.xml', 'schemamap.xml', 'schema-feed.jsonl', 'feed.xml', 'sitemaps', 'hcmc-rent-index.csv', 'hcmc-teacher-cost-pay-index.csv',
+    // `iphone-prices-vietnam.csv` is the iPhone asking-price data file (src/app/iphone-prices-vietnam.csv/route.ts, 2026-12-11), dotted like the rent index's.
+    const ALLOWED = new Set(['[lang]', 'api', 'app', 'ask', 'md', 'llms.txt', 'ads.txt', 'app-ads.txt', 'webmcp.js', 'openapi.json', 'robots.txt', 'sitemap.xml', 'schemamap.xml', 'schema-feed.jsonl', 'feed.xml', 'sitemaps', 'hcmc-rent-index.csv', 'hcmc-teacher-cost-pay-index.csv', 'iphone-prices-vietnam.csv',
       'manifest.ts', 'icon.svg', 'apple-icon.png', 'favicon.ico', 'global-error.tsx', 'globals.css', 'listing-images', 'og'])
     const extra = readdirSync('src/app').filter((n) => !ALLOWED.has(n))
     // A new root entry either belongs under [lang] (a page) or must be excluded in proxy.ts's matcher.

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { titleWithSite } from '@/lib/meta-description'
@@ -33,6 +34,7 @@ const CONTENT: ArticleContent = {
     'Máy tầm trung ở Việt Nam không phải là flagship bị cắt bớt — đây là phân khúc các hãng cạnh tranh gắt nhất, và với phần lớn người dùng thì nó là lựa chọn đúng. Bài này nói về chỗ máy tầm trung thật sự hơn flagship, ba thông số xuống cấp nhanh nhất quyết định cảm giác dùng máy ở năm thứ ba, và khi nào flagship đời trước đáng tiền hơn cả hai.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'vi',
   alternate: { lang: 'en', href: '/best-value-phones-vietnam' },
   sections: [

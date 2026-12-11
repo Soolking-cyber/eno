@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { withShare } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
+import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { titleWithSite } from '@/lib/meta-description'
@@ -23,6 +24,7 @@ const CONTENT: ArticleContent = {
     'Thị trường iPhone cũ ở Việt Nam rất lớn và phần lớn người bán làm ăn đàng hoàng. Rủi ro tập trung vào vài lỗi cụ thể — máy dính iCloud, màn hình đã thay, pin đã bị can thiệp — và tất cả đều phát hiện được trong khoảng mười phút khi cầm máy trên tay. Đây là quy trình kiểm tra đó, xếp theo mức thiệt hại nếu bỏ qua.',
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
+  image: guideCardPaths(SLUG),
   lang: 'vi',
   alternate: { lang: 'en', href: '/buying-a-used-iphone-vietnam' },
   sections: [
