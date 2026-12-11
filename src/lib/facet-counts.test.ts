@@ -140,6 +140,15 @@ beforeEach(() => {
   __clearFacetCountCache()
 })
 
+describe('releasedParams — the intent words\u2019 type (2026-12-11)', () => {
+  it('writes the type the words chose back into every base but the type rail\u2019s, and drops the words', () => {
+    const src = new URLSearchParams({ q: 'house for rent', category: 'rentals' })
+    expect(Object.fromEntries(releasedParams(src, 'subcategory', null, false, 'rent'))).toEqual({ category: 'rentals', type: 'rent' })
+    expect(releasedParams(src, 'type', null, false, 'rent').get('type')).toBeNull()
+    expect(releasedParams(src, 'subcategory', null, false, null).get('type')).toBeNull()
+  })
+})
+
 describe('releasedParams', () => {
   it('releases the whole category cascade, because a category tap clears it', () => {
     const p = releasedParams(

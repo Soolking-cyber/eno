@@ -203,7 +203,7 @@ export function scoreRow(row: RelevanceRow, query: ParsedQuery): { relevance: nu
     let own = false
     u.terms.forEach((term, i) => {
       const e = termWeight(f, row, term)
-      const w = e.w * (i === 0 ? 1 : REL.SYNONYM_FACTOR)
+      const w = e.w * (i < (u.typed ?? 1) ? 1 : REL.SYNONYM_FACTOR) // a typed word's singular scores as typed
       if (w > best) best = w
       if (e.own) own = true
     })

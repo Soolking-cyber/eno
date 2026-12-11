@@ -34,7 +34,7 @@ export async function buildFeedPayload(searchParams: URLSearchParams, opts: { no
   // ONE reference instant for the grid AND every count below, so a time-window filter (Posted) cannot
   // put the chips and the results on opposite sides of a 5-minute step (src/lib/posted-filter.ts).
   const now = new Date()
-  const { category, q, inferredDistrict, sort, featuredOnly, limit, offset, priceMin, priceMax, histogram, looseMatch, priorityCategory, andFilters, pgTextFilter, saleScopeFromWords, subcategoryFilter, where, teachersIn } =
+  const { category, q, inferredDistrict, sort, featuredOnly, limit, offset, priceMin, priceMax, histogram, looseMatch, priorityCategory, andFilters, pgTextFilter, saleScopeFromWords, intentScopeFromWords, subcategoryFilter, where, teachersIn } =
     await resolveFeedFilters(searchParams, { now, noCommission: opts.noCommission })
 
   /**
@@ -111,7 +111,7 @@ export async function buildFeedPayload(searchParams: URLSearchParams, opts: { no
      * can drop the ones with nothing in them — measured 2026-09-25, 27 of 34 had no public row at all.
      * They are counted out of the `area` groupBy the rail already runs; no extra query.
      */
-    ? computeFacetCounts({ searchParams, buildFilters: buildFeedFilters, inferredDistrict, saleScopeFromWords, provinceValues: PROVINCE_NAMES_EN, now }).catch((e: unknown) => {
+    ? computeFacetCounts({ searchParams, buildFilters: buildFeedFilters, inferredDistrict, saleScopeFromWords, intentScopeFromWords, provinceValues: PROVINCE_NAMES_EN, now }).catch((e: unknown) => {
         facetsError = e
         return {} as FacetCounts
       })
@@ -196,7 +196,7 @@ export async function buildFeedPayload(searchParams: URLSearchParams, opts: { no
     // and make siblings incomparable). `releasedParams(…, 'subcategory')` + the feed's own builder is
     // the path computeFacetCounts uses for every rail; with nothing dropped it is `facetBaseFilters`.
     subPlans = await Promise.all([...groups.values()].map(async (g) => {
-      const p = releasedParams(searchParams, 'subcategory', inferredDistrict, saleScopeFromWords)
+      const p = releasedParams(searchParams, 'subcategory', inferredDistrict, saleScopeFromWords, intentScopeFromWords)
       for (const k of g.drop) p.delete(k)
       return { targets: g.targets, base: (await buildFeedFilters(p, { now })).andFilters }
     }))

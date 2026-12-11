@@ -5260,6 +5260,7 @@ export const UI_STRINGS: string[] = [
   "Women",
   "Wood",
   "Words that describe condition, such as “second hand”, “used”, “cũ” or “đồ cũ”, are not looked for in the listing text and do not filter by condition. A search made only of such words shows the items for sale. A condition or listing type you pick in the filters applies as usual.",
+  "Words that say what kind of listing you want, such as “for rent”, “for sale”, “jobs” or “cho thuê”, are not looked for in the listing text; unless you pick a listing type yourself, they show that kind of listing, or every kind if there is none. If nothing matches all your words, results for a corrected spelling or for fewer of your words may be shown, and the page says which words were used.",
   "Words to practise",
   "Work",
   "Work email for our reply",

@@ -24,7 +24,7 @@ import { searchDistrictScopeForSlug } from '@/lib/district-slug'
 import { hasPlainTextFallback, inferDistrictFromQuery, strippedUnderExplicitDistrict, type DistrictInference } from '@/lib/district-query'
 import { parseRadiusParams, radiusWhere } from '@/lib/geo-radius'
 import { conditionWhere } from '@/lib/listing-condition'
-import { splitConditionWords } from '@/lib/search-synonyms'
+import { splitConditionWords, splitIntentWords, type IntentType } from '@/lib/search-synonyms'
 import { provinceWhere, wardWhere } from '@/lib/province-match'
 import { PLACES_KIND_PARAM, RENTAL_PLACES } from '@/lib/rental-places'
 import { HOME_RENTAL_SUBCATS, HOMES_ONLY_PARAM } from '@/lib/rental-homes'
@@ -220,6 +220,11 @@ export type FeedFilterOptions = {
    * content in a plugin's results); the site, A2A, UCP and ODP keep those listings and their `sponsored` label.
    */
   noCommission?: boolean
+  /**
+   * `false` keeps the intent words out of the text but applies NO listing-type scope for them (`intentScopeFromWords` null).
+   * Used by resolveFeedFilters' fallback when the scoped search finds nothing; every other caller leaves it alone.
+   */
+  intentScope?: boolean
 }
 
 /**
@@ -433,9 +438,24 @@ export async function buildFeedFilters(searchParams: URLSearchParams, opts: Feed
    * into the bases that never see `q`, so every chip counts what the grid shows.
    */
   const conditionWords = afterDistrict ? splitConditionWords(afterDistrict) : { rest: '', used: false }
-  const textQ = conditionWords.used ? conditionWords.rest || undefined : afterDistrict
+  const afterCondition = conditionWords.used ? conditionWords.rest || undefined : afterDistrict
+  /**
+   * ⛔ INTENT WORDS LEAVE THE TEXT AND CHOOSE THE LISTING TYPE (search-synonyms.ts splitIntentWords, 2026-12-11): "house for
+   * rent" found 1 listing because almost no rental SAYS "for rent"; now it is "house" among the rentals. They leave the text
+   * ALWAYS, an explicit `?type=` or not (opus: leaving them in under a type pick brought the 1-result AND back) — but only a
+   * query with no type picked gets their scope: the reader's pick is the pick.
+   * ⚠️ A HINT, NEVER A WALL: `opts.intentScope === false` builds the same words without the scope, and resolveFeedFilters
+   * serves that when the scoped search finds nothing ("house for sale" — every house here is for rent).
+   * ⚠️ STRUCTURAL LIKE THE SALE SCOPE BELOW: it stays in the facet base, and `intentScopeFromWords` tells releasedParams
+   * (facet-counts.ts) to write it back as `type=` into the bases that drop `q`, so every chip counts what the grid shows.
+   */
+  const intentWords = afterCondition ? splitIntentWords(afterCondition) : { rest: '', type: null, used: false }
+  const textQ = intentWords.used ? intentWords.rest || undefined : afterCondition
   const pickedType = searchParams.get('type')?.trim()
-  const saleScopeFromWords = conditionWords.used && !textQ && (!pickedType || pickedType === 'all')
+  const typePicked = !!pickedType && pickedType !== 'all'
+  const intentScopeFromWords: IntentType | null = !typePicked && opts.intentScope !== false ? intentWords.type : null
+  if (intentScopeFromWords) andFilters.push({ listingType: intentScopeFromWords })
+  const saleScopeFromWords = conditionWords.used && !textQ && !intentWords.used && !typePicked
   if (saleScopeFromWords) andFilters.push({ listingType: 'sell' })
 
   /**
@@ -697,6 +717,8 @@ export async function buildFeedFilters(searchParams: URLSearchParams, opts: Feed
     pgTextFilter,
     /** The query was only condition words: the sale scope (`listingType: 'sell'`) is applied — see above. */
     saleScopeFromWords,
+    /** The listing type the query's intent words chose and APPLIED ("for rent" → 'rent'), or null — see above. */
+    intentScopeFromWords,
     subcategoryFilter,
     where,
     /**
@@ -736,15 +758,49 @@ export async function buildFeedFilters(searchParams: URLSearchParams, opts: Feed
  * saved-search alerts apply the same rule over their own queries.
  */
 export async function resolveFeedFilters(searchParams: URLSearchParams, opts: { now?: Date; noCommission?: boolean } = {}) {
-  const f = await buildFeedFilters(searchParams, { now: opts.now, noCommission: opts.noCommission })
-  if (!f.districtInference || !hasPlainTextFallback(f.districtInference)) return f
+  const base = { now: opts.now, noCommission: opts.noCommission }
   const anyRow = async (x: { andFilters: Prisma.ListingWhereInput[]; priceFilter: Prisma.ListingWhereInput | null; teachersIn: boolean }) =>
     anyListingCached(await scopedListingWhere({ AND: x.andFilters.filter((c) => c !== x.priceFilter) }, { teachers: x.teachersIn }))
-  // ⚠️ A FAILED PROBE KEEPS THE DISTRICT READING (opus): the net must not turn a search that would
+  const f = await buildFeedFilters(searchParams, base)
+  const district = !!f.districtInference && hasPlainTextFallback(f.districtInference)
+  const intent = !!f.intentScopeFromWords
+  if (!district && !intent) return f
+  // ⚠️ A FAILED PROBE KEEPS THE READING IT PROBED (opus): the net must not turn a search that would
   // have answered into a 500. Failures are not cached, so the next request asks again.
   if (await anyRow(f).catch(() => true)) return f
-  const plain = await buildFeedFilters(searchParams, { inferDistrict: false, now: opts.now, noCommission: opts.noCommission })
-  return (await anyRow(plain).catch(() => false)) ? plain : f
+  /**
+   * ⛔ THE SAME NET FOR THE INTENT WORDS' TYPE SCOPE (buildFeedFilters `intentScopeFromWords`, 2026-12-11): "house for sale"
+   * is `sell` + "house", and every house on eno is for rent — the scope would turn a search that finds houses into 0 (opus,
+   * plan review). The readings are tried in this order, the first that finds a row served:
+   *   1. the same place without the type — "house for sale thao dien" keeps Thảo Điền (opus, commit gate: dropping the
+   *      place first served a stray text match elsewhere);
+   *   2. the plain words, no place, with the type — the district net above, as before;
+   *   3. the plain words without the type.
+   * None finds a row: the first reading stays, so its chips describe what was asked. The served reading's
+   * `intentScopeFromWords` / `inferredDistrict` say what was applied, and the facet counts follow them.
+   * ⚠️ COST: at most three more anyListingCached probes, and only when the first reading found nothing.
+   */
+  const tries: FeedFilterOptions[] = []
+  if (intent) tries.push({ intentScope: false })
+  if (district) tries.push({ inferDistrict: false })
+  if (district && intent) tries.push({ inferDistrict: false, intentScope: false })
+  for (const t of tries) {
+    const g = await buildFeedFilters(searchParams, { ...base, ...t })
+    if (await anyRow(g).catch(() => false)) return g
+  }
+  return f
+}
+
+/**
+ * How many listings the feed would find for `q` under every other filter of `searchParams` — read the way the feed reads it
+ * (resolveFeedFilters), WITHOUT the price band (the nets' own rule above). The zero-result word drop (api/listings/route.ts,
+ * src/lib/word-drop.ts) asks it once per droppable word. Memoized 60 s by countListingsCached.
+ */
+export async function countForQuery(searchParams: URLSearchParams, q: string, opts: { now?: Date } = {}): Promise<number> {
+  const p = new URLSearchParams(searchParams)
+  p.set('q', q)
+  const f = await resolveFeedFilters(p, { now: opts.now })
+  return countListingsCached(await scopedListingWhere({ AND: f.andFilters.filter((c) => c !== f.priceFilter) }, { teachers: f.teachersIn }))
 }
 
 // Every branch ends with { id: 'desc' } — a UNIQUE, monotonic tiebreaker. Without it,

@@ -182,6 +182,17 @@ export function RankingContent({ diversityWindow }: { diversityWindow: number })
             'Các từ chỉ tình trạng, như “second hand”, “used”, “cũ” hoặc “đồ cũ”, không được dùng để tìm trong nội dung tin và không lọc theo tình trạng. Nếu từ khoá chỉ gồm những từ này, kết quả là các món hàng đang được đăng bán. Tình trạng hoặc loại tin bạn tự chọn trong bộ lọc vẫn được áp dụng như bình thường.',
           )}
         </p>
+        {/* 2026-12-11 — search-synonyms.ts splitIntentWords → feed-query.ts `intentScopeFromWords` (the type, unless a type
+            is picked; dropped by resolveFeedFilters when it finds nothing), and api/listings/route.ts: the spelling retry
+            (spell-correct.ts) and the word drop (word-drop.ts), both shown through `correctedQuery`'s line. Plurals and the
+            synonym groups (search-synonyms.json) only widen what a word matches and are not stated.
+            ⚠️ The English stays ≤ 400 characters and plain (gen-ui-strings). */}
+        <p>
+          {tr(
+            'Words that say what kind of listing you want, such as “for rent”, “for sale”, “jobs” or “cho thuê”, are not looked for in the listing text; unless you pick a listing type yourself, they show that kind of listing, or every kind if there is none. If nothing matches all your words, results for a corrected spelling or for fewer of your words may be shown, and the page says which words were used.',
+            'Các từ cho biết loại tin bạn muốn, như “for rent”, “for sale”, “jobs” hoặc “cho thuê”, không được dùng để tìm trong nội dung tin; trừ khi bạn tự chọn loại tin, kết quả là các tin thuộc loại đó, hoặc mọi loại tin nếu không có tin nào thuộc loại đó. Nếu không có tin nào khớp mọi từ bạn nhập, kết quả cho cách viết đã được sửa hoặc cho một phần các từ đó có thể được hiển thị, và trang cho biết những từ đã được dùng.',
+          )}
+        </p>
         <p>
           {tr(
             'You can always choose your own order instead — newest, price low to high, price high to low — and filter by category, area, price and other details. Your choice replaces the default order.',

@@ -357,6 +357,11 @@ export function releasedParams(
    * "đồ cũ") — buildFeedFilters' `saleScopeFromWords`. Omitted, false: no feed decision, no write-back.
    */
   saleScopeFromWords?: boolean,
+  /**
+   * The listing type the feed's INTENT words chose and applied ("house for rent" → 'rent') — buildFeedFilters'
+   * `intentScopeFromWords`, after resolveFeedFilters. Omitted, null: no feed decision, no write-back.
+   */
+  intentScopeFromWords?: string | null,
 ): URLSearchParams {
   const p = new URLSearchParams(searchParams)
   switch (dimension) {
@@ -447,6 +452,9 @@ export function releasedParams(
    * there is nothing to write back. The flag is the feed's decision, never a fresh parse.
    */
   if (saleScopeFromWords && dimension !== 'type') p.set('type', 'sell')
+  // ⛔ THE INTENT WORDS' TYPE SURVIVES THE TEXT BEING DROPPED THE SAME WAY (2026-12-11): "house for rent" shows rentals, so
+  // its chips count rentals. The words are text that these bases never see; the scope is the feed's decision, handed over.
+  if (intentScopeFromWords && dimension !== 'type') p.set('type', intentScopeFromWords)
   for (const k of [...PRESENTATION_PARAMS, ...TEXT_PARAMS]) p.delete(k)
   return p
 }
@@ -532,6 +540,8 @@ export type FacetCountOptions = {
    * for sale — so every chip but the type rail's is counted inside that scope. See releasedParams.
    */
   saleScopeFromWords?: boolean
+  /** The feed's `intentScopeFromWords` (feed-query.ts): the listing type its intent words chose — see releasedParams. */
+  intentScopeFromWords?: string | null
   /**
    * Which rails to count. Omit to let `defaultDimensions()` pick from the active category — which
    * is what the route does, and what keeps a category with no brand rail from paying for one.
@@ -698,7 +708,7 @@ export function __clearFacetCountCache() {
  * condition fails LOUD rather than quietly publishing e-Visa SKUs on the licensed marketplace.
  */
 export async function computeFacetCounts(opts: FacetCountOptions): Promise<FacetCounts> {
-  const { searchParams, buildFilters, provinceValues, now, inferredDistrict, saleScopeFromWords } = opts
+  const { searchParams, buildFilters, provinceValues, now, inferredDistrict, saleScopeFromWords, intentScopeFromWords } = opts
   /** ONE reference instant for every time-window filter in every base (the route passes the feed's). */
   const refNow = now ?? new Date()
   const dimensions = opts.dimensions ?? defaultDimensions(searchParams)
@@ -707,7 +717,7 @@ export async function computeFacetCounts(opts: FacetCountOptions): Promise<Facet
   const baseFor = async (dimension: ReleaseKey): Promise<Prisma.ListingWhereInput[]> => {
     // The category dimension counts every category side by side, teachers included — the teacher
     // rows then land ONLY in the teachers bucket, so no other count moves (2026-09-30).
-    const { andFilters, pgTextFilter } = await buildFilters(releasedParams(searchParams, dimension, inferredDistrict, saleScopeFromWords), dimension === 'category' ? { includeTeachers: true, now: refNow } : { now: refNow })
+    const { andFilters, pgTextFilter } = await buildFilters(releasedParams(searchParams, dimension, inferredDistrict, saleScopeFromWords, intentScopeFromWords), dimension === 'category' ? { includeTeachers: true, now: refNow } : { now: refNow })
     return andFilters.filter((f) => f !== pgTextFilter)
   }
 

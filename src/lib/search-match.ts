@@ -53,6 +53,23 @@ export function wordStart(term: string): Prisma.ListingWhereInput {
   }
 }
 
+/** What may follow a whole word in `searchText` (its end needs no character: endsWith). */
+export const WORD_END = [' ', '-', '/', ')', ',', '.', '&', ':', ';', '!', '?'] as const
+
+/**
+ * `searchText` has `term` as a WHOLE WORD: at a word start AND at a word end. The two anchors are checked independently
+ * (Prisma has no regex), so a row with "bedroom" and "sofa bed" passes for "bed" — the right answer anyway; a row whose
+ * only "bed" is inside "bedroom" does not.
+ */
+export function wholeWord(term: string): Prisma.ListingWhereInput {
+  return {
+    AND: [
+      wordStart(term),
+      { OR: [{ searchText: { endsWith: term } }, ...WORD_END.map((b): Prisma.ListingWhereInput => ({ searchText: { contains: `${term}${b}` } }))] },
+    ],
+  }
+}
+
 /** One term: a word start for a short token or a phrase, a substring for a single word of 4+ characters. */
 function termClause(term: string): Prisma.ListingWhereInput {
   return term.length <= 3 || term.includes(' ') ? wordStart(term) : { searchText: { contains: term } }
@@ -64,8 +81,12 @@ export function tokenClause(t: string): Prisma.ListingWhereInput {
 }
 
 /**
- * One unit: its token, or ANY of its synonym terms. The typed term (`terms[0]`) follows the token
- * rule above; every OTHER term matches at a word start only.
+ * One unit: its token, or ANY of its synonym terms. The typed term (`terms[0]`) follows the token rule above; its English
+ * singulars (the unit's next `typed - 1` terms, search-synonyms.ts singularsOf) match as a WHOLE WORD; every OTHER term
+ * matches at a word start only.
+ * ⛔ A SINGULAR IS NEVER BROADER THAN THE PLURAL TYPED (opus, commit gate 2026-12-11): as a substring "parts" → "part" matched
+ * every "apartment" and "tables" → "table" every "comfortable"; as a word start "beds" → "bed" matched every "2 bedroom" and
+ * "cars" → "car" led with a Kia Carnival.
  * ⛔ A SYNONYM IS NOT A SUBSTRING. The 4+ character substring exception exists so what the reader
  * TYPED keeps its recall ("phone" → "iphone"). Applied to the synonyms too, it widened the query
  * through words the reader never typed: "smartphone" and "điện thoại" also matched "headphone",
@@ -77,7 +98,7 @@ export function tokenClause(t: string): Prisma.ListingWhereInput {
  */
 export function unitClause(u: SearchUnit): Prisma.ListingWhereInput {
   return u.terms.length > 1
-    ? { OR: u.terms.map((t, i) => (i === 0 ? termClause(t) : wordStart(t))) }
+    ? { OR: u.terms.map((t, i) => (i === 0 ? termClause(t) : i < (u.typed ?? 1) ? wholeWord(t) : wordStart(t))) }
     : tokenClause(u.terms[0])
 }
 

@@ -10,7 +10,7 @@ import { hasPlainTextFallback, inferDistrictFromQuery, type DistrictInference } 
 import { searchDistrictScopeForSlug } from '@/lib/district-slug'
 import { textClauses } from '@/lib/search-match'
 import { parseSearchQuery } from '@/lib/text-relevance'
-import { splitConditionWords } from '@/lib/search-synonyms'
+import { splitConditionWords, splitIntentWords } from '@/lib/search-synonyms'
 import { diversifyRail } from '@/lib/feed-diversity'
 import { displayPriceUnit } from '@/lib/price-unit'
 import { UNLINKED_CATEGORIES } from '@/lib/retired-categories'
@@ -74,17 +74,21 @@ export const GET = route({ auth: 'public' }, async ({ req }) => {
    * WITHOUT the condition words — the feed's own split (feed-query.ts, search-synonyms.ts
    * splitConditionWords): "second hand furniture" previews "furniture", whatever its condition.
    */
-  const textFor = (reading: DistrictInference | null) => splitConditionWords(reading ? reading.rest : q).rest
+  // …and WITHOUT the intent words ("for rent", "jobs"), which choose the listing type instead (feed-query.ts
+  // `intentScopeFromWords`): "house for rent" previews houses among the rentals.
+  const textFor = (reading: DistrictInference | null) => splitIntentWords(splitConditionWords(reading ? reading.rest : q).rest).rest
   const askedCondition = splitConditionWords(q).used
-  /** The typeahead's WHERE for the query read with its district (`reading`) or as plain words (null). */
-  const whereFor = async (reading: DistrictInference | null) => {
+  const intentType = splitIntentWords(splitConditionWords(q).rest).type
+  /** The typeahead's WHERE for the query read with its district (`reading`) or as plain words (null); `scoped` false drops the intent type. */
+  const whereFor = async (reading: DistrictInference | null, scoped = true) => {
     // ⛔ THE FEED'S OWN TEXT FILTER (src/lib/search-match.ts): one clause per unit — a short token at
     // a word start, a synonym phrase as one unit — ANDed so multi-word typeahead narrows exactly as
     // Enter does.
     const searchAnd: Prisma.ListingWhereInput[] = textClauses(fold(textFor(reading)))
+    if (intentType && scoped) searchAnd.push({ listingType: intentType })
     // Condition words filter nothing; ALONE they are the feed's goods browse — the items for sale
     // (feed-query.ts `saleScopeFromWords`; no explicit type chip exists here).
-    if (askedCondition && !textFor(reading)) searchAnd.push({ listingType: 'sell' })
+    else if (askedCondition && !textFor(reading) && !intentType) searchAnd.push({ listingType: 'sell' })
     const districtScope = reading ? await searchDistrictScopeForSlug(reading.slug) : null
     if (districtScope) searchAnd.push(districtScope)
     return scopedListingWhere({ verified: true, status: 'active', AND: searchAnd })
@@ -164,8 +168,18 @@ export const GET = route({ auth: 'public' }, async ({ req }) => {
      * plain words, so the preview never shows less than Enter returns. A second query only on that
      * empty path; never for a bare numbered district (hasPlainTextFallback).
      */
-    suggestFor(suggestWhere, textFor(inferred)).then(async (res) =>
-      res.picked.length === 0 && inferred && hasPlainTextFallback(inferred) ? suggestFor(await whereFor(null), textFor(null)) : res),
+    (async () => {
+      let reading = inferred
+      let res = await suggestFor(suggestWhere, textFor(inferred))
+      if (res.picked.length === 0 && inferred && hasPlainTextFallback(inferred)) {
+        reading = null
+        res = await suggestFor(await whereFor(null), textFor(null))
+      }
+      // …and the intent net (resolveFeedFilters): a type the words chose that suggests nothing gives way to the same words
+      // unscoped, read the way the line above settled them (opus: not back to a district reading it already left).
+      if (res.picked.length === 0 && intentType) res = await suggestFor(await whereFor(reading, false), textFor(reading))
+      return res
+    })(),
     // Categories are a tiny fixed set — fetch once and match on FOLDED text in JS
     // so accent-free input ("can ho") matches "Căn hộ", consistent with the
     // accent-insensitive listing search (and one fewer DB round-trip per keystroke).

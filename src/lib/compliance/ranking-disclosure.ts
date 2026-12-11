@@ -135,7 +135,7 @@ export const FEATURED_BOOST_PCT = Math.round(RANK.FEATURED_BOOST * 100)
  * ⚠️ Typed, never read from the clock: the page prerenders (revalidate 3600), and a build-time date
  * would move with every rebuild.
  */
-// ⛔ 2026-12-10: "Teachers and job posts" (owner: teachers "Active first", job posts "Expire after 30 days") changes this page
-// WITHOUT a Quy chế amendment, so it gets its own literal — ⚠️ THE DEPLOY DAY: if it ships on another day, re-type it then.
-// (Before: 2026-12-03, the Quy chế's version 13.)
-export const RANKING_DISCLOSURE_UPDATED: string = '2026-12-10'
+// ⛔ 2026-12-11: the search paragraph on intent words, corrected spellings and fewer words (owner: "1 go" — fix search) changes
+// this page WITHOUT a Quy chế amendment, so it gets its own literal — ⚠️ THE DEPLOY DAY: if it ships on another day, re-type it then.
+// (Before: 2026-12-10, "Teachers and job posts"; before that 2026-12-03, the Quy chế's version 13.)
+export const RANKING_DISCLOSURE_UPDATED: string = '2026-12-11'

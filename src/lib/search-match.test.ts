@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { searchUnits, textClauses, textPredicate, tokenClause, unitClause, wordStart, WORD_BOUNDARY } from './search-match'
+import { searchUnits, textClauses, textPredicate, tokenClause, unitClause, wholeWord, wordStart, WORD_BOUNDARY } from './search-match'
 import { SYNONYM_GROUPS, unitsFor } from './search-synonyms'
 
 /**
@@ -87,5 +87,23 @@ describe('synonym units (src/data/search-synonyms.json)', () => {
   it('carries no visa or itinerary vocabulary (the edition boundary)', () => {
     const all = SYNONYM_GROUPS.flat().join(' | ')
     expect(all).not.toMatch(/visa|thi thuc|itinerar|lich trinh|tour/)
+  })
+})
+
+describe('a plural’s singular matches as a whole word, never broader than the plural (2026-12-11)', () => {
+  it('"cars" → "car" as a whole word: not "Carnival", not "scar"', () => {
+    const [u] = searchUnits('cars')
+    expect(unitClause(u)).toEqual({ OR: [{ searchText: { contains: 'cars' } }, wholeWord('car')] })
+  })
+  it('"parts" → "part" is never a substring (every "apartment" holds one)', () => {
+    const [u] = searchUnits('parts')
+    expect(unitClause(u)).toEqual({ OR: [{ searchText: { contains: 'parts' } }, wholeWord('part')] })
+  })
+  it('wholeWord anchors both ends', () => {
+    const j = JSON.stringify(wholeWord('bed'))
+    expect(j).toContain('{"searchText":{"startsWith":"bed"}}')
+    expect(j).toContain('{"searchText":{"endsWith":"bed"}}')
+    expect(j).toContain('{"searchText":{"contains":"bed "}}')
+    expect(j).toContain('{"searchText":{"contains":" bed"}}')
   })
 })

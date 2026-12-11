@@ -13,12 +13,13 @@ import { RELEASED_CHARGE_MAX_ACTIVE } from '@/lib/released-charge-copy'
 import { migrateLegacyCategoryParams, paysSalary, resolveListingType, TEACHER_PROFILE_REFUSAL } from '@/lib/taxonomy'
 import { PROVIDER_LICENCE_REFUSAL } from '@/lib/provider-licence'
 import { JOB_TEXT_REFUSAL } from '@/lib/job-listing'
-import { idsFastPath } from './feed-query'
+import { countForQuery, idsFastPath } from './feed-query'
 import { buildFeedPayload } from './feed-payload'
 import { appReviewGate, isNativeAppUserAgent } from '@/lib/app-review-gates'
 import { correctQuery } from '@/lib/spell-correct'
 import { fold } from '@/lib/fold'
 import { inferDistrictFromQuery } from '@/lib/district-query'
+import { droppableWords, wordDropCandidates } from '@/lib/word-drop'
 import { resolveSellerForPost } from './resolve-seller'
 import { publishOutcome, recordPublishOutcome } from '@/lib/publish-funnel'
 import { cutText } from '@/lib/feed-text'
@@ -80,6 +81,36 @@ export async function GET(req: NextRequest) {
         payload = retry
         correctedQuery = fixed
       }
+    }
+  }
+  /**
+   * ⛔ AND A SEARCH STILL AT ZERO IS ANSWERED FOR FEWER OF ITS WORDS (src/lib/word-drop.ts, 2026-12-11): "womens clothes",
+   * "motorcycle mechanics" and "sora skin lounge" found nothing because one listing had to hold every word. The same opt-in and
+   * the same line as the spelling: `correctedQuery` is the shorter query, so "Showing results for … · Search instead for …"
+   * says which words were used, and "Search instead" (no `spell=1`) gets the literal zero. Never for a query that names a
+   * district (the spelling's guard, same reason), and never by dropping a word that chooses the scope (word-drop.ts).
+   * ⚠️ COST, ONLY ON A ZERO: one memoized count per droppable word (≤ WORD_DROP_MAX_WORDS, 4) and at most WORD_DROP_MAX_TRIES feed builds. Load-more
+   * pages repeat it deterministically, like the spelling.
+   * ⚠️ A FAILED COUNT OR BUILD KEEPS THE ZERO: the net must never turn an answered search into a 500.
+   */
+  if (!payload.histogram && payload.body.total === 0 && !correctedQuery && rawQ && searchParams.get('spell') === '1' && !inferDistrictFromQuery(rawQ)) {
+    try {
+      const { words, droppable } = droppableWords(rawQ)
+      if (droppable.filter(Boolean).length >= 2) {
+        const counts = await Promise.all(words.map((w, i) => (droppable[i] ? countForQuery(searchParams, words.filter((_, j) => !droppable[j] || j === i).join(' ')) : Promise.resolve(0))))
+        for (const shorter of wordDropCandidates(words, droppable, counts)) {
+          const p = new URLSearchParams(searchParams)
+          p.set('q', shorter)
+          const retry = await buildFeedPayload(p, { noAi, ads: true })
+          if (retry.body.total > 0) {
+            payload = retry
+            correctedQuery = shorter
+            break
+          }
+        }
+      }
+    } catch (e) {
+      console.error('[listings] word drop', e)
     }
   }
   // The feed says whether it was corrected; the histogram's wire shape stays exactly the price panel's.

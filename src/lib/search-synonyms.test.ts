@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { conditionWordMask, splitConditionWords, unitsFor } from './search-synonyms'
+import { conditionWordMask, intentWordMask, singularsOf, splitConditionWords, splitIntentWords, unitsFor } from './search-synonyms'
 import { searchUnits } from './search-match'
 import { fold } from './fold'
 
@@ -63,5 +63,83 @@ describe('splitConditionWords', () => {
     expect(searchUnits(fold(rest))).toEqual(searchUnits(fold('furniture')))
     // and "nhà củ chi" keeps its three units (the district words are the feed's district reader's)
     expect(unitsFor(fold(splitConditionWords('nhà củ chi').rest).split(' ')).map((u) => u.terms[0])).toEqual(['nha', 'cu', 'chi'])
+  })
+})
+
+describe('English plurals find their singular (2026-12-11: "cars" 1 vs "car" 295, "houses for rent" 0)', () => {
+  it.each([
+    ['cars', ['car']],
+    ['houses', ['house']], // not "hous" (opus)
+    ['cases', ['case']], // not "cas" → Casio
+    ['phones', ['phone']],
+    ['watches', ['watch']],
+    ['boxes', ['box']],
+    ['glasses', ['glass']],
+    ['movies', ['movie', 'movy']],
+    ['batteries', ['batterie', 'battery']],
+  ])('%s → %j', (t, singulars) => {
+    expect(singularsOf(t)).toEqual(singulars)
+  })
+
+  it.each([['plus'], ['asus'], ['tennis'], ['glass'], ['lens'], ['news'], ['series'], ['bus'], ['tv'], ['iphone'], ['xe'], ['14s'], ['nhà']])(
+    '"%s" is not read as a plural', (t) => {
+      expect(singularsOf(t)).toEqual([])
+    })
+
+  it('a plural outside every group is one unit: the word as typed, then its singular, both counted as typed', () => {
+    expect(unitsFor(['cars'])).toEqual([{ terms: ['cars', 'car'], synonym: true, typed: 2 }])
+    expect(unitsFor(['movies'])).toEqual([{ terms: ['movies', 'movie', 'movy'], synonym: true, typed: 3 }])
+    expect(unitsFor(['iphone'])).toEqual([{ terms: ['iphone'], synonym: false }])
+  })
+
+  it('a plural whose singular is in a group takes the group — "motorbikes", "phones", "washing machines"', () => {
+    expect(unitsFor(['motorbikes'])[0].terms).toEqual(expect.arrayContaining(['motorbikes', 'motorbike', 'xe may']))
+    expect(unitsFor(['phones'])[0].terms).toEqual(expect.arrayContaining(['phones', 'phone', 'dien thoai']))
+    expect(unitsFor(['phones'])[0].typed).toBe(2)
+    expect(unitsFor(['phone'])[0].typed).toBeUndefined()
+    const wm = unitsFor(['washing', 'machines'])
+    expect(wm).toHaveLength(1)
+    expect(wm[0].terms).toEqual(expect.arrayContaining(['washing machines', 'washing machine', 'may giat']))
+  })
+
+  it('the city spellings and the teacher words are groups ("danang" 0 vs "đà nẵng" 87)', () => {
+    expect(unitsFor(['danang'])[0].terms).toContain('da nang')
+    expect(unitsFor(['da', 'nang'])).toHaveLength(1)
+    expect(unitsFor(['saigon'])[0].terms).toEqual(expect.arrayContaining(['sai gon', 'ho chi minh', 'hcm']))
+    expect(unitsFor(['teaching'])[0].terms).toEqual(expect.arrayContaining(['teacher', 'giao vien']))
+  })
+})
+
+describe('splitIntentWords — words that say what KIND of listing (2026-12-11: "house for rent" 1 vs "house" 457)', () => {
+  it.each([
+    ['house for rent', 'house', 'rent'],
+    ['houses for rent', 'houses', 'rent'],
+    ['house rental', 'house', 'rent'],
+    ['cho thuê căn hộ quận 2', 'căn hộ quận 2', 'rent'],
+    ['thuê xe máy', 'xe máy', 'rent'],
+    ['cars for sale', 'cars', 'sell'],
+    ['cần bán iphone', 'iphone', 'sell'],
+    ['teaching jobs', 'teaching', 'job'],
+    ['việc làm giáo viên', 'giáo viên', 'job'],
+    ['rentals', '', 'rent'],
+    ['jobs', '', 'job'],
+  ])('"%s" → text "%s", type %s', (q, rest, type) => {
+    expect(splitIntentWords(q)).toEqual({ rest, type, used: true })
+  })
+
+  it.each([
+    ['nhân viên bán hàng'], // a sales JOB: bare "bán" is not an intent word (opus)
+    ['bàn làm việc'], // a desk: "bàn" ≠ "bán", and "làm việc" ≠ "việc làm"
+    ['rent or for sale'], // two kinds → nothing chosen, every word stays text
+    ['parent'],
+    ['moving sale'],
+    ['iphone 15'],
+  ])('"%s" is left exactly as typed', (q) => {
+    expect(splitIntentWords(q)).toEqual({ rest: q, type: null, used: false })
+  })
+
+  it('intentWordMask marks the same words in place', () => {
+    expect(intentWordMask(['house', 'for', 'rent'])).toEqual({ mask: [false, true, true], type: 'rent' })
+    expect(intentWordMask(['rent', 'for', 'sale'])).toEqual({ mask: [false, false, false], type: null })
   })
 })

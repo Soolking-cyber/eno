@@ -12,6 +12,13 @@
     { "terms": ["tv", "television", "tivi"], "note": "Televisions." },
     { "terms": ["bicycle", "xe đạp"], "note": "Pedal bikes." },
     { "terms": ["helmet", "mũ bảo hiểm", "nón bảo hiểm"], "note": "Motorbike helmets." },
-    { "terms": ["stroller", "xe đẩy"], "note": "Baby strollers." }
+    { "terms": ["stroller", "xe đẩy"], "note": "Baby strollers." },
+    { "terms": ["sai gon", "saigon", "ho chi minh", "hcm", "hcmc", "tphcm"], "note": "One city, six spellings (2026-12-11). Listings say 'Ho Chi Minh'; readers type 'saigon' as often." },
+    { "terms": ["da nang", "danang"], "note": "'danang' found 0 listings while 'đà nẵng' found 87 (production, 2026-12-11)." },
+    { "terms": ["ha noi", "hanoi"], "note": "City spelled as one word or two." },
+    { "terms": ["nha trang", "nhatrang"], "note": "City spelled as one word or two." },
+    { "terms": ["vung tau", "vungtau"], "note": "City spelled as one word or two." },
+    { "terms": ["da lat", "dalat"], "note": "City spelled as one word or two." },
+    { "terms": ["teacher", "teaching", "giáo viên"], "note": "'teaching jobs' found 3 while job posts say 'English Teacher' (production, 2026-12-11)." }
   ]
 }

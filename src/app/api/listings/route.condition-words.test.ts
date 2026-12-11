@@ -31,7 +31,7 @@ vi.mock('./feed-query', () => {
     const andFilters = alone ? [S, SALE] : [S, PG]
     return {
       histogram: false, where: { AND: andFilters }, andFilters, pgTextFilter: alone ? null : PG,
-      saleScopeFromWords: alone, subcategoryFilter: null,
+      saleScopeFromWords: alone, intentScopeFromWords: null, subcategoryFilter: null,
       offset: 0, limit: 24, sort: 'recent', q: alone ? undefined : 'sofa', inferredDistrict: null, category: 'furniture-appliances',
     }
   }
@@ -104,6 +104,6 @@ describe('GET /api/listings — condition words in the chip counts', () => {
     h.shape = 'alone'
     h.plan = new Map([['', []]])
     await get(`category=furniture-appliances&q=${encodeURIComponent('đồ cũ')}`)
-    expect(h.released.at(-1)).toEqual([expect.any(URLSearchParams), 'subcategory', null, true])
+    expect(h.released.at(-1)).toEqual([expect.any(URLSearchParams), 'subcategory', null, true, null])
   })
 })

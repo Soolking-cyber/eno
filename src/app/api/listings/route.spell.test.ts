@@ -36,6 +36,7 @@ vi.mock('./feed-query', () => {
     buildFeedOrderBy: () => [],
     getSubcategoryCounts: async () => [],
     countListingsCached: async (w: { q?: string }) => h.totals[w.q ?? ''] ?? 0,
+    countForQuery: async () => 0,
   }
 })
 vi.mock('@/lib/spell-correct', () => ({ correctQuery: (q: string) => h.correct(q) }))
