@@ -125,6 +125,9 @@ function cacheablePath(p) {
 const CONTENT_SECTIONS = new Set([
   "guide", "guides", "huong-dan", "help", "legal", "regulations", "prohibited", "trust", "about", "contact",
   "developers", "partners", "returns", "schools", "brands",
+  // The model price pages and their hubs (owner, 2026-12-11: "optionals do"): ISR (`s-maxage=3600`), one language per
+  // address (PINNED_SECTIONS below). Their listing cards can trail a takedown by the SWR window, as a guide's shelf does.
+  "gia", "price",
 ]);
 
 function contentPath(host, p) {
@@ -212,6 +215,26 @@ const LANGS = ["en", "vi", "zh-Hans", "zh-Hant", "ko", "ja", "ru", "km", "ms", "
 const PINNED_EN_PATHS = ["/", "/c/furniture-appliances"];
 
 /**
+ * ⛔ THE SECTIONS THE ORIGIN PINS BY ADDRESS (2026-12-11). Mirror of the address rules in src/lib/lang-pinned.ts
+ * pinnedRoute: the guide library `/guides…` renders English and `/huong-dan…` Vietnamese, a model price page `/price…`
+ * English and `/gia…` Vietnamese — for EVERY visitor. Keyed by variantFor() instead, a visitor whose headers negotiate
+ * the other language keys that variant, the origin answers in the pinned one, storable() refuses — and that visitor
+ * pays an uncached origin fetch every time. Measured 2026-12-11: every Googlebot fetch of /huong-dan/… was DYNAMIC
+ * (Googlebot sends no Accept-Language, so it negotiates `en`). edge-worker.test.ts runs these against the app's own
+ * pinnedRoute for every cookie × Accept-Language, and fails if the two disagree on any path it tries.
+ * ⚠️ eno.vn ONLY, like PINNED_EN_PATHS: the proxy never pins a storefront host, and the forum zone is not eno.vn.
+ * ⚠️ NOT the per-guide list (lang-pinned.ts FIXED_LANG): those single-segment guides keep negotiating here — correct,
+ * only uncached for the other language's visitors, as before.
+ */
+const PIN_SEG = "[a-z0-9]+(?:-[a-z0-9]+)*";
+const PINNED_SECTIONS = [
+  [new RegExp(`^/guides(?:/${PIN_SEG})?$`), "en"],
+  [new RegExp(`^/huong-dan(?:/${PIN_SEG})?$`), "vi"],
+  [new RegExp(`^/gia(?:/${PIN_SEG})?$`), "vi"],
+  [new RegExp(`^/price(?:/${PIN_SEG})?$`), "en"],
+];
+
+/**
  * ⛔ THE LIVE LANGUAGE FOLDERS (2026-12-02). Mirror of src/lib/lang-pinned.ts LIVE_FOLDERS, lower case — edge-worker.test.ts
  * fails if they differ. `/ko` and `/ko/…` render Korean for everyone at the origin (a path without a Korean copy 404s there
  * and is never stored), so the key is the folder whatever the visitor's cookie says. ⚠️ DEPLOY THIS WORKER BEFORE THE APP
@@ -289,7 +312,10 @@ function variantOf(url, request) {
   if (/^\/vi(\/|$)/.test(url.pathname)) return "vi";
   // A fully-qualified `eno.vn.` is the same site (review): without the strip its pinned path would key
   // by the visitor, the origin would answer `en`, and storable() would refuse every such response.
-  if (PINNED_HOSTS.includes(url.hostname.replace(/\.$/, "")) && PINNED_EN_PATHS.includes(url.pathname)) return "en";
+  if (PINNED_HOSTS.includes(url.hostname.replace(/\.$/, ""))) {
+    if (PINNED_EN_PATHS.includes(url.pathname)) return "en";
+    for (const [re, lang] of PINNED_SECTIONS) if (re.test(url.pathname)) return lang;
+  }
   return variantFor(request);
 }
 

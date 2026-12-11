@@ -417,6 +417,76 @@ describe('edge Worker — the /vi pilot (V4)', () => {
     }
   })
 
+  /**
+   * ⛔ THE ADDRESS-PINNED SECTIONS (2026-12-11, PINNED_SECTIONS). The origin renders `/guides…` and `/price…` English and
+   * `/huong-dan…` and `/gia…` Vietnamese for everyone; the key must follow, or the other language's visitors (Googlebot
+   * among them: no Accept-Language → `en`) are refused by storable() and never served from the edge.
+   */
+  const SECTION_PATHS = [
+    ['/guides', 'en'], ['/guides/cpo-iphone-meaning', 'en'], ['/price', 'en'], ['/price/apple-iphone-16', 'en'],
+    ['/huong-dan', 'vi'], ['/huong-dan/iphone-cpo-la-gi', 'vi'], ['/gia', 'vi'], ['/gia/apple-iphone-16-pro-max', 'vi'],
+  ] as const
+
+  it('⛔ drift: the address-pinned sections key exactly what the app\'s pinnedRoute renders, for EVERY cookie × Accept-Language, apex and www — and are stored', async () => {
+    const { pinnedVariant } = await import('@/lib/lang-pinned')
+    const w = await workerWith(PILOT)
+    await pilotOrigin()
+    for (const host of ['https://eno.vn', 'https://www.eno.vn', 'https://eno.vn.']) {
+      for (const [path, want] of SECTION_PATHS) {
+        expect(pinnedVariant(path), `the app pins ${path}`).toBe(want)
+        for (const headers of combos) {
+          h.matched = []; h.store.clear()
+          const r = await callOn(w, `${host}${path}`, headers)
+          expect(keyVariant(), `${host}${path} ${JSON.stringify(headers)}`).toBe(want)
+          expect(r.headers.get('content-language'), `${host}${path} ${JSON.stringify(headers)}`).toBe(want)
+          expect(r.headers.get('x-eno-cache'), `${host}${path} ${JSON.stringify(headers)}`).toBe('MISS')
+          expect(h.store.size, `${host}${path} ${JSON.stringify(headers)}`).toBe(1)
+        }
+      }
+    }
+  })
+
+  it('a crawler with no Accept-Language HITs the /huong-dan and /gia entry a Vietnamese reader stored (measured DYNAMIC 2026-12-11)', async () => {
+    const w = await workerWith(PILOT)
+    await pilotOrigin()
+    for (const path of ['/huong-dan/iphone-cpo-la-gi', '/gia/apple-iphone-16-pro-max']) {
+      h.store.clear(); h.origin = []
+      await callOn(w, `https://eno.vn${path}`, { 'accept-language': 'vi-VN,vi;q=0.9', cookie: 'lang=vi' })
+      const bot = await callOn(w, `https://eno.vn${path}`, { 'user-agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' })
+      expect(bot.headers.get('x-eno-cache'), path).toBe('HIT')
+      expect(bot.headers.get('content-language'), path).toBe('vi')
+      expect(h.origin, path).toHaveLength(1)
+    }
+  })
+
+  it('a path that only LOOKS like a pinned section keeps negotiating — deeper, capitalised, a hyphenated sibling — and the app agrees it is not pinned', async () => {
+    const { pinnedVariant } = await import('@/lib/lang-pinned')
+    const w = await workerWith(PILOT)
+    await pilotOrigin()
+    for (const path of ['/guides/a/b', '/price/apple/iphone', '/gia/a/b', '/huong-dan/A', '/gia-re', '/huong-dan-x', '/price-list', '/guides/a--b']) {
+      expect(pinnedVariant(path), `the app does not pin ${path}`).toBeNull()
+      for (const headers of combos) {
+        h.matched = []
+        await callOn(w, `https://eno.vn${path}`, headers)
+        const expected = langVariantFor(new RequestCookies(new Headers(headers)).get(LANG_COOKIE)?.value, headers['accept-language'] ?? null)
+        expect(keyVariant(), `${path} ${JSON.stringify(headers)}`).toBe(expected)
+      }
+    }
+  })
+
+  it('⛔ a storefront or forum host never reaches the sections\' pin — it is not a content path there, so it is never keyed', async () => {
+    const w = await workerWith(PILOT)
+    await pilotOrigin()
+    for (const host of ['https://apple.eno.vn', 'https://www.eno.forum', 'https://eno.vn.evil.example']) {
+      for (const [path] of SECTION_PATHS) {
+        h.matched = []; h.store.clear()
+        await callOn(w, `${host}${path}`, { 'accept-language': 'en-US' })
+        expect(h.matched, `${host}${path}`).toEqual([])
+        expect(h.store.size, `${host}${path}`).toBe(0)
+      }
+    }
+  })
+
   it('pilot on: a path that only LOOKS like the pilot\'s is never keyed at all — /vietnam-evisa, /video, a capital /C/ (speed plan item 10)', async () => {
     // These were never routed (`/vi*` is the forbidden pattern; route paths are case-sensitive). Under the catch-all they
     // reach the Worker, and cacheablePath hands them straight to the origin: never keyed, so never pinned either way.
@@ -575,7 +645,9 @@ describe('edge Worker — the catch-all route (speed plan item 10)', () => {
 
   it('the content pages go through the cache on eno.vn only (owner, 2026-11-19) — guides, schools, about; never the evisa desk, a vi- prefix or a deeper hyphen path', async () => {
     for (const path of ['/guides', '/huong-dan', '/schools', '/schools/awards/2026', '/about', '/partners', '/trust', '/help/x',
-      '/moving-to-vietnam', '/mua-iphone-o-dau-uy-tin', '/teach-in-vietnam', '/moving-to-vietnam?fbclid=x']) {
+      '/moving-to-vietnam', '/mua-iphone-o-dau-uy-tin', '/teach-in-vietnam', '/moving-to-vietnam?fbclid=x',
+      // the model price pages and hubs (owner, 2026-12-11)
+      '/gia', '/gia/apple-iphone-16', '/price', '/price/apple-iphone-16']) {
       expect(await throughCache(path), path).toBe(true)
     }
     for (const path of ['/vietnam-evisa', '/vi-en', '/listings/abc', '/dashboard', '/teachers/join', '/a-b/c', '/aboutx']) {
