@@ -242,8 +242,8 @@ const CONTENT: ArticleContent = {
               nhưng giúp khâu kiểm tra trôi nhanh hơn nhiều.
             </li>
             <li>
-              <strong>Chỉ mang bản photo hóa đơn.</strong> Bắt buộc bản gốc, để riêng trong hành lý
-              xách tay cùng với máy.
+              <strong>Thiếu bản in hóa đơn.</strong> Giữ bản in cửa hàng đưa cho bạn, để riêng
+              trong hành lý xách tay cùng với máy.
             </li>
           </Ul>
           <P>

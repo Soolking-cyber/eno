@@ -34,8 +34,8 @@ export function IphonePriceList({ lang, prices, cite }: { lang: 'en' | 'vi'; pri
       </ul>
       <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">
         {vi
-          ? 'Nửa giữa của các mức giá rao trong tin đang đăng, gồm máy mới và đã qua sử dụng, mọi dung lượng; cập nhật khoảng mỗi giờ. Đây là giá người bán đưa ra, không phải giá đã bán. '
-          : 'The middle half of asking prices in live listings, new and used, every storage size; updated about every hour. These are what sellers ask, not what phones sold for. '}
+          ? 'Nửa giữa của các mức giá rao trong tin đang đăng, gồm máy mới và đã qua sử dụng, mọi dung lượng; cập nhật mỗi một đến hai giờ. Đây là giá người bán đưa ra, không phải giá đã bán. '
+          : 'The middle half of asking prices in live listings, new and used, every storage size; updated every hour or two. These are what sellers ask, not what phones sold for. '}
         <HereLink href={IPHONE_PRICES_CSV}>{vi ? 'Tải CSV' : 'Download CSV'}</HereLink>
         {' · '}
         <HereLink href={citeHref}>{vi ? 'Cách trích dẫn' : 'How to cite'}</HereLink>

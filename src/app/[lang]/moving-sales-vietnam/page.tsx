@@ -62,7 +62,7 @@ const CONTENT: SeoContent = {
   eyebrow: 'Secondhand · Ho Chi Minh City',
   h1: 'Moving Sales & Secondhand Furniture in Vietnam',
   // 2026-12-11 (owner "2 ok"): answer-first — what is here and what it costs, then who lists it, then the seller's half of the search.
-  intro: `Used sofas, wardrobes, dining sets, air conditioners and washing machines in Ho Chi Minh City, at a median asking price of ${MEDIAN} in a 300-listing sample from September 2026. Most of this stock is listed by secondhand shops rather than by people moving out, and a shop’s listing links to the item on the shop’s own website, where you check stock, delivery and payment. Moving out yourself? Posting your own items here is free.`,
+  intro: `Used sofas, wardrobes, dining sets, air conditioners and washing machines in Ho Chi Minh City, at a median asking price of ${MEDIAN} in a 300-listing sample taken on 23 September 2026. Most of this stock is listed by secondhand shops rather than by people moving out, and a shop’s listing links to the item on the shop’s own website, where you check stock, delivery and payment. Moving out yourself? Posting your own items here is free.`,
   /**
    * ⛔ `furniture-appliances` NARROWED TO USED, NOT `moving-sale`. This page pointed at the
    * `moving-sale` category, which has **zero** live listings, while 3,201 used furniture and

@@ -229,7 +229,9 @@ export default async function BuyingAUsedIPhoneVietnamPage() {
   const prices = await loadIphonePrices().catch(() => null)
   if (!prices?.rows.length) return <SeoArticle content={CONTENT} />
   const day = new Date(prices.computedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' })
-  const citation = `${SITE_NAME} (${prices.computedAt.slice(0, 4)}). ${IPHONE_PRICES_NAME}, ${day}. ${URL_} ${LICENCE_TEXT}`
+  // The year from the same Saigon date as the day, so a snapshot computed after 17:00 UTC on 31 December names one year.
+  const year = day.slice(-4)
+  const citation = `${SITE_NAME} (${year}). ${IPHONE_PRICES_NAME}, ${day}. ${URL_} ${LICENCE_TEXT}`
   const htmlSnippet = `${IPHONE_PRICES_NAME}, ${day} (<a href="${URL_}">${SITE_NAME}</a>, ${LICENCE_HTML})`
   return (
     <SeoArticle

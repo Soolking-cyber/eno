@@ -22,7 +22,11 @@ import { titleWithSite } from '@/lib/meta-description'
  * ⚠️ FIGURES ARE HEDGED WHERE THEY ARE HEDGY. The 85/15 split and the 2,000,000 ₫ floor are
  * regulatory and stated flat (re-checked 2026-12-11: Decree 181/2025 Appendix IV; the procedure is Circular 84/2026/TT-BTC since
  * 1 July 2026, electronic, customs at least 30 minutes before departure). ⚠️ THE RATE ON A PHONE IS 8% UNTIL 31 DECEMBER 2026
- * (Decree 174/2025/NĐ-CP's cut covers phones and tablets), 10% after unless extended: re-check this page in January 2027; the airport list, counter opening hours and customs practice vary and
+ * (Decree 174/2025/NĐ-CP's cut covers phones and tablets), 10% after unless extended: re-check this page in January 2027.
+ * ⚠️ REVIEWERS FLAG THE 8% AS WRONG (twice on 2026-12-11) from the older decrees (72/2024, 180/2024), whose cut EXCLUDED IT goods,
+ * phones among them. Decree 174/2025 dropped that exclusion list: LuatVietnam "Điện thoại di động, máy tính bảng... được giảm thuế
+ * GTGT từ 01/7/2025" (luatvietnam.vn/tin-van-ban-moi/dien-thoai-di-dong-may-tinh-bang-duoc-giam-thue-gtgt-tu-01-7-2025-186-102801-article.html)
+ * and Thư Viện Pháp Luật agree. Measure against the decree, not against memory; the airport list, counter opening hours and customs practice vary and
  * are described as varying. No handset price appears here — /iphone-18-vietnam carries live figures
  * read from real listings, and a number typed into prose is stale the week after it ships.
  *
@@ -92,7 +96,7 @@ const CONTENT: ArticleContent = {
             is not registered in the refund programme cannot produce one, however willing the staff
             are. Since 1 July 2026 (Circular 84/2026/TT-BTC, which replaced the 2014 and 2019
             circulars) the shop issues it as an e-invoice and sends it to the customs refund system;
-            the copy it prints for you from that system is the one you show at the airport.
+            the invoice it prints for you from that system is the one you show at the airport.
           </P>
           <P>
             So take the physical passport to the shop. Not a photo of it, not a residence card, not a
@@ -119,7 +123,7 @@ const CONTENT: ArticleContent = {
             <li>The purchase date. It must fall within 60 days of the day you depart.</li>
             <li>The model and the IMEI or serial, matching the handset and the box.</li>
             <li>The shop&rsquo;s name and tax code.</li>
-            <li>That you are holding the copy the shop printed for you. Do not count on a photo of it at the airport.</li>
+            <li>That you are holding the invoice the shop printed for you, not a photocopy. Do not count on a photo of it at the airport.</li>
           </Ul>
         </>
       ),
@@ -144,7 +148,7 @@ const CONTENT: ArticleContent = {
             <li>
               Find the customs VAT refund desk: at the big airports it has been in the check-in hall,
               before the airline counters, so follow the signs. Present the
-              original invoice, your passport, your boarding document or booking, and the phone
+              printed invoice the shop gave you, your passport, your boarding document or booking, and the phone
               itself. Keep it in the box if you still have the box.
             </li>
             <li>
@@ -237,8 +241,8 @@ const CONTENT: ArticleContent = {
               scheme.
             </li>
             <li>
-              <strong>You have no printed copy of the invoice.</strong> Keep the copy the shop prints
-              for you flat, dry and out of the bag that gets checked.
+              <strong>You do not have the printed invoice with you.</strong> Keep the invoice the shop
+              prints for you flat, dry and out of the bag that gets checked.
             </li>
             <li>
               <strong>You bought second-hand from a private seller.</strong> There is no VAT invoice
@@ -279,7 +283,7 @@ const CONTENT: ArticleContent = {
     },
     {
       q: 'Can I put the phone in my checked luggage and still claim?',
-      a: 'No, and this is the most common reason claims fail. Customs must be able to inspect the goods, and nobody can once the bag is checked. Keep the handset, the box and the original invoice in your cabin bag.',
+      a: 'No, and this is the most common reason claims fail. Customs must be able to inspect the goods, and nobody can once the bag is checked. Keep the handset, the box and the shop’s printed invoice in your cabin bag.',
     },
     {
       q: 'Which shops in Vietnam issue VAT refund invoices for foreigners?',
