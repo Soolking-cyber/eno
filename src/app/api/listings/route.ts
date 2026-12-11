@@ -99,6 +99,9 @@ export async function GET(req: NextRequest) {
       if (droppable.filter(Boolean).length >= 2) {
         const counts = await Promise.all(words.map((w, i) => (droppable[i] ? countForQuery(searchParams, words.filter((_, j) => !droppable[j] || j === i).join(' ')) : Promise.resolve(0))))
         for (const shorter of wordDropCandidates(words, droppable, counts)) {
+          // ⛔ Nor a shorter query that NOW names a district ("sofa binh xyzw thanh" → "sofa binh thanh", opus commit gate): the guard
+          // above read only the words as typed, and this line must never serve a district scope nobody asked for.
+          if (inferDistrictFromQuery(shorter)) continue
           const p = new URLSearchParams(searchParams)
           p.set('q', shorter)
           const retry = await buildFeedPayload(p, { noAi, ads: true })

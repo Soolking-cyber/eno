@@ -114,6 +114,14 @@ describe('GET /api/listings — a search still at zero is answered for fewer of 
     expect(h.asked).toEqual([])
   })
 
+  it('never serves a shorter query that now names a district ("sofa binh xyzw thanh" → never "sofa binh thanh")', async () => {
+    h.alone = { 'sofa': 9, 'binh': 30, 'thanh': 30 }
+    h.totals['sofa binh thanh'] = 5
+    const body = await get(`q=${encodeURIComponent('sofa binh xyzw thanh')}&spell=1&facets=0`)
+    expect(body.correctedQuery).toBeNull()
+    expect(body.total).toBe(0)
+  })
+
   it('a failed count keeps the zero rather than a 500', async () => {
     h.alone = new Proxy({}, { get: () => { throw new Error('db down') } }) as Record<string, number>
     const body = await get(`q=${encodeURIComponent('womens clothes')}&spell=1&facets=0`)
