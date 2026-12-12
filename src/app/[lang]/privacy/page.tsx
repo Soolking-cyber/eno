@@ -136,9 +136,9 @@ const RECIPIENTS: Table = {
       // proxied DNS: infra/vn-node/aop-runbook.md:15-18 (every eno.vn / eno.forum / sb.eno.vn record proxied,
       // ssl mode `full`: Cloudflare terminates TLS, so it processes the WHOLE request and response — form
       // posts, chat, uploads — not just headers) · Turnstile: src/components/marketplace/turnstile.tsx,
-      // src/lib/turnstile-verify.ts. ⚠️ Support-mailbox routing is NOT claimed here: support@eno.vn is a
-      // Cloudflare Email Routing redirect (src/lib/email-alias.ts:3-4) but the mailbox it lands in, and
-      // eno.forum's own routing, are not recorded in the repo — add the row when they are.
+      // src/lib/turnstile-verify.ts. ⚠️ Support-mailbox routing is NOT claimed here: support@eno.vn reaches
+      // the eno.vn mail server through Cloudflare Email Routing and an inbound Worker (src/lib/email-alias.ts
+      // header); that support-mail path has no row of its own here yet — add one when the owner decides it needs it.
       { en: 'Cloudflare', vi: 'Cloudflare' },
       { en: 'Global network, outside Vietnam', vi: 'Mạng toàn cầu, ngoài Việt Nam' },
       { en: 'Everything sent between your device and this site passes through Cloudflare’s network, encrypted in transit; Cloudflare processes it — including your IP address, browser details and the pages you request — to deliver it and to block attacks. The result of the sign-in check (Turnstile).', vi: 'Mọi dữ liệu truyền giữa thiết bị của bạn và website này đều đi qua mạng lưới của Cloudflare, được mã hóa trên đường truyền; Cloudflare xử lý dữ liệu đó — bao gồm địa chỉ IP, thông tin trình duyệt và các trang bạn yêu cầu — để truyền tải và chặn tấn công. Kết quả bước kiểm tra khi đăng nhập (Turnstile).' },

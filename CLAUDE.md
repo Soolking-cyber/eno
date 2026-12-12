@@ -239,8 +239,11 @@ The two apps **share one database**, which means a eno.vn user's thread can alre
 visa cards written by eno.forum. Degrade, never crash.
 
 - The visa admin account is `support@eno.forum` — it owns the visa storefront and answers its threads (the deployed
-  `src/lib/visa-shop.ts` `VISA_SHOP_OWNER_EMAIL`; the dormant forum copy agrees). `support@eno.vn` is only a mail
-  redirect into it: no Profile row exists for it.
+  `src/lib/visa-shop.ts` `VISA_SHOP_OWNER_EMAIL`; the dormant forum copy agrees). `support@eno.vn` is NOT an alias of
+  it: since 2026-10-05 it is its own mailbox on the eno.vn mail server, and since 2026-11-30 its own account (it owns
+  the eno Trading store). ⛔ Never restore the 'support@eno.vn' → 'support@eno.forum' line in `src/lib/email-alias.ts`
+  (emptied 2026-12-12): with it, a sign-in code typed for support@eno.vn was minted for the eno.forum account and mailed
+  to the eno.forum mailbox, so the eno Trading account could not sign in by email.
 - ⛔ **The Browserbase hosted-prefill operator flow exists ONLY in the forum tree**
   (`apps/forum/src/lib/visa/hosted-prefill.ts`, `api/visa/admin/applications/[id]/prefill-session`,
   `api/visa/prefill/[token]` — file confirmed present). eno.vn has no Browserbase code at all, so

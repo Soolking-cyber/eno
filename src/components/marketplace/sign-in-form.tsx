@@ -1161,7 +1161,7 @@ export function SignInForm({ className, onMethod, gate = 'page', resume = null, 
   // does NOT create a user. Rate limiting is GoTrue's own.
   //
   // ⚠️ Verify against the CANONICAL address. The send route mints for canonicalEmail(),
-  // so a visitor who typed an alias (support@eno.vn → support@eno.forum) holds a token
+  // so a visitor who typed an alias (src/lib/email-alias.ts; none since 2026-12-12) holds a token
   // issued to a different string; verifying the typed one fails every time.
   const verifyEmailCode = async (c = code) => {
     setLoading(true); setError(null)
