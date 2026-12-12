@@ -43,7 +43,9 @@ sampling, session definitions) stay visible and are not forced to match.
   "first valid public listing" from the row's state when it is read (`loadCohortInput`), so a held row yields no credit until it is public,
   and then credits the session that created it (inside the 24 h action window). Held-then-rejected rows never count. This is the
   credit-on-approval option, not an exclusion: no approval time is stored, so the session claim is taken at creation instead.
-- **Withdrawal is complete for a signed-in person.** The revoke is sent with or without a tab-session id; the server deletes the tab's
+- **Withdrawal is complete for a signed-in person.** With the collection on, the revoke is sent with or without a tab-session id (in a
+  build with the collection off, only by a tab that still holds an id: a consent answer must not post to a tracking endpoint that never
+  recorded anything); the server deletes the tab's
   session (when an id is sent) and every session tied to the signed-in profile (`purgeProfileSessions`). A session with no recorded action
   has no link to a person or browser: the tab id lives only in that tab's sessionStorage and no cookie, IP, user agent or device id is
   stored, so such a session cannot be found from another tab and is removed only by the tab's own revoke or by the 28-week retention.
@@ -54,6 +56,32 @@ windows could be differenced to isolate one small cell). Additive minor change: 
 each with its own `week` and `mergedCells`) and `withheldWeeks` (weeks whose small cells cannot be combined safely). The v1.0 window-wide
 `other` stays in the shape and is always `null`. A reader that knows only 1.0 keeps working and shows no small-cell line.
 
-## Release controls (both default OFF; set at build time)
+## Release controls (all default OFF; names only, no values)
+Build-time (the value is compiled into the bundle, so set it where the build reads its env and rebuild; never only on a running container):
 - `NEXT_PUBLIC_SELLER_PRICE_HANDOFF=1`: the "price it and post" panel on the used-item asking-price tool, and the /post hand-off read and notice.
-- `NEXT_PUBLIC_RENT_CHECK_JOURNEY=1`: on /hcmc-rent-check the budget field, journey panel, saved requirement, stock probe and state URLs (noindex on a state).
+- `NEXT_PUBLIC_RENT_CHECK_JOURNEY=1`: on /hcmc-rent-check the budget field, journey panel, saved requirement, stock probe and state URLs (noindex on a state);
+  on /hcmc-rent-index the "Check a rent" link in a district row (off, the rent check reads no state, so no page links to one).
+- `NEXT_PUBLIC_OUTCOME_SESSIONS=1`: the browser side of the outcome session beacon. Off, no browser sends `/api/track/outcome`; a withdrawal is then
+  sent only by a tab that still holds an id recorded while it was on (see "Switching the collection off" below).
+
+Read by the server when the app starts:
+- `OUTCOME_SESSIONS=1`: the consent-gated session record is written (after `scripts/outcome-sessions-ddl.mjs`). A withdrawal is honoured with it off.
+- `RENTAL_JOURNEY_EVENTS=1`: the rental-journey events are written (after `scripts/rental-journey-ddl.mjs`; needs the outcome session record).
+- `REACH_OUTCOMES_EXPORT=1` with `REACH_OUTCOMES_TOKEN` (32+ characters): `/api/reach/outcomes` and `/api/reach/rental-journey` answer; otherwise 404.
+  `REACH_OUTCOMES_MIN_CELL` sets the smallest cell that is published.
+- `REACH_LISTING_CHANNELS_EXPORT=1` (same token): `/api/reach/listing-channels` answers; otherwise 404.
+- `RENT_REFERENCE_ASSET=1`: the dated comparison on /hcmc-rent-index, once a person has approved a revision (after `scripts/rent-reference-ddl.mjs`).
+  `RENT_REFERENCE_STALE_DAYS` (default 45) sets when the stale warning shows.
+
+The three DDL scripts are additive and idempotent, are not Prisma migrations and are not run by the deploy: run each one before its own flag, in the
+order outcome sessions, rental journey, rent reference. Expired outcome sessions (28 weeks) are purged by the daily retention cron.
+
+### Switching the collection off
+- **Server flag only (`OUTCOME_SESSIONS` off, a restart):** every write stops; browsers built with the flag keep sending withdrawals and the
+  server keeps honouring them. This is the way to pause.
+- **Browser flag off as well** (a rebuild without it, or an IMAGE ROLLBACK to a build made without it, since each image carries the value it
+  was built with): those requests stop too. A signed-in person's withdrawal in a new tab then no longer reaches the server. ⛔ So this step
+  is never done alone: in the same change, decide what happens to the sessions already recorded, and do it. Either delete them at once
+  with `DELETE FROM outcome_session` (it cascades to the actions and the rental-journey events), which is the default when the collection
+  is not coming back within days, or record that they are left to the 28-week purge (the daily retention cron runs with the flags off).
+  The decision is the owner's.

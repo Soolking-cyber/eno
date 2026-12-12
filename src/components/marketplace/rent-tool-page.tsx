@@ -51,10 +51,13 @@ export function toolPageMetadata(path: string, lang: string, meta: { title: Copy
   // `robots`: a calculator STATE (rental-journey.ts rentCheckRobots) is noindex, follow with the canonical still on the bare tool.
   const metadata: Metadata = { title, description, alternates: { canonical: path }, ...(robots ? { robots } : {}) }
   const twin = langAlternatesFor(path, lang, metadata.robots)
+  // ⛔ A STATE'S CANONICAL IS THE BARE TOOL IN ITS OWN LANGUAGE. `langAlternatesFor` answers null for a noindex page (no hreflang set for
+  // it, rightly), which left a Vietnamese state pointing at the ENGLISH tool. Only the canonical is taken here, never the language set.
+  const stateCanonical = !twin && robots ? langAlternatesFor(path, lang, undefined)?.canonical : undefined
   return {
     ...metadata,
-    ...(twin ? { alternates: twin } : {}),
-    ...pageShare({ title, description, url: twin?.canonical ?? path }),
+    ...(twin ? { alternates: twin } : stateCanonical ? { alternates: { canonical: stateCanonical } } : {}),
+    ...pageShare({ title, description, url: twin?.canonical ?? stateCanonical ?? path }),
   }
 }
 

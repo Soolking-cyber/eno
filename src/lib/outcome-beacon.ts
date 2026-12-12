@@ -6,7 +6,7 @@ import { analyticsExcluded } from './analytics-exclude'
 import { logError } from './log'
 
 const KEY = 'eno_osid'
-/** Build-time switch (twin of the server's OUTCOME_SESSIONS): off = no request and no sessionStorage write from this module (a revoke is still sent if an id exists). */
+/** Build-time switch (twin of the server's OUTCOME_SESSIONS): off = no request and no sessionStorage write from this module (a revoke is sent only by a tab that still holds an id). */
 const on = () => process.env.NEXT_PUBLIC_OUTCOME_SESSIONS === '1'
 
 function randomId(): string {
@@ -52,14 +52,17 @@ export function beaconAction(kind: 'listing' | 'contact', listingId: string | un
 }
 
 /**
- * Consent withdrawn: delete this tab-session on the server and forget it here.
- * ⛔ ALWAYS SENT, with or without a tab id: a signed-in person's account-level purge (every session tied to their profile, from any tab or
- * earlier visit) must not depend on THIS tab holding an id. The server purges by profile when it has one; for a signed-out caller with no id
- * it does nothing (a tab-session has no other link to a browser: no cookie, no fingerprint, no IP is stored).
+ * Consent withdrawn (or declined): delete this tab-session on the server and forget it here.
+ * ⛔ WITH THE COLLECTION ON it is always sent, with or without a tab id: a signed-in person's account-level purge (every session tied to
+ * their profile, from any tab or earlier visit) must not depend on THIS tab holding an id. The server purges by profile when it has one;
+ * for a signed-out caller with no id it does nothing (a tab-session has no other link to a browser: no cookie, no fingerprint, no IP).
+ * ⛔ WITH THE COLLECTION OFF (the default build) nothing is sent unless this tab still holds an id recorded while it was on: this runs on
+ * EVERY consent answer, so otherwise each "Decline" on the cookie card would post to a tracking endpoint that never recorded anything.
  */
 export function beaconRevoke(): void {
   if (typeof window === 'undefined') return
   const id = sid()
+  if (!id && !on()) return
   send(id ? { op: 'revoke', sid: id } : { op: 'revoke' })
   try { sessionStorage.removeItem(KEY) } catch { /* ignore */ }
 }

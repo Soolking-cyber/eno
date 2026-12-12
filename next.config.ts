@@ -407,7 +407,17 @@ const nextConfig: NextConfig = {
   pageExtensions: PAGE_EXTENSIONS,
   // The `.md` twins' allowlist, inlined at build for the route's own check (src/app/md/twin/route.ts): a direct
   // /md/twin?p=<handle> request must be refused as surely as the rewrite never sends one (commit gate, opus).
-  env: { ENO_TWIN_ROOTS: twinRoots(appRootSegments(PAGE_EXTENSIONS)).join(",") },
+  // ⛔ THE THREE GROWTH RELEASE CONTROLS ARE PINNED HERE, FOR THE SERVER TOO. Next inlines a NEXT_PUBLIC_ variable only when it is SET at
+  // build; unset, server code (and the server render of a client component) reads the RUNNING container's env while the browser bundle
+  // reads nothing. A flag present only at runtime (added to the env file and picked up by a restart, or an image rollback run under the
+  // current env file) would then render the server half of a feature on and its browser half off. Defined here as '1' or '', every bundle
+  // carries the value it was BUILT with: switching one on or off is a rebuild, and an image rollback rolls the feature back with it.
+  env: {
+    ENO_TWIN_ROOTS: twinRoots(appRootSegments(PAGE_EXTENSIONS)).join(","),
+    NEXT_PUBLIC_RENT_CHECK_JOURNEY: process.env.NEXT_PUBLIC_RENT_CHECK_JOURNEY === '1' ? '1' : '',
+    NEXT_PUBLIC_SELLER_PRICE_HANDOFF: process.env.NEXT_PUBLIC_SELLER_PRICE_HANDOFF === '1' ? '1' : '',
+    NEXT_PUBLIC_OUTCOME_SESSIONS: process.env.NEXT_PUBLIC_OUTCOME_SESSIONS === '1' ? '1' : '',
+  },
   /**
    * ⚠️ OPT-IN BUILD-DIRECTORY ISOLATION, SO TWO SERVERS CAN SHARE ONE CHECKOUT.
    *

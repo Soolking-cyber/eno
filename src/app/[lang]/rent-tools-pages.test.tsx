@@ -153,6 +153,21 @@ describe('every rent tool page, in both languages', () => {
     expect((m.openGraph as { url?: string }).url).toBe(lang === 'vi' ? `/vi/${slug}` : `/${slug}`)
   })
 
+  it.each(['en', 'vi'] as const)('%s: a rent-check STATE is noindex, with the bare tool of ITS OWN language as canonical and no hreflang set', async (lang) => {
+    // `langAlternatesFor` answers null for a noindex page, which used to leave a Vietnamese state pointing at the ENGLISH tool.
+    const { rentToolMetadata } = await import('@/components/marketplace/rent-tool-page')
+    const { rentCheckRobots } = await import('@/lib/rental-journey')
+    const meta = { title: { en: 'Check a rent', vi: 'Kiểm tra giá thuê' }, description: { en: 'd', vi: 'd' } }
+    const own = lang === 'vi' ? '/vi/hcmc-rent-check' : '/hcmc-rent-check'
+    const state = rentToolMetadata('hcmc-rent-check', lang, meta, rentCheckRobots(new URLSearchParams('district=d1&priceMax=12000000')))
+    expect(state.robots).toEqual({ index: false, follow: true })
+    expect(state.alternates).toEqual({ canonical: own }) // the canonical only: a noindex page carries no language set
+    expect((state.openGraph as { url?: string }).url).toBe(own)
+    const bare = rentToolMetadata('hcmc-rent-check', lang, meta, rentCheckRobots(new URLSearchParams('')))
+    expect(bare.robots).toBeUndefined()
+    expect(bare.alternates?.canonical).toBe(own)
+  })
+
   it.each(RENT_TOOL_SLUGS)('%s: the Vietnamese render is Vietnamese — none of the English FAQ is left in it', async (slug) => {
     const en = await render(slug, 'en')
     const vi = await render(slug, 'vi')

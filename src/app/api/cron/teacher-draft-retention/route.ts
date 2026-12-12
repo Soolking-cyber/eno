@@ -17,7 +17,7 @@ export const GET = route({ auth: 'cron' }, async () => {
   // "Zalo for urgent cover" retention (2026-10-28 — zalo.ts sweepZalo): connection codes and a deleted profile's counts
   // after their day, and any number whose cover is switched off. The same daily run (already enabled on the box) — and
   // ⛔ INDEPENDENT of the draft purge (review round 4): one failing never skips the other; a failure still answers 500.
-  // Outcome sessions (pseudonymous, 28-week retention): inert unless OUTCOME_SESSIONS=1, no-op without the tables, independent of the others.
+  // Outcome sessions (pseudonymous, 28-week retention): runs whether or not capture is on (rows must not outlive 28 weeks after a switch-off), no-op without the tables, independent of the others.
   const [drafts, zalo, outcome] = await Promise.allSettled([purgeStaleTeacherDrafts(), sweepZalo(), purgeExpiredOutcomeSessions(prismaSql)])
   if (drafts.status === 'rejected') throw drafts.reason
   if (zalo.status === 'rejected') throw zalo.reason
