@@ -10,7 +10,7 @@
     "Tin đăng ghi xe dưới 3 năm tuổi và được giao tận nhà trong khoảng 20 phút. Bạn ký hợp đồng thuê, và cửa hàng có thể xuất hóa đơn cho công ty.",
     "Không có thông tin công bố về tiền đặt cọc, danh sách giấy tờ, giới hạn số km hay điều khoản bảo hiểm. Hãy hỏi cả bốn điều này qua chat tại [cửa hàng eno.vn của Quê Hương Group](/quehuong) trước khi thanh toán bất kỳ khoản nào.",
     "Để tự lái, bạn cần bằng lái xe Việt Nam, hoặc giấy phép lái xe quốc tế theo Công ước 1968 mang theo cùng bằng lái nước ngoài. Giấy phép cấp theo Công ước 1949 (Mỹ, Canada, Úc) không có giá trị tại Việt Nam.",
-    "Ford Transit 16 chỗ có hộp số sàn và cần bằng hạng D1 trở lên. Bằng lái xe hạng B cho phép lái xe tối đa 8 chỗ ngồi."
+    "Ford Transit 16 chỗ có hộp số sàn và cần giấy phép lái xe hạng D1 trở lên. Giấy phép lái xe ô tô hạng B áp dụng cho xe có tối đa 8 chỗ, không tính người lái."
   ],
   "sections": [
     {
@@ -39,7 +39,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Giá thuê xe tự lái theo ngày của Quê Hương Group dao động từ {{vnd:700000}} đến {{vnd:1800000}}, theo tin đăng trên [eno.vn](/quehuong), tính đến ngày 11 tháng 12 năm 2026. Tin đăng cho biết cửa hàng công bố các giá này vào ngày 17 tháng 11 năm 2026, và mỗi giá được hiển thị là giá cố định. Sedan có giá thấp nhất. Kia Carnival 8 chỗ và Ford Transit 16 chỗ có giá cao nhất."
+          "text": "Giá thuê xe tự lái theo ngày của Quê Hương Group dao động từ {{vnd:700000}} đến {{vnd:1800000}}, theo danh sách trên [eno.vn](/quehuong), tính đến ngày 11 tháng 12 năm 2026. Danh sách cho biết cửa hàng đã đăng các mức giá này vào ngày 17 tháng 11 năm 2026, và mỗi mức giá được hiển thị là giá cố định. Các xe rẻ nhất là dòng sedan cỡ nhỏ: Toyota Vios {{vnd:700000}} và Hyundai Accent {{vnd:750000}}. Mazda 6 là mẫu sedan đắt nhất, với {{vnd:1300000}}. Kia Carnival 8 chỗ và Ford Transit 16 chỗ có giá cao nhất."
         },
         {
           "type": "table",
@@ -418,7 +418,7 @@
     "motorbike-licence-in-vietnam-for-foreigners",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-11",
+  "lastChecked": "2026-12-12",
   "images": {
     "hero": {
       "id": "d4a8ff77240cee9eed30c0bf86161971b03c08352b6aa481b62df82fad3e9310",

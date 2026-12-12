@@ -1,0 +1,576 @@
+{
+  "slug": "iphone-price-in-vietnam-vs-abroad",
+  "title": "iPhone price in Vietnam vs abroad: is it cheaper? (2026)",
+  "description": "Vietnam's iPhone prices against the US, Japan and Thailand, what the big chains knock off, VN/A or imported, and the 85% VAT refund when you fly out.",
+  "h1": "Is an iPhone cheaper in Vietnam? Apple, reseller and VN/A prices, and the VAT refund",
+  "eyebrow": "Phones and electronics",
+  "intro": "Usually not. On 12 December 2026, The Mac Index ranked Vietnam 34th of 36 countries for the price of a new iPhone 17 256GB, and only the UK and Turkey cost more. Vietnam is counted at Apple's full tax-included price, while Japan, Thailand and Singapore are shown after the tourist tax refund. The big Vietnamese chains take a little off Apple's price, and much more off the iPhone Air. Foreign passport holders get 85% of the VAT back when they take the phone out of Vietnam.",
+  "keyPoints": [
+    "According to [The Mac Index](https://themacindex.com/vn/products/iphone-17), as read on 12 December 2026, Vietnam ranks **34th of 36 countries** for the iPhone 17 256GB and 34th of 39 for the iPhone 18 Pro 256GB. Japan is the cheapest for the iPhone 17.",
+    "According to [The Mac Index](https://themacindex.com/vn/products/iphone-18-pro), as read on 12 December 2026, the US price of an iPhone 18 Pro 256GB is about 13% below Vietnam's, even with about 8% sales tax added.",
+    "According to [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-17), as of 12 December 2026, an iPhone 17 256GB costs {{vnd:28999000}} and an iPhone 18 Pro 256GB costs {{vnd:38999000}}, with all taxes included.",
+    "According to [Thế Giới Di Động](https://www.thegioididong.com/dtdd/iphone-air), the iPhone Air 256GB cost {{vnd:22990000}} in Ho Chi Minh City on 11 December 2026. That is about a third below Apple's price. The chains take far less off the iPhone 17 and iPhone 18 Pro.",
+    "**VN/A** is the model code for iPhones sold for the Vietnamese market. These phones are repaired under warranty at Apple-authorised service centres in Vietnam. Apple may limit warranty service on an imported phone to the country where it was first sold.",
+    "Foreign passport holders, overseas Vietnamese included, get back **85% of the VAT** they paid. The shop must issue a VAT refund invoice of at least {{vnd:2000000}}, dated no more than 60 days before you leave Vietnam."
+  ],
+  "sections": [
+    {
+      "id": "is-it-cheaper-to-buy-an-iphone-in-vietnam",
+      "title": "Is it cheaper to buy an iPhone in Vietnam than abroad?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "No. At Apple's own prices, Vietnam is one of the most expensive places to buy a new iPhone. [The Mac Index](https://themacindex.com/vn/products/iphone-17) is an independent site that compares Apple prices across countries. It converts each price into đồng, adds sales tax where it is charged at the till (as in the US) and takes off the tourist tax refund where visitors can claim one (as in Japan, Thailand and Singapore). Vietnam is counted at Apple Vietnam's full price, with no refund taken off."
+        },
+        {
+          "type": "p",
+          "text": "According to The Mac Index, as read on 12 December 2026, the iPhone 17 256GB in Vietnam ranks 34th of 36 countries. The site's page says its prices were last updated on 14 November 2026."
+        },
+        {
+          "type": "table",
+          "caption": "iPhone 17 256GB price ranking (1 = cheapest), according to The Mac Index as read on 12 December 2026",
+          "headers": [
+            "Country",
+            "Rank of 36",
+            "Compared with Vietnam",
+            "How the price is counted"
+          ],
+          "rows": [
+            [
+              "Japan",
+              "1",
+              "Cheaper",
+              "After the tourist tax refund"
+            ],
+            [
+              "Canada",
+              "2",
+              "Cheaper",
+              "Tax included"
+            ],
+            [
+              "Thailand",
+              "Top 10",
+              "Cheaper",
+              "After the tourist tax refund"
+            ],
+            [
+              "United States",
+              "Mid-table",
+              "Cheaper",
+              "With about 8% sales tax added"
+            ],
+            [
+              "Singapore",
+              "Mid-table",
+              "Cheaper",
+              "After the tourist GST refund"
+            ],
+            [
+              "Malaysia",
+              "Mid-table",
+              "Cheaper",
+              "Tax included"
+            ],
+            [
+              "Vietnam",
+              "34",
+              "Price at Apple Vietnam: {{vnd:28999000}}",
+              "Full Apple Vietnam price, all taxes included"
+            ],
+            [
+              "United Kingdom",
+              "35",
+              "More expensive",
+              "VAT included"
+            ],
+            [
+              "Turkey",
+              "36",
+              "More expensive",
+              "After refund adjustment"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The gap is wider on the newest Pro model. According to [The Mac Index](https://themacindex.com/vn/products/iphone-18-pro), as read on 12 December 2026, the iPhone 18 Pro 256GB in Vietnam costs {{vnd:38999000}} and ranks 34th of 39 countries. The US price, with about 8% sales tax added, works out at about 13% less. Japan is the cheapest country on that page. The Mac Index warns that the cheapest Japanese listing is a SoftBank carrier model, which may differ in features or compatibility."
+        },
+        {
+          "type": "h3",
+          "text": "How did Vietnam compare when the iPhone 18 Pro Max launched?"
+        },
+        {
+          "type": "p",
+          "text": "At launch, Vietnam was the sixth most expensive of seven markets. [GenK compared the iPhone 18 Pro Max 256GB on 14 September 2026](https://genk.vn/gia-iphone-18-pro-max-tai-viet-nam-dat-hay-re-so-voi-cac-thi-truong-khac-165260914074642048.chn), using prices from Apple's online stores converted at Vietcombank's rate on 11 September 2026. The US, Japan, Thailand, Hong Kong and Malaysia were all cheaper. Singapore was dearer by about {{vnd:230000}}, but Singapore's price includes GST, which eligible visitors can claim back."
+        },
+        {
+          "type": "table",
+          "caption": "iPhone 18 Pro Max 256GB list prices at launch, according to GenK on 14 September 2026",
+          "headers": [
+            "Market",
+            "List price",
+            "Compared with Vietnam"
+          ],
+          "rows": [
+            [
+              "United States",
+              "US$1,299 (before sales tax)",
+              "Cheaper"
+            ],
+            [
+              "Japan",
+              "¥239,800",
+              "Cheaper"
+            ],
+            [
+              "Thailand",
+              "52,900 baht",
+              "Cheaper"
+            ],
+            [
+              "Hong Kong",
+              "HK$11,499",
+              "Cheaper"
+            ],
+            [
+              "Malaysia",
+              "5,999 ringgit",
+              "Cheaper"
+            ],
+            [
+              "Vietnam",
+              "{{vnd:41999000}}",
+              "6th of 7"
+            ],
+            [
+              "Singapore",
+              "S$2,099 (GST included)",
+              "Slightly dearer"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What does Apple charge in the US?"
+        },
+        {
+          "type": "p",
+          "text": "On 12 December 2026, [Apple US](https://www.apple.com/shop/buy-iphone/iphone-17) listed the unlocked iPhone 17 256GB at US$929. On the same day, it listed the [iPhone 18 Pro 256GB](https://www.apple.com/shop/buy-iphone/iphone-18-pro) at US$1,199 and the iPhone 18 Pro Max 256GB at US$1,299. US prices do not include sales tax, which varies by state. Apple Vietnam's prices include all taxes. Add your state's sales tax to the US price before you compare."
+        }
+      ]
+    },
+    {
+      "id": "apple-vietnam-iphone-prices",
+      "title": "How much does an iPhone cost at Apple Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Apple Vietnam charges one national price that includes all taxes, and delivery is free on all orders. The table shows prices on Apple's Vietnamese online store, apple.com/vn, as read on 12 December 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Apple Store online Vietnam prices, all taxes included, read on apple.com/vn on 12 December 2026",
+          "headers": [
+            "Model",
+            "256GB",
+            "512GB",
+            "1TB",
+            "2TB"
+          ],
+          "rows": [
+            [
+              "iPhone 17",
+              "{{vnd:28999000}}",
+              "{{vnd:35499000}}",
+              "Not offered",
+              "Not offered"
+            ],
+            [
+              "iPhone Air",
+              "{{vnd:34999000}}",
+              "{{vnd:41499000}}",
+              "{{vnd:54499000}}",
+              "Not offered"
+            ],
+            [
+              "iPhone 18 Pro",
+              "{{vnd:38999000}}",
+              "{{vnd:45499000}}",
+              "{{vnd:58499000}}",
+              "{{vnd:77999000}}"
+            ],
+            [
+              "iPhone 18 Pro Max",
+              "{{vnd:41999000}}",
+              "{{vnd:48499000}}",
+              "{{vnd:61499000}}",
+              "{{vnd:80999000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Apple opened its [online store for Vietnam](https://www.apple.com/vn/newsroom/2023/05/apple-launches-apple-store-online-in-vietnam/) on 18 May 2023. Apple says its support team there is trained in Vietnamese. The store also runs Apple Trade In, where you hand in an old device and get credit towards a new one."
+        }
+      ]
+    },
+    {
+      "id": "reseller-iphone-prices-vietnam",
+      "title": "Do Vietnamese chains sell iPhones for less than Apple?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes, but only slightly on most models. The iPhone Air is the exception, at about a third below Apple's price. The table shows prices read on each chain's own page in December 2026."
+        },
+        {
+          "type": "table",
+          "caption": "256GB prices at Vietnamese chains compared with Apple Vietnam, read on each chain's page, 11–12 December 2026",
+          "headers": [
+            "Model",
+            "Apple Vietnam",
+            "Chain price",
+            "Below Apple"
+          ],
+          "rows": [
+            [
+              "iPhone 17",
+              "{{vnd:28999000}}",
+              "{{vnd:28490000}} ([FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-17))",
+              "About 2%"
+            ],
+            [
+              "iPhone 18 Pro",
+              "{{vnd:38999000}}",
+              "{{vnd:38690000}} ([FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-18-series), product card)",
+              "Under 1%"
+            ],
+            [
+              "iPhone Air",
+              "{{vnd:34999000}}",
+              "{{vnd:22990000}} ([Thế Giới Di Động](https://www.thegioididong.com/dtdd/iphone-air), Ho Chi Minh City price)",
+              "About a third"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chain prices move with each promotion. Thế Giới Di Động says its iPhone Air price applies after you pick the direct-discount offer. It also says the offer runs until 31 December and prices can differ between provinces. FPT Shop's iPhone 18 page showed a higher figure in its price table than on the product card, so check the price on the day. Even at these prices, an iPhone 17 or iPhone 18 Pro bought from a chain still costs more than the US price with tax, according to The Mac Index's figures above."
+        }
+      ]
+    },
+    {
+      "id": "vat-refund-iphone-vietnam",
+      "title": "Can I get the VAT back on an iPhone bought in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes, if you hold a foreign passport, leave Vietnam through a border gate that offers VAT refunds, and buy from a shop that can issue a refund invoice. You get back **85% of the VAT** you paid. The other 15% is the service fee kept by the bank that acts as refund agent. This is set by Decree 181/2025/ND-CP (Appendix IV) and Circular 84/2026/TT-BTC, according to [LuatVietnam's summary](https://english.luatvietnam.vn/legal-news/conditions-for-vat-refunds-for-foreigners-upon-departure-4729-110896-article.html)."
+        },
+        {
+          "type": "p",
+          "text": "According to [Vietnam Law Magazine](https://vietnamlawmagazine.vn/electronic-vat-refund-process-for-foreign-visitors-standardised-80117.html), the Ministry of Finance's Circular 84/2026/TT-BTC took effect on 1 July 2026. It replaced Circulars 72 of 2014 and 92 of 2019. Overseas Vietnamese with a foreign passport qualify. Vietnamese passport holders do not."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "You hold a valid foreign passport or an internationally recognised travel document, and you leave Vietnam with it.",
+            "The shop is a business authorised to sell refund-eligible goods. Many are not, so ask before you pay.",
+            "Invoices from the same shop on the same day add up to at least {{vnd:2000000}}. Any new iPhone clears this.",
+            "The phone is unused and in its original packaging.",
+            "The VAT invoice and refund declaration is dated no more than **60 days** before you leave.",
+            "The refund is paid in đồng. If you ask for a foreign currency, the bank converts it at its own rate."
+          ]
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Ask before you pay",
+              "text": "Ask the shop whether it issues VAT refund invoices for foreign visitors. Give your passport so it can issue the combined invoice and refund declaration. Check that your name, passport number, the phone and the VAT amount are correct."
+            },
+            {
+              "title": "Keep the phone in your hand luggage",
+              "text": "Keep the phone, its box and the invoice together. Do not check the phone in before customs has seen it."
+            },
+            {
+              "title": "See customs at the airport",
+              "text": "Show your passport, the invoice and the phone to customs at least 30 minutes before your flight's departure time."
+            },
+            {
+              "title": "Collect the refund",
+              "text": "After customs approves it, take your boarding pass and the stamped declaration to the refund bank's counter in the international departures restricted area. The bank pays in cash or to an international payment card."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vn-a-or-imported-iphone",
+      "title": "Should I buy a VN/A iPhone or an imported one?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Buy VN/A unless the imported phone is clearly cheaper and you accept the warranty risk. VN/A is the end of Apple's model code, and it shows the iPhone was sold for the Vietnamese market. Imported phones, called xách tay (\"hand-carried\") locally, carry another market's code, such as LL/A for the US. You can see the code in Settings > General > About."
+        },
+        {
+          "type": "p",
+          "text": "[Điện Máy Xanh explains](https://www.dienmayxanh.com/kinh-nghiem-hay/so-sanh-iphone-vn-a-voi-iphone-ll-a-nen-mua-loai-1457009) that VN/A phones carry VAT when sold in Vietnam, while LL/A phones brought in by hand do not, which is why they are often cheaper. The article also warns that some LL/A phones are locked to a US carrier and will not take a Vietnamese SIM."
+        },
+        {
+          "type": "table",
+          "caption": "VN/A against imported iPhones, from Apple's warranty terms and Điện Máy Xanh",
+          "headers": [
+            "What you get",
+            "VN/A (sold for Vietnam)",
+            "Imported (LL/A and other codes)"
+          ],
+          "rows": [
+            [
+              "Price",
+              "One national price, VAT included",
+              "Often lower, but it moves around"
+            ],
+            [
+              "Warranty in Vietnam",
+              "At Apple-authorised service centres in Vietnam",
+              "Apple may limit service to the country of first sale"
+            ],
+            [
+              "Main risks",
+              "Few, if bought from an authorised chain",
+              "Carrier-locked phones; used or refurbished phones sold as new"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Worldwide warranty is not guaranteed",
+          "text": "[Apple's one-year limited warranty](https://www.apple.com/legal/warranty/products/ios-warranty-document-us.html) says Apple may restrict warranty service for iPhone to the country where Apple or its authorised distributors first sold the device. Sellers often promise global warranty on imported phones, but Apple decides. If you buy imported, get the seller's warranty terms in writing."
+        }
+      ]
+    },
+    {
+      "id": "where-to-buy-an-iphone-in-vietnam",
+      "title": "Where should I buy an iPhone in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For a new phone, compare an authorised chain with apple.com/vn for the exact model you want. On the iPhone 17 and iPhone 18 Pro, the chains took little off in December 2026, so buying from Apple online costs you little extra. On a heavily discounted model like the iPhone Air, the chains are much cheaper. For a fuller list of shops, see [where to buy an iPhone in Vietnam](/guides/buy-iphone-in-vietnam)."
+        },
+        {
+          "type": "table",
+          "caption": "Ways to buy an iPhone in Vietnam, December 2026",
+          "headers": [
+            "Where",
+            "Price",
+            "Best for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "Apple Store online (apple.com/vn)",
+              "Apple's full price, taxes included",
+              "Free delivery, Apple Trade In, instalments",
+              "No discounts; ask Apple whether it issues VAT refund invoices"
+            ],
+            [
+              "Authorised chains: Thế Giới Di Động, FPT Shop, CellphoneS, Di Động Việt",
+              "Usually a little under Apple; some models cut hard",
+              "Seeing the phone first, chain promotions and trade-ins",
+              "Prices change with each promotion and can differ by province"
+            ],
+            [
+              "Small independent shops",
+              "Varies",
+              "Imported phones",
+              "Often imported or refurbished stock; check the model code and warranty"
+            ],
+            [
+              "eno.vn, eno.vn's own classifieds site (/c/electronics)",
+              "Set by each seller",
+              "Used phones from people in Vietnam; you message the seller first",
+              "No shop warranty or returns; you check the phone yourself"
+            ],
+            [
+              "Other private sellers and groups",
+              "Usually the lowest",
+              "Used phones",
+              "No shop warranty; meet in person and check carefully"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you want a new phone with a full warranty and VAT refund paperwork, choose Apple or an authorised chain over a private seller."
+        },
+        {
+          "type": "h3",
+          "text": "Can I pay in instalments at Apple Vietnam?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, with a credit card from one of eight banks. According to [Apple Vietnam's buy page](https://www.apple.com/vn/shop/buy-iphone), as of 12 December 2026, you can spread payment over 3, 6, 9 or 12 months with credit cards from ACB, BIDV, HSBC, Shinhan Bank, Techcombank, VIB, Vietcombank and VPBank. Orders must be over {{vnd:3000000}}, and debit cards do not qualify. MoMo instalments need a down payment of at least 20%, a minimum purchase of {{vnd:3750000}} and approval from MoMo's credit partners."
+        }
+      ]
+    },
+    {
+      "id": "buying-a-used-iphone-in-vietnam",
+      "title": "Is a used iPhone a better deal in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Often it is, if you check the phone carefully yourself. A used phone avoids paying Vietnam's higher new price, but you lose the shop warranty and returns. To understand refurbished labels, see [what CPO means on an iPhone](/guides/cpo-iphone-meaning)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Meet in daylight at a café or a phone shop, not at a stranger's home.",
+            "Before you pay, have the seller sign out of their Apple Account and turn off Find My. If Activation Lock is still on, you cannot use the phone.",
+            "Open Settings > General > About and check the model code (VN/A or another) against what the seller told you.",
+            "Check battery health in Settings > Battery, then test the camera, Face ID, speakers and charging.",
+            "Ask for the box and the original invoice. Without the invoice, any remaining warranty is hard to use."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "To see what people are selling, browse [phones and electronics on eno.vn](/c/electronics). People in Vietnam, locals and foreigners about to leave, list phones, laptops and other tech there, and you can message the seller before you arrange to see the phone. Before you transfer any money, read [how to check a seller before paying](/guides/check-seller-before-paying-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Android phones and cheaper models: see [buying a phone in Vietnam](/guides/buy-phone-in-vietnam).",
+            "Comparing used-electronics shops: see [where to buy used electronics in Vietnam](/guides/where-to-buy-used-electronics-vietnam).",
+            "Customs allowances in your home country for a phone you bring back: ask your own country's customs service."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is it cheaper to buy an iPhone in Vietnam?",
+      "a": "Buying a new iPhone in Vietnam is usually not cheaper. On 12 December 2026, The Mac Index ranked Vietnam 34th of 36 countries for the iPhone 17 256GB, with only the UK and Turkey more expensive. Japan, Canada, Thailand, the US, Singapore and Malaysia were all cheaper. The exception is a model the Vietnamese chains are discounting hard, such as the iPhone Air in December 2026."
+    },
+    {
+      "q": "Is an iPhone cheaper in Vietnam or the USA?",
+      "a": "An iPhone is cheaper in the USA than in Vietnam. According to The Mac Index, as read on 12 December 2026, the US price of an iPhone 18 Pro 256GB, with about 8% sales tax added, is about 13% below Apple Vietnam's price. The iPhone 17 256GB is also cheaper in the US after tax. Apple US prices exclude state sales tax, while Apple Vietnam prices include all taxes."
+    },
+    {
+      "q": "I'm visiting Vietnam on a foreign passport. Can I claim the VAT back on a new iPhone?",
+      "a": "A foreign passport holder can claim back 85% of the VAT on a new iPhone taken out of Vietnam, under Decree 181/2025/ND-CP and Circular 84/2026/TT-BTC. The shop must be authorised to issue a VAT refund invoice, dated no more than 60 days before departure. The traveller shows the phone, invoice and passport to airport customs at least 30 minutes before the flight's departure time."
+    },
+    {
+      "q": "What does VN/A mean on an iPhone?",
+      "a": "VN/A is the end of an iPhone's model code, and it means the phone was sold for the Vietnamese market. A VN/A iPhone has paid VAT in Vietnam and is repaired under warranty at Apple-authorised service centres in Vietnam. Imported iPhones carry other codes, such as LL/A for the US. The model code is shown in Settings > General > About."
+    },
+    {
+      "q": "Will an iPhone bought in Vietnam be covered by warranty in my home country?",
+      "a": "An iPhone bought in Vietnam may not be repaired under warranty abroad. Apple's one-year limited warranty says Apple may restrict warranty service for iPhone to the country where Apple or its authorised distributors first sold the device. A VN/A iPhone is covered at Apple-authorised service centres in Vietnam. Ask Apple in your home country before you buy if warranty matters to you."
+    },
+    {
+      "q": "Which iPhone is cheapest at Vietnamese shops right now?",
+      "a": "The iPhone Air had the biggest discount at Vietnamese shops in December 2026. Thế Giới Di Động listed the iPhone Air 256GB in Ho Chi Minh City at about a third below Apple Vietnam's price on 11 December 2026, after its direct-discount offer. On the iPhone 17 and iPhone 18 Pro, FPT Shop took only about 2% and under 1% off Apple's price."
+    },
+    {
+      "q": "Is it worth buying an iPhone in Vietnam to take home?",
+      "a": "Buying an iPhone in Vietnam to take home is rarely worth it for the price alone. Apple Vietnam's prices are among the highest of the countries The Mac Index compares, even before discounts. A foreign passport holder who claims the 85% VAT refund narrows the gap. A heavily discounted model, such as the iPhone Air in December 2026, can still be a good buy."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Buy iPhone 17",
+      "publisher": "Apple Vietnam",
+      "url": "https://www.apple.com/vn/shop/buy-iphone/iphone-17"
+    },
+    {
+      "title": "Buy iPhone Air",
+      "publisher": "Apple Vietnam",
+      "url": "https://www.apple.com/vn/shop/buy-iphone/iphone-air"
+    },
+    {
+      "title": "Buy iPhone 18 Pro",
+      "publisher": "Apple Vietnam",
+      "url": "https://www.apple.com/vn/shop/buy-iphone/iphone-18-pro"
+    },
+    {
+      "title": "Buy iPhone",
+      "publisher": "Apple Vietnam",
+      "url": "https://www.apple.com/vn/shop/buy-iphone"
+    },
+    {
+      "title": "Apple launches Apple Store online in Vietnam",
+      "publisher": "Apple Newsroom (Vietnam)",
+      "url": "https://www.apple.com/vn/newsroom/2023/05/apple-launches-apple-store-online-in-vietnam/"
+    },
+    {
+      "title": "Apple One (1) Year Limited Warranty for iPhone",
+      "publisher": "Apple",
+      "url": "https://www.apple.com/legal/warranty/products/ios-warranty-document-us.html"
+    },
+    {
+      "title": "Buy iPhone 17",
+      "publisher": "Apple (US)",
+      "url": "https://www.apple.com/shop/buy-iphone/iphone-17"
+    },
+    {
+      "title": "Buy iPhone 18 Pro",
+      "publisher": "Apple (US)",
+      "url": "https://www.apple.com/shop/buy-iphone/iphone-18-pro"
+    },
+    {
+      "title": "Conditions for VAT refunds for foreigners upon departure",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/legal-news/conditions-for-vat-refunds-for-foreigners-upon-departure-4729-110896-article.html"
+    },
+    {
+      "title": "Electronic VAT refund process for foreign visitors standardised",
+      "publisher": "Vietnam Law Magazine",
+      "url": "https://vietnamlawmagazine.vn/electronic-vat-refund-process-for-foreign-visitors-standardised-80117.html"
+    },
+    {
+      "title": "iPhone 17 prices by country",
+      "publisher": "The Mac Index",
+      "url": "https://themacindex.com/vn/products/iphone-17"
+    },
+    {
+      "title": "iPhone 18 Pro prices by country",
+      "publisher": "The Mac Index",
+      "url": "https://themacindex.com/vn/products/iphone-18-pro"
+    },
+    {
+      "title": "Giá iPhone 18 Pro Max tại Việt Nam đắt hay rẻ so với các thị trường khác?",
+      "publisher": "GenK",
+      "url": "https://genk.vn/gia-iphone-18-pro-max-tai-viet-nam-dat-hay-re-so-voi-cac-thi-truong-khac-165260914074642048.chn"
+    },
+    {
+      "title": "iPhone 17",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/dien-thoai/iphone-17"
+    },
+    {
+      "title": "iPhone 18 series",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/dien-thoai/iphone-18-series"
+    },
+    {
+      "title": "Điện thoại iPhone Air",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/dtdd/iphone-air"
+    },
+    {
+      "title": "So sánh iPhone VN/A với iPhone LL/A: nên mua loại nào?",
+      "publisher": "Điện Máy Xanh",
+      "url": "https://www.dienmayxanh.com/kinh-nghiem-hay/so-sanh-iphone-vn-a-voi-iphone-ll-a-nen-mua-loai-1457009"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-12"
+}

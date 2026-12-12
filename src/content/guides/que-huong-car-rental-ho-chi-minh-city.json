@@ -10,7 +10,7 @@
     "The listings say the cars are under 3 years old and are delivered to your home in about 20 minutes. You sign a rental contract, and the shop can issue invoices to companies.",
     "No deposit, document list, mileage limit or insurance terms are published. Ask about all four in chat on [Quê Hương Group's eno.vn shop](/quehuong) before you pay anything.",
     "To drive yourself you need a Vietnamese licence, or a 1968-Convention international driving permit carried with your home licence. A permit issued under the 1949 convention (US, Canada, Australia) is not valid in Vietnam.",
-    "The 16-seat Ford Transit has a manual gearbox and needs a class D1 licence or higher. A class B car licence covers up to 8 passenger seats."
+    "The 16-seat Ford Transit has a manual gearbox and needs a class D1 licence or higher. A class B car licence covers vehicles with up to 8 seats, not counting the driver."
   ],
   "sections": [
     {
@@ -39,7 +39,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Quê Hương Group's self-drive day rates run from {{vnd:700000}} to {{vnd:1800000}}, according to its listings on [eno.vn](/quehuong), as of 11 December 2026. The listings say the shop published these prices on 17 November 2026, and each one is shown as a fixed price. Sedans cost the least. The 8-seat Kia Carnival and the 16-seat Ford Transit cost the most."
+          "text": "Quê Hương Group's self-drive day rates run from {{vnd:700000}} to {{vnd:1800000}}, according to its listings on [eno.vn](/quehuong), as of 11 December 2026. The listings say the shop published these prices on 17 November 2026, and each one is shown as a fixed price. The cheapest cars are the small sedans: the Toyota Vios at {{vnd:700000}} and the Hyundai Accent at {{vnd:750000}}. The Mazda 6 is the dearest sedan, at {{vnd:1300000}}. The 8-seat Kia Carnival and the 16-seat Ford Transit cost the most."
         },
         {
           "type": "table",
@@ -418,7 +418,7 @@
     "motorbike-licence-in-vietnam-for-foreigners",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-11",
+  "lastChecked": "2026-12-12",
   "images": {
     "hero": {
       "id": "d4a8ff77240cee9eed30c0bf86161971b03c08352b6aa481b62df82fad3e9310",
