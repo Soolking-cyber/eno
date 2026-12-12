@@ -556,5 +556,32 @@
   "language-centre-jobs-in-ho-chi-minh-city",
   "private-tutoring-and-online-teaching-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "b0a61f6c1afac9147eea84fe21cb2796f164feab853d8ee4b5e2c1a800e64a6e",
+   "w": 1672,
+   "h": 941,
+   "alt": "An illustrated teacher leads a class beside a clock and coin stacks, with tropical city rooftops in the background.",
+   "caption": "Teaching time and English teacher income in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "5ce0717ae94d74996fcdc1d014222af1cd43566ea90768f6574cb9ae55911095",
+    "w": 1448,
+    "h": 1086,
+    "after": "monthly-income-hourly",
+    "alt": "Dots in a teaching schedule flow along arrows toward coins and an open wallet beneath a clock.",
+    "caption": "How teaching hours add up to monthly income."
+   },
+   {
+    "id": "b68c4f6a75faf3f05e8db9192408a168e93e9fdaa60be86c5fe0c21b1bbd711c",
+    "w": 1448,
+    "h": 1086,
+    "after": "gross-to-net",
+    "alt": "A pile of coins splits into a wallet and two smaller bowls beneath a civic building and a shield.",
+    "caption": "Gross salary divides into take-home pay, income tax and social insurance."
+   }
+  ]
+ }
 }

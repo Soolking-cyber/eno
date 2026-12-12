@@ -497,5 +497,24 @@
   "teaching-young-learners-in-vietnam",
   "vietnam-work-permit-for-english-teachers"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "d073a0bc94300b1968d791f7a36aba40fd209f1449ab6797442d7cd85c69dc54",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher and teaching assistant guide young learners in a classroom overlooking a tropical city at dusk.",
+   "caption": "Teaching English at language centres in Ho Chi Minh City."
+  },
+  "figures": [
+   {
+    "id": "83ef0acf4b06a30770f3dff77ec2b5158b11c652e860a584babb1e9bce5517aa",
+    "w": 1448,
+    "h": 1086,
+    "after": "check-a-centre",
+    "alt": "A magnifying glass frames coins, an hourglass, a calendar and a shield beside a blank sheet and pen.",
+    "caption": "Check hourly pay, guaranteed hours, pay date and work permit arrangements before signing."
+   }
+  ]
+ }
 }

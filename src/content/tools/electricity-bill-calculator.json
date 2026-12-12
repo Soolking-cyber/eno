@@ -1,0 +1,426 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "From 1 November 2026, under Decision 2892/QĐ-BCT, there are five tiers before VAT: 1,901 đồng for the first 100 kWh, 2,289 đồng for 101 to 200 kWh, 2,894 đồng for 201 to 400 kWh, 3,456 đồng for 401 to 700 kWh and 3,844 đồng from 701 kWh. VAT is added on top.",
+        "vi": "Từ ngày 01/11/2026, theo Quyết định 2892/QĐ-BCT, giá điện sinh hoạt có năm bậc, chưa gồm thuế GTGT: 1.901 đồng cho 100 kWh đầu, 2.289 đồng từ 101 đến 200 kWh, 2.894 đồng từ 201 đến 400 kWh, 3.456 đồng từ 401 đến 700 kWh và 3.844 đồng từ 701 kWh trở lên. Thuế GTGT được cộng thêm."
+      },
+      "q": {
+        "en": "How much is EVN's residential electricity price per kWh now?",
+        "vi": "Giá điện sinh hoạt EVN hiện nay bao nhiêu một số?"
+      }
+    },
+    {
+      "a": {
+        "en": "EVN charges each household in tiers, so the first kWh are cheaper and later ones dearer, and its average price per kWh depends on how much is used. A landlord's flat price is the same for every kWh, so it can be above or below EVN's figure depending on your usage.",
+        "vi": "EVN tính tiền điện theo bậc thang: những số đầu rẻ hơn, những số sau đắt hơn, nên giá bình quân mỗi kWh phụ thuộc vào lượng điện dùng. Giá một mức của chủ nhà áp dụng cho mọi số điện, nên có thể cao hơn hoặc thấp hơn con số theo EVN tùy lượng điện bạn dùng."
+      },
+      "q": {
+        "en": "Why does one price per kWh from my landlord differ from EVN's bill?",
+        "vi": "Vì sao giá điện một mức của chủ nhà khác với hóa đơn EVN?"
+      }
+    },
+    {
+      "a": {
+        "en": "Enter the VAT rate printed on an EVN electricity bill for the same month. The standard rate on electricity is 10%, and a temporary reduction to 8% is set to end on 31 December 2026, so the rate depends on the month you are checking.",
+        "vi": "Hãy nhập mức thuế GTGT in trên hóa đơn tiền điện EVN của cùng tháng. Thuế suất thông thường của tiền điện là 10%, còn mức giảm tạm thời xuống 8% dự kiến hết hạn vào ngày 31/12/2026, nên mức thuế tùy vào tháng bạn kiểm tra."
+      },
+      "q": {
+        "en": "Which VAT rate should I enter?",
+        "vi": "Tôi nên nhập mức thuế GTGT nào?"
+      }
+    },
+    {
+      "a": {
+        "en": "Read your room's meter at the start and the end of the month and subtract the earlier reading from the later one. Many landlords write both readings on the monthly bill, so you can check them against the meter.",
+        "vi": "Ghi chỉ số công tơ của phòng vào đầu và cuối tháng, rồi lấy chỉ số sau trừ chỉ số trước. Nhiều chủ nhà ghi cả hai chỉ số trên phiếu thu hằng tháng, nên bạn có thể đối chiếu với công tơ."
+      },
+      "q": {
+        "en": "Where do I find the kWh I used?",
+        "vi": "Tôi xem số điện đã dùng ở đâu?"
+      }
+    },
+    {
+      "a": {
+        "en": "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.",
+        "vi": "Không. Công cụ chạy trên trình duyệt của bạn, và những gì bạn nhập không được lưu hay gửi đi đâu."
+      },
+      "q": {
+        "en": "Is anything I type stored?",
+        "vi": "Những gì tôi nhập có được lưu không?"
+      }
+    }
+  ],
+  "slug": "electricity-bill-calculator",
+  "intro": {
+    "en": "The difference is the kWh used times the landlord's price per kWh, minus what EVN would charge for the same kWh: each tier's kWh times its price, added up, plus VAT. Type the kWh from the meter, the landlord's price and the VAT rate on an EVN bill. You see both bills, the gap in đồng and as a percentage, and the average EVN price per kWh.",
+    "vi": "Phần chênh lệch bằng số kWh đã dùng nhân giá chủ nhà thu mỗi kWh, trừ đi số tiền EVN tính cho cùng lượng điện đó: số kWh trong mỗi bậc nhân giá của bậc ấy, cộng lại, rồi cộng thuế GTGT. Bạn nhập số điện trên công tơ, giá chủ nhà thu và mức thuế GTGT ghi trên hóa đơn EVN, rồi xem hai hóa đơn, khoản chênh lệch bằng tiền và theo phần trăm, cùng giá bình quân mỗi kWh theo EVN."
+  },
+  "notes": [
+    {
+      "text": {
+        "en": "The landlord's charge is higher than EVN's tiered price, with VAT, for the same kWh.",
+        "vi": "Tiền chủ nhà thu cao hơn tiền điện tính theo giá bậc thang EVN, đã gồm thuế, cho cùng số kWh."
+      },
+      "when": "difference > 0"
+    },
+    {
+      "text": {
+        "en": "The landlord's charge is lower than EVN's tiered price, with VAT, for the same kWh.",
+        "vi": "Tiền chủ nhà thu thấp hơn tiền điện tính theo giá bậc thang EVN, đã gồm thuế, cho cùng số kWh."
+      },
+      "when": "difference < 0"
+    },
+    {
+      "text": {
+        "en": "With 0 kWh there is nothing to compare: enter the kWh used in the month.",
+        "vi": "Với 0 kWh thì không có gì để so sánh: hãy nhập số điện đã dùng trong tháng."
+      },
+      "when": "kwh == 0"
+    },
+    {
+      "text": {
+        "en": "Above 700 kWh, every extra kWh is charged at EVN's highest tier.",
+        "vi": "Trên 700 kWh, mỗi kWh thêm đều tính theo bậc giá cao nhất của EVN."
+      },
+      "when": "kwh > limit4"
+    }
+  ],
+  "rates": [
+    {
+      "id": "limit1",
+      "asOf": "2026-12-11",
+      "unit": "number",
+      "label": {
+        "en": "Tier 1 upper limit (kWh)",
+        "vi": "Giới hạn trên bậc 1 (kWh)"
+      },
+      "value": 100,
+      "source": {
+        "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054",
+        "name": "EVNSPC"
+      }
+    },
+    {
+      "id": "limit2",
+      "asOf": "2026-12-11",
+      "unit": "number",
+      "label": {
+        "en": "Tier 2 upper limit (kWh)",
+        "vi": "Giới hạn trên bậc 2 (kWh)"
+      },
+      "value": 200,
+      "source": {
+        "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054",
+        "name": "EVNSPC"
+      }
+    },
+    {
+      "id": "limit3",
+      "asOf": "2026-12-11",
+      "unit": "number",
+      "label": {
+        "en": "Tier 3 upper limit (kWh)",
+        "vi": "Giới hạn trên bậc 3 (kWh)"
+      },
+      "value": 400,
+      "source": {
+        "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054",
+        "name": "EVNSPC"
+      }
+    },
+    {
+      "id": "limit4",
+      "asOf": "2026-12-11",
+      "unit": "number",
+      "label": {
+        "en": "Tier 4 upper limit (kWh)",
+        "vi": "Giới hạn trên bậc 4 (kWh)"
+      },
+      "value": 700,
+      "source": {
+        "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054",
+        "name": "EVNSPC"
+      }
+    },
+    {
+      "id": "price1",
+      "asOf": "2026-12-11",
+      "unit": "money",
+      "label": {
+        "en": "Tier 1 price per kWh, before VAT",
+        "vi": "Giá bậc 1 mỗi kWh, chưa thuế"
+      },
+      "value": 1901,
+      "source": {
+        "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054",
+        "name": "EVNSPC"
+      }
+    },
+    {
+      "id": "price2",
+      "asOf": "2026-12-11",
+      "unit": "money",
+      "label": {
+        "en": "Tier 2 price per kWh, before VAT",
+        "vi": "Giá bậc 2 mỗi kWh, chưa thuế"
+      },
+      "value": 2289,
+      "source": {
+        "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054",
+        "name": "EVNSPC"
+      }
+    },
+    {
+      "id": "price3",
+      "asOf": "2026-12-11",
+      "unit": "money",
+      "label": {
+        "en": "Tier 3 price per kWh, before VAT",
+        "vi": "Giá bậc 3 mỗi kWh, chưa thuế"
+      },
+      "value": 2894,
+      "source": {
+        "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054",
+        "name": "EVNSPC"
+      }
+    },
+    {
+      "id": "price4",
+      "asOf": "2026-12-11",
+      "unit": "money",
+      "label": {
+        "en": "Tier 4 price per kWh, before VAT",
+        "vi": "Giá bậc 4 mỗi kWh, chưa thuế"
+      },
+      "value": 3456,
+      "source": {
+        "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054",
+        "name": "EVNSPC"
+      }
+    },
+    {
+      "id": "price5",
+      "asOf": "2026-12-11",
+      "unit": "money",
+      "label": {
+        "en": "Tier 5 price per kWh, before VAT",
+        "vi": "Giá bậc 5 mỗi kWh, chưa thuế"
+      },
+      "value": 3844,
+      "source": {
+        "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054",
+        "name": "EVNSPC"
+      }
+    }
+  ],
+  "tests": [
+    {
+      "expect": {
+        "evnBill": 328914,
+        "difference": 196086,
+        "evnBeforeVat": 304550,
+        "landlordBill": 525000,
+        "evnAveragePrice": 2192.76,
+        "differencePercent": 59.62
+      },
+      "inputs": {
+        "kwh": 150,
+        "vat": 8,
+        "landlordPrice": 3500
+      }
+    },
+    {
+      "expect": {
+        "evnBill": 0,
+        "difference": 0,
+        "evnBeforeVat": 0,
+        "landlordBill": 0,
+        "evnAveragePrice": 0,
+        "differencePercent": 0
+      },
+      "inputs": {
+        "kwh": 0,
+        "vat": 8,
+        "landlordPrice": 3500
+      }
+    },
+    {
+      "expect": {
+        "evnBill": 2660900,
+        "difference": 539100,
+        "evnBeforeVat": 2419000,
+        "landlordBill": 3200000,
+        "evnAveragePrice": 3326.13,
+        "differencePercent": 20.26
+      },
+      "inputs": {
+        "kwh": 800,
+        "vat": 10,
+        "landlordPrice": 4000
+      }
+    },
+    {
+      "expect": {
+        "evnBill": 123185,
+        "difference": -3185,
+        "evnBeforeVat": 114060,
+        "landlordBill": 120000,
+        "evnAveragePrice": 2053.08,
+        "differencePercent": -2.59
+      },
+      "inputs": {
+        "kwh": 60,
+        "vat": 8,
+        "landlordPrice": 2000
+      }
+    },
+    {
+      "expect": {
+        "evnBill": 765072,
+        "difference": 374928,
+        "evnBeforeVat": 708400,
+        "landlordBill": 1140000,
+        "differencePercent": 49.01
+      },
+      "inputs": {
+        "kwh": 300,
+        "vat": 8,
+        "landlordPrice": 3800
+      }
+    }
+  ],
+  "title": {
+    "en": "Electricity bill calculator: EVN tiers vs your landlord's price",
+    "vi": "Tính tiền điện: giá bậc thang EVN so với giá chủ nhà"
+  },
+  "inputs": [
+    {
+      "id": "kwh",
+      "max": 10000,
+      "min": 0,
+      "help": {
+        "en": "This month's meter reading minus last month's.",
+        "vi": "Chỉ số công tơ tháng này trừ chỉ số tháng trước."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Electricity used in the month (kWh)",
+        "vi": "Điện dùng trong tháng (kWh)"
+      },
+      "default": 150
+    },
+    {
+      "id": "landlordPrice",
+      "max": 20000,
+      "min": 0,
+      "help": {
+        "en": "The flat price per kWh in your contract or on the landlord's bill, in đồng.",
+        "vi": "Giá mỗi số điện ghi trong hợp đồng hoặc trên phiếu thu của chủ nhà, tính bằng đồng."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Landlord's price per kWh",
+        "vi": "Giá chủ nhà thu mỗi kWh"
+      },
+      "default": 3500
+    },
+    {
+      "id": "vat",
+      "max": 10,
+      "min": 0,
+      "help": {
+        "en": "The VAT rate printed on an EVN electricity bill for the same month.",
+        "vi": "Mức thuế GTGT in trên hóa đơn tiền điện EVN của cùng tháng."
+      },
+      "kind": "percent",
+      "label": {
+        "en": "VAT on electricity",
+        "vi": "Thuế GTGT tiền điện"
+      },
+      "default": 8
+    }
+  ],
+  "example": {
+    "inputs": {
+      "kwh": 150,
+      "vat": 8,
+      "landlordPrice": 3500
+    }
+  },
+  "outputs": [
+    {
+      "id": "evnBeforeVat",
+      "label": {
+        "en": "EVN price before VAT",
+        "vi": "Tiền điện EVN chưa thuế"
+      },
+      "format": "money",
+      "formula": "round(price1 * min(kwh, limit1) + price2 * max(0, min(kwh, limit2) - limit1) + price3 * max(0, min(kwh, limit3) - limit2) + price4 * max(0, min(kwh, limit4) - limit3) + price5 * max(0, kwh - limit4))"
+    },
+    {
+      "id": "evnBill",
+      "label": {
+        "en": "EVN bill with VAT",
+        "vi": "Tiền điện EVN gồm thuế"
+      },
+      "format": "money",
+      "formula": "round(evnBeforeVat * (1 + vat / 100))"
+    },
+    {
+      "id": "landlordBill",
+      "label": {
+        "en": "Landlord's charge",
+        "vi": "Tiền chủ nhà thu"
+      },
+      "format": "money",
+      "formula": "round(kwh * landlordPrice)"
+    },
+    {
+      "id": "difference",
+      "label": {
+        "en": "Landlord minus EVN",
+        "vi": "Chủ nhà thu hơn EVN"
+      },
+      "format": "money",
+      "formula": "landlordBill - evnBill"
+    },
+    {
+      "id": "differencePercent",
+      "label": {
+        "en": "Difference as a share of the EVN bill",
+        "vi": "Chênh lệch so với tiền điện EVN"
+      },
+      "format": "percent",
+      "formula": "if(evnBill > 0, round(difference / evnBill * 100, 2), 0)"
+    },
+    {
+      "id": "evnAveragePrice",
+      "label": {
+        "en": "Average EVN price per kWh with VAT",
+        "vi": "Giá EVN bình quân mỗi kWh gồm thuế"
+      },
+      "format": "number",
+      "formula": "if(kwh > 0, round(evnBill / kwh, 2), 0)"
+    }
+  ],
+  "related": [
+    "/c/rentals",
+    "/move-in-cost-calculator",
+    "/renting-an-apartment-vietnam-foreigner",
+    "/rental-cost-comparison"
+  ],
+  "version": 1,
+  "howItWorks": {
+    "en": "The tiers and prices are EVN's residential retail prices under Decision 2892/QĐ-BCT of the Ministry of Industry and Trade, dated 31 October 2026 and applied from 1 November 2026, as published by EVN Southern Power Corporation. There are five tiers: the first 100 kWh, 101 to 200 kWh, 201 to 400 kWh, 401 to 700 kWh, and 701 kWh upwards. The prices exclude VAT.\n\nThe kWh you type are filled tier by tier: the first 100 kWh at the tier 1 price, the next 100 at the tier 2 price, and so on. The amounts are added up to give the bill before VAT, and then the VAT rate you type is added.\n\nThe landlord's bill is the kWh times the landlord's flat price. The difference is the landlord's bill minus the EVN bill: a positive figure means the landlord asks for more than EVN would charge for the same electricity. Amounts are rounded to the nearest đồng.",
+    "vi": "Các bậc và mức giá là giá bán lẻ điện sinh hoạt theo Quyết định 2892/QĐ-BCT ngày 31/10/2026 của Bộ Công Thương, áp dụng từ ngày 01/11/2026, do Tổng công ty Điện lực miền Nam công bố. Biểu giá có năm bậc: 100 kWh đầu tiên, từ 101 đến 200 kWh, từ 201 đến 400 kWh, từ 401 đến 700 kWh và từ 701 kWh trở lên. Các mức giá này chưa gồm thuế GTGT.\n\nSố kWh bạn nhập được xếp lần lượt vào từng bậc: 100 kWh đầu tính theo giá bậc 1, 100 kWh tiếp theo tính theo giá bậc 2, cứ thế tiếp tục. Cộng các khoản lại được tiền điện chưa thuế, sau đó cộng thêm thuế GTGT theo mức bạn nhập.\n\nTiền chủ nhà thu bằng số kWh nhân giá cố định của chủ nhà. Phần chênh lệch là tiền chủ nhà thu trừ tiền điện theo EVN: số dương nghĩa là chủ nhà thu cao hơn số EVN tính cho cùng lượng điện. Các số tiền được làm tròn đến đồng."
+  },
+  "description": {
+    "en": "Work out a month of household electricity at EVN's tiered residential price plus VAT, and compare it with a landlord's flat price per kWh.",
+    "vi": "Tính tiền điện một tháng theo giá bậc thang sinh hoạt của EVN cộng thuế GTGT, rồi so với giá chủ nhà thu theo một mức cố định cho mỗi số điện."
+  },
+  "limitations": {
+    "en": "It uses one month and one meter; a reading over more or fewer days is not split between price periods.\nIf several rooms share one meter, EVN's bill for the whole meter differs from this one-room figure.\nThe VAT rate is what you type: check the rate printed on a current EVN bill.\nIt covers residential prices only, not business or prepaid meters.",
+    "vi": "Công cụ tính cho một tháng và một công tơ; kỳ ghi chỉ số dài hoặc ngắn hơn không được tách theo các giai đoạn giá.\nNếu nhiều phòng dùng chung một công tơ, hóa đơn EVN cho cả công tơ sẽ khác con số tính cho một phòng.\nThuế GTGT là mức bạn nhập: hãy xem mức thuế in trên hóa đơn EVN gần nhất.\nCông cụ chỉ áp dụng giá điện sinh hoạt, không áp dụng giá kinh doanh hay công tơ trả trước."
+  }
+}

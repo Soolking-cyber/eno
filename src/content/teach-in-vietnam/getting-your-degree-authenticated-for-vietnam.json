@@ -576,5 +576,24 @@
   "how-to-become-an-english-teacher-in-vietnam",
   "english-teaching-contracts-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "f142bf587479da74838f2653943e9eb31ea02a7f0cc2aa692361a1b21d097e4d",
+   "w": 1672,
+   "h": 941,
+   "alt": "Blank papers with a ribbon seal and translation symbols float between illustrated travelers against a Vietnamese city skyline.",
+   "caption": "Authenticating foreign documents for use in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "4322ecf1f79804a5bf0e38a1c3f1f2b6fcc5d9037cfb444ff9fafb4c36962857",
+    "w": 1448,
+    "h": 1086,
+    "after": "apostille-route",
+    "alt": "Arrows connect a blank degree document, a paper receiving a seal, and paired papers beneath two speech bubbles.",
+    "caption": "From the original document to an apostille and certified Vietnamese translation."
+   }
+  ]
+ }
 }

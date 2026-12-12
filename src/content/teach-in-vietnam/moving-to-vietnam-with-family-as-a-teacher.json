@@ -515,5 +515,32 @@
   "healthcare-and-health-insurance-in-ho-chi-minh-city",
   "vietnam-work-permit-for-english-teachers"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "360b26cb8ab9dea6e0ab768585b1a4da56c3ed1328553a4a41b5330ffafe52f8",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher and family sit around a table with miniature home and school models overlooking Ho Chi Minh City.",
+   "caption": "Teaching in Vietnam with a family: planning for housing, school and daily costs."
+  },
+  "figures": [
+   {
+    "id": "8b8df8aa1f9648b2f62a340acd19efa2a10c4006d4e31606afff9780213c4da3",
+    "w": 1448,
+    "h": 1086,
+    "after": "what-a-family-home-costs",
+    "alt": "A cutaway family home shows two bedrooms and shared living spaces, with a large key and coins in front.",
+    "caption": "Planning a family housing budget in Ho Chi Minh City."
+   },
+   {
+    "id": "cb3838dec3c2e2d1d027463cc5843de2debb49e4274099aab822c45b097f2b2f",
+    "w": 1448,
+    "h": 1086,
+    "after": "schools-for-your-children",
+    "alt": "A parent and child consider three illustrated schools with leafy courtyards where children read and play.",
+    "caption": "Considering international, bilingual and Vietnamese schools for your children."
+   }
+  ]
+ }
 }

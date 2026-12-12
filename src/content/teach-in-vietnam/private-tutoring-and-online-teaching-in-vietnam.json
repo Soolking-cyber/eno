@@ -421,5 +421,24 @@
   "banking-and-sending-money-home-from-vietnam",
   "teaching-job-scams-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "7d0e2a08920fb6bb0f872db260522661f6bcfae8f324fda00163b3034c525f74",
+   "w": 1672,
+   "h": 941,
+   "alt": "A tutor and learner sit with open books before a school, city buildings and symbols of income and work permission.",
+   "caption": "English tutoring in Ho Chi Minh City: income and legal requirements."
+  },
+  "figures": [
+   {
+    "id": "d9ce046b0294e6182825239fa1b71a828bee3091c5fa050b49e396409e84b249",
+    "w": 1448,
+    "h": 1086,
+    "after": "legal-ways-to-earn-extra",
+    "alt": "A teacher holding a book is linked by a green ribbon to a permit symbol, language centre, school and company.",
+    "caption": "Extra teaching through an employer with the required work permit."
+   }
+  ]
+ }
 }

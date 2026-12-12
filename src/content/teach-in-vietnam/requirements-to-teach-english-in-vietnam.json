@@ -553,5 +553,24 @@
   "how-to-become-an-english-teacher-in-vietnam",
   "finding-a-teaching-job-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "c37b6c69247cb8205db81076deeb8651796fb5d4f33ee4f8a4679b5a67536ad2",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher leads a classroom beside symbols of qualifications, legal checks and health preparation.",
+   "caption": "Preparing to teach English in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "cc8248594c670286e271eb63f05d65c4154b983b54ff549a4b4c8c6951c38d8e",
+    "w": 1448,
+    "h": 1086,
+    "after": "criminal-record-and-health-check",
+    "alt": "A shield, blank sheet and calendar sit beside a stethoscope surrounding a medical cross.",
+    "caption": "Criminal record and health checks for teaching applications."
+   }
+  ]
+ }
 }

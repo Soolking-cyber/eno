@@ -1,16 +1,17 @@
 {
   "slug": "truong-quoc-te-tphcm",
-  "title": "Học phí 9 trường quốc tế TP.HCM 2026-2027: IB, Cambridge, Mỹ",
-  "description": "Bảng 9 trường quốc tế và song ngữ ở TP.HCM: IB, Cambridge, Mỹ; phường, độ tuổi, kiểm định và học phí 2026-2027 lấy từ biểu phí của chính từng trường.",
-  "h1": "Trường quốc tế ở TP.HCM: danh sách theo chương trình học, khu vực và học phí năm học 2026-2027",
+  "title": "Học phí trường quốc tế TPHCM 2026-2027: SSIS, ISHCMC, BIS",
+  "description": "Bảng học phí 2026-2027 của SSIS, ISHCMC, BVIS, TAS, ABCIS theo biểu phí từng trường, kèm BIS Quận 2, chương trình, độ tuổi, phường, kiểm định.",
+  "h1": "Học phí trường quốc tế TP.HCM 2026-2027: SSIS, ISHCMC, BIS Quận 2, BVIS theo chương trình và khu vực",
   "eyebrow": "Trường học cho con",
-  "intro": "Trường quốc tế ở TP.HCM dạy chủ yếu theo ba hệ: IB, Anh quốc/Cambridge và Mỹ, tập trung ở Thảo Điền (Quận 2 cũ) và Quận 7. Ngày 21/11/2026, eno.vn đã đọc trang của 9 trường. Khi đọc lại các trang học phí ngày 22/11/2026, 4 trường đăng học phí 2026-2027 thẳng trên trang web, các trường còn lại để trong file PDF hoặc cung cấp khi phụ huynh hỏi. Bảng dưới đây ghi chương trình, khu vực, độ tuổi và kiểm định theo đúng những gì từng trường công bố.",
+  "intro": "Năm học 2026-2027, trường quốc tế ở TP.HCM dạy chủ yếu theo 3 hệ: IB, Anh quốc/Cambridge và Mỹ. ISHCMC và BIS nằm ở Thảo Điền (Quận 2 cũ), SSIS ở Phú Mỹ Hưng (Quận 7 cũ), còn trường song ngữ BVIS ở Bình Hưng. Ngày 11/12/2026, eno.vn đọc lại trang học phí của từng trường. Có 5 trường đăng học phí 2026-2027 thẳng trên web: ISHCMC, SSIS, TAS, ABCIS và BVIS. BIS HCMC và AIS để biểu phí trong file PDF.",
   "keyPoints": [
-    "Theo biểu phí 2026-2027 do từng trường công bố, học phí năm của 4 trường có đăng số liệu trên web nằm trong khoảng {{vnd:196350000-1055300000}}, tùy khối lớp.",
-    "Học phí chưa phải là tất cả: học sinh mới còn đóng phí ghi danh, phí đăng ký hoặc tiền cọc. Riêng SSIS thu phí đăng ký {{vnd:60000000}}. Học phí lớp 1-12 của ISHCMC đã gồm phí phát triển {{vnd:67500000}} một năm, nhưng học sinh mới lớp 1-12 vẫn đóng phí nhập học {{vnd:50000000}}.",
+    "Theo biểu phí 2026-2027 do từng trường công bố, eno.vn đọc ngày 11/12/2026, học phí năm của 5 trường có đăng số liệu trên web nằm trong khoảng {{vnd:196350000-1055300000}}. Mức thấp nhất là lớp mầm non học nửa ngày ở ABCIS, cao nhất là lớp 11-12 ở ISHCMC.",
+    "Theo [trang học phí của SSIS](https://www.ssis.edu.vn/admissions/tuition-and-fees), học phí 2026-2027 trả theo 4 đợt là {{vnd:530192000}} (EC3-4) đến {{vnd:924546000}} (lớp 11-12). Học sinh mới đóng thêm phí đăng ký {{vnd:60000000}}.",
+    "Theo [trang học phí của ISHCMC](https://www.ishcmc.com/admission/tuition-fees), đọc ngày 11/12/2026, học phí lớp 1-12 đã gồm phí phát triển {{vnd:67500000}} một năm. Học sinh mới lớp 1-12 vẫn đóng phí nhập học {{vnd:50000000}}.",
     "Theo Nghị định 86/2018/NĐ-CP, học sinh Việt Nam học chương trình nước ngoài tại trường có vốn đầu tư nước ngoài phải ít hơn 50% tổng số học sinh.",
     "Nghị định 360/2026/NĐ-CP yêu cầu trường thành lập trước 17/9/2026 phải đổi tên trong 12 tháng nếu chữ \"quốc tế\" trong tên có thể gây hiểu nhầm. Vì vậy, tên trường không cho biết trường thuộc loại hình nào.",
-    "eno.vn không xếp hạng \"trường tốt nhất\". Đợt bình chọn của giáo viên năm 2026 đóng ngày 31/12/2026 và hiện chưa có kết quả."
+    "Đợt bình chọn Teachers' Choice năm 2026 của giáo viên trên [danh bạ trường học của eno.vn](/schools) đóng ngày 31/12/2026 và hiện chưa có kết quả."
   ],
   "sections": [
     {
@@ -19,7 +20,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Ba hệ chương trình phổ biến nhất là **IB** (Tú tài Quốc tế), **Anh quốc/Cambridge** (IGCSE, A Level) và **Mỹ** (AP, kết hợp IB Diploma). Có trường học trọn một hệ, có trường ghép nhiều hệ theo từng cấp. Mọi thông tin trong bảng đều đọc từ trang web của chính trường ngày 21/11/2026. Ô nào ghi \"không nêu\" nghĩa là trang trường không nói đến, chứ không có nghĩa là trường không có."
+          "text": "Ba hệ chương trình phổ biến là **IB** (Tú tài Quốc tế), **Anh quốc/Cambridge** (IGCSE, A Level) và **Mỹ** (AP, kết hợp IB Diploma). Có trường học trọn một hệ, có trường ghép nhiều hệ theo từng cấp. Mọi thông tin trong bảng đều lấy từ trang web của chính trường. Ô ghi \"không nêu\" nghĩa là trang của trường không nói đến, chứ không có nghĩa là trường không có."
         },
         {
           "type": "p",
@@ -27,7 +28,7 @@
         },
         {
           "type": "table",
-          "caption": "Trường quốc tế và song ngữ ở TP.HCM: chương trình, khu vực, cấp lớp, kiểm định (theo trang web từng trường, đọc ngày 21/11/2026)",
+          "caption": "Trường quốc tế và song ngữ ở TP.HCM: chương trình, khu vực, cấp lớp, kiểm định (theo trang web từng trường)",
           "headers": [
             "Trường",
             "Chương trình",
@@ -39,7 +40,7 @@
             [
               "[ISHCMC](https://www.ishcmc.com/accreditations)",
               "IB: PYP, MYP, DP",
-              "Phường An Khánh (Thảo Điền, Quận 2 cũ), 2 cơ sở",
+              "Phường An Khánh (Thảo Điền, Quận 2 cũ)",
               "Early Explorers đến lớp 12",
               "CIS, NEASC; IB World School"
             ],
@@ -48,7 +49,7 @@
               "Mỹ; AP và IB Diploma ở cấp THPT",
               "Phường Tân Hưng (Phú Mỹ Hưng, Quận 7 cũ)",
               "EC3 đến lớp 12",
-              "WASC"
+              "WASC (theo trang giới thiệu của trường)"
             ],
             [
               "[BIS HCMC](https://www.nordangliaeducation.com/bis-hcmc)",
@@ -61,19 +62,19 @@
               "[AIS](https://www.aisvietnam.com/admissions/tuition-fees)",
               "IB PYP; Cambridge Lower Secondary và IGCSE; IB DP",
               "Phường Bình Trưng (Thủ Thiêm) và Phường An Khánh (Thảo Điền)",
-              "Thủ Thiêm: mẫu giáo đến Year 13; Thảo Điền: 1,5-10 tuổi",
-              "Trang không nêu tổ chức kiểm định"
+              "Thủ Thiêm: mẫu giáo đến Year 13; Thảo Điền: mẫu giáo đến Year 6; mẫu giáo nhận trẻ từ 18 tháng",
+              "CIS, IB, Cambridge; trang có logo NEASC"
             ],
             [
               "[EIS](https://www.eishcmc.com/admissions/tuition-fees)",
-              "IB, phần lớn học sinh học IB Diploma song ngữ",
-              "Phường An Khánh (Quận 2 cũ)",
+              "IB",
+              "Phường An Khánh (Thảo Điền, Quận 2 cũ)",
               "2-18 tuổi",
               "IBO, CIS, ACS WASC"
             ],
             [
               "[TAS](https://tas.edu.vn/)",
-              "Mỹ (Common Core, AP), IB PYP; đang là trường ứng viên IB DP",
+              "Mỹ (Common Core, AP), IB PYP từ lớp 1 đến lớp 5; đang là trường ứng viên IB DP",
               "Phường Bình Trưng (Quận 2 cũ)",
               "Pre-Nursery (18 tháng) đến lớp 12",
               "Trang chủ không nêu tổ chức kiểm định"
@@ -81,7 +82,7 @@
             [
               "[ABCIS](https://www.theabcis.com/)",
               "Anh quốc, IGCSE, A Level",
-              "Xã Bình Hưng (khu dân cư Trung Sơn) và Xã Nhà Bè",
+              "Xã Bình Hưng (cơ sở Trung Sơn) và Xã Nhà Bè",
               "3-18 tuổi",
               "Có báo cáo thanh tra BSO năm 2024"
             ],
@@ -89,8 +90,8 @@
               "[BVIS](https://www.nordangliaeducation.com/vi/bvis-hcmc) (song ngữ)",
               "Chương trình Quốc gia Anh, dạy song ngữ Anh-Việt; IGCSE, A Level",
               "Xã Bình Hưng",
-              "0-18 tuổi",
-              "Thân trang không nêu tổ chức kiểm định"
+              "0-18 tuổi (Fundinotots 0-3 tuổi)",
+              "Trang không nêu tổ chức kiểm định; thành viên Nord Anglia Education"
             ],
             [
               "[VAS](https://www.vas.edu.vn/en/tuition-fees) (Việt Úc)",
@@ -105,21 +106,21 @@
           "type": "callout",
           "tone": "note",
           "title": "Danh sách này chưa đầy đủ",
-          "text": "TP.HCM còn nhiều trường quốc tế và song ngữ khác. Bảng chỉ gồm những trường mà eno.vn đã đọc được thông tin chương trình và địa chỉ trên trang của chính trường ngày 21/11/2026. Muốn biết kiểm định của một trường còn hiệu lực hay không, hãy tra trên trang của tổ chức kiểm định (CIS, WASC, NEASC, IB) hoặc đề nghị trường cho xem văn bản."
+          "text": "TP.HCM còn nhiều trường quốc tế và song ngữ khác. Bảng chỉ gồm những trường mà eno.vn đọc được thông tin chương trình và địa chỉ trên trang của chính trường. Muốn biết kiểm định của một trường còn hiệu lực hay không, hãy tra trên trang của tổ chức kiểm định (CIS, WASC, NEASC, IB) hoặc đề nghị trường cho xem văn bản."
         }
       ]
     },
     {
       "id": "hoc-phi-truong-quoc-te-tphcm-2026-2027",
-      "title": "Học phí trường quốc tế TP.HCM năm học 2026-2027 là bao nhiêu?",
+      "title": "Học phí các trường quốc tế tại TP.HCM năm học 2026-2027 là bao nhiêu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Trong 4 trường đăng biểu phí 2026-2027 thẳng trên trang web, học phí năm thấp nhất là {{vnd:196350000}} (lớp Pre-Nursery, Nursery học nửa ngày ở ABCIS) và cao nhất là {{vnd:1055300000}} (lớp 11-12 ở ISHCMC). Mọi số liệu dưới đây lấy từ trang học phí của chính trường, đọc ngày 22/11/2026."
+          "text": "Ở 5 trường đăng biểu phí 2026-2027 thẳng trên web, học phí năm thấp nhất là {{vnd:196350000}} (Pre-Nursery, Nursery học nửa ngày ở ABCIS). Mức cao nhất là {{vnd:1055300000}} (lớp 11-12 ở ISHCMC). Mọi số liệu dưới đây lấy từ trang học phí của chính trường, đọc ngày 11/12/2026."
         },
         {
           "type": "table",
-          "caption": "Học phí năm học 2026-2027 theo biểu phí trường tự công bố (đọc ngày 22/11/2026)",
+          "caption": "Học phí năm học 2026-2027 theo biểu phí trường tự công bố (đọc ngày 11/12/2026)",
           "headers": [
             "Trường",
             "Học phí năm, khối thấp nhất",
@@ -131,71 +132,140 @@
               "[ISHCMC](https://www.ishcmc.com/admission/tuition-fees)",
               "{{vnd:287400000}} (Early Explorers 2, học nửa ngày)",
               "{{vnd:1055300000}} (lớp 11-12)",
-              "Học phí lớp 1-12 đã gồm phí phát triển {{vnd:67500000}}. Phí nhập học {{vnd:25000000}} (mầm non) hoặc {{vnd:50000000}} (lớp 1-12)."
+              "Học phí lớp 1-12 đã gồm phí phát triển {{vnd:67500000}}. Phí nhập học {{vnd:25000000}} (mầm non) hoặc {{vnd:50000000}} (lớp 1-12); anh chị em vào sau được giảm 50% phí này. Xe buýt, ăn trưa và phí thi IB ghi trong file biểu phí PDF."
             ],
             [
               "[SSIS](https://www.ssis.edu.vn/admissions/tuition-and-fees)",
-              "{{vnd:530192000}} (EC3-4, học phí đủ, trả theo 4 đợt mỗi quý)",
-              "{{vnd:924546000}} (lớp 11-12, học phí đủ, trả theo 4 đợt mỗi quý)",
-              "Nếu trả đủ một lần trước 25/6/2026, trường giảm 6%: {{vnd:498380000}} (EC3-4) đến {{vnd:869073000}} (lớp 11-12). Phí hồ sơ {{vnd:10000000}}, phí đăng ký {{vnd:60000000}}, cọc {{vnd:45000000}} (được trừ vào học phí)."
+              "{{vnd:530192000}} (EC3-4, trả theo 4 đợt mỗi quý)",
+              "{{vnd:924546000}} (lớp 11-12, trả theo 4 đợt mỗi quý)",
+              "Trả đủ một lần trước 25/6/2026 thì được giảm 6%: {{vnd:498380000}} (EC3-4) đến {{vnd:869073000}} (lớp 11-12). Phí hồ sơ {{vnd:10000000}}. Phí đăng ký {{vnd:60000000}} cho học sinh mới. Cọc {{vnd:45000000}} mỗi năm, không hoàn, được trừ vào hóa đơn học phí."
             ],
             [
               "[TAS](https://tas.edu.vn/admissions-page/fee-schedule)",
               "{{vnd:254200000}} (Pre-Nursery, Nursery)",
               "{{vnd:767000000}} (lớp 11-12)",
-              "Phí hồ sơ {{vnd:5800000}}, phí đăng ký {{vnd:30000000-55000000}} tùy khối."
+              "Phí hồ sơ {{vnd:5800000}}. Phí đăng ký {{vnd:30000000-55000000}} tùy khối, không hoàn. Hỗ trợ tiếng Anh (EAL) tính riêng: {{vnd:39900000}} một năm ở tiểu học, {{vnd:50700000}} ở THCS-THPT. Xe buýt và ăn trưa tính riêng; trên trang, bảng phí này còn ghi năm 2025-2026."
             ],
             [
               "[ABCIS](https://www.theabcis.com/admission/school-fees/)",
               "{{vnd:196350000}} (Pre-Nursery, Nursery học nửa ngày)",
               "{{vnd:837930000}} (Year 12-13)",
-              "Theo trang học phí của ABCIS, đọc ngày 23/11/2026, học phí năm trong bảng là mức đóng một lần, trước hoặc đúng ngày 1/8/2026; đóng theo 3 đợt (1/8/2026, 4/11/2026 và 12/3/2027) thì tổng số tiền cao hơn. Phí đăng ký {{vnd:14500000-38400000}}. Cọc {{vnd:22000000}} cho Year 1 đến Year 13, chỉ được hoàn nếu phụ huynh báo bằng văn bản trước 90 ngày; khối mầm non (Pre-Nursery, Nursery, Reception) không đóng cọc. Thi IGCSE {{vnd:4800000}} một môn."
+              "Học phí năm là mức đóng một lần, trước hoặc đúng ngày 1/8/2026, rẻ hơn khoảng 10% so với đóng 3 đợt. Phí đăng ký {{vnd:14500000-38400000}}, không hoàn. Thi IGCSE {{vnd:4800000}} một môn."
+            ],
+            [
+              "[BVIS](https://www.nordangliaeducation.com/vi/bvis-hcmc/admissions/tuition-fees)",
+              "{{vnd:259200000}} (Nursery F1, F2; mức cả năm sau giảm)",
+              "{{vnd:708800000}} (Grade 12-13; mức cả năm sau giảm)",
+              "Phí ghi danh {{vnd:3700000}}. Phí nhập học {{vnd:73300000}}, khối mầm non {{vnd:24500000}}. Cọc {{vnd:36700000}}. Học phí đã gồm bữa trưa, học liệu, hỗ trợ ngôn ngữ và phí thi chứng chỉ quốc tế."
             ]
           ]
         },
         {
-          "type": "p",
-          "text": "Ở cấp tiểu học, theo biểu phí 2026-2027 do từng trường công bố (đọc ngày 22/11/2026), học phí năm lớp 1 ở TAS thấp hơn ở SSIS và ISHCMC."
-        },
-        {
-          "type": "table",
-          "caption": "Học phí năm cấp tiểu học 2026-2027, theo biểu phí của từng trường (đọc ngày 22/11/2026)",
-          "headers": [
-            "Trường",
-            "Khối",
-            "Học phí năm"
-          ],
-          "rows": [
-            [
-              "TAS",
-              "Lớp 1",
-              "{{vnd:564600000}}"
-            ],
-            [
-              "SSIS",
-              "Lớp 1-5 (học phí đủ, trả theo 4 đợt mỗi quý)",
-              "{{vnd:730808000}}"
-            ],
-            [
-              "ISHCMC",
-              "Lớp 1-2 (đã gồm phí phát triển)",
-              "{{vnd:769900000}}"
-            ]
-          ]
+          "type": "h3",
+          "text": "Học phí SSIS 2026 trả một lần hay theo quý?"
         },
         {
           "type": "p",
-          "text": "Các trường sau có công bố biểu phí 2026-2027, nhưng chỉ dưới dạng file PDF hoặc hình ảnh mà eno.vn không trích được số liệu ngày 22/11/2026. Phụ huynh nên mở file trên trang của chính trường: [BIS HCMC](https://www.nordangliaeducation.com/bis-hcmc/admissions/tuition-fees), [BVIS](https://www.nordangliaeducation.com/vi/bvis-hcmc/admissions/tuition-fees), [AIS](https://www.aisvietnam.com/admissions/fees) và [Trường Quốc tế Canada (CIS)](https://cis.edu.vn/vi/tuyen-sinh/hoc-phi). Trường [Việt Úc (VAS)](https://www.vas.edu.vn/en/tuition-fees) thì cho tra học phí 2026-2027 bằng công cụ trên web, chọn cấp học, hệ và cơ sở, hoặc đăng ký để nhận biểu phí. Trang tuyển sinh của EIS không ghi học phí và dẫn sang một trang phí riêng."
+          "text": "Theo [trang học phí của SSIS](https://www.ssis.edu.vn/admissions/tuition-and-fees), SSIS cho chọn một trong hai cách trả. Cách thứ nhất là 4 đợt không hoàn lại, đóng vào 25/6, 25/9, 25/11 và 25/2, lần lượt 35%, 25%, 25% và 15% học phí. Cách thứ hai là trả đủ một lần trước 25/6/2026 để được giảm 6%. Hạn này đã qua, nên học sinh nhập học giữa năm cần hỏi phòng tài chính của trường về lịch đóng."
+        },
+        {
+          "type": "h3",
+          "text": "Học phí trường BIS Quận 2 xem ở đâu?"
         },
         {
           "type": "p",
-          "text": "Một số khoản phí lẻ đã đọc được trên trang HTML: BVIS thu phí ghi danh {{vnd:3700000}}, phí nhập học {{vnd:73300000}} ({{vnd:24500000}} với khối mầm non) và tiền cọc {{vnd:36700000}}. Theo trang này, học phí BVIS đã gồm bữa trưa, học liệu và phí thi quốc tế."
+          "text": "[BIS HCMC](https://www.nordangliaeducation.com/bis-hcmc/admissions/tuition-fees) có 3 cơ sở ở Phường An Khánh (Thảo Điền, Quận 2 cũ) và đăng học phí 2026-2027 trong hai file PDF. Một file dành cho toàn trường, file còn lại dành cho khối mầm non (Early Years Foundation Stage) và Fundinotots. Trang HTML không ghi số tiền, chỉ liệt kê phí hồ sơ, phí đăng ký (đều không hoàn) và tiền cọc. Tiền cọc được hoàn nếu phụ huynh báo bằng văn bản trước 90 ngày."
+        },
+        {
+          "type": "p",
+          "text": "Các trường sau cũng không ghi học phí bằng chữ trên trang web. [AIS](https://www.aisvietnam.com/admissions/fees) để biểu phí 2026-2027 trong file PDF. [Trường Quốc tế Canada (CIS)](https://cis.edu.vn/vi/tuyen-sinh/hoc-phi) ở Phường Tân Mỹ đăng học phí dưới dạng hình ảnh, và file biểu phí chi tiết trên trang đã ghi năm học 2027-2028. [Việt Úc (VAS)](https://www.vas.edu.vn/en/tuition-fees) cho tra học phí 2026-2027 bằng công cụ trên web: chọn cấp học, hệ và cơ sở, hoặc đăng ký để nhận biểu phí. Trang tuyển sinh của EIS không ghi học phí và dẫn sang một trang phí riêng."
         },
         {
           "type": "callout",
           "tone": "warning",
           "title": "So sánh tổng chi phí, đừng chỉ nhìn học phí",
-          "text": "Mỗi trường gộp khoản phí theo một kiểu. Học phí ISHCMC lớp 1-12 đã gồm phí phát triển, còn SSIS tính riêng phí đăng ký, ăn trưa, xe buýt, phí thi AP/IB và yêu cầu học sinh lớp 4-12 tự mang MacBook. TAS tính riêng xe buýt và ăn trưa. Trước khi so sánh, hãy cộng học phí, phí một lần cho học sinh mới, xe buýt và ăn trưa của cùng một khối lớp."
+          "text": "Mỗi trường gộp khoản phí theo một kiểu. Học phí ISHCMC lớp 1-12 đã gồm phí phát triển. Học phí BVIS đã gồm bữa trưa và phí thi quốc tế. TAS thì tính riêng xe buýt, ăn trưa và lớp hỗ trợ tiếng Anh. SSIS thu cọc mỗi năm. Trước khi so sánh, hãy cộng học phí, phí một lần cho học sinh mới, xe buýt và ăn trưa của cùng một khối lớp."
+        }
+      ]
+    },
+    {
+      "id": "hoc-phi-truong-quoc-te-cap-1-cap-2",
+      "title": "Học phí trường quốc tế cấp 1 và cấp 2 ở TP.HCM là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Theo biểu phí 2026-2027 do từng trường công bố, đọc ngày 11/12/2026, học phí năm cấp 1 ở 5 trường có số liệu nằm trong khoảng {{vnd:489400000-837100000}}. Mức thấp nhất là Grade 1 ở BVIS, cao nhất là lớp 5 ở ISHCMC. Trường hệ Anh như BVIS và ABCIS xếp lớp theo năm sinh và gọi tên khối khác với lớp của Việt Nam. Vì vậy, hãy đối chiếu năm sinh của con với biểu phí của trường. Ví dụ, BVIS ghi Grade 1 dành cho trẻ sinh năm 2021."
+        },
+        {
+          "type": "table",
+          "caption": "Học phí năm cấp tiểu học 2026-2027, theo biểu phí của từng trường (đọc ngày 11/12/2026)",
+          "headers": [
+            "Trường",
+            "Khối (theo tên của trường)",
+            "Học phí năm"
+          ],
+          "rows": [
+            [
+              "BVIS",
+              "Grade 1 / Grade 2 / Grade 3-4 / Grade 5-6 (mức cả năm sau giảm)",
+              "{{vnd:489400000}} / {{vnd:496600000}} / {{vnd:511100000}} / {{vnd:513500000}}"
+            ],
+            [
+              "ABCIS",
+              "Year 1-2 / Year 3-4 / Year 5-6 (đóng một lần)",
+              "{{vnd:531190000}} / {{vnd:611680000}} / {{vnd:630890000}}"
+            ],
+            [
+              "TAS",
+              "Lớp 1-3 / lớp 4 / lớp 5",
+              "{{vnd:564600000}} / {{vnd:568700000}} / {{vnd:573000000}}"
+            ],
+            [
+              "SSIS",
+              "Lớp 1-5 (trả theo 4 đợt / trả đủ một lần trước 25/6/2026)",
+              "{{vnd:730808000}} / {{vnd:686960000}}"
+            ],
+            [
+              "ISHCMC",
+              "Lớp 1-2 / lớp 3-4 / lớp 5 (đã gồm phí phát triển)",
+              "{{vnd:769900000}} / {{vnd:816800000}} / {{vnd:837100000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ở cấp 2 (lớp 6-9), theo cùng các biểu phí trên, học phí năm của 4 trường có tách số liệu theo khối nằm trong khoảng {{vnd:513500000-982400000}}. Trang học phí của SSIS chỉ được eno.vn đối chiếu ở các khối EC3-4, lớp 1-5 và lớp 11-12, nên bảng dưới không ghi SSIS."
+        },
+        {
+          "type": "table",
+          "caption": "Học phí năm cấp THCS 2026-2027, theo biểu phí của từng trường (đọc ngày 11/12/2026)",
+          "headers": [
+            "Trường",
+            "Khối (theo tên của trường)",
+            "Học phí năm"
+          ],
+          "rows": [
+            [
+              "BVIS",
+              "Grade 6 / Grade 7 / Grade 8-9 (mức cả năm sau giảm)",
+              "{{vnd:513500000}} / {{vnd:614700000}} / {{vnd:626000000}}"
+            ],
+            [
+              "TAS",
+              "Lớp 6-8 / lớp 9",
+              "{{vnd:638600000}} / {{vnd:708300000}}"
+            ],
+            [
+              "ABCIS",
+              "Year 7-9 / Year 10-11 (đóng một lần)",
+              "{{vnd:734580000}} / {{vnd:803480000}}"
+            ],
+            [
+              "ISHCMC",
+              "Lớp 6-8 / lớp 9-10 (đã gồm phí phát triển)",
+              "{{vnd:942400000}} / {{vnd:982400000}}"
+            ]
+          ]
         }
       ]
     },
@@ -205,11 +275,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Với khối mầm non năm học 2026-2027, mức học phí năm thấp nhất mà eno.vn đọc được là {{vnd:196350000}} (Pre-Nursery và Nursery học nửa ngày ở ABCIS) và cao nhất là {{vnd:702400000}} (Kindergarten ở ISHCMC). Với lớp 3-4 tuổi, mức cao nhất trong bảng là {{vnd:530192000}} (EC3-4 ở SSIS, học phí đủ trả theo 4 đợt mỗi quý); nếu trả đủ một lần trước 25/6/2026, mức này là {{vnd:498380000}}. Lớp học nửa ngày và lớp cả ngày có giá khác nhau, nên hãy hỏi rõ giờ học trước khi so sánh."
+          "text": "Với khối mầm non năm học 2026-2027, học phí năm thấp nhất mà eno.vn đọc được ngày 11/12/2026 là {{vnd:196350000}}, cho lớp Pre-Nursery và Nursery học nửa ngày ở ABCIS. Mức cao nhất là {{vnd:702400000}}, cho lớp Kindergarten ở ISHCMC. Lớp học nửa ngày và lớp cả ngày có giá khác nhau, nên hãy hỏi rõ giờ học trước khi so sánh."
         },
         {
           "type": "table",
-          "caption": "Học phí năm khối mầm non 2026-2027, theo biểu phí của từng trường (đọc ngày 22/11/2026)",
+          "caption": "Học phí năm khối mầm non 2026-2027, theo biểu phí của từng trường (đọc ngày 11/12/2026)",
           "headers": [
             "Trường",
             "Khối",
@@ -218,8 +288,8 @@
           "rows": [
             [
               "ABCIS",
-              "Pre-Nursery và Nursery, học nửa ngày",
-              "{{vnd:196350000}}"
+              "Pre-Nursery và Nursery học nửa ngày / cả ngày; Reception",
+              "{{vnd:196350000}} / {{vnd:325500000}}; {{vnd:385800000}}"
             ],
             [
               "TAS",
@@ -227,8 +297,13 @@
               "{{vnd:254200000}} / {{vnd:312900000}} / {{vnd:350300000}}"
             ],
             [
+              "BVIS",
+              "Nursery F1, F2 / Nursery F3 (mức cả năm sau giảm)",
+              "{{vnd:259200000}} / {{vnd:350800000}}"
+            ],
+            [
               "ISHCMC",
-              "Early Explorers 2 học nửa ngày / cả ngày, Early Explorers 3",
+              "Early Explorers 2 học nửa ngày / Early Explorers 2 cả ngày và Early Explorers 3",
               "{{vnd:287400000}} / {{vnd:396000000}}"
             ],
             [
@@ -238,18 +313,18 @@
             ],
             [
               "SSIS",
-              "EC3-4 (học phí đủ, trả theo 4 đợt mỗi quý / trả đủ một lần trước 25/6/2026, giảm 6%)",
+              "EC3-4 (trả theo 4 đợt / trả đủ một lần trước 25/6/2026, giảm 6%)",
               "{{vnd:530192000}} / {{vnd:498380000}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Trang học phí của ABCIS và ISHCMC chỉ ghi \"Half day\" (học nửa ngày) và \"Full day\" (cả ngày), không ghi giờ học của lớp học nửa ngày. Theo [trang giờ học của ISHCMC](https://www.ishcmc.com/school-timings), đọc ngày 22/11/2026, Early Explorers 2 và 3 vào lớp lúc 7:45-8:00 và tan lúc 13:45, còn Early Explorers 4 tan lúc 14:45, nhưng trang này không tách giờ của lớp học nửa ngày. Phụ huynh nên hỏi trường giờ đón con của lớp học nửa ngày trước khi đăng ký."
+          "text": "Trang học phí của ABCIS và ISHCMC chỉ ghi \"Half day\" (học nửa ngày) và \"Full day\" (cả ngày), không ghi giờ của lớp học nửa ngày. Theo [trang giờ học của ISHCMC](https://www.ishcmc.com/school-timings), Early Explorers 2 và 3 vào lớp lúc 7:45-8:00 và tan lúc 13:45, còn Early Explorers 4 tan lúc 14:45. Trang này không tách giờ của lớp học nửa ngày, nên phụ huynh nên hỏi trường giờ đón con trước khi đăng ký."
         },
         {
           "type": "p",
-          "text": "BIS HCMC có biểu phí riêng cho khối mầm non (Early Years Foundation Stage và Fundinotots), còn BVIS nhận trẻ từ 0 tuổi ở lớp Fundinotots. Cả hai trường đều để biểu phí trong file PDF trên trang tuyển sinh."
+          "text": "BIS HCMC có biểu phí riêng cho khối mầm non (Early Years Foundation Stage và Fundinotots), để trong file PDF. BVIS nhận trẻ từ 0 tuổi ở lớp Fundinotots, nhưng bảng học phí HTML của BVIS bắt đầu từ lớp Nursery F1."
         }
       ]
     },
@@ -263,7 +338,7 @@
         },
         {
           "type": "p",
-          "text": "Theo [trang học phí của VAS](https://www.vas.edu.vn/en/tuition-fees), đọc ngày 22/11/2026, phần Cambridge chiếm khoảng 45-50% chương trình ở hệ CEP, khoảng 50-65% ở hệ CAP và tới 70-85% ở hệ CAPI."
+          "text": "Theo [trang học phí của VAS](https://www.vas.edu.vn/en/tuition-fees), phần Cambridge chiếm khoảng 45-50% chương trình ở hệ CEP, khoảng 50-65% ở hệ CAP và tới 70-85% ở hệ CAPI."
         },
         {
           "type": "p",
@@ -271,15 +346,15 @@
         },
         {
           "type": "h3",
-          "text": "Quy định pháp lý phụ huynh nên biết"
+          "text": "Bộ GD&ĐT và Sở GD&ĐT cấp phép cho trường quốc tế thế nào?"
         },
         {
           "type": "ul",
           "items": [
-            "**Trường có vốn đầu tư nước ngoài** hoạt động theo Nghị định 86/2018/NĐ-CP, có hiệu lực từ 1/8/2018. Theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/bo-quy-dinh-tre-duoi-5-tuoi-khong-duoc-hoc-truong-quoc-te-186-16738-article.html), nghị định này yêu cầu số học sinh Việt Nam học chương trình nước ngoài phải ít hơn 50% tổng số học sinh, và đã bỏ quy định cấm trẻ Việt Nam dưới 5 tuổi học chương trình nước ngoài.",
-            "**Nghị định 124/2024/NĐ-CP** sửa đổi Nghị định 86. Theo [VietnamPlus](https://www.vietnamplus.vn/giam-thu-tuc--siet-chat-luong-hop-tac-dau-tu-nuoc-ngoai-trong-giao-duc-post986419.vnp) (tháng 10/2024), chương trình nước ngoài dạy ở Việt Nam phải được cơ quan giáo dục nước ngoài công nhận hoặc đã được kiểm định, phải đã dạy trực tiếp ở nước ngoài ít nhất 5 năm, và trường phải xin ý kiến cơ quan quản lý giáo dục địa phương.",
-            "**Ai cấp phép ở TP.HCM**: theo [Báo Giáo dục Việt Nam](https://giaoduc.net.vn/tphcm-so-gddt-yeu-cau-truong-ten-goi-co-chua-cum-tu-quoc-te-quoc-gia-ra-soat-doi-ten-post263866.gd) (6/11/2026), Giám đốc Sở GD&ĐT quyết định thành lập hoặc cho phép thành lập, đình chỉ, giải thể và cấp phép hoạt động giáo dục cho các cơ sở trong phạm vi được phân cấp.",
-            "**Tên trường có chữ \"quốc tế\"**: Nghị định 360/2026/NĐ-CP không cho dùng chữ \"quốc tế\", \"quốc gia\" trong tên trường nếu việc đó có thể gây hiểu nhầm về tư cách pháp lý, phạm vi hoạt động hoặc sự bảo trợ của Nhà nước. Theo [Luật sư Việt Nam](https://lsvn.vn/truong-co-ten-quoc-te-quoc-gia-gay-hieu-nham-phai-doi-ten-trong-12-thang-a179485.html), trường thành lập trước 17/9/2026 thuộc diện này phải làm thủ tục đổi tên trong 12 tháng, tức trước 17/9/2027. Sở GD&ĐT TP.HCM đã yêu cầu các trường rà soát tên theo văn bản 11687/SGDĐT-TCCB, ký ngày 30/10/2026."
+            "**Trường có vốn đầu tư nước ngoài** hoạt động theo Nghị định 86/2018/NĐ-CP, có hiệu lực từ 1/8/2018. Theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/bo-quy-dinh-tre-duoi-5-tuoi-khong-duoc-hoc-truong-quoc-te-186-16738-article.html), nghị định này yêu cầu số học sinh Việt Nam học chương trình nước ngoài phải ít hơn 50% tổng số học sinh. Nghị định cũng bỏ quy định cấm trẻ Việt Nam dưới 5 tuổi học chương trình nước ngoài.",
+            "**Nghị định 124/2024/NĐ-CP** sửa đổi Nghị định 86. Theo [VietnamPlus](https://www.vietnamplus.vn/giam-thu-tuc--siet-chat-luong-hop-tac-dau-tu-nuoc-ngoai-trong-giao-duc-post986419.vnp) (21/10/2024), chương trình nước ngoài dạy ở Việt Nam phải được cơ quan giáo dục nước ngoài công nhận hoặc đã được kiểm định. Chương trình đó cũng phải đã dạy trực tiếp ở nước ngoài ít nhất 5 năm, và trường phải xin ý kiến cơ quan quản lý giáo dục địa phương.",
+            "**Ai cấp phép ở TP.HCM**: theo [Báo Giáo dục Việt Nam](https://giaoduc.net.vn/tphcm-so-gddt-yeu-cau-truong-ten-goi-co-chua-cum-tu-quoc-te-quoc-gia-ra-soat-doi-ten-post263866.gd) (6/11/2026), Giám đốc Sở GD&ĐT quyết định thành lập hoặc cho phép thành lập, đình chỉ hoạt động các cơ sở trong phạm vi được phân cấp. Giám đốc Sở cũng cấp phép hoạt động giáo dục cho các cơ sở này.",
+            "**Tên trường có chữ \"quốc tế\"**: Nghị định 360/2026/NĐ-CP không cho dùng chữ \"quốc tế\", \"quốc gia\" trong tên trường nếu việc đó có thể gây hiểu nhầm về tư cách pháp lý, phạm vi hoạt động hoặc sự bảo trợ của Nhà nước. Theo [Luật sư Việt Nam](https://lsvn.vn/truong-co-ten-quoc-te-quoc-gia-gay-hieu-nham-phai-doi-ten-trong-12-thang-a179485.html), trường thành lập trước 17/9/2026 thuộc diện này phải làm xong thủ tục đổi tên trong 12 tháng, tức trước 17/9/2027. Sở GD&ĐT TP.HCM đã yêu cầu các trường rà soát tên theo văn bản 11687/SGDĐT-TCCB, ký ngày 30/10/2026."
           ]
         },
         {
@@ -296,20 +371,20 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Ba nguồn đánh giá đáng tin nhất là báo cáo kiểm định và thanh tra của tổ chức độc lập, ý kiến của giáo viên từng làm ở trường và buổi tham quan trường. Danh hiệu \"trường tốt nhất\" trên các trang tổng hợp thường không cho biết tiêu chí chấm. eno.vn cũng không gọi trường nào là tốt nhất."
+          "text": "Phụ huynh có thể dựa vào ba nguồn: báo cáo kiểm định và thanh tra của tổ chức độc lập, ý kiến của giáo viên từng làm ở trường và buổi tham quan trường. Mỗi nguồn cho thấy một mặt khác nhau, nên hãy dùng cả ba."
         },
         {
           "type": "ul",
           "items": [
             "**Kiểm định và thanh tra**: CIS, WASC, NEASC, IB và thanh tra BSO đánh giá trường theo bộ tiêu chuẩn đã công bố. Ví dụ, ABCIS có báo cáo thanh tra BSO năm 2024 trên trang của trường. Hãy xin bản báo cáo đầy đủ, đừng chỉ đọc phần trích dẫn trên trang chủ.",
-            "**Giáo viên từng làm ở trường**: [danh bạ trường học của eno.vn](/schools) liệt kê các trường quốc tế, trường song ngữ và trung tâm ngoại ngữ ở TP.HCM. Giáo viên từng làm việc hoặc phỏng vấn ở đâu thì có thể bình chọn và viết nhận xét cho trường đó, và mỗi nhận xét được kiểm duyệt trước khi đăng. Phần lớn trường hiện còn ít hoặc chưa có nhận xét nào.",
-            "**Bảng xếp hạng Teachers' Choice**: đợt bình chọn năm 2026 của giáo viên đóng ngày 31/12/2026 và hiện chưa có kết quả.",
-            "**Tham quan trường**: dự một buổi học, hỏi sĩ số lớp, tỷ lệ giáo viên nghỉ việc mỗi năm và trường hỗ trợ tiếng Anh (EAL) cho học sinh mới như thế nào."
+            "**Giáo viên từng làm ở trường**: [danh bạ trường học của eno.vn](/schools) liệt kê các trường quốc tế, trường song ngữ và trung tâm ngoại ngữ ở TP.HCM. Giáo viên từng làm việc hoặc phỏng vấn ở trường nào thì có thể bình chọn và viết nhận xét cho trường đó. Mỗi nhận xét được kiểm duyệt trước khi đăng. Phần lớn trường hiện còn ít hoặc chưa có nhận xét nào.",
+            "**Bảng xếp hạng Teachers' Choice trên eno.vn**: đợt bình chọn năm 2026 của giáo viên đóng ngày 31/12/2026 và hiện chưa có kết quả.",
+            "**Tham quan trường**: dự một buổi học, hỏi sĩ số lớp, tỷ lệ giáo viên nghỉ việc mỗi năm và cách trường hỗ trợ tiếng Anh (EAL) cho học sinh mới."
           ]
         },
         {
           "type": "p",
-          "text": "Nếu đang tìm việc ở trường quốc tế, xem hướng dẫn [việc làm ở trường quốc tế tại Việt Nam](/teach-in-vietnam/international-school-jobs-in-vietnam)."
+          "text": "Nếu đang tìm việc ở trường quốc tế, xem hướng dẫn [việc làm ở trường quốc tế tại Việt Nam](/teach-in-vietnam/international-school-jobs-in-vietnam) và [tuyển dụng giáo viên tiếng Anh TP.HCM](/huong-dan/viec-lam-giao-vien-tieng-anh-tphcm)."
         }
       ]
     },
@@ -323,7 +398,7 @@
         },
         {
           "type": "table",
-          "caption": "Trường theo cụm khu vực (địa chỉ theo trang web từng trường, đọc ngày 21/11/2026)",
+          "caption": "Trường theo cụm khu vực (địa chỉ theo trang web từng trường)",
           "headers": [
             "Cụm khu vực",
             "Trường trong bảng trên"
@@ -345,7 +420,7 @@
         },
         {
           "type": "p",
-          "text": "Để tìm nhà gần trường, xem [nhà cho thuê ở TP.HCM trên eno.vn](/c/rentals). [Chỉ số giá thuê TP.HCM](/hcmc-rent-index) cho biết giá chào thuê trung vị theo quận và loại nhà của các tin đăng trên eno.vn, và được cập nhật định kỳ. Giá theo từng khu có trong bài [giá thuê nhà TP.HCM theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan)."
+          "text": "Để tìm nhà gần trường, xem [nhà cho thuê ở TP.HCM trên eno.vn](/c/rentals). [Chỉ số giá thuê TP.HCM](/hcmc-rent-index) cho biết giá chào thuê trung vị theo quận và loại nhà của các tin đăng trên eno.vn, và được cập nhật định kỳ. Giá theo từng khu có trong bài [giá thuê nhà TP.HCM theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan) và bài [thuê nhà Quận 7, Phú Mỹ Hưng](/huong-dan/thue-nha-quan-7-phu-my-hung)."
         }
       ]
     },
@@ -362,7 +437,7 @@
             },
             {
               "title": "Lọc theo khu vực và ngân sách",
-              "text": "Cộng học phí với các khoản phí một lần, xe buýt và ăn trưa theo biểu phí 2026-2027 của từng trường, rồi so sánh với quãng đường từ nhà đến trường."
+              "text": "Cộng học phí với các khoản phí một lần, xe buýt và ăn trưa theo biểu phí 2026-2027 của từng trường, rồi so với quãng đường từ nhà đến trường."
             },
             {
               "title": "Kiểm tra giấy phép và kiểm định",
@@ -374,8 +449,23 @@
             },
             {
               "title": "Nộp hồ sơ và đóng phí giữ chỗ",
-              "text": "Đọc kỹ điều khoản hoàn phí trước khi đóng. Ví dụ, theo trang học phí của ABCIS và của BVIS, đọc ngày 23/11/2026, tiền cọc chỉ được hoàn nếu phụ huynh báo rút hồ sơ bằng văn bản trước 90 ngày."
+              "text": "Đọc kỹ điều khoản hoàn phí trước khi đóng. Theo trang học phí của ABCIS, BVIS và BIS HCMC, tiền cọc chỉ được hoàn nếu phụ huynh báo rút hồ sơ bằng văn bản trước 90 ngày. Còn tiền cọc của SSIS thì không hoàn và được trừ vào học phí."
             }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bai-nay-khong-de-cap",
+      "title": "Bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Trường quốc tế ở Hà Nội, Đà Nẵng và các tỉnh khác**: bài chỉ nói về TP.HCM.",
+            "**Học bổng và ưu đãi anh chị em**: mỗi trường có chính sách riêng, chỉ được ghi ở đây khi trang học phí nói rõ. Hãy hỏi phòng tuyển sinh của trường.",
+            "**Trường công lập và tư thục chỉ dạy chương trình Việt Nam**: bài không so sánh học phí các trường này.",
+            "**Việc làm cho giáo viên ở trường quốc tế**: xem [việc làm ở trường quốc tế tại Việt Nam](/teach-in-vietnam/international-school-jobs-in-vietnam)."
           ]
         }
       ]
@@ -383,32 +473,36 @@
   ],
   "faqs": [
     {
-      "q": "Học phí trường quốc tế ở TP.HCM năm 2026-2027 khoảng bao nhiêu?",
-      "a": "Học phí trường quốc tế ở TP.HCM năm học 2026-2027 thay đổi rất nhiều theo trường và khối lớp, từ lớp mầm non học nửa ngày đến lớp 12, hay Year 13 ở trường hệ Anh như ABCIS. eno.vn đã đối chiếu biểu phí do chính ISHCMC, SSIS, TAS và ABCIS công bố, và ghi mức thấp nhất, cao nhất của từng trường trong bảng học phí ở trên. Ngoài học phí, học sinh mới thường phải đóng thêm phí ghi danh, phí đăng ký và tiền cọc."
+      "q": "Học phí các trường quốc tế tại TP.HCM năm 2026-2027 là bao nhiêu?",
+      "a": "Học phí các trường quốc tế tại TP.HCM năm học 2026-2027 khác nhau nhiều theo trường và khối lớp. eno.vn đọc biểu phí do ISHCMC, SSIS, TAS, ABCIS và BVIS tự đăng trên web ngày 11/12/2026. Theo các biểu phí này, mức thấp nhất là lớp mầm non học nửa ngày ở ABCIS và mức cao nhất là lớp 11-12 ở ISHCMC. Số tiền cụ thể có trong bảng học phí ở trên. Học sinh mới còn đóng phí hồ sơ, phí đăng ký hoặc phí nhập học và tiền cọc."
     },
     {
-      "q": "Trường quốc tế và trường song ngữ khác nhau như thế nào?",
-      "a": "Trường quốc tế ở TP.HCM dạy chương trình nước ngoài như IB, Anh quốc hoặc Mỹ, học chủ yếu bằng tiếng Anh và cấp bằng như IGCSE, A Level hay IB Diploma. Trường song ngữ thường dạy chương trình Việt Nam kết hợp thêm phần chương trình quốc tế, với tỷ lệ tiếng Anh tùy trường, nên có thể cấp cả bằng Việt Nam lẫn chứng chỉ quốc tế. Muốn biết chắc trường thuộc loại hình nào, hãy hỏi giấy phép hoạt động của trường."
+      "q": "Học phí SSIS 2026-2027 bao nhiêu?",
+      "a": "Theo trang học phí của SSIS, học phí năm học 2026-2027 của SSIS (Saigon South International School, Phú Mỹ Hưng) có hai cách trả. Cách thứ nhất là trả theo 4 đợt mỗi quý. Cách thứ hai là trả đủ một lần trước 25/6/2026 để được giảm 6%. Mức của các khối EC3-4, lớp 1-5 và lớp 11-12 có trong bảng ở trên. Học sinh mới đóng thêm phí hồ sơ và phí đăng ký. Tiền cọc giữ chỗ thu mỗi năm và được trừ vào học phí."
     },
     {
-      "q": "Học sinh Việt Nam có được học trường quốc tế ở TP.HCM không?",
+      "q": "Học phí ISHCMC 2026-2027 bao nhiêu?",
+      "a": "Theo trang học phí của ISHCMC, đọc ngày 11/12/2026, học phí năm học 2026-2027 của ISHCMC (International School Ho Chi Minh City, Thảo Điền) tăng dần từ lớp Early Explorers 2 học nửa ngày đến lớp 11-12. Học phí lớp 1-12 đã gồm phí phát triển hằng năm. Học sinh mới đóng thêm phí nhập học một lần, và mức của khối mầm non thấp hơn mức của lớp 1-12. Xe buýt, ăn trưa và phí thi IB được ghi trong file biểu phí PDF của trường."
+    },
+    {
+      "q": "Học phí trường BIS quận 2 và BVIS HCM xem ở đâu?",
+      "a": "BIS HCMC (British International School, 3 cơ sở ở Thảo Điền, Quận 2 cũ) để học phí năm học 2026-2027 trong hai file PDF trên trang tuyển sinh của trường. Một file dành cho toàn trường, file còn lại dành cho khối mầm non và Fundinotots. BVIS là trường song ngữ Anh-Việt ở xã Bình Hưng. BVIS đăng bảng học phí 2026-2027 thẳng trên trang web, và học phí đã gồm bữa trưa, học liệu và phí thi chứng chỉ quốc tế. Cả hai trường đều thuộc Nord Anglia Education."
+    },
+    {
+      "q": "Con tôi vào lớp 1 năm học 2026-2027 và nhà tôi ở Quận 7 cũ. Học phí trường quốc tế cấp 1 ở TP.HCM khoảng bao nhiêu?",
+      "a": "Học phí trường quốc tế cấp 1 ở TP.HCM năm học 2026-2027 khác nhau theo trường. eno.vn đọc biểu phí mà từng trường đăng trên web ngày 11/12/2026. Ở Quận 7 cũ có SSIS tại Phú Mỹ Hưng. Gần đó, phía nam có ABCIS và BVIS ở xã Bình Hưng. Bảng học phí cấp 1 ở trên so sánh lớp 1-5 của BVIS, ABCIS, TAS, SSIS và ISHCMC. Trường hệ Anh xếp lớp theo năm sinh, nên hãy đối chiếu năm sinh của con với biểu phí."
+    },
+    {
+      "q": "Tôi là phụ huynh người Việt. Con tôi có được học trường quốc tế ở TP.HCM không?",
       "a": "Học sinh Việt Nam được học trường quốc tế ở TP.HCM. Theo Nghị định 86/2018/NĐ-CP, tại trường có vốn đầu tư nước ngoài, số học sinh Việt Nam học chương trình nước ngoài phải ít hơn 50% tổng số học sinh. Nghị định này cũng bỏ quy định cũ cấm trẻ Việt Nam dưới 5 tuổi học chương trình nước ngoài. Vì có giới hạn tỷ lệ, một số trường có thể hết chỗ dành cho học sinh Việt Nam ở một số khối lớp."
     },
     {
-      "q": "International school Ho Chi Minh City đánh giá ở đâu đáng tin?",
-      "a": "Đánh giá trường quốc tế ở TP.HCM đáng tin nhất đến từ báo cáo kiểm định, thanh tra độc lập (CIS, WASC, NEASC, IB, BSO) và từ giáo viên từng làm ở trường. Danh bạ trường học của eno.vn cho phép giáo viên từng làm việc hoặc phỏng vấn ở trường bình chọn và viết nhận xét, có kiểm duyệt trước khi đăng. Tuy vậy, phần lớn trường hiện còn ít nhận xét, và đợt bình chọn năm 2026 đóng ngày 31/12/2026."
-    },
-    {
       "q": "Trường quốc tế tốt nhất TP.HCM là trường nào?",
-      "a": "Không có cách xếp hạng chính thức nào cho trường quốc tế tốt nhất ở TP.HCM. Trường phù hợp tùy vào hệ chương trình con cần (IB, Anh hay Mỹ), khu vực gia đình sống và ngân sách. eno.vn không gọi trường nào là tốt nhất. Đợt bình chọn Teachers' Choice năm 2026 dành cho giáo viên đóng ngày 31/12/2026 và hiện chưa có kết quả. Hãy so sánh kiểm định, học phí và tham quan trường trước khi quyết định."
+      "a": "Không có bảng xếp hạng chính thức nào cho trường quốc tế ở TP.HCM. Trường phù hợp tùy vào hệ chương trình con cần (IB, Anh hay Mỹ), khu vực gia đình sống và ngân sách. Trên danh bạ trường học của eno.vn, đợt bình chọn Teachers' Choice năm 2026 dành cho giáo viên đóng ngày 31/12/2026 và hiện chưa có kết quả. Hãy so sánh kiểm định và học phí, rồi tham quan trường trước khi quyết định."
     },
     {
       "q": "Trường mầm non quốc tế ở TP.HCM nhận trẻ từ mấy tuổi?",
-      "a": "Mỗi trường mầm non quốc tế ở TP.HCM nhận trẻ từ một độ tuổi khác nhau, theo trang web của chính trường. BVIS có lớp Fundinotots cho trẻ từ 0 đến 36 tháng. TAS nhận trẻ từ 18 tháng. Cơ sở Thảo Điền của AIS nhận trẻ từ 1,5 tuổi. BIS HCMC và EIS nhận trẻ từ 2 tuổi, còn ABCIS nhận từ 3 tuổi. Lớp học nửa ngày và lớp cả ngày có học phí khác nhau."
-    },
-    {
-      "q": "Trường có chữ quốc tế trong tên có phải trường quốc tế không?",
-      "a": "Chữ \"quốc tế\" trong tên không chứng minh trường có vốn đầu tư nước ngoài hay dạy chương trình nước ngoài. Nghị định 360/2026/NĐ-CP không cho dùng chữ \"quốc tế\" trong tên trường nếu việc đó có thể gây hiểu nhầm về tư cách pháp lý. Trường thành lập trước 17/9/2026 thuộc diện này phải đổi tên trước 17/9/2027. Phụ huynh nên xem giấy phép hoạt động giáo dục của trường."
+      "a": "Mỗi trường mầm non quốc tế ở TP.HCM nhận trẻ từ một độ tuổi khác nhau, theo trang web của chính trường. BVIS có lớp Fundinotots cho trẻ từ 0 đến 3 tuổi. TAS và AIS nhận trẻ từ 18 tháng. BIS HCMC và EIS nhận trẻ từ 2 tuổi, còn ABCIS nhận từ 3 tuổi. Ở trường mầm non quốc tế, lớp học nửa ngày và lớp cả ngày có học phí khác nhau."
     }
   ],
   "sources": [
@@ -438,14 +532,14 @@
       "url": "https://www.theabcis.com/admission/school-fees/"
     },
     {
-      "title": "Tuition Fees",
-      "publisher": "British International School HCMC (Nord Anglia Education)",
-      "url": "https://www.nordangliaeducation.com/bis-hcmc/admissions/tuition-fees"
-    },
-    {
       "title": "Học phí tại Trường Quốc tế Anh Việt BVIS TP.HCM",
       "publisher": "BVIS HCMC (Nord Anglia Education)",
       "url": "https://www.nordangliaeducation.com/vi/bvis-hcmc/admissions/tuition-fees"
+    },
+    {
+      "title": "Tuition Fees",
+      "publisher": "British International School HCMC (Nord Anglia Education)",
+      "url": "https://www.nordangliaeducation.com/bis-hcmc/admissions/tuition-fees"
     },
     {
       "title": "Fees",
@@ -534,7 +628,7 @@
     "international-school-jobs-in-vietnam",
     "healthcare-and-health-insurance-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-23",
+  "lastChecked": "2026-12-11",
   "images": {
     "hero": {
       "id": "735290450ef505d9271e21aedb55a25c0d0aed654ebe4fd859f1403c9bc140e5",
@@ -556,7 +650,7 @@
         "id": "0231110ee390f9552e2f01480c4a8a39f8e6edcc02c0196efbb1dec692129181",
         "w": 1448,
         "h": 1086,
-        "after": "chon-truong-theo-khu-vuc-va-nha-o",
+        "after": "danh-gia-truong-quoc-te-tphcm",
         "alt": "Phụ huynh và trẻ đi trên lối uốn cong giữa ngôi nhà và khu học tập giả tưởng, xung quanh có nhiều cây xanh.",
         "caption": "Cân nhắc việc đi lại giữa nhà và trường."
       }

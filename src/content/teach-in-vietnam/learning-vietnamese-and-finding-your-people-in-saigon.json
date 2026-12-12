@@ -489,5 +489,24 @@
   "the-teaching-year-in-vietnam",
   "is-ho-chi-minh-city-safe"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "8ce2799312f4ea7ab33c805714d88ae69073674dca612d08b7d8b0e0009c05dd",
+   "w": 1672,
+   "h": 941,
+   "alt": "A tutor and four learners exchange gestures around a table, with tropical greenery and a city street behind them.",
+   "caption": "Learning Vietnamese and finding connection in Ho Chi Minh City."
+  },
+  "figures": [
+   {
+    "id": "6edfc7153aaca35949cb409bce899275ad03e8d229b244af1dbf29090393adb8",
+    "w": 1448,
+    "h": 1086,
+    "after": "self-study-plan",
+    "alt": "Two scenes show the same adult studying with a tutor under the sun and teaching a class beneath a crescent moon.",
+    "caption": "Making room for daytime Vietnamese study around evening teaching."
+   }
+  ]
+ }
 }

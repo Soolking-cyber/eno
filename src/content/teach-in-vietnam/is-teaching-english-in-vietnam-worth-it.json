@@ -528,5 +528,24 @@
   "how-to-become-an-english-teacher-in-vietnam",
   "teaching-english-in-ho-chi-minh-city"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "e26fa724a4dadb940fb98cfa27b01a1b8eead3ba8318ab9e595333f280449f96",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher presents abstract shapes to students in a classroom overlooking Ho Chi Minh City.",
+   "caption": "Teaching English and everyday life in Ho Chi Minh City."
+  },
+  "figures": [
+   {
+    "id": "f5f8ecff5f6fe90c912d917e434e82ca274e1af890649723094ea57484b131c9",
+    "w": 1448,
+    "h": 1086,
+    "after": "what-you-can-save",
+    "alt": "Plain tokens follow branching paths toward a modest home, food and transport, and a savings jar.",
+    "caption": "Balancing housing, everyday expenses and savings on a teacher’s income."
+   }
+  ]
+ }
 }

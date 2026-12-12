@@ -480,5 +480,24 @@
   "english-teacher-cv-and-demo-lesson-in-vietnam",
   "language-centre-jobs-in-ho-chi-minh-city"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "a351fd95a7f4b930a35dcff9d1dd905b9e22eca4d476391a67ab05c98a9433d6",
+   "w": 1672,
+   "h": 941,
+   "alt": "Three abstract learners sit around a table with speech bubbles containing colored sound waves and circles.",
+   "caption": "Practicing English pronunciation together, with attention to ending sounds."
+  },
+  "figures": [
+   {
+    "id": "dca02f13bd4b0e4dedcb3776807d48edc9c741fe374aa88734f88b61d97510a3",
+    "w": 1448,
+    "h": 1086,
+    "after": "final-consonants-and-ending-sounds",
+    "alt": "Two chains of sound shapes contrast a missing endpoint with an orange final bead highlighted by a magnifying glass.",
+    "caption": "Noticing and practicing the final sounds of English words."
+   }
+  ]
+ }
 }

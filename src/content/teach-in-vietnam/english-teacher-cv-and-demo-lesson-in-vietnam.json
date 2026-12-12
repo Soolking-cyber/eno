@@ -514,5 +514,24 @@
   "teaching-young-learners-in-vietnam",
   "vietnamese-classroom-culture-for-english-teachers"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "333fcc810b1694425c5d2f70ebd0ab9404fb592e5ed2d3867c1503992073a2d8",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher applicant reviews abstract documents beside a video interview and a classroom with participating learners.",
+   "caption": "Preparing for an ESL teacher application, interview and demo lesson in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "bd249fbe20cef8a23836e5aae6d0deaef41fb89633cebd250120fb0895e1efe1",
+    "w": 1448,
+    "h": 1086,
+    "after": "demo-lesson-plan",
+    "alt": "A teacher introduces a picture card, learners practise in pairs, and one learner responds as the teacher listens.",
+    "caption": "A focused demo lesson moves from introduction to pair practice and a final check."
+   }
+  ]
+ }
 }

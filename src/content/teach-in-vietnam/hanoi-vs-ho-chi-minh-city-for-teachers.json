@@ -486,5 +486,24 @@
   "finding-a-teaching-job-in-vietnam",
   "is-teaching-english-in-vietnam-worth-it"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "040a2e1a579d1bda3a857b40e95afb4565edece629deaacd09fabdc242bb9195",
+   "w": 1672,
+   "h": 941,
+   "alt": "Three teachers holding books stand before a blended scene of Hanoi's lake, Ho Chi Minh City's skyline and Da Nang's coast.",
+   "caption": "Choosing between Hanoi, Ho Chi Minh City and Da Nang as a teacher."
+  },
+  "figures": [
+   {
+    "id": "0397e9ba8eb3158b48419c026437d8b06f9c7844929db8b68f511ce4ecf3e64b",
+    "w": 1448,
+    "h": 1086,
+    "after": "climate-and-air",
+    "alt": "Three panels show a teacher in Hanoi's winter mist, sunshine and rain in Ho Chi Minh City, and coastal storms in Da Nang.",
+    "caption": "Hanoi's damp winter, Ho Chi Minh City's heat and rain, and Da Nang's storms."
+   }
+  ]
+ }
 }

@@ -483,5 +483,24 @@
   "english-teaching-contracts-in-vietnam",
   "moving-to-vietnam-with-family-as-a-teacher"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "4aaf008e6678700fdcdf1fc78c9d3fb6fedc63711934108d556dd8d34c7db846",
+   "w": 1672,
+   "h": 941,
+   "alt": "A visitor and doctor stand beside a large shield outside an illustrated hospital framed by tropical trees and city buildings.",
+   "caption": "International hospitals and health insurance in Ho Chi Minh City."
+  },
+  "figures": [
+   {
+    "id": "77089dba6bb856ffdba14b51220be95468630caebfc0ad4e858bf8f7cc009f00",
+    "w": 1448,
+    "h": 1086,
+    "after": "private-international-insurance",
+    "alt": "A shield surrounds a patient and doctor, with illustrations of a hospital bed, an ambulance and an airplane nearby.",
+    "caption": "What to consider when choosing private health insurance."
+   }
+  ]
+ }
 }

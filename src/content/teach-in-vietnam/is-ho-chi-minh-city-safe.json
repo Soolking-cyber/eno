@@ -547,5 +547,24 @@
   "teaching-job-scams-in-vietnam",
   "where-to-live-in-ho-chi-minh-city-as-a-teacher"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "9feac9f675f719b1519b4b3da57bbe92e59d9a54c002e796717fe60a376cfb80",
+   "w": 1672,
+   "h": 941,
+   "alt": "A traveler holds a crossbody bag on a tree-lined sidewalk as motorbikes pass beneath Ho Chi Minh City's skyline.",
+   "caption": "Everyday street safety in Ho Chi Minh City."
+  },
+  "figures": [
+   {
+    "id": "bb24de99fc6daedae2efaf29a79da0c3b7afc8d5e0f8a491ee6358f1572570c3",
+    "w": 1448,
+    "h": 1086,
+    "after": "phone-and-bag-snatching",
+    "alt": "A traveler uses a phone beside a building, with a crossbody bag away from the road as a motorbike passes.",
+    "caption": "Keep belongings close and step away from the curb before using your phone."
+   }
+  ]
+ }
 }

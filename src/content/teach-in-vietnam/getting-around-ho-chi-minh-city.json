@@ -567,5 +567,32 @@
   "english-teacher-workload-and-schedules-in-vietnam",
   "is-ho-chi-minh-city-safe"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "23150cc370e6d5aa04410594c5f5d04eb033464b18fccc1560d78f3b7f9958fb",
+   "w": 1672,
+   "h": 941,
+   "alt": "Helmeted motorbike riders share a city scene with a bus and an elevated metro train among tropical trees.",
+   "caption": "Ways to get around Ho Chi Minh City."
+  },
+  "figures": [
+   {
+    "id": "0c196b57fec211ea103a66576d4ef6ad92ff3038a1690cb9a595e32ffd5335f8",
+    "w": 1448,
+    "h": 1086,
+    "after": "split-shifts",
+    "alt": "A helmeted commuter carrying a satchel rides a scooter along a curving street connecting three buildings.",
+    "caption": "Travelling between centres during a split-shift working day."
+   },
+   {
+    "id": "c1b209da1dcd5893c48dacd22237cd09ef9f7e52c490f0942ae7ad54fc211c7b",
+    "w": 1448,
+    "h": 1086,
+    "after": "rain-and-flooding",
+    "alt": "A helmeted commuter stands beside a parked scooter under an awning, looking at a flooded street in heavy rain.",
+    "caption": "Rainy-season conditions can complicate the commute."
+   }
+  ]
+ }
 }

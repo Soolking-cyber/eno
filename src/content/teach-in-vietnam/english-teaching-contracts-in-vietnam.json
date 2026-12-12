@@ -600,5 +600,24 @@
   "social-and-health-insurance-for-foreign-teachers-in-vietnam",
   "leaving-vietnam-checklist-for-teachers"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "b2587710f8bd931c9a7a9298fd3a6b2c6adf4eaaf25defe0ab3474b32a48febe",
+   "w": 1672,
+   "h": 941,
+   "alt": "Two faceless figures review a symbolic contract across a desk, with balanced scales and a teaching board nearby.",
+   "caption": "Checking an English teaching contract in Vietnam before signing."
+  },
+  "figures": [
+   {
+    "id": "490a4b77e477c9266a3cddf37b413e46bb39e3289b5a7c6e9198d6033679a0d5",
+    "w": 1448,
+    "h": 1086,
+    "after": "hours-holidays-and-tet",
+    "alt": "A calendar with coloured squares sits beside a clock, plain coins, books and a branch of yellow apricot blossoms.",
+    "caption": "Teaching hours, public holidays and Tet pay are terms to check."
+   }
+  ]
+ }
 }

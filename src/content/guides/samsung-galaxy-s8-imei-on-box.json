@@ -1,25 +1,25 @@
 {
   "slug": "samsung-galaxy-s8-imei-on-box",
-  "title": "IMEI number on a Samsung S8 box: where it is, how to check",
-  "description": "Where the IMEI is on a Galaxy S8 box label, how to read it and match it to the phone, and the checks to make in Vietnam before you buy used.",
-  "h1": "Where to find the IMEI on a Samsung Galaxy S8 box, and how to check it matches the phone",
+  "title": "IMEI number on a Samsung S8 or S10 box: where to find it",
+  "description": "Where the IMEI is on a Galaxy S8 or S10 box label, how to read it and match it to the phone, and the checks to make in Vietnam before you buy used.",
+  "h1": "Where to find the IMEI on a Samsung Galaxy S8 or S10 box, and how to check it matches the phone",
   "eyebrow": "Buying a used phone",
-  "intro": "The IMEI on a Samsung Galaxy S8 box is the 15-digit number on the label sticker outside the box, printed next to the serial number and model number. Samsung says the original box may list the full IMEI. Before you buy a used S8, dial star, hash, 0, 6, hash on the phone and check that the number on screen is exactly the one on the box.",
+  "intro": "The IMEI on a Samsung Galaxy S8 box is the 15-digit number on the label sticker outside the box, printed next to the serial number and model number, and Samsung's advice is the same for an S10 box. Samsung says the original box may list the full IMEI. Before you buy a used S8, dial star, hash, 0, 6, hash on the phone and check that the number on screen is exactly the one on the box.",
   "keyPoints": [
     "An IMEI is **15 digits**: 14 identifying digits and a check digit. The first 8 are the Type Allocation Code, which identifies the model.",
     "The box label, the screen after dialling **\\*#06#**, and **Settings > About phone** should all show the same IMEI. If they don't match, don't buy the phone.",
     "A dual-SIM S8 usually has **two IMEIs**. The box and the phone have to agree on both.",
-    "With a broken screen you can still reach Settings with a USB mouse or a TV, Samsung says. Google's Find Hub (formerly Find My Device) also shows the IMEI.",
-    "Samsung Vietnam's [warranty check](https://www.samsung.com/vn/support/mobiledevices/warranty-check) accepts an IMEI or serial number. To find out whether an IMEI is blocked, for example because the phone was reported lost or stolen, **ask your mobile network operator** (nhà mạng: Viettel, VinaPhone or MobiFone)."
+    "With a broken screen you can still reach Settings with a USB mouse or a TV, Samsung says. Google's [Find Hub](https://support.google.com/android/answer/6160491?hl=en) at android.com/find also shows the IMEI.",
+    "Samsung Vietnam's [warranty check](https://www.samsung.com/vn/support/mobiledevices/warranty-check) accepts an IMEI or serial number. To find out whether an IMEI is blocked, for example because the phone was reported lost or stolen, **ask your mobile network operator** (nhà mạng: Viettel, VinaPhone or MobiFone). A buyer can't \"clean\" a blocked IMEI."
   ],
   "sections": [
     {
       "id": "where-is-the-imei-on-a-samsung-s8-box",
-      "title": "Where is the IMEI number on a Samsung S8 box?",
+      "title": "Where is the IMEI number on a Samsung S8 or S10 box?",
       "blocks": [
         {
           "type": "p",
-          "text": "The IMEI is on the printed label sticker on the outside of the box, beside or under a barcode, together with the serial number and the model number. According to [Samsung's support pages](https://www.samsung.com/us/support/answer/ANS00048604/), as of November 2026, \"the original box may list the device's full IMEI and serial number\"."
+          "text": "The IMEI is written on the printed label sticker on the outside of the phone box, beside or under a barcode, together with the serial number and the model number. According to [Samsung's support pages](https://www.samsung.com/us/support/answer/ANS00048604/), as of December 2026, \"the original box may list the device's full IMEI and serial number\"."
         },
         {
           "type": "p",
@@ -27,11 +27,19 @@
         },
         {
           "type": "h3",
-          "text": "What else is on the box label?"
+          "text": "Is the IMEI in the same place on a Samsung S10 box?"
         },
         {
           "type": "p",
-          "text": "The label also has the **serial number (S/N)** and the **model number**. Samsung's [Canadian support page](https://www.samsung.com/ca/support/mobile-devices/galaxy-phone-imei/) gives SM-G950W as the model number of certain S8 models. The letters after G950 depend on the market the phone was sold in, so a different suffix is not a fault in itself. What matters is that the box and the phone show the same model."
+          "text": "Yes, look for the same label. Samsung's support pages give one set of instructions for all Galaxy phones, and they say the original box may list the full IMEI and serial number. The pages don't show an S10 label, so read an S10 box the way this guide describes. Then match it to the phone in the same way: \\*#06# and Settings > About phone."
+        },
+        {
+          "type": "h3",
+          "text": "Are the serial number, model name and model number on the box too?"
+        },
+        {
+          "type": "p",
+          "text": "Yes. The label also has the **serial number (S/N)** and the **model number**. Samsung's [Canadian support page](https://www.samsung.com/ca/support/mobile-devices/galaxy-phone-imei/) gives SM-G950W as the model number of certain S8 models. The letters after G950 depend on the market the phone was sold in, so a different suffix is not a fault in itself. What matters is that the box and the phone show the same model."
         },
         {
           "type": "callout",
@@ -51,7 +59,7 @@
         },
         {
           "type": "table",
-          "caption": "Numbers on a Samsung phone box and what they mean. Sources: Samsung support pages and Wikipedia's IMEI article, read 26 November 2026",
+          "caption": "Numbers on a Samsung phone box and what they mean. Sources: Samsung support pages and Wikipedia's IMEI article, read 11 December 2026",
           "headers": [
             "Number on the label",
             "What it looks like",
@@ -165,7 +173,7 @@
         },
         {
           "type": "p",
-          "text": "Use the box, and if you can, reach Settings another way. Samsung's Irish page says you can get into the settings menu by connecting a USB mouse or a TV. If the phone is signed in to a Google account, Google's Find Hub (formerly Find My Device) shows the IMEI: go to android.com/find and select Settings next to the phone. If the seller has a Samsung account, Samsung's US page says the Samsung Members app shows the numbers under Support. If a seller can't show you the IMEI from the phone itself, you're relying on the box alone, and that isn't enough."
+          "text": "Use the box, and if you can, reach Settings another way. Samsung's Irish page says you can get into the settings menu by connecting a USB mouse or a TV. If the phone is signed in to a Google account, Google's [Find Hub](https://support.google.com/android/answer/6160491?hl=en) shows the IMEI: go to android.com/find and select Settings next to the phone. Samsung's Irish page still calls this site Find My Device. If the seller has a Samsung account, Samsung's US page says the Samsung Members app shows the numbers under Support. If a seller can't show you the IMEI from the phone itself, you're relying on the box alone, and that isn't enough."
         }
       ]
     },
@@ -179,7 +187,7 @@
         },
         {
           "type": "table",
-          "caption": "IMEI checks for a used Samsung phone in Vietnam, as read on 27 November 2026",
+          "caption": "IMEI checks for a used Samsung phone in Vietnam, as read on 11 December 2026",
           "headers": [
             "Check",
             "Run by",
@@ -207,7 +215,7 @@
         },
         {
           "type": "p",
-          "text": "According to Samsung Vietnam's page, as of November 2026, the check returns the product's warranty activation date and expiry date. An S8 is long past any standard warranty, but an activation date still tells you the phone was registered in Samsung Vietnam's warranty system. A phone brought in from abroad may return no result, which proves nothing either way. To confirm warranty details, the page points you to Samsung Vietnam's customer care on Zalo."
+          "text": "According to Samsung Vietnam's page, as of December 2026, the check returns the product's warranty activation date and expiry date. An S8 is long past any standard warranty, but an activation date still tells you the phone was registered in Samsung Vietnam's warranty system. A phone brought in from abroad may return no result, which proves nothing either way. To confirm warranty details, the page points you to Samsung Vietnam's customer care on Zalo."
         },
         {
           "type": "h3",
@@ -215,13 +223,25 @@
         },
         {
           "type": "p",
-          "text": "No. GSMA Device Check, the GSMA's service for finding out whether a device has been flagged lost or stolen, needs a login. Its [login page](https://devicecheck.gsma.com/rtlapp) asks for a User ID and password, and as of November 2026 lists its users as government agencies, such as law enforcement and regulators, and businesses, such as device traders, insurers and repair centres. The GSMA's [Device Check FAQ](https://devicecheck.gsma.com/rtlapp/faqs/) says consumers should contact their wireless provider, so a private buyer asks the network operator instead."
+          "text": "No. GSMA Device Check, the GSMA's service for finding out whether a device has been flagged lost or stolen, needs a login. Its [login page](https://devicecheck.gsma.com/rtlapp) asks for a User ID and password, and as of December 2026 lists its users as government agencies, such as law enforcement and regulators, and businesses, such as device traders, insurers and repair centres. The GSMA's [Device Check FAQ](https://devicecheck.gsma.com/rtlapp/faqs/) says consumers should contact their wireless provider, so a private buyer asks the network operator instead."
+        },
+        {
+          "type": "h3",
+          "text": "Can you clean a blocked IMEI on a Galaxy S8?"
+        },
+        {
+          "type": "p",
+          "text": "No, a buyer can't clean an IMEI. A block is recorded by the network, not on the phone. According to [Wikipedia's IMEI article](https://en.wikipedia.org/wiki/International_Mobile_Equipment_Identity), the owner of a stolen phone can have their carrier block its IMEI, and the block can still work after the thief changes the SIM card. The [GSMA's Device Check FAQ](https://devicecheck.gsma.com/rtlapp/faqs/) says consumers who think a Block List status is wrong should contact their wireless provider. It also says a device found after it was flagged should be returned to the organisation that flagged it."
+        },
+        {
+          "type": "p",
+          "text": "Changing the IMEI itself is tampering, and the GSMA treats a tampered electronic identity as a warning sign. Wikipedia's article says that in the UK, changing a phone's IMEI can be an offence under the Mobile Telephones (Re-programming) Act. When a seller says a phone has a \"clean IMEI\", don't take their word for it. Ask your operator yourself."
         },
         {
           "type": "callout",
           "tone": "note",
           "title": "Will an S8 work on Vietnamese networks?",
-          "text": "A clean IMEI doesn't tell you whether an older phone works on Vietnamese networks since 2G was switched off. That depends on network rules, which our guide to [buying a phone in Vietnam](/guides/buy-phone-in-vietnam) covers. Put your own SIM in the phone and make a call before you pay. Since April 2026, moving your SIM to another phone can make your operator suspend outgoing calls and texts until you redo face verification in VNeID or the operator's app."
+          "text": "A clean IMEI doesn't tell you whether an older phone works on Vietnamese networks since 2G was switched off. That depends on network rules, which our guide to [buying a phone in Vietnam](/guides/buy-phone-in-vietnam) covers. Put your own SIM in the phone and make a call before you pay. Under Circular 08/2026/TT-BKHCN, moving your SIM to another phone can make your operator suspend outgoing calls and texts until you redo face verification. According to [VietNamNet](https://vietnamnet.vn/en/biometric-verification-required-for-mobile-device-changes-from-april-15-2505924.html), as of April 2026, this applies from 15 April 2026. Subscribers already verified through a level-2 VNeID account or a chip-based ID card are covered from 15 June 2026. If you don't verify within 30 days, all services are suspended. Ask your operator how to verify."
         },
         {
           "type": "p",
@@ -250,7 +270,7 @@
         {
           "type": "ul",
           "items": [
-            "Other Galaxy models. Samsung's support pages give the same methods for any Galaxy phone, but box labels differ by model and year. For a newer model, see [S26 Ultra colours](/guides/samsung-galaxy-s26-ultra-colors).",
+            "Box labels for every Galaxy model. Samsung's support pages give the same methods for any Galaxy phone, including the S10, but this guide doesn't show each model's label. For a newer model, see [S26 Ultra colours](/guides/samsung-galaxy-s26-ultra-colors).",
             "Which phones work on Vietnamese networks since 2G was switched off: see [buying a phone in Vietnam](/guides/buy-phone-in-vietnam) and [the cheapest phones in Vietnam](/guides/cheapest-phone-in-vietnam).",
             "What to do if your own phone is stolen. Ask your mobile provider about blocking its IMEI, and report the theft to the police.",
             "Repair history and battery health. An IMEI check shows neither, so ask a Samsung service centre to inspect the phone."
@@ -265,12 +285,16 @@
       "a": "The IMEI number on a Samsung Galaxy S8 box is printed on the label sticker on the outside of the box, near a barcode and next to the serial number and model number. Samsung's support pages say the original box may list the device's full IMEI and serial number. The box of a dual-SIM S8 usually shows two IMEIs, labelled IMEI 1 and IMEI 2."
     },
     {
+      "q": "I'm buying a used Samsung S10 in Vietnam. Where is the IMEI number on its box?",
+      "a": "The IMEI number on a Samsung Galaxy S10 box is on the printed label sticker outside the box, the same place as on an S8 box. Samsung's support pages give the same advice for all Galaxy phones: the original box may list the full IMEI and serial number. Before you pay, dial star, hash, 0, 6, hash on the S10 and check that every digit matches the box."
+    },
+    {
       "q": "Is the IMEI on a Samsung box the same as on the phone?",
       "a": "The IMEI on a Samsung box should be exactly the same as the IMEI the phone shows when you dial star, hash, 0, 6, hash, or open Settings and then About phone. If even one digit is different, the box belongs to another phone, or the phone has had parts swapped or its identity changed. Don't buy a used Samsung phone whose IMEI doesn't match its box."
     },
     {
-      "q": "How do I check the IMEI on a Samsung S8 without the box?",
-      "a": "Without the box, you can find a Samsung Galaxy S8's IMEI by dialling star, hash, 0, 6, hash in the Phone app, or by opening Settings and then About phone. Samsung also says the IMEI is printed in small text on the back of the device. Google's Find Hub (formerly Find My Device) shows the IMEI of a phone signed in to a Google account, and the Samsung Members app shows it for a registered phone."
+      "q": "I've lost the box of my Galaxy S8. How do I check its IMEI without the box?",
+      "a": "Without the box, you can find a Samsung Galaxy S8's IMEI by dialling star, hash, 0, 6, hash in the Phone app, or by opening Settings and then About phone. Samsung also says the IMEI is printed in small text on the back of the device. Google's Find Hub at android.com/find shows the IMEI of a phone signed in to a Google account, and the Samsung Members app shows it for a registered phone."
     },
     {
       "q": "How many digits is a Samsung IMEI number?",
@@ -321,13 +345,23 @@
       "url": "https://devicecheck.gsma.com/rtlapp/faqs/"
     },
     {
+      "title": "Find, secure, or erase a lost Android device",
+      "publisher": "Google",
+      "url": "https://support.google.com/android/answer/6160491?hl=en"
+    },
+    {
+      "title": "Biometric verification required for mobile device changes from April 15",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/en/biometric-verification-required-for-mobile-device-changes-from-april-15-2505924.html"
+    },
+    {
       "title": "International Mobile Equipment Identity",
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/International_Mobile_Equipment_Identity"
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-27",
+  "lastChecked": "2026-12-11",
   "images": {
     "hero": {
       "id": "becb8d1f9e566e621eb3802ef597513510262919fd8aa6e0125fce2a64d0f415",

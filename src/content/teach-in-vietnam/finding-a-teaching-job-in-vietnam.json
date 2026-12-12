@@ -570,5 +570,24 @@
   "vietnam-work-permit-for-english-teachers",
   "english-teacher-salary-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "6a7f34736c9139d67e0a327203c8b1ec737eb38a2c47e4272f9a51215147c7b8",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher holding a folder faces branching paths toward classrooms and a school amid stylized Vietnamese city scenery.",
+   "caption": "Exploring routes to teaching jobs in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "dc9b71f657dd0a0912dfae8f939cca7a7122d97e96ab96ffd0203221878d7beb",
+    "w": 1448,
+    "h": 1086,
+    "after": "checking-an-employer",
+    "alt": "A magnifying glass frames a school beside scenes of a conversation, a folder with a shield, and a classroom.",
+    "caption": "Checking an employer before accepting a teaching offer."
+   }
+  ]
+ }
 }

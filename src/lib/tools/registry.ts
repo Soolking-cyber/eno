@@ -29,5 +29,6 @@ export const TOOLS: readonly ToolEntry[] = [
   { slug: 'prepay-rent-discount-calculator', published: '2026-12-09', reviewed: '2026-12-08', reviewedDigest: '353e5e731f3cc9a5' },
   { slug: 'school-fees-total-cost-calculator', published: '2026-12-10', reviewed: '2026-12-10', reviewedDigest: 'b25f7d8c520b43d6' },
   { slug: 'sell-or-move-furniture-calculator', published: '2026-12-11', reviewed: '2026-12-10', reviewedDigest: '6cdeff98275e561b' },
+  { slug: 'electricity-bill-calculator', published: '2026-12-12', reviewed: '2026-12-11', reviewedDigest: 'b6ea963b36230b26' },
   // </generated-tools>
 ]

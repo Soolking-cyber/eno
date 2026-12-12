@@ -388,5 +388,24 @@
   "english-teaching-contracts-in-vietnam",
   "english-teacher-career-path-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "dfc9112023bdf5b3a7f3c35a8c8fec5677d6ce6d3f4f9470d371c88e05e9609a",
+   "w": 1672,
+   "h": 941,
+   "alt": "An open suitcase sits beside blank papers and a folder, with a Vietnamese cityscape and a departing plane behind.",
+   "caption": "Preparing to leave Vietnam at the end of a teaching job."
+  },
+  "figures": [
+   {
+    "id": "90b23dd216bc4f45ae2ec0c05b4c2074fd2bd3db18b872fab9230bb71d22a25b",
+    "w": 1448,
+    "h": 1086,
+    "after": "selling-up-and-handing-back-your-flat",
+    "alt": "Two hands exchange a key beside packed boxes of household belongings and an empty bookshelf.",
+    "caption": "Packing belongings and handing back your flat before departure."
+   }
+  ]
+ }
 }

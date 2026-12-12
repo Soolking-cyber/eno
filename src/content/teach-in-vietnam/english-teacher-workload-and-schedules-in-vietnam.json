@@ -622,5 +622,24 @@
   "where-to-live-in-ho-chi-minh-city-as-a-teacher",
   "types-of-english-teaching-jobs-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "434a9560afa75ca8a2f3a8a8cac8e15009b36dcff2ce454aed28530e00ae2ac9",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher holding books is surrounded by daytime and evening classrooms, a school building and a scooter commute.",
+   "caption": "Teaching schedules and workload in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "5517ce6e1bddaeca3132173c9ed5b43db176ca08ba9ebd74e37f15e8eb7a1c0e",
+    "w": 1448,
+    "h": 1086,
+    "after": "contact-paid-and-prep-hours",
+    "alt": "An iceberg illustration places a classroom above lesson preparation, travel between schools and waiting time.",
+    "caption": "Class hours are only part of a teacher’s workload."
+   }
+  ]
+ }
 }

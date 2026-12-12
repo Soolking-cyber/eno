@@ -557,5 +557,23 @@
   "banking-and-sending-money-home-from-vietnam",
   "private-tutoring-and-online-teaching-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "027c846ec871aa78d7d67afd31fb37ede8f09ba9f4b84a0faf2dbf3b8b0d9bb7",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher sits beside an open book, coins split between two trays, and a blank calendar near a school.",
+   "caption": "Personal income tax for foreign English teachers in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "a36e1ce02486d75ceec02ea65e889cf3af2b53ad26b3b086333cc300aab81ac1",
+    "w": 1448,
+    "h": 1086,
+    "after": "tax-residency-183-days",
+    "alt": "A teacher stands beside a blank calendar and a house with a key, linked to an airplane by a dotted path."
+   }
+  ]
+ }
 }

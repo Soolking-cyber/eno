@@ -479,5 +479,24 @@
   "finding-a-teaching-job-in-vietnam",
   "cost-of-living-in-ho-chi-minh-city-for-teachers"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "0a178ddc622fa4851a99481cd399c809a9afee6b5c50feee0fb29c8b997c1b84",
+   "w": 1672,
+   "h": 941,
+   "alt": "An illustrated teacher holds a folder beside a classroom, with a travel bag, blank papers and tropical city scenery.",
+   "caption": "Preparing to become an English teacher in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "eaf54114413476272b3ed280497acb8fe7348b14cb280d747a86a2caf83672e3",
+    "w": 1448,
+    "h": 1086,
+    "after": "timeline",
+    "alt": "A winding path connects blank papers, an hourglass, a stamp, a folder handover and a teacher entering a classroom.",
+    "caption": "Allow time for paperwork before your teaching start date."
+   }
+  ]
+ }
 }

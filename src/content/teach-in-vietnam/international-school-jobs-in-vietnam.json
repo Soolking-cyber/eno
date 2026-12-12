@@ -541,5 +541,24 @@
   "moving-to-vietnam-with-family-as-a-teacher",
   "types-of-english-teaching-jobs-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "2bd2ebe193dc24bf960e0816fc69e1d26df4ffc30fdc0b900af69666ffa1bcee",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher holds a portfolio beside pupils at a tropical school, with a blank certificate, books and a house in front.",
+   "caption": "Teaching careers at international schools in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "cd8a76cd3ccd54f6335f691cfa6f862522af7e489a10768b00a062f2d31f29df",
+    "w": 1448,
+    "h": 1086,
+    "after": "pay-and-packages",
+    "alt": "An open box holds coins, a house, an airplane and a medical shield, with two school buildings behind it.",
+    "caption": "School pay packages can include housing support, flights and medical cover."
+   }
+  ]
+ }
 }

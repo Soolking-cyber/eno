@@ -557,5 +557,24 @@
   "vietnam-work-permit-for-english-teachers",
   "is-ho-chi-minh-city-safe"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "9e40a9fa3e3a7c69695a3077588cda2fb91387457bb464f2c2caf041fe096694",
+   "w": 1672,
+   "h": 941,
+   "alt": "A helmeted rider stands beside a motorbike on a quiet Vietnamese street, with abstract licence cards and a permit booklet in front.",
+   "caption": "Motorbike licences and preparing to ride in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "72643c9eb7ad0669f3e76e2e9885bdcd8c1c3bb6ef8fcd859ea97ca6cc9de24f",
+    "w": 1448,
+    "h": 1086,
+    "after": "is-my-international-driving-permit-valid",
+    "alt": "An abstract open permit booklet and a separate licence card sit together beneath a simple motorbike silhouette.",
+    "caption": "Checking an international driving permit alongside your home licence."
+   }
+  ]
+ }
 }

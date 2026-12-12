@@ -1,14 +1,14 @@
 {
   "slug": "son-doong-tours",
-  "title": "Son Doong Tours: How to Choose and Book (2027-28)",
-  "description": "Son Doong tours have one operator. Here are its price, the fitness tests, the season, the cancellation rules and the Phong Nha cave treks to book if it is full.",
-  "h1": "Son Doong tours: what the expedition involves, what it costs and how to get a place",
+  "title": "Son Doong cave tours: booking, price and waitlist (2027-28)",
+  "description": "Son Doong cave tours have one operator, Oxalis. See the price, fitness tests, season, cancellation rules and the Phong Nha cave treks to book instead.",
+  "h1": "Son Doong cave tours with Oxalis: the expedition, booking, price, tickets and the waitlist question",
   "eyebrow": "Travel in Vietnam",
-  "intro": "Son Doong tours are sold by one licensed operator, Oxalis Adventure: a 6-day, 5-night expedition for groups of 10, January to August, and, as of November 2026, Oxalis says 2027 is fully booked; its tour page says both that 2028 is fully booked and that limited places remain. So the real choice is between waiting for a later season and booking a shorter Oxalis cave trek in the same national park. This guide sets out the price, the fitness tests and the cancellation rules, and compares the alternatives.",
+  "intro": "Son Doong cave tours are sold only by Oxalis Adventure, as a 6-day, 5-night expedition, and as of December 2026 Oxalis says its 2027 and 2028 departures are fully booked, with no waitlist on its booking pages. There are no separate Son Doong cave tickets: a booking is a place in a group of 10, January to August. So the real choice is between asking Oxalis about later seasons and booking a shorter Oxalis cave trek in the same national park.",
   "keyPoints": [
-    "**One operator.** Oxalis Adventure runs every Son Doong Cave Expedition. It calls oxalisadventure.com the official and only website for Oxalis tour bookings, so check any agent's departure against an Oxalis booking code.",
-    "**Price as of 27 November 2026:** {{vnd:80000000}} per person, according to the Oxalis tour page. This covers fees, VAT, meals, camping, safety gear and transfers in Dong Hoi, but not flights.",
-    "**Sold out for 2027:** according to Oxalis, as of November 2026. For 2028 its tour page says both \"fully booked\" and \"limited availability remaining\", so ask Oxalis. Vietnam News reported in January 2026 that the cave takes 1,000 visitors a year.",
+    "**One operator.** Oxalis Adventure runs every Son Doong Cave Expedition. Its [home page](https://oxalisadventure.com/) calls oxalisadventure.com the official and only website for Oxalis tour bookings. If you use an agent, check its departure directly with Oxalis.",
+    "**Price as of December 2026:** {{vnd:80000000}} per person, according to the [Oxalis tour page](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/). This covers fees, VAT, meals, camping, safety gear and transfers in Dong Hoi, but not flights.",
+    "**Sold out for 2027 and 2028:** the [Oxalis tour page](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/) says both seasons are fully booked, as of December 2026. It does not mention a waitlist. Vietnam News reported in January 2026 that the cave takes 1,000 visitors a year.",
     "**Strict entry rules:** you must be 18-70, have done an overnight trek with at least 1,000 m of total climbing in the past 12 months, and be able to run 5 km in under 45 minutes.",
     "**Cancellation is expensive:** more than 90 days out you lose a {{vnd:7000000}} processing fee. From 90 to 45 days out you lose half the price, and under 45 days you get no refund. Participants cannot be swapped."
   ],
@@ -19,31 +19,31 @@
       "blocks": [
         {
           "type": "p",
-          "text": "**Oxalis Adventure (Oxalis Company Limited) is the only company running Son Doong tours.** It has operated them since the expedition officially launched in 2014. [Vietnam News](https://vietnamnews.vn/life-style/1763572/son-doong-cave-expedition-tour-fully-booked-until-2027.html) calls Oxalis the only company licensed to operate the tours in Vietnam. Oxalis says the provincial authorities approved the expedition in 2013 and pilot tours ran in August that year."
+          "text": "**Oxalis Adventure (Oxalis Company Limited) is the only company running Son Doong tours.** Its [tour page](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/) calls it the only operator licensed to organise and run expeditions to Son Doong Cave. [Vietnam News](https://vietnamnews.vn/life-style/1763572/son-doong-cave-expedition-tour-fully-booked-until-2027.html) also calls Oxalis the only company licensed to operate the tours in Vietnam. According to [Oxalis's cave page](https://oxalisadventure.com/cave/son-doong-cave/), the authorities approved the expedition in 2013, pilot tours ran in August that year, and the expedition officially launched in 2014."
         },
         {
           "type": "p",
-          "text": "Son Doong is a cave nearly 9 km long, with a volume of 38.5 million cubic metres. It lies in the core zone of Phong Nha-Ke Bang National Park, in Thuong Trach commune, Quang Tri province. Before the 2025 province mergers that area was Quang Binh province. According to [Oxalis's cave page](https://oxalisadventure.com/cave/son-doong-cave/), a local man, Ho Khanh, found the entrance in 1990, and a British-Vietnamese team led by Howard Limbert surveyed it in 2009-2010."
+          "text": "Son Doong is a cave nearly 9 km long, with a volume of about 38.5 million cubic metres. It lies in the core zone of Phong Nha-Ke Bang National Park, in Thuong Trach commune, Quang Tri province. Before the 2025 province mergers that area was Quang Binh province. According to [Oxalis's cave page](https://oxalisadventure.com/cave/son-doong-cave/), a local man, Ho Khanh, found the entrance in 1990, and a British-Vietnamese team led by Howard Limbert surveyed it in 2009-2010."
         },
         {
           "type": "callout",
           "tone": "warning",
           "title": "Agents and look-alike listings",
-          "text": "Travel agencies and websites also advertise Son Doong tours. Oxalis describes [oxalisadventure.com](https://oxalisadventure.com/) as the official and only website for Oxalis tour bookings. If you book through an agent, ask which Oxalis departure date it holds, and get the Oxalis booking code before you pay."
+          "text": "Travel agencies and websites also advertise Son Doong tours and \"tickets\". Oxalis describes [oxalisadventure.com](https://oxalisadventure.com/) as the official and only website for Oxalis tour bookings. If you book through an agent, ask which Oxalis departure date it holds, and confirm that departure with Oxalis before you pay."
         }
       ]
     },
     {
       "id": "what-the-expedition-involves",
-      "title": "What does the Son Doong expedition involve?",
+      "title": "What does the Son Doong cave expedition involve?",
       "blocks": [
         {
           "type": "p",
-          "text": "The expedition involves about 28 km of jungle trekking, about 9 km inside the cave, roughly 50 river crossings and two nights camping in the cave. Oxalis lists it as 6 days, 5 nights at its \"Challenging\" grade, the hardest it offers. According to the [Oxalis tour page](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/), as of November 2026, the trip runs from January to August and stops in September because of the weather."
+          "text": "The expedition covers about 28 km: 19 km of trekking on jungle and mountain trails and 9 km inside the cave, with around 50 river and stream crossings and two nights camping in the cave. Oxalis lists it as 6 days, 5 nights at its \"Challenging\" grade, the hardest it offers. According to the [Oxalis tour page](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/), as of December 2026, the trip runs from January to August and closes in September because of the weather."
         },
         {
           "type": "table",
-          "caption": "Son Doong Cave Expedition, day by day (Oxalis Adventure tour page, read 27 November 2026)",
+          "caption": "Son Doong Cave Expedition, day by day (Oxalis Adventure tour page, read 11 December 2026)",
           "headers": [
             "Day",
             "What happens",
@@ -52,17 +52,17 @@
           "rows": [
             [
               "1",
-              "Arrive in Dong Hoi by 3pm, cave museum visit, compulsory safety briefing",
+              "Arrive in Dong Hoi by 3pm, museum visit, compulsory safety briefing",
               "Commander Lodge"
             ],
             [
               "2",
-              "About 14 km trek with around 30 knee-deep river crossings",
+              "About 14 km trek with around 30 knee-deep river crossings, via Doong village and Hang En cave",
               "Forest camp near the cave entrance"
             ],
             [
               "3",
-              "Descent into the main chamber, then on to the first doline (an open-roofed collapse in the cave)",
+              "Descent of about 80 m by harness into the cave, then on to the first doline (an open-roofed collapse in the cave)",
               "Doline 1 camp, inside the cave"
             ],
             [
@@ -72,19 +72,23 @@
             ],
             [
               "5",
-              "Underground lake, climb of the Great Wall (an 18 m ladder and about 72 m of steep rock), exit",
+              "Cave pearls, boat across the underground lake (or a walk if the water is low), climb of the Great Wall (an 18 m ladder, then more than 70 m of steep rock), exit",
               "Chay Lap Farmstay"
             ],
             [
-              "Last",
-              "Free morning, transfer back to Dong Hoi",
+              "6",
+              "Free morning, check-out at noon, transfer back to Dong Hoi",
               "—"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "A group of 10 guests goes with a cave expert, a tour guide, six safety assistants, two chefs and 18 porters. Porters carry up to 7 kg of your belongings. Anything you need while walking goes in your own 20-30 litre daypack. Tents are on raised platforms with mattresses and sleeping bags, and the cave camps have toilets and showers. Guides carry satellite phones, and Oxalis warns that medical help may take several hours to arrive."
+          "text": "A group of 10 guests goes with a cave expert, a tour guide, six safety assistants, two chefs and 18 porters. Oxalis says staff numbers may change with the group's fitness. Porters carry a dry bag of up to 7 kg per person. Anything you need while walking goes in your own 20-30 litre daypack."
+        },
+        {
+          "type": "p",
+          "text": "Tents stand on raised platforms and have a mattress, pillow and sleeping bag. Each campsite has toilets and showers. Guides carry satellite phones, and Oxalis warns that rescue and medical help may take several hours to arrive."
         }
       ]
     },
@@ -94,11 +98,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "A place on a shared (join-in) Son Doong expedition costs {{vnd:80000000}} per person, according to Oxalis Adventure, as of November 2026. Oxalis also quotes the price as US$3,000 per person. Its booking conditions say you pay by bank transfer in US dollars."
+          "text": "A place on a shared (join-in) Son Doong expedition costs {{vnd:80000000}} per person, according to the [Oxalis tour page](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/), as of December 2026. Oxalis also quotes the price as about US$3,000 per person. Its [booking conditions](https://oxalisadventure.com/about-us/booking-conditions/) say you pay by bank transfer in US dollars."
         },
         {
           "type": "table",
-          "caption": "What the Son Doong price includes (Oxalis tour page and booking conditions, read 27 November 2026)",
+          "caption": "What the Son Doong price includes (Oxalis tour page and booking conditions, read 11 December 2026)",
           "headers": [
             "Included",
             "Not included"
@@ -109,11 +113,11 @@
               "Flights or travel to Dong Hoi"
             ],
             [
-              "National park management and supervision fee (stated as US$20)",
+              "National park management fee (stated as US$20)",
               "Personal spending and shopping"
             ],
             [
-              "Pick-up and drop-off at Dong Hoi hotels, and transfers",
+              "Pick-up and drop-off in Dong Hoi, and transfers",
               "Transport outside the expedition"
             ],
             [
@@ -125,8 +129,8 @@
               "Cancellation cover (buy your own)"
             ],
             [
-              "The insurance required by Vietnamese law, paying up to {{vnd:50000000}} per case",
-              "Comprehensive medical and evacuation cover (recommended)"
+              "Travel insurance bought by Oxalis, paying up to {{vnd:50000000}} per case",
+              "Comprehensive personal cover (Oxalis recommends it)"
             ]
           ]
         },
@@ -142,16 +146,16 @@
       "blocks": [
         {
           "type": "p",
-          "text": "You need to be fit enough to trek and climb for four days running, and Oxalis sets specific tests. If you give false or incomplete health details, Oxalis can cancel your booking without a refund. Guides can also send you back during the trip, and a guest turned back loses the whole price."
+          "text": "You need to be fit enough to trek and climb for four days running, and Oxalis sets specific tests. If you give false or incomplete health details, Oxalis can cancel your booking without a refund."
         },
         {
           "type": "ul",
           "items": [
-            "Age 18 to 70. Nobody under 18 joins any Son Doong expedition, and Oxalis takes no guest over 70 on any tour.",
+            "Age 18 to 70, according to the [Oxalis tour page](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/).",
             "At least one overnight forest or mountain camping trek in the past 12 months, with at least 8 km a day and at least 1,000 m of total climbing.",
             "An outdoor 5 km run in under 45 minutes.",
-            "Climbing five flights of stairs without stopping and without dizziness, chest pain or unusual breathlessness.",
-            "Oxalis says the trip is likely to be unsuitable if your blood pressure is above 140/80, or if you have diabetes, a heart condition or a musculoskeletal condition. You must send a health update 45 days before departure."
+            "Climbing five flights of stairs continuously, without dizziness, chest pain or unusual breathlessness.",
+            "Oxalis says the trip may be unsuitable if your blood pressure is above 140/80, or if you have diabetes, a heart condition or a musculoskeletal condition. You must send a health update 45 days before departure."
           ]
         },
         {
@@ -160,17 +164,33 @@
         },
         {
           "type": "p",
-          "text": "Oxalis calls April and May the best time: the weather is mild, the landscape is green and there is mist inside the cave. January to March is cold, so you need a waterproof jacket and warm clothes for camp. June to August is the warmest period, when you can swim in the underground lakes. If you work at a school or language centre, check your leave against [the teaching year in Vietnam](/teach-in-vietnam/the-teaching-year-in-vietnam) before you commit to a date."
+          "text": "Oxalis calls April and May the best time: the weather is mild, the landscape is green and there is often mist inside the cave. January to March is cold, so you need a waterproof jacket and warm clothes for camp. June to August is the warmest period, when swimming in the underground lakes is best. If you work at a school or language centre, check your leave against [the teaching year in Vietnam](/teach-in-vietnam/the-teaching-year-in-vietnam) before you commit to a date."
         }
       ]
     },
     {
       "id": "how-to-book-son-doong",
-      "title": "How do you book a Son Doong tour?",
+      "title": "How does Son Doong cave booking work?",
       "blocks": [
         {
           "type": "p",
-          "text": "You book on Oxalis's own website: you choose a departure date, send a request with your health details, then pay within 24 hours of getting the invoice. As of November 2026, the Oxalis tour page says 2027 is fully booked; for 2028 it says both \"fully booked\" and \"limited availability remaining\". Its [availability calendar](https://oxalisadventure.com/check-availability/) does not mention a waiting list. To ask about later seasons, contact Oxalis through its website."
+          "text": "You book on Oxalis's own website: you choose a departure date, send a request with your health details, then pay within 24 hours of getting the invoice. As of December 2026, the [Oxalis tour page](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/) says the 2027 and 2028 expeditions are fully booked, and that departures are first come, first served."
+        },
+        {
+          "type": "h3",
+          "text": "Is there a Son Doong cave waitlist?"
+        },
+        {
+          "type": "p",
+          "text": "No waitlist is published. As of 11 December 2026, the Oxalis tour page, its [availability calendar](https://oxalisadventure.com/check-availability/) and its booking guide do not mention a waiting list. To ask about later seasons or a freed place, contact Oxalis through its website."
+        },
+        {
+          "type": "h3",
+          "text": "Can you buy Son Doong cave tickets?"
+        },
+        {
+          "type": "p",
+          "text": "No separate Son Doong tickets exist. The entrance and environmental service fee is part of the expedition price, so the only way in is a place on an Oxalis departure."
         },
         {
           "type": "steps",
@@ -184,16 +204,16 @@
               "text": "Choose a departure in the booking calendar. Enter your health, medication, diet and trekking history accurately, and add any extras such as transfers. Oxalis emails you a booking code."
             },
             {
-              "title": "Talk to a consultant",
-              "text": "Oxalis says a consultant contacts you within 48 working hours to confirm the details."
+              "title": "Wait for the invoice",
+              "text": "According to the [booking conditions](https://oxalisadventure.com/about-us/booking-conditions/), Oxalis sends the invoice and payment link within 2 working days of your reservation."
             },
             {
               "title": "Pay on time",
-              "text": "Pay by bank transfer within 24 hours of receiving the invoice and payment link, or the request may be cancelled automatically."
+              "text": "Pay by bank transfer within 24 hours of receiving the invoice and payment link, or the reservation is cancelled."
             },
             {
               "title": "Buy insurance and prepare",
-              "text": "Buy travel insurance that covers medical treatment, evacuation, guided caving and cancellation less than 90 days before departure. Then send your health update 45 days before you leave."
+              "text": "Buy travel insurance that covers medical treatment, evacuation, guided caving and cancellation. Then send your health update 45 days before you leave."
             }
           ]
         }
@@ -205,11 +225,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "You can cancel or change a Son Doong booking, but the earlier you do it, the more money you get back. Inside 45 days you get nothing back. You cannot pass your place to someone else: according to the [Oxalis booking conditions](https://oxalisadventure.com/about-us/booking-conditions/), the Son Doong expedition does not allow any change of participant."
+          "text": "You can cancel or change a Son Doong booking, but the earlier you do it, the more money you get back. Inside 45 days you get nothing back. You cannot pass your place to someone else: according to the [Oxalis booking conditions](https://oxalisadventure.com/about-us/booking-conditions/), Son Doong tours do not allow any change of participant."
         },
         {
           "type": "table",
-          "caption": "Refunds on a join-in Son Doong booking (Oxalis booking conditions, read 27 November 2026)",
+          "caption": "Refunds on a join-in Son Doong booking (Oxalis booking conditions, read 11 December 2026)",
           "headers": [
             "When you act",
             "If you cancel",
@@ -219,7 +239,7 @@
             [
               "More than 90 days before departure",
               "{{vnd:7000000}} processing fee per person, the rest refunded",
-              "No fee (you pay any price difference), if places are free"
+              "No fee (you pay any price difference)"
             ],
             [
               "90 to 45 days before",
@@ -235,7 +255,7 @@
         },
         {
           "type": "p",
-          "text": "If Oxalis cancels because of force majeure, it refunds the full tour price but not your flights or hotels. Refunds go back to the original card or account. Oxalis says domestic refunds take about 10-15 working days and international refunds 20-30."
+          "text": "These conditions apply to bookings made from 3 August 2026. If Oxalis cancels because of force majeure, it refunds the full tour price but not your flights or hotels. Refunds go back to the original card or account. Oxalis says domestic refunds take about 10-15 working days and international refunds 20-30."
         }
       ]
     },
@@ -245,11 +265,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The closest alternative is Oxalis's Hang En Cave Adventure. It follows the first part of the Son Doong route and camps inside Hang En, the cave the Rao Thuong river flows through before it reaches the Son Doong system. On its Son Doong page, Oxalis itself suggests Hang Ba or Tu Lan for people who cannot get a place."
+          "text": "The closest alternative is Oxalis's Hang En Cave Adventure. It follows the first part of the Son Doong route and camps inside Hang En, which Oxalis calls the natural gateway to Son Doong: the Rao Thuong river flows through Hang En and on into the Son Doong system. On its [Son Doong tour page](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/), Oxalis itself suggests Hang Ba or Tu Lan for people who cannot get a place."
         },
         {
           "type": "table",
-          "caption": "Oxalis caving treks compared (Oxalis tour pages, prices per person, read 27 November 2026)",
+          "caption": "Oxalis caving treks compared (Oxalis tour pages, prices per person, read 11 December 2026)",
           "headers": [
             "Tour",
             "Length and grade",
@@ -259,38 +279,38 @@
           ],
           "rows": [
             [
-              "Son Doong Cave Expedition",
-              "6 days, 5 nights; Challenging",
+              "[Son Doong Cave Expedition](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/)",
+              "6 days, 5 nights; Challenging; about 28 km",
               "{{vnd:80000000}}",
               "18-70; January to August",
               "10"
             ],
             [
-              "Hang Ba Deep Jungle Expedition",
+              "[Hang Ba Deep Jungle Expedition](https://oxalisadventure.com/tour/hang-ba-deep-jungle-expedition/)",
               "3 days, 2 nights; Challenging; about 22 km",
               "{{vnd:30000000}}",
               "18-70; December to mid-June",
               "Up to 8"
             ],
             [
-              "Tu Lan Cave Expedition",
+              "[Tu Lan Cave Expedition](https://oxalisadventure.com/tour/tu-lan-expedition/)",
               "5 days, 4 nights; Challenging; about 31 km",
               "{{vnd:18000000}}",
               "16-70; mid-November to mid-September",
               "Up to 10"
             ],
             [
-              "Hang En Cave Adventure",
-              "2 days, 1 night; Moderate; about 25 km",
+              "[Hang En Cave Adventure](https://oxalisadventure.com/tour/hang-en-adventure-cave-camp/)",
+              "2 days, 1 night; Moderate; about 26 km",
               "{{vnd:9500000}}",
-              "16-70; December to mid-September",
+              "16-70; December to mid-September (its FAQ says end of August)",
               "Up to 16"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Hang En has the easiest fitness test of the four. You need one overnight trek, or one or two day treks, of at least 6 km a day with at least 500 m of total climbing in the past 12 months, plus the same run and stair tests. Hang Ba and Tu Lan use the same test as Son Doong, so they are also a good way to find out whether you could manage Son Doong later."
+          "text": "Hang En has the easiest fitness test of the four. You need one overnight trek, or one or two day treks, of at least 6 km a day with at least 500 m of total climbing in the past 12 months, plus the same run and stair tests. Hang Ba and Tu Lan use the same trek test as Son Doong, so they are also a good way to find out whether you could manage Son Doong later."
         },
         {
           "type": "callout",
@@ -306,10 +326,10 @@
         {
           "type": "ul",
           "items": [
+            "My Son, the temple site people visit from Da Nang, is a different place from Son Doong cave: see eno.vn's guide to [My Son Sanctuary](/guides/my-son-sanctuary).",
             "Flights and other ways to get to Dong Hoi: check them with the airline or transport company.",
-            "Which travel insurance covers guided caving: ask the insurer, and make sure the policy covers cancellation less than 90 days before departure.",
-            "Whether a medical condition rules you out: ask your doctor first, then Oxalis.",
-            "Day trips to Phong Nha's show caves: these are run separately from the Oxalis expeditions compared here."
+            "Which travel insurance covers guided caving: ask the insurer, and make sure the policy covers cancellation close to departure.",
+            "Whether a medical condition rules you out: ask your doctor first, then Oxalis."
           ]
         }
       ]
@@ -317,36 +337,36 @@
   ],
   "faqs": [
     {
-      "q": "How much does a Son Doong tour cost?",
-      "a": "Oxalis Adventure prices the Son Doong Cave Expedition at US$3,000 per person, as of November 2026. That price includes VAT, the entrance and environmental service fee, park fees, meals, camping, safety gear and transfers in Dong Hoi. Flights to Dong Hoi, personal spending and extras are not included. The price in Vietnamese currency is in the costs section above."
+      "q": "How much is a Son Doong tour?",
+      "a": "Oxalis Adventure prices the Son Doong Cave Expedition at about US$3,000 per person, as of December 2026. That price includes VAT, the entrance and environmental service fee, park fees, meals, camping, safety gear and transfers in Dong Hoi. Flights to Dong Hoi, personal spending and extras are not included. The price in Vietnamese currency is in the costs section above."
     },
     {
-      "q": "Is Son Doong cave fully booked?",
-      "a": "For 2027, yes. As of November 2026, the Oxalis Adventure tour page says 2027 is fully booked; for 2028 it says both fully booked and limited availability remaining, so ask Oxalis. In January 2026 Vietnam News reported that the 2026 and 2027 seasons had sold out, with visitors capped at 1,000 a year. The Oxalis availability calendar does not mention a waiting list, so ask Oxalis directly about later seasons."
+      "q": "Is there a waitlist for Son Doong cave?",
+      "a": "Oxalis Adventure publishes no Son Doong waitlist. As of December 2026, the Oxalis tour page says the 2027 and 2028 Son Doong expeditions are fully booked and that departures are first come, first served, and neither the tour page nor the availability calendar mentions a waiting list. Vietnam News reported in January 2026 that visitors are capped at 1,000 a year. Contact Oxalis through its website to ask about later seasons."
     },
     {
-      "q": "Who is allowed to run tours into Son Doong cave?",
-      "a": "Oxalis Adventure (Oxalis Company Limited) is the only company running Son Doong cave tours, and Vietnam News describes it as the only company licensed to operate them in Vietnam. The expedition officially launched in 2014. Oxalis calls oxalisadventure.com the official and only website for Oxalis bookings, so check that any agent's departure has an Oxalis booking code."
+      "q": "Who runs Son Doong cave tours?",
+      "a": "Oxalis Adventure (Oxalis Company Limited) is the only company running Son Doong cave tours, and Vietnam News describes it as the only company licensed to operate them in Vietnam. The expedition officially launched in 2014. Oxalis calls oxalisadventure.com the official and only website for Oxalis bookings, so confirm any agent's Son Doong departure directly with Oxalis before paying."
     },
     {
       "q": "How fit do you need to be to visit Son Doong?",
-      "a": "Oxalis requires Son Doong guests to have done at least one overnight trek in the past 12 months, with at least 8 km a day and 1,000 m of total climbing. Guests must also be able to run 5 km outdoors in under 45 minutes and climb five flights of stairs without stopping. Oxalis can cancel without a refund if health details turn out to be false."
+      "a": "Oxalis requires Son Doong guests to have done at least one overnight trek in the past 12 months, with at least 8 km a day and 1,000 m of total climbing. Guests must also be able to run 5 km outdoors in under 45 minutes and climb five flights of stairs continuously. Oxalis can cancel a Son Doong booking without a refund if health details turn out to be false."
     },
     {
-      "q": "Can children go on the Son Doong expedition?",
-      "a": "No. Oxalis Adventure accepts no one under 18 on the Son Doong Cave Expedition, and no guest over 70 on any of its tours. Families with teenagers can look at Oxalis's Hang En Cave Adventure or Tu Lan Cave Expedition, which both take guests aged 16 to 70. Both still have their own fitness tests."
-    },
-    {
-      "q": "What is the best time of year to do the Son Doong tour?",
-      "a": "Son Doong expeditions run from January to August and stop in September because of the weather. Oxalis Adventure calls April and May the best time, with mild weather and mist inside the cave. January to March is cold. June to August is the warmest period, when guests can swim in the underground lakes."
+      "q": "I want to take my 16-year-old caving in Vietnam. Can children go on the Son Doong expedition?",
+      "a": "No. Oxalis Adventure accepts guests aged 18 to 70 on the Son Doong Cave Expedition. Families with a 16- or 17-year-old can look at Oxalis's Hang En Cave Adventure or Tu Lan Cave Expedition, which both take guests aged 16 to 70. Both of those Oxalis tours still have their own fitness tests."
     },
     {
       "q": "Is there a cheaper alternative to the Son Doong tour?",
-      "a": "The closest cheaper alternative is Oxalis Adventure's Hang En Cave Adventure. It is a moderate two-day, one-night trek that follows the first part of the Son Doong route and camps inside Hang En cave. It costs far less than Son Doong, takes guests from 16, and runs from December to mid-September. The comparison table above has the prices."
+      "a": "The closest cheaper alternative is Oxalis Adventure's Hang En Cave Adventure. Hang En is a moderate two-day, one-night trek that follows the first part of the Son Doong route and camps inside Hang En cave. It costs far less than Son Doong, takes guests from 16, and runs from December to mid-September. The comparison table above has the prices."
     },
     {
-      "q": "Can I get a refund if I cancel my Son Doong tour?",
-      "a": "Only if you cancel early. Under the Oxalis booking conditions, cancelling a shared Son Doong booking more than 90 days before departure costs a fixed processing fee per person, and the rest is refunded. From 90 to 45 days out, half the price is kept, and under 45 days nothing is refunded. Son Doong places cannot be passed to another person."
+      "q": "My Son Doong booking is four months away and I might have to cancel. How much will Oxalis refund?",
+      "a": "Four months is more than 90 days before departure, so under the Oxalis booking conditions a cancelled shared Son Doong booking loses only a fixed processing fee per person, and the rest is refunded. From 90 to 45 days out, Oxalis keeps half the price, and under 45 days nothing is refunded. Son Doong places cannot be passed to another person. The fee in Vietnamese currency is in the cancellation section above."
+    },
+    {
+      "q": "Is My Son near Da Nang the same as Son Doong cave?",
+      "a": "No. My Son is a temple site that people visit from Da Nang, while Son Doong is a cave in Phong Nha-Ke Bang National Park, Quang Tri province, reached only on an Oxalis Adventure expedition from Dong Hoi. A separate eno.vn guide covers My Son Sanctuary tickets, hours and transport."
     }
   ],
   "sources": [
@@ -369,6 +389,11 @@
       "title": "Check availability",
       "publisher": "Oxalis Adventure",
       "url": "https://oxalisadventure.com/check-availability/"
+    },
+    {
+      "title": "Oxalis Adventure home page",
+      "publisher": "Oxalis Adventure",
+      "url": "https://oxalisadventure.com/"
     },
     {
       "title": "Hang En Cave Adventure 2D1N",
@@ -394,7 +419,7 @@
   "related": [
     "the-teaching-year-in-vietnam"
   ],
-  "lastChecked": "2026-11-27",
+  "lastChecked": "2026-12-11",
   "images": {
     "hero": {
       "id": "618801d0f8b266320938032e17771715a04ecec6b95930effac7754164662ee5",
