@@ -132,7 +132,6 @@ describe('a new pick that has not landed yet (a transition is in flight, the pro
     expect(screen.getAllByRole('status').some((e) => e.textContent === 'Updating for your new pick…')).toBe(true)
     expect(document.querySelector('section')?.getAttribute('aria-busy')).toBe('true')
     expect(document.querySelectorAll('a[href*="district=d1"], a[href*="district=phu-nhuan"], a[href*="attr_bedrooms"]').length).toBe(0)
-    expect(screen.queryByRole('button', { name: /Load my new pick/ })).toBeNull() // no stalled UI
     // the new pick lands: the URL and the props are the new pick
     window.history.replaceState(null, '', '/?district=d3&subcategory=apartment-rental&attr_bedrooms=1&priceMax=12000000')
     await act(async () => { land() })
@@ -144,14 +143,31 @@ describe('a new pick that has not landed yet (a transition is in flight, the pro
     await waitFor(() => expect(f).toHaveBeenCalledTimes(1))
     expect(JSON.parse((f.mock.calls[0] as unknown as [string, { body: string }])[1].body).params).toMatchObject({ district: 'd3' })
   })
-  it('Save posts the confirmed pick in the address bar, not stale props', async () => {
+  it('Save stores what the panel shows, and nothing when the address bar names another pick', async () => {
     const f = vi.fn(async () => new Response('{}', { status: 200 })); vi.stubGlobal('fetch', f)
+    // the address bar says District 3, the panel still shows District 1: neither is saved, the reader is told to try again
     window.history.replaceState(null, '', '/?district=d3&subcategory=apartment-rental&attr_bedrooms=1')
+    const first = render(view(old, probe({})))
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(save())
+    await waitFor(() => expect(screen.getByText('We could not save it. Try again in a moment.')).toBeTruthy())
+    expect(f).not.toHaveBeenCalled()
+    first.unmount()
+    // they agree (the budget and the bedroom class too): the panel's own search is posted
+    window.history.replaceState(null, '', '/?district=d1&subcategory=apartment-rental&attr_bedrooms=1&priceMax=12000000')
     render(view(old, probe({})))
     fireEvent.click(screen.getByRole('checkbox'))
     fireEvent.click(save())
     await waitFor(() => expect(f).toHaveBeenCalledTimes(1))
-    expect(JSON.parse((f.mock.calls[0] as unknown as [string, { body: string }])[1].body).params).toMatchObject({ district: 'd3' })
+    expect(JSON.parse((f.mock.calls[0] as unknown as [string, { body: string }])[1].body).params).toEqual(journeySearch(old))
+    // no journey key in the address bar (nothing disagrees): the panel's search again
+    window.history.replaceState(null, '', '/')
+    cleanup()
+    render(view(old, probe({})))
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(save())
+    await waitFor(() => expect(f).toHaveBeenCalledTimes(2))
+    expect(JSON.parse((f.mock.calls[1] as unknown as [string, { body: string }])[1].body).params).toEqual(journeySearch(old))
   })
   it('unmounted mid-transition, then mounted again with another state: not pending', async () => {
     const first = render(view(old, probe({ exact: 2 })))

@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { fillBilingual } from '@/components/marketplace/bilingual'
 import { kindChoice } from '@/app/[lang]/hcmc-rent-check/calculator'
-import { districtPageHref, homesHref, hasJourneyKeys, journeySearch, parseJourney, type JourneyState, type JourneyVerdict } from '@/lib/rental-journey'
+import { districtPageHref, homesHref, hasJourneyKeys, journeyQuery, parseJourney, type JourneyState, type JourneyVerdict } from '@/lib/rental-journey'
 import { useJourneyPending } from '@/components/marketplace/rental-journey-pending'
 import { beaconJourney } from '@/lib/rental-journey-beacon'
 import { MIN_CELL_N } from '@/lib/rent-index'
@@ -172,14 +172,17 @@ function SaveRequirement({ savedSearch, state, kind, pending, pageSlugs }: { sav
   const [phase, setPhase] = useState<'idle' | 'saving' | 'saved' | 'signin' | 'error'>('idle')
   async function save() {
     if (!agreed || pending) return
-    setPhase('saving')
-    // ⛔ The pick in the address bar is the one the reader confirmed; never post props that could be a step behind it.
-    // (The server re-validates every field: /api/saved-searches normalizeParams.)
+    // ⛔ ONE SOURCE: what is saved, and what is reported, is the state this panel shows (`savedSearch` is that state's search).
+    // If the address bar names ANOTHER pick (a landed navigation never leaves that behind), nothing is posted: saving either one
+    // would store a search the reader is not looking at. (The server re-validates every field: /api/saved-searches normalizeParams.)
     const url = new URLSearchParams(window.location.search)
-    const now = hasJourneyKeys(url) ? parseJourney(url, pageSlugs) : null
-    const params = now?.district ? journeySearch({ ...now, kind: now.kind ?? state.kind }) : savedSearch
+    if (hasJourneyKeys(url)) {
+      const bar = parseJourney(url, pageSlugs)
+      if (journeyQuery({ ...bar, kind: bar.kind ?? state.kind }).toString() !== journeyQuery(state).toString()) { setPhase('error'); return }
+    }
+    setPhase('saving')
     try {
-      const r = await fetch('/api/saved-searches', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ params }) })
+      const r = await fetch('/api/saved-searches', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ params: savedSearch }) })
       if (r.status === 401) setPhase('signin')
       else if (r.ok) { setPhase('saved'); beaconJourney('requirement_saved', state.district, kind) }
       else setPhase('error')
