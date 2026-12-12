@@ -10,6 +10,8 @@ const GOOGLE_ENDPOINT = 'https://translation.googleapis.com/language/translate/v
 const GOOGLE_CODES: Record<Language, string> = {
   en: 'en', vi: 'vi', 'zh-Hans': 'zh-CN', ko: 'ko', ja: 'ja', ru: 'ru',
   km: 'km', ms: 'ms', th: 'th', fr: 'fr', hi: 'hi',
+  // The twelve that went live on 2026-12-02 (06dc23c09); Google's codes where they differ from ours.
+  'zh-Hant': 'zh-TW', fil: 'tl', id: 'id', lo: 'lo', de: 'de', pl: 'pl', ta: 'ta', es: 'es', my: 'my', tr: 'tr', ar: 'ar', he: 'he',
 }
 
 type TranslationRow = { source_hash: string; source_text: string; translated_text: string }
