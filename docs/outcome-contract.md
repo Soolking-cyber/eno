@@ -64,7 +64,7 @@ Build-time (the value is compiled into the bundle, so set it where the build rea
 - `NEXT_PUBLIC_OUTCOME_SESSIONS=1`: the browser side of the outcome session beacon. Off, no browser sends `/api/track/outcome`; a withdrawal is then
   sent only by a tab that still holds an id recorded while it was on (see "Switching the collection off" below).
 
-Read by the server when the app starts:
+Read by the server when its container is created (changing one means recreating the container, not only restarting it):
 - `OUTCOME_SESSIONS=1`: the consent-gated session record is written (after `scripts/outcome-sessions-ddl.mjs`). A withdrawal is honoured with it off.
 - `RENTAL_JOURNEY_EVENTS=1`: the rental-journey events are written (after `scripts/rental-journey-ddl.mjs`; needs the outcome session record).
 - `REACH_OUTCOMES_EXPORT=1` with `REACH_OUTCOMES_TOKEN` (32+ characters): `/api/reach/outcomes` and `/api/reach/rental-journey` answer; otherwise 404.
@@ -77,7 +77,8 @@ The three DDL scripts are additive and idempotent, are not Prisma migrations and
 order outcome sessions, rental journey, rent reference. Expired outcome sessions (28 weeks) are purged by the daily retention cron.
 
 ### Switching the collection off
-- **Server flag only (`OUTCOME_SESSIONS` off, a restart):** every write stops; browsers built with the flag keep sending withdrawals and the
+- **Server flag only (`OUTCOME_SESSIONS` off, the container RECREATED so it reads the changed env file; a plain restart keeps the old
+  environment):** every write stops; browsers built with the flag keep sending withdrawals and the
   server keeps honouring them. This is the way to pause.
 - **Browser flag off as well** (a rebuild without it, or an IMAGE ROLLBACK to a build made without it, since each image carries the value it
   was built with): those requests stop too. A signed-in person's withdrawal in a new tab then no longer reaches the server. ⛔ So this step
@@ -85,3 +86,9 @@ order outcome sessions, rental journey, rent reference. Expired outcome sessions
   with `DELETE FROM outcome_session` (it cascades to the actions and the rental-journey events), which is the default when the collection
   is not coming back within days, or record that they are left to the 28-week purge (the daily retention cron runs with the flags off).
   The decision is the owner's.
+- **Order, when deleting:** first `OUTCOME_SESSIONS` off and the container recreated, then check that nothing is written any more (the
+  `outcome_session` row count stands still), then the `DELETE`, then count once more. Tabs that still run a bundle built with the flag keep
+  posting until they reload, and with the server flag still on they would write the rows back.
+- **An automatic restore counts.** `eno-deploy.sh` puts the previous image back when its health check fails. If that happens on a deploy
+  that switches the browser flag on, sessions may have been recorded for a few minutes by an image that is no longer serving: treat it
+  as the rollback above (server flag off, then decide).
