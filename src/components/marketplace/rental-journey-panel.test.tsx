@@ -1,0 +1,96 @@
+// @vitest-environment jsdom
+import * as React from 'react'
+import { describe, expect, it, vi } from 'vitest'
+import { renderToString } from 'react-dom/server'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { LanguageProvider } from '@/context/language-context'
+import { decideJourney, journeySearch, type JourneyState, type StockProbe } from '@/lib/rental-journey'
+import type { RentCheckData } from '@/lib/rent-check'
+import { RentalJourneyPanel } from './rental-journey-panel'
+
+vi.mock('@/lib/rental-journey-beacon', () => ({ beaconJourney: () => {} }))
+
+const data: RentCheckData = { asOf: '2026-12-10T00:00:00Z', districts: [{ slug: 'd1', en: 'District 1', vi: 'Quận 1', cells: { br1: { low: 9_000_000, median: 12_000_000, high: 15_000_000, n: 12 } } }, { slug: 'd3', en: 'District 3', vi: 'Quận 3', cells: {} }] }
+const names = { d1: { en: 'District 1', vi: 'Quận 1' }, d3: { en: 'District 3', vi: 'Quận 3' } }
+const namesAll = { ...names, 'phu-nhuan': { en: 'Phu Nhuan', vi: 'Phú Nhuận' } }
+const probe = (o: Partial<StockProbe>): StockProbe => ({ exact: 0, cheapest: null, unknownBedrooms: 0, nearby: [], adjacent: [], ...o })
+const html = (lang: 'en' | 'vi', s: JourneyState, p: StockProbe | null) =>
+  renderToString(
+    <LanguageProvider initialLang={lang} initialViDict={{}}>
+      <RentalJourneyPanel state={s} verdict={decideJourney(data, s, p)} asOf="10 December 2026" names={namesAll} pageSlugs={['d1', 'd3']} savedSearch={journeySearch(s) as Record<string, unknown>} />
+    </LanguageProvider>,
+  )
+const links = (h: string) => [...h.matchAll(/<a [^>]*>/g)].map((m) => m[0])
+
+describe('the rental journey panel', () => {
+  const s: JourneyState = { district: 'd1', kind: 'br1', budget: 12_000_000 }
+  it('a match: says so, links the filtered homes (nofollow) and explains the data', () => {
+    const h = html('en', s, probe({ exact: 3 }))
+    expect(h).toContain('data-journey-stock="match"')
+    expect(h).toContain('asking rents')
+    expect(h).toContain('10 December 2026')
+    expect(h).toContain('12') // the eligible sample
+    expect(h).toContain('can differ')
+    // the followed district page link lives on the result card (calculator), not here: this panel adds only the nofollow filtered link
+    const l = links(h)
+    expect(l).toHaveLength(1)
+    expect(l[0]).not.toContain('href="/c/rentals/d1"')
+    expect(l[0]).toContain('rel="nofollow"')
+    expect(l[0]).toContain('district=d1')
+    expect(l[0]).toContain('priceMax=12000000')
+  })
+  it('no match: first says nothing matches, then alternatives as separate links, then a consent-gated save (unticked, disabled)', () => {
+    const h = html('en', s, probe({ nearby: [{ slug: 'phu-nhuan', n: 4 }], adjacent: [{ kind: 'studio', n: 2 }], cheapest: 13_500_000 }))
+    expect(h).toContain('No active home matches exactly')
+    expect(h.indexOf('No active home matches')).toBeLessThan(h.indexOf('Phu Nhuan'))
+    expect(h).toContain('Nothing below has been added to your search')
+    expect(h).toContain('13,500,000')
+    expect(h).toMatch(/Save this search to my account and alert me[^<]*not shared with sellers/)
+    expect(h).toContain('aria-checked="false"')
+    expect(h).not.toContain('aria-checked="true"')
+    expect(h).toMatch(/<button[^>]*disabled[^>]*>[^<]*Save and alert me/)
+    // Phu Nhuan has no printed cell here (below the floor): only the filtered, nofollow link. District 1/3 pages are at the floor: followed.
+    const l = links(h)
+    expect(l.filter((a) => a.includes('/c/rentals/')).every((a) => !a.includes('nofollow'))).toBe(true)
+    expect(l.filter((a) => !a.includes('/c/rentals/')).every((a) => a.includes('rel="nofollow"'))).toBe(true)
+    expect(l.some((a) => a.includes('phu-nhuan') && a.includes('/c/rentals/'))).toBe(false)
+  })
+  it('an unreadable stock check is "cannot check", not "no homes"', () => {
+    const h = html('en', s, null)
+    expect(h).toContain('data-journey-stock="unknown"')
+    expect(h).toContain('We cannot check what is listed right now')
+    expect(h).not.toContain('No active home matches')
+  })
+  it('too few listings: says uncertain and prints no range', () => {
+    const h = html('en', { district: 'd3', kind: 'br2', budget: null }, probe({ exact: 2 }))
+    expect(h).toContain('Fewer than 10 eligible listings')
+    expect(h).toContain('uncertain')
+  })
+  it('Vietnamese renders Vietnamese with the place name as written', () => {
+    const h = html('vi', s, probe({ nearby: [{ slug: 'phu-nhuan', n: 4 }] }))
+    expect(h).toContain('Hiện không có căn đang đăng nào khớp')
+    expect(h).toContain('Phú Nhuận')
+    expect(h).not.toContain('No active home')
+  })
+})
+
+describe('the saved requirement belongs to one pick', () => {
+  const view = (st: JourneyState) => (
+    <LanguageProvider initialLang="en" initialViDict={{}}>
+      <RentalJourneyPanel state={st} verdict={decideJourney(data, st, probe({}))} asOf="10 December 2026" names={namesAll} pageSlugs={['d1', 'd3']} savedSearch={journeySearch(st) as Record<string, unknown>} />
+    </LanguageProvider>
+  )
+  it('after saving for one district, switching to another shows an unticked, unsaved box again', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status: 200 })))
+    const { rerender } = render(view({ district: 'd1', kind: 'br1', budget: 12_000_000 }))
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('button', { name: /Save and alert me/ }))
+    await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/Saved\./))
+    rerender(view({ district: 'd3', kind: 'br1', budget: 12_000_000 }))
+    expect(screen.getByRole('status').textContent).not.toMatch(/Saved\./)
+    expect(screen.getByRole('checkbox').getAttribute('aria-checked')).toBe('false')
+    expect((screen.getByRole('button', { name: /Save and alert me/ }) as HTMLButtonElement).disabled).toBe(true)
+    cleanup()
+    vi.unstubAllGlobals()
+  })
+})

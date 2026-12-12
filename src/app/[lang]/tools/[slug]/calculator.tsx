@@ -9,6 +9,7 @@ import { formatInputValue, INPUT_DECIMALS as DECIMALS } from '@/lib/tools/input-
 import { formatOutput, runTool } from '@/lib/tools/run'
 import type { CalculatorSpec, ToolInput } from '@/lib/tools/spec'
 import { moneyLocale } from '@/lib/vnd'
+import { SellFromPrice } from '@/components/marketplace/sell-from-price'
 
 /**
  * A generated tool's calculator (src/lib/tools/spec.ts), live in the reader's browser: the spec's inputs as fields, its outputs
@@ -180,6 +181,8 @@ export function GeneratedToolCalculator({ spec }: { spec: CalculatorSpec }) {
           </p>
         )}
       </ResultWell>
+      {/* Task 17: beside direct posting, a way to carry a CONFIRMED price to /post. Only the used-item pricing tool has it. */}
+      {spec.slug === 'used-item-asking-price-calculator' && <SellFromPrice asking={run?.outputs.askingPrice ?? null} lowest={run?.outputs.lowestPrice ?? null} />}
     </form>
   )
 }

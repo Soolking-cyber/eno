@@ -1,6 +1,7 @@
 import { route } from '@/lib/api/handler'
 import { TEACHER_DRAFT_RETENTION_DAYS, purgeStaleTeacherDrafts } from '@/lib/teachers/draft'
 import { sweepZalo } from '@/lib/teachers/zalo'
+import { prismaSql, purgeExpiredOutcomeSessions } from '@/lib/outcome-store'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -16,8 +17,10 @@ export const GET = route({ auth: 'cron' }, async () => {
   // "Zalo for urgent cover" retention (2026-10-28 — zalo.ts sweepZalo): connection codes and a deleted profile's counts
   // after their day, and any number whose cover is switched off. The same daily run (already enabled on the box) — and
   // ⛔ INDEPENDENT of the draft purge (review round 4): one failing never skips the other; a failure still answers 500.
-  const [drafts, zalo] = await Promise.allSettled([purgeStaleTeacherDrafts(), sweepZalo()])
+  // Outcome sessions (pseudonymous, 28-week retention): inert unless OUTCOME_SESSIONS=1, no-op without the tables, independent of the others.
+  const [drafts, zalo, outcome] = await Promise.allSettled([purgeStaleTeacherDrafts(), sweepZalo(), purgeExpiredOutcomeSessions(prismaSql)])
   if (drafts.status === 'rejected') throw drafts.reason
   if (zalo.status === 'rejected') throw zalo.reason
-  return { ok: true, deleted: drafts.value, retentionDays: TEACHER_DRAFT_RETENTION_DAYS, zalo: zalo.value, checkedAt: new Date().toISOString() }
+  if (outcome.status === 'rejected') throw outcome.reason
+  return { ok: true, outcomeSessionsPurged: outcome.value, deleted: drafts.value, retentionDays: TEACHER_DRAFT_RETENTION_DAYS, zalo: zalo.value, checkedAt: new Date().toISOString() }
 })

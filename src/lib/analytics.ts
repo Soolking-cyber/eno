@@ -48,6 +48,7 @@ declare global {
 import { getAttribution } from './attribution'
 import { hasAdConsent, hasAnalyticsConsent } from './consent'
 import { analyticsExcluded } from './analytics-exclude'
+import { beaconAction } from './outcome-beacon'
 import { IS_MARKETPLACE } from './edition'
 
 export type Currency = 'VND' | 'USD'
@@ -178,12 +179,14 @@ export function trackSearch(p: { term: string; results?: number; category?: stri
  *  is sent server-side via CAPI from the contact route — not here.) */
 export function trackContactSeller(p: { id: string; title?: string; price?: number; currency?: Currency }): void {
   ga('generate_lead', clean({ method: 'message_seller', item_id: p.id, item_name: p.title, value: p.price, currency: p.currency }))
+  beaconAction('contact', p.id) // outcome session (task 08): the server verifies the thread is the caller's
 }
 
 /** A seller publishes a listing. GA4 post_listing (custom). (Meta Lead is sent
  *  server-side via CAPI from POST /api/listings — not here.) */
 export function trackPostListing(p: { id?: string; title: string; price: number; currency: Currency; category: string; district?: string }): void {
   ga('post_listing', clean({ currency: p.currency, value: p.price, item_category: p.category, item_name: p.title, item_id: p.id, district: p.district }))
+  beaconAction('listing', p.id) // outcome session (task 08): the server verifies the listing is the caller's
 }
 
 /** A brand-new account is created. GA4 sign_up. (Meta CompleteRegistration is sent

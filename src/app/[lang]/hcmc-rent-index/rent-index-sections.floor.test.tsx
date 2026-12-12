@@ -51,9 +51,18 @@ const render = (lang: 'en' | 'vi') => {
 describe('the rent index district table', () => {
   it.each(['en', 'vi'] as const)('%s: links only the row at the floor, and keeps every name', (lang) => {
     const el = render(lang)
-    const links = [...el.querySelectorAll('tbody a')].map((a) => a.getAttribute('href'))
+    const links = [...el.querySelectorAll('tbody a:not([rel~="nofollow"])')].map((a) => a.getAttribute('href'))
     expect(links).toEqual(['/c/rentals/d7'])
-    const rows = [...el.querySelectorAll('tbody th[scope="row"]')].map((th) => th.textContent)
+    // The rental journey's two doors (task 18) sit on the floor row only, and are nofollow: a calculator state / a filtered list is not a page.
+    const doors = [...el.querySelectorAll('tbody a[rel~="nofollow"]')].map((a) => a.getAttribute('href') ?? '')
+    expect(doors).toHaveLength(2)
+    expect(doors[0]).toMatch(/hcmc-rent-check\?district=d7/)
+    expect(doors[1]).toMatch(/^\/\?category=rentals&subcategory=apartment-rental&district=d7/)
+    const rows = [...el.querySelectorAll('tbody th[scope="row"]')].map((th) => {
+      const c = th.cloneNode(true) as HTMLElement
+      c.querySelectorAll('span.flex').forEach((n) => n.remove()) // the journey's two doors are not part of the name
+      return c.textContent
+    })
     expect(rows).toEqual(
       lang === 'vi' ? ['Củ Chi', 'Cần Giờ', 'Quận 7 (Phú Mỹ Hưng)'] : ['Cu Chi District', 'Can Gio District', 'District 7 (Phu My Hung)'],
     )

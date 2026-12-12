@@ -18,6 +18,7 @@ import { RENT_TOOLS, RENT_TOOL_SLUGS, type RentToolSlug } from '@/lib/rent-tools
  * The header and the footer are stand-ins; everything else is the real page.
  * ⚠️ `language-context` IS IMPORTED AFTER `vi.resetModules()`, like the pages (the Rent Index page test explains why).
  */
+vi.mock('next/navigation', async (orig) => ({ ...(await orig<typeof import('next/navigation')>()), useRouter: () => ({ replace: () => {}, push: () => {}, refresh: () => {} }) }))
 vi.mock('@/components/marketplace/header', () => ({ Header: () => null }))
 vi.mock('@/components/marketplace/footer', () => ({ Footer: () => null }))
 // /hcmc-rent-check reads the rent index snapshot: a fixed one here (District 7 prints 1-bedroom apartments and rooms).

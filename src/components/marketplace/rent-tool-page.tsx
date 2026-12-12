@@ -40,15 +40,16 @@ export function T({ c, values }: { c: Copy; values?: Values }) {
 }
 
 /** Title, description, canonical and the reciprocal `/vi` alternates, one language per variant. */
-export function rentToolMetadata(slug: RentToolSlug, lang: string, meta: { title: Copy; description: Copy }): Metadata {
-  return toolPageMetadata(`/${slug}`, lang, meta)
+export function rentToolMetadata(slug: RentToolSlug, lang: string, meta: { title: Copy; description: Copy }, robots?: Metadata['robots']): Metadata {
+  return toolPageMetadata(`/${slug}`, lang, meta, robots)
 }
 
 /** The same for any tool page by its plain path: the generated tools (/tools/<slug>) and their hub (/tools). */
-export function toolPageMetadata(path: string, lang: string, meta: { title: Copy; description: Copy }): Metadata {
+export function toolPageMetadata(path: string, lang: string, meta: { title: Copy; description: Copy }, robots?: Metadata['robots']): Metadata {
   const title = titleWithSite(copyIn(meta.title, lang), SITE_NAME)
   const description = copyIn(meta.description, lang)
-  const metadata: Metadata = { title, description, alternates: { canonical: path } }
+  // `robots`: a calculator STATE (rental-journey.ts rentCheckRobots) is noindex, follow with the canonical still on the bare tool.
+  const metadata: Metadata = { title, description, alternates: { canonical: path }, ...(robots ? { robots } : {}) }
   const twin = langAlternatesFor(path, lang, metadata.robots)
   return {
     ...metadata,

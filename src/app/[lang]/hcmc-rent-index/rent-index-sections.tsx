@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
+import { homesHref, rentCheckHref } from '@/lib/rental-journey'
 import { localizedHref } from '@/lib/lang-pinned'
 import { Tr } from '@/context/language-context'
 import { Bilingual } from '@/components/marketplace/bilingual'
@@ -276,6 +277,19 @@ export function DistrictTable({ index, lang, locale }: { index: RentIndex; lang:
                     lang === 'vi' ? d.name : d.nameEn
                   )}
                   <DistrictNote d={d} />
+                  {/* THE JOURNEY (task 18): this district's rent check and its homes listed now, in the explorer's own filters. Calculator
+                      states and filtered lists are not pages (they canonicalise to the bare tool / `/`), so rel="nofollow". Only at the floor,
+                      like the link above. */}
+                  {isIndexableCount(d.total) && (
+                    <span className="mt-1 flex flex-wrap gap-x-3 text-t-meta font-semibold">
+                      <Link href={rentCheckHref({ district: d.slug, kind: 'apartment', budget: null }, lang)} rel="nofollow" prefetch={false} className="text-accent-foreground hover:underline">
+                        <Bilingual en="Check a rent" vi="Kiểm tra giá thuê" />
+                      </Link>
+                      <Link href={homesHref({ district: d.slug, kind: 'apartment', budget: null }, lang)} rel="nofollow" prefetch={false} className="text-accent-foreground hover:underline">
+                        <Bilingual en="Apartments listed now" vi="Căn hộ đang đăng" />
+                      </Link>
+                    </span>
+                  )}
                 </th>
                 {RENT_TYPES.map((t) => <Cell key={t} s={d.cells[t]} heading={<TypeLabel t={t} />} locale={locale} />)}
               </tr>
@@ -291,6 +305,12 @@ export function DistrictTable({ index, lang, locale }: { index: RentIndex; lang:
           <Tr text="Browse every rental listing" /> <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
+      <p className="mt-3 max-w-prose text-sm text-body">
+        <Bilingual
+          en="Homes listed now can differ from these figures: the table is a daily snapshot of asking rents with repeated posts removed, while a list shows what is on offer this moment, and some homes are taken during the day. Always confirm a home is still available."
+          vi="Các căn đang đăng có thể khác số liệu ở đây: bảng là số liệu chụp mỗi ngày về giá chào thuê đã loại tin đăng trùng, còn danh sách là các căn đang được đăng lúc này, và có căn đã có người thuê trong ngày. Hãy luôn hỏi lại xem căn còn trống không."
+        />
+      </p>
     </section>
   )
 }

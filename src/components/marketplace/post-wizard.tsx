@@ -62,6 +62,9 @@ import { postCopyFor } from '@/lib/post-copy'
 import { clearDraftPhotos, draftPhotosEpoch, loadDraftPhotos, saveDraftPhotos } from '@/lib/post-draft-photos'
 import { scrollBehavior } from '@/lib/reduced-motion'
 import { aiConsentNeeded, askAiConsent } from '@/lib/ai-consent'
+import { PriceHandoffNotice } from './post-wizard-handoff'
+import { clearHandoff, handoffFields, planHandoff, readHandoff, type PriceHandoff } from '@/lib/price-handoff'
+import { moneyLocale } from '@/lib/vnd'
 
 /**
  * The "exact spot" map (2026-12-10), loaded when the dialog first opens: the import's picker brings Leaflet, the address search
@@ -679,6 +682,21 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   const carriedDescription = useRef('')
   // The inline "Draft restored" notice (DraftNotice) — set once the photo half of a restore has settled.
   const [draftNotice, setDraftNotice] = useState<{ photosKept: number; askPhotos: boolean } | null>(null)
+  // A price CONFIRMED on the asking-price calculator (src/lib/price-handoff.ts, task 17). ⛔ Never written over a restored draft
+  // without asking: mode 'ask' leaves the form alone until the seller chooses. Cleared from storage the moment it is applied or declined.
+  const [handoffNotice, setHandoffNotice] = useState<{ mode: 'ask' | 'applied'; handoff: PriceHandoff } | null>(null)
+  /** The hand-off's values into the form. A category this form does not offer drops the hand-off whole (never half a listing). */
+  const applyHandoff = (h: PriceHandoff, keepDescription: boolean): boolean => {
+    const f = handoffFields(h)
+    if (!isPostableCategory(f.categorySlug) || !categories.some((c) => c.slug === f.categorySlug) || !typesFor(f.categorySlug).includes('sell')) return false
+    const sub = f.subcategorySlug && isPostableSubcategory(f.categorySlug, f.subcategorySlug, IS_MARKETPLACE) ? f.subcategorySlug : ''
+    const same = latestForm.current.categorySlug === f.categorySlug && latestForm.current.subcategorySlug === sub
+    if (!same) { setAttrs({}); setRanges({}); setBrand(''); setModel('') }
+    setCategorySlug(f.categorySlug); setSubcategorySlug(sub); setListingType('sell')
+    setTitle(f.title); setPrice(f.price); setCondition(f.condition)
+    if (f.defects && !(keepDescription && latestForm.current.description.trim())) setDescription(f.defects)
+    return true
+  }
   useEffect(() => {
     if (edit) { draftHydrated.current = true; return }
     let restoredId = ''
@@ -734,6 +752,16 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
         setCategorySlug(wanted)
         setListingType(typesFor(wanted)[0])
       }
+    }
+    // Task 17: a price confirmed on the calculator. Only the stand-alone /post page, never an embedded gate or an edit. A restored
+    // draft is never overwritten unasked; a hand-off that cannot be applied is dropped, and the form is the direct path as ever.
+    if (!embedded && !edit) {
+      const h = readHandoff(Date.now())
+      const plan = planHandoff(h, restoring)
+      if (h && plan === 'apply') {
+        if (applyHandoff(h, false)) setHandoffNotice({ mode: 'applied', handoff: h })
+        clearHandoff()
+      } else if (h && plan === 'ask') setHandoffNotice({ mode: 'ask', handoff: h })
     }
     // `?resume=publish` has done its job once read: a later reload of this tab is not a sign-in return.
     stripResumeParam()
@@ -1506,6 +1534,8 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   /** "Discard" on the restored-draft notice: an empty form, an empty draft (both halves), no intent. */
   const discardDraft = () => {
     try { localStorage.removeItem('eno-listing-draft') } catch {}
+    clearHandoff() // an ignored price hand-off must not fill the NEXT post
+    setHandoffNotice(null) // and its notice must not outlive the draft it asked about
     void clearDraftPhotos()
     dropPublishIntent()
     lostPhotoCount.current = 0
@@ -1749,8 +1779,12 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
       }
       const created = (await res.json().catch(() => ({}))) as { id?: string; verified?: boolean; held?: boolean }
       // A job's salary is not a sale value — the post event carries 0 for one (as the server's CAPI Lead does).
-      trackPostListing({ id: created.id, title: title.trim(), price: salaryPaid ? 0 : Number(price), currency: 'VND', category: cat?.name || categorySlug, district: district || undefined })
+      // ⛔ post_listing = a PUBLIC listing (outcome-contract.ts): a row the server held for a licence / store-review check
+      // answers `verified: false` and is not public, so it is not a post yet.
+      if (created.verified === true && !created.held) trackPostListing({ id: created.id, title: title.trim(), price: salaryPaid ? 0 : Number(price), currency: 'VND', category: cat?.name || categorySlug, district: district || undefined })
       try { localStorage.removeItem('eno-listing-draft') } catch {}
+      clearHandoff() // a hand-off the seller ignored in "ask" mode must not fill their next post
+      setHandoffNotice(null)
       void clearDraftPhotos()
       // Published — by the resume banner or the ordinary button alike: the intent is spent, and
       // `?resume=publish` leaves the address (a reload of the success screen is not a sign-in return).
@@ -2070,6 +2104,16 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
         <span className="lg:hidden">{isGuest ? t('đăng nhập ở bước cuối, khi bạn đăng tin.', 'sign-in comes last, when you publish.') : t('kiểm tra lại từng mục trước khi đăng.', 'check each section before you publish.')}</span>
       </p>
       {/* `post-bar:mt-0`: under the phone task bar the subtitle above is gone, so the first block starts at <main>'s own reserve. */}
+      {handoffNotice && (
+        <div className={cn('mt-4', !embedded && 'post-bar:mt-0')}>
+          <PriceHandoffNotice
+            mode={handoffNotice.mode} handoff={handoffNotice.handoff} locale={moneyLocale(lang)} t={t}
+            onUse={() => { if (applyHandoff(handoffNotice.handoff, true)) setHandoffNotice({ mode: 'applied', handoff: handoffNotice.handoff }); else setHandoffNotice(null); clearHandoff() }}
+            onKeep={() => { clearHandoff(); setHandoffNotice(null) }}
+            onDismiss={() => setHandoffNotice(null)}
+          />
+        </div>
+      )}
       {draftNotice && (
         <div className={cn('mt-4', !embedded && 'post-bar:mt-0')}>
           <DraftNotice photosKept={draftNotice.photosKept} askPhotos={draftNotice.askPhotos} onDiscard={discardDraft} onDismiss={() => setDraftNotice(null)} t={t} />

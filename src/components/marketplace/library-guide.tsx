@@ -12,6 +12,8 @@ import { ChevronRight } from '@/components/ui/icons'
 import { Rows, Row } from '@/components/ui/rows'
 import { AdSenseSlot } from './adsense-slot'
 import { GuidePromoShelf } from './guide-promo'
+import { RENTAL_JOURNEY_GUIDES, RentalJourneyLinks } from './rental-journey-links'
+import { SELLER_JOURNEY_GUIDES, SellerJourneyLinks } from './seller-journey-links'
 import { guidePromo } from '@/lib/guides/promo'
 import { HereLink, P, SeoArticle, type ArticleContent, type ArticleSection } from './seo-article'
 import { GuideFigure, TeachKeyPoints, teachGuideSections } from './teach-guide-body'
@@ -332,7 +334,11 @@ export async function LibraryGuide({ slug, lang, seg }: { slug: string; lang: La
     eyebrow: guide.eyebrow,
     h1: guide.h1,
     intro: guide.intro,
-    ...(promo ? { promo: <GuidePromoShelf promo={promo} /> } : {}),
+    // The two HCMC rental guides also open the rental journey (rent check + what is listed now): marketplace only, English and Vietnamese pages.
+    // The two "where to sell used items" guides open the seller journey (price it, or post directly): the same rule, task 17.
+    ...(promo || (!IS_SERVICES && (RENTAL_JOURNEY_GUIDES.includes(slug) || SELLER_JOURNEY_GUIDES.includes(slug)) && (shown === 'en' || shown === 'vi'))
+      ? { promo: <>{promo ? <GuidePromoShelf promo={promo} /> : null}{!IS_SERVICES && RENTAL_JOURNEY_GUIDES.includes(slug) && (shown === 'en' || shown === 'vi') ? <RentalJourneyLinks lang={shown} /> : null}{!IS_SERVICES && SELLER_JOURNEY_GUIDES.includes(slug) && (shown === 'en' || shown === 'vi') ? <SellerJourneyLinks lang={shown} /> : null}</> }
+      : {}),
     canonical: at(guidePath(entry)),
     lang: shown,
     ...(folder ? { words, translationOf: guidePath(entry) } : {}),

@@ -301,7 +301,7 @@ describe('post wizard — "List another item" on a moving sale is not a draft un
 
   it('a successful publish — banner or ordinary button — takes ?resume=publish off the address (see post-wizard.flow.test.tsx)', () => {
     const src = readFileSync(join(__dirname, 'post-wizard.tsx'), 'utf8')
-    const success = src.slice(src.indexOf("try { localStorage.removeItem('eno-listing-draft') } catch {}\n      void clearDraftPhotos()"), src.indexOf('setSubmitted(true)'))
+    const success = src.slice(src.indexOf("try { localStorage.removeItem('eno-listing-draft') } catch {}\n      clearHandoff()"), src.indexOf('setSubmitted(true)'))
     expect(success).toContain('stripResumeParam()')
   })
 })

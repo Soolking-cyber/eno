@@ -127,7 +127,9 @@ export default function PendingComposePage() {
           counterpart: { name: '', avatarColor: 'var(--brand)', avatarUrl: null },
           messages: message ? [{ id: message.id, mine: true, body: message.body, createdAt: message.createdAt, kind: message.kind, offerAmount: message.offerAmount, offerStatus: message.offerStatus }] : [],
         })
-        if (created) trackContactSeller({ id: d.listingId, title: d.listingTitle, price: d.trackPrice ?? undefined, currency: currencyCode(d.currency) })
+        // ⛔ generate_lead = a message the server DELIVERED (outcome-contract.ts, GA_EVENT_SUCCESS_STATES): a thread opened
+        // without sending (`message` null, e.g. the teacher "2 until reply" hold) is not a contact.
+        if (created && message && !held) trackContactSeller({ id: d.listingId, title: d.listingTitle, price: d.trackPrice ?? undefined, currency: currencyCode(d.currency) })
         // `?plan=1` tells the thread to open the itinerary wizard on arrival. The thread strips it
         // from the URL as soon as it has read it, so it never survives a share or a reload.
         router.replace(d.plan ? `/messages/${id}?plan=1` : `/messages/${id}`)

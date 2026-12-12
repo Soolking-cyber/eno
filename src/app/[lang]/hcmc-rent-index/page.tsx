@@ -21,6 +21,9 @@ import { BedroomTable, DistrictTable, Headline, Methodology, Unavailable } from 
 import { CiteBox } from './cite-box'
 import { faqPageJsonLd } from './faq'
 import { rentIndexMeta } from './meta'
+import { rentReferenceEnabled } from '@/lib/rent-reference'
+import { loadPublicReference } from './load-rent-reference'
+import { RentReferenceSection } from './rent-reference-section'
 import { ViTwinLink } from '@/components/marketplace/vi-twin-link'
 
 /**
@@ -135,6 +138,8 @@ export default async function HcmcRentIndexPage({ params }: { params: Promise<{ 
   const teachGuides = teachGuideLinks(['where-to-live-in-ho-chi-minh-city-as-a-teacher', 'cost-of-living-in-ho-chi-minh-city-for-teachers'])
   const lookup = await loadRentIndex()
   const index = lookup.known ? lookup.index : null
+  // ⛔ RENT_REFERENCE_ASSET=1 (default off): the dated comparison appears only once a person has approved a revision; off = this page is unchanged.
+  const reference = rentReferenceEnabled() ? await loadPublicReference() : null
   /**
    * ⚠️ A DATE IN HO CHI MINH CITY TIME, FROM THE SNAPSHOT — not from the render, and not a clock time — so
    * the page and the CSV name the same day. Both language forms are formatted HERE, on the server, and
@@ -215,6 +220,9 @@ export default async function HcmcRentIndexPage({ params }: { params: Promise<{ 
             <DistrictTable index={index} lang={lang} locale={locale} />
             <BedroomTable index={index} lang={lang} locale={locale} />
           </>
+        )}
+        {reference && (
+          <RentReferenceSection aggregate={reference.aggregate} approval={reference.approval} history={reference.history} lang={lang} locale={locale} now={Date.now()} />
         )}
 
         <Methodology index={index} locale={locale} snapshot={snapshot} />
