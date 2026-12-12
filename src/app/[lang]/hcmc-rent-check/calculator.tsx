@@ -7,7 +7,7 @@ import { useLanguage } from '@/context/language-context'
 import { fillBilingual } from '@/components/marketplace/bilingual'
 import { ChoiceField, MoneyField, ResultWell, SelectField, regroup, useFieldPhase } from '@/components/marketplace/rent-tool-fields'
 import { hasPurpose } from '@/lib/consent'
-import { setPendingPick } from '@/lib/rental-journey-pending'
+import { useJourneyPending } from '@/components/marketplace/rental-journey-pending'
 import { confirmedBudget, hasJourneyKeys, journeyQuery, parseJourney, type JourneyState } from '@/lib/rental-journey'
 import { localizedHref } from '@/lib/lang-pinned'
 import { RENT_CHECK_KINDS, rentPosition, type RentCheckData, type RentCheckKind } from '@/lib/rent-check'
@@ -61,6 +61,7 @@ export function RentChecker({ data, start, initial = { district: null, kind: nul
   const locale = moneyLocale(lang)
   const d = (n: number) => formatMoneyFull(n, '₫', locale)
   const router = useRouter()
+  const { start: startNav } = useJourneyPending()
   const [slug, setSlug] = useState(initial.district ?? start?.district ?? data.districts[0]?.slug ?? '')
   const [picked, setPicked] = useState<RentCheckKind>(initial.kind ?? start?.kind ?? 'br1')
   const [budgetText, setBudgetText] = useState(initial.budget ? regroup(initial.budget, moneyLocale(lang)) : '')
@@ -76,9 +77,9 @@ export function RentChecker({ data, start, initial = { district: null, kind: nul
   function confirm(next: JourneyState) {
     if (!journeyOn()) return
     const qs = journeyQuery(next).toString()
-    setPendingPick(qs) // the panel below still holds the previous pick's server props until the navigation lands
     keep(qs)
-    router.replace(window.location.pathname + (qs ? `?${qs}` : ''), { scroll: false })
+    // A transition: the panel below holds the previous pick's server props, and reads it as pending until the new ones render.
+    startNav(() => router.replace(window.location.pathname + (qs ? `?${qs}` : ''), { scroll: false }))
   }
   useEffect(() => {
     // A return (this tab, or a later visit with personalization on) to the bare tool finds the confirmed pick again.

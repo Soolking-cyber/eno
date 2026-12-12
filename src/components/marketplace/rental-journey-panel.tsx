@@ -8,8 +8,8 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { fillBilingual } from '@/components/marketplace/bilingual'
 import { kindChoice } from '@/app/[lang]/hcmc-rent-check/calculator'
-import { districtPageHref, homesHref, type JourneyState, type JourneyVerdict } from '@/lib/rental-journey'
-import { usePendingPick } from '@/lib/rental-journey-pending'
+import { districtPageHref, homesHref, hasJourneyKeys, journeySearch, parseJourney, type JourneyState, type JourneyVerdict } from '@/lib/rental-journey'
+import { useJourneyPending } from '@/components/marketplace/rental-journey-pending'
 import { beaconJourney } from '@/lib/rental-journey-beacon'
 import { MIN_CELL_N } from '@/lib/rent-index'
 import { formatInteger, formatMoneyFull, moneyLocale } from '@/lib/vnd'
@@ -44,7 +44,7 @@ export function RentalJourneyPanel({ state, verdict, asOf, names, pageSlugs, sav
   const place = (slug: string | null) => (slug && names[slug] ? (lang === 'vi' ? names[slug].vi : names[slug].en) : '')
   const kind = state.kind ?? 'apartment'
   // ⛔ The pickers above changed but this panel still holds the previous pick's props: nothing here may act on them until they land.
-  const pending = usePendingPick(state)
+  const { pending } = useJourneyPending()
 
   useEffect(() => {
     if (verdict.stock === 'none') beaconJourney('empty_result', state.district, kind)
@@ -117,9 +117,7 @@ export function RentalJourneyPanel({ state, verdict, asOf, names, pageSlugs, sav
               {verdict.alternatives.adjacent.map((a, i) => (
                 <span key={a.kind}>
                   {i > 0 && ' · '}
-                  <Link href={homes({ ...state, kind: a.kind })} rel="nofollow" prefetch={false} onClick={() => beaconJourney('alternative_opened', state.district, a.kind)} className="font-semibold text-accent-foreground hover:underline">
-                    {kindChoice(a.kind, tr)} ({formatInteger(a.n, locale)})
-                  </Link>
+                  {filteredLink({ ...state, kind: a.kind }, `${kindChoice(a.kind, tr)} (${formatInteger(a.n, locale)})`, () => beaconJourney('alternative_opened', state.district, a.kind))}
                 </span>
               ))}
             </p>
@@ -137,7 +135,7 @@ export function RentalJourneyPanel({ state, verdict, asOf, names, pageSlugs, sav
             </p>
           )}
           {/* keyed on the pick: a saved or ticked state belongs to ONE search, never to the next pick (router.replace keeps client state) */}
-          <SaveRequirement key={JSON.stringify(savedSearch)} savedSearch={savedSearch} state={state} kind={kind} pending={pending} />
+          <SaveRequirement key={JSON.stringify(savedSearch)} savedSearch={savedSearch} state={state} kind={kind} pending={pending} pageSlugs={pageSlugs} />
         </div>
       )}
 
@@ -168,15 +166,20 @@ function Explain({ verdict, asOf }: { verdict: JourneyVerdict; asOf: string }) {
 }
 
 /** Save the pick as a requirement: unticked consent, explicit button, own account, nothing shared. */
-function SaveRequirement({ savedSearch, state, kind, pending }: { savedSearch: Record<string, unknown>; state: JourneyState; kind: string; pending: boolean }) {
+function SaveRequirement({ savedSearch, state, kind, pending, pageSlugs }: { savedSearch: Record<string, unknown>; state: JourneyState; kind: string; pending: boolean; pageSlugs: string[] }) {
   const { tr } = useLanguage()
   const [agreed, setAgreed] = useState(false)
   const [phase, setPhase] = useState<'idle' | 'saving' | 'saved' | 'signin' | 'error'>('idle')
   async function save() {
     if (!agreed || pending) return
     setPhase('saving')
+    // ⛔ The pick in the address bar is the one the reader confirmed; never post props that could be a step behind it.
+    // (The server re-validates every field: /api/saved-searches normalizeParams.)
+    const url = new URLSearchParams(window.location.search)
+    const now = hasJourneyKeys(url) ? parseJourney(url, pageSlugs) : null
+    const params = now?.district ? journeySearch({ ...now, kind: now.kind ?? state.kind }) : savedSearch
     try {
-      const r = await fetch('/api/saved-searches', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ params: savedSearch }) })
+      const r = await fetch('/api/saved-searches', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ params }) })
       if (r.status === 401) setPhase('signin')
       else if (r.ok) { setPhase('saved'); beaconJourney('requirement_saved', state.district, kind) }
       else setPhase('error')

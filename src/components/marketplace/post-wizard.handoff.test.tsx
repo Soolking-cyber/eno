@@ -129,6 +129,8 @@ describe('price hand-off in the post wizard', () => {
     await click(screen.getByRole('button', { name: 'Use this price' }))
     await settle()
     expect(stored().description).toBe('')
+    expect(screen.queryByText(/placed in the description/)).toBeNull() // no defects: the notice does not claim any were placed
+    expect(screen.getByText(/add any defects to the description/)).toBeTruthy()
   })
 
   it('release control off (default): a pending hand-off is neither read, applied, asked about nor cleared', async () => {

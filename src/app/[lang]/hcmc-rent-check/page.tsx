@@ -13,6 +13,7 @@ import { ExampleRows, Inputs, Limits, P, RentToolPage, rentToolMetadata } from '
 import { loadRentIndex } from '../hcmc-rent-index/load-rent-index'
 import { RentChecker } from './calculator'
 import { DISTRICTS } from '@/components/marketplace/listings-explorer.constants'
+import { JourneyPendingProvider } from '@/components/marketplace/rental-journey-pending'
 import { RentalJourneyPanel } from '@/components/marketplace/rental-journey-panel'
 import { decideJourney, hasJourneyKeys, journeySearch, parseJourney, rentCheckRobots, type JourneyState } from '@/lib/rental-journey'
 import { probeStockCached } from '@/lib/rental-journey-stock'
@@ -72,6 +73,11 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       }
     : undefined
 
+  const checker = <RentChecker data={data} start={ex ? { district: ex.district.slug, kind: ex.kind } : null} initial={picked} />
+  const panel = state && verdict ? <RentalJourneyPanel state={state} verdict={verdict} asOf={ex ? date : ''} names={names} pageSlugs={data.districts.map((x) => x.slug)} savedSearch={journeySearch(state) as Record<string, unknown>} /> : null
+  // ⛔ ONE provider around BOTH: the checker starts the navigation as a transition, the panel reads whether it is still in flight. Flag off: none.
+  const journeyTree = JOURNEY_ON ? <JourneyPendingProvider>{checker}{panel}</JourneyPendingProvider> : <>{checker}{panel}</>
+
   return (
     <RentToolPage
       slug={SLUG}
@@ -79,12 +85,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       h1={RENT_TOOLS[SLUG].label}
       intro={ex ? INTRO : INTRO_UNKNOWN}
       introValues={values}
-      calculator={
-        <>
-          <RentChecker data={data} start={ex ? { district: ex.district.slug, kind: ex.kind } : null} initial={picked} />
-          {state && verdict && <RentalJourneyPanel state={state} verdict={verdict} asOf={ex ? date : ''} names={names} pageSlugs={data.districts.map((x) => x.slug)} savedSearch={journeySearch(state) as Record<string, unknown>} />}
-        </>
-      }
+      calculator={journeyTree}
       how={
         <>
           <P c={{ en: 'The tool reads the homes for rent listed on eno.vn in Ho Chi Minh City, the same figures as the HCMC rent index. For the district and the kind of home you pick, it lines up their asking rents and shows the middle half (from the cheapest quarter’s top to the dearest quarter’s bottom) and the median. A rent you enter is then below, within or above that range.', vi: 'Công cụ đọc các tin cho thuê nhà ở TP.HCM trên eno.vn, cùng số liệu với chỉ số giá thuê nhà TP.HCM. Với quận và loại nhà bạn chọn, công cụ xếp các giá chào thuê và cho thấy một nửa ở giữa (bỏ một phần tư rẻ nhất và một phần tư đắt nhất) cùng giá trung vị. Giá thuê bạn nhập sẽ được so: thấp hơn, nằm trong hay cao hơn khoảng đó.' }} />

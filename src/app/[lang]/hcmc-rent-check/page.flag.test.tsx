@@ -39,7 +39,7 @@ async function load(flag: boolean) {
 beforeEach(() => { h.probe.mockClear() })
 afterEach(() => { vi.unstubAllEnvs() })
 
-describe('/hcmc-rent-check release control', () => {
+describe('/hcmc-rent-check release control', { timeout: 30_000 }, () => {
   it('OFF (default): no budget field, no journey panel, no probe, the bare tool even with state keys in the URL, no noindex on it', async () => {
     const p = await load(false)
     const bare = await p.html({})

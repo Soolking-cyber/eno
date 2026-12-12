@@ -891,6 +891,7 @@ export const UI_STRINGS: string[] = [
   "Check the licence details: one of them cannot be accepted as written.",
   "Check the location first",
   "Check the number",
+  "Check the price (VND) and the condition, add any defects to the description, then set the area. The price is arithmetic on the figures you typed, not a market price.",
   "Check the price (VND), the condition and the defects (placed in the description, where you can edit them), then set the area. The price is arithmetic on the figures you typed, not a market price.",
   "Check the result before you publish.",
   "Check the seller’s Trust score — how it works is explained below. A high score is a good sign, not a promise. Be extra careful with a brand-new account selling something valuable far below market.",

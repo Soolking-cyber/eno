@@ -39,7 +39,9 @@ export function PriceHandoffNotice({ mode, handoff, locale, onUse, onKeep, onDis
         </>
       ) : (
         <>
-          <span className="mt-1 block text-t-meta">{t('Hãy kiểm tra lại giá (VND), tình trạng và lỗi của món đồ (đã điền vào phần mô tả, bạn sửa được), rồi chọn khu vực. Giá chỉ là phép tính từ số bạn nhập, không phải giá thị trường.', 'Check the price (VND), the condition and the defects (placed in the description, where you can edit them), then set the area. The price is arithmetic on the figures you typed, not a market price.')}</span>
+          <span className="mt-1 block text-t-meta">{handoff.defects?.trim()
+            ? t('Hãy kiểm tra lại giá (VND), tình trạng và lỗi của món đồ (đã điền vào phần mô tả, bạn sửa được), rồi chọn khu vực. Giá chỉ là phép tính từ số bạn nhập, không phải giá thị trường.', 'Check the price (VND), the condition and the defects (placed in the description, where you can edit them), then set the area. The price is arithmetic on the figures you typed, not a market price.')
+            : t('Hãy kiểm tra lại giá (VND) và tình trạng, ghi rõ lỗi của món đồ vào phần mô tả nếu có, rồi chọn khu vực. Giá chỉ là phép tính từ số bạn nhập, không phải giá thị trường.', 'Check the price (VND) and the condition, add any defects to the description, then set the area. The price is arithmetic on the figures you typed, not a market price.')}</span>
           <span className="mt-1.5 flex flex-wrap items-center gap-x-6 gap-y-1">
             <Button variant="bare" size="none" type="button" onClick={onDismiss} className="relative text-sm font-bold text-accent-foreground hover:underline cursor-pointer tap-44">{t('Đã hiểu', 'Got it')}</Button>
           </span>

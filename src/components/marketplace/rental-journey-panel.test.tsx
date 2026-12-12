@@ -1,14 +1,15 @@
 // @vitest-environment jsdom
 import * as React from 'react'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { LanguageProvider } from '@/context/language-context'
 import { decideJourney, journeySearch, type JourneyState, type StockProbe } from '@/lib/rental-journey'
 import type { RentCheckData } from '@/lib/rent-check'
 import { RentalJourneyPanel } from './rental-journey-panel'
-import { setPendingPick } from '@/lib/rental-journey-pending'
-import { journeyQuery } from '@/lib/rental-journey'
+import { JourneyPendingProvider, useJourneyPending } from '@/components/marketplace/rental-journey-pending'
+
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); window.history.replaceState(null, '', '/') })
 
 vi.mock('@/lib/rental-journey-beacon', () => ({ beaconJourney: () => {} }))
 
@@ -97,45 +98,75 @@ describe('the saved requirement belongs to one pick', () => {
   })
 })
 
-describe('a new pick that has not landed yet (the pickers moved, the props are still the old pick)', () => {
+const GO = 'go'
+describe('a new pick that has not landed yet (a transition is in flight, the props are still the old pick)', () => {
   const old: JourneyState = { district: 'd1', kind: 'br1', budget: 12_000_000 }
   const next: JourneyState = { district: 'd3', kind: 'br1', budget: 12_000_000 }
-  const view = (st: JourneyState, p: StockProbe) => (
-    <LanguageProvider initialLang="en" initialViDict={{}}>
-      <RentalJourneyPanel state={st} verdict={decideJourney(data, st, p)} asOf="10 December 2026" names={namesAll} pageSlugs={['d1', 'd3']} savedSearch={journeySearch(st) as Record<string, unknown>} />
-    </LanguageProvider>
-  )
-  it('while pending: Save is disabled even when ticked and never posts the old district; the filtered links are not links; a status says why', async () => {
+  let land: () => void = () => {}
+  /** Stands in for the checker: starts a navigation that resolves only when the test says the new props rendered. */
+  function Go() {
+    const { start } = useJourneyPending()
+    return <button type="button" onClick={() => start(() => new Promise<void>((r) => { land = r }))}>{GO}</button>
+  }
+  const view = (st: JourneyState, p: StockProbe, provider = true) => {
+    const inner = (
+      <>
+        <Go />
+        <RentalJourneyPanel state={st} verdict={decideJourney(data, st, p)} asOf="10 December 2026" names={namesAll} pageSlugs={['d1', 'd3']} savedSearch={journeySearch(st) as Record<string, unknown>} />
+      </>
+    )
+    return <LanguageProvider initialLang="en" initialViDict={{}}>{provider ? <JourneyPendingProvider>{inner}</JourneyPendingProvider> : inner}</LanguageProvider>
+  }
+  const save = () => screen.getByRole('button', { name: /Save and alert me/ }) as HTMLButtonElement
+  const pendingSection = () => document.querySelector('section[data-journey-pending="1"]')
+  it('while in flight: Save is disabled and posts nothing, the filtered links are plain text, a status says why; after it lands, Save posts the NEW district', async () => {
     const f = vi.fn(async () => new Response('{}', { status: 200 })); vi.stubGlobal('fetch', f)
-    const { rerender } = render(view(old, probe({ nearby: [{ slug: 'phu-nhuan', n: 4 }] })))
+    const { rerender } = render(view(old, probe({ nearby: [{ slug: 'phu-nhuan', n: 4 }], adjacent: [{ kind: 'studio', n: 2 }] })))
     fireEvent.click(screen.getByRole('checkbox'))
-    const save = () => screen.getByRole('button', { name: /Save and alert me/ }) as HTMLButtonElement
     expect(save().disabled).toBe(false)
-    act(() => setPendingPick(journeyQuery(next).toString()))
+    fireEvent.click(screen.getByText('go'))
+    await waitFor(() => expect(pendingSection()).not.toBeNull())
     expect(save().disabled).toBe(true)
     fireEvent.click(save())
     expect(f).not.toHaveBeenCalled()
-    expect(document.querySelector('section[data-journey-pending="1"]')).not.toBeNull()
-    expect(screen.getByText('Updating for your new pick…')).toBeTruthy()
-    expect(document.querySelectorAll('a[href*="district=d1"]').length).toBe(0) // no link still carrying the old filters
-    // the new pick lands: the props now match, so it is live again, for the NEW district
+    expect(screen.getAllByRole('status').some((e) => e.textContent === 'Updating for your new pick…')).toBe(true)
+    expect(document.querySelector('section')?.getAttribute('aria-busy')).toBe('true')
+    expect(document.querySelectorAll('a[href*="district=d1"], a[href*="district=phu-nhuan"], a[href*="attr_bedrooms"]').length).toBe(0)
+    expect(screen.queryByRole('button', { name: /Load my new pick/ })).toBeNull() // no stalled UI
+    // the new pick lands: the URL and the props are the new pick
+    window.history.replaceState(null, '', '/?district=d3&subcategory=apartment-rental&attr_bedrooms=1&priceMax=12000000')
+    await act(async () => { land() })
     rerender(view(next, probe({})))
-    expect(document.querySelector('section[data-journey-pending="1"]')).toBeNull()
-    expect(screen.getByRole('checkbox').getAttribute('aria-checked')).toBe('false')
+    await waitFor(() => expect(pendingSection()).toBeNull())
+    expect(document.querySelector('section')?.getAttribute('aria-busy')).toBe('false')
     fireEvent.click(screen.getByRole('checkbox'))
     fireEvent.click(save())
     await waitFor(() => expect(f).toHaveBeenCalledTimes(1))
     expect(JSON.parse((f.mock.calls[0] as unknown as [string, { body: string }])[1].body).params).toMatchObject({ district: 'd3' })
-    act(() => setPendingPick(null))
-    cleanup(); vi.unstubAllGlobals()
   })
-  it('a target that never lands expires, so the panel cannot stay disabled', () => {
-    vi.useFakeTimers()
-    render(view({ district: 'd1', kind: 'br1', budget: null }, probe({ exact: 2 })))
-    act(() => setPendingPick(journeyQuery(next).toString()))
-    expect(document.querySelector('section[data-journey-pending="1"]')).not.toBeNull()
-    act(() => { vi.advanceTimersByTime(10_001) })
-    expect(document.querySelector('section[data-journey-pending="1"]')).toBeNull()
-    vi.useRealTimers(); cleanup()
+  it('Save posts the confirmed pick in the address bar, not stale props', async () => {
+    const f = vi.fn(async () => new Response('{}', { status: 200 })); vi.stubGlobal('fetch', f)
+    window.history.replaceState(null, '', '/?district=d3&subcategory=apartment-rental&attr_bedrooms=1')
+    render(view(old, probe({})))
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(save())
+    await waitFor(() => expect(f).toHaveBeenCalledTimes(1))
+    expect(JSON.parse((f.mock.calls[0] as unknown as [string, { body: string }])[1].body).params).toMatchObject({ district: 'd3' })
+  })
+  it('unmounted mid-transition, then mounted again with another state: not pending', async () => {
+    const first = render(view(old, probe({ exact: 2 })))
+    fireEvent.click(screen.getByText('go'))
+    await waitFor(() => expect(pendingSection()).not.toBeNull())
+    first.unmount()
+    render(view(next, probe({ exact: 1 })))
+    expect(pendingSection()).toBeNull()
+    expect(screen.queryByText('Updating for your new pick…')).toBeNull()
+  })
+  it('without a provider (flag off): never pending, start just runs the navigation', () => {
+    render(view(old, probe({ exact: 2 }), false))
+    fireEvent.click(screen.getByText('go'))
+    expect(pendingSection()).toBeNull()
+    expect(document.querySelector('section')?.getAttribute('aria-busy')).toBe('false')
+    expect(screen.getAllByRole('link').some((a) => a.getAttribute('href')?.includes('district=d1'))).toBe(true)
   })
 })

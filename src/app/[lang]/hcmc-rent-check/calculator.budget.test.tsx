@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import * as React from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { LanguageProvider } from '@/context/language-context'
 import type { RentCheckData } from '@/lib/rent-check'
 
@@ -57,17 +57,18 @@ describe('release control NEXT_PUBLIC_RENT_CHECK_JOURNEY off (default)', () => {
 })
 
 describe('the pick that has not landed', () => {
-  it('flag on: a pick records its target so the panel can wait for it; the same pick afterwards is no longer pending', async () => {
-    const { isPending } = await import('@/lib/rental-journey-pending')
-    const { journeyQuery } = await import('@/lib/rental-journey')
+  it('flag on: a pick starts its navigation inside the provider transition, which is pending until the navigation settles', async () => {
+    const { JourneyPendingProvider, useJourneyPending } = await import('@/components/marketplace/rental-journey-pending')
+    let land: () => void = () => {}
+    replace.mockImplementationOnce(() => new Promise<void>((r) => { land = r }))
+    const Probe = () => <p data-testid="p">{useJourneyPending().pending ? 'pending' : 'idle'}</p>
     const two: RentCheckData = { asOf: data.asOf, districts: [{ slug: 'd1', en: 'District 1', vi: 'Quận 1', cells: { br1: data.districts[0].cells.br1, br2: { low: 15_000_000, median: 18_000_000, high: 22_000_000, n: 11 } } }] }
-    const { setPendingPick } = await import('@/lib/rental-journey-pending')
-    setPendingPick(null)
-    render(<LanguageProvider initialLang="en" initialViDict={{}}><RentChecker data={two} start={null} initial={{ district: 'd1', kind: 'br1', budget: null }} /></LanguageProvider>)
+    render(<LanguageProvider initialLang="en" initialViDict={{}}><JourneyPendingProvider><RentChecker data={two} start={null} initial={{ district: 'd1', kind: 'br1', budget: null }} /><Probe /></JourneyPendingProvider></LanguageProvider>)
+    expect(screen.getByTestId('p').textContent).toBe('idle')
     fireEvent.click(screen.getByRole('radio', { name: '2 bedrooms' }))
-    const target = last().split('?')[1]
-    expect(isPending({ district: 'd1', kind: 'br1', budget: null }, target)).toBe(true) // the panel still holds the 1-bedroom props
-    expect(isPending({ district: 'd1', kind: 'br2', budget: null }, journeyQuery({ district: 'd1', kind: 'br2', budget: null }).toString())).toBe(false)
-    setPendingPick(null)
+    expect(last()).toContain('attr_bedrooms=2')
+    await waitFor(() => expect(screen.getByTestId('p').textContent).toBe('pending'))
+    await act(async () => { land() })
+    await waitFor(() => expect(screen.getByTestId('p').textContent).toBe('idle'))
   })
 })
