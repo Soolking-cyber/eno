@@ -679,13 +679,18 @@ export function CookieConsent() {
             while one is open and steps aside when one opens (see screenBusy()), and why the wrapper
             is `display:none` the instant a scrim or the keyboard appears, before that state change
             lands. (Also for the footer-opened bar, which does not step aside: hidden, it just waits
-            under the overlay with its switches as they were.) */}
+            under the overlay with its switches as they were.)
+            ⛔ ONLY AN OPEN SCRIM: `:not([hidden],[data-closed])`, the guard back-to-top.tsx explains. Base UI's
+            Select keeps its portal in <body> after use, with the scrim `hidden` and `data-closed`, and the
+            bare `body:has(.overlay-scrim)` matched that closed scrim: measured 2026-12-13, the footer's
+            "Cookie settings" (pointer or keyboard, EN and VI) opened a card that stayed display:none, so a
+            visitor could not change or withdraw a consent from the footer. */}
         <div
           className={cn(
             'pointer-events-none fixed inset-x-0 top-0 z-[200] flex items-end justify-center px-2 pt-[max(0.5rem,env(safe-area-inset-top),var(--safe-area-inset-top,0px))]',
             'bottom-[calc(5rem+max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))] pc:bottom-4 lg:px-4',
             '[html.native-tabs_&]:bottom-[calc(0.5rem+max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))]',
-            '[html.kb-open_&]:hidden [body:has(.overlay-scrim)_&]:hidden',
+            '[html.kb-open_&]:hidden [body:has(.overlay-scrim:not([hidden],[data-closed]))_&]:hidden',
           )}
         >
           <DialogPrimitive.Popup

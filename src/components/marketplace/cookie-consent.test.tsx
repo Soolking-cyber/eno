@@ -686,7 +686,16 @@ describe('CookieConsent — the bar', () => {
 
   it('is display:none the instant a scrim or the keyboard appears, before the state catches up', async () => {
     await openFirstVisitBar()
-    expect(tokens(bar()!.parentElement!)).toEqual(expect.arrayContaining(['[html.kb-open_&]:hidden', '[body:has(.overlay-scrim)_&]:hidden']))
+    expect(tokens(bar()!.parentElement!)).toEqual(expect.arrayContaining(['[html.kb-open_&]:hidden', '[body:has(.overlay-scrim:not([hidden],[data-closed]))_&]:hidden']))
+  })
+
+  it('⛔ a CLOSED scrim never hides it: Base UI keeps a used Select\'s scrim mounted, hidden and data-closed', async () => {
+    // The bare `body:has(.overlay-scrim)` matched that closed scrim and kept the footer-opened card display:none
+    // (measured 2026-12-13): nobody could change or withdraw a consent from the footer.
+    await openFirstVisitBar()
+    const t = tokens(bar()!.parentElement!)
+    expect(t).not.toContain('[body:has(.overlay-scrim)_&]:hidden')
+    expect(t.filter((x) => x.includes('overlay-scrim')).every((x) => x.includes(':not([hidden],[data-closed])'))).toBe(true)
   })
 
   it('⛔ waits while the keyboard is up', async () => {
