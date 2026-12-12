@@ -64,6 +64,7 @@ describe('dated comparison on /hcmc-rent-index', () => {
   })
   it('flag on + approved: section with data-as-of, revision, downloads, methodology and history (en and vi)', async () => {
     vi.stubEnv('RENT_REFERENCE_ASSET', '1')
+    vi.stubEnv('NEXT_PUBLIC_RENT_CHECK_JOURNEY', '') // off, whatever the shell exports
     h.ref = { aggregate: agg, approval: approval(agg.revision, 'initial', new Date().toISOString()), history: [approval(agg.revision, 'initial', new Date().toISOString())] }
     const en = await html('en')
     expect(en).toContain('id="reference"')
@@ -73,6 +74,11 @@ describe('dated comparison on /hcmc-rent-index', () => {
     expect(en).toMatch(/asking rents, not contract rents/)
     expect(en).toContain('First publication')
     expect(en).not.toContain('Stale data')
+    // The district rows link to a rent-check STATE only while the rent check reads one (NEXT_PUBLIC_RENT_CHECK_JOURNEY, default off).
+    expect(en).not.toContain('hcmc-rent-check?district=')
+    vi.stubEnv('NEXT_PUBLIC_RENT_CHECK_JOURNEY', '1')
+    expect(await html('en')).toContain('hcmc-rent-check?district=')
+    vi.stubEnv('NEXT_PUBLIC_RENT_CHECK_JOURNEY', '') // the Vietnamese render below is the default state again (beforeEach also unstubs)
     const vi_ = await html('vi')
     expect(vi_).toContain('Số liệu tại ngày')
     expect(vi_).toContain('giá chào thuê, không phải giá trong hợp đồng')

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import * as React from 'react'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { LanguageProvider } from '@/context/language-context'
 import { MIN_INDEXABLE_LISTINGS } from '@/lib/index-floor'
@@ -48,8 +48,20 @@ const render = (lang: 'en' | 'vi') => {
   return el
 }
 
+afterEach(() => { vi.unstubAllEnvs() })
+
 describe('the rent index district table', () => {
+  it.each(['en', 'vi'] as const)('%s: rent-check journey OFF (default): no row links to a rent-check state, the homes link stays', (lang) => {
+    vi.stubEnv('NEXT_PUBLIC_RENT_CHECK_JOURNEY', '') // whatever the shell exports
+    const el = render(lang)
+    const doors = [...el.querySelectorAll('tbody a[rel~="nofollow"]')].map((a) => a.getAttribute('href') ?? '')
+    expect(doors).toHaveLength(1)
+    expect(doors[0]).toMatch(/^\/\?category=rentals&subcategory=apartment-rental&district=d7/)
+    expect(el.innerHTML).not.toContain('hcmc-rent-check')
+    expect([...el.querySelectorAll('tbody a:not([rel~="nofollow"])')].map((a) => a.getAttribute('href'))).toEqual(['/c/rentals/d7'])
+  })
   it.each(['en', 'vi'] as const)('%s: links only the row at the floor, and keeps every name', (lang) => {
+    vi.stubEnv('NEXT_PUBLIC_RENT_CHECK_JOURNEY', '1')
     const el = render(lang)
     const links = [...el.querySelectorAll('tbody a:not([rel~="nofollow"])')].map((a) => a.getAttribute('href'))
     expect(links).toEqual(['/c/rentals/d7'])

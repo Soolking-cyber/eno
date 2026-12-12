@@ -5,7 +5,7 @@ import { ArrowRight } from '@/components/ui/icons'
 import { formatMoneyFull, groupVnd, type MoneyLocale } from '@/lib/vnd'
 import { roundForDisplay } from '@/lib/rent-index'
 import { localizedHref } from '@/lib/lang-pinned'
-import { districtPageHref, rentCheckHref } from '@/lib/rental-journey'
+import { districtPageHref, rentCheckHref, rentCheckJourneyOn } from '@/lib/rental-journey'
 import {
   EXCLUDED_ORDER, REF_BANDS, derivedFigures, referenceFreshness, type RefAggregate, type RefBand, type RefCell, type RefExcluded,
 } from '@/lib/rent-reference'
@@ -115,7 +115,8 @@ export function RentReferenceSection({ aggregate: agg, approval, history, lang, 
                 <tr key={r.slug} className="border-t border-border align-top">
                   <th scope="row" className="py-2 pr-4 text-left font-semibold text-foreground">
                     {linkable ? <Link href={districtPageHref(r.slug, lang)} className="text-accent-foreground hover:underline">{name}</Link> : name}
-                    {linkable && (
+                    {/* Only while the rent check reads a state (rentCheckJourneyOn): off, this link could not open the row's district. */}
+                    {linkable && rentCheckJourneyOn() && (
                       <span className="mt-1 flex flex-wrap gap-x-3 text-t-meta font-semibold">
                         <Link href={rentCheckHref({ district: r.slug, kind: 'apartment', budget: null }, lang)} rel="nofollow" prefetch={false} className="text-accent-foreground hover:underline">
                           <Bilingual en="Check a rent" vi="Kiểm tra giá thuê" />

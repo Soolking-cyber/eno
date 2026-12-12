@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import { homesHref, rentCheckHref } from '@/lib/rental-journey'
+import { homesHref, rentCheckHref, rentCheckJourneyOn } from '@/lib/rental-journey'
 import { localizedHref } from '@/lib/lang-pinned'
 import { Tr } from '@/context/language-context'
 import { Bilingual } from '@/components/marketplace/bilingual'
@@ -282,9 +282,12 @@ export function DistrictTable({ index, lang, locale }: { index: RentIndex; lang:
                       like the link above. */}
                   {isIndexableCount(d.total) && (
                     <span className="mt-1 flex flex-wrap gap-x-3 text-t-meta font-semibold">
-                      <Link href={rentCheckHref({ district: d.slug, kind: 'apartment', budget: null }, lang)} rel="nofollow" prefetch={false} className="text-accent-foreground hover:underline">
-                        <Bilingual en="Check a rent" vi="Kiểm tra giá thuê" />
-                      </Link>
+                      {/* Only while the rent check reads a state (rentCheckJourneyOn): off, this link could not open the row's district. */}
+                      {rentCheckJourneyOn() && (
+                        <Link href={rentCheckHref({ district: d.slug, kind: 'apartment', budget: null }, lang)} rel="nofollow" prefetch={false} className="text-accent-foreground hover:underline">
+                          <Bilingual en="Check a rent" vi="Kiểm tra giá thuê" />
+                        </Link>
+                      )}
                       <Link href={homesHref({ district: d.slug, kind: 'apartment', budget: null }, lang)} rel="nofollow" prefetch={false} className="text-accent-foreground hover:underline">
                         <Bilingual en="Apartments listed now" vi="Căn hộ đang đăng" />
                       </Link>

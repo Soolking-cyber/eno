@@ -116,6 +116,13 @@ export function rentCheckHref(s: JourneyState, lang: string): string {
   return rentToolPath('hcmc-rent-check', lang) + (qs ? `?${qs}` : '')
 }
 
+/**
+ * ⛔ Release control NEXT_PUBLIC_RENT_CHECK_JOURNEY (default OFF, build-time). Off: the rent check is the bare tool and reads no state from
+ * its URL, so NO PAGE LINKS TO A RENT-CHECK STATE: a district row's "Check a rent" would open the tool on its own example, not that
+ * district. Every caller of `rentCheckHref` outside the rent check itself asks this first (the filtered-homes links do not depend on it).
+ */
+export const rentCheckJourneyOn = (): boolean => process.env.NEXT_PUBLIC_RENT_CHECK_JOURNEY === '1'
+
 /** The saved-search shape of a state: what the explorer link, the alert and the stock count all read, so they cannot disagree. */
 export function journeySearch(s: JourneyState): SavedSearchParams {
   const f = kindFilters(s.kind ?? 'apartment')
