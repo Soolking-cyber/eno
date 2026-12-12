@@ -19,8 +19,14 @@ export type Result = { status: 'recorded' | 'skipped' | 'purged' | 'invalid' }
 
 export async function handleBeacon(sql: Sql, body: BeaconBody, gate: Gate, owns: OwnershipCheck, now: number = Date.now(), profileId: string | null = null): Promise<Result> {
   const sid = typeof body.sid === 'string' && SID_RE.test(body.sid) ? body.sid : null
+  // A withdrawal is always honoured, consent or not: this tab's session (when it has an id) and, for a signed-in caller, every session
+  // tied to their profile. A tab with no id still purges by profile; a signed-out caller with no id has nothing to purge.
+  if (body.op === 'revoke') {
+    if (sid) await purgeSession(sql, sid)
+    if (profileId) await purgeProfileSessions(sql, profileId)
+    return sid || profileId ? { status: 'purged' } : { status: 'invalid' }
+  }
   if (!sid) return { status: 'invalid' }
-  if (body.op === 'revoke') { await purgeSession(sql, sid); if (profileId) await purgeProfileSessions(sql, profileId); return { status: 'purged' } } // always honoured, consent or not
   if (!gate.consent || gate.bot || gate.staff) return { status: 'skipped' }
 
   if (body.op === 'landing') {

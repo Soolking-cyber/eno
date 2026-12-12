@@ -181,8 +181,8 @@ export function GeneratedToolCalculator({ spec }: { spec: CalculatorSpec }) {
           </p>
         )}
       </ResultWell>
-      {/* Task 17: beside direct posting, a way to carry a CONFIRMED price to /post. Only the used-item pricing tool has it. */}
-      {spec.slug === 'used-item-asking-price-calculator' && <SellFromPrice asking={run?.outputs.askingPrice ?? null} lowest={run?.outputs.lowestPrice ?? null} />}
+      {/* Task 17: beside direct posting, a way to carry a CONFIRMED price to /post. Only the used-item pricing tool has it. ⛔ Release control NEXT_PUBLIC_SELLER_PRICE_HANDOFF=1, default OFF. */}
+      {process.env.NEXT_PUBLIC_SELLER_PRICE_HANDOFF === '1' && spec.slug === 'used-item-asking-price-calculator' && <SellFromPrice asking={run?.outputs.askingPrice ?? null} lowest={run?.outputs.lowestPrice ?? null} />}
     </form>
   )
 }

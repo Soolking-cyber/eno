@@ -52,7 +52,7 @@ describe('rental journey measurement', () => {
   it('self-contact, an undelivered message and a never-sent thread are not contacts', () => {
     const r = summariseJourney([conv({ buyer: 's9', listing: 'L1', at: T0, messages: [{ ...msg('s9', 'L1', T0), sellerId: 's9' }] }), conv({ buyer: 'b3', listing: 'L3', at: null })], [], opts)
     expect(r.cells).toEqual([])
-    expect(r.other).toBeNull()
+    expect(r.otherByWeek).toEqual([])
   })
   it('empty results come only from consented-session events, and are null when that table is absent', () => {
     const c = conv({ buyer: 'b1', listing: 'L1', at: T0 })
@@ -66,21 +66,44 @@ describe('rental journey measurement', () => {
     const lone = conv({ buyer: 'z', listing: 'Z', at: T0, district: 'd9' })
     const r = summariseJourney([...big, ...mid, lone], [], { ...opts, floor: 5 })
     expect(r.cells.map((c) => c.district)).toEqual(['d1'])
-    expect(r.other).toMatchObject({ contacts: 6, mergedCells: 2 }) // d9 (1) + d3 (5)
+    expect(r.otherByWeek).toHaveLength(1)
+    expect(r.otherByWeek[0]).toMatchObject({ week: '2026-11-02', contacts: 6, mergedCells: 2 }) // d9 (1) + d3 (5)
     expect(JSON.stringify(r)).not.toMatch(/buyerId|listingId|conversationId|"a0"|"seller"/)
   })
   it('a lone small cell with nothing to fold into is WITHHELD, not published as other (contacts 1 / mergedCells 1)', () => {
     const lone = conv({ buyer: 'z', listing: 'Z', at: T0, district: 'd9' })
     const r = summariseJourney([lone], [], { ...opts, floor: 5 })
     expect(r.cells).toEqual([])
-    expect(r.other).toBeNull()
+    expect(r.otherByWeek).toEqual([])
+    expect(r.withheldWeeks).toEqual(['2026-11-02'])
     expect(r.notes.join(' ')).toMatch(/withheld/)
   })
   it('a cell with only empty results (0 contacts) does not make a lone one-contact cell look safe', () => {
     const lone = conv({ buyer: 'z', listing: 'Z', at: T0, district: 'd9' })
     const r = summariseJourney([lone], [{ week: '2026-11-02', district: 'd5', kind: 'br1', n: 3 }], { ...opts, floor: 5 })
-    expect(r.other).toBeNull()
+    expect(r.otherByWeek).toEqual([])
     expect(r.cells).toEqual([])
+  })
+  it('suppression is PER WEEK: the report for a week does not change with the requested window, so overlapping windows cannot be differenced', () => {
+    const W2 = T0 + 7 * D
+    const mk = (n: number, at: number, d: string, p: string) => Array.from({ length: n }, (_, i) => conv({ buyer: `${p}${i}`, listing: `${p}L${i}`, at, district: d }))
+    // week 1: d1 big (6), d3 mid (5), d9 lone (1). week 2: d1 big (6), d9 lone (1) and d3 (2).
+    const w1 = [...mk(6, T0, 'd1', 'a'), ...mk(5, T0, 'd3', 'b'), ...mk(1, T0, 'd9', 'c')]
+    const w2 = [...mk(6, W2, 'd1', 'e'), ...mk(2, W2, 'd3', 'f'), ...mk(1, W2, 'd9', 'g')]
+    const o = { ...opts, floor: 5, now: W2 + 30 * D }
+    const only1 = summariseJourney(w1, [], o)
+    const both = summariseJourney([...w1, ...w2], [], o)
+    // week 1 reads the same alone and inside a longer window
+    expect(both.otherByWeek.find((x) => x.week === '2026-11-02')).toEqual(only1.otherByWeek[0])
+    expect(both.cells.filter((c) => c.week === '2026-11-02')).toEqual(only1.cells)
+    // week 2's two small cells (2 + 1 = 3 < 5) take d1's cell with them: the bucket is its own week's
+    expect(both.otherByWeek.find((x) => x.week === '2026-11-09')).toMatchObject({ contacts: 9, mergedCells: 3 })
+    // a week whose small cells cannot be made safe is withheld by name, not folded into another week
+    const lone = summariseJourney([...w1, ...mk(1, W2, 'd9', 'h')], [], o)
+    expect(lone.withheldWeeks).toEqual(['2026-11-09'])
+    expect(lone.otherByWeek.map((x) => x.week)).toEqual(['2026-11-02'])
+    expect(both.other).toBeNull()
+    expect(both.version).toBe('1.1.0')
   })
 })
 

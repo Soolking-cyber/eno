@@ -65,6 +65,16 @@ run('rental journey on real Postgres', () => {
       expect(p.exact).toBe(0)
       expect(p.unknownBedrooms).toBeGreaterThanOrEqual(3) // qa-rj-d1-nobr-1,2 + the QA studio without a count
     })
+    it('unknown bedroom count: a listing whose attributes are NULL (not "{}") is counted too (NOT (NULL LIKE ..) is NULL in SQL)', async () => {
+      const before = (await probeStock({ district: 'd1', kind: 'br2', budget: 12_000_000 }, null)).unknownBedrooms
+      await pool.query(`insert into "Listing" (id,title,description,price,"priceUnit",location,district,city,images,"categoryId","subcategorySlug","listingType","sellerId",verified,status,"searchText",attributes,"areaM2","createdAt","postedAt","updatedAt")
+        select 'itj-null-attrs','QA null attributes flat D1','QA synthetic: attributes column is NULL. Not real.',11500000,'VND/month','District 1, Ho Chi Minh City','District 1','Ho Chi Minh City','["/icons/ui/rest/camera.svg"]',(select id from "Category" where slug='rentals'),'apartment-rental','rent','ci-fixture-store',true,'active','qa null attributes flat d1 district 1, ho chi minh city',NULL,40,now()-interval '1 day',now()-interval '1 day',now()
+        on conflict (id) do update set attributes = NULL, status = 'active'`)
+      try {
+        const after = (await probeStock({ district: 'd1', kind: 'br2', budget: 12_000_000 }, null)).unknownBedrooms
+        expect(after).toBe(before + 1)
+      } finally { await pool.query(`delete from "Listing" where id = 'itj-null-attrs'`) }
+    })
     it('wrong district: an unknown slug counts nothing instead of the whole city', async () => {
       const p = await probeStock({ district: 'atlantis', kind: 'br1', budget: 50_000_000 }, null)
       expect(p.exact).toBe(0)

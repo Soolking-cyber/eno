@@ -26,6 +26,8 @@ import { FAQS, INTRO, INTRO_UNKNOWN, KIND_PHRASE, META } from './copy'
 export const dynamic = 'force-dynamic'
 
 const SLUG = 'hcmc-rent-check'
+/** ⛔ Release control NEXT_PUBLIC_RENT_CHECK_JOURNEY=1, default OFF: budget, journey panel, saved requirement, stock probe, state URLs. Off = the tool as before. */
+const JOURNEY_ON = process.env.NEXT_PUBLIC_RENT_CHECK_JOURNEY === '1'
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
@@ -33,7 +35,7 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>
 export async function generateMetadata({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams?: SearchParams }): Promise<Metadata> {
   const { lang } = await params
   await primeFolderCopy(lang)
-  return rentToolMetadata(SLUG, lang, META, rentCheckRobots((await searchParams) ?? {}))
+  return rentToolMetadata(SLUG, lang, META, JOURNEY_ON ? rentCheckRobots((await searchParams) ?? {}) : undefined)
 }
 
 export default async function Page({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams?: SearchParams }) {
@@ -48,8 +50,8 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   const ex = rentCheckExample(data)
   const vi = locale === 'vi'
   // The reader's confirmed pick, from the explorer's own filter names; anything the explorer would not accept reads as unset.
-  const picked = parseJourney(sp, data.districts.map((x) => x.slug))
-  const state: JourneyState | null = hasJourneyKeys(sp) && picked.district
+  const picked = JOURNEY_ON ? parseJourney(sp, data.districts.map((x) => x.slug)) : { district: null, kind: null, budget: null }
+  const state: JourneyState | null = JOURNEY_ON && hasJourneyKeys(sp) && picked.district
     ? { district: picked.district, kind: picked.kind ?? ex?.kind ?? 'br1', budget: picked.budget }
     : null
   // What is listed NOW for that pick; a failed read is "unknown", never "none".
@@ -90,7 +92,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             items={[
               { term: { en: 'District', vi: 'Quận' }, def: { en: 'Where the home is. Only districts with enough listings appear.', vi: 'Nơi có căn nhà. Chỉ hiện những quận có đủ tin đăng.' } },
               { term: { en: 'Home', vi: 'Loại nhà' }, def: { en: 'An apartment by its bedrooms, a whole house or a room. Pick the bedrooms when you know them: “any size” mixes every size, and is what a listing with no bedroom count is read against.', vi: 'Căn hộ theo số phòng ngủ, nhà nguyên căn hoặc phòng trọ. Biết số phòng ngủ thì chọn theo số phòng: “mọi loại” gộp mọi diện tích, dùng cho tin không ghi số phòng ngủ.' } },
-              { term: { en: 'Budget', vi: 'Ngân sách' }, def: { en: 'Your monthly budget, optional. It is used only to check which homes listed now fit it; the range and the median do not change.', vi: 'Ngân sách thuê mỗi tháng của bạn, không bắt buộc. Chỉ dùng để xem những căn đang đăng nào vừa ngân sách; khoảng giá và giá trung vị không đổi.' } },
+              ...(JOURNEY_ON ? [{ term: { en: 'Budget', vi: 'Ngân sách' }, def: { en: 'Your monthly budget, optional. It is used only to check which homes listed now fit it; the range and the median do not change.', vi: 'Ngân sách thuê mỗi tháng của bạn, không bắt buộc. Chỉ dùng để xem những căn đang đăng nào vừa ngân sách; khoảng giá và giá trung vị không đổi.' } }] : []),
               { term: { en: 'Rent you were asked', vi: 'Giá thuê được báo' }, def: { en: 'The monthly rent in the offer, optional. Without it you still see the range.', vi: 'Giá thuê mỗi tháng chủ nhà đưa ra, không bắt buộc. Không nhập vẫn xem được khoảng giá.' } },
             ]}
           />

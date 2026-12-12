@@ -7,6 +7,7 @@ import { useLanguage } from '@/context/language-context'
 import { fillBilingual } from '@/components/marketplace/bilingual'
 import { ChoiceField, MoneyField, ResultWell, SelectField, regroup, useFieldPhase } from '@/components/marketplace/rent-tool-fields'
 import { hasPurpose } from '@/lib/consent'
+import { setPendingPick } from '@/lib/rental-journey-pending'
 import { confirmedBudget, hasJourneyKeys, journeyQuery, parseJourney, type JourneyState } from '@/lib/rental-journey'
 import { localizedHref } from '@/lib/lang-pinned'
 import { RENT_CHECK_KINDS, rentPosition, type RentCheckData, type RentCheckKind } from '@/lib/rent-check'
@@ -41,6 +42,8 @@ export function kindChoice(kind: RentCheckKind, tr: Tr): string {
  * The rent the reader was ASKED is never in the URL or in storage: it stays in this form.
  */
 const KEEP_KEY = 'eno:rent-journey'
+/** Release control (default OFF), build-time: off = no budget field, no state URL, no stored pick, no router.replace (the tool as before the journey). */
+const journeyOn = () => process.env.NEXT_PUBLIC_RENT_CHECK_JOURNEY === '1'
 function keep(qs: string) {
   try { sessionStorage.setItem(KEEP_KEY, qs) } catch { /* private mode */ }
   try { if (hasPurpose('p')) localStorage.setItem(KEEP_KEY, qs); else localStorage.removeItem(KEEP_KEY) } catch { /* private mode */ }
@@ -71,12 +74,15 @@ export function RentChecker({ data, start, initial = { district: null, kind: nul
   const districtSlugs = data.districts.map((x) => x.slug)
   /** Confirm a pick: keep it and let the server read what is listed for it. */
   function confirm(next: JourneyState) {
+    if (!journeyOn()) return
     const qs = journeyQuery(next).toString()
+    setPendingPick(qs) // the panel below still holds the previous pick's server props until the navigation lands
     keep(qs)
     router.replace(window.location.pathname + (qs ? `?${qs}` : ''), { scroll: false })
   }
   useEffect(() => {
     // A return (this tab, or a later visit with personalization on) to the bare tool finds the confirmed pick again.
+    if (!journeyOn()) return
     if (hasJourneyKeys(new URLSearchParams(window.location.search))) return
     const qs = kept() ?? keptAcrossVisits()
     if (!qs) return
@@ -116,7 +122,7 @@ export function RentChecker({ data, start, initial = { district: null, kind: nul
           onEnter={phase.onEnter('rc-rent')}
           onLeave={phase.onLeave('rc-rent')}
         />
-        <MoneyField
+        {journeyOn() && <MoneyField
           id="rc-budget"
           label={tr('Your monthly budget (optional)', 'Ngân sách thuê mỗi tháng của bạn (không bắt buộc)')}
           value={budgetText}
@@ -133,7 +139,7 @@ export function RentChecker({ data, start, initial = { district: null, kind: nul
             if (b !== null) { setBudgetText(regroup(b, moneyLocale(lang))); if (b !== budget) { setBudget(b); confirm({ district: slug, kind, budget: b }) } } // the field shows the confirmed (100,000-stepped) figure
             else if (budget !== null) { setBudget(null); confirm({ district: slug, kind, budget: null }) }
           }}
-        />
+        />}
       </div>
       <ResultWell>
         {cell ? (

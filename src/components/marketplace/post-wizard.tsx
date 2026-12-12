@@ -65,6 +65,10 @@ import { aiConsentNeeded, askAiConsent } from '@/lib/ai-consent'
 import { PriceHandoffNotice } from './post-wizard-handoff'
 import { clearHandoff, handoffFields, planHandoff, readHandoff, type PriceHandoff } from '@/lib/price-handoff'
 import { moneyLocale } from '@/lib/vnd'
+import { beaconAction } from '@/lib/outcome-beacon'
+
+/** Release control (default OFF): the calculator-to-/post price hand-off. Off = /post never reads or shows a hand-off. */
+const PRICE_HANDOFF_ON = () => process.env.NEXT_PUBLIC_SELLER_PRICE_HANDOFF === '1'
 
 /**
  * The "exact spot" map (2026-12-10), loaded when the dialog first opens: the import's picker brings Leaflet, the address search
@@ -686,15 +690,21 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   // without asking: mode 'ask' leaves the form alone until the seller chooses. Cleared from storage the moment it is applied or declined.
   const [handoffNotice, setHandoffNotice] = useState<{ mode: 'ask' | 'applied'; handoff: PriceHandoff } | null>(null)
   /** The hand-off's values into the form. A category this form does not offer drops the hand-off whole (never half a listing). */
-  const applyHandoff = (h: PriceHandoff, keepDescription: boolean): boolean => {
+  const handoffFits = (h: PriceHandoff): boolean => {
     const f = handoffFields(h)
-    if (!isPostableCategory(f.categorySlug) || !categories.some((c) => c.slug === f.categorySlug) || !typesFor(f.categorySlug).includes('sell')) return false
+    return isPostableCategory(f.categorySlug) && categories.some((c) => c.slug === f.categorySlug) && typesFor(f.categorySlug).includes('sell')
+  }
+  const applyHandoff = (h: PriceHandoff): boolean => {
+    const f = handoffFields(h)
+    if (!handoffFits(h)) return false
     const sub = f.subcategorySlug && isPostableSubcategory(f.categorySlug, f.subcategorySlug, IS_MARKETPLACE) ? f.subcategorySlug : ''
     const same = latestForm.current.categorySlug === f.categorySlug && latestForm.current.subcategorySlug === sub
     if (!same) { setAttrs({}); setRanges({}); setBrand(''); setModel('') }
     setCategorySlug(f.categorySlug); setSubcategorySlug(sub); setListingType('sell')
     setTitle(f.title); setPrice(f.price); setCondition(f.condition)
-    if (f.defects && !(keepDescription && latestForm.current.description.trim())) setDescription(f.defects)
+    // ⛔ The confirmed defects always land in the (editable) description. Callers hand this function an EMPTY form: replacing a draft
+    // goes through startFreshFromHandoff, so item fields from one item never sit beside a description or photos of another.
+    setDescription(f.defects)
     return true
   }
   useEffect(() => {
@@ -755,11 +765,11 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     }
     // Task 17: a price confirmed on the calculator. Only the stand-alone /post page, never an embedded gate or an edit. A restored
     // draft is never overwritten unasked; a hand-off that cannot be applied is dropped, and the form is the direct path as ever.
-    if (!embedded && !edit) {
+    if (!embedded && !edit && PRICE_HANDOFF_ON()) {
       const h = readHandoff(Date.now())
       const plan = planHandoff(h, restoring)
       if (h && plan === 'apply') {
-        if (applyHandoff(h, false)) setHandoffNotice({ mode: 'applied', handoff: h })
+        if (applyHandoff(h)) setHandoffNotice({ mode: 'applied', handoff: h })
         clearHandoff()
       } else if (h && plan === 'ask') setHandoffNotice({ mode: 'ask', handoff: h })
     }
@@ -1531,6 +1541,13 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   /** Leaving the flow without publishing: the intent goes (state AND the stored draft, since an
    *  unmount can beat the autosave), the draft itself stays for the TTL. */
   const dropPublishIntent = () => { setPublishIntentAt(null); dropStoredPublishIntent(); stripResumeParam() }
+  /** "Use this price" on a restored draft: a NEW listing from the hand-off. The old draft (text, photos) is replaced, as the notice said. */
+  const startFreshFromHandoff = (h: PriceHandoff) => {
+    if (!handoffFits(h)) { clearHandoff(); setHandoffNotice(null); return } // nothing usable: the seller's draft stays untouched
+    discardDraft()
+    if (applyHandoff(h)) setHandoffNotice({ mode: 'applied', handoff: h })
+    clearHandoff()
+  }
   /** "Discard" on the restored-draft notice: an empty form, an empty draft (both halves), no intent. */
   const discardDraft = () => {
     try { localStorage.removeItem('eno-listing-draft') } catch {}
@@ -1781,6 +1798,9 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
       // A job's salary is not a sale value — the post event carries 0 for one (as the server's CAPI Lead does).
       // ⛔ post_listing = a PUBLIC listing (outcome-contract.ts): a row the server held for a licence / store-review check
       // answers `verified: false` and is not public, so it is not a post yet.
+      // A held row still gets its outcome-session CLAIM (no GA event): the cohort export judges "first valid public listing" from the row's
+      // state when it is read, so a listing approved later is credited to the session that created it (docs/outcome-contract.md).
+      if (created.id && !(created.verified === true && !created.held)) beaconAction('listing', created.id)
       if (created.verified === true && !created.held) trackPostListing({ id: created.id, title: title.trim(), price: salaryPaid ? 0 : Number(price), currency: 'VND', category: cat?.name || categorySlug, district: district || undefined })
       try { localStorage.removeItem('eno-listing-draft') } catch {}
       clearHandoff() // a hand-off the seller ignored in "ask" mode must not fill their next post
@@ -2108,7 +2128,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
         <div className={cn('mt-4', !embedded && 'post-bar:mt-0')}>
           <PriceHandoffNotice
             mode={handoffNotice.mode} handoff={handoffNotice.handoff} locale={moneyLocale(lang)} t={t}
-            onUse={() => { if (applyHandoff(handoffNotice.handoff, true)) setHandoffNotice({ mode: 'applied', handoff: handoffNotice.handoff }); else setHandoffNotice(null); clearHandoff() }}
+            onUse={() => startFreshFromHandoff(handoffNotice.handoff)}
             onKeep={() => { clearHandoff(); setHandoffNotice(null) }}
             onDismiss={() => setHandoffNotice(null)}
           />

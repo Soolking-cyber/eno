@@ -9,6 +9,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { fillBilingual } from '@/components/marketplace/bilingual'
 import { kindChoice } from '@/app/[lang]/hcmc-rent-check/calculator'
 import { districtPageHref, homesHref, type JourneyState, type JourneyVerdict } from '@/lib/rental-journey'
+import { usePendingPick } from '@/lib/rental-journey-pending'
 import { beaconJourney } from '@/lib/rental-journey-beacon'
 import { MIN_CELL_N } from '@/lib/rent-index'
 import { formatInteger, formatMoneyFull, moneyLocale } from '@/lib/vnd'
@@ -42,6 +43,8 @@ export function RentalJourneyPanel({ state, verdict, asOf, names, pageSlugs, sav
   // i18n-invariant: place names are never machine-translated
   const place = (slug: string | null) => (slug && names[slug] ? (lang === 'vi' ? names[slug].vi : names[slug].en) : '')
   const kind = state.kind ?? 'apartment'
+  // ⛔ The pickers above changed but this panel still holds the previous pick's props: nothing here may act on them until they land.
+  const pending = usePendingPick(state)
 
   useEffect(() => {
     if (verdict.stock === 'none') beaconJourney('empty_result', state.district, kind)
@@ -50,15 +53,19 @@ export function RentalJourneyPanel({ state, verdict, asOf, names, pageSlugs, sav
   const homes = (s: JourneyState) => homesHref(s, lang)
   /** A district in `pageSlugs` has a printed cell (>= 10 listings), so its page is at the indexing floor and may be linked followed. */
   const hasPage = (slug: string | null): slug is string => !!slug && pageSlugs.includes(slug)
-  const filteredLink = (s: JourneyState, label: React.ReactNode, onClick?: () => void) => (
+  const filteredLink = (s: JourneyState, label: React.ReactNode, onClick?: () => void) => pending ? (
+    <span aria-disabled="true" className="font-semibold text-body">{label}</span>
+  ) : (
     <Link href={homes(s)} rel="nofollow" prefetch={false} onClick={onClick} className="font-semibold text-accent-foreground hover:underline">{label}</Link>
   )
   // The district's own page is already linked from the result card above ("Homes for rent in X", same URL): only the filtered list is added here.
   const seeHomes = filteredLink(state, tr('See these homes with your filters', 'Xem các căn này theo bộ lọc của bạn'))
 
   return (
-    <section className="mt-6 max-w-3xl" aria-labelledby="rj-title" data-journey-stock={verdict.stock}>
+    <section className="mt-6 max-w-3xl" aria-labelledby="rj-title" aria-busy={pending} data-journey-stock={verdict.stock} data-journey-pending={pending ? '1' : undefined}>
       <h2 id="rj-title" className="text-base font-bold text-foreground">{tr('Homes listed now', 'Các căn đang được đăng')}</h2>
+
+      {pending && <p role="status" className="mt-2 text-sm font-semibold text-foreground">{tr('Updating for your new pick…', 'Đang cập nhật theo lựa chọn mới của bạn…')}</p>}
 
       {verdict.stock === 'match' && (
         <p className="mt-2 text-base text-body">
@@ -130,7 +137,7 @@ export function RentalJourneyPanel({ state, verdict, asOf, names, pageSlugs, sav
             </p>
           )}
           {/* keyed on the pick: a saved or ticked state belongs to ONE search, never to the next pick (router.replace keeps client state) */}
-          <SaveRequirement key={JSON.stringify(savedSearch)} savedSearch={savedSearch} state={state} kind={kind} />
+          <SaveRequirement key={JSON.stringify(savedSearch)} savedSearch={savedSearch} state={state} kind={kind} pending={pending} />
         </div>
       )}
 
@@ -161,12 +168,12 @@ function Explain({ verdict, asOf }: { verdict: JourneyVerdict; asOf: string }) {
 }
 
 /** Save the pick as a requirement: unticked consent, explicit button, own account, nothing shared. */
-function SaveRequirement({ savedSearch, state, kind }: { savedSearch: Record<string, unknown>; state: JourneyState; kind: string }) {
+function SaveRequirement({ savedSearch, state, kind, pending }: { savedSearch: Record<string, unknown>; state: JourneyState; kind: string; pending: boolean }) {
   const { tr } = useLanguage()
   const [agreed, setAgreed] = useState(false)
   const [phase, setPhase] = useState<'idle' | 'saving' | 'saved' | 'signin' | 'error'>('idle')
   async function save() {
-    if (!agreed) return
+    if (!agreed || pending) return
     setPhase('saving')
     try {
       const r = await fetch('/api/saved-searches', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ params: savedSearch }) })
@@ -182,7 +189,7 @@ function SaveRequirement({ savedSearch, state, kind }: { savedSearch: Record<str
         <Checkbox checked={agreed} onChange={setAgreed} className="mt-0.5 h-5 w-5" aria-label={tr('I agree to save this search and be alerted', 'Tôi đồng ý lưu tìm kiếm này và nhận thông báo')} />
         <span>{tr('Save this search to my account and alert me about new matching homes. It is private to me and is not shared with sellers.', 'Lưu tìm kiếm này vào tài khoản và báo cho tôi khi có căn mới phù hợp. Chỉ mình tôi xem được, không chia sẻ với người bán.')}</span>
       </label>
-      <Button type="button" variant="cta" onClick={save} disabled={!agreed || phase === 'saving' || phase === 'saved'} className="mt-3">
+      <Button type="button" variant="cta" onClick={save} disabled={!agreed || pending || phase === 'saving' || phase === 'saved'} className="mt-3">
         {tr('Save and alert me', 'Lưu và báo cho tôi')}
       </Button>
       <p className="mt-2 text-sm" role="status">

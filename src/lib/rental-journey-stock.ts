@@ -36,6 +36,9 @@ async function freshWhere(state: JourneyState, now: number): Promise<Prisma.List
 // edition-lint-allow: every read below takes `await freshWhere(...)`, which IS `scopedListingWhere(...)` (the edition scope cannot be lost).
 const countOf = async (state: JourneyState, now: number): Promise<number> => db.listing.count({ where: await freshWhere(state, now) })
 
+/** ⛔ `attributes` is nullable and SQL's `NOT (NULL LIKE x)` is NULL, so a bare NOT/contains silently drops a listing with no attributes at all. */
+const noAttribute = (key: string): Prisma.ListingWhereInput => ({ OR: [{ attributes: null }, { NOT: { attributes: { contains: key } } }] })
+
 const KNOWN = new Set(DISTRICTS.map((d) => d.slug).filter((x) => x !== 'all'))
 
 export async function probeStock(state: JourneyState, nearby: string[] | null, now: number = Date.now()): Promise<StockProbe> {
@@ -49,7 +52,7 @@ export async function probeStock(state: JourneyState, nearby: string[] | null, n
     // Apartments in the district that name no bedroom count: never counted as a match for a bedroom class.
     state.district && ['studio', 'br1', 'br2', 'br3plus'].includes(kind)
       ? db.listing.count({
-          where: await freshWhere({ ...state, kind: 'apartment' }, now).then((w) => ({ AND: [w, { NOT: { attributes: { contains: '"bedrooms"' } } }, { NOT: { attributes: { contains: '"aptType"' } } }] })),
+          where: await freshWhere({ ...state, kind: 'apartment' }, now).then((w) => ({ AND: [w, noAttribute('"bedrooms"'), noAttribute('"aptType"')] })),
         })
       : Promise.resolve(0),
     Promise.all((nearby ?? NEARBY_DISTRICTS[state.district ?? ''] ?? []).map(async (slug) => ({ slug, n: await countOf({ ...state, district: slug }, now) }))),

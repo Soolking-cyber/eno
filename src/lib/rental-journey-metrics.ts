@@ -11,7 +11,8 @@ import { weekKey } from './outcome-cohorts'
 import { apartmentBand, apartmentType, assignDistrict, bedroomCount } from './rent-index'
 import type { Sql } from './outcome-store'
 
-export const JOURNEY_METRICS_VERSION = '1.0.0'
+/** 1.1.0 (minor, additive): small cells are folded PER WEEK (`otherByWeek`, `withheldWeeks`); the v1.0 window-wide `other` stays in the shape but is always null. */
+export const JOURNEY_METRICS_VERSION = '1.1.0'
 const MAX_ROWS = 50_000
 const UNAVAILABLE_STATUSES = ['expired', 'stale', 'sold']
 
@@ -49,11 +50,17 @@ export type JourneyCell = {
   emptyResults: number | null
 }
 
+export type JourneyOther = Omit<JourneyCell, 'district' | 'kind'> & { mergedCells: number }
+
 export type JourneyReport = {
   version: string
   cells: JourneyCell[]
-  /** Cells under the floor are merged here (with the smallest published ones until it has >= 2 cells and >= floor contacts); null when that is not possible (withheld) or nothing was small. */
-  other: Omit<JourneyCell, 'week' | 'district' | 'kind'> & { mergedCells: number } | null
+  /** Retired in 1.1.0 (a window-wide bucket can be differenced across overlapping windows): always null. */
+  other: null
+  /** Per week: cells under the floor merged (with that week's smallest published ones until it has >= 2 cells and >= floor contacts). A week that cannot be made safe is in withheldWeeks instead. */
+  otherByWeek: JourneyOther[]
+  /** Weeks that had small cells which cannot be combined safely: nothing of those cells is published. */
+  withheldWeeks: string[]
   floor: number
   viewings: { recorded: false; reason: string }
   notes: string[]
@@ -125,39 +132,53 @@ export function summariseJourney(
     return { ...rest, medianResponseHours: m === null ? null : Math.round((m / 3_600_000) * 10) / 10, emptyResults: empties === null ? null : a.emptyResults, duplicateContacts: opts.sessionsCaptured ? a.duplicateContacts : null }
   }
   const all = [...cells.values()].sort((a, b) => a.week.localeCompare(b.week) || a.district.localeCompare(b.district) || a.kind.localeCompare(b.kind))
-  // Suppression, the rule of outcome-cohorts.suppress(): a cell with fewer than `floor` contacts is folded into `other`; folding alone is not
-  // enough (subtracting the published cells from a known total would give a lone small cell back), so the smallest published cells join it
-  // until the bucket has at least 2 cells AND at least `floor` contacts. Cells with no contact (empty results only) count as small but add
-  // nothing to the bucket's contacts. If the whole window cannot reach that, `other` is WITHHELD (null) and those cells are not published.
-  const published = all.filter((a) => a.contacts >= opts.floor).sort((a, b) => a.contacts - b.contacts || a.week.localeCompare(b.week) || a.district.localeCompare(b.district) || a.kind.localeCompare(b.kind))
-  const folded = all.filter((a) => a.contacts < opts.floor)
-  const contactsIn = () => folded.reduce((n, a) => n + a.contacts, 0)
-  while (folded.length > 0 && (folded.length < 2 || contactsIn() < opts.floor) && published.length > 0) folded.push(published.shift() as Acc)
-  const bucketOk = folded.length >= 2 && contactsIn() >= opts.floor
-  const withheld = folded.length > 0 && !bucketOk
+  // Suppression, the rule of outcome-cohorts.suppress(), PER WEEK: a cell with fewer than `floor` contacts is folded into that WEEK's `other`;
+  // folding alone is not enough (subtracting the published cells from a known total would give a lone small cell back), so the smallest
+  // published cells of the same week join it until the bucket has at least 2 cells AND at least `floor` contacts. Cells with no contact
+  // (empty results only) count as small but add nothing to the bucket's contacts. If the week cannot reach that, its `other` is WITHHELD
+  // (listed in `withheldWeeks`) and its small cells are not published.
+  // ⛔ PER WEEK, never across the requested window: a window-wide bucket changes with `from`/`to`, so two overlapping windows could be
+  // subtracted to isolate one small cell. A week's cells, bucket and withholding depend on that week alone.
+  const byWeek = new Map<string, Acc[]>()
+  for (const a of all) byWeek.set(a.week, [...(byWeek.get(a.week) ?? []), a])
+  const sumOf = (xs: Acc[], f: (a: Acc) => number | null): number | null => (xs.some((a) => f(a) === null) ? null : xs.reduce((n, a) => n + (f(a) as number), 0))
+  const published: Acc[] = []
+  const otherByWeek: JourneyOther[] = []
+  const withheldWeeks: string[] = []
+  for (const week of [...byWeek.keys()].sort()) {
+    const cellsOfWeek = byWeek.get(week) as Acc[]
+    const keep = cellsOfWeek.filter((a) => a.contacts >= opts.floor).sort((a, b) => a.contacts - b.contacts || a.district.localeCompare(b.district) || a.kind.localeCompare(b.kind))
+    const folded = cellsOfWeek.filter((a) => a.contacts < opts.floor)
+    const contactsIn = () => folded.reduce((n, a) => n + a.contacts, 0)
+    while (folded.length > 0 && (folded.length < 2 || contactsIn() < opts.floor) && keep.length > 0) folded.push(keep.shift() as Acc)
+    const bucketOk = folded.length >= 2 && contactsIn() >= opts.floor
+    published.push(...keep)
+    if (folded.length === 0) continue
+    if (!bucketOk) { withheldWeeks.push(week); continue }
+    otherByWeek.push({
+      week, mergedCells: folded.length,
+      contacts: sumOf(folded, (a) => a.contacts) as number, qualified: sumOf(folded, (a) => a.qualified) as number,
+      pending: sumOf(folded, (a) => a.pending) as number, expired: sumOf(folded, (a) => a.expired) as number,
+      answered: sumOf(folded, (a) => a.answered) as number, medianResponseHours: null,
+      confirmedBookings: sumOf(folded, (a) => a.confirmedBookings) as number, unavailableOffers: sumOf(folded, (a) => a.unavailableOffers) as number,
+      duplicateContacts: opts.sessionsCaptured ? sumOf(folded, (a) => a.duplicateContacts) : null,
+      emptyResults: empties === null ? null : sumOf(folded, (a) => a.emptyResults),
+    })
+  }
   published.sort((a, b) => a.week.localeCompare(b.week) || a.district.localeCompare(b.district) || a.kind.localeCompare(b.kind))
-  const sum = (xs: Acc[], f: (a: Acc) => number | null): number | null => (xs.some((a) => f(a) === null) ? null : xs.reduce((n, a) => n + (f(a) as number), 0))
-  const other = folded.length && bucketOk
-    ? {
-        contacts: sum(folded, (a) => a.contacts) as number, qualified: sum(folded, (a) => a.qualified) as number,
-        pending: sum(folded, (a) => a.pending) as number, expired: sum(folded, (a) => a.expired) as number,
-        answered: sum(folded, (a) => a.answered) as number, medianResponseHours: null,
-        confirmedBookings: sum(folded, (a) => a.confirmedBookings) as number, unavailableOffers: sum(folded, (a) => a.unavailableOffers) as number,
-        duplicateContacts: opts.sessionsCaptured ? sum(folded, (a) => a.duplicateContacts) : null,
-        emptyResults: empties === null ? null : sum(folded, (a) => a.emptyResults),
-        mergedCells: folded.length,
-      }
-    : null
+  const withheld = withheldWeeks.length > 0
   return {
     version: JOURNEY_METRICS_VERSION,
     cells: published.map(finish),
-    other,
+    other: null, // v1.0 window-wide bucket: retired in 1.1.0 (see otherByWeek); always null so a v1 reader shows no window-level line
+    otherByWeek,
+    withheldWeeks,
     floor: opts.floor,
     viewings: { recorded: false, reason: 'eno.vn keeps no record of a viewing: only the seller confirmation of a rental (confirmedBookings) exists.' },
     notes: [
       'A contact counts once per buyer-listing pair, in the week of the first delivered message; a later reply or duplicate is credited to that original week.',
       'Qualified = a substantive seller reply or a confirmed qualification inside 7 days (outcome contract v1). Pending is not a miss.',
-      ...(withheld ? ['Some cells are below the floor and too few to be combined safely: they are withheld, not shown as zero.'] : []),
+      ...(withheld ? [`Some cells are below the floor and too few to be combined safely: they are withheld for the weeks in withheldWeeks, not shown as zero.`] : []),
       opts.sessionsCaptured ? 'Duplicate contacts: extra threads or extra consented sessions on one pair; ignored.' : 'Duplicate contacts and empty results are null: tab-sessions are not captured on this deployment.',
     ],
   }

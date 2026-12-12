@@ -2,11 +2,13 @@
 import * as React from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { LanguageProvider } from '@/context/language-context'
 import { decideJourney, journeySearch, type JourneyState, type StockProbe } from '@/lib/rental-journey'
 import type { RentCheckData } from '@/lib/rent-check'
 import { RentalJourneyPanel } from './rental-journey-panel'
+import { setPendingPick } from '@/lib/rental-journey-pending'
+import { journeyQuery } from '@/lib/rental-journey'
 
 vi.mock('@/lib/rental-journey-beacon', () => ({ beaconJourney: () => {} }))
 
@@ -92,5 +94,48 @@ describe('the saved requirement belongs to one pick', () => {
     expect((screen.getByRole('button', { name: /Save and alert me/ }) as HTMLButtonElement).disabled).toBe(true)
     cleanup()
     vi.unstubAllGlobals()
+  })
+})
+
+describe('a new pick that has not landed yet (the pickers moved, the props are still the old pick)', () => {
+  const old: JourneyState = { district: 'd1', kind: 'br1', budget: 12_000_000 }
+  const next: JourneyState = { district: 'd3', kind: 'br1', budget: 12_000_000 }
+  const view = (st: JourneyState, p: StockProbe) => (
+    <LanguageProvider initialLang="en" initialViDict={{}}>
+      <RentalJourneyPanel state={st} verdict={decideJourney(data, st, p)} asOf="10 December 2026" names={namesAll} pageSlugs={['d1', 'd3']} savedSearch={journeySearch(st) as Record<string, unknown>} />
+    </LanguageProvider>
+  )
+  it('while pending: Save is disabled even when ticked and never posts the old district; the filtered links are not links; a status says why', async () => {
+    const f = vi.fn(async () => new Response('{}', { status: 200 })); vi.stubGlobal('fetch', f)
+    const { rerender } = render(view(old, probe({ nearby: [{ slug: 'phu-nhuan', n: 4 }] })))
+    fireEvent.click(screen.getByRole('checkbox'))
+    const save = () => screen.getByRole('button', { name: /Save and alert me/ }) as HTMLButtonElement
+    expect(save().disabled).toBe(false)
+    act(() => setPendingPick(journeyQuery(next).toString()))
+    expect(save().disabled).toBe(true)
+    fireEvent.click(save())
+    expect(f).not.toHaveBeenCalled()
+    expect(document.querySelector('section[data-journey-pending="1"]')).not.toBeNull()
+    expect(screen.getByText('Updating for your new pick…')).toBeTruthy()
+    expect(document.querySelectorAll('a[href*="district=d1"]').length).toBe(0) // no link still carrying the old filters
+    // the new pick lands: the props now match, so it is live again, for the NEW district
+    rerender(view(next, probe({})))
+    expect(document.querySelector('section[data-journey-pending="1"]')).toBeNull()
+    expect(screen.getByRole('checkbox').getAttribute('aria-checked')).toBe('false')
+    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(save())
+    await waitFor(() => expect(f).toHaveBeenCalledTimes(1))
+    expect(JSON.parse((f.mock.calls[0] as unknown as [string, { body: string }])[1].body).params).toMatchObject({ district: 'd3' })
+    act(() => setPendingPick(null))
+    cleanup(); vi.unstubAllGlobals()
+  })
+  it('a target that never lands expires, so the panel cannot stay disabled', () => {
+    vi.useFakeTimers()
+    render(view({ district: 'd1', kind: 'br1', budget: null }, probe({ exact: 2 })))
+    act(() => setPendingPick(journeyQuery(next).toString()))
+    expect(document.querySelector('section[data-journey-pending="1"]')).not.toBeNull()
+    act(() => { vi.advanceTimersByTime(10_001) })
+    expect(document.querySelector('section[data-journey-pending="1"]')).toBeNull()
+    vi.useRealTimers(); cleanup()
   })
 })

@@ -51,11 +51,15 @@ export function beaconAction(kind: 'listing' | 'contact', listingId: string | un
   if (id) send({ op: 'action', sid: id, kind, listingId })
 }
 
-/** Consent withdrawn: delete this tab-session on the server and forget it here. */
+/**
+ * Consent withdrawn: delete this tab-session on the server and forget it here.
+ * ⛔ ALWAYS SENT, with or without a tab id: a signed-in person's account-level purge (every session tied to their profile, from any tab or
+ * earlier visit) must not depend on THIS tab holding an id. The server purges by profile when it has one; for a signed-out caller with no id
+ * it does nothing (a tab-session has no other link to a browser: no cookie, no fingerprint, no IP is stored).
+ */
 export function beaconRevoke(): void {
   if (typeof window === 'undefined') return
   const id = sid()
-  if (!id) return
-  send({ op: 'revoke', sid: id })
+  send(id ? { op: 'revoke', sid: id } : { op: 'revoke' })
   try { sessionStorage.removeItem(KEY) } catch { /* ignore */ }
 }

@@ -62,6 +62,17 @@ describe('handleBeacon', () => {
     await handleBeacon(sql, { op: 'revoke', sid: SID }, { ...ok, consent: false }, owns) // signed out: this tab only
     expect(seen.some((x) => x.text.includes('outcome_action'))).toBe(false)
   })
+  it('a signed-in withdrawal from a tab with NO session id still purges the account (no sid needed); signed out it does nothing', async () => {
+    const f = fakeSql()
+    const seen: { text: string; p: unknown[] }[] = []
+    const sql: Sql = { query: f.sql.query, exec: async (text, p = []) => { seen.push({ text, p }); return f.sql.exec(text, p) } }
+    expect((await handleBeacon(sql, { op: 'revoke' }, { ...ok, consent: false }, owns, Date.now(), 'profile-1')).status).toBe('purged')
+    expect(seen.filter((x) => x.text.includes('outcome_action')).map((x) => x.p)).toEqual([['profile-1']])
+    expect(seen.some((x) => /DELETE FROM outcome_session WHERE id = \$1/.test(x.text))).toBe(false)
+    seen.length = 0
+    expect((await handleBeacon(sql, { op: 'revoke' }, { ...ok, consent: false }, owns)).status).toBe('invalid')
+    expect(seen).toEqual([])
+  })
   it('a retried landing is not a second session; a bad sid is invalid', async () => {
     const f = fakeSql()
     await handleBeacon(f.sql, { op: 'landing', sid: SID, path: '/' }, ok, owns)

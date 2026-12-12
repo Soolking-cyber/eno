@@ -53,6 +53,7 @@ const draft = (over: Record<string, unknown> = {}) => localStorage.setItem('eno-
 }))
 
 beforeEach(() => {
+  vi.stubEnv('NEXT_PUBLIC_SELLER_PRICE_HANDOFF', '1')
   h.auth = { user: { id: 'u1' }, profile: null, loading: false, openSignIn: () => {} }
   Element.prototype.scrollIntoView = () => {}
   window.scrollTo = (() => {}) as typeof window.scrollTo
@@ -61,7 +62,7 @@ beforeEach(() => {
   vi.stubGlobal('localStorage', memoryStorage())
   vi.stubGlobal('fetch', vi.fn(async (url: string) => (String(url).startsWith('/api/me') ? { ok: true, json: async () => ({ user: { id: 'u1', displayName: 'Shop', phone: '0901234567' } }) } : { ok: true, json: async () => ({}) })))
 })
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); window.history.replaceState(null, '', '/') })
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); window.history.replaceState(null, '', '/') })
 
 const settle = async () => { await act(async () => { await new Promise((r) => setTimeout(r, 20)) }) }
 const click = async (el: Element) => { await act(async () => { fireEvent.click(el) }) }
@@ -105,15 +106,42 @@ describe('price hand-off in the post wizard', () => {
     expect(stored()).toMatchObject({ title: 'Grey sofa, three seats', price: '3000000' })
   })
 
-  it('"Use this price" replaces title, price, condition and category, and keeps the seller’s own description', async () => {
-    draft(); handoff({ condition: 'like_new' })
+  it('"Use this price" starts a NEW listing: the notice says the whole draft is replaced, and no field or photo of the old item survives', async () => {
+    draft({ photoCount: 2 }); handoff({ condition: 'like_new' })
     await mount()
+    expect(document.body.textContent).toContain('replaces the whole draft (description, photos, price, condition, category)')
     await click(screen.getByRole('button', { name: 'Use this price' }))
     await settle()
     expect(screen.getByDisplayValue('iPhone 13 128GB')).toBeTruthy()
+    expect(screen.getByText('Filled in from the price helper')).toBeTruthy()
     expect(localStorage.getItem(HANDOFF_KEY)).toBeNull()
-    expect(stored()).toMatchObject({ title: 'iPhone 13 128GB', price: '7500000', condition: 'like_new', categorySlug: 'electronics', subcategorySlug: 'phones-tablets' })
-    expect(stored().description).toBe('Three-seat grey sofa, two years old, no stains, collection only.')
+    const d = stored()
+    expect(d).toMatchObject({ title: 'iPhone 13 128GB', price: '7500000', condition: 'like_new', categorySlug: 'electronics', subcategorySlug: 'phones-tablets', photoCount: 0 })
+    // the sofa's description is gone; the confirmed defects are the (editable) description
+    expect(d.description).toBe('Scratch on the back')
+    expect(screen.queryByDisplayValue(/grey sofa/i)).toBeNull()
+    expect(screen.getByDisplayValue('Scratch on the back')).toBeTruthy() // visible in the form, editable
+  })
+
+  it('a hand-off without defects on a replaced draft leaves an EMPTY description, never the old item’s', async () => {
+    draft(); handoff({ defects: undefined })
+    await mount()
+    await click(screen.getByRole('button', { name: 'Use this price' }))
+    await settle()
+    expect(stored().description).toBe('')
+  })
+
+  it('release control off (default): a pending hand-off is neither read, applied, asked about nor cleared', async () => {
+    vi.unstubAllEnvs()
+    handoff(); draft()
+    await mount()
+    expect(screen.queryByText('Use the price from the price helper?')).toBeNull()
+    expect(screen.queryByText('Filled in from the price helper')).toBeNull()
+    expect(screen.getByDisplayValue('Grey sofa, three seats')).toBeTruthy()
+    cleanup(); localStorage.removeItem('eno-listing-draft')
+    await mount()
+    expect(screen.queryByDisplayValue('iPhone 13 128GB')).toBeNull()
+    expect(localStorage.getItem(HANDOFF_KEY)).not.toBeNull()
   })
 
   it('a hand-off older than two hours, or for a category the form does not offer, is ignored and the form stays direct', async () => {

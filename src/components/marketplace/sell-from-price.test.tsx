@@ -27,10 +27,24 @@ const USED = used as unknown as CalculatorSpec
 
 beforeEach(() => {
   lang.value = 'en'
+  vi.stubEnv('NEXT_PUBLIC_SELLER_PRICE_HANDOFF', '1')
   vi.stubGlobal('localStorage', memory())
   assign.mockClear()
 })
-afterEach(() => cleanup())
+afterEach(() => { cleanup(); vi.unstubAllEnvs() })
+
+describe('sell-it panel release control', () => {
+  it('default OFF: the used-item tool shows no "price it and post" panel (the tool as before)', () => {
+    vi.unstubAllEnvs()
+    render(<GeneratedToolCalculator spec={USED} />)
+    expect(screen.queryByText('Ready to sell it?')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Continue to post with this price' })).toBeNull()
+  })
+  it('NEXT_PUBLIC_SELLER_PRICE_HANDOFF=1: the panel is there', () => {
+    render(<GeneratedToolCalculator spec={USED} />)
+    expect(screen.getByText('Ready to sell it?')).toBeTruthy()
+  })
+})
 
 describe('sell-it panel', () => {
   it('carries ONLY the confirmed values: nothing before the tick, then one stored hand-off and a /post link with no personal data', () => {

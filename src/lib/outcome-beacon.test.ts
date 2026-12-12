@@ -26,12 +26,15 @@ describe('browser outcome beacons follow the build-time public flag', () => {
     expect(sessionStorage.length).toBe(0)
     set.mockRestore()
   })
-  it('flag off: a revoke is still sent when an id exists, and not otherwise', () => {
-    beaconRevoke()
-    expect(sendBeacon).not.toHaveBeenCalled()
-    sessionStorage.setItem('eno_osid', 'a'.repeat(32))
+  it('flag off: a revoke is still sent, with the id when this tab has one and without it otherwise (the server purges by profile)', async () => {
+    const body = async () => JSON.parse(await (sendBeacon.mock.calls.at(-1)![1] as Blob).text())
     beaconRevoke()
     expect(sendBeacon).toHaveBeenCalledTimes(1)
+    expect(await body()).toEqual({ op: 'revoke' })
+    sessionStorage.setItem('eno_osid', 'a'.repeat(32))
+    beaconRevoke()
+    expect(sendBeacon).toHaveBeenCalledTimes(2)
+    expect(await body()).toEqual({ op: 'revoke', sid: 'a'.repeat(32) })
     expect(sessionStorage.getItem('eno_osid')).toBeNull()
   })
   it('flag on: landing stores the id and sends once', () => {

@@ -31,7 +31,7 @@ export function PriceHandoffNotice({ mode, handoff, locale, onUse, onKeep, onDis
       <span className="block text-sm">{line}</span>
       {mode === 'ask' ? (
         <>
-          <span className="mt-1 block text-t-meta">{t('Bạn đang có bản nháp chưa đăng. Chọn dùng sẽ thay tiêu đề, giá, tình trạng và danh mục của bản nháp bằng các giá trị này.', 'You have an unfinished draft. Using these replaces the draft’s title, price, condition and category with these values.')}</span>
+          <span className="mt-1 block text-t-meta">{t('Bạn đang có bản nháp chưa đăng. Chọn dùng sẽ bắt đầu tin mới và thay toàn bộ bản nháp (mô tả, ảnh, giá, tình trạng, danh mục) bằng các giá trị này.', 'You have an unfinished draft. Using these starts a new listing and replaces the whole draft (description, photos, price, condition, category) with these values.')}</span>
           <span className="mt-1.5 flex flex-wrap items-center gap-x-6 gap-y-1">
             <Button variant="bare" size="none" type="button" onClick={onUse} className="relative text-sm font-bold text-accent-foreground hover:underline cursor-pointer tap-44">{t('Dùng giá này', 'Use this price')}</Button>
             <Button variant="bare" size="none" type="button" onClick={onKeep} className="relative text-sm font-bold text-accent-foreground hover:underline cursor-pointer tap-44">{t('Giữ bản nháp của tôi', 'Keep my draft')}</Button>
@@ -39,7 +39,7 @@ export function PriceHandoffNotice({ mode, handoff, locale, onUse, onKeep, onDis
         </>
       ) : (
         <>
-          <span className="mt-1 block text-t-meta">{t('Hãy kiểm tra lại giá (VND), tình trạng và lỗi của món đồ, rồi chọn khu vực. Giá chỉ là phép tính từ số bạn nhập, không phải giá thị trường.', 'Check the price (VND), the condition and the defects, then set the area. The price is arithmetic on the figures you typed, not a market price.')}</span>
+          <span className="mt-1 block text-t-meta">{t('Hãy kiểm tra lại giá (VND), tình trạng và lỗi của món đồ (đã điền vào phần mô tả, bạn sửa được), rồi chọn khu vực. Giá chỉ là phép tính từ số bạn nhập, không phải giá thị trường.', 'Check the price (VND), the condition and the defects (placed in the description, where you can edit them), then set the area. The price is arithmetic on the figures you typed, not a market price.')}</span>
           <span className="mt-1.5 flex flex-wrap items-center gap-x-6 gap-y-1">
             <Button variant="bare" size="none" type="button" onClick={onDismiss} className="relative text-sm font-bold text-accent-foreground hover:underline cursor-pointer tap-44">{t('Đã hiểu', 'Got it')}</Button>
           </span>

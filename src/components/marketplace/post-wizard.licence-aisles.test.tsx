@@ -63,7 +63,9 @@ vi.mock('@/context/currency-context', () => ({
 }))
 // react-easy-crop's stylesheet cannot load under the test transform; the dialog renders nothing here.
 vi.mock('./square-crop-dialog', () => ({ SquareCropDialog: () => null }))
-vi.mock('@/lib/analytics', () => ({ trackPostListing: () => {} }))
+const beacon = vi.hoisted(() => ({ action: vi.fn(), post: vi.fn() }))
+vi.mock('@/lib/analytics', () => ({ trackPostListing: beacon.post }))
+vi.mock('@/lib/outcome-beacon', () => ({ beaconAction: beacon.action }))
 // jsdom has no canvas: a picked photo goes in as it is, and "uploads" to a fixed URL.
 vi.mock('@/lib/normalize-image', () => ({ compressImageFile: async (f: File) => f }))
 vi.mock('@/lib/upload-client', () => ({
@@ -129,6 +131,7 @@ function memoryStorage(): Storage {
 let scrolledTo: string[] = []
 
 beforeEach(() => {
+  beacon.action.mockClear(); beacon.post.mockClear()
   h.partner = false
   h.sellerId = null
   h.auth = { user: { id: 'u1' }, profile: null, loading: false, openSignIn: () => {} }
@@ -424,6 +427,9 @@ for (const edition of ['marketplace', 'services'] as const) {
       expect(screen.getByRole('heading', { name: 'Sent for a licence check' })).toBeTruthy()
       expect(text()).toContain('Legal & permits listings go live after eno’s team has checked the provider’s licence.')
       expect(text()).not.toMatch(/visa|is live|View your listing/i)
+      // The held row gets its outcome-session claim (so a later approval credits the creating session) but no GA post_listing.
+      expect(beacon.action).toHaveBeenCalledWith('listing', 'n1')
+      expect(beacon.post).not.toHaveBeenCalled()
       cleanup()
       draft({ subcategorySlug: 'visa-legal', title: 'Vietnam e-visa, 3 days', attrs: values(NAME, VISA_NO) })
       render(<PostWizard categories={CATS} />)

@@ -18,8 +18,8 @@ const view = () => render(
 )
 const last = () => String(replace.mock.calls.at(-1)?.[0] ?? '')
 
-beforeEach(() => { replace.mockClear(); vi.stubGlobal('sessionStorage', { getItem: () => null, setItem: () => {}, removeItem: () => {} }) })
-afterEach(() => { cleanup(); vi.unstubAllGlobals() })
+beforeEach(() => { replace.mockClear(); vi.stubEnv('NEXT_PUBLIC_RENT_CHECK_JOURNEY', '1'); vi.stubGlobal('sessionStorage', { getItem: () => null, setItem: () => {}, removeItem: () => {} }) })
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.unstubAllEnvs() })
 
 describe('the rent check budget field', () => {
   it.each(['900,000', '0', '900000000'])('%s is flagged in the field and clears the confirmed budget (field and URL agree)', (typed) => {
@@ -39,5 +39,35 @@ describe('the rent check budget field', () => {
     fireEvent.blur(f)
     expect(screen.queryByRole('alert')).toBeNull()
     expect(last()).toContain('priceMax=12000000')
+  })
+})
+
+describe('release control NEXT_PUBLIC_RENT_CHECK_JOURNEY off (default)', () => {
+  it('no budget field, and picking a district or kind writes no state URL and stores nothing', () => {
+    vi.unstubAllEnvs()
+    const set = vi.fn()
+    vi.stubGlobal('sessionStorage', { getItem: () => null, setItem: set, removeItem: () => {} })
+    const two: RentCheckData = { asOf: data.asOf, districts: [{ slug: 'd1', en: 'District 1', vi: 'Quận 1', cells: { br1: data.districts[0].cells.br1, br2: { low: 15_000_000, median: 18_000_000, high: 22_000_000, n: 11 } } }] }
+    render(<LanguageProvider initialLang="en" initialViDict={{}}><RentChecker data={two} start={null} /></LanguageProvider>)
+    expect(screen.queryByLabelText(/Your monthly budget/)).toBeNull()
+    fireEvent.click(screen.getByRole('radio', { name: '2 bedrooms' }))
+    expect(replace).not.toHaveBeenCalled()
+    expect(set).not.toHaveBeenCalled()
+  })
+})
+
+describe('the pick that has not landed', () => {
+  it('flag on: a pick records its target so the panel can wait for it; the same pick afterwards is no longer pending', async () => {
+    const { isPending } = await import('@/lib/rental-journey-pending')
+    const { journeyQuery } = await import('@/lib/rental-journey')
+    const two: RentCheckData = { asOf: data.asOf, districts: [{ slug: 'd1', en: 'District 1', vi: 'Quận 1', cells: { br1: data.districts[0].cells.br1, br2: { low: 15_000_000, median: 18_000_000, high: 22_000_000, n: 11 } } }] }
+    const { setPendingPick } = await import('@/lib/rental-journey-pending')
+    setPendingPick(null)
+    render(<LanguageProvider initialLang="en" initialViDict={{}}><RentChecker data={two} start={null} initial={{ district: 'd1', kind: 'br1', budget: null }} /></LanguageProvider>)
+    fireEvent.click(screen.getByRole('radio', { name: '2 bedrooms' }))
+    const target = last().split('?')[1]
+    expect(isPending({ district: 'd1', kind: 'br1', budget: null }, target)).toBe(true) // the panel still holds the 1-bedroom props
+    expect(isPending({ district: 'd1', kind: 'br2', budget: null }, journeyQuery({ district: 'd1', kind: 'br2', budget: null }).toString())).toBe(false)
+    setPendingPick(null)
   })
 })
