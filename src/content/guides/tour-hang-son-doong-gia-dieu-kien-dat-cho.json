@@ -1,227 +1,253 @@
 {
   "slug": "tour-hang-son-doong-gia-dieu-kien-dat-cho",
-  "title": "Tour hang Sơn Đoòng: giá, điều kiện và cách đặt chỗ (2027-28)",
-  "description": "Tour Sơn Đoòng chỉ có một đơn vị khai thác. Giá, bài kiểm tra thể lực, mùa đi, điều kiện hoàn hủy và các tour hang thay thế ở Phong Nha khi đã kín chỗ.",
-  "h1": "Tour hang Sơn Đoòng: chuyến thám hiểm ra sao, giá bao nhiêu và làm sao có chỗ",
+  "title": "Tour hang Sơn Đoòng: đặt chỗ, giá và danh sách chờ (2027-28)",
+  "description": "Tour hang Sơn Đoòng chỉ do Oxalis tổ chức. Xem giá, bài kiểm tra thể lực, mùa đi, quy định hủy và các tour hang khác tại Phong Nha – Kẻ Bàng.",
+  "h1": "Tour hang Sơn Đoòng cùng Oxalis: chuyến thám hiểm, đặt chỗ, giá, vé và câu hỏi về danh sách chờ",
   "eyebrow": "Du lịch Việt Nam",
-  "intro": "Tour hang Sơn Đoòng chỉ do Oxalis Adventure khai thác. Đây là chuyến thám hiểm 6 ngày 5 đêm cho đoàn 10 khách, chạy từ tháng 1 đến tháng 8. Theo Oxalis, tính đến tháng 11/2026, mùa 2027 đã kín chỗ; với mùa 2028, trang tour vừa ghi đã kín chỗ vừa ghi vẫn còn một số chỗ. Vì vậy bạn thực ra chỉ có hai lựa chọn: chờ mùa sau, hoặc đặt một tour hang ngắn hơn của Oxalis trong cùng vườn quốc gia. Bài này nói rõ giá, điều kiện thể lực và quy định hủy tour, rồi so sánh các tour thay thế.",
+  "intro": "Tour hang Sơn Đoòng chỉ do Oxalis Adventure bán, dưới dạng chuyến thám hiểm 6 ngày 5 đêm. Tính đến tháng 12 năm 2026, Oxalis cho biết các đợt khởi hành năm 2027 và 2028 đã kín chỗ, và trang đặt chỗ không có danh sách chờ. Không có vé vào hang Sơn Đoòng riêng: đặt chỗ nghĩa là giữ một suất trong đoàn 10 người, từ tháng 1 đến tháng 8. Vì vậy, lựa chọn thực tế là hỏi Oxalis về các mùa sau, hoặc đặt một tour hang ngắn hơn của Oxalis trong cùng vườn quốc gia.",
   "keyPoints": [
-    "**Chỉ một đơn vị:** Oxalis Adventure tổ chức mọi chuyến Son Doong Cave Expedition. Oxalis gọi oxalisadventure.com là trang web chính thức và duy nhất để đặt tour Oxalis. Nếu mua qua đại lý, hãy đòi mã đặt chỗ do Oxalis cấp.",
-    "**Giá:** theo trang tour của Oxalis, tính đến ngày 29/11/2026, giá là {{vnd:80000000}} một người. Giá đã gồm VAT, phí tham quan, ăn uống, cắm trại, đồ bảo hộ và xe đưa đón ở Đồng Hới, nhưng chưa gồm vé máy bay.",
-    "**Mùa 2027 đã kín chỗ:** theo Oxalis, tính đến tháng 11/2026. Với mùa 2028, trang tour vừa ghi \"fully booked\" vừa ghi \"limited availability remaining\", nên hãy hỏi Oxalis. Báo Việt Nam News đưa tin vào tháng 1/2026 rằng mỗi năm hang chỉ đón 1.000 khách.",
-    "**Điều kiện khắt khe:** khách phải từ 18 đến 70 tuổi và trong 12 tháng gần nhất đã đi một chuyến trekking qua đêm leo tổng cộng ít nhất 1.000 m. Bạn cũng phải chạy được 5 km dưới 45 phút.",
-    "**Hủy tour rất tốn kém:** với suất ghép đoàn, hủy trước hơn 90 ngày mất {{vnd:7000000}} phí xử lý. Hủy từ 90 đến 45 ngày mất 50% giá tour, còn dưới 45 ngày thì không được hoàn tiền. Không được đổi người đi."
+    "**Một đơn vị duy nhất.** Oxalis Adventure tổ chức mọi chuyến thám hiểm hang Sơn Đoòng. [Trang chủ](https://oxalisadventure.com/) của họ gọi oxalisadventure.com là website chính thức và duy nhất để đặt tour của Oxalis. Nếu bạn dùng đại lý, hãy kiểm tra đợt khởi hành với Oxalis trực tiếp.",
+    "**Giá tính đến tháng 12 năm 2026:** {{vnd:80000000}} mỗi người, theo [trang tour của Oxalis](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/). Giá này bao gồm phí, VAT, bữa ăn, cắm trại, thiết bị an toàn và xe đưa đón tại Đồng Hới, nhưng chưa gồm vé máy bay.",
+    "**Đã kín chỗ năm 2027 và 2028:** [trang tour của Oxalis](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/) cho biết cả hai mùa đã kín chỗ tính đến tháng 12 năm 2026. Trang này không nhắc đến danh sách chờ. Vietnam News đưa tin vào tháng 1 năm 2026 rằng hang đón 1.000 khách mỗi năm.",
+    "**Điều kiện tham gia nghiêm ngặt:** bạn phải từ 18 đến 70 tuổi, đã đi một chuyến trekking qua đêm với tổng độ leo ít nhất 1.000 m trong 12 tháng qua, và chạy được 5 km trong dưới 45 phút.",
+    "**Hủy chuyến tốn kém:** hủy trước hơn 90 ngày, bạn mất {{vnd:7000000}} phí xử lý. Từ 90 đến 45 ngày trước khởi hành, bạn mất một nửa giá. Dưới 45 ngày, không được hoàn tiền. Không thể chuyển suất cho người khác."
   ],
   "sections": [
     {
-      "id": "ai-to-chuc-tour-son-doong",
-      "title": "Ai được tổ chức tour hang Sơn Đoòng?",
+      "id": "who-runs-son-doong-tours",
+      "title": "Ai tổ chức tour Sơn Đoòng?",
       "blocks": [
         {
           "type": "p",
-          "text": "**Oxalis Adventure (Công ty TNHH Oxalis) là đơn vị duy nhất tổ chức tour Sơn Đoòng.** [Báo Việt Nam News](https://vietnamnews.vn/life-style/1763572/son-doong-cave-expedition-tour-fully-booked-until-2027.html) gọi Oxalis là công ty duy nhất được cấp phép khai thác tour này tại Việt Nam. Theo [trang giới thiệu hang của Oxalis](https://oxalisadventure.com/cave/son-doong-cave/), tỉnh phê duyệt tour thám hiểm vào năm 2013 và các chuyến thử nghiệm chạy vào tháng 8 năm đó. Tour chính thức ra mắt năm 2014."
+          "text": "**Oxalis Adventure (Oxalis Company Limited) là công ty duy nhất tổ chức tour Sơn Đoòng.** [Trang tour](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/) của họ gọi đây là đơn vị duy nhất được cấp phép tổ chức và điều hành các chuyến thám hiểm hang Sơn Đoòng. [Vietnam News](https://vietnamnews.vn/life-style/1763572/son-doong-cave-expedition-tour-fully-booked-until-2027.html) cũng gọi Oxalis là công ty duy nhất được cấp phép điều hành các tour này tại Việt Nam. Theo [trang hang động của Oxalis](https://oxalisadventure.com/cave/son-doong-cave/), chính quyền phê duyệt chuyến thám hiểm vào năm 2013, các tour thử nghiệm chạy vào tháng 8 năm đó, và chuyến thám hiểm chính thức khởi động năm 2014."
         },
         {
           "type": "p",
-          "text": "Sơn Đoòng dài gần 9 km và có thể tích 38,5 triệu mét khối. Hang nằm trong vùng lõi Vườn quốc gia Phong Nha - Kẻ Bàng, thuộc xã Thượng Trạch, tỉnh Quảng Trị (trước đợt sáp nhập tỉnh năm 2025, vùng này thuộc Quảng Bình). Cũng theo Oxalis, anh Hồ Khanh, một người dân địa phương, tìm thấy cửa hang năm 1990. Đoàn khảo sát Anh - Việt do Howard Limbert dẫn đầu đo vẽ hang trong hai năm 2009-2010."
+          "text": "Sơn Đoòng là một hang dài gần 9 km, thể tích khoảng 38,5 triệu mét khối. Hang nằm trong vùng lõi của Vườn quốc gia Phong Nha – Kẻ Bàng, xã Thượng Trạch, tỉnh Quảng Trị. Trước đợt sáp nhập tỉnh năm 2025, khu vực này thuộc tỉnh Quảng Bình. Theo [trang hang động của Oxalis](https://oxalisadventure.com/cave/son-doong-cave/), một người dân địa phương tên Hồ Khánh tìm thấy cửa hang năm 1990, và một đội người Anh–Việt do Howard Limbert dẫn đầu đã khảo sát hang trong giai đoạn 2009-2010."
         },
         {
           "type": "callout",
           "tone": "warning",
-          "title": "Cẩn thận với đại lý và trang rao bán na ná",
-          "text": "Nhiều đại lý và website cũng rao bán tour Sơn Đoòng. Trên [trang chủ của Oxalis](https://oxalisadventure.com/), công ty ghi rõ đây là trang web chính thức và duy nhất để đặt tour Oxalis. Nếu mua qua đại lý, hãy hỏi đại lý đang giữ chỗ cho ngày khởi hành nào của Oxalis. Chỉ chuyển tiền khi đã có mã đặt chỗ do Oxalis cấp."
+          "title": "Đại lý và tin đăng giống thật",
+          "text": "Các công ty du lịch và website cũng quảng cáo tour Sơn Đoòng và \"vé\". Oxalis mô tả [oxalisadventure.com](https://oxalisadventure.com/) là website chính thức và duy nhất để đặt tour của Oxalis. Nếu bạn đặt qua đại lý, hãy hỏi họ đang giữ đợt khởi hành nào của Oxalis, và xác nhận đợt đó với Oxalis trước khi thanh toán."
         }
       ]
     },
     {
-      "id": "tour-son-doong-gom-nhung-gi",
-      "title": "Tour Sơn Đoòng 6 ngày 5 đêm gồm những gì?",
+      "id": "what-the-expedition-involves",
+      "title": "Chuyến thám hiểm hang Sơn Đoòng gồm những gì?",
       "blocks": [
         {
           "type": "p",
-          "text": "Tour gồm khoảng 28 km đi bộ xuyên rừng, khoảng 9 km trong lòng hang và chừng 50 lần lội suối. Bạn ngủ một đêm trong rừng và hai đêm trong hang. Trên [trang tour của Oxalis](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/), tour được xếp hạng \"Challenging\", mức khó nhất của công ty. Theo Oxalis, tính đến tháng 11/2026, tour chạy từ tháng 1 đến tháng 8 và nghỉ từ tháng 9."
+          "text": "Chuyến thám hiểm dài khoảng 28 km: 19 km đi bộ trên đường rừng và núi, cùng 9 km bên trong hang, với khoảng 50 lần băng qua sông và suối, và 2 đêm cắm trại trong hang. Oxalis xếp chuyến này là 6 ngày 5 đêm ở mức \"Challenging\", mức khó nhất mà họ có. Theo [trang tour của Oxalis](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/), tính đến tháng 12 năm 2026, chuyến đi diễn ra từ tháng 1 đến tháng 8 và đóng cửa vào tháng 9 vì thời tiết."
         },
         {
           "type": "table",
-          "caption": "Các con số chính của tour Sơn Đoòng (trang tour Oxalis Adventure, đọc ngày 29/11/2026)",
+          "caption": "Chuyến thám hiểm hang Sơn Đoòng, theo từng ngày (trang tour của Oxalis Adventure, đọc ngày 11 tháng 12 năm 2026)",
           "headers": [
-            "Hạng mục",
-            "Chi tiết"
+            "Ngày",
+            "Diễn ra gì",
+            "Nơi ngủ"
           ],
           "rows": [
             [
-              "Thời gian",
-              "6 ngày 5 đêm"
+              "1",
+              "Đến Đồng Hới trước 3pm, tham quan bảo tàng, nghe phổ biến an toàn bắt buộc",
+              "Commander Lodge"
             ],
             [
-              "Quãng đường",
-              "Khoảng 28 km trekking đường rừng núi; khoảng 9 km trong hang"
+              "2",
+              "Đi bộ khoảng 14 km, qua khoảng 30 đoạn sông ngập đến đầu gối, đi qua bản Đoòng và hang Én",
+              "Trại trong rừng gần cửa hang"
             ],
             [
-              "Ngày trekking đầu",
-              "Khoảng 14 km, chừng 30 lần lội suối ngập đến đầu gối"
+              "3",
+              "Xuống khoảng 80 m bằng dây an toàn vào trong hang, rồi đến hố sụt đầu tiên (một hố sụt có trần mở trong hang)",
+              "Trại Doline 1, bên trong hang"
             ],
             [
-              "Đoạn khó nhất",
-              "Leo \"Bức tường Việt Nam\" để ra khỏi hang: một thang dây 18 m và khoảng 72 m dốc đá"
+              "4",
+              "Garden of Edam và hố sụt thứ hai",
+              "Trại Doline 2, bên trong hang"
             ],
             [
-              "Chỗ ngủ",
-              "Commander Lodge, 1 đêm trại rừng gần cửa hang, 2 đêm trại trong hang (hố sụt 1 và 2), Chày Lập Farmstay"
+              "5",
+              "Ngọc hang động, đi thuyền qua hồ ngầm (hoặc đi bộ nếu nước cạn), leo Great Wall (thang 18 m, rồi hơn 70 m đá dốc), ra khỏi hang",
+              "Chày Lập Farmstay"
             ],
             [
-              "Đoàn",
-              "10 khách, đi cùng 1 chuyên gia hang động, 1 hướng dẫn viên, 6 trợ lý an toàn, 2 đầu bếp và 18 porter (Oxalis ghi số người có thể thay đổi)"
+              "6",
+              "Buổi sáng tự do, trả phòng lúc 12 giờ trưa, xe đưa về Đồng Hới",
+              "—"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Porter mang giúp đồ của bạn, tối đa 7 kg. Những thứ cần dùng khi đi bộ, bạn tự mang trong ba lô 20-30 lít. Oxalis cho mượn giày trekking cỡ 36-44, chỉ thu phí vệ sinh {{vnd:50000}}."
+          "text": "Một đoàn 10 khách đi cùng một chuyên gia hang động, một hướng dẫn viên, 6 trợ lý an toàn, 2 đầu bếp và 18 phu khuân vác. Oxalis cho biết số nhân viên có thể thay đổi theo thể lực của đoàn. Phu khuân vác mang túi khô tối đa 7 kg mỗi người. Mọi thứ bạn cần khi đi bộ đều để trong ba lô nhỏ 20-30 lít của riêng bạn."
+        },
+        {
+          "type": "p",
+          "text": "Lều đặt trên bệ kê cao, có nệm, gối và túi ngủ. Mỗi điểm cắm trại đều có nhà vệ sinh và vòi tắm. Hướng dẫn viên mang điện thoại vệ tinh, và Oxalis cảnh báo rằng việc cứu hộ và hỗ trợ y tế có thể mất vài giờ mới đến nơi."
         }
       ]
     },
     {
-      "id": "gia-tour-son-doong",
+      "id": "son-doong-tour-cost",
       "title": "Tour Sơn Đoòng giá bao nhiêu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Một suất ghép đoàn tour Sơn Đoòng có giá {{vnd:80000000}} một người, theo Oxalis Adventure, tính đến tháng 11/2026. Oxalis cũng niêm yết giá này là US$3.000 một người. Theo [điều kiện đặt tour của Oxalis](https://oxalisadventure.com/about-us/booking-conditions/), bạn thanh toán bằng chuyển khoản ngân hàng bằng đô la Mỹ."
+          "text": "Một suất trong chuyến thám hiểm Sơn Đoòng ghép đoàn (join-in) có giá {{vnd:80000000}} mỗi người, theo [trang tour của Oxalis](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/), tính đến tháng 12 năm 2026. Oxalis cũng báo giá khoảng US$3.000 mỗi người. [Điều kiện đặt chỗ](https://oxalisadventure.com/about-us/booking-conditions/) của họ cho biết bạn thanh toán bằng chuyển khoản ngân hàng bằng đô la Mỹ."
         },
         {
           "type": "table",
-          "caption": "Giá tour Sơn Đoòng đã gồm và chưa gồm những gì (trang tour và điều kiện đặt tour của Oxalis, đọc ngày 29/11/2026)",
+          "caption": "Những gì nằm trong giá tour Sơn Đoòng (trang tour và điều kiện đặt chỗ của Oxalis, đọc ngày 11 tháng 12 năm 2026)",
           "headers": [
             "Đã bao gồm",
             "Chưa bao gồm"
           ],
           "rows": [
             [
-              "VAT, phí tham quan và dịch vụ môi trường rừng (ghi là US$600)",
-              "Vé máy bay hoặc chi phí đi đến Đồng Hới"
+              "VAT, và phí vào cửa và phí dịch vụ môi trường (ghi là US$600)",
+              "Vé máy bay hoặc đi lại đến Đồng Hới"
             ],
             [
-              "Phí quản lý của vườn quốc gia (ghi là US$20)",
-              "Chi tiêu cá nhân"
+              "Phí quản lý vườn quốc gia (ghi là US$20)",
+              "Chi tiêu cá nhân và mua sắm"
             ],
             [
-              "Xe đón trả ở Đồng Hới",
-              "Các dịch vụ ngoài gói"
+              "Đón và trả khách tại Đồng Hới, và xe đưa đón",
+              "Di chuyển ngoài chuyến thám hiểm"
             ],
             [
-              "Nghỉ tại Commander Lodge, cắm trại, farmstay; ba bữa mỗi ngày",
-              "Bảo hiểm du lịch toàn diện (Oxalis khuyên nên mua riêng)"
+              "Đêm ở lodge, cắm trại và farmstay; 3 bữa mỗi ngày",
+              "Dịch vụ thêm ngoài gói"
             ],
             [
-              "Mũ bảo hiểm, đai, đèn đội đầu, đồ bảo hộ; porter",
-              "—"
+              "Mũ bảo hiểm, dây an toàn, đèn đội đầu, găng tay; phu khuân vác",
+              "Bảo hiểm hủy chuyến (tự mua)"
             ],
             [
-              "Bảo hiểm Oxalis mua theo quy định pháp luật Việt Nam, chi trả tối đa {{vnd:50000000}} mỗi vụ việc",
-              "—"
+              "Bảo hiểm du lịch do Oxalis mua, chi trả tối đa {{vnd:50000000}} mỗi vụ",
+              "Bảo hiểm cá nhân toàn diện (Oxalis khuyến nghị)"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Oxalis giảm 10% cho chủ thẻ UOB và khách cũ từng đi tour Oxalis. Nếu đi cả nhóm, điều kiện đặt tour có mục đặt nguyên đoàn tối đa 10 người với giá US$30.000 một đoàn. Tour riêng thì báo giá theo yêu cầu."
+          "text": "Oxalis có ưu đãi giảm 10% cho chủ thẻ UOB và khách quay lại của Oxalis. Cả nhóm tối đa 10 người có thể đặt một đợt khởi hành theo đoàn. Điều kiện đặt chỗ ghi giá là US$30.000 cho mỗi đoàn, còn tour riêng được báo giá theo yêu cầu. Bạn có thể mượn giày trekking cỡ 36-44 với phí vệ sinh {{vnd:50000}}."
         }
       ]
     },
     {
-      "id": "dieu-kien-suc-khoe-the-luc",
-      "title": "Cần thể lực thế nào để đi Sơn Đoòng?",
+      "id": "fitness-and-age-requirements",
+      "title": "Bạn cần thể lực thế nào để đi Sơn Đoòng?",
       "blocks": [
         {
           "type": "p",
-          "text": "Bạn phải đủ sức đi bộ và leo trèo nhiều ngày liền, và Oxalis đặt ra các bài kiểm tra cụ thể. Theo trang tour, tính đến tháng 11/2026, khách phải đáp ứng tất cả các điều kiện dưới đây."
+          "text": "Bạn cần đủ sức đi bộ và leo núi liên tục trong 4 ngày, và Oxalis đặt ra các bài kiểm tra cụ thể. Nếu bạn khai báo sai hoặc thiếu thông tin sức khỏe, Oxalis có thể hủy đặt chỗ mà không hoàn tiền."
         },
         {
           "type": "ul",
           "items": [
-            "Từ 18 đến 70 tuổi.",
-            "Trong 12 tháng gần nhất đã đi ít nhất một chuyến trekking cắm trại qua đêm trong rừng hoặc trên núi, tối thiểu 8 km mỗi ngày, với tổng độ cao leo ít nhất 1.000 m.",
-            "Chạy 5 km ngoài trời trong vòng 45 phút.",
-            "Leo liền 5 tầng cầu thang mà không chóng mặt, đau ngực hay khó thở bất thường.",
-            "Oxalis không khuyến nghị tour cho người có huyết áp trên 140/80, bị tiểu đường, bệnh tim mạch hoặc bệnh cơ xương khớp.",
-            "Bạn phải cập nhật tình trạng sức khỏe cho Oxalis 45 ngày trước ngày khởi hành."
+            "Từ 18 đến 70 tuổi, theo [trang tour của Oxalis](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/).",
+            "Ít nhất 1 chuyến trekking rừng hoặc núi có cắm trại qua đêm trong 12 tháng qua, với ít nhất 8 km mỗi ngày và tổng độ leo ít nhất 1.000 m.",
+            "Chạy 5 km ngoài trời trong dưới 45 phút.",
+            "Leo liên tục 5 tầng cầu thang mà không chóng mặt, đau ngực hoặc khó thở bất thường.",
+            "Oxalis cho biết chuyến đi có thể không phù hợp nếu huyết áp trên 140/80, hoặc nếu bạn bị tiểu đường, bệnh tim hoặc bệnh cơ xương. Bạn phải gửi cập nhật sức khỏe 45 ngày trước khi khởi hành."
           ]
         },
         {
           "type": "h3",
-          "text": "Nên đi Sơn Đoòng vào tháng mấy?"
+          "text": "Tháng nào là tốt nhất để đi?"
         },
         {
           "type": "p",
-          "text": "Oxalis cho rằng tháng 4 và tháng 5 có thể là thời điểm đẹp nhất, khi thời tiết dịu và cảnh quan xanh. Từ tháng 1 đến tháng 3 trời lạnh. Từ tháng 6 đến tháng 8 là những tháng ấm nhất, khi bạn có thể bơi ở các hồ ngầm trong hang. Khi tour kín chỗ nhiều mùa liền, tháng đi thường phụ thuộc vào chỗ còn trống hơn là vào sở thích."
+          "text": "Oxalis cho rằng tháng 4 và tháng 5 là thời điểm tốt nhất: thời tiết dễ chịu, cảnh quan xanh tươi và thường có sương mù trong hang. Tháng 1 đến tháng 3 trời lạnh, nên bạn cần áo khoác chống thấm và quần áo ấm cho lúc cắm trại. Tháng 6 đến tháng 8 là giai đoạn ấm nhất, và đây là lúc tốt nhất để bơi trong các hồ ngầm. Nếu bạn làm việc ở trường học hoặc trung tâm ngoại ngữ, hãy kiểm tra thời gian nghỉ của mình theo [năm học ở Việt Nam](/teach-in-vietnam/the-teaching-year-in-vietnam) trước khi chốt ngày."
         }
       ]
     },
     {
-      "id": "cach-dat-tour-son-doong",
-      "title": "Đặt tour Sơn Đoòng như thế nào?",
+      "id": "how-to-book-son-doong",
+      "title": "Đặt chỗ tour hang Sơn Đoòng hoạt động thế nào?",
       "blocks": [
         {
           "type": "p",
-          "text": "Bạn đặt trực tiếp trên website của Oxalis: chọn ngày khởi hành, gửi yêu cầu kèm thông tin sức khỏe, rồi thanh toán trong 24 giờ sau khi nhận hóa đơn. Theo trang tour, tính đến tháng 11/2026, mùa 2027 đã kín chỗ; với mùa 2028, trang vừa ghi đã kín chỗ vừa ghi vẫn còn một số chỗ. [Lịch còn chỗ của Oxalis](https://oxalisadventure.com/check-availability/) không nhắc đến danh sách chờ, nên muốn hỏi về các mùa sau, bạn hãy liên hệ Oxalis qua website."
+          "text": "Bạn đặt trên website của chính Oxalis: chọn ngày khởi hành, gửi yêu cầu kèm thông tin sức khỏe, rồi thanh toán trong vòng 24 giờ sau khi nhận hóa đơn. Tính đến tháng 12 năm 2026, [trang tour của Oxalis](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/) cho biết các chuyến thám hiểm năm 2027 và 2028 đã kín chỗ, và các đợt khởi hành được phục vụ theo thứ tự đến trước được trước."
+        },
+        {
+          "type": "h3",
+          "text": "Có danh sách chờ tour hang Sơn Đoòng không?"
+        },
+        {
+          "type": "p",
+          "text": "Không có danh sách chờ nào được công bố. Tính đến ngày 11 tháng 12 năm 2026, trang tour của Oxalis, [lịch còn chỗ](https://oxalisadventure.com/check-availability/) và hướng dẫn đặt chỗ đều không nhắc đến danh sách chờ. Để hỏi về các mùa sau hoặc một suất trống, hãy liên hệ Oxalis qua website của họ."
+        },
+        {
+          "type": "h3",
+          "text": "Có thể mua vé vào hang Sơn Đoòng không?"
+        },
+        {
+          "type": "p",
+          "text": "Không có vé vào hang Sơn Đoòng riêng. Phí vào cửa và phí dịch vụ môi trường nằm trong giá chuyến thám hiểm, nên cách duy nhất để vào là giữ một suất trong đợt khởi hành của Oxalis."
         },
         {
           "type": "steps",
           "items": [
             {
-              "title": "Đọc kỹ điều kiện",
-              "text": "Đọc các yêu cầu về thể lực và sức khỏe trên [trang tour Sơn Đoòng](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/) trước khi chọn ngày."
+              "title": "Kiểm tra điều kiện",
+              "text": "Đọc các điều kiện về thể lực và sức khỏe trên [trang tour của Oxalis](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/) trước khi chọn ngày."
             },
             {
               "title": "Chọn ngày và gửi yêu cầu",
-              "text": "Chọn ngày khởi hành trên lịch đặt tour. Khai đúng tình trạng sức khỏe, thuốc đang dùng, chế độ ăn và kinh nghiệm trekking của bạn."
+              "text": "Chọn một đợt khởi hành trong lịch đặt chỗ. Nhập chính xác thông tin sức khỏe, thuốc đang dùng, chế độ ăn và kinh nghiệm trekking, rồi thêm các dịch vụ kèm theo như xe đưa đón nếu cần. Oxalis sẽ gửi email kèm mã đặt chỗ cho bạn."
             },
             {
-              "title": "Nhận hóa đơn qua email",
-              "text": "Oxalis gửi hóa đơn thanh toán qua email."
+              "title": "Chờ hóa đơn",
+              "text": "Theo [điều kiện đặt chỗ](https://oxalisadventure.com/about-us/booking-conditions/), Oxalis gửi hóa đơn và liên kết thanh toán trong vòng 2 ngày làm việc kể từ khi bạn đặt chỗ."
             },
             {
               "title": "Thanh toán đúng hạn",
-              "text": "Chuyển khoản trong vòng 24 giờ sau khi nhận email hóa đơn. Quá hạn, chỗ đặt sẽ bị hủy."
+              "text": "Thanh toán bằng chuyển khoản ngân hàng trong vòng 24 giờ sau khi nhận hóa đơn và liên kết thanh toán, nếu không đặt chỗ sẽ bị hủy."
             },
             {
               "title": "Mua bảo hiểm và chuẩn bị",
-              "text": "Mua thêm bảo hiểm du lịch có chi trả y tế, cứu hộ và việc hủy tour. Sau đó gửi bản cập nhật sức khỏe 45 ngày trước khi đi."
+              "text": "Mua bảo hiểm du lịch có bao gồm điều trị y tế, sơ tán, thám hiểm hang có hướng dẫn và hủy chuyến. Sau đó gửi cập nhật sức khỏe 45 ngày trước khi đi."
             }
           ]
         }
       ]
     },
     {
-      "id": "huy-doi-tour-son-doong",
-      "title": "Hủy hoặc đổi tour Sơn Đoòng có được hoàn tiền không?",
+      "id": "cancellation-and-changes",
+      "title": "Có thể hủy hoặc đổi đặt chỗ tour Sơn Đoòng không?",
       "blocks": [
         {
           "type": "p",
-          "text": "Bạn được hoàn một phần nếu hủy hoặc đổi sớm. Dưới 45 ngày trước ngày đi thì không được hoàn gì. Theo [điều kiện đặt tour của Oxalis](https://oxalisadventure.com/about-us/booking-conditions/), suất ghép đoàn Sơn Đoòng không cho đổi người tham gia trong bất kỳ trường hợp nào."
+          "text": "Bạn có thể hủy hoặc đổi đặt chỗ tour Sơn Đoòng, nhưng càng làm sớm thì bạn được hoàn lại càng nhiều tiền. Trong vòng 45 ngày, bạn không được hoàn lại gì. Bạn không thể chuyển suất cho người khác: theo [điều kiện đặt chỗ của Oxalis](https://oxalisadventure.com/about-us/booking-conditions/), tour Sơn Đoòng không cho phép đổi người tham gia."
         },
         {
           "type": "table",
-          "caption": "Hoàn tiền với suất ghép đoàn tour Sơn Đoòng (điều kiện đặt tour Oxalis, áp dụng cho đơn đặt từ 3/8/2026, đọc ngày 29/11/2026)",
+          "caption": "Hoàn tiền khi đặt chỗ tour Sơn Đoòng ghép đoàn (điều kiện đặt chỗ của Oxalis, đọc ngày 11 tháng 12 năm 2026)",
           "headers": [
-            "Thời điểm",
-            "Nếu hủy",
-            "Nếu đổi ngày"
+            "Thời điểm bạn thao tác",
+            "Nếu bạn hủy",
+            "Nếu bạn đổi ngày"
           ],
           "rows": [
             [
-              "Trước ngày đi hơn 90 ngày",
-              "Mất phí xử lý {{vnd:7000000}} mỗi người, phần còn lại được hoàn",
-              "Không mất phí (bù chênh lệch nếu ngày mới đắt hơn)"
+              "Trước khởi hành hơn 90 ngày",
+              "Phí xử lý {{vnd:7000000}} mỗi người, phần còn lại được hoàn",
+              "Không phí (bạn trả phần chênh lệch giá nếu có)"
             ],
             [
-              "Từ 90 đến 45 ngày",
-              "Mất 50% giá tour",
-              "Mất 50%"
+              "Trước 90 đến 45 ngày",
+              "Hoàn 50% số tiền đã thu",
+              "Phí 50%"
             ],
             [
-              "Dưới 45 ngày",
+              "Dưới 45 ngày trước",
               "Không hoàn tiền",
               "Không hoàn tiền"
             ]
@@ -229,81 +255,81 @@
         },
         {
           "type": "p",
-          "text": "Nếu Oxalis phải hủy tour vì bất khả kháng như thiên tai hay dịch bệnh, bạn được hoàn 100% tiền tour đã trả, nhưng không được bù vé máy bay hay khách sạn. Theo Oxalis, hoàn tiền trong nước thường mất 10-15 ngày làm việc, còn hoàn tiền quốc tế mất 20-30 ngày làm việc, tùy ngân hàng."
+          "text": "Các điều kiện này áp dụng cho đặt chỗ được thực hiện từ ngày 3 tháng 8 năm 2026. Nếu Oxalis hủy vì bất khả kháng, họ hoàn lại toàn bộ giá tour nhưng không hoàn vé máy bay hay khách sạn của bạn. Tiền hoàn về thẻ hoặc tài khoản gốc. Oxalis cho biết hoàn tiền trong nước mất khoảng 10-15 ngày làm việc, còn quốc tế mất 20-30 ngày."
         }
       ]
     },
     {
-      "id": "tour-thay-the-khi-het-cho",
-      "title": "Sơn Đoòng hết chỗ thì đi tour hang nào thay thế?",
+      "id": "son-doong-alternatives",
+      "title": "Bạn có thể đặt gì nếu tour Sơn Đoòng đã kín?",
       "blocks": [
         {
           "type": "p",
-          "text": "Lựa chọn gần nhất là tour Hang Én 2 ngày 1 đêm của Oxalis. Tour này đi chung đoạn đầu với tuyến Sơn Đoòng, vì sông Rào Thương chảy qua hang Én rồi mới vào hệ thống hang Sơn Đoòng. Ngay trên trang tour Sơn Đoòng, Oxalis cũng gợi ý hai tour Hang Ba và Tú Làn cho người không đặt được chỗ."
+          "text": "Lựa chọn gần nhất là Khám phá hang Én của Oxalis. Tour này đi theo đoạn đầu của tuyến Sơn Đoòng và cắm trại bên trong hang Én, mà Oxalis gọi là cửa ngõ tự nhiên dẫn vào Sơn Đoòng: sông Rào Thương chảy qua hang Én rồi tiếp tục vào hệ thống Sơn Đoòng. Trên [trang tour Sơn Đoòng](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/), chính Oxalis gợi ý Hang Bà hoặc Tú Lân cho những ai không giữ được suất."
         },
         {
           "type": "table",
-          "caption": "So sánh các tour hang của Oxalis (trang tour Oxalis, giá mỗi người, đọc ngày 29/11/2026)",
+          "caption": "So sánh các tour hang trekking của Oxalis (trang tour của Oxalis, giá mỗi người, đọc ngày 11 tháng 12 năm 2026)",
           "headers": [
             "Tour",
-            "Thời gian, độ khó",
+            "Thời lượng và mức độ",
             "Giá",
-            "Tuổi và mùa",
-            "Số khách"
+            "Độ tuổi và mùa",
+            "Nhóm"
           ],
           "rows": [
             [
-              "Thám hiểm hang Sơn Đoòng",
+              "[Chuyến thám hiểm hang Sơn Đoòng](https://oxalisadventure.com/tour/son-doong-cave-expedition-4d3n/)",
               "6 ngày 5 đêm; Challenging; khoảng 28 km",
               "{{vnd:80000000}}",
               "18-70; tháng 1 đến tháng 8",
               "10"
             ],
             [
-              "Hang Ba Deep Jungle Expedition",
+              "[Chuyến thám hiểm rừng sâu Hang Bà](https://oxalisadventure.com/tour/hang-ba-deep-jungle-expedition/)",
               "3 ngày 2 đêm; Challenging; khoảng 22 km",
               "{{vnd:30000000}}",
               "18-70; tháng 12 đến giữa tháng 6",
               "Tối đa 8"
             ],
             [
-              "Thám hiểm hang Tú Làn",
+              "[Chuyến thám hiểm hang Tú Lân](https://oxalisadventure.com/tour/tu-lan-expedition/)",
               "5 ngày 4 đêm; Challenging; khoảng 31 km",
               "{{vnd:18000000}}",
               "16-70; giữa tháng 11 đến giữa tháng 9",
               "Tối đa 10"
             ],
             [
-              "Hang Én 2 ngày 1 đêm",
-              "2 ngày 1 đêm; Moderate; khoảng 25 km",
+              "[Khám phá hang Én](https://oxalisadventure.com/tour/hang-en-adventure-cave-camp/)",
+              "2 ngày 1 đêm; Moderate; khoảng 26 km",
               "{{vnd:9500000}}",
-              "16-70; tháng 12 đến giữa tháng 9",
+              "16-70; tháng 12 đến giữa tháng 9 (phần FAQ của tour ghi cuối tháng 8)",
               "Tối đa 16"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Trong bốn tour, [Hang Én](https://oxalisadventure.com/tour/hang-en-adventure-cave-camp/) có bài kiểm tra dễ nhất. Trong 12 tháng gần nhất, bạn cần đã đi một chuyến trekking qua đêm, hoặc 1-2 chuyến trekking trong ngày, tối thiểu 6 km mỗi ngày và tổng độ cao leo ít nhất 500 m. Ngoài ra vẫn phải qua bài chạy 5 km và leo cầu thang. [Hang Ba](https://oxalisadventure.com/tour/hang-ba-deep-jungle-expedition/) và [Tú Làn](https://oxalisadventure.com/tour/tu-lan-expedition/) dùng cùng mức yêu cầu với Sơn Đoòng, nên cũng là cách để bạn tự kiểm tra sức mình trước khi chờ một suất Sơn Đoòng."
+          "text": "Hang Én có bài kiểm tra thể lực dễ nhất trong bốn tour. Bạn cần 1 chuyến trekking qua đêm, hoặc 1 hoặc 2 chuyến trekking trong ngày, với ít nhất 6 km mỗi ngày và tổng độ leo ít nhất 500 m trong 12 tháng qua, cộng với bài chạy và bài leo cầu thang tương tự. Hang Bà và Tú Lân dùng cùng bài kiểm tra trekking như Sơn Đoòng, nên đây cũng là cách tốt để biết liệu sau này bạn có đi nổi Sơn Đoòng hay không."
         },
         {
           "type": "callout",
           "tone": "tip",
-          "text": "Vé sự kiện và điểm tham quan ở Việt Nam có trong mục [vé và du lịch](/c/tickets-travel) trên eno.vn. Riêng tour Sơn Đoòng thì chỉ đặt được qua Oxalis."
+          "text": "Hãy để ý các vé sự kiện và điểm tham quan tại Việt Nam trong danh mục [vé và du lịch](/c/tickets-travel) của eno.vn. Chuyến thám hiểm hang Sơn Đoòng chỉ được đặt qua Oxalis."
         }
       ]
     },
     {
-      "id": "bai-nay-khong-de-cap",
-      "title": "Bài này không đề cập",
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những nội dung hướng dẫn này không bao gồm",
       "blocks": [
         {
           "type": "ul",
           "items": [
-            "Vé máy bay, tàu xe ra Đồng Hới: bạn hỏi trực tiếp hãng bay hoặc nhà xe.",
-            "Gói bảo hiểm nào chi trả cho hoạt động thám hiểm hang có hướng dẫn: bạn hỏi công ty bảo hiểm, và kiểm tra gói đó có chi trả khi hủy tour hay không.",
-            "Bệnh lý của bạn có khiến bạn không được đi hay không: hỏi bác sĩ trước, sau đó hỏi Oxalis.",
-            "Các tour tham quan hang trong ngày ở Phong Nha (như động Phong Nha, Thiên Đường): những tour này bán riêng, không thuộc các chuyến thám hiểm của Oxalis được so sánh ở đây."
+            "Mỹ Sơn, địa điểm đền tháp mà mọi người đi từ Đà Nẵng, là một nơi khác với hang Sơn Đoòng: xem hướng dẫn của eno.vn về [Thánh địa Mỹ Sơn](/huong-dan/thanh-dia-my-son-gia-ve-cach-di).",
+            "Chuyến bay và các cách khác để đến Đồng Hới: hãy kiểm tra với hãng hàng không hoặc công ty vận tải.",
+            "Bảo hiểm du lịch nào chi trả cho thám hiểm hang có hướng dẫn: hỏi công ty bảo hiểm, và đảm bảo hợp đồng có bảo hiểm hủy chuyến sát ngày khởi hành.",
+            "Một tình trạng sức khỏe có loại trừ bạn hay không: hỏi bác sĩ trước, rồi hỏi Oxalis."
           ]
         }
       ]
@@ -312,35 +338,35 @@
   "faqs": [
     {
       "q": "Tour Sơn Đoòng giá bao nhiêu?",
-      "a": "Theo Oxalis Adventure, tính đến tháng 11/2026, tour Sơn Đoòng 6 ngày 5 đêm có giá US$3.000 một người, giá bằng tiền đồng xem ở phần chi phí phía trên. Giá đã gồm VAT, phí tham quan, phí vườn quốc gia, ăn uống, cắm trại, đồ bảo hộ và xe đón ở Đồng Hới. Vé máy bay và chi tiêu cá nhân chưa gồm."
+      "a": "Oxalis Adventure báo giá Chuyến thám hiểm hang Sơn Đoòng khoảng US$3.000 mỗi người, tính đến tháng 12 năm 2026. Giá này bao gồm VAT, phí vào cửa và phí dịch vụ môi trường, phí vườn quốc gia, bữa ăn, cắm trại, thiết bị an toàn và xe đưa đón tại Đồng Hới. Vé máy bay đến Đồng Hới, chi tiêu cá nhân và dịch vụ thêm không nằm trong giá. Giá bằng tiền Việt nằm trong phần chi phí ở trên."
     },
     {
-      "q": "Tour Sơn Đoòng có còn chỗ không?",
-      "a": "Theo trang tour của Oxalis Adventure, tính đến tháng 11/2026, các chuyến thám hiểm Sơn Đoòng mùa 2027 đã kín chỗ; với mùa 2028, trang vừa ghi đã kín chỗ vừa ghi vẫn còn một số chỗ, nên hãy hỏi Oxalis. Tháng 1/2026, Báo Việt Nam News đưa tin mùa 2026 và 2027 đã hết chỗ, với giới hạn 1.000 khách mỗi năm. Lịch đặt tour của Oxalis không nhắc đến danh sách chờ, nên muốn biết về mùa sau, bạn hãy hỏi trực tiếp Oxalis."
+      "q": "Hang Sơn Đoòng có danh sách chờ không?",
+      "a": "Oxalis Adventure không công bố danh sách chờ cho Sơn Đoòng. Tính đến tháng 12 năm 2026, trang tour của Oxalis cho biết các chuyến thám hiểm Sơn Đoòng năm 2027 và 2028 đã kín chỗ và các đợt khởi hành được phục vụ theo thứ tự đến trước được trước. Cả trang tour lẫn lịch còn chỗ đều không nhắc đến danh sách chờ. Vietnam News đưa tin vào tháng 1 năm 2026 rằng số khách được giới hạn ở 1.000 người mỗi năm. Hãy liên hệ Oxalis qua website để hỏi về các mùa sau."
     },
     {
-      "q": "Công ty nào được tổ chức tour hang Sơn Đoòng?",
-      "a": "Oxalis Adventure (Công ty TNHH Oxalis) là đơn vị duy nhất tổ chức tour hang Sơn Đoòng. Báo Việt Nam News gọi Oxalis là công ty duy nhất được cấp phép khai thác tour này tại Việt Nam. Oxalis cho biết oxalisadventure.com là trang web chính thức và duy nhất để đặt tour của công ty. Nếu mua qua đại lý, bạn nên đòi mã đặt chỗ do Oxalis cấp."
+      "q": "Ai tổ chức tour hang Sơn Đoòng?",
+      "a": "Oxalis Adventure (Oxalis Company Limited) là công ty duy nhất tổ chức tour hang Sơn Đoòng, và Vietnam News mô tả đây là công ty duy nhất được cấp phép điều hành các tour này tại Việt Nam. Chuyến thám hiểm chính thức khởi động năm 2014. Oxalis gọi oxalisadventure.com là website chính thức và duy nhất để đặt chỗ của Oxalis, nên hãy xác nhận đợt khởi hành Sơn Đoòng của bất kỳ đại lý nào trực tiếp với Oxalis trước khi thanh toán."
     },
     {
-      "q": "Đi Sơn Đoòng cần thể lực như thế nào?",
-      "a": "Khách đi tour Sơn Đoòng phải từng đi ít nhất một chuyến trekking qua đêm trong 12 tháng gần nhất, tối thiểu 8 km mỗi ngày với tổng độ cao leo ít nhất 1.000 m. Khách cũng phải chạy được 5 km ngoài trời dưới 45 phút và leo liền 5 tầng cầu thang. Oxalis Adventure không khuyến nghị tour cho người có huyết áp trên 140/80, bị tiểu đường hoặc bệnh tim mạch."
+      "q": "Bạn cần thể lực thế nào để đi thăm Sơn Đoòng?",
+      "a": "Oxalis yêu cầu khách đi Sơn Đoòng đã từng đi ít nhất 1 chuyến trekking qua đêm trong 12 tháng qua, với ít nhất 8 km mỗi ngày và tổng độ leo 1.000 m. Khách cũng phải chạy được 5 km ngoài trời trong dưới 45 phút và leo liên tục 5 tầng cầu thang. Oxalis có thể hủy đặt chỗ Sơn Đoòng mà không hoàn tiền nếu thông tin sức khỏe được khai báo sai."
     },
     {
-      "q": "Trẻ em có đi tour Sơn Đoòng được không?",
-      "a": "Không. Oxalis Adventure chỉ nhận khách từ 18 đến 70 tuổi cho tour thám hiểm hang Sơn Đoòng. Gia đình có con tuổi teen có thể xem tour Hang Én 2 ngày 1 đêm hoặc tour thám hiểm hang Tú Làn của Oxalis, vì cả hai nhận khách từ 16 đến 70 tuổi. Hai tour này vẫn có bài kiểm tra thể lực riêng."
+      "q": "Tôi muốn đưa con 16 tuổi đi hang động ở Việt Nam. Trẻ em có thể tham gia chuyến thám hiểm Sơn Đoòng không?",
+      "a": "Không. Oxalis Adventure chỉ nhận khách từ 18 đến 70 tuổi cho Chuyến thám hiểm hang Sơn Đoòng. Gia đình có con 16 hoặc 17 tuổi có thể xem Khám phá hang Én hoặc Chuyến thám hiểm hang Tú Lân của Oxalis, hai tour này đều nhận khách từ 16 đến 70 tuổi. Cả hai tour của Oxalis vẫn có bài kiểm tra thể lực riêng."
     },
     {
-      "q": "Đi Sơn Đoòng tháng nào đẹp nhất?",
-      "a": "Tour Sơn Đoòng chạy từ tháng 1 đến tháng 8 và nghỉ từ tháng 9. Oxalis Adventure cho rằng tháng 4 và tháng 5 có thể là thời điểm đẹp nhất, khi thời tiết dịu và cảnh quan xanh. Từ tháng 1 đến tháng 3 trời lạnh. Từ tháng 6 đến tháng 8 ấm nhất, khi khách có thể bơi ở các hồ ngầm trong hang."
+      "q": "Có lựa chọn nào rẻ hơn tour Sơn Đoòng không?",
+      "a": "Lựa chọn rẻ hơn gần nhất là Khám phá hang Én của Oxalis Adventure. Hang Én là chuyến trekking mức độ trung bình kéo dài 2 ngày 1 đêm, đi theo đoạn đầu của tuyến Sơn Đoòng và cắm trại bên trong hang Én. Giá của tour này thấp hơn Sơn Đoòng rất nhiều, nhận khách từ 16 tuổi và khởi hành từ tháng 12 đến giữa tháng 9. Bảng so sánh ở trên có giá của các tour."
     },
     {
-      "q": "Có tour nào rẻ hơn thay cho Sơn Đoòng không?",
-      "a": "Lựa chọn rẻ hơn và gần nhất là tour Hang Én 2 ngày 1 đêm của Oxalis Adventure. Tour này ở mức độ khó vừa phải, đi chung đoạn đầu với tuyến Sơn Đoòng và cắm trại ngay trong hang Én. Tour Hang Én nhận khách từ 16 tuổi và chạy từ tháng 12 đến giữa tháng 9. Bảng so sánh phía trên có giá của từng tour."
+      "q": "Tôi đặt tour Sơn Đoòng còn 4 tháng nữa và có thể phải hủy. Oxalis sẽ hoàn lại bao nhiêu?",
+      "a": "4 tháng dài hơn 90 ngày trước khởi hành, nên theo điều kiện đặt chỗ của Oxalis, khi hủy một suất Sơn Đoòng ghép đoàn bạn chỉ mất một khoản phí xử lý cố định cho mỗi người, phần còn lại được hoàn. Từ 90 đến 45 ngày trước, Oxalis giữ lại một nửa giá, và dưới 45 ngày thì không hoàn gì. Suất Sơn Đoòng không thể chuyển cho người khác. Phí bằng tiền Việt nằm trong phần hủy chuyến ở trên."
     },
     {
-      "q": "Hủy tour Sơn Đoòng có được hoàn tiền không?",
-      "a": "Theo điều kiện đặt tour của Oxalis Adventure, khách hủy suất ghép đoàn Sơn Đoòng trước hơn 90 ngày chỉ mất một khoản phí xử lý cố định mỗi người và được hoàn phần còn lại. Hủy từ 90 đến 45 ngày trước ngày đi mất một nửa giá tour. Hủy dưới 45 ngày thì không được hoàn tiền. Suất ghép đoàn Sơn Đoòng không được chuyển cho người khác."
+      "q": "Mỹ Sơn gần Đà Nẵng có phải là hang Sơn Đoòng không?",
+      "a": "Không. Mỹ Sơn là một khu đền tháp mà mọi người đi từ Đà Nẵng đến xem, còn Sơn Đoòng là một hang động trong Vườn quốc gia Phong Nha – Kẻ Bàng, tỉnh Quảng Trị, chỉ đi được bằng chuyến thám hiểm của Oxalis Adventure xuất phát từ Đồng Hới. Một hướng dẫn riêng của eno.vn đề cập đến vé, giờ mở cửa và phương tiện đi lại của Thánh địa Mỹ Sơn."
     }
   ],
   "sources": [
@@ -360,14 +386,14 @@
       "url": "https://oxalisadventure.com/cave/son-doong-cave/"
     },
     {
-      "title": "Oxalis Adventure",
-      "publisher": "Oxalis Adventure",
-      "url": "https://oxalisadventure.com/"
-    },
-    {
       "title": "Check availability",
       "publisher": "Oxalis Adventure",
       "url": "https://oxalisadventure.com/check-availability/"
+    },
+    {
+      "title": "Oxalis Adventure home page",
+      "publisher": "Oxalis Adventure",
+      "url": "https://oxalisadventure.com/"
     },
     {
       "title": "Hang En Cave Adventure 2D1N",
@@ -390,32 +416,34 @@
       "url": "https://vietnamnews.vn/life-style/1763572/son-doong-cave-expedition-tour-fully-booked-until-2027.html"
     }
   ],
-  "related": [],
-  "lastChecked": "2026-11-29",
+  "related": [
+    "the-teaching-year-in-vietnam"
+  ],
+  "lastChecked": "2026-12-11",
   "images": {
     "hero": {
       "id": "618801d0f8b266320938032e17771715a04ecec6b95930effac7754164662ee5",
       "w": 1672,
       "h": 941,
-      "alt": "Nhóm người đội mũ bảo hộ đi trên lối đá trong hang động rộng lớn, dưới những tia nắng và tán cây xanh.",
-      "caption": "Minh họa ý niệm về chuyến thám hiểm Sơn Đoòng."
+      "alt": "Những người leo núi đội mũ bảo hiểm đi theo lối đá gồ ghề qua một hang động rộng lớn, dưới tia nắng và cây rừng xanh.",
+      "caption": "Hình minh họa khái niệm về một chuyến thám hiểm Sơn Đoòng."
     },
     "figures": [
       {
         "id": "aff2fa6a20daae11ac48aad5eacc8eabb46e67df528f0c4c9c685a690d99c7b0",
         "w": 1448,
         "h": 1086,
-        "after": "dieu-kien-suc-khoe-the-luc",
-        "alt": "Hai người đội mũ bảo hộ và đeo ba lô trèo qua những tảng đá gồ ghề trong hang động được vẽ cách điệu.",
-        "caption": "Cân nhắc yêu cầu thể lực của chuyến thám hiểm hang động."
+        "after": "fitness-and-age-requirements",
+        "alt": "Hai người leo núi minh họa, đội mũ bảo hiểm và đeo ba lô, leo qua những tảng đá gồ ghề trong một hang động phong cách hóa.",
+        "caption": "Cân nhắc yêu cầu thể lực của một chuyến thám hiểm hang động."
       },
       {
         "id": "66fa7ddb3c1e4bc5288cfe09c6d0e15a7360086c8b034ee68038512e36cc024e",
         "w": 1448,
         "h": 1086,
-        "after": "tour-thay-the-khi-het-cho",
-        "alt": "Một người đeo ba lô và đội mũ bảo hộ đứng trước hai nhánh đường rừng dẫn tới các cửa hang đá vôi cách điệu.",
-        "caption": "Cân nhắc các tour hang động ngắn hơn khi Sơn Đoòng đã kín chỗ."
+        "after": "son-doong-alternatives",
+        "alt": "Một người đi bộ đội mũ bảo hiểm đứng trước hai lối rừng rẽ nhánh dẫn đến các cửa hang đá vôi phong cách hóa.",
+        "caption": "Cân nhắc các tour hang trekking ngắn hơn khi Sơn Đoòng đã kín chỗ."
       }
     ]
   }

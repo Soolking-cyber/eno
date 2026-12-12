@@ -138,7 +138,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'goplus-thue-nha', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '27f5d5f4c719488b', pair: 'goplus-rentals-ho-chi-minh-city' },
   { slug: 'mua-ban-hyundai-avante-2005-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '5117c11c2564585f', pair: '2005-hyundai-avante-for-sale' },
   { slug: '2005-hyundai-avante-for-sale', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '2b7c55744abf31f9', pair: 'mua-ban-hyundai-avante-2005-cu' },
-  { slug: 'tour-hang-son-doong-gia-dieu-kien-dat-cho', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '5d268d2144a51426', pair: 'son-doong-tours' },
+  { slug: 'tour-hang-son-doong-gia-dieu-kien-dat-cho', lang: 'vi', published: '2026-11-29', updated: '2026-12-12', released: '2026-11-29', reviewed: '2026-12-12', reviewedDigest: 'b384aabf8af6ccdd', pair: 'son-doong-tours' },
   { slug: 'app-giup-viec-don-dep-sua-chua-tai-nha', lang: 'vi', published: '2026-11-29', updated: '2026-12-04', released: '2026-11-29', reviewed: '2026-12-04', reviewedDigest: '5fd22117eb85c966', pair: 'home-services-apps-vietnam' },
   { slug: 'home-services-apps-vietnam', lang: 'en', published: '2026-11-29', updated: '2026-12-04', released: '2026-11-29', reviewed: '2026-12-04', reviewedDigest: '5f7dd1eca87f3453', pair: 'app-giup-viec-don-dep-sua-chua-tai-nha' },
   { slug: 'mua-dien-thoai-laptop-cu-o-dau-uy-tin', lang: 'vi', published: '2026-11-29', updated: '2026-12-09', released: '2026-11-29', reviewed: '2026-12-09', reviewedDigest: '39781ac7a458e9af', pair: 'where-to-buy-used-electronics-vietnam' },
