@@ -1,17 +1,17 @@
 {
   "slug": "cheapest-phones-in-vietnam-after-2g",
   "title": "Cheapest phones in Vietnam (2026): prices and the 2G shutdown",
-  "description": "Shop prices on 12 December 2026 for the cheapest 4G feature phones, smartphones and iPhones in Vietnam, and how to check a phone makes calls after the 2G shutdown.",
+  "description": "Prices on 12-13 December 2026 for the cheapest 4G feature phones, smartphones and iPhones in Vietnam, and how to check a phone makes calls after the 2G shutdown.",
   "h1": "The cheapest phones in Vietnam now: what they cost, and which still make calls after the 2G shutdown",
   "eyebrow": "Living in Vietnam",
-  "intro": "On 12 December 2026, the cheapest new phones at Vietnam's big chains were basic 4G feature phones from Mobell and Masstel. Since 2G was switched off on 15 September 2026, a phone needs 4G and VoLTE to make calls. The cheapest new smartphone on FPT Shop's phone page was the TCL 60R 5G. Before you buy a budget handset, check that it supports VoLTE on your network. This is most important for an imported phone or one you brought from home.",
+  "intro": "On 12 and 13 December 2026, the cheapest new phones at Vietnam's big chains were basic 4G feature phones from Mobell and Masstel. Since 2G was switched off on 15 September 2026, calls on Viettel need a 4G phone with VoLTE; VinaPhone and MobiFone still run 3G. The cheapest new smartphone on FPT Shop's phone page was the TCL 60R 5G. Before you buy a budget handset, check that it supports VoLTE on your network. This is most important for an imported phone or one you brought from home.",
   "keyPoints": [
-    "According to [Thế Giới Di Động](https://www.thegioididong.com/dtdd-pho-thong), as of 12 December 2026, its cheapest phones with 4G in the name were the **Mobell M239 4G** and the **Masstel IZI 10 4G**, at {{vnd:430000}} each.",
+    "According to [Điện Máy Chợ Lớn](https://dienmaycholon.com/dien-thoai-di-dong/dien-thoai-mobell-m139-4g), as of 13 December 2026, the cheapest new phone we found was the **Mobell M139 4G**, at an online sale price of {{vnd:250000}}, down from {{vnd:490000}}. Its listing says it supports 4G VoLTE. On 12 December 2026, the cheapest phones with 4G in the name on [Thế Giới Di Động](https://www.thegioididong.com/dtdd-pho-thong) were the **Mobell M239 4G** and the **Masstel IZI 10 4G**, at {{vnd:430000}} each.",
     "According to [FPT Shop](https://fptshop.com.vn/dien-thoai), as of 12 December 2026, the cheapest smartphone on its phone page was the **TCL 60R 5G** 4GB/128GB, at {{vnd:2990000}}.",
-    "Since **15 September 2026**, a 2G-only phone cannot make calls, send texts or use mobile services in Vietnam. A 4G phone without VoLTE can still use data but may not be able to make or receive calls.",
+    "Operators stopped serving 2G-only phones on **16 October 2024**, and 2G was switched off nationwide on **15 September 2026**, according to the [Ha Tinh provincial government](https://hatinh.gov.vn/vi/bai-viet/tat-song-2g-tung-buoc-hoan-tat-qua-trinh-hien-dai-hoa-ha-tang-vien-thong). Viettel runs only 4G and 5G. VinaPhone and MobiFone still run 3G. A 4G phone without VoLTE can still use data but may not be able to make or receive calls.",
     "Phones imported from abroad, or not officially sold in Vietnam, are the most likely to lose calls. This includes a phone you bring from home. Test it with a Vietnamese SIM before relying on it.",
     "Switching on VoLTE is free, according to [Nhân Dân](https://nhandan.vn/bat-tinh-nang-volte-truoc-ngay-159-post988619.html) on 16 September 2026.",
-    "According to [FPT Shop](https://fptshop.com.vn/dien-thoai), as of 12 December 2026, its cheapest new iPhone was the **iPhone 17 256GB**, at {{vnd:28490000}}."
+    "According to [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-17e), as of 13 December 2026, its cheapest new iPhone was the **iPhone 17e 256GB**, at {{vnd:21999000}}. Apple listed the [iPhone Air](https://www.apple.com/vn/shop/buy-iphone/iphone-air) from {{vnd:34999000}}."
   ],
   "sections": [
     {
@@ -24,6 +24,10 @@
         },
         {
           "type": "p",
+          "text": "According to [Điện Máy Chợ Lớn](https://dienmaycholon.com/dien-thoai-di-dong/dien-thoai-mobell-m139-4g), as of 13 December 2026, the cheapest new phone we found was the **Mobell M139 4G**. Its online sale price was {{vnd:250000}}, down from {{vnd:490000}}. The listing showed the phone in stock and said it supports 4G VoLTE. This is a sale price, so check the page on the day you buy."
+        },
+        {
+          "type": "p",
           "text": "According to [Thế Giới Di Động](https://www.thegioididong.com/dtdd-pho-thong), as of 12 December 2026, its cheapest feature phones with 4G in the name were the **Mobell M239 4G** and the **Masstel IZI 10 4G**, at {{vnd:430000}} each. The same page listed the Masstel IZI 10 4G Type-C at {{vnd:430000}}."
         },
         {
@@ -32,7 +36,7 @@
         },
         {
           "type": "table",
-          "caption": "Cheapest new phones at Vietnamese chains, as shown on each chain's website on 12 December 2026",
+          "caption": "Cheapest new phones at Vietnamese chains, as shown on each chain's website on 12 December 2026 (Điện Máy Chợ Lớn: 13 December 2026)",
           "headers": [
             "Phone",
             "Type",
@@ -40,6 +44,12 @@
             "Shop"
           ],
           "rows": [
+            [
+              "Mobell M139 4G",
+              "4G feature phone (listing says 4G VoLTE)",
+              "{{vnd:250000}} online sale price, down from {{vnd:490000}}",
+              "[Điện Máy Chợ Lớn](https://dienmaycholon.com/dien-thoai-di-dong/dien-thoai-mobell-m139-4g)"
+            ],
             [
               "Mobell M239 4G",
               "4G feature phone",
@@ -87,8 +97,8 @@
         {
           "type": "callout",
           "tone": "warning",
-          "title": "The very cheapest handset may not say 4G",
-          "text": "On 12 December 2026, [Thế Giới Di Động](https://www.thegioididong.com/dtdd-pho-thong) also listed the Mobell M179 at {{vnd:410000}}, slightly below the 4G models. Its name does not include 4G, and the listing does not show which networks it supports. A phone that cannot connect to 4G will not make calls in Vietnam now. Pay the small extra for a model that is clearly 4G."
+          "title": "The cheapest handset on a shop's page may not say 4G",
+          "text": "On 12 December 2026, [Thế Giới Di Động](https://www.thegioididong.com/dtdd-pho-thong) also listed the Mobell M179 at {{vnd:410000}}, slightly below its 4G models. Its name does not include 4G, and the listing does not show which networks it supports. A phone that cannot connect to 4G will not make calls on Viettel, which no longer runs 3G. Pay the small extra for a model that is clearly 4G."
         }
       ]
     },
@@ -168,7 +178,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Since 15 September 2026, you need three things to make calls in Vietnam: a phone with 4G or 5G, **VoLTE support**, and a 4G or 5G SIM. VoLTE (Voice over LTE) carries calls over the 4G network instead of dropping down to 2G. The [Ha Tinh provincial government](https://hatinh.gov.vn/vi/bai-viet/tat-song-2g-tung-buoc-hoan-tat-qua-trinh-hien-dai-hoa-ha-tang-vien-thong) reported the nationwide switch-off from that date, citing the Radio Frequency Agency under the Ministry of Science and Technology."
+          "text": "Since 15 September 2026, what a phone needs depends on the network. On **Viettel**, which runs only 4G and 5G, you need three things to make calls: a phone with 4G or 5G, **VoLTE support**, and a 4G or 5G SIM. **VinaPhone and MobiFone** still run 3G, and according to [Nhân Dân](https://nhandan.vn/bat-tinh-nang-volte-truoc-ngay-159-post988619.html), a phone that supports 3G or later can still be used on them. VoLTE (Voice over LTE) carries calls over the 4G network instead of dropping down to an older network. The [Ha Tinh provincial government](https://hatinh.gov.vn/vi/bai-viet/tat-song-2g-tung-buoc-hoan-tat-qua-trinh-hien-dai-hoa-ha-tang-vien-thong) reported the nationwide switch-off from that date, citing the Radio Frequency Agency under the Ministry of Science and Technology."
         },
         {
           "type": "h3",
@@ -176,7 +186,7 @@
         },
         {
           "type": "p",
-          "text": "A 2G-only phone, or a SIM that does not support 4G or 5G, can no longer make calls, send texts or use mobile services. This comes from the same [Ha Tinh government page](https://hatinh.gov.vn/vi/bai-viet/tat-song-2g-tung-buoc-hoan-tat-qua-trinh-hien-dai-hoa-ha-tang-vien-thong). According to [VietNamNet](https://vietnamnet.vn/en/vietnam-says-goodbye-to-2g-after-a-30-year-mobile-revolution-2555265.html), the only exception is service for the Truong Sa and Hoang Sa archipelagos and the DK offshore platforms."
+          "text": "A 2G-only phone stopped working in Vietnam well before the 2G switch-off. According to the [Ha Tinh government page](https://hatinh.gov.vn/vi/bai-viet/tat-song-2g-tung-buoc-hoan-tat-qua-trinh-hien-dai-hoa-ha-tang-vien-thong), operators stopped providing service to phones that support only GSM (2G) on **16 October 2024**. 2G itself then stayed on until 15 September 2026. Since that date, a 2G-only phone, or a SIM that does not support 4G or 5G, can no longer make calls, send texts or use mobile services. According to [VietNamNet](https://vietnamnet.vn/en/vietnam-says-goodbye-to-2g-after-a-30-year-mobile-revolution-2555265.html), the only exception is service for the Truong Sa and Hoang Sa archipelagos and the DK offshore platforms."
         },
         {
           "type": "h3",
@@ -184,7 +194,7 @@
         },
         {
           "type": "p",
-          "text": "Some 4G phones use 4G only for data and switch to 2G whenever you make a call. According to [Tuổi Trẻ News](https://news.tuoitre.vn/why-your-4g-smartphone-could-lose-call-service-as-vietnam-shuts-down-2g-103260901183630326.htm), a phone without VoLTE, or without VoLTE enabled, cannot make or receive calls now that 2G is gone. It can still go online over 4G."
+          "text": "Some 4G phones use 4G only for data and switch to an older network whenever you make a call. According to [Tuổi Trẻ News](https://news.tuoitre.vn/why-your-4g-smartphone-could-lose-call-service-as-vietnam-shuts-down-2g-103260901183630326.htm), a phone without VoLTE, or without VoLTE enabled, cannot make or receive calls now that 2G is gone. It can still go online over 4G."
         },
         {
           "type": "h3",
@@ -193,8 +203,8 @@
         {
           "type": "ul",
           "items": [
-            "**Viettel** runs only 4G and 5G, because it had already switched off 3G, according to [Nhân Dân](https://nhandan.vn/bat-tinh-nang-volte-truoc-ngay-159-post988619.html) on 16 September 2026.",
-            "**VinaPhone and MobiFone** switched off only 2G, so they still run 3G, 4G and 5G, according to the same report.",
+            "**Viettel** runs only 4G and 5G, because it had already switched off 3G, according to [Nhân Dân](https://nhandan.vn/bat-tinh-nang-volte-truoc-ngay-159-post988619.html) on 16 September 2026. Nhân Dân says feature phones without 4G cannot be used on Viettel. For calls on Viettel, a phone needs 4G and VoLTE.",
+            "**VinaPhone and MobiFone** switched off only 2G, so they still run 3G, 4G and 5G, according to the same report. Nhân Dân says only older phones that do not support 3G or later cannot be used on them. It does not say separately whether a 4G phone without VoLTE can fall back to 3G for calls, so make a test call.",
             "Nhân Dân says 3G is expected to stop from September 2028. Avoid a 3G-only phone, even on a network where it still works."
           ]
         },
@@ -261,11 +271,15 @@
       "blocks": [
         {
           "type": "p",
-          "text": "According to [FPT Shop](https://fptshop.com.vn/dien-thoai), as of 12 December 2026, its cheapest new iPhone was the **iPhone 17 256GB**, at {{vnd:28490000}}, down from {{vnd:28990000}}. A used iPhone from a shop that gives a warranty costs much less."
+          "text": "According to [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-17e), as of 13 December 2026, the cheapest new iPhone on Apple's own online store was the **iPhone 17e 256GB**, at {{vnd:21999000}}. Apple listed the [iPhone 16](https://www.apple.com/vn/shop/buy-iphone/iphone-16) 128GB at {{vnd:24999000}}, the [iPhone 17](https://www.apple.com/vn/shop/buy-iphone/iphone-17) from {{vnd:28999000}} and the [iPhone Air](https://www.apple.com/vn/shop/buy-iphone/iphone-air) from {{vnd:34999000}}. So the iPhone Air is not the cheapest iPhone, and neither is the iPhone 17."
+        },
+        {
+          "type": "p",
+          "text": "According to [FPT Shop](https://fptshop.com.vn/dien-thoai), as of 12 December 2026, the cheapest new iPhone on its phone page was the **iPhone 17 256GB**, at {{vnd:28490000}}, down from {{vnd:28990000}}. [Thế Giới Di Động](https://www.thegioididong.com/dtdd-iphone)'s iPhone page did not list the iPhone 17e or the iPhone Air on 13 December 2026. A used iPhone from a shop that gives a warranty costs much less."
         },
         {
           "type": "table",
-          "caption": "iPhone prices: new phones on FPT Shop and Thế Giới Di Động websites on 12 December 2026; used phones from warranty-backed used-phone shops' price lists in early November 2026, as reported by Kenh14",
+          "caption": "iPhone prices: Apple Vietnam's online store on 13 December 2026; new phones on FPT Shop and Thế Giới Di Động websites on 12 December 2026; used phones from warranty-backed used-phone shops' price lists in early November 2026, as reported by Kenh14",
           "headers": [
             "iPhone",
             "Condition",
@@ -274,10 +288,28 @@
           ],
           "rows": [
             [
+              "iPhone 17e 256GB",
+              "New",
+              "{{vnd:21999000}}",
+              "[Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-17e)"
+            ],
+            [
+              "iPhone 16 128GB",
+              "New",
+              "{{vnd:24999000}}",
+              "[Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-16)"
+            ],
+            [
               "iPhone 17 256GB",
               "New",
-              "{{vnd:28490000}} (FPT Shop), {{vnd:28990000}} (Thế Giới Di Động)",
-              "[FPT Shop](https://fptshop.com.vn/dien-thoai), [Thế Giới Di Động](https://www.thegioididong.com/dtdd-iphone)"
+              "{{vnd:28999000}} (Apple), {{vnd:28490000}} (FPT Shop), {{vnd:28990000}} (Thế Giới Di Động)",
+              "[Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-17), [FPT Shop](https://fptshop.com.vn/dien-thoai), [Thế Giới Di Động](https://www.thegioididong.com/dtdd-iphone)"
+            ],
+            [
+              "iPhone Air 256GB",
+              "New",
+              "{{vnd:34999000}}",
+              "[Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-air)"
             ],
             [
               "iPhone 17 Pro 256GB",
@@ -313,7 +345,7 @@
         },
         {
           "type": "p",
-          "text": "The used prices come from warranty-backed used-phone shops, and the price depends on condition. A private seller may charge less, but you get no warranty and have to check the phone yourself. To compare Vietnamese iPhone prices with prices abroad, see [is it cheaper to buy an iPhone in Vietnam?](/guides/is-it-cheaper-to-buy-iphone-in-vietnam)."
+          "text": "The used prices come from warranty-backed used-phone shops, and the price depends on condition. A private seller may charge less, but you get no warranty and have to check the phone yourself. To compare Vietnamese iPhone prices with prices abroad, see [is it cheaper to buy an iPhone in Vietnam?](/guides/iphone-price-in-vietnam-vs-abroad)."
         }
       ]
     },
@@ -385,11 +417,11 @@
   "faqs": [
     {
       "q": "What is the cheapest phone in Vietnam?",
-      "a": "The cheapest new phones at Vietnam's big chains are basic 4G feature phones. On 12 December 2026, Thế Giới Di Động listed the Mobell M239 4G and the Masstel IZI 10 4G as its cheapest phones with 4G in the name. The cheapest new smartphone on FPT Shop's phone page that day was the TCL 60R 5G. Prices for each are in the tables above. None of the feature-phone listings mentioned VoLTE."
+      "a": "The cheapest new phone we found in Vietnam was the Mobell M139 4G, a basic 4G feature phone, at Điện Máy Chợ Lớn's online sale price on 13 December 2026. Its listing says it supports 4G VoLTE. On 12 December 2026, Thế Giới Di Động's cheapest phones with 4G in the name were the Mobell M239 4G and the Masstel IZI 10 4G. The cheapest new smartphone on FPT Shop's phone page was the TCL 60R 5G. Prices are in the tables above."
     },
     {
       "q": "Will my old phone still work in Vietnam after the 2G shutdown?",
-      "a": "A 2G-only phone can no longer make calls, send texts or use mobile services in Vietnam. Operators switched 2G off nationwide on 15 September 2026, according to the Radio Frequency Agency, as reported by the Ha Tinh provincial government. A 4G phone still works for mobile data. It can make and receive calls only if it supports VoLTE and has VoLTE switched on."
+      "a": "A 2G-only phone no longer works in Vietnam. Operators stopped serving 2G-only phones on 16 October 2024 and switched 2G off nationwide on 15 September 2026, according to the Ha Tinh provincial government. On Viettel, which runs only 4G and 5G, a phone makes calls only if it supports VoLTE and has VoLTE switched on. Nhân Dân says phones with 3G or later can still be used on VinaPhone and MobiFone, which still run 3G."
     },
     {
       "q": "I'm moving to Saigon with a phone I bought in the UK. Will it make calls on a Vietnamese SIM?",
@@ -413,7 +445,7 @@
     },
     {
       "q": "What is the cheapest iPhone in Vietnam right now?",
-      "a": "On 12 December 2026, the cheapest new iPhone on FPT Shop's phone page was the iPhone 17 256GB. Thế Giới Di Động listed the same model at a slightly higher price that day. A used iPhone 15 128GB is much cheaper. Kenh14 reported that, in early November 2026, warranty-backed used-phone shops priced it at less than half the new iPhone 17. The iPhone table above has the figures."
+      "a": "The cheapest new iPhone in Vietnam on Apple's own online store on 13 December 2026 was the iPhone 17e 256GB. Apple listed the iPhone 16, the iPhone 17 and the iPhone Air at higher prices, with the iPhone Air the dearest of the four. FPT Shop's cheapest iPhone on 12 December 2026 was the iPhone 17 256GB. A used iPhone 15 128GB from a warranty-backed shop is much cheaper, according to Kenh14 in early November 2026. The iPhone table above has the figures."
     }
   ],
   "sources": [
@@ -421,6 +453,26 @@
       "title": "Tắt sóng 2G - từng bước hoàn tất quá trình hiện đại hóa hạ tầng viễn thông",
       "publisher": "UBND tỉnh Hà Tĩnh",
       "url": "https://hatinh.gov.vn/vi/bai-viet/tat-song-2g-tung-buoc-hoan-tat-qua-trinh-hien-dai-hoa-ha-tang-vien-thong"
+    },
+    {
+      "title": "Mua iPhone 17e",
+      "publisher": "Apple (Việt Nam)",
+      "url": "https://www.apple.com/vn/shop/buy-iphone/iphone-17e"
+    },
+    {
+      "title": "Mua iPhone 16",
+      "publisher": "Apple (Việt Nam)",
+      "url": "https://www.apple.com/vn/shop/buy-iphone/iphone-16"
+    },
+    {
+      "title": "Mua iPhone 17",
+      "publisher": "Apple (Việt Nam)",
+      "url": "https://www.apple.com/vn/shop/buy-iphone/iphone-17"
+    },
+    {
+      "title": "Mua iPhone Air",
+      "publisher": "Apple (Việt Nam)",
+      "url": "https://www.apple.com/vn/shop/buy-iphone/iphone-air"
     },
     {
       "title": "Bật tính năng VoLTE trước ngày 15/9",
@@ -436,6 +488,11 @@
       "title": "Vietnam says goodbye to 2G after a 30-year mobile revolution",
       "publisher": "VietNamNet",
       "url": "https://vietnamnet.vn/en/vietnam-says-goodbye-to-2g-after-a-30-year-mobile-revolution-2555265.html"
+    },
+    {
+      "title": "Điện thoại Mobell M139 4G",
+      "publisher": "Điện Máy Chợ Lớn",
+      "url": "https://dienmaycholon.com/dien-thoai-di-dong/dien-thoai-mobell-m139-4g"
     },
     {
       "title": "Điện thoại di động",
@@ -468,5 +525,5 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-12"
+  "lastChecked": "2026-12-13"
 }

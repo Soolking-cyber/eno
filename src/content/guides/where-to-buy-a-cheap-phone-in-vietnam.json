@@ -6,7 +6,7 @@
   "eyebrow": "Living in Vietnam",
   "intro": "The cheapest phones in Vietnam are 4G feature phones and budget Android smartphones from the national chains, but since 2G was switched off on 15 September 2026, check that any phone you buy can make calls over VoLTE. Budget Android phones are good value. A new iPhone is not cheap. Used phones cost less, either from a chain's trade-in section, which comes with a short warranty, or from private sellers, who give none, so test the phone before you pay.",
   "keyPoints": [
-    "On 12 December 2026 the cheapest new phone we found was the Mobell M139 4G at {{vnd:250000}} ([Điện Máy Chợ Lớn](https://dienmaycholon.com/dien-thoai-di-dong/dien-thoai-mobell-m139-4g)). The cheapest new smartphone was the TCL 60R 5G at {{vnd:2990000}} ([FPT Shop](https://fptshop.com.vn/dien-thoai/tcl-60r)).",
+    "According to [Điện Máy Chợ Lớn](https://dienmaycholon.com/dien-thoai-di-dong/dien-thoai-mobell-m139-4g), on 13 December 2026 the cheapest new phone we found was the Mobell M139 4G at {{vnd:250000}} (list price {{vnd:490000}}). On 12 December 2026 the cheapest new smartphone was the TCL 60R 5G at {{vnd:2990000}} ([FPT Shop](https://fptshop.com.vn/dien-thoai/tcl-60r)).",
     "Vietnam switched off 2G nationwide on 15 September 2026. A phone without VoLTE may still get online but **lose calls**, depending on the network and whether the phone can use 3G.",
     "Viettel now runs only 4G and 5G. VinaPhone and MobiFone still run 3G, which is expected to stop from September 2028 ([Nhân Dân](https://nhandan.vn/bat-tinh-nang-volte-truoc-ngay-159-post988619.html)).",
     "A new iPhone is not cheap: [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-17) sells the iPhone 17 256GB for {{vnd:28999000}} (checked 12 December 2026).",
@@ -33,7 +33,7 @@
           "rows": [
             [
               "4G feature phone (calls and texts)",
-              "{{vnd:250000}} to {{vnd:430000}} for the cheapest",
+              "From {{vnd:250000}} (Mobell M139 4G at Điện Máy Chợ Lớn, checked 13 December 2026)",
               "Mobell M139 4G, Mobell M239 4G, Masstel IZI 10 4G",
               "[Điện Máy Chợ Lớn](https://dienmaycholon.com/dien-thoai-di-dong/dien-thoai-mobell-m139-4g), [Thế Giới Di Động](https://www.thegioididong.com/dtdd-pho-thong)"
             ],
@@ -69,11 +69,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "According to the chains' websites on 12 December 2026, the cheapest new phones are 4G feature phones from Mobell and Masstel. The cheapest smartphones are the TCL 60R 5G and the POCO C81 Pro. For more on the very lowest end, see [the cheapest phone in Vietnam](/guides/cheapest-phone-in-vietnam) and [cheap phones in Vietnam](/guides/cheap-phones-in-vietnam)."
+          "text": "According to the chains' websites on 12 December 2026, the cheapest new phones are 4G feature phones from Mobell and Masstel. The cheapest smartphones are the TCL 60R 5G and the POCO C81 Pro. For more on the very lowest end, see [the cheapest phone in Vietnam](/guides/cheapest-phones-in-vietnam-after-2g)."
         },
         {
           "type": "table",
-          "caption": "Cheapest new phones at the big chains, prices checked on 12 December 2026",
+          "caption": "Cheapest new phones at the big chains, prices checked on 12 December 2026 (Mobell M139 4G rechecked on 13 December 2026)",
           "headers": [
             "Model",
             "Type",
@@ -84,7 +84,7 @@
             [
               "Mobell M139 4G",
               "4G feature phone",
-              "{{vnd:250000}} (list {{vnd:490000}})",
+              "{{vnd:250000}} (list {{vnd:490000}}), checked 13 December 2026",
               "[Điện Máy Chợ Lớn](https://dienmaycholon.com/dien-thoai-di-dong/dien-thoai-mobell-m139-4g)"
             ],
             [
@@ -278,7 +278,7 @@
         },
         {
           "type": "p",
-          "text": "For the {{vnd:31990000}} price of one iPhone 17 Pro 256GB, you could buy 10 TCL 60R 5G phones at FPT Shop and have {{vnd:2090000}} left over. To compare Vietnamese iPhone prices with prices abroad, see [is it cheaper to buy an iPhone in Vietnam](/guides/is-it-cheaper-to-buy-iphone-in-vietnam)."
+          "text": "For the {{vnd:31990000}} price of one iPhone 17 Pro 256GB, you could buy 10 TCL 60R 5G phones at FPT Shop and have {{vnd:2090000}} left over. To compare Vietnamese iPhone prices with prices abroad, see [is it cheaper to buy an iPhone in Vietnam](/guides/iphone-price-in-vietnam-vs-abroad)."
         },
         {
           "type": "table",
@@ -328,7 +328,7 @@
           "type": "ul",
           "items": [
             "Choosing a network, SIM or eSIM: see the [SIM and eSIM guide](/esim-vietnam-guide).",
-            "Where to buy an iPhone and which shops to use: see [iPhone in Vietnam: where to buy](/guides/buy-iphone-in-vietnam).",
+            "Where to buy an iPhone and which shops to use: see iPhone in Vietnam: where to buy.",
             "Selling your own phone before you leave: see [selling up before you leave Vietnam](/selling-up-before-you-leave-vietnam)."
           ]
         }
@@ -342,7 +342,7 @@
     },
     {
       "q": "What is the cheapest phone in Vietnam?",
-      "a": "The cheapest new phone found on 12 December 2026 was the Mobell M139 4G feature phone at Điện Máy Chợ Lớn, on promotion. The cheapest new smartphone was the TCL 60R 5G 4GB/128GB at FPT Shop, followed by the POCO C81 Pro and the Samsung Galaxy A07. Prices change with promotions, so see the price tables above and check the shop's page on the day you buy."
+      "a": "The cheapest new phone found on 13 December 2026 was the Mobell M139 4G feature phone at Điện Máy Chợ Lớn, on promotion. On 12 December 2026 the cheapest new smartphone was the TCL 60R 5G 4GB/128GB at FPT Shop, followed by the POCO C81 Pro and the Samsung Galaxy A07. Prices change with promotions, so see the price tables above and check the shop's page on the day you buy."
     },
     {
       "q": "How do I check if my phone has VoLTE?",
@@ -444,5 +444,5 @@
   "related": [
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-12"
+  "lastChecked": "2026-12-13"
 }
