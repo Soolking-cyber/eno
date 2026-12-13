@@ -8,7 +8,7 @@
   "keyPoints": [
     "According to [The Mac Index](https://themacindex.com/vn/products/iphone-17), as read on 12 December 2026, Vietnam ranks **34th of 36 countries** for the iPhone 17 256GB and 34th of 39 for the iPhone 18 Pro 256GB. Japan is the cheapest for the iPhone 17.",
     "According to [The Mac Index](https://themacindex.com/vn/products/iphone-18-pro), as read on 12 December 2026, the US price of an iPhone 18 Pro 256GB is about 13% below Vietnam's, even with about 8% sales tax added.",
-    "According to [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-17), as of 12 December 2026, an iPhone 17 256GB costs {{vnd:28999000}} and an iPhone 18 Pro 256GB costs {{vnd:38999000}}, with all taxes included.",
+    "According to [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-17), as of 13 December 2026, an iPhone 17 256GB costs {{vnd:28999000}}, with all taxes included. On 12 December 2026, [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-18-pro) listed the iPhone 18 Pro 256GB at {{vnd:38999000}}.",
     "According to [Thế Giới Di Động](https://www.thegioididong.com/dtdd/iphone-air), the iPhone Air 256GB cost {{vnd:22990000}} in Ho Chi Minh City on 11 December 2026. That is about a third below Apple's price. The chains take far less off the iPhone 17 and iPhone 18 Pro.",
     "**VN/A** is the model code for iPhones sold for the Vietnamese market. These phones are repaired under warranty at Apple-authorised service centres in Vietnam. Apple may limit warranty service on an imported phone to the country where it was first sold.",
     "Foreign passport holders, overseas Vietnamese included, get back **85% of the VAT** they paid. The shop must issue a VAT refund invoice of at least {{vnd:2000000}}, dated no more than 60 days before you leave Vietnam."
@@ -102,7 +102,7 @@
         },
         {
           "type": "p",
-          "text": "At launch, Vietnam was the sixth most expensive of seven markets. [GenK compared the iPhone 18 Pro Max 256GB on 14 September 2026](https://genk.vn/gia-iphone-18-pro-max-tai-viet-nam-dat-hay-re-so-voi-cac-thi-truong-khac-165260914074642048.chn), using prices from Apple's online stores converted at Vietcombank's rate on 11 September 2026. The US, Japan, Thailand, Hong Kong and Malaysia were all cheaper. Singapore was dearer by about {{vnd:230000}}, but Singapore's price includes GST, which eligible visitors can claim back."
+          "text": "At launch, Vietnam ranked sixth of seven markets counting from the cheapest, which made it the second most expensive. [GenK compared the iPhone 18 Pro Max 256GB on 14 September 2026](https://genk.vn/gia-iphone-18-pro-max-tai-viet-nam-dat-hay-re-so-voi-cac-thi-truong-khac-165260914074642048.chn), using prices from Apple's online stores converted at Vietcombank's rate on 11 September 2026. The US, Japan, Thailand, Hong Kong and Malaysia were all cheaper. Singapore was dearer by about {{vnd:230000}}, but Singapore's price includes GST, which eligible visitors can claim back."
         },
         {
           "type": "table",
@@ -166,11 +166,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Apple Vietnam charges one national price that includes all taxes, and delivery is free on all orders. The table shows prices on Apple's Vietnamese online store, apple.com/vn, as read on 12 December 2026."
+          "text": "Apple Vietnam charges one national price that includes all taxes, and delivery is free on all orders. The table shows prices on Apple's Vietnamese online store. According to [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-17), as of 13 December 2026, the iPhone 17 costs {{vnd:28999000}} for 256GB and {{vnd:35499000}} for 512GB. According to [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-air), as of 13 December 2026, the iPhone Air costs {{vnd:34999000}} for 256GB, {{vnd:41499000}} for 512GB and {{vnd:54499000}} for 1TB. The iPhone 18 Pro and iPhone 18 Pro Max prices were read on [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-18-pro) on 12 December 2026."
         },
         {
           "type": "table",
-          "caption": "Apple Store online Vietnam prices, all taxes included, read on apple.com/vn on 12 December 2026",
+          "caption": "Apple Store online Vietnam prices, all taxes included: iPhone 17 and iPhone Air read on apple.com/vn on 13 December 2026, iPhone 18 Pro and iPhone 18 Pro Max on 12 December 2026",
           "headers": [
             "Model",
             "256GB",
@@ -572,5 +572,5 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-12"
+  "lastChecked": "2026-12-13"
 }

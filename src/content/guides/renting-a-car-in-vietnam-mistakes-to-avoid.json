@@ -1,0 +1,460 @@
+{
+  "slug": "renting-a-car-in-vietnam-mistakes-to-avoid",
+  "title": "Renting a car in Vietnam: mistakes to avoid (2026)",
+  "description": "What licence the 2024 traffic law accepts, the fine for driving without one, what insurance covers, child-seat rules and hidden costs, plus day rates compared.",
+  "h1": "Renting a car in Vietnam: the mistakes that cost renters money, and how to avoid them",
+  "eyebrow": "Cars and drivers",
+  "intro": "Yes, you can rent a car in Vietnam. Under the 2024 Road Traffic Order and Safety Law, you may drive it only with a Vietnamese licence, or with a 1968-convention international permit carried together with your national licence. The most expensive mistake is driving without one of those, because the fine is large and your insurance claim may fail. Other common mistakes are not checking the car's papers, misunderstanding the insurance, and booking a private driver who is not allowed to carry paying passengers.",
+  "keyPoints": [
+    "Under [Law 36/2024/QH15, Article 57](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57), an international permit only counts if it was issued under the **1968 Vienna Convention**, and you must carry it with your national licence.",
+    "Driving a car with no valid licence carries a fine of {{vnd:18000000-20000000}} (Decree 168/2024, Article 18(9)(b)), according to [Lawyers of Vietnam](https://lsvn.vn/hai-phong-phat-77-trieu-dong-chu-doanh-nghiep-giao-xe-o-to-cho-con-trai-khong-co-bang-lai-a182876.html), as of November 2026.",
+    "The car's compulsory insurance covers harm to other people, up to {{vnd:150000000}} per person per accident, according to [CafeF](https://cafef.vn/tat-ca-nguoi-dan-dang-di-o-to-chu-y-muc-boi-thuong-bao-hiem-bat-buoc-moi-nhat-188260804181817615.chn), as of August 2026. Damage to the rental car itself needs separate cover, so ask about it.",
+    "Since 15 August 2026, a child under 10 and shorter than 1.35 m may not sit in the driver's row, according to the [Ha Tinh provincial government](https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-sua-nghi-dinh-168-cho-tre-em-khong-co-ghe-an-toan-bi-phat-canh-cao-tu-15-8).",
+    "Self-drive cars listed on eno.vn in Ho Chi Minh City had a median rate of {{vnd:1000000}} a day as read on 12 December 2026 ([eno.vn](/car-rental-ho-chi-minh-city)). A full day with a driver costs from {{vnd:1200000}}, according to [Vietnam Tourism](https://www.vietnamtourism.com/en/hiring-a-car-with-driver-in-vietnam-prices-agencies-and-pitfalls-to-avoid)."
+  ],
+  "sections": [
+    {
+      "id": "can-you-rent-a-car-in-vietnam",
+      "title": "Can you rent a car in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes. Renting the car is easy. Driving it legally is the hard part. [Article 57 of the Road Traffic Order and Safety Law (Law 36/2024/QH15)](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57) sets out which licences are valid in Vietnam. They include a licence issued by Vietnam, and an **international driving permit carried together with the national licence** for the same class of vehicle."
+        },
+        {
+          "type": "p",
+          "text": "An international driving permit (IDP) is a booklet in a standard format. It is issued by the authority in the country that issued your licence. The law accepts only an IDP issued by a country that is a member of the **1968 Vienna Convention on Road Traffic**. That permit lasts at most 3 years and cannot outlast your national licence (Article 57(8)). Vietnam joined the 1968 Convention in 2015, according to [Vietnam Law Magazine](https://vietnamlawmagazine.vn/how-can-foreigners-obtain-international-driving-permits-in-vietnam-75857.html)."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Check which convention your permit was issued under",
+          "text": "Some countries issue international permits under an older convention. Vietnam's law names only the 1968 Vienna Convention. Before you pay for a permit, ask the body that issues it which convention it uses. A permit from the wrong convention, or a permit without your national licence beside it, leaves you driving without a valid licence. Our [international driving permit guide](/guides/international-driving-permit-vietnam) explains this in more detail."
+        },
+        {
+          "type": "h3",
+          "text": "What if I live and work in Vietnam?"
+        },
+        {
+          "type": "p",
+          "text": "Foreigners who live, work or study in Vietnam can apply to convert a valid foreign licence into a Vietnamese one, under Circular 108/2026/TT-BCA, according to [LuatVietnam](https://luatvietnam.vn/giao-thong/doi-bang-lai-xe-nuoc-ngoai-sang-viet-nam-863-100426-article.html), as of November 2026. An international permit cannot be converted. A permit issued *in* Vietnam does not let you drive *in* Vietnam either. Ask the traffic police or your ward's police which documents they want. Riding a scooter is a separate question, covered in our [motorbike licence guide](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)."
+        }
+      ]
+    },
+    {
+      "id": "biggest-mistakes-renting-a-car-in-vietnam",
+      "title": "What are the biggest mistakes when renting a car in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The biggest mistake is driving without a licence that is valid in Vietnam. After that come not checking the car's papers, assuming the insurance covers the rental car, and agreeing costs only by word of mouth. The table lists each mistake, what it leads to and what to do instead."
+        },
+        {
+          "type": "table",
+          "caption": "Common car rental mistakes in Vietnam and how to avoid them (sources linked in each row, checked 12 December 2026)",
+          "headers": [
+            "Mistake",
+            "What it leads to",
+            "Do this instead"
+          ],
+          "rows": [
+            [
+              "Driving on a home licence alone, or with a permit from the wrong convention",
+              "A fine of {{vnd:18000000-20000000}} for driving with no valid licence ([Lawyers of Vietnam](https://lsvn.vn/hai-phong-phat-77-trieu-dong-chu-doanh-nghiep-giao-xe-o-to-cho-con-trai-khong-co-bang-lai-a182876.html), November 2026)",
+              "Carry a 1968-convention permit with your national licence, or a Vietnamese licence ([Law 36/2024, Art. 57](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57))"
+            ],
+            [
+              "Letting a friend without a valid licence drive",
+              "The driver is fined, and the owner can be fined too. A company owner was fined {{vnd:56000000-60000000}} in one November 2026 case ([Lawyers of Vietnam](https://lsvn.vn/hai-phong-phat-77-trieu-dong-chu-doanh-nghiep-giao-xe-o-to-cho-con-trai-khong-co-bang-lai-a182876.html))",
+              "Only people with a valid licence drive, and the rental company should know each of them"
+            ],
+            [
+              "Driving off without the car's papers",
+              "You must carry the registration, the inspection certificate and the compulsory insurance certificate ([Law 36/2024, Art. 56](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56))",
+              "Check all three are in the car and still valid before you sign"
+            ],
+            [
+              "Assuming the insurance covers the rental car",
+              "Compulsory insurance pays other people, within limits ([CafeF](https://cafef.vn/tat-ca-nguoi-dan-dang-di-o-to-chu-y-muc-boi-thuong-bao-hiem-bat-buoc-moi-nhat-188260804181817615.chn), August 2026)",
+              "Ask in writing what covers damage to the car, and how much you pay towards a claim"
+            ],
+            [
+              "Not recording the car's condition",
+              "Disputes over scratches, fuel and kilometres when you return the car",
+              "Photograph the car, the odometer and the fuel gauge with the owner present"
+            ],
+            [
+              "Booking a private car with driver",
+              "The driver can be fined {{vnd:12000000-14000000}} for carrying paying passengers in a car not registered for transport ([Ha Tinh government](https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-sua-nghi-dinh-168-cho-tre-em-khong-co-ghe-an-toan-bi-phat-canh-cao-tu-15-8), from 15 August 2026)",
+              "Book through a transport company or a ride-hailing app"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "driving-without-a-valid-licence",
+      "title": "What happens if you drive a rental car without a valid licence?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You are fined, and the car can be impounded. Under Decree 168/2024/ND-CP, Article 18(9)(b), driving a car with no licence, or with a licence that is not valid, carries a fine of {{vnd:18000000-20000000}}, according to [Lawyers of Vietnam](https://lsvn.vn/hai-phong-phat-77-trieu-dong-chu-doanh-nghiep-giao-xe-o-to-cho-con-trai-khong-co-bang-lai-a182876.html), as of November 2026."
+        },
+        {
+          "type": "p",
+          "text": "That article reports a case from Hai Phong on 15 November 2026. Police fined the driver under Article 18. They separately fined the company that owned the car {{vnd:56000000-60000000}} for handing it to someone without a licence (Decree 168/2024, Article 32(14)(i)). The two fines came to {{vnd:77000000}}, and the car was impounded. Rental companies know this risk, which is one reason a careful company asks to see your licence."
+        },
+        {
+          "type": "p",
+          "text": "Decree 238/2026/ND-CP amended Decree 168 from 15 August 2026. The government summary does not list a change to the fine for driving without a licence, according to the [Ha Tinh provincial government](https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-sua-nghi-dinh-168-cho-tre-em-khong-co-ghe-an-toan-bi-phat-canh-cao-tu-15-8). The traffic police have the final word on any fine."
+        }
+      ]
+    },
+    {
+      "id": "is-a-rental-car-insured",
+      "title": "Is a rental car in Vietnam insured?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Every car must have **compulsory civil liability insurance**. That insurance pays for harm you cause to other people and their property. It does not pay for damage to the rental car. The driver must carry the insurance certificate in the car, under [Article 56 of Law 36/2024](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56)."
+        },
+        {
+          "type": "p",
+          "text": "The limits are set by Decree 67/2023/ND-CP. They are {{vnd:150000000}} per person per accident for injury or death, and {{vnd:100000000}} per accident for property damage, according to [CafeF](https://cafef.vn/tat-ca-nguoi-dan-dang-di-o-to-chu-y-muc-boi-thuong-bao-hiem-bat-buoc-moi-nhat-188260804181817615.chn), as of August 2026. A serious accident can cost more than that."
+        },
+        {
+          "type": "h3",
+          "text": "Who pays if the rental car is damaged?"
+        },
+        {
+          "type": "p",
+          "text": "That depends on your contract. Before you pay the deposit, ask the company three questions. Does the car have its own damage cover? How much do you pay towards a claim? What happens to your deposit while a claim is open? Get the answers in the contract or in a chat message, not by phone. The eno.vn [self-drive listings page](/car-rental-ho-chi-minh-city) says that deposits, delivery fees, mileage limits and insurance vary by provider."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "text": "If you drive without a valid licence, an insurer may refuse to pay a claim. Ask the insurer named on the certificate how it treats a driver whose licence is not valid in Vietnam."
+        }
+      ]
+    },
+    {
+      "id": "checks-before-you-drive-off",
+      "title": "What should you check before you drive the rental car away?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check the car's papers, its condition and the contract terms before you sign. Do these checks at handover, with the owner standing next to you."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Show your licence and ask what the company accepts",
+              "text": "Ask which licences and permits the company accepts before you pay anything. The [eno.vn listings page](/car-rental-ho-chi-minh-city) tells renters to ask this too."
+            },
+            {
+              "title": "Check the three papers in the car",
+              "text": "These are the vehicle registration, a valid safety and environmental inspection certificate, and the compulsory insurance certificate. [Article 56](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56) requires the driver to carry all three."
+            },
+            {
+              "title": "Photograph the car",
+              "text": "Walk around the car and photograph every panel, the wheels, the mirrors and the windscreen. Photograph the odometer and the fuel gauge too. Send the photos to the owner in a chat message, so they carry a date."
+            },
+            {
+              "title": "Agree the limits and extras in writing",
+              "text": "Write down the kilometre limit and the charge per extra kilometre, the fuel rule, the delivery fee, the return time and the late fee."
+            },
+            {
+              "title": "Get a receipt for the deposit",
+              "text": "Write down how much you paid, in what form, and when you will get it back. Our [rental deposit guide](/rental-deposit-vietnam) is about flats, but its advice on receipts also works for car deposits."
+            },
+            {
+              "title": "Fit a child seat if children are travelling",
+              "text": "Since 15 August 2026, children under 10 who are shorter than 1.35 m need a suitable safety device, and may not sit in the driver's row ([Ha Tinh government](https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-sua-nghi-dinh-168-cho-tre-em-khong-co-ghe-an-toan-bi-phat-canh-cao-tu-15-8)). Ask the company for a seat when you book."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "road-rules-that-catch-renters-out",
+      "title": "Which Vietnamese road rules catch car renters out?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Three rules catch renters out most often: drink-driving, children in the front, and paying a private driver. Under Decree 168/2024, even a small amount of alcohol is fined."
+        },
+        {
+          "type": "table",
+          "caption": "Drink-driving fines for car drivers under Decree 168/2024, Article 6, according to LuatVietnam (read 12 December 2026)",
+          "headers": [
+            "Alcohol level",
+            "Fine",
+            "Licence penalty"
+          ],
+          "rows": [
+            [
+              "Up to 50 mg per 100 ml of blood, or 0.25 mg per litre of breath",
+              "{{vnd:6000000-8000000}}",
+              "4 points deducted"
+            ],
+            [
+              "Over 50 to 80 mg per 100 ml of blood, or 0.25 to 0.4 mg per litre of breath",
+              "{{vnd:18000000-20000000}}",
+              "10 points deducted"
+            ],
+            [
+              "Over 80 mg per 100 ml of blood, or over 0.4 mg per litre of breath",
+              "{{vnd:30000000-40000000}}",
+              "Licence withdrawn for 22 to 24 months"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "These figures come from [LuatVietnam](https://luatvietnam.vn/giao-thong/muc-phat-nong-do-con-2025-doi-voi-nguoi-lai-o-to-xe-may-moi-nhat-863-100533-article.html). The government summary of Decree 238/2026 does not list a change to them."
+        },
+        {
+          "type": "h3",
+          "text": "Can I pay someone with a private car to drive me?"
+        },
+        {
+          "type": "p",
+          "text": "Not legally, unless the car is registered for transport work. Since 15 August 2026, a driver of a car not registered for transport business who carries paying passengers can be fined {{vnd:12000000-14000000}}, according to [VnEconomy](https://vneconomy.vn/automotive/loat-quy-dinh-moi-ve-xu-phat-vi-pham-giao-thong-duong-bo-tu-158.htm). If you are offered a cheap \"car and driver\" by an individual, ask whether the car is registered for transport business. If it is not, book with a company or through an app."
+        }
+      ]
+    },
+    {
+      "id": "car-rental-in-ho-chi-minh-city-saigon",
+      "title": "Car rental in Ho Chi Minh City (Saigon): where to rent and what it costs",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In Ho Chi Minh City, most people rent from local shops and owners, through an app, or hire a car with a driver. Self-drive cars listed on eno.vn had a median rate of {{vnd:1000000}} a day, as read on 12 December 2026. The table gives each option the same facts."
+        },
+        {
+          "type": "table",
+          "caption": "Ways to rent a car in Vietnam compared (prices as read on the date in each row; sources linked)",
+          "headers": [
+            "Option",
+            "Price",
+            "Best for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "Local shops and owners on eno.vn (eno.vn's own listings)",
+              "Median {{vnd:1000000}} a day, middle half {{vnd:900000-1200000}}. 4–5 seats: median {{vnd:900000}}. 7 seats: median {{vnd:1000000}}. Listed day rates on [eno.vn](/car-rental-ho-chi-minh-city), 12 December 2026",
+              "Self-drive in Ho Chi Minh City. You message the shop or owner in the eno app to agree price, deposit and paperwork",
+              "Ho Chi Minh City and self-drive only. Deposit, delivery, mileage limits and insurance are not shown and vary by provider. Cars are mostly in District 12, Binh Chanh, Binh Tan and Go Vap"
+            ],
+            [
+              "Mioto (app)",
+              "Set per car in the app. Not checked for this guide",
+              "Self-drive, or a car with a driver, with 4 to 7 seats ([Mioto](https://www.mioto.vn))",
+              "Its home page does not state deposit, insurance or which licences foreigners need, so ask before you book"
+            ],
+            [
+              "Discover Cars (international booking site)",
+              "€36 to €92 a day from its one listed supplier, Diep Car Rental ([Discover Cars](https://www.discovercars.com/viet-nam), 12 December 2026)",
+              "Booking from abroad, with pick-up in Hanoi or at Noi Bai airport",
+              "Its Vietnam page lists Hanoi only. It does not show deposit amounts or licence rules"
+            ],
+            [
+              "Car with driver from a transport operator",
+              "Sedan for a full day {{vnd:1200000-1500000}}, 7-seat SUV {{vnd:1800000-2200000}} ([Vietnam Tourism](https://www.vietnamtourism.com/en/hiring-a-car-with-driver-in-vietnam-prices-agencies-and-pitfalls-to-avoid), October 2026)",
+              "No licence valid in Vietnam, day trips, families",
+              "Less freedom. You need to confirm tolls and the driver's overnight costs"
+            ],
+            [
+              "Ride-hailing apps such as Grab",
+              "Fare per trip, shown in the app before you book",
+              "Trips around the city and to the airport",
+              "Not a rental: no car of your own for a trip lasting several days"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Who should pick another option:** if you have no licence that is valid in Vietnam, skip self-drive and hire a driver. If you start in Hanoi, read [renting a car or motorbike in Hanoi](/guides/rent-car-motorbike-hanoi). For named Saigon companies, see our guides to [KarPlus](/guides/karplus-car-rental-ho-chi-minh-city), [Quê Hương](/guides/que-huong-car-rental-ho-chi-minh-city) and [VinFast rentals](/guides/vinfast-electric-scooter-and-car-rental-ho-chi-minh-city). Day rates for self-drive and with a driver are in [HCMC car rental: self-drive or with driver](/guides/car-rental-with-driver-ho-chi-minh-city)."
+        },
+        {
+          "type": "p",
+          "text": "Listings and shops still use the old district names. Since July 2025, official addresses use new ward names, so check the exact pick-up address on a map before you go."
+        }
+      ]
+    },
+    {
+      "id": "self-drive-or-car-with-driver",
+      "title": "Is it good to rent a car in Vietnam, or better to hire a driver?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For most short-stay visitors, a car with a driver is the safer choice. It removes the licence question, and the transport company carries responsibility on the road. Self-drive makes sense if you hold a 1968-convention permit or a Vietnamese licence and you are used to heavy traffic with many motorbikes."
+        },
+        {
+          "type": "p",
+          "text": "Quotes for a car with a driver still have catches. According to [Vietnam Tourism](https://www.vietnamtourism.com/en/hiring-a-car-with-driver-in-vietnam-prices-agencies-and-pitfalls-to-avoid), as of October 2026, a quote without tolls can add {{vnd:200000-500000}} on a long motorway route. On overnight trips, the driver's accommodation is either a fixed fee of {{vnd:300000-500000}} a night or paid separately by you. The same source puts Ho Chi Minh City to My Tho in the Mekong Delta at {{vnd:1500000-2000000}} by sedan."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Ask whether tolls, fuel and parking are included in the quote.",
+            "Ask whether the driver's overnight costs are included.",
+            "Ask whether there is an empty-return fee on one-way trips.",
+            "Ask for the car model in writing, so a different car does not turn up."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For getting around inside the city instead, see [getting around Ho Chi Minh City](/teach-in-vietnam/getting-around-ho-chi-minh-city)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Renting a motorbike or scooter: see [renting a motorbike in Vietnam](/guides/renting-a-motorbike-in-vietnam) and [motorbike rental in Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city).",
+            "Exactly which documents you need to convert a foreign licence. The rules sit in Circular 108/2026/TT-BCA, and the traffic police or your ward's police have the final word.",
+            "Buying a used car instead of renting: see the [vehicles category](/c/vehicles).",
+            "What to do after an accident: the insurer named on the car's certificate and the rental company decide how a claim is handled."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can you rent a car in Vietnam as a tourist?",
+      "a": "Yes, a tourist can rent a car in Vietnam. Under Article 57 of the 2024 Road Traffic Order and Safety Law, the tourist may drive it only with an international driving permit issued under the 1968 Vienna Convention, carried together with the national licence for the same class of vehicle. Without that pair of documents, a tourist should hire a car with a driver from a transport company."
+    },
+    {
+      "q": "Is my driving licence from home valid in Vietnam?",
+      "a": "A home driving licence on its own is not enough to drive in Vietnam. Vietnamese law accepts a foreign national licence only alongside an international driving permit from a country in the 1968 Vienna Convention, or through a treaty in which Vietnam recognises that country's licences. Foreigners who live in Vietnam can apply to convert a valid foreign licence into a Vietnamese one under Circular 108/2026/TT-BCA."
+    },
+    {
+      "q": "What is the fine for driving a car without a licence in Vietnam?",
+      "a": "Driving a car in Vietnam without a valid licence is fined under Decree 168/2024, Article 18(9)(b). Lawyers of Vietnam reported a case in November 2026 that used this rule. A licence that is not valid in Vietnam counts the same as having none. The car can also be impounded, and the owner can be fined separately. See the fines in the section on driving without a licence above."
+    },
+    {
+      "q": "Does car rental insurance in Vietnam cover damage to the rental car?",
+      "a": "No. The compulsory civil liability insurance on every car in Vietnam pays for harm caused to other people and their property, within limits set by Decree 67/2023/ND-CP. It does not pay to repair the rental car. A renter should ask the rental company, in writing, whether the car has its own damage cover and how much the renter pays towards a claim."
+    },
+    {
+      "q": "I'm planning a family road trip from Saigon to the Mekong Delta. Is it better to rent a car or hire a driver?",
+      "a": "For a family trip from Saigon to the Mekong Delta, hiring a car with a driver is usually simpler, unless an adult holds a Vietnamese licence or a 1968-convention international permit. Vietnam Tourism listed sedan prices for Ho Chi Minh City to My Tho in October 2026; see the costs above. Since 15 August 2026, children under 10 and shorter than 1.35 m need a suitable safety device in a private car, so ask for child seats when you book."
+    },
+    {
+      "q": "A man with his own car offered to drive us around Da Nang for the day. Is that legal in Vietnam?",
+      "a": "Usually not, if the car is not registered for transport business. From 15 August 2026, Decree 238/2026 lets police fine the driver of a non-business car who carries paying passengers. The passengers are not the ones fined, but the trip can be stopped, and the car may not be insured for paid work. Book a car with a driver through a transport company or a ride-hailing app instead."
+    },
+    {
+      "q": "What should I check before renting a self-drive car in Ho Chi Minh City?",
+      "a": "Before renting a self-drive car in Ho Chi Minh City, check that the car carries its registration, a valid inspection certificate and the compulsory insurance certificate, as Article 56 of Law 36/2024 requires. Photograph the car, the odometer and the fuel gauge. Agree the kilometre limit, the delivery fee and the deposit terms in writing. Ask the shop which driving licences it accepts."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Điều 57 Luật trật tự, an toàn giao thông đường bộ 2024 (Law 36/2024/QH15, Article 57)",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
+    {
+      "title": "Điều 56 Luật trật tự, an toàn giao thông đường bộ 2024 (Law 36/2024/QH15, Article 56)",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56"
+    },
+    {
+      "title": "Chính thức sửa Nghị định 168: Chở trẻ em không có ghế an toàn bị phạt 'cảnh cáo' từ 15-8",
+      "publisher": "Ha Tinh Provincial People's Committee",
+      "url": "https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-sua-nghi-dinh-168-cho-tre-em-khong-co-ghe-an-toan-bi-phat-canh-cao-tu-15-8"
+    },
+    {
+      "title": "Hải Phòng: Phạt 77 triệu đồng chủ doanh nghiệp giao xe ô tô cho con trai không có bằng lái",
+      "publisher": "Lawyers of Vietnam (Luật sư Việt Nam)",
+      "url": "https://lsvn.vn/hai-phong-phat-77-trieu-dong-chu-doanh-nghiep-giao-xe-o-to-cho-con-trai-khong-co-bang-lai-a182876.html"
+    },
+    {
+      "title": "Self-drive car rental in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/car-rental-ho-chi-minh-city"
+    },
+    {
+      "title": "How can foreigners obtain International Driving Permits in Vietnam?",
+      "publisher": "Vietnam Law Magazine",
+      "url": "https://vietnamlawmagazine.vn/how-can-foreigners-obtain-international-driving-permits-in-vietnam-75857.html"
+    },
+    {
+      "title": "Đổi bằng lái xe nước ngoài sang Việt Nam: Tất tần tật thông tin cần biết",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-thong/doi-bang-lai-xe-nuoc-ngoai-sang-viet-nam-863-100426-article.html"
+    },
+    {
+      "title": "Mức phạt nồng độ cồn 2026 đối với người lái ô tô, xe máy",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-thong/muc-phat-nong-do-con-2025-doi-voi-nguoi-lai-o-to-xe-may-moi-nhat-863-100533-article.html"
+    },
+    {
+      "title": "Tất cả người dân đang đi ô tô chú ý mức bồi thường bảo hiểm bắt buộc mới nhất",
+      "publisher": "CafeF",
+      "url": "https://cafef.vn/tat-ca-nguoi-dan-dang-di-o-to-chu-y-muc-boi-thuong-bao-hiem-bat-buoc-moi-nhat-188260804181817615.chn"
+    },
+    {
+      "title": "Loạt quy định mới về xử phạt vi phạm giao thông đường bộ từ 15/8",
+      "publisher": "VnEconomy",
+      "url": "https://vneconomy.vn/automotive/loat-quy-dinh-moi-ve-xu-phat-vi-pham-giao-thong-duong-bo-tu-158.htm"
+    },
+    {
+      "title": "Hiring a car with driver in Vietnam: prices, agencies and pitfalls to avoid",
+      "publisher": "Vietnam Tourism (vietnamtourism.com)",
+      "url": "https://www.vietnamtourism.com/en/hiring-a-car-with-driver-in-vietnam-prices-agencies-and-pitfalls-to-avoid"
+    },
+    {
+      "title": "Car rental in Vietnam",
+      "publisher": "Discover Cars",
+      "url": "https://www.discovercars.com/viet-nam"
+    },
+    {
+      "title": "Mioto - Ứng dụng cho thuê xe tự lái & có tài xế 4-7 chỗ",
+      "publisher": "Mioto",
+      "url": "https://www.mioto.vn"
+    }
+  ],
+  "related": [
+    "getting-around-ho-chi-minh-city",
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "is-ho-chi-minh-city-safe"
+  ],
+  "lastChecked": "2026-12-12",
+  "images": {
+    "hero": {
+      "id": "58b1d27838cf1f9212c3d447aa33f44cd186f23bcc5cd38860855c8153e8f38d",
+      "w": 1672,
+      "h": 941,
+      "alt": "An illustrated car, licence cards, key and shield sit beside a Vietnamese streetscape with trees and motorbikes.",
+      "caption": "Renting a car in Vietnam: licences, insurance and common mistakes."
+    },
+    "figures": [
+      {
+        "id": "5ebf5f7422aae5ee656f1ca4764992fbf13ac744832cd4aca7aba0f45d386d11",
+        "w": 1448,
+        "h": 1086,
+        "after": "is-a-rental-car-insured",
+        "alt": "A magnifying glass examines a gap in a large shield above an illustrated car and a paper bearing a car symbol.",
+        "caption": "Understanding the insurance that comes with a rental car."
+      },
+      {
+        "id": "b58ac6be8106b94b592127b379dfc07bb191aaffda391623bc04d518eba26dfb",
+        "w": 1448,
+        "h": 1086,
+        "after": "checks-before-you-drive-off",
+        "alt": "A magnifying glass highlights scratches on a car, surrounded by tyre, headlight and paperwork symbols and a key.",
+        "caption": "Checking the car and its papers before driving away."
+      }
+    ]
+  }
+}

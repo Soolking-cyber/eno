@@ -1,0 +1,422 @@
+{
+  "slug": "private-driver-and-car-rental-in-district-2-and-district-7",
+  "title": "Private driver and car rental in District 2 and District 7",
+  "description": "How to rent a car with a driver in Thao Dien or Phu My Hung: Grab and Xanh SM hourly packages, private operators, self-drive and trips to Long Thanh.",
+  "h1": "Private driver and car rental in District 2 and District 7: prices, apps and how to book",
+  "eyebrow": "Cars and drivers",
+  "intro": "In District 2 and District 7, the simplest way to get a private driver is an hourly app package: Grab sells 2- to 8-hour bookings and Xanh SM 2- to 12-hour ones, as of December 2026. For day trips out of the city, a private operator quotes per car. If you hold a valid licence, self-drive cars can be delivered to Thao Dien or Phu My Hung. Prices are in the cost table below.",
+  "keyPoints": [
+    "App packages are priced the same whether you start in Thao Dien or Phu My Hung. [Grab](https://www.grab.com/vn/en/grabcar-4-seats-8-hours-rental-package/) listed an 8-hour, 100 km, 4-seat package at {{vnd:1200000}} as of December 2026.",
+    "Xanh SM's Green SM Tour runs packages of up to 12 hours and 150 km. Its 12-hour Green SM Car package was {{vnd:1800000}} as of December 2026, according to [Xanh SM](https://www.greensm.com/vn-vi/green-tour).",
+    "A GrabCar Rent ride must end in the city or province where it started, according to [Grab](https://www.grab.com/vn/en/transport/rent/). Long Thanh airport is in Dong Nai, so book that trip another way.",
+    "If you end a GrabCar Rent booking early, you still pay the full package price, according to [Grab](https://www.grab.com/vn/en/grabcar-7-seats-8-hours-rental-package/).",
+    "On 11 December 2026, the self-drive cars listed on [eno.vn](/car-rental-ho-chi-minh-city) were mostly in District 12, Binh Chanh, Binh Tan and Go Vap, not in District 2 or 7. Many owners deliver for a fee."
+  ],
+  "sections": [
+    {
+      "id": "how-much-to-rent-a-car-with-a-driver",
+      "title": "How much does it cost to rent a car with a driver in District 2 or District 7?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On the two big apps, a 4-seat car with a driver costs about {{vnd:350000-430000}} for 2 hours and {{vnd:1200000-1250000}} for 8 hours. That is the published package price as of December 2026, from [Grab](https://www.grab.com/vn/en/grabcar-2-hours-rental-package/) and [Xanh SM](https://www.greensm.com/vn-vi/green-tour). Neither app charges a different price for District 2 or District 7, because both apps price by hours and kilometres, not by district."
+        },
+        {
+          "type": "p",
+          "text": "**GrabCar Rent** is Grab's hourly car-with-driver service. Grab says it runs in Ho Chi Minh City, Da Nang and Hanoi. **Green SM Tour** is the package service with a dedicated driver from Xanh SM, the electric taxi company that calls itself Green SM on some pages. Both apps show you the fare before you confirm."
+        },
+        {
+          "type": "table",
+          "caption": "Hourly car-with-driver packages in Ho Chi Minh City, from Grab's package pages and Xanh SM's Green SM Tour page, read on 11 December 2026 (km = maximum distance included)",
+          "headers": [
+            "Package",
+            "Grab, 4-seat",
+            "Green SM Car",
+            "Green SM Premium",
+            "Green SM Limo"
+          ],
+          "rows": [
+            [
+              "2 hours",
+              "{{vnd:350000}} (30 km)",
+              "{{vnd:360000}} (20 km) or {{vnd:430000}} (30 km)",
+              "{{vnd:396000}} or {{vnd:473000}}",
+              "{{vnd:455000}} or {{vnd:544000}}"
+            ],
+            [
+              "4 hours",
+              "{{vnd:650000}} (60 km)",
+              "{{vnd:700000}} (50 km)",
+              "{{vnd:770000}}",
+              "{{vnd:886000}}"
+            ],
+            [
+              "8 hours",
+              "{{vnd:1200000}} (100 km)",
+              "{{vnd:1250000}} (100 km)",
+              "{{vnd:1375000}}",
+              "{{vnd:1581000}}"
+            ],
+            [
+              "10 hours",
+              "No package listed",
+              "{{vnd:1500000}} (125 km)",
+              "{{vnd:1650000}}",
+              "{{vnd:1898000}}"
+            ],
+            [
+              "12 hours",
+              "No package listed",
+              "{{vnd:1800000}} (150 km)",
+              "{{vnd:1980000}}",
+              "{{vnd:2277000}}"
+            ]
+          ]
+        },
+        {
+          "p": "",
+          "type": "p",
+          "text": "According to [Grab](https://www.grab.com/vn/en/grabcar-7-seats-8-hours-rental-package/), as of December 2026, a 7-seat car for 8 hours costs {{vnd:1300000}}. The app shows the distance limit for the 7-seat package when you book."
+        },
+        {
+          "type": "h3",
+          "text": "What costs extra on top of the package?"
+        },
+        {
+          "type": "p",
+          "text": "Extra kilometres, extra time, parking and airport entry fees cost extra. For a 4-seat Grab car, each kilometre over the limit costs {{vnd:12000}}, according to [Grab's 4-hour package page](https://www.grab.com/vn/en/grabcar-4-seats-4-hour-rental-package/) as of December 2026. Grab's package pages list overtime at {{vnd:40000}} an hour after the package ends. Grab's [main Rent page](https://www.grab.com/vn/en/transport/rent/) gives {{vnd:20000}} per 5 minutes for overtime the driver agrees to. Check the figure the app shows you."
+        },
+        {
+          "type": "p",
+          "text": "Xanh SM charges {{vnd:1000}} a minute for waiting beyond the package time, according to [Xanh SM](https://www.greensm.com/vn-vi/green-tour) as of December 2026. If you use fewer kilometres than the package includes, you still pay the full package price. Tips are not included in either app's fare."
+        },
+        {
+          "type": "h3",
+          "text": "How much do private driver companies charge?"
+        },
+        {
+          "type": "p",
+          "text": "Private operators usually publish their prices in US dollars per car, and the final price needs a written quote. The figures below are in dollars because that is how the operators list them."
+        },
+        {
+          "type": "table",
+          "caption": "Published car-with-driver prices from two Ho Chi Minh City operators, in US dollars per car, read on 11 December 2026",
+          "headers": [
+            "Operator and service",
+            "4-seat",
+            "7-seat",
+            "16-seat"
+          ],
+          "rows": [
+            [
+              "[Scooter Saigon Tour](https://scootersaigontour.com/ho-chi-minh-city-sightseeing-private-car-rental/), per hour",
+              "US$10",
+              "US$12",
+              "US$15"
+            ],
+            [
+              "Scooter Saigon Tour, 8-hour day",
+              "US$35",
+              "US$45",
+              "US$75"
+            ],
+            [
+              "[Vietnam Paradise Travel](https://www.vietnamparadisetravel.com/services/ho-chi-minh-city-car-rental-with-driver), day within the city",
+              "US$75",
+              "US$88",
+              "US$100"
+            ],
+            [
+              "Vietnam Paradise Travel, airport transfer one way",
+              "US$35",
+              "US$45",
+              "US$58"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Scooter Saigon Tour says its price includes fuel, tolls and parking. Vietnam Paradise Travel does not publish what its price includes, so ask before you pay. The two price lists are very different, which is why a written quote matters."
+        }
+      ]
+    },
+    {
+      "id": "which-car-rental-service-to-use",
+      "title": "Which car rental service should I use from Thao Dien or Phu My Hung?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For a same-day booking inside the city, use an app package. Pre-book Green SM Tour for a long day or a trip you plan ahead. Use a private operator for trips outside the city and for vans. Self-drive only makes sense if you hold a licence that is valid in Vietnam."
+        },
+        {
+          "type": "table",
+          "caption": "Ways to rent a car from District 2 or District 7, from each provider's own page as read on 11 December 2026",
+          "headers": [
+            "Option",
+            "Price basis",
+            "Best for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "**GrabCar Rent** (Grab app, Rent tab)",
+              "Fixed package of 2 to 8 hours, see the costs above",
+              "School runs, shopping, errands and meetings booked on the day",
+              "No package over 8 hours. The ride must end in the city where it started. Ending early still costs the full package"
+            ],
+            [
+              "**Green SM Tour** (Xanh SM app, Green Tour icon)",
+              "Package of 2 to 12 hours. Multi-day bookings add {{vnd:500000}} per driver per night in Ho Chi Minh City",
+              "Long days, booking up to 30 days ahead, multi-day trips",
+              "Electric cars only. Unused kilometres are not refunded"
+            ],
+            [
+              "**Private driver company** (website or chat, by quote)",
+              "Per car, usually priced in US dollars",
+              "Day trips out of the city, 16-seat vans, adding a guide",
+              "Prices and terms need a written quote. Published price lists differ a lot"
+            ],
+            [
+              "**Self-drive listings on eno.vn** (eno.vn's own, [/car-rental-ho-chi-minh-city](/car-rental-ho-chi-minh-city))",
+              "Day rate set by each shop or owner",
+              "Drivers with a valid licence who want a car for several days",
+              "No driver. On 11 December 2026 most cars were listed outside District 2 and 7. Deposits, delivery and insurance vary by owner"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Choose a private operator over the apps when your group needs more than seven seats, or when the trip leaves the city. Choose an app when you want a car within minutes and a price you can see before you book."
+        },
+        {
+          "type": "h3",
+          "text": "Can I hire a private driver by the month?"
+        },
+        {
+          "type": "p",
+          "text": "Some companies offer monthly car-and-driver contracts, but none of the pages read for this guide published a monthly price. Ask two or three companies for a written quote. The quote should state the hours per day, the kilometres per month, the overtime rate, and whether fuel, tolls and parking are included. You can also post a classified on [eno.vn](/post) asking for a driver. Before you pay anyone a deposit, read [how to check a seller before paying](/guides/check-seller-before-paying-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "how-to-rent-a-car-with-a-driver",
+      "title": "How to rent a car with a driver in District 2 or District 7",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In either app, open the hourly or Green Tour option, set your pickup point, choose a package and confirm. The steps below cover both apps. The app shows the fare before you book."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Choose the length of your day",
+              "text": "Add up the time you need, including waiting time outside a school, clinic or shop. Grab's packages run from 2 to 8 hours. Xanh SM's run to 12 hours. Choose the next package up rather than paying overtime."
+            },
+            {
+              "title": "Set the pickup at your building's main gate",
+              "text": "Large compounds in Thao Dien and Phu My Hung have several gates. Put the gate or tower name in the note to the driver. Since 1 July 2025, official addresses use new ward names. Thao Dien is now part of An Khanh ward, according to [mia.vn](https://mia.vn/cam-nang-du-lich/phuong-an-khanh-moi-sau-sap-nhap-19920). The former Tan Phu ward of District 7 is now part of Tan My ward, according to [FPT Shop](https://fptshop.com.vn/tin-tuc/danh-gia/phuong-tan-my-cua-tp-hcm-182842)."
+            },
+            {
+              "title": "Book the package",
+              "text": "In Grab, tap Rent, enter the pickup, choose a package and tap Book Now. In Xanh SM, tap the Green Tour icon, choose the pickup and package, then choose how to pay. Xanh SM lets you schedule up to 30 days ahead."
+            },
+            {
+              "title": "Give the driver your stops",
+              "text": "Use the in-app chat to send your stops in order. Grab allows unlimited stops, but the last stop must be in the city or province where the ride started."
+            },
+            {
+              "title": "Pay the extras at the end",
+              "text": "Pay any parking, airport entry fees or overtime that the app adds. Grab accepts cash and cashless payment."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Ending early does not save money",
+          "text": "If you finish a GrabCar Rent booking before the time is up, you still pay 100% of the package, according to [Grab](https://www.grab.com/vn/en/grabcar-7-seats-8-hours-rental-package/). With Xanh SM, you pay the package price even if you drive fewer kilometres. Book the length you need, not a longer one just in case."
+        }
+      ]
+    },
+    {
+      "id": "trips-out-of-the-city",
+      "title": "Can I rent a car with a driver for the airport, Long Thanh or Vung Tau?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For a one-way airport run, use a normal app ride or a pre-booked transfer, not an hourly package. A GrabCar Rent ride must finish in the city or province where it started, according to [Grab](https://www.grab.com/vn/en/transport/rent/). That rule decides which booking works for trips out of District 2 or District 7."
+        },
+        {
+          "type": "h3",
+          "text": "How do I get to Long Thanh airport from District 2 or District 7?"
+        },
+        {
+          "type": "p",
+          "text": "Long Thanh is in Dong Nai, so an hourly Grab package that starts in Ho Chi Minh City cannot end there. Commercial flights are due to start at midnight on 24 December 2026, according to the Airports Corporation of Vietnam as [reported by VOV](https://english.vov.vn/en/economy/long-thanh-airport-set-to-begin-commercial-operations-on-december-24-post1346063.vov) on 30 October 2026. For this trip, book a one-way ride or get a quote from a transfer company. Tan Son Nhat transfers are covered in [the city-wide car rental guide](/guides/car-rental-with-driver-ho-chi-minh-city)."
+        },
+        {
+          "type": "h3",
+          "text": "Is a day trip better with an app or with a driver company?"
+        },
+        {
+          "type": "p",
+          "text": "A driver company is usually the simpler choice for a full day out of the city. Its price is per car, it can include tolls and parking, and it offers 16-seat vans. Green SM Tour's longest package covers 12 hours and 150 km, according to [Xanh SM](https://www.greensm.com/vn-vi/green-tour) as of December 2026. Xanh SM also gives 60% off the return leg of a long-distance round trip. Before you book either one, ask in writing whether tolls, parking and the driver's meals are included."
+        }
+      ]
+    },
+    {
+      "id": "self-drive-car-rental",
+      "title": "Can I rent a self-drive car in District 2 or District 7?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes, but you need a licence that is valid in Vietnam, and most self-drive cars are not parked in District 2 or 7. Many owners will deliver the car for a fee. The rules on international permits and converting a foreign licence are in [the international driving permit guide](/guides/international-driving-permit-vietnam)."
+        },
+        {
+          "type": "p",
+          "text": "On 11 December 2026, the median listed day rate on [eno.vn's self-drive car page](/car-rental-ho-chi-minh-city) was about {{vnd:900000}} for a 4- or 5-seat car and {{vnd:1000000}} for a 7-seat car. On that day, most of the cars were listed in District 12, Binh Chanh, Binh Tan and Go Vap. On eno.vn, you message the shop or owner in the app to agree the price, deposit, delivery and paperwork. eno.vn does not take the booking. For a company with a published deposit and documents list, see the [KarPlus guide](/guides/karplus-car-rental-ho-chi-minh-city) or the [VinFast rental guide](/guides/vinfast-electric-scooter-and-car-rental-ho-chi-minh-city). The Vietnamese self-drive page is [/thue-xe-tu-lai-tphcm](/thue-xe-tu-lai-tphcm)."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Ask about the building car park before delivery",
+          "text": "Many apartment towers in Thao Dien and Phu My Hung register residents' cars. Ask your building management before the car arrives whether a visitor car can park overnight, and what that costs."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Licence rules, deposits, insurance and Tan Son Nhat transfer prices for the whole city: see [car rental with a driver in Ho Chi Minh City](/guides/car-rental-with-driver-ho-chi-minh-city).",
+            "Motorbikes and scooters: see [motorbike rental in Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city).",
+            "Cars and drivers in Hanoi: see [renting a car or motorbike in Hanoi](/guides/rent-car-motorbike-hanoi).",
+            "Employing a driver directly, including the employment contract and pay. None of the sources read for this guide sets out the rules, so ask a labour lawyer."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much is it to rent a car with a driver in District 7?",
+      "a": "Renting a car with a driver in District 7 costs the same as anywhere else in Ho Chi Minh City on the apps. Grab and Xanh SM price their packages by hours and kilometres, not by district. As of December 2026, Grab listed packages of 2 to 8 hours and Xanh SM listed packages of 2 to 12 hours. The prices are in the cost table above. The app shows the final fare before you book."
+    },
+    {
+      "q": "How to rent a car with a driver in Thao Dien?",
+      "a": "To rent a car with a driver in Thao Dien, open Grab and tap Rent, or open Xanh SM and tap Green Tour. Set the pickup at your building's gate, choose an hourly package and confirm. Xanh SM lets you book up to 30 days ahead. Since July 2025, Thao Dien's official address uses An Khanh ward, which helps when a driver asks for the ward."
+    },
+    {
+      "q": "Can I rent a Grab car for a whole day in Ho Chi Minh City?",
+      "a": "Grab's longest GrabCar Rent package was 8 hours as of December 2026, according to Grab. Grab says you can extend a booking by up to 4 hours. Any longer extension is up to the driver. The trip must end in the city or province where it started. For a 10- or 12-hour day, Xanh SM's Green SM Tour lists longer packages."
+    },
+    {
+      "q": "I live in Phu My Hung and fly from Long Thanh airport after it opens. Can I book an hourly Grab car to get there?",
+      "a": "No. An hourly GrabCar Rent booking cannot end at Long Thanh airport, because Grab says the ride must end in the city or province where it started, and Long Thanh is in Dong Nai. The Airports Corporation of Vietnam expects commercial flights to start on 24 December 2026, as VOV reported. Book a one-way ride or a pre-booked transfer instead, and get the price in writing."
+    },
+    {
+      "q": "We are a family of six in District 2 and want a driver for a day out. What car should we book?",
+      "a": "A family of six in District 2 needs a 7-seat car. Grab's GrabCar 7 takes up to 7 passengers, and Grab listed an 8-hour 7-seat package as of December 2026. If you carry a lot of luggage or a pushchair, ask a private driver company for a 16-seat van. Ask in writing whether tolls and parking are included."
+    },
+    {
+      "q": "Can I rent a self-drive car in District 2 or District 7?",
+      "a": "You can rent a self-drive car in District 2 or District 7 if you hold a licence that is valid in Vietnam. On 11 December 2026, most self-drive cars listed on eno.vn were in District 12, Binh Chanh, Binh Tan and Go Vap, and many owners deliver for a fee. Agree the deposit, delivery fee and insurance with the owner before you pay anything."
+    },
+    {
+      "q": "Is there a private driver by the month in Saigon?",
+      "a": "Monthly private drivers are available in Saigon from car rental companies, but none of the pages checked for this guide in December 2026 published a monthly price. Ask several companies for a written quote. The quote should state the daily hours, the monthly kilometre limit, the overtime rate, and whether fuel, tolls and parking are included. Compare the quotes before you sign."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GrabCar Rent",
+      "publisher": "Grab Vietnam",
+      "url": "https://www.grab.com/vn/en/transport/rent/"
+    },
+    {
+      "title": "GrabCar 4 seats 8-hours rental package",
+      "publisher": "Grab Vietnam",
+      "url": "https://www.grab.com/vn/en/grabcar-4-seats-8-hours-rental-package/"
+    },
+    {
+      "title": "GrabCar 4 seats 4-hour rental package",
+      "publisher": "Grab Vietnam",
+      "url": "https://www.grab.com/vn/en/grabcar-4-seats-4-hour-rental-package/"
+    },
+    {
+      "title": "GrabCar 2 hours rental package",
+      "publisher": "Grab Vietnam",
+      "url": "https://www.grab.com/vn/en/grabcar-2-hours-rental-package/"
+    },
+    {
+      "title": "GrabCar 7 seats 8 hours rental package",
+      "publisher": "Grab Vietnam",
+      "url": "https://www.grab.com/vn/en/grabcar-7-seats-8-hours-rental-package/"
+    },
+    {
+      "title": "Green SM Tour - Taxi trọn gói theo tuyến",
+      "publisher": "Xanh SM (Green SM)",
+      "url": "https://www.greensm.com/vn-vi/green-tour"
+    },
+    {
+      "title": "Long Thanh airport set to begin commercial operations on December 24",
+      "publisher": "VOV",
+      "url": "https://english.vov.vn/en/economy/long-thanh-airport-set-to-begin-commercial-operations-on-december-24-post1346063.vov"
+    },
+    {
+      "title": "Ho Chi Minh City sightseeing private car rental",
+      "publisher": "Scooter Saigon Tour",
+      "url": "https://scootersaigontour.com/ho-chi-minh-city-sightseeing-private-car-rental/"
+    },
+    {
+      "title": "Ho Chi Minh City car rental with driver",
+      "publisher": "Vietnam Paradise Travel",
+      "url": "https://www.vietnamparadisetravel.com/services/ho-chi-minh-city-car-rental-with-driver"
+    },
+    {
+      "title": "Phường An Khánh mới được sáp nhập từ phường nào?",
+      "publisher": "mia.vn",
+      "url": "https://mia.vn/cam-nang-du-lich/phuong-an-khanh-moi-sau-sap-nhap-19920"
+    },
+    {
+      "title": "Phường Tân Mỹ của TP HCM sau sáp nhập",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/tin-tuc/danh-gia/phuong-tan-my-cua-tp-hcm-182842"
+    },
+    {
+      "title": "Self-drive car rental in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/car-rental-ho-chi-minh-city"
+    }
+  ],
+  "related": [
+    "getting-around-ho-chi-minh-city",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "moving-to-vietnam-with-family-as-a-teacher"
+  ],
+  "lastChecked": "2026-12-12",
+  "images": {
+    "hero": {
+      "id": "6fbd5b40b2f5b0d8beb796af24507f677787628f3be1d75812c90f3ac55bb77c",
+      "w": 1672,
+      "h": 941,
+      "alt": "A driver welcomes a passenger beside a car on a leafy residential street overlooking a river.",
+      "caption": "Private driver and car rental in District 2 and District 7."
+    },
+    "figures": [
+      {
+        "id": "999c24c5a4a3068ace604fc5d9a0056e5d574db92cef41f43fa9ec5f22ec172b",
+        "w": 1448,
+        "h": 1086,
+        "after": "self-drive-car-rental",
+        "alt": "A rental representative hands a car key to a customer beside a parked car outside an apartment building.",
+        "caption": "Self-drive rental cars can be delivered to Thao Dien or Phu My Hung."
+      }
+    ]
+  }
+}
