@@ -1,7 +1,7 @@
 // CLIENT half of the outcome-session beacon (task 08). Consent-gated, never throws, never blocks. The tab-session id lives in
 // sessionStorage (dies with the tab; not a cookie, so /privacy's cookie list is unchanged). Only the referrer HOST, utm_source,
 // utm_medium and a click-id yes/no leave the page: never a URL, query, click id value or search term.
-import { hasAnalyticsConsent } from './consent'
+import { hasOutcomeConsent } from './consent'
 import { analyticsExcluded } from './analytics-exclude'
 import { logError } from './log'
 
@@ -25,9 +25,9 @@ function sid(): string | null {
   try { return sessionStorage.getItem(KEY) } catch { return null }
 }
 
-/** Once per tab-session, only with Analytics consent and outside staff/preview hosts. */
+/** Once per tab-session, only with Analytics consent given to a card that names this count (hasOutcomeConsent) and outside staff/preview hosts. */
 export function beaconLanding(): void {
-  if (typeof window === 'undefined' || !on() || !hasAnalyticsConsent() || analyticsExcluded()) return
+  if (typeof window === 'undefined' || !on() || !hasOutcomeConsent() || analyticsExcluded()) return
   try {
     if (sid()) return
     const id = randomId()
@@ -46,7 +46,7 @@ export function beaconLanding(): void {
 
 /** An action in this tab-session: the server verifies it is the caller's own listing/thread. */
 export function beaconAction(kind: 'listing' | 'contact', listingId: string | undefined): void {
-  if (typeof window === 'undefined' || !on() || !listingId || !hasAnalyticsConsent() || analyticsExcluded()) return
+  if (typeof window === 'undefined' || !on() || !listingId || !hasOutcomeConsent() || analyticsExcluded()) return
   const id = sid()
   if (id) send({ op: 'action', sid: id, kind, listingId })
 }

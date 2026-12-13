@@ -45,6 +45,9 @@ const h = vi.hoisted(() => ({
   /** In-app calls (2026-10-21): whether the calls DDL has reached this database, and the statements the erasure ran. */
   callTables: false,
   callSql: [] as string[],
+  /** Visit-outcome tables (scripts/outcome-sessions-ddl.mjs): present in this database, and the raw statements run. */
+  outcomeTables: false,
+  outcomeSql: [] as Array<{ text: string; params: unknown[] }>,
   /** The service-deal tables (scripts/deal-confirmation-ddl.mjs, 2026-11-11): present in this database, and the writes run. */
   dealTables: false,
   dealDeletes: [] as Array<{ table: string; where: unknown }>,
@@ -116,8 +119,9 @@ vi.mock('@/lib/db', () => {
     profile: { delete: async () => { h.events.push('profile-deleted'); return {} } },
     teacherPrivate: { findFirst: async () => h.teacherPrivate },
     complianceAudit: { findMany: async (a: unknown) => { h.stripReads.push(a); return h.strips } },
+    $executeRawUnsafe: async (text: string, ...params: unknown[]) => { h.outcomeSql.push({ text: text.replace(/\s+/g, ' ').trim(), params }); h.events.push('outcome-rows'); return 1 },
     $queryRaw: async (strings: TemplateStringsArray) =>
-      strings.join('?').includes('DealConfirmation') ? [{ deals: h.dealTables, events: h.dealTables }] : [{ ok: h.callTables }],
+      strings.join('?').includes('outcome_action') ? [{ outcomes: h.outcomeTables }] : strings.join('?').includes('DealConfirmation') ? [{ deals: h.dealTables, events: h.dealTables }] : [{ ok: h.callTables }],
     dealConfirmation: { deleteMany: async ({ where }: { where: unknown }) => { h.dealDeletes.push({ table: 'DealConfirmation', where }); h.events.push('deal-rows'); return { count: 1 } } },
     // Every sign-in grant of the person, a person-only (no shop) one included (2026-11-17).
     apiKey: { deleteMany: async ({ where }: { where: unknown }) => { h.apiKeyDeletes.push(where); return { count: 0 } } },
@@ -278,6 +282,7 @@ beforeEach(() => {
   h.ownedIdentity = [{ id: 'i1', name: 'document-1.jpg' }, { id: 'i2', name: 'selfie-1.jpg' }]
   h.authDeleteStatus = 200; h.authDeleteBody = {}; h.duringAuthDelete = null; h.crashAfterCommit = false; h.pendingTx = []; h.txFails = false
   h.callTables = false; h.callSql = []; h.liveCalls = []; h.callsEndedFor = []; h.finishedCalls = []
+  h.outcomeTables = false; h.outcomeSql = []
   h.dealTables = false; h.dealDeletes = []; h.dealEvents = []; h.dealEventDeletes = 0
   h.appleRows = []; h.appleMissingTable = false; h.appleQueueTxFails = false; h.appleIdentity = 'none'
   h.appleOutcome = new Map(); h.appleSettleThrows = false; h.appleSweepFails = false; h.appleQueueTx = null; h.settleCalls = []
@@ -416,6 +421,20 @@ describe('eraseAccount', () => {
       { id: 'e3', action: 'confirm', actorProfileId: NIL, buyerProfileId: 'buyer-y' },
       { id: 'e4', action: 'confirm', actorProfileId: 'seller-x', buyerProfileId: 'buyer-y' },
     ])
+  })
+
+  it('⛔ visit-outcome records of the shop and of threads they started go FIRST, while the shop and the threads can still name them; a database without the tables runs nothing', async () => {
+    h.outcomeTables = true; h.seller = { id: 's1', avatarUrl: null, bannerUrl: null }
+    expect((await eraseAccount('p1', { kind: 'self' })).ok).toBe(true)
+    expect(h.outcomeSql).toHaveLength(1)
+    expect(h.outcomeSql[0].text).toMatch(/^DELETE FROM outcome_session WHERE id IN/)
+    expect(h.outcomeSql[0].params).toEqual(['p1'])
+    expect(h.outcomeSql[0].text).toContain('c."sellerId"') // the shop's threads too, not only its listings
+    for (const later of ['listings-deleted', 'seller-deleted', 'profile-deleted']) expect(h.events.indexOf('outcome-rows'), later).toBeLessThan(h.events.indexOf(later))
+    expect(h.events.indexOf('profile-deleted')).toBeLessThan(h.events.indexOf('committed'))
+    h.outcomeTables = false; h.outcomeSql = []
+    expect((await eraseAccount('p1', { kind: 'self' })).ok).toBe(true)
+    expect(h.outcomeSql).toEqual([])
   })
 
   it('a database the deal DDL has not reached erases exactly as before — no deal statement runs', async () => {

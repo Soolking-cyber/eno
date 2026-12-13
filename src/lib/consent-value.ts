@@ -120,8 +120,15 @@ export const CONSENT_VERSION = 2
  *                label line (src/components/marketplace/adsense-slot.tsx LabelRow). The card is again the question and its
  *                three buttons; no word that asks a consent question changed. Recorded only: nobody is re-asked, and the
  *                tick's one-time reopen ended with it (src/lib/consent.ts consentCardDue).
+ *   2026-12-13 — Analytics names eno's own count of visit outcomes: the question reads "analytics (Google Analytics, Microsoft
+ *                Clarity, eno)" and the Analytics line says what that count notes. ⛔ A NEW USE under Analytics: a visit is
+ *                recorded only for an answer given to this card or a later one (OUTCOME_COPY_VERSION below, read by
+ *                src/lib/consent.ts hasOutcomeConsent) — an earlier "yes" keeps what it named. Nobody is re-asked.
  */
-export const CONSENT_COPY_VERSION = '2026-12-01'
+export const CONSENT_COPY_VERSION = '2026-12-13'
+
+/** The card version that first NAMED eno's own count of visit outcomes (src/lib/outcome-beacon.ts, rental-journey-beacon.ts). */
+export const OUTCOME_COPY_VERSION = '2026-12-13'
 
 /**
  * A choice is remembered for 12 months from the moment it was made, then asked again. The cookie's

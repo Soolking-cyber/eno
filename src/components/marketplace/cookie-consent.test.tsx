@@ -186,7 +186,7 @@ describe('CookieConsent — the question', () => {
     // refused a bare "Change anytime" on 2026-10-03).
     expect(bar()!.textContent).toMatch(/and personalised ads and ad measurement \(Google, Meta, TikTok\)\? Change anytime in Cookie settings\./)
     // Each use is a PURPOSE first, then its vendor — never the brand alone.
-    expect(bar()!.textContent).toMatch(/analytics \(Google Analytics, Microsoft Clarity\)/)
+    expect(bar()!.textContent).toMatch(/analytics \(Google Analytics, Microsoft Clarity, eno\)/)
   })
 
   it('the card follows the page’s theme, as Town’s does (owner, 2026-11-29: "white in light dark in dark") — no `dark` scope of its own', async () => {
@@ -848,6 +848,7 @@ const COPY_FINGERPRINTS: Record<string, string> = {
   '2026-11-30': '79d1af1a7d2980b1',
   '2026-11-30b': 'b2f8def061411561',
   '2026-12-01': '79d1af1a7d2980b1', // the 2026-11-30 words again: the tick was the only change
+  '2026-12-13': '9b9431ce2ac50e04',
 }
 
 describe('CookieConsent — the copy version is held to the words', () => {

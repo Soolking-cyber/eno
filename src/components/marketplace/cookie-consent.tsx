@@ -789,8 +789,8 @@ export function CookieConsent() {
                 * and Meta / Google ad measurement (`d`) — the settings rows say the same, one by one.
                 * ⛔ THE SHORTEST FIRST LAYER (owner, 2026-11-29: "initial message in the browser as short concise as possible
                 * too much text"; again the same evening: "make this as short as possible too much text" — 37 words → 29): each
-                * use with its vendors (Clarity and TikTok are started only for a "yes" to words that NAMED them — clarity.ts,
-                * tiktok-consent.ts — and Decree 13 Art 11(2)(c) makes knowing who processes the data a condition of a valid
+                * use with its vendors (Clarity, TikTok and eno's own visit count are started only for a "yes" to words that NAMED them —
+                * clarity.ts, tiktok-consent.ts, consent.ts hasOutcomeConsent — and Decree 13 Art 11(2)(c) makes knowing who processes the data a condition of a valid
                 * consent, so the names stay), and the withdrawal path. Nothing else: "Can we use" became
                 * "Allow", and "so all stay off until you choose" went (the buttons ask; the Customize view says each stays off);
                 * then the sensitive-data sentence (⚠️ below) — 29 words → 23.
@@ -832,8 +832,8 @@ export function CookieConsent() {
                       'Bạn cho phép eno dùng hoạt động trong ứng dụng để gợi ý tin đăng không? Theo luật Việt Nam, đây là dữ liệu cá nhân nhạy cảm, nên mục này tắt đến khi bạn chọn. Đổi bất cứ lúc nào trong Cài đặt cookie. Phân tích và quảng cáo luôn tắt trong ứng dụng.',
                     )
                   : tr(
-                      'Allow cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity) and personalised ads and ad measurement (Google, Meta, TikTok)? Change anytime in Cookie settings.',
-                      'Cho phép eno dùng cookie để gợi ý tin đăng, phân tích (Google Analytics, Microsoft Clarity) và quảng cáo cá nhân hóa và đo lường quảng cáo (Google, Meta, TikTok) không? Đổi bất cứ lúc nào trong Cài đặt cookie.',
+                      'Allow cookies for listing suggestions, analytics (Google Analytics, Microsoft Clarity, eno) and personalised ads and ad measurement (Google, Meta, TikTok)? Change anytime in Cookie settings.',
+                      'Cho phép eno dùng cookie để gợi ý tin đăng, phân tích (Google Analytics, Microsoft Clarity, eno) và quảng cáo cá nhân hóa và đo lường quảng cáo (Google, Meta, TikTok) không? Đổi bất cứ lúc nào trong Cài đặt cookie.',
                     )}
                   tail={<BoxedLink href={siteHref('/privacy')} label={tr('Privacy Policy', 'Chính sách bảo vệ dữ liệu cá nhân')} className="font-medium text-foreground" />}
                 />
@@ -894,7 +894,7 @@ export function CookieConsent() {
                   title={tr('Analytics', 'Phân tích')}
                   desc={isNative
                     ? tr('Always off in the app.', 'Luôn tắt trong ứng dụng.')
-                    : tr('Helps us see what works so we can improve: Google Analytics measures visits and pages, and which link brought you here; Microsoft Clarity records how pages are used, as heatmaps and replays of visits, with all text hidden, and Microsoft may also use this data for its own purposes.', 'Giúp chúng tôi biết điều gì hữu ích để cải thiện: Google Analytics đo lượt truy cập, trang đã xem và liên kết đã đưa bạn đến đây; Microsoft Clarity ghi lại cách các trang được sử dụng, dưới dạng bản đồ nhiệt và bản phát lại lượt truy cập, ẩn toàn bộ chữ, và Microsoft cũng có thể dùng dữ liệu này cho mục đích riêng.')}
+                    : tr('Helps us see what works so we can improve: Google Analytics measures visits and pages, and which link brought you here; Microsoft Clarity records how pages are used, as heatmaps and replays of visits, with all text hidden, and Microsoft may also use this data for its own purposes. eno’s own count notes how a visit found us and whether it led to a contact or a listing.', 'Giúp chúng tôi biết điều gì hữu ích để cải thiện: Google Analytics đo lượt truy cập, trang đã xem và liên kết đã đưa bạn đến đây; Microsoft Clarity ghi lại cách các trang được sử dụng, dưới dạng bản đồ nhiệt và bản phát lại lượt truy cập, ẩn toàn bộ chữ, và Microsoft cũng có thể dùng dữ liệu này cho mục đích riêng. Số liệu riêng của eno ghi nhận một lượt truy cập đến từ đâu và có dẫn đến liên hệ hoặc tin đăng hay không.')}
                   checked={isNative ? false : flags.a}
                   onChange={setFlag('a')}
                   locked={isNative}

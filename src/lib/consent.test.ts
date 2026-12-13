@@ -7,13 +7,14 @@ import {
   hasAdsenseConsent,
   hasAdConsent,
   hasAnalyticsConsent,
+  hasOutcomeConsent,
   personalizationAllowed,
   readConsent,
   setConsent,
   syncConsentStorage,
 } from './consent'
 import { applyConsentMode, cookieDomainCandidates, enforceConsentCleanup } from './consent-runtime'
-import { CONSENT_MAX_AGE_S, parseConsentV2, serializeConsent } from './consent-value'
+import { CONSENT_COPY_VERSION, CONSENT_MAX_AGE_S, OUTCOME_COPY_VERSION, parseConsentV2, serializeConsent } from './consent-value'
 import { captureFirstTouch, getAttribution } from './attribution'
 import { getViewedListingIds, recordView, recordViewedListing } from './reco-signals'
 import { GA_ID } from './analytics'
@@ -440,6 +441,31 @@ describe('writers that must stay silent without their purpose', () => {
     expect(cookieNames()).toContain('eno_attr')
     expect(getAttribution()).toMatchObject({ source: 'direct' })
   })
+})
+
+describe('⛔ eno\'s own count of visit outcomes runs only for an answer given to a card that names it (2026-12-13)', () => {
+  const ts = Math.floor(Date.now() / 1000) - 86_400
+  const answered = (flags: string, record: string | null) => {
+    localStorage.setItem('eno-consent-v2', `v2.${flags}.${ts}.abcdefgh1234`)
+    if (record) localStorage.setItem('eno-consent-copy', record)
+  }
+  it('an Analytics "yes" to an earlier card keeps Analytics and never starts the count; nobody is re-asked for it', () => {
+    answered('010', `${ts}.2026-12-01`)
+    expect(hasAnalyticsConsent()).toBe(true); expect(hasOutcomeConsent()).toBe(false); expect(consentCardDue()).toBe(false)
+  })
+  it('no record, or the record of another answer, counts as not named', () => {
+    answered('010', null); expect(hasOutcomeConsent()).toBe(false)
+    answered('010', `${ts - 5}.${OUTCOME_COPY_VERSION}`); expect(hasOutcomeConsent()).toBe(false)
+  })
+  it('answering this card: "yes" starts it, "no" does not, and the apps never do', () => {
+    setConsent({ p: false, a: true, d: false }, { surface: 'settings', action: 'save', locale: 'en' })
+    expect(hasOutcomeConsent()).toBe(true)
+    const ua = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone) EnoNativeApp/1.3')
+    expect(hasOutcomeConsent()).toBe(false); ua.mockRestore()
+    setConsent({ p: true, a: false, d: true }, { surface: 'settings', action: 'save', locale: 'en' })
+    expect(hasOutcomeConsent()).toBe(false)
+  })
+  it('the version the count needs is one this build shows', () => { expect(OUTCOME_COPY_VERSION <= CONSENT_COPY_VERSION).toBe(true) })
 })
 
 describe('the one-time re-ask (owner 2026-11-30: "re-ask everyone and start serving")', () => {

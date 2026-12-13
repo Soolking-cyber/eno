@@ -374,4 +374,4 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-13'
 // records at least three — with the Quy chế's version 12, dated above. ⛔ Re-date both together if that deploy slips. Retaken then.
 // 2026-12-03: more ad places and "Remove ads" on Google's word — with the Quy chế's version 13, dated above. Retaken here.
 // 2026-12-13: "Visit outcomes" (the consent-gated visit record, its eno_osid row, the legal-basis sentence) — dated above. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = '9ab16e80b9c2a533'
+export const PRIVACY_TEXT_FINGERPRINT = 'f154cfd800ab9dc2'

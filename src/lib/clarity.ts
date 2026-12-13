@@ -61,10 +61,15 @@ export function serializeConsentCopy(ts: number, copyVersion: string): string {
  * `currentCopyVersion` caps it: a record naming a version this build has never shown is not one the visitor read.
  */
 export function copyRecordNamesClarity(raw: string | null | undefined, answerTs: number | null, currentCopyVersion: string): boolean {
+  return copyRecordSince(raw, answerTs, CLARITY_COPY_VERSION, currentCopyVersion)
+}
+
+/** The same question for any use a later card version added: was THIS answer given to a card of `since` or newer? Fails closed alike. */
+export function copyRecordSince(raw: string | null | undefined, answerTs: number | null, since: string, currentCopyVersion: string): boolean {
   if (!raw || answerTs === null) return false
   const m = COPY_RECORD_RE.exec(raw.trim())
   if (!m || Number(m[1]) !== answerTs) return false
-  return m[2] >= CLARITY_COPY_VERSION && m[2] <= currentCopyVersion
+  return m[2] >= since && m[2] <= currentCopyVersion
 }
 
 /**

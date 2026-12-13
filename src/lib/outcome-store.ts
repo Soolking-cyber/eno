@@ -29,13 +29,18 @@ export async function purgeSession(sql: Sql, id: string): Promise<void> {
   await sql.exec(`DELETE FROM outcome_session WHERE id = $1`, [id])
 }
 
-/** Account-level withdrawal: also delete every session that owns an action tied to this profile (as the thread's buyer or the seller's owner). */
-export async function purgeProfileSessions(sql: Sql, profileId: string): Promise<void> {
+/**
+ * Account-level withdrawal: also delete every session that owns an action tied to this profile (as the thread's buyer or the seller's owner).
+ * `erasing` (account deletion) also takes other people's records of a contact with this person's shop: the shop's threads go with the
+ * account, and a record left with a dead thread id could never be found again, not even when its buyer deletes their own account.
+ */
+export async function purgeProfileSessions(sql: Sql, profileId: string, erasing = false): Promise<void> {
   await sql.exec(
     `DELETE FROM outcome_session WHERE id IN (
        SELECT a.session_id FROM outcome_action a
        WHERE a.seller_id IN (SELECT id FROM "Seller" WHERE "ownerId" = $1::uuid)
-          OR a.conversation_id IN (SELECT id FROM "Conversation" WHERE "buyerProfileId" = $1::uuid))`,
+          OR a.conversation_id IN (SELECT id FROM "Conversation" WHERE "buyerProfileId" = $1::uuid)${erasing ? `
+          OR a.conversation_id IN (SELECT c.id FROM "Conversation" c JOIN "Seller" s ON s.id = c."sellerId" WHERE s."ownerId" = $1::uuid)` : ''})`,
     [profileId],
   )
 }

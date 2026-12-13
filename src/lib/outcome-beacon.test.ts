@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.mock('./consent', () => ({ hasAnalyticsConsent: () => true }))
+/** Analytics is on; whether the answer was given to a card that names this count is the question these beacons must ask. */
+const named = vi.hoisted(() => ({ outcome: true }))
+vi.mock('./consent', () => ({ hasAnalyticsConsent: () => true, hasOutcomeConsent: () => named.outcome }))
 vi.mock('./analytics-exclude', () => ({ analyticsExcluded: () => false }))
 
 const { beaconLanding, beaconAction, beaconRevoke } = await import('./outcome-beacon')
@@ -17,6 +19,17 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals() })
 
 describe('browser outcome beacons follow the build-time public flag', () => {
+  it('⛔ flag ON, Analytics on, but the answer was given to a card that did not name this count: nothing is sent or stored', () => {
+    vi.stubEnv('NEXT_PUBLIC_OUTCOME_SESSIONS', '1')
+    named.outcome = false
+    try {
+      beaconLanding(); beaconAction('listing', 'abc')
+      sessionStorage.setItem('eno_osid', 'a'.repeat(32)); beaconAction('listing', 'abc'); beaconJourney('empty_result', 'd1', 'br1')
+      expect(sendBeacon).not.toHaveBeenCalled(); expect(fetchMock).not.toHaveBeenCalled()
+    } finally { named.outcome = true }
+    sessionStorage.clear(); beaconLanding()
+    expect(sendBeacon).toHaveBeenCalledTimes(1)
+  })
   it('flag off (default): no request and no sessionStorage write from landing, action or journey', () => {
     vi.stubEnv('NEXT_PUBLIC_OUTCOME_SESSIONS', '') // off, whatever the shell exports
     const set = vi.spyOn(Storage.prototype, 'setItem')

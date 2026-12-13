@@ -3,8 +3,9 @@
 //   p — personalization: the "For You" and "Recently viewed" rows, ranked on our own servers from
 //       the visitor's on-site searches and views. The view/category history is not even SAVED
 //       without it (src/lib/reco-signals.ts).
-//   a — analytics: Google Analytics 4, the first-touch attribution cookie `eno_attr`, and Microsoft Clarity — the
-//       last only for an answer given to words that name it (src/lib/clarity.ts).
+//   a — analytics: Google Analytics 4, the first-touch attribution cookie `eno_attr`, Microsoft Clarity and eno's own
+//       count of visit outcomes — each of the last two only for an answer given to words that name it (hasClarityConsent,
+//       hasOutcomeConsent below).
 //   d — advertising: Meta Conversions API (browser beacon + server), TikTok Events API (server, and only an answer
 //       given to words that name TikTok — src/lib/tiktok-consent.ts) and Google ad signals.
 // Nothing non-essential runs before an answer, and "no answer" is never read as a yes (PDPL
@@ -22,6 +23,7 @@ import {
   LEGACY_LOCAL_KEY,
   LEGACY_SHARED_KEY,
   NATIVE_UA_RE,
+  OUTCOME_COPY_VERSION,
   isConsentExpired,
   parseConsentV2,
   resolveConsent,
@@ -32,7 +34,7 @@ import {
   type StoredConsent,
 } from './consent-value'
 import { inAppSheetDocument } from '@/lib/app-review-gates'
-import { CONSENT_COPY_KEY, copyRecordNamesClarity, serializeConsentCopy } from './clarity'
+import { CONSENT_COPY_KEY, copyRecordNamesClarity, copyRecordSince, serializeConsentCopy } from './clarity'
 import { adsReaskDue, copyRecordNamesAds } from './adsense'
 
 export type { ConsentAnswer, ConsentFlags, ConsentPurpose } from './consent-value'
@@ -163,6 +165,16 @@ export function hasClarityConsent(): boolean {
   if (!hasAnalyticsConsent()) return false
   const c = readConsent()
   return !!c && copyRecordNamesClarity(localGet(CONSENT_COPY_KEY), c.ts, CONSENT_COPY_VERSION)
+}
+
+/**
+ * Analytics on AND the current answer was given to a card that names eno's own count of visit outcomes
+ * (consent-value.ts OUTCOME_COPY_VERSION). An earlier "yes" never starts it; native forces it off with Analytics.
+ */
+export function hasOutcomeConsent(): boolean {
+  if (!hasAnalyticsConsent()) return false
+  const c = readConsent()
+  return !!c && copyRecordSince(localGet(CONSENT_COPY_KEY), c.ts, OUTCOME_COPY_VERSION, CONSENT_COPY_VERSION)
 }
 
 /**

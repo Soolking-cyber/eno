@@ -27,6 +27,7 @@ import {
 import type { Prisma } from '@/generated/prisma/client'
 import { endCallsOfIn, type EndedCallRow } from '@/lib/calls/server/session'
 import { afterCallEnded } from '@/lib/calls/server/finish'
+import { purgeProfileSessions } from '@/lib/outcome-store'
 
 /** The nil UUID — a value no Profile can hold. An erased person's id in DealConfirmationEvent becomes this (spec v3 A5). */
 export const NIL_UUID = '00000000-0000-0000-0000-000000000000'
@@ -48,6 +49,7 @@ export const NIL_UUID = '00000000-0000-0000-0000-000000000000'
 //  Sign in with Apple: the kept tokens are queued in the same transaction (so the daily retry owns them whatever
 //  happens next), and the person's authorization of eno is REVOKED at Apple before the auth user goes
 //  (Guideline 5.1.1(v), TN3194 — settleAppleTokens below); the result rides back as `apple`.
+//  Visit-outcome records (scripts/outcome-sessions-ddl.mjs) that note their shop or a thread they started.
 //  Kept: reviews the user WROTE are anonymized (author name scrubbed + authorProfileId → null),
 //  resolved report records are DETACHED from the dying listings first so they survive by bare
 //  target/reporter ids for the statutory retention window (e-commerce records: 3 years), and the
@@ -150,6 +152,13 @@ export async function eraseAccount(profileId: string, actor: EraseActor, signals
   // no public URL and are never on the response-path purge; the tombstone sweep removes them.
   const privateRefs: TombstoneRef[] = []
   await db.$transaction(async (tx) => {
+    // ⛔ VISIT-OUTCOME RECORDS FIRST (scripts/outcome-sessions-ddl.mjs, 2026-12-13): they hold a shop or thread id and no
+    // profile id, with no foreign key, so they can be found only while the storefront and the conversations still exist.
+    // Guarded by to_regclass like the tables below: a database the DDL has not reached erases exactly as before.
+    const outcomeTables = await tx.$queryRaw<{ outcomes: boolean }[]>`SELECT to_regclass('public.outcome_action') IS NOT NULL AS outcomes`
+    if (outcomeTables[0]?.outcomes) {
+      await purgeProfileSessions({ query: (q, v = []) => tx.$queryRawUnsafe(q, ...v) as Promise<never[]>, exec: (q, v = []) => tx.$executeRawUnsafe(q, ...v) }, profile.id, true)
+    }
     const s = await tx.seller.findUnique({ where: { ownerId: profile.id }, select: { id: true, avatarUrl: true, bannerUrl: true } })
     if (s) {
       const listings = await tx.listing.findMany({ where: { sellerId: s.id }, select: { id: true, images: true, video: true } })

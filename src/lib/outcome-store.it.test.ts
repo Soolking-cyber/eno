@@ -1,6 +1,6 @@
 // REAL-POSTGRES integration for the outcome export (task 08). Runs only with ENO_IT_DATABASE_URL pointing at a scratch DB whose
 // NAME ends in `_it` (never the :5433 tunnel); otherwise skipped. Needs scripts/outcome-sessions-ddl.mjs applied to it.
-//   ENO_IT_DATABASE_URL=postgresql://postgres@127.0.0.1:5544/eno_growth_it npx vitest run src/lib/outcome-store.it.test.ts
+//   U=postgresql://postgres@127.0.0.1:5544/eno_growth_it; DATABASE_URL=$U DIRECT_URL=$U ENO_IT_DATABASE_URL=$U npx vitest run src/lib/outcome-store.it.test.ts
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import pg from 'pg'
 import { buildReachExport } from './outcome-export'
@@ -70,6 +70,26 @@ run('outcome store on real Postgres', () => {
     expect((await pool.query(`select id from outcome_session where id like 'it-acct-%' order by id`)).rows.map((r) => r.id)).toEqual(['it-acct-other-0000000001', 'it-acct-owner-0000000001'])
     await purgeProfileSessions(sql, P.seller)
     expect((await pool.query(`select id from outcome_session where id like 'it-acct-%'`)).rows.map((r) => r.id)).toEqual(['it-acct-other-0000000001'])
+  })
+
+  it('account ERASURE, through a real Prisma transaction as account-erasure.ts runs it: the shop\'s own records and everyone\'s contacts with the shop go; a withdrawal leaves those contacts', async () => {
+    const { db } = await import('./db')
+    const recent = Date.now() - DAY
+    const erase = (id: string, erasing: boolean) => db.$transaction(async (tx) => {
+      const there = await tx.$queryRaw<{ outcomes: boolean }[]>`SELECT to_regclass('public.outcome_action') IS NOT NULL AS outcomes`
+      expect(there[0].outcomes).toBe(true)
+      await purgeProfileSessions({ query: (q, v = []) => tx.$queryRawUnsafe(q, ...v) as Promise<never[]>, exec: (q, v = []) => tx.$executeRawUnsafe(q, ...v) }, id, erasing)
+    })
+    const left = async () => (await pool.query(`select id from outcome_session where id like 'it-erase-%' order by id`)).rows.map((r) => r.id)
+    await sess('it-erase-buyer1-00000001', 'unknown', recent); await sess('it-erase-buyer2-00000001', 'unknown', recent); await sess('it-erase-owner-000000001', 'unknown', recent); await sess('it-erase-other-000000001', 'unknown', recent)
+    await act('it-erase-buyer1-00000001', 'contact', 'it-L1', recent, 'it-c1', null); await act('it-erase-buyer2-00000001', 'contact', 'it-L1', recent, 'it-c2', null)
+    await act('it-erase-owner-000000001', 'listing', 'it-L1', recent, null, 'it-seller'); await act('it-erase-other-000000001', 'listing', 'it-L9', recent, null, 'someone-else')
+    await erase(P.b1, true)
+    expect(await left()).toEqual(['it-erase-buyer2-00000001', 'it-erase-other-000000001', 'it-erase-owner-000000001'])
+    await erase(P.seller, false) // Analytics switched off: only the shop's own listing record
+    expect(await left()).toEqual(['it-erase-buyer2-00000001', 'it-erase-other-000000001'])
+    await erase(P.seller, true)
+    expect(await left()).toEqual(['it-erase-other-000000001'])
   })
 
   it('store helpers: dedupe on retry, started-at lookup, purge cascades', async () => {
