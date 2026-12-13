@@ -232,11 +232,17 @@ const ARM_AFTER_MS = 400
  * could see, storing nothing — opus caught that shape at plan time.)
  * ⚠️ `.overlay-scrim` is the one class every scrimmed overlay renders while open — ui/dialog,
  * sheet, drawer, alert-dialog, select, dropdown, combobox, and the explorer's area filter and
- * custom select — and none of them keep it mounted when closed, so it is the "something else owns
- * the screen" signal (back-to-top reads the same idea off data-slots).
+ * custom select — so it is the "something else owns the screen" signal (back-to-top reads the same
+ * idea off data-slots). ⛔ BUT ONLY AN OPEN ONE: some of them keep the scrim MOUNTED after closing,
+ * `hidden` + `data-closed` (measured on eno.vn 2026-12-13: the header's currency picker, used and
+ * closed in the first 4 s of a visit, left one in the page, so this returned true for the rest of
+ * the page load and neither the cookie card's automatic prompt nor the sign-up prompt ever showed).
+ * Same guard as the wrapper's CSS below (commit 8, the footer "Cookie settings") and back-to-top's — written as two
+ * :not()s here, because a selector LIST inside :not() makes querySelector THROW in an old WebView, where CSS only drops the rule.
  */
 export function screenBusy(): boolean {
-  return document.documentElement.classList.contains('kb-open') || document.querySelector('.overlay-scrim') !== null
+  return document.documentElement.classList.contains('kb-open')
+    || document.querySelector('.overlay-scrim:not([hidden]):not([data-closed])') !== null
 }
 /** How often the auto-prompt re-checks `screenBusy()` — only while it is waiting or on screen. */
 const BUSY_POLL_MS = 250

@@ -3,7 +3,7 @@ import * as React from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { LanguageProvider } from '@/context/language-context'
-import { CookieConsent } from './cookie-consent'
+import { CookieConsent, screenBusy } from './cookie-consent'
 import { consentAnswered, hasAdConsent, hasAnalyticsConsent, personalizationAllowed, readConsent, setConsent } from '@/lib/consent'
 import { CONSENT_COPY_VERSION } from '@/lib/consent-value'
 import { consentClearance, setConsentClearance } from '@/lib/consent-clearance'
@@ -696,6 +696,50 @@ describe('CookieConsent — the bar', () => {
     const t = tokens(bar()!.parentElement!)
     expect(t).not.toContain('[body:has(.overlay-scrim)_&]:hidden')
     expect(t.filter((x) => x.includes('overlay-scrim')).every((x) => x.includes(':not([hidden],[data-closed])'))).toBe(true)
+  })
+
+  it('⛔ screenBusy() (shared with the sign-up prompt) counts only an OPEN scrim: hidden, data-closed or both is not busy', () => {
+    const s = document.createElement('div')
+    s.className = 'overlay-scrim'
+    document.body.appendChild(s)
+    try {
+      expect(screenBusy()).toBe(true)
+      s.setAttribute('hidden', '')
+      expect(screenBusy()).toBe(false)
+      s.setAttribute('data-closed', '')
+      expect(screenBusy()).toBe(false)
+      s.removeAttribute('hidden')
+      expect(screenBusy()).toBe(false)
+    } finally { s.remove() }
+  })
+
+  it('⛔ the automatic prompt waits behind an OPEN scrim, never behind a CLOSED one (a used picker keeps its scrim mounted)', async () => {
+    // Measured on eno.vn 2026-12-13: the header's currency picker used and closed in the first 4 s left
+    // `.overlay-scrim[hidden][data-closed]` in the page, and the card never showed on that page load.
+    mount()
+    const closed = document.createElement('div')
+    closed.className = 'overlay-scrim'
+    closed.setAttribute('hidden', '')
+    closed.setAttribute('data-closed', '')
+    document.body.appendChild(closed)
+    try {
+      await advance(6_000)
+      expect(bar()).not.toBeNull()
+    } finally { closed.remove() }
+  })
+
+  it('the automatic prompt still waits while a scrim is open, and comes when it closes (stays mounted, data-closed)', async () => {
+    mount()
+    const scrim = document.createElement('div')
+    scrim.className = 'overlay-scrim'
+    document.body.appendChild(scrim)
+    try {
+      await advance(6_000)
+      expect(bar()).toBeNull()
+      scrim.setAttribute('data-closed', '')
+      await advance(250)
+      expect(bar()).not.toBeNull()
+    } finally { scrim.remove() }
   })
 
   it('⛔ waits while the keyboard is up', async () => {
