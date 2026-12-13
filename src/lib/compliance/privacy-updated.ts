@@ -340,7 +340,11 @@
 // device-storage rows name eno:noads, eno:fav-asked and eno:fav-code. It ships with the Quy chế's version 13, on its day
 // (REGULATIONS_AMENDMENT). ⛔ If that deploy slips past 2026-12-03 ICT, re-date both, and the "3 December 2026" the paragraph
 // prints, and retake the fingerprint. The owner, asked about the timing: "1 yes" (2026-12-03).
-export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-03'
+// 2026-12-13 (owner, asked for "the privacy-policy line for the tracking session": "1 ok"): "Visit outcomes" — the consent-gated
+// visit record (Analytics only; 28 weeks; deleted on withdrawal), its on-device row (eno_osid) and the legal-basis sentence.
+// Outside any amendment; live with the deploy that carries it, BEFORE OUTCOME_SESSIONS is switched on (release notes step 4).
+// ⛔ If that deploy slips past 2026-12-13 ICT, re-date this to the day it runs and retake the fingerprint.
+export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-13'
 
 /**
  * ⛔ THE TEXT THAT DATE DATES — a fingerprint of /privacy as rendered (both editions, English and Vietnamese), checked
@@ -369,4 +373,5 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-03'
 // 2026-12-02 again (same day): "How long we keep your data" — removed listings' information one year, as text; transaction
 // records at least three — with the Quy chế's version 12, dated above. ⛔ Re-date both together if that deploy slips. Retaken then.
 // 2026-12-03: more ad places and "Remove ads" on Google's word — with the Quy chế's version 13, dated above. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = 'cda1b1e5fdc353f3'
+// 2026-12-13: "Visit outcomes" (the consent-gated visit record, its eno_osid row, the legal-basis sentence) — dated above. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = '06ad6d53ed7af445'
