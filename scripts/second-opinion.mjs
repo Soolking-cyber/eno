@@ -552,7 +552,8 @@ const REVIEWERS = [
     // ⛔ OPUS 5.5 AT HIGH SINCE 2026-09-25 — owner: "make sure the 2n opinion is opus 5.5 with high reasoning".
     // Probed before pinning: `claude -p --model claude-opus-5-5 --effort high` answered and its modelUsage
     // reported claude-opus-5-5 (an unknown id would not prove itself — check modelUsage, not the exit code).
-    args: ['-p', '--model', 'claude-opus-5-5', '--effort', 'high', '--permission-mode', 'plan'],
+    // --strict-mcp-config: without it every review loaded the machine's MCP servers (239 runs in a week, 0 MCP calls, 2026-12-13).
+    args: ['-p', '--model', 'claude-opus-5-5', '--effort', 'high', '--permission-mode', 'plan', '--strict-mcp-config'],
     stdin: true,
   },
 ]

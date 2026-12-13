@@ -111,38 +111,10 @@ seat to claim, so `$ENO_SESSION` is meaningless — ignore it if you see it set.
 marketplace eno.forum reach app"_). eno.forum is the Reach app (separate repo `~/eno-reach-next.noindex`); `eno-deploy.sh`
 builds, swaps, verifies and purges `eno-vn` only (eno.vn's zone only), and `eno-forum-app` is not part of it — the
 crons it answered (storage-tombstones, visa-retention) run on eno.vn :3001. The `IS_SERVICES` code and `.svc.`
-files remain in the tree, but no services image is built — so the "both sites" rule below, the table and the per-site config
-are history, not a live second deployment.
+files remain in the tree, but no services image is built — so the "both sites" rule, the per-site config
+and the eno.forum column of the table under Shipping are history. ⛔ That table's eno.vn column is still the live legal boundary.
 
-**Owner's words: _"make sure all fixes reach forum too unless i specify visa itinerary fix"_.**
-
-The DEFAULT is both. eno.vn and eno.forum are one codebase deployed twice, so a change under
-`src/**` reaches both for free — the burden of proof is on gating, not on sharing. Gate with
-`IS_MARKETPLACE` / `IS_SERVICES` **only** for the legal boundary: visa, itinerary, PayPal, and
-copy that names them. Nothing else. A bug fix, a layout change, an auth fix, a footer field is
-for both sites unless the owner says otherwise.
-
-### ⚠️ THE TRAP IS CONFIG, NOT CODE — it is per-site and silently only ever gets done once
-
-Code is shared automatically. Everything AROUND the code is duplicated per site and has no
-compiler to catch a half-applied change. Both of these were found on 2026-08-02, each shipped
-to eno.vn and quietly skipped on eno.forum:
-
-- **Turnstile hostname allowlist** held only `eno.vn`, while BOTH editions ship the same site
-  key — so the widget threw `110200` on eno.forum, no token was ever minted, and **email
-  sign-in was failing for every real forum user**. Verified by rendering the widget under three
-  origins; fixed to `eno.vn, www.eno.vn, eno.forum, www.eno.forum, localhost`.
-- **The forum's Cache Rule matched `http.host eq "eno.forum"`** — the APEX — while
-  `NEXT_PUBLIC_APP_URL` for the services edition is `https://www.eno.forum`. So every real
-  request was uncached (`DYNAMIC`) while the apex showed `HIT`, which is exactly the shape that
-  makes a spot-check say "working". Both zones now match `http.host in {apex www}`.
-  ⚠️ Its sibling `_next/image` rule tested `starts_with(http.request.full_uri, "/_next/image")`
-  — `full_uri` is the COMPLETE url (`https://host/...`), so that can never be true and the rule
-  had never once matched. Use `http.request.uri.path`.
-
-So when a change touches any of these, do it TWICE and verify TWICE:
-Cloudflare zones (`eno.vn` = `55e558b6…`, `eno.forum` = `cc81e3ff…`) · Secret Manager
-(`eno-root-env`, `eno-services-env`) · Turnstile · Supabase URL config. (Cloud Build triggers: gone, 2026-08-22.)
+History, word for word (the "both sites" rule, its per-site config traps, the Turnstile hostname allowlist behind sign-in error `110200`, the Cloudflare rule mistakes): `docs/history/two-sites-2026-08.md`.
 
 ## ⛔ DEPLOY ONLY WHEN THE OWNER SAYS "DEPLOY" (owner, 2026-08-02)
 
