@@ -21,7 +21,7 @@ const NOT_DEVICE = /(^|[^\p{L}\p{N}])(screen model|spare|replacement|keyboard|ca
  *  Ultra, orange strap" is the watch. */
 const ACCESSORY_FIRST = /(^|[^\p{L}\p{N}])(straps?|battery|screen|lens|glass|dây|quai|kính|màn hình|pin|vỏ|linh kiện|hộp)(?=[^\p{L}\p{N}]|$)/iu
 
-const UNREAD_TIER = /^(\+|\s+(pro|max|plus|ultra|fe|lite|mini|flip|fold|neo|turbo)\b)/i
+const UNREAD_TIER = /^(\+|\s?[gt]b\b|\s+(pro|max|plus|ultra|fe|lite|mini|flip|fold|neo|turbo)\b)/i
 
 /** "pro max" → "Pro Max", "fe" → "FE", "x9d" → "X9d" (a code keeps its capital and its small suffix). */
 const word = (w: string): string =>
@@ -51,7 +51,7 @@ const RULES: readonly Rule[] = [
   r('phone', 'huawei', /\bhuawei\s+matepad\s+(12)\s+x\b/i, () => 'MatePad 12 X'),
   r('phone', 'vivo', /\bvivo\s+([vxy]\d{2,3}[a-z]?)(\s+(?:lite|pro|plus|ultra|fe))?\b/i, (m) => `${tidy(m[1])}${opt(m[2])}`),
   r('phone', 'nubia', /\bnubia\s+air\b/i, () => 'Nubia Air'),
-  r('phone', 'realme', /\brealme\s+(\d{1,2}[a-z]?)(\s+(?:pro|t))?\b(?!\s?[gt]b)/i, (m) => `Realme ${m[1]}${opt(m[2])}`),
+  r('phone', 'realme', /\brealme\s+(?![45]g\b)(\d{1,2}[a-z]?)(\s+(?:pro|t))?\b(?!\s?[gt]b)/i, (m) => `Realme ${m[1]}${opt(m[2])}`),
   r('phone', 'tecno', /\btecno\s+(camon|spark|pova\s+curve)\s+(\d{1,2})(\s+pro)?\b/i, (m) => `${tidy(m[1])} ${m[2]}${opt(m[3])}`),
   r('phone', 'tcl', /\btcl\s+(\d{2,3})(\s?se|\s+nxtpaper)?\b(?!\s?[gt]b)/i, (m) => `TCL ${m[1]}${/se/i.test(m[2] ?? '') ? ' SE' : m[2] ? ' NXTPAPER' : ''}`),
   r('phone', 'itel', /\bitel\s+(it\d{4}|p\d{2})(\s+plus)?\b/i, (m) => `${/^it/i.test(m[1]) ? m[1].toLowerCase() : m[1].toUpperCase()}${opt(m[2])}`),
@@ -122,8 +122,8 @@ export function titleModel(title: string, subcategorySlug: string | null): Title
   for (const rule of RULES) {
     if (rule.subs !== kind) continue
     const m = t.match(rule.re)
-    // A "+" or a tier word the rule did not read is another product ("realme 12 Pro+", "vivo Y500 Max"): no name beats the
-    // smaller one's.
+    // A "+" or a tier word the rule did not read is another product ("realme 12 Pro+", "vivo Y500 Max"), and a unit means the
+    // number was memory ("Victus 16 GB"): no name beats a wrong one.
     if (m && (ACCESSORY_FIRST.test(t.slice(0, m.index)) || UNREAD_TIER.test(t.slice((m.index ?? 0) + m[0].length)))) return null
     if (m) return { brandSlug: rule.brand, model: rule.name(m).replace(/\s+/g, ' ').trim() }
   }
