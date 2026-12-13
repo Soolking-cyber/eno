@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { currentAppleClaims, getCurrentProfile } from '@/lib/admin'
+import { currentAppleClaims, getCurrentClaims, getCurrentProfile } from '@/lib/admin'
 import { rateLimit } from '@/lib/ratelimit'
 import { appleStatusAfterErasure, eraseAccount } from '@/lib/core/account-erasure'
 import { appReviewGate } from '@/lib/app-review-gates'
 import { COMPANY } from '@/lib/site-legal'
+import { noteSignOut } from '@/lib/sign-in-record'
 
 // ── Self-service account deletion (PDPL 91/2025: delete ≤20 days — we do it now) ──
 //
@@ -68,6 +69,7 @@ export async function POST(req: Request) {
 
   // The session's own word on Apple (verified locally, no round trip): it can only ADD the Apple notice (C1).
   const claims = await currentAppleClaims()
+  const session = await getCurrentClaims() // read while the account exists: a token due for a refresh could not be refreshed after
   const result = await eraseAccount(profile.id, { kind: 'self' }, { appleLinked: claims?.appleLinked === true })
   if (!result.ok) {
     if (result.code === 'under_review') {
@@ -80,6 +82,9 @@ export async function POST(req: Request) {
     }
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
+  // The session ended here: its time and address are kept for the period the law asks (src/lib/sign-in-record.ts). Written after the
+  // answer; never throws.
+  noteSignOut(session, req.headers)
   // `apple` (none | revoked | queued | manual — EraseResult in src/lib/core/account-erasure.ts): the deletion
   // dialog shows its last notice — "remove eno in your Apple Account" — for queued and manual.
   return NextResponse.json({ ok: true, apple: result.apple })

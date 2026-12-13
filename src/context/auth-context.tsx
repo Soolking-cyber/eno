@@ -17,6 +17,7 @@ import type { SignInGate, SignInMethod } from '@/lib/signup-prompt'
 import { warmFacebookSignIn } from '@/lib/facebook-flag'
 import { announceSignedInAccount } from '@/lib/signed-in-account'
 import { syncHiddenSellers } from '@/lib/hidden-sellers'
+import { noteSigningOut } from '@/lib/sign-out-note'
 /**
  * ⚠️ THE IDENTITY RULES LIVE IN A PURE MODULE — see auth-identity.ts for why (they shipped wrong
  * once, and testing them must not drag next/navigation and the Supabase browser client along).
@@ -836,9 +837,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch { /* push not supported / no reg — nothing to tear down */ }
 
     const { createSupabaseBrowser } = await import('@/lib/supabase/browser')
+    const auth = createSupabaseBrowser().auth
+    // Where this session ends from (src/lib/sign-out-note.ts). Reading the token is instant unless it is due a refresh on a bad connection:
+    // then the sign-out goes ahead without the note after a second.
+    await Promise.race([
+      auth.getSession().then(({ data }) => noteSigningOut(data.session?.access_token)).catch(() => {}),
+      new Promise((resolve) => setTimeout(resolve, 1_000)),
+    ])
     // `=== 'global'` only: a caller that hands `signOut` straight to an onClick passes a click event here, which must
     // mean the default. supabase-js's OWN default is global, so this always says which.
-    const { error } = await createSupabaseBrowser().auth.signOut({ scope: opts?.scope === 'global' ? 'global' : 'local' })
+    const { error } = await auth.signOut({ scope: opts?.scope === 'global' ? 'global' : 'local' })
     setUser(null)
     setIdentity(null)
     // Clear the per-account device data (inbox + thread caches, saved, dashboard, notifications, the

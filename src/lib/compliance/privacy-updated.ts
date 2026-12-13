@@ -344,6 +344,10 @@
 // visit record (Analytics only; 28 weeks; deleted on withdrawal), its on-device row (eno_osid) and the legal-basis sentence.
 // Outside any amendment; live with the deploy that carries it, BEFORE OUTCOME_SESSIONS is switched on (release notes step 4).
 // ⛔ If that deploy slips past 2026-12-13 ICT, re-date this to the day it runs and retake the fingerprint.
+// 2026-12-13 AGAIN (the same day, the next deploy): "Visit outcomes" counts only a choice made after the consent question named eno's own
+// count, and account deletion erases its records; and "Sign-in records" (owner: "we have to legally keep user data for 12 months") — account,
+// times and IP address, at least 12 months, kept past an account deletion (src/lib/sign-in-record.ts; Decree 333/2026 Art 16.6).
+// ⛔ The day THAT deploy runs: re-date and retake if it is not 2026-12-13 ICT — the gate cannot notice, the live value is already this day.
 export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-13'
 
 /**
@@ -374,4 +378,5 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-13'
 // records at least three — with the Quy chế's version 12, dated above. ⛔ Re-date both together if that deploy slips. Retaken then.
 // 2026-12-03: more ad places and "Remove ads" on Google's word — with the Quy chế's version 13, dated above. Retaken here.
 // 2026-12-13: "Visit outcomes" (the consent-gated visit record, its eno_osid row, the legal-basis sentence) — dated above. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = 'f154cfd800ab9dc2'
+// 2026-12-13 again (same day): the "Visit outcomes" conditions and "Sign-in records" — dated above. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = '321c21f0ab81573a'

@@ -30,6 +30,7 @@ vi.mock('@/lib/ratelimit', () => ({ rateLimit: async () => ({ success: true, res
 vi.mock('@/lib/teachers/export', () => ({ teacherExportOf: async () => null }))
 vi.mock('@/lib/teachers/draft', () => ({ teacherDraftExportOf: async () => null }))
 vi.mock('@/lib/kyc/export', () => ({ identityVerificationExportOf: async () => null }))
+vi.mock('@/lib/sign-in-record', () => ({ signInExportOf: async (id: string) => ({ sessions: [{ ip: '203.0.113.9', of: id }], log: [{ action: 'login' }] }) }))
 vi.mock('@/lib/trust', () => ({ describeTrustEvent: () => '' }))
 vi.mock('@/lib/db', () => {
   /** Any model, any read: nothing (null for a single row, [] for a list). */
@@ -171,5 +172,11 @@ describe('GET /api/account/export — the consent records', () => {
     h.signedIn = false
     expect((await GET()).status).toBe(401)
     expect(h.consentQuery).toBeNull()
+  })
+})
+
+describe('GET /api/account/export — sign-in records (2026-12-13)', () => {
+  it('the times and addresses of the caller’s own sessions are in the copy, as /privacy says', async () => {
+    expect((await (await GET()).json()).signIns).toEqual({ sessions: [{ ip: '203.0.113.9', of: 'p1' }], log: [{ action: 'login' }] })
   })
 })

@@ -8,6 +8,7 @@ import { getCurrentProfile } from '@/lib/admin'
 import { rateLimit } from '@/lib/ratelimit'
 import { describeTrustEvent } from '@/lib/trust'
 import { MODERATION_ACTOR_ID } from '@/lib/service-deal-server'
+import { signInExportOf } from '@/lib/sign-in-record'
 
 // Self-service data export (PDPL access right — "copies provided within 10 days";
 // this does it instantly). Returns EVERYTHING we hold about the authenticated
@@ -111,6 +112,9 @@ export async function GET() {
       shared: Object.fromEntries(Object.entries(r.identity_data ?? {}).filter(([k]) => !/token|secret/i.test(k))),
     })))
     .catch(() => null)
+  // Sign-in records (2026-12-13): the times and addresses of this account's sessions, and the auth server's own log of them. Null when they
+  // cannot be read here — said, not hidden.
+  const signIns = await signInExportOf(profile.id).catch(() => null)
   // Consent records this account acted under (2026-10-15): reading a CV with the AI — the notice version and its hash,
   // never a value from the CV (src/app/api/teachers/me/import) — and (2026-10-21) "Improve with AI" on the About text:
   // the notice version and its hash, what was sent as counts and flags, the outcome, never the text
@@ -189,6 +193,7 @@ export async function GET() {
     teacherProfileDraft: teacherDraft,
     teacherZaloNumbersSeen: zaloRevealed,
     signInMethods,
+    signIns,
     consentRecords,
     identityVerifications,
     serviceDeals: { confirmations: dealConfirmations, events: dealConfirmationEvents },

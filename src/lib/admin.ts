@@ -12,6 +12,7 @@ import { logError } from '@/lib/log'
 import { isAppleLinked } from '@/lib/apple-signin'
 import { isFacebookLinked } from '@/lib/facebook-signin'
 import { phoneConfirmationTrusted } from '@/lib/auth-policy'
+import { noteSession } from '@/lib/sign-in-record'
 
 /**
  * Comma-separated allowlist from ADMIN_EMAILS (server-only env).
@@ -215,11 +216,20 @@ const currentClaims = cache(async (): Promise<Record<string, unknown> | null> =>
   try {
     const supabase = await createSupabaseServer()
     const { data, error } = await supabase.auth.getClaims(await bearerToken())
-    return error ? null : ((data?.claims as Record<string, unknown> | undefined) ?? null)
+    const claims = error ? null : ((data?.claims as Record<string, unknown> | undefined) ?? null)
+    // The address a session is first seen from (src/lib/sign-in-record.ts): on unless SIGN_IN_RECORD=0, one Set lookup once noted,
+    // written after the response, and it never throws.
+    if (claims) await noteSession(claims)
+    return claims
   } catch {
     return null
   }
 })
+
+/** The caller's locally verified claims, for a route that must name the SESSION and not only the account (api/auth/signed-out). Opens no door. */
+export async function getCurrentClaims(): Promise<Record<string, unknown> | null> {
+  return currentClaims()
+}
 
 export async function getCurrentProfileId(): Promise<string | null> {
   const sub = (await currentClaims())?.sub

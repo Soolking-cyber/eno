@@ -54,6 +54,8 @@ export const NIL_UUID = '00000000-0000-0000-0000-000000000000'
 //  resolved report records are DETACHED from the dying listings first so they survive by bare
 //  target/reporter ids for the statutory retention window (e-commerce records: 3 years), and the
 //  identity-verification RECORD survives pseudonymised (docs/compliance-2026.md §4.2).
+//  Kept too: sign-in records (src/lib/sign-in-record.ts — account id, times, IP address) and GoTrue's own sign-in log, for the 12 months
+//  Decree 333/2026 Art 16.6(c) asks for. /privacy says so.
 //
 // INVESTIGATION HOLD: an account that is held/suspended or the target of OPEN reports is not erased
 // (evidence destruction by scammers); the caller reports `under_review`. An admin resolves the

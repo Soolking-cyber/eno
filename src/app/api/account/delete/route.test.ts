@@ -15,6 +15,7 @@ const h = vi.hoisted(() => ({
   after: 'manual' as string | null,
   calls: [] as string[],
   eraseArgs: [] as unknown[][],
+  signedOut: [] as unknown[],
 }))
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/db', () => ({
@@ -23,7 +24,9 @@ vi.mock('@/lib/db', () => ({
 vi.mock('@/lib/admin', () => ({
   getCurrentProfile: async () => h.profile,
   currentAppleClaims: async () => { h.calls.push('claims'); return h.claims },
+  getCurrentClaims: async () => { h.calls.push('session'); return { sub: 'p1', session_id: 's1' } },
 }))
+vi.mock('@/lib/sign-in-record', () => ({ noteSignOut: (c: unknown) => { h.calls.push('sign-out-noted'); h.signedOut.push(c) } }))
 vi.mock('@/lib/ratelimit', () => ({ rateLimit: async (_k: string, id: string) => { h.calls.push(`limit:${id}`); return { success: !h.limited } } }))
 vi.mock('@/lib/core/account-erasure', () => ({
   eraseAccount: async (...args: unknown[]) => { h.calls.push('erase'); h.eraseArgs.push(args); return h.result },
@@ -44,6 +47,7 @@ beforeEach(() => {
   h.after = 'manual'
   h.calls = []
   h.eraseArgs = []
+  h.signedOut = []
 })
 
 describe('POST /api/account/delete', () => {
@@ -55,9 +59,16 @@ describe('POST /api/account/delete', () => {
       expect(await res.json()).toEqual({ ok: true, apple })
     }
   })
+  it('the session that deleted the account is noted as signed out, after the deletion (sign-in records)', async () => {
+    await del()
+    expect(h.signedOut).toEqual([{ sub: 'p1', session_id: 's1' }])
+    expect(h.calls.indexOf('sign-out-noted')).toBeGreaterThan(h.calls.indexOf('erase'))
+    expect(h.calls.indexOf('session')).toBeLessThan(h.calls.indexOf('erase')) // read while the account still exists
+  })
   it('the investigation hold is unchanged', async () => {
     h.result = { ok: false, code: 'under_review' }
     const res = await del()
+    expect(h.signedOut).toEqual([]) // nothing was deleted: still signed in
     expect(res.status).toBe(409)
     expect(await res.json()).toMatchObject({ error: 'under_review' })
   })

@@ -333,6 +333,36 @@ describe('AuthProvider — signOut leaves nothing of the seller behind on a shar
       expect(signOut).toHaveBeenCalledWith({ scope })
     })
 
+    it('⛔ tells the server first, with the session’s own token and NO cookie — and a server that never answers does not hold the sign-out', async () => {
+      const order: string[] = []
+      const inits: Array<RequestInit | undefined> = []
+      const signOut = vi.fn(() => { order.push('signed out'); return Promise.resolve({ error: null }) })
+      createSupabaseBrowser.mockImplementation(() => ({ auth: { ...fakeClient().auth, getSession: () => Promise.resolve({ data: { session: { access_token: 'tok' } } }), signOut } }) as never)
+      vi.stubGlobal('fetch', vi.fn((url: string, init?: RequestInit) => {
+        if (String(url) !== '/api/auth/signed-out') return Promise.resolve(new Response('{}'))
+        order.push('note'); inits.push(init)
+        return new Promise(() => {}) // never answers
+      }))
+      render(<AuthProvider><ScopeProbe /></AuthProvider>)
+      await act(async () => { screen.getByRole('button').click() })
+      await act(async () => { await vi.dynamicImportSettled() })
+      expect(order).toEqual(['note', 'signed out'])
+      // Asserted HERE, not inside the fake fetch: the note swallows what its fetch throws. A cookie would let the answer set a new session.
+      expect(inits).toEqual([{ method: 'POST', keepalive: true, credentials: 'omit', headers: { authorization: 'Bearer tok' } }])
+    })
+    it('⛔ a token that cannot be read in time (a refresh on a bad connection) holds the sign-out one second at most', async () => {
+      const signOut = vi.fn(() => Promise.resolve({ error: null }))
+      let boot = true // the provider's own first read answers; the sign-out's never does
+      createSupabaseBrowser.mockImplementation(() => ({ auth: { ...fakeClient().auth, getSession: () => (boot ? Promise.resolve({ data: { session: null } }) : new Promise(() => {})), signOut } }) as never)
+      render(<AuthProvider><ScopeProbe /></AuthProvider>)
+      await act(async () => { await vi.dynamicImportSettled() })
+      boot = false
+      await act(async () => { screen.getByRole('button').click(); await vi.dynamicImportSettled() })
+      expect(signOut).not.toHaveBeenCalled()
+      await act(async () => { await vi.advanceTimersByTimeAsync(1_000) })
+      expect(signOut).toHaveBeenCalledWith({ scope: 'local' })
+    })
+
     function Failing({ opts, onError }: { opts?: { scope: 'global' | 'local' }; onError: (e: unknown) => void }) {
       const { signOut } = useAuth()
       return <button type="button" onClick={() => { signOut(opts).catch(onError) }}>sign out</button>
