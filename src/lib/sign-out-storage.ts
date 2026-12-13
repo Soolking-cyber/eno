@@ -26,6 +26,7 @@ export const SIGN_OUT_LOCAL_KEYS: readonly string[] = [
   'eno-dashboard', //          seller dashboard cache — src/hooks/use-dashboard.ts CACHE_KEY
   'eno-notifs', //             notifications cache — src/context/notifications-context.tsx
   'eno-listing-draft', //      the unpublished /post draft text — src/components/marketplace/post-wizard.tsx
+  'eno-price-handoff', //      a price confirmed on the calculator, waiting for /post — src/lib/price-handoff.ts HANDOFF_KEY
   'eno:ai_chat_v1', //         the eno AI conversation — src/app/[lang]/messages/ai/page.tsx STORE_KEY
   'eno.teacherDraft.v1', //    the teacher-profile draft — src/components/teachers/teacher-form.tsx DRAFT_KEY
 ]

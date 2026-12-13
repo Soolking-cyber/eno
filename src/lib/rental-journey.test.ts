@@ -134,7 +134,9 @@ describe('the verdict', () => {
     const idx = computeRentIndex(rows as never, new Map(), new Date('2026-12-10T00:00:00Z'), new Map())
     expect(rentCheckData(idx).districts.find((d) => d.slug === 'd1')).toBeUndefined()
   })
-  it('neighbours are symmetric and sizes step one rung', () => {
+  it('every neighbour is a known district, none names itself, District 9 never offers District 12 (they do not touch); sizes step one rung', () => {
+    for (const [a, list] of Object.entries(NEARBY_DISTRICTS)) expect(list, a).not.toContain(a)
+    expect(NEARBY_DISTRICTS.d9).toEqual(['thu-duc', 'd2'])
     for (const [a, list] of Object.entries(NEARBY_DISTRICTS)) for (const b of list) expect(NEARBY_DISTRICTS[b], `${a}->${b}`).toBeDefined()
     expect(adjacentKinds('br1')).toEqual(['studio', 'br2'])
     expect(adjacentKinds('studio')).toEqual(['br1'])

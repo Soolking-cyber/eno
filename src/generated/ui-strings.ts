@@ -2845,6 +2845,7 @@ export const UI_STRINGS: string[] = [
   "Once you type a query, matching what you asked for takes the lead — a trusted seller with the wrong item does not help you — but trust remains a heavyweight co-factor:",
   "One amount at a time: a range such as 15–20tr is refused.",
   "One bag. eno Trading sells every lot from one 60 kg bag, the standard jute export bag for green coffee, and packs 50 kg PP bags on request. A 20 ft container holds 320 bags, or 19.2 tonnes.",
+  "One exception: if you press “Continue to post with this price”, what you confirmed is kept on this device for the posting form.",
   "One last step: eno could not be removed from your Apple Account automatically. Please remove it yourself in your Apple Account settings, under Sign in with Apple.",
   "One line schools read first — at least 10 characters.",
   "One moment — I was still connecting. Say that again?",

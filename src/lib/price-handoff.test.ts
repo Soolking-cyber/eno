@@ -112,7 +112,8 @@ describe('never overwrites a draft unasked', () => {
     expect(handoff).toBeGreaterThan(restore)
     expect(w).toContain('planHandoff(h, restoring)')
     expect(w).toContain("mode: 'ask'")
-    expect(w).toMatch(/!embedded && !edit && PRICE_HANDOFF_ON\(\)\) \{\s*const h = readHandoff/)
+    // Read (and cleared once expired) on every open; USED only on the stand-alone /post with the control on.
+    expect(w).toMatch(/!embedded && !edit && PRICE_HANDOFF_ON\(\)\) \{\s*const plan = planHandoff\(h, restoring\)/)
     // the only writer of the draft key stays the autosave: the hand-off module never touches it
     expect(readFileSync(join(__dirname, 'price-handoff.ts'), 'utf8').match(/localStorage\.(set|remove)Item\('eno-listing-draft/g)).toBeNull()
   })

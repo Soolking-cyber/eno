@@ -34,6 +34,12 @@ const TEXT = {
   // A checklist's line under its list, and its "how it works" heading: "Cách tính" (how it is worked out) would be wrong for one.
   ticks: { en: 'Your ticks stay in this browser and are never sent.', vi: 'Các mục bạn đánh dấu chỉ lưu trên trình duyệt này, không gửi đi đâu.' },
   howToUse: { en: 'How to use it', vi: 'Cách dùng' },
+  // ⛔ TRUE ONLY WITH THE PRICE HAND-OFF ON: "Is anything I type stored?" answers no, and that panel keeps what the seller confirms (price-handoff.ts).
+  // Added beside the answer, never into the spec: the spec is the text a person approved in Reach, held by its digest.
+  handoff: {
+    en: 'One exception: if you press “Continue to post with this price”, what you confirmed is kept on this device for the posting form.',
+    vi: 'Trừ một trường hợp: nếu bạn nhấn “Tiếp tục đăng với giá này”, những gì bạn đã xác nhận được giữ trên thiết bị này cho biểu mẫu đăng tin.',
+  },
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -95,6 +101,8 @@ export default async function Page({ params }: Params) {
     )
   }
   const ex = runTool(spec, spec.example.inputs)
+  const handoffOn = process.env.NEXT_PUBLIC_SELLER_PRICE_HANDOFF === '1' && spec.slug === 'used-item-asking-price-calculator'
+  const faqs = handoffOn ? spec.faqs.map((f) => (f.q.en === 'Is anything I type stored?' ? { ...f, also: TEXT.handoff } : f)) : spec.faqs
 
   return (
     <ToolPageShell
@@ -145,7 +153,7 @@ export default async function Page({ params }: Params) {
           {ex.notes.map((i) => <P key={`n${i}`} c={spec.notes[i].text} />)}
         </>
       }
-      faqs={spec.faqs}
+      faqs={faqs}
       more={more}
     />
   )

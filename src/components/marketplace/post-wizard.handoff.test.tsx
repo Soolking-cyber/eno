@@ -150,11 +150,23 @@ describe('price hand-off in the post wizard', () => {
     handoff({}, Date.now() - HANDOFF_TTL_MS - 1000)
     await mount()
     expect(screen.queryByText('Filled in from the price helper')).toBeNull()
+    expect(localStorage.getItem(HANDOFF_KEY)).toBeNull() // and gone from the device, as /privacy says
     cleanup(); localStorage.clear()
     handoff({ categorySlug: 'jobs', subcategorySlug: undefined })
     await mount()
     expect(screen.queryByDisplayValue('iPhone 13 128GB')).toBeNull()
     expect(screen.queryByText('Filled in from the price helper')).toBeNull()
+  })
+
+  it('an expired hand-off leaves the device when the form opens even with the control switched off; a fresh one is not read', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SELLER_PRICE_HANDOFF', '')
+    handoff({}, Date.now() - HANDOFF_TTL_MS - 1000)
+    await mount()
+    expect(localStorage.getItem(HANDOFF_KEY)).toBeNull()
+    cleanup(); handoff()
+    await mount()
+    expect(screen.queryByDisplayValue('iPhone 13 128GB')).toBeNull()
+    expect(localStorage.getItem(HANDOFF_KEY)).not.toBeNull()
   })
 
   it('discarding the draft also drops a hand-off the seller ignored, so it cannot fill their next post', async () => {

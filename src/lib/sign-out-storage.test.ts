@@ -40,6 +40,7 @@ describe('sign-out keys match the code that writes them', () => {
     ['eno-dashboard', 'src/hooks/use-dashboard.ts', /CACHE_KEY = 'eno-dashboard'/],
     ['eno-notifs', 'src/context/notifications-context.tsx', /'eno-notifs'/],
     ['eno-listing-draft', 'src/components/marketplace/post-wizard.tsx', /'eno-listing-draft'/],
+    ['eno-price-handoff', 'src/lib/price-handoff.ts', /HANDOFF_KEY = 'eno-price-handoff'/],
     ['eno:ai_chat_v1', 'src/app/[lang]/messages/ai/page.tsx', /STORE_KEY = 'eno:ai_chat_v1'/],
     ['eno.teacherDraft.v1', 'src/components/teachers/teacher-form.tsx', /DRAFT_KEY = 'eno\.teacherDraft\.v1'/],
   ])('%s is what %s writes', (key, file, pattern) => {
@@ -73,7 +74,7 @@ describe('clearAccountDeviceStorage', () => {
     const ls = memoryStorage({
       'eno-convos-v2': '{}', 'eno-convos': '{}', 'eno-thr2:abc': '{}', 'eno-thr:old': '{}',
       'eno:ai_chat_v1': '[]', 'eno.teacherDraft.v1': '{}', 'eno:rental-check:v1': '{}',
-      'eno:rental-check-draft:v1': '{}', 'eno-listing-draft': '{}', 'eno-notifs': '[]',
+      'eno:rental-check-draft:v1': '{}', 'eno-listing-draft': '{}', 'eno-price-handoff': '{}', 'eno-notifs': '[]',
       // device / visitor state that must survive a sign-out:
       'eno-theme': 'dark', 'lang': 'vi', 'eno-currency': 'USD', 'eno-consent-v2': 'v2.000.1.abcdefgh',
       'eno:recent_searches': '[]', 'eno:favorites': '[]', 'eno:favorites:acct': '{"u":"x","ids":[]}',

@@ -765,8 +765,9 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     }
     // Task 17: a price confirmed on the calculator. Only the stand-alone /post page, never an embedded gate or an edit. A restored
     // draft is never overwritten unasked; a hand-off that cannot be applied is dropped, and the form is the direct path as ever.
+    const h = readHandoff(Date.now())
+    if (!h) clearHandoff() // expired or unreadable: gone the next time the form opens, as /privacy says — embedded or with the control off too
     if (!embedded && !edit && PRICE_HANDOFF_ON()) {
-      const h = readHandoff(Date.now())
       const plan = planHandoff(h, restoring)
       if (h && plan === 'apply') {
         if (applyHandoff(h)) setHandoffNotice({ mode: 'applied', handoff: h })

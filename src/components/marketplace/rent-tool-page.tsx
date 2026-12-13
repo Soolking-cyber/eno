@@ -27,7 +27,8 @@ import { ViTwinLink } from '@/components/marketplace/vi-twin-link'
  */
 export type Copy = { en: string; vi: string }
 export type Values = Record<string, string>
-export type FaqEntry = { q: Copy; a: Copy; values?: Values }
+/** `also`: a sentence after the answer, on the page and in the FAQPage node alike (a tool's own approved words stay untouched). */
+export type FaqEntry = { q: Copy; a: Copy; also?: Copy; values?: Values }
 
 /** A line of copy in the page's language, `{placeholders}` filled — the string <T> prints for en and vi. */
 export function copyIn(c: Copy, lang: string, values: Values = {}): string {
@@ -68,7 +69,7 @@ export function faqPageJsonLd(faqs: readonly FaqEntry[], lang: string): Record<s
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
       name: copyIn(f.q, lang, f.values),
-      acceptedAnswer: { '@type': 'Answer', text: copyIn(f.a, lang, f.values) },
+      acceptedAnswer: { '@type': 'Answer', text: [f.a, ...(f.also ? [f.also] : [])].map((c) => copyIn(c, lang, f.values)).join(' ') },
     })),
   }
 }
@@ -213,7 +214,7 @@ export function ToolPageShell({ lang, path, h1, intro, introValues, calculator, 
             {faqs.map((f, i) => (
               <div key={i}>
                 <h3 className="text-base font-bold text-foreground"><T c={f.q} values={f.values} /></h3>
-                <p className="mt-1 text-base leading-relaxed text-body"><T c={f.a} values={f.values} /></p>
+                <p className="mt-1 text-base leading-relaxed text-body"><T c={f.a} values={f.values} />{f.also && <> <T c={f.also} values={f.values} /></>}</p>
               </div>
             ))}
           </div>

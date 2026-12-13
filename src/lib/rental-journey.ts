@@ -187,8 +187,8 @@ export function isFreshStock(row: { status: string; verified: boolean; affiliate
 // ─────────────────────── neighbours and adjacent sizes ───────────────────────
 
 /**
- * Districts that share a border or a short ride, the way a renter reads "near": curated by hand from the city map, symmetric,
- * names only (no distance is claimed). Offered as ALTERNATIVES, never silently merged into a result. Thủ Đức stands for the three
+ * Districts that share a border or a short ride, the way a renter reads "near": curated by hand from the city map,
+ * names only (no distance is claimed). ⚠️ Not every pair is listed both ways: a district names its closest choices first. Offered as ALTERNATIVES, never silently merged into a result. Thủ Đức stands for the three
  * old districts' area.
  */
 export const NEARBY_DISTRICTS: Readonly<Record<string, readonly string[]>> = {
@@ -210,7 +210,7 @@ export const NEARBY_DISTRICTS: Readonly<Record<string, readonly string[]>> = {
   'tan-phu': ['tan-binh', 'd11', 'binh-tan'],
   'thu-duc': ['binh-thanh', 'd12'],
   d2: ['binh-thanh', 'd1', 'd4'],
-  d9: ['thu-duc', 'd12'],
+  d9: ['thu-duc', 'd2'],
   'binh-chanh': ['binh-tan', 'd7', 'nha-be'],
   'nha-be': ['d7', 'binh-chanh'],
   'hoc-mon': ['d12', 'cu-chi'],

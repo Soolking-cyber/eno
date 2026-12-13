@@ -348,6 +348,9 @@
 // count, and account deletion erases its records; and "Sign-in records" (owner: "we have to legally keep user data for 12 months") — account,
 // times and IP address, at least 12 months, kept past an account deletion (src/lib/sign-in-record.ts; Decree 333/2026 Art 16.6).
 // ⛔ The day THAT deploy runs: re-date and retake if it is not 2026-12-13 ICT — the gate cannot notice, the live value is already this day.
+// 2026-12-13 A THIRD TIME (the next deploy): the "Unfinished listing" row names what the asking-price calculator's "Continue to post with this
+// price" keeps on the device (eno-price-handoff), with NEXT_PUBLIC_SELLER_PRICE_HANDOFF switched on in the same build. ⛔ Same rule: re-date and
+// retake if that deploy is not on 2026-12-13 ICT.
 export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-13'
 
 /**
@@ -379,4 +382,5 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-13'
 // 2026-12-03: more ad places and "Remove ads" on Google's word — with the Quy chế's version 13, dated above. Retaken here.
 // 2026-12-13: "Visit outcomes" (the consent-gated visit record, its eno_osid row, the legal-basis sentence) — dated above. Retaken here.
 // 2026-12-13 again (same day): the "Visit outcomes" conditions and "Sign-in records" — dated above. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = '321c21f0ab81573a'
+// 2026-12-13 a third time (same day): the price carried over from the calculator — dated above. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = 'dd30600037567c96'
