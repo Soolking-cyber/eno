@@ -138,7 +138,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'goplus-thue-nha', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '27f5d5f4c719488b', pair: 'goplus-rentals-ho-chi-minh-city' },
   { slug: 'mua-ban-hyundai-avante-2005-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '5117c11c2564585f', pair: '2005-hyundai-avante-for-sale' },
   { slug: '2005-hyundai-avante-for-sale', lang: 'en', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '2b7c55744abf31f9', pair: 'mua-ban-hyundai-avante-2005-cu' },
-  { slug: 'tour-hang-son-doong-gia-dieu-kien-dat-cho', lang: 'vi', published: '2026-11-29', updated: '2026-12-13', released: '2026-11-29', reviewed: '2026-12-13', reviewedDigest: '4405139fa206b3ed', pair: 'son-doong-tours' },
+  { slug: 'tour-hang-son-doong-gia-dieu-kien-dat-cho', lang: 'vi', published: '2026-11-29', updated: '2026-12-13', released: '2026-11-29', reviewed: '2026-12-13', reviewedDigest: '36aa072ac7bfac5c', pair: 'son-doong-tours' },
   { slug: 'app-giup-viec-don-dep-sua-chua-tai-nha', lang: 'vi', published: '2026-11-29', updated: '2026-12-04', released: '2026-11-29', reviewed: '2026-12-04', reviewedDigest: '5fd22117eb85c966', pair: 'home-services-apps-vietnam' },
   { slug: 'home-services-apps-vietnam', lang: 'en', published: '2026-11-29', updated: '2026-12-04', released: '2026-11-29', reviewed: '2026-12-04', reviewedDigest: '5f7dd1eca87f3453', pair: 'app-giup-viec-don-dep-sua-chua-tai-nha' },
   { slug: 'mua-dien-thoai-laptop-cu-o-dau-uy-tin', lang: 'vi', published: '2026-11-29', updated: '2026-12-09', released: '2026-11-29', reviewed: '2026-12-09', reviewedDigest: '39781ac7a458e9af', pair: 'where-to-buy-used-electronics-vietnam' },
@@ -293,8 +293,8 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'iphone-price-in-vietnam-vs-abroad', lang: 'en', published: '2026-12-13', updated: '2026-12-13', released: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: 'ccdfc2583b28188f', pair: 'mua-iphone-o-viet-nam-co-re-hon-khong' },
   { slug: 'private-driver-and-car-rental-in-district-2-and-district-7', lang: 'en', published: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: 'fa1640fd319e913d', pair: 'thue-xe-co-tai-xe-quan-2-quan-7' },
   { slug: 'renting-a-car-in-vietnam-mistakes-to-avoid', lang: 'en', published: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: 'd186d27568e64d69', pair: 'thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap' },
-  { slug: 'thue-xe-co-tai-xe-quan-2-quan-7', lang: 'vi', published: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: 'ff6abc00052529f5', pair: 'private-driver-and-car-rental-in-district-2-and-district-7' },
-  { slug: 'thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap', lang: 'vi', published: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: '18c3defbf02839a9', pair: 'renting-a-car-in-vietnam-mistakes-to-avoid' },
+  { slug: 'thue-xe-co-tai-xe-quan-2-quan-7', lang: 'vi', published: '2026-12-13', updated: '2026-12-13', released: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: 'f7127336ca553c20', pair: 'private-driver-and-car-rental-in-district-2-and-district-7' },
+  { slug: 'thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap', lang: 'vi', published: '2026-12-13', updated: '2026-12-13', released: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: '884c9d471c091e52', pair: 'renting-a-car-in-vietnam-mistakes-to-avoid' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

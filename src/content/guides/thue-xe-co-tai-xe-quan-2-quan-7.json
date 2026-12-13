@@ -1,16 +1,16 @@
 {
   "slug": "thue-xe-co-tai-xe-quan-2-quan-7",
-  "title": "Thuê xe có tài xế ở Quận 2 và Quận 7",
-  "description": "Cách thuê xe có tài xế ở Thao Dien hoặc Phu My Hung: gói theo giờ của Grab và Xanh SM, nhà xe tư nhân, tự lái và chuyến đi đến Long Thanh.",
-  "h1": "Thuê xe có tài xế ở Quận 2 và Quận 7: giá, ứng dụng và cách đặt xe",
+  "title": "Thuê xe có tài xế và xe tự lái ở Quận 2 và Quận 7",
+  "description": "Cách thuê xe có tài xế ở Thảo Điền hoặc Phú Mỹ Hưng: gói theo giờ của Grab và Xanh SM, hãng tư nhân, tự lái và chuyến đi Long Thành.",
+  "h1": "Thuê xe có tài xế và xe tự lái ở Quận 2 và Quận 7: giá, ứng dụng và cách đặt xe",
   "eyebrow": "Xe và tài xế",
-  "intro": "Ở Quận 2 và Quận 7, cách đơn giản nhất để có tài xế riêng là đặt gói theo giờ trên ứng dụng: Grab bán gói từ 2 đến 8 giờ, Xanh SM bán gói từ 2 đến 12 giờ, tính đến tháng 12 năm 2026. Với chuyến đi trong ngày ra ngoài thành phố, nhà xe tư nhân báo giá theo từng xe. Nếu bạn có bằng lái còn hiệu lực, xe tự lái có thể được giao đến Thao Dien hoặc Phu My Hung. Giá nằm trong bảng chi phí bên dưới.",
+  "intro": "Ở Quận 2 và Quận 7, cách đơn giản nhất để có tài xế riêng là đặt gói theo giờ trên ứng dụng: Grab bán gói từ 2 đến 8 giờ, Xanh SM từ 2 đến 12 giờ, tính đến tháng 12 năm 2026. Với chuyến đi trong ngày ra ngoài thành phố, hãng tư nhân báo giá theo xe. Nếu bạn có giấy phép lái xe còn hiệu lực, xe tự lái có thể được giao tới Thảo Điền hoặc Phú Mỹ Hưng. Giá nằm trong bảng chi phí bên dưới.",
   "keyPoints": [
-    "Gói trên ứng dụng có cùng giá dù bạn xuất phát từ Thao Dien hay Phu My Hung. [Grab](https://www.grab.com/vn/en/grabcar-4-seats-8-hours-rental-package/) niêm yết gói 8 giờ, 100 km, 4 chỗ với giá {{vnd:1200000}} tính đến tháng 12 năm 2026.",
+    "Gói trên ứng dụng có cùng giá dù bạn xuất phát từ Thảo Điền hay Phú Mỹ Hưng. [Grab](https://www.grab.com/vn/en/grabcar-4-seats-8-hours-rental-package/) liệt kê gói 8 giờ, 100 km, 4 chỗ với giá {{vnd:1200000}} tính đến tháng 12 năm 2026.",
     "Green SM Tour của Xanh SM có các gói tối đa 12 giờ và 150 km. Gói Green SM Car 12 giờ có giá {{vnd:1800000}} tính đến tháng 12 năm 2026, theo [Xanh SM](https://www.greensm.com/vn-vi/green-tour).",
-    "Chuyến GrabCar Rent phải kết thúc ở thành phố hoặc tỉnh nơi chuyến đi bắt đầu, theo [Grab](https://www.grab.com/vn/en/transport/rent/). Sân bay Long Thanh thuộc Dong Nai, nên chuyến đi đó cần đặt theo cách khác.",
-    "Nếu bạn kết thúc đặt xe GrabCar Rent sớm, vẫn phải trả đủ giá gói, theo [Grab](https://www.grab.com/vn/en/grabcar-7-seats-8-hours-rental-package/).",
-    "Ngày 11 tháng 12 năm 2026, phần lớn xe tự lái được niêm yết trên [eno.vn](/car-rental-ho-chi-minh-city) nằm ở Quận 12, Binh Chanh, Binh Tan và Go Vap, không phải Quận 2 hay Quận 7. Nhiều chủ xe giao xe có thu phí."
+    "Chuyến GrabCar Rent phải kết thúc trong thành phố hoặc tỉnh nơi chuyến bắt đầu, theo [Grab](https://www.grab.com/vn/en/transport/rent/). Sân bay Long Thành thuộc Đồng Nai, nên hãy đặt chuyến đó theo cách khác.",
+    "Nếu bạn kết thúc sớm chuyến GrabCar Rent, bạn vẫn trả đủ giá gói, theo [Grab](https://www.grab.com/vn/en/grabcar-7-seats-8-hours-rental-package/).",
+    "Ngày 11 tháng 12 năm 2026, phần lớn xe tự lái được liệt kê trên [eno.vn](/car-rental-ho-chi-minh-city) nằm ở Quận 12, Bình Chánh, Bình Tân và Gò Vấp, không phải Quận 2 hay Quận 7. Nhiều chủ xe giao xe có thu phí."
   ],
   "sections": [
     {
@@ -19,15 +19,15 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Trên hai ứng dụng lớn, xe 4 chỗ có tài xế có giá khoảng {{vnd:350000-430000}} cho 2 giờ và {{vnd:1200000-1250000}} cho 8 giờ. Đó là giá gói niêm yết tính đến tháng 12 năm 2026, theo [Grab](https://www.grab.com/vn/en/grabcar-2-hours-rental-package/) và [Xanh SM](https://www.greensm.com/vn-vi/green-tour). Cả hai ứng dụng không tính giá khác cho Quận 2 hay Quận 7, vì đều tính giá theo giờ và số km, không theo quận."
+          "text": "Trên hai ứng dụng lớn, xe 4 chỗ có tài xế khoảng {{vnd:350000-430000}} cho 2 giờ và {{vnd:1200000-1250000}} cho 8 giờ. Đó là giá gói niêm yết tính đến tháng 12 năm 2026, theo [Grab](https://www.grab.com/vn/en/grabcar-2-hours-rental-package/) và [Xanh SM](https://www.greensm.com/vn-vi/green-tour). Hai ứng dụng không tính giá khác cho Quận 2 hay Quận 7, vì cả hai đều tính theo giờ và số km chứ không theo quận."
         },
         {
           "type": "p",
-          "text": "**GrabCar Rent** là dịch vụ thuê xe có tài xế theo giờ của Grab. Grab cho biết dịch vụ hoạt động ở Ho Chi Minh City, Da Nang và Hanoi. **Green SM Tour** là dịch vụ gói có tài xế riêng của Xanh SM, hãng taxi điện tự gọi là Green SM ở một số trang. Cả hai ứng dụng đều hiện giá trước khi bạn xác nhận."
+          "text": "**GrabCar Rent** là dịch vụ xe có tài xế theo giờ của Grab. Grab cho biết dịch vụ hoạt động ở TP.HCM, Đà Nẵng và Hà Nội. **Green SM Tour** là dịch vụ gói có tài xế riêng của Xanh SM, hãng taxi điện tự gọi là Green SM trên một số trang. Cả hai ứng dụng đều hiển thị giá trước khi bạn xác nhận."
         },
         {
           "type": "table",
-          "caption": "Gói xe có tài xế theo giờ ở Ho Chi Minh City, từ Grab và Xanh SM, đọc ngày 11 tháng 12 năm 2026 (km = quãng đường tối đa)",
+          "caption": "Gói xe có tài xế theo giờ ở TP.HCM, từ trang của Grab và Green SM Tour, xem ngày 11 tháng 12 năm 2026 (km = quãng đường tối đa)",
           "headers": [
             "Gói",
             "Grab, 4 chỗ",
@@ -76,33 +76,33 @@
         {
           "p": "",
           "type": "p",
-          "text": "Theo [Grab](https://www.grab.com/vn/en/grabcar-7-seats-8-hours-rental-package/), tính đến tháng 12 năm 2026, xe 7 chỗ đi 8 giờ có giá {{vnd:1300000}}. Ứng dụng sẽ hiện giới hạn km của gói 7 chỗ khi bạn đặt."
+          "text": "Theo [Grab](https://www.grab.com/vn/en/grabcar-7-seats-8-hours-rental-package/), tính đến tháng 12 năm 2026, xe 7 chỗ đi 8 giờ có giá {{vnd:1300000}}. Ứng dụng hiển thị giới hạn km của gói 7 chỗ khi bạn đặt xe."
         },
         {
           "type": "h3",
-          "text": "Ngoài gói còn phải trả thêm những gì?"
+          "text": "Những khoản nào tính thêm ngoài gói?"
         },
         {
           "type": "p",
-          "text": "Km vượt mức, thời gian vượt mức, phí đỗ xe và phí vào sân bay được tính thêm. Với xe Grab 4 chỗ, mỗi km vượt mức tốn {{vnd:12000}}, theo [trang gói 4 giờ của Grab](https://www.grab.com/vn/en/grabcar-4-seats-4-hour-rental-package/) tính đến tháng 12 năm 2026. Các trang gói của Grab ghi phí quá giờ là {{vnd:40000}} mỗi giờ sau khi gói kết thúc. [Trang Rent chính của Grab](https://www.grab.com/vn/en/transport/rent/) ghi {{vnd:20000}} mỗi 5 phút quá giờ nếu tài xế đồng ý. Hãy kiểm tra con số ứng dụng hiển thị cho bạn."
+          "text": "Km vượt mức, thời gian vượt, phí đỗ xe và phí vào sân bay được tính thêm. Với xe Grab 4 chỗ, mỗi km vượt giới hạn tốn {{vnd:12000}}, theo [trang gói 4 giờ của Grab](https://www.grab.com/vn/en/grabcar-4-seats-4-hour-rental-package/) tính đến tháng 12 năm 2026. Các trang gói của Grab ghi phí quá giờ là {{vnd:40000}} mỗi giờ sau khi gói kết thúc. [Trang Rent chính của Grab](https://www.grab.com/vn/en/transport/rent/) ghi {{vnd:20000}} mỗi 5 phút cho thời gian quá giờ mà tài xế đồng ý. Hãy kiểm tra con số ứng dụng hiển thị cho bạn."
         },
         {
           "type": "p",
-          "text": "Xanh SM tính {{vnd:1000}} mỗi phút chờ vượt thời gian gói, theo [Xanh SM](https://www.greensm.com/vn-vi/green-tour) tính đến tháng 12 năm 2026. Nếu bạn đi ít km hơn số km gói đã bao gồm, bạn vẫn trả đủ giá gói. Tiền boa không nằm trong giá của cả hai ứng dụng."
+          "text": "Xanh SM tính {{vnd:1000}} mỗi phút cho thời gian chờ vượt quá thời gian của gói, theo [Xanh SM](https://www.greensm.com/vn-vi/green-tour) tính đến tháng 12 năm 2026. Nếu bạn đi ít km hơn số km gói bao gồm, bạn vẫn trả đủ giá gói. Tiền boa không nằm trong giá của cả hai ứng dụng."
         },
         {
           "type": "h3",
-          "text": "Nhà xe tư nhân tính giá bao nhiêu?"
+          "text": "Các công ty xe có tài xế tư nhân tính giá bao nhiêu?"
         },
         {
           "type": "p",
-          "text": "Nhà xe tư nhân thường niêm yết giá bằng đô la Mỹ theo xe, và giá cuối cùng cần có báo giá bằng văn bản. Các con số dưới đây tính bằng đô la vì đó là cách các nhà xe niêm yết."
+          "text": "Hãng tư nhân thường niêm yết giá bằng đô la Mỹ theo xe, và giá cuối cùng cần báo giá bằng văn bản. Các con số dưới đây là đô la vì các hãng niêm yết như vậy."
         },
         {
           "type": "table",
-          "caption": "Giá xe có tài xế niêm yết của hai nhà xe ở Ho Chi Minh City, tính bằng đô la Mỹ theo xe, đọc ngày 11 tháng 12 năm 2026",
+          "caption": "Giá xe có tài xế niêm yết của hai hãng ở TP.HCM, tính bằng đô la Mỹ mỗi xe, xem ngày 11 tháng 12 năm 2026",
           "headers": [
-            "Nhà xe và dịch vụ",
+            "Hãng và dịch vụ",
             "4 chỗ",
             "7 chỗ",
             "16 chỗ"
@@ -136,57 +136,57 @@
         },
         {
           "type": "p",
-          "text": "Scooter Saigon Tour cho biết giá đã bao gồm nhiên liệu, phí cầu đường và đỗ xe. Vietnam Paradise Travel không niêm yết giá bao gồm những gì, nên hãy hỏi trước khi trả tiền. Hai bảng giá khác nhau rất nhiều, đó là lý do cần báo giá bằng văn bản."
+          "text": "Scooter Saigon Tour cho biết giá đã bao gồm nhiên liệu, phí cầu đường và đỗ xe. Vietnam Paradise Travel không công bố giá đã bao gồm những gì, nên hãy hỏi trước khi trả tiền. Hai bảng giá khác nhau rất nhiều, đó là lý do cần báo giá bằng văn bản."
         }
       ]
     },
     {
       "id": "which-car-rental-service-to-use",
-      "title": "Nên dùng dịch vụ thuê xe nào khi xuất phát từ Thao Dien hoặc Phu My Hung?",
+      "title": "Nên dùng dịch vụ thuê xe nào khi ở Thảo Điền hoặc Phú Mỹ Hưng?",
       "blocks": [
         {
           "type": "p",
-          "text": "Nếu cần xe trong ngày ở trong thành phố, hãy dùng gói trên ứng dụng. Đặt trước Green SM Tour cho ngày dài hoặc chuyến đi đã lên kế hoạch từ trước. Dùng nhà xe tư nhân cho chuyến đi ngoài thành phố và xe van. Tự lái chỉ hợp lý nếu bạn có bằng lái còn hiệu lực tại Việt Nam."
+          "text": "Với chuyến trong ngày trong thành phố, hãy dùng gói trên ứng dụng. Đặt trước Green SM Tour cho ngày dài hoặc chuyến đi bạn lên kế hoạch sớm. Dùng hãng tư nhân cho chuyến ngoài thành phố và cho xe van. Tự lái chỉ hợp lý khi bạn có giấy phép lái xe còn hiệu lực tại Việt Nam."
         },
         {
           "type": "table",
-          "caption": "Các cách thuê xe từ Quận 2 hoặc Quận 7, theo trang của từng nhà cung cấp đọc ngày 11 tháng 12 năm 2026",
+          "caption": "Các cách thuê xe từ Quận 2 hoặc Quận 7, theo trang riêng của từng nhà cung cấp, xem ngày 11 tháng 12 năm 2026",
           "headers": [
             "Lựa chọn",
             "Cơ sở giá",
             "Phù hợp nhất cho",
-            "Điểm còn thiếu"
+            "Hạn chế"
           ],
           "rows": [
             [
               "**GrabCar Rent** (ứng dụng Grab, tab Rent)",
               "Gói cố định 2 đến 8 giờ, xem chi phí ở trên",
-              "Đưa đón đi học, mua sắm, việc vặt và cuộc hẹn đặt trong ngày",
-              "Không có gói trên 8 giờ. Chuyến đi phải kết thúc ở thành phố nơi bắt đầu. Kết thúc sớm vẫn phải trả đủ giá gói"
+              "Đưa đón con đi học, mua sắm, việc vặt và các cuộc hẹn đặt trong ngày",
+              "Không có gói trên 8 giờ. Chuyến phải kết thúc trong thành phố nơi chuyến bắt đầu. Kết thúc sớm vẫn tính đủ giá gói"
             ],
             [
               "**Green SM Tour** (ứng dụng Xanh SM, biểu tượng Green Tour)",
-              "Gói 2 đến 12 giờ. Đặt nhiều ngày cộng thêm {{vnd:500000}} mỗi tài xế mỗi đêm ở Ho Chi Minh City",
-              "Ngày dài, đặt trước tối đa 30 ngày, chuyến đi nhiều ngày",
-              "Chỉ có xe điện. Km không dùng đến không được hoàn tiền"
+              "Gói từ 2 đến 12 giờ. Đặt nhiều ngày cộng thêm {{vnd:500000}} mỗi tài xế mỗi đêm ở TP.HCM",
+              "Ngày dài, đặt trước tới 30 ngày, chuyến nhiều ngày",
+              "Chỉ xe điện. Km không dùng đến không được hoàn tiền"
             ],
             [
-              "**Nhà xe tư nhân** (website hoặc chat, theo báo giá)",
-              "Theo xe, thường tính bằng đô la Mỹ",
-              "Chuyến đi ngoài thành phố, xe van 16 chỗ, thêm hướng dẫn viên",
-              "Giá và điều khoản cần báo giá bằng văn bản. Bảng giá công khai khác nhau rất nhiều"
+              "**Hãng xe có tài xế tư nhân** (website hoặc chat, theo báo giá)",
+              "Theo xe, thường niêm yết bằng đô la Mỹ",
+              "Chuyến trong ngày ra ngoài thành phố, xe van 16 chỗ, thêm hướng dẫn viên",
+              "Giá và điều khoản cần báo giá bằng văn bản. Bảng giá niêm yết khác nhau nhiều"
             ],
             [
               "**Tin xe tự lái trên eno.vn** (của eno.vn, [/car-rental-ho-chi-minh-city](/car-rental-ho-chi-minh-city))",
               "Giá theo ngày do từng cửa hàng hoặc chủ xe đặt",
-              "Người có bằng lái còn hiệu lực muốn có xe trong nhiều ngày",
-              "Không có tài xế. Ngày 11 tháng 12 năm 2026, phần lớn xe được niêm yết ngoài Quận 2 và Quận 7. Tiền cọc, giao xe và bảo hiểm tùy từng chủ xe"
+              "Người có giấy phép lái xe còn hiệu lực muốn xe trong nhiều ngày",
+              "Không có tài xế. Ngày 11 tháng 12 năm 2026 phần lớn xe được liệt kê nằm ngoài Quận 2 và 7. Tiền cọc, giao xe và bảo hiểm tùy từng chủ xe"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Hãy chọn nhà xe tư nhân thay vì ứng dụng khi nhóm bạn cần hơn 7 chỗ, hoặc khi chuyến đi rời khỏi thành phố. Chọn ứng dụng khi bạn muốn có xe trong vài phút và thấy giá trước khi đặt."
+          "text": "Chọn hãng tư nhân thay vì ứng dụng khi nhóm bạn cần hơn 7 chỗ, hoặc khi chuyến đi rời khỏi thành phố. Chọn ứng dụng khi bạn muốn có xe trong vài phút và thấy giá trước khi đặt."
         },
         {
           "type": "h3",
@@ -194,7 +194,7 @@
         },
         {
           "type": "p",
-          "text": "Một số công ty có hợp đồng xe và tài xế theo tháng, nhưng không trang nào được đọc cho hướng dẫn này công bố giá theo tháng. Hãy hỏi 2 hoặc 3 công ty để có báo giá bằng văn bản. Báo giá nên ghi số giờ mỗi ngày, số km mỗi tháng, giá quá giờ, và có bao gồm nhiên liệu, phí cầu đường và đỗ xe hay không. Bạn cũng có thể đăng tin rao vặt trên [eno.vn](/post) để tìm tài xế. Trước khi trả tiền cọc cho ai, hãy đọc [cách kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+          "text": "Một số công ty có hợp đồng xe kèm tài xế theo tháng, nhưng không trang nào được đọc để viết hướng dẫn này công bố giá theo tháng. Hãy hỏi hai hoặc ba công ty để có báo giá bằng văn bản. Báo giá nên ghi số giờ mỗi ngày, số km mỗi tháng, mức phí quá giờ, và có bao gồm nhiên liệu, phí cầu đường và đỗ xe hay không. Bạn cũng có thể đăng [tin rao vặt trên eno.vn](/post) để tìm tài xế. Trước khi đặt cọc cho bất kỳ ai, hãy đọc [cách kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
         }
       ]
     },
@@ -204,98 +204,98 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Trong một trong hai ứng dụng, mở mục theo giờ hoặc Green Tour, đặt điểm đón, chọn gói và xác nhận. Các bước dưới đây áp dụng cho cả hai ứng dụng. Ứng dụng hiện giá trước khi bạn đặt."
+          "text": "Trên một trong hai ứng dụng, mở mục theo giờ hoặc Green Tour, đặt điểm đón, chọn gói và xác nhận. Các bước dưới đây áp dụng cho cả hai ứng dụng. Ứng dụng hiển thị giá trước khi bạn đặt."
         },
         {
           "type": "steps",
           "items": [
             {
               "title": "Chọn độ dài ngày của bạn",
-              "text": "Cộng tổng thời gian bạn cần, kể cả thời gian chờ ngoài trường học, phòng khám hoặc cửa hàng. Gói của Grab từ 2 đến 8 giờ. Gói của Xanh SM đến 12 giờ. Hãy chọn gói lớn hơn kế tiếp thay vì trả phí quá giờ."
+              "text": "Cộng thời gian bạn cần, kể cả thời gian chờ ngoài trường, phòng khám hay cửa hàng. Gói của Grab từ 2 đến 8 giờ. Gói của Xanh SM đến 12 giờ. Hãy chọn gói lớn hơn kế tiếp thay vì trả phí quá giờ."
             },
             {
-              "title": "Đặt điểm đón ở cổng chính của tòa nhà",
-              "text": "Các khu lớn ở Thao Dien và Phu My Hung có nhiều cổng. Hãy ghi tên cổng hoặc tên tòa tháp trong ghi chú cho tài xế. Từ ngày 1 tháng 7 năm 2025, địa chỉ hành chính dùng tên phường mới. Thao Dien nay thuộc phường An Khanh, theo [mia.vn](https://mia.vn/cam-nang-du-lich/phuong-an-khanh-moi-sau-sap-nhap-19920). Phường Tan Phu cũ của Quận 7 nay thuộc phường Tan My, theo [FPT Shop](https://fptshop.com.vn/tin-tuc/danh-gia/phuong-tan-my-cua-tp-hcm-182842)."
+              "title": "Đặt điểm đón ở cổng chính tòa nhà",
+              "text": "Các khu lớn ở Thảo Điền và Phú Mỹ Hưng có nhiều cổng. Ghi tên cổng hoặc tên tòa nhà vào ghi chú cho tài xế. Từ ngày 1 tháng 7 năm 2025, địa chỉ hành chính dùng tên phường mới. Thảo Điền nay thuộc phường An Khánh, theo [mia.vn](https://mia.vn/cam-nang-du-lich/phuong-an-khanh-moi-sau-sap-nhap-19920). Phường Tân Phú cũ của Quận 7 nay thuộc phường Tân Mỹ, theo [FPT Shop](https://fptshop.com.vn/tin-tuc/danh-gia/phuong-tan-my-cua-tp-hcm-182842)."
             },
             {
               "title": "Đặt gói",
-              "text": "Trong Grab, nhấn Rent, nhập điểm đón, chọn gói rồi nhấn Book Now. Trong Xanh SM, nhấn biểu tượng Green Tour, chọn điểm đón và gói, rồi chọn cách thanh toán. Xanh SM cho phép lên lịch tối đa 30 ngày trước."
+              "text": "Trong Grab, chạm Rent, nhập điểm đón, chọn gói rồi chạm Đặt ngay. Trong Xanh SM, chạm biểu tượng Green Tour, chọn điểm đón và gói, rồi chọn cách thanh toán. Xanh SM cho phép lên lịch tối đa 30 ngày trước."
             },
             {
               "title": "Gửi các điểm dừng cho tài xế",
-              "text": "Dùng trò chuyện trong ứng dụng để gửi các điểm dừng theo đúng thứ tự. Grab cho phép không giới hạn điểm dừng, nhưng điểm cuối cùng phải nằm trong thành phố hoặc tỉnh nơi chuyến đi bắt đầu."
+              "text": "Dùng chat trong ứng dụng để gửi các điểm dừng theo thứ tự. Grab cho phép không giới hạn điểm dừng, nhưng điểm cuối phải nằm trong thành phố hoặc tỉnh nơi chuyến bắt đầu."
             },
             {
-              "title": "Trả các khoản phát sinh vào cuối chuyến",
-              "text": "Thanh toán mọi khoản phí đỗ xe, phí vào sân bay hoặc phí quá giờ mà ứng dụng thêm vào. Grab chấp nhận tiền mặt và thanh toán không dùng tiền mặt."
+              "title": "Thanh toán các khoản phụ thu ở cuối",
+              "text": "Trả mọi khoản phí đỗ xe, phí vào sân bay hoặc phí quá giờ mà ứng dụng cộng thêm. Grab nhận tiền mặt và thanh toán không dùng tiền mặt."
             }
           ]
         },
         {
           "type": "callout",
           "tone": "warning",
-          "title": "Kết thúc sớm không giúp tiết kiệm tiền",
-          "text": "Nếu bạn kết thúc đặt xe GrabCar Rent trước khi hết giờ, bạn vẫn trả 100% gói, theo [Grab](https://www.grab.com/vn/en/grabcar-7-seats-8-hours-rental-package/). Với Xanh SM, bạn vẫn trả giá gói dù đi ít km hơn. Hãy đặt đúng độ dài bạn cần, đừng đặt dài hơn chỉ để phòng xa."
+          "title": "Kết thúc sớm không giúp tiết kiệm",
+          "text": "Nếu bạn kết thúc chuyến GrabCar Rent trước khi hết giờ của gói, bạn vẫn trả 100% giá gói, theo [Grab](https://www.grab.com/vn/en/grabcar-7-seats-8-hours-rental-package/). Với Xanh SM, bạn trả giá gói dù đi ít km hơn. Hãy đặt đúng độ dài bạn cần, đừng đặt dài hơn chỉ để phòng xa."
         }
       ]
     },
     {
       "id": "trips-out-of-the-city",
-      "title": "Tôi có thể thuê xe có tài xế đi sân bay, Long Thanh hoặc Vung Tau không?",
+      "title": "Có thể thuê xe có tài xế đi sân bay, Long Thành hoặc Vũng Tàu không?",
       "blocks": [
         {
           "type": "p",
-          "text": "Với chuyến đưa đón sân bay một chiều, hãy dùng chuyến xe thông thường trên ứng dụng hoặc dịch vụ đưa đón đặt trước, không dùng gói theo giờ. Chuyến GrabCar Rent phải kết thúc ở thành phố hoặc tỉnh nơi bắt đầu, theo [Grab](https://www.grab.com/vn/en/transport/rent/). Quy tắc đó quyết định cách đặt phù hợp cho chuyến đi ngoài Quận 2 hoặc Quận 7."
+          "text": "Với chuyến đưa đón sân bay một chiều, hãy dùng chuyến xe thông thường trên ứng dụng hoặc dịch vụ đưa đón đặt trước, không dùng gói theo giờ. Chuyến GrabCar Rent phải kết thúc trong thành phố hoặc tỉnh nơi chuyến bắt đầu, theo [Grab](https://www.grab.com/vn/en/transport/rent/). Quy tắc này quyết định đặt dịch vụ nào phù hợp cho chuyến đi ra ngoài từ Quận 2 hoặc Quận 7."
         },
         {
           "type": "h3",
-          "text": "Làm sao để đến sân bay Long Thanh từ Quận 2 hoặc Quận 7?"
+          "text": "Làm sao để đến sân bay Long Thành từ Quận 2 hoặc Quận 7?"
         },
         {
           "type": "p",
-          "text": "Long Thanh thuộc Dong Nai, nên gói Grab theo giờ bắt đầu ở Ho Chi Minh City không thể kết thúc ở đó. Theo Airports Corporation of Vietnam, như [VOV đưa tin](https://english.vov.vn/en/economy/long-thanh-airport-set-to-begin-commercial-operations-on-december-24-post1346063.vov) ngày 30 tháng 10 năm 2026, các chuyến bay thương mại dự kiến bắt đầu từ 0 giờ ngày 24 tháng 12 năm 2026. Với chuyến này, hãy đặt xe một chiều hoặc lấy báo giá từ công ty đưa đón. Các chuyến đưa đón Tan Son Nhat được đề cập trong [hướng dẫn thuê xe toàn thành phố](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm)."
+          "text": "Long Thành thuộc Đồng Nai, nên gói Grab theo giờ bắt đầu ở TP.HCM không thể kết thúc ở đó. Theo Tổng công ty Cảng hàng không Việt Nam, qua [VOV](https://english.vov.vn/en/economy/long-thanh-airport-set-to-begin-commercial-operations-on-december-24-post1346063.vov) ngày 30 tháng 10 năm 2026, các chuyến bay thương mại dự kiến bắt đầu từ 00:00 ngày 24 tháng 12 năm 2026. Với chuyến này, hãy đặt xe một chiều hoặc lấy báo giá từ công ty đưa đón. Các chuyến đưa đón Tân Sơn Nhất được nói tới trong [hướng dẫn thuê xe toàn thành phố](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm)."
         },
         {
           "type": "h3",
-          "text": "Chuyến đi trong ngày nên đặt qua ứng dụng hay nhà xe tư nhân?"
+          "text": "Chuyến trong ngày nên đi bằng ứng dụng hay công ty tài xế?"
         },
         {
           "type": "p",
-          "text": "Nhà xe tư nhân thường là lựa chọn đơn giản hơn cho một ngày trọn vẹn ngoài thành phố. Giá tính theo xe, có thể bao gồm phí cầu đường và đỗ xe, và có xe van 16 chỗ. Gói dài nhất của Green SM Tour kéo dài 12 giờ và 150 km, theo [Xanh SM](https://www.greensm.com/vn-vi/green-tour) tính đến tháng 12 năm 2026. Xanh SM cũng giảm 60% cho chặng về của chuyến khứ hồi đường dài. Trước khi đặt, hãy hỏi bằng văn bản xem phí cầu đường, đỗ xe và bữa ăn của tài xế có được bao gồm không."
+          "text": "Công ty tài xế thường là lựa chọn đơn giản hơn cho một ngày đầy đủ ra ngoài thành phố. Giá tính theo xe, có thể bao gồm phí cầu đường và đỗ xe, và có xe van 16 chỗ. Gói dài nhất của Green SM Tour bao gồm 12 giờ và 150 km, theo [Xanh SM](https://www.greensm.com/vn-vi/green-tour) tính đến tháng 12 năm 2026. Xanh SM cũng giảm 60% cho chặng về của chuyến khứ hồi đường dài. Trước khi đặt bất kỳ dịch vụ nào, hãy hỏi bằng văn bản xem phí cầu đường, đỗ xe và bữa ăn của tài xế có được bao gồm không."
         }
       ]
     },
     {
       "id": "self-drive-car-rental",
-      "title": "Tôi có thể thuê xe tự lái ở Quận 2 hoặc Quận 7 không?",
+      "title": "Có thể thuê xe tự lái ở Quận 2 hoặc Quận 7 không?",
       "blocks": [
         {
           "type": "p",
-          "text": "Có, nhưng bạn cần bằng lái còn hiệu lực tại Việt Nam, và phần lớn xe tự lái không đỗ ở Quận 2 hoặc Quận 7. Nhiều chủ xe giao xe có thu phí. Quy định về giấy phép lái xe quốc tế và đổi bằng lái nước ngoài có trong [hướng dẫn giấy phép lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam)."
+          "text": "Được, nhưng bạn cần giấy phép lái xe còn hiệu lực tại Việt Nam, và phần lớn xe tự lái không đỗ ở Quận 2 hoặc Quận 7. Nhiều chủ xe giao xe có thu phí. Quy định về giấy phép quốc tế và đổi giấy phép lái xe nước ngoài có trong [hướng dẫn giấy phép lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam)."
         },
         {
           "type": "p",
-          "text": "Ngày 11 tháng 12 năm 2026, giá ngày trung vị được niêm yết trên [trang xe tự lái của eno.vn](/car-rental-ho-chi-minh-city) khoảng {{vnd:900000}} cho xe 4 hoặc 5 chỗ và {{vnd:1000000}} cho xe 7 chỗ. Hôm đó, phần lớn xe được niêm yết ở Quận 12, Binh Chanh, Binh Tan và Go Vap. Trên eno.vn, bạn nhắn tin cho cửa hàng hoặc chủ xe trong ứng dụng để thống nhất giá, tiền cọc, giao xe và giấy tờ. eno.vn không nhận đặt xe. Với công ty có danh sách tiền cọc và giấy tờ công khai, xem [hướng dẫn KarPlus](/huong-dan/thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to) hoặc [hướng dẫn thuê xe VinFast](/huong-dan/thue-xe-dien-vinfast-tphcm). Trang xe tự lái tiếng Việt là [/thue-xe-tu-lai-tphcm](/thue-xe-tu-lai-tphcm)."
+          "text": "Ngày 11 tháng 12 năm 2026, giá theo ngày trung vị được liệt kê trên [trang xe tự lái của eno.vn](/car-rental-ho-chi-minh-city) khoảng {{vnd:900000}} cho xe 4 hoặc 5 chỗ và {{vnd:1000000}} cho xe 7 chỗ. Hôm đó, phần lớn xe được liệt kê ở Quận 12, Bình Chánh, Bình Tân và Gò Vấp. Trên eno.vn, bạn nhắn tin trong ứng dụng cho cửa hàng hoặc chủ xe để thống nhất giá, tiền cọc, giao xe và giấy tờ. eno.vn không nhận đặt xe. Với công ty có danh sách tiền cọc và giấy tờ công bố, xem [hướng dẫn KarPlus](/huong-dan/thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to) hoặc [hướng dẫn thuê xe VinFast](/huong-dan/thue-xe-dien-vinfast-tphcm). Trang tự lái tiếng Việt là [/thue-xe-tu-lai-tphcm](/thue-xe-tu-lai-tphcm)."
         },
         {
           "type": "callout",
           "tone": "tip",
           "title": "Hỏi về bãi đỗ xe của tòa nhà trước khi giao xe",
-          "text": "Nhiều tòa chung cư ở Thao Dien và Phu My Hung đăng ký xe của cư dân. Hãy hỏi ban quản lý tòa nhà trước khi xe đến xem xe khách có được đỗ qua đêm không và chi phí là bao nhiêu."
+          "text": "Nhiều tòa chung cư ở Thảo Điền và Phú Mỹ Hưng đăng ký xe của cư dân. Trước khi xe đến, hãy hỏi ban quản lý tòa nhà xem xe khách có được đỗ qua đêm không, và chi phí là bao nhiêu."
         }
       ]
     },
     {
       "id": "what-this-guide-does-not-cover",
-      "title": "Hướng dẫn này không đề cập đến điều gì",
+      "title": "Hướng dẫn này không đề cập những gì",
       "blocks": [
         {
           "type": "ul",
           "items": [
-            "Quy định bằng lái, tiền cọc, bảo hiểm và giá đưa đón sân bay Tan Son Nhat cho toàn thành phố: xem [thuê xe có tài xế ở Ho Chi Minh City](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm).",
-            "Xe máy và xe tay ga: xem [thuê xe máy ở Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city).",
-            "Xe có tài xế và xe hơi ở Hà Nội: xem [thuê xe máy hoặc ô tô ở Hà Nội](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi).",
-            "Tự tuyển tài xế trực tiếp, bao gồm hợp đồng lao động và lương. Không nguồn nào được đọc cho hướng dẫn này nêu quy định, nên hãy hỏi luật sư lao động."
+            "Quy định giấy phép lái xe, tiền cọc, bảo hiểm và giá đưa đón sân bay Tân Sơn Nhất cho toàn thành phố: xem [thuê xe có tài xế ở TP.HCM](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm).",
+            "Xe máy và xe ga: xem [thuê xe máy ở TP.HCM](/motorbike-rental-ho-chi-minh-city).",
+            "Xe ô tô và tài xế ở Hà Nội: xem [thuê xe máy hoặc ô tô tự lái ở Hà Nội](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi).",
+            "Thuê tài xế trực tiếp, gồm hợp đồng lao động và lương. Không nguồn nào được đọc cho hướng dẫn này nêu quy định, nên hãy hỏi luật sư lao động."
           ]
         }
       ]
@@ -303,32 +303,32 @@
   ],
   "faqs": [
     {
-      "q": "Thuê xe có tài xế ở Quận 7 giá bao nhiêu?",
-      "a": "Thuê xe có tài xế ở Quận 7 trên ứng dụng có giá giống mọi nơi khác ở Ho Chi Minh City. Grab và Xanh SM tính giá gói theo giờ và km, không theo quận. Tính đến tháng 12 năm 2026, Grab niêm yết gói từ 2 đến 8 giờ, còn Xanh SM niêm yết gói từ 2 đến 12 giờ. Giá nằm trong bảng chi phí ở trên. Ứng dụng sẽ hiện giá cuối cùng trước khi bạn đặt."
+      "q": "Thuê xe có tài xế ở Quận 7 tốn bao nhiêu?",
+      "a": "Thuê xe có tài xế ở Quận 7 trên ứng dụng có giá giống nơi khác ở TP.HCM. Grab và Xanh SM tính gói theo giờ và km, không theo quận. Tính đến tháng 12 năm 2026, Grab có gói từ 2 đến 8 giờ và Xanh SM có gói từ 2 đến 12 giờ. Giá nằm trong bảng chi phí ở trên. Ứng dụng hiển thị giá cuối cùng trước khi bạn đặt."
     },
     {
-      "q": "Thuê xe có tài xế ở Thao Dien như thế nào?",
-      "a": "Để thuê xe có tài xế ở Thao Dien, mở Grab rồi nhấn Rent, hoặc mở Xanh SM rồi nhấn Green Tour. Đặt điểm đón ở cổng tòa nhà, chọn gói theo giờ và xác nhận. Xanh SM cho phép đặt trước tối đa 30 ngày. Từ tháng 7 năm 2025, địa chỉ hành chính của Thao Dien dùng phường An Khanh, điều này hữu ích khi tài xế hỏi tên phường."
+      "q": "Thuê xe có tài xế ở Thảo Điền như thế nào?",
+      "a": "Để thuê xe có tài xế ở Thảo Điền, mở Grab rồi chạm Rent, hoặc mở Xanh SM rồi chạm Green Tour. Đặt điểm đón ở cổng tòa nhà, chọn gói theo giờ rồi xác nhận. Xanh SM cho phép đặt trước tới 30 ngày. Từ tháng 7 năm 2025, địa chỉ hành chính của Thảo Điền dùng phường An Khánh, điều này hữu ích khi tài xế hỏi tên phường."
     },
     {
-      "q": "Tôi có thể thuê xe Grab cả ngày ở Ho Chi Minh City không?",
-      "a": "Gói GrabCar Rent dài nhất của Grab là 8 giờ tính đến tháng 12 năm 2026, theo Grab. Grab cho biết bạn có thể gia hạn đặt xe thêm tối đa 4 giờ. Gia hạn lâu hơn tùy thuộc vào tài xế. Chuyến đi phải kết thúc ở thành phố hoặc tỉnh nơi bắt đầu. Với ngày 10 hoặc 12 giờ, gói dài hơn được liệt kê trong Green SM Tour của Xanh SM."
+      "q": "Có thể thuê xe Grab cả ngày ở TP.HCM không?",
+      "a": "Gói GrabCar Rent dài nhất là 8 giờ tính đến tháng 12 năm 2026, theo Grab. Grab cho biết bạn có thể gia hạn chuyến thêm tối đa 4 giờ. Gia hạn lâu hơn tùy tài xế quyết định. Chuyến phải kết thúc trong thành phố hoặc tỉnh nơi chuyến bắt đầu. Với ngày 10 hoặc 12 giờ, Green SM Tour của Xanh SM có gói dài hơn."
     },
     {
-      "q": "Tôi sống ở Phu My Hung và bay từ sân bay Long Thanh sau khi sân bay mở. Có thể đặt xe Grab theo giờ để đến đó không?",
-      "a": "Không. Đặt GrabCar Rent theo giờ không thể kết thúc ở sân bay Long Thanh, vì Grab yêu cầu chuyến đi phải kết thúc ở thành phố hoặc tỉnh nơi bắt đầu, còn Long Thanh thuộc Dong Nai. Airports Corporation of Vietnam dự kiến các chuyến bay thương mại bắt đầu vào ngày 24 tháng 12 năm 2026, như VOV đưa tin. Hãy đặt xe một chiều hoặc dịch vụ đưa đón đặt trước, và yêu cầu báo giá bằng văn bản."
+      "q": "Tôi sống ở Phú Mỹ Hưng và bay từ sân bay Long Thành sau khi mở cửa. Có thể đặt xe Grab theo giờ để đến đó không?",
+      "a": "Không. Chuyến GrabCar Rent theo giờ không thể kết thúc ở sân bay Long Thành, vì Grab yêu cầu chuyến phải kết thúc trong thành phố hoặc tỉnh nơi chuyến bắt đầu, còn Long Thành thuộc Đồng Nai. Tổng công ty Cảng hàng không Việt Nam dự kiến các chuyến bay thương mại bắt đầu vào ngày 24 tháng 12 năm 2026, như VOV đưa tin. Hãy đặt xe một chiều hoặc dịch vụ đưa đón đặt trước, và yêu cầu giá bằng văn bản."
     },
     {
-      "q": "Gia đình chúng tôi có 6 người ở Quận 2 và muốn có tài xế cho một ngày đi chơi. Nên đặt loại xe nào?",
-      "a": "Gia đình 6 người ở Quận 2 cần xe 7 chỗ. GrabCar 7 chở tối đa 7 hành khách, và tính đến tháng 12 năm 2026, Grab niêm yết gói 8 giờ cho xe 7 chỗ. Nếu bạn mang nhiều hành lý hoặc xe đẩy em bé, hãy hỏi nhà xe tư nhân về xe van 16 chỗ. Hỏi bằng văn bản xem phí cầu đường và đỗ xe có được bao gồm không."
+      "q": "Gia đình chúng tôi có sáu người ở Quận 2 và muốn có tài xế đi chơi một ngày. Nên đặt xe nào?",
+      "a": "Gia đình sáu người ở Quận 2 cần xe 7 chỗ. GrabCar 7 chở tối đa 7 hành khách, và Grab có gói 8 giờ cho xe 7 chỗ tính đến tháng 12 năm 2026. Nếu bạn mang nhiều hành lý hoặc xe đẩy em bé, hãy hỏi công ty tài xế tư nhân về xe van 16 chỗ. Hỏi bằng văn bản xem phí cầu đường và đỗ xe có được bao gồm không."
     },
     {
-      "q": "Tôi có thể thuê xe tự lái ở Quận 2 hoặc Quận 7 không?",
-      "a": "Bạn có thể thuê xe tự lái ở Quận 2 hoặc Quận 7 nếu có bằng lái còn hiệu lực tại Việt Nam. Ngày 11 tháng 12 năm 2026, phần lớn xe tự lái được niêm yết trên eno.vn nằm ở Quận 12, Binh Chanh, Binh Tan và Go Vap, và nhiều chủ xe giao xe có thu phí. Hãy thống nhất tiền cọc, phí giao xe và bảo hiểm với chủ xe trước khi trả bất kỳ khoản nào."
+      "q": "Có thể thuê xe tự lái ở Quận 2 hoặc Quận 7 không?",
+      "a": "Bạn có thể thuê xe tự lái ở Quận 2 hoặc Quận 7 nếu có giấy phép lái xe còn hiệu lực tại Việt Nam. Ngày 11 tháng 12 năm 2026, phần lớn xe tự lái được liệt kê trên eno.vn nằm ở Quận 12, Bình Chánh, Bình Tân và Gò Vấp. Nhiều chủ xe giao xe có thu phí. Thống nhất tiền cọc, phí giao xe và bảo hiểm với chủ xe trước khi trả tiền."
     },
     {
       "q": "Có tài xế riêng theo tháng ở Sài Gòn không?",
-      "a": "Có tài xế riêng theo tháng từ các công ty cho thuê xe ở Sài Gòn, nhưng không trang nào được kiểm tra cho hướng dẫn này vào tháng 12 năm 2026 công bố giá theo tháng. Hãy hỏi nhiều công ty để có báo giá bằng văn bản. Báo giá nên ghi số giờ mỗi ngày, giới hạn km mỗi tháng, giá quá giờ, và có bao gồm nhiên liệu, phí cầu đường và đỗ xe hay không. So sánh các báo giá trước khi ký."
+      "a": "Có tài xế riêng theo tháng ở Sài Gòn từ các công ty cho thuê xe, nhưng không trang nào được kiểm tra cho hướng dẫn này trong tháng 12 năm 2026 công bố giá theo tháng. Hãy hỏi nhiều công ty để có báo giá bằng văn bản. Báo giá nên ghi số giờ mỗi ngày, giới hạn km mỗi tháng, mức phí quá giờ, và có bao gồm nhiên liệu, phí cầu đường và đỗ xe hay không. So sánh các báo giá trước khi ký."
     }
   ],
   "sources": [
@@ -405,8 +405,8 @@
       "id": "6fbd5b40b2f5b0d8beb796af24507f677787628f3be1d75812c90f3ac55bb77c",
       "w": 1672,
       "h": 941,
-      "alt": "Một tài xế chào hành khách bên cạnh xe trên con đường dân cư nhiều cây xanh, nhìn ra sông.",
-      "caption": "Thuê xe có tài xế riêng và thuê xe tự lái ở Quận 2 và Quận 7."
+      "alt": "Tài xế chào hành khách bên một chiếc xe trên con đường dân cư rợp cây, nhìn ra sông.",
+      "caption": "Thuê xe có tài xế và xe tự lái ở Quận 2 và Quận 7."
     },
     "figures": [
       {
@@ -414,8 +414,8 @@
         "w": 1448,
         "h": 1086,
         "after": "self-drive-car-rental",
-        "alt": "Nhân viên cho thuê đưa chìa khóa xe cho khách bên cạnh chiếc xe đậu trước tòa chung cư.",
-        "caption": "Xe tự lái có thể được giao đến Thao Dien hoặc Phu My Hung."
+        "alt": "Nhân viên cho thuê đưa chìa khóa xe cho khách bên một chiếc xe đỗ trước tòa chung cư.",
+        "caption": "Xe tự lái có thể được giao tới Thảo Điền hoặc Phú Mỹ Hưng."
       }
     ]
   }

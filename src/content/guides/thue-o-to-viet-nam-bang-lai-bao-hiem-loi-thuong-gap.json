@@ -1,43 +1,43 @@
 {
   "slug": "thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap",
-  "title": "Thuê ô tô ở Việt Nam: những lỗi cần tránh (2026)",
-  "description": "Bằng lái nào được chấp nhận theo luật 2024, mức phạt khi lái không bằng, bảo hiểm chi trả gì, quy định ghế trẻ em, chi phí ẩn và giá thuê theo ngày.",
+  "title": "Thuê xe ô tô ở Việt Nam: những lỗi cần tránh (2026)",
+  "description": "Luật giao thông 2024 chấp nhận giấy phép nào, mức phạt khi lái ô tô không có giấy phép, bảo hiểm chi trả gì, ghế trẻ em, chi phí ẩn và giá thuê theo ngày.",
   "h1": "Thuê ô tô ở Việt Nam: những lỗi khiến người thuê mất tiền và cách tránh",
   "eyebrow": "Ô tô và tài xế",
-  "intro": "Có, bạn có thể thuê ô tô ở Việt Nam. Theo Luật Trật tự, an toàn giao thông đường bộ 2024, bạn chỉ được lái khi có bằng lái Việt Nam, hoặc giấy phép lái xe quốc tế theo Công ước 1968 mang theo cùng bằng lái quốc gia. Lỗi tốn kém nhất là lái khi không có một trong hai giấy tờ này, vì tiền phạt lớn và yêu cầu bồi thường bảo hiểm có thể bị từ chối. Các lỗi phổ biến khác là không kiểm tra giấy tờ xe, hiểu sai về bảo hiểm và thuê tài xế riêng không được phép chở khách trả tiền.",
+  "intro": "Có, bạn có thể thuê ô tô ở Việt Nam. Theo Luật Trật tự, an toàn giao thông đường bộ 2024, bạn chỉ được lái khi có giấy phép lái xe Việt Nam, hoặc giấy phép lái xe quốc tế theo Công ước 1968 mang theo cùng giấy phép lái xe quốc gia. Lỗi tốn kém nhất là lái khi không thuộc trường hợp nào trong hai trường hợp này, vì mức phạt rất lớn và yêu cầu bồi thường bảo hiểm có thể bị từ chối. Các lỗi phổ biến khác là không kiểm tra giấy tờ xe, hiểu sai về bảo hiểm và thuê tài xế riêng không được phép chở khách trả tiền.",
   "keyPoints": [
-    "Theo [Luật 36/2024/QH15, Điều 57](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57), giấy phép lái xe quốc tế chỉ có giá trị nếu được cấp theo **Công ước Viên 1968**, và bạn phải mang theo cùng bằng lái quốc gia.",
-    "Lái ô tô khi không có bằng lái hợp lệ bị phạt {{vnd:18000000-20000000}} (Nghị định 168/2024, Điều 18, khoản 9, điểm b), theo [Lawyers of Vietnam](https://lsvn.vn/hai-phong-phat-77-trieu-dong-chu-doanh-nghiep-giao-xe-o-to-cho-con-trai-khong-co-bang-lai-a182876.html), tính đến tháng 11 năm 2026.",
-    "Bảo hiểm bắt buộc của xe chi trả thiệt hại cho người khác, tối đa {{vnd:150000000}} mỗi người trong mỗi vụ tai nạn, theo [CafeF](https://cafef.vn/tat-ca-nguoi-dan-dang-di-o-to-chu-y-muc-boi-thuong-bao-hiem-bat-buoc-moi-nhat-188260804181817615.chn), tính đến tháng 8 năm 2026. Thiệt hại cho chính xe thuê cần bảo hiểm riêng, vì vậy hãy hỏi về điều này.",
-    "Từ ngày 15 tháng 8 năm 2026, trẻ dưới 10 tuổi và cao dưới 1,35 m không được ngồi ở hàng ghế lái, theo [Chính quyền tỉnh Ha Tinh](https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-sua-nghi-dinh-168-cho-tre-em-khong-co-ghe-an-toan-bi-phat-canh-cao-tu-15-8).",
-    "Xe tự lái được niêm yết trên eno.vn tại Ho Chi Minh City có giá trung vị {{vnd:1000000}} một ngày, theo số liệu ngày 12 tháng 12 năm 2026 ([eno.vn](/car-rental-ho-chi-minh-city)). Thuê trọn ngày có tài xế từ {{vnd:1200000}}, theo [Vietnam Tourism](https://www.vietnamtourism.com/en/hiring-a-car-with-driver-in-vietnam-prices-agencies-and-pitfalls-to-avoid)."
+    "Theo [Luật 36/2024/QH15, Điều 57](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57), giấy phép quốc tế chỉ có giá trị nếu được cấp theo **Công ước Viên 1968**, và bạn phải mang theo cùng giấy phép lái xe quốc gia.",
+    "Lái ô tô không có giấy phép hợp lệ bị phạt {{vnd:18000000-20000000}} (Nghị định 168/2024, Điều 18(9)(b)), theo [Lawyers of Vietnam](https://lsvn.vn/hai-phong-phat-77-trieu-dong-chu-doanh-nghiep-giao-xe-o-to-cho-con-trai-khong-co-bang-lai-a182876.html), tính đến tháng 11 năm 2026.",
+    "Bảo hiểm trách nhiệm dân sự bắt buộc của xe chi trả thiệt hại cho người khác, tối đa {{vnd:150000000}} cho mỗi người trong mỗi vụ tai nạn, theo [CafeF](https://cafef.vn/tat-ca-nguoi-dan-dang-di-o-to-chu-y-muc-boi-thuong-bao-hiem-bat-buoc-moi-nhat-188260804181817615.chn), tính đến tháng 8 năm 2026. Thiệt hại đối với chính chiếc xe thuê cần một gói bảo hiểm riêng, nên hãy hỏi về điều này.",
+    "Từ ngày 15 tháng 8 năm 2026, trẻ em dưới 10 tuổi và cao dưới 1,35 m không được ngồi ở hàng ghế lái, theo [Chính quyền tỉnh Hà Tĩnh](https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-sua-nghi-dinh-168-cho-tre-em-khong-co-ghe-an-toan-bi-phat-canh-cao-tu-15-8).",
+    "Xe tự lái được niêm yết trên eno.vn tại TP.HCM có mức giá trung vị là {{vnd:1000000}} mỗi ngày, theo số liệu ghi nhận ngày 12 tháng 12 năm 2026 ([eno.vn](/car-rental-ho-chi-minh-city)). Thuê cả ngày có tài xế có giá từ {{vnd:1200000}}, theo [Vietnam Tourism](https://www.vietnamtourism.com/en/hiring-a-car-with-driver-in-vietnam-prices-agencies-and-pitfalls-to-avoid)."
   ],
   "sections": [
     {
       "id": "can-you-rent-a-car-in-vietnam",
-      "title": "Có thể thuê ô tô ở Việt Nam không?",
+      "title": "Có thuê được ô tô ở Việt Nam không?",
       "blocks": [
         {
           "type": "p",
-          "text": "Có. Thuê xe thì dễ. Lái xe hợp pháp mới khó. [Điều 57 Luật Trật tự, an toàn giao thông đường bộ (Luật 36/2024/QH15)](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57) quy định bằng lái nào có giá trị ở Việt Nam. Gồm bằng do Việt Nam cấp, và **giấy phép lái xe quốc tế mang theo cùng bằng lái quốc gia** cho cùng hạng xe."
+          "text": "Có. Thuê xe thì dễ, còn lái đúng luật mới là phần khó. [Điều 57 Luật Trật tự, an toàn giao thông đường bộ (Luật 36/2024/QH15)](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57) quy định những giấy phép nào có giá trị tại Việt Nam. Trong đó có giấy phép lái xe do Việt Nam cấp, và **giấy phép lái xe quốc tế mang theo cùng giấy phép lái xe quốc gia** cho cùng hạng xe."
         },
         {
           "type": "p",
-          "text": "Giấy phép lái xe quốc tế (IDP) là một cuốn theo mẫu chuẩn, do cơ quan có thẩm quyền của nước cấp bằng lái của bạn phát hành. Luật chỉ chấp nhận IDP do quốc gia là thành viên **Công ước Viên 1968 về giao thông đường bộ** cấp. Giấy phép này có thời hạn tối đa 3 năm và không được dài hơn bằng lái quốc gia (Điều 57, khoản 8). Theo [Vietnam Law Magazine](https://vietnamlawmagazine.vn/how-can-foreigners-obtain-international-driving-permits-in-vietnam-75857.html), Việt Nam gia nhập Công ước 1968 năm 2015."
+          "text": "Giấy phép lái xe quốc tế (IDP) là một cuốn sổ theo mẫu chuẩn. Cơ quan có thẩm quyền ở nước đã cấp giấy phép lái xe của bạn sẽ cấp nó. Luật chỉ chấp nhận IDP do quốc gia là thành viên của **Công ước Viên 1968 về giao thông đường bộ** cấp. Giấy phép này có thời hạn tối đa 3 năm và không được kéo dài hơn giấy phép lái xe quốc gia của bạn (Điều 57(8)). Việt Nam tham gia Công ước 1968 năm 2015, theo [Vietnam Law Magazine](https://vietnamlawmagazine.vn/how-can-foreigners-obtain-international-driving-permits-in-vietnam-75857.html)."
         },
         {
           "type": "callout",
           "tone": "warning",
           "title": "Kiểm tra giấy phép của bạn được cấp theo công ước nào",
-          "text": "Một số nước cấp giấy phép quốc tế theo công ước cũ hơn. Luật Việt Nam chỉ nêu Công ước Viên 1968. Trước khi trả tiền làm giấy phép, hãy hỏi cơ quan cấp xem họ dùng công ước nào. Giấy phép theo công ước sai, hoặc không có bằng lái quốc gia đi kèm, khiến bạn lái xe khi không có bằng hợp lệ. [Hướng dẫn giấy phép lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) của chúng tôi giải thích chi tiết hơn."
+          "text": "Một số nước cấp giấy phép quốc tế theo công ước cũ hơn. Luật Việt Nam chỉ nêu Công ước Viên 1968. Trước khi trả tiền làm giấy phép, hãy hỏi cơ quan cấp xem họ dùng công ước nào. Giấy phép theo sai công ước, hoặc giấy phép không đi kèm giấy phép lái xe quốc gia, sẽ khiến bạn lái khi không có giấy phép lái xe hợp lệ. [Hướng dẫn giấy phép lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) của chúng tôi giải thích chi tiết hơn."
         },
         {
           "type": "h3",
-          "text": "Nếu tôi sống và làm việc tại Việt Nam thì sao?"
+          "text": "Nếu tôi sống và làm việc ở Việt Nam thì sao?"
         },
         {
           "type": "p",
-          "text": "Người nước ngoài sống, làm việc hoặc học tập tại Việt Nam có thể xin đổi bằng lái nước ngoài còn hiệu lực sang bằng Việt Nam, theo Thông tư 108/2026/TT-BCA, theo [LuatVietnam](https://luatvietnam.vn/giao-thong/doi-bang-lai-xe-nuoc-ngoai-sang-viet-nam-863-100426-article.html), tính đến tháng 11 năm 2026. Giấy phép quốc tế không thể đổi. Giấy phép được cấp *tại* Việt Nam cũng không cho phép bạn lái *tại* Việt Nam. Hãy hỏi cảnh sát giao thông hoặc công an phường xem họ yêu cầu giấy tờ gì. Lái xe máy là vấn đề riêng, được nêu trong [hướng dẫn bằng lái xe máy](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners) của chúng tôi."
+          "text": "Người nước ngoài sống, làm việc hoặc học tập tại Việt Nam có thể xin đổi giấy phép lái xe nước ngoài hợp lệ sang giấy phép Việt Nam, theo Thông tư 108/2026/TT-BCA, theo [LuatVietnam](https://luatvietnam.vn/giao-thong/doi-bang-lai-xe-nuoc-ngoai-sang-viet-nam-863-100426-article.html), tính đến tháng 11 năm 2026. Giấy phép quốc tế không thể đổi. Giấy phép quốc tế được cấp *tại* Việt Nam cũng không cho phép bạn lái *tại* Việt Nam. Hãy hỏi cảnh sát giao thông hoặc công an phường xem họ yêu cầu những giấy tờ nào. Lái xe máy là vấn đề riêng, được trình bày trong [hướng dẫn giấy phép xe máy](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners) của chúng tôi."
         }
       ]
     },
@@ -47,45 +47,45 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Lỗi lớn nhất là lái khi không có bằng hợp lệ tại Việt Nam. Tiếp theo là không kiểm tra giấy tờ xe, tưởng rằng bảo hiểm có cả xe thuê, và chỉ thỏa thuận chi phí bằng miệng. Bảng dưới đây liệt kê từng lỗi, hệ quả và cách làm đúng."
+          "text": "Lỗi lớn nhất là lái khi không có giấy phép có giá trị tại Việt Nam. Sau đó là không kiểm tra giấy tờ xe, cho rằng bảo hiểm có bao gồm chiếc xe thuê, và chỉ thỏa thuận chi phí bằng lời nói. Bảng dưới liệt kê từng lỗi, hậu quả của nó và nên làm gì thay thế."
         },
         {
           "type": "table",
-          "caption": "Lỗi thường gặp khi thuê ô tô ở Việt Nam và cách tránh (nguồn gắn trong mỗi dòng, kiểm tra ngày 12 tháng 12 năm 2026)",
+          "caption": "Những lỗi thường gặp khi thuê ô tô ở Việt Nam và cách tránh (nguồn được dẫn trong từng dòng, kiểm tra ngày 12 tháng 12 năm 2026)",
           "headers": [
             "Lỗi",
-            "Hệ quả",
-            "Nên làm thay vì"
+            "Hậu quả",
+            "Nên làm"
           ],
           "rows": [
             [
-              "Lái chỉ bằng bằng lái nước nhà, hoặc bằng giấy phép theo công ước sai",
-              "Phạt {{vnd:18000000-20000000}} vì lái khi không có bằng hợp lệ ([Lawyers of Vietnam](https://lsvn.vn/hai-phong-phat-77-trieu-dong-chu-doanh-nghiep-giao-xe-o-to-cho-con-trai-khong-co-bang-lai-a182876.html), tháng 11 năm 2026)",
-              "Mang giấy phép theo Công ước 1968 cùng bằng lái quốc gia, hoặc bằng lái Việt Nam ([Luật 36/2024, Điều 57](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57))"
+              "Lái chỉ bằng giấy phép ở nước nhà, hoặc bằng giấy phép theo sai công ước",
+              "Phạt {{vnd:18000000-20000000}} vì lái ô tô không có giấy phép hợp lệ ([Lawyers of Vietnam](https://lsvn.vn/hai-phong-phat-77-trieu-dong-chu-doanh-nghiep-giao-xe-o-to-cho-con-trai-khong-co-bang-lai-a182876.html), tháng 11 năm 2026)",
+              "Mang giấy phép quốc tế theo Công ước 1968 cùng giấy phép quốc gia, hoặc giấy phép Việt Nam ([Luật 36/2024, Điều 57](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57))"
             ],
             [
-              "Để bạn bè không có bằng hợp lệ lái xe",
-              "Người lái bị phạt, và chủ xe cũng có thể bị phạt. Trong một vụ tháng 11 năm 2026, một chủ doanh nghiệp bị phạt {{vnd:56000000-60000000}} ([Lawyers of Vietnam](https://lsvn.vn/hai-phong-phat-77-trieu-dong-chu-doanh-nghiep-giao-xe-o-to-cho-con-trai-khong-co-bang-lai-a182876.html))",
-              "Chỉ người có bằng hợp lệ mới được lái, và công ty cho thuê nên biết từng người lái"
+              "Để bạn không có giấy phép hợp lệ lái xe",
+              "Người lái bị phạt, và chủ xe cũng có thể bị phạt. Trong một vụ việc tháng 11 năm 2026, chủ doanh nghiệp bị phạt {{vnd:56000000-60000000}} ([Lawyers of Vietnam](https://lsvn.vn/hai-phong-phat-77-trieu-dong-chu-doanh-nghiep-giao-xe-o-to-cho-con-trai-khong-co-bang-lai-a182876.html))",
+              "Chỉ người có giấy phép hợp lệ được lái, và công ty cho thuê nên biết từng người"
             ],
             [
               "Lái xe đi mà không có giấy tờ xe",
               "Bạn phải mang theo giấy đăng ký xe, giấy chứng nhận kiểm định và giấy chứng nhận bảo hiểm bắt buộc ([Luật 36/2024, Điều 56](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56))",
-              "Kiểm tra các giấy tờ này đều còn trên xe và còn hiệu lực trước khi ký"
+              "Kiểm tra cả ba giấy tờ có trên xe và còn hiệu lực trước khi ký"
             ],
             [
-              "Tưởng rằng bảo hiểm có cả xe thuê",
-              "Bảo hiểm bắt buộc chỉ chi trả cho người khác, trong giới hạn ([CafeF](https://cafef.vn/tat-ca-nguoi-dan-dang-di-o-to-chu-y-muc-boi-thuong-bao-hiem-bat-buoc-moi-nhat-188260804181817615.chn), tháng 8 năm 2026)",
-              "Hỏi bằng văn bản xem bảo hiểm nào chi trả thiệt hại cho xe, và bạn phải trả bao nhiêu khi có bồi thường"
+              "Cho rằng bảo hiểm bao gồm chiếc xe thuê",
+              "Bảo hiểm bắt buộc chỉ chi trả cho người khác, trong giới hạn nhất định ([CafeF](https://cafef.vn/tat-ca-nguoi-dan-dang-di-o-to-chu-y-muc-boi-thuong-bao-hiem-bat-buoc-moi-nhat-188260804181817615.chn), tháng 8 năm 2026)",
+              "Hỏi bằng văn bản xem bảo hiểm nào chi trả thiệt hại cho xe, và bạn phải trả bao nhiêu khi có yêu cầu bồi thường"
             ],
             [
               "Không ghi lại tình trạng xe",
               "Tranh cãi về vết xước, nhiên liệu và số km khi trả xe",
-              "Chụp ảnh xe, đồng hồ số km và đồng hồ xăng khi chủ xe có mặt"
+              "Chụp ảnh xe, đồng hồ số km và đồng hồ nhiên liệu khi có chủ xe ở đó"
             ],
             [
               "Đặt xe riêng có tài xế",
-              "Tài xế có thể bị phạt {{vnd:12000000-14000000}} vì chở khách trả tiền bằng xe không đăng ký kinh doanh vận tải ([Chính quyền tỉnh Ha Tinh](https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-sua-nghi-dinh-168-cho-tre-em-khong-co-ghe-an-toan-bi-phat-canh-cao-tu-15-8), từ ngày 15 tháng 8 năm 2026)",
+              "Tài xế có thể bị phạt {{vnd:12000000-14000000}} vì chở khách trả tiền bằng xe không đăng ký kinh doanh vận tải ([Chính quyền tỉnh Hà Tĩnh](https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-sua-nghi-dinh-168-cho-tre-em-khong-co-ghe-an-toan-bi-phat-canh-cao-tu-15-8), từ ngày 15 tháng 8 năm 2026)",
               "Đặt qua công ty vận tải hoặc ứng dụng gọi xe"
             ]
           ]
@@ -94,19 +94,19 @@
     },
     {
       "id": "driving-without-a-valid-licence",
-      "title": "Lái xe thuê khi không có bằng hợp lệ thì điều gì xảy ra?",
+      "title": "Điều gì xảy ra nếu bạn lái xe thuê khi không có giấy phép hợp lệ?",
       "blocks": [
         {
           "type": "p",
-          "text": "Bạn bị phạt, và xe có thể bị tạm giữ. Theo Nghị định 168/2024/ND-CP, Điều 18, khoản 9, điểm b, lái xe khi không có bằng, hoặc bằng không còn hiệu lực, bị phạt {{vnd:18000000-20000000}}, theo [Lawyers of Vietnam](https://lsvn.vn/hai-phong-phat-77-trieu-dong-chu-doanh-nghiep-giao-xe-o-to-cho-con-trai-khong-co-bang-lai-a182876.html), tính đến tháng 11 năm 2026."
+          "text": "Bạn bị phạt, và xe có thể bị tạm giữ. Theo Nghị định 168/2024/NĐ-CP, Điều 18(9)(b), lái ô tô không có giấy phép, hoặc với giấy phép không có giá trị tại Việt Nam, sẽ bị phạt {{vnd:18000000-20000000}}, theo [Lawyers of Vietnam](https://lsvn.vn/hai-phong-phat-77-trieu-dong-chu-doanh-nghiep-giao-xe-o-to-cho-con-trai-khong-co-bang-lai-a182876.html), tính đến tháng 11 năm 2026."
         },
         {
           "type": "p",
-          "text": "Bài báo này nêu một vụ tại Hai Phong ngày 15 tháng 11 năm 2026. Công an phạt tài xế theo Điều 18. Riêng công ty sở hữu xe bị phạt {{vnd:56000000-60000000}} vì giao xe cho người không có bằng (Nghị định 168/2024, Điều 32, khoản 14, điểm i). Cả hai khoản phạt cộng lại là {{vnd:77000000}}, và xe bị tạm giữ. Các công ty cho thuê biết rủi ro này, đó là lý do một công ty cẩn thận sẽ yêu cầu xem bằng lái của bạn."
+          "text": "Vụ việc này xảy ra ở Hải Phòng ngày 15 tháng 11 năm 2026. Cảnh sát phạt người lái theo Điều 18. Họ phạt riêng công ty sở hữu xe {{vnd:56000000-60000000}} vì giao xe cho người không có giấy phép (Nghị định 168/2024, Điều 32(14)(i)). Hai khoản phạt cộng lại là {{vnd:77000000}}, và xe bị tạm giữ. Các công ty cho thuê biết rủi ro này, và đó là một lý do công ty cẩn thận yêu cầu xem giấy phép của bạn."
         },
         {
           "type": "p",
-          "text": "Nghị định 238/2026/ND-CP sửa đổi Nghị định 168 từ ngày 15 tháng 8 năm 2026. Bản tóm tắt của chính phủ không ghi thay đổi mức phạt lái xe khi không có bằng, theo [Chính quyền tỉnh Ha Tinh](https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-sua-nghi-dinh-168-cho-tre-em-khong-co-ghe-an-toan-bi-phat-canh-cao-tu-15-8). Cảnh sát giao thông có quyết định cuối cùng về mọi khoản phạt."
+          "text": "Nghị định 238/2026/NĐ-CP sửa đổi Nghị định 168 từ ngày 15 tháng 8 năm 2026. Bản tóm tắt của chính phủ không nêu thay đổi nào đối với mức phạt khi lái ô tô không có giấy phép, theo [Chính quyền tỉnh Hà Tĩnh](https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-sua-nghi-dinh-168-cho-tre-em-khong-co-ghe-an-toan-bi-phat-canh-cao-tu-15-8). Cảnh sát giao thông có quyết định cuối cùng về mọi khoản phạt."
         }
       ]
     },
@@ -116,61 +116,61 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Mọi xe đều phải có **bảo hiểm trách nhiệm dân sự bắt buộc**. Bảo hiểm này chi trả thiệt hại bạn gây ra cho người khác và tài sản của họ. Nó không chi trả thiệt hại cho xe thuê. Người lái phải mang giấy chứng nhận bảo hiểm trên xe, theo [Điều 56 Luật 36/2024](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56)."
+          "text": "Mọi xe đều phải có **bảo hiểm trách nhiệm dân sự bắt buộc**. Bảo hiểm này chi trả thiệt hại bạn gây ra cho người khác và tài sản của họ. Nó không chi trả thiệt hại cho xe thuê. Tài xế phải mang giấy chứng nhận bảo hiểm trên xe, theo [Điều 56 Luật 36/2024](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56)."
         },
         {
           "type": "p",
-          "text": "Giới hạn do Nghị định 67/2023/ND-CP quy định. Đó là {{vnd:150000000}} mỗi người trong mỗi vụ tai nạn đối với thương tích hoặc tử vong, và {{vnd:100000000}} mỗi vụ đối với thiệt hại tài sản, theo [CafeF](https://cafef.vn/tat-ca-nguoi-dan-dang-di-o-to-chu-y-muc-boi-thuong-bao-hiem-bat-buoc-moi-nhat-188260804181817615.chn), tính đến tháng 8 năm 2026. Một vụ tai nạn nghiêm trọng có thể gây thiệt hại vượt mức đó."
+          "text": "Giới hạn do Nghị định 67/2023/NĐ-CP quy định. Mức là {{vnd:150000000}} cho mỗi người trong mỗi vụ tai nạn đối với thương tích hoặc tử vong, và {{vnd:100000000}} cho mỗi vụ tai nạn đối với thiệt hại tài sản, theo [CafeF](https://cafef.vn/tat-ca-nguoi-dan-dang-di-o-to-chu-y-muc-boi-thuong-bao-hiem-bat-buoc-moi-nhat-188260804181817615.chn), tính đến tháng 8 năm 2026. Một vụ tai nạn nghiêm trọng có thể gây thiệt hại cao hơn mức đó."
         },
         {
           "type": "h3",
-          "text": "Ai trả nếu xe thuê bị hư hỏng?"
+          "text": "Ai trả tiền nếu xe thuê bị hư hỏng?"
         },
         {
           "type": "p",
-          "text": "Điều này tùy vào hợp đồng. Trước khi đặt cọc, hãy hỏi công ty những câu sau: xe có bảo hiểm thiệt hại riêng không? Bạn phải trả bao nhiêu khi có bồi thường? Tiền cọc của bạn thế nào trong lúc vụ bồi thường chưa xong? Hãy ghi câu trả lời trong hợp đồng hoặc tin nhắn, đừng chỉ hỏi qua điện thoại. [Trang danh sách xe tự lái](/car-rental-ho-chi-minh-city) của eno.vn nói rằng tiền cọc, phí giao xe, giới hạn số km và bảo hiểm khác nhau tùy nhà cung cấp."
+          "text": "Điều này tùy vào hợp đồng của bạn. Trước khi đặt cọc, hãy hỏi công ty ba câu hỏi. Xe có bảo hiểm thiệt hại riêng không? Bạn phải trả bao nhiêu khi có yêu cầu bồi thường? Tiền cọc của bạn được xử lý thế nào trong lúc yêu cầu bồi thường đang mở? Nhận câu trả lời trong hợp đồng hoặc qua tin nhắn, không qua điện thoại. [Trang niêm yết xe tự lái](/car-rental-ho-chi-minh-city) của eno.vn cho biết tiền cọc, phí giao xe, giới hạn số km và bảo hiểm khác nhau tùy nhà cung cấp."
         },
         {
           "type": "callout",
           "tone": "note",
-          "text": "Nếu bạn lái khi không có bằng hợp lệ, công ty bảo hiểm có thể từ chối bồi thường. Hãy hỏi công ty bảo hiểm ghi trên giấy chứng nhận xem họ xử lý thế nào với người lái có bằng không còn hiệu lực tại Việt Nam."
+          "text": "Nếu bạn lái khi không có giấy phép hợp lệ, công ty bảo hiểm có thể từ chối bồi thường. Hãy hỏi công ty bảo hiểm ghi trên giấy chứng nhận xem họ xử lý thế nào với tài xế có giấy phép không có giá trị tại Việt Nam."
         }
       ]
     },
     {
       "id": "checks-before-you-drive-off",
-      "title": "Trước khi lái xe thuê đi, bạn nên kiểm tra điều gì?",
+      "title": "Bạn nên kiểm tra gì trước khi lái xe thuê đi?",
       "blocks": [
         {
           "type": "p",
-          "text": "Kiểm tra giấy tờ xe, tình trạng xe và điều khoản hợp đồng trước khi ký. Hãy làm các bước này khi nhận xe, với chủ xe đứng cạnh."
+          "text": "Hãy kiểm tra giấy tờ xe, tình trạng xe và điều khoản hợp đồng trước khi ký. Thực hiện các kiểm tra này khi giao xe, với chủ xe đứng cạnh bạn."
         },
         {
           "type": "steps",
           "items": [
             {
-              "title": "Xuất trình bằng lái và hỏi công ty chấp nhận gì",
-              "text": "Hỏi công ty chấp nhận những loại bằng lái và giấy phép nào trước khi trả tiền. [Trang danh sách eno.vn](/car-rental-ho-chi-minh-city) cũng khuyên người thuê hỏi điều này."
+              "title": "Xuất trình giấy phép và hỏi công ty chấp nhận loại nào",
+              "text": "Hỏi công ty chấp nhận những giấy phép nào trước khi thanh toán bất kỳ khoản nào. [Trang niêm yết của eno.vn](/car-rental-ho-chi-minh-city) cũng khuyên người thuê hỏi điều này."
             },
             {
-              "title": "Kiểm tra giấy tờ trên xe",
-              "text": "Đó là giấy đăng ký xe, giấy chứng nhận kiểm định an toàn và môi trường còn hiệu lực, và giấy chứng nhận bảo hiểm bắt buộc. [Điều 56](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56) yêu cầu người lái mang theo tất cả."
+              "title": "Kiểm tra ba giấy tờ có trên xe",
+              "text": "Đó là giấy đăng ký xe, giấy chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường còn hiệu lực, và giấy chứng nhận bảo hiểm bắt buộc. [Điều 56](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56) yêu cầu tài xế mang theo cả ba."
             },
             {
               "title": "Chụp ảnh xe",
-              "text": "Đi quanh xe và chụp mọi tấm thân xe, bánh xe, gương và kính chắn gió. Chụp cả đồng hồ số km và đồng hồ xăng. Gửi ảnh cho chủ xe qua tin nhắn để ảnh có ngày ghi lại."
+              "text": "Đi một vòng quanh xe và chụp mọi tấm thân xe, bánh xe, gương và kính chắn gió. Cũng chụp đồng hồ số km và đồng hồ nhiên liệu. Gửi ảnh cho chủ xe qua tin nhắn để ảnh có ngày giờ ghi nhận."
             },
             {
-              "title": "Thống nhất giới hạn và phụ phí bằng văn bản",
-              "text": "Ghi lại giới hạn số km và phí cho mỗi km vượt, quy định nhiên liệu, phí giao xe, giờ trả xe và phí trả trễ."
+              "title": "Thống nhất bằng văn bản về giới hạn và các khoản phát sinh",
+              "text": "Ghi rõ giới hạn số km, mức phí cho mỗi km vượt, quy định nhiên liệu, phí giao xe, giờ trả xe và phí trả muộn."
             },
             {
-              "title": "Nhận biên nhận tiền cọc",
-              "text": "Ghi lại số tiền đã trả, hình thức trả và khi nào bạn sẽ nhận lại. [Hướng dẫn đặt cọc thuê nhà](/rental-deposit-vietnam) của chúng tôi nói về căn hộ, nhưng lời khuyên về biên nhận cũng áp dụng cho tiền cọc thuê xe."
+              "title": "Yêu cầu biên nhận tiền cọc",
+              "text": "Ghi rõ bạn đã trả bao nhiêu, bằng hình thức nào, và khi nào sẽ nhận lại. [Hướng dẫn đặt cọc thuê nhà](/rental-deposit-vietnam) của chúng tôi nói về căn hộ, nhưng lời khuyên về biên nhận cũng áp dụng cho tiền cọc xe."
             },
             {
-              "title": "Lắp ghế an toàn nếu có trẻ em đi cùng",
-              "text": "Từ ngày 15 tháng 8 năm 2026, trẻ dưới 10 tuổi và cao dưới 1,35 m cần thiết bị an toàn phù hợp, và không được ngồi ở hàng ghế lái ([Chính quyền tỉnh Ha Tinh](https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-sua-nghi-dinh-168-cho-tre-em-khong-co-ghe-an-toan-bi-phat-canh-cao-tu-15-8)). Hãy yêu cầu công ty cung cấp ghế khi đặt xe."
+              "title": "Lắp ghế trẻ em nếu có trẻ đi cùng",
+              "text": "Từ ngày 15 tháng 8 năm 2026, trẻ em dưới 10 tuổi và cao dưới 1,35 m cần thiết bị an toàn phù hợp, và không được ngồi ở hàng ghế lái ([Chính quyền tỉnh Hà Tĩnh](https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-sua-nghi-dinh-168-cho-tre-em-khong-co-ghe-an-toan-bi-phat-canh-cao-tu-15-8)). Hãy hỏi công ty về ghế trẻ em khi đặt xe."
             }
           ]
         }
@@ -178,150 +178,150 @@
     },
     {
       "id": "road-rules-that-catch-renters-out",
-      "title": "Những quy tắc giao thông nào hay khiến người thuê xe mắc lỗi?",
+      "title": "Những luật giao thông nào khiến người thuê ô tô dễ mắc lỗi?",
       "blocks": [
         {
           "type": "p",
-          "text": "Những quy tắc sau đây khiến người thuê xe mắc lỗi nhiều nhất: lái xe khi uống rượu bia, trẻ em ngồi ghế trước và thuê tài xế riêng. Theo Nghị định 168/2024, ngay cả lượng cồn nhỏ cũng bị phạt."
+          "text": "Ba quy định khiến người thuê mắc lỗi thường xuyên nhất: lái xe sau khi uống rượu bia, trẻ em ngồi phía trước và trả tiền cho tài xế riêng. Theo Nghị định 168/2024, ngay cả một lượng cồn nhỏ cũng bị phạt."
         },
         {
           "type": "table",
-          "caption": "Mức phạt lái xe ô tô khi uống rượu bia theo Nghị định 168/2024, Điều 6, theo LuatVietnam (đọc ngày 12 tháng 12 năm 2026)",
+          "caption": "Mức phạt nồng độ cồn đối với người lái ô tô theo Nghị định 168/2024, Điều 6, theo LuatVietnam (đối chiếu ngày 12 tháng 12 năm 2026)",
           "headers": [
             "Nồng độ cồn",
             "Mức phạt",
-            "Xử lý bằng lái"
+            "Xử lý giấy phép"
           ],
           "rows": [
             [
-              "Đến 50 mg trên 100 ml máu, hoặc 0.25 mg trên mỗi lít khí thở",
+              "Đến 50 mg trên 100 ml máu, hoặc 0.25 mg trên lít khí thở",
               "{{vnd:6000000-8000000}}",
               "Trừ 4 điểm"
             ],
             [
-              "Trên 50 đến 80 mg trên 100 ml máu, hoặc 0.25 đến 0.4 mg trên mỗi lít khí thở",
+              "Trên 50 đến 80 mg trên 100 ml máu, hoặc 0.25 đến 0.4 mg trên lít khí thở",
               "{{vnd:18000000-20000000}}",
               "Trừ 10 điểm"
             ],
             [
-              "Trên 80 mg trên 100 ml máu, hoặc trên 0.4 mg trên mỗi lít khí thở",
+              "Trên 80 mg trên 100 ml máu, hoặc trên 0.4 mg trên lít khí thở",
               "{{vnd:30000000-40000000}}",
-              "Thu hồi bằng trong 22 đến 24 tháng"
+              "Tước giấy phép từ 22 đến 24 tháng"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Các con số này lấy từ [LuatVietnam](https://luatvietnam.vn/giao-thong/muc-phat-nong-do-con-2025-doi-voi-nguoi-lai-o-to-xe-may-moi-nhat-863-100533-article.html). Bản tóm tắt của chính phủ về Nghị định 238/2026 không ghi thay đổi nào đối với chúng."
+          "text": "Các con số này lấy từ [LuatVietnam](https://luatvietnam.vn/giao-thong/muc-phat-nong-do-con-2025-doi-voi-nguoi-lai-o-to-xe-may-moi-nhat-863-100533-article.html). Bản tóm tắt của chính phủ về Nghị định 238/2026 không nêu thay đổi nào đối với chúng."
         },
         {
           "type": "h3",
-          "text": "Tôi có thể trả tiền cho người lái xe riêng đưa đi không?"
+          "text": "Tôi có thể trả tiền cho người có xe riêng để chở mình không?"
         },
         {
           "type": "p",
-          "text": "Không hợp pháp, trừ khi xe đăng ký hoạt động vận tải. Từ ngày 15 tháng 8 năm 2026, tài xế xe không đăng ký kinh doanh vận tải chở khách trả tiền có thể bị phạt {{vnd:12000000-14000000}}, theo [VnEconomy](https://vneconomy.vn/automotive/loat-quy-dinh-moi-ve-xu-phat-vi-pham-giao-thong-duong-bo-tu-158.htm). Nếu một cá nhân chào bạn dịch vụ “xe và tài xế” giá rẻ, hãy hỏi xe có đăng ký kinh doanh vận tải không. Nếu không, hãy đặt qua công ty hoặc ứng dụng."
+          "text": "Không hợp pháp, trừ khi xe được đăng ký hoạt động vận tải. Từ ngày 15 tháng 8 năm 2026, tài xế của xe không đăng ký kinh doanh vận tải mà chở khách trả tiền có thể bị phạt {{vnd:12000000-14000000}}, theo [VnEconomy](https://vneconomy.vn/automotive/loat-quy-dinh-moi-ve-xu-phat-vi-pham-giao-thong-duong-bo-tu-158.htm). Nếu có cá nhân chào bạn một dịch vụ \"xe và tài xế\" giá rẻ, hãy hỏi xe có đăng ký kinh doanh vận tải không. Nếu không, hãy đặt qua công ty hoặc ứng dụng."
         }
       ]
     },
     {
       "id": "car-rental-in-ho-chi-minh-city-saigon",
-      "title": "Thuê ô tô ở Ho Chi Minh City (Saigon): thuê ở đâu và giá bao nhiêu?",
+      "title": "Thuê ô tô tại TP.HCM (Sài Gòn): thuê ở đâu và chi phí bao nhiêu",
       "blocks": [
         {
           "type": "p",
-          "text": "Ở Ho Chi Minh City, phần lớn người ta thuê từ cửa hàng và chủ xe địa phương, qua ứng dụng, hoặc thuê xe có tài xế. Xe tự lái được niêm yết trên eno.vn có giá trung vị {{vnd:1000000}} một ngày, theo số liệu ngày 12 tháng 12 năm 2026. Bảng dưới đây cho mỗi lựa chọn các thông tin giống nhau."
+          "text": "Ở TP.HCM, hầu hết mọi người thuê từ cửa hàng và chủ xe địa phương, qua ứng dụng, hoặc thuê xe có tài xế. Xe tự lái được niêm yết trên eno.vn có mức giá trung vị là {{vnd:1000000}} mỗi ngày, theo số liệu ghi nhận ngày 12 tháng 12 năm 2026. Bảng dưới đây đưa ra các thông tin giống nhau cho từng lựa chọn."
         },
         {
           "type": "table",
-          "caption": "So sánh các cách thuê ô tô ở Việt Nam (giá theo ngày ghi trong từng dòng; có liên kết nguồn)",
+          "caption": "So sánh các cách thuê ô tô ở Việt Nam (giá ghi nhận theo ngày trong từng dòng; nguồn được dẫn)",
           "headers": [
             "Lựa chọn",
             "Giá",
-            "Phù hợp nhất",
-            "Điểm thiếu"
+            "Phù hợp nhất cho",
+            "Hạn chế"
           ],
           "rows": [
             [
-              "Cửa hàng và chủ xe địa phương trên eno.vn (danh sách riêng của eno.vn)",
-              "Trung vị {{vnd:1000000}} một ngày, nửa giữa {{vnd:900000-1200000}}. 4–5 chỗ: trung vị {{vnd:900000}}. 7 chỗ: trung vị {{vnd:1000000}}. Giá theo ngày niêm yết trên [eno.vn](/car-rental-ho-chi-minh-city), ngày 12 tháng 12 năm 2026",
-              "Tự lái tại Ho Chi Minh City. Bạn nhắn tin cho cửa hàng hoặc chủ xe trong ứng dụng eno để thống nhất giá, tiền cọc và giấy tờ",
-              "Chỉ tự lái tại Ho Chi Minh City. Tiền cọc, giao xe, giới hạn số km và bảo hiểm không được hiển thị và khác nhau tùy nhà cung cấp. Xe chủ yếu ở District 12, Binh Chanh, Binh Tan và Go Vap"
+              "Cửa hàng và chủ xe địa phương trên eno.vn (danh sách niêm yết của chính eno.vn)",
+              "Trung vị {{vnd:1000000}} mỗi ngày, một nửa số xe ở khoảng giữa {{vnd:900000-1200000}}. 4–5 chỗ: trung vị {{vnd:900000}}. 7 chỗ: trung vị {{vnd:1000000}}. Giá thuê theo ngày niêm yết trên [eno.vn](/car-rental-ho-chi-minh-city), ngày 12 tháng 12 năm 2026",
+              "Tự lái tại TP.HCM. Bạn nhắn tin cho cửa hàng hoặc chủ xe trong ứng dụng eno để thống nhất giá, tiền cọc và giấy tờ",
+              "Chỉ tại TP.HCM và chỉ tự lái. Không hiển thị tiền cọc, giao xe, giới hạn số km và bảo hiểm, và các mục này khác nhau tùy nhà cung cấp. Xe chủ yếu ở Quận 12, Bình Chánh, Bình Tân và Gò Vấp"
             ],
             [
               "Mioto (ứng dụng)",
-              "Đặt theo từng xe trong ứng dụng. Chưa kiểm tra cho hướng dẫn này",
-              "Tự lái, hoặc xe có tài xế, 4 đến 7 chỗ ([Mioto](https://www.mioto.vn))",
-              "Trang chủ không nêu tiền cọc, bảo hiểm hay loại bằng mà người nước ngoài cần, nên hãy hỏi trước khi đặt"
+              "Giá đặt theo từng xe trong ứng dụng. Chưa được kiểm tra cho hướng dẫn này",
+              "Tự lái, hoặc xe có tài xế, từ 4 đến 7 chỗ ([Mioto](https://www.mioto.vn))",
+              "Trang chủ không nêu tiền cọc, bảo hiểm hay giấy phép nào người nước ngoài cần, nên hãy hỏi trước khi đặt"
             ],
             [
               "Discover Cars (trang đặt xe quốc tế)",
-              "€36 đến €92 một ngày từ nhà cung cấp duy nhất được liệt kê là Diep Car Rental ([Discover Cars](https://www.discovercars.com/viet-nam), ngày 12 tháng 12 năm 2026)",
-              "Đặt từ nước ngoài, nhận xe ở Hanoi hoặc tại sân bay Noi Bai",
-              "Trang Việt Nam chỉ liệt kê Hanoi. Không hiển thị số tiền cọc hay quy định bằng lái"
+              "Từ €36 đến €92 mỗi ngày từ nhà cung cấp duy nhất được niêm yết là Diep Car Rental ([Discover Cars](https://www.discovercars.com/viet-nam), ngày 12 tháng 12 năm 2026)",
+              "Đặt từ nước ngoài, nhận xe tại Hà Nội hoặc sân bay Nội Bài",
+              "Trang Việt Nam chỉ liệt kê Hà Nội. Trang không hiển thị số tiền cọc hay quy định về giấy phép"
             ],
             [
-              "Xe có tài xế từ công ty vận tải",
-              "Xe sedan thuê cả ngày {{vnd:1200000-1500000}}, SUV 7 chỗ {{vnd:1800000-2200000}} ([Vietnam Tourism](https://www.vietnamtourism.com/en/hiring-a-car-with-driver-in-vietnam-prices-agencies-and-pitfalls-to-avoid), tháng 10 năm 2026)",
-              "Không có bằng lái hợp lệ tại Việt Nam, chuyến đi trong ngày, gia đình",
-              "Ít tự do hơn. Bạn cần xác nhận phí cầu đường và chi phí nghỉ đêm của tài xế"
+              "Xe có tài xế từ đơn vị vận tải",
+              "Sedan thuê cả ngày {{vnd:1200000-1500000}}, SUV 7 chỗ {{vnd:1800000-2200000}} ([Vietnam Tourism](https://www.vietnamtourism.com/en/hiring-a-car-with-driver-in-vietnam-prices-agencies-and-pitfalls-to-avoid), tháng 10 năm 2026)",
+              "Không có giấy phép có giá trị tại Việt Nam, chuyến đi trong ngày, gia đình",
+              "Ít chủ động hơn. Bạn cần xác nhận phí cầu đường và chi phí ngủ đêm của tài xế"
             ],
             [
               "Ứng dụng gọi xe như Grab",
-              "Giá theo chuyến, hiển thị trong ứng dụng trước khi đặt",
-              "Chuyến đi quanh thành phố và đến sân bay",
-              "Không phải dịch vụ thuê: không có xe riêng cho chuyến kéo dài nhiều ngày"
+              "Cước theo chuyến, hiển thị trên ứng dụng trước khi đặt",
+              "Di chuyển quanh thành phố và đến sân bay",
+              "Không phải dịch vụ thuê xe: không có xe riêng cho chuyến kéo dài nhiều ngày"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "**Ai nên chọn cách khác:** nếu bạn không có bằng hợp lệ tại Việt Nam, bỏ qua tự lái và thuê tài xế. Nếu bạn bắt đầu ở Hanoi, đọc [thuê xe ô tô hoặc xe máy ở Hanoi](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi). Với các công ty ở Saigon, xem hướng dẫn về [KarPlus](/huong-dan/thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to), [Quê Hương](/huong-dan/thue-xe-tu-lai-tphcm-gia-thue-dieu-kien) và [thuê xe VinFast](/huong-dan/thue-xe-dien-vinfast-tphcm). Giá thuê theo ngày tự lái và có tài xế có trong [thuê xe ô tô HCMC: tự lái hay có tài xế](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm)."
+          "text": "**Ai nên chọn lựa chọn khác:** nếu bạn không có giấy phép có giá trị tại Việt Nam, hãy bỏ qua tự lái và thuê tài xế. Nếu bạn bắt đầu ở Hà Nội, hãy đọc [thuê xe ô tô hoặc xe máy tại Hà Nội](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi). Về các công ty cụ thể ở Sài Gòn, xem hướng dẫn của chúng tôi về [KarPlus](/huong-dan/thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to), [Quê Hương](/huong-dan/thue-xe-tu-lai-tphcm-gia-thue-dieu-kien) và [thuê xe VinFast](/huong-dan/thue-xe-dien-vinfast-tphcm). Giá thuê theo ngày cho tự lái và có tài xế có trong [thuê ô tô TP.HCM: tự lái hay có tài xế](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm)."
         },
         {
           "type": "p",
-          "text": "Các danh sách và cửa hàng vẫn dùng tên quận cũ. Từ tháng 7 năm 2025, địa chỉ chính thức dùng tên phường mới, nên hãy kiểm tra đúng địa chỉ đón xe trên bản đồ trước khi đi."
+          "text": "Các trang niêm yết và cửa hàng vẫn dùng tên quận cũ. Từ tháng 7 năm 2025, địa chỉ chính thức dùng tên phường mới, nên hãy kiểm tra địa chỉ nhận xe chính xác trên bản đồ trước khi đi."
         }
       ]
     },
     {
       "id": "self-drive-or-car-with-driver",
-      "title": "Nên thuê xe ở Việt Nam hay thuê tài xế thì tốt hơn?",
+      "title": "Thuê ô tô ở Việt Nam có tốt không, hay nên thuê tài xế?",
       "blocks": [
         {
           "type": "p",
-          "text": "Với phần lớn khách đến ngắn ngày, xe có tài xế là lựa chọn an toàn hơn. Cách này loại bỏ câu hỏi về bằng lái, và công ty vận tải chịu trách nhiệm trên đường. Tự lái hợp lý nếu bạn có giấy phép quốc tế theo Công ước 1968 hoặc bằng lái Việt Nam, và quen với giao thông đông đúc nhiều xe máy."
+          "text": "Với phần lớn khách đến trong thời gian ngắn, xe có tài xế là lựa chọn an toàn hơn. Cách này loại bỏ vấn đề giấy phép, và đơn vị vận tải chịu trách nhiệm trên đường. Tự lái chỉ hợp lý nếu bạn có giấy phép quốc tế theo Công ước 1968 hoặc giấy phép lái xe Việt Nam, và quen với giao thông đông đúc nhiều xe máy."
         },
         {
           "type": "p",
-          "text": "Báo giá xe có tài xế vẫn có những khoản phát sinh. Theo [Vietnam Tourism](https://www.vietnamtourism.com/en/hiring-a-car-with-driver-in-vietnam-prices-agencies-and-pitfalls-to-avoid), tính đến tháng 10 năm 2026, báo giá không gồm phí cầu đường có thể cộng thêm {{vnd:200000-500000}} trên tuyến cao tốc dài. Với chuyến đi qua đêm, chi phí nghỉ của tài xế hoặc là khoản cố định {{vnd:300000-500000}} một đêm, hoặc bạn trả riêng. Cùng nguồn đưa tuyến Ho Chi Minh City đi My Tho ở Mekong Delta với xe sedan là {{vnd:1500000-2000000}}."
+          "text": "Báo giá cho xe có tài xế vẫn có những khoản bẫy. Theo [Vietnam Tourism](https://www.vietnamtourism.com/en/hiring-a-car-with-driver-in-vietnam-prices-agencies-and-pitfalls-to-avoid), tính đến tháng 10 năm 2026, báo giá không gồm phí cầu đường có thể cộng thêm {{vnd:200000-500000}} trên tuyến cao tốc dài. Với chuyến đi qua đêm, chi phí chỗ ngủ của tài xế là khoản cố định {{vnd:300000-500000}} mỗi đêm hoặc do bạn trả riêng. Cùng nguồn này ghi TP.HCM đi Mỹ Tho ở Đồng bằng sông Cửu Long là {{vnd:1500000-2000000}} bằng sedan."
         },
         {
           "type": "ul",
           "items": [
-            "Hỏi xem báo giá đã gồm phí cầu đường, nhiên liệu và đỗ xe chưa.",
-            "Hỏi xem chi phí nghỉ đêm của tài xế có được tính vào không.",
-            "Hỏi xem có phí trả xe rỗng cho chuyến một chiều không.",
-            "Yêu cầu ghi bằng văn bản tên dòng xe, để không bị đổi sang xe khác."
+            "Hỏi báo giá đã bao gồm phí cầu đường, nhiên liệu và gửi xe chưa.",
+            "Hỏi chi phí ngủ đêm của tài xế có được tính trong báo giá không.",
+            "Hỏi có tính phí xe chạy rỗng chiều về với chuyến một chiều không.",
+            "Yêu cầu ghi mẫu xe bằng văn bản, để không có xe khác được đưa đến."
           ]
         },
         {
           "type": "p",
-          "text": "Để di chuyển trong thành phố, xem [di chuyển trong Ho Chi Minh City](/teach-in-vietnam/getting-around-ho-chi-minh-city)."
+          "text": "Nếu muốn di chuyển trong nội thành, xem [di chuyển ở TP.HCM](/teach-in-vietnam/getting-around-ho-chi-minh-city)."
         }
       ]
     },
     {
       "id": "what-this-guide-does-not-cover",
-      "title": "Hướng dẫn này không đề cập đến điều gì?",
+      "title": "Hướng dẫn này không đề cập đến",
       "blocks": [
         {
           "type": "ul",
           "items": [
-            "Thuê xe máy hoặc xe gắn máy: xem [thuê xe máy ở Việt Nam](/huong-dan/kinh-nghiem-thue-xe-may-viet-nam) và [thuê xe máy ở Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city).",
-            "Chính xác cần những giấy tờ nào để đổi bằng nước ngoài. Quy định nằm trong Thông tư 108/2026/TT-BCA, và cảnh sát giao thông hoặc công an phường có quyết định cuối cùng.",
-            "Mua xe cũ thay vì thuê: xem [danh mục xe cộ](/c/vehicles).",
-            "Phải làm gì sau tai nạn: công ty bảo hiểm ghi trên giấy chứng nhận của xe và công ty cho thuê quyết định cách xử lý bồi thường."
+            "Thuê xe máy hoặc xe tay ga: xem [thuê xe máy ở Việt Nam](/huong-dan/kinh-nghiem-thue-xe-may-viet-nam) và [thuê xe máy ở TP.HCM](/motorbike-rental-ho-chi-minh-city).",
+            "Chính xác cần giấy tờ nào để đổi giấy phép nước ngoài. Quy định nằm trong Thông tư 108/2026/TT-BCA, và cảnh sát giao thông hoặc công an phường có quyết định cuối cùng.",
+            "Mua xe cũ thay vì thuê: xem [chuyên mục phương tiện](/c/vehicles).",
+            "Phải làm gì sau tai nạn: công ty bảo hiểm ghi trên giấy chứng nhận của xe và công ty cho thuê quyết định cách xử lý yêu cầu bồi thường."
           ]
         }
       ]
@@ -330,31 +330,31 @@
   "faqs": [
     {
       "q": "Khách du lịch có thuê được ô tô ở Việt Nam không?",
-      "a": "Có, khách du lịch có thể thuê ô tô ở Việt Nam. Theo Điều 57 Luật Trật tự, an toàn giao thông đường bộ 2024, khách du lịch chỉ được lái khi có giấy phép lái xe quốc tế cấp theo Công ước Viên 1968, mang theo cùng bằng lái quốc gia cho cùng hạng xe. Nếu không có cặp giấy tờ này, khách du lịch nên thuê xe có tài xế từ công ty vận tải."
+      "a": "Có, khách du lịch có thể thuê ô tô ở Việt Nam. Theo Điều 57 Luật Trật tự, an toàn giao thông đường bộ 2024, khách du lịch chỉ được lái khi có giấy phép lái xe quốc tế cấp theo Công ước Viên 1968, mang theo cùng giấy phép lái xe quốc gia cho cùng hạng xe. Nếu không có cặp giấy tờ này, khách du lịch nên thuê xe có tài xế từ một đơn vị vận tải."
     },
     {
-      "q": "Bằng lái xe ở nhà có hợp lệ tại Việt Nam không?",
-      "a": "Chỉ bằng lái quốc gia thì không đủ để lái xe ở Việt Nam. Luật Việt Nam chỉ chấp nhận bằng lái nước ngoài khi đi kèm giấy phép lái xe quốc tế từ quốc gia thuộc Công ước Viên 1968, hoặc theo điều ước quốc tế mà Việt Nam công nhận bằng lái của quốc gia đó. Người nước ngoài sống tại Việt Nam có thể xin đổi bằng lái nước ngoài còn hiệu lực sang bằng Việt Nam theo Thông tư 108/2026/TT-BCA."
+      "q": "Giấy phép lái xe ở nước tôi có giá trị tại Việt Nam không?",
+      "a": "Chỉ riêng giấy phép lái xe ở nước nhà thì chưa đủ để lái xe tại Việt Nam. Luật Việt Nam chỉ chấp nhận giấy phép quốc gia nước ngoài khi đi kèm giấy phép lái xe quốc tế từ nước thuộc Công ước Viên 1968, hoặc theo một hiệp định mà Việt Nam công nhận giấy phép của nước đó. Người nước ngoài sống tại Việt Nam có thể xin đổi giấy phép nước ngoài hợp lệ sang giấy phép Việt Nam theo Thông tư 108/2026/TT-BCA."
     },
     {
-      "q": "Lái ô tô không có bằng ở Việt Nam bị phạt bao nhiêu?",
-      "a": "Lái ô tô ở Việt Nam khi không có bằng lái hợp lệ bị phạt theo Nghị định 168/2024, Điều 18(9)(b). Lawyers of Vietnam đã đưa tin về một vụ việc vào tháng 11 năm 2026 áp dụng quy định này. Giấy phép lái xe không có giá trị tại Việt Nam được coi như không có bằng. Xe cũng có thể bị tạm giữ, và chủ xe có thể bị phạt riêng. Xem các mức phạt trong mục về lái xe không có bằng ở trên."
+      "q": "Phạt bao nhiêu khi lái ô tô không có giấy phép ở Việt Nam?",
+      "a": "Lái ô tô ở Việt Nam khi không có giấy phép hợp lệ sẽ bị phạt theo Nghị định 168/2024, Điều 18(9)(b). Lawyers of Vietnam đã đưa tin một vụ việc tháng 11 năm 2026 áp dụng quy định này. Giấy phép không có giá trị tại Việt Nam được xem như không có giấy phép. Xe cũng có thể bị tạm giữ, và chủ xe có thể bị phạt riêng. Xem mức phạt trong mục về lái xe không có giấy phép ở trên."
     },
     {
-      "q": "Bảo hiểm thuê ô tô ở Việt Nam có chi trả thiệt hại cho xe thuê không?",
-      "a": "Không. Bảo hiểm trách nhiệm dân sự bắt buộc trên mọi xe ở Việt Nam chỉ chi trả thiệt hại gây ra cho người khác và tài sản của họ, trong giới hạn do Nghị định 67/2023/ND-CP quy định. Bảo hiểm này không chi trả việc sửa xe thuê. Người thuê nên hỏi công ty cho thuê bằng văn bản xem xe có bảo hiểm thiệt hại riêng không, và người thuê phải trả bao nhiêu khi có bồi thường."
+      "q": "Bảo hiểm thuê xe ở Việt Nam có chi trả thiệt hại cho xe thuê không?",
+      "a": "Không. Bảo hiểm trách nhiệm dân sự bắt buộc trên mọi xe ở Việt Nam chi trả thiệt hại gây ra cho người khác và tài sản của họ, trong giới hạn theo Nghị định 67/2023/NĐ-CP. Bảo hiểm này không chi trả sửa xe thuê. Người thuê nên hỏi bằng văn bản xem bảo hiểm nào chi trả thiệt hại cho xe, và người thuê phải trả bao nhiêu khi có yêu cầu bồi thường."
     },
     {
-      "q": "Tôi đang lên kế hoạch chuyến đi gia đình bằng ô tô từ Saigon đến Mekong Delta. Thuê xe hay thuê tài xế thì tốt hơn?",
-      "a": "Với chuyến đi gia đình từ Saigon đến Mekong Delta, thuê xe có tài xế thường đơn giản hơn, trừ khi có người lớn giữ bằng lái Việt Nam hoặc giấy phép lái xe quốc tế theo Công ước 1968. Vietnam Tourism đưa giá xe sedan từ Ho Chi Minh City đến My Tho tháng 10 năm 2026; xem các chi phí ở trên. Từ ngày 15 tháng 8 năm 2026, trẻ dưới 10 tuổi và cao dưới 1,35 m cần thiết bị an toàn phù hợp trên xe riêng, nên hãy yêu cầu ghế trẻ em khi đặt xe."
+      "q": "Tôi đang lên kế hoạch cho chuyến đi đường bộ cùng gia đình từ Sài Gòn đến Đồng bằng sông Cửu Long. Nên thuê ô tô hay thuê tài xế?",
+      "a": "Với chuyến đi gia đình từ Sài Gòn đến Đồng bằng sông Cửu Long, thuê xe có tài xế thường đơn giản hơn, trừ khi người lớn có giấy phép lái xe Việt Nam hoặc giấy phép quốc tế theo Công ước 1968. Vietnam Tourism đã ghi giá sedan từ TP.HCM đi Mỹ Tho vào tháng 10 năm 2026; xem chi phí ở trên. Từ ngày 15 tháng 8 năm 2026, trẻ em dưới 10 tuổi và cao dưới 1,35 m cần thiết bị an toàn phù hợp khi đi xe riêng, nên hãy hỏi về ghế trẻ em khi đặt xe."
     },
     {
-      "q": "Một người có xe riêng đề nghị chở chúng tôi đi tham quan Da Nang trong ngày. Việc này có hợp pháp ở Việt Nam không?",
-      "a": "Thường là không, nếu xe không đăng ký kinh doanh vận tải. Từ ngày 15 tháng 8 năm 2026, Nghị định 238/2026 cho phép công an phạt tài xế của xe không kinh doanh khi chở khách trả tiền. Hành khách không bị phạt, nhưng chuyến đi có thể bị dừng, và xe có thể không được bảo hiểm cho việc chở khách trả tiền. Hãy đặt xe có tài xế qua công ty vận tải hoặc ứng dụng gọi xe."
+      "q": "Một người có xe riêng đề nghị chở chúng tôi đi quanh Đà Nẵng trong ngày. Việc này có hợp pháp ở Việt Nam không?",
+      "a": "Thường là không, nếu xe không đăng ký kinh doanh vận tải. Từ ngày 15 tháng 8 năm 2026, Nghị định 238/2026 cho phép cảnh sát phạt tài xế xe không kinh doanh mà chở khách trả tiền. Hành khách không phải người bị phạt, nhưng chuyến đi có thể bị dừng, và xe có thể không được bảo hiểm cho hoạt động chở khách có tính phí. Thay vào đó, hãy đặt xe có tài xế qua đơn vị vận tải hoặc ứng dụng gọi xe."
     },
     {
-      "q": "Tôi nên kiểm tra gì trước khi thuê xe tự lái ở Ho Chi Minh City?",
-      "a": "Trước khi thuê xe tự lái ở Ho Chi Minh City, hãy kiểm tra xe có giấy đăng ký, giấy chứng nhận kiểm định còn hiệu lực và giấy chứng nhận bảo hiểm bắt buộc, theo yêu cầu của Điều 56 Luật 36/2024. Chụp ảnh xe, đồng hồ số km và đồng hồ xăng. Thống nhất giới hạn số km, phí giao xe và điều khoản tiền cọc bằng văn bản. Hỏi cửa hàng chấp nhận những loại bằng lái nào."
+      "q": "Tôi nên kiểm tra gì trước khi thuê xe tự lái ở TP.HCM?",
+      "a": "Trước khi thuê xe tự lái ở TP.HCM, hãy kiểm tra xe có mang giấy đăng ký, giấy chứng nhận kiểm định còn hiệu lực và giấy chứng nhận bảo hiểm bắt buộc, theo yêu cầu của Điều 56 Luật 36/2024. Chụp ảnh xe, đồng hồ số km và đồng hồ nhiên liệu. Thống nhất bằng văn bản về giới hạn số km, phí giao xe và điều khoản tiền cọc. Hỏi cửa hàng chấp nhận những loại giấy phép lái xe nào."
     }
   ],
   "sources": [
@@ -435,8 +435,8 @@
       "id": "58b1d27838cf1f9212c3d447aa33f44cd186f23bcc5cd38860855c8153e8f38d",
       "w": 1672,
       "h": 941,
-      "alt": "Hình minh họa ô tô, thẻ bằng lái, chìa khóa và khiên bảo vệ đặt cạnh con phố Việt Nam có cây xanh và xe máy.",
-      "caption": "Thuê ô tô ở Việt Nam: bằng lái, bảo hiểm và lỗi thường gặp."
+      "alt": "Hình minh họa ô tô, thẻ giấy phép, chìa khóa và khiên bên cạnh con phố Việt Nam có cây cối và xe máy.",
+      "caption": "Thuê ô tô ở Việt Nam: giấy phép, bảo hiểm và các lỗi thường gặp."
     },
     "figures": [
       {
@@ -444,15 +444,15 @@
         "w": 1448,
         "h": 1086,
         "after": "is-a-rental-car-insured",
-        "alt": "Kính lúp soi một chỗ hở trên chiếc khiên lớn, phía trên ô tô minh họa và tờ giấy có biểu tượng xe.",
-        "caption": "Hiểu về bảo hiểm đi kèm xe thuê."
+        "alt": "Kính lúp soi một khe hở trên chiếc khiên lớn, phía trên là hình ô tô minh họa và tờ giấy có biểu tượng xe.",
+        "caption": "Tìm hiểu bảo hiểm đi kèm với xe thuê."
       },
       {
         "id": "b58ac6be8106b94b592127b379dfc07bb191aaffda391623bc04d518eba26dfb",
         "w": 1448,
         "h": 1086,
         "after": "checks-before-you-drive-off",
-        "alt": "Kính lúp làm nổi bật các vết xước trên xe, xung quanh là biểu tượng lốp, đèn pha, giấy tờ và chìa khóa.",
+        "alt": "Kính lúp làm nổi bật các vết xước trên xe, xung quanh là biểu tượng bánh xe, đèn pha, giấy tờ và chìa khóa.",
         "caption": "Kiểm tra xe và giấy tờ trước khi lái đi."
       }
     ]
