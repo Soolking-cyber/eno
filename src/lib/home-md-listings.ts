@@ -17,6 +17,7 @@
  * Pure: the route does the rate limit, the feed call and the ward lookup.
  */
 import { applyFilterParams, isSeededFeed, readExplorerUrl } from '@/lib/explorer-url'
+import { HOMES_ONLY_PARAM } from '@/lib/rental-homes'
 import { provinceByCode } from '@/lib/vn-areas'
 import { isPostableSubcategory } from '@/lib/taxonomy'
 import { redactContact } from '@/lib/vehicle-rental-listing'
@@ -72,6 +73,7 @@ export function homeFeedParams(search: URLSearchParams, wardName: (province: str
   }
   if (s.condition !== 'all') p.set('condition', s.condition)
   if (s.goodPrice) p.set('deal', 'good')
+  if (s.homesOnly) p.set(HOMES_ONLY_PARAM.key, HOMES_ONLY_PARAM.value)
   if (s.listingType !== 'all') p.set('type', s.listingType)
   if (s.query.trim()) p.set('q', s.query.trim())
   if (s.looseMatch && s.query.trim()) p.set('match', 'any')

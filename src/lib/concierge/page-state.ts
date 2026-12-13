@@ -18,6 +18,7 @@ import { pinnedVariant, stripViPrefix } from '@/lib/lang-pinned'
 import { conditionChoice } from '@/lib/listing-condition'
 import { logError } from '@/lib/log'
 import { priceUnitSuffix } from '@/lib/price-unit'
+import { HOMES_ONLY_PARAM } from '@/lib/rental-homes'
 import { LISTING_CARD_SELECT, serializeListingCard } from '@/lib/serialize'
 import { correctQuery } from '@/lib/spell-correct'
 import { attributeBag, facetsFor } from '@/lib/taxonomy'
@@ -269,6 +270,7 @@ function feedParams(e: Explorer, lang: Lang, cards: number): URLSearchParams {
   if (e.ward) p.set('ward', e.ward.nameEn)
   if (s.condition !== 'all') p.set('condition', s.condition)
   if (s.goodPrice) p.set('deal', 'good')
+  if (s.homesOnly) p.set(HOMES_ONLY_PARAM.key, HOMES_ONLY_PARAM.value)
   if (s.listingType !== 'all') p.set('type', s.listingType)
   const q = s.query.trim()
   if (q) p.set('q', q)

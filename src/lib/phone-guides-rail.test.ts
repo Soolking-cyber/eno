@@ -55,6 +55,17 @@ describe('phoneGuideRail — the second-hand rail under the phone guides', () =>
     expect(phoneGuideRail('/budget-5g-phones-vietnam')!.target.brandSlug).toBeUndefined()
   })
 
+  it('a budget 5G guide shows 5G phones inside a budget, and a Galaxy guide phones, not tablets (2026-12-14)', () => {
+    for (const slug of ['/budget-5g-phones-vietnam', '/dien-thoai-5g-gia-re']) {
+      const where = seoLandingWhere(phoneGuideRail(slug)!.target)
+      expect(where).toMatchObject({ price: { gt: 0, lt: 10_000_000 }, currency: '₫' })
+      expect(where.AND).toContainEqual({ title: { contains: ' 5G', mode: 'insensitive' } })
+    }
+    const galaxy = seoLandingWhere(phoneGuideRail('/mua-samsung-galaxy-dong-nao')!.target).AND
+    expect(galaxy).toContainEqual({ model: { startsWith: 'Galaxy' } })
+    expect(galaxy).toContainEqual({ NOT: { model: { startsWith: 'Galaxy Tab' } } })
+  })
+
   it('speaks the article\'s language', () => {
     expect(phoneGuideRail('/buying-a-used-iphone-vietnam')!.title).toBe('Second-hand iPhones and iPads for sale now')
     expect(phoneGuideRail('/kinh-nghiem-mua-iphone-cu')!.title).toBe('iPhone và iPad cũ đang được rao bán')

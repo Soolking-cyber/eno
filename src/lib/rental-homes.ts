@@ -18,5 +18,12 @@ export const HOME_RENTAL_SUBCATS = ['apartment-rental', 'house-rental', 'room-re
  * The /api/listings param a rentals district page sends with its sort and Show-more while it lists
  * homes only (SEO wave B, D1), so page 2 comes from the set page 1 listed (feed-query.ts). Ignored
  * outside `category=rentals`, and when a subcategory is chosen (that is already narrower).
+ * ⚠️ The explorer reads and writes it too (2026-12-14): a homes-only page's Filters and Map links open homes there,
+ * not every rental (HCMC: 5,181 homes became 5,323 rentals, motorbikes among the flats).
  */
 export const HOMES_ONLY_PARAM = { key: 'homes', value: '1' } as const
+
+/** Does this view list homes only? The one rule, for the URL reader, the feed and every copy of its request. */
+export function homesOnlyView(category: string | null | undefined, subcategory: string | null | undefined, value: string | null | undefined): boolean {
+  return category === 'rentals' && (!subcategory || subcategory === 'all') && value === HOMES_ONLY_PARAM.value
+}

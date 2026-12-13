@@ -27,7 +27,7 @@ import { conditionWhere } from '@/lib/listing-condition'
 import { splitConditionWords, splitIntentWords, type IntentType } from '@/lib/search-synonyms'
 import { provinceWhere, wardWhere } from '@/lib/province-match'
 import { PLACES_KIND_PARAM, RENTAL_PLACES } from '@/lib/rental-places'
-import { HOME_RENTAL_SUBCATS, HOMES_ONLY_PARAM } from '@/lib/rental-homes'
+import { HOME_RENTAL_SUBCATS, HOMES_ONLY_PARAM, homesOnlyView } from '@/lib/rental-homes'
 
 // Subcategory facet counts are expensive (one multi-LIKE COUNT per subcategory)
 // and change slowly. Memoize per filter-signature with a short TTL so the fan-out
@@ -553,10 +553,14 @@ export async function buildFeedFilters(searchParams: URLSearchParams, opts: Feed
    * `homes=1` — a rentals district page that lists only homes (SEO wave B, D1; src/lib/rental-homes.ts):
    * apartments, houses and rooms, never offices. Only on `category=rentals` and only with no
    * subcategory chosen: a chosen one is already narrower, and "Office" chosen from the strip must
-   * still answer offices rather than nothing. A fixed scope clause, like `kind=places`.
+   * still answer offices rather than nothing.
+   * ⛔ IT IS THE SUBCATEGORY CHOICE, SO THE SUBCATEGORY COUNTS RELEASE IT (`subcategoryFilter`, 2026-12-14): the explorer
+   * reads this scope now, and picking a kind or "All" there leaves it. Kept as a fixed clause, the strip lost Office,
+   * Car and Motorbike (no count → no chip), each of which the tap does return.
    */
-  if (category === 'rentals' && !subcategoryFilter && searchParams.get(HOMES_ONLY_PARAM.key) === HOMES_ONLY_PARAM.value) {
-    andFilters.push({ subcategorySlug: { in: [...HOME_RENTAL_SUBCATS] } })
+  if (homesOnlyView(category, subcategory, searchParams.get(HOMES_ONLY_PARAM.key))) {
+    subcategoryFilter = { subcategorySlug: { in: [...HOME_RENTAL_SUBCATS] } }
+    andFilters.push(subcategoryFilter)
   }
   const listingType = searchParams.get('type')?.trim()
   if (listingType && listingType !== 'all') {

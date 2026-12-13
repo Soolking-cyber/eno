@@ -293,3 +293,20 @@ describe('normalizeParams — a multi-select list', () => {
     expect(normalizeParams({ attrs: { furnishing: 'x'.repeat(60) } }).attrs).toEqual({ furnishing: 'x'.repeat(40) })
   })
 })
+
+describe('a search saved on homes only (`homes=1`, 2026-12-14)', () => {
+  it('keeps homes through the URL and back, names them, and alerts on homes alone — never cars and offices', async () => {
+    const p = paramsFromUrl('/?category=rentals&homes=1')!
+    expect(p.homesOnly).toBe(true)
+    expect(new URLSearchParams(toUrlParams(p)).get('homes')).toBe('1')
+    const w: any = await buildListingWhere(p)
+    const inList = w.AND.find((c: any) => c.subcategorySlug?.in)?.subcategorySlug.in
+    expect(inList).toContain('apartment-rental')
+    expect(inList).not.toContain('car-rental')
+  })
+
+  it('a kind of home picked, or another category, drops it', () => {
+    expect(normalizeParams({ category: 'rentals', subcategory: 'office-rental', homesOnly: true }).homesOnly).toBeUndefined()
+    expect(normalizeParams({ category: 'electronics', homesOnly: true }).homesOnly).toBeUndefined()
+  })
+})

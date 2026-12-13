@@ -140,6 +140,25 @@ describe('rentalPeriod=weekly — "Theo tuần" means rentable for a week (owner
         { attributes: { contains: '"rentalPeriod":"daily"' } },
         { facetTokens: { contains: '|rentalPeriod:weekly|' } },
         { facetTokens: { contains: '|rentalPeriod:daily|' } },
+        { listingType: 'rent', priceUnit: { in: ['VND/week', 'VND/day'] } },
+      ],
+    })
+  })
+  it('a rent priced per month IS monthly, whatever its poster ticked; a job paid per month is not (2026-12-14)', () => {
+    const monthly = attrMatcher('rentalPeriod', 'monthly')
+    const flat = { attributes: '{"bedrooms":"2"}', facetTokens: null, listingType: 'rent', priceUnit: 'VND/month' }
+    expect(monthly(flat)).toBe(true)
+    expect(monthly({ ...flat, listingType: 'job' })).toBe(false)
+    expect(monthly({ ...flat, priceUnit: 'VND/day' })).toBe(false)
+    expect(attrMatcher('rentalPeriod', 'daily')(flat)).toBe(false)
+    expect(attrMatcher('rentalPeriod', 'weekly')({ ...flat, priceUnit: 'VND/day' })).toBe(true)
+    // "Long term" is the poster's own answer: a monthly price does not say it.
+    expect(attrMatcher('rentalPeriod', 'long-term')(flat)).toBe(false)
+    expect(attrWhere('rentalPeriod', 'monthly')).toEqual({
+      OR: [
+        { attributes: { contains: '"rentalPeriod":"monthly"' } },
+        { facetTokens: { contains: '|rentalPeriod:monthly|' } },
+        { listingType: 'rent', priceUnit: { in: ['VND/month'] } },
       ],
     })
   })

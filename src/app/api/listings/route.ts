@@ -19,7 +19,7 @@ import { appReviewGate, isNativeAppUserAgent } from '@/lib/app-review-gates'
 import { correctQuery } from '@/lib/spell-correct'
 import { fold } from '@/lib/fold'
 import { inferDistrictFromQuery } from '@/lib/district-query'
-import { droppableWords, wordDropCandidates } from '@/lib/word-drop'
+import { droppableWords, isDevice, modelQuery, wordDropCandidates } from '@/lib/word-drop'
 import { resolveSellerForPost } from './resolve-seller'
 import { publishOutcome, recordPublishOutcome } from '@/lib/publish-funnel'
 import { cutText } from '@/lib/feed-text'
@@ -95,21 +95,43 @@ export async function GET(req: NextRequest) {
    */
   if (!payload.histogram && payload.body.total === 0 && !correctedQuery && rawQ && searchParams.get('spell') === '1' && !inferDistrictFromQuery(rawQ)) {
     try {
+      /** The listings for a shorter query, if it finds any — and it becomes the answer. */
+      const answerFor = async (shorter: string, device?: string): Promise<boolean> => {
+        // ⛔ Nor a shorter query that NOW names a district ("sofa binh xyzw thanh" → "sofa binh thanh", opus commit gate): the guard
+        // above read only the words as typed, and this line must never serve a district scope nobody asked for.
+        if (inferDistrictFromQuery(shorter)) return false
+        const p = new URLSearchParams(searchParams)
+        p.set('q', shorter)
+        const retry = await buildFeedPayload(p, { noAi, ads: true })
+        if (retry.body.total === 0) return false
+        // A device's words all match a listing that is not that device (a 13MP camera on a Redmi Note 15): then it is no answer.
+        // ⚠️ READ FROM THE FIRST PAGE IN THE DEFAULT ORDER, WHATEVER PAGE, SIZE OR ORDER IS ASKED: a load-more and a tap on "Price: low
+        // to high" repeat one decision (the three cheapest matches are cases — opus commit gate).
+        if (device) {
+          let first = retry
+          if (Number(p.get('offset')) > 0 || (p.get('sort') ?? 'newest') !== 'newest' || p.get('limit') !== '12') {
+            const top = new URLSearchParams(p)
+            top.set('offset', '0')
+            top.set('limit', '12')
+            top.set('sort', 'newest')
+            top.set('facets', '0')
+            first = await buildFeedPayload(top, { noAi, ads: true })
+          }
+          if (!(first.body.listings as { title?: string | null; titleVi?: string | null }[]).some((l) => isDevice(device, l))) return false
+        }
+        payload = retry
+        correctedQuery = shorter
+        return true
+      }
+      // The device model the words name, first: any length, either language, one feed build and no counts (word-drop.ts modelQuery).
+      const byModel = modelQuery(rawQ)
       const { words, droppable } = droppableWords(rawQ)
-      if (droppable.filter(Boolean).length >= 2) {
+      // ⛔ A NAMED MODEL HAS ONE CHANCE: refused there, dropping words one by one would only serve the same wrong phones unchecked.
+      if (byModel) await answerFor(byModel.q, byModel.device)
+      else if (droppable.filter(Boolean).length >= 2) {
         const counts = await Promise.all(words.map((w, i) => (droppable[i] ? countForQuery(searchParams, words.filter((_, j) => !droppable[j] || j === i).join(' ')) : Promise.resolve(0))))
         for (const shorter of wordDropCandidates(words, droppable, counts)) {
-          // ⛔ Nor a shorter query that NOW names a district ("sofa binh xyzw thanh" → "sofa binh thanh", opus commit gate): the guard
-          // above read only the words as typed, and this line must never serve a district scope nobody asked for.
-          if (inferDistrictFromQuery(shorter)) continue
-          const p = new URLSearchParams(searchParams)
-          p.set('q', shorter)
-          const retry = await buildFeedPayload(p, { noAi, ads: true })
-          if (retry.body.total > 0) {
-            payload = retry
-            correctedQuery = shorter
-            break
-          }
+          if (await answerFor(shorter)) break
         }
       }
     } catch (e) {

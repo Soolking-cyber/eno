@@ -24,6 +24,12 @@ vi.mock('./shelf', () => ({
   ),
 }))
 
+// vitest runs as the SERVICES edition, where the `/vi` pilot is off; put the marketplace's lists in front.
+vi.mock('@/lib/lang-pinned', async (importOriginal) => {
+  const m = await importOriginal<typeof import('@/lib/lang-pinned')>()
+  return { ...m, localizedHref: (href: string, variant: string) => m.localizedHref(href, variant, { live: m.VI_PREFIX_PATHS, retired: [] }) }
+})
+
 import { GuidePromoLane } from './guide-promo-lane'
 import type { SerializedListingCard } from '@/lib/types'
 
@@ -57,6 +63,12 @@ describe('GuidePromoLane', () => {
     expect(heading(html)).toBe('Homes for rent on eno.vn')
   })
 
+  it("See all stays in the reader's language: the /vi twin on a Vietnamese guide (2026-12-14)", () => {
+    const lane = <GuidePromoLane cards={cards} topic="phones" seeAll="/?category=electronics&subcategory=phones-tablets&brand=samsung" />
+    expect(render(lane, 'vi')).toContain('href="/vi?category=electronics&subcategory=phones-tablets&brand=samsung"')
+    expect(render(lane)).toContain('href="/?category=electronics&subcategory=phones-tablets&brand=samsung"')
+  })
+
   it('a teaching guide: the jobs, and a free teacher profile under them', () => {
     const html = render(<GuidePromoLane cards={cards} topic="teaching-jobs" seeAll="/?category=jobs&subcategory=teaching" action="join" />)
     expect(heading(html)).toBe('English teaching jobs on eno.vn')
@@ -67,7 +79,7 @@ describe('GuidePromoLane', () => {
     const shop = render(<GuidePromoLane cards={[]} shop="Evisa Saigon" seeAll="/evisasaigon" />)
     expect(shop).not.toContain('data-look')
     expect(shop).toMatch(/href="\/evisasaigon"[^>]*>Check out Evisa Saigon on eno.vn</)
-    const post = render(<GuidePromoLane cards={[]} topic="latest" seeAll="/" action="post" />, 'vi')
+    const post = render(<GuidePromoLane cards={[]} topic="goods" seeAll="/" action="post" />, 'vi')
     expect(post).toMatch(/href="\/post"[^>]*>Đăng tin miễn phí</)
   })
 })

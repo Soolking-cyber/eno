@@ -16,6 +16,7 @@
  *    A hand-written `3+` / `3plus` on the same facet means ≥3 the same way (old "3+" links).
  *  · ALIASED VALUES (compatibleWith) — the stored vocabulary is not the chip's: see
  *    COMPAT_DISPLAY_PREFIXES in electronics-specs.ts for the 2,638 rows that store a display string.
+ *  · A RENTAL PERIOD — the poster's answer OR the price's own unit (`VND/month`), RENTAL_UNITS below.
  *  · A MULTI-SELECT LIST (apartment amenities, 2026-10-19) — `no-landlord,car-alley` is one clause PER PICK, AND-ed
  *    (src/lib/multi-facet.ts reads the list for every caller).
  * Two keys are COLUMNS, not attributes: `posted` (postedAt, posted-filter.ts) and `hasVideo` (video IS NOT NULL,
@@ -76,6 +77,23 @@ export type AttrNeedles = {
   attributes: string[]
   /** substrings of `Listing.facetTokens`, any of which matches */
   tokens: string[]
+  /** whole values of a RENT row's `Listing.priceUnit`, any of which matches (a rental period only — RENTAL_UNITS; a job's pay is per month too) */
+  units?: string[]
+}
+
+/** The facet whose answer is also in the price: `VND/month` is a monthly rent whether or not the seller ticked "Monthly". */
+export const RENTAL_PERIOD_FACET_KEY = 'rentalPeriod'
+/**
+ * ⛔ A RENT'S PERIOD IS READ FROM ITS PRICE TOO (2026-12-14). "Monthly" matched only rows whose poster answered the chip:
+ * 4 of 5,216 live apartments, every one of them priced per month. The stored unit is what the card prints ("/ month"), so
+ * a filter that disagrees with it is wrong on its face. The values are taxonomy.ts RENT_UNIT's. 'long-term' stays the
+ * poster's own answer: a monthly price does not say how long.
+ */
+const RENTAL_UNITS: Record<string, string[]> = {
+  hourly: ['VND/hour'],
+  daily: ['VND/day'],
+  weekly: ['VND/week', 'VND/day'], // rentable by the day is rentable for a week (the owner's rule below)
+  monthly: ['VND/month'],
 }
 
 /** Every substring that makes a row match `attr_<key>=<value>`. `key` must already be sanitised. */
@@ -95,14 +113,16 @@ export function attrNeedles(key: string, value: string): AttrNeedles {
    * matches daily-priced rows. Measured read-only 2026-10-05: only vehicles are priced per day (6,258 cars, 69
    * motorbikes); no apartment, house, room or office is priced by the day or the week.
    * ⚠️ NOT SCOPED TO VEHICLES IN CODE, on purpose (gate, 2026-10-05): the Filter panel's counts group rows by
-   * (attributes, facetTokens) with no subcategory, so a vehicle-only clause in SQL would make a chip's count and
+   * (attributes, facetTokens, and the price unit on rentals) with no subcategory, so a vehicle-only clause in SQL would make a chip's count and
    * its results disagree; and scoping the facet to vehicles would take "Theo ngày" away from a short-stay room
    * posting. A room ever priced per day can be rented for a week too — the same rule, honestly applied.
    */
-  if (key === 'rentalPeriod' && value === 'weekly') {
+  if (key === RENTAL_PERIOD_FACET_KEY && Object.hasOwn(RENTAL_UNITS, value)) {
+    const periods = value === 'weekly' ? ['weekly', 'daily'] : [value]
     return {
-      attributes: [`"${key}":"weekly"`, `"${key}":"daily"`],
-      tokens: [facetTokenFor(key, 'weekly'), facetTokenFor(key, 'daily')],
+      attributes: periods.map((p) => `"${key}":"${p}"`),
+      tokens: periods.map((p) => facetTokenFor(key, p)),
+      units: RENTAL_UNITS[value],
     }
   }
   /**
@@ -144,6 +164,7 @@ function needleWhere(key: string, value: string): Prisma.ListingWhereInput {
     OR: [
       ...n.attributes.map((c) => ({ attributes: { contains: c } })),
       ...n.tokens.map((c) => ({ facetTokens: { contains: c } })),
+      ...(n.units ? [{ listingType: 'rent', priceUnit: { in: n.units } }] : []),
     ],
   }
 }
@@ -170,7 +191,8 @@ export function attrWhere(key: string, value: string, now?: Date): Prisma.Listin
   return needleWhere(key, value)
 }
 
-type AttrRow = { attributes?: string | null; facetTokens?: string | null }
+/** ⚠️ `priceUnit` and `listingType` are read only for a rental period: facet-counts.ts groups by both on those views. */
+type AttrRow = { attributes?: string | null; facetTokens?: string | null; priceUnit?: string | null; listingType?: string | null }
 
 /** One value's in-memory test — `needleWhere`'s twin. */
 function needleMatcher(key: string, value: string): (row: AttrRow) => boolean {
@@ -178,7 +200,8 @@ function needleMatcher(key: string, value: string): (row: AttrRow) => boolean {
   return (row) => {
     const a = row.attributes ?? ''
     const t = row.facetTokens ?? ''
-    return n.attributes.some((c) => a.includes(c)) || n.tokens.some((c) => t.includes(c))
+    return n.attributes.some((c) => a.includes(c)) || n.tokens.some((c) => t.includes(c)) ||
+      (row.listingType === 'rent' && !!n.units?.includes(row.priceUnit ?? ''))
   }
 }
 

@@ -587,6 +587,38 @@ describe('CookieConsent — the bar', () => {
     expect(tokens(bar()!)).toContain('pointer-events-auto')
   })
 
+  it('docked at the top it lifts nothing at the bottom; on a desktop, where it sits at the bottom, it does', async () => {
+    const h = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(180)
+    const was = window.matchMedia
+    try {
+      nav.pathname = '/listings/abc'
+      for (const [desktop, px] of [[false, 0], [true, 188]] as const) {
+        window.matchMedia = ((q: string) => ({ matches: desktop && q.includes('1024'), media: q, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false })) as typeof window.matchMedia
+        await openFirstVisitBar()
+        expect(consentClearance()).toBe(px)
+        cleanup()
+      }
+    } finally {
+      window.matchMedia = was
+      h.mockRestore()
+      setConsentClearance(0)
+    }
+  })
+
+  it('on a listing page it docks under the header below lg, off the price and the Chat bar — the same card (owner, 2026-12-14)', async () => {
+    for (const [path, top] of [['/listings/abc', true], ['/vi/listings/abc', true], ['/listings/abc/edit', false], ['/c/rentals', false]] as const) {
+      nav.pathname = path
+      await openFirstVisitBar()
+      const t = tokens(bar()!.parentElement!)
+      expect(t.includes('items-start'), path).toBe(top)
+      expect(t.includes('items-end'), path).toBe(!top)
+      if (top) expect(t).toEqual(expect.arrayContaining(['lg:items-end', 'pointer-events-none']))
+      expect(tokens(bar()!)).toContain(top ? 'slide-in-from-top-4' : 'slide-in-from-bottom-4')
+      expect(['Customize', 'Reject', 'Accept'].every((n) => screen.getByRole('button', { name: new RegExp(`^${n}`) }))).toBe(true)
+      cleanup()
+    }
+  })
+
   it('⛔ a tap already in flight when the bar appears records nothing (400ms arming)', async () => {
     mount()
     await advance(4_000) // the bar has just appeared

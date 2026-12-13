@@ -31,6 +31,11 @@ describe('homes=1 — the rentals district pages\' homes-only scope', () => {
     expect(await homesClause(`category=rentals&district=d7&kind=places&${HOMES_ONLY_PARAM.key}=${HOMES_ONLY_PARAM.value}`)).toBeDefined()
   })
 
+  it('is released with the subcategory, so the strip still counts Office and Motorbike beside it', async () => {
+    const { subcategoryFilter } = await buildFeedFilters(new URLSearchParams('category=rentals&homes=1'))
+    expect(subcategoryFilter).toEqual({ subcategorySlug: { in: [...HOME_RENTAL_SUBCATS] } })
+  })
+
   it('is ignored outside rentals, without the param, and under a chosen subcategory', async () => {
     expect(await homesClause('category=electronics&homes=1')).toBeUndefined()
     expect(await homesClause('category=rentals&district=d7')).toBeUndefined()

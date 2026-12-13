@@ -115,6 +115,13 @@ const save = async () => {
 
 const describedText = (el: Element) =>
   (el.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean).map((id) => document.getElementById(id)?.textContent ?? '').join(' ')
+/** A tap elsewhere: the field blurs on the press, and the note waits for the release. */
+const leave = async (el: Element) => {
+  await act(async () => { fireEvent.blur(el) })
+  expect(removeButton()).toBeUndefined()
+  await act(async () => { fireEvent.mouseUp(document.body) })
+  await settle()
+}
 const removeButton = () => screen.queryAllByRole('button').find((b) => b.textContent === 'Remove it for me')
 
 describe('the post wizard — contact details in the text', () => {
@@ -186,7 +193,32 @@ describe('the post wizard — contact details in the text', () => {
     expect(removeButton()).toBeUndefined()
   })
 
-  it('nothing shows before a refused tap: a number typed in is not flagged while the seller is still writing', async () => {
+  it('⛔ leaving the field is enough (2026-12-14): the number is named and can be taken out before any Publish tap', async () => {
+    render(<PostWizard categories={CATS} edit={job} />)
+    await settle()
+    const box = document.querySelector<HTMLTextAreaElement>('#pw-description textarea')!
+    // Clean words say nothing, left or not.
+    await leave(box)
+    expect(box.getAttribute('aria-invalid')).not.toBe('true')
+    await act(async () => { fireEvent.change(box, { target: { value: `${job.description} Zalo 0901 234 567` } }) })
+    // Still writing: nothing.
+    expect(box.getAttribute('aria-invalid')).not.toBe('true')
+    await leave(box)
+    expect(box.getAttribute('aria-invalid')).toBe('true')
+    expect(describedText(box)).toContain('“0901 234 567”')
+    const remove = removeButton()!
+    await act(async () => { fireEvent.blur(box) })
+    await act(async () => { fireEvent.mouseUp(remove); fireEvent.click(remove) })
+    await settle()
+    expect(box.value).not.toContain('0901')
+    expect(box.getAttribute('aria-invalid')).not.toBe('true')
+    // Taken out by the very tap that left the field: the next number waits for the next leaving, not flagged mid-typing.
+    await act(async () => { fireEvent.change(box, { target: { value: `${job.description} 0912 345 678` } }) })
+    expect(box.getAttribute('aria-invalid')).not.toBe('true')
+    expect(h.saves).toEqual([])
+  })
+
+  it('nothing shows before the seller leaves the field: a number is not flagged while they are still writing', async () => {
     render(<PostWizard categories={CATS} edit={{ ...job, description: `${job.description} 0901 234 567` }} />)
     await settle()
     const box = document.querySelector('#pw-description textarea')!

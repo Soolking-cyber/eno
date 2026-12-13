@@ -20,10 +20,7 @@ import { cn } from '@/lib/utils'
  * (A1-LANG, disc-10). `query` carries the landing's own scope beside the category — the district hub's
  * `district`, and `homes=1` while the page lists homes only (rental-homes.ts HOMES_ONLY_PARAM). Empty
  * values are dropped.
- * ⚠️ THE EXPLORER HONOURS `district` BUT NOT `homes` — DEFERRED TO B1. readExplorerUrl
- * (src/lib/explorer-url.ts) has no homes axis, so a homes-only page's link still opens every rental of
- * its category/district there; only /api/listings reads `homes`. The param rides along anyway: it is the
- * page's true scope, harmless where it is ignored, and right the day B1 teaches the explorer to read it.
+ * ⚠️ THE EXPLORER READS BOTH (`homes` since 2026-12-14, readExplorerUrl): the link opens the page's own set.
  */
 export function CategoryFiltersLink({ slug, query, className, glyphClassName = 'h-4 w-4', iconOnly = false }: {
   slug: string

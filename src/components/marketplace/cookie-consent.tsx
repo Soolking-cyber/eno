@@ -32,6 +32,9 @@ import { noteSessionAsk } from '@/lib/page-asks'
  */
 const SIGNIN_PATH = '/signin'
 
+/** One listing's page, in any language folder (`/listings/x`, `/vi/listings/x`) — not its edit form. */
+const LISTING_PAGE = /^(?:\/[a-z]{2}(?:-[a-z]{2,4})?)?\/listings\/[^/]+\/?$/i
+
 /**
  * ⛔ THE BAR PUBLISHES HOW TALL IT IS, SO WHAT SHARES ITS BOTTOM BAND CAN STAND ABOVE IT RATHER THAN UNDER IT.
  * Measured on prod 2026-10-03 at 390x844: the /vi pilot banner (lang-suggestion-banner.tsx) docks at
@@ -259,6 +262,13 @@ export function CookieConsent() {
   const siteHref = useSiteHref()
   // Where initial focus goes when the dialog opens — see initialFocus on the Popup below.
   const popupRef = useRef<HTMLDivElement>(null)
+  const pathname = usePathname()
+  /**
+   * ⛔ ON A PHONE'S LISTING PAGE THE CARD DOCKS UNDER THE HEADER (owner, 2026-12-14, hub decision 34: "go"). At the bottom it
+   * covered that page's price and its Chat / Call bar, the one thing a reader came from Google to press. The same card, words and
+   * three buttons; every other page, and every desktop, keeps the bottom. Still no backdrop and never the middle (below).
+   */
+  const atTop = LISTING_PAGE.test(pathname ?? '')
   /**
    * The popup's ref, which also keeps CONSENT_CLEARANCE_VAR in step with the bar's height for as long
    * as the bar is mounted — see the constant. A callback ref rather than an effect on `show`: the popup
@@ -268,19 +278,25 @@ export function CookieConsent() {
   const popupMeasureRef = useCallback((el: HTMLDivElement | null) => {
     popupRef.current = el
     if (!el) return
+    const wide = window.matchMedia?.('(min-width: 1024px)')
     const write = () => {
       const h = el.offsetHeight
-      setConsentClearance(h > 0 ? h + CLEARANCE_GAP_PX : 0)
+      // Docked at the TOP (a listing page below lg, `atTop`) it covers none of the bottom band: nothing has to stand above it.
+      const below = !atTop || !!wide?.matches
+      setConsentClearance(h > 0 && below ? h + CLEARANCE_GAP_PX : 0)
     }
     write()
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(write) : null
     ro?.observe(el)
+    // A tablet turned on its side moves the card between the two docks without resizing it.
+    wide?.addEventListener?.('change', write)
     return () => {
       ro?.disconnect()
+      wide?.removeEventListener?.('change', write)
       setConsentClearance(0)
       popupRef.current = null
     }
-  }, [])
+  }, [atTop])
   /**
    * The pending first-visit timer, so `close()` can CANCEL it.
    *
@@ -299,7 +315,6 @@ export function CookieConsent() {
    * Did the CARD open because the user asked for it (footer "Cookie settings"), or did it appear on
    * its own after the delay? Only the first may move focus — see `initialFocus` on the Popup.
    */
-  const pathname = usePathname()
   const [openedByUser, setOpenedByUser] = useState(false)
   /** Latches on the first open so the popup survives its own closing frame — see the note below. */
   const [everShown, setEverShown] = useState(false)
@@ -697,6 +712,7 @@ export function CookieConsent() {
             'bottom-[calc(5rem+max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))] pc:bottom-4 lg:px-4',
             '[html.native-tabs_&]:bottom-[calc(0.5rem+max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))]',
             '[html.kb-open_&]:hidden [body:has(.overlay-scrim:not([hidden],[data-closed]))_&]:hidden',
+            atTop && 'items-start pt-[calc(4rem+max(env(safe-area-inset-top),var(--safe-area-inset-top,0px)))] lg:items-end lg:pt-2',
           )}
         >
           <DialogPrimitive.Popup
@@ -757,8 +773,10 @@ export function CookieConsent() {
                bottom-left corner of the first cut went), rather than a bar across the listings; the detailed choices open it
                wider. Still docked at the bottom: never a card in the middle of the screen (the note above). */
             className={cn(
-              'pointer-events-auto relative flex max-h-full w-full flex-col overflow-y-auto rounded-2xl border border-border bg-popover p-4 text-foreground shadow-overlay outline-none animate-in fade-in slide-in-from-bottom-4 duration-150 ease-[var(--ease-out-strong)] data-closed:animate-out data-closed:fade-out data-closed:slide-out-to-bottom-4 data-closed:duration-100',
+              'pointer-events-auto relative flex max-h-full w-full flex-col overflow-y-auto rounded-2xl border border-border bg-popover p-4 text-foreground shadow-overlay outline-none animate-in fade-in duration-150 ease-[var(--ease-out-strong)] data-closed:animate-out data-closed:fade-out data-closed:duration-100',
               view === 'ask' ? 'max-w-md' : 'max-w-xl',
+              // From the edge it is docked to.
+              atTop ? 'slide-in-from-top-4 data-closed:slide-out-to-top-4 lg:slide-in-from-bottom-4 lg:data-closed:slide-out-to-bottom-4' : 'slide-in-from-bottom-4 data-closed:slide-out-to-bottom-4',
             )}
           >
           {view === 'ask' ? (

@@ -36,7 +36,8 @@ vi.mock('@/lib/db', () => ({
         h.calls.push({ by: args.by, where: args.where, count: args._count })
         const key = args.by.join('+')
         if (h.throwOn === key) throw new Error('groupBy exploded')
-        return h.groups[key] ?? []
+        // A rentals view also groups by the type and the price unit (they answer "Monthly" — attr-match.ts RENTAL_UNITS).
+        return h.groups[key] ?? h.groups[key.replace('+listingType+priceUnit', '')] ?? []
       },
       count: async (args: { where: Prisma.ListingWhereInput }) => {
         h.counts.push(args.where)
@@ -737,7 +738,7 @@ describe('attribute, range and Good-price rails', () => {
     ]
     const out = await run({ category: 'rentals', subcategory: 'apartment-rental', attr_bedrooms: '2', attr_furnishing: 'fully' }, ['attr'])
     // The groupBy ran over a base with NO attr_* at all.
-    expect(h.calls.map((c) => c.by.join('+'))).toEqual(['attributes+facetTokens'])
+    expect(h.calls.map((c) => c.by.join('+'))).toEqual(['attributes+facetTokens+listingType+priceUnit'])
     expect(JSON.stringify(h.calls[0].where)).not.toContain('attr_')
     // Bedrooms rail: furnishing=fully applied, bedrooms released → the 10 + 3 rows.
     expect(out.attr!.bedrooms).toEqual({ all: 13, values: { 0: 0, 1: 0, 2: 10, 3: 3, 4: 0, 5: 0, 6: 0 } })
@@ -763,7 +764,7 @@ describe('attribute, range and Good-price rails', () => {
     // Each window narrows that same base by postedAt.
     for (const w of h.counts.slice(1)) expect(JSON.stringify(w)).toContain('postedAt')
     // The attribute rails' base keeps the chosen window, so every other chip counts inside it.
-    const attrCall = h.calls.find((c) => c.by.join('+') === 'attributes+facetTokens')
+    const attrCall = h.calls.find((c) => c.by.join('+').startsWith('attributes+facetTokens'))
     expect(JSON.stringify(attrCall!.where)).toContain('attr_posted')
   })
 
@@ -933,6 +934,18 @@ describe('subcategoryDropPlan — what each sibling tap drops', () => {
  * returns; a PICKED chip reads the current result, exactly as a selected single-select chip does (its tap takes it back
  * out, and no rail on this site prints what releasing a pick would give).
  */
+describe('the Rental period rail reads the price unit too (2026-12-14)', () => {
+  it('counts a flat priced per month as Monthly whether or not its poster ticked it, and never a job', async () => {
+    const unit = (listingType: string, priceUnit: string, n: number, attributes: string | null = null) => ({ attributes, facetTokens: null, listingType, priceUnit, _count: { _all: n } })
+    h.groups['attributes+facetTokens'] = [unit('rent', 'VND/month', 5207), unit('rent', 'VND/month', 4, '{"rentalPeriod":"monthly"}'), unit('rent', 'VND/day', 3), unit('wanted', 'VND', 2)]
+    const out = await computeFacetCounts({ searchParams: new URLSearchParams({ category: 'rentals', subcategory: 'apartment-rental' }), buildFilters, dimensions: ['attr'] })
+    expect(out.attr!.rentalPeriod.values.monthly).toBe(5211)
+    expect(out.attr!.rentalPeriod.values.daily).toBe(3)
+    expect(out.attr!.rentalPeriod.values.weekly).toBe(3)
+    expect(out.attr!.rentalPeriod.all).toBe(5216)
+  })
+})
+
 describe('amenities (multi-select) and Has-video rails', () => {
   const run = (query: Record<string, string>) =>
     computeFacetCounts({ searchParams: new URLSearchParams(query), buildFilters, dimensions: ['attr'] })
@@ -984,7 +997,7 @@ describe('amenities (multi-select) and Has-video rails', () => {
     h.groups['attributes+facetTokens'] = [room(['no-landlord'], 4, 1), room(['aircon'], 6, 5)]
     const out = await run({ category: 'rentals', subcategory: 'apartment-rental' })
     expect(out.attr!.hasVideo).toEqual({ all: 10, values: { yes: 6 } })
-    const call = h.calls.find((c) => c.by.join('+') === 'attributes+facetTokens')
+    const call = h.calls.find((c) => c.by.join('+').startsWith('attributes+facetTokens'))
     // The non-null `video` count rides on the attribute groupBy…
     expect(call!.count).toMatchObject({ _all: true, video: true })
     // …and only the Posted rail asks `count`s; Has video never does.
@@ -1000,7 +1013,7 @@ describe('amenities (multi-select) and Has-video rails', () => {
     // Its own rail is released: all rows, and the ones with a video.
     expect(out.attr!.hasVideo).toEqual({ all: 10, values: { yes: 6 } })
     // The attribute base released it (the column is applied in memory, by weight).
-    const call = h.calls.find((c) => c.by.join('+') === 'attributes+facetTokens')
+    const call = h.calls.find((c) => c.by.join('+').startsWith('attributes+facetTokens'))
     expect(JSON.stringify(call!.where)).not.toContain('attr_hasVideo')
   })
 
@@ -1020,6 +1033,6 @@ describe('amenities (multi-select) and Has-video rails', () => {
     const out = await run({ category: 'rentals', subcategory: 'house-rental' })
     expect(out.attr!.amenities).toBeUndefined()
     expect(out.attr!.hasVideo).toBeUndefined()
-    expect(h.calls.find((c) => c.by.join('+') === 'attributes+facetTokens')!.count).not.toHaveProperty('video')
+    expect(h.calls.find((c) => c.by.join('+').startsWith('attributes+facetTokens'))!.count).not.toHaveProperty('video')
   })
 })

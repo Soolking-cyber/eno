@@ -10,9 +10,14 @@ const O = 'https://eno.vn'
 const sp = (qs: string) => new URLSearchParams(qs)
 
 describe('homeFeedParams — the explorer\'s own feed request', () => {
-  it('the AXIS URL: the explorer\'s params exactly (homes=1 is not an explorer axis; a chosen subcategory is narrower anyway)', () => {
+  it('the AXIS URL: the explorer\'s params exactly (homes=1 means nothing beside a chosen subcategory, which is narrower)', () => {
     const p = homeFeedParams(sp('category=rentals&district=d2&homes=1&attr_bedrooms=2&subcategory=apartment-rental'))!
     expect(Object.fromEntries(p)).toEqual({ subcategory: 'apartment-rental', category: 'rentals', district: 'd2', sort: 'newest', attr_bedrooms: '2' })
+  })
+
+  it('homes=1 on rentals with no kind picked is sent, as the explorer sends it', () => {
+    expect(Object.fromEntries(homeFeedParams(sp('category=rentals&province=79&homes=1'))!)).toEqual({ category: 'rentals', province: 'Ho Chi Minh', homes: '1', sort: 'newest' })
+    expect(homeFeedParams(sp('category=electronics&homes=1'))!.get('homes')).toBeNull()
   })
 
   it('the unfiltered home (and a view or paging alone, and the rewrite\'s lang) is null: it keeps the summary', () => {

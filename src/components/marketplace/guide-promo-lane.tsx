@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/context/language-context'
+import { localizedHref } from '@/lib/lang-pinned'
 import { Button } from '@/components/ui/button'
 import type { SerializedListingCard } from '@/lib/types'
 import type { GuidePromo, PromoTopic } from '@/lib/guides/promo'
@@ -26,7 +27,8 @@ function topicTitle(topic: PromoTopic, tr: Tr): string {
     case 'car-rental': return tr('Cars to rent on eno.vn', 'Ô tô cho thuê trên eno.vn')
     case 'phones': return tr('Phones on eno.vn', 'Điện thoại trên eno.vn')
     case 'laptops': return tr('Laptops on eno.vn', 'Laptop trên eno.vn')
-    case 'screens': return tr('TVs and monitors on eno.vn', 'Tivi và màn hình trên eno.vn')
+    case 'tvs': return tr('TVs on eno.vn', 'Tivi trên eno.vn')
+    case 'monitors': return tr('Monitors on eno.vn', 'Màn hình máy tính trên eno.vn')
     case 'furniture': return tr('Furniture and appliances on eno.vn', 'Nội thất và đồ gia dụng trên eno.vn')
     case 'kitchen': return tr('Kitchen appliances on eno.vn', 'Đồ dùng nhà bếp trên eno.vn')
     case 'fashion': return tr('Clothing on eno.vn', 'Quần áo trên eno.vn')
@@ -35,7 +37,7 @@ function topicTitle(topic: PromoTopic, tr: Tr): string {
     case 'esim': return tr('SIMs and eSIMs on eno.vn', 'SIM và eSIM trên eno.vn')
     case 'teaching-jobs': return tr('English teaching jobs on eno.vn', 'Việc làm giáo viên tiếng Anh trên eno.vn')
     case 'teachers': return tr('English teachers on eno.vn', 'Giáo viên tiếng Anh trên eno.vn')
-    case 'latest': return tr('New on eno.vn', 'Tin mới trên eno.vn')
+    case 'goods': return tr('Second-hand on eno.vn', 'Đồ cũ trên eno.vn')
   }
 }
 
@@ -60,7 +62,7 @@ export function GuidePromoLane({
   cards,
   shop,
   topic,
-  seeAll,
+  seeAll: seeAllPlain,
   action,
   className = 'mt-8',
 }: {
@@ -72,8 +74,10 @@ export function GuidePromoLane({
   action?: GuidePromo['action']
   className?: string
 }) {
-  const { tr } = useLanguage()
+  const { tr, lang } = useLanguage()
   const router = useRouter()
+  // ⛔ IN THE READER'S LANGUAGE: a Vietnamese guide's arrow opened the English-pinned `/` (2026-12-14) — the `/vi` twin, as every /c link.
+  const seeAll = localizedHref(seeAllPlain, lang)
   // ⚠️ THE TEMPLATE IS FILLED AFTER TRANSLATION, and a translation that lost its `{name}` falls back to the English template
   // (the machine layer does not protect `{…}` tokens — same-seller-shelf.tsx). A replacer function: a `$&` in a name prints as typed.
   const template = tr('Check out {name} on eno.vn', 'Xem {name} trên eno.vn')

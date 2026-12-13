@@ -275,9 +275,8 @@ export default async function CategoryPage({ params }: Props) {
    * for rent in …" and its lede counts places; ~6,400 imported cars and motorbikes share the category
    * (scripts/import-vehicle-rentals.ts) and would otherwise fill its first 48 cards. The lede links
    * them into the explorer's car / motorbike views instead. The strip's Filters link and "Refine in
-   * full search" carry `homes=1` while the preview is homes only (A1-LANG, below) — ⚠️ but the explorer
-   * does not read `homes` from its URL (explorer-url.ts readExplorerUrl; only /api/listings does — the axis
-   * is deferred to B1), so they still open the whole category there. Sort and Show-more stay on this page since
+   * full search" carry `homes=1` while the preview is homes only (A1-LANG, below), and the explorer
+   * reads it (explorer-url.ts `homesOnly`, 2026-12-14), so they open the same homes there. Sort and Show-more stay on this page since
    * C1-DEADEND, so they page over PLACES too (`kind=places` in `serverScope` below — one scope).
    * ONLY WHILE A PLACE IS LIVE — with none, the facts are null, the page keeps the generic copy and
    * shows whatever rentals exist, never an empty grid.
@@ -397,8 +396,7 @@ export default async function CategoryPage({ params }: Props) {
   /**
    * The explorer, in the page's language: the `/vi` twin on a Vietnamese page (never the English-pinned
    * `/`, A1-LANG), carrying `homes=1` while the preview is homes only (D1b) — the same condition
-   * `serverScope` sends it under. ⚠️ The explorer ignores `homes` until B1 gives it that axis; /api/listings
-   * (Show-more, sort) is what honours it today.
+   * `serverScope` sends it under. The explorer reads it (explorer-url.ts `homesOnly`).
    */
   const homesQuery: Record<string, string> = homes ? { [HOMES_ONLY_PARAM.key]: HOMES_ONLY_PARAM.value } : {}
   const explorerHref = localizedHref(`/?${new URLSearchParams({ category: cat.slug, ...homesQuery }).toString()}`, lang)

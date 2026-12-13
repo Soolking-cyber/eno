@@ -70,6 +70,14 @@ export function phoneGuideRail(canonical: string): PhoneGuideRail | undefined {
       cta: guide.lang === 'vi' ? 'Xem thêm thiết bị Apple cũ' : 'Browse more used Apple devices',
     }
   }
+  // A budget guide shows its budget: the plain used-phones rail put iPhones at 14–22 million under "budget 5G phones" (2026-12-14).
+  if (slug === 'budget-5g-phones-vietnam' || slug === 'dien-thoai-5g-gia-re') {
+    return {
+      target: { categorySlug: 'electronics', subcategorySlug: 'phones-tablets', condition: 'used', listingType: 'sell', underVnd: 10_000_000, titleHas: ' 5G', order: 'recent' },
+      title: guide.lang === 'vi' ? 'Điện thoại 5G cũ dưới 10 triệu đồng' : 'Second-hand 5G phones under 10 million đồng',
+      cta: COPY.any[guide.lang].cta,
+    }
+  }
   const brand = APPLE_GUIDES.has(slug) ? 'apple' : SAMSUNG_GUIDES.has(slug) ? 'samsung' : undefined
   const copy = COPY[brand ?? 'any'][guide.lang]
   return {
@@ -78,6 +86,8 @@ export function phoneGuideRail(canonical: string): PhoneGuideRail | undefined {
       subcategorySlug: 'phones-tablets',
       condition: 'used',
       ...(brand ? { brandSlug: brand } : {}),
+      // "Samsung phones": the tablets share the aisle and the brand.
+      ...(brand === 'samsung' ? { modelPrefix: { is: 'Galaxy', not: 'Galaxy Tab' } } : {}),
       order: 'recent',
     },
     title: copy.title,

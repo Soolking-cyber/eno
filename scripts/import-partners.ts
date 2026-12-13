@@ -50,6 +50,7 @@ import { makeImageHost } from '../src/lib/host-product-image'
 import { brandSlugify, normalizeBrand } from '../src/lib/brand-normalize'
 import { categoryFor, subcategoryFor, brandFor, FEED_BRANDS, refreshPlacement } from '../src/lib/feed-taxonomy'
 import { modelFor } from '../src/lib/feed-model'
+import { titleModel } from '../src/lib/title-model'
 import { buildSearchText } from '../src/lib/fold'
 import { browseRankScore } from '../src/lib/ranking-formula'
 import { PARTNER_STORES } from '../src/lib/partner-stores'
@@ -353,8 +354,10 @@ async function main() {
       // undid every correction the Gemini pass or `backfill-brands --recheck` made — and "fill when missing" refilled a
       // brand those passes had deliberately cleared (an iPhone case is not Apple's). The refresh keeps the stored values;
       // the title rules name a brand/model only for a product seen for the first time (reviewers, three rounds).
-      const effBrand = existing ? existing.brandSlug : brandFor(feedTitle)
-      const effModel = existing ? existing.model : modelFor(feedTitle)
+      // A phone, laptop or watch line the two rules above do not know (title-model.ts, 2026-12-14): a first sight too, never a refresh.
+      const named = existing ? null : titleModel(feedTitle, placed.subcategorySlug)
+      const effBrand = existing ? existing.brandSlug : brandFor(feedTitle) ?? named?.brandSlug ?? null
+      const effModel = existing ? existing.model : modelFor(feedTitle) ?? (named && (!effBrand || effBrand === named.brandSlug) ? named.model : null)
       const feedDesc = String(r.desc || title).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 1800)
       const store = storeByDomain.get(r.domain)!
       const fields = {

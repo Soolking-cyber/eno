@@ -37,6 +37,14 @@ import { IS_SERVICES } from '@/lib/edition'
 // (src/lib/signup-prompt-counter.ts) with no consent needed because nothing about the visitor is
 // kept, and read back by scripts/signup-prompt-report.ts through `summariseSignupPrompt`.
 
+/**
+ * ⛔ THE TIMED ASK IS OFF (owner, 2026-12-14, hub decision 33: "go"). What it did: October 347 shown, 21 sign-ups; November
+ * 364 and 11; 1–13 December 65 and 0, with 580 of 776 closed at the ×. Sign-in still asks where it is needed — chat, save, an
+ * offer, posting — and those gates and their counts are untouched. The schedule below stays as built: `true` here brings it
+ * back, and the test override (TEST_KEY) still runs it, which is how its tests and the e2e spec keep covering it.
+ */
+export const TIMED_ASK_ON: boolean = false
+
 /** Visible browsing before the first ask. */
 export const FIRST_AFTER_MS = 60_000
 /**

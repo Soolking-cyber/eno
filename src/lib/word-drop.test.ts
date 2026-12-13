@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { droppableWords, wordDropCandidates, WORD_DROP_MAX_TRIES } from './word-drop'
+import { droppableWords, isDevice, modelQuery, wordDropCandidates, WORD_DROP_MAX_TRIES } from './word-drop'
 
 /**
  * The zero-result word drop (2026-12-11): a search that still finds nothing after the spelling retry is answered for fewer of
@@ -60,5 +60,52 @@ describe('wordDropCandidates', () => {
 
   it('offers nothing when no word matches anything alone', () => {
     expect(plan('qqqq wwww', {})).toEqual([])
+  })
+})
+
+/** Twenty long model searches, written down before the rule (2026-12-14): the right model, or nothing at all. */
+describe('modelQuery — the device model a search names', () => {
+  it.each([
+    ['galaxy s26 ultra cobalt violet', 'galaxy s26 ultra'],
+    ['samsung galaxy s26 ultra 512gb titanium grey', 'galaxy s26 ultra'],
+    ['s25 ultra cũ giá bao nhiêu', 's25 ultra cũ'],
+    ['iphone 13 giá bao nhiêu', 'iphone 13'],
+    ['iphone 16e cũ giá bao nhiêu', 'iphone 16e cũ'],
+    ['iphone 15 pro max natural titanium 256gb', 'iphone 15 pro max'],
+    ['iphone 17 pro cosmic orange second hand', 'iphone 17 pro second hand'],
+    ['iphone 14 plus màu tím', 'iphone 14 plus'],
+    ['macbook air m2 midnight blue 16gb', 'macbook air m2'],
+    ['xiaomi 14t pro màu đen 512gb', 'xiaomi 14t pro'],
+    ['redmi note 13 xanh 8gb', 'redmi note 13'],
+    ['apple watch series 9 45mm midnight', 'apple watch series 9'],
+    ['ipad pro m4 13 inch space black', 'ipad pro m4'],
+  ])('%s → %s', (q, want) => { expect(modelQuery(q)?.q).toBe(want) })
+
+  it.each([
+    'galaxy s26 ultra glitter case', 'ốp lưng iphone 15 pro max trong suốt', 'iphone 13 screen replacement black', 'sạc iphone 15 pro max 20w',
+    'bao da galaxy s25 ultra', 'honda vision 2022 red', 'iphone 13',
+    'giá đỡ iphone 15 pro max', 'bàn phím ipad pro m4 13 inch', 'cường lực iphone 15 pro max', 'tai nghe iphone 15 zin', 'giá treo macbook air m2',
+    'camera sau iphone 13 pro max', 'sleeve macbook air m2 grey', 'túi chống sốc macbook air m2', 'iphone 13 5.000.000đ', 'iphone 13 màu đen trả góp',
+    'iphone 13 dưới 5 triệu màu đen', 'iphone 13 black under 5 million', 'iphone 15 pro max đà nẵng', 'iphone 13 5tr',
+  ])('%s → nothing: an accessory, a part, no model, or nothing to drop', (q) => { expect(modelQuery(q)).toBeNull() })
+
+  it.each([
+    ['iphone 13 cũ giá bao nhiêu', 'iphone 13 cũ'], ['iphone 15 cũ màu đen', 'iphone 15 cũ'], ['redmi note 13 cũ xanh 8gb', 'redmi note 13 cũ'],
+  ])('%s: "cũ" is "used", never a price', (q, kept) => { expect(modelQuery(q)?.q).toBe(kept) })
+
+  it('isDevice: the title says the model in one run — a Note 15 with a 13MP camera is no Note 13', () => {
+    expect(modelQuery('s25 ultra cũ giá bao nhiêu')).toEqual({ q: 's25 ultra cũ', device: 's25 ultra' })
+    expect(isDevice('s25 ultra', { title: 'Samsung Galaxy S25 Ultra 5G 12GB 256GB' })).toBe(true)
+    expect(isDevice('redmi note 13', { title: 'Xiaomi Redmi Note 15 Pro 12GB/256GB 13MP', titleVi: null })).toBe(false)
+    expect(isDevice('redmi note 13', undefined)).toBe(false)
+    expect(isDevice('iphone 16', { title: 'iPhone 16e 128GB' })).toBe(false)
+    expect(isDevice('iphone 16', { title: 'Case for iPhone 16', titleVi: 'Ốp lưng iPhone 16' })).toBe(false)
+    expect(isDevice('iphone 15 pro max', { title: 'iPhone 15 Pro Max Silicone Case' })).toBe(false)
+    expect(isDevice('iphone 15 pro max', { title: 'iPhone 15 Pro Max', titleVi: 'Ốp lưng iPhone 15 Pro Max' })).toBe(false)
+    expect(isDevice('iphone 15 pro max', { title: 'iPhone 15 Pro Max 256GB, with case', titleVi: 'iPhone 15 Pro Max 256GB kèm ốp, pin 100%' })).toBe(true)
+    expect(isDevice('macbook air m5', { title: 'MacBook Air M5 13 inch 16GB/512GB - 70W fast charger' })).toBe(true)
+    expect(isDevice('iphone 16', { title: 'Used iPhone16 128GB, with box and charger' })).toBe(true)
+    expect(isDevice('ipad pro m4', { title: 'iPad Pro (M4) 13-inch Wifi 512GB' })).toBe(true)
+    expect(isDevice('macbook air m2', { title: 'MacBook Air 13-inch M2 8GB 256GB' })).toBe(true)
   })
 })

@@ -12,6 +12,7 @@ import {
   PROMPT_METHOD_EVENT,
   TAB_KEY,
   TEST_KEY,
+  TIMED_ASK_ON,
   TICK_MS,
   afterDismissed,
   afterMethod,
@@ -159,6 +160,9 @@ export function SignupPrompt() {
     if (loading || user) return
     const mem = memRef.current
     const override = parseTestOverride(readKey('local', TEST_KEY))
+    // Off since 2026-12-14 (signup-prompt.ts TIMED_ASK_ON): no clock runs at all. The effects above stay: they settle an ask
+    // an earlier visit answered (`signup_completed`) and keep the page views the install card reads.
+    if (!TIMED_ASK_ON && override === null) return
     let automated = true
     try { automated = navigator.webdriver === true || NATIVE_TABS_UA.test(navigator.userAgent || '') } catch { /* stays true */ }
     if (automated && override === null) return

@@ -11,7 +11,7 @@ describe('readExplorerUrl', () => {
     const s = readExplorerUrl('')
     expect(s).toEqual({
       query: '', looseMatch: false, category: 'all', district: 'all', subcategory: 'all', brand: 'all',
-      model: 'all', line: '', listingType: 'all', condition: 'all', goodPrice: false, sort: 'newest',
+      model: 'all', line: '', listingType: 'all', condition: 'all', goodPrice: false, homesOnly: false, sort: 'newest',
       priceRange: 'all', customFilters: {}, view: null, province: '', ward: '', directed: false,
     })
     expect(isSeededFeed(s)).toBe(true)
@@ -23,7 +23,7 @@ describe('readExplorerUrl', () => {
       const s = readExplorerUrl(search)
       expect(s).toMatchObject({
         query: 'iphone', looseMatch: true, category: 'electronics', subcategory: 'phones', brand: 'apple',
-        model: 'iPhone 15', line: 'iPhone', listingType: 'sell', condition: 'used', goodPrice: true,
+        model: 'iPhone 15', line: 'iPhone', listingType: 'sell', condition: 'used', goodPrice: true, homesOnly: false,
         sort: 'price-low', priceRange: '1000000-9000000', directed: true,
       })
     }
@@ -36,6 +36,13 @@ describe('readExplorerUrl', () => {
     expect(s.view).toBeNull()
     for (const sort of ['recent', 'price-low', 'price-high', 'popular'] as const) expect(readExplorerUrl(`sort=${sort}`).sort).toBe(sort)
     for (const view of ['compact', 'grid', 'map', 'video'] as const) expect(readExplorerUrl(`view=${view}`).view).toBe(view)
+  })
+
+  it('homes=1 is homes only — on rentals with no kind picked, and nowhere else (src/lib/rental-homes.ts)', () => {
+    expect(readExplorerUrl('?category=rentals&province=79&homes=1').homesOnly).toBe(true)
+    for (const qs of ['?category=rentals', '?category=rentals&homes=0', '?category=rentals&subcategory=office-rental&homes=1', '?category=electronics&homes=1', '?homes=1']) {
+      expect(readExplorerUrl(qs).homesOnly, qs).toBe(false)
+    }
   })
 
   it('an open-ended price range keeps its empty side', () => {

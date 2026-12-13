@@ -610,9 +610,9 @@ export function PriceSection({
               )}
             >
               {opt.label}
-              {/* text-primary-foreground (white), NOT white/80: the translucent hint composited to
-                  #cee0f3 on the brand blue, 4.23:1 — under AA for 12px text. White is 5.69:1. */}
-              <span className={cn('block text-xs font-medium post-bar:sr-only', negotiable === opt.val ? 'text-primary-foreground' : 'text-ink-4')}>{opt.hint}</span>
+              {/* ⛔ DARK ON THE PICKED GREY: the hint stayed white when the pick went from blue to grey (2026-11-17) and read
+                  1.45:1 on #d6d6d6 (measured 2026-12-14). `text-body` is 7.5:1 there, and 6.5:1 on the dark theme's #414141. */}
+              <span className={cn('block text-xs font-medium post-bar:sr-only', negotiable === opt.val ? 'text-body' : 'text-ink-4')}>{opt.hint}</span>
             </Button>
           ))}
         </div>

@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PARTNER_STRIP } from '@/lib/partner-strip'
-import { guidePromo } from './promo'
+import { guidePromo, titleKind, varied } from './promo'
 
 const slugs = readdirSync('src/content/guides').filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5))
 
@@ -35,15 +35,50 @@ describe('guidePromo — what a guide sells, under its intro (owner 2026-12-09)'
   })
 
   it('a slug that says "for sale" or names a city still lands on its own kind of thing', () => {
-    expect(guidePromo('iphones-for-sale-near-me')).toEqual({ topic: 'phones' })
+    expect(guidePromo('iphones-for-sale-near-me')).toEqual({ topic: 'phones', picks: [{ brand: 'apple', line: 'iPhone' }] })
     expect(guidePromo('meat-grinder-for-sale-vietnam')).toEqual({ topic: 'kitchen' })
-    expect(guidePromo('2008-toyota-camry-for-sale')).toEqual({ topic: 'cars' })
+    expect(guidePromo('2008-toyota-camry-for-sale')).toEqual({ topic: 'cars', picks: [{ brand: 'toyota' }, {}] })
     expect(guidePromo('used-furniture-hanoi')).toEqual({ topic: 'furniture' })
     expect(guidePromo('temple-of-literature-hanoi')).toEqual({ topic: 'tours' })
-    expect(guidePromo('used-dell-24-inch-monitor')).toEqual({ topic: 'screens' })
-    expect(guidePromo('second-hand-markets-in-district-1-and-binh-thanh')).toEqual({ topic: 'latest', action: 'post' })
+    expect(guidePromo('used-dell-24-inch-monitor')).toEqual({ topic: 'monitors', picks: [{ brand: 'dell' }, {}] })
+    expect(guidePromo('second-hand-markets-in-district-1-and-binh-thanh')).toEqual({ topic: 'goods', action: 'post' })
     expect(guidePromo('renting-an-apartment-in-hanoi')).toEqual({ topic: 'homes-hanoi' })
     expect(guidePromo('district-4-apartment-rents-ho-chi-minh-city')).toEqual({ topic: 'homes' })
+  })
+
+  /** The offers are the guide's own (2026-12-14): every phone guide showed the same three iPhones, at 11 to 33 million đ. */
+  it('a guide narrows its topic to its own brand, model and price — in both languages alike', () => {
+    const picks = (s: string) => guidePromo(s)?.picks
+    const s26 = [{ brand: 'samsung', line: 'Galaxy S26' }, { brand: 'samsung' }]
+    expect(picks('samsung-galaxy-s26-ultra-colors')).toEqual(s26)
+    expect(picks('mau-sac-samsung-s26-ultra')).toEqual(s26)
+    expect(picks('samsung-galaxy-s8-imei-on-box')).toEqual([{ brand: 'samsung' }])
+    expect(picks('dien-thoai-gia-re-nhat-viet-nam')).toEqual(picks('cheapest-phones-in-vietnam-after-2g'))
+    expect(picks('dien-thoai-gia-re-nhat-viet-nam')![0].priceMax).toBe(1_500_000)
+    expect(picks('where-to-buy-a-cheap-phone-in-vietnam')).toEqual(picks('mua-dien-thoai-gia-re-o-dau'))
+    expect(picks('hp-pavilion-3168ngw-specs')).toEqual([{ brand: 'hp', line: 'Pavilion' }, { brand: 'hp' }])
+    expect(picks('thue-xe-dien-vinfast-tphcm')).toEqual([{ word: 'VinFast', sub: 'ebike-rental' }, { sub: 'ebike-rental' }, {}])
+    expect(picks('hp-vs-lenovo-used-laptop')).toEqual([{}])
+    expect(picks('buy-phone-in-vietnam')).toBeUndefined()
+    expect(picks('rent-car-motorbike-hanoi')).toEqual([{ city: 'hanoi' }])
+    // A phone guide never falls back to the whole shelf: an iPhone is not an offer on a Samsung guide.
+    for (const s of slugs) if (guidePromo(s)?.topic === 'phones') expect(picks(s)?.some((p) => !Object.keys(p).length) ?? false, s).toBe(false)
+  })
+
+  it('a TV guide offers TVs, a monitor guide monitors; a used-goods guide goods, never jobs; a partner its shop', () => {
+    expect(guidePromo('sony-tv-remote-replacement')).toEqual({ topic: 'tvs' })
+    expect(guidePromo('remote-tivi-sony')).toEqual({ topic: 'tvs' })
+    expect(guidePromo('nvision-ns24x-monitor')).toEqual({ topic: 'monitors' })
+    expect(guidePromo('where-to-sell-used-items-vietnam')).toEqual({ topic: 'goods', action: 'post' })
+    expect(guidePromo('karplus-car-rental-ho-chi-minh-city')).toEqual({ shop: 'karplus' })
+    expect(guidePromo('thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to')).toEqual({ shop: 'karplus' })
+    expect(guidePromo('que-huong-car-rental-ho-chi-minh-city')).toEqual({ shop: 'quehuong' })
+    expect(guidePromo('thue-xe-tu-lai-tphcm-gia-thue-dieu-kien')).toEqual({ topic: 'car-rental' })
+  })
+
+  it('one of each kind before the second of any, the ranking kept otherwise', () => {
+    const titles = ['Điện thoại Viettel T2 - 4G Cũ', 'Viettel T2 - 4G phone', 'Mobile phone Itel it9211, black', 'Phone Viettel T2 - 4G', 'iPhone 17 Pro 256GB', 'iPhone 17 256GB']
+    expect(varied(titles, titleKind)).toEqual([titles[0], titles[2], titles[4], titles[5], titles[1], titles[3]])
   })
 
   it('whole words only: a word inside another word is not a match (Opus gate 2026-12-09)', () => {
@@ -56,7 +91,7 @@ describe('guidePromo — what a guide sells, under its intro (owner 2026-12-09)'
     expect(guidePromo('bestseller-books-vietnam')).toBeNull()
     expect(guidePromo('germ-free-kitchen-tips')?.topic).not.toBe('fashion')
     expect(guidePromo('vinfast-vf3-price-vietnam')?.topic).not.toBe('motorbike-rental')
-    expect(guidePromo('thue-xe-dien-vinfast-tphcm')).toEqual({ topic: 'motorbike-rental' })
+    expect(guidePromo('thue-xe-dien-vinfast-tphcm')).toMatchObject({ topic: 'motorbike-rental' })
   })
 
   // ⚠️ NOT "EVERY OTHER GUIDE HAS A LANE": Reach carries new guides every night, and one the rules do not know must open as an

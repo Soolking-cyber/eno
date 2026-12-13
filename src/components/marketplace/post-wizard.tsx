@@ -471,9 +471,10 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
   // The words the job-text screen refused and the field they are in (2026-10-18 — the server's `detail`): shown under that
   // field while it still holds them, so the poster sees exactly what to take out or reword (titleNote / descNote below).
   const [jobTextHit, setJobTextHit] = useState<{ field: string; snippet: string } | null>(null)
-  // A Publish tap was refused for contact details in the title or description (the client screen or the server's
-  // contact_in_text): from then on the field that still holds them says WHAT, and "Remove it for me" can take it out
-  // (contactNoteFor / contactFix below). Cleared with the form (discard, "Post another").
+  // The title or the description holds contact details: the field says WHAT, and "Remove it for me" can take it out
+  // (contactNoteFor / contactFix below). Set as soon as the seller LEAVES a field that holds them (checkContact, 2026-12-14:
+  // it waited for a refused Publish tap, the commonest refusal of all), and by that refusal. Cleared with the form (discard,
+  // "Post another").
   const [contactFlagged, setContactFlagged] = useState(false)
   // The refusal a seller chose to report ("Problem posting? Tell us", owner 2026-11-30): set when they open the form under the
   // error, and sent with their words, so the form keeps saying what they saw after the error itself changes or clears.
@@ -1392,6 +1393,26 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     if (!contactFlagged || !(containsPhoneNumber(value) || containsContactInfo(value))) return undefined
     const found = stripContactInfo(value)?.found ?? []
     return found.length > 0 ? `${contactTakeOut} ${found.map((f) => `“${f}”`).join(', ')}` : contactInTextMsg
+  }
+  const textNow = useRef([title, description])
+  useEffect(() => { textNow.current = [title, description] }, [title, description])
+  /**
+   * The seller left the title or the description: Publish's own check (below, at `listingText`), so it speaks only where Publish
+   * would refuse. ⚠️ Never while they type — a half-typed number is not a refusal. Fewer than both fields' words is enough: a
+   * contact split across the two is the Publish tap's to catch.
+   * ⛔ AFTER THE TAP THAT LEFT THE FIELD, NEVER DURING IT: the blur comes on the press, and the note then moved the button under
+   * the finger 82px before the release — the tap on "Like new" was lost (measured at 390px). So it waits for the release (the
+   * click follows it in the same task), or, when no press did it (Tab, the keyboard's Done), a moment.
+   */
+  const checkContact = () => {
+    const say = () => {
+      clearTimeout(timer)
+      window.removeEventListener('mouseup', say, true)
+      // The words as they are THEN: the tap itself may have cleaned or cleared them ("Remove it for me", a discarded draft).
+      setTimeout(() => setContactFlagged(textNow.current.some((v) => containsPhoneNumber(v) || containsContactInfo(v))))
+    }
+    const timer = setTimeout(say, 400)
+    window.addEventListener('mouseup', say, true)
   }
   /** Both fields with the contact details taken out — offered only when that leaves BOTH clean (stripContactInfo's rule). */
   const contactFix = (() => {
@@ -2496,7 +2517,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
                     value={title}
                     maxLength={TITLE_MAX}
                     onChange={(e) => setTitle(e.target.value)}
-                    onBlur={() => touch('title')}
+                    onBlur={() => { touch('title'); checkContact() }}
                     aria-required
                     // The example is the category's own (src/lib/post-copy.ts) — a phone title under
                     // Jobs taught sellers the wrong listing.
@@ -2579,7 +2600,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
                     // Read-only while "Polish with AI" runs: the answer replaces the text that was sent, so anything
                     // typed in those seconds would be lost to it.
                     readOnly={aiBusy === 'desc'}
-                    onBlur={() => touch('description')}
+                    onBlur={() => { touch('description'); checkContact() }}
                     aria-required
                     rows={5}
                     placeholder={salaryPaid ? t('Mô tả công việc, yêu cầu và quyền lợi…', 'Describe the role, requirements and benefits…') : t('Mô tả chi tiết…', 'Describe it in detail…')}

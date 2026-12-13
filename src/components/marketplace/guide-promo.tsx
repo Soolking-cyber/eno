@@ -7,7 +7,7 @@ import { provinceWhere } from '@/lib/province-match'
 import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
 import { PARTNER_STRIP, stripHref } from '@/lib/partner-strip'
 import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
-import type { GuidePromo as Promo, PromoTopic } from '@/lib/guides/promo'
+import { titleKind, varied, type GuidePick, type GuidePromo as Promo, type PromoTopic } from '@/lib/guides/promo'
 import { GuidePromoLane } from './guide-promo-lane'
 
 /**
@@ -16,7 +16,7 @@ import { GuidePromoLane } from './guide-promo-lane'
  *
  * ⚠️ THE SAME LISTINGS EVERY PUBLIC SURFACE SHOWS: `scopedListingWhere` over a live, verified predicate, so a hidden desk, a held
  * licence or a takedown never reaches a guide (the rail's own warning, seo-listing-rail.tsx). The order is the explorer's
- * (`rankScore`), so the lane and its See all open on the same first cards.
+ * (`rankScore`), one of each kind first (`varied`), so a lane is never one handset twelve times.
  * ⚠️ A THIN TOPIC IS LEFT OUT, A SHOP IS NOT: below four cards a topic lane reads as an empty marketplace (SeoListingRail's
  * `minCount`), so the article opens as before; a partner's shop shows what it has, down to one card, and with none its name
  * and the link still say the shop is here.
@@ -27,14 +27,24 @@ const LIVE = { verified: true, status: 'active' } as const
 /**
  * ⛔ NO e-VISA LISTING IN A GUIDE'S LANE (Opus gate 2026-12-09). The e-Visa subcategory is live on eno.vn for third parties
  * (CLAUDE.md, owner 2026-10-14), but the guides carry no visa words outside the Evisa Saigon pair (src/lib/guides/edition.ts),
- * and a card title is words on the guide. Every lane leaves `services/visa-legal` out; the eno.vn-wide `latest` lane leaves out
- * `legal-permits` too, and none shows a visa run (`tickets-travel/visa-runs`, not offered for posting on eno.vn). The Evisa Saigon lane keeps its permits: a work permit and a TRC are what the owner allowed it to name.
+ * and a card title is words on the guide. Every lane leaves `services/visa-legal` out, and none shows a visa run (`tickets-travel/visa-runs`, not offered for posting on eno.vn). The Evisa Saigon lane keeps its permits: a work permit and a TRC are what the owner allowed it to name.
  */
 const NO_VISA = ['visa-legal', 'visa-runs']
-const NO_PAPERS = [...NO_VISA, 'legal-permits']
 const HCMC = provinceWhere('Hồ Chí Minh')
 
-type TopicRead = { where: object; seeAll: string; teachers?: boolean }
+type TopicRead = { where: object; seeAll: string; teachers?: boolean; not?: readonly string[]; city?: object; bySub?: boolean }
+
+const has = (word: string) => ({ title: { contains: word, mode: 'insensitive' as const } })
+/**
+ * ⛔ WHAT SITS ON THE PHONES SHELF AND IS NOT A PHONE (2026-12-14): the aisle is "Phones & tablets", and importers file a spare
+ * screen, a keyboard and a child's watch phone there. A lane headed "Phones" leaves them out by title; a tablet guide would
+ * need its own topic. Listings keep their place in search.
+ */
+const NOT_PHONES = ['screen model', 'keyboard', 'kidsphone', 'kids ', "kids'", 'ipad', 'tablet', 'matepad', ' pad ', 'galaxy tab']
+const TV_TITLE = [{ title: { contains: ' TV' } }, { title: { startsWith: 'TV ' } }, has('tivi')]
+/** Second-hand goods, for a "where to sell used items" guide, which opened on teaching jobs and water parks. Not vehicles: the
+ *  cars rank first and fill the row. */
+const GOODS = ['electronics', 'furniture-appliances', 'fashion-beauty', 'baby-kids', 'sports', 'hobbies-sports', 'books-stationery', 'moving-sale']
 
 /** Each topic's listings and the page its See all opens — an indexed hub where one exists, else the feed narrowed the way
  *  seoBrowseHref writes it (`/?category=…&subcategory=…`, followed nofollow: a query string on the self-canonical `/`). */
@@ -44,11 +54,15 @@ const TOPICS: Record<PromoTopic, TopicRead> = {
   'homes-danang': { where: { category: { slug: 'rentals' }, subcategorySlug: { in: [...HOME_RENTAL_SUBCATS] }, AND: [provinceWhere('Đà Nẵng')] }, seeAll: '/c/rentals/da-nang' },
   cars: { where: { category: { slug: 'vehicles' }, subcategorySlug: 'car' }, seeAll: '/?category=vehicles&subcategory=car' },
   motorbikes: { where: { category: { slug: 'vehicles' }, subcategorySlug: 'motorbike' }, seeAll: '/?category=vehicles&subcategory=motorbike' },
-  'motorbike-rental': { where: { category: { slug: 'rentals' }, subcategorySlug: 'motorbike-rental', AND: [HCMC] }, seeAll: '/motorbike-rental-ho-chi-minh-city' },
-  'car-rental': { where: { category: { slug: 'rentals' }, subcategorySlug: 'car-rental', AND: [HCMC] }, seeAll: '/car-rental-ho-chi-minh-city' },
-  phones: { where: { category: { slug: 'electronics' }, subcategorySlug: 'phones-tablets' }, seeAll: '/?category=electronics&subcategory=phones-tablets' },
+  // Electric ones too: a VinFast scooter is filed under its own aisle.
+  'motorbike-rental': { where: { category: { slug: 'rentals' }, subcategorySlug: { in: ['motorbike-rental', 'ebike-rental'] } }, city: HCMC, seeAll: '/motorbike-rental-ho-chi-minh-city' },
+  'car-rental': { where: { category: { slug: 'rentals' }, subcategorySlug: 'car-rental' }, city: HCMC, seeAll: '/car-rental-ho-chi-minh-city' },
+  phones: { where: { category: { slug: 'electronics' }, subcategorySlug: 'phones-tablets' }, not: NOT_PHONES, seeAll: '/?category=electronics&subcategory=phones-tablets' },
   laptops: { where: { category: { slug: 'electronics' }, subcategorySlug: 'laptops-pcs' }, seeAll: '/?category=electronics&subcategory=laptops-pcs' },
-  screens: { where: { category: { slug: 'electronics' }, subcategorySlug: 'tv-monitors' }, seeAll: '/?category=electronics&subcategory=tv-monitors' },
+  // One aisle, two things: a TV remote guide showed computer monitors. The title says which — " TV" with its space, because
+  // LG prints "27UP600K-W.ATV" on its monitors.
+  tvs: { where: { category: { slug: 'electronics' }, subcategorySlug: 'tv-monitors', OR: TV_TITLE }, seeAll: '/?category=electronics&subcategory=tv-monitors&q=TV' },
+  monitors: { where: { category: { slug: 'electronics' }, subcategorySlug: 'tv-monitors', NOT: { OR: TV_TITLE } }, seeAll: '/?category=electronics&subcategory=tv-monitors' },
   furniture: { where: { category: { slug: 'furniture-appliances' } }, seeAll: '/c/furniture-appliances' },
   kitchen: { where: { category: { slug: 'furniture-appliances' }, subcategorySlug: 'kitchenware' }, seeAll: '/?category=furniture-appliances&subcategory=kitchenware' },
   fashion: { where: { category: { slug: 'fashion-beauty' } }, seeAll: '/c/fashion-beauty' },
@@ -57,13 +71,49 @@ const TOPICS: Record<PromoTopic, TopicRead> = {
   esim: { where: { category: { slug: 'services' }, subcategorySlug: 'esim' }, seeAll: '/?category=services&subcategory=esim' },
   'teaching-jobs': { where: { category: { slug: 'jobs' }, subcategorySlug: 'teaching' }, seeAll: '/?category=jobs&subcategory=teaching' },
   teachers: { where: { category: { slug: TEACHERS_CATEGORY_SLUG } }, seeAll: '/c/teachers', teachers: true },
-  latest: { where: {}, seeAll: '/' },
+  goods: { where: { listingType: 'sell', condition: 'used', category: { slug: { in: GOODS } } }, bySub: true, seeAll: '/?type=sell&condition=used' },
+}
+
+/** A pick's clauses, on top of its topic's. */
+function pickWhere(t: TopicRead, p: GuidePick): object {
+  const and: object[] = []
+  const city = p.city === 'hanoi' ? provinceWhere('Hà Nội') : t.city
+  if (city) and.push(city)
+  if (p.brand) and.push({ brandSlug: p.brand })
+  if (p.line) and.push({ model: { startsWith: p.line } })
+  if (p.priceMin !== undefined || p.priceMax !== undefined) and.push({ currency: '₫', price: { gte: p.priceMin ?? 1, lte: p.priceMax } })
+  if (p.word) and.push(has(p.word))
+  if (p.sub) and.push({ subcategorySlug: p.sub })
+  for (const n of t.not ?? []) and.push({ NOT: has(n) })
+  return and.length ? { AND: [t.where, ...and] } : t.where
+}
+
+/** The pick's own See all: the explorer narrowed the same way, so the arrow opens more of what the lane shows. */
+function pickHref(t: TopicRead, p: GuidePick): string {
+  if (!Object.keys(p).length) return t.seeAll
+  const w = t.where as { category?: { slug?: string }; subcategorySlug?: string | { in: string[] } }
+  const q = new URLSearchParams()
+  if (typeof w.category?.slug === 'string') q.set('category', w.category.slug)
+  const sub = p.sub ?? (typeof w.subcategorySlug === 'string' ? w.subcategorySlug : w.subcategorySlug?.in[0])
+  if (sub) q.set('subcategory', sub)
+  if (p.brand) q.set('brand', p.brand)
+  if (p.line) q.set('line', p.line)
+  if (p.priceMin) q.set('priceMin', String(p.priceMin))
+  if (p.priceMax) q.set('priceMax', String(p.priceMax))
+  if (p.word) q.set('q', p.word)
+  if (p.city === 'hanoi') q.set('province', '01')
+  else if (t.city) q.set('province', '79')
+  return `/?${q.toString()}`
 }
 
 /** Cards per lane: three screens of a phone lane, one and a half of a desktop row. */
 const TAKE = 12
+/** Rows read for them: enough to find twelve different kinds under a shop that lists one thing fifty times. */
+const READ = 60
 /** Below this a topic lane is left out (the header). */
 const TOPIC_FLOOR = 4
+/** A narrowed lane says exactly what it holds, so three of the right thing beat twelve of the wrong one. */
+const PICK_FLOOR = 3
 
 /** The shop's seller: an eno-run partner by its id, every other partner by its handle. */
 async function shopSeller(handle: string): Promise<string | null> {
@@ -73,16 +123,16 @@ async function shopSeller(handle: string): Promise<string | null> {
   return row?.sellerId ?? null
 }
 
-const readCards = cache(async (key: string, where: object, teachers: boolean) => {
-  const out = key === 'topic:latest' ? NO_PAPERS : NO_VISA
+const readCards = cache(async (key: string, where: object, teachers: boolean, kind: 'title' | 'sub' | 'none') => {
   const rows = await db.listing.findMany({
     // `subcategorySlug` may be null (a row filed on its category alone): a bare `notIn` would drop those rows too in SQL.
-    where: await scopedListingWhere({ AND: [{ ...LIVE, ...where }, { OR: [{ subcategorySlug: null }, { subcategorySlug: { notIn: out } }] }] }, teachers ? { teachers: true } : undefined),
+    where: await scopedListingWhere({ AND: [{ ...LIVE, ...where }, { OR: [{ subcategorySlug: null }, { subcategorySlug: { notIn: NO_VISA } }] }] }, teachers ? { teachers: true } : undefined),
     select: LISTING_CARD_SELECT,
     orderBy: [{ rankScore: 'desc' }, { id: 'desc' }],
-    take: TAKE,
+    take: kind === 'none' ? TAKE : READ,
   })
-  return localizeListingTitles(rows.map(serializeListingCard))
+  const picked = kind === 'none' ? rows : varied(rows, (l) => (kind === 'sub' ? l.subcategorySlug ?? '' : titleKind(l.title))).slice(0, TAKE)
+  return localizeListingTitles(picked.map(serializeListingCard))
 })
 
 type LaneProps = Omit<React.ComponentProps<typeof GuidePromoLane>, 'className'>
@@ -94,15 +144,23 @@ async function loadPromo(promo: Promo): Promise<LaneProps | null> {
       const partner = PARTNER_STRIP.find((x) => x.handle === promo.shop)
       if (!partner) return null
       const sellerId = await shopSeller(partner.handle)
-      const cards = sellerId ? await readCards(`shop:${partner.handle}`, { sellerId }, false) : []
+      const cards = sellerId ? await readCards(`shop:${partner.handle}`, { sellerId }, false, 'none') : []
       return { cards, shop: partner.name, seeAll: stripHref(partner), action: promo.action }
     }
     if (!promo.topic) return null
     const t = TOPICS[promo.topic]
-    const cards = await readCards(`topic:${promo.topic}`, t.where, !!t.teachers)
+    // Goods by aisle, phones by handset; homes, jobs and teachers keep their ranking (no two are the same thing).
+    const kind = t.bySub ? 'sub' : t.not ? 'title' : 'none'
+    let cards: Awaited<ReturnType<typeof readCards>> = []
+    for (const pick of promo.picks ?? [{}]) {
+      const narrowed = Object.keys(pick).length > 0
+      const more = await readCards(`topic:${promo.topic}:${JSON.stringify(pick)}`, pickWhere(t, pick), !!t.teachers, kind)
+      const has = new Set(cards.map((c) => c.id))
+      cards = [...cards, ...more.filter((c) => !has.has(c.id))].slice(0, TAKE)
+      if (cards.length >= (narrowed ? PICK_FLOOR : TOPIC_FLOOR)) return { cards, topic: promo.topic, seeAll: pickHref(t, pick), action: promo.action }
+    }
     // A thin topic: no lane, but an action still has its place (posting free is the product on a "where to sell" guide).
-    if (cards.length < TOPIC_FLOOR) return promo.action ? { cards: [], topic: promo.topic, seeAll: t.seeAll, action: promo.action } : null
-    return { cards, topic: promo.topic, seeAll: t.seeAll, action: promo.action }
+    return promo.action ? { cards: [], topic: promo.topic, seeAll: t.seeAll, action: promo.action } : null
   } catch (e) {
     // No database (a build) or an outage: the article opens as it did before the lane. Said in the log, so a lane that never
     // shows (a predicate the database refuses) is found there rather than by its absence (Opus gate 2026-12-09).

@@ -5,7 +5,7 @@ import { isSchoolsHost, schoolsRedirectUrl } from '@/lib/schools/host'
 import { classroomRedirectUrl, isClassroomHost } from '@/lib/classroom/host'
 import { docsHostRedirectUrl, docsHostServesInPlace, isDocsHost } from '@/lib/docs-host'
 import { IS_SERVICES } from '@/lib/edition'
-import { storefrontBaseHost, storefrontHandleFromHost, storefrontLabelUrl, underscoreHost } from '@/lib/storefront-host'
+import { storefrontBaseHost, storefrontHandleFromHost, storefrontLabelUrl, strayHost, underscoreHost } from '@/lib/storefront-host'
 import { LANG_COOKIE, langVariantFor } from '@/lib/lang-variant'
 import { folderOf, pinnedRoute, type RenderLang } from '@/lib/lang-pinned'
 import { UCP_ROUTE, isUcpHost, ucpOrigin, ucpRoute } from '@/lib/ucp-host'
@@ -549,6 +549,22 @@ export function proxy(req: NextRequest) {
 
   if (handle && lang && req.nextUrl.pathname === '/' && (req.method === 'GET' || req.method === 'HEAD')) {
     return rewriteToLang(req, lang, `/s/${handle}`)
+  }
+
+  /**
+   * ⛔ ONE ADDRESS PER PAGE: A PAGE ASKED OF A HOST THAT IS NO SITE 301s TO THE APEX (2026-12-14, storefront-host.ts strayHost) —
+   * `cdn.eno.vn/price/…` answered 200 with eno.vn's page, and Google ranked the copy. Pages only (`lang`): `/api/*`, pictures,
+   * `_next/`, robots.txt and every other file answer as before, so anything that loads a file from such a name still does.
+   * Concatenated, never `new URL(path, base)` (the underscore-host note above). A day's lifetime, the visitor's browser only:
+   * a label may get a real job one day.
+   */
+  if (!IS_SERVICES && lang && (req.method === 'GET' || req.method === 'HEAD') && strayHost(req.headers.get('host'), canonicalHost())) {
+    const apex = (apexOrigin(process.env.NEXT_PUBLIC_APP_URL) || '').replace(/\/+$/, '')
+    if (apex) {
+      const res = NextResponse.redirect(`${apex}${req.nextUrl.pathname}${req.nextUrl.search}`, 301)
+      res.headers.set('Cache-Control', 'private, max-age=86400')
+      return res
+    }
   }
 
   /**

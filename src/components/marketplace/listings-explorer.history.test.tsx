@@ -192,6 +192,16 @@ describe('a committed view change is a history entry Back undoes (NAV-1)', () =>
     await waitFor(() => expect(cardIds()[0]).toBe('rent-0'))
   })
 
+  it('words typed over the homes-only view search every rental, a motorbike too; Back restores the homes (2026-12-14)', async () => {
+    freshTop('/?category=rentals&homes=1')
+    mount(client())
+    await waitFor(() => expect(cardIds()[0]).toBe('rent-0'))
+    act(() => { window.dispatchEvent(new CustomEvent('eno:search', { detail: { query: 'honda' } })) })
+    await waitFor(() => expect(window.location.search).toBe('?category=rentals&q=honda'))
+    back()
+    await waitFor(() => expect(new URLSearchParams(window.location.search).get('homes')).toBe('1'))
+  })
+
   it('a sort change stays in place — no entry (Baymard: sort is not a page)', async () => {
     freshTop('/?category=rentals')
     mount(client())

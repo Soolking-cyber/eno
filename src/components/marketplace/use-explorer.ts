@@ -102,6 +102,8 @@ export function useSearchHistory(activeProvince: Geo | null, activeWard: Geo | n
 export type SaveSearchFilters = {
   activeCategory: string
   activeSubcategory: string
+  /** Rentals, homes only (src/lib/rental-homes.ts). */
+  homesOnly?: boolean
   activeBrand: string
   activeModel: string
   listingType: string
@@ -118,6 +120,7 @@ export function saveSearchParams(f: SaveSearchFilters) {
   return {
     category: f.activeCategory !== 'all' ? f.activeCategory : undefined,
     subcategory: f.activeSubcategory !== 'all' ? f.activeSubcategory : undefined,
+    homesOnly: f.homesOnly || undefined,
     brand: f.activeBrand !== 'all' ? f.activeBrand : undefined,
     model: f.activeBrand !== 'all' && f.activeModel !== 'all' ? f.activeModel : undefined,
     listingType: f.listingType !== 'all' ? f.listingType : undefined,

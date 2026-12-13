@@ -47,6 +47,10 @@ export type SeoLandingTarget = {
   condition?: string
   brandSlug?: string
   models?: string[]
+  /** The model starts with `is` and not with `not` (a row with no model is left out): Galaxy phones, not Galaxy Tabs. */
+  modelPrefix?: { is: string; not?: string }
+  /** A word the title must carry, any case. */
+  titleHas?: string
   attributes?: Record<string, string>
 }
 
@@ -65,6 +69,12 @@ export function seoLandingWhere(content: SeoLandingTarget) {
     })
     if (content.brandSlug === 'apple') narrowings.push({ model: { startsWith: 'iPhone', mode: 'insensitive' } })
   }
+
+  if (content.modelPrefix) {
+    narrowings.push({ model: { startsWith: content.modelPrefix.is } })
+    if (content.modelPrefix.not) narrowings.push({ NOT: { model: { startsWith: content.modelPrefix.not } } })
+  }
+  if (content.titleHas) narrowings.push({ title: { contains: content.titleHas, mode: 'insensitive' } })
 
   if (content.attributes) {
     // One `contains` per attribute rather than one over the whole object: key order inside the

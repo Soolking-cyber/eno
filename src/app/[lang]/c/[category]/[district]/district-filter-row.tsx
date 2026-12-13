@@ -19,7 +19,7 @@ import { CategoryFiltersLink } from '../category-filters-link'
  *
  * ⚠️ EVERY LINK CARRIES THE PAGE'S SCOPE: the category, the district, and `homes=1` while the grid lists
  * homes only — and goes to the `/vi` twin on a Vietnamese page (localizedHref, A1-LANG). The explorer
- * honours the district; `homes` it ignores until B1 gives it that axis (category-filters-link.tsx).
+ * reads both (category-filters-link.tsx).
  * ⚠️ THE BEDROOM CHIPS ARE APARTMENTS, AND SAY SO. The explorer applies `attr_bedrooms` only with a
  * subcategory that has the facet (explorer-url.ts parseFilterParams: without one the chip filtered
  * nothing), so they open `apartment-rental` — the bulk of the homes — under an "Apartments:" label rather

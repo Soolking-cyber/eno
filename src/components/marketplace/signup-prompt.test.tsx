@@ -30,6 +30,13 @@ vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname }))
 const host = vi.hoisted(() => ({ teacher: false }))
 vi.mock('@/lib/teachers/host', () => ({ onTeacherHost: () => host.teacher }))
 
+// The timed ask is off (owner, 2026-12-14); its schedule is tested switched on, and the switch itself at the end.
+const timed = vi.hoisted(() => ({ on: true }))
+vi.mock('@/lib/signup-prompt', async (importOriginal) => {
+  const m = await importOriginal<typeof import('@/lib/signup-prompt')>()
+  return Object.defineProperty({ ...m }, 'TIMED_ASK_ON', { get: () => timed.on, enumerable: true })
+})
+
 import { SignupPrompt } from './signup-prompt'
 
 const T0 = new Date('2026-10-01T09:00:00Z').getTime()
@@ -649,5 +656,22 @@ describe('SignupPrompt — the anonymous daily totals (owner: "how many pressed 
     mount()
     await advance(1_000)
     expect(await counts()).toEqual(['shown', 'email_click'])
+  })
+})
+
+describe('SignupPrompt — the timed ask is off (owner, 2026-12-14)', () => {
+  afterEach(() => { timed.on = true })
+
+  it('⛔ ships off', async () => {
+    const real = await vi.importActual<typeof import('@/lib/signup-prompt')>('@/lib/signup-prompt')
+    expect(real.TIMED_ASK_ON).toBe(false)
+  })
+
+  it('off: ten minutes of browsing open nothing and count nothing', async () => {
+    timed.on = false
+    mount()
+    await advance(600_000)
+    expect(auth.openSignIn).not.toHaveBeenCalled()
+    expect(await counts()).toEqual([])
   })
 })

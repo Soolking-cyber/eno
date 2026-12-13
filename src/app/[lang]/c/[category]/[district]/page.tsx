@@ -423,7 +423,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
   // The explorer scoped to this page — the API resolves a slugified district name the same way this page
   // does (src/lib/district-slug.ts), so leaving here keeps the district — in the page's language (`/vi`
   // twin, A1-LANG). It also carries `homes=1` while the grid lists homes only (D1), which the explorer
-  // ignores until B1 gives it a homes axis (only /api/listings reads it today).
+  // reads too (explorer-url.ts `homesOnly`), so its filters and map open the same homes.
   const homesQuery: Record<string, string> = homes ? { [HOMES_ONLY_PARAM.key]: HOMES_ONLY_PARAM.value } : {}
   // ⚠️ A CITY PAGE'S EXPLORER LINKS CARRY THE PROVINCE, NEVER `district=<city slug>` (which matches nothing): the vn-units code,
   // the explorer's own URL value (explorer-url.ts), which it sends to the feed as the name this page's scope reads.

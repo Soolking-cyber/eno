@@ -42,6 +42,7 @@ import { makeImageHost } from '../src/lib/host-product-image'
 import { brandSlugify, normalizeBrand } from '../src/lib/brand-normalize'
 import { categoryFor, subcategoryFor, brandFor, FEED_BRANDS, refreshPlacement } from '../src/lib/feed-taxonomy'
 import { modelFor } from '../src/lib/feed-model'
+import { titleModel } from '../src/lib/title-model'
 import { buildSearchText } from '../src/lib/fold'
 // ⚠️ ONE COPY, SHARED WITH THE NIGHTLY REFRESH. This link repair used to live here; the cron job
 // needs exactly the same rule, and two copies of "which aff_link shapes do we trust" is how one
@@ -475,8 +476,10 @@ async function main() {
           // undid every correction the Gemini pass or `backfill-brands --recheck` made — and "fill when missing" refilled a
           // brand those passes had deliberately cleared (an iPhone case is not Apple's). The refresh keeps the stored values;
           // the title rules name a brand/model only for a product seen for the first time (reviewers, three rounds).
-          const effBrand = existing ? existing.brandSlug : brandFor(name)
-          const effModel = existing ? existing.model : modelFor(name)
+          // A phone, laptop or watch line the two rules above do not know (title-model.ts, 2026-12-14): a first sight too, never a refresh.
+          const named = existing ? null : titleModel(name, placed.subcategorySlug)
+          const effBrand = existing ? existing.brandSlug : brandFor(name) ?? named?.brandSlug ?? null
+          const effModel = existing ? existing.model : modelFor(name) ?? (named && (!effBrand || effBrand === named.brandSlug) ? named.model : null)
           // A crawl row keeps its line breaks (crawlDescription): one fact per line, never "KHÔNG" + "Bảo hành 6 tháng" run together.
           // (Crawl campaigns are used-only = CREATE-ONLY — an existing row returned as alreadyHeld above — so this never rewrites a
           // stored row; the rows imported before it were repaired from the staged crawls, 2026-11-15.)

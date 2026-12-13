@@ -4,6 +4,7 @@ import { CATEGORY_BY_SLUG, LISTING_TYPE_LABEL, facetParamName, rangeFacetsFor, t
 import { TEACHERS_CATEGORY_SLUG } from './teachers/constants'
 import { canonicalFacetValue, isMultiFacetKey } from './multi-facet'
 import { VIDEO_FACET_KEY } from './video-filter'
+import { HOMES_ONLY_PARAM, homesOnlyView } from './rental-homes'
 import { groupVnd, moneyLocale } from './vnd'
 
 // The serialized shape of a saved search — the subset of explorer filters we
@@ -11,6 +12,8 @@ import { groupVnd, moneyLocale } from './vnd'
 export type SavedSearchParams = {
   category?: string
   subcategory?: string
+  /** Rentals, homes only (rental-homes.ts): without it an alert saved on homes would count cars and offices. */
+  homesOnly?: true
   brand?: string // canonical brand slug
   model?: string // exact model display string
   listingType?: string
@@ -50,6 +53,7 @@ export function normalizeParams(input: unknown): SavedSearchParams {
   return {
     category: str(o.category),
     subcategory: str(o.subcategory),
+    ...(o.homesOnly === true && homesOnlyView(str(o.category), str(o.subcategory), HOMES_ONLY_PARAM.value) ? { homesOnly: true as const } : {}),
     brand: str(o.brand),
     model: str(o.model),
     listingType: str(o.listingType),
@@ -94,6 +98,7 @@ export function toUrlParams(p: SavedSearchParams): string {
   const sp = new URLSearchParams()
   if (p.category) sp.set('category', p.category)
   if (p.subcategory) sp.set('subcategory', p.subcategory)
+  if (p.homesOnly) sp.set(HOMES_ONLY_PARAM.key, HOMES_ONLY_PARAM.value)
   if (p.brand) sp.set('brand', p.brand)
   if (p.model) sp.set('model', p.model)
   if (p.listingType) sp.set('type', p.listingType)
@@ -120,6 +125,7 @@ export function paramsFromUrl(url: string): SavedSearchParams {
   }
   return normalizeParams({
     category: sp.get('category'), subcategory: sp.get('subcategory'), brand: sp.get('brand'), model: sp.get('model'),
+    homesOnly: sp.get(HOMES_ONLY_PARAM.key) === HOMES_ONLY_PARAM.value,
     listingType: sp.get('type'), q: sp.get('q'), district: sp.get('district'), condition: sp.get('condition'),
     priceMin: sp.get('priceMin') ?? undefined, priceMax: sp.get('priceMax') ?? undefined, attrs,
   })
@@ -141,7 +147,7 @@ export function describeParams(p: SavedSearchParams, lang: string = 'en', tr?: (
     parts.push([b, p.model].filter(Boolean).join(' '))
   } else if (p.category) {
     const c = CATEGORY_BY_SLUG[p.category]
-    if (c) parts.push(pick(c.name, c.nameVi || c.name))
+    if (c) parts.push(p.homesOnly ? pick('Homes', 'Nhà ở') : pick(c.name, c.nameVi || c.name))
   }
   if (p.listingType) {
     const l = LISTING_TYPE_LABEL[p.listingType as ListingType]

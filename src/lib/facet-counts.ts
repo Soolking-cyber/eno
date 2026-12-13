@@ -3,7 +3,8 @@ import { db } from '@/lib/db'
 import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
 import { DeskResolutionError, scopedListingWhere } from '@/lib/edition-scope'
 import { CATEGORY_BY_SLUG, LISTING_TYPES, categoryHasBrand, facetsFor, rangeFacetsFor, typesFor, type FacetDef } from '@/lib/taxonomy'
-import { attrFiltersFrom, attrMatcher, viewScope } from '@/lib/attr-match'
+import { attrFiltersFrom, attrMatcher, RENTAL_PERIOD_FACET_KEY, viewScope } from '@/lib/attr-match'
+import { HOMES_ONLY_PARAM } from '@/lib/rental-homes'
 import { POSTED_FACET_KEY, postedCutoff, postedNow } from '@/lib/posted-filter'
 import { VIDEO_FACET_KEY, VIDEO_FACET_ON, videoFilterOn } from '@/lib/video-filter'
 import { MULTI_SEP, multiFacetValues } from '@/lib/multi-facet'
@@ -368,6 +369,7 @@ export function releasedParams(
     case 'category':
       p.delete('category')
       p.delete('subcategory')
+      p.delete(HOMES_ONLY_PARAM.key)
       p.delete('brand')
       p.delete('model')
       // ⛔ THE PRICE RANGE GOES TOO, BECAUSE THE TAP CLEARS IT. `handleCategorySelect` in
@@ -386,6 +388,7 @@ export function releasedParams(
       break
     case 'subcategory':
       p.delete('subcategory')
+      p.delete(HOMES_ONLY_PARAM.key) // homes-only is a kind choice: picking another kind, or All, leaves it
       break
     case 'brand':
     case 'model':
@@ -890,7 +893,8 @@ export async function computeFacetCounts(opts: FacetCountOptions): Promise<Facet
        */
       attrBase && view
         ? db.listing.groupBy({
-            by: ['attributes', 'facetTokens'],
+            // The type and the price unit join the key only where a rental period is counted: they answer it too (attr-match.ts RENTAL_UNITS).
+            by: (view.facets.some((x) => x.key === RENTAL_PERIOD_FACET_KEY) ? ['attributes', 'facetTokens', 'listingType', 'priceUnit'] : ['attributes', 'facetTokens']) as ['attributes', 'facetTokens'],
             where: attrBase,
             // + the non-null `video` count where the view offers "Has video" (src/lib/video-filter.ts): that chip's number,
             // and the weight of every other chip while the filter is on — no query of its own (see the attr rail below).
@@ -1007,10 +1011,11 @@ export async function computeFacetCounts(opts: FacetCountOptions): Promise<Facet
     }
 
     if (attrRes && view) {
-      type Bucket = { attributes: string | null; facetTokens: string | null; n: number; cols: Record<string, number> }
+      type Bucket = { attributes: string | null; facetTokens: string | null; listingType?: string | null; priceUnit?: string | null; n: number; cols: Record<string, number> }
       const buckets: Bucket[] = attrRes.map((g) => {
         const c = g._count as unknown as Record<string, number>
-        return { attributes: g.attributes, facetTokens: g.facetTokens, n: c._all ?? 0, cols: c }
+        const { listingType, priceUnit } = g as { listingType?: string | null; priceUnit?: string | null }
+        return { attributes: g.attributes, facetTokens: g.facetTokens, listingType, priceUnit, n: c._all ?? 0, cols: c }
       })
       const actives = activeAttrs.map((a) => ({ key: a.key, test: attrMatcher(a.key, a.value) }))
       // Does a bucket pass every active attribute filter — except `skipKey`'s own, for that facet's rail?

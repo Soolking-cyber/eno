@@ -64,6 +64,7 @@ import { clearPlaceForTypedDistrict, queryAfterAreaPick } from './explorer-place
 import { warmListing } from '@/lib/warm-listing'
 import { isFocusVisible } from '@/lib/focus-visible'
 import { applyFilterParams, CAT_ROW_ATTR, FOLD_ATTR, isSeededFeed, LANES_OFF_ATTR, readExplorerUrl, recentSearchTerms, RECENTS_ATTR, type ExplorerSort, type ExplorerView, type FilterHrefParam } from '@/lib/explorer-url'
+import { HOMES_ONLY_PARAM, homesOnlyView } from '@/lib/rental-homes'
 import { publicPathname } from '@/lib/lang-variant'
 import { localizedHref } from '@/lib/lang-pinned'
 import { handBackAfterLeaving, holdScrollRestoration, pinnedChromeBottom, releaseScrollRestoration, runRestore } from './feed-restore'
@@ -880,6 +881,16 @@ export function ListingsExplorer({
   const [customFilters, setCustomFilters] = useState<Record<string, string>>(urlInit?.customFilters ?? {})
   const [activeSubcategory, setActiveSubcategory] = useState(urlInit?.subcategory ?? 'all')
   /**
+   * HOMES ONLY (`?homes=1`, src/lib/rental-homes.ts) — the scope a /c/rentals page's Filters and Map links carry: apartments,
+   * houses and rooms, never a motorbike between two flats. A KIND CHOICE ON RENTALS, so it lives where the subcategory does:
+   * the ladder names it ("Homes"), and picking a kind, "All" (`pickSubcategory`) or another category leaves it. Dropped from
+   * state during render the moment the view cannot hold it, so "Apartment" then "All" is every rental, not the old scope.
+   */
+  const [homesOnlyState, setHomesOnly] = useState(urlInit?.homesOnly ?? false)
+  const homesOnly = homesOnlyState && homesOnlyView(activeCategory, activeSubcategory, HOMES_ONLY_PARAM.value)
+  if (homesOnlyState && !homesOnly) setHomesOnly(false)
+  const pickSubcategory = useCallback((slug: string) => { setHomesOnly(false); setActiveSubcategory(slug) }, [])
+  /**
    * ⛔ A FILTER THE NEW VIEW DOES NOT OFFER IS DROPPED FROM STATE, NOT KEPT AS A CHIP THAT FILTERS
    * NOTHING. Measured on production 2026-09-25: Rentals › Apartment › 2 BR, then tap Office — the
    * request dropped `attr_bedrooms` (applyFilterParams: offices have no bedroom facet) and returned
@@ -1648,7 +1659,7 @@ export function ListingsExplorer({
   const [urlApplied, setUrlApplied] = useState(urlInit !== null)
   if (storeRowHold && (!showDiscovery || urlApplied)) setStoreRowHold(false)
   const ladderSig = JSON.stringify([
-    activeCategory, activeSubcategory, activeBrand, activeModel, activeLine, activeDistrict, activeProvince?.code ?? null,
+    activeCategory, activeSubcategory, homesOnly, activeBrand, activeModel, activeLine, activeDistrict, activeProvince?.code ?? null,
     activeWard?.code ?? null, nearby ? 1 : 0, conditionFilter, goodPriceOnly, listingType, query, priceRange, customFilters, viewMode,
   ])
   const [urlLadderSig, setUrlLadderSig] = useState<string | null>(null)
@@ -1776,6 +1787,7 @@ export function ListingsExplorer({
     setListingType('all')
     setConditionFilter('all')
     setGoodPriceOnly(false)
+    setHomesOnly(false)
     setLooseMatch(false)
     setSort('newest')
     setCustomFilters({})
@@ -1988,6 +2000,7 @@ export function ListingsExplorer({
     setLooseMatch(false)
     setActiveCategory(d.category || 'all')
     setActiveSubcategory('all')
+    setHomesOnly(false)
     setActiveBrand(d.brand)
     setActiveModel(d.model || 'all')
     setCustomFilters({})
@@ -2009,6 +2022,7 @@ export function ListingsExplorer({
     setActiveBrand('all'); setActiveLine('')
     setActiveModel('all')
     setActiveSubcategory('all')
+    setHomesOnly(false) // the kind of rental, like the subcategory: "honda vision" typed over homes is a motorbike
     // ⛔ A district typed into the box replaces the district, ward, radius (and non-HCMC province)
     // already picked — otherwise an explicit pick silently wins over the words (explorer-place.ts).
     clearPlaceForTypedDistrict(trimmed, { setDistrict: setActiveDistrict, setWard: setActiveWard, setNearby, setProvince: setActiveProvince })
@@ -2035,6 +2049,7 @@ export function ListingsExplorer({
     if (r.category) {
       setActiveCategory(r.category)
       setActiveSubcategory('all')
+      setHomesOnly(false)
       setActiveBrand('all'); setActiveLine('')
       setActiveModel('all')
       setCustomFilters({})
@@ -2243,6 +2258,7 @@ export function ListingsExplorer({
     setActiveCategory(u.category)
     setActiveDistrict(u.district)
     setActiveSubcategory(u.subcategory)
+    setHomesOnly(u.homesOnly)
     setActiveBrand(u.brand)
     setActiveModel(u.model)
     setActiveLine(u.line)
@@ -2518,6 +2534,8 @@ export function ListingsExplorer({
     } else {
       params.delete('subcategory')
     }
+    if (homesOnly) params.set(HOMES_ONLY_PARAM.key, HOMES_ONLY_PARAM.value)
+    else params.delete(HOMES_ONLY_PARAM.key)
 
     if (activeBrand !== 'all') params.set('brand', activeBrand)
     else params.delete('brand')
@@ -2602,7 +2620,7 @@ export function ListingsExplorer({
       ? [prettyBrand(activeBrand), activeModel !== 'all' ? activeModel : null].filter(Boolean).join(' ')
       : ''
     window.dispatchEvent(new CustomEvent('eno:query', { detail: { query: query.trim() || brandLabel } }))
-  }, [activeCategory, query, activeDistrict, activeSubcategory, activeBrand, activeModel, activeLine, customFilters, listingType, conditionFilter, goodPriceOnly, priceRange, sort, looseMatch, viewMode, gridAsked, phone, activeProvince, activeWard, nearby, urlApplied, urlNudge])
+  }, [activeCategory, query, activeDistrict, activeSubcategory, homesOnly, activeBrand, activeModel, activeLine, customFilters, listingType, conditionFilter, goodPriceOnly, priceRange, sort, looseMatch, viewMode, gridAsked, phone, activeProvince, activeWard, nearby, urlApplied, urlNudge])
 
   // Debounce search query input to avoid making API requests on every keystroke
   useEffect(() => {
@@ -2628,7 +2646,7 @@ export function ListingsExplorer({
   // feed's depth.
   const filterSig = JSON.stringify([
     activeCategory, debouncedQuery, activeDistrict, conditionFilter, goodPriceOnly, listingType, verifiedOnly,
-    sort, activeSubcategory, activeBrand, activeModel, activeLine, customFilters, priceRange, nearby,
+    sort, activeSubcategory, homesOnly, activeBrand, activeModel, activeLine, customFilters, priceRange, nearby,
     activeProvince?.code ?? null, activeWard?.code ?? null, selectedBuilding, looseMatch, answerLang(lang), sellerId ?? null, spellOn,
   ])
   /**
@@ -2682,6 +2700,7 @@ export function ListingsExplorer({
      * explicitly chosen must AND with the rest.
      */
     if (activeSubcategory !== 'all') params.set('subcategory', activeSubcategory)
+    if (homesOnly) params.set(HOMES_ONLY_PARAM.key, HOMES_ONLY_PARAM.value)
     if (activeBrand !== 'all') {
       params.set('brand', activeBrand)
       if (activeLine) params.set('line', activeLine)
@@ -2736,7 +2755,7 @@ export function ListingsExplorer({
     return params.toString()
     // ⚠️ `scopedParams` IS A DEPENDENCY, not decoration: it carries the shop. Omitting it would
     // memoise the marketplace's params on a storefront's first render and never widen them again.
-  }, [scopedParams, activeBrand, activeModel, activeLine, activeCategory, activeSubcategory, nearby, activeDistrict, activeProvince, activeWard, conditionFilter, goodPriceOnly, listingType, debouncedQuery, looseMatch, sort, verifiedOnly, priceRange, customFilters, lang])
+  }, [scopedParams, activeBrand, activeModel, activeLine, activeCategory, activeSubcategory, homesOnly, nearby, activeDistrict, activeProvince, activeWard, conditionFilter, goodPriceOnly, listingType, debouncedQuery, looseMatch, sort, verifiedOnly, priceRange, customFilters, lang])
 
   /**
    * ⛔ ONE KEY BUILDER FOR EVERY PAGE OF THE FEED — the live query below AND `prefetchNextPage` read it.
@@ -2756,6 +2775,7 @@ export function ListingsExplorer({
       seller: sellerId ?? null,
       category: activeCategory,
       subcategory: activeSubcategory,
+      homes: homesOnly,
       brand: activeBrand,
       model: activeModel,
       /**
@@ -2808,7 +2828,7 @@ export function ListingsExplorer({
       xs: hiddenShops,
     }
   ), [
-    sellerId, activeCategory, activeSubcategory, activeBrand, activeModel, activeLine, activeDistrict,
+    sellerId, activeCategory, activeSubcategory, homesOnly, activeBrand, activeModel, activeLine, activeDistrict,
     activeProvince?.code, activeWard?.code, nearby, conditionFilter, goodPriceOnly, listingType, debouncedQuery,
     spellOn, looseMatch, sort, verifiedOnly, priceRange, selectedBuilding, customFilters, lang, hiddenShops,
   ])
@@ -3454,13 +3474,13 @@ export function ListingsExplorer({
   // to key the back-nav snapshot so it only restores onto the exact same feed.
   const feedSig = useMemo(
     () => JSON.stringify([
-      activeCategory, activeSubcategory, activeBrand, activeModel, activeLine, activeDistrict,
+      activeCategory, activeSubcategory, homesOnly, activeBrand, activeModel, activeLine, activeDistrict,
       activeProvince?.code ?? null, activeWard?.code ?? null, nearby ? 1 : 0,
       conditionFilter, goodPriceOnly, listingType, debouncedQuery, sort, verifiedOnly, priceRange, customFilters,
     ]),
     // ⚠️ `activeLine` WAS MISSING HERE while it sat in the array above, so a line-only change kept
     // the previous feed's signature on the back-nav snapshot.
-    [activeCategory, activeSubcategory, activeBrand, activeModel, activeLine, activeDistrict, activeProvince?.code, activeWard?.code, nearby, conditionFilter, goodPriceOnly, listingType, debouncedQuery, sort, verifiedOnly, priceRange, customFilters],
+    [activeCategory, activeSubcategory, homesOnly, activeBrand, activeModel, activeLine, activeDistrict, activeProvince?.code, activeWard?.code, nearby, conditionFilter, goodPriceOnly, listingType, debouncedQuery, sort, verifiedOnly, priceRange, customFilters],
   )
 
   /**
@@ -4382,7 +4402,7 @@ export function ListingsExplorer({
 
   // Save the current filter set → the buyer gets alerted (in-app + push) on new matches. (extracted)
   const saveSearchFilters = {
-    activeCategory, activeSubcategory, activeBrand, activeModel, listingType,
+    activeCategory, activeSubcategory, homesOnly, activeBrand, activeModel, listingType,
     debouncedQuery, activeDistrict, conditionFilter, priceRange, customFilters,
   }
   /**
@@ -4491,9 +4511,10 @@ export function ListingsExplorer({
       const cat = categories.find((c) => c.slug === activeCategory)
       crumbs.push({
         label: cat ? tr(cat.name, cat.nameVi || cat.name) : activeCategory,
-        onSelect: () => { commitView(); setActiveSubcategory('all'); setActiveBrand('all'); setActiveLine(''); setActiveModel('all') },
+        onSelect: () => { commitView(); pickSubcategory('all'); setActiveBrand('all'); setActiveLine(''); setActiveModel('all') },
       })
     }
+    if (homesOnly) crumbs.push({ label: tr('Homes', 'Nhà ở') })
     if (activeSubcategory !== 'all') {
       const sub = activeSubDef
       crumbs.push({
@@ -4511,7 +4532,7 @@ export function ListingsExplorer({
   // `tr` AND `trVersion`, not just `lang`: the crumbs are translated, and a translation that lands after the
   // first render changes `tr` (the warmed batch re-renders the provider) or only the store version (a lazy,
   // per-string arrival) — never `lang`.
-  }, [activeCategory, activeSubcategory, activeSubDef, activeBrand, activeModel, categories, lang, tr, trVersion])
+  }, [activeCategory, activeSubcategory, homesOnly, pickSubcategory, activeSubDef, activeBrand, activeModel, categories, lang, tr, trVersion])
 
   /** The words the grid answers: the server's corrected spelling when it corrected them, else the typed ones. */
   const resultsTerm = correctedQuery ?? debouncedQuery.trim()
@@ -4781,6 +4802,8 @@ export function ListingsExplorer({
         if (d) { const label = lang === 'vi' ? d.name : d.nameEn; chips.push({ label, onClear: () => setQuery(c.clearTo), pill: label === areaPillLabel }) }
       }
     }
+    // Named by the ladder already (`ladderCrumbs`), so it is never drawn twice — here for Clear all and the empty state.
+    if (homesOnly) chips.push({ label: tr('Homes', 'Nhà ở'), onClear: () => setHomesOnly(false) })
     if (activeSubcategory !== 'all') {
       const sub = activeSubDef
       chips.push({ label: sub ? tr(sub.name, sub.nameVi || sub.name) : activeSubcategory, onClear: () => setActiveSubcategory('all') })
@@ -4869,7 +4892,7 @@ export function ListingsExplorer({
     // than none, since it hides the next omission too.
     // `serverInferredDistrict` too: the district chip is the server's answer and arrives after the words.
     // `activeCategory` + `tr`: the custom-filter chips are named from the category's facets (E-ACTIVE).
-    [debouncedQuery, serverInferredDistrict, activeCategory, activeSubcategory, activeBrand, activeModel, activeLine, activeDistrict, activeProvince, activeWard, conditionFilter, goodPriceOnly, listingType, priceRange, customFilters, verifiedOnly, nearby, lang, tr],
+    [debouncedQuery, serverInferredDistrict, activeCategory, activeSubcategory, homesOnly, activeBrand, activeModel, activeLine, activeDistrict, activeProvince, activeWard, conditionFilter, goodPriceOnly, listingType, priceRange, customFilters, verifiedOnly, nearby, lang, tr],
   )
   /**
    * ⛔ REMOVING A FILTER IS A STEP TOO (UX3 NAV-1, review): a search or a tile pushed an entry, and taking the
@@ -5271,7 +5294,7 @@ export function ListingsExplorer({
                exactly the case the owner reported unfixed. */
             countsPending={queryFetching}
             onCategory={handleTileSelect}
-            onSubcategory={setActiveSubcategory}
+            onSubcategory={pickSubcategory}
             /**
              * ⛔ NEITHER SHORTCUT GROUP BELONGS ON A SHOP'S STOREFRONT. Owner, 2026-08-30, with a
              * screenshot of `gmbr.eno.vn` — one listing, five chips: *"3 seperate categories still
@@ -5642,7 +5665,7 @@ export function ListingsExplorer({
                 activeCategory={activeCategory}
                 activeSubcategory={activeSubcategory}
                 onCategory={handleTileSelect}
-                onSubcategory={setActiveSubcategory}
+                onSubcategory={pickSubcategory}
                 intents={sellerId ? undefined : INTENT_SHORTCUTS}
                 activeType={listingType}
                 onIntent={handleIntent}

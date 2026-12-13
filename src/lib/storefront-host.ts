@@ -213,6 +213,21 @@ export function storefrontHandleFromHost(host: string | null | undefined, appHos
 }
 
 /**
+ * A SUBDOMAIN OF OURS THAT IS NO SITE OF ITS OWN (2026-12-14): an infrastructure label (`cdn`, `app`, `static`, `dev` …), a
+ * reserved handle (`help`, `support`, `m`) or a nested label. The wildcard DNS sends them all here, "not a shop" meant "the
+ * ordinary site", and Google indexed pages of `cdn.eno.vn` beside eno.vn's (6 clicks in 90 days went to the copy).
+ * ⚠️ Not `www`, whose redirect is the edge's. The names that ARE something (teacher, ucp, schools, classroom, docs, api) are
+ * answered by their own branches first; the proxy asks this after them.
+ */
+export function strayHost(host: string | null | undefined, appHost: string): boolean {
+  if (!host || !appHost) return false
+  const h = stripPort(host).toLowerCase().replace(/\.$/, '')
+  const base = stripPort(appHost).toLowerCase()
+  if (!base || !h.endsWith('.' + base) || h === 'www.' + base) return false
+  return storefrontHandleFromHost(h, appHost) === null && underscoreHost(h, appHost) === null
+}
+
+/**
  * ⛔ A HANDLE IS NOT A HOSTNAME, AND THIS PROJECT'S GRAMMAR IS INVERTED FROM DNS'S. `HANDLE_RE` is
  * `^[a-z][a-z0-9_]{2,29}$` — it ALLOWS underscore and REJECTS hyphen. RFC 1123 does the opposite:
  * hyphen is legal in a hostname label, underscore is not, and CA/Browser Forum rules bar `_` from

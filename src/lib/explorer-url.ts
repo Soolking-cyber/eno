@@ -2,6 +2,7 @@ import { migrateLegacyCategoryParams, rangeFacetsFor, facetsFor, facetParamName 
 import { canonicalFacetValue } from '@/lib/multi-facet'
 import { queryForExplicitDistrict } from '@/components/marketplace/explorer-place'
 import { RECENT_SEARCHES_KEY } from '@/lib/reco-signals'
+import { HOMES_ONLY_PARAM, homesOnlyView } from '@/lib/rental-homes'
 
 /**
  * WHAT THE EXPLORER'S URL SAYS, READ IN ONE PURE PASS — the single reader behind both of the
@@ -42,6 +43,8 @@ export type ExplorerUrlState = {
   listingType: string
   condition: string
   goodPrice: boolean
+  /** `?homes=1` on rentals with no kind picked: apartments, houses and rooms only (src/lib/rental-homes.ts). */
+  homesOnly: boolean
   sort: ExplorerSort
   priceRange: string
   customFilters: Record<string, string>
@@ -150,6 +153,7 @@ export function readExplorerUrl(search: string | URLSearchParams): ExplorerUrlSt
     condition: params.get('condition') || 'all',
     // Only the literal 'good' — the same allowlist the server applies.
     goodPrice: params.get('deal') === 'good',
+    homesOnly: homesOnlyView(category, subcategory, params.get(HOMES_ONLY_PARAM.key)),
     // Unknown/absent → the default relevance blend ('newest' — legacy param name).
     sort: SORTS.includes(sortParam as ExplorerSort) ? (sortParam as ExplorerSort) : 'newest',
     priceRange: pmin || pmax ? `${pmin || ''}-${pmax || ''}` : 'all',

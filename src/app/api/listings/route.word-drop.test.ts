@@ -12,12 +12,15 @@ const h = vi.hoisted(() => ({
   correct: vi.fn(async (_q: string): Promise<string | null> => null),
   alone: {} as Record<string, number>,
   asked: [] as string[],
+  rows: {} as Record<string, { id: string; title: string }[]>,
 }))
 
 vi.mock('@/lib/db', () => ({
   db: {
     listing: {
-      findMany: vi.fn(async () => []),
+      // Only the first page in the default order holds `h.rows`; a later page, or a price order, begins with another phone.
+      findMany: vi.fn(async ({ where }: { where: { q: string; from: number; order: string } }) =>
+        (where.from > 0 || where.order !== 'newest' ? [{ id: 'z', title: 'Samsung Galaxy S25' }] : h.rows[where.q] ?? [])),
       groupBy: vi.fn(async ({ where }: { where: { q?: string } }) =>
         (h.prices[where.q ?? ''] ?? []).map((price) => ({ price, _count: { _all: 1 } }))),
     },
@@ -25,7 +28,7 @@ vi.mock('@/lib/db', () => ({
 }))
 vi.mock('./feed-query', () => {
   const filters = async (sp: URLSearchParams) => ({
-    histogram: sp.get('histogram') === '1', where: { q: sp.get('q') ?? '' }, andFilters: [], pgTextFilter: null,
+    histogram: sp.get('histogram') === '1', where: { q: sp.get('q') ?? '', from: Number(sp.get('offset') ?? 0), order: sp.get('sort') ?? 'newest' }, andFilters: [], pgTextFilter: null,
     subcategoryFilter: null, offset: 0, limit: 24, sort: 'recent', q: sp.get('q') ?? undefined, inferredDistrict: null,
   })
   return {
@@ -70,6 +73,7 @@ beforeEach(() => {
   h.totals = { clothes: 3, 'clothes for sale': 2, 'skin lounge': 0, skin: 17 }
   h.alone = { clothes: 3, 'clothes for sale': 2, skin: 17, sora: 1, lounge: 4 }
   h.asked = []
+  h.rows = {}
   h.prices = {}
   h.correct.mockReset()
   h.correct.mockImplementation(async () => null)
@@ -120,6 +124,34 @@ describe('GET /api/listings — a search still at zero is answered for fewer of 
     const body = await get(`q=${encodeURIComponent('sofa binh xyzw thanh')}&spell=1&facets=0`)
     expect(body.correctedQuery).toBeNull()
     expect(body.total).toBe(0)
+  })
+
+  it('a long search that names a device is answered for the device, with no word counted (2026-12-14)', async () => {
+    h.totals['galaxy s26 ultra'] = 30
+    h.rows['galaxy s26 ultra'] = [{ id: 'a', title: 'Samsung Galaxy S26 Ultra - 12GB/512GB Used' }]
+    const q = `q=${encodeURIComponent('galaxy s26 ultra cobalt violet')}&spell=1&facets=0`
+    const body = await get(q)
+    expect(body.total).toBe(30)
+    expect(body.correctedQuery).toBe('galaxy s26 ultra')
+    expect(h.asked).toEqual([])
+    // A load-more repeats page 1's decision, though its own rows begin with something else.
+    expect((await get(`${q}&offset=12&limit=12`)).correctedQuery).toBe('galaxy s26 ultra')
+    // …and so does a page sorted by price, or of another size.
+    expect((await get(`${q}&limit=1`)).correctedQuery).toBe('galaxy s26 ultra')
+    expect((await get(`${q}&sort=price-low`)).correctedQuery).toBe('galaxy s26 ultra')
+  })
+
+  it('…and stays an honest zero when no listing is that device, or the search is for a case that fits it', async () => {
+    expect(await get(`q=${encodeURIComponent('galaxy s26 ultra cobalt violet')}&spell=1&facets=0`)).toMatchObject({ total: 0, correctedQuery: null })
+    h.totals['galaxy s26 ultra'] = 10
+    h.rows['galaxy s26 ultra'] = [{ id: 'b', title: 'Redmi Note 15 with a 13MP camera' }]
+    expect(await get(`q=${encodeURIComponent('galaxy s26 ultra cobalt violet')}&spell=1&facets=0`)).toMatchObject({ total: 0, correctedQuery: null })
+    // Short enough for the word drop, which would serve the same phones unchecked.
+    h.totals['redmi note 13'] = 17
+    h.alone = { purple: 9 }
+    h.rows['redmi note 13'] = [{ id: 'c', title: 'Redmi Note 15 with a 13MP camera' }]
+    expect(await get('q=redmi+note+13+purple&spell=1&facets=0')).toMatchObject({ total: 0, correctedQuery: null })
+    expect((await get(`q=${encodeURIComponent('ốp lưng galaxy s26 ultra trong suốt')}&spell=1&facets=0`)).correctedQuery).toBeNull()
   })
 
   it('a failed count keeps the zero rather than a 500', async () => {

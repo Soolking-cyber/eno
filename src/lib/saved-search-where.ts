@@ -8,6 +8,7 @@ import { toUrlParams, type SavedSearchParams } from './saved-search'
 import { attrFiltersFrom, attrWhere, rangeWhereFrom } from './attr-match'
 import { POSTED_FACET_KEY, postedOffered } from './posted-filter'
 import { VIDEO_FACET_KEY, videoOffered } from './video-filter'
+import { HOME_RENTAL_SUBCATS } from './rental-homes'
 
 // Build the Prisma where for a saved search — IDENTICAL semantics to the public
 // feed (/api/listings) so "matches" line up with what the buyer would see.
@@ -58,6 +59,7 @@ async function whereFor(p: SavedSearchParams, phrase: DistrictInference | null, 
   const and: Prisma.ListingWhereInput[] = [{ verified: true }, { status: 'active' }]
   if (p.category) and.push({ category: { slug: p.category } })
   if (p.subcategory) and.push({ subcategorySlug: p.subcategory })
+  else if (p.homesOnly) and.push({ subcategorySlug: { in: [...HOME_RENTAL_SUBCATS] } })
   if (p.brand) and.push({ brandSlug: p.brand })
   if (p.model) and.push({ model: p.model })
   if (p.listingType) and.push({ listingType: p.listingType })
