@@ -14,6 +14,7 @@ import { storefrontSubdomainLabel } from '@/lib/storefront-host'
 // (owner, 2026-08-17, screenshot). SITE_NAME is inlined at build from NEXT_PUBLIC_ENO_EDITION,
 // so each artifact carries its own name and there is nothing to keep in sync.
 import { SITE_NAME } from '@/lib/edition'
+import { StoreBadge } from './store-badge'
 import { useLatestRequest } from '@/hooks/use-latest-request'
 
 // Telegram-style @handle editor — shared by the user handle (Dashboard → Settings)
@@ -216,6 +217,8 @@ export function HandleEditor({ target, initial, shareUrl, label }: { target: 'pr
       )}
       {/* Save failed — a verdict on the ATTEMPT (incl. rate limits), so it is announced, not described. */}
       {error && <p role="alert" className="mt-1 text-xs font-semibold text-destructive">{error}</p>}
+      {/* Here, not in its own settings group: this is the one place that knows the shop's link right after a rename. */}
+      {target === 'seller' && shareHref && !dirty && <StoreBadge url={shareHref} />}
     </Field>
   )
 }
