@@ -1,0 +1,8 @@
+[Unit]
+Description=eno · look for failed scheduled jobs every ten minutes
+[Timer]
+OnCalendar=*-*-* *:03/10:00
+AccuracySec=30s
+Persistent=false
+[Install]
+WantedBy=timers.target

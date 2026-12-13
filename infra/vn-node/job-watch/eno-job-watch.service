@@ -1,0 +1,21 @@
+[Unit]
+Description=eno · email support@eno.vn when a scheduled job on this box fails
+# No Requires: docker being down is one of the things it must be able to report.
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# The installed COPY (README): a deploy rewrites the checkout. -I: nothing next to the script can shadow a library module.
+ExecStart=/usr/bin/python3 -I /opt/eno/bin/eno-job-watch.py
+# Memory, not disk, and kept between runs (the script's header says why).
+RuntimeDirectory=eno-job-watch
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+UMask=0077
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectHome=yes
+Nice=10
+MemoryMax=256M
+TimeoutStartSec=300
