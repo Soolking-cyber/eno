@@ -9,6 +9,7 @@ type Row = Record<string, any>
 
 const h = vi.hoisted(() => ({
   crawlCalls: [] as Array<{ campaign: string; campaignId: string }>,
+  shown: [] as (readonly string[])[],
   feedCalls: 0,
   rows: [] as Row[],
   prices: new Map<string, { price: number; affiliateUrl: string | null; name: string; url: string }>(),
@@ -29,8 +30,9 @@ vi.mock('@/lib/affiliate-price-refresh', async (orig) => ({
   fetchFeedPrices: async () => { h.feedCalls++; throw new Error('a crawl campaign is never walked as a datafeed') },
 }))
 vi.mock('@/lib/accesstrade-crawl-feed', () => ({
-  fetchCrawlPrices: async (campaign: string, campaignId: string) => {
+  fetchCrawlPrices: async (campaign: string, campaignId: string, _budget: unknown, held: readonly string[]) => {
     h.crawlCalls.push({ campaign, campaignId })
+    h.shown.push(held)
     return { prices: h.prices, unpriced: new Map(), seenIds: new Set(h.prices.keys()), seen: h.prices.size, complete: h.complete, dropped: 0, newSkus: h.newSkus,
       soldOutSkus: h.soldOutSkus, soldOutDistrusted: h.soldOutDistrusted,
       read: { rows: h.prices.size, unknown: 0, skippedNew: 0, pages: 3, failed: 0, fatal: false } }
@@ -43,7 +45,7 @@ vi.mock('@/lib/db', () => ({
     listing: {
       findMany: async (a: Row) => {
         if (a.where.updatedAt) return []
-        if (a.where.sellerId) return h.rows.map((r) => ({ ...r, purchaseLink: { url: r.staff ?? null } }))
+        if (a.where.sellerId) return h.rows.filter((r) => !a.where.status || r.status === a.where.status).map((r) => ({ ...r, purchaseLink: { url: r.staff ?? null } }))
         return []
       },
       updateMany: async () => ({ count: 0 }),
@@ -65,6 +67,7 @@ beforeEach(() => {
   process.env.ACCESSTRADE_KEY = 'k'
   process.env.ACCESSTRADE_CRAWL_CAMPAIGNS = 'hoanghamobile'
   h.crawlCalls = []
+  h.shown = []
   h.feedCalls = 0
   h.enoRun = true
   h.complete = true
@@ -154,6 +157,19 @@ describe('affiliate-crawl — the crawl campaigns, chat only', () => {
     expect(body.results[0].drained).toBeUndefined()
   })
 
+  it('hands the reader the ids we show as available now — live rows only', async () => {
+    h.rows.push({ id: 'L2', externalId: '70002', price: 1, affiliateUrl: null, status: 'sold', condition: 'used', staff: null })
+    await run()
+    expect(h.shown).toEqual([['70001']])
+  })
+
+  it('names what the shop has in stock that we hold no row for (an import to run), without failing the night', async () => {
+    h.prices.set('70009', { price: 1_000_000, affiliateUrl: null, name: 'iPhone 14', url: 'https://hoanghamobile.com/x' })
+    const { status, body } = await run()
+    expect(status).toBe(200)
+    expect(body.results[0]).toMatchObject({ notHeld: 1, notHeldSample: ['70009'] })
+  })
+
   // Owner 2026-11-23: "check should be on availability like this product is out of stock" (ShopDunk: 165 of 214 sold out).
   const shelf = (n: number) => {
     const url = (i: number) => `https://shopdunk.com/p-${i}`
@@ -170,6 +186,22 @@ describe('affiliate-crawl — the crawl campaigns, chat only', () => {
     expect(body.results[0]).toMatchObject({ soldOutAlarm: true, retireCandidates: 0, mayRetire: true, activeHeld: 23, matchedActive: 23 })
     const retire = h.sql.find((s) => s.includes("SET status = 'sold'"))
     expect(retire).toBeTruthy()
+  })
+  it('a small shelf (ShopDunk has nine rows): one sold out is a green night; EVERY row at once is done and red', async () => {
+    const url = shelf(9)
+    const inStock = (n: number) => new Map(h.rows.slice(0, n).map((r: Row, i: number) => [r.externalId, { price: 1_000_000, affiliateUrl: r.staff, name: 'x', url: url(i) }]))
+    h.prices = inStock(8)
+    h.soldOutSkus = new Set(['7008'])
+    const one = await run()
+    expect(one.status).toBe(200)
+    expect(one.body.results[0]).toMatchObject({ retireCandidates: 0, matchedActive: 8 })
+    expect(h.sql.some((s) => s.includes("SET status = 'sold'"))).toBe(true)
+
+    h.prices = new Map()
+    h.soldOutSkus = new Set(h.rows.map((r: Row) => r.externalId))
+    const all = await run()
+    expect(all.status).toBe(502)
+    expect(all.body.results[0].soldOutAlarm).toBe(true)
   })
   it('a few sold out within the budget: sold, a green night', async () => {
     const url = shelf(30)

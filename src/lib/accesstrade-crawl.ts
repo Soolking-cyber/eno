@@ -8,15 +8,14 @@
  *   - `fatal`: an ENUMERATION broke (index, category or model page failed after retries, a walk hit the
  *     page cap, a pager promised a page that added nothing, the deadline cut the walk). We then do not
  *     know WHAT we did not see, and nothing may be retired on the strength of this read.
- *   - per-page rate: individual PRODUCT pages (ShopDunk) or unit cards (Hoàng Hà) that could not be
+ *   - per-page rate: individual MODEL pages (ShopDunk) or unit cards (Hoàng Hà) that could not be
  *     read go to `unknown`, never to "gone"; more than 2% of them makes the read incomplete.
  * An empty catalogue is never evidence either: zero products across every category is treated as fatal.
  *
  * ⛔ A REDIRECT IS A FAILURE, NOT A PAGE. Requests use `redirect: 'manual'`: following a 302 lands on a
  * shop's "not found" page with HTTP 200, which would parse as a model with no units (Hoàng Hà) and retire
- * them all. MEASURED 2026-11-15: ShopDunk answers a delisted product (/iphone-11) with
- * `302 Location: /page-not-found`. The one exception is named and narrow: a Hoàng Hà model page that
- * redirects to a category (isHoangHaModelGone).
+ * them all. The exceptions are named and narrow: a Hoàng Hà model page that redirects to a category
+ * (isHoangHaModelGone), and a 404 for a ShopDunk model that already left the shelf (readShopDunkUsed).
  *
  * ⚠️ POLITENESS: the truthful partner-fetch UA, one request at a time per read, a `delayMs` gap
  * (DELAY_MS by default) before every request after the first, 2 retries with 2 s / 6 s backoff, and five
@@ -38,6 +37,11 @@ export type CrawlRead = {
    */
   newSkus: Set<string>
   complete: boolean
+  /**
+   * The shelf read matched the shop's own totals, and every sold-out row was confirmed on its model's own page. Such a read is
+   * trusted however few models are in stock (soldOutTrusted, accesstrade-crawl-feed.ts).
+   */
+  shelfProven?: boolean
   log: { pages: number; failed: number; fatal: boolean; reason?: string }
 }
 export type CrawlOpts = {
@@ -45,6 +49,8 @@ export type CrawlOpts = {
   deadline: number
   /** Read gallery photos (Hoàng Hà: one extra request per unit). */
   withPhotos?: boolean
+  /** The ids we show as available now: ShopDunk's read asks the shop about each one that left its shelf (readShopDunkUsed). */
+  held?: readonly string[]
   fetchImpl?: typeof fetch
   delayMs?: number
   sleep?: (ms: number) => Promise<void>
@@ -71,7 +77,7 @@ const MAX_GONE_MODEL_SHARE = 0.1
 /**
  * ⛔ NEW GOODS ARE LEFT OUT. A used-goods listing must not carry a sealed / never-activated device.
  * ⚠️ "Mới 99%", "Like new", "Trôi bảo hành" / "Trôi BH" are USED grades and must NOT match.
- * ⚠️ NFC FIRST: ShopDunk writes titles decomposed ("Tro&#x302;i BH" = o + U+0302), so "nguyên" arrives as
+ * ⚠️ NFC FIRST: a shop may write titles decomposed (ShopDunk's old site: "Tro&#x302;i BH" = o + U+0302), so "nguyên" arrives as
  * "nguye" + combining circumflex + "n" and a composed pattern would never match it.
  */
 // "Mới 99%" / "Like new" / "Máy mới 99%" are used GRADES and stay; these declare new goods (commit gate, codex: + brand new,
@@ -88,7 +94,7 @@ const digits = (s: string): number => {
 }
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-/** An attribute of one opening tag, quoted or not (ShopDunk's minified HTML drops the quotes). */
+/** An attribute of one opening tag, quoted or not (minified HTML drops the quotes). */
 function attr(tag: string, name: string): string | null {
   const m = new RegExp(`\\s${escapeRe(name)}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'>]+?)(?=\\s|/?>))`, 'i').exec(tag)
   return m ? (m[1] ?? m[2] ?? m[3] ?? '') : null
@@ -454,225 +460,231 @@ export async function readHoangHaUsed(opts: CrawlOpts): Promise<CrawlRead> {
 }
 
 // ── ShopDunk ────────────────────────────────────────────────────────────────────────────────────────
+/**
+ * ShopDunk rebuilt its site on 2026-12-04 (Next.js): the used categories, the product pages and the unit lists this read
+ * used until then all answer 404, and so do their product ids. MEASURED 2026-12-13, truthful UA:
+ *   - `/may-cu[?trang=N]` (24 models a page) carries the shelf as data: the shop's own totals (models, units, pages) and
+ *     each model's id, name and unit count. A page past the end answers 200 with its own PageIndex and no items.
+ *   - `/may-cu/<model id>` carries the model: its four condition grades (each `SoldOut` or not) and every unit, with the
+ *     unit's grade, price, stock code and photo. A model with no used unit answers 404 and is not on the shelf.
+ * ONE ROW PER MODEL AND GRADE, id `<model id>-<grade id>` — the shelf's old shape ("iPhone 15 Pro Max | 256GB | Cũ đẹp 95%").
+ * ⛔ The dash keeps these apart from the old site's ids, which were plain numbers in the same range.
+ */
 
-/** /may-cu → `<h2 class=title><a href=/iphone-cu-dep>` (minified, usually unquoted). */
-export function parseShopDunkCategoryLinks(html: string): string[] {
-  return unique([...html.matchAll(/<h2\s+class=["']?title["']?\s*>\s*<a\s+href=["']?(\/[A-Za-z0-9-]+)/g)].map((m) => m[1]))
+/** The page's data: every string Next.js streams into it, joined. The markup is not read. */
+function flightText(html: string): string {
+  let out = ''
+  for (const m of html.matchAll(/self\.__next_f\.push\((\[1,[\s\S]*?\])\)<\/script>/g)) {
+    try {
+      const part = (JSON.parse(m[1]) as unknown[])[1]
+      if (typeof part === 'string') out += part
+    } catch { /* a cut-off chunk: what it held is missing, and the checks below refuse the page */ }
+  }
+  return out
 }
 
-/** Every ShopDunk category page — full, or past its end ("no-result") — carries the products container. */
-export const isShopDunkListing = (html: string): boolean => /class=["']?products-container\b/.test(html)
+/** The JSON object opening at `text[from]`, or null when it is cut off or is not JSON. */
+function objectAt(text: string, from: number): unknown {
+  let depth = 0
+  let inString = false
+  for (let i = from; i < text.length; i++) {
+    const c = text[i]
+    if (inString) {
+      if (c === '\\') i++
+      else if (c === '"') inString = false
+    } else if (c === '"') inString = true
+    else if (c === '{') depth++
+    else if (c === '}' && --depth === 0) {
+      try { return JSON.parse(text.slice(from, i + 1)) } catch { return null }
+    }
+  }
+  return null
+}
 
-export type ShopDunkCard = { sku: string; name: string; price: number; url: string; thumb: string | null }
+type Json = Record<string, unknown>
+const isObject = (x: unknown): x is Json => !!x && typeof x === 'object' && !Array.isArray(x)
+const isCount = (x: unknown): x is number => Number.isInteger(x) && (x as number) >= 0
+const isId = (x: unknown): x is number => isCount(x) && x > 0
+const str = (x: unknown): string => (typeof x === 'string' ? text(x) : '')
 
+/** The first object named `key` in the page's data that `read` accepts. */
+function pageData<T>(html: string, key: string, read: (o: Json) => T | null): T | null {
+  const data = flightText(html)
+  const mark = `"${key}":{`
+  for (let at = data.indexOf(mark); at >= 0; at = data.indexOf(mark, at + mark.length)) {
+    const o = objectAt(data, at + mark.length - 1)
+    const got = isObject(o) ? read(o) : null
+    if (got) return got
+  }
+  return null
+}
+
+export const shopDunkShelfUrl = (page: number) => `${SD_ORIGIN}/may-cu${page > 1 ? `?trang=${page}` : ''}`
 /**
- * Category page → its product cards, the "Sản phẩm HOT" block included. MEASURED 2026-11-15 on
- * /iphone-cu-dep: the HOT block holds 4 cards and two of them (6776, 6780) are NOT in the grid, so it is
- * read too; page 2 is that same HOT block over an empty grid, which is where the walk ends.
+ * A model's page, opened on one unit: without `may` it opens on the cheapest of ANY grade, so a buyer sent to a 99% phone would
+ * meet the 95% one and its price. MEASURED 2026-12-13: a `may` that is gone opens the page as if it were not given.
  */
-export function parseShopDunkCards(html: string): { sku: string; card: ShopDunkCard | null }[] {
-  const starts = [...html.matchAll(/<div\b[^>]*\bclass=["']?product-item\b[^>]*>/g)]
-  return starts.flatMap((m, i) => {
-    const sku = attr(m[0], 'data-productid')
-    if (!sku || !/^\d+$/.test(sku)) return []
-    const body = html.slice(m.index! + m[0].length, starts[i + 1]?.index ?? undefined)
-    const title = /<h3\b[^>]*\bclass=["']?product-title\b[^>]*>\s*(<a\b[^>]*>)([\s\S]*?)<\/a>/.exec(body)
-    const href = title ? attr(title[1], 'href') : null
-    const name = title ? text(title[2]) : ''
-    const priceTag = elements(body, 'span').find(({ tag }) => { const c = classes(tag); return c.has('price') && c.has('actual-price') })
-    const thumb = [...body.matchAll(/<img\b[^>]*>/g)].map((t) => attr(t[0], 'src')).find((s) => !!s && s.startsWith(`${SD_ORIGIN}/images/thumbs/`)) ?? null
-    const ok = !!href && href.startsWith('/') && !!name
-    return [{ sku, card: ok ? { sku, name, price: priceTag ? digits(text(priceTag.inner)) : 0, url: SD_ORIGIN + href, thumb } : null }]
+export const shopDunkModelUrl = (id: string, unit?: number) => `${SD_ORIGIN}/may-cu/${id}${unit ? `?may=${unit}` : ''}`
+
+export type ShopDunkShelf = { totalModels: number; totalUnits: number; totalPages: number; models: { id: string; units: number }[] }
+
+/** Page `page` of the used shelf, or null when it is not that page or one of its models is not understood. */
+export function parseShopDunkShelf(html: string, page: number): ShopDunkShelf | null {
+  return pageData(html, 'list', (o) => {
+    const { TotalModels, TotalUnits, TotalPages, PageIndex, Items } = o
+    if (!isCount(TotalModels) || !isCount(TotalUnits) || !isCount(TotalPages) || PageIndex !== page - 1 || !Array.isArray(Items)) return null
+    const models: ShopDunkShelf['models'] = []
+    for (const item of Items as unknown[]) {
+      if (!isObject(item) || !isId(item.ProductId) || !isCount(item.UnitCount)) return null
+      models.push({ id: String(item.ProductId), units: item.UnitCount })
+    }
+    return { totalModels: TotalModels, totalUnits: TotalUnits, totalPages: TotalPages, models }
   })
 }
 
-export type ShopDunkProduct = { name: string; price: number; availability: string; inStock: boolean; images: string[]; desc: string }
+/**
+ * ⛔ A UNIT FILED UNDER THE WRONG STORAGE IS NOT THIS MODEL'S. MEASURED 2026-12-13: "iPhone 15 Pro Max 256GB" listed stock
+ * code IP15PRM512NT, a 512GB phone at the 512GB price. Alone in its grade it would have been sold here as a 256GB one.
+ * Only iPhone codes (IP15PRM256BLU3) name the storage this way; any other code is taken as filed right.
+ */
+function wrongStorage(code: string, capacity: string): boolean {
+  const unit = /^IP\d+[A-Z]*?(64|128|256|512|[12]T)(?!\d)/.exec(code.toUpperCase())
+  const model = /^(\d+)\s*(GB|TB)$/i.exec(capacity)
+  return !!unit && !!model && unit[1] !== (/^T/i.test(model[2]) ? `${model[1]}T` : model[1])
+}
 
-const SD_IN_STOCK = new Set(['InStock', 'LimitedAvailability', 'OnlineOnly', 'InStoreOnly'])
+const SD_PHOTO = /^https:\/\/(?:[a-z0-9-]+\.)*shopdunk(?:plus)?\.com\/images\//
+const photo = (x: unknown): string[] => (typeof x === 'string' && SD_PHOTO.test(x) ? [x] : [])
 
 /**
- * Product page → the authoritative price and stock, or null when it is not product `sku`'s page.
- *
- * ⛔ WHAT SAYS "SOLD OUT" HERE — MEASURED 2026-11-15, 14 requests, truthful UA:
- *   - 5939 (listed in /iphone-cu-dep) and 6633, 6783, 7277 (used, in the sitemap and site search, NOT in
- *     the category) render IDENTICALLY: HTTP 200, microdata `availability` = http://schema.org/InStock,
- *     a visible "Mua ngay" add-to-cart button, the "Sắp về hàng" subscribe block hidden (`d-none`).
- *   - The `outstock` / `tbhethang` / "Sản phẩm tạm hết" marker is on ALL FOUR pages: it is a JS template
- *     string that a click handler injects when an AJAX lookup finds no unit. It is not a stock signal.
- *   - The page's own stock check is dead code (`$(document).ready(function(){!0||checkProductAvailablity()})`),
- *     and /Product/LoadOldProductDetail returns an empty unit list for listed and unlisted alike.
- *   - The one sold-out product found (/iphone-11, tagged `het_hang.png` in site search) answers
- *     `302 Location: /page-not-found` — which the fetcher counts as a FAILED page (→ `unknown`), not a sale.
- * So the page carries no out-of-stock signal for a product it still renders. `inStock` follows the
- * microdata (OutOfStock and the other non-sellable values are honoured if they ever appear); the
- * category listing is one "gone" signal — a product it stops showing drops out of `rows` and `unknown`,
- * which the nightly job may act on only when the read is complete — and the product's UNIT LIST is the
- * other (parseShopDunkUnits, 2026-11-23: a listed product with no unit is "Sản phẩm tạm hết").
- * ⚠️ Microdata missing = not a page we understand → null (retried, then `unknown`).
+ * `units`: how many this grade has, or null when the page contradicts itself about it (UNKNOWN, never sold out).
+ * `unit`: the id of the cheapest one nobody has on hold (of any, when all are), whose price is `price`.
  */
-export function parseShopDunkProduct(html: string, sku: string): ShopDunkProduct | null {
-  if (!new RegExp(`data-productid=["']?${sku}(?:["'\\s>])`).test(html)) return null
-  const offerAt = /itemtype=["']?https?:\/\/schema\.org\/Offer\b/.exec(html)
-  const offer = offerAt ? sliceTo(html, offerAt.index, '</div>') : ''
-  const meta = new Map<string, string>()
-  for (const m of offer.matchAll(/<meta\b[^>]*>/g)) {
-    const prop = attr(m[0], 'itemprop')
-    const content = attr(m[0], 'content')
-    if (prop && content !== null && !meta.has(prop)) meta.set(prop, content)
-  }
-  const availability = (meta.get('availability') ?? '').split('/').pop() ?? ''
-  if (!availability) return null
-  let price = Math.round(Number(meta.get('price') ?? NaN))
-  if (!(price > 0)) {
-    const span = new RegExp(`<span\\b[^>]*\\bid=["']?price-value-${sku}\\b[^>]*>([\\s\\S]*?)</span>`).exec(html)
-    price = span ? digits(text(span[1])) : 0
-  }
-  if (!(price > 0)) return null
-  const nameEl = elements(html, 'span').find(({ tag }) => classes(tag).has('main-name'))
-  const specs: string[] = []
-  const box = html.indexOf('product-specs-box')
-  if (box >= 0) {
-    const table = sliceTo(html, box, '</table>')
-    for (const row of table.matchAll(/<td\b[^>]*\bclass=["']?spec-name["']?[^>]*>([\s\S]*?)<\/td>\s*<td\b[^>]*\bclass=["']?spec-value["']?[^>]*>([\s\S]*?)<\/td>/g)) {
-      const k = text(row[1])
-      const v = text(row[2])
-      if (k && v) specs.push(`${k}: ${v}`)
+export type ShopDunkGrade = { id: string; name: string; units: number | null; price: number; unit?: number; images: string[]; desc: string }
+/** `listed`: every unit on the page, whatever its grade or storage. */
+export type ShopDunkModel = { name: string; listed: number; grades: ShopDunkGrade[] }
+
+/**
+ * Model page → its grades with their stock and price (the cheapest unit's), or null when it is not model `id`'s page.
+ * ⛔ THE GRADE'S FLAG AND THE UNIT LIST MUST AGREE: sold out = `SoldOut` and no unit; in stock = not `SoldOut` and a unit with
+ * a price. A unit another buyer has on hold still counts as stock (a hold lapses within hours, this is read once a night),
+ * but the price and the link are a free unit's whenever there is one.
+ */
+export function parseShopDunkModel(html: string, id: string): ShopDunkModel | null {
+  return pageData(html, 'model', (o) => {
+    const name = str(o.Name)
+    if (String(o.ProductId) !== id || !name || !Array.isArray(o.Grades) || !o.Grades.length || !Array.isArray(o.Units)) return null
+    const units = o.Units as unknown[]
+    if (!units.every((u): u is Json => isObject(u) && isId(u.GradeId))) return null
+    const grades: ShopDunkGrade[] = []
+    for (const g of o.Grades as unknown[]) {
+      if (!isObject(g) || !isId(g.Id) || !str(g.Name) || typeof g.SoldOut !== 'boolean') return null
+      const listed = units.filter((u) => u.GradeId === g.Id)
+      const own = listed.filter((u) => !wrongStorage(str(u.Sku), str(o.Capacity)))
+      const priced = own.map((u) => ({ price: Number(u.Price), unit: isId(u.Id) ? u.Id : undefined, held: isObject(u.Hold) && u.Hold.IsHeld === true }))
+        .filter((u) => Number.isInteger(u.price) && u.price > 0)
+        .sort((a, b) => Number(a.held) - Number(b.held) || a.price - b.price || (a.unit ?? 0) - (b.unit ?? 0))
+      const agrees = g.SoldOut === (listed.length === 0) && priced.length === own.length
+      // The row outlives any one unit: the model's own picture first, and no unit's colour in the text.
+      const picture = photo(o.PictureUrl)
+      grades.push({
+        id: String(g.Id), name: str(g.Name), units: agrees ? own.length : null, price: priced[0]?.price ?? 0, unit: priced[0]?.unit,
+        images: picture.length ? picture : unique(own.flatMap((u) => photo(u.ThumbnailUrl))).slice(0, MAX_IMAGES),
+        desc: [
+          ['Tình trạng', [str(g.Condition), str(g.Description)].filter(Boolean).join('. ')],
+          ['Phụ kiện', str(g.Accessories)], ['Bảo hành', str(g.Warranty)],
+        ].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n'),
+      })
     }
-  }
-  return {
-    name: nameEl ? text(nameEl.inner) : '',
-    price,
-    availability,
-    inStock: SD_IN_STOCK.has(availability),
-    images: parseShopDunkGallery(html),
-    desc: specs.join('\n'),
-  }
-}
-
-/** The product's used-unit list: what the page's "Mua ngay" opens (one request per product, no special header). */
-export const shopDunkUnitsUrl = (sku: string) => `${SD_ORIGIN}/Product/LoadOldProductDetail?productId=${encodeURIComponent(sku)}`
-
-/**
- * The unit list → how many real used units product `sku` has, or null when it is not that product's list.
- *
- * ⛔ THE ONE OUT-OF-STOCK SIGNAL SHOPDUNK SERVES (owner 2026-11-23, with a screenshot of a listed MacBook reading "THE PRODUCT IS
- * TEMPORARILY OUT OF STOCK"). MEASURED 2026-11-23, 5 products, truthful UA: every product page says microdata InStock, but the
- * unit list is empty (`<ul class="option-list …"></ul>`) for the three the browser shows as "Sản phẩm tạm hết" (4789, 6776,
- * 4939) and holds one `old-product-item` per unit (with its IMEI) for the two that sell (4368: 1, 5057: 2). Sent with
- * `X-Requested-With`, the empty answer also carries the script that turns the button into "Sản phẩm tạm hết" — the browser's
- * own rule; the count is used, so no header is needed.
- * ⚠️ RECOGNISED, NOT GUESSED: the answer must name the product (`main-product-img-popup-<sku>`) and carry the list
- * (`old-product-list` → `ul.option-list`); anything else is null (retried, then UNKNOWN — never "sold out").
- */
-export function parseShopDunkUnits(html: string, sku: string): number | null {
-  if (!new RegExp(`\\bid=["']?main-product-img-popup-${sku}(?:["'\\s>])`).test(html)) return null
-  const list = /class=["']?old-product-list(?=["'\s>])/.exec(html)
-  if (!list) return null
-  const ul = /<ul\b[^>]*\bclass=["']?option-list(?=["'\s>])[^>]*>([\s\S]*?)<\/ul>/.exec(html.slice(list.index))
-  if (!ul) return null
-  // A class LIST too (`class="x old-product-item"` — opus review): a unit missed here would read as sold out.
-  return (ul[1].match(/class=(?:"(?:[^"]*\s)?old-product-item(?=[\s"])|'(?:[^']*\s)?old-product-item(?=[\s'])|old-product-item(?=[\s>]))/g) ?? []).length
+    // A unit of a grade the page does not describe: the page is not understood, and that grade must not read as sold out.
+    if (!units.every((u) => grades.some((g) => g.id === String(u.GradeId)))) return null
+    return { name, listed: units.length, grades }
+  })
 }
 
 /**
- * Product page → gallery photos `…/images/thumbs/<n>_<slug>[_<size>].<ext>`, one per image number, the
- * largest size present (no size suffix = the full-size original: MEASURED 447 KB against 219 KB for
- * `_550`), in order, ≤5. Only the gallery: the page header carries other products' `_240` menu images.
- */
-export function parseShopDunkGallery(html: string): string[] {
-  const start = /class=(?:"gallery"|gallery[\s>])/.exec(html)
-  if (!start) return []
-  const rest = html.slice(start.index)
-  const end = /class=(?:"overview"|overview[\s>])/.exec(rest)
-  const segment = end ? rest.slice(0, end.index) : rest
-  const best = new Map<string, { url: string; size: number }>()
-  for (const m of segment.matchAll(/https:\/\/shopdunk\.com\/images\/thumbs\/(\d+)_[A-Za-z0-9-]+?(?:_(\d+))?\.(?:png|jpe?g|webp)(?![A-Za-z0-9])/g)) {
-    const size = m[2] ? Number(m[2]) : Infinity
-    const had = best.get(m[1])
-    if (!had || size > had.size) best.set(m[1], { url: m[0], size }) // Map keeps first-seen order
-  }
-  return [...best.values()].map((b) => b.url).slice(0, MAX_IMAGES)
-}
-
-/**
- * ShopDunk's used catalogue, ONE ROW PER PRODUCT id: /may-cu → categories (?pagenumber=N) → cards →
- * EVERY product's unit list (the stock: parseShopDunkUnits) → the product page of each one WITH units
- * (authoritative price). ~214 products measured 2026-11-14; 49 with units 2026-11-23 → ~280 requests a night.
- * ⛔ A product page that fails after retries puts its sku in `unknown`; more than 2% of them makes the read
- * incomplete. Any category page failing is fatal.
+ * ShopDunk's used catalogue: the shelf pages, then every model's own page (7 models, 8 requests on 2026-12-13).
+ * ⛔ THE SHELF IS CHECKED AGAINST THE SHOP'S OWN TOTALS: the models and units read must add up to what the page says there
+ * are, or the read is fatal. An empty shelf is fatal too (never evidence).
+ * ⛔ A MODEL WE HOLD THAT LEFT THE SHELF IS ASKED FOR ITSELF (`opts.held`): the shop drops a model with its last unit, and on
+ * a shelf this small the night's floors on absence (20 rows matched) would never let it go. Its own page answering 404, or
+ * listing that grade as sold out, is the shop saying so — a sold-out row. Any other answer is UNKNOWN, and a page that no
+ * longer describes a grade we hold (the grades were renumbered?) fails the read, so a person looks.
+ * ⚠️ A 404 cannot tell "no unit left" from "the ids changed again" (made-up ids answer it too): when every row we show goes
+ * at once, the night does it and turns red (affiliate-night.ts soldOutAlarm).
  */
 export async function readShopDunkUsed(opts: CrawlOpts): Promise<CrawlRead> {
   const f = new Fetcher(opts)
   const read = emptyRead()
-  const cards = new Map<string, ShopDunkCard>()
-  const badCards = new Set<string>()
-  const skipped = new Set<string>()
+  const shelf = new Map<string, number>()
+  /** Model id → the rows we hold of it. Ids of any other shape are the old site's: not asked for. */
+  const held = new Map<string, string[]>()
+  for (const sku of opts.held ?? []) {
+    const id = /^(\d+)-\d+$/.exec(sku)?.[1]
+    if (id) held.set(id, [...(held.get(id) ?? []), sku])
+  }
+  const done = new Set<string>()
   const fatal = (reason: string) => { read.log.fatal = true; read.log.reason ??= reason }
-  let productPages = 0
-  let productFailures = 0
-  let enumerated = false
+  const unknown = (id: string) => { for (const sku of held.get(id) ?? [`${id}-?`]) if (!read.rows.has(sku) && !read.newSkus.has(sku)) read.unknown.add(sku) }
+  let modelFailures = 0
   let stopped = false
 
-  const addCards = (html: string) => {
-    for (const { sku, card } of parseShopDunkCards(html)) {
-      if (cards.has(sku) || skipped.has(sku)) continue // in two categories: first wins
-      if (!card) { badCards.add(sku); continue }
-      badCards.delete(sku)
-      if (isNewGoodsTitle(card.name)) { skipped.add(sku); continue }
-      cards.set(sku, card)
-    }
-  }
-
   try {
-    const index = await f.get(`${SD_ORIGIN}/may-cu`, (h) => parseShopDunkCategoryLinks(h).length > 0)
-    if (!index.ok) fatal(`index: ${index.reason}`)
-    else {
-      for (const cat of parseShopDunkCategoryLinks(index.html)) {
-        const why = await walk(f, cat, (n) => `${SD_ORIGIN}${cat}?pagenumber=${n}`, isShopDunkListing,
-          (h) => parseShopDunkCards(h).map((c) => c.sku), addCards)
-        if (why) fatal(why)
+    let totals: ShopDunkShelf | null = null
+    for (let n = 1; n <= Math.min(totals?.totalPages ?? 1, MAX_PAGES) && !read.log.fatal; n++) {
+      const page: { p: ShopDunkShelf | null } = { p: null }
+      const got = await f.get(shopDunkShelfUrl(n), (h) => (page.p = parseShopDunkShelf(h, n)) !== null)
+      if (!got.ok) { fatal(`shelf page ${n}: ${got.reason}`); break }
+      totals = page.p!
+      for (const m of totals.models) shelf.set(m.id, m.units)
+    }
+    const units = [...shelf.values()].reduce((a, b) => a + b, 0)
+    if (totals && !read.log.fatal) {
+      if (!totals.totalModels || !totals.totalUnits) fatal('the shelf is empty')
+      else if (shelf.size !== totals.totalModels || units !== totals.totalUnits) {
+        fatal(`the shelf says ${totals.totalModels} models and ${totals.totalUnits} units, ${shelf.size} and ${units} were read`)
       }
-      if (!cards.size && !badCards.size && !skipped.size) fatal('no products on any category page')
-      enumerated = true
-      for (const sku of badCards) { productPages++; productFailures++; read.unknown.add(sku) }
-      for (const [sku, card] of cards) {
-        productPages++
-        // The unit list FIRST (parseShopDunkUnits — the stock): unreadable = UNKNOWN; no unit = sold out, and the product page
-        // is not fetched (nothing of it is written for a sold-out row) — so a sold-out product costs one request, not two
-        // (MEASURED 2026-11-23: 165 of 214 listed products had no unit; the night's budget is affiliate-night.ts CRAWL_BUDGET_MIN).
-        const u: { n: number | null } = { n: null }
-        const gotUnits = await f.get(shopDunkUnitsUrl(sku), (h) => (u.n = parseShopDunkUnits(h, sku)) !== null)
-        if (!gotUnits.ok || u.n === null) { productFailures++; read.unknown.add(sku); continue }
-        if (u.n === 0) {
-          read.rows.set(sku, { sku, name: card.name, price: card.price, url: card.url, inStock: false, images: card.thumb ? [card.thumb] : [], desc: '' })
-          continue
+    }
+    if (!read.log.fatal) {
+      read.shelfProven = true
+      for (const id of new Set([...shelf.keys(), ...held.keys()])) {
+        const page: { m: ShopDunkModel | null } = { m: null }
+        // ⛔ A model the shelf has just shown must list a unit: a 404 or an empty page for it is a broken page, never a sale.
+        // Only a model that is OFF the shelf may answer 404.
+        const onShelf = shelf.has(id)
+        const got = await f.get(shopDunkModelUrl(id), (h) => (page.m = parseShopDunkModel(h, id)) !== null && (!onShelf || page.m.listed > 0),
+          onShelf ? undefined : (status) => status === 404)
+        done.add(id)
+        if (!got.ok) { modelFailures++; unknown(id); continue }
+        // Fewer units here than the shelf has just counted: one sold in between, or a cut list. No grade is called sold out on it.
+        const short = onShelf && page.m!.listed < shelf.get(id)!
+        for (const g of page.m?.grades ?? []) {
+          const sku = `${id}-${g.id}`
+          const name = `${page.m!.name} | ${g.name}`
+          if (isNewGoodsTitle(name)) { read.newSkus.add(sku); continue }
+          if (g.units === null || (short && !g.units)) { read.unknown.add(sku); continue }
+          read.rows.set(sku, { sku, name, price: g.price, url: shopDunkModelUrl(id, g.unit), inStock: g.units > 0, images: g.images, desc: g.desc })
         }
-        const parsed: { p: ShopDunkProduct | null } = { p: null }
-        const got = await f.get(card.url, (h) => (parsed.p = parseShopDunkProduct(h, sku)) !== null)
-        const p = parsed.p
-        if (!got.ok || !p) { productFailures++; read.unknown.add(sku); continue }
-        const name = p.name || card.name
-        if (isNewGoodsTitle(name)) { skipped.add(sku); continue }
-        read.rows.set(sku, {
-          sku, name, price: p.price, url: card.url, inStock: p.inStock,
-          images: opts.withPhotos && p.images.length ? p.images : card.thumb ? [card.thumb] : [],
-          desc: p.desc,
-        })
+        const left = (held.get(id) ?? []).filter((sku) => !read.rows.has(sku) && !read.unknown.has(sku) && !read.newSkus.has(sku))
+        if (page.m && left.length) modelFailures++
+        for (const sku of left) {
+          if (page.m) read.unknown.add(sku)
+          else read.rows.set(sku, { sku, name: '', price: 0, url: shopDunkModelUrl(id), inStock: false, images: [], desc: '' })
+        }
       }
     }
   } catch (e) {
     if (!(e instanceof StopRead)) throw e
     stopped = true
-    if (!enumerated) read.log.fatal = true
+    if (!read.shelfProven) read.log.fatal = true
     read.log.reason = e.why
-    // ⛔ Seen but not read is UNKNOWN, never gone.
-    for (const sku of [...cards.keys(), ...badCards]) if (!read.rows.has(sku) && !skipped.has(sku)) read.unknown.add(sku)
+    // ⛔ Not reached is UNKNOWN, never gone.
+    for (const id of new Set([...shelf.keys(), ...held.keys()])) if (!done.has(id)) unknown(id)
   }
 
-  read.skippedNew = skipped.size
-  read.newSkus = new Set(skipped)
-  const rate = productPages ? productFailures / productPages : 0
-  if (rate > MAX_FAILURE_RATE) read.log.reason ??= `${productFailures}/${productPages} product pages failed`
+  read.skippedNew = read.newSkus.size
+  const rate = done.size ? modelFailures / done.size : 0
+  if (rate > MAX_FAILURE_RATE) read.log.reason ??= `${modelFailures}/${done.size} model pages failed or lack a grade we hold`
   read.complete = !read.log.fatal && !stopped && rate <= MAX_FAILURE_RATE
   read.log.pages = f.pages
   read.log.failed = f.failed

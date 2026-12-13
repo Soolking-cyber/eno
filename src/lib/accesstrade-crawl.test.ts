@@ -2,10 +2,9 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
-  HH_ORIGIN, SD_ORIGIN, hoangHaDesc, hoangHaNextPage, isHoangHaListing, isHoangHaModelGone, isNewGoodsTitle, isShopDunkListing,
+  HH_ORIGIN, SD_ORIGIN, hoangHaDesc, hoangHaNextPage, isHoangHaListing, isHoangHaModelGone, isNewGoodsTitle,
   parseHoangHaCategoryLinks, parseHoangHaGallery, parseHoangHaModelLinks, parseHoangHaUnitIds, parseHoangHaUnits,
-  parseShopDunkCards, parseShopDunkCategoryLinks, parseShopDunkGallery, parseShopDunkProduct, parseShopDunkUnits, readHoangHaUsed, shopDunkUnitsUrl,
-  readShopDunkUsed, type CrawlOpts,
+  parseShopDunkModel, parseShopDunkShelf, readHoangHaUsed, readShopDunkUsed, shopDunkModelUrl, shopDunkShelfUrl, type CrawlOpts,
 } from './accesstrade-crawl'
 import { UA } from './partner-fetch'
 
@@ -14,12 +13,8 @@ const HH = {
   index: fixture('hh-index.html'), cat: fixture('hh-cat.html'), model: fixture('hh-model.html'),
   empty: fixture('hh-model-empty.html'), unit: fixture('hh-unit.html'),
 }
-const SD = {
-  index: fixture('sd-index.html'), cat: fixture('sd-cat.html'), catEnd: fixture('sd-cat-end.html'),
-  prod: fixture('sd-prod.html'), prodMin: fixture('sd-prod-min.html'),
-  // The "Mua ngay" unit lists of 5057 (2 units) and 4789 (none — "Sản phẩm tạm hết"), measured 2026-11-23; serials replaced.
-  units: fixture('sd-units.html'), unitsEmpty: fixture('sd-units-empty.html'),
-}
+/** The data of three real pages (2026-12-13): the shelf, a model with a unit filed under the wrong storage, and one in two grades. */
+const SD = { shelf: fixture('sd-shelf.html'), m5872: fixture('sd-model-5872.html'), m3815: fixture('sd-model-3815.html') }
 
 afterEach(() => { vi.restoreAllMocks() })
 
@@ -91,16 +86,21 @@ const hhRoutes = (): Record<string, Reply | Reply[]> => ({
 
 // ── ShopDunk builders ─────────────────────────────────────────────────────────────────────────────────
 
-const sdCard = (sku: string, name: string, price: number) =>
-  `<div class=item-box><div class=product-item data-productid=${sku}><div class=picture><a href=/p-${sku} title="${name}"> <img src=https://shopdunk.com/images/thumbs/00${sku}_p-${sku}_550.png> </a></div><div class=details><h3 class=product-title><a href=/p-${sku}>${name}</a></h3><div class=add-info><div class=prices><span class="price actual-price">${vnd(price)}&#x20AB;</span></div></div></div></div></div>`
-const sdListing = (cards: string[]) =>
-  `<div class=products-container><div class=products-wrapper>${cards.length ? `<div class=product-grid><div class=item-grid>${cards.join('')}</div></div>` : '<div class=no-result>Không tìm thấy</div>'}</div></div>`
-const sdProduct = (sku: string, price: number, availability = 'InStock', name = '') =>
-  `<div itemprop=offers itemscope itemtype=http://schema.org/Offer><meta itemprop=price content=${price}.00><meta itemprop=availability content=http://schema.org/${availability}></div><div data-productid=${sku}><h1><span class=main-name>${name}</span></h1></div>`
-/** A product's unit list with `n` units (parseShopDunkUnits' shape). */
-const sdUnits = (sku: string, n = 1) =>
-  `<div class=old-product><div class=old-product-body-left><div class=old-product-list><ul class="option-list color-squares darkcontrols">${'<li><div class=old-product-item><input name=Imei type=radio></div></li>'.repeat(n)}</ul></div></div><img id=main-product-img-popup-${sku}></div>`
-const sdIndex = (cats: string[]) => cats.map((c) => `<h2 class=title><a href=${c}> x </a></h2>`).join('')
+/** A page carrying `data` the way Next.js streams it, cut in two mid-string. */
+const sdPage = (data: string) => {
+  const mid = Math.floor(data.length / 2)
+  return `<html><body>${[data.slice(0, mid), data.slice(mid)].map((d) => `<script>self.__next_f.push([1,${JSON.stringify(d).replace(/</g, '\\u003c')}])</script>`).join('')}</body></html>`
+}
+const sdShelf = (models: [id: number, units: number][], o: { page?: number; pages?: number; totalModels?: number; totalUnits?: number } = {}) => sdPage(`35:["$","$L37",null,{"list":${JSON.stringify({
+  TotalModels: o.totalModels ?? models.length, TotalUnits: o.totalUnits ?? models.reduce((n, [, u]) => n + u, 0), PageIndex: (o.page ?? 1) - 1, PageSize: 24, TotalPages: o.pages ?? 1,
+  Items: models.map(([ProductId, UnitCount]) => ({ ProductId, Name: `Model ${ProductId}`, UnitCount })),
+})}}]`)
+type SdUnit = { grade: number; price: number | null; code?: string; held?: boolean }
+const sdModel = (id: number, units: SdUnit[], o: { name?: string; capacity?: string | null; soldOut?: Record<number, boolean>; grades?: number[] } = {}) => sdPage(`2c:["$","$L34",null,{"model":${JSON.stringify({
+  ProductId: id, Name: o.name ?? `Model ${id}`, Capacity: o.capacity ?? null, PictureUrl: null, UnitCount: units.length,
+  Grades: (o.grades ?? [1, 3]).map((Id) => ({ Id, Name: Id === 1 ? 'Trôi bảo hành' : 'Cũ đẹp 99%', SoldOut: o.soldOut?.[Id] ?? !units.some((u) => u.grade === Id) })),
+  Units: units.map((u, n) => ({ Id: n + 1, Sku: u.code ?? 'X', Color: 'Black', GradeId: u.grade, Price: u.price, ThumbnailUrl: null, Hold: { IsHeld: !!u.held } })),
+})},"unit":null}]`)
 
 // ═════════════════════════════════════════════════════════════════════════════════════════════════════
 
@@ -192,86 +192,78 @@ describe('Hoàng Hà parsers (real pages)', () => {
   })
 })
 
-describe('ShopDunk parsers (real pages)', () => {
-  it('/may-cu → the six used categories, nothing else', () => {
-    expect(parseShopDunkCategoryLinks(SD.index)).toEqual(['/iphone-cu-dep', '/ipad-cu-dep', '/macbook-cu', '/apple-watch-cu', '/airpods-cu-dep', '/phu-kien-apple-cu'])
-  })
-
-  it('category page → cards with composed names, prices, links (HOT block included)', () => {
-    const cards = parseShopDunkCards(SD.cat)
-    expect(cards).toHaveLength(10)
-    expect(new Set(cards.map((c) => c.sku)).size).toBe(9) // 4368 is both HOT and in the grid
-    expect(cards[0].card).toEqual({
-      sku: '5939', name: 'iPhone 17 Pro | 256GB | Trôi BH', price: 28_390_000,
-      url: 'https://shopdunk.com/dien-thoai-iphone-17-pro-256gb-troi-bh',
-      thumb: 'https://shopdunk.com/images/thumbs/0053064_iphone-17-pro-256gb-troi-bh_550.png',
-    })
-    expect(SD.cat).toContain('Tro&#x302;i BH') // decomposed on the page
-    expect(cards[1].card!.name).toBe('iPhone 17 | 512GB | Cũ đẹp (Đủ hộp,PK)')
-    expect(isShopDunkListing(SD.cat)).toBe(true)
-  })
-
-  it('page 2 is the same HOT block over an empty grid', () => {
-    const page1 = new Set(parseShopDunkCards(SD.cat).map((c) => c.sku))
-    const page2 = parseShopDunkCards(SD.catEnd).map((c) => c.sku)
-    expect(page2).toEqual(['5939', '6776', '6780', '4368'])
-    expect(page2.every((s) => page1.has(s))).toBe(true)
-    expect(isShopDunkListing(SD.catEnd)).toBe(true)
-  })
-
-  it('product page → microdata price and stock; the outstock JS template is NOT a sold-out signal', () => {
-    expect(SD.prod).toContain('outstock')
-    expect(SD.prod).toContain('tbhethang')
-    expect(parseShopDunkProduct(SD.prod, '5939')).toEqual({
-      name: 'iPhone 17 Pro | 256GB | Trôi BH', price: 28_390_000, availability: 'InStock', inStock: true,
-      images: ['0053064', '0053065', '0053066'].map((n) => `https://shopdunk.com/images/thumbs/${n}_iphone-17-pro-256gb-troi-bh.png`),
-      desc: 'Dòng sản phẩm: iPhone 17 series',
-    })
-    expect(parseShopDunkProduct(SD.prod, '9999')).toBeNull() // not this product's page
-  })
-
-  it('minified product page (unquoted attributes) parses the same', () => {
-    expect(parseShopDunkProduct(SD.prodMin, '6633')).toMatchObject({
-      name: 'iPhone 11 Pro Max | 64GB | Cũ đẹp (Đủ hộp,PK)', price: 7_590_000, inStock: true,
-      images: ['https://shopdunk.com/images/thumbs/0060879_iphone-11-pro-max-64gb-cu-dep-du-hoppk.jpeg'],
+describe('ShopDunk parsers (the data of real pages, 2026-12-13)', () => {
+  it('shelf → the shop\'s own totals and every model with its unit count', () => {
+    expect(parseShopDunkShelf(SD.shelf, 1)).toEqual({
+      totalModels: 7, totalUnits: 14, totalPages: 1,
+      models: [['5155', 1], ['5879', 2], ['3815', 4], ['4956', 1], ['5872', 3], ['3099', 1], ['5874', 2]].map(([id, units]) => ({ id, units })),
     })
   })
 
-  it('OutOfStock is honoured; a page without an Offer is not understood', () => {
-    expect(parseShopDunkProduct(SD.prodMin.replace('schema.org/InStock', 'schema.org/OutOfStock'), '6633')).toMatchObject({ inStock: false, availability: 'OutOfStock' })
-    expect(parseShopDunkProduct('<div data-productid=6633>Mua ngay</div>', '6633')).toBeNull()
+  it('⛔ a shelf that is another page, lacks its data, or has an item we do not understand is null — never an empty shelf', () => {
+    expect(parseShopDunkShelf(SD.shelf, 2)).toBeNull() // the shop answers an unknown parameter with page 1
+    expect(parseShopDunkShelf('<html><body>Máy lướt</body></html>', 1)).toBeNull()
+    expect(parseShopDunkShelf(SD.m5872, 1)).toBeNull()
+    expect(parseShopDunkShelf(SD.shelf.replace('\\"ProductId\\":5155', '\\"ProductId\\":null'), 1)).toBeNull()
+    expect(parseShopDunkShelf(SD.shelf.slice(0, SD.shelf.lastIndexOf('<script>')), 1)).toBeNull() // cut off mid-data
   })
 
-  it('gallery: one image per number, the largest size, ≤5, nothing outside the gallery', () => {
-    const T = 'https://shopdunk.com/images/thumbs/'
-    const html = `<img src=${T}0000009_menu_240.png><div class=gallery>` +
-      ['0000001_x_100.png', '0000001_x_550.png', '0000001_x.png', '0000002_x_100.jpg', '0000002_x_550.jpg', '0000003_x_550.webp', '0000004_x_100.png', '0000005_x_550.png', '0000006_x_550.png']
-        .map((f) => `<img src=${T}${f}>`).join('') + '</div><div class=overview><img src=' + T + '0000007_y_550.png></div>'
-    expect(parseShopDunkGallery(html)).toEqual(['0000001_x.png', '0000002_x_550.jpg', '0000003_x_550.webp', '0000004_x_100.png', '0000005_x_550.png'].map((f) => T + f))
+  it('model → its grades: stock, the cheapest unit\'s price, and the facts a listing states', () => {
+    const m = parseShopDunkModel(SD.m3815, '3815')!
+    expect(m).toMatchObject({ name: 'AirPods 4', listed: 4 })
+    expect(m.grades.map((g) => [g.id, g.name, g.units, g.price])).toEqual([
+      ['1', 'Trôi bảo hành', 2, 2_590_000], ['2', 'Cũ đẹp (đủ phụ kiện)', 2, 2_290_000], ['3', 'Cũ đẹp 99%', 0, 0], ['4', 'Cũ đẹp 95%', 0, 0],
+    ])
+    expect(m.grades[0].desc).toBe('Tình trạng: Đẹp như mới. Máy mới hết bảo hành Apple hoặc kích hoạt sẵn, ngoại hình như mới.\nPhụ kiện: Đầy đủ phụ kiện\nBảo hành: 12 tháng ShopDunk')
+    expect(m.grades[0].images).toHaveLength(1) // the model's picture
+    expect(parseShopDunkModel(SD.m5872, '5872')!.grades[2].images).toHaveLength(1) // it has none: the photos of its own units
+    for (const url of m.grades.flatMap((g) => g.images)) expect(url).toMatch(/^https:\/\/api-production-newpayment\.shopdunkplus\.com\/images\/thumbs\//)
   })
-})
 
-describe('parseShopDunkUnits — the stock (real unit lists, 2026-11-23)', () => {
-  it('counts the units of the product it names', () => {
-    expect(parseShopDunkUnits(SD.units, '5057')).toBe(2)
-    expect(parseShopDunkUnits(SD.unitsEmpty, '4789')).toBe(0)
+  it('⛔ a 512GB phone the shop filed under its 256GB model is not counted as a 256GB one', () => {
+    const m = parseShopDunkModel(SD.m5872, '5872')!
+    expect(SD.m5872).toContain('IP15PRM512NT')
+    expect(m.listed).toBe(3)
+    expect(m.grades.map((g) => [g.id, g.units, g.price, g.unit])).toEqual([['1', 0, 0, undefined], ['2', 0, 0, undefined], ['3', 1, 21_690_000, 7], ['4', 1, 21_190_000, 9]])
   })
-  it('a unit whose class is a list still counts (quoted either way); a look-alike class does not', () => {
-    const list = (items: string) => `<div class=old-product-list><ul class="option-list x">${items}</ul></div><img id=main-product-img-popup-1>`
-    expect(parseShopDunkUnits(list('<li><div class="item old-product-item"></div><li><div class=\'old-product-item a\'></div><li><div class=old-product-item></div>'), '1')).toBe(3)
-    expect(parseShopDunkUnits(list('<li><div class="old-product-items"></div><li><div class=old-product-item-x></div>'), '1')).toBe(0)
+
+  it.each([
+    ['alone in its grade: none of this model', 'IP15PRM512NT', '256GB', 0],
+    ['1TB filed under 512GB', 'IP17PRM1TSL', '512GB', 0],
+    ['a 1TB unit of the 1TB model', 'IP17PRM1TSL', '1TB', 1],
+    ['a short iPhone code', 'IP13128BK', '128GB', 1],
+    ['a Mac part number that only looks like a storage', 'MW1T3SA/A', '256GB', 1],
+    ['a model without a storage', 'IP15PRM512NT', null, 1],
+  ])('storage in the stock code — %s', (_, code, capacity, units) => {
+    expect(parseShopDunkModel(sdModel(7, [{ grade: 3, price: 5, code }], { capacity }), '7')!.grades[1].units).toBe(units)
   })
-  it('another product\'s list, or a page that is no unit list, is null — never 0', () => {
-    expect(parseShopDunkUnits(SD.units, '4789')).toBeNull()
-    expect(parseShopDunkUnits(SD.unitsEmpty, '478')).toBeNull()
-    expect(parseShopDunkUnits(SD.prod, '5939')).toBeNull()
-    expect(parseShopDunkUnits('', '4789')).toBeNull()
+
+  it('⛔ a grade whose flag and units disagree, or with a unit without a price, is UNKNOWN — not sold out', () => {
+    const units = (html: string) => parseShopDunkModel(html, '7')!.grades.map((g) => g.units)
+    expect(units(sdModel(7, [{ grade: 3, price: 5 }], { soldOut: { 3: true } }))).toEqual([0, null])
+    expect(units(sdModel(7, [{ grade: 3, price: 5 }], { soldOut: { 1: false } }))).toEqual([null, 1])
+    expect(units(sdModel(7, [{ grade: 3, price: null }, { grade: 3, price: 5 }]))).toEqual([0, null])
   })
-  it('the URL is the product id\'s', () => {
-    expect(shopDunkUnitsUrl('4789')).toBe('https://shopdunk.com/Product/LoadOldProductDetail?productId=4789')
+
+  it('a unit on hold is still in stock, but a free one gives the price and the link', () => {
+    const grade = (units: SdUnit[]) => parseShopDunkModel(sdModel(7, units), '7')!.grades[1]
+    expect(grade([{ grade: 3, price: 5, held: true }])).toMatchObject({ units: 1, price: 5, unit: 1 })
+    expect(grade([{ grade: 3, price: 5, held: true }, { grade: 3, price: 9 }, { grade: 3, price: 8 }])).toMatchObject({ units: 3, price: 8, unit: 3 })
   })
-  it('no device serial is in the fixtures', () => {
-    expect(SD.units).not.toMatch(/data-imei=(?!FAKESERIAL)/)
+
+  it('⛔ a unit of a grade the page does not describe: the page is not understood', () => {
+    expect(parseShopDunkModel(sdModel(7, [{ grade: 1, price: 5 }, { grade: 3, price: 5 }], { grades: [1] }), '7')).toBeNull()
+  })
+
+  it('another model\'s page, or a page without the data, is null', () => {
+    expect(parseShopDunkModel(SD.m5872, '587')).toBeNull()
+    expect(parseShopDunkModel(SD.shelf, '5872')).toBeNull()
+    expect(parseShopDunkModel('', '5872')).toBeNull()
+  })
+
+  it('the links: the shelf\'s pages and a model\'s page', () => {
+    expect([shopDunkShelfUrl(1), shopDunkShelfUrl(2), shopDunkModelUrl('5872'), shopDunkModelUrl('5872', 7)])
+      .toEqual(['https://shopdunk.com/may-cu', 'https://shopdunk.com/may-cu?trang=2', 'https://shopdunk.com/may-cu/5872', 'https://shopdunk.com/may-cu/5872?may=7'])
   })
 })
 
@@ -444,159 +436,146 @@ describe('readHoangHaUsed', () => {
 })
 
 describe('readShopDunkUsed', () => {
-  const realCards = parseShopDunkCards(SD.cat).map((c) => c.card!)
-  /** Two categories over the real page 1 / page 2, every product page answering. */
-  const sdRoutes = (): Record<string, Reply | Reply[]> => {
-    const r: Record<string, Reply | Reply[]> = {
-      [`${SD_ORIGIN}/may-cu`]: sdIndex(['/iphone-cu-dep', '/ipad-cu-dep']),
-      [`${SD_ORIGIN}/iphone-cu-dep?pagenumber=1`]: SD.cat,
-      [`${SD_ORIGIN}/iphone-cu-dep?pagenumber=2`]: SD.catEnd,
-      [`${SD_ORIGIN}/ipad-cu-dep?pagenumber=1`]: sdListing([sdCard('5939', 'dup', 1), sdCard('8001', 'iPad Air M2 | 128GB | Cũ đẹp 99%', 9_990_000)]),
-      [`${SD_ORIGIN}/ipad-cu-dep?pagenumber=2`]: sdListing([]),
-      [`${SD_ORIGIN}/p-8001`]: sdProduct('8001', 9_890_000),
-      [shopDunkUnitsUrl('8001')]: sdUnits('8001'),
-    }
-    for (const c of realCards) {
-      r[c.url] = c.sku === '5939' ? SD.prod : sdProduct(c.sku, c.price - 10_000)
-      r[shopDunkUnitsUrl(c.sku)] = sdUnits(c.sku, 2)
-    }
-    return r
-  }
+  const at = (id: number) => shopDunkModelUrl(String(id))
+  /** Two models in stock: 10 in both grades, 20 in one. */
+  const routes = (): Record<string, Reply | Reply[]> => ({
+    [shopDunkShelfUrl(1)]: sdShelf([[10, 3], [20, 1]]),
+    [at(10)]: sdModel(10, [{ grade: 1, price: 900 }, { grade: 3, price: 700 }, { grade: 3, price: 600 }]),
+    [at(20)]: sdModel(20, [{ grade: 3, price: 500 }]),
+  })
+  const stock = (read: Awaited<ReturnType<typeof readShopDunkUsed>>) => Object.fromEntries([...read.rows].map(([sku, r]) => [sku, r.inStock ? r.price : 'out']))
 
-  it('every product page is read: its price and stock are authoritative; one row per product id', async () => {
-    const site = fakeSite(sdRoutes())
+  it('one row per model and grade, from the model\'s own page; a complete, proven read', async () => {
+    const site = fakeSite(routes())
     const read = await readShopDunkUsed(site.opts())
-    expect(read.rows.size).toBe(10)
-    expect(read.rows.get('5939')).toMatchObject({ name: 'iPhone 17 Pro | 256GB | Trôi BH', price: 28_390_000, inStock: true, url: 'https://shopdunk.com/dien-thoai-iphone-17-pro-256gb-troi-bh' })
-    expect(read.rows.get('6776')).toMatchObject({ price: 26_280_000, name: 'iPhone 17 | 512GB | Cũ đẹp (Đủ hộp,PK)' }) // HOT-only card, product-page price
-    expect(read.rows.get('8001')!.price).toBe(9_890_000)
-    expect(read.rows.get('5939')!.images).toEqual(['https://shopdunk.com/images/thumbs/0053064_iphone-17-pro-256gb-troi-bh_550.png'])
-    expect(read.rows.get('5939')!.desc).toBe('Dòng sản phẩm: iPhone 17 series')
-    expect(read).toMatchObject({ complete: true, skippedNew: 0, log: { pages: 1 + 2 + 2 + 10 + 10, failed: 0, fatal: false } })
-    expect(site.urls().filter((u) => u === 'https://shopdunk.com/dien-thoai-iphone-17-pro-256gb-troi-bh')).toHaveLength(1)
-    for (const { init } of site.calls) expect((init!.headers as Record<string, string>)['User-Agent']).toBe(UA)
+    expect(stock(read)).toEqual({ '10-1': 900, '10-3': 600, '20-1': 'out', '20-3': 500 })
+    // The link opens the unit whose price the row states (the third), not the page's own pick.
+    expect(read.rows.get('10-3')).toMatchObject({ name: 'Model 10 | Cũ đẹp 99%', url: 'https://shopdunk.com/may-cu/10?may=3' })
+    expect(read).toMatchObject({ complete: true, shelfProven: true, log: { pages: 3, failed: 0, fatal: false } })
+    expect(site.urls()).toEqual([shopDunkShelfUrl(1), at(10), at(20)])
   })
 
-  it('withPhotos: the product gallery at full size', async () => {
-    const read = await readShopDunkUsed(fakeSite(sdRoutes()).opts({ withPhotos: true }))
-    expect(read.rows.get('5939')!.images).toHaveLength(3)
-    expect(read.rows.get('5939')!.images[0]).toBe('https://shopdunk.com/images/thumbs/0053064_iphone-17-pro-256gb-troi-bh.png')
-  })
-
-  it('OutOfStock on the product page (units listed) → a row with inStock=false', async () => {
-    const read = await readShopDunkUsed(fakeSite({ ...sdRoutes(), [`${SD_ORIGIN}/p-8001`]: sdProduct('8001', 9_890_000, 'OutOfStock') }).opts())
-    expect(read.rows.get('8001')!.inStock).toBe(false)
+  it('the real pages read end to end', async () => {
+    const read = await readShopDunkUsed(fakeSite({
+      [shopDunkShelfUrl(1)]: sdShelf([[3815, 4], [5872, 3]]), [at(3815)]: SD.m3815, [at(5872)]: SD.m5872,
+    }).opts())
+    expect(stock(read)).toEqual({
+      '3815-1': 2_590_000, '3815-2': 2_290_000, '3815-3': 'out', '3815-4': 'out', '5872-1': 'out', '5872-2': 'out', '5872-3': 21_690_000, '5872-4': 21_190_000,
+    })
     expect(read.complete).toBe(true)
   })
 
-  it('NO unit in its list ("Sản phẩm tạm hết", 2026-11-23) → inStock=false at the card\'s price; the product page is never fetched', async () => {
-    const site = fakeSite({ ...sdRoutes(), [shopDunkUnitsUrl('8001')]: sdUnits('8001', 0) })
-    const read = await readShopDunkUsed(site.opts())
-    expect(read.rows.get('8001')).toMatchObject({ inStock: false, price: 9_990_000, url: `${SD_ORIGIN}/p-8001` })
-    expect(site.urls()).not.toContain(`${SD_ORIGIN}/p-8001`)
-    expect(read.rows.get('5939')!.inStock).toBe(true)
+  it('every page of a longer shelf is read', async () => {
+    const all = { totalModels: 2, totalUnits: 4, pages: 2 }
+    const read = await readShopDunkUsed(fakeSite({
+      ...routes(), [shopDunkShelfUrl(1)]: sdShelf([[10, 3]], all), [shopDunkShelfUrl(2)]: sdShelf([[20, 1]], { ...all, page: 2 }),
+    }).opts())
+    expect([...read.rows.keys()]).toEqual(['10-1', '10-3', '20-1', '20-3'])
     expect(read.complete).toBe(true)
   })
 
   it.each([
-    ['failing 3 times', 503],
-    ['answering another product\'s list', sdUnits('9999')],
-    ['answering a page that is no unit list', '<html>Đang bảo trì</html>'],
-  ])('a unit list %s → the product is UNKNOWN (never sold out); 1 of 10 → incomplete', async (_, reply) => {
-    const read = await readShopDunkUsed(fakeSite({ ...sdRoutes(), [shopDunkUnitsUrl('8001')]: reply }).opts())
-    expect(read.unknown).toEqual(new Set(['8001']))
-    expect(read.rows.has('8001')).toBe(false)
+    ['fewer models than the shop says', sdShelf([[10, 3]], { totalModels: 2 }), /the shelf says 2 models/],
+    ['fewer units than the shop says', sdShelf([[10, 3], [20, 1]], { totalUnits: 9 }), /and 9 units/],
+    ['an empty shelf', sdShelf([]), /the shelf is empty/],
+    ['a page we do not understand', '<html></html>', /shelf page 1: HTTP 200 but not the page expected/],
+    ['a server error', 503, /shelf page 1: HTTP 503/],
+  ])('⛔ %s → fatal: no model page is read and nothing held is called sold', async (_, shelf, reason) => {
+    const site = fakeSite({ ...routes(), [shopDunkShelfUrl(1)]: shelf })
+    const read = await readShopDunkUsed(site.opts({ held: ['10-3', '99-3'] }))
+    expect(read.complete).toBe(false)
+    expect(read.log.fatal).toBe(true)
+    expect(read.log.reason).toMatch(reason)
+    expect(read.rows.size).toBe(0)
+    expect(read.shelfProven).toBeUndefined()
+    expect(site.urls().every((u) => u === shopDunkShelfUrl(1))).toBe(true)
+  })
+
+  it('what we hold that is out of stock: the grade sold out on its page, or the model gone (off the shelf and 404)', async () => {
+    const site = fakeSite({ ...routes(), [at(30)]: 404, [at(40)]: sdModel(40, []) })
+    const read = await readShopDunkUsed(site.opts({ held: ['30-3', '40-1', '20-1', '10-3'] }))
+    expect(stock(read)).toMatchObject({ '30-3': 'out', '40-1': 'out', '20-1': 'out', '10-3': 600 })
+    expect(read.complete).toBe(true)
+    expect(site.urls().filter((u) => u === at(30))).toHaveLength(1) // a 404 is the answer, not retried
+  })
+
+  it('⛔ a grade we hold that its page no longer describes is UNKNOWN and fails the read (grades renumbered?), never sold', async () => {
+    const renumbered = sdModel(10, [{ grade: 1, price: 900 }, { grade: 13, price: 700 }, { grade: 13, price: 600 }], { grades: [1, 13] })
+    const read = await readShopDunkUsed(fakeSite({ ...routes(), [at(10)]: renumbered }).opts({ held: ['10-3', '20-3'] }))
+    expect(read.unknown).toEqual(new Set(['10-3']))
+    expect(read.rows.has('10-3')).toBe(false)
+    expect(read.complete).toBe(false)
+    expect(read.log.reason).toContain('lack a grade we hold')
+  })
+
+  it('⛔ a page listing fewer units than the shelf just counted calls no grade sold out; what it lists is still priced', async () => {
+    const read = await readShopDunkUsed(fakeSite({ ...routes(), [at(10)]: sdModel(10, [{ grade: 1, price: 900 }]) }).opts({ held: ['10-3'] }))
+    expect(read.unknown).toEqual(new Set(['10-3']))
+    expect(read.rows.get('10-1')).toMatchObject({ inStock: true, price: 900 })
+    expect(read.complete).toBe(true)
+  })
+
+  it('an id of the old site (a plain number) is not asked for and gets no verdict', async () => {
+    const site = fakeSite(routes())
+    const read = await readShopDunkUsed(site.opts({ held: ['4474'] }))
+    expect(site.calls).toHaveLength(3)
+    expect(read.rows.has('4474') || read.unknown.has('4474')).toBe(false)
+  })
+
+  it.each([
+    ['answers 404', 404], ['answers 503', 503], ['lists no unit at all', sdModel(20, [])], ['is another page', '<html></html>'],
+    ['redirects', { status: 302, location: '/page-not-found' }],
+  ])('⛔ a model on the shelf whose page %s is a broken page: its rows are UNKNOWN, the read incomplete', async (_, reply) => {
+    const read = await readShopDunkUsed(fakeSite({ ...routes(), [at(20)]: reply as Reply }).opts({ held: ['20-3'] }))
+    expect(read.unknown).toEqual(new Set(['20-3']))
+    expect(stock(read)).toEqual({ '10-1': 900, '10-3': 600 })
+    expect(read).toMatchObject({ complete: false, log: { fatal: false, failed: 1, reason: '1/2 model pages failed or lack a grade we hold' } })
+  })
+
+  it('⛔ a held model off the shelf whose page only fails is UNKNOWN, never sold', async () => {
+    const read = await readShopDunkUsed(fakeSite({ ...routes(), [at(30)]: 500 }).opts({ held: ['30-3'] }))
+    expect(read.unknown).toEqual(new Set(['30-3']))
     expect(read.complete).toBe(false)
   })
 
-  it('a product page failing twice then answering is fine', async () => {
-    const read = await readShopDunkUsed(fakeSite({ ...sdRoutes(), [`${SD_ORIGIN}/p-8001`]: [502, 502, sdProduct('8001', 9_890_000)] }).opts())
-    expect(read.rows.has('8001')).toBe(true)
+  it('a grade the page contradicts itself about is unknown; the rest of the read stands', async () => {
+    const read = await readShopDunkUsed(fakeSite({ ...routes(), [at(20)]: sdModel(20, [{ grade: 3, price: 500 }], { soldOut: { 1: false } }) }).opts({ held: ['20-1'] }))
+    expect(read.unknown).toEqual(new Set(['20-1']))
+    expect(read.rows.get('20-3')!.inStock).toBe(true)
     expect(read.complete).toBe(true)
   })
 
-  it.each([
-    ['failing 3 times', 503],
-    ['redirected to /page-not-found (measured for a delisted product)', { status: 302, location: '/page-not-found' }],
-  ])('a product page %s → its sku is UNKNOWN, never gone; 1 of 10 is over 2% → incomplete', async (_, reply) => {
-    const read = await readShopDunkUsed(fakeSite({ ...sdRoutes(), [`${SD_ORIGIN}/p-8001`]: reply }).opts())
-    expect(read.unknown).toEqual(new Set(['8001']))
-    expect(read.rows.has('8001')).toBe(false)
-    expect(read).toMatchObject({ complete: false, log: { fatal: false, failed: 1 } })
-    expect(read.log.reason).toBe('1/10 product pages failed')
+  it('a page failing twice then answering is fine', async () => {
+    const read = await readShopDunkUsed(fakeSite({ ...routes(), [at(20)]: [502, 502, sdModel(20, [{ grade: 3, price: 500 }])] }).opts())
+    expect(read).toMatchObject({ complete: true, log: { failed: 0 } })
   })
 
-  it('the 2% rule: 1 failed of 60 is complete, 2 of 60 is not', async () => {
-    const cards = Array.from({ length: 60 }, (_, i) => sdCard(String(9000 + i), `iPhone ${i} | Cũ đẹp 99%`, 1_000_000 + i))
-    const routes = (failing: number): Record<string, Reply> => {
-      const r: Record<string, Reply> = {
-        [`${SD_ORIGIN}/may-cu`]: sdIndex(['/iphone-cu-dep']),
-        [`${SD_ORIGIN}/iphone-cu-dep?pagenumber=1`]: sdListing(cards),
-        [`${SD_ORIGIN}/iphone-cu-dep?pagenumber=2`]: sdListing([]),
-      }
-      for (let i = 0; i < 60; i++) {
-        r[`${SD_ORIGIN}/p-${9000 + i}`] = i < failing ? 500 : sdProduct(String(9000 + i), 2_000_000)
-        r[shopDunkUnitsUrl(String(9000 + i))] = sdUnits(String(9000 + i))
-      }
-      return r
-    }
-    const one = await readShopDunkUsed(fakeSite(routes(1)).opts())
-    expect(one).toMatchObject({ complete: true })
-    expect(one.unknown.size).toBe(1)
-    expect(one.rows.size).toBe(59)
-    const two = await readShopDunkUsed(fakeSite(routes(2)).opts())
-    expect(two.complete).toBe(false)
+  it('a title that declares new goods is left out, as positive evidence', async () => {
+    const read = await readShopDunkUsed(fakeSite({ ...routes(), [at(20)]: sdModel(20, [{ grade: 3, price: 500 }], { name: 'iPhone 17 nguyên seal' }) }).opts({ held: ['20-3'] }))
+    expect(read.newSkus).toEqual(new Set(['20-1', '20-3']))
+    expect(read.skippedNew).toBe(2)
+    expect(read.rows.has('20-3') || read.unknown.has('20-3')).toBe(false)
   })
 
-  it('a category page failing → fatal', async () => {
-    const read = await readShopDunkUsed(fakeSite({ ...sdRoutes(), [`${SD_ORIGIN}/ipad-cu-dep?pagenumber=1`]: 503 }).opts())
-    expect(read).toMatchObject({ complete: false, log: { fatal: true } })
-    expect(read.log.reason).toContain('/ipad-cu-dep page 1: HTTP 503')
-  })
-
-  it('a deadline in the product phase: unread products are unknown, not gone', async () => {
+  it('a deadline after the shelf: every model not reached is unknown, not gone', async () => {
     const DEADLINE = 1_800_000_000_000
     let past = false
     vi.spyOn(Date, 'now').mockImplementation(() => (past ? DEADLINE + 1 : DEADLINE - 60_000))
-    const site = fakeSite(sdRoutes(), (n) => { if (n === 11) past = true }) // 5 listing pages + 3 × (product page + unit list)
-    const read = await readShopDunkUsed(site.opts({ deadline: DEADLINE }))
-    expect(read.rows.size).toBe(3)
-    expect(read.unknown.size).toBe(7)
+    const site = fakeSite(routes(), (n) => { if (n === 2) past = true })
+    const read = await readShopDunkUsed(site.opts({ deadline: DEADLINE, held: ['20-3', '30-3'] }))
+    expect([...read.rows.keys()]).toEqual(['10-1', '10-3'])
+    expect(read.unknown).toEqual(new Set(['20-3', '30-3']))
     expect(read).toMatchObject({ complete: false, log: { fatal: false, reason: 'deadline' } })
   })
 
-  it('new goods are left out — by the card title (product page never fetched) or by the product page name', async () => {
-    const routes = sdRoutes()
-    routes[`${SD_ORIGIN}/ipad-cu-dep?pagenumber=1`] = sdListing([sdCard('8001', 'iPad Air M2 | 128GB | Nguyên seal', 9_990_000), sdCard('8002', 'iPad mini 7 | 128GB', 9_000_000)])
-    routes[`${SD_ORIGIN}/p-8002`] = sdProduct('8002', 9_000_000, 'InStock', 'iPad mini 7 | 128GB | Chưa kích hoạt')
-    routes[shopDunkUnitsUrl('8002')] = sdUnits('8002')
-    const site = fakeSite(routes)
-    const read = await readShopDunkUsed(site.opts())
-    expect(read.skippedNew).toBe(2)
-    expect(site.urls()).not.toContain(shopDunkUnitsUrl('8001'))
-    expect(read.rows.has('8001') || read.rows.has('8002')).toBe(false)
-    expect(site.urls()).not.toContain(`${SD_ORIGIN}/p-8001`)
-    expect(read.complete).toBe(true)
-  })
-
-  it('a host that stops answering: the read stops after five, every product left is unknown', async () => {
-    const routes = sdRoutes()
-    for (const c of realCards) routes[shopDunkUnitsUrl(c.sku)] = 503
-    routes[shopDunkUnitsUrl('8001')] = 503
-    const site = fakeSite(routes)
-    const read = await readShopDunkUsed(site.opts())
-    expect(read.unknown.size).toBe(10)
+  it('a host that stops answering: the read stops after five pages, the rest is unknown', async () => {
+    const models = [1, 2, 3, 4, 5, 6, 7]
+    const site = fakeSite({ [shopDunkShelfUrl(1)]: sdShelf(models.map((m) => [m, 1])), ...Object.fromEntries(models.map((m) => [at(m), 503])) })
+    const read = await readShopDunkUsed(site.opts({ held: ['7-3'] }))
+    expect(site.calls).toHaveLength(1 + 5 * 3)
     expect(read.rows.size).toBe(0)
-    expect(read).toMatchObject({ complete: false, log: { fatal: false, failed: 5 } })
-    expect(site.calls).toHaveLength(5 + 5 * 3)
-  })
-
-  it('a catalogue with no product at all is fatal, never "everything sold"', async () => {
-    const read = await readShopDunkUsed(fakeSite({
-      [`${SD_ORIGIN}/may-cu`]: sdIndex(['/iphone-cu-dep']),
-      [`${SD_ORIGIN}/iphone-cu-dep?pagenumber=1`]: sdListing([]),
-    }).opts())
-    expect(read).toMatchObject({ complete: false, log: { fatal: true, reason: 'no products on any category page' } })
+    expect(read.unknown.has('7-3')).toBe(true)
+    expect(read.complete).toBe(false)
   })
 })
 

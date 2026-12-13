@@ -105,7 +105,7 @@ async function flushRecent(sellerId: string, alsoIds: string[] = []) {
 }
 
 
-/** Minutes a crawl night may take: Hoàng Hà is ~1,093 pages at 1.2 s (~22 min), ShopDunk ~230 (~5 min), read in env
+/** Minutes a crawl night may take: Hoàng Hà is ~1,093 pages at 1.2 s (~22 min), ShopDunk ~10 (seconds), read in env
  * order with the fair-share deadline — so ACCESSTRADE_CRAWL_CAMPAIGNS lists the short one FIRST (shopdunk_web,hoanghamobile)
  * and the long one inherits what it left. eno-cron.sh gives the unit's curl 2,700 s (install-cron-timers.sh). */
 const CRAWL_BUDGET_MIN = 40
@@ -148,7 +148,7 @@ export async function affiliateNight(source: NightSource) {
     let movedOuter: string[] = []
     // ⛔ A FAIR SHARE of what is left, per campaign (codex, gate round 7): one slow shop cannot spend the next one's time.
     // A crawl campaign gets ALL the time left, not a fair share (commit gate, opus): its reads are sequential and of very
-    // different sizes (ShopDunk ~7 min, Hoàng Hà ~23–30), so either env order fits the night's budget.
+    // different sizes (ShopDunk seconds, Hoàng Hà ~23–30 min), so either env order fits the night's budget.
     const share = source === 'crawl' ? { deadline: budget.deadline }
       : { deadline: Date.now() + Math.floor(Math.max(0, budget.deadline - Date.now()) / (campaigns.length - i)) }
     /**
@@ -192,8 +192,13 @@ export async function affiliateNight(source: NightSource) {
       // ⛔ Not approved = the links earn nothing and may not resolve. Report, never guess an id.
       if (!campaignId) { failed++; results.push({ campaign, error: 'not_an_approved_campaign' }); continue }
 
+      // What we show as available now goes WITH the read: ShopDunk takes a model off its shelf with the last unit, so the
+      // reader asks that model's own page instead of leaving it to the floors on absence below (readShopDunkUsed).
+      const shown = source !== 'crawl' ? [] : (await db.listing.findMany({
+        where: { sellerId: seller.id, status: 'active', externalId: { not: null }, ...NOT_NEW_APPLE }, select: { externalId: true },
+      })).flatMap((l) => l.externalId ?? [])
       const feed = source === 'crawl'
-        ? await fetchCrawlPrices(campaign, campaignId, share)
+        ? await fetchCrawlPrices(campaign, campaignId, share, shown)
         : await fetchFeedPrices(campaign, key, campaignId, undefined, share)
       const { prices, unpriced, seenIds, seen, complete, dropped } = feed
       const crawlRead = 'read' in feed ? feed.read : undefined
@@ -247,6 +252,9 @@ export async function affiliateNight(source: NightSource) {
       const offShelf = (l: (typeof held)[number]) => (!!l.externalId && notUsedSkus.has(l.externalId)) || (usedOnly && l.condition !== 'used')
       const nowNew = held.filter((l) => l.status === 'active' && offShelf(l)).map((l) => l.id)
       const activeAll = held.filter((l) => l.status === 'active').length
+      // In stock at the shop, no row here: this job never creates one (scripts/import-accesstrade.ts does), so the night names them.
+      const heldIds = new Set(held.map((l) => l.externalId))
+      const notHeld = source === 'crawl' ? [...prices.keys()].filter((sku) => !heldIds.has(sku)) : []
       // ⛔ ONE RETIRE BUDGET A NIGHT (codex, gate round 5): at most max(MAX_RETIRE_FLOOR, a tenth of the shop's live rows).
       // The not-used pass spends from it first; the ordinary retire below gets what is left — none when it is spent.
       const nightRetireCap = Math.max(MAX_RETIRE_FLOOR, Math.floor(activeAll * MAX_RETIRE_FRACTION))
@@ -272,7 +280,9 @@ export async function affiliateNight(source: NightSource) {
       const goneOut = held.filter((l) => l.status === 'active' && shownSoldOut(l)).map((l) => l.id)
       const soldOut = goneOut.length ? (await applyStockReconcile(db, Prisma, { retire: goneOut, restore: [] })).retired : 0
       retiredNow = [...nowNew, ...goneOut]
-      const soldOutAlarm = goneOut.length > Math.max(0, nightRetireCap - soldNotUsed)
+      // …and red when it takes EVERY row we show, however few: that is also what a shop that changed its ids looks like (the
+      // rows' own pages answer 404 — ShopDunk, 2026-12-04), and a shelf of nine would never reach the budget.
+      const soldOutAlarm = goneOut.length > Math.max(0, nightRetireCap - soldNotUsed) || (goneOut.length > 0 && goneOut.length + nowNew.length === activeAll)
       if (soldOutAlarm || soldOutDistrusted) {
         blocked++
         console.warn('affiliate-prices: %s sold out: %d active rows to sold (budget %d), %d sold-out ids not trusted', campaign, goneOut.length, nightRetireCap, soldOutDistrusted)
@@ -402,7 +412,7 @@ export async function affiliateNight(source: NightSource) {
       const pageChanges = enoRun ? changes.filter((c) => c.from !== c.to) : changes
       const flushed = await flushRecent(seller.id, [...pageChanges.map((c) => c.id), ...(screen?.hide.map((f) => f.id) ?? []), ...nowNew, ...goneOut, ...movedNow, ...drain])
       results.push({
-        campaign, ...(crawlRead ? { crawl: crawlRead } : {}), feedRows: seen, feedDropped: dropped, feedNotUsed: notUsedSkus.size, soldNotUsed, nowNewAlarm, soldOut, ...(soldOutAlarm ? { soldOutAlarm } : {}), ...(soldOutDistrusted ? { soldOutDistrusted } : {}), ...(nowNewAlarm ? { notUsedSample: [...notUsedSkus].slice(0, 5) } : {}), listings: existing.length,
+        campaign, ...(crawlRead ? { crawl: crawlRead } : {}), feedRows: seen, feedDropped: dropped, feedNotUsed: notUsedSkus.size, soldNotUsed, nowNewAlarm, soldOut, ...(soldOutAlarm ? { soldOutAlarm } : {}), ...(soldOutDistrusted ? { soldOutDistrusted } : {}), ...(nowNewAlarm ? { notUsedSample: [...notUsedSkus].slice(0, 5) } : {}), listings: existing.length, ...(notHeld.length ? { notHeld: notHeld.length, notHeldSample: notHeld.slice(0, 5) } : {}),
         changed: written, ...(enoRun ? { enoRun: true, staffLinks } : {}), unchanged, missingFromFeed, stock, mayRetire, cappedOut, ...(drain.length ? { drained: drain.length } : {}),
         matchedActive, activeHeld, retireCandidates: retireCandidates.length, retireCap,
         ...(screen ? restockReport(screen) : screenError ? { restockScreen: { failed: true, candidates: restoreCandidates.length } } : {}),

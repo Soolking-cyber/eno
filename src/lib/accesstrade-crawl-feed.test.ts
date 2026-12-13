@@ -59,6 +59,13 @@ describe('crawlToFeed — the reader\'s verdict, in the feed shape the night rec
     expect(f.seenIds.has('5000') || r.rows.size === 0).toBe(true)
     expect(f.soldOutDistrusted).toBeGreaterThan(0)
   })
+  // ShopDunk's shelf was 7 models on 2026-12-13: a read that matched the shop's totals and asked each model needs no minimum.
+  it('a PROVEN read is trusted with one product in stock — but never incomplete, and never with none', () => {
+    expect(soldOutTrusted(read(shelf(1, 80), { shelfProven: true }))).toBe(true)
+    expect(crawlToFeed(read(shelf(1, 80), { shelfProven: true }), '6800497735607325103').soldOutSkus.size).toBe(80)
+    expect(soldOutTrusted(read(shelf(1, 80), { shelfProven: true, complete: false }))).toBe(false)
+    expect(soldOutTrusted(read(shelf(0, 80), { shelfProven: true }))).toBe(false)
+  })
   it('carries the reader\'s completeness verbatim — an incomplete read retires nothing downstream', () => {
     expect(crawlToFeed(read([row('1')], { complete: false, log: { pages: 9, failed: 1, fatal: true, reason: 'x' } }), '6800497735607325103'))
       .toMatchObject({ complete: false, read: { fatal: true, reason: 'x' } })

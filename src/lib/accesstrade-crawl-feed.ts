@@ -29,7 +29,7 @@ export function trackingLink(campaignId: string, productUrl: string): string {
   return `https://go.isclix.com/deep_link/${ACCESSTRADE_PUBLISHER_ID}/${campaignId}?url=${encodeURIComponent(u.toString())}`
 }
 
-type Reader = (opts: { deadline: number; withPhotos?: boolean }) => Promise<CrawlRead>
+type Reader = (opts: { deadline: number; withPhotos?: boolean; held?: readonly string[] }) => Promise<CrawlRead>
 /** A Map, never an object index (the MERCHANT_NAMES lesson: `READERS['constructor']` is a function). */
 const READERS: ReadonlyMap<string, Reader> = new Map<string, Reader>([
   ['hoanghamobile', readHoangHaUsed],
@@ -50,7 +50,7 @@ export type CrawlFeed = {
   /** Ids whose title now DECLARES new goods — the night's not-used set (retired uncapped, alarmed), never "missing". */
   newSkus: Set<string>
   /**
-   * Ids the shop itself shows as SOLD OUT (a ShopDunk product with no unit — "Sản phẩm tạm hết", or microdata OutOfStock):
+   * Ids the shop itself shows as SOLD OUT (a ShopDunk grade with no unit, or a model whose page is gone):
    * POSITIVE evidence like `newSkus` (owner 2026-11-23: "check should be on availability like this product is out of stock"),
    * so the night sends them to `sold` outside the absence floors (affiliate-night.ts). Empty unless the read is TRUSTED for
    * it (soldOutTrusted); an untrusted read's sold-out ids are UNKNOWN instead (in `seenIds`: never retired as missing).
@@ -76,9 +76,12 @@ export const SOLD_OUT_MAX_SHARE = 0.98
  * evidence), so the read itself must look sane first: COMPLETE, at least SOLD_OUT_MIN_IN_STOCK products in stock, and no
  * more than SOLD_OUT_MAX_SHARE of them sold out. A unit list that starts answering empty for everything (a site change)
  * fails the first floor; one that answers half-empty and half-broken is incomplete (> 2 % unknown).
+ * A `shelfProven` read (ShopDunk since 2026-12-13) needs no such floors: it matched the shop's own totals and asked each
+ * model's own page, and the shelf is small enough (7 models) to fall below them honestly. One thing in stock is enough.
  */
 export function soldOutTrusted(read: CrawlRead): boolean {
   const out = [...read.rows.values()].filter((r) => !r.inStock).length
+  if (read.shelfProven) return read.complete && read.rows.size > out
   return read.complete && read.rows.size - out >= SOLD_OUT_MIN_IN_STOCK && out <= read.rows.size * SOLD_OUT_MAX_SHARE
 }
 
@@ -110,10 +113,13 @@ export function crawlToFeed(read: CrawlRead, campaignId: string): CrawlFeed {
   }
 }
 
-/** Read one crawl campaign inside the night's deadline and map it (no photos: the nightly job never fetches an image). */
-export async function fetchCrawlPrices(campaign: string, campaignId: string, budget: { deadline?: number }): Promise<CrawlFeed> {
+/**
+ * Read one crawl campaign inside the night's deadline and map it (no photos: the nightly job never fetches an image).
+ * `held`: the ids we show as available now (CrawlOpts.held).
+ */
+export async function fetchCrawlPrices(campaign: string, campaignId: string, budget: { deadline?: number }, held: readonly string[]): Promise<CrawlFeed> {
   const reader = READERS.get(campaign)
   if (!reader) throw new Error(`no crawl reader for campaign ${campaign}`)
-  const read = await reader({ deadline: budget.deadline ?? Date.now() + 20 * 60_000, withPhotos: false })
+  const read = await reader({ deadline: budget.deadline ?? Date.now() + 20 * 60_000, withPhotos: false, held })
   return crawlToFeed(read, campaignId)
 }
