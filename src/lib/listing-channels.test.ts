@@ -8,7 +8,7 @@ const T = Date.parse('2026-12-10T03:00:00Z')
 const phone = (o: Partial<ChannelRow> = {}): ChannelRow => ({
   id: 'qa-phone-1', title: 'iPhone 13 128GB, used', description: 'Used iPhone 13, battery 88%, a scratch on the back.', images: ['https://x.test/a.jpg'], price: 7_500_000, currency: 'VND', priceUnit: 'VND',
   listingType: 'sell', categorySlug: 'electronics', categoryName: 'Electronics', subcategorySlug: 'phones-tablets', condition: 'used', status: 'active', verified: true,
-  affiliateUrl: null, inScope: true, updatedAt: T, postedAt: T, ...o,
+  affiliateUrl: null, inScope: true, inSitemap: true, inLastSitemap: true, updatedAt: T, postedAt: T, ...o,
 })
 const by = (r: ReturnType<typeof listingChannels>, c: string) => r.channels.find((x) => x.channel === c)!
 
@@ -20,17 +20,34 @@ describe('one reviewed revision, every channel', () => {
     expect(r.url).toBe('https://eno.vn/listings/qa-phone-1')
   })
   it('before moderation (not verified) nothing is offered anywhere', () => {
-    const r = listingChannels(phone({ verified: false }))
+    const r = listingChannels(phone({ verified: false, inSitemap: false, inLastSitemap: false }))
     expect(r.channels.every((c) => !c.eligible && !c.offered)).toBe(true)
     expect(by(r, 'index_notification').expected).toBe('none')
   })
-  it('a live listing a moderator pulled (verified:false with a publish record) is a REMOVAL, not "never in the sitemap"; no record = none', () => {
-    const pulled = listingChannels(phone({ verified: false, wasPublic: true }))
-    expect(by(pulled, 'index_notification').expected).toBe('remove')
-    expect(by(pulled, 'index_notification').reason).toContain('removal')
-    expect(pulled.channels.every((c) => !c.eligible && !c.offered)).toBe(true)
-    expect(by(listingChannels(phone({ verified: false, wasPublic: false })), 'index_notification').expected).toBe('none')
-    expect(by(listingChannels(phone({ verified: false, wasPublic: true, affiliateUrl: 'https://p.test/x' })), 'index_notification').expected).toBe('none')
+  it('a removal is due only while the last sitemap sent still lists the URL: pulled by a moderator, sold, hidden, or edited down while live', () => {
+    for (const o of [{ verified: false }, { status: 'sold' }, { status: 'hidden' }, { status: 'active' }, { affiliateUrl: 'https://p.test/x' }]) {
+      const due = by(listingChannels(phone({ ...o, inSitemap: false, inLastSitemap: true })), 'index_notification')
+      expect(due, JSON.stringify(o)).toMatchObject({ eligible: false, offered: false, expected: 'remove' })
+      expect(due.reason).toContain('a removal notification is due')
+      // the cron has run since (or the URL was never listed): nothing is due any more
+      const done = by(listingChannels(phone({ ...o, inSitemap: false, inLastSitemap: false })), 'index_notification')
+      expect(done, JSON.stringify(o)).toMatchObject({ eligible: false, offered: false, expected: 'none' })
+      expect(done.reason).toMatch(/^not in the sitemap/)
+    }
+  })
+  it('an unreadable snapshot is UNKNOWN, never "nothing is due"; a live listing in the sitemap needs no snapshot', () => {
+    const r = by(listingChannels(phone({ status: 'sold', inSitemap: false, inLastSitemap: null })), 'index_notification')
+    expect(r).not.toHaveProperty('expected')
+    expect(r.reason).toContain('unknown')
+    expect(by(listingChannels(phone({ inLastSitemap: null })), 'index_notification').expected).toBe('submit')
+  })
+  it('a row that is not live, or out of scope, is never "in the sitemap" whatever the caller says', () => {
+    for (const o of [{ status: 'sold' }, { verified: false }, { inScope: false }]) expect(by(listingChannels(phone({ ...o, inSitemap: true })), 'index_notification')).toMatchObject({ eligible: false, offered: false, expected: 'remove' })
+  })
+  it('a live listing the sitemap leaves out (a thin or repeated import) is public and searchable, never "in the sitemap"', () => {
+    const r = listingChannels(phone({ inSitemap: false, inLastSitemap: false }))
+    expect(r.channels.map((c) => [c.channel, c.eligible])).toEqual([['html', true], ['jsonld', true], ['feed', true], ['mcp', true], ['index_notification', false]])
+    expect(by(r, 'html').reason).toBe('public page, not in the sitemap')
   })
   it('a price change is a new revision, and the markup states the new price', () => {
     const a = listingChannels(phone()), b = listingChannels(phone({ price: 7_000_000, updatedAt: T + 3600_000 }))
@@ -39,14 +56,14 @@ describe('one reviewed revision, every channel', () => {
     expect(revisionOf(phone())).toBe(a.revision) // deterministic
   })
   it('a sold unit is offered nowhere: page noindex, SoldOut markup, out of feed, search and sitemap (removal)', () => {
-    const r = listingChannels(phone({ status: 'sold' }))
+    const r = listingChannels(phone({ status: 'sold', inSitemap: false }))
     expect(r.channels.map((c) => [c.channel, c.eligible, c.offered])).toEqual([['html', true, false], ['jsonld', true, false], ['feed', false, false], ['mcp', false, false], ['index_notification', false, false]])
     expect(by(r, 'jsonld').reason).toContain('SoldOut')
     expect(by(r, 'index_notification').expected).toBe('remove')
     expect(r.revision).not.toBe(listingChannels(phone()).revision)
   })
   it('a withdrawn (hidden) unit has no page, markup, feed row, search hit; a removal is due', () => {
-    const r = listingChannels(phone({ status: 'hidden' }))
+    const r = listingChannels(phone({ status: 'hidden', inSitemap: false }))
     expect(r.channels.every((c) => !c.eligible && !c.offered)).toBe(true)
     expect(by(r, 'index_notification').expected).toBe('remove')
   })
@@ -55,7 +72,6 @@ describe('one reviewed revision, every channel', () => {
       expect(by(listingChannels(phone(o as Partial<ChannelRow>)), 'feed').eligible, JSON.stringify(o)).toBe(false)
     }
     expect(by(listingChannels(phone()), 'feed').reason).toContain('our side only')
-    expect(by(listingChannels(phone({ affiliateUrl: 'https://p.test/x' })), 'index_notification').eligible).toBe(false)
   })
   it('a policy-excluded title is not a feed row', () => {
     // the rule list is the feed's own (product-feed.test.ts holds the words); here only that the same function decides
@@ -121,6 +137,11 @@ describe('exchange body', () => {
     const r = readFileSync(join(__dirname, '../app/api/reach/listing-channels/route.ts'), 'utf8')
     expect(r).toContain("process.env.REACH_LISTING_CHANNELS_EXPORT !== '1'")
     expect(r).toContain('timingSafeEqual')
+    // whether a live row is in the sitemap is the sitemap's answer, never a second copy of its rule
+    expect(r).toContain('submittedListingWhere({ id: { in: live } })')
+    expect(r).toContain("kv.get('indexnow:v1:eno.vn')")
+    const cron = readFileSync(join(__dirname, '../app/api/cron/indexnow/route.ts'), 'utf8')
+    expect(cron).toContain("SNAPSHOT_KEY = 'indexnow:v1:eno.vn'")
     expect(r).toContain('status: 404')
   })
 })

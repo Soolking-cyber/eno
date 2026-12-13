@@ -1,7 +1,7 @@
 // REAL-POSTGRES integration for the second-hand seller journey (task 17): ONE used phone from the calculator to a withdrawal, with each surface's
 // state read from the database at every step. Runs only with ENO_IT_DATABASE_URL pointing at a scratch DB whose NAME ends in `_it` (never
 // the :5433 tunnel); otherwise skipped. Synthetic `it17-*` rows only, removed before and after.
-//   ENO_IT_DATABASE_URL=postgresql://postgres@127.0.0.1:5544/eno_growth_it npx vitest run src/lib/seller-journey.it.test.ts
+//   U=postgresql://postgres@127.0.0.1:5544/eno_growth_it; DATABASE_URL=$U DIRECT_URL=$U ENO_IT_DATABASE_URL=$U npx vitest run src/lib/seller-journey.it.test.ts
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import pg from 'pg'
 import spec from '@/content/tools/used-item-asking-price-calculator.json'
@@ -49,7 +49,8 @@ run('second-hand seller journey on real Postgres', () => {
     return {
       id: r.id, title: r.title, description: r.description, images: JSON.parse(r.images) as string[], price: r.price, currency: r.currency === '₫' ? 'VND' : r.currency, priceUnit: r.priceUnit,
       listingType: r.listingType, categorySlug: r.cat_slug, categoryName: r.cat_name, subcategorySlug: r.subcategorySlug, condition: r.condition, status: r.status,
-      verified: r.verified, affiliateUrl: r.affiliateUrl, inScope: true, updatedAt: r.updatedAt, postedAt: r.postedAt,
+      verified: r.verified, affiliateUrl: r.affiliateUrl, inScope: true, inSitemap: r.verified && r.status === 'active' && !r.affiliateUrl, inLastSitemap: r.verified, // as if the IndexNow cron last ran while it was live
+      updatedAt: r.updatedAt, postedAt: r.postedAt,
     }
   }
   const offered = async (id: string) => Object.fromEntries(listingChannels(await row(id)).channels.map((c) => [c.channel, c.offered]))
@@ -145,6 +146,11 @@ run('second-hand seller journey on real Postgres', () => {
     const { GET } = await import('@/app/api/reach/listing-channels/route')
     const req = (auth?: string, cursor?: string) => new Request(`http://localhost/api/reach/listing-channels?limit=200&since=${encodeURIComponent(new Date(T0 - 60_000).toISOString())}${cursor ? `&cursor=${cursor}` : ''}`, { headers: auth ? { authorization: `Bearer ${auth}` } : {} })
     expect((await GET(req())).status).toBe(401)
+    // two live rows only the sitemap's rule tells apart: a thin import (never submitted) and a member's own post of the same length
+    for (const [id, ext] of [['it17-thin', 'it17-partner-1'], ['it17-member', null]] as const) {
+      await pool.query(`insert into "Listing"(id,title,description,images,price,location,city,"priceUnit","listingType","categoryId","sellerId",status,verified,"externalId","updatedAt")
+        select $1, 'IT17 short text phone ' || $1, 'Short text.', images, price, location, city, "priceUnit", "listingType", "categoryId", "sellerId", 'active', true, $2, now() from "Listing" where id = 'it17-phone'`, [id, ext])
+    }
     type Page = { listings: { listingId: string; status: string; channels: { channel: string; offered: boolean }[] }[]; page: { nextCursor: string | null } }
     const all: Page['listings'] = []
     let cursor: string | undefined
@@ -158,7 +164,9 @@ run('second-hand seller journey on real Postgres', () => {
     }
     const body = { listings: all }
     const mine = all.filter((l) => l.listingId.startsWith('it17-'))
-    expect(mine.map((l) => [l.listingId, l.status, l.channels.some((c) => c.offered)]).sort()).toEqual([['it17-phone', 'sold', false], ['it17-phone-2', 'hidden', false]])
+    expect(mine.map((l) => [l.listingId, l.status, l.channels.some((c) => c.offered)]).sort()).toEqual([['it17-member', 'active', true], ['it17-phone', 'sold', false], ['it17-phone-2', 'hidden', false], ['it17-thin', 'active', true]])
+    const submitted = (id: string) => mine.find((l) => l.listingId === id)!.channels.find((c) => c.channel === 'index_notification')!.offered
+    expect([submitted('it17-member'), submitted('it17-thin')]).toEqual([true, false])
     expect(JSON.stringify(body)).not.toMatch(/IT17 seller|it17-seller|@/)
     process.env.REACH_LISTING_CHANNELS_EXPORT = '0'
     expect((await GET(req(process.env.REACH_OUTCOMES_TOKEN))).status).toBe(404)

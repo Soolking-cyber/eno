@@ -12,8 +12,9 @@ import { listingJsonLd, listingLdKind, type ListingLdInput } from '@/lib/listing
  *   feed                the Google Shopping feed query (api/feeds/google-shopping/route.ts: verified, active, no affiliate link, a 'sell'
  *                       row in a product category, no rate unit, not a policy-excluded title)
  *   mcp                 the public buyer search (api/mcp/search): searchable verified+active; a sold id still answers, status "sold"
- *   index_notification  the sitemap the IndexNow cron diffs (sitemap.ts submittedListingWhere: verified, active, no affiliate link); a row
- *                       that leaves it (sold, hidden) is a REMOVAL notification
+ *   index_notification  the sitemap the IndexNow cron diffs. Two facts, both READ by the caller and never inferred from the row: the sitemap's
+ *                       own rule takes it now (sitemap.ts submittedListingWhere; it also leaves out thin and repeated imports), and the
+ *                       snapshot the cron diffs against still lists it. In the snapshot but not in the sitemap = a REMOVAL is due
  * ⛔ "eligible" is OUR side only: nothing here says a destination (Merchant Center, Bing, an AI answer) accepted a peer-to-peer item or
  * shows it. Acceptance, rejection and visibility are separate evidence, recorded in Reach only when a provider reports them.
  * ⛔ A SOLD OR WITHDRAWN UNIT IS `offered: false` ON EVERY CHANNEL, because each of them reads `status` live.
@@ -42,12 +43,13 @@ export type ChannelRow = {
   affiliateUrl: string | null
   /** Inside this edition's scope (edition-scope.ts: not the visa desk, not a teacher profile). */
   inScope: boolean
+  /** The sitemap's own rule takes this row NOW (submittedListingWhere). Required, so a caller that forgot to ask fails the build. */
+  inSitemap: boolean
   /**
-   * EVIDENCE THE LISTING WAS PUBLIC BEFORE (a publish record: its URL was in the sitemap snapshot the IndexNow cron keeps, or a compliance
-   * takedown/restore is on file). A moderation takedown writes `verified: false`, which alone looks like "never reviewed"; this is what
-   * tells a removal from a listing that was never public. Absent = no evidence.
+   * The snapshot the IndexNow cron diffs against still lists its URL. With `inSitemap` false the next run reports a removal; once that run has
+   * happened the URL is out of the snapshot and nothing is due. null = the snapshot could not be read: then `expected` is left out, never 'none'.
    */
-  wasPublic?: boolean
+  inLastSitemap: boolean | null
   updatedAt: Date | number
   postedAt: Date | number
 }
@@ -58,7 +60,7 @@ export type ChannelState = {
   eligible: boolean
   /** The channel presents the unit as available right now. */
   offered: boolean
-  /** For the notification channel: what the next notification would be. */
+  /** For the notification channel: what the next notification would be. Absent = unknown (the last sitemap snapshot could not be read). */
   expected?: 'submit' | 'remove' | 'none'
   reason: string
 }
@@ -111,15 +113,16 @@ export function listingChannels(r: ChannelRow): ListingChannels {
 
   const feedEligible = active && !r.affiliateUrl && feedListingTypes().includes(r.listingType) && feedCategories().includes(r.categorySlug)
     && !FEED_EXCLUDED_PRICE_UNITS.includes(r.priceUnit ?? '') && r.price > 0 && feedExcluded(r.title) === null
-  const sitemapEligible = active && !r.affiliateUrl
-  const wasPublic = (r.verified || r.wasPublic === true) && r.inScope && !r.affiliateUrl
+  const inSitemap = active && r.inSitemap // the sitemap's rule never takes a row that is not live; a caller's slip cannot say it does
+  const removalDue = !inSitemap && r.inLastSitemap === true
+  const outOfSitemap = active ? 'live, but the sitemap leaves it out: a thin or repeated import, or an affiliate link' : stateWord
 
   const channels: ChannelState[] = [
-    { channel: 'html', eligible: viewable, offered: active, reason: why(viewable, active ? 'public page, indexable' : 'public page, noindex (sold)', `no public page (${stateWord})`) },
+    { channel: 'html', eligible: viewable, offered: active, reason: why(viewable, !active ? 'public page, noindex (sold)' : inSitemap ? 'public page, indexable' : 'public page, not in the sitemap', `no public page (${stateWord})`) },
     { channel: 'jsonld', eligible: !!ld, offered: ldOffered, reason: ld ? (ldOffered ? 'Product with an in-stock Offer' : 'Product states SoldOut') : `no Product markup (${viewable ? 'not a priced goods listing' : stateWord})` },
     { channel: 'feed', eligible: feedEligible, offered: feedEligible, reason: why(feedEligible, 'would be in the Google Shopping feed (our side only; Google has not been asked)', active ? 'not a feed row (category, type, unit, policy or link rule)' : `not in the feed (${stateWord})`) },
     { channel: 'mcp', eligible: active, offered: active, reason: why(active, 'returned by public search', viewable ? 'answers by id with status sold; not searchable' : `not served (${stateWord})`) },
-    { channel: 'index_notification', eligible: sitemapEligible, offered: sitemapEligible, expected: sitemapEligible ? 'submit' : wasPublic ? 'remove' : 'none', reason: why(sitemapEligible, 'in the sitemap the notification job diffs', wasPublic ? `left the sitemap (${stateWord}): a removal notification` : 'never in the sitemap') },
+    { channel: 'index_notification', eligible: inSitemap, offered: inSitemap, ...(inSitemap || r.inLastSitemap !== null ? { expected: inSitemap ? 'submit' as const : removalDue ? 'remove' as const : 'none' as const } : {}), reason: why(inSitemap, 'in the sitemap the notification job diffs', removalDue ? `left the sitemap (${outOfSitemap}): a removal notification is due` : `not in the sitemap (${outOfSitemap})${r.inLastSitemap === null ? '; whether a removal is due is unknown' : ''}`) },
   ]
   return { listingId: r.id, url: listingPublicUrl(r.id), status: r.status, viewable, ...(viewable ? { price: r.price, revision: revisionOf(r) } : {}), currency: r.currency, revisedAt: new Date(ms(r.updatedAt)).toISOString(), channels }
 }
