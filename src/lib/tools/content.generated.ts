@@ -6,18 +6,19 @@ import t1 from '@/content/tools/break-lease-early-cost-calculator.json'
 import t2 from '@/content/tools/cleaner-or-live-in-helper-cost-calculator.json'
 import t3 from '@/content/tools/electricity-bill-calculator.json'
 import t4 from '@/content/tools/fuel-cost-per-month-calculator.json'
-import t5 from '@/content/tools/home-loan-payment-calculator.json'
-import t6 from '@/content/tools/installment-plan-true-cost-calculator.json'
-import t7 from '@/content/tools/motorbike-rent-vs-buy-calculator.json'
-import t8 from '@/content/tools/moving-truck-trips-calculator.json'
-import t9 from '@/content/tools/prepay-rent-discount-calculator.json'
-import t10 from '@/content/tools/rental-electricity-bill-calculator.json'
-import t11 from '@/content/tools/rental-yield-calculator.json'
-import t12 from '@/content/tools/roommate-rent-split-calculator.json'
-import t13 from '@/content/tools/school-fees-total-cost-calculator.json'
-import t14 from '@/content/tools/sell-or-move-furniture-calculator.json'
-import t15 from '@/content/tools/shared-or-full-container-shipping-calculator.json'
-import t16 from '@/content/tools/used-item-asking-price-calculator.json'
+import t5 from '@/content/tools/gross-to-net-salary-calculator.json'
+import t6 from '@/content/tools/home-loan-payment-calculator.json'
+import t7 from '@/content/tools/installment-plan-true-cost-calculator.json'
+import t8 from '@/content/tools/motorbike-rent-vs-buy-calculator.json'
+import t9 from '@/content/tools/moving-truck-trips-calculator.json'
+import t10 from '@/content/tools/prepay-rent-discount-calculator.json'
+import t11 from '@/content/tools/rental-electricity-bill-calculator.json'
+import t12 from '@/content/tools/rental-yield-calculator.json'
+import t13 from '@/content/tools/roommate-rent-split-calculator.json'
+import t14 from '@/content/tools/school-fees-total-cost-calculator.json'
+import t15 from '@/content/tools/sell-or-move-furniture-calculator.json'
+import t16 from '@/content/tools/shared-or-full-container-shipping-calculator.json'
+import t17 from '@/content/tools/used-item-asking-price-calculator.json'
 
 export const TOOL_CONTENT: Readonly<Record<string, unknown>> = {
   'air-conditioner-running-cost-calculator': t0,
@@ -25,16 +26,17 @@ export const TOOL_CONTENT: Readonly<Record<string, unknown>> = {
   'cleaner-or-live-in-helper-cost-calculator': t2,
   'electricity-bill-calculator': t3,
   'fuel-cost-per-month-calculator': t4,
-  'home-loan-payment-calculator': t5,
-  'installment-plan-true-cost-calculator': t6,
-  'motorbike-rent-vs-buy-calculator': t7,
-  'moving-truck-trips-calculator': t8,
-  'prepay-rent-discount-calculator': t9,
-  'rental-electricity-bill-calculator': t10,
-  'rental-yield-calculator': t11,
-  'roommate-rent-split-calculator': t12,
-  'school-fees-total-cost-calculator': t13,
-  'sell-or-move-furniture-calculator': t14,
-  'shared-or-full-container-shipping-calculator': t15,
-  'used-item-asking-price-calculator': t16,
+  'gross-to-net-salary-calculator': t5,
+  'home-loan-payment-calculator': t6,
+  'installment-plan-true-cost-calculator': t7,
+  'motorbike-rent-vs-buy-calculator': t8,
+  'moving-truck-trips-calculator': t9,
+  'prepay-rent-discount-calculator': t10,
+  'rental-electricity-bill-calculator': t11,
+  'rental-yield-calculator': t12,
+  'roommate-rent-split-calculator': t13,
+  'school-fees-total-cost-calculator': t14,
+  'sell-or-move-furniture-calculator': t15,
+  'shared-or-full-container-shipping-calculator': t16,
+  'used-item-asking-price-calculator': t17,
 }

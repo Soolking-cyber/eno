@@ -1,0 +1,529 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "A resident pays no salary tax when the salary minus the employee insurance stays at or below the personal deduction of 15,500,000 đ a month, plus 6,200,000 đ for each registered dependant. With no dependants that works out at a gross salary of roughly 17.3 million đ a month.",
+        "vi": "Cá nhân cư trú không phải nộp thuế tiền lương khi lương sau khi trừ bảo hiểm bắt buộc không vượt mức giảm trừ bản thân 15.500.000 đ mỗi tháng, cộng 6.200.000 đ cho mỗi người phụ thuộc đã đăng ký. Nếu không có người phụ thuộc, mức này tương đương lương Gross khoảng 17,3 triệu đồng mỗi tháng."
+      },
+      "q": {
+        "en": "How much salary is tax-free in Vietnam in 2026?",
+        "vi": "Năm 2026 lương bao nhiêu thì không phải nộp thuế thu nhập cá nhân?"
+      }
+    },
+    {
+      "a": {
+        "en": "A Vietnamese employee pays 10.5% in total: 8% social insurance, 1.5% health insurance and 1% unemployment insurance. Social and health insurance stop growing above 50,600,000 đ a month. Unemployment insurance stops growing above 20 times the regional minimum wage.",
+        "vi": "Người lao động Việt Nam đóng tổng cộng 10,5%: 8% bảo hiểm xã hội, 1,5% bảo hiểm y tế và 1% bảo hiểm thất nghiệp. Bảo hiểm xã hội và bảo hiểm y tế chỉ tính tối đa trên 50.600.000 đ mỗi tháng. Bảo hiểm thất nghiệp chỉ tính tối đa trên 20 lần lương tối thiểu vùng."
+      },
+      "q": {
+        "en": "What percentage of my salary goes to insurance?",
+        "vi": "Người lao động đóng bao nhiêu phần trăm lương cho bảo hiểm?"
+      }
+    },
+    {
+      "a": {
+        "en": "From the 2026 tax year, Law 109/2025/QH15 taxes monthly taxable income in five bands. The rates are 5% up to 10 million đ, 10% from 10 to 30 million, 20% from 30 to 60 million, 30% from 60 to 100 million and 35% above 100 million. Each rate applies only to the part of the income inside its band.",
+        "vi": "Từ kỳ tính thuế năm 2026, Luật số 109/2025/QH15 áp dụng biểu thuế 5 bậc cho thu nhập tính thuế hằng tháng. Các mức là 5% đến 10 triệu đồng, 10% từ trên 10 đến 30 triệu, 20% từ trên 30 đến 60 triệu, 30% từ trên 60 đến 100 triệu và 35% với phần trên 100 triệu. Mỗi mức thuế suất chỉ áp dụng cho phần thu nhập nằm trong bậc đó."
+      },
+      "q": {
+        "en": "What are the personal income tax bands for salaries?",
+        "vi": "Biểu thuế thu nhập cá nhân với tiền lương hiện nay ra sao?"
+      }
+    },
+    {
+      "a": {
+        "en": "The gross salary is the figure before deductions. The net salary is what reaches your bank account after the employee insurance and personal income tax are taken off. When comparing job offers, compare the net figures, or turn each gross figure into net first.",
+        "vi": "Lương Gross là mức lương trước khi trừ các khoản. Lương Net là số tiền về tài khoản sau khi đã trừ bảo hiểm của người lao động và thuế thu nhập cá nhân. Khi so sánh các lời mời làm việc, hãy so lương Net, hoặc đổi từng mức Gross sang Net trước."
+      },
+      "q": {
+        "en": "What is the difference between a gross and a net salary?",
+        "vi": "Lương Gross và lương Net khác nhau thế nào?"
+      }
+    },
+    {
+      "a": {
+        "en": "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.",
+        "vi": "Không. Công cụ chạy trên trình duyệt của bạn, và những gì bạn nhập không được lưu hay gửi đi đâu."
+      },
+      "q": {
+        "en": "Is anything I type stored?",
+        "vi": "Những gì tôi nhập có được lưu không?"
+      }
+    }
+  ],
+  "slug": "gross-to-net-salary-calculator",
+  "intro": {
+    "en": "Net pay is the gross salary minus the employee's social, health and unemployment insurance, minus personal income tax on what is left after the personal and dependant deductions. Enter the gross monthly salary in your offer or contract, the number of registered dependants and the minimum-wage region of your workplace. You will see each deduction and your monthly take-home pay.",
+    "vi": "Lương thực nhận bằng lương Gross trừ bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp của người lao động, rồi trừ tiếp thuế thu nhập cá nhân tính trên phần còn lại sau giảm trừ bản thân và người phụ thuộc. Nhập lương Gross hằng tháng ghi trong thư mời hoặc hợp đồng, số người phụ thuộc đã đăng ký và vùng lương tối thiểu nơi bạn làm việc. Công cụ sẽ cho biết từng khoản bị trừ và số tiền bạn thực nhận mỗi tháng."
+  },
+  "notes": [
+    {
+      "text": {
+        "en": "The salary is above the cap, so social and health insurance are charged on the capped amount only.",
+        "vi": "Lương vượt mức trần, nên bảo hiểm xã hội và bảo hiểm y tế chỉ tính trên mức trần."
+      },
+      "when": "gross > insuranceCap"
+    },
+    {
+      "text": {
+        "en": "The salary is above 20 times the regional minimum wage, so unemployment insurance is charged on that cap only.",
+        "vi": "Lương vượt 20 lần lương tối thiểu vùng, nên bảo hiểm thất nghiệp chỉ tính trên mức trần đó."
+      },
+      "when": "gross > uiCapTimes * region"
+    },
+    {
+      "text": {
+        "en": "After insurance and the deductions nothing is left to tax, so no personal income tax is due.",
+        "vi": "Sau khi trừ bảo hiểm và các khoản giảm trừ không còn thu nhập tính thuế, nên không phải nộp thuế thu nhập cá nhân."
+      },
+      "when": "gross > 0 and taxable == 0"
+    }
+  ],
+  "rates": [
+    {
+      "id": "siRate",
+      "asOf": "2026-12-11",
+      "unit": "percent",
+      "label": {
+        "en": "Employee social insurance",
+        "vi": "Bảo hiểm xã hội người lao động đóng"
+      },
+      "value": 8,
+      "source": {
+        "url": "https://mangden.quangngai.gov.vn/tin-tuc/thong-tin-chi-dao-dieu-hanh-cua-ubnd-tinh-chu-tich-ubnd-tinh/hoat-dong-cua-lanh-dao/cac-chinh-sach-moi/tu-01-01-2026-quoc-hoi-tang-luong-vien-chuc-len-it-nhat-58-va-cao-nhat-len-toi-127-khi-tinh-muc-dong-bao-hiem-that-nghie.html",
+        "name": "Cổng thông tin điện tử xã Măng Đen, Quảng Ngãi"
+      }
+    },
+    {
+      "id": "hiRate",
+      "asOf": "2026-12-11",
+      "unit": "percent",
+      "label": {
+        "en": "Employee health insurance",
+        "vi": "Bảo hiểm y tế người lao động đóng"
+      },
+      "value": 1.5,
+      "source": {
+        "url": "https://mangden.quangngai.gov.vn/tin-tuc/thong-tin-chi-dao-dieu-hanh-cua-ubnd-tinh-chu-tich-ubnd-tinh/hoat-dong-cua-lanh-dao/cac-chinh-sach-moi/tu-01-01-2026-quoc-hoi-tang-luong-vien-chuc-len-it-nhat-58-va-cao-nhat-len-toi-127-khi-tinh-muc-dong-bao-hiem-that-nghie.html",
+        "name": "Cổng thông tin điện tử xã Măng Đen, Quảng Ngãi"
+      }
+    },
+    {
+      "id": "uiRate",
+      "asOf": "2026-12-11",
+      "unit": "percent",
+      "label": {
+        "en": "Employee unemployment insurance",
+        "vi": "Bảo hiểm thất nghiệp người lao động đóng"
+      },
+      "value": 1,
+      "source": {
+        "url": "https://mangden.quangngai.gov.vn/tin-tuc/thong-tin-chi-dao-dieu-hanh-cua-ubnd-tinh-chu-tich-ubnd-tinh/hoat-dong-cua-lanh-dao/cac-chinh-sach-moi/tu-01-01-2026-quoc-hoi-tang-luong-vien-chuc-len-it-nhat-58-va-cao-nhat-len-toi-127-khi-tinh-muc-dong-bao-hiem-that-nghie.html",
+        "name": "Cổng thông tin điện tử xã Măng Đen, Quảng Ngãi"
+      }
+    },
+    {
+      "id": "insuranceCap",
+      "asOf": "2026-12-11",
+      "unit": "money",
+      "label": {
+        "en": "Social insurance salary cap",
+        "vi": "Mức trần tiền lương đóng BHXH"
+      },
+      "value": 50600000,
+      "source": {
+        "url": "https://binhmy.ninhbinh.gov.vn/en/tu-1-7-2026-dieu-chinh-muc-dong-huong-bao-hiem-xa-hoi-bao-hiem-y-te-theo-luong-co-so-moi",
+        "name": "UBND xã Bình Mỹ, Ninh Bình"
+      }
+    },
+    {
+      "id": "uiCapTimes",
+      "asOf": "2026-12-11",
+      "unit": "number",
+      "label": {
+        "en": "Unemployment insurance cap, times regional minimum wage",
+        "vi": "Trần đóng BHTN, số lần lương tối thiểu vùng"
+      },
+      "value": 20,
+      "source": {
+        "url": "https://mangden.quangngai.gov.vn/tin-tuc/thong-tin-chi-dao-dieu-hanh-cua-ubnd-tinh-chu-tich-ubnd-tinh/hoat-dong-cua-lanh-dao/cac-chinh-sach-moi/tu-01-01-2026-quoc-hoi-tang-luong-vien-chuc-len-it-nhat-58-va-cao-nhat-len-toi-127-khi-tinh-muc-dong-bao-hiem-that-nghie.html",
+        "name": "Cổng thông tin điện tử xã Măng Đen, Quảng Ngãi"
+      }
+    },
+    {
+      "id": "personalDeduction",
+      "asOf": "2026-12-11",
+      "unit": "money",
+      "label": {
+        "en": "Personal deduction a month",
+        "vi": "Giảm trừ bản thân mỗi tháng"
+      },
+      "value": 15500000,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/nghi-quyet-110-2025-ubtvqh15-dieu-chinh-muc-giam-tru-gia-canh-cua-thue-thu-nhap-ca-nhan-119251110101313787.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "dependantDeduction",
+      "asOf": "2026-12-11",
+      "unit": "money",
+      "label": {
+        "en": "Deduction per dependant a month",
+        "vi": "Giảm trừ mỗi người phụ thuộc"
+      },
+      "value": 6200000,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/nghi-quyet-110-2025-ubtvqh15-dieu-chinh-muc-giam-tru-gia-canh-cua-thue-thu-nhap-ca-nhan-119251110101313787.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "band1",
+      "asOf": "2026-12-11",
+      "unit": "number",
+      "label": {
+        "en": "Top of tax band 1, million đồng a month",
+        "vi": "Mức trên của bậc thuế 1, triệu đồng/tháng"
+      },
+      "value": 10,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/chi-tiet-bieu-thue-thu-nhap-ca-nhan-luy-tien-tung-phan-119260327091407544.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "band2",
+      "asOf": "2026-12-11",
+      "unit": "number",
+      "label": {
+        "en": "Top of tax band 2, million đồng a month",
+        "vi": "Mức trên của bậc thuế 2, triệu đồng/tháng"
+      },
+      "value": 30,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/chi-tiet-bieu-thue-thu-nhap-ca-nhan-luy-tien-tung-phan-119260327091407544.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "band3",
+      "asOf": "2026-12-11",
+      "unit": "number",
+      "label": {
+        "en": "Top of tax band 3, million đồng a month",
+        "vi": "Mức trên của bậc thuế 3, triệu đồng/tháng"
+      },
+      "value": 60,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/chi-tiet-bieu-thue-thu-nhap-ca-nhan-luy-tien-tung-phan-119260327091407544.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "band4",
+      "asOf": "2026-12-11",
+      "unit": "number",
+      "label": {
+        "en": "Top of tax band 4, million đồng a month",
+        "vi": "Mức trên của bậc thuế 4, triệu đồng/tháng"
+      },
+      "value": 100,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/chi-tiet-bieu-thue-thu-nhap-ca-nhan-luy-tien-tung-phan-119260327091407544.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "rate1",
+      "asOf": "2026-12-11",
+      "unit": "percent",
+      "label": {
+        "en": "Tax rate, band 1",
+        "vi": "Thuế suất bậc 1"
+      },
+      "value": 5,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/chi-tiet-bieu-thue-thu-nhap-ca-nhan-luy-tien-tung-phan-119260327091407544.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "rate2",
+      "asOf": "2026-12-11",
+      "unit": "percent",
+      "label": {
+        "en": "Tax rate, band 2",
+        "vi": "Thuế suất bậc 2"
+      },
+      "value": 10,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/chi-tiet-bieu-thue-thu-nhap-ca-nhan-luy-tien-tung-phan-119260327091407544.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "rate3",
+      "asOf": "2026-12-11",
+      "unit": "percent",
+      "label": {
+        "en": "Tax rate, band 3",
+        "vi": "Thuế suất bậc 3"
+      },
+      "value": 20,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/chi-tiet-bieu-thue-thu-nhap-ca-nhan-luy-tien-tung-phan-119260327091407544.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "rate4",
+      "asOf": "2026-12-11",
+      "unit": "percent",
+      "label": {
+        "en": "Tax rate, band 4",
+        "vi": "Thuế suất bậc 4"
+      },
+      "value": 30,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/chi-tiet-bieu-thue-thu-nhap-ca-nhan-luy-tien-tung-phan-119260327091407544.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "rate5",
+      "asOf": "2026-12-11",
+      "unit": "percent",
+      "label": {
+        "en": "Tax rate, band 5",
+        "vi": "Thuế suất bậc 5"
+      },
+      "value": 35,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/chi-tiet-bieu-thue-thu-nhap-ca-nhan-luy-tien-tung-phan-119260327091407544.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    }
+  ],
+  "tests": [
+    {
+      "expect": {
+        "netPay": 26215000,
+        "taxable": 11350000,
+        "incomeTax": 635000,
+        "insurance": 3150000,
+        "deductionShare": 12.62
+      },
+      "inputs": {
+        "gross": 30000000,
+        "region": 5310000,
+        "dependants": 0
+      }
+    },
+    {
+      "expect": {
+        "netPay": 68594400,
+        "taxable": 46493000,
+        "incomeTax": 5798600,
+        "insurance": 5607000
+      },
+      "inputs": {
+        "gross": 80000000,
+        "region": 4730000,
+        "dependants": 2
+      }
+    },
+    {
+      "expect": {
+        "netPay": 148489450,
+        "taxable": 172753000,
+        "incomeTax": 45963550,
+        "insurance": 5547000
+      },
+      "inputs": {
+        "gross": 200000000,
+        "region": 3700000,
+        "dependants": 1
+      }
+    },
+    {
+      "expect": {
+        "netPay": 13425000,
+        "taxable": 0,
+        "incomeTax": 0,
+        "insurance": 1575000
+      },
+      "inputs": {
+        "gross": 15000000,
+        "region": 4140000,
+        "dependants": 0
+      }
+    },
+    {
+      "expect": {
+        "netPay": 0,
+        "incomeTax": 0,
+        "insurance": 0,
+        "deductionShare": 0
+      },
+      "inputs": {
+        "gross": 0,
+        "region": 5310000,
+        "dependants": 0
+      }
+    }
+  ],
+  "title": {
+    "en": "Gross to net salary calculator for Vietnam",
+    "vi": "Tính lương Gross sang Net tại Việt Nam"
+  },
+  "inputs": [
+    {
+      "id": "gross",
+      "max": 10000000000,
+      "min": 0,
+      "help": {
+        "en": "The salary before insurance and tax, as written in the offer or contract.",
+        "vi": "Mức lương trước khi trừ bảo hiểm và thuế, ghi trong thư mời hoặc hợp đồng."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Gross monthly salary",
+        "vi": "Lương Gross mỗi tháng"
+      },
+      "default": 30000000
+    },
+    {
+      "id": "dependants",
+      "max": 20,
+      "min": 0,
+      "help": {
+        "en": "People you have registered as dependants with the tax office, such as children.",
+        "vi": "Số người bạn đã đăng ký người phụ thuộc với cơ quan thuế, ví dụ con cái."
+      },
+      "kind": "number",
+      "label": {
+        "en": "Registered dependants",
+        "vi": "Số người phụ thuộc đã đăng ký"
+      },
+      "default": 0
+    },
+    {
+      "id": "region",
+      "max": 5310000,
+      "min": 3700000,
+      "help": {
+        "en": "The region of your workplace. Central Hanoi and Ho Chi Minh City are Region I.",
+        "vi": "Vùng nơi bạn làm việc. Nội thành Hà Nội và TP. Hồ Chí Minh thuộc vùng I."
+      },
+      "kind": "choice",
+      "label": {
+        "en": "Minimum-wage region",
+        "vi": "Vùng lương tối thiểu"
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "Region I: 5,310,000 đ",
+            "vi": "Vùng I: 5.310.000 đ"
+          },
+          "value": 5310000
+        },
+        {
+          "label": {
+            "en": "Region II: 4,730,000 đ",
+            "vi": "Vùng II: 4.730.000 đ"
+          },
+          "value": 4730000
+        },
+        {
+          "label": {
+            "en": "Region III: 4,140,000 đ",
+            "vi": "Vùng III: 4.140.000 đ"
+          },
+          "value": 4140000
+        },
+        {
+          "label": {
+            "en": "Region IV: 3,700,000 đ",
+            "vi": "Vùng IV: 3.700.000 đ"
+          },
+          "value": 3700000
+        }
+      ],
+      "default": 5310000
+    }
+  ],
+  "example": {
+    "inputs": {
+      "gross": 30000000,
+      "region": 5310000,
+      "dependants": 1
+    }
+  },
+  "outputs": [
+    {
+      "id": "insurance",
+      "label": {
+        "en": "Employee insurance a month",
+        "vi": "Bảo hiểm người lao động đóng"
+      },
+      "format": "money",
+      "formula": "round(min(gross, insuranceCap) * (siRate + hiRate) / 100 + min(gross, uiCapTimes * region) * uiRate / 100)"
+    },
+    {
+      "id": "taxable",
+      "label": {
+        "en": "Taxable income a month",
+        "vi": "Thu nhập tính thuế mỗi tháng"
+      },
+      "format": "money",
+      "formula": "max(0, gross - insurance - personalDeduction - dependants * dependantDeduction)"
+    },
+    {
+      "id": "incomeTax",
+      "label": {
+        "en": "Personal income tax a month",
+        "vi": "Thuế thu nhập cá nhân mỗi tháng"
+      },
+      "format": "money",
+      "formula": "round((rate1 * taxable + (rate2 - rate1) * max(0, taxable - band1 * 1000 * 1000) + (rate3 - rate2) * max(0, taxable - band2 * 1000 * 1000) + (rate4 - rate3) * max(0, taxable - band3 * 1000 * 1000) + (rate5 - rate4) * max(0, taxable - band4 * 1000 * 1000)) / 100)"
+    },
+    {
+      "id": "netPay",
+      "label": {
+        "en": "Net take-home pay a month",
+        "vi": "Lương thực nhận mỗi tháng"
+      },
+      "format": "money",
+      "formula": "gross - insurance - incomeTax"
+    },
+    {
+      "id": "deductionShare",
+      "label": {
+        "en": "Share of gross deducted",
+        "vi": "Tỷ lệ bị khấu trừ trên lương Gross"
+      },
+      "format": "percent",
+      "formula": "if(gross > 0, (insurance + incomeTax) / gross * 100, 0)"
+    }
+  ],
+  "related": [
+    "/c/jobs",
+    "/rent-affordability-calculator",
+    "/tools"
+  ],
+  "version": 1,
+  "howItWorks": {
+    "en": "Insurance: the employee pays 8% social insurance and 1.5% health insurance on the salary, capped at 20 times the reference level. That cap is 50,600,000 đ a month since the base salary rose to 2,530,000 đ under Decree 161/2026/NĐ-CP. The employee also pays 1% unemployment insurance, capped at 20 times the regional minimum wage. The rates come from the 2024 Law on Social Insurance and the 2025 Law on Employment. The regional minimum wages come from Decree 293/2025/NĐ-CP.\n\nTax: the insurance, a personal deduction of 15,500,000 đ and 6,200,000 đ per dependant are taken off the gross salary. These deductions are set by Resolution 110/2025/UBTVQH15. Whatever is left is taxed in five bands under Law 109/2025/QH15: 5% up to 10 million, 10% from 10 to 30 million, 20% from 30 to 60 million, 30% from 60 to 100 million and 35% above that.\n\nNet pay is the gross salary minus the insurance and the tax.",
+    "vi": "Bảo hiểm: người lao động đóng 8% bảo hiểm xã hội và 1,5% bảo hiểm y tế trên tiền lương, tối đa bằng 20 lần mức tham chiếu. Từ khi lương cơ sở tăng lên 2.530.000 đ theo Nghị định 161/2026/NĐ-CP, mức trần này là 50.600.000 đ mỗi tháng. Người lao động còn đóng 1% bảo hiểm thất nghiệp, tối đa bằng 20 lần lương tối thiểu vùng. Các tỷ lệ này theo Luật Bảo hiểm xã hội 2024 và Luật Việc làm 2025. Lương tối thiểu vùng theo Nghị định 293/2025/NĐ-CP.\n\nThuế: lương Gross được trừ đi tiền bảo hiểm, mức giảm trừ bản thân 15.500.000 đ và 6.200.000 đ cho mỗi người phụ thuộc. Các mức giảm trừ này do Nghị quyết 110/2025/UBTVQH15 quy định. Phần còn lại chịu thuế theo biểu 5 bậc của Luật số 109/2025/QH15: 5% đến 10 triệu, 10% từ trên 10 đến 30 triệu, 20% từ trên 30 đến 60 triệu, 30% từ trên 60 đến 100 triệu và 35% với phần trên 100 triệu.\n\nLương thực nhận bằng lương Gross trừ tiền bảo hiểm và tiền thuế."
+  },
+  "description": {
+    "en": "Turn a monthly gross salary in Vietnam into take-home pay after employee insurance and personal income tax, with dependants and the wage region.",
+    "vi": "Đổi lương Gross hằng tháng sang lương thực nhận sau khi trừ bảo hiểm bắt buộc và thuế thu nhập cá nhân, có tính người phụ thuộc và vùng lương."
+  },
+  "limitations": {
+    "en": "It assumes the whole gross salary is the insurance base and is taxable, with no tax-exempt allowances.\nIt is for tax residents: a non-resident pays a flat 20% on Vietnamese income instead.\nForeign employees do not pay unemployment insurance, so their deduction is 1% lower.\nThe monthly tax is an estimate. The final figure is settled for the whole tax year.\nA salary below the regional minimum wage is not lawful for a full-time job, and the insurance floor is ignored here.",
+    "vi": "Công cụ coi toàn bộ lương Gross là lương đóng bảo hiểm và là thu nhập chịu thuế, không có phụ cấp được miễn thuế.\nCông cụ chỉ áp dụng cho cá nhân cư trú. Cá nhân không cư trú nộp thuế 20% trên thu nhập tại Việt Nam.\nNgười lao động nước ngoài không đóng bảo hiểm thất nghiệp, nên khoản trừ thấp hơn 1%.\nThuế hằng tháng chỉ là số tạm tính. Số thuế chính xác được chốt khi quyết toán cả năm.\nLương thấp hơn lương tối thiểu vùng là trái luật với công việc toàn thời gian, và công cụ bỏ qua mức sàn đóng bảo hiểm."
+  }
+}
