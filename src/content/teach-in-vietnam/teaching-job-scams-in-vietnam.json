@@ -440,5 +440,24 @@
   "language-centre-jobs-in-ho-chi-minh-city",
   "english-teacher-salary-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "6204741d4d32c717e45c3e74fc83d8f0a0966374d56c3acd5a59bbf82f59a0e5",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher stands between a school protected by a shield and a recruitment lure with a phone, coins and an outstretched hand.",
+   "caption": "Recognising teaching job scams in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "8fadbea3b0f6f06e8bca226b35e1b7f90453a5d12e23a738e143b700ba6767dd",
+    "w": 1448,
+    "h": 1086,
+    "after": "how-to-check-an-employer",
+    "alt": "A teacher examines a school through a magnifying glass beside a blank sheet, a pen and a shield bearing a check mark.",
+    "caption": "Check the employer before signing a teaching contract."
+   }
+  ]
+ }
 }

@@ -37,11 +37,25 @@ export const articleStrings = cache(async (lang: string, family: ArticleFamily, 
 /** Keys whose strings are not words a reader sees — the same set scripts/translate-content.mjs skips (article-text.test.ts). */
 export const SKIP_KEYS: ReadonlySet<string> = new Set(['id', 'slug', 'url', 'href', 'related', 'after', 'type', 'tone', 'kind', 'format', 'formula', 'when', 'lastChecked', 'sources', 'vi', 'unit', 'source', 'asOf', 'link'])
 
+/**
+ * A table with a column headed "English" and one headed "Tiếng Việt" is a text to copy in both languages (a contract template): those two columns stay as written,
+ * even where a cell equals a sentence translated elsewhere on the page. The same rule as scripts/translate-content.mjs copyColumns (article-text.test.ts).
+ */
+export function copyColumns(table: object): number[] {
+  const { headers } = table as { headers?: unknown }
+  const both = ['English', 'Tiếng Việt'].map((name) => (Array.isArray(headers) ? headers.findIndex((h) => typeof h === 'string' && h.trim() === name) : -1))
+  return both.includes(-1) ? [] : both
+}
+
 export function swapStrings<T>(doc: T, strings: ArticleStrings, key = ''): T {
   if (SKIP_KEYS.has(key)) return doc
   if (typeof doc === 'string') return (Object.hasOwn(strings, doc) ? strings[doc] : doc) as T
   if (Array.isArray(doc)) return doc.map((x) => swapStrings(x, strings, key)) as T
-  if (doc && typeof doc === 'object') return Object.fromEntries(Object.entries(doc).map(([k, v]) => [k, swapStrings(v, strings, k)])) as T
+  if (doc && typeof doc === 'object') {
+    const kept = copyColumns(doc)
+    const cells = (row: unknown) => (Array.isArray(row) ? row.map((x, i) => (kept.includes(i) ? x : swapStrings(x, strings))) : row)
+    return Object.fromEntries(Object.entries(doc).map(([k, v]) => [k, !kept.length ? swapStrings(v, strings, k) : k === 'headers' ? cells(v) : k === 'rows' && Array.isArray(v) ? v.map(cells) : swapStrings(v, strings, k)])) as T
+  }
   return doc
 }
 

@@ -1,5 +1,5 @@
 {
- "source": "16d42e480929bbe3",
+ "source": "73bec2b3c17c5d6a",
  "strings": {
   "Child protection for teachers in Vietnam: the rules": "ဗီယက်နမ်ရှိ ဆရာများအတွက် ကလေးကာကွယ်ရေး: စည်းမျဉ်းများ",
   "Consent rules for student photos, why private lessons put your work permit at risk, the ban on harsh discipline and how to report a concern, as of 2026.": "ကျောင်းသားဓာတ်ပုံများအတွက် သဘောတူညီချက် စည်းမျဉ်းများ၊ ပုဂ္ဂလိကသင်ကြားမှုက သင့်အလုပ်လုပ်ခွင့်ပါမစ်ကို အန္တရာယ်ရှိစေပုံ၊ ပြင်းထန်သော စည်းကမ်းထိန်းသိမ်းမှုကို တားမြစ်ချက်နှင့် စိုးရိမ်ချက်ကို မည်သို့တင်ပြရမည်ကို 2026 ခုနှစ်အထိ ဖော်ပြထားသည်။",
@@ -111,6 +111,10 @@
   "A parent is complaining about me in the class Zalo group. Should I reply?": "ကျောင်းတန်း Zalo အုပ်စုတွင် မိဘတစ်ဦးက ကျွန်ုပ်အပေါ် တိုင်ကြားနေသည်။ ပြန်ဖြေသင့်ပါသလား?",
   "No. Do not answer in the group. Screenshot the messages, pass them to your coordinator or the academic manager, and let the school respond to the parent.": "မဖြေသင့်ပါ။ အုပ်စုတွင် ပြန်မဖြေပါနှင့်။ မက်ဆေ့ချ်များကို စခရင်ရှော့ ယူပြီး သင်၏ ညွှန်ကြားရေးမှူး သို့မဟုတ် ပညာရေးမန်နေဂျာထံ ပေးပါ၊ မိဘထံ ကျောင်းက တုံ့ပြန်ခွင့် ပေးပါ။",
   "Can I meet a student outside school, for example for coffee or a class trip?": "ကျောင်းအပြင်မှာ ကျောင်းသားတစ်ဦးနဲ့ ဥပမာ ကော်ဖီသောက်ဖို့ ဒါမှမဟုတ် ကျောင်းမှ ခရီးထွက်ခြင်းအတွက် တွေ့ဆုံလို့ရပါသလား။",
-  "Only as part of an activity your employer organises and approves, with other adults present. Meeting a child privately, or arranging paid lessons, puts both the child and your work permit at risk.": "အလုပ်ရှင်က စီစဉ်ပြီး အတည်ပြုထားသော လှုပ်ရှားမှု၏ အစိတ်အပိုင်းအဖြစ်သာ၊ အခြားအရွယ်ရောက်သူများ ရှိနေသည့်အခါမှသာ ဖြစ်နိုင်သည်။ ကလေးတစ်ဦးနှင့် ကိုယ်ပိုင်တွေ့ခြင်း သို့မဟုတ် ငွေပေးသော သင်ကြားမှုများ စီစဉ်ခြင်းသည် ကလေးနှင့် သင်၏ အလုပ်လုပ်ခွင့်ပါမစ် နှစ်ခုလုံးကို အန္တရာယ်ဖြစ်စေသည်။"
+  "Only as part of an activity your employer organises and approves, with other adults present. Meeting a child privately, or arranging paid lessons, puts both the child and your work permit at risk.": "အလုပ်ရှင်က စီစဉ်ပြီး အတည်ပြုထားသော လှုပ်ရှားမှု၏ အစိတ်အပိုင်းအဖြစ်သာ၊ အခြားအရွယ်ရောက်သူများ ရှိနေသည့်အခါမှသာ ဖြစ်နိုင်သည်။ ကလေးတစ်ဦးနှင့် ကိုယ်ပိုင်တွေ့ခြင်း သို့မဟုတ် ငွေပေးသော သင်ကြားမှုများ စီစဉ်ခြင်းသည် ကလေးနှင့် သင်၏ အလုပ်လုပ်ခွင့်ပါမစ် နှစ်ခုလုံးကို အန္တရာယ်ဖြစ်စေသည်။",
+  "A teacher sits with children beneath a protective arch and a shield with a heart in a softly coloured classroom.": "ဆရာတစ်ဦးသည် အရောင်နူးညံ့သော စာသင်ခန်းတွင် ကာကွယ်ပေးသော တံတားဝိုင်းနှင့် နှလုံးပုံပါသော ဒိုင်းအောက်တွင် ကလေးများနှင့်အတူ ထိုင်နေသည်။",
+  "Child protection in teaching in Vietnam.": "ဗီယက်နမ်ရှိ သင်ကြားရေးတွင် ကလေးကာကွယ်ရေး။",
+  "A camera rests beside a parent and child inside a protective shield while a teacher listens nearby.": "ကာကွယ်ပေးသော ဒိုင်းအတွင်း မိဘနှင့် ကလေးတို့ဘေးတွင် ကင်မရာတစ်လုံး ရှိနေပြီး ဆရာတစ်ဦးက အနီးတွင် နားထောင်နေသည်။",
+  "Consent and school rules guide the use of student photos.": "ကျောင်းသား ဓာတ်ပုံများ အသုံးပြုခြင်းကို သဘောတူညီချက်နှင့် ကျောင်းစည်းကမ်းများက လမ်းညွှန်ပေးသည်။"
  }
 }

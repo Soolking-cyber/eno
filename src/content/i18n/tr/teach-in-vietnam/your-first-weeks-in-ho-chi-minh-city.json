@@ -1,5 +1,5 @@
 {
- "source": "ac715306fcd2797e",
+ "source": "ba5801895735ceea",
  "strings": {
   "First week in Ho Chi Minh City: a teacher's checklist": "Ho Chi Minh'de ilk hafta: bir öğretmenin kontrol listesi",
   "What to do in your first days and weeks in Saigon: a SIM with a face scan, cash without big ATM fees, a lease and the landlord's declaration, a bank, a clinic.": "Saygon'daki ilk günlerinizde ve haftalarınızda yapılacaklar: yüz taramalı bir SIM kart, büyük ATM ücretleri olmadan nakit para, bir kira sözleşmesi ve ev sahibinin kalış bildirimi, bir banka, bir klinik.",
@@ -117,6 +117,10 @@
   "My SIM stopped making calls after I bought a new phone. Why?": "Yeni bir telefon aldıktan sonra SIM kartım arama yapamaz oldu. Neden?",
   "Since 15 June 2026 carriers block outgoing calls and texts within 2 hours of a SIM moving to a new phone, until you redo the face check in the carrier's app or at a store. After 30 days both directions are blocked.": "15 Haziran 2026'dan itibaren, bir SIM kart yeni bir telefona geçtikten sonraki 2 saat içinde operatörler giden aramaları ve mesajları engeller. Bu engel, operatörün uygulamasında veya bir mağazada yüz doğrulamasını yeniden yapana kadar sürer. 30 gün sonra her iki yönde de engellenir.",
   "Can I start teaching while my work permit is being processed?": "Çalışma iznim işlenirken öğretmenlik yapmaya başlayabilir miyim?",
-  "Not paid teaching. Working without a permit is fined and can lead to deportation. Use the time for the health check, housing and your bank, and ask your employer for a copy of the permit once it is issued.": "Ücretli öğretmenlik yapamazsınız. İzinsiz çalışmak para cezasına tabidir ve sınır dışı edilmeye yol açabilir. Bu süreyi sağlık kontrolü, konut ve banka işlemleriniz için kullanın; izin düzenlendiğinde işverenizden iznin bir kopyasını isteyin."
+  "Not paid teaching. Working without a permit is fined and can lead to deportation. Use the time for the health check, housing and your bank, and ask your employer for a copy of the permit once it is issued.": "Ücretli öğretmenlik yapamazsınız. İzinsiz çalışmak para cezasına tabidir ve sınır dışı edilmeye yol açabilir. Bu süreyi sağlık kontrolü, konut ve banka işlemleriniz için kullanın; izin düzenlendiğinde işverenizden iznin bir kopyasını isteyin.",
+  "A teacher with a suitcase stands on a leafy city street, surrounded by symbols of phone service, housing, health and cash.": "Bavul taşıyan bir öğretmen, yapraklı bir şehir caddesinde telefon hizmeti, konut, sağlık ve nakit sembolleriyle çevrili duruyor.",
+  "Settling into your first week in Ho Chi Minh City.": "Ho Chi Minh Şehri'ndeki ilk haftanıza yerleşmek.",
+  "A stylized passport, SIM and face scan symbol sit beside a blank phone, small vehicles and an ATM dispensing cash.": "Stilize bir pasaport, SIM kart ve yüz tarama sembolü; boş bir telefonun, küçük araçların ve para çıkaran bir ATM'nin yanında duruyor.",
+  "Getting a local SIM, installing transport apps and withdrawing cash in your first three days.": "İlk üç günde yerel bir SIM kart almak, ulaşım uygulamalarını yüklemek ve nakit çekmek."
  }
 }

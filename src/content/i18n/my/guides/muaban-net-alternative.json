@@ -1,5 +1,5 @@
 {
- "source": "ec416a7de26724f9",
+ "source": "0daaa61d34107f34",
  "strings": {
   "Muaban.net alternatives: free classifieds in Vietnam (2026)": "Muaban.net အခြားရွေးချယ်စရာများ- ဗီယက်နမ်ရှိ အခမဲ့ ကြော်ငြာများ (2026)",
   "Muaban.net gives each account only 10 free listings, then charges by the day. Compare free places to post classifieds in Vietnam: eno.vn, Chợ Tốt and Facebook.": "Muaban.net သည် အကောင့်တစ်ခုစီကို အခမဲ့ ကြော်ငြာ 10 ခုသာ ပေးပြီး ထို့နောက် နေ့အလိုက် ကြေးယူသည်။ ဗီယက်နမ်တွင် ကြော်ငြာတင်ရန် အခမဲ့နေရာများကို နှိုင်းယှဉ်ကြည့်ပါ- eno.vn၊ Chợ Tốt နှင့် Facebook။",
@@ -56,6 +56,10 @@
   "What can I post on eno.vn?": "eno.vn တွင် ဘာတင်နိုင်သလဲ?",
   "Apartments and rooms for rent, jobs, used goods such as phones, furniture and appliances, cars and motorbikes, and services, anywhere in Vietnam.": "ငှားရမ်းရန် တိုက်ခန်းများနှင့် အခန်းများ၊ အလုပ်များ၊ ဖုန်းများ၊ ပရိဘောဂနှင့် လျှပ်စစ်ပစ္စည်းများကဲ့သို့ တစ်ပတ်ရစ်ပစ္စည်းများ၊ ကားနှင့် ဆိုင်ကယ်များ၊ ဝန်ဆောင်မှုများ၊ ဗီယက်နမ်တစ်နိုင်ငံလုံး။",
   "Can my AI assistant use eno.vn?": "AI အကူအညီပေးသူသည် eno.vn ကို အသုံးပြုနိုင်သလား?",
-  "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "ဟုတ်သည်။ eno သည် Claude ၏ connector directory တွင်ရှိပြီး Grok တွင် အလုပ်လုပ်သည်။ သင်၏ခွင့်ပြုချက်ဖြင့် သင့်အကူအညီပေးသူသည် ကြော်ငြာများကို ရှာဖွေပေးနိုင်ပြီး ရောင်းသူများထံ သင့်အတွက် မက်ဆေ့ဂျ်ပို့ပေးနိုင်သည်။"
+  "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "ဟုတ်သည်။ eno သည် Claude ၏ connector directory တွင်ရှိပြီး Grok တွင် အလုပ်လုပ်သည်။ သင်၏ခွင့်ပြုချက်ဖြင့် သင့်အကူအညီပေးသူသည် ကြော်ငြာများကို ရှာဖွေပေးနိုင်ပြီး ရောင်းသူများထံ သင့်အတွက် မက်ဆေ့ဂျ်ပို့ပေးနိုင်သည်။",
+  "People exchange goods beneath an arch linking symbols of housing, jobs, furniture, vehicles and services.": "လူများသည် အိမ်ရာ၊ အလုပ်အကိုင်၊ ပရိဘောဂ၊ ယာဉ်နှင့် ဝန်ဆောင်မှု သင်္ကေတများကို ချိတ်ဆက်ထားသော တံတားဝိုင်းအောက်တွင် ပစ္စည်းများ ဖလှယ်နေကြသည်။",
+  "Exploring free classifieds alternatives in Vietnam.": "ဗီယက်နမ်တွင် အခမဲ့ ကြော်ငြာ အခြားရွေးချယ်စရာများကို လေ့လာခြင်း။",
+  "Three connected scenes show preparing furniture, posting a pictorial listing and chatting with another person.": "ပရိဘောဂ ပြင်ဆင်ခြင်း၊ ပုံပါ ကြော်ငြာတင်ခြင်းနှင့် အခြားတစ်ဦးနှင့် စကားပြောခြင်းကို ပြသထားသော သုံးပိုင်း ဆက်စပ်နေသည့် ဇာတ်ကွက်များ။",
+  "Prepare your listing, post on eno.vn and start chatting.": "သင့်ကြော်ငြာကို ပြင်ဆင်ပါ၊ eno.vn တွင် တင်ပြီး စကားပြောဆိုရန် စတင်ပါ။"
  }
 }

@@ -44,9 +44,16 @@ export const LANG = {
 // link: a checklist item's eno.vn path, 2026-12-08).
 const SKIP_KEYS = new Set(['id', 'slug', 'url', 'href', 'related', 'after', 'type', 'tone', 'kind', 'format', 'formula', 'when', 'lastChecked', 'sources', 'vi', 'unit', 'source', 'asOf', 'link'])
 
-/** Every string a reader sees, in order, once. */
+/** A table with a column headed "English" and one headed "Tiếng Việt" is a text to copy in both languages (a contract template): those two columns stay as written. The same rule as eno Reach's copyColumns. */
+export function copyColumns(o) {
+  const both = ['English', 'Tiếng Việt'].map((name) => (Array.isArray(o.headers) ? o.headers.findIndex((h) => typeof h === 'string' && h.trim() === name) : -1))
+  return both.includes(-1) ? [] : both
+}
+/** Every string a reader sees and a translation changes, in order, once. */
 export function leaves(o, out = new Set(), key = '') {
   if (SKIP_KEYS.has(key)) return out
+  const kept = o && typeof o === 'object' && !Array.isArray(o) ? copyColumns(o) : []
+  if (kept.length) { const rest = (cells) => (Array.isArray(cells) ? cells.filter((_, i) => !kept.includes(i)) : cells); o = { ...o, headers: rest(o.headers), rows: Array.isArray(o.rows) ? o.rows.map(rest) : o.rows } }
   if (typeof o === 'string') { const t = o; if (/\p{L}{2,}/u.test(t.replace(/\{\{[^}]*\}\}|https?:\S+/g, ''))) out.add(t) }
   else if (Array.isArray(o)) for (const x of o) leaves(x, out, key)
   else if (o && typeof o === 'object') for (const [k, x] of Object.entries(o)) leaves(x, out, k)

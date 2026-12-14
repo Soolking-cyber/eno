@@ -1,5 +1,5 @@
 {
- "source": "55df79e7ff368c4e",
+ "source": "ebd0906063ae33a1",
  "strings": {
   "Tet holiday for teachers in Vietnam: the 2026-27 year": "ວັນພັກ Tet ສຳລັບຄູໃນຫວຽດນາມ: ປີ 2026-27",
   "Tet 2027 dates and who gets paid for it, every public holiday to November 2027, the school calendar, hiring seasons and when Saigon floods.": "ວັນທີ Tet 2027 ແລະ ຜູ້ທີ່ໄດ້ຮັບເງິນໃນວັນນັ້ນ, ວັນພັກລັດຖະບານທຸກວັນຈົນຮອດເດືອນພະຈິກ 2027, ປະຕິທິນໂຮງຮຽນ, ລະດູການຮັບສະໝັກ ແລະ ເວລາທີ່ໄຊງ່ອນນ້ຳຖ້ວມ.",
@@ -154,6 +154,12 @@
   "When will Ho Chi Minh City announce the student Tet break for 2027?": "ນະຄອນໂຮ່ຈີມິນຈະປະກາດວັນພັກເຕັດຂອງນັກຮຽນສຳລັບປີ 2027 ເມື່ອໃດ?",
   "The Department of Education sets it each year and had not announced the 2027 break as of 10 October 2026. In 2026 it fixed 11 days for public-school pupils, longer than the 9 days civil servants had.": "ກົມສຶກສາທິການກຳນົດມັນທຸກປີ ແລະ ຍັງບໍ່ໄດ້ປະກາດວັນພັກປີ 2027 ເທື່ອ ນັບແຕ່ວັນທີ 10 ຕຸລາ 2026. ໃນປີ 2026 ໄດ້ກຳນົດ 11 ວັນສຳລັບນັກຮຽນໂຮງຮຽນລັດ, ຫຼາຍກວ່າ 9 ວັນທີ່ພະນັກງານລັດມີ.",
   "Can I take my annual leave whenever I like?": "ທ່ານສາມາດລາພັກປະຈຳປີໄດ້ທຸກເວລາທີ່ຕ້ອງການບໍ?",
-  "Not entirely. The employer sets the annual-leave schedule after consulting staff and announces it in advance, and many schools want leave taken in holiday periods. You can split leave, and unused days must be paid out when your job ends.": "ບໍ່ທັງໝົດ. ນາຍຈ້າງກຳນົດຕາຕະລາງວັນລາພັກປະຈຳປີ ຫຼັງຈາກປຶກສາພະນັກງານ ແລະ ແຈ້ງລ່ວງໜ້າ, ແລະ ຫຼາຍໂຮງຮຽນຕ້ອງການໃຫ້ລາພັກໃນຊ່ວງວັນພັກ. ທ່ານສາມາດແບ່ງວັນລາພັກໄດ້, ແລະ ວັນທີ່ບໍ່ໄດ້ໃຊ້ຕ້ອງຈ່າຍເງິນເມື່ອວຽກສິ້ນສຸດ."
+  "Not entirely. The employer sets the annual-leave schedule after consulting staff and announces it in advance, and many schools want leave taken in holiday periods. You can split leave, and unused days must be paid out when your job ends.": "ບໍ່ທັງໝົດ. ນາຍຈ້າງກຳນົດຕາຕະລາງວັນລາພັກປະຈຳປີ ຫຼັງຈາກປຶກສາພະນັກງານ ແລະ ແຈ້ງລ່ວງໜ້າ, ແລະ ຫຼາຍໂຮງຮຽນຕ້ອງການໃຫ້ລາພັກໃນຊ່ວງວັນພັກ. ທ່ານສາມາດແບ່ງວັນລາພັກໄດ້, ແລະ ວັນທີ່ບໍ່ໄດ້ໃຊ້ຕ້ອງຈ່າຍເງິນເມື່ອວຽກສິ້ນສຸດ.",
+  "A teacher stands beside a school courtyard framed by yellow Tet blossoms, red envelopes and rain clouds.": "ຄູຢືນຢູ່ຂ້າງລານໂຮງຮຽນ ທີ່ຖືກກອບດ້ວຍດອກໄມ້ Tet ສີເຫຼືອງ, ຊອງແດງ ແລະ ເມກຝົນ.",
+  "The teaching year, Tet holidays and seasonal planning in Vietnam.": "ປີການສອນ, ວັນພັກ Tet ແລະ ການວາງແຜນຕາມລະດູການໃນຫວຽດນາມ.",
+  "Closed school gates sit above contrasting stacks of coins, with a clock beside the smaller stack.": "ປະຕູໂຮງຮຽນທີ່ປິດຢູ່ດ້ານເທິງກອງເງິນຫຼຽນທີ່ແຕກຕ່າງກັນ, ມີໂມງຢູ່ຂ້າງກອງນ້ອຍກວ່າ.",
+  "Tet income for salaried and hourly teachers.": "ລາຍຮັບໃນຊ່ວງ Tet ສຳລັບຄູທີ່ໄດ້ເງິນເດືອນ ແລະ ຄູທີ່ໄດ້ຄ່າຈ້າງຕາມຊົ່ວໂມງ.",
+  "A teacher wearing a rain poncho pauses on a scooter beside a flooded street beneath gray rain clouds.": "ຄູທີ່ໃສ່ເສື້ອຝົນຢຸດຢູ່ເທິງລົດຈັກ ຂ້າງຖະໜົນນ້ຳຖ້ວມ ພາຍໃຕ້ເມກຝົນສີເທົາ.",
+  "Rain and flooding can complicate a teaching commute in Saigon.": "ຝົນຕົກ ແລະ ນ້ຳຖ້ວມອາດເຮັດໃຫ້ການເດີນທາງໄປສອນໃນໄຊງ່ອນຍຸ້ງຍາກ."
  }
 }

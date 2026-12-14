@@ -486,5 +486,24 @@
   "types-of-english-teaching-jobs-in-vietnam",
   "the-teaching-year-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "f8447e203272e2d3b7817de77469c4f270505b8785f02b2555f8b6ad41f0d898",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher and Vietnamese teaching assistant lead an attentive classroom as one student raises a hand.",
+   "caption": "Warm, structured teaching in a Vietnamese classroom."
+  },
+  "figures": [
+   {
+    "id": "446b55854efc7747bea36092d92c4c298337557cee01ee023cf9395c56907e73",
+    "w": 1448,
+    "h": 1086,
+    "after": "teaching-assistants",
+    "alt": "A teacher and Vietnamese teaching assistant discuss colored activity cards while students work in groups behind them.",
+    "caption": "Treat your Vietnamese teaching assistant as a co-teacher."
+   }
+  ]
+ }
 }

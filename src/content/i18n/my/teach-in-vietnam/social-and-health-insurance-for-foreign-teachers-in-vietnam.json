@@ -1,5 +1,5 @@
 {
- "source": "164ac3b945d63deb",
+ "source": "f72befa2f7e08a62",
  "strings": {
   "Social insurance for foreign teachers in Vietnam (2026)": "ဗီယက်နမ်ရှိ နိုင်ငံခြားသား ဆရာများအတွက် လူမှုအာမခံ (2026)",
   "Who must pay Vietnam's social and health insurance, the 9.5% and 20.5% rates, what the health cover really pays, and how to claim the lump sum when you leave.": "ဗီယက်နမ်၏ လူမှုအာမခံနှင့် ကျန်းမာရေးအာမခံကို ဘယ်သူက ပေးရမလဲ၊ 9.5% နှင့် 20.5% နှုန်းများ၊ ကျန်းမာရေးအကျုံးဝင်မှုက အမှန်တကယ် ဘာကို ပေးသလဲ၊ နှင့် သင်ထွက်သွားသည့်အခါ တစ်ကြိမ်တည်း ပေးချေငွေကို ဘယ်လို တောင်းဆိုရမလဲ။",
@@ -109,6 +109,10 @@
   "Does national health insurance work at international hospitals?": "အမျိုးသား ကျန်းမာရေးအာမခံက နိုင်ငံတကာ ဆေးရုံများတွင် အသုံးပြုနိုင်ပါသလား။",
   "Only within the BHYT list and prices. FV Hospital has accepted BHYT registration since July 2025, but you still pay the co-payment and the gap between the hospital's own prices and BHYT prices.": "BHYT စာရင်းနှင့် ဈေးနှုန်းများအတွင်းသာ ဖြစ်သည်။ FV Hospital သည် 2025 ခုနှစ် ဇူလိုင်လမှစ၍ BHYT မှတ်ပုံတင်ခြင်းကို လက်ခံထားသော်လည်း သင်သည် ပူးတွဲပေးချေငွေ (co-payment) နှင့် ဆေးရုံ၏ ကိုယ်ပိုင်ဈေးနှုန်းနှင့် BHYT ဈေးနှုန်းကြား ကွာဟချက်ကို ဆက်လက် ပေးရသည်။",
   "Is social insurance deducted before or after income tax?": "လူမှုအာမခံကို ဝင်ငွေခွန်မတိုင်မီ သို့မဟုတ် နောက်မှ ဖြတ်တောက်ပါသလား။",
-  "Before. Compulsory social and health insurance contributions are deducted from your income before tax is worked out, under Decree 253/2026/ND-CP.": "မတိုင်မီ ဖြတ်တောက်သည်။ မဖြစ်မနေ လူမှုအာမခံနှင့် ကျန်းမာရေးအာမခံ ပေးဆောင်ငွေများကို ခွန်တွက်ချက်ခြင်း မပြုမီ သင့်ဝင်ငွေမှ ဖြတ်တောက်သည်၊ Decree 253/2026/ND-CP အရ။"
+  "Before. Compulsory social and health insurance contributions are deducted from your income before tax is worked out, under Decree 253/2026/ND-CP.": "မတိုင်မီ ဖြတ်တောက်သည်။ မဖြစ်မနေ လူမှုအာမခံနှင့် ကျန်းမာရေးအာမခံ ပေးဆောင်ငွေများကို ခွန်တွက်ချက်ခြင်း မပြုမီ သင့်ဝင်ငွေမှ ဖြတ်တောက်သည်၊ Decree 253/2026/ND-CP အရ။",
+  "A teacher holds a book beside a hospital, school and savings jar sheltered by a large green umbrella.": "ဆရာတစ်ဦးသည် ဆေးရုံ၊ ကျောင်းနှင့် ငွေစုဘူးတို့ကို အစိမ်းရောင် ထီးကြီးတစ်ချောင်းက အကာအကွယ်ပေးထားသည့် နေရာနားတွင် စာအုပ်ကိုင်ထားသည်။",
+  "Social and health insurance for foreign teachers in Vietnam.": "ဗီယက်နမ်ရှိ နိုင်ငံခြားသား ဆရာများအတွက် လူမှုအာမခံနှင့် ကျန်းမာရေးအာမခံ။",
+  "A teacher stands with a suitcase as coins flow from a savings jar toward an open hand.": "ငွေစုဘူးမှ ဒင်္ဂါးများ ဖွင့်ထားသော လက်ဝါးဆီသို့ စီးဆင်းနေချိန် ဆရာတစ်ဦးသည် ခရီးဆောင်အိတ်ဖြင့် ရပ်နေသည်။",
+  "Claiming a social insurance lump sum when leaving Vietnam.": "ဗီယက်နမ်မှ ထွက်ခွာချိန်တွင် လူမှုအာမခံ တစ်ကြိမ်တည်းငွေ ထုတ်ယူခြင်း။"
  }
 }

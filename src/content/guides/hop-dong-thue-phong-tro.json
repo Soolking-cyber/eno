@@ -1,0 +1,450 @@
+{
+  "slug": "hop-dong-thue-phong-tro",
+  "title": "Hợp đồng thuê phòng trọ ở Việt Nam: mẫu song ngữ Anh – Việt",
+  "description": "Mẫu hợp đồng thuê phòng trọ song ngữ Anh – Việt, kèm quy định Bộ luật Dân sự và Luật Nhà ở 2023 về tiền cọc, báo trước, sửa chữa và giá điện nước.",
+  "h1": "Hợp đồng thuê phòng trọ, thuê nhà ở Việt Nam: nội dung cần có và mẫu song ngữ",
+  "eyebrow": "Thuê nhà ở",
+  "intro": "Hợp đồng thuê phòng trọ hay thuê nhà ở Việt Nam phải lập bằng văn bản theo Điều 163 Luật Nhà ở 2023. Hợp đồng không cần công chứng. Hợp đồng nên ghi rõ hai bên, căn nhà, giá thuê, cách trả tiền, thời hạn và ngày bàn giao. Bên nào chấm dứt hợp đồng sớm phải báo trước bằng văn bản ít nhất 30 ngày, trừ khi hợp đồng quy định khác. Dưới đây là mẫu ngắn song ngữ Anh – Việt. Đây là thông tin chung, không phải tư vấn pháp lý.",
+  "keyPoints": [
+    "Hiện nay việc thuê nhà áp dụng Luật Nhà ở 2023 (Luật 27/2023/QH15). Luật quy định hợp đồng về nhà ở **phải lập bằng văn bản** (Điều 163), nhưng hợp đồng thuê **không bắt buộc công chứng** (Điều 164). Luật Nhà ở mới 56/2026/QH16 có hiệu lực từ ngày 1 tháng 7 năm 2027.",
+    "Chấm dứt hợp đồng thuê trước hạn cần **báo trước bằng văn bản ít nhất 30 ngày**, trừ khi hợp đồng thỏa thuận khác (Luật Nhà ở, Điều 172).",
+    "Chủ nhà chỉ được chấm dứt hợp đồng thuê có thời hạn trước hạn trong các trường hợp luật liệt kê. Một ví dụ là người thuê không trả tiền thuê từ **3 tháng trở lên** mà không có lý do đã thỏa thuận trong hợp đồng.",
+    "Chủ nhà sửa chữa hư hỏng nặng. Người thuê bảo dưỡng nhỏ và không chịu trách nhiệm về hao mòn thông thường (Bộ luật Dân sự, Điều 477, 479 và 482).",
+    "Tại TP. Hồ Chí Minh, chủ nhà thu tiền điện của người thuê cao hơn giá điện theo quy định có thể bị phạt {{vnd:20000000-30000000}} theo Nghị định 133/2026 ([Tuổi Trẻ](https://tuoitre.vn/saigontimes/tphcm-siet-tinh-trang-doi-gia-dien-nha-tro-thu-sai-phat-den-30-trieu-dong/), tháng 5 năm 2026)."
+  ],
+  "sections": [
+    {
+      "id": "what-the-law-requires",
+      "title": "Hợp đồng thuê nhà ở Việt Nam phải có những nội dung gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hợp đồng thuê nhà ở Việt Nam phải lập bằng văn bản. Hợp đồng phải nêu các bên và căn nhà, đồng thời ghi giá thuê, cách thanh toán, thời hạn, việc bàn giao, quyền và nghĩa vụ của mỗi bên, ngày bắt đầu và chữ ký. Danh sách này theo **Điều 163 Luật Nhà ở 2023**. Bộ luật Dân sự đặt ra các quy tắc mặc định cho những điều hợp đồng không nhắc đến."
+        },
+        {
+          "type": "p",
+          "text": "Hợp đồng thuê (hợp đồng thuê phòng trọ với một phòng, hợp đồng thuê nhà nguyên căn với cả căn nhà) là thỏa thuận riêng giữa bên cho thuê (thường gọi là Bên A) và bên thuê (Bên B). Không cơ quan nhà nước nào cấp hay phê duyệt hợp đồng thuê. [Bộ luật Dân sự](https://www.wipo.int/wipolex/edocs/lexdocs/laws/vi/vn/vn079vi.pdf) (Luật 91/2015/QH13) đặt ra các quy tắc chung về thuê tài sản. [Luật Nhà ở](https://luatvietnam.vn/dat-dai/luat-nha-o-2023-so-27-2023-qh15-284800-d1.html) (Luật 27/2023/QH15, có hiệu lực từ ngày 1 tháng 8 năm 2024) bổ sung quy tắc riêng cho nhà ở. Về khái niệm hợp đồng thuê, bên cho thuê và bên thuê, xem [hợp đồng thuê là gì](/huong-dan/hop-dong-thue-la-gi-ben-cho-thue-ben-thue)."
+        },
+        {
+          "type": "table",
+          "caption": "Các quy tắc làm cơ sở cho hợp đồng thuê nhà ở Việt Nam, theo nội dung đọc ngày 13 tháng 12 năm 2026",
+          "headers": [
+            "Quy tắc",
+            "Nội dung",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "Hình thức văn bản và nội dung",
+              "Hợp đồng về nhà ở phải lập bằng văn bản. Hợp đồng phải ghi các bên, căn nhà, giá, thời hạn và phương thức thanh toán, ngày bàn giao, thời hạn thuê, quyền và nghĩa vụ, cam kết, ngày bắt đầu, ngày ký và chữ ký.",
+              "[Luật Nhà ở 2023, Điều 163](https://hethongphapluat.com/luat-nha-o-2023/dieu-163)"
+            ],
+            [
+              "Không cần công chứng",
+              "Hợp đồng thuê không cần công chứng hay chứng thực, nhưng các bên có thể chọn làm. Hợp đồng có hiệu lực vào ngày đã thỏa thuận, hoặc từ lúc ký nếu không thỏa thuận ngày.",
+              "[Luật Nhà ở 2023, Điều 164](https://hethongphapluat.com/luat-nha-o-2023/dieu-164)"
+            ],
+            [
+              "Giá thuê và thời hạn",
+              "Các bên thỏa thuận giá thuê và thời hạn. Nếu không thỏa thuận giá thuê, áp dụng giá thị trường tại thời điểm và nơi ký hợp đồng.",
+              "[Bộ luật Dân sự, Điều 473–474](https://www.wipo.int/wipolex/edocs/lexdocs/laws/vi/vn/vn079vi.pdf)"
+            ],
+            [
+              "Sửa chữa",
+              "Chủ nhà sửa chữa hư hỏng để nhà vẫn dùng được. Người thuê sửa chữa nhỏ và giữ gìn nhà.",
+              "[Bộ luật Dân sự, Điều 477, 479](https://www.wipo.int/wipolex/edocs/lexdocs/laws/vi/vn/vn079vi.pdf)"
+            ],
+            [
+              "Trả lại nhà",
+              "Người thuê trả lại nhà trong tình trạng đã nhận, trừ hao mòn thông thường.",
+              "[Bộ luật Dân sự, Điều 482](https://www.wipo.int/wipolex/edocs/lexdocs/laws/vi/vn/vn079vi.pdf)"
+            ],
+            [
+              "Tiền cọc",
+              "Tiền cọc là khoản bảo đảm cho việc giao kết hoặc thực hiện hợp đồng. Khoản này được trả lại khi hợp đồng được thực hiện xong.",
+              "[Bộ luật Dân sự, Điều 328](https://www.wipo.int/wipolex/edocs/lexdocs/laws/vi/vn/vn079vi.pdf)"
+            ],
+            [
+              "Chấm dứt trước hạn",
+              "Báo trước ít nhất 30 ngày, bằng văn bản hoặc hình thức khác mà các bên đã thỏa thuận, trừ khi các bên thỏa thuận khác.",
+              "[Luật Nhà ở 2023, Điều 172](https://hethongphapluat.com/luat-nha-o-2023/dieu-172)"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Sắp có Luật Nhà ở mới",
+          "text": "Quốc hội đã thông qua Luật Nhà ở 56/2026/QH16 vào ngày 21 tháng 11 năm 2026. Luật có hiệu lực từ ngày 1 tháng 7 năm 2027 và thay thế luật 2023, theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/da-co-luat-nha-o-2026-so-56-2026-qh16-186-116742-article.html). Số điều trong hướng dẫn này lấy từ luật 2023, luật vẫn áp dụng cho hợp đồng ký hôm nay."
+        }
+      ]
+    },
+    {
+      "id": "template",
+      "title": "Mẫu hợp đồng thuê phòng trọ song ngữ Anh – Việt",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mẫu dưới đây là mẫu song ngữ Anh – Việt, gồm những nội dung cần có khi thuê phòng hoặc thuê nhà nguyên căn, trong hai trang. Sao chép cả hai cột, điền vào chỗ trống, ký hai bản và mỗi bên giữ một bản. Hãy thêm một dòng nói rõ bản ngôn ngữ nào được ưu tiên nếu hai bản khác nhau. Đa số chọn bản tiếng Việt."
+        },
+        {
+          "type": "table",
+          "caption": "Mẫu hợp đồng thuê song ngữ Anh – Việt (hợp đồng thuê phòng trọ / hợp đồng thuê nhà nguyên căn): điền đủ mọi chỗ trống",
+          "headers": [
+            "Điều khoản",
+            "English",
+            "Tiếng Việt"
+          ],
+          "rows": [
+            [
+              "Tiêu đề",
+              "SOCIALIST REPUBLIC OF VIETNAM. Independence – Freedom – Happiness. RENTAL CONTRACT. Signed on …/…/…… at ……",
+              "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM. Độc lập – Tự do – Hạnh phúc. HỢP ĐỒNG THUÊ PHÒNG TRỌ / NHÀ Ở. Hôm nay, ngày … tháng … năm ……, tại ……"
+            ],
+            [
+              "1. Các bên",
+              "Landlord (Party A): full name …, date of birth …, ID card or passport no. …, address …, phone …. Tenant (Party B): the same details.",
+              "Bên cho thuê (Bên A): Họ tên …, ngày sinh …, số CCCD/hộ chiếu …, địa chỉ …, điện thoại …. Bên thuê (Bên B): các thông tin tương tự."
+            ],
+            [
+              "2. Căn nhà",
+              "Address: … (ward, city). Floor area: … m². Furniture and equipment: as in the attached handover record. Use: residence only, for … people.",
+              "Địa chỉ: … (phường/xã, tỉnh/thành phố). Diện tích: … m². Trang thiết bị: theo Biên bản bàn giao đính kèm. Mục đích: chỉ để ở, số người ở: …"
+            ],
+            [
+              "3. Giá thuê",
+              "Rent: … đồng a month (in words: …). Party B pays it by day … of each month, by transfer to account no. … at … bank, or in cash against a signed receipt. The rent does not change during the term unless both parties agree in writing, with … days' notice.",
+              "Giá thuê: … đồng/tháng (bằng chữ: …). Bên B thanh toán trước ngày … hằng tháng, chuyển khoản vào tài khoản số … tại ngân hàng …, hoặc tiền mặt có biên nhận. Giá thuê không thay đổi trong thời hạn hợp đồng, trừ khi hai bên thỏa thuận bằng văn bản và báo trước … ngày."
+            ],
+            [
+              "4. Tiền cọc",
+              "Deposit: … đồng, paid on …. Party A returns it within … days after Party B hands the home back. Party A may deduct only unpaid rent, unpaid bills and the cost of damage beyond normal wear, and must list each deduction in writing.",
+              "Tiền đặt cọc: … đồng, nộp ngày …. Bên A hoàn trả tiền cọc trong vòng … ngày kể từ khi Bên B bàn giao lại nhà, chỉ được trừ tiền thuê, tiền điện nước còn nợ và chi phí sửa chữa hư hỏng ngoài hao mòn tự nhiên, có liệt kê từng khoản bằng văn bản."
+            ],
+            [
+              "5. Điện, nước, dịch vụ",
+              "Electricity: charged at the regulated household retail price. Party A's total charge never exceeds the monthly bill. Meter readings at handover: electricity … kWh, water … m³. Water: …. Other fees (rubbish, internet, parking): … đồng a month, listed separately.",
+              "Tiền điện: tính theo giá bán lẻ điện sinh hoạt theo quy định; tổng tiền điện Bên A thu không vượt quá hóa đơn hằng tháng. Chỉ số khi bàn giao: điện … kWh, nước … m³. Tiền nước: …. Phí khác (rác, internet, giữ xe): … đồng/tháng, ghi riêng."
+            ],
+            [
+              "6. Thời hạn",
+              "Term: … months, from …/…/…… to …/…/……. The parties agree any renewal in writing.",
+              "Thời hạn thuê: … tháng, từ ngày …/…/…… đến ngày …/…/……. Gia hạn do hai bên thỏa thuận bằng văn bản."
+            ],
+            [
+              "7. Báo trước và chấm dứt trước hạn",
+              "A party that wants to end the contract early tells the other in writing (letter or text message) at least 30 days ahead. If Party B leaves early for a reason the law does not allow, the deposit is handled as follows: ….",
+              "Bên nào muốn chấm dứt hợp đồng trước thời hạn phải báo cho bên kia bằng văn bản (thư hoặc tin nhắn) trước ít nhất 30 ngày. Nếu Bên B chấm dứt trước hạn không thuộc trường hợp pháp luật cho phép, tiền cọc được xử lý như sau: …."
+            ],
+            [
+              "8. Sửa chữa và sử dụng",
+              "Party A repairs serious damage (roof, walls, main wiring and plumbing) within … days of being told. Party B does minor repairs and pays for damage Party B causes. Party B does not alter the home, sublet it or lend it without Party A's written consent.",
+              "Bên A sửa chữa hư hỏng lớn (mái, tường, đường điện, nước chính) trong vòng … ngày kể từ khi được báo. Bên B chịu sửa chữa nhỏ và bồi thường hư hỏng do mình gây ra. Bên B không tự ý cải tạo, cho thuê lại hoặc cho mượn khi chưa có đồng ý bằng văn bản của Bên A."
+            ],
+            [
+              "9. Đăng ký nơi ở với công an phường",
+              "Party A confirms the address and helps Party B register it with the ward police within … days of moving in, and helps again when Party B moves out.",
+              "Bên A xác nhận địa chỉ và phối hợp để Bên B đăng ký nơi ở với công an phường trong vòng … ngày kể từ ngày nhận nhà, và phối hợp khi Bên B chuyển đi."
+            ],
+            [
+              "10. Biên bản bàn giao",
+              "The signed handover record (furniture list, condition, meter readings, keys, photos) is part of this contract and is used at move-out.",
+              "Biên bản bàn giao đã ký (danh sách đồ đạc, tình trạng, chỉ số điện nước, số chìa khóa, ảnh chụp) là một phần của hợp đồng và được dùng khi trả nhà."
+            ],
+            [
+              "11. Ký kết",
+              "Made in 2 copies, one for each party. In force from the date of signing. If the languages differ, the … version controls. Party A (signature, full name). Party B (signature, full name).",
+              "Hợp đồng lập thành 02 bản, mỗi bên giữ 01 bản, có hiệu lực từ ngày ký. Nếu có khác biệt giữa hai ngôn ngữ, bản tiếng … được áp dụng. Bên A (ký, ghi rõ họ tên). Bên B (ký, ghi rõ họ tên)."
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Hợp đồng thuê nhà nguyên căn cần thêm những gì?"
+        },
+        {
+          "type": "p",
+          "text": "Hợp đồng thuê nhà nguyên căn cần thêm hai điều. Thứ nhất là một dòng về mục đích sử dụng căn nhà. Luật Nhà ở cho phép chủ nhà chấm dứt hợp đồng trước hạn nếu người thuê dùng nhà sai mục đích, hoặc cho thuê lại mà không có sự đồng ý (Điều 172). Nếu bạn định kinh doanh nhỏ hoặc ở ghép, hãy ghi vào điều khoản 2. Thứ hai là phân chia rõ các chi phí đi kèm khi thuê cả căn nhà, như tài khoản công tơ và sửa chữa phần kết cấu. Về những việc cần kiểm tra trước khi ký thuê nhà, xem [thuê nhà nguyên căn ở Việt Nam](/huong-dan/thue-nha-nguyen-can-biet-thu-o-viet-nam)."
+        },
+        {
+          "type": "h3",
+          "text": "Biên bản bàn giao cần ghi những gì?"
+        },
+        {
+          "type": "p",
+          "text": "Biên bản bàn giao là bằng chứng quyết định việc xử lý tiền cọc khi trả nhà. Điều 482 Bộ luật Dân sự chỉ yêu cầu trả lại nhà trong tình trạng đã nhận, nên tình trạng đó phải được ghi lại ngay từ ngày đầu."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Từng món đồ nội thất và thiết bị, kèm tình trạng (ví dụ \"tủ lạnh, chạy tốt, gioăng cửa bị rách\").",
+            "Chỉ số công tơ điện và nước, kèm ảnh chụp từng công tơ.",
+            "Số lượng chìa khóa, thẻ từ và điều khiển từ xa.",
+            "Ảnh hoặc video có ghi ngày chụp về tường, sàn, phòng tắm và mọi hư hỏng sẵn có.",
+            "Chữ ký của cả hai bên trên mỗi trang."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Ghi địa chỉ đúng như hiện nay",
+          "text": "Từ ngày 1 tháng 7 năm 2025, Việt Nam không còn cấp quận, huyện, và địa chỉ chính thức dùng tên phường và thành phố mới. Mọi người vẫn nói \"Quận 1\" hay \"Bình Thạnh\". Ở điều khoản 2, hãy ghi địa chỉ đúng như trên giấy tờ hiện hành của chủ nhà. Việc đăng ký nơi ở và các tài khoản công tơ đều dùng địa chỉ đó."
+        }
+      ]
+    },
+    {
+      "id": "deposit",
+      "title": "Đặt cọc bao nhiêu và khi nào được trả lại?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Luật không ấn định mức tiền cọc khi thuê nhà, nên tiền cọc là bao nhiêu do hợp đồng quy định. Điều 328 Bộ luật Dân sự coi tiền cọc là khoản bảo đảm cho hợp đồng, được trả lại khi hợp đồng được thực hiện xong. Một tháng tiền thuê là mức thường gặp với hợp đồng thuê nhà ở, còn hơn hai tháng là hiếm, theo [hướng dẫn về tiền cọc của eno.vn](/rental-deposit-vietnam)."
+        },
+        {
+          "type": "p",
+          "text": "Hầu hết tranh chấp tiền cọc đến từ những chỗ hợp đồng bỏ trống. Điều khoản 4 của mẫu lấp những chỗ đó. Điều khoản này đặt hạn trả lại tính theo ngày, nêu những khoản được trừ và yêu cầu lập danh sách các khoản trừ bằng văn bản. Ở điều khoản 7, hãy thỏa thuận tiền cọc sẽ ra sao nếu người thuê dọn đi sớm. Thiếu dòng này, hai bên phải tranh luận theo luật chung."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Lấy biên nhận khi đặt cọc",
+          "text": "Hãy chuyển khoản tiền cọc và ghi địa chỉ nhà trong nội dung chuyển, hoặc lấy biên nhận có chữ ký nếu trả tiền mặt. Khoản cọc không có chứng từ là khoản khó đòi lại nhất khi trả nhà."
+        }
+      ]
+    },
+    {
+      "id": "electricity-and-water",
+      "title": "Chủ nhà được thu bao nhiêu tiền điện và nước?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Về điện, chủ nhà chỉ được thu theo giá bán lẻ điện sinh hoạt theo quy định. Tổng số tiền thu từ người thuê không được vượt quá hóa đơn hằng tháng. Đó là quy định trong Thông tư 60/2025/TT-BCT, có hiệu lực từ ngày 2 tháng 12 năm 2025, theo [LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html). Các nguồn đã đọc cho hướng dẫn này không cho thấy mức giá trần tương tự đối với nước, nên chủ nhà và người thuê tự thỏa thuận điều khoản về nước."
+        },
+        {
+          "type": "h3",
+          "text": "Phòng thuê áp dụng giá điện nào?"
+        },
+        {
+          "type": "p",
+          "text": "Giá phụ thuộc vào thời hạn thuê và việc chủ nhà có khai báo số người ở hay không. Cứ 4 người thuê được khai báo tính là một hộ để hưởng định mức theo bậc. Với hợp đồng thuê dưới 12 tháng mà chủ nhà không khai báo được số người sử dụng, toàn bộ lượng điện tính theo giá bậc 2. Với hợp đồng thuê từ 12 tháng trở lên, khi người thuê đã đăng ký tại địa chỉ đó, người đại diện của bên thuê có thể ký trực tiếp hợp đồng mua bán điện. Các quy tắc này theo [LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html), tính đến tháng 12 năm 2025. Giá các bậc hiện hành có trong [giá điện mỗi kWh cho người thuê nhà](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue)."
+        },
+        {
+          "type": "p",
+          "text": "Tại TP. Hồ Chí Minh, Sở Công Thương cho biết ngày 14 tháng 5 năm 2026 rằng chủ nhà không được gộp chi phí vận hành vào giá điện. Các chi phí đó phải được thỏa thuận riêng thành phí dịch vụ. Chủ nhà thu cao hơn giá quy định có thể bị phạt {{vnd:20000000-30000000}} theo Nghị định 133/2026, có hiệu lực từ ngày 25 tháng 5 năm 2026, theo [Tuổi Trẻ](https://tuoitre.vn/saigontimes/tphcm-siet-tinh-trang-doi-gia-dien-nha-tro-thu-sai-phat-den-30-trieu-dong/). Vì vậy điều khoản 5 của mẫu ghi phí dịch vụ ở một dòng riêng."
+        },
+        {
+          "type": "h3",
+          "text": "Người thuê có thể đứng tên hợp đồng nước không?"
+        },
+        {
+          "type": "p",
+          "text": "Người thuê tại TP. Hồ Chí Minh không thể chuyển hợp đồng cấp nước sang tên mình. Chủ nhà vẫn chịu trách nhiệm về hợp đồng đó, kể cả việc thanh toán, trừ khi chủ nhà đồng ý để người thuê ký trực tiếp với công ty cấp nước. Đại diện SAWACO nêu quy định này, dựa trên Quyết định 20 của thành phố về cấp nước, theo [Tuổi Trẻ](https://tuoitre.vn/chu-nha-van-chiu-trach-nhiem-tien-nuoc-neu-nguoi-thue-khong-ky-hop-dong-cap-nuoc-100260815155801537.htm) ngày 16 tháng 8 năm 2026. Hãy ghi giá nước và cách chia tiền vào điều khoản 5. Biểu giá chính thức có trong [giá nước mỗi m³ tại TP. Hồ Chí Minh](/huong-dan/gia-nuoc-sinh-hoat-tp-hcm-2026)."
+        }
+      ]
+    },
+    {
+      "id": "ending-early",
+      "title": "Người thuê hay chủ nhà có thể chấm dứt hợp đồng trước hạn không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chủ nhà chỉ được chấm dứt hợp đồng thuê có thời hạn trước hạn trong các trường hợp nêu tại Điều 172 Luật Nhà ở. Người thuê có ba trường hợp riêng. Mỗi bên phải báo trước ít nhất 30 ngày, bằng văn bản hoặc hình thức khác mà hợp đồng thỏa thuận, trừ khi hợp đồng đặt thời hạn khác. Bên nào vi phạm quy định báo trước và gây thiệt hại phải bồi thường, theo [Điều 172](https://hethongphapluat.com/luat-nha-o-2023/dieu-172)."
+        },
+        {
+          "type": "h3",
+          "text": "Khi nào chủ nhà được chấm dứt hợp đồng trước hạn?"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Người thuê không trả tiền thuê từ 3 tháng trở lên mà không có lý do đã thỏa thuận trong hợp đồng.",
+            "Người thuê dùng nhà sai mục đích đã thỏa thuận.",
+            "Người thuê tự ý đục phá, cơi nới, cải tạo hoặc phá dỡ một phần căn nhà.",
+            "Người thuê cho thuê lại, cho mượn hoặc chuyển nhượng nhà mà chủ nhà không đồng ý.",
+            "Người thuê làm mất trật tự công cộng, vệ sinh môi trường hoặc ảnh hưởng nghiêm trọng đến hàng xóm, và vẫn tái phạm sau lần lập biên bản thứ ba của tổ trưởng tổ dân phố."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Khi nào người thuê được chấm dứt hợp đồng trước hạn?"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Chủ nhà không sửa chữa hư hỏng nặng.",
+            "Chủ nhà tăng giá thuê bất hợp lý, hoặc không báo trước theo thời hạn hợp đồng đã thỏa thuận.",
+            "Quyền sử dụng nhà của người thuê bị hạn chế vì lợi ích của người thứ ba."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hợp đồng có thời hạn cũng chấm dứt khi hết hạn. Hợp đồng không xác định thời hạn chấm dứt sau 90 ngày kể từ khi chủ nhà báo, theo [LuatVietnam](https://luatvietnam.vn/dat-dai-nha-o/cham-dut-hop-dong-thue-nha-567-25888-article.html). Rời đi sớm vì lý do cá nhân, chẳng hạn có việc mới ở thành phố khác, không nằm trong các trường hợp của người thuê. Vì vậy điều khoản 7 của mẫu yêu cầu hai bên thỏa thuận trước tiền cọc sẽ xử lý thế nào trong trường hợp đó."
+        }
+      ]
+    },
+    {
+      "id": "signing-steps",
+      "title": "Cách ký hợp đồng thuê nhà an toàn",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chỉ ký sau khi bạn đã xem giấy tờ tùy thân của chủ nhà và căn nhà, và sau khi danh sách bàn giao cùng chỉ số công tơ đã được ghi lại. Cả quá trình chỉ mất một lần gặp nếu hai bên mang đủ giấy tờ."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Kiểm tra người bạn thuê nhà",
+              "text": "Đối chiếu căn cước của chủ nhà với tên trong hợp đồng. Với nhà nguyên căn, hãy yêu cầu xem giấy chứng nhận quyền sở hữu hoặc giấy ủy quyền bằng văn bản của chủ sở hữu."
+            },
+            {
+              "title": "Điền đủ mọi chỗ trống",
+              "text": "Điền giá thuê, ngày trả tiền, tiền cọc, hạn trả cọc, cách tính điện và nước, phí dịch vụ, thời hạn và thời gian báo trước. Dòng nào để trống thì sau này hai bên sẽ cãi nhau."
+            },
+            {
+              "title": "Cùng xem từng mục trong danh sách bàn giao",
+              "text": "Kiểm tra từng món, chụp ảnh công tơ, và hai bên cùng ký vào danh sách."
+            },
+            {
+              "title": "Trả tiền có chứng từ",
+              "text": "Chuyển khoản, hoặc trả tiền mặt kèm biên nhận có chữ ký, và giữ biên nhận cùng bản hợp đồng của bạn."
+            },
+            {
+              "title": "Mỗi bên giữ một bản gốc",
+              "text": "Lập hai bản có chữ ký. Theo Điều 164 Luật Nhà ở, công chứng là tùy chọn, nên chỉ làm khi cả hai bên muốn."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Đang tìm phòng hoặc nhà ở TP. Hồ Chí Minh? [Nhà cho thuê trên eno.vn](/c/rentals) là các căn nhà do chủ nhà, môi giới và đối tác đăng. Để hỏi nhà còn trống không, hãy nhắn cho người đăng trong phần chat của eno.vn."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Hướng dẫn này không đề cập đến",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Hợp đồng thuê nhà ở công vụ hoặc nhà ở xã hội dùng vốn nhà nước, vốn có quy định riêng trong Luật Nhà ở.",
+            "Tranh chấp đã phát sinh. Với trường hợp này, hãy hỏi luật sư, trung tâm trợ giúp pháp lý hoặc Ủy ban nhân dân phường, nơi có thể hòa giải.",
+            "Quy định theo Luật Nhà ở 2026, có hiệu lực từ ngày 1 tháng 7 năm 2027. Hãy kiểm tra văn bản mới trước khi dựa vào hướng dẫn này sau ngày đó.",
+            "Cách tranh luận và đòi lại tiền cọc khi trả nhà, nội dung này có trong [tiền cọc thuê nhà ở Việt Nam](/rental-deposit-vietnam).",
+            "Cách đăng ký nơi ở của người thuê với công an phường. Hãy hỏi công an phường cần giấy tờ gì trước khi bạn dọn vào."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Hợp đồng thuê phòng trọ ở Việt Nam có cần công chứng không?",
+      "a": "Không. Điều 164 Luật Nhà ở 2023 xếp việc thuê nhà vào các giao dịch không cần công chứng hoặc chứng thực. Chủ nhà và người thuê vẫn có thể chọn công chứng hợp đồng thuê. Hợp đồng có hiệu lực vào ngày các bên thỏa thuận, hoặc vào ngày ký nếu không thỏa thuận ngày. Điều 163 vẫn yêu cầu hợp đồng thuê phải lập bằng văn bản."
+    },
+    {
+      "q": "Phải báo trước bao lâu để chấm dứt hợp đồng thuê nhà ở Việt Nam?",
+      "a": "Điều 172 Luật Nhà ở 2023 yêu cầu báo trước ít nhất 30 ngày để chấm dứt hợp đồng thuê trước hạn. Thông báo phải bằng văn bản hoặc hình thức khác mà hợp đồng thỏa thuận, trừ khi hợp đồng đặt thời hạn khác. Chủ nhà hoặc người thuê bỏ qua việc báo trước và gây thiệt hại cho bên kia phải bồi thường. Điều 172 cũng giới hạn việc chấm dứt trước hạn trong các trường hợp luật liệt kê."
+    },
+    {
+      "q": "Chủ nhà có được thu tiền điện cao hơn giá điện chính thức không?",
+      "a": "Không. Theo Thông tư 60/2025/TT-BCT, chủ nhà thu của người thuê theo giá bán lẻ điện sinh hoạt theo quy định, và tổng số tiền thu không được vượt quá hóa đơn hằng tháng. Tại TP. Hồ Chí Minh, Sở Công Thương cho biết vào tháng 5 năm 2026 rằng chủ nhà thu quá mức có thể bị phạt theo Nghị định 133/2026. Chi phí vận hành phải được thỏa thuận riêng thành phí dịch vụ."
+    },
+    {
+      "q": "Tôi thuê phòng ở TP. Hồ Chí Minh sáu tháng. Chủ nhà phải tính giá điện nào cho tôi?",
+      "a": "Với hợp đồng thuê dưới 12 tháng, Thông tư 60/2025/TT-BCT áp dụng giá điện sinh hoạt bậc 2 cho toàn bộ lượng điện khi chủ nhà không khai báo được số người ở. Nếu chủ nhà khai báo người thuê, cứ 4 người tính là một hộ để hưởng định mức theo bậc. Trong cả hai trường hợp, tổng số tiền chủ nhà thu không được vượt quá hóa đơn điện hằng tháng."
+    },
+    {
+      "q": "Chủ nhà muốn giữ toàn bộ tiền cọc vì tôi dọn đi sớm hai tháng. Ở Việt Nam có được không?",
+      "a": "Câu trả lời phụ thuộc vào việc hợp đồng thuê quy định gì về dọn đi sớm. Luật Nhà ở chỉ cho phép người thuê chấm dứt hợp đồng trước hạn nếu chủ nhà không sửa chữa hư hỏng nặng, tăng giá thuê bất hợp lý, hoặc người thứ ba hạn chế quyền sử dụng nhà của người thuê. Rời đi vì lý do khác thường bị coi là vi phạm, nên điều khoản tiền cọc trong hợp đồng quyết định. Nếu hợp đồng không nói gì, hãy hỏi luật sư hoặc Ủy ban nhân dân phường."
+    },
+    {
+      "q": "Hợp đồng thuê ký vào tháng 12 năm 2026 áp dụng Luật Nhà ở nào?",
+      "a": "Hợp đồng thuê ký vào tháng 12 năm 2026 thuộc Luật Nhà ở 2023, tức Luật 27/2023/QH15, có hiệu lực từ ngày 1 tháng 8 năm 2024. Quốc hội đã thông qua Luật Nhà ở 56/2026/QH16 vào ngày 21 tháng 11 năm 2026. Theo LuatVietnam, luật này có hiệu lực từ ngày 1 tháng 7 năm 2027 và thay thế luật 2023. Hãy kiểm tra văn bản mới trước khi ký hoặc gia hạn hợp đồng thuê sau ngày đó."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Điều 163 Luật Nhà ở 2023: Hợp đồng về nhà ở",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-163"
+    },
+    {
+      "title": "Điều 164 Luật Nhà ở 2023: Công chứng, chứng thực hợp đồng",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-164"
+    },
+    {
+      "title": "Điều 172 Luật Nhà ở 2023: Đơn phương chấm dứt hợp đồng thuê nhà ở",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-172"
+    },
+    {
+      "title": "Civil Code No. 91/2015/QH13",
+      "publisher": "WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/edocs/lexdocs/laws/vi/vn/vn079vi.pdf"
+    },
+    {
+      "title": "Luật Nhà ở 2023 số 27/2023/QH15",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/dat-dai/luat-nha-o-2023-so-27-2023-qh15-284800-d1.html"
+    },
+    {
+      "title": "7 trường hợp chấm dứt hợp đồng thuê nhà ở",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/dat-dai-nha-o/cham-dut-hop-dong-thue-nha-567-25888-article.html"
+    },
+    {
+      "title": "Đã có Luật Nhà ở 2026, số 56/2026/QH16",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/da-co-luat-nha-o-2026-so-56-2026-qh16-186-116742-article.html"
+    },
+    {
+      "title": "Cách tính tiền điện sinh hoạt của người thuê nhà từ 02/12/2025 thế nào?",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/linh-vuc-khac/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-the-nao-883-105708-article.html"
+    },
+    {
+      "title": "TP.HCM siết tình trạng đội giá điện nhà trọ, thu sai phạt đến 30 triệu đồng",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/saigontimes/tphcm-siet-tinh-trang-doi-gia-dien-nha-tro-thu-sai-phat-den-30-trieu-dong/"
+    },
+    {
+      "title": "Chủ nhà vẫn chịu trách nhiệm tiền nước nếu người thuê không ký hợp đồng cấp nước",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/chu-nha-van-chiu-trach-nhiem-tien-nuoc-neu-nguoi-thue-khong-ky-hop-dong-cap-nuoc-100260815155801537.htm"
+    },
+    {
+      "title": "Rental deposits in Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/rental-deposit-vietnam"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-14",
+  "images": {
+    "hero": {
+      "id": "716bf0d0bb1e987fe409dd1d6daf6b6c211071dc3fcf34581d336ec54d1493c6",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai hình người không có khuôn mặt ngồi bên bàn với tờ giấy trắng, một cây bút và chìa khóa, phía sau là một căn nhà Việt Nam.",
+      "caption": "Hợp đồng thuê một căn nhà ở Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "023df98f3d74a7c3ffc4c4bd4e75201b4ce535a9573380f6357a98fbf47d3614",
+        "w": 1448,
+        "h": 1086,
+        "after": "signing-steps",
+        "alt": "Những bàn tay minh họa chỉ vào tờ giấy trắng và cầm bút, bên cạnh có thêm vài tờ giấy, một chìa khóa và một mô hình ngôi nhà.",
+        "caption": "Cùng xem lại hợp đồng thuê trước khi ký."
+      }
+    ]
+  }
+}

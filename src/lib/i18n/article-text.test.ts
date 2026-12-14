@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 vi.mock('server-only', () => ({}))
 import { EDITION_BANNED } from '@/test/edition-words'
 import { blankException } from '@/lib/guides/edition'
-import { articleStrings, folderCopy, SKIP_KEYS, swapStrings } from './article-text'
+import { articleStrings, copyColumns, folderCopy, SKIP_KEYS, swapStrings } from './article-text'
 import { isComplete, textProblems } from '../../../scripts/gen-folder-content.mjs'
 import vectors from '@/lib/tools/test-vectors.json'
 
@@ -39,6 +39,25 @@ describe('a folder article is the English document with its strings swapped', ()
     expect(isComplete(list, all)).toBe(true)
     const { [list.sections[0].title.en]: _gone, ...noTitle } = all
     expect(isComplete(list, noTitle)).toBe(false)
+  })
+
+  it('a table with an “English” and a “Tiếng Việt” column is a text to copy: both stay as written, and neither counts as missing (2026-12-14)', async () => {
+    const { leaves } = await import('../../../scripts/translate-content.mjs')
+    const table = (headers: string[]) => ({ type: 'table', caption: 'The contract', headers, rows: [['Rent', 'Rent: … a month, by transfer.', 'Giá thuê: … mỗi tháng, chuyển khoản.']] })
+    const contract = (headers: string[]) => ({ ...doc, sections: [{ ...doc.sections[0], blocks: [...doc.sections[0].blocks, table(headers)] }] })
+    const two = contract(['Clause', 'English', 'Tiếng Việt'])
+    expect([...leaves(two)].filter((t) => !words.includes(t))).toEqual(['The contract', 'Clause', 'Rent'])
+    const strings = { ...ru, 'The contract': 'ru:The contract', Clause: 'ru:Clause', Rent: 'ru:Rent' }
+    expect(isComplete(two, strings)).toBe(true)
+    expect(swapStrings(two, strings).sections[0].blocks[2]).toMatchObject({ headers: ['ru:Clause', 'English', 'Tiếng Việt'], rows: [['ru:Rent', 'Rent: … a month, by transfer.', 'Giá thuê: … mỗi tháng, chuyển khoản.']] })
+    // A cell that equals a sentence translated elsewhere stays too.
+    const twice = { ...strings, 'Rent: … a month, by transfer.': 'ru:x', English: 'ru:English', 'Giá thuê: … mỗi tháng, chuyển khoản.': 'ru:y' }
+    expect(swapStrings(two, twice).sections[0].blocks[2]).toMatchObject({ headers: ['ru:Clause', 'English', 'Tiếng Việt'], rows: [['ru:Rent', 'Rent: … a month, by transfer.', 'Giá thuê: … mỗi tháng, chuyển khoản.']] })
+    // One alone is a column like any other.
+    expect(isComplete(contract(['Site', 'English', 'Cost']), strings)).toBe(false)
+    // The server and the two scripts name the same columns.
+    const { copyColumns: ofScript } = await import('../../../scripts/translate-content.mjs')
+    for (const headers of [['Clause', 'English', 'Tiếng Việt'], ['Tiếng Việt', ' English '], ['Site', 'English', 'Cost'], ['Word', 'Tiếng Việt'], null]) expect(copyColumns({ headers })).toEqual(ofScript({ headers }))
   })
 
   it('no article uses a key named link: SKIP_KEYS took it for a checklist item’s path (2026-12-08), and an article’s words under it would stay English', () => {

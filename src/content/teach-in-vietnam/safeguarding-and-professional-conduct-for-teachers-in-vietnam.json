@@ -432,5 +432,24 @@
   "criminal-record-check-for-a-vietnam-work-permit",
   "vietnam-work-permit-for-english-teachers"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "bc73d7591e34a8305ca1005b55589c5ea2487eb9aed3cde9a666d7faecbc4f3d",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher sits with children beneath a protective arch and a shield with a heart in a softly coloured classroom.",
+   "caption": "Child protection in teaching in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "c228f77c6caa865af460d82d847953b6e1021823c848e7aeb9d3ad253deb50e5",
+    "w": 1448,
+    "h": 1086,
+    "after": "photos-and-social-media",
+    "alt": "A camera rests beside a parent and child inside a protective shield while a teacher listens nearby.",
+    "caption": "Consent and school rules guide the use of student photos."
+   }
+  ]
+ }
 }

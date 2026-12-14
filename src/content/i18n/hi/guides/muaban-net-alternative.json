@@ -1,5 +1,5 @@
 {
- "source": "ec416a7de26724f9",
+ "source": "0daaa61d34107f34",
  "strings": {
   "Muaban.net alternatives: free classifieds in Vietnam (2026)": "Muaban.net के विकल्प: वियतनाम में मुफ़्त वर्गीकृत विज्ञापन (2026)",
   "Muaban.net gives each account only 10 free listings, then charges by the day. Compare free places to post classifieds in Vietnam: eno.vn, Chợ Tốt and Facebook.": "Muaban.net हर अकाउंट को सिर्फ़ 10 मुफ़्त लिस्टिंग देता है, उसके बाद दिन के हिसाब से शुल्क लेता है। वियतनाम में वर्गीकृत विज्ञापन पोस्ट करने की मुफ़्त जगहों की तुलना करें: eno.vn, Chợ Tốt और Facebook।",
@@ -56,6 +56,10 @@
   "What can I post on eno.vn?": "eno.vn पर आप क्या पोस्ट कर सकते हैं?",
   "Apartments and rooms for rent, jobs, used goods such as phones, furniture and appliances, cars and motorbikes, and services, anywhere in Vietnam.": "किराये के लिए अपार्टमेंट और कमरे, नौकरियाँ, सेकंड-हैंड सामान जैसे फ़ोन, फ़र्नीचर और उपकरण, कारें और मोटरबाइक, और सेवाएँ, वियतनाम में कहीं भी।",
   "Can my AI assistant use eno.vn?": "क्या आपका AI असिस्टेंट eno.vn इस्तेमाल कर सकता है?",
-  "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "हाँ। eno, Claude की connector directory में है और Grok में काम करता है। आपकी अनुमति से आपका असिस्टेंट लिस्टिंग खोज सकता है और आपकी ओर से विक्रेताओं को संदेश भेज सकता है।"
+  "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "हाँ। eno, Claude की connector directory में है और Grok में काम करता है। आपकी अनुमति से आपका असिस्टेंट लिस्टिंग खोज सकता है और आपकी ओर से विक्रेताओं को संदेश भेज सकता है।",
+  "People exchange goods beneath an arch linking symbols of housing, jobs, furniture, vehicles and services.": "लोग एक मेहराब के नीचे सामान का लेन-देन कर रहे हैं। मेहराब पर घर, नौकरी, फ़र्नीचर, वाहन और सेवाओं के प्रतीक जुड़े हैं।",
+  "Exploring free classifieds alternatives in Vietnam.": "वियतनाम में मुफ़्त क्लासिफाइड्स के विकल्प खोजना।",
+  "Three connected scenes show preparing furniture, posting a pictorial listing and chatting with another person.": "तीन आपस में जुड़े दृश्य दिखाते हैं कि फ़र्नीचर कैसे तैयार करें, चित्रों वाली लिस्टिंग कैसे पोस्ट करें और दूसरे व्यक्ति से चैट कैसे करें।",
+  "Prepare your listing, post on eno.vn and start chatting.": "अपनी लिस्टिंग तैयार करें, eno.vn पर पोस्ट करें और चैट शुरू करें।"
  }
 }

@@ -462,5 +462,24 @@
   "tefl-tesol-and-celta-for-vietnam",
   "private-tutoring-and-online-teaching-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "d016e51d907858333e1a4ed59c842930a6a8622d067abc96b53788a9a490c983",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher guides four young learners around a table with open books against a stylized Ho Chi Minh City skyline.",
+   "caption": "Teaching IELTS to young learners in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "46a2a67697bac06d8b6c85c174d8ca15a472235d55d65aa829d3cf4e501ed8f9",
+    "w": 1448,
+    "h": 1086,
+    "after": "what-ielts-employers-ask-for",
+    "alt": "A teacher stands between a graduation cap, a blank diploma, an open book and two empty speech bubbles.",
+    "caption": "Degrees, teaching qualifications and language proficiency shape employer requirements."
+   }
+  ]
+ }
 }

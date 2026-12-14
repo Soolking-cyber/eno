@@ -1,5 +1,5 @@
 {
-  "source": "ec416a7de26724f9",
+  "source": "0daaa61d34107f34",
   "strings": {
     "Muaban.net alternatives: free classifieds in Vietnam (2026)": "Альтернативы Muaban.net: бесплатные объявления во Вьетнаме (2026)",
     "Muaban.net gives each account only 10 free listings, then charges by the day. Compare free places to post classifieds in Vietnam: eno.vn, Chợ Tốt and Facebook.": "Muaban.net даёт каждому аккаунту только 10 бесплатных объявлений, после чего берёт плату посуточно. Сравните бесплатные площадки для объявлений во Вьетнаме: eno.vn, Chợ Tốt и Facebook.",
@@ -56,6 +56,10 @@
     "What can I post on eno.vn?": "Что можно разместить на eno.vn?",
     "Apartments and rooms for rent, jobs, used goods such as phones, furniture and appliances, cars and motorbikes, and services, anywhere in Vietnam.": "Квартиры и комнаты в аренду, вакансии, б/у товары, такие как телефоны, мебель и бытовая техника, автомобили и мотобайки, а также услуги — по всему Вьетнаму.",
     "Can my AI assistant use eno.vn?": "Может ли мой ИИ-ассистент пользоваться eno.vn?",
-    "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "Да. eno есть в каталоге коннекторов Claude и работает в Grok. С вашего разрешения ассистент может искать объявления и писать продавцам за вас."
+    "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "Да. eno есть в каталоге коннекторов Claude и работает в Grok. С вашего разрешения ассистент может искать объявления и писать продавцам за вас.",
+    "People exchange goods beneath an arch linking symbols of housing, jobs, furniture, vehicles and services.": "Люди обмениваются товарами под аркой, которая соединяет символы жилья, работы, мебели, транспорта и услуг.",
+    "Exploring free classifieds alternatives in Vietnam.": "Бесплатные альтернативы для размещения объявлений во Вьетнаме.",
+    "Three connected scenes show preparing furniture, posting a pictorial listing and chatting with another person.": "Три связанные сцены показывают подготовку мебели, публикацию объявления с фотографиями и переписку с другим человеком.",
+    "Prepare your listing, post on eno.vn and start chatting.": "Подготовьте объявление, разместите его на eno.vn и начните переписку."
   }
 }

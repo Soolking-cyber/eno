@@ -1,5 +1,5 @@
 {
- "source": "164ac3b945d63deb",
+ "source": "f72befa2f7e08a62",
  "strings": {
   "Social insurance for foreign teachers in Vietnam (2026)": "ประกันสังคมสำหรับครูชาวต่างชาติในเวียดนาม (2026)",
   "Who must pay Vietnam's social and health insurance, the 9.5% and 20.5% rates, what the health cover really pays, and how to claim the lump sum when you leave.": "ใครต้องจ่ายประกันสังคมและประกันสุขภาพของเวียดนาม อัตรา 9.5% และ 20.5% ความคุ้มครองด้านสุขภาพจ่ายให้จริงแค่ไหน และวิธีเรียกรับเงินก้อนเมื่อคุณออกจากงาน",
@@ -109,6 +109,10 @@
   "Does national health insurance work at international hospitals?": "ประกันสุขภาพแห่งชาติใช้ได้ที่โรงพยาบาลนานาชาติหรือไม่?",
   "Only within the BHYT list and prices. FV Hospital has accepted BHYT registration since July 2025, but you still pay the co-payment and the gap between the hospital's own prices and BHYT prices.": "ใช้ได้เฉพาะภายในรายการและราคาของ BHYT เท่านั้น โรงพยาบาล FV Hospital รับลงทะเบียน BHYT ตั้งแต่กรกฎาคม 2025 แต่คุณยังต้องจ่ายค่าร่วมจ่ายและส่วนต่างระหว่างราคาของโรงพยาบาลเองกับราคาของ BHYT",
   "Is social insurance deducted before or after income tax?": "ประกันสังคมถูกหักก่อนหรือหลังภาษีเงินได้?",
-  "Before. Compulsory social and health insurance contributions are deducted from your income before tax is worked out, under Decree 253/2026/ND-CP.": "ก่อน เงินสมทบประกันสังคมและประกันสุขภาพภาคบังคับถูกหักจากรายได้ของคุณก่อนคำนวณภาษีเงินได้ ตามพระราชกฤษฎีกา 253/2026/ND-CP"
+  "Before. Compulsory social and health insurance contributions are deducted from your income before tax is worked out, under Decree 253/2026/ND-CP.": "ก่อน เงินสมทบประกันสังคมและประกันสุขภาพภาคบังคับถูกหักจากรายได้ของคุณก่อนคำนวณภาษีเงินได้ ตามพระราชกฤษฎีกา 253/2026/ND-CP",
+  "A teacher holds a book beside a hospital, school and savings jar sheltered by a large green umbrella.": "ครูถือหนังสืออยู่ข้างโรงพยาบาล โรงเรียน และโถออมเงิน ที่อยู่ใต้ร่มสีเขียวขนาดใหญ่",
+  "Social and health insurance for foreign teachers in Vietnam.": "ประกันสังคมและประกันสุขภาพสำหรับครูชาวต่างชาติในเวียดนาม",
+  "A teacher stands with a suitcase as coins flow from a savings jar toward an open hand.": "ครูยืนถือกระเป๋าเดินทาง ขณะที่เหรียญไหลจากโถออมเงินไปยังมือที่เปิดอยู่",
+  "Claiming a social insurance lump sum when leaving Vietnam.": "การขอรับเงินก้อนประกันสังคมเมื่อออกจากเวียดนาม"
  }
 }

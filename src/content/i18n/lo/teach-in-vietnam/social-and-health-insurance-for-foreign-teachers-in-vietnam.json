@@ -1,5 +1,5 @@
 {
- "source": "164ac3b945d63deb",
+ "source": "f72befa2f7e08a62",
  "strings": {
   "Social insurance for foreign teachers in Vietnam (2026)": "ປ��ກັນສັງຄົມສຳລັບຄູຕ່າງປະເທດໃນຫວຽດນາມ (2026)",
   "Who must pay Vietnam's social and health insurance, the 9.5% and 20.5% rates, what the health cover really pays, and how to claim the lump sum when you leave.": "ໃຜຕ້ອງຈ່າຍປະກັນສັງຄົມ ແລະ ປະກັນສຸຂະພາບຂອງຫວຽດນາມ, ອັດຕາ 9.5% ແລະ 20.5%, ການຄຸ້ມຄອງສຸຂະພາບຕົວຈິງຈ່າຍຫຍັງແດ່, ແລະ ວິທີຮຽກເງິນກ້ອນເມື່ອທ່ານອອກ.",
@@ -109,6 +109,10 @@
   "Does national health insurance work at international hospitals?": "ປະກັນສຸຂະພາບແຫ່ງຊາດໃຊ້ໄດ້ຢູ່ໂຮງໝໍນານາຊາດບໍ?",
   "Only within the BHYT list and prices. FV Hospital has accepted BHYT registration since July 2025, but you still pay the co-payment and the gap between the hospital's own prices and BHYT prices.": "ໃຊ້ໄດ້ສະເພາະພາຍໃນລາຍການ ແລະ ລາຄາຂອງ BHYT ເທົ່ານັ້ນ. ໂຮງໝໍ FV ໄດ້ຮັບການລົງທະບຽນ BHYT ນັບແຕ່ກໍລະກົດ 2025, ແຕ່ທ່ານຍັງຕ້ອງຈ່າຍເງິນຮ່ວມຈ່າຍ ແລະ ສ່ວນຕ່າງລະຫວ່າງລາຄາຂອງໂຮງໝໍເອງ ກັບລາຄາ BHYT.",
   "Is social insurance deducted before or after income tax?": "ປະກັນສັງຄົມຖືກຫັກກ່ອນ ຫຼື ຫຼັງພາສີລາຍໄດ້ບໍ?",
-  "Before. Compulsory social and health insurance contributions are deducted from your income before tax is worked out, under Decree 253/2026/ND-CP.": "ກ່ອນ. ເງິນສົມທົບປະກັນສັງຄົມ ແລະ ປະກັນສຸຂະພາບແບບບັງຄັບ ຖືກຫັກຈາກລາຍໄດ້ຂອງທ່ານ ກ່ອນທີ່ຈະຄິດໄລ່ພາສີ ຕາມດຳລັດ 253/2026/ND-CP."
+  "Before. Compulsory social and health insurance contributions are deducted from your income before tax is worked out, under Decree 253/2026/ND-CP.": "ກ່ອນ. ເງິນສົມທົບປະກັນສັງຄົມ ແລະ ປະກັນສຸຂະພາບແບບບັງຄັບ ຖືກຫັກຈາກລາຍໄດ້ຂອງທ່ານ ກ່ອນທີ່ຈະຄິດໄລ່ພາສີ ຕາມດຳລັດ 253/2026/ND-CP.",
+  "A teacher holds a book beside a hospital, school and savings jar sheltered by a large green umbrella.": "ຄູຖືປຶ້ມຢູ່ຂ້າງໂຮງໝໍ, ໂຮງຮຽນ ແລະ ກະປຸກອອມເງິນ ທີ່ຖືກປົກຄຸມດ້ວຍຮົ່ມສີຂຽວຂະໜາດໃຫຍ່.",
+  "Social and health insurance for foreign teachers in Vietnam.": "ປະກັນສັງຄົມ ແລະ ປະກັນສຸຂະພາບສຳລັບຄູຕ່າງປະເທດໃນຫວຽດນາມ.",
+  "A teacher stands with a suitcase as coins flow from a savings jar toward an open hand.": "ຄູຢືນຖືກະເປົາເດີນທາງ ໃນຂະນະທີ່ເງິນຈຳນວນໜຶ່ງໄຫຼຈາກກະປຸກອອມເງິນໄປຫາມືທີ່ເປີດຢູ່.",
+  "Claiming a social insurance lump sum when leaving Vietnam.": "ການຂໍຮັບເງິນປະກັນສັງຄົມກ້ອນດຽວເມື່ອອອກຈາກຫວຽດນາມ."
  }
 }

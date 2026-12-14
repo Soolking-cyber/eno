@@ -1,5 +1,5 @@
 {
- "source": "2ace397cfc77dd29",
+ "source": "dfdc58dda4a858b5",
  "strings": {
   "TEFL for Vietnam: TEFL, TESOL or CELTA? (2026)": "TEFL ສຳລັບຫວຽດນາມ: TEFL, TESOL ຫຼື CELTA? (2026)",
   "What Vietnamese law requires (no 120-hour rule), what Saigon employers accept, online vs CELTA, 2026 CELTA dates and fees in HCMC, and accreditation red flags.": "ກົດໝາຍຫວຽດນາມກຳນົດຫຍັງແດ່ (ບໍ່ມີກົດ 120 ຊົ່ວໂມງ), ນາຍຈ້າງໃນໄຊງ່ອນຮັບເອົາຫຍັງແດ່, ອອນລາຍທຽບກັບ CELTA, ວັນທີ ແລະ ຄ່າທຳນຽມ CELTA ປີ 2026 ໃນນະຄອນໂຮ່ຈີມິນ ແລະ ສັນຍານເຕືອນກ່ຽວກັບການຮັບຮອງ.",
@@ -142,6 +142,10 @@
   "When is the next CELTA in Ho Chi Minh City?": "CELTA ຕໍ່ໄປໃນນະຄອນໂຮ່ຈີມິນແມ່ນເມື່ອໃດ?",
   "In October 2026 Apollo IH Ho Chi Minh City listed full-time courses from 16 November to 11 December 2026 and from 4 to 29 January 2027, 9:00 to 17:30. The November course's early-payment price closed around 5 October. Dates and the early-payment deadline (at least 6 weeks before the start) change, so check the centre's course page before you plan around one.": "ໃນເດືອນຕຸລາ 2026 Apollo IH Ho Chi Minh City ໄດ້ປະກາດຫຼັກສູດເຕັມເວລາ ຕັ້ງແຕ່ 16 ພະຈິກ ຫາ 11 ທັນວາ 2026 ແລະ ຕັ້ງແຕ່ 4 ຫາ 29 ມັງກອນ 2027, ເວລາ 9:00 ຫາ 17:30. ລາຄາຈ່າຍລ່ວງໜ້າຂອງຫຼັກສູດເດືອນພະຈິກ ໄດ້ປິດປະມານ 5 ຕຸລາ. ວັນທີ ແລະ ກຳນົດເວລາຈ່າຍລ່ວງໜ້າ (ຢ່າງໜ້ອຍ 6 ອາທິດກ່ອນເລີ່ມ) ມີການປ່ຽນແປງ ດັ່ງນັ້ນ ກະລຸນາກວດເບິ່ງໜ້າຫຼັກສູດຂອງສູນ ກ່ອນວາງແຜນຕາມຫຼັກສູດໃດໜຶ່ງ.",
   "Does a TEFL or CELTA practicum count as teaching experience for the work permit?": "ການຝຶກສອນ TEFL ຫຼື CELTA ນັບເປັນປະສົບການສອນສຳລັບໃບອະນຸຍາດເຮັດວຽກບໍ?",
-  "This has not been confirmed. Experience is normally proved with a letter from a past employer abroad or an earlier Vietnamese work permit, so ask your employer what they will file before you rely on course hours.": "ເລື່ອງນີ້ຍັງບໍ່ໄດ້ຮັບການຢືນຢັນ. ໂດຍປົກກະຕິ ປະສົບການຖືກພິສູດດ້ວຍຈົດໝາຍຈາກນາຍຈ້າງເກົ່າຢູ່ຕ່າງປະເທດ ຫຼື ໃບອະນຸຍາດເຮັດວຽກຫວຽດນາມກ່ອນໜ້ານີ້, ສະນັ້ນ ໃຫ້ຖາມນາຍຈ້າງວ່າ ພວກເຂົາຈະຍື່ນເອກະສານຫຍັງ ກ່ອນທີ່ທ່ານຈະອີງໃສ່ຊົ່ວໂມງຫຼັກສູດ."
+  "This has not been confirmed. Experience is normally proved with a letter from a past employer abroad or an earlier Vietnamese work permit, so ask your employer what they will file before you rely on course hours.": "ເລື່ອງນີ້ຍັງບໍ່ໄດ້ຮັບການຢືນຢັນ. ໂດຍປົກກະຕິ ປະສົບການຖືກພິສູດດ້ວຍຈົດໝາຍຈາກນາຍຈ້າງເກົ່າຢູ່ຕ່າງປະເທດ ຫຼື ໃບອະນຸຍາດເຮັດວຽກຫວຽດນາມກ່ອນໜ້ານີ້, ສະນັ້ນ ໃຫ້ຖາມນາຍຈ້າງວ່າ ພວກເຂົາຈະຍື່ນເອກະສານຫຍັງ ກ່ອນທີ່ທ່ານຈະອີງໃສ່ຊົ່ວໂມງຫຼັກສູດ.",
+  "A faceless teacher stands beside three blank certificates, an open book and a graduation cap in a stylised classroom.": "ຄູທີ່ບໍ່ມີໜ້າຕາຢືນຢູ່ຂ້າງໃບຢັ້ງຢືນເປົ່າສາມໃບ, ປຶ້ມເປີດ ແລະ ໝວກຈົບການສຶກສາ ໃນຫ້ອງຮຽນແບບດັດແປງ.",
+  "Choosing a teaching certificate for work in Vietnam.": "ການເລືອກໃບຢັ້ງຢືນການສອນສຳລັບການເຮັດວຽກໃນຫວຽດນາມ.",
+  "A magnifying glass examines cards showing a book, teaching practice and a shield, with a coin purse nearby.": "ແວ່ນຂະຫຍາຍກວດກາບັດທີ່ສະແດງປຶ້ມ, ການຝຶກສອນ ແລະ ໂລ່, ມີກະເປົາເງິນຫຼຽນຢູ່ໃກ້ໆ.",
+  "Check a TEFL course before you pay.": "ກວດສອບຫຼັກສູດ TEFL ກ່ອນທີ່ທ່ານຈະຈ່າຍເງິນ."
  }
 }

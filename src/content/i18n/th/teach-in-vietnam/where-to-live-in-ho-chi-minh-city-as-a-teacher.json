@@ -1,5 +1,5 @@
 {
- "source": "b8c7e1549cefca01",
+ "source": "a2979b43371b6491",
  "strings": {
   "Best area to live in Ho Chi Minh City as a teacher (2026)": "ย่านที่ดีที่สุดในนครโฮจิมินห์สำหรับครู (2026)",
   "Ten Saigon neighbourhoods compared for teachers: median asking rents from eno.vn's Rent Index, metro access, flood-prone streets and the new ward names.": "เปรียบเทียบสิบย่านในไซ่ง่อนสำหรับครู: ค่ามัธยฐานค่าเช่าที่ประกาศขอจากดัชนีค่าเช่า eno.vn, การเข้าถึง Metro, ถนนที่เสี่ยงน้ำท่วม และชื่อแขวงใหม่",
@@ -181,6 +181,10 @@
   "Why are Numbeo rents so much higher than eno.vn's?": "ทำไมค่าเช่าใน Numbeo จึงสูงกว่าของ eno.vn มากนัก?",
   "Numbeo is crowd-sourced and skews to expat-oriented, often serviced flats. The eno.vn Rent Index figures in this guide come from its 10 October 2026 snapshot, built from thousands of local-market listings. Neither is signed-lease data; use those figures for typical flats and Numbeo as a rough guide to serviced apartments.": "Numbeo ใช้ข้อมูลที่ผู้ใช้รวบรวมร่วมกัน และมักเน้นกลุ่มชาวต่างชาติ มักเป็นแฟลตบริการที่มีบริการเสริม ตัวเลขดัชนีค่าเช่า eno.vn ในคู่มือนี้มาจากภาพรวม ณ วันที่ 10 ตุลาคม 2026 ซึ่งสร้างจากประกาศหลายพันรายการในตลาดท้องถิ่น ทั้งสองแหล่งไม่ได้เป็นข้อมูลสัญญาเช่าที่ลงนามแล้ว ใช้ตัวเลขเหล่านั้นสำหรับแฟลตทั่วไป และใช้ Numbeo เป็นแนวทางคร่าว ๆ สำหรับอพาร์ตเมนต์บริการ",
   "Is it worth living far out to save money?": "การอยู่ไกลออกไปเพื่อประหยัดเงินคุ้มหรือไม่?",
-  "District 12, Binh Tan and Tan Phu had some of the lowest medians in the Rent Index's 10 October 2026 snapshot, but none is on Metro Line 1 and rides to central centres are long. For evening and weekend shifts, the time and ride-hailing costs often eat the saving.": "เขต 12, บิ่ญเติ่น และเติ่นฟู มีค่ากลางค่าเช่าต่ำที่สุดบางส่วนในภาพรวมดัชนีค่าเช่า eno.vn ณ วันที่ 10 ตุลาคม 2026 แต่ไม่มีแห่งใดอยู่บนรถไฟฟ้าสาย 1 และการขับรถไปยังศูนย์กลางเมืองใช้เวลานาน สำหรับกะเย็นและกะสุดสัปดาห์ เวลาและค่าเรียกรถโดยสารมักกลืนเงินที่ประหยัดได้"
+  "District 12, Binh Tan and Tan Phu had some of the lowest medians in the Rent Index's 10 October 2026 snapshot, but none is on Metro Line 1 and rides to central centres are long. For evening and weekend shifts, the time and ride-hailing costs often eat the saving.": "เขต 12, บิ่ญเติ่น และเติ่นฟู มีค่ากลางค่าเช่าต่ำที่สุดบางส่วนในภาพรวมดัชนีค่าเช่า eno.vn ณ วันที่ 10 ตุลาคม 2026 แต่ไม่มีแห่งใดอยู่บนรถไฟฟ้าสาย 1 และการขับรถไปยังศูนย์กลางเมืองใช้เวลานาน สำหรับกะเย็นและกะสุดสัปดาห์ เวลาและค่าเรียกรถโดยสารมักกลืนเงินที่ประหยัดได้",
+  "A teacher holds books beside apartments, with a school, river, scooters and an elevated train in a stylized cityscape.": "ครูถือหนังสืออยู่ข้างอพาร์ตเมนต์ โดยมีโรงเรียน แม่น้ำ รถสกู๊ตเตอร์ และรถไฟยกระดับในภาพเมืองแบบลายเส้น",
+  "Choosing where to live in Ho Chi Minh City starts with your teaching commute.": "การเลือกที่อยู่อาศัยในนครโฮจิมินห์เริ่มจากการเดินทางไปสอนของคุณ",
+  "A person under an umbrella observes an apartment entrance, pooled rainwater and passing scooters at dusk.": "คนคนหนึ่งกางร่มสังเกตทางเข้าอพาร์ตเมนต์ น้ำฝนขังอยู่ และรถสกู๊ตเตอร์ที่วิ่งผ่านในตอนพลบค่ำ",
+  "Check flooding and traffic noise around a rental before signing.": "ตรวจสอบน้ำท่วมและเสียงจราจรรอบที่พักให้เช่าก่อนลงนาม"
  }
 }

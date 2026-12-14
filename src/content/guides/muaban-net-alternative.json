@@ -172,5 +172,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-19"
+  "lastChecked": "2026-11-19",
+  "images": {
+    "hero": {
+      "id": "9b59a1f2f8a63e908a8fbe3d6dadaf5f790545b70acc5e48b4094ab74084f12a",
+      "w": 1672,
+      "h": 941,
+      "alt": "People exchange goods beneath an arch linking symbols of housing, jobs, furniture, vehicles and services.",
+      "caption": "Exploring free classifieds alternatives in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "05479ca856e1649c9879d3c4b92ac07efbbc1e41c73dd722761c84f0a81ba899",
+        "w": 1448,
+        "h": 1086,
+        "after": "start-posting-on-eno-vn",
+        "alt": "Three connected scenes show preparing furniture, posting a pictorial listing and chatting with another person.",
+        "caption": "Prepare your listing, post on eno.vn and start chatting."
+      }
+    ]
+  }
 }

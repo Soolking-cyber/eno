@@ -1,5 +1,5 @@
 {
- "source": "8a7cdfb876567c1c",
+ "source": "68b8e3e751f1b8b7",
  "strings": {
   "Teaching job scams in Vietnam and how to spot them": "การหลอกลวงการหางานสอนในเวียดนามและวิธีสังเกต",
   "Fake recruiters, fees, deposits, held passports, unpaid final pay: how teaching scams in Vietnam work, how to check a school, and what to do if you're not paid.": "นายหน้าปลอม ค่าธรรมเนียม เงินมัดจำ การยึดหนังสือเดินทาง และเงินเดือนงวดสุดท้ายที่ไม่ได้จ่าย: การหลอกลวงการสอนในเวียดนามทำงานอย่างไร วิธีตรวจสอบโรงเรียน และสิ่งที่ควรทำหากคุณไม่ได้รับเงิน",
@@ -132,6 +132,10 @@
   "Are the employers on job boards checked?": "นายจ้างที่ลงประกาศในเว็บหางานได้รับการตรวจสอบหรือไม่?",
   "Generally not. ESLbase and TEFL.org say they do not verify employers, and eno.vn links to original postings without verifying the employers behind them. Check every employer yourself before you send documents or accept an offer.": "โดยทั่วไปไม่ได้รับการตรวจสอบ ESLbase และ TEFL.org ระบุว่าตนไม่ได้ตรวจสอบนายจ้าง และ eno.vn ก็ลิงก์ไปยังประกาศต้นฉบับโดยไม่ได้ตรวจสอบนายจ้างเบื้องหลังประกาศเหล่านั้น ตรวจสอบนายจ้างทุกรายด้วยตนเองก่อนส่งเอกสารหรือตอบรับข้อเสนองาน",
   "Is a big chain safer than a small centre?": "สถาบันใหญ่ปลอดภัยกว่าศูนย์ขนาดเล็กหรือไม่?",
-  "Size is no guarantee: a children's chain with dozens of centres in Ho Chi Minh City collapsed owing wages in 2023–24, and in a long-running expat forum thread late pay was the problem teachers reported most with small schools. What protects you is checking pay history with current teachers, a written contract and a work permit before you teach.": "ขนาดไม่ได้เป็นหลักประกันใด ๆ: เครือข่ายศูนย์เด็กที่มีหลายสิบแห่งในนครโฮจิมินห์ล้มละลายโดยค้างจ่ายค่าจ้างในช่วงปี 2023–24 และในกระทู้ของฟอรัมชาวต่างชาติที่ดำเนินมานาน การจ่ายเงินล่าช้าคือปัญหาที่ครูรายงานบ่อยที่สุดในโรงเรียนขนาดเล็ก สิ่งที่ช่วยคุณได้คือการตรวจสอบประวัติการจ่ายเงินกับครูที่ทำงานอยู่ในปัจจุบัน สัญญาเป็นลายลักษณ์อักษร และใบอนุญาตทำงานก่อนที่คุณจะเริ่มสอน"
+  "Size is no guarantee: a children's chain with dozens of centres in Ho Chi Minh City collapsed owing wages in 2023–24, and in a long-running expat forum thread late pay was the problem teachers reported most with small schools. What protects you is checking pay history with current teachers, a written contract and a work permit before you teach.": "ขนาดไม่ได้เป็นหลักประกันใด ๆ: เครือข่ายศูนย์เด็กที่มีหลายสิบแห่งในนครโฮจิมินห์ล้มละลายโดยค้างจ่ายค่าจ้างในช่วงปี 2023–24 และในกระทู้ของฟอรัมชาวต่างชาติที่ดำเนินมานาน การจ่ายเงินล่าช้าคือปัญหาที่ครูรายงานบ่อยที่สุดในโรงเรียนขนาดเล็ก สิ่งที่ช่วยคุณได้คือการตรวจสอบประวัติการจ่ายเงินกับครูที่ทำงานอยู่ในปัจจุบัน สัญญาเป็นลายลักษณ์อักษร และใบอนุญาตทำงานก่อนที่คุณจะเริ่มสอน",
+  "A teacher stands between a school protected by a shield and a recruitment lure with a phone, coins and an outstretched hand.": "ครูยืนอยู่ระหว่างโรงเรียนที่มีโล่ป้องกัน กับเหยื่อล่อการสรรหาพนักงานที่มีโทรศัพท์ เหรียญ และมือที่ยื่นออกมา",
+  "Recognising teaching job scams in Vietnam.": "การรู้เท่าทันการหลอกลวงงานสอนในเวียดนาม",
+  "A teacher examines a school through a magnifying glass beside a blank sheet, a pen and a shield bearing a check mark.": "ครูตรวจดูโรงเรียนผ่านแว่นขยาย ข้างกระดาษเปล่า ปากกา และโล่ที่มีเครื่องหมายถูก",
+  "Check the employer before signing a teaching contract.": "ตรวจสอบนายจ้างก่อนลงนามในสัญญาจ้างสอน"
  }
 }

@@ -1,5 +1,5 @@
 {
- "source": "ec416a7de26724f9",
+ "source": "0daaa61d34107f34",
  "strings": {
   "Muaban.net alternatives: free classifieds in Vietnam (2026)": "חלופות ל-Muaban.net: מודעות חינמיות בוייטנאם (2026)",
   "Muaban.net gives each account only 10 free listings, then charges by the day. Compare free places to post classifieds in Vietnam: eno.vn, Chợ Tốt and Facebook.": "Muaban.net נותן לכל חשבון רק 10 מודעות חינמיות, ואחר כך גובה לפי יום. השוו מקומות חינמיים לפרסום מודעות בוייטנאם: eno.vn, Chợ Tốt ו-Facebook.",
@@ -56,6 +56,10 @@
   "What can I post on eno.vn?": "מה אפשר לפרסם ב-eno.vn?",
   "Apartments and rooms for rent, jobs, used goods such as phones, furniture and appliances, cars and motorbikes, and services, anywhere in Vietnam.": "דירות וחדרים להשכרה, משרות, מוצרים יד שנייה כמו טלפונים, רהיטים ומכשירי חשמל, רכבים ואופנועים, ושירותים, בכל מקום בוייטנאם.",
   "Can my AI assistant use eno.vn?": "האם עוזר ה-AI שלי יכול להשתמש ב-eno.vn?",
-  "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "כן. eno נמצא בספריית המחברים (connectors) של Claude ועובד ב-Grok. באישורכם, העוזר שלכם יכול לחפש מודעות ולשלוח הודעות למוכרים בשבילכם."
+  "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "כן. eno נמצא בספריית המחברים (connectors) של Claude ועובד ב-Grok. באישורכם, העוזר שלכם יכול לחפש מודעות ולשלוח הודעות למוכרים בשבילכם.",
+  "People exchange goods beneath an arch linking symbols of housing, jobs, furniture, vehicles and services.": "אנשים מחליפים מוצרים מתחת לקשת המקשרת בין סמלים של דיור, עבודה, רהיטים, כלי רכב ושירותים.",
+  "Exploring free classifieds alternatives in Vietnam.": "חיפוש חלופות חינמיות למודעות מסווגות בוייטנאם.",
+  "Three connected scenes show preparing furniture, posting a pictorial listing and chatting with another person.": "שלוש סצנות מחוברות מציגות הכנת רהיטים, פרסום מודעה מלווה בתמונות ושיחה עם אדם אחר.",
+  "Prepare your listing, post on eno.vn and start chatting.": "הכינו את המודעה שלכם, פרסמו אותה ב-eno.vn והתחילו לשוחח."
  }
 }

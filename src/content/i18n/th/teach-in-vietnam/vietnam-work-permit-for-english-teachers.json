@@ -1,5 +1,5 @@
 {
- "source": "68a3860b9b71f756",
+ "source": "8aab3a92628ffa17",
  "strings": {
   "Vietnam work permit for English teachers (2026)": "ใบอนุญาตทำงานในเวียดนามสำหรับครูสอนภาษาอังกฤษ (2026)",
   "Decree 219 rules, the Saigon office, the document checklist, the apostille switch, the 6-month police check, fees, timing and fines for teaching without one.": "กฎของ Decree 219 สำนักงานไซ่ง่อน รายการเอกสารที่ต้องเตรียม การเปลี่ยนมาใช้ apostille การตรวจประวัติจากตำรวจ 6 เดือน ค่าธรรมเนียม ระยะเวลา และค่าปรับสำหรับการสอนโดยไม่มีใบอนุญาต",
@@ -217,6 +217,10 @@
   "Do I need my foreign degree recognised by the Ministry of Education first?": "คุณต้องให้กระทรวงศึกษาธิการรับรองปริญญาจากต่างประเทศของคุณก่อนหรือไม่?",
   "Not for the work permit. Ministry of Education recognition is not part of the Decree 219 dossier; the authority takes your apostilled or legalised degree with a certified Vietnamese translation.": "ไม่จำเป็นสำหรับใบอนุญาตทำงาน การรับรองจากกระทรวงศึกษาธิการไม่ได้เป็นส่วนหนึ่งของชุดเอกสารตามเดครี 219 หน่วยงานจะรับปริญญาที่ผ่านการประทับ apostille หรือรับรองเอกสาร (legalised) พร้อมคำแปลภาษาเวียดนามที่ได้รับการรับรอง",
   "Are the work-permit rules about to change?": "กฎเกณฑ์ใบอนุญาตทำงานกำลังจะเปลี่ยนแปลงหรือไม่?",
-  "Possibly. A Ministry of Home Affairs draft amending Decree 219 would accept health certificates from abroad and stop asking for some documents already held in government databases, and the education ministry has drafted standards for foreign teachers. Neither was in force on 10 October 2026, so follow the current rules.": "อาจจะเปลี่ยน ร่างของกระทรวงมหาดไทยที่แก้ไขเดครี 219 จะยอมรับใบรับรองสุขภาพจากต่างประเทศ และจะหยุดขอเอกสารบางอย่างที่มีอยู่ในฐานข้อมูลของรัฐแล้ว ส่วนกระทรวงศึกษาธิการได้ร่างมาตรฐานสำหรับครูต่างชาติไว้ แต่ทั้งสองอย่างยังไม่มีผลบังคับใช้ ณ วันที่ 10 ตุลาคม 2026 ดังนั้นให้ปฏิบัติตามกฎเกณฑ์ปัจจุบัน"
+  "Possibly. A Ministry of Home Affairs draft amending Decree 219 would accept health certificates from abroad and stop asking for some documents already held in government databases, and the education ministry has drafted standards for foreign teachers. Neither was in force on 10 October 2026, so follow the current rules.": "อาจจะเปลี่ยน ร่างของกระทรวงมหาดไทยที่แก้ไขเดครี 219 จะยอมรับใบรับรองสุขภาพจากต่างประเทศ และจะหยุดขอเอกสารบางอย่างที่มีอยู่ในฐานข้อมูลของรัฐแล้ว ส่วนกระทรวงศึกษาธิการได้ร่างมาตรฐานสำหรับครูต่างชาติไว้ แต่ทั้งสองอย่างยังไม่มีผลบังคับใช้ ณ วันที่ 10 ตุลาคม 2026 ดังนั้นให้ปฏิบัติตามกฎเกณฑ์ปัจจุบัน",
+  "A teacher and a school representative prepare symbolic permit paperwork beside an empty classroom.": "ครูและตัวแทนโรงเรียนเตรียมเอกสารใบอนุญาตเชิงสัญลักษณ์อยู่ข้างห้องเรียนที่ว่างเปล่า",
+  "Work permits for English teachers in Vietnam.": "ใบอนุญาตทำงานสำหรับครูสอนภาษาอังกฤษในเวียดนาม",
+  "Hands arrange sheets with degree, briefcase, shield and stethoscope symbols inside an open folder.": "มือจัดแผ่นกระดาษที่มีสัญลักษณ์ปริญญา กระเป๋าเอกสาร โล่ และหูฟังทางการแพทย์ อยู่ในแฟ้มที่เปิดอยู่",
+  "Preparing the documents for a work permit application.": "การเตรียมเอกสารสำหรับยื่นขอใบอนุญาตทำงาน"
  }
 }

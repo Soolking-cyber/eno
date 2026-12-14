@@ -504,5 +504,32 @@
   "getting-around-ho-chi-minh-city",
   "cost-of-living-in-ho-chi-minh-city-for-teachers"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "34d428edb021f4bde283df8419a35dc99f004f781bf4dc8579026168b94f05be",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher stands beside a school courtyard framed by yellow Tet blossoms, red envelopes and rain clouds.",
+   "caption": "The teaching year, Tet holidays and seasonal planning in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "147eefe526e58a257da9f504346312139986baee739c2d4e5e34da5447408bf9",
+    "w": 1448,
+    "h": 1086,
+    "after": "is-tet-paid",
+    "alt": "Closed school gates sit above contrasting stacks of coins, with a clock beside the smaller stack.",
+    "caption": "Tet income for salaried and hourly teachers."
+   },
+   {
+    "id": "dc5541ab3d8abe2309a5e07c2eaaa99f7b80078b3be847295cef9161fc85a23d",
+    "w": 1448,
+    "h": 1086,
+    "after": "rainy-season-and-flooding",
+    "alt": "A teacher wearing a rain poncho pauses on a scooter beside a flooded street beneath gray rain clouds.",
+    "caption": "Rain and flooding can complicate a teaching commute in Saigon."
+   }
+  ]
+ }
 }

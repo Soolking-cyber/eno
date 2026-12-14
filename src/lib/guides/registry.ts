@@ -54,7 +54,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'apartment-for-rent-in-tay-ho', lang: 'en', published: '2026-11-19', updated: '2026-12-04', released: '2026-11-19', reviewed: '2026-12-04', reviewedDigest: 'f6e579831cd16a49', pair: 'thue-can-ho-tay-ho' },
   { slug: 'thue-can-ho-tay-ho', lang: 'vi', published: '2026-11-19', updated: '2026-12-04', released: '2026-11-19', reviewed: '2026-12-04', reviewedDigest: '90ca5a7aa599e486', pair: 'apartment-for-rent-in-tay-ho' },
   { slug: 'cho-thue-can-ho-nguoi-nuoc-ngoai-tphcm', lang: 'vi', published: '2026-11-19', updated: '2026-12-03', released: '2026-11-19', reviewed: '2026-12-03', reviewedDigest: 'aa37bb087aae0692', pair: 'rent-your-apartment-to-foreigners-ho-chi-minh-city' },
-  { slug: 'dien-thoai-gia-re-nhat-viet-nam', lang: 'vi', published: '2026-11-20', updated: '2026-12-03', released: '2026-11-20', reviewed: '2026-12-03', reviewedDigest: '5da3162668b78f19', pair: 'cheapest-phones-in-vietnam-after-2g' },
+  { slug: 'dien-thoai-gia-re-nhat-viet-nam', lang: 'vi', published: '2026-11-20', updated: '2026-12-14', released: '2026-11-20', reviewed: '2026-12-14', reviewedDigest: '1778b28dacf7d115', pair: 'cheapest-phones-in-vietnam-after-2g' },
   { slug: 'gia-thue-nha-tphcm-theo-quan', lang: 'vi', published: '2026-11-20', updated: '2026-12-03', released: '2026-11-20', reviewed: '2026-12-03', reviewedDigest: '23edf524a0ee8f1f', pair: 'rent-prices' },
   { slug: 'rent-prices', lang: 'en', published: '2026-11-20', updated: '2026-12-03', released: '2026-11-20', reviewed: '2026-12-03', reviewedDigest: 'aaa6014f872735e9', pair: 'gia-thue-nha-tphcm-theo-quan' },
   { slug: 'mua-dien-thoai-o-dau-uy-tin', lang: 'vi', published: '2026-11-22', updated: '2026-12-09', released: '2026-11-22', reviewed: '2026-12-09', reviewedDigest: 'de120fb86cc6eae8', pair: 'buy-phone-in-vietnam' },
@@ -288,19 +288,31 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to', lang: 'vi', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: 'b1145f6d6e5b9a4d', pair: 'karplus-car-rental-ho-chi-minh-city' },
   { slug: 'que-huong-car-rental-ho-chi-minh-city', lang: 'en', published: '2026-12-12', updated: '2026-12-12', released: '2026-12-12', reviewed: '2026-12-12', reviewedDigest: 'bc3c0ad7840eec5b', pair: 'thue-xe-tu-lai-tphcm-gia-thue-dieu-kien' },
   { slug: 'thue-xe-tu-lai-tphcm-gia-thue-dieu-kien', lang: 'vi', published: '2026-12-12', updated: '2026-12-12', released: '2026-12-12', reviewed: '2026-12-12', reviewedDigest: '2be2e440dcfa2903', pair: 'que-huong-car-rental-ho-chi-minh-city' },
-  { slug: 'cheapest-phones-in-vietnam-after-2g', lang: 'en', published: '2026-12-13', updated: '2026-12-13', released: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: 'e329afc8d17b3d34', pair: 'dien-thoai-gia-re-nhat-viet-nam' },
-  { slug: 'where-to-buy-a-cheap-phone-in-vietnam', lang: 'en', published: '2026-12-13', updated: '2026-12-13', released: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: '0bebcd5cf8197137', pair: 'mua-dien-thoai-gia-re-o-dau' },
+  { slug: 'cheapest-phones-in-vietnam-after-2g', lang: 'en', published: '2026-12-13', updated: '2026-12-14', released: '2026-12-13', reviewed: '2026-12-14', reviewedDigest: 'c028e47892d32fc3', pair: 'dien-thoai-gia-re-nhat-viet-nam' },
+  { slug: 'where-to-buy-a-cheap-phone-in-vietnam', lang: 'en', published: '2026-12-13', updated: '2026-12-13', released: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: 'c463b159f4cfcb47', pair: 'mua-dien-thoai-gia-re-o-dau' },
   { slug: 'iphone-price-in-vietnam-vs-abroad', lang: 'en', published: '2026-12-13', updated: '2026-12-13', released: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: 'ae9259cbf5f19984', pair: 'mua-iphone-o-viet-nam-co-re-hon-khong' },
   { slug: 'private-driver-and-car-rental-in-district-2-and-district-7', lang: 'en', published: '2026-12-13', updated: '2026-12-13', released: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: 'd55f44136390b52d', pair: 'thue-xe-co-tai-xe-quan-2-quan-7' },
   { slug: 'renting-a-car-in-vietnam-mistakes-to-avoid', lang: 'en', published: '2026-12-13', updated: '2026-12-13', released: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: '3108673da73dc558', pair: 'thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap' },
-  { slug: 'thue-xe-co-tai-xe-quan-2-quan-7', lang: 'vi', published: '2026-12-13', updated: '2026-12-13', released: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: 'f7127336ca553c20', pair: 'private-driver-and-car-rental-in-district-2-and-district-7' },
-  { slug: 'thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap', lang: 'vi', published: '2026-12-13', updated: '2026-12-13', released: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: '884c9d471c091e52', pair: 'renting-a-car-in-vietnam-mistakes-to-avoid' },
+  { slug: 'thue-xe-co-tai-xe-quan-2-quan-7', lang: 'vi', published: '2026-12-13', updated: '2026-12-13', released: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: '44142b02a3c9f724', pair: 'private-driver-and-car-rental-in-district-2-and-district-7' },
+  { slug: 'thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap', lang: 'vi', published: '2026-12-13', updated: '2026-12-13', released: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: 'fe6f1d6bce014040', pair: 'renting-a-car-in-vietnam-mistakes-to-avoid' },
+  { slug: 'buy-used-motorbike-vietnam', lang: 'en', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '9bc8ad321d4a7eea', pair: 'mua-xe-may-cu-o-dau' },
+  { slug: 'ha-giang-loop-tour', lang: 'en', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: 'e6b232be0f545f31', pair: 'kinh-nghiem-di-ha-giang-loop-cung-duong-gia-tour-bang-lai' },
+  { slug: 'xe-16-cho', lang: 'en', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '2c4b8ddb6295adba', pair: 'thue-xe-16-cho-co-tai-xe' },
+  { slug: 'used-iphone-prices-vietnam-by-model', lang: 'en', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '21426a250d739811', pair: 'iphone-cu' },
+  { slug: 'mua-xe-may-cu-o-dau', lang: 'vi', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '52142f6d55aa3d1a', pair: 'buy-used-motorbike-vietnam' },
+  { slug: 'thue-xe-16-cho-co-tai-xe', lang: 'vi', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '1bab805ca6a69a5b', pair: 'xe-16-cho' },
+  { slug: 'serviced-apartment', lang: 'en', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: 'febd7fb7343e5672', pair: 'can-ho-dich-vu-tphcm-la-gi-gia-thue' },
+  { slug: 'room-rental-contract-vietnam-template', lang: 'en', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '04356561773a9a9b', pair: 'hop-dong-thue-phong-tro' },
+  { slug: 'can-ho-dich-vu-tphcm-la-gi-gia-thue', lang: 'vi', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '88646f7f79951338', pair: 'serviced-apartment' },
+  { slug: 'kinh-nghiem-di-ha-giang-loop-cung-duong-gia-tour-bang-lai', lang: 'vi', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '3952ae5b6f6e3760', pair: 'ha-giang-loop-tour' },
+  { slug: 'iphone-cu', lang: 'vi', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: 'a5ff5d8a04fdc27a', pair: 'used-iphone-prices-vietnam-by-model' },
+  { slug: 'hop-dong-thue-phong-tro', lang: 'vi', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '0e8f2538e46f2858', pair: 'room-rental-contract-vietnam-template' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
   // Fact-check before release (same day): unsourced competitor claims removed (Batdongsan row, a superlative, Marketplace seller history). The digest still guards them: edit the JSON and the build stops until a person approves the new text and the digest here is updated.
-  { slug: 'muaban-net-alternative', lang: 'en', published: '2026-11-19', reviewed: '2026-11-19', reviewedDigest: '9f08f6a0a7f5403b', pair: 'thay-the-muaban-net-dang-tin-mien-phi' },
-  { slug: 'thay-the-muaban-net-dang-tin-mien-phi', lang: 'vi', published: '2026-11-19', reviewed: '2026-11-19', reviewedDigest: 'b5f8b1c09eebe3f6', pair: 'muaban-net-alternative' },
+  { slug: 'muaban-net-alternative', lang: 'en', published: '2026-11-19', reviewed: '2026-11-19', reviewedDigest: '383e3bebe7841154', pair: 'thay-the-muaban-net-dang-tin-mien-phi' },
+  { slug: 'thay-the-muaban-net-dang-tin-mien-phi', lang: 'vi', published: '2026-11-19', reviewed: '2026-11-19', reviewedDigest: 'e85a93e2d27f66c0', pair: 'muaban-net-alternative' },
 ]
 
 export const GUIDE_BASE = { en: '/guides', vi: '/huong-dan' } as const

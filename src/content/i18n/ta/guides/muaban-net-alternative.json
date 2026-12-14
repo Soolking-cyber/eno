@@ -1,5 +1,5 @@
 {
- "source": "ec416a7de26724f9",
+ "source": "0daaa61d34107f34",
  "strings": {
   "Muaban.net alternatives: free classifieds in Vietnam (2026)": "Muaban.net-க்கு மாற்றுகள்: வியட்நாமில் இலவச விளம்பரங்கள் (2026)",
   "Muaban.net gives each account only 10 free listings, then charges by the day. Compare free places to post classifieds in Vietnam: eno.vn, Chợ Tốt and Facebook.": "Muaban.net ஒவ்வொரு கணக்குக்கும் 10 இலவச விளம்பரங்களை மட்டுமே வழங்குகிறது; அதன் பிறகு நாளுக்கு நாள் கட்டணம் வசூலிக்கிறது. வியட்நாமில் விளம்பரங்கள் வெளியிட இலவச இடங்களை ஒப்பிடுங்கள்: eno.vn, Chợ Tốt மற்றும் Facebook.",
@@ -56,6 +56,10 @@
   "What can I post on eno.vn?": "eno.vn-ல் நான் எதைப் பதிவிடலாம்?",
   "Apartments and rooms for rent, jobs, used goods such as phones, furniture and appliances, cars and motorbikes, and services, anywhere in Vietnam.": "வாடகைக்கான அடுக்குமாடி குடியிருப்புகளும் அறைகளும், வேலைகள், தொலைபேசிகள், மரச்சாமான்கள், மின்சாதனங்கள் போன்ற பயன்படுத்திய பொருட்கள், கார்கள் மற்றும் மோட்டார் பைக்குகள், சேவைகள்; வியட்நாமில் எங்கும்.",
   "Can my AI assistant use eno.vn?": "என் AI உதவியாளர் eno.vn-ஐப் பயன்படுத்த முடியுமா?",
-  "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "ஆம். eno, Claude-ன் இணைப்பான் அடைவில் உள்ளது; Grok-லும் வேலை செய்கிறது. உங்கள் அனுமதியுடன், உங்கள் உதவியாளர் விளம்பரங்களைத் தேடவும் விற்பனையாளர்களுக்கு உங்கள் சார்பாகச் செய்தி அனுப்பவும் முடியும்."
+  "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "ஆம். eno, Claude-ன் இணைப்பான் அடைவில் உள்ளது; Grok-லும் வேலை செய்கிறது. உங்கள் அனுமதியுடன், உங்கள் உதவியாளர் விளம்பரங்களைத் தேடவும் விற்பனையாளர்களுக்கு உங்கள் சார்பாகச் செய்தி அனுப்பவும் முடியும்.",
+  "People exchange goods beneath an arch linking symbols of housing, jobs, furniture, vehicles and services.": "மக்கள் வீடு, வேலை, தளவாடங்கள், வாகனங்கள் மற்றும் சேவைகளின் சின்னங்களை இணைக்கும் ஒரு வளைவின் கீழ் பொருட்களைப் பரிமாறிக் கொள்கிறார்கள்.",
+  "Exploring free classifieds alternatives in Vietnam.": "வியட்நாமில் இலவச விளம்பரத் தளங்களுக்கான மாற்றுகளை ஆராய்தல்.",
+  "Three connected scenes show preparing furniture, posting a pictorial listing and chatting with another person.": "மூன்று இணைந்த காட்சிகள் தளவாடங்களைத் தயார் செய்வது, படங்களுடன் கூடிய விளம்பரத்தை இடுவது மற்றும் வேறொருவருடன் உரையாடுவது ஆகியவற்றைக் காட்டுகின்றன.",
+  "Prepare your listing, post on eno.vn and start chatting.": "உங்கள் விளம்பரத்தைத் தயார் செய்து, eno.vn இல் இட்டு, உரையாடலைத் தொடங்குங்கள்."
  }
 }

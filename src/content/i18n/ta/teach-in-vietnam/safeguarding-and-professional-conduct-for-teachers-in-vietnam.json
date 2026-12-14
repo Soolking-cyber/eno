@@ -1,5 +1,5 @@
 {
- "source": "16d42e480929bbe3",
+ "source": "73bec2b3c17c5d6a",
  "strings": {
   "Child protection for teachers in Vietnam: the rules": "வியட்நாமில் ஆசிரியர்களுக்கான குழந்தைப் பாதுகாப்பு: விதிகள்",
   "Consent rules for student photos, why private lessons put your work permit at risk, the ban on harsh discipline and how to report a concern, as of 2026.": "மாணவர் புகைப்படங்களுக்கான ஒப்புதல் விதிகள், தனியார் வகுப்புகள் உங்கள் பணி அனுமதியை ஏன் ஆபத்தில் ஆழ்த்துகின்றன, கடுமையான ஒழுங்கு நடவடிக்கைக்கான தடை, மற்றும் கவலையை எப்படித் தெரிவிப்பது, 2026 நிலவரப்படி.",
@@ -111,6 +111,10 @@
   "A parent is complaining about me in the class Zalo group. Should I reply?": "வகுப்பின் Zalo குழுவில் ஒரு பெற்றோர் என்னைப் பற்றி புகார் கூறுகிறார். நான் பதிலளிக்க வேண்டுமா?",
   "No. Do not answer in the group. Screenshot the messages, pass them to your coordinator or the academic manager, and let the school respond to the parent.": "இல்லை. குழுவில் பதிலளிக்காதீர்கள். செய்திகளின் ஸ்கிரீன்ஷாட் எடுத்து உங்கள் ஒருங்கிணைப்பாளர் அல்லது கல்வி மேலாளரிடம் கொடுங்கள்; பெற்றோருக்குப் பதிலளிக்கும் பொறுப்பைப் பள்ளியிடம் விடுங்கள்.",
   "Can I meet a student outside school, for example for coffee or a class trip?": "பள்ளிக்கு வெளியே ஒரு மாணவரைச் சந்திக்கலாமா? உதாரணமாக, காபி அல்லது வகுப்புச் சுற்றுலாவுக்காக?",
-  "Only as part of an activity your employer organises and approves, with other adults present. Meeting a child privately, or arranging paid lessons, puts both the child and your work permit at risk.": "முதலாளி ஏற்பாடு செய்து அங்கீகரிக்கும் ஒரு நடவடிக்கையின் பகுதியாக மட்டுமே, மற்ற பெரியவர்கள் உடனிருக்கும்போது. ஒரு குழந்தையை தனியாகச் சந்திப்பதும், கட்டண வகுப்புகளை ஏற்பாடு செய்வதும் குழந்தையையும் உங்கள் பணி அனுமதியையும் ஆபத்தில் ஆழ்த்தும்."
+  "Only as part of an activity your employer organises and approves, with other adults present. Meeting a child privately, or arranging paid lessons, puts both the child and your work permit at risk.": "முதலாளி ஏற்பாடு செய்து அங்கீகரிக்கும் ஒரு நடவடிக்கையின் பகுதியாக மட்டுமே, மற்ற பெரியவர்கள் உடனிருக்கும்போது. ஒரு குழந்தையை தனியாகச் சந்திப்பதும், கட்டண வகுப்புகளை ஏற்பாடு செய்வதும் குழந்தையையும் உங்கள் பணி அனுமதியையும் ஆபத்தில் ஆழ்த்தும்.",
+  "A teacher sits with children beneath a protective arch and a shield with a heart in a softly coloured classroom.": "மென்மையான வண்ணங்கள் கொண்ட வகுப்பறையில், பாதுகாப்பு வளைவு மற்றும் இதயச் சின்னம் கொண்ட கேடயத்தின் கீழ் ஒரு ஆசிரியர் குழந்தைகளுடன் அமர்ந்திருக்கிறார்.",
+  "Child protection in teaching in Vietnam.": "வியட்நாமில் கற்பித்தலில் குழந்தைப் பாதுகாப்பு.",
+  "A camera rests beside a parent and child inside a protective shield while a teacher listens nearby.": "பாதுகாப்புக் கேடயத்தின் உள்ளே ஒரு பெற்றோரும் குழந்தையும் இருக்க, அருகில் ஒரு ஆசிரியர் கேட்டுக்கொண்டிருக்கும் நிலையில், அருகில் ஒரு கேமரா உள்ளது.",
+  "Consent and school rules guide the use of student photos.": "மாணவர்களின் புகைப்படங்களைப் பயன்படுத்துவதற்கு ஒப்புதலும் பள்ளி விதிகளும் வழிகாட்டுகின்றன."
  }
 }

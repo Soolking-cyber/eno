@@ -1,5 +1,5 @@
 {
- "source": "ac715306fcd2797e",
+ "source": "ba5801895735ceea",
  "strings": {
   "First week in Ho Chi Minh City: a teacher's checklist": "胡志明市的第一周：教师清单",
   "What to do in your first days and weeks in Saigon: a SIM with a face scan, cash without big ATM fees, a lease and the landlord's declaration, a bank, a clinic.": "在西贡最初几天和几周要做的事：办理需人脸核验的 SIM 卡、取得不必支付高额 ATM 手续费的现金、签订租约并让房东办理住客申报、开设银行账户、找到诊所。",
@@ -117,6 +117,10 @@
   "My SIM stopped making calls after I bought a new phone. Why?": "我换了新手机后，SIM 卡就打不了电话了。这是为什么？",
   "Since 15 June 2026 carriers block outgoing calls and texts within 2 hours of a SIM moving to a new phone, until you redo the face check in the carrier's app or at a store. After 30 days both directions are blocked.": "自 2026 年 6 月 15 日起，SIM 卡换到新手机后的 2 小时内，运营商会禁止拨打和发送短信，直到你在运营商应用或营业厅重新完成人脸验证为止。30 天后，呼入和呼出都会被禁止。",
   "Can I start teaching while my work permit is being processed?": "工作许可办理期间，我可以开始教书吗？",
-  "Not paid teaching. Working without a permit is fined and can lead to deportation. Use the time for the health check, housing and your bank, and ask your employer for a copy of the permit once it is issued.": "不能有偿教学。无许可工作会被罚款，还可能导致被驱逐出境。这段时间可用于体检、找房和办理银行业务，并在工作许可签发后，向雇主索取一份副本。"
+  "Not paid teaching. Working without a permit is fined and can lead to deportation. Use the time for the health check, housing and your bank, and ask your employer for a copy of the permit once it is issued.": "不能有偿教学。无许可工作会被罚款，还可能导致被驱逐出境。这段时间可用于体检、找房和办理银行业务，并在工作许可签发后，向雇主索取一份副本。",
+  "A teacher with a suitcase stands on a leafy city street, surrounded by symbols of phone service, housing, health and cash.": "一位拎着行李箱的教师站在绿树成荫的城市街道上，周围环绕着手机服务、住房、健康和现金的图标。",
+  "Settling into your first week in Ho Chi Minh City.": "安顿好你在胡志明市的第一周。",
+  "A stylized passport, SIM and face scan symbol sit beside a blank phone, small vehicles and an ATM dispensing cash.": "风格化的护照、SIM 卡和人脸扫描图标，旁边是一部空白手机、小型车辆和一台吐出现金的自动取款机。",
+  "Getting a local SIM, installing transport apps and withdrawing cash in your first three days.": "在头三天内办理本地 SIM 卡、安装出行应用并取现。"
  }
 }

@@ -1,5 +1,5 @@
 {
- "source": "ec416a7de26724f9",
+ "source": "0daaa61d34107f34",
  "strings": {
   "Muaban.net alternatives: free classifieds in Vietnam (2026)": "ជម្រើសជំនួស Muaban.net៖ ការផ្សាយប្រកាសឥតគិតថ្លៃនៅវៀតណាម (2026)",
   "Muaban.net gives each account only 10 free listings, then charges by the day. Compare free places to post classifieds in Vietnam: eno.vn, Chợ Tốt and Facebook.": "Muaban.net ផ្តល់ឱ្យគណនីនីមួយៗតែការផ្សាយ 10 ឥតគិតថ្លៃ បន្ទាប់មកគិតថ្លៃតាមថ្ងៃ។ ប្រៀបធៀបកន្លែងឥតគិតថ្លៃសម្រាប់ដាក់ការផ្សាយប្រកាសនៅវៀតណាម៖ eno.vn, Chợ Tốt និង Facebook។",
@@ -56,6 +56,10 @@
   "What can I post on eno.vn?": "តើអ្នកអាចដាក់អ្វីនៅ eno.vn បាន?",
   "Apartments and rooms for rent, jobs, used goods such as phones, furniture and appliances, cars and motorbikes, and services, anywhere in Vietnam.": "ផ្ទះល្វែង និងបន្ទប់ជួល ការងារ ទំនិញមួយទឹកដូចជាទូរស័ព្ទ គ្រឿងសង្ហារិម និងគ្រឿងប្រើប្រាស់ក្នុងផ្ទះ រថយន្ត និងម៉ូតូ និងសេវាកម្ម នៅទូទាំងវៀតណាម។",
   "Can my AI assistant use eno.vn?": "តើជំនួយការ AI របស់អ្នកអាចប្រើ eno.vn បានទេ?",
-  "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "បាទ/ចាស។ eno មាននៅក្នុងបញ្ជីឧបករណ៍ភ្ជាប់របស់ Claude ហើយដំណើរការនៅក្នុង Grok។ ដោយមានការអនុញ្ញាតពីអ្នក ជំនួយការរបស់អ្នកអាចស្វែងរកការផ្សាយ និងផ្ញើសារទៅអ្នកលក់ឱ្យអ្នក។"
+  "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "បាទ/ចាស។ eno មាននៅក្នុងបញ្ជីឧបករណ៍ភ្ជាប់របស់ Claude ហើយដំណើរការនៅក្នុង Grok។ ដោយមានការអនុញ្ញាតពីអ្នក ជំនួយការរបស់អ្នកអាចស្វែងរកការផ្សាយ និងផ្ញើសារទៅអ្នកលក់ឱ្យអ្នក។",
+  "People exchange goods beneath an arch linking symbols of housing, jobs, furniture, vehicles and services.": "មនុស្សកំពុងផ្លាស់ប្តូរទំនិញនៅក្រោមផ្ទាំងរាងធ្នូ ដែលភ្ជាប់និមិត្តសញ្ញានៃលំនៅដ្ឋាន ការងារ គ្រឿងសង្ហារិម យានយន្ត និងសេវាកម្ម។",
+  "Exploring free classifieds alternatives in Vietnam.": "ស្វែងយល់ពីជម្រើសការផ្សាយផ្ទាល់ខ្លួនឥតគិតថ្លៃ នៅវៀតណាម។",
+  "Three connected scenes show preparing furniture, posting a pictorial listing and chatting with another person.": "បីឈុតដែលភ្ជាប់គ្នាបង្ហាញពីការរៀបចំគ្រឿងសង្ហារិម ការដាក់ការផ្សាយជារូបភាព និងការជជែកជាមួយអ្នកម្នាក់ទៀត។",
+  "Prepare your listing, post on eno.vn and start chatting.": "រៀបចំការផ្សាយរបស់អ្នក ដាក់នៅ eno.vn ហើយចាប់ផ្តើមជជែក។"
  }
 }

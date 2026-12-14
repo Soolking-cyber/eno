@@ -1,5 +1,5 @@
 {
- "source": "2ace397cfc77dd29",
+ "source": "dfdc58dda4a858b5",
  "strings": {
   "TEFL for Vietnam: TEFL, TESOL or CELTA? (2026)": "ဗီယက်နမ်အတွက် TEFL: TEFL၊ TESOL သို့မဟုတ် CELTA? (2026)",
   "What Vietnamese law requires (no 120-hour rule), what Saigon employers accept, online vs CELTA, 2026 CELTA dates and fees in HCMC, and accreditation red flags.": "ဗီယက်နမ်ဥပဒေက ဘာတွေ လိုအပ်သလဲ (120 နာရီ စည်းမျဉ်း မရှိ)၊ ဆိုင်ဂုံရှိ အလုပ်ရှင်များက ဘာတွေ လက်ခံသလဲ၊ အွန်လိုင်းနှင့် CELTA နှိုင်းယှဉ်ချက်၊ ဟိုချီမင်းမြို့ရှိ 2026 CELTA ရက်စွဲများနှင့် ကြေးများ၊ အသိအမှတ်ပြုမှု သတိပေးချက်များ။",
@@ -142,6 +142,10 @@
   "When is the next CELTA in Ho Chi Minh City?": "နောက်တစ်ကြိမ် ဟိုချီမင်းမြို့ရှိ CELTA သည် ဘယ်တော့လဲ?",
   "In October 2026 Apollo IH Ho Chi Minh City listed full-time courses from 16 November to 11 December 2026 and from 4 to 29 January 2027, 9:00 to 17:30. The November course's early-payment price closed around 5 October. Dates and the early-payment deadline (at least 6 weeks before the start) change, so check the centre's course page before you plan around one.": "2026 ခုနှစ် အောက်တိုဘာလတွင် Apollo IH ဟိုချီမင်းမြို့က 16 နိုဝင်ဘာမှ 11 ဒီဇင်ဘာ 2026 အထိနှင့် 4 မှ 29 ဇန်နဝါရီ 2027 အထိ၊ 9:00 မှ 17:30 အထိ အချိန်ပြည့် သင်တန်းများကို စာရင်းတင်ထားခဲ့သည်။ နိုဝင်ဘာသင်တန်း၏ စောစောငွေပေးချေမှု စျေးနှုန်းသည် အောက်တိုဘာ 5 ဝန်းကျင်တွင် ပိတ်သွားခဲ့သည်။ ရက်စွဲများနှင့် စောစောငွေပေးချေရန် နောက်ဆုံးရက် (စတင်မည့်ရက်မတိုင်မီ အနည်းဆုံး 6 ပတ်) များ ပြောင်းလဲသောကြောင့် အစီအစဉ်မချမီ ဌာန၏ သင်တန်းစာမျက်နှာကို စစ်ဆေးပါ။",
   "Does a TEFL or CELTA practicum count as teaching experience for the work permit?": "TEFL သို့မဟုတ် CELTA လက်တွေ့သင်ကြားမှု (practicum) သည် အလုပ်လုပ်ခွင့်ပါမစ်အတွက် သင်ကြားရေး အတွေ့အကြုံအဖြစ် ရေတွက်ပါသလား?",
-  "This has not been confirmed. Experience is normally proved with a letter from a past employer abroad or an earlier Vietnamese work permit, so ask your employer what they will file before you rely on course hours.": "ဤအချက်ကို အတည်မပြုရသေးပါ။ အတွေ့အကြုံကို ပုံမှန်အားဖြင့် နိုင်ငံခြားရှိ ယခင်အလုပ်ရှင်၏ စာ သို့မဟုတ် ယခင် ဗီယက်နမ် အလုပ်လုပ်ခွင့်ပါမစ်ဖြင့် သက်သေပြလေ့ရှိသောကြောင့် သင်တန်းနာရီများကို အားထားမီ သင့်အလုပ်ရှင်ထံ ၎င်းတို့ ဖိုင်တွင် ဘာထည့်မည်ကို မေးပါ။"
+  "This has not been confirmed. Experience is normally proved with a letter from a past employer abroad or an earlier Vietnamese work permit, so ask your employer what they will file before you rely on course hours.": "ဤအချက်ကို အတည်မပြုရသေးပါ။ အတွေ့အကြုံကို ပုံမှန်အားဖြင့် နိုင်ငံခြားရှိ ယခင်အလုပ်ရှင်၏ စာ သို့မဟုတ် ယခင် ဗီယက်နမ် အလုပ်လုပ်ခွင့်ပါမစ်ဖြင့် သက်သေပြလေ့ရှိသောကြောင့် သင်တန်းနာရီများကို အားထားမီ သင့်အလုပ်ရှင်ထံ ၎င်းတို့ ဖိုင်တွင် ဘာထည့်မည်ကို မေးပါ။",
+  "A faceless teacher stands beside three blank certificates, an open book and a graduation cap in a stylised classroom.": "မျက်နှာမရှိသော ဆရာတစ်ဦးသည် ပုံစံချထားသော စာသင်ခန်းတွင် အလွတ်လက်မှတ်သုံးစောင်၊ ဖွင့်ထားသော စာအုပ်နှင့် ဘွဲ့ရဦးထုပ်တို့ဘေးတွင် ရပ်နေသည်။",
+  "Choosing a teaching certificate for work in Vietnam.": "ဗီယက်နမ်တွင် အလုပ်လုပ်ရန် သင်ကြားရေးလက်မှတ် ရွေးချယ်ခြင်း။",
+  "A magnifying glass examines cards showing a book, teaching practice and a shield, with a coin purse nearby.": "စာအုပ်၊ သင်ကြားရေးလေ့ကျင့်ခန်းနှင့် ဒိုင်းပါသော ကတ်ပြားများကို ကြည့်မှန်ဆောင့်က စစ်ဆေးနေပြီး အနီးတွင် ဒင်္ဂါးပိုက်ဆံအိတ်တစ်ခု ရှိသည်။",
+  "Check a TEFL course before you pay.": "ငွေမပေးမီ TEFL သင်တန်းကို စစ်ဆေးပါ။"
  }
 }

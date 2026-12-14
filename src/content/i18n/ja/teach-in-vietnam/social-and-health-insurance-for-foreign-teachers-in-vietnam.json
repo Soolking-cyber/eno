@@ -1,5 +1,5 @@
 {
- "source": "164ac3b945d63deb",
+ "source": "f72befa2f7e08a62",
  "strings": {
   "Social insurance for foreign teachers in Vietnam (2026)": "ベトナムで働く外国人教師の社会保険（2026年）",
   "Who must pay Vietnam's social and health insurance, the 9.5% and 20.5% rates, what the health cover really pays, and how to claim the lump sum when you leave.": "ベトナムの社会保険・健康保険を誰が支払う必要があるか、9.5%と20.5%の料率、健康保険が実際にどこまで支払うか、そしてベトナムを離れる時に一時金を請求する方法。",
@@ -108,6 +108,10 @@
   "Does national health insurance work at international hospitals?": "国民健康保険は国際病院でも使えますか？",
   "Only within the BHYT list and prices. FV Hospital has accepted BHYT registration since July 2025, but you still pay the co-payment and the gap between the hospital's own prices and BHYT prices.": "BHYTの対象リストと価格の範囲内に限られます。FV Hospital は2025年7月からBHYTの登録を受け付けていますが、自己負担金と、病院独自の価格とBHYT価格の差額は引き続き支払う必要があります。",
   "Is social insurance deducted before or after income tax?": "社会保険料は所得税の前に差し引かれますか、それとも後ですか？",
-  "Before. Compulsory social and health insurance contributions are deducted from your income before tax is worked out, under Decree 253/2026/ND-CP.": "所得税の前です。義務的な社会保険および医療保険の拠出金は、政令253/2026/ND-CP に基づき、税額を計算する前に所得から差し引かれます。"
+  "Before. Compulsory social and health insurance contributions are deducted from your income before tax is worked out, under Decree 253/2026/ND-CP.": "所得税の前です。義務的な社会保険および医療保険の拠出金は、政令253/2026/ND-CP に基づき、税額を計算する前に所得から差し引かれます。",
+  "A teacher holds a book beside a hospital, school and savings jar sheltered by a large green umbrella.": "緑の大きな傘の下に守られた病院、学校、貯金箱の横で、教師が本を持っている。",
+  "Social and health insurance for foreign teachers in Vietnam.": "ベトナムで働く外国人教師の社会保険と健康保険。",
+  "A teacher stands with a suitcase as coins flow from a savings jar toward an open hand.": "教師がスーツケースを持って立っており、貯金箱から開いた手のひらへ硬貨が流れている。",
+  "Claiming a social insurance lump sum when leaving Vietnam.": "ベトナムを離れる際に社会保険の一時金を請求する。"
  }
 }

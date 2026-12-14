@@ -186,7 +186,7 @@
         },
         {
           "type": "p",
-          "text": "A 2G-only phone stopped working in Vietnam well before the 2G switch-off. According to the [Ha Tinh government page](https://hatinh.gov.vn/vi/bai-viet/tat-song-2g-tung-buoc-hoan-tat-qua-trinh-hien-dai-hoa-ha-tang-vien-thong), operators stopped providing service to phones that support only GSM (2G) on **16 October 2024**. 2G itself then stayed on until 15 September 2026. Since that date, a 2G-only phone, or a SIM that does not support 4G or 5G, can no longer make calls, send texts or use mobile services. According to [VietNamNet](https://vietnamnet.vn/en/vietnam-says-goodbye-to-2g-after-a-30-year-mobile-revolution-2555265.html), the only exception is service for the Truong Sa and Hoang Sa archipelagos and the DK offshore platforms."
+          "text": "A 2G-only phone stopped working in Vietnam well before the 2G switch-off. According to the [Ha Tinh government page](https://hatinh.gov.vn/vi/bai-viet/tat-song-2g-tung-buoc-hoan-tat-qua-trinh-hien-dai-hoa-ha-tang-vien-thong), operators stopped providing service to phones that support only GSM (2G) on **16 October 2024**. 2G itself was then switched off nationwide on **15 September 2026**. The Ha Tinh government page says that, with 2G switched off, a subscriber using a phone that supports only 2G, or a SIM that does not support 4G or 5G, cannot make calls, send texts or use mobile services. The page does not say how this applies on VinaPhone and MobiFone, which still run 3G, so if your SIM is old, ask your operator to check it. According to [VietNamNet](https://vietnamnet.vn/en/vietnam-says-goodbye-to-2g-after-a-30-year-mobile-revolution-2555265.html), the only exception is service for the Truong Sa and Hoang Sa archipelagos and the DK offshore platforms."
         },
         {
           "type": "h3",
@@ -194,7 +194,7 @@
         },
         {
           "type": "p",
-          "text": "Some 4G phones use 4G only for data and switch to an older network whenever you make a call. According to [Tuổi Trẻ News](https://news.tuoitre.vn/why-your-4g-smartphone-could-lose-call-service-as-vietnam-shuts-down-2g-103260901183630326.htm), a phone without VoLTE, or without VoLTE enabled, cannot make or receive calls now that 2G is gone. It can still go online over 4G."
+          "text": "Some 4G phones use 4G only for data and switch to an older network whenever you make a call. According to [Tuổi Trẻ News](https://news.tuoitre.vn/why-your-4g-smartphone-could-lose-call-service-as-vietnam-shuts-down-2g-103260901183630326.htm), a phone without VoLTE, or without VoLTE enabled, can lose call service now that 2G is gone. On Viettel, which runs only 4G and 5G, such a phone cannot make or receive calls. On VinaPhone and MobiFone, which still run 3G, it may not be able to: Nhân Dân does not say whether a 4G phone without VoLTE can fall back to 3G for calls, so make a test call. It can still go online over 4G."
         },
         {
           "type": "h3",
@@ -525,5 +525,24 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-13"
+  "lastChecked": "2026-12-13",
+  "images": {
+    "hero": {
+      "id": "d3829ab34cb17ca716f4f8691641d25b468416d5250cf98a189ee5ee0927b5ea",
+      "w": 1672,
+      "h": 941,
+      "alt": "A flat illustration shows a keypad phone and a smartphone beside blank coins, with a cellular tower behind them.",
+      "caption": "Budget phones and network compatibility in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "f8303c400414b25729aa3f77b6dca616945e0fa51d1d069b61e42094762beba2",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-check-volte-in-vietnam",
+        "alt": "A magnifying glass enlarges a call symbol and an abstract toggle on a phone, with a cellular tower in the background.",
+        "caption": "A conceptual illustration of checking a phone’s VoLTE settings."
+      }
+    ]
+  }
 }

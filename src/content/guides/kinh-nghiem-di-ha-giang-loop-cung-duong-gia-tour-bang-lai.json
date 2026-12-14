@@ -1,0 +1,504 @@
+{
+  "slug": "kinh-nghiem-di-ha-giang-loop-cung-duong-gia-tour-bang-lai",
+  "title": "Tour Ha Giang Loop: tuyến đường, giá, bằng lái (2026)",
+  "description": "Tuyến Ha Giang Loop theo từng ngày, easy rider hay tự lái, giá tour của các đơn vị, bằng lái hợp lệ cho người nước ngoài và rủi ro đường đi theo tháng.",
+  "h1": "Tour Ha Giang Loop: tuyến đường, số ngày, giá, bằng lái và rủi ro theo từng tháng",
+  "eyebrow": "Du lịch Việt Nam",
+  "intro": "Ha Giang Loop là cung đường núi vòng tròn dài khoảng 350 km, xuất phát từ thành phố Hà Giang qua Đồng Văn và Mèo Vạc, theo Viet Nam News (tháng 4 năm 2026), thường đi trong 3 đến 4 ngày. Phần lớn du khách nước ngoài ngồi sau xe của một easy rider người địa phương. Tự lái chỉ hợp pháp khi có đúng bằng lái. Từ tháng 4 năm 2026, tỉnh áp dụng quy định chặt chẽ hơn với các đơn vị tổ chức tour.",
+  "keyPoints": [
+    "Vòng đi dài khoảng **350 km** và 4 ngày là nhịp phổ biến, theo [vietnamtourism.com](https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide) (tháng 10 năm 2026). Nếu đi 3 ngày, có ngày bạn phải chạy xe từ 7 giờ trở lên.",
+    "Tour easy rider xuất phát từ thành phố Hà Giang có giá từ US$157.20 cho 3 ngày trên [trang web của Ha Giang Loop Easy Rider](https://hagiangloopeasyrider.com/), xem ngày 13 tháng 12 năm 2026.",
+    "Muốn tự lái vòng này, bạn cần **giấy phép lái xe quốc tế theo Công ước 1968** kèm bằng lái xe máy của nước mình. Lái xe không có bằng hợp lệ bị phạt {{vnd:2000000-4000000}} với xe đến 125 cc, theo [tóm tắt Nghị định 168/2024/NĐ-CP của MoMo](https://www.momo.vn/phat-nguoi/blog/loi-khong-giay-phep-lai-xe-muc-phat-va-cach-momo-giup-ban-giai-quyet-77) (tháng 6 năm 2026).",
+    "Từ tháng 4 năm 2026, công ty không có giấy phép kinh doanh lữ hành không được bán tour vòng này. Mọi tour phải chạy theo hợp đồng bằng văn bản ghi rõ tài xế và tuyến đường ([Tuoi Tre News](https://news.tuoitre.vn/vietnam-tightens-safety-rules-on-ha-giang-loop-motorbike-tours-103260415184453028.htm)).",
+    "Tháng 6 đến tháng 8 có nguy cơ sạt lở và lũ quét cao nhất. Tháng 10 và tháng 11 khô ráo hơn, hoa tam giác mạch nở từ cuối tháng 10 ([vietnamtourism.com](https://www.vietnamtourism.com/en/best-time-to-visit-ha-giang-weather-and-flower-seasons-month-by-month))."
+  ],
+  "sections": [
+    {
+      "id": "route-and-days",
+      "title": "Tuyến Ha Giang Loop đi thế nào và mất bao nhiêu ngày?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ha Giang Loop bắt đầu và kết thúc tại thành phố Hà Giang. Đường đi lên phía bắc qua Yên Minh và Đồng Văn, vượt đèo Mã Pì Lèng tới Mèo Vạc rồi quay về phía nam. Theo [vietnamtourism.com](https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide), cập nhật tháng 10 năm 2026, 4 ngày là mức phổ biến. Nếu đi 3 ngày, có ngày chạy xe từ 7 giờ trở lên."
+        },
+        {
+          "type": "p",
+          "text": "Không có công ty nào vận hành vòng này. Đây là một tuyến đường trên các tuyến công lộ, chủ yếu là Quốc lộ 4C. [Tuoi Tre News](https://news.tuoitre.vn/vietnam-tightens-safety-rules-on-ha-giang-loop-motorbike-tours-103260415184453028.htm) mô tả con đường này chạy từ thành phố Hà Giang cũ tới Đồng Văn và Mèo Vạc. Tỉnh Hà Giang đã được sáp nhập vào tỉnh Tuyên Quang, và chính quyền tỉnh mới bắt đầu hoạt động từ ngày 1 tháng 7 năm 2025, theo [SGGP](https://www.sggp.org.vn/chinh-thuc-sap-nhap-tinh-tuyen-quang-va-tinh-ha-giang-thanh-tinh-tuyen-quang-post801011.html). Vì vậy các thông báo chính thức về vòng này hiện nay do Tuyên Quang đưa ra. Đa số du khách và đơn vị tour vẫn dùng địa danh cũ."
+        },
+        {
+          "type": "table",
+          "caption": "Vòng 4 ngày kinh điển, đi ngược chiều kim đồng hồ, theo vietnamtourism.com (cập nhật tháng 10 năm 2026)",
+          "headers": [
+            "Ngày",
+            "Chặng",
+            "Quãng đường",
+            "Thời gian chạy",
+            "Điểm dừng chính"
+          ],
+          "rows": [
+            [
+              "1",
+              "Thành phố Hà Giang đến Yên Minh",
+              "khoảng 100 km",
+              "4–5 giờ",
+              "Đèo Bắc Sum, Núi đôi Quản Bạ, Tam Sơn"
+            ],
+            [
+              "2",
+              "Yên Minh đến Đồng Văn",
+              "khoảng 50 km",
+              "3–4 giờ",
+              "Thung lũng Sủng Là, Dinh thự họ Vương (Dinh Vua Mèo) ở Sà Phìn, cột cờ Lũng Cú (tùy chọn)"
+            ],
+            [
+              "3",
+              "Đồng Văn đến Du Già qua Mã Pì Lèng",
+              "khoảng 90 km",
+              "5–6 giờ",
+              "Đèo Mã Pì Lèng, thuyền trên sông Nho Quế (tùy chọn), Mèo Vạc"
+            ],
+            [
+              "4",
+              "Du Già về thành phố Hà Giang",
+              "khoảng 70 km",
+              "3–4 giờ",
+              "Thác Du Già"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Thành phố Hà Giang cách Hà Nội 6–7 tiếng đi xe giường nằm, theo cùng trang đó. Trang này khuyên nên quay về thành phố Hà Giang trước 4 giờ chiều vào ngày cuối nếu bạn muốn đi xe đêm về Hà Nội. Một số đơn vị còn bán các tuyến dài hơn. [Ha Giang Loop Easy Rider](https://hagiangloopeasyrider.com/) có tour 4 ngày đi tiếp đến Cao Bằng qua Bảo Lạc, còn [Easy Riders Vietnam](https://www.easyridersvietnam.com/motorbike-tours/ha-giang-easy-riders/) có các tour 5 ngày đến Cao Bằng hoặc Sapa."
+        }
+      ]
+    },
+    {
+      "id": "easy-rider-or-ride-yourself",
+      "title": "Easy rider hay tự lái: nên chọn cách nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chọn easy rider trừ khi bạn có bằng lái hợp lệ tại Việt Nam và quen chạy xe côn tay hoặc xe số trên đường núi dốc. Với easy rider, tài xế địa phương lái xe còn bạn ngồi sau với tư cách hành khách. Tự lái rẻ hơn, nhưng bạn tự gánh rủi ro pháp lý và rủi ro bảo hiểm."
+        },
+        {
+          "type": "table",
+          "caption": "Ba cách đi vòng này theo mô tả của các đơn vị (xem ngày 13 tháng 12 năm 2026)",
+          "headers": [
+            "Lựa chọn",
+            "Ai lái xe",
+            "Bằng lái cần có",
+            "Phù hợp nhất với",
+            "Hạn chế"
+          ],
+          "rows": [
+            [
+              "Tour easy rider",
+              "Tài xế địa phương; bạn ngồi sau",
+              "Không cần nếu là hành khách; tài xế phải lái xe hợp pháp",
+              "Người đi lần đầu, người chưa có bằng lái hợp lệ, ai muốn ngắm cảnh",
+              "Tốn kém nhất; bạn phụ thuộc vào việc đơn vị chọn tài xế cẩn thận"
+            ],
+            [
+              "Tự lái có hướng dẫn viên",
+              "Bạn tự lái, có hướng dẫn viên dẫn đầu và thợ sửa xe",
+              "IDP 1968 có hạng xe máy cùng bằng lái của nước bạn",
+              "Người đã có kinh nghiệm lái xe, muốn có hỗ trợ và đi theo nhóm",
+              "Không được bảo hiểm nếu bằng lái của bạn không hợp lệ ở Việt Nam"
+            ],
+            [
+              "Tự lái độc lập",
+              "Bạn tự lái xe thuê",
+              "Như trên, cộng thêm giấy phép khu vực biên giới",
+              "Người quen xe côn tay và đường núi",
+              "Không có hỗ trợ nếu xe hỏng; bạn tự lo giấy phép"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tour easy rider trên [Easy Riders Vietnam](https://www.easyridersvietnam.com/motorbike-tours/ha-giang-easy-riders/) là tour riêng, và công ty này chỉ cho bạn tự lái khi có giấy phép lái xe quốc tế hợp lệ. Trên biểu mẫu đặt tour, [Ha Giang Loop Easy Rider](https://hagiangloopeasyrider.com/) có ba kiểu: easy rider, tự lái xe Honda XR150 hoặc xe số có người dẫn đoàn và thợ sửa xe đi cùng, và ngồi sau xe của bạn bè. Nếu bạn đã quen thuê xe ở thành phố, hướng dẫn [thuê xe máy ở Việt Nam](/huong-dan/kinh-nghiem-thue-xe-may-viet-nam) của chúng tôi nói về tiền đặt cọc và giấy tờ. Bạn cũng có thể đọc về [thuê xe ở Hà Nội](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi)."
+        }
+      ]
+    },
+    {
+      "id": "prices",
+      "title": "Tour Ha Giang Loop giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tour easy rider có giá khoảng US$150 đến US$275 mỗi người cho 3 đến 4 ngày. Giá phụ thuộc vào đơn vị và việc có gồm xe khách từ Hà Nội hay không. Các con số dưới đây lấy từ trang của chính các đơn vị, xem ngày 13 tháng 12 năm 2026. Giá là mức \"từ\" và thay đổi theo mùa và quy mô nhóm, nên hãy xác nhận bằng văn bản với đơn vị tổ chức."
+        },
+        {
+          "type": "table",
+          "caption": "Giá tour easy rider trên trang của các đơn vị, mỗi người, xem ngày 13 tháng 12 năm 2026",
+          "headers": [
+            "Đơn vị",
+            "Tour",
+            "Giá niêm yết",
+            "Điểm xuất phát"
+          ],
+          "rows": [
+            [
+              "[Ha Giang Loop Easy Rider](https://hagiangloopeasyrider.com/)",
+              "2 ngày 1 đêm",
+              "từ US$117.50",
+              "Thành phố Hà Giang"
+            ],
+            [
+              "[Ha Giang Loop Easy Rider](https://hagiangloopeasyrider.com/)",
+              "3 ngày 2 đêm",
+              "từ US$157.20",
+              "Thành phố Hà Giang"
+            ],
+            [
+              "[Ha Giang Loop Easy Rider](https://hagiangloopeasyrider.com/)",
+              "4 ngày 3 đêm",
+              "từ US$197.70",
+              "Thành phố Hà Giang"
+            ],
+            [
+              "[Local Vietnam](https://localvietnam.com/tour/ha-giang-loop-group-tour-by-motorbike-easy-rider/)",
+              "Tour nhóm 3 ngày có đưa đón từ Hà Nội",
+              "từ US$230",
+              "Hà Nội"
+            ],
+            [
+              "[Local Vietnam](https://localvietnam.com/tour/ha-giang-loop-group-tour-by-motorbike-easy-rider/)",
+              "Cùng tour, thêm 1 ngày",
+              "US$275",
+              "Hà Nội"
+            ],
+            [
+              "[Easy Riders Vietnam](https://www.easyridersvietnam.com/motorbike-tours/ha-giang-easy-riders/)",
+              "3, 4 hoặc 5 ngày, tour riêng",
+              "trang không ghi giá",
+              "Thành phố Hà Giang"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Giá của Local Vietnam đã gồm tài xế và xe, xăng, mũ bảo hiểm và đồ bảo hộ, cùng các bữa ăn trên đường. Giá không gồm đồ uống và bảo hiểm du lịch. Ha Giang Loop Easy Rider gọi tour của mình là \"trọn gói\" nhưng không liệt kê những gì được tính, nên hãy yêu cầu danh sách đó trước khi trả tiền."
+        },
+        {
+          "type": "h3",
+          "text": "Tự lái vòng này tốn bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Tự lái chủ yếu tốn tiền thuê xe, chỗ ngủ và xăng. Mức giá thường gặp trên vòng này nằm trong bảng dưới đây, lấy từ [vietnamtourism.com](https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide), tính đến tháng 10 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Chi phí trên vòng này, theo vietnamtourism.com (cập nhật tháng 10 năm 2026)",
+          "headers": [
+            "Khoản mục",
+            "Giá thường gặp"
+          ],
+          "rows": [
+            [
+              "Thuê xe máy, mỗi ngày",
+              "{{vnd:250000-400000}}"
+            ],
+            [
+              "Easy rider trọn gói, mỗi người mỗi ngày",
+              "{{vnd:2000000-3200000}}"
+            ],
+            [
+              "Tour nhóm 3 ngày, mỗi người",
+              "{{vnd:3500000-4800000}}"
+            ],
+            [
+              "Homestay, mỗi đêm",
+              "{{vnd:300000-500000}}"
+            ],
+            [
+              "Khách sạn, mỗi đêm",
+              "{{vnd:600000-1200000}}"
+            ],
+            [
+              "Vé vào Dinh thự họ Vương (Dinh Vua Mèo)",
+              "{{vnd:40000}}"
+            ],
+            [
+              "Thuyền trên sông Nho Quế (tùy chọn)",
+              "{{vnd:250000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy mang tiền mặt, vì homestay và các chốt kiểm soát ở các bản có thể không nhận thẻ. Cũng nên kiểm tra dữ liệu di động trên điện thoại trước khi rời thành phố Hà Giang. Xem [hướng dẫn eSIM và SIM](/esim-vietnam-guide) của chúng tôi để biết các lựa chọn."
+        }
+      ]
+    },
+    {
+      "id": "licence",
+      "title": "Hiện nay người nước ngoài cần bằng lái nào để chạy Ha Giang Loop?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Để tự lái xe máy trên vòng này, bạn cần giấy phép lái xe quốc tế (IDP) theo Công ước 1968 có hạng xe máy, mang theo cùng bằng lái của nước mình. Bằng lái Việt Nam cũng được. IDP là bản dịch bằng lái của nước bạn. Giấy phép này do tổ chức về ô tô và xe máy của nước bạn cấp, và Việt Nam chỉ chấp nhận nếu nước đó tham gia Công ước Vienna 1968. Giấy phép theo Công ước 1949, như loại do Mỹ cấp, không được chấp nhận. Bằng lái chỉ dành cho ô tô cũng không bao gồm xe máy. [Hướng dẫn giấy phép lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) của chúng tôi giải thích những nước nào đủ điều kiện và cách đổi bằng."
+        },
+        {
+          "type": "h3",
+          "text": "Chuyện gì xảy ra nếu bạn lái xe không có bằng hợp lệ?"
+        },
+        {
+          "type": "p",
+          "text": "Lái xe không có bằng hợp lệ có thể bị phạt và bị tạm giữ xe. Mức phạt là {{vnd:2000000-4000000}} với xe máy đến 125 cc và {{vnd:6000000-8000000}} với xe trên 125 cc, theo Nghị định 168/2024/NĐ-CP, Điều 18, theo [MoMo](https://www.momo.vn/phat-nguoi/blog/loi-khong-giay-phep-lai-xe-muc-phat-va-cach-momo-giup-ban-giai-quyet-77) (tháng 6 năm 2026). Cũng trang đó cho biết xe có thể bị tạm giữ từ 7 ngày đến 2 tháng. Hầu hết bảo hiểm du lịch từ chối bồi thường cho người lái không có bằng hợp lệ ở nơi xảy ra tai nạn, theo [vietnamtourism.com](https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide). Hãy yêu cầu công ty bảo hiểm trả lời bằng văn bản."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Chi phí thật sự là hóa đơn bệnh viện",
+          "text": "Tiền phạt là rủi ro nhỏ hơn. Nếu bạn gặp tai nạn khi không có bằng hợp lệ, công ty bảo hiểm có thể từ chối chi trả điều trị hoặc chuyển viện về Hà Nội. Nếu bạn không có IDP 1968 bao gồm xe máy, hãy đặt easy rider."
+        },
+        {
+          "type": "h3",
+          "text": "Có cần giấy phép khu vực biên giới để đi Ha Giang Loop không?"
+        },
+        {
+          "type": "p",
+          "text": "Có thể cần. Một số đoạn của vòng này ở Quản Bạ, Yên Minh, Đồng Văn và Mèo Vạc là khu vực biên giới, và người nước ngoài cần được cho phép để vào. Giấy phép này tách biệt với bằng lái. Theo [Time Out](https://www.timeout.com/asia/news/ha-giang-loop-permits-what-travellers-need-to-know-before-riding-vietnams-famous-mountain-route-061426) (tháng 6 năm 2026), mức phí thường được đưa tin là {{vnd:200000-250000}}. Phần lớn du khách xin giấy phép qua công ty tour, hostel hoặc homestay. Time Out cũng không tìm thấy thông báo chính thức nào cho quy định \"từ 1 tháng 6 năm 2026\" mà một số đơn vị nhắc đến. Hãy hỏi đơn vị tổ chức bằng văn bản xem giấy phép đã gồm trong giá chưa. Nếu tự đi, hãy hỏi công an ở thành phố Hà Giang."
+        }
+      ]
+    },
+    {
+      "id": "weather-by-month",
+      "title": "Đi vòng này tốt nhất vào lúc nào, và rủi ro từng tháng ra sao?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tháng 3–4 và tháng 10–11 là lúc đường khô nhất và tầm nhìn rõ nhất. Tháng 6 đến tháng 8 có nguy cơ sạt lở và lũ quét cao nhất. Các số liệu dưới đây lấy từ [vietnamtourism.com](https://www.vietnamtourism.com/en/best-time-to-visit-ha-giang-weather-and-flower-seasons-month-by-month), cập nhật ngày 3 tháng 10 năm 2026. Trang này cảnh báo mùa hoa có thể lệch hai đến ba tuần giữa các năm."
+        },
+        {
+          "type": "table",
+          "caption": "Thời tiết và rủi ro đường đi ở Hà Giang theo tháng, theo vietnamtourism.com (cập nhật ngày 3 tháng 10 năm 2026)",
+          "headers": [
+            "Tháng",
+            "Nhiệt độ (thành phố / đèo cao)",
+            "Mưa",
+            "Rủi ro về đường và thời tiết"
+          ],
+          "rows": [
+            [
+              "Tháng 12–2",
+              "10–20°C / 3–14°C",
+              "Ít, khô",
+              "Sương giá lúc rạng sáng, sương mù trên các dải núi, gió lạnh trên Mã Pì Lèng; đông khách và nhiều nơi đóng cửa quanh Tết"
+            ],
+            [
+              "Tháng 3–4",
+              "15–28°C / 8–22°C",
+              "30–90 mm",
+              "Thấp; trời quang nhất trong năm, có mưa vào tháng 4"
+            ],
+            [
+              "Tháng 5",
+              "22–31°C / 16–24°C",
+              "120–180 mm",
+              "Mưa bắt đầu, chủ yếu vào buổi chiều; đường trơn; ruộng bậc thang đổ nước"
+            ],
+            [
+              "Tháng 6–8",
+              "24–34°C / 18–27°C",
+              "200–350 mm, nhiều nhất vào tháng 7",
+              "Nguy cơ sạt lở và lũ quét cao nhất; đường thường xuyên bị đóng"
+            ],
+            [
+              "Tháng 9–10",
+              "18–30°C / 12–24°C",
+              "60–220 mm, khô dần vào tháng 10",
+              "Lúa chín vàng từ giữa tháng 9 đến giữa tháng 10; tháng 10 là tháng đông khách nhất"
+            ],
+            [
+              "Tháng 11",
+              "14–23°C / 8–16°C",
+              "20–40 mm",
+              "Thấp; hoa tam giác mạch, vắng hơn tháng 10"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Thiệt hại do sạt lở có thể kéo dài sau khi mưa tạnh. Theo [Báo Văn Hóa](https://baovanhoa.vn/doi-song/khac-phuc-sat-lo-tren-ql4c-noi-khu-du-lich-sau-phan-anh-van-hoa-257840.html) (ngày 21 tháng 8 năm 2026), mưa lớn kéo dài cuối tháng 7 năm 2026 đã làm đất đá đổ xuống nhiều điểm trên Quốc lộ 4C đoạn lên cao nguyên Đồng Văn. Đến giữa tháng 8, các đội vẫn đang sửa đường. Sương mù trên Mã Pì Lèng có thể làm tầm nhìn xuống dưới 10 m, theo [vietnamtourism.com](https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide)."
+        },
+        {
+          "type": "p",
+          "text": "Các dịp nghỉ lễ của Việt Nam làm xe khách và homestay kín chỗ. Hãy xem [ngày nghỉ lễ 2027](/huong-dan/ngay-nghi-le-viet-nam-2027-tet) trước khi đặt."
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Ha Giang Loop an toàn đến đâu sau các quy định tháng 4 năm 2026?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vòng này là một cung đường đòi hỏi nhiều sức, và tỉnh đã siết quy định với các đơn vị tổ chức tour vào tháng 4 năm 2026 sau một vụ tai nạn chết người. Đầu tháng 4 năm 2026, một du khách người Anh 19 tuổi tử vong khi dùng dịch vụ easy rider, theo [Tuoi Tre News](https://news.tuoitre.vn/vietnam-tightens-safety-rules-on-ha-giang-loop-motorbike-tours-103260415184453028.htm). Ngày 8 tháng 4, hai người nước ngoài tự lái mất lái ở một khúc cua gấp gần đèo Bắc Sum và suýt va vào một xe tải."
+        },
+        {
+          "type": "p",
+          "text": "Sở Văn hóa, Thể thao và Du lịch Tuyên Quang sau đó đã ban hành chỉ đạo tới các công ty lữ hành, đơn vị vận tải và cơ sở cho thuê xe máy, theo [Viet Nam News](https://vietnamnews.vn/society/1779460/ha-giang-loop-motorbike-tours-face-tightened-management-following-british-teenager-s-deadly-accident.html) (ngày 14 tháng 4 năm 2026). Doanh nghiệp không có giấy phép kinh doanh lữ hành không được bán hoặc tổ chức tour. Dịch vụ phải chạy theo thỏa thuận chính thức ghi rõ tài xế, tuyến đường, điểm dừng và ai chịu trách nhiệm khi có sự cố. Xe phải được bảo dưỡng và đi kèm mũ bảo hiểm, đồ bảo hộ. Du khách phải được hướng dẫn an toàn trước khi khởi hành."
+        },
+        {
+          "type": "p",
+          "text": "Những mối nguy chính là sỏi đá lỏng lẻo trên các khúc cua ngoằn ngoèo, sương mù, đá lở từ tháng 5 đến tháng 9, gia súc và trẻ em trên đường, và người lái vượt xe ở các khúc cua khuất, theo [vietnamtourism.com](https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide). Cũng trang đó cho biết ca thương nặng được đưa đến bệnh viện ở thành phố Hà Giang rồi chuyển bằng xe cứu thương về Hà Nội, chặng đi mất 5–6 giờ."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Hỏi giấy phép kinh doanh lữ hành",
+              "text": "Từ tháng 4 năm 2026, chỉ công ty lữ hành có giấy phép mới được bán tour vòng này. Nếu hostel bán tour cho bạn, hãy hỏi đơn vị nào có giấy phép đang tổ chức tour đó."
+            },
+            {
+              "title": "Yêu cầu hợp đồng bằng văn bản",
+              "text": "Hợp đồng nên ghi rõ tài xế, xe, tuyến đường, các điểm nghỉ đêm và ai xử lý khi có tai nạn."
+            },
+            {
+              "title": "Kiểm tra đồ bảo hộ",
+              "text": "Hãy hỏi xem mũ bảo hiểm kín đầu hoặc mũ đi địa hình và đồ bảo hộ có được cung cấp không, và kiểm tra trước khi rời thành phố Hà Giang."
+            },
+            {
+              "title": "Xác nhận giấy phép khu vực biên giới",
+              "text": "Hãy hỏi bằng văn bản xem đơn vị có lo giấy phép không và chi phí đã nằm trong giá chưa."
+            },
+            {
+              "title": "Nhắc tài xế chạy chậm lại",
+              "text": "Nếu easy rider của bạn vượt xe ở khúc cua khuất hoặc chạy nhanh khi có sương mù, hãy nhờ họ chạy chậm lại. Báo cho đơn vị tổ chức ngay trong ngày."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Hướng dẫn này không đề cập đến",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Cách lấy bằng lái hợp lệ ở Việt Nam, hay đổi bằng lái nước bạn: xem [hướng dẫn giấy phép lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) của chúng tôi.",
+            "Sapa, Cao Bằng và Bản Giốc như những chuyến đi riêng: hướng dẫn này chỉ nhắc đến như phần đi thêm bán kèm vòng này.",
+            "Quy định chính xác về giấy phép khu vực biên giới từ tháng 6 năm 2026: không tìm thấy thông báo chính thức, nên hãy hỏi đơn vị tổ chức hoặc công an ở thành phố Hà Giang.",
+            "Bảo hiểm du lịch của bạn có bao gồm việc lái xe máy hay không: chỉ công ty bảo hiểm mới trả lời được, nên hãy yêu cầu họ trả lời bằng văn bản."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Cần bao nhiêu ngày cho Ha Giang Loop?",
+      "a": "Ha Giang Loop thường mất 4 ngày. Theo vietnamtourism.com, cập nhật tháng 10 năm 2026, 4 ngày là mức phổ biến, còn đi 3 ngày thì có ngày chạy xe từ 7 giờ trở lên. Các đơn vị cũng bán tour 2 ngày. Họ còn bán chuyến 5 ngày có thêm thác Du Già, hoặc tuyến đi tiếp tới Cao Bằng hay Sapa. Hãy dành thêm 1 ngày cho lượt đi và 1 ngày cho lượt về vì chặng xe khách 6–7 giờ giữa Hà Nội và thành phố Hà Giang."
+    },
+    {
+      "q": "Tour Ha Giang Loop đi cùng easy rider giá bao nhiêu?",
+      "a": "Tour easy rider Ha Giang Loop có giá từ US$157.20 mỗi người cho 3 ngày, xem ngày 13 tháng 12 năm 2026. Đó là giá trên trang web của chính đơn vị Ha Giang Loop Easy Rider. Cũng đơn vị này niêm yết tour 4 ngày từ US$197.70. Local Vietnam niêm yết tour nhóm 3 ngày có đưa đón từ Hà Nội từ US$230. Giá thay đổi theo mùa và quy mô nhóm, nên hãy xác nhận những gì đã gồm trước khi trả tiền."
+    },
+    {
+      "q": "Tôi có thể chạy Ha Giang Loop mà không có giấy phép lái xe quốc tế không?",
+      "a": "Người nước ngoài tự lái Ha Giang Loop cần giấy phép lái xe quốc tế theo Công ước 1968 có hạng xe máy cùng bằng lái xe máy của nước mình, hoặc bằng lái Việt Nam. Nếu không có, Nghị định 168/2024/NĐ-CP quy định mức phạt và cho phép tạm giữ xe. Nhiều công ty bảo hiểm du lịch từ chối bồi thường cho người lái không có bằng. Ngồi sau xe của easy rider có bằng là lựa chọn hợp pháp cho người không có bằng lái hợp lệ."
+    },
+    {
+      "q": "Tôi là giáo viên ở Sài Gòn, có bằng lái Mỹ và giấy phép 1949. Tôi có thể tự lái Ha Giang Loop không?",
+      "a": "Bằng lái Mỹ kèm giấy phép 1949 không cho phép bạn tự lái Ha Giang Loop một cách hợp pháp. Việt Nam chỉ chấp nhận giấy phép lái xe quốc tế từ các nước tham gia Công ước Vienna 1968, mà Hoa Kỳ không nằm trong số đó. Người sống và làm việc tại Việt Nam có thể xin đổi bằng lái hợp lệ của nước mình sang bằng lái Việt Nam. Trong lúc đó, hãy đặt tour easy rider và đi với tư cách hành khách."
+    },
+    {
+      "q": "Tháng nào đi Ha Giang Loop là tốt nhất?",
+      "a": "Các tháng đẹp nhất để đi Ha Giang Loop là tháng 3, tháng 4, tháng 10 và tháng 11, khi mưa ít nhất và trời quang nhất. Theo vietnamtourism.com, cập nhật tháng 10 năm 2026, hoa tam giác mạch nở từ cuối tháng 10 sang tháng 11, còn lúa chín vàng xuất hiện từ giữa tháng 9 đến giữa tháng 10. Tháng 10 là tháng đông khách và đắt nhất. Tháng 12 đến tháng 2 khô nhưng lạnh trên các đèo cao."
+    },
+    {
+      "q": "Ha Giang Loop có nguy hiểm vào mùa mưa không?",
+      "a": "Ha Giang Loop nguy hiểm nhất từ tháng 6 đến tháng 8, khi vietnamtourism.com ghi nhận nguy cơ sạt lở và lũ quét cao nhất cùng việc đường thường xuyên bị đóng. Cuối tháng 7 năm 2026, mưa lớn kéo dài gây sạt lở ở nhiều điểm trên Quốc lộ 4C, theo Báo Văn Hóa. Đến giữa tháng 8 việc sửa chữa vẫn đang diễn ra. Vào mùa mưa, hãy đi cùng easy rider và hỏi về tình trạng đóng đường mỗi sáng."
+    },
+    {
+      "q": "Tôi và bạn bè muốn đặt tour Ha Giang Loop ở hostel tại Hà Nội. Cần kiểm tra gì sau các quy định năm 2026?",
+      "a": "Từ tháng 4 năm 2026, chỉ các công ty lữ hành có giấy phép mới được bán tour Ha Giang Loop. Chỉ đạo của Tuyên Quang yêu cầu có thỏa thuận bằng văn bản ghi rõ tài xế, tuyến đường, điểm dừng và ai xử lý khi có tai nạn. Hãy hỏi hostel đơn vị nào có giấy phép đang tổ chức tour. Hãy yêu cầu xem hợp đồng đó, kiểm tra mũ bảo hiểm và đồ bảo hộ có được cung cấp không, và xin xác nhận bằng văn bản rằng giấy phép khu vực biên giới đã được lo."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vietnam tightens safety rules on Ha Giang Loop motorbike tours",
+      "publisher": "Tuoi Tre News",
+      "url": "https://news.tuoitre.vn/vietnam-tightens-safety-rules-on-ha-giang-loop-motorbike-tours-103260415184453028.htm"
+    },
+    {
+      "title": "Hà Giang Loop motorbike tours face tightened management following British teenager's deadly accident",
+      "publisher": "Việt Nam News",
+      "url": "https://vietnamnews.vn/society/1779460/ha-giang-loop-motorbike-tours-face-tightened-management-following-british-teenager-s-deadly-accident.html"
+    },
+    {
+      "title": "Ha Giang Loop Tours",
+      "publisher": "Ha Giang Loop Easy Rider",
+      "url": "https://hagiangloopeasyrider.com/"
+    },
+    {
+      "title": "Ha Giang Loop Group Tour by Motorbike (Easy Rider)",
+      "publisher": "Local Vietnam",
+      "url": "https://localvietnam.com/tour/ha-giang-loop-group-tour-by-motorbike-easy-rider/"
+    },
+    {
+      "title": "Ha Giang Loop Easy Rider Tours",
+      "publisher": "Easy Riders Vietnam",
+      "url": "https://www.easyridersvietnam.com/motorbike-tours/ha-giang-easy-riders/"
+    },
+    {
+      "title": "Ha Giang Loop: the honest 2026 guide",
+      "publisher": "vietnamtourism.com",
+      "url": "https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide"
+    },
+    {
+      "title": "Best time to visit Ha Giang: weather and flower seasons month by month",
+      "publisher": "vietnamtourism.com",
+      "url": "https://www.vietnamtourism.com/en/best-time-to-visit-ha-giang-weather-and-flower-seasons-month-by-month"
+    },
+    {
+      "title": "Ha Giang Loop permits: what travellers need to know before riding Vietnam's famous mountain route",
+      "publisher": "Time Out",
+      "url": "https://www.timeout.com/asia/news/ha-giang-loop-permits-what-travellers-need-to-know-before-riding-vietnams-famous-mountain-route-061426"
+    },
+    {
+      "title": "Lỗi không giấy phép lái xe: mức phạt và cách MoMo giúp bạn giải quyết",
+      "publisher": "MoMo",
+      "url": "https://www.momo.vn/phat-nguoi/blog/loi-khong-giay-phep-lai-xe-muc-phat-va-cach-momo-giup-ban-giai-quyet-77"
+    },
+    {
+      "title": "Khắc phục sạt lở trên QL4C nối khu du lịch sau phản ánh của Văn Hóa",
+      "publisher": "Báo Văn Hóa",
+      "url": "https://baovanhoa.vn/doi-song/khac-phuc-sat-lo-tren-ql4c-noi-khu-du-lich-sau-phan-anh-van-hoa-257840.html"
+    },
+    {
+      "title": "Chính thức sáp nhập tỉnh Tuyên Quang và tỉnh Hà Giang thành tỉnh Tuyên Quang",
+      "publisher": "SGGP",
+      "url": "https://www.sggp.org.vn/chinh-thuc-sap-nhap-tinh-tuyen-quang-va-tinh-ha-giang-thanh-tinh-tuyen-quang-post801011.html"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "healthcare-and-health-insurance-in-ho-chi-minh-city",
+    "the-teaching-year-in-vietnam"
+  ],
+  "lastChecked": "2026-12-13",
+  "images": {
+    "hero": {
+      "id": "1c416aa62a9cb8f0783d05c5b9b29aa65f12933684dd5f183e409234ebe27631",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai người đội mũ bảo hiểm đi chung một chiếc xe máy trên con đường quanh co giữa những dãy núi đá vôi trùng điệp và ruộng bậc thang xanh.",
+      "caption": "Hình ảnh minh họa chuyến đi trên cung đường núi Ha Giang Loop."
+    },
+    "figures": [
+      {
+        "id": "cb2a4da6006a7594a3b310b0576124fee5c475df2a2cc2fa59fcbe295e69f075",
+        "w": 1448,
+        "h": 1086,
+        "after": "easy-rider-or-ride-yourself",
+        "alt": "Hai chiếc xe máy đi cạnh nhau trước dãy núi, một chiếc chở tài xế và hành khách, chiếc kia chở một người lái một mình.",
+        "caption": "Chọn giữa ngồi sau xe easy rider người địa phương và tự lái."
+      }
+    ]
+  }
+}

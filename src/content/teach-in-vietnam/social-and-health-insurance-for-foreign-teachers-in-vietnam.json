@@ -477,5 +477,24 @@
   "english-teaching-contracts-in-vietnam",
   "banking-and-sending-money-home-from-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "70c3a69f217b78a9a90801d15c67509bd6cc0d1363153169498759e4cde54bff",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher holds a book beside a hospital, school and savings jar sheltered by a large green umbrella.",
+   "caption": "Social and health insurance for foreign teachers in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "91cfe50fbbe461916659e5d1ca701c1d0aaec9f4cf90c9e47b5eff9bede06c43",
+    "w": 1448,
+    "h": 1086,
+    "after": "lump-sum",
+    "alt": "A teacher stands with a suitcase as coins flow from a savings jar toward an open hand.",
+    "caption": "Claiming a social insurance lump sum when leaving Vietnam."
+   }
+  ]
+ }
 }

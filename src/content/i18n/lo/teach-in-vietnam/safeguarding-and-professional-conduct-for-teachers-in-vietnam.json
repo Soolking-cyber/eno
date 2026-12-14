@@ -1,5 +1,5 @@
 {
- "source": "16d42e480929bbe3",
+ "source": "73bec2b3c17c5d6a",
  "strings": {
   "Child protection for teachers in Vietnam: the rules": "ການປົກປ້ອງເດັກສຳລັບຄູໃນຫວຽດນາມ: ກົດລະບຽບ",
   "Consent rules for student photos, why private lessons put your work permit at risk, the ban on harsh discipline and how to report a concern, as of 2026.": "ກົດລະບຽບການຍິນຍອມສຳລັບຮູບນັກຮຽນ, ເປັນຫຍັງການສອນພິເສດຈຶ່ງເຮັດໃຫ້ໃບອະນຸຍາດເຮັດວຽກຂອງທ່ານຕົກຢູ່ໃນຄວາມສ່ຽງ, ການຫ້າມລົງໂທດຢ່າງຮຸນແຮງ ແລະ ວິທີລາຍງານຄວາມກັງວົນ, ຮອດປີ 2026.",
@@ -111,6 +111,10 @@
   "A parent is complaining about me in the class Zalo group. Should I reply?": "ມີພໍ່ແມ່ຄົນໜຶ່ງກຳລັງຮ້ອງທຸກກ່ຽວກັບທ່ານໃນກຸ່ມ Zalo ຂອງຫ້ອງຮຽນ. ທ່ານຄວນຕອບກັບບໍ?",
   "No. Do not answer in the group. Screenshot the messages, pass them to your coordinator or the academic manager, and let the school respond to the parent.": "ບໍ່. ຢ່າຕອບໃນກຸ່ມ. ໃຫ້ຖ່າຍຮູບໜ້າຈໍຂໍ້ຄວາມ, ສົ່ງໃຫ້ຜູ້ປະສານງານ ຫຼື ຜູ້ຈັດການວິຊາການຂອງທ່ານ, ແລະ ໃຫ້ໂຮງຮຽນເປັນຜູ້ຕອບກັບພໍ່ແມ່.",
   "Can I meet a student outside school, for example for coffee or a class trip?": "ທ່ານສາມາດພົບນັກຮຽນນອກໂຮງຮຽນໄດ້ບໍ, ຕົວຢ່າງເຊັ່ນ ດື່ມກາເຟ ຫຼື ໄປທ່ຽວກັບຫ້ອງຮຽນ?",
-  "Only as part of an activity your employer organises and approves, with other adults present. Meeting a child privately, or arranging paid lessons, puts both the child and your work permit at risk.": "ໄດ້ສະເພາະເປັນສ່ວນໜຶ່ງຂອງກິດຈະກຳທີ່ນາຍຈ້າງຂອງທ່ານຈັດຂຶ້ນ ແລະ ອະນຸມັດ, ໂດຍມີຜູ້ໃຫຍ່ຄົນອື່ນຢູ່ນຳ. ການພົບເດັກແບບສ່ວນຕົວ ຫຼື ການຈັດຮຽນແບບເສຍເງິນ ຈະເຮັດໃຫ້ທັງເດັກ ແລະ ໃບອະນຸຍາດເຮັດວຽກຂອງທ່ານຕົກຢູ່ໃນຄວາມສ່ຽງ."
+  "Only as part of an activity your employer organises and approves, with other adults present. Meeting a child privately, or arranging paid lessons, puts both the child and your work permit at risk.": "ໄດ້ສະເພາະເປັນສ່ວນໜຶ່ງຂອງກິດຈະກຳທີ່ນາຍຈ້າງຂອງທ່ານຈັດຂຶ້ນ ແລະ ອະນຸມັດ, ໂດຍມີຜູ້ໃຫຍ່ຄົນອື່ນຢູ່ນຳ. ການພົບເດັກແບບສ່ວນຕົວ ຫຼື ການຈັດຮຽນແບບເສຍເງິນ ຈະເຮັດໃຫ້ທັງເດັກ ແລະ ໃບອະນຸຍາດເຮັດວຽກຂອງທ່ານຕົກຢູ່ໃນຄວາມສ່ຽງ.",
+  "A teacher sits with children beneath a protective arch and a shield with a heart in a softly coloured classroom.": "ຄູນັ່ງກັບເດັກນ້ອຍພາຍໃຕ້ປະຕູໂຄ້ງປ້ອງກັນ ແລະ ໂລ່ທີ່ມີຮູບຫົວໃຈ ໃນຫ້ອງຮຽນທີ່ມີສີອ່ອນໆ.",
+  "Child protection in teaching in Vietnam.": "ການປົກປ້ອງເດັກໃນການສອນໃນຫວຽດນາມ.",
+  "A camera rests beside a parent and child inside a protective shield while a teacher listens nearby.": "ກ້ອງວາງຢູ່ຂ້າງພໍ່ແມ່ ແລະ ເດັກ ພາຍໃນໂລ່ປ້ອງກັນ ໃນຂະນະທີ່ຄູຟັງຢູ່ໃກ້ໆ.",
+  "Consent and school rules guide the use of student photos.": "ການຍິນຍອມ ແລະ ກົດລະບຽບຂອງໂຮງຮຽນ ເປັນແນວທາງໃນການນຳໃຊ້ຮູບຖ່າຍນັກຮຽນ."
  }
 }

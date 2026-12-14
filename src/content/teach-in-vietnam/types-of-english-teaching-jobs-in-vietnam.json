@@ -539,5 +539,32 @@
   "requirements-to-teach-english-in-vietnam",
   "teaching-young-learners-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "0fce6ffb860e6838130a1d987abe379e89511c9a2d81b12e60526d1c7e116cdf",
+   "w": 1672,
+   "h": 941,
+   "alt": "Seven connected scenes show teachers with children, teenagers and adults in classrooms and workplaces across a leafy city.",
+   "caption": "Seven types of English teaching job in Ho Chi Minh City."
+  },
+  "figures": [
+   {
+    "id": "a13dd8f9eb26b4f52e789c124d32e87cf13b270b7892745f807d8e74c6542f36",
+    "w": 1448,
+    "h": 1086,
+    "after": "centres-public-schools-kindergartens",
+    "alt": "Three scenes show an evening language class, a daytime school classroom and kindergarten children playing with a teacher.",
+    "caption": "Teaching settings at language centres, public schools and kindergartens."
+   },
+   {
+    "id": "da97b836321744096ed81f4c78c075af9a6e2f9bdb3ca3e85dac745a8b6b8da8",
+    "w": 1448,
+    "h": 1086,
+    "after": "universities-and-corporate",
+    "alt": "A university teacher leads a seminar beside a scene of adult office workers discussing English around a conference table.",
+    "caption": "Adult learning in university classes and corporate English training."
+   }
+  ]
+ }
 }

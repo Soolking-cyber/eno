@@ -1,0 +1,563 @@
+{
+  "slug": "thue-xe-16-cho-co-tai-xe",
+  "title": "Thuê xe 16 chỗ có tài xế và xe 7 chỗ: bảng giá",
+  "description": "Giá thuê xe 16 chỗ có tài xế và xe 7 chỗ từ TP.HCM: đi trong ngày, sân bay, Vũng Tàu, Đà Lạt. Giá đã gồm gì và cách kiểm tra điều kiện pháp lý.",
+  "h1": "Thuê xe 16 chỗ hoặc 7 chỗ có tài xế: số người, giá và phần đã bao gồm",
+  "eyebrow": "Xe cho nhóm",
+  "intro": "Xe 16 chỗ có tài xế chở được khoảng 8 đến 12 người cùng đủ hành lý, xe 7 chỗ khoảng 4 đến 6 người, theo trang của các đơn vị cho thuê xe ở TP.HCM đọc ngày 13 tháng 12 năm 2026. Giá đã gồm tài xế và nhiên liệu, thường cả phí cầu đường. Phí đỗ xe, VAT, chi phí ăn nghỉ qua đêm của tài xế và giờ muộn thường tính thêm. Trước khi đặt cọc, hãy kiểm tra xe có được cấp phép chở khách thu tiền không. Bạn sẽ nhận ra qua biển số vàng và phù hiệu XE HỢP ĐỒNG (xe hợp đồng).",
+  "keyPoints": [
+    "Số người quyết định loại xe. Xe 7 chỗ hợp với khoảng 4–6 người, hành lý vừa phải. Xe 16 chỗ hợp với khoảng 8–12 người mang nhiều hành lý, hoặc nhiều người hơn nếu chỉ mang túi nhẹ, theo [Xe24h](https://xe24h.net/thue-xe-16-cho-di-san-bay/) (tháng 9 năm 2026).",
+    "Với xe Ford Transit 16 chỗ, [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/) niêm yết {{vnd:800000}} cho chuyến đón sân bay Tân Sơn Nhất và {{vnd:1940000}} cho một ngày 8 giờ trong thành phố. Đây là giá tháng 11 năm 2026 của đơn vị này.",
+    "Với xe 7 chỗ, bảng giá tháng 12 năm 2026 của [Thuê Xe Đi Tỉnh](https://thuexeditinh.vn/thue-xe-7-cho/) ghi {{vnd:1400000-1600000}} cho một ngày trong thành phố và {{vnd:1800000-2000000}} cho chuyến đi Vũng Tàu trong ngày.",
+    "Nhiên liệu và tài xế đã nằm trong mọi bảng giá được trích ở đây. Phí đỗ xe, phà, vé tham quan, VAT, giờ muộn cùng bữa ăn và chỗ ngủ của tài xế khi đi qua đêm thường tính thêm.",
+    "Xe được phép chở khách thu tiền có biển số nền vàng và phù hiệu XE HỢP ĐỒNG dán trên kính chắn gió. Khi từ 8 hành khách trở lên thuê nguyên xe, phải ký hợp đồng bằng văn bản trước chuyến đi ([Nghị định 158/2024/ND-CP, Điều 7](https://luatvietnam.vn/giao-thong/kinh-doanh-van-tai-hanh-khach-theo-hop-dong-863-100554-article.html))."
+  ],
+  "sections": [
+    {
+      "id": "which-vehicle-fits-your-group",
+      "title": "Xe nào phù hợp với bao nhiêu người và hành lý?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chọn xe 7 chỗ cho khoảng 4–6 người, hành lý vừa phải. Chọn xe 16 chỗ cho nhóm từ 8 người trở lên, hoặc nhóm nhỏ hơn nhưng mang nhiều hành lý. Đây là các mức mà [Xe24h](https://xe24h.net/thue-xe-16-cho-di-san-bay/) nêu trên trang đưa đón sân bay (tháng 9 năm 2026). Đơn vị này xếp xe 16 chỗ cho khoảng 8–12 người mang nhiều hành lý, hoặc 13–16 người mang túi nhẹ."
+        },
+        {
+          "type": "p",
+          "text": "Số ghế và chỗ để hành lý là hai chuyện khác nhau. Xe24h lưu ý rằng xe chở đầy đến ghế cuối sẽ còn rất ít chỗ cho vali ký gửi cỡ lớn. Trước khi đặt, hãy nói với đơn vị cho thuê số hành khách và số vali lớn để họ xác nhận xe chở vừa."
+        },
+        {
+          "type": "table",
+          "caption": "Loại xe theo số người và hành lý, từ các trang của đơn vị cho thuê đọc ngày 13 tháng 12 năm 2026",
+          "headers": [
+            "Nhóm",
+            "Hành lý",
+            "Xe nên hỏi thuê",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "1–2 người",
+              "Bất kỳ",
+              "Xe nhỏ có tài xế (xem [hướng dẫn riêng của chúng tôi](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm))",
+              "—"
+            ],
+            [
+              "4–6 người",
+              "Vừa phải",
+              "Xe 7 chỗ (Mitsubishi Xpander, Toyota Innova, Toyota Fortuner)",
+              "[Xe24h](https://xe24h.net/thue-xe-16-cho-di-san-bay/); các mẫu xe từ [Thuê Xe Đi Tỉnh](https://thuexeditinh.vn/thue-xe-7-cho/)"
+            ],
+            [
+              "Tối đa 7 hành khách",
+              "5–7 vali lớn",
+              "Kia Carnival",
+              "[Thuê Xe Đi Tỉnh](https://thuexeditinh.vn/thue-xe-7-cho/), tháng 12 năm 2026"
+            ],
+            [
+              "8–12 người",
+              "Nhiều hành lý",
+              "Xe 16 chỗ (Ford Transit hoặc Hyundai Solati)",
+              "[Xe24h](https://xe24h.net/thue-xe-16-cho-di-san-bay/)"
+            ],
+            [
+              "13 người trở lên",
+              "Túi nhẹ",
+              "Xe 16 chỗ, ngồi kín chỗ",
+              "[Xe24h](https://xe24h.net/thue-xe-16-cho-di-san-bay/)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Ford Transit hay Hyundai Solati tốt hơn?"
+        },
+        {
+          "type": "p",
+          "text": "Cả hai đều là xe 16 chỗ, và các đơn vị tính giá Solati cao hơn. Trong bảng giá tháng 11 năm 2026, [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/) tính cho Solati cao hơn Transit khoảng {{vnd:250000}} mỗi chuyến trên hầu hết các tuyến. Hãy hỏi đơn vị cho thuê về mẫu xe và năm sản xuất, vì cả hai đều được ghi trong hợp đồng."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Hai xe 7 chỗ hay một xe 16 chỗ?",
+          "text": "Với 8 đến 12 người, một xe 16 chỗ thường rẻ hơn hai xe 7 chỗ. Một ngày trong thành phố bằng xe Transit 16 chỗ có giá {{vnd:1800000}} tại [Thuê Xe Giá Rẻ Sài Gòn](https://thuexegiaresaigon.net/cho-thue-xe-16-cho.html) (bảng giá tháng 1 năm 2026). Hai xe 7 chỗ giá {{vnd:1000000}} mỗi xe từ [Thuê Xe Khách](https://thuexekhach.com/bang-gia-thue-xe-7-cho-tphcm/) có tổng cộng {{vnd:2000000}}. Đi một xe cũng giúp cả nhóm không bị tách ra."
+        }
+      ]
+    },
+    {
+      "id": "16-seat-prices",
+      "title": "Thuê xe 16 chỗ có tài xế giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Từ TP.HCM, xe 16 chỗ có tài xế giá {{vnd:800000-1000000}} cho chuyến đón sân bay và {{vnd:1800000-2190000}} cho một ngày 8 giờ trong thành phố. Các con số này lấy từ bảng giá đọc ngày 13 tháng 12 năm 2026. Các chuyến đi tỉnh được tính theo tuyến và số ngày, nên Vũng Tàu và Đà Lạt mỗi nơi có dòng giá riêng."
+        },
+        {
+          "type": "p",
+          "text": "Theo [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/), bảng giá được cập nhật vào tháng 11 năm 2026 và tính theo giá dầu diesel {{vnd:25000}} một lít. Theo [Thuê Xe Giá Rẻ Sài Gòn](https://thuexegiaresaigon.net/cho-thue-xe-16-cho.html), bảng giá được đăng ngày 6 tháng 1 năm 2026. Trang đi Đà Lạt của [Xe Thiên Phương](https://www.xethienphuong.vn/thue-xe-tphcm/thue-xe-16-cho-tphcm/thue-xe-16-cho-di-da-lat) không ghi ngày, và các con số của chính trang này lệch nhau giữa các phần, nên hãy xem đó là một khoảng giá."
+        },
+        {
+          "type": "table",
+          "caption": "Xe 16 chỗ có tài xế, từ TP.HCM, theo giá từng đơn vị đăng (đọc ngày 13 tháng 12 năm 2026)",
+          "headers": [
+            "Chuyến đi",
+            "Haloca Travel (tháng 11/2026), Transit / Solati",
+            "Thuê Xe Giá Rẻ Sài Gòn (tháng 1/2026), Transit",
+            "Đơn vị khác"
+          ],
+          "rows": [
+            [
+              "Đón sân bay Tân Sơn Nhất",
+              "{{vnd:800000}} / {{vnd:1000000}} (10 km)",
+              "{{vnd:800000}} (2 giờ, 20 km)",
+              "—"
+            ],
+            [
+              "Trong thành phố, nửa ngày (4 giờ)",
+              "{{vnd:1580000}} / {{vnd:1680000}} (40 km)",
+              "{{vnd:1500000}} (50 km)",
+              "—"
+            ],
+            [
+              "Trong thành phố, cả ngày (8 giờ)",
+              "{{vnd:1940000}} / {{vnd:2190000}} (80 km)",
+              "{{vnd:1800000}} (100 km)",
+              "—"
+            ],
+            [
+              "Vũng Tàu, một chiều",
+              "{{vnd:2250000}} / {{vnd:2500000}}",
+              "—",
+              "[Đại Cát](https://congtydaicat.com): {{vnd:1850000}}"
+            ],
+            [
+              "Vũng Tàu, khứ hồi trong ngày",
+              "{{vnd:2760000}} / {{vnd:3010000}}",
+              "{{vnd:2500000}} (220 km)",
+              "[Đại Cát](https://congtydaicat.com): {{vnd:2650000}}"
+            ],
+            [
+              "Vũng Tàu, 2 ngày 1 đêm",
+              "—",
+              "{{vnd:4000000}}",
+              "[Đại Cát](https://congtydaicat.com): {{vnd:4250000}}"
+            ],
+            [
+              "Đà Lạt, 2 ngày 1 đêm",
+              "{{vnd:7160000}} / {{vnd:7660000}}",
+              "—",
+              "[Xe Thiên Phương](https://www.xethienphuong.vn/thue-xe-tphcm/thue-xe-16-cho-tphcm/thue-xe-16-cho-di-da-lat): {{vnd:5500000-6500000}}"
+            ],
+            [
+              "Đà Lạt, 3 ngày 2 đêm",
+              "{{vnd:8980000}} / {{vnd:9730000}}",
+              "{{vnd:6500000-7500000}} (mọi chuyến 3 ngày, 400–500 km)",
+              "[Xe Thiên Phương](https://www.xethienphuong.vn/thue-xe-tphcm/thue-xe-16-cho-tphcm/thue-xe-16-cho-di-da-lat): {{vnd:6500000-8500000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Cuối tuần, ngày lễ và Tết giá cao hơn. Haloca báo giá riêng cho những ngày đó, còn Xe Thiên Phương cho biết giá phụ thuộc vào cuối tuần và ngày lễ. Vũng Tàu đã thuộc TP.HCM từ đợt sáp nhập ngày 1 tháng 7 năm 2025, nhưng các đơn vị vẫn tính giá như một chuyến đi tỉnh."
+        }
+      ]
+    },
+    {
+      "id": "7-seat-prices",
+      "title": "Thuê xe 7 chỗ có tài xế giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xe 7 chỗ có tài xế giá {{vnd:1000000-1600000}} cho một ngày trong thành phố và {{vnd:1400000-2000000}} cho chuyến đi về trong ngày tới Vũng Tàu. Các khoảng giá này lấy từ hai bảng giá ở TP.HCM đọc ngày 13 tháng 12 năm 2026. Kia Carnival đắt hơn Xpander hoặc Innova khá nhiều."
+        },
+        {
+          "type": "table",
+          "caption": "Xe 7 chỗ có tài xế, từ TP.HCM (đọc ngày 13 tháng 12 năm 2026)",
+          "headers": [
+            "Chuyến đi",
+            "Thuê Xe Khách (bảng giá 2026, không ghi ngày)",
+            "Thuê Xe Đi Tỉnh (tháng 12/2026), Xpander / Innova / Fortuner",
+            "Thuê Xe Đi Tỉnh (tháng 12/2026), Kia Carnival"
+          ],
+          "rows": [
+            [
+              "Đón sân bay",
+              "{{vnd:400000}} (20 km)",
+              "Không niêm yết",
+              "Không niêm yết"
+            ],
+            [
+              "Trong thành phố, 4 giờ",
+              "{{vnd:800000}} (50 km)",
+              "—",
+              "—"
+            ],
+            [
+              "Trong thành phố, cả ngày",
+              "{{vnd:1000000}} (8 giờ, 100 km)",
+              "{{vnd:1400000-1600000}} (8–10 giờ, tối đa 100 km)",
+              "{{vnd:2200000-2500000}}"
+            ],
+            [
+              "Vũng Tàu, 1 ngày",
+              "{{vnd:1400000}}",
+              "{{vnd:1800000-2000000}}",
+              "{{vnd:2500000-2800000}}"
+            ],
+            [
+              "Vũng Tàu, 2 ngày 1 đêm",
+              "{{vnd:2200000}}",
+              "—",
+              "—"
+            ],
+            [
+              "Đà Lạt, 3 ngày 2 đêm",
+              "{{vnd:5500000}} (800 km)",
+              "{{vnd:5500000-6500000}}",
+              "{{vnd:8000000-9000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Theo [Thuê Xe Khách](https://thuexekhach.com/bang-gia-thue-xe-7-cho-tphcm/), mức giá của họ không áp dụng vào ngày lễ, Tết hoặc mùa cao điểm. Theo [Thuê Xe Đi Tỉnh](https://thuexeditinh.vn/thue-xe-7-cho/), giá tăng nhẹ vào ngày lễ và mùa cao điểm. Nếu bạn chỉ cần xe đến hoặc từ sân bay, hãy so sánh các mức giá này với ứng dụng gọi xe trước khi đặt cả ngày."
+        }
+      ]
+    },
+    {
+      "id": "whats-included",
+      "title": "Giá đã gồm gì: nhiên liệu, cầu đường, đỗ xe, bữa ăn của tài xế và giờ phát sinh",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nhiên liệu và tiền công tài xế đã nằm trong mọi bảng giá dùng trong hướng dẫn này, còn phí cầu đường nằm trong hầu hết. Phí đỗ xe, phà, vé tham quan và VAT tính thêm. Với chuyến đi qua đêm, bữa ăn và chỗ ngủ của tài xế cũng tính thêm, trừ khi nhóm tự trả trực tiếp."
+        },
+        {
+          "type": "table",
+          "caption": "Giá của từng đơn vị đã gồm những gì, theo như trang của họ nêu (đọc ngày 13 tháng 12 năm 2026)",
+          "headers": [
+            "Khoản chi",
+            "Haloca Travel (16 chỗ)",
+            "Thuê Xe Giá Rẻ Sài Gòn (16 chỗ)",
+            "Thuê Xe Khách (7 chỗ)",
+            "Thuê Xe Đi Tỉnh (7 chỗ)"
+          ],
+          "rows": [
+            [
+              "Nhiên liệu",
+              "Đã gồm",
+              "Đã gồm",
+              "Đã gồm",
+              "Đã gồm"
+            ],
+            [
+              "Phí cầu đường",
+              "Đã gồm",
+              "Đã gồm",
+              "Đã gồm",
+              "Đã gồm phí đường BOT cơ bản"
+            ],
+            [
+              "Đỗ xe tại khách sạn và điểm tham quan",
+              "Tính thêm",
+              "Tính thêm",
+              "Tính thêm",
+              "Không nêu"
+            ],
+            [
+              "Phà, vé tham quan",
+              "Tính thêm",
+              "Phà tính thêm",
+              "Không nêu",
+              "Không nêu"
+            ],
+            [
+              "Bữa ăn và chỗ ngủ của tài xế khi đi qua đêm",
+              "Tính thêm; {{vnd:350000}} một đêm nếu nhóm không tự lo",
+              "Tính thêm",
+              "Tính thêm nếu tài xế tự lo",
+              "Tính thêm nếu khách không chi trả"
+            ],
+            [
+              "Giờ muộn",
+              "{{vnd:100000}} một giờ sau 10 giờ tối",
+              "Có tính; mức phí được chốt trước khi ký",
+              "{{vnd:100000-150000}} một giờ ngoài khung khoảng 6:00–21:00",
+              "Không nêu"
+            ],
+            [
+              "VAT",
+              "Thêm 8%",
+              "Tính thêm theo ghi chú giá (phần hỏi đáp của họ lại nói ngược lại)",
+              "Thêm 8% hoặc 10%",
+              "Thêm 10%"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Thế nào là giờ phát sinh?"
+        },
+        {
+          "type": "p",
+          "text": "Giờ phát sinh là mọi thời gian hoặc quãng đường vượt gói đã chọn, như thêm giờ, thêm km hoặc thời gian chờ. [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/) không tính phí cho đoạn đường vòng dưới 20 km. [Thuê Xe Giá Rẻ Sài Gòn](https://thuexegiaresaigon.net/cho-thue-xe-16-cho.html) cho biết họ nêu rõ mọi khoản thêm km, thêm giờ hoặc chờ trước khi bạn ký. Gói một ngày trong thành phố thường có giới hạn cố định, ví dụ 8 giờ và 100 km, vì vậy hãy hỏi mức giá cho mỗi giờ thêm và mỗi km thêm."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Chuyến bay muộn và chỗ ngủ của tài xế",
+          "text": "Chuyến đón sân bay có thể tốn thêm nếu chuyến bay của bạn hạ cánh sau 9 hoặc 10 giờ tối. Với chuyến đi Đà Lạt nhiều ngày, cũng cần có người trả tiền chỗ ngủ cho tài xế. Hãy thỏa thuận bằng văn bản là bạn tự đặt phòng hay trả cho đơn vị cho thuê một khoản cố định mỗi đêm."
+        }
+      ]
+    },
+    {
+      "id": "check-licensed-vehicle",
+      "title": "Cách kiểm tra xe có được phép chở khách thu tiền",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xe thuê kèm tài xế để chở một nhóm là xe chở khách theo hợp đồng (xe hợp đồng). Đơn vị cho thuê phải có giấy phép kinh doanh vận tải đường bộ và dán phù hiệu XE HỢP ĐỒNG trên xe, theo Điều 7 của [Nghị định 158/2024/ND-CP](https://luatvietnam.vn/giao-thong/kinh-doanh-van-tai-hanh-khach-theo-hop-dong-863-100554-article.html). Xe cũng cần có biển số nền vàng. Theo [Thông tư 79/2024/TT-BCA](https://lsvn.vn/nhan-dien-mau-sac-seri-ky-hieu-bien-so-xe-cua-co-quan-to-chuc-ca-nhan-tu-nam-2025-a151859.html), biển số nền vàng chữ đen được cấp cho xe dùng để kinh doanh vận tải đường bộ."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Nhìn biển số",
+              "text": "Biển số phải có nền vàng chữ đen. Xe cá nhân biển trắng được chào kèm tài xế là xe không đăng ký kinh doanh vận tải."
+            },
+            {
+              "title": "Tìm phù hiệu và dòng chữ trên xe",
+              "text": "Phù hiệu XE HỢP ĐỒNG nằm ở góc trên bên phải mặt trong kính chắn gió, bên dưới tem kiểm định. Dòng chữ XE HỢP ĐỒNG cũng phải được dán bằng chữ phản quang trên kính trước và kính sau ([Nghị định 158/2024, Điều 7](https://luatvietnam.vn/giao-thong/kinh-doanh-van-tai-hanh-khach-theo-hop-dong-863-100554-article.html))."
+            },
+            {
+              "title": "Ký hợp đồng trước chuyến đi",
+              "text": "Hợp đồng phải được thỏa thuận và ký trước khi chuyến đi bắt đầu. Hợp đồng phải bằng văn bản khi thuê nguyên xe cho từ 8 hành khách trở lên, không tính tài xế. Hãy kiểm tra hợp đồng có ghi tên công ty, biển số xe, tuyến đường, thời gian và giá."
+            },
+            {
+              "title": "Gửi danh sách hành khách cho đơn vị cho thuê",
+              "text": "Tài xế phải mang theo danh sách hành khách có đóng dấu của đơn vị cho thuê. Với hợp đồng điện tử, tài xế phải mang thiết bị mở được hợp đồng và danh sách."
+            },
+            {
+              "title": "Xác nhận điểm đón",
+              "text": "Từ ngày 10 tháng 8 năm 2026, [Nghị định 218/2026/ND-CP](https://luatvietnam.vn/giao-thong/nghi-dinh-218-2026-nd-cp-sua-doi-nghi-dinh-158-2024-ve-van-tai-duong-bo-438376-d1.html) cấm xe hợp đồng đón hoặc trả khách tại văn phòng của đơn vị cho thuê hay trên đường phố. Điểm đón nên là khách sạn, nhà hoặc văn phòng của bạn, như ghi trong hợp đồng."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nghị định 218/2026, ban hành ngày 19 tháng 6 năm 2026, cũng cấm các đơn vị xe hợp đồng bán lẻ từng ghế hoặc vé. Từ ngày 1 tháng 1 năm 2028, các đơn vị phải chia sẻ từng hợp đồng với Cảnh sát giao thông trước chuyến đi, theo [VOV](https://vov.vn/xa-hoi/siet-chat-quan-ly-xe-hop-dong-va-bo-sung-quy-dinh-ve-don-tra-khach-post1309113.vov). Nếu bạn được chào một chỗ ngồi trên xe đi ghép với người lạ, đó không phải là xe hợp đồng."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "text": "Nếu bạn không chắc phù hiệu có thật hay không, hãy hỏi đơn vị cho thuê số giấy phép kinh doanh vận tải. Sở Xây dựng của tỉnh đã cấp giấy phép là nơi có tiếng nói cuối cùng. Hướng dẫn này giải thích các quy định và không phải là tư vấn pháp lý."
+        }
+      ]
+    },
+    {
+      "id": "thue-xe-hcm-where-to-book",
+      "title": "Thuê xe HCM: thuê xe 16 chỗ hoặc 7 chỗ có tài xế ở đâu",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ở TP.HCM, phần lớn các nhóm đặt xe 7 chỗ hoặc 16 chỗ trực tiếp từ công ty vận tải có đăng bảng giá. Sau đó mỗi công ty gửi báo giá cho đúng chuyến đi của bạn. Bảng dưới đây đặt các thông tin của từng lựa chọn đã đọc hôm nay cạnh nhau, gồm cả các tin đăng của chính eno.vn. Nếu chỉ có một hoặc hai người, xem [thuê xe có tài xế ở TP.HCM](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm)."
+        },
+        {
+          "type": "table",
+          "caption": "Các lựa chọn đọc ngày 13 tháng 12 năm 2026: giá đã đăng, phù hợp với ai và còn thiếu gì",
+          "headers": [
+            "Lựa chọn",
+            "Ví dụ giá đã đăng",
+            "Phù hợp nhất với",
+            "Còn thiếu"
+          ],
+          "rows": [
+            [
+              "[Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/)",
+              "Xe 16 chỗ một ngày trong thành phố {{vnd:1940000}} (Transit)",
+              "Nêu chi tiết phần đã gồm và phí giờ muộn",
+              "Tính thêm 8% VAT và chỗ ngủ của tài xế"
+            ],
+            [
+              "[Thuê Xe Giá Rẻ Sài Gòn](https://thuexegiaresaigon.net/cho-thue-xe-16-cho.html)",
+              "Xe 16 chỗ một ngày trong thành phố {{vnd:1800000}}",
+              "Danh sách tuyến dài khắp miền Nam, kèm số km",
+              "Bảng giá ghi tháng 1 năm 2026; phần nói về VAT tự mâu thuẫn"
+            ],
+            [
+              "[Xe Thiên Phương](https://www.xethienphuong.vn/thue-xe-tphcm/thue-xe-16-cho-tphcm/thue-xe-16-cho-di-da-lat)",
+              "Xe 16 chỗ đi Đà Lạt 3 ngày {{vnd:6500000-8500000}}",
+              "Các chuyến đi Đà Lạt; hóa đơn VAT cho công ty",
+              "Không ghi ngày; số liệu lệch nhau giữa các phần; đặt cọc 20–50%"
+            ],
+            [
+              "[Thuê Xe Đi Tỉnh](https://thuexeditinh.vn/thue-xe-7-cho/)",
+              "Xe 7 chỗ một ngày trong thành phố {{vnd:1400000-1600000}}",
+              "Xe 7 chỗ và Kia Carnival, bảng giá tháng 12 năm 2026",
+              "Không niêm yết giá đón sân bay"
+            ],
+            [
+              "eno.vn ([trang thuê xe](/car-rental-ho-chi-minh-city) của chính trang này)",
+              "Xe 7 chỗ tự lái giá trung vị {{vnd:1000000}} một ngày; một xe Ford Transit 16 chỗ {{vnd:1800000}} một ngày, tự lái",
+              "So sánh giá xe tự lái và nhắn tin cho chủ xe trong ứng dụng",
+              "Ngày 13 tháng 12 năm 2026, trang đó không có tin đăng xe kèm tài xế"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ngày 13 tháng 12 năm 2026, [trang thuê xe của eno.vn](/car-rental-ho-chi-minh-city) có 29 xe 7 chỗ tự lái với giá trung vị {{vnd:1000000}} một ngày. Bạn thỏa thuận giá, tiền cọc và giấy tờ bằng cách nhắn tin cho chủ xe trong ứng dụng. Nếu muốn có tài xế, hãy dùng công ty vận tải như các đơn vị ở trên. Nếu định tự lái, hãy đọc [thuê xe tự lái ở TP.HCM](/thue-xe-tu-lai-tphcm) và [quy định về bằng lái](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam), đồng thời kiểm tra xe 16 chỗ cần hạng bằng lái nào."
+        }
+      ]
+    },
+    {
+      "id": "how-to-get-an-accurate-quote",
+      "title": "Cần gửi gì khi hỏi báo giá",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Báo giá chỉ chính xác khi đơn vị cho thuê biết nhóm của bạn, số hành lý và thời gian. [Xe24h](https://xe24h.net/thue-xe-16-cho-di-san-bay/) hỏi khách đi sân bay về ngày bay, giờ hạ cánh, số hành khách, hành lý và địa chỉ. Hãy gửi các thông tin tương tự cho bất kỳ chuyến đi nào."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Số người lớn và trẻ em, cùng số vali lớn.",
+            "Ngày, giờ bắt đầu, địa chỉ đón (khách sạn hoặc nhà) và, với sân bay, số hiệu chuyến bay.",
+            "Mọi điểm dừng theo thứ tự, và bạn cần xe một chiều, khứ hồi trong ngày hay nhiều ngày.",
+            "Hãy yêu cầu **một tổng giá duy nhất**, trong đó nhiên liệu, cầu đường, đỗ xe, VAT và chi phí qua đêm của tài xế đều được ghi rõ là đã gồm hay tính thêm.",
+            "Hãy hỏi mẫu xe, năm sản xuất và biển số, rồi kiểm tra lại vào ngày đi."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Hướng dẫn này không đề cập đến",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Xe cho một hoặc hai người, và việc chọn giữa có tài xế hay tự lái: xem [thuê xe có tài xế ở TP.HCM](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm).",
+            "Hà Nội và các thành phố khác: giá ở đây dành cho các chuyến đi xuất phát từ TP.HCM. Với miền Bắc, xem [thuê xe máy hoặc ô tô ở Hà Nội](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi).",
+            "Xe khách từ 29 chỗ trở lên, và xe limousine có ít ghế hơn nhưng ghế rộng hơn: hãy xin đơn vị cho thuê báo giá riêng.",
+            "Những lỗi thường gặp khi thuê xe tự lái, bảo hiểm và tiền cọc: xem [thuê ô tô ở Việt Nam: những lỗi cần tránh](/huong-dan/thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Thuê xe 16 chỗ có tài xế ở TP.HCM giá bao nhiêu?",
+      "a": "Giá xe 16 chỗ có tài xế ở TP.HCM phụ thuộc vào chuyến đi, mẫu xe và ngày đi. Hyundai Solati đắt hơn Ford Transit, và cuối tuần cùng ngày lễ giá cao hơn. Các đơn vị đăng giá riêng cho chuyến đón sân bay, một ngày 8 giờ trong thành phố, Vũng Tàu và Đà Lạt. Bảng giá trong hướng dẫn này cho thấy các mức giá đó, đọc ngày 13 tháng 12 năm 2026. Hãy luôn hỏi xem VAT, phí đỗ xe và bữa ăn của tài xế đã gồm chưa."
+    },
+    {
+      "q": "Xe 16 chỗ chở được bao nhiêu người kèm hành lý?",
+      "a": "Xe 16 chỗ hợp với khoảng 8 đến 12 hành khách mang nhiều hành lý, hoặc từ 13 người trở lên mang túi nhẹ, theo đơn vị cho thuê xe Xe24h vào tháng 9 năm 2026. Xe chở đầy đến ghế cuối sẽ còn rất ít chỗ cho vali lớn. Hãy nói với đơn vị cho thuê số hành lý ký gửi trước khi đặt. Với 4 đến 6 người, hành lý vừa phải, xe 7 chỗ thường là đủ."
+    },
+    {
+      "q": "Giá thuê xe có tài xế đã gồm nhiên liệu và phí cầu đường chưa?",
+      "a": "Trong các bảng giá ở TP.HCM đọc ngày 13 tháng 12 năm 2026, nhiên liệu và tiền công tài xế luôn được tính sẵn, và hầu hết các đơn vị cũng đã gồm phí cầu đường. Phí đỗ xe tại khách sạn và điểm tham quan, vé phà, vé vào cửa và VAT thường tính thêm. Với chuyến đi qua đêm, bữa ăn và chỗ ngủ của tài xế cũng tính thêm. Hãy ghi rõ các khoản đã gồm vào hợp đồng trước khi đặt cọc."
+    },
+    {
+      "q": "Gia đình tôi 7 người bay đến Tân Sơn Nhất với 10 vali. Nên đặt xe 7 chỗ hay xe 16 chỗ?",
+      "a": "Nhóm 7 người với 10 vali thường nên đi xe 16 chỗ. Đơn vị cho thuê xe Xe24h xếp xe 7 chỗ cho khoảng 4 đến 6 người, hành lý vừa phải, và xếp xe 16 chỗ cho 8 đến 12 người mang nhiều hành lý. Một đơn vị cho biết Kia Carnival chở được 7 hành khách với 5 đến 7 vali lớn, ít hơn 10 vali. Hãy so sánh giá đón sân bay của hai loại xe trong hướng dẫn này."
+    },
+    {
+      "q": "Công ty tôi tổ chức chuyến đi Vũng Tàu cho 14 nhân viên. Làm sao biết xe được phép chở chúng tôi theo luật?",
+      "a": "Với chuyến đi của công ty cho 14 người, hãy kiểm tra xe có biển số nền vàng. Xe cũng phải có chữ XE HỢP ĐỒNG trên phù hiệu ở kính chắn gió và trên kính trước, kính sau, theo yêu cầu của Nghị định 158/2024/ND-CP. Hãy ký hợp đồng bằng văn bản với đơn vị cho thuê trước chuyến đi, vì cả xe được thuê cho từ 8 hành khách trở lên. Gửi danh sách hành khách để tài xế mang theo. Thỏa thuận điểm đón tại văn phòng hoặc khách sạn của bạn."
+    },
+    {
+      "q": "Có dịch vụ thuê xe có tài xế cho 1 hoặc 2 người ở TP.HCM không?",
+      "a": "Có, thuê xe có tài xế cho 1 hoặc 2 người vẫn có ở TP.HCM, nhưng hướng dẫn này nói về nhóm đông. eno.vn có một hướng dẫn riêng về thuê xe có tài xế ở TP.HCM. Hướng dẫn đó nói về xe nhỏ hơn, giá theo ngày và việc chọn giữa có tài xế hay tự lái. Xe 7 chỗ hoặc xe 16 chỗ chỉ đáng đặt cho một hoặc hai người nếu họ mang nhiều hành lý hoặc thiết bị."
+    },
+    {
+      "q": "Thuê xe HCM: tôi có thể thuê xe 7 chỗ không có tài xế không?",
+      "a": "Có, xe 7 chỗ tự lái được cho thuê ở TP.HCM. Ngày 13 tháng 12 năm 2026, trang thuê xe của eno.vn có 29 xe loại này, và người thuê thỏa thuận điều kiện bằng cách nhắn tin cho chủ xe trong ứng dụng. Tiền cọc, bảo hiểm và giới hạn số km khác nhau theo từng chủ xe, nên hãy xác nhận bằng văn bản. Tự lái cũng cần có bằng lái xe hợp lệ tại Việt Nam. Hướng dẫn về bằng lái quốc tế của eno.vn giải thích loại bằng nào được chấp nhận."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nghị định 218/2026/NĐ-CP sửa đổi Nghị định 158/2024 về vận tải đường bộ",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-thong/nghi-dinh-218-2026-nd-cp-sua-doi-nghi-dinh-158-2024-ve-van-tai-duong-bo-438376-d1.html"
+    },
+    {
+      "title": "Điều kiện kinh doanh vận tải hành khách theo hợp đồng",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-thong/kinh-doanh-van-tai-hanh-khach-theo-hop-dong-863-100554-article.html"
+    },
+    {
+      "title": "Siết chặt quản lý xe hợp đồng và bổ sung quy định về đón, trả khách",
+      "publisher": "VOV",
+      "url": "https://vov.vn/xa-hoi/siet-chat-quan-ly-xe-hop-dong-va-bo-sung-quy-dinh-ve-don-tra-khach-post1309113.vov"
+    },
+    {
+      "title": "Nhận diện màu sắc, seri, ký hiệu biển số xe của cơ quan, tổ chức, cá nhân từ năm 2025",
+      "publisher": "Tạp chí Luật sư Việt Nam (lsvn.vn)",
+      "url": "https://lsvn.vn/nhan-dien-mau-sac-seri-ky-hieu-bien-so-xe-cua-co-quan-to-chuc-ca-nhan-tu-nam-2025-a151859.html"
+    },
+    {
+      "title": "Thuê Xe 16 Chỗ TPHCM Có Tài Xế",
+      "publisher": "Haloca Travel",
+      "url": "https://halocatravel.com/thue-xe-16-cho-tphcm/"
+    },
+    {
+      "title": "Thuê Xe 16 Chỗ TPHCM Có Tài Giá Rẻ Uy Tín - Bảng Giá Mới Nhất",
+      "publisher": "Thuê Xe Giá Rẻ Sài Gòn",
+      "url": "https://thuexegiaresaigon.net/cho-thue-xe-16-cho.html"
+    },
+    {
+      "title": "Thuê xe 16 chỗ đi Đà Lạt từ TPHCM",
+      "publisher": "Xe Thiên Phương",
+      "url": "https://www.xethienphuong.vn/thue-xe-tphcm/thue-xe-16-cho-tphcm/thue-xe-16-cho-di-da-lat"
+    },
+    {
+      "title": "Bảng giá cho thuê xe 7 chỗ có tài xế giá rẻ tại TPHCM",
+      "publisher": "Thuê Xe Khách",
+      "url": "https://thuexekhach.com/bang-gia-thue-xe-7-cho-tphcm/"
+    },
+    {
+      "title": "Bảng Giá 12/2026: Dịch vụ cho thuê xe 7 chỗ tại TP.Hồ Chí Minh",
+      "publisher": "Thuê Xe Đi Tỉnh",
+      "url": "https://thuexeditinh.vn/thue-xe-7-cho/"
+    },
+    {
+      "title": "Thuê Xe 16 Chỗ Đi Sân Bay Giá Tốt, Đón Trả Tận Nơi",
+      "publisher": "Xe24h",
+      "url": "https://xe24h.net/thue-xe-16-cho-di-san-bay/"
+    },
+    {
+      "title": "Cho thuê xe du lịch TP.HCM",
+      "publisher": "Công ty Đại Cát",
+      "url": "https://congtydaicat.com"
+    },
+    {
+      "title": "Car rental in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/car-rental-ho-chi-minh-city"
+    }
+  ],
+  "related": [
+    "getting-around-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-13",
+  "images": {
+    "hero": {
+      "id": "a796dc18569ae48b6e64c991e9079c24dc189c890b37fe38e8ec8f40ac93fa13",
+      "w": 1672,
+      "h": 941,
+      "alt": "Tranh minh họa phẳng cho thấy một xe khách và một xe nhỏ hơn cùng tài xế, du khách và hành lý trong một thành phố ở Việt Nam.",
+      "caption": "Thuê xe khách hoặc xe có tài xế ở TP.HCM."
+    },
+    "figures": [
+      {
+        "id": "c22b7127d8f5c5df1c54c590e9a5acc8943915b3ada7708940ebd93cf1b45455",
+        "w": 1448,
+        "h": 1086,
+        "after": "which-vehicle-fits-your-group",
+        "alt": "Hai hàng tranh minh họa so sánh một xe khách cạnh nhóm đông và vali với một xe nhỏ cạnh ít du khách và túi hơn.",
+        "caption": "Hãy chọn xe đủ chỗ cho cả hành khách lẫn hành lý."
+      }
+    ]
+  }
+}

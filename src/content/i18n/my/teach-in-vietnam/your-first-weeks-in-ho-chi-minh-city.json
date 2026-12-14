@@ -1,5 +1,5 @@
 {
- "source": "ac715306fcd2797e",
+ "source": "ba5801895735ceea",
  "strings": {
   "First week in Ho Chi Minh City: a teacher's checklist": "ဟိုချီမင်းမြို့တွင် ပထမအပတ်: ဆရာတစ်ဦး၏ စစ်ဆေးစာရင်း",
   "What to do in your first days and weeks in Saigon: a SIM with a face scan, cash without big ATM fees, a lease and the landlord's declaration, a bank, a clinic.": "ဆိုင်ဂုံတွင် ပထမနေ့များနှင့် ပထမအပတ်များအတွင်း ပြုလုပ်ရမည့်အရာများ: မျက်နှာစကင်ဖြင့် SIM၊ ATM ကြေးကြီးကြီးမပါသော ငွေသား၊ ငှားရမ်းစာချုပ်နှင့် အိမ်ရှင်၏ ကြေညာချက်၊ ဘဏ်၊ ဆေးခန်း။",
@@ -117,6 +117,10 @@
   "My SIM stopped making calls after I bought a new phone. Why?": "ကျွန်ုပ်၏ SIM သည် ဖုန်းအသစ်ဝယ်ပြီးနောက် ခေါ်ဆိုမှုများ ပြုလုပ်၍ မရတော့ပါ။ အဘယ်ကြောင့်လဲ?",
   "Since 15 June 2026 carriers block outgoing calls and texts within 2 hours of a SIM moving to a new phone, until you redo the face check in the carrier's app or at a store. After 30 days both directions are blocked.": "2026 ဇွန် 15 မှစ၍ ဆက်သွယ်ရေးကုမ္ပဏီများသည် SIM ကဒ်ကို ဖုန်းအသစ်သို့ ရွှေ့ပြီး 2 နာရီအတွင်း ထွက်ခေါ်ဆိုမှုနှင့် စာတိုများကို ပိတ်ဆို့ထားမည်ဖြစ်သည်။ သင်က ကုမ္ပဏီ၏ အက်ပ်တွင် သို့မဟုတ် စတိုးဆိုင်တွင် မျက်နှာစစ်ဆေးမှုကို ပြန်လုပ်သည်အထိ ဤပိတ်ဆို့မှု ဆက်လက်ရှိနေမည်။ 30 ရက်ကြာပြီးနောက် ဝင်ခေါ်ဆိုမှုနှင့် ထွက်ခေါ်ဆိုမှု နှစ်ခုစလုံးကို ပိတ်ဆို့ထားမည်ဖြစ်သည်။",
   "Can I start teaching while my work permit is being processed?": "ကျွန်ုပ်၏ အလုပ်လုပ်ခွင့်ပါမစ် လုပ်ဆောင်နေစဉ် ဆရာအဖြစ် သင်ကြားလို့ ရနိုင်ပါသလား?",
-  "Not paid teaching. Working without a permit is fined and can lead to deportation. Use the time for the health check, housing and your bank, and ask your employer for a copy of the permit once it is issued.": "လစာရသော သင်ကြားမှု မဟုတ်ပါ။ အလုပ်လုပ်ခွင့်ပါမစ်မရှိဘဲ အလုပ်လုပ်ပါက ဒဏ်ငွေ ပေးဆောင်ရမည်ဖြစ်ပြီး နိုင်ငံမှ ဖယ်ရှားခံရနိုင်သည်။ ထိုအချိန်ကို ကျန်းမာရေးစစ်ဆေးမှု၊ အိမ်ရာနှင့် သင့်ဘဏ်ကိစ္စများအတွက် အသုံးပြုပါ။ ပါမစ်ထုတ်ပြီးသည်နှင့် ပါမစ်၏ မိတ္တူကို သင့်အလုပ်ရှင်ထံ တောင်းဆိုပါ။"
+  "Not paid teaching. Working without a permit is fined and can lead to deportation. Use the time for the health check, housing and your bank, and ask your employer for a copy of the permit once it is issued.": "လစာရသော သင်ကြားမှု မဟုတ်ပါ။ အလုပ်လုပ်ခွင့်ပါမစ်မရှိဘဲ အလုပ်လုပ်ပါက ဒဏ်ငွေ ပေးဆောင်ရမည်ဖြစ်ပြီး နိုင်ငံမှ ဖယ်ရှားခံရနိုင်သည်။ ထိုအချိန်ကို ကျန်းမာရေးစစ်ဆေးမှု၊ အိမ်ရာနှင့် သင့်ဘဏ်ကိစ္စများအတွက် အသုံးပြုပါ။ ပါမစ်ထုတ်ပြီးသည်နှင့် ပါမစ်၏ မိတ္တူကို သင့်အလုပ်ရှင်ထံ တောင်းဆိုပါ။",
+  "A teacher with a suitcase stands on a leafy city street, surrounded by symbols of phone service, housing, health and cash.": "ခရီးဆောင်အိတ်ဖြင့် ဆရာတစ်ဦးသည် သစ်ပင်စိမ်းလန်းသော မြို့လမ်းမပေါ်တွင် ရပ်နေပြီး ဖုန်းဝန်ဆောင်မှု၊ အိမ်ရာ၊ ကျန်းမာရေးနှင့် ငွေကြေးသင်္ကေတများဖြင့် ဝိုင်းရံထားသည်။",
+  "Settling into your first week in Ho Chi Minh City.": "ဟိုချီမင်းမြို့တွင် သင့်ပထမ သတ္တပတ်ကို အခြေချခြင်း။",
+  "A stylized passport, SIM and face scan symbol sit beside a blank phone, small vehicles and an ATM dispensing cash.": "ပုံစံချထားသော ပတ်စ်ပို့၊ SIM နှင့် မျက်နှာစကင်ဖတ်သင်္ကေတသည် အလွတ်ဖုန်း၊ သေးငယ်သော ယာဉ်များနှင့် ငွေထုတ်ပေးသည့် ATM တို့ဘေးတွင် ရှိနေသည်။",
+  "Getting a local SIM, installing transport apps and withdrawing cash in your first three days.": "ပထမ သုံးရက်အတွင်း ဒေသခံ SIM ရယူခြင်း၊ သယ်ယူပို့ဆောင်ရေးအက်ပ်များ ထည့်သွင်းခြင်းနှင့် ငွေထုတ်ခြင်း။"
  }
 }

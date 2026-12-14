@@ -493,5 +493,24 @@
   "language-centre-jobs-in-ho-chi-minh-city",
   "english-teacher-career-path-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "8c2f871dbaed4e4aa7ac2d38f66f25e4a7b30bbdb693b0be6469e11ee76262d0",
+   "w": 1672,
+   "h": 941,
+   "alt": "A faceless teacher stands beside three blank certificates, an open book and a graduation cap in a stylised classroom.",
+   "caption": "Choosing a teaching certificate for work in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "108ab77470bc4ee15a6a970bdb3009c4825fe1e460aa770e4e4ba4c40ef14e4a",
+    "w": 1448,
+    "h": 1086,
+    "after": "accreditation-red-flags",
+    "alt": "A magnifying glass examines cards showing a book, teaching practice and a shield, with a coin purse nearby.",
+    "caption": "Check a TEFL course before you pay."
+   }
+  ]
+ }
 }

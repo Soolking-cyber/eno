@@ -507,5 +507,24 @@
   "tefl-tesol-and-celta-for-vietnam",
   "the-teaching-year-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "3545bc084128c42acc4619eb22b554078930b08ff0982ea6f8c0994595a3572a",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher and teaching assistant guide children using animal and fruit picture cards around a classroom table.",
+   "caption": "Teaching children English with picture cards and a teaching assistant."
+  },
+  "figures": [
+   {
+    "id": "fe3a94bf45af02747c1e2bdc98ee881c7c1522d5d7f6d2539cd79459e90db21a",
+    "w": 1448,
+    "h": 1086,
+    "after": "activities-that-work",
+    "alt": "Children match animal cards, copy a teacher's movements and discuss pictures in a book with an adult.",
+    "caption": "Picture matching, movement and shared stories in children's English lessons."
+   }
+  ]
+ }
 }

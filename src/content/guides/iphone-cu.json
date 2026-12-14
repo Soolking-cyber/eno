@@ -1,0 +1,603 @@
+{
+  "slug": "iphone-cu",
+  "title": "Giá iPhone cũ ở Việt Nam theo từng mẫu (tháng 12 năm 2026)",
+  "description": "Giá chào bán iPhone cũ từ iPhone 11 đến 17 Pro Max trên eno.vn ngày 13 tháng 12 năm 2026, theo dung lượng, cùng ảnh hưởng của pin, VN/A, Face ID và sửa chữa.",
+  "h1": "Giá iPhone cũ ở Việt Nam: từ iPhone 11 đến iPhone 17 Pro Max, theo mẫu và dung lượng",
+  "eyebrow": "Điện thoại cũ",
+  "intro": "Ngày 13 tháng 12 năm 2026, eno.vn có 363 tin đăng iPhone cũ từ iPhone 11 đến iPhone 17 Pro Max ở những nhóm đủ lớn để định giá, và giá chào bán tăng theo từng đời máy cũng như dung lượng. iPhone 11 rẻ nhất, còn iPhone 17 Pro Max 512GB đắt nhất. Bảng dưới đây nêu đầy đủ từng mức giá. Đây là giá người bán chào, không phải giá máy đã bán.",
+  "keyPoints": [
+    "Trên eno.vn ngày 13 tháng 12 năm 2026, **iPhone 14 Pro Max 128GB** cũ được đăng ở mức {{vnd:14990000-17390000}} (12 tin đăng) và **15 Pro Max 256GB** ở mức {{vnd:19690000-23990000}} (35 tin đăng).",
+    "Nhãn tình trạng làm giá chênh khoảng {{vnd:2000000}}. Trong một nhóm tin đăng iPhone 14 Pro Max 128GB ở TP. Hồ Chí Minh, máy ghi 'trầy xước, móp méo' chào {{vnd:15390000-15690000}}, còn máy ghi 'tình trạng tốt' chào {{vnd:16890000-17390000}}.",
+    "Theo [Apple](https://support.apple.com/en-us/106348), pin của iPhone 14 trở về trước được thiết kế để giữ 80% dung lượng sau 500 chu kỳ sạc đầy. Với iPhone 15 trở lên, con số là 1.000 chu kỳ.",
+    "Bảo hành của Apple kéo dài **một năm kể từ lần mua lẻ đầu tiên** và có thể chỉ áp dụng tại nước bán máy ([Apple](https://www.apple.com/legal/warranty/products/ios-warranty-row-english.html)). VN/A quan trọng nhất với máy còn trong năm đó.",
+    "Màn hình hoặc pin không phải hàng nguyên bản làm giá giảm khoảng 10-20%, theo [Hoàng Hà Mobile](https://hoanghamobile.com/tin-tuc/nen-mua-iphone-cu-nao/) (tháng 5 năm 2026). Vào Cài đặt > Cài đặt chung > Giới thiệu để xem Parts and Service History (lịch sử linh kiện và dịch vụ) của Apple.",
+    "Trang này nói về giá. Trước khi trả tiền cho người bán bạn chưa gặp, hãy đọc [cách kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+  ],
+  "sections": [
+    {
+      "id": "how-much-is-a-used-iphone-in-vietnam",
+      "title": "iPhone cũ ở Việt Nam giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ngày 13 tháng 12 năm 2026, các tin đăng trên eno.vn cho iPhone 11 cũ ở mức {{vnd:5090000-6090000}} và iPhone 17 Pro Max 512GB cũ ở mức {{vnd:33790000-39990000}}. Mọi mẫu còn lại nằm giữa hai mức này. Bảng liệt kê từng mẫu và dung lượng có ít nhất 3 tin đăng trong [mục Đồ điện tử trên eno.vn](/c/electronics) vào lúc chúng tôi đọc hôm đó."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào bán iPhone cũ trên eno.vn, đọc ngày 13 tháng 12 năm 2026. Các tin đăng ở Hà Nội và TP. Hồ Chí Minh. Nhóm có dưới 3 tin đăng bị loại khỏi bảng.",
+          "headers": [
+            "Mẫu",
+            "Dung lượng",
+            "Giá chào bán trên eno.vn",
+            "Số tin đăng"
+          ],
+          "rows": [
+            [
+              "iPhone 11",
+              "64GB-128GB",
+              "{{vnd:5090000-6090000}}",
+              "4"
+            ],
+            [
+              "iPhone 11 Pro",
+              "64GB-256GB",
+              "{{vnd:5890000-6490000}}",
+              "3"
+            ],
+            [
+              "iPhone 11 Pro Max",
+              "64GB",
+              "{{vnd:5790000-6790000}}",
+              "3"
+            ],
+            [
+              "iPhone 12 Pro",
+              "128GB",
+              "{{vnd:7490000-10800000}}",
+              "3"
+            ],
+            [
+              "iPhone 12 Pro Max",
+              "128GB",
+              "{{vnd:10490000-11790000}}",
+              "8"
+            ],
+            [
+              "iPhone 12 Pro Max",
+              "256GB",
+              "{{vnd:11590000-14090000}}",
+              "5"
+            ],
+            [
+              "iPhone 13",
+              "128GB",
+              "{{vnd:8390000-11700000}}",
+              "5"
+            ],
+            [
+              "iPhone 13 Pro Max",
+              "128GB",
+              "{{vnd:11090000-13090000}}",
+              "5"
+            ],
+            [
+              "iPhone 13 Pro Max",
+              "256GB",
+              "{{vnd:13090000-15590000}}",
+              "3"
+            ],
+            [
+              "iPhone 14 Plus",
+              "128GB",
+              "{{vnd:12190000-14690000}}",
+              "4"
+            ],
+            [
+              "iPhone 14 Plus",
+              "256GB",
+              "{{vnd:13690000-16190000}}",
+              "4"
+            ],
+            [
+              "iPhone 14 Pro",
+              "256GB",
+              "{{vnd:15890000-18390000}}",
+              "3"
+            ],
+            [
+              "iPhone 14 Pro Max",
+              "128GB",
+              "{{vnd:14990000-17390000}}",
+              "12"
+            ],
+            [
+              "iPhone 14 Pro Max",
+              "256GB",
+              "{{vnd:17190000-20690000}}",
+              "5"
+            ],
+            [
+              "iPhone 14 Pro Max",
+              "512GB",
+              "{{vnd:18890000-21990000}}",
+              "3"
+            ],
+            [
+              "iPhone 15",
+              "128GB",
+              "{{vnd:13490000-14990000}}",
+              "4"
+            ],
+            [
+              "iPhone 15 Plus",
+              "128GB",
+              "{{vnd:13890000-17390000}}",
+              "4"
+            ],
+            [
+              "iPhone 15 Pro",
+              "128GB",
+              "{{vnd:17190000-18990000}}",
+              "6"
+            ],
+            [
+              "iPhone 15 Pro",
+              "256GB",
+              "{{vnd:17890000-21390000}}",
+              "3"
+            ],
+            [
+              "iPhone 15 Pro Max",
+              "256GB",
+              "{{vnd:19690000-23990000}}",
+              "35"
+            ],
+            [
+              "iPhone 15 Pro Max",
+              "512GB",
+              "{{vnd:22690000-23690000}}",
+              "6"
+            ],
+            [
+              "iPhone 15 Pro Max",
+              "1TB",
+              "{{vnd:23190000-24690000}}",
+              "3"
+            ],
+            [
+              "iPhone 16",
+              "128GB",
+              "{{vnd:16990000-19090000}}",
+              "7"
+            ],
+            [
+              "iPhone 16 Pro",
+              "128GB",
+              "{{vnd:19590000-22490000}}",
+              "19"
+            ],
+            [
+              "iPhone 16 Pro",
+              "256GB",
+              "{{vnd:22490000-25390000}}",
+              "6"
+            ],
+            [
+              "iPhone 16 Pro Max",
+              "256GB",
+              "{{vnd:22490000-28290000}}",
+              "61"
+            ],
+            [
+              "iPhone 16 Pro Max",
+              "512GB",
+              "{{vnd:25000000-28490000}}",
+              "6"
+            ],
+            [
+              "iPhone 17",
+              "256GB",
+              "{{vnd:21890000-24690000}}",
+              "5"
+            ],
+            [
+              "iPhone Air",
+              "256GB",
+              "{{vnd:18490000-20990000}}",
+              "53"
+            ],
+            [
+              "iPhone 17 Pro",
+              "256GB",
+              "{{vnd:26490000-28990000}}",
+              "22"
+            ],
+            [
+              "iPhone 17 Pro Max",
+              "256GB",
+              "{{vnd:27990000-34990000}}",
+              "43"
+            ],
+            [
+              "iPhone 17 Pro Max",
+              "512GB",
+              "{{vnd:33790000-39990000}}",
+              "10"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Một số mẫu không có trong bảng vì có dưới 3 tin đăng hoặc không có tin nào: iPhone 12, 12 mini, 13 mini, 13 Pro và 14, bản 14 Pro 128GB, bản 15 256GB, 16 Plus, bản 16 Pro Max 1TB, bản 17 Pro 512GB và bản 17 Pro Max 1TB. Trên trang cũng có các tin đăng iPhone 18, thường ghi 'Đã kích hoạt' hoặc 'Đã bắt đầu bảo hành'. Chúng nằm ngoài phạm vi hướng dẫn này."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Giá chào bán, không phải giá đã bán",
+          "text": "Mỗi con số là giá người bán nhập vào tin đăng. eno.vn không ghi lại giá cuối cùng mà máy được bán. Phần lớn tin đăng đến từ một vài cửa hàng đăng nhiều máy gần giống nhau, nên con số 61 nghĩa là 61 tin đăng, không phải 61 người bán khác nhau. Một số tin được đăng vào tháng 8 hoặc tháng 9 năm 2026, nên hãy hỏi người bán xem máy còn hay không."
+        }
+      ]
+    },
+    {
+      "id": "used-iphone-pro-max-prices",
+      "title": "iPhone 14 Pro Max, 12 Pro Max hoặc 15 Pro Max cũ giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trên eno.vn ngày 13 tháng 12 năm 2026, iPhone 14 Pro Max 128GB cũ được chào {{vnd:14990000-17390000}}. Bản 12 Pro Max 128GB chào {{vnd:10490000-11790000}} và bản 15 Pro Max 256GB chào {{vnd:19690000-23990000}}. Giá niêm yết của một chuỗi cửa hàng cho cùng những máy này thường nằm trong các khoảng đó, gần mức cao nhất. Bảng đặt khoảng giá trên eno.vn cạnh mức giá cũ duy nhất mà mỗi mẫu Pro Max có tại CellphoneS cùng ngày."
+        },
+        {
+          "type": "table",
+          "caption": "Giá iPhone Pro Max cũ: giá chào bán trên eno.vn đọc ngày 13 tháng 12 năm 2026 và giá máy cũ của CellphoneS theo bảng ghi ngày 13/12/2026.",
+          "headers": [
+            "Mẫu",
+            "Dung lượng",
+            "Giá chào bán trên eno.vn",
+            "Giá máy cũ tại CellphoneS"
+          ],
+          "rows": [
+            [
+              "iPhone 12 Pro Max",
+              "128GB",
+              "{{vnd:10490000-11790000}}",
+              "{{vnd:11590000}}"
+            ],
+            [
+              "iPhone 12 Pro Max",
+              "256GB",
+              "{{vnd:11590000-14090000}}",
+              "{{vnd:12590000}}"
+            ],
+            [
+              "iPhone 13 Pro Max",
+              "128GB",
+              "{{vnd:11090000-13090000}}",
+              "{{vnd:13090000}}"
+            ],
+            [
+              "iPhone 13 Pro Max",
+              "256GB",
+              "{{vnd:13090000-15590000}}",
+              "{{vnd:14090000}}"
+            ],
+            [
+              "iPhone 14 Pro Max",
+              "128GB",
+              "{{vnd:14990000-17390000}}",
+              "{{vnd:16890000}}"
+            ],
+            [
+              "iPhone 14 Pro Max",
+              "256GB",
+              "{{vnd:17190000-20690000}}",
+              "{{vnd:18890000}}"
+            ],
+            [
+              "iPhone 14 Pro Max",
+              "512GB",
+              "{{vnd:18890000-21990000}}",
+              "{{vnd:19890000}}"
+            ],
+            [
+              "iPhone 15 Pro Max",
+              "256GB",
+              "{{vnd:19690000-23990000}}",
+              "{{vnd:21690000}}"
+            ],
+            [
+              "iPhone 15 Pro Max",
+              "512GB",
+              "{{vnd:22690000-23690000}}",
+              "{{vnd:23690000}}"
+            ],
+            [
+              "iPhone 15 Pro Max",
+              "1TB",
+              "{{vnd:23190000-24690000}}",
+              "{{vnd:24690000}}"
+            ],
+            [
+              "iPhone 16 Pro Max",
+              "256GB",
+              "{{vnd:22490000-28290000}}",
+              "{{vnd:25690000}}"
+            ],
+            [
+              "iPhone 16 Pro Max",
+              "512GB",
+              "{{vnd:25000000-28490000}}",
+              "{{vnd:28190000}}"
+            ],
+            [
+              "iPhone 17 Pro Max",
+              "256GB",
+              "{{vnd:27990000-34990000}}",
+              "{{vnd:29990000}}"
+            ],
+            [
+              "iPhone 17 Pro Max",
+              "512GB",
+              "{{vnd:33790000-39990000}}",
+              "{{vnd:36290000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các con số của CellphoneS lấy từ [trang iPhone cũ của CellphoneS](https://cellphones.com.vn/hang-cu/iphone.html), có bảng giá ghi ngày 13 tháng 12 năm 2026. Mỗi con số là một mức giá của cửa hàng, kèm bảo hành của cửa hàng. Các con số của eno.vn là khoảng giá từ nhiều người bán, và máy ở các tình trạng khác nhau."
+        },
+        {
+          "type": "h3",
+          "text": "Giá iPhone 14 Pro Max cũ trên Chợ Tốt có thấp hơn không?"
+        },
+        {
+          "type": "p",
+          "text": "Giá trên Chợ Tốt có thể thấp hơn, nhưng tình trạng máy chênh lệch nhiều hơn. Theo [Chợ Tốt](https://www.chotot.com/mua-ban-dien-thoai-apple-iphone-14-pro-max-sdmd1ml2412), tính đến tháng 12 năm 2026, trang có hơn 6.435 tin đăng iPhone 14 Pro Max trên toàn quốc. Trang đưa ra khoảng giá tham khảo {{vnd:11430000-13970000}} cho mọi dung lượng và {{vnd:13050000-15950000}} cho TP. Hồ Chí Minh. Khoảng giá tham khảo này cho biết giá thay đổi theo dung lượng, tình trạng, pin và bảo hành."
+        }
+      ]
+    },
+    {
+      "id": "what-moves-the-price-of-a-used-iphone",
+      "title": "Điều gì làm giá iPhone cũ thay đổi?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sau mẫu máy và dung lượng, các yếu tố lớn nhất là tình trạng bên ngoài, sức khỏe pin và, với máy đời mới hơn, thị trường mà máy được sản xuất cho. Hạng máy cao hơn hoặc pin khỏe hơn đẩy cùng một chiếc máy lên một khung giá cao hơn, chênh một hoặc hai triệu đồng. Các ví dụ dưới đây lấy từ tin đăng, không phải quy tắc."
+        },
+        {
+          "type": "h3",
+          "text": "Tình trạng máy làm giá chào bán thay đổi bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Trong các tin đăng đọc ngày 13 tháng 12 năm 2026, nhãn tình trạng làm giá chào bán của cùng một mẫu chênh khoảng {{vnd:2000000}}. Một nhóm tin đăng iPhone 14 Pro Max 128GB ở TP. Hồ Chí Minh là ví dụ rõ. Máy ghi 'trầy xước, móp méo' chào {{vnd:15390000-15690000}}, máy ghi 'trầy xước' chào {{vnd:16390000}} và máy 'tình trạng tốt' chào {{vnd:16890000-17390000}}. Với 15 Pro Max 256GB, các tin 'trầy xước, móp méo' chào {{vnd:19690000-20190000}}. Một tin ghi 'Pre-Owned Likenew' chào {{vnd:23990000}}. Tin đăng ghi DEMO là máy trưng bày của cửa hàng."
+        },
+        {
+          "type": "h3",
+          "text": "Sức khỏe pin có làm giá thay đổi không?"
+        },
+        {
+          "type": "p",
+          "text": "Có. Sức khỏe pin là con số đầu tiên hầu hết người mua kiểm tra, và bạn xem được trong Cài đặt > Pin. Theo [Apple](https://support.apple.com/en-us/106348), pin của iPhone 14 trở về trước được thiết kế để giữ 80% dung lượng ban đầu sau 500 chu kỳ sạc đầy. Với iPhone 15 trở lên, con số là 1.000 chu kỳ. Trang này nói thêm rằng con số thực tế phụ thuộc vào cách dùng và cách sạc máy."
+        },
+        {
+          "type": "p",
+          "text": "[Hoàng Hà Mobile](https://hoanghamobile.com/tin-tuc/nen-mua-iphone-cu-nao/) phân loại sức khỏe pin trong bài hướng dẫn tháng 5 năm 2026. Trên 90% là như mới, 85-90% là tốt và 80-85% là trung bình. Dưới 80%, họ cho rằng pin cần được thay. Cũng bài này đưa chi phí thay pin tại trung tâm bảo hành ủy quyền của Apple ở mức {{vnd:1500000-2500000}}. Đó là mức thiệt tối đa người mua nên tính đến với máy có pin yếu."
+        },
+        {
+          "type": "h3",
+          "text": "iPhone VN/A có đáng tiền hơn LL/A không?"
+        },
+        {
+          "type": "p",
+          "text": "VN/A quan trọng nhất khi máy còn trong thời hạn bảo hành của Apple. Số hiệu model có đuôi là mã thị trường nơi máy được bán: VN/A là Việt Nam và LL/A là Mỹ. Theo [chính sách bảo hành của Apple tại Việt Nam và các nước khác](https://www.apple.com/legal/warranty/products/ios-warranty-row-english.html), thời hạn bảo hành là một năm kể từ lần mua lẻ đầu tiên. Apple cũng có thể giới hạn dịch vụ bảo hành iPhone ở nước bán máy lần đầu. Với phần lớn iPhone cũ từ đời 11 đến 16, năm đó đã hết."
+        },
+        {
+          "type": "p",
+          "text": "[Hoàng Hà Mobile](https://hoanghamobile.com/tin-tuc/nen-mua-iphone-cu-nao/) khuyên người mua ở Việt Nam chọn VN/A. Họ cho biết máy LL/A hỗ trợ 5G mmWave mà Việt Nam không dùng, còn tiếng màn trập camera không tắt được trên máy J/A (Nhật Bản) và KH/A (Hàn Quốc). Trên eno.vn, một số tin đăng iPhone 17 Pro và Pro Max từ Hà Nội hiển thị mã model ZP/A. ZP/A là model của Hồng Kông."
+        }
+      ]
+    },
+    {
+      "id": "repairs-face-id-and-the-box",
+      "title": "Sửa chữa, Face ID và hộp máy có làm giá thay đổi không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Linh kiện bị thay làm giá giảm, và Face ID không hoạt động làm giá giảm thêm. Hộp máy ít ảnh hưởng, ngoài việc giúp chứng minh lịch sử của máy. Dưới đây là những gì các nguồn nói về từng điểm. Để kiểm tra người bán trước khi chuyển tiền, xem [cách kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+        },
+        {
+          "type": "h3",
+          "text": "Thay màn hình hoặc pin làm giá giảm bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Theo [Hoàng Hà Mobile](https://hoanghamobile.com/tin-tuc/nen-mua-iphone-cu-nao/) (tháng 5 năm 2026), màn hình hoặc pin không phải hàng nguyên bản làm giá giảm khoảng 10-20% so với máy nguyên bản hoàn toàn. Trên iPhone 11 trở lên, [Parts and Service History của Apple](https://support.apple.com/en-us/102658) xuất hiện trong Cài đặt > Cài đặt chung > Giới thiệu sau khi sửa chữa. Mục này đánh dấu linh kiện là Genuine, Used (lấy từ iPhone khác) hoặc Unknown. Apple cho biết linh kiện Unknown có thể ảnh hưởng đến giá trị thu cũ đổi mới của máy."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu Face ID không hoạt động thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy định giá máy hỏng Face ID như một chiếc máy lỗi, không phải bản rẻ hơn của máy chạy bình thường. Theo [Apple](https://support.apple.com/en-us/102658), thông báo 'Face ID Issue Detected' có thể xuất hiện trong Parts and Service History. Nếu một linh kiện đã sửa hiển thị 'Finish Repair', Face ID có thể không mở khóa máy cho đến khi quá trình sửa được hiệu chuẩn xong. Không cửa hàng nào chúng tôi đọc ngày 13 tháng 12 năm 2026 công bố giá cho máy lỗi Face ID, nên mức giảm là do bạn và người bán thỏa thuận."
+        },
+        {
+          "type": "h3",
+          "text": "Hộp máy nguyên bản có làm tăng giá trị không?"
+        },
+        {
+          "type": "p",
+          "text": "Không bảng giá nào chúng tôi đọc ngày 13 tháng 12 năm 2026 tính giá trị cho hộp máy. Hộp máy hữu ích theo cách khác: [Hoàng Hà Mobile](https://hoanghamobile.com/tin-tuc/nen-mua-iphone-cu-nao/) khuyên kiểm tra số sê-ri trên máy có khớp với hộp và giấy tờ hay không. Hộp khớp là một dấu hiệu máy có lịch sử sạch. Thiếu hộp là lý do để hỏi thêm, không phải để trả thấp hơn nhiều."
+        }
+      ]
+    },
+    {
+      "id": "where-to-buy-a-used-iphone-in-vietnam",
+      "title": "Mua iPhone cũ ở đâu tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hầu hết người mua chọn giữa chuỗi cửa hàng điện thoại, nơi có bảo hành của cửa hàng, và trang rao vặt, nơi bạn làm việc trực tiếp với người bán. Bảng so sánh bốn nơi mọi người hay dùng, dựa trên trang của chính từng nơi, đọc ngày 13 tháng 12 năm 2026. Chọn chuỗi cửa hàng nếu bạn muốn có bảo hành bằng văn bản. Chọn trang rao vặt nếu bạn sẵn sàng tự kiểm tra máy."
+        },
+        {
+          "type": "table",
+          "caption": "Những nơi mua iPhone cũ ở Việt Nam, theo trang của từng nơi, đọc ngày 13 tháng 12 năm 2026.",
+          "headers": [
+            "Nơi bán",
+            "Là gì",
+            "Bảo hành hoặc bảo vệ",
+            "Cần lưu ý"
+          ],
+          "rows": [
+            [
+              "[CellphoneS](https://cellphones.com.vn/hang-cu/iphone.html)",
+              "Chuỗi cửa hàng điện thoại, mỗi mẫu máy cũ có một mức giá niêm yết",
+              "Trang nêu bảo hành của cửa hàng 6-12 tháng và đổi 1 đổi 1 với lỗi do nhà sản xuất, đồng thời cho biết máy cũ không có bảo hành của Apple",
+              "Điều khoản bảo hành khác nhau giữa các phần của trang, nên hãy yêu cầu ghi bằng văn bản"
+            ],
+            [
+              "[Di Động Việt](https://didongviet.vn/iphone-cu)",
+              "Chuỗi cửa hàng điện thoại bán iPhone cũ",
+              "Tối đa 12 tháng, đổi máy khi lỗi phần cứng trong 30 ngày đầu, theo trang của họ",
+              "Bảng giá ghi tháng 10 năm 2025, nên hãy xác nhận giá hiện tại tại cửa hàng"
+            ],
+            [
+              "[Chợ Tốt](https://www.chotot.com/mua-ban-dien-thoai-apple-iphone-14-pro-max-sdmd1ml2412)",
+              "Trang rao vặt có cửa hàng và người bán cá nhân",
+              "Trang không mô tả chính sách bảo vệ người mua nào; khuyên kiểm tra máy trực tiếp",
+              "Tình trạng máy và độ trung thực khác nhau tùy người bán"
+            ],
+            [
+              "eno.vn (trang này)",
+              "Chợ rao vặt cho người nước ngoài và người địa phương; [tin đăng đồ điện tử](/c/electronics) từ cửa hàng và cá nhân",
+              "Bảo hành nếu có là của chính người bán; eno.vn không bảo hành",
+              "Nhiều tin đăng có từ tháng 8-9 năm 2026, nên hãy hỏi xem máy còn bán không"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trước khi chuyển tiền cho người bán trên trang rao vặt, hãy đọc [cách kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien). Nếu tin đăng ghi CPO, xem [CPO trên iPhone nghĩa là gì](/huong-dan/iphone-cpo-la-gi). Với các cửa hàng bán đồ điện tử cũ khác, xem [mua đồ điện tử cũ ở đâu tại Việt Nam](/huong-dan/mua-dien-thoai-laptop-cu-o-dau-uy-tin)."
+        }
+      ]
+    },
+    {
+      "id": "how-much-is-a-new-iphone-in-vietnam",
+      "title": "iPhone mới ở Việt Nam giá bao nhiêu, và tìm iPhone gần tôi ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trang này chỉ nói về máy cũ. Giá iPhone mới và nơi bán chính hãng có trong [mua iPhone ở Việt Nam](/huong-dan/mua-iphone-chinh-hang-o-dau-uy-tin). Việc Việt Nam có rẻ hơn các nước khác hay không được nói trong [giá iPhone ở Việt Nam so với nước ngoài](/huong-dan/mua-iphone-o-viet-nam-co-re-hon-khong). Để tìm cửa hàng theo khu vực, xem [iPhone bán gần tôi](/huong-dan/cua-hang-ban-iphone-gan-day)."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn đang cài đặt điện thoại mới sau khi mua, [hướng dẫn eSIM và SIM](/esim-vietnam-guide) nói về cách lấy số điện thoại Việt Nam. Nếu bạn bán chiếc điện thoại cũ trước khi rời Việt Nam, xem [bán đồ trước khi rời Việt Nam](/selling-up-before-you-leave-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Hướng dẫn này không đề cập đến",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Giá bán cuối cùng: không nguồn nào chúng tôi đọc công bố giá iPhone cũ thực sự được bán, chỉ có giá chào bán.",
+            "Cách kiểm tra từng bước chính chiếc máy (IMEI, khóa iCloud, True Tone, loa): trang này nói về giá. Để kiểm tra người bán trước khi trả tiền, xem [cách kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien).",
+            "Các mẫu iPhone 18 và mọi máy cũ hơn iPhone 11.",
+            "Giá thu cũ đổi mới do các chuỗi cửa hàng đưa ra khi bạn đưa máy cũ: hãy hỏi cửa hàng, vì ưu đãi thay đổi."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "iPhone ở Việt Nam giá bao nhiêu?",
+      "a": "iPhone cũ ở Việt Nam có giá cao hơn theo từng đời máy mới và dung lượng lớn hơn. Trên eno.vn ngày 13 tháng 12 năm 2026, các tin đăng iPhone 11 cũ có giá chào thấp nhất và iPhone 17 Pro Max 512GB cao nhất. Bảng trên trang này nêu khoảng giá của từng mẫu. Giá iPhone mới có trong hướng dẫn mua iPhone ở Việt Nam của eno.vn."
+    },
+    {
+      "q": "iPhone 14 Pro Max cũ ở Việt Nam giá bao nhiêu?",
+      "a": "iPhone 14 Pro Max 128GB cũ là phiên bản có nhiều tin đăng nhất trên eno.vn ngày 13 tháng 12 năm 2026, với 12 mức giá chào. Bản 256GB có 5 tin đăng và bản 512GB có 3. Chợ Tốt cho biết có hơn 6.435 tin đăng iPhone 14 Pro Max trên toàn quốc vào tháng 12 năm 2026. Bảng giá trên trang này nêu khoảng giá cho từng dung lượng."
+    },
+    {
+      "q": "iPhone VN/A có tốt hơn LL/A không?",
+      "a": "iPhone VN/A được sản xuất cho thị trường Việt Nam. iPhone LL/A được sản xuất cho thị trường Mỹ. Bảo hành của Apple kéo dài một năm kể từ lần mua lẻ đầu tiên, và Apple có thể giới hạn dịch vụ bảo hành iPhone ở nước bán máy. Vì vậy VN/A quan trọng nhất với máy còn trong năm đầu đó. Hoàng Hà Mobile khuyên người mua ở Việt Nam chọn VN/A."
+    },
+    {
+      "q": "Tình trạng pin iPhone cũ bao nhiêu phần trăm là tốt?",
+      "a": "Hoàng Hà Mobile gọi sức khỏe pin iPhone trên 90% là như mới và 85-90% là tốt. Dưới 80%, họ cho rằng pin cần được thay. Apple cho biết pin của iPhone 14 trở về trước được thiết kế để giữ 80% dung lượng sau 500 chu kỳ sạc đầy. Với iPhone 15 trở lên, con số là 1.000 chu kỳ. Sức khỏe pin hiển thị trong Cài đặt > Pin."
+    },
+    {
+      "q": "Tháng sau tôi chuyển đến TP. Hồ Chí Minh và muốn mua iPhone 15 Pro Max cũ. Giá đăng có phải giá tôi sẽ trả không?",
+      "a": "Không. Giá trong tin đăng iPhone 15 Pro Max cũ là giá chào bán, và người bán trên trang rao vặt thường mong bạn trả giá. Trên eno.vn ngày 13 tháng 12 năm 2026 có 35 tin đăng cho bản 256GB. Máy mô tả là likenew chào cao hơn rõ rệt so với máy trầy xước, móp méo. Các chuỗi cửa hàng niêm yết giá cố định kèm bảo hành của cửa hàng."
+    },
+    {
+      "q": "Tôi thấy một chiếc iPhone cũ đã thay màn hình. Nên trả thấp hơn bao nhiêu?",
+      "a": "Hoàng Hà Mobile, vào tháng 5 năm 2026, cho rằng màn hình hoặc pin iPhone không phải hàng nguyên bản làm giá giảm khoảng 10-20% so với máy nguyên bản hoàn toàn. Trên iPhone 11 trở lên, Cài đặt > Cài đặt chung > Giới thiệu hiển thị Parts and Service History của Apple. Mục này đánh dấu linh kiện đã thay là Genuine, Used hoặc Unknown. Apple cho biết linh kiện Unknown có thể làm giảm giá trị thu cũ đổi mới."
+    },
+    {
+      "q": "Tôi có thể tìm iPhone cũ gần mình ở Việt Nam ở đâu?",
+      "a": "iPhone cũ ở Việt Nam được bán bởi các chuỗi cửa hàng điện thoại như CellphoneS và Di Động Việt, có chi nhánh ở hầu hết các thành phố, và trên các trang rao vặt như Chợ Tốt và eno.vn. Chuỗi cửa hàng có bảo hành của cửa hàng. Trên trang rao vặt, bạn làm việc trực tiếp với người bán. eno.vn có một hướng dẫn riêng về iPhone bán gần bạn, liệt kê theo khu vực."
+    }
+  ],
+  "sources": [
+    {
+      "title": "About the battery and performance of iPhone 11 and later",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/106348"
+    },
+    {
+      "title": "iPhone Parts and Service History",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/102658"
+    },
+    {
+      "title": "Apple One (1) Year Limited Warranty",
+      "publisher": "Apple",
+      "url": "https://www.apple.com/legal/warranty/products/ios-warranty-row-english.html"
+    },
+    {
+      "title": "iPhone cũ",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/iphone.html"
+    },
+    {
+      "title": "Nên mua iPhone cũ nào",
+      "publisher": "Hoàng Hà Mobile",
+      "url": "https://hoanghamobile.com/tin-tuc/nen-mua-iphone-cu-nao/"
+    },
+    {
+      "title": "iPhone cũ",
+      "publisher": "Di Động Việt",
+      "url": "https://didongviet.vn/iphone-cu"
+    },
+    {
+      "title": "iPhone 14 Pro Max cũ giá rẻ like new chính hãng đang bán 12/2026",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-dien-thoai-apple-iphone-14-pro-max-sdmd1ml2412"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-13",
+  "images": {
+    "hero": {
+      "id": "197d16a56377efdbfbee48568eb8c6814a8efbbea92ce8b31cbe1118f83905b5",
+      "w": 1672,
+      "h": 941,
+      "alt": "Năm chiếc điện thoại cách điệu đứng trên những bục cao dần, bên cạnh các chồng đồng xu, khối nhỏ và lá cây nhiệt đới.",
+      "caption": "Giá chào bán iPhone cũ theo mẫu và dung lượng ở Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "79c71fba839e7b99f7488b4d57257fc4d2b9dce2f9c7799e09ed9e8c50378de8",
+        "w": 1448,
+        "h": 1086,
+        "after": "repairs-face-id-and-the-box",
+        "alt": "Một chiếc điện thoại cách điệu đặt cạnh cờ lê, màn hình tháo rời, biểu tượng quét khuôn mặt và một chiếc hộp mở.",
+        "caption": "Sửa chữa, Face ID và hộp máy khi đánh giá iPhone cũ."
+      }
+    ]
+  }
+}

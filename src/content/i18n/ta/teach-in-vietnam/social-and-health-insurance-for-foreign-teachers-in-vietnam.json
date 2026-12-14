@@ -1,5 +1,5 @@
 {
- "source": "164ac3b945d63deb",
+ "source": "f72befa2f7e08a62",
  "strings": {
   "Social insurance for foreign teachers in Vietnam (2026)": "வியட்நாமில் வெளிநாட்டு ஆசிரியர்களுக்கான சமூகக் காப்பீடு (2026)",
   "Who must pay Vietnam's social and health insurance, the 9.5% and 20.5% rates, what the health cover really pays, and how to claim the lump sum when you leave.": "வியட்நாமின் சமூக மற்றும் சுகாதாரக் காப்பீட்டுக்கு யார் செலுத்த வேண்டும், 9.5% மற்றும் 20.5% விகிதங்கள், சுகாதாரக் காப்பீடு உண்மையில் என்ன செலுத்துகிறது, நீங்கள் வெளியேறும்போது ஒருமுறை தொகையை எப்படிக் கோருவது என்பது பற்றியது.",
@@ -109,6 +109,10 @@
   "Does national health insurance work at international hospitals?": "சர்வதேச மருத்துவமனைகளில் தேசிய சுகாதாரக் காப்பீடு பயன்படுமா?",
   "Only within the BHYT list and prices. FV Hospital has accepted BHYT registration since July 2025, but you still pay the co-payment and the gap between the hospital's own prices and BHYT prices.": "BHYT பட்டியலுக்குள்ளும் விலைகளுக்குள்ளும் மட்டுமே. FV Hospital 2025 ஜூலை முதல் BHYT பதிவை ஏற்கிறது; ஆனாலும் நீங்கள் இணைக் கட்டணத்தையும், மருத்துவமனையின் சொந்த விலைகளுக்கும் BHYT விலைகளுக்கும் இடையிலான வித்தியாசத்தையும் செலுத்த வேண்டும்.",
   "Is social insurance deducted before or after income tax?": "சமூகக் காப்பீடு வருமான வரிக்கு முன்பா பின்பா கழிக்கப்படுகிறது?",
-  "Before. Compulsory social and health insurance contributions are deducted from your income before tax is worked out, under Decree 253/2026/ND-CP.": "முன்பு. கட்டாய சமூகக் மற்றும் சுகாதாரக் காப்பீட்டுப் பங்களிப்புகள், ஆணை 253/2026/ND-CP-இன் கீழ், வரி கணக்கிடுவதற்கு முன் உங்கள் வருமானத்திலிருந்து கழிக்கப்படுகின்றன."
+  "Before. Compulsory social and health insurance contributions are deducted from your income before tax is worked out, under Decree 253/2026/ND-CP.": "முன்பு. கட்டாய சமூகக் மற்றும் சுகாதாரக் காப்பீட்டுப் பங்களிப்புகள், ஆணை 253/2026/ND-CP-இன் கீழ், வரி கணக்கிடுவதற்கு முன் உங்கள் வருமானத்திலிருந்து கழிக்கப்படுகின்றன.",
+  "A teacher holds a book beside a hospital, school and savings jar sheltered by a large green umbrella.": "ஒரு பெரிய பச்சை குடையின் கீழ் மருத்துவமனை, பள்ளி மற்றும் சேமிப்பு ஜாடி ஆகியவற்றுக்கு அருகில் ஒரு ஆசிரியர் புத்தகத்தை வைத்திருக்கிறார்.",
+  "Social and health insurance for foreign teachers in Vietnam.": "வியட்நாமில் வெளிநாட்டு ஆசிரியர்களுக்கான சமூகக் மற்றும் சுகாதாரக் காப்பீடு.",
+  "A teacher stands with a suitcase as coins flow from a savings jar toward an open hand.": "ஒரு ஆசிரியர் பெட்டியுடன் நிற்க, சேமிப்பு ஜாடியிலிருந்து நாணயங்கள் திறந்த கையை நோக்கிப் பாய்கின்றன.",
+  "Claiming a social insurance lump sum when leaving Vietnam.": "வியட்நாமை விட்டுச் செல்லும்போது சமூகக் காப்பீட்டுத் தொகையை ஒரே தவணையாகக் கோருதல்."
  }
 }

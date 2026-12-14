@@ -1,5 +1,5 @@
 {
- "source": "ac715306fcd2797e",
+ "source": "ba5801895735ceea",
  "strings": {
   "First week in Ho Chi Minh City: a teacher's checklist": "胡志明市的第一週：教師檢查清單",
   "What to do in your first days and weeks in Saigon: a SIM with a face scan, cash without big ATM fees, a lease and the landlord's declaration, a bank, a clinic.": "在西貢的頭幾天和頭幾週要做的事：辦理需臉部辨識的 SIM 卡、領取不用付高額提款手續費的現金、簽訂租約並取得房東辦理的居住申報、開立銀行帳戶、找一間診所。",
@@ -117,6 +117,10 @@
   "My SIM stopped making calls after I bought a new phone. Why?": "我買了新手機後，SIM 卡就無法打電話了。為什麼？",
   "Since 15 June 2026 carriers block outgoing calls and texts within 2 hours of a SIM moving to a new phone, until you redo the face check in the carrier's app or at a store. After 30 days both directions are blocked.": "自 2026 年 6 月 15 日起，電信業者會在 SIM 卡換到新手機後 2 小時內，封鎖撥出的電話和簡訊，直到你在電信業者的應用程式或門市重新完成人臉驗證為止。30 天後，撥出與接收的電話和簡訊都會被封鎖。",
   "Can I start teaching while my work permit is being processed?": "在工作許可辦理期間，我可以開始教學嗎？",
-  "Not paid teaching. Working without a permit is fined and can lead to deportation. Use the time for the health check, housing and your bank, and ask your employer for a copy of the permit once it is issued.": "不能有償教學。沒有許可就工作會被罰款，還可能遭到驅逐出境。這段時間可以用來處理健康檢查、住屋和銀行事務。工作許可核發後，請向你的雇主索取一份影本。"
+  "Not paid teaching. Working without a permit is fined and can lead to deportation. Use the time for the health check, housing and your bank, and ask your employer for a copy of the permit once it is issued.": "不能有償教學。沒有許可就工作會被罰款，還可能遭到驅逐出境。這段時間可以用來處理健康檢查、住屋和銀行事務。工作許可核發後，請向你的雇主索取一份影本。",
+  "A teacher with a suitcase stands on a leafy city street, surrounded by symbols of phone service, housing, health and cash.": "一位教師拖著行李箱，站在林蔭街道上，周圍是手機服務、住房、健康與現金的符號。",
+  "Settling into your first week in Ho Chi Minh City.": "適應在胡志明市的第一週生活。",
+  "A stylized passport, SIM and face scan symbol sit beside a blank phone, small vehicles and an ATM dispensing cash.": "風格化的護照、SIM 卡與臉部辨識符號，旁邊是一支空白手機、小型車輛，以及一台吐出現金的提款機。",
+  "Getting a local SIM, installing transport apps and withdrawing cash in your first three days.": "前三天內辦理當地 SIM 卡、安裝交通應用程式並提領現金。"
  }
 }

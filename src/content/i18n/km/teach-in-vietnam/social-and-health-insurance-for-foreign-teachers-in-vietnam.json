@@ -1,5 +1,5 @@
 {
- "source": "164ac3b945d63deb",
+ "source": "f72befa2f7e08a62",
  "strings": {
   "Social insurance for foreign teachers in Vietnam (2026)": "ការធានារ៉ាប់រងសង្គមសម្រាប់គ្រូបង្រៀនជនបរទេសនៅវៀតណាម (2026)",
   "Who must pay Vietnam's social and health insurance, the 9.5% and 20.5% rates, what the health cover really pays, and how to claim the lump sum when you leave.": "អ្នកណាត្រូវបង់ការធានារ៉ាប់រងសង្គម និងសុខភាពរបស់វៀតណាម អត្រា 9.5% និង 20.5% អ្វីដែលការធានារ៉ាប់រងសុខភាពពិតជាបង់ និងរបៀបទាមទារប្រាក់ទូទាត់ជាចំនួនតែមួយនៅពេលអ្នកចាកចេញ។",
@@ -109,6 +109,10 @@
   "Does national health insurance work at international hospitals?": "តើធានារ៉ាប់រងសុខភាពជាតិអាចប្រើនៅមន្ទីរពេទ្យអន្តរជាតិបានដែរឬទេ?",
   "Only within the BHYT list and prices. FV Hospital has accepted BHYT registration since July 2025, but you still pay the co-payment and the gap between the hospital's own prices and BHYT prices.": "តែនៅក្នុងបញ្ជី និងតម្លៃ BHYT (ធានារ៉ាប់រងសុខភាពជាតិ) ប៉ុណ្ណោះ។ មន្ទីរពេទ្យ FV បានទទួលការចុះឈ្មោះ BHYT ចាប់ពីកក្កដា 2025 ប៉ុន្តែអ្នកនៅតែត្រូវបង់ថ្លៃរួមចំណែក និងភាពខុសគ្នារវាងតម្លៃផ្ទាល់របស់មន្ទីរពេទ្យ និងតម្លៃ BHYT។",
   "Is social insurance deducted before or after income tax?": "តើការធានារ៉ាប់រងសង្គមត្រូវកាត់មុន ឬក្រោយពន្ធលើប្រាក់ចំណូលដែរឬទេ?",
-  "Before. Compulsory social and health insurance contributions are deducted from your income before tax is worked out, under Decree 253/2026/ND-CP.": "មុន។ ការបង់ធានារ៉ាប់រងសង្គម និងសុខភាពតាមកាតព្វកិច្ច ត្រូវកាត់ពីប្រាក់ចំណូលរបស់អ្នកមុនពេលគណនាពន្ធ ស្របតាមក្រឹត្យ 253/2026/ND-CP។"
+  "Before. Compulsory social and health insurance contributions are deducted from your income before tax is worked out, under Decree 253/2026/ND-CP.": "មុន។ ការបង់ធានារ៉ាប់រងសង្គម និងសុខភាពតាមកាតព្វកិច្ច ត្រូវកាត់ពីប្រាក់ចំណូលរបស់អ្នកមុនពេលគណនាពន្ធ ស្របតាមក្រឹត្យ 253/2026/ND-CP។",
+  "A teacher holds a book beside a hospital, school and savings jar sheltered by a large green umbrella.": "គ្រូបង្រៀនកាន់សៀវភៅនៅក្បែរមន្ទីរពេទ្យ សាលា និងថូសន្សំប្រាក់ ដែលមានឆ័ត្រពណ៌បៃតងធំការពារ។",
+  "Social and health insurance for foreign teachers in Vietnam.": "ការធានារ៉ាប់រងសង្គម និងសុខភាពសម្រាប់គ្រូបង្រៀនជនបរទេសនៅវៀតណាម។",
+  "A teacher stands with a suitcase as coins flow from a savings jar toward an open hand.": "គ្រូបង្រៀនឈរជាមួយករណ៍ដាក់ដំណើរ ខណៈកាក់ហូរពីថូសន្សំប្រាក់ទៅកាន់ដៃបើក។",
+  "Claiming a social insurance lump sum when leaving Vietnam.": "ការទាមទារប្រាក់ធានារ៉ាប់រងសង្គមចំនួនដុំតែមួយ នៅពេលចាកចេញពីវៀតណាម។"
  }
 }

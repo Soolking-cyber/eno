@@ -1,5 +1,5 @@
 {
- "source": "55df79e7ff368c4e",
+ "source": "ebd0906063ae33a1",
  "strings": {
   "Tet holiday for teachers in Vietnam: the 2026-27 year": "ថ្ងៃឈប់សម្រាក Tet សម្រាប់គ្រូបង្រៀននៅវៀតណាម៖ ឆ្នាំ 2026-27",
   "Tet 2027 dates and who gets paid for it, every public holiday to November 2027, the school calendar, hiring seasons and when Saigon floods.": "កាលបរិច្ឆេទ Tet 2027 និងអ្នកដែលទទួលបានប្រាក់ខែសម្រាប់ថ្ងៃនោះ ថ្ងៃឈប់សម្រាករដ្ឋគ្រប់ថ្ងៃដល់ខែវិច្ឆិកា 2027 ប្រតិទិនសាលា រដូវជ្រើសរើសបុគ្គលិក និងពេលដែលសៃហ្គនជន់លិច។",
@@ -154,6 +154,12 @@
   "When will Ho Chi Minh City announce the student Tet break for 2027?": "តើទីក្រុងហូជីមិញនឹងប្រកាសថ្ងៃឈប់សម្រាករបស់សិស្ស Tet សម្រាប់ឆ្នាំ 2027 នៅពេលណា?",
   "The Department of Education sets it each year and had not announced the 2027 break as of 10 October 2026. In 2026 it fixed 11 days for public-school pupils, longer than the 9 days civil servants had.": "នាយកដ្ឋានអប់រំកំណត់វារៀងរាល់ឆ្នាំ ហើយនៅមិនទាន់ប្រកាសថ្ងៃឈប់សម្រាកឆ្នាំ 2027 ទេ គិតត្រឹមថ្ងៃទី 10 តុលា 2026។ ក្នុងឆ្នាំ 2026 វាបានកំណត់ 11 ថ្ងៃសម្រាប់សិស្សសាលារដ្ឋ ដែលវែងជាង 9 ថ្ងៃដែលមន្ត្រីរាជការមាន។",
   "Can I take my annual leave whenever I like?": "តើខ្ញុំអាចឈប់សម្រាកប្រចាំឆ្នាំនៅពេលណាក៏បានទេ?",
-  "Not entirely. The employer sets the annual-leave schedule after consulting staff and announces it in advance, and many schools want leave taken in holiday periods. You can split leave, and unused days must be paid out when your job ends.": "មិនទាំងស្រុងទេ។ និយោជកកំណត់កាលវិភាគឈប់សម្រាកប្រចាំឆ្នាំ បន្ទាប់ពីពិគ្រោះជាមួយបុគ្គលិក ហើយប្រកាសជាមុន ហើយសាលាជាច្រើនចង់ឱ្យឈប់សម្រាកក្នុងរយៈពេលថ្ងៃឈប់សម្រាក។ អ្នកអាចបំបែកការឈប់សម្រាកបាន ហើយថ្ងៃដែលមិនបានប្រើត្រូវតែបើកប្រាក់ នៅពេលការងាររបស់អ្នកបញ្ចប់។"
+  "Not entirely. The employer sets the annual-leave schedule after consulting staff and announces it in advance, and many schools want leave taken in holiday periods. You can split leave, and unused days must be paid out when your job ends.": "មិនទាំងស្រុងទេ។ និយោជកកំណត់កាលវិភាគឈប់សម្រាកប្រចាំឆ្នាំ បន្ទាប់ពីពិគ្រោះជាមួយបុគ្គលិក ហើយប្រកាសជាមុន ហើយសាលាជាច្រើនចង់ឱ្យឈប់សម្រាកក្នុងរយៈពេលថ្ងៃឈប់សម្រាក។ អ្នកអាចបំបែកការឈប់សម្រាកបាន ហើយថ្ងៃដែលមិនបានប្រើត្រូវតែបើកប្រាក់ នៅពេលការងាររបស់អ្នកបញ្ចប់។",
+  "A teacher stands beside a school courtyard framed by yellow Tet blossoms, red envelopes and rain clouds.": "គ្រូបង្រៀនឈរនៅក្បែរទីធ្លាសាលា ដែលមានផ្កា Tet ពណ៌លឿង ស្រោមសំបុត្រក្រហម និងពពកភ្លៀងព័ទ្ធជុំវិញ។",
+  "The teaching year, Tet holidays and seasonal planning in Vietnam.": "ឆ្នាំបង្រៀន ថ្ងៃឈប់សម្រាក Tet និងការរៀបចំតាមរដូវនៅវៀតណាម។",
+  "Closed school gates sit above contrasting stacks of coins, with a clock beside the smaller stack.": "ទ្វារសាលាបិទ តម្កល់នៅខាងលើគំនរកាក់ដែលខុសគ្នា ដោយមាននាឡិកានៅក្បែរគំនរតូច។",
+  "Tet income for salaried and hourly teachers.": "ចំណូល Tet សម្រាប់គ្រូបង្រៀនដែលទទួលប្រាក់ខែ និងគិតតាមម៉ោង។",
+  "A teacher wearing a rain poncho pauses on a scooter beside a flooded street beneath gray rain clouds.": "គ្រូបង្រៀនពាក់អាវភ្លៀង ឈប់នៅលើម៉ូតូនៅក្បែរផ្លូវលិចទឹក ក្រោមពពកភ្លៀងពណ៌ប្រផេះ។",
+  "Rain and flooding can complicate a teaching commute in Saigon.": "ភ្លៀង និងទឹកលិច អាចធ្វើឱ្យការធ្វើដំណើរទៅបង្រៀននៅសៃហ្គនកាន់តែពិបាក។"
  }
 }

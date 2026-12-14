@@ -1,0 +1,504 @@
+{
+  "slug": "ha-giang-loop-tour",
+  "title": "Ha Giang Loop tour: route, prices and licence rules (2026)",
+  "description": "Ha Giang Loop route by day, easy rider or riding yourself, tour prices from operators, the licence that is valid for foreigners, and road risks by month.",
+  "h1": "Ha Giang Loop tour: route, days, prices, licence and the risks month by month",
+  "eyebrow": "Travel in Vietnam",
+  "intro": "The Ha Giang Loop is a mountain road circuit of roughly 350 km from Ha Giang City through Dong Van and Meo Vac, according to Viet Nam News (April 2026), usually ridden in 3 to 4 days. Most foreigners ride pillion behind a local easy rider. Riding yourself is only legal with the right licence. Since April 2026 the province has applied stricter rules to tour operators.",
+  "keyPoints": [
+    "The loop is about **350 km** and 4 days is the standard pace, according to [vietnamtourism.com](https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide) (October 2026). On 3 days you ride for 7 hours or more on some days.",
+    "An easy rider tour from Ha Giang City started at US$157.20 for 3 days on [Ha Giang Loop Easy Rider's own site](https://hagiangloopeasyrider.com/), as read on 13 December 2026.",
+    "To ride the loop yourself you need a **1968-Convention international driving permit** with your home motorbike licence. Riding without a valid licence carries a fine of {{vnd:2000000-4000000}} on a bike of up to 125 cc, according to [MoMo's summary of Decree 168/2024](https://www.momo.vn/phat-nguoi/blog/loi-khong-giay-phep-lai-xe-muc-phat-va-cach-momo-giup-ban-giai-quyet-77) (June 2026).",
+    "Since April 2026, companies without a travel-agency licence may not sell loop tours. Every tour must run under a written contract that names the drivers and the route ([Tuoi Tre News](https://news.tuoitre.vn/vietnam-tightens-safety-rules-on-ha-giang-loop-motorbike-tours-103260415184453028.htm)).",
+    "June to August brings the highest risk of landslides and flash floods. October and November are drier, and buckwheat flowers from late October ([vietnamtourism.com](https://www.vietnamtourism.com/en/best-time-to-visit-ha-giang-weather-and-flower-seasons-month-by-month))."
+  ],
+  "sections": [
+    {
+      "id": "route-and-days",
+      "title": "What is the Ha Giang Loop route, and how many days does it take?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The Ha Giang Loop starts and ends in Ha Giang City. It runs north to Yen Minh and Dong Van, crosses the Ma Pi Leng Pass to Meo Vac, then returns south. According to [vietnamtourism.com](https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide), updated October 2026, 4 days is the standard. On 3 days some riding days last 7 hours or more."
+        },
+        {
+          "type": "p",
+          "text": "No single company runs the loop. It is a route on public roads, mainly National Highway 4C. [Tuoi Tre News](https://news.tuoitre.vn/vietnam-tightens-safety-rules-on-ha-giang-loop-motorbike-tours-103260415184453028.htm) describes this road as running from the former Ha Giang City to Dong Van and Meo Vac. Ha Giang province was merged into Tuyen Quang province, and the new provincial government began work on 1 July 2025, according to [SGGP](https://www.sggp.org.vn/chinh-thuc-sap-nhap-tinh-tuyen-quang-va-tinh-ha-giang-thanh-tinh-tuyen-quang-post801011.html). That is why official notices about the loop now come from Tuyen Quang. Most riders and operators still use the old place names."
+        },
+        {
+          "type": "table",
+          "caption": "The classic 4-day loop, anticlockwise, according to vietnamtourism.com (updated October 2026)",
+          "headers": [
+            "Day",
+            "Leg",
+            "Distance",
+            "Riding time",
+            "Main stops"
+          ],
+          "rows": [
+            [
+              "1",
+              "Ha Giang City to Yen Minh",
+              "about 100 km",
+              "4–5 h",
+              "Bac Sum Pass, Quan Ba Twin Mountains, Tam Son"
+            ],
+            [
+              "2",
+              "Yen Minh to Dong Van",
+              "about 50 km",
+              "3–4 h",
+              "Sung La valley, the H'Mong King's Palace at Sa Phin, Lung Cu flag tower (optional)"
+            ],
+            [
+              "3",
+              "Dong Van to Du Gia via Ma Pi Leng",
+              "about 90 km",
+              "5–6 h",
+              "Ma Pi Leng Pass, Nho Que river boat (optional), Meo Vac"
+            ],
+            [
+              "4",
+              "Du Gia to Ha Giang City",
+              "about 70 km",
+              "3–4 h",
+              "Du Gia waterfall"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ha Giang City is a 6–7 hour sleeper bus ride from Hanoi, according to the same page. That page advises getting back to Ha Giang City by 4 pm on the last day if you want the night bus to Hanoi. Some operators also sell longer routes. [Ha Giang Loop Easy Rider](https://hagiangloopeasyrider.com/) lists a 4-day tour that goes on to Cao Bang via Bao Lac, and [Easy Riders Vietnam](https://www.easyridersvietnam.com/motorbike-tours/ha-giang-easy-riders/) lists 5-day tours to Cao Bang or Sapa."
+        }
+      ]
+    },
+    {
+      "id": "easy-rider-or-ride-yourself",
+      "title": "Easy rider or ride yourself: which should you choose?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Choose an easy rider unless you hold a valid licence for Vietnam and are used to riding manual or semi-automatic bikes on steep mountain roads. With an easy rider, a local driver rides the bike and you sit behind as a passenger. Riding yourself costs less, but you carry the legal risk and the insurance risk yourself."
+        },
+        {
+          "type": "table",
+          "caption": "The three ways to do the loop, as operators describe them (read 13 December 2026)",
+          "headers": [
+            "Option",
+            "Who rides",
+            "Licence you need",
+            "Best for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "Easy rider tour",
+              "A local driver; you ride pillion",
+              "None as a passenger; the driver must be legal",
+              "First-timers, people without a valid licence, anyone who wants to watch the view",
+              "Costs most; you depend on the operator choosing a careful driver"
+            ],
+            [
+              "Guided self-ride",
+              "You ride, with a lead guide and a mechanic",
+              "1968 IDP with motorbike class plus your home licence",
+              "Experienced riders who want support and a group",
+              "No cover if your licence is not valid in Vietnam"
+            ],
+            [
+              "Independent self-ride",
+              "You ride with a rented bike",
+              "Same as above, plus a border-area permit",
+              "Riders who know manual bikes and mountain roads",
+              "No support if the bike breaks down; you arrange your own permit"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Easy rider tours are private on [Easy Riders Vietnam](https://www.easyridersvietnam.com/motorbike-tours/ha-giang-easy-riders/), and that company lets you ride yourself only with a valid international driving permit. On its booking form, [Ha Giang Loop Easy Rider](https://hagiangloopeasyrider.com/) offers three styles: easy rider, self-riding on a Honda XR150 or a semi-automatic with a lead marshal and mechanic, and pillion with a friend. If you already rent bikes in a city, our guide to [renting a motorbike in Vietnam](/guides/renting-a-motorbike-in-vietnam) covers deposits and papers. You can also read about [renting in Hanoi](/guides/rent-car-motorbike-hanoi)."
+        }
+      ]
+    },
+    {
+      "id": "prices",
+      "title": "How much does a Ha Giang Loop tour cost?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "An easy rider tour costs roughly US$150 to US$275 per person for 3 to 4 days. The price depends on the operator and on whether the bus from Hanoi is included. The figures below come from the operators' own pages, read on 13 December 2026. Prices are \"from\" amounts and change by season and group size, so confirm with the operator in writing."
+        },
+        {
+          "type": "table",
+          "caption": "Easy rider tour prices on operators' own sites, per person, as read on 13 December 2026",
+          "headers": [
+            "Operator",
+            "Tour",
+            "Listed price",
+            "Starts from"
+          ],
+          "rows": [
+            [
+              "[Ha Giang Loop Easy Rider](https://hagiangloopeasyrider.com/)",
+              "2 days, 1 night",
+              "from US$117.50",
+              "Ha Giang City"
+            ],
+            [
+              "[Ha Giang Loop Easy Rider](https://hagiangloopeasyrider.com/)",
+              "3 days, 2 nights",
+              "from US$157.20",
+              "Ha Giang City"
+            ],
+            [
+              "[Ha Giang Loop Easy Rider](https://hagiangloopeasyrider.com/)",
+              "4 days, 3 nights",
+              "from US$197.70",
+              "Ha Giang City"
+            ],
+            [
+              "[Local Vietnam](https://localvietnam.com/tour/ha-giang-loop-group-tour-by-motorbike-easy-rider/)",
+              "3-day group tour with Hanoi transfers",
+              "from US$230",
+              "Hanoi"
+            ],
+            [
+              "[Local Vietnam](https://localvietnam.com/tour/ha-giang-loop-group-tour-by-motorbike-easy-rider/)",
+              "Same tour plus 1 extra day",
+              "US$275",
+              "Hanoi"
+            ],
+            [
+              "[Easy Riders Vietnam](https://www.easyridersvietnam.com/motorbike-tours/ha-giang-easy-riders/)",
+              "3, 4 or 5 days, private",
+              "no price shown on the page",
+              "Ha Giang City"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Local Vietnam's price includes the driver and bike, fuel, a helmet and protective gear, and meals on the loop. It does not include drinks or travel insurance. Ha Giang Loop Easy Rider calls its tours \"all-inclusive\" but does not list what is included, so ask for that list before you pay."
+        },
+        {
+          "type": "h3",
+          "text": "What does riding the loop yourself cost?"
+        },
+        {
+          "type": "p",
+          "text": "Riding yourself costs mainly the bike rental, beds and fuel. Typical prices on the loop are in the table below. They come from [vietnamtourism.com](https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide), as of October 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Costs on the loop, according to vietnamtourism.com (updated October 2026)",
+          "headers": [
+            "Item",
+            "Typical price"
+          ],
+          "rows": [
+            [
+              "Motorbike rental, per day",
+              "{{vnd:250000-400000}}"
+            ],
+            [
+              "Easy rider, all-in, per person per day",
+              "{{vnd:2000000-3200000}}"
+            ],
+            [
+              "Group tour, 3 days, per person",
+              "{{vnd:3500000-4800000}}"
+            ],
+            [
+              "Homestay, per night",
+              "{{vnd:300000-500000}}"
+            ],
+            [
+              "Hotel, per night",
+              "{{vnd:600000-1200000}}"
+            ],
+            [
+              "H'Mong King's Palace entry",
+              "{{vnd:40000}}"
+            ],
+            [
+              "Nho Que river boat (optional)",
+              "{{vnd:250000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bring cash, because homestays and checkpoints in the villages may not take cards. Also check your phone data before you leave Ha Giang City. Our [eSIM and SIM guide](/esim-vietnam-guide) explains the options."
+        }
+      ]
+    },
+    {
+      "id": "licence",
+      "title": "Which licence lets a foreigner ride the Ha Giang Loop today?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "To ride a motorbike yourself on the loop, you need a 1968-Convention international driving permit (IDP) that covers motorbikes, carried with your home licence. A Vietnamese licence also works. An IDP is a translation of your home licence. It is issued by your home country's motoring body, and Vietnam accepts it only if that country is a party to the 1968 Vienna Convention. A 1949 permit, such as the one issued in the US, does not count. A car-only licence does not cover a motorbike either. Our [international driving permit guide](/guides/international-driving-permit-vietnam) explains which countries qualify and how to convert a licence."
+        },
+        {
+          "type": "h3",
+          "text": "What happens if you ride without a valid licence?"
+        },
+        {
+          "type": "p",
+          "text": "Riding without a valid licence can get you fined and get the bike held. The fine is {{vnd:2000000-4000000}} for a motorbike of up to 125 cc and {{vnd:6000000-8000000}} above 125 cc, under Decree 168/2024/ND-CP, Article 18, according to [MoMo](https://www.momo.vn/phat-nguoi/blog/loi-khong-giay-phep-lai-xe-muc-phat-va-cach-momo-giup-ban-giai-quyet-77) (June 2026). The same page says the bike may be held for 7 days to 2 months. Most travel insurance policies refuse claims from riders who had no valid licence where the accident happened, according to [vietnamtourism.com](https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide). Ask your insurer for its answer in writing."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "The real cost is the hospital bill",
+          "text": "The fine is the smaller risk. If you crash without a valid licence, your insurer can refuse to pay for treatment or for the transfer to Hanoi. If you have no 1968 IDP covering motorbikes, book an easy rider."
+        },
+        {
+          "type": "h3",
+          "text": "Do you need a border permit for the Ha Giang Loop?"
+        },
+        {
+          "type": "p",
+          "text": "You may need one. Parts of the loop in Quan Ba, Yen Minh, Dong Van and Meo Vac are border areas, and foreigners need permission to enter them. The permit is separate from your licence. According to [Time Out](https://www.timeout.com/asia/news/ha-giang-loop-permits-what-travellers-need-to-know-before-riding-vietnams-famous-mountain-route-061426) (June 2026), the fee is commonly reported at {{vnd:200000-250000}}. Most travellers get the permit through their tour company, hostel or homestay. Time Out also found no official notice for the \"from 1 June 2026\" rule that some operators quote. Ask your operator in writing whether the permit is included. If you ride on your own, ask the police in Ha Giang City."
+        }
+      ]
+    },
+    {
+      "id": "weather-by-month",
+      "title": "When is the best time to ride the loop, and what are the risks each month?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "March–April and October–November have the driest roads and the clearest views. June to August brings the highest risk of landslides and flash floods. The figures below come from [vietnamtourism.com](https://www.vietnamtourism.com/en/best-time-to-visit-ha-giang-weather-and-flower-seasons-month-by-month), updated 3 October 2026. The page warns that flower seasons can move by two to three weeks from year to year."
+        },
+        {
+          "type": "table",
+          "caption": "Ha Giang weather and road risk by month, according to vietnamtourism.com (updated 3 October 2026)",
+          "headers": [
+            "Months",
+            "Temperature (city / high passes)",
+            "Rain",
+            "Road and weather risk"
+          ],
+          "rows": [
+            [
+              "December–February",
+              "10–20°C / 3–14°C",
+              "Low, dry",
+              "Frost at dawn, fog on the ridges, cold wind on Ma Pi Leng; crowds and closures around Tết"
+            ],
+            [
+              "March–April",
+              "15–28°C / 8–22°C",
+              "30–90 mm",
+              "Low; clearest skies of the year, some rain in April"
+            ],
+            [
+              "May",
+              "22–31°C / 16–24°C",
+              "120–180 mm",
+              "Rains start, mostly in the afternoon; slippery roads; flooded rice terraces"
+            ],
+            [
+              "June–August",
+              "24–34°C / 18–27°C",
+              "200–350 mm, heaviest in July",
+              "Highest risk of landslides and flash floods; frequent road closures"
+            ],
+            [
+              "September–October",
+              "18–30°C / 12–24°C",
+              "60–220 mm, drying by October",
+              "Golden rice mid-September to mid-October; October is the busiest month"
+            ],
+            [
+              "November",
+              "14–23°C / 8–16°C",
+              "20–40 mm",
+              "Low; buckwheat flowers, quieter than October"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Landslide damage can last after the rain stops. According to [Báo Văn Hóa](https://baovanhoa.vn/doi-song/khac-phuc-sat-lo-tren-ql4c-noi-khu-du-lich-sau-phan-anh-van-hoa-257840.html) (21 August 2026), prolonged heavy rain in late July 2026 brought down soil and rock at several points on National Highway 4C into the Dong Van plateau. Crews were still repairing the road in mid-August. Fog on Ma Pi Leng can cut visibility to under 10 m, according to [vietnamtourism.com](https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide)."
+        },
+        {
+          "type": "p",
+          "text": "Vietnam's public holidays fill the buses and homestays. Check the [2027 holiday dates](/guides/vietnam-public-holidays-2027) before you book."
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "How safe is the Ha Giang Loop after the April 2026 rules?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The loop is a demanding ride, and the province tightened the rules for tour operators in April 2026 after a fatal accident. In early April 2026, a 19-year-old British tourist died while using an easy rider service, according to [Tuoi Tre News](https://news.tuoitre.vn/vietnam-tightens-safety-rules-on-ha-giang-loop-motorbike-tours-103260415184453028.htm). On 8 April, two foreign riders lost control on a steep curve near Bac Sum Pass and narrowly missed a truck."
+        },
+        {
+          "type": "p",
+          "text": "The Tuyen Quang Department of Culture, Sports and Tourism then issued a directive to travel agencies, transport operators and motorbike rental businesses, according to [Viet Nam News](https://vietnamnews.vn/society/1779460/ha-giang-loop-motorbike-tours-face-tightened-management-following-british-teenager-s-deadly-accident.html) (14 April 2026). Firms without a travel-agency licence may not sell or organise tours. Services must run under formal agreements that name the drivers, routes and stops, and who is responsible if something goes wrong. Bikes must be maintained and come with helmets and safety gear. Tourists must be briefed on safety before departure."
+        },
+        {
+          "type": "p",
+          "text": "The main hazards are loose gravel on switchbacks, fog, rockslides from May to September, livestock and children on the road, and riders overtaking on blind corners, according to [vietnamtourism.com](https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide). The same page says serious injuries go to the hospital in Ha Giang City and then by ambulance to Hanoi, a trip of 5–6 hours."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Ask for the travel-agency licence",
+              "text": "Since April 2026, only a licensed travel agency may sell a loop tour. If a hostel sells you a tour, ask which licensed operator runs it."
+            },
+            {
+              "title": "Get a written contract",
+              "text": "The contract should name your driver, the bike, the route, the overnight stops and who handles an accident."
+            },
+            {
+              "title": "Check the gear",
+              "text": "Ask whether a full-face or off-road helmet and protective gear are included, and check them before you leave Ha Giang City."
+            },
+            {
+              "title": "Confirm the border permit",
+              "text": "Ask in writing whether the operator arranges the permit and whether its cost is in the price."
+            },
+            {
+              "title": "Tell your driver to slow down",
+              "text": "If your easy rider overtakes on blind corners or rides fast in fog, ask them to slow down. Report it to the operator the same day."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Getting a licence that is valid in Vietnam, or converting your home licence: see our [international driving permit guide](/guides/international-driving-permit-vietnam).",
+            "Sapa, Cao Bang and Ban Gioc as separate trips: this guide covers them only as add-ons sold with the loop.",
+            "The exact border-permit rule since June 2026: no official notice was found, so ask your operator or the police in Ha Giang City.",
+            "Whether your travel insurance covers motorbike riding: only your insurer can answer that, so get its answer in writing."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How many days do you need for the Ha Giang Loop?",
+      "a": "The Ha Giang Loop usually takes 4 days. According to vietnamtourism.com, updated October 2026, 4 days is the standard, and a 3-day trip means some riding days of 7 hours or more. Operators also sell 2-day tours. They also sell 5-day trips that add Du Gia waterfall, or routes that go on to Cao Bang or Sapa. Allow one more travel day each way for the 6–7 hour bus between Hanoi and Ha Giang City."
+    },
+    {
+      "q": "How much is a Ha Giang Loop tour with an easy rider?",
+      "a": "An easy rider tour of the Ha Giang Loop started at US$157.20 per person for 3 days, as read on 13 December 2026. That is the price on the operator Ha Giang Loop Easy Rider's own website. The same operator listed 4 days from US$197.70. Local Vietnam listed a 3-day group tour with transfers from Hanoi from US$230. Prices change with season and group size, so confirm what is included before you pay."
+    },
+    {
+      "q": "Can I ride the Ha Giang Loop without an international driving permit?",
+      "a": "A foreigner riding the Ha Giang Loop needs a 1968-Convention international driving permit covering motorbikes plus a home motorbike licence, or a Vietnamese licence. Without one, Decree 168/2024 sets a fine and allows the bike to be held. Many travel insurers refuse claims from unlicensed riders. Riding pillion behind a licensed easy rider is the legal option for someone without a valid licence."
+    },
+    {
+      "q": "I'm a teacher in Saigon with a US licence and a 1949 permit. Can I ride the Ha Giang Loop myself?",
+      "a": "A US licence with a 1949 permit does not let you ride the Ha Giang Loop legally. Vietnam accepts international driving permits only from parties to the 1968 Vienna Convention, and the United States is not one. Someone who lives and works in Vietnam can apply to convert a valid home licence into a Vietnamese one. Until then, book an easy rider tour and ride as a passenger."
+    },
+    {
+      "q": "What is the best month to do the Ha Giang Loop?",
+      "a": "The best months for the Ha Giang Loop are March, April, October and November, when rain is lowest and skies are clearest. According to vietnamtourism.com, updated October 2026, buckwheat flowers from late October into November, and golden rice appears from mid-September to mid-October. October is the busiest and most expensive month. December to February is dry but cold on the high passes."
+    },
+    {
+      "q": "Is the Ha Giang Loop dangerous in the rainy season?",
+      "a": "The Ha Giang Loop is at its most dangerous from June to August, when vietnamtourism.com reports the highest risk of landslides and flash floods and frequent road closures. In late July 2026, prolonged heavy rain caused landslides at several points on National Highway 4C, according to Báo Văn Hóa. Repairs were still going on in mid-August. In the rainy season, ride with an easy rider and ask about road closures each morning."
+    },
+    {
+      "q": "My friends and I want to book a Ha Giang Loop tour at a Hanoi hostel. What should we check after the 2026 rules?",
+      "a": "Since April 2026, only licensed travel agencies may sell Ha Giang Loop tours. A Tuyen Quang directive requires a written agreement naming the drivers, route, stops and who handles an accident. Ask the hostel which licensed operator runs the tour. Ask for that contract, check that helmets and protective gear are included, and get written confirmation that the border-area permit is arranged."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Vietnam tightens safety rules on Ha Giang Loop motorbike tours",
+      "publisher": "Tuoi Tre News",
+      "url": "https://news.tuoitre.vn/vietnam-tightens-safety-rules-on-ha-giang-loop-motorbike-tours-103260415184453028.htm"
+    },
+    {
+      "title": "Hà Giang Loop motorbike tours face tightened management following British teenager's deadly accident",
+      "publisher": "Việt Nam News",
+      "url": "https://vietnamnews.vn/society/1779460/ha-giang-loop-motorbike-tours-face-tightened-management-following-british-teenager-s-deadly-accident.html"
+    },
+    {
+      "title": "Ha Giang Loop Tours",
+      "publisher": "Ha Giang Loop Easy Rider",
+      "url": "https://hagiangloopeasyrider.com/"
+    },
+    {
+      "title": "Ha Giang Loop Group Tour by Motorbike (Easy Rider)",
+      "publisher": "Local Vietnam",
+      "url": "https://localvietnam.com/tour/ha-giang-loop-group-tour-by-motorbike-easy-rider/"
+    },
+    {
+      "title": "Ha Giang Loop Easy Rider Tours",
+      "publisher": "Easy Riders Vietnam",
+      "url": "https://www.easyridersvietnam.com/motorbike-tours/ha-giang-easy-riders/"
+    },
+    {
+      "title": "Ha Giang Loop: the honest 2026 guide",
+      "publisher": "vietnamtourism.com",
+      "url": "https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide"
+    },
+    {
+      "title": "Best time to visit Ha Giang: weather and flower seasons month by month",
+      "publisher": "vietnamtourism.com",
+      "url": "https://www.vietnamtourism.com/en/best-time-to-visit-ha-giang-weather-and-flower-seasons-month-by-month"
+    },
+    {
+      "title": "Ha Giang Loop permits: what travellers need to know before riding Vietnam's famous mountain route",
+      "publisher": "Time Out",
+      "url": "https://www.timeout.com/asia/news/ha-giang-loop-permits-what-travellers-need-to-know-before-riding-vietnams-famous-mountain-route-061426"
+    },
+    {
+      "title": "Lỗi không giấy phép lái xe: mức phạt và cách MoMo giúp bạn giải quyết",
+      "publisher": "MoMo",
+      "url": "https://www.momo.vn/phat-nguoi/blog/loi-khong-giay-phep-lai-xe-muc-phat-va-cach-momo-giup-ban-giai-quyet-77"
+    },
+    {
+      "title": "Khắc phục sạt lở trên QL4C nối khu du lịch sau phản ánh của Văn Hóa",
+      "publisher": "Báo Văn Hóa",
+      "url": "https://baovanhoa.vn/doi-song/khac-phuc-sat-lo-tren-ql4c-noi-khu-du-lich-sau-phan-anh-van-hoa-257840.html"
+    },
+    {
+      "title": "Chính thức sáp nhập tỉnh Tuyên Quang và tỉnh Hà Giang thành tỉnh Tuyên Quang",
+      "publisher": "SGGP",
+      "url": "https://www.sggp.org.vn/chinh-thuc-sap-nhap-tinh-tuyen-quang-va-tinh-ha-giang-thanh-tinh-tuyen-quang-post801011.html"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "healthcare-and-health-insurance-in-ho-chi-minh-city",
+    "the-teaching-year-in-vietnam"
+  ],
+  "lastChecked": "2026-12-13",
+  "images": {
+    "hero": {
+      "id": "1c416aa62a9cb8f0783d05c5b9b29aa65f12933684dd5f183e409234ebe27631",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two helmeted people share a motorcycle on a winding road amid layered limestone mountains and green terraces.",
+      "caption": "A conceptual view of the Ha Giang Loop mountain journey."
+    },
+    "figures": [
+      {
+        "id": "cb2a4da6006a7594a3b310b0576124fee5c475df2a2cc2fa59fcbe295e69f075",
+        "w": 1448,
+        "h": 1086,
+        "after": "easy-rider-or-ride-yourself",
+        "alt": "Two motorcycles appear side by side against mountains, one carrying a driver and passenger and the other a solo rider.",
+        "caption": "Choosing between riding pillion with a local easy rider and riding yourself."
+      }
+    ]
+  }
+}

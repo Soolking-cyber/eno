@@ -1,0 +1,374 @@
+{
+  "slug": "buy-used-motorbike-vietnam",
+  "title": "Buying a used motorbike in Vietnam: prices and papers",
+  "description": "Asking prices for used motorbikes by budget on 13 December 2026, the checks before you pay, and the name transfer (sang tên xe máy) under the 2026 rules.",
+  "h1": "Buying a used motorbike in Vietnam from a private seller: prices, checks and the name transfer",
+  "eyebrow": "Used motorbikes",
+  "intro": "To buy a used motorbike privately in Vietnam, check that the registration card, the frame and engine numbers and the plate all match before you pay. Then transfer the bike into your name (sang tên) at the police, under rules updated on 8 June 2026. Under Circular 79/2024/TT-BCA of the Ministry of Public Security, the seller keeps the old card and plate and has 30 days to start the transfer. If the owner on the card cannot be found, the transfer takes at least 30 days longer.",
+  "keyPoints": [
+    "On Chợ Tốt on 13 December 2026, a Ho Chi Minh City asking price of under {{vnd:5000000}} bought a bike from 2003 to 2012. Asking prices of {{vnd:10000000}} to {{vnd:20000000}} bought Honda, Yamaha and SYM bikes from 2013 to 2022. These are asking prices, not sale prices.",
+    "Before you pay, the name on the registration card must match the seller's ID, or the seller must have the papers linking them to that owner. The frame number, engine number and plate on the card must match the bike.",
+    "Under [Circular 79/2024/TT-BCA](https://caselaw.vn/van-ban-phap-luat/411972-thong-tu-so-79-2024-tt-bca-ngay-15-11-2024-cua-bo-truong-bo-cong-an-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung), the seller keeps the card and plate. The seller has 30 days from the date of the sale papers to apply to cancel the registration.",
+    "Since 8 June 2026 (Circular 37/2026/TT-BCA), an electronic transfer record on the public service portal can replace the paper transfer document. This applies only when the owner's marital status is already in the national population database, [according to the Hà Tĩnh provincial portal](https://hatinh.gov.vn/vi/bai-viet/vneid-vnetraffic-chuan-bi-bo-sung-thong-tin-quan-trong-tu-thang-sau).",
+    "If you cannot find the owner on the card, the registration office gives you a slip that lets you use the bike for 30 days. During that time it contacts the owner and checks the stolen-vehicle records. If nobody disputes the claim, it issues the revocation certificate you need for the transfer."
+  ],
+  "sections": [
+    {
+      "id": "used-motorbike-prices-by-budget",
+      "title": "How much does a used motorbike cost in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A working used motorbike from a private seller is usually advertised at between {{vnd:5000000}} and {{vnd:20000000}}. Bikes under {{vnd:5000000}} exist, but most are 12 to 20 years old. The prices below are asking prices read on 13 December 2026 on the first page of [Chợ Tốt Xe's Ho Chi Minh City section](https://xe.chotot.com/mua-ban-xe-may-tp-ho-chi-minh), the [Chợ Tốt Xe Hanoi section](https://xe.chotot.com/mua-ban-xe-may-ha-noi) and [eno.vn's Vehicles category](/c/vehicles). Sellers often accept less, and none of these bikes was inspected."
+        },
+        {
+          "type": "table",
+          "caption": "Asking prices for used motorbikes by budget, from listings read on 13 December 2026 (Chợ Tốt Xe and eno.vn)",
+          "headers": [
+            "Budget",
+            "Examples seen (year, area)",
+            "Asking price",
+            "What to expect"
+          ],
+          "rows": [
+            [
+              "Under {{vnd:5000000}}",
+              "Honda Dream 2003 (Hóc Môn); Honda Air Blade 2012 (Nam Từ Liêm, Hanoi); Honda Cub 50cc 2017 (Đống Đa, Hanoi)",
+              "{{vnd:3200000}}; {{vnd:3700000}}; {{vnd:4500000}}",
+              "Old bikes. Budget for repairs, and check the papers with extra care."
+            ],
+            [
+              "{{vnd:5000000}} to {{vnd:10000000}}",
+              "Honda Lead 2010 (Đống Đa); Honda Vision 2015 (Nam Từ Liêm); Honda Air Blade 2010 (Tân Phú); SYM Galaxy 50 2019 (Gò Vấp)",
+              "{{vnd:5500000}}; {{vnd:7500000}}; {{vnd:9000000}}; {{vnd:9500000}}",
+              "Common commuter scooters, mostly 10 or more years old, plus some newer 50cc bikes."
+            ],
+            [
+              "{{vnd:10000000}} to {{vnd:20000000}}",
+              "Yamaha Cuxi 2013 (Tân Bình); Honda Wave Alpha 2020 (Cầu Giấy); Honda Winner 2019 (Hanoi, on eno.vn); Honda RSX FI 2022 (Gò Vấp); Yamaha Janus 2022 (Bình Thạnh)",
+              "{{vnd:10000000}}; {{vnd:10500000}}; {{vnd:12500000}}; {{vnd:16000000}}; {{vnd:19500000}}",
+              "Newer manual and semi-automatic bikes from 2019 to 2022, and small scooters."
+            ],
+            [
+              "Above {{vnd:20000000}}",
+              "Honda Air Blade 125 2019 (Ba Đình); Honda Lead 125 2019 (Bình Thạnh); Honda SH 125i 2018 (Nam Từ Liêm)",
+              "{{vnd:23000000}}; {{vnd:25500000}}; {{vnd:48600000}}",
+              "Larger scooters from 2018 onwards."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Among the 25 Ho Chi Minh City listings on the first page of Chợ Tốt Xe on 13 December 2026, 12 asked between {{vnd:9000000}} and {{vnd:20000000}}. A listing far below similar bikes, such as a 2021 Honda Wave in Cầu Giấy at {{vnd:5200000}}, is a reason to check the papers more carefully, not to hurry."
+        },
+        {
+          "type": "p",
+          "text": "Many listings and sellers still use the old district names (Gò Vấp, Bình Thạnh, Cầu Giấy). Since July 2025, official addresses use the new ward names. For one popular commuter model, see [buying a used Honda Wave S](/guides/honda-wave-s-for-sale)."
+        }
+      ]
+    },
+    {
+      "id": "where-to-find-a-used-motorbike",
+      "title": "Where do people buy a used motorbike in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most private sales happen on classifieds sites and in Facebook buy-and-sell groups. Used-bike shops are the other option. On each of them you deal with the seller directly, so the checks in the next section are your protection."
+        },
+        {
+          "type": "table",
+          "caption": "Places to look for a used motorbike, as read on 13 December 2026",
+          "headers": [
+            "Where",
+            "What you find",
+            "Best for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "[Chợ Tốt Xe](https://xe.chotot.com/mua-ban-xe-may-tp-ho-chi-minh)",
+              "City pages of private and dealer listings. Its Ho Chi Minh City page showed 32,075 motorbike listings on 13 December 2026.",
+              "Comparing many asking prices by model and area",
+              "Many listings do not state the mileage. Nobody checks the bike or its papers for you."
+            ],
+            [
+              "Facebook buy-and-sell groups",
+              "Posts from owners, students and small traders in groups by city",
+              "Cheap bikes and quick local deals",
+              "No listing structure. Seller identities are harder to check."
+            ],
+            [
+              "Used-bike shops",
+              "Bikes on display that you can see and test the same day",
+              "Buyers who want to inspect several bikes in one visit",
+              "Prices and paperwork help vary by shop. Ask what the shop does about the name transfer."
+            ],
+            [
+              "eno.vn Vehicles (eno.vn's own category, [/c/vehicles](/c/vehicles))",
+              "Listings from expats and locals. On 13 December 2026 the motorbike listed was a 2019 Honda Winner in Hanoi at {{vnd:12500000}}.",
+              "Buying from another expat in English",
+              "Deals are made directly between buyer and seller. eno.vn does not check the bike or its papers."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you need a bike for only a few months, renting may suit you better than buying. See [motorbike rental in Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city). Before you send a deposit to anyone you found online, read [how to check a seller before paying](/guides/check-seller-before-paying-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "checks-before-paying",
+      "title": "What should I check before paying for a used motorbike?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check three things against each other before you pay: the registration card, the numbers stamped on the bike and the plate. If any one of them does not match, do not pay until the seller can explain why in writing."
+        },
+        {
+          "type": "h3",
+          "text": "Does the name on the registration card match the seller?"
+        },
+        {
+          "type": "p",
+          "text": "The registration card (chứng nhận đăng ký xe, often called cà vẹt) should be in the seller's name, and the name should match the seller's ID card. If the card is in someone else's name, ask for the papers that show how the bike passed from that owner to the seller. Without them, you face the longer procedure described below. Since 8 June 2026, the registration can also be shown electronically in the VNeID or VNeTraffic app, [according to VietNamNet](https://vietnamnet.vn/en/vehicle-registration-records-to-go-digital-on-vneid-vnetraffic-from-june-8-2522468.html)."
+        },
+        {
+          "type": "h3",
+          "text": "Do the frame and engine numbers match the card?"
+        },
+        {
+          "type": "p",
+          "text": "Find the frame number (số khung) and engine number (số máy) on the bike and compare every character with the card. The transfer needs **two rubbings of the engine and frame numbers**, under Article 16 of [Circular 79/2024/TT-BCA](https://caselaw.vn/van-ban-phap-luat/411972-thong-tu-so-79-2024-tt-bca-ngay-15-11-2024-cua-bo-truong-bo-cong-an-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung). If the numbers are filed down, scratched or hard to rub, walk away."
+        },
+        {
+          "type": "h3",
+          "text": "Why does the seller keep the plate?"
+        },
+        {
+          "type": "p",
+          "text": "Article 6 of Circular 79/2024/TT-BCA tells the registered owner to keep the registration card and plate, not hand them to the buyer. Within 30 days of the sale papers, the owner must apply to cancel the registration (thu hồi). So a seller who asks to keep the card and plate is following the rules. Check that the plate on the bike matches the card at the viewing, and agree in writing who files the cancellation, and when."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Ask the seller to show the bike on the stolen-vehicle and registration records if they can. If they cannot, the police check during the transfer will catch a problem, but only after you have paid.",
+            "Test the bike cold. Check that it starts, that the brakes and lights work, and that there is no smoke or oil leak.",
+            "Write a dated sale paper with both names, ID numbers, the plate, the frame and engine numbers, and the price. Both of you sign it."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "A bike with no papers",
+          "text": "A bike without a registration card cannot be transferred into your name through the procedures described here. A low price does not make up for that."
+        }
+      ]
+    },
+    {
+      "id": "sang-ten-xe-may-step-by-step",
+      "title": "Sang tên xe máy: how the name transfer works step by step",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A name transfer (sang tên xe máy) has two stages. The seller cancels the old registration, then the buyer registers the bike in their own name, under Articles 16 and 17 of [Circular 79/2024/TT-BCA](https://caselaw.vn/van-ban-phap-luat/411972-thong-tu-so-79-2024-tt-bca-ngay-15-11-2024-cua-bo-truong-bo-cong-an-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung) of the Ministry of Public Security. Circular 37/2026/TT-BCA amended these rules from 8 June 2026. For a motorbike, the buyer registers at the commune-level police where they live, [according to LuatVietnam](https://luatvietnam.vn/giao-thong/sang-ten-xe-khi-khong-tim-thay-chu-cu-863-95402-article.html)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Sign the transfer document",
+              "text": "Seller and buyer sign the document that transfers ownership (chứng từ chuyển quyền sở hữu). From 8 June 2026, an electronic transfer record on the public service portal has the same legal value as the paper document. This applies only if the owner's marital status is already in the national population database, [according to the Hà Tĩnh provincial portal](https://hatinh.gov.vn/vi/bai-viet/vneid-vnetraffic-chuan-bi-bo-sung-thong-tin-quan-trong-tu-thang-sau)."
+            },
+            {
+              "title": "The seller cancels the old registration",
+              "text": "Within 30 days, the seller declares the cancellation online or at the registration office. The seller files the declaration, two rubbings of the engine and frame numbers and a copy of the transfer document. The seller hands in the card and plate and receives two copies of the revocation certificate. One copy goes to you."
+            },
+            {
+              "title": "Pay the registration tax",
+              "text": "Pay the registration tax (lệ phí trước bạ) on the bike and keep the receipt, because the registration dossier needs it. The amount depends on the bike's taxable value. Ask the registration office or tax office for the current figure."
+            },
+            {
+              "title": "Register the bike in your name",
+              "text": "Fill in the registration declaration, bring the bike for inspection and submit the dossier. The dossier is the transfer document, the registration-tax receipt and the revocation certificate."
+            },
+            {
+              "title": "Collect the new card and plate",
+              "text": "After the office checks the papers and the bike, it issues the new registration and plate. You can receive the result through the public service portal, by post or in person. The registration can also be shown in VNeID and VNeTraffic, [according to VietNamNet](https://vietnamnet.vn/en/vehicle-registration-records-to-go-digital-on-vneid-vnetraffic-from-june-8-2522468.html)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "text": "The registration fee and registration tax change from time to time, and the sources read for this guide do not agree on the current amounts. Ask the police office that will register your bike for its current fees before you go. The police office has the final word on the dossier."
+        }
+      ]
+    },
+    {
+      "id": "previous-owner-cannot-be-found",
+      "title": "Can I transfer a motorbike when the previous owner cannot be found?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes. Article 32 of [Circular 79/2024/TT-BCA](https://caselaw.vn/van-ban-phap-luat/411972-thong-tu-so-79-2024-tt-bca-ngay-15-11-2024-cua-bo-truong-bo-cong-an-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung) lets the person now using a bike that has passed through several owners apply in their own right. This is the case people search for as 'thủ tục sang tên xe máy không cần chủ cũ'. You apply to the registration office that holds the bike's file, and the process includes a 30-day waiting period. The [Vietnam Lawyers' Federation's LSVN](https://lsvn.vn/bo-cong-an-huong-dan-truong-hop-mua-xe-may-cu-theo-giay-viet-tay-khong-co-hop-dong-a171532.html) reported the Ministry of Public Security's guidance on this on 20 April 2026."
+        },
+        {
+          "type": "h3",
+          "text": "What if I have the papers from both the owner and the last seller?"
+        },
+        {
+          "type": "p",
+          "text": "If you hold the transfer papers from the registered owner and from the last person who sold to you, the office handles the cancellation within 2 working days of receiving a complete file. This is Article 32(3)(a)."
+        },
+        {
+          "type": "h3",
+          "text": "What if I only have a handwritten paper, or none?"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Apply where the file is held",
+              "text": "Go to the registration office that holds the bike's file and apply for cancellation (thu hồi) as the person using the bike."
+            },
+            {
+              "title": "Get a 30-day slip",
+              "text": "The office records an administrative violation against the registered owner. It gives you a slip that lets you use the bike for 30 days."
+            },
+            {
+              "title": "The office checks",
+              "text": "The office notifies the registered owner, posts a public notice and checks the stolen-vehicle and registration records."
+            },
+            {
+              "title": "Receive the revocation certificate",
+              "text": "After 30 days, if there is no dispute or complaint, the office processes the fine and issues the revocation certificate."
+            },
+            {
+              "title": "Register in your name",
+              "text": "Register the transfer using the dossier in Article 16(2) and the procedure in Article 17(2). These are the same as the last two steps of the normal transfer."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Keep every sale paper you have, even a handwritten one, and the contact details of the person who sold you the bike. Under Article 32(3)(a), these papers can shorten the cancellation stage to 2 working days."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Whether you need a licence to ride the bike, and how foreigners get one: see [motorbike licence in Vietnam for foreigners](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners).",
+            "Whether a foreigner can register a bike in their own name, and which documents a foreigner needs. The sources read for this guide do not settle this, so ask the police office where you will register.",
+            "Current registration fees and registration-tax amounts. Ask the registration office or tax office.",
+            "Selling your bike when you leave: see [selling up before you leave Vietnam](/selling-up-before-you-leave-vietnam)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much is a used motorbike in Vietnam?",
+      "a": "A used motorbike from a private seller in Vietnam is usually advertised for between five and twenty million đồng, according to Chợ Tốt Xe listings read on 13 December 2026. The cheapest bikes are 12 to 20 years old. Larger scooters from 2018 onwards cost more. These are asking prices, and sellers often accept less. See the price table in this guide for examples by budget."
+    },
+    {
+      "q": "What papers do I need to buy a used motorbike in Vietnam?",
+      "a": "To buy a used motorbike in Vietnam, you need the registration card in the seller's name, the seller's ID and a signed transfer document. The frame number, engine number and plate on the registration card must match the bike. Under Circular 79/2024/TT-BCA, the seller keeps the card and plate and must apply to cancel the registration within 30 days. You then register the bike in your own name."
+    },
+    {
+      "q": "Thủ tục sang tên xe máy không cần chủ cũ: how does it work?",
+      "a": "Sang tên xe máy without the previous owner works under Article 32 of Circular 79/2024/TT-BCA. The person using the bike applies to the registration office that holds the file. The office records a violation against the registered owner and issues a 30-day slip for using the bike. It then notifies the owner and checks the stolen-vehicle records. If nobody disputes the claim, it issues a revocation certificate after 30 days. The buyer then registers the bike in their own name."
+    },
+    {
+      "q": "Where do I register a used motorbike in my name in Vietnam?",
+      "a": "A used motorbike is registered in the buyer's name at the commune-level police where the buyer lives, according to LuatVietnam. The buyer brings the bike and submits the registration declaration, the transfer document, the registration-tax receipt and the revocation certificate. Since 8 June 2026, the result can be collected through the public service portal, by post or in person."
+    },
+    {
+      "q": "I bought a scooter with only a handwritten receipt and can't reach the owner. Can I still put it in my name?",
+      "a": "A scooter bought with only a handwritten receipt can still be put in the buyer's name under Article 32 of Circular 79/2024/TT-BCA. The process takes at least 30 days longer than a normal transfer. During that time, the registration office contacts the registered owner and checks the stolen-vehicle records. Keep the handwritten receipt and the seller's contact details, because they support the application."
+    },
+    {
+      "q": "I'm about to pay for a second-hand motorbike from a stranger. What should I check first?",
+      "a": "Before paying for a second-hand motorbike, compare the registration card with the seller's ID. Then compare the frame number, engine number and plate on the card with the bike itself. Make sure the numbers are clean enough to rub, because the transfer needs two rubbings. Agree in writing who files the cancellation of the old registration. Do not pay for a bike without a registration card."
+    },
+    {
+      "q": "Can the seller give me the plate and registration card when I buy a used motorbike?",
+      "a": "No. When a used motorbike is sold, Article 6 of Circular 79/2024/TT-BCA tells the registered owner to keep the registration card and plate. The owner must not hand them to the buyer. Within 30 days of the sale papers, the owner must apply to cancel the registration. The buyer receives a copy of the revocation certificate and uses it to register the bike."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Thông tư 79/2024/TT-BCA quy định về cấp, thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng",
+      "publisher": "Ministry of Public Security (text on Caselaw.vn)",
+      "url": "https://caselaw.vn/van-ban-phap-luat/411972-thong-tu-so-79-2024-tt-bca-ngay-15-11-2024-cua-bo-truong-bo-cong-an-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung"
+    },
+    {
+      "title": "VNeID, VNeTraffic chuẩn bị bổ sung thông tin quan trọng từ tháng sau",
+      "publisher": "Hà Tĩnh Provincial People's Committee portal",
+      "url": "https://hatinh.gov.vn/vi/bai-viet/vneid-vnetraffic-chuan-bi-bo-sung-thong-tin-quan-trong-tu-thang-sau"
+    },
+    {
+      "title": "Bộ Công an hướng dẫn trường hợp mua xe máy cũ theo giấy viết tay không có hợp đồng",
+      "publisher": "LSVN (Vietnam Lawyers' Federation)",
+      "url": "https://lsvn.vn/bo-cong-an-huong-dan-truong-hop-mua-xe-may-cu-theo-giay-viet-tay-khong-co-hop-dong-a171532.html"
+    },
+    {
+      "title": "Không liên lạc được chủ cũ, vẫn dễ dàng sang tên xe qua nhiều đời chủ",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-thong/sang-ten-xe-khi-khong-tim-thay-chu-cu-863-95402-article.html"
+    },
+    {
+      "title": "Lưu ý điểm mới về hồ sơ đăng ký sang tên xe từ 08/6/2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/h-vuc-khac/diem-moi-ve-ho-so-dang-ky-sang-ten-xe-tu-08-6-2026lin-883-109218-article.html"
+    },
+    {
+      "title": "Vehicle registration records to go digital on VNeID, VNeTraffic from June 8",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/en/vehicle-registration-records-to-go-digital-on-vneid-vnetraffic-from-june-8-2522468.html"
+    },
+    {
+      "title": "Mua bán xe máy TP Hồ Chí Minh",
+      "publisher": "Chợ Tốt Xe",
+      "url": "https://xe.chotot.com/mua-ban-xe-may-tp-ho-chi-minh"
+    },
+    {
+      "title": "Mua bán xe máy Hà Nội",
+      "publisher": "Chợ Tốt Xe",
+      "url": "https://xe.chotot.com/mua-ban-xe-may-ha-noi"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-13",
+  "images": {
+    "hero": {
+      "id": "f05facb4ce649b2b50cb01fdc22bc6866ec9c43d2657db32f997de796cbbee98",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two faceless figures stand beside a motorbike on a leafy street, with blank papers and a key in the foreground.",
+      "caption": "Buying a used motorbike privately in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "88f27477c138d0d835db5a4763bc5e06d88ebe816a1de13c4d9d70667ca35def",
+        "w": 1448,
+        "h": 1086,
+        "after": "checks-before-paying",
+        "alt": "A motorbike is surrounded by close-up illustrations of a blank registration card, frame, engine and plate.",
+        "caption": "Compare the registration card, frame and engine numbers, and plate before paying."
+      }
+    ]
+  }
+}

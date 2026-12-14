@@ -172,5 +172,24 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-19"
+  "lastChecked": "2026-11-19",
+  "images": {
+    "hero": {
+      "id": "9b59a1f2f8a63e908a8fbe3d6dadaf5f790545b70acc5e48b4094ab74084f12a",
+      "w": 1672,
+      "h": 941,
+      "alt": "Mọi người trao đổi đồ dưới mái vòm nối các biểu tượng nhà ở, việc làm, nội thất, xe cộ và dịch vụ.",
+      "caption": "Khám phá các lựa chọn rao vặt miễn phí tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "05479ca856e1649c9879d3c4b92ac07efbbc1e41c73dd722761c84f0a81ba899",
+        "w": 1448,
+        "h": 1086,
+        "after": "bat-dau-dang-tin-tren-eno-vn",
+        "alt": "Ba cảnh nối tiếp minh họa việc chuẩn bị đồ nội thất, đăng tin bằng hình ảnh và trò chuyện với người khác.",
+        "caption": "Chuẩn bị tin đăng, đăng lên eno.vn và bắt đầu trò chuyện."
+      }
+    ]
+  }
 }

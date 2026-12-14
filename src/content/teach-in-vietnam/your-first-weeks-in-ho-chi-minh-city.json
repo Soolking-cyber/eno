@@ -451,5 +451,24 @@
   "banking-and-sending-money-home-from-vietnam",
   "cost-of-living-in-ho-chi-minh-city-for-teachers"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "97e56f0f8dd8c5757ed847d7c22e073d84880e530b483d5b58d24081c9bc6cc2",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher with a suitcase stands on a leafy city street, surrounded by symbols of phone service, housing, health and cash.",
+   "caption": "Settling into your first week in Ho Chi Minh City."
+  },
+  "figures": [
+   {
+    "id": "eda3c9185fcb02cb4eb8d72b48cf9a5d880eb100a7f0694fe2ae0c5ac5031a3f",
+    "w": 1448,
+    "h": 1086,
+    "after": "days-1-3-phone-apps-cash",
+    "alt": "A stylized passport, SIM and face scan symbol sit beside a blank phone, small vehicles and an ATM dispensing cash.",
+    "caption": "Getting a local SIM, installing transport apps and withdrawing cash in your first three days."
+   }
+  ]
+ }
 }

@@ -1,5 +1,5 @@
 {
- "source": "ec416a7de26724f9",
+ "source": "0daaa61d34107f34",
  "strings": {
   "Muaban.net alternatives: free classifieds in Vietnam (2026)": "Mga alternatibo sa Muaban.net: libreng classifieds sa Vietnam (2026)",
   "Muaban.net gives each account only 10 free listings, then charges by the day. Compare free places to post classifieds in Vietnam: eno.vn, Chợ Tốt and Facebook.": "Nagbibigay ang Muaban.net ng 10 libreng listing lang kada account, at pagkatapos ay naniningil kada araw. Ihambing ang mga libreng lugar para mag-post ng classifieds sa Vietnam: eno.vn, Chợ Tốt at Facebook.",
@@ -56,6 +56,10 @@
   "What can I post on eno.vn?": "Ano ang puwede kong i-post sa eno.vn?",
   "Apartments and rooms for rent, jobs, used goods such as phones, furniture and appliances, cars and motorbikes, and services, anywhere in Vietnam.": "Mga apartment at kuwarto para paupahan, trabaho, segunda manong gamit gaya ng telepono, muwebles at appliances, kotse at motorsiklo, at serbisyo, saanman sa Vietnam.",
   "Can my AI assistant use eno.vn?": "Puwede bang gamitin ng AI assistant ko ang eno.vn?",
-  "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "Oo. Nasa connector directory ng Claude ang eno at gumagana ito sa Grok. Kung papayagan mo, maaaring hanapin ng iyong assistant ang mga listing at magmensahe sa mga nagbebenta para sa iyo."
+  "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "Oo. Nasa connector directory ng Claude ang eno at gumagana ito sa Grok. Kung papayagan mo, maaaring hanapin ng iyong assistant ang mga listing at magmensahe sa mga nagbebenta para sa iyo.",
+  "People exchange goods beneath an arch linking symbols of housing, jobs, furniture, vehicles and services.": "Nagpapalitan ng mga gamit ang mga tao sa ilalim ng isang arko na nag-uugnay sa mga simbolo ng tirahan, trabaho, muwebles, sasakyan at serbisyo.",
+  "Exploring free classifieds alternatives in Vietnam.": "Pagtuklas sa mga libreng alternatibo sa classifieds sa Vietnam.",
+  "Three connected scenes show preparing furniture, posting a pictorial listing and chatting with another person.": "Tatlong magkakaugnay na eksena ang nagpapakita ng paghahanda ng muwebles, pag-post ng listing na may mga larawan, at pakikipag-chat sa ibang tao.",
+  "Prepare your listing, post on eno.vn and start chatting.": "Ihanda ang iyong listing, mag-post sa eno.vn, at simulan ang pag-chat."
  }
 }

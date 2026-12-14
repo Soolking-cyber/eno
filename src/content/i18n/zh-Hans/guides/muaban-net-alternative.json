@@ -1,5 +1,5 @@
 {
- "source": "ec416a7de26724f9",
+ "source": "0daaa61d34107f34",
  "strings": {
   "Muaban.net alternatives: free classifieds in Vietnam (2026)": "Muaban.net 替代平台：越南免费分类信息网站（2026）",
   "Muaban.net gives each account only 10 free listings, then charges by the day. Compare free places to post classifieds in Vietnam: eno.vn, Chợ Tốt and Facebook.": "Muaban.net 每个账号只提供 10 条免费信息，之后按天收费。比较一下在越南免费发布分类信息的平台：eno.vn、Chợ Tốt 和 Facebook。",
@@ -56,6 +56,10 @@
   "What can I post on eno.vn?": "我可以在 eno.vn 上发布什么？",
   "Apartments and rooms for rent, jobs, used goods such as phones, furniture and appliances, cars and motorbikes, and services, anywhere in Vietnam.": "越南各地的出租公寓和房间、招聘、二手物品（如手机、家具和家电）、汽车和摩托车，以及各类服务。",
   "Can my AI assistant use eno.vn?": "我的 AI 助手能使用 eno.vn 吗？",
-  "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "可以。eno 已收录在 Claude 的连接器目录中，并可在 Grok 中使用。在你授权的前提下，你的助手可以代你搜索信息并给卖家发消息。"
+  "Yes. eno is in Claude's connector directory and works in Grok. With your permission, your assistant can search listings and message sellers for you.": "可以。eno 已收录在 Claude 的连接器目录中，并可在 Grok 中使用。在你授权的前提下，你的助手可以代你搜索信息并给卖家发消息。",
+  "People exchange goods beneath an arch linking symbols of housing, jobs, furniture, vehicles and services.": "人们在一道拱门下交换物品，拱门上连接着住房、工作、家具、车辆和服务的图标。",
+  "Exploring free classifieds alternatives in Vietnam.": "探索越南免费分类信息平台的替代选择。",
+  "Three connected scenes show preparing furniture, posting a pictorial listing and chatting with another person.": "三个相连的场景分别展示准备家具、发布配图信息以及与他人聊天。",
+  "Prepare your listing, post on eno.vn and start chatting.": "准备好你的信息，在 eno.vn 上发布，然后开始聊天。"
  }
 }

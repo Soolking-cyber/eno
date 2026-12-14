@@ -548,5 +548,24 @@
   "your-first-weeks-in-ho-chi-minh-city",
   "is-teaching-english-in-vietnam-worth-it"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "1108c6164c455794095ec011dd9bb1553937070a5a3c2d787b0714514c3d6e55",
+   "w": 1672,
+   "h": 941,
+   "alt": "An illustrated teacher leads children in a classroom overlooking Ho Chi Minh City's skyline and tree-lined streets.",
+   "caption": "Teaching English in Ho Chi Minh City."
+  },
+  "figures": [
+   {
+    "id": "6fe7462dbc00e1a8f28f3a4932e12b88b97f95158109416b4d5bd99faded6962",
+    "w": 1448,
+    "h": 1086,
+    "after": "teaching-week",
+    "alt": "Two connected scenes show a teacher preparing lesson materials by day and teaching children in the evening.",
+    "caption": "Lesson preparation and evening classes are parts of a teacher's working week."
+   }
+  ]
+ }
 }

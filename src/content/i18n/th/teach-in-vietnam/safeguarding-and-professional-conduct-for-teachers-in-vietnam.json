@@ -1,5 +1,5 @@
 {
- "source": "16d42e480929bbe3",
+ "source": "73bec2b3c17c5d6a",
  "strings": {
   "Child protection for teachers in Vietnam: the rules": "การคุ้มครองเด็กสำหรับครูในเวียดนาม: กฎระเบียบ",
   "Consent rules for student photos, why private lessons put your work permit at risk, the ban on harsh discipline and how to report a concern, as of 2026.": "กฎเรื่องความยินยอมสำหรับรูปภาพนักเรียน เหตุใดการสอนพิเศษส่วนตัวจึงทำให้ใบอนุญาตทำงานของคุณเสี่ยง การห้ามการลงโทษทางวินัยที่รุนแรง และวิธีแจ้งข้อกังวล ณ ปี 2026",
@@ -111,6 +111,10 @@
   "A parent is complaining about me in the class Zalo group. Should I reply?": "ผู้ปกครองคนหนึ่งกำลังร้องเรียนเกี่ยวกับคุณในกลุ่ม Zalo ของชั้นเรียน คุณควรตอบกลับไหม?",
   "No. Do not answer in the group. Screenshot the messages, pass them to your coordinator or the academic manager, and let the school respond to the parent.": "ไม่ อย่าตอบในกลุ่ม แคปหน้าจอข้อความ ส่งให้ผู้ประสานงานหรือผู้จัดการฝ่ายวิชาการ แล้วให้โรงเรียนเป็นผู้ตอบผู้ปกครอง",
   "Can I meet a student outside school, for example for coffee or a class trip?": "คุณพบนักเรียนนอกโรงเรียนได้ไหม เช่น ไปดื่มกาแฟหรือทัศนศึกษา?",
-  "Only as part of an activity your employer organises and approves, with other adults present. Meeting a child privately, or arranging paid lessons, puts both the child and your work permit at risk.": "เฉพาะเป็นส่วนหนึ่งของกิจกรรมที่นายจ้างจัดและอนุมัติ โดยมีผู้ใหญ่คนอื่นอยู่ด้วย การพบเด็กตามลำพัง หรือการจัดการเรียนพิเศษแบบมีค่าตอบแทน ทำให้ทั้งเด็กและใบอนุญาตทำงานของคุณตกอยู่ในความเสี่ยง"
+  "Only as part of an activity your employer organises and approves, with other adults present. Meeting a child privately, or arranging paid lessons, puts both the child and your work permit at risk.": "เฉพาะเป็นส่วนหนึ่งของกิจกรรมที่นายจ้างจัดและอนุมัติ โดยมีผู้ใหญ่คนอื่นอยู่ด้วย การพบเด็กตามลำพัง หรือการจัดการเรียนพิเศษแบบมีค่าตอบแทน ทำให้ทั้งเด็กและใบอนุญาตทำงานของคุณตกอยู่ในความเสี่ยง",
+  "A teacher sits with children beneath a protective arch and a shield with a heart in a softly coloured classroom.": "ครูนั่งกับเด็กๆ ใต้ซุ้มโค้งป้องกัน และโล่ที่มีรูปหัวใจ ในห้องเรียนโทนสีอ่อน",
+  "Child protection in teaching in Vietnam.": "การคุ้มครองเด็กในการสอนในเวียดนาม",
+  "A camera rests beside a parent and child inside a protective shield while a teacher listens nearby.": "กล้องวางอยู่ข้างผู้ปกครองและเด็กภายในโล่ป้องกัน ขณะที่ครูฟังอยู่ใกล้ๆ",
+  "Consent and school rules guide the use of student photos.": "การยินยอมและกฎของโรงเรียนเป็นแนวทางในการใช้รูปภาพของนักเรียน"
  }
 }

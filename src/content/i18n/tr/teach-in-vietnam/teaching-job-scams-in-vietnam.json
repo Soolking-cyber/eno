@@ -1,5 +1,5 @@
 {
- "source": "8a7cdfb876567c1c",
+ "source": "68b8e3e751f1b8b7",
  "strings": {
   "Teaching job scams in Vietnam and how to spot them": "Vietnam'da öğretmenlik iş ilanı dolandırıcılıkları ve bunları fark etme yolları",
   "Fake recruiters, fees, deposits, held passports, unpaid final pay: how teaching scams in Vietnam work, how to check a school, and what to do if you're not paid.": "Sahte işe alımcılar, ücretler, depozitolar, alıkonulan pasaportlar, ödenmeyen son ödeme: Vietnam'daki öğretmenlik dolandırıcılıkları nasıl işler, bir okulu nasıl kontrol edersiniz ve ücret ödenmezse ne yapmalısınız.",
@@ -132,6 +132,10 @@
   "Are the employers on job boards checked?": "İş ilanı sitelerindeki işverenler kontrol ediliyor mu?",
   "Generally not. ESLbase and TEFL.org say they do not verify employers, and eno.vn links to original postings without verifying the employers behind them. Check every employer yourself before you send documents or accept an offer.": "Genellikle hayır. ESLbase ve TEFL.org işverenleri doğrulamadıklarını belirtiyor; eno.vn de ilanların asıl kaynaklarına bağlantı veriyor, ancak bu ilanların arkasındaki işverenleri doğrulamıyor. Belge göndermeden veya bir teklifi kabul etmeden önce her işvereni kendiniz kontrol edin.",
   "Is a big chain safer than a small centre?": "Büyük bir zincir, küçük bir merkezden daha mı güvenli?",
-  "Size is no guarantee: a children's chain with dozens of centres in Ho Chi Minh City collapsed owing wages in 2023–24, and in a long-running expat forum thread late pay was the problem teachers reported most with small schools. What protects you is checking pay history with current teachers, a written contract and a work permit before you teach.": "Büyüklük bir güvence değil: Ho Chi Minh Şehri'nde onlarca merkezi olan bir çocuk dil zinciri 2023–24'te ücret borçlarıyla çöktü. Uzun süredir süren bir expat forumu konusunda ise öğretmenlerin küçük okullarla ilgili en çok bildirdiği sorun geç ödenen maaşlar oldu. Sizi koruyan şey, işe başlamadan önce mevcut öğretmenlerle ücret geçmişini kontrol etmek, yazılı bir sözleşme almak ve çalışma izninizin olmasıdır."
+  "Size is no guarantee: a children's chain with dozens of centres in Ho Chi Minh City collapsed owing wages in 2023–24, and in a long-running expat forum thread late pay was the problem teachers reported most with small schools. What protects you is checking pay history with current teachers, a written contract and a work permit before you teach.": "Büyüklük bir güvence değil: Ho Chi Minh Şehri'nde onlarca merkezi olan bir çocuk dil zinciri 2023–24'te ücret borçlarıyla çöktü. Uzun süredir süren bir expat forumu konusunda ise öğretmenlerin küçük okullarla ilgili en çok bildirdiği sorun geç ödenen maaşlar oldu. Sizi koruyan şey, işe başlamadan önce mevcut öğretmenlerle ücret geçmişini kontrol etmek, yazılı bir sözleşme almak ve çalışma izninizin olmasıdır.",
+  "A teacher stands between a school protected by a shield and a recruitment lure with a phone, coins and an outstretched hand.": "Bir öğretmen, bir kalkanla korunan bir okul ile telefon, madeni paralar ve uzatılmış bir eli olan bir işe alım tuzağı arasında duruyor.",
+  "Recognising teaching job scams in Vietnam.": "Vietnam'da öğretmenlik iş dolandırıcılıklarını tanımak.",
+  "A teacher examines a school through a magnifying glass beside a blank sheet, a pen and a shield bearing a check mark.": "Bir öğretmen, boş bir kâğıt, kalem ve onay işaretli bir kalkanın yanında bir okulu büyüteçle inceliyor.",
+  "Check the employer before signing a teaching contract.": "Öğretmenlik sözleşmesini imzalamadan önce işvereni kontrol edin."
  }
 }

@@ -1,5 +1,5 @@
 {
- "source": "b37df9d7b7f12ec1",
+ "source": "ccd17efaaffd17e5",
  "strings": {
   "iPhone price in Vietnam vs abroad: is it cheaper? (2026)": "ລາຄາ iPhone ໃນຫວຽດນາມ ທຽບກັບຕ່າງປະເທດ: ຖືກກວ່າບໍ? (2026)",
   "Vietnam's iPhone prices against the US, Japan and Thailand, what the big chains knock off, VN/A or imported, and the 85% VAT refund when you fly out.": "ລາຄາ iPhone ໃນຫວຽດນາມ ທຽບກັບສະຫະລັດ ຍີ່ປຸ່ນ ແລະໄທ, ຮ້ານໃຫຍ່ຫຼຸດລາຄາເທົ່າໃດ, VN/A ຫຼືນຳເຂົ້າ, ແລະການຄືນ VAT 85% ເມື່ອເດີນທາງອອກ.",
@@ -120,7 +120,7 @@
   "Worldwide warranty is not guaranteed": "ການຮັບປະກັນທົ່ວໂລກບໍ່ໄດ້ຮັບປະກັນ",
   "[Apple's one-year limited warranty](https://www.apple.com/legal/warranty/products/ios-warranty-document-us.html) says Apple may restrict warranty service for iPhone to the country where Apple or its authorised distributors first sold the device. Sellers often promise global warranty on imported phones, but Apple decides. If you buy imported, get the seller's warranty terms in writing.": "[ການຮັບປະກັນຈຳກັດໜຶ່ງປີຂອງ Apple](https://www.apple.com/legal/warranty/products/ios-warranty-document-us.html) ລະບຸວ່າ Apple ອາດຈຳກັດການບໍລິການຮັບປະກັນສຳລັບ iPhone ໃຫ້ຢູ່ໃນປະເທດທີ່ Apple ຫຼືຕົວແທນຈຳໜ່າຍທີ່ໄດ້ຮັບອະນຸຍາດຂາຍເທື່ອທຳອິດ. ຜູ້ຂາຍມັກສັນຍາການຮັບປະກັນທົ່ວໂລກສຳລັບໂທລະສັບນຳເຂົ້າ, ແຕ່ Apple ເປັນຜູ້ຕັດສິນ. ຖ້າທ່ານຊື້ນຳເຂົ້າ, ໃຫ້ຂໍເງື່ອນໄຂການຮັບປະກັນຂອງຜູ້ຂາຍເປັນລາຍລັກອັກສອນ.",
   "Where should I buy an iPhone in Vietnam?": "ຄວນຊື້ iPhone ຢູ່ໃສໃນຫວຽດນາມ?",
-  "For a new phone, compare an authorised chain with apple.com/vn for the exact model you want. On the iPhone 17 and iPhone 18 Pro, the chains took little off in December 2026, so buying from Apple online costs you little extra. On a heavily discounted model like the iPhone Air, the chains are much cheaper. For a fuller list of shops, see [where to buy an iPhone in Vietnam](/guides/buy-iphone-in-vietnam).": "ສຳລັບໂທລະສັບໃໝ່, ໃຫ້ປຽບທຽບເຄືອຂ່າຍທີ່ໄດ້ຮັບອະນຸຍາດກັບ apple.com/vn ສຳລັບຮຸ່ນທີ່ທ່ານຕ້ອງການ. ສຳລັບ iPhone 17 ແລະ iPhone 18 Pro, ເຄືອຂ່າຍຫຼຸດໜ້ອຍໃນເດືອນທັນວາ 2026, ດັ່ງນັ້ນການຊື້ຈາກ Apple ອອນລາຍຈຶ່ງເສຍເພີ່ມໜ້ອຍ. ສຳລັບຮຸ່ນທີ່ຫຼຸດລາຄາຫຼາຍເຊັ່ນ iPhone Air, ເຄືອຂ່າຍຖືກກວ່າຫຼາຍ. ສຳລັບລາຍການຮ້ານທີ່ຄົບຖ້ວນກວ່າ, ເບິ່ງ [ບ່ອນຊື້ iPhone ໃນຫວຽດນາມ](/guides/buy-iphone-in-vietnam).",
+  "For a new phone, compare an authorised chain with apple.com/vn for the exact model you want. On the iPhone 17 and iPhone 18 Pro, the chains took little off in December 2026, so buying from Apple online costs you little extra. On a heavily discounted model like the iPhone Air, the chains are much cheaper.": "ສຳລັບໂທລະສັບເຄື່ອງໃໝ່, ໃຫ້ປຽບທຽບຮ້ານຕ່ອງໂສ້ທີ່ໄດ້ຮັບອະນຸຍາດກັບ apple.com/vn ສຳລັບລຸ້ນທີ່ທ່ານຕ້ອງການ. ສຳລັບ iPhone 17 ແລະ iPhone 18 Pro, ໃນເດືອນທັນວາ 2026 ຮ້ານຕ່ອງໂສ້ຫຼຸດລາຄາໜ້ອຍຫຼາຍ, ດັ່ງນັ້ນການຊື້ຈາກ Apple ທາງອອນລາຍຈຶ່ງຈ່າຍເພີ່ມໜ້ອຍດຽວ. ສຳລັບລຸ້ນທີ່ຫຼຸດລາຄາຫຼາຍ ເຊັ່ນ iPhone Air, ຮ້ານຕ່ອງໂສ້ຖືກກວ່າຫຼາຍ.",
   "Ways to buy an iPhone in Vietnam, December 2026": "ວິທີຊື້ iPhone ໃນຫວຽດນາມ, ທັນວາ 2026",
   "Where": "ບ່ອນ",
   "Best for": "ເໝາະທີ່ສຸດສຳລັບ",

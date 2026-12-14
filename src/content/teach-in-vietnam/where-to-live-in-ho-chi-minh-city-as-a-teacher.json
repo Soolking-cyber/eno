@@ -593,5 +593,24 @@
   "moving-to-vietnam-with-family-as-a-teacher",
   "english-teacher-salary-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "39133ffe9f0c70458ffbfa68218caefb032a1d0983170705b5e97efdb9580b58",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher holds books beside apartments, with a school, river, scooters and an elevated train in a stylized cityscape.",
+   "caption": "Choosing where to live in Ho Chi Minh City starts with your teaching commute."
+  },
+  "figures": [
+   {
+    "id": "dbce89b05d8a1f08024cfbfd63e87db10345c90347ce1907ad5c0f91a9acb385",
+    "w": 1448,
+    "h": 1086,
+    "after": "checks-before-you-sign",
+    "alt": "A person under an umbrella observes an apartment entrance, pooled rainwater and passing scooters at dusk.",
+    "caption": "Check flooding and traffic noise around a rental before signing."
+   }
+  ]
+ }
 }

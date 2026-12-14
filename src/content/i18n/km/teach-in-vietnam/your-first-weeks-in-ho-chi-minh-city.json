@@ -1,5 +1,5 @@
 {
- "source": "ac715306fcd2797e",
+ "source": "ba5801895735ceea",
  "strings": {
   "First week in Ho Chi Minh City: a teacher's checklist": "សប្តាហ៍ដំបូងនៅទីក្រុងហូជីមិញ៖ បញ្ជីត្រួតពិនិត្យសម្រាប់គ្រូបង្រៀន",
   "What to do in your first days and weeks in Saigon: a SIM with a face scan, cash without big ATM fees, a lease and the landlord's declaration, a bank, a clinic.": "អ្វីដែលត្រូវធ្វើក្នុងថ្ងៃ និងសប្តាហ៍ដំបូងរបស់អ្នកនៅសៃហ្គន៖ ស៊ីមកាតជាមួយការស្កេនមុខ ប្រាក់សាច់ដោយមិនមានថ្លៃ ATM ខ្ពស់ កិច្ចសន្យាជួល និងការប្រកាសរបស់ម្ចាស់ផ្ទះ ធនាគារ គ្លីនិក។",
@@ -117,6 +117,10 @@
   "My SIM stopped making calls after I bought a new phone. Why?": "ស៊ីមកាតរបស់ខ្ញុំឈប់ហៅទូរស័ព្ទបាន បន្ទាប់ពីខ្ញុំទិញទូរស័ព្ទថ្មី។ ហេតុអ្វី?",
   "Since 15 June 2026 carriers block outgoing calls and texts within 2 hours of a SIM moving to a new phone, until you redo the face check in the carrier's app or at a store. After 30 days both directions are blocked.": "ចាប់ពីថ្ងៃទី 15 ខែមិថុនា ឆ្នាំ 2026 ក្រុមហ៊ុនទូរសព្ទនឹងទប់ស្កាត់ការហៅចេញ និងការផ្ញើសារចេញ ក្នុងរយៈពេល 2 ម៉ោង បន្ទាប់ពីស៊ីមផ្លាស់ទៅទូរស័ព្ទថ្មី រហូតដល់អ្នកធ្វើការផ្ទៀងផ្ទាត់មុខឡើងវិញ នៅក្នុងកម្មវិធីរបស់ក្រុមហ៊ុន ឬនៅហាង។ បន្ទាប់ពី 30 ថ្ងៃ ទាំងការហៅចេញ និងការហៅចូលត្រូវបានទប់ស្កាត់។",
   "Can I start teaching while my work permit is being processed?": "តើខ្ញុំអាចចាប់ផ្តើមបង្រៀនខណៈពេលដែលលិខិតអនុញ្ញាតការងាររបស់ខ្ញុំកំពុងដំណើរការបានទេ?",
-  "Not paid teaching. Working without a permit is fined and can lead to deportation. Use the time for the health check, housing and your bank, and ask your employer for a copy of the permit once it is issued.": "មិនមែនការបង្រៀនដោយបានប្រាក់ឈ្នួលទេ។ ការធ្វើការដោយគ្មានលិខិតអនុញ្ញាតត្រូវបានពិន័យ ហើយអាចនាំទៅដល់ការនិរទេស។ ប្រើពេលនេះសម្រាប់ការត្រួតពិនិត្យសុខភាព ទីជម្រក និងធនាគាររបស់អ្នក ហើយសុំឱ្យនិយោជករបស់អ្នកផ្តល់ច្បាប់ចម្លងលិខិតអនុញ្ញាត នៅពេលដែលវាត្រូវបានចេញ។"
+  "Not paid teaching. Working without a permit is fined and can lead to deportation. Use the time for the health check, housing and your bank, and ask your employer for a copy of the permit once it is issued.": "មិនមែនការបង្រៀនដោយបានប្រាក់ឈ្នួលទេ។ ការធ្វើការដោយគ្មានលិខិតអនុញ្ញាតត្រូវបានពិន័យ ហើយអាចនាំទៅដល់ការនិរទេស។ ប្រើពេលនេះសម្រាប់ការត្រួតពិនិត្យសុខភាព ទីជម្រក និងធនាគាររបស់អ្នក ហើយសុំឱ្យនិយោជករបស់អ្នកផ្តល់ច្បាប់ចម្លងលិខិតអនុញ្ញាត នៅពេលដែលវាត្រូវបានចេញ។",
+  "A teacher with a suitcase stands on a leafy city street, surrounded by symbols of phone service, housing, health and cash.": "គ្រូបង្រៀនដែលមានករណ៍ដាក់ដំណើរ ឈរនៅលើផ្លូវទីក្រុងដែលមានដើមឈើ ព័ទ្ធជុំវិញដោយនិមិត្តសញ្ញានៃសេវាទូរស័ព្ទ លំនៅដ្ឋាន សុខភាព និងប្រាក់សាច់។",
+  "Settling into your first week in Ho Chi Minh City.": "ការតាំងទីលំនៅក្នុងសប្តាហ៍ដំបូងរបស់អ្នកនៅទីក្រុងហូជីមិញ។",
+  "A stylized passport, SIM and face scan symbol sit beside a blank phone, small vehicles and an ATM dispensing cash.": "និមិត្តសញ្ញាលិខិតឆ្លងដែន ស៊ីមកាត និងការស្កេនមុខបែបរចនា តម្កល់នៅក្បែរទូរស័ព្ទទទេ យានយន្តតូចៗ និងម៉ាស៊ីន ATM ដែលចេញប្រាក់សាច់។",
+  "Getting a local SIM, installing transport apps and withdrawing cash in your first three days.": "ការទិញស៊ីមកាតក្នុងស្រុក ដំឡើងកម្មវិធីដឹកជញ្ជូន និងដកប្រាក់សាច់ ក្នុងបីថ្ងៃដំបូងរបស់អ្នក។"
  }
 }

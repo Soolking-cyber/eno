@@ -74,7 +74,6 @@
           ]
         },
         {
-          "p": "",
           "type": "p",
           "text": "Theo [Grab](https://www.grab.com/vn/en/grabcar-7-seats-8-hours-rental-package/), tính đến tháng 12 năm 2026, xe 7 chỗ đi 8 giờ có giá {{vnd:1300000}}. Ứng dụng hiển thị giới hạn km của gói 7 chỗ khi bạn đặt xe."
         },
@@ -194,7 +193,7 @@
         },
         {
           "type": "p",
-          "text": "Một số công ty có hợp đồng xe kèm tài xế theo tháng, nhưng không trang nào được đọc để viết hướng dẫn này công bố giá theo tháng. Hãy hỏi hai hoặc ba công ty để có báo giá bằng văn bản. Báo giá nên ghi số giờ mỗi ngày, số km mỗi tháng, mức phí quá giờ, và có bao gồm nhiên liệu, phí cầu đường và đỗ xe hay không. Bạn cũng có thể đăng [tin rao vặt trên eno.vn](/post) để tìm tài xế. Trước khi đặt cọc cho bất kỳ ai, hãy đọc [cách kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+          "text": "Một số công ty cho thuê xe kèm tài xế theo hợp đồng tháng, nhưng không trang nào được đọc để viết hướng dẫn này công bố giá thuê theo tháng. Hãy xin báo giá bằng văn bản từ hai hoặc ba công ty. Báo giá cần ghi rõ số giờ mỗi ngày, số km mỗi tháng, mức phí làm thêm giờ, và xăng dầu, phí cầu đường, phí đỗ xe đã được tính hay chưa. Bạn cũng có thể đăng tin trên [eno.vn](/post) để tìm tài xế. Xe chở khách có thu tiền mà chưa đăng ký kinh doanh vận tải hành khách có thể bị phạt. Từ ngày 15 tháng 8 năm 2026, theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/xe-o-to-khong-kinh-doanh-co-the-bi-phat-den-14-trieu-dong-neu-cho-khach-thu-tien-186-108936-article.html), Nghị định 238/2026/ND-CP phạt người lái xe đó {{vnd:12000000-14000000}} và trừ 6 điểm trên giấy phép lái xe. Vì vậy, hãy yêu cầu tài xế trả lời tin đăng của bạn cho xem giấy tờ vận tải của xe trước. Trước khi đặt cọc cho bất kỳ ai, hãy đọc [cách kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
         }
       ]
     },
@@ -241,7 +240,7 @@
     },
     {
       "id": "trips-out-of-the-city",
-      "title": "Có thể thuê xe có tài xế đi sân bay, Long Thành hoặc Vũng Tàu không?",
+      "title": "Tôi có thể thuê xe có tài xế đi sân bay hoặc Long Thanh không?",
       "blocks": [
         {
           "type": "p",
@@ -368,6 +367,11 @@
       "url": "https://english.vov.vn/en/economy/long-thanh-airport-set-to-begin-commercial-operations-on-december-24-post1346063.vov"
     },
     {
+      "title": "Từ 15/8/2026, xe ô tô không kinh doanh bị phạt đến 14 triệu đồng nếu chở khách thu tiền",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/xe-o-to-khong-kinh-doanh-co-the-bi-phat-den-14-trieu-dong-neu-cho-khach-thu-tien-186-108936-article.html"
+    },
+    {
       "title": "Ho Chi Minh City sightseeing private car rental",
       "publisher": "Scooter Saigon Tour",
       "url": "https://scootersaigontour.com/ho-chi-minh-city-sightseeing-private-car-rental/"
@@ -399,7 +403,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "moving-to-vietnam-with-family-as-a-teacher"
   ],
-  "lastChecked": "2026-12-12",
+  "lastChecked": "2026-12-13",
   "images": {
     "hero": {
       "id": "6fbd5b40b2f5b0d8beb796af24507f677787628f3be1d75812c90f3ac55bb77c",

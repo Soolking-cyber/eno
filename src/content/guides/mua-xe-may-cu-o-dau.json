@@ -1,0 +1,374 @@
+{
+  "slug": "mua-xe-may-cu-o-dau",
+  "title": "Mua xe máy cũ ở Việt Nam: giá và giấy tờ cần biết",
+  "description": "Mua xe máy cũ: giá rao bán theo ngân sách ngày 13 tháng 12 năm 2026, những điều cần kiểm tra trước khi trả tiền và thủ tục sang tên xe máy theo quy định 2026.",
+  "h1": "Mua xe máy cũ của người bán cá nhân ở Việt Nam: giá, cách kiểm tra và sang tên xe",
+  "eyebrow": "Xe máy cũ",
+  "intro": "Khi mua xe máy cũ từ người bán cá nhân ở Việt Nam, hãy kiểm tra giấy đăng ký xe, số khung, số máy và biển số có khớp nhau hay không trước khi trả tiền. Sau đó, bạn sang tên xe về tên mình tại cơ quan công an, theo quy định được cập nhật ngày 8 tháng 6 năm 2026. Theo Thông tư 79/2024/TT-BCA của Bộ Công an, người bán giữ lại giấy đăng ký và biển số cũ, đồng thời có 30 ngày để bắt đầu thủ tục sang tên. Nếu không tìm được chủ xe ghi trên giấy đăng ký, việc sang tên mất thêm ít nhất 30 ngày.",
+  "keyPoints": [
+    "Trên Chợ Tốt ngày 13 tháng 12 năm 2026, ở Thành phố Hồ Chí Minh, mức giá rao dưới {{vnd:5000000}} mua được xe đời 2003 đến 2012. Mức giá rao từ {{vnd:10000000}} đến {{vnd:20000000}} mua được xe Honda, Yamaha và SYM đời 2013 đến 2022. Đây là giá rao bán, không phải giá bán thực tế.",
+    "Trước khi trả tiền, tên trên giấy đăng ký xe phải khớp với giấy tờ tùy thân của người bán, hoặc người bán phải có giấy tờ chứng minh mối liên hệ với chủ xe đó. Số khung, số máy và biển số trên giấy đăng ký phải khớp với chiếc xe.",
+    "Theo [Thông tư 79/2024/TT-BCA](https://caselaw.vn/van-ban-phap-luat/411972-thong-tu-so-79-2024-tt-bca-ngay-15-11-2024-cua-bo-truong-bo-cong-an-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung), người bán giữ lại giấy đăng ký và biển số. Người bán có 30 ngày kể từ ngày lập giấy tờ mua bán để làm thủ tục thu hồi đăng ký.",
+    "Từ ngày 8 tháng 6 năm 2026 (Thông tư 37/2026/TT-BCA), hồ sơ chuyển quyền sở hữu điện tử trên cổng dịch vụ công có thể thay cho chứng từ chuyển quyền bằng giấy. Điều này chỉ áp dụng khi tình trạng hôn nhân của chủ xe đã có trong cơ sở dữ liệu quốc gia về dân cư, [theo cổng thông tin tỉnh Hà Tĩnh](https://hatinh.gov.vn/vi/bai-viet/vneid-vnetraffic-chuan-bi-bo-sung-thong-tin-quan-trong-tu-thang-sau).",
+    "Nếu không tìm được chủ xe ghi trên giấy đăng ký, cơ quan đăng ký sẽ cấp cho bạn một giấy cho phép dùng xe trong 30 ngày. Trong thời gian đó, cơ quan này liên hệ với chủ xe và kiểm tra dữ liệu xe bị mất cắp. Nếu không ai tranh chấp, cơ quan đăng ký sẽ cấp giấy chứng nhận thu hồi mà bạn cần để sang tên."
+  ],
+  "sections": [
+    {
+      "id": "used-motorbike-prices-by-budget",
+      "title": "Xe máy cũ ở Việt Nam giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Một chiếc xe máy cũ còn chạy tốt của người bán cá nhân thường được rao từ {{vnd:5000000}} đến {{vnd:20000000}}. Xe dưới {{vnd:5000000}} vẫn có, nhưng phần lớn đã 12 đến 20 năm tuổi. Các mức giá dưới đây là giá rao bán, đọc ngày 13 tháng 12 năm 2026 ở trang đầu của [mục Thành phố Hồ Chí Minh trên Chợ Tốt Xe](https://xe.chotot.com/mua-ban-xe-may-tp-ho-chi-minh), [mục Hà Nội trên Chợ Tốt Xe](https://xe.chotot.com/mua-ban-xe-may-ha-noi) và [danh mục Xe cộ của eno.vn](/c/vehicles). Người bán thường chịu giảm giá, và không chiếc xe nào trong số này đã được kiểm tra."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao bán xe máy cũ theo ngân sách, từ các tin đăng đọc ngày 13 tháng 12 năm 2026 (Chợ Tốt Xe và eno.vn)",
+          "headers": [
+            "Ngân sách",
+            "Ví dụ đã thấy (đời xe, khu vực)",
+            "Giá rao bán",
+            "Nên mong đợi gì"
+          ],
+          "rows": [
+            [
+              "Dưới {{vnd:5000000}}",
+              "Honda Dream 2003 (Hóc Môn); Honda Air Blade 2012 (Nam Từ Liêm, Hà Nội); Honda Cub 50cc 2017 (Đống Đa, Hà Nội)",
+              "{{vnd:3200000}}; {{vnd:3700000}}; {{vnd:4500000}}",
+              "Xe cũ. Hãy dự trù tiền sửa chữa và kiểm tra giấy tờ kỹ hơn bình thường."
+            ],
+            [
+              "{{vnd:5000000}} đến {{vnd:10000000}}",
+              "Honda Lead 2010 (Đống Đa); Honda Vision 2015 (Nam Từ Liêm); Honda Air Blade 2010 (Tân Phú); SYM Galaxy 50 2019 (Gò Vấp)",
+              "{{vnd:5500000}}; {{vnd:7500000}}; {{vnd:9000000}}; {{vnd:9500000}}",
+              "Xe tay ga đi làm phổ biến, phần lớn đã 10 năm tuổi trở lên, cùng một số xe 50cc đời mới hơn."
+            ],
+            [
+              "{{vnd:10000000}} đến {{vnd:20000000}}",
+              "Yamaha Cuxi 2013 (Tân Bình); Honda Wave Alpha 2020 (Cầu Giấy); Honda Winner 2019 (Hà Nội, trên eno.vn); Honda RSX FI 2022 (Gò Vấp); Yamaha Janus 2022 (Bình Thạnh)",
+              "{{vnd:10000000}}; {{vnd:10500000}}; {{vnd:12500000}}; {{vnd:16000000}}; {{vnd:19500000}}",
+              "Xe số và xe côn tay đời mới hơn từ 2019 đến 2022, cùng các dòng xe tay ga nhỏ."
+            ],
+            [
+              "Trên {{vnd:20000000}}",
+              "Honda Air Blade 125 2019 (Ba Đình); Honda Lead 125 2019 (Bình Thạnh); Honda SH 125i 2018 (Nam Từ Liêm)",
+              "{{vnd:23000000}}; {{vnd:25500000}}; {{vnd:48600000}}",
+              "Xe tay ga cỡ lớn hơn, từ đời 2018 trở đi."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trong 25 tin đăng ở Thành phố Hồ Chí Minh trên trang đầu của Chợ Tốt Xe ngày 13 tháng 12 năm 2026, có 12 tin rao từ {{vnd:9000000}} đến {{vnd:20000000}}. Một tin đăng thấp hơn hẳn những xe tương tự, chẳng hạn chiếc Honda Wave đời 2021 ở Cầu Giấy giá {{vnd:5200000}}, là lý do để kiểm tra giấy tờ kỹ hơn chứ không phải để vội vàng."
+        },
+        {
+          "type": "p",
+          "text": "Nhiều tin đăng và người bán vẫn dùng tên quận cũ (Gò Vấp, Bình Thạnh, Cầu Giấy). Từ tháng 7 năm 2025, địa chỉ chính thức dùng tên phường mới. Với một mẫu xe đi làm phổ biến, xem thêm [mua Honda Wave S cũ](/huong-dan/mua-honda-wave-s-cu)."
+        }
+      ]
+    },
+    {
+      "id": "where-to-find-a-used-motorbike",
+      "title": "Mua xe máy cũ ở Việt Nam ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn giao dịch cá nhân diễn ra trên các trang rao vặt và trong các nhóm mua bán trên Facebook. Cửa hàng xe cũ là lựa chọn còn lại. Ở đâu bạn cũng làm việc trực tiếp với người bán, nên các bước kiểm tra ở phần sau chính là sự bảo vệ của bạn."
+        },
+        {
+          "type": "table",
+          "caption": "Những nơi tìm mua xe máy cũ, đọc ngày 13 tháng 12 năm 2026",
+          "headers": [
+            "Nơi tìm",
+            "Bạn sẽ thấy gì",
+            "Phù hợp nhất cho",
+            "Còn thiếu gì"
+          ],
+          "rows": [
+            [
+              "[Chợ Tốt Xe](https://xe.chotot.com/mua-ban-xe-may-tp-ho-chi-minh)",
+              "Các trang theo thành phố với tin đăng của người bán cá nhân và cửa hàng. Trang Thành phố Hồ Chí Minh hiển thị 32.075 tin đăng xe máy ngày 13 tháng 12 năm 2026.",
+              "So sánh nhiều mức giá rao theo mẫu xe và khu vực",
+              "Nhiều tin đăng không ghi số km đã đi. Không ai kiểm tra xe hay giấy tờ giúp bạn."
+            ],
+            [
+              "Nhóm mua bán trên Facebook",
+              "Bài đăng của chủ xe, sinh viên và người buôn nhỏ trong các nhóm theo thành phố",
+              "Xe giá rẻ và giao dịch nhanh tại chỗ",
+              "Không có cấu trúc tin đăng. Khó kiểm tra danh tính người bán hơn."
+            ],
+            [
+              "Cửa hàng xe cũ",
+              "Xe trưng bày để bạn xem và chạy thử ngay trong ngày",
+              "Người mua muốn xem nhiều xe trong một lần đến",
+              "Giá và mức hỗ trợ giấy tờ khác nhau tùy cửa hàng. Hãy hỏi cửa hàng làm gì về việc sang tên."
+            ],
+            [
+              "Xe cộ trên eno.vn (danh mục riêng của eno.vn, [/c/vehicles](/c/vehicles))",
+              "Tin đăng từ người nước ngoài và người địa phương. Ngày 13 tháng 12 năm 2026, chiếc xe máy được đăng là Honda Winner 2019 ở Hà Nội giá {{vnd:12500000}}.",
+              "Mua lại từ người nước ngoài khác bằng tiếng Anh",
+              "Giao dịch diễn ra trực tiếp giữa người mua và người bán. eno.vn không kiểm tra xe hay giấy tờ."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn chỉ cần xe trong vài tháng, thuê xe có thể hợp hơn mua. Xem [thuê xe máy ở Thành phố Hồ Chí Minh](/motorbike-rental-ho-chi-minh-city). Trước khi đặt cọc cho bất kỳ ai bạn tìm thấy trên mạng, hãy đọc [cách kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+        }
+      ]
+    },
+    {
+      "id": "checks-before-paying",
+      "title": "Cần kiểm tra gì trước khi trả tiền mua xe máy cũ?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trước khi trả tiền, hãy đối chiếu ba thứ với nhau: giấy đăng ký xe, các số được dập trên xe và biển số. Nếu bất kỳ thứ nào không khớp, đừng trả tiền cho đến khi người bán giải thích được lý do bằng văn bản."
+        },
+        {
+          "type": "h3",
+          "text": "Tên trên giấy đăng ký xe có khớp với người bán không?"
+        },
+        {
+          "type": "p",
+          "text": "Giấy đăng ký xe (chứng nhận đăng ký xe, thường gọi là cà vẹt) nên đứng tên người bán, và tên đó phải khớp với căn cước của người bán. Nếu giấy đăng ký đứng tên người khác, hãy yêu cầu các giấy tờ cho thấy chiếc xe đã chuyển từ chủ đó sang người bán như thế nào. Nếu không có, bạn sẽ phải làm thủ tục kéo dài hơn như mô tả bên dưới. Từ ngày 8 tháng 6 năm 2026, giấy đăng ký cũng có thể được xuất trình dưới dạng điện tử trong ứng dụng VNeID hoặc VNeTraffic, [theo VietNamNet](https://vietnamnet.vn/en/vehicle-registration-records-to-go-digital-on-vneid-vnetraffic-from-june-8-2522468.html)."
+        },
+        {
+          "type": "h3",
+          "text": "Số khung và số máy có khớp với giấy đăng ký không?"
+        },
+        {
+          "type": "p",
+          "text": "Tìm số khung và số máy trên xe rồi so từng ký tự với giấy đăng ký. Khi sang tên cần có **hai bản dập số máy và số khung**, theo Điều 16 của [Thông tư 79/2024/TT-BCA](https://caselaw.vn/van-ban-phap-luat/411972-thong-tu-so-79-2024-tt-bca-ngay-15-11-2024-cua-bo-truong-bo-cong-an-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung). Nếu các số bị mài, trầy xước hoặc khó dập, hãy bỏ qua chiếc xe đó."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao người bán giữ lại biển số?"
+        },
+        {
+          "type": "p",
+          "text": "Điều 6 của Thông tư 79/2024/TT-BCA quy định chủ xe đã đăng ký giữ lại giấy đăng ký và biển số, không giao cho người mua. Trong vòng 30 ngày kể từ ngày lập giấy tờ mua bán, chủ xe phải làm thủ tục thu hồi đăng ký. Vì vậy, người bán muốn giữ lại giấy đăng ký và biển số là đang làm đúng quy định. Khi xem xe, hãy kiểm tra biển số trên xe có khớp với giấy đăng ký không, và thỏa thuận bằng văn bản ai sẽ làm thủ tục thu hồi, vào lúc nào."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Nếu được, hãy yêu cầu người bán cho tra xe trên dữ liệu xe bị mất cắp và dữ liệu đăng ký. Nếu không làm được, bước kiểm tra của công an khi sang tên sẽ phát hiện vấn đề, nhưng chỉ sau khi bạn đã trả tiền.",
+            "Chạy thử khi máy nguội. Kiểm tra xe nổ máy được không, phanh và đèn có hoạt động không, và xe có khói hay rò dầu không.",
+            "Lập giấy mua bán có ghi ngày, ghi tên hai bên, số căn cước, biển số, số khung, số máy và giá bán. Hai bên cùng ký."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Xe không có giấy tờ",
+          "text": "Xe không có giấy đăng ký thì không thể sang tên về tên bạn theo các thủ tục được mô tả ở đây. Giá rẻ không bù đắp được điều đó."
+        }
+      ]
+    },
+    {
+      "id": "sang-ten-xe-may-step-by-step",
+      "title": "Sang tên xe máy: quy trình từng bước",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sang tên xe máy gồm hai giai đoạn. Người bán thu hồi đăng ký cũ, sau đó người mua đăng ký xe về tên mình, theo Điều 16 và Điều 17 của [Thông tư 79/2024/TT-BCA](https://caselaw.vn/van-ban-phap-luat/411972-thong-tu-so-79-2024-tt-bca-ngay-15-11-2024-cua-bo-truong-bo-cong-an-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung) của Bộ Công an. Thông tư 37/2026/TT-BCA đã sửa đổi các quy định này từ ngày 8 tháng 6 năm 2026. Với xe máy, người mua đăng ký tại công an cấp xã nơi mình ở, [theo LuatVietnam](https://luatvietnam.vn/giao-thong/sang-ten-xe-khi-khong-tim-thay-chu-cu-863-95402-article.html)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Ký chứng từ chuyển quyền",
+              "text": "Người bán và người mua ký chứng từ chuyển quyền sở hữu. Từ ngày 8 tháng 6 năm 2026, hồ sơ chuyển quyền điện tử trên cổng dịch vụ công có giá trị pháp lý như chứng từ bằng giấy. Điều này chỉ áp dụng nếu tình trạng hôn nhân của chủ xe đã có trong cơ sở dữ liệu quốc gia về dân cư, [theo cổng thông tin tỉnh Hà Tĩnh](https://hatinh.gov.vn/vi/bai-viet/vneid-vnetraffic-chuan-bi-bo-sung-thong-tin-quan-trong-tu-thang-sau)."
+            },
+            {
+              "title": "Người bán thu hồi đăng ký cũ",
+              "text": "Trong vòng 30 ngày, người bán khai thu hồi trực tuyến hoặc tại cơ quan đăng ký. Người bán nộp tờ khai, hai bản dập số máy và số khung cùng bản sao chứng từ chuyển quyền. Người bán nộp lại giấy đăng ký và biển số, rồi nhận hai bản giấy chứng nhận thu hồi. Một bản sẽ giao cho bạn."
+            },
+            {
+              "title": "Nộp lệ phí trước bạ",
+              "text": "Nộp lệ phí trước bạ cho chiếc xe và giữ lại biên lai, vì hồ sơ đăng ký cần đến biên lai này. Số tiền phụ thuộc vào giá trị tính lệ phí của xe. Hãy hỏi cơ quan đăng ký hoặc cơ quan thuế để biết con số hiện hành."
+            },
+            {
+              "title": "Đăng ký xe về tên bạn",
+              "text": "Điền tờ khai đăng ký xe, mang xe đến để kiểm tra và nộp hồ sơ. Hồ sơ gồm chứng từ chuyển quyền, biên lai lệ phí trước bạ và giấy chứng nhận thu hồi."
+            },
+            {
+              "title": "Nhận giấy đăng ký và biển số mới",
+              "text": "Sau khi cơ quan đăng ký kiểm tra giấy tờ và xe, họ cấp giấy đăng ký và biển số mới. Bạn có thể nhận kết quả qua cổng dịch vụ công, qua bưu điện hoặc trực tiếp. Giấy đăng ký cũng có thể được xuất trình trong VNeID và VNeTraffic, [theo VietNamNet](https://vietnamnet.vn/en/vehicle-registration-records-to-go-digital-on-vneid-vnetraffic-from-june-8-2522468.html)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "text": "Lệ phí đăng ký và lệ phí trước bạ thay đổi theo thời gian, và các nguồn được đọc cho hướng dẫn này không thống nhất về mức hiện hành. Trước khi đi, hãy hỏi cơ quan công an sẽ đăng ký xe của bạn về mức phí hiện tại. Cơ quan công an có quyết định cuối cùng về hồ sơ."
+        }
+      ]
+    },
+    {
+      "id": "previous-owner-cannot-be-found",
+      "title": "Có sang tên xe máy được khi không tìm thấy chủ cũ không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có. Điều 32 của [Thông tư 79/2024/TT-BCA](https://caselaw.vn/van-ban-phap-luat/411972-thong-tu-so-79-2024-tt-bca-ngay-15-11-2024-cua-bo-truong-bo-cong-an-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung) cho phép người đang sử dụng chiếc xe đã qua nhiều đời chủ tự nộp hồ sơ. Đây là trường hợp mọi người hay tìm là 'thủ tục sang tên xe máy không cần chủ cũ'. Bạn nộp hồ sơ tại cơ quan đăng ký đang giữ hồ sơ của chiếc xe, và quy trình có thời gian chờ 30 ngày. [LSVN của Liên đoàn Luật sư Việt Nam](https://lsvn.vn/bo-cong-an-huong-dan-truong-hop-mua-xe-may-cu-theo-giay-viet-tay-khong-co-hop-dong-a171532.html) đã đưa tin về hướng dẫn của Bộ Công an về vấn đề này ngày 20 tháng 4 năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu tôi có giấy tờ của cả chủ xe và người bán gần nhất thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn có giấy tờ chuyển nhượng từ chủ xe đã đăng ký và từ người bán gần nhất cho bạn, cơ quan đăng ký sẽ giải quyết việc thu hồi trong vòng 2 ngày làm việc kể từ khi nhận hồ sơ đầy đủ. Đây là quy định tại Điều 32(3)(a)."
+        },
+        {
+          "type": "h3",
+          "text": "Nếu tôi chỉ có giấy viết tay, hoặc không có giấy tờ nào thì sao?"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Nộp hồ sơ tại nơi giữ hồ sơ xe",
+              "text": "Đến cơ quan đăng ký đang giữ hồ sơ của chiếc xe và đề nghị thu hồi với tư cách là người đang sử dụng xe."
+            },
+            {
+              "title": "Nhận giấy hẹn 30 ngày",
+              "text": "Cơ quan đăng ký lập biên bản vi phạm hành chính đối với chủ xe đã đăng ký. Họ cấp cho bạn một giấy cho phép dùng xe trong 30 ngày."
+            },
+            {
+              "title": "Cơ quan đăng ký kiểm tra",
+              "text": "Cơ quan đăng ký thông báo cho chủ xe đã đăng ký, niêm yết thông báo công khai và kiểm tra dữ liệu xe bị mất cắp và dữ liệu đăng ký."
+            },
+            {
+              "title": "Nhận giấy chứng nhận thu hồi",
+              "text": "Sau 30 ngày, nếu không có tranh chấp hay khiếu nại, cơ quan đăng ký xử lý việc phạt và cấp giấy chứng nhận thu hồi."
+            },
+            {
+              "title": "Đăng ký về tên bạn",
+              "text": "Đăng ký sang tên bằng hồ sơ nêu tại Điều 16(2) và theo thủ tục tại Điều 17(2). Đây cũng là hai bước cuối của quy trình sang tên thông thường."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "text": "Hãy giữ mọi giấy mua bán bạn có, kể cả giấy viết tay, và thông tin liên hệ của người đã bán xe cho bạn. Theo Điều 32(3)(a), các giấy tờ này có thể rút ngắn giai đoạn thu hồi xuống còn 2 ngày làm việc."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những điều hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Bạn có cần bằng lái để chạy xe không và người nước ngoài lấy bằng như thế nào: xem [bằng lái xe máy ở Việt Nam cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners).",
+            "Người nước ngoài có được đăng ký xe đứng tên mình hay không, và cần những giấy tờ nào. Các nguồn được đọc cho hướng dẫn này chưa làm rõ điều đó, vì vậy hãy hỏi cơ quan công an nơi bạn sẽ đăng ký.",
+            "Lệ phí đăng ký và mức lệ phí trước bạ hiện hành. Hãy hỏi cơ quan đăng ký hoặc cơ quan thuế.",
+            "Bán xe của bạn khi rời Việt Nam: xem [bán đồ trước khi rời Việt Nam](/selling-up-before-you-leave-vietnam)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Xe máy cũ ở Việt Nam giá bao nhiêu?",
+      "a": "Xe máy cũ của người bán cá nhân ở Việt Nam thường được rao trong khoảng từ năm đến hai mươi triệu đồng, theo các tin đăng trên Chợ Tốt Xe xem ngày 13 tháng 12 năm 2026. Những chiếc rẻ nhất đã dùng từ 12 đến 20 năm. Xe tay ga cỡ lớn đời từ 2018 trở lên có giá cao hơn. Đây chỉ là giá rao, người bán thường chấp nhận giá thấp hơn. Bạn xem bảng giá trong hướng dẫn này để có ví dụ theo từng mức ngân sách."
+    },
+    {
+      "q": "Mua xe máy cũ ở Việt Nam cần những giấy tờ gì?",
+      "a": "Để mua xe máy cũ ở Việt Nam, bạn cần giấy đăng ký xe đứng tên người bán, giấy tờ tùy thân của người bán và chứng từ chuyển quyền có chữ ký. Số khung, số máy và biển số trên giấy đăng ký phải khớp với chiếc xe. Theo Thông tư 79/2024/TT-BCA, người bán giữ lại giấy đăng ký và biển số, và phải làm thủ tục thu hồi đăng ký trong vòng 30 ngày. Sau đó bạn đăng ký xe về tên mình."
+    },
+    {
+      "q": "Thủ tục sang tên xe máy không cần chủ cũ được thực hiện thế nào?",
+      "a": "Sang tên xe máy khi không có chủ cũ được thực hiện theo Điều 32 của Thông tư 79/2024/TT-BCA. Người đang sử dụng xe nộp hồ sơ tại cơ quan đăng ký đang giữ hồ sơ xe. Cơ quan này lập biên bản vi phạm đối với chủ xe đã đăng ký và cấp giấy cho phép dùng xe trong 30 ngày. Sau đó, họ thông báo cho chủ xe và kiểm tra dữ liệu xe bị mất cắp. Nếu không ai tranh chấp, cơ quan đăng ký cấp giấy chứng nhận thu hồi sau 30 ngày. Người mua sau đó đăng ký xe về tên mình."
+    },
+    {
+      "q": "Đăng ký xe máy cũ về tên mình ở đâu tại Việt Nam?",
+      "a": "Theo LuatVietnam, xe máy cũ được đăng ký về tên người mua tại công an cấp xã nơi người mua ở. Người mua mang xe đến và nộp tờ khai đăng ký, chứng từ chuyển quyền, biên lai lệ phí trước bạ và giấy chứng nhận thu hồi. Từ ngày 8 tháng 6 năm 2026, kết quả có thể được nhận qua cổng dịch vụ công, qua bưu điện hoặc trực tiếp."
+    },
+    {
+      "q": "Tôi mua xe tay ga chỉ có giấy viết tay và không liên lạc được với chủ xe. Tôi vẫn sang tên được không?",
+      "a": "Xe tay ga chỉ mua bằng giấy viết tay vẫn có thể sang tên về người mua theo Điều 32 của Thông tư 79/2024/TT-BCA. Quy trình mất thêm ít nhất 30 ngày so với sang tên thông thường. Trong thời gian đó, cơ quan đăng ký liên hệ với chủ xe đã đăng ký và kiểm tra dữ liệu xe bị mất cắp. Hãy giữ giấy viết tay và thông tin liên hệ của người bán, vì chúng hỗ trợ cho hồ sơ của bạn."
+    },
+    {
+      "q": "Tôi sắp trả tiền mua xe máy cũ từ một người lạ. Nên kiểm tra gì trước?",
+      "a": "Trước khi trả tiền mua xe máy cũ, hãy đối chiếu giấy đăng ký xe với giấy tờ tùy thân của người bán. Sau đó so số khung, số máy và biển số trên giấy đăng ký với chính chiếc xe. Hãy chắc rằng các số đủ rõ để dập, vì khi sang tên cần hai bản dập. Thỏa thuận bằng văn bản ai sẽ làm thủ tục thu hồi đăng ký cũ. Đừng trả tiền mua xe không có giấy đăng ký."
+    },
+    {
+      "q": "Người bán có đưa tôi biển số và giấy đăng ký khi tôi mua xe máy cũ không?",
+      "a": "Không. Khi bán xe máy cũ, Điều 6 của Thông tư 79/2024/TT-BCA quy định chủ xe đã đăng ký giữ lại giấy đăng ký và biển số. Chủ xe không được giao chúng cho người mua. Trong vòng 30 ngày kể từ ngày lập giấy tờ mua bán, chủ xe phải làm thủ tục thu hồi đăng ký. Người mua nhận một bản giấy chứng nhận thu hồi và dùng nó để đăng ký xe."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Thông tư 79/2024/TT-BCA quy định về cấp, thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng",
+      "publisher": "Ministry of Public Security (text on Caselaw.vn)",
+      "url": "https://caselaw.vn/van-ban-phap-luat/411972-thong-tu-so-79-2024-tt-bca-ngay-15-11-2024-cua-bo-truong-bo-cong-an-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung"
+    },
+    {
+      "title": "VNeID, VNeTraffic chuẩn bị bổ sung thông tin quan trọng từ tháng sau",
+      "publisher": "Hà Tĩnh Provincial People's Committee portal",
+      "url": "https://hatinh.gov.vn/vi/bai-viet/vneid-vnetraffic-chuan-bi-bo-sung-thong-tin-quan-trong-tu-thang-sau"
+    },
+    {
+      "title": "Bộ Công an hướng dẫn trường hợp mua xe máy cũ theo giấy viết tay không có hợp đồng",
+      "publisher": "LSVN (Vietnam Lawyers' Federation)",
+      "url": "https://lsvn.vn/bo-cong-an-huong-dan-truong-hop-mua-xe-may-cu-theo-giay-viet-tay-khong-co-hop-dong-a171532.html"
+    },
+    {
+      "title": "Không liên lạc được chủ cũ, vẫn dễ dàng sang tên xe qua nhiều đời chủ",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-thong/sang-ten-xe-khi-khong-tim-thay-chu-cu-863-95402-article.html"
+    },
+    {
+      "title": "Lưu ý điểm mới về hồ sơ đăng ký sang tên xe từ 08/6/2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/h-vuc-khac/diem-moi-ve-ho-so-dang-ky-sang-ten-xe-tu-08-6-2026lin-883-109218-article.html"
+    },
+    {
+      "title": "Vehicle registration records to go digital on VNeID, VNeTraffic from June 8",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/en/vehicle-registration-records-to-go-digital-on-vneid-vnetraffic-from-june-8-2522468.html"
+    },
+    {
+      "title": "Mua bán xe máy TP Hồ Chí Minh",
+      "publisher": "Chợ Tốt Xe",
+      "url": "https://xe.chotot.com/mua-ban-xe-may-tp-ho-chi-minh"
+    },
+    {
+      "title": "Mua bán xe máy Hà Nội",
+      "publisher": "Chợ Tốt Xe",
+      "url": "https://xe.chotot.com/mua-ban-xe-may-ha-noi"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "leaving-vietnam-checklist-for-teachers"
+  ],
+  "lastChecked": "2026-12-13",
+  "images": {
+    "hero": {
+      "id": "f05facb4ce649b2b50cb01fdc22bc6866ec9c43d2657db32f997de796cbbee98",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai hình người không có khuôn mặt đứng cạnh một chiếc xe máy trên con đường nhiều cây xanh, phía trước là những tờ giấy trống và một chiếc chìa khóa.",
+      "caption": "Mua xe máy cũ từ người bán cá nhân ở Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "88f27477c138d0d835db5a4763bc5e06d88ebe816a1de13c4d9d70667ca35def",
+        "w": 1448,
+        "h": 1086,
+        "after": "checks-before-paying",
+        "alt": "Một chiếc xe máy được bao quanh bởi các hình minh họa cận cảnh về giấy đăng ký trống, khung xe, động cơ và biển số.",
+        "caption": "Đối chiếu giấy đăng ký, số khung, số máy và biển số trước khi trả tiền."
+      }
+    ]
+  }
+}

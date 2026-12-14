@@ -1,5 +1,5 @@
 {
-  "source": "68a3860b9b71f756",
+  "source": "8aab3a92628ffa17",
   "strings": {
     "Vietnam work permit for English teachers (2026)": "Разрешение на работу во Вьетнаме для преподавателей английского языка (2026)",
     "Decree 219 rules, the Saigon office, the document checklist, the apostille switch, the 6-month police check, fees, timing and fines for teaching without one.": "Правила Декрета 219, офис в Сайгоне, перечень документов, переход на апостиль, справка о несудимости не старше 6 месяцев, сборы, сроки и штрафы за преподавание без разрешения.",
@@ -217,6 +217,10 @@
     "Do I need my foreign degree recognised by the Ministry of Education first?": "Нужно ли сначала получить признание моего зарубежного диплома в Министерстве образования?",
     "Not for the work permit. Ministry of Education recognition is not part of the Decree 219 dossier; the authority takes your apostilled or legalised degree with a certified Vietnamese translation.": "Для разрешения на работу — нет. Признание Министерством образования не входит в пакет документов по Декрету 219; ведомство принимает ваш диплом с апостилем или легализацией с заверенным вьетнамским переводом.",
     "Are the work-permit rules about to change?": "Изменятся ли скоро правила получения разрешения на работу?",
-    "Possibly. A Ministry of Home Affairs draft amending Decree 219 would accept health certificates from abroad and stop asking for some documents already held in government databases, and the education ministry has drafted standards for foreign teachers. Neither was in force on 10 October 2026, so follow the current rules.": "Возможно. Проект Министерства внутренних дел о внесении поправок в Декрет 219 предполагает принимать медицинские справки, выданные за рубежом, и перестать запрашивать некоторые документы, которые уже есть в государственных базах данных. Министерство образования также подготовило проект стандартов для иностранных преподавателей. На 10 октября 2026 года ни то, ни другое не действовало, поэтому ориентируйтесь на текущие правила."
+    "Possibly. A Ministry of Home Affairs draft amending Decree 219 would accept health certificates from abroad and stop asking for some documents already held in government databases, and the education ministry has drafted standards for foreign teachers. Neither was in force on 10 October 2026, so follow the current rules.": "Возможно. Проект Министерства внутренних дел о внесении поправок в Декрет 219 предполагает принимать медицинские справки, выданные за рубежом, и перестать запрашивать некоторые документы, которые уже есть в государственных базах данных. Министерство образования также подготовило проект стандартов для иностранных преподавателей. На 10 октября 2026 года ни то, ни другое не действовало, поэтому ориентируйтесь на текущие правила.",
+    "A teacher and a school representative prepare symbolic permit paperwork beside an empty classroom.": "Преподаватель и представитель школы готовят символические документы для разрешения на работу рядом с пустым классом.",
+    "Work permits for English teachers in Vietnam.": "Разрешения на работу для преподавателей английского языка во Вьетнаме.",
+    "Hands arrange sheets with degree, briefcase, shield and stethoscope symbols inside an open folder.": "Руки раскладывают листы с символами диплома, портфеля, щита и стетоскопа внутри открытой папки.",
+    "Preparing the documents for a work permit application.": "Подготовка документов для заявления на разрешение на работу."
   }
 }

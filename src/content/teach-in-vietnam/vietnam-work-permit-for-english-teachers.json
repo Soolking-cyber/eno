@@ -704,5 +704,24 @@
   "how-to-become-an-english-teacher-in-vietnam",
   "teaching-job-scams-in-vietnam"
  ],
- "lastChecked": "2026-10-11"
+ "lastChecked": "2026-10-11",
+ "images": {
+  "hero": {
+   "id": "1dae95f72f0bf54a21551993d7786ef7414532c174edd555a5da587e7f8545ed",
+   "w": 1672,
+   "h": 941,
+   "alt": "A teacher and a school representative prepare symbolic permit paperwork beside an empty classroom.",
+   "caption": "Work permits for English teachers in Vietnam."
+  },
+  "figures": [
+   {
+    "id": "592b8e1ba9f7aba86615abec13a885971a5b4160555b601b6aefc0366be963ef",
+    "w": 1448,
+    "h": 1086,
+    "after": "document-checklist",
+    "alt": "Hands arrange sheets with degree, briefcase, shield and stethoscope symbols inside an open folder.",
+    "caption": "Preparing the documents for a work permit application."
+   }
+  ]
+ }
 }

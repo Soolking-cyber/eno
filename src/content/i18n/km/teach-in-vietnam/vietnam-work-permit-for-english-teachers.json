@@ -1,5 +1,5 @@
 {
- "source": "68a3860b9b71f756",
+ "source": "8aab3a92628ffa17",
  "strings": {
   "Vietnam work permit for English teachers (2026)": "លិខិតអនុញ្ញាតការងារនៅវៀតណាមសម្រាប់គ្រូបង្រៀនភាសាអង់គ្លេស (2026)",
   "Decree 219 rules, the Saigon office, the document checklist, the apostille switch, the 6-month police check, fees, timing and fines for teaching without one.": "វិធាននៃអនុក្រឹត្យ 219 ការិយាល័យសៃហ្គន បញ្ជីឯកសារត្រួតពិនិត្យ ការផ្លាស់ប្តូរ apostille ការពិនិត្យប្រវត្តិព្រហ្មទណ្ឌ 6 ខែ ថ្លៃសេវា ពេលវេលា និងការពិន័យសម្រាប់ការបង្រៀនដោយគ្មានលិខិតអនុញ្ញាត",
@@ -217,6 +217,10 @@
   "Do I need my foreign degree recognised by the Ministry of Education first?": "តើខ្ញុំត្រូវការឱ្យក្រសួងអប់រំទទួលស្គាល់សញ្ញាបត្របរទេសរបស់ខ្ញុំជាមុនសិនទេ?",
   "Not for the work permit. Ministry of Education recognition is not part of the Decree 219 dossier; the authority takes your apostilled or legalised degree with a certified Vietnamese translation.": "មិនមែនសម្រាប់លិខិតអនុញ្ញាតការងារទេ។ ការទទួលស្គាល់ពីក្រសួងអប់រំមិនមែនជាផ្នែកមួយនៃឯកសារ Decree 219 ទេ។ អាជ្ញាធរទទួលយកសញ្ញាបត្ររបស់អ្នកដែលមាន Apostille ឬបានធ្វើការផ្ទៀងផ្ទាត់ស្របច្បាប់ រួមជាមួយការបកប្រែជាភាសាវៀតណាមដែលបានផ្ទៀងផ្ទាត់។",
   "Are the work-permit rules about to change?": "តើវិធានលិខិតអនុញ្ញាតការងារកំពុងនឹងផ្លាស់ប្តូរឬ?",
-  "Possibly. A Ministry of Home Affairs draft amending Decree 219 would accept health certificates from abroad and stop asking for some documents already held in government databases, and the education ministry has drafted standards for foreign teachers. Neither was in force on 10 October 2026, so follow the current rules.": "ប្រហែលជា។ សេចក្តីព្រាងកែសម្រួលអនុក្រឹត្យ 219 របស់ក្រសួងមហាផ្ទៃ នឹងទទួលយកវិញ្ញាបនបត្រសុខភាពពីបរទេស ហើយបញ្ឈប់ការទាមទារឯកសារមួយចំនួន ដែលមានរួចហើយនៅក្នុងមូលដ្ឋានទិន្នន័យរដ្ឋាភិបាល ហើយក្រសួងអប់រំបានព្រាងស្តង់ដារសម្រាប់គ្រូបង្រៀនបរទេស។ ទាំងពីរនេះមិនទាន់មានប្រសិទ្ធភាពនៅថ្ងៃទី 10 តុលា 2026 ទេ ដូច្នេះសូមអនុវត្តតាមច្បាប់បច្ចុប្បន្ន។"
+  "Possibly. A Ministry of Home Affairs draft amending Decree 219 would accept health certificates from abroad and stop asking for some documents already held in government databases, and the education ministry has drafted standards for foreign teachers. Neither was in force on 10 October 2026, so follow the current rules.": "ប្រហែលជា។ សេចក្តីព្រាងកែសម្រួលអនុក្រឹត្យ 219 របស់ក្រសួងមហាផ្ទៃ នឹងទទួលយកវិញ្ញាបនបត្រសុខភាពពីបរទេស ហើយបញ្ឈប់ការទាមទារឯកសារមួយចំនួន ដែលមានរួចហើយនៅក្នុងមូលដ្ឋានទិន្នន័យរដ្ឋាភិបាល ហើយក្រសួងអប់រំបានព្រាងស្តង់ដារសម្រាប់គ្រូបង្រៀនបរទេស។ ទាំងពីរនេះមិនទាន់មានប្រសិទ្ធភាពនៅថ្ងៃទី 10 តុលា 2026 ទេ ដូច្នេះសូមអនុវត្តតាមច្បាប់បច្ចុប្បន្ន។",
+  "A teacher and a school representative prepare symbolic permit paperwork beside an empty classroom.": "គ្រូបង្រៀន និងតំណាងសាលា រៀបចំឯកសារលិខិតអនុញ្ញាតជានិមិត្តសញ្ញា នៅក្បែរថ្នាក់រៀនទទេ។",
+  "Work permits for English teachers in Vietnam.": "លិខិតអនុញ្ញាតការងារសម្រាប់គ្រូបង្រៀនភាសាអង់គ្លេសនៅវៀតណាម។",
+  "Hands arrange sheets with degree, briefcase, shield and stethoscope symbols inside an open folder.": "ដៃកំពុងតម្រៀបសន្លឹកក្រដាស់ដែលមាននិមិត្តសញ្ញាសញ្ញាបត្រ ករណ៍ដាក់ឯកសារ ខែល និងស្ទេតូស្កុប នៅក្នុងថតបើក។",
+  "Preparing the documents for a work permit application.": "ការរៀបចំឯកសារសម្រាប់ដាក់ពាក្យស្នើសុំលិខិតអនុញ្ញាតការងារ។"
  }
 }
