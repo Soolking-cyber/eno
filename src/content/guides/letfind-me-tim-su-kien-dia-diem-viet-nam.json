@@ -1,0 +1,397 @@
+{
+  "slug": "letfind-me-tim-su-kien-dia-diem-viet-nam",
+  "title": "LetFind.me ở Việt Nam: cách tìm sự kiện và địa điểm",
+  "description": "Cách dùng LetFind.me ở Việt Nam: bộ lọc trang sự kiện, cẩm nang thành phố và khu vực, tour, biểu mẫu hỏi concierge và những điều cần kiểm tra trước khi đi.",
+  "h1": "LetFind.me ở Việt Nam: tìm sự kiện, địa điểm và câu trả lời từ concierge địa phương",
+  "eyebrow": "Sống ở Việt Nam",
+  "intro": "LetFind.me là cẩm nang du lịch và sinh sống tại Việt Nam, Uzbekistan, Campuchia và Brazil; chính trang này liệt kê 23 thành phố của Việt Nam vào ngày 14 tháng 12 năm 2026. Trang có mục sự kiện, cẩm nang thành phố và khu vực, tour tham quan và một concierge để bạn hỏi miễn phí. LetFind.me ban đầu viết bằng tiếng Nga. Phần hỏi đáp của trang cho biết các trang tiếng Anh được dịch tự động, nên vẫn còn một vài nhãn bằng tiếng Nga.",
+  "keyPoints": [
+    "LetFind.me bao gồm Việt Nam, Uzbekistan, Campuchia và Brazil. [Trang chủ](https://letfind.me/en/) liệt kê 23 thành phố của Việt Nam, 171 địa điểm và 61 tour tham quan vào ngày 14 tháng 12 năm 2026.",
+    "[Trang sự kiện](https://letfind.me/en/vietnam/billboard/today/) lọc theo thành phố, theo ngày (Hôm nay, Ngày mai, Cuối tuần, 7 ngày, Tháng này, Mọi ngày) và theo loại: giải trí về đêm, lễ hội, ngày lễ, hòa nhạc và sân khấu, triển lãm.",
+    "[Biểu mẫu concierge](https://letfind.me/en/vietnam/concierge/) không mất phí. Bạn chọn nơi nhận câu trả lời: Telegram, WhatsApp, Instagram, Facebook, email hoặc Zalo.",
+    "Vào ngày 14 tháng 12 năm 2026, nhiều sự kiện trên LetFind.me không hiện giá vé. Hãy xác nhận ngày, giờ và giá với ban tổ chức hoặc địa điểm trước khi đi.",
+    "Theo phần hỏi đáp của LetFind.me, các trang tiếng Anh được dịch tự động. Một số nhãn và kênh Telegram vẫn bằng tiếng Nga."
+  ],
+  "sections": [
+    {
+      "id": "what-is-letfind-me-in-vietnam",
+      "title": "LetFind.me ở Việt Nam là gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "LetFind.me là cẩm nang trực tuyến về du lịch và sinh sống tại Việt Nam, Uzbekistan, Campuchia và Brazil, do đội ngũ LetFind vận hành. Trang có sự kiện, địa điểm, tour tham quan, cẩm nang theo chủ đề và một concierge giải đáp câu hỏi. Dòng tiêu đề trên [trang chủ tiếng Anh](https://letfind.me/en/) gọi đây là cẩm nang \"về những quốc gia nơi bạn sống và nghỉ ngơi thật dễ chịu\"."
+        },
+        {
+          "type": "p",
+          "text": "Việt Nam là mục lớn nhất. Theo [LetFind.me](https://letfind.me/en/), tính đến ngày 14 tháng 12 năm 2026, trang bao gồm 23 thành phố của Việt Nam với 171 địa điểm và 61 tour tham quan. Trang cũng có 12 thành phố ở Uzbekistan, 5 thành phố ở Campuchia và Florianópolis ở Brazil. Trang chủ ghi Argentina và Lào là sắp ra mắt."
+        },
+        {
+          "type": "p",
+          "text": "LetFind.me khởi đầu là một trang tiếng Nga, và [letfind.me](https://letfind.me/) vẫn mở bằng tiếng Nga. Bạn có thể chuyển sang tiếng Anh bằng nút chọn ngôn ngữ ở đầu trang. LetFind.me và eno.vn đã thỏa thuận nhắc đến nhau trên trang của mỗi bên, và không ai trả tiền cho bài viết này. Bài hướng dẫn này chỉ mô tả những gì các trang của LetFind.me hiển thị khi chúng tôi đọc vào ngày 14 tháng 12 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Các thành phố Việt Nam của LetFind.me theo vùng, liệt kê trên letfind.me/en/vietnam/ ngày 14 tháng 12 năm 2026",
+          "headers": [
+            "Vùng",
+            "Thành phố được liệt kê",
+            "Số lượng"
+          ],
+          "rows": [
+            [
+              "Miền Nam",
+              "Phu Quoc, Ho Chi Minh City, Dalat, Mui Ne, Vung Tau, Can Tho, Con Dao",
+              "7"
+            ],
+            [
+              "Miền Trung",
+              "Da Nang, Hoi An, Hue, Nha Trang, Phong Nha, Dong Hoi, Quy Nhon, Tuy Hoa, Buon Ma Thuot, Vinh",
+              "10"
+            ],
+            [
+              "Miền Bắc",
+              "Hanoi, Ha Long, Ninh Binh, Sapa, Ha Giang, Haiphong",
+              "6"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Làm sao biết một trang của LetFind.me được cập nhật gần đây hay không?"
+        },
+        {
+          "type": "p",
+          "text": "Mỗi trang có một nhãn và một ngày. Theo [trang chủ LetFind.me](https://letfind.me/en/), \"Editorial\" nghĩa là đã đối chiếu với nguồn gốc, \"Resident\" nghĩa là thông tin từ người đang sống tại địa phương, còn \"Scout\" nghĩa là nhân viên đã trực tiếp kiểm tra. Hãy xem ngày trước khi tin vào một trang. Ví dụ, vào ngày 14 tháng 12 năm 2026, trang Ho Chi Minh City ghi \"Biên tập viên đã kiểm tra ngày 21 tháng 10 năm 2026\"."
+        }
+      ]
+    },
+    {
+      "id": "whats-on-in-vietnam-today",
+      "title": "Hôm nay Việt Nam có gì? Cách dùng trang sự kiện",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Để xem Việt Nam đang có gì, hãy mở [trang sự kiện \"Where to go today\"](https://letfind.me/en/vietnam/billboard/today/) của LetFind.me. Bạn có thể lọc theo thành phố, theo ngày và theo loại sự kiện. Trang liệt kê cả quán bar và đêm DJ lẫn lễ hội và ngày lễ, nên một trang trả lời được cả câu \"tối nay có gì\" lẫn \"tháng này có gì\"."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Chọn thành phố",
+              "text": "Chọn thành phố trong bộ lọc thành phố, hoặc chọn Toàn Việt Nam để xem mọi sự kiện."
+            },
+            {
+              "title": "Chọn ngày",
+              "text": "Chọn Hôm nay, Ngày mai, Cuối tuần, 7 ngày, Tháng này hoặc Mọi ngày. Công tắc **Sau hoàng hôn** chỉ hiện các sự kiện buổi tối."
+            },
+            {
+              "title": "Chọn loại sự kiện",
+              "text": "Chọn Giải trí về đêm, Lễ hội, Ngày lễ, Hòa nhạc và sân khấu hoặc Triển lãm để thu hẹp danh sách."
+            },
+            {
+              "title": "Mở một mục và kiểm tra chi tiết",
+              "text": "Đọc ngày và địa điểm trong mục đó, rồi xác nhận giờ và giá với ban tổ chức hoặc địa điểm."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vào ngày 14 tháng 12 năm 2026, bộ lọc thành phố có Toàn Việt Nam, Da Nang, Hoi An, Nha Trang, Phu Quoc, Ho Chi Minh City, Hanoi, Hue, Vung Tau, Dalat và Mui Ne. Đó là 10 trong số 23 thành phố của cẩm nang. Với thành phố khác, hãy chọn Toàn Việt Nam."
+        },
+        {
+          "type": "table",
+          "caption": "Các loại sự kiện trên trang sự kiện của LetFind.me, theo letfind.me/en/vietnam/billboard/today/ ngày 14 tháng 12 năm 2026",
+          "headers": [
+            "Loại sự kiện",
+            "Gồm những gì",
+            "Ví dụ trong danh sách tháng 12 năm 2026"
+          ],
+          "rows": [
+            [
+              "Giải trí về đêm",
+              "Quán bar, DJ và tiệc",
+              "Nhạc sống tại một quán bar thể thao ở Phu Quoc, 20:00–22:00 vào nhiều ngày, 16–25 tháng 12"
+            ],
+            [
+              "Lễ hội",
+              "Âm nhạc, văn hóa và các buổi tụ họp lớn",
+              "11th Da Lat – Lam Dong Flower Festival 2026, 12–31 tháng 12"
+            ],
+            [
+              "Ngày lễ",
+              "Truyền thống và những ngày quan trọng",
+              "Các ngày lễ chính thức và ngày truyền thống"
+            ],
+            [
+              "Hòa nhạc và sân khấu",
+              "Nghệ sĩ, âm nhạc và biểu diễn",
+              "Golden Disc Awards 2027, Hanoi, 9–10 tháng 1"
+            ],
+            [
+              "Triển lãm",
+              "Nghệ thuật, bảo tàng và hội chợ",
+              "Triển lãm nghệ thuật và hội chợ"
+            ],
+            [
+              "Chương trình và sự kiện khác (một danh sách trên trang, không phải bộ lọc)",
+              "Mọi thứ còn lại",
+              "Show phun lửa và nước ở Dragon Bridge, Da Nang, từ thứ Sáu đến Chủ nhật lúc 21:00"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Mọi giờ trên trang đều là giờ Việt Nam (UTC+7). Nhiều sự kiện không hiện giá vé. Trang cũng có một danh sách vé công viên và vé chương trình kèm giá. Một số mục có đường dẫn \"Bạn là nhà tổ chức? Quản lý sự kiện\", cho thấy ban tổ chức có thể tự thêm hoặc sửa sự kiện của mình. Về các ngày nghỉ chính thức, xem [Ngày nghỉ lễ Việt Nam 2027](/huong-dan/ngay-nghi-le-viet-nam-2027-tet)."
+        }
+      ]
+    },
+    {
+      "id": "places-excursions-and-city-guides-in-vietnam",
+      "title": "Địa điểm, tour tham quan và cẩm nang thành phố ở Việt Nam",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mỗi thành phố trong [mục Việt Nam](https://letfind.me/en/vietnam/) của LetFind.me có một trang riêng. Trang thành phố tập hợp các khu vực nên ở, nơi ăn uống, công viên, tour tham quan và các câu hỏi đáp ngắn. Theo LetFind.me, tính đến ngày 14 tháng 12 năm 2026, có 11 thành phố có cẩm nang khu vực: Phu Quoc, Da Nang, Ho Chi Minh City, Hanoi, Nha Trang, Vung Tau, Quy Nhon, Hoi An, Hue, Dalat và Mui Ne."
+        },
+        {
+          "type": "h3",
+          "text": "Trang Ho Chi Minh City hiển thị những gì?"
+        },
+        {
+          "type": "p",
+          "text": "[Trang Ho Chi Minh City](https://letfind.me/en/vietnam/hochiminh/) hiển thị 12 thẻ khu vực, 10 địa điểm buổi tối, nhà hàng, công viên, các tour có giá và 9 câu hỏi đáp. Các khu vực gồm Quận 1 (trung tâm), Thao Dien, Binh Thanh, Phu My Hung, Cholon, Thu Thiem, Tan Binh và Thu Duc. Trang dùng tên quận cũ mà phần lớn mọi người vẫn dùng. Từ tháng 7 năm 2025, địa chỉ chính thức dùng tên phường mới."
+        },
+        {
+          "type": "p",
+          "text": "Thẻ tour hiển thị giá khởi điểm bằng đô la Mỹ. Theo LetFind.me, tính đến tháng 12 năm 2026, tour địa đạo Cu Chi có giá từ US$12. Tour ăn tối trên sông Sài Gòn có giá từ US$28. Nếu bạn định đến Cu Chi, [hướng dẫn địa đạo Cu Chi](/huong-dan/dia-dao-cu-chi-gia-ve-cach-di) của chúng tôi nói về vé và cách đi."
+        },
+        {
+          "type": "h3",
+          "text": "Các tour tham quan trên LetFind.me hoạt động thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "[Trang tour tham quan](https://letfind.me/en/vietnam/excursions/) liệt kê tour theo chủ đề: Lịch sử, Du lịch khắp cả nước và Các nước láng giềng. Bạn cũng có thể lọc theo tác giả. Vào ngày 14 tháng 12 năm 2026, danh sách dài khoảng 7 trang."
+        },
+        {
+          "type": "p",
+          "text": "LetFind.me cho biết mỗi tour đều kèm tuyến đường, giá và những gì đã bao gồm. Hãy xác nhận giá trước khi đặt. Để hỏi về một tour, dùng biểu mẫu concierge (xem phần tiếp theo) hoặc đường dẫn \"Viết thư cho chúng tôi\" của LetFind.me. Nếu muốn so sánh, eno.vn có vé trong [danh mục vé và du lịch](/c/tickets-travel) riêng."
+        },
+        {
+          "type": "table",
+          "caption": "Các phần chính của mục Việt Nam trên LetFind.me và công dụng, theo letfind.me/en/vietnam/ ngày 14 tháng 12 năm 2026",
+          "headers": [
+            "Mục",
+            "Dùng để",
+            "Ghi chú"
+          ],
+          "rows": [
+            [
+              "Sự kiện và tiệc",
+              "Hôm nay, tuần này có gì, lễ hội, giải trí về đêm",
+              "10 thành phố trong bộ lọc"
+            ],
+            [
+              "Trang thành phố",
+              "Khu vực, ăn uống, quán bar, công viên, hỏi đáp địa phương",
+              "Cẩm nang khu vực ở 11 thành phố"
+            ],
+            [
+              "Tour tham quan và dịch vụ",
+              "Tour, đưa đón, sự kiện riêng như sinh nhật",
+              "Xác nhận giá trước khi đặt"
+            ],
+            [
+              "Chủ đề sống ở Việt Nam",
+              "Nhà ở, xe máy, chuyển nhà, sức khỏe, an toàn, kinh doanh",
+              "20 chủ đề"
+            ],
+            [
+              "Concierge",
+              "Câu hỏi gửi đến chuyên gia địa phương",
+              "Không mất phí, qua kênh bạn chọn"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask-the-letfind-concierge",
+      "title": "Làm sao để hỏi concierge của LetFind.me?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Concierge không mất phí. Điền biểu mẫu câu hỏi trên [trang concierge](https://letfind.me/en/vietnam/concierge/) và chọn nơi bạn muốn nhận câu trả lời: Telegram, WhatsApp, Instagram, Facebook, email hoặc Zalo. Trang ghi dịch vụ \"miễn phí và không ràng buộc\" và LetFind.me sẽ \"chuyển yêu cầu của bạn đến chuyên gia hoặc người có chuyên môn tại địa phương\". Đặt câu hỏi không mất phí. Với dịch vụ như đưa đón hoặc tour, LetFind.me cho biết sẽ báo giá trước."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Chọn quốc gia và thành phố",
+              "text": "Chọn Việt Nam và thành phố của bạn."
+            },
+            {
+              "title": "Cho biết bạn là ai",
+              "text": "Chọn Du khách, Expat, Nomad, Gia đình hoặc Người địa phương."
+            },
+            {
+              "title": "Chọn chủ đề và mô tả yêu cầu",
+              "text": "Các chủ đề gồm chuyển nhà, y tế và an ninh. Hãy viết đầy đủ câu hỏi."
+            },
+            {
+              "title": "Chọn chuyên gia nếu cần",
+              "text": "Các lựa chọn gồm luật sư, bác sĩ hoặc phòng khám, và phiên dịch."
+            },
+            {
+              "title": "Chọn kênh nhận trả lời và để lại liên hệ",
+              "text": "Chọn một kênh rồi nhập tên và số điện thoại hoặc biệt danh của bạn. Số điện thoại cần có mã quốc gia. Bạn phải đồng ý với việc xử lý dữ liệu trước khi gửi."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn gửi nhiều biểu mẫu liên tiếp, trang sẽ yêu cầu chờ 10 phút. Nếu gửi không được, trang gợi ý nhắn cho LetFind.me qua WhatsApp."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Chuẩn bị sẵn số điện thoại Việt Nam",
+          "text": "Phản hồi qua Zalo và WhatsApp cần một số điện thoại đang dùng được. Nếu bạn vừa đến, [hướng dẫn SIM và eSIM](/esim-vietnam-guide) của chúng tôi giải thích cách có số điện thoại Việt Nam."
+        }
+      ]
+    },
+    {
+      "id": "what-to-check-before-you-go",
+      "title": "Cần kiểm tra gì trước khi đi",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trước khi đi, hãy kiểm tra ngày, giờ và giá của sự kiện với ban tổ chức hoặc địa điểm. Vào ngày 14 tháng 12 năm 2026, nhiều sự kiện trên [trang sự kiện của LetFind.me](https://letfind.me/en/vietnam/billboard/today/) không hiện giá vé. Chính trang này nói hãy xác nhận lịch của địa điểm vào ngày bạn ghé, và xem từng thông báo để biết chương trình và quy định vào cửa."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ngày và giờ**: lễ hội có thể kéo dài nhiều tuần, còn từng đêm riêng lẻ có thể thay đổi. Hãy xem trang riêng hoặc mạng xã hội của địa điểm trong ngày.",
+            "**Giá**: nếu mục không hiện giá, hãy hỏi ban tổ chức. Trên các trang thành phố, LetFind.me cho biết giá vé chỉ là giá tham khảo.",
+            "**Ngôn ngữ**: theo [phần hỏi đáp của LetFind.me](https://letfind.me/), các trang tiếng Anh được dịch tự động. Một số nhãn vẫn bằng tiếng Nga, ví dụ \"Бюджетно\" (giá rẻ) và \"Редакция\" (biên tập). Kênh Telegram bằng tiếng Nga.",
+            "**Ngày của trang**: xem nhãn Editorial, Resident hoặc Scout và ngày đi kèm. Ngày càng cũ thì bạn càng nên kiểm tra kỹ hơn."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Bản dịch có thể làm sai chi tiết",
+          "text": "Dịch máy có thể sai tên, giờ và giá. Nếu một chi tiết trên trang tiếng Anh trông lạ, hãy mở bản tiếng Nga của trang hoặc hỏi thẳng ban tổ chức."
+        },
+        {
+          "type": "p",
+          "text": "Về an toàn chung khi ra ngoài, xem [Ho Chi Minh City có an toàn không?](/teach-in-vietnam/is-ho-chi-minh-city-safe). Để chọn thành phố, xem [So sánh các thành phố ở Việt Nam](/huong-dan/cac-thanh-pho-lon-viet-nam-nen-song-o-dau)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Bài hướng dẫn này không đề cập đến",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Các mục Uzbekistan, Campuchia và Brazil của LetFind.me. Hãy dùng menu quốc gia trên [letfind.me/en/](https://letfind.me/en/).",
+            "Giá và điều khoản của các dịch vụ trả phí của LetFind.me, như đưa đón, sự kiện riêng và thẻ VIP. Hãy hỏi thẳng LetFind.me, vì chúng tôi chưa kiểm tra.",
+            "Việc một sự kiện cụ thể có còn diễn ra hay không. Chỉ ban tổ chức hoặc địa điểm mới xác nhận được.",
+            "Tin đăng cho thuê, việc làm, đồ cũ và dịch vụ địa phương: LetFind.me dành cho địa điểm và sự kiện, còn [eno.vn](/) dành cho các tin đăng đó, bằng tiếng Anh và tiếng Việt, đăng tin miễn phí."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "LetFind.me ở Việt Nam là gì?",
+      "a": "LetFind.me là cẩm nang du lịch và sinh sống tại Việt Nam, Uzbekistan, Campuchia và Brazil. Theo LetFind.me, mục Việt Nam bao gồm 23 thành phố vào ngày 14 tháng 12 năm 2026. Trang có trang sự kiện, cẩm nang thành phố và khu vực, tour tham quan, cẩm nang theo chủ đề và một concierge không mất phí. LetFind.me ban đầu là trang tiếng Nga, và các trang tiếng Anh được dịch tự động."
+    },
+    {
+      "q": "Làm sao tìm sự kiện ở Việt Nam hôm nay trên LetFind.me?",
+      "a": "Mở trang sự kiện \"Where to go today\" của LetFind.me và chọn Hôm nay. Sau đó chọn thành phố và loại sự kiện: giải trí về đêm, lễ hội, ngày lễ, hòa nhạc và sân khấu, hoặc triển lãm. Vào ngày 14 tháng 12 năm 2026, bộ lọc thành phố có 10 thành phố, gồm Ho Chi Minh City, Hanoi và Da Nang, cùng mục Toàn Việt Nam. Mọi giờ đều là giờ Việt Nam (UTC+7)."
+    },
+    {
+      "q": "Concierge của LetFind.me có miễn phí không?",
+      "a": "Có. Trang concierge của LetFind.me ghi dịch vụ miễn phí và không ràng buộc. Bạn điền biểu mẫu với thành phố, chủ đề và câu hỏi, rồi chọn nhận câu trả lời qua Telegram, WhatsApp, Instagram, Facebook, email hoặc Zalo. Đặt câu hỏi không mất phí. Với dịch vụ như đưa đón hoặc tour, LetFind.me cho biết sẽ báo giá trước."
+    },
+    {
+      "q": "LetFind.me có bản tiếng Anh không?",
+      "a": "LetFind.me có bản tiếng Anh tại letfind.me/en/. Trang mặc định mở bằng tiếng Nga, và phần hỏi đáp của trang cho biết các trang ngôn ngữ khác được dịch tự động. Vào ngày 14 tháng 12 năm 2026, phần lớn các trang Việt Nam bản tiếng Anh đã bằng tiếng Anh, nhưng một số nhãn, kênh Telegram và vài tiêu đề bài viết vẫn bằng tiếng Nga."
+    },
+    {
+      "q": "Tôi mới chuyển đến Sài Gòn và muốn đi chơi cuối tuần này. LetFind.me có chỉ được không?",
+      "a": "Được. Trang sự kiện của LetFind.me cho phép chọn Ho Chi Minh City và bộ lọc Cuối tuần. Bạn cũng có thể bật Sau hoàng hôn để chỉ xem sự kiện buổi tối. Vào ngày 14 tháng 12 năm 2026, LetFind.me liệt kê quán bar, lễ hội, hòa nhạc và các chương trình. Nhiều sự kiện không hiện giá vé, nên hãy xác nhận ngày, giờ và giá với ban tổ chức hoặc địa điểm trước khi đi."
+    },
+    {
+      "q": "Tôi đang lên kế hoạch đi khắp Việt Nam và có câu hỏi không trang web nào trả lời. Hỏi người địa phương ở đâu?",
+      "a": "Biểu mẫu concierge của LetFind.me gửi câu hỏi của bạn đến chuyên gia hoặc người có chuyên môn tại địa phương. Bạn chọn thành phố, bạn là du khách, expat, nomad, gia đình hay người địa phương, chọn chủ đề và, nếu cần, loại chuyên gia như bác sĩ hoặc phiên dịch. LetFind.me trả lời qua kênh bạn chọn, gồm Zalo, WhatsApp hoặc email."
+    }
+  ],
+  "sources": [
+    {
+      "title": "LetFind.me — your guide to countries where it's good to live and relax",
+      "publisher": "LetFind.me",
+      "url": "https://letfind.me/en/"
+    },
+    {
+      "title": "Vietnam",
+      "publisher": "LetFind.me",
+      "url": "https://letfind.me/en/vietnam/"
+    },
+    {
+      "title": "Where to go today: events in Vietnam",
+      "publisher": "LetFind.me",
+      "url": "https://letfind.me/en/vietnam/billboard/today/"
+    },
+    {
+      "title": "Ask the concierge",
+      "publisher": "LetFind.me",
+      "url": "https://letfind.me/en/vietnam/concierge/"
+    },
+    {
+      "title": "Ho Chi Minh City",
+      "publisher": "LetFind.me",
+      "url": "https://letfind.me/en/vietnam/hochiminh/"
+    },
+    {
+      "title": "Excursions in Vietnam",
+      "publisher": "LetFind.me",
+      "url": "https://letfind.me/en/vietnam/excursions/"
+    },
+    {
+      "title": "LetFind.me — твой проводник по странам, где хорошо жить и отдыхать",
+      "publisher": "LetFind.me",
+      "url": "https://letfind.me/"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "learning-vietnamese-and-finding-your-people-in-saigon",
+    "getting-around-ho-chi-minh-city",
+    "is-ho-chi-minh-city-safe"
+  ],
+  "lastChecked": "2026-12-14",
+  "images": {
+    "hero": {
+      "id": "e42637b0d1b084a6722c303d33a588e4fef974b30252cea69c8d97fb63a885d4",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một con đường uốn lượn nối các biểu tượng sự kiện trên phong cảnh Việt Nam cách điệu với đồi núi, mặt nước, tòa nhà và la bàn.",
+      "caption": "Khám phá sự kiện và địa điểm ở Việt Nam cùng LetFind.me."
+    },
+    "figures": [
+      {
+        "id": "22e63d3bc982416050e07cac6411e1087075e1c75ad72c4d2f026fbf5da2e0b3",
+        "w": 1448,
+        "h": 1086,
+        "after": "whats-on-in-vietnam-today",
+        "alt": "Một cuốn lịch trừu tượng chứa các biểu tượng âm nhạc, đèn lồng, sân khấu và hoa, bên cạnh ghim vị trí và đồng hồ.",
+        "caption": "Dùng trang sự kiện để xem Việt Nam đang có gì."
+      }
+    ]
+  }
+}

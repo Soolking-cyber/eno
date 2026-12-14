@@ -1,0 +1,451 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "Under Decree 10/2022/ND-CP as amended by Decree 175/2025/ND-CP, a motorbike pays 2% of its taxable price at its first registration and 1% from the second registration on.",
+        "vi": "Theo Nghị định 10/2022/NĐ-CP đã sửa đổi bởi Nghị định 175/2025/NĐ-CP, xe máy nộp 2% giá tính lệ phí trước bạ khi đăng ký lần đầu và 1% từ lần thứ hai trở đi."
+      },
+      "q": {
+        "en": "How much is the registration fee on a motorbike in Vietnam?",
+        "vi": "Lệ phí trước bạ xe máy là bao nhiêu?"
+      }
+    },
+    {
+      "a": {
+        "en": "A passenger car with up to 9 seats pays 10% at its first registration. A province may raise this by up to half, so the rate can be anywhere from 10% to 15% depending on where the car is registered.",
+        "vi": "Ô tô chở người từ 9 chỗ trở xuống nộp 10% khi đăng ký lần đầu. Tỉnh được tăng thêm tối đa 50%, nên mức thu có thể từ 10% đến 15% tùy nơi đăng ký."
+      },
+      "q": {
+        "en": "How much is the registration fee on a new car?",
+        "vi": "Lệ phí trước bạ ô tô mới là bao nhiêu?"
+      }
+    },
+    {
+      "a": {
+        "en": "From the second registration on, a car pays 2% of its taxable price anywhere in the country. The taxable price of a used car takes account of its remaining value, so it is lower than the price when new.",
+        "vi": "Từ lần đăng ký thứ hai trở đi, ô tô nộp 2% giá tính lệ phí trước bạ, áp dụng thống nhất trên cả nước. Giá tính lệ phí của xe cũ được tính theo giá trị còn lại, nên thấp hơn giá xe mới."
+      },
+      "q": {
+        "en": "How much is the fee on a used car?",
+        "vi": "Mua ô tô cũ nộp lệ phí trước bạ bao nhiêu?"
+      }
+    },
+    {
+      "a": {
+        "en": "On the taxable price for the model in the official price table, or on the price on the invoice if that is higher. The tax office decides the figure when you declare the fee.",
+        "vi": "Tính trên giá của mẫu xe trong bảng giá tính lệ phí trước bạ, hoặc giá trên hóa đơn nếu cao hơn. Cơ quan thuế xác định con số này khi bạn kê khai."
+      },
+      "q": {
+        "en": "Which price is the fee worked out on?",
+        "vi": "Lệ phí trước bạ tính trên giá nào?"
+      }
+    },
+    {
+      "a": {
+        "en": "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.",
+        "vi": "Không. Công cụ chạy trên trình duyệt của bạn, và những gì bạn nhập không được lưu hay gửi đi đâu."
+      },
+      "q": {
+        "en": "Is anything I type stored?",
+        "vi": "Những gì tôi nhập có được lưu không?"
+      }
+    }
+  ],
+  "slug": "vehicle-registration-fee-calculator",
+  "intro": {
+    "en": "The registration fee is the taxable price of the vehicle times the fee rate for its kind, its registration and its province. Enter the price, choose the kind of vehicle and whether this is its first registration, and for a passenger car enter your province's rate. You will see the rate that applies, the fee, and the price with the fee added.",
+    "vi": "Lệ phí trước bạ bằng giá tính lệ phí của xe nhân với mức thu theo loại xe, lần đăng ký và tỉnh nơi đăng ký. Nhập giá xe, chọn loại xe và cho biết đây có phải lần đăng ký đầu tiên không. Nếu là ô tô chở người, nhập thêm mức thu của tỉnh bạn. Bạn sẽ thấy mức thu áp dụng, số lệ phí phải nộp và tổng số tiền gồm cả giá xe."
+  },
+  "notes": [
+    {
+      "text": {
+        "en": "The rate typed is above the legal ceiling of 15%, so 15% is used.",
+        "vi": "Mức bạn nhập vượt mức trần 15% theo quy định, nên công cụ dùng 15%."
+      },
+      "when": "kind != 1 and kind != 4 and registration == 1 and provinceRate > carRate * (1 + provinceRaiseCap / 100)"
+    },
+    {
+      "text": {
+        "en": "The rate typed is below the national rate of 10%, which a province cannot lower, so 10% is used.",
+        "vi": "Mức bạn nhập thấp hơn mức chung 10%, mà tỉnh không được giảm, nên công cụ dùng 10%."
+      },
+      "when": "kind != 1 and kind != 4 and registration == 1 and provinceRate < carRate"
+    },
+    {
+      "text": {
+        "en": "Double-cab pick-ups and vans pay 60% of the passenger car's first-registration rate.",
+        "vi": "Xe pick-up cabin kép và xe VAN nộp bằng 60% mức thu lần đầu của ô tô chở người."
+      },
+      "when": "kind == 3 and registration == 1"
+    }
+  ],
+  "rates": [
+    {
+      "id": "motorbikeRate",
+      "asOf": "2026-12-13",
+      "unit": "percent",
+      "label": {
+        "en": "Motorbike, first registration",
+        "vi": "Xe máy, nộp lần đầu"
+      },
+      "value": 2,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "motorbikeRepeatRate",
+      "asOf": "2026-12-13",
+      "unit": "percent",
+      "label": {
+        "en": "Motorbike, second registration on",
+        "vi": "Xe máy, nộp từ lần thứ hai"
+      },
+      "value": 1,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "carRate",
+      "asOf": "2026-12-13",
+      "unit": "percent",
+      "label": {
+        "en": "Passenger car up to 9 seats, first registration",
+        "vi": "Ô tô chở người đến 9 chỗ, nộp lần đầu"
+      },
+      "value": 10,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "carRepeatRate",
+      "asOf": "2026-12-13",
+      "unit": "percent",
+      "label": {
+        "en": "Car, second registration on",
+        "vi": "Ô tô, nộp từ lần thứ hai"
+      },
+      "value": 2,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "otherCarRate",
+      "asOf": "2026-12-13",
+      "unit": "percent",
+      "label": {
+        "en": "Other cars, trucks and buses",
+        "vi": "Ô tô khác, xe tải, xe khách"
+      },
+      "value": 2,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "pickupShare",
+      "asOf": "2026-12-13",
+      "unit": "percent",
+      "label": {
+        "en": "Pick-up and van share of the car rate",
+        "vi": "Tỷ lệ của xe pick-up, VAN so với ô tô con"
+      },
+      "value": 60,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    },
+    {
+      "id": "provinceRaiseCap",
+      "asOf": "2026-12-13",
+      "unit": "percent",
+      "label": {
+        "en": "Most a province may raise the car rate",
+        "vi": "Mức tăng tối đa tỉnh được quy định"
+      },
+      "value": 50,
+      "source": {
+        "url": "https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm",
+        "name": "Cổng Thông tin điện tử Chính phủ"
+      }
+    }
+  ],
+  "tests": [
+    {
+      "expect": {
+        "fee": 80000000,
+        "totalCost": 880000000,
+        "appliedRate": 10
+      },
+      "inputs": {
+        "kind": 2,
+        "price": 800000000,
+        "provinceRate": 10,
+        "registration": 1
+      }
+    },
+    {
+      "expect": {
+        "fee": 120000000,
+        "appliedRate": 15
+      },
+      "inputs": {
+        "kind": 2,
+        "price": 800000000,
+        "provinceRate": 20,
+        "registration": 1
+      }
+    },
+    {
+      "expect": {
+        "fee": 800000,
+        "totalCost": 40800000,
+        "appliedRate": 2
+      },
+      "inputs": {
+        "kind": 1,
+        "price": 40000000,
+        "provinceRate": 10,
+        "registration": 1
+      }
+    },
+    {
+      "expect": {
+        "fee": 400000,
+        "appliedRate": 1
+      },
+      "inputs": {
+        "kind": 1,
+        "price": 40000000,
+        "provinceRate": 12,
+        "registration": 2
+      }
+    },
+    {
+      "expect": {
+        "fee": 64800000,
+        "appliedRate": 7.2
+      },
+      "inputs": {
+        "kind": 3,
+        "price": 900000000,
+        "provinceRate": 12,
+        "registration": 1
+      }
+    },
+    {
+      "expect": {
+        "fee": 10000000,
+        "appliedRate": 2
+      },
+      "inputs": {
+        "kind": 2,
+        "price": 500000000,
+        "provinceRate": 12,
+        "registration": 2
+      }
+    },
+    {
+      "expect": {
+        "fee": 12000000,
+        "appliedRate": 2
+      },
+      "inputs": {
+        "kind": 4,
+        "price": 600000000,
+        "provinceRate": 12,
+        "registration": 1
+      }
+    },
+    {
+      "expect": {
+        "fee": 0,
+        "totalCost": 0,
+        "appliedRate": 10
+      },
+      "inputs": {
+        "kind": 2,
+        "price": 0,
+        "provinceRate": 5,
+        "registration": 1
+      }
+    }
+  ],
+  "title": {
+    "en": "Vehicle registration fee calculator for Vietnam",
+    "vi": "Tính lệ phí trước bạ xe máy, ô tô"
+  },
+  "inputs": [
+    {
+      "id": "price",
+      "max": 100000000000,
+      "min": 0,
+      "help": {
+        "en": "The price in the official price table for the model, or the price on your invoice.",
+        "vi": "Giá của mẫu xe trong bảng giá tính lệ phí trước bạ, hoặc giá trên hóa đơn."
+      },
+      "kind": "money",
+      "label": {
+        "en": "Taxable price of the vehicle",
+        "vi": "Giá tính lệ phí trước bạ"
+      },
+      "default": 800000000
+    },
+    {
+      "id": "kind",
+      "max": 4,
+      "min": 1,
+      "help": {
+        "en": "Choose the group your vehicle is registered in.",
+        "vi": "Chọn nhóm xe ghi trên giấy tờ đăng ký."
+      },
+      "kind": "choice",
+      "label": {
+        "en": "Kind of vehicle",
+        "vi": "Loại xe"
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "Motorbike",
+            "vi": "Xe máy"
+          },
+          "value": 1
+        },
+        {
+          "label": {
+            "en": "Passenger car, up to 9 seats",
+            "vi": "Ô tô chở người đến 9 chỗ"
+          },
+          "value": 2
+        },
+        {
+          "label": {
+            "en": "Double-cab pick-up or van",
+            "vi": "Pick-up cabin kép hoặc xe VAN"
+          },
+          "value": 3
+        },
+        {
+          "label": {
+            "en": "Other car, truck or bus",
+            "vi": "Ô tô khác, xe tải, xe khách"
+          },
+          "value": 4
+        }
+      ],
+      "default": 2
+    },
+    {
+      "id": "registration",
+      "max": 2,
+      "min": 1,
+      "help": {
+        "en": "First means the vehicle has never been registered in Vietnam.",
+        "vi": "Lần đầu là xe chưa từng đăng ký tại Việt Nam."
+      },
+      "kind": "choice",
+      "label": {
+        "en": "Registration",
+        "vi": "Lần đăng ký"
+      },
+      "choices": [
+        {
+          "label": {
+            "en": "First registration",
+            "vi": "Lần đầu"
+          },
+          "value": 1
+        },
+        {
+          "label": {
+            "en": "Second or later",
+            "vi": "Lần thứ hai trở đi"
+          },
+          "value": 2
+        }
+      ],
+      "default": 1
+    },
+    {
+      "id": "provinceRate",
+      "max": 100,
+      "min": 0,
+      "help": {
+        "en": "The first-registration rate your province set for cars up to 9 seats. Used only for those cars and pick-ups.",
+        "vi": "Mức thu lần đầu tỉnh bạn quy định cho ô tô đến 9 chỗ. Chỉ dùng cho loại xe này và xe pick-up."
+      },
+      "kind": "percent",
+      "label": {
+        "en": "Province rate for passenger cars",
+        "vi": "Mức thu ô tô chở người của tỉnh"
+      },
+      "default": 10
+    }
+  ],
+  "example": {
+    "inputs": {
+      "kind": 2,
+      "price": 800000000,
+      "provinceRate": 12,
+      "registration": 1
+    }
+  },
+  "outputs": [
+    {
+      "id": "appliedRate",
+      "label": {
+        "en": "Rate that applies",
+        "vi": "Mức thu áp dụng"
+      },
+      "format": "percent",
+      "formula": "if(kind == 1, if(registration == 1, motorbikeRate, motorbikeRepeatRate), if(kind == 4, otherCarRate, if(registration == 2, carRepeatRate, max(carRate, min(provinceRate, carRate * (1 + provinceRaiseCap / 100))) * if(kind == 3, pickupShare / 100, 1))))"
+    },
+    {
+      "id": "fee",
+      "label": {
+        "en": "Registration fee",
+        "vi": "Lệ phí trước bạ"
+      },
+      "format": "money",
+      "formula": "round(price * appliedRate / 100)"
+    },
+    {
+      "id": "totalCost",
+      "label": {
+        "en": "Price plus the fee",
+        "vi": "Giá xe cộng lệ phí"
+      },
+      "format": "money",
+      "formula": "price + fee"
+    }
+  ],
+  "related": [
+    "/c/vehicles",
+    "/vietnamese-price-converter",
+    "/selling-up-before-you-leave-vietnam",
+    "/tools"
+  ],
+  "version": 1,
+  "howItWorks": {
+    "en": "The rates come from Decree 10/2022/ND-CP on the registration fee, as amended by Decree 175/2025/ND-CP, which took effect on 1 July 2025.\n\nA motorbike pays 2% at its first registration and 1% from the second registration on. A passenger car with up to 9 seats pays 10% at its first registration, and the provincial People's Council may raise this by at most 50%, so up to 15%. A double-cabin pick-up or a van with a fixed partition pays 60% of the passenger car's first-registration rate. From the second registration on, a car pays 2%. Other cars, such as trucks and buses with 10 or more seats, pay 2%.\n\nThe province's rate you type is held between 10% and the 15% ceiling. The fee is the price times the rate, rounded to the nearest đồng.",
+    "vi": "Các mức thu lấy từ Nghị định 10/2022/NĐ-CP về lệ phí trước bạ, đã được sửa đổi bởi Nghị định 175/2025/NĐ-CP có hiệu lực từ ngày 1/7/2025.\n\nXe máy nộp 2% khi đăng ký lần đầu và 1% từ lần thứ hai trở đi. Ô tô chở người từ 9 chỗ trở xuống nộp 10% lần đầu. Hội đồng nhân dân tỉnh được tăng mức này nhưng không quá 50%, tức tối đa 15%. Xe pick-up chở hàng cabin kép và xe tải VAN có vách ngăn cố định nộp bằng 60% mức thu lần đầu của ô tô chở người. Từ lần thứ hai trở đi, ô tô nộp 2%. Các loại ô tô khác như xe tải, xe khách từ 10 chỗ trở lên nộp 2%.\n\nMức thu của tỉnh mà bạn nhập được giữ trong khoảng từ 10% đến mức trần 15%. Lệ phí bằng giá xe nhân với mức thu, làm tròn đến đồng."
+  },
+  "description": {
+    "en": "Work out the registration fee on a new or used motorbike or car in Vietnam from its price, its kind, the registration and the province rate.",
+    "vi": "Tính lệ phí trước bạ khi mua xe máy hoặc ô tô mới hay cũ tại Việt Nam, theo giá xe, loại xe, lần đăng ký và mức thu của tỉnh."
+  },
+  "limitations": {
+    "en": "The price you enter should be the taxable price used by the tax office, which can differ from the price you pay.\nIt does not check your province's rate: find it in the resolution of your provincial People's Council.\nExemptions and special rates, such as for battery electric cars, are not applied.\nTemporary reductions under government resolutions, such as for second registrations declared online, are not applied.\nIt covers the registration fee only, not number plate, inspection or insurance costs.",
+    "vi": "Giá bạn nhập nên là giá tính lệ phí trước bạ mà cơ quan thuế dùng, có thể khác giá bạn trả.\nCông cụ không kiểm tra mức thu của tỉnh: hãy xem nghị quyết của Hội đồng nhân dân tỉnh nơi bạn đăng ký.\nCác trường hợp miễn hoặc mức thu riêng, như ô tô điện chạy pin, không được tính.\nCác khoản giảm tạm thời theo nghị quyết của Chính phủ, như khi kê khai trực tuyến cho xe đăng ký từ lần hai, không được tính.\nCông cụ chỉ tính lệ phí trước bạ, không gồm phí biển số, đăng kiểm hay bảo hiểm."
+  }
+}

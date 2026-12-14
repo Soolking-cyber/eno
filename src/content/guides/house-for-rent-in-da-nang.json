@@ -1,0 +1,398 @@
+{
+  "slug": "house-for-rent-in-da-nang",
+  "title": "House for rent in Da Nang: prices by area and where to look",
+  "description": "Da Nang whole-house rents by district (December 2026), where to search, how to find owners directly, and what to check on deposits and leases before you sign.",
+  "h1": "House for rent in Da Nang: what it costs by area, where to search and what to check",
+  "eyebrow": "Renting in Da Nang",
+  "intro": "Houses for rent in Da Nang are advertised mostly on Vietnamese property portals, Facebook groups and agency sites. In December 2026, Phongtro123 found asking rents more than ten times apart within Hai Chau and within Son Tra. The size of the house, its street frontage and how near it is to the beach explain most of that gap. Listings still use the old district names, so search by those, then check the deposit and contract terms before you pay anything.",
+  "keyPoints": [
+    "Phongtro123's December 2026 table puts whole-house rents at {{vnd:6000000-65000000}} a month in Son Tra and {{vnd:5000000-55000000}} in Hai Chau, and calls the figures a guide only.",
+    "Listings use the old district names: Hai Chau, Son Tra, Ngu Hanh Son, Thanh Khe, Lien Chieu and Cam Le. On 1 July 2025 Da Nang merged with Quang Nam under Resolution 202/2025/QH15.",
+    "A Vietnamese house lease does not have to be notarised under Article 164 of the Housing Law 2023. Even so, get it in writing, signed by the owner or by someone who can show the owner's written authority.",
+    "According to Lease in Vietnam (last reviewed August 2026), a one-month deposit is common in An Thuong and two months in Son Tra.",
+    "To find a landlord directly, look for listings marked cá nhân (private) rather than môi giới (agent), use local Facebook groups, and walk your chosen streets for cho thuê nhà signs."
+  ],
+  "sections": [
+    {
+      "id": "how-much-is-a-house-for-rent-in-da-nang",
+      "title": "How much is a house for rent in Da Nang?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The asking rent for a whole house in Da Nang varies more by the house itself than by the district. In December 2026, [Phongtro123](https://phongtro123.com/cho-thue-nha-nguyen-can-da-nang) gave every main district a very wide range: a small house on an alley (kiệt) sits at the bottom and a large street-front or beach villa at the top."
+        },
+        {
+          "type": "table",
+          "caption": "Asking rent for a whole house (nhà nguyên căn) by old district, Da Nang. Source: Phongtro123 price table, updated December 2026, read 14 December 2026. The page says the figures are for reference only.",
+          "headers": [
+            "District (old name)",
+            "Asking rent a month",
+            "Where it is"
+          ],
+          "rows": [
+            [
+              "Hai Chau",
+              "{{vnd:5000000-55000000}}",
+              "City centre, west bank of the Han River"
+            ],
+            [
+              "Son Tra",
+              "{{vnd:6000000-65000000}}",
+              "East bank, along My Khe beach and up to the Son Tra peninsula"
+            ],
+            [
+              "Ngu Hanh Son",
+              "{{vnd:7000000-40000000}}",
+              "South along the coast, including An Thuong and My An, towards Marble Mountains"
+            ],
+            [
+              "Thanh Khe",
+              "{{vnd:4000000-32000000}}",
+              "West of the centre, mainly residential"
+            ],
+            [
+              "Lien Chieu",
+              "{{vnd:8000000-19000000}}",
+              "North-west, along Da Nang Bay"
+            ],
+            [
+              "Cam Le",
+              "{{vnd:10000000-95000000}}",
+              "South-west, inland"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "There is no official average house rent for Da Nang. According to [Mairent](https://mairent.vn/), as read on 14 December 2026, monthly rents for homes in Da Nang typically run {{vnd:6000000-25000000}}, depending on the district and the standard of the building. Mairent's page does not say when that range was collected."
+        },
+        {
+          "type": "h3",
+          "text": "Why are the ranges so wide?"
+        },
+        {
+          "type": "p",
+          "text": "Each range covers every kind of whole house. That includes a narrow two-storey house down an alley and a four-bedroom villa with a pool. One very large property listed in a district raises that district's top figure, so the Cam Le maximum says little about a typical Cam Le house. Compare houses of the same size and type rather than whole districts."
+        },
+        {
+          "type": "h3",
+          "text": "What else should I budget for each month?"
+        },
+        {
+          "type": "p",
+          "text": "Electricity, water and internet are usually paid on top of the rent. According to [Lease in Vietnam](https://leaseinvietnam.com/da-nang-expat-rentals-an-thuong-vs-son-tra-guide-2026/), last reviewed August 2026, utilities for one or two adults in a one-bedroom home run {{vnd:1100000-2250000}} a month, and electricity is the largest share. A house with several air-conditioners will cost more. Vietnam's electricity price rises in steps as you use more, which [our guide to electricity tiers](/guides/electricity-tiers-rented-home-vietnam) explains. Also ask whether the landlord bills you at the official tariff or at a flat rate per kWh."
+        }
+      ]
+    },
+    {
+      "id": "house-or-apartment-in-da-nang",
+      "title": "House or apartment: what does your budget rent in Da Nang?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "At the lower end of the market, an apartment usually gives you more for the money. A house is the choice when you want several bedrooms, outdoor space or your own front door. According to [Mairent](https://mairent.vn/), as read on 14 December 2026, Da Nang apartments typically rent at these monthly rates:"
+        },
+        {
+          "type": "table",
+          "caption": "Typical monthly apartment rents in Da Nang, citywide. Source: Mairent, read 14 December 2026; the page gives no collection date.",
+          "headers": [
+            "Apartment type",
+            "Typical rent a month"
+          ],
+          "rows": [
+            [
+              "Studio",
+              "{{vnd:5000000-8000000}}"
+            ],
+            [
+              "One bedroom",
+              "{{vnd:8000000-15000000}}"
+            ],
+            [
+              "Two bedrooms",
+              "{{vnd:12000000-25000000}}"
+            ]
+          ]
+        },
+        {
+          "p": "",
+          "type": "p",
+          "text": "A Vietnamese town house (nhà phố) is usually tall and narrow, with rooms stacked over three or four floors and a ground floor that may be built for a shop. Check how many bathrooms there are, which floors have air-conditioning, and whether the ground floor stays open to the street. A villa (biệt thự) is a detached house, often with a garden or a pool, and it costs more. [Our guide to renting a house or villa in Vietnam](/guides/house-or-villa-for-rent-in-vietnam) covers the checks that apply to any whole house: the roof, the pump, flooding and who pays for repairs."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Compare like with like",
+          "text": "For a comparison across Vietnam's three big cities, see [housing in Vietnam for expats](/guides/housing-in-vietnam-for-expats). Compare a Da Nang house with an apartment of similar floor area, not with a Ho Chi Minh City studio."
+        }
+      ]
+    },
+    {
+      "id": "which-area-of-da-nang",
+      "title": "Which area of Da Nang should I rent a house in?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most foreigners renting a house look in Son Tra or Ngu Hanh Son, near the beach. Hai Chau suits people who want the city centre, and Thanh Khe, Lien Chieu and Cam Le suit those who want a quieter, local area. The best choice depends on where you work and how long you plan to stay."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**An Thuong and My An (Ngu Hanh Son)**: according to [Lease in Vietnam](https://leaseinvietnam.com/da-nang-expat-rentals-an-thuong-vs-son-tra-guide-2026/), last reviewed August 2026, landlords here commonly accept leases of 1 to 6 months.",
+            "**Son Tra and Man Thai**: according to the same source, condo owners here generally require a minimum lease of 6 or 12 months.",
+            "**Hai Chau**: the centre, with the widest range of town houses, from alley houses to street-front houses that can double as a shop.",
+            "**Thanh Khe, Lien Chieu and Cam Le**: further from the beach, with mostly Vietnamese neighbours. Fewer listings are in English, so a Vietnamese speaker helps."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Old district names, new addresses",
+          "text": "Since 1 July 2025 Vietnam has had no district level of government. Under [Resolution 202/2025/QH15](https://luatvietnam.vn/hanh-chinh/nghi-quyet-202-2025-qh15-cua-quoc-hoi-ve-viec-sap-xep-don-vi-hanh-chinh-cap-tinh-402728-d1.html), the old Da Nang and Quang Nam province were combined into a new city called Da Nang. Hoi An is now inside the city. Listings and locals still use the old district names, but a contract should give the address with its new ward name."
+        }
+      ]
+    },
+    {
+      "id": "where-to-find-a-house-for-rent-in-da-nang",
+      "title": "Where do I find a house for rent in Da Nang?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most Da Nang houses are listed on Vietnamese-language portals and in Facebook groups. A smaller share appears on English-language agency sites and holiday platforms. Search two or three of these at once: the same house often appears on several with different prices."
+        },
+        {
+          "type": "table",
+          "caption": "Where Da Nang houses for rent are listed. Read 14 December 2026; renters pay no fee to search on any of these.",
+          "headers": [
+            "Where",
+            "What it is",
+            "Best for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "[Phongtro123](https://phongtro123.com/cho-thue-nha-nguyen-can-da-nang)",
+              "Vietnamese listings site with a page for whole houses in Da Nang",
+              "Local town houses by district, and a price table by district",
+              "Vietnamese only; owners and agents post side by side"
+            ],
+            [
+              "Nhà Tốt (Chợ Tốt) and Batdongsan.com.vn",
+              "Large Vietnamese classifieds and property portals",
+              "The widest choice of local houses, with an owner or agent label on each listing",
+              "Vietnamese interface; some listings are old or repeated"
+            ],
+            [
+              "Facebook groups for Da Nang housing",
+              "Groups where landlords, agents and tenants post",
+              "Houses near the beach, short leases, posts in English",
+              "No checks; scammers post too"
+            ],
+            [
+              "Local agencies, such as [Central Vietnam Realty](/guides/central-vietnam-realty-da-nang-rentals)",
+              "Agents with furnished homes for foreigners",
+              "English-speaking help, viewings arranged for you",
+              "Fewer cheap local houses; the agent works for the landlord"
+            ],
+            [
+              "[MoveMap](https://movemap.net/)",
+              "Russian-language search of Chợ Tốt listings, with an optional paid concierge",
+              "Russian speakers",
+              "Listings come from one source"
+            ],
+            [
+              "eno.vn rentals (eno.vn's own site)",
+              "Homes for rent listed on [eno.vn](/c/rentals), including official partners such as GoPlus; Da Nang is one of its area filters",
+              "Messaging a lister in English through eno.vn chat",
+              "Mostly Ho Chi Minh City homes; eno.vn does not check listings and holds no money"
+            ],
+            [
+              "Airbnb and similar",
+              "Holiday rental platforms",
+              "Your first few weeks, while you view houses in person",
+              "Costs more each month than a lease"
+            ]
+          ]
+        },
+        {
+          "p": "",
+          "type": "p",
+          "text": "On [eno.vn's homes for rent](/c/rentals), filter by Da Nang. Then message the landlord, agent or partner in eno.vn chat to ask whether the home is still free and what the rent includes. Any deal is made directly between you and them, and you pay them directly, not eno.vn. If you would rather read listings in another language, see [Vietnam rentals in English, Korean, Japanese or Chinese](/guides/vietnam-listings-in-your-language)."
+        },
+        {
+          "type": "p",
+          "text": "If you are leaving Da Nang for the south, the [Ho Chi Minh City apartment-hunting guide](/guides/how-to-find-an-apartment-in-ho-chi-minh-city) covers that city."
+        }
+      ]
+    },
+    {
+      "id": "best-way-to-find-houses-for-rent-by-owner",
+      "title": "What is the best way to find houses for rent by owner in Da Nang?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "To find an owner directly, use the private-seller label on Vietnamese portals, post in local Facebook groups, and walk the streets you like. Many Da Nang owners put a cho thuê nhà (house for rent) sign on the gate with a phone number and never list online."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "On Vietnamese portals, look for listings marked **cá nhân** (private person) rather than **môi giới** (agent).",
+            "Post a short request in a Da Nang housing group: your budget, the area, the number of bedrooms, your move-in date and the lease length.",
+            "Spend a morning on a scooter in the area you have chosen and photograph every cho thuê nhà sign.",
+            "Ask a Vietnamese-speaking friend or colleague to make the first call. Owners who do not speak English often answer a call in Vietnamese more readily."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Never pay a deposit before a viewing",
+          "text": "Fake listings often reuse photos of real houses and ask for a deposit to hold the house. See the house, meet the person and check that they own it or are authorised to let it before you send money. Our guide on [checking someone is legitimate before you pay](/guides/check-seller-before-paying-vietnam) lists the checks."
+        }
+      ]
+    },
+    {
+      "id": "renting-a-house-in-da-nang-step-by-step",
+      "title": "How do I rent a house in Da Nang, step by step?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Renting a house in Da Nang takes three things: a viewing, a written lease and a deposit, usually paid at signing. A lease for housing does not need a notary. Under [Article 164 of the Housing Law 2023](https://hethongphapluat.com/luat-nha-o-2023/dieu-164), a lease takes effect when it is signed unless the parties agree otherwise, and the parties may still have it notarised if they want to."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "View in daylight and after rain",
+              "text": "Check the water pressure, the air-conditioners, damp on the top floor and whether the street floods. Agree in writing who repairs what."
+            },
+            {
+              "title": "Check who you are dealing with",
+              "text": "Ask to see the owner's ownership certificate and an ID that matches it. If someone else is letting the house, ask to see the owner's written authority."
+            },
+            {
+              "title": "Agree the lease length and deposit",
+              "text": "According to [Lease in Vietnam](https://leaseinvietnam.com/da-nang-expat-rentals-an-thuong-vs-son-tra-guide-2026/), last reviewed August 2026, a one-month deposit is common in An Thuong and two months in Son Tra. A longer lease usually lowers the monthly rent."
+            },
+            {
+              "title": "Get the contract in writing",
+              "text": "The contract should give the rent, the deposit, what the rent includes, how electricity is charged, the notice period and when the deposit is returned. Use a bilingual version: our [house rental contract template](/guides/room-rental-contract-vietnam-template) shows the clauses."
+            },
+            {
+              "title": "Record the condition at move-in",
+              "text": "Take dated photos of every room and the meter readings, and attach a list of the furniture to the contract. This is your evidence when you ask for the deposit back; see [rental deposits in Vietnam](/rental-deposit-vietnam)."
+            },
+            {
+              "title": "Let the landlord make the declaration",
+              "text": "The landlord must declare a foreign tenant to the local police. Give them the details they need on your first day; [renting a home in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner) explains how this works."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Rents in Ho Chi Minh City by district: see the [HCMC Rent Index](/hcmc-rent-index).",
+            "Buying a house in Da Nang: whether a foreigner can buy is a separate legal question, so ask a property lawyer.",
+            "Furnishing an unfurnished house: see [furnishing a home in Vietnam](/furnishing-a-home-in-vietnam).",
+            "Disputes with a landlord that the contract does not settle: ask a lawyer or the ward office where the house is."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much is a house for rent in Da Nang?",
+      "a": "Whole-house rents in Da Nang vary widely within each district, from small alley houses to beach villas. Phongtro123's price table for December 2026 gives a range for each old district, and Liên Chiểu has the narrowest one. The table in the costs section above shows the figures. Phongtro123 says they are a guide only, so compare houses of the same size and type."
+    },
+    {
+      "q": "Where is the best area to rent a house in Da Nang?",
+      "a": "For houses near the beach, most foreigners rent in Son Tra or in An Thuong and My An in Ngu Hanh Son. Hai Chau is the city centre. Thanh Khe, Lien Chieu and Cam Le are quieter local areas. According to Lease in Vietnam, last reviewed August 2026, An Thuong landlords commonly accept leases of 1 to 6 months, while Son Tra condo owners generally require 6 or 12 months."
+    },
+    {
+      "q": "What is the best way to find houses for rent by owner in Da Nang?",
+      "a": "To find owners directly, filter Vietnamese portals such as Nhà Tốt for listings marked cá nhân (private) rather than môi giới (agent). Post your budget and area in Da Nang housing groups on Facebook, and walk your chosen streets looking for cho thuê nhà signs. A Vietnamese speaker making the first call helps. Never pay a deposit before you have seen the house and checked who owns it."
+    },
+    {
+      "q": "Do I need to notarise a house rental contract in Da Nang?",
+      "a": "A house rental contract in Vietnam does not have to be notarised or certified. Article 164 of the Housing Law 2023 exempts leases, though both parties may choose to notarise one. Without another agreement, the lease takes effect when it is signed. Get it in writing and check that the person signing owns the house or holds the owner's written authority."
+    },
+    {
+      "q": "I'm moving to Da Nang next month with my family. Should I sign a house lease before I arrive?",
+      "a": "Most people moving to Da Nang are better off booking a short stay for their first weeks and signing a house lease only after viewing in person. Photos hide damp, noise, street flooding and weak water pressure, and fake listings ask for deposits in advance. Use the first weeks to compare areas such as Son Tra, An Thuong and Hai Chau, then sign once you have seen the house."
+    },
+    {
+      "q": "I'm renting a house in Son Tra and the landlord wants two months' deposit. Is that normal?",
+      "a": "A two-month deposit for a Son Tra rental is in line with what Lease in Vietnam reported as usual there, in a guide last reviewed in August 2026. In An Thuong, one month was more common. Make sure the contract states the deposit, what can be deducted from it and when it is returned. Record the house's condition with dated photos when you move in."
+    },
+    {
+      "q": "Is Hoi An part of Da Nang for renting a house?",
+      "a": "Yes, Hoi An is now part of Da Nang. Under Resolution 202/2025/QH15, Quang Nam province, which included Hoi An, was combined with Da Nang into a single city from 1 July 2025. Some Da Nang rental listings now include houses in Hoi An. Hoi An is still a separate town about 30 kilometres from central Da Nang, so check the commute before you rent there."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nghị quyết 202/2025/QH15 về sắp xếp đơn vị hành chính cấp tỉnh",
+      "publisher": "National Assembly of Vietnam (via LuatVietnam)",
+      "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-202-2025-qh15-cua-quoc-hoi-ve-viec-sap-xep-don-vi-hanh-chinh-cap-tinh-402728-d1.html"
+    },
+    {
+      "title": "Điều 164 Luật Nhà ở 2023",
+      "publisher": "National Assembly of Vietnam (via Hệ Thống Pháp Luật)",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-164"
+    },
+    {
+      "title": "Cho thuê nhà nguyên căn Đà Nẵng",
+      "publisher": "Phongtro123",
+      "url": "https://phongtro123.com/cho-thue-nha-nguyen-can-da-nang"
+    },
+    {
+      "title": "Long-Term Apartment Rentals in Da Nang",
+      "publisher": "Mairent",
+      "url": "https://mairent.vn/"
+    },
+    {
+      "title": "Renting in Da Nang 2026: An Thuong vs Son Tra Guide",
+      "publisher": "Lease in Vietnam",
+      "url": "https://leaseinvietnam.com/da-nang-expat-rentals-an-thuong-vs-son-tra-guide-2026/"
+    },
+    {
+      "title": "MoveMap: rentals in Vietnam",
+      "publisher": "MoveMap",
+      "url": "https://movemap.net/"
+    },
+    {
+      "title": "Homes for rent",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/c/rentals"
+    }
+  ],
+  "related": [
+    "hanoi-vs-ho-chi-minh-city-for-teachers"
+  ],
+  "lastChecked": "2026-12-14",
+  "images": {
+    "hero": {
+      "id": "6ee416df877f67448d9177daaf874d032d2c3cbdd320d873f13ef52ae74100a4",
+      "w": 1672,
+      "h": 941,
+      "alt": "An illustration of coastal houses, palm trees and distant mountains, with a large key and small house shapes in front.",
+      "caption": "Finding a house to rent in Da Nang."
+    },
+    "figures": [
+      {
+        "id": "e0ad09cfb907a5ab33f7343da2288ddc8afb38863f8897db7f0dae7967d2ee75",
+        "w": 1448,
+        "h": 1086,
+        "after": "house-or-apartment-in-da-nang",
+        "alt": "A townhouse and an apartment building stand beside a stylized river, with a key and two coin stacks below.",
+        "caption": "Comparing houses and apartments for your rental budget."
+      }
+    ]
+  }
+}

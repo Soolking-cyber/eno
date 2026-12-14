@@ -31,5 +31,6 @@ export const TOOLS: readonly ToolEntry[] = [
   { slug: 'sell-or-move-furniture-calculator', published: '2026-12-11', reviewed: '2026-12-10', reviewedDigest: '6cdeff98275e561b' },
   { slug: 'electricity-bill-calculator', published: '2026-12-12', reviewed: '2026-12-11', reviewedDigest: 'b6ea963b36230b26' },
   { slug: 'gross-to-net-salary-calculator', published: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: '6235b301e18680fb' },
+  { slug: 'vehicle-registration-fee-calculator', published: '2026-12-14', reviewed: '2026-12-13', reviewedDigest: 'b4df85df23b3dfdb' },
   // </generated-tools>
 ]

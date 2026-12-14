@@ -1,0 +1,397 @@
+{
+  "slug": "letfind-me-vietnam-events-and-places",
+  "title": "LetFind.me Vietnam: how to find events and places",
+  "description": "How LetFind.me works in Vietnam: the events page filters, city and area guides, excursions, the concierge question form, and what to check before you go.",
+  "h1": "LetFind.me in Vietnam: how to find events, places and answers from a local concierge",
+  "eyebrow": "Living in Vietnam",
+  "intro": "LetFind.me is a travel and living guide to Vietnam, Uzbekistan, Cambodia and Brazil, and its own site listed 23 Vietnamese cities on 14 December 2026. The site has an events page, city and area guides, excursions and a concierge you can ask questions for free. LetFind.me started in Russian. Its FAQ says the English pages are translated automatically, so a few labels are still in Russian.",
+  "keyPoints": [
+    "LetFind.me covers Vietnam, Uzbekistan, Cambodia and Brazil. Its [home page](https://letfind.me/en/) listed 23 Vietnamese cities, 171 places and 61 excursions on 14 December 2026.",
+    "The [events page](https://letfind.me/en/vietnam/billboard/today/) filters by city, by day (Today, Tomorrow, Weekend, 7 days, This month, All dates) and by kind: nightlife, festivals, holidays, concerts and stage, and exhibitions.",
+    "The [concierge form](https://letfind.me/en/vietnam/concierge/) is free. You choose where the answer goes: Telegram, WhatsApp, Instagram, Facebook, email or Zalo.",
+    "On 14 December 2026 many event listings on LetFind.me did not show a ticket price. Confirm the date, time and price with the organiser or venue before you go.",
+    "The English pages are translated automatically, according to LetFind.me's FAQ. Some labels and the Telegram channel are still in Russian."
+  ],
+  "sections": [
+    {
+      "id": "what-is-letfind-me-in-vietnam",
+      "title": "What is LetFind.me in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "LetFind.me is an online guide to travelling and living in Vietnam, Uzbekistan, Cambodia and Brazil, run by the LetFind team. It has events, places, excursions, topic guides and a concierge who answers questions. The headline on its [English home page](https://letfind.me/en/) calls it a guide \"to countries where it's good to live and relax\"."
+        },
+        {
+          "type": "p",
+          "text": "Vietnam is the largest section. According to [LetFind.me](https://letfind.me/en/), as of 14 December 2026, the site covered 23 Vietnamese cities with 171 places and 61 excursions. It covered 12 cities in Uzbekistan, 5 in Cambodia and Florianópolis in Brazil. The home page listed Argentina and Laos as coming soon."
+        },
+        {
+          "type": "p",
+          "text": "LetFind.me started as a Russian-language site, and [letfind.me](https://letfind.me/) still opens in Russian. You can choose English with the language switch in the header. LetFind.me and eno.vn have agreed to mention each other on their sites, and nobody paid for this article. This guide describes only what LetFind.me's own pages showed when we read them on 14 December 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Where LetFind.me's Vietnam cities sit, as listed on letfind.me/en/vietnam/ on 14 December 2026",
+          "headers": [
+            "Region",
+            "Cities listed",
+            "Count"
+          ],
+          "rows": [
+            [
+              "South",
+              "Phu Quoc, Ho Chi Minh City, Dalat, Mui Ne, Vung Tau, Can Tho, Con Dao",
+              "7"
+            ],
+            [
+              "Centre",
+              "Da Nang, Hoi An, Hue, Nha Trang, Phong Nha, Dong Hoi, Quy Nhon, Tuy Hoa, Buon Ma Thuot, Vinh",
+              "10"
+            ],
+            [
+              "North",
+              "Hanoi, Ha Long, Ninh Binh, Sapa, Ha Giang, Haiphong",
+              "6"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "How do I know how recent a LetFind.me page is?"
+        },
+        {
+          "type": "p",
+          "text": "Each page has a label and a date. According to [LetFind.me's home page](https://letfind.me/en/), \"Editorial\" means checked against primary sources, \"Resident\" means reported by someone who lives locally, and \"Scout\" means checked in person by a staff member. Look at the date before you rely on a page. On 14 December 2026, for example, the Ho Chi Minh City page said it was \"Reviewed by the editors on October 21, 2026\"."
+        }
+      ]
+    },
+    {
+      "id": "whats-on-in-vietnam-today",
+      "title": "What's on in Vietnam today? Using the events page",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "To see what's on in Vietnam, open LetFind.me's [events page, \"Where to go today\"](https://letfind.me/en/vietnam/billboard/today/). You can filter it by city, by day and by kind of event. It lists bars and DJ nights alongside festivals and public holidays, so the same page answers \"what's on tonight\" and \"what's on this month\"."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Pick a city",
+              "text": "Choose your city from the city filter, or All of Vietnam to see every listing."
+            },
+            {
+              "title": "Pick the dates",
+              "text": "Choose Today, Tomorrow, Weekend, 7 days, This month or All dates. The **After sunset** switch shows evening events only."
+            },
+            {
+              "title": "Choose a kind of event",
+              "text": "Pick Nightlife, Festivals, Holidays, Concerts and stage, or Exhibitions to narrow the list."
+            },
+            {
+              "title": "Open a listing and check the details",
+              "text": "Read the dates and place in the listing, then confirm the time and price with the organiser or venue."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "On 14 December 2026 the city filter offered All of Vietnam, Da Nang, Hoi An, Nha Trang, Phu Quoc, Ho Chi Minh City, Hanoi, Hue, Vung Tau, Dalat and Mui Ne. That is 10 of the 23 cities in the guide. For any other city, choose All of Vietnam."
+        },
+        {
+          "type": "table",
+          "caption": "Kinds of event on LetFind.me's events page and what each covers, as described on letfind.me/en/vietnam/billboard/today/ on 14 December 2026",
+          "headers": [
+            "Kind of event",
+            "What it covers",
+            "Example listed in December 2026"
+          ],
+          "rows": [
+            [
+              "Nightlife",
+              "Bars, DJ sets and parties",
+              "Live music at a Phu Quoc sports bar, 20:00–22:00 on several dates, 16–25 December"
+            ],
+            [
+              "Festivals",
+              "Music, culture and big gatherings",
+              "11th Da Lat – Lam Dong Flower Festival 2026, 12–31 December"
+            ],
+            [
+              "Holidays",
+              "Traditions and important dates",
+              "Public holidays and traditional dates"
+            ],
+            [
+              "Concerts and stage",
+              "Artists, music and performances",
+              "Golden Disc Awards 2027, Hanoi, 9–10 January"
+            ],
+            [
+              "Exhibitions",
+              "Art, museums and fairs",
+              "Art shows and fairs"
+            ],
+            [
+              "Shows and other events (a list on the page, not a filter)",
+              "Anything else",
+              "Dragon Bridge fire and water show, Da Nang, Friday to Sunday at 21:00"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "All times on the page are Vietnam time (UTC+7). Many event listings do not show a ticket price. The page also has a list of park and show tickets with prices. Some listings have an \"Are you an organizer? Manage an event\" link, which suggests organisers can add or edit their own events. For the official days off, see [Vietnam public holidays 2027](/guides/vietnam-public-holidays-2027)."
+        }
+      ]
+    },
+    {
+      "id": "places-excursions-and-city-guides-in-vietnam",
+      "title": "Places, excursions and city guides in Vietnam",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Each city in LetFind.me's [Vietnam section](https://letfind.me/en/vietnam/) has its own page. A city page brings together areas to stay, places to eat and drink, parks, excursions and short questions and answers. According to LetFind.me, as of 14 December 2026, 11 cities had area guides: Phu Quoc, Da Nang, Ho Chi Minh City, Hanoi, Nha Trang, Vung Tau, Quy Nhon, Hoi An, Hue, Dalat and Mui Ne."
+        },
+        {
+          "type": "h3",
+          "text": "What does the Ho Chi Minh City page show?"
+        },
+        {
+          "type": "p",
+          "text": "The [Ho Chi Minh City page](https://letfind.me/en/vietnam/hochiminh/) shows 12 area cards, 10 evening spots, restaurants, parks, priced tours and 9 questions and answers. The areas include District 1 (centre), Thao Dien, Binh Thanh, Phu My Hung, Cholon, Thu Thiem, Tan Binh and Thu Duc. The page uses the old district names that most people still use. Since July 2025, official addresses use the new ward names."
+        },
+        {
+          "type": "p",
+          "text": "Tour cards show a starting price in US dollars. According to LetFind.me, as of December 2026, a Cu Chi tunnels tour started at US$12. A Saigon River dinner cruise started at US$28. If you plan to go to Cu Chi, our [Cu Chi Tunnels guide](/guides/cu-chi-tunnels) covers tickets and how to get there."
+        },
+        {
+          "type": "h3",
+          "text": "How do excursions work on LetFind.me?"
+        },
+        {
+          "type": "p",
+          "text": "The [excursions page](https://letfind.me/en/vietnam/excursions/) lists tours by subject: History, Traveling around the country and Neighboring countries. You can also filter by author. On 14 December 2026 the list ran to about 7 pages."
+        },
+        {
+          "type": "p",
+          "text": "LetFind.me says each tour comes with its route, price and what is included. Confirm the price before you book. To ask about a tour, use the concierge form (see the next section) or LetFind.me's \"Write to Us\" link. eno.vn lists tickets in its own [tickets and travel category](/c/tickets-travel), if you want to compare."
+        },
+        {
+          "type": "table",
+          "caption": "Main parts of LetFind.me's Vietnam section and what each is for, from letfind.me/en/vietnam/ on 14 December 2026",
+          "headers": [
+            "Section",
+            "Use it for",
+            "Note"
+          ],
+          "rows": [
+            [
+              "Events and parties",
+              "What's on today, this week, festivals, nightlife",
+              "10 cities in the filter"
+            ],
+            [
+              "City pages",
+              "Areas, food, bars, parks, local questions and answers",
+              "Area guides in 11 cities"
+            ],
+            [
+              "Excursions and services",
+              "Tours, transfers, private events such as birthdays",
+              "Confirm the price before you book"
+            ],
+            [
+              "Life in Vietnam topics",
+              "Housing, bikes, moving, health, safety, business",
+              "20 topics"
+            ],
+            [
+              "Concierge",
+              "Questions to a local specialist",
+              "Free, by the channel you choose"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask-the-letfind-concierge",
+      "title": "How do I ask the LetFind.me concierge a question?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The concierge is free. Fill in the question form on the [concierge page](https://letfind.me/en/vietnam/concierge/) and choose where you want the answer: Telegram, WhatsApp, Instagram, Facebook, email or Zalo. The page says the service is \"Free and without obligation\" and that LetFind.me will \"forward your request to a local expert or specialist\". Asking a question is free. For a service such as a transfer or a tour, LetFind.me says it quotes the price in advance."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Choose the country and city",
+              "text": "Pick Vietnam and your city."
+            },
+            {
+              "title": "Say who you are",
+              "text": "Choose Tourist, Expat, Nomad, Family or Local."
+            },
+            {
+              "title": "Pick a topic and describe your request",
+              "text": "Topics include moving, medicine and security. Write the question in full."
+            },
+            {
+              "title": "Choose a specialist if you need one",
+              "text": "Options include a lawyer, a doctor or clinic, or an interpreter."
+            },
+            {
+              "title": "Choose where to reply and give a contact",
+              "text": "Pick a channel and enter your name and your phone number or nickname. Phone numbers need the country code. You must agree to data processing before you send."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you send several forms in a row, the site asks you to wait 10 minutes. If sending fails, the page suggests writing to LetFind.me on WhatsApp."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Have a Vietnamese number ready",
+          "text": "Zalo and WhatsApp replies need a working phone number. If you have just arrived, our [SIM and eSIM guide](/esim-vietnam-guide) explains how to get a Vietnamese number."
+        }
+      ]
+    },
+    {
+      "id": "what-to-check-before-you-go",
+      "title": "What to check before you go",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Before you go, check the date, time and price of an event with its organiser or venue. On 14 December 2026, many event listings on [LetFind.me's events page](https://letfind.me/en/vietnam/billboard/today/) did not show a ticket price. The page itself says to confirm a venue's schedule on the day you visit and to check each announcement for the programme and entry rules."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Date and time**: festivals can run for weeks, and individual nights can change. Check the venue's own page or social media on the day.",
+            "**Price**: if the listing shows no price, ask the organiser. On city pages, LetFind.me says its ticket prices are reference prices.",
+            "**Language**: the English pages are translated automatically, according to [LetFind.me's FAQ](https://letfind.me/). Some labels are still in Russian, for example \"Бюджетно\" (budget) and \"Редакция\" (editorial). The Telegram channel is in Russian.",
+            "**The page date**: check the Editorial, Resident or Scout label and its date. An older date means you should check more carefully."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Translation can change details",
+          "text": "Machine translation can get names, times and prices wrong. If a detail on an English page looks odd, open the Russian version of the page or ask the organiser directly."
+        },
+        {
+          "type": "p",
+          "text": "For general safety when you go out, see [Is Ho Chi Minh City safe?](/teach-in-vietnam/is-ho-chi-minh-city-safe). For choosing a city, see [Cities in Vietnam compared](/guides/vietnam-cities-compared)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "LetFind.me's sections for Uzbekistan, Cambodia and Brazil. Use the country menu on [letfind.me/en/](https://letfind.me/en/).",
+            "Prices and terms for LetFind.me's paid services, such as transfers, private events and the VIP card. Ask LetFind.me directly, because we did not check them.",
+            "Whether an individual event is still happening. Only its organiser or venue can confirm that.",
+            "Listings for rentals, jobs, second-hand goods and local services: LetFind.me is for places and events, while [eno.vn](/) is for those listings, in English and Vietnamese, and free to post."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is letfind.me in Vietnam?",
+      "a": "LetFind.me is a travel and living guide to Vietnam, Uzbekistan, Cambodia and Brazil. Its Vietnam section covered 23 cities on 14 December 2026, according to LetFind.me. It has an events page, city and area guides, excursions, topic guides and a free concierge. LetFind.me started as a Russian-language site, and its English pages are translated automatically."
+    },
+    {
+      "q": "How do I find events in Vietnam today on LetFind.me?",
+      "a": "Open LetFind.me's events page, \"Where to go today\", and choose Today. Then pick a city and a kind of event: nightlife, festivals, holidays, concerts and stage, or exhibitions. On 14 December 2026 the city filter offered 10 cities, including Ho Chi Minh City, Hanoi and Da Nang, plus All of Vietnam. All times are Vietnam time (UTC+7)."
+    },
+    {
+      "q": "Is the LetFind.me concierge free?",
+      "a": "Yes. The LetFind.me concierge page says the service is free and without obligation. You fill in a form with your city, your topic and your question, then choose to get the answer by Telegram, WhatsApp, Instagram, Facebook, email or Zalo. Asking a question is free. For a service such as a transfer or a tour, LetFind.me says it quotes the price in advance."
+    },
+    {
+      "q": "Is LetFind.me in English?",
+      "a": "LetFind.me has an English version at letfind.me/en/. The site opens in Russian by default, and its FAQ says pages in other languages are translated automatically. On 14 December 2026 most of the English Vietnam pages were in English, but some labels, the Telegram channel and some post headlines were still in Russian."
+    },
+    {
+      "q": "I've just moved to Saigon and want something to do this weekend. Can LetFind.me show me what's on?",
+      "a": "Yes. LetFind.me's events page lets you pick Ho Chi Minh City and the Weekend filter. You can also turn on After sunset to see evening events only. On 14 December 2026, LetFind.me listed bars, festivals, concerts and shows. Many event listings did not show a ticket price, so confirm the date, time and price with the organiser or venue before going."
+    },
+    {
+      "q": "I'm planning a trip around Vietnam and have a question no website answers. Where can I ask a local?",
+      "a": "LetFind.me's concierge form sends your question to a local expert or specialist. You choose your city, whether you are a tourist, expat, nomad, family or local, a topic, and, if you need one, a type of specialist such as a doctor or interpreter. The LetFind.me reply comes by the channel you choose, including Zalo, WhatsApp or email."
+    }
+  ],
+  "sources": [
+    {
+      "title": "LetFind.me — your guide to countries where it's good to live and relax",
+      "publisher": "LetFind.me",
+      "url": "https://letfind.me/en/"
+    },
+    {
+      "title": "Vietnam",
+      "publisher": "LetFind.me",
+      "url": "https://letfind.me/en/vietnam/"
+    },
+    {
+      "title": "Where to go today: events in Vietnam",
+      "publisher": "LetFind.me",
+      "url": "https://letfind.me/en/vietnam/billboard/today/"
+    },
+    {
+      "title": "Ask the concierge",
+      "publisher": "LetFind.me",
+      "url": "https://letfind.me/en/vietnam/concierge/"
+    },
+    {
+      "title": "Ho Chi Minh City",
+      "publisher": "LetFind.me",
+      "url": "https://letfind.me/en/vietnam/hochiminh/"
+    },
+    {
+      "title": "Excursions in Vietnam",
+      "publisher": "LetFind.me",
+      "url": "https://letfind.me/en/vietnam/excursions/"
+    },
+    {
+      "title": "LetFind.me — твой проводник по странам, где хорошо жить и отдыхать",
+      "publisher": "LetFind.me",
+      "url": "https://letfind.me/"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "learning-vietnamese-and-finding-your-people-in-saigon",
+    "getting-around-ho-chi-minh-city",
+    "is-ho-chi-minh-city-safe"
+  ],
+  "lastChecked": "2026-12-14",
+  "images": {
+    "hero": {
+      "id": "e42637b0d1b084a6722c303d33a588e4fef974b30252cea69c8d97fb63a885d4",
+      "w": 1672,
+      "h": 941,
+      "alt": "A winding path links event symbols across a stylized Vietnamese landscape with hills, water, buildings and a compass.",
+      "caption": "Exploring events and places in Vietnam with LetFind.me."
+    },
+    "figures": [
+      {
+        "id": "22e63d3bc982416050e07cac6411e1087075e1c75ad72c4d2f026fbf5da2e0b3",
+        "w": 1448,
+        "h": 1086,
+        "after": "whats-on-in-vietnam-today",
+        "alt": "An abstract calendar holds music, lantern, stage and flower symbols beside a location pin and a clock.",
+        "caption": "Using the events page to explore what's on in Vietnam."
+      }
+    ]
+  }
+}

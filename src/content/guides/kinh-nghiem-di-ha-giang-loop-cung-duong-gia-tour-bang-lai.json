@@ -8,7 +8,7 @@
   "keyPoints": [
     "Vòng đi dài khoảng **350 km** và 4 ngày là nhịp phổ biến, theo [vietnamtourism.com](https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide) (tháng 10 năm 2026). Nếu đi 3 ngày, có ngày bạn phải chạy xe từ 7 giờ trở lên.",
     "Tour easy rider xuất phát từ thành phố Hà Giang có giá từ US$157.20 cho 3 ngày trên [trang web của Ha Giang Loop Easy Rider](https://hagiangloopeasyrider.com/), xem ngày 13 tháng 12 năm 2026.",
-    "Muốn tự lái vòng này, bạn cần **giấy phép lái xe quốc tế theo Công ước 1968** kèm bằng lái xe máy của nước mình. Lái xe không có bằng hợp lệ bị phạt {{vnd:2000000-4000000}} với xe đến 125 cc, theo [tóm tắt Nghị định 168/2024/NĐ-CP của MoMo](https://www.momo.vn/phat-nguoi/blog/loi-khong-giay-phep-lai-xe-muc-phat-va-cach-momo-giup-ban-giai-quyet-77) (tháng 6 năm 2026).",
+    "Để tự lái xe máy trên cung đường Hà Giang Loop, bạn thường cần **giấy phép lái xe quốc tế theo Công ước 1968** kèm giấy phép lái xe xe máy của nước bạn. Việt Nam cũng chấp nhận giấy phép lái xe máy của quốc gia có điều ước hoặc thỏa thuận công nhận lẫn nhau với Việt Nam, nhưng [luật](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57) không nêu tên các nước đó, vì vậy hãy hỏi cảnh sát giao thông trước khi dựa vào quy định này. Lái xe không có giấy phép hợp lệ bị phạt {{vnd:2000000-4000000}} với xe dung tích đến 125 cc, theo [tóm tắt về Nghị định 168/2024 của MoMo](https://www.momo.vn/phat-nguoi/blog/loi-khong-giay-phep-lai-xe-muc-phat-va-cach-momo-giup-ban-giai-quyet-77) (tháng 6 năm 2026).",
     "Từ tháng 4 năm 2026, công ty không có giấy phép kinh doanh lữ hành không được bán tour vòng này. Mọi tour phải chạy theo hợp đồng bằng văn bản ghi rõ tài xế và tuyến đường ([Tuoi Tre News](https://news.tuoitre.vn/vietnam-tightens-safety-rules-on-ha-giang-loop-motorbike-tours-103260415184453028.htm)).",
     "Tháng 6 đến tháng 8 có nguy cơ sạt lở và lũ quét cao nhất. Tháng 10 và tháng 11 khô ráo hơn, hoa tam giác mạch nở từ cuối tháng 10 ([vietnamtourism.com](https://www.vietnamtourism.com/en/best-time-to-visit-ha-giang-weather-and-flower-seasons-month-by-month))."
   ],
@@ -101,7 +101,7 @@
             [
               "Tự lái có hướng dẫn viên",
               "Bạn tự lái, có hướng dẫn viên dẫn đầu và thợ sửa xe",
-              "IDP 1968 có hạng xe máy cùng bằng lái của nước bạn",
+              "Giấy phép lái xe hợp lệ tại Việt Nam cho xe máy, thường là IDP 1968 có hạng xe máy cùng giấy phép lái xe của nước bạn",
               "Người đã có kinh nghiệm lái xe, muốn có hỗ trợ và đi theo nhóm",
               "Không được bảo hiểm nếu bằng lái của bạn không hợp lệ ở Việt Nam"
             ],
@@ -238,7 +238,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Để tự lái xe máy trên vòng này, bạn cần giấy phép lái xe quốc tế (IDP) theo Công ước 1968 có hạng xe máy, mang theo cùng bằng lái của nước mình. Bằng lái Việt Nam cũng được. IDP là bản dịch bằng lái của nước bạn. Giấy phép này do tổ chức về ô tô và xe máy của nước bạn cấp, và Việt Nam chỉ chấp nhận nếu nước đó tham gia Công ước Vienna 1968. Giấy phép theo Công ước 1949, như loại do Mỹ cấp, không được chấp nhận. Bằng lái chỉ dành cho ô tô cũng không bao gồm xe máy. [Hướng dẫn giấy phép lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) của chúng tôi giải thích những nước nào đủ điều kiện và cách đổi bằng."
+          "text": "Muốn tự lái xe máy trên cung đường Hà Giang Loop, bạn cần có giấy phép lái xe quốc tế (IDP) theo Công ước 1968 có hạng xe máy, mang theo cùng giấy phép lái xe của nước bạn. Giấy phép lái xe của Việt Nam cũng được chấp nhận. Theo [Điều 57(6) Luật 36/2024/QH15](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57), Việt Nam còn chấp nhận giấy phép lái xe của quốc gia có điều ước hoặc thỏa thuận công nhận giấy phép lái xe với Việt Nam, nhưng luật không nêu tên các nước đó, vì vậy hãy hỏi cảnh sát giao thông trước khi dựa vào quy định này. Dù dùng giấy phép nào, giấy phép đó cũng phải bao gồm xe máy. IDP là bản dịch giấy phép lái xe của nước bạn. IDP do tổ chức ô tô, xe máy của nước bạn cấp, và Việt Nam chỉ chấp nhận khi nước đó là thành viên của Công ước Vienna 1968. Giấy phép theo Công ước 1949, chẳng hạn loại do Mỹ cấp, không được tính. Giấy phép chỉ dành cho ô tô cũng không bao gồm xe máy. [Hướng dẫn về giấy phép lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) của chúng tôi giải thích những nước nào đủ điều kiện và cách đổi giấy phép lái xe."
         },
         {
           "type": "h3",
@@ -252,7 +252,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "Chi phí thật sự là hóa đơn bệnh viện",
-          "text": "Tiền phạt là rủi ro nhỏ hơn. Nếu bạn gặp tai nạn khi không có bằng hợp lệ, công ty bảo hiểm có thể từ chối chi trả điều trị hoặc chuyển viện về Hà Nội. Nếu bạn không có IDP 1968 bao gồm xe máy, hãy đặt easy rider."
+          "text": "Tiền phạt chỉ là rủi ro nhỏ hơn. Nếu bạn gặp tai nạn khi không có giấy phép hợp lệ, công ty bảo hiểm có thể từ chối chi trả viện phí hoặc chi phí chuyển về Hà Nội. Nếu bạn không có giấy phép lái xe máy hợp lệ tại Việt Nam, hãy thuê easy rider."
         },
         {
           "type": "h3",
@@ -400,7 +400,7 @@
     },
     {
       "q": "Tôi có thể chạy Ha Giang Loop mà không có giấy phép lái xe quốc tế không?",
-      "a": "Người nước ngoài tự lái Ha Giang Loop cần giấy phép lái xe quốc tế theo Công ước 1968 có hạng xe máy cùng bằng lái xe máy của nước mình, hoặc bằng lái Việt Nam. Nếu không có, Nghị định 168/2024/NĐ-CP quy định mức phạt và cho phép tạm giữ xe. Nhiều công ty bảo hiểm du lịch từ chối bồi thường cho người lái không có bằng. Ngồi sau xe của easy rider có bằng là lựa chọn hợp pháp cho người không có bằng lái hợp lệ."
+      "a": "Người nước ngoài tự lái xe trên Hà Giang Loop cần có giấy phép lái xe quốc tế theo Công ước 1968 có hạng xe máy cùng giấy phép lái xe máy của nước mình, hoặc giấy phép lái xe của Việt Nam. Việt Nam cũng chấp nhận giấy phép lái xe máy của quốc gia có điều ước hoặc thỏa thuận công nhận, nhưng luật không nêu tên nước nào, nên hãy hỏi cảnh sát giao thông trước. Nếu không có giấy phép, Nghị định 168/2024 quy định mức phạt và cho phép tạm giữ xe. Nhiều công ty bảo hiểm du lịch từ chối bồi thường cho người lái xe không có giấy phép. Ngồi sau easy rider có giấy phép là lựa chọn hợp pháp cho người không có giấy phép hợp lệ."
     },
     {
       "q": "Tôi là giáo viên ở Sài Gòn, có bằng lái Mỹ và giấy phép 1949. Tôi có thể tự lái Ha Giang Loop không?",
@@ -420,6 +420,11 @@
     }
   ],
   "sources": [
+    {
+      "title": "Điều 57 Luật trật tự, an toàn giao thông đường bộ 2024 (Law 36/2024/QH15)",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
     {
       "title": "Vietnam tightens safety rules on Ha Giang Loop motorbike tours",
       "publisher": "Tuoi Tre News",
@@ -481,7 +486,7 @@
     "healthcare-and-health-insurance-in-ho-chi-minh-city",
     "the-teaching-year-in-vietnam"
   ],
-  "lastChecked": "2026-12-13",
+  "lastChecked": "2026-12-14",
   "images": {
     "hero": {
       "id": "1c416aa62a9cb8f0783d05c5b9b29aa65f12933684dd5f183e409234ebe27631",
