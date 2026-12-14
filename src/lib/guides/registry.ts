@@ -310,7 +310,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'house-for-rent-in-da-nang', lang: 'en', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '71e486050c6375bd', pair: 'thue-nha-da-nang-gia-theo-khu-vuc' },
   { slug: 'thue-nha-da-nang-gia-theo-khu-vuc', lang: 'vi', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '219df617b96ac122', pair: 'house-for-rent-in-da-nang' },
   { slug: 'letfind-me-vietnam-events-and-places', lang: 'en', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '0e2dc4f0a595dcd8', pair: 'letfind-me-tim-su-kien-dia-diem-viet-nam' },
-  { slug: 'letfind-me-tim-su-kien-dia-diem-viet-nam', lang: 'vi', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '7f057f074aacdcce', pair: 'letfind-me-vietnam-events-and-places' },
+  { slug: 'letfind-me-tim-su-kien-dia-diem-viet-nam', lang: 'vi', published: '2026-12-14', updated: '2026-12-14', released: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '11da4e55e30c3524', pair: 'letfind-me-vietnam-events-and-places' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
