@@ -549,22 +549,33 @@ A2A-Version: 1.0
         </p>
         {/* A tools directory's badge (owner 2026-12-09: "put this somewhere without visitors"): launched.tools lists eno.vn once
             its badge links back from the site. Here, at the foot of the developer docs, rather than on a page a buyer reads. Their
-            markup in the design canon's tokens; a followed link, as their check asks. */}
-        <a
-          href="https://launched.tools/tools/eno"
-          target="_blank"
-          rel="noopener"
-          className="mt-6 inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-foreground hover:bg-tint"
-        >
-          <svg aria-hidden="true" width="13" height="13" viewBox="128 120 264 264" className="shrink-0">
-            <path d="M214 120 L392 120 L392 298 Z" fill="currentColor" />
-            <path d="M156 356 L322 190" stroke="currentColor" strokeWidth="78" fill="none" />
-          </svg>
-          <span className="flex flex-col leading-tight">
-            <span className="text-t-meta font-bold">Featured on launched.tools</span>
-            <span className="text-t-meta text-ink-4">Reviewed ✓</span>
-          </span>
-        </a>
+            markup in the design canon's tokens; a followed link, as their check asks. TheSaaSDir (owner 2026-12-14) asks the same;
+            it removes a free listing whose badge has been missing for 21 days. */}
+        <div className="mt-6 flex flex-wrap gap-2">
+          <a
+            href="https://launched.tools/tools/eno"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-foreground hover:bg-tint"
+          >
+            <svg aria-hidden="true" width="13" height="13" viewBox="128 120 264 264" className="shrink-0">
+              <path d="M214 120 L392 120 L392 298 Z" fill="currentColor" />
+              <path d="M156 356 L322 190" stroke="currentColor" strokeWidth="78" fill="none" />
+            </svg>
+            <span className="flex flex-col leading-tight">
+              <span className="text-t-meta font-bold">Featured on launched.tools</span>
+              <span className="text-t-meta text-ink-4">Reviewed ✓</span>
+            </span>
+          </a>
+          <a
+            href="https://thesaasdir.com/product/eno-vn?ref=badge"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center rounded-xl border border-border px-3 py-2 text-t-meta font-bold text-foreground hover:bg-tint"
+          >
+            Featured on TheSaaSDir
+          </a>
+        </div>
       </main>
       <Footer />
     </div>
