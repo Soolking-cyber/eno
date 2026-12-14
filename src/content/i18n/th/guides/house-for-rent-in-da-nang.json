@@ -1,5 +1,5 @@
 {
- "source": "7d3ebb2e95a48351",
+ "source": "f01d7705a0e5beb8",
  "strings": {
   "House for rent in Da Nang: prices by area and where to look": "บ้านเช่าใน Da Nang: ราคาแต่ละย่านและแหล่งค้นหา",
   "Da Nang whole-house rents by district (December 2026), where to search, how to find owners directly, and what to check on deposits and leases before you sign.": "ค่าเช่าบ้านทั้งหลังใน Da Nang แยกตามเขต (ธันวาคม 2026) แหล่งค้นหา วิธีหาเจ้าของโดยตรง และสิ่งที่ต้องเช็กเรื่องมัดจำและสัญญาก่อนเซ็น",
@@ -83,7 +83,7 @@
   "eno.vn rentals (eno.vn's own site)": "บ้านเช่าบน eno.vn (เว็บไซต์ของ eno.vn เอง)",
   "Homes for rent listed on [eno.vn](/c/rentals), including official partners such as GoPlus; Da Nang is one of its area filters": "บ้านให้เช่าที่ลงบน [eno.vn](/c/rentals) รวมถึงพันธมิตรอย่างเป็นทางการอย่าง GoPlus โดย Da Nang เป็นหนึ่งในตัวกรองพื้นที่",
   "Messaging a lister in English through eno.vn chat": "ส่งข้อความหาผู้ลงประกาศเป็นภาษาอังกฤษผ่านแชตของ eno.vn",
-  "Mostly Ho Chi Minh City homes; eno.vn does not check listings and holds no money": "ส่วนใหญ่เป็นบ้านใน Ho Chi Minh City eno.vn ไม่ตรวจสอบประกาศและไม่ถือเงินของใคร",
+  "Mostly Ho Chi Minh City homes; eno.vn does not inspect homes and holds no money": "ส่วนใหญ่เป็นบ้านในนครโฮจิมินห์ eno.vn ไม่ตรวจสอบบ้านและไม่ถือเงินไว้",
   "Airbnb and similar": "Airbnb และแพลตฟอร์มคล้ายกัน",
   "Holiday rental platforms": "แพลตฟอร์มที่พักตากอากาศ",
   "Your first few weeks, while you view houses in person": "ช่วง 2-3 สัปดาห์แรก ระหว่างที่คุณไปดูบ้านด้วยตัวเอง",
@@ -128,7 +128,7 @@
   "I'm renting a house in Son Tra and the landlord wants two months' deposit. Is that normal?": "ฉันเช่าบ้านใน Son Tra และเจ้าของบ้านขอมัดจำ 2 เดือน ปกติไหม",
   "A two-month deposit for a Son Tra rental is in line with what Lease in Vietnam reported as usual there, in a guide last reviewed in August 2026. In An Thuong, one month was more common. Make sure the contract states the deposit, what can be deducted from it and when it is returned. Record the house's condition with dated photos when you move in.": "เงินมัดจำ 2 เดือนสำหรับบ้านเช่าใน Son Tra สอดคล้องกับที่ Lease in Vietnam รายงานว่าเป็นเรื่องปกติที่นั่น ในคู่มือที่ตรวจทานล่าสุดเดือนสิงหาคม 2026 ส่วนใน An Thuong มัดจำ 1 เดือนพบได้บ่อยกว่า ควรให้สัญญาระบุเงินมัดจำ สิ่งที่หักจากเงินมัดจำได้ และกำหนดคืนเงิน และบันทึกสภาพบ้านด้วยรูปถ่ายที่มีวันที่ตอนย้ายเข้า",
   "Is Hoi An part of Da Nang for renting a house?": "Hoi An เป็นส่วนหนึ่งของ Da Nang สำหรับการเช่าบ้านหรือไม่",
-  "Yes, Hoi An is now part of Da Nang. Under Resolution 202/2025/QH15, Quang Nam province, which included Hoi An, was combined with Da Nang into a single city from 1 July 2025. Some Da Nang rental listings now include houses in Hoi An. Hoi An is still a separate town about 30 kilometres from central Da Nang, so check the commute before you rent there.": "ใช่ ตอนนี้ Hoi An เป็นส่วนหนึ่งของ Da Nang ตาม Resolution 202/2025/QH15 จังหวัด Quang Nam ซึ่งรวม Hoi An ถูกรวมกับ Da Nang เป็นเมืองเดียวตั้งแต่วันที่ 1 กรกฎาคม 2025 ประกาศเช่าบ้านของ Da Nang บางรายการจึงรวมบ้านใน Hoi An ด้วย แต่ Hoi An ยังเป็นเมืองแยกต่างหากที่ห่างจากใจกลาง Da Nang ราว 30 กิโลเมตร จึงควรตรวจเรื่องการเดินทางก่อนเช่าที่นั่น",
+  "Yes, Hoi An is now part of Da Nang. Under Resolution 202/2025/QH15, Quang Nam province, which included Hoi An, was combined with Da Nang into a single city from 1 July 2025. Some Da Nang rental listings now include houses in Hoi An. The old town of Hoi An is about 30 kilometres from central Da Nang, so check the commute before you rent there.": "ใช่ ปัจจุบันฮอยอันเป็นส่วนหนึ่งของดานังแล้ว ตามมติเลขที่ 202/2025/QH15 จังหวัดกวางนาม ซึ่งรวมฮอยอันอยู่ด้วย ถูกควบรวมกับดานังเป็นนครเดียวกันตั้งแต่วันที่ 1 กรกฎาคม 2025 ประกาศเช่าในดานังบางรายการจึงมีบ้านในฮอยอันรวมอยู่ด้วย เมืองเก่าฮอยอันอยู่ห่างจากใจกลางดานังประมาณ 30 กิโลเมตร ดังนั้นควรตรวจสอบการเดินทางไปกลับก่อนตัดสินใจเช่าที่นั่น",
   "An illustration of coastal houses, palm trees and distant mountains, with a large key and small house shapes in front.": "ภาพประกอบบ้านริมทะเล ต้นปาล์ม และภูเขาไกลๆ โดยมีกุญแจดอกใหญ่และรูปบ้านเล็กๆ อยู่ด้านหน้า",
   "Finding a house to rent in Da Nang.": "การหาบ้านเช่าใน Da Nang",
   "A townhouse and an apartment building stand beside a stylized river, with a key and two coin stacks below.": "ทาวน์เฮาส์และอาคารอพาร์ตเมนต์อยู่ข้างแม่น้ำแบบลายเส้น โดยมีกุญแจและเหรียญสองกองอยู่ด้านล่าง",

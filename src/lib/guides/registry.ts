@@ -307,8 +307,8 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'kinh-nghiem-di-ha-giang-loop-cung-duong-gia-tour-bang-lai', lang: 'vi', published: '2026-12-14', updated: '2026-12-14', released: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '544772a64a8911e5', pair: 'ha-giang-loop-tour' },
   { slug: 'iphone-cu', lang: 'vi', published: '2026-12-14', updated: '2026-12-14', released: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '70a7490be9e3a9af', pair: 'used-iphone-prices-vietnam-by-model' },
   { slug: 'hop-dong-thue-phong-tro', lang: 'vi', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '0e8f2538e46f2858', pair: 'room-rental-contract-vietnam-template' },
-  { slug: 'house-for-rent-in-da-nang', lang: 'en', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '71e486050c6375bd', pair: 'thue-nha-da-nang-gia-theo-khu-vuc' },
-  { slug: 'thue-nha-da-nang-gia-theo-khu-vuc', lang: 'vi', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '219df617b96ac122', pair: 'house-for-rent-in-da-nang' },
+  { slug: 'house-for-rent-in-da-nang', lang: 'en', published: '2026-12-14', updated: '2026-12-14', released: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '876dfbbba02a4ee1', pair: 'thue-nha-da-nang-gia-theo-khu-vuc' },
+  { slug: 'thue-nha-da-nang-gia-theo-khu-vuc', lang: 'vi', published: '2026-12-14', updated: '2026-12-14', released: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '595c456b83777c21', pair: 'house-for-rent-in-da-nang' },
   { slug: 'letfind-me-vietnam-events-and-places', lang: 'en', published: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '0e2dc4f0a595dcd8', pair: 'letfind-me-tim-su-kien-dia-diem-viet-nam' },
   { slug: 'letfind-me-tim-su-kien-dia-diem-viet-nam', lang: 'vi', published: '2026-12-14', updated: '2026-12-14', released: '2026-12-14', reviewed: '2026-12-14', reviewedDigest: '11da4e55e30c3524', pair: 'letfind-me-vietnam-events-and-places' },
   // </generated-guides>

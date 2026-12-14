@@ -1,5 +1,5 @@
 {
- "source": "7d3ebb2e95a48351",
+ "source": "f01d7705a0e5beb8",
  "strings": {
   "House for rent in Da Nang: prices by area and where to look": "Da Nangの貸家:エリア別の家賃相場と探し方",
   "Da Nang whole-house rents by district (December 2026), where to search, how to find owners directly, and what to check on deposits and leases before you sign.": "Da Nangの一軒家の家賃を旧区別に紹介(2026年12月)。探し方、大家と直接やり取りする方法、契約前に確認したい敷金と賃貸借契約のポイントを解説します。",
@@ -83,7 +83,7 @@
   "eno.vn rentals (eno.vn's own site)": "eno.vnの賃貸情報(eno.vn自社サイト)",
   "Homes for rent listed on [eno.vn](/c/rentals), including official partners such as GoPlus; Da Nang is one of its area filters": "[eno.vn](/c/rentals)に掲載された賃貸物件。GoPlusなどの公式パートナーも含み、Da Nangはエリアの絞り込み条件の1つ",
   "Messaging a lister in English through eno.vn chat": "eno.vnのチャットで、掲載者と英語でメッセージをやり取りしたいとき",
-  "Mostly Ho Chi Minh City homes; eno.vn does not check listings and holds no money": "Ho Chi Minh Cityの物件が中心。eno.vnは掲載内容を確認せず、お金も預かりません",
+  "Mostly Ho Chi Minh City homes; eno.vn does not inspect homes and holds no money": "ほとんどがホーチミン市の住宅です。eno.vnは住宅の確認を行わず、お金も預かりません",
   "Airbnb and similar": "Airbnbなど",
   "Holiday rental platforms": "民泊・短期賃貸のプラットフォーム",
   "Your first few weeks, while you view houses in person": "実際に家を見て回る最初の数週間の宿",
@@ -128,7 +128,7 @@
   "I'm renting a house in Son Tra and the landlord wants two months' deposit. Is that normal?": "Son Traで家を借りようとしていますが、家主が敷金2か月分を求めています。普通ですか?",
   "A two-month deposit for a Son Tra rental is in line with what Lease in Vietnam reported as usual there, in a guide last reviewed in August 2026. In An Thuong, one month was more common. Make sure the contract states the deposit, what can be deducted from it and when it is returned. Record the house's condition with dated photos when you move in.": "Son Traの賃貸で敷金2か月分というのは、Lease in Vietnamが(2026年8月最終確認のガイドで)この地域で一般的だと報告している水準です。An Thuongでは1か月分のほうが一般的でした。契約書には、敷金の額、差し引かれる可能性のある項目、返金の時期を明記してもらいましょう。入居時には、日付入りの写真で家の状態を記録してください。",
   "Is Hoi An part of Da Nang for renting a house?": "家を借りる場合、Hoi AnもDa Nangの一部ですか?",
-  "Yes, Hoi An is now part of Da Nang. Under Resolution 202/2025/QH15, Quang Nam province, which included Hoi An, was combined with Da Nang into a single city from 1 July 2025. Some Da Nang rental listings now include houses in Hoi An. Hoi An is still a separate town about 30 kilometres from central Da Nang, so check the commute before you rent there.": "はい、Hoi Anは現在Da Nangの一部です。Resolution 202/2025/QH15により、Hoi Anを含むQuang Nam省は、2025年7月1日からDa Nangと統合されて1つの市になりました。現在のDa Nangの貸家の広告には、Hoi Anの家が含まれていることもあります。ただしHoi Anは、Da Nang中心部から約30キロメートル離れた別の町なので、借りる前に通勤・通学の距離を確認しましょう。",
+  "Yes, Hoi An is now part of Da Nang. Under Resolution 202/2025/QH15, Quang Nam province, which included Hoi An, was combined with Da Nang into a single city from 1 July 2025. Some Da Nang rental listings now include houses in Hoi An. The old town of Hoi An is about 30 kilometres from central Da Nang, so check the commute before you rent there.": "はい、ホイアンは現在ダナンの一部です。決議202/2025/QH15に基づき、ホイアンを含むクアンナム省はダナンと統合され、2025年7月1日から1つの市になりました。ダナンの賃貸物件には、ホイアンの住宅が含まれているものもあります。ホイアン旧市街はダナン中心部から約30キロメートル離れているため、借りる前に通勤・通学の距離を確認してください。",
   "An illustration of coastal houses, palm trees and distant mountains, with a large key and small house shapes in front.": "海岸沿いの家々、ヤシの木、遠くの山々と、手前に大きな鍵と小さな家の形を描いたイラスト。",
   "Finding a house to rent in Da Nang.": "Da Nangで借りる家を探す。",
   "A townhouse and an apartment building stand beside a stylized river, with a key and two coin stacks below.": "様式化された川のそばにタウンハウスとアパートの建物が並び、その下に鍵とコインの山が2つあるイラスト。",
