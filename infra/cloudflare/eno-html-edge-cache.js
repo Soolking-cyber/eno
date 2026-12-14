@@ -128,6 +128,9 @@ const CONTENT_SECTIONS = new Set([
   // The model price pages and their hubs (owner, 2026-12-11: "optionals do"): ISR (`s-maxage=3600`), one language per
   // address (PINNED_SECTIONS below). Their listing cards can trail a takedown by the SWR window, as a guide's shelf does.
   "gia", "price",
+  // The teaching guides and the calculators (2026-12-14): both ISR (`s-maxage=3600`). The /teach-in-vietnam hub was already kept
+  // (one hyphenated segment), its guides were not: about 200 phone views of them in 8 days each waited for the box.
+  "teach-in-vietnam", "tools",
 ]);
 
 function contentPath(host, p) {

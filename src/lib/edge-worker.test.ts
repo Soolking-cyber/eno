@@ -647,10 +647,12 @@ describe('edge Worker — the catch-all route (speed plan item 10)', () => {
     for (const path of ['/guides', '/huong-dan', '/schools', '/schools/awards/2026', '/about', '/partners', '/trust', '/help/x',
       '/moving-to-vietnam', '/mua-iphone-o-dau-uy-tin', '/teach-in-vietnam', '/moving-to-vietnam?fbclid=x',
       // the model price pages and hubs (owner, 2026-12-11)
-      '/gia', '/gia/apple-iphone-16', '/price', '/price/apple-iphone-16']) {
+      '/gia', '/gia/apple-iphone-16', '/price', '/price/apple-iphone-16',
+      // the teaching guides and the calculators (2026-12-14)
+      '/teach-in-vietnam/english-teacher-salary-in-vietnam', '/tools', '/tools/x']) {
       expect(await throughCache(path), path).toBe(true)
     }
-    for (const path of ['/vietnam-evisa', '/vi-en', '/listings/abc', '/dashboard', '/teachers/join', '/a-b/c', '/aboutx']) {
+    for (const path of ['/vietnam-evisa', '/vi-en', '/listings/abc', '/dashboard', '/teachers/join', '/a-b/c', '/aboutx', '/toolsx', '/teach-in-vietnamx/a']) {
       expect(await throughCache(path), path).toBe(false)
     }
     // www and a fully-qualified host are eno.vn; the forum zone, apex or www, keeps the old list.
