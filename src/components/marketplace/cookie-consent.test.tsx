@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import * as React from 'react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { LanguageProvider } from '@/context/language-context'
 import { CookieConsent, screenBusy } from './cookie-consent'
@@ -503,6 +503,10 @@ describe('CookieConsent — re-open (footer / settings / privacy)', () => {
 })
 
 describe('CookieConsent — inside the native app', () => {
+  // @capacitor/core writes window.Capacitor when it first loads (a tap's haptics import it), so a late load replaced the stand-in
+  // below and the app looked like a browser: a CI failure on 2026-12-14, and every run of the second test alone.
+  beforeAll(async () => { await import('@capacitor/core') })
+
   it('⛔ analytics and advertising are shown LOCKED OFF, and "Accept" grants personalization only', async () => {
     ;(window as unknown as { Capacitor: unknown }).Capacitor = { isNativePlatform: () => true }
     await openFirstVisitBar()
