@@ -69,7 +69,7 @@ export function FooterStats() {
     // 'visits', not 'visitors' — see SiteStats: the daily-rotating salt makes unique-people
     // unknowable by design, so this is daily uniques summed.
     { key: 'visits', value: stats?.visits ?? 0, label: tr('visits', 'lượt truy cập') },
-    // This page alone (owner, 2026-12-14: a visit counter on all pages): src/lib/page-visits.
+    // This page alone (owner, 2026-12-14: a visit counter on all pages but the home page): src/lib/page-visits.
     { key: 'page', value: pageVisits, label: tr('visits to this page', 'lượt xem trang này') },
     { key: 'now', value: stats?.now ?? 0, label: tr('here now', 'đang truy cập'), live: true },
     { key: 'members', value: stats?.members ?? 0, label: tr('members', 'thành viên') },

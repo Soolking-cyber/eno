@@ -3,16 +3,20 @@
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useLanguage } from '@/context/language-context'
+import { isCanonicalEnoHost } from '@/lib/consent-value'
 import { publicPathname } from '@/lib/lang-variant'
 import { countedPath, PAGE_VISITS_ENDPOINT } from '@/lib/page-visits/shared'
 
-/** How often this page has been opened, or 0 while it is not known (private pages, a failed read): a zero is never shown. */
+/**
+ * How often this page has been opened, or 0 while it is not known (private pages, a failed read): a zero is never shown.
+ * eno.vn's home page is counted but never shows its number, so it does not ask for it (owner, 2026-12-14). A shop's or ucp's `/` is its own page and does.
+ */
 export function usePageVisits(): number {
   const pathname = usePathname() ?? '/'
   const [got, setGot] = useState<{ path: string; n: number } | null>(null)
   const path = countedPath(publicPathname(pathname))
   useEffect(() => {
-    if (!path) return
+    if (!path || (path === '/' && isCanonicalEnoHost(window.location.host))) return
     const ac = new AbortController()
     fetch(`${PAGE_VISITS_ENDPOINT}?p=${encodeURIComponent(path)}`, { signal: ac.signal })
       .then((r) => (r.ok ? r.json() : null))

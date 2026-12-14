@@ -1,10 +1,13 @@
 // @vitest-environment jsdom
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { VI_PILOT_MARKETPLACE } from '@/lib/lang-pinned'
+import { publicPathname } from '@/lib/lang-variant'
 
-const h = vi.hoisted(() => ({ path: '/guides/x' }))
+const h = vi.hoisted(() => ({ path: '/guides/x', apex: true }))
 vi.mock('next/navigation', () => ({ usePathname: () => h.path }))
 vi.mock('@/context/language-context', () => ({ useLanguage: () => ({ lang: 'en', tr: (en: string) => en }) }))
+vi.mock('@/lib/consent-value', async (original) => ({ ...(await original<typeof import('@/lib/consent-value')>()), isCanonicalEnoHost: () => h.apex }))
 const { PageVisitPing } = await import('./page-visit-ping')
 const { PageVisitCount } = await import('./page-visit-count')
 
@@ -13,6 +16,7 @@ beforeEach(() => {
   vi.useFakeTimers()
   sent.length = 0
   h.path = '/guides/x'
+  h.apex = true
   Object.defineProperty(navigator, 'webdriver', { value: false, configurable: true })
   // jsdom's Blob has no text(): the test keeps what was put in.
   vi.stubGlobal('Blob', class { constructor(readonly parts: string[]) {} })
@@ -85,6 +89,36 @@ describe('the number', () => {
     expect(screen.queryByText(/visits to this page/)).toBeNull()
     await after(10)
     expect(document.body.textContent).toBe('1,234 visits to this page')
+  })
+  it('is neither asked for nor shown on the home page, which still counts; a shop\'s own "/" shows it', async () => {
+    const asked = vi.fn(async () => ({ ok: true, json: async () => ({ n: 5 }) }))
+    vi.stubGlobal('fetch', asked)
+    // The live folders' home pages (/ko, /ja…) are the same path once their language is taken off.
+    expect(publicPathname('/ko', VI_PILOT_MARKETPLACE)).toBe('/')
+    for (const path of ['/', '/vi']) {
+      h.path = path
+      render(<><PageVisitPing /><PageVisitCount /></>)
+      await after(1_500)
+      expect(document.body.textContent!.trim(), path).toBe('')
+      cleanup()
+    }
+    expect(asked).not.toHaveBeenCalled()
+    expect(sent).toEqual(Array(2).fill(JSON.stringify({ p: '/' })))
+    h.path = '/'
+    h.apex = false
+    render(<PageVisitCount />)
+    await after(10)
+    expect(document.body.textContent).toBe('5 visits to this page')
+  })
+  it('goes when the reader moves on to the home page', async () => {
+    answer(5)
+    const { rerender } = render(<PageVisitCount />)
+    await after(10)
+    expect(document.body.textContent).toBe('5 visits to this page')
+    h.path = '/'
+    rerender(<PageVisitCount />)
+    await after(10)
+    expect(document.body.textContent!.trim()).toBe('')
   })
   it('a zero or a failed read shows nothing', async () => {
     answer(0)
