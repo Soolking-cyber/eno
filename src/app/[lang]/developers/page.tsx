@@ -568,7 +568,7 @@ A2A-Version: 1.0
             </span>
           </a>
           <a
-            href="https://thesaasdir.com/product/eno-vn?ref=badge"
+            href="https://thesaasdir.com/product/enovn?ref=badge"
             target="_blank"
             rel="noopener"
             className="inline-flex items-center rounded-xl border border-border px-3 py-2 text-t-meta font-bold text-foreground hover:bg-tint"
