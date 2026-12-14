@@ -77,8 +77,8 @@ describe('⛔ Android App Links never claim the classroom or the guide\'s window
     }
   })
 
-  it('the pages the old "/c" was kept for still open in the app: category pages, checkout, contact', () => {
-    for (const path of ['/c/rentals', '/checkout', '/contact', '/listings/abc', '/brands/apple']) {
+  it('the pages the old "/c" was kept for still open in the app: category pages (Vietnamese ones too), checkout, contact', () => {
+    for (const path of ['/c/rentals', '/vi/c/rentals', '/checkout', '/contact', '/listings/abc', '/brands/apple']) {
       expect(prefixes.some((p) => path.startsWith(p)), path).toBe(true)
     }
   })

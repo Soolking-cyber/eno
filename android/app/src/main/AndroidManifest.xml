@@ -63,10 +63,11 @@
                      WEB-ONLY (owner, 2026-10-29): its links (an invite in Zalo, a report email) must open the
                      browser, where it works, never this app, which only says where it works; the voice
                      guide's window (/concierge) is never a link's target. So: "/c/" for the category pages,
-                     and the two other pages the old prefix was kept for, by name. Do not add a short prefix
+                     their Vietnamese addresses "/vi/c/", and the two other pages the old prefix was kept for, by name. Do not add a short prefix
                      without checking what else starts with it (native-voice-capability.test.ts). -->
                 <data android:pathPrefix="/listings" />
                 <data android:pathPrefix="/c/" />
+                <data android:pathPrefix="/vi/c/" />
                 <data android:pathPrefix="/checkout" />
                 <data android:pathPrefix="/contact" />
                 <data android:pathPrefix="/brands" />
