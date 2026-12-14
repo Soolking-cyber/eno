@@ -14,6 +14,7 @@ import { CountUp, InView, MotionToggle, Typed } from '@/components/ucp/motion'
 import { AddShop } from '@/components/ucp/add-shop'
 import { IntakeForm } from '@/components/ucp/intake-form'
 import { FooterGlobe } from '@/components/ucp/footer-globe'
+import { PageVisitCount } from '@/components/marketplace/page-visit-count'
 import { HeroScene } from '@/components/ucp/hero-scene'
 import { PressWord } from '@/components/ucp/press-word'
 import { Plaza } from '@/components/ucp/plaza'
@@ -571,6 +572,7 @@ export default async function UcpPage({ params }: Params) {
             <p>{operatorLine()}</p>
             {COMPANY.registered ? <p className="mt-1">{fill(tr('Business registration no. {erc}', 'Mã số doanh nghiệp {erc}'), 'erc', COMPANY.erc)}</p> : null}
             <p className="mt-3 max-w-3xl text-base text-muted-foreground">{tr('Product names belong to their owners; eno is not affiliated with or endorsed by them.', 'Tên sản phẩm thuộc về chủ sở hữu; eno không liên kết hay được họ bảo trợ.')}</p>
+            <PageVisitCount className="mt-3" />
           </div>
         </div>
       </footer>

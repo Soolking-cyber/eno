@@ -293,7 +293,7 @@ describe('subdomain self-writes', () => {
     if (origin !== null) headers.origin = origin
     return proxy(new NextRequest(`https://${host ?? 'teacher.eno.vn'}${path}`, { method, headers })).status
   }
-  const PATHS = ['/api/site-stats', '/api/translate', '/api/consent', '/api/signup-prompt', '/api/page-speed']
+  const PATHS = ['/api/site-stats', '/api/translate', '/api/consent', '/api/signup-prompt', '/api/page-speed', '/api/page-visits']
   const FORUM = 'https://www.eno.forum'
 
   const VN_PAGES = ['teacher.eno.vn', 'apple.eno.vn', 'eno-trading.eno.vn', 'sdcstore.eno.vn', 'luathoangphi.eno.vn']
@@ -380,11 +380,11 @@ describe('subdomain self-writes', () => {
         expect(spec.startsWith('.') || (spec.startsWith('@/') && !spec.startsWith('@/lib/')), `${p} imports ${spec}`).toBe(false)
         if (!spec.startsWith('@/lib/')) continue
         const rel = spec.slice('@/lib/'.length)
-        if ((p === '/api/consent' || p === '/api/page-speed') && rel === 'admin') continue // the account lookup — gated below
+        if ((p === '/api/consent' || p === '/api/page-speed' || p === '/api/page-visits') && rel === 'admin') continue // the account lookup — gated below
         expect(libSource(rel).match(SESSION) ?? [], `${p} → ${spec}`).toEqual([])
       }
       const reads = src.match(SESSION) ?? []
-      if (p === '/api/page-speed') {
+      if (p === '/api/page-speed' || p === '/api/page-visits') {
         // Drops an operator's own beacon (owner, 2026-11-17) — read ONLY on the apex/www, like /api/consent's lookup: the
         // import, its one call, and the call is the gated one. It only ever removes a count.
         expect(src.match(/isCurrentUserAdminByClaims\(/g), p).toHaveLength(1)

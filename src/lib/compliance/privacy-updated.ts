@@ -351,7 +351,10 @@
 // 2026-12-13 A THIRD TIME (the next deploy): the "Unfinished listing" row names what the asking-price calculator's "Continue to post with this
 // price" keeps on the device (eno-price-handoff), with NEXT_PUBLIC_SELLER_PRICE_HANDOFF switched on in the same build. ⛔ Same rule: re-date and
 // retake if that deploy is not on 2026-12-13 ICT.
-export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-13'
+// 2026-12-14 (owner: "put visit counter on all pages", shown on every page): "Page visit count" — the page's address sent once a page is open, the
+// number per page, the mail links' second number, the half-hour fingerprint in memory, nothing stored on the device. Outside any amendment.
+// ⛔ If that deploy slips past 2026-12-14 ICT, re-date this to the day it runs.
+export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-14'
 
 /**
  * ⛔ THE TEXT THAT DATE DATES — a fingerprint of /privacy as rendered (both editions, English and Vietnamese), checked
@@ -383,4 +386,5 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-13'
 // 2026-12-13: "Visit outcomes" (the consent-gated visit record, its eno_osid row, the legal-basis sentence) — dated above. Retaken here.
 // 2026-12-13 again (same day): the "Visit outcomes" conditions and "Sign-in records" — dated above. Retaken here.
 // 2026-12-13 a third time (same day): the price carried over from the calculator — dated above. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = 'dd30600037567c96'
+// 2026-12-14: "Page visit count" — dated above. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = '12947cc53eee1ced'

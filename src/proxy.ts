@@ -184,8 +184,9 @@ function writeOrigins(): Set<string> | null {
  * ⛔ WHOEVER WIDENS THE SESSION COOKIE TO THE SUBDOMAINS must re-prove "acts as nobody" with a request carrying that cookie
  * to each of the five paths on a storefront host. The source scan in src/proxy.test.ts is a tripwire, not a proof.
  */
+// '/api/page-visits': the visit count of each page (2026-12-14, src/lib/page-visits) — reads an account only on the apex, to leave eno's own operators out.
 // '/api/business-intake': ucp.<base>'s lead form (2026-12-09) — anonymous by design, it never reads a session (src/lib/ucp-host.ts).
-export const SUBDOMAIN_SELF_WRITES: ReadonlySet<string> = new Set(['/api/site-stats', '/api/translate', '/api/consent', '/api/signup-prompt', '/api/page-speed', '/api/business-intake'])
+export const SUBDOMAIN_SELF_WRITES: ReadonlySet<string> = new Set(['/api/site-stats', '/api/translate', '/api/consent', '/api/signup-prompt', '/api/page-speed', '/api/business-intake', '/api/page-visits'])
 
 function subdomainSelfWrite(req: NextRequest, origin: string): boolean {
   if (req.method !== 'POST' || !SUBDOMAIN_SELF_WRITES.has(req.nextUrl.pathname)) return false

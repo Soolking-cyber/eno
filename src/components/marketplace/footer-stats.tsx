@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '@/context/language-context'
 import { HEARTBEAT_MS, hasAnyStat } from '@/lib/site-stats-shared'
 import type { SiteStats } from '@/lib/site-stats-shared'
+import { usePageVisits } from '@/components/marketplace/page-visit-count'
 
 /**
  * The four live numbers at the foot of every page: total visitors, who is here now, members, and
@@ -20,6 +21,7 @@ import type { SiteStats } from '@/lib/site-stats-shared'
  */
 export function FooterStats() {
   const { tr, lang } = useLanguage()
+  const pageVisits = usePageVisits()
   const [stats, setStats] = useState<SiteStats | null>(null)
   const timer = useRef<ReturnType<typeof setInterval> | null>(null)
 
@@ -67,6 +69,8 @@ export function FooterStats() {
     // 'visits', not 'visitors' — see SiteStats: the daily-rotating salt makes unique-people
     // unknowable by design, so this is daily uniques summed.
     { key: 'visits', value: stats?.visits ?? 0, label: tr('visits', 'lượt truy cập') },
+    // This page alone (owner, 2026-12-14: a visit counter on all pages): src/lib/page-visits.
+    { key: 'page', value: pageVisits, label: tr('visits to this page', 'lượt xem trang này') },
     { key: 'now', value: stats?.now ?? 0, label: tr('here now', 'đang truy cập'), live: true },
     { key: 'members', value: stats?.members ?? 0, label: tr('members', 'thành viên') },
     { key: 'sellers', value: stats?.sellers ?? 0, label: tr('sellers', 'người bán') },
@@ -87,8 +91,11 @@ export function FooterStats() {
        isolating it is what showed WHICH width actually paid for it.
        ⚠️ Reviewers also predicted horizontal overflow between 640 and 1024px. Measured at 640, 768,
        820, 900 and 1024 in both languages: no child is squashed (scrollWidth == clientWidth) and the
-       page never scrolls horizontally. The `<ul>` wraps and the row's children wrap with it. */
-    <div className="min-h-[2.75rem] sm:min-h-[1.25rem]">
+       page never scrolls horizontally. The `<ul>` wraps and the row's children wrap with it.
+       2026-12-14, with the fifth number (this page): measured again on the live footer at 320-1440 in both languages. Vietnamese needs three lines
+       at 320, so that width holds three, and two from 640 to 767; from 1024 to 1279 the five no longer fit beside the copyright and the pickers (the legal links moved 32px when
+       they came, as four Vietnamese ones already did), so there they have their own line from the first paint. Nothing moves at any of the widths. */
+    <div className="min-h-[2.75rem] max-[359px]:min-h-14 sm:min-h-[1.25rem] sm:max-md:min-h-9 lg:max-xl:w-full">
       {items.length > 0 && (
         /* ⚠️ A LIST, NOT A <dl>. The first version paired an `sr-only` <dt> with the visible
            label so the markup would be a proper description list — and that announced every stat

@@ -3,6 +3,7 @@ import { UCP_HOST_JS } from "@/lib/ucp-host";
 import localFont from "next/font/local";
 import "../globals.css";
 import { AnalyticsTags } from "@/components/marketplace/analytics-tags";
+import { PageVisitPing } from "@/components/marketplace/page-visit-ping";
 import { OutsideConciergeFrame } from "@/components/concierge/outside-frame";
 import { AttributionCapture } from "@/components/marketplace/attribution-capture";
 import { AdBeacons } from "@/components/marketplace/ad-beacons";
@@ -802,6 +803,8 @@ export default async function RootLayout({
           <AttributionCapture />
           {/* Paid ads seen and tapped (src/lib/ads): idle-started, renders nothing, counts only cards carrying data-ad-id. */}
           <AdBeacons />
+          {/* One signal per page opened, for the count in the footer (src/lib/page-visits). */}
+          <PageVisitPing />
           {/* WebMCP: the public search tools, plus save-a-listing and message-a-seller on the visitor's own session, for a
               browser agent; does nothing without `modelContext`, nor in a frame. ⛔ A PLAIN
               <script src>, not a client component: agent-readiness checkers read only the scripts the HTML names. The
