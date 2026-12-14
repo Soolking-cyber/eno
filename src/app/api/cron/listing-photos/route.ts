@@ -287,11 +287,22 @@ async function homeIds(): Promise<string[]> {
   return [...new Set(lists.flat())].sort()
 }
 
+/**
+ * ⛔ THE DATABASE ANSWERS A RANK WITH 15 DIGITS (extra_float_digits = 0 on the box), not the 17 it holds: measured 2026-12-14, `= rank` finds its own row
+ * 7 times in 100, and `< rank` finds it again 45 times. The phase's last row then came back for ever: the weekly walk of 7 December asked for it
+ * every 0.1 s, 13 minutes of every hour, for 23 hours. So ranks this close count as equal, and the id decides.
+ */
+const SAME_RANK = 1e-14
+
 function phaseQuery(w: Walk): { where: Prisma.ListingWhereInput; orderBy: Prisma.ListingOrderByWithRelationInput[] } {
   const a = w.after
   if (w.phase === 'ranked') {
+    const near = a ? Math.abs(a.rank) * SAME_RANK : 0
+    const past: Prisma.ListingWhereInput[] = a
+      ? [{ OR: [{ rankScore: { lt: a.rank - near } }, { rankScore: { gte: a.rank - near, lte: a.rank + near }, id: { gt: a.id } }] }]
+      : []
     return {
-      where: { AND: [CHECKED, IN_APP_ONLY, { id: { notIn: w.home } }, ...(a ? [{ OR: [{ rankScore: { lt: a.rank } }, { rankScore: a.rank, id: { gt: a.id } }] }] : [])] },
+      where: { AND: [CHECKED, IN_APP_ONLY, { id: { notIn: w.home } }, ...past] },
       orderBy: [{ rankScore: 'desc' }, { id: 'asc' }],
     }
   }

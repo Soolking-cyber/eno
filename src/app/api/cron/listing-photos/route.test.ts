@@ -17,9 +17,10 @@ const h = vi.hoisted(() => ({
   homeIds: [] as string[],
   kv: new Map<string, unknown>(),
   errors: [] as unknown[],
+  reads: 0,
 }))
 
-const OPS = ['in', 'notIn', 'not', 'gt', 'gte', 'lt', 'mode']
+const OPS = ['in', 'notIn', 'not', 'gt', 'gte', 'lt', 'lte', 'mode']
 const lower = (x: any): any => (typeof x === 'string' ? x.toLowerCase() : Array.isArray(x) ? x.map(lower) : x)
 function cond(v: any, c: any): boolean {
   if (c === null) return v == null
@@ -37,6 +38,7 @@ function cond(v: any, c: any): boolean {
     if (op === 'gt') return v != null && n(v) > n(x)
     if (op === 'gte') return v != null && n(v) >= n(x)
     if (op === 'lt') return v != null && n(v) < n(x)
+    if (op === 'lte') return v != null && n(v) <= n(x)
     throw new Error(`unexpected operator ${op}`)
   })
 }
@@ -98,7 +100,11 @@ vi.mock('@/lib/ratelimit', () => ({
 vi.mock('@/lib/db', () => ({
   db: {
     listing: {
-      findMany: async (a: Row) => sorted(h.rows.filter((r) => matches(r, a.where)), a.orderBy).slice(0, a.take ?? Infinity),
+      // A rank comes back with 15 digits, as from the box's database (extra_float_digits = 0); the comparison is on the whole number.
+      findMany: async (a: Row) => {
+        if (++h.reads > 500) throw new Error('the walk does not end')
+        return sorted(h.rows.filter((r) => matches(r, a.where)), a.orderBy).slice(0, a.take ?? Infinity).map((r) => ({ ...r, rankScore: Number(Number(r.rankScore).toPrecision(15)) }))
+      },
       count: async (a: Row) => h.rows.filter((r) => matches(r, a.where)).length,
     },
     $queryRaw: async () => h.pending.map((id) => ({ key: `listing-photo:pending:${id}` })),
@@ -139,7 +145,7 @@ function listing(id: string, o: Row = {}): Row {
 }
 
 beforeEach(() => {
-  Object.assign(h, { rows: [], results: {}, calls: [], done: [], pending: [], homeIds: [], errors: [] })
+  Object.assign(h, { rows: [], results: {}, calls: [], done: [], pending: [], homeIds: [], errors: [], reads: 0 })
   h.kv.clear(); h.tripped.clear()
 })
 afterEach(() => vi.unstubAllEnvs())
@@ -197,6 +203,21 @@ describe('/api/cron/listing-photos', () => {
     expect(ids()).toEqual(['H1', 'H2', 'A', 'B', 'C'])
     // A rail that failed is logged, never a failed walk.
     expect(h.errors).toHaveLength(2)
+  })
+
+  it('⛔ a rank the database rounds never brings its row back: every in-app listing once, equal ranks by id, and the walk ends', async () => {
+    // Full doubles: the 15 digits of some are higher than the number held, of others lower.
+    const up = [0.8571428571428577, 0.5714285714285716, 0.4285714285714286].map((r) => r - 3e-16), down = [0.7142857142857143 + 4e-16, 0.2857142857142857 + 2e-16]
+    const ranks = [...up, ...down]
+    h.rows = [...ranks.map((rankScore, i) => listing(`R${i}`, { rankScore })), listing('T3', { rankScore: up[0] }), listing('T1', { rankScore: up[0] }), listing('T2', { rankScore: up[0] })]
+    const { body } = await call('?scope=backfill&limit=50')
+    expect(body.walk).toMatchObject({ phase: 'done' })
+    expect(ids()).toHaveLength(8)
+    expect(new Set(ids()).size).toBe(8)
+    // Also when every run ends right after one batch of four: the cursor lands inside the equal ranks.
+    h.kv.clear(); h.calls = []
+    for (let i = 0; i < 8; i++) await call('?scope=backfill&limit=1')
+    expect(ids().sort()).toEqual(['R0', 'R1', 'R2', 'R3', 'R4', 'T1', 'T2', 'T3'])
   })
 
   it('⛔ partners skipped (owner 16 Nov): an official partner\'s storefront is never walked — unless photo-held (the pass releases it); a store-review seat\'s flag exempts nothing', async () => {
