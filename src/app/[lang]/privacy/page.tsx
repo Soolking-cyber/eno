@@ -867,6 +867,13 @@ const SECTIONS: Section[] = [
       { en: 'To translate listing and interface content into the language you choose.', vi: 'Để dịch nội dung tin đăng và giao diện sang ngôn ngữ bạn chọn.' },
       { en: 'To answer your questions, reports and support requests.', vi: 'Để trả lời câu hỏi, báo cáo và yêu cầu hỗ trợ của bạn.' },
       {
+        // Partner leads (owner, 2026-12-15: "reach app should get the user info"): src/lib/partner-chat-leads.ts (what is sent — never a
+        // message), api/partner-inbox/leads (its own token and switch); Reach, eno's own staff tool on our server, keeps it as a lead.
+        // ⛔ A field added to the export is a change to this paragraph first.
+        en: 'Enquiries to partner shops: some shops on eno.vn are eno’s partners. When you send a message to one of them, we record which eno.vn account wrote, your name, email address, phone number (if your account has one), your language, the listing you asked about and when you wrote, in eno’s own customer-management tool, so that our team can follow up your enquiry with the shop, contact you about it if needed, and record how it ended. The messages themselves are not copied into it.',
+        vi: 'Yêu cầu gửi cửa hàng đối tác: một số cửa hàng trên eno.vn là đối tác của eno. Khi bạn nhắn tin cho một trong các cửa hàng này, chúng tôi ghi lại tài khoản eno.vn đã nhắn, tên, địa chỉ email, số điện thoại (nếu tài khoản của bạn có), ngôn ngữ của bạn, tin đăng bạn hỏi và thời điểm bạn nhắn tin vào công cụ quản lý khách hàng của riêng eno, để đội ngũ chúng tôi theo dõi yêu cầu của bạn với cửa hàng, liên hệ với bạn về yêu cầu đó khi cần và ghi lại kết quả. Bản thân nội dung tin nhắn không được sao chép vào đó.',
+      },
+      {
         // The Trustpilot invite (owner, 2026-11-17 — not material, in-app bell only): src/lib/trustpilot-invite.ts (who,
         // when, the 'trustpilot_invited' record) and /api/cron/trustpilot-invite. No new recipient: nothing goes to Trustpilot.
         en: 'Once per account, as part of the service: from a week after your first message about a listing or after you first post a listing that is then published, whichever comes first, one notification on eno.vn asks whether you would review eno on Trustpilot. Nothing is offered for a review, and we send Trustpilot nothing about you. We keep a record that we asked — even if you delete the notification — so we never ask twice; it is deleted with your account.',
@@ -1252,6 +1259,12 @@ const SECTIONS: Section[] = [
       {
         en: 'Sign-in records: when you sign in we record your account (with its email address or phone number), the time and your IP address, and when you sign out, the time and your IP address again. To meet Decree 333/2026/NĐ-CP we keep these records for at least 12 months, even if you delete your account. We use them only to look into misuse and to answer lawful requests from state authorities. The copy of your data you can export in your account settings includes them.',
         vi: 'Nhật ký đăng nhập: khi bạn đăng nhập, chúng tôi ghi lại tài khoản (kèm địa chỉ email hoặc số điện thoại của tài khoản), thời điểm và địa chỉ IP của bạn; khi bạn đăng xuất, chúng tôi cũng ghi lại thời điểm và địa chỉ IP. Để tuân thủ Nghị định 333/2026/NĐ-CP, chúng tôi lưu giữ nhật ký này ít nhất 12 tháng, kể cả khi bạn xóa tài khoản. Chúng tôi chỉ dùng nhật ký này để xem xét hành vi sai phạm và trả lời yêu cầu hợp pháp của cơ quan nhà nước. Bản sao dữ liệu mà bạn có thể tự xuất trong phần cài đặt tài khoản có kèm nhật ký này.',
+      },
+      // Partner leads (2026-12-15): Reach's sweep (app/api/_partner-leads.ts in ~/eno-reach-next) — 12 months after the lead's last
+      // message or update, and within a day of the account's deletion (it asks eno.vn which of its people are gone).
+      {
+        en: 'Enquiries to partner shops: what our team records about an enquiry to a partner shop, and its notes about it, are deleted 12 months after the last message or update on that enquiry, and within a day after you delete your account.',
+        vi: 'Yêu cầu gửi cửa hàng đối tác: những gì đội ngũ chúng tôi ghi lại về một yêu cầu gửi cửa hàng đối tác, cùng các ghi chú về yêu cầu đó, được xóa sau 12 tháng kể từ tin nhắn hoặc cập nhật cuối cùng của yêu cầu, và trong vòng một ngày sau khi bạn xóa tài khoản.',
       },
       ...(IS_SERVICES ? PRIVACY_SERVICES_RETENTION : []),
       // "Zalo for urgent cover" (2026-10-28 — src/lib/teachers/zalo.ts sweepZalo + the TeacherZaloReveal keys): what is kept,

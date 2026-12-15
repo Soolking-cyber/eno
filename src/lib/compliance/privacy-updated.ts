@@ -356,6 +356,10 @@
 // ⛔ If that deploy slips past 2026-12-14 ICT, re-date this to the day it runs.
 // 2026-12-15 (owner: "remove entirely we dont need that metric shown"): "Page visit count" no longer says a number is shown at the foot of a page, and
 // says the numbers are shown nowhere. Counting is unchanged. ⛔ If that deploy slips past 2026-12-15 ICT, re-date this to the day it runs.
+// 2026-12-15 AGAIN (owner: "reach app should get the user info" of whoever texts a partner shop): "Enquiries to partner shops" — what eno's
+// team records (the account, name, email, phone, language, listing, when they wrote; never the messages, nor a link to them), why, and its deletion (12 months after
+// the last message or update; within a day of an account's deletion). Outside any amendment. ⛔ The deploy that carries it is the owner's
+// call: re-date this to the day it runs and retake the fingerprint — the gate cannot notice, the live value is already this day.
 export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-15'
 
 /**
@@ -390,4 +394,5 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-15'
 // 2026-12-13 a third time (same day): the price carried over from the calculator — dated above. Retaken here.
 // 2026-12-14: "Page visit count" — dated above. Retaken here.
 // 2026-12-15: "Page visit count", no number shown — dated above. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = '386bf32050c2a8be'
+// 2026-12-15 again: "Enquiries to partner shops" (why, and how long) — dated above. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = 'f43027cb8e92ed63'

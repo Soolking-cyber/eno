@@ -4,6 +4,10 @@ import { liveForSeller } from '@/lib/unread'
 import { blockedConversationIds } from '@/lib/user-blocks'
 
 /**
+ * ⚠️ 2026-12-15 THE OWNER WIDENED THIS FOR LEADS ("reach app should get the user info"): who wrote to which shop, about which listing,
+ * now leaves through src/lib/partner-chat-leads.ts (its own token and switch, and its own /privacy paragraph). THIS module still sends
+ * a number only, and still no message text leaves either.
+ *
  * THE PARTNER SHOPS' UNREAD CHATS — COUNTED, NEVER READ (owner, 2026-11-12: "if customer messages any of the shops it gets
  * notified so admins can check inbox messages for all partner shops from one place"; asked whether eno's team may read those
  * chats, the owner chose "Counter only, no reading").
@@ -51,7 +55,7 @@ export const PARTNER_INBOX_HANDLES = [
   // eno's staff answer here and hand the lead to FPT.
   'fpttelecom',
 ] as const
-const ENO_OWN_STORE = 'eno-trading'
+export const ENO_OWN_STORE = 'eno-trading'
 
 export type PartnerInboxShop = {
   sellerId: string
@@ -79,15 +83,20 @@ export function isPartnerInboxSeller(
   return (rostered && (s.officialPartner || h === ENO_OWN_STORE)) || isEnoRunPartner(s)
 }
 
-export async function partnerInboxCounts(): Promise<PartnerInbox> {
-  // edition-lint-allow: the owner's five partner shops, their counts shown to admins only — never offered to anyone.
+/** The roster's storefronts as they stand (isPartnerInboxSeller): the counts below and the chat-leads export (partner-chat-leads.ts) read this. */
+export async function partnerInboxSellers() {
+  // edition-lint-allow: the owner's partner shops, shown to admins only — never offered to anyone.
   const found = await db.seller.findMany({
     // …and the storefronts eno itself runs (CellphoneS, Điện Thoại Vui — owner 2026-11-14: "make sure the are added to …
     // inbox message checker"), by their PINNED (seller, owner) pair (src/lib/eno-run-partners.ts), never by a handle.
     where: { OR: [{ handle: { handle: { in: [...PARTNER_INBOX_HANDLES] } } }, ...enoRunPartnerWhere()] },
     select: { id: true, name: true, ownerId: true, officialPartner: true, handle: { select: { handle: true } } },
   })
-  const sellers = found.filter(isPartnerInboxSeller)
+  return found.filter(isPartnerInboxSeller)
+}
+
+export async function partnerInboxCounts(): Promise<PartnerInbox> {
+  const sellers = await partnerInboxSellers()
   const shops = await Promise.all(sellers.map(async (s): Promise<PartnerInboxShop> => {
     // The shop's own inbox hides threads with people its owner blocked (unread.ts, App Store gate `ugc-safety`): so does this.
     const hiddenByBlock = s.ownerId ? await blockedConversationIds(s.ownerId) : []
