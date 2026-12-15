@@ -24,6 +24,10 @@ import { filterLinkRel } from '@/lib/filter-link-rel'
 import { isPlainClick } from '@/lib/plain-click'
 import { DropdownMenuLinkItem } from '@/components/ui/dropdown-menu'
 
+/** How many brands the rail asks for, and the most models /api/brands/[slug]/models answers with. */
+const BRANDS_ASKED = 40
+const MODELS_ANSWERED = 60
+
 type BrandItem = { slug: string; name: string; count: number; iconPath: string | null }
 
 /**
@@ -151,6 +155,13 @@ export function BrandRail({
   // doesn't add it to the deps (which would refetch on every brand/model tap).
   const pick = useRef({ activeBrand, activeModel, onPickBrand, onPickModel })
   pick.current = { activeBrand, activeModel, onPickBrand, onPickModel }
+  /**
+   * ⛔ ONLY A PICK CARRIED FROM ONE SCOPE INTO ANOTHER IS HEALED — NEVER ONE THE ADDRESS NAMED (A01, 2026-12-15). Both healings below
+   * ran on a cold link too, so `?brand=<one this rail does not list>` lost its filter a second after its results drew and showed
+   * every phone instead. A link, Back or a reload keeps what it says, even when that is "no listings". The pick of the commit before
+   * (null on the first) tells the two apart; a list cut at its limit proves nothing about a name it lacks.
+   */
+  const held = useRef<{ brand: string; model: string } | null>(null)
 
   // Slide the rail so the chosen brand sits at the left edge, models rolled out beside it.
   useEffect(() => {
@@ -182,7 +193,8 @@ export function BrandRail({
      */
     setBrands([])
     setBrandsLoading(true)
-    fetch(`/api/brands?category=${encodeURIComponent(category)}&subcategory=${encodeURIComponent(subcategory)}&limit=40${sellerId ? `&seller=${encodeURIComponent(sellerId)}` : ''}`)
+    const carried = held.current?.brand
+    fetch(`/api/brands?category=${encodeURIComponent(category)}&subcategory=${encodeURIComponent(subcategory)}&limit=${BRANDS_ASKED}${sellerId ? `&seller=${encodeURIComponent(sellerId)}` : ''}`)
       .then((r) => r.json())
       .then((d) => {
         if (off) return
@@ -192,7 +204,7 @@ export function BrandRail({
         // under one scope may not exist in the next (Honda under Motorbike →
         // switch to Bicycle). Clear it instead of filtering the feed to zero.
         const { activeBrand: cur, onPickBrand: pb, onPickModel: pm } = pick.current
-        if (cur !== 'all' && !list.some((b) => b.slug === cur)) { pb('all'); pm('all') }
+        if (cur !== 'all' && cur === carried && list.length < BRANDS_ASKED && !list.some((b) => b.slug === cur)) { pb('all'); pm('all') }
       })
       .catch(() => { if (!off) setBrands([]) })
       .finally(() => { if (!off) setBrandsLoading(false) })
@@ -213,6 +225,7 @@ export function BrandRail({
      */
     setModels([])
     setModelsLoading(true)
+    const carried = held.current?.model
     fetch(`/api/brands/${encodeURIComponent(activeBrand)}/models?category=${encodeURIComponent(category)}&subcategory=${encodeURIComponent(subcategory)}${sellerId ? `&seller=${encodeURIComponent(sellerId)}` : ''}`)
       .then((r) => r.json())
       .then((d) => {
@@ -222,13 +235,15 @@ export function BrandRail({
         // Same healing one level down: a model picked under one scope may not
         // exist for this (brand, category, subcategory) — drop the stale pick.
         const { activeModel: cur, onPickModel: pm } = pick.current
-        if (cur !== 'all' && !list.some((m) => m.model === cur)) pm('all')
+        if (cur !== 'all' && cur === carried && list.length < MODELS_ANSWERED && !list.some((m) => m.model === cur)) pm('all')
       })
       .catch(() => {})
       .finally(() => { if (!off) setModelsLoading(false) })
     return () => { off = true }
     // ⚠️ `sellerId` here too — the models list is as shop-scoped as the brands above it.
   }, [activeBrand, category, subcategory, sellerId])
+  // After the two above, so each of them still reads the commit before.
+  useEffect(() => { held.current = { brand: activeBrand, model: activeModel } })
 
   /**
    * ⛔ A SKELETON RAIL WHILE THE ANSWER IS IN FLIGHT, AND `null` ONLY ONCE THE ANSWER IS "NONE".

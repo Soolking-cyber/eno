@@ -22,6 +22,7 @@
  */
 import { LANGUAGES } from '@/lib/languages'
 import { MATCH_LANGUAGE_TAG_JS } from '@/lib/i18n/langs'
+import { LANG_JOURNEY_COOKIE } from '@/lib/lang-journey'
 import { LANG_COOKIE } from '@/lib/lang-variant'
 import { VI_PILOT } from '@/lib/lang-pinned'
 
@@ -39,6 +40,8 @@ export function appHomeTwinJs(twin: string | null): string {
     "if(location.pathname==='/'){var st=null,ck=null;try{st=localStorage.getItem('lang')}catch(e){}" +
     `var cs='; '+document.cookie,ci=cs.indexOf(${JSON.stringify(mark)});` +
     `if(ci>-1){var cv=cs.slice(ci+${mark.length}),ce=cv.indexOf(';');if(ce>-1)cv=cv.slice(0,ce);try{ck=decodeURIComponent(cv)}catch(e){}}` +
+    // A followed language is the pages' (lang-journey.ts), not the reader's own: it never sends them to `/vi`.
+    `if(cs.indexOf(${JSON.stringify(`; ${LANG_JOURNEY_COOKIE}=`)})>-1)ck=null;` +
     'var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];' +
     `if((${APP_LANGUAGE_PICK_JS})(st,ck,ls,${JSON.stringify(LANGUAGES.map((l) => l.code))})==='vi')` +
     `{window.__enoLeaving=1;location.replace(${JSON.stringify(twin)}+location.search)}}`

@@ -400,13 +400,14 @@ describe('feedIdentifiers', () => {
     expect(feedIdentifiers({ brandSlug: 'apple', condition: 'new' }).identifierExists).toBe(false)
   })
 
-  it('takes the mpn from the model, but only beside a brand', () => {
-    const id = feedIdentifiers({ model: 'BJ18A-RD', brandSlug: 'mipow' })
-    expect(id.mpn).toBe('BJ18A-RD')
+  it('leaves unverified model names out of mpn', () => {
+    const id = feedIdentifiers({ model: 'iPhone 13', brandSlug: 'apple' })
+    expect(id.mpn).toBeUndefined()
+    expect(feedIdentifiers({ model: 'MacBook Air M5', brandSlug: 'apple' }).mpn).toBeUndefined()
     expect(id.identifierExists).toBe(false)
     // ⛔ A part number identifies a part of SOMETHING. Unbranded, it is not an identifier at all —
     // and a bare MPN beside `identifier_exists=no` was two contradictory statements in one item.
-    const bare = feedIdentifiers({ model: 'BJ18A-RD', brandSlug: null })
+    const bare = feedIdentifiers({ attributes: '{"mpn":"BJ18A-RD"}', brandSlug: null })
     expect(bare.mpn).toBeUndefined()
     expect(bare.identifierExists).toBe(true)
   })

@@ -13,6 +13,7 @@ import { IOS_APP_UNAVAILABLE } from '@/lib/ios-hide-visa'
 import { iosHideKycRefusesApi, iosHideVisaRefusesApi } from '@/lib/ios-hide-visa-api'
 import { linkJunkFreePath } from '@/lib/link-junk'
 import { categoryRenderPath } from '@/lib/category-pages'
+import { BROWSE_PATH, NAMES_BROWSE, servesBrowse } from '@/lib/browse-route'
 
 // Edge-ingress guard. When EDGE_SECRET is set, every /api/* request (except crons,
 // which are invoked off-Cloudflare with their own CRON_SECRET bearer) must carry the
@@ -303,8 +304,9 @@ function rewriteToLang(req: NextRequest, lang: RenderLang, pathname: string): Ne
   const url = req.nextUrl.clone()
   // A category or district page's `?page=N` renders at its hidden `~p/N` route (src/lib/category-pages.ts); a page past the
   // cap, or a public path naming that segment, is the 404 (null). Any other path comes back as it went in.
-  const paged = INTERNAL_PREFIX.test(pathname) ? null : categoryRenderPath(pathname, req.nextUrl.searchParams)
-  const target = paged ?? NOT_FOUND_PATH
+  const paged = INTERNAL_PREFIX.test(pathname) || NAMES_BROWSE.test(pathname) ? null : categoryRenderPath(pathname, req.nextUrl.searchParams)
+  // A reader's page load of a filtered home link renders with its own results in it (src/lib/browse-route.ts; off unless ENO_BROWSE_SSR=1).
+  const target = !IS_SERVICES && servesBrowse(req, pathname, req.nextUrl.searchParams) ? BROWSE_PATH : paged ?? NOT_FOUND_PATH
   url.pathname = `/${lang}${target === '/' ? '' : target}`
   const res = NextResponse.rewrite(url)
   res.headers.set('Content-Language', lang)

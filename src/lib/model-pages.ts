@@ -192,6 +192,33 @@ export async function linkedModelPages(): Promise<{ slug: string; name: string }
     .sort((a, b) => a.name.localeCompare(b.name, 'en'))
 }
 
+/** One price page as a link: its name, its brand and shelf, and how many live listings it holds. */
+export type ModelPageLink = { slug: string; name: string; brandSlug: string; model: string; categorySlug: string; n: number }
+/**
+ * The same pages, the fullest first, for the places a reader compares prices (A08, 2026-12-15): the category page, a guide's lane, a
+ * model page's own neighbours. ⛔ ONLY `linkedModelPages`' SET — a page that is not submitted is never linked from a hub.
+ */
+export async function modelPagesWhere(keep: (p: ModelPageLink) => boolean, take: number): Promise<ModelPageLink[]> {
+  const index = await modelPageIndex()
+  return (await submittableModelPages())
+    .flatMap((p) => { const e = index.bySlug.get(p.slug); return e ? [{ slug: p.slug, name: e.name, brandSlug: e.brandSlug, model: e.model, categorySlug: e.categorySlug, n: e.n }] : [] })
+    .filter(keep)
+    .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, 'en'))
+    .slice(0, take)
+}
+
+/**
+ * Of one line's price pages, the one a guide's address names: none of the model's words missing from it, then the most of them
+ * present — "samsung-galaxy-s26-ultra-colors" and "mau-sac-samsung-s26-ultra" are the S26 Ultra's, "samsung-galaxy-s26-review" the
+ * S26's. A guide about the line that names no model with a page gets the fullest (`pages` is in that order).
+ */
+export function guideModel<T extends { model: string }>(slug: string, pages: readonly T[]): T | undefined {
+  const said = new Set(slug.split('-'))
+  // "Galaxy" is on every Samsung phone, and a Vietnamese address often leaves it out.
+  const score = (p: T) => { const w = modelPageSlug(p.model).split('-').filter((x) => x !== 'galaxy'); const hit = w.filter((x) => said.has(x)).length; return hit === w.length ? hit : 0 }
+  return pages.reduce<T | undefined>((best, p) => (best === undefined || score(p) > score(best) ? p : best), undefined)
+}
+
 /** The PDP's link: the model's page when this live sale listing sits on its home shelf and the page claims a band. */
 export async function modelPageSlugFor(l: {
   brandSlug: string | null; model: string | null; categorySlug: string; subcategorySlug: string | null; listingType: string; status: string

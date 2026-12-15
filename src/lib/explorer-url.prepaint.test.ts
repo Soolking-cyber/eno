@@ -18,6 +18,7 @@ function runScript(search: string) {
   const document = {
     documentElement: {
       setAttribute: (k: string, v: string) => { attrs.set(k, v) },
+      getAttribute: (k: string) => attrs.get(k) ?? null,
       removeAttribute: (k: string) => { attrs.delete(k) },
     },
   }
@@ -79,12 +80,10 @@ describe('the pre-paint mask rule', () => {
     }
   })
 
-  it('removes itself after 15s — the no-JS safety net', () => {
+  it('arms one 15 s net — what it does is under "the fold mark" below', () => {
     const r = runScript('?q=honda')
     expect(r.masked).toBe(true)
     expect(r.timers).toHaveLength(1)
-    r.timers[0]()
-    expect(r.attrs.has('data-explorer-directed')).toBe(false)
   })
 
   it('never throws — a hostile environment costs the mask, not the page', () => {
@@ -238,12 +237,24 @@ describe('the fold mark (all21 phone hunt #1, 2026-11-09) — a phone paints a d
     expect(explorerUrlFolds('?attr_bedrooms=2')).toBe(false)
     expect(explorerUrlFolds('?category=rentals&attr_bedrooms=2')).toBe(true)
   })
-  it('the 15 s net lifts the fold with the mask', () => {
+  it('the 15 s net lifts the fold, and turns the mask into the way on — never into the seed (A02, 2026-12-15)', () => {
     const { attrs, timers } = runScript('?q=iphone')
     expect(attrs.has(FOLD_ATTR)).toBe(true)
     timers.forEach((fn) => fn())
     expect(attrs.has(FOLD_ATTR)).toBe(false)
-    expect(attrs.has('data-explorer-directed')).toBe(false)
+    // `late` still matches every `[data-explorer-directed]` rule, so the unrelated cards stay hidden; globals.css swaps the
+    // grid for the server's own "Try again / All listings" links.
+    expect(attrs.get('data-explorer-directed')).toBe('late')
+  })
+  it('the 15 s net leaves a page whose explorer took over alone (its mask is the explorer\'s: `wait`), or one already answered', () => {
+    const took = runScript('?q=iphone')
+    took.attrs.set('data-explorer-directed', 'wait')
+    took.timers.forEach((fn) => fn())
+    expect(took.attrs.get('data-explorer-directed')).toBe('wait')
+    const done = runScript('?q=iphone')
+    done.attrs.delete('data-explorer-directed')
+    done.timers.forEach((fn) => fn())
+    expect(done.attrs.has('data-explorer-directed')).toBe(false)
   })
 })
 
@@ -280,7 +291,6 @@ describe('the lanes-off mark — a phone never paints lanes a directed link will
     expect(attrs.has(LANES_OFF_ATTR)).toBe(true)
     timers.forEach((fn) => fn())
     expect(attrs.has(LANES_OFF_ATTR)).toBe(true)
-    expect(attrs.has('data-explorer-directed')).toBe(false)
   })
   it('the fold mark is unchanged by it: `view=compact` still folds', () => {
     expect(runScript('?view=compact').attrs.has(FOLD_ATTR)).toBe(true)

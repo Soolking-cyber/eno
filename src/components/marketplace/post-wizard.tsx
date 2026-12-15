@@ -1503,6 +1503,7 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
     if (code === 'location_required') return 'location'
     if (code === 'price_required' || code === 'price_placeholder') return 'price'
     if (code === 'not_a_listing') return 'title'
+    if (code === 'home_rental_category') return edit ? 'title' : 'category' // the category is fixed when editing
     // The keyword-guess case: the subcategory the server read is not on screen, so the jump goes to the category section.
     if (code === 'teacher_profile_instead') return teacherSeeking ? 'teacher' : 'category'
     if (code === 'phone_taken') return 'contactPhone'
@@ -1930,6 +1931,8 @@ export function PostWizard({ categories, embedded = false, onPosted, edit }: { c
           ? t('Giá này có vẻ chưa phải giá thật — hãy nhập đúng giá bạn muốn bán.', 'That price looks like a placeholder — enter your real asking price.')
           : msg === 'listing_check_limit'
           ? t('Hôm nay bạn đã đăng hoặc sửa rất nhiều tin — hãy thử lại vào ngày mai.', 'You’ve posted or edited a lot of listings today — try again tomorrow.')
+          : msg === 'home_rental_category'
+          ? t('Đây là nhà cho thuê nên thuộc danh mục Cho thuê. Hãy chọn Cho thuê rồi đăng lại.', 'This is a home for rent, so it belongs in Rentals. Choose Rentals, then post it again.')
           : msg === 'not_a_listing'
           ? t('Tin này giống quảng cáo cho cửa hàng hoặc sự kiện. Hãy đăng một món đồ, chỗ ở hoặc dịch vụ cụ thể, kèm giá.', 'This reads like an advert for a business or event. Post one item, place or service you’re offering, with its price.')
           : msg === 'location_required'

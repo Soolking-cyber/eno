@@ -5,6 +5,7 @@ import { CloseButton } from '@/components/ui/close-button'
 import { useLanguage } from '@/context/language-context'
 import { LANGUAGES } from '@/lib/languages'
 import { matchLanguageTag } from '@/lib/i18n/langs'
+import { journeyLanguage } from '@/lib/lang-journey'
 import { LANG_COOKIE, variantOfLanguage } from '@/lib/lang-variant'
 import { VI_PILOT, liveFolderOf, pinnedPair, stripViPrefix, type ViPilot } from '@/lib/lang-pinned'
 import { isNativeAppClient } from '@/lib/app-review-gates'
@@ -87,7 +88,8 @@ export function LangSuggestionBanner() {
     let dismissed = false
     try { stored = localStorage.getItem('lang'); dismissed = localStorage.getItem(BANNER_DISMISS_KEY) === '1' } catch { /* storage blocked: no stored choice */ }
     const languages = navigator.languages?.length ? navigator.languages : [navigator.language]
-    const b = bannerFor(window.location.pathname, { stored, cookie: readCookie(LANG_COOKIE), languages }, dismissed)
+    // A journey's cookie holds the PAGES' language, not the reader's (lang-journey.ts): it would hide the offer from the one it is for.
+    const b = bannerFor(window.location.pathname, { stored, cookie: journeyLanguage() ? null : readCookie(LANG_COOKIE), languages }, dismissed)
     // ⛔ NEVER IN THE APPS: their start page FOLLOWS to the twin instead, in the pre-paint script, before any launch
     // link or push tap is routed (src/lib/app-home-language.ts — following from a mount effect raced them).
     if (isNativeAppClient()) return

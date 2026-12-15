@@ -4,6 +4,7 @@ import { formatMoneyFull } from '@/lib/vnd'
 import { PublishBlockedError } from '@/lib/publish-guard'
 import { photoCheckExemptFor } from '@/lib/listing-photo-refusal'
 import type { ListingGuardCode } from '@/lib/listing-guard-copy'
+import { homeFiledAsGoods } from '@/lib/home-rental-title'
 
 /**
  * THE LISTING GUARD (owner, 2026-11-22: "add a proper jev guardrail so we dont have improper posts without price or location
@@ -13,7 +14,8 @@ import type { ListingGuardCode } from '@/lib/listing-guard-copy'
  * Two steps, the free one first, on every new post and on every edit of its words, price or intent — except the storefronts
  * the photo check never touches (photoCheckExemptFor: teachers, the owner's protected stores, eno's desks, official partners):
  *  1. THE PRICE FLOOR, no model: a priced intent (sell, rent, wholesale, service, event) under 1.000 đ → `price_required`.
- *     A giveaway is the `free` intent; a job, a teacher and a wanted post carry no asking price.
+ *     A giveaway is the `free` intent; a job, a teacher and a wanted post carry no asking price. With it, also free: a home for
+ *     rent under goods → `home_rental_category` (2026-12-15).
  *  2. JEV (TypeSafe's decision model: typed yes/no answers as probabilities), on the words only — photos already have the
  *     Publish photo check (listing-photo-check.ts: flyers, phone numbers) — in ONE call with at most two questions:
  *     an advert rather than an offer (≥ 0.70 → `not_a_listing`), and, for a priced intent, a placeholder price
@@ -36,6 +38,11 @@ export const isPricedIntent = (listingType: string) => PRICED_INTENTS.has(listin
 /** The floor: a priced intent with no real price. Pure — every path calls this before any model. */
 export function priceFloorProblem(listingType: string, price: number): Extract<ListingGuardCode, 'price_required'> | null {
   return isPricedIntent(listingType) && !(price >= MIN_PRICE_VND) ? 'price_required' : null
+}
+
+/** Everything that needs no model: a home for rent filed as goods (home-rental-title.ts), then the price floor. Pure. */
+export function freeProblem(l: Pick<GuardListing, 'category' | 'listingType' | 'title' | 'price' | 'homeFiledBefore'>): ListingGuardCode | null {
+  return !l.homeFiledBefore && homeFiledAsGoods({ categorySlug: l.category, listingType: l.listingType, title: l.title }) ? 'home_rental_category' : priceFloorProblem(l.listingType, l.price)
 }
 
 export const JEV_MODEL = 'jev-1.14.0'
@@ -74,6 +81,8 @@ export type GuardListing = {
   description?: string | null
   price: number
   district?: string | null
+  /** An edit of a row that already was a home for rent under goods: the home rule stands aside (core/listings.ts). */
+  homeFiledBefore?: boolean
 }
 
 /** What Jev reads: the post as a buyer would, the description cut to 500 characters. */
@@ -167,12 +176,12 @@ export function jevProblem(v: JevVerdict): 'not_a_listing' | 'price_placeholder'
 }
 
 /**
- * The guard. Throws PublishBlockedError (`price_required` | `not_a_listing` | `price_placeholder`), which every create and edit
+ * The guard. Throws PublishBlockedError (`price_required` | `home_rental_category` | `not_a_listing` | `price_placeholder`), which every create and edit
  * path already answers as a 400 with that code. An exempt storefront is never checked, so it never costs a call.
  */
 export async function assertListingGuard(l: GuardListing): Promise<void> {
   if (await guardExempt(l)) return
-  const floor = priceFloorProblem(l.listingType, l.price)
+  const floor = freeProblem(l)
   if (floor) throw new PublishBlockedError(floor)
   const v = await jevVerdict(l)
   if (v === 'seller_cap') throw new PublishBlockedError('listing_check_limit')
@@ -200,7 +209,7 @@ export async function listingGuardProblems(sellerId: string, rows: (Omit<GuardLi
   const pending: number[] = []
   for (const [i, r] of rows.entries()) {
     if (!r || await exempt(r)) continue
-    const floor = priceFloorProblem(r.listingType, r.price)
+    const floor = freeProblem(r)
     if (floor) out[i] = floor
     else pending.push(i)
   }

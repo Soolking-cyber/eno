@@ -1,3 +1,10 @@
+import { cache } from 'react'
+import { unstable_cache } from 'next/cache'
+import { PhoneHintProvider } from '@/hooks/phone-hint'
+import { ANSWERED_SCRIPT } from '@/lib/explorer-url'
+import type { ServerFeed } from '@/lib/browse-document'
+import { BROWSE_HOME_TAG } from '@/lib/browse-route'
+import { folderText } from '@/lib/i18n/folder-copy'
 import { PHASE_PRODUCTION_BUILD } from 'next/constants'
 import { folderMetadata, pageTitleLang } from '@/lib/folder-metadata'
 import { SITE_TITLE } from '@/lib/site-title'
@@ -30,16 +37,13 @@ export const revalidate = 21600 // 6h — the client explorer fetches live listi
 // Self-canonical, plus the Vietnamese title and description on the marketplace's `vi` variant (SEO wave
 // B, V2) — home-metadata.ts has the rules.
 /** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
-export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
-  const { lang } = await props.params
-  const md = await baseMetadata(props)
-  // The English title and description are the root layout's; a folder needs them here to put them in its language.
+const homeHead = cache((lang: string) => {
+  const md = homeMetadata(lang)
   return folderMetadata(lang, liveFolderOf(lang) ? { title: SITE_TITLE, description: MARKETPLACE_DESCRIPTION, ...md } : md)
-}
+})
 
-async function baseMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
-  const { lang } = await params
-  return homeMetadata(lang)
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  return homeHead((await params).lang)
 }
 
 async function getData(onlyTitleLang: string | undefined): Promise<{ categories: SerializedCategory[]; listings: SerializedListingCard[]; total: number; businesses: Awaited<ReturnType<typeof topBusinessListings>>; trending: Awaited<ReturnType<typeof trendingRailListings>>; teachers: SerializedListingCard[]; categoryRails: CategoryRailRow[] }> {
@@ -181,7 +185,14 @@ async function getData(onlyTitleLang: string | undefined): Promise<{ categories:
   }
 }
 
-export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
+/**
+ * The same data for a page rendered per request (~browse/page.tsx): one shared copy an hour, never six queries a visit. The rails and the
+ * home's own first rows are what clearing the link's filters shows, stamped with the time they were read. ⚠️ Bump the key with the shape.
+ * The tag is the home's own purge (revalidate-lang.ts): a listing taken down leaves these rows with the home page's.
+ */
+const homeDataForBrowse = unstable_cache(async (titleLang: string) => ({ at: Date.now(), feed: await getData(titleLang || undefined) }), ['browse-home:v1'], { revalidate: 3600, tags: [BROWSE_HOME_TAG] })
+
+export default async function Home({ params, served }: { params: Promise<{ lang: string }>; /** ~browse only: this request's own first page of results. */ served?: ServerFeed | null }) {
   /**
    * ⛔ NO SEPARATE PARTNER BANNER STRIP HERE — <PromoBanner> INSIDE ListingsExplorer IS THE ONE
    * BANNER SLOT, and a second one above it would stack two banners over the feed. The strip built
@@ -194,11 +205,47 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
    * deny-list and allow-list must be one `id` object, not two spreads that overwrite each other.
    */
   const { lang } = await params
-  const { categories, listings, total, businesses, trending, teachers, categoryRails } = await getData(pageTitleLang(lang))
+  // folderMetadata primes the same UI dictionary that renders each question.
+  const folder = liveFolderOf(lang)
+  const [{ at, feed }, md] = await Promise.all([
+    served === undefined ? getData(pageTitleLang(lang)).then((feed) => ({ at: Date.now(), feed })) : homeDataForBrowse(pageTitleLang(lang) ?? ''),
+    homeHead(lang),
+  ])
+  const { categories, listings, total, businesses, trending, teachers, categoryRails } = feed
+  const pageLd = homeWebPageJsonLd(lang)
+  if (folder) {
+    pageLd.inLanguage = folder
+    const title = md.title
+    if (typeof title === 'string') pageLd.name = title
+    else if (title && 'absolute' in title && typeof title.absolute === 'string') pageLd.name = title.absolute
+    if (typeof md.description === 'string') pageLd.description = md.description
+    pageLd.breadcrumb = {
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ '@type': 'ListItem', position: 1, name: folderText('Home', folder), item: pageLd.url }],
+    }
+  }
   // ⚡ PAYLOAD (owner, 2026-11-17): the rail cards this page's first paint does not draw go as their ids, in their places —
   // every Outstanding-businesses card and every category-lane card but the first product lane's (src/lib/home-lanes.ts has
   // the rule and how each rail draws them later). The CHOICE is unchanged: the explorer dedups and floors the same ids.
   const slim = slimHomeRails({ categories, trending, businesses, rails: categoryRails })
+
+  const explorer = (
+    <ListingsExplorer
+      categories={categories}
+      initialListings={listings}
+      initialTotal={total}
+      // Baked at ISR regeneration time — tells the client explorer the seed's TRUE age
+      // so a 6h-old snapshot revalidates in the background instead of posing as fresh.
+      initialFetchedAt={at}
+      serverFeed={served ?? undefined}
+      initialBusinesses={slim.businesses}
+      initialTrending={trending}
+      initialTeachers={teachers}
+      initialCategoryRails={slim.rails}
+      siteHeading={false}
+      homeItemLists
+    />
+  )
 
   /**
    * ⛔ THE WRAPPER, HEADER, `<main>`, H1 AND FOOTER ARE IN `(home)/layout.tsx` SINCE SEO WAVE B, H1c,
@@ -209,23 +256,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   return (
     <>
     {/* The page itself as a WebPage (home-metadata.ts homeWebPageJsonLd); its lists are ItemLists from the explorer. */}
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(homeWebPageJsonLd(lang)) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(pageLd) }} />
     {/* The questions' FAQPage + Article JSON-LD up here, before the feed's ~330 KB, where checkers that read only the start find it. */}
     <HomeFaqJsonLd lang={lang} webPageId={homeWebPageId(lang)} />
-    <ListingsExplorer
-      categories={categories}
-      initialListings={listings}
-      initialTotal={total}
-      // Baked at ISR regeneration time — tells the client explorer the seed's TRUE age
-      // so a 6h-old snapshot revalidates in the background instead of posing as fresh.
-      initialFetchedAt={Date.now()}
-      initialBusinesses={slim.businesses}
-      initialTrending={trending}
-      initialTeachers={teachers}
-      initialCategoryRails={slim.rails}
-      siteHeading={false}
-      homeItemLists
-    />
+    {/* A page rendered for its own filters takes the layout's "hide these rows" mark off before its grid is parsed, and says which screen it drew for. */}
+    {served ? <><script dangerouslySetInnerHTML={{ __html: ANSWERED_SCRIPT }} /><PhoneHintProvider phone={served.phone}>{explorer}</PhoneHintProvider></> : explorer}
     {/* Seven questions in one accordion, drawn and as FAQPage JSON-LD (home-faq.tsx); after the feed, so products stay first. */}
     <HomeFaq />
     </>

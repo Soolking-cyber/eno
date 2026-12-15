@@ -111,6 +111,7 @@ Link: <${SITE_ORIGIN}${DOC_PATHS.versioning}>; rel="deprecation"; type="text/htm
         </section>
 
         <p className="mt-10 border-t border-border pt-6 text-sm text-body">
+          See also the <Link href={DOC_PATHS.mcp} className="font-semibold text-accent-foreground hover:underline">MCP server</Link> and the <Link href={DOC_PATHS.cli} className="font-semibold text-accent-foreground hover:underline">command-line client</Link>.
           Questions? Write to <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold text-accent-foreground hover:underline">{SUPPORT_EMAIL}</a> and
           quote the <C>X-Request-Id</C> header of the response you are asking about.
         </p>

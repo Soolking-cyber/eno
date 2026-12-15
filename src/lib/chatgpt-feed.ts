@@ -1,5 +1,5 @@
 import { PARTNER_RETURN_POLICIES } from '@/lib/partner-return-policies'
-import { feedExcluded, feedIdentifiers, isMockImages } from '@/lib/product-feed'
+import { goodsFeedExcluded, feedIdentifiers, isMockImages } from '@/lib/product-feed'
 import { plainSnippet } from '@/lib/strip-md'
 import { TAXONOMY } from '@/lib/taxonomy'
 import type { SerializedFeedListing } from '@/lib/serialize'
@@ -70,7 +70,7 @@ export function chatgptFeedItem(
 ): { item: ChatgptFeedItem } | { withheld: string } {
   const title0 = clean(row.title) || clean(row.titleVi)
   // Both titles: ChatGPT receives the English one, and either may carry a banned term.
-  const refused = feedExcluded(clean(row.titleVi)) || feedExcluded(clean(row.title))
+  const refused = goodsFeedExcluded(clean(row.titleVi), clean(row.title))
   if (refused) return { withheld: refused }
   if (!(row.price > 0)) return { withheld: 'no_price' }
   if (row.currency && row.currency !== '₫' && row.currency.toUpperCase() !== 'VND') return { withheld: 'not_vnd' }

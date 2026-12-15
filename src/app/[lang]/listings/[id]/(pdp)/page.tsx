@@ -26,7 +26,7 @@ import { scopedListingWhere } from '@/lib/edition-scope'
 import { getListing } from './get-listing'
 import { Fragment, type ElementType, type ReactNode } from 'react'
 import { db } from '@/lib/db'
-import { formatMoneyFull, dropPercent, rateCompactAbove } from '@/lib/vnd'
+import { formatMoneyFull, dropPercent, rateCompactAbove, formatInteger } from '@/lib/vnd'
 import { serializeListing, safeParse } from '@/lib/serialize'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -132,6 +132,8 @@ import { areaRentCell, areaRentFor, type AreaRent as AreaRentData, type AreaRent
 import { loadRentIndex, type RentIndexLookup } from '@/app/[lang]/hcmc-rent-index/load-rent-index'
 import { rentIndexRetrySoon } from '@/lib/rent-index-retry'
 import { modelPagePath, modelPageSlugFor } from '@/lib/model-pages'
+import { isCut, titleApart } from '@/lib/listing-head'
+import { sameHeadTitles } from '@/lib/listing-head.server'
 import { SafetyStrip } from '@/components/marketplace/safety-strip'
 import { isBusinessVerified } from '@/lib/business-verification'
 import { COUNSEL_BLOCK, COUNSEL_INFO, COUNSEL_REPORT, COUNSEL_STRIP, COUNSEL_WELL_ALONE, COUNSEL_WELL_JOINED, GOODS_BAND, GOODS_DESC_SECTION, GOODS_DETAILS_ROWS, GOODS_DETAILS_TWIN, GOODS_FACT, GOODS_FACTS, GOODS_HEAD, GOODS_MAP_BOX, GOODS_NOTE, GOODS_PHOTO, GOODS_PLATES_GAP, GOODS_PRICE, GOODS_PRICE_ROW, GOODS_SECTION, GOODS_SECTION_TITLE, GOODS_SHELF_GAP, GOODS_TITLE, PIN_TIER, isGoodsSheet, pinsAction } from '@/lib/goods-sheet'
@@ -327,8 +329,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // descriptions — an importer's units in one building share the same long text, so a body that filled the description alone
   // made them one description). Price first, then the seller's words, then place and site line while there is room; within the
   // result's width (clipDescription).
+  // A vehicle for sale says its mileage beside the price (A15, 2026-12-15: two Stargazers of one year, shop and price shared one
+  // description, and the kilometres are what a buyer compares).
+  const km = listing.category.slug === 'vehicles' && listing.listingType === 'sell' && listing.mileageKm ? `${formatInteger(listing.mileageKm, vi ? 'vi' : 'en')} km` : ''
+  const lead = [titlePrice, km].filter(Boolean).join(' · ')
   const desc = bodyDesc && titlePrice
-    ? clipDescription(`${titlePrice} · ${fillDescription(bodyDesc, [place && `${place}.`, siteLine], { max: 155 - titlePrice.length - 3 })}`)
+    ? clipDescription(`${lead} · ${fillDescription(bodyDesc, [place && `${place}.`, siteLine], { max: 155 - lead.length - 3 })}`)
     : bodyDesc
     ? fillDescription(bodyDesc, [[titlePrice, place].filter(Boolean).join(', ') && `${[titlePrice, place].filter(Boolean).join(', ')}.`, siteLine])
     // The composed fallback is English on both variants (above), so its closing line is too.
@@ -368,9 +374,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const teacherTitle = teacherHead ? firstThatFits([`${teacherHead} | ${SITE_NAME}`, teacherHead, teacherLine({ place: false }), teacherLine({ place: false, subjects: 1 })]) : null
   // A live import an older one of the same seller repeats (src/lib/duplicate-import.ts) — one read, imports only.
   const duplicateImport = listing.status === 'active' && !isTeacher && await isDuplicateImport(listing)
+  const plainTitle = teacherTitle ?? titleWithPrice(titleFor, titlePrice, SITE_NAME, 60, listing.seller?.officialPartner === true ? listing.seller?.name ?? undefined : undefined)
+  // A cut title that another live item of this shop shares keeps the words that tell them apart (listing-head.ts) — read only for a cut one.
+  const twins = !teacherTitle && isCut(plainTitle, titleFor) ? await sameHeadTitles(listing, titleFor, vi) : []
   return {
     // An official partner's listing names its shop where the site name went (titleWithPrice says why); a person's name never.
-    title: teacherTitle ?? titleWithPrice(titleFor, titlePrice, SITE_NAME, 60, listing.seller?.officialPartner === true ? listing.seller?.name ?? undefined : undefined),
+    title: twins.length ? titleApart(titleFor, titlePrice, SITE_NAME, twins) : plainTitle,
     description: desc,
     // Only publicly-live listings (verified + active) are indexable; sold/hidden/held are not.
     // ⛔ An imported vehicle-hire reference is live but noindex — src/lib/rental-places.ts says why — and so, since
@@ -934,11 +943,19 @@ export default async function ListingPage({ params }: Props) {
    * condition was "used", every price expired after 90 days, and own listings shipped free with no
    * returns. The builder is pure; this page only hands it the row's fields.
    */
+  // Reuse the server's H1 translation for goods, rentals and services. Keep the full job title.
+  const entityTitle = isJob || listing.listingType === TEACHER_LISTING_TYPE
+    ? displayTitle
+    : pageVariant === 'vi'
+      ? viTitle(listing.title, listing.titleVi, i18n[listing.title])
+      : titleShownTranslatedInEnglish(listing.title, listing.titleVi)
+        ? i18n[listing.title]?.en || displayTitle
+        : displayTitle
   const itemLd = indexable
     ? listingJsonLd({
         id: listing.id,
         url: canonicalUrl,
-        title: displayTitle,
+        title: entityTitle,
         description: displayDesc,
         images: listing.images,
         price: listing.price,
@@ -1554,8 +1571,8 @@ export default async function ListingPage({ params }: Props) {
         <>
           {/* ⛔ NO PRODUCT ON A JOB: a salary is not a price and a job is not a product, and Google reads
               Product markup on one as misrepresentation. An employer's own job publishes a JobPosting
-              instead (2026-12-06); a linked job, a wanted post, an event, a short stay and vehicle hire
-              publish nothing: listingJsonLd returns null for each, and the breadcrumb stays. */}
+              instead (2026-12-06); a linked job, a wanted post, an event, a short stay and a hire
+              with no period publish nothing: listingJsonLd returns null for each, and the breadcrumb stays. */}
           {itemLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(itemLd) }} />}
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbLd) }} />
         </>

@@ -27,9 +27,12 @@ import {
 // Next's own hook, from the module next/navigation re-exports it from: importing it there would break every test that mocks
 // next/navigation without it, and it is the same module (and context) either way. A no-op outside a Next server render.
 import { useServerInsertedHTML } from 'next/dist/shared/lib/server-inserted-html.shared-runtime'
+// The same reason: next/navigation's usePathname is this context.
+import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { readUiDictSlot, type UiDict } from '@/lib/i18n/ui-dict-slot'
 import { LANG_COOKIE, variantOfLanguage } from '@/lib/lang-variant'
 import { hasViTwin, liveFolderOf, pathInLanguage, pilotOnHost, pinnedPair, pinnedVariant, viTwinPath } from '@/lib/lang-pinned'
+import { endJourney, followJourney, journeyAt, journeyLanguage } from '@/lib/lang-journey'
 import { SIGNED_IN_ACCOUNT_EVENT, signedInAccount } from '@/lib/signed-in-account'
 
 // Re-exported so the many existing importers of the roster keep working
@@ -54,6 +57,7 @@ function matchLanguage(raw: string): Language | null {
 const LANG_CHOICE_COOKIE = 'lang-choice'
 function writeChoiceCookie() {
   if (typeof document === 'undefined') return
+  endJourney() // a choice outranks the language of the pages read so far (lang-journey.ts)
   document.cookie = `${LANG_CHOICE_COOKIE}=1;path=/;max-age=31536000;samesite=lax`
 }
 function readCookie(name: string): string | null {
@@ -79,9 +83,9 @@ function chosenCookieLanguage(): Language | null {
 
 // ⛔ THE SERVER READS THIS NOW (src/proxy.ts → src/lib/lang-variant.ts). It decides which HTML the
 // NEXT request renders, so it must always hold the language the visitor is actually reading.
-function writeLangCookie(lang: Language): boolean {
+function writeLangCookie(lang: Language, session = false): boolean {
   if (typeof document === 'undefined') return false
-  document.cookie = `${LANG_COOKIE}=${lang};path=/;max-age=31536000;samesite=lax`
+  document.cookie = `${LANG_COOKIE}=${lang};path=/;${session ? '' : 'max-age=31536000;'}samesite=lax`
   // ⛔ READ IT BACK — THIS IS THE LOOP GUARD. A reload only helps if the server will SEE the cookie,
   // and it is the one condition that makes a second reload impossible: the next render matches the
   // variant and reconciliation stops. Where cookies are blocked the write silently does nothing, so
@@ -146,7 +150,26 @@ function pinnedHere(serverVariant: 'en' | 'vi'): boolean {
   return pinnedVariant(window.location.pathname) === serverVariant
 }
 
-/** The visitor's language as the mount decides it: a stored choice, then a chosen cookie, then the device. */
+/**
+ * Follows the language of the pages a reader moves through (src/lib/lang-journey.ts). Renders nothing. ⚠️ A CHILD of the provider, so its
+ * effect runs before the mount's own decision, which reads what it wrote. It re-runs on a soft navigation; the path itself is read from
+ * the window, because a rewritten page's context can hold the internal one.
+ */
+function JourneyLanguage({ onEnd }: { /** A soft navigation ended it: back to the device's language. */ onEnd: (device: Language) => void }) {
+  const path = useContext(PathnameContext)
+  const loaded = useRef(false)
+  useEffect(() => {
+    const soft = loaded.current
+    loaded.current = true
+    if (safeGetItem('lang') || chosenCookieLanguage()) return
+    const device = detectDeviceLanguage()
+    // ⚠️ A Korean listing to /price/… is English to English for the server, so nothing else here would see the change. (A load decides for itself.)
+    if (followJourney(window.location.pathname, device) && soft) onEnd(device)
+  }, [path])
+  return null
+}
+
+/** The visitor's own language: a stored choice, then a chosen cookie, then the device. */
 function preferredLanguage(): Language {
   const stored = safeGetItem('lang') as Language | null
   if (stored && LANGUAGES.some((l) => l.code === stored)) return stored
@@ -322,7 +345,7 @@ function LanguageProviderInner({
      */
     // A language folder's page is its URL's language (folderPage above): nothing to reconcile.
     if (folderPage) return
-    const reconcile = (next: Language) => {
+    const reconcile = (next: Language, session = false) => {
       /**
        * ⛔ ON A PINNED GUIDE THE MOUNT NEVER CROSSES VARIANTS (V1). An English reader on a Vietnamese guide
        * keeps the Vietnamese page: no reload (the proxy would pin it again), no client swap (English
@@ -335,7 +358,7 @@ function LanguageProviderInner({
        * choice made on a guide not following the reader onward) — so this rule stays at the variant.
        */
       if (variantOfLanguage(next) !== serverVariant && pinnedHere(serverVariant)) return
-      const cookieHeld = writeLangCookie(next)
+      const cookieHeld = writeLangCookie(next, session)
       const marker = `lang-reload:${next}`
       if (variantOfLanguage(next) === serverVariant) {
         // Agreement: forget any earlier attempt, so a LATER mismatch in this tab can reload again
@@ -358,6 +381,12 @@ function LanguageProviderInner({
     const chosen = chosenCookieLanguage()
     if (chosen) {
       reconcile(chosen)
+      return
+    }
+    // Then the language they are shopping in (lang-journey.ts), which outranks the device's for this browser session.
+    const journey = journeyLanguage()
+    if (journey) {
+      reconcile(journey, true)
       return
     }
     /**
@@ -408,7 +437,8 @@ function LanguageProviderInner({
   useLayoutEffect(() => {
     if (adopted.current === initialLang) return
     adopted.current = initialLang
-    const own = preferredLanguage()
+    // The language they are shopping in before the device's (lang-journey.ts; a choice ends it), but not on a page pinned to English.
+    const own = (journeyAt(window.location.pathname) === 'end' ? null : journeyLanguage()) ?? preferredLanguage()
     // Into a language folder's page: its language (folderPage). Out of one: the reader's own where it shares the variant.
     setLangState(!folderPage && variantOfLanguage(own) === variantOfLanguage(initialLang) ? own : initialLang)
   }, [initialLang])
@@ -441,7 +471,8 @@ function LanguageProviderInner({
     // syncing it would switch an English member's notifications to Vietnamese for reading one guide. So
     // there the locale is their own preference — which also carries a choice made on the guide itself,
     // even one the page cannot show (English on an unpaired Vietnamese guide).
-    const locale = folderPage || pinnedHere(variantOfLanguage(initialLang)) ? preferredLanguage() : lang
+    // A journey's language is the pages', not theirs (lang-journey.ts): the same answer there.
+    const locale = folderPage || pinnedHere(variantOfLanguage(initialLang)) || journeyLanguage() ? preferredLanguage() : lang
     // Skip when THIS ACCOUNT's settled language was already synced (persisted marker), so a
     // hard load doesn't re-POST the same locale on every visit.
     const marker = `${account}|${locale}`
@@ -719,9 +750,12 @@ function LanguageProviderInner({
   const value = useMemo(() => ({ lang, setLang, t, tr, ssrMt }), [lang, dicts, initialLang, ssrDict])
 
   return (
-    <LanguageContext.Provider value={value}>
-      {children}
-    </LanguageContext.Provider>
+    <>
+      <JourneyLanguage onEnd={(device) => setLangState(!folderPage && variantOfLanguage(device) === variantOfLanguage(initialLang) ? device : initialLang)} />
+      <LanguageContext.Provider value={value}>
+        {children}
+      </LanguageContext.Provider>
+    </>
   )
 }
 

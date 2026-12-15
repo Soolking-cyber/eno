@@ -3,6 +3,7 @@ import { canonicalFacetValue } from '@/lib/multi-facet'
 import { queryForExplicitDistrict } from '@/components/marketplace/explorer-place'
 import { RECENT_SEARCHES_KEY } from '@/lib/reco-signals'
 import { HOMES_ONLY_PARAM, homesOnlyView } from '@/lib/rental-homes'
+import { MASK_KEYS } from '@/lib/explorer-url-keys'
 
 /**
  * WHAT THE EXPLORER'S URL SAYS, READ IN ONE PURE PASS — the single reader behind both of the
@@ -210,7 +211,8 @@ export function isSeededFeed(s: ExplorerUrlState): boolean {
  * ⚠️ ONE LIST FOR THE SCRIPT AND THE TESTS: `PREPAINT_SCRIPT` is built from it by JSON.stringify, so the
  * browser's copy cannot drift from `explorerUrlMasks`.
  */
-export const MASK_KEYS = ['q', 'category', 'subcategory', 'brand', 'model', 'line', 'type', 'condition', 'deal', 'sort', 'priceMin', 'priceMax', 'district', 'match', 'view', 'province', 'ward'] as const
+// (In its own file so the proxy can read the list without this module's taxonomy.)
+export { MASK_KEYS }
 
 /** Does this query string direct the feed away from the ISR seed? The rule `PREPAINT_SCRIPT` applies. */
 export function explorerUrlMasks(search: string | URLSearchParams): boolean {
@@ -231,8 +233,10 @@ export function explorerUrlMasks(search: string | URLSearchParams): boolean {
  * answer (listings-explorer.tsx, `awaitingUrlAnswer`).
  * ⚠️ ES5 SYNTAX, WRAPPED IN try: it is inline, un-transpiled, and runs before anything else can report
  * an error — a throw here must cost nothing but the mask.
- * ⚠️ 15s SAFETY NET: if the explorer never hydrates (no JS, a failed chunk), the attribute removes
- * itself and the page shows exactly what it showed before this existed — never a page of grey boxes.
+ * ⚠️ 15s SAFETY NET: if the explorer never hydrates (a failed chunk), the mark becomes `late` and the
+ * masked grid gives way to the server's own "Try again" and "All listings" links — never a page of grey
+ * boxes, and never the seed, whose twelve unrelated listings it used to unmask (A02, 2026-12-15). An
+ * explorer that did take over has set the mark to `wait`, and has its own 12 s state.
  */
 /**
  * ⛔ AND IT RESERVES THE RETURNING VISITOR'S RECENTS ROW (E-RETURNING option 1, owner O-16, 2026-09-30).
@@ -368,4 +372,11 @@ export function explorerUrlHidesLanes(search: string | URLSearchParams): boolean
   return off
 }
 
-export const PREPAINT_SCRIPT = `(function(){try{var K=${JSON.stringify(MASK_KEYS)};var m=false;new URLSearchParams(location.search).forEach(function(v,k){if(m||!v)return;if(k==='view'){if(v!=='grid')m=true;return}if(K.indexOf(k)>-1||k.indexOf('attr_')===0||k.indexOf('range_')===0)m=true});if(!m){try{var r=JSON.parse(localStorage.getItem(${JSON.stringify(RECENT_SEARCHES_KEY)})||'[]');if(Array.isArray(r))for(var i=0;i<r.length;i++){if(typeof r[i]==='string'&&r[i].trim()){document.documentElement.setAttribute(${JSON.stringify(RECENTS_ATTR)},'');break}}}catch(e){}return}var d=document.documentElement;d.setAttribute('data-explorer-directed','');var c=new URLSearchParams(location.search).get('category');if(c)d.setAttribute('data-explorer-cat',c);var FK=${JSON.stringify(FOLD_KEYS)},FA=${JSON.stringify(FOLD_ALL_DEFAULT)},f=false,P=new URLSearchParams(location.search),S={},h=false;P.forEach(function(_,k){if(S[k])return;S[k]=1;var v=(P.get(k)||'').trim();if(!v)return;if(k==='view'){if(v==='compact')f=true;else if(v==='map'||v==='video')h=true;return}if(k==='deal'){if(v==='good')h=true;return}if(k==='province'){if(/^\\d{1,6}$/.test(v))h=true;return}if(v==='all'&&FA.indexOf(k)>-1)return;if(FK.indexOf(k)>-1)h=true});if(h)f=true;if(f)d.setAttribute(${JSON.stringify(FOLD_ATTR)},'');var R=${JSON.stringify(CAT_ROW_RUNGS)},rr=false;for(var j=0;j<R.length;j++){var x=(P.get(R[j])||'').trim();if(x&&x!=='all')rr=true}if(f&&rr)d.setAttribute(${JSON.stringify(CAT_ROW_ATTR)},'');if(h)d.setAttribute(${JSON.stringify(LANES_OFF_ATTR)},'');setTimeout(function(){d.removeAttribute('data-explorer-directed');d.removeAttribute(${JSON.stringify(FOLD_ATTR)});d.removeAttribute(${JSON.stringify(CAT_ROW_ATTR)})},15000)}catch(e){}})();`
+export const PREPAINT_SCRIPT = `(function(){try{var K=${JSON.stringify(MASK_KEYS)};var m=false;new URLSearchParams(location.search).forEach(function(v,k){if(m||!v)return;if(k==='view'){if(v!=='grid')m=true;return}if(K.indexOf(k)>-1||k.indexOf('attr_')===0||k.indexOf('range_')===0)m=true});if(!m){try{var r=JSON.parse(localStorage.getItem(${JSON.stringify(RECENT_SEARCHES_KEY)})||'[]');if(Array.isArray(r))for(var i=0;i<r.length;i++){if(typeof r[i]==='string'&&r[i].trim()){document.documentElement.setAttribute(${JSON.stringify(RECENTS_ATTR)},'');break}}}catch(e){}return}var d=document.documentElement;d.setAttribute('data-explorer-directed','');var c=new URLSearchParams(location.search).get('category');if(c)d.setAttribute('data-explorer-cat',c);var FK=${JSON.stringify(FOLD_KEYS)},FA=${JSON.stringify(FOLD_ALL_DEFAULT)},f=false,P=new URLSearchParams(location.search),S={},h=false;P.forEach(function(_,k){if(S[k])return;S[k]=1;var v=(P.get(k)||'').trim();if(!v)return;if(k==='view'){if(v==='compact')f=true;else if(v==='map'||v==='video')h=true;return}if(k==='deal'){if(v==='good')h=true;return}if(k==='province'){if(/^\\d{1,6}$/.test(v))h=true;return}if(v==='all'&&FA.indexOf(k)>-1)return;if(FK.indexOf(k)>-1)h=true});if(h)f=true;if(f)d.setAttribute(${JSON.stringify(FOLD_ATTR)},'');var R=${JSON.stringify(CAT_ROW_RUNGS)},rr=false;for(var j=0;j<R.length;j++){var x=(P.get(R[j])||'').trim();if(x&&x!=='all')rr=true}if(f&&rr)d.setAttribute(${JSON.stringify(CAT_ROW_ATTR)},'');if(h)d.setAttribute(${JSON.stringify(LANES_OFF_ATTR)},'');setTimeout(function(){if(d.getAttribute('data-explorer-directed')==='')d.setAttribute('data-explorer-directed','late');d.removeAttribute(${JSON.stringify(FOLD_ATTR)});d.removeAttribute(${JSON.stringify(CAT_ROW_ATTR)})},15000)}catch(e){}})();`
+
+/**
+ * For a page rendered for its own filters (src/lib/browse-route.ts): the layout's script has just marked the document as one whose seed
+ * must be hidden, and this one's grid is the answer. Runs before the grid is parsed, so no masked frame is ever painted; the script's
+ * 15 s net finds no mark and does nothing.
+ */
+export const ANSWERED_SCRIPT = `(function(){var d=document.documentElement;${JSON.stringify(['data-explorer-directed', 'data-explorer-cat', FOLD_ATTR, CAT_ROW_ATTR, LANES_OFF_ATTR])}.forEach(function(a){d.removeAttribute(a)})})();`

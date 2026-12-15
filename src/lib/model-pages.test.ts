@@ -42,7 +42,7 @@ vi.mock('@/lib/serialize', async (orig) => ({ ...(await orig<typeof import('@/li
 import {
   __resetModelPageIndex, askingBand, buildModelPageIndex, loadModelPage, modelPageMetadata, modelPageName, modelPagePath,
   modelPageSlug, modelPageSlugFor, modelProductLd, modelSpellings, submittableModelPages, type IndexRow, type ModelPageEntry,
-} from './model-pages'
+guideModel } from './model-pages'
 import { SITE_NAME } from '@/lib/edition'
 
 const AT = new Date('2026-11-01T00:00:00Z')
@@ -261,4 +261,19 @@ describe('modelProductLd', () => {
     expect(modelProductLd(ENTRY, BAND, [person, guest, card([], { officialPartner: true })], 'en')).toBeNull()
     expect(modelProductLd(ENTRY, null, [shop], 'en')).toBeNull()
   })
+})
+
+describe('guideModel — the price page a device guide links (A08, 2026-12-15)', () => {
+  const S26 = ['Galaxy S26', 'Galaxy S26 Ultra', 'Galaxy S26 Plus'].map((model) => ({ model }))
+  it.each([
+    ['samsung-galaxy-s26-ultra-colors', 'Galaxy S26 Ultra'],
+    ['mau-sac-samsung-s26-ultra', 'Galaxy S26 Ultra'],
+    ['samsung-galaxy-s26-review', 'Galaxy S26'],
+    ['galaxy-s26-plus-vs-ultra', 'Galaxy S26 Plus'],
+    ['which-samsung-phone-to-buy', 'Galaxy S26'],
+  ])('%s → %s', (slug, model) => {
+    const order = slug === 'galaxy-s26-plus-vs-ultra' ? [S26[2], S26[1], S26[0]] : S26
+    expect(guideModel(slug, order)?.model).toBe(model)
+  })
+  it('no page, no link', () => { expect(guideModel('samsung-galaxy-s26-ultra-colors', [])).toBeUndefined() })
 })

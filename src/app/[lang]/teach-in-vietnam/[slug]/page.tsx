@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { sharesTitleHead } from '@/lib/shared-title-heads'
 import { notFound } from 'next/navigation'
 import { SITE_NAME } from '@/lib/edition'
 import { SEARCH_TITLE } from '@/lib/teach-guides/search-titles'
@@ -57,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const folder = folderFor(seg, plain)
   const guide = folder ? swapStrings(hit.guide, await articleStrings(folder, 'teach-in-vietnam', slug)) : hit.guide
   const fullTitle = `${(!folder && SEARCH_TITLE[slug]?.text) || guide.title} | ${SITE_NAME}`
-  const { title, description } = withinResult(fullTitle, guide.description)
+  const { title, description } = withinResult(fullTitle, guide.description, { keepTail: !!folder && sharesTitleHead(folder, plain) })
   const path = folder ? folderPath(folder, plain) : plain
   const folders = (VI_PILOT.folders ?? []).filter((f) => hasFolderTwin(plain, f))
   const languages = folders.length ? { en: plain, ...Object.fromEntries(folders.map((f) => [hreflangOf(f), folderPath(f, plain)])), 'x-default': plain } : null

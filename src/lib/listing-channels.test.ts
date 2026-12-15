@@ -75,7 +75,7 @@ describe('one reviewed revision, every channel', () => {
   })
   it('a policy-excluded title is not a feed row', () => {
     // the rule list is the feed's own (product-feed.test.ts holds the words); here only that the same function decides
-    expect(readFileSync(join(__dirname, 'listing-channels.ts'), 'utf8')).toContain('feedExcluded(r.title) === null')
+    expect(readFileSync(join(__dirname, 'listing-channels.ts'), 'utf8')).toContain('goodsFeedExcluded(r.title) === null')
   })
   it('carries no seller data', () => {
     const json = JSON.stringify(listingChannels(phone()))

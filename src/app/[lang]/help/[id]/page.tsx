@@ -22,6 +22,9 @@ export const dynamic = 'force-dynamic'
 
 type Params = { params: Promise<{ id: string; lang: string }> }
 
+/** This answer's address in the variant's language and its twins: the head's, and the Article's own page (`origin` makes it absolute). */
+const twinOf = (id: string, lang: string, meta: Pick<Metadata, 'robots'>, origin?: string) => langAlternatesFor(`/help/${id}`, lang, meta.robots, origin)
+
 /** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
 export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
   return folderMetadata((await props.params).lang, await baseMetadata(props))
@@ -52,7 +55,7 @@ async function baseMetadata({ params }: Params): Promise<Metadata> {
   // ⛔ The canonical follows the variant (phase-1 /vi families, 2026-11-19 — src/lib/lang-alternates.ts): the
   // Vietnamese one says `/vi/help/<id>`, with reciprocal hreflang; null (an id outside the family pattern, eno.forum)
   // keeps the plain canonical alone. The share card above, og:url included, is the same on both variants.
-  const twin = langAlternatesFor(`/help/${id}`, lang, meta.robots)
+  const twin = twinOf(id, lang, meta)
   const head = twin ? { ...meta, alternates: twin } : meta
   // An answer edited since it was translated reads English in the folder: shown, not offered to a search engine as that language.
   if (folder && (!viTitle || !viBody)) return { ...meta, robots: { index: false, follow: true } }
@@ -154,15 +157,23 @@ export default async function HelpThreadPage({ params }: Params) {
   // Marketplace only: the author/publisher IS the layout's Organization node, by @id (site-identity.ts).
   // eno.forum's layout declares no @id — the two editions must not read as one entity.
   const orgRef = IS_SERVICES ? {} : { '@id': organizationId(origin) }
-  const helpJsonLd = {
+  // Share the page language, cached copy and canonical with the rendered article.
+  const locale = folder ?? (lang === 'vi' ? 'vi' : 'en')
+  const localized = (text: string) => locale === 'en' ? text : translations[text]?.[locale]
+  const headline = localized(thread.post.title)
+  const articleBody = localized(thread.post.body)
+  const pageUrl = twinOf(id, lang, {}, origin)?.canonical ?? new URL(`/help/${id}`, origin).href
+  const missing = !headline || !articleBody ||
+    (folder && (headline === thread.post.title || articleBody === thread.post.body))
+  const helpJsonLd = missing ? null : {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    'headline': thread.post.title,
-    'articleBody': thread.post.body,
+    'headline': headline,
+    'articleBody': articleBody,
     'datePublished': thread.post.createdAt,
     'dateModified': thread.modifiedAt,
-    'inLanguage': 'en',
-    'mainEntityOfPage': { '@type': 'WebPage', '@id': `${origin}/help/${id}` },
+    'inLanguage': locale,
+    'mainEntityOfPage': { '@type': 'WebPage', '@id': pageUrl },
     'author': { '@type': 'Organization', ...orgRef, 'name': SITE_NAME, 'url': origin },
     'publisher': { '@type': 'Organization', ...orgRef, 'name': SITE_NAME, 'url': origin },
   }
@@ -176,7 +187,7 @@ export default async function HelpThreadPage({ params }: Params) {
         * JSON escaping is not HTML escaping; the site's other JSON-LD blocks use the same `\u003c` trick
         * (seo-article.tsx's `ldJson`). Found by review before it shipped, on a sink that reads user text.
         */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(helpJsonLd).replace(/</g, '\\u003c') }} />
+      {helpJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(helpJsonLd).replace(/</g, '\\u003c') }} />}
       <Header />
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-3xl flex-1 px-3 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-16">
         {/* key = the thread id. HelpThreadClient seeds useState from these props, and a

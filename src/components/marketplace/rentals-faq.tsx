@@ -10,7 +10,7 @@ import { RENTALS_FAQ, RENTALS_FAQ_HEADING, rentalsFaqJsonLd } from '@/lib/rental
  * /c/rentals' five questions (src/lib/rentals-faq.ts says why these): the home FAQ's accordion, drawn after the district chips and
  * before the guides, with their FAQPage JSON-LD beside them. Rentals only: the page renders it for that one category.
  */
-export function RentalsFaq({ lang }: { lang: 'en' | 'vi' }) {
+export function RentalsFaq({ lang }: { lang: string }) {
   return (
     <section aria-labelledby="rentals-faq" {...DISCLOSURE_GROUP} className="mt-12 border-t border-border pt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdText(rentalsFaqJsonLd(lang)) }} />

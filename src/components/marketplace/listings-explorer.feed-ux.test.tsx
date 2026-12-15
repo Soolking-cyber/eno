@@ -519,6 +519,16 @@ describe('a load-more page that fails is not skipped (Emil-skills audit, split o
 
 describe('a district typed into search is the Area pill\'s district, and the chips never double up', () => {
   /** The applied-filter chips on the result line, by their ✕'s accessible name. */
+  it('keeps the generation visible and lets the reader clear just that filter', async () => {
+    window.history.replaceState({}, '', '/?category=electronics&subcategory=phones-tablets&brand=samsung&line=Galaxy+S26')
+    mount(newClient())
+    const remove = await screen.findByRole('button', { name: 'Remove Galaxy S26' })
+    expect(new URLSearchParams(window.location.search).get('line')).toBe('Galaxy S26')
+    act(() => { remove.click() })
+    await waitFor(() => expect(new URLSearchParams(window.location.search).get('line')).toBeNull())
+    expect(new URLSearchParams(window.location.search).get('brand')).toBe('samsung')
+  })
+
   const chips = () => screen.queryAllByRole('button', { name: /^Remove / }).map((b) => b.getAttribute('aria-label'))
   const facet = () => {
     expect(h.facet.props).not.toBeNull() // the probe must have caught the FacetBar, or nothing below means anything
@@ -1116,6 +1126,33 @@ describe('a client-side mount starts where the URL is (E-BACK)', () => {
     release()
   })
 
+  it.each([
+    ['/?category=electronics&subcategory=phones-tablets&brand=samsung&line=Galaxy+S26', 'line', 'Galaxy S26'],
+    ['/?category=rentals&province=79&homes=1', 'homes', '1'],
+    ['/vi?category=electronics&subcategory=phones-tablets&priceMin=150000&priceMax=1500000', 'priceMax', '1500000'],
+  ])('sends the requested filters first even when the server feed is stale at %s', async (url, key, value) => {
+    window.history.replaceState({}, '', url)
+    const seed = catalogue.slice(0, 12)
+    const rootEl = (client: QueryClient) => (
+      <QueryClientProvider client={client}>
+        <ListingsExplorer categories={[]} initialListings={seed} initialTotal={catalogue.length} initialFetchedAt={Date.now() - 120_000} />
+      </QueryClientProvider>
+    )
+    const container = document.body.appendChild(document.createElement('div'))
+    container.innerHTML = renderToString(rootEl(newClient()))
+    const errors: unknown[] = []
+    let root: Root | null = null
+    try {
+      await act(async () => { root = hydrateRoot(container, rootEl(newClient()), { onRecoverableError: (e) => errors.push(e) }) })
+      await waitFor(() => expect(listingsRequests().some((u) => u.searchParams.get(key) === value)).toBe(true))
+      expect(errors).toEqual([])
+      expect(listingsRequests()[0].searchParams.get(key)).toBe(value)
+    } finally {
+      act(() => root?.unmount())
+      container.remove()
+    }
+  })
+
   it('a cold load (hydration) still renders the seed and takes the URL after mount', async () => {
     window.history.replaceState({}, '', '/?q=phone')
     const seed = catalogue.slice(0, 12)
@@ -1366,16 +1403,49 @@ describe('a cold directed deep link waits for its own answer behind the mask (E-
   const count = (c: Element) => c.querySelector('[data-slot="result-line"] p[aria-live="polite"]')?.textContent ?? ''
   afterEach(() => { document.documentElement.removeAttribute('data-explorer-directed') })
 
+  it.each([
+    '/?category=electronics&subcategory=phones-tablets&brand=samsung&line=Galaxy+S26',
+    '/?category=rentals&province=79&homes=1',
+    '/vi?category=electronics&subcategory=phones-tablets&priceMin=150000&priceMax=1500000',
+  ])('keeps unrelated cards inert on a push to %s until the requested page is drawn', async (url) => {
+    window.history.replaceState({}, '', '/guides')
+    h.nav.pathname = url.split('?')[0]
+    const release = holdAll()
+    const seed = Array.from({ length: 12 }, (_, i) => row(`seed${i}`))
+    function HistoryUpdater() {
+      React.useInsertionEffect(() => { window.history.pushState({}, '', url) }, [])
+      return null
+    }
+    const v = render(
+      <QueryClientProvider client={newClient()}>
+        <HistoryUpdater />
+        <ListingsExplorer categories={[]} initialListings={seed} initialTotal={999} />
+      </QueryClientProvider>,
+    )
+    const grid = () => v.container.querySelector('.feed-grid')!.parentElement!.parentElement!
+    try {
+      await waitFor(() => expect(listingsRequests().some((u) => u.searchParams.has('category'))).toBe(true))
+      expect(document.documentElement.hasAttribute('data-explorer-directed')).toBe(true)
+      expect(grid().hasAttribute('inert')).toBe(true)
+      release()
+      await waitFor(() => expect(cardIds().some((id) => id && !id.startsWith('seed'))).toBe(true))
+      await waitFor(() => expect(document.documentElement.hasAttribute('data-explorer-directed')).toBe(false))
+      await waitFor(() => expect(grid().hasAttribute('inert')).toBe(false))
+    } finally {
+      release()
+      v.unmount()
+      document.documentElement.removeAttribute('data-explorer-directed')
+    }
+  })
+
   it('holds the mask and blocks taps on the seed until the answer lands', async () => {
-    // ⛔ THE MASK'S 12 s CEILING IS DISARMED HERE, SO ONLY THE ANSWER CAN LIFT IT. The explorer also lifts
-    // the mask on a timer, answer or not (listings-explorer.tsx, `setAwaitingUrlAnswer(false), 12_000`),
-    // and two of this file's 5 s waits in a row can reach it, so a lift by that timer would pass this
-    // test with the answer path broken. Picked out by its delay AND its callback (the `next/dynamic` probe
-    // above reads a function's source the same way); every other timer runs as normal.
+    // ⛔ THE 12 s "TAKING LONGER" TIMER IS DISARMED HERE: two of this file's 5 s waits in a row can reach it, and it
+    // replaces the grid this test looks at. Picked out by its delay AND its callback (the `next/dynamic` probe above
+    // reads a function's source the same way); every other timer runs as normal. What it does has its own tests below.
     const realSetTimeout = globalThis.setTimeout
     const ceilings: number[] = []
     const timers = vi.spyOn(globalThis, 'setTimeout').mockImplementation(((fn: (...a: unknown[]) => void, ms?: number, ...rest: unknown[]) => {
-      if (ms === 12_000 && String(fn).includes('setAwaitingUrlAnswer')) { ceilings.push(ms); return realSetTimeout(() => {}, 0) }
+      if (ms === 12_000 && String(fn).includes('setLateFor')) { ceilings.push(ms); return realSetTimeout(() => {}, 0) }
       return realSetTimeout(fn, ms, ...rest)
     }) as unknown as typeof setTimeout)
     const release = holdAll()
@@ -1404,6 +1474,119 @@ describe('a cold directed deep link waits for its own answer behind the mask (E-
       v.unmount()
       timers.mockRestore() // (the file's afterEach restores it too, should hydrateAt itself throw)
     }
+  })
+
+  /**
+   * ⛔ AFTER 12 s WITHOUT AN ANSWER THE READER GETS A WAY ON, NEVER THE SEED (A02, 2026-12-15). The ceiling used to lift
+   * the mask whatever had happened, which made twelve unrelated listings tappable under the link's own filters.
+   */
+  describe('12 s without an answer', () => {
+    /** Runs the explorer's own 12 s timer on demand; every other timer is real. */
+    function lateTimer() {
+      const real = globalThis.setTimeout
+      const armed: (() => void)[] = []
+      vi.spyOn(globalThis, 'setTimeout').mockImplementation(((fn: (...a: unknown[]) => void, ms?: number, ...rest: unknown[]) => {
+        if (ms === 12_000 && String(fn).includes('setLateFor')) { armed.push(() => fn()); return real(() => {}, 0) }
+        return real(fn, ms, ...rest)
+      }) as unknown as typeof setTimeout)
+      return { armed, fire: () => act(() => { armed[armed.length - 1]() }) }
+    }
+    const lateText = () => screen.queryByText('This is taking longer than usual.')
+
+    it('a cold link: the seed stays masked and gives way to Try again and All listings; a late answer still lands', async () => {
+      const late = lateTimer()
+      const release = holdAll()
+      const v = await hydrateAt('/?category=electronics&subcategory=phones-tablets&brand=samsung&line=Galaxy+S26', true)
+      try {
+        await waitFor(() => expect(late.armed.length).toBeGreaterThan(0))
+        expect(lateText()).toBeNull()
+        late.fire()
+        expect(lateText()).not.toBeNull()
+        expect(lateText()!.closest('[role="status"]')).not.toBeNull()
+        // Not one of the seed's cards is on the page, for a finger or a keyboard.
+        expect(cardIds()).toEqual([])
+        expect(document.documentElement.hasAttribute('data-explorer-directed')).toBe(true)
+        expect(screen.getByRole('button', { name: 'Try again' })).not.toBeNull()
+        expect(screen.getByRole('button', { name: 'All listings' })).not.toBeNull()
+        release()
+        await waitFor(() => expect(cardIds()[0]).toBe('r0'))
+        expect(lateText()).toBeNull()
+        await waitFor(() => expect(document.documentElement.hasAttribute('data-explorer-directed')).toBe(false))
+      } finally { release(); v.unmount() }
+    })
+
+    it('"Try again" really asks again while the first request still hangs', async () => {
+      const late = lateTimer()
+      holdAll() // never released: a request that will not end
+      const v = await hydrateAt('/?q=phone', true)
+      try {
+        await waitFor(() => expect(late.armed.length).toBeGreaterThan(0))
+        late.fire()
+        const before = listingsRequests().length
+        gate = null // the network is back for whatever is asked next
+        await act(async () => { screen.getByRole('button', { name: 'Try again' }).click() })
+        await waitFor(() => expect(cardIds()[0]).toBe('r0'))
+        expect(listingsRequests().length).toBe(before + 1)
+        expect(listingsRequests().at(-1)!.searchParams.get('q')).toBe('phone')
+        await waitFor(() => expect(document.documentElement.hasAttribute('data-explorer-directed')).toBe(false))
+      } finally { v.unmount() }
+    })
+
+    it('"All listings" clears the filters: the home feed is back, unmasked and tappable', async () => {
+      const late = lateTimer()
+      holdAll()
+      const v = await hydrateAt('/?category=electronics&brand=samsung', true)
+      try {
+        await waitFor(() => expect(late.armed.length).toBeGreaterThan(0))
+        late.fire()
+        await act(async () => { screen.getByRole('button', { name: 'All listings' }).click() })
+        await waitFor(() => expect(window.location.search).toBe(''))
+        await waitFor(() => expect(document.documentElement.hasAttribute('data-explorer-directed')).toBe(false))
+        await waitFor(() => expect(cardIds()[0]).toBe('seed0'))
+        expect(v.container.querySelector('.feed-grid')!.parentElement!.parentElement!.hasAttribute('inert')).toBe(false)
+      } finally { v.unmount() }
+    })
+
+    it('a filter changed on the page, offline: the old rows give way too, and the answer lands on reconnect', async () => {
+      window.history.replaceState({}, '', '/?category=electronics')
+      mount(newClient())
+      await waitFor(() => expect(cardIds()).toHaveLength(12))
+      const late = lateTimer()
+      act(() => { onlineManager.setOnline(false) })
+      act(() => { window.history.pushState({}, '', '/?category=electronics&brand=samsung'); window.dispatchEvent(new PopStateEvent('popstate')) })
+      await waitFor(() => expect(late.armed.length).toBeGreaterThan(0))
+      late.fire()
+      expect(lateText()).not.toBeNull()
+      expect(cardIds()).toEqual([])
+      act(() => { onlineManager.setOnline(true) })
+      await waitFor(() => expect(cardIds()[0]).toBe('r0'))
+      expect(lateText()).toBeNull()
+    })
+  })
+
+  /** The pre-paint script's own net (15 s, the page never hydrated) also keeps the seed masked: the server's HTML carries the way on. */
+  it('the server renders the never-hydrated way on, and hydration takes it away', async () => {
+    const html = renderToString(
+      <QueryClientProvider client={newClient()}>
+        <ListingsExplorer categories={[]} initialListings={[row('seed0')]} initialTotal={999} />
+      </QueryClientProvider>,
+    )
+    const doc = new DOMParser().parseFromString(html, 'text/html')
+    const net = doc.querySelector('[data-late-net]')!
+    expect(net).not.toBeNull()
+    // Plain links: this address again, and the home page. No script runs in this state.
+    expect([...net.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['', '/'])
+    const css = readFileSync('src/app/globals.css', 'utf8')
+    expect(css).toMatch(/\[data-late-net\] \{\s*display: none;\s*\}/)
+    expect(css).toMatch(/html\[data-explorer-directed="late"\] \[data-late-net\] \{\s*display: block;\s*\}/)
+    expect(css).toMatch(/html\[data-explorer-directed="late"\] #listings \.feed-grid \{\s*display: none;\s*\}/)
+    // Masked cards take no pointer either: the photo box stays `visible` for its placeholder colour, inside the card's click area.
+    expect(css).toMatch(/html\[data-explorer-directed\] #listings \.feed-grid \{\s*pointer-events: none;\s*\}/)
+    const v = await hydrateAt('/?q=phone', true)
+    try {
+      expect(v.errors).toEqual([])
+      await waitFor(() => expect(v.container.querySelector('[data-late-net]')).toBeNull())
+    } finally { v.unmount() }
   })
 
   it('an unmarked cold load is untouched: the count is the seed\'s until its own answer', async () => {
@@ -1464,6 +1647,64 @@ describe('a cold directed deep link waits for its own answer behind the mask (E-
       act(() => { root?.unmount() })
       container.remove()
     }
+  })
+})
+
+/**
+ * ⛔ ROWS THAT ANSWER OTHER FILTERS TAKE NO TAPS (A02, 2026-12-15). They were inert only across a category or subcategory
+ * change; a brand, price, area or search change left the previous rows dimmed but live, so a tap inside the wait opened a
+ * listing the filters on screen do not match. A new ORDER of the same set keeps its rows live: every one of them still matches.
+ */
+describe('old rows are inert while the new filters load', () => {
+  const grid = () => document.querySelector('.feed-grid')!.parentElement!.parentElement!
+  it('a narrower filter in the same category: inert until its own rows land', async () => {
+    window.history.replaceState({}, '', '/?category=electronics')
+    mount(newClient())
+    await waitFor(() => expect(cardIds()).toHaveLength(12))
+    expect(grid().hasAttribute('inert')).toBe(false)
+    const release = holdAll()
+    act(() => { window.history.pushState({}, '', '/?category=electronics&brand=samsung&priceMax=5000000'); window.dispatchEvent(new PopStateEvent('popstate')) })
+    await waitFor(() => expect(listingsRequests().some((u) => u.searchParams.get('brand') === 'samsung')).toBe(true))
+    expect(grid().hasAttribute('inert')).toBe(true)
+    expect(grid().className).toContain('pointer-events-none')
+    expect(grid().className).toContain('opacity-70')
+    release()
+    await waitFor(() => expect(grid().hasAttribute('inert')).toBe(false))
+  })
+  it('after a search that found nothing, the next filter loads: it does not say "no listings" before its answer', async () => {
+    catalogue = []
+    window.history.replaceState({}, '', '/?category=electronics&brand=nokia')
+    mount(newClient())
+    await screen.findByText(/No listings match/)
+    catalogue = Array.from({ length: 30 }, (_, i) => row(`r${i}`))
+    const release = holdAll()
+    act(() => { window.history.pushState({}, '', '/?category=electronics&brand=samsung'); window.dispatchEvent(new PopStateEvent('popstate')) })
+    await waitFor(() => expect(listingsRequests().some((u) => u.searchParams.get('brand') === 'samsung')).toBe(true))
+    expect(screen.queryByText(/No listings match/)).toBeNull()
+    release()
+    await waitFor(() => expect(cardIds()).toHaveLength(12))
+  })
+  it('a new order of the same rows keeps them live', async () => {
+    window.history.replaceState({}, '', '/?category=electronics')
+    mount(newClient())
+    await waitFor(() => expect(cardIds()).toHaveLength(12))
+    const release = holdAll()
+    act(() => { window.history.pushState({}, '', '/?category=electronics&sort=price-low'); window.dispatchEvent(new PopStateEvent('popstate')) })
+    await waitFor(() => expect(listingsRequests().some((u) => u.searchParams.get('sort') === 'price-low')).toBe(true))
+    expect(grid().hasAttribute('inert')).toBe(false)
+    release()
+  })
+  it('the next page of one feed never freezes the rows above it, seeded home included', async () => {
+    const seed = Array.from({ length: 12 }, (_, i) => row(`r${i}`))
+    window.history.replaceState({}, '', '/?category=electronics')
+    const v = mount(newClient(), { initialListings: seed, initialTotal: 30 })
+    await waitFor(() => expect(cardIds()).toHaveLength(12))
+    const release = holdAll()
+    scrollToSentinel()
+    await waitFor(() => expect(listingsRequests().some((u) => u.searchParams.get('offset') === '12')).toBe(true))
+    expect(grid().hasAttribute('inert')).toBe(false)
+    release()
+    v.unmount()
   })
 })
 

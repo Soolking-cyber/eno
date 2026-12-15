@@ -1,6 +1,6 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
-import { feedCategories, feedListingTypes, feedExcluded, FEED_EXCLUDED_PRICE_UNITS } from '@/lib/product-feed'
+import { feedCategories, feedListingTypes, goodsFeedExcluded, FEED_EXCLUDED_PRICE_UNITS } from '@/lib/product-feed'
 import { isPublicListing } from '@/lib/storefront-gone'
 import { listingJsonLd, listingLdKind, type ListingLdInput } from '@/lib/listing-jsonld'
 
@@ -112,7 +112,7 @@ export function listingChannels(r: ChannelRow): ListingChannels {
   const ldOffered = !!offer && offer.availability === 'https://schema.org/InStock'
 
   const feedEligible = active && !r.affiliateUrl && feedListingTypes().includes(r.listingType) && feedCategories().includes(r.categorySlug)
-    && !FEED_EXCLUDED_PRICE_UNITS.includes(r.priceUnit ?? '') && r.price > 0 && feedExcluded(r.title) === null
+    && !FEED_EXCLUDED_PRICE_UNITS.includes(r.priceUnit ?? '') && r.price > 0 && goodsFeedExcluded(r.title) === null
   const inSitemap = active && r.inSitemap // the sitemap's rule never takes a row that is not live; a caller's slip cannot say it does
   const removalDue = !inSitemap && r.inLastSitemap === true
   const outOfSitemap = active ? 'live, but the sitemap leaves it out: a thin or repeated import, or an affiliate link' : stateWord

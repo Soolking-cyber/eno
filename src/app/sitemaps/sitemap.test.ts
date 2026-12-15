@@ -1442,11 +1442,12 @@ describe('the teacher surface: eno.vn submits it, eno.forum none of it', () => {
   }
   const isTeacherUrl = (u: string) => isTeacherSurfacePath(new URL(u).pathname) || /\/(listings\/teacher-|sellers\/teacher-seller-)/.test(u)
 
-  it('eno.vn: /c/teachers, its district page, every live profile and every profile-only storefront', async () => {
+  // The profile-only storefronts left on 2026-12-15 (A18): each is its one profile under another URL, and no page linked to 133 of them.
+  it('eno.vn: /c/teachers, its district page and every live profile — and no storefront that only repeats one', async () => {
     h.rows = fixtures()
     const { pages, listings } = await submitted()
     expect(pages).toEqual(expect.arrayContaining([`${HOST}/c/teachers`, `${HOST}/c/teachers/d2`, `${HOST}/sellers/mixed-seller`]))
-    for (let i = 0; i < 11; i++) expect(pages).toContain(`${HOST}/sellers/teacher-seller-${i}`)
+    for (let i = 0; i < 11; i++) expect(pages).not.toContain(`${HOST}/sellers/teacher-seller-${i}`)
     expect(listings).toEqual(expect.arrayContaining([...TEACHERS, 'teacher-of-mixed', 'mixed-dress', 'own-dress'].map((id) => `${HOST}/listings/${id}`)))
     expect(listings).not.toContain(`${HOST}/listings/teacher-hidden`)
   })
@@ -1519,10 +1520,8 @@ describe('teacher profiles in the sitemaps (the search verdict)', () => {
     expect(locs(await (await indexGET()).text())).toContain(`${HOST}/sitemaps/listings-1.xml`)
   }, 60_000)
 
-  it('a teacher-only storefront follows its profile: submitted while it is in, left out once it is not', async () => {
-    h.rows = [teacherRow('t-1', profile())]
-    expect(locs(await (await pagesGET()).text())).toContain(`${HOST}/sellers/own-seller`)
-    for (const tp of [profile({ bio: '' }), profile({ hideFromSearch: true }), profile({ fullName: 'ab***' })]) {
+  it('a teacher-only storefront is never submitted: it repeats its profile, which is (A18, 2026-12-15)', async () => {
+    for (const tp of [profile(), profile({ bio: '' }), profile({ hideFromSearch: true }), profile({ fullName: 'ab***' })]) {
       h.rows = [teacherRow('t-1', tp)]
       expect(locs(await (await pagesGET()).text()), JSON.stringify(tp)).not.toContain(`${HOST}/sellers/own-seller`)
     }

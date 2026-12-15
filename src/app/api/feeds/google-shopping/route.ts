@@ -5,7 +5,7 @@ import { NextResponse } from 'next/server'
 import { plainSnippet } from '@/lib/strip-md'
 import { SITE_NAME } from '@/lib/edition'
 import {
-  feedCategories, feedListingTypes, FEED_EXCLUDED_PRICE_UNITS, isMockImages, feedExcluded, feedAuthError, feedCacheHeaders,
+  feedCategories, feedListingTypes, FEED_EXCLUDED_PRICE_UNITS, isMockImages, goodsFeedExcluded, feedAuthError, feedCacheHeaders,
   feedStock, gpcFor, feedIdentifiers, feedApparel, isApparel,
 } from '@/lib/product-feed'
 
@@ -146,7 +146,7 @@ export async function GET(req: Request) {
        * (FEED_EXCLUDE_RULES), because both platforms ban these classes. Filtering one feed and not
        * the other is how the two catalogues drift apart.
        */
-      const refused = feedExcluded(baseTitle)
+      const refused = goodsFeedExcluded(baseTitle)
       if (refused) { excluded[refused] = (excluded[refused] ?? 0) + 1; continue }
       // Same language preference as the title above — the channel declares <language>vi-vn</language>,
       // so an English description here contradicts the feed's own header. See the note in the

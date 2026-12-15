@@ -1,4 +1,5 @@
 import 'server-only'
+import { homeForRent } from './home-rental-title'
 import crypto from 'crypto'
 import { IS_SERVICES } from '@/lib/edition'
 import { facetValues } from '@/lib/facet-tokens'
@@ -325,10 +326,8 @@ function attrs(raw: AttrSource): Record<string, string> {
  * catalogue printed a brand, no identifier, and no declaration that it had none — which is the
  * shape Google reads as "GTIN missing" rather than "GTIN does not exist".
  *
- * ⚠️ `mpn` COMES FROM `model`, AND THAT IS A JUDGEMENT. A manufacturer part number and a model code
- * are not the same field in principle; in retail practice the model code is what merchants submit
- * and what Google matches on, and `Listing.model` is exactly that ("BJ18A-RD", "M4 Pro"). It is
- * populated on 16.3% of rows, so this is a real but partial win.
+ * Use the explicit part-number field. A model family can span multiple sizes and capacities.
+ * At ingestion, check the part number against a manufacturer or supplier record for the variant.
  *
  * ⚠️ NO GTIN EXISTS ANYWHERE IN THE PIPELINE TODAY — the AccessTrade datafeed row carries `sku`,
  * `product_id`, `name`, `price`, `discount`, `aff_link` and nothing else, and `sku` is a merchant's
@@ -346,9 +345,7 @@ export function feedIdentifiers(row: {
   // `String(...)` rather than a bare `.trim()`: this is also called from /listings/[id] with a
   // row assembled elsewhere, and a non-string here would throw inside a page render.
   const gtin = String(a.gtin || a.barcode || a.ean || a.upc || '').replace(/\s/g, '')
-  // ⚠️ EXPLICIT FIRST. `model || a.mpn` published "M4 Pro" over a real part number an importer had
-  // actually stored — the model name is the FALLBACK, not the preference.
-  const mpn = String(a.mpn || row.model || '').trim()
+  const mpn = typeof a.mpn === 'string' || typeof a.mpn === 'number' ? String(a.mpn).trim() : ''
   const validGtin = isGtin(gtin) ? gtin : undefined
   /**
    * ⛔ `identifier_exists=no` IS A STATEMENT ABOUT THE PRODUCT, NOT ABOUT OUR DATABASE, and the
@@ -867,6 +864,16 @@ function feedNorm(s: string): string {
 export function feedExcluded(title: string): string | null {
   const t = feedNorm(title)
   for (const [re, reason] of FEED_EXCLUDE_RULES) if (re.test(t)) return reason
+  return null
+}
+
+/**
+ * The same, for a catalogue of GOODS: a home for rent filed under goods is refused too (home-rental-title.ts, A11 2026-12-15 — a villa to
+ * let went out as a used sofa). The rentals feed keeps `feedExcluded`: there such a title is what it lists.
+ */
+export function goodsFeedExcluded(...titles: (string | null | undefined)[]): string | null {
+  if (homeForRent(...titles)) return 'home_for_rent'
+  for (const t of titles) { const reason = t ? feedExcluded(t) : null; if (reason) return reason }
   return null
 }
 

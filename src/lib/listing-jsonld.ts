@@ -1,3 +1,4 @@
+import { homeFiledAsGoods } from '@/lib/home-rental-title'
 import { priceUnitSuffix, UNIT_CODES } from '@/lib/price-unit'
 import { isMonthlyRent } from '@/lib/rent-index'
 import { plainSnippet } from '@/lib/strip-md'
@@ -27,7 +28,8 @@ import { isIsoDay, validThroughOf } from '@/lib/apply-by'
  *
  * WHAT EACH KIND PUBLISHES:
  *   rentals   → RealEstateListing, whose `mainEntity` is the Apartment, House, Room or Place, with a
- *               LeaseOut Offer priced per unit. Short stays and vehicle hire → null.
+ *               LeaseOut Offer priced per unit. Short stays → null.
+ *   hire      → Service ("Car rental"), only when its rate names an hour, a day, a week or a month (hireLd).
  *   goods     → Product with an Offer (a booking: an AggregateOffer with `lowPrice`).
  *   services  → Service, with an Offer only when there is a price.
  *   jobs      → JobPosting, only for a job an EMPLOYER posted on eno.vn (below). A linked job is null.
@@ -101,8 +103,8 @@ const LEASE_OUT = 'http://purl.org/goodrelations/v1#LeaseOut'
  * 'toString' finds nothing.
  * ⚠️ office-rental IS A Place, NOT an Accommodation: schema.org's Accommodation is somewhere to live,
  * and floorSize/bedroom counts are Accommodation properties, so an office publishes none of them.
- * ⚠️ SHORT STAYS AND VEHICLE HIRE ARE ABSENT ON PURPOSE, and so return null: a hotel night is not a
- * lease and a car is not real estate. A subcategory not listed here is treated the same way, so a
+ * ⚠️ SHORT STAYS AND VEHICLE HIRE ARE ABSENT ON PURPOSE: a hotel night is not a lease (null) and a car is not real estate (it is
+ * a Service — HIRE_SERVICE, below). A subcategory not listed here is treated the same way, so a
  * new one publishes nothing until someone decides what it is.
  */
 const RENTAL_ENTITY: ReadonlyMap<string, 'Apartment' | 'House' | 'Room' | 'Place'> = new Map([
@@ -243,7 +245,41 @@ function roomCount(v: unknown): number | 'six-plus' | null {
   return n >= 6 ? 'six-plus' : n
 }
 
+/**
+ * ── VEHICLE HIRE → Service with its rate (A16, 2026-12-15: 104 pages printed "600,000 đ / day" and published no item at all).
+ * ⛔ ONLY A RATE THE PAGE PRINTS: a period schema.org can name, from the stored unit. A bare price is a sale price to a reader.
+ * ⛔ RENT-TO-OWN IS NOT HIRE: the rider ends up owning it, so a lease rate would misstate the deal. Nothing is published.
+ * ⛔ The provider is named only for a shop on eno or an official partner; an import's storefront is where it was copied from.
+ * ⚠️ No availability, deposit or minimum term: the page leaves them to the chat.
+ */
+const HIRE_SERVICE: ReadonlyMap<string, string> = new Map([
+  ['car-rental', 'Car rental'],
+  ['motorbike-rental', 'Motorbike rental'],
+  ['bicycle-rental', 'Bicycle rental'],
+  ['ebike-rental', 'Electric bike rental'],
+])
+const HIRE_UNITS = new Set(['HUR', 'DAY', 'WEE', 'MON'])
+const RENT_TO_OWN = /rent[\s-]*to[\s-]*own|lease[\s-]*to[\s-]*own|thuê\s+(?:để\s+)?(?:mua|sở hữu)|thuê\s+trả\s+góp/iu
+
+function hireLd(l: ListingLdInput, serviceType: string): Record<string, unknown> | null {
+  const unitCode = unitCodeOf(l.priceUnit)
+  if (!unitCode || !HIRE_UNITS.has(unitCode) || !Number.isFinite(l.price) || l.price <= 0) return null
+  if (RENT_TO_OWN.test(l.title) || RENT_TO_OWN.test(l.description)) return null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    url: l.url,
+    ...common(l),
+    serviceType,
+    ...(!l.imported || l.sellerOfficialPartner ? { provider: sellerNode(l) } : {}),
+    category: l.categoryName,
+    offers: { '@type': 'Offer', businessFunction: LEASE_OUT, url: l.url, ...priceFields(l.price, l.currency, unitCode) },
+  }
+}
+
 function rentalLd(l: ListingLdInput): Record<string, unknown> | null {
+  const hire = l.subcategorySlug ? HIRE_SERVICE.get(l.subcategorySlug) : undefined
+  if (hire) return hireLd(l, hire)
   // No subcategory: 569 rentals, mostly Batdongsan warehouses, land and "other" — a Place, nothing more.
   const entity = !l.subcategorySlug ? 'Place' : RENTAL_ENTITY.get(l.subcategorySlug)
   if (!entity) return null
@@ -472,6 +508,8 @@ function jobLd(l: ListingLdInput): Record<string, unknown> | null {
 
 /** The one JSON-LD item a listing page publishes, or null for none. */
 export function listingJsonLd(l: ListingLdInput): Record<string, unknown> | null {
+  // A home for rent filed as goods is no product, and its offer names no rent period: nothing is said until it is refiled (A11).
+  if (homeFiledAsGoods(l)) return null
   switch (listingLdKind(l)) {
     case 'rental': return rentalLd(l)
     case 'goods': return goodsLd(l)

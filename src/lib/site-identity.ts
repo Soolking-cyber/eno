@@ -4,7 +4,7 @@ import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { LANGS } from '@/lib/i18n/langs'
 import { normalizePhone } from '@/lib/phone'
 import { SOCIALS, X_SITE } from '@/lib/socials'
-import { firstThatFits, sentenceDescription } from '@/lib/meta-description'
+import { clipTitle, firstThatFits, sentenceDescription } from '@/lib/meta-description'
 import { TITLE_MAX_PX, titlePx } from '@/lib/serp-width'
 import type { LegalOperator } from '@/lib/site-legal'
 
@@ -394,14 +394,21 @@ const SITE_BRAND = 'eno'
  * `keepDomain`: a title that names the domain ON PURPOSE keeps it — /developers/mcp, "The eno.vn MCP server for AI agents",
  * what a name-based search for the server matches (developers/mcp/page.tsx; 07, 2026-11-24).
  */
-export type WithinResultOpts = { keepDomain?: boolean }
+export type WithinResultOpts = {
+  keepDomain?: boolean
+  /**
+   * The words before the colon belong to another page too (src/generated/shared-title-heads.ts): a title too wide is cut at a word
+   * instead, so what follows the colon still tells the two apart (A15, 2026-12-15: 16 guides shared 8 titles).
+   */
+  keepTail?: boolean
+}
 export function withinResult(title: string, description: string, opts?: WithinResultOpts): { title: string; description: string } {
   const rawBare = title.endsWith(SITE_SUFFIX) ? title.slice(0, -SITE_SUFFIX.length) : title
   // Only a domain INSIDE the words: one that closes them ("How trust works — eno.vn") is already the title's suffix.
   const bare = opts?.keepDomain || rawBare.endsWith(SITE_NAME) ? rawBare : rawBare.split(SITE_NAME).join(SITE_BRAND)
   title = bare === rawBare ? title : `${bare}${SITE_SUFFIX}`
   const head = bare.split(/:\s|\s[—–|]\s/)[0].trim()
-  const heads = head !== bare && titlePx(head) >= 200 ? [`${head}${SITE_SUFFIX}`, head] : []
+  const heads = opts?.keepTail ? [clipTitle(bare)] : head !== bare && titlePx(head) >= 200 ? [`${head}${SITE_SUFFIX}`, head] : []
   // ⛔ "eno" ONCE (Seobility crawl 7, 2026-11-25: help titles "Does it cost anything to buy or sell on eno? | eno.vn" were "title
   // word repeats"). A title whose own words say "eno" goes without " | eno.vn". Every other title is as before.
   const candidates = opts?.keepDomain ? [title, bare, ...heads] : [title, bare, ...heads].filter((t) => !brandTwice(t))

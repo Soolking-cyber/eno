@@ -20,7 +20,7 @@ export const PARTNER_FEES: ReadonlyArray<{ listing: string; rate: string; on: st
 export function pricingMarkdown(): string {
   return `# ${SITE_NAME} pricing
 
-> Creating an account, browsing, posting and contacting sellers are currently free. What the operator does charge, under Article 8 of the Operating Regulations, is listed below: partner service fees, and commissions. Amounts are in Vietnamese đồng (VND).
+> Creating an account, browsing, posting and contacting sellers are currently free. This page lists partner service fees and commissions under Article 8 of the Operating Regulations. For separate shop promotions, see the [advertising policy](${SITE_ORIGIN}/advertising-policy).
 
 ## Free
 

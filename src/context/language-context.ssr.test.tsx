@@ -99,6 +99,7 @@ describe('LanguageProvider with a server-chosen language', () => {
     expect(reload).not.toHaveBeenCalled()
     expect(screen.getByTestId('probe').textContent?.startsWith('en|')).toBe(true)
     document.cookie = 'lang-choice=; path=/; max-age=0'
+    document.cookie = 'lang-journey=; path=/; max-age=0'
   })
 
   it('clears a spent reload marker once server and client agree', () => {
@@ -160,15 +161,19 @@ describe('LanguageProvider on a fixed-language guide', () => {
     Reflect.deleteProperty(document, 'cookie')
     document.cookie = 'lang=; path=/; max-age=0'
     document.cookie = 'lang-choice=; path=/; max-age=0'
+    document.cookie = 'lang-journey=; path=/; max-age=0'
     Object.defineProperty(navigator, 'languages', { configurable: true, get: () => ['en-US'] })
   })
 
-  it('an English browser on a Vietnamese guide: no reload, stays Vietnamese, writes no cookie', () => {
+  it('an English browser on a Vietnamese guide: no reload, stays Vietnamese, and only the session follows it', () => {
     at(VI)
     render(<LanguageProvider initialLang="vi" initialViDict={{}}><Probe /></LanguageProvider>)
     expect(reload).not.toHaveBeenCalled()
     expect(screen.getByTestId('probe').textContent?.startsWith('vi|')).toBe(true)
-    expect(document.cookie).not.toContain('lang=')
+    // Until 2026-12-15 this wrote no cookie, and the listing opened from the guide came up in English (P04, lang-journey.ts). The
+    // choice marker stays unwritten: the language is the pages', not the reader's.
+    expect(document.cookie).toContain('lang-journey=vi')
+    expect(document.cookie).not.toContain('lang-choice')
   })
 
   it('a stored Vietnamese choice on an English guide: no reload, stays English', () => {

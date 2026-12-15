@@ -439,6 +439,7 @@ export type NicheApiErrorCode =
   | 'price_placeholder' // …Jev reads the price as a placeholder
   | 'not_a_listing' // …Jev reads the post as an advert, not an offer
   | 'listing_check_limit' // …the storefront is past its day's checks (fails closed)
+  | 'home_rental_category' // …a home for rent posted under goods (home-rental-title.ts, 2026-12-15)
   | 'category_not_postable' // teachers: written only by the teacher form (2026-09-30)
   | 'teacher_profile_instead' // Jobs › Teaching "looking for work" is a teacher profile, never a post (2026-10-12)
   | 'provider_licence_required' // e-Visa / Legal & permits: the provider's registered name + licence number are needed (2026-10-14)
@@ -988,6 +989,7 @@ const ALL = [
   'price_placeholder',
   'not_a_listing',
   'listing_check_limit',
+  'home_rental_category',
   'category_not_postable',
   'teacher_profile_instead',
   'provider_licence_required',

@@ -32,6 +32,25 @@ function cascade(over: Partial<React.ComponentProps<typeof ModelCascade>> = {}) 
 }
 
 describe('ModelCascade links', () => {
+  const generationRows = [
+    { model: 'Galaxy S26 Ultra', count: 1 },
+    { model: 'Galaxy S26', count: 1 },
+    { model: 'Galaxy A17', count: 1 },
+  ]
+  it('keeps a shared Galaxy S26 generation when the desktop model rail loads', () => {
+    const { onPick } = cascade({ brandSlug: 'samsung', rows: generationRows, activeLine: 'Galaxy S26' })
+    expect(onPick).not.toHaveBeenCalled()
+    expect(screen.getByRole('button', { name: /Galaxy S/ }).classList.contains('bg-background')).toBe(true)
+  })
+  it('still clears a different word beginning with Galaxy S', () => {
+    const { onPick } = cascade({ brandSlug: 'samsung', rows: generationRows, activeLine: 'Galaxy Satellite' })
+    expect(onPick).toHaveBeenCalledWith('', 'all')
+  })
+  it('still keeps generation prefixes separated by a space', () => {
+    const { onPick } = cascade({ activeLine: 'iPhone 15' })
+    expect(onPick).not.toHaveBeenCalled()
+  })
+
   it('a one-model line\'s chip is a link to that model; a plain click picks it, a modified click is the browser\'s', () => {
     const { onPick } = cascade()
     const chip = screen.getByRole('link', { name: /iPad Air/ })

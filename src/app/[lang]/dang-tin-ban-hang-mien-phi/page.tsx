@@ -51,7 +51,7 @@ const CONTENT: ArticleContent = {
   eyebrow: 'Hướng dẫn cho người bán',
   h1: 'Đăng tin bán hàng miễn phí — và làm sao để tin không thành tin rác',
   intro:
-    `Trên ${SITE_NAME}, đăng tin miễn phí ở mọi danh mục: không phí đăng, không phí theo tháng, không gói đẩy tin, không vị trí trả tiền. Nhưng miễn phí không đồng nghĩa với đăng gì cũng được. Bài này nói rõ tin phải đạt những điều kiện nào mới lên sàn, bộ lọc trùng tin chạy theo tiêu chí nào, thứ hạng được tính bằng công thức ra sao, và mặt bằng giá đọc từ chính tin rao đang chạy trên sàn.`,
+    `Trên ${SITE_NAME}, đăng tin miễn phí ở mọi danh mục: không phí đăng, không phí theo tháng, không phải mua gói đẩy tin. Nhưng miễn phí không đồng nghĩa với đăng gì cũng được. Bài này nói rõ tin phải đạt những điều kiện nào mới lên sàn, bộ lọc trùng tin chạy theo tiêu chí nào, thứ hạng được tính bằng công thức ra sao, và mặt bằng giá đọc từ chính tin rao đang chạy trên sàn.`,
   canonical: `/${SLUG}`,
   ...guideDates(SLUG),
   image: guideCardPaths(SLUG),
@@ -75,9 +75,9 @@ const CONTENT: ArticleContent = {
             trả lời tách nhau: phần phí ở ngay dưới đây, phần hiển thị nằm ở mục thứ hạng.
           </P>
           <P>
-            Phần phí ngắn: không có phí nào cả. Không phí đăng, không phí theo tháng, không gói đẩy
-            tin, không vị trí trả tiền, và điều đó đúng ở mọi danh mục &mdash; xe cộ, cho thuê, đồ
-            gia dụng như nhau.{' '}
+            Phần phí ngắn: tự đăng tin không mất phí nào. Không phí đăng, không phí theo tháng, không
+            phải mua gói đẩy tin, và điều đó đúng ở mọi danh mục &mdash; xe cộ, cho thuê, đồ gia dụng
+            như nhau.{' '}
             <LiveCounts targets={{ all: {} }} lang="vi">
               {({ all }) =>
                 all && (
@@ -94,8 +94,9 @@ const CONTENT: ArticleContent = {
           </P>
           <P>
             Nhãn <em>tin nổi bật</em> có tồn tại và có cộng điểm xếp hạng, nhưng do ban quản trị đặt
-            chứ không bán. Nói cách khác, không có đường nào để trả tiền vượt lên trên một người bán
-            khác &mdash; phần sau sẽ nói rõ cái gì mới quyết định thứ hạng.
+            chứ không bán. Cửa hàng có thể mua quảng cáo, kể cả để một tin của mình hiện đầu tiên,
+            nhưng vị trí đó luôn gắn nhãn &ldquo;Quảng cáo&rdquo; và không làm thay đổi điểm xếp hạng của
+            tin nào &mdash; phần sau sẽ nói rõ cái gì mới quyết định thứ hạng.
           </P>
         </>
       ),
@@ -333,7 +334,7 @@ const CONTENT: ArticleContent = {
   faqs: [
     {
       q: 'Đăng tin bán hàng trên ' + SITE_NAME + ' có mất phí không?',
-      a: 'Không. Đăng tin miễn phí ở tất cả danh mục: không phí đăng, không phí theo tháng, không gói đẩy tin và không vị trí trả tiền. Nhãn tin nổi bật do ban quản trị đặt chứ không bán, nên không có đường nào trả tiền để vượt lên trên một người bán khác. Giới hạn duy nhất là hàng rào chống spam: 15 tin mỗi giờ cho một tài khoản.',
+      a: 'Không. Đăng tin miễn phí ở tất cả danh mục: không phí đăng, không phí theo tháng, không phải mua gói đẩy tin. Cửa hàng có thể mua quảng cáo, luôn gắn nhãn “Quảng cáo”, nhưng không ai trả tiền để nâng điểm xếp hạng được. Giới hạn duy nhất là hàng rào chống spam: 15 tin mỗi giờ cho một tài khoản.',
     },
     {
       q: 'Một tài khoản đăng được bao nhiêu tin?',
@@ -353,7 +354,7 @@ const CONTENT: ArticleContent = {
     },
     {
       q: 'Không trả tiền thì tin của tôi có bị đẩy xuống dưới không?',
-      a: 'Không có chỗ nào để trả tiền vượt lên. Khi duyệt danh mục, điểm xếp hạng là 0,60 uy tín người bán cộng 0,25 nhu cầu cộng 0,15 độ mới; khi tìm bằng từ khóa là 0,50 mức khớp cộng 0,40 uy tín cộng 0,10 độ mới. Ngoài ra trang đầu xoay vòng theo người bán, nên một shop nhiều tin không chiếm trọn màn hình đầu tiên.`,',
+      a: 'Điểm xếp hạng của tin bạn không phụ thuộc vào tiền: không ai trả tiền để nâng điểm xếp hạng được. Cửa hàng có thể mua quảng cáo, và một tin quảng cáo có thể hiện phía trên các tin khác, nhưng luôn gắn nhãn “Quảng cáo”. Khi duyệt danh mục, điểm xếp hạng là 0,60 uy tín người bán cộng 0,25 nhu cầu cộng 0,15 độ mới; khi tìm bằng từ khóa là 0,50 mức khớp cộng 0,40 uy tín cộng 0,10 độ mới. Ngoài ra trang đầu xoay vòng theo người bán, nên một shop nhiều tin không chiếm trọn màn hình đầu tiên.',
     },
   ],
 }

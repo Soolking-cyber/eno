@@ -194,13 +194,13 @@ export function PublishLabel({
           // phrase never reached the pre-warmed catalogue and every machine-translated language
           // fetched it lazily, once per count.
           aria-label={`${missingCount} ${t('mục còn thiếu', 'still needed')}`}
-          // ⚠️ `bg-white/20` ASSUMES THIS BUTTON IS DARK, and that holds only because
-          // `variant="cta"` is the solid brand fill — measured rgb(10,102,194). It is a
-          // scrim on the button's own ink, not a themed surface, which is why it is white
-          // rather than a token. If this button ever takes a light variant the badge
+          // ⚠️ `bg-black/20` ASSUMES THIS BUTTON IS DARK, and that holds only because
+          // `variant="cta"` is the solid brand fill. It is a scrim on the button's own ink, not a
+          // themed surface, which is why it is black rather than a token. ⛔ NOT `bg-white/20`, which it
+          // was until 2026-12-15 (P09): it lightened the blue under white 11px text to 3.91:1, below AA's 4.5. If this button ever takes a light variant the badge
           // disappears, and with the dimming gone there would then be NO incompleteness
           // signal at all. Change the variant, change this.
-          className="inline-flex min-w-5 items-center justify-center rounded-full bg-white/20 px-1.5 py-0.5 text-2xs font-bold tabular-nums"
+          className="inline-flex min-w-5 items-center justify-center rounded-full bg-black/20 px-1.5 py-0.5 text-2xs font-bold tabular-nums"
         >
           {/* "items left", never a bare "left": alone, the nine machine-translated languages can read it as the direction. */}
           {missingCount} {missingCount === 1 ? t('mục nữa', 'item left') : t('mục nữa', 'items left')}

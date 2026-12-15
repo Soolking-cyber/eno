@@ -8,6 +8,7 @@ import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
 import { PARTNER_STRIP, stripHref } from '@/lib/partner-strip'
 import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
 import { titleKind, varied, type GuidePick, type GuidePromo as Promo, type PromoTopic } from '@/lib/guides/promo'
+import { guideModel, modelHubPath, modelPagePath, modelPagesWhere } from '@/lib/model-pages'
 import { GuidePromoLane } from './guide-promo-lane'
 
 /**
@@ -106,6 +107,19 @@ function pickHref(t: TopicRead, p: GuidePick): string {
   return `/?${q.toString()}`
 }
 
+/**
+ * The price page a device guide's reader compares on (A08, 2026-12-15): the model the pick names, else the hub. Both languages'
+ * addresses, because the lane knows the page's language and this read does not. None while no price page is published.
+ * ⛔ THE MODEL THE GUIDE IS ABOUT, not the fullest of its generation: the lane shows the whole Galaxy S26 family, the S26 Ultra's
+ * colour guide compares S26 Ultra prices (`guideModel`, read from the guide's own address).
+ */
+async function pricesFor(topic: PromoTopic, p: GuidePick, slug: string): Promise<LaneProps['prices']> {
+  if (topic !== 'phones' && topic !== 'laptops') return undefined
+  const m = p.brand && p.line ? guideModel(slug, await modelPagesWhere((x) => x.brandSlug === p.brand && x.model.startsWith(p.line!), 12)) : undefined
+  if (m) return { name: m.name, en: modelPagePath(m.slug, 'en'), vi: modelPagePath(m.slug, 'vi') }
+  return (await modelPagesWhere(() => true, 1)).length ? { en: modelHubPath('en'), vi: modelHubPath('vi') } : undefined
+}
+
 /** Cards per lane: three screens of a phone lane, one and a half of a desktop row. */
 const TAKE = 12
 /** Rows read for them: enough to find twelve different kinds under a shop that lists one thing fifty times. */
@@ -138,7 +152,7 @@ const readCards = cache(async (key: string, where: object, teachers: boolean, ki
 type LaneProps = Omit<React.ComponentProps<typeof GuidePromoLane>, 'className'>
 
 /** What the lane shows, or null for no lane. Reads only: the JSX is built outside the try (react-hooks/error-boundaries). */
-async function loadPromo(promo: Promo): Promise<LaneProps | null> {
+async function loadPromo(promo: Promo, slug: string): Promise<LaneProps | null> {
   try {
     if (promo.shop) {
       const partner = PARTNER_STRIP.find((x) => x.handle === promo.shop)
@@ -157,7 +171,7 @@ async function loadPromo(promo: Promo): Promise<LaneProps | null> {
       const more = await readCards(`topic:${promo.topic}:${JSON.stringify(pick)}`, pickWhere(t, pick), !!t.teachers, kind)
       const has = new Set(cards.map((c) => c.id))
       cards = [...cards, ...more.filter((c) => !has.has(c.id))].slice(0, TAKE)
-      if (cards.length >= (narrowed ? PICK_FLOOR : TOPIC_FLOOR)) return { cards, topic: promo.topic, seeAll: pickHref(t, pick), action: promo.action }
+      if (cards.length >= (narrowed ? PICK_FLOOR : TOPIC_FLOOR)) return { cards, topic: promo.topic, seeAll: pickHref(t, pick), action: promo.action, prices: await pricesFor(promo.topic, pick, slug) }
     }
     // A thin topic: no lane, but an action still has its place (posting free is the product on a "where to sell" guide).
     return promo.action ? { cards: [], topic: promo.topic, seeAll: t.seeAll, action: promo.action } : null
@@ -170,7 +184,7 @@ async function loadPromo(promo: Promo): Promise<LaneProps | null> {
   }
 }
 
-export async function GuidePromoShelf({ promo, className }: { promo: Promo; className?: string }) {
-  const lane = await loadPromo(promo)
+export async function GuidePromoShelf({ promo, slug = '', className }: { promo: Promo; /** The guide's slug: which model of a line it is about. */ slug?: string; className?: string }) {
+  const lane = await loadPromo(promo, slug)
   return lane ? <GuidePromoLane {...lane} className={className} /> : null
 }

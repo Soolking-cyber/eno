@@ -1,6 +1,7 @@
 'use client'
 
-import { useSyncExternalStore, type ReactNode } from 'react'
+import { useContext, useSyncExternalStore, type ReactNode } from 'react'
+import { PhoneHint } from '@/hooks/phone-hint'
 import { useLanguage, Tr } from '@/context/language-context'
 import { Button } from '@/components/ui/button'
 import { PILL_BOX, PILL_ON, PILL_REST } from '@/components/ui/chip-style'
@@ -367,7 +368,7 @@ function subscribeMdUp(onChange: () => void) {
   return () => mql.removeListener(onChange)
 }
 const getMdUp = () => (typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia(MD_UP).matches : true)
-const getMdUpServer = () => true
 export function useMdUp(): boolean {
-  return useSyncExternalStore(subscribeMdUp, getMdUp, getMdUpServer)
+  const phoneHint = useContext(PhoneHint)
+  return useSyncExternalStore(subscribeMdUp, getMdUp, () => !phoneHint)
 }

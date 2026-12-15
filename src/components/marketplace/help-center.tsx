@@ -511,9 +511,10 @@ export function HelpCenter({ data, i18n, titleLevel = 'display' }: { data: HelpC
       {/* sr-only "In brief" over the lede: the same heading, and the same reason, as ContentPage's (content-page.tsx). */}
       <h2 className="sr-only"><Bilingual en="In brief" vi="Tóm tắt" /></h2>
       <p className="mt-4 max-w-[70ch] text-base leading-relaxed text-body">
+        {/* What a first visitor needs to know, not what the page holds (A12, 2026-12-15): the topics below say that themselves. */}
         {/* Two whole sentences, never a sentence cut at the link (commit review): the nine machine-translated languages translate
             each string on its own, and a fragment ending "…, and" read as a broken sentence in a language with another word order. */}
-        {tr('Answers about buying, selling, trust and staying safe on eno.vn — plus practical guides for getting around Vietnam. Upvote what helped you.', 'Giải đáp về mua bán, độ uy tín và an toàn trên eno.vn — cùng cẩm nang thực tế khi đi lại tại Việt Nam. Bình chọn câu trả lời hữu ích.')}{' '}
+        {tr('You can browse listings without signing in. To message a seller or publish a listing, sign in or create an account. For a listing linked from another site, contact the seller on that site.', 'Bạn có thể xem tin mà không cần đăng nhập. Để nhắn tin cho người bán hoặc đăng tin, hãy đăng nhập hoặc tạo tài khoản. Với tin dẫn từ trang khác, hãy liên hệ người bán trên trang đó.')}{' '}
         <a href="#still-need-help" className="font-semibold text-accent-foreground underline-offset-2 hover:underline">{tr('Ask anything that is missing.', 'Đặt câu hỏi nếu bạn chưa tìm thấy thông tin cần thiết.')}</a>
       </p>
 

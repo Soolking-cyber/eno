@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { sharesTitleHead } from '@/lib/shared-title-heads'
 import { notFound } from 'next/navigation'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { guideContent } from '@/lib/guides/content'
@@ -290,7 +291,7 @@ export async function libraryGuideMetadata(slug: string, lang: Lang, seg?: strin
   // 12 descriptions over 1,000 px).
   const folder = folderFor(seg, lang, guidePath(hit.entry))
   const guide = folder ? swapStrings(hit.guide, await articleStrings(folder, 'guides', slug)) : hit.guide
-  const { title, description } = withinResult(`${guide.title} | ${SITE_NAME}`, guide.description)
+  const { title, description } = withinResult(`${guide.title} | ${SITE_NAME}`, guide.description, { keepTail: !!folder && sharesTitleHead(folder, guidePath(hit.entry)) })
   const path = folder ? folderPath(folder, guidePath(hit.entry)) : guidePath(hit.entry)
   const languages = guideAlternates(hit.entry, now)
   return {
@@ -337,7 +338,7 @@ export async function LibraryGuide({ slug, lang, seg }: { slug: string; lang: La
     // The two HCMC rental guides also open the rental journey (rent check + what is listed now): marketplace only, English and Vietnamese pages.
     // The two "where to sell used items" guides open the seller journey (price it, or post directly): the same rule, task 17.
     ...(promo || (!IS_SERVICES && (RENTAL_JOURNEY_GUIDES.includes(slug) || SELLER_JOURNEY_GUIDES.includes(slug)) && (shown === 'en' || shown === 'vi'))
-      ? { promo: <>{promo ? <GuidePromoShelf promo={promo} /> : null}{!IS_SERVICES && RENTAL_JOURNEY_GUIDES.includes(slug) && (shown === 'en' || shown === 'vi') ? <RentalJourneyLinks lang={shown} /> : null}{!IS_SERVICES && SELLER_JOURNEY_GUIDES.includes(slug) && (shown === 'en' || shown === 'vi') ? <SellerJourneyLinks lang={shown} /> : null}</> }
+      ? { promo: <>{promo ? <GuidePromoShelf promo={promo} slug={slug} /> : null}{!IS_SERVICES && RENTAL_JOURNEY_GUIDES.includes(slug) && (shown === 'en' || shown === 'vi') ? <RentalJourneyLinks lang={shown} /> : null}{!IS_SERVICES && SELLER_JOURNEY_GUIDES.includes(slug) && (shown === 'en' || shown === 'vi') ? <SellerJourneyLinks lang={shown} /> : null}</> }
       : {}),
     canonical: at(guidePath(entry)),
     lang: shown,

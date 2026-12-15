@@ -85,10 +85,13 @@ export function TrustScore({ score, size = 'sm', showLabel = false, variant = 's
   // without an href (see that branch).
   const nativeTitle = href ? undefined : title
   // Badge-as-link: tapping any trust badge explains the system.
-  const wrap = (node: React.ReactNode) => href
+  // `tall`: the 15px chip's link is 27px tall without moving its row — padding given back by the same negative margin (P09, 2026-12-15:
+  // WCAG 2.5.8 asks for 24px). BELOW only: at 320px the chip wraps straight under the shop's name, which is a link too. `relative`
+  // keeps it above that name's 44px tap area (`tap-44`), which otherwise takes taps meant for the chip.
+  const wrap = (node: React.ReactNode, tall = false) => href
     // prefetch={false}: a trust badge renders on EVERY card in the feed, so auto-prefetch would
     // warm the same /trust explainer once per visible card. It is a rarely-followed footnote link.
-    ? <Tooltip content={hint} side="top"><Link href={siteHref(href)} prefetch={false} aria-label={tr('How trust works', 'Điểm uy tín hoạt động thế nào')} className="inline-flex cursor-pointer transition-transform hover:scale-105 active:scale-[0.96]">{node}</Link></Tooltip>
+    ? <Tooltip content={hint} side="top"><Link href={siteHref(href)} prefetch={false} aria-label={tr('How trust works', 'Điểm uy tín hoạt động thế nào')} className={cn('inline-flex cursor-pointer transition-transform hover:scale-105 active:scale-[0.96]', tall && 'relative -mb-3 pb-3')}>{node}</Link></Tooltip>
     : <>{node}</>
 
   if (variant === 'mini') {
@@ -131,7 +134,7 @@ export function TrustScore({ score, size = 'sm', showLabel = false, variant = 's
         {n}
       </span>
     )
-    return href ? wrap(chip) : <Tooltip content={hint} side="top">{chip}</Tooltip>
+    return href ? wrap(chip, true) : <Tooltip content={hint} side="top">{chip}</Tooltip>
   }
 
   if (variant === 'number') {

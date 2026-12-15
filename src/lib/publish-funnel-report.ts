@@ -100,6 +100,7 @@ export const PUBLISH_OUTCOME_COPY: Record<string, string> = {
   price_placeholder: 'Price read as a placeholder (Jev)',
   not_a_listing: 'An advert, not an offer (Jev)',
   listing_check_limit: 'Storefront past its day of listing checks',
+  home_rental_category: 'A home for rent posted under goods (sent to Rentals)',
   category_not_postable: 'Tried to post into a form-only category (teachers)',
   teacher_profile_instead: 'A teacher posted Jobs › Teaching "looking for work" (sent to the teacher form)',
   // The job-text screen on hiring posts, both editions (job-listing.ts jobTextProblem, 2026-10-18) — one code per rule, so

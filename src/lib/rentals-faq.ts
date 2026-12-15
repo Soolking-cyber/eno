@@ -1,4 +1,5 @@
-import { localizedHref } from '@/lib/lang-pinned'
+import { folderText } from '@/lib/i18n/folder-copy'
+import { liveFolderOf, localizedHref } from '@/lib/lang-pinned'
 import { siteOrigin } from '@/lib/site-identity'
 
 /**
@@ -64,19 +65,21 @@ export const RENTALS_FAQ: readonly RentalsFaq[] = [
   },
 ]
 
-/** FAQPage JSON-LD in the page's language (the server renders /c/rentals in English or Vietnamese). */
+/** FAQPage JSON-LD in the page language after the category has primed its translation dictionary. */
 export function rentalsFaqJsonLd(lang: string): Record<string, unknown> {
-  const vi = lang === 'vi'
+  const locale = liveFolderOf(lang) ?? (lang === 'vi' ? 'vi' : 'en')
+  const line = (value: { en: string; vi: string }) =>
+    locale === 'vi' ? value.vi : folderText(value.en, locale)
   const origin = siteOrigin().replace(/\/+$/, '')
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    url: `${origin}${localizedHref('/c/rentals', vi ? 'vi' : 'en')}`,
-    inLanguage: vi ? 'vi' : 'en',
+    url: `${origin}${localizedHref('/c/rentals', locale)}`,
+    inLanguage: locale,
     mainEntity: RENTALS_FAQ.map((f) => ({
       '@type': 'Question',
-      name: vi ? f.q.vi : f.q.en,
-      acceptedAnswer: { '@type': 'Answer', text: vi ? f.a.vi : f.a.en },
+      name: line(f.q),
+      acceptedAnswer: { '@type': 'Answer', text: line(f.a) },
     })),
   }
 }

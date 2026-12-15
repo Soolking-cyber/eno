@@ -1,7 +1,6 @@
 'use client'
 
 import { HELD_FROM_CARD, HELD_FROM_WIDE } from '@/lib/image-hold'
-import { HIDDEN_SELLERS_PARAM } from '@/lib/hidden-sellers'
 import { extendSpread, resumeSpread, shrinkSpread, spreadTwins } from '@/lib/spread-twins'
 import { useHiddenSellersParam } from '@/lib/use-hidden-sellers'
 import { fillTemplate } from '@/lib/i18n/placeholders'
@@ -65,6 +64,8 @@ import { warmListing } from '@/lib/warm-listing'
 import { isFocusVisible } from '@/lib/focus-visible'
 import { applyFilterParams, CAT_ROW_ATTR, FOLD_ATTR, isSeededFeed, LANES_OFF_ATTR, readExplorerUrl, recentSearchTerms, RECENTS_ATTR, type ExplorerSort, type ExplorerView, type FilterHrefParam } from '@/lib/explorer-url'
 import { HOMES_ONLY_PARAM, homesOnlyView } from '@/lib/rental-homes'
+import { FIRST_PAGE_SIZE, feedFilterParams, feedPageParams } from '@/lib/feed-request'
+import type { ServerFeed } from '@/lib/browse-document'
 import { publicPathname } from '@/lib/lang-variant'
 import { localizedHref } from '@/lib/lang-pinned'
 import { handBackAfterLeaving, holdScrollRestoration, pinnedChromeBottom, releaseScrollRestoration, runRestore } from './feed-restore'
@@ -140,6 +141,14 @@ function resultSetSig(queryKey: readonly unknown[]): string {
     Object.entries(params).filter(([k]) => k !== 'page').map(([k, v]) => (k === 'lang' ? [k, answerLang(v as string)] : [k, v])),
   )
   return hashKey([name, set])
+}
+/**
+ * WHICH FILTERS A PAGE ANSWERS: its key without the page, the order, the language and the reader's blocked shops — none of
+ * them decides whether a row matches what was chosen. Rows stamped with another one are not results (`staleFilters`).
+ */
+function filterSetSig(queryKey: readonly unknown[]): string {
+  const filters = Object.entries(queryKey[1] as Record<string, unknown>).filter(([k]) => !['page', 'sort', 'lang', 'xs'].includes(k))
+  return hashKey([Object.fromEntries(filters)])
 }
 /**
  * The part of the reader's language that changes the PAYLOAD. en and vi rows carry both titles
@@ -480,12 +489,8 @@ const DeferredCategoryRails = memo(function DeferredCategoryRails({ lanes, onCat
  */
 const FacetBar = dynamic(() => import('./facet-bar').then((m) => m.FacetBar), { ssr: false, loading: () => <FacetBarFallback /> })
 
-/** Rows in one page of results. ONE constant, because the results skeleton is a promise
- *  about this number: it drew six placeholders against a twelve-row answer, so the column
- *  grew by a whole grid row (~300px on a phone) the moment the query resolved. The
- *  "Near you" path deliberately pulls a broader set — it distance-filters client-side —
- *  and is the one caller that overrides it. */
-const FIRST_PAGE_SIZE = 12
+// FIRST_PAGE_SIZE (feed-request.ts): ONE constant, because the results skeleton is a promise about this number — it drew six
+// placeholders against a twelve-row answer, so the column grew by a whole grid row the moment the query resolved.
 /** Where a native ad card sits in the grid: the whole row of a two- or three-column grid (and of the rentals phone feed's one),
  *  two cells of the four-column one. Its placeholder in the next page's reserve carries the same classes (`gridPending`). */
 const AD_CARD_SPAN = 'col-span-full lg:col-span-2'
@@ -635,6 +640,14 @@ type Props = {
    * appearing under the strip after hydration (UI climb r12 S3 — the `#results` row's note).
    */
   serverDirected?: boolean
+  /**
+   * ⛔ THE ANSWER TO THIS REQUEST'S OWN FILTERS, IN THE HTML (A03/P08, 2026-12-15; src/lib/browse-document.ts). The home page is one
+   * cached document for every query string, so a filtered link painted placeholders until the JavaScript, then the request, had
+   * landed: 5-7 s on a phone. A page rendered for the link itself passes the link's query and its first page of results here, and
+   * the first render — server and hydration alike — starts as that URL says, with those rows, and asks for nothing again.
+   * `initialListings` stays the undirected home's seed: it is what clearing the filters shows. Never on a storefront.
+   */
+  serverFeed?: ServerFeed
   // Server render timestamp of initialListings (Date.now() in the RSC). The homepage is 6h-ISR:
   // stamping the seed with CLIENT Date.now() marked hours-old snapshot data as fresh (within the
   // 30s staleTime), so React Query never revalidated it. With the true age, a stale snapshot
@@ -714,7 +727,7 @@ function ViewChoices({ viewMode, onViewMode, showMap, videoProbeParams, circle =
     const t = setTimeout(arm, 4000); return () => clearTimeout(t)
   }, [])
   const { data: videoAvail } = useQuery({
-    // The params carry the shop (`scopedParams`), so two storefronts can no longer share an answer.
+    // The params carry the shop (feedFilterParams), so two storefronts can no longer share an answer.
     queryKey: ['video-availability', videoProbeParams],
     enabled: videoProbeReady,
     queryFn: async () => {
@@ -780,6 +793,7 @@ export function ListingsExplorer({
   listingsRef,
   sellerId,
   serverDirected = false,
+  serverFeed,
   siteHeading = !sellerId,
   homeItemLists = false,
 }: Props) {
@@ -827,7 +841,9 @@ export function ListingsExplorer({
    */
   const hydrating = useHydrationRender()
   const pathname = publicPathname(usePathname() || '/')
-  const [urlInit] = useState(() => (
+  // ⛔ …AND ON A COLD LOAD WHOSE HTML WAS RENDERED FOR THIS VERY URL (`serverFeed`): the server starts from the same string, so the
+  // hydration render agrees with it by construction.
+  const [urlInit] = useState(() => (serverFeed && hydrating) ? readExplorerUrl(serverFeed.search) : (
     !hydrating && explorerCommitted && typeof window !== 'undefined' && publicPathname(window.location.pathname) === pathname
       ? readExplorerUrl(window.location.search)
       : null
@@ -840,7 +856,9 @@ export function ListingsExplorer({
    * entry's own state when it has one; else the URL's codes (a ward this document has not seen yet is
    * fetched by the mount effect). `null` on a cold load, which keeps the effect path.
    */
-  const [areaInit] = useState(() => (urlInit ? areaForLocation(urlInit, window.history.state) : null))
+  const [areaInit] = useState(() => (urlInit ? areaForLocation(urlInit, hydrating ? null : window.history.state) : null))
+  /** The server's answer, held only by the mount that hydrated it: a later mount in this document reads the address instead. */
+  const [servedFeed] = useState(() => (serverFeed && hydrating ? serverFeed : null))
   const [activeCategory, setActiveCategory] = useState(urlInit?.category ?? 'all')
   const [query, setQuery] = useState(urlInit?.query ?? '')
   // Loose (any-word) text match — set by visual search so a photo-derived phrase
@@ -1154,7 +1172,7 @@ export function ListingsExplorer({
    */
   // A near-you circle is no part of the URL but is part of the feed (it comes back from the entry's state).
   const [startedOffSeed] = useState(() => urlInit !== null && (!isSeededFeed(urlInit) || !!areaInit?.area.nearby))
-  const [listings, setListings] = useState<SerializedListingCard[]>(startedOffSeed ? [] : initialListings)
+  const [listings, setListings] = useState<SerializedListingCard[]>(servedFeed ? servedFeed.payload.listings : startedOffSeed ? [] : initialListings)
   // Freshness anchor for the SSR seed: the SERVER render timestamp baked into the ISR
   // HTML (initialFetchedAt). The homepage snapshot can be up to 6h old — stamping it
   // with client Date.now() (the previous behavior) told React Query hours-old rows were
@@ -1163,6 +1181,7 @@ export function ListingsExplorer({
   // background when the snapshot is older than the 30s staleTime — one cheap
   // /api/listings call in exchange for a feed that's actually current.
   const [seedFetchedAt] = useState(() => initialFetchedAt ?? Date.now())
+  const [mountedAt] = useState(() => Date.now())
   /**
    * ⚠️ THIS IS NOW A PASS-THROUGH, and the comment that stood here described the opposite. It said
    * the area was distance-FILTERED client-side while keeping the API's trust ranking with distance
@@ -1233,7 +1252,7 @@ export function ListingsExplorer({
   // initialListings, so a no-JS visitor to /?q=x sees the unfiltered TWELVE CARDS and the
   // unfiltered COUNT — wrong about the query, but internally consistent, and identical to what
   // that visitor got before this line existed. The count never disagrees with the cards beside it.
-  const [totalCount, setTotalCount] = useState(startedOffSeed ? 0 : (initialTotal ?? 0))
+  const [totalCount, setTotalCount] = useState(servedFeed ? servedFeed.payload.total : startedOffSeed ? 0 : (initialTotal ?? 0))
   /**
    * ⛔ A CREATIVE AD (owner 2026-11-25, src/lib/ads/creative-card.ts): page 1's `adCreative`, kept with page 1's rows (set in
    * the sync effect's page-1 branch, so a later page — which carries none — never takes it away). It is its OWN field and
@@ -1645,9 +1664,9 @@ export function ListingsExplorer({
    * until then the masked cards take no taps and nothing auto-pages (`seedMasked`), and the count — kept
    * in place so its row keeps its height — is `visibility: hidden`, i.e. off the screen and out of the
    * accessibility tree, so its live region cannot announce the seed's total.
-   * ⚠️ Cold loads only — a client-side mount seeds its state from the URL (E-BACK) and never sees the
-   * seed, and the script does not run on a client navigation (React never executes a script it
-   * renders), so there is nothing to mask there.
+   * A client navigation can also start with the default rows when the URL was unavailable
+   * in render. The layout effect below marks that case before paint. Back with a known URL
+   * keeps its existing synchronous restore.
    */
   const [awaitingUrlAnswer, setAwaitingUrlAnswer] = useState(false)
   /**
@@ -1673,7 +1692,8 @@ export function ListingsExplorer({
    * depends on this.
    */
   const [foldArmed, setFoldArmed] = useState(
-    () => !coldLoad || (typeof document !== 'undefined' && document.documentElement.hasAttribute(FOLD_ATTR)
+    // (A page rendered for its own link is folded in its HTML already, so there is nothing to shift from there either.)
+    () => !coldLoad || !!servedFeed || (typeof document !== 'undefined' && document.documentElement.hasAttribute(FOLD_ATTR)
       && typeof window.matchMedia === 'function' && !window.matchMedia('(min-width: 768px)').matches),
   )
   if (!foldArmed && urlApplied) {
@@ -2295,6 +2315,17 @@ export function ListingsExplorer({
   const activeProvinceCodeRef = useRef<string | null>(activeProvince?.code ?? null)
   useEffect(() => { activeProvinceCodeRef.current = activeProvince?.code ?? null }, [activeProvince?.code])
 
+  // A guide-to-results push can mount before the new URL is written. Next commits
+  // the address in an insertion effect. Read it in layout, before this grid paints.
+  useLayoutEffect(() => {
+    if (coldLoad || sellerId || urlInit !== null || isSeededFeed(readExplorerUrl(window.location.search))) return
+    const root = document.documentElement
+    root.setAttribute('data-explorer-directed', 'push')
+    return () => {
+      if (root.getAttribute('data-explorer-directed') === 'push') root.removeAttribute('data-explorer-directed')
+    }
+  }, [coldLoad, sellerId, urlInit])
+
   // URL state synchronization: Read from URL on mount and on popstate
   useEffect(() => {
     let cancelled = false
@@ -2339,10 +2370,11 @@ export function ListingsExplorer({
     }
 
     // ── MOUNT ──
-    // E-SSR: the pre-paint script marked a directed URL — hold the mask until this URL's answer lands.
-    // Anything else (a client mount, or no mark) must not leave one behind.
+    // Hold either the document mask or the client navigation mask for the URL's answer.
     const root = document.documentElement
-    const masked = coldLoad && root.hasAttribute('data-explorer-directed')
+    const masked = coldLoad
+      ? root.hasAttribute('data-explorer-directed')
+      : urlInit === null && !sellerId && root.getAttribute('data-explorer-directed') === 'push'
     if (!masked) { root.removeAttribute('data-explorer-directed'); root.removeAttribute(FOLD_ATTR); root.removeAttribute(CAT_ROW_ATTR); root.removeAttribute(LANES_OFF_ATTR) }
     const mountSearch = window.location.search
     const found = areaForLocation(readExplorerUrl(mountSearch), window.history.state)
@@ -2352,7 +2384,11 @@ export function ListingsExplorer({
       if (mounted) return false
       mounted = true
       setUrlApplied(true) // batched with the params: the render that applies them knows it (see `foldArmed`)
-      if (masked) { setAwaitingUrlAnswer(true); setSeedMasked(true) }
+      if (masked) {
+        // The mask is this component's from here: the script's 15 s net only acts on a mark nobody took over (explorer-url.ts).
+        if (coldLoad) root.setAttribute('data-explorer-directed', 'wait')
+        setAwaitingUrlAnswer(true); setSeedMasked(true)
+      }
       return true
     }
     const applyMount = (area: AreaState | null) => {
@@ -2666,96 +2702,15 @@ export function ListingsExplorer({
     if (page !== 1) setPage(1)
   }
 
-  /**
-   * ⛔ EVERY QUERY STARTS HERE SO NONE OF THEM CAN FORGET THE SHOP. On a storefront the seller
-   * scope is not one filter among many — it is the boundary of the page, and a request that omits
-   * it returns the WHOLE marketplace under the shop's own domain. There are four fetch sites in
-   * this component (grid, prefetch, histogram, video probe) and this file already records what
-   * happens when one of several call sites drops a parameter the others carry: the subcategory bug
-   * a few lines below, where a brand selection silently widened 8 results to 44. Seeding the
-   * builder is the version of that fix which a fifth fetch site inherits for free.
-   * ⚠️ ON THE MARKETPLACE `sellerId` IS UNDEFINED and this returns an empty set of params, so the
-   * home page's queries are byte-identical to what they were.
-   */
-  const scopedParams = useCallback(
-    () => new URLSearchParams(sellerId ? { seller: sellerId } : undefined),
-    [sellerId],
-  )
-
   // Fetch listings dynamically from API on parameter/page modifications using React Query SWR cache
   // The current filters as URL query params, WITHOUT paging — the single source of truth for
   // both the grid query below and the Video feed (which appends hasVideo + its own paging).
-  const baseParamsString = useMemo(() => {
-    const params = scopedParams()
-    /**
-     * ⛔ THE SUBCATEGORY IS SENT WHATEVER ELSE IS PICKED. It used to live only in the no-brand
-     * branch, so choosing a brand SILENTLY DROPPED IT: owner, 2026-08-25 — "i look for cases for
-     * iphone 16 pro max. i select electronics cases apple iphone 16 promax it should show only
-     * iphone 16 pro max cases". Measured on production: the rail, the breadcrumb and the URL all
-     * kept `subcategory=phone-cases`, while the request went out as
-     * `brand=apple&model=iPad+Pro&category=electronics` and returned 44 instead of 8. Nothing on
-     * screen contradicted itself — the filter simply was not applied — which is the hardest kind
-     * of wrong to notice.
-     * ⚠️ The hierarchy is category → subcategory → brand → model, and every level a person has
-     * explicitly chosen must AND with the rest.
-     */
-    if (activeSubcategory !== 'all') params.set('subcategory', activeSubcategory)
-    if (homesOnly) params.set(HOMES_ONLY_PARAM.key, HOMES_ONLY_PARAM.value)
-    if (activeBrand !== 'all') {
-      params.set('brand', activeBrand)
-      if (activeLine) params.set('line', activeLine)
-      if (activeModel !== 'all') {
-        params.set('model', activeModel)
-        if (activeCategory !== 'all') params.set('category', activeCategory)
-      } else if (activeCategory !== 'all') {
-        /**
-         * A bare brand search is deliberately SOFT on category — `priorityCategory` boosts rather
-         * than filters, so "Apple" does not hide Apple listings that sit elsewhere.
-         * ⚠️ But an explicit subcategory is not a guess: once someone has picked "Cases & covers",
-         * the category it belongs to is implied and must filter hard, or a soft boost lets other
-         * categories' listings back in underneath the chosen subcategory.
-         */
-        params.set(activeSubcategory !== 'all' ? 'category' : 'priorityCategory', activeCategory)
-      }
-    } else if (activeCategory !== 'all') {
-      params.set('category', activeCategory)
-    }
-    // Language in the CACHE KEY (audit P2): the response body varies on language for
-    // non-en/vi viewers, but the edge caches by URL — a ru/ko variant could poison the
-    // shared entry for everyone. en/vi (the vast majority) send nothing and share one
-    // deterministic cached variant.
-    if (lang !== 'en' && lang !== 'vi') params.set('lang', lang)
-    if (!nearby && activeDistrict !== 'all') params.set('district', activeDistrict)
-    if (!nearby && activeProvince) params.set('province', activeProvince.nameEn)
-    if (!nearby && activeWard) params.set('ward', activeWard.nameEn)
-    /**
-     * ⛔ THE AREA IS A SERVER FILTER NOW. It used to exist only in the browser: the page size was
-     * raised to 100, pagination was switched off, and those hundred rows were haversine-filtered —
-     * so an area search on 19,359 listings silently considered page one and nothing else. These
-     * three params put the same question to the database, where it can see every row.
-     */
-    if (nearby) {
-      params.set('lat', String(nearby.lat))
-      params.set('lng', String(nearby.lng))
-      params.set('radiusKm', String(nearby.radiusKm))
-    }
-    if (conditionFilter !== 'all') params.set('condition', conditionFilter)
-    if (goodPriceOnly) params.set('deal', 'good')
-    if (listingType !== 'all') params.set('type', listingType)
-    if (debouncedQuery.trim()) params.set('q', debouncedQuery.trim())
-    if (looseMatch && debouncedQuery.trim()) params.set('match', 'any')
-    params.set('sort', sort)
-    params.set('verified', verifiedOnly ? 'true' : 'all')
-    if (priceRange !== 'all') {
-      const [mn, mx] = priceRange.split('-')
-      if (mn) params.set('priceMin', mn)
-      if (mx) params.set('priceMax', mx)
-    }
-    applyFilterParams(params, customFilters, activeCategory, activeSubcategory)
-    return params.toString()
-    // ⚠️ `scopedParams` IS A DEPENDENCY, not decoration: it carries the shop. Omitting it would
-    // memoise the marketplace's params on a storefront's first render and never widen them again.
-  }, [scopedParams, activeBrand, activeModel, activeLine, activeCategory, activeSubcategory, homesOnly, nearby, activeDistrict, activeProvince, activeWard, conditionFilter, goodPriceOnly, listingType, debouncedQuery, looseMatch, sort, verifiedOnly, priceRange, customFilters, lang])
+  // (The rules, one parameter at a time, are src/lib/feed-request.ts feedFilterParams — the server asks the same question with it.)
+  const baseParamsString = useMemo(() => feedFilterParams({
+    sellerId, category: activeCategory, subcategory: activeSubcategory, homesOnly, brand: activeBrand, line: activeLine, model: activeModel, lang,
+    district: activeDistrict, province: activeProvince?.nameEn ?? null, ward: activeWard?.nameEn ?? null, nearby, condition: conditionFilter,
+    goodPrice: goodPriceOnly, listingType, query: debouncedQuery, looseMatch, sort, verifiedOnly, priceRange, customFilters,
+  }).toString(), [sellerId, activeBrand, activeModel, activeLine, activeCategory, activeSubcategory, homesOnly, nearby, activeDistrict, activeProvince, activeWard, conditionFilter, goodPriceOnly, listingType, debouncedQuery, looseMatch, sort, verifiedOnly, priceRange, customFilters, lang])
 
   /**
    * ⛔ ONE KEY BUILDER FOR EVERY PAGE OF THE FEED — the live query below AND `prefetchNextPage` read it.
@@ -2769,7 +2724,7 @@ export function ListingsExplorer({
   const hiddenShops = useHiddenSellersParam()
   const feedKeyFields = useMemo(() => (
     {
-      // ⛔ THE SHOP IS PART OF THE REQUEST (`scopedParams`), SO IT IS PART OF THE KEY — the same class
+      // ⛔ THE SHOP IS PART OF THE REQUEST (feedFilterParams), SO IT IS PART OF THE KEY — the same class
       // as `line` and `near` below: without it two storefronts' feeds shared cache entries, and
       // `resultSetSig` could not tell their pages apart. `null` on the marketplace.
       seller: sellerId ?? null,
@@ -2845,49 +2800,13 @@ export function ListingsExplorer({
    * built by the same function in the same render.
    */
   const fetchFeedPage = useCallback(async ({ queryKey }: { queryKey: readonly unknown[] }) => {
-      const pageNo = (queryKey[1] as { page: number }).page
-      // Structural filters come from the shared memo; only paging is per-query here.
-      // "Near you" ignores area filters and pulls a broad set to distance-filter client-side.
-      const params = new URLSearchParams(baseParamsString)
-      // ⚠️ ORDINARY PAGE SIZE EVEN WITH AN AREA SET. The 100 existed only to give the old
-      // client-side filter enough rows to sieve; with the filter in the database an area search
-      // paginates like any other.
-      const limit = FIRST_PAGE_SIZE
-      const offset = (pageNo - 1) * limit
-      params.set('limit', String(limit))
-      params.set('offset', String(offset))
-      // ⛔ THE VIEWER'S LANGUAGE, AND IT IS A PAYLOAD FIX, NOT A CORRECTNESS ONE. Without `lang`
-      // the feed route attaches `titleI18n` for EVERY prewarmed language — measured on
-      // /api/listings?limit=24: nine of them (zh-Hans, ko, ja, ru, fr, km, hi, ms, th), 7,924 of
-      // 38,618 bytes, 21% of the response, to a reader who needs one. `localizeListingTitles`
-      // already takes `onlyLang` and early-returns for en/vi (both titles are in the row), so an
-      // English or Vietnamese viewer now receives NONE of it. The one-listing focus fetch below
-      // has always done this; the two feed fetches — the ones every visitor pays on every page —
-      // did not.
-      params.set('lang', lang)
-      // ⛔ The shops this viewer blocked leave the feed server-side too (App Store 1.2; src/lib/hidden-sellers.ts) — FROM
-      // THE KEY (`xs` in feedKeyFields), like the page, so every page of one result set is cut by the same set.
-      const hiddenShops = (queryKey[1] as { xs?: string }).xs
-      if (hiddenShops) params.set(HIDDEN_SELLERS_PARAM, hiddenShops)
-      // A worded feed opts in to the zero-result spelling correction on EVERY page (see `literalFor`):
-      // the route repeats its decision per page, so page 2 of "iphnoe" is page 2 of "iphone".
-      if (spellOn) params.set('spell', '1')
-      // This client draws a creative ad (AdCreativeCard): the feed may pick one for page 1 (src/lib/ads/serve.ts). On every
-      // page, so every page of one result set shares one shape of URL; the server reads it on page 1 only.
-      params.set('adc', '1')
-      // The creative ads' private test (src/lib/ads/creative-gate.ts): a page opened with `adpreview=1` asks for the preview.
-      if (new URLSearchParams(window.location.search).get('adpreview') === '1') params.set('adpreview', '1')
-        /**
-         * Drill-in to one BUILDING. Applied server-side by `buildFeedFilters`, the same builder
-         * /api/listings/buildings uses for its counts — so the pin that says 157 and the list it
-         * opens cannot disagree.
-         * ⛔ THIS MUST BE ON THE LIVE QUERY, NOT ONLY THE PREFETCH. It was added to the prefetch's
-         * queryFn by mistake: the key changed on select so the feed REFETCHED, but without this
-         * line the request went out unfiltered — the pin highlighted and the list never moved,
-         * which is exactly what "clicking a building does nothing" looked like.
-         */
-        if (selectedBuilding) params.set('building', selectedBuilding)
-
+      const key = queryKey[1] as { page: number; xs?: string }
+      // The shops this viewer blocked come FROM THE KEY (`xs`), like the page, so every page of one result set is cut by the same set.
+      // ⛔ `building` MUST BE ON THE LIVE QUERY, not only the prefetch: the pin that says 157 and the list it opens cannot disagree.
+      const params = feedPageParams(baseParamsString, {
+        page: key.page, size: FIRST_PAGE_SIZE, lang, hiddenShops: key.xs, spell: spellOn, building: selectedBuilding,
+        adPreview: new URLSearchParams(window.location.search).get('adpreview') === '1',
+      })
       const res = await fetch(`/api/listings?${params.toString()}`)
       if (!res.ok) throw new Error('Failed to fetch listings')
       /**
@@ -2898,41 +2817,50 @@ export function ListingsExplorer({
        * the category you just picked), and recording it in a ref written during render is a
        * purity violation a reviewer rightly flagged. The payload carrying its own provenance is
        * both exact and pure: it survives `placeholderData` because it IS the data.
-       * ⚠️ NOT A RACE, THOUGH IT READS LIKE ONE. A reviewer argued that reading `activeCategory`
-       * after the `await` stamps the NEW category onto an OLD in-flight response. It does not:
-       * this `queryFn` is a fresh closure whenever the category changes (its `useCallback` deps) and
-       * captures the value current when the request STARTED, so a
-       * request started under Services keeps stamping `services` however many times the reader
-       * taps afterwards. Changing this to read from a ref WOULD introduce the bug described.
+       * ⚠️ NOT A RACE, THOUGH IT READS LIKE ONE: both stamps come from THIS request's own key, so a request started under
+       * Services keeps saying so however many times the reader taps while it runs. Reading the state instead would not.
+       * `filters` is what decides whether a row still matches (see `filterSetSig`, `staleFilters`).
        * `sig` is the result set (see `resultSetSig`), for the sync effect's append guard and the
        * back-nav snapshot — see `rowsSigRef`. It comes from THIS request's own key.
        */
-      return { ...(await res.json()), fetchedFor: { category: activeCategory, subcategory: activeSubcategory, sig: resultSetSig(queryKey) } }
-  }, [baseParamsString, lang, spellOn, selectedBuilding, activeCategory, activeSubcategory])
+      return { ...(await res.json()), fetchedFor: { filters: filterSetSig(queryKey), sig: resultSetSig(queryKey) } }
+  }, [baseParamsString, lang, spellOn, selectedBuilding])
   /** The result set the CURRENT key asks for — the provenance of any non-placeholder answer. */
   const liveSig = resultSetSig(listingsQueryKey)
+  /** The result set the server already answered: the one this mount began on. */
+  const [servedSig] = useState(() => (servedFeed ? liveSig : null))
+  const isServedPage = !!servedFeed && page === 1 && liveSig === servedSig
+  /** Nothing narrows the feed: every listing belongs in it, so no row on screen can be the wrong one (and the ISR seed is its answer). */
+  const unfiltered =
+    activeCategory === 'all' && activeSubcategory === 'all' &&
+    activeBrand === 'all' && activeModel === 'all' && !activeLine &&
+    activeDistrict === 'all' && conditionFilter === 'all' && !goodPriceOnly && priceRange === 'all' &&
+    listingType === 'all' &&
+    // ⛔ AND NO AREA (NAV-2): a province, ward or near-you circle is part of the key, and the seed is the
+    // whole catalogue — seeding an area's key with it painted the unfiltered rows as that area's answer
+    // (and, within 30s of the ISR render, kept them: the seed reads as fresh). Same gate as isSeededFeed.
+    !activeProvince && !activeWard && !nearby && !selectedBuilding &&
+    verifiedOnly && !debouncedQuery.trim() &&
+    Object.keys(customFilters).length === 0
   const { data: listingsData, isLoading: queryLoading, isFetching: queryFetching, isPlaceholderData: queryShowingStaleSet, isError: queryError, isPaused: queryPaused, refetch: refetchListings } = useQuery({
     queryKey: listingsQueryKey,
     queryFn: fetchFeedPage,
+    // Let the existing mount effect apply the URL before a stale home feed can refetch.
+    enabled: urlApplied,
     placeholderData: (previousData) => previousData,
     // Seed the DEFAULT view (page 1, no filters) with the server-rendered data so
     // React Query treats it as fresh (global staleTime 30s) and skips the
     // redundant /api/listings refetch on mount. Strictly gated — filtered/sorted
     // views get no seed and fetch normally. Must match the /api/listings shape.
     initialData:
-      page === 1 && activeCategory === 'all' && activeSubcategory === 'all' &&
-      activeBrand === 'all' && activeModel === 'all' &&
-      activeDistrict === 'all' && conditionFilter === 'all' && !goodPriceOnly && priceRange === 'all' &&
-      listingType === 'all' &&
-      // ⛔ AND NO AREA (NAV-2): a province, ward or near-you circle is part of the key, and the seed is the
-      // whole catalogue — seeding an area's key with it painted the unfiltered rows as that area's answer
-      // (and, within 30s of the ISR render, kept them: the seed reads as fresh). Same gate as isSeededFeed.
-      !activeProvince && !activeWard && !nearby &&
-      sort === 'newest' && verifiedOnly && !debouncedQuery.trim() &&
-      Object.keys(customFilters).length === 0
-        ? { listings: initialListings, total: initialTotal ?? initialListings.length, subcategoryCounts: {}, categoryTotal: 0 }
-        : undefined,
-    initialDataUpdatedAt: seedFetchedAt,
+      page === 1 && unfiltered && sort === 'newest'
+        // Stamped with the filters it answers (none); no `sig`, so every reader of that still takes the seed for the live key's own.
+        ? { listings: initialListings, total: initialTotal ?? initialListings.length, subcategoryCounts: {}, categoryTotal: 0, fetchedFor: { filters: filterSetSig(listingsQueryKey) } }
+        : isServedPage
+          ? { ...servedFeed.payload, fetchedFor: { filters: filterSetSig(listingsQueryKey), sig: liveSig } }
+          : undefined,
+    // The served page was read for this very load, so it is as fresh as the mount (the visitor's clock, not the server's).
+    initialDataUpdatedAt: isServedPage ? mountedAt : seedFetchedAt,
   })
 
   // First-render adoption of a diverged cache (setState-during-render — React's derived-state
@@ -3113,66 +3041,22 @@ export function ListingsExplorer({
    * reason; a reviewer had already paid for that lesson once.
    */
   /**
-   * ⛔ STALE ROWS FROM ANOTHER CATEGORY MUST NOT BE ACTIVATABLE. `placeholderData` deliberately
-   * holds the previous results on screen during a refetch, and the dim below says so — but its
-   * note justifies leaving them live because the old rows are "still valid and still tappable".
-   * True of a SORT change (same set, new order); FALSE of a CATEGORY change: tap Services and the
-   * Rentals cards stay on screen AND clickable, so the next tap opens an apartment. An automated
-   * suite hit exactly that ("Selecting Services led to a Rentals apartment listing", 2026-09-22).
-   *
-   * ⛔ ASK WHAT THE DATA WAS FETCHED FOR, NEVER WHAT THE FIRST ROW CONTAINS. The first version
-   * compared `shownListings[0].category.slug` to `activeCategory` and both reviewers refuted it
-   * for the same reason: coming from `all` to Services, if the old mixed set merely HAPPENS to
-   * begin with a Services listing the guard reads false and every Rentals card below it stays
-   * tappable — the exact bug, surviving the fix. The second version recorded it in a ref written
-   * during render, which a reviewer refuted too, and fairly: a render React discards can still
-   * have advanced the ref. The payload now carries `fetchedFor` (see the queryFn), so this is a
-   * pure comparison of two values that are both on screen.
-   * ⚠️ SUBCATEGORY IS PART OF THE KEY TOO. Rentals › Studios showing Rentals › all rows is milder
-   * than a cross-category leak but is the same class, so the pair moves together.
-   *
-   * ⚠️ `activeCategory === 'all'` IS DELIBERATELY EXEMPT, and a reviewer called that a defect
-   * twice. It is not: under "all" every row on screen is a legitimate member of the result set, so
-   * a tap goes somewhere the reader asked to see. Blocking there would freeze a correct grid.
-   * ⛔ NO PROVENANCE COUNTS AS STALE — FAIL CLOSED. `fetchedFor` is stamped in `queryFn`, and the
-   * default view does NOT come from `queryFn`: it is seeded with the server-rendered rows (see
-   * `initialData` below). So the very first category tap after a cold load hands `placeholderData`
-   * a seed with no stamp. An earlier version required `!!fetchedFor`, which turned the guard OFF
-   * for exactly that path — the most likely way to reproduce the reported bug, disabled by the
-   * fix for it. BOTH reviewers found this independently, which is the whole reason the panel
-   * exists. Any other producer that fills this key without `queryFn` (a restored or adopted cache
-   * entry) has the same shape and is covered by the same rule.
-   * ⚠️ AND FAILING CLOSED DOES NOT OVER-FIRE, because the seed is gated to the UNFILTERED "all"
-   * view (`initialData` below requires category, subcategory, brand, district, price, sort and
-   * query to all be at their defaults). A reviewer argued the opposite — that a server-rendered
-   * CATEGORY view would lack a stamp and lock the grid on a district or price change. There is no
-   * such view to seed: once `activeCategory !== 'all'` the rows came through `queryFn` and carry
-   * `fetchedFor`, so an in-category filter change compares stamp to stamp and stays live. The
-   * unstamped branch is reachable only on the first tap away from the seeded "all" feed, which is
-   * exactly the case it exists for.
-   *
-   * ⚠️ SCOPE, STATED HONESTLY: the feed grid, keyed on category and subcategory. Change DISTRICT
-   * or price and the old rows stay live though they no longer match; map pins and video mode read
-   * different queries and are not guarded at all. Those are pre-existing, none of them is what the
-   * owner hit, and widening this to every filter would freeze the grid on every refetch — that
-   * trade-off deserves its own change.
+   * ⛔ ROWS THAT ANSWER OTHER FILTERS MUST NOT BE ACTIVATABLE. `placeholderData` holds the previous results on screen during
+   * a refetch, dimmed. After a new ORDER they all still match and stay live; after a new FILTER they need not: tap Services
+   * over the Rentals cards and the next tap opened an apartment (an automated suite, 2026-09-22). Since 2026-12-15 (A02) that
+   * holds for EVERY filter, not only the category pair: a brand, price, area or search change left the old rows live too.
+   * ⛔ ASK WHAT THE DATA WAS FETCHED FOR, NEVER WHAT THE FIRST ROW CONTAINS: a mixed "all" set can open with a row of the
+   * category just picked while every card below it is wrong, and a ref written during render can be advanced by a render React
+   * discards. The payload carries its own `fetchedFor.filters` (the queryFn; the seed's is stamped in `initialData`), so this
+   * is a comparison of two values both on screen. ⛔ NO STAMP COUNTS AS STALE: fail closed.
+   * ⚠️ `unfiltered` IS EXEMPT: under no filter every row is a member of the result set, so a tap goes where the reader asked.
+   * ⚠️ A FAILED FETCH RELEASES THE LOCK (`!queryError`), or the grid would sit dimmed and inert with nothing to press.
+   * ⚠️ The next page of one feed carries the same filters, so the rows above it never freeze.
    */
-  const fetchedFor = (listingsData as { fetchedFor?: { category: string; subcategory: string } } | undefined)?.fetchedFor
-  const staleFromOtherCategory =
-    queryShowingStaleSet &&
-    /**
-     * ⛔ A FAILED FETCH MUST RELEASE THE LOCK, OR THE GRID DIES. `isPlaceholderData` stays TRUE
-     * when a query errors while placeholder rows are on screen, so without this a reader on a
-     * flaky connection taps Services, the request fails, and the Rentals grid sits dimmed and
-     * inert with nothing to press and no way back except another chip that happens to succeed,
-     * or a reload. A reviewer caught this and it is the same family as the known
-     * "a failed /api/listings is invisible" problem — the lock must fail OPEN even though the
-     * staleness test fails CLOSED. Wrong-category rows that are tappable beat a dead screen.
-     */
-    !queryError &&
-    activeCategory !== 'all' &&
-    shownListings.length > 0 &&
-    (!fetchedFor || fetchedFor.category !== activeCategory || fetchedFor.subcategory !== activeSubcategory)
+  const fetchedFor = (listingsData as { fetchedFor?: { filters?: string } } | undefined)?.fetchedFor
+  const staleFilters =
+    queryShowingStaleSet && !queryError && !unfiltered && shownListings.length > 0 &&
+    fetchedFor?.filters !== filterSetSig(listingsQueryKey)
 
   /**
    * WHAT TO OUTLINE: the most specific area the reader has chosen, ward first.
@@ -3857,8 +3741,10 @@ export function ListingsExplorer({
   // no longer consults the clock at all. Routes that mount this WITHOUT a seed still get skeletons
   // (`listingsData` is undefined there), and the `queryFetching` opacity dim further down is
   // untouched, so the "refreshing" affordance survives.
-  const hasSeededAnswer = listingsData !== undefined
-  const isLoading = queryLoading || (queryFetching && listings.length === 0 && !hasSeededAnswer)
+  // ⚠️ AND AN EMPTY HELD-OVER PAGE IS NOT THE NEW FILTERS' ANSWER EITHER (A02, 2026-12-15): after a search that found nothing, the
+  // next filter kept saying "No listings match these filters" for as long as ITS request ran — or for ever, offline. Never true
+  // in a server or hydration render: the default view they draw always has its seed.
+  const isLoading = queryLoading || (listings.length === 0 && !queryError && (listingsData === undefined || (queryShowingStaleSet && page === 1)))
   /**
    * ⛔ THE CURRENT QUESTION FAILED AND NOTHING ON SCREEN ANSWERS IT: page 1 of the current key errored
    * with no data of its own, so whatever `listings` still holds is the PREVIOUS filters' rows (or the
@@ -3899,8 +3785,7 @@ export function ListingsExplorer({
   /**
    * E-SSR (see `awaitingUrlAnswer`): the URL's answer is in hand once page 1 of the CURRENT key has
    * landed (not a placeholder, the words settled) — or the request failed, which must not keep a mask
-   * over the error state. A 12s ceiling lifts it whatever happens (the script's own 15s is the no-JS
-   * net), so a stuck request degrades to today's behaviour, never to a page of grey boxes.
+   * over the error state. A request that never ends has its own state (`answerLate`, below).
    */
   useEffect(() => {
     if (!awaitingUrlAnswer) return
@@ -3908,11 +3793,23 @@ export function ListingsExplorer({
       setAwaitingUrlAnswer(false)
     }
   }, [awaitingUrlAnswer, queryError, listingsData, queryShowingStaleSet, page, query, debouncedQuery])
+  /**
+   * ⛔ 12 s WITHOUT AN ANSWER GIVES THE READER A WAY ON, NEVER THE WRONG LISTINGS (A02, 2026-12-15). This timer used to lift
+   * the mask whatever had happened, so a slow phone got twelve unrelated seed cards, tappable, under the link's own filters;
+   * and an in-page filter change had no ceiling at all. Now any first page still unanswered after 12 s — a cold link, a push,
+   * a filter or a sort, the network gone — gives its grid up to "Try again" and "All listings" (`renderLateState`). The mask
+   * stays where it was, and an answer that lands after all takes the state down by itself (`unansweredSig` goes null).
+   * Keyed by the result set: a new choice starts its own 12 s.
+   */
+  const unansweredSig = urlApplied && page === 1 && !queryError && (awaitingUrlAnswer || queryShowingStaleSet || listingsData === undefined) ? liveSig : null
+  const [lateFor, setLateFor] = useState<string | null>(null)
+  const [askedAgain, setAskedAgain] = useState(0)
   useEffect(() => {
-    if (!awaitingUrlAnswer) return
-    const t = setTimeout(() => setAwaitingUrlAnswer(false), 12_000)
-    return () => clearTimeout(t)
-  }, [awaitingUrlAnswer])
+    if (!unansweredSig) return
+    const t = setTimeout(() => setLateFor(unansweredSig), 12_000)
+    return () => { clearTimeout(t); setLateFor(null) }
+  }, [unansweredSig, askedAgain])
+  const answerLate = unansweredSig !== null && lateFor === unansweredSig
   /**
    * ⛔ THE MASK LIFTS WHEN THE GRID DRAWS THE ANSWER, NOT WHEN THE ANSWER ARRIVES. The grid renders a
    * `useDeferredValue` copy of the rows, so the commit that adopts the answer still DRAWS the seed; lifting
@@ -3955,7 +3852,7 @@ export function ListingsExplorer({
   // takes the seed's count off the screen AND out of the accessibility tree, so its live region cannot
   // announce it — and emptying the line instead collapsed the phone's count row, which moved the grid
   // up and back down again (measured: two 0.0069 shifts at 390×844 on /?q=iphone).
-  const resultLineCount = failedWithoutAnswer || (isLoading && listings.length === 0) ? null : shownTotal
+  const resultLineCount = failedWithoutAnswer || answerLate || (isLoading && listings.length === 0) ? null : shownTotal
   // The zero-result state's "Popular searches" (E-ZERO) — fetched only once a worded search has come
   // back empty; the hook memoises the list for the session, shared with the search panels.
   const zeroTrending = useTrendingSearches(!isLoading && !queryError && shownListings.length === 0 && debouncedQuery.trim() !== '')
@@ -4450,6 +4347,48 @@ export function ListingsExplorer({
     />
   )
 
+  /**
+   * 12 s without an answer (`answerLate`): where the rows would be, the two ways on. `role="status"`, not `alert` — nothing has
+   * failed. ⚠️ TRY AGAIN CANCELS FIRST: a refetch with no data of its own only joins the request that is already hanging.
+   */
+  const askAgain = async () => {
+    setAskedAgain((n) => n + 1)
+    await queryClient.cancelQueries({ queryKey: listingsQueryKey, exact: true })
+    void refetchListings()
+  }
+  const lateTitle = tr('This is taking longer than usual.', 'Tải lâu hơn bình thường.')
+  const renderLateState = () => (
+    <EmptyState
+      icon={Clock}
+      title={<span role="status">{lateTitle}</span>}
+      action={
+        <div className="flex flex-wrap justify-center gap-2">
+          <Button variant="cta" onClick={() => { void askAgain() }}>{tr('Try again', 'Thử lại')}</Button>
+          <Button variant="outline" onClick={() => { commitView(); clearAllFilters() }}>{tr('All listings', 'Tất cả tin đăng')}</Button>
+        </div>
+      }
+    />
+  )
+  /**
+   * The same two ways on for a page whose JavaScript never took over, as plain links: the server writes them, globals.css hides
+   * them, and the pre-paint script's 15 s net shows them in the masked grid's place (`data-explorer-directed="late"`,
+   * explorer-url.ts). `href=""` is this address again, filters and all. Gone once the explorer has read the URL.
+   */
+  const lateNet = !sellerId && coldLoad && !urlApplied && (
+    <div data-late-net>
+      <EmptyState
+        icon={Clock}
+        title={lateTitle}
+        action={
+          <div className="flex flex-wrap justify-center gap-2">
+            <Button asChild variant="cta"><a href="">{tr('Try again', 'Thử lại')}</a></Button>
+            <Button asChild variant="outline"><a href={tileHref(null)}>{tr('All listings', 'Tất cả tin đăng')}</a></Button>
+          </div>
+        }
+      />
+    </div>
+  )
+
   // A load-more page that failed (see `pageWithoutAnswer`): said where its rows would have been, with the one
   // way on — asking for THAT page again. `role="alert"` on the text, as the page-1 error state above does, so
   // the reader who scrolled into it is told; the button is not in it. tap-44: the sm button draws 32px.
@@ -4810,6 +4749,9 @@ export function ListingsExplorer({
     }
     if (activeBrand !== 'all') {
       chips.push({ label: activeModel !== 'all' ? `${prettyBrand(activeBrand)} · ${activeModel}` : prettyBrand(activeBrand), onClear: () => { setActiveBrand('all'); setActiveLine(''); setActiveModel('all') } })
+      if (activeLine && activeModel === 'all') {
+        chips.push({ label: activeLine, onClear: () => setActiveLine('') })
+      }
     } else if (activeModel !== 'all') {
       chips.push({ label: activeModel, onClear: () => setActiveModel('all') })
     }
@@ -6251,7 +6193,9 @@ export function ListingsExplorer({
               for three rows of two.
               ⚠️ Not reached on a cold HOME load: the query is seeded with the ISR listings
               (initialData below), so `isLoading` is false and the real cards paint first. */}
-          {viewMode !== 'video' && isLoading && listings.length === 0 && (
+          {lateNet}
+          {viewMode !== 'video' && answerLate && renderLateState()}
+          {viewMode !== 'video' && isLoading && listings.length === 0 && !answerLate && (
             shownView === 'grid' ? (
               // The goods phone grid's placeholders (`goodsLook`, owner-approved 2026-11-14): its rows 40px apart (build 8) and the
               // goods body, so the answer lands where they stood.
@@ -6269,7 +6213,7 @@ export function ListingsExplorer({
             )
           )}
 
-          {viewMode !== 'video' && !isLoading && (shownListings.length === 0 || failedWithoutAnswer) && (
+          {viewMode !== 'video' && !isLoading && !answerLate && (shownListings.length === 0 || failedWithoutAnswer) && (
             queryError ? renderErrorState(showDiscovery ? 'gap-3 py-16' : undefined) : renderEmptyState()
           )}
 
@@ -6314,7 +6258,7 @@ export function ListingsExplorer({
                 ⚠️ And do not write the closing marker of a block comment inside one, even as prose:
                 it ends the comment there and the remainder becomes JSX text with stray braces.
                 That is what broke it a second time, one line below this. */}
-          {viewMode !== 'video' && shownListings.length > 0 && !failedWithoutAnswer && (
+          {viewMode !== 'video' && shownListings.length > 0 && !failedWithoutAnswer && !answerLate && (
             /* ⚠️ `inert` AND `pointer-events-none` TOGETHER — not one or the other. The class alone
                only blocks the mouse: a keyboard reader can still Tab onto a stale card and press
                Enter, and a screen reader can still activate it, which is the wrong listing opening
@@ -6338,12 +6282,12 @@ export function ListingsExplorer({
               // ⚠️ AND WHILE A COLD DEEP LINK'S SEED IS MASKED (E-SSR): those placeholders are twelve
               // unrelated listings underneath — a tap on one would open a card the reader never saw.
               // Not dimmed on top of the mask, though: the placeholders are already the loading state.
-              inert={staleFromOtherCategory || seedMasked || undefined}
-              aria-busy={staleFromOtherCategory || seedMasked || undefined}
+              inert={staleFilters || seedMasked || undefined}
+              aria-busy={staleFilters || seedMasked || undefined}
               className={cn(
                 'transition-opacity duration-200',
-                (((queryShowingStaleSet && page === 1) && !seedMasked) || staleFromOtherCategory) && 'opacity-70',
-                (staleFromOtherCategory || seedMasked) && 'pointer-events-none',
+                (((queryShowingStaleSet && page === 1) && !seedMasked) || staleFilters) && 'opacity-70',
+                (staleFilters || seedMasked) && 'pointer-events-none',
               )}
             >
               {/* ⚠️ NO `key` AND NO ENTRANCE. The key was
@@ -6974,7 +6918,7 @@ export function ListingsExplorer({
             deferred copy, so for a render it still held the twelve previous cards while this rail —
             not deferred — mounted under them, then rose ~1,500px when the grid caught up (measured:
             CLS 0.26 on a cold /?q=kindel at 390). Gated on the grid, both land in one commit. */}
-        {!showDiscovery && !sellerId && viewMode === 'grid' && !isLoading && !queryError && !failedWithoutAnswer
+        {!showDiscovery && !sellerId && viewMode === 'grid' && !isLoading && !queryError && !failedWithoutAnswer && !answerLate
           && shownListings.length > 0 && gridListings === shownListings && totalCount > 0 && totalCount < 8 && !hasMore
           && recoveryRail.kind !== 'unknown' && (
           // ⛔ Under the goods search on a phone (`goodsLook`, owner-approved 2026-11-14, cook r06 goods): 24px under the last result

@@ -55,6 +55,7 @@ export function publishBlockedApiMessage(code: PublishBlockCode, detail?: string
     case 'price_placeholder':
     case 'not_a_listing':
     case 'listing_check_limit':
+    case 'home_rental_category':
       return LISTING_GUARD_REFUSAL[code].en
     default: {
       const unhandled: never = code

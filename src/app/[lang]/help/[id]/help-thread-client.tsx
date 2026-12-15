@@ -88,7 +88,8 @@ function CommentRow({ comment, nested = false }: { comment: HelpComment; nested?
 function RelatedRow({ item }: { item: RelatedHelp }) {
   const { lang } = useLanguage()
   // 'english': related answers are official ones only (loadRelatedHelp filters `official: true`).
-  const title = useLocalized(item.title, null, item.i18n, 'english')
+  const fallback = useLocalized(item.title, null, item.i18n, 'english')
+  const title = item.i18n?.[lang] || fallback
   return (
     <Row className="py-0">
       <Link
@@ -133,8 +134,11 @@ export function HelpThreadClient({
   const { tr, lang } = useLanguage()
   const { user, openSignIn } = useAuth()
   const router = useRouter()
-  const title = useLocalized(post.title, null, i18n?.title, post.official ? 'english' : 'title')
-  const body = useLocalized(post.body, null, i18n?.body, post.official ? 'english' : 'description')
+  const fallbackTitle = useLocalized(post.title, null, i18n?.title, post.official ? 'english' : 'title')
+  const fallbackBody = useLocalized(post.body, null, i18n?.body, post.official ? 'english' : 'description')
+  // An official answer may have curated translations beyond the listing languages.
+  const title = (post.official && i18n?.title?.[lang]) || fallbackTitle
+  const body = (post.official && i18n?.body?.[lang]) || fallbackBody
   // Printed only after a REAL edit: never-edited, helpModifiedAt is the createdAt the seed writes as
   // its curated-order key, which the page leaves unprinted (JSON-LD and lastmod still carry it, I3c).
   // Whenever a date IS printed it is helpModifiedAt, so it cannot differ from dateModified.

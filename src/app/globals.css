@@ -4827,7 +4827,7 @@ html[data-home-lanes-off] [data-home-lanes] {
    heading are hidden. The explorer removes the attribute once the grid draws the URL's own answer.
    ⚠️ `visibility`, NEVER `display`: every box keeps its size, so lifting the mask moves nothing — this
    is a paint change, not a layout one, and CLS cannot see it. The script's own 15s timeout is the net
-   if the explorer never hydrates.
+   if the explorer never hydrates (`late`, below).
    ⚠️ The photo box's pseudo-elements go too: the partner ring is an `::after` on it, and a gold ring
    around a grey box would still say "a partner's listing is here". */
 html[data-explorer-directed] #listings .feed-grid > [data-feed-card] * {
@@ -4843,6 +4843,22 @@ html[data-explorer-directed] #listings .feed-grid > [data-feed-card] [data-prote
 html[data-explorer-directed] #listings [data-slot="result-line"] p[aria-live],
 html[data-explorer-directed] #listings [data-feed-heading] {
   visibility: hidden;
+}
+/* ⛔ AND IT TAKES NO TAP (A02, 2026-12-15): the photo box above stays `visible` for its placeholder colour, inside the card's
+   click area, so a tap on a grey box during hydration could open a listing nobody saw. */
+html[data-explorer-directed] #listings .feed-grid {
+  pointer-events: none;
+}
+/* ⛔ 15 s AND THE PAGE NEVER TOOK OVER: the links on, never the seed (explorer-url.ts's net sets `late`; the links are the
+   server's own, listings-explorer.tsx `lateNet`). Lifting the mask instead showed twelve unrelated listings as the answer. */
+[data-late-net] {
+  display: none;
+}
+html[data-explorer-directed="late"] [data-late-net] {
+  display: block;
+}
+html[data-explorer-directed="late"] #listings .feed-grid {
+  display: none;
 }
 
 /* ⛔ A PHONE PAINTS A DIRECTED LINK ALREADY FOLDED (all21 phone hunt #1; owner, 2026-11-09: "resolve with recommended").

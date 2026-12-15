@@ -1,6 +1,7 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
+import { useContext, useSyncExternalStore } from 'react'
+import { PhoneHint } from './phone-hint'
 
 /**
  * Is the viewport a PHONE — below Tailwind's `sm` (640px)? The explorer's filter panels ask this to
@@ -14,6 +15,7 @@ import { useSyncExternalStore } from 'react'
  * renders on the server is the desktop one and cannot mismatch. The panels that read this mount
  * after hydration anyway (the facet bar is `ssr: false`), and the real value arrives with the first
  * client commit — the same contract as `useMdUp` in ladder-compact-row.tsx.
+ * (A page rendered per request may say which it is: phone-hint.ts.)
  * ⚠️ `addListener` fallback: Safari ≤13 has no `addEventListener` on MediaQueryList (ui/tooltip.tsx
  * records the white screen that throw would cause).
  */
@@ -30,8 +32,8 @@ function subscribe(onChange: () => void) {
   return () => mql.removeListener(onChange)
 }
 const getSnapshot = () => (typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia(PHONE).matches : false)
-const getServerSnapshot = () => false
 
 export function useIsPhone(): boolean {
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+  const hint = useContext(PhoneHint)
+  return useSyncExternalStore(subscribe, getSnapshot, () => hint)
 }

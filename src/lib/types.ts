@@ -1,5 +1,6 @@
 import type { MapGlyph } from './listing-map-glyph'
 import { isLanguage, localeForLanguage } from './languages'
+import { portableAgo } from './i18n/portable-words'
 // Client-safe shared types for the marketplace frontend.
 // Mirrors the shapes returned by the API routes (see src/lib/serialize.ts).
 
@@ -301,16 +302,14 @@ export function timeAgo(iso: string, lang: string = 'vi', now: number = Date.now
   }
   const en = () => m < 1 ? 'just now' : m < 60 ? `${m}m ago` : h < 24 ? `${h}h ago` : d < 30 ? `${d}d ago` : mo < 12 ? `${mo}mo ago` : `${y}y ago`
   if (lang === 'en') return en()
+  // The languages whose words Chrome or Safari lacks or spells differently: written out, so the server and the browser agree.
+  const [n, unit] = m < 1 ? [0, 'second'] as const : m < 60 ? [m, 'minute'] as const : h < 24 ? [h, 'hour'] as const : d < 30 ? [d, 'day'] as const : mo < 12 ? [mo, 'month'] as const : [y, 'year'] as const
+  const written = portableAgo(lang, n, unit)
+  if (written) return written
   // Every OTHER supported language → properly localized via Intl.RelativeTimeFormat
   // ("12 дн. назад", "12日前", …) so relative time is never stuck in English.
   try {
-    const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto', style: 'short' })
-    if (m < 1) return rtf.format(0, 'second')
-    if (m < 60) return rtf.format(-m, 'minute')
-    if (h < 24) return rtf.format(-h, 'hour')
-    if (d < 30) return rtf.format(-d, 'day')
-    if (mo < 12) return rtf.format(-mo, 'month')
-    return rtf.format(-y, 'year')
+    return new Intl.RelativeTimeFormat(lang, { numeric: 'auto', style: 'short' }).format(n === 0 ? 0 : -n, unit)
   } catch { return en() }
 }
 

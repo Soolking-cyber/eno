@@ -7,13 +7,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
  * sentence prints as on any grid: a sighted reader must still see a total next to 24 cards and "Show more".
  * The page's data and its chrome are stand-ins: only the line and the prop handed to the grid are under test.
  */
-const h = vi.hoisted(() => ({ page: null as unknown, linked: [] as { slug: string; name: string }[] | Error }))
+const h = vi.hoisted(() => ({ page: null as unknown, linked: [] as { slug: string; name: string }[] | Error, near: [] as { slug: string; name: string }[] }))
 
 vi.mock('@/lib/model-pages', async (importOriginal) => ({
   // The real path builders: the twin link's and the hub's addresses are the ones the routes serve.
   modelPagePath: (await importOriginal<typeof import('@/lib/model-pages')>()).modelPagePath,
   modelHubPath: (await importOriginal<typeof import('@/lib/model-pages')>()).modelHubPath,
   linkedModelPages: async () => { if (h.linked instanceof Error) throw h.linked; return h.linked },
+  modelPagesWhere: async () => h.near,
   MODEL_PAGE_SIZE: 24,
   loadModelPage: async () => h.page,
   modelPageMetadata: () => ({}),
@@ -46,12 +47,12 @@ const html = async (band: unknown) => {
   return renderToStaticMarkup(await ModelPricePage({ slug: 'apple-iphone-13', lang: 'en' }))
 }
 
-beforeEach(() => { h.page = null; h.linked = [] })
+beforeEach(() => { h.page = null; h.linked = []; h.near = [] })
 
 describe('ModelPricePage — the count sentence', () => {
   it('with the claim, the line prints the count and the grid only announces its own', async () => {
     const out = await html(BAND)
-    expect(out).toContain('· 30 listings')
+    expect(out).toContain('the middle half of 30 listings')
     expect(out).toContain('data-quiet="always"')
   })
 
@@ -61,6 +62,31 @@ describe('ModelPricePage — the count sentence', () => {
       expect(out).not.toContain('Typical ask')
       expect(out).toContain('data-quiet="undefined"')
     }
+  })
+})
+
+describe('ModelPricePage — the price line (A12) and the brand\'s other price pages (A08), 2026-12-15', () => {
+  it('names both ranges, from the rows the AggregateOffer counts, and says what they are', async () => {
+    const out = await html(BAND)
+    expect(out).toContain('Typical asking price 9M–11M đ, the middle half of 30 listings. All of them ask 8M–13M đ, before any negotiation.')
+    // Said once: the note under the grid no longer repeats the figures.
+    expect(out.match(/9M–11M/g)).toHaveLength(1)
+  })
+  it('with too few prices: no range anywhere, and the note says so', async () => {
+    const out = await html({ ...BAND, claim: false })
+    expect(out).not.toMatch(/\dM–\d/)
+    expect(out).toContain('There are too few comparable prices yet for a typical range')
+  })
+  it('with nothing listed: no price line, no price note', async () => {
+    h.page = { entry: ENTRY, params: {}, total: 0, band: null, indexable: false, listings: [] }
+    const out = renderToStaticMarkup(await ModelPricePage({ slug: 'apple-iphone-13', lang: 'en' }))
+    expect(out).not.toContain('asking price')
+    expect(out).not.toContain('too few comparable prices')
+  })
+  it('links the near models, and nothing when there are none', async () => {
+    expect(await html(BAND)).not.toContain('/price/apple-iphone-14')
+    h.near = [{ slug: 'apple-iphone-14', name: 'Apple iPhone 14' }]
+    expect(await html(BAND)).toContain('href="/price/apple-iphone-14"')
   })
 })
 

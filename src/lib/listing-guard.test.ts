@@ -189,9 +189,23 @@ describe('bulk — one storefront, many rows', () => {
   })
 })
 
+describe('a home for rent under goods (2026-12-15)', () => {
+  const villa = { category: 'furniture-appliances', listingType: 'sell', title: 'FOR RENT: MINI VILLA HOUSE, DISTRICT 7', price: 14_000_000 }
+  it('is refused with its own code, before any model call, one post or many', async () => {
+    expect(await refusal(g.assertListingGuard(post(villa)))).toBe('home_rental_category')
+    expect(await g.listingGuardProblems('s1', [post(villa)])).toEqual(['home_rental_category'])
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+  it('an edit of a row that was already one goes through, its price floor kept', () => {
+    expect(g.freeProblem({ ...villa, homeFiledBefore: true })).toBeNull()
+    expect(g.freeProblem({ ...villa, price: 1, homeFiledBefore: true })).toBe('price_required')
+  })
+  it('is not refused in Rentals', () => { expect(g.freeProblem({ ...villa, category: 'rentals', listingType: 'rent' })).toBeNull() })
+})
+
 describe('the refusal sentences', () => {
   it('every code has both languages, and says what to fix', () => {
-    for (const code of ['price_required', 'price_placeholder', 'not_a_listing', 'listing_check_limit'] as const) {
+    for (const code of ['price_required', 'price_placeholder', 'not_a_listing', 'listing_check_limit', 'home_rental_category'] as const) {
       expect(g.isListingGuardCode(code)).toBe(true)
       expect(g.LISTING_GUARD_REFUSAL[code].en.length).toBeGreaterThan(20)
       expect(g.LISTING_GUARD_REFUSAL[code].vi.length).toBeGreaterThan(20)

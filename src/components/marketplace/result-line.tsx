@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { PhoneHint } from '@/hooks/phone-hint'
 import { Bookmark } from '@/components/ui/icons'
 
 import { RemovableBadge } from '@/components/ui/badge'
@@ -240,6 +241,12 @@ export function removeFilterLabel(label: string, tr: TrFn): string {
 
 /** The count + path half's own scroller classes — the half IS the scroller unless something is pinned beside it. */
 const COUNT_SCROLLER = 'flex-nowrap overflow-x-auto overscroll-x-contain scrollbar-none whitespace-nowrap'
+/**
+ * ⛔ A SCROLLER ONLY WITH SOMETHING IN IT TO TAB TO (P09, 2026-12-15; WCAG 2.1.1, axe scrollable-region-focusable on every phone search):
+ * the count alone — 1px wide on a phone, where it is read and not shown — was a scroll box no keyboard could reach. Alone, it is cut
+ * with an ellipsis; the words it may lose are the search term, which the search box shows.
+ */
+const COUNT_ALONE = 'flex-nowrap overflow-hidden whitespace-nowrap [&>p]:truncate'
 
 /**
  * The count + path half. Without `trailing` it is ONE box that is both the flex item and the scroller —
@@ -247,11 +254,12 @@ const COUNT_SCROLLER = 'flex-nowrap overflow-x-auto overscroll-x-contain scrollb
  * control sits after it, outside the scroll, at its own width (the chips half below does the same for
  * "Clear all" — see its note).
  */
-function CountHalf({ trailing, className, children }: { trailing?: React.ReactNode; className: string; children: React.ReactNode }) {
-  if (trailing == null) return <div className={cn(className, COUNT_SCROLLER)}>{children}</div>
+function CountHalf({ trailing, scrolls, className, children }: { trailing?: React.ReactNode; scrolls: boolean; className: string; children: React.ReactNode }) {
+  const run = scrolls ? COUNT_SCROLLER : COUNT_ALONE
+  if (trailing == null) return <div className={cn(className, run)}>{children}</div>
   return (
     <div className={className}>
-      <div className={cn('flex min-w-0 flex-1 items-center gap-x-2 sm:gap-x-3', COUNT_SCROLLER)}>{children}</div>
+      <div className={cn('flex min-w-0 flex-1 items-center gap-x-2 sm:gap-x-3', run)}>{children}</div>
       {trailing}
     </div>
   )
@@ -472,6 +480,7 @@ export function ResultLine({
     <div data-slot="result-line" className={cn('flex items-center gap-x-2 sm:gap-x-3', className)}>
       <CountHalf
         trailing={countTrailing}
+        scrolls={ladder.some((c, i) => i < ladder.length - 1 && !!c.onSelect)}
         className={cn(
           'flex min-w-0 flex-1 basis-1/2 items-center gap-x-2 sm:gap-x-3',
           // The chips moved to the phone's filter row (PhoneFilterChips): the count shares ITS line with the view pill.
@@ -695,7 +704,8 @@ function subscribeSmUp(onChange: () => void) {
 }
 const getSmUp = () => (typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia(SM_UP).matches : true)
 export function useSmUp(): boolean {
-  return React.useSyncExternalStore(subscribeSmUp, getSmUp, () => true)
+  const phoneHint = React.useContext(PhoneHint)
+  return React.useSyncExternalStore(subscribeSmUp, getSmUp, () => !phoneHint)
 }
 
 /**

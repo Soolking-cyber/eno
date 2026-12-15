@@ -79,6 +79,19 @@ describe('where each chip row gets its floor (source contract)', () => {
     )
   })
 
+  it('offers one or two qualifying places below the grid only when the area row is absent', async () => {
+    h.groups = [g('Quận 1', 15), g('Quận 3', 12), g('Cần Giờ', 1)]
+    const places = await loadDistrictChips('cat-services')
+    expect(places.map((d) => d.slug)).toEqual(['d1', 'd3'])
+    const src = read('(index)/page.tsx')
+    const direct = src.slice(src.indexOf('page === 1 && districts.length === 0'), src.indexOf('<CategoryGuides guides={guides}'))
+    expect(direct).toContain('chips.length > 0 && chips.length <= 2')
+    expect(direct).toContain('chips.map((d)')
+    expect(direct).toContain('localizedHref(`/c/${cat.slug}/${d.slug}`, lang)')
+    expect(direct).toContain('prefetch={false}')
+    expect(direct).not.toContain('nofollow')
+  })
+
   /**
    * The category page takes its chips from loadDistrictChips and nowhere else, and on rentals always
    * places-only: /c/rentals/<district> counts places, so a chip tallied over vehicle hire (the

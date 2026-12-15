@@ -64,6 +64,7 @@ export function GuidePromoLane({
   topic,
   seeAll: seeAllPlain,
   action,
+  prices,
   className = 'mt-8',
 }: {
   cards: SerializedListingCard[]
@@ -72,6 +73,8 @@ export function GuidePromoLane({
   topic?: PromoTopic
   seeAll: string
   action?: GuidePromo['action']
+  /** The price page to compare on (guide-promo.tsx pricesFor), by language: the pages exist in English and Vietnamese only. */
+  prices?: { name?: string; en: string; vi: string }
   className?: string
 }) {
   const { tr, lang } = useLanguage()
@@ -112,6 +115,13 @@ export function GuidePromoLane({
           </div>
         ))}
       </Shelf>
+      {prices && (lang === 'en' || lang === 'vi') && (
+        <p className="mt-3 text-sm">
+          <Link href={prices[lang]} prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-accent-foreground hover:underline">
+            {prices.name ? tr('{name} prices', 'Giá {name}').replace('{name}', () => prices.name!) : tr('Prices by model', 'Giá theo mẫu')}
+          </Link>
+        </p>
+      )}
       {button}
     </div>
   )

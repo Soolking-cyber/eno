@@ -61,8 +61,8 @@ export async function teacherSitemapScope(): Promise<Prisma.ListingWhereInput> {
  * on that page as it stays in the teacher lists, which stay indexable too — the switch's helper line says so ("its card
  * still shows on eno's other pages"). No teacher profile at all: unchanged.
  * `products` is the storefront's own count of live listings (loadSeller's scoped `_count.listings`, which never counts a
- * teacher row). pages.xml leaves out exactly the storefronts this answers noindex for: such a seller has no submitted
- * listing (submittedListingWhere). One indexed read (sellerId), and only for a shop with nothing else.
+ * teacher row). pages.xml leaves out EVERY teacher-only storefront since 2026-12-15 (A18), this tag or not: the profile is
+ * submitted, and its copy is not asked for. One indexed read (sellerId), and only for a shop with nothing else.
  */
 export async function storefrontTeacherRobots(sellerId: string, products: number): Promise<{ index: false; follow: true } | undefined> {
   if (products > 0) return undefined

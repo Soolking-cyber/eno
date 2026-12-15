@@ -109,8 +109,11 @@ export const RUM_MAX_NAVS = 8
 const ACCOUNT = new Set(['dashboard', 'account', 'saved', 'post', 'onboard', 'checkout', 'signin', 'auth', 'admin', 'disputes', 'reports', 'appeal', 'unsubscribe', 'account-deletion', 'teachers'])
 const CONTENT = new Set(['guide', 'guides', 'huong-dan', 'help', 'legal', 'privacy', 'terms', 'regulations', 'prohibited', 'safety', 'trust', 'about', 'contact', 'developers', 'partners', 'returns', 'schools', 'teach-in-vietnam', 'hcmc-rent-index', 'forum', 'brands'])
 
+/** The folders a public address may open with: /vi, /en and the live languages (lang-pinned.ts LIVE_FOLDERS; ops.test.ts holds them equal). */
+export const LANG_FOLDER = /^(?:en|vi|ru|ko|fr|zh-han[st]|ja|km|ms|th|hi|fil|id|lo|de|pl|ta|es|my|tr|ar|he)$/
+
 /**
- * The page kind from the address the visitor sees (public URLs carry no /en|/vi — src/proxy.ts rewrites inside).
+ * The page kind from the address the visitor sees, its language folder aside (src/proxy.ts rewrites /en inside).
  * `base` is the edition's apex (storefrontBaseHost): `teacher.<base>` is the teacher host, any other subdomain but
  * www a storefront. A non-empty `q` on the home or a category page is a search (/?q=… is the search page).
  * ⚠️ Single-segment pages with a hyphen are the SEO guides (src/app/[lang]/<slug>); everything unmatched is "other".
@@ -123,10 +126,15 @@ export function routeGroupOf(host: string, pathname: string, search: string, tea
     return h === `teacher.${base}` ? 'teacher' : 'store'
   }
   const seg = pathname.split('/').filter(Boolean)
-  let q = ''
-  try { q = (new URLSearchParams(search).get('q') || '').trim() } catch { q = '' }
+  // ⚠️ /vi/c/rentals IS A CATEGORY PAGE (P05, 2026-12-15): a language folder went to "other" or "content" and left the kinds it
+  // belongs to, so the Vietnamese pages were missing from every figure read by page kind. ⛔ Never compare one kind across the
+  // release that added this (rum-report.mjs says so): the totals are the same, the kinds are not.
+  if (LANG_FOLDER.test(seg[0] || '')) seg.shift()
+  let q = '', browse = false
+  try { const p = new URLSearchParams(search); q = (p.get('q') || '').trim(); browse = p.has('category') } catch { q = '' }
   if (q && (seg.length === 0 || seg[0] === 'c')) return 'search'
-  if (seg.length === 0) return 'home'
+  // /?category=… shows one category's results, not the home page.
+  if (seg.length === 0) return browse ? 'category' : 'home'
   const top = seg[0]
   if (top === 'c') return 'category'
   if (top === 'listings') {

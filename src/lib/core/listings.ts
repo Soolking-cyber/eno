@@ -46,6 +46,7 @@ import { browseRankScore, recomputeRankScoreForListing } from '@/lib/ranking'
 import { identityGateEnforced } from '@/lib/compliance/account-state'
 import { assertSellerMayPublish, sellerPublishDecision, type SellerPublishDecision } from '@/lib/compliance/seller-publish-gate'
 import { assertListingGuard } from '@/lib/listing-guard'
+import { homeFiledAsGoods } from '@/lib/home-rental-title'
 import { assertPublishable, assertCleanTexts, assertCleanContactName, assertEnoughAngles, isOnePhotoImport, PublishBlockedError, type IdentityBlockCode, type JobTextBlockCode, type PublishBlockCode } from '@/lib/publish-guard'
 import { isHiringPost, jobTextDetail, jobTextProblem, type JobTextField } from '@/lib/job-listing'
 import { applyByDetail, applyByOf, applyByProblem, storedApplyBy } from '@/lib/apply-by'
@@ -1487,6 +1488,8 @@ export async function updateListingCore(
         description: description ?? current.description,
         price: 'price' in data ? Number(data.price) : current.price,
         district: 'district' in data ? (data.district as string | null) : current.district,
+        // A row that was already filed wrong can still be corrected, repriced or marked: its category cannot change here.
+        homeFiledBefore: homeFiledAsGoods({ categorySlug: current.category.slug, listingType: current.listingType, title: current.title }),
       })
     } catch (e) {
       if (e instanceof PublishBlockedError) return { ok: false, code: 400, error: e.code }

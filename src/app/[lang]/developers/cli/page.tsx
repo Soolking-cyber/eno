@@ -78,7 +78,7 @@ npx eno-vn status`}</Code></div>
 
         <p className="mt-10 border-t border-border pt-6 text-sm text-body">
           For AI agents, the <Link href={DOC_PATHS.mcp} className="font-semibold text-accent-foreground hover:underline">MCP server</Link> exposes the same
-          operations as tools. Questions? <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold text-accent-foreground hover:underline">{SUPPORT_EMAIL}</a>.
+          operations as tools. What changes and when: <Link href={DOC_PATHS.versioning} className="font-semibold text-accent-foreground hover:underline">versioning</Link>. Questions? <a href={`mailto:${SUPPORT_EMAIL}`} className="font-semibold text-accent-foreground hover:underline">{SUPPORT_EMAIL}</a>.
         </p>
       </main>
       <Footer />

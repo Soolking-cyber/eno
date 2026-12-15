@@ -32,6 +32,10 @@ describe('/brands — Prices by model', () => {
     expect(links('vi', true).map(([h]) => h)).toEqual(['/gia/apple-iphone-17-pro', '/gia/samsung-galaxy-s26-ultra'])
   })
 
+  it('a long name wraps, never cut: two models must not read the same on a phone', () => {
+    expect(renderToStaticMarkup(<ModelPriceLinks pages={PAGES} lang="en" />)).not.toContain('truncate')
+  })
+
   it('nothing without a page', () => {
     expect(renderToStaticMarkup(<ModelPriceLinks pages={[]} lang="en" />)).toBe('')
   })

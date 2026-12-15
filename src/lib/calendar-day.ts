@@ -1,4 +1,5 @@
 import { intlLocale, isMtLanguage } from '@/lib/i18n/langs'
+import { portableDate } from '@/lib/i18n/portable-words'
 /**
  * A CALENDAR DAY, WRITTEN THE WAY A READER IN THAT LANGUAGE WRITES IT — '8 Oct 2026' / '8/10/2026'.
  *
@@ -54,6 +55,8 @@ export function formatCalendarDay(v: string, lang: string, o: { year?: boolean }
   // date — never re-dated by Intl, never dressed up as a real English date for a French reader.
   if (mt && t == null) return v
   if (t != null) {
+    const written = portableDate(lang, withYear ? p : { m: p.m, d: p.d }, 'short')
+    if (written) return written
     try {
       return new Intl.DateTimeFormat(intlLocale(lang), withYear
         ? { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }
@@ -75,6 +78,8 @@ export function formatYearMonth(v: string, lang: string): string {
   if (!m) return v
   const y = Number(m[1]), mo = Number(m[2])
   if (isMtLanguage(lang)) {
+    const written = portableDate(lang, { y, m: mo }, 'short')
+    if (written) return written
     try {
       return new Intl.DateTimeFormat(intlLocale(lang), { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(y, mo - 1, 1))
     } catch { /* fall through to the English form */ }
@@ -95,7 +100,9 @@ export function vnIsoDay(at: Date): string {
 export function longCalendarDate(iso: string, lang: string): string {
   const p = vnCalendarDay(iso)
   const t = p ? realUtcDay(p) : null
-  if (t == null) return iso
+  if (p == null || t == null) return iso
+  const written = portableDate(lang, p, 'long')
+  if (written) return written
   try {
     return new Intl.DateTimeFormat(intlLocale(lang), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(t)
   } catch { return iso }

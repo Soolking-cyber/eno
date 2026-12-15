@@ -17,6 +17,7 @@ function twinRoots(roots: string[]): string[] {
 function twinSource(allowed: string[]): string {
   return `/:p((?:${allowed.join("|")})(?:/[a-z0-9-]+)*)\\.md`
 }
+import { HTML_LIMITED_BOTS } from "./src/lib/html-limited-bots";
 import { INDEXNOW_KEY_REWRITE } from "./src/lib/indexnow-key";
 import { retiredCategoryRedirects } from "./src/lib/retired-categories";
 import { mergedGuideRedirects } from "./src/lib/guides/merged";
@@ -470,6 +471,8 @@ const nextConfig: NextConfig = {
   ...(process.env.VERCEL ? {} : { cacheHandler: join(__dirname, "cache-handler.cjs"), cacheMaxMemorySize: 0 }),
   // Don't advertise the framework (`x-powered-by: Next.js`) on every response.
   poweredByHeader: false,
+  // Crawlers wait for the title and canonical instead of getting them in the body (src/lib/html-limited-bots.ts).
+  htmlLimitedBots: HTML_LIMITED_BOTS,
   // inlineCss DISABLED (perf Phase 1 A/B, 2026-07-19): with RSC payloads the
   // inlined stylesheet was embedded ~3x — homepage HTML measured 876KB decoded /
   // 126KB gzip WITH inlining vs 314KB / 35KB with a normal cacheable <link>.

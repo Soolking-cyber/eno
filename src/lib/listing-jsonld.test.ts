@@ -152,7 +152,7 @@ describe('rentals → RealEstateListing', () => {
     expect(entityOf(ld(rental({ attributes: { bedrooms: 'many' } })))).not.toHaveProperty('numberOfBedrooms')
   })
 
-  it('5. an office and a rental with no subcategory are a Place with no floor size; short stays and vehicle hire publish nothing', () => {
+  it('5. an office and a rental with no subcategory are a Place with no floor size; short stays publish nothing', () => {
     for (const subcategorySlug of ['office-rental', null, '']) {
       const e = entityOf(ld(rental({ subcategorySlug, attributes: { bedrooms: '2' } })))
       expect(e['@type'], String(subcategorySlug)).toBe('Place')
@@ -161,9 +161,37 @@ describe('rentals → RealEstateListing', () => {
     }
     expect(entityOf(ld(rental({ subcategorySlug: 'house-rental' })))['@type']).toBe('House')
     expect(entityOf(ld(rental({ subcategorySlug: 'room-rental' })))['@type']).toBe('Room')
-    for (const subcategorySlug of ['hotel-short-stay', 'homestay-serviced', 'motorbike-rental', 'car-rental', 'bicycle-rental', 'ebike-rental', 'toString']) {
+    for (const subcategorySlug of ['hotel-short-stay', 'homestay-serviced', 'toString']) {
       expect(listingJsonLd(rental({ subcategorySlug, priceUnit: 'VND/day' })), subcategorySlug).toBeNull()
     }
+  })
+
+  describe('vehicle hire (A16, 2026-12-15)', () => {
+    const hire = (over: Partial<ListingLdInput> = {}) => rental({ subcategorySlug: 'car-rental', title: 'Ford EcoSport Titanium 2017 self-drive rental (5 seats)', description: 'Five seats, automatic.', priceUnit: 'VND/day', price: 600_000, attributes: null, areaM2: null, ...over })
+    it.each([['car-rental', 'Car rental'], ['motorbike-rental', 'Motorbike rental'], ['bicycle-rental', 'Bicycle rental'], ['ebike-rental', 'Electric bike rental']])('%s is a Service let at the rate the page prints', (subcategorySlug, serviceType) => {
+      const n = ld(hire({ subcategorySlug }))
+      expect(n).toMatchObject({ '@type': 'Service', serviceType })
+      expect(offersOf(n).businessFunction).toBe(LEASE_OUT)
+      expect(offersOf(n)).not.toHaveProperty('price')
+      expect(offersOf(n)).not.toHaveProperty('availability')
+      expect(refQtyOf(offersOf(n)).unitCode).toBe('DAY')
+      expect(n).not.toHaveProperty('mainEntity')
+    })
+    it('a month is a month; no period, no price or a unit that is no period publishes nothing', () => {
+      expect(refQtyOf(offersOf(ld(hire({ priceUnit: 'VND/month' })))).unitCode).toBe('MON')
+      for (const over of [{ priceUnit: 'VND' }, { priceUnit: null }, { priceUnit: 'VND/kg' }, { priceUnit: 'VND/trip' }, { price: 0 }]) expect(listingJsonLd(hire(over)), JSON.stringify(over)).toBeNull()
+      // The sellers whose bare rent is monthly rent flats, not cars.
+      expect(listingJsonLd(hire({ priceUnit: 'VND', sellerId: 'bds-vn-import-seller-0001' }))).toBeNull()
+    })
+    it('rent-to-own ends in ownership, so no lease rate is published', () => {
+      for (const title of ['Rent-to-own motorbike in Hanoi: Honda Wave, Vision or VinFast electric (6 to 24 months)', 'Thuê mua xe máy Honda Wave, trả góp 12 tháng']) expect(listingJsonLd(hire({ title, priceUnit: 'VND/month' })), title).toBeNull()
+      expect(listingJsonLd(hire({ title: 'Cho thuê xe máy Honda Vision theo tháng' }))).not.toBeNull()
+    })
+    it('the provider is a shop on eno or an official partner, never the site a listing was copied from', () => {
+      expect(ld(hire({ imported: true, sellerOfficialPartner: false }))).not.toHaveProperty('provider')
+      expect(ld(hire({ imported: true, sellerOfficialPartner: true }))).toHaveProperty('provider')
+      expect(ld(hire({ imported: false }))).toHaveProperty('provider')
+    })
   })
 
   it('6. the CI fixture ci-l-4: a `sell` row in rentals with the bare unit "month" is a rental, priced per month', () => {

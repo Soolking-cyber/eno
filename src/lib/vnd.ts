@@ -1,4 +1,5 @@
 import { intlLocale, isMtLanguage } from '@/lib/i18n/langs'
+import { portableCompact } from '@/lib/i18n/portable-words'
 import { priceUnitSuffix } from '@/lib/price-unit'
 // Money formatting. Across the app we show the FULL grouped amount everywhere
 // (cards, detail, input, offers) — but the SEPARATORS follow the viewer's
@@ -168,7 +169,8 @@ export const HUGE_VND = 10_000_000_000
  * ⚠️ vi AND en ARE HAND-BUILT, NOT Intl compact notation: they are the two languages the server renders, and
  * ISR bakes the cards at build time — Node's ICU and the browser's CLDR need not agree on compact-long output
  * (NBSP vs U+202F, plural forms), which would be a hydration mismatch (opus). Plain decimal formatting is
- * stable across both. The MT languages render client-side after mount, so Intl compact is safe for them.
+ * stable across both. The MT languages ARE server-rendered since the folders (2026-12-01): Intl is safe only where the browser has the
+ * same words, so the ones it lacks are written out (i18n/portable-words.ts, 2026-12-15).
  * Exact to the million in every scale: three decimals of a tỷ/billion; six for Intl (Thai counts in หมื่นล้าน
  * = 1e10 and Hindi in खरब = 1e11). Price calls this only for a whole number of millions; an odd figure is
  * rounded first and marked "≈" there.
@@ -178,6 +180,8 @@ const SCALED = { vi: new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 }
 const HUGE_FORMATS = new Map<string, Intl.NumberFormat>()
 export function hugeVnd(n: number, lang: string = 'en'): string {
   if (lang === 'vi' || lang === 'en') return `${SCALED[lang].format(n / 1_000_000_000)} ${lang === 'vi' ? 'tỷ' : 'billion'} đ`
+  const written = portableCompact(lang, n, 'long') // the languages whose words a browser may lack
+  if (written) return `${written} đ`
   const locale = intlLocale(lang, 'en-GB') // the MT languages' own locale (the same helper vndWords uses)
   let f = HUGE_FORMATS.get(locale)
   if (!f) { f = new Intl.NumberFormat(locale, { notation: 'compact', compactDisplay: 'long', maximumFractionDigits: 6 }); HUGE_FORMATS.set(locale, f) }
@@ -244,6 +248,8 @@ export function compactVnd(n: number, lang: string = 'en'): string {
   if (n >= 1_000_000_000) return hugeVnd(n, lang)
   if (lang === 'vi') return `${SCALED.vi.format(n / 1_000_000)} triệu` // no " đ": the owner's exception, above
   if (lang === 'en') return `${SCALED.en.format(n / 1_000_000)}M đ`
+  const written = portableCompact(lang, n, 'short')
+  if (written) return `${written} đ`
   const locale = intlLocale(lang, 'en-GB')
   let f = MILLION_FORMATS.get(locale)
   if (!f) { f = new Intl.NumberFormat(locale, { notation: 'compact', compactDisplay: 'short', maximumFractionDigits: 5 }); MILLION_FORMATS.set(locale, f) }

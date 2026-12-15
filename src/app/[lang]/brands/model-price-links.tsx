@@ -8,9 +8,10 @@ import { modelHubPath, modelPagePath } from '@/lib/model-pages'
  * no counts or prices (those are on the page, and a figure here would go stale with the ISR window). Model names are names:
  * never translated. Renders nothing without a page to list.
  * The heading links the hub of the render's language (/price, /gia — 2026-11-27, for Cốc Cốc: the hubs had no inbound link).
+ * ⛔ A NAME WRAPS, IT IS NEVER CUT: on a 320 px phone "Samsung Galaxy S26" and "… S26 Ultra" both read "Samsung Galaxy S…" (2026-12-15).
  * `hub`: the hub's own render (model-price-page.tsx ModelPriceHub) — the list alone, its h1 is the heading.
  */
-const NAME_LIST = 'mt-4 grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-4 [&_a]:block [&_a]:truncate [&_a]:py-3 [&_a]:text-sm [&_a]:text-body [&_a]:hover:text-accent-foreground [&_a]:hover:underline sm:[&_a]:py-1'
+const NAME_LIST = 'mt-4 grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-4 [&_a]:block [&_a]:py-3 [&_a]:text-sm [&_a]:text-body [&_a]:hover:text-accent-foreground [&_a]:hover:underline sm:[&_a]:py-1'
 
 export function ModelPriceLinks({ pages, lang, hub = false }: { pages: readonly { slug: string; name: string }[]; lang: 'en' | 'vi'; hub?: boolean }) {
   if (!pages.length) return null

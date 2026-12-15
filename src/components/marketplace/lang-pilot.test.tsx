@@ -280,6 +280,13 @@ describe('the apps follow their start page to /vi in the pre-paint script (app-h
     }
   })
 
+  it('a FOLLOWED language is not the reader\'s choice: an English device on a Vietnamese journey stays on / (review, 2026-12-15)', () => {
+    expect(run({ cookie: 'lang=vi; lang-journey=vi', languages: ['en-US'] }).replace).not.toHaveBeenCalled()
+    expect(run({ cookie: 'lang-journey=vi; lang=vi', languages: ['en-US'] }).replace).not.toHaveBeenCalled()
+    expect(run({ cookie: 'lang=vi', languages: ['en-US'] }).replace).toHaveBeenCalledTimes(1)
+    expect(run({ cookie: 'lang=ko; lang-journey=ko', languages: ['vi-VN'] }).replace).toHaveBeenCalledTimes(1)
+  })
+
   it('an edition whose / has no twin (eno.forum) gets an empty snippet, and the snippet stays template-literal safe', () => {
     expect(appHomeTwinJs(null)).toBe('')
     expect(appHomeTwinJs('/vi')).not.toMatch(/\\|`|\$\{/)

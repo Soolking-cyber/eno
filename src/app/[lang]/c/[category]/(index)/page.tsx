@@ -25,6 +25,9 @@ import { leadFirst } from '@/lib/category-lead'
 import { CategoryLedeBlock } from './category-lede-block'
 import { LEDE_PLACEMENT, ledePlacementFor } from './lede-placement'
 import { isGoodsCategory } from '@/lib/goods-surface'
+import { modelPagesWhere } from '@/lib/model-pages'
+import { logError } from '@/lib/log'
+import { ModelPriceLinks } from '@/app/[lang]/brands/model-price-links'
 import { categoryGuidesHub, guidesForCategory } from '@/lib/category-guides'
 import { MIN_CATEGORY_LISTINGS } from '@/lib/index-floor'
 import { UNLINKED_CATEGORIES, isRetiredNavCategory } from '@/lib/retired-categories'
@@ -62,6 +65,9 @@ import { Tr } from '@/context/language-context'
 export const revalidate = 21600 // 6h — client fetches live listings; ISR HTML is first-paint+SEO only
 
 /** `page`: only on the `~p/[page]` route (src/lib/category-pages.ts — the proxy's `?page=N`, N ≥ 2), absent on page 1. */
+/** Price pages linked under a goods category: two rows of the list's widest grid. The heading links the hub, which has them all. */
+const CATEGORY_PRICE_LINKS = 8
+
 type Props = { params: Promise<{ lang: string; category: string; page?: string }> }
 
 /** "By area" chips on the category page — every canonical place at the indexing floor, busiest first. */
@@ -300,7 +306,7 @@ export default async function CategoryPage({ params }: Props) {
   const scopedWhere = await scopedListingWhere(
     homes ? { AND: [base, RENTAL_PLACES, { subcategorySlug: { in: [...HOME_RENTAL_SUBCATS] } }] }
     : rentalsFacts ? { AND: [base, RENTAL_PLACES] } : base, { teachers: true })
-  const [raw, otherCatRows, chips, rentals, jobCities, teachingJobs, teacherRows, headline, cityChips] = await Promise.all([
+  const [raw, otherCatRows, chips, rentals, jobCities, teachingJobs, teacherRows, headline, cityChips, pricePages] = await Promise.all([
     // Card projection: this page only renders <ListingCard> slots — the full row (description,
     // attributes, searchText, whole Seller) tripled the ISR payload. The order is buildFeedOrderBy('newest').
     // `teachers: true` again inside the window, which re-applies the scope: without it /c/teachers was empty.
@@ -335,6 +341,11 @@ export default async function CategoryPage({ params }: Props) {
     cat.slug === 'rentals' ? loadRentalsHeadline(cat.id) : null,
     // /c/rentals only: the city pages (rental-cities.ts), leading the "By area" row and the phone strip.
     loadRentalCityChips(cat.id, cat.slug),
+    // Goods only: the price pages of this category's models (A08, 2026-12-15 — /gia had no link from any category). English and
+    // Vietnamese only, as the pages are; a failed read costs the links, never the category.
+    page === 1 && isGoodsCategory(cat.slug) && !liveFolderOf(lang)
+      ? modelPagesWhere((p) => p.categorySlug === cat.slug, CATEGORY_PRICE_LINKS).catch((e) => { logError(e, { op: 'category.modelPages' }); return [] })
+      : Promise.resolve([]),
   ])
   // Each "Other categories" chip is a way IN, so it wears the entry label — "Find a teacher", not
   // "Teachers" (nav audit N8, category-entry-label.ts). Only the label: slug and href are the category's.
@@ -693,12 +704,29 @@ export default async function CategoryPage({ params }: Props) {
           {/* /c/rentals only: five questions AI assistants were asked and did not answer with eno.vn (owner 2026-11-29, the AI-
               visibility plan; src/lib/rentals-faq.ts), as an accordion and FAQPage JSON-LD, before the guides. */}
           {/* Page 1 only: its FAQPage JSON-LD marks up one instance of the questions, as Google asks of repeated FAQ content. */}
-          {cat.slug === 'rentals' && page === 1 && <RentalsFaq lang={pageLang(lang)} />}
+          {cat.slug === 'rentals' && page === 1 && <RentalsFaq lang={lang} />}
           {/* ⛔ A GOODS CATEGORY'S LEDE CLOSES THE LISTINGS (owner-approved 2026-11-14, cook r06 goods — lede-placement.ts): whole, right
               under the grid, before Guides, in the DOM (the keyboard meets it where the eye does), inline in the first HTML. */}
           {ledePlacementFor(cat.slug) === 'after-grid' && <CategoryLedeBlock slug={cat.slug} placement="after-grid" />}
+          {/* Keep the area row unchanged. One or two qualifying places still deserve a path.
+              loadDistrictChips has merged spellings and checked the indexing floor. */}
+          {page === 1 && districts.length === 0 && chips.length > 0 && chips.length <= 2 && (
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1">
+              {chips.map((d) => (
+                <li key={d.slug}>
+                  <Link href={localizedHref(`/c/${cat.slug}/${d.slug}`, lang)} prefetch={false}
+                    className="inline-flex min-h-11 items-center gap-1 text-sm font-medium underline underline-offset-4">
+                    <Bilingual en={cat.name} vi={cat.nameVi || cat.name} />
+                    <span>·</span>
+                    <PlaceName en={d.label.en} vi={d.label.vi} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
           {/* Goods (`goods`): plain rows on a phone — the title and its arrow, no blurb, no rule over the section. */}
           <CategoryGuides guides={guides} compactOnPhone={goods} phoneGuidesHref={guidesHub} />
+          <ModelPriceLinks pages={pricePages} lang={pageLang(lang)} />
           {/* /c/teachers: a plain, followed link to every live profile the grid above does not show — what Show-more
               loads on a tap, in the HTML for crawlers (teacher-links.tsx). AFTER the guide rail, so a reader who finished
               the grid meets the guides first, not a long block of names. Nothing on any other category. */}

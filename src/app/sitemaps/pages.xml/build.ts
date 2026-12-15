@@ -42,7 +42,7 @@ import { RENT_TOOL_SLUGS } from '@/lib/rent-tools/registry'
 import { liveTools } from '@/lib/tools/content'
 import { storefrontCanonicals } from '@/lib/storefront'
 import { awardYearsForSitemap, schoolsForSitemap } from '@/lib/schools/queries'
-import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
+import { TEACHERS_CATEGORY_SLUG, TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
 import { changeLogParts, changeLogPath } from '@/app/[lang]/regulations/change-log'
 
 /**
@@ -272,9 +272,12 @@ export async function buildPagesSitemap(opts: { rentIndex: RentIndexMode }): Pro
      */
     // edition-lint-allow: `submittedListingWhere()` IS `scopedListingWhere(...)` AND-ed with the
     // affiliate exclusion (src/lib/sitemap.ts) — the edition scope is inside the helper.
+    // ⛔ NOR ONE THAT ONLY REPEATS A TEACHER'S PROFILE (A18, 2026-12-15): 133 of the 134 storefronts no page linked to were a teacher's,
+    // holding the one profile's card — that profile under another URL (teachers/search-index.ts). The profile is submitted; its
+    // shop stays a 200 with its own robots tag, not asked for. A teacher who also sells something keeps the entry.
     db.listing.groupBy({
       by: ['sellerId'],
-      where: await submittedListingWhere(),
+      where: await submittedListingWhere({ listingType: { not: TEACHER_LISTING_TYPE } }),
       _max: { postedAt: true },
     }),
     db.category.findMany({ select: { slug: true, id: true } }),

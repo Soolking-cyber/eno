@@ -73,6 +73,7 @@ async function main() {
     await client.end()
   }
   console.log(`page-speed totals · last ${DAYS} day(s) (VN) · ${EDITION ?? 'both editions'} · groups under ${MIN} hidden\n`)
+  console.log('by page kind: /vi and the other language folders, and /?category=…, count as the page they hold only since the release that added LANG_FOLDER (git log -S LANG_FOLDER); before it they were "other", "content" or "home" — do not compare one kind across that day\n')
 
   // family → view → group → bucket → n
   const views = new Map()

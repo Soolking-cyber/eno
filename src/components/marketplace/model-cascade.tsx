@@ -141,6 +141,13 @@ export function hasCascade(brandSlug: string, rows: ModelRow[]): boolean {
  */
 type CascadeHref = (p: { line?: string; model?: string }) => string
 
+// A generation can follow a space (iPhone 17) or a letter (Galaxy S26).
+// Keep a boundary so unrelated words and longer numbers do not inherit the selection.
+function matchesLine(value: string, key: string): boolean {
+  if (value === key || value.startsWith(`${key} `)) return true
+  return value.startsWith(key) && !/\d$/.test(key) && /^\d{1,4}(?:$| )/.test(value.slice(key.length))
+}
+
 function LineChip({ line, lineKeys, activeLine, activeModel, onPick, hrefFor }: {
   line: Line
   /** Every line name in this brand, so a chip can tell a longer sibling has the better claim. */
@@ -164,9 +171,9 @@ function LineChip({ line, lineKeys, activeLine, activeModel, onPick, hrefFor }: 
    * so `?line=iPad Air` made BOTH chips read as selected — the caller passes `lineKeys` so this
    * chip can check that no longer line also matches.
    */
-  const lineSelected = (activeLine === line.key || activeLine.startsWith(`${line.key} `))
+  const lineSelected = matchesLine(activeLine, line.key)
     && !lineKeys.some((k) => k !== line.key && k.length > line.key.length
-      && (activeLine === k || activeLine.startsWith(`${k} `)))
+      && matchesLine(activeLine, k))
   const modelSelected = line.models.some((m) => m.model === activeModel)
   const on = lineSelected || modelSelected
 
@@ -385,7 +392,7 @@ export function ModelCascade({ brandSlug, rows, activeLine, activeModel, onPick,
    * shared link is a worse failure than leaving a narrow filter on screen.
    */
   const orphaned = !!lines && !!activeLine && activeModel === 'all'
-    && !lines.some((l) => activeLine === l.key || activeLine.startsWith(`${l.key} `))
+    && !lines.some((l) => matchesLine(activeLine, l.key))
   useEffect(() => {
     // Reset when healthy, or the guard fires once per value and a selection that goes stale a
     // second time is never cleared.

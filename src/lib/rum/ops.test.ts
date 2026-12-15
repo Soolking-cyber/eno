@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { RUM_EDGES, RUM_MAX_NAVS, bucketOf, memoryTier, routeGroupOf } from './shared'
+import { LIVE_FOLDERS } from '@/lib/lang-pinned'
+import { LANG_FOLDER, RUM_EDGES, RUM_MAX_NAVS, bucketOf, memoryTier, routeGroupOf } from './shared'
 import { RUM_MAX_OPS, rumOps, type RumOp } from './ops'
 
 const keys = (ops: RumOp[] | null) => (ops ?? []).map((o) => `${o.family} ${o.dims} ${o.bucket} ${o.delta > 0 ? '+' : '-'}`)
@@ -56,6 +57,22 @@ describe('routeGroupOf — the kind of page, from the address the visitor sees',
     expect(at('/schools/rmit')).toBe('content')
     expect(at('/moving-to-vietnam')).toBe('content')
     expect(at('/rentals/check')).toBe('other')
+  })
+  it('a language folder is the page it holds (P05, 2026-12-15), in every live language', () => {
+    for (const f of ['vi', 'en', ...LIVE_FOLDERS.map((l) => l.toLowerCase())]) {
+      expect(LANG_FOLDER.test(f), f).toBe(true)
+      expect([at(`/${f}`), at(`/${f}/c/rentals`), at(`/${f}/guides/x`), at(`/${f}?q=studio`), at(`/${f}/listings/abc`)], f).toEqual(['home', 'category', 'content', 'search', 'listing'])
+    }
+    expect(at('/huong-dan/dien-thoai-gia-re-nhat-viet-nam')).toBe('content')
+    // A shop's handle is no language.
+    expect(at('/fpt')).toBe('other')
+    expect(LIVE_FOLDERS.map((l) => l.toLowerCase()).concat('en', 'vi').sort()).toEqual(LANG_FOLDER.source.slice(4, -2).replace('zh-han[st]', 'zh-hans|zh-hant').split('|').sort())
+  })
+  it('/?category=… is a category view; the bare home with another parameter is still the home page', () => {
+    expect(at('/?category=electronics&brand=samsung&line=Galaxy+S26')).toBe('category')
+    expect(at('/vi?category=rentals')).toBe('category')
+    expect(at('/?category=rentals&q=studio')).toBe('search')
+    expect(at('/?utm_source=x')).toBe('home')
   })
   it('hosts: teacher.<base> is a teacher page, any other subdomain but www a storefront — on both editions', () => {
     expect(at('/', { host: 'teacher.eno.vn' })).toBe('teacher')

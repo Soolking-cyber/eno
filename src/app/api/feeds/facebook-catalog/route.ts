@@ -5,7 +5,7 @@ import { NextResponse } from 'next/server'
 import { plainSnippet } from '@/lib/strip-md'
 import { escapeCsv } from '@/lib/feed-csv'
 import {
-  feedCategories, feedListingTypes, FEED_EXCLUDED_PRICE_UNITS, isMockImages, feedExcluded, feedAuthError, feedCacheHeaders,
+  feedCategories, feedListingTypes, FEED_EXCLUDED_PRICE_UNITS, isMockImages, goodsFeedExcluded, feedAuthError, feedCacheHeaders,
   feedStock, gpcFor,
 } from '@/lib/product-feed'
 
@@ -117,7 +117,7 @@ export async function GET(req: Request) {
        * `||` always lands on a string. `baseTitle` — the same expression, declared a few lines
        * further down — has been dereferenced unguarded since long before this filter existed.
        */
-      const refused = feedExcluded(listing.titleVi || listing.title)
+      const refused = goodsFeedExcluded(listing.titleVi || listing.title)
       if (refused) { excluded[refused] = (excluded[refused] ?? 0) + 1; continue }
 
       /**

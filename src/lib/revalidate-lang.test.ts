@@ -28,11 +28,19 @@ describe('revalidatePublicPath — a category or district page\'s later pages', 
     expect(purged.at(-1)).toEqual(['tag', 'c-paged:teachers', { expire: 0 }])
   })
 
+  it('the home page: both variants, and the hourly copy of its rows behind a filtered link (browse-route.ts)', () => {
+    revalidatePublicPath('/')
+    expect(purged).toEqual([['path', '/en', undefined], ['path', '/vi', undefined]]) // the switch off: as ever
+    purged.length = 0; vi.stubEnv('ENO_BROWSE_SSR', '1')
+    revalidatePublicPath('/')
+    vi.unstubAllEnvs()
+    expect(purged).toEqual([['path', '/en', undefined], ['path', '/vi', undefined], ['tag', 'browse-home', { expire: 0 }]])
+  })
+
   it('any other path, and a pattern, purge nothing more', () => {
     revalidatePublicPath('/listings/x')
     revalidatePublicPath('/c/[category]', 'page')
-    revalidatePublicPath('/')
-    expect(purged.map(([, p]) => p)).toEqual(['/en/listings/x', '/vi/listings/x', '/[lang]/c/[category]', '/en', '/vi'])
+    expect(purged.map(([, p]) => p)).toEqual(['/en/listings/x', '/vi/listings/x', '/[lang]/c/[category]'])
     for (const p of ['/c', '/c/x/y/z', '/listings/x', '/c/[category]', '/c/x/[district]']) expect(pagedCategoryOf(p), p).toBeNull()
     expect(pagedCategoryOf('/c/rentals/d2')).toBe('rentals')
   })

@@ -1,6 +1,7 @@
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { LANG_VARIANTS } from './lang-variant'
 import { VI_PILOT, folderOf, hasFolderTwin } from './lang-pinned'
+import { BROWSE_HOME_TAG } from './browse-route'
 import { pagedTag } from './category-pages'
 
 /**
@@ -29,6 +30,8 @@ export function revalidatePublicPath(path: string, type?: 'page' | 'layout'): vo
   // entry `/en/c/teachers/~p/2`, which no path above names, and its page number is not known here. Every later page of a category
   // (and of its districts) carries the category's own tag (pagedTag, category-pages-server.ts tagPagedRender), expired here at
   // once — like a path purge — and no other category's: /c/teachers is purged on every teacher save (teachers/revalidate.ts).
+  // The hourly copy of the home's rows behind a filtered link ((home)/page.tsx): it exists only with that switch on (browse-route.ts).
+  if (path === '/' && process.env.ENO_BROWSE_SSR === '1') revalidateTag(BROWSE_HOME_TAG, { expire: 0 })
   const slug = pagedCategoryOf(path)
   if (slug) revalidateTag(pagedTag(slug), { expire: 0 })
 }

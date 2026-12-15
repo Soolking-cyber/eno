@@ -6,7 +6,8 @@ import { Bilingual } from '@/components/marketplace/bilingual'
 import { SellerListings } from '@/components/marketplace/seller-listings'
 import { Tr } from '@/context/language-context'
 import { SITE_NAME } from '@/lib/edition'
-import { MODEL_PAGE_SIZE, linkedModelPages, loadModelPage, modelHubPath, modelPageMetadata, modelPagePath, modelProductLd, type ModelPageLang } from '@/lib/model-pages'
+import { logError } from '@/lib/log'
+import { MODEL_PAGE_SIZE, linkedModelPages, loadModelPage, modelHubPath, modelPageMetadata, modelPagesWhere, modelPagePath, modelProductLd, type ModelPageLang } from '@/lib/model-pages'
 import { pageShare } from '@/lib/site-identity'
 import { ModelPriceLinks } from '@/app/[lang]/brands/model-price-links'
 import { LANGUAGES } from '@/lib/languages'
@@ -32,6 +33,9 @@ export async function ModelPricePage({ slug, lang }: { slug: string; lang: Model
   const { entry, params, total, listings } = page
   const band = page.band?.claim ? page.band : null
   const ld = modelProductLd(entry, page.band, listings, lang)
+  // Links to other models are a side dish: a failed read leaves them out rather than failing the page (as the category page does).
+  const near = await modelPagesWhere((p) => p.slug !== entry.slug && p.brandSlug === entry.brandSlug && p.categorySlug === entry.categorySlug, 4)
+    .catch((e) => { logError(e, { op: 'modelPrice.near' }); return [] })
   const other: ModelPageLang = lang === 'vi' ? 'en' : 'vi'
   return (
     <div className="flex min-h-page flex-col blob-bg">
@@ -42,7 +46,13 @@ export async function ModelPricePage({ slug, lang }: { slug: string; lang: Model
         </h1>
         {band && (
           <p className="mt-2 text-base text-body tabular-nums">
-            <Bilingual en="Typical asking price {range} · {n} listings" vi="Giá rao phổ biến {range} · {n} tin" values={{ range: compactVndRange(band.p25, band.p75, lang), n: formatInteger(band.n, lang) }} />
+            {/* Both ranges, named for what they are (A12, 2026-12-15): the middle half is no limit, and "asking" is before any negotiation.
+                The same rows the AggregateOffer below counts (askingBand). */}
+            <Bilingual
+              en="Typical asking price {range}, the middle half of {n} listings. All of them ask {full}, before any negotiation."
+              vi="Giá rao phổ biến {range}, nửa giữa của {n} tin. Tất cả các tin rao {full}, chưa thương lượng."
+              values={{ range: compactVndRange(band.p25, band.p75, lang), full: compactVndRange(band.low, band.high, lang), n: formatInteger(band.n, lang) }}
+            />
           </p>
         )}
         <h2 className="sr-only"><Tr text="Listings" /></h2>
@@ -54,6 +64,8 @@ export async function ModelPricePage({ slug, lang }: { slug: string; lang: Model
         {total > 0 && <ModelAbout model={entry.name} slug={entry.slug} total={total} band={band} lang={lang} />}
         {/* …and one after them (owner, 2026-12-03). */}
         {total > 0 && <AdSenseSlot kind="inline" className="mt-10" />}
+        {/* The same brand's other price pages on this shelf, then the hub (A08, 2026-12-15): what a reader comparing models opens next. */}
+        <ModelPriceLinks pages={near} lang={lang} />
         {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />}
         {/* The other-language twin as a LINK (Seobility crawl 3: 25 /gia pages reached only through the sitemap — hreflang is not
             a link). Both addresses are pinned to their language (lang-pinned.ts), so each direction is right, unlike a family's
@@ -125,9 +137,9 @@ export async function ModelPriceHub({ lang }: { lang: ModelPageLang }) {
  * band the line under the H1 already shows — then how to read a price here. Each paragraph is 20+ words in both languages.
  * The sentences are literals so the string harvest and the curated Vietnamese see them.
  */
-function ModelAbout({ model, slug, total, band, lang }: { model: string; slug: string; total: number; band: { p25: number; p75: number; n: number } | null; lang: ModelPageLang }) {
+function ModelAbout({ model, slug, total, band, lang }: { model: string; slug: string; total: number; band: object | null; lang: ModelPageLang }) {
   const colours = modelColours(slug)
-  const values = { model, site: SITE_NAME, n: formatInteger(total, lang), bn: band ? formatInteger(band.n, lang) : '', range: band ? compactVndRange(band.p25, band.p75, lang) : '' }
+  const values = { model, site: SITE_NAME, n: formatInteger(total, lang) }
   return (
     <section aria-labelledby="model-about" className="mt-10 max-w-2xl space-y-2">
       <h2 id="model-about" className="text-base font-semibold text-foreground">
@@ -135,7 +147,7 @@ function ModelAbout({ model, slug, total, band, lang }: { model: string; slug: s
       </h2>
       <p className="text-sm text-body">
         {band
-          ? <Bilingual en="Listings for the {model} on {site} right now: {n}, sorted cheapest first. The typical asking price is {range}, the middle half of {bn} prices; one far below that deserves a closer look." vi="Hiện có {n} tin đăng {model} trên {site}, xếp từ giá thấp nhất. Giá rao phổ biến là {range}, tức nửa giữa của {bn} mức giá; giá thấp hơn hẳn mức đó nên được xem kỹ hơn." values={values} />
+          ? <Bilingual en="Listings for the {model} on {site} right now: {n}, sorted cheapest first. A price far below the typical range deserves a closer look." vi="Hiện có {n} tin đăng {model} trên {site}, xếp từ giá thấp nhất. Giá thấp hơn hẳn khoảng phổ biến nên được xem kỹ hơn." values={values} />
           : <Bilingual en="Listings for the {model} on {site} right now: {n}, sorted cheapest first. There are too few comparable prices yet for a typical range, so judge each listing on its own details." vi="Hiện có {n} tin đăng {model} trên {site}, xếp từ giá thấp nhất. Chưa đủ mức giá để so sánh nên chưa có khoảng giá phổ biến; hãy xem kỹ từng tin." values={values} />}
       </p>
       <p className="text-sm text-body">

@@ -55,8 +55,8 @@ export function minPhotosFor(categorySlug: string | null | undefined): number {
 // publish under NĐ 248/2026 — see docs/compliance-2026.md §1 and src/lib/compliance/account-state.ts.
 export type PublishBlockCode = 'identity_unverified' | 'identity_pending' | 'identity_expired' | 'identity_suspended' | 'identity_sign_in_required' | 'account_restricted' | 'released_charge_listing_cap' | 'photo_required' | 'photos_min' | 'banned_words' | 'contact_in_text' | 'contact_in_name' | 'duplicate_listing' | 'location_required' | 'category_not_postable' | 'teacher_profile_instead' | 'provider_licence_required' | 'provider_licence_invalid' | 'job_residence_wording' | 'job_discrimination' | 'job_candidate_fee' | 'job_adult_venue' | 'photo_not_allowed'
   // The listing guard (src/lib/listing-guard.ts, owner 2026-11-22): a priced intent under 1.000 đ, an advert instead of an offer,
-  // a placeholder price.
-  | 'price_required' | 'not_a_listing' | 'price_placeholder' | 'listing_check_limit'
+  // a placeholder price, a home for rent under goods.
+  | 'price_required' | 'not_a_listing' | 'price_placeholder' | 'listing_check_limit' | 'home_rental_category'
   // A hiring post's "Apply by" day (src/lib/apply-by.ts, owner 2026-12-09): none on the wizard's routes, which require it, or
   // one that is not a real day from tomorrow to 180 days ahead in Vietnam, on any path; `detail` is the window "<min>..<max>".
   | 'apply_by_required' | 'apply_by_invalid'

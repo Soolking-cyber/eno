@@ -30,7 +30,9 @@ describe('the home FAQ', () => {
   it('the home page renders it after the feed, once (the About block folded into it)', async () => {
     const { readFileSync } = await import('node:fs')
     const src = readFileSync(new URL('../app/[lang]/(home)/page.tsx', import.meta.url), 'utf8')
-    expect(src.indexOf('<HomeFaq />')).toBeGreaterThan(src.indexOf('<ListingsExplorer'))
+    // The feed is the `explorer` element, placed once by `: explorer}` (a page rendered for its own filters wraps it).
+    expect(src.split(': explorer}')).toHaveLength(2)
+    expect(src.indexOf('<HomeFaq />')).toBeGreaterThan(src.indexOf(': explorer}'))
     expect(src).not.toContain('<HomeAbout')
   })
 
@@ -39,7 +41,7 @@ describe('the home FAQ', () => {
     const src = readFileSync(new URL('../app/[lang]/(home)/page.tsx', import.meta.url), 'utf8')
     const at = src.indexOf('<HomeFaqJsonLd lang={lang}')
     expect(at).toBeGreaterThan(-1)
-    expect(at).toBeLessThan(src.indexOf('<ListingsExplorer'))
+    expect(at).toBeLessThan(src.indexOf(': explorer}'))
     expect(src.split('<HomeFaqJsonLd').length).toBe(2)
     const faq = readFileSync(new URL('../components/marketplace/home-faq.tsx', import.meta.url), 'utf8')
     // The section draws the questions; only HomeFaqJsonLd writes their JSON-LD, so it is never on the page twice.
