@@ -94,6 +94,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'buying-a-used-iphone-vietnam',
     published: '2026-09-19',
+    // 2026-12-15: a Sources list (Reach: under 3 sources cited), and the facts its sources contradicted corrected.
+    updated: '2026-12-15',
     lang: 'en',
     pair: 'kinh-nghiem-mua-iphone-cu',
     label: 'Buying a used iPhone in Vietnam',
@@ -102,6 +104,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'kinh-nghiem-mua-iphone-cu',
     published: '2026-09-19',
+    // 2026-12-15: a Sources list (Reach: under 3 sources cited), and the facts its sources contradicted corrected.
+    updated: '2026-12-15',
     lang: 'vi',
     pair: 'buying-a-used-iphone-vietnam',
     label: 'Kinh nghiệm mua iPhone cũ',
@@ -111,6 +115,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'phone-instalments-vietnam',
     published: '2026-09-19',
+    // 2026-12-15: a Sources list (Reach: under 3 sources cited); no fact needed correcting.
+    updated: '2026-12-15',
     lang: 'en',
     pair: 'mua-dien-thoai-tra-gop',
     label: 'Phone instalments in Vietnam, and the 0% that is not 0%',
@@ -119,6 +125,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'mua-dien-thoai-tra-gop',
     published: '2026-09-19',
+    // 2026-12-15: a Sources list (Reach: under 3 sources cited); no fact needed correcting.
+    updated: '2026-12-15',
     lang: 'vi',
     pair: 'phone-instalments-vietnam',
     label: 'Mua điện thoại trả góp 0% có thật sự 0%',
@@ -202,7 +210,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
     slug: 'vat-refund-phone-vietnam',
     published: '2026-09-19',
     // 2026-12-11: the 8% rate on phones through 2026 (Decree 174/2025) and Circular 84/2026's electronic refund (owner "2 ok", fact check).
-    updated: '2026-12-11',
+    // 2026-12-15: a Sources list (Reach: under 3 sources cited); no fact needed correcting.
+    updated: '2026-12-15',
     lang: 'en',
     pair: 'hoan-thue-vat-mua-dien-thoai',
     label: 'Claiming the VAT refund on a phone',
@@ -211,7 +220,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'hoan-thue-vat-mua-dien-thoai',
     published: '2026-09-19',
-    updated: '2026-12-11',
+    // 2026-12-15: a Sources list (Reach: under 3 sources cited); no fact needed correcting.
+    updated: '2026-12-15',
     lang: 'vi',
     pair: 'vat-refund-phone-vietnam',
     label: 'Hoàn thuế VAT khi mua điện thoại',
@@ -238,6 +248,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'budget-5g-phones-vietnam',
     published: '2026-09-19',
+    // 2026-12-15: a Sources list (Reach: under 3 sources cited), and the facts its sources contradicted corrected.
+    updated: '2026-12-15',
     lang: 'en',
     pair: 'dien-thoai-5g-gia-re',
     label: 'Cheap 5G phones in Vietnam',
@@ -246,6 +258,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'dien-thoai-5g-gia-re',
     published: '2026-09-19',
+    // 2026-12-15: a Sources list (Reach: under 3 sources cited), and the facts its sources contradicted corrected.
+    updated: '2026-12-15',
     lang: 'vi',
     pair: 'budget-5g-phones-vietnam',
     label: 'Điện thoại 5G giá rẻ',
@@ -289,6 +303,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'best-value-phones-vietnam',
     published: '2026-09-19',
+    // 2026-12-15: a Sources list (Reach: under 3 sources cited), and the facts its sources contradicted corrected.
+    updated: '2026-12-15',
     lang: 'en',
     pair: 'dien-thoai-tam-trung-dang-mua',
     label: 'The best-value phones in Vietnam',
@@ -297,6 +313,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'dien-thoai-tam-trung-dang-mua',
     published: '2026-09-19',
+    // 2026-12-15: a Sources list (Reach: under 3 sources cited), and the facts its sources contradicted corrected.
+    updated: '2026-12-15',
     lang: 'vi',
     pair: 'best-value-phones-vietnam',
     label: 'Điện thoại tầm trung đáng mua',
@@ -306,6 +324,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'samsung-galaxy-buying-guide-vietnam',
     published: '2026-09-19',
+    // 2026-12-15: a Sources list (Reach: under 3 sources cited), and the facts its sources contradicted corrected.
+    updated: '2026-12-15',
     lang: 'en',
     pair: 'mua-samsung-galaxy-dong-nao',
     label: 'Which Samsung Galaxy to buy in Vietnam',
@@ -314,6 +334,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'mua-samsung-galaxy-dong-nao',
     published: '2026-09-19',
+    // 2026-12-15: a Sources list (Reach: under 3 sources cited), and the facts its sources contradicted corrected.
+    updated: '2026-12-15',
     lang: 'vi',
     pair: 'samsung-galaxy-buying-guide-vietnam',
     label: 'Mua Samsung Galaxy dòng nào',
@@ -340,7 +362,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'phones-under-10-million-vietnam',
     published: '2026-09-19',
-    updated: '2026-11-26',
+    // 2026-12-15: a Sources list (Reach: under 3 sources cited); no fact needed correcting.
+    updated: '2026-12-15',
     lang: 'en',
     pair: 'dien-thoai-duoi-10-trieu',
     label: 'The best phones under 10 million đồng',
@@ -349,7 +372,8 @@ export const PHONE_GUIDES: readonly PhoneGuide[] = [
   {
     slug: 'dien-thoai-duoi-10-trieu',
     published: '2026-09-19',
-    updated: '2026-11-26',
+    // 2026-12-15: a Sources list (Reach: under 3 sources cited); no fact needed correcting.
+    updated: '2026-12-15',
     lang: 'vi',
     pair: 'phones-under-10-million-vietnam',
     label: 'Điện thoại dưới 10 triệu',

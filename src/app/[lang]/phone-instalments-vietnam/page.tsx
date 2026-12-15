@@ -4,7 +4,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
-import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
+import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 
 /**
  * PHONE INSTALMENTS — the English half; Vietnamese half at /mua-dien-thoai-tra-gop.
@@ -14,8 +14,19 @@ import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/m
  * a claim that goes stale silently and that a reader may act on. The durable, checkable advice is
  * the one question that makes any two offers comparable — total amount payable — and that is what
  * this page teaches instead.
+ *
+ * 2026-12-15: Sources list added (Reach: under 3 sources cited).
  */
 const SLUG = 'phone-instalments-vietnam'
+
+/** The page's sources: the list a reader sees at the end and the Article's `citation` in JSON-LD, from one place. */
+const SOURCES: NonNullable<ArticleContent['citations']> = [
+  { name: 'Deposit Insurance of Vietnam (div.gov.vn): Quy định về vay tiêu dùng của công ty tài chính (09/02/2017, Thông tư 43/2016/TT-NHNN)', url: 'https://div.gov.vn/quy-dinh-ve-vay-tieu-dung-cua-cong-ty-tai-chinh' },
+  { name: 'Deposit Insurance of Vietnam (div.gov.vn): Vay tiêu dùng nợ xấu bị đưa lên CIC (22/06/2016)', url: 'https://div.gov.vn/vay-tieu-dung-no-xau-bi-dua-len-cic' },
+  { name: 'Báo 24h (arttimes): Sự thật đằng sau cơn sốt trả góp 0% khiến bạn giật mình (25/09/2025)', url: 'https://www.24h.com.vn/kinh-doanh/su-that-dang-sau-con-sot-tra-gop-0-khien-ban-giat-minh-c161a1699149.html' },
+  { name: 'VietNamNet: Mua hàng điện máy trả góp lãi suất 0%: Tính kỹ kẻo hớ (28/03/2019)', url: 'https://vietnamnet.vn/mua-hang-dien-may-tra-gop-lai-suat-0-tinh-ky-keo-ho-i29539.html' },
+  { name: 'Báo Nghệ An (English): The bittersweet experience of buying on installment with 0% interest (29/10/2018)', url: 'https://baonghean.vn/en/do-khoc-do-cuoi-voi-mua-tra-gop-lai-suat-0-10185101.html' },
+]
 
 const CONTENT: ArticleContent = {
   eyebrow: 'Buying guide',
@@ -23,6 +34,7 @@ const CONTENT: ArticleContent = {
   intro:
     'Almost every phone shop in Vietnam advertises trả góp 0% — 0% instalments. Some of it genuinely is; much of it carries fees that put the real cost somewhere quite different. This guide explains the two mechanisms behind the sign, what paperwork each needs, the fees that do the damage, and the single question that makes two offers comparable.',
   canonical: `/${SLUG}`,
+  citations: SOURCES,
   ...guideDates(SLUG),
   image: guideCardPaths(SLUG),
   lang: 'en',
@@ -138,6 +150,15 @@ const CONTENT: ArticleContent = {
             <HereLink href="/iphone-18-pro-max-vietnam">the iPhone 18 Pro Max page</HereLink>.
           </P>
         </>
+      ),
+    },
+    {
+      id: 'sources',
+      title: 'Sources',
+      body: (
+        <Ul>
+          {SOURCES.map((c) => <li key={c.url}><OfficialLink href={c.url}>{c.name}</OfficialLink></li>)}
+        </Ul>
       ),
     },
   ],

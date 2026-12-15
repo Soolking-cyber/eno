@@ -4,7 +4,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
-import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
+import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { titleWithSite } from '@/lib/meta-description'
 
 /**
@@ -24,8 +24,22 @@ import { titleWithSite } from '@/lib/meta-description'
  *
  * ⛔ NO SHOP IS NAMED OR RANKED. The marketplace lists several retailers and earns affiliate
  * revenue from some, so a ranking here would be an ad with an editorial byline.
+ *
+ * 2026-12-15: Sources list added (Reach: under 3 sources cited); mid-range "four OS versions and five years of patches" →
+ * Galaxy A56/A36/A26 six Android upgrades and six years, Redmi Note 14 4G four and six years of security (Notebookcheck);
+ * "every Vietnamese network issues eSIM" → Viettel and VinaPhone (SGGP); 5G "concentrated in the cities" → about 90% of the
+ * population within its first year (VietnamNet).
  */
 const SLUG = 'best-value-phones-vietnam'
+
+// One list for the visible Sources section and the Article's JSON-LD `citation`, so the two cannot drift.
+const SOURCES: { name: string; url: string }[] = [
+  { name: 'Google Pixel Help: Learn when you’ll get software updates on Google Pixel phones', url: 'https://support.google.com/pixelphone/answer/4457705?hl=en' },
+  { name: 'Báo Sài Gòn Giải Phóng: Viettel và VinaPhone chính thức cung cấp eSIM (1 February 2019)', url: 'https://www.sggp.org.vn/viettel-va-vinaphone-chinh-thuc-cung-cap-esim-post507927.html' },
+  { name: 'VietnamNet: Vietnam among world’s fastest 5G rollouts with 90% coverage in one year (3 January 2026)', url: 'https://vietnamnet.vn/en/vietnam-among-world-s-fastest-5g-rollouts-with-90-coverage-in-one-year-2478376.html' },
+  { name: 'Notebookcheck: Samsung confirms 6 years of Android updates for Galaxy A56, A36 and A26 (2025)', url: 'https://www.notebookcheck.net/Samsung-confirms-6-years-of-Android-updates-for-Galaxy-A56-A36-and-A26-smartphones.967053.0.html' },
+  { name: 'Notebookcheck: Xiaomi reveals software support duration for Redmi Note 14 4G series', url: 'https://www.notebookcheck.net/Xiaomi-reveals-software-support-duration-for-Redmi-Note-14-4G-series.962799.0.html' },
+]
 
 const CONTENT: ArticleContent = {
   eyebrow: 'Buying guide',
@@ -33,6 +47,7 @@ const CONTENT: ArticleContent = {
   intro:
     'A mid-range phone in Vietnam is not a compromised flagship — in this market it is the segment the brands fight hardest over, and for most people it is the best-value buy. This guide explains where the mid-range genuinely wins, the three specifications that decide how a phone feels in its third year, and the one situation where last year’s flagship beats both.',
   canonical: `/${SLUG}`,
+  citations: SOURCES,
   ...guideDates(SLUG),
   image: guideCardPaths(SLUG),
   lang: 'en',
@@ -98,8 +113,8 @@ const CONTENT: ArticleContent = {
             </li>
             <li>
               <strong>Two physical SIMs.</strong> Useful if you are keeping a home number alive
-              alongside a Vietnamese one &mdash; although every Vietnamese network now issues eSIM,
-              so this matters less than it used to.
+              alongside a Vietnamese one &mdash; although Vietnamese networks such as Viettel and VinaPhone issue eSIM, so
+              this matters less than it used to.
             </li>
           </Ul>
           <P>
@@ -147,8 +162,10 @@ const CONTENT: ArticleContent = {
             <strong>3. The update window.</strong> This is the specification most buyers never check
             and the one that actually ends the phone&rsquo;s life. The top of the Android market now
             commits to around seven years of OS and security updates on flagships; mid-range
-            commitments are commonly shorter, often in the region of four OS versions and five years
-            of security patches, and they vary by brand and by individual model. Apple does not
+            commitments are commonly shorter, and they vary by brand and by individual model &mdash;
+            Samsung promises six Android upgrades and six years of updates on its 2025 Galaxy A56, A36
+            and A26, Xiaomi four Android upgrades and six years of security patches on the Redmi Note
+            14 4G. Apple does not
             publish a commitment, but iPhones have historically received major iOS updates for
             roughly five to six years. Two rules follow. First, check the window for the exact model,
             not the brand. Second, the clock starts at the model&rsquo;s release date, not your
@@ -212,8 +229,8 @@ const CONTENT: ArticleContent = {
           <Ul>
             <li>
               <strong>Bands and 5G.</strong> A handset bought abroad will make calls and use 4G here
-              in almost every case, but 5G band coverage varies by model, and 5G in Vietnam is
-              concentrated in the cities. If 5G matters to you, check the specific model&rsquo;s band
+              in almost every case, but 5G band coverage varies by model, while Vietnam&rsquo;s 5G
+              networks reached about 90% of the population within their first year. If 5G matters to you, check the specific model&rsquo;s band
               list rather than assuming; the{' '}
               <HereLink href="/budget-5g-phones-vietnam">cheap 5G phones guide</HereLink> covers what
               the entry level actually supports.
@@ -242,6 +259,19 @@ const CONTENT: ArticleContent = {
         </>
       ),
     },
+    {
+      id: 'sources',
+      title: 'Sources',
+      body: (
+        <Ul>
+          {SOURCES.map((c) => (
+            <li key={c.url}>
+              <OfficialLink href={c.url}>{c.name}</OfficialLink>
+            </li>
+          ))}
+        </Ul>
+      ),
+    },
   ],
   faqs: [
     {
@@ -254,7 +284,7 @@ const CONTENT: ArticleContent = {
     },
     {
       q: 'How long do Android phones get software updates?',
-      a: 'It varies by brand and by model. Flagships at the top of the Android market now commit to around seven years of OS and security updates. Mid-range commitments are typically shorter, often in the region of four OS versions and five years of security patches. Check the exact model, and remember the clock starts at the model’s release date, not your purchase date.',
+      a: 'It varies by brand and by model. Flagships at the top of the Android market now commit to around seven years of OS and security updates. Mid-range commitments are typically shorter and vary by model: six Android upgrades and six years of updates on Samsung’s 2025 Galaxy A56, A36 and A26, four Android upgrades and six years of security patches on the Redmi Note 14 4G. Check the exact model, and remember the clock starts at the model’s release date, not your purchase date.',
     },
     {
       q: 'Is it better to buy an older flagship or a new mid-range phone?',
@@ -266,7 +296,7 @@ const CONTENT: ArticleContent = {
     },
     {
       q: 'Do phones bought abroad work in Vietnam?',
-      a: 'Calls and 4G work in almost every case. 5G depends on the model’s band support, and 5G coverage here is concentrated in cities. Every Vietnamese network issues eSIM, so an eSIM-only handset is usable. The real catch is warranty: a phone bought abroad is generally not serviced by a Vietnamese service centre, even for a brand sold here.',
+      a: 'Calls and 4G work in almost every case. 5G depends on the model’s band support; the networks themselves reached about 90% of the population within their first year. Vietnamese networks such as Viettel and VinaPhone issue eSIM, so an eSIM-only handset is usable. The real catch is warranty: a phone bought abroad is generally not serviced by a Vietnamese service centre, even for a brand sold here.',
     },
     {
       q: 'Which phone brand is the best value in Vietnam?',

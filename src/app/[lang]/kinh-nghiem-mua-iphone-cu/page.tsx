@@ -4,7 +4,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
-import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
+import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { titleWithSite } from '@/lib/meta-description'
 
 /**
@@ -14,8 +14,20 @@ import { titleWithSite } from '@/lib/meta-description'
  * explain what a "99%" grade is; this one can assume it and spend the space on what a Vietnamese
  * buyer actually gets caught by — máy dựng, màn hình lô, pin chai được "cấy" số liệu, và cách mặc cả
  * quanh những thứ đó. The overlap is the checklist itself, which is the same phone either way.
+ *
+ * 2026-12-15: Sources list added (Reach: under 3 sources cited); check 3 and its FAQ name Apple's "Không thể xác minh rằng iPhone
+ * này có pin Apple chính hãng" message beside a missing battery-health entry; the "so ngày kích hoạt trên trang bảo hành Apple"
+ * step under Máy dựng is dropped (no Apple page confirms that its coverage check still shows an activation date).
  */
 const SLUG = 'kinh-nghiem-mua-iphone-cu'
+
+// What the page cites: the Sources section below and the Article's JSON-LD `citations`, one list so the two cannot drift.
+const SOURCES: NonNullable<ArticleContent['citations']> = [
+  { name: 'Apple Hỗ trợ: Khóa kích hoạt cho iPhone và iPad', url: 'https://support.apple.com/vi-vn/108794' },
+  { name: 'Apple Hỗ trợ: Tìm số sê-ri, EID hoặc IMEI trên iPhone, iPad hoặc iPod touch', url: 'https://support.apple.com/vi-vn/108037' },
+  { name: 'Apple Hỗ trợ: Pin và hiệu năng của iPhone', url: 'https://support.apple.com/vi-vn/101575' },
+  { name: 'Apple Hỗ trợ: Lịch sử linh kiện và dịch vụ của iPhone', url: 'https://support.apple.com/vi-vn/102658' },
+]
 
 const CONTENT: ArticleContent = {
   eyebrow: 'Cẩm nang mua sắm',
@@ -23,6 +35,7 @@ const CONTENT: ArticleContent = {
   intro:
     'Thị trường iPhone cũ ở Việt Nam rất lớn và phần lớn người bán làm ăn đàng hoàng. Rủi ro tập trung vào vài lỗi cụ thể — máy dính iCloud, màn hình đã thay, pin đã bị can thiệp — và tất cả đều phát hiện được trong khoảng mười phút khi cầm máy trên tay. Đây là quy trình kiểm tra đó, xếp theo mức thiệt hại nếu bỏ qua.',
   canonical: `/${SLUG}`,
+  citations: SOURCES,
   ...guideDates(SLUG),
   image: guideCardPaths(SLUG),
   lang: 'vi',
@@ -62,7 +75,8 @@ const CONTENT: ArticleContent = {
             </li>
             <li>
               <strong>3. Tình trạng pin.</strong> Cài đặt › Pin › Tình trạng pin. Dưới 85% là sắp phải
-              thay, phải trừ vào giá. ⚠️ Không hiện mục tình trạng pin thường là đã thay pin lô.
+              thay, phải trừ vào giá. ⚠️ Không hiện mục tình trạng pin, hoặc hiện thông báo &ldquo;Không
+              thể xác minh rằng iPhone này có pin Apple chính hãng&rdquo;, thường là đã thay pin lô.
             </li>
             <li>
               <strong>4. Face ID.</strong> Đăng ký khuôn mặt ngay tại chỗ. Face ID hỏng là dấu hiệu
@@ -93,10 +107,6 @@ const CONTENT: ArticleContent = {
             giả: IMEI lệch giữa máy và hộp, Face ID không hoạt động, mục lịch sử linh kiện báo màn
             hoặc pin không chính hãng, và tình trạng pin hiển thị bất thường.
           </P>
-          <P>
-            Một cách kiểm tra nhanh nữa: so ngày kích hoạt trên trang bảo hành Apple với đời máy. Máy
-            &ldquo;mới 99%&rdquo; nhưng kích hoạt từ ba năm trước thì câu chuyện không khớp.
-          </P>
         </>
       ),
     },
@@ -123,6 +133,19 @@ const CONTENT: ArticleContent = {
         </>
       ),
     },
+    {
+      id: 'sources',
+      title: 'Nguồn tham khảo',
+      body: (
+        <Ul>
+          {SOURCES.map((s) => (
+            <li key={s.url}>
+              <OfficialLink href={s.url}>{s.name}</OfficialLink>
+            </li>
+          ))}
+        </Ul>
+      ),
+    },
   ],
   faqs: [
     {
@@ -131,7 +154,7 @@ const CONTENT: ArticleContent = {
     },
     {
       q: 'Pin bao nhiêu phần trăm thì nên mua?',
-      a: 'Trên 90% là tốt, 85–90% chấp nhận được, dưới 85% là sắp phải thay pin và cần trừ vào giá. Nếu máy không hiện mục tình trạng pin thì gần như chắc chắn đã thay pin không chính hãng.',
+      a: 'Trên 90% là tốt, 85–90% chấp nhận được, dưới 85% là sắp phải thay pin và cần trừ vào giá. Nếu máy không hiện mục tình trạng pin, hoặc báo không thể xác minh pin Apple chính hãng, thì gần như chắc chắn đã thay pin không chính hãng.',
     },
     {
       q: 'Làm sao biết máy đã thay màn hình?',

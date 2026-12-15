@@ -4,7 +4,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
-import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
+import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 
 /**
  * PHONES UNDER 10 MILLION ĐỒNG — the English half of the pair; the Vietnamese half is
@@ -23,10 +23,22 @@ import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/m
  * /iphone-18-vietnam, which reads live listings. No shop is ranked or named as "best" either — the
  * marketplace lists several retailers and earns affiliate revenue from some, so a ranking here would
  * be an advertisement wearing an editorial byline.
+ *
+ * 2026-12-15: Sources list added (Reach: under 3 sources cited); no fact corrected — the update-policy sources (Pixel, Galaxy A56,
+ * Redmi Note 14 4G, Galaxy S25) bear out "shorter than flagship, and different between brands". The eSIM claim stays uncited: its
+ * only fetched source was the operator's own retail shop, which this page does not cite.
  */
 export const revalidate = 3600
 
 const SLUG = 'phones-under-10-million-vietnam'
+
+// One list for the visible Sources section and the Article's JSON-LD `citation`, so the two cannot drift.
+const SOURCES: { name: string; url: string }[] = [
+  { name: 'Google Pixel Help: Learn when you’ll get software updates on Google Pixel phones', url: 'https://support.google.com/pixelphone/answer/4457705?hl=en' },
+  { name: 'Notebookcheck: Samsung confirms 6 years of Android updates for Galaxy A56, A36 and A26 (2025)', url: 'https://www.notebookcheck.net/Samsung-confirms-6-years-of-Android-updates-for-Galaxy-A56-A36-and-A26-smartphones.967053.0.html' },
+  { name: 'Notebookcheck: Xiaomi reveals software support duration for Redmi Note 14 4G series', url: 'https://www.notebookcheck.net/Xiaomi-reveals-software-support-duration-for-Redmi-Note-14-4G-series.962799.0.html' },
+  { name: 'Android Central: How many software updates will the Samsung Galaxy S25 get?', url: 'https://www.androidcentral.com/phones/how-many-software-updates-will-the-samsung-galaxy-s25-get' },
+]
 
 const CONTENT: ArticleContent = {
   eyebrow: 'Buying guide',
@@ -34,6 +46,7 @@ const CONTENT: ArticleContent = {
   intro:
     'This is the most contested budget in the Vietnamese phone market, and it splits cleanly in two: a brand-new mid-range Android with a warranty and a full battery, or a flagship from two to four years ago that somebody else has already used. They are different phones with different failure modes, and which one is better depends far more on how you use a phone than on any spec sheet.',
   canonical: `/${SLUG}`,
+  citations: SOURCES,
   ...guideDates(SLUG),
   image: guideCardPaths(SLUG),
   lang: 'en',
@@ -259,6 +272,19 @@ const CONTENT: ArticleContent = {
             terms in writing with the IMEI on them, and meet in person for anything bought privately.
           </P>
         </>
+      ),
+    },
+    {
+      id: 'sources',
+      title: 'Sources',
+      body: (
+        <Ul>
+          {SOURCES.map((c) => (
+            <li key={c.url}>
+              <OfficialLink href={c.url}>{c.name}</OfficialLink>
+            </li>
+          ))}
+        </Ul>
       ),
     },
   ],

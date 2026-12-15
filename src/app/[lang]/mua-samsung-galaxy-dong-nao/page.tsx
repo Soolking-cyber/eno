@@ -4,7 +4,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
-import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
+import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 
 /**
  * MUA SAMSUNG GALAXY DÒNG NÀO — the Vietnamese half of the pair.
@@ -24,8 +24,20 @@ import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/m
  * ⛔ KHÔNG XẾP HẠNG CỬA HÀNG NÀO LÀ "UY TÍN NHẤT". Sàn có niêm yết nhiều nhà bán lẻ trong số đó và có
  * doanh thu tiếp thị liên kết từ một vài nơi, nên một bảng xếp hạng ở đây là quảng cáo đội lốt bài
  * viết. Mô tả từng KIỂU cửa hàng giỏi việc gì mới là phiên bản trung thực.
+ *
+ * 2026-12-15: Sources list added (Reach: under 3 sources cited); the S line's update commitment is "thuộc hàng dài nhất" (one of
+ * the longest) among Android phones, no longer "dài nhất" (body and FAQ: another Android family promises as many years).
  */
 const SLUG = 'mua-samsung-galaxy-dong-nao'
+
+// What the page cites: the Sources section below and the Article's JSON-LD `citations`, one list so the two cannot drift.
+const SOURCES: NonNullable<ArticleContent['citations']> = [
+  { name: 'Samsung Việt Nam: Thông tin Bảo hành Sản phẩm Samsung', url: 'https://www.samsung.com/vn/support/warranty/' },
+  { name: 'Samsung Việt Nam: Kiểm tra thời hạn bảo hành điện tử', url: 'https://www.samsung.com/vn/support/warrantycheck/' },
+  { name: 'Samsung Việt Nam: Cách kiểm tra trạng thái pin trên điện thoại Samsung Galaxy của bạn', url: 'https://www.samsung.com/vn/support/mobile-devices/how-to-check-the-battery-status-on-your-samsung-galaxy-phone/' },
+  { name: 'Digital Today (VN): Chỉ 7 mẫu Galaxy được hỗ trợ phần mềm đến năm 2033 (2 tháng 12, 2026)', url: 'https://www.digitaltoday.co.kr/vn/view/133831/only-seven-galaxy-models-get-updates-through-2033-including-s26-and-foldables' },
+  { name: 'Nhà Đầu Tư: Samsung cán mốc sản xuất 2 tỷ điện thoại “Made in Vietnam” (27/08/2025)', url: 'https://nhadautu.vn/samsung-can-moc-san-xuat-2-ty-dien-thoai-made-in-vietnam-chiem-13-kim-ngach-xuat-khau-viet-d98656.html' },
+]
 
 const CONTENT: ArticleContent = {
   eyebrow: 'Cẩm nang mua sắm',
@@ -33,6 +45,7 @@ const CONTENT: ArticleContent = {
   intro:
     'Chữ cái đứng trước con số mới là thứ quyết định chiếc máy, không phải con số. Bài này phân biệt bốn dòng S, A, M và Z, giải thích vì sao giá Samsung tại Việt Nam giảm sâu hơn giá iPhone, trả lời câu hỏi kinh điển “S đời cũ hay A đời mới”, và chỉ cách kiểm tra máy ngay tại quầy.',
   canonical: `/${SLUG}`,
+  citations: SOURCES,
   ...guideDates(SLUG),
   image: guideCardPaths(SLUG),
   lang: 'vi',
@@ -45,8 +58,8 @@ const CONTENT: ArticleContent = {
         <>
           <P>
             <strong>Galaxy S</strong> là dòng cao cấp: chip mạnh nhất trong năm, cụm camera tốt nhất,
-            màn hình sáng nhất và cam kết cập nhật phần mềm dài nhất trong các máy Android bán tại
-            Việt Nam. Bản <strong>Ultra</strong> là bản to nhất, có bút S Pen tích hợp và ống tele
+            màn hình sáng nhất và cam kết cập nhật phần mềm thuộc hàng dài nhất trong các máy Android
+            bán tại Việt Nam. Bản <strong>Ultra</strong> là bản to nhất, có bút S Pen tích hợp và ống tele
             zoom xa nhất. Bản thường và bản <strong>Plus</strong> chủ yếu khác nhau ở kích thước màn
             hình và dung lượng pin, không khác nhiều về sức mạnh.
           </P>
@@ -249,6 +262,19 @@ const CONTENT: ArticleContent = {
         </>
       ),
     },
+    {
+      id: 'sources',
+      title: 'Nguồn tham khảo',
+      body: (
+        <Ul>
+          {SOURCES.map((s) => (
+            <li key={s.url}>
+              <OfficialLink href={s.url}>{s.name}</OfficialLink>
+            </li>
+          ))}
+        </Ul>
+      ),
+    },
   ],
   faqs: [
     {
@@ -257,7 +283,7 @@ const CONTENT: ArticleContent = {
     },
     {
       q: 'Galaxy S và Galaxy A khác nhau thế nào?',
-      a: 'S là dòng cao cấp: chip mạnh nhất trong năm, camera tốt nhất, màn hình sáng nhất và thời gian cập nhật dài nhất. A là dòng tầm trung làm theo mức giá, thời gian hỗ trợ ngắn hơn và camera đơn giản hơn. Trong dòng A thì con số là phân khúc, và khoảng cách A2x lên A5x lớn hơn khoảng cách A5x lên S.',
+      a: 'S là dòng cao cấp: chip mạnh nhất trong năm, camera tốt nhất, màn hình sáng nhất và thời gian cập nhật thuộc hàng dài nhất. A là dòng tầm trung làm theo mức giá, thời gian hỗ trợ ngắn hơn và camera đơn giản hơn. Trong dòng A thì con số là phân khúc, và khoảng cách A2x lên A5x lớn hơn khoảng cách A5x lên S.',
     },
     {
       q: 'Samsung sản xuất tại Việt Nam sao giá không rẻ hơn?',

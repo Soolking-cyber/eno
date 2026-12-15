@@ -4,7 +4,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
-import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
+import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { titleWithSite } from '@/lib/meta-description'
 
 /**
@@ -24,8 +24,20 @@ import { titleWithSite } from '@/lib/meta-description'
  *
  * ⛔ KHÔNG XẾP HẠNG CỬA HÀNG. The marketplace lists several retailers and earns affiliate revenue
  * from some of them.
+ *
+ * 2026-12-15: Sources list added (Reach: under 3 sources cited); mid-range "bốn phiên bản Android và năm năm vá bảo mật" →
+ * Galaxy A56/A36/A26 six Android upgrades and six years, Redmi Note 14 4G four and six years of security (Notebookcheck), in the
+ * update-window paragraph and its FAQ. The sources are English: no Vietnamese official page on update policy was found.
  */
 const SLUG = 'dien-thoai-tam-trung-dang-mua'
+
+// One list for the visible "Nguồn tham khảo" section and the Article's JSON-LD `citation`, so the two cannot drift.
+const SOURCES: { name: string; url: string }[] = [
+  { name: 'Google Pixel Help: Learn when you’ll get software updates on Google Pixel phones', url: 'https://support.google.com/pixelphone/answer/4457705?hl=en' },
+  { name: 'Notebookcheck: Samsung confirms 6 years of Android updates for Galaxy A56, A36 and A26 (2025)', url: 'https://www.notebookcheck.net/Samsung-confirms-6-years-of-Android-updates-for-Galaxy-A56-A36-and-A26-smartphones.967053.0.html' },
+  { name: 'Notebookcheck: Xiaomi reveals software support duration for Redmi Note 14 4G series', url: 'https://www.notebookcheck.net/Xiaomi-reveals-software-support-duration-for-Redmi-Note-14-4G-series.962799.0.html' },
+  { name: 'Android Central: How many software updates will the Samsung Galaxy S25 get?', url: 'https://www.androidcentral.com/phones/how-many-software-updates-will-the-samsung-galaxy-s25-get' },
+]
 
 const CONTENT: ArticleContent = {
   eyebrow: 'Cẩm nang mua sắm',
@@ -33,6 +45,7 @@ const CONTENT: ArticleContent = {
   intro:
     'Máy tầm trung ở Việt Nam không phải là flagship bị cắt bớt — đây là phân khúc các hãng cạnh tranh gắt nhất, và với phần lớn người dùng thì nó là lựa chọn đúng. Bài này nói về chỗ máy tầm trung thật sự hơn flagship, ba thông số xuống cấp nhanh nhất quyết định cảm giác dùng máy ở năm thứ ba, và khi nào flagship đời trước đáng tiền hơn cả hai.',
   canonical: `/${SLUG}`,
+  citations: SOURCES,
   ...guideDates(SLUG),
   image: guideCardPaths(SLUG),
   lang: 'vi',
@@ -91,9 +104,11 @@ const CONTENT: ArticleContent = {
             <strong>3. Thời hạn cập nhật.</strong> Đây là thông số ít người tra nhất và lại là thứ
             thực sự kết thúc vòng đời chiếc máy: hết vá bảo mật thì dần dần ứng dụng ngân hàng và các
             dịch vụ khác cũng ngừng hỗ trợ phiên bản hệ điều hành đó. Nhóm flagship Android hiện cam
-            kết khoảng bảy năm cập nhật hệ điều hành và bảo mật; máy tầm trung thường ngắn hơn, phổ
-            biến quanh mức bốn phiên bản Android và năm năm vá bảo mật, và con số này khác nhau theo
-            từng hãng, từng model chứ không theo tên thương hiệu. iPhone không có cam kết công bố,
+            kết khoảng bảy năm cập nhật hệ điều hành và bảo mật; máy tầm trung thường ngắn hơn, và con
+            số này khác nhau theo từng hãng, từng model chứ không theo tên thương hiệu: Samsung hứa sáu
+            lần nâng cấp Android và sáu năm cập nhật cho Galaxy A56, A36 và A26 (2025), còn Xiaomi hứa
+            bốn lần nâng cấp Android và sáu năm vá bảo mật cho Redmi Note 14 4G. iPhone không có cam
+            kết công bố,
             nhưng trên thực tế thường nhận cập nhật iOS lớn trong khoảng năm đến sáu năm. Hai điều
             cần nhớ: tra theo đúng model, và đồng hồ đếm từ ngày model ra mắt chứ không phải ngày bạn
             mua &mdash; mua một chiếc đã ra mắt hai năm là mất trước hai năm.
@@ -211,6 +226,19 @@ const CONTENT: ArticleContent = {
         </>
       ),
     },
+    {
+      id: 'sources',
+      title: 'Nguồn tham khảo',
+      body: (
+        <Ul>
+          {SOURCES.map((c) => (
+            <li key={c.url}>
+              <OfficialLink href={c.url}>{c.name}</OfficialLink>
+            </li>
+          ))}
+        </Ul>
+      ),
+    },
   ],
   faqs: [
     {
@@ -231,7 +259,7 @@ const CONTENT: ArticleContent = {
     },
     {
       q: 'Máy tầm trung được cập nhật Android mấy năm?',
-      a: 'Tùy hãng và tùy model, phổ biến quanh mức bốn phiên bản Android và năm năm vá bảo mật, trong khi nhóm flagship đầu bảng hiện cam kết khoảng bảy năm. Hãy tra đúng model trước khi mua, và nhớ rằng thời hạn tính từ ngày model ra mắt chứ không phải ngày bạn mua máy.',
+      a: 'Tùy hãng và tùy model: Galaxy A56, A36 và A26 (2025) được hứa sáu lần nâng cấp Android và sáu năm cập nhật, Redmi Note 14 4G bốn lần nâng cấp Android và sáu năm vá bảo mật, trong khi nhóm flagship đầu bảng hiện cam kết khoảng bảy năm. Hãy tra đúng model trước khi mua, và nhớ rằng thời hạn tính từ ngày model ra mắt chứ không phải ngày bạn mua máy.',
     },
     {
       q: 'Máy nào giữ giá nhất khi bán lại?',

@@ -4,7 +4,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
-import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
+import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { titleWithSite } from '@/lib/meta-description'
 
 /**
@@ -26,8 +26,20 @@ import { titleWithSite } from '@/lib/meta-description'
  * ⛔ NO SHOP IS RANKED OR RECOMMENDED BY NAME. The marketplace lists several of these retailers and
  * earns affiliate revenue from some, so a ranking here would be an advertisement with an editorial
  * byline. Naming what each KIND of shop is good at is the honest version.
+ *
+ * 2026-12-15: Sources list added (Reach: under 3 sources cited); the S line's update commitment is "one of the longest" of any
+ * Android family, no longer "the longest" (body and FAQ: another Android family promises as many years).
  */
 const SLUG = 'samsung-galaxy-buying-guide-vietnam'
+
+// What the page cites: the Sources section below and the Article's JSON-LD `citations`, one list so the two cannot drift.
+const SOURCES: NonNullable<ArticleContent['citations']> = [
+  { name: 'Samsung Vietnam: Thông tin Bảo hành Sản phẩm Samsung', url: 'https://www.samsung.com/vn/support/warranty/' },
+  { name: 'Samsung Vietnam: Kiểm tra thời hạn bảo hành điện tử', url: 'https://www.samsung.com/vn/support/warrantycheck/' },
+  { name: 'Samsung Vietnam: Cách kiểm tra trạng thái pin trên điện thoại Samsung Galaxy của bạn', url: 'https://www.samsung.com/vn/support/mobile-devices/how-to-check-the-battery-status-on-your-samsung-galaxy-phone/' },
+  { name: 'Android Central: How many software updates will the Samsung Galaxy S25 get? (updated 13 Sep 2025)', url: 'https://www.androidcentral.com/phones/how-many-software-updates-will-the-samsung-galaxy-s25-get' },
+  { name: 'Vietnam Government News: Samsung produces 2 billionth mobile phone in Viet Nam (27 Aug 2025)', url: 'https://en.baochinhphu.vn/samsung-produces-2-billionth-mobile-phone-in-viet-nam-1112508271304324.htm' },
+]
 
 const CONTENT: ArticleContent = {
   eyebrow: 'Buying guide',
@@ -35,6 +47,7 @@ const CONTENT: ArticleContent = {
   intro:
     'Samsung sells four separate phone lines here and the letter in front of the number tells you more than the number does. This guide explains what S, A, M and Z actually are, why a Galaxy loses value faster in Vietnam than an iPhone does, and which line fits which kind of buyer — including what changes if you are only here for a year.',
   canonical: `/${SLUG}`,
+  citations: SOURCES,
   ...guideDates(SLUG),
   image: guideCardPaths(SLUG),
   lang: 'en',
@@ -52,8 +65,8 @@ const CONTENT: ArticleContent = {
           </P>
           <P>
             <strong>Galaxy S</strong> is the flagship line: the best chip Samsung ships that year,
-            the most capable camera system, the brightest display, and the longest software support
-            commitment of any Android family on sale here. The <strong>Ultra</strong> model in each
+            the most capable camera system, the brightest display, and one of the longest software
+            support commitments of any Android family on sale here. The <strong>Ultra</strong> model in each
             S generation is the large one with the built-in stylus and the longest telephoto reach.
             A plain <strong>S</strong> and an <strong>S Plus</strong> differ mostly in screen and
             battery size rather than in capability.
@@ -260,6 +273,19 @@ const CONTENT: ArticleContent = {
         </>
       ),
     },
+    {
+      id: 'sources',
+      title: 'Sources',
+      body: (
+        <Ul>
+          {SOURCES.map((s) => (
+            <li key={s.url}>
+              <OfficialLink href={s.url}>{s.name}</OfficialLink>
+            </li>
+          ))}
+        </Ul>
+      ),
+    },
   ],
   faqs: [
     {
@@ -268,7 +294,7 @@ const CONTENT: ArticleContent = {
     },
     {
       q: 'What is the difference between Galaxy S and Galaxy A?',
-      a: 'The S line is the flagship: the fastest chip of its year, the most capable cameras, the brightest screen and the longest software-update commitment. The A line is the mid-range, built to a price, with a shorter support window and simpler camera hardware. Within the A line the number is the tier — the gap between an A2 and an A5 is wider than the gap between an A5 and an S.',
+      a: 'The S line is the flagship: the fastest chip of its year, the most capable cameras, the brightest screen and one of the longest software-update commitments. The A line is the mid-range, built to a price, with a shorter support window and simpler camera hardware. Within the A line the number is the tier — the gap between an A2 and an A5 is wider than the gap between an A5 and an S.',
     },
     {
       q: 'Are Samsung phones cheaper in Vietnam because they are made there?',

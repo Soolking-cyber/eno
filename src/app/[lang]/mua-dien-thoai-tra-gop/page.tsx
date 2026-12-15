@@ -4,7 +4,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
-import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
+import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 
 /**
  * MUA ĐIỆN THOẠI TRẢ GÓP — the Vietnamese half.
@@ -17,8 +17,18 @@ import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/m
  * foreigner can get a plan at all; that is not the Vietnamese reader's problem. Theirs is choosing
  * between thẻ tín dụng and công ty tài chính, spotting bảo hiểm khoản vay on the contract, and
  * knowing what a missed payment does to CIC.
+ *
+ * 2026-12-15: Sources list added (Reach: under 3 sources cited).
  */
 const SLUG = 'mua-dien-thoai-tra-gop'
+
+/** The page's sources: the list a reader sees at the end and the Article's `citation` in JSON-LD, from one place. */
+const SOURCES: NonNullable<ArticleContent['citations']> = [
+  { name: 'Bảo hiểm tiền gửi Việt Nam (div.gov.vn): Quy định về vay tiêu dùng của công ty tài chính (09/02/2017, Thông tư 43/2016/TT-NHNN)', url: 'https://div.gov.vn/quy-dinh-ve-vay-tieu-dung-cua-cong-ty-tai-chinh' },
+  { name: 'Bảo hiểm tiền gửi Việt Nam (div.gov.vn): Vay tiêu dùng nợ xấu bị đưa lên CIC (22/06/2016)', url: 'https://div.gov.vn/vay-tieu-dung-no-xau-bi-dua-len-cic' },
+  { name: 'Báo 24h (arttimes): Sự thật đằng sau cơn sốt trả góp 0% khiến bạn giật mình (25/09/2025)', url: 'https://www.24h.com.vn/kinh-doanh/su-that-dang-sau-con-sot-tra-gop-0-khien-ban-giat-minh-c161a1699149.html' },
+  { name: 'VietNamNet: Mua hàng điện máy trả góp lãi suất 0%: Tính kỹ kẻo hớ (28/03/2019)', url: 'https://vietnamnet.vn/mua-hang-dien-may-tra-gop-lai-suat-0-tinh-ky-keo-ho-i29539.html' },
+]
 
 const CONTENT: ArticleContent = {
   eyebrow: 'Cẩm nang mua sắm',
@@ -26,6 +36,7 @@ const CONTENT: ArticleContent = {
   intro:
     'Gần như cửa hàng nào cũng treo biển trả góp 0%. Có nơi đúng là 0%, có nơi chi phí nằm ở phí chuyển đổi, phí hồ sơ và bảo hiểm khoản vay. Bài này phân biệt hai hình thức trả góp, giấy tờ mỗi bên cần, các khoản phí thường bị bỏ qua, và một câu hỏi duy nhất giúp so sánh mọi gói với nhau.',
   canonical: `/${SLUG}`,
+  citations: SOURCES,
   ...guideDates(SLUG),
   image: guideCardPaths(SLUG),
   lang: 'vi',
@@ -122,6 +133,15 @@ const CONTENT: ArticleContent = {
             <HereLink href="/iphone-18-vietnam">trang giá iPhone 18</HereLink>.
           </P>
         </>
+      ),
+    },
+    {
+      id: 'sources',
+      title: 'Nguồn tham khảo',
+      body: (
+        <Ul>
+          {SOURCES.map((c) => <li key={c.url}><OfficialLink href={c.url}>{c.name}</OfficialLink></li>)}
+        </Ul>
       ),
     },
   ],

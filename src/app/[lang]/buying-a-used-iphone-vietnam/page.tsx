@@ -4,7 +4,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
-import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
+import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { IphonePriceList } from '@/components/marketplace/iphone-price-list'
 import { CiteBox } from '@/app/[lang]/hcmc-rent-index/cite-box'
 import { DATA_LICENCE_URL, LICENCE_HTML, LICENCE_TEXT } from '@/lib/data-licence'
@@ -17,8 +17,20 @@ import { IPHONE_PRICES_CSV, IPHONE_PRICES_NAME, loadIphonePrices, type IphonePri
  * below avoids essentially every expensive mistake in this market, and a reader who does none of
  * them is relying on luck whatever the listing said. So the checks are ordered by what they cost you
  * if skipped, not by how easy they are.
+ *
+ * 2026-12-15: Sources list added (Reach: under 3 sources cited); check 2: the IMEI is on the SIM tray up to iPhone 13 and on iPhone 14 and later Apple lists only Settings and the box (Apple 108037)
+ * (Apple: none from iPhone 14 on); check 3 and its FAQ name Apple's "Unable to verify this iPhone has a genuine Apple battery"
+ * message beside a missing reading, so a blank screen is not the only sign of a third-party battery.
  */
 const SLUG = 'buying-a-used-iphone-vietnam'
+
+// What the page cites: the Sources section below and the Article's JSON-LD `citations`, one list so the two cannot drift.
+const SOURCES: NonNullable<ArticleContent['citations']> = [
+  { name: 'Apple Support: Activation Lock for iPhone and iPad', url: 'https://support.apple.com/en-us/108794' },
+  { name: 'Apple Support: Find the serial number or IMEI on your iPhone, iPad, or iPod touch', url: 'https://support.apple.com/en-us/108037' },
+  { name: 'Apple Support: iPhone battery and performance', url: 'https://support.apple.com/en-us/101575' },
+  { name: 'Apple Support: iPhone Parts and Service History', url: 'https://support.apple.com/en-us/102658' },
+]
 
 const CONTENT: ArticleContent = {
   eyebrow: 'Buying guide',
@@ -26,6 +38,7 @@ const CONTENT: ArticleContent = {
   intro:
     'Vietnam has one of the deepest second-hand iPhone markets anywhere, and most of it is honest. The risk is concentrated in a few specific failures — an activation-locked handset, a swapped screen, a tired battery sold as new — and every one of them shows up in a ten-minute check with the phone in your hand. This is that inspection, in the order that matters.',
   canonical: `/${SLUG}`,
+  citations: SOURCES,
   ...guideDates(SLUG),
   image: guideCardPaths(SLUG),
   lang: 'en',
@@ -67,13 +80,14 @@ const CONTENT: ArticleContent = {
             </li>
             <li>
               <strong>2. IMEI matches in three places.</strong> Settings › General › About, the
-              engraving or box, and Apple&rsquo;s coverage-check page. A mismatch means the housing,
-              the logic board or the story has been changed.
+              box, and Apple&rsquo;s coverage-check page. On iPhone 13 and older the SIM tray carries it
+              too; for iPhone 14 and later Apple lists only Settings and the box, with no engraving. A mismatch means the housing, the logic board or the story has been changed.
             </li>
             <li>
               <strong>3. Battery health.</strong> Settings › Battery › Battery Health. Below 85%
               means a replacement is due and should come off the price; a missing battery-health
-              reading altogether usually means a third-party battery is fitted.
+              reading, or Apple&rsquo;s &ldquo;Unable to verify this iPhone has a genuine Apple
+              battery&rdquo; message, usually means a third-party battery is fitted.
             </li>
             <li>
               <strong>4. Face ID.</strong> Enrol a face, there and then. Face ID breaks when a phone
@@ -155,6 +169,19 @@ const CONTENT: ArticleContent = {
         </>
       ),
     },
+    {
+      id: 'sources',
+      title: 'Sources',
+      body: (
+        <Ul>
+          {SOURCES.map((s) => (
+            <li key={s.url}>
+              <OfficialLink href={s.url}>{s.name}</OfficialLink>
+            </li>
+          ))}
+        </Ul>
+      ),
+    },
   ],
   faqs: [
     {
@@ -167,7 +194,7 @@ const CONTENT: ArticleContent = {
     },
     {
       q: 'What battery health is acceptable on a used iPhone?',
-      a: 'Above 90% is good, 85–90% is fair, and below 85% means a replacement is due soon and should be reflected in the price. If the battery health screen shows nothing at all, a third-party battery is usually fitted.',
+      a: 'Above 90% is good, 85–90% is fair, and below 85% means a replacement is due soon and should be reflected in the price. If the battery health screen shows nothing at all, or says it is unable to verify a genuine Apple battery, a third-party battery is usually fitted.',
     },
     {
       q: 'How can I tell if the screen has been replaced?',

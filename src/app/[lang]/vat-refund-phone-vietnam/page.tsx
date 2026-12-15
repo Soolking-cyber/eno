@@ -4,7 +4,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
-import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
+import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { titleWithSite } from '@/lib/meta-description'
 
 /**
@@ -35,8 +35,19 @@ import { titleWithSite } from '@/lib/meta-description'
  * retailers and earns affiliate revenue from some; what the reader needs is which KIND of shop can
  * issue the document, which is also the version that survives a retailer joining or leaving the
  * scheme.
+ *
+ * 2026-12-15: Sources list added (Reach: under 3 sources cited).
  */
 const SLUG = 'vat-refund-phone-vietnam'
+
+/** The page's sources: the list a reader sees at the end and the Article's `citation` in JSON-LD, from one place. */
+const SOURCES: NonNullable<ArticleContent['citations']> = [
+  { name: 'LuatVietnam: Điều kiện hoàn thuế GTGT cho người nước ngoài khi xuất cảnh (Thông tư 84/2026/TT-BTC, Nghị định 181/2025 Phụ lục IV)', url: 'https://luatvietnam.vn/thue-phi-le-phi/dieu-kien-hoan-thue-gtgt-cho-nguoi-nuoc-ngoai-khi-xuat-canh-565-110422-article.html' },
+  { name: 'LuatVietnam (English): Circular No. 84/2026/TT-BTC of the Ministry of Finance on refund of VAT for goods carried out on departure (30 June 2026)', url: 'https://english.luatvietnam.vn/circular-no-84-2026-tt-btc-dated-june-30-2026-of-the-ministry-of-finance-on-refund-of-value-added-tax-for-goods-purchased-in-vietnam-and-carried-alo-439678-doc1.html' },
+  { name: 'LuatVietnam: Điện thoại di động, máy tính bảng... được giảm thuế GTGT từ 01/7/2025', url: 'https://luatvietnam.vn/tin-van-ban-moi/dien-thoai-di-dong-may-tinh-bang-duoc-giam-thue-gtgt-tu-01-7-2025-186-102801-article.html' },
+  { name: 'Vietnam Chamber of Commerce and Industry (VCCI): Hoàn thuế GTGT theo phương thức điện tử cho người mua hàng tại Việt Nam mang khi xuất cảnh (10/07/2026)', url: 'https://vcci.com.vn/tin-tuc/hoan-thue-gtgt-theo-phuong-thuc-dien-tu-cho-nguoi-mua-hang-tai-viet-nam-mang-khi-xuat-canh' },
+  { name: 'Báo Pháp luật Việt Nam: Giảm thuế GTGT từ 10% xuống 8% hết hạn ngày 31/12/2026 (03/12/2026)', url: 'https://baophapluat.vn/giam-thue-gtgt-tu-10-xuong-8-het-han-ngay-31-12-2026-luu-y-6-nhom-loai-tru-va-quy-tac-xuat-hoa-don.html' },
+]
 
 const CONTENT: ArticleContent = {
   eyebrow: 'Buying guide',
@@ -44,6 +55,7 @@ const CONTENT: ArticleContent = {
   intro:
     'Vietnam refunds most of the VAT on goods a foreign passport holder carries out of the country — on a phone, 8% until 31 December 2026, then 10% unless the cut is extended — and claiming it on a phone is about as easy as it gets: high value, a serial number on the invoice, small enough for hand luggage. The scheme works. It is also narrower than people assume, and both of the usual reasons a claim fails happen long before the airport.',
   canonical: `/${SLUG}`,
+  citations: SOURCES,
   ...guideDates(SLUG),
   image: guideCardPaths(SLUG),
   lang: 'en',
@@ -259,6 +271,15 @@ const CONTENT: ArticleContent = {
             those and the claim is a queue, not a gamble.
           </P>
         </>
+      ),
+    },
+    {
+      id: 'sources',
+      title: 'Sources',
+      body: (
+        <Ul>
+          {SOURCES.map((c) => <li key={c.url}><OfficialLink href={c.url}>{c.name}</OfficialLink></li>)}
+        </Ul>
       ),
     },
   ],

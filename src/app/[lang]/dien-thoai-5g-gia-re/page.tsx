@@ -4,14 +4,14 @@ import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
-import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
+import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 
 /**
  * ĐIỆN THOẠI 5G GIÁ RẺ — the Vietnamese half of the pair.
  *
  * ⛔ WRITTEN, NOT TRANSLATED, and the two articles deliberately diverge. The English page
  * (/budget-5g-phones-vietnam) is read by someone holding a handset bought abroad, so it argues about
- * n41/n78 band lists on imported model numbers, what a passport is enough for, and SIM registration.
+ * n41/n77/n78 band lists on imported model numbers, what a passport is enough for, and SIM registration.
  * A Vietnamese reader buys locally, so none of that is a question. What they ask instead: has 5G
  * reached my area yet, does my current SIM already work, does 5G eat the battery, how many years
  * will a cheap 5G chip keep getting updates, is RAM ảo real, and whether the same money is better
@@ -23,15 +23,30 @@ import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/m
  *
  * ⚠️ KHÔNG XẾP HẠNG hay gọi tên cửa hàng nào là "uy tín nhất" — sàn có doanh thu liên kết với một số
  * nhà bán lẻ, nên một bảng xếp hạng ở đây là quảng cáo đội lốt bài viết.
+ *
+ * 2026-12-15: Sources list added (Reach: under 3 sources cited); coverage "chưa theo kịp" / city cores only → 91,9% of the
+ * population by April 2026 (VnEconomy), indoors and the countryside kept as the caveat; bands "khoảng 2.6 GHz và 3.5 GHz" →
+ * Viettel 2.500–2.600, VinaPhone 3.700–3.800, MobiFone 3.800–3.900 MHz (SGGP), so look for n41 + n77, since MobiFone's block is
+ * above n78's 3.3–3.8 GHz.
  */
 const SLUG = 'dien-thoai-5g-gia-re'
+
+// One list for the visible "Nguồn tham khảo" section and the Article's JSON-LD `citation`, so the two cannot drift.
+const SOURCES: { name: string; url: string }[] = [
+  { name: 'Báo Sài Gòn Giải Phóng: Viettel khai trương mạng 5G đầu tiên ở Việt Nam (15/10/2024)', url: 'https://www.sggp.org.vn/viettel-khai-truong-mang-5g-dau-tien-o-viet-nam-post763741.html' },
+  { name: 'Báo Sài Gòn Giải Phóng: VinaPhone công bố thương mại hóa 5G (20/12/2024)', url: 'https://www.sggp.org.vn/vinaphone-cong-bo-thuong-mai-hoa-5g-post773985.html' },
+  { name: 'Báo Sài Gòn Giải Phóng: MobiFone công bố thương mại hóa 5G (26/03/2025)', url: 'https://www.sggp.org.vn/mobifone-cong-bo-thuong-mai-hoa-5g-post787696.html' },
+  { name: 'VnEconomy: Phủ sóng 5G Việt Nam đạt gần 92% (23/04/2026)', url: 'https://vneconomy.vn/techconnect/phu-song-5g-viet-nam-dat-gan-92-nha-mang-doi-mat-bai-toan-toi-uu-hoa-loi-nhuan.htm' },
+  { name: 'Diễn đàn Doanh nghiệp: VinaPhone chính thức cung cấp dịch vụ 5G', url: 'https://diendandoanhnghiep.vn/vinaphone-chinh-thuc-cung-cap-dich-vu-5g-10147697.html' },
+]
 
 const CONTENT: ArticleContent = {
   eyebrow: 'Cẩm nang mua sắm',
   h1: 'Điện thoại 5G giá rẻ',
   intro:
-    'Chữ 5G đã rơi xuống tận phân khúc phổ thông, nhưng vùng phủ sóng thì chưa theo kịp. Bài này nói rõ 5G ở Việt Nam hiện dùng được ở đâu, SIM đang dùng có cần đổi không, bốn thông số quyết định máy giá rẻ trụ được mấy năm, và những dòng ghi trên tờ thông số chỉ để cho dài.',
+    'Chữ 5G đã rơi xuống tận phân khúc phổ thông, và sóng 5G cũng đã phủ 91,9% dân số (tháng 4/2026), dù trong nhà và ở vùng nông thôn máy vẫn có lúc rơi về 4G. Bài này nói rõ 5G ở Việt Nam hiện dùng được ở đâu, SIM đang dùng có cần đổi không, bốn thông số quyết định máy giá rẻ trụ được mấy năm, và những dòng ghi trên tờ thông số chỉ để cho dài.',
   canonical: `/${SLUG}`,
+  citations: SOURCES,
   ...guideDates(SLUG),
   image: guideCardPaths(SLUG),
   lang: 'vi',
@@ -43,15 +58,16 @@ const CONTENT: ArticleContent = {
       body: (
         <>
           <P>
-            5G thương mại chạy ở Việt Nam từ cuối năm 2024, sau các phiên đấu giá tần số đầu năm đó.
-            Vùng phủ đi theo mật độ người dùng chứ không theo địa giới: lõi Hà Nội, TP.HCM và Đà Nẵng
-            trước, rồi khu công nghiệp, sân bay, khu đại học và các phường trung tâm của những thành
-            phố lớn khác. Ra khỏi vùng đó vài con phố, máy tự rơi về 4G &mdash; và 4G ở Việt Nam đang
-            phủ dày, tốc độ đủ dùng, nên không ai phải vội.
+            5G thương mại chạy ở Việt Nam từ cuối năm 2024, sau các phiên đấu giá tần số đầu năm đó,
+            và phủ sóng rất nhanh: đến tháng 4/2026, sóng 5G đã tới 91,9% dân số. Phủ theo dân số
+            không có nghĩa là phòng nào cũng có sóng: ở vùng nông thôn, và trong nhà như đoạn dưới
+            giải thích, máy vẫn có lúc tự rơi về 4G &mdash; và 4G ở Việt Nam đang phủ dày, tốc độ đủ
+            dùng, nên không ai phải vội.
           </P>
           <P>
-            Điều thứ hai ít người nói: 5G tại Việt Nam nằm ở dải tần trung, khoảng 2.6 GHz và 3.5 GHz.
-            Tần số càng cao thì càng đi gần và xuyên tường càng kém, nên chuyện đứng ngoài đường bắt
+            Điều thứ hai ít người nói: 5G tại Việt Nam nằm ở dải tần trung, mỗi nhà mạng một khối:
+            Viettel 2.500&ndash;2.600 MHz, VinaPhone 3.700&ndash;3.800 MHz, MobiFone 3.800&ndash;3.900
+            MHz. Tần số càng cao thì càng đi gần và xuyên tường càng kém, nên chuyện đứng ngoài đường bắt
             5G nhưng vào trong nhà ống, chung cư cũ hay tầng trệt nhà mặt phố lại về 4G là bình thường
             chứ không phải máy hỏng.
           </P>
@@ -86,8 +102,11 @@ const CONTENT: ArticleContent = {
             mạng này và không bao giờ hiện 5G với nhà mạng kia. Với máy chính hãng bán trong nước thì
             không phải lo, vì máy được cấu hình cho mạng Việt Nam. Với máy xách tay thì phải đối chiếu
             danh sách băng tần của <strong>đúng phiên bản máy</strong> &mdash; tìm số hiệu kiểu máy
-            trên vỏ hộp và trong phần Giới thiệu, rồi tra <code>n41</code> và <code>n78</code> trên
-            trang thông số của hãng. Chữ &ldquo;5G&rdquo; in trên hộp không phải là danh sách băng tần.
+            trên vỏ hộp và trong phần Giới thiệu, rồi tra <code>n41</code> (Viettel) và{' '}
+            <code>n77</code> (VinaPhone và MobiFone) trên trang thông số của hãng. Máy có{' '}
+            <code>n78</code> mà không có n77 bắt được 5G VinaPhone nhưng có thể không bắt được MobiFone, vì
+            khối 3.800&ndash;3.900 MHz nằm trên giới hạn của n78. Chữ &ldquo;5G&rdquo; in trên hộp
+            không phải là danh sách băng tần.
           </P>
           <Ul>
             <li>
@@ -132,8 +151,8 @@ const CONTENT: ArticleContent = {
             </li>
             <li>
               <strong>Pin, và mức 5G ngốn thêm.</strong> Sóng 5G tốn điện hơn 4G, tốn nhất ở rìa vùng
-              phủ khi máy liên tục dò sóng &mdash; mà theo phần trên thì phần lớn Việt Nam đang ở đúng
-              trạng thái đó. Pin dung lượng lớn là chuẩn chung của phân khúc; còn con số công suất sạc
+              phủ khi máy liên tục dò sóng &mdash; mà như phần trên đã nói, chuyện đó hay xảy ra
+              trong nhà. Pin dung lượng lớn là chuẩn chung của phân khúc; còn con số công suất sạc
               ghi trên hộp là mức đỉnh trong vài phút đầu, không phải mức duy trì.
             </li>
             <li>
@@ -226,6 +245,19 @@ const CONTENT: ArticleContent = {
         </>
       ),
     },
+    {
+      id: 'sources',
+      title: 'Nguồn tham khảo',
+      body: (
+        <Ul>
+          {SOURCES.map((c) => (
+            <li key={c.url}>
+              <OfficialLink href={c.url}>{c.name}</OfficialLink>
+            </li>
+          ))}
+        </Ul>
+      ),
+    },
   ],
   faqs: [
     {
@@ -238,7 +270,7 @@ const CONTENT: ArticleContent = {
     },
     {
       q: 'Ở Việt Nam đã phủ sóng 5G chưa, khu vực nào có?',
-      a: 'Có từ cuối năm 2024 nhưng không đều. Sóng tập trung ở lõi Hà Nội, TP.HCM, Đà Nẵng, các khu công nghiệp, sân bay và phường trung tâm của các thành phố lớn. Ra ngoài vùng đó, và nhiều khi chỉ cần vào trong nhà, máy vẫn rơi về 4G.',
+      a: 'Có từ cuối năm 2024, và đến tháng 4/2026 sóng 5G đã phủ 91,9% dân số. Phủ theo dân số không có nghĩa là chỗ nào cũng có sóng: ở vùng nông thôn, và nhiều khi chỉ cần vào trong nhà, máy vẫn rơi về 4G.',
     },
     {
       q: 'Dùng 5G có tốn pin hơn 4G không?',

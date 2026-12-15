@@ -4,7 +4,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
-import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
+import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 import { titleWithSite } from '@/lib/meta-description'
 
 /**
@@ -14,7 +14,7 @@ import { titleWithSite } from '@/lib/meta-description'
  * ⛔ THE TWO HALVES ANSWER DIFFERENT QUESTIONS. This page is read by someone who arrived with a
  * handset bought somewhere else, so it spends its length on what a foreigner cannot assume: which
  * bands Vietnamese 5G actually runs on and why an imported model number decides whether you ever
- * see it, that coverage is a city-core thing rather than a national one, what a passport is and is
+ * see it, that covering most of the population is not a signal in every room, what a passport is and is
  * not enough for, and that eSIM is patchy at the bottom of the range. A Vietnamese reader already
  * knows all of that and is asking whether to move to 5G at all this year — which is the other page.
  *
@@ -23,15 +23,30 @@ import { titleWithSite } from '@/lib/meta-description'
  *
  * ⚠️ NO SHOP IS RANKED OR NAMED AS "BEST". The marketplace lists several of these retailers and
  * earns affiliate revenue from some, so a ranking here would be an advertisement with a byline.
+ *
+ * 2026-12-15: Sources list added (Reach: under 3 sources cited); coverage "concentrated in a handful of places" → about 90% of
+ * the population within a year and 91.9% by April 2026 (VietnamNet, VnEconomy), indoors and the countryside kept as the caveat;
+ * bands "around 2.6 GHz and 3.5 GHz, n41/n78" → Viettel 2.5–2.6 GHz, VinaPhone 3.7–3.8 GHz, MobiFone 3.8–3.9 GHz (Ministry,
+ * VnExpress), so n41 + n77 for all three networks (3.8–3.9 GHz is above n78's 3.3–3.8 GHz).
  */
 const SLUG = 'budget-5g-phones-vietnam'
+
+// One list for the visible Sources section and the Article's JSON-LD `citation`, so the two cannot drift.
+const SOURCES: { name: string; url: string }[] = [
+  { name: 'Ministry of Science and Technology: Viettel launches Vietnam’s first 5G network (October 2024)', url: 'https://english.mst.gov.vn/viettel-launches-vietnams-first-5g-network-197241016083258314.htm' },
+  { name: 'VnExpress International: VinaPhone becomes 2nd telco to launch 5G in Vietnam (20 December 2024)', url: 'https://e.vnexpress.net/news/tech/enterprises/vinaphone-becomes-2nd-telco-to-launch-5g-in-vietnam-4830192.html' },
+  { name: 'VnExpress International: MobiFone launches 5G service with Vietnam’s cheapest plan (26 March 2025)', url: 'https://e.vnexpress.net/news/tech/tech-news/mobifone-launches-5g-service-with-vietnam-s-cheapest-plan-4866089.html' },
+  { name: 'VietnamNet: Vietnam among world’s fastest 5G rollouts with 90% coverage in one year (3 January 2026)', url: 'https://vietnamnet.vn/en/vietnam-among-world-s-fastest-5g-rollouts-with-90-coverage-in-one-year-2478376.html' },
+  { name: 'VnEconomy: Phủ sóng 5G Việt Nam đạt gần 92% (23 April 2026)', url: 'https://vneconomy.vn/techconnect/phu-song-5g-viet-nam-dat-gan-92-nha-mang-doi-mat-bai-toan-toi-uu-hoa-loi-nhuan.htm' },
+]
 
 const CONTENT: ArticleContent = {
   eyebrow: 'Buying guide',
   h1: 'Cheap 5G phones in Vietnam',
   intro:
-    '5G has fallen a long way down the price list in Vietnam, and the entry ticket now costs a fraction of a flagship. What has not fallen is the amount of coverage, which is concentrated in a handful of places. This guide covers where Vietnamese 5G is genuinely usable, which bands your handset needs to reach it, and which specs at the bottom of the range decide whether the phone is still worth carrying in three years.',
+    '5G has fallen a long way down the price list in Vietnam, and the entry ticket now costs a fraction of a flagship. Coverage has grown quickly too: about 90% of the population within a year of launch and 91.9% by April 2026, though indoors and in the countryside a phone can still drop back to 4G. This guide covers where Vietnamese 5G is genuinely usable, which bands your handset needs to reach it, and which specs at the bottom of the range decide whether the phone is still worth carrying in three years.',
   canonical: `/${SLUG}`,
+  citations: SOURCES,
   ...guideDates(SLUG),
   image: guideCardPaths(SLUG),
   lang: 'en',
@@ -44,11 +59,11 @@ const CONTENT: ArticleContent = {
         <>
           <P>
             Commercial 5G arrived in Vietnam in late 2024, after the spectrum auctions earlier that
-            year, and the rollout since has followed density rather than geography. The city cores of
-            Hanoi, Ho Chi Minh City and Da Nang came first, then industrial parks, airports,
-            university districts and the busier central wards of the larger provincial cities. A few
-            streets outside those, the phone quietly drops back to 4G &mdash; which in Vietnam is
-            dense, fast and everywhere, and is the reason nobody here treats 5G as urgent.
+            year, and it spread fast: the networks covered about 90% of the population within twelve
+            months, and 91.9% by April 2026. Covering people is not the same as a signal in every
+            room, though. In the countryside, and indoors as the next paragraph explains, the phone
+            can still quietly drop back to 4G &mdash; which in Vietnam is dense, fast and everywhere,
+            and is the reason nobody here treats 5G as urgent.
           </P>
           <P>
             The second thing to know is that Vietnamese 5G is mid-band. There is no low-band layer of
@@ -78,11 +93,14 @@ const CONTENT: ArticleContent = {
       body: (
         <>
           <P>
-            Vietnamese 5G sits in the mid-band neighbourhoods around 2.6 GHz and 3.5 GHz, which appear
-            on a phone spec sheet as <code>n41</code> and <code>n78</code>. Different operators hold
-            different blocks, which has a consequence people find surprising: the same handset can
-            show 5G on one Vietnamese network and never show it on another, with no fault anywhere. If
-            you plan to switch networks or run two SIMs, you want both bands, not one.
+            Vietnamese 5G is mid-band, and each operator holds its own block: Viettel 2.5&ndash;2.6
+            GHz, VinaPhone 3.7&ndash;3.8 GHz and MobiFone 3.8&ndash;3.9 GHz. On a phone spec sheet,
+            Viettel&rsquo;s block is band <code>n41</code>; VinaPhone&rsquo;s sits inside both{' '}
+            <code>n78</code> and <code>n77</code>; MobiFone&rsquo;s lies above the top of n78, so only
+            n77 reaches it. That has a consequence people find surprising: the same handset can show
+            5G on one Vietnamese network and never show it on another, with no fault anywhere. If you
+            plan to switch networks or run two SIMs, look for n41 and n77: together they cover all
+            three, while a phone with n78 but no n77 may not get MobiFone&rsquo;s 5G.
           </P>
           <P>
             This matters almost entirely for imported handsets. Phones are specified per market, and
@@ -137,7 +155,7 @@ const CONTENT: ArticleContent = {
             <li>
               <strong>Battery, and how hard 5G works it.</strong> A 5G radio draws more than a 4G one,
               and it draws most at the edge of coverage where it keeps hunting for a signal &mdash;
-              which, given the coverage picture above, is where a lot of Vietnam sits. Large batteries
+              which, as above, is common indoors. Large batteries
               are standard in this segment; treat the quoted charging wattage as a peak rather than a
               sustained rate.
             </li>
@@ -243,23 +261,36 @@ const CONTENT: ArticleContent = {
         </>
       ),
     },
+    {
+      id: 'sources',
+      title: 'Sources',
+      body: (
+        <Ul>
+          {SOURCES.map((c) => (
+            <li key={c.url}>
+              <OfficialLink href={c.url}>{c.name}</OfficialLink>
+            </li>
+          ))}
+        </Ul>
+      ),
+    },
   ],
   faqs: [
     {
       q: 'Is 5G available in Vietnam?',
-      a: 'Yes, commercially since late 2024, but unevenly. Coverage is concentrated in the cores of Hanoi, Ho Chi Minh City and Da Nang, in industrial parks, airports and busy central districts. Outside those, and often indoors within them, phones fall back to 4G, which is dense and fast nationwide.',
+      a: 'Yes, commercially since late 2024, and it spread fast: about 90% of the population was covered within a year of launch, and 91.9% by April 2026. Covering people is not the same as a signal in every room, so in the countryside and often indoors phones can still fall back to 4G, which is dense and fast nationwide.',
     },
     {
       q: 'Which 5G bands does Vietnam use?',
-      a: 'Vietnamese 5G is mid-band, around 2.6 GHz and 3.5 GHz — n41 and n78 on a spec sheet. Operators hold different blocks, so a handset that supports only one of the two may see 5G on one network and never on another. There is no significant low-band or mmWave layer.',
+      a: 'Mid-band only, with a different block per operator: Viettel 2.5–2.6 GHz (band n41), VinaPhone 3.7–3.8 GHz (inside both n78 and n77) and MobiFone 3.8–3.9 GHz (inside n77, above the top of n78). A handset with n41 and n77 can see 5G on all three; one with n78 but no n77 may not see it on MobiFone. There is no significant low-band or mmWave layer.',
     },
     {
       q: 'Will my 5G phone from the US or Europe work on 5G in Vietnam?',
-      a: 'Sometimes. Phones are specified per market and budget models often carry a trimmed band list, so check n41 and n78 against your exact model number — the one on the box and in Settings › About phone — on the manufacturer’s spec page. Calls and 4G will work regardless; 5G is what the bands decide.',
+      a: 'Sometimes. Phones are specified per market and budget models often carry a trimmed band list, so check n41 and n77 (n78 alone may miss MobiFone) against your exact model number — the one on the box and in Settings › About phone — on the manufacturer’s spec page. Calls and 4G will work regardless; 5G is what the bands decide.',
     },
     {
       q: 'Is a cheap 5G phone worth it in Vietnam, or should I just buy 4G?',
-      a: 'Buy the better phone and take 5G if it comes attached. Given where coverage actually is, 5G changes crowded places and heavy uploads and very little else day to day. Screen brightness, battery, storage type and the update commitment will affect you far more over three years.',
+      a: 'Buy the better phone and take 5G if it comes attached. Where you have it, 5G changes crowded places and heavy uploads and very little else day to day. Screen brightness, battery, storage type and the update commitment will affect you far more over three years.',
     },
     {
       q: 'How much does the cheapest 5G phone cost in Vietnam?',

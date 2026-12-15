@@ -4,7 +4,7 @@ import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
 import { phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
-import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
+import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/marketplace/seo-article'
 
 /**
  * ĐIỆN THOẠI DƯỚI 10 TRIỆU — the Vietnamese half of the pair.
@@ -23,10 +23,22 @@ import { HereLink, P, SeoArticle, Ul, type ArticleContent } from '@/components/m
  * ngân sách 10 triệu, tức chính chủ đề; phần giá thật trỏ sang /iphone-18-vietnam đọc tin rao trực
  * tiếp. Cũng không xếp hạng hay gọi tên cửa hàng nào là "uy tín nhất" — sàn có liên kết doanh thu với
  * một số nhà bán lẻ, nên một bảng xếp hạng ở đây là quảng cáo đội lốt bài viết.
+ *
+ * 2026-12-15: Sources list added (Reach: under 3 sources cited); no fact corrected — "tầm trung ngắn hơn flagship và khác nhau giữa
+ * các hãng" holds against the sources (Galaxy S25 and Pixel seven years, Galaxy A56 six, Redmi Note 14 4G four Android upgrades).
+ * The sources are English: no Vietnamese official page on update policy was found.
  */
 export const revalidate = 3600
 
 const SLUG = 'dien-thoai-duoi-10-trieu'
+
+// One list for the visible "Nguồn tham khảo" section and the Article's JSON-LD `citation`, so the two cannot drift.
+const SOURCES: { name: string; url: string }[] = [
+  { name: 'Google Pixel Help: Learn when you’ll get software updates on Google Pixel phones', url: 'https://support.google.com/pixelphone/answer/4457705?hl=en' },
+  { name: 'Notebookcheck: Samsung confirms 6 years of Android updates for Galaxy A56, A36 and A26 (2025)', url: 'https://www.notebookcheck.net/Samsung-confirms-6-years-of-Android-updates-for-Galaxy-A56-A36-and-A26-smartphones.967053.0.html' },
+  { name: 'Notebookcheck: Xiaomi reveals software support duration for Redmi Note 14 4G series', url: 'https://www.notebookcheck.net/Xiaomi-reveals-software-support-duration-for-Redmi-Note-14-4G-series.962799.0.html' },
+  { name: 'Android Central: How many software updates will the Samsung Galaxy S25 get?', url: 'https://www.androidcentral.com/phones/how-many-software-updates-will-the-samsung-galaxy-s25-get' },
+]
 
 const CONTENT: ArticleContent = {
   eyebrow: 'Cẩm nang mua sắm',
@@ -34,6 +46,7 @@ const CONTENT: ArticleContent = {
   intro:
     'Đây là tầm giá đông người mua nhất và cũng là tầm giá phải cân nhắc nhiều nhất, vì cùng số tiền đó bạn đứng trước hai loại máy khác hẳn nhau: một chiếc Android tầm trung mới nguyên seal, bảo hành đầy đủ, pin mới; hoặc một chiếc flagship đời trước đã qua tay người khác. Bài này nói rõ mỗi bên cho gì, cắt gì, hợp với ai, và những thông số nghe kêu nhưng không có nhiều giá trị thực tế ở phân khúc này.',
   canonical: `/${SLUG}`,
+  citations: SOURCES,
   ...guideDates(SLUG),
   image: guideCardPaths(SLUG),
   lang: 'vi',
@@ -254,6 +267,19 @@ const CONTENT: ArticleContent = {
             các bước đó áp dụng được cho cả máy Android.
           </P>
         </>
+      ),
+    },
+    {
+      id: 'sources',
+      title: 'Nguồn tham khảo',
+      body: (
+        <Ul>
+          {SOURCES.map((c) => (
+            <li key={c.url}>
+              <OfficialLink href={c.url}>{c.name}</OfficialLink>
+            </li>
+          ))}
+        </Ul>
       ),
     },
   ],
