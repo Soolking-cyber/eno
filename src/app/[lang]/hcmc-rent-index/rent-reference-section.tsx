@@ -4,6 +4,7 @@ import { LocalizedDate } from '@/components/marketplace/localized-date'
 import { ArrowRight } from '@/components/ui/icons'
 import { formatMoneyFull, groupVnd, type MoneyLocale } from '@/lib/vnd'
 import { roundForDisplay } from '@/lib/rent-index'
+import { vnIsoDay } from '@/lib/calendar-day'
 import { localizedHref } from '@/lib/lang-pinned'
 import { districtPageHref, rentCheckHref, rentCheckJourneyOn } from '@/lib/rental-journey'
 import {
@@ -17,6 +18,8 @@ import type { Approval } from '@/lib/rent-reference-store'
  * ⛔ Shown on /hcmc-rent-index only with RENT_REFERENCE_ASSET=1 AND an approved revision; the staff preview renders the same component with `preview`.
  * ⚠️ NUMBERS STAY OUTSIDE THE TRANSLATED SENTENCES (every `<Bilingual>` below is a fixed string).
  */
+/** An approval's day in Ho Chi Minh City: `approvedAt` is a UTC timestamp, so its first ten characters name yesterday for anything approved before 07:00. */
+const approvedDay = (iso: string): string => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? iso.slice(0, 10) : vnIsoDay(d) }
 /** The index page's own date format (page.tsx snapshotOpts): "13 December 2026" / vi-VN long. */
 const ASOF_OPTS: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }
 
@@ -182,7 +185,7 @@ export function RentReferenceSection({ aggregate: agg, approval, history, lang, 
       <h3 className="mt-8 text-base font-bold text-foreground"><Bilingual en="Approval and correction history" vi="Lịch sử duyệt và sửa" /></h3>
       {approval && (
         <p className="mt-2 max-w-3xl text-sm text-body">
-          <Bilingual en="Approved on" vi="Được duyệt ngày" /> {approval.approvedAt.slice(0, 10)}.
+          <Bilingual en="Approved on" vi="Được duyệt ngày" /> {approvedDay(approval.approvedAt)}.
         </p>
       )}
       {history.length === 0 ? (
@@ -191,7 +194,7 @@ export function RentReferenceSection({ aggregate: agg, approval, history, lang, 
         <ol className="mt-2 max-w-3xl space-y-2 text-sm text-body">
           {history.map((h) => (
             <li key={h.id} className="border-t border-border pt-2">
-              <span className="font-semibold text-foreground">{h.approvedAt.slice(0, 10)}</span>{' · '}<code>{h.revision}</code>{' · '}
+              <span className="font-semibold text-foreground">{approvedDay(h.approvedAt)}</span>{' · '}<code>{h.revision}</code>{' · '}
               {h.kind === 'initial'
                 ? <Bilingual en="First publication" vi="Công bố lần đầu" />
                 : (

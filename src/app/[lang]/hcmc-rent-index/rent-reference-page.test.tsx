@@ -69,7 +69,8 @@ describe('dated comparison on /hcmc-rent-index', () => {
     const en = await html('en')
     expect(en).toContain('id="reference"')
     expect(en).toContain(agg.revision)
-    expect(en).toContain(agg.period.asOf)
+    // "Data as of" is written out ("16 December 2026"); a bare toContain(asOf) only ever matched the approval date below.
+    expect(en).toContain(new Date(agg.period.asOf).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }))
     expect(en).toContain(`/hcmc-rent-index.csv?revision=${agg.revision}`)
     expect(en).toMatch(/asking rents, not contract rents/)
     expect(en).toContain('First publication')
@@ -82,6 +83,15 @@ describe('dated comparison on /hcmc-rent-index', () => {
     const vi_ = await html('vi')
     expect(vi_).toContain('Số liệu tại ngày')
     expect(vi_).toContain('giá chào thuê, không phải giá trong hợp đồng')
+  })
+  it('approval dates are the Ho Chi Minh City day, not the UTC one', async () => {
+    vi.stubEnv('RENT_REFERENCE_ASSET', '1')
+    const at = '2026-12-15T18:30:00.000Z' // 01:30 on 16 December in Ho Chi Minh City
+    h.ref = { aggregate: agg, approval: approval(agg.revision, 'initial', at), history: [approval(agg.revision, 'initial', at)] }
+    const en = await html('en')
+    const text = en.replace(/<!-- -->/g, '')
+    expect(text).toContain('Approved on 2026-12-16.')
+    expect(text).toContain('<span class="font-semibold text-foreground">2026-12-16</span>')
   })
   it('flag on + old revision: stale warning instead of silent serving', async () => {
     vi.stubEnv('RENT_REFERENCE_ASSET', '1')
