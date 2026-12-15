@@ -7,10 +7,11 @@
   "intro": "A room or house rental contract in Vietnam must be in writing under Article 163 of the 2023 Housing Law. It does not need to be notarised. It should name both parties, the home, the rent, how rent is paid, the term and the handover date. A side that ends the contract early must give at least 30 days' written notice, unless the contract says otherwise. Below is a short English and Vietnamese template. This is general information, not legal advice.",
   "keyPoints": [
     "The 2023 Housing Law (Law 27/2023/QH15) applies to rentals today. It says a housing contract **must be in writing** (Article 163), but a lease **does not have to be notarised** (Article 164). The new Housing Law 56/2026/QH16 takes effect on 1 July 2027.",
-    "Ending a lease early needs **at least 30 days' written notice**, unless the contract agrees something else (Housing Law, Article 172).",
-    "A landlord may end a fixed-term lease early only on grounds the law lists. One example is when the tenant has not paid rent for **3 months or more** without a reason agreed in the contract.",
+    "Ending a lease early needs **at least 30 days' written notice**, unless the contract agrees something else (Housing Law, Article 172). A landlord may end a fixed-term lease early only on grounds the law lists. One example is when the tenant has not paid rent for **3 months or more** without a reason agreed in the contract.",
     "The landlord repairs serious damage. The tenant does minor upkeep and is not liable for normal wear and tear (Civil Code, Articles 477, 479 and 482).",
-    "In Ho Chi Minh City, a landlord who charges tenants more than the regulated electricity price can be fined {{vnd:20000000-30000000}} under Decree 133/2026 ([Tuổi Trẻ](https://tuoitre.vn/saigontimes/tphcm-siet-tinh-trang-doi-gia-dien-nha-tro-thu-sai-phat-den-30-trieu-dong/), May 2026)."
+    "In Ho Chi Minh City, a landlord who charges tenants more than the regulated electricity price can be fined {{vnd:20000000-30000000}} under Decree 133/2026 ([Tuổi Trẻ](https://tuoitre.vn/saigontimes/tphcm-siet-tinh-trang-doi-gia-dien-nha-tro-thu-sai-phat-den-30-trieu-dong/), May 2026).",
+    "A tenant who stays **30 days or more** outside the commune or ward where they are permanently registered must **register their address at the room themselves** with the ward police ([Law on Residence 2020, Article 27](https://english.luatvietnam.vn/law-on-residence-2020-no-68-2020-qh14-195560-doc1.html)). The rental contract filed with it is proof of lawful accommodation, and Article 28 does not ask for that proof to be notarised.",
+    "From 1 January 2026, a landlord whose total property-rental revenue is {{vnd:1000000000}} a year or less pays **no VAT or personal income tax**, under Decree 141/2026/ND-CP ([Người Đưa Tin](https://www.nguoiduatin.vn/ho-cho-thue-bat-dong-san-muc-doanh-thu-1-ty-dong-nam-tro-xuong-don-tin-vui-204260506151412037.htm), May 2026). The landlord **must still report the revenue** ([einvoice](https://einvoice.vn/tin-tuc/ca-nhan-cho-thue-nha-doanh-thu-duoi-1-ty-dong-nam-can-luu-y-gi), June 2026)."
   ],
   "sections": [
     {
@@ -118,8 +119,8 @@
             ],
             [
               "4. Deposit",
-              "Deposit: … đồng, paid on …. Party A returns it within … days after Party B hands the home back. Party A may deduct only unpaid rent, unpaid bills and the cost of damage beyond normal wear, and must list each deduction in writing.",
-              "Tiền đặt cọc: … đồng, nộp ngày …. Bên A hoàn trả tiền cọc trong vòng … ngày kể từ khi Bên B bàn giao lại nhà, chỉ được trừ tiền thuê, tiền điện nước còn nợ và chi phí sửa chữa hư hỏng ngoài hao mòn tự nhiên, có liệt kê từng khoản bằng văn bản."
+              "Deposit: … đồng, paid on …. This deposit secures both signing and performing this contract. Party A returns it within … days after Party B hands the home back. Party A may deduct only unpaid rent, unpaid bills and the cost of damage beyond normal wear, and must list each deduction in writing.",
+              "Tiền đặt cọc: … đồng, nộp ngày …. Khoản tiền cọc này bảo đảm cho cả việc giao kết và thực hiện hợp đồng. Bên A hoàn trả tiền cọc trong vòng … ngày kể từ khi Bên B bàn giao lại nhà, chỉ được trừ tiền thuê, tiền điện nước còn nợ và chi phí sửa chữa hư hỏng ngoài hao mòn tự nhiên, có liệt kê từng khoản bằng văn bản."
             ],
             [
               "5. Electricity, water, services",
@@ -188,7 +189,7 @@
           "type": "callout",
           "tone": "tip",
           "title": "Write the address the way it is now",
-          "text": "Since 1 July 2025 Vietnam has had no district level, and official addresses use the new ward and city names. People still say \"District 1\" or \"Binh Thanh\". In clause 2, write the address as it appears on the landlord's current papers. Residence registration and the meter accounts use that address."
+          "text": "Since 1 July 2025 Vietnam has had no district level, and official addresses use the new ward and city names. People still say \"District 1\" or \"Binh Thanh\". In clause 2, write the address as it appears on the landlord's current papers. Address registration with the ward police and the meter accounts use that address."
         }
       ]
     },
@@ -203,6 +204,52 @@
         {
           "type": "p",
           "text": "Most deposit disputes come from blanks the contract left open. Clause 4 of the template fills them. It sets a return deadline in days, says what may be deducted, and requires a written list of deductions. Agree in clause 7 what happens to the deposit if the tenant leaves early. Without that line, both sides have to argue it from general law."
+        },
+        {
+          "type": "h3",
+          "text": "What happens to a deposit when the contract says nothing else?"
+        },
+        {
+          "type": "p",
+          "text": "When the contract has no other agreement, Article 328(2) of the 2015 Civil Code decides. The deposit comes back if the contract goes ahead, and the side that backs out loses money."
+        },
+        {
+          "type": "table",
+          "caption": "How Article 328(2) of the 2015 Civil Code treats a deposit when the contract says nothing else",
+          "headers": [
+            "Situation",
+            "What happens to the deposit",
+            "Source"
+          ],
+          "rows": [
+            [
+              "The contract is signed and performed",
+              "The deposit is returned to the tenant, or set against the rent.",
+              "[Civil Code, Art. 328(2)](https://www.wipo.int/wipolex/edocs/lexdocs/laws/vi/vn/vn079vi.pdf)"
+            ],
+            [
+              "The tenant refuses to sign or perform the contract",
+              "The landlord keeps the deposit.",
+              "[Civil Code, Art. 328(2)](https://www.wipo.int/wipolex/edocs/lexdocs/laws/vi/vn/vn079vi.pdf)"
+            ],
+            [
+              "The landlord refuses to sign or perform the contract",
+              "The landlord returns the deposit and pays the tenant an equal amount on top.",
+              "[Civil Code, Art. 328(2)](https://www.wipo.int/wipolex/edocs/lexdocs/laws/vi/vn/vn079vi.pdf)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "How do courts treat deposit disputes since October 2026?"
+        },
+        {
+          "type": "p",
+          "text": "From 15 October 2026, courts apply Resolution 03/2026/NQ-HĐTP of the Supreme People's Court's Council of Judges, adopted on 18 August 2026, to deposit disputes, according to [Tạp chí Tòa án](https://tapchitoaan.vn/nghi-quyet-cua-hoi-dong-tham-phan-tandtc-huong-dan-ap-dung-phap-luat-trong-giai-quyet-tranh-chap-ve-dat-coc16557.html). If a deposit only secured signing the contract, and the contract was signed, a breach that happens later is handled under the rules on breach of contract. It is not treated as losing the deposit, according to the same source."
+        },
+        {
+          "type": "p",
+          "text": "So the contract should say four things about the deposit. It secures **both signing and performing** the contract. It is returned within a stated number of days. Only listed items can be deducted from it. And it says when the deposit is lost. Clause 4 and clause 7 of the template cover these points."
         },
         {
           "type": "callout",
@@ -283,6 +330,133 @@
       ]
     },
     {
+      "id": "registering-your-address",
+      "title": "Who registers the address when you rent a room, and how?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The tenant registers. Under [Article 27 of the 2020 Law on Residence](https://english.luatvietnam.vn/law-on-residence-2020-no-68-2020-qh14-195560-doc1.html), a citizen who lives at a lawful place for **30 days or more**, outside the commune or ward where they are permanently registered, must register that address with the police. A registration lasts up to 2 years and can be renewed many times."
+        },
+        {
+          "type": "p",
+          "text": "Article 28 asks for two documents: the information form and proof of lawful accommodation. It does not ask for that proof to be notarised. The notarisation rule for rental contracts in Article 21 applies to registering a permanent address, not to this registration, according to [LuatVietnam's text of the law](https://english.luatvietnam.vn/law-on-residence-2020-no-68-2020-qh14-195560-doc1.html). These steps are for Vietnamese citizens. For a foreign tenant, the landlord's declaration is covered in [renting an apartment as a foreigner](/renting-an-apartment-vietnam-foreigner)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Fill in form CT01",
+              "text": "Form CT01 is the information form for this registration. A minor's form needs a parent's or guardian's consent, according to the [Ministry of Public Security's service portal](https://dichvucong.bocongan.gov.vn/bocongan/bothutuc/tthc?matt=26356). Ask the ward police, or check VNeID, for the current version of the form. Circular 116/2026 of the Ministry of Public Security, in force since 1 July 2026, guides the amended law, according to [VietNamNet](https://vietnamnet.vn/en/police-clarify-vietnam-s-overnight-stay-notification-rule-2535912.html) and [Viet Nam News](https://vietnamnews.vn/politics-laws/1785423/ministry-of-public-security-clarifies-overnight-stay-notification-requirements.html), as of July 2026."
+            },
+            {
+              "title": "Attach the rental contract",
+              "text": "The rental contract is the usual proof of lawful accommodation. Clause 9 of the template asks the landlord to help with this step."
+            },
+            {
+              "title": "File where the room is",
+              "text": "File at the commune or ward police where the room is, or online through the National Public Service Portal, according to the [Ministry of Public Security's service portal](https://dichvucong.bocongan.gov.vn/bocongan/bothutuc/tthc?matt=26356). Filing through VNeID is also possible, according to [Người Quan Sát](https://nguoiquansat.vn/tin-vui-hang-trieu-nguoi-dan-duoc-mien-phi-lam-thu-tuc-nay-den-het-nam-2026-293940.html), as of May 2026."
+            },
+            {
+              "title": "Get the result in 3 working days",
+              "text": "The police update the database and tell you the result within 3 working days of a complete file, under [Article 28](https://english.luatvietnam.vn/law-on-residence-2020-no-68-2020-qh14-195560-doc1.html). A refusal must be in writing, with the reason."
+            },
+            {
+              "title": "Renew before it ends",
+              "text": "Renew within the 15 days before the registered term ends. The renewal file is the same as the first one."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Fee to register your address at a rented room, according to Người Quan Sát, as of May 2026",
+          "headers": [
+            "How you file",
+            "Fee",
+            "Source"
+          ],
+          "rows": [
+            [
+              "In person at the commune or ward police",
+              "{{vnd:15000}} each time",
+              "[Người Quan Sát](https://nguoiquansat.vn/tin-vui-hang-trieu-nguoi-dan-duoc-mien-phi-lam-thu-tuc-nay-den-het-nam-2026-293940.html)"
+            ],
+            [
+              "National Public Service Portal",
+              "Not stated in the sources read for this guide: ask the ward police",
+              "[Address registration, procedure 1.004194](https://dichvucong.bocongan.gov.vn/bocongan/bothutuc/tthc?matt=26356)"
+            ],
+            [
+              "VNeID",
+              "Free from 1 April 2026 to 31 December 2026",
+              "[Người Quan Sát](https://nguoiquansat.vn/tin-vui-hang-trieu-nguoi-dan-duoc-mien-phi-lam-thu-tuc-nay-den-het-nam-2026-293940.html)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The fee after 31 December 2026 was not published in the sources read for this guide. Ask the ward police, or check VNeID before you file."
+        },
+        {
+          "type": "h3",
+          "text": "What if the stay is too short to register?"
+        },
+        {
+          "type": "p",
+          "text": "A stay that is not registered is notified instead. Article 30 of the [Law on Residence](https://english.luatvietnam.vn/law-on-residence-2020-no-68-2020-qh14-195560-doc1.html), as amended by Law 118/2025/QH15 from 1 July 2026, applies to guests who stay overnight, according to [VietNamNet](https://vietnamnet.vn/en/police-clarify-vietnam-s-overnight-stay-notification-rule-2535912.html) and [Viet Nam News](https://vietnamnews.vn/politics-laws/1785423/ministry-of-public-security-clarifies-overnight-stay-notification-requirements.html), both reporting the Ministry of Public Security in July 2026. The notice is due **before 23:00 on the first day** of the stay. A guest who arrives after 23:00 is notified before 08:00 the next day. A member of the household gives the notice. If no household member is there, the guest gives it."
+        },
+        {
+          "type": "p",
+          "text": "The notice is free, and one notice covers a stay of at most 30 days, according to [VietNamNet](https://vietnamnet.vn/en/police-clarify-vietnam-s-overnight-stay-notification-rule-2535912.html), as of July 2026. The notice can be given by telephone or email, on the website of the registration authority, on the National Public Service Portal or in VNeID, so nobody has to go to a police office, according to [VietNamNet](https://vietnamnet.vn/en/police-clarify-vietnam-s-overnight-stay-notification-rule-2535912.html) and [Viet Nam News](https://vietnamnews.vn/politics-laws/1785423/ministry-of-public-security-clarifies-overnight-stay-notification-requirements.html). It gives the guest's full name, date of birth, personal ID or passport number, the reason for the stay, how long it lasts and the address, according to the same two sources."
+        }
+      ]
+    },
+    {
+      "id": "landlord-tax",
+      "title": "What tax does a landlord pay on room rent?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "From 1 January 2026, an individual landlord whose total property-rental revenue is {{vnd:1000000000}} a year or less pays no VAT and no personal income tax on it. That is the rule in Decree 141/2026/ND-CP, issued on 29 April 2026, which amends Decree 68/2026/ND-CP, according to [Người Đưa Tin](https://www.nguoiduatin.vn/ho-cho-thue-bat-dong-san-muc-doanh-thu-1-ty-dong-nam-tro-xuong-don-tin-vui-204260506151412037.htm), as of May 2026. The earlier threshold was {{vnd:500000000}} a year, according to the same source."
+        },
+        {
+          "type": "table",
+          "caption": "Tax on an individual landlord's rental revenue under Decree 141/2026/ND-CP, according to Người Đưa Tin, as of May 2026",
+          "headers": [
+            "Total rental revenue in the year",
+            "VAT",
+            "Personal income tax",
+            "Source"
+          ],
+          "rows": [
+            [
+              "{{vnd:1000000000}} or less",
+              "None",
+              "None",
+              "[Người Đưa Tin](https://www.nguoiduatin.vn/ho-cho-thue-bat-dong-san-muc-doanh-thu-1-ty-dong-nam-tro-xuong-don-tin-vui-204260506151412037.htm)"
+            ],
+            [
+              "Above {{vnd:1000000000}}",
+              "5% of all revenue",
+              "5% of the revenue above {{vnd:1000000000}}",
+              "[Người Đưa Tin](https://www.nguoiduatin.vn/ho-cho-thue-bat-dong-san-muc-doanh-thu-1-ty-dong-nam-tro-xuong-don-tin-vui-204260506151412037.htm)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Does a landlord under the threshold still have to report?"
+        },
+        {
+          "type": "p",
+          "text": "Yes. A landlord below the threshold must still report the rental revenue for the year, according to [einvoice](https://einvoice.vn/tin-tuc/ca-nhan-cho-thue-nha-doanh-thu-duoi-1-ty-dong-nam-can-luu-y-gi), as of June 2026. The report uses form 01/BĐS. It can be filed once a year, by 31 January of the next year, or twice a year, by 31 July and 31 January, according to the same source."
+        },
+        {
+          "type": "p",
+          "text": "Above the threshold, the landlord files with the tax authority where the property is. If the tenant is an organisation that withholds and files the tax for the landlord, the tenant files instead, according to [Người Đưa Tin](https://www.nguoiduatin.vn/ho-cho-thue-bat-dong-san-muc-doanh-thu-1-ty-dong-nam-tro-xuong-don-tin-vui-204260506151412037.htm). For a landlord's own case, the local tax office has the final word."
+        }
+      ]
+    },
+    {
       "id": "signing-steps",
       "title": "How to sign a rental contract safely",
       "blocks": [
@@ -332,7 +506,7 @@
             "A dispute that has already started. For that, ask a lawyer, a legal aid centre or the ward People's Committee, which can mediate.",
             "Rules under the 2026 Housing Law, which takes effect on 1 July 2027. Check the new text before relying on this guide after that date.",
             "How deposits are argued and recovered at move-out, which is covered in [rental deposits in Vietnam](/rental-deposit-vietnam).",
-            "How to register the tenant's address with the ward police. Ask the ward police what they need before you move in."
+            "How a foreign tenant's stay is declared. That is covered in [renting an apartment as a foreigner](/renting-an-apartment-vietnam-foreigner)."
           ]
         }
       ]
@@ -362,6 +536,14 @@
     {
       "q": "Which Housing Law applies to a rental contract signed in December 2026?",
       "a": "A rental contract signed in December 2026 falls under the 2023 Housing Law, Law 27/2023/QH15, in force since 1 August 2024. The National Assembly passed Housing Law 56/2026/QH16 on 21 November 2026. According to LuatVietnam, that law takes effect on 1 July 2027 and replaces the 2023 law. Check the new text before signing or renewing a lease after that date."
+    },
+    {
+      "q": "Who has to register the address of a rented room with the ward police in Vietnam?",
+      "a": "Under Article 27 of the 2020 Law on Residence, the tenant registers the address of a rented room when living there for 30 days or more outside the commune or ward where they are permanently registered. The tenant files form CT01 with the rental contract at the commune or ward police where the room is, or online through the National Public Service Portal or VNeID. The result comes within 3 working days, and the registration lasts up to 2 years."
+    },
+    {
+      "q": "I rent out two rooms in my house. Do I have to pay tax on the rent in 2026?",
+      "a": "Under Decree 141/2026/ND-CP, an individual landlord whose total property-rental revenue for the year is at or below the threshold in the tax section above pays no VAT and no personal income tax, from 1 January 2026. According to einvoice, as of June 2026, that landlord must still report the rental revenue on form 01/BĐS, once or twice a year. The local tax office has the final word on a landlord's own case."
     }
   ],
   "sources": [
@@ -384,6 +566,31 @@
       "title": "Civil Code No. 91/2015/QH13",
       "publisher": "WIPO Lex",
       "url": "https://www.wipo.int/wipolex/edocs/lexdocs/laws/vi/vn/vn079vi.pdf"
+    },
+    {
+      "title": "Address registration, procedure 1.004194",
+      "publisher": "Cổng Dịch vụ công Bộ Công an",
+      "url": "https://dichvucong.bocongan.gov.vn/bocongan/bothutuc/tthc?matt=26356"
+    },
+    {
+      "title": "Law on Residence 2020, No. 68/2020/QH14",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/law-on-residence-2020-no-68-2020-qh14-195560-doc1.html"
+    },
+    {
+      "title": "Police clarify Vietnam's overnight stay notification rule",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/en/police-clarify-vietnam-s-overnight-stay-notification-rule-2535912.html"
+    },
+    {
+      "title": "Ministry of Public Security clarifies overnight stay notification requirements",
+      "publisher": "Viet Nam News",
+      "url": "https://vietnamnews.vn/politics-laws/1785423/ministry-of-public-security-clarifies-overnight-stay-notification-requirements.html"
+    },
+    {
+      "title": "Nghị quyết của Hội đồng Thẩm phán TANDTC hướng dẫn áp dụng pháp luật trong giải quyết tranh chấp về đặt cọc",
+      "publisher": "Tạp chí Tòa án nhân dân",
+      "url": "https://tapchitoaan.vn/nghi-quyet-cua-hoi-dong-tham-phan-tandtc-huong-dan-ap-dung-phap-luat-trong-giai-quyet-tranh-chap-ve-dat-coc16557.html"
     },
     {
       "title": "Luật Nhà ở 2023 số 27/2023/QH15",
@@ -416,6 +623,21 @@
       "url": "https://tuoitre.vn/chu-nha-van-chiu-trach-nhiem-tien-nuoc-neu-nguoi-thue-khong-ky-hop-dong-cap-nuoc-100260815155801537.htm"
     },
     {
+      "title": "Hộ cho thuê bất động sản mức doanh thu 1 tỷ đồng/năm trở xuống đón tin vui",
+      "publisher": "Người Đưa Tin",
+      "url": "https://www.nguoiduatin.vn/ho-cho-thue-bat-dong-san-muc-doanh-thu-1-ty-dong-nam-tro-xuong-don-tin-vui-204260506151412037.htm"
+    },
+    {
+      "title": "Cá nhân cho thuê nhà doanh thu dưới 1 tỷ đồng/năm cần lưu ý gì về kê khai thuế?",
+      "publisher": "einvoice",
+      "url": "https://einvoice.vn/tin-tuc/ca-nhan-cho-thue-nha-doanh-thu-duoi-1-ty-dong-nam-can-luu-y-gi"
+    },
+    {
+      "title": "Tin vui: Hàng triệu người dân được miễn phí làm thủ tục này đến hết năm 2026",
+      "publisher": "Người Quan Sát",
+      "url": "https://nguoiquansat.vn/tin-vui-hang-trieu-nguoi-dan-duoc-mien-phi-lam-thu-tuc-nay-den-het-nam-2026-293940.html"
+    },
+    {
       "title": "Rental deposits in Vietnam",
       "publisher": "eno.vn",
       "url": "https://eno.vn/rental-deposit-vietnam"
@@ -441,7 +663,7 @@
         "id": "023df98f3d74a7c3ffc4c4bd4e75201b4ce535a9573380f6357a98fbf47d3614",
         "w": 1448,
         "h": 1086,
-        "after": "signing-steps",
+        "after": "registering-your-address",
         "alt": "Illustrated hands point to blank paper and hold a pen beside extra sheets, a key and a model house.",
         "caption": "Reviewing a rental agreement together before signing."
       }

@@ -1,16 +1,16 @@
 {
   "slug": "rent-car-motorbike-hanoi",
-  "title": "Rent a car or motorbike in Hanoi: options and prices",
-  "description": "Hanoi car and motorbike rentals compared from each provider's own pages on 29 November 2026: self-drive or with a driver, day and month rates, deposits, licences.",
-  "h1": "Renting a car or motorbike in Hanoi: who rents what, what it costs and what licence you need",
+  "title": "Motorbike rental in Hanoi: prices, deposits, licence (2026)",
+  "description": "Hanoi motorbike rental: eno.vn partner day rates (14 Dec 2026), shops' US$ prices, monthly rates, deposits, the A1 or A licence and self-drive cars.",
+  "h1": "Renting a motorbike or car in Hanoi: daily and monthly prices, deposits and the licence you need",
   "eyebrow": "Getting around Hanoi",
-  "intro": "In Hanoi you can rent a motorbike from a shop such as Tigit Motorbikes or Rentabike Vietnam, a self-drive car through platforms such as Sigo, Mioto or Chungxe, or a car with a driver, all checked on 29 November 2026. To ride or drive yourself you need a licence for that vehicle class. A visitor needs a 1968-convention international driving permit carried with their home licence. Prices, deposits and contact details for each option are in the table below.",
+  "intro": "In Hanoi you can rent a motorbike by the day from shops such as HIMOTO, an official eno.vn partner that lists a Honda Wave Alpha, Vision and Air Blade on eno.vn (read 14 December 2026). Rentabike Vietnam lists US$5 to US$55 a day and Tigit Motorbikes US$10 to US$60 for one day, by bike (read 14 December 2026). To ride, a visitor needs a 1968-convention international driving permit and a home licence that covers motorbikes. Self-drive cars and cars with a driver are compared below.",
   "keyPoints": [
-    "To ride or drive yourself in Vietnam as a visitor, Article 57(8) of the 2024 Road Traffic Law says you must carry a **1968 Vienna Convention international driving permit together with your national licence**, valid for the vehicle class. See [our IDP guide](/guides/international-driving-permit-vietnam).",
-    "Motorbikes up to 125 cc need class A1 and bigger bikes need class A. A car with up to 8 passenger seats needs class B, under Article 57(1) of the same law.",
-    "According to Sigo's Hanoi page, as of November 2026, a 4-seat self-drive car runs about {{vnd:500000-1200000}} a day on weekdays, and weekend and holiday prices can be 30-80% higher.",
-    "Motorbike shops price in US dollars and charge less per day the longer you rent. Tigit's price page shows daily, weekly and 30-day rates, and Rentabike's terms ask expats for a deposit equal to one month's rent.",
-    "Deposits differ a lot from one provider to the next: a card pre-authorisation, cash, a motorbike with its papers, or your passport held until you return the bike. Never pay anything before you have seen the vehicle and the contract."
+    "Article 57(8) of the 2024 Road Traffic Law says that to ride or drive yourself in Vietnam as a visitor, you must carry a **1968 Vienna Convention international driving permit together with your national licence**, valid for the vehicle class. See [our IDP guide](/guides/international-driving-permit-vietnam).",
+    "Motorbikes up to 125 cc need class A1, and bigger bikes need class A. Under Article 57(1) of the same law, a car with up to 8 passenger seats needs class B.",
+    "According to [Sigo's Hanoi page](https://www.sigo.vn/thue-xe-tu-lai-ha-noi), as of December 2026, a 4-seat self-drive car costs about {{vnd:500000-1200000}} a day on weekdays. Weekend and holiday prices can be 30-80% higher.",
+    "HIMOTO, an official eno.vn partner, lists Hanoi day rates on eno.vn from {{vnd:130000}} (Honda Wave Alpha) to {{vnd:200000}} (VinFast e-scooters). It also lists a rent-to-own plan at {{vnd:1200000}} a month for 6 to 24 months (listings read 14 December 2026). [Rentabike Vietnam](https://rentabikevn.com/) and [Tigit Motorbikes](https://tigitmotorbikes.com/prices) price in US dollars, and Tigit's rate per day falls for 7, 14 and 30-day rentals.",
+    "Deposits vary widely between providers. They can be a card pre-authorisation, cash, a motorbike with its papers, or your passport held until you return the bike. Never pay anything before you have seen the vehicle and the contract."
   ],
   "sections": [
     {
@@ -19,11 +19,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "There are three main routes. You can rent a motorbike from a rental shop, rent a self-drive car through a platform that connects you with car owners, or hire a car that comes with a driver. The table describes each option from its own published pages, as read on 29 November 2026. The order is alphabetical within each type and is not a ranking."
+          "text": "There are three main options. You can rent a motorbike from a rental shop. You can rent a self-drive car through a platform that connects you with car owners. Or you can hire a car that comes with a driver. The table describes each option from its own published pages, as read on 14 December 2026. Within each type the order is not a ranking."
         },
         {
           "type": "table",
-          "caption": "Rental options for Hanoi, from each provider's own website as read on 29 November 2026",
+          "caption": "Rental options for Hanoi, from each provider's own website or eno.vn listings, read 14 December 2026",
           "headers": [
             "Option and what it is",
             "Who it suits",
@@ -33,51 +33,58 @@
           ],
           "rows": [
             [
-              "**Rentabike Vietnam**: motorbike rental and tour company with a Hanoi garage at 29 Lane 35 Dang Thai Mai, Quang An, Tay Ho (the address it publishes)",
+              "**HIMOTO**: motorbike and e-scooter rental shop, an official eno.vn partner. Its listings give Hoan Kiem, Hanoi",
+              "Visitors and residents who want a scooter by the day, or a monthly rent-to-own plan",
+              "Listings shown in 23 languages on eno.vn, and chat is translated",
+              "Day rates from {{vnd:130000}} (Wave Alpha) to {{vnd:200000}} (VinFast e-scooters). Rent-to-own {{vnd:1200000}} a month for 6 to 24 months. Deposit not stated in the listings",
+              "eno.vn chat on each listing at [/himoto](/himoto)"
+            ],
+            [
+              "**Rentabike Vietnam**: motorbike rental and tour company. It publishes its Hanoi garage address as 29 Lane 35 Dang Thai Mai, Quang An, Tay Ho",
               "Visitors on a trip and expats wanting a long-term bike",
               "Its site describes an English-speaking team",
-              "Daily rates on its site from US$5 (Honda Cub) to US$55 (Honda CB 500X). Expat deposit equals one month's rent. For tourist rentals, a cash deposit or your passport is held until the bike comes back",
-              "Phone or WhatsApp, Facebook Messenger, contact page"
+              "Daily rates on [its site](https://rentabikevn.com/rental-package/long-term-rental/) from US$5 (Honda Cub) to US$55 (Honda CB 500X). Expat deposit equals one month's rent. Tourist rentals: a cash deposit or your passport is held until the bike comes back",
+              "WhatsApp, Facebook Messenger, contact page"
             ],
             [
-              "**Tigit Motorbikes**: motorbike rental and tours, with a Hanoi office in Xuan Dinh ward",
-              "Riders wanting a bike for a few days to a month, including one-way trips between offices",
-              "Website in English and Vietnamese",
-              "Prices in US dollars by day, week and 30 days, the same at its Hanoi, Ho Chi Minh, Dalat and Danang offices. A US$100 card pre-authorisation per bike confirms the booking and US$50 is held at pickup",
-              "Phone, Facebook chat, contact page"
+              "**Tigit Motorbikes**: motorbike rental and tours, with a Hanoi office",
+              "Riders wanting a bike for a few days to a month, including trips that end at a different office",
+              "Website in English, with a Vietnamese version",
+              "[Prices in US dollars](https://tigitmotorbikes.com/prices) for 1, 7, 14 and 30 days. A US$100 pre-authorisation per bike confirms the booking, and US$50 is held at pickup",
+              "Contact page, Facebook chat"
             ],
             [
-              "**Sigo**: self-drive car platform. Its home page lists Hanoi with 300+ cars",
+              "**Sigo**: self-drive car platform",
               "Licensed drivers who want a car for a day, a weekend or a month",
               "Pages in Vietnamese",
-              "Hanoi page: 4-seat {{vnd:500000-1200000}} a day, 7-seat {{vnd:800000-1800000}}, monthly from about {{vnd:13000000-15000000}}. Deposit: a motorbike with papers worth about {{vnd:20000000}}, or {{vnd:15000000-30000000}} cash",
-              "Hotline, Zalo and email listed on its Hanoi page"
+              "[Hanoi page](https://www.sigo.vn/thue-xe-tu-lai-ha-noi): 4-seat {{vnd:500000-1200000}} a day, 7-seat {{vnd:800000-1800000}}, monthly about {{vnd:13000000-15000000}}. Deposit: a motorbike with papers worth about {{vnd:20000000}} or more, or {{vnd:15000000-30000000}} cash",
+              "Hotline, Zalo and email listed on its Hanoi page, or the app"
             ],
             [
               "**Mioto**: app for renting 4-7 seat cars, self-drive or with a driver",
               "Drivers who book by app, and anyone who wants a driver included",
               "Pages in Vietnamese",
-              "Prices and deposit appear per car in the app. Its public page did not show them",
+              "Prices and deposits are shown for each car in the app. [Its public page](https://www.mioto.vn/) did not show them",
               "Through the Mioto app and website"
             ],
             [
               "**Chungxe**: self-drive vehicle rental platform for Vietnam",
               "Licensed drivers comparing owners' listings",
               "Pages in Vietnamese",
-              "Prices appear per listing. Its public page did not show them",
+              "Prices are shown on each listing. [Its public page](https://chungxe.vn/) did not show them",
               "Through the Chungxe website and app"
             ],
             [
               "**Hanoi Car Rental**: private car with a professional driver. No self-drive mentioned",
               "Airport runs and day trips for people who do not want to drive",
-              "Not stated on its pages",
-              "Per car, not per day: airport to city centre from US$20, city sightseeing (7-8 hours) from US$59, Hanoi to Ha Long Bay from US$85",
-              "Hotline, WhatsApp and booking form"
+              "Driver languages for Hanoi are not stated on its pages",
+              "[Priced per car and per trip, not per day](https://hanoicarrental.com.vn/): airport to city centre from US$20, city sightseeing (7-8 hours) from US$59, Hanoi to Ha Long Bay from US$85",
+              "Hotline, WhatsApp and contact form"
             ],
             [
-              "**eno.vn**: classifieds marketplace for expats and locals",
-              "Anyone wanting to message a private owner or shop in their own language",
-              "Interface in 23 languages, with listings and chat machine-translated",
+              "**eno.vn**: classifieds marketplace for expats and locals (this is eno.vn's own row)",
+              "Anyone who wants to message a shop or private owner in their own language",
+              "Listings are shown in 23 languages, and chat is translated both ways",
               "Posting is currently free. Each listing shows the seller's own price",
               "In-app chat on the listing. Browse [vehicles](/c/vehicles) or [post what you need](/post)"
             ]
@@ -85,41 +92,7 @@
         },
         {
           "type": "p",
-          "text": "Daily rates move with the season and the model, so treat these as the providers' published prices on the day we read them. Ask the provider directly for the current figure before you book."
-        }
-      ]
-    },
-    {
-      "id": "car-on-rent-self-drive-or-driver",
-      "title": "How do I get a car on rent in Hanoi: self-drive or with a driver?",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Choose self-drive if you hold a licence that is valid in Vietnam for a car (class B) and want the car for a day or longer. Choose a car with a driver if you have no valid licence, or you only need an airport run or a day trip. Mioto and Sigo offer both. Chungxe presents itself as a self-drive platform, and Hanoi Car Rental lists only cars with a driver."
-        },
-        {
-          "type": "h3",
-          "text": "What do self-drive platforms ask for?"
-        },
-        {
-          "type": "p",
-          "text": "Sigo's Hanoi page lists an original Vietnamese citizen ID card and a valid licence of class B1 or higher. B1 is the older class name; since 2025 the car class is B. Renters must be 18 or older. For foreigners, the same page lists an international driving permit, a passport and the deposit the owner sets. Each owner on a platform can add their own conditions, so read the listing before you book."
-        },
-        {
-          "type": "h3",
-          "text": "How do weekday, weekend and monthly car prices compare?"
-        },
-        {
-          "type": "p",
-          "text": "According to Sigo, as of November 2026, small 4-seat cars such as a Kia Morning or VinFast Fadil start at about {{vnd:500000}} a day on weekdays. A Mazda 6 is about {{vnd:1100000}}, and 7-seaters run from about {{vnd:800000}} up to {{vnd:1800000}} for a VinFast VF9. Sigo says weekend and holiday prices can rise by 30-80%, depending on the owner. Standard cars rented by the month start at about {{vnd:13000000-15000000}} a month."
-        },
-        {
-          "type": "h3",
-          "text": "How is a car with a driver priced?"
-        },
-        {
-          "type": "p",
-          "text": "Drivers are usually priced per trip, not per day. Hanoi Car Rental's prices are per car and say 'from'. It lists Hanoi to Ninh Binh from US$59, Hanoi to Mai Chau from US$91 and Hanoi to Sapa from US$125. For multi-day trips you ask for a quote."
+          "text": "Daily rates change with the season and the model, so treat these as the providers' published prices on the day we read them. Ask the provider for the current price before you book. The US-dollar shops list large touring and dual-sport bikes. HIMOTO's listings are scooters, small Hondas and VinFast e-scooters."
         }
       ]
     },
@@ -129,11 +102,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hanoi's foreign-facing motorbike shops publish their prices in US dollars, and the price per day falls the longer you rent. Automatic scooters and small manual bikes are at the bottom of the range, and large adventure bikes at the top."
+          "text": "On HIMOTO's eno.vn listings, read on 14 December 2026, a Honda Wave Alpha costs {{vnd:130000}} a day, a Vision or Air Blade {{vnd:160000}} and a VinFast e-scooter {{vnd:200000}}. On the websites of Rentabike Vietnam and Tigit Motorbikes, read the same day, small scooters and Hondas cost US$5 to US$15 a day. Large adventure bikes cost more, and at Tigit the price per day falls the longer you rent."
         },
         {
           "type": "table",
-          "caption": "Motorbike prices as published on each shop's own website, read 29 November 2026",
+          "caption": "Prices from HIMOTO's eno.vn listings, read 14 December 2026, and from Rentabike's and Tigit's own websites, read 14 December 2026",
           "headers": [
             "Shop",
             "Day rates shown",
@@ -142,28 +115,84 @@
           ],
           "rows": [
             [
-              "Rentabike Vietnam",
-              "Honda Cub US$5, Wave Alpha US$7, Future, Vision, Lead or Air Blade US$10, Yamaha NVX US$15, Honda XR 150 US$20, CB 500X US$55",
-              "Rent bikes up to 150 cc for 3 weeks and the fourth week is free. Expat long-term rentals have mileage limits and stay in the city and nearby areas",
-              "Tourist: cash or passport held. Expat: one month's rent, plus proof of work and address"
+              "HIMOTO (official eno.vn partner, Hoan Kiem)",
+              "Wave Alpha {{vnd:130000}}; Vision, Air Blade {{vnd:160000}}; VinFast Feliz 2025, Evo Grand, Evo 200 Lite {{vnd:200000}} a day",
+              "Rent-to-own {{vnd:1200000}} a month, 6 to 24 months",
+              "Not stated in the listings. Ask HIMOTO in eno.vn chat"
             ],
             [
-              "Tigit Motorbikes",
-              "The one-day rates we could read ran from US$10 to US$60 a day",
-              "Separate 7-, 14- and 30-day rates per bike, at a lower price per day. Damage waiver costs extra",
-              "US$100 card pre-authorisation per bike at booking and US$50 at pickup. Cash, bank transfer or card accepted"
+              "[Rentabike Vietnam](https://rentabikevn.com/rental-package/long-term-rental/)",
+              "Honda Cub US$5, Wave Alpha US$7, Vision or Air Blade US$10, Yamaha NVX US$15, Honda XR 150 US$20, CB 500X US$55",
+              "Long-term (expat) rentals are offered. Ask Rentabike for the long-term price",
+              "[Tourist](https://rentabikevn.com/rental-terms/): cash or passport held. Expat: one month's rent, plus proof of employment and address"
+            ],
+            [
+              "[Tigit Motorbikes](https://tigitmotorbikes.com/prices)",
+              "1-day rates: Honda Blade US$10, SYM Shark 50cc US$13, Honda XR 150 US$18, CB 500X US$60",
+              "Separate 7, 14 and 30-day rates for each bike at a lower price per day. For example, a Blade costs US$8.15 a day over 30 days",
+              "US$100 pre-authorisation per bike at booking and US$50 at pickup"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Returning a bike to another city costs more. Tigit charges extra for drop-offs at other offices, and Rentabike accepts only cash deposits for one-way rentals. For a longer comparison of shops, deposits and the checks to make at handover across the country, see [motorbike rental in Vietnam](/guides/renting-a-motorbike-in-vietnam)."
+          "text": "One HIMOTO listing says the VinFast Evo 200 Lite needs no licence. That is the seller's claim. Ask which model it is and check [the licence guide](/guides/international-driving-permit-vietnam) before you ride."
+        },
+        {
+          "type": "h3",
+          "text": "Is renting by the month cheaper than by the day?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, at the shops that publish longer rates. According to [Tigit's price page](https://tigitmotorbikes.com/prices), as of December 2026, a Honda Blade costs US$10 for one day and US$8.15 a day on a 30-day rental. HIMOTO's eno.vn listings show a monthly rent-to-own plan, not a monthly rental rate. The listings read on 14 December 2026 gave no buyout terms, so ask HIMOTO in chat what happens at the end of the plan."
+        },
+        {
+          "type": "h3",
+          "text": "Does a one-way rental cost more?"
+        },
+        {
+          "type": "p",
+          "text": "At Tigit, yes. According to [Tigit's price page](https://tigitmotorbikes.com/prices), as of December 2026, a Honda XR 150 costs US$23 for one day when you start and finish at different offices, and US$18 when you return it to the same office. [Rentabike's terms](https://rentabikevn.com/rental-terms/) accept only cash deposits for one-way rentals and refund them by bank transfer. For a wider look at shops, deposits and handover checks across the country, see [motorbike rental in Vietnam](/guides/renting-a-motorbike-in-vietnam)."
         },
         {
           "type": "callout",
           "tone": "note",
           "title": "The damage waiver is not insurance",
-          "text": "Rentabike's terms say its optional damage waiver is non-refundable. The terms also list what it does not cover: third-party damage, theft, flood, fire, vandalism, natural disasters and personal injury. Ask any shop exactly what its waiver covers before you sign."
+          "text": "[Rentabike's terms](https://rentabikevn.com/rental-terms/) say its optional damage waiver is non-refundable. The terms list what it does not cover: third-party damage, loss or theft, flood, fire, vandalism, natural disasters and personal injury. Ask any shop exactly what its waiver covers before you sign."
+        }
+      ]
+    },
+    {
+      "id": "car-on-rent-self-drive-or-driver",
+      "title": "How do I get a car on rent in Hanoi: self-drive or with a driver?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Choose self-drive if you hold a licence that is valid in Vietnam for a car (class B) and want the car for a day or longer. Choose a car with a driver if you have no valid licence, or if you only need an airport run or a day trip. Mioto offers both. Sigo and Chungxe describe themselves as self-drive platforms. Hanoi Car Rental lists only cars with a driver."
+        },
+        {
+          "type": "h3",
+          "text": "What do self-drive platforms ask for?"
+        },
+        {
+          "type": "p",
+          "text": "For Vietnamese renters, [Sigo's Hanoi page](https://www.sigo.vn/thue-xe-tu-lai-ha-noi) asks for an original citizen ID card and a valid licence of class B1 or higher. B1 is the older name for the class; since 2025 the car class has been B. Renters under 18 are not accepted. For foreigners, the same page lists an international driving permit, a passport and the deposit the owner sets. Each owner on a platform can add their own conditions, so read the listing before you book."
+        },
+        {
+          "type": "h3",
+          "text": "How do weekday, weekend and monthly car prices compare?"
+        },
+        {
+          "type": "p",
+          "text": "According to [Sigo](https://www.sigo.vn/thue-xe-tu-lai-ha-noi), as of December 2026, small 4-seat cars such as a Kia Morning or VinFast Fadil start at about {{vnd:500000}} a day on weekdays. On the same page, 7-seaters cost from about {{vnd:800000}} for a Mitsubishi Xpander to {{vnd:1800000}} for a VinFast VF9. Sigo says weekend and holiday prices can be 30-80% higher, depending on the owner. Sigo's FAQ puts a standard car rented by the month at about {{vnd:13000000-15000000}} a month."
+        },
+        {
+          "type": "h3",
+          "text": "How is a car with a driver priced?"
+        },
+        {
+          "type": "p",
+          "text": "A car with a driver is usually priced per trip, not per day. [Hanoi Car Rental's prices](https://hanoicarrental.com.vn/) are per car and are given as starting prices. As of December 2026, it lists Hanoi to Ninh Binh from US$59, Hanoi to Mai Chau from US$91 and Hanoi to Sapa from US$125."
         }
       ]
     },
@@ -173,25 +202,25 @@
       "blocks": [
         {
           "type": "p",
-          "text": "You need a licence valid in Vietnam for the class of vehicle you rent. A visitor's licence counts only when it is backed by an international driving permit issued under the 1968 Vienna Convention. An international driving permit is a translation of your home licence, issued by your home country's motoring authority. Under [Article 57(8) of the 2024 Road Traffic Law (36/2024/QH15)](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57), you must carry it together with your national licence, valid for the vehicle class."
+          "text": "You need a licence that is valid in Vietnam for the class of vehicle you rent. A visitor's licence counts only with an international driving permit issued under the 1968 Vienna Convention. An international driving permit is a translation of your home licence, issued by your home country's motoring authority. [Article 57(8) of the 2024 Road Traffic Law (36/2024/QH15)](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57) says you must carry the permit together with your national licence, valid for the vehicle class."
         },
         {
           "type": "ul",
           "items": [
-            "**Class A1**: motorbikes up to 125 cc, or electric up to 11 kW. This covers most scooters, such as the Vision, Lead and Air Blade.",
-            "**Class A**: motorbikes over 125 cc. This covers bikes such as the Honda XR 150 and CB 500X.",
-            "**Class B**: cars carrying up to 8 people plus the driver."
+            "**Class A1**: motorbikes up to 125 cc. This covers most scooters, such as the Wave Alpha, Vision, Lead and Air Blade.",
+            "**Class A**: motorbikes over 125 cc, such as the Honda XR 150 and CB 500X.",
+            "**Class B**: cars with up to 8 passenger seats, plus the driver."
           ]
         },
         {
           "type": "p",
-          "text": "A permit covers only the classes printed on your home licence, so a car-only licence does not let you ride a motorbike. Permits issued under other conventions are not accepted, such as the 1949 convention, which is the one used in some countries. If you live in Vietnam, converting your home licence is the longer-term route. [Our IDP guide](/guides/international-driving-permit-vietnam) lists which countries qualify and what happens without a valid licence, and [Bằng lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) covers the same in Vietnamese."
+          "text": "A permit covers only the classes on your home licence. A car-only licence therefore does not let you ride a motorbike. Permits issued under other conventions, such as the 1949 convention, are not accepted. If you live in Vietnam, converting your home licence is the longer-term option. [Our IDP guide](/guides/international-driving-permit-vietnam) explains which countries qualify, how electric scooters are classed and what happens without a valid licence. [Bằng lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) covers the same in Vietnamese."
         },
         {
           "type": "callout",
           "tone": "warning",
           "title": "A shop renting to you is not proof that you are legal",
-          "text": "Rental shops and platforms set their own rules. Handing over a bike or car does not mean your licence is valid in Vietnam. The traffic police decide that, and so does your insurer when you make a claim."
+          "text": "Rental shops and platforms set their own rules, and a listing that says 'no licence needed' is the seller's claim. A shop handing you a bike or car does not mean your licence is valid in Vietnam. The traffic police decide that, and so does your insurer when you make a claim."
         }
       ]
     },
@@ -201,30 +230,30 @@
       "blocks": [
         {
           "type": "p",
-          "text": "A deposit is held until the vehicle comes back in the condition it left. The form depends on the provider: a card pre-authorisation, cash, a motorbike with its registration papers, or a document held at the shop. Get the deposit amount, what can be deducted from it and when it is returned written into the contract before you hand anything over."
+          "text": "The provider keeps a deposit until the vehicle comes back in the same condition it went out. The form depends on the provider: a card pre-authorisation, cash, a motorbike with its registration papers, or a document held at the shop. Before you hand anything over, get the contract to state the deposit amount, what can be deducted from it and when it will be returned."
         },
         {
           "type": "steps",
           "items": [
             {
               "title": "Meet in person and see the vehicle",
-              "text": "Go to the shop or meet the owner. Check the brakes, lights, horn, tyres and mirrors, and the fuel or charge level, before you agree to anything."
+              "text": "Go to the shop or meet the owner. Before you agree to anything, check the brakes, lights, horn, tyres and mirrors, and the fuel or charge level."
             },
             {
               "title": "Never pay a deposit before you have seen it",
-              "text": "Do not transfer a deposit or advance rent for a bike or car you have only seen in photos. As eno.vn's [safety page](/safety) puts it, never send money before you have checked what you are paying for."
+              "text": "Do not transfer a deposit or advance rent for a bike or car you have only seen in photos. eno.vn's [safety page](/safety) says the same: never send money before you have checked what you are paying for."
             },
             {
               "title": "Photograph everything at handover",
-              "text": "Take dated photos and a video of every scratch, the odometer and the fuel gauge, with the owner present, and keep the registration papers that come with the vehicle."
+              "text": "With the owner there, take dated photos and a video of every scratch, the odometer and the fuel gauge. Keep the registration papers that come with the vehicle."
             },
             {
               "title": "Get the terms in writing",
-              "text": "Write down the daily or monthly price, the deposit, the mileage or area limits, what the damage waiver covers and the return time. Ask for a receipt for the deposit."
+              "text": "Write down the daily or monthly price, the deposit, any mileage or area limits, what the damage waiver covers and the return time. For a rent-to-own plan, also write down who owns the bike during the plan and what happens if you stop paying. Ask for a receipt for the deposit."
             },
             {
               "title": "Return it the same way",
-              "text": "Return the vehicle with the agreed fuel, photograph it again with the owner present, and get the deposit back or a written note of any deductions before you leave."
+              "text": "Return the vehicle with the agreed fuel or charge and photograph it again with the owner there. Before you leave, get the deposit back or a written note of any deductions."
             }
           ]
         }
@@ -236,11 +265,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Yes, as a classifieds route. eno.vn is a marketplace for expats and locals where posting is currently free, and listings and chat are machine-translated, so you can write to a Hanoi owner in your own language. When we checked [the vehicles category](/c/vehicles) on 29 November 2026, it had no Hanoi rental listings. You can [post a wanted ad](/post) describing the bike or car and the dates you need, and owners can reply in the chat."
+          "text": "Yes. On 14 December 2026, HIMOTO, an official eno.vn partner, had 7 Hanoi rental listings on eno.vn at [/himoto](/himoto), all giving Hoan Kiem as the location. They were a Honda Wave Alpha at {{vnd:130000}} a day, Honda Vision and Air Blade scooters at {{vnd:160000}} a day, three VinFast e-scooters at {{vnd:200000}} a day, and a rent-to-own plan at {{vnd:1200000}} a month for 6 to 24 months. The listings did not state a deposit. You message HIMOTO in the chat on the listing, which is translated, and each deal is between you and HIMOTO."
         },
         {
           "type": "p",
-          "text": "eno.vn's official partner motorbike shops, The Extra Mile and Saigon Scooter Centre, are in Ho Chi Minh City, not Hanoi. If your trip includes Saigon, see [motorbike rental in Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city) and [car rental in Ho Chi Minh City](/car-rental-ho-chi-minh-city). Any deal made on eno.vn is between you and the owner, so the safety steps above apply."
+          "text": "Posting on eno.vn is currently free. If no listing fits, you can [post a wanted ad](/post) describing the bike or car and the dates you need, or browse [the vehicles category](/c/vehicles). eno.vn's other official partner motorbike shops, The Extra Mile and Saigon Scooter Centre, are in Ho Chi Minh City. If your trip includes Saigon, see [motorbike rental in Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city) and [car rental in Ho Chi Minh City](/car-rental-ho-chi-minh-city). Any deal made on eno.vn is between you and the shop or owner, so follow the safety steps above."
         }
       ]
     },
@@ -251,10 +280,10 @@
         {
           "type": "ul",
           "items": [
-            "Renting a home in Hanoi. For a flat, see [apartments for rent in Tay Ho](/guides/apartment-for-rent-in-tay-ho).",
-            "Buying a motorbike or car, or how to convert a foreign licence. Ask the provincial traffic police, and see [the IDP guide](/guides/international-driving-permit-vietnam) for the rules on converting.",
-            "Exact insurance cover. That depends on your policy, so get your insurer's answer in writing before you ride.",
-            "Rental prices in other cities. For Saigon, see [renting a motorbike in Ho Chi Minh City](/guides/renting-a-motorbike-in-ho-chi-minh-city) and [HCMC car rental with or without a driver](/guides/car-rental-with-driver-ho-chi-minh-city). Hanoi street addresses now use ward names: official addresses have used new ward names since July 2025, while people still say Tay Ho or Ba Dinh."
+            "Buying a motorbike or car. See [buying a used motorbike in Vietnam](/guides/buy-used-motorbike-vietnam).",
+            "Converting a foreign licence to a Vietnamese one. See [the IDP guide](/guides/international-driving-permit-vietnam).",
+            "Exact insurance cover. This depends on your policy, so get your insurer's answer in writing before you ride.",
+            "Rental prices in other cities. For Saigon, see [renting a motorbike in Ho Chi Minh City](/guides/renting-a-motorbike-in-ho-chi-minh-city) and [HCMC car rental with or without a driver](/guides/car-rental-with-driver-ho-chi-minh-city). Since July 2025, official Hanoi addresses have used new ward names, but people still say Tay Ho, Hoan Kiem or Ba Dinh."
           ]
         }
       ]
@@ -262,32 +291,36 @@
   ],
   "faqs": [
     {
-      "q": "How much does it cost to rent a car in Hanoi per day?",
-      "a": "Car rental prices in Hanoi depend on the model, the day and the platform. Sigo's Hanoi page, read in November 2026, lists 4-seat self-drive cars from a small hatchback up to a pickup, with 7-seaters costing more. Sigo says weekend and holiday prices can be 30 to 80 percent higher than weekdays. A car with a driver is usually priced per trip instead. The exact figures are in the costs table in this guide."
+      "q": "How much does it cost to rent a motorbike in Hanoi per day?",
+      "a": "On 14 December 2026, HIMOTO, an official eno.vn partner, listed a Honda Wave Alpha, Vision, Air Blade and three VinFast e-scooters for rent by the day in Hanoi, priced in đồng; the figures are in this guide's price table. On the same day, Rentabike Vietnam priced bikes from US$5 a day for a Honda Cub to US$55 for a Honda CB 500X. Tigit Motorbikes priced one day from US$10 for a Honda Blade to US$60 for a CB 500X."
     },
     {
-      "q": "Can foreigners rent a motorbike in Hanoi?",
-      "a": "Foreigners can rent motorbikes in Hanoi from shops such as Rentabike Vietnam in Tay Ho and Tigit Motorbikes, which price in US dollars and take deposits. To ride legally, a visitor needs an international driving permit issued under the 1968 Vienna Convention, carried with a home licence that covers motorbikes. Scooters up to 125 cc need class A1, and bigger bikes need class A, under Vietnam's 2024 Road Traffic Law."
+      "q": "How much does it cost to rent a car in Hanoi per day?",
+      "a": "Car rental prices in Hanoi depend on the model, the day and the platform. Sigo's Hanoi page, read in December 2026, lists 4-seat self-drive cars from small hatchbacks such as the Kia Morning upwards, and 7-seaters cost more. Sigo says weekend and holiday prices can be 30 to 80 percent higher than weekday prices. A car with a driver is usually priced per trip. The exact figures are in this guide's costs table."
+    },
+    {
+      "q": "I'm visiting Hanoi for a week and only have a car licence at home. Can I rent a scooter?",
+      "a": "A visitor with only a car licence cannot legally ride a scooter in Hanoi, even with an international driving permit. The permit covers only the classes on the home licence. Under Vietnam's 2024 Road Traffic Law, motorbikes up to 125 cc are class A1 and bigger bikes are class A. A shop may still rent out the scooter, but the traffic police and the insurer decide whether the rider is legal. A car with a driver needs no licence."
     },
     {
       "q": "Do I need an international driving permit to rent a car in Hanoi?",
-      "a": "A visitor driving a rented car in Hanoi needs an international driving permit issued by a 1968 Vienna Convention country, carried together with a valid national licence for cars. This is set by Article 57(8) of Vietnam's 2024 Road Traffic Law. Sigo's Hanoi page also lists an international driving permit and a passport for foreigners. Permits issued under the 1949 convention are not accepted in Vietnam."
+      "a": "A visitor driving a rented car in Hanoi needs an international driving permit issued under the 1968 Vienna Convention. The permit must be carried together with a valid national licence for cars. This rule is in Article 57(8) of Vietnam's 2024 Road Traffic Law. Sigo's Hanoi page also lists an international driving permit and a passport for foreign renters. Permits issued under the 1949 convention are not accepted in Vietnam."
     },
     {
-      "q": "Is it cheaper to rent a motorbike in Hanoi by the month?",
-      "a": "Renting a motorbike in Hanoi by the month is cheaper per day than renting by the day. Tigit Motorbikes publishes separate 7, 14 and 30-day rates, and the price per day falls as the rental gets longer. Rentabike Vietnam offers long-term expat rentals and, for bikes up to 150 cc, a free fourth week after three weeks. Rentabike's expat deposit equals one month's rent."
+      "q": "I'm moving to Hanoi for a year. Is it cheaper to rent a motorbike by the month?",
+      "a": "At shops that publish longer rates, renting a motorbike in Hanoi for longer costs less per day. Tigit Motorbikes lists separate 7, 14 and 30-day rates, and its daily price falls as the rental gets longer. Rentabike Vietnam offers long-term expat rentals with a deposit of one month's rent. On 14 December 2026, HIMOTO listed a rent-to-own plan on eno.vn for 6 to 24 months. Ask HIMOTO what happens at the end of the plan."
     },
     {
       "q": "Can I rent a car with a driver in Hanoi?",
-      "a": "Cars with drivers are available in Hanoi. Mioto describes itself as an app for 4 to 7 seat cars with or without a driver. Hanoi Car Rental lists only cars with a professional driver, priced per trip, such as an airport transfer, a city day or a run to Ha Long Bay or Ninh Binh. Hiring a car with a driver means you do not need a licence that is valid in Vietnam."
+      "a": "Yes, you can rent a car with a driver in Hanoi. Mioto describes itself as an app for 4 to 7 seat cars, with or without a driver. Hanoi Car Rental lists only cars with a professional driver and prices each trip, such as an airport transfer, a day in the city or a trip to Ha Long Bay or Ninh Binh. With a car and driver, you do not need a licence that is valid in Vietnam."
     },
     {
       "q": "Should I pay a deposit before seeing a rental motorbike in Hanoi?",
-      "a": "Never pay a deposit for a rental motorbike or car in Hanoi before you have seen the vehicle in person and agreed the terms in writing. Meet at the shop or with the owner, check the brakes, lights and tyres, and photograph any damage. Write down the deposit amount, what can be deducted and when it is returned, and ask for a receipt for the deposit."
+      "a": "Never pay a deposit for a rental motorbike or car in Hanoi before you have seen the vehicle in person and agreed the terms in writing. Meet at the shop or with the owner, check the brakes, lights and tyres, and photograph any damage. Write down the deposit amount, what can be deducted from it and when it will be returned. Ask for a receipt for the deposit."
     },
     {
       "q": "What deposit do Hanoi rental shops ask for?",
-      "a": "Hanoi rental deposits depend on the provider. Tigit Motorbikes places a card pre-authorisation of US$100 per bike at booking and US$50 at pickup. Rentabike Vietnam holds cash or a passport for tourist rentals and asks expats for one month's rent. Sigo's Hanoi page lists either a motorbike with its papers or a cash sum for self-drive cars."
+      "a": "Deposits at Hanoi rental shops depend on the provider. Tigit Motorbikes places a pre-authorisation of US$100 per bike at booking and US$50 at pickup. For tourist rentals, Rentabike Vietnam holds cash or a passport, and it asks expats for one month's rent. Sigo's Hanoi page lists either a motorbike with its papers or a cash sum for self-drive cars. On 14 December 2026, HIMOTO's eno.vn listings did not state a deposit."
     }
   ],
   "sources": [
@@ -297,22 +330,12 @@
       "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
     },
     {
-      "title": "Thuê xe tự lái Hà Nội",
-      "publisher": "Sigo",
-      "url": "https://www.sigo.vn/thue-xe-tu-lai-ha-noi"
-    },
-    {
-      "title": "Sigo: dịch vụ cho thuê xe tự lái",
-      "publisher": "Sigo",
-      "url": "https://sigo.vn/"
-    },
-    {
       "title": "Motorbike rental prices",
       "publisher": "Tigit Motorbikes",
       "url": "https://tigitmotorbikes.com/prices"
     },
     {
-      "title": "Tigit Motorbikes: motorbike rentals and tours",
+      "title": "Tigit Motorbikes: motorbike rental and tours",
       "publisher": "Tigit Motorbikes",
       "url": "https://tigitmotorbikes.com/"
     },
@@ -332,14 +355,14 @@
       "url": "https://rentabikevn.com/rental-package/long-term-rental/"
     },
     {
+      "title": "Thuê xe tự lái Hà Nội",
+      "publisher": "Sigo",
+      "url": "https://www.sigo.vn/thue-xe-tu-lai-ha-noi"
+    },
+    {
       "title": "Hanoi car rental with driver",
       "publisher": "Hanoi Car Rental",
       "url": "https://hanoicarrental.com.vn/"
-    },
-    {
-      "title": "Contact us",
-      "publisher": "Hanoi Car Rental",
-      "url": "https://hanoicarrental.com.vn/contact-us/"
     },
     {
       "title": "Mioto: ứng dụng cho thuê xe tự lái và có tài xế 4-7 chỗ",
@@ -350,13 +373,18 @@
       "title": "Chungxe: nền tảng cho thuê xe tự lái tại Việt Nam",
       "publisher": "Chungxe",
       "url": "https://chungxe.vn/"
+    },
+    {
+      "title": "Safety",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/safety"
     }
   ],
   "related": [
     "motorbike-licence-in-vietnam-for-foreigners",
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-06",
+  "lastChecked": "2026-12-14",
   "images": {
     "hero": {
       "id": "ecf7a01bdb8b0139da7a5c1d535919de8a254570a74c664a80e9080d365ef4c3",

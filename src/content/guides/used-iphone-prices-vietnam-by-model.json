@@ -239,6 +239,170 @@
       ]
     },
     {
+      "id": "used-iphone-prices-at-the-big-chains",
+      "title": "Used iPhone prices at the big chains",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "At four big phone chains on 13 December 2026, a used iPhone 11 128GB was priced at {{vnd:4990000-6790000}} and a used iPhone 17 Pro 256GB at {{vnd:24990000-28990000}}. Each range in the table runs from the lowest to the highest price that any of the four chains showed for that model and storage size. This table is separate from the eno.vn listings above: chain prices are a shop's own posted prices, with a shop warranty."
+        },
+        {
+          "type": "table",
+          "caption": "Prices shown on each chain's used-iPhone pages, read 13 Dec 2026 (CellphoneS, Di Dong Viet, Hoang Ha Mobile, FPT Shop)",
+          "headers": [
+            "Model",
+            "Storage",
+            "Lowest to highest across chains"
+          ],
+          "rows": [
+            [
+              "iPhone 11",
+              "128GB",
+              "{{vnd:4990000-6790000}}"
+            ],
+            [
+              "iPhone 12",
+              "64GB",
+              "{{vnd:5990000-6390000}}"
+            ],
+            [
+              "iPhone 12 Pro Max",
+              "128GB",
+              "{{vnd:10390000-11590000}}"
+            ],
+            [
+              "iPhone 13",
+              "128GB",
+              "{{vnd:7990000-9890000}}"
+            ],
+            [
+              "iPhone 14",
+              "128GB",
+              "{{vnd:9490000-11190000}}"
+            ],
+            [
+              "iPhone 14 Pro Max",
+              "256GB",
+              "{{vnd:14990000-18890000}}"
+            ],
+            [
+              "iPhone 15",
+              "128GB",
+              "{{vnd:12990000-14990000}}"
+            ],
+            [
+              "iPhone 15 Pro",
+              "128GB",
+              "{{vnd:14990000-18190000}}"
+            ],
+            [
+              "iPhone 15 Pro Max",
+              "256GB",
+              "{{vnd:18990000-21690000}}"
+            ],
+            [
+              "iPhone 16",
+              "128GB",
+              "{{vnd:15590000-17590000}}"
+            ],
+            [
+              "iPhone 16 Pro Max",
+              "256GB",
+              "{{vnd:21590000-25690000}}"
+            ],
+            [
+              "iPhone 17",
+              "256GB",
+              "{{vnd:22590000-22890000}}"
+            ],
+            [
+              "iPhone 17 Pro",
+              "256GB",
+              "{{vnd:24990000-28990000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The four chains do not show prices in the same way. [Hoàng Hà Mobile](https://hoanghamobile.com/kho-san-pham-cu/dien-thoai) shows only 'from' prices, so its figure is the cheapest unit of that model, not every unit. Most of the phones in [FPT Shop's used section](https://fptshop.com.vn/may-doi-tra) are display units. The Thế Giới Di Động used pages would not load on 13 December 2026, so that chain is not in the table. On 14 December 2026, [Thế Giới Di Động's used iPhone page](https://www.thegioididong.com/may-doi-tra/dtdd-apple-iphone) did load, with 'from' prices only."
+        },
+        {
+          "type": "p",
+          "text": "Chain prices change from day to day. On 14 December 2026, [Hoàng Hà Mobile's used phone list](https://hoanghamobile.com/kho-san-pham-cu/dien-thoai) showed an iPhone 12 Pro Max 128GB from {{vnd:9990000}} and an iPhone 16 Pro Max 256GB from {{vnd:22490000}}. Check the chain's own page on the day you buy."
+        },
+        {
+          "type": "h3",
+          "text": "What do the chains' condition labels mean?"
+        },
+        {
+          "type": "p",
+          "text": "Each chain uses its own labels, and none of them is a common standard. [CellphoneS](https://cellphones.com.vn/hang-cu/iphone.html) sells used iPhones as 'Cũ đẹp' (used, good), 'Cũ trầy xước' (used, scratched) and 'Cũ xước cấn' (used, scratched and dented). Its page does not define what each grade allows, so look at the phone before you pay."
+        },
+        {
+          "type": "p",
+          "text": "[Hoàng Hà Mobile](https://hoanghamobile.com/kho-san-pham-cu/dien-thoai) labels every phone 'Máy cũ' (used phone), with no grade. [FPT Shop](https://fptshop.com.vn/may-doi-tra) lists display units: according to its page, these are phones placed in a store for customers to try, then sold. The same page says FPT Shop also sells phones it bought back from customers."
+        },
+        {
+          "type": "h3",
+          "text": "Are LL/A and eSIM-only iPhones cheaper?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, at Di Động Việt they were, by a few per cent. On 14 December 2026, Di Động Việt priced its LL/A units below its standard used units of the same model, and its 'eSIM Only' units below the same phone with a physical SIM tray. The table shows the pairs we read on its product pages."
+        },
+        {
+          "type": "table",
+          "caption": "Di Động Việt used iPhone prices, standard unit and LL/A or eSIM Only unit, read on its product pages on 14 December 2026.",
+          "headers": [
+            "Model",
+            "Storage",
+            "Standard used unit",
+            "LL/A or eSIM Only unit"
+          ],
+          "rows": [
+            [
+              "[iPhone 15 Pro](https://didongviet.vn/may-cu-gia-re/iphone-15-pro-256gb-ll-a-cu.html)",
+              "256GB",
+              "{{vnd:19590000}}",
+              "LL/A: {{vnd:18390000}}"
+            ],
+            [
+              "[iPhone 16 Pro](https://didongviet.vn/may-cu-gia-re/iphone-16-pro-max-256gb-ll-a-cu.html)",
+              "128GB",
+              "{{vnd:20390000}}",
+              "LL/A: {{vnd:19990000}}"
+            ],
+            [
+              "[iPhone 16 Pro Max](https://didongviet.vn/may-cu-gia-re/iphone-16-pro-max-256gb-ll-a-cu.html)",
+              "256GB",
+              "{{vnd:24790000}}",
+              "LL/A: {{vnd:23590000}}"
+            ],
+            [
+              "[iPhone 14](https://didongviet.vn/may-cu-gia-re/iphone-14-128gb-esim-only-likenew.html)",
+              "128GB",
+              "{{vnd:10290000}}",
+              "eSIM Only: {{vnd:9990000}}"
+            ],
+            [
+              "[iPhone 15](https://didongviet.vn/may-cu-gia-re/iphone-15-128gb-esim-only-likenew.html)",
+              "128GB",
+              "{{vnd:14390000}}",
+              "eSIM Only: {{vnd:13590000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "So the eSIM Only units were {{vnd:300000-800000}} cheaper. An eSIM Only iPhone has no physical SIM tray. If you use a physical SIM card, ask the shop which version the phone is before you pay. The [eSIM and SIM guide](/esim-vietnam-guide) covers getting a Vietnamese number."
+        },
+        {
+          "type": "p",
+          "text": "According to [FPT Shop](https://fptshop.com.vn/tin-tuc/for-gamers/iphone-ma-lla-cua-nuoc-nao-197415), VN/A is the code for iPhones made for Vietnam, and LL/A is usually the US market. The Apple pages we read do not explain these codes, so treat that as the shop's explanation, not Apple's."
+        }
+      ]
+    },
+    {
       "id": "used-iphone-pro-max-prices",
       "title": "How much is a used iPhone 14 Pro Max, 12 Pro Max or 15 Pro Max?",
       "blocks": [
@@ -433,6 +597,55 @@
       ]
     },
     {
+      "id": "what-to-check-before-you-pay",
+      "title": "What to check before you pay",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check seven things on the phone itself, with the seller present, before any money changes hands. Each step below uses a screen or page that Apple describes on its own support site, so you do not need any special tool."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Check Activation Lock",
+              "text": "Turn the phone on. According to [Apple](https://support.apple.com/en-sa/108794), do not accept a phone that shows 'iPhone Locked to Owner'. If you see a passcode screen or the Home Screen, ask the seller to erase the phone completely. If setup asks for the previous owner's Apple Account, the seller must sign in or remove the phone from their account. The phone is ready to use when it shows the Hello screen."
+            },
+            {
+              "title": "Check the warranty",
+              "text": "Open Settings > General > AppleCare & Warranty, or enter the serial number at checkcoverage.apple.com, as [Apple](https://support.apple.com/en-gb/HT202710) describes. This shows whether any Apple cover is left."
+            },
+            {
+              "title": "Read Parts and Service History",
+              "text": "On a repaired phone, [Apple's Parts and Service History](https://support.apple.com/en-us/102658) appears in Settings > General > About (iOS 15.2 or later). It marks parts as Genuine, Used, Unknown or Unverified."
+            },
+            {
+              "title": "Check battery health",
+              "text": "According to [Apple](https://support.apple.com/en-us/106348), battery health is in Settings > Battery > Battery Health on the iPhone 15 and later, and in Settings > Battery > Battery Health & Charging on the iPhone 11 to 14."
+            },
+            {
+              "title": "Test Face ID",
+              "text": "Set up Face ID with your own face and unlock the phone with it. According to [Apple](https://support.apple.com/en-gb/105130), an alert that Face ID has an issue means the phone may need an update or a service."
+            },
+            {
+              "title": "Match the serial number and IMEI",
+              "text": "According to [Apple](https://support.apple.com/en-us/108037), the serial number and IMEI are in Settings > General > About, and the barcode label on the original box shows them too. Check that the numbers on the box match the phone."
+            },
+            {
+              "title": "Check the network lock",
+              "text": "Open Settings > General > About. According to [Apple](https://support.apple.com/en-gb/109316), 'No SIM restrictions' next to the network or carrier lock means the phone is unlocked. Test it with your own SIM card or eSIM before you pay."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Do not pay for a locked phone",
+          "text": "A phone stuck on 'iPhone Locked to Owner' or asking for someone else's Apple Account is not ready to use, whatever the price. Walk away unless the seller removes the lock in front of you."
+        }
+      ]
+    },
+    {
       "id": "where-to-buy-a-used-iphone-in-vietnam",
       "title": "Where can you buy a used iPhone in Vietnam?",
       "blocks": [
@@ -504,7 +717,7 @@
           "type": "ul",
           "items": [
             "Final sale prices: no source we read publishes what used iPhones actually sold for, only asking prices.",
-            "A step-by-step check of the phone itself (IMEI, iCloud lock, True Tone, speakers): this page covers prices. For checking the seller before you pay, see [how to check a seller before paying](/guides/check-seller-before-paying-vietnam).",
+            "A full hardware inspection (True Tone, speakers, cameras): the checks above use Apple's own screens only. For checking the seller before you pay, see [how to check a seller before paying](/guides/check-seller-before-paying-vietnam).",
             "iPhone 18 models and anything older than the iPhone 11.",
             "Trade-in values offered by chains when you hand in an old phone: ask the store, because offers change."
           ]
@@ -538,6 +751,10 @@
       "a": "Hoàng Hà Mobile, in May 2026, put the cut for a non-original iPhone screen or battery at about 10-20% of the price of an all-original phone. On the iPhone 11 and later, Settings > General > About shows Apple's Parts and Service History. That section marks a replaced part as Genuine, Used or Unknown. Apple says an Unknown part might lower the trade-in value."
     },
     {
+      "q": "I use a physical SIM card. Should I buy an eSIM Only used iPhone in Vietnam?",
+      "a": "An eSIM Only used iPhone has no physical SIM tray, so a physical SIM card will not fit it. On 14 December 2026, Di Động Việt priced its eSIM Only iPhone 14 and iPhone 15 128GB units slightly below the same phones with a SIM tray. If you want to keep a physical SIM card, ask the shop which version the phone is, or move your number to an eSIM first."
+    },
+    {
       "q": "Where can I find a used iPhone near me in Vietnam?",
       "a": "Used iPhones in Vietnam are sold by phone chains such as CellphoneS and Di Động Việt, which have branches in most cities, and on classifieds sites such as Chợ Tốt and eno.vn. Chains give a shop warranty. On classifieds sites you deal with the seller directly. eno.vn has a separate guide to iPhones for sale near you, listed by area."
     }
@@ -552,6 +769,31 @@
       "title": "iPhone Parts and Service History",
       "publisher": "Apple",
       "url": "https://support.apple.com/en-us/102658"
+    },
+    {
+      "title": "Activation Lock for iPhone and iPad",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-sa/108794"
+    },
+    {
+      "title": "Find information about your warranty or AppleCare plan",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-gb/HT202710"
+    },
+    {
+      "title": "If an alert says Face ID has an issue on your iPhone or iPad Pro",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-gb/105130"
+    },
+    {
+      "title": "Find the serial number or IMEI on your iPhone",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-us/108037"
+    },
+    {
+      "title": "How to unlock your iPhone for use with a different network provider",
+      "publisher": "Apple",
+      "url": "https://support.apple.com/en-gb/109316"
     },
     {
       "title": "Apple One (1) Year Limited Warranty",
@@ -569,9 +811,49 @@
       "url": "https://hoanghamobile.com/tin-tuc/nen-mua-iphone-cu-nao/"
     },
     {
+      "title": "Kho sản phẩm cũ: điện thoại",
+      "publisher": "Hoàng Hà Mobile",
+      "url": "https://hoanghamobile.com/kho-san-pham-cu/dien-thoai"
+    },
+    {
       "title": "iPhone cũ",
       "publisher": "Di Động Việt",
       "url": "https://didongviet.vn/iphone-cu"
+    },
+    {
+      "title": "iPhone 15 Pro 256GB LL/A Cũ",
+      "publisher": "Di Động Việt",
+      "url": "https://didongviet.vn/may-cu-gia-re/iphone-15-pro-256gb-ll-a-cu.html"
+    },
+    {
+      "title": "iPhone 16 Pro Max 256GB LL/A Cũ",
+      "publisher": "Di Động Việt",
+      "url": "https://didongviet.vn/may-cu-gia-re/iphone-16-pro-max-256gb-ll-a-cu.html"
+    },
+    {
+      "title": "iPhone 14 128GB eSIM Only Cũ",
+      "publisher": "Di Động Việt",
+      "url": "https://didongviet.vn/may-cu-gia-re/iphone-14-128gb-esim-only-likenew.html"
+    },
+    {
+      "title": "iPhone 15 128GB Cũ - eSIM Only",
+      "publisher": "Di Động Việt",
+      "url": "https://didongviet.vn/may-cu-gia-re/iphone-15-128gb-esim-only-likenew.html"
+    },
+    {
+      "title": "Máy cũ",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/may-doi-tra"
+    },
+    {
+      "title": "iPhone mã LL/A của nước nào và khác gì so với iPhone VN/A?",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/tin-tuc/for-gamers/iphone-ma-lla-cua-nuoc-nao-197415"
+    },
+    {
+      "title": "iPhone cũ giá rẻ",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/may-doi-tra/dtdd-apple-iphone"
     },
     {
       "title": "iPhone 14 Pro Max cũ giá rẻ like new chính hãng đang bán 12/2026",
@@ -594,7 +876,7 @@
         "id": "79c71fba839e7b99f7488b4d57257fc4d2b9dce2f9c7799e09ed9e8c50378de8",
         "w": 1448,
         "h": 1086,
-        "after": "repairs-face-id-and-the-box",
+        "after": "what-moves-the-price-of-a-used-iphone",
         "alt": "A stylized phone sits beside a wrench, a detached screen, a facial scanning symbol and an open box.",
         "caption": "Repairs, Face ID and the box when assessing a used iPhone."
       }

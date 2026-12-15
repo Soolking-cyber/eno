@@ -1,0 +1,369 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "The landlord and tenant arrange it together with the local police, and the landlord usually handles it with a copy of your ID. Agree on it on move-in day so it is not forgotten.",
+        "vi": "Chủ nhà và người thuê cùng thực hiện với công an khu vực, thường chủ nhà làm thủ tục với bản sao giấy tờ tùy thân của bạn. Hãy thống nhất ngay ngày nhận nhà để không bị quên."
+      },
+      "q": {
+        "en": "Who handles residence registration when renting in Vietnam?",
+        "vi": "Ai làm đăng ký cư trú khi thuê nhà ở Việt Nam?"
+      }
+    },
+    {
+      "a": {
+        "en": "Get a signed receipt, make sure the contract says when the deposit is returned, and photograph the flat and meters on day one. Send the photos to the landlord so both sides have the same record.",
+        "vi": "Lấy biên nhận có chữ ký, đảm bảo hợp đồng ghi rõ thời điểm hoàn cọc, và chụp ảnh căn hộ cùng đồng hồ điện nước ngay ngày đầu. Gửi ảnh cho chủ nhà để hai bên có cùng bằng chứng."
+      },
+      "q": {
+        "en": "How do I protect my rental deposit in Vietnam?",
+        "vi": "Làm sao để bảo vệ tiền cọc thuê nhà ở Việt Nam?"
+      }
+    },
+    {
+      "a": {
+        "en": "The readings on move-in day are where your bills start. A dated photo stops you paying for use before you arrived.",
+        "vi": "Chỉ số ngày nhận nhà là mốc bắt đầu tính tiền của bạn. Ảnh có ngày giờ giúp bạn không phải trả phần đã dùng trước khi bạn đến."
+      },
+      "q": {
+        "en": "Why photograph the electricity and water meters?",
+        "vi": "Vì sao phải chụp đồng hồ điện nước?"
+      }
+    },
+    {
+      "a": {
+        "en": "Photograph it, tell the landlord in writing the same day and agree when it will be fixed. Reporting it at once shows the fault was there before you.",
+        "vi": "Chụp ảnh, báo cho chủ nhà bằng tin nhắn ngay trong ngày và thống nhất thời gian sửa. Báo sớm cho thấy hỏng hóc có từ trước khi bạn ở."
+      },
+      "q": {
+        "en": "What if something is broken when I move in?",
+        "vi": "Nếu nhận nhà thấy đồ bị hỏng thì sao?"
+      }
+    }
+  ],
+  "kind": "checklist",
+  "slug": "apartment-move-in-checklist",
+  "intro": {
+    "en": "On move-in day, check the contract and deposit receipt, photograph the meter readings and the state of the flat, test every appliance, count the keys and agree residence registration with the landlord. Each of these is what you will need to point to when the deposit comes back.",
+    "vi": "Ngày nhận nhà, hãy kiểm tra hợp đồng và biên nhận tiền cọc, chụp chỉ số đồng hồ và hiện trạng căn hộ, thử từng thiết bị, đếm chìa khóa và thống nhất việc đăng ký cư trú với chủ nhà. Đây đều là những bằng chứng bạn cần khi nhận lại tiền cọc."
+  },
+  "title": {
+    "en": "Moving into a rented apartment in Vietnam: checklist",
+    "vi": "Nhận phòng căn hộ thuê ở Việt Nam: danh sách kiểm tra"
+  },
+  "related": [
+    "/rental-deposit-vietnam",
+    "/renting-an-apartment-vietnam-foreigner",
+    "/move-in-cost-calculator",
+    "/c/rentals"
+  ],
+  "version": 1,
+  "sections": [
+    {
+      "items": [
+        {
+          "why": {
+            "en": "Without your own copy you cannot show what was agreed on rent, term and notice.",
+            "vi": "Không có bản của mình, bạn khó chứng minh những gì đã thỏa thuận về giá thuê, thời hạn và báo trước."
+          },
+          "link": "/renting-an-apartment-vietnam-foreigner",
+          "text": {
+            "en": "Keep your own signed copy of the contract",
+            "vi": "Giữ một bản hợp đồng có chữ ký của cả hai bên"
+          }
+        },
+        {
+          "why": {
+            "en": "A cash payment with no receipt is easy to deny when the deposit is due back.",
+            "vi": "Trả tiền mặt không có biên nhận thì rất dễ bị chối khi đến lúc hoàn cọc."
+          },
+          "link": "/rental-deposit-vietnam",
+          "text": {
+            "en": "Get a signed receipt for the deposit and first rent",
+            "vi": "Lấy biên nhận có chữ ký cho tiền cọc và tiền thuê đầu tiên"
+          }
+        },
+        {
+          "why": {
+            "en": "Vague terms let the deposit be held back for reasons you never agreed to.",
+            "vi": "Điều khoản mơ hồ dễ khiến tiền cọc bị giữ lại vì những lý do bạn chưa từng đồng ý."
+          },
+          "text": {
+            "en": "Check the contract says when and how the deposit is returned",
+            "vi": "Kiểm tra hợp đồng ghi rõ khi nào và cách hoàn trả tiền cọc"
+          }
+        },
+        {
+          "why": {
+            "en": "Fees left unsaid often turn up on the first bill.",
+            "vi": "Những khoản không nói trước thường xuất hiện trong hóa đơn tháng đầu."
+          },
+          "link": "/move-in-cost-calculator",
+          "text": {
+            "en": "Confirm who pays for internet, cleaning, parking and building fees",
+            "vi": "Xác nhận ai trả tiền mạng, vệ sinh, gửi xe và phí quản lý"
+          }
+        }
+      ],
+      "title": {
+        "en": "Contract and deposit",
+        "vi": "Hợp đồng và tiền cọc"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "A dated photo stops you paying for the last tenant's use.",
+            "vi": "Ảnh có ngày giờ giúp bạn không phải trả phần điện của người thuê trước."
+          },
+          "text": {
+            "en": "Photograph the electricity meter reading",
+            "vi": "Chụp ảnh chỉ số đồng hồ điện"
+          }
+        },
+        {
+          "why": {
+            "en": "The water meter is often outside the flat and forgotten until the bill arrives.",
+            "vi": "Đồng hồ nước thường nằm ngoài căn hộ và hay bị quên cho đến khi có hóa đơn."
+          },
+          "text": {
+            "en": "Photograph the water meter reading",
+            "vi": "Chụp ảnh chỉ số đồng hồ nước"
+          }
+        },
+        {
+          "why": {
+            "en": "Some landlords set their own rate per unit, and agreeing it now avoids a dispute later.",
+            "vi": "Một số chủ nhà tự đặt giá mỗi số, thống nhất từ đầu giúp tránh tranh cãi về sau."
+          },
+          "text": {
+            "en": "Agree in writing how electricity and water are charged",
+            "vi": "Thỏa thuận bằng văn bản cách tính tiền điện, nước"
+          }
+        }
+      ],
+      "title": {
+        "en": "Meters and readings",
+        "vi": "Đồng hồ điện nước"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "Without photos from day one, old damage can be blamed on you.",
+            "vi": "Không có ảnh từ ngày đầu, hư hỏng cũ có thể bị tính cho bạn."
+          },
+          "text": {
+            "en": "Photograph every room, wall, floor and ceiling",
+            "vi": "Chụp ảnh từng phòng, tường, sàn và trần"
+          }
+        },
+        {
+          "why": {
+            "en": "Wide shots rarely show small marks clearly enough to settle a dispute.",
+            "vi": "Ảnh chụp xa hiếm khi thấy rõ vết nhỏ để giải quyết tranh chấp."
+          },
+          "text": {
+            "en": "Take close-ups of existing stains, cracks and scratches",
+            "vi": "Chụp cận cảnh vết bẩn, vết nứt và vết xước có sẵn"
+          }
+        },
+        {
+          "why": {
+            "en": "Damp spreads quickly in the rainy season and is costly to fix once it does.",
+            "vi": "Ẩm mốc lan rất nhanh vào mùa mưa và tốn kém khi đã lan rộng."
+          },
+          "text": {
+            "en": "Look for damp, mould and leaks under sinks and by windows",
+            "vi": "Kiểm tra ẩm mốc và rò rỉ dưới bồn rửa, quanh cửa sổ"
+          }
+        },
+        {
+          "why": {
+            "en": "Weak pressure or a slow drain is easier to have fixed before you move in.",
+            "vi": "Nước yếu hay thoát chậm dễ được sửa hơn nếu báo trước khi dọn vào."
+          },
+          "text": {
+            "en": "Run every tap, shower and drain, and flush the toilet",
+            "vi": "Mở thử mọi vòi nước, vòi sen, thoát nước và xả bồn cầu"
+          }
+        },
+        {
+          "why": {
+            "en": "A dated message shows both sides saw the state of the flat.",
+            "vi": "Tin nhắn có ngày giờ cho thấy cả hai bên đã biết hiện trạng căn hộ."
+          },
+          "text": {
+            "en": "Send the photos to the landlord by message the same day",
+            "vi": "Gửi ảnh cho chủ nhà qua tin nhắn ngay trong ngày"
+          }
+        }
+      ],
+      "title": {
+        "en": "State of the flat",
+        "vi": "Hiện trạng căn hộ"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "An air conditioner that needs servicing is the landlord's job only if you report it now.",
+            "vi": "Máy lạnh cần bảo dưỡng chỉ là trách nhiệm của chủ nhà nếu bạn báo ngay từ đầu."
+          },
+          "text": {
+            "en": "Turn on each air conditioner and check it cools",
+            "vi": "Bật từng máy lạnh và kiểm tra có mát không"
+          }
+        },
+        {
+          "why": {
+            "en": "A fault found weeks later is easily called your misuse.",
+            "vi": "Lỗi phát hiện sau vài tuần dễ bị cho là do bạn dùng sai."
+          },
+          "link": "/c/furniture-appliances",
+          "text": {
+            "en": "Test the water heater, fridge, washing machine and hob",
+            "vi": "Thử bình nóng lạnh, tủ lạnh, máy giặt và bếp"
+          }
+        },
+        {
+          "why": {
+            "en": "A dead socket or loose wiring is a safety risk as well as a nuisance.",
+            "vi": "Ổ cắm hỏng hay dây lỏng vừa bất tiện vừa nguy hiểm."
+          },
+          "text": {
+            "en": "Try every light switch and socket",
+            "vi": "Thử mọi công tắc đèn và ổ cắm"
+          }
+        },
+        {
+          "why": {
+            "en": "Getting a line fixed can take days, so find out before you need it.",
+            "vi": "Sửa đường mạng có thể mất vài ngày, nên cần biết sớm."
+          },
+          "text": {
+            "en": "Check the internet connection and router work",
+            "vi": "Kiểm tra mạng internet và bộ phát wifi hoạt động"
+          }
+        },
+        {
+          "why": {
+            "en": "A signed list stops arguments over what was there when you leave.",
+            "vi": "Danh sách có chữ ký tránh tranh cãi về đồ đạc khi trả nhà."
+          },
+          "link": "/furnishing-a-home-in-vietnam",
+          "text": {
+            "en": "List the furniture and appliances and both sign the list",
+            "vi": "Lập danh sách nội thất, thiết bị và cả hai bên cùng ký"
+          }
+        }
+      ],
+      "title": {
+        "en": "Appliances and furniture",
+        "vi": "Thiết bị và nội thất"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "Missing keys are often charged against the deposit at the end.",
+            "vi": "Chìa khóa thiếu thường bị trừ vào tiền cọc khi trả nhà."
+          },
+          "text": {
+            "en": "Count every key, card and remote and write the number down",
+            "vi": "Đếm mọi chìa khóa, thẻ từ, điều khiển và ghi lại số lượng"
+          }
+        },
+        {
+          "why": {
+            "en": "A key that does not fit is only noticed when you are locked out.",
+            "vi": "Chìa không vừa chỉ bị phát hiện khi bạn bị kẹt bên ngoài."
+          },
+          "text": {
+            "en": "Try each key in its lock, including the gate and mailbox",
+            "vi": "Thử từng chìa khóa, kể cả cổng và hộp thư"
+          }
+        },
+        {
+          "why": {
+            "en": "Old copies of the keys may still be in someone else's hands.",
+            "vi": "Chìa khóa cũ có thể vẫn còn trong tay người khác."
+          },
+          "text": {
+            "en": "Ask whether the locks were changed after the last tenant",
+            "vi": "Hỏi khóa đã được thay sau người thuê trước chưa"
+          }
+        },
+        {
+          "why": {
+            "en": "A locked gate late at night or no parking card is a daily problem.",
+            "vi": "Cổng khóa lúc khuya hay không có thẻ xe sẽ thành rắc rối hằng ngày."
+          },
+          "link": "/c/vehicles",
+          "text": {
+            "en": "Ask about gate hours and motorbike parking",
+            "vi": "Hỏi giờ đóng cổng và chỗ gửi xe máy"
+          }
+        }
+      ],
+      "title": {
+        "en": "Keys and access",
+        "vi": "Chìa khóa và ra vào"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "Residence registration is required, and the landlord usually needs your ID to do it.",
+            "vi": "Đăng ký cư trú là việc bắt buộc, và chủ nhà thường cần giấy tờ tùy thân của bạn để làm."
+          },
+          "text": {
+            "en": "Agree with the landlord how your residence is registered with the local police",
+            "vi": "Thống nhất với chủ nhà việc đăng ký cư trú với công an khu vực"
+          }
+        },
+        {
+          "why": {
+            "en": "Without a rule, every broken item becomes a negotiation.",
+            "vi": "Không thỏa thuận trước, mỗi lần hỏng hóc lại thành một lần thương lượng."
+          },
+          "text": {
+            "en": "Agree who pays for which repairs and how to report them",
+            "vi": "Thỏa thuận ai trả tiền sửa chữa gì và cách báo hỏng"
+          }
+        },
+        {
+          "why": {
+            "en": "A leak at night needs someone you can reach at once.",
+            "vi": "Rò nước ban đêm cần có người liên lạc được ngay."
+          },
+          "text": {
+            "en": "Save the contacts of the landlord and building manager",
+            "vi": "Lưu số liên lạc của chủ nhà và quản lý tòa nhà"
+          }
+        }
+      ],
+      "title": {
+        "en": "Registration and contacts",
+        "vi": "Đăng ký và liên lạc"
+      }
+    }
+  ],
+  "howItWorks": {
+    "en": "Go through the sections in order, ideally with the landlord or building manager in the flat, before you move your things in. Tick each check as you do it.\n\nThe list follows the usual points of dispute when a rental ends in Vietnam: deposit, utility bills, damage and missing items. Some checks link to the matching guides or listings on eno.vn.",
+    "vi": "Làm lần lượt từng phần, tốt nhất là cùng chủ nhà hoặc quản lý tòa nhà có mặt, trước khi chuyển đồ vào. Đánh dấu từng mục khi làm xong.\n\nDanh sách dựa trên những điểm hay xảy ra tranh chấp khi kết thúc hợp đồng thuê ở Việt Nam: tiền cọc, hóa đơn điện nước, hư hỏng và đồ bị thiếu. Một số mục dẫn đến bài hướng dẫn hoặc tin đăng phù hợp trên eno.vn."
+  },
+  "description": {
+    "en": "What to check on move-in day: meter readings, contract and deposit receipt, appliances, keys, residence registration and photos of the flat.",
+    "vi": "Những việc cần kiểm tra ngày nhận nhà: chỉ số đồng hồ, hợp đồng và biên nhận cọc, đồ dùng, chìa khóa, đăng ký cư trú và ảnh hiện trạng căn hộ."
+  },
+  "limitations": {
+    "en": "It does not replace reading your own contract in full.\nIt cannot find hidden faults such as wiring inside walls.\nHow residence registration is done can differ by ward, so ask the landlord or the local police.",
+    "vi": "Danh sách không thay thế việc đọc kỹ toàn bộ hợp đồng của bạn.\nDanh sách không phát hiện được lỗi ẩn như dây điện âm tường.\nCách đăng ký cư trú có thể khác nhau theo từng phường, hãy hỏi chủ nhà hoặc công an khu vực."
+  }
+}

@@ -62,6 +62,10 @@
           "type": "callout",
           "tone": "note",
           "text": "Once the work permit is issued, the rest of the teacher's paperwork follows. The Department of Home Affairs or your adviser can tell you exactly what your organisation must do and what it costs. The issuing authority always has the final word on any file."
+        },
+        {
+          "type": "p",
+          "text": "A language centre's own path, with the dossier, the timing and the fines step by step, is in [Hiring a foreign teacher for your centre in Vietnam](/guides/hiring-foreign-teachers-work-permit-costs-vietnam)."
         }
       ]
     },
@@ -323,6 +327,10 @@
           "type": "callout",
           "tone": "tip",
           "text": "Neither summary says how a file lodged before 5 December 2026 but decided afterwards is handled. If your start date falls around then, ask the Department of Home Affairs which decree it will apply, and file early in the 60-day window."
+        },
+        {
+          "type": "p",
+          "text": "Schools also have English targets for their own principals and leaders under Circular 94/2026: see [English requirements for school leaders in Vietnam](/guides/vietnam-school-leaders-english-requirements)."
         }
       ]
     },
@@ -456,7 +464,7 @@
     "english-teaching-contracts-in-vietnam",
     "discrimination-and-hiring-bias-in-teaching-jobs-in-vietnam"
   ],
-  "lastChecked": "2026-11-10",
+  "lastChecked": "2026-12-15",
   "images": {
     "hero": {
       "id": "dad5485fec1ddd32a1b1231b656c1780348c79d0598778cd9e88efd086af348a",

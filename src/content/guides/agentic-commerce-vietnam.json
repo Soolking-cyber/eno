@@ -1,0 +1,421 @@
+{
+  "slug": "agentic-commerce-vietnam",
+  "title": "Agentic commerce in Vietnam: what works for a small shop",
+  "description": "What agentic commerce means for a small shop in Vietnam, what AI assistants can and cannot do here in December 2026, and a checklist for one afternoon.",
+  "h1": "Agentic commerce in Vietnam: what it is, what already works here, and how a small shop gets ready",
+  "eyebrow": "Selling with AI",
+  "intro": "Agentic commerce is shopping in which an AI assistant searches, compares and, where allowed, buys for a customer; in December 2026, shoppers in Vietnam can search and compare this way, but not pay inside the chat. The in-chat checkout pages of OpenAI, Google and Shopify that we read on 14 December 2026 name the United States, Canada and Australia, not Vietnam. A small shop can still get ready today: clear product data, one channel that AI assistants can read, and its own way to take payment and deliver.",
+  "keyPoints": [
+    "**Agentic commerce** means an AI assistant such as ChatGPT, Gemini or Claude does part of the shopping: it searches, compares and, where the platform allows it, pays.",
+    "**Buying inside the chat is not open to shoppers in Vietnam** as of 14 December 2026. [Google](https://support.google.com/merchants/answer/16837055?hl=en) lists the US, Canada and Australia for its AI Mode checkout, and [Shopify](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt) needs a store that sells to US customers for ChatGPT.",
+    "**OpenAI stepped back from in-chat checkout** on 24 March 2026 and now lets merchants use their own checkout, according to [OpenAI](https://openai.com/index/powering-product-discovery-in-chatgpt/).",
+    "**Three open standards** carry this work: MCP connects assistants to data and tools, and UCP and ACP describe how an agent and a shop agree on a sale.",
+    "**Agentic commerce was the theme of VOBF 2026**, held by [VECOM](https://vecom.vn/vobf-2026-quy-tu-hang-nghin-dai-bieu-thao-luan-xu-huong-agentic-commerce-va-tuong-lai-thuong-mai-dien-tu-viet-nam) in Hà Nội on 27 May and Ho Chi Minh City on 29 May 2026.",
+    "What a shop can do today: put clear product data on a page AI assistants can read, choose a channel from the table below, and keep payment and delivery in its own hands."
+  ],
+  "sections": [
+    {
+      "id": "what-is-agentic-commerce",
+      "title": "What is agentic commerce?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Agentic commerce is buying and selling where an **AI agent** does steps for the customer. The customer says what they want, and the assistant searches, compares and, where the platform allows it, places the order. The agent works within limits the customer sets."
+        },
+        {
+          "type": "p",
+          "text": "The word \"agentic\" comes from agentic AI. At VOBF 2026, VECOM chairman Trần Trọng Tuyến described it as a generation of AI that can plan, make decisions and carry out tasks on its own, according to [VECOM](https://vecom.vn/vobf-2026-quy-tu-hang-nghin-dai-bieu-thao-luan-xu-huong-agentic-commerce-va-tuong-lai-thuong-mai-dien-tu-viet-nam)."
+        },
+        {
+          "type": "h3",
+          "text": "How is it different from a chatbot on my Facebook page?"
+        },
+        {
+          "type": "p",
+          "text": "A shop chatbot answers questions about one shop. An AI agent works for the buyer and looks at many shops at once. It reads product names, prices, stock and policies, compares them, and suggests what fits. If your product data is unclear or hidden, the agent has less to work with."
+        },
+        {
+          "type": "h3",
+          "text": "What does the agent need from a shop?"
+        },
+        {
+          "type": "p",
+          "text": "An agent needs facts it can read: product name, price, size or variant, stock, photos, delivery area and return policy. For example, [Shopify](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts) requires a store's terms of service, privacy policy and return and refund policy to be filled in before its products go to any AI channel."
+        }
+      ]
+    },
+    {
+      "id": "vobf-2026",
+      "title": "What was VOBF 2026 and why does it matter?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "VOBF 2026 was Vietnam's online business forum, and its theme was \"Agentic Commerce – Tăng trưởng thần tốc\" (agentic commerce, rapid growth). It was run by the Vietnam E-commerce Association (VECOM) under the direction of the Ministry of Industry and Trade, according to [VECOM](https://vecom.vn/vobf-2026-quy-tu-hang-nghin-dai-bieu-thao-luan-xu-huong-agentic-commerce-va-tuong-lai-thuong-mai-dien-tu-viet-nam)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Dates:** Hà Nội on 27 May 2026 and Ho Chi Minh City on 29 May 2026.",
+            "**Who came:** VECOM says the forum drew thousands of delegates. It gives no exact count.",
+            "**Partners named by VECOM:** Vinalink, IMGroup, VNNIC, Canva and Sapo, among others."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For a small shop, the forum matters as a signal. Vietnam's e-commerce association now treats AI agents as the next step for online selling. The tools that let an agent pay for a Vietnamese buyer are not open yet. See the next section for what is."
+        }
+      ]
+    },
+    {
+      "id": "what-works-in-vietnam",
+      "title": "What already works in Vietnam, and what does not?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In Vietnam today, a customer can use an AI assistant to search and compare products. Paying inside the chat is a different matter: every in-chat checkout programme we read on 14 December 2026 is limited to other countries."
+        },
+        {
+          "type": "table",
+          "caption": "In-chat shopping features and where they work, as read on each provider's page on 14 December 2026",
+          "headers": [
+            "Feature",
+            "What it does",
+            "Where it works",
+            "Who says so"
+          ],
+          "rows": [
+            [
+              "ChatGPT Instant Checkout",
+              "Buy from a merchant inside ChatGPT",
+              "Launched 29 September 2025 for eligible US users buying from US Etsy sellers",
+              "[OpenAI](https://openai.com/index/buy-it-in-chatgpt/)"
+            ],
+            [
+              "ChatGPT after March 2026",
+              "Merchants use their own checkout; ChatGPT focuses on product discovery",
+              "Change announced 24 March 2026; no countries named",
+              "[OpenAI](https://openai.com/index/powering-product-discovery-in-chatgpt/)"
+            ],
+            [
+              "Google UCP-powered checkout",
+              "A checkout button on eligible listings in AI Mode and Gemini",
+              "Products with eligibility in the US, Canada and Australia; select merchants only",
+              "[Google](https://support.google.com/merchants/answer/16837055?hl=en)"
+            ],
+            [
+              "Shopify agentic storefronts to ChatGPT",
+              "Shopify products shown in ChatGPT, with checkout in or out of the chat",
+              "The store must sell to US customers; it can be based outside the US",
+              "[Shopify](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt)"
+            ],
+            [
+              "eno in ChatGPT or Claude",
+              "Search eno.vn listings in plain words, see prices in đồng, message the seller",
+              "Sellers in Vietnam; payment and delivery are arranged by buyer and seller",
+              "eno.vn's own business page, [eno for business](/ucp)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "So what can a Vietnamese customer do with an assistant today?"
+        },
+        {
+          "type": "p",
+          "text": "A customer can ask an assistant to find a product, compare options and explain the differences. The assistant then sends them to a shop, a page or a chat to finish the purchase. That is why clear, readable product data matters now, even before in-chat payment arrives."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Dates move fast",
+          "text": "These programmes changed several times in 2025 and 2026. OpenAI launched in-chat checkout in September 2025 and stepped back from it in March 2026. Check the provider's own page before you plan around any of them."
+        }
+      ]
+    },
+    {
+      "id": "open-standards",
+      "title": "MCP, UCP and ACP: the open standards in plain words",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Three open standards decide how AI assistants talk to shops. You do not need to build any of them yourself, but you will see the names in offers from software sellers."
+        },
+        {
+          "type": "h3",
+          "text": "MCP (Model Context Protocol)"
+        },
+        {
+          "type": "p",
+          "text": "MCP is an open-source standard for connecting AI applications to outside systems, such as data, tools and workflows, according to [the MCP project](https://modelcontextprotocol.io/docs/getting-started/intro). Assistants including Claude and ChatGPT support it, so a shop's catalogue published through MCP can be read by them."
+        },
+        {
+          "type": "h3",
+          "text": "Universal Commerce Protocol (UCP)"
+        },
+        {
+          "type": "p",
+          "text": "UCP describes itself as a common language for platforms, agents and businesses, covering catalogue search, cart building, checkout and order management, according to [ucp.dev](https://ucp.dev/). Its co-developers listed there include Google, Shopify, Etsy, Walmart, Microsoft and Stripe, and it builds on standards such as MCP."
+        },
+        {
+          "type": "h3",
+          "text": "Agentic Commerce Protocol (ACP)"
+        },
+        {
+          "type": "p",
+          "text": "ACP is an open standard for commerce between buyers, AI agents and businesses, developed by Stripe and OpenAI under the Apache 2.0 licence, according to [agenticcommerce.dev](https://www.agenticcommerce.dev/). The business stays the merchant of record and keeps control of what it sells and how orders are filled."
+        }
+      ]
+    },
+    {
+      "id": "ways-to-be-found",
+      "title": "Ways a small shop can be found by AI assistants",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "There are four common ways for a shop in Vietnam to put its products where AI assistants can read them. Each has different work, cost and limits. The table sets out each one's own facts; which fits depends on your buyers and your time."
+        },
+        {
+          "type": "table",
+          "caption": "Four ways to be found by AI assistants, as read on each provider's page on 14 December 2026",
+          "headers": [
+            "Way",
+            "Work needed",
+            "Cost",
+            "Who it suits",
+            "Limits"
+          ],
+          "rows": [
+            [
+              "Your own website with clear product data",
+              "One page per product with name, price, variants, stock, photos, delivery area and return policy",
+              "Varies with domain, hosting and any developer time; ask your web provider",
+              "Shops that want full control of their pages and customer contact",
+              "You build and update everything; in-chat checkout depends on programmes not open in Vietnam"
+            ],
+            [
+              "A shop builder that supports agent checkout (for example Shopify)",
+              "Set up a store, fill in policies, keep products eligible for Shopify Catalog",
+              "[Shopify's Vietnam pricing page](https://www.shopify.com/vn/pricing) lists plans in US dollars, starting with Basic",
+              "Shops that sell to buyers in the US or other countries the AI channels cover",
+              "For ChatGPT, the store must sell to US customers, according to [Shopify](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt)"
+            ],
+            [
+              "Big marketplaces (for example Shopee, TikTok Shop)",
+              "Open a seller account, list products, follow platform rules",
+              "Fees per order, set by category; Shopee changed fixed and transaction fees and TikTok Shop changed commission from 9 May 2026, according to [Sapo](https://www.sapo.vn/blog/cap-nhat-phi-san-tmdt-thang-5-2026)",
+              "Shops whose buyers already shop on these platforms",
+              "Fee tables change; check the platform's seller centre before you set prices"
+            ],
+            [
+              "eno for business ([/ucp](/ucp)), eno.vn's own service",
+              "Send the link of your website, Facebook page or online shop, then check the products eno's team lists",
+              "Listing on eno.vn without charge, as eno.vn's business page says today",
+              "Sellers in Vietnam who want buyers using eno in ChatGPT or Claude to find them",
+              "Payment and courier booking are not in the chat; buyer and seller arrange them"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "When does another way fit more than eno?"
+        },
+        {
+          "type": "p",
+          "text": "If you sell to buyers in the US and want checkout inside ChatGPT or Google's AI Mode, a shop builder that supports agent checkout fits that goal. If most of your buyers already use a marketplace, keep your products there. You can use more than one way at the same time."
+        }
+      ]
+    },
+    {
+      "id": "what-eno-does",
+      "title": "What eno does for a small shop",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eno.vn is a classifieds marketplace for expats and locals in Vietnam, and [eno for business](/ucp) lists a shop's products there so AI assistants connected to eno can read them. These are the facts, as the page shows them on 14 December 2026."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Getting listed:** you send the link of your website, Facebook page or online shop. eno's team lists your products on eno.vn without charge. You check them and can change anything before they go live.",
+            "**Being found:** a customer who uses eno inside ChatGPT or Claude can search the listings in plain words, get the ones that fit, with prices in đồng, and message you.",
+            "**Languages:** listings are shown in 23 languages, and chat is translated both ways between buyer and seller.",
+            "**Running the shop from an assistant:** with eno connected, you can ask ChatGPT or Claude to add a product, change a price or photos, mark an item sold, and read and answer buyers.",
+            "**What sells there:** rentals, vehicles, electronics, food, jobs, services, furniture and other goods from sellers in Vietnam.",
+            "**Open standards:** eno.vn publishes its catalogue for AI assistants through MCP and the Universal Commerce Protocol."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Not available yet",
+          "text": "Paying and booking a courier inside the chat are not available on eno yet. You and the buyer arrange payment and delivery yourselves, as you do today."
+        }
+      ]
+    },
+    {
+      "id": "afternoon-checklist",
+      "title": "A checklist for one afternoon",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You can get a small shop ready for AI assistants in one afternoon. The work is mostly about clear facts, not new software."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "List your products in one sheet",
+              "text": "For each product, write the name, price in đồng, sizes or colours, how many you have, and two or three clear photos."
+            },
+            {
+              "title": "Write your shop rules",
+              "text": "Write where you deliver, how long it takes, how buyers pay and your return policy. AI channels such as [Shopify's](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts) require these policies before products appear."
+            },
+            {
+              "title": "Put the facts where they can be read",
+              "text": "Put the product names, prices and rules as text on your website, Facebook page or shop, not only inside images."
+            },
+            {
+              "title": "Ask an assistant about your own products",
+              "text": "Ask ChatGPT, Gemini or Claude to find a product like yours in your city. Note what it says about your shop and what it gets wrong."
+            },
+            {
+              "title": "Fix what was wrong",
+              "text": "Correct old prices, sold-out items and missing sizes on your pages."
+            },
+            {
+              "title": "Choose one channel from the table",
+              "text": "Pick one way to be found from the table above, for example sending your shop link to [eno for business](/ucp), and finish setting it up."
+            },
+            {
+              "title": "Set a date to check again",
+              "text": "Write a date in three months to recheck which in-chat checkout programmes now cover Vietnam."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Tax, invoices and business registration for online sellers: ask your accountant or local tax office.",
+            "Exact marketplace fees for your category: the platform's seller centre has the current table.",
+            "Building your own MCP or UCP server: the [MCP documentation](https://modelcontextprotocol.io/docs/getting-started/intro) and [ucp.dev](https://ucp.dev/) are the places to start."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is agentic commerce in simple words?",
+      "a": "Agentic commerce is shopping where an AI assistant such as ChatGPT, Gemini or Claude does steps for the customer. The assistant searches for products, compares prices and options, and, where the platform allows it, places the order. The customer sets the limits. In Vietnam in December 2026, customers can use assistants to search and compare, but the in-chat payment programmes run by OpenAI, Google and Shopify do not cover buyers in Vietnam."
+    },
+    {
+      "q": "Can customers in Vietnam buy inside ChatGPT?",
+      "a": "Customers in Vietnam cannot pay a shop inside ChatGPT as of 14 December 2026. OpenAI launched Instant Checkout for US users in September 2025, then said on 24 March 2026 that merchants could use their own checkout while it focused on product discovery. Shopify's ChatGPT channel needs a store that sells to US customers. A Vietnamese customer can still use ChatGPT to find and compare products, then buy from the shop directly."
+    },
+    {
+      "q": "Is agentic commerce available in Vietnam yet?",
+      "a": "Agentic commerce is partly available in Vietnam. AI assistants can already search and compare products for customers here. In-chat checkout is not: Google's AI Mode checkout lists products with eligibility in the US, Canada and Australia, as read on Google's merchant help page on 14 December 2026. The Vietnam E-commerce Association made agentic commerce the theme of its VOBF 2026 forum in May 2026."
+    },
+    {
+      "q": "I run a small clothes shop in Da Nang with only a Facebook page. How can AI assistants find my products?",
+      "a": "A small shop with only a Facebook page can start by writing each product's name, price, sizes, stock, delivery area and return policy as text, not only in photos. Then ask an assistant to find a product like yours and fix what it gets wrong. eno for business also accepts a Facebook page link: eno's team lists the products on eno.vn, and customers who use eno in ChatGPT or Claude can find and message the shop."
+    },
+    {
+      "q": "What is the difference between MCP, UCP and ACP?",
+      "a": "MCP, the Model Context Protocol, is an open standard that connects AI assistants such as Claude and ChatGPT to outside data and tools. The Universal Commerce Protocol, co-developed by Google, Shopify and others, covers catalogue search, carts, checkout and order management. The Agentic Commerce Protocol, developed by Stripe and OpenAI, lets businesses offer checkout to AI agents while staying the merchant of record. UCP builds on MCP."
+    },
+    {
+      "q": "I already sell on Shopee. Do I need to do anything else for AI shopping assistants?",
+      "a": "Selling on Shopee and being ready for AI shopping assistants are separate jobs. Shopee sets its own fees by category, and it changed them in May 2026, according to Sapo. Being readable by assistants means clear product facts in a place they can read, such as your own pages or a catalogue published for assistants. A shop can keep its Shopee store and add one more channel; the choice depends on where its buyers search."
+    },
+    {
+      "q": "What was VOBF 2026 about?",
+      "a": "VOBF 2026, the Vietnam Online Business Forum, had agentic commerce as its theme: \"Agentic Commerce – Tăng trưởng thần tốc\". The Vietnam E-commerce Association (VECOM) ran it under the direction of the Ministry of Industry and Trade, in Hà Nội on 27 May 2026 and in Ho Chi Minh City on 29 May 2026. VECOM said the forum drew thousands of delegates and described agentic AI as the next step for e-commerce."
+    }
+  ],
+  "sources": [
+    {
+      "title": "VOBF 2026 quy tụ hàng nghìn đại biểu, thảo luận xu hướng Agentic Commerce và tương lai thương mại điện tử Việt Nam",
+      "publisher": "Vietnam E-commerce Association (VECOM)",
+      "url": "https://vecom.vn/vobf-2026-quy-tu-hang-nghin-dai-bieu-thao-luan-xu-huong-agentic-commerce-va-tuong-lai-thuong-mai-dien-tu-viet-nam"
+    },
+    {
+      "title": "Powering product discovery in ChatGPT",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/powering-product-discovery-in-chatgpt/"
+    },
+    {
+      "title": "Buy it in ChatGPT: Instant Checkout and the Agentic Commerce Protocol",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/buy-it-in-chatgpt/"
+    },
+    {
+      "title": "About the Universal Commerce Protocol (UCP) and UCP-powered checkout feature on Google",
+      "publisher": "Google Merchant Center Help",
+      "url": "https://support.google.com/merchants/answer/16837055?hl=en"
+    },
+    {
+      "title": "Agentic storefronts",
+      "publisher": "Shopify Help Center",
+      "url": "https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts"
+    },
+    {
+      "title": "Selling on ChatGPT: requirements",
+      "publisher": "Shopify Help Center",
+      "url": "https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt"
+    },
+    {
+      "title": "What is the Model Context Protocol (MCP)?",
+      "publisher": "Model Context Protocol",
+      "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+      "title": "Universal Commerce Protocol",
+      "publisher": "UCP",
+      "url": "https://ucp.dev/"
+    },
+    {
+      "title": "Agentic Commerce Protocol",
+      "publisher": "Stripe and OpenAI",
+      "url": "https://www.agenticcommerce.dev/"
+    },
+    {
+      "title": "Bảng giá Shopify",
+      "publisher": "Shopify",
+      "url": "https://www.shopify.com/vn/pricing"
+    },
+    {
+      "title": "Cập nhật phí sàn TMĐT tháng 5/2026",
+      "publisher": "Sapo",
+      "url": "https://www.sapo.vn/blog/cap-nhat-phi-san-tmdt-thang-5-2026"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-15",
+  "images": {
+    "hero": {
+      "id": "22125bf818e5f9adcbe9b7312c2ee0654a9681667a634b58c247478200d079a1",
+      "w": 1672,
+      "h": 941,
+      "alt": "A shopper compares product cards beside an abstract AI symbol, with a small shop, wallet and delivery parcel nearby.",
+      "caption": "AI-assisted discovery and comparison, with the shop handling payment and delivery."
+    },
+    "figures": [
+      {
+        "id": "dbbcd0a2b75e291fafb204a41117d7540b84109aef2bd93ff701c137aaa2b2dc",
+        "w": 1448,
+        "h": 1086,
+        "after": "ways-to-be-found",
+        "alt": "A single path carries pictorial product cards from a small shop toward an AI symbol beneath a magnifying glass.",
+        "caption": "Clear product data and one readable channel help AI assistants find a shop."
+      }
+    ]
+  }
+}

@@ -1,0 +1,421 @@
+{
+  "slug": "agentic-commerce-la-gi",
+  "title": "Agentic commerce là gì? Cửa hàng nhỏ ở Việt Nam cần biết",
+  "description": "Agentic commerce là gì, trợ lý AI làm được và chưa làm được gì ở Việt Nam tháng 12 năm 2026, cùng danh sách việc cho shop nhỏ làm trong một buổi chiều.",
+  "h1": "Agentic commerce ở Việt Nam: là gì, đã dùng được gì và cửa hàng nhỏ chuẩn bị thế nào",
+  "eyebrow": "Bán hàng với AI",
+  "intro": "Agentic commerce là hình thức mua sắm trong đó trợ lý AI tìm, so sánh và, khi được phép, mua hàng thay khách; tháng 12 năm 2026, người mua ở Việt Nam tìm và so sánh được như vậy nhưng chưa thanh toán được ngay trong chat. Các trang thanh toán trong chat của OpenAI, Google và Shopify chúng tôi đọc ngày 14 tháng 12 năm 2026 chỉ nêu Hoa Kỳ, Canada và Úc, không nêu Việt Nam. Cửa hàng nhỏ vẫn có thể chuẩn bị ngay: dữ liệu sản phẩm rõ ràng, một kênh AI đọc được, cách thu tiền và giao hàng riêng.",
+  "keyPoints": [
+    "**Agentic commerce** là khi một trợ lý AI như ChatGPT, Gemini hay Claude làm một phần việc mua sắm: tìm kiếm, so sánh và, nếu nền tảng cho phép, thanh toán.",
+    "**Người mua ở Việt Nam chưa mua được ngay trong chat** tính đến 14 tháng 12 năm 2026. [Google](https://support.google.com/merchants/answer/16837055?hl=en) nêu Mỹ, Canada và Úc cho thanh toán trong AI Mode, còn [Shopify](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt) yêu cầu cửa hàng bán cho khách Mỹ để dùng với ChatGPT.",
+    "**OpenAI đã lùi một bước với thanh toán trong chat** vào ngày 24 tháng 3 năm 2026 và nay cho người bán dùng trang thanh toán riêng, theo [OpenAI](https://openai.com/index/powering-product-discovery-in-chatgpt/).",
+    "**Ba chuẩn mở** làm nền cho việc này: MCP kết nối trợ lý với dữ liệu và công cụ, còn UCP và ACP mô tả cách một agent và một cửa hàng thống nhất một giao dịch bán.",
+    "**Agentic commerce là chủ đề của VOBF 2026**, do [VECOM](https://vecom.vn/vobf-2026-quy-tu-hang-nghin-dai-bieu-thao-luan-xu-huong-agentic-commerce-va-tuong-lai-thuong-mai-dien-tu-viet-nam) tổ chức tại Hà Nội ngày 27 tháng 5 và TP. Hồ Chí Minh ngày 29 tháng 5 năm 2026.",
+    "Việc một cửa hàng làm được ngay: đưa dữ liệu sản phẩm rõ ràng lên một trang mà trợ lý AI đọc được, chọn một kênh trong bảng bên dưới, và tự giữ phần thanh toán và giao hàng."
+  ],
+  "sections": [
+    {
+      "id": "what-is-agentic-commerce",
+      "title": "Agentic commerce là gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Agentic commerce là hoạt động mua bán trong đó một **AI agent** làm một số bước thay cho khách. Khách nói mình muốn gì, trợ lý sẽ tìm kiếm, so sánh và, nếu nền tảng cho phép, đặt hàng. Agent làm việc trong giới hạn do khách đặt ra."
+        },
+        {
+          "type": "p",
+          "text": "Từ \"agentic\" xuất phát từ agentic AI. Tại VOBF 2026, Chủ tịch VECOM Trần Trọng Tuyến mô tả đây là thế hệ AI có thể tự lập kế hoạch, ra quyết định và thực hiện nhiệm vụ, theo [VECOM](https://vecom.vn/vobf-2026-quy-tu-hang-nghin-dai-bieu-thao-luan-xu-huong-agentic-commerce-va-tuong-lai-thuong-mai-dien-tu-viet-nam)."
+        },
+        {
+          "type": "h3",
+          "text": "Nó khác gì chatbot trên trang Facebook của tôi?"
+        },
+        {
+          "type": "p",
+          "text": "Chatbot của cửa hàng chỉ trả lời câu hỏi về một cửa hàng. AI agent làm việc cho người mua và xem nhiều cửa hàng cùng lúc. Nó đọc tên sản phẩm, giá, tồn kho và chính sách, so sánh rồi gợi ý món phù hợp. Nếu dữ liệu sản phẩm của bạn mơ hồ hoặc bị ẩn, agent sẽ có ít thông tin để dùng hơn."
+        },
+        {
+          "type": "h3",
+          "text": "Agent cần gì từ một cửa hàng?"
+        },
+        {
+          "type": "p",
+          "text": "Agent cần những dữ kiện đọc được: tên sản phẩm, giá, kích cỡ hoặc phiên bản, tồn kho, ảnh, khu vực giao hàng và chính sách đổi trả. Ví dụ, [Shopify](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts) yêu cầu điền đủ điều khoản dịch vụ, chính sách quyền riêng tư và chính sách đổi trả, hoàn tiền của cửa hàng trước khi sản phẩm được đưa lên bất kỳ kênh AI nào."
+        }
+      ]
+    },
+    {
+      "id": "vobf-2026",
+      "title": "VOBF 2026 là gì và vì sao đáng chú ý?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "VOBF 2026 là diễn đàn kinh doanh trực tuyến của Việt Nam, với chủ đề \"Agentic Commerce – Tăng trưởng thần tốc\" (agentic commerce, tăng trưởng nhanh). Diễn đàn do Hiệp hội Thương mại điện tử Việt Nam (VECOM) tổ chức dưới sự chỉ đạo của Bộ Công Thương, theo [VECOM](https://vecom.vn/vobf-2026-quy-tu-hang-nghin-dai-bieu-thao-luan-xu-huong-agentic-commerce-va-tuong-lai-thuong-mai-dien-tu-viet-nam)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Thời gian:** Hà Nội ngày 27 tháng 5 năm 2026 và TP. Hồ Chí Minh ngày 29 tháng 5 năm 2026.",
+            "**Người tham dự:** VECOM cho biết diễn đàn thu hút hàng nghìn đại biểu, không nêu con số chính xác.",
+            "**Đối tác VECOM nêu tên:** Vinalink, IMGroup, VNNIC, Canva và Sapo, cùng một số đơn vị khác."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Với một cửa hàng nhỏ, diễn đàn này là một tín hiệu. Hiệp hội thương mại điện tử của Việt Nam nay xem AI agent là bước tiếp theo của bán hàng trực tuyến. Các công cụ cho phép agent thanh toán thay người mua Việt Nam thì chưa mở. Phần tiếp theo nói về những gì đã dùng được."
+        }
+      ]
+    },
+    {
+      "id": "what-works-in-vietnam",
+      "title": "Ở Việt Nam hiện đã dùng được gì, chưa dùng được gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hiện nay ở Việt Nam, khách có thể dùng trợ lý AI để tìm và so sánh sản phẩm. Thanh toán ngay trong chat thì khác: mọi chương trình thanh toán trong chat mà chúng tôi đọc ngày 14 tháng 12 năm 2026 đều chỉ giới hạn ở các nước khác."
+        },
+        {
+          "type": "table",
+          "caption": "Các tính năng mua sắm trong chat và nơi chúng hoạt động, theo trang của từng nhà cung cấp đọc ngày 14 tháng 12 năm 2026",
+          "headers": [
+            "Tính năng",
+            "Chức năng",
+            "Nơi hoạt động",
+            "Nguồn"
+          ],
+          "rows": [
+            [
+              "ChatGPT Instant Checkout",
+              "Mua hàng từ người bán ngay trong ChatGPT",
+              "Ra mắt ngày 29 tháng 9 năm 2025 cho người dùng Mỹ đủ điều kiện mua từ người bán Etsy tại Mỹ",
+              "[OpenAI](https://openai.com/index/buy-it-in-chatgpt/)"
+            ],
+            [
+              "ChatGPT sau tháng 3 năm 2026",
+              "Người bán dùng trang thanh toán riêng; ChatGPT tập trung vào việc khám phá sản phẩm",
+              "Thay đổi được công bố ngày 24 tháng 3 năm 2026; không nêu quốc gia nào",
+              "[OpenAI](https://openai.com/index/powering-product-discovery-in-chatgpt/)"
+            ],
+            [
+              "Thanh toán dùng UCP của Google",
+              "Nút thanh toán trên các sản phẩm đủ điều kiện trong AI Mode và Gemini",
+              "Sản phẩm đủ điều kiện tại Mỹ, Canada và Úc; chỉ một số người bán chọn lọc",
+              "[Google](https://support.google.com/merchants/answer/16837055?hl=en)"
+            ],
+            [
+              "Agentic storefronts của Shopify sang ChatGPT",
+              "Sản phẩm Shopify hiển thị trong ChatGPT, thanh toán trong hoặc ngoài chat",
+              "Cửa hàng phải bán cho khách Mỹ; có thể đặt trụ sở ngoài Mỹ",
+              "[Shopify](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt)"
+            ],
+            [
+              "eno trong ChatGPT hoặc Claude",
+              "Tìm tin đăng trên eno.vn bằng lời thường, xem giá bằng đồng, nhắn tin cho người bán",
+              "Người bán tại Việt Nam; thanh toán và giao hàng do người mua và người bán tự thỏa thuận",
+              "Trang doanh nghiệp của chính eno.vn, [eno for business](/ucp)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Vậy hôm nay khách Việt Nam làm được gì với trợ lý?"
+        },
+        {
+          "type": "p",
+          "text": "Khách có thể nhờ trợ lý tìm sản phẩm, so sánh các lựa chọn và giải thích điểm khác nhau. Sau đó trợ lý đưa họ đến một cửa hàng, một trang hoặc một cuộc trò chuyện để hoàn tất việc mua. Vì vậy dữ liệu sản phẩm rõ ràng, dễ đọc quan trọng ngay từ bây giờ, kể cả khi thanh toán trong chat chưa tới."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Mốc thời gian thay đổi nhanh",
+          "text": "Các chương trình này đã thay đổi nhiều lần trong 2025 và 2026. OpenAI ra mắt thanh toán trong chat vào tháng 9 năm 2025 rồi lùi lại vào tháng 3 năm 2026. Hãy xem trang của chính nhà cung cấp trước khi lập kế hoạch dựa vào bất kỳ chương trình nào."
+        }
+      ]
+    },
+    {
+      "id": "open-standards",
+      "title": "MCP, UCP và ACP: các chuẩn mở nói bằng lời dễ hiểu",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ba chuẩn mở quyết định cách trợ lý AI trò chuyện với cửa hàng. Bạn không cần tự xây bất kỳ chuẩn nào, nhưng sẽ gặp các tên này trong chào hàng của bên bán phần mềm."
+        },
+        {
+          "type": "h3",
+          "text": "MCP (Model Context Protocol)"
+        },
+        {
+          "type": "p",
+          "text": "MCP là chuẩn mã nguồn mở để kết nối ứng dụng AI với các hệ thống bên ngoài như dữ liệu, công cụ và quy trình, theo [dự án MCP](https://modelcontextprotocol.io/docs/getting-started/intro). Các trợ lý như Claude và ChatGPT hỗ trợ chuẩn này, nên danh mục sản phẩm của cửa hàng xuất bản qua MCP có thể được chúng đọc."
+        },
+        {
+          "type": "h3",
+          "text": "Universal Commerce Protocol (UCP)"
+        },
+        {
+          "type": "p",
+          "text": "UCP tự mô tả là ngôn ngữ chung cho các nền tảng, agent và doanh nghiệp, bao gồm tìm kiếm danh mục, tạo giỏ hàng, thanh toán và quản lý đơn hàng, theo [ucp.dev](https://ucp.dev/). Các bên cùng phát triển được liệt kê ở đó gồm Google, Shopify, Etsy, Walmart, Microsoft và Stripe, và nó xây dựng trên các chuẩn như MCP."
+        },
+        {
+          "type": "h3",
+          "text": "Agentic Commerce Protocol (ACP)"
+        },
+        {
+          "type": "p",
+          "text": "ACP là chuẩn mở cho thương mại giữa người mua, AI agent và doanh nghiệp, do Stripe và OpenAI phát triển theo giấy phép Apache 2.0, theo [agenticcommerce.dev](https://www.agenticcommerce.dev/). Doanh nghiệp vẫn là bên bán chính thức (merchant of record) và giữ quyền kiểm soát những gì mình bán cũng như cách xử lý đơn hàng."
+        }
+      ]
+    },
+    {
+      "id": "ways-to-be-found",
+      "title": "Các cách để cửa hàng nhỏ được trợ lý AI tìm thấy",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có bốn cách phổ biến để một cửa hàng ở Việt Nam đưa sản phẩm đến nơi trợ lý AI đọc được. Mỗi cách khác nhau về công sức, chi phí và giới hạn. Bảng dưới nêu dữ kiện của từng cách; cách nào hợp còn tùy người mua của bạn và thời gian bạn có."
+        },
+        {
+          "type": "table",
+          "caption": "Bốn cách để trợ lý AI tìm thấy, theo trang của từng nhà cung cấp đọc ngày 14 tháng 12 năm 2026",
+          "headers": [
+            "Cách",
+            "Việc cần làm",
+            "Chi phí",
+            "Phù hợp với ai",
+            "Giới hạn"
+          ],
+          "rows": [
+            [
+              "Website riêng với dữ liệu sản phẩm rõ ràng",
+              "Mỗi sản phẩm một trang với tên, giá, phiên bản, tồn kho, ảnh, khu vực giao hàng và chính sách đổi trả",
+              "Tùy tên miền, hosting và thời gian của lập trình viên (nếu có); hãy hỏi nhà cung cấp web của bạn",
+              "Cửa hàng muốn toàn quyền kiểm soát trang và việc liên hệ khách",
+              "Bạn tự xây và tự cập nhật mọi thứ; thanh toán trong chat phụ thuộc vào các chương trình chưa mở ở Việt Nam"
+            ],
+            [
+              "Công cụ tạo cửa hàng hỗ trợ thanh toán qua agent (ví dụ Shopify)",
+              "Lập cửa hàng, điền chính sách, giữ sản phẩm đủ điều kiện cho Shopify Catalog",
+              "[Trang giá Shopify Việt Nam](https://www.shopify.com/vn/pricing) niêm yết các gói bằng đô la Mỹ, bắt đầu từ gói Basic",
+              "Cửa hàng bán cho người mua ở Mỹ hoặc các nước khác mà kênh AI phủ tới",
+              "Với ChatGPT, cửa hàng phải bán cho khách Mỹ, theo [Shopify](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt)"
+            ],
+            [
+              "Sàn lớn (ví dụ Shopee, TikTok Shop)",
+              "Mở tài khoản người bán, đăng sản phẩm, tuân thủ quy định của sàn",
+              "Phí theo đơn hàng, đặt theo ngành hàng; Shopee đã thay đổi phí cố định và phí giao dịch còn TikTok Shop thay đổi hoa hồng từ 9 tháng 5 năm 2026, theo [Sapo](https://www.sapo.vn/blog/cap-nhat-phi-san-tmdt-thang-5-2026)",
+              "Cửa hàng có người mua vốn đã mua sắm trên các sàn này",
+              "Bảng phí thay đổi; hãy kiểm tra trung tâm người bán của sàn trước khi định giá"
+            ],
+            [
+              "eno for business ([/ucp](/ucp)), dịch vụ của chính eno.vn",
+              "Gửi liên kết website, trang Facebook hoặc cửa hàng online của bạn, rồi kiểm tra các sản phẩm đội ngũ eno đăng",
+              "Đăng trên eno.vn không mất phí, theo trang doanh nghiệp của eno.vn hiện nay",
+              "Người bán tại Việt Nam muốn người mua dùng eno trong ChatGPT hoặc Claude tìm thấy mình",
+              "Thanh toán và đặt đơn vị vận chuyển không nằm trong chat; người mua và người bán tự sắp xếp"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Khi nào một cách khác hợp hơn eno?"
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn bán cho người mua ở Mỹ và muốn thanh toán ngay trong ChatGPT hoặc AI Mode của Google, công cụ tạo cửa hàng hỗ trợ thanh toán qua agent phù hợp với mục tiêu đó. Nếu phần lớn người mua của bạn đã dùng một sàn, hãy giữ sản phẩm ở đó. Bạn có thể dùng nhiều cách cùng lúc."
+        }
+      ]
+    },
+    {
+      "id": "what-eno-does",
+      "title": "eno làm gì cho cửa hàng nhỏ",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "eno.vn là chợ rao vặt dành cho người nước ngoài và người địa phương ở Việt Nam, và [eno for business](/ucp) đăng sản phẩm của cửa hàng lên đó để các trợ lý AI kết nối với eno có thể đọc. Dưới đây là các dữ kiện như trang hiển thị ngày 14 tháng 12 năm 2026."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Được đăng bán:** bạn gửi liên kết website, trang Facebook hoặc cửa hàng online. Đội ngũ eno đăng sản phẩm của bạn lên eno.vn không mất phí. Bạn kiểm tra và có thể sửa mọi thứ trước khi đăng chính thức.",
+            "**Được tìm thấy:** khách dùng eno trong ChatGPT hoặc Claude có thể tìm tin đăng bằng lời thường, nhận những tin phù hợp với giá bằng đồng, và nhắn tin cho bạn.",
+            "**Ngôn ngữ:** tin đăng hiển thị bằng 23 ngôn ngữ, và cuộc trò chuyện được dịch hai chiều giữa người mua và người bán.",
+            "**Quản lý cửa hàng từ trợ lý:** khi đã kết nối eno, bạn có thể nhờ ChatGPT hoặc Claude thêm sản phẩm, đổi giá hoặc ảnh, đánh dấu đã bán, đọc và trả lời người mua.",
+            "**Hàng nào bán được:** nhà cho thuê, xe cộ, đồ điện tử, đồ ăn, việc làm, dịch vụ, đồ nội thất và các hàng hóa khác từ người bán tại Việt Nam.",
+            "**Chuẩn mở:** eno.vn công bố danh mục của mình cho trợ lý AI qua MCP và Universal Commerce Protocol."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Chưa có",
+          "text": "Thanh toán và đặt đơn vị vận chuyển ngay trong chat hiện chưa có trên eno. Bạn và người mua tự thỏa thuận thanh toán và giao hàng như hiện nay."
+        }
+      ]
+    },
+    {
+      "id": "afternoon-checklist",
+      "title": "Danh sách việc cho một buổi chiều",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn có thể chuẩn bị cho cửa hàng nhỏ làm quen với trợ lý AI trong một buổi chiều. Phần lớn công việc là làm rõ dữ kiện, không phải cài phần mềm mới."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Liệt kê sản phẩm trong một bảng",
+              "text": "Với mỗi sản phẩm, ghi tên, giá bằng đồng, kích cỡ hoặc màu, số lượng đang có và hai, ba ảnh rõ nét."
+            },
+            {
+              "title": "Viết quy định cửa hàng",
+              "text": "Ghi rõ nơi bạn giao hàng, thời gian giao, cách người mua thanh toán và chính sách đổi trả. Các kênh AI như [Shopify](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts) yêu cầu những chính sách này trước khi sản phẩm xuất hiện."
+            },
+            {
+              "title": "Đặt dữ kiện ở nơi đọc được",
+              "text": "Đưa tên sản phẩm, giá và quy định dưới dạng văn bản lên website, trang Facebook hoặc cửa hàng của bạn, không chỉ nằm trong hình ảnh."
+            },
+            {
+              "title": "Hỏi trợ lý về sản phẩm của chính bạn",
+              "text": "Nhờ ChatGPT, Gemini hoặc Claude tìm một sản phẩm giống của bạn trong thành phố của bạn. Ghi lại điều nó nói về cửa hàng và điều nó nói sai."
+            },
+            {
+              "title": "Sửa những chỗ sai",
+              "text": "Chỉnh giá cũ, hàng đã hết và kích cỡ còn thiếu trên các trang của bạn."
+            },
+            {
+              "title": "Chọn một kênh trong bảng",
+              "text": "Chọn một cách để được tìm thấy trong bảng ở trên, ví dụ gửi liên kết cửa hàng cho [eno for business](/ucp), rồi hoàn tất việc thiết lập."
+            },
+            {
+              "title": "Đặt ngày kiểm tra lại",
+              "text": "Ghi một ngày sau ba tháng để xem lại những chương trình thanh toán trong chat nào đã phủ tới Việt Nam."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Hướng dẫn này không đề cập đến",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Thuế, hóa đơn và đăng ký kinh doanh cho người bán online: hãy hỏi kế toán hoặc cơ quan thuế địa phương.",
+            "Mức phí chính xác của sàn cho ngành hàng của bạn: trung tâm người bán của sàn có bảng phí hiện hành.",
+            "Tự xây máy chủ MCP hoặc UCP: [tài liệu MCP](https://modelcontextprotocol.io/docs/getting-started/intro) và [ucp.dev](https://ucp.dev/) là nơi để bắt đầu."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Agentic commerce là gì, nói đơn giản?",
+      "a": "Agentic commerce là hình thức mua sắm trong đó một trợ lý AI như ChatGPT, Gemini hay Claude làm một số bước thay cho khách. Trợ lý tìm sản phẩm, so sánh giá và các lựa chọn, và nếu nền tảng cho phép thì đặt hàng. Khách đặt ra giới hạn. Ở Việt Nam tháng 12 năm 2026, khách có thể dùng trợ lý để tìm và so sánh, nhưng các chương trình thanh toán trong chat của OpenAI, Google và Shopify chưa phủ tới người mua ở Việt Nam."
+    },
+    {
+      "q": "Khách ở Việt Nam có mua hàng ngay trong ChatGPT được không?",
+      "a": "Tính đến 14 tháng 12 năm 2026, khách ở Việt Nam chưa thể thanh toán cho cửa hàng ngay trong ChatGPT. OpenAI ra mắt Instant Checkout cho người dùng Mỹ vào tháng 9 năm 2025, rồi ngày 24 tháng 3 năm 2026 cho biết người bán có thể dùng trang thanh toán riêng trong khi OpenAI tập trung vào việc khám phá sản phẩm. Kênh ChatGPT của Shopify cần cửa hàng bán cho khách Mỹ. Khách Việt Nam vẫn có thể dùng ChatGPT để tìm và so sánh sản phẩm, rồi mua trực tiếp từ cửa hàng."
+    },
+    {
+      "q": "Agentic commerce đã có ở Việt Nam chưa?",
+      "a": "Agentic commerce mới có một phần ở Việt Nam. Trợ lý AI đã có thể tìm và so sánh sản phẩm cho khách ở đây. Thanh toán trong chat thì chưa: thanh toán trong AI Mode của Google nêu sản phẩm đủ điều kiện tại Mỹ, Canada và Úc, theo trang trợ giúp người bán của Google đọc ngày 14 tháng 12 năm 2026. Hiệp hội Thương mại điện tử Việt Nam đã chọn agentic commerce làm chủ đề diễn đàn VOBF 2026 vào tháng 5 năm 2026."
+    },
+    {
+      "q": "Tôi có một tiệm quần áo nhỏ ở Đà Nẵng, chỉ có trang Facebook. Làm sao để trợ lý AI tìm thấy sản phẩm của tôi?",
+      "a": "Cửa hàng nhỏ chỉ có trang Facebook có thể bắt đầu bằng cách viết tên, giá, kích cỡ, tồn kho, khu vực giao hàng và chính sách đổi trả của từng sản phẩm thành văn bản, không chỉ trong ảnh. Sau đó nhờ một trợ lý tìm sản phẩm giống của bạn và sửa những chỗ nó nói sai. eno for business cũng nhận liên kết trang Facebook: đội ngũ eno đăng sản phẩm lên eno.vn, và khách dùng eno trong ChatGPT hoặc Claude có thể tìm thấy và nhắn tin cho cửa hàng."
+    },
+    {
+      "q": "MCP, UCP và ACP khác nhau thế nào?",
+      "a": "MCP, tức Model Context Protocol, là chuẩn mở kết nối trợ lý AI như Claude và ChatGPT với dữ liệu và công cụ bên ngoài. Universal Commerce Protocol, do Google, Shopify và các bên khác cùng phát triển, bao gồm tìm kiếm danh mục, giỏ hàng, thanh toán và quản lý đơn hàng. Agentic Commerce Protocol, do Stripe và OpenAI phát triển, cho phép doanh nghiệp cung cấp thanh toán cho AI agent mà vẫn là bên bán chính thức. UCP xây dựng trên MCP."
+    },
+    {
+      "q": "Tôi đã bán trên Shopee. Có cần làm gì thêm cho trợ lý mua sắm AI không?",
+      "a": "Bán trên Shopee và sẵn sàng cho trợ lý mua sắm AI là hai việc riêng. Shopee tự đặt phí theo ngành hàng và đã thay đổi vào tháng 5 năm 2026, theo Sapo. Để trợ lý đọc được, bạn cần dữ kiện sản phẩm rõ ràng ở nơi chúng đọc được, như trang riêng của bạn hoặc một danh mục xuất bản cho trợ lý. Cửa hàng có thể giữ gian hàng Shopee và thêm một kênh nữa; lựa chọn tùy nơi người mua của bạn tìm kiếm."
+    },
+    {
+      "q": "VOBF 2026 nói về điều gì?",
+      "a": "VOBF 2026, Diễn đàn Kinh doanh Trực tuyến Việt Nam (Vietnam Online Business Forum), lấy agentic commerce làm chủ đề: \"Agentic Commerce – Tăng trưởng thần tốc\". Hiệp hội Thương mại điện tử Việt Nam (VECOM) tổ chức dưới sự chỉ đạo của Bộ Công Thương, tại Hà Nội ngày 27 tháng 5 năm 2026 và TP. Hồ Chí Minh ngày 29 tháng 5 năm 2026. VECOM cho biết diễn đàn thu hút hàng nghìn đại biểu và mô tả agentic AI là bước tiếp theo của thương mại điện tử."
+    }
+  ],
+  "sources": [
+    {
+      "title": "VOBF 2026 quy tụ hàng nghìn đại biểu, thảo luận xu hướng Agentic Commerce và tương lai thương mại điện tử Việt Nam",
+      "publisher": "Vietnam E-commerce Association (VECOM)",
+      "url": "https://vecom.vn/vobf-2026-quy-tu-hang-nghin-dai-bieu-thao-luan-xu-huong-agentic-commerce-va-tuong-lai-thuong-mai-dien-tu-viet-nam"
+    },
+    {
+      "title": "Powering product discovery in ChatGPT",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/powering-product-discovery-in-chatgpt/"
+    },
+    {
+      "title": "Buy it in ChatGPT: Instant Checkout and the Agentic Commerce Protocol",
+      "publisher": "OpenAI",
+      "url": "https://openai.com/index/buy-it-in-chatgpt/"
+    },
+    {
+      "title": "About the Universal Commerce Protocol (UCP) and UCP-powered checkout feature on Google",
+      "publisher": "Google Merchant Center Help",
+      "url": "https://support.google.com/merchants/answer/16837055?hl=en"
+    },
+    {
+      "title": "Agentic storefronts",
+      "publisher": "Shopify Help Center",
+      "url": "https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts"
+    },
+    {
+      "title": "Selling on ChatGPT: requirements",
+      "publisher": "Shopify Help Center",
+      "url": "https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt"
+    },
+    {
+      "title": "What is the Model Context Protocol (MCP)?",
+      "publisher": "Model Context Protocol",
+      "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    },
+    {
+      "title": "Universal Commerce Protocol",
+      "publisher": "UCP",
+      "url": "https://ucp.dev/"
+    },
+    {
+      "title": "Agentic Commerce Protocol",
+      "publisher": "Stripe and OpenAI",
+      "url": "https://www.agenticcommerce.dev/"
+    },
+    {
+      "title": "Bảng giá Shopify",
+      "publisher": "Shopify",
+      "url": "https://www.shopify.com/vn/pricing"
+    },
+    {
+      "title": "Cập nhật phí sàn TMĐT tháng 5/2026",
+      "publisher": "Sapo",
+      "url": "https://www.sapo.vn/blog/cap-nhat-phi-san-tmdt-thang-5-2026"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-15",
+  "images": {
+    "hero": {
+      "id": "22125bf818e5f9adcbe9b7312c2ee0654a9681667a634b58c247478200d079a1",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một người mua so sánh các thẻ sản phẩm bên cạnh biểu tượng AI trừu tượng, gần đó có cửa hàng nhỏ, ví và gói hàng giao.",
+      "caption": "AI hỗ trợ tìm kiếm và so sánh, còn cửa hàng tự lo thanh toán và giao hàng."
+    },
+    "figures": [
+      {
+        "id": "dbbcd0a2b75e291fafb204a41117d7540b84109aef2bd93ff701c137aaa2b2dc",
+        "w": 1448,
+        "h": 1086,
+        "after": "ways-to-be-found",
+        "alt": "Một con đường đưa các thẻ sản phẩm dạng tranh từ cửa hàng nhỏ tới biểu tượng AI bên dưới chiếc kính lúp.",
+        "caption": "Dữ liệu sản phẩm rõ ràng và một kênh dễ đọc giúp trợ lý AI tìm thấy cửa hàng."
+      }
+    ]
+  }
+}
