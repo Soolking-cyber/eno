@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { checkSourceUrl } from '@/lib/teach-guides/inline'
-import { RESERVED_SECTION_IDS } from '@/lib/teach-guides/schema'
+import { forEachImageText, guideImagesSchema, refineGuideImages, RESERVED_SECTION_IDS } from '@/lib/teach-guides/schema'
 import { parsePhoneInline } from './inline'
 
 /**
@@ -19,6 +19,10 @@ import { parsePhoneInline } from './inline'
  * - title, description and intro may be as long as the pages' are today; typed money ("2,000,000 ₫"), no `{{vnd:…}}` token;
  * - inline markup is inline.ts's (the teach grammar plus literal "[placeholder]" brackets);
  * - `sources` are `{ name, url }`, the Article JSON-LD `citation` shape the pages already had, and optional (one pair has none).
+ *
+ * `images` (step 3 of the phone-guides plan, 2026-12-15) is the teach guides' field, the same shape and rules (guideImagesSchema,
+ * refineGuideImages): pictures a person approved in Reach, added by scripts/carry-page-pictures.mjs. Alt texts and captions are
+ * words (translated, swapped); the ids and `after` are not (SKIP_KEYS).
  */
 
 /** Plain-text fields may not carry inline markup: it would render literally. */
@@ -69,6 +73,11 @@ export const phoneGuideSchema = z
       .min(1)
       .max(25)
       .optional(),
+    /**
+     * Optional pictures, approved by a person in Reach and carried by scripts/carry-page-pictures.mjs: the hero in the lede row,
+     * each figure after the section it names (phone-guide.tsx). Never the share card or the JSON-LD image: those stay the guide's card.
+     */
+    images: guideImagesSchema.optional(),
   })
   .strict()
   .superRefine((g, ctx) => {
@@ -79,6 +88,7 @@ export const phoneGuideSchema = z
       if (RESERVED_SECTION_IDS.includes(s.id)) ctx.addIssue({ code: 'custom', message: `section id "${s.id}" is reserved by the page`, path: ['sections'] })
       ids.add(s.id)
     }
+    refineGuideImages(g.images, ids, ctx)
     const urls = new Set<string>()
     for (const [i, s] of (g.sources ?? []).entries()) {
       if (urls.has(s.url)) ctx.addIssue({ code: 'custom', message: `duplicate source ${s.url}`, path: ['sources'] })
@@ -118,11 +128,12 @@ export function forEachPhoneInline(g: Walkable, fn: (src: string, path: (string 
   )
 }
 
-type PlainWalkable = Pick<PhoneGuideDoc, 'title' | 'description' | 'h1' | 'eyebrow' | 'intro' | 'faqs'> & { sections: { title: string; blocks: PhoneBlock[] }[] }
+type PlainWalkable = Pick<PhoneGuideDoc, 'title' | 'description' | 'h1' | 'eyebrow' | 'intro' | 'faqs' | 'images'> & { sections: { title: string; blocks: PhoneBlock[] }[] }
 
-/** Every PLAIN-text string a reader sees (titles, lede, headings, FAQ). */
+/** Every PLAIN-text string a reader sees (titles, lede, pictures' alt texts and captions, headings, FAQ). */
 export function forEachPhonePlain(g: PlainWalkable, fn: (text: string, path: (string | number)[]) => void): void {
   for (const k of ['title', 'description', 'h1', 'eyebrow', 'intro'] as const) fn(g[k], [k])
+  forEachImageText(g.images, fn)
   g.faqs.forEach((f, i) => {
     fn(f.q, ['faqs', i, 'q'])
     fn(f.a, ['faqs', i, 'a'])

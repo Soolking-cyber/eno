@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { ListChecks } from '@/components/ui/icons'
-import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent, type ArticleSection } from './seo-article'
-import { BOLD_MAX } from './teach-guide-body'
+import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent, type ArticleLang, type ArticleSection } from './seo-article'
+import { BOLD_MAX, GuideFigure } from './teach-guide-body'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
@@ -36,6 +36,13 @@ import type { InlineToken } from '@/lib/teach-guides/inline'
  * English JSON with its strings swapped (swapStrings), the folder's own chrome words, `translationOf` the English page, and nothing
  * the page's code adds (the price list, the new-iPhone block, the cite box, the Dataset JSON-LD, the listing rail: the owner's
  * default for a machine translation). An incomplete translation is no page: the proxy answers 307 to English. Never a Vietnamese pair.
+ *
+ * PICTURES (2026-12-15, step 3 of the phone-guides plan): a guide's JSON may carry `images`, drawn and approved by a person in Reach
+ * and added by scripts/carry-page-pictures.mjs, as the teach and library guides' are — the hero in the lede row (after the Key points,
+ * before the page's own blocks), each figure after the section it names, through the same GuideFigure (its "AI illustration" label,
+ * the alt text and caption). A folder copy shows the same pictures, their alt texts and captions swapped like every other string.
+ * ⚠️ Never the share card or the JSON-LD image: those stay the guide's card (guideCardPaths, withShare). A guide with no `images`
+ * renders exactly what it did before.
  */
 
 /** The page code's part: everything about a guide that is not its words. */
@@ -130,16 +137,26 @@ function headings(lang: 'en' | 'vi', words?: ArticleStrings): { keyPoints: strin
   return { keyPoints: lang === 'vi' ? 'Điểm chính' : 'Key points', sources: lang === 'vi' ? 'Nguồn tham khảo' : 'Sources' }
 }
 
-/** A guide's Key points box (or null) and its sections, the Sources list last unless `listSources` is false. */
-function body(g: PhoneGuideDoc, titles: { keyPoints: string; sources: string }, listSources: boolean): { keyPoints: React.ReactNode; sections: ArticleSection[] } {
+/** The article's language and, on a folder copy, its chrome words: what a picture's "AI illustration" label is written in. */
+type PictureWords = { lang: ArticleLang; words?: ArticleStrings }
+
+/**
+ * A guide's lede row — its Key points box, then its hero picture — or null when it has neither, and its sections, each followed by
+ * its figure if it has one, the Sources list last unless `listSources` is false.
+ */
+function body(g: PhoneGuideDoc, titles: { keyPoints: string; sources: string }, listSources: boolean, pic: PictureWords): { lede: React.ReactNode; sections: ArticleSection[] } {
   // In reading order — the key points, then the sections — so "already strong" means earlier on the page.
   const seen: Seen = new Set()
   const keyPoints = g.keyPoints?.length ? <KeyPoints points={g.keyPoints} title={titles.keyPoints} seen={seen} /> : null
-  const sections: ArticleSection[] = g.sections.map((s) => ({
-    id: s.id,
-    title: s.title,
-    body: <>{s.blocks.map((b, i) => <Block key={i} b={b} seen={seen} />)}</>,
-  }))
+  const hero = g.images?.hero ? <GuideFigure pic={g.images.hero} lang={pic.lang} priority words={pic.words} /> : null
+  const sections: ArticleSection[] = g.sections.map((s) => {
+    const figure = g.images?.figures?.find((f) => f.after === s.id)
+    return {
+      id: s.id,
+      title: s.title,
+      body: <>{s.blocks.map((b, i) => <Block key={i} b={b} seen={seen} />)}{figure ? <GuideFigure pic={figure} lang={pic.lang} words={pic.words} /> : null}</>,
+    }
+  })
   if (g.sources?.length && listSources)
     sections.push({
       id: 'sources',
@@ -150,15 +167,17 @@ function body(g: PhoneGuideDoc, titles: { keyPoints: string; sources: string }, 
         </Ul>
       ),
     })
-  return { keyPoints, sections }
+  return { lede: keyPoints || hero ? <>{keyPoints}{hero}</> : null, sections }
 }
 
 /** The SeoArticle content of one guide: its words from the JSON, the rest from the registry and the page's options. */
 export function phoneGuideArticle(slug: string, opts: PhoneGuideOptions = {}): ArticleContent {
   const g = doc(slug)
   const e = entry(slug)
-  const { keyPoints, sections } = body(g, headings(e.lang), opts.listSources !== false)
-  const ledeRow = keyPoints || opts.ledeRow ? <>{keyPoints}{opts.ledeRow}</> : undefined
+  const { lede, sections } = body(g, headings(e.lang), opts.listSources !== false, { lang: e.lang })
+  // The guide's own row (Key points, hero) first, then the page's (the price list, the new-iPhone block); none at all with neither, since
+  // an empty one would still move the phone's "On this page" row up under the lede (seo-article.tsx).
+  const ledeRow = lede || opts.ledeRow ? <>{lede}{opts.ledeRow}</> : undefined
   return {
     eyebrow: g.eyebrow,
     h1: g.h1,
@@ -239,7 +258,7 @@ export async function phoneGuideFolderArticle(slug: string, folder: FolderLang, 
   if (e.lang !== 'en') throw new Error(`phone-guide: "${slug}" is not an English guide; only those have folder copies`)
   const plain = `/${slug}`
   const [g, words, related] = await Promise.all([folderDoc(slug, folder), articleStrings(folder, 'article-chrome', 'chrome'), folderRelated(slug, folder)])
-  const { keyPoints, sections } = body(g, headings('en', words), opts.listSources !== false)
+  const { lede, sections } = body(g, headings('en', words), opts.listSources !== false, { lang: folder, words })
   return {
     eyebrow: g.eyebrow,
     h1: g.h1,
@@ -253,7 +272,7 @@ export async function phoneGuideFolderArticle(slug: string, folder: FolderLang, 
     translationOf: plain,
     // The Vietnamese article on the same subject, as on the English page (the library guides' folder copies keep their pair too).
     alternate: { lang: 'vi', href: `/${e.pair}` },
-    ...(keyPoints ? { ledeRow: keyPoints } : {}),
+    ...(lede ? { ledeRow: lede } : {}),
     sections,
     faqs: g.faqs,
     related,

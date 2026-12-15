@@ -91,6 +91,29 @@ describe('phone guides — the schema', () => {
     expect(bad((g) => (g.keyPoints = ['One **unclosed.', 'Two.', 'Three.']))).toBe(false)
   })
 
+  it('images: the teach guides\' field and rules (step 3) — by SHA-256 id, a figure after a real section, once, saying what it shows; plain alt and caption', () => {
+    const fig = (after: string) => ({ id: 'b'.repeat(64), w: 1600, h: 1200, alt: 'A VAT refund invoice lying beside a passport', after })
+    const pics = (g: PhoneGuideDoc) => ({ hero: { id: 'a'.repeat(64), w: 1600, h: 900, alt: '', caption: 'A refund counter.' }, figures: [fig(g.sections[1].id)] })
+    expect(bad((g) => (g.images = pics(g)))).toBe(true)
+    expect(bad((g) => (g.images = { hero: pics(g).hero }))).toBe(true)
+    expect(bad((g) => (g.images = { figures: [fig('nowhere')] }))).toBe(false)
+    expect(bad((g) => (g.images = { figures: [fig(g.sections[1].id), { ...fig(g.sections[1].id), id: 'c'.repeat(64) }] }))).toBe(false)
+    expect(bad((g) => (g.images = { figures: [{ ...fig(g.sections[1].id), alt: 'A receipt' }] }))).toBe(false)
+    expect(bad((g) => (g.images = { hero: { ...pics(g).hero, id: 'https://example.org/x.webp' } }))).toBe(false)
+    expect(bad((g) => (g.images = { hero: { ...pics(g).hero, caption: 'See [this](/x)' } }))).toBe(false)
+    expect(bad((g) => Object.assign(g, { images: { ...pics(g), credit: 'x' } }))).toBe(false)
+    // The alt texts and captions are words a reader sees (the plain walk) and translation sends; the ids and `after` are not.
+    const g = sample()
+    g.images = pics(g)
+    const plain: string[] = []
+    forEachPhonePlain(g, (t) => plain.push(t))
+    expect(plain).toEqual(expect.arrayContaining(['A refund counter.', 'A VAT refund invoice lying beside a passport']))
+    return import('../../../scripts/translate-content.mjs').then(({ leaves }) => {
+      const got = leaves(g) as Set<string>
+      expect([got.has('A refund counter.'), got.has('A VAT refund invoice lying beside a passport'), got.has('a'.repeat(64)), got.has(g.sections[1].id)]).toEqual([true, true, false, false])
+    })
+  })
+
   it('titles, descriptions and intros are within the limits, with room for today\'s longest', () => {
     for (const g of allPhoneGuideContent()) {
       expect(g.title.length, g.slug).toBeLessThanOrEqual(72)

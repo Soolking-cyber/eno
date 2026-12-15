@@ -2,7 +2,9 @@
 /**
  * Carries the pictures a person approved in Reach for the pages Reach never wrote: the Teach in Vietnam guides and the library
  * guides written by hand (owner, 2026-12-09: "check how many articles on eno.vn dont have images … add them into queue so they will
- * look nicer and easier to read for humans"; Reach's app/api/_page-pictures.ts draws them and shows them for approval).
+ * look nicer and easier to read for humans"; Reach's app/api/_page-pictures.ts draws them and shows them for approval), and since
+ * 2026-12-15 (step 3 of the phone-guides plan) the phone buying guides whose words are data (src/content/phone-guides; Reach's family
+ * 'phone-guides', one row a page: a Vietnamese pair is its own slug, so its row writes its own file).
  *
  *   set -a; . ~/eno.vn/.env; set +a   # NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SECRET_KEY, for the upload (as carry-guides.mjs)
  *   node scripts/carry-page-pictures.mjs [--dry-run] [--max 10]
@@ -16,11 +18,14 @@
  * - the PNGs go to eno's storage first (carry-guides.mjs carryPictures: same checks, nothing in storage replaced);
  * - then `images` is added to the page's JSON (the folder's own formatting) and the registry's reviewedDigest becomes the new
  *   content's digest. The reviewed DATE stays: the words are the ones reviewed then; the pictures were approved in Reach.
+ *   ⚠️ A phone guide's digest lives in its LEDGER (src/lib/phone-guide-reviews.ts), not in src/lib/phone-guides.ts: that is the line the
+ *   loader (src/lib/phone-guides/content.ts) checks, so it is the one that moves. Its `updated` date stays, as every family's dates do.
  * eno.vn's own tests then run over the real files; any failure puts every file back.
  * ⛔ After a carry, BEFORE gen-folder-content.mjs or a commit: `node scripts/translate-content.mjs` for the alt texts and captions in the
  * language folders. Until then they are English, and they count against a folder page's 95% of characters (gen-folder-content.mjs), so a
  * short guide's folder page could drop out. Then commit; the pictures go live with that commit's deploy (Reach marks them live once
- * eno.vn's page names them).
+ * eno.vn's page names them). (The phone guides' translations are Reach's, not translate-content.mjs's: their alt texts and captions
+ * arrive with those, step 4 of the phone-guides plan.)
  */
 import { execFileSync } from 'node:child_process'
 import { readFileSync, realpathSync, writeFileSync } from 'node:fs'
@@ -34,6 +39,25 @@ const FAMILIES = {
   // Exact files where a path has brackets: vitest reads a filter's [lang] as a character class (review, 2026-12-09).
   'teach-in-vietnam': { dir: 'src/content/teach-in-vietnam', registry: 'src/lib/teach-guides/registry.ts', indent: 1, quote: '"', tests: ['src/lib/teach-guides', 'src/app/[lang]/teach-in-vietnam/[slug]/page.test.ts'] },
   guides: { dir: 'src/content/guides', registry: 'src/lib/guides/registry.ts', indent: 2, quote: "'", tests: ['src/lib/guides', 'src/components/marketplace/library-guide.test.tsx'] },
+  // `registry` is the ledger: the file with each page's digest, one line each. Tests: every one that reads these JSON files or renders them.
+  'phone-guides': {
+    dir: 'src/content/phone-guides',
+    registry: 'src/lib/phone-guide-reviews.ts',
+    indent: 2,
+    quote: "'",
+    tests: [
+      'src/lib/phone-guides/phone-guides-content.test.ts',
+      'src/lib/phone-guides/carry-page-pictures.test.ts',
+      'src/components/marketplace/phone-guide.test.tsx',
+      'src/components/marketplace/phone-guide.folders.test.tsx',
+      'src/components/marketplace/phone-guide.pictures.test.tsx',
+      'src/lib/phone-guide-price-claims.test.ts',
+      'src/lib/phone-guides-rail.test.ts',
+      'src/lib/retired-trust-claims.guard.test.ts',
+      'src/app/[lang]/article-money-format.test.ts',
+      'src/app/[lang]/iphone-18-vietnam/new-offers-block.test.tsx',
+    ],
+  },
 }
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const MISSING = 'src/generated/folder-missing.ts'

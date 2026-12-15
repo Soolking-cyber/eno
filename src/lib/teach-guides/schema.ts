@@ -81,6 +81,31 @@ const guideImage = z
   })
   .strict()
 
+/**
+ * A guide's optional pictures: one hero, up to 3 figures each after the section it names. ONE SHAPE FOR EVERY FAMILY Reach draws
+ * pictures for and scripts/carry-page-pictures.mjs carries (the teach guides, the library guides that share this schema, and the
+ * phone guides: src/lib/phone-guides/schema.ts), so a row Reach approved fits every page it may land on. The rules that need the
+ * page's sections are refineGuideImages, which each family's schema calls.
+ */
+export const guideImagesSchema = z
+  .object({
+    hero: guideImage.optional(),
+    figures: z.array(guideImage.extend({ after: slug })).max(3).optional(),
+  })
+  .strict()
+export type GuideImages = z.infer<typeof guideImagesSchema>
+
+/** A figure follows a section that exists, one figure a section, and says what it shows (alt 20+ characters). */
+export function refineGuideImages(images: GuideImages | undefined, sectionIds: ReadonlySet<string>, ctx: z.RefinementCtx): void {
+  const shown = new Set<string>()
+  for (const [i, f] of (images?.figures ?? []).entries()) {
+    if (!sectionIds.has(f.after)) ctx.addIssue({ code: 'custom', message: `figure placed after a section that does not exist: "${f.after}"`, path: ['images', 'figures', i, 'after'] })
+    if (shown.has(f.after)) ctx.addIssue({ code: 'custom', message: `two figures after section "${f.after}"`, path: ['images', 'figures', i, 'after'] })
+    shown.add(f.after)
+    if (f.alt.length < 20) ctx.addIssue({ code: 'custom', message: 'a figure needs alt text that says what it shows (20+ characters)', path: ['images', 'figures', i, 'alt'] })
+  }
+}
+
 export const teachGuideSchema = z
   .object({
     slug,
@@ -121,13 +146,7 @@ export const teachGuideSchema = z
     /** The date the facts in this guide were last checked against their sources. */
     lastChecked: isoDate,
     /** Optional pictures: one hero under the key points, up to 3 figures each after the section it names. */
-    images: z
-      .object({
-        hero: guideImage.optional(),
-        figures: z.array(guideImage.extend({ after: slug })).max(3).optional(),
-      })
-      .strict()
-      .optional(),
+    images: guideImagesSchema.optional(),
   })
   .strict()
   .superRefine((g, ctx) => {
@@ -163,13 +182,7 @@ export const teachGuideSchema = z
       if (MARKUP_IN_PLAIN.test(text)) ctx.addIssue({ code: 'custom', message: `inline markup in a plain-text field: ${JSON.stringify(text.slice(0, 80))}`, path })
     })
     if (g.related.includes(g.slug)) ctx.addIssue({ code: 'custom', message: 'a guide may not relate to itself', path: ['related'] })
-    const shown = new Set<string>()
-    for (const [i, f] of (g.images?.figures ?? []).entries()) {
-      if (!ids.has(f.after)) ctx.addIssue({ code: 'custom', message: `figure placed after a section that does not exist: "${f.after}"`, path: ['images', 'figures', i, 'after'] })
-      if (shown.has(f.after)) ctx.addIssue({ code: 'custom', message: `two figures after section "${f.after}"`, path: ['images', 'figures', i, 'after'] })
-      shown.add(f.after)
-      if (f.alt.length < 20) ctx.addIssue({ code: 'custom', message: 'a figure needs alt text that says what it shows (20+ characters)', path: ['images', 'figures', i, 'alt'] })
-    }
+    refineGuideImages(g.images, ids, ctx)
     for (const [i, s] of g.sections.entries())
       for (const b of s.blocks)
         if (b.type === 'table')
@@ -215,14 +228,19 @@ type PlainWalkable = {
   images?: { hero?: PlainImage; figures?: PlainImage[] }
 }
 
-export function forEachPlain(g: PlainWalkable, fn: (text: string, path: (string | number)[]) => void): void {
-  for (const k of ['title', 'description', 'h1', 'eyebrow', 'intro'] as const) fn(g[k], [k])
-  const pics: [PlainImage | undefined, (string | number)[]][] = [[g.images?.hero, ['images', 'hero']], ...(g.images?.figures ?? []).map((f, i): [PlainImage, (string | number)[]] => [f, ['images', 'figures', i]])]
+/** The pictures' alt texts and captions (plain text a reader sees), with their paths: the hero's, then each figure's. */
+export function forEachImageText(images: { hero?: PlainImage; figures?: PlainImage[] } | undefined, fn: (text: string, path: (string | number)[]) => void): void {
+  const pics: [PlainImage | undefined, (string | number)[]][] = [[images?.hero, ['images', 'hero']], ...(images?.figures ?? []).map((f, i): [PlainImage, (string | number)[]] => [f, ['images', 'figures', i]])]
   for (const [pic, at] of pics) {
     if (!pic) continue
     if (pic.alt) fn(pic.alt, [...at, 'alt'])
     if (pic.caption) fn(pic.caption, [...at, 'caption'])
   }
+}
+
+export function forEachPlain(g: PlainWalkable, fn: (text: string, path: (string | number)[]) => void): void {
+  for (const k of ['title', 'description', 'h1', 'eyebrow', 'intro'] as const) fn(g[k], [k])
+  forEachImageText(g.images, fn)
   g.faqs.forEach((f, i) => {
     fn(f.q, ['faqs', i, 'q'])
     fn(f.a, ['faqs', i, 'a'])
