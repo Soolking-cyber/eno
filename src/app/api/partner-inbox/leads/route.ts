@@ -54,7 +54,7 @@ export async function POST(request: Request) {
   const ids = Array.isArray(body?.buyerIds) ? (body!.buyerIds as unknown[]).filter((x): x is string => typeof x === 'string') : null
   if (!ids) return NextResponse.json({ error: 'bad_body' }, { status: 400, headers: NO_STORE })
   // Reach asks 1,000 at a time; more is refused, never cut short (an unchecked id would read as "still there").
-  if (ids.length > 5000) return NextResponse.json({ error: 'too_many' }, { status: 413, headers: NO_STORE })
+  if (ids.length > 5000) return NextResponse.json({ error: 'too_many_ids' }, { status: 413, headers: NO_STORE })
   const [gone, blocked] = await Promise.all([goneBuyers(ids), blockedPairs(ids)])
   return NextResponse.json({ gone, blocked }, { headers: NO_STORE })
 }

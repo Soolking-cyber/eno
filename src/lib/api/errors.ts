@@ -194,6 +194,10 @@ export type NicheApiErrorCode =
   | 'application_delete_failed'
   | 'application_incomplete'
   | 'application_status_changed'
+  // /api/partner-inbox/leads (Reach's partner leads, 2026-12-15): GET with an `after` that is not a date; POST with over 5000
+  // ids ('too_many' is the services edition's word, so this route has its own).
+  | 'bad_after'
+  | 'too_many_ids'
   | 'bad_action'
   | 'bad_avatar'
   | 'bad_banner'
@@ -815,6 +819,8 @@ const ALL = [
   'application_locked',
   'application_not_deletable',
   'auth_required',
+  'bad_after',
+  'too_many_ids',
   'bad_action',
   'bad_avatar',
   'bad_banner',
