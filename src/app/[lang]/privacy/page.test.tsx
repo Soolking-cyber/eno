@@ -1336,11 +1336,12 @@ describe('/privacy — round-2 corrections hold', () => {
     const { readFileSync, readdirSync, statSync } = await import('node:fs')
     const { join, relative } = await import('node:path')
     const src = join(__dirname, '..', '..', '..')
-    // Only two LINES may use those words, and neither is eno's /privacy: the visa partner's own policy (services copy),
-    // and the note that the OTHER site has its own terms and privacy policy.
+    // Only these LINES may use those words, and none is eno's /privacy: the visa partner's own policy (services copy),
+    // the note that the OTHER site has its own terms and privacy policy, and a Shopify store's own policy (agentic commerce guide).
     const ALLOWED_LINE: Record<string, string> = {
       'lib/privacy-services-copy.ts': 'xử lý hồ sơ theo chính sách quyền riêng tư cũng như nghĩa vụ',
       'generated/vi-overrides.ts': 'its own operator details, terms and privacy policy',
+      'content/guides/agentic-commerce-la-gi.json': 'yêu cầu điền đủ điều khoản dịch vụ, chính sách quyền riêng tư và chính sách đổi trả, hoàn tiền của cửa hàng',
     }
     const OLD = /chính sách (bảo mật|quyền riêng tư)/iu
     const hits: string[] = []
