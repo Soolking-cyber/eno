@@ -8,8 +8,11 @@ import { FOLDER_LANGS } from '@/lib/lang-pinned'
  * ⛔ A FOLDER ARTICLE'S WORDS (src/content/i18n/<lang>/<family>/<slug>.json, written by scripts/translate-content.mjs): the English
  * document with each string replaced by its translation, keyed by the English sentence. A sentence with no row stays English, so
  * an edited English guide never shows a stale translation. Which articles are complete enough for a page: FOLDER_MISSING.
+ * ⛔ 'phone-guides' (the English phone guides at the site root, src/content/phone-guides; 2026-12-15) MAY BE ABSENT: a language without the
+ * directory has none of them translated, and articleStrings answers {} as for any file it lacks. So it is in no list below that throws on a
+ * missing directory (folderCopy), and scripts/gen-folder-content.mjs does not ask a live folder for it (OPTIONAL).
  */
-export type ArticleFamily = 'guides' | 'teach-in-vietnam' | 'tools' | 'article-chrome'
+export type ArticleFamily = 'guides' | 'teach-in-vietnam' | 'tools' | 'article-chrome' | 'phone-guides'
 export type ArticleStrings = Readonly<Record<string, string>>
 
 /**
@@ -68,6 +71,7 @@ export function swapStrings<T>(doc: T, strings: ArticleStrings, key = ''): T {
 export async function folderCopy(lang: string): Promise<Record<string, string>> {
   const out: Record<string, string> = {}
   // The other two families hold the articles themselves: their folders are looked at here so that a server without them says so at once.
+  // ⛔ Never 'phone-guides': its directory may be absent (a language with no phone guide translated yet), and that is no error.
   for (const family of ['article-chrome', 'tools', 'guides', 'teach-in-vietnam'] as const) {
     const slugs = (await readdir(dirOf(lang, family))).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort()
     if (!slugs.length) throw new Error(`[article-text] ${lang}/${family} is empty`)

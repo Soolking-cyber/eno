@@ -73,6 +73,8 @@ const h = vi.hoisted(() => ({
   costErrata: null as { edition: string; at: string; text: string }[] | null,
   modelPages: [] as { slug: string; lastmod: Date | null }[],
   failModelPages: false,
+  /** The marketplace's lists with language folders, for the tests that ask for them (null = no folder live, as every other test). */
+  folderLists: null as null | import('@/lib/lang-pinned').ViPilot,
 }))
 const CATEGORY_SLUGS: Record<string, string> = vi.hoisted(() => ({
   'cat-rentals': 'rentals', 'cat-fashion': 'fashion-beauty', 'cat-books': 'books-stationery', 'cat-hobbies': 'hobbies-sports', 'cat-pets': 'pets', 'cat-services': 'services', 'cat-empty': 'jobs',
@@ -315,10 +317,12 @@ vi.mock('@/lib/edition-scope', () => ({
     ({ AND: [w, { sellerId: { notIn: ['desk-seller'] } }, ...(opts?.teachers ? [] : [{ categoryId: { not: 'cat-teachers' } }])] }),
 }))
 
-// These are the two-language rules: no language folder is live here (lang-folders.test.ts and folder-entries.test.ts hold the folders').
+// These are the two-language rules: no language folder is live here (lang-folders.test.ts and folder-entries.test.ts hold the folders'),
+// except where a test sets `h.folderLists` (the phone guides' folder copies, at the end).
 vi.mock('@/lib/lang-pinned', async (load) => {
   const m = await load<typeof import('@/lib/lang-pinned')>()
-  return { ...m, LIVE_FOLDERS: [], VI_PILOT_MARKETPLACE: { ...m.VI_PILOT_MARKETPLACE, folders: [] } }
+  const off = { ...m.VI_PILOT_MARKETPLACE, folders: [] }
+  return { ...m, LIVE_FOLDERS: [], get VI_PILOT_MARKETPLACE() { return h.folderLists ?? off } }
 })
 
 import { GET as indexGET } from '@/app/sitemap.xml/route'
@@ -391,6 +395,7 @@ beforeEach(() => {
   h.costErrata = null
   h.modelPages = []
   h.failModelPages = false
+  h.folderLists = null
 })
 afterEach(() => { vi.unstubAllEnvs() })
 
@@ -1759,5 +1764,44 @@ describe('/sitemaps/vi.xml: the Vietnamese pages of pages.xml', () => {
     expect((await sitemapIndexChildren()).locs.some((l) => l.endsWith('/vi.xml'))).toBe(false)
     expect((await collectSitemaps()).children.map((c) => c.path)).not.toContain('/sitemaps/vi.xml')
     expect(parseListingSitemapFile('vi.xml')).toBeNull()
+  })
+})
+
+/**
+ * ⛔ THE ENGLISH PHONE GUIDES' FOLDER COPIES (step 2 of the phone-guides plan, 2026-12-15): submitted exactly while their translation is
+ * complete, like a library guide's (articleFolderEntries). Shipped dark — none is translated — so with every folder live the phone guides'
+ * entries are byte for byte what they are with none.
+ */
+describe('the English phone guides\' folder copies in pages.xml', () => {
+  const real = () => vi.importActual<typeof import('@/lib/lang-pinned')>('@/lib/lang-pinned')
+  const phoneLines = (xml: string) => xml.split('\n').filter((l) => PHONE_GUIDE_PATHS.some((p) => l.includes(`/${p}</loc>`)))
+
+  it('as shipped, every folder live: not one phone-guide folder URL, and the phone guides\' entries exactly as with no folder', async () => {
+    const lp = await real()
+    const off = await (await pagesGET()).text()
+    h.folderLists = lp.VI_PILOT_MARKETPLACE
+    const on = await (await pagesGET()).text()
+    expect(lp.VI_PILOT_MARKETPLACE.folders).toEqual(lp.LIVE_FOLDERS)
+    expect(on).toContain(`<loc>${HOST}/ko/guides</loc>`) // the folders are on: the library's hub has its copies
+    expect(phoneLines(on)).toEqual(phoneLines(off))
+    expect(phoneLines(on)).toHaveLength(PHONE_GUIDE_PATHS.length)
+    for (const f of lp.LIVE_FOLDERS) for (const p of PHONE_GUIDE_PATHS) expect(on, `${f} ${p}`).not.toContain(`${HOST}/${lp.folderOf(f)}/${p}<`)
+  })
+
+  it('a complete translation submits its copy right after the English page, dated as it; an incomplete one, and a Vietnamese pair, nothing', async () => {
+    const lp = await real()
+    const missing = lp.VI_PILOT_MARKETPLACE.folderMissing ?? {}
+    h.folderLists = { ...lp.VI_PILOT_MARKETPLACE, folderMissing: { ...missing, ko: (missing.ko ?? []).filter((p) => p !== '/vat-refund-phone-vietnam') } }
+    const xml = await (await pagesGET()).text()
+    const d = guideDates('vat-refund-phone-vietnam')
+    const lm = `<lastmod>${d.updated ?? d.published}</lastmod>`
+    expect(xml).toContain(`  <url><loc>${HOST}/vat-refund-phone-vietnam</loc>${lm}</url>\n  <url><loc>${HOST}/ko/vat-refund-phone-vietnam</loc>${lm}</url>\n`)
+    expect(phoneLines(xml).filter((l) => /\/[a-z-]+\/[a-z0-9-]+<\/loc>/.test(l.replace(HOST, '')))).toEqual([`  <url><loc>${HOST}/ko/vat-refund-phone-vietnam</loc>${lm}</url>`])
+    expect(xml).not.toContain(`${HOST}/ja/vat-refund-phone-vietnam<`)
+    // ko.xml takes it (the folder file filters pages.xml's own entries); ja.xml does not.
+    const { folderSitemapEntries } = await import('@/app/sitemaps/[file]/folder')
+    const { entries } = await buildPagesSitemap({ rentIndex: 'require' })
+    expect(folderSitemapEntries(entries, 'ko', HOST, h.folderLists).filter((e) => phoneLines(e).length)).toEqual([`  <url><loc>${HOST}/ko/vat-refund-phone-vietnam</loc>${lm}</url>\n`])
+    expect(folderSitemapEntries(entries, 'ja', HOST, h.folderLists).filter((e) => phoneLines(e).length)).toEqual([])
   })
 })

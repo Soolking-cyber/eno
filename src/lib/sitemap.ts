@@ -192,7 +192,7 @@ export function langUrlEntries(origin: string, path: string, lastmod = '', lists
 }
 
 /**
- * An ENGLISH ARTICLE's folder copies (lang-pinned.ts FOLDER_FAMILIES: a guide, a teaching guide): one `<url>` per live folder that
+ * An ENGLISH ARTICLE's folder copies (lang-pinned.ts FOLDER_FAMILIES: a guide, a teaching guide, a phone guide): one `<url>` per live folder that
  * has the translation. No `xhtml:link` here: an article has no `/vi` twin, and its head carries the whole reciprocal set.
  */
 export function articleFolderEntries(origin: string, path: string, lastmod = '', lists: ViPilot = sitemapViLists()): string[] {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { SITE_NAME } from '@/lib/edition'
-import { PhoneGuidePage, phoneGuideMetadata } from '@/components/marketplace/phone-guide'
+import { PhoneGuideFolderPage, PhoneGuidePage, phoneGuideFolder, phoneGuideFolderMetadata, phoneGuideMetadata, type PhoneGuideRouteProps } from '@/components/marketplace/phone-guide'
 import { IphonePriceList } from '@/components/marketplace/iphone-price-list'
 import { CiteBox } from '@/app/[lang]/hcmc-rent-index/cite-box'
 import { DATA_LICENCE_URL, LICENCE_HTML, LICENCE_TEXT } from '@/lib/data-licence'
@@ -25,7 +25,14 @@ import { IPHONE_PRICES_CSV, IPHONE_PRICES_NAME, loadIphonePrices, type IphonePri
 
 const SLUG = 'buying-a-used-iphone-vietnam'
 
-export const metadata: Metadata = phoneGuideMetadata(SLUG)
+/**
+ * `[lang]` is `en`, or a live language folder whose translation of this guide is complete (`/<folder>/<slug>`, step 2 of the
+ * phone-guides plan): that copy's head and page are the folder's (phone-guide.tsx). Until then the proxy sends it to English.
+ */
+export async function generateMetadata({ params }: PhoneGuideRouteProps): Promise<Metadata> {
+  const folder = phoneGuideFolder((await params).lang, SLUG)
+  return folder ? phoneGuideFolderMetadata(SLUG, folder) : phoneGuideMetadata(SLUG)
+}
 
 /**
  * ── THE PRICE TABLE AND ITS CITE BOX (owner, 2026-12-11: "3 ok") ───────────────────────────────────────────────────────────────
@@ -58,7 +65,10 @@ function datasetLd(prices: IphonePrices): Record<string, unknown> {
   }
 }
 
-export default async function BuyingAUsedIPhoneVietnamPage() {
+export default async function BuyingAUsedIPhoneVietnamPage({ params }: PhoneGuideRouteProps) {
+  // A folder copy is the words alone: the price list, its cite box and the Dataset are this English page's (phone-guide.tsx).
+  const folder = phoneGuideFolder((await params).lang, SLUG)
+  if (folder) return <PhoneGuideFolderPage slug={SLUG} folder={folder} />
   const prices = await loadIphonePrices().catch(() => null)
   if (!prices?.rows.length) return <PhoneGuidePage slug={SLUG} />
   const day = new Date(prices.computedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' })

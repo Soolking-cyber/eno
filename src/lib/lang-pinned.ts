@@ -198,14 +198,22 @@ export const FOLDER_EXCLUDE: readonly RegExp[] = [
 ]
 
 /**
- * ⛔ FAMILIES WITH FOLDER COPIES AND NO `/vi` TWIN: the English article libraries (a guide's Vietnamese is its own article at its
- * own slug). Their text is src/content/i18n/<lang>; a path whose translation is incomplete is in FOLDER_MISSING for that language
+ * ⛔ FAMILIES WITH FOLDER COPIES AND NO `/vi` TWIN: the English article libraries and the English phone guides (a guide's Vietnamese is
+ * its own article at its own slug). Their text is src/content/i18n/<lang>; a path whose translation is incomplete is in FOLDER_MISSING for that language
  * (generated at the head of the build), so it is in no head, sitemap or link there, and its folder URL answers 307 to English.
  */
 export const FOLDER_FAMILIES: readonly RegExp[] = [
   new RegExp(`^/guides(?:/${SEG})?$`),
   // The guides only: the hub's own text is code with no translation yet.
   new RegExp(`^/teach-in-vietnam/${SEG}$`),
+  /**
+   * ⛔ THE ENGLISH PHONE GUIDES WHOSE WORDS ARE DATA (src/content/phone-guides; step 2 of the phone-guides plan, owner 2026-12-15) —
+   * pages at the site root, so a literal list (this file ships in the proxy bundle: see the top). lang-pinned.test.ts holds it equal to
+   * the ENGLISH lines of the ledger (src/lib/phone-guide-reviews.ts). ⛔ NEVER A VIETNAMESE PAIR: those are articles of their own, not a
+   * source to translate. Shipped dark: every one is in FOLDER_MISSING for every folder until its translation is carried in complete, so
+   * its folder URL answers 307 to English, exactly as a guide's untranslated copy does.
+   */
+  /^\/(?:vat-refund-phone-vietnam|best-place-to-buy-iphone-vietnam|samsung-galaxy-buying-guide-vietnam|phone-instalments-vietnam|buying-a-used-iphone-vietnam|phones-under-10-million-vietnam|budget-5g-phones-vietnam|best-value-phones-vietnam)$/,
 ]
 
 /** A folder as a URL segment: the code in lower case. It is both the public folder and the internal `[lang]` value. */

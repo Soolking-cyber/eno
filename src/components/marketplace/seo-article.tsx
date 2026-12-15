@@ -443,7 +443,9 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
   // and the block grew with every guide added; seo-article-related.ts picks at most six (the most
   // related first, plus alphabetical neighbours so no sibling is left without an inbound card).
   const related = keepReading(content.related, { canonical: plainPath, h1: content.h1 })
-  const rail = content.rail ?? phoneGuideRail(plainPath)
+  // ⛔ A machine translation (a folder copy, `translationOf`) gets no DEFAULT rail: the phone rail's words are English or Vietnamese
+  // only (phone-guides-rail.ts), and the owner's default keeps rails and widgets off folder copies (phone-guide.tsx, 2026-12-15).
+  const rail = content.rail ?? (content.translationOf ? undefined : phoneGuideRail(plainPath))
   // `railAfter` splits the prose column in two — the sections up to and including the named one, the
   // rail at the page width, then the rest. No rail, no `railAfter` or an unknown id: one column, rail last.
   const railAt = rail && content.railAfter ? content.sections.findIndex((s) => s.id === content.railAfter) : -1

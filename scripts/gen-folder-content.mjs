@@ -6,6 +6,9 @@
  *   src/generated/shared-title-heads.ts     per LIVE folder, the article paths whose translated title opens, up to the colon, as another's does
  * Complete = every title, description, h1, intro, section title and FAQ, and 95 % of the remaining characters.
  * Runs at the head of `npm run build`, so a guide carried in without its translation never leaves a broken folder link.
+ * ⛔ The phone guides (2026-12-15, step 2 of the phone-guides plan) are pages at the site root (`/<slug>`, PATHS '') and their sources are
+ * the ENGLISH lines of their ledger (src/lib/phone-guide-reviews.ts), never src/content/phone-guides as a whole: the Vietnamese pairs there are
+ * articles of their own, never a folder's source. Until a language's file is complete, each of the eight is listed missing in that folder.
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -16,11 +19,40 @@ import { leaves, sources } from './translate-content.mjs'
 const ROOT = join(fileURLToPath(import.meta.url), '..', '..')
 process.chdir(ROOT)
 const I18N = 'src/content/i18n'
-const PATHS = { guides: '/guides', 'teach-in-vietnam': '/teach-in-vietnam', tools: '/tools' }
+const PATHS = { guides: '/guides', 'teach-in-vietnam': '/teach-in-vietnam', tools: '/tools', 'phone-guides': '' }
+/**
+ * ⛔ THE FAMILIES A LIVE FOLDER MAY LACK: a folder without one of these is a folder with none of its pages translated, never a broken one
+ * (src/lib/i18n/article-text.ts folderCopy does not read them, so nothing on the server needs the directory).
+ */
+const OPTIONAL = new Set(['phone-guides'])
 // Where code holds a line in two languages that the UI harvest does not take (src/generated/ui-strings.ts). Legal pages have no folder copy.
 const COPY = ['src/lib/rentals-faq.ts', 'src/app/[lang]/vietnamese-price-converter', 'src/app/[lang]/move-in-cost-calculator', 'src/app/[lang]/rent-affordability-calculator', 'src/app/[lang]/rental-cost-comparison', 'src/app/[lang]/hcmc-rent-check', 'src/app/[lang]/tools', 'src/app/[lang]/hcmc-rent-index', 'src/app/[lang]/robusta-coffee-price-vietnam', 'src/app/[lang]/c', 'src/app/[lang]/safety/page.tsx', 'src/components/schools', 'src/components/marketplace', 'src/lib/rent-tools', 'src/lib/tools/spec.ts', 'src/lib/partner-strip.ts', 'src/lib/i18n/place-names.ts']
 const dirs = (d) => (existsSync(d) ? readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort() : [])
 const files = (d) => (existsSync(d) ? readdirSync(d).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort() : [])
+/** The English phone guides of the ledger (src/lib/phone-guide-reviews.ts), in its order: the slugs of its lines with `lang: 'en'`. */
+export function phoneGuideSlugs(file = 'src/lib/phone-guide-reviews.ts') {
+  const s = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true)
+  const out = []
+  const visit = (n) => {
+    if (ts.isObjectLiteralExpression(n)) {
+      const v = {}
+      for (const p of n.properties) if (ts.isPropertyAssignment(p) && ts.isStringLiteral(p.initializer)) v[p.name.getText(s)] = p.initializer.text
+      if (v.slug && v.lang === 'en') out.push(v.slug)
+    }
+    ts.forEachChild(n, visit)
+  }
+  visit(s)
+  if (!out.length) throw new Error(`gen-folder-content: no English phone guide in ${file}`)
+  return out
+}
+/** A family's English documents: translate-content.mjs `sources`, except the phone guides, which are the ledger's English lines. */
+export function familySources(family) {
+  if (family !== 'phone-guides') return sources(family)
+  return phoneGuideSlugs().map((slug) => {
+    const raw = readFileSync(`src/content/phone-guides/${slug}.json`, 'utf8')
+    return { slug, raw, doc: JSON.parse(raw) }
+  })
+}
 
 export function isComplete(doc, strings) {
   // A tool holds each text as { en, vi }; an article as the English alone.
@@ -86,8 +118,8 @@ export function cardStrings() {
   }
   return [...out]
 }
-const FAMILIES = ['article-chrome', 'guides', 'teach-in-vietnam', 'tools']
-/** What is wrong with the files under `root`, one line each: a name the server would not read, broken JSON, an empty text, a live folder without a family. */
+const FAMILIES = ['article-chrome', 'guides', 'phone-guides', 'teach-in-vietnam', 'tools']
+/** What is wrong with the files under `root`, one line each: a name the server would not read, broken JSON, an empty text, a live folder without a family (OPTIONAL ones aside). */
 export function textProblems(root = I18N, live = liveFolders()) {
   const out = []
   const list = (p) => readdirSync(p, { withFileTypes: true }).filter((e) => !e.name.startsWith('.'))
@@ -104,7 +136,7 @@ export function textProblems(root = I18N, live = liveFolders()) {
       } catch (e) { out.push(`${at}/${f.name}: ${e.message}`) }
     }
   }
-  for (const lang of live) for (const fam of FAMILIES) if (!files(join(root, lang, fam)).length) out.push(`${lang}/${fam}: a live folder without it`)
+  for (const lang of live) for (const fam of FAMILIES) if (!OPTIONAL.has(fam) && !files(join(root, lang, fam)).length) out.push(`${lang}/${fam}: a live folder without it`)
   for (const lang of live) for (const f of files('src/content/article-chrome')) if (!existsSync(join(root, lang, 'article-chrome', `${f}.json`))) out.push(`${lang}/article-chrome/${f}.json: a live folder without it`)
   return out
 }
@@ -114,20 +146,25 @@ export function pathTag(path) {
   for (let i = 0; i < path.length; i++) h = Math.imul(h ^ path.charCodeAt(i), 0x01000193)
   return `#${(h >>> 0).toString(36)}`
 }
-export function renderMissing() {
+/** Per live folder (`live`), the article paths whose translation under `root` is missing or incomplete: FOLDER_MISSING's value. */
+export function folderMissing(root = I18N, live = liveFolders()) {
   const out = {}
-  for (const lang of liveFolders()) {
+  for (const lang of live) {
     const miss = []
-    for (const [fam, base] of Object.entries(PATHS)) for (const s of sources(fam)) {
-      const p = join(I18N, lang, fam, `${s.slug}.json`)
+    for (const [fam, base] of Object.entries(PATHS)) for (const s of familySources(fam)) {
+      const p = join(root, lang, fam, `${s.slug}.json`)
       if (!existsSync(p) || !isComplete(s.doc, JSON.parse(readFileSync(p, 'utf8')).strings)) miss.push(`${base}/${s.slug}`)
     }
     // A curated help answer with no translated title or body (a text the translator refused) is not a page in that language.
-    const hp = join(I18N, lang, 'article-chrome', 'help.json')
+    const hp = join(root, lang, 'article-chrome', 'help.json')
     const help = existsSync(hp) ? JSON.parse(readFileSync(hp, 'utf8')).strings : {}
     for (const x of JSON.parse(readFileSync('scripts/help-center-seed.json', 'utf8'))) if (help[x.title] === undefined || help[x.body] === undefined) miss.push(pathTag(`/help/help-${x.slugHint}`))
     out[lang] = miss.sort()
   }
+  return out
+}
+export function renderMissing() {
+  const out = folderMissing()
   return [
     '// GENERATED by scripts/gen-folder-content.mjs — do not edit. Per LIVE language folder: the article paths whose translation',
     '// (src/content/i18n/<lang>) is missing or incomplete, so they get no folder page (src/lib/lang-pinned.ts hasFolderTwin). `#…` = a help answer (folderPathTag).',
@@ -142,7 +179,7 @@ export function renderSharedHeads() {
   const out = {}
   for (const lang of liveFolders()) {
     const by = new Map()
-    for (const [fam, base] of Object.entries(PATHS)) for (const s of sources(fam)) {
+    for (const [fam, base] of Object.entries(PATHS)) for (const s of familySources(fam)) {
       const p = join(I18N, lang, fam, `${s.slug}.json`)
       if (!existsSync(p)) continue
       const title = JSON.parse(readFileSync(p, 'utf8')).strings?.[s.doc.title?.en ?? s.doc.title]

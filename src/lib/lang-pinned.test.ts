@@ -4,10 +4,11 @@ import { existsSync } from 'node:fs'
 import { readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import {
-  LIVE_FOLDERS, FIXED_LANG, VI_PILOT, VI_PILOT_MARKETPLACE, VI_RETIRED_FAMILIES, VI_TWIN_FAMILIES, viPilotFor, VI_PREFIX_PATHS, VI_RETIRED_PATHS, hasViTwin, hrefHere, langAlternates, localizedHref, pinnedPair, pinnedRoute, stripViPrefix, viTwinPath, type ViPilot } from './lang-pinned'
+  FOLDER_FAMILIES, folderOf, hasFolderTwin, LIVE_FOLDERS, FIXED_LANG, VI_PILOT, VI_PILOT_MARKETPLACE, VI_RETIRED_FAMILIES, VI_TWIN_FAMILIES, viPilotFor, VI_PREFIX_PATHS, VI_RETIRED_PATHS, hasViTwin, hrefHere, langAlternates, localizedHref, pinnedPair, pinnedRoute, stripViPrefix, viTwinPath, type ViPilot } from './lang-pinned'
 import { LANG_VARIANTS } from './lang-variant'
 import { EXPAT_GUIDES, MARKETPLACE_GUIDES } from './expat-guides'
 import { PHONE_GUIDES } from './phone-guides'
+import { PHONE_GUIDE_REVIEWS } from './phone-guide-reviews'
 import { RENT_TOOL_SLUGS } from './rent-tools/registry'
 
 /**
@@ -375,5 +376,51 @@ describe('the phase-1 families', () => {
   it('langAlternates stays the pilot\'s: a family\'s head is the metadata\'s (robots-aware), not this helper\'s', () => {
     expect(langAlternates('/c/rentals', 'vi', 'https://eno.vn', MARKET)).toBeNull()
     expect(langAlternates('/c/furniture-appliances', 'en', 'https://eno.vn', MARKET)?.canonical).toBe('https://eno.vn/c/furniture-appliances')
+  })
+})
+
+/**
+ * ⛔ THE ENGLISH PHONE GUIDES' FOLDER COPIES (step 2 of the phone-guides plan, 2026-12-15). FOLDER_FAMILIES names them in a literal (the proxy
+ * bundle), held here EQUAL to the English lines of the ledger, in both directions: a guide whose words become data gets its folder copies
+ * only with its line, and a Vietnamese pair is never a folder's source. Shipped dark: none is translated, so every copy answers 307.
+ */
+describe('the phone guides\' folder family', () => {
+  const EN = PHONE_GUIDE_REVIEWS.filter((l) => l.lang === 'en').map((l) => l.slug)
+  const VI = PHONE_GUIDE_REVIEWS.filter((l) => l.lang === 'vi').map((l) => l.slug)
+  const phones = FOLDER_FAMILIES.find((re) => re.test('/vat-refund-phone-vietnam'))!
+
+  it('the literal is exactly the ledger\'s English guides — and no Vietnamese pair, no other phone guide', () => {
+    expect(EN).toHaveLength(8)
+    const listed = /^\^\\\/\(\?:([^)]*)\)\$$/.exec(phones.source)![1].split('|')
+    expect([...listed].sort()).toEqual([...EN].sort())
+    for (const slug of VI) expect(FOLDER_FAMILIES.some((re) => re.test(`/${slug}`)), slug).toBe(false)
+    // The phone guides still written as code have no folder copy (their words are not data).
+    for (const g of PHONE_GUIDES.filter((x) => !EN.includes(x.slug))) expect(FOLDER_FAMILIES.some((re) => re.test(`/${g.slug}`)), g.slug).toBe(false)
+    for (const p of ['/vat-refund-phone-vietnam/x', '/guides/vat-refund-phone-vietnam', '/vat-refund-phone-vietnam-2', '/xvat-refund-phone-vietnam']) expect(phones.test(p), p).toBe(false)
+  })
+
+  it('as shipped: every folder copy of every one answers 307 to the English page, and nothing names it', () => {
+    for (const lang of LIVE_FOLDERS) for (const slug of EN) {
+      const at = `/${folderOf(lang)}/${slug}`
+      expect(pinnedRoute(at, MARKET), at).toEqual({ redirect: `/${slug}`, temporary: true })
+      expect(hasFolderTwin(`/${slug}`, lang, MARKET), at).toBe(false)
+      expect(localizedHref(`/${slug}`, lang, MARKET), at).toBe(`/${slug}`)
+      expect(pinnedPair(at, MARKET), at).toBeNull()
+      expect(stripViPrefix(at, MARKET), at).toBe(at)
+    }
+    // The plain pages keep their language for everyone, as before.
+    for (const slug of EN) expect(pinnedRoute(`/${slug}`, MARKET)).toEqual({ variant: 'en', internalPath: `/${slug}` })
+  })
+
+  it('⛔ a Vietnamese pair is never a folder page: its folder path ends where any non-folder path does (a 404), not on a redirect', () => {
+    for (const lang of LIVE_FOLDERS) for (const slug of VI) expect(pinnedRoute(`/${folderOf(lang)}/${slug}`, MARKET), slug).toBeNull()
+  })
+
+  it('a complete translation (FOLDER_MISSING without the path) renders the copy in that folder only', () => {
+    const done: ViPilot = { ...MARKET, folderMissing: { ...MARKET.folderMissing, ko: (MARKET.folderMissing?.ko ?? []).filter((p) => p !== '/vat-refund-phone-vietnam') } }
+    expect(pinnedRoute('/ko/vat-refund-phone-vietnam', done)).toEqual({ variant: 'ko', internalPath: '/vat-refund-phone-vietnam' })
+    expect(pinnedRoute('/ja/vat-refund-phone-vietnam', done)).toEqual({ redirect: '/vat-refund-phone-vietnam', temporary: true })
+    expect(localizedHref('/vat-refund-phone-vietnam#who-qualifies', 'ko', done)).toBe('/ko/vat-refund-phone-vietnam#who-qualifies')
+    expect(pinnedPair('/ko/vat-refund-phone-vietnam', done)).toBe('/vat-refund-phone-vietnam')
   })
 })

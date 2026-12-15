@@ -74,9 +74,9 @@ describe('phoneGuideRail — the second-hand rail under the phone guides', () =>
     expect(phoneGuideRail('/dien-thoai-5g-gia-re')!.cta).toBe('Xem điện thoại cũ')
   })
 
-  it('SeoArticle applies it by default, and a page\'s own rail still wins', () => {
+  it('SeoArticle applies it by default, and a page\'s own rail still wins — never by default on a machine translation (2026-12-15)', () => {
     const src = readFileSync('src/components/marketplace/seo-article.tsx', 'utf8')
-    expect(src).toContain('const rail = content.rail ?? phoneGuideRail(plainPath)')
+    expect(src).toContain('const rail = content.rail ?? (content.translationOf ? undefined : phoneGuideRail(plainPath))')
     expect(src).toMatch(/\{rail && <SeoListingRail \{\.\.\.rail\}/)
   })
 })

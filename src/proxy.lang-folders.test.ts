@@ -19,7 +19,7 @@ const run = async (path: string, headers: Record<string, string> = {}, host = 'e
   const { proxy } = await import('./proxy')
   const res = proxy(new NextRequest(`https://${host}${path}`, { headers: { host, ...headers } }))
   const target = res.headers.get('x-middleware-rewrite')
-  return { status: res.status, rewrite: target ? new URL(target).pathname + new URL(target).search : null, contentLanguage: res.headers.get('content-language'), location: res.headers.get('location') }
+  return { status: res.status, rewrite: target ? new URL(target).pathname + new URL(target).search : null, contentLanguage: res.headers.get('content-language'), location: res.headers.get('location'), cacheControl: res.headers.get('cache-control') }
 }
 
 const ON: ViPilot = { ...VI_PILOT_MARKETPLACE, folders: ['ko', 'zh-Hans'] }
@@ -57,6 +57,18 @@ describe('language folders in the proxy', () => {
     expect((await run('/zh-Hans/c/rentals', { cookie: 'lang=en' })).rewrite).toBe('/en/zh-Hans/c/rentals')
     // Plain URLs keep negotiating: a Korean cookie is still the English variant (the client swaps it), never a redirect.
     expect(await run('/c/rentals', { cookie: 'lang=ko' })).toMatchObject({ rewrite: '/en/c/rentals', status: 200, location: null })
+  })
+
+  it('as shipped: an English phone guide\'s folder copy, untranslated, goes to the English page for now (307, never kept); a Vietnamese pair has none', async () => {
+    // Step 2 of the phone-guides plan (2026-12-15) ships dark: FOLDER_MISSING lists all eight in every folder.
+    for (const f of ['ko', 'ru', 'zh-hans', 'ar']) {
+      expect(await run(`/${f}/vat-refund-phone-vietnam?x=1`, { cookie: 'lang=en' })).toMatchObject({ status: 307, rewrite: null, location: 'https://eno.vn/vat-refund-phone-vietnam?x=1', cacheControl: 'private, no-store' })
+      expect(await run(`/${f}/best-place-to-buy-iphone-vietnam`, { 'accept-language': 'vi' })).toMatchObject({ status: 307, location: 'https://eno.vn/best-place-to-buy-iphone-vietnam' })
+      // Never Vietnamese as a folder: the same 404 as any path without a folder copy.
+      expect((await run(`/${f}/hoan-thue-vat-mua-dien-thoai`, { cookie: 'lang=en' })).rewrite).toBe(`/en/${f}/hoan-thue-vat-mua-dien-thoai`)
+    }
+    // The plain pages are as before: English for everyone.
+    expect(await run('/vat-refund-phone-vietnam', { cookie: 'lang=ko' })).toMatchObject({ rewrite: '/en/vat-refund-phone-vietnam', status: 200 })
   })
 
   it('on: a shop\'s host sends a folder page to the apex, like any page but its own `/`', async () => {

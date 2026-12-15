@@ -5,11 +5,14 @@ import { BOLD_MAX } from './teach-guide-body'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
+import { articleStrings, swapStrings, type ArticleStrings } from '@/lib/i18n/article-text'
+import { VI_PILOT, folderPath, hasFolderTwin, liveFolderOf, type FolderLang, type ViPilot } from '@/lib/lang-pinned'
 import { titleWithSite } from '@/lib/meta-description'
 import { PHONE_GUIDES, phoneGuideAlternates, phoneGuidesIn } from '@/lib/phone-guides'
 import { phoneGuideContent } from '@/lib/phone-guides/content'
 import { parsePhoneInline } from '@/lib/phone-guides/inline'
 import type { PhoneBlock, PhoneGuideDoc } from '@/lib/phone-guides/schema'
+import { sharesTitleHead } from '@/lib/shared-title-heads'
 import { withShare } from '@/lib/site-identity'
 import type { InlineToken } from '@/lib/teach-guides/inline'
 
@@ -25,6 +28,13 @@ import type { InlineToken } from '@/lib/teach-guides/inline'
  * ⚠️ NOT teach-guide-body.tsx's `Block`/`Inline`, ON PURPOSE: those draw bold as `<strong class="font-semibold text-foreground">`
  * and gate links on the library's release dates; these pages drew a bare `<strong>` and link every page directly. Reusing them
  * would have changed every page's HTML.
+ *
+ * ⛔ LANGUAGE-FOLDER COPIES (2026-12-15, step 2 of the phone-guides plan): an ENGLISH guide also renders at `/<folder>/<slug>` in a
+ * live language folder whose translation of it is complete (src/content/i18n/<lang>/phone-guides/<slug>.json; lang-pinned.ts
+ * FOLDER_FAMILIES and FOLDER_MISSING decide, as for every folder article) — PhoneGuideFolderPage and phoneGuideFolderMetadata: the
+ * English JSON with its strings swapped (swapStrings), the folder's own chrome words, `translationOf` the English page, and nothing
+ * the page's code adds (the price list, the new-iPhone block, the cite box, the Dataset JSON-LD, the listing rail: the owner's
+ * default for a machine translation). An incomplete translation is no page: the proxy answers 307 to English. Never a Vietnamese pair.
  */
 
 /** The page code's part: everything about a guide that is not its words. */
@@ -95,11 +105,11 @@ function Block({ b, seen }: { b: PhoneBlock; seen: Seen }) {
 }
 
 /** The optional "Key points" box under the lede — the teach guides' (teach-guide-body.tsx TeachKeyPoints) look, this grammar. */
-function KeyPoints({ points, lang, seen }: { points: string[]; lang: 'en' | 'vi'; seen: Seen }) {
+function KeyPoints({ points, title, seen }: { points: string[]; title: string; seen: Seen }) {
   return (
     <section aria-labelledby="key-points" className="mt-6 max-w-3xl border-b border-border pb-6">
       <h2 id="key-points" className="flex items-center gap-2 text-sm font-bold text-accent-foreground">
-        <ListChecks className="h-4 w-4" aria-hidden /> {lang === 'vi' ? 'Điểm chính' : 'Key points'}
+        <ListChecks className="h-4 w-4" aria-hidden /> {title}
       </h2>
       <ul className="mt-3 max-w-[60ch] list-disc space-y-2 pl-5 text-base leading-relaxed text-body marker:text-ink-4 lg:text-lg">
         {points.map((k, i) => <li key={i}>{renderInline(k, seen)}</li>)}
@@ -109,34 +119,44 @@ function KeyPoints({ points, lang, seen }: { points: string[]; lang: 'en' | 'vi'
 }
 
 /**
- * The Sources list's heading, in the article's language, as the pages wrote it. A plain ternary, not an `{ en, vi }` table: the
- * article's chrome follows the article, never the visitor (seo-article.tsx), and gen-ui-strings.mjs harvests such a table into
- * the interface dictionary.
+ * The two headings this file adds — the Key points box and the Sources list — in the article's language, as the pages wrote them;
+ * on a folder copy, the folder's chrome words (src/content/i18n/<lang>/article-chrome/chrome.json), English where it has no row.
+ * Plain ternaries, not an `{ en, vi }` table: the article's chrome follows the article, never the visitor (seo-article.tsx), and
+ * gen-ui-strings.mjs harvests such a table into the interface dictionary.
  */
-const sourcesTitle = (lang: 'en' | 'vi') => (lang === 'vi' ? 'Nguồn tham khảo' : 'Sources')
+function headings(lang: 'en' | 'vi', words?: ArticleStrings): { keyPoints: string; sources: string } {
+  if (words) return { keyPoints: words['Key points'] ?? 'Key points', sources: words['Sources'] ?? 'Sources' }
+  return { keyPoints: lang === 'vi' ? 'Điểm chính' : 'Key points', sources: lang === 'vi' ? 'Nguồn tham khảo' : 'Sources' }
+}
 
-/** The SeoArticle content of one guide: its words from the JSON, the rest from the registry and the page's options. */
-export function phoneGuideArticle(slug: string, opts: PhoneGuideOptions = {}): ArticleContent {
-  const g = doc(slug)
-  const e = entry(slug)
+/** A guide's Key points box (or null) and its sections, the Sources list last unless `listSources` is false. */
+function body(g: PhoneGuideDoc, titles: { keyPoints: string; sources: string }, listSources: boolean): { keyPoints: React.ReactNode; sections: ArticleSection[] } {
   // In reading order — the key points, then the sections — so "already strong" means earlier on the page.
   const seen: Seen = new Set()
-  const keyPoints = g.keyPoints?.length ? <KeyPoints points={g.keyPoints} lang={e.lang} seen={seen} /> : null
+  const keyPoints = g.keyPoints?.length ? <KeyPoints points={g.keyPoints} title={titles.keyPoints} seen={seen} /> : null
   const sections: ArticleSection[] = g.sections.map((s) => ({
     id: s.id,
     title: s.title,
     body: <>{s.blocks.map((b, i) => <Block key={i} b={b} seen={seen} />)}</>,
   }))
-  if (g.sources?.length && opts.listSources !== false)
+  if (g.sources?.length && listSources)
     sections.push({
       id: 'sources',
-      title: sourcesTitle(e.lang),
+      title: titles.sources,
       body: (
         <Ul>
           {g.sources.map((c) => <li key={c.url}><OfficialLink href={c.url}>{c.name}</OfficialLink></li>)}
         </Ul>
       ),
     })
+  return { keyPoints, sections }
+}
+
+/** The SeoArticle content of one guide: its words from the JSON, the rest from the registry and the page's options. */
+export function phoneGuideArticle(slug: string, opts: PhoneGuideOptions = {}): ArticleContent {
+  const g = doc(slug)
+  const e = entry(slug)
+  const { keyPoints, sections } = body(g, headings(e.lang), opts.listSources !== false)
   const ledeRow = keyPoints || opts.ledeRow ? <>{keyPoints}{opts.ledeRow}</> : undefined
   return {
     eyebrow: g.eyebrow,
@@ -164,9 +184,97 @@ export function PhoneGuidePage({ slug, ...opts }: { slug: string } & PhoneGuideO
 
 /**
  * The page's metadata from the JSON's title and description: " | eno.vn" added while it fits (titleWithSite; `titleMax` for a
- * page with a tighter limit), the reciprocal hreflang pair from the registry, and the share card (withShare).
+ * page with a tighter limit), the reciprocal hreflang set from the registry, and the share card (withShare).
  */
 export function phoneGuideMetadata(slug: string, opts: { titleMax?: number } = {}): Metadata {
   const g = doc(slug)
   return withShare({ title: titleWithSite(g.title, SITE_NAME, opts.titleMax), description: g.description, alternates: phoneGuideAlternates(slug) }, { type: 'article' })
+}
+
+/* ── language-folder copies of the English guides (step 2 of the phone-guides plan) ────────────────────────────────────── */
+
+/** An English guide's page props: its `[lang]` segment is `en`, or a live folder (`ko`, `zh-hans`) at `/<folder>/<slug>`. */
+export type PhoneGuideRouteProps = { params: Promise<{ lang: string }> }
+
+/**
+ * The folder a guide's page renders in — its `[lang]` segment's live folder, where the guide is ENGLISH and its translation there
+ * is complete (hasFolderTwin) — or null: the page is the English one, exactly as before. The proxy sends an incomplete copy to
+ * English (307) before a page is asked, so a null here for a folder segment is a request the proxy never makes; it renders English.
+ */
+export function phoneGuideFolder(seg: string, slug: string, lists: ViPilot = VI_PILOT): FolderLang | null {
+  const folder = liveFolderOf(seg, lists)
+  return folder && entry(slug).lang === 'en' && hasFolderTwin(`/${slug}`, folder, lists) ? folder : null
+}
+
+/** The guide's English words with this folder's translation swapped in; a string with no row stays English. */
+async function folderDoc(slug: string, folder: FolderLang): Promise<PhoneGuideDoc> {
+  return swapStrings(doc(slug), await articleStrings(folder, 'phone-guides', slug))
+}
+
+/**
+ * Keep reading on a folder copy: only the English guides with a copy in this folder, at their folder addresses, under their names in
+ * the language — the guide's own translation of its card, else the folder's card names (article-chrome/cards.json, which
+ * scripts/gen-folder-content.mjs harvests from this registry), else English. None with no other copy: nothing leads out of the language.
+ */
+async function folderRelated(slug: string, folder: FolderLang): Promise<NonNullable<ArticleContent['related']>> {
+  const cards = await articleStrings(folder, 'article-chrome', 'cards')
+  return Promise.all(
+    phoneGuidesIn('en', slug)
+      .filter((r) => hasFolderTwin(`/${r.slug}`, folder))
+      .map(async (r) => {
+        const own = await articleStrings(folder, 'phone-guides', r.slug)
+        return { href: folderPath(folder, `/${r.slug}`), label: own[r.label] ?? cards[r.label] ?? r.label, blurb: own[r.blurb] ?? cards[r.blurb] ?? r.blurb }
+      }),
+  )
+}
+
+/**
+ * The SeoArticle content of an English guide's copy in a language folder. ⛔ Words only: no price list, no new-iPhone block, no cite
+ * box, no Dataset JSON-LD, no listing rail (SeoArticle gives a translation no default rail) — the page's code passes none of them
+ * here. `listSources` is the English page's own choice, kept. No `approved`: no approval is on record, and any would be of the English.
+ */
+export async function phoneGuideFolderArticle(slug: string, folder: FolderLang, opts: Pick<PhoneGuideOptions, 'listSources'> = {}): Promise<ArticleContent> {
+  const e = entry(slug)
+  if (e.lang !== 'en') throw new Error(`phone-guide: "${slug}" is not an English guide; only those have folder copies`)
+  const plain = `/${slug}`
+  const [g, words, related] = await Promise.all([folderDoc(slug, folder), articleStrings(folder, 'article-chrome', 'chrome'), folderRelated(slug, folder)])
+  const { keyPoints, sections } = body(g, headings('en', words), opts.listSources !== false)
+  return {
+    eyebrow: g.eyebrow,
+    h1: g.h1,
+    intro: g.intro,
+    canonical: folderPath(folder, plain),
+    ...(g.sources?.length ? { citations: g.sources } : {}),
+    ...guideDates(slug),
+    image: guideCardPaths(slug),
+    lang: folder,
+    words,
+    translationOf: plain,
+    // The Vietnamese article on the same subject, as on the English page (the library guides' folder copies keep their pair too).
+    alternate: { lang: 'vi', href: `/${e.pair}` },
+    ...(keyPoints ? { ledeRow: keyPoints } : {}),
+    sections,
+    faqs: g.faqs,
+    related,
+  }
+}
+
+export async function PhoneGuideFolderPage({ slug, folder, ...opts }: { slug: string; folder: FolderLang } & Pick<PhoneGuideOptions, 'listSources'>) {
+  return <SeoArticle content={await phoneGuideFolderArticle(slug, folder, opts)} />
+}
+
+/**
+ * A folder copy's head: the translated title and description fitted to a result as the library guides' folder copies are (withinResult,
+ * keeping the words after the colon where another article of the folder opens its title alike: shared-title-heads.ts), its own URL as
+ * canonical, and the subject's one hreflang set (phoneGuideAlternates), which names this copy because it renders.
+ */
+export async function phoneGuideFolderMetadata(slug: string, folder: FolderLang): Promise<Metadata> {
+  const plain = `/${slug}`
+  const g = await folderDoc(slug, folder)
+  const { languages } = phoneGuideAlternates(slug)
+  return withShare(
+    { title: `${g.title} | ${SITE_NAME}`, description: g.description, alternates: { canonical: folderPath(folder, plain), ...(languages ? { languages } : {}) } },
+    { type: 'article' },
+    { keepTail: sharesTitleHead(folder, plain) },
+  )
 }

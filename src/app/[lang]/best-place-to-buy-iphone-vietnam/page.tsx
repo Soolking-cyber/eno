@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { PhoneGuidePage, phoneGuideMetadata } from '@/components/marketplace/phone-guide'
+import { PhoneGuideFolderPage, PhoneGuidePage, phoneGuideFolder, phoneGuideFolderMetadata, phoneGuideMetadata, type PhoneGuideRouteProps } from '@/components/marketplace/phone-guide'
 import { NewIphoneBlock, newIphoneOffers } from '../iphone-18-vietnam/new-offers-block'
 import { IphonePriceList } from '@/components/marketplace/iphone-price-list'
 import { loadIphonePrices } from '@/lib/iphone-prices'
@@ -33,9 +33,16 @@ export const revalidate = 3600
 
 const SLUG = 'best-place-to-buy-iphone-vietnam'
 
-// The title says the searches it is found for, "best place to buy iphone in vietnam" and "buy iphone in vietnam" (Search Console,
-// Reach's weekly refresh plan, 2026-12-08: 801 impressions at position 8.2, "place" missing from the old title).
-export const metadata: Metadata = phoneGuideMetadata(SLUG, { titleMax: 60 })
+/**
+ * `[lang]` is `en`, or a live language folder whose translation of this guide is complete (`/<folder>/<slug>`, step 2 of the
+ * phone-guides plan): that copy's head and page are the folder's (phone-guide.tsx). Until then the proxy sends it to English.
+ * The title says the searches it is found for, "best place to buy iphone in vietnam" and "buy iphone in vietnam" (Search Console,
+ * Reach's weekly refresh plan, 2026-12-08: 801 impressions at position 8.2, "place" missing from the old title).
+ */
+export async function generateMetadata({ params }: PhoneGuideRouteProps): Promise<Metadata> {
+  const folder = phoneGuideFolder((await params).lang, SLUG)
+  return folder ? phoneGuideFolderMetadata(SLUG, folder) : phoneGuideMetadata(SLUG, { titleMax: 60 })
+}
 
 /**
  * The listing rail right after the first section (the reader came for the inventory). The JSON's `sources` (2026-12-11: the dated
@@ -44,7 +51,10 @@ export const metadata: Metadata = phoneGuideMetadata(SLUG, { titleMax: 60 })
  */
 const OPTIONS = { railAfter: 'where-to-shop', listSources: false } as const
 
-export default async function BestPlaceToBuyIPhoneVietnamPage() {
+export default async function BestPlaceToBuyIPhoneVietnamPage({ params }: PhoneGuideRouteProps) {
+  // A folder copy is the words alone: no new-iPhone block, no price list, no listing rail (phone-guide.tsx). Its Sources list stays off.
+  const folder = phoneGuideFolder((await params).lang, SLUG)
+  if (folder) return <PhoneGuideFolderPage slug={SLUG} folder={folder} listSources={OPTIONS.listSources} />
   // `ledeRow` only WITH rows: an empty one would still move the phone's "On this page" row up under the lede (SeoArticle).
   const [offers, prices] = await Promise.all([newIphoneOffers(), loadIphonePrices().catch(() => null)])
   // Each block only with rows (the price list fails soft: src/lib/iphone-prices.ts); with neither, no ledeRow at all, since an

@@ -138,6 +138,16 @@ describe('the text is read from disk, and a server without it says so', () => {
     }
   })
 
+  it('the phone guides may be absent: a folder without them has none translated, and nothing throws (2026-12-15)', async () => {
+    expect(readdirSync(join(root, 'src/content/i18n/ru'))).not.toContain('phone-guides')
+    expect(await articleStrings('ru', 'phone-guides', 'vat-refund-phone-vietnam')).toEqual({})
+    await expect(folderCopy('ru')).resolves.toBeTruthy()
+    // …and with them, the dictionary still takes no article's words.
+    put('ru/phone-guides/vat-refund-phone-vietnam.json', file({ 'A phone title': 'ru:A phone title' }))
+    expect(await articleStrings('ru', 'phone-guides', 'vat-refund-phone-vietnam')).toEqual({ 'A phone title': 'ru:A phone title' })
+    expect(await folderCopy('ru')).not.toHaveProperty('A phone title')
+  })
+
   it('every committed file is sound', () => {
     vi.restoreAllMocks()
     expect(textProblems()).toEqual([])
@@ -151,6 +161,15 @@ describe('the text is read from disk, and a server without it says so', () => {
     expect(textProblems(at, ['ru', 'ko']).filter((x) => x.startsWith('ko/'))).toHaveLength(4 + readdirSync(CHROME).length)
     rmSync(join(at, 'ru/article-chrome/heads.json'))
     expect(textProblems(at, ['ru'])).toContain('ru/article-chrome/heads.json: a live folder without it')
+  })
+
+  it('the build reads a phone guide translation like any other, and asks no live folder for one (2026-12-15)', () => {
+    const at = join(root, 'src/content/i18n')
+    expect(textProblems(at, ['ru', 'ko']).filter((x) => x.includes('phone-guides'))).toEqual([])
+    put('ru/phone-guides/vat-refund-phone-vietnam.json', file({ 'A title': 'ru:A title' }))
+    expect(textProblems(at, ['ru'])).toEqual([])
+    put('ru/phone-guides/broken.json', '{'); put('ru/phone-guides/blank.json', file({ a: '' }))
+    expect(textProblems(at, ['ru']).map((x) => x.split(':')[0]).sort()).toEqual(['ru/phone-guides/blank.json', 'ru/phone-guides/broken.json'])
   })
 })
 

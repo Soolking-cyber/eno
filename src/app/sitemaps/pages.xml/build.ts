@@ -702,9 +702,12 @@ export async function buildPagesSitemap(opts: { rentIndex: RentIndexMode }): Pro
    *
    * ⚠️ ONE LIST, because sixteen routes across the sitemap AND the reserved-handle set is
    * thirty-two chances to forget one. Adding an entry to PHONE_GUIDES adds it to both.
+   * An English guide's language-folder copies follow it (2026-12-15, step 2 of the phone-guides plan): one `<url>` per live folder
+   * whose translation of it is complete (articleFolderEntries, the library guides' rule) — none until one is carried in, and none on
+   * the forum (its lists have no folders).
    */
   for (const path of PHONE_GUIDE_PATHS) {
-    urls.push(`  <url><loc>${hostUrl}/${path}</loc>${lm(guideLastmod(path))}</url>\n`)
+    urls.push(`  <url><loc>${hostUrl}/${path}</loc>${lm(guideLastmod(path))}</url>\n`, ...articleFolderEntries(hostUrl, `/${path}`, lm(guideLastmod(path))))
   }
 
   /**
