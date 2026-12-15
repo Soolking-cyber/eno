@@ -271,7 +271,7 @@ export const MARKETPLACE_GUIDES: readonly ExpatGuide[] = [
 /**
  * Reciprocal hreflang for a bilingual marketplace guide.
  *
- * Mirrors `phoneGuideAlternates()` in src/lib/phone-guides.ts deliberately — same shape, same
+ * Mirrors `phoneGuideAlternates()` in src/lib/phone-guide-alternates.ts deliberately — same shape, same
  * `x-default`, so the two clusters cannot diverge in how they declare themselves.
  *
  * ⛔ `x-default` POINTS AT THE ENGLISH ARTICLE. It is what Google serves a searcher whose language

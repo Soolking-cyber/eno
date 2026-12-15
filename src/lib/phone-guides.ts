@@ -1,4 +1,3 @@
-import { VI_PILOT, folderPath, hasFolderTwin, hreflangOf, type ViPilot } from './lang-pinned'
 
 /**
  * THE PHONE BUYING GUIDES — one registry for a bilingual cluster, so no route can ship unlisted.
@@ -417,29 +416,5 @@ export function phoneGuidePair(slug: string): PhoneGuide | undefined {
   return self && PHONE_GUIDES.find((g) => g.slug === self.pair)
 }
 
-/**
- * Canonical + reciprocal hreflang for one guide, so a page file cannot get the pair wrong.
- *
- * ⛔ `x-default` POINTS AT THE ENGLISH ARTICLE, deliberately. It is what Google serves a searcher
- * whose language matches neither tag, and leaving it out lets Google pick — which on a .vn domain
- * means the Vietnamese page for everyone. ⚠️ The alternates must be RECIPROCAL: a one-way pair is
- * ignored outright, which is why both sides read from this one function.
- *
- * ⛔ ONE SET FOR THE WHOLE SUBJECT (2026-12-15, step 2 of the phone-guides plan): the English article, its Vietnamese pair, and
- * each LIVE language-folder copy of the English (lang-pinned.ts hasFolderTwin: a folder whose translation is complete; a copy that
- * answers 307 to English is not named), then `x-default`. The English page, the Vietnamese page and every folder copy declare this
- * same set (a folder copy's head takes it and sets its own canonical: phone-guide.tsx). With no folder copy live — every guide
- * today — it is exactly the three entries it always was.
- */
-export function phoneGuideAlternates(slug: string, lists: ViPilot = VI_PILOT): { canonical: string; languages?: Record<string, string> } {
-  const self = PHONE_GUIDES.find((g) => g.slug === slug)
-  const pair = phoneGuidePair(slug)
-  if (!self || !pair) return { canonical: `/${slug}` }
-  const en = self.lang === 'en' ? self.slug : pair.slug
-  const vi = self.lang === 'vi' ? self.slug : pair.slug
-  const folders = (lists.folders ?? []).filter((f) => hasFolderTwin(`/${en}`, f, lists))
-  return {
-    canonical: `/${slug}`,
-    languages: { en: `/${en}`, 'vi-VN': `/${vi}`, ...Object.fromEntries(folders.map((f) => [hreflangOf(f), folderPath(f, `/${en}`)])), 'x-default': `/${en}` },
-  }
-}
+// phoneGuideAlternates lives in phone-guide-alternates.ts: it needs lang-pinned.ts, which this file must never import (handle-format.ts
+// loads this file from next.config.ts, before the `@/` aliases exist).
