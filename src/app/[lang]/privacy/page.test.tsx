@@ -312,7 +312,7 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
   it('is dated on its own: the Terms did not change, so the later date is PRIVACY_TEXT_PUBLISHED', async () => {
     const { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT } = await import('@/lib/compliance/legal-amendment')
     const { PRIVACY_TEXT_PUBLISHED } = await import('@/lib/compliance/privacy-updated')
-    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-14')
+    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-15')
     // 2026-12-14: "Page visit count", the same way. 2026-12-13: "Visit outcomes" (the consent-gated visit record) re-dates the policy on its own, outside any amendment, past the
     // Quy chế's version 14 (2026-12-09), which did not change /privacy.
     // The jobs desk's cap of five (owner, 2026-12-02), like "Remove ads" beside every ad (2026-12-01), is outside any amendment: the policy's own date moves past the Quy chế's
@@ -321,7 +321,7 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
     // a seller) does not change /privacy, so the policy keeps version 13's day and the Quy chế's record moves on alone.
     expect(PRIVACY_TEXT_PUBLISHED > REGULATIONS_AMENDMENT.published).toBe(true)
     expect(PRIVACY_TEXT_PUBLISHED > LEGAL_AMENDMENT.published).toBe(true)
-    expect(await policy('marketplace')).toContain('Last updated: 14 December 2026')
+    expect(await policy('marketplace')).toContain('Last updated: 15 December 2026')
   })
 })
 

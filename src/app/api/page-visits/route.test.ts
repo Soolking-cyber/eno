@@ -1,18 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const h = vi.hoisted(() => ({ recorded: [] as unknown[][], admin: false as boolean | 'throw', allow: true, n: 0 }))
+const h = vi.hoisted(() => ({ recorded: [] as unknown[][], admin: false as boolean | 'throw', allow: true }))
 vi.mock('@/lib/admin', () => ({ isCurrentUserAdminByClaims: async () => { if (h.admin === 'throw') throw new Error('no claims'); return h.admin } }))
-vi.mock('@/lib/page-visits/store', () => ({ recordVisit: (...a: unknown[]) => { h.recorded.push(a); return true }, visitsTo: async () => h.n }))
+vi.mock('@/lib/page-visits/store', () => ({ recordVisit: (...a: unknown[]) => { h.recorded.push(a); return true } }))
 vi.mock('@/lib/rum/store', () => ({ allowBeacon: () => h.allow, limiterKey: (ip: string) => ip }))
 const { NextRequest } = await import('next/server')
-const { GET, POST } = await import('./route')
+const route = await import('./route')
+const { POST } = route
 
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1'
 const send = (body: unknown, { host = 'eno.vn', origin = `https://${host}` as string | null, ua = UA, raw = '' } = {}) => {
   const text = raw || JSON.stringify(body)
   return POST(new NextRequest(`https://${host}/api/page-visits`, { method: 'POST', body: text, headers: { host, 'content-length': String(Buffer.byteLength(text)), 'user-agent': ua, 'cf-connecting-ip': '203.0.113.7', ...(origin ? { origin } : {}) } }))
 }
-beforeEach(() => { vi.stubEnv('NODE_ENV', 'production'); vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://eno.vn'); h.recorded = []; h.admin = false; h.allow = true; h.n = 0 })
+beforeEach(() => { vi.stubEnv('NODE_ENV', 'production'); vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://eno.vn'); h.recorded = []; h.admin = false; h.allow = true })
 afterEach(() => { vi.unstubAllEnvs() })
 
 describe('/api/page-visits', () => {
@@ -44,12 +45,7 @@ describe('/api/page-visits', () => {
     await send({ p: '/' })
     expect(h.recorded).toHaveLength(2)
   })
-  it('answers the number, and 0 for a page that is not counted', async () => {
-    h.n = 37
-    const read = async (p: string) => (await GET(new NextRequest(`https://eno.vn/api/page-visits?p=${encodeURIComponent(p)}`, { headers: { host: 'eno.vn' } }))).json()
-    expect(await read('/guides/x')).toEqual({ n: 37 })
-    expect(await read('/account')).toEqual({ n: 0 })
-    h.allow = false
-    expect(await read('/guides/x'), 'reads have a limit too').toEqual({ n: 0 })
+  it('has no way to read the numbers from outside: they are shown nowhere (owner, 2026-12-15)', () => {
+    expect(Object.keys(route).filter((k) => /^(GET|HEAD)$/.test(k))).toEqual([])
   })
 })

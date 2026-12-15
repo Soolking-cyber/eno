@@ -6176,7 +6176,6 @@ export const UI_STRINGS: string[] = [
   "villa",
   "visit (from)",
   "visits",
-  "visits to this page",
   "voice:",
   "wants to chat for you on eno:",
   "wants to manage your eno shop for you:",

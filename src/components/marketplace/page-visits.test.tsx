@@ -9,7 +9,7 @@ vi.mock('next/navigation', () => ({ usePathname: () => h.path }))
 vi.mock('@/context/language-context', () => ({ useLanguage: () => ({ lang: 'en', tr: (en: string) => en }) }))
 vi.mock('@/lib/consent-value', async (original) => ({ ...(await original<typeof import('@/lib/consent-value')>()), isCanonicalEnoHost: () => h.apex }))
 const { PageVisitPing } = await import('./page-visit-ping')
-const { PageVisitCount } = await import('./page-visit-count')
+const { FooterStats } = await import('./footer-stats')
 
 const sent: string[] = []
 beforeEach(() => {
@@ -58,13 +58,13 @@ describe('the page signal', () => {
     Reflect.deleteProperty(document, 'visibilityState')
   })
   it('says nothing about a private page, and asks nothing for it', async () => {
-    const asked = vi.fn(async () => ({ ok: true, json: async () => ({ n: 5 }) }))
-    vi.stubGlobal('fetch', asked)
+    const asked: string[] = []
+    vi.stubGlobal('fetch', async (u: string) => { asked.push(String(u)); return { ok: true, json: async () => ({}) } })
     h.path = '/messages/abc'
-    render(<><PageVisitPing /><PageVisitCount /></>)
+    render(<><PageVisitPing /><FooterStats /></>)
     await after(1_500)
     expect(sent).toEqual([])
-    expect(asked).not.toHaveBeenCalled()
+    expect(asked.filter((u) => u.includes('/api/page-visits'))).toEqual([])
   })
   it('is not sent from a 404, nor by a test browser, nor for a page left within the second', async () => {
     const { unmount } = render(<><div data-error-page="" /><PageVisitPing /></>)
@@ -82,53 +82,20 @@ describe('the page signal', () => {
 })
 
 describe('the number', () => {
-  const answer = (n: number) => vi.stubGlobal('fetch', async () => ({ ok: true, json: async () => ({ n }) }))
-  it('shows with its words once it is known', async () => {
-    answer(1234)
-    render(<PageVisitCount />)
-    expect(screen.queryByText(/visits to this page/)).toBeNull()
-    await after(10)
-    expect(document.body.textContent).toBe('1,234 visits to this page')
-  })
-  it('is neither asked for nor shown on the home page, which still counts; a shop\'s own "/" shows it', async () => {
-    const asked = vi.fn(async () => ({ ok: true, json: async () => ({ n: 5 }) }))
-    vi.stubGlobal('fetch', asked)
+  it('is shown nowhere: the footer neither asks for it nor prints it, and the home page still counts (owner, 2026-12-15)', async () => {
+    const asked: string[] = []
+    vi.stubGlobal('fetch', async (u: string) => { asked.push(String(u)); return { ok: true, json: async () => ({ visits: 9, now: 2, members: 3, sellers: 4, n: 5 }) } })
     // The live folders' home pages (/ko, /ja…) are the same path once their language is taken off.
     expect(publicPathname('/ko', VI_PILOT_MARKETPLACE)).toBe('/')
-    for (const path of ['/', '/vi']) {
+    for (const path of ['/', '/vi', '/guides/x']) {
       h.path = path
-      render(<><PageVisitPing /><PageVisitCount /></>)
+      render(<><PageVisitPing /><FooterStats /></>)
       await after(1_500)
-      expect(document.body.textContent!.trim(), path).toBe('')
+      expect(document.body.textContent, path).not.toMatch(/visits to this page/)
+      expect(document.body.textContent, path).toMatch(/9\s*visits/)
       cleanup()
     }
-    expect(asked).not.toHaveBeenCalled()
-    expect(sent).toEqual(Array(2).fill(JSON.stringify({ p: '/' })))
-    h.path = '/'
-    h.apex = false
-    render(<PageVisitCount />)
-    await after(10)
-    expect(document.body.textContent).toBe('5 visits to this page')
-  })
-  it('goes when the reader moves on to the home page', async () => {
-    answer(5)
-    const { rerender } = render(<PageVisitCount />)
-    await after(10)
-    expect(document.body.textContent).toBe('5 visits to this page')
-    h.path = '/'
-    rerender(<PageVisitCount />)
-    await after(10)
-    expect(document.body.textContent!.trim()).toBe('')
-  })
-  it('a zero or a failed read shows nothing', async () => {
-    answer(0)
-    render(<PageVisitCount />)
-    await after(10)
-    expect(document.body.textContent!.trim()).toBe('')
-    cleanup()
-    vi.stubGlobal('fetch', async () => { throw new Error('offline') })
-    render(<PageVisitCount />)
-    await after(10)
-    expect(document.body.textContent!.trim()).toBe('')
+    expect(asked.some((u) => u.includes('/api/page-visits')), 'nothing reads a page number').toBe(false)
+    expect(sent).toEqual([JSON.stringify({ p: '/' }), JSON.stringify({ p: '/' }), JSON.stringify({ p: '/guides/x' })])
   })
 })

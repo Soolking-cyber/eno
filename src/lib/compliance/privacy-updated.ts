@@ -354,7 +354,9 @@
 // 2026-12-14 (owner: "put visit counter on all pages", shown on every page): "Page visit count" — the page's address sent once a page is open, the
 // number per page, the mail links' second number, the half-hour fingerprint in memory, nothing stored on the device. Outside any amendment.
 // ⛔ If that deploy slips past 2026-12-14 ICT, re-date this to the day it runs.
-export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-14'
+// 2026-12-15 (owner: "remove entirely we dont need that metric shown"): "Page visit count" no longer says a number is shown at the foot of a page, and
+// says the numbers are shown nowhere. Counting is unchanged. ⛔ If that deploy slips past 2026-12-15 ICT, re-date this to the day it runs.
+export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-15'
 
 /**
  * ⛔ THE TEXT THAT DATE DATES — a fingerprint of /privacy as rendered (both editions, English and Vietnamese), checked
@@ -387,4 +389,5 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-14'
 // 2026-12-13 again (same day): the "Visit outcomes" conditions and "Sign-in records" — dated above. Retaken here.
 // 2026-12-13 a third time (same day): the price carried over from the calculator — dated above. Retaken here.
 // 2026-12-14: "Page visit count" — dated above. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = '12947cc53eee1ced'
+// 2026-12-15: "Page visit count", no number shown — dated above. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = '386bf32050c2a8be'

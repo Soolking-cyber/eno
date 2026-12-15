@@ -4,7 +4,7 @@ import { isBotUserAgent } from '@/lib/bot-ua'
 import { clientIp } from '@/lib/client-ip'
 import { isCanonicalEnoHost, isProductionEnoHost } from '@/lib/consent-value'
 import { MAIL_MARK, MAIL_REF, visitKey } from '@/lib/page-visits/shared'
-import { recordVisit, visitsTo } from '@/lib/page-visits/store'
+import { recordVisit } from '@/lib/page-visits/store'
 import { allowBeacon, limiterKey } from '@/lib/rum/store'
 import { storefrontBaseHost } from '@/lib/storefront-host'
 
@@ -12,13 +12,13 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /**
- * POST { p: path, r?: 'mail' } — this page was opened. GET ?p=<path> → { n } — how many times it has been.
+ * POST { p: path, r?: 'mail' } — this page was opened. The numbers are not shown on any page (owner, 2026-12-15: "remove entirely we dont need that
+ * metric shown"), so there is no way to read them from outside: they are read in the database (page_visits; email clicks are the rows ending in #mail).
  * The rules are /api/page-speed's, for its reasons (read that header): only the live sites count, the page's own origin only, no crawlers, no operator
  * of eno's (read on the apex alone), a declared small body, a limit held in memory, and always a bodyless 204.
  * Anyone can still send it, so the number is a friendly counter, not one to bill or report on.
  */
 const PER_MINUTE = 60
-const READS_PER_MINUTE = 120
 const MAX_BODY_BYTES = 400
 const noContent = () => new NextResponse(null, { status: 204, headers: { 'cache-control': 'no-store' } })
 const base = () => storefrontBaseHost(process.env.NEXT_PUBLIC_APP_URL)
@@ -44,11 +44,4 @@ export async function POST(req: NextRequest) {
   // Its own half hour: somebody who saw the page and then comes from an email is still one click of that email.
   if (body?.r === MAIL_REF) recordVisit(`${page}${MAIL_MARK}`, ip, ua)
   return noContent()
-}
-
-export async function GET(req: NextRequest) {
-  const page = visitKey(req.headers.get('host'), base(), req.nextUrl.searchParams.get('p'))
-  // Every read asks the database: limited like the writes. Over it the footer shows no number.
-  const n = page && allowBeacon(`pvr ${limiterKey(clientIp(req))}`, READS_PER_MINUTE) ? await visitsTo(page) : 0
-  return NextResponse.json({ n }, { headers: { 'cache-control': 'private, max-age=30' } })
 }
