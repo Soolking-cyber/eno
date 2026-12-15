@@ -18,6 +18,7 @@ vi.mock('@/context/language-context', () => ({ useLanguage: () => ({ lang: 'en' 
 
 import { NEW_IPHONE_PAGES, NewIphoneBlock, newIphoneOffers } from './new-offers-block'
 import { NEW_APPLE_IPHONE_MODELS, NEW_APPLE_SHOPS } from '@/lib/new-apple'
+import { PHONE_GUIDES } from '@/lib/phone-guides'
 
 const text = (html: string) => html.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
 const hrefs = (html: string) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1])
@@ -101,13 +102,17 @@ describe('the four iPhone buying guides', () => {
   it.each(GUIDES)('%s: revalidates hourly and renders the block in its own language, only with rows', (slug, lang) => {
     const src = readFileSync(`src/app/[lang]/${slug}/page.tsx`, 'utf8')
     expect(src).toMatch(/^export const revalidate = 3600$/m)
-    expect(src).toContain(`lang: '${lang}',`)
     // The two "where to buy" pages also list the asking prices (src/lib/iphone-prices.ts, 2026-12-11), each block only with rows.
+    // Their words are data since 2026-12-15 (src/content/phone-guides): PhoneGuidePage, whose language is the registry's.
     if (slug === 'best-place-to-buy-iphone-vietnam' || slug === 'mua-iphone-o-dau-uy-tin') {
-      expect(src).toContain('if (!offers.length && !priced) return <SeoArticle content={CONTENT} />')
+      expect(PHONE_GUIDES.find((g) => g.slug === slug)?.lang).toBe(lang)
+      expect(src).toMatch(/if \(!offers\.length && !priced\) return <PhoneGuidePage slug=\{SLUG\}[^>]*\/>/)
+      // Without rows, no `ledeRow` at all (an empty one would move the phone's "On this page" row).
+      expect(src.match(/if \(!offers\.length && !priced\) return (<PhoneGuidePage[^>]*\/>)/)![1]).not.toContain('ledeRow')
       expect(src).toContain(`{offers.length ? <NewIphoneBlock lang="${lang}" rows={offers} /> : null}`)
       expect(src).toContain(`{priced ? <IphonePriceList lang="${lang}" prices={priced} cite="home" /> : null}`)
     } else {
+      expect(src).toContain(`lang: '${lang}',`)
       expect(src).toContain(`offers.length ? { ...CONTENT, ledeRow: <NewIphoneBlock lang="${lang}" rows={offers} /> } : CONTENT`)
     }
   })

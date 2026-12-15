@@ -172,6 +172,14 @@ describe('guide dates', () => {
 
   it.each(ALL.map(({ g, file }) => [g.slug, file]))('%s: the page reads its dates through guideDates(), never a typed date', (slug, file) => {
     const src = readFileSync(file, 'utf8')
+    // A phone guide whose words are data (src/content/phone-guides, 2026-12-15) hands its slug to PhoneGuidePage, which spreads
+    // guideDates(slug) itself (the next test): the page must name its own slug and type no date.
+    if (/<PhoneGuidePage\b/.test(src)) {
+      expect(src.match(/^const SLUG = '([a-z0-9-]+)'/m)?.[1], file).toBe(slug)
+      expect([...src.matchAll(/<PhoneGuidePage\b[^>]*>/g)].every((m) => m[0].includes('slug={SLUG}')), `${file}: every PhoneGuidePage gets slug={SLUG}`).toBe(true)
+      expect(decomment(src), `${file} still types a date of its own`).not.toMatch(/\b(published|updated):\s*'/)
+      return
+    }
     const call = src.match(/\.\.\.guideDates\((SLUG|'([a-z0-9-]+)')\)/)
     expect(call, `${file} does not spread guideDates(…) into its content`).not.toBeNull()
     // The argument must be THIS page's slug — a copied page that kept its source's slug would
@@ -179,6 +187,15 @@ describe('guide dates', () => {
     const arg = call![1] === 'SLUG' ? src.match(/^const SLUG = '([a-z0-9-]+)'/m)?.[1] : call![2]
     expect(arg).toBe(slug)
     expect(decomment(src), `${file} still types a date of its own`).not.toMatch(/\b(published|updated):\s*'/)
+  })
+
+  it('PhoneGuidePage reads the dates from the registry by the slug it is given, and a phone guide\'s JSON holds none', () => {
+    const src = decomment(readFileSync('src/components/marketplace/phone-guide.tsx', 'utf8'))
+    expect(src).toMatch(/\.\.\.guideDates\(slug\),/)
+    expect(src).not.toMatch(/\b(published|updated):\s*'/)
+    const schema = readFileSync('src/lib/phone-guides/schema.ts', 'utf8')
+    expect(schema).toMatch(/\.strict\(\)\s*\.superRefine/)
+    expect(decomment(schema)).not.toMatch(/\b(published|updated|lastChecked):/)
   })
 
   it('guideDates() returns the registry values, omits `updated` when there is none, and throws on an unknown slug', () => {

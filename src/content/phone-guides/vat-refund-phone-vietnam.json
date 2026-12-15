@@ -1,0 +1,182 @@
+{
+  "slug": "vat-refund-phone-vietnam",
+  "title": "VAT refund on a phone in Vietnam — who qualifies and how to claim",
+  "description": "How the Vietnamese airport VAT refund works on a phone: who qualifies, the combined invoice you can only get at the till, the customs desk before you check in a bag, the 2,000,000 ₫ threshold, and what disqualifies a claim.",
+  "h1": "Claiming the VAT refund on a phone bought in Vietnam",
+  "eyebrow": "Buying guide",
+  "intro": "Vietnam refunds most of the VAT on goods a foreign passport holder carries out of the country — on a phone, 8% until 31 December 2026, then 10% unless the cut is extended — and claiming it on a phone is about as easy as it gets: high value, a serial number on the invoice, small enough for hand luggage. The scheme works. It is also narrower than people assume, and both of the usual reasons a claim fails happen long before the airport.",
+  "sections": [
+    {
+      "id": "who-qualifies",
+      "title": "Who qualifies, and what the refund is actually worth",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You qualify if you hold a passport issued by another country and you both entered and will leave Vietnam on it. Living here does not disqualify you — foreigners on a work permit and a residence card claim on exactly the same terms as someone here for a fortnight, because the passport is what the scheme looks at. Overseas Vietnamese travelling on a foreign passport qualify too. Vietnamese citizens travelling on a Vietnamese passport do not qualify at all, and nor do crew working the flight they leave on."
+        },
+        {
+          "type": "p",
+          "text": "You also have to depart through a port that runs the scheme. In practice that means the large international airports — Tân Sơn Nhất, Nội Bài and Đà Nẵng are the ones most people use, with a handful of other airports and seaports on the list. The list is set centrally and has been extended over the years, so confirm your own departure point rather than assuming. Crossing overland into Cambodia or Laos, there is nothing to claim."
+        },
+        {
+          "type": "p",
+          "text": "Now the part that surprises people: **what lands in your hand is well below the VAT rate**, for three reasons. First, until 31 December 2026 a phone carries 8% VAT, not the usual 10%: a temporary cut (Decree 174/2025/NĐ-CP) that covers phones and tablets, back to 10% from 1 January 2027 unless it is extended. Second, the tax is charged on the pre-tax price, so as a share of the price you actually paid it is 8/108, about 7.4% — at 10%, one eleventh, roughly 9%. Third, you receive 85% of that tax; the remaining 15% is the service fee of the commercial bank operating the refund counter. Net, budget for about 6.3% of the figure on the till receipt through 2026, and about 7.7% at 10%. On a current flagship that is still a real sum, which is what the worth-it section below is about."
+        }
+      ]
+    },
+    {
+      "id": "the-invoice",
+      "title": "The invoice you can only get at the till",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The whole claim rests on one document, and it is issued at the moment you pay or not at all. It is not the ordinary receipt and it is not quite the ordinary red invoice either: it is a **combined VAT invoice and refund declaration** — hóa đơn kiêm tờ khai hoàn thuế — carrying your name and passport number exactly as printed in the passport, alongside the handset’s model and IMEI or serial number. A shop that is not registered in the refund programme cannot produce one, however willing the staff are. Since 1 July 2026 (Circular 84/2026/TT-BTC, which replaced the 2014 and 2019 circulars) the shop issues it as an e-invoice and sends it to the customs refund system; the invoice it prints for you from that system is the one you show at the airport."
+        },
+        {
+          "type": "p",
+          "text": "So take the physical passport to the shop. Not a photo of it, not a residence card, not a photocopy: the assistant is transcribing an identity document and most will decline anything else. The name on the invoice must be the person who will walk the phone through customs, so if a friend or a colleague is paying, the invoice is still yours."
+        },
+        {
+          "type": "p",
+          "text": "Which shops are registered? Broadly, the authorised resellers and the large retail chains in the central districts of the big cities, plus the outlets inside the terminals. Specialist import shops selling xách tay stock usually are not, and a private seller never is. Ask before you choose the handset rather than after — the question is whether the shop issues the VAT refund invoice for foreigners, and it is an entirely ordinary thing to ask. Our guide to [the five kinds of phone shop](/best-place-to-buy-iphone-vietnam) explains which is which, and [the chính hãng versus xách tay split](/chinh-hang-vs-xach-tay-vietnam) covers why the cheapest shop is usually the one that cannot help you here."
+        },
+        {
+          "type": "p",
+          "text": "Before you leave the counter, check the document against this list:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Your name spelled exactly as in the passport, including the order of the names.",
+            "Your passport number, transcribed correctly — a single wrong character voids it.",
+            "The purchase date. It must fall within 60 days of the day you depart.",
+            "The model and the IMEI or serial, matching the handset and the box.",
+            "The shop’s name and tax code.",
+            "That you are holding the invoice the shop printed for you, not a photocopy. Do not count on a photo of it at the airport."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "airport-process",
+      "title": "At the airport: the order of the counters matters",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The single most common operational mistake is doing this in the wrong order. Do the customs inspection **before you check in a bag**, because customs has to be able to see the goods — once the bag is on the belt, nobody can — and since 1 July 2026 they must see them no later than 30 minutes before departure. Then you check in, clear security and immigration, and collect the money airside."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Arrive early. Half an hour to forty-five minutes on top of your normal buffer is a sensible allowance, and more again in the evening departure peak.",
+            "Find the customs VAT refund desk: at the big airports it has been in the check-in hall, before the airline counters, so follow the signs. Present the printed invoice the shop gave you, your passport, your boarding document or booking, and the phone itself. Keep it in the box if you still have the box.",
+            "Customs verifies and stamps the declaration. They may ask to see the handset; this is routine, not suspicion, and it is why the phone must be in your cabin bag rather than your checked luggage.",
+            "Check in as normal, then clear security and immigration.",
+            "Find the bank’s refund counter in the restricted area, past immigration. Hand over the stamped declaration and collect the cash."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Two practical notes. The refund is paid in đồng; the counter can often convert it, usually at a rate you would not accept anywhere else, so taking đồng and spending it airside is frequently the better call. And these counters do not all keep 24-hour hours — on a very early or very late departure, it is worth confirming rather than discovering it at 05:00 with a stamped form and nowhere to present it."
+        }
+      ]
+    },
+    {
+      "id": "is-it-worth-it",
+      "title": "The threshold, and whether the queue is worth it",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The legal floor is **2,000,000 ₫ of goods from one shop on one day**. Two details in that sentence do most of the work. Purchases at the same shop on the same day can be added together to reach it, so a handset plus a case and a charger on one invoice all count. Invoices from different shops cannot be combined, however much you spent in total — three shops at 1,500,000 ₫ each is three failed claims, not one good one."
+        },
+        {
+          "type": "p",
+          "text": "At the floor itself the economics are marginal: a claim on exactly 2,000,000 ₫ returns somewhere around 125,000 ₫ through 2026 (about 155,000 ₫ at 10%), against forty-five minutes and two queues. The argument for doing it is that the refund scales with the purchase and the queue does not. On a mid-range handset it is a decent meal; on a current flagship it is a meaningful fraction of an accessory budget, and it costs the same three-quarters of an hour either way. Apple Vietnam’s prices for the current iPhones are on [the iPhone 18 price page](/iphone-18-vietnam) (the largest model’s on [the iPhone 18 Pro Max page](/iphone-18-pro-max-vietnam)), if you want to work the arithmetic against your own departure."
+        },
+        {
+          "type": "p",
+          "text": "If you are buying accessories anyway, buy them at the same shop on the same day and put them on the same invoice — it is the one free way to make a marginal claim worthwhile. Our [accessories guide](/phone-accessories-vietnam) covers what is worth buying here rather than at home."
+        }
+      ]
+    },
+    {
+      "id": "what-disqualifies",
+      "title": "What disqualifies a claim",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Almost every rejected claim is one of these, and almost all of them are decided before the traveller reaches the terminal:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**The phone is in the checked bag.** Far and away the most common failure. Customs cannot inspect what has gone through bag drop, and there is no recovering it.",
+            "**The shop was never registered in the scheme.** An ordinary red invoice, however correct, is not the combined refund declaration, and it cannot be upgraded into one afterwards.",
+            "**The invoice is in the wrong name**, or the passport number is mistyped, or the name does not match the passport character for character.",
+            "**The purchase is older than 60 days** counted back from your departure date.",
+            "**You are under the floor at that shop**, or you are trying to reach it by adding up invoices from several shops.",
+            "**You are leaving overland**, or through a port that does not operate the scheme.",
+            "**You do not have the printed invoice with you.** Keep the invoice the shop prints for you flat, dry and out of the bag that gets checked.",
+            "**You bought second-hand from a private seller.** There is no VAT invoice in that transaction to refund against; see [the used-iPhone guide](/buying-a-used-iphone-vietnam) for what you do get instead."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "None of this is exotic. It reduces to three habits: buy at a registered shop, hand over the passport at the till, and keep the phone and the paperwork in your cabin bag. Do those and the claim is a queue, not a gamble."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can I get a VAT refund on a phone bought in Vietnam?",
+      "a": "Yes, if you hold a foreign passport, entered and leave Vietnam on it, bought the phone within 60 days of departure at a shop registered in the refund programme, spent at least 2,000,000 ₫ at that shop on that day, and carry the handset in your hand luggage when you depart through an airport that operates the scheme."
+    },
+    {
+      "q": "How much do you actually get back from the VAT refund in Vietnam?",
+      "a": "Less than the VAT rate. Until 31 December 2026 a phone carries 8% VAT (10% from 2027 unless the cut is extended). VAT is charged on the pre-tax price, so the tax is about 7.4% of what you paid (about 9% at 10%), and you receive 85% of that — the other 15% is the service fee of the bank running the counter. Expect about 6.3% of the price on the receipt through 2026, and about 7.7% at 10%."
+    },
+    {
+      "q": "What is the minimum spend for a VAT refund in Vietnam?",
+      "a": "2,000,000 ₫ of goods from a single registered shop on a single day. Invoices from the same shop on the same day can be added together; invoices from different shops cannot be combined to reach the threshold."
+    },
+    {
+      "q": "Do I do the VAT refund before or after check-in?",
+      "a": "Before you check in a bag. Customs must see the goods, since 1 July 2026 no later than 30 minutes before departure, and nobody can once your bag is on the belt. You get the declaration stamped first, then check in, then collect the cash at the bank counter after immigration."
+    },
+    {
+      "q": "Can I claim the VAT refund if I live in Vietnam?",
+      "a": "Yes. A work permit or a residence card does not disqualify you — the scheme looks at your passport, not your residency. If you entered and leave on a foreign passport you claim on the same terms as a short-stay visitor."
+    },
+    {
+      "q": "Can I put the phone in my checked luggage and still claim?",
+      "a": "No, and this is the most common reason claims fail. Customs must be able to inspect the goods, and nobody can once the bag is checked. Keep the handset, the box and the shop’s printed invoice in your cabin bag."
+    },
+    {
+      "q": "Which shops in Vietnam issue VAT refund invoices for foreigners?",
+      "a": "Shops registered in the programme — in practice the authorised resellers and the large retail chains in central districts of the big cities, plus airport outlets. They display a VAT refund sign. Import specialists selling xách tay stock usually are not registered, and a private seller never is. Ask before you choose the handset."
+    }
+  ],
+  "sources": [
+    {
+      "name": "LuatVietnam: Điều kiện hoàn thuế GTGT cho người nước ngoài khi xuất cảnh (Thông tư 84/2026/TT-BTC, Nghị định 181/2025 Phụ lục IV)",
+      "url": "https://luatvietnam.vn/thue-phi-le-phi/dieu-kien-hoan-thue-gtgt-cho-nguoi-nuoc-ngoai-khi-xuat-canh-565-110422-article.html"
+    },
+    {
+      "name": "LuatVietnam (English): Circular No. 84/2026/TT-BTC of the Ministry of Finance on refund of VAT for goods carried out on departure (30 June 2026)",
+      "url": "https://english.luatvietnam.vn/circular-no-84-2026-tt-btc-dated-june-30-2026-of-the-ministry-of-finance-on-refund-of-value-added-tax-for-goods-purchased-in-vietnam-and-carried-alo-439678-doc1.html"
+    },
+    {
+      "name": "LuatVietnam: Điện thoại di động, máy tính bảng... được giảm thuế GTGT từ 01/7/2025",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/dien-thoai-di-dong-may-tinh-bang-duoc-giam-thue-gtgt-tu-01-7-2025-186-102801-article.html"
+    },
+    {
+      "name": "Vietnam Chamber of Commerce and Industry (VCCI): Hoàn thuế GTGT theo phương thức điện tử cho người mua hàng tại Việt Nam mang khi xuất cảnh (10/07/2026)",
+      "url": "https://vcci.com.vn/tin-tuc/hoan-thue-gtgt-theo-phuong-thuc-dien-tu-cho-nguoi-mua-hang-tai-viet-nam-mang-khi-xuat-canh"
+    },
+    {
+      "name": "Báo Pháp luật Việt Nam: Giảm thuế GTGT từ 10% xuống 8% hết hạn ngày 31/12/2026 (03/12/2026)",
+      "url": "https://baophapluat.vn/giam-thue-gtgt-tu-10-xuong-8-het-han-ngay-31-12-2026-luu-y-6-nhom-loai-tru-va-quy-tac-xuat-hoa-don.html"
+    }
+  ]
+}

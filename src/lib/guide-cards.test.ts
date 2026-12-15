@@ -65,13 +65,24 @@ describe('a card for every phone and marketplace guide, in Google’s three Arti
 
   it('every guide page that is an article hands SeoArticle its own card, and only its own', () => {
     // A registry guide drawn by another component (the vehicle hubs: VehicleHub) prints no Article of SeoArticle's; its card is unused.
-    const articles = GUIDES.filter((g) => readFileSync(`src/app/[lang]/${g.slug}/page.tsx`, 'utf8').includes('<SeoArticle'))
-    expect(articles.length).toBeGreaterThanOrEqual(45)
+    // A phone guide whose words are data (2026-12-15) renders PhoneGuidePage, which hands SeoArticle `guideCardPaths(slug)` for the
+    // slug its page gives it: the page must give its own.
+    const page = (g: { slug: string }) => readFileSync(`src/app/[lang]/${g.slug}/page.tsx`, 'utf8')
+    const articles = GUIDES.filter((g) => page(g).includes('<SeoArticle'))
+    const phoneData = GUIDES.filter((g) => page(g).includes('<PhoneGuidePage'))
+    expect(articles.length + phoneData.length).toBeGreaterThanOrEqual(45)
     for (const g of articles) {
-      const src = readFileSync(`src/app/[lang]/${g.slug}/page.tsx`, 'utf8')
+      const src = page(g)
       expect(src, g.slug).toMatch(new RegExp(`image: guideCardPaths\\((?:SLUG|'${g.slug}')\\),`))
       if (src.includes('image: guideCardPaths(SLUG)')) expect(src, g.slug).toContain(`const SLUG = '${g.slug}'`)
     }
+    expect(phoneData.length).toBeGreaterThanOrEqual(16)
+    for (const g of phoneData) {
+      const src = page(g)
+      expect(src, g.slug).toContain(`const SLUG = '${g.slug}'`)
+      expect([...src.matchAll(/<PhoneGuidePage\b[^>]*>/g)].every((m) => m[0].includes('slug={SLUG}')), g.slug).toBe(true)
+    }
+    expect(readFileSync('src/components/marketplace/phone-guide.tsx', 'utf8')).toContain('image: guideCardPaths(slug),')
   })
 
   it('anything else is no card: an unknown slug or shape, the link-preview shape, a missing or extra segment', () => {

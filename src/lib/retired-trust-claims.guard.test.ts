@@ -100,6 +100,19 @@ describe('retired trust claims (owner 2026-10-04)', () => {
     expect(hits).toEqual([])
   }, 60_000) // ~2.6 MB of text; the explicit budget is for a loaded full-suite run, as above
 
+  // The phone guides' words moved from their page.tsx JSX (scanned above) into JSON on 2026-12-15: read where they live now.
+  it('no phone guide\'s words carry one (src/content/phone-guides)', () => {
+    const dir = 'src/content/phone-guides'
+    const files = readdirSync(dir).filter((f) => f.endsWith('.json'))
+    expect(files.length).toBeGreaterThanOrEqual(16)
+    const strings = (v: unknown): string[] => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : [])
+    const hits = files.flatMap((f) => strings(JSON.parse(readFileSync(join(dir, f), 'utf8'))).flatMap((s) => {
+      const re = RETIRED.find((r) => r.test(s))
+      return re ? [`${f}: ${re} — "${s.slice(0, 120)}"`] : []
+    }))
+    expect(hits).toEqual([])
+  })
+
   it('the detector reads strings, template parts and JSX text, and skips comments', () => {
     const src = [
       '// "Every seller has a public trust score and bad listings get reported." was retired',

@@ -1,0 +1,168 @@
+{
+  "slug": "dien-thoai-5g-gia-re",
+  "title": "Điện thoại 5G giá rẻ: sóng tới đâu, thông số nào đáng tiền",
+  "description": "Vùng phủ 5G thực tế tại Việt Nam, SIM 4G có dùng được 5G không, bốn thông số quyết định máy giá rẻ trụ được mấy năm, và nên chọn máy 5G mới hay flagship cũ.",
+  "h1": "Điện thoại 5G giá rẻ",
+  "eyebrow": "Cẩm nang mua sắm",
+  "intro": "Chữ 5G đã rơi xuống tận phân khúc phổ thông, và sóng 5G cũng đã phủ 91,9% dân số (tháng 4/2026), dù trong nhà và ở vùng nông thôn máy vẫn có lúc rơi về 4G. Bài này nói rõ 5G ở Việt Nam hiện dùng được ở đâu, SIM đang dùng có cần đổi không, bốn thông số quyết định máy giá rẻ trụ được mấy năm, và những dòng ghi trên tờ thông số chỉ để cho dài.",
+  "sections": [
+    {
+      "id": "song-5g-den-dau",
+      "title": "Sóng 5G hiện tới đâu, và khi nào bạn thật sự thấy khác",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "5G thương mại chạy ở Việt Nam từ cuối năm 2024, sau các phiên đấu giá tần số đầu năm đó, và phủ sóng rất nhanh: đến tháng 4/2026, sóng 5G đã tới 91,9% dân số. Phủ theo dân số không có nghĩa là phòng nào cũng có sóng: ở vùng nông thôn, và trong nhà như đoạn dưới giải thích, máy vẫn có lúc tự rơi về 4G — và 4G ở Việt Nam đang phủ dày, tốc độ đủ dùng, nên không ai phải vội."
+        },
+        {
+          "type": "p",
+          "text": "Điều thứ hai ít người nói: 5G tại Việt Nam nằm ở dải tần trung, mỗi nhà mạng một khối: Viettel 2.500–2.600 MHz, VinaPhone 3.700–3.800 MHz, MobiFone 3.800–3.900 MHz. Tần số càng cao thì càng đi gần và xuyên tường càng kém, nên chuyện đứng ngoài đường bắt 5G nhưng vào trong nhà ống, chung cư cũ hay tầng trệt nhà mặt phố lại về 4G là bình thường chứ không phải máy hỏng."
+        },
+        {
+          "type": "p",
+          "text": "5G ăn tiền ở hai tình huống: chỗ đông người và lúc upload nhiều. Sân bay giờ cao điểm, sân vận động, chợ đêm cuối tuần, quán cà phê đang phục vụ bốn chục cái điện thoại khác, hay khi bạn đẩy một video dài lên mạng. Còn nếu một ngày của bạn là nhắn tin, bản đồ, nghe nhạc và lướt mạng xã hội thì rất khó phân biệt 4G với 5G."
+        },
+        {
+          "type": "p",
+          "text": "Bản đồ vùng phủ của nhà mạng có, nhưng luôn lệch thực tế theo cả hai chiều, nên hãy xem đó là quảng cáo hơn là dữ liệu. Cách kiểm tra đáng tin nhất là nhìn thanh trạng thái của chính chiếc máy đang dùng trong một tuần bình thường, ở đúng những nơi bạn hay đến. Kết luận thường là: đừng mua máy chỉ vì chữ 5G, hãy mua chiếc máy tốt hơn mà tiện thể có 5G."
+        }
+      ]
+    },
+    {
+      "id": "sim-va-nha-mang",
+      "title": "SIM, nhà mạng và những thứ không cần mua thêm",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn SIM 4G đang dùng đã vào được 5G mà không phải làm gì cả. Một số SIM đời cũ thì phải đổi sang phôi SIM mới — đổi tại quầy nhà mạng, giữ nguyên số. Nếu máy đã hỗ trợ 5G mà thanh trạng thái vẫn chỉ hiện 4G ở nơi chắc chắn có sóng, hỏi nhà mạng về phôi SIM trước khi nghĩ đến chuyện đổi máy."
+        },
+        {
+          "type": "p",
+          "text": "Mỗi nhà mạng giữ một khối tần số khác nhau, nên cùng một chiếc máy có thể bắt 5G với nhà mạng này và không bao giờ hiện 5G với nhà mạng kia. Với máy chính hãng bán trong nước thì không phải lo, vì máy được cấu hình cho mạng Việt Nam. Với máy xách tay thì phải đối chiếu danh sách băng tần của **đúng phiên bản máy** — tìm số hiệu kiểu máy trên vỏ hộp và trong phần Giới thiệu, rồi tra n41 (Viettel) và n77 (VinaPhone và MobiFone) trên trang thông số của hãng. Máy có n78 mà không có n77 bắt được 5G VinaPhone nhưng có thể không bắt được MobiFone, vì khối 3.800–3.900 MHz nằm trên giới hạn của n78. Chữ “5G” in trên hộp không phải là danh sách băng tần."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Máy hai SIM thường chỉ chạy 5G trên một khe tại một thời điểm. Nếu bạn dùng hai số, kiểm tra khe nào được ưu tiên.",
+            "eSIM ở phân khúc rẻ rất thất thường, thậm chí khác nhau giữa các bản của cùng một dòng máy. Nếu cần eSIM thì kiểm tra trước tiên, trước cả camera: [hướng dẫn eSIM theo nhà mạng](/esim-viettel-vinaphone-mobifone) có danh sách máy và thủ tục.",
+            "Máy cũ đời cao nhưng ra mắt đã vài năm có thể hoàn toàn không có 5G, hoặc có 5G nhưng thiếu đúng băng tần đang dùng ở Việt Nam. Đây là chỗ người mua máy cũ hay hụt nhất.",
+            "Bật 5G suốt ngày ở nơi sóng yếu là cách tốn pin nhanh nhất. Ở vùng rìa, để máy ưu tiên 4G lại mượt hơn và pin trụ lâu hơn."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thong-so-dang-tien",
+      "title": "Bốn thông số quyết định máy trụ được mấy năm",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ở phân khúc này, máy nào ngày đầu cũng chạy mượt. Câu hỏi thật sự là năm thứ ba máy còn dùng được không, và bốn thứ dưới đây quyết định điều đó — cả bốn đều hỏi được ngay tại quầy."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Chip và cam kết cập nhật đi kèm.** Hỏi tên chip cụ thể, đừng hỏi “mấy nhân”. Rồi hỏi hãng cam kết bao nhiêu phiên bản Android và bao nhiêu năm vá bảo mật cho đúng model đó — con số này được công bố, chênh lệch rất lớn giữa các hãng cùng tầm giá, và là thông số trung thực nhất về tuổi thọ. Máy hết cập nhật là máy phải thay.",
+            "**Pin, và mức 5G ngốn thêm.** Sóng 5G tốn điện hơn 4G, tốn nhất ở rìa vùng phủ khi máy liên tục dò sóng — mà như phần trên đã nói, chuyện đó hay xảy ra trong nhà. Pin dung lượng lớn là chuẩn chung của phân khúc; còn con số công suất sạc ghi trên hộp là mức đỉnh trong vài phút đầu, không phải mức duy trì.",
+            "**Độ sáng màn hình, quan trọng hơn tần số quét.** Nắng ở đây gắt, màn hình tối là không đọc nổi khi dừng đèn đỏ giữa trưa. Tầm giá rẻ thường bắt chọn giữa LCD quét cao và AMOLED quét thấp hơn; đi ngoài đường thì tấm nền sáng và tương phản tốt thắng, còn trong nhà thì mắt quen với tần số quét nào cũng chỉ sau một ngày.",
+            "**Loại bộ nhớ, quan trọng hơn dung lượng.** Máy rẻ bị ì sau một năm thường do bộ nhớ trong chứ không phải do chip. Thế hệ bộ nhớ đáng hỏi hơn con số 128 hay 256, và bản dung lượng thấp nhất luôn đầy nhanh hơn bạn tưởng vì ảnh và video."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chieu-marketing",
+      "title": "Những dòng trên tờ thông số chỉ để cho dài",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phân khúc phổ thông là nơi tờ thông số làm việc vất vả nhất, vì các máy cạnh tranh gần như giống nhau nên phải tạo ra khác biệt bằng chữ. Đây là những chỗ nên trừ đi khi so sánh."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**RAM ảo.** Ghi “12GB (8+4)” nghĩa là 8. Phần còn lại là bộ nhớ trong mượn tạm: giúp giữ ứng dụng nền tốt hơn một chút, không làm máy nhanh hơn, và ghi liên tục vào đúng thành phần vốn đã yếu nhất của máy rẻ.",
+            "**Số chấm camera thật lớn.** Cảm biến 108MP ở tầm giá này vẫn gộp điểm ảnh xuống ảnh nhỏ hơn nhiều, và chất lượng cuối cùng phụ thuộc ống kính cùng phần mềm xử lý. Hai camera “macro 2MP” và “xóa phông 2MP” bên cạnh chủ yếu để danh sách dài ra.",
+            "**Nhãn “AI”.** Ở phân khúc này hầu hết là tính năng chạy trên máy chủ của hãng, máy nào cài đúng ứng dụng cũng làm được, không phải do phần cứng.",
+            "**“Kháng nước” không kèm chuẩn IP.** Chống bắn nước là một câu quảng cáo, không phải một tiêu chuẩn. Vào mùa mưa, khác biệt giữa hai thứ đó là khác biệt thật.",
+            "**Tần số quét ghi kiểu “lên đến”.** Màn hình chỉ đạt mức cao nhất trong vài ứng dụng vẫn được in con số cao nhất lên hộp."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "may-moi-hay-flagship-cu",
+      "title": "Máy 5G mới giá rẻ hay flagship cũ: chọn thế nào",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cùng một số tiền, bạn đứng trước hai lựa chọn khác hẳn nhau. Máy mới phân khúc phổ thông cho bạn pin mới, bảo hành chính hãng đầy đủ, còn nhiều năm cập nhật phía trước và chắc chắn có 5G đúng băng tần trong nước. Flagship đã ra mắt vài năm cho bạn màn hình, camera và chip ở đẳng cấp khác hẳn, đổi lại pin đã chai, thời gian cập nhật sắp hết, và như phần trên đã nói, có thể không bắt được 5G ở đây."
+        },
+        {
+          "type": "p",
+          "text": "Nếu ưu tiên là chụp ảnh và màn hình đẹp, flagship cũ gần như luôn thắng. Nếu ưu tiên là máy chạy ổn định vài năm không phải lo, máy mới thắng. So sánh chi tiết theo từng tầm giá nằm ở [bài về máy tầm trung đáng mua](/dien-thoai-tam-trung-dang-mua) và [bài về ngân sách phổ thông](/dien-thoai-duoi-10-trieu)."
+        },
+        {
+          "type": "p",
+          "text": "Chọn máy cũ thì kiểm tra theo đúng thứ tự: tình trạng pin, IMEI khớp máy và vỏ hộp, tài khoản của chủ cũ đã đăng xuất hoàn toàn, màn hình không ám hay hở sáng, và thử camera trước sau. Bảo hành ở phân khúc rẻ đáng giá hơn người ta tưởng, vì một lần sửa chiếm tỉ lệ rất lớn so với giá máy — máy xách tay giá rẻ thường không có bảo hành chính hãng trong nước, và cái giá của việc đó nằm trong [bài về bảo hành và sửa chữa](/bao-hanh-sua-chua-dien-thoai)."
+        },
+        {
+          "type": "p",
+          "text": "Mua trả góp thì hỏi tổng số tiền phải trả đến hết kỳ chứ đừng hỏi lãi suất, vì chỉ con số tổng mới so sánh được giữa các nơi; [bài về trả góp](/mua-dien-thoai-tra-gop) nói rõ các khoản phí hay bị bỏ sót. Còn giá chính hãng của dòng máy mới nhất và giá máy cũ đang rao trên sàn thì xem [trang giá iPhone 18](/iphone-18-vietnam)."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Điện thoại 5G rẻ nhất hiện nay giá bao nhiêu?",
+      "a": "Mức giá vào 5G đã xuống chỉ còn một phần nhỏ so với máy flagship và vẫn đang giảm theo từng quý, nên một con số viết trong bài sẽ sai sau vài tuần. Hãy xem tin rao hiện tại của đúng model bạn đang cân nhắc thay vì tin một mức giá công bố sẵn."
+    },
+    {
+      "q": "SIM 4G có dùng được 5G không?",
+      "a": "Phần lớn SIM 4G đang dùng vào được 5G mà không phải làm gì. Một số phôi SIM đời cũ phải đổi tại quầy nhà mạng, vẫn giữ nguyên số. Nếu máy hỗ trợ 5G mà chỗ chắc chắn có sóng vẫn chỉ hiện 4G, hỏi nhà mạng về phôi SIM trước khi nghĩ tới đổi máy."
+    },
+    {
+      "q": "Ở Việt Nam đã phủ sóng 5G chưa, khu vực nào có?",
+      "a": "Có từ cuối năm 2024, và đến tháng 4/2026 sóng 5G đã phủ 91,9% dân số. Phủ theo dân số không có nghĩa là chỗ nào cũng có sóng: ở vùng nông thôn, và nhiều khi chỉ cần vào trong nhà, máy vẫn rơi về 4G."
+    },
+    {
+      "q": "Dùng 5G có tốn pin hơn 4G không?",
+      "a": "Có, và tốn nhất ở nơi sóng yếu vì máy phải dò liên tục. Đó là lý do một chiếc máy 5G giá rẻ cần pin tốt hơn một chiếc 4G cùng tầm. Ở vùng phủ chưa tới, đặt máy ưu tiên 4G thường cho trải nghiệm mượt hơn và pin trụ lâu hơn."
+    },
+    {
+      "q": "Máy 5G giá rẻ dùng được mấy năm?",
+      "a": "Quyết định bởi cam kết cập nhật chứ không phải cấu hình. Hỏi hãng cam kết bao nhiêu phiên bản Android và bao nhiêu năm vá bảo mật cho đúng model đó; con số này chênh nhau rất nhiều ở cùng tầm giá và là căn cứ đáng tin nhất về tuổi thọ máy."
+    },
+    {
+      "q": "RAM ảo có tác dụng thật không?",
+      "a": "Rất ít. Đó là bộ nhớ trong mượn tạm làm RAM, giúp giữ ứng dụng nền lâu hơn một chút nhưng không làm máy nhanh hơn, và việc ghi liên tục lại đè lên bộ nhớ vốn là điểm yếu của máy rẻ. Ghi 12GB (8+4) thì RAM thật là 8."
+    },
+    {
+      "q": "Nên mua máy 5G mới giá rẻ hay flagship cũ 4G?",
+      "a": "Muốn ảnh đẹp và màn hình tốt thì flagship cũ gần như luôn hơn. Muốn máy chạy ổn vài năm, còn bảo hành, pin mới và chắc chắn bắt được 5G trong nước thì chọn máy mới. Lưu ý flagship ra mắt đã lâu có thể không có 5G hoặc thiếu băng tần dùng ở Việt Nam."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Báo Sài Gòn Giải Phóng: Viettel khai trương mạng 5G đầu tiên ở Việt Nam (15/10/2024)",
+      "url": "https://www.sggp.org.vn/viettel-khai-truong-mang-5g-dau-tien-o-viet-nam-post763741.html"
+    },
+    {
+      "name": "Báo Sài Gòn Giải Phóng: VinaPhone công bố thương mại hóa 5G (20/12/2024)",
+      "url": "https://www.sggp.org.vn/vinaphone-cong-bo-thuong-mai-hoa-5g-post773985.html"
+    },
+    {
+      "name": "Báo Sài Gòn Giải Phóng: MobiFone công bố thương mại hóa 5G (26/03/2025)",
+      "url": "https://www.sggp.org.vn/mobifone-cong-bo-thuong-mai-hoa-5g-post787696.html"
+    },
+    {
+      "name": "VnEconomy: Phủ sóng 5G Việt Nam đạt gần 92% (23/04/2026)",
+      "url": "https://vneconomy.vn/techconnect/phu-song-5g-viet-nam-dat-gan-92-nha-mang-doi-mat-bai-toan-toi-uu-hoa-loi-nhuan.htm"
+    },
+    {
+      "name": "Diễn đàn Doanh nghiệp: VinaPhone chính thức cung cấp dịch vụ 5G",
+      "url": "https://diendandoanhnghiep.vn/vinaphone-chinh-thuc-cung-cap-dich-vu-5g-10147697.html"
+    }
+  ]
+}

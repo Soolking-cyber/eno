@@ -12,7 +12,10 @@ describe('phone guide dates', () => {
   it.each(PHONE_GUIDES.map((g) => [g.slug, g]))('%s: the page declares exactly the registry dates', (slug, guide) => {
     const g = guide as (typeof PHONE_GUIDES)[number]
     const src = readFileSync(`src/app/[lang]/${slug}/page.tsx`, 'utf8')
-    expect(src).toMatch(/\.\.\.guideDates\(SLUG\)/)
+    // A guide whose words are data (src/content/phone-guides, 2026-12-15) hands its slug to PhoneGuidePage, which spreads
+    // guideDates(slug) (src/lib/expat-guides.test.ts pins that file); the others spread it themselves.
+    if (/<PhoneGuidePage\b/.test(src)) expect([...src.matchAll(/<PhoneGuidePage\b[^>]*>/g)].every((m) => m[0].includes('slug={SLUG}')), slug).toBe(true)
+    else expect(src).toMatch(/\.\.\.guideDates\(SLUG\)/)
     expect(src).toMatch(new RegExp(`^const SLUG = '${slug}'`, 'm'))
     expect(guideDates(slug)).toEqual(g.updated ? { published: g.published, updated: g.updated } : { published: g.published })
   })

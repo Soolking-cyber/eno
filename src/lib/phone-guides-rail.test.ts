@@ -5,6 +5,7 @@ import { conditionWhere } from '@/lib/listing-condition'
 import { seoBrowseHref } from '@/components/marketplace/seo-landing-href'
 import { seoLandingWhere } from '@/components/marketplace/seo-landing-where'
 import { PHONE_GUIDES, phoneGuideCategories } from './phone-guides'
+import { phoneGuideContent } from './phone-guides/content'
 
 describe('phoneGuideRail — the second-hand rail under the phone guides', () => {
   it('every guide whose primary shelf is electronics gets a used phones rail, newest first', () => {
@@ -24,10 +25,11 @@ describe('phoneGuideRail — the second-hand rail under the phone guides', () =>
     const browse = new URL(seoBrowseHref(target), 'https://eno.vn')
     expect(browse.searchParams.get('condition')).toBe('used')
     expect(browse.searchParams.get('type')).toBe('sell')
+    // The page names the section the rail follows (`railAfter`); the section is in the guide's words, its JSON since 2026-12-15.
     const article = readFileSync(`src/app/[lang]${path}/page.tsx`, 'utf8')
-    const insertAfter = article.match(/railAfter: '([^']+)'/)?.[1]
+    const insertAfter = article.match(/railAfter(?:: |=)["']([^"']+)["']/)?.[1]
     expect(insertAfter).toBeTruthy()
-    expect(article).toContain(`id: '${insertAfter}'`)
+    expect(phoneGuideContent(path.slice(1))?.sections.map((s) => s.id)).toContain(insertAfter)
     expect(seoLandingWhere(phoneGuideRail('/buying-a-used-iphone-vietnam')!.target)).not.toHaveProperty('price')
   })
 

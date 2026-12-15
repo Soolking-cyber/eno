@@ -1,0 +1,117 @@
+{
+  "slug": "kinh-nghiem-mua-iphone-cu",
+  "title": "Kinh nghiệm mua iPhone cũ — 10 bước kiểm tra trước khi trả tiền",
+  "description": "Cách phát hiện máy dính iCloud, máy dựng, màn hình đã thay và pin lô khi mua iPhone cũ tại Việt Nam — mười bước kiểm tra trong mười phút, và cách mặc cả dựa trên những gì đo được.",
+  "h1": "Kinh nghiệm mua iPhone cũ: kiểm tra trong 10 phút",
+  "eyebrow": "Cẩm nang mua sắm",
+  "intro": "Thị trường iPhone cũ ở Việt Nam rất lớn và phần lớn người bán làm ăn đàng hoàng. Rủi ro tập trung vào vài lỗi cụ thể — máy dính iCloud, màn hình đã thay, pin đã bị can thiệp — và tất cả đều phát hiện được trong khoảng mười phút khi cầm máy trên tay. Đây là quy trình kiểm tra đó, xếp theo mức thiệt hại nếu bỏ qua.",
+  "sections": [
+    {
+      "id": "truoc-khi-di-xem",
+      "title": "Trước khi đi xem máy",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chốt trước ba thứ: model và dung lượng, mức giá trần, và địa điểm gặp. Hẹn ở nơi công cộng, sáng sủa và **có Wi-Fi** — vài bước kiểm tra bên dưới cần mạng."
+        },
+        {
+          "type": "p",
+          "text": "So giá máy cũ với giá máy mới VN/A cùng model. Nếu máy cũ chỉ rẻ hơn khoảng 20%, khoản giảm đó chưa bù cho việc mất bảo hành chính hãng; khi ấy một máy đời thấp hơn nhưng còn bảo hành thường là lựa chọn tốt hơn."
+        }
+      ]
+    },
+    {
+      "id": "kiem-tra",
+      "title": "Mười bước kiểm tra, theo thứ tự thiệt hại",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**1. iCloud đã đăng xuất.** Cài đặt › [tên] phải trống và Tìm (Find My) phải tắt. Máy còn dính iCloud là cục chặn giấy, không cửa hàng nào mở được. Kiểm tra đầu tiên, và nếu người bán trì hoãn thì dừng lại luôn.",
+            "**2. IMEI trùng ở ba nơi:** trong Giới thiệu, trên vỏ hộp, và trên trang kiểm tra bảo hành của Apple. Lệch nhau nghĩa là vỏ, main hoặc câu chuyện đã bị thay.",
+            "**3. Tình trạng pin.** Cài đặt › Pin › Tình trạng pin. Dưới 85% là sắp phải thay, phải trừ vào giá. ⚠️ Không hiện mục tình trạng pin, hoặc hiện thông báo “Không thể xác minh rằng iPhone này có pin Apple chính hãng”, thường là đã thay pin lô.",
+            "**4. Face ID.** Đăng ký khuôn mặt ngay tại chỗ. Face ID hỏng là dấu hiệu máy đã bị mở, và cụm TrueDepth là một trong những thứ sửa đắt nhất.",
+            "**5. Màn hình.** Máy đời mới hiện mục “Lịch sử linh kiện và dịch vụ” trong Giới thiệu nếu màn hoặc pin không phải hàng gốc. Ngoài ra để ý ám màu ở rìa, độ trắng lệch so với viền, và cảm ứng chết ở góc.",
+            "**6. Camera:** chụp và quay thử đủ các ống kính, cả trước lẫn sau; soi bụi trong kính.",
+            "**7. Cổng sạc, loa, cả hai micro** — ghi âm rồi gọi thử, vì mỗi cách chỉ kiểm tra một micro.",
+            "**8. Dấu vào nước:** soi đèn vào chân sạc tìm vết ăn mòn; màn nhấp nháy khi máy nóng cũng là dấu hiệu.",
+            "**9. Lắp SIM của bạn** và gọi thật, vào mạng thật. Bước này cũng lộ luôn máy lock đang được rao là quốc tế.",
+            "**10. Khởi động lại máy** trước mặt người bán — bắt được lỗi treo táo và máy sửa dở."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "may-dung",
+      "title": "Máy dựng: thứ khó nhận ra nhất",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Máy dựng được lắp từ linh kiện của nhiều máy, thường là vỏ mới với main cũ. Nhìn bề ngoài đẹp hơn cả máy zin, nên mắt thường gần như vô dụng. Dấu hiệu đáng tin là những thứ khó làm giả: IMEI lệch giữa máy và hộp, Face ID không hoạt động, mục lịch sử linh kiện báo màn hoặc pin không chính hãng, và tình trạng pin hiển thị bất thường."
+        }
+      ]
+    },
+    {
+      "id": "mac-ca-va-thanh-toan",
+      "title": "Mặc cả và thanh toán",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mặc cả dựa trên thứ đo được, không dựa trên cảm tính: pin 82% là một khoản thay pin, màn đã thay là một khoản giảm, thiếu hộp và phụ kiện là một khoản nữa. Người bán tử tế chấp nhận lập luận kiểu này vì nó có căn cứ."
+        },
+        {
+          "type": "p",
+          "text": "Chỉ trả tiền sau khi kiểm tra xong. Chuyển khoản để lại dấu vết giao dịch, chụp lại màn hình IMEI, xin số điện thoại và giữ phiếu bảo hành nếu mua ở cửa hàng. Không đặt cọc trước khi xem máy."
+        },
+        {
+          "type": "p",
+          "text": "Có thể xem giá máy mới cùng model trên [trang giá iPhone 18](/iphone-18-vietnam) để biết mức giảm của máy cũ đã hợp lý chưa."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Mua iPhone cũ cần kiểm tra những gì?",
+      "a": "iCloud đã đăng xuất và tắt Find My, IMEI trùng ở ba nơi, tình trạng pin, Face ID, lịch sử linh kiện, camera đủ ống kính, cổng sạc và hai micro, lắp SIM gọi thử, và khởi động lại máy trước mặt người bán."
+    },
+    {
+      "q": "Pin bao nhiêu phần trăm thì nên mua?",
+      "a": "Trên 90% là tốt, 85–90% chấp nhận được, dưới 85% là sắp phải thay pin và cần trừ vào giá. Nếu máy không hiện mục tình trạng pin, hoặc báo không thể xác minh pin Apple chính hãng, thì gần như chắc chắn đã thay pin không chính hãng."
+    },
+    {
+      "q": "Làm sao biết máy đã thay màn hình?",
+      "a": "Máy đời mới báo trong Cài đặt › Cài đặt chung › Giới thiệu, mục Lịch sử linh kiện và dịch vụ. Ngoài ra nhìn ám màu ở rìa màn, độ trắng lệch so với viền máy, và thử cảm ứng ở bốn góc."
+    },
+    {
+      "q": "Máy dính iCloud có mở được không?",
+      "a": "Không. Khóa kích hoạt gắn với tài khoản Apple của chủ cũ và không cửa hàng nào gỡ được. Chỉ chủ cũ đăng xuất mới dùng được máy, nên đây là thứ phải kiểm tra đầu tiên."
+    },
+    {
+      "q": "Mua ở cửa hàng hay mua của cá nhân?",
+      "a": "Cửa hàng đắt hơn nhưng có bảo hành ngắn 1–6 tháng và địa chỉ để quay lại. Mua cá nhân rẻ hơn và giao dịch là xong, phù hợp khi bạn đã kiểm tra đủ và mức giảm giá thực sự đáng."
+    },
+    {
+      "q": "Máy 99% và likenew khác nhau không?",
+      "a": "Cả hai đều là cách người bán mô tả ngoại hình, không có tiêu chuẩn chung. Hai máy cùng ghi 99% có thể chênh nhau cả năm tuổi pin, nên hãy đọc đó như mô tả vết xước và tự kiểm tra phần còn lại."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Apple Hỗ trợ: Khóa kích hoạt cho iPhone và iPad",
+      "url": "https://support.apple.com/vi-vn/108794"
+    },
+    {
+      "name": "Apple Hỗ trợ: Tìm số sê-ri, EID hoặc IMEI trên iPhone, iPad hoặc iPod touch",
+      "url": "https://support.apple.com/vi-vn/108037"
+    },
+    {
+      "name": "Apple Hỗ trợ: Pin và hiệu năng của iPhone",
+      "url": "https://support.apple.com/vi-vn/101575"
+    },
+    {
+      "name": "Apple Hỗ trợ: Lịch sử linh kiện và dịch vụ của iPhone",
+      "url": "https://support.apple.com/vi-vn/102658"
+    }
+  ]
+}

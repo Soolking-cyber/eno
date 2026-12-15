@@ -63,9 +63,11 @@ describe('page previews are built whole', () => {
   it('every guide and landing previews as itself, not as the home page', () => {
     // 36 phone guides had no preview of their own: shared, each read "eno.vn - Trusted Expat
     // Marketplace in Vietnam" (2026-09-29). modelMeta (iphone-18-vietnam/model-landing.tsx) is pageShare inside.
-    const guides = FILES.filter((f) => /<Seo(Article|Landing)\b/.test(f.text) && /export (const metadata|async function generateMetadata)/.test(f.text))
+    // A phone guide whose words are data (2026-12-15) renders PhoneGuidePage and takes phoneGuideMetadata, which is withShare inside.
+    const guides = FILES.filter((f) => /<(Seo(Article|Landing)|PhoneGuidePage)\b/.test(f.text) && /export (const metadata|async function generateMetadata)/.test(f.text))
     expect(guides.length).toBeGreaterThan(50)
-    expect(guides.filter((f) => !/\b(pageShare|withShare|modelMeta)\(/.test(f.text)).map((f) => f.path)).toEqual([])
+    expect(guides.filter((f) => !/\b(pageShare|withShare|modelMeta|phoneGuideMetadata)\(/.test(f.text)).map((f) => f.path)).toEqual([])
+    expect(readFileSync('src/components/marketplace/phone-guide.tsx', 'utf8')).toMatch(/export function phoneGuideMetadata\([^)]*\): Metadata \{[^}]*return withShare\(/)
   })
 
   // ⛔ teacher.eno.vn — what the Facebook-group invites and every guide's "Make a free teacher profile" link — previewed as
