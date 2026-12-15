@@ -46,7 +46,7 @@ describe('without the locale data (Chrome), the page still reads as the server w
     try {
       const now = Date.UTC(2026, 11, 15, 12)
       expect(timeAgo(new Date(now - 4 * 3600e3).toISOString(), 'km', now)).toBe('4 ម៉ោងមុន')
-      expect(timeAgo(new Date(now - 4 * 3600e3).toISOString(), 'ta', now)).toBe('4 மணி. முன்')
+      expect(timeAgo(new Date(now - 4 * 3600e3).toISOString(), 'ta', now)).toBe('4 ம. முன்')
       expect(timeAgo(new Date(now - 40 * 86400e3).toISOString(), 'lo', now)).toBe('ເດືອນແລ້ວ')
     } finally { ask.mockRestore() }
   })
