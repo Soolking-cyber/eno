@@ -38,10 +38,12 @@ export const MAX_PAGE = 200
 /** A person writing again after this much quiet in the same chat is a new enquiry. */
 export const QUIET_DAYS = 30
 /**
- * The day /privacy's "Enquiries to partner shops" went live (00:00 in Vietnam). No enquiry before it is ever exported, whatever
- * PARTNER_LEADS_FROM says (opus gate 2026-12-15). ⛔ Re-date it with PRIVACY_TEXT_PUBLISHED if the deploy that carries the paragraph slips.
+ * The earliest enquiry ever exported, whatever PARTNER_LEADS_FROM says (opus gate 2026-12-15). The owner chose a backfill of the
+ * last 30 days on 2026-12-15 ("4 backfill"), when /privacy's "Enquiries to partner shops" was due to go live; Reach is eno's own
+ * tool (owner: "same company"). A FIXED date, deliberately not derived from PRIVACY_TEXT_PUBLISHED: a later privacy change must
+ * not move it, and a deploy that slips a day or two does not re-date it. ⛔ Moving it earlier is the owner's call.
  */
-export const NOTICE_FROM = new Date('2026-12-15T00:00:00+07:00')
+export const NOTICE_FROM = new Date('2026-11-15T00:00:00+07:00')
 const STAFF_EMAIL = /@eno\.(vn|forum)$/i
 
 type Row = {

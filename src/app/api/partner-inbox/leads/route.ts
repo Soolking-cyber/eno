@@ -11,9 +11,10 @@ export const dynamic = 'force-dynamic'
  * ⛔ The leads (GET) are OFF (404) unless PARTNER_LEADS_EXPORT=1 AND the token is set (≥ 32 characters). The deleted-accounts check (POST)
  * needs only the token: switching the export off must never stop Reach learning whose details to delete (/privacy's "within a day" —
  * opus review 2026-12-15). Never cached.
- * ⛔ PARTNER_LEADS_FROM (an ISO time, set at the deploy that publishes the /privacy paragraph): no enquiry before it is ever exported —
- * people who wrote before /privacy said so are not handed over (opus gate 2026-12-15). Missing or invalid = the leads stay off. Never
- * earlier than NOTICE_FROM, the day the paragraph went live, whatever the setting says.
+ * ⛔ PARTNER_LEADS_FROM (an ISO time, set at the deploy that publishes the /privacy paragraph): no enquiry before it is ever exported
+ * (opus gate 2026-12-15). Missing or invalid = the leads stay off. Never earlier than NOTICE_FROM, whatever the setting says. For the
+ * owner's 30-day backfill (2026-12-15) set it to 2026-11-15T00:00:00+07:00, NOT the deploy time: the later of the two wins, so a
+ * deploy-time value silently drops the backfill.
  *   GET  ?after=<ISO time>&afterId=<chat id>&limit=<≤200> → { leads, next } — the chats first written after that point, oldest first.
  *   POST { buyerIds: [...] } → { gone: [...], blocked: [{ buyerId, sellerId }] } — which of those accounts were deleted, and who has
  *   since blocked a partner shop (or its owner), so Reach removes what it holds about them.
