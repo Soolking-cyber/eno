@@ -1,265 +1,289 @@
 {
   "slug": "thue-xe-may-o-to-tu-lai-ha-noi",
-  "title": "Thuê xe máy, ô tô tự lái ở Hà Nội: giá, cọc, bằng lái",
-  "description": "Thuê xe máy, ô tô tự lái hay có tài xế ở Hà Nội: giá ngày và tháng, tiền cọc, giấy tờ, so từ trang của từng bên cho thuê ngày 29/11/2026.",
-  "h1": "Thuê xe máy, ô tô ở Hà Nội: thuê ở đâu, giá bao nhiêu và cần bằng lái gì",
+  "title": "Thuê xe máy ở Hà Nội: giá, tiền cọc, bằng lái (2026)",
+  "description": "Thuê xe máy ở Hà Nội: giá thuê ngày của đối tác eno.vn (14 tháng 12 năm 2026), giá US$ của các tiệm, giá tháng, tiền cọc, bằng A1 hoặc A và ô tô tự lái.",
+  "h1": "Thuê xe máy hoặc ô tô ở Hà Nội: giá theo ngày và tháng, tiền cọc và bằng lái cần có",
   "eyebrow": "Đi lại ở Hà Nội",
-  "intro": "Ở Hà Nội, bạn có thể thuê xe máy tại cửa hàng như Tigit Motorbikes hay Rentabike Vietnam, thuê ô tô tự lái qua Sigo, Mioto, Chungxe, hoặc thuê xe có tài xế (kiểm tra ngày 29/11/2026). Muốn tự lái, bạn cần bằng lái đúng hạng xe. Người nước ngoài cần giấy phép lái xe quốc tế theo Công ước Viên 1968, mang kèm bằng lái nước mình. Giá, tiền cọc và cách liên hệ từng bên nằm trong bảng bên dưới.",
+  "intro": "Ở Hà Nội, bạn có thể thuê xe máy theo ngày tại các tiệm như HIMOTO, đối tác chính thức của eno.vn, có đăng Honda Wave Alpha, Vision và Air Blade trên eno.vn (xem ngày 14 tháng 12 năm 2026). Rentabike Vietnam niêm yết từ US$5 đến US$55 một ngày, còn Tigit Motorbikes từ US$10 đến US$60 cho một ngày thuê, tùy xe (xem ngày 14 tháng 12 năm 2026). Để lái xe máy, du khách cần giấy phép lái xe quốc tế theo Công ước 1968 và bằng lái của nước mình có hạng dành cho xe máy. Ô tô tự lái và ô tô có tài xế được so sánh ở dưới.",
   "keyPoints": [
-    "Theo [khoản 1 Điều 57 Luật Trật tự, an toàn giao thông đường bộ 2024](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57), xe máy đến 125 cm3 cần **bằng A1**, xe trên 125 cm3 cần **bằng A**, ô tô chở đến 8 người (không kể tài xế) cần **bằng B**.",
-    "Theo trang Hà Nội của Sigo, tháng 11/2026, xe tự lái 4 chỗ ngày thường khoảng {{vnd:500000-1200000}} một ngày. Cuối tuần, lễ, Tết giá có thể tăng 30-80% tùy chủ xe.",
-    "Theo Sigo, thuê tháng xe phổ thông từ khoảng {{vnd:13000000-15000000}} một tháng. Cọc là một xe máy kèm giấy tờ trị giá từ {{vnd:20000000}}, hoặc {{vnd:15000000-30000000}} tiền mặt.",
-    "Các cửa hàng xe máy cho người nước ngoài niêm yết giá bằng đô la Mỹ, và thuê càng lâu thì giá mỗi ngày càng rẻ. Rentabike Vietnam yêu cầu người thuê dài hạn cọc bằng một tháng tiền thuê.",
-    "Người nước ngoài tự lái phải mang **giấy phép lái xe quốc tế do nước thành viên Công ước Viên cấp, kèm bằng lái quốc gia** đúng hạng xe. Xem [bài về bằng lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam).",
-    "Đừng chuyển tiền cọc hay tiền thuê trước khi tận mắt xem xe và đọc hợp đồng."
+    "Điều 57(8) Luật Trật tự, an toàn giao thông đường bộ 2024 quy định du khách muốn tự lái xe ở Việt Nam phải mang theo **giấy phép lái xe quốc tế theo Công ước Viên 1968 cùng với bằng lái của nước mình**, có hạng phù hợp với loại xe. Xem [hướng dẫn bằng lái xe quốc tế của chúng tôi](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam).",
+    "Xe máy đến 125 cc cần bằng hạng A1, xe lớn hơn cần hạng A. Theo Điều 57(1) của cùng luật, ô tô chở người đến 8 chỗ, không kể chỗ của người lái xe, cần bằng hạng B.",
+    "Theo [trang Hà Nội của Sigo](https://www.sigo.vn/thue-xe-tu-lai-ha-noi), tính đến tháng 12 năm 2026, ô tô tự lái 4 chỗ có giá khoảng {{vnd:500000-1200000}} một ngày vào ngày thường. Giá cuối tuần và ngày lễ có thể cao hơn 30-80%.",
+    "HIMOTO, đối tác chính thức của eno.vn, đăng giá thuê ngày ở Hà Nội trên eno.vn từ {{vnd:130000}} (Honda Wave Alpha) đến {{vnd:200000}} (xe máy điện VinFast). Tiệm cũng đăng gói thuê mua {{vnd:1200000}} một tháng trong 6 đến 24 tháng (tin đăng xem ngày 14 tháng 12 năm 2026). [Rentabike Vietnam](https://rentabikevn.com/) và [Tigit Motorbikes](https://tigitmotorbikes.com/prices) tính giá bằng đô la Mỹ, và giá mỗi ngày của Tigit giảm khi thuê 7, 14 và 30 ngày.",
+    "Tiền cọc khác nhau rất nhiều giữa các đơn vị. Có thể là khoản tạm giữ trên thẻ, tiền mặt, một chiếc xe máy kèm giấy tờ, hoặc hộ chiếu được giữ cho đến khi bạn trả xe. Đừng trả bất cứ khoản nào trước khi bạn đã xem xe và đọc hợp đồng."
   ],
   "sections": [
     {
-      "id": "thue-xe-o-ha-noi-o-dau",
-      "title": "Thuê xe ở Hà Nội ở đâu?",
+      "id": "rent-options-in-hanoi",
+      "title": "Thuê ô tô hoặc xe máy ở Hà Nội ở đâu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Ở Hà Nội có ba cách thuê xe chính. Bạn có thể thuê xe máy ở cửa hàng cho thuê, thuê ô tô tự lái qua nền tảng kết nối với chủ xe, hoặc thuê ô tô kèm tài xế. Bảng dưới mô tả từng lựa chọn theo trang web của chính họ, đọc ngày 29/11/2026. Trong mỗi loại, các bên xếp theo thứ tự chữ cái, không phải xếp hạng."
+          "text": "Có ba lựa chọn chính. Bạn có thể thuê xe máy ở một tiệm cho thuê. Bạn có thể thuê ô tô tự lái qua nền tảng kết nối với chủ xe. Hoặc bạn có thể thuê ô tô kèm tài xế. Bảng dưới mô tả từng lựa chọn theo các trang do chính đơn vị đó đăng, xem ngày 14 tháng 12 năm 2026. Trong mỗi loại, thứ tự không phải là xếp hạng."
         },
         {
           "type": "table",
-          "caption": "Các lựa chọn thuê xe ở Hà Nội, theo trang web của từng bên, đọc ngày 29/11/2026",
+          "caption": "Các lựa chọn thuê xe ở Hà Nội, theo trang web của từng đơn vị hoặc tin đăng trên eno.vn, xem ngày 14 tháng 12 năm 2026",
           "headers": [
-            "Bên cho thuê và loại dịch vụ",
+            "Lựa chọn và loại hình",
             "Phù hợp với ai",
             "Ngôn ngữ",
-            "Giá và tiền cọc (theo trang của họ)",
+            "Chi phí và tiền cọc (theo thông tin đã công bố)",
             "Cách liên hệ"
           ],
           "rows": [
             [
-              "**Rentabike Vietnam**: cho thuê xe máy và tour, garage ở Hà Nội tại Ngõ 35 Đặng Thai Mai, Quảng An, Tây Hồ",
-              "Khách đi chơi vài ngày, người nước ngoài sống ở Hà Nội cần xe dài hạn",
-              "Trang web giới thiệu đội ngũ nói tiếng Anh",
-              "Giá ngày trên trang: từ US$5 (Honda Cub) đến US$55 (Honda CB 500X). Khách du lịch cọc tiền mặt hoặc để lại hộ chiếu đến khi trả xe. Người thuê dài hạn cọc bằng một tháng tiền thuê",
-              "Điện thoại hoặc WhatsApp, Facebook Messenger"
+              "**HIMOTO**: cửa hàng cho thuê xe máy và xe máy điện, đối tác chính thức của eno.vn. Các tin đăng ghi địa điểm là Hoàn Kiếm, Hà Nội",
+              "Du khách và người đang sống ở Hà Nội muốn thuê xe ga theo ngày, hoặc gói thuê mua theo tháng",
+              "Tin đăng hiển thị bằng 23 ngôn ngữ trên eno.vn, và khung chat được dịch",
+              "Giá thuê ngày từ {{vnd:130000}} (Wave Alpha) đến {{vnd:200000}} (xe máy điện VinFast). Thuê mua {{vnd:1200000}} một tháng trong 6 đến 24 tháng. Tin đăng không nêu tiền cọc",
+              "Chat eno.vn trên từng tin đăng tại [/himoto](/himoto)"
             ],
             [
-              "**Tigit Motorbikes**: cho thuê xe máy và tour, văn phòng Hà Nội ở Khu Ngoại giao đoàn, phường Xuân Đỉnh",
-              "Người cần xe vài ngày đến một tháng, kể cả thuê ở thành phố này trả ở thành phố khác",
-              "Trang web tiếng Anh và tiếng Việt",
-              "Giá bằng đô la Mỹ theo 1 ngày, 7, 14 và 30 ngày. Đặt xe bị giữ trước (pre-authorization) US$100 trên thẻ cho mỗi xe, nhận xe giữ thêm US$50",
-              "Điện thoại, chat Facebook, trang Liên hệ"
+              "**Rentabike Vietnam**: công ty cho thuê xe máy và tổ chức tour. Công ty đăng địa chỉ gara ở Hà Nội là 29 ngõ 35 Đặng Thái Mai, Quảng An, Tây Hồ",
+              "Du khách đang đi chơi và người nước ngoài sống ở Việt Nam cần xe dùng lâu dài",
+              "Trang web của hãng cho biết có đội ngũ nói tiếng Anh",
+              "Giá theo ngày trên [trang của hãng](https://rentabikevn.com/rental-package/long-term-rental/) từ US$5 (Honda Cub) đến US$55 (Honda CB 500X). Người nước ngoài sống ở Việt Nam đặt cọc bằng một tháng tiền thuê. Khách du lịch thuê xe: đặt cọc tiền mặt hoặc hộ chiếu được giữ cho đến khi trả xe",
+              "WhatsApp, Facebook Messenger, trang liên hệ"
             ],
             [
-              "**Sigo**: nền tảng thuê ô tô tự lái. Trang chủ ghi Hà Nội có hơn 300 xe",
-              "Người có bằng lái cần xe một ngày, cuối tuần hoặc cả tháng",
-              "Tiếng Việt",
-              "Trang Hà Nội: xe 4 chỗ {{vnd:500000-1200000}} một ngày, 7 chỗ {{vnd:800000-1800000}}, thuê tháng từ khoảng {{vnd:13000000-15000000}}. Cọc: xe máy kèm giấy tờ trị giá từ {{vnd:20000000}} hoặc {{vnd:15000000-30000000}} tiền mặt",
-              "Hotline, Zalo và email ghi trên trang Hà Nội của Sigo"
+              "**Tigit Motorbikes**: cho thuê xe máy và tổ chức tour, có văn phòng ở Hà Nội",
+              "Người đi xe muốn thuê xe từ vài ngày đến một tháng, kể cả chuyến đi trả xe ở văn phòng khác",
+              "Trang web có tiếng Anh, kèm bản tiếng Việt",
+              "[Giá bằng đô la Mỹ](https://tigitmotorbikes.com/prices) cho 1, 7, 14 và 30 ngày. Khoản tạm giữ trên thẻ US$100 mỗi xe để xác nhận đặt xe, và US$50 được giữ lúc nhận xe",
+              "Trang liên hệ, chat Facebook"
             ],
             [
-              "**Mioto**: ứng dụng cho thuê xe 4-7 chỗ, tự lái hoặc có tài xế",
-              "Người quen đặt xe qua app, người muốn có tài xế",
-              "Tiếng Việt",
-              "Giá và tiền cọc hiện theo từng xe trong ứng dụng. Trang công khai không ghi",
-              "Qua ứng dụng và website Mioto"
+              "**Sigo**: nền tảng thuê ô tô tự lái",
+              "Người có bằng lái muốn thuê ô tô trong một ngày, một cuối tuần hoặc một tháng",
+              "Các trang bằng tiếng Việt",
+              "[Trang Hà Nội](https://www.sigo.vn/thue-xe-tu-lai-ha-noi): xe 4 chỗ {{vnd:500000-1200000}} một ngày, xe 7 chỗ {{vnd:800000-1800000}}, thuê tháng khoảng {{vnd:13000000-15000000}}. Đặt cọc: một chiếc xe máy kèm giấy tờ trị giá khoảng {{vnd:20000000}} trở lên, hoặc {{vnd:15000000-30000000}} tiền mặt",
+              "Đường dây nóng, Zalo và email ghi trên trang Hà Nội của Sigo, hoặc qua ứng dụng"
             ],
             [
-              "**Chungxe**: nền tảng cho thuê xe tự lái tại Việt Nam",
-              "Người có bằng lái muốn so sánh xe của nhiều chủ",
-              "Tiếng Việt",
-              "Giá hiện theo từng tin. Trang công khai không ghi",
-              "Qua website Chungxe"
+              "**Mioto**: ứng dụng thuê ô tô 4-7 chỗ, tự lái hoặc có tài xế",
+              "Người lái xe đặt qua ứng dụng, và ai muốn có tài xế đi kèm",
+              "Các trang bằng tiếng Việt",
+              "Giá và tiền cọc hiển thị theo từng xe trong ứng dụng. [Trang công khai của Mioto](https://www.mioto.vn/) không hiển thị các thông tin này",
+              "Qua ứng dụng và trang web của Mioto"
             ],
             [
-              "**Hanoi Car Rental**: ô tô có tài xế chuyên nghiệp, trang không nhắc đến xe tự lái",
-              "Người cần đưa đón sân bay, đi tham quan trong ngày mà không muốn tự lái",
-              "Trang không ghi rõ",
-              "Giá theo xe, theo chuyến: sân bay về trung tâm từ US$20, tham quan nội thành 7-8 tiếng từ US$59, Hà Nội đi Hạ Long từ US$85",
-              "Hotline, WhatsApp và form đặt xe"
+              "**Chungxe**: nền tảng thuê xe tự lái trên khắp Việt Nam",
+              "Người có bằng lái muốn so sánh các tin đăng của chủ xe",
+              "Các trang bằng tiếng Việt",
+              "Giá hiển thị trên từng tin đăng. [Trang công khai của Chungxe](https://chungxe.vn/) không hiển thị giá",
+              "Qua trang web và ứng dụng của Chungxe"
             ],
             [
-              "**eno.vn**: chợ rao vặt cho người nước ngoài và người Việt",
-              "Người muốn nhắn trực tiếp cho chủ xe hoặc cửa hàng, kể cả bằng ngôn ngữ khác",
-              "Tin đăng và tin nhắn được dịch máy",
-              "Đăng tin hiện không mất phí. Giá do người đăng tự ghi trên tin",
-              "Chat ngay trên tin đăng. Xem [mục Xe cộ](/c/vehicles) hoặc [đăng tin cần thuê](/post)"
+              "**Hanoi Car Rental**: ô tô riêng kèm tài xế chuyên nghiệp. Không thấy nhắc đến tự lái",
+              "Đưa đón sân bay và đi trong ngày cho người không muốn tự lái",
+              "Các trang của hãng không nêu ngôn ngữ của tài xế ở Hà Nội",
+              "[Tính giá theo xe và theo chuyến, không theo ngày](https://hanoicarrental.com.vn/): sân bay về trung tâm thành phố từ US$20, tham quan thành phố (7-8 giờ) từ US$59, Hà Nội đi Vịnh Hạ Long từ US$85",
+              "Đường dây nóng, WhatsApp và biểu mẫu liên hệ"
+            ],
+            [
+              "**eno.vn**: sàn rao vặt cho người nước ngoài và người địa phương (dòng này là về chính eno.vn)",
+              "Bất kỳ ai muốn nhắn tin cho tiệm hoặc chủ xe cá nhân bằng ngôn ngữ của mình",
+              "Tin đăng hiển thị bằng 23 ngôn ngữ, và chat được dịch hai chiều",
+              "Hiện đăng tin miễn phí. Mỗi tin đăng hiển thị giá của chính người bán",
+              "Chat trong ứng dụng ngay trên tin đăng. Xem [xe cộ](/c/vehicles) hoặc [đăng điều bạn cần](/post)"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Giá thuê thay đổi theo mùa và theo mẫu xe, nên các con số trên chỉ là giá niêm yết vào ngày chúng tôi đọc. Hãy hỏi lại giá trực tiếp trước khi đặt. Địa chỉ chính thức ở Hà Nội đã dùng tên phường mới từ tháng 7/2025, nhưng nhiều người vẫn gọi theo tên quận cũ như Tây Hồ hay Ba Đình."
+          "text": "Giá thuê ngày thay đổi theo mùa và theo mẫu xe, vì vậy hãy xem đây là giá các đơn vị đã công bố vào ngày chúng tôi xem. Hãy hỏi đơn vị cho thuê giá hiện tại trước khi đặt. Các tiệm tính giá bằng đô la Mỹ đăng nhiều xe du lịch đường dài và xe đa địa hình cỡ lớn. Tin đăng của HIMOTO là xe ga, xe Honda nhỏ và xe máy điện VinFast."
         }
       ]
     },
     {
-      "id": "thue-o-to-tu-lai-hay-co-tai-xe",
-      "title": "Thuê xe ô tô Hà Nội: tự lái hay có tài xế?",
+      "id": "motorbike-rent-prices-day-month",
+      "title": "Thuê xe máy ở Hà Nội theo ngày hay theo tháng giá bao nhiêu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Hãy chọn xe tự lái nếu bạn có bằng lái ô tô hạng B còn hiệu lực ở Việt Nam và cần xe từ một ngày trở lên. Hãy chọn xe có tài xế nếu bạn không có bằng hợp lệ, hoặc chỉ cần đi sân bay hay đi chơi trong ngày. Mioto giới thiệu cả hai dịch vụ. Trang chủ Sigo cũng ghi có thuê xe có tài xế bên cạnh xe tự lái, còn Hanoi Car Rental chỉ có xe kèm tài xế."
-        },
-        {
-          "type": "h3",
-          "text": "Thuê xe tự lái ở Hà Nội cần giấy tờ gì?"
-        },
-        {
-          "type": "p",
-          "text": "Trang Hà Nội của Sigo yêu cầu người Việt mang **CCCD hoặc CMND bản gốc và bằng lái B1 trở lên** còn hạn. Người thuê phải đủ 18 tuổi. Theo luật 2024, ô tô chở đến 8 người (không kể tài xế) nay thuộc hạng B. Người nước ngoài cần giấy phép lái xe quốc tế, hộ chiếu và tiền cọc theo quy định. Mỗi chủ xe trên nền tảng có thể đặt thêm điều kiện riêng, nên hãy đọc kỹ tin trước khi đặt."
-        },
-        {
-          "type": "h3",
-          "text": "Giá thuê ngày thường, cuối tuần và theo tháng chênh nhau bao nhiêu?"
-        },
-        {
-          "type": "p",
-          "text": "Theo Sigo, tháng 11/2026, xe 4 chỗ cỡ nhỏ như Kia Morning, VinFast Fadil hay Hyundai i10 có giá khoảng {{vnd:500000}} một ngày thường. Toyota Vios khoảng {{vnd:650000}}, Mazda 6 khoảng {{vnd:1100000}}. Xe 7 chỗ từ khoảng {{vnd:800000}} (Suzuki XL7, Mitsubishi Xpander) đến {{vnd:1800000}} cho VinFast VF9."
-        },
-        {
-          "type": "p",
-          "text": "Sigo cho biết giá cuối tuần, ngày lễ và Tết có thể tăng 30-80%, tùy chính sách từng chủ xe. Theo Sigo, xe phổ thông thuê theo tháng chỉ từ khoảng {{vnd:13000000-15000000}} một tháng."
-        },
-        {
-          "type": "h3",
-          "text": "Thuê xe có tài xế tính giá thế nào?"
-        },
-        {
-          "type": "p",
-          "text": "Xe có tài xế thường tính giá theo chuyến, không tính theo ngày. Hanoi Car Rental ghi giá theo xe và là giá khởi điểm. Theo trang này, Hà Nội đi Ninh Bình từ US$59, đi Mai Châu từ US$91 và đi Sa Pa từ US$125. Chuyến nhiều ngày thì bạn phải hỏi báo giá."
-        }
-      ]
-    },
-    {
-      "id": "gia-thue-xe-may-ha-noi",
-      "title": "Giá thuê xe máy Hà Nội theo ngày và theo tháng",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "Các cửa hàng xe máy hướng tới khách nước ngoài ở Hà Nội niêm yết giá bằng đô la Mỹ, và thuê càng lâu thì giá mỗi ngày càng giảm. Xe tay ga và xe số nhỏ rẻ nhất, xe phượt phân khối lớn đắt nhất."
+          "text": "Trên tin đăng eno.vn của HIMOTO, xem ngày 14 tháng 12 năm 2026, Honda Wave Alpha giá {{vnd:130000}} một ngày, Vision hoặc Air Blade {{vnd:160000}} và xe máy điện VinFast {{vnd:200000}}. Trên trang web của Rentabike Vietnam và Tigit Motorbikes, xem cùng ngày, xe ga nhỏ và xe Honda nhỏ có giá từ US$5 đến US$15 một ngày. Xe phượt cỡ lớn đắt hơn, và ở Tigit, thuê càng lâu thì giá mỗi ngày càng giảm."
         },
         {
           "type": "table",
-          "caption": "Giá thuê xe máy theo trang web của từng cửa hàng, đọc ngày 29/11/2026",
+          "caption": "Giá từ tin đăng HIMOTO trên eno.vn (xem ngày 14 tháng Mười Hai 2026) và website riêng của Rentabike, Tigit (xem ngày 14 tháng Mười Hai 2026)",
           "headers": [
-            "Cửa hàng",
-            "Giá theo ngày",
-            "Thuê dài ngày",
+            "Tiệm",
+            "Giá thuê ngày được đăng",
+            "Thuê dài hạn",
             "Tiền cọc"
           ],
           "rows": [
             [
-              "Rentabike Vietnam",
-              "Honda Cub US$5, Wave Alpha US$7, Future, Vision, Lead, Air Blade US$10, Yamaha NVX US$15, Honda XR 150 US$20, XR 190 US$30, CB 500X US$55",
-              "Có gói thuê dài hạn cho người sống ở Việt Nam, hỏi cửa hàng giá cụ thể",
-              "Khách du lịch: tiền mặt hoặc để lại hộ chiếu. Thuê dài hạn: bằng một tháng tiền thuê, kèm giấy tờ chứng minh nơi làm việc và nơi ở"
+              "HIMOTO (đối tác chính thức của eno.vn, Hoàn Kiếm)",
+              "Wave Alpha {{vnd:130000}}; Vision, Air Blade {{vnd:160000}}; VinFast Feliz 2025, Evo Grand, Evo 200 Lite {{vnd:200000}} một ngày",
+              "Thuê mua {{vnd:1200000}} một tháng, 6 đến 24 tháng",
+              "Tin đăng không nêu. Hãy hỏi HIMOTO trong chat của eno.vn"
             ],
             [
-              "Tigit Motorbikes",
-              "Giá 1 ngày thấp nhất chúng tôi đọc được là US$10, trả xe cùng văn phòng, không mua gói miễn trừ thiệt hại",
-              "Bảng giá riêng cho 7, 14 và 30 ngày. Ví dụ Honda CB 500X: US$58,88/ngày khi thuê 7 ngày, US$47,67/ngày khi thuê 30 ngày",
-              "Giữ trước US$100 trên thẻ mỗi xe khi đặt và US$50 khi nhận xe. Trả bằng tiền mặt, chuyển khoản hoặc thẻ"
+              "[Rentabike Vietnam](https://rentabikevn.com/rental-package/long-term-rental/)",
+              "Honda Cub US$5, Wave Alpha US$7, Vision hoặc Air Blade US$10, Yamaha NVX US$15, Honda XR 150 US$20, CB 500X US$55",
+              "Có thuê dài hạn (dành cho người nước ngoài sống ở Việt Nam). Hãy hỏi Rentabike giá thuê dài hạn",
+              "[Khách du lịch](https://rentabikevn.com/rental-terms/): đặt cọc tiền mặt hoặc giữ hộ chiếu. Người nước ngoài sống ở Việt Nam: một tháng tiền thuê, kèm giấy tờ chứng minh việc làm và địa chỉ"
+            ],
+            [
+              "[Tigit Motorbikes](https://tigitmotorbikes.com/prices)",
+              "Giá thuê 1 ngày: Honda Blade US$10, SYM Shark 50cc US$13, Honda XR 150 US$18, CB 500X US$60",
+              "Giá riêng cho 7, 14 và 30 ngày với từng xe, giá mỗi ngày thấp hơn. Ví dụ, Blade giá US$8.15 một ngày khi thuê 30 ngày",
+              "Khoản tạm giữ trên thẻ US$100 mỗi xe lúc đặt và US$50 lúc nhận xe"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Trả xe ở thành phố khác thì tốn hơn. Theo bảng giá của Tigit, trả Honda CB 500X ở văn phòng khác đắt hơn US$50. Gói miễn trừ thiệt hại của Tigit tính thêm US$2-7 mỗi ngày, tùy xe. Rentabike chỉ nhận cọc tiền mặt cho thuê một chiều và hoàn cọc bằng chuyển khoản. Muốn so sánh kỹ hơn về cửa hàng, tiền cọc và những gì cần kiểm tra khi nhận xe, xem [kinh nghiệm thuê xe máy ở Việt Nam](/huong-dan/kinh-nghiem-thue-xe-may-viet-nam)."
+          "text": "Một tin đăng của HIMOTO nói VinFast Evo 200 Lite không cần bằng lái. Đó là lời của người bán. Hãy hỏi rõ là mẫu xe nào và xem [hướng dẫn về bằng lái](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) trước khi chạy."
+        },
+        {
+          "type": "h3",
+          "text": "Thuê theo tháng có rẻ hơn thuê theo ngày không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, ở những tiệm đăng giá thuê dài ngày. Theo [trang giá của Tigit](https://tigitmotorbikes.com/prices), tính đến tháng 12 năm 2026, Honda Blade giá US$10 cho một ngày và US$8.15 một ngày khi thuê 30 ngày. Tin đăng eno.vn của HIMOTO hiển thị gói thuê mua theo tháng, không phải giá thuê theo tháng. Các tin đăng xem ngày 14 tháng 12 năm 2026 không nêu điều khoản mua đứt, vì vậy hãy hỏi HIMOTO trong chat chuyện gì xảy ra khi gói kết thúc."
+        },
+        {
+          "type": "h3",
+          "text": "Thuê xe một chiều có đắt hơn không?"
+        },
+        {
+          "type": "p",
+          "text": "Ở Tigit thì có. Theo [trang giá của Tigit](https://tigitmotorbikes.com/prices), tính đến tháng 12 năm 2026, Honda XR 150 giá US$23 cho một ngày khi nhận và trả xe ở hai văn phòng khác nhau, và US$18 khi trả về cùng văn phòng. [Điều khoản của Rentabike](https://rentabikevn.com/rental-terms/) chỉ nhận đặt cọc tiền mặt cho thuê một chiều và hoàn lại bằng chuyển khoản ngân hàng. Để xem rộng hơn về các tiệm, tiền cọc và việc kiểm tra xe khi nhận trên cả nước, hãy xem [thuê xe máy ở Việt Nam](/huong-dan/kinh-nghiem-thue-xe-may-viet-nam)."
         },
         {
           "type": "callout",
           "tone": "note",
-          "title": "Gói miễn trừ thiệt hại không phải bảo hiểm",
-          "text": "Điều khoản của Rentabike ghi gói miễn trừ thiệt hại (damage waiver) không được hoàn tiền. Gói này không bao gồm thiệt hại cho bên thứ ba, mất cắp, ngập nước, cháy, phá hoại, thiên tai và thương tích cá nhân. Cửa hàng nào cũng vậy: hỏi rõ gói bảo vệ chi trả những gì trước khi ký."
+          "title": "Gói miễn bồi thường thiệt hại không phải là bảo hiểm",
+          "text": "[Điều khoản của Rentabike](https://rentabikevn.com/rental-terms/) nói gói miễn bồi thường thiệt hại tùy chọn của hãng không được hoàn tiền. Điều khoản liệt kê những gì gói không bao gồm: thiệt hại của bên thứ ba, mất hoặc trộm xe, ngập nước, cháy, phá hoại, thiên tai và thương tích cá nhân. Hãy hỏi mọi tiệm xem chính xác gói của họ bao gồm gì trước khi ký."
         }
       ]
     },
     {
-      "id": "bang-lai-de-thue-xe-ha-noi",
-      "title": "Thuê xe ở Hà Nội cần bằng lái gì?",
+      "id": "car-on-rent-self-drive-or-driver",
+      "title": "Thuê ô tô ở Hà Nội thế nào: tự lái hay có tài xế?",
       "blocks": [
         {
           "type": "p",
-          "text": "Bạn cần bằng lái còn hiệu lực ở Việt Nam, đúng hạng của xe mình thuê. Giấy phép lái xe quốc tế là bản giấy phép theo mẫu thống nhất, do cơ quan có thẩm quyền của nước thành viên Công ước Viên cấp. Theo [khoản 8 Điều 57 Luật Trật tự, an toàn giao thông đường bộ 2024 (36/2024/QH15)](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57), người dùng giấy phép này phải mang theo cả bằng lái quốc gia đúng hạng xe, cả hai còn hạn. Giấy phép lái xe quốc tế có hạn tối đa 3 năm và không quá thời hạn của bằng lái quốc gia."
+          "text": "Hãy chọn tự lái nếu bạn có bằng lái hợp lệ ở Việt Nam cho ô tô (hạng B) và muốn dùng xe từ một ngày trở lên. Hãy chọn ô tô có tài xế nếu bạn không có bằng lái hợp lệ, hoặc chỉ cần đi sân bay hay đi trong ngày. Mioto có cả hai hình thức. Sigo và Chungxe tự mô tả là nền tảng tự lái. Hanoi Car Rental chỉ đăng ô tô có tài xế."
+        },
+        {
+          "type": "h3",
+          "text": "Các nền tảng tự lái yêu cầu những gì?"
+        },
+        {
+          "type": "p",
+          "text": "Với người thuê là người Việt, [trang Hà Nội của Sigo](https://www.sigo.vn/thue-xe-tu-lai-ha-noi) yêu cầu căn cước công dân bản gốc và bằng lái hợp lệ hạng B1 trở lên. B1 là tên cũ của hạng này; từ 2025 hạng ô tô là B. Người thuê dưới 18 tuổi không được nhận. Với người nước ngoài, cũng trang đó liệt kê giấy phép lái xe quốc tế, hộ chiếu và khoản tiền cọc do chủ xe đặt ra. Mỗi chủ xe trên nền tảng có thể thêm điều kiện riêng, vì vậy hãy đọc kỹ tin đăng trước khi đặt."
+        },
+        {
+          "type": "h3",
+          "text": "Giá ngày thường, cuối tuần và theo tháng của ô tô so với nhau thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Theo [Sigo](https://www.sigo.vn/thue-xe-tu-lai-ha-noi), tính đến tháng 12 năm 2026, ô tô 4 chỗ nhỏ như Kia Morning hay VinFast Fadil có giá từ khoảng {{vnd:500000}} một ngày vào ngày thường. Cũng trên trang đó, xe 7 chỗ có giá từ khoảng {{vnd:800000}} cho Mitsubishi Xpander đến {{vnd:1800000}} cho VinFast VF9. Sigo cho biết giá cuối tuần và ngày lễ có thể cao hơn 30-80%, tùy chủ xe. Phần câu hỏi thường gặp của Sigo nêu ô tô tiêu chuẩn thuê theo tháng khoảng {{vnd:13000000-15000000}} một tháng."
+        },
+        {
+          "type": "h3",
+          "text": "Ô tô có tài xế tính giá thế nào?"
+        },
+        {
+          "type": "p",
+          "text": "Ô tô có tài xế thường tính giá theo chuyến, không theo ngày. [Giá của Hanoi Car Rental](https://hanoicarrental.com.vn/) tính theo xe và là giá khởi điểm. Tính đến tháng 12 năm 2026, hãng đăng Hà Nội đi Ninh Bình từ US$59, Hà Nội đi Mai Châu từ US$91 và Hà Nội đi Sa Pa từ US$125."
+        }
+      ]
+    },
+    {
+      "id": "licence-to-rent-in-hanoi",
+      "title": "Cần bằng lái gì để lái ô tô hoặc xe máy thuê ở Hà Nội?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn cần bằng lái hợp lệ ở Việt Nam cho hạng xe mà bạn thuê. Bằng lái của du khách chỉ được tính khi đi kèm giấy phép lái xe quốc tế cấp theo Công ước Viên 1968. Giấy phép lái xe quốc tế là bản dịch của bằng lái nước bạn, do cơ quan phụ trách lái xe của nước bạn cấp. [Điều 57(8) Luật Trật tự, an toàn giao thông đường bộ 2024 (36/2024/QH15)](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57) quy định bạn phải mang theo giấy phép này cùng với bằng lái của nước mình, có hạng phù hợp với loại xe."
         },
         {
           "type": "ul",
           "items": [
-            "**Hạng A1**: xe mô tô hai bánh đến 125 cm3 hoặc động cơ điện đến 11 kW. Hạng này gồm hầu hết xe tay ga như Vision, Lead, Air Blade.",
-            "**Hạng A**: xe mô tô hai bánh trên 125 cm3 hoặc động cơ điện trên 11 kW, ví dụ Honda XR 150, CB 500X.",
-            "**Hạng B**: ô tô chở người đến 8 chỗ, không kể chỗ tài xế."
+            "**Hạng A1**: xe máy đến 125 cc. Hạng này bao gồm hầu hết xe ga, như Wave Alpha, Vision, Lead và Air Blade.",
+            "**Hạng A**: xe máy trên 125 cc, như Honda XR 150 và CB 500X.",
+            "**Hạng B**: ô tô chở người đến 8 chỗ, không kể chỗ của người lái xe."
           ]
         },
         {
           "type": "p",
-          "text": "Giấy phép quốc tế chỉ có giá trị cho những hạng xe in trên bằng lái gốc, nên bằng chỉ có hạng ô tô thì không được lái xe máy. Nếu bạn đón bạn bè nước ngoài sang chơi, hãy gửi họ [hướng dẫn bằng lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) hoặc bản tiếng Anh [International driving permit in Vietnam](/guides/international-driving-permit-vietnam). Hai bài này nói rõ nước nào được công nhận và chuyện gì xảy ra khi không có bằng hợp lệ."
+          "text": "Giấy phép chỉ áp dụng cho các hạng có trên bằng lái nước bạn. Vì vậy, bằng chỉ dành cho ô tô không cho phép bạn lái xe máy. Giấy phép cấp theo các công ước khác, như Công ước 1949, không được chấp nhận. Nếu bạn sống ở Việt Nam, đổi bằng lái nước mình sang bằng Việt Nam là lựa chọn lâu dài hơn. [Hướng dẫn bằng lái xe quốc tế của chúng tôi](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) giải thích những nước nào đủ điều kiện, xe máy điện được xếp hạng ra sao và chuyện gì xảy ra khi không có bằng lái hợp lệ. [Bằng lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) trình bày nội dung tương tự bằng tiếng Việt."
         },
         {
           "type": "callout",
           "tone": "warning",
-          "title": "Cửa hàng cho thuê không có nghĩa là bạn lái xe hợp pháp",
-          "text": "Cửa hàng và nền tảng cho thuê tự đặt điều kiện riêng. Họ giao xe cho bạn không có nghĩa bằng lái của bạn hợp lệ ở Việt Nam. Cảnh sát giao thông mới là bên quyết định điều đó, và công ty bảo hiểm cũng xét lại khi bạn yêu cầu bồi thường."
+          "title": "Tiệm cho bạn thuê xe không có nghĩa là bạn hợp pháp",
+          "text": "Các tiệm và nền tảng cho thuê tự đặt quy định riêng, và tin đăng ghi 'không cần bằng lái' là lời của người bán. Việc tiệm giao xe máy hay ô tô cho bạn không có nghĩa bằng lái của bạn hợp lệ ở Việt Nam. Cảnh sát giao thông quyết định điều đó, và công ty bảo hiểm của bạn cũng vậy khi bạn yêu cầu bồi thường."
         }
       ]
     },
     {
-      "id": "tien-coc-va-an-toan",
-      "title": "Đặt cọc thuê xe thế nào để không mất tiền?",
+      "id": "deposits-and-safety",
+      "title": "Tiền cọc thuê xe hoạt động thế nào, và làm sao để không mất cọc?",
       "blocks": [
         {
           "type": "p",
-          "text": "Bên cho thuê giữ tiền cọc đến khi bạn trả xe đúng tình trạng lúc nhận. Hình thức cọc tùy từng bên: giữ trước trên thẻ, tiền mặt, một xe máy kèm cà vẹt, hoặc giấy tờ để lại cửa hàng. Trước khi giao bất cứ thứ gì, hãy ghi vào hợp đồng số tiền cọc, những khoản có thể bị trừ và ngày hoàn cọc."
+          "text": "Đơn vị cho thuê giữ tiền cọc cho đến khi xe được trả về trong tình trạng như lúc giao. Hình thức tùy từng đơn vị: khoản tạm giữ trên thẻ, tiền mặt, một chiếc xe máy kèm giấy đăng ký, hoặc một giấy tờ được giữ tại tiệm. Trước khi giao bất cứ thứ gì, hãy yêu cầu hợp đồng ghi rõ số tiền cọc, những khoản có thể bị trừ và khi nào được hoàn lại."
         },
         {
           "type": "steps",
           "items": [
             {
               "title": "Gặp trực tiếp và xem xe",
-              "text": "Đến cửa hàng hoặc gặp chủ xe. Kiểm tra phanh, đèn, còi, lốp, gương và mức xăng hoặc pin trước khi đồng ý thuê."
+              "text": "Hãy đến tiệm hoặc gặp chủ xe. Trước khi đồng ý bất cứ điều gì, hãy kiểm tra phanh, đèn, còi, lốp và gương, cùng mức xăng hoặc mức pin."
             },
             {
-              "title": "Không chuyển cọc trước khi thấy xe",
-              "text": "Đừng chuyển tiền cọc hay tiền thuê trước cho chiếc xe bạn mới chỉ thấy qua ảnh. [Trang an toàn của eno.vn](/safety) khuyên không bao giờ gửi tiền trước khi kiểm tra món mình trả tiền."
+              "title": "Không trả tiền cọc trước khi đã xem xe",
+              "text": "Đừng chuyển tiền cọc hay tiền thuê ứng trước cho chiếc xe máy hoặc ô tô mà bạn chỉ mới xem qua ảnh. [Trang an toàn](/safety) của eno.vn cũng nói như vậy: đừng bao giờ gửi tiền trước khi bạn đã kiểm tra thứ mình trả tiền."
             },
             {
-              "title": "Chụp ảnh lúc nhận xe",
-              "text": "Chụp ảnh, quay video mọi vết xước, đồng hồ công-tơ-mét và đồng hồ xăng khi có mặt chủ xe. Giữ giấy tờ xe đi kèm."
+              "title": "Chụp ảnh mọi thứ khi nhận xe",
+              "text": "Khi có chủ xe ở đó, hãy chụp ảnh có ghi ngày và quay video từng vết xước, đồng hồ km và đồng hồ xăng. Giữ lại giấy đăng ký đi kèm xe."
             },
             {
-              "title": "Ghi điều khoản ra giấy",
-              "text": "Ghi rõ giá ngày hoặc tháng, tiền cọc, giới hạn số km hoặc khu vực, gói bảo vệ chi trả gì và giờ trả xe. Xin biên nhận tiền cọc."
+              "title": "Ghi điều khoản bằng văn bản",
+              "text": "Hãy ghi lại giá thuê theo ngày hoặc theo tháng, tiền cọc, mọi giới hạn về số km hoặc khu vực, gói miễn bồi thường thiệt hại bao gồm những gì và giờ trả xe. Với gói thuê mua, hãy ghi thêm ai là chủ sở hữu chiếc xe trong thời gian của gói và chuyện gì xảy ra nếu bạn ngừng trả tiền. Hãy xin biên nhận cho khoản tiền cọc."
             },
             {
-              "title": "Trả xe như lúc nhận",
-              "text": "Đổ xăng đúng mức đã thỏa thuận, chụp ảnh lại khi có mặt chủ xe, rồi nhận lại cọc hoặc biên bản ghi rõ khoản trừ trước khi rời đi."
+              "title": "Trả xe theo cách tương tự",
+              "text": "Trả xe với mức xăng hoặc mức pin đã thỏa thuận và chụp ảnh lại khi có chủ xe ở đó. Trước khi rời đi, hãy nhận lại tiền cọc hoặc một ghi chú bằng văn bản về các khoản bị trừ."
             }
           ]
         }
       ]
     },
     {
-      "id": "thue-xe-ha-noi-tren-eno-vn",
-      "title": "Tìm xe cho thuê gần đây ở Hà Nội trên eno.vn được không?",
+      "id": "renting-on-eno-vn",
+      "title": "Tôi có thể tìm xe cho thuê ở Hà Nội trên eno.vn không?",
       "blocks": [
         {
           "type": "p",
-          "text": "Được, nhưng theo kiểu rao vặt. eno.vn là chợ rao vặt cho người nước ngoài và người Việt. Đăng tin hiện không mất phí, tin đăng và tin nhắn được dịch máy, nên bạn và chủ xe có thể nhắn nhau dù không chung ngôn ngữ. Khi chúng tôi xem [mục Xe cộ](/c/vehicles) ngày 29/11/2026, chưa có tin cho thuê xe nào ở Hà Nội. Bạn có thể [đăng tin cần thuê](/post), ghi loại xe, khu vực và thời gian cần, rồi chủ xe trả lời qua chat."
+          "text": "Có. Ngày 14 tháng 12 năm 2026, HIMOTO, đối tác chính thức của eno.vn, có 7 tin cho thuê xe ở Hà Nội trên eno.vn tại [/himoto](/himoto), tất cả đều ghi địa điểm là Hoàn Kiếm. Đó là một chiếc Honda Wave Alpha giá {{vnd:130000}} một ngày, xe ga Honda Vision và Air Blade giá {{vnd:160000}} một ngày, ba xe máy điện VinFast giá {{vnd:200000}} một ngày, và một gói thuê mua {{vnd:1200000}} một tháng trong 6 đến 24 tháng. Các tin đăng không nêu tiền cọc. Bạn nhắn tin cho HIMOTO trong khung chat trên tin đăng, nội dung được dịch, và mỗi giao dịch là giữa bạn và HIMOTO."
         },
         {
           "type": "p",
-          "text": "Các cửa hàng xe máy là đối tác chính thức của eno.vn, gồm The Extra Mile và Saigon Scooter Centre, đều ở TP.HCM, không phải Hà Nội. Nếu chuyến đi có ghé Sài Gòn, xem [thuê xe máy TP.HCM](/thue-xe-may-tphcm) và [thuê xe tự lái TP.HCM](/thue-xe-tu-lai-tphcm). Mọi giao dịch trên eno.vn là giữa bạn và chủ xe, nên các bước an toàn ở trên vẫn áp dụng."
+          "text": "Hiện đăng tin trên eno.vn miễn phí. Nếu không có tin nào phù hợp, bạn có thể [đăng tin cần tìm](/post) mô tả chiếc xe máy hoặc ô tô và ngày bạn cần, hoặc xem [danh mục xe cộ](/c/vehicles). Các tiệm xe máy đối tác chính thức khác của eno.vn là The Extra Mile và Saigon Scooter Centre, ở TP. Hồ Chí Minh. Nếu chuyến đi của bạn có ghé Sài Gòn, hãy xem [thuê xe máy ở TP. Hồ Chí Minh](/motorbike-rental-ho-chi-minh-city) và [thuê ô tô ở TP. Hồ Chí Minh](/car-rental-ho-chi-minh-city). Mọi giao dịch trên eno.vn là giữa bạn và tiệm hoặc chủ xe, vì vậy hãy làm theo các bước an toàn ở trên."
         }
       ]
     },
     {
-      "id": "bai-nay-khong-de-cap",
-      "title": "Bài này không đề cập",
+      "id": "not-covered",
+      "title": "Những gì hướng dẫn này không đề cập",
       "blocks": [
         {
           "type": "ul",
           "items": [
-            "Thuê nhà ở Hà Nội. Nếu cần căn hộ, xem [thuê căn hộ Tây Hồ](/huong-dan/thue-can-ho-tay-ho).",
-            "Mua xe máy, ô tô hay thủ tục đổi bằng lái nước ngoài. Hãy hỏi Phòng Cảnh sát giao thông Công an tỉnh, thành phố nơi bạn ở.",
-            "Phạm vi bảo hiểm cụ thể. Phạm vi này tùy hợp đồng của bạn, nên hãy xin công ty bảo hiểm trả lời bằng văn bản trước khi lái.",
-            "Giá thuê ở thành phố khác. Với TP.HCM, xem [kinh nghiệm thuê xe máy Sài Gòn](/huong-dan/thue-xe-may-sai-gon-kinh-nghiem) và [thuê ô tô ở TP.HCM: tự lái hay có tài xế](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm)."
+            "Mua xe máy hoặc ô tô. Xem [mua xe máy cũ ở Việt Nam](/huong-dan/mua-xe-may-cu-o-dau).",
+            "Đổi bằng lái nước ngoài sang bằng lái Việt Nam. Xem [hướng dẫn bằng lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam).",
+            "Phạm vi bảo hiểm chính xác. Điều này tùy vào hợp đồng bảo hiểm của bạn, vì vậy hãy xin công ty bảo hiểm trả lời bằng văn bản trước khi chạy xe.",
+            "Giá thuê xe ở các thành phố khác. Với Sài Gòn, xem [thuê xe máy ở TP. Hồ Chí Minh](/huong-dan/thue-xe-may-sai-gon-kinh-nghiem) và [thuê ô tô tự lái hay có tài xế ở TP. Hồ Chí Minh](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm). Từ tháng 7 năm 2025, địa chỉ chính thức ở Hà Nội dùng tên phường mới, nhưng người ta vẫn nói Tây Hồ, Hoàn Kiếm hay Ba Đình."
           ]
         }
       ]
@@ -267,32 +291,36 @@
   ],
   "faqs": [
     {
-      "q": "Thuê xe ô tô tự lái Hà Nội giá bao nhiêu một ngày?",
-      "a": "Giá thuê ô tô tự lái ở Hà Nội tùy mẫu xe, ngày thuê và nền tảng. Theo trang Hà Nội của Sigo, đọc tháng 11/2026, xe 4 chỗ nhỏ như Kia Morning rẻ nhất, xe bán tải và xe điện VinFast đắt hơn, còn xe 7 chỗ đắt hơn nữa. Sigo cho biết giá cuối tuần, ngày lễ và Tết có thể cao hơn ngày thường 30 đến 80 phần trăm. Bảng giá chi tiết nằm trong bài."
+      "q": "Thuê xe máy ở Hà Nội một ngày giá bao nhiêu?",
+      "a": "Ngày 14 tháng 12 năm 2026, HIMOTO, đối tác chính thức của eno.vn, đăng cho thuê theo ngày ở Hà Nội một chiếc Honda Wave Alpha, Vision, Air Blade và ba xe máy điện VinFast, giá niêm yết bằng đồng; các mức giá nằm trong bảng giá của hướng dẫn này. Cùng ngày, Rentabike Vietnam tính giá xe từ US$5 một ngày cho Honda Cub đến US$55 cho Honda CB 500X. Tigit Motorbikes tính giá một ngày từ US$10 cho Honda Blade đến US$60 cho CB 500X."
     },
     {
-      "q": "Người nước ngoài thuê xe máy ở Hà Nội được không?",
-      "a": "Người nước ngoài thuê được xe máy ở Hà Nội, ví dụ ở Rentabike Vietnam tại Tây Hồ hoặc Tigit Motorbikes tại phường Xuân Đỉnh. Hai cửa hàng này niêm yết giá bằng đô la Mỹ và lấy tiền cọc. Muốn lái hợp pháp, người nước ngoài cần giấy phép lái xe quốc tế do nước thành viên Công ước Viên cấp, mang kèm bằng lái gốc có hạng xe máy. Xe đến 125 cm3 cần hạng A1, xe lớn hơn cần hạng A."
+      "q": "Thuê ô tô ở Hà Nội một ngày giá bao nhiêu?",
+      "a": "Giá thuê ô tô ở Hà Nội tùy mẫu xe, ngày thuê và nền tảng. Trang Hà Nội của Sigo, xem tháng 12 năm 2026, đăng ô tô tự lái 4 chỗ từ các xe hạng nhỏ như Kia Morning trở lên, và xe 7 chỗ đắt hơn. Sigo cho biết giá cuối tuần và ngày lễ có thể cao hơn giá ngày thường 30 đến 80%. Ô tô có tài xế thường tính giá theo chuyến. Các mức giá cụ thể nằm trong bảng chi phí của hướng dẫn này."
     },
     {
-      "q": "Thuê xe tự lái ở Hà Nội cần giấy tờ gì?",
-      "a": "Thuê xe tự lái ở Hà Nội qua Sigo, người Việt cần CCCD hoặc CMND bản gốc và bằng lái ô tô còn hạn, đồng thời phải đủ 18 tuổi. Người nước ngoài cần giấy phép lái xe quốc tế, hộ chiếu và tiền cọc. Theo Luật Trật tự, an toàn giao thông đường bộ 2024, ô tô chở đến 8 người cần bằng hạng B. Từng chủ xe có thể yêu cầu thêm giấy tờ."
+      "q": "Tôi đến Hà Nội một tuần và ở nước mình chỉ có bằng lái ô tô. Tôi có thuê được xe ga không?",
+      "a": "Du khách chỉ có bằng lái ô tô thì không được phép chạy xe ga ở Hà Nội, kể cả khi có giấy phép lái xe quốc tế. Giấy phép chỉ bao gồm các hạng có trên bằng lái nước bạn. Theo Luật Trật tự, an toàn giao thông đường bộ 2024 của Việt Nam, xe máy đến 125 cc là hạng A1 và xe lớn hơn là hạng A. Tiệm vẫn có thể cho thuê xe ga, nhưng cảnh sát giao thông và công ty bảo hiểm mới là bên quyết định người lái có hợp pháp hay không. Ô tô có tài xế thì không cần bằng lái."
     },
     {
-      "q": "Thuê xe máy Hà Nội theo tháng có rẻ hơn thuê ngày không?",
-      "a": "Thuê xe máy ở Hà Nội theo tháng rẻ hơn tính theo ngày. Tigit Motorbikes niêm yết giá riêng cho 7, 14 và 30 ngày. Ví dụ Honda CB 500X là US$58,88 mỗi ngày nếu thuê 7 ngày, còn US$47,67 mỗi ngày nếu thuê 30 ngày. Rentabike Vietnam có gói thuê dài hạn cho người sống ở Việt Nam, với tiền cọc bằng một tháng tiền thuê."
+      "q": "Tôi có cần giấy phép lái xe quốc tế để thuê ô tô ở Hà Nội không?",
+      "a": "Du khách lái ô tô thuê ở Hà Nội cần giấy phép lái xe quốc tế cấp theo Công ước Viên 1968. Giấy phép phải được mang theo cùng bằng lái ô tô hợp lệ của nước mình. Quy định này nằm ở Điều 57(8) Luật Trật tự, an toàn giao thông đường bộ 2024 của Việt Nam. Trang Hà Nội của Sigo cũng liệt kê giấy phép lái xe quốc tế và hộ chiếu đối với người thuê là người nước ngoài. Giấy phép cấp theo Công ước 1949 không được chấp nhận ở Việt Nam."
     },
     {
-      "q": "Thuê xe có tài xế ở Hà Nội tính giá thế nào?",
-      "a": "Xe có tài xế ở Hà Nội thường tính giá theo chuyến, không tính theo ngày. Hanoi Car Rental chỉ có xe kèm tài xế chuyên nghiệp. Hãng này ghi giá khởi điểm theo xe: sân bay về trung tâm từ US$20, tham quan nội thành 7 đến 8 tiếng từ US$59, đi Hạ Long từ US$85. Mioto cũng có dịch vụ xe 4 đến 7 chỗ kèm tài xế. Thuê xe có tài xế thì bạn không cần bằng lái."
+      "q": "Tôi chuyển đến Hà Nội sống một năm. Thuê xe máy theo tháng có rẻ hơn không?",
+      "a": "Ở những tiệm đăng giá thuê dài ngày, thuê xe máy ở Hà Nội lâu hơn thì giá mỗi ngày thấp hơn. Tigit Motorbikes đăng giá riêng cho 7, 14 và 30 ngày, và giá mỗi ngày giảm khi thời gian thuê dài hơn. Rentabike Vietnam có thuê dài hạn cho người nước ngoài sống ở Việt Nam, với tiền cọc bằng một tháng tiền thuê. Ngày 14 tháng 12 năm 2026, HIMOTO đăng trên eno.vn một gói thuê mua từ 6 đến 24 tháng. Hãy hỏi HIMOTO chuyện gì xảy ra khi gói kết thúc."
     },
     {
-      "q": "Có nên chuyển tiền cọc thuê xe trước khi xem xe không?",
-      "a": "Không nên chuyển tiền cọc thuê xe máy hay ô tô ở Hà Nội trước khi tận mắt xem xe và thống nhất điều khoản bằng văn bản. Hãy gặp chủ xe hoặc đến cửa hàng, kiểm tra phanh, đèn, lốp và chụp ảnh mọi vết xước. Ghi rõ số tiền cọc, khoản có thể bị trừ, ngày hoàn cọc, và xin biên nhận khi giao tiền."
+      "q": "Tôi có thể thuê ô tô có tài xế ở Hà Nội không?",
+      "a": "Có, bạn có thể thuê ô tô có tài xế ở Hà Nội. Mioto tự mô tả là ứng dụng thuê ô tô 4 đến 7 chỗ, có hoặc không có tài xế. Hanoi Car Rental chỉ đăng ô tô kèm tài xế chuyên nghiệp và tính giá từng chuyến, như đưa đón sân bay, một ngày trong thành phố hoặc chuyến đi Vịnh Hạ Long hay Ninh Bình. Với ô tô kèm tài xế, bạn không cần bằng lái hợp lệ ở Việt Nam."
     },
     {
-      "q": "Thuê xe ở Hà Nội phải đặt cọc bao nhiêu?",
-      "a": "Tiền cọc thuê xe ở Hà Nội tùy từng bên. Tigit Motorbikes giữ trước US$100 trên thẻ cho mỗi xe khi đặt và US$50 khi nhận xe. Rentabike Vietnam giữ tiền mặt hoặc hộ chiếu với khách du lịch, còn người thuê dài hạn phải cọc bằng một tháng tiền thuê. Với ô tô tự lái, trang Hà Nội của Sigo ghi cọc bằng một xe máy kèm giấy tờ hoặc bằng tiền mặt. Số tiền cụ thể nằm trong bài."
+      "q": "Tôi có nên đặt cọc trước khi xem xe máy thuê ở Hà Nội không?",
+      "a": "Đừng bao giờ trả tiền cọc cho xe máy hay ô tô thuê ở Hà Nội trước khi bạn đã xem xe trực tiếp và thỏa thuận điều khoản bằng văn bản. Hãy gặp ở tiệm hoặc gặp chủ xe, kiểm tra phanh, đèn và lốp, và chụp ảnh mọi hư hỏng. Ghi lại số tiền cọc, những khoản có thể bị trừ và khi nào được hoàn lại. Hãy xin biên nhận cho khoản tiền cọc."
+    },
+    {
+      "q": "Các tiệm cho thuê xe ở Hà Nội yêu cầu tiền cọc bao nhiêu?",
+      "a": "Tiền cọc ở các tiệm cho thuê xe ở Hà Nội tùy từng đơn vị. Tigit Motorbikes tạm giữ trên thẻ US$100 mỗi xe lúc đặt và US$50 lúc nhận xe. Với khách du lịch thuê xe, Rentabike Vietnam giữ tiền mặt hoặc hộ chiếu, và yêu cầu người nước ngoài sống ở Việt Nam đặt cọc bằng một tháng tiền thuê. Trang Hà Nội của Sigo nêu một chiếc xe máy kèm giấy tờ hoặc một khoản tiền mặt cho ô tô tự lái. Ngày 14 tháng 12 năm 2026, tin đăng eno.vn của HIMOTO không nêu tiền cọc."
     }
   ],
   "sources": [
@@ -302,22 +330,12 @@
       "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
     },
     {
-      "title": "Thuê xe tự lái Hà Nội",
-      "publisher": "Sigo",
-      "url": "https://www.sigo.vn/thue-xe-tu-lai-ha-noi"
-    },
-    {
-      "title": "Sigo: dịch vụ cho thuê xe tự lái",
-      "publisher": "Sigo",
-      "url": "https://sigo.vn/"
-    },
-    {
       "title": "Motorbike rental prices",
       "publisher": "Tigit Motorbikes",
       "url": "https://tigitmotorbikes.com/prices"
     },
     {
-      "title": "Tigit Motorbikes: motorbike rentals and tours",
+      "title": "Tigit Motorbikes: motorbike rental and tours",
       "publisher": "Tigit Motorbikes",
       "url": "https://tigitmotorbikes.com/"
     },
@@ -330,6 +348,16 @@
       "title": "Rental terms",
       "publisher": "Rentabike Vietnam",
       "url": "https://rentabikevn.com/rental-terms/"
+    },
+    {
+      "title": "Long-term rental",
+      "publisher": "Rentabike Vietnam",
+      "url": "https://rentabikevn.com/rental-package/long-term-rental/"
+    },
+    {
+      "title": "Thuê xe tự lái Hà Nội",
+      "publisher": "Sigo",
+      "url": "https://www.sigo.vn/thue-xe-tu-lai-ha-noi"
     },
     {
       "title": "Hanoi car rental with driver",
@@ -345,29 +373,34 @@
       "title": "Chungxe: nền tảng cho thuê xe tự lái tại Việt Nam",
       "publisher": "Chungxe",
       "url": "https://chungxe.vn/"
+    },
+    {
+      "title": "Safety",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/safety"
     }
   ],
   "related": [
     "motorbike-licence-in-vietnam-for-foreigners",
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2026-12-14",
   "images": {
     "hero": {
       "id": "ecf7a01bdb8b0139da7a5c1d535919de8a254570a74c664a80e9080d365ef4c3",
       "w": 1672,
       "h": 941,
-      "alt": "Tranh minh họa phẳng vẽ ô tô, xe máy và chìa khóa bên hồ rợp bóng cây ở Hà Nội.",
-      "caption": "Các lựa chọn thuê ô tô và xe máy tại Hà Nội."
+      "alt": "Tranh minh họa phẳng cho thấy một chiếc ô tô, một chiếc xe máy và một chiếc chìa khóa lơ lửng bên hồ nước xanh cây ở Hà Nội.",
+      "caption": "Các lựa chọn thuê ô tô và xe máy ở Hà Nội."
     },
     "figures": [
       {
         "id": "cf88f96bd7b4033f66651b0d92af6c9cf8db22b6f17eac8f182c64857b2ae5ec",
         "w": 1448,
         "h": 1086,
-        "after": "tien-coc-va-an-toan",
-        "alt": "Tranh minh họa phẳng vẽ kính lúp soi vết xước trên xe máy, bàn tay cầm chìa khóa và chồng đồng xu.",
-        "caption": "Kiểm tra tình trạng xe và cân nhắc tiền đặt cọc khi thuê."
+        "after": "deposits-and-safety",
+        "alt": "Tranh minh họa phẳng cho thấy kính lúp soi các vết xước trên xe máy, một bàn tay cầm chìa khóa và chồng tiền xu.",
+        "caption": "Kiểm tra tình trạng xe và cân nhắc tiền cọc thuê xe."
       }
     ]
   }

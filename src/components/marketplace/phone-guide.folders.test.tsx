@@ -216,7 +216,16 @@ describe('live, from a fixture translation (nothing committed): complete renders
     expect(content.faqs).toEqual(g.faqs.map((f) => ({ q: `ko:${f.q}`, a: `ko:${f.a}` })))
     // The sources are cited as written; nothing approved (no approval is on record, and any would be of the English).
     expect(content.citations).toEqual(g.sources)
-    for (const k of ['approved', 'ledeRow', 'afterSections', 'jsonLd', 'railAfter', 'rail', 'promo', 'cta'] as const) expect(content, k).not.toHaveProperty(k)
+    for (const k of ['approved', 'afterSections', 'jsonLd', 'railAfter', 'rail', 'promo', 'cta'] as const) expect(content, k).not.toHaveProperty(k)
+    // A lede row only when the guide has its own (approved pictures: the hero, phone-guide.pictures.test.tsx), never the page code's.
+    expect('ledeRow' in content).toBe(!!g.images)
+    if (g.images) {
+      // …and that row is the hero alone (no key points here, no page block): its own picture, its alt and caption in the language.
+      const hero = (g.images as { hero: { id: string; alt: string; caption: string } }).hero
+      const kids = ([] as unknown[]).concat((content.ledeRow as ReactElement<{ children?: unknown }>).props.children).filter(Boolean) as ReactElement<{ pic?: { id: string; alt: string; caption?: string } }>[]
+      expect(kids).toHaveLength(1)
+      expect(kids[0].props.pic).toMatchObject({ id: hero.id, alt: `ko:${hero.alt}`, caption: `ko:${hero.caption}` })
+    }
     // Keep reading: the English guides with a copy in this folder only, at their folder addresses, under their names in the language —
     // the guide's own translation where its text holds the name, else the folder's card names.
     const cards = koChrome('cards')

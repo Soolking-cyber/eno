@@ -160,5 +160,32 @@
       "name": "Android Central: How many software updates will the Samsung Galaxy S25 get?",
       "url": "https://www.androidcentral.com/phones/how-many-software-updates-will-the-samsung-galaxy-s25-get"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "66a5645c21aea1acef29b443daf9137b1ae8692c6bf7efc08b759c8aa8930445",
+      "w": 1672,
+      "h": 941,
+      "alt": "Ba điện thoại cách điệu nằm dưới mái hiên quầy hàng, với biểu tượng pin, máy ảnh và túi mua sắm quanh chiếc ở giữa.",
+      "caption": "Chọn điện thoại tầm trung, cao cấp hay cao cấp đời trước tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "c19f684a636be14fb1a1ace0356f9f3d23d69a51b81b247f4b9edf1645f3f681",
+        "w": 1448,
+        "h": 1086,
+        "after": "ba-thong-so-xuong-cap-nhanh",
+        "alt": "Điện thoại có màn hình trống nối với ba ô linh kiện trừu tượng bên cạnh đồng hồ cát và những chiếc lá bay.",
+        "caption": "Ba thông số cần cân nhắc để dùng điện thoại đến năm thứ ba."
+      },
+      {
+        "id": "6bb62bcd6dd19ed3058c0fb2dfb02ea1fcf5bbe61e05916c2785db438ed39843",
+        "w": 1448,
+        "h": 1086,
+        "after": "flagship-doi-truoc",
+        "alt": "Cân thăng bằng đặt một điện thoại dưới mũi tên quay lại đối diện hai máy nhỏ hơn, bên dưới có kính lúp.",
+        "caption": "Cân nhắc điện thoại cao cấp đời trước với các lựa chọn hiện tại."
+      }
+    ]
+  }
 }

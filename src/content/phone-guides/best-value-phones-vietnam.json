@@ -170,5 +170,32 @@
       "name": "Notebookcheck: Xiaomi reveals software support duration for Redmi Note 14 4G series",
       "url": "https://www.notebookcheck.net/Xiaomi-reveals-software-support-duration-for-Redmi-Note-14-4G-series.962799.0.html"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "66a5645c21aea1acef29b443daf9137b1ae8692c6bf7efc08b759c8aa8930445",
+      "w": 1672,
+      "h": 941,
+      "alt": "Three stylized phones stand beneath a market awning, with battery, camera and shopping bag symbols around the central phone.",
+      "caption": "Choosing between a mid-range phone, a flagship and last year’s flagship in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "c19f684a636be14fb1a1ace0356f9f3d23d69a51b81b247f4b9edf1645f3f681",
+        "w": 1448,
+        "h": 1086,
+        "after": "three-specs-that-age-worst",
+        "alt": "A blank-screen phone connects to three abstract component tiles beside an hourglass and drifting leaves.",
+        "caption": "Three specifications to consider for a phone’s third year."
+      },
+      {
+        "id": "6bb62bcd6dd19ed3058c0fb2dfb02ea1fcf5bbe61e05916c2785db438ed39843",
+        "w": 1448,
+        "h": 1086,
+        "after": "last-years-flagship",
+        "alt": "A level balance holds one phone beneath a backward arrow opposite two smaller phones, with a magnifying glass below.",
+        "caption": "Weighing last year’s flagship against the current alternatives."
+      }
+    ]
+  }
 }

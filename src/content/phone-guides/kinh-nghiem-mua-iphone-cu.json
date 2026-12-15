@@ -113,5 +113,24 @@
       "name": "Apple Hỗ trợ: Lịch sử linh kiện và dịch vụ của iPhone",
       "url": "https://support.apple.com/vi-vn/102658"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "12eb14eb1b9cb68635c570a85bbd2be566338ebc77a62f51d168deb0fdb83117",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai bàn tay kiểm tra điện thoại tại quầy chợ cách điệu, xung quanh là biểu tượng pin, màn hình và ổ khóa mở.",
+      "caption": "Kiểm tra trong mười phút trước khi mua iPhone cũ."
+    },
+    "figures": [
+      {
+        "id": "a29e2e05fdd8ea18f19f3ea03a673825a4d1e565e98cdf8ee8d7e25cf3891a98",
+        "w": 1448,
+        "h": 1086,
+        "after": "kiem-tra",
+        "alt": "Một bàn tay cầm điện thoại có màn hình trống dưới các biểu tượng ổ khóa mở, kính lúp soi màn hình và pin yếu.",
+        "caption": "Kiểm tra khóa kích hoạt, tình trạng màn hình và sức khỏe pin."
+      }
+    ]
+  }
 }

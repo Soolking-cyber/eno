@@ -178,5 +178,32 @@
       "name": "Báo Pháp luật Việt Nam: Giảm thuế GTGT từ 10% xuống 8% hết hạn ngày 31/12/2026 (03/12/2026)",
       "url": "https://baophapluat.vn/giam-thue-gtgt-tu-10-xuong-8-het-han-ngay-31-12-2026-luu-y-6-nhom-loai-tru-va-quy-tac-xuat-hoa-don.html"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "15c75795e215fd33ed48af5715713013f65728220d3eede57036553318ce89b5",
+      "w": 1672,
+      "h": 941,
+      "alt": "A stylized phone, passport, suitcase and coins stand beneath a departing plane beside an abstract airport.",
+      "caption": "Claiming a VAT refund on a phone when leaving Vietnam."
+    },
+    "figures": [
+      {
+        "id": "8d050614363d604291f9c252fe8f82cce1b674badaeec2fda17cd46e47db7e69",
+        "w": 1448,
+        "h": 1086,
+        "after": "the-invoice",
+        "alt": "Two hands exchange a blank invoice across a counter beside a stylized phone, passport and cash register.",
+        "caption": "The refund paperwork starts at the till."
+      },
+      {
+        "id": "d31e186b55cb4b4e958915de1a2bee9e404c1df1ec2df21da623e9915a22a4e1",
+        "w": 1448,
+        "h": 1086,
+        "after": "airport-process",
+        "alt": "An arrow links a counter holding a phone, paper and stamp to another counter with coins above a tray.",
+        "caption": "At the airport, the order of the counters matters."
+      }
+    ]
+  }
 }

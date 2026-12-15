@@ -121,5 +121,24 @@
       "name": "Apple Support: iPhone Parts and Service History",
       "url": "https://support.apple.com/en-us/102658"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "12eb14eb1b9cb68635c570a85bbd2be566338ebc77a62f51d168deb0fdb83117",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hands inspect a phone at a stylized market counter, surrounded by battery, screen and open padlock symbols.",
+      "caption": "The ten-minute inspection before buying a used iPhone."
+    },
+    "figures": [
+      {
+        "id": "a29e2e05fdd8ea18f19f3ea03a673825a4d1e565e98cdf8ee8d7e25cf3891a98",
+        "w": 1448,
+        "h": 1086,
+        "after": "the-inspection",
+        "alt": "A hand holds a blank phone beneath connected symbols of an open padlock, a magnified screen and a low battery.",
+        "caption": "Check activation lock, screen condition and battery health."
+      }
+    ]
+  }
 }

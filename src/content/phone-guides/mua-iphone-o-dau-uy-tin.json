@@ -136,5 +136,24 @@
       "q": "Có cần hóa đơn đỏ không?",
       "a": "Cần nếu bạn thanh toán cho công ty hoặc muốn hoàn thuế VAT khi xuất cảnh. Mua cá nhân thì không bắt buộc, nhưng một cửa hàng từ chối xuất hóa đơn là một thông tin đáng lưu ý về cách họ làm ăn."
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "2f6ab0bc988626ceaae193346e5dba232922c52153637198f91797e9264b6129",
+      "w": 1672,
+      "h": 941,
+      "alt": "Những chiếc điện thoại cách điệu nằm giữa biểu tượng mua sắm trực tuyến, quầy hàng và các biểu tượng tái sử dụng, bảo vệ.",
+      "caption": "Chọn nơi mua iPhone mới hoặc đã qua sử dụng tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "00e0f9ff415ff79e0cef52512ada94640a2e3ee4f70b7fa6549192355c186025",
+        "w": 1448,
+        "h": 1086,
+        "after": "gia-va-hoa-don",
+        "alt": "Điện thoại và thẻ thanh toán nằm cạnh tờ hóa đơn tượng trưng có hình điện thoại, đồng xu, lá chắn cùng kính lúp.",
+        "caption": "Thanh toán và kiểm tra hóa đơn mua hàng."
+      }
+    ]
+  }
 }

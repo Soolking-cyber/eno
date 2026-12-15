@@ -124,5 +124,24 @@
       "name": "VietNamNet: Mua hàng điện máy trả góp lãi suất 0%: Tính kỹ kẻo hớ (28/03/2019)",
       "url": "https://vietnamnet.vn/mua-hang-dien-may-tra-gop-lai-suat-0-tinh-ky-keo-ho-i29539.html"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "d840d6b7917a0934c9f65a196bd291e2f120d805c78434b5f9a2b51d38e61276",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một điện thoại cách điệu nằm giữa hai lối thanh toán, một lối có các đĩa tròn và lối kia thêm nhiều chồng khối.",
+      "caption": "Các hình thức trả góp điện thoại có thể dẫn đến những mức chi phí khác nhau."
+    },
+    "figures": [
+      {
+        "id": "bd5dfbe808e2db110caae899b4f8b1cadd1215715e3c47d6d0b55969beb03cb6",
+        "w": 1448,
+        "h": 1086,
+        "after": "cac-khoan-phi",
+        "alt": "Hai khay đều chứa biểu tượng điện thoại giống nhau cùng những chồng đĩa thanh toán màu xanh và màu đất nung.",
+        "caption": "So sánh tổng số tiền phải trả của cả hai đề nghị trả góp."
+      }
+    ]
+  }
 }

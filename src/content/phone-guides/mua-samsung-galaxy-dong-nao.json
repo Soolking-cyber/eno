@@ -179,5 +179,24 @@
       "name": "Nhà Đầu Tư: Samsung cán mốc sản xuất 2 tỷ điện thoại “Made in Vietnam” (27/08/2025)",
       "url": "https://nhadautu.vn/samsung-can-moc-san-xuat-2-ty-dien-thoai-made-in-vietnam-chiem-13-kim-ngach-xuat-khau-viet-d98656.html"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "93e7b9e12336d83570c49e959795a3b02c52a9e02559ecbea964ab66a76d85b5",
+      "w": 1672,
+      "h": 941,
+      "alt": "Bốn điện thoại cách điệu, gồm một mẫu gập, đặt cạnh biểu tượng pin trên nền phố Việt Nam có cây xanh.",
+      "caption": "Chọn dòng điện thoại Samsung Galaxy tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "4e8c654272e167432f9531409543acd4cea1e66498e2f14ba42f9d69173ab85c",
+        "w": 1448,
+        "h": 1086,
+        "after": "kiem-tra-va-thoi-diem-mua",
+        "alt": "Đôi tay minh họa kiểm tra điện thoại bằng kính lúp, bên cạnh dây cáp, biểu tượng pin và điện thoại gập.",
+        "caption": "Kiểm tra Galaxy trước khi thanh toán."
+      }
+    ]
+  }
 }

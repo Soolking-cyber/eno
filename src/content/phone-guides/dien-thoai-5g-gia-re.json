@@ -164,5 +164,14 @@
       "name": "Diễn đàn Doanh nghiệp: VinaPhone chính thức cung cấp dịch vụ 5G",
       "url": "https://diendandoanhnghiep.vn/vinaphone-chinh-thuc-cung-cap-dich-vu-5g-10147697.html"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "f6e8040cdd66a6f0883bbf41cbfd76e1828bd3ff7df932002970d5e8141e8660",
+      "w": 1672,
+      "h": 941,
+      "alt": "Điện thoại với màn hình trống nằm giữa phố thị cách điệu và đồng ruộng, cùng các vòng sóng trải khắp cảnh quan.",
+      "caption": "Điện thoại 5G giá rẻ và vùng phủ sóng ở đô thị, nông thôn Việt Nam."
+    }
+  }
 }

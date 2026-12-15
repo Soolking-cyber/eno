@@ -159,7 +159,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'mua-do-noi-that-cu-ha-noi', lang: 'vi', published: '2026-11-29', updated: '2026-12-09', released: '2026-11-29', reviewed: '2026-12-09', reviewedDigest: 'd4db063717894f28', pair: 'used-furniture-hanoi' },
   { slug: 'english-teacher-profile-sites-vietnam', lang: 'en', published: '2026-11-29', updated: '2026-12-06', released: '2026-11-29', reviewed: '2026-12-06', reviewedDigest: '7392485a9b6fa13f', pair: 'dang-ho-so-giao-vien-tieng-anh-o-dau' },
   { slug: 'used-furniture-hanoi', lang: 'en', published: '2026-11-29', updated: '2026-12-06', released: '2026-11-29', reviewed: '2026-12-06', reviewedDigest: '5faa520cf097f00f', pair: 'mua-do-noi-that-cu-ha-noi' },
-  { slug: 'thue-xe-may-o-to-tu-lai-ha-noi', lang: 'vi', published: '2026-11-29', updated: '2026-12-09', released: '2026-11-29', reviewed: '2026-12-09', reviewedDigest: 'a6956e413e675d76', pair: 'rent-car-motorbike-hanoi' },
+  { slug: 'thue-xe-may-o-to-tu-lai-ha-noi', lang: 'vi', published: '2026-11-29', updated: '2026-12-15', released: '2026-11-29', reviewed: '2026-12-15', reviewedDigest: '79cb8db2535a2c87', pair: 'rent-car-motorbike-hanoi' },
   { slug: 'rent-car-motorbike-hanoi', lang: 'en', published: '2026-11-29', updated: '2026-12-14', released: '2026-11-29', reviewed: '2026-12-14', reviewedDigest: '25d58d53da18186f', pair: 'thue-xe-may-o-to-tu-lai-ha-noi' },
   { slug: 'review-trung-tam-tieng-anh-tphcm', lang: 'vi', published: '2026-11-29', updated: '2026-11-30', released: '2026-11-29', reviewed: '2026-11-30', reviewedDigest: '229782b7362a3831', pair: 'choosing-an-english-centre-in-ho-chi-minh-city' },
   { slug: 'mua-lexus-rx350-2019-cu', lang: 'vi', published: '2026-11-29', reviewed: '2026-11-29', reviewedDigest: '0261fd91b13dc971', pair: '2019-lexus-rx-350-for-sale' },
@@ -315,6 +315,8 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'apple-watch-series-10-cu', lang: 'vi', published: '2026-12-15', reviewed: '2026-12-15', reviewedDigest: 'ca645e2ab4d0c669', pair: 'used-apple-watch-series-10-vietnam' },
   { slug: 'agentic-commerce-vietnam', lang: 'en', published: '2026-12-15', reviewed: '2026-12-15', reviewedDigest: 'ce9ac0b4d9aca697', pair: 'agentic-commerce-la-gi' },
   { slug: 'agentic-commerce-la-gi', lang: 'vi', published: '2026-12-15', reviewed: '2026-12-15', reviewedDigest: '974779275fd4c488', pair: 'agentic-commerce-vietnam' },
+  { slug: 'teaching-teachers-jobs', lang: 'en', published: '2026-12-16', reviewed: '2026-12-15', reviewedDigest: 'b0e2543e05a710cf', pair: 'viec-lam-giao-vien-tieng-anh-tai-viet-nam-2026' },
+  { slug: 'viec-lam-giao-vien-tieng-anh-tai-viet-nam-2026', lang: 'vi', published: '2026-12-16', reviewed: '2026-12-15', reviewedDigest: 'd5d3e038afbf609d', pair: 'teaching-teachers-jobs' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

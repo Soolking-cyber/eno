@@ -155,5 +155,24 @@
       "name": "Apple Vietnam: Mua iPhone",
       "url": "https://www.apple.com/vn/shop/buy-iphone"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "2f6ab0bc988626ceaae193346e5dba232922c52153637198f91797e9264b6129",
+      "w": 1672,
+      "h": 941,
+      "alt": "Stylised phones stand between an online shopping symbol, a shop counter, and symbols of reuse and protection.",
+      "caption": "Choosing where to buy a new or used iPhone in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "00e0f9ff415ff79e0cef52512ada94640a2e3ee4f70b7fa6549192355c186025",
+        "w": 1448,
+        "h": 1086,
+        "after": "paying-safely",
+        "alt": "A phone and payment card sit beside a symbolic invoice with phone, coin and shield icons under a magnifying glass.",
+        "caption": "Payment and checking the purchase invoice."
+      }
+    ]
+  }
 }

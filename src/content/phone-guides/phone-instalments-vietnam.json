@@ -124,5 +124,24 @@
       "name": "Báo Nghệ An (English): The bittersweet experience of buying on installment with 0% interest (29/10/2018)",
       "url": "https://baonghean.vn/en/do-khoc-do-cuoi-voi-mua-tra-gop-lai-suat-0-10185101.html"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "d840d6b7917a0934c9f65a196bd291e2f120d805c78434b5f9a2b51d38e61276",
+      "w": 1672,
+      "h": 941,
+      "alt": "An abstract phone stands between two payment paths, one lined with discs and the other carrying extra stacks.",
+      "caption": "Phone instalments can follow different paths with different costs."
+    },
+    "figures": [
+      {
+        "id": "bd5dfbe808e2db110caae899b4f8b1cadd1215715e3c47d6d0b55969beb03cb6",
+        "w": 1448,
+        "h": 1086,
+        "after": "the-one-question",
+        "alt": "Two trays each hold a matching phone icon and different stacks of green and terracotta payment discs.",
+        "caption": "Compare the total amount payable across both offers."
+      }
+    ]
+  }
 }

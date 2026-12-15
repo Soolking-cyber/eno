@@ -185,5 +185,13 @@
       "name": "Báo Pháp luật Việt Nam: Giảm thuế GTGT từ 10% xuống 8% hết hạn ngày 31/12/2026 (03/12/2026)",
       "url": "https://baophapluat.vn/giam-thue-gtgt-tu-10-xuong-8-het-han-ngay-31-12-2026-luu-y-6-nhom-loai-tru-va-quy-tac-xuat-hoa-don.html"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "15c75795e215fd33ed48af5715713013f65728220d3eede57036553318ce89b5",
+      "w": 1672,
+      "h": 941,
+      "alt": "Điện thoại, hộ chiếu, vali và các đồng xu cách điệu nằm bên sân bay trừu tượng, phía trên là máy bay."
+    }
+  }
 }

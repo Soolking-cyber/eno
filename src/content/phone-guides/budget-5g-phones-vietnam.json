@@ -169,5 +169,24 @@
       "name": "VnEconomy: Phủ sóng 5G Việt Nam đạt gần 92% (23 April 2026)",
       "url": "https://vneconomy.vn/techconnect/phu-song-5g-viet-nam-dat-gan-92-nha-mang-doi-mat-bai-toan-toi-uu-hoa-loi-nhuan.htm"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "f6e8040cdd66a6f0883bbf41cbfd76e1828bd3ff7df932002970d5e8141e8660",
+      "w": 1672,
+      "h": 941,
+      "alt": "A blank-screen phone stands between stylized city buildings and rural fields, with signal arcs across the landscape.",
+      "caption": "Budget 5G phones and coverage across urban and rural Vietnam."
+    },
+    "figures": [
+      {
+        "id": "12b59210993dc3650f6e0766f10598c565107f1bf2a695b2b8acd2fc2c652570",
+        "w": 1448,
+        "h": 1086,
+        "after": "bands-before-price",
+        "alt": "Colored waves travel from a tower through shaped openings toward a phone, while one wave bends away.",
+        "caption": "Matching a phone’s supported bands to the mobile network."
+      }
+    ]
+  }
 }

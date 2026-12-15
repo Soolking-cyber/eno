@@ -175,5 +175,24 @@
       "name": "Android Central: How many software updates will the Samsung Galaxy S25 get?",
       "url": "https://www.androidcentral.com/phones/how-many-software-updates-will-the-samsung-galaxy-s25-get"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "46367a75c7c0d973cca482a62059b26384cedf60859ad67ad1914c254151036f",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai điện thoại minh họa đứng cạnh biểu tượng pin đầy và pin vơi trên lối rẽ, phía sau là những mái hiên chợ cách điệu.",
+      "caption": "Điện thoại tầm trung mới hay cao cấp đã qua sử dụng trong ngân sách dưới 10 triệu đồng."
+    },
+    "figures": [
+      {
+        "id": "a0d538c27ca140a29dde465013390c1daf936deecfa43f9eb9e6adb3ae6fb20a",
+        "w": 1448,
+        "h": 1086,
+        "after": "mua-o-dau-kiem-tra-gi",
+        "alt": "Đôi tay minh họa cầm điện thoại có màn hình trống dưới kính lúp, quanh là biểu tượng pin, camera, sạc và khiên.",
+        "caption": "Dành thời gian kiểm tra điện thoại trước khi mua."
+      }
+    ]
+  }
 }

@@ -14,7 +14,10 @@ vi.mock('@/lib/phone-guides/content', async (orig) => {
   return {
     ...real,
     phoneGuideContent: (slug: string) => {
-      const g = real.phoneGuideContent(slug === 'with-key-points' ? 'vat-refund-phone-vietnam' : slug)
+      const found = real.phoneGuideContent(slug === 'with-key-points' ? 'vat-refund-phone-vietnam' : slug)
+      // The words only: approved pictures are carried into these same files, and have their own tests (phone-guide.pictures.test.tsx).
+      const g = found && { ...found }
+      if (g) delete g.images
       return slug === 'with-key-points' && g ? { ...g, keyPoints: ['A **passport** is what counts.', 'Ask at [the till](/best-place-to-buy-iphone-vietnam).', 'Keep the phone in your cabin bag.'] } : g
     },
   }
