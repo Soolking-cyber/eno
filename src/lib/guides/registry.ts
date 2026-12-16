@@ -317,6 +317,14 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'agentic-commerce-la-gi', lang: 'vi', published: '2026-12-15', reviewed: '2026-12-15', reviewedDigest: '974779275fd4c488', pair: 'agentic-commerce-vietnam' },
   { slug: 'teaching-teachers-jobs', lang: 'en', published: '2026-12-16', reviewed: '2026-12-15', reviewedDigest: 'b0e2543e05a710cf', pair: 'viec-lam-giao-vien-tieng-anh-tai-viet-nam-2026' },
   { slug: 'viec-lam-giao-vien-tieng-anh-tai-viet-nam-2026', lang: 'vi', published: '2026-12-16', reviewed: '2026-12-15', reviewedDigest: 'd5d3e038afbf609d', pair: 'teaching-teachers-jobs' },
+  { slug: 'selling-up-before-leaving-vietnam', lang: 'en', published: '2026-12-17', reviewed: '2026-12-16', reviewedDigest: '3ece8e6976279bd5', pair: 'thanh-ly-do-truoc-khi-roi-viet-nam-ban-noi-that-xe-may' },
+  { slug: 'short-term-apartment-rental-ho-chi-minh-city', lang: 'en', published: '2026-12-17', reviewed: '2026-12-16', reviewedDigest: 'ee5022c72caa02e4', pair: 'thue-can-ho-ngan-han-sai-gon-1-3-thang' },
+  { slug: 'is-15-million-dong-a-month-a-fair-price-for-a-1-bedroom-in-district-1', lang: 'en', published: '2026-12-17', reviewed: '2026-12-16', reviewedDigest: 'b9dbb69d41ec1f39', pair: 'gia-thue-can-ho-1-phong-ngu-quan-1-tphcm' },
+  { slug: 'aeo-get-products-found-by-ai-vietnam', lang: 'en', published: '2026-12-17', reviewed: '2026-12-16', reviewedDigest: 'ed71c789bc54042e', pair: 'aeo-la-gi' },
+  { slug: 'aeo-la-gi', lang: 'vi', published: '2026-12-17', reviewed: '2026-12-16', reviewedDigest: 'ca68b771918520e1', pair: 'aeo-get-products-found-by-ai-vietnam' },
+  { slug: 'thanh-ly-do-truoc-khi-roi-viet-nam-ban-noi-that-xe-may', lang: 'vi', published: '2026-12-17', reviewed: '2026-12-16', reviewedDigest: '2e5e0a4add59cd35', pair: 'selling-up-before-leaving-vietnam' },
+  { slug: 'thue-can-ho-ngan-han-sai-gon-1-3-thang', lang: 'vi', published: '2026-12-17', reviewed: '2026-12-16', reviewedDigest: '1f8d0d9f37bb466c', pair: 'short-term-apartment-rental-ho-chi-minh-city' },
+  { slug: 'gia-thue-can-ho-1-phong-ngu-quan-1-tphcm', lang: 'vi', published: '2026-12-17', reviewed: '2026-12-16', reviewedDigest: 'b732e8199cc21bf6', pair: 'is-15-million-dong-a-month-a-fair-price-for-a-1-bedroom-in-district-1' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

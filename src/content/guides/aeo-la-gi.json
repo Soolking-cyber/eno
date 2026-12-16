@@ -1,0 +1,584 @@
+{
+  "slug": "aeo-la-gi",
+  "title": "AEO là gì? Cách để AI tìm thấy sản phẩm của shop (2026)",
+  "description": "AEO là gì? Cách ChatGPT, Claude và AI của Google chọn trang, các bước làm trang sản phẩm, quy tắc robots.txt và bài tự kiểm tra năm câu hỏi cho shop nhỏ.",
+  "h1": "AEO cho shop nhỏ ở Việt Nam: cách để ChatGPT, Claude và AI của Google tìm thấy sản phẩm của bạn",
+  "eyebrow": "Bán hàng cùng AI",
+  "intro": "AEO (tối ưu hóa cho công cụ trả lời) là làm cho các trang của shop dễ để ChatGPT search, Claude và AI Overviews của Google đọc và trích dẫn. Tính đến tháng 12 năm 2026, Google cho biết ngoài kiến thức cơ bản về tìm kiếm thì không cần mẹo riêng nào cho AI. Với shop nhỏ, đó là bốn việc: tên sản phẩm, giá và tồn kho chính xác; dữ liệu có cấu trúc Product; cho trình thu thập dữ liệu AI vào robots.txt; và Google Business Profile đầy đủ. Không ai có thể hứa bạn sẽ có chỗ trong câu trả lời của AI.",
+  "keyPoints": [
+    "**AEO, GEO và SEO phần lớn là cùng một công việc.** Tính đến tháng 12 năm 2026, [Google](https://developers.google.com/search/docs/appearance/ai-features) cho biết tối ưu cho câu trả lời AI của họ cũng giống như tối ưu cho Tìm kiếm, và bạn không cần tệp llms.txt hay viết lại nội dung cho AI.",
+    "**ChatGPT search chỉ hiển thị những trang web cho OAI-SearchBot thu thập dữ liệu.** Theo [OpenAI](https://developers.openai.com/api/docs/bots), tính đến tháng 12 năm 2026, thay đổi trong robots.txt mất khoảng 24 giờ để có hiệu lực với hệ thống của họ.",
+    "**Với Claude, Claude-SearchBot là trình thu thập dữ liệu cần cho phép.** Tính đến tháng 12 năm 2026, [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) cho biết chặn nó có thể khiến trang của bạn ít hiện hơn trong kết quả tìm kiếm của Claude. ClaudeBot và GPTBot là trình thu thập dữ liệu để huấn luyện mô hình, bạn có thể chặn chúng mà vẫn có mặt trong kết quả tìm kiếm.",
+    "**Tạo Google Business Profile không mất phí, và bạn không thể trả tiền để xếp hạng cao hơn.** Tính đến tháng 12 năm 2026, [Google](https://support.google.com/business/answer/7091) xếp hạng kết quả địa phương theo mức liên quan, khoảng cách và mức độ nổi tiếng của doanh nghiệp.",
+    "**Không ai có thể hứa cho bạn một vị trí trong câu trả lời của AI.** Tính đến tháng 12 năm 2026, [OpenAI](https://help.openai.com/en/articles/9237897-chatgpt-search) nêu rõ không đảm bảo vị trí trong ChatGPT search. Hãy cảnh giác với bất kỳ đơn vị nào hứa điều đó."
+  ],
+  "sections": [
+    {
+      "id": "what-is-aeo",
+      "title": "AEO là gì, và khác SEO ở điểm nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**AEO (tối ưu hóa cho công cụ trả lời)** là việc làm cho các trang của bạn dễ để các công cụ trả lời bằng AI đọc, tin cậy và trích dẫn. **SEO** là công việc lâu đời hơn: xếp hạng trong danh sách liên kết của Google. Trên thực tế, hai việc này chồng lên nhau rất nhiều. Tính đến tháng 12 năm 2026, [Google](https://developers.google.com/search/docs/appearance/ai-features) cho biết “tối ưu cho tìm kiếm AI tạo sinh cũng là tối ưu cho trải nghiệm tìm kiếm”."
+        },
+        {
+          "type": "table",
+          "caption": "Các thuật ngữ mà đơn vị dịch vụ hay dùng, mỗi thuật ngữ một dòng",
+          "headers": [
+            "Thuật ngữ",
+            "Ý nghĩa",
+            "Khác SEO thế nào"
+          ],
+          "rows": [
+            [
+              "SEO (tối ưu hóa công cụ tìm kiếm)",
+              "Giúp các trang của bạn xếp hạng trong danh sách liên kết của công cụ tìm kiếm.",
+              "Là điểm xuất phát. Câu trả lời của AI được xây dựng trên nền này."
+            ],
+            [
+              "AEO (tối ưu hóa cho công cụ trả lời)",
+              "Giúp các công cụ AI và khung trả lời trích dẫn trang của bạn làm câu trả lời trực tiếp.",
+              "Mục tiêu là được trích dẫn trong câu trả lời, không chỉ xếp hạng như một liên kết."
+            ],
+            [
+              "GEO (tối ưu hóa cho công cụ tạo sinh)",
+              "Một tên gọi khác cho gần như cùng ý tưởng, dùng cho các công cụ AI tự viết câu trả lời.",
+              "Phần lớn chỉ là một cách gọi khác của AEO."
+            ],
+            [
+              "Mức hiển thị trên AI",
+              "Tần suất và độ chính xác khi các công cụ AI nhắc đến shop hoặc sản phẩm của bạn.",
+              "Đây là một thước đo, không phải một phương pháp."
+            ],
+            [
+              "Khám phá qua AI",
+              "Khách hàng lần đầu tìm thấy shop của bạn qua trợ lý AI thay vì danh sách kết quả tìm kiếm.",
+              "Nó mô tả cách khách tìm thấy bạn, không phải việc bạn làm."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Với một shop, khác biệt là nhỏ. AI Overviews và AI Mode của Google dùng những trang đã có trong chỉ mục của Google, và chúng được xếp hạng bằng hệ thống thông thường của Google. Nếu Google không tìm thấy hoặc không hiểu một trang, câu trả lời AI của Google cũng không dùng được trang đó. ChatGPT và Claude cũng vậy với trình thu thập dữ liệu riêng của họ."
+        }
+      ]
+    },
+    {
+      "id": "how-ai-picks-answers",
+      "title": "ChatGPT, Claude và AI của Google chọn nội dung hiển thị như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cả ba công cụ đều tìm kiếm trên web, đọc các trang tìm được và trích dẫn một số trang. Một trang chỉ có thể được chọn nếu trình thu thập dữ liệu của công cụ đó được phép đọc. Mỗi công ty chỉ công bố một phần cách họ xếp hạng trang, và không ai công bố công thức đầy đủ."
+        },
+        {
+          "type": "table",
+          "caption": "Những gì mỗi nhà cung cấp nói trên trang của họ, tính đến tháng 12 năm 2026",
+          "headers": [
+            "Công cụ",
+            "Câu trả lời lấy từ đâu",
+            "Nhà cung cấp nói gì về cách chọn"
+          ],
+          "rows": [
+            [
+              "Google AI Overviews và AI Mode",
+              "Chỉ mục Tìm kiếm của chính Google. Google còn chạy thêm các tìm kiếm liên quan, gọi là query fan-out.",
+              "Trang phải được lập chỉ mục và được phép hiển thị đoạn trích. Nội dung cần chính xác, cập nhật và viết từ trải nghiệm thực tế ([Google](https://developers.google.com/search/docs/appearance/ai-features))."
+            ],
+            [
+              "ChatGPT search",
+              "Các nhà cung cấp tìm kiếm, cộng với những trang do OAI-SearchBot đọc. ChatGPT viết lại câu hỏi của khách thành các truy vấn tìm kiếm của riêng nó.",
+              "Kết quả được xếp hạng theo nhiều yếu tố mà OpenAI không liệt kê, và không đảm bảo vị trí. ChatGPT có thể dùng vị trí gần đúng của khách ([OpenAI](https://help.openai.com/en/articles/9237897-chatgpt-search))."
+            ],
+            [
+              "Kết quả mua sắm trong ChatGPT",
+              "Dữ liệu sản phẩm, gồm cả dữ liệu sản phẩm có cấu trúc, cùng với câu hỏi của khách.",
+              "Người bán được xếp hạng theo tình trạng còn hàng, giá, chất lượng, và việc họ có tự sản xuất sản phẩm hay là người bán chính. Kết quả sản phẩm không phải quảng cáo ([OpenAI](https://help.openai.com/en/articles/11128490-improved-shopping-results-from-chatgpt-search))."
+            ],
+            [
+              "Tìm kiếm web của Claude",
+              "Tìm kiếm web trực tiếp, khi câu hỏi cần thông tin mới.",
+              "Mọi câu trả lời đều có trích dẫn nguồn ([Anthropic](https://support.claude.com/en/articles/10684626-enable-and-use-web-search)). Claude-SearchBot lập chỉ mục các trang cho kết quả tìm kiếm của Claude ([Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler))."
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao câu trả lời của AI trích dẫn các trang khác mà không phải shop của tôi?"
+        },
+        {
+          "type": "p",
+          "text": "Câu trả lời của AI thường trích dẫn trang trả lời câu hỏi rõ ràng nhất. Nếu trang sản phẩm của bạn không có giá, không có tình trạng còn hàng và không có mã model, một trang đánh giá hoặc sàn thương mại điện tử có các thông tin đó sẽ được trích dẫn thay. Các bước dưới đây giúp khắc phục điều này ngay trên trang của bạn."
+        }
+      ]
+    },
+    {
+      "id": "product-page-steps",
+      "title": "Làm sao để trang sản phẩm mà công cụ AI đọc được?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy ghi những thông tin khách hay hỏi bằng văn bản thường trên từng trang sản phẩm. Sau đó lặp lại đúng các thông tin ấy trong dữ liệu có cấu trúc Product. Công cụ AI trích dẫn những dữ kiện chúng tìm và kiểm chứng được, không phải khẩu hiệu."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Dùng đúng tên và model sản phẩm",
+              "text": "Viết đầy đủ tên mà khách sẽ gõ, như thương hiệu, model, dung lượng và màu sắc. Hãy viết “Samsung Galaxy S26 Ultra 256GB, màu đen”, đừng viết “Điện thoại mới, giá hời”."
+            },
+            {
+              "title": "Hiển thị giá bằng đồng",
+              "text": "Hiển thị một mức giá hiện hành trên trang. Trong dữ liệu có cấu trúc, [Google](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing) yêu cầu giá lớn hơn không cho danh sách bán hàng, kèm mã tiền tệ gồm ba chữ cái, với đồng là VND."
+            },
+            {
+              "title": "Ghi rõ còn hàng hay hết hàng",
+              "text": "Ghi “còn hàng” hoặc “hết hàng” trên trang và cập nhật khi có thay đổi. Tính đến tháng 12 năm 2026, [OpenAI](https://help.openai.com/en/articles/11128490-improved-shopping-results-from-chatgpt-search) liệt kê tình trạng còn hàng đầu tiên trong các yếu tố dùng để xếp hạng người bán."
+            },
+            {
+              "title": "Thêm ảnh rõ nét",
+              "text": "Tự chụp ảnh món hàng thật. Google ưa chuộng ảnh thể hiện rõ sản phẩm, ví dụ chụp trên nền trắng."
+            },
+            {
+              "title": "Ghi địa chỉ và giờ mở cửa",
+              "text": "Ghi địa chỉ đường phố, tên quận cũ mà khách vẫn tìm (“Quận 10”, “Bình Thạnh”), số điện thoại và giờ mở cửa trên mọi trang, hoặc ở chân trang."
+            },
+            {
+              "title": "Thêm dữ liệu có cấu trúc Product",
+              "text": "Thêm đánh dấu schema.org Product gồm name, image và offers (price, priceCurrency, availability và itemCondition). Google còn khuyến nghị thêm brand, GTIN hoặc SKU, và mô tả. Hầu hết công cụ tạo shop và plugin thương mại điện tử có thể thêm giúp bạn."
+            },
+            {
+              "title": "Cho trình thu thập dữ liệu AI vào",
+              "text": "Kiểm tra tệp robots.txt của bạn (xem phần tiếp theo)."
+            },
+            {
+              "title": "Xác nhận quyền sở hữu Google Business Profile",
+              "text": "Nhận quyền quản lý và xác minh shop trên Google, rồi thêm giờ mở cửa, ảnh và sản phẩm (xem bên dưới)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Giữ cho trang và đánh dấu luôn khớp nhau",
+          "text": "Nếu dữ liệu có cấu trúc ghi một giá còn trang ghi giá khác, công cụ AI và Google có thể không tin cái nào. Google cũng cho biết danh sách có ngày priceValidUntil đã qua có thể không được hiển thị. Khi đổi giá, hãy đổi ở cả hai nơi."
+        }
+      ]
+    },
+    {
+      "id": "robots-txt-ai-crawlers",
+      "title": "robots.txt nên cho trình thu thập dữ liệu AI nào vào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy cho phép các trình thu thập dữ liệu tìm kiếm: Googlebot, OAI-SearchBot và Claude-SearchBot. Còn trình thu thập dữ liệu huấn luyện, GPTBot và ClaudeBot, là tùy bạn. Chặn chúng giúp nội dung của bạn không bị dùng để huấn luyện mô hình AI nhưng không loại bạn khỏi kết quả tìm kiếm. robots.txt là một tệp văn bản ngắn ở thư mục gốc của website, ví dụ yourshop.vn/robots.txt."
+        },
+        {
+          "type": "table",
+          "caption": "Các trình thu thập dữ liệu AI và hệ quả khi chặn từng loại, theo trang của mỗi nhà cung cấp, tính đến tháng 12 năm 2026",
+          "headers": [
+            "Trình thu thập (tên trong robots.txt)",
+            "Do ai vận hành",
+            "Chức năng",
+            "Nếu bạn chặn"
+          ],
+          "rows": [
+            [
+              "OAI-SearchBot",
+              "[OpenAI](https://developers.openai.com/api/docs/bots)",
+              "Tìm các trang để hiển thị trong ChatGPT search",
+              "Trang của bạn không được hiển thị trong câu trả lời của ChatGPT search, trừ khi là một liên kết thông thường"
+            ],
+            [
+              "GPTBot",
+              "[OpenAI](https://developers.openai.com/api/docs/bots)",
+              "Thu thập các trang để huấn luyện mô hình",
+              "Nội dung của bạn không được dùng để huấn luyện. Tìm kiếm không bị ảnh hưởng"
+            ],
+            [
+              "ChatGPT-User",
+              "[OpenAI](https://developers.openai.com/api/docs/bots)",
+              "Mở một trang khi người dùng ChatGPT yêu cầu",
+              "OpenAI cho biết robots.txt có thể không áp dụng, và trình này không quyết định nội dung nào xuất hiện trong tìm kiếm"
+            ],
+            [
+              "Claude-SearchBot",
+              "[Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)",
+              "Lập chỉ mục các trang cho kết quả tìm kiếm của Claude",
+              "Trang của bạn có thể ít hiện hơn, và hiển thị kém chính xác hơn, trong kết quả tìm kiếm của Claude"
+            ],
+            [
+              "Claude-User",
+              "[Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)",
+              "Mở các trang khi người dùng Claude đặt câu hỏi",
+              "Claude không đọc được trang của bạn cho người dùng đó"
+            ],
+            [
+              "ClaudeBot",
+              "[Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)",
+              "Thu thập các trang để huấn luyện",
+              "Nội dung mới của bạn không được đưa vào huấn luyện"
+            ],
+            [
+              "Google-Extended",
+              "[Google](https://developers.google.com/crawling/docs/google-extended)",
+              "Một công cụ kiểm soát việc dùng cho huấn luyện và grounding của Gemini",
+              "Google cho biết nó không ảnh hưởng đến việc có mặt hay xếp hạng trong Google Search"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Một tệp robots.txt đơn giản cho phép các trình thu thập dữ liệu tìm kiếm vào sẽ có một cặp dòng cho mỗi trình:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "User-agent: OAI-SearchBot, rồi Allow: /",
+            "User-agent: Claude-SearchBot, rồi Allow: /",
+            "User-agent: Googlebot, rồi Allow: /"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Kiểm tra cả dịch vụ lưu trữ web",
+          "text": "OpenAI cho biết máy chủ hoặc CDN của bạn cũng phải chấp nhận lưu lượng từ các địa chỉ IP trình thu thập dữ liệu tìm kiếm mà họ đã công bố. Một số cài đặt tường lửa và chống bot chặn trình thu thập dữ liệu AI theo mặc định. Hãy nhờ người quản lý website của bạn kiểm tra việc này."
+        },
+        {
+          "type": "p",
+          "text": "Google còn một công tắc nữa. Google Search Console có mục kiểm soát việc nội dung của bạn có được dùng làm căn cứ cho AI Overviews và AI Mode hay không, và [Google](https://developers.google.com/crawling/docs/google-extended) cho biết chính mục này, chứ không phải Google-Extended, là nơi quản lý chúng. Hãy để bật nếu bạn muốn xuất hiện ở đó."
+        }
+      ]
+    },
+    {
+      "id": "google-business-profile",
+      "title": "Google Business Profile có giúp ích cho câu trả lời của AI không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có, với các câu hỏi mang tính địa phương như “sửa điện thoại gần đây” hay “tiệm bánh đang mở cửa”. Google Business Profile là trang thông tin doanh nghiệp mà Google vận hành cho Maps và kết quả địa phương. Theo [Google Vietnam](https://business.google.com/vn/business-profile/), tính đến tháng 12 năm 2026, việc tạo hồ sơ này hoàn toàn miễn phí."
+        },
+        {
+          "type": "p",
+          "text": "Tính đến tháng 12 năm 2026, [Google](https://support.google.com/business/answer/7091) cho biết kết quả địa phương phụ thuộc vào mức liên quan, khoảng cách và mức độ nổi tiếng của doanh nghiệp, và “không có cách nào để yêu cầu hoặc trả tiền cho thứ hạng địa phương tốt hơn”. Google nêu những việc doanh nghiệp có thể làm:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Xác minh doanh nghiệp, để Google biết bạn được phép quản lý hồ sơ.",
+            "Giữ địa chỉ, giờ mở cửa, giờ mở cửa đặc biệt dịp lễ và danh mục luôn chính xác.",
+            "Trả lời đánh giá của khách hàng.",
+            "Thêm ảnh, và thêm sản phẩm nếu shop của bạn ở khu vực có hỗ trợ sản phẩm."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Giờ mở cửa quan trọng hơn nhiều shop nghĩ. Trước Tết, hãy đặt giờ mở cửa đặc biệt. Nếu câu trả lời của AI nói bạn mở cửa vào ngày bạn nghỉ, bạn sẽ mất lòng tin của vị khách đó."
+        }
+      ]
+    },
+    {
+      "id": "what-nobody-can-promise",
+      "title": "Những điều không ai có thể hứa về câu trả lời của AI?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Không ai có thể hứa cho bạn một vị trí trong câu trả lời của AI: không đơn vị dịch vụ nào, không sàn thương mại điện tử nào, và cả eno.vn cũng vậy. Tính đến tháng 12 năm 2026, [OpenAI](https://help.openai.com/en/articles/9237897-chatgpt-search) cho biết không đảm bảo vị trí trong ChatGPT search và kết quả có thể thiếu, lỗi thời hoặc sai. [Google](https://developers.google.com/search/docs/appearance/ai-features) cho biết đáp ứng các yêu cầu của họ cũng không đảm bảo được thu thập, lập chỉ mục hay hiển thị."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Dấu hiệu của một lời chào mời AEO kém chất lượng",
+          "text": "Hãy cẩn thận với những lời chào mời đưa bạn lên “top 1 ChatGPT”, viết hàng trăm trang nhắm vào AI, hoặc mua lượt nhắc đến. Google cho biết các trang sản xuất hàng loạt nhằm vào câu trả lời của AI vi phạm chính sách lạm dụng nội dung quy mô lớn của họ, và khuyên không nên tìm cách có những lượt nhắc đến không tự nhiên."
+        },
+        {
+          "type": "p",
+          "text": "Câu trả lời của AI cũng thay đổi theo từng người. ChatGPT có thể dùng vị trí của khách và các bộ nhớ đã lưu, nên hai khách hỏi cùng một câu có thể thấy những shop khác nhau."
+        }
+      ]
+    },
+    {
+      "id": "test-it-yourself",
+      "title": "Làm sao kiểm tra công cụ AI có tìm thấy shop của tôi không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mỗi tháng một lần, hãy hỏi năm câu mà một khách hàng thật sẽ hỏi, trong ChatGPT, Claude và Google. Ghi lại shop của bạn có xuất hiện không và thông tin hiển thị có đúng không."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Viết năm câu hỏi của khách",
+              "text": "Dùng đúng từ ngữ mà khách của bạn dùng. Ví dụ: “Mua iPhone 15 cũ ở Tân Bình ở đâu?”, “Shop nào ở Quận 3 sửa màn hình MacBook vào Chủ nhật?”, tên và model sản phẩm chính xác, tên shop của bạn, và một câu hỏi về giá."
+            },
+            {
+              "title": "Hỏi bằng tiếng Việt và tiếng Anh",
+              "text": "Nhiều khách hỏi bằng tiếng Việt. Khách nước ngoài hỏi bằng tiếng Anh. Câu trả lời có thể khác nhau."
+            },
+            {
+              "title": "Dùng cuộc trò chuyện mới",
+              "text": "Bật tìm kiếm web trong ChatGPT và Claude. Dùng cuộc trò chuyện mới để các tin nhắn trước đó không làm lệch câu trả lời."
+            },
+            {
+              "title": "Kiểm tra thông tin, không chỉ việc được nhắc đến",
+              "text": "Xem các nguồn mà công cụ trích dẫn. Giá sai hoặc giờ mở cửa cũ thường có nghĩa là một trang của bạn, hoặc Google Business Profile, đã lỗi thời."
+            },
+            {
+              "title": "Sửa một việc, rồi kiểm tra lại vào tháng sau",
+              "text": "Mỗi lần chỉ đổi một thứ, như một trang, phần đánh dấu hoặc hồ sơ. Sau khi sửa robots.txt, hãy chờ khoảng một ngày rồi mới kiểm tra lại ChatGPT."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-website",
+      "title": "Tôi chưa có website. Công cụ AI tìm thấy sản phẩm của tôi bằng cách nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Khi chưa có website, bạn được tìm thấy qua trang của các nền tảng khác: Google Business Profile, các sàn bạn đang bán, hoặc một danh mục mà trợ lý AI có thể tìm kiếm. Mỗi cách phù hợp với một kiểu shop."
+        },
+        {
+          "type": "table",
+          "caption": "Các cách để công cụ AI tìm thấy bạn, tính đến tháng 12 năm 2026",
+          "headers": [
+            "Lựa chọn",
+            "Chi phí",
+            "Phù hợp nhất với",
+            "Còn thiếu gì"
+          ],
+          "rows": [
+            [
+              "Website riêng có dữ liệu sản phẩm có cấu trúc",
+              "Phí lưu trữ web và công cụ tạo web tùy từng nhà cung cấp",
+              "Shop muốn tự kiểm soát hoàn toàn thông tin sản phẩm",
+              "Bạn tự cài đặt và tự cập nhật"
+            ],
+            [
+              "Công cụ tạo shop có danh mục kết nối được với ChatGPT (ví dụ Shopify)",
+              "Do công cụ tạo shop quy định",
+              "Shop sẵn sàng chuyển danh mục sản phẩm sang công cụ đó",
+              "[OpenAI](https://help.openai.com/en/articles/11128490-improved-shopping-results-from-chatgpt-search) cho biết dữ liệu sản phẩm Shopify được kết nối qua Shopify Catalog. Những người bán khác phải đăng ký quyền truy cập trực tiếp vào nguồn cấp dữ liệu sản phẩm"
+            ],
+            [
+              "Các sàn lớn (ví dụ Shopee, Lazada, TikTok Shop)",
+              "Phí do từng sàn quy định, hãy xem trong trung tâm người bán của sàn",
+              "Shop đã bán trên đó",
+              "Trang sản phẩm thuộc về sàn, không thuộc về bạn"
+            ],
+            [
+              "Google Business Profile",
+              "Không mất phí, theo [Google Vietnam](https://business.google.com/vn/business-profile/)",
+              "Mọi shop có địa chỉ thực",
+              "Đây không phải danh mục sản phẩm đầy đủ"
+            ],
+            [
+              "[eno for business](/ucp) (dịch vụ riêng của eno.vn)",
+              "Đội ngũ eno đăng sản phẩm của bạn không tính phí",
+              "Shop chỉ có trang Facebook hoặc đường dẫn đến shop online",
+              "Sản phẩm của bạn được đăng trên eno.vn cho mọi người xem, và khách dùng eno trong ChatGPT hoặc Claude cũng tìm thấy ở đó. Thanh toán và đặt đơn vị vận chuyển ngay trong cuộc trò chuyện hiện chưa có"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Với [eno for business](/ucp), bạn gửi đường dẫn đến website, trang Facebook hoặc shop online của mình. Đội ngũ eno sẽ đăng sản phẩm của bạn lên eno.vn, bạn kiểm tra và có thể sửa bất cứ điều gì trước khi chúng được hiển thị. Khách dùng eno trong ChatGPT hoặc Claude có thể tìm trong các sản phẩm đã đăng bằng ngôn ngữ thông thường, xem giá bằng đồng và nhắn tin cho bạn. Sản phẩm được hiển thị bằng 23 ngôn ngữ, và cuộc trò chuyện được dịch hai chiều. Bạn và người mua tự thỏa thuận thanh toán và giao hàng."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn đã có website với chức năng thanh toán, hãy sửa các trang sản phẩm của nó trước. Nếu bạn bán trên Shopify, kết nối danh mục của nó có thể đưa sản phẩm đến người mua sắm trên ChatGPT mà không cần làm thêm. Về cách trợ lý AI có thể mua hàng thay khách, xem [thương mại tác nhân cho shop nhỏ](/huong-dan/agentic-commerce-la-gi)."
+        }
+      ]
+    },
+    {
+      "id": "tasks-time-cost",
+      "title": "Nên làm gì trước? Các việc theo thời gian và chi phí",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy bắt đầu với những việc không tốn phí và khắc phục các thiếu sót phổ biến nhất: robots.txt, Google Business Profile và giá rõ ràng. Cột công sức là ước tính sơ bộ của eno.vn. Cột chi phí lấy từ trang của nhà cung cấp nếu họ có nêu."
+        },
+        {
+          "type": "table",
+          "caption": "Các việc AEO cho shop nhỏ, tính đến tháng 12 năm 2026",
+          "headers": [
+            "Việc cần làm",
+            "Công sức (ước tính sơ bộ)",
+            "Chi phí",
+            "Lý do"
+          ],
+          "rows": [
+            [
+              "Kiểm tra robots.txt có cho phép OAI-SearchBot, Claude-SearchBot và Googlebot",
+              "Ngắn, làm xong trong một buổi",
+              "Không mất phí",
+              "Nếu không, ChatGPT search không thể hiển thị trang của bạn ([OpenAI](https://developers.openai.com/api/docs/bots))"
+            ],
+            [
+              "Nhận quyền quản lý và xác minh Google Business Profile, kèm giờ mở cửa và ảnh",
+              "Ngắn, cộng thời gian chờ xác minh",
+              "Không mất phí ([Google Vietnam](https://business.google.com/vn/business-profile/))",
+              "Kết quả địa phương và câu trả lời của AI dùng các thông tin này"
+            ],
+            [
+              "Tên, model, giá và tồn kho chính xác trên từng trang sản phẩm",
+              "Tùy số lượng sản phẩm bạn có",
+              "Thời gian của chính bạn",
+              "Đây là những thông tin mà câu trả lời của AI trích dẫn"
+            ],
+            [
+              "Thêm dữ liệu có cấu trúc Product",
+              "Ngắn nếu dùng plugin, lâu hơn nếu làm thủ công",
+              "Phí plugin hoặc lập trình viên tùy nơi",
+              "Giúp Google hiểu giá và tình trạng còn hàng ([Google](https://developers.google.com/search/docs/appearance/structured-data/product))"
+            ],
+            [
+              "Ảnh sản phẩm do bạn tự chụp",
+              "Liên tục",
+              "Thời gian của chính bạn",
+              "Google ưa chuộng ảnh sản phẩm rõ nét"
+            ],
+            [
+              "Bài kiểm tra năm câu hỏi trên ba công cụ",
+              "Ngắn, mỗi tháng một lần",
+              "Không mất phí",
+              "Cho thấy khách hàng thực sự nhìn thấy gì"
+            ],
+            [
+              "Đăng sản phẩm qua [eno for business](/ucp)",
+              "Gửi một đường dẫn, rồi xem lại các sản phẩm đã đăng",
+              "Đăng sản phẩm không tính phí",
+              "Tiếp cận khách dùng eno trong ChatGPT hoặc Claude"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Quảng cáo trả phí trên Google hoặc các công cụ AI. AEO ở đây là các câu trả lời không trả phí. Quảng cáo được mua và vận hành riêng.",
+            "Cách trợ lý AI thanh toán hoặc đặt mua thay khách hàng: xem [thương mại tác nhân cho shop nhỏ](/huong-dan/agentic-commerce-la-gi).",
+            "Tự viết mã dữ liệu có cấu trúc: hãy hỏi lập trình viên web hoặc bộ phận hỗ trợ của công cụ tạo shop, và kiểm tra phần đánh dấu bằng các công cụ của chính Google.",
+            "Quy định về thuế và đăng ký kinh doanh khi bán hàng online ở Việt Nam: hãy hỏi kế toán hoặc cơ quan thuế địa phương."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "AEO nghĩa là gì?",
+      "a": "AEO là viết tắt của answer engine optimisation (tối ưu hóa cho công cụ trả lời). AEO nghĩa là làm cho các trang của shop hoặc nhà xuất bản dễ để các công cụ trả lời bằng AI, như ChatGPT search, Claude và AI Overviews của Google, đọc và trích dẫn làm câu trả lời trực tiếp. Với shop nhỏ, AEO chủ yếu gồm tên sản phẩm chính xác, giá và tồn kho cập nhật, dữ liệu có cấu trúc Product, quy tắc robots.txt cho trình thu thập dữ liệu tìm kiếm của AI vào, và Google Business Profile đầy đủ."
+    },
+    {
+      "q": "AEO, GEO và SEO khác nhau thế nào?",
+      "a": "SEO nhằm xếp hạng các trang trong danh sách liên kết của công cụ tìm kiếm. AEO nhằm để một trang được trích dẫn làm chính câu trả lời. GEO, tối ưu hóa cho công cụ tạo sinh, gần như là một cách gọi khác cho cùng mục tiêu ở các công cụ AI tự viết câu trả lời. Tính đến tháng 12 năm 2026, Google cho biết tối ưu cho câu trả lời AI của họ cũng giống như tối ưu cho Tìm kiếm, nên công việc đằng sau AEO, GEO và SEO gần như trùng nhau hoàn toàn."
+    },
+    {
+      "q": "Tôi có cần tệp llms.txt cho AEO không?",
+      "a": "Không, ít nhất là với Google. Tính đến tháng 12 năm 2026, hướng dẫn của Google về các tính năng AI trong Tìm kiếm cho biết chủ website không cần tệp llms.txt, nội dung chia nhỏ từng đoạn, hay văn bản viết lại cho AI để xuất hiện trong AI Overviews hoặc AI Mode. Shop nhỏ sẽ được lợi hơn từ các trang sản phẩm rõ ràng, dữ liệu có cấu trúc Product và tệp robots.txt cho phép trình thu thập dữ liệu tìm kiếm của Google, OpenAI và Anthropic."
+    },
+    {
+      "q": "Đơn vị dịch vụ có thể đảm bảo shop tôi xuất hiện trong câu trả lời của ChatGPT không?",
+      "a": "Không. Tính đến tháng 12 năm 2026, OpenAI nêu rõ không đảm bảo vị trí trong ChatGPT search, và Google cho biết đáp ứng các yêu cầu của họ không đảm bảo được thu thập, lập chỉ mục hay hiển thị. Đơn vị nào hứa một vị trí cố định trong ChatGPT, Claude hoặc AI Overviews của Google là đang hứa điều mà không nhà cung cấp nào đưa ra. Google cũng cảnh báo về các trang sản xuất hàng loạt nhằm vào câu trả lời của AI."
+    },
+    {
+      "q": "Tôi có nên chặn GPTBot và ClaudeBot trong robots.txt không?",
+      "a": "Chặn GPTBot và ClaudeBot là quyền lựa chọn của chủ shop. GPTBot và ClaudeBot thu thập các trang để huấn luyện mô hình AI, và OpenAI cùng Anthropic cho biết chặn chúng sẽ giữ nội dung của bạn ngoài việc huấn luyện. Các trình thu thập dữ liệu tìm kiếm là loại riêng. Để vẫn hiện trong ChatGPT search và kết quả tìm kiếm của Claude, hãy cho phép OAI-SearchBot và Claude-SearchBot. OpenAI cho biết thay đổi trong robots.txt mất khoảng 24 giờ để có hiệu lực."
+    },
+    {
+      "q": "Tôi bán phụ kiện điện thoại ở Tân Bình và chỉ có trang Facebook. Khách dùng ChatGPT tìm thấy sản phẩm của tôi bằng cách nào?",
+      "a": "Một shop ở Tân Bình chỉ có trang Facebook có ba lựa chọn chính. Shop có thể nhận quyền quản lý Google Business Profile, đăng trên sàn mà mình đã dùng, hoặc gửi đường dẫn trang Facebook cho eno for business, nơi đội ngũ eno đăng sản phẩm lên eno.vn để shop kiểm tra. Khách sau đó tìm thấy các sản phẩm này khi dùng eno trong ChatGPT hoặc Claude. Thanh toán và giao hàng do người mua và người bán tự thỏa thuận."
+    },
+    {
+      "q": "Tôi có một tiệm bánh nhỏ ở Đà Nẵng. Vì sao AI Overview của Google không nhắc đến tiệm của tôi?",
+      "a": "Một tiệm bánh ở Đà Nẵng không có trong AI Overview của Google thường là do thiếu những thông tin rõ ràng mà Google tìm được. AI Overviews dùng các trang trong chỉ mục Tìm kiếm của Google, nên tiệm cần có các trang đã được lập chỉ mục và một Google Business Profile đã xác minh với giờ mở cửa, ảnh và danh mục chính xác. Tính đến tháng 12 năm 2026, Google xếp hạng kết quả địa phương theo mức liên quan, khoảng cách và mức độ nổi tiếng của doanh nghiệp, và không ai có thể trả tiền để có thứ hạng địa phương tốt hơn."
+    }
+  ],
+  "sources": [
+    {
+      "title": "AI features and your website",
+      "publisher": "Google Search Central",
+      "url": "https://developers.google.com/search/docs/appearance/ai-features"
+    },
+    {
+      "title": "Overview of OpenAI Crawlers",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/bots"
+    },
+    {
+      "title": "ChatGPT search",
+      "publisher": "OpenAI Help Center",
+      "url": "https://help.openai.com/en/articles/9237897-chatgpt-search"
+    },
+    {
+      "title": "Improved shopping results from ChatGPT search",
+      "publisher": "OpenAI Help Center",
+      "url": "https://help.openai.com/en/articles/11128490-improved-shopping-results-from-chatgpt-search"
+    },
+    {
+      "title": "Does Anthropic crawl data from the web, and how can site owners block the crawler?",
+      "publisher": "Anthropic (Claude Help Center)",
+      "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "title": "Enable and use web search",
+      "publisher": "Anthropic (Claude Help Center)",
+      "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+    },
+    {
+      "title": "Merchant listing (Product, Offer) structured data",
+      "publisher": "Google Search Central",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing"
+    },
+    {
+      "title": "Intro to Product structured data on Google",
+      "publisher": "Google Search Central",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/product"
+    },
+    {
+      "title": "Overview of the Google-Extended token",
+      "publisher": "Google for Developers",
+      "url": "https://developers.google.com/crawling/docs/google-extended"
+    },
+    {
+      "title": "Tips to improve your local ranking on Google",
+      "publisher": "Google Business Profile Help",
+      "url": "https://support.google.com/business/answer/7091"
+    },
+    {
+      "title": "Xuất hiện trên Google - Trang doanh nghiệp trên Google",
+      "publisher": "Google Vietnam",
+      "url": "https://business.google.com/vn/business-profile/"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-16",
+  "images": {
+    "hero": {
+      "id": "f1488bea2f57ce6754084b26522cc88e74ffa2299246c7b15ad4831762383964",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một cửa hàng minh họa nối các biểu tượng sản phẩm, giá và tồn kho với bong bóng câu trả lời và các hình khối tìm kiếm.",
+      "caption": "Làm cho thông tin của shop dễ đọc với AI."
+    },
+    "figures": [
+      {
+        "id": "7e5b2ca7769cbe8b0cf2fac4db43f4747a21b3fe8d25145113b655229b5b6a5f",
+        "w": 1448,
+        "h": 1086,
+        "after": "product-page-steps",
+        "alt": "Một gói hàng nối với các biểu tượng nhận diện sản phẩm, giá, tồn kho và dữ liệu có cấu trúc, bên cạnh một bong bóng tìm kiếm.",
+        "caption": "Thông tin sản phẩm rõ ràng và dữ liệu có cấu trúc giúp công cụ AI đọc trang sản phẩm."
+      }
+    ]
+  }
+}

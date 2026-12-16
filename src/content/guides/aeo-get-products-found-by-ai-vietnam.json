@@ -1,0 +1,584 @@
+{
+  "slug": "aeo-get-products-found-by-ai-vietnam",
+  "title": "What is AEO? Get your shop's products found by AI (2026)",
+  "description": "AEO for small shops in Vietnam: how ChatGPT, Claude and Google's AI answers choose pages, product page steps, robots.txt rules and a five-question self-test.",
+  "h1": "AEO for small shops in Vietnam: how to get your products found by ChatGPT, Claude and Google's AI answers",
+  "eyebrow": "Selling with AI",
+  "intro": "AEO (answer engine optimisation) means making your shop's pages easy for ChatGPT search, Claude and Google's AI Overviews to read and quote. As of December 2026, Google says no special AI tricks are needed beyond good search basics. For a small shop, that means four things: exact product names, prices and stock; Product structured data; AI crawlers allowed in robots.txt; and a complete Google Business Profile. Nobody can promise you a place in an AI answer.",
+  "keyPoints": [
+    "**AEO, GEO and SEO need mostly the same work.** As of December 2026, [Google](https://developers.google.com/search/docs/appearance/ai-features) says optimising for its AI answers is the same as optimising for Search, and that you do not need llms.txt files or text rewritten for AI.",
+    "**ChatGPT search only shows sites that let OAI-SearchBot crawl them.** According to [OpenAI](https://developers.openai.com/api/docs/bots), as of December 2026, a change to robots.txt takes about 24 hours to reach its systems.",
+    "**For Claude, Claude-SearchBot is the crawler to allow.** As of December 2026, [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) says blocking it may make your site less visible in Claude's search results. ClaudeBot and GPTBot are training crawlers, and you can block those without leaving search.",
+    "**A Google Business Profile costs nothing, and you cannot pay to rank higher in it.** As of December 2026, [Google](https://support.google.com/business/answer/7091) ranks local results by relevance, distance and how well-known the business is.",
+    "**Nobody can promise you a place in an AI answer.** As of December 2026, [OpenAI](https://help.openai.com/en/articles/9237897-chatgpt-search) writes that placement in ChatGPT search is not guaranteed. Be wary of any agency that promises it."
+  ],
+  "sections": [
+    {
+      "id": "what-is-aeo",
+      "title": "What is AEO, and how is it different from SEO?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**AEO (answer engine optimisation)** is the work of making your pages easy for AI answer tools to read, trust and quote. **SEO** is the older work of ranking in Google's list of links. In practice they overlap a lot. As of December 2026, [Google](https://developers.google.com/search/docs/appearance/ai-features) says that \"optimizing for generative AI search is optimizing for the search experience\"."
+        },
+        {
+          "type": "table",
+          "caption": "The terms agencies use, in one line each",
+          "headers": [
+            "Term",
+            "What it means",
+            "How it differs from SEO"
+          ],
+          "rows": [
+            [
+              "SEO (search engine optimisation)",
+              "Helping your pages rank in a search engine's list of links.",
+              "The starting point. AI answers build on it."
+            ],
+            [
+              "AEO (answer engine optimisation)",
+              "Helping AI tools and answer boxes quote your page as the direct answer.",
+              "The goal is to be quoted in the answer, not just to rank as a link."
+            ],
+            [
+              "GEO (generative engine optimisation)",
+              "Another name for nearly the same idea, used for AI tools that write their own answers.",
+              "Mostly a different label for AEO."
+            ],
+            [
+              "AI visibility",
+              "How often, and how correctly, AI tools mention your shop or products.",
+              "It is a measure, not a method."
+            ],
+            [
+              "AI discovery",
+              "A customer first finding your shop through an AI assistant instead of a search list.",
+              "It describes how the customer finds you, not what you do."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The difference for a shop is small. Google's AI Overviews and AI Mode use pages that are already in Google's index, and they are ranked by Google's normal systems. If Google cannot find or understand a page, its AI answers cannot use that page either. The same is true of ChatGPT and Claude with their own crawlers."
+        }
+      ]
+    },
+    {
+      "id": "how-ai-picks-answers",
+      "title": "How do ChatGPT, Claude and Google's AI answers choose what to show?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "All three tools search the web, read the pages they find and cite some of them. A page can only be picked if the tool's crawler is allowed to read it. Each company publishes a little about how it ranks pages, and none publishes the full formula."
+        },
+        {
+          "type": "table",
+          "caption": "What each provider says on its own pages, as of December 2026",
+          "headers": [
+            "Tool",
+            "Where its answers come from",
+            "What the provider says about choosing"
+          ],
+          "rows": [
+            [
+              "Google AI Overviews and AI Mode",
+              "Google's own Search index. It also runs extra related searches, which Google calls query fan-out.",
+              "The page must be indexed and allowed to show a snippet. Content should be accurate, current and written from first-hand experience ([Google](https://developers.google.com/search/docs/appearance/ai-features))."
+            ],
+            [
+              "ChatGPT search",
+              "Search providers, plus pages read by OAI-SearchBot. ChatGPT rewrites the customer's question into its own search queries.",
+              "Results are ranked on several factors that OpenAI does not list, and placement is not guaranteed. ChatGPT may use the customer's approximate location ([OpenAI](https://help.openai.com/en/articles/9237897-chatgpt-search))."
+            ],
+            [
+              "ChatGPT shopping results",
+              "Product data, including structured product data, plus the customer's question.",
+              "Merchants are ranked by availability, price, quality, and whether they make the product or are its main seller. Product results are not ads ([OpenAI](https://help.openai.com/en/articles/11128490-improved-shopping-results-from-chatgpt-search))."
+            ],
+            [
+              "Claude web search",
+              "Live web search, when a question needs current information.",
+              "Every answer includes citations ([Anthropic](https://support.claude.com/en/articles/10684626-enable-and-use-web-search)). Claude-SearchBot indexes pages for Claude's search results ([Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler))."
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Why does an AI answer quote other sites instead of my shop?"
+        },
+        {
+          "type": "p",
+          "text": "AI answers usually quote the page that answers the question most clearly. If your product page has no price, no stock status and no model number, a review site or marketplace that does show them will be quoted instead. The steps below fix that on your own page."
+        }
+      ]
+    },
+    {
+      "id": "product-page-steps",
+      "title": "How do I set up product pages that AI tools can read?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Put the facts a customer asks about in plain text on each product page. Then repeat the same facts in Product structured data. AI tools quote facts they can find and check, not slogans."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Use the exact product name and model",
+              "text": "Write the full name a customer would type, such as the brand, model, size and colour. Write \"Samsung Galaxy S26 Ultra 256GB, black\", not \"New phone, great deal\"."
+            },
+            {
+              "title": "Show the price in đồng",
+              "text": "Show one current price on the page. In structured data, [Google](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing) requires a price above zero for merchant listings, plus a three-letter currency code, which for đồng is VND."
+            },
+            {
+              "title": "Say whether it is in stock",
+              "text": "Write \"in stock\" or \"out of stock\" on the page, and update it when that changes. As of December 2026, [OpenAI](https://help.openai.com/en/articles/11128490-improved-shopping-results-from-chatgpt-search) lists availability first among the factors it uses to rank merchants."
+            },
+            {
+              "title": "Add clear photos",
+              "text": "Take your own photos of the real item. Google prefers pictures that show the product clearly, for example against a white background."
+            },
+            {
+              "title": "Give your location and opening hours",
+              "text": "Write your street address, the old district name customers still search for (\"District 10\", \"Binh Thanh\"), your phone number and your opening hours on every page, or in the footer."
+            },
+            {
+              "title": "Add Product structured data",
+              "text": "Add schema.org Product markup with name, image and offers (price, priceCurrency, availability and itemCondition). Google also recommends brand, GTIN or SKU, and a description. Most shop builders and e-commerce plugins can add this for you."
+            },
+            {
+              "title": "Let the AI crawlers in",
+              "text": "Check your robots.txt file (see the next section)."
+            },
+            {
+              "title": "Claim your Google Business Profile",
+              "text": "Claim and verify your shop on Google, then add your hours, photos and products (see below)."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Keep the page and the markup the same",
+          "text": "If the structured data shows one price and the page shows another, AI tools and Google may trust neither. Google also says that a listing with a priceValidUntil date in the past may not be shown. When you change a price, change it in both places."
+        }
+      ]
+    },
+    {
+      "id": "robots-txt-ai-crawlers",
+      "title": "Which AI crawlers should robots.txt let in?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Allow the search crawlers: Googlebot, OAI-SearchBot and Claude-SearchBot. The training crawlers, GPTBot and ClaudeBot, are your choice. Blocking them keeps your content out of AI model training but does not remove you from search. robots.txt is a short text file at the root of your website, for example yourshop.vn/robots.txt."
+        },
+        {
+          "type": "table",
+          "caption": "AI crawlers and what blocking each one does, from each provider's page, as of December 2026",
+          "headers": [
+            "Crawler (robots.txt name)",
+            "Run by",
+            "What it does",
+            "If you block it"
+          ],
+          "rows": [
+            [
+              "OAI-SearchBot",
+              "[OpenAI](https://developers.openai.com/api/docs/bots)",
+              "Finds pages to show in ChatGPT search",
+              "Your site is not shown in ChatGPT search answers, except as a plain link"
+            ],
+            [
+              "GPTBot",
+              "[OpenAI](https://developers.openai.com/api/docs/bots)",
+              "Collects pages for training models",
+              "Your content is not used for training. Search is not affected"
+            ],
+            [
+              "ChatGPT-User",
+              "[OpenAI](https://developers.openai.com/api/docs/bots)",
+              "Opens a page when a ChatGPT user asks it to",
+              "OpenAI says robots.txt may not apply, and this crawler does not decide what appears in search"
+            ],
+            [
+              "Claude-SearchBot",
+              "[Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)",
+              "Indexes pages for Claude's search results",
+              "Your site may be less visible, and shown less accurately, in Claude's search results"
+            ],
+            [
+              "Claude-User",
+              "[Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)",
+              "Opens pages when a Claude user asks a question",
+              "Claude cannot read your page for that user"
+            ],
+            [
+              "ClaudeBot",
+              "[Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)",
+              "Collects pages for training",
+              "Your future content is left out of training"
+            ],
+            [
+              "Google-Extended",
+              "[Google](https://developers.google.com/crawling/docs/google-extended)",
+              "A control for use in Gemini training and grounding",
+              "Google says it does not affect inclusion or ranking in Google Search"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A simple robots.txt that lets the search crawlers in has one pair of lines for each crawler:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "User-agent: OAI-SearchBot, then Allow: /",
+            "User-agent: Claude-SearchBot, then Allow: /",
+            "User-agent: Googlebot, then Allow: /"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Check your hosting too",
+          "text": "OpenAI says your host or CDN must also accept traffic from its published search crawler IP addresses. Some firewall and anti-bot settings block AI crawlers by default. Ask whoever runs your website to check this."
+        },
+        {
+          "type": "p",
+          "text": "Google has one more switch. Google Search Console has a control for whether your content is used to ground AI Overviews and AI Mode, and [Google](https://developers.google.com/crawling/docs/google-extended) says this control, not Google-Extended, is the one that manages them. Leave it on if you want to appear there."
+        }
+      ]
+    },
+    {
+      "id": "google-business-profile",
+      "title": "Does a Google Business Profile help with AI answers?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes, for local questions such as \"phone repair near me\" or \"bakery open now\". A Google Business Profile is the business listing that Google runs for Maps and local results. According to [Google Vietnam](https://business.google.com/vn/business-profile/), as of December 2026, creating one is completely free."
+        },
+        {
+          "type": "p",
+          "text": "As of December 2026, [Google](https://support.google.com/business/answer/7091) says local results depend on relevance, distance and how well-known a business is, and that \"there's no way to request or pay for a better local ranking\". Google names these things a business can do:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Verify the business, so Google knows you are allowed to manage it.",
+            "Keep your address, hours, special holiday hours and category correct.",
+            "Reply to customer reviews.",
+            "Add photos, and add products if your shop is in a region where products are available."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hours matter more than shops expect. Before Tết, set special hours. An AI answer that says you are open on a day you are closed costs you that customer's trust."
+        }
+      ]
+    },
+    {
+      "id": "what-nobody-can-promise",
+      "title": "What can nobody promise about AI answers?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nobody can promise you a place in an AI answer: not an agency, not a marketplace, and not eno.vn. As of December 2026, [OpenAI](https://help.openai.com/en/articles/9237897-chatgpt-search) says ChatGPT search placement is not guaranteed and its results can be incomplete, outdated or wrong. [Google](https://developers.google.com/search/docs/appearance/ai-features) says meeting its requirements does not guarantee crawling, indexing or showing."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Signs of a bad AEO offer",
+          "text": "Be careful with offers to rank you \"number one in ChatGPT\", to write hundreds of AI-targeted pages, or to buy mentions. Google says mass-produced pages made for AI answers break its scaled content abuse policy, and it advises against seeking inauthentic mentions."
+        },
+        {
+          "type": "p",
+          "text": "AI answers also change from one person to the next. ChatGPT may use the customer's location and saved memories, so two customers asking the same question can see different shops."
+        }
+      ]
+    },
+    {
+      "id": "test-it-yourself",
+      "title": "How can I test whether AI tools find my shop?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ask five questions that a real customer would ask, in ChatGPT, Claude and Google, once a month. Write down whether your shop appears and whether the facts shown are correct."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Write five customer questions",
+              "text": "Use the words your customers use. For example: \"Where can I buy a used iPhone 15 in Tan Binh?\", \"Which shop in District 3 repairs MacBook screens on Sundays?\", the exact product name and model, your shop's name, and a question about price."
+            },
+            {
+              "title": "Ask in Vietnamese and in English",
+              "text": "Many customers ask in Vietnamese. Expat customers ask in English. The answers can differ."
+            },
+            {
+              "title": "Use a fresh chat",
+              "text": "Turn web search on in ChatGPT and Claude. Use a new chat so earlier messages do not steer the answer."
+            },
+            {
+              "title": "Check the facts, not only the mention",
+              "text": "Look at the sources the tool cites. A wrong price or old opening hours usually means one of your pages, or your Google Business Profile, is out of date."
+            },
+            {
+              "title": "Fix one thing, then test again next month",
+              "text": "Change one thing at a time, such as a page, the markup or the profile. Wait about a day after a robots.txt change before testing ChatGPT again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-website",
+      "title": "I have no website. How can AI tools find my products?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Without a website, you are found through other platforms' pages: your Google Business Profile, the marketplaces you sell on, or a catalogue that AI assistants can search. Each fits a different shop."
+        },
+        {
+          "type": "table",
+          "caption": "Ways to be found by AI tools, as of December 2026",
+          "headers": [
+            "Option",
+            "Cost",
+            "Best for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "Your own website with product structured data",
+              "Hosting and builder fees vary by provider",
+              "Shops that want full control of their product facts",
+              "You do the setup and keep it updated"
+            ],
+            [
+              "A shop builder whose catalogue reaches ChatGPT (for example Shopify)",
+              "Set by the builder",
+              "Shops ready to move their catalogue to that builder",
+              "[OpenAI](https://help.openai.com/en/articles/11128490-improved-shopping-results-from-chatgpt-search) says Shopify product data is connected through Shopify Catalog. Other merchants have to request direct product feed access"
+            ],
+            [
+              "Big marketplaces (for example Shopee, Lazada, TikTok Shop)",
+              "Fees set by each marketplace, so check its seller centre",
+              "Shops that already sell there",
+              "The product page belongs to the marketplace, not to you"
+            ],
+            [
+              "Google Business Profile",
+              "No fee, according to [Google Vietnam](https://business.google.com/vn/business-profile/)",
+              "Every shop with a physical address",
+              "It is not a full product catalogue"
+            ],
+            [
+              "[eno for business](/ucp) (eno.vn's own service)",
+              "eno's team lists your products without charge",
+              "Shops with only a Facebook page or an online shop link",
+              "Your listings are on eno.vn for everyone, and customers who use eno in ChatGPT or Claude can also find them there. Payment and courier booking inside the chat are not available yet"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "With [eno for business](/ucp), you send the link to your website, Facebook page or online shop. eno's team then lists your products on eno.vn, and you check them and can change anything before they go live. A customer who uses eno in ChatGPT or Claude can search the listings in plain words, see prices in đồng and message you. Listings are shown in 23 languages, and chat is translated both ways. You and the buyer arrange payment and delivery yourselves."
+        },
+        {
+          "type": "p",
+          "text": "If you already have a website with checkout, fix its product pages first. If you sell on Shopify, its catalogue connection may reach ChatGPT shoppers without extra work. For how AI assistants can buy on a customer's behalf, see [agentic commerce for small shops](/huong-dan/agentic-commerce-la-gi)."
+        }
+      ]
+    },
+    {
+      "id": "tasks-time-cost",
+      "title": "What should I do first? Tasks by time and cost",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Start with the tasks that cost nothing and fix the most common gaps: robots.txt, the Google Business Profile and clear prices. The effort column is eno.vn's rough estimate. The cost column comes from the providers' pages where one says so."
+        },
+        {
+          "type": "table",
+          "caption": "AEO tasks for a small shop, as of December 2026",
+          "headers": [
+            "Task",
+            "Effort (rough estimate)",
+            "Cost",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Check that robots.txt allows OAI-SearchBot, Claude-SearchBot and Googlebot",
+              "Short, one session",
+              "No fee",
+              "Without it, ChatGPT search cannot show your site ([OpenAI](https://developers.openai.com/api/docs/bots))"
+            ],
+            [
+              "Claim and verify your Google Business Profile, with hours and photos",
+              "Short, plus waiting for verification",
+              "No fee ([Google Vietnam](https://business.google.com/vn/business-profile/))",
+              "Local results and AI answers use these facts"
+            ],
+            [
+              "Exact name, model, price and stock on each product page",
+              "Depends on how many products you have",
+              "Your own time",
+              "These are the facts AI answers quote"
+            ],
+            [
+              "Add Product structured data",
+              "Short with a plugin, longer by hand",
+              "Plugin or developer fees vary",
+              "It helps Google understand price and availability ([Google](https://developers.google.com/search/docs/appearance/structured-data/product))"
+            ],
+            [
+              "Your own product photos",
+              "Ongoing",
+              "Your own time",
+              "Google prefers clear product images"
+            ],
+            [
+              "Five-question test in three tools",
+              "Short, once a month",
+              "No fee",
+              "It shows what customers actually see"
+            ],
+            [
+              "List products through [eno for business](/ucp)",
+              "Send a link, then review the listings",
+              "Listed without charge",
+              "It reaches customers who use eno in ChatGPT or Claude"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Paid ads in Google or AI tools. AEO here means unpaid answers. Ads are bought and run separately.",
+            "How AI assistants pay or check out on a customer's behalf: see [agentic commerce for small shops](/huong-dan/agentic-commerce-la-gi).",
+            "Writing the structured data code by hand: ask your web developer or your shop builder's support team, and test the markup with Google's own tools.",
+            "Tax and business registration rules for selling online in Vietnam: ask an accountant or your local tax office."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does AEO mean?",
+      "a": "AEO stands for answer engine optimisation. AEO means making a shop's or publisher's pages easy for AI answer tools, such as ChatGPT search, Claude and Google's AI Overviews, to read and quote as a direct answer. For a small shop, AEO mostly means exact product names, current prices and stock, Product structured data, robots.txt rules that let AI search crawlers in, and a complete Google Business Profile."
+    },
+    {
+      "q": "What is the difference between AEO, GEO and SEO?",
+      "a": "SEO aims to rank pages in a search engine's list of links. AEO aims to get a page quoted as the answer itself. GEO, generative engine optimisation, is a near-identical label for the same goal in AI tools that write answers. As of December 2026, Google says optimising for its AI answers is the same as optimising for Search, so the work behind AEO, GEO and SEO overlaps almost completely."
+    },
+    {
+      "q": "Do I need an llms.txt file for AEO?",
+      "a": "No, not for Google. As of December 2026, Google's guidance on AI features in Search says site owners do not need llms.txt files, content split into chunks, or text rewritten for AI to appear in AI Overviews or AI Mode. A small shop gains more from clear product pages, Product structured data and a robots.txt file that allows the search crawlers of Google, OpenAI and Anthropic."
+    },
+    {
+      "q": "Can an agency guarantee my shop appears in ChatGPT answers?",
+      "a": "No. As of December 2026, OpenAI states that placement in ChatGPT search is not guaranteed, and Google says that meeting its requirements does not guarantee being crawled, indexed or shown. An agency that promises a fixed spot in ChatGPT, Claude or Google's AI Overviews is promising something no provider offers. Google also warns against mass-produced pages made to target AI answers."
+    },
+    {
+      "q": "Should I block GPTBot and ClaudeBot in robots.txt?",
+      "a": "Blocking GPTBot and ClaudeBot is a shop owner's choice. GPTBot and ClaudeBot collect pages for AI model training, and OpenAI and Anthropic say that blocking them keeps content out of training. The search crawlers are separate. To stay visible in ChatGPT search and Claude's search results, allow OAI-SearchBot and Claude-SearchBot. OpenAI says robots.txt changes take about 24 hours to apply."
+    },
+    {
+      "q": "I sell phone accessories in Tan Binh and only have a Facebook page. How can customers who use ChatGPT find my products?",
+      "a": "A Tan Binh shop with only a Facebook page has three main options. It can claim a Google Business Profile, list on a marketplace it already uses, or send its Facebook page link to eno for business, where eno's team lists the products on eno.vn for the shop to check. Customers then find those listings when they use eno in ChatGPT or Claude. Payment and delivery are arranged between buyer and seller."
+    },
+    {
+      "q": "I run a small bakery in Da Nang. Why does Google's AI Overview not mention my shop?",
+      "a": "A Da Nang bakery missing from Google's AI Overview usually lacks clear facts that Google can find. AI Overviews use pages from Google's Search index, so the bakery needs indexed pages and a verified Google Business Profile with correct hours, photos and category. As of December 2026, Google ranks local results by relevance, distance and how well-known a business is, and nobody can pay for a better local ranking."
+    }
+  ],
+  "sources": [
+    {
+      "title": "AI features and your website",
+      "publisher": "Google Search Central",
+      "url": "https://developers.google.com/search/docs/appearance/ai-features"
+    },
+    {
+      "title": "Overview of OpenAI Crawlers",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/bots"
+    },
+    {
+      "title": "ChatGPT search",
+      "publisher": "OpenAI Help Center",
+      "url": "https://help.openai.com/en/articles/9237897-chatgpt-search"
+    },
+    {
+      "title": "Improved shopping results from ChatGPT search",
+      "publisher": "OpenAI Help Center",
+      "url": "https://help.openai.com/en/articles/11128490-improved-shopping-results-from-chatgpt-search"
+    },
+    {
+      "title": "Does Anthropic crawl data from the web, and how can site owners block the crawler?",
+      "publisher": "Anthropic (Claude Help Center)",
+      "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "title": "Enable and use web search",
+      "publisher": "Anthropic (Claude Help Center)",
+      "url": "https://support.claude.com/en/articles/10684626-enable-and-use-web-search"
+    },
+    {
+      "title": "Merchant listing (Product, Offer) structured data",
+      "publisher": "Google Search Central",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing"
+    },
+    {
+      "title": "Intro to Product structured data on Google",
+      "publisher": "Google Search Central",
+      "url": "https://developers.google.com/search/docs/appearance/structured-data/product"
+    },
+    {
+      "title": "Overview of the Google-Extended token",
+      "publisher": "Google for Developers",
+      "url": "https://developers.google.com/crawling/docs/google-extended"
+    },
+    {
+      "title": "Tips to improve your local ranking on Google",
+      "publisher": "Google Business Profile Help",
+      "url": "https://support.google.com/business/answer/7091"
+    },
+    {
+      "title": "Xuất hiện trên Google - Trang doanh nghiệp trên Google",
+      "publisher": "Google Vietnam",
+      "url": "https://business.google.com/vn/business-profile/"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-16",
+  "images": {
+    "hero": {
+      "id": "f1488bea2f57ce6754084b26522cc88e74ffa2299246c7b15ad4831762383964",
+      "w": 1672,
+      "h": 941,
+      "alt": "An illustrated shop connects product, price and stock symbols to an answer bubble and search shapes.",
+      "caption": "Making shop information readable for AI discovery."
+    },
+    "figures": [
+      {
+        "id": "7e5b2ca7769cbe8b0cf2fac4db43f4747a21b3fe8d25145113b655229b5b6a5f",
+        "w": 1448,
+        "h": 1086,
+        "after": "product-page-steps",
+        "alt": "A package connects to symbols for product identity, price, stock and structured data beside a search bubble.",
+        "caption": "Clear product details and structured data help AI tools read product pages."
+      }
+    ]
+  }
+}

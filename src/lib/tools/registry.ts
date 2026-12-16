@@ -33,5 +33,6 @@ export const TOOLS: readonly ToolEntry[] = [
   { slug: 'gross-to-net-salary-calculator', published: '2026-12-13', reviewed: '2026-12-13', reviewedDigest: '6235b301e18680fb' },
   { slug: 'vehicle-registration-fee-calculator', published: '2026-12-14', reviewed: '2026-12-13', reviewedDigest: 'b4df85df23b3dfdb' },
   { slug: 'apartment-move-in-checklist', published: '2026-12-15', reviewed: '2026-12-15', reviewedDigest: '97eca2ac807eea82' },
+  { slug: 'used-motorbike-buying-checklist', published: '2026-12-17', reviewed: '2026-12-16', reviewedDigest: '7821ab6ac59068b8' },
   // </generated-tools>
 ]

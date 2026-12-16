@@ -1,0 +1,366 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "Cà vẹt is the everyday name for the vehicle registration certificate, often called the blue card. It shows the owner's name, the plate, and the frame and engine numbers, and you need the original to transfer ownership.",
+        "vi": "Cà vẹt là cách gọi quen thuộc của giấy chứng nhận đăng ký xe, hay còn gọi là thẻ xanh. Giấy ghi tên chủ xe, biển số, số khung và số máy, và cần bản gốc để làm thủ tục sang tên."
+      },
+      "q": {
+        "en": "What is a cà vẹt?",
+        "vi": "Cà vẹt xe là gì?"
+      }
+    },
+    {
+      "a": {
+        "en": "It is risky. If the seller is not the registered owner, you may not be able to transfer the bike into your name, you can be fined for riding it, and you cannot prove it is yours if the real owner or the police ask.",
+        "vi": "Rất rủi ro. Nếu người bán không phải chủ xe đứng tên, bạn có thể không sang tên được, có thể bị phạt khi đi xe, và khó chứng minh xe là của mình khi chủ cũ hoặc công an hỏi đến."
+      },
+      "q": {
+        "en": "Is it safe to buy a motorbike that is not in the seller's name?",
+        "vi": "Có nên mua xe máy không chính chủ không?"
+      }
+    },
+    {
+      "a": {
+        "en": "Sign a notarised or certified sale contract, then the seller has the old registration and plate withdrawn, and the buyer registers the bike in their own name with the traffic police. Some steps can be done online. Check the current deadlines and papers with the police.",
+        "vi": "Hai bên ký hợp đồng mua bán có công chứng hoặc chứng thực, sau đó người bán làm thủ tục thu hồi đăng ký và biển số, người mua đăng ký sang tên tại cơ quan cảnh sát giao thông. Một số bước có thể làm trực tuyến. Hãy hỏi công an về thời hạn và giấy tờ hiện hành."
+      },
+      "q": {
+        "en": "How do I transfer ownership of a used motorbike in Vietnam?",
+        "vi": "Thủ tục sang tên xe máy cũ ở Việt Nam thế nào?"
+      }
+    },
+    {
+      "a": {
+        "en": "Look for dried mud, rust and water lines under the seat, around the engine and in the wiring, and test every electrical part. Faulty lights, a weak starter or a damp smell are common signs.",
+        "vi": "Tìm bùn khô, gỉ sét và vệt nước dưới yên, quanh máy và ở dây điện, rồi thử tất cả bộ phận điện. Đèn chập chờn, đề yếu hoặc mùi ẩm mốc là dấu hiệu thường gặp."
+      },
+      "q": {
+        "en": "How can I tell if a motorbike has been flooded?",
+        "vi": "Làm sao biết xe máy từng bị ngập nước?"
+      }
+    }
+  ],
+  "kind": "checklist",
+  "slug": "used-motorbike-buying-checklist",
+  "intro": {
+    "en": "Before you pay for a used motorbike, check that the blue card is genuine and in the seller's name, that the frame and engine numbers match it, and that the bike rides well with no crash or flood damage. Then complete the transfer of ownership. Go through the checks in order, because a problem with the papers ends the deal before the test ride matters.",
+    "vi": "Trước khi trả tiền mua xe máy cũ, hãy kiểm tra cà vẹt là bản gốc và đứng tên người bán, số khung số máy khớp với giấy tờ, xe chạy tốt và không có dấu hiệu tai nạn hay ngập nước, rồi làm thủ tục sang tên. Nên đi theo thứ tự, vì giấy tờ có vấn đề thì không cần chạy thử nữa."
+  },
+  "title": {
+    "en": "Buying a used motorbike in Vietnam: checklist",
+    "vi": "Mua xe máy cũ ở Việt Nam: danh sách kiểm tra"
+  },
+  "related": [
+    "/c/vehicles",
+    "/vietnamese-price-converter",
+    "/selling-up-before-you-leave-vietnam",
+    "/tools"
+  ],
+  "version": 1,
+  "sections": [
+    {
+      "items": [
+        {
+          "why": {
+            "en": "A copy can hide that the card is lost, pawned or held by a lender.",
+            "vi": "Bản photo có thể che giấu việc cà vẹt đã mất, bị cầm cố hoặc đang bị giữ."
+          },
+          "text": {
+            "en": "Ask to see the original blue card (cà vẹt), not a photocopy",
+            "vi": "Yêu cầu xem cà vẹt bản gốc, không phải bản photo"
+          }
+        },
+        {
+          "why": {
+            "en": "If the seller is not the registered owner, the transfer of ownership becomes hard or impossible.",
+            "vi": "Người bán không phải chủ xe thì việc sang tên sẽ rất khó hoặc không làm được."
+          },
+          "text": {
+            "en": "Check the name on the card matches the seller's ID card",
+            "vi": "Đối chiếu tên trên cà vẹt với căn cước của người bán"
+          }
+        },
+        {
+          "why": {
+            "en": "A plate that differs from the card is a sign of a swapped plate or a stolen bike.",
+            "vi": "Biển số khác cà vẹt là dấu hiệu bị tráo biển hoặc xe gian."
+          },
+          "text": {
+            "en": "Check the plate on the bike matches the card",
+            "vi": "Kiểm tra biển số trên xe khớp với cà vẹt"
+          }
+        },
+        {
+          "why": {
+            "en": "The lender may still hold the original card, and the bike cannot be transferred until it is paid off.",
+            "vi": "Công ty tài chính có thể đang giữ cà vẹt gốc, và xe chưa thể sang tên khi chưa tất toán."
+          },
+          "text": {
+            "en": "Ask whether the bike is still being paid off on instalments",
+            "vi": "Hỏi xem xe có đang mua trả góp chưa trả hết không"
+          }
+        },
+        {
+          "why": {
+            "en": "Unpaid fines stay with the bike and can block the transfer.",
+            "vi": "Lỗi phạt chưa nộp vẫn gắn với xe và có thể làm vướng thủ tục sang tên."
+          },
+          "text": {
+            "en": "Check the plate for unpaid traffic fines",
+            "vi": "Tra cứu biển số xem xe có bị phạt nguội không"
+          }
+        }
+      ],
+      "title": {
+        "en": "The papers and the owner",
+        "vi": "Giấy tờ và chủ xe"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "A frame number that does not match means the papers belong to another bike.",
+            "vi": "Số khung không khớp nghĩa là giấy tờ là của một chiếc xe khác."
+          },
+          "text": {
+            "en": "Find the frame number and check it matches the papers",
+            "vi": "Tìm số khung và đối chiếu với giấy tờ"
+          }
+        },
+        {
+          "why": {
+            "en": "A swapped engine without matching papers can stop the bike being registered.",
+            "vi": "Máy đã thay mà giấy tờ không khớp thì xe có thể không đăng ký được."
+          },
+          "text": {
+            "en": "Find the engine number and check it matches the papers",
+            "vi": "Tìm số máy và đối chiếu với giấy tờ"
+          }
+        },
+        {
+          "why": {
+            "en": "Altered numbers are the clearest sign of a stolen bike, and the police can seize it.",
+            "vi": "Số bị đục sửa là dấu hiệu rõ nhất của xe gian, và công an có thể thu giữ xe."
+          },
+          "text": {
+            "en": "Look for filing, welding or re-stamping around both numbers",
+            "vi": "Xem quanh số khung, số máy có vết đục, mài hay hàn lại không"
+          }
+        },
+        {
+          "why": {
+            "en": "A repaint or a different model from the card needs explaining before you pay.",
+            "vi": "Xe sơn lại màu khác hoặc khác đời so với cà vẹt cần được giải thích rõ trước khi trả tiền."
+          },
+          "text": {
+            "en": "Check the make, model and colour match the card",
+            "vi": "Kiểm tra hãng, đời xe và màu sơn khớp với cà vẹt"
+          }
+        }
+      ],
+      "title": {
+        "en": "Frame and engine numbers",
+        "vi": "Số khung và số máy"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "A bent frame or fork from a crash makes the bike unsafe and is costly to fix.",
+            "vi": "Khung hay phuộc bị cong sau tai nạn khiến xe mất an toàn và sửa rất tốn kém."
+          },
+          "text": {
+            "en": "Look at the frame and front forks for bends, welds or fresh paint",
+            "vi": "Xem khung và phuộc trước có cong, vết hàn hay sơn mới không"
+          }
+        },
+        {
+          "why": {
+            "en": "Replaced or cracked panels often show where the bike was hit.",
+            "vi": "Dàn áo bị thay hoặc nứt thường cho thấy chỗ xe từng bị va chạm."
+          },
+          "text": {
+            "en": "Check the panels for cracks, missing clips or mismatched plastic",
+            "vi": "Xem dàn áo có nứt, gãy ngàm hay nhựa khác màu không"
+          }
+        },
+        {
+          "why": {
+            "en": "A flooded bike often shows dried mud and rust in places rain does not reach.",
+            "vi": "Xe từng ngập nước thường còn bùn khô và gỉ ở những chỗ mưa không tới."
+          },
+          "text": {
+            "en": "Look under the seat and around the engine for rust, mud or a water line",
+            "vi": "Xem dưới yên và quanh máy có gỉ sét, bùn đất hay vệt nước không"
+          }
+        },
+        {
+          "why": {
+            "en": "Flood water damages wiring, and faults often appear in the electrics first.",
+            "vi": "Nước ngập làm hỏng dây điện, và lỗi thường lộ ra ở hệ thống điện trước tiên."
+          },
+          "text": {
+            "en": "Test every light, the horn, indicators and the electric starter",
+            "vi": "Thử tất cả đèn, còi, xi nhan và đề điện"
+          }
+        }
+      ],
+      "title": {
+        "en": "Signs of crash or flood damage",
+        "vi": "Dấu hiệu tai nạn hoặc ngập nước"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "A warm engine can hide starting problems.",
+            "vi": "Máy đã nổ sẵn cho nóng có thể che giấu bệnh khó nổ."
+          },
+          "text": {
+            "en": "Ask for the engine to be cold when you arrive, then start it",
+            "vi": "Đề nghị để máy nguội khi bạn đến rồi mới nổ máy"
+          }
+        },
+        {
+          "why": {
+            "en": "Knocks and rattles point to worn engine parts that are costly to fix.",
+            "vi": "Tiếng gõ, tiếng lạch cạch cho thấy chi tiết máy đã mòn, sửa tốn kém."
+          },
+          "text": {
+            "en": "Listen at idle for knocking, rattling or an uneven beat",
+            "vi": "Nghe tiếng máy khi nổ không tải xem có gõ, lạch cạch hay không đều"
+          }
+        },
+        {
+          "why": {
+            "en": "Blue smoke means the engine burns oil and may need a rebuild.",
+            "vi": "Khói xanh là máy ăn dầu nhớt, có thể phải làm lại máy."
+          },
+          "text": {
+            "en": "Watch the exhaust for blue or thick white smoke",
+            "vi": "Xem ống xả có khói xanh hay khói trắng đặc không"
+          }
+        },
+        {
+          "why": {
+            "en": "Weak or grabbing brakes are a safety risk from the first ride.",
+            "vi": "Phanh yếu hoặc bị giật là nguy hiểm ngay từ lần chạy đầu."
+          },
+          "text": {
+            "en": "Test both brakes at low speed",
+            "vi": "Thử cả hai phanh ở tốc độ thấp"
+          }
+        },
+        {
+          "why": {
+            "en": "Slipping or jerking means a worn clutch or drive belt.",
+            "vi": "Xe bị trượt hay giật là côn hoặc dây curoa đã mòn."
+          },
+          "text": {
+            "en": "Check it pulls smoothly through the gears or the automatic drive",
+            "vi": "Kiểm tra xe lên số mượt, hoặc xe ga tăng tốc đều"
+          }
+        },
+        {
+          "why": {
+            "en": "A wobble can mean bent wheels, worn bearings or crash damage.",
+            "vi": "Xe lắc có thể do vành cong, bạc đạn mòn hoặc từng bị tai nạn."
+          },
+          "text": {
+            "en": "Ride straight at a steady speed and feel for wobble",
+            "vi": "Chạy thẳng đều ga và cảm nhận xe có lắc, rung tay lái không"
+          }
+        },
+        {
+          "why": {
+            "en": "A low reading on a worn bike suggests the odometer was wound back.",
+            "vi": "Số km thấp mà xe đã mòn nhiều cho thấy đồng hồ có thể đã bị tua lại."
+          },
+          "link": "/c/vehicles",
+          "text": {
+            "en": "Check the tyres, chain and odometer against the bike's wear",
+            "vi": "Xem lốp, sên và đồng hồ công tơ mét so với độ mòn của xe"
+          }
+        }
+      ],
+      "title": {
+        "en": "The test ride",
+        "vi": "Chạy thử"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "The transfer of ownership needs this contract, and it protects you if a dispute comes up.",
+            "vi": "Thủ tục sang tên cần hợp đồng này, và nó bảo vệ bạn nếu có tranh chấp."
+          },
+          "text": {
+            "en": "Sign a written sale contract and have it notarised or certified",
+            "vi": "Lập hợp đồng mua bán bằng văn bản và công chứng hoặc chứng thực"
+          }
+        },
+        {
+          "why": {
+            "en": "Without the original card you cannot register the bike in your name.",
+            "vi": "Không có cà vẹt gốc thì bạn không thể đăng ký xe đứng tên mình."
+          },
+          "text": {
+            "en": "Pay only when you receive the original card and all the keys",
+            "vi": "Chỉ trả tiền khi nhận đủ cà vẹt gốc và tất cả chìa khóa"
+          }
+        },
+        {
+          "why": {
+            "en": "Under current rules the seller starts the transfer, and the buyer cannot register until it is done.",
+            "vi": "Theo quy định hiện hành, người bán làm thủ tục thu hồi trước, người mua mới đăng ký sang tên được."
+          },
+          "text": {
+            "en": "Make sure the seller has the old registration withdrawn",
+            "vi": "Đảm bảo người bán làm thủ tục thu hồi đăng ký, biển số cũ"
+          }
+        },
+        {
+          "why": {
+            "en": "Riding a bike still in someone else's name can bring a fine and leaves you unable to prove it is yours.",
+            "vi": "Đi xe không chính chủ có thể bị phạt và bạn khó chứng minh xe là của mình."
+          },
+          "text": {
+            "en": "Register the bike in your own name with the traffic police",
+            "vi": "Đăng ký sang tên xe tại cơ quan cảnh sát giao thông"
+          }
+        },
+        {
+          "why": {
+            "en": "These papers settle any later question about who owned the bike and when.",
+            "vi": "Các giấy tờ này giải quyết mọi thắc mắc sau này về ai là chủ xe và từ khi nào."
+          },
+          "text": {
+            "en": "Keep copies of the contract, the seller's ID and the new card",
+            "vi": "Giữ bản sao hợp đồng, căn cước người bán và cà vẹt mới"
+          }
+        }
+      ],
+      "title": {
+        "en": "Paying and transferring ownership",
+        "vi": "Thanh toán và sang tên"
+      }
+    }
+  ],
+  "howItWorks": {
+    "en": "Take the list with you to the viewing and tick each check as you do it. Start with the papers and the numbers on the bike: if they do not match, stop there.\n\nThe checks follow what careful buyers and mechanics in Vietnam look at, and the official steps follow the vehicle registration rules of the traffic police. Bring a friend who knows bikes if you can, and view the bike in daylight.",
+    "vi": "Mang danh sách theo khi đi xem xe và đánh dấu từng mục khi kiểm tra xong. Bắt đầu với giấy tờ và số khung số máy: nếu không khớp thì dừng lại ở đó.\n\nCác mục dựa trên những gì người mua cẩn thận và thợ sửa xe ở Việt Nam thường xem, còn các bước chính thức theo quy định đăng ký xe của cảnh sát giao thông. Nếu được, hãy rủ một người rành xe đi cùng và xem xe vào ban ngày."
+  },
+  "description": {
+    "en": "What to check before buying a used motorbike in Vietnam: the blue card, frame and engine numbers, crash or flood damage, a test ride and the transfer of ownership.",
+    "vi": "Những điều cần kiểm tra trước khi mua xe máy cũ: cà vẹt, số khung số máy, dấu hiệu tai nạn hay ngập nước, chạy thử và sang tên đổi chủ."
+  },
+  "limitations": {
+    "en": "It does not replace a look-over by a mechanic you trust.\nRegistration rules change, so confirm the current transfer steps with the traffic police.\nIt cannot prove a bike is not stolen, only flag common warning signs.",
+    "vi": "Danh sách không thay được việc nhờ thợ quen kiểm tra xe.\nQuy định đăng ký xe có thể thay đổi, hãy hỏi cảnh sát giao thông về thủ tục sang tên hiện hành.\nDanh sách không chứng minh được xe không phải xe gian, chỉ nêu các dấu hiệu đáng ngờ thường gặp."
+  }
+}
