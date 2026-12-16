@@ -64,10 +64,11 @@ describe('language folders in the proxy', () => {
     // Step 2 of the phone-guides plan (2026-12-15) shipped dark; the carry of 2026-12-16 committed complete translations only, and some languages were refused.
     const has = (lang: string, slug: string) => existsSync(`src/content/i18n/${lang}/phone-guides/${slug}.json`)
     let live = 0
+    // The folder's segment is the rewrite's `[lang]` and the Content-Language as the proxy sends it (zh-hans: a tag is read without case).
     for (const [f, lang] of [['ko', 'ko'], ['ru', 'ru'], ['zh-hans', 'zh-Hans'], ['ar', 'ar']]) {
       for (const [slug, headers] of [['vat-refund-phone-vietnam', { cookie: 'lang=en' }], ['best-place-to-buy-iphone-vietnam', { 'accept-language': 'vi' }]] as const) {
         const r = await run(`/${f}/${slug}?x=1`, headers)
-        if (has(lang, slug)) { live++; expect(r, `${f} ${slug}`).toMatchObject({ status: 200, rewrite: `/${f}/${slug}?x=1`, contentLanguage: lang, location: null }) }
+        if (has(lang, slug)) { live++; expect(r, `${f} ${slug}`).toMatchObject({ status: 200, rewrite: `/${f}/${slug}?x=1`, contentLanguage: f, location: null }) }
         else expect(r, `${f} ${slug}`).toMatchObject({ status: 307, rewrite: null, location: `https://eno.vn/${slug}?x=1`, cacheControl: 'private, no-store' })
       }
       // Never Vietnamese as a folder: the same 404 as any path without a folder copy.

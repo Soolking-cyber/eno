@@ -431,7 +431,8 @@ describe('the phone guides\' folder family', () => {
   })
 
   it('a complete translation (FOLDER_MISSING without the path) renders the copy in that folder only', () => {
-    const done: ViPilot = { ...MARKET, folderMissing: { ...MARKET.folderMissing, ko: (MARKET.folderMissing?.ko ?? []).filter((p) => p !== '/vat-refund-phone-vietnam') } }
+    // Injected, whatever is committed: Korean complete, Japanese missing.
+    const done: ViPilot = { ...MARKET, folderMissing: { ...MARKET.folderMissing, ko: (MARKET.folderMissing?.ko ?? []).filter((p) => p !== '/vat-refund-phone-vietnam'), ja: [...(MARKET.folderMissing?.ja ?? []), '/vat-refund-phone-vietnam'] } }
     expect(pinnedRoute('/ko/vat-refund-phone-vietnam', done)).toEqual({ variant: 'ko', internalPath: '/vat-refund-phone-vietnam' })
     expect(pinnedRoute('/ja/vat-refund-phone-vietnam', done)).toEqual({ redirect: '/vat-refund-phone-vietnam', temporary: true })
     expect(localizedHref('/vat-refund-phone-vietnam#who-qualifies', 'ko', done)).toBe('/ko/vat-refund-phone-vietnam#who-qualifies')
