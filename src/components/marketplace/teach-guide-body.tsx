@@ -7,6 +7,7 @@ import { formatArticleDate } from '@/lib/dates'
 import Image from 'next/image'
 import { AI_ILLUSTRATION, guideImageSrc, questionAnchors } from '@/lib/guides/guide-images'
 import { followMerged } from '@/lib/guides/merged'
+import { viPairHref } from '@/lib/guides/vi-pair-links'
 
 /**
  * THE RENDERER FOR A TEACH GUIDE'S DATA (src/lib/teach-guides/schema.ts) — server-only, no state.
@@ -81,8 +82,12 @@ function renderTokens(tokens: InlineToken[], isLiveHref: (href: string) => boole
         : <span key={i} className="font-semibold text-foreground">{inner}</span>
     }
     if (!t.external) {
+      // On a Vietnamese guide, an English page with a Vietnamese pair is linked at the pair, unless the text says the link is English (vi-pair-links.ts).
+      // What the text says right after it, bold or not ("(tiếng Anh)"). A link never sits inside bold: inline.ts refuses it.
+      const own = lang === 'vi' ? viPairHref(t.href, t.label, plainText(tokens.slice(i + 1))) : t.href
       // A guide merged into an older page (src/lib/guides/merged.ts) is linked at that page: the reviewed text keeps the old address.
-      const href = followMerged(t.href)
+      // A pair that is not live gives the reader the English page back, never a lost link.
+      const href = own !== t.href && !isLiveHref(followMerged(own)) ? followMerged(t.href) : followMerged(own)
       return isLiveHref(href) ? <HereLink key={i} href={href}>{t.label}</HereLink> : t.label
     }
     if (OWN_HOST.test(t.href))

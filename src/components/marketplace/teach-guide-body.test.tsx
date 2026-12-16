@@ -96,3 +96,31 @@ describe('teach guide body', () => {
     expect(nextStep.replace(/<[^>]+>/g, ' ')).not.toMatch(/\beach\b/i)
   })
 })
+
+describe('a Vietnamese guide\'s links to English pages that have a Vietnamese pair (vi-pair-links.ts)', () => {
+  const g = teachGuideSchema.parse({
+    ...guide,
+    sections: [
+      { id: 'one', title: 'One', blocks: [{ type: 'p', text: 'Xem [thuê xe máy ở TP.HCM](/motorbike-rental-ho-chi-minh-city#gia) và [SIM và eSIM](/esim-vietnam-guide) (tiếng Anh).' }] },
+      { id: 'two', title: 'Two', blocks: [{ type: 'ul', items: ['[hướng dẫn thuê ô tô bằng tiếng Anh](/car-rental-ho-chi-minh-city)', '[thuê ô tô](/car-rental-ho-chi-minh-city), giá theo ngày', '[đồ nội thất cũ](/secondhand-furniture-ho-chi-minh-city) **(tiếng Anh)**'] }] },
+      guide.sections[2],
+    ],
+  })
+  const render = (lang: 'en' | 'vi') => html(<>{teachGuideSections(g, isLiveHref, lang).map((s) => <section key={s.id}>{s.body}</section>)}</>)
+
+  it('in Vietnamese the pair is linked, unless the text says the link is English', () => {
+    const vi = render('vi')
+    expect(vi).toContain('href="/thue-xe-may-tphcm"')
+    expect(vi).not.toContain('href="/motorbike-rental-ho-chi-minh-city')
+    expect(vi).toContain('href="/esim-vietnam-guide"') // "(tiếng Anh)" after it
+    expect(vi).toContain('href="/car-rental-ho-chi-minh-city"') // "bằng tiếng Anh" in its words
+    expect(vi).toContain('href="/thue-xe-tu-lai-tphcm"')
+    expect(vi).toContain('href="/secondhand-furniture-ho-chi-minh-city"') // "(tiếng Anh)" in bold right after it
+  })
+
+  it('an English guide is unchanged', () => {
+    const en = render('en')
+    expect(en).toContain('href="/motorbike-rental-ho-chi-minh-city#gia"')
+    expect(en).not.toContain('tphcm"')
+  })
+})
