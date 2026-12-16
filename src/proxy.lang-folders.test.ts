@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { VI_PILOT_MARKETPLACE, type ViPilot } from '@/lib/lang-pinned'
 
@@ -59,14 +60,25 @@ describe('language folders in the proxy', () => {
     expect(await run('/c/rentals', { cookie: 'lang=ko' })).toMatchObject({ rewrite: '/en/c/rentals', status: 200, location: null })
   })
 
-  it('as shipped: an English phone guide\'s folder copy, untranslated, goes to the English page for now (307, never kept); a Vietnamese pair has none', async () => {
-    // Step 2 of the phone-guides plan (2026-12-15) ships dark: FOLDER_MISSING lists all eight in every folder.
-    for (const f of ['ko', 'ru', 'zh-hans', 'ar']) {
-      expect(await run(`/${f}/vat-refund-phone-vietnam?x=1`, { cookie: 'lang=en' })).toMatchObject({ status: 307, rewrite: null, location: 'https://eno.vn/vat-refund-phone-vietnam?x=1', cacheControl: 'private, no-store' })
-      expect(await run(`/${f}/best-place-to-buy-iphone-vietnam`, { 'accept-language': 'vi' })).toMatchObject({ status: 307, location: 'https://eno.vn/best-place-to-buy-iphone-vietnam' })
+  it('as shipped: an English phone guide\'s folder copy renders in its folder where its translation is committed, else goes to the English page (307, never kept); a Vietnamese pair has none', async () => {
+    // Step 2 of the phone-guides plan (2026-12-15) shipped dark; the carry of 2026-12-16 committed complete translations only, and some languages were refused.
+    const has = (lang: string, slug: string) => existsSync(`src/content/i18n/${lang}/phone-guides/${slug}.json`)
+    let live = 0
+    for (const [f, lang] of [['ko', 'ko'], ['ru', 'ru'], ['zh-hans', 'zh-Hans'], ['ar', 'ar']]) {
+      for (const [slug, headers] of [['vat-refund-phone-vietnam', { cookie: 'lang=en' }], ['best-place-to-buy-iphone-vietnam', { 'accept-language': 'vi' }]] as const) {
+        const r = await run(`/${f}/${slug}?x=1`, headers)
+        if (has(lang, slug)) { live++; expect(r, `${f} ${slug}`).toMatchObject({ status: 200, rewrite: `/${f}/${slug}?x=1`, contentLanguage: lang, location: null }) }
+        else expect(r, `${f} ${slug}`).toMatchObject({ status: 307, rewrite: null, location: `https://eno.vn/${slug}?x=1`, cacheControl: 'private, no-store' })
+      }
       // Never Vietnamese as a folder: the same 404 as any path without a folder copy.
       expect((await run(`/${f}/hoan-thue-vat-mua-dien-thoai`, { cookie: 'lang=en' })).rewrite).toBe(`/en/${f}/hoan-thue-vat-mua-dien-thoai`)
     }
+    expect(live).toBeGreaterThan(0)
+    // A copy whose translation is missing goes to English (injected, whatever is committed).
+    const missing = VI_PILOT_MARKETPLACE.folderMissing ?? {}
+    pilot.lists = { ...VI_PILOT_MARKETPLACE, folderMissing: { ...missing, ko: [...(missing.ko ?? []), '/vat-refund-phone-vietnam'] } }
+    expect(await run('/ko/vat-refund-phone-vietnam?x=1', { cookie: 'lang=ko' })).toMatchObject({ status: 307, rewrite: null, location: 'https://eno.vn/vat-refund-phone-vietnam?x=1', cacheControl: 'private, no-store' })
+    pilot.lists = null
     // The plain pages are as before: English for everyone.
     expect(await run('/vat-refund-phone-vietnam', { cookie: 'lang=ko' })).toMatchObject({ rewrite: '/en/vat-refund-phone-vietnam', status: 200 })
   })

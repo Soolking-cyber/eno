@@ -346,7 +346,7 @@ import { NEW_APPLE_SELLER_IDS } from '@/lib/new-apple'
 import { isTeacherSurfacePath } from '@/lib/teachers/surface'
 import { RENT_TOOL_SLUGS } from '@/lib/rent-tools/registry'
 import { liveTools } from '@/lib/tools/content'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const HOST = 'https://eno.vn'
@@ -1769,29 +1769,40 @@ describe('/sitemaps/vi.xml: the Vietnamese pages of pages.xml', () => {
 
 /**
  * ⛔ THE ENGLISH PHONE GUIDES' FOLDER COPIES (step 2 of the phone-guides plan, 2026-12-15): submitted exactly while their translation is
- * complete, like a library guide's (articleFolderEntries). Shipped dark — none is translated — so with every folder live the phone guides'
- * entries are byte for byte what they are with none.
+ * complete, like a library guide's (articleFolderEntries). Shipped dark; since the carry of 2026-12-16 (step 5) the committed translations,
+ * all complete, are submitted, and with every folder live the plain entries are byte for byte what they are with none.
  */
 describe('the English phone guides\' folder copies in pages.xml', () => {
   const real = () => vi.importActual<typeof import('@/lib/lang-pinned')>('@/lib/lang-pinned')
   const phoneLines = (xml: string) => xml.split('\n').filter((l) => PHONE_GUIDE_PATHS.some((p) => l.includes(`/${p}</loc>`)))
 
-  it('as shipped, every folder live: not one phone-guide folder URL, and the phone guides\' entries exactly as with no folder', async () => {
+  it('as shipped, every folder live: a phone-guide folder URL exactly where its translation is committed, and the plain entries exactly as with no folder', async () => {
     const lp = await real()
     const off = await (await pagesGET()).text()
     h.folderLists = lp.VI_PILOT_MARKETPLACE
     const on = await (await pagesGET()).text()
     expect(lp.VI_PILOT_MARKETPLACE.folders).toEqual(lp.LIVE_FOLDERS)
     expect(on).toContain(`<loc>${HOST}/ko/guides</loc>`) // the folders are on: the library's hub has its copies
-    expect(phoneLines(on)).toEqual(phoneLines(off))
-    expect(phoneLines(on)).toHaveLength(PHONE_GUIDE_PATHS.length)
-    for (const f of lp.LIVE_FOLDERS) for (const p of PHONE_GUIDE_PATHS) expect(on, `${f} ${p}`).not.toContain(`${HOST}/${lp.folderOf(f)}/${p}<`)
+    const inFolder = (l: string) => /\/[a-z-]+\/[a-z0-9-]+<\/loc>/.test(l.replace(HOST, ''))
+    expect(phoneLines(off)).toHaveLength(PHONE_GUIDE_PATHS.length)
+    expect(phoneLines(on).filter((l) => !inFolder(l))).toEqual(phoneLines(off))
+    let live = 0
+    for (const f of lp.LIVE_FOLDERS) for (const p of PHONE_GUIDE_PATHS) {
+      const has = existsSync(`src/content/i18n/${f}/phone-guides/${p}.json`)
+      if (has) live++
+      expect(on.includes(`${HOST}/${lp.folderOf(f)}/${p}<`), `${f} ${p}`).toBe(has)
+    }
+    expect(live).toBeGreaterThan(0)
+    expect(phoneLines(on)).toHaveLength(PHONE_GUIDE_PATHS.length + live)
   })
 
   it('a complete translation submits its copy right after the English page, dated as it; an incomplete one, and a Vietnamese pair, nothing', async () => {
     const lp = await real()
+    // Injected, whatever is committed: every phone guide missing in every folder, but the Korean VAT guide.
     const missing = lp.VI_PILOT_MARKETPLACE.folderMissing ?? {}
-    h.folderLists = { ...lp.VI_PILOT_MARKETPLACE, folderMissing: { ...missing, ko: (missing.ko ?? []).filter((p) => p !== '/vat-refund-phone-vietnam') } }
+    const dark = PHONE_GUIDE_PATHS.map((p) => `/${p}`)
+    const lists = Object.fromEntries(lp.LIVE_FOLDERS.map((f) => [f, [...(missing[f] ?? []), ...dark].filter((p) => f !== 'ko' || p !== '/vat-refund-phone-vietnam')]))
+    h.folderLists = { ...lp.VI_PILOT_MARKETPLACE, folderMissing: lists }
     const xml = await (await pagesGET()).text()
     const d = guideDates('vat-refund-phone-vietnam')
     const lm = `<lastmod>${d.updated ?? d.published}</lastmod>`

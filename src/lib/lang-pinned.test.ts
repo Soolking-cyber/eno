@@ -382,7 +382,8 @@ describe('the phase-1 families', () => {
 /**
  * ⛔ THE ENGLISH PHONE GUIDES' FOLDER COPIES (step 2 of the phone-guides plan, 2026-12-15). FOLDER_FAMILIES names them in a literal (the proxy
  * bundle), held here EQUAL to the English lines of the ledger, in both directions: a guide whose words become data gets its folder copies
- * only with its line, and a Vietnamese pair is never a folder's source. Shipped dark: none is translated, so every copy answers 307.
+ * only with its line, and a Vietnamese pair is never a folder's source. Shipped dark on 2026-12-15; since the carry of 2026-12-16 a copy whose
+ * translation is committed renders in its folder, and every other one answers 307.
  */
 describe('the phone guides\' folder family', () => {
   const EN = PHONE_GUIDE_REVIEWS.filter((l) => l.lang === 'en').map((l) => l.slug)
@@ -399,15 +400,28 @@ describe('the phone guides\' folder family', () => {
     for (const p of ['/vat-refund-phone-vietnam/x', '/guides/vat-refund-phone-vietnam', '/vat-refund-phone-vietnam-2', '/xvat-refund-phone-vietnam']) expect(phones.test(p), p).toBe(false)
   })
 
-  it('as shipped: every folder copy of every one answers 307 to the English page, and nothing names it', () => {
+  it('as shipped: a folder copy renders in its folder exactly where its translation is committed, else 307 to the English page and nothing names it', () => {
+    // The carry of 2026-12-16 (step 5 of the phone-guides plan) commits only complete translations; a language it refused keeps the redirect.
+    let live = 0
     for (const lang of LIVE_FOLDERS) for (const slug of EN) {
       const at = `/${folderOf(lang)}/${slug}`
-      expect(pinnedRoute(at, MARKET), at).toEqual({ redirect: `/${slug}`, temporary: true })
-      expect(hasFolderTwin(`/${slug}`, lang, MARKET), at).toBe(false)
-      expect(localizedHref(`/${slug}`, lang, MARKET), at).toBe(`/${slug}`)
-      expect(pinnedPair(at, MARKET), at).toBeNull()
-      expect(stripViPrefix(at, MARKET), at).toBe(at)
+      if (existsSync(`src/content/i18n/${lang}/phone-guides/${slug}.json`)) {
+        live++
+        expect(pinnedRoute(at, MARKET), at).toEqual({ variant: folderOf(lang), internalPath: `/${slug}` })
+        expect(hasFolderTwin(`/${slug}`, lang, MARKET), at).toBe(true)
+        expect(localizedHref(`/${slug}`, lang, MARKET), at).toBe(at)
+        expect(pinnedPair(at, MARKET), at).toBe(`/${slug}`)
+        expect(stripViPrefix(at, MARKET), at).toBe(`/${slug}`)
+      } else {
+        expect(pinnedRoute(at, MARKET), at).toEqual({ redirect: `/${slug}`, temporary: true })
+        expect(hasFolderTwin(`/${slug}`, lang, MARKET), at).toBe(false)
+        expect(localizedHref(`/${slug}`, lang, MARKET), at).toBe(`/${slug}`)
+        expect(pinnedPair(at, MARKET), at).toBeNull()
+        expect(stripViPrefix(at, MARKET), at).toBe(at)
+      }
     }
+    // Copies are shipped (148 live and 20 refused by the carry on 2026-12-16; the redirect side is also held by the injected test below).
+    expect(live).toBeGreaterThan(0)
     // The plain pages keep their language for everyone, as before.
     for (const slug of EN) expect(pinnedRoute(`/${slug}`, MARKET)).toEqual({ variant: 'en', internalPath: `/${slug}` })
   })

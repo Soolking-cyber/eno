@@ -1,9 +1,10 @@
 /**
- * ⛔ THE ENGLISH PHONE GUIDES' LANGUAGE-FOLDER COPIES (step 2 of the phone-guides plan, owner 2026-12-15) — SHIPPED DARK.
+ * ⛔ THE ENGLISH PHONE GUIDES' LANGUAGE-FOLDER COPIES (step 2 of the phone-guides plan, owner 2026-12-15) — shipped dark, then carried
+ * (step 5, 2026-12-16: the translations a person approved in Reach, complete ones only).
  *
- * Dark, as committed: no translation of a phone guide exists, so FOLDER_MISSING names all eight in every live folder, each folder URL
- * answers 307 to English (lang-pinned.test.ts, proxy.lang-folders.test.ts), and the English and Vietnamese pages declare exactly the
- * hreflang they did in step 1, with no folder copy in any sitemap (sitemap.test.ts).
+ * As committed: FOLDER_MISSING names, in every live folder, exactly the guides with no committed translation there; each of those folder
+ * URLs answers 307 to English (lang-pinned.test.ts, proxy.lang-folders.test.ts), and every other one renders its language. The English
+ * and Vietnamese pages name exactly the live copies in their hreflang, and the sitemap submits those copies only.
  * Live, from a FIXTURE (a temporary directory; nothing is written under src/content/i18n): a complete translation makes its folder page
  * render in that language — the English JSON swapped, the folder's chrome words, `translationOf` the English page, none of the page
  * code's blocks — named in one reciprocal hreflang set and submitted in the sitemap; an incomplete one keeps the redirect.
@@ -109,34 +110,61 @@ afterAll(() => {
   vi.restoreAllMocks()
 })
 
-describe('dark, as committed: no translation, every folder copy is English for now', () => {
+describe('as committed: a folder copy is live exactly where its translation is committed', () => {
   let m: Booted
   beforeAll(async () => { m = await boot(null) })
+  const file = (lang: string, slug: string) => `src/content/i18n/${lang}/phone-guides/${slug}.json`
+  const liveIn = (slug: string) => m.lp.LIVE_FOLDERS.filter((l) => existsSync(file(l, slug)))
 
-  it('no phone guide translation is committed, and the generated FOLDER_MISSING (up to date) names all eight in every live folder', () => {
-    for (const lang of readdirSync('src/content/i18n')) expect(existsSync(`src/content/i18n/${lang}/phone-guides`), lang).toBe(false)
+  it('every committed file is an English guide\'s and complete, and the generated FOLDER_MISSING (up to date) names exactly the others in every live folder', () => {
     expect(readFileSync('src/generated/folder-missing.ts', 'utf8')).toBe(renderMissing())
     expect(EN).toHaveLength(8)
-    for (const lang of m.lp.LIVE_FOLDERS) for (const slug of EN) expect(m.lp.VI_PILOT.folderMissing?.[lang], `${lang} ${slug}`).toContain(`/${slug}`)
+    for (const lang of readdirSync('src/content/i18n')) {
+      const dir = `src/content/i18n/${lang}/phone-guides`
+      for (const f of existsSync(dir) ? readdirSync(dir) : []) expect(EN, `${lang}/${f}`).toContain(f.replace(/\.json$/, ''))
+    }
+    let live = 0
+    for (const lang of m.lp.LIVE_FOLDERS) for (const slug of EN) {
+      const has = existsSync(file(lang, slug))
+      if (has) live++
+      expect(m.lp.VI_PILOT.folderMissing?.[lang]?.includes(`/${slug}`) ?? false, `${lang} ${slug}`).toBe(!has)
+    }
+    // The carry of 2026-12-16: 148 copies, 20 refused (their languages keep the redirect until Reach translates them again).
+    expect(live).toBeGreaterThan(0)
   })
 
-  it('no page names a folder copy: the English and Vietnamese heads keep the three entries of step 1, and no sitemap entry is made', async () => {
-    for (const slug of [...EN, ...VI]) {
-      const head = m.pages[slug].generateMetadata ? await metaOf(m, slug, 'en') : m.pages[slug].metadata!
-      expect(Object.keys(head.alternates?.languages ?? {}), slug).toEqual(['en', 'vi-VN', 'x-default'])
-      expect(head.alternates?.canonical, slug).toBe(`/${slug}`)
-    }
-    for (const slug of EN) {
-      expect(m.sitemap.articleFolderEntries('https://eno.vn', `/${slug}`), slug).toEqual([])
-      for (const lang of m.lp.LIVE_FOLDERS) expect(m.lp.pinnedRoute(`/${m.lp.folderOf(lang)}/${slug}`), slug).toEqual({ redirect: `/${slug}`, temporary: true })
+  it('each English page, its Vietnamese pair and the sitemap name exactly its live copies, in one reciprocal hreflang set', async () => {
+    for (const { slug, pair } of PHONE_GUIDE_REVIEWS.filter((l) => l.lang === 'en')) {
+      // In order, each code with its own URL: en, vi-VN, every live copy (its hreflang: Filipino is `tl`), x-default.
+      const want = [['en', `/${slug}`], ['vi-VN', `/${pair}`], ...liveIn(slug).map((l) => [m.lp.hreflangOf(l), `/${m.lp.folderOf(l)}/${slug}`]), ['x-default', `/${slug}`]]
+      const en = await metaOf(m, slug, 'en')
+      const vi = m.pages[pair].metadata!
+      for (const [name, head] of [['en', en], ['vi', vi]] as const) expect(Object.entries(head.alternates?.languages ?? {}), `${slug} ${name}`).toEqual(want)
+      expect([en.alternates?.canonical, vi.alternates?.canonical]).toEqual([`/${slug}`, `/${pair}`])
+      const entries = liveIn(slug).map((l) => `  <url><loc>https://eno.vn/${m.lp.folderOf(l)}/${slug}</loc></url>\n`)
+      expect([...m.sitemap.articleFolderEntries('https://eno.vn', `/${slug}`)].sort(), slug).toEqual(entries.sort())
+      expect(m.sitemap.articleFolderEntries('https://eno.vn', `/${pair}`), pair).toEqual([])
     }
   })
 
-  it('a folder segment the proxy never sends renders the English page and head, never a copy', async () => {
+  it('every live copy renders its committed words in the folder; a segment without one renders the English page and head, never a copy', async () => {
     for (const slug of EN) {
-      expect(await metaOf(m, slug, 'ko'), slug).toEqual(await metaOf(m, slug, 'en'))
-      const { el } = await rendered(m, slug, 'ko')
-      expect(el.type, slug).toBe(m.guide.PhoneGuidePage)
+      const g = JSON.parse(readFileSync(`src/content/phone-guides/${slug}.json`, 'utf8')) as { h1: string; images?: { hero: { alt: string } } }
+      for (const lang of liveIn(slug)) {
+        const strings = (JSON.parse(readFileSync(file(lang, slug), 'utf8')) as { strings: Record<string, string> }).strings
+        const { el, content } = await rendered(m, slug, lang)
+        expect(el.type, slug).toBe(m.guide.PhoneGuideFolderPage)
+        expect(content, `${lang} ${slug}`).toMatchObject({ lang, canonical: `/${m.lp.folderOf(lang)}/${slug}`, translationOf: `/${slug}`, h1: strings[g.h1] })
+        if (g.images) {
+          const kids = ([] as unknown[]).concat((content.ledeRow as ReactElement<{ children?: unknown }>).props.children).filter(Boolean) as ReactElement<{ pic?: { alt: string } }>[]
+          expect(kids[0].props.pic?.alt, `${lang} ${slug}`).toBe(strings[g.images.hero.alt])
+        }
+      }
+      const dark = m.lp.LIVE_FOLDERS.find((l) => !existsSync(file(l, slug)))
+      if (dark) {
+        expect(await metaOf(m, slug, dark), `${dark} ${slug}`).toEqual(await metaOf(m, slug, 'en'))
+        expect((await rendered(m, slug, dark)).el.type, `${dark} ${slug}`).toBe(m.guide.PhoneGuidePage)
+      }
     }
   })
 })
