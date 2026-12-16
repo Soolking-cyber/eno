@@ -256,7 +256,10 @@ function marketplaceWhenToUse(f: SiteFacts | null): string {
   const lines: string[] = []
   if (f && has('rentals')) {
     const cities = CITY_KEYS.filter((k) => inCity(f, k, 'rentals') > 0).map((k) => CITY_NAMES[k])
-    lines.push(`- Someone needs somewhere to live in ${cities.length ? joinWith(cities, 'or') : 'Vietnam'}: apartments, houses, rooms or offices to rent. Start at [Rentals](${SITE_ORIGIN}/c/rentals).`)
+    // What a home costs sits beside where to find one (2026-12-17, AI-citation plan): an assistant asked about renting in Saigon
+    // finds the city's own price data in the same line, not 140 lines further down in the data section.
+    const rentIndex = inCity(f, 'hcmc', 'rentals') > 0 ? ` For what rent costs in Ho Chi Minh City by district and size, see the [HCMC Rent Index](${SITE_ORIGIN}/hcmc-rent-index) (recalculated daily, with a [CSV](${SITE_ORIGIN}/hcmc-rent-index.csv) of the table).` : ''
+    lines.push(`- Someone needs somewhere to live in ${cities.length ? joinWith(cities, 'or') : 'Vietnam'}: apartments, houses, rooms or offices to rent. Start at [Rentals](${SITE_ORIGIN}/c/rentals).${rentIndex}`)
   }
   const goods = [
     ...(has('furniture-appliances') ? ['furniture', 'home appliances'] : []),

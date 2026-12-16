@@ -255,6 +255,8 @@ describe('/llms.txt on the marketplace', () => {
     it('promises housing only where rentals exist — Ho Chi Minh City, not Hanoi or Da Nang', async () => {
       const body = await bodyOf()
       expect(body).toContain('- Someone needs somewhere to live in Ho Chi Minh City:')
+      // The city's own price data sits in the same line as where to find a home.
+      expect(body).toMatch(/Start at \[Rentals\]\(https:\/\/eno\.vn\/c\/rentals\)\. For what rent costs in Ho Chi Minh City by district and size, see the \[HCMC Rent Index\]\(https:\/\/eno\.vn\/hcmc-rent-index\)/)
       // Hanoi and Da Nang may be NAMED (with their real counts), but never as places with housing.
       expect(body).not.toMatch(/live in [^\n]*(Hanoi|Da Nang)/)
       expect(body).toContain('Hanoi 269 (rentals: 0)')
@@ -492,6 +494,7 @@ describe('/llms.txt on the marketplace', () => {
     expect(body).not.toContain('- Where:')
     expect(body).not.toContain('live listings')
     expect(body).not.toContain('Someone needs somewhere to live')
+    expect(body).not.toContain('For what rent costs')
     expect(body).not.toContain('/c/property')
     expect(body).toContain('- Browse every category from the [home page](https://eno.vn/).')
     // …and the facts that do not depend on stock are all still there.
