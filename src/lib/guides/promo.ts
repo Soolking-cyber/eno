@@ -70,7 +70,8 @@ const RULES: readonly Rule[] = [
   { test: w('jhouse'), promo: { shop: 'jhouse' } },
   { test: w('alpha-housing'), promo: { shop: 'alphahousing' } },
   { test: w('central-vietnam-realty', 'cvr'), promo: { shop: 'cvr' } },
-  { test: w('goplus'), promo: { shop: 'goplus' } },
+  // GoPlus left the strip 2026-12-16 (its rooms hidden, its guide unlisted): its guide shows the homes still listed.
+  { test: w('goplus'), promo: { topic: 'homes' } },
   { test: w('evisa-saigon'), promo: { shop: 'evisasaigon' } },
   { test: w('karplus'), promo: { shop: 'karplus' } },
   { test: w('que-huong'), promo: { shop: 'quehuong' } },

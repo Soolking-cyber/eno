@@ -338,7 +338,15 @@ export const guideBlurb = (e: Pick<GuideEntry, 'slug'>) => docOf(e.slug)?.descri
 export function isGuideLive(e: GuideEntry, now: Date = new Date(), content: Readonly<Record<string, unknown>> = GUIDE_CONTENT): boolean {
   return isReleased(e, now) && Object.prototype.hasOwnProperty.call(content, e.slug)
 }
-export const liveGuides = (now: Date = new Date()) => GUIDES.filter((e) => isGuideLive(e, now))
+/**
+ * ⛔ LIVE BUT UNLISTED: the page still answers, but it is `noindex, nofollow` (library-guide.tsx libraryGuideMetadata) and no list names
+ * it — not liveGuides() (so not the sitemap, its folder copies, the hubs or llms.txt), not the agent search, not an in-text link from
+ * another guide. Kept OUT of the generated block, so scripts/carry-guides.mjs never drops it. Owner, 2026-12-16, after every GoPlus
+ * room was hidden and its import stopped (scripts/hide-goplus.ts): "hide goplus article from indexing".
+ */
+export const UNLISTED_GUIDES: ReadonlySet<string> = new Set(['goplus-rentals-ho-chi-minh-city', 'goplus-thue-nha'])
+export const isGuideListed = (e: Pick<GuideEntry, 'slug'>) => !UNLISTED_GUIDES.has(e.slug)
+export const liveGuides = (now: Date = new Date()) => GUIDES.filter((e) => isGuideLive(e, now) && isGuideListed(e))
 
 /** The article's dates: the day it really went live, and a reader-visible edit if there was one. */
 export function guideDates(e: GuideEntry): { published: string; updated?: string } {

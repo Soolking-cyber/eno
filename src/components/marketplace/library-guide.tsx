@@ -3,7 +3,7 @@ import { sharesTitleHead } from '@/lib/shared-title-heads'
 import { notFound } from 'next/navigation'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { guideContent } from '@/lib/guides/content'
-import { GUIDE_BASE, guideBlurb, guideDates, guideEntry, guideLabel, guidePath, isGuideLive, liveGuides } from '@/lib/guides/registry'
+import { GUIDE_BASE, guideBlurb, guideDates, guideEntry, guideLabel, guidePath, isGuideListed, isGuideLive, liveGuides } from '@/lib/guides/registry'
 import { pageShare, withinResult } from '@/lib/site-identity'
 import { guideEntry as teachEntry, isLive as teachLive, isLiveTeachHref, teachPath } from '@/lib/teach-guides/registry'
 import { requestNow } from '@/lib/teach-guides/request-clock'
@@ -41,7 +41,7 @@ function isLiveHref(href: string, now: Date): boolean {
     if (path === GUIDE_BASE[lang]) return liveGuides(now).some((e) => e.lang === lang)
     if (!path.startsWith(`${GUIDE_BASE[lang]}/`)) continue
     const e = guideEntry(path.slice(GUIDE_BASE[lang].length + 1))
-    return !!e && e.lang === lang && isGuideLive(e, now)
+    return !!e && e.lang === lang && isGuideLive(e, now) && isGuideListed(e)
   }
   return isLiveTeachHref(href, now)
 }
@@ -82,10 +82,10 @@ async function folderRelated(slugs: readonly string[], folder: FolderLang, now: 
   return rows.flat()
 }
 
-/** A related slug is this library's first, then the teach library's. One that is not live is left out. */
+/** A related slug is this library's first, then the teach library's. One that is not live, or is unlisted (registry.ts UNLISTED_GUIDES), is left out. */
 function relatedLink(slug: string, now: Date) {
   const own = guideEntry(slug)
-  if (own) return isGuideLive(own, now) ? [{ href: guidePath(own), label: guideLabel(own), blurb: guideBlurb(own) }] : []
+  if (own) return isGuideLive(own, now) && isGuideListed(own) ? [{ href: guidePath(own), label: guideLabel(own), blurb: guideBlurb(own) }] : []
   const teach = teachEntry(slug)
   return teach && teachLive(teach, now) ? [{ href: teachPath(teach.slug), label: teach.label, blurb: teach.blurb }] : []
 }
@@ -298,7 +298,7 @@ export async function libraryGuideMetadata(slug: string, lang: Lang, seg?: strin
     title,
     description,
     alternates: { canonical: path, ...(languages ? { languages } : {}) },
-    robots: TEACH_ROBOTS,
+    robots: isGuideListed(hit.entry) ? TEACH_ROBOTS : { index: false, follow: false },
     ...pageShare({ title, description, url: path, type: 'article', ...heroShare(guide) }),
     // Which approved text this page is showing: eno Reach reads it to say "On eno.vn", because a rewritten guide's address answers with the old words until the deploy.
     // Never on a folder copy: the digest is of the approved English.

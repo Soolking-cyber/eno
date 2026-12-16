@@ -12,7 +12,7 @@
  * are the live registry's titles and descriptions. The footer names the free ways an agent can keep going: the MCP search
  * server, NLWeb /ask and the docs.
  */
-import { GUIDES, guideBlurb, guideLabel, guidePath, isGuideLive, type GuideEntry } from '@/lib/guides/registry'
+import { GUIDES, guideBlurb, guideLabel, guidePath, isGuideListed, isGuideLive, type GuideEntry } from '@/lib/guides/registry'
 import { formatMoneyFull } from '@/lib/vnd'
 import { logError } from '@/lib/log'
 import { splitExclusions } from '@/lib/search-match'
@@ -57,7 +57,7 @@ export function matchGuides(q: string, entries: readonly GuideEntry[] = GUIDES, 
   const words = fold(q).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !STOP.has(w))
   if (!words.length) return []
   return entries
-    .filter((e) => isGuideLive(e, now))
+    .filter((e) => isGuideLive(e, now) && isGuideListed(e))
     .map((e) => {
       const title = fold(guideLabel(e)), blurb = fold(guideBlurb(e))
       const score = words.reduce((n, w) => n + (title.includes(w) ? 2 : 0) + (blurb.includes(w) ? 1 : 0), 0)

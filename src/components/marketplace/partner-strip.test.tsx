@@ -148,9 +148,11 @@ describe('the partner roster', () => {
 
   it('leaves the visa partner off eno.forum, keeps every marketplace partner on both, and no longer lists GMBR', () => {
     // eno.forum is the same marketplace: the eno-run phone shops show there too (only the visa partner is left off).
-    expect(stripPartners(true).map((p) => p.handle)).toEqual(['goplus', 'saigonmoving', 'vinwonders', 'cellphones', 'dienthoaivui', 'hoanghamobile', 'shopdunk',
+    expect(stripPartners(true).map((p) => p.handle)).toEqual(['saigonmoving', 'vinwonders', 'cellphones', 'dienthoaivui', 'hoanghamobile', 'shopdunk',
       'carbi', 'karplus', 'ankhanhtravel', 'quehuong', 'luathoangphi', 'saigoncribs', 'evisasaigon', 'theextramile', 'saigonscootercentre', 'otoluotsaigon', 'himoto', 'alphahousing', 'housingsaigon', 'cvr', 'hagasmartech', 'jhouse', 'fpttelecom'])
     expect(PARTNER_STRIP.map((p) => p.handle)).not.toContain('gmbr')
+    // Off the strip 2026-12-16 (owner: "hide all goplus listings"): every GoPlus room is hidden.
+    expect(PARTNER_STRIP.map((p) => p.handle)).not.toContain('goplus')
     // Not a partner (owner 2026-11-17): SDC's gift shop stays a storefront, off the strip.
     expect(PARTNER_STRIP.map((p) => p.handle)).not.toContain('sdc_store')
     // The eno-run partners (CellphoneS, Điện Thoại Vui — owner 2026-11-14) show once their pair is pinned: both are (11-15).
@@ -161,7 +163,7 @@ describe('the partner roster', () => {
     const { stripHref } = await import('@/lib/partner-strip')
     const cps = PARTNER_STRIP.find((p) => p.handle === 'cellphones')!
     expect(stripHref(cps)).toBe('/sellers/cmt78nvif0000gpq48kvzmxjw')
-    expect(stripHref(PARTNER_STRIP.find((p) => p.handle === 'goplus')!)).toBe('/goplus')
+    expect(stripHref(PARTNER_STRIP.find((p) => p.handle === 'saigonmoving')!)).toBe('/saigonmoving')
     expect(PARTNER_STRIP.filter((p) => p.enoRunSellerId).map((p) => p.handle)).toEqual(['cellphones', 'dienthoaivui', 'hoanghamobile', 'shopdunk'])
   })
 
