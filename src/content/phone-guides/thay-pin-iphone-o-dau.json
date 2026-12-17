@@ -193,5 +193,24 @@
       "name": "Apple Support Việt Nam (support.apple.com): Giới thiệu về khả năng chống nước, tia nước bắn và bụi của iPhone",
       "url": "https://support.apple.com/vi-vn/108039"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "0e7410028965ca07445e4b23fff188ef5cc1fe6cf1dbd7d00560c99edc886572",
+      "w": 1672,
+      "h": 941,
+      "alt": "Điện thoại mở nắp và viên pin lơ lửng nằm giữa hai bàn sửa chữa có dụng cụ và biểu tượng chiếc khiên.",
+      "caption": "Lựa chọn nơi thay pin iPhone: cơ sở ủy quyền hay cửa hàng độc lập."
+    },
+    "figures": [
+      {
+        "id": "b9750ce33444089c07f369c486f86f7494a51006f7f8e1f7360d74f36858223d",
+        "w": 1448,
+        "h": 1086,
+        "after": "may-bao-gi-khi-thay-pin-ngoai",
+        "alt": "Tam giác cảnh báo trong hình điện thoại cách điệu nối với biểu tượng viên pin bằng đường chấm.",
+        "caption": "Minh họa khái niệm cảnh báo về pin trong phần Cài đặt."
+      }
+    ]
+  }
 }

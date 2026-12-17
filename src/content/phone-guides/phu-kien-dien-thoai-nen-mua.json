@@ -185,5 +185,24 @@
       "name": "World Standards (worldstandards.eu): Vietnam plug and voltage",
       "url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/vietnam/"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "fa37a72b4fb1a4ed6389a5a7a30536ebda0056b1ab85b4b9f8ae1dc204616d4f",
+      "w": 1672,
+      "h": 941,
+      "alt": "Điện thoại, ốp lưng, miếng dán màn hình, củ sạc và cáp nằm dưới nắng và những giọt ẩm cách điệu.",
+      "caption": "Phụ kiện điện thoại cho khí hậu nóng ẩm và việc đi lại hằng ngày ở Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "66c14be7f2dff88f47280ec3bfd788fed34cb6e980a8a10dbbf7b54a91efea93",
+        "w": 1448,
+        "h": 1086,
+        "after": "cu-sac-va-cap",
+        "alt": "Kính lúp soi phần vỏ củ sạc cạnh cuộn cáp và các hình phóng to đầu nối.",
+        "caption": "Cấu tạo củ sạc, chân cắm và đầu nối cáp."
+      }
+    ]
+  }
 }

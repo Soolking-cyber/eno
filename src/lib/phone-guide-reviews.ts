@@ -54,9 +54,9 @@ export const PHONE_GUIDE_REVIEWS: readonly PhoneGuideReview[] = [
   { slug: 'phone-warranty-repair-vietnam', lang: 'en', pair: 'bao-hanh-sua-chua-dien-thoai', reviewedDigest: 'f7f5eadf20513cb5' },
   { slug: 'bao-hanh-sua-chua-dien-thoai', lang: 'vi', pair: 'phone-warranty-repair-vietnam', reviewedDigest: '14c5e453497d905b' },
   { slug: 'selling-your-phone-vietnam', lang: 'en', pair: 'ban-dien-thoai-cu-duoc-gia', reviewedDigest: '2a2736f2eba20283' },
-  { slug: 'ban-dien-thoai-cu-duoc-gia', lang: 'vi', pair: 'selling-your-phone-vietnam', reviewedDigest: '68abe81cd384a95f' },
+  { slug: 'ban-dien-thoai-cu-duoc-gia', lang: 'vi', pair: 'selling-your-phone-vietnam', reviewedDigest: 'cde99c2df815b751' },
   { slug: 'iphone-battery-replacement-vietnam', lang: 'en', pair: 'thay-pin-iphone-o-dau', reviewedDigest: '482352c77796255e' },
-  { slug: 'thay-pin-iphone-o-dau', lang: 'vi', pair: 'iphone-battery-replacement-vietnam', reviewedDigest: 'ac9037f31766b890' },
+  { slug: 'thay-pin-iphone-o-dau', lang: 'vi', pair: 'iphone-battery-replacement-vietnam', reviewedDigest: '800dd3c20767ff57' },
   { slug: 'phone-accessories-vietnam', lang: 'en', pair: 'phu-kien-dien-thoai-nen-mua', reviewedDigest: '4a1b64ddbb76f023' },
-  { slug: 'phu-kien-dien-thoai-nen-mua', lang: 'vi', pair: 'phone-accessories-vietnam', reviewedDigest: 'e3f195b6ff0d4447' },
+  { slug: 'phu-kien-dien-thoai-nen-mua', lang: 'vi', pair: 'phone-accessories-vietnam', reviewedDigest: 'dbfc54fa5de23a42' },
 ]

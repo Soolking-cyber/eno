@@ -188,5 +188,24 @@
       "name": "Samsung (samsung.com): Device Trade-In FAQ",
       "url": "https://www.samsung.com/us/trade-in/device-trade-in-faq/"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "707db34865f4524977f9e26c94cb8536c40d0b8b57ac83ece4426a93d594c2e3",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một chiếc điện thoại lớn nối với ba cảnh minh họa thu cũ đổi mới, cửa hàng thu mua và giao dịch cá nhân.",
+      "caption": "Ba cách bán điện thoại cũ tại Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "c4c78aa76ac4a6c4d9a68a1bf136c2967b8a225aff83554220d36e96ac831a58",
+        "w": 1448,
+        "h": 1086,
+        "after": "xoa-du-lieu-va-huy-lien-ket",
+        "alt": "Ba hình điện thoại minh họa dữ liệu chuyển lên đám mây, liên kết tài khoản bị ngắt và màn hình trống sau khi xóa.",
+        "caption": "Sao lưu, hủy liên kết tài khoản, rồi xóa dữ liệu cá nhân trước khi bán."
+      }
+    ]
+  }
 }
