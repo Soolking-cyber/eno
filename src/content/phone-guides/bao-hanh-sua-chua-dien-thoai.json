@@ -159,7 +159,7 @@
     },
     {
       "q": "Máy xách tay có được bảo hành chính hãng tại Việt Nam không?",
-      "a": "Thông thường là không. Bảo hành của Apple gắn với thị trường nơi máy được phân phối, và phần lớn hãng Android cũng vậy. Máy xách tay dựa vào bảo hành của cửa hàng bán ra, thường 6–12 tháng và chỉ có giá trị tại đúng cửa hàng đó, nên hãy giữ phiếu và cân nhắc khoảng cách địa lý trước khi mua."
+      "a": "Thông thường là không. Bảo hành của Apple có thể chỉ áp dụng tại quốc gia mua máy, và phần lớn hãng Android cũng vậy. Máy xách tay dựa vào bảo hành của cửa hàng bán ra, thường 6–12 tháng và chỉ có giá trị tại đúng cửa hàng đó, nên hãy giữ phiếu và cân nhắc khoảng cách địa lý trước khi mua."
     },
     {
       "q": "Gửi bảo hành chính hãng mất bao lâu?",
@@ -172,6 +172,32 @@
     {
       "q": "Tem bảo hành bị rách thì còn được bảo hành không?",
       "a": "Với bảo hành hãng thì thường là không, vì tem rách được coi là dấu hiệu máy đã bị mở. Một số cửa hàng vẫn nhận bảo hành theo cam kết riêng của họ nếu lỗi rõ ràng không liên quan đến việc can thiệp, nhưng đó là thiện chí của cửa hàng chứ không phải quyền lợi mặc định — hỏi trước và xin xác nhận bằng tin nhắn."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Apple (apple.com): Bảo hành giới hạn một (1) năm của Apple - iOS (Việt Nam, bản tiếng Việt)",
+      "url": "https://www.apple.com/legal/warranty/products/ios-warranty-rest-of-apac-vietnamese.html"
+    },
+    {
+      "name": "Luật Việt Nam (luatvietnam.vn): Luật Bảo vệ quyền lợi người tiêu dùng 2023, số 19/2023/QH15 (20/06/2023, hiệu lực 01/07/2024)",
+      "url": "https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html"
+    },
+    {
+      "name": "Apple Support Việt Nam (support.apple.com): Giới thiệu về pin chính hãng của iPhone",
+      "url": "https://support.apple.com/vi-vn/103269"
+    },
+    {
+      "name": "Apple Support Việt Nam (support.apple.com): Giới thiệu về khả năng chống nước, tia nước bắn và bụi của iPhone",
+      "url": "https://support.apple.com/vi-vn/108039"
+    },
+    {
+      "name": "Apple (checkcoverage.apple.com): Kiểm tra quyền được hỗ trợ (nhập số sê-ri)",
+      "url": "https://checkcoverage.apple.com/vn/vi/"
+    },
+    {
+      "name": "Thanh Niên (thanhnien.vn): Điều gì xảy ra nếu thay pin iPhone không chính hãng? (12/07/2025)",
+      "url": "https://thanhnien.vn/dieu-gi-xay-ra-neu-thay-pin-iphone-khong-chinh-hang-185250708183755463.htm"
     }
   ]
 }

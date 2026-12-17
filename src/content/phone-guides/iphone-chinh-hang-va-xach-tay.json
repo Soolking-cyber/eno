@@ -76,6 +76,10 @@
         },
         {
           "type": "p",
+          "text": "Máy VN/A đi kèm hóa đơn VAT, còn máy xách tay thường không xuất được. Khi hoàn thuế VAT ở sân bay, hóa đơn đỏ thôi chưa đủ: cần biểu mẫu hóa đơn kiêm tờ khai hoàn thuế của cửa hàng (Thông tư 84/2026/TT-BTC), trình hải quan trước khi xuất cảnh."
+        },
+        {
+          "type": "p",
           "text": "Ngược lại, máy lock mất giá mạnh nhất và lâu bán nhất. Nếu có ý định đổi máy sau một hai năm, đây là yếu tố nên tính từ đầu chứ không phải lúc rao bán."
         },
         {
@@ -96,7 +100,7 @@
     },
     {
       "q": "Máy xách tay có dùng được eSIM ở Việt Nam không?",
-      "a": "Được, nếu là máy quốc tế không khóa mạng. Viettel, VinaPhone, MobiFone và Vietnamobile đều cấp eSIM. Hai ngoại lệ: máy lock thường không kích hoạt được profile trong nước, và bản nội địa Trung Quốc của một số dòng không có phần cứng eSIM — nên kiểm tra trong Cài đặt › Di động trước khi mua."
+      "a": "Được, nếu là máy quốc tế không khóa mạng. Viettel, VinaPhone, MobiFone và Vietnamobile đều cấp eSIM. Hai ngoại lệ: máy lock thường không kích hoạt được profile trong nước, và bản nội địa Trung Quốc đời cũ không có phần cứng eSIM (đời gần đây thì có) — nên kiểm tra trong Cài đặt › Di động trước khi mua."
     },
     {
       "q": "Máy xách tay rẻ hơn bao nhiêu?",
@@ -104,11 +108,33 @@
     },
     {
       "q": "Mang máy mua ở nước ngoài về Việt Nam bảo hành được không?",
-      "a": "Thường là không. Bảo hành iPhone của Apple gắn với quốc gia mua máy, nên trung tâm ủy quyền trong nước phần lớn từ chối máy LL/A hay ZA/A. Đây chính là ý nghĩa thực tế của khoản chênh lệch giá."
+      "a": "Thường là không. Bảo hành iPhone của Apple có thể chỉ áp dụng tại quốc gia mua máy, nên trung tâm ủy quyền trong nước có thể từ chối máy LL/A hay ZA/A. Đây chính là ý nghĩa thực tế của khoản chênh lệch giá."
     },
     {
       "q": "Máy J/A có nhược điểm gì?",
       "a": "Không tắt được tiếng màn trập khi chụp ảnh, do quy định của Nhật. Máy vẫn hoạt động bình thường mọi mặt khác, nhưng đây là điều gây khó chịu hằng ngày với nhiều người và làm máy khó bán lại hơn."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Apple (apple.com): Bảo hành giới hạn một (1) năm của Apple, Việt Nam (01/03/2023)",
+      "url": "https://www.apple.com/legal/warranty/products/ios-warranty-rest-of-apac-vietnamese.html"
+    },
+    {
+      "name": "Apple Việt Nam (apple.com/vn-edu): Trợ giúp mua hàng - iPhone",
+      "url": "https://www.apple.com/vn-edu/shop/help/iphone"
+    },
+    {
+      "name": "Apple Support (support.apple.com): Find information about your warranty or AppleCare plan",
+      "url": "https://support.apple.com/en-us/102607"
+    },
+    {
+      "name": "Apple Support (support.apple.com): Using eSIM with your iPhone in China mainland",
+      "url": "https://support.apple.com/123879"
+    },
+    {
+      "name": "Báo Lào Cai (baolaocai.vn): Quy định mới về hoàn thuế GTGT hàng hóa người nước ngoài mang theo khi xuất cảnh (09/07/2026, Thông tư 84/2026/TT-BTC)",
+      "url": "https://baolaocai.vn/quy-dinh-moi-ve-hoan-thue-gtgt-hang-hoa-nguoi-nuoc-ngoai-mang-theo-khi-xuat-canh-post903534.html"
     }
   ]
 }

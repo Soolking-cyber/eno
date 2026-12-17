@@ -24,7 +24,7 @@
         },
         {
           "type": "p",
-          "text": "The part that surprises people most: a manufacturer warranty from another country usually cannot be claimed here. Apple’s limited warranty for iPhone is tied to the country of purchase, with regional exceptions that do not include Vietnam. Android makers vary — a few offer international cover on flagship models, most do not. Assume the answer is no, and check with the brand before you rely on it. For repair purposes, a phone brought from home is an out-of-warranty phone here."
+          "text": "The part that surprises people most: a manufacturer warranty from another country usually cannot be claimed here. Apple’s limited warranty for iPhone may be restricted to the country of purchase, with regional exceptions that do not include Vietnam. Android makers vary — a few offer international cover on flagship models, most do not. Assume the answer is no, and check with the brand before you rely on it. For repair purposes, a phone brought from home is an out-of-warranty phone here."
         },
         {
           "type": "p",
@@ -148,7 +148,7 @@
   "faqs": [
     {
       "q": "Is my phone warranty valid in Vietnam if I bought the phone abroad?",
-      "a": "Usually not. Apple’s limited warranty for iPhone is bound to the country of purchase, and most Android makers are the same, with a few offering international cover on flagship models only. An authorised centre in Vietnam will normally treat a foreign handset as out of warranty and quote you for a paid repair, so budget for it rather than assuming cover."
+      "a": "Usually not. Apple’s limited warranty for iPhone may be restricted to the country of purchase, and most Android makers are the same, with a few offering international cover on flagship models only. An authorised centre in Vietnam will normally treat a foreign handset as out of warranty and quote you for a paid repair, so budget for it rather than assuming cover."
     },
     {
       "q": "How long does a screen or battery replacement take in Vietnam?",
@@ -173,6 +173,32 @@
     {
       "q": "What does \"bảo hành 1 đổi 1\" mean on a Vietnamese warranty slip?",
       "a": "It is a shop commitment to swap the device rather than repair it if a covered fault appears inside a stated window, commonly the first 30 days. It comes from the seller, not the manufacturer, so the detail matters: ask whether the replacement is a new sealed unit or an equivalent one, and get that answer written on the slip."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Apple (apple.com): iOS Warranty Rest of APAC (English)",
+      "url": "https://www.apple.com/legal/warranty/products/ios-warranty-rest-of-apac-english.html"
+    },
+    {
+      "name": "Apple Support (support.apple.com): iPhone Parts and Service History",
+      "url": "https://support.apple.com/en-us/102658"
+    },
+    {
+      "name": "Apple Support Việt Nam (support.apple.com): Giới thiệu về pin chính hãng của iPhone",
+      "url": "https://support.apple.com/vi-vn/103269"
+    },
+    {
+      "name": "Luật Việt Nam (english.luatvietnam.vn): Law on Protection of Consumer Rights No. 19/2023/QH15 (20/06/2023)",
+      "url": "https://english.luatvietnam.vn/thuong-mai/law-on-protection-of-consumer-rights-no-19-2023-qh15-259732-d1.html"
+    },
+    {
+      "name": "Apple Support Việt Nam (support.apple.com): Giới thiệu về khả năng chống nước, tia nước bắn và bụi của iPhone",
+      "url": "https://support.apple.com/vi-vn/108039"
+    },
+    {
+      "name": "Apple Support (support.apple.com): iPhone battery and performance",
+      "url": "https://support.apple.com/en-us/101575"
     }
   ]
 }

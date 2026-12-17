@@ -159,5 +159,31 @@
       "q": "Dán cường lực có ảnh hưởng vân tay dưới màn hình không?",
       "a": "Có, nếu dán loại không phù hợp. Kính quá dày hoặc dán lệch làm cảm biến vân tay dưới màn nhận kém hẳn. Chọn loại ghi rõ hỗ trợ cảm biến vân tay, và mở khóa thử vài lần ngay tại quầy trước khi rời cửa hàng — sau khi về nhà mới phát hiện thì rất khó đổi."
     }
+  ],
+  "sources": [
+    {
+      "name": "USB Implementers Forum (usb.org): USB Charger (USB Power Delivery)",
+      "url": "https://www.usb.org/usb-charger-pd"
+    },
+    {
+      "name": "Thanh Niên (thanhnien.vn): Tại sao cùng một sợi cáp USB-C mà máy này sạc nhanh, máy kia lại không? (15/04/2026)",
+      "url": "https://thanhnien.vn/tai-sao-cung-mot-soi-cap-usb-c-ma-may-nay-sac-nhanh-may-kia-lai-khong-185260413214353642.htm"
+    },
+    {
+      "name": "Thanh Niên (thanhnien.vn): Loại cáp USB-C người dùng nên tránh xa (08/03/2026)",
+      "url": "https://thanhnien.vn/loai-cap-usb-c-nguoi-dung-nen-tranh-xa-185260306083425426.htm"
+    },
+    {
+      "name": "Apple Support Việt Nam (support.apple.com): Rung động từ động cơ mô tô công suất lớn có thể ảnh hưởng camera iPhone",
+      "url": "https://support.apple.com/vi-vn/102175"
+    },
+    {
+      "name": "Apple Support Việt Nam (support.apple.com): Giới thiệu về khả năng chống nước, tia nước bắn và bụi của iPhone",
+      "url": "https://support.apple.com/vi-vn/108039"
+    },
+    {
+      "name": "World Standards (worldstandards.eu): Vietnam plug and voltage",
+      "url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/vietnam/"
+    }
   ]
 }

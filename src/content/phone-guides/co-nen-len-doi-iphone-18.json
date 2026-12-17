@@ -63,7 +63,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Trong vài tuần sau mỗi đợt mở bán, flagship đời trước là món đáng tiền nhất trên thị trường Việt Nam: máy mới giảm giá mạnh, máy cũ dồi dào, và còn nhiều năm được cập nhật phần mềm phía trước. Khác biệt sử dụng hằng ngày so với 18 Pro là nhỏ với phần lớn người dùng."
+          "text": "Trong vài tuần sau mỗi đợt mở bán, flagship đời trước là món đáng tiền nhất trên thị trường Việt Nam: máy mới thường rẻ hơn lúc mới ra, máy cũ dồi dào, và còn nhiều năm được cập nhật phần mềm phía trước. Khác biệt sử dụng hằng ngày so với 18 Pro là nhỏ với phần lớn người dùng."
         },
         {
           "type": "p",
@@ -87,7 +87,7 @@
     },
     {
       "q": "Nên mua iPhone 17 Pro giá giảm hay iPhone 18 Pro mới?",
-      "a": "Với đa số người dùng, 17 Pro lúc này là món hời hơn: giảm giá mạnh sau khi đời mới ra, còn nhiều năm cập nhật, và khác biệt hằng ngày so với 18 Pro là nhỏ. Chọn máy mới nếu bạn quay video chuyên nghiệp hoặc muốn giữ máy thật lâu."
+      "a": "Với đa số người dùng, 17 Pro lúc này là món hời hơn: thường rẻ hơn lúc mới ra sau khi đời mới xuất hiện, còn nhiều năm cập nhật, và khác biệt hằng ngày so với 18 Pro là nhỏ. Chọn máy mới nếu bạn quay video chuyên nghiệp hoặc muốn giữ máy thật lâu."
     },
     {
       "q": "Bán iPhone 17 Pro cũ được bao nhiêu?",
@@ -99,7 +99,29 @@
     },
     {
       "q": "iPhone 17 còn được cập nhật bao lâu nữa?",
-      "a": "Apple thường hỗ trợ iPhone với các bản iOS lớn trong khoảng năm đến sáu năm kể từ khi ra mắt, cộng thêm các bản vá bảo mật sau đó. Một chiếc 17 Pro mua lúc này vẫn còn phần lớn khoảng thời gian đó."
+      "a": "Apple đã hỗ trợ iPhone bằng các bản cập nhật iOS từ bảy năm trở lên kể từ khi ra mắt (iOS 27 vẫn hỗ trợ iPhone 11 ra mắt năm 2019). Một chiếc 17 Pro mua lúc này vẫn còn phần lớn khoảng thời gian đó."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Tuổi Trẻ (tuoitre.vn): Giá bán iPhone 18 Pro, Pro Max và iPhone Duo tại Việt Nam: Bản cao nhất vượt mốc 100 triệu đồng (10/09/2026)",
+      "url": "https://tuoitre.vn/gia-ban-iphone-18-pro-pro-max-va-iphone-duo-tai-viet-nam-ban-cao-nhat-vuot-moc-100-trieu-dong-100260910113830076.htm"
+    },
+    {
+      "name": "VietnamPlus (vietnamplus.vn): Các đại lý Việt Nam bắt đầu nhận đăng ký iPhone 18 Pro, Pro Max và iPhone Duo (10/09/2026)",
+      "url": "https://www.vietnamplus.vn/cac-dai-ly-viet-nam-bat-dau-nhan-dang-ky-iphone-18-pro-pro-max-va-iphone-duo-post1135272.vnp"
+    },
+    {
+      "name": "VnExpress (vnexpress.net): Giá iPhone 18 Pro Max giảm nhẹ sau 6 tuần mở bán (12/11/2026)",
+      "url": "https://vnexpress.net/gia-iphone-18-pro-max-giam-nhe-sau-6-tuan-mo-ban-5143975.html"
+    },
+    {
+      "name": "Apple Newsroom (apple.com): Apple debuts iPhone 18 Pro and iPhone 18 Pro Max (9/9/2026)",
+      "url": "https://apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/"
+    },
+    {
+      "name": "Apple Support (support.apple.com): iPhone models compatible with iOS 27",
+      "url": "https://support.apple.com/guide/iphone/iphone-models-compatible-with-ios-27-iphe3fa5df43/ios"
     }
   ]
 }

@@ -89,5 +89,23 @@
       "q": "What is the best value phone in Vietnam?",
       "a": "For most budgets, a Samsung or Xiaomi mid-range bought new with a full local warranty, or a previous-generation flagship from either brand in the weeks after a launch. The outgoing flagship is consistently the best value moment in this market."
     }
+  ],
+  "sources": [
+    {
+      "name": "Vietnam Government News (en.baochinhphu.vn): Samsung produces 2-billionth mobile phone in Viet Nam (27 Aug 2025)",
+      "url": "https://en.baochinhphu.vn/samsung-produces-2-billionth-mobile-phone-in-viet-nam-1112508271304324.htm"
+    },
+    {
+      "name": "VnExpress International (e.vnexpress.net): Samsung's new foldables attract Vietnamese buyers with promotions (18 Aug 2026)",
+      "url": "https://e.vnexpress.net/news/tech/tech-news/samsung-s-new-foldables-attract-vietnamese-buyers-with-promotions-5109976.html"
+    },
+    {
+      "name": "VnExpress (vnexpress.net): Giá iPhone 18 Pro Max giảm nhẹ sau 6 tuần mở bán (12/11/2026)",
+      "url": "https://vnexpress.net/gia-iphone-18-pro-max-giam-nhe-sau-6-tuan-mo-ban-5143975.html"
+    },
+    {
+      "name": "Apple Support (support.apple.com): iPhone models compatible with iOS 27",
+      "url": "https://support.apple.com/guide/iphone/iphone-models-compatible-with-ios-27-iphe3fa5df43/ios"
+    }
   ]
 }

@@ -172,5 +172,27 @@
       "q": "Mua iPad xách tay có dùng được ở Việt Nam không?",
       "a": "Dùng được bình thường, phần cứng bản Wi-Fi giống nhau ở mọi thị trường. Khác biệt nằm ở bảo hành: hàng VN/A được nhận ở mọi trung tâm ủy quyền trong nước, còn máy xách tay do cửa hàng tự bảo hành, thường vài tháng và chỉ tại nơi bán. Với máy 4G đời cũ thì nên hỏi thêm về băng tần mạng trước khi mua."
     }
+  ],
+  "sources": [
+    {
+      "name": "Apple Support Việt Nam (support.apple.com): Khả năng tương thích với Apple Pencil",
+      "url": "https://support.apple.com/vi-vn/108937"
+    },
+    {
+      "name": "Apple (apple.com/vn): Apple Pencil",
+      "url": "https://www.apple.com/vn/apple-pencil/"
+    },
+    {
+      "name": "Apple Việt Nam (apple.com/vn): So sánh các mẫu iPad",
+      "url": "https://www.apple.com/vn/ipad/compare/"
+    },
+    {
+      "name": "Apple (checkcoverage.apple.com): Kiểm tra quyền được hỗ trợ (nhập số sê-ri)",
+      "url": "https://checkcoverage.apple.com/vn/vi/"
+    },
+    {
+      "name": "Apple (apple.com): Bảo hành giới hạn một (1) năm của Apple - iOS (Việt Nam, bản tiếng Việt)",
+      "url": "https://www.apple.com/legal/warranty/products/ios-warranty-rest-of-apac-vietnamese.html"
+    }
   ]
 }

@@ -12,11 +12,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "iPhone từ XS trở lên, các dòng Samsung Galaxy S và Z đời gần đây, Google Pixel, và ngày càng nhiều flagship của các hãng Trung Quốc. Kiểm tra nhanh trên iPhone: **Cài đặt › Di động**, nếu có mục thêm eSIM là máy hỗ trợ."
+          "text": "iPhone XR, XS trở lên, các dòng Samsung Galaxy S và Z đời gần đây, Google Pixel, và ngày càng nhiều flagship của các hãng Trung Quốc. Kiểm tra nhanh trên iPhone: **Cài đặt › Di động**, nếu có mục thêm eSIM là máy hỗ trợ."
         },
         {
           "type": "p",
-          "text": "⚠️ Hai trường hợp hay gặp vấn đề: **bản nội địa Trung Quốc** của một số dòng máy không có phần cứng eSIM, và **máy lock** khóa mạng nước ngoài thường không kích hoạt được profile của nhà mạng Việt Nam. Nếu đang mua máy cũ, đây là thứ nên thử ngay tại chỗ — xem thêm [bài kiểm tra iPhone cũ](/kinh-nghiem-mua-iphone-cu)."
+          "text": "⚠️ Hai trường hợp hay gặp vấn đề: **bản nội địa Trung Quốc đời cũ** không có phần cứng eSIM (các đời gần đây như iPhone 17e, Air, 18 Pro, 18 Pro Max và Duo đều hỗ trợ eSIM), và **máy lock** khóa mạng nước ngoài thường không kích hoạt được profile của nhà mạng Việt Nam. Nếu đang mua máy cũ, đây là thứ nên thử ngay tại chỗ — xem thêm [bài kiểm tra iPhone cũ](/kinh-nghiem-mua-iphone-cu)."
         }
       ]
     },
@@ -49,7 +49,7 @@
         },
         {
           "type": "p",
-          "text": "Một số nhà mạng cho chuyển ngay trong ứng dụng hoặc bằng tính năng chuyển eSIM giữa hai iPhone; một số bắt ra cửa hàng cấp lại profile. ⚠️ Hãy hỏi trước khi đổi máy, và **đừng khôi phục cài đặt gốc máy cũ** cho đến khi eSIM đã chạy trên máy mới."
+          "text": "Một số nhà mạng cho chuyển ngay trong ứng dụng hoặc bằng tính năng chuyển eSIM giữa hai iPhone; một số bắt ra cửa hàng cấp lại profile. ⚠️ Hãy hỏi trước khi đổi máy, và **đừng khôi phục cài đặt gốc máy cũ** cho đến khi eSIM đã chạy trên máy mới. Theo Thông tư 08/2026/TT-BKHCN (có hiệu lực từ 15/4/2026), SIM và eSIM của người nước ngoài dùng hộ chiếu được xác thực bằng sinh trắc học khuôn mặt, và khi chuyển số sang máy mới thì phải xác thực khuôn mặt lại; trong lúc chưa xong, cuộc gọi đi và tin nhắn đi bị tạm dừng."
         }
       ]
     },
@@ -88,7 +88,7 @@
     },
     {
       "q": "Máy nào dùng được eSIM?",
-      "a": "iPhone từ XS trở lên, Samsung Galaxy S và Z đời gần đây, Google Pixel và nhiều flagship khác. Kiểm tra trong Cài đặt › Di động xem có mục thêm eSIM không. Bản nội địa Trung Quốc của một số dòng không có phần cứng eSIM, và máy lock thường không kích hoạt được."
+      "a": "iPhone XR, XS trở lên, Samsung Galaxy S và Z đời gần đây, Google Pixel và nhiều flagship khác. Kiểm tra trong Cài đặt › Di động xem có mục thêm eSIM không. Bản nội địa Trung Quốc đời cũ không có phần cứng eSIM (đời gần đây thì có), và máy lock thường không kích hoạt được."
     },
     {
       "q": "Dùng eSIM sóng có yếu hơn SIM thường không?",
@@ -97,6 +97,28 @@
     {
       "q": "Máy hỏng mất eSIM thì lấy lại số thế nào?",
       "a": "Ra cửa hàng giao dịch của nhà mạng với CCCD để được cấp lại profile cho máy mới. Đây là lý do nên để thuê bao đứng đúng tên mình — thuê bao đứng tên người khác sẽ rắc rối đúng vào lúc bạn cần nhất."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Viettel (esim.viettel.vn): eSIM Viettel, chuyển đổi SIM sang eSIM",
+      "url": "https://esim.viettel.vn/"
+    },
+    {
+      "name": "MobiFone (mobifone.vn): eSIM",
+      "url": "https://www.mobifone.vn/esim"
+    },
+    {
+      "name": "Bộ Khoa học và Công nghệ (qua luatvietnam.vn): Thông tư 08/2026/TT-BKHCN hướng dẫn xác thực thông tin thuê bao di động (31/03/2026)",
+      "url": "https://luatvietnam.vn/dan-su/thong-tu-08-2026-tt-bkhcn-huong-dan-xac-thuc-thong-tin-thue-bao-di-dong-mat-dat-430575-d1.html"
+    },
+    {
+      "name": "VietNamNet (vietnamnet.vn): Vietnam to require facial biometrics when switching mobile devices (23/01/2026)",
+      "url": "https://vietnamnet.vn/en/vietnam-to-require-facial-biometrics-when-switching-mobile-devices-2484267.html"
+    },
+    {
+      "name": "Apple Support (support.apple.com): Using eSIM with your iPhone in China mainland",
+      "url": "https://support.apple.com/123879"
     }
   ]
 }

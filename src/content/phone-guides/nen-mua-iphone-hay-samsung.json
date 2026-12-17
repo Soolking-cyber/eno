@@ -40,7 +40,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Samsung lắp ráp phần lớn sản lượng toàn cầu tại Bắc Ninh và Thái Nguyên, và chính sách giá trong nước phản ánh điều đó: khuyến mãi mạnh, dòng tầm trung rất đáng tiền, và mức giảm giá trong năm sâu hơn Apple. Apple không sản xuất tại Việt Nam và giữ giá gần mức niêm yết lâu hơn sau khi mở bán."
+          "text": "Samsung lắp ráp một phần rất lớn sản lượng toàn cầu tại Bắc Ninh và Thái Nguyên, và chính sách giá trong nước phản ánh điều đó: khuyến mãi mạnh, dòng tầm trung rất đáng tiền, và mức giảm giá trong năm sâu hơn Apple. Apple không sản xuất tại Việt Nam và giữ giá gần mức niêm yết lâu hơn sau khi mở bán."
         },
         {
           "type": "p",
@@ -75,7 +75,7 @@
     },
     {
       "q": "Samsung sản xuất tại Việt Nam thì có rẻ hơn không?",
-      "a": "Samsung lắp ráp phần lớn sản lượng toàn cầu tại Bắc Ninh và Thái Nguyên, và chính sách giá cùng khuyến mãi trong nước rõ ràng mạnh tay hơn, nhất là ở phân khúc tầm trung. Ở phân khúc cao cấp nhất thì hai hãng gần như ngang nhau."
+      "a": "Samsung lắp ráp một phần rất lớn sản lượng toàn cầu tại Bắc Ninh và Thái Nguyên, và chính sách giá cùng khuyến mãi trong nước rõ ràng mạnh tay hơn, nhất là ở phân khúc tầm trung. Ở phân khúc cao cấp nhất thì hai hãng gần như ngang nhau."
     },
     {
       "q": "Máy nào dễ sửa hơn ở Việt Nam?",
@@ -88,6 +88,24 @@
     {
       "q": "Điện thoại nào đáng tiền nhất ở Việt Nam hiện nay?",
       "a": "Với đa số ngân sách, đó là một máy Samsung hoặc Xiaomi tầm trung mua mới còn bảo hành chính hãng, hoặc một flagship đời trước trong vài tuần sau khi đời mới mở bán. Flagship đời cũ luôn là thời điểm đáng tiền nhất của thị trường này."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Báo điện tử Chính phủ (en.baochinhphu.vn): Samsung produces 2-billionth mobile phone in Viet Nam (27/08/2025)",
+      "url": "https://en.baochinhphu.vn/samsung-produces-2-billionth-mobile-phone-in-viet-nam-1112508271304324.htm"
+    },
+    {
+      "name": "VnExpress (vnexpress.net): Giá mua Galaxy Z Fold8 thấp hơn niêm yết chục triệu đồng (16/08/2026)",
+      "url": "https://vnexpress.net/gia-mua-galaxy-z-fold8-thap-hon-niem-yet-chuc-trieu-dong-5109145.html"
+    },
+    {
+      "name": "VnExpress (vnexpress.net): Giá iPhone 18 Pro Max giảm nhẹ sau 6 tuần mở bán (12/11/2026)",
+      "url": "https://vnexpress.net/gia-iphone-18-pro-max-giam-nhe-sau-6-tuan-mo-ban-5143975.html"
+    },
+    {
+      "name": "Thanh Niên (thanhnien.vn): Người Việt chi bộn cho smartphone gập (08/08/2026)",
+      "url": "https://thanhnien.vn/nguoi-viet-chi-bon-cho-smartphone-gap-185260808114605536.htm"
     }
   ]
 }

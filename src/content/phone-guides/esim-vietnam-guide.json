@@ -16,7 +16,7 @@
         },
         {
           "type": "p",
-          "text": "On the handset side, iPhone XS and later support eSIM, as do recent Samsung Galaxy S and Z models, Google Pixel and a growing set of Chinese flagships. ⚠️ Two exceptions catch people out: some mainland-China market variants ship without eSIM hardware entirely, and a carrier-locked máy lock unit usually cannot activate a Vietnamese profile at all."
+          "text": "On the handset side, iPhone XR, XS and later support eSIM, as do recent Samsung Galaxy S and Z models, Google Pixel and a growing set of Chinese flagships. ⚠️ Two exceptions catch people out: older mainland-China market models ship without eSIM hardware (recent ones, such as the iPhone 17e, Air, 18 Pro, 18 Pro Max and Duo, support eSIM), and a carrier-locked máy lock unit usually cannot activate a Vietnamese profile at all."
         }
       ]
     },
@@ -33,7 +33,7 @@
           "items": [
             "Bring the original document itself, not a photocopy or a photo of it.",
             "Bring the phone — the QR profile is installed there and then, and a failed install is much easier to fix at the counter.",
-            "Expect biometric or photo capture as part of registration; this is now routine.",
+            "Expect biometric or photo capture as part of registration; this is now routine. Under Circular 08/2026/TT-BKHCN (in force since 15 April 2026), a foreign passport holder’s SIM or eSIM is verified with facial biometrics, and moving the number to a new phone triggers face re-verification, with outgoing calls and SMS paused until it is done.",
             "Keep the QR code and any activation paperwork. Some profiles can only be installed once."
           ]
         },
@@ -84,7 +84,7 @@
     },
     {
       "q": "Does an imported iPhone work with Vietnamese eSIM?",
-      "a": "An unlocked international unit does. Two exceptions: some mainland-China market variants have no eSIM hardware, and a carrier-locked unit generally cannot activate a Vietnamese profile. Check the model number before buying."
+      "a": "An unlocked international unit does. Two exceptions: older mainland-China market models have no eSIM hardware, and a carrier-locked unit generally cannot activate a Vietnamese profile. Check the model number before buying."
     },
     {
       "q": "Do I need a Vietnamese phone number?",
@@ -97,6 +97,28 @@
     {
       "q": "Is an airport tourist SIM a good deal?",
       "a": "It is convenient and usually more expensive than the same operator’s standard prepaid plan bought at a store in town. If you are staying more than a few days, the town store is worth the trip."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Viettel (esim.viettel.vn): eSIM Viettel, convert SIM to eSIM",
+      "url": "https://esim.viettel.vn/"
+    },
+    {
+      "name": "MobiFone (mobifone.vn): eSIM",
+      "url": "https://www.mobifone.vn/esim"
+    },
+    {
+      "name": "Viettel Data (vietteldata.vn): Complete Guide to Viettel eSIM for Tourists in Vietnam (updated 23 May 2026)",
+      "url": "https://www.vietteldata.vn/tin-tuc/viettel-esim-vietnam-tourist-plans-guide"
+    },
+    {
+      "name": "Ministry of Science and Technology via LuatVietnam (luatvietnam.vn): Thông tư 08/2026/TT-BKHCN on mobile subscriber verification (31/03/2026)",
+      "url": "https://luatvietnam.vn/dan-su/thong-tu-08-2026-tt-bkhcn-huong-dan-xac-thuc-thong-tin-thue-bao-di-dong-mat-dat-430575-d1.html"
+    },
+    {
+      "name": "Apple Support (support.apple.com): Using eSIM with your iPhone in China mainland",
+      "url": "https://support.apple.com/123879"
     }
   ]
 }

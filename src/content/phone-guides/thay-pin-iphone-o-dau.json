@@ -167,5 +167,31 @@
       "q": "Thay pin ngoài rồi thì Apple còn bảo hành không?",
       "a": "Máy còn hạn bảo hành mà thay pin ngoài thì mất quyền lợi với những hư hỏng liên quan tới linh kiện không chính hãng đó, và trung tâm ủy quyền có thể từ chối sửa nếu linh kiện lắp thêm gây cản trở. Máy đã hết hạn bảo hành thì không còn gì để mất theo nghĩa đó, và lựa chọn quay về thuần túy là chất lượng pin với giá tiền."
     }
+  ],
+  "sources": [
+    {
+      "name": "Apple Support Việt Nam (support.apple.com): Pin và hiệu năng của iPhone",
+      "url": "https://support.apple.com/vi-vn/101575"
+    },
+    {
+      "name": "Apple Support Việt Nam (support.apple.com): Giới thiệu về pin chính hãng của iPhone",
+      "url": "https://support.apple.com/vi-vn/103269"
+    },
+    {
+      "name": "Thanh Niên (thanhnien.vn): Điều gì xảy ra nếu thay pin iPhone không chính hãng? (12/07/2025)",
+      "url": "https://thanhnien.vn/dieu-gi-xay-ra-neu-thay-pin-iphone-khong-chinh-hang-185250708183755463.htm"
+    },
+    {
+      "name": "VnExpress (vnexpress.net): Chiêu kích pin đánh lừa người mua iPhone cũ (16/09/2023)",
+      "url": "https://vnexpress.net/chieu-kich-pin-danh-lua-nguoi-mua-iphone-cu-4652885.html"
+    },
+    {
+      "name": "Apple (apple.com): Bảo hành giới hạn một (1) năm của Apple - iOS (Việt Nam, bản tiếng Việt)",
+      "url": "https://www.apple.com/legal/warranty/products/ios-warranty-rest-of-apac-vietnamese.html"
+    },
+    {
+      "name": "Apple Support Việt Nam (support.apple.com): Giới thiệu về khả năng chống nước, tia nước bắn và bụi của iPhone",
+      "url": "https://support.apple.com/vi-vn/108039"
+    }
   ]
 }

@@ -52,7 +52,7 @@
         },
         {
           "type": "p",
-          "text": "**Worth considering instead:** the 17 Pro itself, bought now. It is the single best value in the Vietnamese market in the weeks after a launch — the outgoing flagship, heavily discounted new and plentiful second-hand, with years of software support ahead of it."
+          "text": "**Worth considering instead:** the 17 Pro itself, bought now. It is the single best value in the Vietnamese market in the weeks after a launch — the outgoing flagship, often cheaper new than at launch and plentiful second-hand, with years of software support ahead of it."
         }
       ]
     },
@@ -98,7 +98,25 @@
     },
     {
       "q": "How long will the iPhone 17 keep getting updates?",
-      "a": "Apple has historically supported iPhones with major iOS releases for five to six years from launch, plus security updates beyond that. A 17 Pro bought today has most of that window ahead of it."
+      "a": "Apple has supported iPhones with iOS updates for seven years or more from launch (iOS 27 still supports the 2019 iPhone 11). A 17 Pro bought today has most of that window ahead of it."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Apple Newsroom (apple.com): Apple debuts iPhone 18 Pro and iPhone 18 Pro Max (9 Sep 2026)",
+      "url": "https://apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/"
+    },
+    {
+      "name": "Apple Newsroom (apple.com): Apple unveils iPhone Duo (9 Sep 2026)",
+      "url": "https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/"
+    },
+    {
+      "name": "VietNamNet (vietnamnet.vn): Apple reveals Vietnam prices for iPhone 18 Pro and foldable Duo (10 Sep 2026)",
+      "url": "https://vietnamnet.vn/en/apple-reveals-vietnam-prices-for-iphone-18-pro-and-foldable-duo-2553978.html"
+    },
+    {
+      "name": "Apple Support (support.apple.com): iPhone models compatible with iOS 27",
+      "url": "https://support.apple.com/guide/iphone/iphone-models-compatible-with-ios-27-iphe3fa5df43/ios"
     }
   ]
 }

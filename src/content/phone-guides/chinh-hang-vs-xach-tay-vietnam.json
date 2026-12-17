@@ -36,7 +36,7 @@
           "type": "ul",
           "items": [
             "**Who repairs it.** VN/A: any authorised service centre, free within warranty. Xách tay: the shop that sold it, on its own terms, usually 6–12 months and often “1-for-1 exchange in the first month, repair after that”.",
-            "**The invoice.** VN/A comes with a red VAT invoice as a matter of course. Import shops frequently cannot issue one, which matters for company purchases and for the airport VAT refund.",
+            "**The invoice.** VN/A comes with a red VAT invoice as a matter of course. Import shops frequently cannot issue one, which matters for company purchases. The airport VAT refund needs the shop’s VAT-refund invoice-and-declaration form (Circular 84/2026/TT-BTC), shown to customs before departure, not just a red invoice.",
             "**Resale.** A VN/A unit sells faster and for more on the Vietnamese second-hand market, because the next buyer is making this same calculation. Budget a meaningful part of the price gap back at resale.",
             "**Some Japanese units.** J/A iPhones have a camera shutter sound that cannot be turned off, a regulatory requirement there. It is a small thing that annoys people daily."
           ]
@@ -53,7 +53,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Do not rely on the sign, the listing or the salesperson. Open **Settings › General › About** and read the **Model Number** line. It is written at manufacture and no shop can change it. Then cross-check the IMEI shown on the phone against the box and against Apple’s own coverage-check page, which also tells you the warranty expiry — the single most useful number when you are being told a unit is “new”."
+          "text": "Do not rely on the sign, the listing or the salesperson. Open **Settings › General › About** and read the **Model Number** line. It is written at manufacture and no shop can change it. Then match the IMEI shown on the phone against the box, and check the serial number on Apple’s own coverage page (or in Settings › General › AppleCare & Warranty), which also tells you the warranty expiry — the single most useful number when you are being told a unit is “new”."
         },
         {
           "type": "p",
@@ -95,7 +95,7 @@
     },
     {
       "q": "Does a xách tay iPhone work on Vietnamese networks?",
-      "a": "Yes, provided it is an unlocked international unit. All four Vietnamese networks are supported, including eSIM on models that have it. Two exceptions: a carrier-locked máy lock needs a SIM adapter or is tied to one network, and some mainland-China market variants ship without eSIM hardware at all."
+      "a": "Yes, provided it is an unlocked international unit. All four Vietnamese networks are supported, including eSIM on models that have it. Two exceptions: a carrier-locked máy lock needs a SIM adapter or is tied to one network, and older mainland-China market models ship without eSIM hardware (recent ones support it)."
     },
     {
       "q": "How much cheaper is xách tay?",
@@ -103,11 +103,33 @@
     },
     {
       "q": "Can I get Apple warranty service in Vietnam on a phone bought abroad?",
-      "a": "Apple’s limited warranty is generally honoured only in the country of purchase for iPhones, so an authorised centre here will usually decline a US or Singapore unit. That is the practical meaning of the price gap, and it is why the shop’s own warranty terms matter so much on an import."
+      "a": "Apple’s limited warranty for iPhones may be restricted to the country of purchase, so an authorised centre here may decline a US or Singapore unit. That is the practical meaning of the price gap, and it is why the shop’s own warranty terms matter so much on an import."
     },
     {
       "q": "Is it worth paying more for VN/A if I only stay six months?",
       "a": "Often not, if the saving is material to you and the import shop is established. The calculation changes if the phone is essential to your work, because a non-warranty repair here can take weeks and the replacement cost is yours."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Apple (apple.com): Apple Limited One-Year Warranty, Vietnam (version of 1 March 2023)",
+      "url": "https://www.apple.com/legal/warranty/products/ios-warranty-rest-of-apac-vietnamese.html"
+    },
+    {
+      "name": "Apple Support (support.apple.com): Find the model number of your iPhone, iPad, or iPod touch",
+      "url": "https://support.apple.com/en-nz/106343"
+    },
+    {
+      "name": "Apple Support (support.apple.com): Find information about your warranty or AppleCare plan",
+      "url": "https://support.apple.com/en-us/102607"
+    },
+    {
+      "name": "Apple Support (support.apple.com): Using eSIM with your iPhone in China mainland",
+      "url": "https://support.apple.com/123879"
+    },
+    {
+      "name": "Báo Lào Cai (baolaocai.vn): Quy định mới về hoàn thuế GTGT hàng hóa người nước ngoài mang theo khi xuất cảnh (09/07/2026, Thông tư 84/2026/TT-BTC)",
+      "url": "https://baolaocai.vn/quy-dinh-moi-ve-hoan-thue-gtgt-hang-hoa-nguoi-nuoc-ngoai-mang-theo-khi-xuat-canh-post903534.html"
     }
   ]
 }

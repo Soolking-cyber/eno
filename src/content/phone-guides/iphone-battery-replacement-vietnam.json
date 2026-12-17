@@ -117,7 +117,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "A paid, out-of-warranty battery replacement is normally available at an authorised service provider whatever your model number is — LL/A, ZA/A and J/A handsets are serviced here routinely. What does not reliably travel is free in-warranty service: Apple’s iPhone warranty is generally honoured in the country of purchase, so a battery replaced under warranty at home may well be a paid job here. Ask before you hand the phone over rather than after the quote. Independent shops do not care where a handset came from at all."
+          "text": "A paid, out-of-warranty battery replacement is normally available at an authorised service provider whatever your model number is — LL/A, ZA/A and J/A handsets are serviced here routinely. What does not reliably travel is free in-warranty service: Apple’s iPhone warranty may be restricted to the country of purchase, so a battery replaced under warranty at home may well be a paid job here. Ask before you hand the phone over rather than after the quote. Independent shops do not care where a handset came from at all."
         },
         {
           "type": "p",
@@ -149,7 +149,7 @@
     },
     {
       "q": "Can I get an iPhone bought overseas repaired in Vietnam?",
-      "a": "Yes for a paid out-of-warranty battery replacement — authorised service providers handle LL/A, ZA/A and J/A handsets routinely, and independent shops do not care at all. Free in-warranty service is the exception, because Apple generally honours the iPhone warranty in the country of purchase. Ask which applies before you leave the phone."
+      "a": "Yes for a paid out-of-warranty battery replacement — authorised service providers handle LL/A, ZA/A and J/A handsets routinely, and independent shops do not care at all. Free in-warranty service is the exception, because Apple’s iPhone warranty may be restricted to the country of purchase. Ask which applies before you leave the phone."
     },
     {
       "q": "Is it safe to replace an iPhone battery at a small shop in Vietnam?",
@@ -162,6 +162,32 @@
     {
       "q": "How long does an iPhone battery replacement take in Vietnam?",
       "a": "An independent shop typically does it in about thirty minutes to an hour while you wait. An authorised service provider may finish the same day for a current model, or keep the phone for several days if the part has to be ordered — worth asking about before you commit, especially for an older handset."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Apple Support (support.apple.com): iPhone battery and performance",
+      "url": "https://support.apple.com/en-us/101575"
+    },
+    {
+      "name": "Apple Support (support.apple.com): About the battery and performance of iPhone 11 and later",
+      "url": "https://support.apple.com/en-us/106348"
+    },
+    {
+      "name": "Apple (apple.com): Maximizing battery performance",
+      "url": "https://www.apple.com/batteries/maximizing-performance/"
+    },
+    {
+      "name": "Apple (apple.com): AppleCare",
+      "url": "https://www.apple.com/applecare/"
+    },
+    {
+      "name": "Apple Support Việt Nam (support.apple.com): Giới thiệu về pin chính hãng của iPhone",
+      "url": "https://support.apple.com/vi-vn/103269"
+    },
+    {
+      "name": "Apple Support (support.apple.com): iPhone Parts and Service History",
+      "url": "https://support.apple.com/en-us/102658"
     }
   ]
 }

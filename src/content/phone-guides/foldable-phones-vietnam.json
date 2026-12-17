@@ -2,9 +2,9 @@
   "slug": "foldable-phones-vietnam",
   "title": "Foldable phones in Vietnam — iPhone Duo vs Galaxy Z Fold",
   "description": "What folding phones cost in Vietnam, what actually fails on them, what an out-of-warranty screen repair means here, and the case for waiting for a second generation rather than buying a first.",
-  "h1": "Foldable phones in Vietnam: Apple’s first against Samsung’s seventh",
+  "h1": "Foldable phones in Vietnam: Apple’s first against Samsung’s eighth",
   "eyebrow": "Comparison",
-  "intro": "Apple’s foldable iPhone Duo goes on sale in Vietnam on 23 October 2026, up against a Samsung line that has been iterating since 2019 and is now in its seventh generation. This guide covers what folding phones actually cost here, what fails on them, what a repair costs when it does, and the specific reasons to wait for a second generation rather than buy a first.",
+  "intro": "Apple’s foldable iPhone Duo has been on sale in Vietnam since 23 October 2026, with stock short at launch, up against a Samsung line that has been iterating since 2019 and is now in its eighth generation. This guide covers what folding phones actually cost here, what fails on them, what a repair costs when it does, and the specific reasons to wait for a second generation rather than buy a first.",
   "sections": [
     {
       "id": "whats-available",
@@ -16,7 +16,7 @@
         },
         {
           "type": "p",
-          "text": "The iPhone Duo is sold under that name rather than as an “iPhone 18 Fold”, though shops and sellers write it both ways in their own listings. Pre-orders open at 7pm on 16 October and deliveries begin on 23 October; its top storage tier is the first iPhone sold officially in Vietnam above 100 million đồng. Apple Vietnam’s prices for every storage tier are on [the iPhone Duo page](/iphone-duo-vietnam)."
+          "text": "The iPhone Duo is sold under that name rather than as an “iPhone 18 Fold”, though shops and sellers write it both ways in their own listings. Pre-orders opened at 7pm on 16 October and deliveries began on 23 October, though stock was short at launch; its top storage tier is the first iPhone sold officially in Vietnam above 100 million đồng. Apple Vietnam’s prices for every storage tier are on [the iPhone Duo page](/iphone-duo-vietnam)."
         }
       ]
     },
@@ -32,7 +32,7 @@
           "type": "ul",
           "items": [
             "**The inner display.** The folding layer is softer than glass and the crease region is the weak point. It is also the most expensive part on the phone.",
-            "**The hinge.** Grit is the enemy, and Vietnam supplies plenty of it — dust, sand, and the rain that carries both. Early generations across the category struggled here; recent designs are considerably better sealed.",
+            "**The hinge.** Grit is the enemy, and Vietnam supplies plenty of it — dust, sand, and the rain that carries both. Early generations across the category struggled here; recent designs are better sealed against water, but dust can still reach the hinge.",
             "**The screen protector.** The factory-fitted inner film is part of the display assembly, not an accessory. Peeling it off yourself damages the screen, and that is not covered by any warranty."
           ]
         }
@@ -60,7 +60,7 @@
           "type": "ul",
           "items": [
             "**Wait** if replacing the phone would hurt. First-generation hardware in a category defined by mechanical wear is the textbook case for letting somebody else find the problems.",
-            "**Samsung is the lower-risk fold** today purely on iteration count — seven generations of hinge and screen revisions, a domestic manufacturing presence, and official service centres that handle folds routinely. It also discounts hard a few months after each launch, which a launch-week Apple product does not.",
+            "**Samsung is the lower-risk fold** today purely on iteration count — eight generations of hinge and screen revisions, a domestic manufacturing presence, and official service centres that handle folds routinely. It also discounts hard a few months after each launch, which a launch-week Apple product does not.",
             "**A flip is the cheaper way in.** If the appeal is the form factor rather than the tablet screen, the flip style costs far less and carries the same novelty.",
             "**Buy the Duo** if you want it, can absorb a repair, and value the iOS ecosystem enough that a Samsung fold is not a substitute. That is a legitimate position — just make it knowingly."
           ]
@@ -70,12 +70,12 @@
   ],
   "faqs": [
     {
-      "q": "When does the iPhone Duo go on sale in Vietnam?",
-      "a": "Pre-orders open at 7pm on 16 October 2026 and deliveries begin on 23 October 2026. Listings before that date are pre-orders whatever the retailer’s page says, and its top storage tier is the first iPhone sold officially in Vietnam above 100 million đồng."
+      "q": "When did the iPhone Duo go on sale in Vietnam?",
+      "a": "Pre-orders opened at 7pm on 16 October 2026 and deliveries began on 23 October 2026, though stock was short at launch. Listings from before that date were pre-orders whatever the retailer’s page said, and its top storage tier is the first iPhone sold officially in Vietnam above 100 million đồng."
     },
     {
       "q": "Are folding phones durable enough for daily use in Vietnam?",
-      "a": "Recent generations are considerably better sealed than early ones, but the inner screen and hinge remain the parts that fail, and dust, sand and rain are all plentiful here. No honest durability claim can be made about a model that launched days ago — which is itself the argument for waiting."
+      "a": "Recent generations are better sealed against water than early ones, but dust can still reach the hinge, the inner screen and hinge remain the parts that fail, and dust, sand and rain are all plentiful here. The Duo has only been on sale a few weeks, so there is little real-world durability data yet — which is itself the argument for waiting. AppleCare+ prices the cover layer and the inner display separately."
     },
     {
       "q": "How much does it cost to repair a folding screen?",
@@ -83,7 +83,7 @@
     },
     {
       "q": "iPhone Duo or Samsung Galaxy Z Fold?",
-      "a": "On engineering maturity alone, Samsung — it is seven generations into the same problem, manufactures in Vietnam, and discounts substantially a few months after launch. Choose the Duo if iOS matters enough that a Samsung is not a substitute and you can absorb a repair."
+      "a": "On engineering maturity alone, Samsung — it is eight generations into the same problem, manufactures in Vietnam, and discounts substantially a few months after launch. Choose the Duo if iOS matters enough that a Samsung is not a substitute and you can absorb a repair."
     },
     {
       "q": "Can I remove the screen protector on a folding phone?",
@@ -92,6 +92,32 @@
     {
       "q": "Is a flip phone cheaper than a fold?",
       "a": "Considerably. Flip-style models fold into a pocket square rather than opening to a tablet screen, and they sit well below book-style folds on price while offering the same novelty. If the large inner display is not the point for you, it is the cheaper way into the category."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Apple Newsroom (apple.com): Apple unveils iPhone Duo (9 Sep 2026)",
+      "url": "https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/"
+    },
+    {
+      "name": "VietNamNet (vietnamnet.vn): Apple's first foldable iPhone to go on sale in Vietnam from Oct 23 (10 Sep 2026)",
+      "url": "https://vietnamnet.vn/en/apple-s-first-foldable-iphone-to-go-on-sale-in-vietnam-from-oct-23-2553931.html"
+    },
+    {
+      "name": "VnExpress International (e.vnexpress.net): Apple's most expensive iPhone in Vietnam requires nearly $1,200 deposit for preorders (19 Oct 2026)",
+      "url": "https://e.vnexpress.net/news/tech/tech-news/apple-s-most-expensive-iphone-in-vietnam-requires-nearly-1-200-deposit-for-preorders-5133235.html"
+    },
+    {
+      "name": "VnExpress International (e.vnexpress.net): Samsung's new foldables attract Vietnamese buyers with promotions (18 Aug 2026)",
+      "url": "https://e.vnexpress.net/news/tech/tech-news/samsung-s-new-foldables-attract-vietnamese-buyers-with-promotions-5109976.html"
+    },
+    {
+      "name": "iFixit (ifixit.com): Galaxy Z Fold8 teardown: Samsung's best foldable still has a hinge problem (13 Aug 2026)",
+      "url": "https://www.ifixit.com/News/118647/galaxy-z-fold8-teardown-samsungs-best-foldable-still-has-a-hinge-problem"
+    },
+    {
+      "name": "Apple (apple.com): AppleCare fees and deductibles",
+      "url": "https://www.apple.com/legal/applecare/fees-deductibles/"
     }
   ]
 }

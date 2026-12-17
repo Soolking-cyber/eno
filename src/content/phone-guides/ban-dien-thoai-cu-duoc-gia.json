@@ -39,7 +39,7 @@
         {
           "type": "ul",
           "items": [
-            "**Tình trạng pin** là con số ai cũng hỏi đầu tiên. Trên 90% là điểm cộng; dưới 80% máy bắt đầu hiện cảnh báo bảo dưỡng và người mua trừ thẳng tiền thay pin. Nếu máy đang sát mốc đó, cân nhắc [thay pin trước khi bán](/thay-pin-iphone-o-dau) — nhưng chỉ pin chính hãng mới được trả tiền, pin ngoài thường làm tụt hạng máy chứ không nâng.",
+            "**Tình trạng pin** là con số ai cũng hỏi đầu tiên. Trên 90% là điểm cộng; dưới 80% Apple coi pin là đã chai, iOS có thể khuyên đi bảo dưỡng pin và người mua trừ thẳng tiền thay pin. Nếu máy đang sát mốc đó, cân nhắc [thay pin trước khi bán](/thay-pin-iphone-o-dau) — nhưng chỉ pin chính hãng mới được trả tiền, pin ngoài thường làm tụt hạng máy chứ không nâng.",
             "**Còn zin hay đã bung.** Cài đặt › Cài đặt chung › Giới thiệu có mục lịch sử linh kiện và dịch vụ; màn hình hay pin thay ngoài hệ thống hiện ở đó và không xóa được. Khai trước trong tin đăng vẫn hơn để người mua phát hiện lúc gặp mặt — mất cả khách lẫn buổi hẹn.",
             "**Màn hình:** ám vàng, ám xanh, hở sáng viền, điểm chết, lưu ảnh. Đây là thứ bị soi kỹ nhất vì sửa đắt nhất, nên chủ động chụp nền trắng và nền đen đưa vào tin đăng.",
             "**Ngoại hình:** móp góc bị trừ nặng hơn xước lưng, vì móp góc là dấu hiệu máy từng rơi và người mua sẽ nghi cả phần bên trong. Cong máy và hở khe là hai thứ khiến cửa hàng hạ hẳn một bậc.",
@@ -59,7 +59,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Giao dịch đổ vỡ ngay tại chỗ hẹn thường không phải vì giá, mà vì một lỗi duy nhất: máy đã xóa nhưng chưa đăng xuất iCloud. Người mua bật lên gặp màn hình khóa kích hoạt, và không ai mở được — không cửa hàng nào, không dịch vụ nào. Máy dính iCloud gần như không bán được, và mọi lời chào “mở được iCloud” đều nên hiểu là chuyện khác."
+          "text": "Giao dịch đổ vỡ ngay tại chỗ hẹn thường không phải vì giá, mà vì một lỗi duy nhất: máy đã xóa nhưng chưa đăng xuất iCloud. Người mua bật lên gặp màn hình khóa kích hoạt, và chỉ chủ cũ mới gỡ được — người mua hay cửa hàng đều không làm được, còn Apple chỉ hỗ trợ khi chủ máy xuất trình được chứng từ mua hàng. Máy dính iCloud gần như không bán được, và mọi lời chào “mở được iCloud” đều nên hiểu là chuyện khác."
         },
         {
           "type": "p",
@@ -120,7 +120,7 @@
         },
         {
           "type": "p",
-          "text": "Mốc 80% pin là một cái bậc chứ không phải đường dốc: máy báo 81% là máy dùng tốt, cũng chiếc đó ở 79% là máy đang bị hệ điều hành nhắc thay pin. Pin đang ở khoảng tám mươi hai, tám mươi ba mà còn chần chừ vài tháng thì thực chất là đang chọn bán ở phía bên kia của cái bậc đó."
+          "text": "Mốc 80% pin là một cái bậc chứ không phải đường dốc: máy báo 81% là máy dùng tốt, cũng chiếc đó ở 79% là máy mà Apple coi là pin đã chai và iOS có thể nhắc đi bảo dưỡng. Pin đang ở khoảng tám mươi hai, tám mươi ba mà còn chần chừ vài tháng thì thực chất là đang chọn bán ở phía bên kia của cái bậc đó."
         },
         {
           "type": "p",
@@ -140,7 +140,7 @@
     },
     {
       "q": "Pin bao nhiêu phần trăm thì bán vẫn được giá?",
-      "a": "Trên 90% là điểm cộng rõ. Từ 85% đến 90% vẫn bán bình thường. Dưới 80% máy hiện cảnh báo bảo dưỡng và người mua trừ thẳng tiền thay pin, nên khoảng rơi qua mốc đó lớn hơn hai phần trăm nghe có vẻ. Nếu định thay pin cho được giá thì phải là pin chính hãng, pin ngoài thường bị trừ ngược."
+      "a": "Trên 90% là điểm cộng rõ. Từ 85% đến 90% vẫn bán bình thường. Dưới 80% Apple coi pin là đã chai, iOS có thể khuyên đi bảo dưỡng pin và người mua trừ thẳng tiền thay pin, nên khoảng rơi qua mốc đó lớn hơn hai phần trăm nghe có vẻ. Nếu định thay pin cho được giá thì phải là pin chính hãng, pin ngoài thường bị trừ ngược."
     },
     {
       "q": "Bán iPhone cũ có cần hộp không?",
@@ -152,7 +152,7 @@
     },
     {
       "q": "Xóa iCloud trước hay xóa máy trước khi bán?",
-      "a": "Đăng xuất iCloud trước, xóa máy sau. Cài đặt › [tên bạn] › Đăng xuất, rồi mới Cài đặt › Cài đặt chung › Chuyển hoặc Đặt lại iPhone › Xóa tất cả nội dung và cài đặt. Làm ngược lại thì máy sạch dữ liệu nhưng vẫn dính khóa kích hoạt, và không cửa hàng nào mở được."
+      "a": "Đăng xuất iCloud trước, xóa máy sau. Cài đặt › [tên bạn] › Đăng xuất, rồi mới Cài đặt › Cài đặt chung › Chuyển hoặc Đặt lại iPhone › Xóa tất cả nội dung và cài đặt. Làm ngược lại thì máy sạch dữ liệu nhưng vẫn dính khóa kích hoạt, và chỉ chủ máy mới gỡ được — cửa hàng không làm thay được."
     },
     {
       "q": "Bán điện thoại nhận chuyển khoản sao cho an toàn?",
@@ -161,6 +161,32 @@
     {
       "q": "Nên bán điện thoại cũ vào thời điểm nào?",
       "a": "Trước khi đời máy kế tiếp ra mắt, vì giá máy cũ tụt theo bậc ngay sau đó và lan xuống các đời cũ hơn. Mấy tuần trước Tết là lúc nhu cầu mạnh nhất; tháng sau Tết là lúc chậm nhất. Và đừng để máy nằm trong ngăn kéo — mỗi tháng để đó đều mất giá."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Apple Support Việt Nam (support.apple.com): Việc cần làm trước khi bán, tặng hoặc đổi iPhone hoặc iPad",
+      "url": "https://support.apple.com/vi-vn/109511"
+    },
+    {
+      "name": "Apple Support Việt Nam (support.apple.com): Cách xóa eSIM trên iPhone hoặc iPad",
+      "url": "https://support.apple.com/vi-vn/102421"
+    },
+    {
+      "name": "VnExpress (vnexpress.net): Chiêu kích pin đánh lừa người mua iPhone cũ (16/09/2023)",
+      "url": "https://vnexpress.net/chieu-kich-pin-danh-lua-nguoi-mua-iphone-cu-4652885.html"
+    },
+    {
+      "name": "Apple Support Việt Nam (support.apple.com): Giới thiệu về pin chính hãng của iPhone",
+      "url": "https://support.apple.com/vi-vn/103269"
+    },
+    {
+      "name": "Apple (checkcoverage.apple.com): Kiểm tra quyền được hỗ trợ (nhập số sê-ri)",
+      "url": "https://checkcoverage.apple.com/vn/vi/"
+    },
+    {
+      "name": "Samsung (samsung.com): Device Trade-In FAQ",
+      "url": "https://www.samsung.com/us/trade-in/device-trade-in-faq/"
     }
   ]
 }

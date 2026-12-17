@@ -39,7 +39,7 @@
         {
           "type": "ul",
           "items": [
-            "**Battery health** is the first thing anyone asks about an iPhone (Settings › Battery › Battery Health & Charging). Above roughly 90% it is a selling point; under 80% iOS shows a service message and buyers price in a replacement. Put the figure and a screenshot in the listing — leaving it out reads as hiding it. If yours sits near the line, [replacing the battery first](/iphone-battery-replacement-vietnam) sometimes returns more than it costs, but only a genuine replacement does; a cheap third-party cell usually lowers the grade instead of raising it.",
+            "**Battery health** is the first thing anyone asks about an iPhone (Settings › Battery › Battery Health & Charging). Above roughly 90% it is a selling point; under 80% Apple counts the battery as worn, iOS may recommend battery service, and buyers price in a replacement. Put the figure and a screenshot in the listing — leaving it out reads as hiding it. If yours sits near the line, [replacing the battery first](/iphone-battery-replacement-vietnam) sometimes returns more than it costs, but only a genuine replacement does; a cheap third-party cell usually lowers the grade instead of raising it.",
             "**Original parts.** The local word is “zin”, and it means nothing has been swapped. Settings › General › About lists Parts and Service History, and a screen or battery fitted outside the official channel stays on that list permanently. Declare it rather than let a buyer find it at the meeting, which costs you the sale and the afternoon.",
             "**VN/A or import.** This is the buying question turned around, and it is the one foreigners are least prepared for. A handset distributed by Apple Vietnam carries a warranty any authorised centre honours, and buyers here pay a premium for that. The LL/A unit you brought from home is worth visibly less on identical hardware. It is not a haggling trick, it is the warranty gap. Bring the original receipt if you have it and expect the discount anyway.",
             "**The box, with an IMEI that matches the phone.** A complete box is worth real money to a buyer who plans to resell later; the bundled cable is worth close to nothing. If you are three years in and still have the box, that was a good decision.",
@@ -59,7 +59,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "More sales collapse at the handover over this than over price, and it is almost always the same mistake: the phone was erased while still signed in to its owner’s Apple Account, so the buyer reaches the Activation Lock screen and nobody can move past it — not the buyer, not a shop, not Apple. If you have already left the country when that message arrives, you are fixing it from a laptop in another time zone."
+          "text": "More sales collapse at the handover over this than over price, and it is almost always the same mistake: the phone was erased while still signed in to its owner’s Apple Account, so the buyer reaches the Activation Lock screen and only the original owner can lift it — not the buyer, not a shop; Apple steps in only on the owner’s proof of purchase. If you have already left the country when that message arrives, you are fixing it from a laptop in another time zone."
         },
         {
           "type": "ul",
@@ -120,7 +120,7 @@
         },
         {
           "type": "p",
-          "text": "The 80% battery threshold is a step, not a slope: a phone reading 81% is a good phone, and the same phone at 79% is one the operating system has started nagging about. If yours is in the low eighties and you are thinking of waiting a few months, you are really choosing to sell on the other side of that step."
+          "text": "The 80% battery threshold is a step, not a slope: a phone reading 81% is a good phone, and the same phone at 79% is one Apple counts as worn and iOS may recommend for service. If yours is in the low eighties and you are thinking of waiting a few months, you are really choosing to sell on the other side of that step."
         },
         {
           "type": "p",
@@ -140,7 +140,7 @@
     },
     {
       "q": "Does battery health affect the resale price of an iPhone?",
-      "a": "Yes, and it is usually the first question a buyer asks. Above roughly 90% it is a selling point. Below 80% iOS shows a service message and buyers deduct the cost of a replacement, so the drop across that threshold is bigger than the two percentage points suggest. Put the number in the listing with a screenshot — the buyer will check it within a minute of meeting you."
+      "a": "Yes, and it is usually the first question a buyer asks. Above roughly 90% it is a selling point. Below 80% Apple counts the battery as worn, iOS may recommend battery service, and buyers deduct the cost of a replacement, so the drop across that threshold is bigger than the two percentage points suggest. Put the number in the listing with a screenshot — the buyer will check it within a minute of meeting you."
     },
     {
       "q": "Do I need the original box to sell my phone in Vietnam?",
@@ -148,7 +148,7 @@
     },
     {
       "q": "How do I remove Activation Lock before selling my iPhone?",
-      "a": "Sign out of iCloud on the device first — Settings › [your name] › Sign Out — and only then erase it with Settings › General › Transfer or Reset iPhone › Erase All Content and Settings. Erasing while still signed in leaves the phone locked to your Apple Account, and no shop or buyer can bypass that. Afterwards confirm the device is gone from your Apple Account’s device list."
+      "a": "Sign out of iCloud on the device first — Settings › [your name] › Sign Out — and only then erase it with Settings › General › Transfer or Reset iPhone › Erase All Content and Settings. Erasing while still signed in leaves the phone locked to your Apple Account, and only you as the original owner (or Apple, on proof of purchase) can lift that; a shop or buyer cannot. Afterwards confirm the device is gone from your Apple Account’s device list."
     },
     {
       "q": "Can I sell my phone in Vietnam without a Vietnamese bank account?",
@@ -157,6 +157,32 @@
     {
       "q": "When is the worst time to sell a used phone in Vietnam?",
       "a": "The weeks right after a new generation is announced, when used prices for the outgoing model step down and drag the older ones with them. The month after Tet is also soft. The other quiet cost is simply waiting: a phone sitting unused loses value every month, often more than the difference between a trade-in and a private sale."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Apple Support Việt Nam (support.apple.com): Việc cần làm trước khi bán, tặng hoặc đổi iPhone hoặc iPad",
+      "url": "https://support.apple.com/vi-vn/109511"
+    },
+    {
+      "name": "Apple Support (support.apple.com): Activation Lock for iPhone and iPad",
+      "url": "https://support.apple.com/en-us/108794"
+    },
+    {
+      "name": "Apple Support (support.apple.com): How to remove Activation Lock",
+      "url": "https://support.apple.com/en-us/108934"
+    },
+    {
+      "name": "Apple Support (support.apple.com): How to erase an eSIM on your iPhone or iPad",
+      "url": "https://support.apple.com/en-us/102421"
+    },
+    {
+      "name": "Samsung (samsung.com): Device Trade-In FAQ",
+      "url": "https://www.samsung.com/us/trade-in/device-trade-in-faq/"
+    },
+    {
+      "name": "Apple Support (support.apple.com): iPhone battery and performance",
+      "url": "https://support.apple.com/en-us/101575"
     }
   ]
 }
