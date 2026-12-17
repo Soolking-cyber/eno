@@ -1,13 +1,16 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { HAGA_IMPORT_TEXT } from './haga-import-baseline'
-import { HAGA, HAGA_EXTERNAL_PREFIX, SERVICE_GROUPS, mapHagaServiceGroup, mapHagaUsed, type HagaPage, type HagaRead, type HagaRecord } from './haga-partner'
+import { HAGA_IMPORT_TABLES } from './haga-import-baseline'
+import {
+  HAGA, HAGA_EXTERNAL_PREFIX, SERVICE_GROUPS, groupHagaServices, mapHagaServiceGroup, mapHagaServiceParts, mapHagaUsed, type HagaPage, type HagaRead,
+  type HagaRecord,
+} from './haga-partner'
 import { parseHagaPage, type HagaListItem } from './haga-read'
 import {
-  HAGA_SYNC, HAGA_SYNC_KV, emptySvcCache, goneVerdict, hagaUrl, planGroups, planUsed, readOf, retireCap, runHagaSync, serviceEntry, serviceRecord,
-  servicesToRead, swapUsedPrice, textSha, uneditedText, usedExternalId, usedRefusal, type HagaRow, type HagaSyncDb, type HagaSyncDeps,
-  type SvcCache, type SvcPage,
+  HAGA_REPAIR_PATH, HAGA_SYNC, HAGA_SYNC_KV, emptySvcCache, goneVerdict, groupPartOf, groupSection, hagaUrl, planGroups, planUsed, readOf, retireCap, runHagaSync,
+  sectionSha, serviceEntry, serviceFailed, serviceRecord, servicesToRead, stallOf, swapUsedPrice, usedExternalId, usedRefusal, type GroupAction,
+  type HagaRow, type HagaSyncDb, type HagaSyncDeps, type SvcCache, type SvcPage,
 } from './haga-sync'
 
 const fixture = (name: string) => readFileSync(join(__dirname, '__fixtures__/haga-sync', name), 'utf8')
@@ -31,40 +34,29 @@ function usedRecord(slug: string, price: number): HagaRecord {
   }
 }
 const item = (path: string, price: number | null, name = path): HagaListItem => ({ path, name, price, thumb: null })
-const keptFor = (...rows: HagaRow[]) => Object.fromEntries(rows.map((r) => [r.id, textSha(r)]))
+/** The record of repair rows' dated lines, as this job keeps it (kv HAGA_SYNC_KV.tables). */
+const recordFor = (...rows: HagaRow[]) => Object.fromEntries(rows.map((r) => [r.id, sectionSha(groupSection(r)!)]))
 
-describe('the unedited rule — the text moves only while it is exactly what eno wrote', () => {
-  it('the import\'s record: every row it wrote, and the iPhone 13 rebuilt from its two saved pages hashes to it', () => {
-    expect(Object.keys(HAGA_IMPORT_TEXT)).toHaveLength(81)
-    for (const g of SERVICE_GROUPS) expect(HAGA_IMPORT_TEXT[`service-${g.key}`]).toMatch(/^[0-9a-f]{24}$/)
-    const record: HagaRecord = {
-      slug: 'iphone-13-128gb-cu-dep.html', url: `${HAGA.site}/iphone-13-128gb-cu-dep.html`, kind: 'used', listName: 'iPhone 13 128GB Cũ Đẹp', listPrices: [11_700_000],
-      vi: parseHagaPage(fixture('page-used-vi-2026-11-25.html')), en: parseHagaPage(fixture('page-used-en-2026-11-25.html')),
-    }
-    const m = mapHagaUsed(record)
-    if (!m.ok) throw new Error(m.reason)
-    const row: HagaRow = { id: 'x', externalId: m.plan.row.externalId, status: 'active', price: m.plan.row.price, title: m.plan.row.title, titleVi: m.plan.row.titleVi, description: m.plan.row.description, descriptionVi: m.plan.row.descriptionVi, soldChannel: null, soldAt: null }
-    expect(textSha(row)).toBe(HAGA_IMPORT_TEXT['iphone-13-128gb-cu-dep'])
-    expect(uneditedText(row, {})).toBe(true)
-    expect(uneditedText({ ...row, description: `${row.description} ` }, {})).toBe(false)
-    // Once the job has written a row, its own record is the one that counts — the import's no longer vouches for it.
-    expect(uneditedText(row, { x: 'something-else' })).toBe(false)
-    expect(uneditedText(row, { x: textSha(row) })).toBe(true)
-  })
-  it('a row nobody wrote a record for is never "unedited"', () => {
-    const row = usedRow('latitude-7440', 20_000_000)
-    expect(uneditedText(row, {})).toBe(false)
-    expect(uneditedText(row, keptFor(row))).toBe(true)
-  })
-  it('moves only the dated price line: the swapped text IS the builder\'s text at the new price and day', () => {
+describe('HAGA\'s dated price line — the only text a price moves (owner, 2026-12-17)', () => {
+  it('on eno\'s own text: the swapped text IS the builder\'s text at the new price and day', () => {
     const row = usedRow('latitude-7440', 20_000_000)
     expect(readOf(row, 'used')).toEqual(HAGA.read)
-    const out = swapUsedPrice(row, 18_500_000, DEC17)
     const want = usedRow('latitude-7440', 18_500_000, {}, DEC17)
-    expect(out).toEqual({ description: want.description, descriptionVi: want.descriptionVi })
-    // A text whose price line is not the row's own price is not the builder's: refused, never guessed.
-    expect(swapUsedPrice({ ...row, price: 19_000_000 }, 18_500_000, DEC17)).toEqual({ why: 'the en price line is not the row\'s price, once' })
-    expect(swapUsedPrice({ ...row, description: 'Rewritten by an admin.' }, 18_500_000, DEC17)).toEqual({ why: 'no dated price line' })
+    expect(swapUsedPrice(row, 18_500_000, DEC17)).toEqual({ description: want.description, descriptionVi: want.descriptionVi })
+  })
+  it('on a staff-edited text: ONLY the line moves — every other character of the edit stays', () => {
+    const row = usedRow('latitude-7440', 20_000_000)
+    const edited = { ...row, description: `Staff: battery replaced 2026-12.\n\n${row.description.replace('Fully tested.', 'Fully tested by HAGA and eno.')}`, descriptionVi: `${row.descriptionVi}\n\nGhi chú của nhân viên.` }
+    const out = swapUsedPrice(edited, 18_500_000, DEC17)
+    if ('why' in out) throw new Error(out.why)
+    expect(out.description).toBe(edited.description.replace('- 20,000,000 đ, as HAGA publishes it (read 25 November 2026).', '- 18,500,000 đ, as HAGA publishes it (read 17 December 2026).'))
+    expect(out.descriptionVi).toBe(edited.descriptionVi!.replace('- 20.000.000 đ, theo giá HAGA công bố (cập nhật 25/11/2026).', '- 18.500.000 đ, theo giá HAGA công bố (cập nhật 17/12/2026).'))
+  })
+  it('⛔ a line staff changed, or one that is gone, holds the change: nothing is guessed', () => {
+    const row = usedRow('latitude-7440', 20_000_000)
+    expect(swapUsedPrice({ ...row, description: row.description.replace('20,000,000 đ', '19,000,000 đ') }, 18_500_000, DEC17)).toEqual({ why: 'HAGA\'s dated price line (en) was changed, or is not there exactly once' })
+    expect(swapUsedPrice({ ...row, price: 19_000_000 }, 18_500_000, DEC17)).toMatchObject({ why: expect.stringMatching(/changed/) })
+    expect(swapUsedPrice({ ...row, description: 'Rewritten by an admin.' }, 18_500_000, DEC17)).toEqual({ why: 'HAGA\'s dated price line is not in the text' })
   })
 })
 
@@ -164,6 +156,41 @@ function groupRow(items: HagaListItem[], cache: SvcCache, read: HagaRead = HAGA.
   const r = m.plan.row
   return { id: 'grp', externalId: r.externalId, status: 'active', price: r.price, title: r.title, titleVi: r.titleVi, description: r.description, descriptionVi: r.descriptionVi, soldChannel: null, soldAt: null, ...over }
 }
+const actionOf = (plan: ReturnType<typeof planGroups>, key = 'iphone-screen', part = 1) => ('actions' in plan ? plan.actions.find((a) => a.key === key && a.part === part) : undefined)
+
+describe('repairs — a page that keeps failing never freezes the tables', () => {
+  it('counted night by night, set aside on the third (its line left out), read again in rotation', () => {
+    const cache = emptySvcCache()
+    expect(serviceFailed(cache, '/a.html', 'answered 503', 'N1')).toEqual({ setAside: false, nights: 1 })
+    expect(serviceFailed(cache, '/a.html', 'answered 503', 'N2')).toEqual({ setAside: false, nights: 2 })
+    expect(cache.items['/a.html']).toBeUndefined()
+    expect(serviceFailed(cache, '/a.html', 'answered 301', 'N3')).toEqual({ setAside: true, nights: 3 })
+    expect(cache.items['/a.html']).toEqual({ at: 'N3', refused: 'answered 301, 3 nights running' })
+    expect(cache.fails).toEqual({})
+    // A page already read keeps what it had; a set-aside one waits for its next turn.
+    cache.items['/b.html'] = svcPage('iPhone X OEM screen replacement', 'Thay màn hình iPhone X (OEM)')
+    expect(serviceFailed(cache, '/b.html', 'answered 503', 'N4')).toEqual({ setAside: false, nights: 0 })
+    expect(cache.items['/b.html']).toMatchObject({ titleEn: 'iPhone X OEM screen replacement' })
+    serviceFailed(cache, '/a.html', 'answered 503', 'N5')
+    expect(cache.items['/a.html']).toEqual({ at: 'N5', refused: 'answered 301, 3 nights running' })
+  })
+  it('a night that waits with no fewer pages left than the last adds a stalled night; progress resets it', () => {
+    const D17 = '2026-12-17T19:40:00.000Z', D18 = '2026-12-18T19:40:00.000Z'
+    expect(stallOf(undefined, 40, D17)).toEqual({ nights: 0, waiting: 40, at: D17 })
+    expect(stallOf({ nights: 0, waiting: 40, at: D17 }, 40, D18)).toEqual({ nights: 1, waiting: 40, at: D18 })
+    expect(stallOf({ nights: 2, waiting: 40 }, 41, D18)).toEqual({ nights: 3, waiting: 41, at: D18 })
+    expect(stallOf({ nights: 2, waiting: 40, at: D17 }, 39, D18)).toEqual({ nights: 0, waiting: 39, at: D18 })
+    expect(stallOf({ nights: 2, waiting: 40, at: D17 }, 0, D18)).toEqual({ nights: 0, waiting: 0, at: D18 })
+    // A second run the same day is not another night.
+    expect(stallOf({ nights: 1, waiting: 40, at: D17 }, 40, '2026-12-17T21:00:00.000Z')).toEqual({ nights: 1, waiting: 40, at: '2026-12-17T21:00:00.000Z' })
+  })
+  it('a page failing twice in one day counts one night', () => {
+    const cache = emptySvcCache()
+    expect(serviceFailed(cache, '/a.html', 'answered 503', '2026-12-17T19:40:00.000Z')).toEqual({ setAside: false, nights: 1 })
+    expect(serviceFailed(cache, '/a.html', 'answered 503', '2026-12-17T20:10:00.000Z')).toEqual({ setAside: false, nights: 1 })
+    expect(serviceFailed(cache, '/a.html', 'answered 503', '2026-12-18T19:40:00.000Z')).toEqual({ setAside: false, nights: 2 })
+  })
+})
 
 describe('repairs — the page cache and the groups', () => {
   it('reads never-read pages first in HAGA\'s order, then the stalest past two weeks, up to the cap', () => {
@@ -183,50 +210,151 @@ describe('repairs — the page cache and the groups', () => {
     const cache = cacheOf(SCREENS.slice(0, 3))
     expect(planGroups([], listOf(), cache, DEC17, {})).toEqual({ waiting: 1 })
   })
+  it('the import\'s record covers its twelve tables', () => {
+    expect(Object.keys(HAGA_IMPORT_TABLES).sort()).toEqual(SERVICE_GROUPS.slice(0, 12).map((g) => `service-${g.key}`).sort())
+    for (const v of Object.values(HAGA_IMPORT_TABLES)) expect(v).toMatch(/^[0-9a-f]{24}$/)
+  })
+  it('a group listing\'s parts: "service-<key>" is part 1, "service-<key>-<k>" part k; neither is ever a used device', () => {
+    expect(groupPartOf(`${HAGA_EXTERNAL_PREFIX}service-iphone-screen`)).toEqual({ key: 'iphone-screen', part: 1 })
+    expect(groupPartOf(`${HAGA_EXTERNAL_PREFIX}service-laptop-other-3`)).toEqual({ key: 'laptop-other', part: 3 })
+    expect(groupPartOf(`${HAGA_EXTERNAL_PREFIX}service-unknown`)).toBeNull()
+    expect(usedExternalId('/service-iphone-screen-2.html')).toBeNull()
+    // HAGA's older repair pages have no ".html" (35 on 2026-12-17): a repair path, never a used device's.
+    expect(usedExternalId('/sua-face-id-iphone-11')).toBeNull()
+    expect(['/sua-face-id-iphone-11', '/x.html', '/a/b.html', '/x.htm'].map((p) => HAGA_REPAIR_PATH.test(p))).toEqual([true, true, false, false])
+  })
   it('unchanged: the table rebuilt on the row\'s own day reads as the row does — no new day printed for nothing', () => {
     const cache = cacheOf()
     const row = groupRow(listOf(), cache)
-    const plan = planGroups([row], listOf(), cache, DEC17, keptFor(row))
-    expect('actions' in plan && plan.actions.find((a) => a.key === 'iphone-screen')).toMatchObject({ act: 'same' })
+    expect(actionOf(planGroups([row], listOf(), cache, DEC17, recordFor(row)))).toMatchObject({ act: 'same', record: null })
   })
-  it('a price moved: the whole table is rewritten with the night\'s day — while the text is eno\'s own', () => {
+  it('a price moved: only the dated sentence and the table are rewritten, with the night\'s day', () => {
     const cache = cacheOf()
     const row = groupRow(listOf(), cache)
     const moved = listOf(SCREENS, (i) => (i === 0 ? 850_000 : SCREENS[i][3]))
-    const plan = planGroups([row], moved, cache, DEC17, keptFor(row))
-    const a = 'actions' in plan ? plan.actions.find((x) => x.key === 'iphone-screen') : null
+    const a = actionOf(planGroups([row], moved, cache, DEC17, recordFor(row)))
     if (a?.act !== 'write') throw new Error(`expected a write, got ${a?.act}`)
-    expect(a.plan.row.price).toBe(850_000)
-    expect(a.plan.row.description).toContain('850,000 đ')
-    expect(a.plan.row.description).toContain('(read 17 December 2026)')
-    expect(a.plan.row.descriptionVi).toContain('(cập nhật 17/12/2026)')
+    const want = groupRow(moved, cache, DEC17)
+    expect(a.data.price).toBe(850_000)
+    expect(a.data.description).toBe(want.description)
+    expect(a.data.descriptionVi).toBe(want.descriptionVi)
+    expect(a.data.description).toContain('(read 17 December 2026)')
+    expect(a.data.title).toBeUndefined()
   })
-  it('⛔ an edited table is never rewritten: the lowest price alone moves, or it is held', () => {
+  it('⛔ a staff-edited listing keeps every character of its edit: only HAGA\'s dated lines move', () => {
     const cache = cacheOf()
     const row = groupRow(listOf(), cache)
+    const edited: HagaRow = { ...row, title: 'Staff title', description: `Staff note.\n\n${row.description}\n\nOpen on Sundays.`, descriptionVi: row.descriptionVi!.replace('tại HAGA', 'ở HAGA') }
     const moved = listOf(SCREENS, (i) => (i === 0 ? 850_000 : SCREENS[i][3]))
-    const edited = planGroups([row], moved, cache, DEC17, { grp: 'not-what-eno-wrote' })
-    expect('actions' in edited && edited.actions[0]).toMatchObject({ act: 'priceOnly', to: 850_000 })
-    const pricier = listOf(SCREENS, (i) => (i === 3 ? 2_000_000 : SCREENS[i][3]))
-    const held = planGroups([row], pricier, cache, DEC17, { grp: 'not-what-eno-wrote' })
-    expect('actions' in held && held.actions[0]).toMatchObject({ act: 'hold', why: expect.stringMatching(/edited/) })
+    const a = actionOf(planGroups([edited], moved, cache, DEC17, recordFor(row)))
+    if (a?.act !== 'write') throw new Error(`expected a write, got ${a?.act}`)
+    const want = groupRow(moved, cache, DEC17)
+    expect(a.data.description).toBe(`Staff note.\n\n${want.description}\n\nOpen on Sundays.`)
+    expect(a.data.descriptionVi).toBe(want.descriptionVi!.replace('tại HAGA', 'ở HAGA'))
+    // Staff's title is staff's: neither it nor the search text built from eno's is written.
+    expect(a.data).not.toHaveProperty('title')
+    expect(a.data).not.toHaveProperty('searchText')
+  })
+  it('⛔ a table line staff changed is held for staff: nothing written', () => {
+    const cache = cacheOf()
+    const row = groupRow(listOf(), cache)
+    const changed = { ...row, description: row.description.replace('1,100,000 đ', '1,050,000 đ') }
+    const moved = listOf(SCREENS, (i) => (i === 0 ? 850_000 : SCREENS[i][3]))
+    expect(actionOf(planGroups([changed], moved, cache, DEC17, recordFor(row)))).toMatchObject({ act: 'hold', why: expect.stringMatching(/changed since eno wrote it/) })
+    // Never written by the job: measured against the import's record.
+    expect(actionOf(planGroups([changed], moved, cache, DEC17, {}))).toMatchObject({ act: 'hold', why: expect.stringMatching(/changed since the import/) })
+    expect(actionOf(planGroups([changed], listOf(), cache, DEC17, recordFor(row)))).toMatchObject({ act: 'hold' })
+  })
+  it('eno\'s record lost (kv emptied): it heals while HAGA\'s prices hold, and holds for staff once they move', () => {
+    const cache = cacheOf()
+    const row = groupRow(listOf(), cache, { en: '10 December 2026', vi: '10/12/2026' })
+    expect(actionOf(planGroups([row], listOf(), cache, DEC17, {}))).toMatchObject({ act: 'same', record: sectionSha(groupSection(row)!) })
+    const moved = listOf(SCREENS, (i) => (i === 0 ? 850_000 : SCREENS[i][3]))
+    expect(actionOf(planGroups([row], moved, cache, DEC17, {}))).toMatchObject({ act: 'hold', why: expect.stringMatching(/no record of its price table/) })
+    // With the record back (the night's answer carries it), the same night writes.
+    expect(actionOf(planGroups([row], moved, cache, DEC17, recordFor(row)))).toMatchObject({ act: 'write' })
   })
   it('held, never sold: a table that would lose more than half its lines, a group HAGA lists nothing for, a hidden listing', () => {
     const cache = cacheOf()
     const row = groupRow(listOf(), cache)
-    const one = planGroups([row], listOf(SCREENS.slice(0, 1)), cache, DEC17, keptFor(row))
-    expect('actions' in one && one.actions[0]).toMatchObject({ act: 'hold', why: 'the table would shrink from 4 to 1 lines' })
+    expect(actionOf(planGroups([row], listOf(SCREENS.slice(0, 1)), cache, DEC17, recordFor(row)))).toMatchObject({ act: 'hold', why: 'its tables would fall from 4 to 1 lines' })
     const housing = { ...row, id: 'h', externalId: `${HAGA_EXTERNAL_PREFIX}service-iphone-housing` }
-    const none = planGroups([row, housing], listOf(), cache, DEC17, keptFor(row))
-    expect('actions' in none && none.actions.find((a) => a.key === 'iphone-housing')).toMatchObject({ act: 'hold', why: 'HAGA lists no repair for it tonight' })
-    const hidden = planGroups([{ ...row, status: 'hidden' }], listOf(), cache, DEC17, keptFor(row))
-    expect('actions' in hidden && hidden.actions[0]).toMatchObject({ act: 'hold', why: 'the listing is hidden' })
+    expect(actionOf(planGroups([row, housing], listOf(), cache, DEC17, recordFor(row)), 'iphone-housing')).toMatchObject({ act: 'hold', why: 'HAGA lists no repair for it tonight' })
+    expect(actionOf(planGroups([{ ...row, status: 'hidden' }], listOf(), cache, DEC17, recordFor(row)))).toMatchObject({ act: 'hold', why: 'the listing is hidden' })
   })
-  it('a group with repairs and no listing yet is created (dated tonight)', () => {
-    const plan = planGroups([], listOf(), cacheOf(), DEC17, {})
-    const a = 'actions' in plan ? plan.actions.find((x) => x.key === 'iphone-screen') : null
-    expect(a).toMatchObject({ act: 'create', lines: 4 })
-    expect(a?.act === 'create' && a.plan.row.description).toContain('(read 17 December 2026)')
+  it('a group with repairs and no listing yet is created (dated tonight), with the record of its dated lines', () => {
+    const a = actionOf(planGroups([], listOf(), cacheOf(), DEC17, {}))
+    if (a?.act !== 'create') throw new Error(`expected a create, got ${a?.act}`)
+    expect(a.lines).toBe(4)
+    expect(a.plan.row.description).toContain('(read 17 December 2026)')
+    expect(a.record).toBe(sectionSha(groupSection(a.plan.row)!))
+  })
+  it('a table over 5,000 characters is SPLIT by model range: part 1 keeps its listing (renamed), the rest are created', () => {
+    const many: [string, string, string, number][] = []
+    for (const gen of ['X', '11', '12', '13', '14', '15']) for (const v of ['', ' mini', ' Plus', ' Pro', ' Pro Max']) for (const [q, qv] of [['OEM', 'OEM'], ['Apple original', 'chính hãng']]) {
+      many.push([`/s-${gen}-${v.trim().replace(' ', '-')}-${q.split(' ')[0]}.html`.toLowerCase(), `iPhone ${gen}${v} ${q} screen replacement, True Tone kept and tested`, `Thay màn hình iPhone ${gen}${v} (${qv}), giữ True Tone, kiểm tra kỹ`, 1_000_000 + many.length * 10_000])
+    }
+    const cache = cacheOf(many)
+    const row = groupRow(listOf(), cacheOf())
+    const plan = planGroups([row], listOf(many), cache, DEC17, recordFor(row))
+    if (!('actions' in plan)) throw new Error('waiting')
+    const n = plan.parts['iphone-screen']
+    expect(n).toBeGreaterThanOrEqual(2)
+    const mine = plan.actions.filter((a) => a.key === 'iphone-screen')
+    const first = mine.find((a) => a.part === 1)
+    if (first?.act !== 'write') throw new Error(`part 1: ${first?.act}`)
+    expect(first.row.id).toBe(row.id)
+    expect(first.data.title).toMatch(/^iPhone screen and glass repair – prices by model \(iPhone X – iPhone .+\)$/)
+    expect(first.data.titleVi).toMatch(/^Thay màn hình, mặt kính iPhone – giá theo từng đời máy \(iPhone X .+\)$/)
+    const rest = mine.filter((a): a is Extract<GroupAction, { act: 'create' }> => a.act === 'create')
+    expect(rest.map((a) => a.plan.row.externalId)).toEqual(Array.from({ length: n - 1 }, (_, i) => `${HAGA_EXTERNAL_PREFIX}service-iphone-screen-${i + 2}`))
+    // Every repair's price shows, once, and every part fits.
+    const texts = [first.data.description, ...rest.map((a) => a.plan.row.description)]
+    for (const t of texts) expect(t.length).toBeLessThanOrEqual(5000)
+    for (const [, en] of many) expect(texts.filter((t) => t.includes(`- ${en}:`)).length).toBe(1)
+  })
+  it('⛔ a split never drops to fewer parts than the group has: the lines spread over the listed parts, none left stale', () => {
+    const cache = cacheOf()
+    const row = groupRow(listOf(), cache)
+    // Two parts eno wrote when the table was longer: tonight's 4 lines fit one listing, yet both parts stay in use.
+    const its = groupHagaServices(listOf().map((i) => serviceRecord(i, cache.items[i.path] as SvcPage))).groups[0].items
+    const two = mapHagaServiceParts(screenGroup, its, HAGA.read, 2)
+    if (!two.ok) throw new Error(two.reason)
+    const [one, part2] = two.parts.map((p, i) => ({ ...row, id: `p${i + 1}`, externalId: p.plan.row.externalId, title: p.plan.row.title, titleVi: p.plan.row.titleVi, price: p.plan.row.price, description: p.plan.row.description, descriptionVi: p.plan.row.descriptionVi }))
+    const plan = planGroups([one, part2], listOf(), cache, DEC17, {})
+    if (!('actions' in plan)) throw new Error('waiting')
+    expect(plan.parts['iphone-screen']).toBe(2)
+    expect(plan.actions.filter((a) => a.key === 'iphone-screen').map((a) => [a.part, a.act])).toEqual([[1, 'same'], [2, 'same']])
+    expect(two.parts.map((p) => p.items.length)).toEqual([2, 2])
+    // A price moves: each part's own lines move, in place.
+    const moved = planGroups([one, part2], listOf(SCREENS, (i) => SCREENS[i][3] + 10_000), cache, DEC17, recordFor(one, part2))
+    expect('actions' in moved && moved.actions.filter((a) => a.key === 'iphone-screen').map((a) => [a.part, a.act])).toEqual([[1, 'write'], [2, 'write']])
+    // HAGA lists fewer repairs than the group has parts: the part with no line is held as it is, never sold.
+    const part5 = { ...part2, id: 'p5', externalId: `${HAGA_EXTERNAL_PREFIX}service-iphone-screen-5` }
+    expect(actionOf(planGroups([row, part5], listOf(), cache, DEC17, recordFor(row)), 'iphone-screen', 5)).toMatchObject({ act: 'hold', why: 'no line left for it: HAGA lists 4 repair(s) for 4 listing(s)' })
+  })
+  it('iPad, Apple Watch and laptop repairs get grouped listings of their own — prices by model, the card at the lowest', () => {
+    const svc = (titleEn: string, titleVi: string, device: string): SvcPage => ({ ...svcPage(titleEn, titleVi), crumbsVi: ['Dịch vụ sửa chữa', `Sửa chữa ${device}`] })
+    const list: [string, SvcPage, number][] = [
+      ['/ipad-glass.html', svc('iPad Pro 11 inch M1 glass replacement', 'Thay mặt kính iPad Pro 11 inch M1', 'iPad'), 1_730_000],
+      ['/ipad-battery.html', svc('iPad Pro 11 inch A1934 OEM battery replacement', 'Thay pin iPad Pro 11 inch A1934 (OEM)', 'iPad'), 2_370_000],
+      ['/aw-s9-glass.html', svc('Apple Watch Series 9 glass replacement', 'Thay mặt kính Apple Watch Series 9', 'Apple Watch'), 1_520_000],
+      ['/aw-s8-battery.html', svc('Apple Watch Series 8 OEM battery replacement', 'Thay pin Apple Watch Series 8 (OEM)', 'Apple Watch'), 1_300_000],
+      ['/dell-battery.html', svc('Dell Latitude 3410 battery replacement', 'Thay pin Dell Latitude 3410', 'Laptop'), 1_610_000],
+      ['/dell-lcd.html', svc('Dell Latitude 5320 OEM LCD replacement', 'Thay màn hình LCD Dell Latitude 5320 (OEM)', 'Laptop'), 2_800_000],
+      ['/hp-keyboard.html', svc('HP Elitebook 840 G3 OEM keyboard replacement', 'Thay bàn phím HP Elitebook 840 G3 (OEM)', 'Laptop'), 860_000],
+      ['/airpods-case.html', svc('AirPods 3rd gen charging case repair', 'Sửa hộp sạc AirPods 3', 'AirPods'), 1_190_000],
+    ]
+    const cache: SvcCache = { ...emptySvcCache(), items: Object.fromEntries(list.map(([p, e]) => [p, e])) }
+    const plan = planGroups([], list.map(([p, e, price]) => item(p, price, e.titleVi)), cache, DEC17, {})
+    if (!('actions' in plan)) throw new Error('waiting')
+    const created = Object.fromEntries(plan.actions.filter((a): a is Extract<GroupAction, { act: 'create' }> => a.act === 'create').map((a) => [a.key, a.plan.row]))
+    expect(Object.keys(created).sort()).toEqual(['ipad-other', 'ipad-screen', 'laptop-battery', 'laptop-other', 'laptop-screen', 'watch'])
+    expect(created.watch).toMatchObject({ title: 'Apple Watch glass, screen and battery repair – prices by model', price: 1_300_000, categorySlug: 'services', subcategorySlug: 'repair' })
+    expect(created.watch.description).toContain('- Apple Watch Series 9 glass replacement: 1,520,000 đ')
+    for (const r of Object.values(created)) expect(r.title).toMatch(/prices by model/)
+    // AirPods have no group yet: counted, not placed.
+    expect(plan.refused).toEqual([{ slug: 'airpods-case.html', reason: 'noDevice' }])
   })
 })
 
@@ -354,7 +482,6 @@ function deps(over: { db: HagaSyncDb; get: HagaSyncDeps['get']; kv: HagaSyncDeps
 function night() {
   const slugs = Array.from({ length: 30 }, (_, i) => `l${i}`)
   const rows: FakeRow[] = slugs.map((s) => ({ ...usedRow(s, 10_000_000), subcategorySlug: 'laptops-pcs', sellerId: 'seller-haga' }))
-  const kept = keptFor(...rows)
   const used: [string, string, number | null][] = slugs.filter((s) => s !== 'l28' && s !== 'l29').map((s) => [`/${s}.html`, s, s === 'l1' ? 9_500_000 : 10_000_000])
   used.unshift(['/fresh.html', 'Dell Latitude fresh cũ', 12_000_000])
   const repairs: [string, string, number | null][] = SCREENS.map(([p, , vi, price]) => [p, vi, price])
@@ -365,7 +492,7 @@ function night() {
     '/en/fresh.html': usedPageEn('fresh', 12_000_000),
     ...Object.assign({}, ...SCREENS.map(([p, en, vi, price]) => svcPageHtml(p, vi, en, price))),
   }
-  return { rows, kept, used, repairs, pages }
+  return { rows, used, repairs, pages }
 }
 
 describe('runHagaSync — one night', () => {
@@ -373,12 +500,13 @@ describe('runHagaSync — one night', () => {
     const n = night()
     const { db, writes, raw, rows } = fakeDb(n.rows)
     const haga = fakeHaga(n.used, n.repairs, n.pages)
-    const k = fakeKv({ [HAGA_SYNC_KV.text]: n.kept })
+    const k = fakeKv()
     const { d, calls } = deps({ db, get: haga.get, kv: k.kv })
     const r = await runHagaSync(d, { apply: true })
     expect(r.status).toBe(200)
     const body = r.body as { totals: Record<string, number>; used: { goneUnconfirmed: unknown[] }; journal: { op: string; externalId: string; applied?: boolean }[] }
-    expect(body.totals).toMatchObject({ sold: 1, priced: 1, priceOnly: 0, created: 2, groupsWritten: 0, servicesRead: 4, servicesWaiting: 0 })
+    expect(body.totals).toMatchObject({ sold: 1, priced: 1, created: 2, groupsWritten: 0, priceHeld: 0 })
+    expect(r.body).toMatchObject({ repairs: { read: 4, waiting: 0, failing: [], setAside: [] } })
     expect(rows.find((x) => x.id === 'id-l28')!.status).toBe('sold')
     expect(rows.find((x) => x.id === 'id-l29')!.status).toBe('active')
     expect(body.used.goneUnconfirmed).toEqual([{ externalId: `${HAGA_EXTERNAL_PREFIX}l29`, why: 'its page is still filed as a used product' }])
@@ -395,10 +523,9 @@ describe('runHagaSync — one night', () => {
     expect(calls.queued).toEqual([fresh.id, group.id])
     expect(raw.filter((q) => q.includes('PartnerPurchaseLink'))).toHaveLength(2)
     expect(calls.gate).toBe(1)
-    // The records the next night reads: what this night wrote, and the four repair pages.
-    const kept = k.store.get(HAGA_SYNC_KV.text) as Record<string, string>
-    expect(kept['id-l1']).toBe(textSha(l1))
-    expect(kept[fresh.id]).toBe(textSha(fresh))
+    // The records the next night reads: the new table's dated lines (also in the answer), and the four repair pages.
+    expect(k.store.get(HAGA_SYNC_KV.tables)).toEqual({ [group.id]: sectionSha(groupSection(group)!) })
+    expect(r.body).toMatchObject({ tableRecords: { [group.id]: sectionSha(groupSection(group)!) } })
     expect(Object.keys((k.store.get(HAGA_SYNC_KV.services) as SvcCache).items)).toHaveLength(4)
     expect(body.journal.map((j) => j.op)).toEqual(['sold', 'price', 'create', 'create'])
     expect(body.journal.every((j) => (j as { applied?: boolean }).applied === true)).toBe(true)
@@ -408,15 +535,107 @@ describe('runHagaSync — one night', () => {
     expect(writes.filter((w) => w.op === 'create')).toHaveLength(2)
   })
 
-  it('⛔ an admin\'s text is never overwritten: the price alone moves, and the row is reported', async () => {
+  it('⛔ a staff-edited listing: only HAGA\'s dated price line moves, the edit stays; a changed line holds the whole change', async () => {
     const n = night()
+    const l1 = n.rows.find((x) => x.id === 'id-l1')!
+    l1.description = `Staff: charger included.\n\n${l1.description}`
+    n.rows.push({ ...usedRow('l30', 10_000_000), subcategorySlug: 'laptops-pcs', sellerId: 'seller-haga' })
+    const l30 = n.rows.find((x) => x.id === 'id-l30')!
+    l30.description = l30.description.replace('10,000,000 đ, as HAGA', '9,900,000 đ, as HAGA') // staff changed HAGA's line itself
+    n.used.push(['/l30.html', 'l30', 9_000_000])
     const { db, rows } = fakeDb(n.rows)
-    const k = fakeKv({ [HAGA_SYNC_KV.text]: { ...n.kept, 'id-l1': 'an admin edited it' } })
-    const before = rows.find((x) => x.id === 'id-l1')!.description
+    const before30 = { ...l30 }
+    const r = await runHagaSync(deps({ db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: fakeKv().kv }).d, { apply: true })
+    const after1 = rows.find((x) => x.id === 'id-l1')!
+    expect(after1.price).toBe(9_500_000)
+    expect(after1.description).toBe(l1.description.replace('- 10,000,000 đ, as HAGA publishes it (read 25 November 2026).', '- 9,500,000 đ, as HAGA publishes it (read 17 December 2026).'))
+    const after30 = rows.find((x) => x.id === 'id-l30')!
+    expect([after30.price, after30.description]).toEqual([before30.price, before30.description])
+    expect((r.body as { used: { priceHeld: unknown[] } }).used.priceHeld).toEqual([
+      { externalId: `${HAGA_EXTERNAL_PREFIX}l30`, from: 10_000_000, to: 9_000_000, why: 'HAGA\'s dated price line (en) was changed, or is not there exactly once' },
+    ])
+  })
+
+  it('⛔ a repair page that keeps failing is set aside on its third night and the table is built without it, named', async () => {
+    const n = night()
+    n.pages['/x-screen.html'] = 503
+    const cache: SvcCache = { ...emptySvcCache(), fails: { '/x-screen.html': { nights: 2, why: 'answered 503', at: 'T' } } }
+    const k = fakeKv({ [HAGA_SYNC_KV.services]: cache })
+    const { db, rows } = fakeDb(n.rows)
     const r = await runHagaSync(deps({ db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: k.kv }).d, { apply: true })
-    const l1 = rows.find((x) => x.id === 'id-l1')!
-    expect([l1.price, l1.description]).toEqual([9_500_000, before])
-    expect((r.body as { used: { priceOnly: unknown[] } }).used.priceOnly).toEqual([{ externalId: `${HAGA_EXTERNAL_PREFIX}l1`, why: 'edited since eno wrote it' }])
+    expect(r.status).toBe(200)
+    expect(r.body).toMatchObject({ repairs: { waiting: 0, setAside: [{ path: '/x-screen.html', why: 'answered 503' }] } })
+    const group = rows.find((x) => x.externalId === `${HAGA_EXTERNAL_PREFIX}service-iphone-screen`)!
+    expect(group.description).not.toContain('iPhone X OEM screen replacement')
+    expect(group.description).toContain('iPhone 11 OEM screen replacement')
+  })
+
+  it('⛔ a moved repair page is never read as that repair: counted as failing (HAGA\'s renamed pages name other repairs)', async () => {
+    const n = night()
+    const { db } = fakeDb(n.rows)
+    const haga = fakeHaga(n.used, n.repairs, n.pages)
+    // The page answers from another address (as a followed redirect would): not that repair.
+    const get: HagaSyncDeps['get'] = async (url, init) => {
+      const r = await haga.get(url, init)
+      return new URL(url).pathname === '/x-screen.html' ? { ...r, url: 'https://hagasmartech.com/other-repair.html' } : r
+    }
+    const k = fakeKv()
+    const r = await runHagaSync(deps({ db, get, kv: k.kv }).d, { apply: true })
+    expect((k.store.get(HAGA_SYNC_KV.services) as SvcCache).items['/x-screen.html']).toMatchObject({ refused: 'no page' })
+    expect(r.body).toMatchObject({ repairs: { read: 4 } })
+    // A redirect as the route sees it (never followed): counted, tried again, set aside on its third night.
+    const n2 = night()
+    n2.pages['/x-screen.html'] = 301
+    const r2 = await runHagaSync(deps({ db: fakeDb(n2.rows).db, get: fakeHaga(n2.used, n2.repairs, n2.pages).get, kv: fakeKv().kv }).d, { apply: true })
+    expect(r2.body).toMatchObject({ repairs: { waiting: 1, failing: [{ path: '/x-screen.html', nights: 1, why: 'answered 301' }] } })
+  })
+
+  it('⛔ a split waits whole: part 1 is rewritten only once its new parts are listed (a refused gate leaves it as it was)', async () => {
+    const gens = ['X', '11', '12', '13', '14', '15']
+    const many: [string, string, string, number][] = Array.from({ length: 60 }, (_, i) => [`/m${i}.html`, `iPhone ${gens[i % 6]} OEM screen replacement, variant ${String(i).padStart(2, '0')}, True Tone kept and tested`, `Thay màn hình iPhone ${gens[i % 6]} (OEM), phương án ${i}, giữ True Tone`, 1_000_000 + i * 10_000])
+    const setup = () => {
+      const n = night()
+      const group = { ...usedRow('grp', 1), ...groupRow(listOf(), cacheOf()), id: 'id-grp', sellerId: 'seller-haga', subcategorySlug: 'repair' } as FakeRow
+      n.rows.push(group)
+      n.repairs = many.map(([p, , vi, price]) => [p, vi, price])
+      Object.assign(n.pages, ...many.map(([p, en, vi, price]) => svcPageHtml(p, vi, en, price)))
+      const kv = fakeKv({ [HAGA_SYNC_KV.services]: { ...cacheOf(many), listed: many.length }, [HAGA_SYNC_KV.tables]: recordFor(group) })
+      return { n, group, kv }
+    }
+    const refused = setup()
+    const before = { ...refused.group }
+    const { db, rows } = fakeDb(refused.n.rows)
+    const r = await runHagaSync(deps({ db, get: fakeHaga(refused.n.used, refused.n.repairs, refused.n.pages).get, kv: refused.kv.kv, publishDecision: async () => ({ ok: false, code: 'identity_required' }) }).d, { apply: true })
+    const g = rows.find((x) => x.id === 'id-grp')!
+    expect([g.price, g.title, g.description, g.descriptionVi]).toEqual([before.price, before.title, before.description, before.descriptionVi])
+    expect(rows.some((x) => x.externalId === `${HAGA_EXTERNAL_PREFIX}service-iphone-screen-2`)).toBe(false)
+    expect(r.body).toMatchObject({ groups: { writesWaiting: [{ externalId: `${HAGA_EXTERNAL_PREFIX}service-iphone-screen`, why: 'waits until its new part(s) are listed' }] } })
+    // The gate allows: the new parts are listed, then part 1 takes its share — every price on exactly one listing.
+    const allowed = setup()
+    const run2 = fakeDb(allowed.n.rows)
+    const r2 = await runHagaSync(deps({ db: run2.db, get: fakeHaga(allowed.n.used, allowed.n.repairs, allowed.n.pages).get, kv: allowed.kv.kv }).d, { apply: true })
+    expect(r2.body).toMatchObject({ groups: { writesWaiting: [] } })
+    const parts = run2.rows.filter((x) => String(x.externalId).startsWith(`${HAGA_EXTERNAL_PREFIX}service-iphone-screen`))
+    expect(parts.length).toBeGreaterThanOrEqual(2)
+    expect(parts.find((x) => x.id === 'id-grp')!.title).toMatch(/\(iPhone X – /)
+    for (const [, en] of many) expect(parts.filter((x) => x.description.includes(`- ${en}:`)).length).toBe(1)
+  })
+
+  it('⛔ tables that wait with no progress are reported each night, and the night turns red on the third', async () => {
+    const n = night()
+    for (const [p] of SCREENS) n.pages[p] = 503
+    const run = async (stall: SvcCache['stall']) => {
+      const k = fakeKv({ [HAGA_SYNC_KV.services]: { ...emptySvcCache(), listed: 4, stall } })
+      return runHagaSync(deps({ db: fakeDb(night().rows).db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: k.kv }).d, { apply: true })
+    }
+    const second = await run({ nights: 1, waiting: 4 })
+    expect(second.status).toBe(200)
+    expect(second.body).toMatchObject({ repairs: { stalledNights: 2, stalled: expect.stringMatching(/waited 2 night/) } })
+    const third = await run({ nights: 2, waiting: 4 })
+    expect(third.status).toBe(500)
+    expect(third.body).toMatchObject({ ok: false, red: expect.stringMatching(/waited 3 night\(s\) with no progress \(4 repair pages unread\)/) })
+    // The rest of the night still ran: the sale and the price are written.
+    expect(third.body).toMatchObject({ totals: { sold: 1, priced: 1 } })
   })
 
   it.each([
@@ -425,7 +644,7 @@ describe('runHagaSync — one night', () => {
   ])('⛔ %s turns the night red and writes NOTHING', async (_, tamper) => {
     const n = tamper(night())
     const { db, writes, raw } = fakeDb(n.rows)
-    const k = fakeKv({ [HAGA_SYNC_KV.text]: n.kept })
+    const k = fakeKv()
     const { d, calls } = deps({ db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: k.kv })
     const r = await runHagaSync(d, { apply: true })
     expect(r.status).toBe(502)
@@ -440,7 +659,7 @@ describe('runHagaSync — one night', () => {
     n.rows.push({ ...usedRow('back', 10_000_000, { status: 'sold' }), subcategorySlug: 'laptops-pcs', sellerId: 'seller-haga' })
     n.used.push(['/back.html', 'back', 11_000_000])
     const { db, rows } = fakeDb(n.rows)
-    const { d, calls } = deps({ db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: fakeKv({ [HAGA_SYNC_KV.text]: n.kept, [HAGA_SYNC_KV.sold]: ['id-back'] }).kv, publishDecision: async () => ({ ok: false, code: 'identity_required' }) })
+    const { d, calls } = deps({ db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: fakeKv({ [HAGA_SYNC_KV.sold]: ['id-back'] }).kv, publishDecision: async () => ({ ok: false, code: 'identity_required' }) })
     const r = await runHagaSync(d, { apply: true })
     expect(r.status).toBe(500)
     expect(r.body).toMatchObject({ gateRefused: 'identity_required', totals: { created: 0, revived: 0, sold: 1, priced: 1 } })
@@ -454,7 +673,7 @@ describe('runHagaSync — one night', () => {
     n.rows.push(back)
     n.used.push(['/back.html', 'back', 11_000_000])
     const { db, rows } = fakeDb(n.rows)
-    const k = fakeKv({ [HAGA_SYNC_KV.text]: { ...n.kept, ...keptFor(back) }, [HAGA_SYNC_KV.sold]: ['id-back', 'id-other'] })
+    const k = fakeKv({ [HAGA_SYNC_KV.sold]: ['id-back', 'id-other'] })
     const r = await runHagaSync(deps({ db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: k.kv }).d, { apply: true })
     expect(r.body).toMatchObject({ totals: { revived: 1 } })
     expect(rows.find((x) => x.id === 'id-back')).toMatchObject({ status: 'active', price: 11_000_000 })
@@ -470,7 +689,7 @@ describe('runHagaSync — one night', () => {
       n.used.push([`/${slug}.html`, slug, to])
     }
     const { db, rows } = fakeDb(n.rows)
-    const r = await runHagaSync(deps({ db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: fakeKv({ [HAGA_SYNC_KV.text]: n.kept, [HAGA_SYNC_KV.sold]: ['id-typo'] }).kv }).d, { apply: true })
+    const r = await runHagaSync(deps({ db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: fakeKv({ [HAGA_SYNC_KV.sold]: ['id-typo'] }).kv }).d, { apply: true })
     expect(r.body).toMatchObject({ totals: { revived: 0 } })
     expect(rows.filter((x) => ['id-person', 'id-typo'].includes(x.id)).map((x) => x.status)).toEqual(['sold', 'sold'])
     expect((r.body as { used: { relistedHeld: unknown[] } }).used.relistedHeld).toEqual([
@@ -485,7 +704,7 @@ describe('runHagaSync — one night', () => {
     // Read as live; hidden by a person before the write.
     const findMany = db.listing.findMany
     db.listing.findMany = async (a) => { const out = await findMany(a); rows.find((x) => x.id === 'id-l28')!.status = 'hidden'; return out }
-    const r = await runHagaSync(deps({ db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: fakeKv({ [HAGA_SYNC_KV.text]: n.kept }).kv }).d, { apply: true })
+    const r = await runHagaSync(deps({ db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: fakeKv().kv }).d, { apply: true })
     const j = (r.body as { journal: { op: string; applied?: boolean }[] }).journal.find((x) => x.op === 'sold')
     expect(j).toMatchObject({ applied: false })
     expect(rows.find((x) => x.id === 'id-l28')!.status).toBe('hidden')
@@ -503,13 +722,13 @@ describe('runHagaSync — one night', () => {
     n.pages['/no-en.html'] = productHtml({ title: 'MacBook Pro M5 Pro 16 inch 2026 Cũ Đẹp', price: 78_970_000, crumbs: ['Sản phẩm cũ', 'Pre-owned MacBook'], intro: 'Máy đẹp.', enUrl: 'https://hagasmartech.com/en/' })
     const { db, rows } = fakeDb(n.rows)
     const haga = fakeHaga(n.used, n.repairs, n.pages)
-    const r = await runHagaSync(deps({ db, get: haga.get, kv: fakeKv({ [HAGA_SYNC_KV.text]: n.kept }).kv }).d, { apply: true })
+    const r = await runHagaSync(deps({ db, get: haga.get, kv: fakeKv().kv }).d, { apply: true })
     expect(rows.find((x) => x.externalId === `${HAGA_EXTERNAL_PREFIX}imac`)).toMatchObject({ status: 'active', subcategorySlug: 'laptops-pcs', condition: 'used', price: 39_700_000 })
     expect((r.body as { used: { refusedNew: { path: string; why: string }[] } }).used.refusedNew).toEqual([{ path: '/no-en.html', why: 'missingPage: the Vietnamese or English page did not parse' }])
     expect(haga.hits).not.toContain('GET /en/')
     // A repair "path" that is not one is never fetched, and does not keep the tables waiting.
     expect(haga.hits.some((h) => h.includes('evil'))).toBe(false)
-    expect(r.body).toMatchObject({ read: { repairsUnreadable: 1 }, totals: { servicesWaiting: 0 } })
+    expect(r.body).toMatchObject({ read: { repairsUnreadable: 1 }, repairs: { waiting: 0 } })
   })
 
   it('creates at most the night\'s cap; the rest wait for the next night', async () => {
@@ -521,7 +740,7 @@ describe('runHagaSync — one night', () => {
       n.pages[`/en/${s}.html`] = usedPageEn(s, 8_000_000)
     }
     const { db, writes } = fakeDb(n.rows)
-    const r = await runHagaSync(deps({ db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: fakeKv({ [HAGA_SYNC_KV.text]: n.kept }).kv }).d, { apply: true })
+    const r = await runHagaSync(deps({ db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: fakeKv().kv }).d, { apply: true })
     expect(writes.filter((w) => w.op === 'create')).toHaveLength(HAGA_SYNC.createCap)
     expect((r.body as { totals: { newDeferred: number } }).totals.newDeferred).toBe(extra.length + 1 - HAGA_SYNC.createCap + 1)
   })
@@ -529,7 +748,7 @@ describe('runHagaSync — one night', () => {
   it('a dry run reads everything and writes nothing — no row, no upload, no lock, no record', async () => {
     const n = night()
     const { db, writes, raw } = fakeDb(n.rows)
-    const k = fakeKv({ [HAGA_SYNC_KV.text]: n.kept })
+    const k = fakeKv()
     const { d, calls } = deps({ db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: k.kv })
     const r = await runHagaSync(d, { apply: false })
     expect(r.status).toBe(200)

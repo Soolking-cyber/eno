@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
-  HAGA, HAGA_EXTERNAL_PREFIX, groupHagaServices, hagaReadOn, hagaSellerRefusal, hagaServiceReadLine, hagaText, hagaUsedPriceBlock, iphoneRank,
-  itemTerms, mapHagaServiceGroup, mapHagaUsed, serviceKind, type HagaPage, type HagaRecord,
+  HAGA, HAGA_EXTERNAL_PREFIX, SERVICE_GROUPS, groupHagaServices, hagaReadOn, hagaSellerRefusal, hagaServiceReadLine, hagaText, hagaUnitState,
+  hagaUsedPriceBlock, iphoneRank, itemTerms, mapHagaServiceGroup, mapHagaServiceParts, mapHagaUsed, serviceDevice, serviceKind, serviceModel,
+  type HagaPage, type HagaRecord,
 } from './haga-partner'
 import { ONE_PHOTO_IMPORT_PREFIXES, isOnePhotoImport } from './publish-guard'
 
@@ -48,6 +49,25 @@ describe('HAGA used devices', () => {
   it('holds a device whose two pages disagree on the price, or that has no image', () => {
     expect(mapHagaUsed(used({ en: { price: 11_000_000 } }))).toMatchObject({ ok: false, reason: 'priceConflict' })
     expect(mapHagaUsed(used({ vi: { image: '/Images/NoImage.jpg' } }))).toMatchObject({ ok: false, reason: 'noPhoto' })
+  })
+  it('"Active Online" and refurbished units are used devices whose text says what HAGA calls them (owner, 2026-12-17)', () => {
+    const active = { ...used({ en: { title: 'Mac mini M2 2023 8GB 512GB Active Online', crumbs: ['MacBook & iMac', 'Mac Mini'] }, vi: { title: 'Mac mini M2 2023 8GB 512GB Active Online', crumbs: ['MacBook & iMac', 'Mac Mini'] } }), slug: 'mac-mini-m2-2023-8gb-512gb-active-online.html' }
+    expect(hagaUnitState(active)).toBe('activeOnline')
+    const a = mapHagaUsed(active)
+    if (!a.ok) throw new Error(a.reason)
+    expect([a.plan.row.condition, a.plan.row.subcategorySlug]).toEqual(['used', 'laptops-pcs'])
+    expect(a.plan.row.description).toContain('HAGA sells this unit as "Active Online": activated, never used.')
+    expect(a.plan.row.descriptionVi).toContain('HAGA bán máy này dạng "Active Online": máy đã kích hoạt, chưa qua sử dụng.')
+    expect(a.plan.row.searchText).toContain('active online')
+    const refurb = { ...used({ en: { title: 'iMac M4 24-inch 2024 Refurbished' }, vi: { title: 'iMac M4 24 inch 2024 Refurbished' } }), slug: 'imac-m4-24-inch-2024-refurbished.html' }
+    const r = mapHagaUsed(refurb)
+    if (!r.ok) throw new Error(r.reason)
+    expect(r.plan.row.description).toContain('HAGA sells this unit as refurbished.')
+    expect(r.plan.row.descriptionVi).toContain('HAGA bán máy này dạng hàng tân trang (refurbished).')
+    // Every other used device reads exactly as before.
+    expect(hagaUnitState(used())).toBeNull()
+    const plain = mapHagaUsed(used())
+    expect(plain.ok && plain.plan.row.description).not.toMatch(/HAGA sells this unit as/)
   })
   it('files laptops and MacBooks under laptops-pcs', () => {
     const m = mapHagaUsed(used({ en: { title: 'Dell Latitude 7440 i7 Pre-Owned', crumbs: ['Products', 'Pre-owned Laptop'] }, vi: { title: 'Dell Latitude 7440 cũ' } }))
@@ -110,6 +130,46 @@ describe('HAGA repair services, grouped', () => {
     expect(itemTerms('Warranty: 3months\nEstimate time: 2-3 days', 'en')).toBe('warranty 3 months, 2-3 days')
     expect(itemTerms('Bảo hành 3 tháng\nThời gian hoàn thành: 2-3 ngày', 'vi')).toBe('bảo hành 3 tháng, 2-3 ngày')
     expect(itemTerms('Warranty: none', 'en')).toBe('no warranty')
+  })
+  it('a warranty range reads the same in both languages ("12–24-month warranty (SSD)" / "Bảo hành 12–24 tháng (ổ SSD)")', () => {
+    expect(itemTerms('12–24-month warranty (SSD)', 'en')).toBe('warranty 12–24 months (SSD)')
+    expect(itemTerms('Bảo hành 12–24 tháng (ổ SSD)', 'vi')).toBe('bảo hành 12–24 tháng (ổ SSD)')
+  })
+  it('reads the device from HAGA\'s breadcrumb, iPad, Apple Watch and laptops included; AirPods have no group', () => {
+    const crumb = (c: string) => svc('x.html', 'x', 'x', 1, c)
+    expect(['Sửa chữa iPad', 'Sửa chữa Apple Watch', 'Sửa chữa Laptop', 'Sửa chữa Macbook', 'Sửa chữa AirPods'].map((c) => serviceDevice(crumb(c)))).toEqual(['ipad', 'watch', 'laptop', 'macbook', null])
+    for (const key of ['ipad-screen', 'ipad-other', 'watch', 'laptop-screen', 'laptop-battery', 'laptop-other']) {
+      const g = SERVICE_GROUPS.find((x) => x.key === key)!
+      expect(g.title.en).toMatch(/ – prices by model$/)
+      expect(g.title.vi).toMatch(/ – giá theo từng đời máy$/)
+    }
+  })
+  it('a repair\'s model is the words before the repair', () => {
+    expect(serviceModel('Dell Latitude 3410 battery replacement')).toBe('Dell Latitude 3410')
+    expect(serviceModel('iPhone 15 Pro Max OEM screen replacement')).toBe('iPhone 15 Pro Max')
+    expect(serviceModel('MacBook Pro M4 Max 16inch original LCD panel replacement')).toBe('MacBook Pro M4 Max 16inch')
+    expect(serviceModel('Screen replacement')).toBeNull()
+  })
+  it('a table over 5,000 characters splits into parts by model range, every line in exactly one; one that fits stays whole', () => {
+    const recs = Array.from({ length: 70 }, (_, i) => svc(`r${i}.html`, `iPhone ${['X', '11', '12', '13', '14', '15', '16'][i % 7]} screen replacement option ${String(i).padStart(2, '0')} with True Tone`, `Thay màn hình iPhone ${['X', '11', '12', '13', '14', '15', '16'][i % 7]} phương án ${i}`, 1_000_000 + i * 1000))
+    const { groups } = groupHagaServices(recs)
+    const g = groups[0]
+    expect(mapHagaServiceGroup(g.group, g.items)).toMatchObject({ ok: false, reason: 'descriptionTooLong' })
+    const split = mapHagaServiceParts(g.group, g.items)
+    if (!split.ok) throw new Error(split.reason)
+    expect(split.parts.length).toBeGreaterThan(1)
+    expect(split.parts.map((p) => p.plan.row.externalId)).toEqual(split.parts.map((_, i) => `${HAGA_EXTERNAL_PREFIX}service-iphone-screen${i ? `-${i + 1}` : ''}`))
+    expect(split.parts.flatMap((p) => p.items).length).toBe(70)
+    // Evened out: no part is more than one line longer than another.
+    const sizes = split.parts.map((p) => p.items.length)
+    expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThanOrEqual(1)
+    for (const p of split.parts) {
+      expect(p.plan.row.description.length).toBeLessThanOrEqual(5000)
+      expect(p.plan.row.title).toMatch(/^iPhone screen and glass repair – prices by model \(iPhone .+\)$/)
+      expect(p.plan.row.price).toBe(Math.min(...p.items.map((i) => i.price)))
+    }
+    const small = mapHagaServiceParts(g.group, g.items.slice(0, 5))
+    expect(small.ok && small.parts.map((p) => [p.plan.row.externalId, p.plan.row.title])).toEqual([[`${HAGA_EXTERNAL_PREFIX}service-iphone-screen`, g.group.title.en]])
   })
   it('reads HAGA\'s December 2026 terms too, the same in both languages', () => {
     expect(itemTerms('OEM battery for iPhone 15 Pro Max.\n6-month warranty (OEM battery)\nFree diagnostic', 'en')).toBe('warranty 6 months (OEM battery)')

@@ -159,6 +159,29 @@ export function hagaUsedPriceBlock(price: number, read: HagaRead, lang: 'en' | '
     : `# Giá\n- ${dong(price, 'vi')}, theo giá HAGA công bố (cập nhật ${read.vi}).`
 }
 
+/**
+ * What HAGA calls a unit that is not plainly "used" (owner, 2026-12-17: "Active Online" and refurbished devices are added as
+ * used, and the text says what HAGA calls them). From HAGA's own title or address; null for every other used device.
+ */
+export function hagaUnitState(r: Pick<HagaRecord, 'slug' | 'vi' | 'en'>): 'activeOnline' | 'refurbished' | null {
+  const where = `${r.slug} ${r.en?.title ?? ''} ${r.vi?.title ?? ''}`.toLowerCase()
+  if (/active[\s-]*online/.test(where)) return 'activeOnline'
+  if (/refurbish|tân trang/.test(where)) return 'refurbished'
+  return null
+}
+const UNIT_STATE = {
+  activeOnline: {
+    en: 'HAGA sells this unit as "Active Online": activated, never used.',
+    vi: 'HAGA bán máy này dạng "Active Online": máy đã kích hoạt, chưa qua sử dụng.',
+    search: 'active online kích hoạt',
+  },
+  refurbished: {
+    en: 'HAGA sells this unit as refurbished.',
+    vi: 'HAGA bán máy này dạng hàng tân trang (refurbished).',
+    search: 'refurbished tân trang',
+  },
+} as const
+
 /** A used device → its listing, or why not. `read`: the day its price was read (the 2026-11-25 import's by default). */
 export function mapHagaUsed(r: HagaRecord, read: HagaRead = HAGA.read): { ok: true; plan: HagaPlan } | HagaRefusal {
   const { vi, en } = r
@@ -171,14 +194,17 @@ export function mapHagaUsed(r: HagaRecord, read: HagaRead = HAGA.read): { ok: tr
   const titleVi = clean(vi.title)
   const enLines = hagaText(en.intro, en.description)
   const viLines = hagaText(vi.intro, vi.description)
+  const state = hagaUnitState(r)
   const description = fit((lines) => [
     joinBody(lines),
+    ...(state ? [UNIT_STATE[state].en] : []),
     hagaUsedPriceBlock(price, read, 'en'),
     'The photo is the manufacturer\'s image of this model, not the unit itself: ask HAGA for photos of the device, its battery health and what comes with it.',
     `Sold by ${HAGA.name} in ${HAGA.location}, Ho Chi Minh City. Message HAGA here on eno to check it is in stock, see it in the shop or arrange delivery.`,
   ].join('\n\n'), enLines)
   const descriptionVi = fit((lines) => [
     joinBody(lines),
+    ...(state ? [UNIT_STATE[state].vi] : []),
     hagaUsedPriceBlock(price, read, 'vi'),
     'Ảnh là ảnh mẫu của hãng cho dòng máy này, không phải ảnh chiếc máy thật: hãy nhắn HAGA để xem ảnh máy, tình trạng pin và phụ kiện đi kèm.',
     `Bán bởi ${HAGA.name} tại ${HAGA.location}, TP.HCM. Nhắn tin cho HAGA ngay trên eno để hỏi còn hàng, xem máy tại cửa hàng hoặc giao tận nơi.`,
@@ -198,7 +224,7 @@ export function mapHagaUsed(r: HagaRecord, read: HagaRead = HAGA.read): { ok: tr
         price, priceUnit: money.priceUnit, currency: '₫', negotiable: false, listingType: 'sell', condition: 'used',
         categorySlug: 'electronics', subcategorySlug: usedSubcategory(r),
         city: CITY_NAME.hcmc, district: HAGA.district, location: HAGA.location,
-        searchText: buildSearchText([title, titleVi, HAGA.location, HAGA.district, 'Thao Dien', HAGA.name, 'used cũ đã qua sử dụng second hand like new']),
+        searchText: buildSearchText([title, titleVi, HAGA.location, HAGA.district, 'Thao Dien', HAGA.name, 'used cũ đã qua sử dụng second hand like new', ...(state ? [UNIT_STATE[state].search] : [])]),
       },
     },
   }
@@ -206,15 +232,19 @@ export function mapHagaUsed(r: HagaRecord, read: HagaRead = HAGA.read): { ok: tr
 
 // ─── the repair services, grouped ───────────────────────────────────────────────────────────────
 
-type Device = 'iphone' | 'samsung' | 'macbook'
+type Device = 'iphone' | 'samsung' | 'macbook' | 'ipad' | 'watch' | 'laptop'
 type Kind = 'screen' | 'housing' | 'camera' | 'board' | 'charging' | 'battery' | 'parts' | 'care'
 
-/** The device from HAGA's own breadcrumb ("Sửa chữa iPhone" / "Sửa chữa Samsung" / "Sửa chữa Macbook"), never the title. */
+/** The device from HAGA's own breadcrumb ("Sửa chữa iPhone" / "… Samsung" / "… Macbook" / "… iPad" / "… Apple Watch" /
+ *  "… Laptop"), never the title. "Sửa chữa AirPods" has no group (null). */
 export function serviceDevice(r: HagaRecord): Device | null {
   const c = (r.vi?.crumbs ?? []).join(' ').toLowerCase()
   if (c.includes('macbook')) return 'macbook'
   if (c.includes('samsung')) return 'samsung'
   if (c.includes('iphone')) return 'iphone'
+  if (c.includes('ipad')) return 'ipad'
+  if (c.includes('apple watch')) return 'watch'
+  if (c.includes('laptop')) return 'laptop'
   return null
 }
 
@@ -236,7 +266,8 @@ export function serviceKind(titleEn: string): Kind {
 }
 
 export type HagaServiceGroup = { key: string; device: Device; kinds: Kind[]; title: { en: string; vi: string }; intro: { en: string; vi: string } }
-/** Twelve listings (2026-11-25): eight for iPhone, two for Samsung, two for MacBook. */
+/** Twelve listings (2026-11-25): eight for iPhone, two for Samsung, two for MacBook; and since 2026-12-17 (owner: "add grouped
+ *  repair listings for them, like the existing 12") two for iPad, one for Apple Watch, three for Windows laptops. */
 export const SERVICE_GROUPS: readonly HagaServiceGroup[] = [
   { key: 'iphone-screen', device: 'iphone', kinds: ['screen'], title: { en: 'iPhone screen and glass repair – prices by model', vi: 'Thay màn hình, mặt kính iPhone – giá theo từng đời máy' },
     intro: { en: 'Screen, front glass and touch repairs for iPhone X to iPhone 15, in OEM or Apple parts, at HAGA in An Khánh (Thảo Điền).', vi: 'Thay màn hình, mặt kính và cảm ứng iPhone từ iPhone X đến iPhone 15, linh kiện OEM hoặc chính hãng Apple, tại HAGA An Khánh (Thảo Điền).' } },
@@ -262,6 +293,18 @@ export const SERVICE_GROUPS: readonly HagaServiceGroup[] = [
     intro: { en: 'MacBook Air and MacBook Pro screen and display cable replacement, in original or OEM panels.', vi: 'Thay màn hình và cáp màn hình MacBook Air, MacBook Pro, tấm nền chính hãng hoặc OEM.' } },
   { key: 'macbook-other', device: 'macbook', kinds: ['housing', 'camera', 'board', 'charging', 'battery', 'parts', 'care'], title: { en: 'MacBook battery, keyboard and board repair – prices by model', vi: 'Thay pin, bàn phím, sửa main MacBook – giá theo từng đời máy' },
     intro: { en: 'Battery, keyboard, fan and power IC repairs, and software installation for MacBook Air and MacBook Pro.', vi: 'Thay pin, bàn phím, quạt, sửa IC nguồn và cài đặt phần mềm cho MacBook Air, MacBook Pro.' } },
+  { key: 'ipad-screen', device: 'ipad', kinds: ['screen'], title: { en: 'iPad screen and glass repair – prices by model', vi: 'Thay màn hình, mặt kính iPad – giá theo từng đời máy' },
+    intro: { en: 'iPad screen, front glass and display assembly replacement, in OEM or Apple parts, at HAGA in An Khánh (Thảo Điền).', vi: 'Thay màn hình, mặt kính và cụm màn hình iPad, linh kiện OEM hoặc chính hãng Apple, tại HAGA An Khánh (Thảo Điền).' } },
+  { key: 'ipad-other', device: 'ipad', kinds: ['housing', 'camera', 'board', 'charging', 'battery', 'parts', 'care'], title: { en: 'iPad battery, charging port and other repairs – prices by model', vi: 'Thay pin, chân sạc và sửa chữa khác iPad – giá theo từng đời máy' },
+    intro: { en: 'Battery, charging port, camera and other repairs for iPad.', vi: 'Thay pin, cổng sạc, camera và các sửa chữa khác cho iPad.' } },
+  { key: 'watch', device: 'watch', kinds: ['screen', 'housing', 'camera', 'board', 'charging', 'battery', 'parts', 'care'], title: { en: 'Apple Watch glass, screen and battery repair – prices by model', vi: 'Thay mặt kính, màn hình, pin Apple Watch – giá theo từng đời máy' },
+    intro: { en: 'Front glass, screen and battery replacement for Apple Watch, at HAGA in An Khánh (Thảo Điền).', vi: 'Thay mặt kính, màn hình và pin Apple Watch tại HAGA An Khánh (Thảo Điền).' } },
+  { key: 'laptop-screen', device: 'laptop', kinds: ['screen'], title: { en: 'Laptop screen replacement (Dell, HP, Lenovo, Asus, Acer, MSI) – prices by model', vi: 'Thay màn hình laptop Dell, HP, Lenovo, Asus, Acer, MSI – giá theo từng đời máy' },
+    intro: { en: 'LCD and display assembly replacement for Windows laptops, in original or OEM panels.', vi: 'Thay màn hình LCD và cụm màn hình laptop Windows, tấm nền chính hãng hoặc OEM.' } },
+  { key: 'laptop-battery', device: 'laptop', kinds: ['battery'], title: { en: 'Laptop battery replacement (Dell, HP, Lenovo, Asus, Acer, MSI) – prices by model', vi: 'Thay pin laptop Dell, HP, Lenovo, Asus, Acer, MSI – giá theo từng đời máy' },
+    intro: { en: 'Battery replacement for Windows laptops, original or OEM cells.', vi: 'Thay pin laptop Windows, pin chính hãng hoặc OEM.' } },
+  { key: 'laptop-other', device: 'laptop', kinds: ['housing', 'camera', 'board', 'charging', 'parts', 'care'], title: { en: 'Laptop keyboard, fan, casing and board repair – prices by model', vi: 'Thay bàn phím, quạt, vỏ, sửa main laptop – giá theo từng đời máy' },
+    intro: { en: 'Keyboard, fan, casing, charging and power IC repairs for Windows laptops.', vi: 'Thay bàn phím, quạt, vỏ, sửa sạc và IC nguồn cho laptop Windows.' } },
 ]
 
 /** HAGA's own service intro lines worth carrying per item: the warranty and the time it takes ("Warranty: 3months" /
@@ -272,7 +315,7 @@ export function itemTerms(intro: string | null, lang: 'en' | 'vi'): string | nul
   for (const raw of (intro ?? '').split('\n')) {
     const l = raw.trim()
     // HAGA's intros since December 2026: "6-month warranty (OEM battery)" / "No warranty (…)" / "Không bảo hành (…)".
-    const n = lang === 'en' ? l.match(/^(\d+)[- ](month|week|day|year)s? warranty\b\s*(.*)$/i) : null
+    const n = lang === 'en' ? l.match(/^(\d+(?:\s*[–-]\s*\d+)?)[- ](month|week|day|year)s? warranty\b\s*(.*)$/i) : null
     if (n && !warranty) { warranty = `${n[1]} ${n[2].toLowerCase()}${n[1] === '1' ? '' : 's'}${n[3] ? ` ${n[3]}` : ''}`; continue }
     if ((lang === 'en' ? /^no warranty\b/i : /^không bảo hành\b/i).test(l) && !warranty) { warranty = lang === 'en' ? 'no' : 'không'; continue }
     const w = lang === 'en' ? l.match(/^warranty\s*:?\s*(.+)$/i) : l.match(/^bảo hành\s*:?\s*(.+)$/i)
@@ -392,6 +435,67 @@ export function mapHagaServiceGroup(group: HagaServiceGroup, items: ServiceItem[
       },
     },
   }
+}
+
+/** A repair's model, from HAGA's English title: the words before the repair ("Dell Latitude 3410 battery replacement" →
+ *  "Dell Latitude 3410", "iPhone 15 Pro Max OEM screen replacement" → "iPhone 15 Pro Max"); null when nothing precedes it. */
+export function serviceModel(titleEn: string): string | null {
+  const t = clean(titleEn)
+  const words = 'oem|original|genuine|full|front|back|rear|main|screen|display|lcd|oled|panel|glass|touch|battery|keyboard|trackpad|fan|housing|casing|c-side|camera|charging|port|power|ic|chip|board|speaker|vibration|taptic|button|sensor|face ?id|ssd|hdd|water|cleaning|software|repair|replacement|bezel'
+  // A title that opens with the repair names no model.
+  if (new RegExp(`^(?:${words})\\b`, 'i').test(t)) return null
+  const cut = t.search(new RegExp(`\\s(?:apple|${words})\\b`, 'i'))
+  const m = (cut > 0 ? t.slice(0, cut) : '').trim()
+  return m.length >= 3 ? m : null
+}
+
+/** One listing of a repair group: the whole group, or one part of a group too long for one listing. */
+export type HagaServicePart = { part: number; of: number; key: string; title: { en: string; vi: string }; items: ServiceItem[]; plan: HagaPlan }
+
+/**
+ * A repair group as listings: one while its table fits 5,000 characters, else SPLIT into parts by model range, in table order
+ * (owner, 2026-12-17: "split them into smaller listings (e.g. by model range) so every repair price shows"). ⛔ Part 1 keeps the
+ * group's own key — and so its listing — ("service-<key>"); part k is "service-<key>-<k>". A part's title is the group's with
+ * its model range ("… – prices by model (iPhone X – iPhone 12 Pro Max)"), or "(part k of n)" when that would not fit 140
+ * characters or the models have no name.
+ */
+export function mapHagaServiceParts(group: HagaServiceGroup, items: ServiceItem[], read: HagaRead = HAGA.read, minParts = 1): { ok: true; parts: HagaServicePart[] } | HagaRefusal {
+  const whole = mapHagaServiceGroup(group, items, read)
+  if (whole.ok && minParts <= 1) return { ok: true, parts: [{ part: 1, of: 1, key: group.key, title: group.title, items, plan: whole.plan }] }
+  if (!whole.ok && whole.reason !== 'descriptionTooLong') return whole
+  // Greedy, in table order: each part takes as many lines as fit (the title is not in the text, so it does not count).
+  const chunks: ServiceItem[][] = []
+  for (const it of whole.ok ? [] : items) {
+    const last = chunks[chunks.length - 1]
+    if (last && mapHagaServiceGroup(group, [...last, it], read).ok) last.push(it)
+    else if (mapHagaServiceGroup(group, [it], read).ok) chunks.push([it])
+    else return refuse('descriptionTooLong', `${group.key}: one line does not fit`)
+  }
+  if (whole.ok) chunks.push(items)
+  // As many parts as the group already has (a part left over would keep stale prices), evened out — 47 lines read as 24 + 23,
+  // not 46 + 1 — when every even part fits; else the greedy parts.
+  const n = Math.min(items.length, Math.max(chunks.length, minParts))
+  const even = Array.from({ length: n }, (_, i) => {
+    const size = Math.floor(items.length / n), extra = items.length % n
+    const from = i * size + Math.min(i, extra)
+    return items.slice(from, from + size + (i < extra ? 1 : 0))
+  })
+  if (even.every((c) => mapHagaServiceGroup(group, c, read).ok)) chunks.splice(0, chunks.length, ...even)
+  const parts: HagaServicePart[] = []
+  for (const [i, chunk] of chunks.entries()) {
+    const part = i + 1
+    const key = part === 1 ? group.key : `${group.key}-${part}`
+    const a = serviceModel(chunk[0].titleEn), b = serviceModel(chunk[chunk.length - 1].titleEn)
+    const range = a && b ? (a === b ? a : `${a} – ${b}`) : null
+    const named = range && `${group.title.en} (${range})`.length <= TITLE_MAX && `${group.title.vi} (${range})`.length <= TITLE_MAX
+    const title = named
+      ? { en: `${group.title.en} (${range})`, vi: `${group.title.vi} (${range})` }
+      : { en: `${group.title.en} (part ${part} of ${chunks.length})`, vi: `${group.title.vi} (phần ${part}/${chunks.length})` }
+    const m = mapHagaServiceGroup({ ...group, key, title }, chunk, read)
+    if (!m.ok) return m
+    parts.push({ part, of: chunks.length, key, title, items: chunk, plan: m.plan })
+  }
+  return { ok: true, parts }
 }
 
 export type HagaSeller = { id: string; ownerId: string | null; ownerEmail: string | null; officialPartner: boolean; trustScore: number }
