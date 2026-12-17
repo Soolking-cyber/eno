@@ -176,15 +176,15 @@ describe('repairs — a page that keeps failing never freezes the tables', () =>
   })
   it('a night that waits with no fewer pages left than the last adds a stalled night; progress resets it', () => {
     const D17 = '2026-12-17T19:40:00.000Z', D18 = '2026-12-18T19:40:00.000Z'
-    expect(stallOf(undefined, 40, D17, 1)).toEqual({ nights: 0, waiting: 40, at: D17 })
-    expect(stallOf({ nights: 0, waiting: 40, at: D17 }, 40, D18, 1)).toEqual({ nights: 1, waiting: 40, at: D18 })
-    expect(stallOf({ nights: 2, waiting: 40 }, 41, D18, 1)).toEqual({ nights: 3, waiting: 41, at: D18 })
-    expect(stallOf({ nights: 2, waiting: 40, at: D17 }, 39, D18, 1)).toEqual({ nights: 0, waiting: 39, at: D18 })
-    expect(stallOf({ nights: 2, waiting: 40, at: D17 }, 0, D18, 1)).toEqual({ nights: 0, waiting: 0, at: D18 })
-    // A night that tried no repair page (out of time first) neither adds nor resets.
-    expect(stallOf({ nights: 2, waiting: 40, at: D17 }, 40, D18, 0)).toEqual({ nights: 2, waiting: 40, at: D18 })
+    expect(stallOf(undefined, 40, D17)).toEqual({ nights: 0, waiting: 40, at: D17 })
+    expect(stallOf({ nights: 0, waiting: 40, at: D17 }, 40, D18)).toEqual({ nights: 1, waiting: 40, at: D18 })
+    expect(stallOf({ nights: 2, waiting: 40 }, 41, D18)).toEqual({ nights: 3, waiting: 41, at: D18 })
+    expect(stallOf({ nights: 2, waiting: 40, at: D17 }, 39, D18)).toEqual({ nights: 0, waiting: 39, at: D18 })
+    expect(stallOf({ nights: 2, waiting: 40, at: D17 }, 0, D18)).toEqual({ nights: 0, waiting: 0, at: D18 })
+    // A night out of time before any repair page counts like any other: the tables did not move.
+    expect(stallOf({ nights: 2, waiting: 40, at: D17 }, 40, D18)).toEqual({ nights: 3, waiting: 40, at: D18 })
     // A second run the same day is not another night.
-    expect(stallOf({ nights: 1, waiting: 40, at: D17 }, 40, '2026-12-17T21:00:00.000Z', 1)).toEqual({ nights: 1, waiting: 40, at: '2026-12-17T21:00:00.000Z' })
+    expect(stallOf({ nights: 1, waiting: 40, at: D17 }, 40, '2026-12-17T21:00:00.000Z')).toEqual({ nights: 1, waiting: 40, at: '2026-12-17T21:00:00.000Z' })
   })
   it('a page failing twice in one day counts one night', () => {
     const cache = emptySvcCache()
@@ -346,7 +346,7 @@ describe('repairs — the page cache and the groups', () => {
     const mine = plan.actions.filter((a) => a.key === 'iphone-screen')
     expect(mine.length).toBeGreaterThanOrEqual(2)
     expect(mine.every((a) => a.act === 'hold')).toBe(true)
-    expect(mine.filter((a) => a.part > 1).map((a) => 'why' in a && a.why)).toEqual(mine.filter((a) => a.part > 1).map(() => 'waits: part 1 of this group is held for staff'))
+    expect(mine.filter((a) => a.part > 1).map((a) => 'why' in a && a.why)).toEqual(mine.filter((a) => a.part > 1).map(() => expect.stringMatching(/^waits: part 1 of this group is held \(.+\)$/)))
   })
   it('a title is eno\'s only as eno writes it: the group\'s own, a part number, or a model range its own table opens with', () => {
     const g = screenGroup
@@ -360,6 +360,17 @@ describe('repairs — the page cache and the groups', () => {
     expect(t(`${g.title.en} (call before visiting)`, `${g.title.vi} (gọi trước khi đến)`)).toBe(false)
     expect(t(`${g.title.en} (iPhone X)`, `${g.title.vi} (call before visiting)`)).toBe(false)
     expect(t(`${g.title.en} – staff`, g.title.vi)).toBe(false)
+    // Round trip: every title the writer gives a part reads back as eno's, on that part's own text.
+    const gens = ['X', '11', '12', '13', '14', '15']
+    const many: [string, string, string, number][] = Array.from({ length: 60 }, (_, i) => [`/m${i}.html`, `iPhone ${gens[i % 6]}${i % 4 ? ' Pro' : ''} OEM screen replacement, variant ${String(i).padStart(2, '0')}, True Tone kept and tested`, `Thay màn hình iPhone ${gens[i % 6]} (OEM), phương án ${i}, giữ True Tone`, 1_000_000 + i * 10_000])
+    const cache = cacheOf(many)
+    const its = groupHagaServices(listOf(many).map((i) => serviceRecord(i, cache.items[i.path] as SvcPage))).groups[0].items
+    for (const min of [1, 3]) {
+      const split = mapHagaServiceParts(g, its, HAGA.read, min)
+      if (!split.ok) throw new Error(split.reason)
+      expect(split.parts.length).toBeGreaterThan(1)
+      for (const p of split.parts) expect(enoTitle(p.plan.row, g)).toBe(true)
+    }
   })
   it('a split never has fewer parts than asked, whatever the lines\' lengths, and every part fits', () => {
     const long = 'with the original True Tone calibration kept, the Face ID flex checked, and a full test before it goes back'
@@ -790,7 +801,7 @@ describe('runHagaSync — one night', () => {
     expect(r.body).toMatchObject({ read: { repairsUnreadable: 1 }, repairs: { waiting: 0 } })
   })
 
-  it('creates at most the night\'s cap of devices — the repair group on a budget of its own — and the rest wait for the next night', async () => {
+  it('creates at most the night\'s cap, repair listings first; the rest wait for the next night', async () => {
     const n = night()
     const extra = Array.from({ length: HAGA_SYNC.createCap + 3 }, (_, i) => `n${i}`)
     for (const s of extra) {
@@ -801,10 +812,10 @@ describe('runHagaSync — one night', () => {
     const { db, writes } = fakeDb(n.rows)
     const r = await runHagaSync(deps({ db, get: fakeHaga(n.used, n.repairs, n.pages).get, kv: fakeKv().kv }).d, { apply: true })
     const made = writes.filter((w) => w.op === 'create') as unknown as { data: { externalId: string } }[]
-    expect(made).toHaveLength(HAGA_SYNC.createCap + 1)
+    expect(made).toHaveLength(HAGA_SYNC.createCap)
     // The repair group first, then the devices up to the cap.
     expect(made[0].data.externalId).toBe(`${HAGA_EXTERNAL_PREFIX}service-iphone-screen`)
-    expect((r.body as { totals: { newDeferred: number } }).totals.newDeferred).toBe(extra.length + 1 - HAGA_SYNC.createCap)
+    expect((r.body as { totals: { newDeferred: number } }).totals.newDeferred).toBe(extra.length + 1 + 1 - HAGA_SYNC.createCap)
   })
 
   it('a dry run reads everything and writes nothing — no row, no upload, no lock, no record', async () => {

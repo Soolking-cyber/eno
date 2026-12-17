@@ -5,8 +5,8 @@
  *   · NEW used devices are CREATED, as the import created them: the same row builder (mapHagaUsed), both languages from HAGA's
  *     own two pages, one manufacturer photo through the same size floor, the photo check's queue, the staff source link, every
  *     field the existing rows carry (brand and model as the catalogue spells them). ⛔ THE FIRST NIGHTLY JOB ON eno.vn THAT
- *     CREATES LISTINGS, so it is bounded and journaled: at most HAGA_SYNC.createCap devices a night, and as many repair listings
- *     (each its own budget; the rest wait for the next night; repair listings are made first), only
+ *     CREATES LISTINGS, so it is bounded and journaled: at most HAGA_SYNC.createCap a night, repair listings first (the rest
+ *     wait for the next night), only
  *     on HAGA's own storefront (hagaSellerRefusal), only when the seller identity gate says the owner may publish, and every
  *     create is in the answer's `journal` (and the container log, one line each, before it is made).
  *   · PRICES follow HAGA's list. ⛔ ONLY HAGA'S DATED PRICE LINE MOVES (owner, 2026-12-17: "replace ONLY HAGA's dated price
@@ -31,8 +31,8 @@
  *     first; a group is rebuilt only once EVERY listed repair has been read (`repairs.waiting`), never from half a catalogue.
  *     ⛔ A PAGE THAT KEEPS FAILING CANNOT FREEZE THE TABLES: after HAGA_SYNC.serviceFailNights failed nights it is set aside
  *     (its line left out, named in `repairs.setAside`) and read again in rotation; tables that wait with no progress are
- *     reported (`repairs.stalled`) and turn the night red (500) after HAGA_SYNC.stallRedNights nights (a night that tried
- *     no repair page, out of time, neither adds nor resets the count: `repairs.notTried`).
+ *     reported (`repairs.stalled`) and turn the night red (500) after HAGA_SYNC.stallRedNights nights, whatever the cause (a
+ *     night out of time before any repair page says so: `repairs.notTried`).
  *
  * ⛔ A NIGHT THAT CANNOT TRUST ITS READ WRITES NOTHING (502, the unit fails): a list walk that is not complete (haga-read.ts
  * walkHagaList), a walk that matched too few of the live devices (partner-fetch.ts mayReconcile), more devices missing at once
@@ -290,11 +290,11 @@ export function serviceFailed(cache: SvcCache, path: string, why: string, at: st
 }
 
 const sameDay = (a: string | undefined, b: string) => !!a && /^\d{4}-\d{2}-\d{2}T/.test(a) && a.slice(0, 10) === b.slice(0, 10)
-/** The tables' stall count: a night that still waits, with no fewer repairs left to read than the night before, adds one.
- *  A second run the same UTC day, or a night that tried no repair page (out of time first), keeps the count as it was. */
-export function stallOf(prev: SvcCache['stall'], waiting: number, at: string, tried: number): { nights: number; waiting: number; at: string } {
+/** The tables' stall count: a night that still waits, with no fewer repairs left to read than the night before, adds one —
+ *  whatever the cause (pages failing, or no time left to read any). A second run the same UTC day keeps the count. */
+export function stallOf(prev: SvcCache['stall'], waiting: number, at: string): { nights: number; waiting: number; at: string } {
   const stuck = waiting > 0 && !!prev && prev.waiting > 0 && waiting >= prev.waiting
-  if (stuck && (sameDay(prev!.at, at) || tried === 0)) return { nights: prev!.nights, waiting, at }
+  if (stuck && sameDay(prev!.at, at)) return { nights: prev!.nights, waiting, at }
   return { nights: stuck ? prev!.nights + 1 : 0, waiting, at }
 }
 
@@ -447,11 +447,11 @@ export function planGroups(rows: HagaRow[], items: HagaListItem[], cache: SvcCac
     for (const r of mine) if (!split.parts.some((p) => r.externalId === `${HAGA_EXTERNAL_PREFIX}service-${p.key}`)) hold(r, `no line left for it: HAGA lists ${its.length} repair(s) for ${split.parts.length} listing(s)`)
     // ⛔ The group moves as one: a part held for staff holds every write and create of it — else a repair could show on a held
     // part at its old price and on a new or rewritten part at tonight's.
-    const heldPart = actions.slice(from).find((a) => a.act === 'hold')
+    const heldPart = actions.slice(from).find((a): a is Extract<GroupAction, { act: 'hold' }> => a.act === 'hold')
     if (heldPart) {
       for (let i = from; i < actions.length; i++) {
         const a = actions[i]
-        if (a.act === 'write' || a.act === 'create') actions[i] = { key: a.key, part: a.part, act: 'hold', row: a.act === 'write' ? a.row : null, why: `waits: part ${heldPart.part} of this group is held for staff` }
+        if (a.act === 'write' || a.act === 'create') actions[i] = { key: a.key, part: a.part, act: 'hold', row: a.act === 'write' ? a.row : null, why: `waits: part ${heldPart.part} of this group is held (${heldPart.why})` }
       }
     }
   }
@@ -633,9 +633,9 @@ export async function runHagaSync(deps: HagaSyncDeps, opts: { apply: boolean }):
     cache.listed = svcPriced.length
     const groups = planGroups(rows, svcItems, cache, read, tables)
     const waitingNow = 'waiting' in groups ? groups.waiting : 0
-    cache.stall = stallOf(cache.stall, waitingNow, nowIso, svcTried)
+    cache.stall = stallOf(cache.stall, waitingNow, nowIso)
     const stalled = cache.stall.nights
-      ? `the repair tables have waited ${cache.stall.nights} night(s) with no progress (${cache.stall.waiting} repair pages unread)`
+      ? `the repair tables have waited ${cache.stall.nights} night(s) with no progress (${cache.stall.waiting} repair pages unread${svcTried ? '' : '; tonight ran out of time before any'})`
       : null
     const groupActions = 'actions' in groups ? groups.actions : []
     const groupCreates = groupActions.filter((a): a is Extract<GroupAction, { act: 'create' }> => a.act === 'create')
@@ -643,7 +643,7 @@ export async function runHagaSync(deps: HagaSyncDeps, opts: { apply: boolean }):
     const groupDrafts: Draft[] = []
     const groupDeferred = new Set<string>()
     for (const a of groupCreates) {
-      // Their own budget (the devices' cap does not crowd them out): a split's new parts are what its rewrite waits on.
+      // First claim on the night's cap (devices give way below): a split's new parts are what its rewrite waits on.
       if (groupDrafts.length >= HAGA_SYNC.createCap || !inBudget()) { deferred++; groupDeferred.add(a.plan.row.externalId); continue }
       const photos: Buffer[] = []
       for (const [i, img] of a.plan.images.entries()) {
@@ -659,6 +659,9 @@ export async function runHagaSync(deps: HagaSyncDeps, opts: { apply: boolean }):
       if (photos.length) groupDrafts.push({ plan: a.plan, photos, record: a.record })
       else refusedNew.push({ path: a.plan.row.externalId, why: 'the cover photo did not pass' })
     }
+
+    // ONE cap for every create a night: the repair listings' share comes out of the devices' (they wait for the next night).
+    while (drafts.length && drafts.length + groupDrafts.length > HAGA_SYNC.createCap) { drafts.pop(); deferred++ }
 
     // ── a device HAGA lists again: back only if THIS JOB sold it (its own record, kv HAGA_SYNC_KV.sold) at a plausible price ──
     // ⛔ Never a sale a person recorded: the dashboard, the availability review and the partner API all write 'sold' with no

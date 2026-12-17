@@ -473,8 +473,9 @@ export function mapHagaServiceParts(group: HagaServiceGroup, items: ServiceItem[
   }
   if (whole.ok) chunks.push(items)
   // Evened out — 47 lines read as 24 + 23, not 46 + 1 — and never fewer parts than the group already has (a part left over
-  // would keep stale prices). When an even split that size does not fit (long lines bunched together), one part more, and so
-  // on: one line a part always fits (checked above), so this always ends.
+  // would keep stale prices). When an even split that size does not fit (long lines bunched together), one part more, up to
+  // one line a part. Should none fit, the greedy parts stand, and a listed part left without lines holds its whole group for
+  // staff (haga-sync.ts planGroups): nothing is written on a guess.
   const evenOf = (n: number) => Array.from({ length: n }, (_, i) => {
     const size = Math.floor(items.length / n), extra = items.length % n
     const from = i * size + Math.min(i, extra)
