@@ -518,6 +518,23 @@ describe('an employer\'s own job → JobPosting (2026-12-06)', () => {
     expect(ld(job({ attributes: { jobtype: 'fulltime', salaryText: '20–30 million / month' } }))).not.toHaveProperty('baseSalary')
   })
 
+  it('salary words that are plainly a monthly range in millions, starting at the job\'s price, state that range (2026-12-17)', () => {
+    const range = (salaryText: string, over: Partial<ListingLdInput> = {}) => ld(job({ attributes: { jobtype: 'fulltime', salaryText }, ...over })).baseSalary as Node | undefined
+    for (const t of ['25–28 million VND/month', '25-28 million VND a month', '25 – 28 triệu/tháng', '25–28tr/tháng']) {
+      expect(range(t), t).toEqual({ '@type': 'MonetaryAmount', currency: 'VND', value: { '@type': 'QuantitativeValue', minValue: 25_000_000, maxValue: 28_000_000, unitText: 'MONTH' } })
+    }
+    // Not the job's price, not a range, more words, another period or currency, or a price per hour: no figure.
+    for (const t of ['20–30 million VND/month', '25 million VND/month', '25–28 million VND/month + bonus', 'From 25–28 million VND/month', '25–28 million VND/year', '28–25 million VND/month', 'Negotiable']) {
+      expect(range(t), t).toBeUndefined()
+    }
+    expect(range('25–28 triệu/tháng'.normalize('NFD')), 'decomposed Vietnamese').toMatchObject({ value: { minValue: 25_000_000, maxValue: 28_000_000 } })
+    expect(range('25–28 million VND/month', { priceUnit: 'VND/hour' })).toBeUndefined()
+    // No price, a ceiling past the Salary facet, or the words run together: no figure.
+    expect(range('0–5 triệu/tháng', { price: 0 })).toBeUndefined()
+    expect(range('25–999 million VND/month')).toBeUndefined()
+    expect(range('25–28 millionamonth')).toBeUndefined()
+  })
+
   it('no one-step apply, and never a Product or an Offer; no closing date when the job states none', () => {
     const n = ld(job())
     for (const k of ['validThrough', 'directApply', 'offers', 'brand', 'aggregateRating']) expect(n, k).not.toHaveProperty(k)

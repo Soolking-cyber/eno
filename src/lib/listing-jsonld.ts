@@ -412,7 +412,10 @@ function serviceLd(l: ListingLdInput): Record<string, unknown> {
  * validThrough. ⚠️ THE PAGE IS ISR-CACHED FOR UP TO 30 DAYS: a page rendered before the day keeps its JobPosting after it,
  * but with that validThrough, which is how Google reads a job as expired; the next render returns null.
  * ⛔ NO directApply (applying means signing in to chat, not a one-step form), NO salary for a price of 0, a unit with no
- * period, or a row whose page prints the seller's salary words (`salaryText`) instead of the figure.
+ * period, or a row whose page prints the seller's salary words (`salaryText`) instead of the figure — EXCEPT the one wording
+ * that is plainly a figure (2026-12-17, Search Console "Missing field baseSalary" on La Mia Casa's job, whose page prints
+ * "25–28 million VND/month"): a monthly range in whole millions whose LOWER figure is the job's own price. That states the
+ * range the page prints, as `minValue`/`maxValue`; any other wording still states no figure (statedMonthlyRange).
  */
 const EMPLOYMENT_TYPE: ReadonlyMap<string, string> = new Map([
   ['fulltime', 'FULL_TIME'],
@@ -421,6 +424,23 @@ const EMPLOYMENT_TYPE: ReadonlyMap<string, string> = new Map([
   ['freelance', 'CONTRACTOR'],
   ['temporary', 'TEMPORARY'],
 ])
+/** "25–28 million VND/month", "25-28 triệu/tháng": a monthly range in whole millions, and nothing else around it. */
+const MILLION_RANGE = /^(\d{1,3})\s*[–-]\s*(\d{1,3})\s*(?:million|triệu|tr)\.?(?:\s*(?:VND|VNĐ|đ|₫))?(?:\s*\/\s*|\s+(?:a|per|mỗi|một)\s+)(?:month|tháng)$/iu
+/** The Salary facet's top, in millions a month (taxonomy.ts, jobs: 0–100): a higher ceiling is not stated as a figure. */
+const SALARY_TOP_M = 100
+/**
+ * The range a job's `salaryText` prints, in đồng, when it is a MILLION_RANGE whose lower figure is the job's own price (above 0)
+ * and whose upper figure is within the Salary facet; else null. NFC first: a decomposed "triệu" reads the same.
+ */
+function statedMonthlyRange(text: string, price: number): { min: number; max: number } | null {
+  if (!Number.isFinite(price) || price <= 0) return null
+  const m = MILLION_RANGE.exec(text.normalize('NFC').replace(/\s+/g, ' ').trim())
+  if (!m) return null
+  const min = Number(m[1]) * 1_000_000
+  const max = Number(m[2]) * 1_000_000
+  return max > min && max <= SALARY_TOP_M * 1_000_000 && min === price ? { min, max } : null
+}
+
 /** UN/CEFACT unit (UNIT_CODES) → the salary period Google's `unitText` takes. */
 const SALARY_PERIOD: ReadonlyMap<string, string> = new Map([['HUR', 'HOUR'], ['DAY', 'DAY'], ['WEE', 'WEEK'], ['MON', 'MONTH']])
 
@@ -476,9 +496,12 @@ function jobLd(l: ListingLdInput): Record<string, unknown> | null {
   const unit = unitCodeOf(l.priceUnit)
   const period = unit === '' ? 'MONTH' : SALARY_PERIOD.get(unit ?? '')
   const salaryText = typeof l.attributes?.salaryText === 'string' && l.attributes.salaryText.trim() !== ''
-  const salary = !salaryText && period && Number.isFinite(l.price) && l.price > 0
-    ? { '@type': 'MonetaryAmount', currency: l.currency, value: { '@type': 'QuantitativeValue', value: l.price, unitText: period } }
-    : null
+  const statedRange = salaryText && period === 'MONTH' && l.currency === 'VND' ? statedMonthlyRange(String(l.attributes?.salaryText), l.price) : null
+  const salary = statedRange
+    ? { '@type': 'MonetaryAmount', currency: l.currency, value: { '@type': 'QuantitativeValue', minValue: statedRange.min, maxValue: statedRange.max, unitText: period } }
+    : !salaryText && period && Number.isFinite(l.price) && l.price > 0
+      ? { '@type': 'MonetaryAmount', currency: l.currency, value: { '@type': 'QuantitativeValue', value: l.price, unitText: period } }
+      : null
   const description = plainSnippet(l.description)
   return {
     '@context': 'https://schema.org',
