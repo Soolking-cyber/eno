@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { PhoneGuidePage, phoneGuideMetadata } from '@/components/marketplace/phone-guide'
+import { PhoneGuideFolderPage, PhoneGuidePage, phoneGuideFolder, phoneGuideFolderMetadata, phoneGuideMetadata, type PhoneGuideRouteProps } from '@/components/marketplace/phone-guide'
 import { NewIphoneBlock, newIphoneOffers } from '../iphone-18-vietnam/new-offers-block'
 
 /**
@@ -24,9 +24,19 @@ export const revalidate = 3600
 
 const SLUG = 'chinh-hang-vs-xach-tay-vietnam'
 
-export const metadata: Metadata = phoneGuideMetadata(SLUG)
+/**
+ * `[lang]` is `en`, or a live language folder whose translation of this guide is complete (`/<folder>/<slug>`, step 2 of the
+ * phone-guides plan): that copy's head and page are the folder's (phone-guide.tsx). Until then the proxy sends it to English.
+ */
+export async function generateMetadata({ params }: PhoneGuideRouteProps): Promise<Metadata> {
+  const folder = phoneGuideFolder((await params).lang, SLUG)
+  return folder ? phoneGuideFolderMetadata(SLUG, folder) : phoneGuideMetadata(SLUG)
+}
 
-export default async function ChinhHangVsXachTayVietnamPage() {
+export default async function ChinhHangVsXachTayVietnamPage({ params }: PhoneGuideRouteProps) {
+  // A folder copy is the words alone: no new-iPhone block (phone-guide.tsx).
+  const folder = phoneGuideFolder((await params).lang, SLUG)
+  if (folder) return <PhoneGuideFolderPage slug={SLUG} folder={folder} />
   // `ledeRow` only WITH rows: an empty one would still move the phone's "On this page" row up under the lede (SeoArticle).
   const offers = await newIphoneOffers()
   return offers.length ? <PhoneGuidePage slug={SLUG} ledeRow={<NewIphoneBlock lang="en" rows={offers} />} /> : <PhoneGuidePage slug={SLUG} />

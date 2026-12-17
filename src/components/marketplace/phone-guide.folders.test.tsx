@@ -43,9 +43,7 @@ vi.mock('@/context/language-context', async (orig) => ({ ...(await orig<Record<s
 
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 180_000 })
 
-// ⏳ The ten English guides added 2026-12-17 get their folder pages in the next commit, and join this list there.
-const NOT_YET = ['chinh-hang-vs-xach-tay-vietnam', 'iphone-18-vs-iphone-17-vietnam', 'iphone-vs-samsung-vietnam', 'foldable-phones-vietnam', 'esim-vietnam-guide', 'ipad-buying-guide-vietnam', 'phone-warranty-repair-vietnam', 'selling-your-phone-vietnam', 'iphone-battery-replacement-vietnam', 'phone-accessories-vietnam']
-const EN = PHONE_GUIDE_REVIEWS.filter((l) => l.lang === 'en' && !NOT_YET.includes(l.slug)).map((l) => l.slug)
+const EN = PHONE_GUIDE_REVIEWS.filter((l) => l.lang === 'en').map((l) => l.slug)
 const VI = PHONE_GUIDE_REVIEWS.filter((l) => l.lang === 'vi').map((l) => l.slug)
 type PageModule = { default: (p: { params: Promise<{ lang: string }> }) => Promise<ReactElement>; generateMetadata?: (p: { params: Promise<{ lang: string }> }) => Promise<Metadata>; metadata?: Metadata }
 const PAGES: Record<string, () => Promise<unknown>> = {
@@ -65,6 +63,26 @@ const PAGES: Record<string, () => Promise<unknown>> = {
   'dien-thoai-5g-gia-re': () => import('@/app/[lang]/dien-thoai-5g-gia-re/page'),
   'best-value-phones-vietnam': () => import('@/app/[lang]/best-value-phones-vietnam/page'),
   'dien-thoai-tam-trung-dang-mua': () => import('@/app/[lang]/dien-thoai-tam-trung-dang-mua/page'),
+  'chinh-hang-vs-xach-tay-vietnam': () => import('@/app/[lang]/chinh-hang-vs-xach-tay-vietnam/page'),
+  'iphone-chinh-hang-va-xach-tay': () => import('@/app/[lang]/iphone-chinh-hang-va-xach-tay/page'),
+  'iphone-18-vs-iphone-17-vietnam': () => import('@/app/[lang]/iphone-18-vs-iphone-17-vietnam/page'),
+  'co-nen-len-doi-iphone-18': () => import('@/app/[lang]/co-nen-len-doi-iphone-18/page'),
+  'iphone-vs-samsung-vietnam': () => import('@/app/[lang]/iphone-vs-samsung-vietnam/page'),
+  'nen-mua-iphone-hay-samsung': () => import('@/app/[lang]/nen-mua-iphone-hay-samsung/page'),
+  'foldable-phones-vietnam': () => import('@/app/[lang]/foldable-phones-vietnam/page'),
+  'dien-thoai-gap-nen-mua-loai-nao': () => import('@/app/[lang]/dien-thoai-gap-nen-mua-loai-nao/page'),
+  'esim-vietnam-guide': () => import('@/app/[lang]/esim-vietnam-guide/page'),
+  'esim-viettel-vinaphone-mobifone': () => import('@/app/[lang]/esim-viettel-vinaphone-mobifone/page'),
+  'ipad-buying-guide-vietnam': () => import('@/app/[lang]/ipad-buying-guide-vietnam/page'),
+  'mua-ipad-loai-nao-tot': () => import('@/app/[lang]/mua-ipad-loai-nao-tot/page'),
+  'phone-warranty-repair-vietnam': () => import('@/app/[lang]/phone-warranty-repair-vietnam/page'),
+  'bao-hanh-sua-chua-dien-thoai': () => import('@/app/[lang]/bao-hanh-sua-chua-dien-thoai/page'),
+  'selling-your-phone-vietnam': () => import('@/app/[lang]/selling-your-phone-vietnam/page'),
+  'ban-dien-thoai-cu-duoc-gia': () => import('@/app/[lang]/ban-dien-thoai-cu-duoc-gia/page'),
+  'iphone-battery-replacement-vietnam': () => import('@/app/[lang]/iphone-battery-replacement-vietnam/page'),
+  'thay-pin-iphone-o-dau': () => import('@/app/[lang]/thay-pin-iphone-o-dau/page'),
+  'phone-accessories-vietnam': () => import('@/app/[lang]/phone-accessories-vietnam/page'),
+  'phu-kien-dien-thoai-nen-mua': () => import('@/app/[lang]/phu-kien-dien-thoai-nen-mua/page'),
 }
 
 /**
@@ -120,7 +138,7 @@ describe('as committed: a folder copy is live exactly where its translation is c
 
   it('every committed file is an English guide\'s and complete, and the generated FOLDER_MISSING (up to date) names exactly the others in every live folder', () => {
     expect(readFileSync('src/generated/folder-missing.ts', 'utf8')).toBe(renderMissing())
-    expect(EN).toHaveLength(8)
+    expect(EN).toHaveLength(18)
     for (const lang of readdirSync('src/content/i18n')) {
       const dir = `src/content/i18n/${lang}/phone-guides`
       for (const f of existsSync(dir) ? readdirSync(dir) : []) expect(EN, `${lang}/${f}`).toContain(f.replace(/\.json$/, ''))
@@ -136,7 +154,7 @@ describe('as committed: a folder copy is live exactly where its translation is c
   })
 
   it('each English page, its Vietnamese pair and the sitemap name exactly its live copies, in one reciprocal hreflang set', async () => {
-    for (const { slug, pair } of PHONE_GUIDE_REVIEWS.filter((l) => l.lang === 'en' && EN.includes(l.slug))) {
+    for (const { slug, pair } of PHONE_GUIDE_REVIEWS.filter((l) => l.lang === 'en')) {
       // In order, each code with its own URL: en, vi-VN, every live copy (its hreflang: Filipino is `tl`), x-default.
       const want = [['en', `/${slug}`], ['vi-VN', `/${pair}`], ...liveIn(slug).map((l) => [m.lp.hreflangOf(l), `/${m.lp.folderOf(l)}/${slug}`]), ['x-default', `/${slug}`]]
       const en = await metaOf(m, slug, 'en')

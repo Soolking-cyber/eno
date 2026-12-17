@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { PhoneGuidePage, phoneGuideMetadata } from '@/components/marketplace/phone-guide'
+import { PhoneGuideFolderPage, PhoneGuidePage, phoneGuideFolder, phoneGuideFolderMetadata, phoneGuideMetadata, type PhoneGuideRouteProps } from '@/components/marketplace/phone-guide'
 
 /**
  * iPHONE 18 VS iPHONE 17 — the English half; Vietnamese half at /co-nen-len-doi-iphone-18.
@@ -17,8 +17,17 @@ import { PhoneGuidePage, phoneGuideMetadata } from '@/components/marketplace/pho
 
 const SLUG = 'iphone-18-vs-iphone-17-vietnam'
 
-export const metadata: Metadata = phoneGuideMetadata(SLUG)
+/**
+ * `[lang]` is `en`, or a live language folder whose translation of this guide is complete (`/<folder>/<slug>`, step 2 of the
+ * phone-guides plan): that copy's head and page are the folder's (phone-guide.tsx). Until then the proxy sends it to English.
+ */
+export async function generateMetadata({ params }: PhoneGuideRouteProps): Promise<Metadata> {
+  const folder = phoneGuideFolder((await params).lang, SLUG)
+  return folder ? phoneGuideFolderMetadata(SLUG, folder) : phoneGuideMetadata(SLUG)
+}
 
-export default function Iphone18VsIphone17VietnamPage() {
+export default async function Iphone18VsIphone17VietnamPage({ params }: PhoneGuideRouteProps) {
+  const folder = phoneGuideFolder((await params).lang, SLUG)
+  if (folder) return <PhoneGuideFolderPage slug={SLUG} folder={folder} />
   return <PhoneGuidePage slug={SLUG} />
 }
