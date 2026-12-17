@@ -112,8 +112,9 @@ describe('the four iPhone buying guides', () => {
       expect(src).toContain(`{offers.length ? <NewIphoneBlock lang="${lang}" rows={offers} /> : null}`)
       expect(src).toContain(`{priced ? <IphonePriceList lang="${lang}" prices={priced} cite="home" /> : null}`)
     } else {
-      expect(src).toContain(`lang: '${lang}',`)
-      expect(src).toContain(`offers.length ? { ...CONTENT, ledeRow: <NewIphoneBlock lang="${lang}" rows={offers} /> } : CONTENT`)
+      // The two "genuine vs imported" pages (words are data since 2026-12-17): the block only WITH rows, the plain page otherwise.
+      expect(PHONE_GUIDES.find((g) => g.slug === slug)?.lang).toBe(lang)
+      expect(src).toContain(`offers.length ? <PhoneGuidePage slug={SLUG} ledeRow={<NewIphoneBlock lang="${lang}" rows={offers} />} /> : <PhoneGuidePage slug={SLUG} />`)
     }
   })
 })

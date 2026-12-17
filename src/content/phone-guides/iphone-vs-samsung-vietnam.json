@@ -1,0 +1,93 @@
+{
+  "slug": "iphone-vs-samsung-vietnam",
+  "title": "iPhone or Samsung in Vietnam — resale, repair and real prices",
+  "description": "Not another spec sheet: the three things that actually decide iPhone versus Samsung in Vietnam — how much each holds its value in a deep second-hand market, where you can get it repaired, and what each really costs in a country where Samsung manufactures.",
+  "h1": "iPhone or Samsung in Vietnam: the three things that decide it locally",
+  "eyebrow": "Comparison",
+  "intro": "The spec comparison is the same in every country and is not why this is a hard choice. What differs in Vietnam is resale value, where you can get the phone repaired, and how much each brand actually costs here — including the fact that Samsung builds a large share of its phones in this country. For most buyers, those three things decide it locally.",
+  "sections": [
+    {
+      "id": "resale",
+      "title": "1. Resale: the difference that compounds",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "iPhones hold their value better in Vietnam than any Android, and the gap is wider here than in most markets because the second-hand tier is so active. A two-year-old iPhone has a reliable price and a deep pool of buyers; a two-year-old Android flagship sells more slowly and for a smaller share of what it cost."
+        },
+        {
+          "type": "p",
+          "text": "That changes the real cost of ownership, not just the exit. If you replace your phone every two or three years, the iPhone’s higher purchase price is partly refunded later, while the Android’s lower price is partly an illusion. If you keep a phone until it dies, this argument does not apply to you at all — and a Samsung mid-range is then genuinely the cheaper way to live."
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "title": "2. Repair and parts",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Both brands are well served in the big cities, and this is not a reason to avoid either. The difference shows up at the edges: independent repair for iPhones is everywhere, including small shops in every district, because the parts supply is enormous. Samsung has official service centres and a strong network of its own, and being a domestic manufacturer helps parts availability for current models."
+        },
+        {
+          "type": "p",
+          "text": "The practical question is which model you buy rather than which brand. A current flagship from either is easy to fix; an obscure mid-range Android or a US-market iPhone variant is where you start waiting for parts."
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "title": "3. What each actually costs here",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Samsung assembles a significant share of its global output in Vietnam, and its local pricing reflects a domestic presence: promotions are aggressive, mid-range models are strong value, and discounting through the year is deeper than Apple’s. Apple has no Vietnamese manufacturing and its pricing is closer to recommended retail for longer after launch."
+        },
+        {
+          "type": "p",
+          "text": "At the very top of the range the two converge — a folding Samsung and a folding iPhone are both expensive. Below that, Samsung covers price points Apple simply does not compete at, which is why the honest recommendation for a tight budget is almost always Android."
+        }
+      ]
+    },
+    {
+      "id": "which-to-buy",
+      "title": "So which should you buy",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Replacing every 2–3 years, budget for a flagship:** iPhone, on resale economics alone.",
+            "**Keeping the phone until it dies:** Samsung, and probably a mid-range one. You will never realise the iPhone’s resale premium, so you are just paying more.",
+            "**Already deep in one ecosystem** — watch, earbuds, laptop, family sharing — stay. The switching cost is real and neither phone is better enough to justify it.",
+            "**Want a folding phone:** Samsung is several generations in and discounts hard a few months after launch; Apple’s is first-generation. See [the foldables guide](/foldable-phones-vietnam)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Whichever you choose, the VN/A-versus-import question applies to both brands — the warranty logic is identical, and it is covered in [the chính hãng guide](/chinh-hang-vs-xach-tay-vietnam)."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Which holds its value better in Vietnam, iPhone or Samsung?",
+      "a": "iPhone, clearly, and by a wider margin than in most markets because the second-hand tier here is so deep. A two-year-old iPhone sells quickly at a predictable price; an Android flagship of the same age sells more slowly for a smaller share of its original cost."
+    },
+    {
+      "q": "Is Samsung cheaper in Vietnam because it is made here?",
+      "a": "Samsung manufactures a large share of its global output in Vietnam and its local pricing and promotions are notably aggressive, particularly in the mid-range. That is a real advantage at most price points, though the two brands converge at the very top of the range."
+    },
+    {
+      "q": "Which is easier to repair in Vietnam?",
+      "a": "Both are well covered in the major cities. iPhone parts and independent repair shops are everywhere; Samsung has strong official service plus good parts availability as a domestic manufacturer. The bigger factor is the specific model — a current flagship from either is easy, an obscure variant is not."
+    },
+    {
+      "q": "Should I switch from Android to iPhone in Vietnam?",
+      "a": "Only if you were going to anyway. The switching cost — apps, watch, earbuds, family sharing — is real, and neither platform is enough better to justify it on its own. The local arguments are about resale and price, not about which phone is superior."
+    },
+    {
+      "q": "What is the best value phone in Vietnam?",
+      "a": "For most budgets, a Samsung or Xiaomi mid-range bought new with a full local warranty, or a previous-generation flagship from either brand in the weeks after a launch. The outgoing flagship is consistently the best value moment in this market."
+    }
+  ]
+}

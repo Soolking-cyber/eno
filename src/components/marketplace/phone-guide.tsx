@@ -206,9 +206,11 @@ export function PhoneGuidePage({ slug, ...opts }: { slug: string } & PhoneGuideO
  * The page's metadata from the JSON's title and description: " | eno.vn" added while it fits (titleWithSite; `titleMax` for a
  * page with a tighter limit), the reciprocal hreflang set from the registry, and the share card (withShare).
  */
-export function phoneGuideMetadata(slug: string, opts: { titleMax?: number } = {}): Metadata {
+export function phoneGuideMetadata(slug: string, opts: { titleMax?: number; plainSuffix?: boolean } = {}): Metadata {
   const g = doc(slug)
-  return withShare({ title: titleWithSite(g.title, SITE_NAME, opts.titleMax), description: g.description, alternates: phoneGuideAlternates(slug) }, { type: 'article' })
+  // `plainSuffix`: "<title> | <site>" as one string, left to withShare to fit, as a page that wrote its title as a template literal
+  // (not titleWithSite) always sent; titleWithSite would instead cut a title too wide for a result at a word.
+  return withShare({ title: opts.plainSuffix ? g.title + ' | ' + SITE_NAME : titleWithSite(g.title, SITE_NAME, opts.titleMax), description: g.description, alternates: phoneGuideAlternates(slug) }, { type: 'article' })
 }
 
 /* ── language-folder copies of the English guides (step 2 of the phone-guides plan) ────────────────────────────────────── */

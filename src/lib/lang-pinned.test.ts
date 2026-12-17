@@ -391,7 +391,7 @@ describe('the phone guides\' folder family', () => {
   const phones = FOLDER_FAMILIES.find((re) => re.test('/vat-refund-phone-vietnam'))!
 
   it('the literal is exactly the ledger\'s English guides — and no Vietnamese pair, no other phone guide', () => {
-    expect(EN).toHaveLength(8)
+    expect(EN).toHaveLength(18)
     const listed = /^\^\\\/\(\?:([^)]*)\)\$$/.exec(phones.source)![1].split('|')
     expect([...listed].sort()).toEqual([...EN].sort())
     for (const slug of VI) expect(FOLDER_FAMILIES.some((re) => re.test(`/${slug}`)), slug).toBe(false)

@@ -1,0 +1,177 @@
+{
+  "slug": "bao-hanh-sua-chua-dien-thoai",
+  "title": "Bảo hành và sửa chữa điện thoại — ai chịu trách nhiệm phần nào",
+  "description": "Phân biệt bảo hành chính hãng, bảo hành cửa hàng và gói mở rộng; ép kính, màn zin bóc máy hay màn lô; các trường hợp bị từ chối bảo hành; thời gian sửa ước lượng và sáu thứ phải kiểm tra khi nhận máy.",
+  "h1": "Bảo hành và sửa chữa điện thoại",
+  "eyebrow": "Cẩm nang sử dụng",
+  "intro": "Ba bên khác nhau có thể đứng ra bảo hành chiếc máy bạn đang cầm, và chỉ một trong ba là hãng. Bài này phân biệt ba loại bảo hành đó, giải thích từ vựng linh kiện mà mọi báo giá đều dùng — ép kính, màn zin bóc máy, màn lô, pin zin — những trường hợp bị từ chối bảo hành, và sáu thứ phải kiểm tra trước khi rời cửa hàng.",
+  "sections": [
+    {
+      "id": "ba-loai-bao-hanh",
+      "title": "Ba loại bảo hành và bạn đang cầm loại nào",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Bảo hành chính hãng** áp dụng cho máy phân phối chính thức tại Việt Nam, thường 12 tháng với điện thoại. Nó gắn với IMEI chứ không gắn với tờ giấy, nên mọi trung tâm bảo hành ủy quyền trên toàn quốc đều tra được và đều nhận máy. Apple không có Apple Store tại Việt Nam, nên mọi ca bảo hành Apple đều đi qua trung tâm ủy quyền; Samsung, Xiaomi, OPPO đều có trung tâm riêng ở các thành phố lớn."
+        },
+        {
+          "type": "p",
+          "text": "**Bảo hành cửa hàng** là thứ đi kèm máy xách tay hoặc máy cũ: thường 6–12 tháng với máy mới nhập, 1–6 tháng với máy đã qua sử dụng, và chỉ có giá trị tại chính nơi bán. Đây là cam kết của một doanh nghiệp, không phải của hãng. Hãy đọc phần loại trừ trước phần quyền lợi — danh sách những gì không được bảo hành mới là nội dung thật của tờ phiếu."
+        },
+        {
+          "type": "p",
+          "text": "**Gói bảo hành mở rộng** (rơi vỡ, vào nước) là một sản phẩm bán kèm, tồn tại đúng vì hai loại trên loại trừ những rủi ro đó. Nếu mua, hỏi ba điều và yêu cầu ghi vào hợp đồng: mức chi trả tối đa, số lần được dùng trong một năm, và có phải đóng thêm một phần chi phí mỗi lần sửa không."
+        },
+        {
+          "type": "p",
+          "text": "Vài cụm từ trên phiếu cần hiểu đúng. **“1 đổi 1 trong 30 ngày”** là cam kết của người bán chứ không phải của hãng — hỏi rõ đổi máy mới nguyên seal hay đổi máy tương đương, rồi bắt ghi câu trả lời vào phiếu. **“Bảo hành trọn đời”** trong đa số trường hợp chỉ là hỗ trợ phần mềm và vệ sinh máy, không bao gồm linh kiện. Sự khác biệt giữa máy chính hãng và máy xách tay nằm ở [bài chính hãng và xách tay](/iphone-chinh-hang-va-xach-tay)."
+        }
+      ]
+    },
+    {
+      "id": "tu-vung-linh-kien",
+      "title": "Ép kính, màn zin, màn lô — từ vựng quyết định báo giá",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hai cửa hàng cùng báo “thay màn” có thể đang bán ba món hàng hoàn toàn khác nhau. Đây là các mức, từ rẻ đến đắt:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ép kính** — chỉ thay lớp kính ngoài, giữ nguyên tấm nền hiển thị. Hợp lý khi kính nứt nhưng màn vẫn sáng đều và cảm ứng còn tốt. Rủi ro nằm ở tay nghề: máy phải qua công đoạn tách và ép, làm không chuẩn thì vài tháng sau có bụi dưới kính, hở viền hoặc liệt cảm ứng một vùng.",
+            "**Màn lô** (màn thay thế của hãng thứ ba) — rẻ nhất trong nhóm thay nguyên cụm. Khác biệt nhìn thấy được: độ sáng ngoài trời thấp hơn, ám màu hoặc ngả xanh ở mức sáng thấp, và trên iPhone thì mất True Tone.",
+            "**Màn zin bóc máy** (zin tháo máy) — cụm màn nguyên bản gỡ từ một máy khác. Chất lượng hiển thị gần nhất với màn mới, nhưng nguồn gốc không kiểm chứng được và tuổi thọ còn lại là một ẩn số.",
+            "**Linh kiện chính hãng qua trung tâm ủy quyền** — đắt nhất, và là lựa chọn duy nhất giữ nguyên bảo hành của hãng."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Với pin cũng vậy. **Pin zin** đúng dung lượng thiết kế là chuẩn tham chiếu; loại quảng cáo dung lượng cao hiếm khi thật, và một viên pin sạc rất nhanh đầy rồi tụt cũng rất nhanh thường là cell nhỏ nằm trong vỏ to. Trên iPhone, thay pin không chính hãng thì máy ẩn luôn phần trăm dung lượng pin — mất đúng cái chỉ số dùng để đánh giá viên pin mới."
+        },
+        {
+          "type": "p",
+          "text": "Vì vậy khi hỏi giá, đừng hỏi “thay màn bao nhiêu”. Hỏi loại linh kiện cụ thể, bảo hành linh kiện bao lâu, và yêu cầu ghi cả hai vào phiếu tiếp nhận. Một tiệm làm ăn đàng hoàng sẽ chủ động báo có mấy mức để chọn."
+        }
+      ]
+    },
+    {
+      "id": "tu-choi-bao-hanh",
+      "title": "Những trường hợp bị từ chối bảo hành",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bảo hành chấm dứt khi hãng chứng minh được máy đã bị mở hoặc can thiệp bên ngoài hệ thống ủy quyền, và bằng chứng thường là vật lý, vĩnh viễn:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Tem bảo hành rách, mất, hoặc ốc bị toét** — dấu hiệu máy đã được mở.",
+            "**Đã thay linh kiện bên ngoài.** iPhone đời mới ghi thẳng việc này vào **Cài đặt › Cài đặt chung › Giới thiệu › Lịch sử linh kiện và dịch vụ**, và mục đó không xóa được.",
+            "**Vào nước.** Chấm báo nước trong khay SIM chuyển sang đỏ và không hồi lại; mọi bảo hành tiêu chuẩn của hãng đều loại trừ hư hỏng do chất lỏng.",
+            "**Rơi, cong vênh, nứt kính, móp máy** — lỗi người dùng. Máy đã cong khung thì trung tâm ủy quyền có quyền từ chối cả những ca sau đó.",
+            "**Jailbreak, root, cài firmware không chính thức**, hoặc IMEI mờ, không đọc được."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Một hệ quả ít người tính tới: chỉ cần một lần thay pin ở ngoài là phần bảo hành còn lại của toàn bộ máy có thể mất, chứ không riêng viên pin. Nên nếu máy còn bảo hành và lỗi thuộc diện được bảo hành, đừng ghé tiệm ngoài trước cho nhanh — tiết kiệm một buổi chiều để mất phần bảo hành còn lại là một cái giá rất đắt."
+        }
+      ]
+    },
+    {
+      "id": "sua-o-dau-bao-lau",
+      "title": "Sửa ở đâu và mất bao lâu",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Trung tâm bảo hành ủy quyền** dùng linh kiện chính hãng và giữ nguyên bảo hành — đó là toàn bộ lý do tồn tại của nó. Họ làm việc theo kiểu thay nguyên cụm chứ không sửa vi mạch, nên rất nhanh với màn, pin, camera, chân sạc, và gần như không nhận các ca main. Thời gian ước lượng: có sẵn linh kiện thì trong ngày đến 2–3 ngày; phải đặt linh kiện hoặc gửi đi thì thường từ một tuần trở lên. Câu cần hỏi ngay lúc tiếp nhận là “sửa tại đây hay gửi đi?” — câu trả lời đó quyết định bạn xa máy bao lâu."
+        },
+        {
+          "type": "p",
+          "text": "**Quầy bảo hành của chuỗi bán lẻ** tiện khi bạn mua máy tại đó: họ đứng ra làm trung gian với hãng, bạn không phải tự đi. Đổi lại, mỗi lần chuyển giao cộng thêm một đến hai ngày, và con số đó cộng dồn khi phải chờ linh kiện."
+        },
+        {
+          "type": "p",
+          "text": "**Tiệm sửa chữa độc lập** làm được đúng những thứ hệ thống ủy quyền không làm: sửa main, hàn lại chân IC, thay IC nguồn và IC sạc, cứu máy vào nước, cứu dữ liệu trên máy không lên nguồn, xử lý mất sóng sau khi rơi. Nhanh nhất, rẻ nhất, thay màn hay pin thường lấy ngay trong ngày. Đổi lại, chất lượng linh kiện chênh nhau rất nhiều giữa các tiệm và máy mất bảo hành hãng."
+        },
+        {
+          "type": "p",
+          "text": "Ghép đúng lỗi với đúng nơi thay vì đi hỏi khắp nơi:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Máy chính hãng còn bảo hành, lỗi thuộc diện được bảo hành — trung tâm ủy quyền, và không ghé đâu trước.",
+            "Nứt kính, chai pin trên máy đã hết bảo hành — nơi nào cũng làm được; khác nhau ở loại linh kiện và tờ phiếu.",
+            "Vào nước, mất nguồn, mất sóng sau khi rơi, treo táo — thợ main ở tiệm độc lập, vì trung tâm ủy quyền sẽ báo thay nguyên bo.",
+            "Máy định bán lại trong thời gian tới — linh kiện zin và phiếu bảo hành linh kiện giữ lại đúng phần giá mà một tấm màn lô lấy đi."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "giao-may-nhan-may",
+      "title": "Giao máy và nhận máy: sáu thứ phải kiểm tra",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trước khi giao: sao lưu dữ liệu, chụp ảnh tình trạng máy ở nhiều góc, và yêu cầu phiếu tiếp nhận có IMEI, mô tả lỗi và giá đã thống nhất. Tắt **Tìm** (Find My) trước — trung tâm ủy quyền không nhận máy còn khóa kích hoạt, và tiệm ngoài không thể kiểm tra một chiếc máy không qua được màn hình khóa. Đưa mật mã mở máy để thợ kiểm tra sau khi sửa là chuyện thường gặp — nhưng ⚠️ mã mở khóa máy không chỉ mở màn hình: nó mở luôn mật khẩu đã lưu, email, tin nhắn và mọi ứng dụng coi chiếc máy là lớp xác thực thứ hai. Với sửa chữa lớn, an toàn nhất là sao lưu, xóa máy rồi mới mang đi, phục hồi lại khi nhận về. Mật khẩu iCloud hay tài khoản Google thì tuyệt đối không đưa."
+        },
+        {
+          "type": "p",
+          "text": "Khi nhận máy về, kiểm tra ngay tại quầy, trước khi trả nốt tiền:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**IMEI** trên máy khớp với IMEI ghi trên phiếu tiếp nhận.",
+            "**Cài đặt › Cài đặt chung › Giới thiệu › Lịch sử linh kiện và dịch vụ.** Linh kiện chính hãng đã ghép mã sẽ hiện đúng tên; hiện “Bộ phận không xác định” nghĩa là linh kiện không chính hãng hoặc chưa được ghép mã với máy này.",
+            "**True Tone** còn bật được sau khi thay màn. Mất True Tone là dấu hiệu mạnh cho thấy tấm nền không phải hàng nguyên bản.",
+            "**Face ID, cảm biến tiệm cận và cảm ứng sát bốn cạnh.** Áp tai khi gọi mà màn không tắt là cảm biến tiệm cận chưa được lắp lại đúng.",
+            "**Dung lượng pin** hiện ra một con số phần trăm, không phải dòng cảnh báo linh kiện.",
+            "**Phiếu bảo hành linh kiện mới**, ghi rõ loại linh kiện đã thay và thời hạn bảo hành của chính linh kiện đó."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Yêu cầu nhận lại linh kiện cũ. Đây là đòi hỏi bình thường và một tiệm đàng hoàng không ngại."
+        },
+        {
+          "type": "p",
+          "text": "Cuối cùng, giữ phiếu. Quy định về bảo vệ quyền lợi người tiêu dùng buộc bên bán phải thực hiện đúng cam kết ghi trên phiếu bảo hành, và phải đổi máy hoặc hoàn tiền nếu đã sửa nhiều lần mà không khắc phục được lỗi — nhưng tất cả chỉ dùng được khi bạn còn giữ tờ phiếu và còn giữ tin nhắn báo giá. Nếu chi phí sửa đã tiệm cận giá bán lại của máy, hãy cân nhắc phương án khác trước khi quyết: xem [kinh nghiệm mua iPhone cũ](/kinh-nghiem-mua-iphone-cu) để biết máy cùng đời đang ở tầm nào, và [trang giá iPhone 18](/iphone-18-vietnam) cho mặt bằng máy mới."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Thay màn hình ở ngoài có mất bảo hành không?",
+      "a": "Có, và mất bảo hành của cả máy chứ không riêng màn hình. Mở máy ngoài hệ thống ủy quyền và lắp màn không chính hãng là đủ căn cứ để hãng từ chối. Trên iPhone đời mới, việc này còn được máy tự ghi lại trong Cài đặt › Cài đặt chung › Giới thiệu › Lịch sử linh kiện và dịch vụ và không xóa được."
+    },
+    {
+      "q": "Ép kính và thay màn khác nhau thế nào?",
+      "a": "Ép kính chỉ thay lớp kính ngoài và giữ lại tấm nền hiển thị, nên rẻ hơn nhiều, hợp khi kính nứt mà màn vẫn sáng đều và cảm ứng còn tốt. Thay màn là thay nguyên cụm. Rủi ro của ép kính nằm ở tay nghề: làm không chuẩn thì sau vài tháng có bụi dưới kính, hở viền hoặc liệt cảm ứng một vùng."
+    },
+    {
+      "q": "Màn zin, màn zin bóc máy và màn lô khác nhau ra sao?",
+      "a": "Màn zin là linh kiện chính hãng, thường chỉ có qua trung tâm ủy quyền và là loại duy nhất giữ được bảo hành. Màn zin bóc máy là cụm nguyên bản gỡ từ máy khác — hiển thị gần như màn mới nhưng không biết đã dùng bao lâu. Màn lô là hàng của bên thứ ba, rẻ nhất, thường kém sáng ngoài trời, dễ ám màu và làm mất True Tone."
+    },
+    {
+      "q": "Máy xách tay có được bảo hành chính hãng tại Việt Nam không?",
+      "a": "Thông thường là không. Bảo hành của Apple gắn với thị trường nơi máy được phân phối, và phần lớn hãng Android cũng vậy. Máy xách tay dựa vào bảo hành của cửa hàng bán ra, thường 6–12 tháng và chỉ có giá trị tại đúng cửa hàng đó, nên hãy giữ phiếu và cân nhắc khoảng cách địa lý trước khi mua."
+    },
+    {
+      "q": "Gửi bảo hành chính hãng mất bao lâu?",
+      "a": "Ước lượng chung: có sẵn linh kiện và sửa tại chỗ thì trong ngày đến 2–3 ngày; phải đặt linh kiện hoặc gửi đi thì thường từ một tuần trở lên, lâu hơn với máy đời cũ. Hãy hỏi ngay lúc tiếp nhận là sửa tại chỗ hay gửi đi, và yêu cầu ghi thời hạn dự kiến vào phiếu."
+    },
+    {
+      "q": "Làm sao biết cửa hàng có thay đúng linh kiện zin không?",
+      "a": "Mở Cài đặt › Cài đặt chung › Giới thiệu › Lịch sử linh kiện và dịch vụ — linh kiện chính hãng đã ghép mã sẽ hiện đúng tên, còn dòng \"Bộ phận không xác định\" nghĩa là không phải. Kiểm tra thêm True Tone còn bật được, dung lượng pin hiện số phần trăm, Face ID hoạt động, và yêu cầu nhận lại linh kiện cũ."
+    },
+    {
+      "q": "Tem bảo hành bị rách thì còn được bảo hành không?",
+      "a": "Với bảo hành hãng thì thường là không, vì tem rách được coi là dấu hiệu máy đã bị mở. Một số cửa hàng vẫn nhận bảo hành theo cam kết riêng của họ nếu lỗi rõ ràng không liên quan đến việc can thiệp, nhưng đó là thiện chí của cửa hàng chứ không phải quyền lợi mặc định — hỏi trước và xin xác nhận bằng tin nhắn."
+    }
+  ]
+}

@@ -18,6 +18,26 @@ import g12 from '@/content/phone-guides/budget-5g-phones-vietnam.json'
 import g13 from '@/content/phone-guides/dien-thoai-5g-gia-re.json'
 import g14 from '@/content/phone-guides/best-value-phones-vietnam.json'
 import g15 from '@/content/phone-guides/dien-thoai-tam-trung-dang-mua.json'
+import g16 from '@/content/phone-guides/chinh-hang-vs-xach-tay-vietnam.json'
+import g17 from '@/content/phone-guides/iphone-chinh-hang-va-xach-tay.json'
+import g18 from '@/content/phone-guides/iphone-18-vs-iphone-17-vietnam.json'
+import g19 from '@/content/phone-guides/co-nen-len-doi-iphone-18.json'
+import g20 from '@/content/phone-guides/iphone-vs-samsung-vietnam.json'
+import g21 from '@/content/phone-guides/nen-mua-iphone-hay-samsung.json'
+import g22 from '@/content/phone-guides/foldable-phones-vietnam.json'
+import g23 from '@/content/phone-guides/dien-thoai-gap-nen-mua-loai-nao.json'
+import g24 from '@/content/phone-guides/esim-vietnam-guide.json'
+import g25 from '@/content/phone-guides/esim-viettel-vinaphone-mobifone.json'
+import g26 from '@/content/phone-guides/ipad-buying-guide-vietnam.json'
+import g27 from '@/content/phone-guides/mua-ipad-loai-nao-tot.json'
+import g28 from '@/content/phone-guides/phone-warranty-repair-vietnam.json'
+import g29 from '@/content/phone-guides/bao-hanh-sua-chua-dien-thoai.json'
+import g30 from '@/content/phone-guides/selling-your-phone-vietnam.json'
+import g31 from '@/content/phone-guides/ban-dien-thoai-cu-duoc-gia.json'
+import g32 from '@/content/phone-guides/iphone-battery-replacement-vietnam.json'
+import g33 from '@/content/phone-guides/thay-pin-iphone-o-dau.json'
+import g34 from '@/content/phone-guides/phone-accessories-vietnam.json'
+import g35 from '@/content/phone-guides/phu-kien-dien-thoai-nen-mua.json'
 
 /**
  * THE PHONE GUIDES' WORDS, PARSED AT MODULE LOAD (the Teach in Vietnam library's rule, src/lib/teach-guides/content.ts): every
@@ -44,6 +64,26 @@ export const PHONE_GUIDE_RAW: Readonly<Record<string, unknown>> = {
   'dien-thoai-5g-gia-re': g13,
   'best-value-phones-vietnam': g14,
   'dien-thoai-tam-trung-dang-mua': g15,
+  'chinh-hang-vs-xach-tay-vietnam': g16,
+  'iphone-chinh-hang-va-xach-tay': g17,
+  'iphone-18-vs-iphone-17-vietnam': g18,
+  'co-nen-len-doi-iphone-18': g19,
+  'iphone-vs-samsung-vietnam': g20,
+  'nen-mua-iphone-hay-samsung': g21,
+  'foldable-phones-vietnam': g22,
+  'dien-thoai-gap-nen-mua-loai-nao': g23,
+  'esim-vietnam-guide': g24,
+  'esim-viettel-vinaphone-mobifone': g25,
+  'ipad-buying-guide-vietnam': g26,
+  'mua-ipad-loai-nao-tot': g27,
+  'phone-warranty-repair-vietnam': g28,
+  'bao-hanh-sua-chua-dien-thoai': g29,
+  'selling-your-phone-vietnam': g30,
+  'ban-dien-thoai-cu-duoc-gia': g31,
+  'iphone-battery-replacement-vietnam': g32,
+  'thay-pin-iphone-o-dau': g33,
+  'phone-accessories-vietnam': g34,
+  'phu-kien-dien-thoai-nen-mua': g35,
 }
 
 const PARSED: ReadonlyMap<string, PhoneGuideDoc> = new Map(

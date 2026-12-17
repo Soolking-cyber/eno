@@ -43,8 +43,8 @@ export const phoneGuideSchema = z
     slug,
     /** `<title>` WITHOUT the " | eno.vn" suffix; the page's metadata adds it (phone-guide.tsx phoneGuideMetadata). */
     title: z.string().trim().min(20).max(72),
-    /** Meta description. */
-    description: z.string().trim().min(110).max(250),
+    /** Meta description. (Max 260: the hand-written iphone-vs-samsung-vietnam description is 255 characters, live as such; words not changed by the move to JSON.) */
+    description: z.string().trim().min(110).max(260),
     h1: z.string().trim().min(10).max(110),
     eyebrow: z.string().trim().min(2).max(40),
     /** The lede: PLAIN TEXT (it is also the Article JSON-LD description). */

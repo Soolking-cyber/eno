@@ -1,0 +1,102 @@
+{
+  "slug": "esim-viettel-vinaphone-mobifone",
+  "title": "Đổi SIM sang eSIM giữ số: Viettel, VinaPhone, MobiFone",
+  "description": "Cách đổi SIM vật lý sang eSIM giữ nguyên số ở Viettel, VinaPhone, MobiFone, Vietnamobile: làm ở đâu, giấy tờ, máy hỗ trợ, và khi đổi điện thoại mới.",
+  "h1": "eSIM Viettel, VinaPhone, MobiFone: chuyển đổi và lắp thế nào",
+  "eyebrow": "Hướng dẫn",
+  "intro": "Cả bốn nhà mạng trong nước đều đã hỗ trợ eSIM, và việc chuyển từ SIM vật lý sang eSIM giữ nguyên số cũ. Bài này nói về thủ tục chuyển đổi, máy nào dùng được, chuyện gì xảy ra khi bạn đổi điện thoại, và vài điểm cần biết trước khi tháo SIM cũ ra.",
+  "sections": [
+    {
+      "id": "may-nao-dung-duoc",
+      "title": "Máy nào dùng được eSIM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "iPhone từ XS trở lên, các dòng Samsung Galaxy S và Z đời gần đây, Google Pixel, và ngày càng nhiều flagship của các hãng Trung Quốc. Kiểm tra nhanh trên iPhone: **Cài đặt › Di động**, nếu có mục thêm eSIM là máy hỗ trợ."
+        },
+        {
+          "type": "p",
+          "text": "⚠️ Hai trường hợp hay gặp vấn đề: **bản nội địa Trung Quốc** của một số dòng máy không có phần cứng eSIM, và **máy lock** khóa mạng nước ngoài thường không kích hoạt được profile của nhà mạng Việt Nam. Nếu đang mua máy cũ, đây là thứ nên thử ngay tại chỗ — xem thêm [bài kiểm tra iPhone cũ](/kinh-nghiem-mua-iphone-cu)."
+        }
+      ]
+    },
+    {
+      "id": "chuyen-doi",
+      "title": "Chuyển SIM vật lý sang eSIM: số cũ có giữ được không",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có. Đây là chuyển đổi hình thức SIM, không phải đổi số — số điện thoại, gói cước và thuê bao giữ nguyên. Thủ tục làm tại cửa hàng giao dịch của nhà mạng, và một số nhà mạng cho làm ngay trên ứng dụng nếu thuê bao đã chuẩn hóa thông tin."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Mang theo **CCCD** và chính chiếc điện thoại sẽ dùng eSIM.",
+            "Thông tin thuê bao phải trùng khớp với giấy tờ; thuê bao đứng tên người khác thì chủ thuê bao phải đi cùng hoặc ủy quyền.",
+            "Profile được cài bằng mã QR ngay tại quầy. ⚠️ Giữ lại mã QR — một số profile chỉ cài được một lần.",
+            "⚠️ Đừng vứt SIM vật lý cũ ngay. Giữ vài ngày cho chắc, phòng trường hợp phải quay lại."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi-may",
+      "title": "Đổi điện thoại thì eSIM đi theo kiểu gì",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Đây là khác biệt lớn nhất so với SIM vật lý, và cũng là điều nhiều người chỉ phát hiện khi đã xóa máy cũ. SIM vật lý thì rút ra lắp sang máy mới là xong; eSIM thì profile gắn với thiết bị, nên phải chuyển hoặc cấp lại."
+        },
+        {
+          "type": "p",
+          "text": "Một số nhà mạng cho chuyển ngay trong ứng dụng hoặc bằng tính năng chuyển eSIM giữa hai iPhone; một số bắt ra cửa hàng cấp lại profile. ⚠️ Hãy hỏi trước khi đổi máy, và **đừng khôi phục cài đặt gốc máy cũ** cho đến khi eSIM đã chạy trên máy mới."
+        }
+      ]
+    },
+    {
+      "id": "luu-y",
+      "title": "Vài điểm nên biết",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Hai số trên một máy.** Máy hỗ trợ eSIM cho phép dùng song song một SIM vật lý và một eSIM — tiện khi tách số công việc và số cá nhân mà không cần hai máy.",
+            "**Sóng và vùng phủ không đổi.** eSIM chỉ là hình thức lưu thông tin thuê bao; chất lượng sóng vẫn là của nhà mạng đó, không tốt hơn cũng không kém đi.",
+            "**Thuê bao trả trước có thời hạn.** Số không phát sinh hoạt động trong thời gian dài có thể bị thu hồi — đáng lưu ý nếu bạn đi nước ngoài vài tháng mà vẫn cần nhận OTP ngân hàng.",
+            "**Máy hỏng nặng thì lấy số lại thế nào.** Ra cửa hàng nhà mạng với CCCD để cấp lại profile. Vì vậy thông tin thuê bao đứng đúng tên bạn là chuyện quan trọng."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu đang so gói cước, các gói eSIM và gói data của Viettel, VinaPhone, MobiFone, Vietnamobile và một số nhà mạng nhỏ hơn được đăng trên sàn ở mục [gói eSIM và data](/?category=services&subcategory=esim): mỗi gói ghi rõ dung lượng và thời hạn, và nút trên tin mở trang của chính nhà mạng — nơi bạn mua và xem giá hiện hành."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Chuyển từ SIM thường sang eSIM có bị đổi số không?",
+      "a": "Không. Đây là đổi hình thức SIM, số điện thoại, gói cước và thông tin thuê bao giữ nguyên. Thủ tục làm tại cửa hàng giao dịch của nhà mạng, một số nhà mạng cho làm trên ứng dụng nếu thuê bao đã chuẩn hóa thông tin."
+    },
+    {
+      "q": "Chuyển sang eSIM cần giấy tờ gì?",
+      "a": "Cần CCCD và mang theo chính chiếc điện thoại sẽ dùng eSIM, vì profile được cài bằng mã QR ngay tại quầy. Nếu thuê bao đứng tên người khác thì chủ thuê bao phải đi cùng hoặc có ủy quyền."
+    },
+    {
+      "q": "Đổi điện thoại mới thì eSIM chuyển sang thế nào?",
+      "a": "Tùy nhà mạng: có nơi cho chuyển ngay trong ứng dụng hoặc qua tính năng chuyển eSIM giữa hai iPhone, có nơi phải ra cửa hàng cấp lại profile. Quan trọng nhất là đừng khôi phục cài đặt gốc máy cũ cho đến khi eSIM đã chạy trên máy mới."
+    },
+    {
+      "q": "Máy nào dùng được eSIM?",
+      "a": "iPhone từ XS trở lên, Samsung Galaxy S và Z đời gần đây, Google Pixel và nhiều flagship khác. Kiểm tra trong Cài đặt › Di động xem có mục thêm eSIM không. Bản nội địa Trung Quốc của một số dòng không có phần cứng eSIM, và máy lock thường không kích hoạt được."
+    },
+    {
+      "q": "Dùng eSIM sóng có yếu hơn SIM thường không?",
+      "a": "Không. eSIM chỉ là cách lưu thông tin thuê bao trong máy; chất lượng sóng và vùng phủ vẫn là của nhà mạng, không khác gì SIM vật lý."
+    },
+    {
+      "q": "Máy hỏng mất eSIM thì lấy lại số thế nào?",
+      "a": "Ra cửa hàng giao dịch của nhà mạng với CCCD để được cấp lại profile cho máy mới. Đây là lý do nên để thuê bao đứng đúng tên mình — thuê bao đứng tên người khác sẽ rắc rối đúng vào lúc bạn cần nhất."
+    }
+  ]
+}

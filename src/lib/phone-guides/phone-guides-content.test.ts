@@ -34,7 +34,7 @@ describe('phone guides — the folder and the loader', () => {
 
   it('phoneGuideContent answers null for a guide that is not data (yet)', () => {
     expect(phoneGuideContent('vat-refund-phone-vietnam')?.h1).toMatch(/VAT refund/)
-    expect(phoneGuideContent('iphone-vs-samsung-vietnam')).toBeNull()
+    expect(phoneGuideContent('no-such-guide')).toBeNull()
   })
 })
 
@@ -53,7 +53,7 @@ describe('phone guides — the ledger', () => {
     const raws = { ...PHONE_GUIDE_RAW, 'vat-refund-phone-vietnam': { ...sample(), h1: 'Claiming the VAT refund on a phone, edited' } }
     expect(() => checkPhoneGuideLedger(raws)).toThrow(/changed after its ledger line/)
     expect(() => checkPhoneGuideLedger(PHONE_GUIDE_RAW, PHONE_GUIDE_REVIEWS.filter((l) => l.slug !== 'dien-thoai-5g-gia-re'))).toThrow(/has 0 lines/)
-    expect(() => checkPhoneGuideLedger(PHONE_GUIDE_RAW, [...PHONE_GUIDE_REVIEWS, { slug: 'thay-pin-iphone-o-dau', lang: 'vi', pair: 'iphone-battery-replacement-vietnam', reviewedDigest: '0000000000000000' }])).toThrow(/has no JSON/)
+    expect(() => checkPhoneGuideLedger(PHONE_GUIDE_RAW, [...PHONE_GUIDE_REVIEWS, { slug: 'a-guide-with-no-json', lang: 'vi', pair: 'iphone-battery-replacement-vietnam', reviewedDigest: '0000000000000000' }])).toThrow(/has no JSON/)
     const wrong = PHONE_GUIDE_REVIEWS.map((l) => (l.slug === 'vat-refund-phone-vietnam' ? { ...l, pair: 'mua-iphone-o-dau-uy-tin' } : l))
     expect(() => checkPhoneGuideLedger(PHONE_GUIDE_RAW, wrong)).toThrow(/disagrees with src\/lib\/phone-guides.ts/)
   })
@@ -117,7 +117,7 @@ describe('phone guides — the schema', () => {
   it('titles, descriptions and intros are within the limits, with room for today\'s longest', () => {
     for (const g of allPhoneGuideContent()) {
       expect(g.title.length, g.slug).toBeLessThanOrEqual(72)
-      expect(g.description.length, g.slug).toBeLessThanOrEqual(250)
+      expect(g.description.length, g.slug).toBeLessThanOrEqual(260)
       expect(g.intro.length, g.slug).toBeLessThanOrEqual(600)
     }
   })
@@ -139,6 +139,10 @@ describe('phone guides — the inline grammar', () => {
   it('a placeholder in brackets is text ("Settings › [name]"), and a broken link still throws', () => {
     expect(parsePhoneInline('Settings › [name] must show no Apple account')).toEqual([{ t: 'text', v: 'Settings › [name] must show no Apple account' }])
     expect(phoneInlineText('**1. iCloud.** Cài đặt › [tên] phải trống')).toBe('1. iCloud. Cài đặt › [tên] phải trống')
+    expect(parsePhoneInline('[plans](/?category=services&subcategory=esim)')).toEqual([{ t: 'link', href: '/?category=services&subcategory=esim', label: 'plans', external: false }])
+    expect(() => parsePhoneInline('[plans](/?category=tickets-travel&subcategory=visa-runs)')).toThrow(/bad internal href/)
+    expect(() => parsePhoneInline('[plans](/?category=services&subcategory=esim&x=1)')).toThrow(/bad internal href/)
+    expect(() => parsePhoneInline('[plans](/x?category=services&subcategory=esim)')).toThrow(/bad internal href/)
     expect(() => parsePhoneInline('see [the guide] (/vat-refund-phone-vietnam)')).toThrow(/neither a \[text\]\(href\) link nor a plain placeholder/)
     expect(() => parsePhoneInline('see [**x**]')).toThrow()
     expect(() => parsePhoneInline('a [ with no close')).toThrow(/no "\]"/)

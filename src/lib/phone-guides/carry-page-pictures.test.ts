@@ -110,7 +110,7 @@ describe('carry-page-pictures — the phone guides', () => {
     expect(planPictures([row(UNAPPROVED)], read).carry.map((c) => c.slug)).toEqual([UNAPPROVED]) // the control: approved, it would carry
     expect(why(row(UNAPPROVED, { imagesDigest: '0'.repeat(16) }))).toMatch(/not the pictures the person approved/)
     expect(why(row(UNAPPROVED, { sourceDigest: '0'.repeat(16) }))).toMatch(/changed after its pictures were drawn/)
-    expect(why(row(UNAPPROVED, { slug: 'iphone-vs-samsung-vietnam' }))).toMatch(/eno\.vn has no such page/)
+    expect(why(row(UNAPPROVED, { slug: 'no-such-guide' }))).toMatch(/eno\.vn has no such page/)
     // The contract with Reach is the family name 'phone-guides', exactly.
     expect(why(row(UNAPPROVED, { family: 'phone-guide' }))).toMatch(/not a page this carries/)
   })

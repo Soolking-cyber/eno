@@ -213,7 +213,7 @@ export const FOLDER_FAMILIES: readonly RegExp[] = [
    * source to translate. Shipped dark: every one is in FOLDER_MISSING for every folder until its translation is carried in complete, so
    * its folder URL answers 307 to English, exactly as a guide's untranslated copy does.
    */
-  /^\/(?:vat-refund-phone-vietnam|best-place-to-buy-iphone-vietnam|samsung-galaxy-buying-guide-vietnam|phone-instalments-vietnam|buying-a-used-iphone-vietnam|phones-under-10-million-vietnam|budget-5g-phones-vietnam|best-value-phones-vietnam)$/,
+  /^\/(?:vat-refund-phone-vietnam|best-place-to-buy-iphone-vietnam|samsung-galaxy-buying-guide-vietnam|phone-instalments-vietnam|buying-a-used-iphone-vietnam|phones-under-10-million-vietnam|budget-5g-phones-vietnam|best-value-phones-vietnam|chinh-hang-vs-xach-tay-vietnam|iphone-18-vs-iphone-17-vietnam|iphone-vs-samsung-vietnam|foldable-phones-vietnam|esim-vietnam-guide|ipad-buying-guide-vietnam|phone-warranty-repair-vietnam|selling-your-phone-vietnam|iphone-battery-replacement-vietnam|phone-accessories-vietnam)$/,
 ]
 
 /** A folder as a URL segment: the code in lower case. It is both the public folder and the internal `[lang]` value. */

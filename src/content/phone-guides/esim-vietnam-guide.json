@@ -1,0 +1,102 @@
+{
+  "slug": "esim-vietnam-guide",
+  "title": "eSIM in Vietnam — networks, compatible phones and registration",
+  "description": "Which Vietnamese networks issue eSIM, which handsets support it, what a foreigner needs to register one, why a local number is effectively required for banking apps, and the transfer traps worth knowing.",
+  "h1": "eSIM in Vietnam: networks, phones and getting one",
+  "eyebrow": "Practical guide",
+  "intro": "Every Vietnamese network issues eSIM, which makes an eSIM-capable phone genuinely useful here: you can keep your home number live on the physical SIM or a second profile and run a local number for banking, delivery and ride-hailing apps that will not accept a foreign number. This guide covers the networks and the compatible handsets, what getting one registered requires, and the traps worth knowing before you switch.",
+  "sections": [
+    {
+      "id": "networks-and-phones",
+      "title": "Which networks and which phones",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "All four operators — **Viettel**, **VinaPhone**, **MobiFone** and **Vietnamobile** — issue eSIM profiles. Viettel has the widest rural coverage, which matters if you travel outside the cities; in Hồ Chí Minh City and Hà Nội the practical difference between the big three is small."
+        },
+        {
+          "type": "p",
+          "text": "On the handset side, iPhone XS and later support eSIM, as do recent Samsung Galaxy S and Z models, Google Pixel and a growing set of Chinese flagships. ⚠️ Two exceptions catch people out: some mainland-China market variants ship without eSIM hardware entirely, and a carrier-locked máy lock unit usually cannot activate a Vietnamese profile at all."
+        }
+      ]
+    },
+    {
+      "id": "registering",
+      "title": "Registering one as a foreigner",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Vietnamese SIMs must be registered to an identity document — anonymous prepaid SIMs were phased out and the rules have tightened repeatedly. As a foreigner you register with your own original identity document, the one you entered Vietnam on, usually in person at an official operator store; some networks also let a foreigner buy and register an eSIM online. Street vendors and phone shops sell SIMs too, and a SIM registered to somebody else’s papers is one that can be cut off without warning; buying from the operator itself is worth the extra half hour."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Bring the original document itself, not a photocopy or a photo of it.",
+            "Bring the phone — the QR profile is installed there and then, and a failed install is much easier to fix at the counter.",
+            "Expect biometric or photo capture as part of registration; this is now routine.",
+            "Keep the QR code and any activation paperwork. Some profiles can only be installed once."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "eSIMs and data plans from Viettel, VinaPhone, MobiFone, Vietnamobile and several smaller networks are listed on this site under [eSIM and data plans](/?category=services&subcategory=esim): each plan shows its data allowance and validity, and each listing says what a foreigner needs to register. The button on a listing opens the network’s own page, which is where you buy and where the current price is."
+        }
+      ]
+    },
+    {
+      "id": "why-bother",
+      "title": "Why a local number matters here",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "More than connectivity. A Vietnamese number is effectively a prerequisite for daily life: banking apps send OTPs to local numbers only, ride-hailing and delivery apps verify with one, and a great many services will not complete a signup without it. Arriving with only a roaming foreign number means several things simply do not work."
+        },
+        {
+          "type": "p",
+          "text": "eSIM is what makes this painless — your home number stays reachable for messages from your bank abroad while the Vietnamese profile handles everything local, with no swapping of trays and no lost SIM in a hotel drawer."
+        }
+      ]
+    },
+    {
+      "id": "traps",
+      "title": "Traps worth knowing",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Transferring an eSIM to a new phone** is not always self-service. Some operators require a shop visit to reissue the profile — worth asking about before you buy a new handset, not after you have wiped the old one.",
+            "**Tourist data packages** sold at airport counters are convenient and generally cost more than the same operator’s standard prepaid plan bought in town.",
+            "**Prepaid numbers expire.** A number with no activity for an extended period can be recycled, which matters if you leave Vietnam for months and expect your banking OTPs to still arrive.",
+            "**Check eSIM support before buying a phone** second-hand, particularly on imported units. It is listed in Settings, and it is easier to verify at the shop than to discover afterwards. See [the used-iPhone inspection](/buying-a-used-iphone-vietnam)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do Vietnamese networks support eSIM?",
+      "a": "Yes — Viettel, VinaPhone, MobiFone and Vietnamobile all issue eSIM profiles. Viettel has the widest rural coverage; in the major cities the practical difference between the big three is small."
+    },
+    {
+      "q": "Can a foreigner get an eSIM in Vietnam?",
+      "a": "Yes. Register with your own original identity document — the one you entered Vietnam on, not a photocopy — usually in person at an official operator store, and bring the phone so the profile can be installed at the counter. Some networks also let a foreigner buy and register an eSIM online. Expect photo or biometric capture as part of registration."
+    },
+    {
+      "q": "Does an imported iPhone work with Vietnamese eSIM?",
+      "a": "An unlocked international unit does. Two exceptions: some mainland-China market variants have no eSIM hardware, and a carrier-locked unit generally cannot activate a Vietnamese profile. Check the model number before buying."
+    },
+    {
+      "q": "Do I need a Vietnamese phone number?",
+      "a": "For anything beyond a short holiday, effectively yes. Banking apps send OTPs only to local numbers, and ride-hailing, delivery and many other services require one to complete signup. eSIM lets you add it without giving up your home number."
+    },
+    {
+      "q": "Can I move my eSIM to a new phone myself?",
+      "a": "Sometimes. Some operators allow self-transfer in the app and others require a shop visit to reissue the profile. Ask before you buy a new handset rather than after you have wiped the old one."
+    },
+    {
+      "q": "Is an airport tourist SIM a good deal?",
+      "a": "It is convenient and usually more expensive than the same operator’s standard prepaid plan bought at a store in town. If you are staying more than a few days, the town store is worth the trip."
+    }
+  ]
+}

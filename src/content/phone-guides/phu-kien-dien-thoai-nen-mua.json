@@ -1,0 +1,163 @@
+{
+  "slug": "phu-kien-dien-thoai-nen-mua",
+  "title": "Phụ kiện điện thoại nên mua — ốp, cường lực, củ sạc và cáp",
+  "description": "Chọn ốp và cường lực thế nào cho hợp khí hậu Việt Nam, full keo khác keo viền ra sao, chuẩn sạc nhanh của mỗi hãng, dung lượng thật của sạc dự phòng, và những phụ kiện chỉ là tiền oan.",
+  "h1": "Phụ kiện điện thoại nên mua",
+  "eyebrow": "Cẩm nang mua sắm",
+  "intro": "Điện thoại chịu được khí hậu ở đây, phụ kiện thì không: ốp trong ố vàng sau vài tháng, ốp da mốc vào mùa nồm, keo dán bong, và củ sạc trôi nổi là món duy nhất trong túi bạn có rủi ro thật sự. Bài này nói về ốp lưng, cường lực, củ sạc, cáp và sạc dự phòng — chọn theo cái gì, hỏi gì khi dán ở shop, và những món chỉ là tiền oan.",
+  "sections": [
+    {
+      "id": "op-lung-chon-chat-lieu",
+      "title": "Ốp lưng: chọn theo chất liệu, đừng chọn theo chữ trên hộp",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chất liệu quyết định chiếc ốp còn nhìn được bao lâu. **TPU dẻo trong** rẻ nhất và cũng ố vàng nhanh nhất — tia UV và dầu từ tay đều làm ố, ở khí hậu này tính bằng tháng chứ không phải bằng năm. **Ốp lai** viền dẻo lưng nhựa cứng giữ được độ trong lâu hơn thấy rõ. **Ốp silicon** bám tay tốt khi tay ướt mồ hôi, đổi lại hút bụi vải. **Ốp da** đẹp nhất và tốn công nhất: mùa nồm ngoài Bắc hay mùa mưa trong Nam, cất chiếc ốp da lúc còn ẩm là vài ngày sau mốc đường chỉ."
+        },
+        {
+          "type": "p",
+          "text": "Kiểu rơi phổ biến nhất ở đây là máy trượt khỏi yên xe hoặc tuột khỏi túi quần xuống nền gạch, tiếp đất bằng góc. Vì vậy đệm góc và gờ cao hơn cả mặt kính lẫn cụm camera đáng tiền hơn mọi dòng chữ in trên hộp. Nhãn “chuẩn quân đội MIL-STD-810” là do chính nhà sản xuất tự công bố, không có bên thứ ba nào kiểm định ốp điện thoại theo chuẩn đó."
+        },
+        {
+          "type": "p",
+          "text": "Cầm ốp trên tay thì kiểm tra mấy thứ này:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Úp máy xuống mặt bàn phẳng. Kính camera không được chạm bàn — nếu chạm thì gờ quanh cụm camera quá thấp và ốp đó không bảo vệ được thứ đắt nhất ở mặt lưng.",
+            "Nếu bạn dùng giá đỡ nam châm trên xe, hãy mua ốp có sẵn vòng nam châm. Miếng dán vòng sắt rời phải có lỗ ở giữa, nếu không nó nằm đè lên cuộn sạc không dây.",
+            "Ốp quá dày cộng với sạc nhanh là máy nóng. Tháo ốp khi cắm sạc nhanh hoặc chơi game lâu — nhiệt độ cao kéo dài mới là thứ làm chai pin nhanh nhất."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuong-luc-va-dan-man",
+      "title": "Cường lực: full keo hay keo viền, và hỏi gì khi dán ở shop",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Con số “độ cứng 9H” in trên mọi hộp kính là thang độ cứng bút chì, không phải thang Mohs. Kính cường lực chỉ nằm khoảng 6–7 Mohs, mà cát chứa thạch anh đúng mức 7 — đó là lý do chiếc máy đi biển hoặc đi qua công trình về vẫn xước dăm dù hộp ghi gì."
+        },
+        {
+          "type": "p",
+          "text": "Khác biệt thật sự nằm ở keo. **Full keo** dán kín toàn bộ mặt kính nên không có khoảng không khí, cảm ứng đều tay và va đập thì nứt tại chỗ chứ không bung. **Keo viền** chỉ dán bốn mép, phần giữa hở, nhìn nghiêng ra ánh sáng thấy vệt cầu vồng, và va nhẹ vài lần là viền bong dần. Màn hình cong phải dùng keo UV, và ở loại này tay nghề người dán quyết định nhiều hơn thương hiệu kính."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Hỏi rõ **full keo hay keo viền** trước khi shop bóc hộp.",
+            "Máy có **vân tay dưới màn hình**: yêu cầu loại kính ghi rõ hỗ trợ cảm biến vân tay, vì kính dày hoặc dán lệch làm máy nhận kém hẳn. Mở khóa thử vài lần ngay tại quầy.",
+            "Dán xong hãy vuốt sát bốn cạnh và gõ thử **hàng phím dưới cùng** của bàn phím: lỗi cảm ứng ở viền luôn lộ ra ở đó.",
+            "Hầu hết cửa hàng dán miễn phí khi mua — nhận lời, và nếu còn bụi hay bọt khí thì yêu cầu dán lại ngay tại chỗ.",
+            "**Cường lực nhám** đỡ mồ hôi tay và đỡ lóa khi ra nắng, đổi lại chữ hơi mờ hơn. **Cường lực chống nhìn trộm** làm giảm độ sáng cảm nhận, ra nắng gắt rất khó đọc."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Lớp chống bám vân tay của kính giá thấp bay sau vài tháng, dấu hiệu là vuốt thấy rít thay vì trượt. Đây là đồ phải thay định kỳ, nên chỗ đáng chi là loại keo và tay nghề dán, không phải cái tên trên hộp."
+        }
+      ]
+    },
+    {
+      "id": "cu-sac-va-cap",
+      "title": "Củ sạc và cáp: mỗi hãng một chuẩn sạc nhanh",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chuẩn ghi trên củ quan trọng hơn con số oát. **USB Power Delivery (PD)** qua cổng USB-C là ngôn ngữ chung mà iPhone và phần lớn máy Android đều nói được. **PPS** là phần mở rộng mà một số dòng Android cần để đạt mức cao nhất của chúng. Ngoài ra vài hãng bán rất chạy ở Việt Nam dùng chuẩn sạc nhanh riêng: cắm củ khác thì máy vẫn sạc bình thường nhưng tụt về PD. Nếu máy bạn thuộc nhóm đó, hãy mua củ dự phòng cùng hãng thay vì mua củ đa năng."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Trên 60W thì cáp USB-C bắt buộc có **chip e-marker** trong đầu cắm. Cáp không có chip sẽ chặn tốc độ dù củ mạnh đến đâu.",
+            "Phần lớn cáp giá thấp chỉ truyền dữ liệu chuẩn USB 2.0 (480 Mbps) dù sạc vẫn nhanh, chỉ lộ ra khi chép video hoặc xuất hình ra màn hình ngoài.",
+            "Củ **GaN** nhỏ và mát hơn ở cùng công suất, loại nhiều cổng thay được hai ba củ rời. Đây là món nâng cấp đáng tiền nhất trong nhóm phụ kiện sạc.",
+            "Sạc không dây chậm hơn và nóng hơn sạc cáp, mà nhiệt mới là thứ hại pin nhất ở khí hậu này. Xem đế sạc là tiện lợi, đừng dùng làm cách sạc chính."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Rủi ro của củ sạc trôi nổi không nằm ở tốc độ mà ở phần cách điện giữa điện lưới 220V và sợi cáp trong tay bạn. Hãy mua ở nơi đổi trả được — quầy phụ kiện trong chuỗi, hoặc cửa hàng có địa chỉ cố định — và giữ hóa đơn. Củ nhẹ bất thường so với công suất in trên vỏ là dấu hiệu đáng nghi. Hàng “zin bóc máy” có thể là hàng thật, nhưng không có cách nào chứng minh, nên chỉ mua ở chỗ bạn quay lại được. Ai bảo hành cái gì thì đã có riêng một bài: [bảo hành và sửa chữa điện thoại](/bao-hanh-sua-chua-dien-thoai). Pin chai thì không phụ kiện nào cứu được, phải [thay pin](/thay-pin-iphone-o-dau)."
+        }
+      ]
+    },
+    {
+      "id": "pin-du-phong",
+      "title": "Sạc dự phòng: con số trên vỏ không phải thứ bạn nhận được",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Pin lithium bên trong viên sạc dự phòng chạy ở khoảng 3,7V, còn điện ra cổng USB là 5V. Nên một viên ghi 10.000 mAh, quy đổi lý thuyết sang 5V chỉ còn khoảng 7.400 mAh, và sau hao hụt do mạch chuyển đổi và tỏa nhiệt thì thực tế thường còn khoảng 6.000–6.500 mAh — đây là khoảng ước lượng, tùy mạch và tùy tốc độ sạc. Với chiếc điện thoại pin 5.000 mAh, con số đó nghĩa là khoảng 1,2–1,5 lần sạc đầy, không phải 2 lần."
+        },
+        {
+          "type": "p",
+          "text": "Nếu trên vỏ có ghi **Wh** thì so sánh bằng Wh: đơn vị này đã tính cả điện áp, nên hai viên cùng Wh là cùng năng lượng thật. Kế đến là **công suất ra**: nhiều viên dung lượng lớn nhưng cổng ra chỉ 10W, cắm vào máy hỗ trợ sạc nhanh vẫn sạc chậm. Muốn sạc nhanh thì viên pin phải có cổng USB-C ghi rõ PD kèm số oát và đi với sợi cáp đủ chuẩn."
+        },
+        {
+          "type": "p",
+          "text": "Hai điều về an toàn. Viên pin **phồng vỏ** — đặt xuống bàn thấy cập kênh — thì ngừng dùng ngay. Và đừng để sạc dự phòng trong cốp xe máy dưới nắng: đó là chỗ nóng nhất trong ngày của bạn. Nếu mang lên máy bay thì để trong hành lý xách tay, không ký gửi, và xem quy định hiện hành của hãng — nhiều hãng đã siết việc dùng sạc dự phòng trong khoang."
+        }
+      ]
+    },
+    {
+      "id": "tien-oan",
+      "title": "Những món chỉ là tiền oan",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Miếng dán kính camera bán chạy nhất trong nhóm này và cũng là món gây hại nhiều nhất. Thêm một mặt kính trước ống kính là thêm phản xạ, hiện ra thành lóa và bóng ma quanh các điểm sáng khi chụp đêm hoặc ngược sáng — đúng phần lớn ảnh người ta chụp ở thành phố. Chỉ nên dùng khi cụm camera lồi hẳn và chiếc ốp không có gờ che."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Dán “nano lỏng”, “kính lỏng 9H”**: chỉ là một lớp phủ mỏng. Không chống va đập, và dán xong thì không kiểm tra được gì.",
+            "**Ốp “tản nhiệt” không quạt**: vài cái vây nhựa ở lưng không tản được lượng nhiệt đáng kể. Quạt gắn lưng thì có tác dụng thật khi chơi game dài, nhưng cần nguồn riêng và vô dụng cho mọi việc khác.",
+            "**Miếng dán chống bức xạ, chip “tiết kiệm pin”**: không có cơ chế nào đứng sau.",
+            "**Cáp in chữ “sạc siêu nhanh”** mà không ghi PD, PPS hay số oát ở bất cứ đâu: coi như cáp thường có lớp vỏ dù cho đẹp.",
+            "**Combo phụ kiện “tặng kèm” khi mua máy**: ốp, kính và cáp đó đã tính vào giá máy. Hỏi giá máy không kèm phụ kiện rồi so."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Có một món hay bị xếp nhầm vào nhóm tiền oan: **giá đỡ điện thoại trên xe máy**. Nó không vô dụng, nhưng phải chọn loại có cao su giảm chấn. Apple đã khuyến cáo rằng rung động biên độ cao từ động cơ mô tô phân khối lớn có thể làm hỏng chống rung quang học và khả năng lấy nét của camera iPhone; xe tay ga rung ít hơn nhưng không phải không rung. Chiếc kẹp cứng ngắc bắt thẳng vào ghi đông là loại nên tránh."
+        },
+        {
+          "type": "p",
+          "text": "Chỗ đáng tiêu tiền thì ngắn và chán: một miếng cường lực full keo được dán tử tế, một củ sạc ghi rõ chuẩn, một sợi cáp tốt, một chiếc ốp có gờ và đệm góc. Giữ lại hộp và phụ kiện theo máy cũng là tiền: máy đủ hộp [bán lại được giá hơn](/ban-dien-thoai-cu-duoc-gia). Còn giá máy cũ hôm nay thì xem ở [trang giá iPhone 18](/iphone-18-vietnam), đọc trực tiếp từ tin rao trên sàn."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Ốp lưng trong bị ố vàng có tẩy được không?",
+      "a": "Không. Ố vàng là do tia UV và dầu từ tay làm biến đổi chính vật liệu TPU, không phải vết bẩn bám bên ngoài, nên ngâm nước tẩy chỉ làm ốp giòn và nứt sớm hơn. Cách duy nhất là thay ốp. Muốn lâu ố thì chọn ốp lai có lưng nhựa cứng, loại ghi rõ có lớp chống ố, hoặc đơn giản là dùng ốp màu."
+    },
+    {
+      "q": "Dán cường lực full keo hay keo viền tốt hơn?",
+      "a": "Full keo tốt hơn ở gần như mọi mặt: không có khoảng không khí nên không bị vệt cầu vồng, cảm ứng đều ở viền, và khi va đập thì nứt tại chỗ chứ không bung ra. Keo viền rẻ hơn và dễ dán hơn, nhưng phần giữa hở nên bong dần sau vài lần va nhẹ. Hỏi rõ loại keo trước khi cửa hàng bóc hộp."
+    },
+    {
+      "q": "Dùng củ sạc của hãng khác có sạc nhanh được không?",
+      "a": "Máy vẫn sạc bình thường và không hỏng gì, nhưng nếu máy bạn dùng chuẩn sạc nhanh riêng của hãng thì nó sẽ tụt về USB PD và chậm hơn hẳn mức quảng cáo. Máy chỉ nhận đúng công suất nó thương lượng được, nên củ mạnh hơn không gây hại — vấn đề là chuẩn, không phải số oát."
+    },
+    {
+      "q": "Sạc dự phòng 10.000mAh sạc đầy điện thoại được mấy lần?",
+      "a": "Thường khoảng 1,2–1,5 lần với điện thoại pin 5.000 mAh, không phải 2 lần. Pin bên trong chạy ở 3,7V còn điện ra là 5V, nên 10.000 mAh quy đổi lý thuyết còn khoảng 7.400 mAh và thực tế còn khoảng 6.000–6.500 mAh sau hao hụt. Đây là khoảng ước lượng, tùy mạch và tốc độ sạc."
+    },
+    {
+      "q": "Dán miếng kính camera có làm ảnh bị mờ không?",
+      "a": "Không mờ, nhưng dễ bị lóa và bóng ma quanh các điểm sáng khi chụp đêm hoặc ngược sáng, vì bạn vừa thêm một mặt kính phản xạ ngay trước ống kính. Ở thành phố nhiều đèn thì đó là phần lớn ảnh bạn chụp. Chỉ nên dán khi cụm camera lồi hẳn và chiếc ốp đang dùng không có gờ che."
+    },
+    {
+      "q": "Cáp sạc rẻ có làm hỏng máy không?",
+      "a": "Một sợi cáp không đạt chuẩn thường chỉ làm chậm: trên 60W mà cáp không có chip e-marker thì tốc độ bị chặn dù củ mạnh. Rủi ro thật nằm ở củ sạc trôi nổi, cụ thể là phần cách điện giữa điện lưới và sợi cáp. Mua củ ở nơi đổi trả được và giữ hóa đơn quan trọng hơn là tiết kiệm tiền cáp."
+    },
+    {
+      "q": "Dán cường lực có ảnh hưởng vân tay dưới màn hình không?",
+      "a": "Có, nếu dán loại không phù hợp. Kính quá dày hoặc dán lệch làm cảm biến vân tay dưới màn nhận kém hẳn. Chọn loại ghi rõ hỗ trợ cảm biến vân tay, và mở khóa thử vài lần ngay tại quầy trước khi rời cửa hàng — sau khi về nhà mới phát hiện thì rất khó đổi."
+    }
+  ]
+}

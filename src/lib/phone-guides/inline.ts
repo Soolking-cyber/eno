@@ -22,6 +22,13 @@ import { checkHref, type InlineToken } from '@/lib/teach-guides/inline'
  * (schema.ts), which the loader (content.ts) runs at module load — a malformed guide fails `next build`.
  */
 
+/**
+ * ⚠️ THE EXPLORER'S BROWSE LINK, the one query-string address a phone guide links (the two eSIM guides' "eSIM and data plans", which
+ * the pages built with seoBrowseHref and now type: `/?category=services&subcategory=esim`, 2026-12-17). Exactly that address and
+ * nothing else with a "?" in it: a guide cannot link another category's browse page (a new one is a decision to make here).
+ */
+const BROWSE_HREF = /^\/\?category=services&subcategory=esim$/
+
 /** What may sit inside literal brackets: a placeholder word or two ("name", "tên"), nothing that could be markup or a URL. */
 const LITERAL_BRACKET = /^[\p{L}\p{N}][\p{L}\p{N} ]*$/u
 
@@ -65,7 +72,8 @@ export function parsePhoneInline(src: string): InlineToken[] {
       const end = src.indexOf(')', close + 2)
       if (end < 0) fail(src, 'a link with no closing ")"')
       if (!label.trim() || /[[\]*{}]/.test(label)) fail(src, `bad link text "${label}"`)
-      const { href, external } = checkHref(src.slice(close + 2, end), src)
+      const target = src.slice(close + 2, end)
+      const { href, external } = BROWSE_HREF.test(target) ? { href: target, external: false } : checkHref(target, src)
       flush()
       out.push({ t: 'link', href, label, external })
       i = end + 1
