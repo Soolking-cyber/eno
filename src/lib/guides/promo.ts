@@ -80,6 +80,14 @@ const RULES: readonly Rule[] = [
   { test: w('vinpearl'), promo: { shop: 'vinwonders' } },
   // The MacBook screen guide sends its reader to Dien Thoai Vui's repair counters.
   { test: w('macbook-screen', 'thay-man-hinh-macbook'), promo: { shop: 'dienthoaivui' } },
+  // ── a service a partner sells (owner 2026-12-18: "phone warranty repair should mention haga repair services"): a phone's or a MacBook's
+  // repair, as HAGA lists them (iPhone, Samsung and MacBook repairs, read from its storefront 2026-12-18). Always the device's word WITH the
+  // repair's: a used iPhone's battery health, a phone's screen size, a TV's screen or a motorbike battery is not HAGA's. Home internet and legal
+  // services have no rule here: no guide of theirs is live, and a word rule for them caught other guides (a Viettel-vs-VNPT comparison, a moving
+  // guide that mentions internet; Opus gate 2026-12-18). Reach's writer links those partners inside the guide's text instead. ──
+  { test: w('haga', 'haga-smartech', 'phone-repair', 'phone-warranty', 'iphone-repair', 'samsung-repair', 'macbook-repair', 'iphone-battery-replacement',
+    'phone-battery-replacement', 'phone-screen-repair', 'iphone-screen-repair', 'sua-dien-thoai', 'sua-chua-dien-thoai', 'sua-iphone', 'sua-macbook',
+    'thay-pin-iphone', 'thay-pin-dien-thoai', 'thay-man-hinh-iphone', 'thay-man-hinh-dien-thoai'), promo: { shop: 'hagasmartech' } },
   // ── moving house in Ho Chi Minh City: the moving partner (before the homes rules: "moving-house-in-district-2…") ──
   { test: w('selling-an-old-wardrobe', 'don-nha-thanh-ly'), promo: { topic: 'furniture', action: 'post' } },
   { test: w('saigonmoving', 'moving-house', 'moving-company', 'moving-truck', 'moving-service', 'chuyen-nha', 'chuyen-do', 'xe-tai', 'shipping-household-goods'), promo: { shop: 'saigonmoving' } },

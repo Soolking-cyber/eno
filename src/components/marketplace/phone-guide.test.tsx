@@ -32,6 +32,9 @@ vi.mock('@/lib/expat-guides', async (orig) => {
   return { ...real, guideDates: (slug: string) => real.guideDates(slug === 'with-key-points' ? 'vat-refund-phone-vietnam' : slug) }
 })
 
+// The partner shelf reads the database; here it only says which shop it was given.
+vi.mock('./guide-promo', () => ({ GuidePromoShelf: ({ promo }: { promo: { shop?: string } }) => <div id="shelf" data-shop={promo.shop} /> }))
+
 const { phoneGuideArticle, phoneGuideMetadata } = await import('./phone-guide')
 const { phoneGuideContent } = await import('@/lib/phone-guides/content')
 
@@ -90,6 +93,13 @@ describe('phoneGuideArticle — the words', () => {
     // ⛔ No approval: no person has reviewed the extracted text (src/lib/phone-guide-reviews.ts).
     expect(c).not.toHaveProperty('approved')
     expect(phoneGuideArticle('vat-refund-phone-vietnam')).not.toHaveProperty('ledeRow')
+  })
+
+  it('a repair guide shows its partner\'s shop under the intro; a buying guide, which has its own rail, shows none (owner 2026-12-18)', () => {
+    for (const slug of ['phone-warranty-repair-vietnam', 'bao-hanh-sua-chua-dien-thoai', 'iphone-battery-replacement-vietnam', 'thay-pin-iphone-o-dau'])
+      expect(doc(html(phoneGuideArticle(slug).promo)).querySelector('#shelf')!.getAttribute('data-shop'), slug).toBe('hagasmartech')
+    expect(phoneGuideArticle('budget-5g-phones-vietnam')).not.toHaveProperty('promo')
+    expect(phoneGuideArticle('buying-a-used-iphone-vietnam')).not.toHaveProperty('promo')
   })
 
   it('key points, when a guide has them, open the lede row before the page\'s own', () => {

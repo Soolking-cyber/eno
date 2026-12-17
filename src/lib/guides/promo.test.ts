@@ -81,6 +81,19 @@ describe('guidePromo — what a guide sells, under its intro (owner 2026-12-09)'
     expect(varied(titles, titleKind)).toEqual([titles[0], titles[2], titles[4], titles[5], titles[1], titles[3]])
   })
 
+  it('a phone or MacBook repair guide shows HAGA Smartech, the repair partner (owner 2026-12-18)', () => {
+    for (const slug of ['phone-warranty-repair-vietnam', 'bao-hanh-sua-chua-dien-thoai', 'iphone-battery-replacement-vietnam', 'thay-pin-iphone-o-dau', 'iphone-screen-repair-saigon', 'macbook-repair-hcmc'])
+      expect(guidePromo(slug), slug).toEqual({ shop: 'hagasmartech' })
+    expect(guidePromo('macbook-screen-replacement-thu-duc')).toEqual({ shop: 'dienthoaivui' }) // its own partner, first
+    // Not HAGA's, each one word away from the rule: a used iPhone's battery health, a phone's screen size, a TV's or a laptop's screen, a
+    // motorbike battery, a home repair.
+    for (const slug of ['iphone-battery-health-used-iphone', 'phone-screen-size-guide', 'tv-screen-repair-hcmc', 'dell-laptop-screen-repair', 'motorbike-battery-replacement-saigon'])
+      expect(guidePromo(slug)?.shop, slug).not.toBe('hagasmartech')
+    expect(guidePromo('app-giup-viec-don-dep-sua-chua-tai-nha')).toEqual({ topic: 'cleaning' })
+    // No rule for internet or a lawyer (see the rule's comment): a moving guide that mentions internet stays the mover's.
+    expect(guidePromo('moving-house-and-home-internet')).toEqual({ shop: 'saigonmoving' })
+  })
+
   it('whole words only: a word inside another word is not a match (Opus gate 2026-12-09)', () => {
     expect(guidePromo('parenting-in-vietnam')).toBeNull()
     expect(guidePromo('remote-work-in-vietnam')).toBeNull()

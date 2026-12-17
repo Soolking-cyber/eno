@@ -2,9 +2,11 @@ import type { Metadata } from 'next'
 import { ListChecks } from '@/components/ui/icons'
 import { HereLink, OfficialLink, P, SeoArticle, Ul, type ArticleContent, type ArticleLang, type ArticleSection } from './seo-article'
 import { BOLD_MAX, GuideFigure } from './teach-guide-body'
+import { GuidePromoShelf } from './guide-promo'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates } from '@/lib/expat-guides'
 import { guideCardPaths } from '@/lib/guide-cards'
+import { guidePromo } from '@/lib/guides/promo'
 import { articleStrings, swapStrings, type ArticleStrings } from '@/lib/i18n/article-text'
 import { VI_PILOT, folderPath, hasFolderTwin, liveFolderOf, type FolderLang, type ViPilot } from '@/lib/lang-pinned'
 import { titleWithSite } from '@/lib/meta-description'
@@ -170,6 +172,16 @@ function body(g: PhoneGuideDoc, titles: { keyPoints: string; sources: string }, 
   return { lede: keyPoints || hero ? <>{keyPoints}{hero}</> : null, sections }
 }
 
+/**
+ * The partner whose service the guide is about, under the intro as on a library guide (owner 2026-12-18: "phone warranty repair should
+ * mention haga repair services"): a repair guide shows HAGA Smartech's shop. A partner's shop only — a guide about buying a phone already
+ * has its listing rail and price blocks, and a lane of the same phones above them would say it twice.
+ */
+function partnerShelf(slug: string): Pick<ArticleContent, 'promo'> {
+  const promo = guidePromo(slug)
+  return promo?.shop ? { promo: <GuidePromoShelf promo={promo} slug={slug} /> } : {}
+}
+
 /** The SeoArticle content of one guide: its words from the JSON, the rest from the registry and the page's options. */
 export function phoneGuideArticle(slug: string, opts: PhoneGuideOptions = {}): ArticleContent {
   const g = doc(slug)
@@ -192,6 +204,7 @@ export function phoneGuideArticle(slug: string, opts: PhoneGuideOptions = {}): A
     ...(ledeRow ? { ledeRow } : {}),
     ...(opts.afterSections ? { afterSections: opts.afterSections } : {}),
     ...(opts.jsonLd?.length ? { jsonLd: opts.jsonLd } : {}),
+    ...partnerShelf(slug),
     sections,
     faqs: g.faqs,
     related: phoneGuidesIn(e.lang, slug).map((r) => ({ href: `/${r.slug}`, label: r.label, blurb: r.blurb })),
@@ -275,6 +288,7 @@ export async function phoneGuideFolderArticle(slug: string, folder: FolderLang, 
     // The Vietnamese article on the same subject, as on the English page (the library guides' folder copies keep their pair too).
     alternate: { lang: 'vi', href: `/${e.pair}` },
     ...(lede ? { ledeRow: lede } : {}),
+    ...partnerShelf(slug),
     sections,
     faqs: g.faqs,
     related,
