@@ -120,7 +120,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Vietnamese retail prices include VAT, currently at a temporary reduced rate of 8% (the standard rate is 10%), and local prices generally sit above US, Japanese and Singaporean pricing once converted — the same picture as phones. And the same split applies: shops sell both chính hãng VN/A stock distributed by Apple Vietnam and xách tay units imported privately, sometimes on the same shelf. Ask “máy này là VN/A hay xách tay?”, then verify it yourself in **Settings › General › About**: the model number ends in VN/A for a Vietnam unit, LL/A for a US one, ZA/A Singapore, J/A Japan. A shop cannot change that string."
+          "text": "Vietnamese retail prices include VAT (8% until 31 December 2026, then 10% unless the cut is extended), and local prices generally sit above US, Japanese and Singaporean pricing once converted — the same picture as phones. And the same split applies: shops sell both chính hãng VN/A stock distributed by Apple Vietnam and xách tay units imported privately, sometimes on the same shelf. Ask “máy này là VN/A hay xách tay?”, then verify it yourself in **Settings › General › About**: the model number ends in VN/A for a Vietnam unit, LL/A for a US one, ZA/A Singapore, J/A Japan. A shop cannot change that string."
         },
         {
           "type": "p",
@@ -140,7 +140,7 @@
   "faqs": [
     {
       "q": "Should I buy an iPad in Vietnam or bring one from home?",
-      "a": "Vietnamese retail prices include VAT, currently at a temporary reduced rate of 8% (the standard rate is 10%), and usually sit above US, Japanese and Singaporean pricing once converted, so bringing one in is normally cheaper. The trade is warranty: only a VN/A unit distributed by Apple Vietnam is covered by Apple here. If you are staying more than a year, the local warranty is usually worth the gap; if you are here for a few months, it usually is not."
+      "a": "Vietnamese retail prices include VAT (8% until 31 December 2026, then 10% unless the cut is extended), and usually sit above US, Japanese and Singaporean pricing once converted, so bringing one in is normally cheaper. The trade is warranty: only a VN/A unit distributed by Apple Vietnam is covered by Apple here. If you are staying more than a year, the local warranty is usually worth the gap; if you are here for a few months, it usually is not."
     },
     {
       "q": "Do I need a cellular iPad in Vietnam or is Wi-Fi enough?",
