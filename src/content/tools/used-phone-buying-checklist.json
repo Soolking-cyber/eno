@@ -1,0 +1,364 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "It is a phone sold abroad tied to one carrier. In Vietnam it often needs an adapter SIM to work, and an update can cut its signal, so an international version is the safer buy.",
+        "vi": "Đó là máy bán ở nước ngoài và bị khóa vào một nhà mạng. Ở Việt Nam máy thường phải dùng sim ghép mới chạy được, và một lần cập nhật có thể làm mất sóng, nên mua bản quốc tế an toàn hơn."
+      },
+      "q": {
+        "en": "What is a lock phone in Vietnam?",
+        "vi": "Máy lock là gì?"
+      }
+    },
+    {
+      "a": {
+        "en": "Watch the seller sign out of their Apple account and turn off Find My, then reset the phone and set it up yourself. If it reaches the home screen without asking for someone else's password, it is not locked.",
+        "vi": "Xem người bán đăng xuất tài khoản Apple và tắt Tìm iPhone, rồi khôi phục máy và tự cài đặt lại. Nếu vào được màn hình chính mà không bị hỏi mật khẩu của người khác thì máy không bị khóa."
+      },
+      "q": {
+        "en": "How do I know a used iPhone is not iCloud locked?",
+        "vi": "Làm sao biết iPhone cũ không bị dính iCloud?"
+      }
+    },
+    {
+      "a": {
+        "en": "Look at both the figure and whether the phone calls the battery genuine. A lower figure is fine if the price allows for a new battery; a non-genuine battery is worth knowing about whatever the figure says.",
+        "vi": "Hãy xem cả con số lẫn việc máy có báo pin chính hãng không. Con số thấp vẫn ổn nếu giá đã tính đến việc thay pin; còn pin không chính hãng thì nên biết dù con số là bao nhiêu."
+      },
+      "q": {
+        "en": "What battery health is acceptable on a used iPhone?",
+        "vi": "Pin iPhone cũ bao nhiêu phần trăm thì chấp nhận được?"
+      }
+    },
+    {
+      "a": {
+        "en": "Shine a torch into the SIM slot: a red or pink indicator means it has been wet. Rust in the charging port, a misted camera or a speaker that crackles are other signs.",
+        "vi": "Soi đèn vào khe SIM: chỉ báo chuyển đỏ hoặc hồng là máy đã vào nước. Gỉ ở chân sạc, camera bị mờ hơi nước hay loa rè cũng là dấu hiệu."
+      },
+      "q": {
+        "en": "How can I tell if a used phone has had water damage?",
+        "vi": "Làm sao biết điện thoại cũ đã vào nước?"
+      }
+    }
+  ],
+  "kind": "checklist",
+  "slug": "used-phone-buying-checklist",
+  "intro": {
+    "en": "Before you pay for a used phone, check that it is signed out of every account, that its IMEI and network work for you, and that the battery, screen, sensors and papers are as the seller says. A locked or faulty phone is hard to return once the money has changed hands, so do these checks with the seller beside you.",
+    "vi": "Trước khi trả tiền mua điện thoại cũ, hãy chắc chắn máy đã thoát mọi tài khoản, IMEI và sóng dùng được với bạn, còn pin, màn hình, cảm biến và giấy tờ đúng như người bán nói. Khi đã trao tiền thì rất khó trả lại máy bị khóa hay lỗi, nên hãy kiểm tra ngay khi người bán còn ở bên cạnh."
+  },
+  "title": {
+    "en": "Buying a used phone in Vietnam: checklist",
+    "vi": "Mua điện thoại cũ ở Việt Nam: danh sách kiểm tra"
+  },
+  "related": [
+    "/c/electronics",
+    "/selling-up-before-you-leave-vietnam",
+    "/vietnamese-price-converter",
+    "/tools"
+  ],
+  "version": 1,
+  "sections": [
+    {
+      "items": [
+        {
+          "why": {
+            "en": "Locked versions from abroad may need an adapter SIM to work here and can stop working after an update.",
+            "vi": "Máy lock từ nước ngoài có thể phải dùng sim ghép mới chạy được và có thể mất sóng sau khi cập nhật."
+          },
+          "link": "/c/electronics",
+          "text": {
+            "en": "Ask whether it is an international or a network-locked version",
+            "vi": "Hỏi máy là bản quốc tế hay bản lock"
+          }
+        },
+        {
+          "why": {
+            "en": "It lets you check the model and IMEI before you travel to see the phone.",
+            "vi": "Bạn kiểm tra được đời máy và IMEI trước khi mất công đi xem."
+          },
+          "text": {
+            "en": "Ask for a photo of the About screen showing the model and IMEI",
+            "vi": "Xin ảnh chụp màn hình Giới thiệu có tên máy và IMEI"
+          }
+        },
+        {
+          "why": {
+            "en": "Good light shows scratches and screen marks, and a public place is safer for both sides.",
+            "vi": "Đủ ánh sáng mới thấy vết xước và vết trên màn hình, còn nơi đông người thì an toàn cho cả hai bên."
+          },
+          "text": {
+            "en": "Meet in daylight in a busy public place",
+            "vi": "Hẹn gặp ban ngày ở nơi đông người"
+          }
+        }
+      ],
+      "title": {
+        "en": "Before you meet",
+        "vi": "Trước khi gặp người bán"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "An iPhone still linked to someone else's account is locked after a reset and cannot be used.",
+            "vi": "iPhone còn dính tài khoản người khác sẽ bị khóa sau khi khôi phục và không dùng được."
+          },
+          "text": {
+            "en": "Watch the seller sign out of iCloud and turn off Find My",
+            "vi": "Xem người bán đăng xuất iCloud và tắt Tìm iPhone"
+          }
+        },
+        {
+          "why": {
+            "en": "If the account is left on, the phone asks for it after a reset and stays locked.",
+            "vi": "Nếu còn tài khoản, máy sẽ đòi đăng nhập lại sau khi khôi phục và bị khóa."
+          },
+          "text": {
+            "en": "Watch the seller remove their Google account from an Android phone",
+            "vi": "Xem người bán gỡ tài khoản Google khỏi máy Android"
+          }
+        },
+        {
+          "why": {
+            "en": "Getting through setup to the home screen proves no lock or hidden profile is left.",
+            "vi": "Cài đặt được đến màn hình chính chứng tỏ máy không còn khóa hay cấu hình ẩn nào."
+          },
+          "text": {
+            "en": "Reset the phone to factory settings and set it up yourself",
+            "vi": "Khôi phục cài đặt gốc và tự cài đặt lại máy"
+          }
+        },
+        {
+          "why": {
+            "en": "A company or school profile can lock features or wipe the phone remotely.",
+            "vi": "Cấu hình của công ty hay trường học có thể khóa tính năng hoặc xóa máy từ xa."
+          },
+          "text": {
+            "en": "Check that no device management profile is installed",
+            "vi": "Kiểm tra máy không có cấu hình quản lý thiết bị"
+          }
+        }
+      ],
+      "title": {
+        "en": "Accounts and locks",
+        "vi": "Tài khoản và khóa máy"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "A mismatch means swapped parts or a box from another phone.",
+            "vi": "Không khớp nghĩa là máy đã thay linh kiện hoặc hộp của máy khác."
+          },
+          "text": {
+            "en": "Check the IMEI in Settings matches the box and the SIM tray",
+            "vi": "Đối chiếu IMEI trong Cài đặt với hộp máy và khay SIM"
+          }
+        },
+        {
+          "why": {
+            "en": "It shows the real model, purchase region and any warranty left, which may differ from what you were told.",
+            "vi": "Bạn thấy được đúng đời máy, nơi bán và thời hạn bảo hành, có khi khác với lời người bán."
+          },
+          "text": {
+            "en": "Check the IMEI on the maker's warranty page",
+            "vi": "Tra IMEI trên trang kiểm tra bảo hành của hãng"
+          }
+        },
+        {
+          "why": {
+            "en": "It shows the phone is not network-locked and that calls and 4G work on local networks.",
+            "vi": "Cách này cho thấy máy không bị lock mạng và nghe gọi, 4G chạy được với nhà mạng trong nước."
+          },
+          "text": {
+            "en": "Put in your own SIM and make a call and use mobile data",
+            "vi": "Lắp SIM của bạn, gọi thử và dùng dữ liệu di động"
+          }
+        }
+      ],
+      "title": {
+        "en": "IMEI and network",
+        "vi": "IMEI và sóng"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "A worn or replaced battery drains fast, and a new one adds to the real price.",
+            "vi": "Pin chai hoặc pin thay ngoài tụt nhanh, và thay pin mới làm giá thực tế cao hơn."
+          },
+          "text": {
+            "en": "Look at battery health and whether the battery is genuine",
+            "vi": "Xem tình trạng pin và pin có chính hãng không"
+          }
+        },
+        {
+          "why": {
+            "en": "A faulty port or battery shows itself as slow charging or heat.",
+            "vi": "Chân sạc hay pin lỗi sẽ lộ ra khi sạc chậm hoặc máy nóng."
+          },
+          "text": {
+            "en": "Charge it for a few minutes and feel whether it gets hot",
+            "vi": "Cắm sạc vài phút và sờ xem máy có nóng không"
+          }
+        },
+        {
+          "why": {
+            "en": "Newer phones list a screen, battery or camera that is not original, which the seller may not mention.",
+            "vi": "Máy đời mới tự báo màn hình, pin hay camera không chính hãng, điều người bán có thể không nói."
+          },
+          "text": {
+            "en": "Look for parts warnings in Settings",
+            "vi": "Xem Cài đặt có báo linh kiện không xác định không"
+          }
+        },
+        {
+          "why": {
+            "en": "Marks on the screen are easy to miss on a busy wallpaper and costly to fix.",
+            "vi": "Lỗi màn hình dễ bị che bởi hình nền rối mắt và rất tốn tiền sửa."
+          },
+          "text": {
+            "en": "Open a plain white page and look for spots, lines and yellow edges",
+            "vi": "Mở một trang trắng và tìm điểm chết, sọc và viền ố vàng"
+          }
+        },
+        {
+          "why": {
+            "en": "A dead patch in the touch layer only shows when you touch that spot.",
+            "vi": "Vùng cảm ứng bị liệt chỉ lộ ra khi bạn chạm đúng chỗ đó."
+          },
+          "text": {
+            "en": "Drag an icon across every part of the screen",
+            "vi": "Kéo một biểu tượng đi khắp màn hình"
+          }
+        },
+        {
+          "why": {
+            "en": "These sensors often fail after a repair and are hard to fix.",
+            "vi": "Các cảm biến này hay hỏng sau khi sửa máy và khó sửa lại."
+          },
+          "text": {
+            "en": "Set up Face ID or a fingerprint with your own face or finger",
+            "vi": "Tự cài Face ID hoặc vân tay bằng mặt, ngón tay của bạn"
+          }
+        },
+        {
+          "why": {
+            "en": "Each is a separate repair, and a quick video call tests most of them at once.",
+            "vi": "Mỗi bộ phận là một lần sửa riêng, và một cuộc gọi video ngắn thử được gần hết cùng lúc."
+          },
+          "text": {
+            "en": "Test every camera, the speakers, the microphone and the buttons",
+            "vi": "Thử mọi camera, loa, micro và phím bấm"
+          }
+        }
+      ],
+      "title": {
+        "en": "Battery, screen and sensors",
+        "vi": "Pin, màn hình và cảm biến"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "A red or pink mark means the phone has been wet, and faults often follow later.",
+            "vi": "Chỉ báo đỏ hoặc hồng nghĩa là máy đã vào nước, và lỗi thường xuất hiện về sau."
+          },
+          "text": {
+            "en": "Look at the water indicator in the SIM slot with a torch",
+            "vi": "Soi đèn vào chỉ báo nước trong khe SIM"
+          }
+        },
+        {
+          "why": {
+            "en": "Corrosion is another sign of water and leads to charging faults.",
+            "vi": "Gỉ sét là dấu hiệu khác của việc vào nước và dẫn đến lỗi sạc."
+          },
+          "text": {
+            "en": "Look for rust or green marks in the charging port",
+            "vi": "Xem chân sạc có gỉ hay vết xanh không"
+          }
+        },
+        {
+          "why": {
+            "en": "Gaps and marked screws show the phone has been opened, so ask what was repaired.",
+            "vi": "Khe hở và ốc trầy cho thấy máy đã bị mở, hãy hỏi đã sửa gì."
+          },
+          "text": {
+            "en": "Check the frame for bends, gaps and scratched screws",
+            "vi": "Kiểm tra khung có cong, hở hay ốc bị trầy không"
+          }
+        }
+      ],
+      "title": {
+        "en": "Water damage and body",
+        "vi": "Vào nước và thân máy"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "They show where the phone came from and make it easier to sell on later.",
+            "vi": "Chúng cho biết nguồn gốc máy và giúp bạn bán lại dễ hơn sau này."
+          },
+          "text": {
+            "en": "Ask for the original receipt and the box",
+            "vi": "Xin hóa đơn mua máy và hộp gốc"
+          }
+        },
+        {
+          "why": {
+            "en": "A spoken promise is hard to hold a shop to when a fault appears next week.",
+            "vi": "Lời hứa miệng rất khó đòi khi máy lỗi vào tuần sau."
+          },
+          "text": {
+            "en": "Agree a test period in writing if buying from a shop",
+            "vi": "Thỏa thuận thời gian bảo hành, đổi trả bằng giấy nếu mua ở cửa hàng"
+          }
+        },
+        {
+          "why": {
+            "en": "It shows you bought the phone in good faith if anyone later claims it.",
+            "vi": "Giấy này chứng minh bạn mua ngay tình nếu sau này có người nhận là máy của họ."
+          },
+          "text": {
+            "en": "Write a short note of sale with the IMEI and both names",
+            "vi": "Viết giấy mua bán ngắn có IMEI và tên hai bên"
+          }
+        },
+        {
+          "why": {
+            "en": "Once you have paid, a seller has little reason to come back and unlock it.",
+            "vi": "Đã trả tiền rồi thì người bán ít có lý do quay lại mở khóa cho bạn."
+          },
+          "text": {
+            "en": "Pay only after the reset and your own setup have worked",
+            "vi": "Chỉ trả tiền sau khi đã khôi phục và tự cài đặt xong máy"
+          }
+        }
+      ],
+      "title": {
+        "en": "Papers and payment",
+        "vi": "Giấy tờ và thanh toán"
+      }
+    }
+  ],
+  "howItWorks": {
+    "en": "Go through the sections in order: the first ones can rule a phone out in minutes, so you do not waste time testing a phone you cannot use.\n\nThe checks follow what careful buyers in Vietnam do at a handover: account locks first, then the IMEI and network, then the hardware, then the papers. Bring your own SIM, a charger cable and a pair of earphones if the phone has a jack.",
+    "vi": "Đi lần lượt từng phần theo thứ tự: những phần đầu có thể loại một chiếc máy chỉ trong vài phút, để bạn không mất công thử một chiếc máy không dùng được.\n\nCác bước dựa trên cách người mua cẩn thận ở Việt Nam vẫn làm khi nhận máy: kiểm tra khóa tài khoản trước, rồi đến IMEI và sóng, rồi phần cứng, cuối cùng là giấy tờ. Hãy mang theo SIM của bạn, dây sạc và tai nghe nếu máy có cổng cắm."
+  },
+  "description": {
+    "en": "What to check before you pay for a used phone in Vietnam: account locks, IMEI and network lock, battery, screen, sensors, water damage and papers.",
+    "vi": "Những điều cần kiểm tra trước khi trả tiền mua điện thoại cũ: khóa tài khoản, IMEI và máy lock, pin, màn hình, cảm biến, vào nước và giấy tờ."
+  },
+  "limitations": {
+    "en": "It cannot tell you whether the phone was stolen; only the papers and the seller can.\nSome faults, such as a weak board or a failing battery, only show after days of use.\nMenus differ between makers and models, so a setting may be in a different place.\nIt does not tell you what a fair price is.",
+    "vi": "Danh sách không cho biết máy có phải đồ trộm cắp hay không; chỉ giấy tờ và người bán mới cho biết được.\nMột số lỗi như main yếu hay pin chai chỉ lộ ra sau vài ngày dùng.\nMenu mỗi hãng, mỗi đời máy một khác, nên mục cài đặt có thể nằm ở chỗ khác.\nDanh sách không cho biết giá thế nào là hợp lý."
+  }
+}

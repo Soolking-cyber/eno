@@ -21,7 +21,8 @@ import t16 from '@/content/tools/sell-or-move-furniture-calculator.json'
 import t17 from '@/content/tools/shared-or-full-container-shipping-calculator.json'
 import t18 from '@/content/tools/used-item-asking-price-calculator.json'
 import t19 from '@/content/tools/used-motorbike-buying-checklist.json'
-import t20 from '@/content/tools/vehicle-registration-fee-calculator.json'
+import t20 from '@/content/tools/used-phone-buying-checklist.json'
+import t21 from '@/content/tools/vehicle-registration-fee-calculator.json'
 
 export const TOOL_CONTENT: Readonly<Record<string, unknown>> = {
   'air-conditioner-running-cost-calculator': t0,
@@ -44,5 +45,6 @@ export const TOOL_CONTENT: Readonly<Record<string, unknown>> = {
   'shared-or-full-container-shipping-calculator': t17,
   'used-item-asking-price-calculator': t18,
   'used-motorbike-buying-checklist': t19,
-  'vehicle-registration-fee-calculator': t20,
+  'used-phone-buying-checklist': t20,
+  'vehicle-registration-fee-calculator': t21,
 }
