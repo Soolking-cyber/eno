@@ -1,5 +1,5 @@
 import { SITE_NAME } from '@/lib/edition'
-import { shopTitle } from '@/lib/meta-description'
+import { storeTitle } from '@/lib/partner-store-titles'
 import type { Metadata } from 'next'
 import { cache } from 'react'
 import { notFound, redirect } from 'next/navigation'
@@ -100,13 +100,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
      * exactly this value (`storefrontCanonical`), so the sitemap can no longer list a URL the page disowns.
      */
     const canonical = await storefrontCanonical(row.handle, hostUrl)
+    // A partner's hand-written title while it still sells what the title says, else shopTitle (src/lib/partner-store-titles.ts).
+    const loaded = await loadSeller(seller.id)
+    const title = storeTitle({ id: seller.id, name: seller.name, subcategories: loaded?.listings?.map((l) => l.subcategorySlug) ?? [] }, SITE_NAME, lang)
     return {
-      title: shopTitle(seller.name, SITE_NAME, lang),
+      title,
       description,
       alternates: { canonical },
       // The SITE's card, not the shop banner: banners are 1280×300 (banner-image.tsx), and a 1.91:1 unfurl
       // crop keeps only the middle 45% of that artwork — a sliver of the creative, words cut mid-line.
-      ...pageShare({ title: shopTitle(seller.name, SITE_NAME, lang), description, url: canonical }),
+      ...pageShare({ title, description, url: canonical }),
       // ⛔ A teacher-only storefront carries its profile's search verdict (src/lib/teachers/search-index.ts); the
       // cache()d loadSeller above (non-null here) holds the shop's own live count. An importer's shop is noindex; every other shop gets SITE_ROBOTS.
       robots: await storefrontRobots(seller.id, (await loadSeller(seller.id))?._count.listings ?? 0), // an importer's shop is noindex; never undefined (src/lib/storefront-robots.ts)

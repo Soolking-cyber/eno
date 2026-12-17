@@ -29,7 +29,7 @@ import { canonicalAppHost, storefrontByLabel, storefrontCanonical } from '@/lib/
 import { storefrontRobots } from '@/lib/storefront-robots'
 import { storefrontHandleFromHost } from '@/lib/storefront-host'
 import { apexOrigin } from '@/lib/teachers/host'
-import { shopTitle } from '@/lib/meta-description'
+import { storeTitle } from '@/lib/partner-store-titles'
 import { SiteOriginProvider } from '@/components/marketplace/site-href'
 import { getVisaShopSeller } from '@/lib/visa-shop'
 import { ShareButton } from '@/components/marketplace/share-button'
@@ -102,7 +102,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     // The apex page's title (eno.vn/<handle>, shopTitle): "VietKite — eno.vn" measured 161 px, under the ~200 px a title
     // needs to say what the page is (Seobility crawl 3, 9 shop hosts).
-    title: shopTitle(shop.name, SITE_NAME, lang),
+    // A partner's hand-written title while it still sells what it says (src/lib/partner-store-titles.ts); loadSeller is the cache()d read above.
+    title: await (async () => {
+      const loaded = await loadSeller(shop.sellerId)
+      return storeTitle({ id: shop.sellerId, name: shop.name, subcategories: loaded?.listings?.map((l) => l.subcategorySlug) ?? [] }, SITE_NAME, lang)
+    })(),
     description: (await storefrontMetaDescription(shop.sellerId)) ?? `Browse everything ${shop.name} has for sale on ${SITE_NAME}.`,
     /**
      * ⚠️ ABSOLUTE, AND POINTING AT THE SUBDOMAIN. Everywhere else in this app a canonical is the

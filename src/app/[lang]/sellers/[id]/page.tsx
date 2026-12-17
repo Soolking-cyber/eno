@@ -1,5 +1,5 @@
 import { SITE_NAME } from '@/lib/edition'
-import { shopTitle } from '@/lib/meta-description'
+import { storeTitle } from '@/lib/partner-store-titles'
 import { notFound, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { loadSeller, SellerStorefront, storefrontMetaDescription } from '@/components/marketplace/seller-storefront'
@@ -41,11 +41,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
    * second URL to inherit a canonical from.
    */
   const canonical = seller.handle ? await storefrontCanonical(seller.handle.handle, hostUrl) : `${hostUrl}/sellers/${id}`
+  // A partner's hand-written title while it still sells what the title says, else shopTitle (src/lib/partner-store-titles.ts).
+  const title = storeTitle({ id: seller.id, name: seller.name, subcategories: seller.listings?.map((l) => l.subcategorySlug) ?? [] }, SITE_NAME, lang)
   return {
-    title: shopTitle(seller.name, SITE_NAME, lang),
+    title,
     description,
     // The share card carries the canonical URL and the site's preview image (C-SHARE).
-    ...pageShare({ title: shopTitle(seller.name, SITE_NAME, lang), description, url: canonical }),
+    ...pageShare({ title, description, url: canonical }),
     alternates: { canonical },
     // ⛔ A teacher-only storefront carries its profile's search verdict (src/lib/teachers/search-index.ts) — the 111
     // storefronts the sitemap submitted on 2026-10-20 were all of this kind. An importer's shop is noindex; every other shop gets SITE_ROBOTS.
