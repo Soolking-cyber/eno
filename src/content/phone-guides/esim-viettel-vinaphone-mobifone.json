@@ -16,7 +16,7 @@
         },
         {
           "type": "p",
-          "text": "⚠️ Hai trường hợp hay gặp vấn đề: **bản nội địa Trung Quốc đời cũ** không có phần cứng eSIM (các đời gần đây như iPhone 17e, Air, 18 Pro, 18 Pro Max và Duo đều hỗ trợ eSIM), và **máy lock** khóa mạng nước ngoài thường không kích hoạt được profile của nhà mạng Việt Nam. Nếu đang mua máy cũ, đây là thứ nên thử ngay tại chỗ — xem thêm [bài kiểm tra iPhone cũ](/kinh-nghiem-mua-iphone-cu)."
+          "text": "⚠️ Hai trường hợp hay gặp vấn đề: phần lớn **bản nội địa Trung Quốc** không có phần cứng eSIM (Apple chỉ liệt kê vài ngoại lệ gần đây: iPhone 17e, Air, 18 Pro, 18 Pro Max và Duo), và **máy lock** khóa mạng nước ngoài thường không kích hoạt được profile của nhà mạng Việt Nam. Nếu đang mua máy cũ, đây là thứ nên thử ngay tại chỗ — xem thêm [bài kiểm tra iPhone cũ](/kinh-nghiem-mua-iphone-cu)."
         }
       ]
     },
@@ -49,7 +49,7 @@
         },
         {
           "type": "p",
-          "text": "Một số nhà mạng cho chuyển ngay trong ứng dụng hoặc bằng tính năng chuyển eSIM giữa hai iPhone; một số bắt ra cửa hàng cấp lại profile. ⚠️ Hãy hỏi trước khi đổi máy, và **đừng khôi phục cài đặt gốc máy cũ** cho đến khi eSIM đã chạy trên máy mới. Theo Thông tư 08/2026/TT-BKHCN (có hiệu lực từ 15/4/2026), SIM và eSIM của người nước ngoài dùng hộ chiếu được xác thực bằng sinh trắc học khuôn mặt, và khi chuyển số sang máy mới thì phải xác thực khuôn mặt lại; trong lúc chưa xong, cuộc gọi đi và tin nhắn đi bị tạm dừng."
+          "text": "Một số nhà mạng cho chuyển ngay trong ứng dụng hoặc bằng tính năng chuyển eSIM giữa hai iPhone; một số bắt ra cửa hàng cấp lại profile. ⚠️ Hãy hỏi trước khi đổi máy, và **đừng khôi phục cài đặt gốc máy cũ** cho đến khi eSIM đã chạy trên máy mới. Theo Thông tư 08/2026/TT-BKHCN (có hiệu lực từ 15/4/2026), SIM và eSIM của người nước ngoài dùng hộ chiếu được xác thực bằng sinh trắc học khuôn mặt; từ 15/6/2026, khi chuyển số sang máy mới phải xác thực khuôn mặt lại, và trong lúc chưa xong, cuộc gọi đi và tin nhắn đi bị tạm dừng."
         }
       ]
     },
@@ -88,7 +88,7 @@
     },
     {
       "q": "Máy nào dùng được eSIM?",
-      "a": "iPhone XR, XS trở lên, Samsung Galaxy S và Z đời gần đây, Google Pixel và nhiều flagship khác. Kiểm tra trong Cài đặt › Di động xem có mục thêm eSIM không. Bản nội địa Trung Quốc đời cũ không có phần cứng eSIM (đời gần đây thì có), và máy lock thường không kích hoạt được."
+      "a": "iPhone XR, XS trở lên, Samsung Galaxy S và Z đời gần đây, Google Pixel và nhiều flagship khác. Kiểm tra trong Cài đặt › Di động xem có mục thêm eSIM không. Phần lớn bản nội địa Trung Quốc không có phần cứng eSIM (chỉ vài đời gần đây có), và máy lock thường không kích hoạt được."
     },
     {
       "q": "Dùng eSIM sóng có yếu hơn SIM thường không?",
@@ -111,10 +111,6 @@
     {
       "name": "Bộ Khoa học và Công nghệ (qua luatvietnam.vn): Thông tư 08/2026/TT-BKHCN hướng dẫn xác thực thông tin thuê bao di động (31/03/2026)",
       "url": "https://luatvietnam.vn/dan-su/thong-tu-08-2026-tt-bkhcn-huong-dan-xac-thuc-thong-tin-thue-bao-di-dong-mat-dat-430575-d1.html"
-    },
-    {
-      "name": "VietNamNet (vietnamnet.vn): Vietnam to require facial biometrics when switching mobile devices (23/01/2026)",
-      "url": "https://vietnamnet.vn/en/vietnam-to-require-facial-biometrics-when-switching-mobile-devices-2484267.html"
     },
     {
       "name": "Apple Support (support.apple.com): Using eSIM with your iPhone in China mainland",

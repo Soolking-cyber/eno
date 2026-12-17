@@ -16,7 +16,7 @@
         },
         {
           "type": "p",
-          "text": "On the handset side, iPhone XR, XS and later support eSIM, as do recent Samsung Galaxy S and Z models, Google Pixel and a growing set of Chinese flagships. ⚠️ Two exceptions catch people out: older mainland-China market models ship without eSIM hardware (recent ones, such as the iPhone 17e, Air, 18 Pro, 18 Pro Max and Duo, support eSIM), and a carrier-locked máy lock unit usually cannot activate a Vietnamese profile at all."
+          "text": "On the handset side, iPhone XR, XS and later support eSIM, as do recent Samsung Galaxy S and Z models, Google Pixel and a growing set of Chinese flagships. ⚠️ Two exceptions catch people out: most mainland-China market models ship without eSIM hardware (Apple lists only a few recent exceptions: the iPhone 17e, Air, 18 Pro, 18 Pro Max and Duo), and a carrier-locked máy lock unit usually cannot activate a Vietnamese profile at all."
         }
       ]
     },
@@ -33,7 +33,7 @@
           "items": [
             "Bring the original document itself, not a photocopy or a photo of it.",
             "Bring the phone — the QR profile is installed there and then, and a failed install is much easier to fix at the counter.",
-            "Expect biometric or photo capture as part of registration; this is now routine. Under Circular 08/2026/TT-BKHCN (in force since 15 April 2026), a foreign passport holder’s SIM or eSIM is verified with facial biometrics, and moving the number to a new phone triggers face re-verification, with outgoing calls and SMS paused until it is done.",
+            "Expect biometric or photo capture as part of registration; this is now routine. Under Circular 08/2026/TT-BKHCN (in force since 15 April 2026), a foreign passport holder’s SIM or eSIM is verified with facial biometrics, and since 15 June 2026 moving the number to a new phone triggers face re-verification, with outgoing calls and SMS paused until it is done.",
             "Keep the QR code and any activation paperwork. Some profiles can only be installed once."
           ]
         },
@@ -84,7 +84,7 @@
     },
     {
       "q": "Does an imported iPhone work with Vietnamese eSIM?",
-      "a": "An unlocked international unit does. Two exceptions: older mainland-China market models have no eSIM hardware, and a carrier-locked unit generally cannot activate a Vietnamese profile. Check the model number before buying."
+      "a": "An unlocked international unit does. Two exceptions: most mainland-China market models have no eSIM hardware, and a carrier-locked unit generally cannot activate a Vietnamese profile. Check the model number before buying."
     },
     {
       "q": "Do I need a Vietnamese phone number?",

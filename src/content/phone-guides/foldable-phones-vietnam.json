@@ -60,7 +60,7 @@
           "type": "ul",
           "items": [
             "**Wait** if replacing the phone would hurt. First-generation hardware in a category defined by mechanical wear is the textbook case for letting somebody else find the problems.",
-            "**Samsung is the lower-risk fold** today purely on iteration count — eight generations of hinge and screen revisions, a domestic manufacturing presence, and official service centres that handle folds routinely. It also discounts hard a few months after each launch, which a launch-week Apple product does not.",
+            "**Samsung is the lower-risk fold** today purely on iteration count — eight generations of hinge and screen revisions, a domestic manufacturing presence, and official service centres that handle folds routinely. It also discounts hard a few months after each launch, which a newly launched Apple product does not.",
             "**A flip is the cheaper way in.** If the appeal is the form factor rather than the tablet screen, the flip style costs far less and carries the same novelty.",
             "**Buy the Duo** if you want it, can absorb a repair, and value the iOS ecosystem enough that a Samsung fold is not a substitute. That is a legitimate position — just make it knowingly."
           ]
@@ -75,7 +75,7 @@
     },
     {
       "q": "Are folding phones durable enough for daily use in Vietnam?",
-      "a": "Recent generations are better sealed against water than early ones, but dust can still reach the hinge, the inner screen and hinge remain the parts that fail, and dust, sand and rain are all plentiful here. The Duo has only been on sale a few weeks, so there is little real-world durability data yet — which is itself the argument for waiting."
+      "a": "Recent generations are better sealed against water than early ones but still not against dust, so the inner screen and the hinge remain the parts that fail — and dust, sand and rain are all plentiful here. Duo deliveries only began on 23 October 2026, so there is little real-world durability data yet — which is itself the argument for waiting."
     },
     {
       "q": "How much does it cost to repair a folding screen?",
@@ -114,6 +114,10 @@
     {
       "name": "iFixit (ifixit.com): Galaxy Z Fold8 teardown: Samsung's best foldable still has a hinge problem (13 Aug 2026)",
       "url": "https://www.ifixit.com/News/118647/galaxy-z-fold8-teardown-samsungs-best-foldable-still-has-a-hinge-problem"
+    },
+    {
+      "name": "VietNamNet (vietnamnet.vn): iPhone Duo sells out in 30 minutes, deliveries pushed to January 2027 (17/10/2026)",
+      "url": "https://vietnamnet.vn/en/iphone-duo-sells-out-in-30-minutes-deliveries-pushed-to-january-2027-2565728.html"
     }
   ]
 }

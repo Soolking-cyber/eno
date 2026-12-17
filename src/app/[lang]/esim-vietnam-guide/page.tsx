@@ -18,9 +18,9 @@ import { PhoneGuideFolderPage, PhoneGuidePage, phoneGuideFolder, phoneGuideFolde
  * The href comes from seoBrowseHref — there is no /c/<cat>/<subcat> route, so a subcategory browse
  * is the explorer's query string, built in one place.
  *
- * ⚠️ NO "PASSPORT" IN THE PROSE — the brief's shared-page vocabulary rule (a page.tsx compiles on
- * eno.vn too). The requirement is written as "your own original identity document, the one you
- * entered Vietnam on", which is the same instruction to the reader.
+ * The registration requirement is written as "your own original identity document, the one you entered Vietnam on". Since
+ * 2026-12-17 one sentence names the passport, quoting Circular 08/2026/TT-BKHCN's "foreign passport holder" (as the live VAT-refund
+ * guide does). That is the only passport mention: no visa, residence or immigration wording on this page.
  *
  * THE WORDS ARE DATA SINCE 2026-12-17: src/content/phone-guides/esim-vietnam-guide.json, rendered by
  * src/components/marketplace/phone-guide.tsx (step 1 of the phone-guides plan). The notes above are about those words; this file

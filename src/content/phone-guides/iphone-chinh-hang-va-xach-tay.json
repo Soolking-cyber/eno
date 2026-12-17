@@ -76,10 +76,6 @@
         },
         {
           "type": "p",
-          "text": "Máy VN/A đi kèm hóa đơn VAT, còn máy xách tay thường không xuất được. Khi hoàn thuế VAT ở sân bay, hóa đơn đỏ thôi chưa đủ: cần biểu mẫu hóa đơn kiêm tờ khai hoàn thuế của cửa hàng (Thông tư 84/2026/TT-BTC), trình hải quan trước khi xuất cảnh."
-        },
-        {
-          "type": "p",
           "text": "Ngược lại, máy lock mất giá mạnh nhất và lâu bán nhất. Nếu có ý định đổi máy sau một hai năm, đây là yếu tố nên tính từ đầu chứ không phải lúc rao bán."
         },
         {
@@ -100,7 +96,7 @@
     },
     {
       "q": "Máy xách tay có dùng được eSIM ở Việt Nam không?",
-      "a": "Được, nếu là máy quốc tế không khóa mạng. Viettel, VinaPhone, MobiFone và Vietnamobile đều cấp eSIM. Hai ngoại lệ: máy lock thường không kích hoạt được profile trong nước, và bản nội địa Trung Quốc đời cũ không có phần cứng eSIM (đời gần đây thì có) — nên kiểm tra trong Cài đặt › Di động trước khi mua."
+      "a": "Được, nếu là máy quốc tế không khóa mạng. Viettel, VinaPhone, MobiFone và Vietnamobile đều cấp eSIM. Hai ngoại lệ: máy lock thường không kích hoạt được profile trong nước, và phần lớn bản nội địa Trung Quốc không có phần cứng eSIM (chỉ vài đời gần đây có) — nên kiểm tra trong Cài đặt › Di động trước khi mua."
     },
     {
       "q": "Máy xách tay rẻ hơn bao nhiêu?",
@@ -131,10 +127,6 @@
     {
       "name": "Apple Support (support.apple.com): Using eSIM with your iPhone in China mainland",
       "url": "https://support.apple.com/123879"
-    },
-    {
-      "name": "Báo Lào Cai (baolaocai.vn): Quy định mới về hoàn thuế GTGT hàng hóa người nước ngoài mang theo khi xuất cảnh (09/07/2026, Thông tư 84/2026/TT-BTC)",
-      "url": "https://baolaocai.vn/quy-dinh-moi-ve-hoan-thue-gtgt-hang-hoa-nguoi-nuoc-ngoai-mang-theo-khi-xuat-canh-post903534.html"
     }
   ]
 }

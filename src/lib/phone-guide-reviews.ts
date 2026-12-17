@@ -4,8 +4,9 @@
  * src/lib/teach-guides/digest.ts, the teach and guides libraries' digest). src/lib/phone-guides/content.ts fails the build
  * when a JSON no longer matches its line, so an edit to a guide's words always arrives with its new line in the same change.
  *
- * ⛔ NO PERSON HAS REVIEWED THESE TEXTS AS JSON. Every digest below is of the JSON as it was extracted, unchanged in its words,
- * from the pages' hand-written JSX on 2026-12-15 (step 1 of the phone-guides plan; the last twenty pages, ten pairs, on 2026-12-17). So there is NO `reviewed` date here, and
+ * ⛔ NO PERSON HAS REVIEWED THESE TEXTS AS JSON. Every digest below is of the JSON as it was extracted from the pages' hand-written JSX
+ * on 2026-12-15 (step 1 of the phone-guides plan; the last twenty pages, ten pairs, on 2026-12-17), plus the edits made in code since:
+ * Sources lists and fact corrections (the first sixteen on 2026-12-15, the last twenty on 2026-12-17). So there is NO `reviewed` date here, and
  * nothing on a page or in its JSON-LD may say "approved by" or "reviewed" for these guides: SeoArticle's `approved` is set only
  * from an approval on record, and this ledger records none. When a person approves a text, the line gains the date of that
  * approval and the digest of the text approved — not before.
@@ -38,22 +39,22 @@ export const PHONE_GUIDE_REVIEWS: readonly PhoneGuideReview[] = [
   { slug: 'dien-thoai-5g-gia-re', lang: 'vi', pair: 'budget-5g-phones-vietnam', reviewedDigest: '66721f7a66a10d5b' },
   { slug: 'best-value-phones-vietnam', lang: 'en', pair: 'dien-thoai-tam-trung-dang-mua', reviewedDigest: '445841952e25dd13' },
   { slug: 'dien-thoai-tam-trung-dang-mua', lang: 'vi', pair: 'best-value-phones-vietnam', reviewedDigest: '57bffe16b6266cdd' },
-  { slug: 'chinh-hang-vs-xach-tay-vietnam', lang: 'en', pair: 'iphone-chinh-hang-va-xach-tay', reviewedDigest: '3222237ca41cd6c2' },
-  { slug: 'iphone-chinh-hang-va-xach-tay', lang: 'vi', pair: 'chinh-hang-vs-xach-tay-vietnam', reviewedDigest: '2e951c365103c5fb' },
-  { slug: 'iphone-18-vs-iphone-17-vietnam', lang: 'en', pair: 'co-nen-len-doi-iphone-18', reviewedDigest: 'c356fb2565f6db20' },
-  { slug: 'co-nen-len-doi-iphone-18', lang: 'vi', pair: 'iphone-18-vs-iphone-17-vietnam', reviewedDigest: 'aa711ee51c14a022' },
+  { slug: 'chinh-hang-vs-xach-tay-vietnam', lang: 'en', pair: 'iphone-chinh-hang-va-xach-tay', reviewedDigest: '1ee1cf6625c5858e' },
+  { slug: 'iphone-chinh-hang-va-xach-tay', lang: 'vi', pair: 'chinh-hang-vs-xach-tay-vietnam', reviewedDigest: '6b3e2b2928480c21' },
+  { slug: 'iphone-18-vs-iphone-17-vietnam', lang: 'en', pair: 'co-nen-len-doi-iphone-18', reviewedDigest: '019d2eb499291467' },
+  { slug: 'co-nen-len-doi-iphone-18', lang: 'vi', pair: 'iphone-18-vs-iphone-17-vietnam', reviewedDigest: '5268c66228620488' },
   { slug: 'iphone-vs-samsung-vietnam', lang: 'en', pair: 'nen-mua-iphone-hay-samsung', reviewedDigest: 'b6e30b7088f1c18e' },
   { slug: 'nen-mua-iphone-hay-samsung', lang: 'vi', pair: 'iphone-vs-samsung-vietnam', reviewedDigest: '2f364d25ded1a4af' },
-  { slug: 'foldable-phones-vietnam', lang: 'en', pair: 'dien-thoai-gap-nen-mua-loai-nao', reviewedDigest: 'dc8d44c526ff599c' },
-  { slug: 'dien-thoai-gap-nen-mua-loai-nao', lang: 'vi', pair: 'foldable-phones-vietnam', reviewedDigest: '1cdeaadbe778f4e0' },
-  { slug: 'esim-vietnam-guide', lang: 'en', pair: 'esim-viettel-vinaphone-mobifone', reviewedDigest: 'd85d563482ee8882' },
-  { slug: 'esim-viettel-vinaphone-mobifone', lang: 'vi', pair: 'esim-vietnam-guide', reviewedDigest: '15c179231313b250' },
+  { slug: 'foldable-phones-vietnam', lang: 'en', pair: 'dien-thoai-gap-nen-mua-loai-nao', reviewedDigest: '02e8e347e4b8730c' },
+  { slug: 'dien-thoai-gap-nen-mua-loai-nao', lang: 'vi', pair: 'foldable-phones-vietnam', reviewedDigest: 'd06eb0412701df2e' },
+  { slug: 'esim-vietnam-guide', lang: 'en', pair: 'esim-viettel-vinaphone-mobifone', reviewedDigest: '09219bd4a58a2f52' },
+  { slug: 'esim-viettel-vinaphone-mobifone', lang: 'vi', pair: 'esim-vietnam-guide', reviewedDigest: 'a8c5ed4f96c7a540' },
   { slug: 'ipad-buying-guide-vietnam', lang: 'en', pair: 'mua-ipad-loai-nao-tot', reviewedDigest: '7e35ce9ec40253d9' },
   { slug: 'mua-ipad-loai-nao-tot', lang: 'vi', pair: 'ipad-buying-guide-vietnam', reviewedDigest: '9e66954d14309fd2' },
   { slug: 'phone-warranty-repair-vietnam', lang: 'en', pair: 'bao-hanh-sua-chua-dien-thoai', reviewedDigest: 'f1aee7be8d57d27b' },
   { slug: 'bao-hanh-sua-chua-dien-thoai', lang: 'vi', pair: 'phone-warranty-repair-vietnam', reviewedDigest: '69313024752e76cc' },
   { slug: 'selling-your-phone-vietnam', lang: 'en', pair: 'ban-dien-thoai-cu-duoc-gia', reviewedDigest: '26a91bc5132049a9' },
-  { slug: 'ban-dien-thoai-cu-duoc-gia', lang: 'vi', pair: 'selling-your-phone-vietnam', reviewedDigest: 'cbf286dd6051af65' },
+  { slug: 'ban-dien-thoai-cu-duoc-gia', lang: 'vi', pair: 'selling-your-phone-vietnam', reviewedDigest: '68abe81cd384a95f' },
   { slug: 'iphone-battery-replacement-vietnam', lang: 'en', pair: 'thay-pin-iphone-o-dau', reviewedDigest: 'd2853aefb22d2b8f' },
   { slug: 'thay-pin-iphone-o-dau', lang: 'vi', pair: 'iphone-battery-replacement-vietnam', reviewedDigest: 'ac9037f31766b890' },
   { slug: 'phone-accessories-vietnam', lang: 'en', pair: 'phu-kien-dien-thoai-nen-mua', reviewedDigest: 'f4f60b828c97fff4' },
