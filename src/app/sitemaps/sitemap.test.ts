@@ -1325,10 +1325,9 @@ describe('the pages child: rentals district pages that carry the rent block (D3)
 })
 
 /**
- * THE HCMC TEACHER COST & PAY INDEX (D1): the series page, dated as its Dataset's dateModified (the newest freeze or a later
- * erratum to any edition); every SUPERSEDED edition, dated by its own record or the newest freeze, whichever is later —
- * its canonical, its "newest" line and its editions list move at every later freeze (verifier round). Never the newest
- * edition's own URL, whose canonical is the series page while it is newest (owner decision 4). Marketplace only.
+ * THE HCMC TEACHER COST & PAY INDEX (D1): the series page only, dated as its Dataset's dateModified (the newest freeze or a
+ * later erratum to any edition). ⛔ NEVER AN EDITION'S OWN URL, superseded or newest (owner, 2026-12-17: "make sure we dont
+ * submit old date if [we] have new ones in the future"; Google filed /2026-10 under the series page). Marketplace only.
  */
 describe('the pages child: the HCMC Teacher Cost & Pay Index', () => {
   const lastmodOf = (xml: string, loc: string) => xml.match(new RegExp(`<loc>${loc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>(?:<lastmod>([^<]+)</lastmod>)?</url>`))?.[1]
@@ -1339,8 +1338,9 @@ describe('the pages child: the HCMC Teacher Cost & Pay Index', () => {
     { edition: '2026-10', frozenAt: '2026-10-21T05:11:39.330Z' },
   ]
 
-  it('submits the series page, dated as its Dataset’s dateModified — and not the newest edition’s own URL', async () => {
+  it('submits the series page, dated as its Dataset’s dateModified — and no edition’s own URL', async () => {
     const { EDITIONS, ERRATA } = await vi.importActual<typeof import('@/lib/teacher-cost-index-editions')>('@/lib/teacher-cost-index-editions')
+    expect(EDITIONS.length).toBeGreaterThan(1) // the real files hold a superseded edition (2026-10), so the test below bites
     const xml = await (await pagesGET()).text()
     expect(locs(xml)).toContain(SERIES)
     // The newest freeze or a later erratum to any edition, worked out here by hand.
@@ -1348,26 +1348,22 @@ describe('the pages child: the HCMC Teacher Cost & Pay Index', () => {
     expect(lastmodOf(xml, SERIES)).toBe(latest)
     const { teacherCostIndexDataset } = await vi.importActual<typeof import('@/lib/teacher-cost-index')>('@/lib/teacher-cost-index')
     expect(lastmodOf(xml, SERIES)).toBe(teacherCostIndexDataset(EDITIONS, { origin: HOST, name: 'eno.vn' }, ERRATA).dateModified)
-    expect(locs(xml).filter((u) => u.startsWith(`${SERIES}/`))).toEqual(EDITIONS.slice(1).map((e) => `${SERIES}/${e.edition}`))
+    expect(locs(xml).filter((u) => u.startsWith(`${SERIES}/`))).toEqual([])
   })
 
-  it('once superseded, an edition is submitted at its own address, dated by the newest freeze: its page moved then', async () => {
+  it('a newer edition supersedes the older ones: still only the series page, dated by the newest freeze', async () => {
     h.costEditions = THREE
     h.costErrata = []
     const xml = await (await pagesGET()).text()
+    expect(locs(xml).filter((u) => u.includes('hcmc-teacher-cost-pay-index'))).toEqual([SERIES])
     expect(lastmodOf(xml, SERIES)).toBe('2026-12-01T01:00:00.000Z')
-    expect(locs(xml).filter((u) => u.startsWith(`${SERIES}/`))).toEqual([`${SERIES}/2026-11`, `${SERIES}/2026-10`])
-    // 2026-11's canonical flipped to itself, and 2026-10's "newest" line and editions list gained December, on 1 December.
-    expect(lastmodOf(xml, `${SERIES}/2026-11`)).toBe('2026-12-01T01:00:00.000Z')
-    expect(lastmodOf(xml, `${SERIES}/2026-10`)).toBe('2026-12-01T01:00:00.000Z')
   })
 
-  it('an erratum to a superseded edition dates that edition’s page and the series (the Dataset says it) — no other edition', async () => {
+  it('an erratum to a superseded edition dates the series (the Dataset says it) — and submits no edition', async () => {
     h.costEditions = THREE
     h.costErrata = [{ edition: '2026-10', at: '2026-12-05T03:00:00.000Z', text: 'A corrected district name.' }]
     const xml = await (await pagesGET()).text()
-    expect(lastmodOf(xml, `${SERIES}/2026-10`)).toBe('2026-12-05T03:00:00.000Z')
-    expect(lastmodOf(xml, `${SERIES}/2026-11`)).toBe('2026-12-01T01:00:00.000Z')
+    expect(locs(xml).filter((u) => u.includes('hcmc-teacher-cost-pay-index'))).toEqual([SERIES])
     expect(lastmodOf(xml, SERIES)).toBe('2026-12-05T03:00:00.000Z')
   })
 

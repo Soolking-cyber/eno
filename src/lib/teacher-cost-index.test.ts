@@ -8,7 +8,7 @@ import { MIN_CELL_N, RENT_INDEX_RULES_VERSION } from '@/lib/rent-index'
 import {
   BEDROOMS_CSV, CITY_BANDS, DISTRICT_BANDS, FreezeRefused, MODEL_INPUTS, MODEL_VERSION, RENT_INDEX_CSV_URL,
   TEACHER_COST_INDEX_CSV_COLUMNS, TEACHER_COST_INDEX_PATH, cellFigures, computeEdition, csvRows, editionIdAt, editionLastmod,
-  editionMonth, editionNotes, editionPageLastmod, editionSchema, erratumSchema, parseRentIndexCsv, planEdition, saigonDay,
+  editionMonth, editionNotes, editionSchema, erratumSchema, parseRentIndexCsv, planEdition, saigonDay,
   seriesBreaks, seriesLastmod, sharePct, sharePctWhole, shareText, takeHome, teacherCostIndexBreadcrumb, teacherCostIndexCsv,
   teacherCostIndexDataset, type Edition, type Erratum,
 } from '@/lib/teacher-cost-index'
@@ -609,20 +609,14 @@ describe('the Dataset JSON-LD (one, for the series)', () => {
   })
 
   /**
-   * ⛔ THE SITEMAP'S DATES (pages.xml/build.ts; verifier round): the series page as its Dataset's dateModified, one value;
-   * a SUPERSEDED edition by its own record or the newest freeze, whichever is later — every later freeze moves its page
-   * (its canonical, its "newest" line, its editions list), though never its figures.
+   * ⛔ THE SITEMAP'S DATE (pages.xml/build.ts; verifier round): the series page as its Dataset's dateModified, one value.
+   * No edition page is submitted (owner, 2026-12-17), so no edition has a sitemap date.
    */
-  it('the sitemap’s dates: the series is dated as the Dataset; a superseded edition moves with every later freeze', () => {
+  it('the sitemap’s date: the series is dated as the Dataset — the newest freeze or a later erratum to any edition', () => {
     const oct = { edition: '2026-10', frozenAt: '2026-10-21T05:11:39.330Z' }
     const nov = { edition: '2026-11', frozenAt: '2026-11-01T01:00:00.000Z' }
     const dec = { edition: '2026-12', frozenAt: '2026-12-01T01:00:00.000Z' }
-    expect(editionPageLastmod(oct, nov, [])).toBe(nov.frozenAt)
-    expect(editionPageLastmod(oct, dec, [])).toBe(dec.frozenAt)
     const fix: Erratum = { edition: '2026-10', at: '2026-12-05T03:00:00.000Z', text: 'x' }
-    expect(editionPageLastmod(oct, dec, [fix])).toBe(fix.at)
-    // Another edition's erratum is not on this page.
-    expect(editionPageLastmod(nov, dec, [fix])).toBe(dec.frozenAt)
     // The series: the newest freeze, or a later erratum to ANY edition.
     expect(seriesLastmod([dec, nov, oct], [])).toBe(dec.frozenAt)
     expect(seriesLastmod([dec, nov, oct], [fix])).toBe(fix.at)

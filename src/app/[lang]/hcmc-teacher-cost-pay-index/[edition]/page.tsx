@@ -13,10 +13,11 @@ import { TeacherCostIndexMain } from '../sections'
  * from the day it is published (d1-spec §6).
  *
  * ⛔ THE CANONICAL FOLLOWS WHETHER THE EDITION IS CURRENT (owner decision 4, 2026-10-21): the newest edition IS the
- * series page while it is newest, so its canonical is the series URL and only the series is in the sitemap; once a newer
- * edition is frozen it is superseded — self-canonical, indexable, in the sitemap (pages.xml/build.ts), with a line
- * pointing at the newest. ⚠️ The fallback if Google is slow to index superseded editions under this scheme is in
- * d1-spec §6: measure two editions after launch before changing it.
+ * series page while it is newest, so its canonical is the series URL; once a newer edition is frozen it is superseded —
+ * self-canonical, indexable, with a line pointing at the newest. ⛔ NO EDITION IS IN THE SITEMAP, superseded or not (owner,
+ * 2026-12-17, pages.xml/build.ts): the d1-spec §6 measurement came in — Google filed /2026-10 under the series page
+ * ("Duplicate, Google chose different canonical than user", crawled 2026-12-14) — and the owner chose to submit only the
+ * series page rather than move the district tables off it (the §6 fallback).
  * ⛔ NEVER `dynamicParams = false` HERE (measured 2026-10-21 on the production preview): behind proxy.ts's rewrite into
  * `[lang]`, the standalone server answered even the PRERENDERED /hcmc-teacher-cost-pay-index/2026-10 with a 404
  * ("NoFallbackError"), while the same flag works on /og/… which no rewrite reaches. So, as teach-in-vietnam/[slug]

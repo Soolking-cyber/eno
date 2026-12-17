@@ -26,7 +26,7 @@ import { linkedModelPages, modelHubPath, modelPagePath, submittableModelPages } 
 import { loadRentIndex } from '@/app/[lang]/hcmc-rent-index/load-rent-index'
 import { loadCoffeePrices } from '@/app/[lang]/robusta-coffee-price-vietnam/load-coffee-prices'
 import type { RentIndex } from '@/lib/rent-index'
-import { TEACHER_COST_INDEX_PATH, editionPageLastmod, editionPath, seriesLastmod } from '@/lib/teacher-cost-index'
+import { TEACHER_COST_INDEX_PATH, seriesLastmod } from '@/lib/teacher-cost-index'
 import { EDITIONS as TEACHER_COST_INDEX_EDITIONS, ERRATA as TEACHER_COST_INDEX_ERRATA } from '@/lib/teacher-cost-index-editions'
 import { publishableCells } from '@/lib/district-rent-cells'
 import { canonicalDistrictSlug, districtLinkSlug, isCuratedDistrict } from '@/lib/district-canonical'
@@ -575,18 +575,15 @@ export async function buildPagesSitemap(opts: { rentIndex: RentIndexMode }): Pro
   /**
    * THE HCMC TEACHER COST & PAY INDEX (D1, src/lib/teacher-cost-index.ts) — our own analysis, like the Rent Index above,
    * and MARKETPLACE ONLY like it (the routes 404 on the services build). From the frozen editions, never the snapshot, so
-   * no read can fail here. The series page, dated as its Dataset's `dateModified` is (`seriesLastmod`: the newest freeze
-   * or a later erratum to any edition); then every SUPERSEDED edition, which is self-canonical and indexable (owner
-   * decision 4) — the newest edition is not submitted, because its canonical is the series page while it is newest
-   * ([edition]/page.tsx). ⚠️ A SUPERSEDED EDITION IS NOT DATED BY ITS FREEZE ALONE (`editionPageLastmod`): its figures
-   * never move, but its canonical, its "newest" line and its editions list change at every later freeze (verifier round).
+   * no read can fail here. ONLY THE SERIES PAGE, dated as its Dataset's `dateModified` is (`seriesLastmod`: the newest freeze
+   * or a later erratum to any edition). ⛔ NO EDITION PAGE IS EVER SUBMITTED (owner, 2026-12-17: "make sure we dont submit
+   * old date if [we] have new ones in the future"): the newest edition's canonical is the series page, and a superseded one,
+   * though still self-canonical, indexable and citable at its own address, was filed by Google under the series page
+   * ("Duplicate, Google chose different canonical than user", /2026-10 crawled 2026-12-14), which made Search Console
+   * mail about a sitemap page left out. The editions stay linked from the series page's editions list.
    */
-  if (!IS_SERVICES) {
-    const [newest, ...superseded] = TEACHER_COST_INDEX_EDITIONS
-    if (newest) {
-      urls.push(`  <url><loc>${hostUrl}${TEACHER_COST_INDEX_PATH}</loc>${lm(seriesLastmod(TEACHER_COST_INDEX_EDITIONS, TEACHER_COST_INDEX_ERRATA))}</url>\n`)
-      for (const e of superseded) urls.push(`  <url><loc>${hostUrl}${editionPath(e.edition)}</loc>${lm(editionPageLastmod(e, newest, TEACHER_COST_INDEX_ERRATA))}</url>\n`)
-    }
+  if (!IS_SERVICES && TEACHER_COST_INDEX_EDITIONS.length > 0) {
+    urls.push(`  <url><loc>${hostUrl}${TEACHER_COST_INDEX_PATH}</loc>${lm(seriesLastmod(TEACHER_COST_INDEX_EDITIONS, TEACHER_COST_INDEX_ERRATA))}</url>\n`)
   }
 
   /**

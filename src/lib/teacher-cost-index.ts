@@ -219,8 +219,8 @@ export type Edition = z.infer<typeof editionSchema>
 export const erratumSchema = z.strictObject({
   edition: z.string().regex(EDITION_ID),
   /**
-   * When it was added, a UTC time like `frozenAt` — not a day: the sitemap dates the edition's page by the later of the
-   * two, and a bare day sorts before a freeze made the same day, so a same-day erratum never moved it (opus, gate review).
+   * When it was added, a UTC time like `frozenAt` — not a day: the series' `dateModified` (and its sitemap <lastmod>) is the
+   * later of the two, and a bare day sorts before a freeze made the same day, so a same-day erratum never moved it (opus, gate review).
    */
   at: z.iso.datetime(),
   text: z.string().min(1),
@@ -505,17 +505,6 @@ export const editionLastmod = (e: Dated, errata: readonly Erratum[]): string =>
  */
 export const seriesLastmod = (editions: readonly Dated[], errata: readonly Erratum[]): string =>
   editions.map((e) => editionLastmod(e, errata)).reduce(later)
-
-/**
- * When an edition's PAGE last changed — the sitemap's <lastmod> for a superseded one: its own record, or the newest
- * edition's freeze, whichever is later. ⚠️ ITS FIGURES NEVER MOVE, BUT ITS PAGE DOES AT EVERY LATER FREEZE: its canonical
- * flips from the series to itself when it is first superseded, and its "The newest is …" line and its editions list gain
- * links at each freeze after ([edition]/page.tsx, sections.tsx) — links and indexing, which Google counts as significant
- * for <lastmod>, and the canonical flip is the very recrawl d1-spec §6 measures. Dated by its freeze alone, a superseded
- * edition told Google of neither (verifier round).
- */
-export const editionPageLastmod = (e: Dated, newest: Dated, errata: readonly Erratum[]): string =>
-  later(editionLastmod(e, errata), newest.frozenAt)
 
 /**
  * What a reader of an edition must be told beside it: its series break, its note, its rents' sources, then its errata by
