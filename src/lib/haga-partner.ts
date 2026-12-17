@@ -15,6 +15,9 @@
  *     every repair in it.
  *
  * ⛔ PRICES AS HAGA PUBLISHES THEM, IN ĐỒNG, dated by the read; a row whose two pages disagree on the price is held.
+ * ⚠️ KEPT CURRENT NIGHTLY SINCE 2026-12-17 (owner: "make it a daily fetch for products prices sold new etc"): src/lib/haga-sync.ts
+ * (/api/cron/haga-sync) creates new devices and repair groups through mapHagaUsed / mapHagaServiceGroup, dated by its own read
+ * (`read`, hagaReadOn), and moves prices through the same price lines (hagaUsedPriceBlock, hagaServiceReadLine).
  * ⚠️ eno's own lines on a repair listing (free check before any work, pickup and delivery, English-speaking staff) restate the
  * "Why choose HAGA" box on every HAGA product page (read 2026-11-25: "Free diagnostic", "Free pickup and delivery",
  * "English-speaking support"); the warranty and the time per repair are each page's own.
@@ -39,6 +42,17 @@ export const HAGA = {
   /** The day the research was read, printed with every price. */
   read: { en: '25 November 2026', vi: '25/11/2026' },
 } as const
+
+/** The day prices were read, as each language prints it ("25 November 2026" / "25/11/2026"). */
+export type HagaRead = { en: string; vi: string }
+/** That day for a moment, in Ho Chi Minh City's calendar. */
+export function hagaReadOn(at: Date): HagaRead {
+  const tz = 'Asia/Ho_Chi_Minh'
+  return {
+    en: new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: tz }).format(at),
+    vi: new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: tz }).format(at),
+  }
+}
 
 /** externalId prefix — and the edit path's one-photo marker (publish-guard.ts ONE_PHOTO_IMPORT_PREFIXES). */
 export const HAGA_EXTERNAL_PREFIX = 'hagasmartech:'
@@ -90,6 +104,10 @@ const NO_IMAGE = /NoImage/i
 const CONTACT_LINE = /(?<!\d)(?:\+?84|0)\d{1,3}[\s.]?\d{3,4}[\s.]?\d{3,4}(?!\d)|zalo|https?:|www\.|\.com\b|\.vn\b|\S+@\S+\.\w+|hotline|whatsapp|facebook|fanpage|messenger/i
 /** HAGA's closing marketing block ("Why Choose HAGA?" / "Tại sao chọn HAGA") repeats on every page: the text stops there. */
 const MARKETING_HEAD = /^(why (choose|customers).*haga|tại sao (lại )?chọn haga|vì sao chọn haga)/i
+/** HAGA's pointers to its own pages (links on its site, dead ends here): "Xin vui lòng xem thêm CHÍNH SÁCH BẢO HÀNH" /
+ *  "For more information, please read WARRANTY RULES", and "Xem thêm: sản phẩm cũ khác · …" / "See also: other pre-owned
+ *  products · …" (the pages since December 2026; none of the 2026-11-25 import's texts carries either). */
+const POLICY_POINTER = /^(?:-\s*)?(?:xin vui lòng xem thêm chính sách|for more information,? please read warranty|xem thêm:|see also:)/i
 
 export const dong = (n: number, lang: 'en' | 'vi') => formatMoneyFull(n, '₫', lang)
 
@@ -101,7 +119,7 @@ export function hagaText(intro: string | null, description: string | null): stri
     const l = raw.trim()
     if (!l) continue
     if (MARKETING_HEAD.test(l.replace(/^#+\s*/, ''))) break
-    if (CONTACT_LINE.test(l)) continue
+    if (CONTACT_LINE.test(l) || POLICY_POINTER.test(l)) continue
     if (!lines.includes(l)) lines.push(l)
   }
   return lines
@@ -134,8 +152,15 @@ const usedSubcategory = (r: HagaRecord): 'phones-tablets' | 'laptops-pcs' => {
   return /iphone|ipad|galaxy|samsung/.test(where) && !/macbook|laptop/.test(where) ? 'phones-tablets' : 'laptops-pcs'
 }
 
-/** A used device → its listing, or why not. */
-export function mapHagaUsed(r: HagaRecord): { ok: true; plan: HagaPlan } | HagaRefusal {
+/** A used device's dated price block — the one part of its text the nightly sync moves (src/lib/haga-sync.ts). */
+export function hagaUsedPriceBlock(price: number, read: HagaRead, lang: 'en' | 'vi'): string {
+  return lang === 'en'
+    ? `# Price\n- ${dong(price, 'en')}, as HAGA publishes it (read ${read.en}).`
+    : `# Giá\n- ${dong(price, 'vi')}, theo giá HAGA công bố (cập nhật ${read.vi}).`
+}
+
+/** A used device → its listing, or why not. `read`: the day its price was read (the 2026-11-25 import's by default). */
+export function mapHagaUsed(r: HagaRecord, read: HagaRead = HAGA.read): { ok: true; plan: HagaPlan } | HagaRefusal {
   const { vi, en } = r
   if (!vi || !en || !vi.title || !en.title) return refuse('missingPage', 'the Vietnamese or English page did not parse')
   if (!vi.price || vi.price <= 0) return refuse('noPrice', 'no published price')
@@ -148,13 +173,13 @@ export function mapHagaUsed(r: HagaRecord): { ok: true; plan: HagaPlan } | HagaR
   const viLines = hagaText(vi.intro, vi.description)
   const description = fit((lines) => [
     joinBody(lines),
-    `# Price\n- ${dong(price, 'en')}, as HAGA publishes it (read ${HAGA.read.en}).`,
+    hagaUsedPriceBlock(price, read, 'en'),
     'The photo is the manufacturer\'s image of this model, not the unit itself: ask HAGA for photos of the device, its battery health and what comes with it.',
     `Sold by ${HAGA.name} in ${HAGA.location}, Ho Chi Minh City. Message HAGA here on eno to check it is in stock, see it in the shop or arrange delivery.`,
   ].join('\n\n'), enLines)
   const descriptionVi = fit((lines) => [
     joinBody(lines),
-    `# Giá\n- ${dong(price, 'vi')}, theo giá HAGA công bố (cập nhật ${HAGA.read.vi}).`,
+    hagaUsedPriceBlock(price, read, 'vi'),
     'Ảnh là ảnh mẫu của hãng cho dòng máy này, không phải ảnh chiếc máy thật: hãy nhắn HAGA để xem ảnh máy, tình trạng pin và phụ kiện đi kèm.',
     `Bán bởi ${HAGA.name} tại ${HAGA.location}, TP.HCM. Nhắn tin cho HAGA ngay trên eno để hỏi còn hàng, xem máy tại cửa hàng hoặc giao tận nơi.`,
   ].join('\n\n'), viLines)
@@ -210,9 +235,9 @@ export function serviceKind(titleEn: string): Kind {
   return 'parts'
 }
 
-type Group = { key: string; device: Device; kinds: Kind[]; title: { en: string; vi: string }; intro: { en: string; vi: string } }
+export type HagaServiceGroup = { key: string; device: Device; kinds: Kind[]; title: { en: string; vi: string }; intro: { en: string; vi: string } }
 /** Twelve listings (2026-11-25): eight for iPhone, two for Samsung, two for MacBook. */
-export const SERVICE_GROUPS: readonly Group[] = [
+export const SERVICE_GROUPS: readonly HagaServiceGroup[] = [
   { key: 'iphone-screen', device: 'iphone', kinds: ['screen'], title: { en: 'iPhone screen and glass repair – prices by model', vi: 'Thay màn hình, mặt kính iPhone – giá theo từng đời máy' },
     intro: { en: 'Screen, front glass and touch repairs for iPhone X to iPhone 15, in OEM or Apple parts, at HAGA in An Khánh (Thảo Điền).', vi: 'Thay màn hình, mặt kính và cảm ứng iPhone từ iPhone X đến iPhone 15, linh kiện OEM hoặc chính hãng Apple, tại HAGA An Khánh (Thảo Điền).' } },
   { key: 'iphone-housing', device: 'iphone', kinds: ['housing'], title: { en: 'iPhone back housing and back glass replacement – prices by model', vi: 'Thay vỏ, kính lưng iPhone – giá theo từng đời máy' },
@@ -246,6 +271,10 @@ export function itemTerms(intro: string | null, lang: 'en' | 'vi'): string | nul
   let time: string | null = null
   for (const raw of (intro ?? '').split('\n')) {
     const l = raw.trim()
+    // HAGA's intros since December 2026: "6-month warranty (OEM battery)" / "No warranty (…)" / "Không bảo hành (…)".
+    const n = lang === 'en' ? l.match(/^(\d+)[- ](month|week|day|year)s? warranty\b\s*(.*)$/i) : null
+    if (n && !warranty) { warranty = `${n[1]} ${n[2].toLowerCase()}${n[1] === '1' ? '' : 's'}${n[3] ? ` ${n[3]}` : ''}`; continue }
+    if ((lang === 'en' ? /^no warranty\b/i : /^không bảo hành\b/i).test(l) && !warranty) { warranty = lang === 'en' ? 'no' : 'không'; continue }
     const w = lang === 'en' ? l.match(/^warranty\s*:?\s*(.+)$/i) : l.match(/^bảo hành\s*:?\s*(.+)$/i)
     const t = lang === 'en' ? l.match(/^estimated? time\s*:\s*(.+)$/i) : l.match(/^thời gian[^:]*:\s*(.+)$/i)
     if (w && !warranty) warranty = w[1].trim().replace(/(\d)\s*(months?|tháng)/i, '$1 $2')
@@ -272,7 +301,7 @@ export function iphoneRank(title: string): number | null {
 export type ServiceItem = { record: HagaRecord; titleEn: string; titleVi: string; price: number; termsEn: string | null; termsVi: string | null }
 
 /** Every service grouped, with the records that could not be placed and why. */
-export function groupHagaServices(records: HagaRecord[]): { groups: { group: Group; items: ServiceItem[] }[]; refused: { slug: string; reason: string }[] } {
+export function groupHagaServices(records: HagaRecord[]): { groups: { group: HagaServiceGroup; items: ServiceItem[] }[]; refused: { slug: string; reason: string }[] } {
   const refused: { slug: string; reason: string }[] = []
   const byKey = new Map<string, ServiceItem[]>()
   for (const r of records) {
@@ -304,8 +333,15 @@ export function groupHagaServices(records: HagaRecord[]): { groups: { group: Gro
   return { groups, refused }
 }
 
-/** One grouped service listing. */
-export function mapHagaServiceGroup(group: Group, items: ServiceItem[]): { ok: true; plan: HagaPlan } | HagaRefusal {
+/** A repair group's dated sentence — what the nightly sync reads the group's last price day from (src/lib/haga-sync.ts). */
+export function hagaServiceReadLine(read: HagaRead, lang: 'en' | 'vi'): string {
+  return lang === 'en'
+    ? `Prices as HAGA publishes them (read ${read.en}). HAGA checks the device first, free, and confirms the price before any work.`
+    : `Giá theo bảng giá HAGA công bố (cập nhật ${read.vi}). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.`
+}
+
+/** One grouped service listing. `read`: the day its prices were read (the 2026-11-25 import's by default). */
+export function mapHagaServiceGroup(group: HagaServiceGroup, items: ServiceItem[], read: HagaRead = HAGA.read): { ok: true; plan: HagaPlan } | HagaRefusal {
   if (!items.length) return refuse('empty', group.key)
   // The card's figure: the lowest price in the table (the title says "prices by model").
   const price = Math.min(...items.map((i) => i.price))
@@ -320,13 +356,13 @@ export function mapHagaServiceGroup(group: Group, items: ServiceItem[]): { ok: t
   const whole = (compose: (lines: string[]) => string, lines: string[]) => { const t = compose(lines); return t.length > DESCRIPTION_MAX ? null : t }
   const description = whole((lines) => [
     group.intro.en,
-    `Prices as HAGA publishes them (read ${HAGA.read.en}). HAGA checks the device first, free, and confirms the price before any work.`,
+    hagaServiceReadLine(read, 'en'),
     `${HAGA.name}, ${HAGA.location}, Ho Chi Minh City: English-speaking staff, pickup and delivery in the city. Message HAGA here on eno with your model to book a repair.`,
     `# Prices by model\n${lines.join('\n')}`,
   ].join('\n\n'), items.map((i) => line(i, 'en')))
   const descriptionVi = whole((lines) => [
     group.intro.vi,
-    `Giá theo bảng giá HAGA công bố (cập nhật ${HAGA.read.vi}). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.`,
+    hagaServiceReadLine(read, 'vi'),
     `${HAGA.name}, ${HAGA.location}, TP.HCM: nhân viên nói tiếng Anh, nhận và giao máy tận nơi trong thành phố. Nhắn tin cho HAGA ngay trên eno, kèm đời máy, để đặt lịch sửa.`,
     `# Giá theo từng đời máy\n${lines.join('\n')}`,
   ].join('\n\n'), items.map((i) => line(i, 'vi')))

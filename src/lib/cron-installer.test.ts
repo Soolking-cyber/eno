@@ -146,6 +146,25 @@ describe('install-cron-timers.sh — the teacher job-match emails are never on a
     expect(SCRIPT).toContain('[ "$job" = listing-photos ] && TARGET="eno.vn 3001 900"')
   })
 
+  it('⛔ haga-sync (2026-12-17) is POLICY — it creates listings — nightly 02:40 ICT, on eno.vn, a 900 s curl, its answer kept', () => {
+    // The first nightly job that CREATES listings: a re-run of the installer must never switch it on (SAFE) or off (EMAIL).
+    expect(list('POLICY').words).toContain('haga-sync')
+    for (const name of ['SAFE', 'EMAIL', 'MANUAL']) expect(list(name).words, `${name} holds it`).not.toContain('haga-sync')
+    expect(SCRIPT).toMatch(/^\s*\[haga-sync\]="\*-\*-\* 19:40:00 UTC"$/m)
+    expect(SCRIPT).toContain(`[ "$job" = haga-sync ] && { TARGET="eno.vn 3001 900"; EXTRA='Environment=ENO_CRON_KEEP_DIR=/var/lib/eno/cron-journals'; }`)
+    // Its unit, written by the loop's own lines: the 900 s curl and the keep directory (its journal), and the next job none of it.
+    const loop = SCRIPT.indexOf('for job in "${!SCHED[@]}"; do')
+    const cat = SCRIPT.indexOf('  cat > "/etc/systemd/system/eno-cron-$job.service" <<UNIT', loop)
+    const setup = SCRIPT.slice(SCRIPT.indexOf('  EXTRA=""', loop), cat)
+    const unit = SCRIPT.slice(cat, SCRIPT.indexOf('\nUNIT\n', cat) + 6).replace('cat > "/etc/systemd/system/eno-cron-$job.service" <<UNIT', 'cat <<UNIT')
+    const r = bash(`HOST_HEADER=eno.vn; PORT=3001\nfor job in haga-sync visa-retention; do\n${setup}${unit}echo ---\ndone`)
+    expect(r.status).toBe(0)
+    const [mine, next] = r.out.split('---\n')
+    expect(mine).toContain('ExecStart=/opt/eno/bin/eno-cron.sh haga-sync eno.vn 3001 900')
+    expect(mine).toMatch(/^Environment=ENO_CRON_KEEP_DIR=\/var\/lib\/eno\/cron-journals$/m)
+    expect(next).not.toContain('ENO_CRON_KEEP_DIR')
+  })
+
   it('⛔ partner-stock is POLICY while the five-per-shop showcase stands — its restock of sold rows would break the cap', () => {
     expect(list('POLICY').words).toContain('partner-stock')
     for (const name of ['SAFE', 'EMAIL', 'MANUAL']) expect(list(name).words, `${name} holds it`).not.toContain('partner-stock')

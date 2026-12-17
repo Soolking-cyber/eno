@@ -10,6 +10,8 @@
  *   --research-dir <dir>  defaults to ~/eno-haga-partner-2026-11-25 (data.json, photos/<slug>.jpg, raw/logo/logo.png)
  *
  * ⛔ CREATE-ONLY, AND NOT A JOB: a listing whose row exists is SKIPPED, whatever it now says; nothing schedules this file.
+ *   Since 2026-12-17 the nightly /api/cron/haga-sync (src/lib/haga-sync.ts) keeps the storefront current — new devices, prices,
+ *   sold — through the same builder; this file stays the one-off it was.
  * ⛔ PHOTOS: HAGA's own images, decoded and held to the size floor. A used device has ONE, the manufacturer's (owner,
  * 2026-11-25: "List used with the stock photo"; the text says so) — so the floor here is one photo, and the edit path keeps
  * these rows at one (publish-guard.ts isOnePhotoImport). Every image was looked at on contact sheets before the first run.

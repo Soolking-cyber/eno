@@ -88,6 +88,12 @@ declare -A SCHED=(
   # POLICY: enabled by hand BEFORE the first import — scripts/import-new-apple.ts --apply refuses while it is off (a night with
   # no `new:` rows is a no-op), and only on a box serving the `held` exclusion (--serving <sha>).
   [new-apple]="*-*-* 22:31:00 UTC"
+  # HAGA Smartech's catalogue onto /hagasmartech (owner 2026-12-17: "make it a daily fetch for products prices sold new etc" —
+  # src/lib/haga-sync.ts): its two lists read whole, new devices CREATED (at most 25 a night, gated, journaled), prices moved,
+  # a device gone from the list and confirmed by its own page marked sold, the repair tables rebuilt. 19:40 UTC = 02:40 ICT,
+  # outside every other outbound night; ~10 minutes of polite reads inside eno-cron.sh's 900 s, and every answer kept (its
+  # journal). POLICY: enable by hand after `?dryRun=1` reads right — it is the first nightly job that creates listings.
+  [haga-sync]="*-*-* 19:40:00 UTC"
   # Availability + price refresh for the thirteen SCRAPED partner shops (owner, 2026-09-08: "a
   # daily cron to fetch availability for all partner stores and price updates for existing
   # products"). 19:00 UTC = 02:00 ICT — an hour before affiliate-prices, so the two multi-minute
@@ -297,7 +303,9 @@ in_list(){ local x=$1 j; shift; for j in "$@"; do [ "$j" = "$x" ] && return 0; d
 #   systemctl enable --now eno-cron-trustpilot-invite.timer
 # teacher-schools-ask (2026-11-20): POLICY — it messages and emails real teachers; enable after its dry run:
 #   systemctl enable --now eno-cron-teacher-schools-ask.timer
-POLICY=(dead-stock coffee-prices business-verification-retention school-awards teacher-message-emails affiliate-prices affiliate-crawl new-apple partner-stock teacher-job-dms job-dms-invite calls-sweep classroom-sweep listing-photos trustpilot-invite teacher-schools-ask)
+# haga-sync (2026-12-17): POLICY — it CREATES listings on HAGA's storefront and marks devices sold; enable after its dry run
+# (curl the route with ?dryRun=1 as eno-cron.sh does) reads right:   systemctl enable --now eno-cron-haga-sync.timer
+POLICY=(dead-stock coffee-prices business-verification-retention school-awards teacher-message-emails affiliate-prices affiliate-crawl new-apple partner-stock teacher-job-dms job-dms-invite calls-sweep classroom-sweep listing-photos trustpilot-invite teacher-schools-ask haga-sync)
 
 # ⚠️ ONE JOB ONLY: `ENO_CRON_ONLY=<job> bash install-cron-timers.sh` writes, reloads and enables just
 # that job's units (if it is in SAFE) and leaves every other unit as it is. A full re-run DISABLES the
@@ -402,6 +410,7 @@ for job in "${!SCHED[@]}"; do
   # (eno-cron.sh's 4th argument) — it reads ~17 shops politely — and its answer, the run's journal, kept for a rollback.
   # TimeoutStartSec spelled out (a oneshot unit has none by default) so nothing cuts the curl before its own 1800 s.
   [ "$job" = secondhand-showcase ] && { TARGET="eno.vn 3001 1800"; EXTRA=$'Environment=ENO_CRON_KEEP_DIR=/var/lib/eno/cron-journals\nTimeoutStartSec=2400'; }
+  [ "$job" = haga-sync ] && { TARGET="eno.vn 3001 900"; EXTRA='Environment=ENO_CRON_KEEP_DIR=/var/lib/eno/cron-journals'; }
   cat > "/etc/systemd/system/eno-cron-$job.service" <<UNIT
 [Unit]
 Description=eno cron: $job

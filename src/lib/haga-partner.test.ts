@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
-  HAGA_EXTERNAL_PREFIX, groupHagaServices, hagaSellerRefusal, hagaText, iphoneRank, itemTerms, mapHagaServiceGroup, mapHagaUsed,
-  serviceKind, type HagaPage, type HagaRecord,
+  HAGA, HAGA_EXTERNAL_PREFIX, groupHagaServices, hagaReadOn, hagaSellerRefusal, hagaServiceReadLine, hagaText, hagaUsedPriceBlock, iphoneRank,
+  itemTerms, mapHagaServiceGroup, mapHagaUsed, serviceKind, type HagaPage, type HagaRecord,
 } from './haga-partner'
 import { ONE_PHOTO_IMPORT_PREFIXES, isOnePhotoImport } from './publish-guard'
 
@@ -57,6 +57,33 @@ describe('HAGA used devices', () => {
     expect(hagaText('A\nB', 'B\nC\nhttps://x.com\nTại sao chọn HAGA\nD')).toEqual(['A', 'B', 'C'])
     expect(hagaText('A\n# Why Choose HAGA?\nB', 'C')).toEqual(['A'])
   })
+  it('drops HAGA\'s pointer to its own warranty page (a link on its site, a dead end here)', () => {
+    expect(hagaText('6-month warranty\nFor more information, please read WARRANTY RULES', 'Xin vui lòng xem thêm CHÍNH SÁCH BẢO HÀNH\nSpecs'))
+      .toEqual(['6-month warranty', 'Specs'])
+    // As a list item too, and the "see also" line under the FAQ (both measured on the December 2026 pages).
+    expect(hagaText(null, '- 512GB SSD\n- For more information, please read WARRANTY RULES\nSee also: other pre-owned products · new MacBook, iMac and Mac mini'))
+      .toEqual(['- 512GB SSD'])
+    expect(hagaText(null, '- Xin vui lòng xem thêm CHÍNH SÁCH BẢO HÀNH\nXem thêm: sản phẩm cũ khác · MacBook, iMac, Mac mini mới\n- Bảo hành, đổi trả rõ ràng: xem chính sách bảo hành'))
+      .toEqual(['- Bảo hành, đổi trả rõ ràng: xem chính sách bảo hành'])
+  })
+  it('prints the day its price was read: the import\'s by default, the night\'s own when the sync passes one', () => {
+    const m = mapHagaUsed(used())
+    if (!m.ok) throw new Error(m.reason)
+    expect(m.plan.row.description).toContain(hagaUsedPriceBlock(11_700_000, HAGA.read, 'en'))
+    expect(m.plan.row.description).toContain('(read 25 November 2026).')
+    const later = mapHagaUsed(used(), { en: '17 December 2026', vi: '17/12/2026' })
+    if (!later.ok) throw new Error(later.reason)
+    expect(later.plan.row.description).toContain('- 11,700,000 đ, as HAGA publishes it (read 17 December 2026).')
+    expect(later.plan.row.descriptionVi).toContain('- 11.700.000 đ, theo giá HAGA công bố (cập nhật 17/12/2026).')
+    // Only that line moves: the rest of the text is the same.
+    expect(later.plan.row.description.replace('17 December 2026', '25 November 2026')).toBe(m.plan.row.description)
+  })
+  it('hagaReadOn dates a moment in Ho Chi Minh City\'s calendar (UTC+7), each language as the import printed it', () => {
+    expect(hagaReadOn(new Date('2026-11-25T03:00:00Z'))).toEqual(HAGA.read)
+    // 19:40 UTC on the 16th is already the 17th in Saigon — the night the timer runs.
+    expect(hagaReadOn(new Date('2026-12-16T19:40:00Z'))).toEqual({ en: '17 December 2026', vi: '17/12/2026' })
+    expect(hagaReadOn(new Date('2027-01-05T00:00:00Z'))).toEqual({ en: '5 January 2027', vi: '05/01/2027' })
+  })
   it('drops a phone, not a spec or a price range', () => {
     expect(hagaText('☎ 0925 435 688 (Call)\nCall 092.5435.688\nor message HAGA on 0925 435 688.\nmini-LED up to 1600 nits, 1.000.000:1 contrast\nChi phí 800.000–1.500.000 ₫\nmail a@b.com\ni7 @ 2.8GHz', null))
       .toEqual(['mini-LED up to 1600 nits, 1.000.000:1 contrast', 'Chi phí 800.000–1.500.000 ₫', 'i7 @ 2.8GHz'])
@@ -84,6 +111,13 @@ describe('HAGA repair services, grouped', () => {
     expect(itemTerms('Bảo hành 3 tháng\nThời gian hoàn thành: 2-3 ngày', 'vi')).toBe('bảo hành 3 tháng, 2-3 ngày')
     expect(itemTerms('Warranty: none', 'en')).toBe('no warranty')
   })
+  it('reads HAGA\'s December 2026 terms too, the same in both languages', () => {
+    expect(itemTerms('OEM battery for iPhone 15 Pro Max.\n6-month warranty (OEM battery)\nFree diagnostic', 'en')).toBe('warranty 6 months (OEM battery)')
+    expect(itemTerms('Pin OEM cho iPhone 15 Pro Max.\nBảo hành 6 tháng (pin OEM)\nKiểm tra máy miễn phí', 'vi')).toBe('bảo hành 6 tháng (pin OEM)')
+    expect(itemTerms('1-month warranty (taptic engine)', 'en')).toBe('warranty 1 month (taptic engine)')
+    expect(itemTerms('No warranty (screen bezel, per HAGA policy)', 'en')).toBe('no warranty')
+    expect(itemTerms('Không bảo hành (viền màn hình, theo chính sách HAGA)', 'vi')).toBe('không bảo hành')
+  })
   it('groups by HAGA\'s breadcrumb, drops a same-name same-price duplicate, and prices the card at the lowest line', () => {
     const recs = [
       svc('a', 'iPhone 12 touch screen replacement', 'Thay cảm ứng iPhone 12', 1_400_000),
@@ -101,6 +135,9 @@ describe('HAGA repair services, grouped', () => {
     expect([m.plan.row.listingType, m.plan.row.categorySlug, m.plan.row.subcategorySlug, m.plan.row.condition]).toEqual(['service', 'services', 'repair', null])
     expect(m.plan.row.description).toMatch(/- iPhone X OEM front glass replacement: 750,000 đ \(warranty 3 months, 2-3 days\)\n- iPhone 12 touch screen replacement: 1,400,000 đ/)
     expect(m.plan.row.descriptionVi).toContain('- Thay mặt kính iPhone X: 750.000 đ (bảo hành 3 tháng, 2-3 ngày)')
+    expect(m.plan.row.description).toContain(hagaServiceReadLine(HAGA.read, 'en'))
+    const later = mapHagaServiceGroup(groups[0].group, groups[0].items, { en: '17 December 2026', vi: '17/12/2026' })
+    expect(later.ok && later.plan.row.descriptionVi).toContain('(cập nhật 17/12/2026)')
   })
 })
 
