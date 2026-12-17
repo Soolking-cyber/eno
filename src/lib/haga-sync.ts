@@ -5,7 +5,8 @@
  *   · NEW used devices are CREATED, as the import created them: the same row builder (mapHagaUsed), both languages from HAGA's
  *     own two pages, one manufacturer photo through the same size floor, the photo check's queue, the staff source link, every
  *     field the existing rows carry (brand and model as the catalogue spells them). ⛔ THE FIRST NIGHTLY JOB ON eno.vn THAT
- *     CREATES LISTINGS, so it is bounded and journaled: at most HAGA_SYNC.createCap a night (the rest wait for the next), only
+ *     CREATES LISTINGS, so it is bounded and journaled: at most HAGA_SYNC.createCap devices a night, and as many repair listings
+ *     (each its own budget; the rest wait for the next night; repair listings are made first), only
  *     on HAGA's own storefront (hagaSellerRefusal), only when the seller identity gate says the owner may publish, and every
  *     create is in the answer's `journal` (and the container log, one line each, before it is made).
  *   · PRICES follow HAGA's list. ⛔ ONLY HAGA'S DATED PRICE LINE MOVES (owner, 2026-12-17: "replace ONLY HAGA's dated price
@@ -24,12 +25,14 @@
  *     Its dated lines — the "Prices as HAGA publishes them (read …)" sentence and the table — move only when they are exactly
  *     what eno wrote: this job's record of them (kv HAGA_SYNC_KV.tables), else the import's (haga-import-baseline.ts), else
  *     the table HAGA's own repairs rebuild on the row's own day (a lost record heals itself while HAGA's prices hold).
- *     Anything else is held for staff (`hold`). The table needs each repair's own two pages (English title, warranty,
+ *     Anything else is held for staff (`hold`). ⛔ A GROUP MOVES AS ONE: one part held holds every part of it, and its listed
+ *     parts are rewritten only once every new part is listed, so a repair's price is never on two listings at two prices. The table needs each repair's own two pages (English title, warranty,
  *     device), too many for one night, so they are read into a cache (kv HAGA_SYNC_KV.services) as the budget allows, oldest
  *     first; a group is rebuilt only once EVERY listed repair has been read (`repairs.waiting`), never from half a catalogue.
  *     ⛔ A PAGE THAT KEEPS FAILING CANNOT FREEZE THE TABLES: after HAGA_SYNC.serviceFailNights failed nights it is set aside
  *     (its line left out, named in `repairs.setAside`) and read again in rotation; tables that wait with no progress are
- *     reported (`repairs.stalled`) and turn the night red (500) after HAGA_SYNC.stallRedNights nights.
+ *     reported (`repairs.stalled`) and turn the night red (500) after HAGA_SYNC.stallRedNights nights (a night that tried
+ *     no repair page, out of time, neither adds nor resets the count: `repairs.notTried`).
  *
  * ⛔ A NIGHT THAT CANNOT TRUST ITS READ WRITES NOTHING (502, the unit fails): a list walk that is not complete (haga-read.ts
  * walkHagaList), a walk that matched too few of the live devices (partner-fetch.ts mayReconcile), more devices missing at once
@@ -287,11 +290,11 @@ export function serviceFailed(cache: SvcCache, path: string, why: string, at: st
 }
 
 const sameDay = (a: string | undefined, b: string) => !!a && /^\d{4}-\d{2}-\d{2}T/.test(a) && a.slice(0, 10) === b.slice(0, 10)
-/** The tables' stall count: a night that still waits, with no fewer repairs left to read than the night before, adds one
- *  (a second run the same UTC day keeps the count). */
-export function stallOf(prev: SvcCache['stall'], waiting: number, at: string): { nights: number; waiting: number; at: string } {
+/** The tables' stall count: a night that still waits, with no fewer repairs left to read than the night before, adds one.
+ *  A second run the same UTC day, or a night that tried no repair page (out of time first), keeps the count as it was. */
+export function stallOf(prev: SvcCache['stall'], waiting: number, at: string, tried: number): { nights: number; waiting: number; at: string } {
   const stuck = waiting > 0 && !!prev && prev.waiting > 0 && waiting >= prev.waiting
-  if (stuck && sameDay(prev!.at, at)) return { nights: prev!.nights, waiting, at }
+  if (stuck && (sameDay(prev!.at, at) || tried === 0)) return { nights: prev!.nights, waiting, at }
   return { nights: stuck ? prev!.nights + 1 : 0, waiting, at }
 }
 
@@ -354,10 +357,21 @@ export function swapSection(row: Pick<Texts, 'description' | 'descriptionVi'>, c
 /** Lines in a group's English table. */
 export const tableLines = (description: string) => (description.split(TABLE_HEAD.en)[1] ?? '').split('\n').filter((l) => l.startsWith('- ')).length
 
-/** The title is eno's — the group's own, with or without a part's model range — so a split may rename it; any other is staff's. */
-const enoTitle = (row: HagaRow, g: HagaServiceGroup) => {
-  const ours = (t: string | null, base: string) => t !== null && (t === base || (t.startsWith(`${base} (`) && t.endsWith(')')))
-  return ours(row.title, g.title.en) && ours(row.titleVi, g.title.vi)
+/**
+ * The title is eno's, so a split may rename it: the group's own; or with a part's number, the same in both languages; or with
+ * a part's model range, the same in both, each end a model one of the row's own English table lines opens with. Any other
+ * title ("… (call before visiting)") is staff's.
+ */
+export function enoTitle(row: Pick<HagaRow, 'title' | 'titleVi' | 'description'>, g: HagaServiceGroup): boolean {
+  const inner = (t: string | null, base: string) => (t === base ? '' : t !== null && t.startsWith(`${base} (`) && t.endsWith(')') ? t.slice(base.length + 2, -1) : null)
+  const en = inner(row.title, g.title.en), vi = inner(row.titleVi, g.title.vi)
+  if (en === null || vi === null) return false
+  if (en === '' || vi === '') return en === vi
+  const part = /^part (\d+) of (\d+)$/.exec(en), phan = /^phần (\d+)\/(\d+)$/.exec(vi)
+  if (part || phan) return !!part && !!phan && part[1] === phan[1] && part[2] === phan[2]
+  if (en !== vi) return false
+  const lines = groupLines(row.description, 'en')?.table.split('\n').slice(1) ?? []
+  return en.split(' – ').every((m) => m.trim() !== '' && lines.some((l) => l.startsWith(`- ${m} `)))
 }
 
 export type GroupData = { description: string; descriptionVi: string; price: number; title?: string; titleVi?: string; searchText?: string }
@@ -390,6 +404,7 @@ export function planGroups(rows: HagaRow[], items: HagaListItem[], cache: SvcCac
     const split = mapHagaServiceParts(g, its, read, Math.max(1, ...mine.map((r) => groupPartOf(r.externalId)!.part)))
     if (!split.ok) { for (const r of mine.length ? mine : [null]) hold(r, `${split.reason}: ${split.detail}`); continue }
     parts[g.key] = split.parts.length
+    const from = actions.length
     const before = mine.filter((r) => r.status === 'active').reduce((n, r) => n + tableLines(r.description), 0)
     if (its.length < before * (1 - HAGA_SYNC.groupShrinkMax)) { for (const r of mine) hold(r, `its tables would fall from ${before} to ${its.length} lines`); continue }
     for (const p of split.parts) {
@@ -430,6 +445,15 @@ export function planGroups(rows: HagaRow[], items: HagaListItem[], cache: SvcCac
     }
     // A part with no line left (HAGA lists fewer repairs than the group has parts) is held as it is (never sold): staff decide.
     for (const r of mine) if (!split.parts.some((p) => r.externalId === `${HAGA_EXTERNAL_PREFIX}service-${p.key}`)) hold(r, `no line left for it: HAGA lists ${its.length} repair(s) for ${split.parts.length} listing(s)`)
+    // ⛔ The group moves as one: a part held for staff holds every write and create of it — else a repair could show on a held
+    // part at its old price and on a new or rewritten part at tonight's.
+    const heldPart = actions.slice(from).find((a) => a.act === 'hold')
+    if (heldPart) {
+      for (let i = from; i < actions.length; i++) {
+        const a = actions[i]
+        if (a.act === 'write' || a.act === 'create') actions[i] = { key: a.key, part: a.part, act: 'hold', row: a.act === 'write' ? a.row : null, why: `waits: part ${heldPart.part} of this group is held for staff` }
+      }
+    }
   }
   return { actions, refused, parts }
 }
@@ -583,10 +607,11 @@ export async function runHagaSync(deps: HagaSyncDeps, opts: { apply: boolean }):
     }
 
     // ── repair pages into the cache, then the groups ──
-    let svcRead = 0
+    let svcRead = 0, svcTried = 0
     const setAside: { path: string; why: string }[] = []
     for (const path of servicesToRead(svcPriced.map((i) => i.path), cache, t0, HAGA_SYNC.serviceReadCap)) {
       if (!inBudget()) break
+      svcTried++
       const vi = await page(hagaUrl(path)!)
       // ⛔ Only a DEFINITE answer is cached at once; a page (either language) that did not load is counted, tried again the
       // next night, and set aside after serviceFailNights nights running (serviceFailed) — it can never freeze the tables.
@@ -607,7 +632,8 @@ export async function runHagaSync(deps: HagaSyncDeps, opts: { apply: boolean }):
     for (const p of Object.keys(cache.fails ?? {})) if (!listedNow.has(p)) delete cache.fails![p]
     cache.listed = svcPriced.length
     const groups = planGroups(rows, svcItems, cache, read, tables)
-    cache.stall = stallOf(cache.stall, 'waiting' in groups ? groups.waiting : 0, nowIso)
+    const waitingNow = 'waiting' in groups ? groups.waiting : 0
+    cache.stall = stallOf(cache.stall, waitingNow, nowIso, svcTried)
     const stalled = cache.stall.nights
       ? `the repair tables have waited ${cache.stall.nights} night(s) with no progress (${cache.stall.waiting} repair pages unread)`
       : null
@@ -615,8 +641,10 @@ export async function runHagaSync(deps: HagaSyncDeps, opts: { apply: boolean }):
     const groupCreates = groupActions.filter((a): a is Extract<GroupAction, { act: 'create' }> => a.act === 'create')
     // A new group's photos: its own HAGA images, distinct, the cover first (as the import).
     const groupDrafts: Draft[] = []
+    const groupDeferred = new Set<string>()
     for (const a of groupCreates) {
-      if (drafts.length + groupDrafts.length >= HAGA_SYNC.createCap || !inBudget()) { deferred++; continue }
+      // Their own budget (the devices' cap does not crowd them out): a split's new parts are what its rewrite waits on.
+      if (groupDrafts.length >= HAGA_SYNC.createCap || !inBudget()) { deferred++; groupDeferred.add(a.plan.row.externalId); continue }
       const photos: Buffer[] = []
       for (const [i, img] of a.plan.images.entries()) {
         const url = hagaUrl(img)
@@ -664,7 +692,7 @@ export async function runHagaSync(deps: HagaSyncDeps, opts: { apply: boolean }):
     const settle = (e: HagaJournal, applied: boolean) => { e.applied = applied; deps.log(`journal ${e.op} ${e.id ?? e.externalId}: ${applied ? 'applied' : 'not applied — the row changed meanwhile'}`) }
     const touched: string[] = []
     const createdExt = new Set<string>()
-    const writesWaiting: { externalId: string; why: string }[] = []
+    const writesWaiting: { externalId: string; why: string; red: boolean }[] = []
     let writeErrors = 0
     const tally = { sold: 0, priced: 0, revived: 0, created: 0, groupsWritten: 0 }
     let restock: ReturnType<typeof restockReport> = {}
@@ -719,8 +747,9 @@ export async function runHagaSync(deps: HagaSyncDeps, opts: { apply: boolean }):
         const categories = await db.category.findMany({ where: { slug: { in: ['electronics', 'services'] } }, select: { id: true, slug: true } })
         const knownBrands = (await db.brand.findMany({ select: { slug: true } })).map((b) => b.slug)
         const created: string[] = []
-        for (const d of [...drafts, ...groupDrafts]) {
-          if (deps.now() - t0 > HAGA_SYNC.createDeadlineMs) { deferred++; continue }
+        // Repair listings first: a split's rewrite waits on its new parts.
+        for (const d of [...groupDrafts, ...drafts]) {
+          if (deps.now() - t0 > HAGA_SYNC.createDeadlineMs) { deferred++; groupDeferred.add(d.plan.row.externalId); continue }
           await attempt(`create ${d.plan.row.externalId}`, async () => {
             const { categorySlug, ...fields } = d.plan.row
             const categoryId = categories.find((c) => c.slug === categorySlug)?.id
@@ -766,11 +795,19 @@ export async function runHagaSync(deps: HagaSyncDeps, opts: { apply: boolean }):
       }
       // ⛔ A group's listed parts are rewritten only once every new part of it is listed: a split never shrinks part 1 to its
       // share of the lines while the rest are on no listing (the gate refused, a photo failed, the cap or the clock ran out).
-      const partsUnlisted = new Set(groupCreates.filter((a) => a.part > 1 && !createdExt.has(a.plan.row.externalId)).map((a) => a.key))
+      // Out of time or over the budget is not a fault (tried again the next night); a part that could not be listed (its cover
+      // photo, the identity gate) is, and turns the night red until it is.
+      const unlisted = groupCreates.filter((a) => a.part > 1 && !createdExt.has(a.plan.row.externalId))
+      const partsUnlisted = new Map<string, boolean>()
+      for (const a of unlisted) partsUnlisted.set(a.key, (partsUnlisted.get(a.key) ?? true) && groupDeferred.has(a.plan.row.externalId))
       for (const a of groupActions) {
         if (a.act === 'same' && a.record) tables[a.row.id] = a.record
         if (a.act !== 'write') continue
-        if (partsUnlisted.has(a.key)) { writesWaiting.push({ externalId: a.row.externalId, why: 'waits until its new part(s) are listed' }); continue }
+        if (partsUnlisted.has(a.key)) {
+          const later = partsUnlisted.get(a.key)!
+          writesWaiting.push({ externalId: a.row.externalId, why: later ? 'waits until its new part(s) are listed (deferred to the next night)' : 'waits until its new part(s) are listed: one could not be listed', red: !later })
+          continue
+        }
         await attempt(`group ${a.key} part ${a.part}`, async () => {
           const r = a.row
           const e = note({ op: 'group', id: r.id, externalId: r.externalId, before: { price: r.price, title: r.title, titleVi: r.titleVi, description: r.description, descriptionVi: r.descriptionVi }, after: { price: a.data.price, lines: a.lines, read, ...(a.data.title ? { title: a.data.title } : {}) } })
@@ -792,12 +829,13 @@ export async function runHagaSync(deps: HagaSyncDeps, opts: { apply: boolean }):
 
     const gateBlocked = !!gateCode && needsGate
     const stallRed = (cache.stall?.nights ?? 0) >= HAGA_SYNC.stallRedNights
-    const ok = writeErrors === 0 && !gateBlocked && !stallRed
+    const splitRed = writesWaiting.some((w) => w.red)
+    const ok = writeErrors === 0 && !gateBlocked && !stallRed && !splitRed
     const groupWrites = groupActions.filter((a) => a.act === 'write' || a.act === 'create').length
     const body = {
       ok, apply,
       ...(gateBlocked ? { gateRefused: gateCode } : {}),
-      ...(stallRed ? { red: stalled } : {}),
+      ...(stallRed ? { red: stalled } : splitRed ? { red: 'a split repair table waits: a new part of it could not be listed' } : {}),
       writeErrors,
       ...restock,
       totals: {
@@ -810,6 +848,7 @@ export async function runHagaSync(deps: HagaSyncDeps, opts: { apply: boolean }):
         read: svcRead, waiting: 'waiting' in groups ? groups.waiting : 0,
         failing: Object.entries(cache.fails ?? {}).map(([path, f]) => ({ path, nights: f.nights, why: f.why })),
         setAside,
+        ...(waitingNow && !svcTried ? { notTried: 'out of time before any repair page' } : {}),
         ...(stalled ? { stalled, stalledNights: cache.stall!.nights } : {}),
       },
       read: { usedListed: usedWalk.items.length, usedPages: usedWalk.pages, repairsListed: svcWalk.items.length, repairsUnreadable: svcWalk.items.length - svcItems.length, repairPages: svcWalk.pages, requests, elapsedMs: deps.now() - t0 },

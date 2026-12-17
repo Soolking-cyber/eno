@@ -472,15 +472,18 @@ export function mapHagaServiceParts(group: HagaServiceGroup, items: ServiceItem[
     else return refuse('descriptionTooLong', `${group.key}: one line does not fit`)
   }
   if (whole.ok) chunks.push(items)
-  // As many parts as the group already has (a part left over would keep stale prices), evened out — 47 lines read as 24 + 23,
-  // not 46 + 1 — when every even part fits; else the greedy parts.
-  const n = Math.min(items.length, Math.max(chunks.length, minParts))
-  const even = Array.from({ length: n }, (_, i) => {
+  // Evened out — 47 lines read as 24 + 23, not 46 + 1 — and never fewer parts than the group already has (a part left over
+  // would keep stale prices). When an even split that size does not fit (long lines bunched together), one part more, and so
+  // on: one line a part always fits (checked above), so this always ends.
+  const evenOf = (n: number) => Array.from({ length: n }, (_, i) => {
     const size = Math.floor(items.length / n), extra = items.length % n
     const from = i * size + Math.min(i, extra)
     return items.slice(from, from + size + (i < extra ? 1 : 0))
   })
-  if (even.every((c) => mapHagaServiceGroup(group, c, read).ok)) chunks.splice(0, chunks.length, ...even)
+  for (let n = Math.min(items.length, Math.max(chunks.length, minParts)); n <= items.length; n++) {
+    const even = evenOf(n)
+    if (even.every((c) => mapHagaServiceGroup(group, c, read).ok)) { chunks.splice(0, chunks.length, ...even); break }
+  }
   const parts: HagaServicePart[] = []
   for (const [i, chunk] of chunks.entries()) {
     const part = i + 1
