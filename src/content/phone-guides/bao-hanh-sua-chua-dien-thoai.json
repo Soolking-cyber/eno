@@ -199,5 +199,24 @@
       "name": "Thanh Niên (thanhnien.vn): Điều gì xảy ra nếu thay pin iPhone không chính hãng? (12/07/2025)",
       "url": "https://thanhnien.vn/dieu-gi-xay-ra-neu-thay-pin-iphone-khong-chinh-hang-185250708183755463.htm"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "3f159f3184c76ef3e9c62322e0ce6c09f590336ae3ace5b0587f5659a3ee018f",
+      "w": 1672,
+      "h": 941,
+      "alt": "Điện thoại nằm giữa các biểu tượng nhà máy, cửa hàng và bàn sửa chữa có lá chắn, phía trước là linh kiện.",
+      "caption": "Ai bảo hành điện thoại của bạn và việc sửa chữa liên quan thế nào."
+    },
+    "figures": [
+      {
+        "id": "6d48d2b1c16d0d56bd67e3138dd01919ae51dd96853d5d2707b79203c3fc31cc",
+        "w": 1448,
+        "h": 1086,
+        "after": "giao-may-nhan-may",
+        "alt": "Kính lúp phóng to đầu nối của hai màn hình thay thế, cạnh một điện thoại đã mở và tua vít.",
+        "caption": "Kiểm tra linh kiện thay thế để tìm hiểu nguồn gốc."
+      }
+    ]
+  }
 }

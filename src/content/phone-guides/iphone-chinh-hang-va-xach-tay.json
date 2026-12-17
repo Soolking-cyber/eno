@@ -128,5 +128,24 @@
       "name": "Apple Support (support.apple.com): Using eSIM with your iPhone in China mainland",
       "url": "https://support.apple.com/123879"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "0520fb201ad28d2d0de7e2cfb8cee8a02e308058d7d4e3169f368181774ffe5a",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai điện thoại minh họa giống nhau đặt cạnh các chồng xu cao thấp, dưới mái vòm có biểu tượng sửa chữa và khiên.",
+      "caption": "Chênh lệch giá gắn với trách nhiệm sửa chữa theo bảo hành."
+    },
+    "figures": [
+      {
+        "id": "67f133460e25db9862f80236abc869974043380b87665b675f878fb0f7f451f4",
+        "w": 1448,
+        "h": 1086,
+        "after": "bao-hanh-cua-hang",
+        "alt": "Kính lúp nằm trên hình điện thoại, với đường chấm nối tới biểu tượng nhận dạng trừu tượng và khiên bảo hành.",
+        "caption": "Kiểm tra mã máy và bên chịu trách nhiệm bảo hành."
+      }
+    ]
+  }
 }

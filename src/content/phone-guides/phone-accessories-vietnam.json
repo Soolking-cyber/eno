@@ -180,5 +180,32 @@
       "name": "Thanh Niên (thanhnien.vn): Loại cáp USB-C người dùng nên tránh xa (08/03/2026)",
       "url": "https://thanhnien.vn/loai-cap-usb-c-nguoi-dung-nen-tranh-xa-185260306083425426.htm"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "fa37a72b4fb1a4ed6389a5a7a30536ebda0056b1ab85b4b9f8ae1dc204616d4f",
+      "w": 1672,
+      "h": 941,
+      "alt": "A phone, case, screen protector, charger and cable sit beneath stylized sunshine and humidity droplets.",
+      "caption": "Phone accessories for Vietnam’s heat, humidity and daily travel."
+    },
+    "figures": [
+      {
+        "id": "66c14be7f2dff88f47280ec3bfd788fed34cb6e980a8a10dbbf7b54a91efea93",
+        "w": 1448,
+        "h": 1086,
+        "after": "chargers-and-cables",
+        "alt": "A magnifying glass highlights a charger’s casing beside a coiled cable and enlarged views of its connectors.",
+        "caption": "Charger construction, plugs and cable connectors."
+      },
+      {
+        "id": "e962e9bd5ea9a3265a58797cb564e34016708eb4c902494e8188b5b96660c8cb",
+        "w": 1448,
+        "h": 1086,
+        "after": "riding-and-rain",
+        "alt": "A phone sits in a motorbike handlebar mount beside a phone in a transparent pouch, surrounded by stylized rain.",
+        "caption": "Phone mounts and rain protection for motorbike journeys."
+      }
+    ]
+  }
 }

@@ -118,5 +118,24 @@
       "name": "Apple Support (support.apple.com): iPhone models compatible with iOS 27",
       "url": "https://support.apple.com/guide/iphone/iphone-models-compatible-with-ios-27-iphe3fa5df43/ios"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "c6f34de61b0731ecdefd93dc6bd3adeab98b51de7a20a99b73f083dfaaf09b98",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two stylized phones balance above coins and circular arrows, framed by lotus flowers and simplified Vietnamese architecture.",
+      "caption": "Weighing an upgrade against keeping or reselling your current phone in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "0fa469e737073b13c33e804d6587944102f1e9a8ad49016c17a0d94684c4668f",
+        "w": 1448,
+        "h": 1086,
+        "after": "the-real-cost",
+        "alt": "An arrow links coins beneath a blue phone to matching coins and an extra orange stack beneath an orange phone.",
+        "caption": "The upgrade cost is the new phone’s price minus what your current handset fetches."
+      }
+    ]
+  }
 }

@@ -119,5 +119,24 @@
       "name": "VietNamNet (vietnamnet.vn): iPhone Duo sells out in 30 minutes, deliveries pushed to January 2027 (17/10/2026)",
       "url": "https://vietnamnet.vn/en/iphone-duo-sells-out-in-30-minutes-deliveries-pushed-to-january-2027-2565728.html"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "782d0bd64bfdfb34037415317f110aed5855367c9c3a878690c07a801e35c1cc",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two abstract folding phones stand beside a hinge, coins and an hourglass beneath a tropical leaf.",
+      "caption": "Comparing foldable phones, repair costs and reasons to wait."
+    },
+    "figures": [
+      {
+        "id": "95955a5afe1da6e869bb08c79ab7b266ef1a12d56a44fdb67478fb4a58a37645",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-fails",
+        "alt": "An exploded folding phone illustration highlights a cracked panel, a peeling layer and dust near the hinge.",
+        "caption": "The flexible display, protective layer and hinge are areas to examine."
+      }
+    ]
+  }
 }

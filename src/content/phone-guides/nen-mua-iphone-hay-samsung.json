@@ -107,5 +107,24 @@
       "name": "Thanh Niên (thanhnien.vn): Người Việt chi bộn cho smartphone gập (08/08/2026)",
       "url": "https://thanhnien.vn/nguoi-viet-chi-bon-cho-smartphone-gap-185260808114605536.htm"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "a92bdb7e892564dddf4bf3d0f779a48c60675ffa522922f52ddf5b6fb9e7a5f2",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai điện thoại cách điệu nằm hai bên vòng mũi tên, đồng xu, dụng cụ sửa chữa và thẻ giá trống trước các khối nhà.",
+      "caption": "Giá bán lại, sửa chữa và giá mua tại Việt Nam định hình lựa chọn điện thoại."
+    },
+    "figures": [
+      {
+        "id": "5bad492cbde8e1c6eca992da61fcdf331775a8c65cce5a4dad02cf3bb90d88a9",
+        "w": 1448,
+        "h": 1086,
+        "after": "bao-hanh-sua-chua",
+        "alt": "Đôi tay cách điệu tách điện thoại thành từng lớp cạnh tua vít, cờ lê và khay linh kiện thay thế.",
+        "caption": "Khả năng tiếp cận dịch vụ sửa chữa và linh kiện là yếu tố cần cân nhắc khi chọn điện thoại."
+      }
+    ]
+  }
 }

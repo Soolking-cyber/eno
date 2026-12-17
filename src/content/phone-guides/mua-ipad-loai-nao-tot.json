@@ -194,5 +194,24 @@
       "name": "Apple (apple.com): Bảo hành giới hạn một (1) năm của Apple - iOS (Việt Nam, bản tiếng Việt)",
       "url": "https://www.apple.com/legal/warranty/products/ios-warranty-rest-of-apac-vietnamese.html"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "e6595a9ddf275edb0c101e01f6156562d517c86de375789353c0ccc4086657ed",
+      "w": 1672,
+      "h": 941,
+      "alt": "Bốn máy tính bảng cách điệu đứng cạnh bàn phím, bút cảm ứng và các khối xếp chồng trong minh họa màu dịu.",
+      "caption": "Chọn iPad và dự trù chi phí phụ kiện."
+    },
+    "figures": [
+      {
+        "id": "2b0c8efaa659e5ff0a00726a424ba5c4d25492d8ff02cca6c1b212955e80f7d6",
+        "w": 1448,
+        "h": 1086,
+        "after": "but-va-ban-phim",
+        "alt": "Một chiếc cân đặt máy tính bảng ở một bên, bàn phím, bút cảm ứng và các đồng xu ở bên kia.",
+        "caption": "Bàn phím và Apple Pencil là một phần của tổng ngân sách."
+      }
+    ]
+  }
 }

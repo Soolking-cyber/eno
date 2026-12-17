@@ -189,5 +189,24 @@
       "name": "Apple Support (support.apple.com): iPhone Parts and Service History",
       "url": "https://support.apple.com/en-us/102658"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "0e7410028965ca07445e4b23fff188ef5cc1fe6cf1dbd7d00560c99edc886572",
+      "w": 1672,
+      "h": 941,
+      "alt": "An open phone and floating battery sit between two illustrated repair benches with tools and a shield symbol.",
+      "caption": "Choosing between authorised service and an independent shop for iPhone battery replacement."
+    },
+    "figures": [
+      {
+        "id": "b9750ce33444089c07f369c486f86f7494a51006f7f8e1f7360d74f36858223d",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-settings-shows",
+        "alt": "A warning triangle inside an abstract phone connects by a dotted line to a separate battery symbol.",
+        "caption": "A conceptual illustration of a battery warning in Settings."
+      }
+    ]
+  }
 }

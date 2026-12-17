@@ -107,5 +107,24 @@
       "name": "Apple Support (support.apple.com): iPhone models compatible with iOS 27",
       "url": "https://support.apple.com/guide/iphone/iphone-models-compatible-with-ios-27-iphe3fa5df43/ios"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "a92bdb7e892564dddf4bf3d0f779a48c60675ffa522922f52ddf5b6fb9e7a5f2",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two stylized phones flank circular arrows, coins, repair tools and blank price tags against abstract buildings.",
+      "caption": "Resale, repairs and local prices shape the phone choice in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "5bad492cbde8e1c6eca992da61fcdf331775a8c65cce5a4dad02cf3bb90d88a9",
+        "w": 1448,
+        "h": 1086,
+        "after": "repair",
+        "alt": "Stylized hands separate a phone into layers beside a screwdriver, wrench and a tray of spare parts.",
+        "caption": "Repair access and replacement parts matter when choosing a phone."
+      }
+    ]
+  }
 }

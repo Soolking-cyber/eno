@@ -192,5 +192,24 @@
       "name": "Apple (apple.com): iOS Warranty Rest of APAC (English)",
       "url": "https://www.apple.com/legal/warranty/products/ios-warranty-rest-of-apac-english.html"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "e6595a9ddf275edb0c101e01f6156562d517c86de375789353c0ccc4086657ed",
+      "w": 1672,
+      "h": 941,
+      "alt": "Four stylized tablets stand beside a keyboard, a stylus and stacked blocks in a calm pastel illustration.",
+      "caption": "Choosing an iPad and budgeting for its accessories."
+    },
+    "figures": [
+      {
+        "id": "2b0c8efaa659e5ff0a00726a424ba5c4d25492d8ff02cca6c1b212955e80f7d6",
+        "w": 1448,
+        "h": 1086,
+        "after": "keyboard-and-pencil",
+        "alt": "A balance scale holds a tablet on one side and a keyboard, stylus and coins on the other.",
+        "caption": "The keyboard and Pencil are part of the total budget."
+      }
+    ]
+  }
 }

@@ -120,5 +120,24 @@
       "name": "Apple Support (support.apple.com): Using eSIM with your iPhone in China mainland",
       "url": "https://support.apple.com/123879"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "5b01ae92074afd7d5bec7d7b5d97f99158e032aa706e3e59c05bf892cb23c8d9",
+      "w": 1672,
+      "h": 941,
+      "alt": "An illustrated phone with a chip connects to a globe, bank, parcel and scooter above stylized Vietnamese rooftops.",
+      "caption": "Using an eSIM and a local number in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "132d185b05c1bb67c75d660b4cbfdab1e0bb9e41b170fb9b3f5724fffff86840",
+        "w": 1448,
+        "h": 1086,
+        "after": "registering",
+        "alt": "Two faceless figures meet at a counter beneath symbols of a travel booklet, a phone chip and a checkmark.",
+        "caption": "Registering an eSIM as a foreigner."
+      }
+    ]
+  }
 }

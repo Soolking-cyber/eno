@@ -184,5 +184,24 @@
       "name": "Apple Support (support.apple.com): iPhone battery and performance",
       "url": "https://support.apple.com/en-us/101575"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "707db34865f4524977f9e26c94cb8536c40d0b8b57ac83ece4426a93d594c2e3",
+      "w": 1672,
+      "h": 941,
+      "alt": "A large phone connects to three scenes showing a trade-in, a dealer counter, and a private exchange.",
+      "caption": "Three routes for selling your phone in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "c4c78aa76ac4a6c4d9a68a1bf136c2967b8a225aff83554220d36e96ac831a58",
+        "w": 1448,
+        "h": 1086,
+        "after": "wipe-and-unlink",
+        "alt": "Three phone illustrations show data moving to a cloud, broken account links, and a blank screen after erasure.",
+        "caption": "Back up, unlink accounts, then erase personal data before selling."
+      }
+    ]
+  }
 }

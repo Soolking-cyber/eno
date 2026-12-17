@@ -131,5 +131,24 @@
       "name": "Báo Lào Cai (baolaocai.vn): Quy định mới về hoàn thuế GTGT hàng hóa người nước ngoài mang theo khi xuất cảnh (09/07/2026, Thông tư 84/2026/TT-BTC)",
       "url": "https://baolaocai.vn/quy-dinh-moi-ve-hoan-thue-gtgt-hang-hoa-nguoi-nuoc-ngoai-mang-theo-khi-xuat-canh-post903534.html"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "0520fb201ad28d2d0de7e2cfb8cee8a02e308058d7d4e3169f368181774ffe5a",
+      "w": 1672,
+      "h": 941,
+      "alt": "Two identical illustrated phones sit beside unequal coin stacks beneath arches with repair and shield symbols.",
+      "caption": "What the price gap buys: who is responsible for warranty repairs."
+    },
+    "figures": [
+      {
+        "id": "67f133460e25db9862f80236abc869974043380b87665b675f878fb0f7f451f4",
+        "w": 1448,
+        "h": 1086,
+        "after": "verify-in-ten-seconds",
+        "alt": "A magnifying glass overlaps a phone, with dotted paths leading to abstract identity and warranty symbols.",
+        "caption": "Check the model identity and who honours the warranty."
+      }
+    ]
+  }
 }

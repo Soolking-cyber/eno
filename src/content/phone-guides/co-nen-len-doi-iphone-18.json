@@ -123,5 +123,14 @@
       "name": "Apple Support (support.apple.com): iPhone models compatible with iOS 27",
       "url": "https://support.apple.com/guide/iphone/iphone-models-compatible-with-ios-27-iphe3fa5df43/ios"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "c6f34de61b0731ecdefd93dc6bd3adeab98b51de7a20a99b73f083dfaaf09b98",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai điện thoại cách điệu nằm trên đòn cân, bên dưới là đồng xu và mũi tên vòng tròn, xung quanh có hoa sen và kiến trúc gợi nét Việt Nam.",
+      "caption": "Cân nhắc nâng cấp, giữ lại hoặc bán điện thoại đang dùng tại Việt Nam."
+    }
+  }
 }

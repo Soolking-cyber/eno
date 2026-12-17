@@ -119,5 +119,24 @@
       "name": "VietNamNet (vietnamnet.vn): iPhone Duo sells out in 30 minutes, deliveries pushed to January 2027 (17/10/2026)",
       "url": "https://vietnamnet.vn/en/iphone-duo-sells-out-in-30-minutes-deliveries-pushed-to-january-2027-2565728.html"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "782d0bd64bfdfb34037415317f110aed5855367c9c3a878690c07a801e35c1cc",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hai điện thoại gập cách điệu đứng cạnh bản lề, những đồng xu và đồng hồ cát dưới một chiếc lá nhiệt đới.",
+      "caption": "So sánh điện thoại gập, chi phí sửa chữa và lý do nên chờ."
+    },
+    "figures": [
+      {
+        "id": "95955a5afe1da6e869bb08c79ab7b266ef1a12d56a44fdb67478fb4a58a37645",
+        "w": 1448,
+        "h": 1086,
+        "after": "hong-o-dau",
+        "alt": "Minh họa điện thoại gập tách lớp làm nổi bật màn hình nứt, lớp phủ bong và bụi gần bản lề.",
+        "caption": "Màn hình dẻo, lớp bảo vệ và bản lề là những bộ phận cần kiểm tra."
+      }
+    ]
+  }
 }

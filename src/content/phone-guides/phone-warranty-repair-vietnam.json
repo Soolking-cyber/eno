@@ -200,5 +200,24 @@
       "name": "Apple Support (support.apple.com): iPhone battery and performance",
       "url": "https://support.apple.com/en-us/101575"
     }
-  ]
+  ],
+  "images": {
+    "hero": {
+      "id": "3f159f3184c76ef3e9c62322e0ce6c09f590336ae3ace5b0587f5659a3ee018f",
+      "w": 1672,
+      "h": 941,
+      "alt": "A phone stands between shielded symbols of a factory, a retailer and a repair bench, with spare parts in front.",
+      "caption": "Who provides your phone warranty, and where repairs fit in."
+    },
+    "figures": [
+      {
+        "id": "6d48d2b1c16d0d56bd67e3138dd01919ae51dd96853d5d2707b79203c3fc31cc",
+        "w": 1448,
+        "h": 1086,
+        "after": "genuine-or-third-party",
+        "alt": "A magnifying glass highlights connectors on two replacement screens beside an opened phone and a screwdriver.",
+        "caption": "Inspecting replacement parts when checking their origin."
+      }
+    ]
+  }
 }
