@@ -583,8 +583,8 @@ const ALL_SECTIONS: readonly AboutSection[] = [
         vi: 'Có. eno.vn có 23 ngôn ngữ, trong đó có tiếng Anh, tiếng Việt, tiếng Trung, tiếng Hàn, tiếng Nhật, tiếng Nga, tiếng Pháp, tiếng Đức, tiếng Tây Ban Nha và tiếng Ả Rập.',
       },
       {
-        en: 'The interface and chat work in all of them. Listings are machine-translated into 11; in most of the others you read them in English.',
-        vi: 'Giao diện và tin nhắn dùng được bằng tất cả các ngôn ngữ đó. Tin đăng được dịch máy sang 11 ngôn ngữ; với phần lớn các ngôn ngữ còn lại, bạn đọc tin bằng tiếng Anh.',
+        en: 'The interface and chat work in all of them. Listings posted since 2 December 2026 are machine-translated into all 23; older ones into 11 of them.',
+        vi: 'Giao diện và tin nhắn dùng được bằng tất cả các ngôn ngữ đó. Tin đăng từ ngày 2/12/2026 được dịch máy sang cả 23 ngôn ngữ; tin đăng trước đó sang 11 ngôn ngữ.',
       },
     ],
     more: [

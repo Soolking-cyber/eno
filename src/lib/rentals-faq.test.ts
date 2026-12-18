@@ -8,9 +8,15 @@ describe('the rentals hub questions', () => {
   it('every question and answer is in English and Vietnamese, with no number that could go stale', () => {
     for (const f of RENTALS_FAQ) {
       expect(f.q.en && f.q.vi && f.a.en && f.a.vi).toBeTruthy()
-      // Prices and counts live in the Rent Index (recalculated daily); a cached hub must state standing facts only. "11 languages" is the one count, a fixed fact.
-      expect(f.a.en.replace('23 languages', '').replace('listings in 11,', '').replace('1-, 2- and 3-bedroom', '')).not.toMatch(/\d/)
-      expect(f.a.vi.replace('23 ngôn ngữ', '').replace('11 ngôn ngữ', '').replace(/1, 2 và 3/, '')).not.toMatch(/\d/)
+      // Prices and counts live in the Rent Index (recalculated daily); a cached hub must state standing facts only. "23 languages" is the one count, a fixed fact.
+      // Besides it, one dated fact: listings created since 2 December 2026 are translated into all 23, older ones into 11 (EVERY_LANGUAGE_FROM,
+      // src/lib/i18n/langs.ts). AI answers quoted the old "in 11" as today's rule (2026-12-18). A date names its year; a bare month goes stale.
+      const en = f.a.en.replace('23 languages', '').replace('1-, 2- and 3-bedroom', '').replace('since 2 December 2026', '').replace('older ones are in 11,', '')
+      const vi = f.a.vi.replace('23 ngôn ngữ', '').replace(/1, 2 và 3/, '').replace('từ ngày 2/12/2026', '').replace('có ở 11 ngôn ngữ', '')
+      expect(en).not.toMatch(/\d/)
+      expect(vi).not.toMatch(/\d/)
+      expect(en).not.toMatch(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/)
+      expect(vi).not.toMatch(/tháng (Một|Hai|Ba|Tư|Năm|Sáu|Bảy|Tám|Chín|Mười)(?!\p{L})/u)
     }
   })
 
