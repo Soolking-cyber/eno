@@ -54,7 +54,7 @@
               "CellphoneS (cellphones.com.vn)",
               "Chain with a \"hàng cũ\" (used goods) section for phones and laptops",
               "Buyers who want screen and power cover for 6 months",
-              "Site in Vietnamese. Optional extended warranty at extra cost",
+              "Site in Vietnamese. Its [used-phone page](https://cellphones.com.vn/hang-cu/dien-thoai.html) says buyers can add extended drop-and-breakage warranty packages (\"gói bảo hành rơi vỡ mở rộng\"). The page gives no terms or price for them",
               "Hotline (7:30 to 22:00 for sales and warranty, per its page), online questions, stores"
             ],
             [
@@ -128,7 +128,7 @@
             [
               "CellphoneS",
               "1-for-1 exchange within 30 days for a manufacturer hardware fault",
-              "Power and screen covered for 6 months at CellphoneS (phones). Up to 6 months, including screen and power, on used laptops",
+              "Power and screen covered for 6 months at CellphoneS (phones). Up to 6 months, including screen and power, on used laptops. Its used-phone page also mentions optional extended drop-and-breakage packages, with no terms or price on that page",
               "Its used-phone page says exchanges and returns are supported within 7 days"
             ],
             [
@@ -145,7 +145,11 @@
         },
         {
           "type": "p",
-          "text": "FPT Shop charges the same return fees on used devices as on new ones, according to its exchange policy page as of November 2026. That schedule lists 2% for the packaging, 5% for each accessory and 10% for visible scratches. The 30% depreciation applies only to change-of-mind returns, which FPT Shop does not accept for used devices. A device with a scratched screen cannot be returned."
+          "text": "FPT Shop charges the same return fees on used devices as on new ones, according to its [exchange policy page](https://fptshop.com.vn/ho-tro/chinh-sach-doi-san-pham) as of November 2026. That schedule lists 2% for the packaging, 5% for each accessory and 10% for visible scratches. The 30% depreciation applies only to change-of-mind returns, which FPT Shop does not accept for used devices."
+        },
+        {
+          "type": "p",
+          "text": "FPT Shop refuses a return when the screen is scratched. Its [exchange policy](https://fptshop.com.vn/ho-tro/chinh-sach-doi-san-pham), read again on 18 December 2026, requires \"màn hình không trầy xước\" (a screen with no scratches) and says a screen scratch (\"Xước màn hình\") is not eligible for a return."
         },
         {
           "type": "callout",
@@ -180,7 +184,7 @@
             [
               "Điện Thoại Vui",
               "Xiaomi Redmi Note 11 4GB/128GB, \"Cũ xước cấn\" (scratched)",
-              "{{vnd:1490000}}"
+              "{{vnd:1490000}}, marked \"Sắp về hàng\" (coming soon), not in stock"
             ],
             [
               "Điện Thoại Vui",
@@ -190,12 +194,12 @@
             [
               "Thế Giới Di Động",
               "Vivo V70 FE 5G 8GB/256GB",
-              "{{vnd:7260000}}"
+              "From {{vnd:7260000}}"
             ],
             [
               "Thế Giới Di Động",
               "Samsung Galaxy S26 Ultra 12GB/512GB",
-              "{{vnd:28160000}}"
+              "From {{vnd:28160000}}"
             ],
             [
               "FPT Shop",
@@ -246,7 +250,15 @@
         },
         {
           "type": "p",
-          "text": "On 29 November 2026, used phones at the four chains started at {{vnd:1490000}} (Điện Thoại Vui) and used laptops at {{vnd:3090000}} (CellphoneS). For phone models, network rules and new prices, see [buying a phone in Vietnam](/guides/buy-phone-in-vietnam). For used laptop models, see [HP vs Lenovo used laptops](/guides/hp-vs-lenovo-used-laptop)."
+          "text": "On 29 November 2026, the cheapest used phone at the four chains, Điện Thoại Vui's Redmi Note 11 at {{vnd:1490000}}, was marked \"Sắp về hàng\" (coming soon), so it was not in stock. Of the chain phones in the table that were on sale, the cheapest was FPT Shop's Redmi 15C demo at {{vnd:2815344}}. Used laptops at the four chains started at {{vnd:3090000}} (CellphoneS). Thế Giới Di Động shows its used prices as \"Từ\" (from) prices, so the price for a given device may be higher."
+        },
+        {
+          "type": "p",
+          "text": "Prices move quickly. On 18 December 2026, [Điện Thoại Vui's used-phone page](https://dienthoaivui.com.vn/may-cu/dien-thoai-cu) no longer listed the Redmi Note 11, and its cheapest phone not marked coming soon was a Samsung Galaxy A07 4GB/128GB at {{vnd:3090000}}. On the same day, [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra) listed the Vivo V70 FE 5G 8GB/256GB from {{vnd:6780000}} and the Galaxy S26 Ultra 12GB/512GB from {{vnd:26960000}}."
+        },
+        {
+          "type": "p",
+          "text": "For phone models, network rules and new prices, see [buying a phone in Vietnam](/guides/buy-phone-in-vietnam). For used laptop models, see [HP vs Lenovo used laptops](/guides/hp-vs-lenovo-used-laptop)."
         }
       ]
     },
@@ -260,14 +272,14 @@
         },
         {
           "type": "p",
-          "text": "On 29 November 2026 the [Electronics category](/c/electronics) held about 3,577 listings, including 1,766 phones and 243 laptops. Some were tagged as official partner listings. Partner shops' used devices sit alongside private sellers' ads, for example the ThinkPads, MacBook Air and iPhone 13 from a Thao Dien seller in the price table above."
+          "text": "On 29 November 2026 the [Electronics category](/c/electronics) held about 3,577 listings, including 1,766 phones and 243 laptops. Some were tagged as official partner listings. Partner shops' used devices sit alongside private sellers' ads, for example the ThinkPads, MacBook Air and iPhone 13 from a Thao Dien seller in the price table above. [HAGA Smartech](/hagasmartech), an official eno.vn partner, lists phones and laptops and offers iPhone, Samsung and MacBook repair."
         },
         {
           "type": "ul",
           "items": [
             "Listing on eno.vn is free. To sell your own device, [post an ad](/post). If you are leaving the country, see [selling up before you leave](/selling-up-before-you-leave-vietnam).",
             "You message sellers in eno.vn chat after signing in. Keep the conversation there, so there is a record of what was agreed.",
-            "eno.vn does not take part in the sale. Price, payment and handover are between you and the seller."
+            "eno.vn does not take part in the sale. Price, payment and handover are between you and the seller. **eno.vn holds no money**, so it cannot refund or cancel a transfer you make to a seller."
           ]
         }
       ]
@@ -286,6 +298,7 @@
             "**Meet in person**, in a busy public place in daylight. For an expensive laptop, bring someone with you.",
             "**Never pay a deposit before seeing the item.** Walk away from requests for a deposit or fee, prices far below market, pressure to decide fast, or a seller who wants to ship before you have seen the device.",
             "**Pay once, at handover.** Check that a bank transfer has really arrived in your banking app, because screenshots can be faked.",
+            "**A transfer cannot be pulled back through eno.vn.** eno.vn holds no money, so it cannot refund or cancel a payment you send to a seller.",
             "**Never share OTP codes** or bank codes, and be cautious if a seller moves you to Zalo, Messenger or Telegram before the basics are agreed.",
             "Read eno.vn's [safety page](/safety) for its full checklist."
           ]
@@ -449,7 +462,7 @@
     "leaving-vietnam-checklist-for-teachers",
     "banking-and-sending-money-home-from-vietnam"
   ],
-  "lastChecked": "2026-12-06",
+  "lastChecked": "2026-12-18",
   "images": {
     "hero": {
       "id": "1ddf150720ac2bf7e895414c6149ee7c47207fbe224ab14de77d839fc5d39d03",

@@ -1,0 +1,425 @@
+{
+  "slug": "furnished-apartments-for-rent-ho-chi-minh-city",
+  "title": "Furnished apartment for rent in HCMC: rent by size (2026)",
+  "description": "Studio to 3-bedroom rents in Ho Chi Minh City from eno.vn's Rent Index on 18 December 2026, which districts fit each budget, and what 'furnished' includes.",
+  "h1": "Furnished or unfurnished apartments for rent in Ho Chi Minh City: what each budget and size gets you",
+  "eyebrow": "Renting in Saigon",
+  "intro": "Most rentals in Ho Chi Minh City come furnished, and the median asking rent roughly doubles with each step up in size: on 18 December 2026, eno.vn's HCMC Rent Index put a one-bedroom at about twice a studio. On the same day, a two-bedroom was about 2.4 times a one-bedroom. The district matters as much as the size. A studio in an inner district can cost less than a one-bedroom in Go Vap. Whether a home is fully furnished, basic furnished or unfurnished changes what you have to buy, and often the deposit too.",
+  "keyPoints": [
+    "On 18 December 2026, the [eno.vn HCMC Rent Index](/hcmc-rent-index) put median asking rents at {{vnd:4500000}} for a studio, {{vnd:9300000}} for a one-bedroom, {{vnd:21900000}} for a two-bedroom and {{vnd:53600000}} for three or more bedrooms.",
+    "On 18 December 2026, Go Vap, Tan Binh, Tan Phu and Phu Nhuan had the lowest two-bedroom medians of the districts the index published, from {{vnd:7000000}} to {{vnd:9800000}}. District 1, District 2 and Thu Duc City were above {{vnd:28000000}}.",
+    "'Fully furnished' (full nội thất) usually means you can move in with a suitcase. 'Unfurnished' can mean an empty shell. No standard defines 'basic furnished', so ask for the item list.",
+    "Vietnamese housing law does not require a landlord to furnish a home. It requires the home to be safe and to have working electricity, water and drainage.",
+    "A deposit of one month's rent is normal. Two months is common for furnished flats with an expensive list of contents."
+  ],
+  "sections": [
+    {
+      "id": "how-much-is-rent-in-ho-chi-minh-city",
+      "title": "How much is rent in Ho Chi Minh City for a studio, one, two or three bedrooms?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "According to the [eno.vn HCMC Rent Index](/hcmc-rent-index), on 18 December 2026 the median asking rent for an apartment was {{vnd:4500000}} a month for a studio and {{vnd:9300000}} for a one-bedroom. It was {{vnd:21900000}} for a two-bedroom and {{vnd:53600000}} for three or more bedrooms. The index is eno.vn's own count. It gives the median asking rent for homes listed on eno.vn, by district and type of home, and eno.vn updates it regularly."
+        },
+        {
+          "type": "table",
+          "caption": "Median monthly asking rent for apartments in Ho Chi Minh City by size, with the middle half of asking rents, from the eno.vn HCMC Rent Index on 18 December 2026",
+          "headers": [
+            "Size",
+            "Median asking rent",
+            "Middle half of listings",
+            "Median per m²"
+          ],
+          "rows": [
+            [
+              "Studio",
+              "{{vnd:4500000}}",
+              "{{vnd:3600000-5700000}}",
+              "{{vnd:240000}}"
+            ],
+            [
+              "One bedroom",
+              "{{vnd:9300000}}",
+              "{{vnd:6500000-16700000}}",
+              "{{vnd:310000}}"
+            ],
+            [
+              "Two bedrooms",
+              "{{vnd:21900000}}",
+              "{{vnd:10500000-32100000}}",
+              "{{vnd:301000}}"
+            ],
+            [
+              "Three or more bedrooms",
+              "{{vnd:53600000}}",
+              "{{vnd:38000000-78600000}}",
+              "{{vnd:413000}}"
+            ],
+            [
+              "All apartments",
+              "{{vnd:5500000}}",
+              "{{vnd:4000000-8500000}}",
+              "{{vnd:258000}}"
+            ]
+          ]
+        },
+        {
+          "p": "",
+          "type": "p",
+          "text": "The 18 December 2026 snapshot pooled 5,093 apartment asking rents. These are asking prices, not signed leases. The index page says landlords and agents often agree a lower rent."
+        },
+        {
+          "type": "h3",
+          "text": "Why is the range for a two-bedroom so wide?"
+        },
+        {
+          "type": "p",
+          "text": "The range is wide because a two-bedroom can be an older flat in Go Vap or a river-view unit in District 2. On 18 December 2026, the middle half of two-bedroom asking rents ran from {{vnd:10500000}} to {{vnd:32100000}}. For any size above a studio, the district tells you more about the rent than the city median does."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Studio and one-bedroom figures",
+          "text": "The index page warned that on 18 December 2026 its city-wide studio and one-bedroom figures, and each district's studio figure, mostly reflected a single partner's listings. The two-bedroom, three-bedroom and house figures depended much less on any one source. Treat the small-unit medians as a guide, and check them against the listings in the district you want."
+        }
+      ]
+    },
+    {
+      "id": "which-districts-fit-each-budget",
+      "title": "Which districts fit each budget?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "On a budget of {{vnd:4500000}} or less, a studio in the outer districts is the realistic option. Around {{vnd:7000000-12000000}} buys a one-bedroom in a central district or a two-bedroom in Tan Binh, Tan Phu or Phu Nhuan. Two-bedrooms in District 1, District 2 and Thu Duc City start well above {{vnd:25000000}}. All figures below are medians from the [eno.vn HCMC Rent Index](/hcmc-rent-index) on 18 December 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Districts whose median apartment asking rent fell in each budget band, eno.vn HCMC Rent Index, 18 December 2026. A blank means no district published a median in that band; the index publishes a median only where it has at least 10 listings",
+          "headers": [
+            "Monthly budget",
+            "Studio",
+            "One bedroom",
+            "Two bedrooms",
+            "Three or more bedrooms"
+          ],
+          "rows": [
+            [
+              "Up to {{vnd:4500000}}",
+              "Hoc Mon {{vnd:3000000}}, Binh Tan {{vnd:3600000}}, District 12 {{vnd:3800000}}, Go Vap {{vnd:4200000}}, District 8, Tan Phu and Binh Chanh {{vnd:4500000}}",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "{{vnd:4500000-7000000}}",
+              "Binh Thanh {{vnd:5400000}}, District 1 and District 3 {{vnd:5500000}}, District 7 {{vnd:5700000}}, Phu Nhuan {{vnd:5800000}}, District 10 {{vnd:6100000}}, District 4 {{vnd:6500000}}",
+              "Go Vap {{vnd:5800000}}, Nha Be {{vnd:6200000}}, Tan Binh {{vnd:6800000}}",
+              "Go Vap {{vnd:7000000}}",
+              "—"
+            ],
+            [
+              "{{vnd:7000000-12000000}}",
+              "—",
+              "Phu Nhuan {{vnd:7500000}}, District 5 and District 10 {{vnd:8700000}}, District 3 {{vnd:9000000}}, Binh Thanh {{vnd:9200000}}",
+              "Tan Phu {{vnd:8200000}}, Tan Binh {{vnd:8700000}}, Phu Nhuan {{vnd:9800000}}, Binh Thanh {{vnd:10300000}}",
+              "—"
+            ],
+            [
+              "{{vnd:12000000-25000000}}",
+              "—",
+              "District 4 {{vnd:13800000}}, District 1 {{vnd:23000000}}, Thu Duc City {{vnd:23700000}}, District 2 {{vnd:24900000}}",
+              "District 9 {{vnd:14100000}}, Nha Be {{vnd:15900000}}, District 7 {{vnd:16800000}}, District 10 {{vnd:18600000}}, District 4 {{vnd:22800000}}",
+              "—"
+            ],
+            [
+              "Over {{vnd:25000000}}",
+              "—",
+              "—",
+              "Thu Duc City {{vnd:28000000}}, District 2 {{vnd:30000000}}, District 1 {{vnd:35600000}}",
+              "District 7 {{vnd:27500000}}, Thu Duc City {{vnd:55000000}}, District 2 {{vnd:56700000}}, Binh Thanh {{vnd:59300000}}, District 1 {{vnd:64500000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A median is the middle asking price, so half the listings in each district were cheaper. The Rent Index and most listings still use the old district names. Official addresses now use ward names, which the guide to [Ho Chi Minh City's districts and new wards](/guides/ho-chi-minh-city-districts) explains."
+        },
+        {
+          "type": "h3",
+          "text": "Where does a tight budget go furthest?"
+        },
+        {
+          "type": "p",
+          "text": "On 18 December 2026, Go Vap was the only district with a published two-bedroom median under {{vnd:7500000}}. Tan Binh and Tan Phu were the next lowest. For more space at those rents, see the guides to [Tan Binh](/guides/tan-binh-apartment-rents-ho-chi-minh-city) and [Tan Phu](/guides/tan-phu-apartment-rents-ho-chi-minh-city). For the cheapest studios, see [District 12](/guides/district-12-apartment-rents-ho-chi-minh-city)."
+        },
+        {
+          "type": "h3",
+          "text": "What does a central one-bedroom cost?"
+        },
+        {
+          "type": "p",
+          "text": "On 18 December 2026, a one-bedroom in District 3, District 10 or Binh Thanh had a median of {{vnd:8700000-9200000}}. In District 1 the median was {{vnd:23000000}}. The district guides go deeper: [District 3](/guides/district-3-apartment-rents-ho-chi-minh-city), [District 10](/guides/district-10-apartment-rents-ho-chi-minh-city), [Binh Thanh](/guides/binh-thanh-apartment-rents-ho-chi-minh-city), [Phu Nhuan](/guides/phu-nhuan-apartment-rents-ho-chi-minh-city), [District 4](/guides/district-4-apartment-rents-ho-chi-minh-city) and [District 2](/guides/district-2-apartment-rents-ho-chi-minh-city). For every district side by side, see [apartments for rent in Ho Chi Minh City by district](/guides/apartments-for-rent-ho-chi-minh-city-by-district)."
+        }
+      ]
+    },
+    {
+      "id": "fully-furnished-basic-furnished-or-unfurnished",
+      "title": "What do fully furnished, basic furnished and unfurnished include?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A fully furnished apartment is ready to live in. Basic furnished usually means the fixed items but not all the loose furniture. Unfurnished can mean an empty shell. [Expat Arrivals](https://www.expatarrivals.com/asia-pacific/vietnam/accommodation-vietnam) says most rental properties in Vietnam come fully furnished. It also says unfurnished homes are less common but may be better value for people staying a long time."
+        },
+        {
+          "type": "table",
+          "caption": "What each furnishing level usually includes in Ho Chi Minh City listings, from the sources listed below the table",
+          "headers": [
+            "Level",
+            "Term in Vietnamese listings",
+            "What it usually includes",
+            "What to check"
+          ],
+          "rows": [
+            [
+              "Fully furnished",
+              "full nội thất",
+              "Living room: sofa, TV and stand, curtains, air conditioning. Bedroom: bed, mattress, wardrobe. Kitchen: cabinets, gas or induction hob, cooker hood, dining table. Bathroom: water heater. Often a fridge, washing machine and wifi ([Thư Viện Nhà Đất](https://thuviennhadat.vn/cam-nang-nha-dat/full-noi-that-la-gi-nha-full-noi-that-gom-nhung-gi-679520.html))",
+              "The mattress, an oven (rare in Vietnamese kitchens), a microwave and a water filter ([eno.vn](/furnishing-a-home-in-vietnam))"
+            ],
+            [
+              "Basic furnished",
+              "nội thất cơ bản",
+              "No standard definition. It sits between the other two levels and is often the fixed items without the full set of loose furniture",
+              "Ask for the item list in writing. 'Basic' means different things to different landlords"
+            ],
+            [
+              "Unfurnished",
+              "nhà trống, không nội thất",
+              "Often only air conditioners and kitchen cabinets ([eno.vn](/furnishing-a-home-in-vietnam)), and sometimes not even basic fixtures ([Expat Arrivals](https://www.expatarrivals.com/asia-pacific/vietnam/accommodation-vietnam))",
+              "The cost of buying everything, delivery, and whether you may fit air conditioning or a water heater"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "No law sets what 'furnished' must include. According to [Thư Viện Nhà Đất](https://thuviennhadat.vn/hoi-dap/can-ho-chung-cu-cuu-long-cho-thue-thi-phai-co-san-noi-that-dung-khong-737372.html), the Law on Housing 2023 (Article 160, clause 3) requires a rented home to be safe and of adequate quality, with working electricity, water supply and drainage, unless the parties agree otherwise. Furniture is not one of the requirements. What you get is what the contract lists."
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Get the inventory before you pay the deposit",
+          "text": "A furnished flat should come with an item-by-item list of what is in it, with the condition of each item noted ([eno.vn](/renting-an-apartment-vietnam-foreigner)). Anything missing from the list, such as a new mattress or a washing machine, should be agreed in writing before you sign."
+        }
+      ]
+    },
+    {
+      "id": "how-furnishing-changes-the-rent",
+      "title": "How does furnishing change the rent and the deposit?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A fully furnished home usually costs more to rent than an empty one ([Thư Viện Nhà Đất](https://thuviennhadat.vn/cam-nang-nha-dat/full-noi-that-la-gi-nha-full-noi-that-gom-nhung-gi-679520.html)). None of the sources read for this guide puts a standard figure on the difference. The eno.vn Rent Index does not split furnished from unfurnished homes, so its medians mix both. To measure the difference for one building, compare listings of the same size in the same building that state their furnishing."
+        },
+        {
+          "type": "h3",
+          "text": "Is the deposit higher for a furnished flat?"
+        },
+        {
+          "type": "p",
+          "text": "Often it is. One month's rent is the normal deposit on a residential lease in Vietnam. Two months is common for serviced apartments, for furnished flats with an expensive list of contents, and for leases longer than a year ([eno.vn](/renting-an-apartment-vietnam-foreigner)). The standard lease runs 12 months, and leaving early usually means losing the whole deposit unless the contract says otherwise. The [rental deposit guide](/rental-deposit-vietnam) explains how to get a deposit back."
+        },
+        {
+          "type": "h3",
+          "text": "When is unfurnished worth it?"
+        },
+        {
+          "type": "p",
+          "text": "Unfurnished pays off when you stay long enough to spread the cost of buying everything. Buying secondhand can be the difference between spending one month's rent on furniture and spending three ([eno.vn](/furnishing-a-home-in-vietnam)). For a stay of a year or less, a fully furnished flat, or a [serviced apartment](/guides/serviced-apartment-vs-apartment-ho-chi-minh-city) with cleaning included, usually makes more sense. For one to three months, see [short-term apartment rental](/guides/short-term-apartment-rental-ho-chi-minh-city)."
+        },
+        {
+          "type": "table",
+          "caption": "Which furnishing level suits which stay, drawn from the eno.vn renting and furnishing guides",
+          "headers": [
+            "Your situation",
+            "Furnishing to look for",
+            "Why"
+          ],
+          "rows": [
+            [
+              "A few months, or your first months in the city",
+              "Fully furnished or serviced",
+              "Nothing to buy or sell, and you can move in at once"
+            ],
+            [
+              "A 12-month lease, arriving with one suitcase",
+              "Fully furnished",
+              "No fit-out cost, but check the inventory and plan for a two-month deposit"
+            ],
+            [
+              "Two years or more, or a family with its own things",
+              "Basic furnished or unfurnished",
+              "A lower rent may cover the fit-out, especially with [secondhand furniture](/secondhand-furniture-ho-chi-minh-city)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The headline rent is rarely the whole monthly cost. On an ordinary lease, electricity, water, parking and internet are usually extra. In managed buildings there is also a service fee charged per square metre, and the contract should say who pays it ([eno.vn](/renting-an-apartment-vietnam-foreigner))."
+        }
+      ]
+    },
+    {
+      "id": "find-an-apartment-on-eno-by-price-and-bedrooms",
+      "title": "How do you find an apartment for rent on eno.vn by price and bedrooms?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Open [homes for rent on eno.vn](/c/rentals), choose a district, and sort by price. As read on 18 December 2026, the page offered district links under 'By area', a 'Filters' link, a 'Map' view and 'Sort by' with 'Price low → high'. It did not show a separate bedroom or furnishing filter, so read the bedroom count and furnishing in each listing's title and details."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Pick one district",
+              "text": "Under 'By area', choose a district that fits your budget from the table above. One district at a time makes each listing easy to compare with that district's median."
+            },
+            {
+              "title": "Sort by price",
+              "text": "Under 'Sort by', choose 'Price low → high'. Scroll to the band that matches your budget, or open 'Filters' to narrow the list."
+            },
+            {
+              "title": "Check size and furnishing",
+              "text": "Read the bedroom count, floor area and furnishing in each listing. Titles often say 'Fully Furnished' or give the number of bedrooms."
+            },
+            {
+              "title": "Compare with the Rent Index",
+              "text": "Check the asking rent against the district and bedroom median on the [Rent Index](/hcmc-rent-index). A rent far below the median deserves extra questions."
+            },
+            {
+              "title": "Message before a viewing",
+              "text": "Ask the landlord, agent or partner in eno.vn chat whether the home is still free, what the inventory includes, and which bills are extra. A linked listing's button opens the original posting on its source site."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Several official eno.vn partners list apartments. [Housing Saigon](/housingsaigon), an official eno.vn partner, lists apartments and houses to rent in Ho Chi Minh City, short stays too. [Saigon Cribs](/saigoncribs), also an official eno.vn partner, lists apartments, houses and offices. For viewings, the lease and the landlord's residence declaration, see [renting an apartment in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner)."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Rents district by district in detail: see [apartments for rent in Ho Chi Minh City by district](/guides/apartments-for-rent-ho-chi-minh-city-by-district) and the district rent guides linked above.",
+            "Rooms and whole houses: on 18 December 2026 the Rent Index published no district median for rooms. See [house for rent in Vietnam](/guides/house-or-villa-for-rent-in-vietnam) for houses.",
+            "Hanoi and Da Nang: see [renting an apartment in Hanoi](/guides/renting-an-apartment-in-hanoi) and [housing in Vietnam for expats](/guides/housing-in-vietnam-for-expats)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much is rent in Ho Chi Minh City?",
+      "a": "Rent in Ho Chi Minh City depends mostly on size and district. On 18 December 2026, eno.vn's HCMC Rent Index put the median one-bedroom asking rent at about twice the studio median. It put the two-bedroom median at about 2.4 times the one-bedroom median. Outer districts such as District 12 and Go Vap had the lowest medians. District 1, District 2 and Thu Duc City had the highest. The full figures are in the tables in this guide."
+    },
+    {
+      "q": "Are apartments in Ho Chi Minh City usually furnished?",
+      "a": "Yes, most apartments for rent in Ho Chi Minh City come furnished. Expat Arrivals says most rental properties in Vietnam are let fully furnished and unfurnished ones are less common. 'Fully furnished' has no legal definition, and Vietnamese housing law does not require a landlord to supply furniture. Ask for a written, item-by-item inventory with the condition of each item before you pay the deposit."
+    },
+    {
+      "q": "What does fully furnished mean for an apartment in Ho Chi Minh City?",
+      "a": "A fully furnished apartment in Ho Chi Minh City, listed as 'full nội thất', usually has a sofa, TV, curtains, air conditioning, a bed with a mattress, a wardrobe, kitchen cabinets, a hob, a dining table and a water heater. A fridge, washing machine and wifi are common. Ovens are rare in Vietnamese kitchens. The mattress is often worth checking. The contract's inventory decides what is included."
+    },
+    {
+      "q": "How much is an apartment for rent in District 2, Ho Chi Minh City?",
+      "a": "District 2 (Thao Dien, now part of Thu Duc City) had some of the highest apartment rents in Ho Chi Minh City on 18 December 2026. On that day, eno.vn's HCMC Rent Index put the District 2 one-bedroom median close to the District 1 one-bedroom median. Both were more than twice the city-wide one-bedroom median. The District 2 rent guide on eno.vn has the figures by size."
+    },
+    {
+      "q": "I'm moving to Saigon on a one-year contract with just a suitcase. Should I rent a furnished or unfurnished apartment?",
+      "a": "For a one-year stay in Saigon, a fully furnished apartment usually makes more sense, because a 12-month lease leaves little time to recover the cost of buying furniture. Expect a deposit of one or two months' rent. Two months is common for furnished flats with an expensive list of contents. Check the inventory, the mattress and which bills are extra before you sign."
+    },
+    {
+      "q": "My family needs a two-bedroom apartment in Ho Chi Minh City on a tighter budget. Which districts should we look at?",
+      "a": "For a cheaper two-bedroom apartment in Ho Chi Minh City, start with Go Vap, Tan Phu, Tan Binh and Phu Nhuan. On 18 December 2026, these had the lowest two-bedroom median asking rents among the districts eno.vn's HCMC Rent Index published. Go Vap was the lowest. Two-bedrooms in District 1, District 2 and Thu Duc City had medians roughly three to five times higher than Go Vap's."
+    },
+    {
+      "q": "How do I find an apartment for rent near me in Ho Chi Minh City?",
+      "a": "To find an apartment for rent near you in Ho Chi Minh City, open the rentals category on eno.vn and switch to the Map view to see listings by location. You can also pick your district under 'By area' and sort by price from low to high. Message the landlord or agent in eno.vn chat to ask whether the home is still free before you arrange a viewing."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ho Chi Minh City Rent Index",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Homes for rent in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/c/rentals"
+    },
+    {
+      "title": "Renting an apartment in Vietnam as a foreigner",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/renting-an-apartment-vietnam-foreigner"
+    },
+    {
+      "title": "Furnishing a home in Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/furnishing-a-home-in-vietnam"
+    },
+    {
+      "title": "Căn hộ chung cư Cửu Long cho thuê thì phải có sẵn nội thất đúng không?",
+      "publisher": "Thư Viện Nhà Đất",
+      "url": "https://thuviennhadat.vn/hoi-dap/can-ho-chung-cu-cuu-long-cho-thue-thi-phai-co-san-noi-that-dung-khong-737372.html"
+    },
+    {
+      "title": "Full nội thất là gì? Nhà full nội thất gồm những gì?",
+      "publisher": "Thư Viện Nhà Đất",
+      "url": "https://thuviennhadat.vn/cam-nang-nha-dat/full-noi-that-la-gi-nha-full-noi-that-gom-nhung-gi-679520.html"
+    },
+    {
+      "title": "Renting expat accommodation in Vietnam",
+      "publisher": "Expat Arrivals",
+      "url": "https://www.expatarrivals.com/asia-pacific/vietnam/accommodation-vietnam"
+    }
+  ],
+  "related": [
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-18",
+  "images": {
+    "hero": {
+      "id": "f3d64e17d2f6dd23a10ea08fdb6f7277ee32889bfe34f354390f9e0949656671",
+      "w": 1672,
+      "h": 941,
+      "alt": "Three furnished apartment interiors of different sizes stand against a stylized city skyline and tropical greenery.",
+      "caption": "Furnished apartments of different sizes in Ho Chi Minh City."
+    },
+    "figures": [
+      {
+        "id": "4ba6918a9c10046c9ce71cd1d773e193dfed5664dc401b6217dc4d479d9dc97d",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-much-is-rent-in-ho-chi-minh-city",
+        "alt": "Four illustrated apartment layouts show a studio and homes with one, two and three separate bedrooms.",
+        "caption": "Conceptual layouts from a studio to a three-bedroom apartment."
+      },
+      {
+        "id": "dea1d47a4fe38eedcda61a0ae9d4e5d9bae78c860771f90d2c6d32385e785ab9",
+        "w": 1448,
+        "h": 1086,
+        "after": "fully-furnished-basic-furnished-or-unfurnished",
+        "alt": "Three matching rooms show a furnished living space, a room with a built-in cabinet and an empty room.",
+        "caption": "Conceptual examples of fully furnished, basic furnished and unfurnished spaces."
+      }
+    ]
+  }
+}

@@ -4,13 +4,13 @@
   "description": "Rents in Ho Chi Minh City, Hanoi and Da Nang compared: home types, the areas expats rent in, 12-month leases, deposits and what landlords may charge for power.",
   "h1": "Housing in Vietnam for expats: renting in Ho Chi Minh City, Hanoi and Da Nang compared",
   "eyebrow": "Housing",
-  "intro": "Housing in Vietnam for expats usually means a furnished apartment on a 12-month lease with one month's deposit, in areas such as Thao Dien in Ho Chi Minh City, Tay Ho in Hanoi or Son Tra in Da Nang. Rents vary far more by area than by city: on 1 December 2026, eno.vn's HCMC Rent Index put the District 2 one-bedroom median at more than twice Binh Thanh's. Since 25 May 2026, a landlord who charges more than EVN's regulated electricity price can be fined.",
+  "intro": "Housing in Vietnam for expats usually means a furnished apartment on a 12-month lease with one month's deposit, in areas such as Thao Dien in Ho Chi Minh City, Tay Ho in Hanoi or Son Tra in Da Nang. Rents vary far more by area than by city: on 18 December 2026, eno.vn's HCMC Rent Index put the District 2 one-bedroom median at more than twice Binh Thanh's. Since 25 May 2026, a landlord who charges more than EVN's regulated electricity price can be fined.",
   "keyPoints": [
-    "On 1 December 2026 the eno.vn HCMC Rent Index put the citywide median asking rent at {{vnd:4000000}} for a studio, {{vnd:15000000}} for a one-bedroom and {{vnd:25500000}} for a two-bedroom flat.",
+    "On 18 December 2026 the eno.vn HCMC Rent Index put the citywide median asking rent at {{vnd:4500000}} for a studio, {{vnd:9300000}} for a one-bedroom and {{vnd:21920000}} for a two-bedroom flat. In December 2026 most listings in the index were one partner's studios and serviced rooms, so the citywide studio and one-bedroom figures mostly reflect that mix; the two-bedroom figure and the district comparison say more about what a typical flat costs.",
     "The usual terms are a **12-month lease** and **one month's deposit**, plus the first month's rent in advance. Serviced apartments and expensive furnished flats often ask for two months' deposit.",
     "The rent you are quoted often leaves out the building management fee, internet and electricity. Before you sign, get in writing who pays each one.",
     "Since 1 November 2026, EVN's household tariff has run from {{vnd:1901}} to {{vnd:3844}} per kWh before VAT. Since 25 May 2026, a landlord who charges you more than the regulated price faces a fine of {{vnd:20000000-30000000}}.",
-    "On 1 December 2026, small studios of about 20 m² were the cheapest homes listed on eno.vn in all three cities. Flats in the expat areas cost several times as much."
+    "On 1 December 2026, studios of about 20 m² listed on eno.vn asked {{vnd:2400000-7000000}} in Hanoi and {{vnd:5000000-13000000}} in Da Nang. Flats in the expat areas asked several times as much."
   ],
   "sections": [
     {
@@ -19,11 +19,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Small studios are the cheapest homes in all three cities. The real price differences come from the area and the size of home. Expat-area one-bedrooms and family flats cost several times as much as a studio, in all three cities. The table below uses eno.vn's own data, all dated 1 December 2026."
+          "text": "No single city is always cheaper. In all three cities, a small studio rents for a fraction of what a flat in an expat area costs, so the area and the size of home matter more than the city. The table below uses eno.vn's own data: the Ho Chi Minh City figures are dated 18 December 2026, and the Hanoi and Da Nang figures 1 December 2026."
         },
         {
           "type": "table",
-          "caption": "Asking rents a month, from the eno.vn HCMC Rent Index snapshot of 1 December 2026 and eno.vn's Hanoi and Da Nang rental listings read on 1 December 2026",
+          "caption": "Asking rents a month, from the eno.vn HCMC Rent Index snapshot of 18 December 2026 and eno.vn's Hanoi and Da Nang rental listings read on 1 December 2026",
           "headers": [
             "Home type",
             "Ho Chi Minh City",
@@ -33,25 +33,25 @@
           "rows": [
             [
               "Small studio or room (about 20 m²)",
-              "Citywide studio median {{vnd:4000000}}",
+              "Citywide studio median {{vnd:4500000}} (18 December 2026)",
               "Listings from {{vnd:2400000}} to {{vnd:7000000}} (Dong Da, Tay Ho, Thanh Xuan)",
               "Listings from {{vnd:5000000}} to {{vnd:13000000}} (Lien Chieu, Cam Le, Ngu Hanh Son)"
             ],
             [
               "One-bedroom flat",
-              "Citywide median {{vnd:15000000}}; District 2 median {{vnd:24900000}}",
+              "Citywide median {{vnd:9300000}}; District 2 median {{vnd:24875000}} (18 December 2026)",
               "Heritage West Lake (Tay Ho), 45 m²: {{vnd:15470000}}; Thanh Xuan, 35 m²: {{vnd:7000000}}",
               "Ngu Hanh Son, 70 m²: {{vnd:28070000}}"
             ],
             [
               "Two-bedroom flat",
-              "Citywide median {{vnd:25500000}}",
+              "Citywide median {{vnd:21920000}} (18 December 2026)",
               "Vinhomes Symphony (Long Bien), 71 m²: {{vnd:14700000}}; Dong Da, 88 m²: {{vnd:34810000}}",
               "Listings from {{vnd:25780000}} to {{vnd:38640000}} (Cam Le, Hai Chau, Son Tra, Ngu Hanh Son)"
             ],
             [
               "Family flat, house or villa",
-              "Citywide house median {{vnd:67200000}}",
+              "Citywide house median {{vnd:65000000}} (18 December 2026)",
               "Ciputra three-bedrooms from {{vnd:23200000}} to {{vnd:51570000}}; Vinhomes Riverside villas from {{vnd:64430000}}",
               "Thanh Khe three-bedroom house {{vnd:18050000}}; villas from {{vnd:36090000}} to {{vnd:84300000}}"
             ]
@@ -109,7 +109,7 @@
         },
         {
           "type": "p",
-          "text": "Rooms barely show up in the index. On 1 December 2026 the HCMC Rent Index had too few room listings to publish a room median. Most small units on eno.vn are listed as studios."
+          "text": "Rooms barely show up in the index. On 18 December 2026 the HCMC Rent Index had too few room listings to publish a room median. Most small units on eno.vn are listed as studios."
         }
       ]
     },
@@ -119,11 +119,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 1 December 2026, District 1 and District 2 (Thao Dien, now part of Thu Duc) had the highest one-bedroom medians in the eno.vn HCMC Rent Index. District 7 (Phu My Hung) cost less: its two-bedroom median was under half District 1's. One-bedrooms in Binh Thanh, Phu Nhuan and Tan Binh cost between about a third and a half of District 1 or 2. The [eno.vn HCMC Rent Index](/hcmc-rent-index) is eno.vn's own table of median asking rents for the homes listed on eno.vn, by district and type of home, and it is updated regularly."
+          "text": "On 18 December 2026, District 1 and District 2 (Thao Dien, now part of Thu Duc) had the highest one-bedroom medians in the eno.vn HCMC Rent Index. District 7 (Phu My Hung) cost less: its two-bedroom median was under half District 1's on 18 December 2026. On the same date, one-bedrooms in Binh Thanh, Phu Nhuan and Tan Binh cost between about a third and a half of District 1 or 2. The [eno.vn HCMC Rent Index](/hcmc-rent-index) is eno.vn's own table of median asking rents for the homes listed on eno.vn, by district and type of home, and it is updated regularly."
         },
         {
           "type": "table",
-          "caption": "Median monthly asking rent by district, eno.vn HCMC Rent Index snapshot of 1 December 2026 (— means fewer than 10 listings)",
+          "caption": "Median monthly asking rent by district, eno.vn HCMC Rent Index snapshot of 18 December 2026 (— means fewer than 10 listings)",
           "headers": [
             "Area",
             "Studio",
@@ -133,57 +133,65 @@
           "rows": [
             [
               "District 1",
-              "{{vnd:5800000}}",
+              "{{vnd:5500000}}",
               "{{vnd:23000000}}",
               "{{vnd:35600000}}"
             ],
             [
               "District 2 (Thu Duc)",
               "—",
-              "{{vnd:24900000}}",
+              "{{vnd:24875000}}",
               "{{vnd:30000000}}"
             ],
             [
               "District 7 (Phu My Hung)",
+              "{{vnd:5700000}}",
               "—",
-              "—",
-              "{{vnd:16400000}}"
+              "{{vnd:16800000}}"
             ],
             [
               "District 3",
-              "{{vnd:6400000}}",
-              "{{vnd:12500000}}",
+              "{{vnd:5500000}}",
+              "{{vnd:9000000}}",
               "—"
             ],
             [
               "Binh Thanh",
               "{{vnd:5400000}}",
-              "{{vnd:10500000}}",
-              "{{vnd:23300000}}"
+              "{{vnd:9200000}}",
+              "{{vnd:10300000}}"
             ],
             [
               "Tan Binh",
               "{{vnd:5000000}}",
-              "{{vnd:7400000}}",
-              "—"
+              "{{vnd:6800000}}",
+              "{{vnd:8700000}}"
             ],
             [
               "Phu Nhuan",
-              "{{vnd:6500000}}",
+              "{{vnd:5800000}}",
               "{{vnd:7500000}}",
-              "{{vnd:9300000}}"
+              "{{vnd:9800000}}"
             ],
             [
               "Citywide",
-              "{{vnd:4000000}}",
-              "{{vnd:15000000}}",
-              "{{vnd:25500000}}"
+              "{{vnd:4500000}}",
+              "{{vnd:9300000}}",
+              "{{vnd:21920000}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "The 1 December 2026 snapshot pooled listings from GoPlus, Housing Saigon, JHouse and Saigon Cribs, all official eno.vn partners, along with homes posted by eno.vn members. In that snapshot only District 2 (Thu Duc) had enough whole houses listed to publish a district house median, {{vnd:51600000}}. The citywide house median was {{vnd:67200000}}."
+          "text": "In December 2026 most listings in the index were one partner's studios and serviced rooms, so the citywide studio and one-bedroom figures mostly reflect that mix; the two-bedroom figure and the district comparison say more about what a typical flat costs."
+        },
+        {
+          "type": "p",
+          "text": "The 18 December 2026 snapshot pooled listings from official eno.vn partners, among them Housing Saigon, JHouse and Saigon Cribs, along with homes posted by eno.vn members. In that snapshot only District 2 ({{vnd:51600000}}) and Thu Duc City ({{vnd:54100000}}) had enough whole houses listed to publish a district house median. The citywide house median on 18 December 2026 was {{vnd:65000000}}."
+        },
+        {
+          "type": "p",
+          "text": "To see whole flats and houses in this city, two official eno.vn partners list them on eno.vn: [Housing Saigon](/housingsaigon) has apartments and houses to rent in Ho Chi Minh City, short stays too, and [Saigon Cribs](/saigoncribs) has apartments, houses and offices to rent in Ho Chi Minh City."
         },
         {
           "type": "callout",
@@ -216,7 +224,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "In Da Nang, expats mainly rent in three areas: An Thuong, near the beach; Hai Chau, the city centre; and the Son Tra peninsula. According to Expat.com's guide (updated April 2025), these are the three areas expats prefer. On 1 December 2026, the wards with the most listings in eno.vn's Da Nang rentals were Lien Chieu, Hai Chau, Thanh Khe, Ngu Hanh Son and Hoa Xuan."
+          "text": "In Da Nang, expats mainly rent in three areas: An Thuong, near the beach; Hai Chau, the city centre; and the Son Tra peninsula. According to [Expat.com's guide](https://www.expat.com/en/guide/asia/vietnam/da-nang/9088-accommodation-in-da-nang.html) (updated April 2025), these are the three areas expats prefer. On 1 December 2026, the wards with the most listings in eno.vn's Da Nang rentals were Lien Chieu, Hai Chau, Thanh Khe, Ngu Hanh Son and Hoa Xuan."
         },
         {
           "type": "p",
@@ -265,11 +273,11 @@
         },
         {
           "type": "p",
-          "text": "EVN (Vietnam Electricity), the state utility, bills homes on a five-tier tariff. The tariff structure is set by Decision 14/2025/QĐ-TTg and the prices by the Ministry of Industry and Trade's Decision 2892/QĐ-BCT. According to Báo Văn Hóa, as of 1 November 2026 the tiers are as follows. Each price applies only to the kWh used within that tier."
+          "text": "EVN (Vietnam Electricity), the state utility, bills homes on a five-tier tariff. The tariff structure is set by Decision 14/2025/QĐ-TTg and the prices by the Ministry of Industry and Trade's Decision 2892/QĐ-BCT. According to [Báo Văn Hóa](https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html), as of 1 November 2026 the tiers are as follows. Each price applies only to the kWh used within that tier."
         },
         {
           "type": "table",
-          "caption": "EVN household electricity tariff from 1 November 2026, per kWh, before VAT (Báo Văn Hóa, read 1 December 2026)",
+          "caption": "EVN household electricity tariff from 1 November 2026, per kWh, before VAT ([Báo Văn Hóa](https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html), read 1 December 2026)",
           "headers": [
             "Tier",
             "Monthly use",
@@ -309,7 +317,7 @@
         },
         {
           "type": "p",
-          "text": "No. Where the landlord buys power at the household price, the landlord may not charge tenants more than the regulated price. Decree 133/2026/NĐ-CP, in force since 25 May 2026, fines a landlord who does this {{vnd:20000000-30000000}}. According to Báo Văn Hóa, the landlord must also refund the overcharge. The occupant rules are in [Circular 60/2025/TT-BCT](https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html), Article 12 clause 5. A family that rents gets one full household allowance. For students and workers who are not one family, every four people count as one household. When the lease is under 12 months and the landlord cannot declare all the occupants, the whole meter is charged at the tier 2 price (101–200 kWh). According to LuatVietnam, the tier 2 price has been {{vnd:2289}} per kWh before VAT since 1 November 2026."
+          "text": "No. Where the landlord buys power at the household price, the landlord may not charge tenants more than the regulated price. Decree 133/2026/NĐ-CP, in force since 25 May 2026, fines a landlord who does this {{vnd:20000000-30000000}}, according to [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html). According to Báo Văn Hóa, the landlord must also refund the overcharge. The occupant rules are in [Circular 60/2025/TT-BCT](https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html), Article 12 clause 5. A family that rents gets one full household allowance. For students and workers who are not one family, every four people count as one household. When the lease is under 12 months and the landlord cannot declare all the occupants, the whole meter is charged at the tier 2 price (101–200 kWh). According to [LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/bang-gia-dien-sinh-hoat-883-96993-article.html), the tier 2 price has been {{vnd:2289}} per kWh before VAT since 1 November 2026."
         },
         {
           "type": "callout",
@@ -344,7 +352,7 @@
             },
             {
               "title": "Message the poster",
-              "text": "Ask in eno.vn chat whether the home is still available, and ask about the deposit, the lease length, the management fee, internet and the electricity rate per kWh. An official partner such as GoPlus answers its own listings there. On a linked listing, the button opens the original posting on the site it came from."
+              "text": "Ask in eno.vn chat whether the home is still available, and ask about the deposit, the lease length, the management fee, internet and the electricity rate per kWh. An official eno.vn partner such as [Housing Saigon](/housingsaigon) or [Saigon Cribs](/saigoncribs) answers its own listings there. On a linked listing, the button opens the original posting on the site it came from."
             },
             {
               "title": "View the home, then pay",
@@ -373,7 +381,7 @@
   "faqs": [
     {
       "q": "How much is housing rent in Vietnam for expats?",
-      "a": "Housing rent in Vietnam depends far more on the area than on the city. On 1 December 2026, eno.vn's HCMC Rent Index put the median one-bedroom asking rent in District 2 at more than twice the Binh Thanh median. In all three big cities, small studios were the cheapest homes listed on eno.vn. The district and city tables above give the figures."
+      "a": "Housing rent in Vietnam depends far more on the area than on the city. On 18 December 2026, eno.vn's HCMC Rent Index put the median one-bedroom asking rent in District 2 at more than twice the Binh Thanh median. In all three big cities, a small studio of about 20 m² asks a fraction of the rent of a flat in an expat area. The district and city tables above give the figures."
     },
     {
       "q": "What is expat housing in Vietnam?",
@@ -381,7 +389,7 @@
     },
     {
       "q": "Which city in Vietnam has the cheapest rent?",
-      "a": "No one city in Vietnam is always cheapest for rent. On 1 December 2026, small studios of about 20 m² were the cheapest homes listed on eno.vn in Ho Chi Minh City, Hanoi and Da Nang alike. What changes the price most is the area: expat areas cost several times more than outer wards in every city."
+      "a": "No one city in Vietnam is always cheapest for rent. In eno.vn's rental listings read on 1 December 2026, studios of about 20 m² in Ho Chi Minh City, Hanoi and Da Nang all asked a fraction of what flats in the expat areas asked. What changes the price most is the area: expat areas cost several times more than outer wards in every city."
     },
     {
       "q": "How long is a rental lease in Vietnam?",
@@ -449,7 +457,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "moving-to-vietnam-with-family-as-a-teacher"
   ],
-  "lastChecked": "2026-12-04",
+  "lastChecked": "2026-12-18",
   "images": {
     "hero": {
       "id": "09211b51fb000093bc2cbd6a49f0db028a49348659928a78f819fd10038a0d18",

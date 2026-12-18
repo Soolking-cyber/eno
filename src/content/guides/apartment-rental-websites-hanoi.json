@@ -4,7 +4,7 @@
   "description": "Hanoi rental websites for expats compared: English, owner or agent listings, serviced vs furnished stock, monthly or 12-month leases, deposits and fees.",
   "h1": "Websites for renting a furnished or serviced apartment in Hanoi as an expat",
   "eyebrow": "Renting in Hanoi",
-  "intro": "Furnished apartments in Hanoi for expats are listed by English-language agencies such as Hanoi Real Estate, which said in December 2026 that most of its leases run at least 12 months. They are also listed on portals, in Facebook groups and on eno.vn. eno.vn publishes this guide and is one of the sites described. eno.vn shows listings in 11 languages. This guide sets out what each channel offers, what a serviced apartment includes, and what deposits and lease lengths to expect.",
+  "intro": "Furnished apartments in Hanoi for expats are listed by English-language agencies such as Hanoi Real Estate, which said in December 2026 that most of its leases run at least 12 months. They are also listed on portals, in Facebook groups and on eno.vn. eno.vn publishes this guide and is one of the sites described. eno.vn has 23 languages: chat and listings posted since 2 December 2026 are machine-translated into all of them; older listings are in 11.",
   "keyPoints": [
     "Agencies with English-speaking staff, such as [Hanoi Real Estate](https://hanoirealestate.com.vn/) and [Alpha Housing](https://www.alphahousing.vn/), focus on furnished and serviced homes for expats. Hanoi Real Estate says its search help costs tenants nothing (read 9 December 2026).",
     "Vietnamese portals such as [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-ha-noi) list cheaper flats, some marked \"chính chủ\" (posted by the owner). On 9 December 2026 the first page of its Hanoi apartment listings ran from {{vnd:3800000}} to {{vnd:15000000}} a month.",
@@ -34,7 +34,7 @@
           "rows": [
             [
               "**eno.vn** (this site): a classifieds marketplace with a Hanoi filter on [its rentals page](/c/rentals)",
-              "Listings translated into 11 languages; chat is machine-translated",
+              "23 languages. Chat and listings posted since 2 December 2026 are machine-translated into all 23; older listings are in 11",
               "Owners and official partner agencies post listings. The Hanoi listings shown on 9 December 2026 carried an \"Official partner\" label",
               "Apartments and houses in Tây Hồ, Ba Đình, Long Biên, Cầu Giấy, Hoàn Kiếm and other areas",
               "The Hanoi page names no renter fees. You message the lister and deal with them directly"
@@ -317,7 +317,7 @@
         {
           "type": "ul",
           "items": [
-            "Rental websites in Ho Chi Minh City: see [websites to rent an apartment in Ho Chi Minh City](/guides/best-apartment-rental-websites-ho-chi-minh-city).",
+            "Rental websites in Ho Chi Minh City: see [websites to rent an apartment in Ho Chi Minh City](/guides/best-apartment-rental-websites-ho-chi-minh-city). If you are moving on to Saigon, [Housing Saigon](/housingsaigon), an official eno.vn partner, lists apartments and houses to rent in Ho Chi Minh City, short stays too.",
             "Viewing checklists, bills and the landlord's residence declaration: see [renting an apartment in Vietnam as a foreigner](/renting-an-apartment-vietnam-foreigner).",
             "Prices and sub-areas within Tây Hồ: see [apartment for rent in Tây Hồ](/guides/apartment-for-rent-in-tay-ho).",
             "Disputes over a lease: a lawyer or your ward's mediation team, not a listing site, decides these."
@@ -345,7 +345,7 @@
     },
     {
       "q": "I'm moving to Hanoi next month for work and don't speak Vietnamese. Where should I look for a furnished flat?",
-      "a": "A newcomer to Hanoi who does not speak Vietnamese can start with agencies that have English-speaking consultants, such as Hanoi Real Estate or Alpha Housing. Expat.com's English housing ads and eno.vn, which translates listings into 11 languages, are other options. Book a furnished month on Airbnb or in a serviced apartment first. Then view flats in person before paying any deposit."
+      "a": "A newcomer to Hanoi who does not speak Vietnamese can start with agencies that have English-speaking consultants, such as Hanoi Real Estate or Alpha Housing. Expat.com's English housing ads and eno.vn, which machine-translates chat and listings posted since 2 December 2026 into 23 languages (older listings are in 11), are other options. Book a furnished month on Airbnb or in a serviced apartment first. Then view flats in person before paying any deposit."
     },
     {
       "q": "I'm signing a 12-month lease in Tay Ho. How much deposit is normal?",
@@ -411,7 +411,7 @@
   "related": [
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-09",
+  "lastChecked": "2026-12-18",
   "images": {
     "hero": {
       "id": "1dd5731d1cddbb05b47b27a704ea76c168d4186d24cacd5512bbc2f09b12d3da",

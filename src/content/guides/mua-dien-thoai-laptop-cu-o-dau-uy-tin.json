@@ -54,7 +54,7 @@
               "CellphoneS (cellphones.com.vn)",
               "Chuỗi có mục \"hàng cũ\" cho điện thoại và laptop",
               "Người mua muốn được bảo hành màn hình và nguồn trong 6 tháng",
-              "Trang web tiếng Việt. Có thể mua thêm bảo hành mở rộng với chi phí phát sinh",
+              "Trang web bằng tiếng Việt. [Trang điện thoại cũ](https://cellphones.com.vn/hang-cu/dien-thoai.html) của họ cho biết người mua có thể mua thêm \"gói bảo hành rơi vỡ mở rộng\". Trang này không nêu điều khoản hay giá của các gói đó",
               "Hotline (7:30 đến 22:00 cho bán hàng và bảo hành, theo trang của cửa hàng), hỏi đáp trực tuyến, cửa hàng"
             ],
             [
@@ -128,7 +128,7 @@
             [
               "CellphoneS",
               "Đổi 1 đổi 1 trong 30 ngày nếu máy lỗi phần cứng do nhà sản xuất",
-              "Nguồn và màn hình được bảo hành 6 tháng tại CellphoneS (điện thoại). Laptop cũ được bảo hành đến 6 tháng, gồm cả màn hình và nguồn",
+              "Bảo hành nguồn và màn hình 6 tháng tại CellphoneS (điện thoại). Laptop cũ được bảo hành tối đa 6 tháng, bao gồm cả màn hình và nguồn. Trang điện thoại cũ của họ cũng nhắc đến các gói bảo hành rơi vỡ mở rộng tùy chọn, nhưng trang đó không nêu điều khoản hay giá",
               "Trang điện thoại cũ của cửa hàng ghi hỗ trợ đổi trả trong 7 ngày"
             ],
             [
@@ -145,13 +145,17 @@
         },
         {
           "type": "p",
-          "text": "Theo trang chính sách đổi trả của FPT Shop tính đến tháng 11 năm 2026, FPT Shop áp dụng cho thiết bị cũ cùng mức phí trả hàng như thiết bị mới. Biểu phí đó ghi 2% cho bao bì, 5% cho mỗi phụ kiện và 10% cho vết xước nhìn thấy được. Mức khấu hao 30% chỉ áp dụng cho trường hợp trả hàng vì đổi ý, mà FPT Shop không nhận với thiết bị cũ. Máy bị xước màn hình thì không trả được."
+          "text": "Theo [trang chính sách đổi trả](https://fptshop.com.vn/ho-tro/chinh-sach-doi-san-pham) của FPT Shop tính đến tháng Mười Một năm 2026, chuỗi này thu phí trả hàng với máy cũ giống như với máy mới. Biểu phí ghi 2% cho hộp, 5% cho mỗi phụ kiện và 10% cho vết trầy xước nhìn thấy được. Mức khấu hao 30% chỉ áp dụng khi khách đổi ý muốn trả máy, trường hợp mà FPT Shop không chấp nhận với máy cũ."
+        },
+        {
+          "type": "p",
+          "text": "FPT Shop từ chối nhận trả máy khi màn hình bị trầy. [Chính sách đổi trả](https://fptshop.com.vn/ho-tro/chinh-sach-doi-san-pham) của họ, được kiểm tra lại vào ngày 18 tháng Mười Hai năm 2026, yêu cầu \"màn hình không trầy xước\" và ghi rõ trường hợp \"Xước màn hình\" không đủ điều kiện trả máy."
         },
         {
           "type": "callout",
           "tone": "tip",
-          "title": "Hãy yêu cầu ghi bảo hành bằng văn bản",
-          "text": "FPT Shop cho biết thời hạn bảo hành của từng máy được in trên hóa đơn bán hàng. Ở bất kỳ cửa hàng nào, hãy lấy hóa đơn hoặc phiếu bảo hành ghi rõ mẫu máy và số IMEI hoặc số sê-ri trước khi rời quầy."
+          "title": "Yêu cầu bảo hành bằng văn bản",
+          "text": "FPT Shop cho biết thời hạn bảo hành của từng máy được in trên hóa đơn bán hàng. Dù mua ở cửa hàng nào, hãy lấy hóa đơn hoặc phiếu bảo hành ghi rõ mẫu máy và số IMEI hoặc số serial trước khi rời đi."
         }
       ]
     },
@@ -180,7 +184,7 @@
             [
               "Điện Thoại Vui",
               "Xiaomi Redmi Note 11 4GB/128GB, \"Cũ xước cấn\" (có xước)",
-              "{{vnd:1490000}}"
+              "{{vnd:1490000}}, ghi \"Sắp về hàng\", hiện chưa có hàng"
             ],
             [
               "Điện Thoại Vui",
@@ -190,12 +194,12 @@
             [
               "Thế Giới Di Động",
               "Vivo V70 FE 5G 8GB/256GB",
-              "{{vnd:7260000}}"
+              "Từ {{vnd:7260000}}"
             ],
             [
               "Thế Giới Di Động",
               "Samsung Galaxy S26 Ultra 12GB/512GB",
-              "{{vnd:28160000}}"
+              "Từ {{vnd:28160000}}"
             ],
             [
               "FPT Shop",
@@ -246,7 +250,15 @@
         },
         {
           "type": "p",
-          "text": "Ngày 29 tháng 11 năm 2026, điện thoại cũ ở bốn chuỗi cửa hàng có giá khởi điểm {{vnd:1490000}} (Điện Thoại Vui) và laptop cũ khởi điểm {{vnd:3090000}} (CellphoneS). Về các mẫu điện thoại, quy định mạng và giá máy mới, xem [mua điện thoại ở Việt Nam](/huong-dan/mua-dien-thoai-o-dau-uy-tin). Về các mẫu laptop cũ, xem [laptop cũ HP hay Lenovo](/huong-dan/nen-mua-laptop-cu-hp-hay-lenovo)."
+          "text": "Ngày 29 tháng Mười Một năm 2026, chiếc điện thoại cũ rẻ nhất tại bốn chuỗi là Redmi Note 11 của Điện Thoại Vui giá {{vnd:1490000}}, nhưng máy được ghi \"Sắp về hàng\", tức là chưa có hàng. Trong số điện thoại của các chuỗi trong bảng đang được bán, rẻ nhất là máy trưng bày Redmi 15C của FPT Shop giá {{vnd:2815344}}. Laptop cũ tại bốn chuỗi có giá từ {{vnd:3090000}} (CellphoneS). Thế Giới Di Động hiển thị giá máy cũ dưới dạng giá \"Từ\", nên giá của từng máy cụ thể có thể cao hơn."
+        },
+        {
+          "type": "p",
+          "text": "Giá thay đổi rất nhanh. Ngày 18 tháng Mười Hai năm 2026, [trang điện thoại cũ của Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/dien-thoai-cu) không còn đăng Redmi Note 11, và chiếc rẻ nhất không ghi sắp về hàng là Samsung Galaxy A07 4GB/128GB giá {{vnd:3090000}}. Cùng ngày, [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra) niêm yết Vivo V70 FE 5G 8GB/256GB từ {{vnd:6780000}} và Galaxy S26 Ultra 12GB/512GB từ {{vnd:26960000}}."
+        },
+        {
+          "type": "p",
+          "text": "Về các mẫu điện thoại, quy định mạng di động và giá máy mới, xem [mua điện thoại ở Việt Nam](/huong-dan/mua-dien-thoai-o-dau-uy-tin). Về các mẫu laptop cũ, xem [laptop cũ HP hay Lenovo](/huong-dan/nen-mua-laptop-cu-hp-hay-lenovo)."
         }
       ]
     },
@@ -260,14 +272,14 @@
         },
         {
           "type": "p",
-          "text": "Ngày 29 tháng 11 năm 2026, [danh mục Đồ điện tử](/c/electronics) có khoảng 3.577 tin đăng, trong đó có 1.766 điện thoại và 243 laptop. Một số tin được gắn nhãn là tin của đối tác chính thức. Thiết bị cũ của các cửa hàng đối tác nằm cạnh tin của người bán cá nhân, ví dụ các máy ThinkPad, MacBook Air và iPhone 13 của một người bán ở Thảo Điền trong bảng giá ở trên."
+          "text": "Ngày 29 tháng Mười Một năm 2026, [danh mục Điện tử](/c/electronics) có khoảng 3.577 tin đăng, gồm 1.766 điện thoại và 243 laptop. Một số tin được gắn nhãn tin đăng của đối tác chính thức. Máy cũ của các cửa hàng đối tác nằm cạnh tin đăng của người bán cá nhân, chẳng hạn các máy ThinkPad, MacBook Air và iPhone 13 của một người bán ở Thảo Điền trong bảng giá phía trên. [HAGA Smartech](/hagasmartech), đối tác chính thức của eno.vn, đăng bán điện thoại và laptop, đồng thời nhận sửa iPhone, Samsung và MacBook."
         },
         {
           "type": "ul",
           "items": [
             "Đăng tin trên eno.vn là miễn phí. Muốn bán thiết bị của mình, hãy [đăng tin](/post). Nếu bạn sắp rời Việt Nam, xem [bán đồ trước khi rời Việt Nam](/selling-up-before-you-leave-vietnam).",
             "Bạn nhắn tin cho người bán trong phần trò chuyện của eno.vn sau khi đăng nhập. Hãy giữ cuộc trao đổi ở đó để có bằng chứng về những gì đã thỏa thuận.",
-            "eno.vn không tham gia vào giao dịch mua bán. Giá cả, thanh toán và giao nhận là việc giữa bạn và người bán."
+            "eno.vn không tham gia vào giao dịch mua bán. Giá, thanh toán và giao nhận do bạn và người bán tự thỏa thuận. **eno.vn không giữ tiền**, nên không thể hoàn tiền hay hủy khoản chuyển khoản bạn đã gửi cho người bán."
           ]
         }
       ]
@@ -286,8 +298,9 @@
             "**Gặp trực tiếp** ở nơi đông người, ban ngày. Với chiếc laptop đắt tiền, hãy đi cùng một người khác.",
             "**Không đặt cọc khi chưa xem hàng.** Hãy dừng lại nếu gặp yêu cầu đặt cọc hoặc đóng phí, giá thấp hơn thị trường quá nhiều, bị thúc ép quyết định nhanh, hoặc người bán muốn gửi hàng khi bạn chưa xem máy.",
             "**Chỉ trả một lần, khi nhận máy.** Kiểm tra tiền chuyển khoản đã thật sự vào tài khoản trong ứng dụng ngân hàng, vì ảnh chụp màn hình có thể bị làm giả.",
-            "**Không chia sẻ mã OTP** hay mã ngân hàng, và hãy cẩn thận nếu người bán rủ bạn sang Zalo, Messenger hoặc Telegram trước khi thống nhất các điều cơ bản.",
-            "Đọc [trang an toàn](/safety) của eno.vn để xem danh sách kiểm tra đầy đủ."
+            "**Tiền đã chuyển không thể lấy lại qua eno.vn.** eno.vn không giữ tiền, nên không thể hoàn lại hay hủy khoản thanh toán bạn đã gửi cho người bán.",
+            "**Tuyệt đối không chia sẻ mã OTP** hay mã ngân hàng, và hãy cảnh giác nếu người bán kéo bạn sang Zalo, Messenger hoặc Telegram trước khi hai bên thống nhất những điều cơ bản.",
+            "Đọc [trang an toàn](/safety) của eno.vn để xem đầy đủ danh sách kiểm tra."
           ]
         },
         {
@@ -449,7 +462,7 @@
     "leaving-vietnam-checklist-for-teachers",
     "banking-and-sending-money-home-from-vietnam"
   ],
-  "lastChecked": "2026-12-06",
+  "lastChecked": "2026-12-18",
   "images": {
     "hero": {
       "id": "1ddf150720ac2bf7e895414c6149ee7c47207fbe224ab14de77d839fc5d39d03",

@@ -1,133 +1,129 @@
 {
   "slug": "nha-o-cho-nguoi-nuoc-ngoai-tai-viet-nam",
-  "title": "Nhà ở cho người nước ngoài: TP.HCM, Hà Nội, Đà Nẵng",
-  "description": "Giá thuê nhà cho người nước ngoài ở TP.HCM, Hà Nội, Đà Nẵng: loại nhà, khu vực, hợp đồng 12 tháng, tiền cọc, tiền điện theo giá EVN và thuế chủ nhà.",
-  "h1": "Nhà ở cho người nước ngoài tại Việt Nam: so sánh thuê nhà ở TP.HCM, Hà Nội và Đà Nẵng",
-  "eyebrow": "Thuê nhà",
-  "intro": "Người nước ngoài ở Việt Nam thường thuê căn hộ có nội thất, ký hợp đồng 12 tháng và đặt cọc một tháng, ở các khu như Thảo Điền (TP.HCM), Tây Hồ (Hà Nội) hay Sơn Trà (Đà Nẵng). Khu vực làm giá thuê chênh nhau nhiều hơn là thành phố. Ngày 1/12/2026, Chỉ số giá thuê TP.HCM của eno.vn cho thấy giá chào thuê trung vị căn 1 phòng ngủ ở Quận 2 cao hơn gấp đôi Bình Thạnh. Từ 25/5/2026, chủ nhà thu tiền điện cao hơn giá quy định có thể bị phạt.",
+  "title": "Nhà ở cho người nước ngoài: so sánh 3 thành phố Việt Nam 2026",
+  "description": "So sánh giá thuê nhà ở TP. Hồ Chí Minh, Hà Nội và Đà Nẵng: loại nhà, khu người nước ngoài hay thuê, hợp đồng 12 tháng, tiền cọc và mức tiền điện chủ nhà được thu.",
+  "h1": "Nhà ở cho người nước ngoài tại Việt Nam: so sánh việc thuê nhà ở TP. Hồ Chí Minh, Hà Nội và Đà Nẵng",
+  "eyebrow": "Nhà ở",
+  "intro": "Với người nước ngoài, nhà ở tại Việt Nam thường là căn hộ đầy đủ nội thất, thuê theo hợp đồng 12 tháng và đặt cọc một tháng, ở các khu như Thảo Điền (TP. Hồ Chí Minh), Tây Hồ (Hà Nội) hay Sơn Trà (Đà Nẵng). Giá thuê chênh lệch theo khu vực nhiều hơn hẳn so với giữa các thành phố: ngày 18/12/2026, HCMC Rent Index của eno.vn cho thấy giá trung vị căn hộ một phòng ngủ ở Quận 2 cao hơn gấp đôi ở Bình Thạnh. Từ ngày 25/5/2026, chủ nhà thu tiền điện cao hơn giá quy định của EVN có thể bị phạt.",
   "keyPoints": [
-    "Ngày 1/12/2026, Chỉ số giá thuê TP.HCM của eno.vn ghi nhận giá chào thuê trung vị toàn thành phố là {{vnd:4000000}} cho studio, {{vnd:15000000}} cho căn 1 phòng ngủ và {{vnd:25500000}} cho căn 2 phòng ngủ.",
-    "Thông lệ là **hợp đồng 12 tháng**, **cọc một tháng** và trả trước tiền thuê tháng đầu. Căn hộ dịch vụ và căn nội thất đắt tiền thường đòi cọc hai tháng.",
-    "Giá thuê được báo thường chưa gồm phí quản lý, internet và tiền điện. Hãy ghi rõ vào hợp đồng ai trả từng khoản trước khi ký.",
-    "Theo Báo Văn Hóa, từ 1/11/2026 giá điện sinh hoạt của EVN là {{vnd:1901}} đến {{vnd:3844}} một kWh, chưa gồm VAT. Từ 25/5/2026, chủ nhà thu cao hơn giá quy định bị phạt {{vnd:20000000-30000000}}.",
-    "Ngày 1/12/2026, studio nhỏ là loại nhà rẻ nhất đăng trên eno.vn ở cả TP.HCM, Hà Nội và Đà Nẵng. Căn hộ ở các khu người nước ngoài sống đắt hơn nhiều lần."
+    "Ngày 18/12/2026, HCMC Rent Index của eno.vn ghi nhận giá chào thuê trung vị toàn thành phố là {{vnd:4500000}} cho căn studio, {{vnd:9300000}} cho căn hộ một phòng ngủ và {{vnd:21920000}} cho căn hộ hai phòng ngủ. Trong tháng 12/2026, phần lớn tin đăng trong chỉ số là căn studio và phòng dịch vụ của một đối tác, nên số liệu studio và một phòng ngủ toàn thành phố chủ yếu phản ánh nhóm này; số liệu hai phòng ngủ và phần so sánh giữa các quận cho thấy rõ hơn giá của một căn hộ thông thường.",
+    "Điều khoản thường gặp là **hợp đồng 12 tháng** và **đặt cọc một tháng**, cộng thêm tiền thuê tháng đầu trả trước. Căn hộ dịch vụ và căn hộ có nội thất đắt tiền thường đòi cọc hai tháng.",
+    "Giá thuê được báo thường chưa gồm phí quản lý tòa nhà, internet và tiền điện. Trước khi ký, hãy yêu cầu ghi rõ bằng văn bản ai trả từng khoản.",
+    "Từ ngày 1/11/2026, biểu giá điện sinh hoạt của EVN dao động từ {{vnd:1901}} đến {{vnd:3844}} mỗi kWh, chưa gồm VAT. Từ ngày 25/5/2026, chủ nhà thu tiền điện của bạn cao hơn giá quy định sẽ bị phạt {{vnd:20000000-30000000}}.",
+    "Ngày 1/12/2026, các căn studio khoảng 20 m² đăng trên eno.vn chào giá {{vnd:2400000-7000000}} ở Hà Nội và {{vnd:5000000-13000000}} ở Đà Nẵng. Căn hộ ở các khu người nước ngoài chào giá cao hơn nhiều lần."
   ],
   "sections": [
     {
-      "id": "gia-thue-nha-ba-thanh-pho",
-      "title": "Người nước ngoài thuê nhà ở TP.HCM, Hà Nội, Đà Nẵng giá bao nhiêu?",
+      "id": "housing-rent-cost-by-city",
+      "title": "Thuê nhà ở TP. Hồ Chí Minh, Hà Nội và Đà Nẵng tốn bao nhiêu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Ở cả ba thành phố, studio nhỏ là loại nhà rẻ nhất. Chênh lệch giá thật sự đến từ khu vực và diện tích. Căn 1 phòng ngủ ở khu người nước ngoài sống và căn hộ gia đình đắt hơn studio nhiều lần. Bảng dưới đây dùng dữ liệu của chính eno.vn, tất cả lấy ngày 1/12/2026."
+          "text": "Không có thành phố nào luôn rẻ hơn. Ở cả ba thành phố, một căn studio nhỏ có giá thuê chỉ bằng một phần nhỏ so với căn hộ ở khu người nước ngoài, nên khu vực và diện tích nhà quan trọng hơn thành phố. Bảng dưới đây dùng dữ liệu của chính eno.vn: số liệu TP. Hồ Chí Minh tính đến ngày 18/12/2026, còn số liệu Hà Nội và Đà Nẵng là ngày 1/12/2026."
         },
         {
           "type": "table",
-          "caption": "Giá chào thuê mỗi tháng, theo Chỉ số giá thuê TP.HCM của eno.vn (bản ngày 1/12/2026) và tin cho thuê ở Hà Nội, Đà Nẵng trên eno.vn (xem ngày 1/12/2026)",
+          "caption": "Giá chào thuê mỗi tháng: HCMC Rent Index của eno.vn (18/12/2026) và tin cho thuê eno.vn tại Hà Nội, Đà Nẵng (xem 1/12/2026)",
           "headers": [
             "Loại nhà",
-            "TP.HCM",
+            "TP. Hồ Chí Minh",
             "Hà Nội",
             "Đà Nẵng"
           ],
           "rows": [
             [
-              "Studio hoặc phòng nhỏ (khoảng 20 m²)",
-              "Trung vị toàn thành phố {{vnd:4000000}}",
+              "Căn studio nhỏ hoặc phòng (khoảng 20 m²)",
+              "Trung vị căn studio toàn thành phố {{vnd:4500000}} (18/12/2026)",
               "Tin đăng từ {{vnd:2400000}} đến {{vnd:7000000}} (Đống Đa, Tây Hồ, Thanh Xuân)",
               "Tin đăng từ {{vnd:5000000}} đến {{vnd:13000000}} (Liên Chiểu, Cẩm Lệ, Ngũ Hành Sơn)"
             ],
             [
-              "Căn hộ 1 phòng ngủ",
-              "Trung vị toàn thành phố {{vnd:15000000}}; Quận 2 {{vnd:24900000}}",
+              "Căn hộ một phòng ngủ",
+              "Trung vị toàn thành phố {{vnd:9300000}}; trung vị Quận 2 {{vnd:24875000}} (18/12/2026)",
               "Heritage West Lake (Tây Hồ), 45 m²: {{vnd:15470000}}; Thanh Xuân, 35 m²: {{vnd:7000000}}",
               "Ngũ Hành Sơn, 70 m²: {{vnd:28070000}}"
             ],
             [
-              "Căn hộ 2 phòng ngủ",
-              "Trung vị toàn thành phố {{vnd:25500000}}",
+              "Căn hộ hai phòng ngủ",
+              "Trung vị toàn thành phố {{vnd:21920000}} (18/12/2026)",
               "Vinhomes Symphony (Long Biên), 71 m²: {{vnd:14700000}}; Đống Đa, 88 m²: {{vnd:34810000}}",
               "Tin đăng từ {{vnd:25780000}} đến {{vnd:38640000}} (Cẩm Lệ, Hải Châu, Sơn Trà, Ngũ Hành Sơn)"
             ],
             [
-              "Căn hộ gia đình, nhà nguyên căn, biệt thự",
-              "Trung vị nhà nguyên căn toàn thành phố {{vnd:67200000}}",
-              "Ciputra 3 phòng ngủ từ {{vnd:23200000}} đến {{vnd:51570000}}; biệt thự Vinhomes Riverside từ {{vnd:64430000}}",
-              "Nhà 3 phòng ngủ ở Thanh Khê {{vnd:18050000}}; biệt thự từ {{vnd:36090000}} đến {{vnd:84300000}}"
+              "Căn hộ gia đình, nhà nguyên căn hoặc biệt thự",
+              "Trung vị nhà nguyên căn toàn thành phố {{vnd:65000000}} (18/12/2026)",
+              "Căn ba phòng ngủ ở Ciputra từ {{vnd:23200000}} đến {{vnd:51570000}}; biệt thự Vinhomes Riverside từ {{vnd:64430000}}",
+              "Nhà ba phòng ngủ ở Thanh Khê {{vnd:18050000}}; biệt thự từ {{vnd:36090000}} đến {{vnd:84300000}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Các con số này không cùng một loại. Số liệu TP.HCM là giá trung vị. Số liệu Hà Nội và Đà Nẵng là từng tin đăng cụ thể trong [mục nhà cho thuê của eno.vn](/c/rentals), vì eno.vn chỉ công bố chỉ số giá thuê cho TP.HCM. Tất cả đều là **giá chào thuê**; trang chỉ số ghi rõ giá thuê chốt được thường thấp hơn sau khi thương lượng."
+          "text": "Các con số này thuộc những loại khác nhau. Số liệu TP. Hồ Chí Minh là giá trung vị. Số liệu Hà Nội và Đà Nẵng là từng tin đăng riêng lẻ trong mục cho thuê Hà Nội và Đà Nẵng của eno.vn, vì eno.vn chỉ công bố chỉ số giá thuê cho TP. Hồ Chí Minh. Tất cả đều là **giá chào thuê**, và chỉ số lưu ý rằng giá thuê thực tế thỏa thuận được thường thấp hơn sau khi thương lượng."
         }
       ]
     },
     {
-      "id": "loai-nha-nguoi-nuoc-ngoai-thue",
-      "title": "Người nước ngoài thuê được những loại nhà gì?",
+      "id": "types-of-home",
+      "title": "Người nước ngoài có thể thuê những loại nhà nào ở Việt Nam?",
       "blocks": [
         {
           "type": "p",
-          "text": "Người nước ngoài thường thuê bốn loại nhà: căn hộ chung cư có ban quản lý, căn hộ dịch vụ, nhà nguyên căn hoặc biệt thự, và phòng hoặc studio nhỏ. Mỗi loại có điều kiện cọc và chi phí phát sinh khác nhau."
+          "text": "Người nước ngoài thường thuê bốn loại nhà chính: căn hộ trong tòa nhà có ban quản lý (chung cư), căn hộ dịch vụ, nhà nguyên căn hoặc biệt thự, và phòng hoặc căn studio nhỏ. Mỗi loại đi kèm điều khoản và chi phí phát sinh khác nhau."
         },
         {
           "type": "table",
-          "caption": "Các loại nhà và điểm khác nhau thường gặp, theo hướng dẫn thuê nhà của eno.vn và tin đăng trên eno.vn xem ngày 1/12/2026",
+          "caption": "Các loại nhà và khác biệt thường gặp, theo hướng dẫn thuê nhà, tiền cọc và tin đăng của eno.vn (xem 1/12/2026)",
           "headers": [
-            "Loại nhà",
-            "Là gì",
+            "Loại",
+            "Đặc điểm",
             "Tiền cọc thường gặp",
-            "Khoản cần hỏi thêm"
+            "Chi phí cần hỏi thêm"
           ],
           "rows": [
             [
-              "Căn hộ chung cư",
-              "Căn hộ trong tòa nhà có ban quản lý, kiểu Vinhomes, Ciputra, Masteri",
+              "Căn hộ (chung cư)",
+              "Căn hộ trong tòa nhà có ban quản lý, như các khu Vinhomes, Ciputra hay kiểu Masteri",
               "Một tháng",
               "Phí quản lý theo m², gửi xe, internet"
             ],
             [
               "Căn hộ dịch vụ",
-              "Căn hộ có nội thất kèm dịch vụ, thường trong tòa nhà nhỏ",
-              "Thường hai tháng; tiền thuê hay đóng trước theo quý",
-              "Dịch vụ gồm những gì; internet có dùng chung không"
+              "Căn hộ đầy đủ nội thất kèm dịch vụ, thường trong tòa nhà nhỏ hơn",
+              "Thường hai tháng; tiền thuê thường trả trước theo quý",
+              "Dịch vụ bao gồm những gì; internet có dùng chung không"
             ],
             [
-              "Nhà nguyên căn, biệt thự",
-              "Cả căn nhà, thường nhiều tầng; biệt thự tập trung ở các khu đô thị lớn",
+              "Nhà nguyên căn hoặc biệt thự",
+              "Cả căn nhà, thường nhiều tầng; biệt thự tập trung trong các khu đô thị lớn",
               "Một đến hai tháng",
-              "Ai lo sửa chữa, sân vườn, hồ bơi; đồng hồ điện đứng tên ai"
+              "Ai trả tiền sửa chữa, sân vườn và hồ bơi, và đồng hồ điện"
             ],
             [
-              "Phòng, studio",
-              "Căn 20–30 m², thường trong nhà cải tạo hoặc chung cư mini",
+              "Phòng hoặc studio",
+              "Căn 20–30 m², thường trong tòa nhà cải tạo hoặc chung cư mini",
               "Thường một tháng",
-              "Giá điện mỗi kWh, tiền nước theo người, chỗ giặt chung"
+              "Giá điện mỗi kWh, tiền nước theo đầu người, khu giặt chung"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Phòng trọ gần như không xuất hiện trong chỉ số. Ngày 1/12/2026, Chỉ số giá thuê TP.HCM không đủ tin đăng loại phòng để công bố giá trung vị. Phần lớn căn nhỏ trên eno.vn được đăng dưới dạng studio."
+          "text": "Phòng cho thuê hầu như không xuất hiện trong chỉ số. Ngày 18/12/2026, HCMC Rent Index có quá ít tin đăng phòng để công bố giá trung vị cho loại này. Phần lớn căn nhỏ trên eno.vn được đăng dưới dạng studio."
         }
       ]
     },
     {
-      "id": "thue-nha-tphcm",
-      "title": "Người nước ngoài thuê nhà ở TP.HCM: khu nào, giá bao nhiêu?",
+      "id": "expat-housing-ho-chi-minh-city",
+      "title": "Nhà ở cho người nước ngoài tại TP. Hồ Chí Minh: khu nào, giá bao nhiêu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Ngày 1/12/2026, Quận 1 và Quận 2 (Thảo Điền, nay thuộc Thủ Đức) có giá trung vị căn 1 phòng ngủ cao nhất trong Chỉ số giá thuê TP.HCM của eno.vn. Cùng ngày, Quận 7 (Phú Mỹ Hưng) rẻ hơn: trung vị căn 2 phòng ngủ chưa bằng một nửa Quận 1. Căn 1 phòng ngủ ở Bình Thạnh, Phú Nhuận và Tân Bình có giá khoảng một phần ba đến một nửa Quận 1 hoặc Quận 2."
-        },
-        {
-          "type": "p",
-          "text": "[Chỉ số giá thuê TP.HCM](/hcmc-rent-index) là bảng giá chào thuê trung vị do eno.vn tự tính từ các căn nhà đăng trên eno.vn, chia theo quận và loại nhà, được cập nhật thường xuyên."
+          "text": "Ngày 18/12/2026, Quận 1 và Quận 2 (Thảo Điền, nay thuộc Thủ Đức) có giá trung vị căn hộ một phòng ngủ cao nhất trong HCMC Rent Index của eno.vn. Quận 7 (Phú Mỹ Hưng) rẻ hơn: giá trung vị căn hai phòng ngủ ở đây chưa bằng một nửa Quận 1 vào ngày 18/12/2026. Cùng ngày, căn một phòng ngủ ở Bình Thạnh, Phú Nhuận và Tân Bình chỉ bằng khoảng một phần ba đến một nửa so với Quận 1 hoặc Quận 2. [HCMC Rent Index của eno.vn](/hcmc-rent-index) là bảng giá chào thuê trung vị do chính eno.vn lập cho các căn nhà đăng trên eno.vn, theo quận và loại nhà, và được cập nhật thường xuyên."
         },
         {
           "type": "table",
-          "caption": "Giá chào thuê trung vị mỗi tháng theo quận, Chỉ số giá thuê TP.HCM của eno.vn, bản ngày 1/12/2026 (— là dưới 10 tin đăng)",
+          "caption": "Giá chào thuê trung vị mỗi tháng theo quận, HCMC Rent Index của eno.vn ngày 18/12/2026 (— nghĩa là dưới 10 tin đăng)",
           "headers": [
             "Khu vực",
             "Studio",
@@ -137,147 +133,154 @@
           "rows": [
             [
               "Quận 1",
-              "{{vnd:5800000}}",
+              "{{vnd:5500000}}",
               "{{vnd:23000000}}",
               "{{vnd:35600000}}"
             ],
             [
               "Quận 2 (Thủ Đức)",
               "—",
-              "{{vnd:24900000}}",
+              "{{vnd:24875000}}",
               "{{vnd:30000000}}"
             ],
             [
               "Quận 7 (Phú Mỹ Hưng)",
+              "{{vnd:5700000}}",
               "—",
-              "—",
-              "{{vnd:16400000}}"
+              "{{vnd:16800000}}"
             ],
             [
               "Quận 3",
-              "{{vnd:6400000}}",
-              "{{vnd:12500000}}",
+              "{{vnd:5500000}}",
+              "{{vnd:9000000}}",
               "—"
             ],
             [
               "Bình Thạnh",
               "{{vnd:5400000}}",
-              "{{vnd:10500000}}",
-              "{{vnd:23300000}}"
+              "{{vnd:9200000}}",
+              "{{vnd:10300000}}"
             ],
             [
               "Tân Bình",
               "{{vnd:5000000}}",
-              "{{vnd:7400000}}",
-              "—"
+              "{{vnd:6800000}}",
+              "{{vnd:8700000}}"
             ],
             [
               "Phú Nhuận",
-              "{{vnd:6500000}}",
+              "{{vnd:5800000}}",
               "{{vnd:7500000}}",
-              "{{vnd:9300000}}"
+              "{{vnd:9800000}}"
             ],
             [
               "Toàn thành phố",
-              "{{vnd:4000000}}",
-              "{{vnd:15000000}}",
-              "{{vnd:25500000}}"
+              "{{vnd:4500000}}",
+              "{{vnd:9300000}}",
+              "{{vnd:21920000}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Bản ngày 1/12/2026 đã gộp tin đăng của GoPlus, Housing Saigon, JHouse và Saigon Cribs, đều là đối tác chính thức của eno.vn, cùng nhà do thành viên eno.vn tự đăng. Trong bản đó, chỉ Quận 2 (Thủ Đức) đủ tin nhà nguyên căn để công bố trung vị theo quận, {{vnd:51600000}}. Trung vị nhà nguyên căn toàn thành phố là {{vnd:67200000}}."
+          "text": "Trong tháng 12/2026, phần lớn tin đăng trong chỉ số là căn studio và phòng dịch vụ của một đối tác, nên số liệu studio và một phòng ngủ toàn thành phố chủ yếu phản ánh nhóm này; số liệu hai phòng ngủ và phần so sánh giữa các quận cho thấy rõ hơn giá của một căn hộ thông thường."
+        },
+        {
+          "type": "p",
+          "text": "Dữ liệu ngày 18/12/2026 tổng hợp tin đăng từ các đối tác chính thức của eno.vn, trong đó có Housing Saigon, JHouse và Saigon Cribs, cùng các căn nhà do thành viên eno.vn đăng. Trong dữ liệu này, chỉ Quận 2 ({{vnd:51600000}}) và TP. Thủ Đức ({{vnd:54100000}}) có đủ tin đăng nhà nguyên căn để công bố giá trung vị nhà nguyên căn theo quận. Giá trung vị nhà nguyên căn toàn thành phố ngày 18/12/2026 là {{vnd:65000000}}."
+        },
+        {
+          "type": "p",
+          "text": "Để xem căn hộ và nhà nguyên căn ở thành phố này, có hai đối tác chính thức của eno.vn đăng tin trên eno.vn: [Housing Saigon](/housingsaigon) có căn hộ và nhà cho thuê tại TP. Hồ Chí Minh, cả thuê ngắn hạn, còn [Saigon Cribs](/saigoncribs) có căn hộ, nhà và văn phòng cho thuê tại TP. Hồ Chí Minh."
         },
         {
           "type": "callout",
           "tone": "note",
-          "text": "Tin đăng và chỉ số vẫn dùng tên quận cũ. Từ 1/7/2025, cấp quận không còn và địa chỉ chính thức dùng tên phường mới, nên hãy kiểm tra tên phường ghi trong hợp đồng. Xem [các quận TP.HCM: nên thuê nhà ở đâu](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau) và [giá thuê nhà TP.HCM theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan)."
+          "text": "Tin đăng và chỉ số vẫn dùng tên quận cũ. Từ ngày 1/7/2025, cấp quận không còn chính thức tồn tại và địa chỉ dùng tên phường mới, vì vậy hãy kiểm tra tên phường trong mọi hợp đồng thuê. Xem [các quận TP. Hồ Chí Minh và phường mới](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau) và [căn hộ theo quận](/huong-dan/cho-thue-can-ho-tphcm)."
         }
       ]
     },
     {
-      "id": "thue-nha-ha-noi",
-      "title": "Người nước ngoài thuê nhà ở Hà Nội: khu nào, giá bao nhiêu?",
+      "id": "housing-in-hanoi",
+      "title": "Người nước ngoài thuê nhà ở đâu tại Hà Nội, giá bao nhiêu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Ở Hà Nội, người nước ngoài thuê nhiều nhất quanh Hồ Tây (Tây Hồ), nơi căn hộ dịch vụ và căn hộ nhìn hồ nằm dọc Quảng An, Xuân Diệu, Tô Ngọc Vân. Căn hộ gia đình rộng hơn có ở Ciputra và khu Phú Thượng. Bên kia sông, Long Biên (Vinhomes Riverside, Vinhomes Symphony) có biệt thự và các tòa chung cư mới hơn."
+          "text": "Ở Hà Nội, phần lớn người nước ngoài thuê nhà ở Tây Hồ, quanh Hồ Tây, nơi căn hộ dịch vụ và căn hộ nhìn ra hồ nằm dọc các ngõ ở Quảng An, Xuân Diệu và Tô Ngọc Vân. Căn hộ gia đình rộng hơn tập trung ở Ciputra và Phú Thượng. Long Biên (Vinhomes Riverside và Symphony) có biệt thự và các tòa căn hộ mới hơn ở bên kia sông."
         },
         {
           "type": "p",
-          "text": "Đây là giá chào thuê trong tin cho thuê Hà Nội trên eno.vn ngày 1/12/2026. Căn 1 phòng ngủ 45 m² ở Heritage West Lake (Tây Hồ) chào {{vnd:15470000}}. Căn 3 phòng ngủ ở Ciputra chào từ {{vnd:23200000}} đến {{vnd:51570000}}. Căn hộ dịch vụ 2 phòng ngủ 90 m² ở Ba Đình chào {{vnd:65750000}}. Studio và phòng duplex 20 m² ở Đống Đa, Tây Hồ, Thanh Xuân chào {{vnd:2400000-7000000}}."
+          "text": "Dưới đây là giá chào thuê trong tin cho thuê Hà Nội của eno.vn ngày 1/12/2026. Một căn một phòng ngủ 45 m² ở Heritage West Lake (Tây Hồ) chào giá {{vnd:15470000}}. Căn ba phòng ngủ ở Ciputra chào giá từ {{vnd:23200000}} đến {{vnd:51570000}}. Một căn hộ dịch vụ hai phòng ngủ 90 m² ở Ba Đình chào giá {{vnd:65750000}}. Các căn studio và phòng gác lửng 20 m² ở Đống Đa, Tây Hồ và Thanh Xuân chào giá {{vnd:2400000-7000000}}."
         },
         {
           "type": "p",
-          "text": "Sau sắp xếp ngày 1/7/2025, địa chỉ trong hợp đồng dùng tên phường mới, có thể khác tên khu quen gọi. Giá theo từng tuyến phố có ở bài [thuê căn hộ Tây Hồ](/huong-dan/thue-can-ho-tay-ho)."
+          "text": "Từ ngày 1/7/2025, quận Tây Hồ cũ được chia thành sáu phường: Tây Hồ, Phú Thượng, Hồng Hà, Ba Đình, Xuân Đỉnh và Nghĩa Đô. Ciputra thuộc khu vực Phú Thượng. Để xem giá theo từng tuyến phố, hãy đọc [thuê căn hộ ở Tây Hồ](/huong-dan/thue-can-ho-tay-ho)."
         }
       ]
     },
     {
-      "id": "thue-nha-da-nang",
-      "title": "Người nước ngoài thuê nhà ở Đà Nẵng: khu nào, giá bao nhiêu?",
+      "id": "housing-in-da-nang",
+      "title": "Người nước ngoài thuê nhà ở đâu tại Đà Nẵng, giá bao nhiêu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Ở Đà Nẵng, người nước ngoài thuê chủ yếu ở ba khu: An Thượng gần biển, Hải Châu ở trung tâm và bán đảo Sơn Trà. Theo hướng dẫn của [Expat.com](https://www.expat.com/en/guide/asia/vietnam/da-nang/9088-accommodation-in-da-nang.html) (cập nhật tháng 4/2025), đây là ba khu người nước ngoài ưa chuộng. Ngày 1/12/2026, các phường có nhiều tin nhất trong mục cho thuê Đà Nẵng của eno.vn là Liên Chiểu, Hải Châu, Thanh Khê, Ngũ Hành Sơn và Hòa Xuân."
+          "text": "Ở Đà Nẵng, người nước ngoài chủ yếu thuê nhà ở ba khu: An Thượng gần biển, Hải Châu ở trung tâm thành phố và bán đảo Sơn Trà. Theo [hướng dẫn của Expat.com](https://www.expat.com/en/guide/asia/vietnam/da-nang/9088-accommodation-in-da-nang.html) (cập nhật tháng 4 năm 2025), đây là ba khu người nước ngoài ưa chuộng. Ngày 1/12/2026, các phường có nhiều tin đăng nhất trong mục cho thuê Đà Nẵng của eno.vn là Liên Chiểu, Hải Châu, Thanh Khê, Ngũ Hành Sơn và Hòa Xuân."
         },
         {
           "type": "p",
-          "text": "Đây là giá chào thuê trong tin cho thuê Đà Nẵng trên eno.vn ngày 1/12/2026. Studio 20 m² ở Liên Chiểu và Cẩm Lệ chào {{vnd:5000000-7000000}}, ở Ngũ Hành Sơn chào {{vnd:6000000-13000000}}. Căn 2 phòng ngủ 74–100 m² ở Sơn Trà, Hải Châu, Cẩm Lệ và Ngũ Hành Sơn chào {{vnd:25780000-38640000}}. Nhà 3 phòng ngủ ở Thanh Khê chào {{vnd:18050000}}."
+          "text": "Dưới đây là giá chào thuê trong tin cho thuê Đà Nẵng của eno.vn ngày 1/12/2026. Căn studio 20 m² ở Liên Chiểu và Cẩm Lệ chào giá {{vnd:5000000-7000000}}, còn ở Ngũ Hành Sơn chào giá {{vnd:6000000-13000000}}. Căn hộ hai phòng ngủ 74–100 m² ở Sơn Trà, Hải Châu, Cẩm Lệ và Ngũ Hành Sơn chào giá {{vnd:25780000-38640000}}. Một căn nhà ba phòng ngủ ở Thanh Khê chào giá {{vnd:18050000}}."
         },
         {
           "type": "p",
-          "text": "Đà Nẵng có nhiều biệt thự cho thuê nguyên căn. Cùng ngày, các biệt thự 3 đến 8 phòng ngủ ở Sơn Trà và Ngũ Hành Sơn chào từ {{vnd:65990000}} đến {{vnd:84300000}}. Nhà ở Hội An cũng xuất hiện trong mục Đà Nẵng, như một biệt thự 4 phòng ngủ chào {{vnd:36090000}}."
+          "text": "Đà Nẵng có thị trường cho thuê biệt thự nguyên căn lớn. Cũng trong các tin đăng đó có biệt thự từ ba đến tám phòng ngủ ở Sơn Trà và Ngũ Hành Sơn, giá từ {{vnd:65990000}} đến {{vnd:84300000}}. Nhà ở Hội An cũng xuất hiện trong các tin đăng Đà Nẵng."
         }
       ]
     },
     {
-      "id": "hop-dong-va-tien-coc",
-      "title": "Hợp đồng thuê nhà bao lâu, đặt cọc bao nhiêu?",
+      "id": "lease-length-and-deposit",
+      "title": "Hợp đồng thuê kéo dài bao lâu, và bạn phải đặt cọc bao nhiêu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Hợp đồng thuê nhà ở thông thường kéo dài **12 tháng**, đặt cọc một tháng tiền nhà và trả trước tháng đầu. Mức cọc là thông lệ chứ không phải quy định pháp luật, nên có thể thương lượng. Căn hộ dịch vụ, căn nội thất đắt tiền và hợp đồng dài hơn một năm thường đòi cọc hai tháng."
+          "text": "Một hợp đồng thuê nhà ở tiêu chuẩn kéo dài **12 tháng**. Bạn đặt cọc một tháng tiền thuê, cộng thêm tiền thuê tháng đầu trả trước. Mức cọc là thông lệ chứ không phải quy định pháp luật, nên bạn có thể thương lượng. Căn hộ dịch vụ, căn hộ có nội thất đắt tiền và hợp đồng dài hơn một năm thường đòi cọc hai tháng."
         },
         {
           "type": "ul",
           "items": [
-            "**Trả nhà trước hạn**: với hợp đồng 12 tháng, dọn đi ở tháng thứ năm thường mất toàn bộ tiền cọc nếu hợp đồng không ghi khác. Nên thỏa thuận điều khoản chấm dứt sớm, báo trước 30 ngày bằng văn bản.",
-            "**Kỳ thanh toán**: căn nhỏ thường trả theo tháng; tòa nhà dịch vụ hay đòi trả trước theo quý.",
-            "**Giá thuê bằng đồng**: hợp đồng nên ghi một mức giá cố định bằng đồng cho cả thời hạn thuê. Nhà môi giới cho người nước ngoài hay báo giá bằng đô la Mỹ.",
-            "**Hợp đồng song ngữ**: thường có cột tiếng Việt và tiếng Anh song song, và hợp đồng ghi rõ bản nào có giá trị khi hai bản khác nhau, thường là bản tiếng Việt.",
-            "**Chủ nhà khai báo người thuê**: chủ nhà hoặc ban quản lý phải khai báo người thuê với công an phường trong 12 giờ sau khi dọn vào. Hãy hỏi ai làm việc này trước khi ký. Xem [hướng dẫn thuê căn hộ cho người nước ngoài](/renting-an-apartment-vietnam-foreigner)."
+            "**Chấm dứt hợp đồng sớm**: với hợp đồng 12 tháng, rời đi vào tháng thứ năm thường sẽ mất toàn bộ tiền cọc, trừ khi hợp đồng quy định khác. Hãy đề nghị thêm điều khoản chấm dứt với thông báo bằng văn bản trước 30 ngày.",
+            "**Kỳ thanh toán**: căn nhỏ thường trả theo tháng. Tòa nhà dịch vụ thường đòi trả trước một quý.",
+            "**Giá thuê bằng tiền đồng**: hợp đồng nên ghi giá thuê cố định bằng tiền đồng cho cả thời hạn thuê. Nhà cho người nước ngoài thuê qua môi giới thường được quảng cáo bằng đô la Mỹ.",
+            "**Khai báo của chủ nhà**: chủ nhà hoặc ban quản lý tòa nhà phải khai báo bạn với công an phường trong vòng 12 giờ sau khi bạn dọn vào. Trước khi ký, hãy hỏi ai sẽ làm việc này. Xem [thuê căn hộ khi là người nước ngoài](/renting-an-apartment-vietnam-foreigner)."
           ]
         },
         {
           "type": "p",
-          "text": "Chụp ảnh chỉ số đồng hồ điện nước và tình trạng căn nhà ngày nhận nhà. Cách lấy lại tiền cọc có ở bài [tiền cọc thuê nhà ở Việt Nam](/rental-deposit-vietnam)."
+          "text": "Hãy chụp ảnh đồng hồ điện nước và tình trạng căn nhà vào ngày dọn vào. Về việc lấy lại tiền cọc, xem [tiền cọc thuê nhà ở Việt Nam](/rental-deposit-vietnam)."
         }
       ]
     },
     {
-      "id": "tien-thue-gom-nhung-gi",
-      "title": "Tiền thuê nhà gồm những gì, tiền điện tính thế nào?",
+      "id": "what-rent-includes",
+      "title": "Giá thuê đã gồm những gì, và tiền điện tốn bao nhiêu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Tiền thuê thường chỉ gồm căn nhà. Chung cư có ban quản lý thu **phí quản lý theo m²** mỗi tháng để trả bảo vệ, thang máy, hành lang, hồ bơi; hợp đồng phải ghi rõ chủ nhà hay người thuê trả. Internet đôi khi có sẵn ở căn hộ dịch vụ nhưng thường không có trong hợp đồng thuê thông thường, nên hãy hỏi từng khoản bằng tên."
+          "text": "Giá thuê thường chỉ gồm căn nhà và không mấy khoản khác. Các tòa nhà có ban quản lý thu **phí quản lý theo mét vuông** mỗi tháng, và hợp đồng nên ghi rõ ai trả khoản này. Internet đôi khi đã gồm trong căn hộ dịch vụ nhưng thường không có trong hợp đồng thuê thông thường. Tùy tòa nhà, giá thuê có thể đã gồm phí quản lý, internet và truyền hình cáp, vì vậy hãy hỏi rõ từng khoản."
         },
         {
           "type": "h3",
-          "text": "Giá điện EVN hiện nay là bao nhiêu?"
+          "text": "Giá điện chính thức là bao nhiêu?"
         },
         {
           "type": "p",
-          "text": "EVN (Tập đoàn Điện lực Việt Nam) tính tiền điện sinh hoạt theo biểu giá 5 bậc. Cơ cấu 5 bậc do [Quyết định 14/2025/QĐ-TTg](https://tapchicongthuong.vn/co-cau-bieu-gia-ban-le-dien-sinh-hoat-giam-con-5-bac-141127.htm) của Thủ tướng Chính phủ quy định. Theo [Báo Văn Hóa](https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html), từ 1/11/2026 giá các bậc như sau, mỗi mức chỉ áp cho số kWh nằm trong bậc đó."
+          "text": "EVN (Tập đoàn Điện lực Việt Nam), đơn vị điện lực nhà nước, tính tiền điện hộ gia đình theo biểu giá năm bậc. Cơ cấu biểu giá do Quyết định 14/2025/QĐ-TTg quy định, còn mức giá do Quyết định 2892/QĐ-BCT của Bộ Công Thương ban hành. Theo [Báo Văn Hóa](https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html), từ ngày 1/11/2026 các bậc giá như sau. Mỗi mức giá chỉ áp dụng cho số kWh dùng trong bậc đó."
         },
         {
           "type": "table",
-          "caption": "Giá điện sinh hoạt EVN từ 1/11/2026, mỗi kWh, chưa gồm VAT (Báo Văn Hóa, xem ngày 1/12/2026)",
+          "caption": "Biểu giá điện sinh hoạt của EVN từ 1/11/2026, mỗi kWh, chưa gồm VAT ([Báo Văn Hóa](https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html), xem 1/12/2026)",
           "headers": [
             "Bậc",
-            "Sản lượng mỗi tháng",
+            "Lượng điện dùng mỗi tháng",
             "Giá mỗi kWh"
           ],
           "rows": [
@@ -303,7 +306,7 @@
             ],
             [
               "5",
-              "Từ 701 kWh",
+              "Từ 701 kWh trở lên",
               "{{vnd:3844}}"
             ]
           ]
@@ -314,76 +317,62 @@
         },
         {
           "type": "p",
-          "text": "Không. Chủ nhà mua điện theo giá sinh hoạt thì không được thu của người thuê cao hơn giá quy định. [Nghị định 133/2026/NĐ-CP](https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html), hiệu lực từ 25/5/2026, phạt hành vi này {{vnd:20000000-30000000}}. Theo Báo Văn Hóa, chủ nhà còn phải trả lại số tiền thu sai cho người thuê. Theo Điều 12 khoản 5 [Thông tư 60/2025/TT-BCT](https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html) của Bộ Công Thương, một gia đình thuê nhà được tính một định mức đầy đủ; sinh viên và người lao động thuê nhà không cùng một gia đình thì cứ 4 người được tính là một hộ để chia định mức. Nếu thời hạn thuê dưới 12 tháng và chủ nhà không kê khai được đầy đủ số người ở, toàn bộ điện năng qua công tơ tính theo giá bậc 2 (từ 101 đến 200 kWh), là {{vnd:2289}} một kWh, chưa gồm VAT, từ 1/11/2026."
+          "text": "Không. Khi chủ nhà mua điện theo giá sinh hoạt hộ gia đình, chủ nhà không được thu của người thuê cao hơn giá quy định. Theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html), Nghị định 133/2026/NĐ-CP, có hiệu lực từ ngày 25/5/2026, phạt chủ nhà vi phạm {{vnd:20000000-30000000}}. Theo Báo Văn Hóa, chủ nhà còn phải hoàn trả số tiền thu thừa. Quy định về người sử dụng điện nằm tại khoản 5 Điều 12 [Thông tư 60/2025/TT-BCT](https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html). Một gia đình thuê nhà được tính trọn một định mức hộ. Với sinh viên và người lao động không cùng một gia đình, cứ bốn người được tính là một hộ. Khi hợp đồng thuê dưới 12 tháng và chủ nhà không khai báo được đầy đủ số người ở, toàn bộ công tơ được tính theo giá bậc 2 (101–200 kWh). Theo [LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/bang-gia-dien-sinh-hoat-883-96993-article.html), từ ngày 1/11/2026 giá bậc 2 là {{vnd:2289}} mỗi kWh, chưa gồm VAT."
         },
         {
           "type": "callout",
           "tone": "warning",
-          "title": "Hỏi giá điện mỗi kWh trước khi ký",
-          "text": "Phòng trọ và chung cư mini thường ghi một mức giá điện cố định do chủ nhà đặt. Yêu cầu ghi mức đó vào hợp đồng và so với bảng trên. Nếu bị thu quá giá, có thể phản ánh qua tổng đài của công ty điện lực hoặc Ủy ban nhân dân phường, xã."
+          "title": "Kiểm tra giá điện mỗi kWh trước khi ký",
+          "text": "Phòng trọ và chung cư mini thường áp một mức giá điện cố định mỗi kWh do chủ nhà đặt. Hãy yêu cầu ghi mức giá này bằng văn bản và so với bảng trên. Nếu bị thu quá giá, bạn có thể phản ánh qua tổng đài của công ty điện lực hoặc với Ủy ban nhân dân phường."
         }
       ]
     },
     {
-      "id": "cho-nguoi-nuoc-ngoai-thue-nha-nop-thue-gi",
-      "title": "Cho người nước ngoài thuê nhà phải nộp thuế gì?",
+      "id": "search-on-eno-vn",
+      "title": "Tìm và kiểm tra nhà cho thuê trên eno.vn như thế nào?",
       "blocks": [
         {
           "type": "p",
-          "text": "Chủ nhà cho người nước ngoài thuê nộp thuế như khi cho bất kỳ ai thuê: thuế GTGT và thuế thu nhập cá nhân trên doanh thu cho thuê, nhưng được miễn nếu doanh thu dưới ngưỡng. Theo [Báo Nhân Dân](https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html) (tháng 6/2026), Nghị định 141/2026/NĐ-CP quy định cá nhân có doanh thu cho thuê bất động sản từ {{vnd:1000000000}} một năm trở xuống không phải nộp GTGT và thuế TNCN."
-        },
-        {
-          "type": "p",
-          "text": "Dù không phải nộp, chủ nhà vẫn phải kê khai doanh thu cho thuê cùng tài khoản ngân hàng hoặc ví điện tử nhận tiền thuê. Có thể khai một lần trước 31/1 năm sau, hoặc hai lần (trước 31/7 và trước 31/1 năm sau), bằng mẫu 01/BĐS qua eTax Mobile hoặc cổng dịch vụ công của ngành thuế. Doanh thu vượt ngưỡng thì mức thuế cụ thể nên hỏi cơ quan thuế nơi có nhà. Phần việc của chủ nhà khi cho người nước ngoài thuê có ở bài [cho người nước ngoài thuê nhà ở TP.HCM](/huong-dan/cho-nguoi-nuoc-ngoai-thue-nha-tphcm)."
-        }
-      ]
-    },
-    {
-      "id": "tim-nha-tren-eno-vn",
-      "title": "Tìm và kiểm tra tin cho thuê nhà trên eno.vn thế nào?",
-      "blocks": [
-        {
-          "type": "p",
-          "text": "eno.vn đăng nhà cho thuê ở cả ba thành phố trong cùng một mục. Bạn chọn thành phố, sắp xếp tin, rồi nhắn tin cho người đăng qua chat eno.vn. Mỗi người đăng tự đặt điều kiện, nên hãy hỏi tiền cọc, thời hạn hợp đồng và các khoản phí trước khi trả bất cứ khoản tiền nào."
+          "text": "eno.vn đăng nhà cho thuê ở cả ba thành phố trong cùng một danh mục. Bạn chọn thành phố, sắp xếp tin đăng rồi nhắn tin cho người đăng qua chat eno.vn. Mỗi người đăng tự đặt điều kiện của mình, vì vậy hãy hỏi về tiền cọc, thời hạn thuê và các hóa đơn trước khi trả bất kỳ khoản tiền nào."
         },
         {
           "type": "steps",
           "items": [
             {
-              "title": "Mở mục cho thuê và chọn thành phố",
-              "text": "Vào [nhà cho thuê trên eno.vn](/c/rentals) và chọn Ho Chi Minh City, Hanoi hoặc Da Nang. Trang Hà Nội có riêng mục Tây Hồ trong phần lọc theo khu vực."
+              "title": "Mở danh mục cho thuê và chọn thành phố",
+              "text": "Vào [nhà cho thuê trên eno.vn](/c/rentals) và chọn TP. Hồ Chí Minh, Hà Nội hoặc Đà Nẵng. Trên trang Hà Nội, Tây Hồ có mục riêng trong phần \"Theo khu vực\"."
             },
             {
-              "title": "Sắp xếp tin và xem bản đồ",
-              "text": "Sắp xếp theo Newest (mới nhất) hoặc Price low → high (giá thấp đến cao), rồi mở chế độ Map để xem khoảng cách từ nhà đến chỗ làm."
+              "title": "Sắp xếp tin đăng và dùng bản đồ",
+              "text": "Sắp xếp theo Mới nhất hoặc Giá từ thấp đến cao, và mở chế độ Bản đồ để xem mỗi căn nhà cách nơi làm việc bao xa."
             },
             {
-              "title": "So với chỉ số giá (TP.HCM)",
-              "text": "Đối chiếu giá chào thuê với giá trung vị của quận trên [Chỉ số giá thuê TP.HCM](/hcmc-rent-index). Giá thấp hơn trung vị quá nhiều là lý do để hỏi kỹ."
+              "title": "So với chỉ số (TP. Hồ Chí Minh)",
+              "text": "Đối chiếu giá chào thuê với giá trung vị của quận trên [HCMC Rent Index](/hcmc-rent-index). Giá thuê thấp hơn hẳn mức trung vị là dấu hiệu cần hỏi kỹ."
             },
             {
               "title": "Nhắn tin cho người đăng",
-              "text": "Hỏi qua chat eno.vn nhà còn trống không, cọc bao nhiêu, hợp đồng bao lâu, phí quản lý, internet và giá điện mỗi kWh. Đối tác chính thức như [GoPlus](/goplus) trả lời tin của mình ngay trong chat. Với tin dẫn từ trang khác, nút trên tin sẽ mở bài đăng gốc."
+              "text": "Hỏi qua chat eno.vn xem căn nhà còn trống không, và hỏi về tiền cọc, thời hạn thuê, phí quản lý, internet và giá điện mỗi kWh. Đối tác chính thức của eno.vn như [Housing Saigon](/housingsaigon) hay [Saigon Cribs](/saigoncribs) tự trả lời tin đăng của mình tại đó. Với tin đăng liên kết, nút bấm sẽ mở tin gốc trên trang web nơi tin được đăng."
             },
             {
               "title": "Xem nhà rồi mới trả tiền",
-              "text": "Không đặt cọc cho căn nhà chưa xem hoặc người chưa gặp. Xem thêm [kiểm tra người bán uy tín trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
+              "text": "Đừng bao giờ đặt cọc cho căn nhà bạn chưa xem hoặc cho người bạn chưa gặp. Xem [cách kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien)."
             }
           ]
         }
       ]
     },
     {
-      "id": "bai-nay-khong-de-cap",
-      "title": "Bài này không đề cập",
+      "id": "not-covered",
+      "title": "Những gì hướng dẫn này không đề cập",
       "blocks": [
         {
           "type": "ul",
           "items": [
-            "Người nước ngoài mua nhà ở Việt Nam: bài này chỉ nói về thuê nhà.",
-            "Hoàn thuế thu nhập cá nhân cho người nước ngoài đi làm: xem [thuế thu nhập cá nhân của giáo viên nước ngoài](/teach-in-vietnam/personal-income-tax-for-teachers-in-vietnam) (tiếng Anh).",
-            "Người nước ngoài lái xe máy ở Việt Nam: xem [kinh nghiệm thuê xe máy ở Việt Nam](/huong-dan/kinh-nghiem-thue-xe-may-viet-nam) và [bằng lái xe quốc tế ở Việt Nam](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam).",
-            "Thuê ngắn ngày, theo đêm: các mức giá ở đây đều là giá thuê theo tháng."
+            "Người nước ngoài mua nhà tại Việt Nam: hướng dẫn này chỉ nói về thuê nhà.",
+            "Thuê theo đêm hoặc thuê nghỉ dưỡng: các số liệu giá thuê ở đây chỉ là giá thuê theo tháng.",
+            "Trang bị nội thất cho căn hộ trống: xem [trang bị nội thất cho nhà ở Việt Nam](/furnishing-a-home-in-vietnam).",
+            "Cho thuê căn hộ của chính bạn: xem [cho người nước ngoài thuê nhà tại TP. Hồ Chí Minh](/huong-dan/cho-nguoi-nuoc-ngoai-thue-nha-tphcm)."
           ]
         }
       ]
@@ -391,32 +380,32 @@
   ],
   "faqs": [
     {
-      "q": "Cho người nước ngoài thuê nhà phải nộp thuế gì?",
-      "a": "Chủ nhà cho người nước ngoài thuê nộp thuế GTGT và thuế thu nhập cá nhân như khi cho người Việt thuê. Theo Báo Nhân Dân tháng 6/2026, Nghị định 141/2026/NĐ-CP miễn hai loại thuế này cho cá nhân có doanh thu cho thuê dưới ngưỡng nêu ở phần thuế bên trên, nhưng chủ nhà vẫn phải kê khai doanh thu cho thuê, hạn chót 31/1 năm sau. Doanh thu vượt ngưỡng thì nên hỏi cơ quan thuế nơi có nhà."
+      "q": "Người nước ngoài thuê nhà ở Việt Nam tốn bao nhiêu?",
+      "a": "Giá thuê nhà ở Việt Nam phụ thuộc vào khu vực nhiều hơn hẳn so với thành phố. Ngày 18/12/2026, HCMC Rent Index của eno.vn ghi nhận giá chào thuê trung vị căn hộ một phòng ngủ ở Quận 2 cao hơn gấp đôi mức trung vị ở Bình Thạnh. Ở cả ba thành phố lớn, một căn studio nhỏ khoảng 20 m² chỉ chào giá bằng một phần nhỏ so với căn hộ ở khu người nước ngoài. Các bảng theo quận và theo thành phố ở trên có số liệu cụ thể."
     },
     {
-      "q": "Người nước ngoài thuê nhà ở Việt Nam đặt cọc bao nhiêu?",
-      "a": "Người nước ngoài thuê nhà ở Việt Nam thường đặt cọc một tháng tiền nhà và trả trước tiền thuê tháng đầu. Căn hộ dịch vụ, căn có nội thất đắt tiền và hợp đồng dài hơn một năm thường đòi cọc hai tháng. Mức cọc là thông lệ, không phải quy định pháp luật, nên người thuê có thể thương lượng với chủ nhà."
+      "q": "Nhà ở cho người nước ngoài tại Việt Nam là gì?",
+      "a": "Nhà ở cho người nước ngoài tại Việt Nam thường là căn hộ đầy đủ nội thất hoặc căn hộ dịch vụ, thuê theo hợp đồng 12 tháng với tiền cọc một tháng, ở khu có nhiều người nước ngoài sinh sống. Ví dụ như Thảo Điền và Quận 1 ở TP. Hồ Chí Minh, Tây Hồ ở Hà Nội, và An Thượng, Sơn Trà hay Hải Châu ở Đà Nẵng. Nhà nguyên căn, biệt thự và căn studio nhỏ cũng phổ biến."
     },
     {
-      "q": "Hợp đồng thuê nhà cho người nước ngoài thường bao lâu?",
-      "a": "Hợp đồng thuê nhà cho người nước ngoài ở Việt Nam thường kéo dài 12 tháng, viết song ngữ Việt và Anh, và khi hai bản khác nhau thì thường bản tiếng Việt có giá trị. Trả nhà trước hạn thường mất tiền cọc nếu hợp đồng không ghi khác, nên người thuê nên thỏa thuận điều khoản chấm dứt sớm, báo trước 30 ngày bằng văn bản."
+      "q": "Thành phố nào ở Việt Nam có giá thuê nhà rẻ nhất?",
+      "a": "Không có thành phố nào ở Việt Nam luôn có giá thuê rẻ nhất. Trong tin cho thuê của eno.vn xem ngày 1/12/2026, căn studio khoảng 20 m² ở TP. Hồ Chí Minh, Hà Nội và Đà Nẵng đều chỉ chào giá bằng một phần nhỏ so với căn hộ ở khu người nước ngoài. Yếu tố làm giá thay đổi nhiều nhất là khu vực: ở thành phố nào, khu người nước ngoài cũng đắt gấp nhiều lần các phường vùng ven."
     },
     {
-      "q": "Chủ nhà thu tiền điện cao hơn giá EVN có bị phạt không?",
-      "a": "Có. Chủ nhà mua điện theo giá sinh hoạt mà thu tiền điện của người thuê cao hơn giá quy định sẽ bị phạt theo Nghị định 133/2026/NĐ-CP, hiệu lực từ 25/5/2026, và theo Báo Văn Hóa phải trả lại phần thu sai. Theo Thông tư 60/2025/TT-BCT, nếu hợp đồng thuê dưới 12 tháng và chủ nhà không kê khai đủ số người ở, toàn bộ công tơ tính theo giá bậc 2 (từ 101 đến 200 kWh). Người thuê có thể báo tổng đài điện lực hoặc UBND phường."
+      "q": "Hợp đồng thuê nhà ở Việt Nam thường kéo dài bao lâu?",
+      "a": "Hợp đồng thuê nhà ở tiêu chuẩn tại Việt Nam kéo dài 12 tháng, thường được viết song ngữ Việt – Anh. Khi hai bản có điểm khác nhau, bản tiếng Việt thường có giá trị áp dụng. Chấm dứt sớm hợp đồng 12 tháng thường khiến bạn mất tiền cọc, trừ khi hợp đồng quy định khác, vì vậy hãy đề nghị điều khoản chấm dứt với thông báo bằng văn bản trước 30 ngày trước khi ký."
     },
     {
-      "q": "Thuê nhà ở TP.HCM, Hà Nội hay Đà Nẵng rẻ hơn?",
-      "a": "Không thành phố nào luôn rẻ nhất khi thuê nhà. Ngày 1/12/2026, studio nhỏ là loại nhà rẻ nhất đăng trên eno.vn ở cả TP.HCM, Hà Nội và Đà Nẵng. Khu vực mới là yếu tố làm giá chênh nhiều nhất: ở cả ba thành phố, khu người nước ngoài sống đắt hơn các phường ngoài rìa nhiều lần. Giá chào thuê từng loại nhà ở mỗi thành phố có trong bảng so sánh bên trên."
+      "q": "Chủ nhà ở Việt Nam thường đòi đặt cọc bao nhiêu?",
+      "a": "Chủ nhà ở Việt Nam thường đòi đặt cọc một tháng tiền thuê, cộng thêm tiền thuê tháng đầu trả trước. Căn hộ dịch vụ, căn hộ có nội thất đắt tiền và hợp đồng dài hơn một năm thường đòi cọc hai tháng. Mức cọc là thông lệ chứ không phải yêu cầu pháp luật, nên bạn có thể thương lượng."
     },
     {
-      "q": "Phí quản lý chung cư có tính vào tiền thuê nhà không?",
-      "a": "Phí quản lý chung cư thường không nằm trong giá thuê được báo. Chung cư có ban quản lý thu phí này theo m² mỗi tháng để trả bảo vệ, thang máy, hành lang và hồ bơi. Có hợp đồng để chủ nhà trả, có hợp đồng để người thuê trả, nên người thuê cần ghi rõ ai trả phí quản lý vào hợp đồng trước khi ký."
+      "q": "Chủ nhà ở Việt Nam có được thu tiền điện cao hơn giá EVN không?",
+      "a": "Không. Chủ nhà ở Việt Nam mua điện theo giá sinh hoạt hộ gia đình không được thu của người thuê cao hơn giá quy định. Nghị định 133/2026/NĐ-CP, có hiệu lực từ ngày 25/5/2026, phạt chủ nhà vi phạm, và chủ nhà phải hoàn trả phần chênh lệch. Theo Thông tư 60/2025/TT-BCT, khi hợp đồng thuê dưới 12 tháng và chủ nhà không khai báo được đầy đủ số người ở, toàn bộ công tơ được tính theo giá bậc 2."
     },
     {
-      "q": "Người nước ngoài thường thuê nhà ở khu nào?",
-      "a": "Người nước ngoài thường thuê nhà ở Quận 1, Quận 2 (Thảo Điền) và Quận 7 (Phú Mỹ Hưng) tại TP.HCM; Tây Hồ, Ciputra và Long Biên tại Hà Nội; An Thượng, Hải Châu và Sơn Trà tại Đà Nẵng. Ngày 1/12/2026, Chỉ số giá thuê TP.HCM của eno.vn cho thấy Quận 1 và Quận 2 có giá trung vị căn 1 phòng ngủ cao nhất thành phố."
+      "q": "Phí quản lý có nằm trong giá thuê nhà ở Việt Nam không?",
+      "a": "Ở Việt Nam, phí quản lý tòa nhà thường không nằm trong giá thuê. Các tòa căn hộ có ban quản lý thu phí này theo mét vuông mỗi tháng để chi cho bảo vệ, thang máy và khu vực chung. Có hợp đồng quy định chủ nhà trả, có hợp đồng quy định người thuê trả, vì vậy hãy yêu cầu ghi rõ bằng văn bản trước khi ký."
     }
   ],
   "sources": [
@@ -427,16 +416,11 @@
     },
     {
       "title": "Thông tư 60/2025/TT-BCT quy định về thực hiện giá bán điện",
-      "publisher": "Bộ Công Thương (văn bản đăng trên Hệ Thống Pháp Luật)",
+      "publisher": "Bộ Công Thương (Ministry of Industry and Trade), via Hệ thống pháp luật",
       "url": "https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html"
     },
     {
-      "title": "Cơ cấu biểu giá bán lẻ điện sinh hoạt giảm còn 5 bậc",
-      "publisher": "Tạp chí Công Thương (Bộ Công Thương)",
-      "url": "https://tapchicongthuong.vn/co-cau-bieu-gia-ban-le-dien-sinh-hoat-giam-con-5-bac-141127.htm"
-    },
-    {
-      "title": "[Cập nhật] Bảng giá điện sinh hoạt mới nhất 2026",
+      "title": "Bảng giá điện sinh hoạt mới nhất 2026",
       "publisher": "LuatVietnam",
       "url": "https://luatvietnam.vn/linh-vuc-khac/bang-gia-dien-sinh-hoat-883-96993-article.html"
     },
@@ -446,14 +430,19 @@
       "url": "https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html"
     },
     {
+      "title": "Chi tiết giá bán lẻ điện áp dụng từ ngày 1-11-2026",
+      "publisher": "Sài Gòn Giải Phóng",
+      "url": "https://www.sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html"
+    },
+    {
+      "title": "Cơ cấu biểu giá bán lẻ điện sinh hoạt giảm còn 5 bậc",
+      "publisher": "Tạp chí Công Thương (Ministry of Industry and Trade)",
+      "url": "https://tapchicongthuong.vn/co-cau-bieu-gia-ban-le-dien-sinh-hoat-giam-con-5-bac-141127.htm"
+    },
+    {
       "title": "Từ 25/5/2026, thu tiền điện của người thuê cao hơn quy định, chủ nhà bị phạt đến 30 triệu đồng",
       "publisher": "LuatVietnam",
       "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html"
-    },
-    {
-      "title": "Doanh thu cho thuê bất động sản dưới 1 tỷ đồng/năm vẫn phải kê khai",
-      "publisher": "Báo Nhân Dân",
-      "url": "https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html"
     },
     {
       "title": "Accommodation in Da Nang",
@@ -468,23 +457,31 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "moving-to-vietnam-with-family-as-a-teacher"
   ],
-  "lastChecked": "2026-12-04",
+  "lastChecked": "2026-12-18",
   "images": {
     "hero": {
       "id": "09211b51fb000093bc2cbd6a49f0db028a49348659928a78f819fd10038a0d18",
       "w": 1672,
       "h": 941,
-      "alt": "Ban công có bàn ghế nhìn ra toàn cảnh cách điệu gồm tháp ven sông, nhà bên hồ và căn hộ ven biển Việt Nam.",
-      "caption": "Nhà ở tại Thành phố Hồ Chí Minh, Hà Nội và Đà Nẵng."
+      "alt": "Ban công có nội thất nhìn ra toàn cảnh minh họa các tòa nhà ven sông, nhà ven hồ và căn hộ ven biển ở Việt Nam.",
+      "caption": "Nhà ở tại TP. Hồ Chí Minh, Hà Nội và Đà Nẵng."
     },
     "figures": [
+      {
+        "id": "22a915463a0222223b825b461097dd7b5778616c64c149fc176b22671830178a",
+        "w": 1448,
+        "h": 1086,
+        "after": "types-of-home",
+        "alt": "Ba hình minh họa mặt cắt thể hiện một căn studio có nội thất, một căn hộ có phòng ngủ riêng và một nhà phố nhiều tầng.",
+        "caption": "Các loại nhà cho thuê khác nhau ở Việt Nam."
+      },
       {
         "id": "25eaf81f02894ec985a1a1105f6423c182f804cb7551e83608dc76749b9a680f",
         "w": 1448,
         "h": 1086,
-        "after": "tien-thue-gom-nhung-gi",
-        "alt": "Máy lạnh, đèn và tủ lạnh nối với biểu tượng điện cách điệu bên cạnh khu vực phòng khách có bàn ghế.",
-        "caption": "Thiết bị gia dụng và chi phí điện trong nhà thuê."
+        "after": "what-rent-includes",
+        "alt": "Máy lạnh, đèn và tủ lạnh nối với biểu tượng điện cách điệu bên cạnh một phòng khách có nội thất.",
+        "caption": "Thiết bị gia dụng và tiền điện trong nhà thuê."
       }
     ]
   }

@@ -260,7 +260,7 @@
         },
         {
           "type": "p",
-          "text": "For a move that stays inside Hanoi, pick one of the Hanoi movers or Lalamove. Saigon Moving fits if your move begins or ends in Ho Chi Minh City. You can message it in eno.vn chat, and any deal is made directly between you and Saigon Moving. Its Ho Chi Minh City service is explained in [this guide to movers in Ho Chi Minh City](/guides/saigonmoving)."
+          "text": "For a move that stays inside Hanoi, pick one of the Hanoi movers or Lalamove. You can message Saigon Moving in eno.vn chat, and any deal is made directly between you and Saigon Moving. Its Ho Chi Minh City service is explained in [this guide to movers in Ho Chi Minh City](/guides/saigonmoving)."
         }
       ]
     },
@@ -417,7 +417,7 @@
     "hanoi-vs-ho-chi-minh-city-for-teachers",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-17",
+  "lastChecked": "2026-12-18",
   "images": {
     "hero": {
       "id": "05c59c312a79446646f48c43a521022116954efdaa999c9bd1197d2de9f80fc0",
