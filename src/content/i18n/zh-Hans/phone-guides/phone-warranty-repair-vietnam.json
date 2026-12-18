@@ -1,5 +1,5 @@
 {
- "source": "65011a5a95919e0e",
+ "source": "bfaad29881166c68",
  "strings": {
   "Phone warranty and repair in Vietnam — who covers what": "越南手机保修与维修：谁负责什么",
   "Which warranty you actually hold in Vietnam, whether a phone bought abroad is covered, what authorised centres and independent shops each do well, typical turnaround, the repairs that void everything, and how to check a fitted part is genuine.": "在越南你实际享有哪种保修、国外买的手机是否在保、官方服务中心和独立维修店各擅长什么、常见维修周期、哪些维修会作废保修，以及如何核实换上的零件是否原装。",
@@ -44,6 +44,7 @@
   "Get an intake slip (phiếu tiếp nhận) with the IMEI, the reported fault and the agreed price on it, and photograph the phone’s condition before you let go of it. If the shop works on Zalo, a written quote in a message counts and is worth having.": "要拿到一张收件单（phiếu tiếp nhận），上面写明 IMEI、报修的故障和谈好的价格，并在交出手机之前拍下手机的外观状况。如果店里用 Zalo 沟通，消息里的书面报价同样有效，值得留存。",
   "On language: most repair shops run their customer contact through Zalo rather than the phone, which is a gift if your spoken Vietnamese is thin — a photo of the fault plus the model number gets a usable quote faster than any conversation, and you can translate at your own pace. Bringing the model number in writing removes the most common misunderstanding, because several generations share a name in casual speech.": "关于语言：大多数维修店是通过 Zalo 而不是电话联系客户，如果你的越南语不太好，这是个好消息：一张故障照片加上型号，比任何对话都更快得到可用的报价，你还可以按自己的节奏翻译。把型号用文字带上，能避免最常见的误会，因为口头上好几代机型常常共用同一个名字。",
   "If the repair quote approaches the resale value of the handset, price the alternative before committing: what a working example of the same model is going for second-hand (there is a checklist in [the used-iPhone guide](/buying-a-used-iphone-vietnam)) and what Apple Vietnam charges for the current model, which is on [the iPhone 18 price page](/iphone-18-vietnam).": "如果维修报价接近这部手机的转售价值，在决定之前先算算替代方案：同型号正常使用的二手机现在卖多少（[二手 iPhone 指南](/buying-a-used-iphone-vietnam)里有一份检查清单），以及 Apple 越南对当前型号的定价，可在 [iPhone 18 价格页面](/iphone-18-vietnam)查看。",
+  "If you need a repair or other help, you can [browse services on eno.vn](/c/services).": "如果您需要维修或其他帮助，可以[在 eno.vn 上浏览服务](/c/services)。",
   "Is my phone warranty valid in Vietnam if I bought the phone abroad?": "我的手机在国外买的，保修在越南有效吗？",
   "Usually not. Apple’s limited warranty for iPhone may be restricted to the country of purchase, and most Android makers are the same, with a few offering international cover on flagship models only. An authorised centre in Vietnam will normally treat a foreign handset as out of warranty and quote you for a paid repair, so budget for it rather than assuming cover.": "通常无效。Apple 的 iPhone 有限保修可能仅限购买国，大多数安卓厂商也是如此，只有少数在旗舰机型上提供国际保修。越南的授权服务中心一般会把国外买的手机视为过保机，给你付费维修的报价，所以请把这笔费用算进预算，不要想当然地认为有保修。",
   "How long does a screen or battery replacement take in Vietnam?": "在越南换屏或换电池要多久？",

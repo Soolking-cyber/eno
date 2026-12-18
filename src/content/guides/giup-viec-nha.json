@@ -1,0 +1,446 @@
+{
+  "slug": "giup-viec-nha",
+  "title": "Giúp việc nhà ở TP. Hồ Chí Minh: chi phí và quy định (2026)",
+  "description": "Giúp việc nhà theo giờ, theo ngày hoặc ở lại ở Sài Gòn: giá của công ty và app, hợp đồng bằng văn bản theo luật, quy định nghỉ ngơi và nơi tìm người giúp việc.",
+  "h1": "Thuê giúp việc nhà ở TP. Hồ Chí Minh: các loại hình, giá, hợp đồng và nơi tìm người",
+  "eyebrow": "Dịch vụ gia đình",
+  "intro": "Giúp việc nhà ở TP. Hồ Chí Minh có ba hình thức: người dọn dẹp theo giờ đặt qua app hoặc công ty, người giúp việc theo ngày về nhà mỗi chiều, hoặc người giúp việc ở lại. Nếu bạn tự thuê người giúp việc theo ngày hoặc ở lại, luật Việt Nam yêu cầu có hợp đồng bằng văn bản. Lương tối thiểu của Việt Nam tăng từ 1 tháng 1 năm 2027, nên hãy kiểm tra lại mức lương tháng mà người giúp việc hoặc công ty đã báo cho bạn trước thời điểm đó.",
+  "keyPoints": [
+    "Dọn dẹp theo giờ ở TP. Hồ Chí Minh khoảng {{vnd:50000-110000}} một giờ, theo [Báo Văn Hóa](https://baovanhoa.vn/doi-song/gia-don-nha-theo-gio-giat-sofa-2026-ra-sao-196828.html) tháng 1 năm 2026. Trước Tết, phụ thu 20-50% là chuyện thường gặp.",
+    "Một trung tâm giới thiệu giúp việc niêm yết giá giúp việc nhà ở lại là {{vnd:8000000-9000000}} một tháng vào tháng 11 năm 2026 ([Cô Giúp Việc](https://cogiupviec.com/bang-gia/)). Gia đình lo chỗ ở và ăn uống ngoài khoản đó.",
+    "Nếu bạn thuê người giúp việc trực tiếp, hợp đồng phải bằng văn bản. Trong vòng 10 ngày kể từ khi ký hoặc chấm dứt hợp đồng, bạn phải thông báo cho Ủy ban nhân dân phường hoặc xã ([Nghị định 145/2020](https://www.vcci.com.vn/legal-document/nghi-dinh-1452020nd-cp-huong-dan-bo-luat-lao-dong-ve-dieu-kien-lao-dong-va-quan-he-lao-dong), Điều 89-90).",
+    "Người giúp việc được nghỉ ít nhất 8 giờ mỗi ngày, trong đó 6 giờ liên tục, và trung bình ít nhất 4 ngày nghỉ mỗi tháng. Mỗi kỳ trả lương, người sử dụng lao động còn trả thêm một khoản tiền tương đương mức đóng bảo hiểm xã hội và bảo hiểm y tế bắt buộc.",
+    "Lương tối thiểu Vùng I áp dụng cho phần lớn TP. Hồ Chí Minh. Mức này là {{vnd:5310000}} một tháng trong năm 2026 và tăng lên {{vnd:5700000}} một tháng từ 1 tháng 1 năm 2027 ([VietnamPlus](https://www.vietnamplus.vn/tang-luong-toi-thieu-tu-112027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-post1145923.vnp))."
+  ],
+  "sections": [
+    {
+      "id": "which-kind-of-home-help",
+      "title": "Bạn cần loại giúp việc nhà nào ở TP. Hồ Chí Minh?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chọn theo số giờ cần giúp mỗi tuần. Nếu chỉ cần vài buổi một tuần, hãy đặt dịch vụ dọn dẹp **theo giờ hoặc định kỳ**. Nếu cần nấu ăn và trông trẻ hằng ngày, hãy thuê **người giúp việc theo ngày (sáng đi chiều về)**, làm việc trong nhà bạn và về nhà vào mỗi chiều. **Người giúp việc ở lại** phù hợp với gia đình cần hỗ trợ từ sáng sớm, buổi tối và cuối tuần."
+        },
+        {
+          "type": "table",
+          "caption": "Các loại giúp việc nhà ở TP. Hồ Chí Minh và cách sắp xếp thường gặp (từ các trang của nhà cung cấp, đọc vào tháng 12 năm 2026)",
+          "headers": [
+            "Loại hình",
+            "Công việc",
+            "Cách sắp xếp thường gặp",
+            "Phù hợp với"
+          ],
+          "rows": [
+            [
+              "Theo giờ",
+              "Dọn dẹp, nấu ăn, rửa chén, đổ rác, theo từng buổi vài giờ",
+              "Đặt qua app hoặc công ty; người dọn dẹp làm việc cho nhà cung cấp",
+              "Căn hộ và hộ gia đình nhỏ"
+            ],
+            [
+              "Định kỳ",
+              "Cùng những việc đó theo lịch cố định hằng tuần, thường kèm giặt giũ",
+              "Gói hằng tuần với công ty hoặc app",
+              "Các cặp vợ chồng và gia đình bận rộn"
+            ],
+            [
+              "Giúp việc theo ngày (sáng đi chiều về / tạp vụ)",
+              "Khoảng 8-9 giờ mỗi ngày trong nhà bạn, không ở qua đêm ([JupViec](https://www.jupviec.vn/))",
+              "Qua trung tâm giới thiệu giúp việc hoặc tự tìm; bạn có thể trở thành người sử dụng lao động",
+              "Gia đình cần nấu ăn hoặc trông trẻ hằng ngày"
+            ],
+            [
+              "Ở lại",
+              "Việc nhà, nấu ăn, trông trẻ hoặc chăm sóc người lớn tuổi; sống cùng gia đình",
+              "Được trung tâm giới thiệu giúp việc giới thiệu với một khoản phí một lần, sau đó do gia đình thuê",
+              "Nhà lớn, có em bé, có người thân lớn tuổi"
+            ],
+            [
+              "Tổng vệ sinh",
+              "Dọn sạch toàn bộ một lần, thường do nhiều nhân viên cùng làm",
+              "Đặt như một công việc riêng lẻ",
+              "Chuyển đến hoặc chuyển đi, trước Tết"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Trang bảng giá của một trung tâm giới thiệu giúp việc ở TP. Hồ Chí Minh cho biết thuê người ở lại thường có lợi hơn khi bạn cần hơn khoảng 20 giờ mỗi tuần ([Cô Giúp Việc](https://cogiupviec.com/bang-gia/), tháng 11 năm 2026)."
+        }
+      ]
+    },
+    {
+      "id": "how-much-does-a-housekeeper-cost",
+      "title": "Giúp việc nhà ở TP. Hồ Chí Minh (Sài Gòn) giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dọn dẹp theo giờ ở TP. Hồ Chí Minh khoảng {{vnd:50000-110000}} một giờ, theo [Báo Văn Hóa](https://baovanhoa.vn/doi-song/gia-don-nha-theo-gio-giat-sofa-2026-ra-sao-196828.html) tháng 1 năm 2026. Cũng trong bài báo đó, một số app bán buổi cố định hai giờ với giá khoảng {{vnd:190000-220000}}. Người giúp việc ở lại tốn kém hơn: một trung tâm giới thiệu giúp việc niêm yết {{vnd:8000000-12000000}} một tháng vào tháng 11 năm 2026, tùy quy mô hộ gia đình và công việc."
+        },
+        {
+          "type": "table",
+          "caption": "Giá giúp việc nhà ở TP. Hồ Chí Minh, theo đơn vị công bố và ngày",
+          "headers": [
+            "Dịch vụ",
+            "Giá",
+            "Nguồn và thời điểm"
+          ],
+          "rows": [
+            [
+              "Dọn dẹp theo giờ, toàn thành phố",
+              "{{vnd:50000-110000}} một giờ",
+              "[Báo Văn Hóa](https://baovanhoa.vn/doi-song/gia-don-nha-theo-gio-giat-sofa-2026-ra-sao-196828.html), tháng 1 năm 2026"
+            ],
+            [
+              "Gói định kỳ của JupViec",
+              "Từ {{vnd:70000}} một giờ",
+              "[JupViec](https://jupviec.vn/tin-moi-cap-nhat/bay-giup-viec-gia-re-qua-mang-tien-mat-buc-mang.html), bài viết năm 2026 trên trang của chính họ"
+            ],
+            [
+              "Giúp việc hoặc trông trẻ theo giờ qua trung tâm",
+              "{{vnd:45000-75000}} một giờ, ít nhất 2-3 buổi một tuần",
+              "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), tháng 11 năm 2026"
+            ],
+            [
+              "Hai buổi 3 giờ một tuần",
+              "Khoảng {{vnd:1200000-1900000}} một tháng",
+              "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), tháng 11 năm 2026"
+            ],
+            [
+              "Giúp việc nhà và nấu ăn, ở lại",
+              "{{vnd:8000000-9000000}} một tháng",
+              "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), tháng 11 năm 2026"
+            ],
+            [
+              "Ở lại, nhà lớn hoặc biệt thự",
+              "{{vnd:9500000-12000000}} một tháng",
+              "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), tháng 11 năm 2026"
+            ],
+            [
+              "Trông trẻ, ở lại",
+              "{{vnd:9000000-10000000}} một tháng (cao hơn với trẻ sơ sinh)",
+              "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), tháng 11 năm 2026"
+            ],
+            [
+              "Dọn tổng quát, 3 giờ, tối đa 80 m², 2 nhân viên",
+              "{{vnd:600000}}",
+              "[bTaskee](https://btaskee.com/en/deep-cleaning), đọc vào tháng 12 năm 2026"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Ngoài tiền lương còn những khoản nào nữa?"
+        },
+        {
+          "type": "p",
+          "text": "Với người giúp việc ở lại, gia đình trả tiền ăn ở riêng, ngoài tiền lương. [Cô Giúp Việc](https://cogiupviec.com/bang-gia/) ước tính khoản này khoảng {{vnd:1500000-2000000}} một tháng. Trung tâm giới thiệu giúp việc còn thu phí giới thiệu một lần. Trung tâm đó không công bố mức phí và cho biết sẽ báo khoản phí trước khi bạn thanh toán. Nếu tự thuê người giúp việc, bạn còn phải trả một khoản tương đương mức đóng bảo hiểm bắt buộc (xem phần về hợp đồng bên dưới)."
+        },
+        {
+          "type": "h3",
+          "text": "Khi nào giá tăng?"
+        },
+        {
+          "type": "p",
+          "text": "Giá tăng trước Tết, vào cuối tuần, buổi sáng sớm và buổi tối. [Báo Văn Hóa](https://baovanhoa.vn/doi-song/gia-don-nha-theo-gio-giat-sofa-2026-ra-sao-196828.html) ghi nhận phụ phí Tết 20-50% vào tháng 1 năm 2026. [bTaskee](https://btaskee.com/en/deep-cleaning) cộng thêm 20% vào các ngày lễ và cho biết giá có thể thay đổi trước 8 giờ sáng, sau 5 giờ chiều và vào cuối tuần. Tết 2027 rơi vào tháng 2 ([ngày nghỉ lễ 2027](/huong-dan/ngay-nghi-le-viet-nam-2027-tet)), nên hãy đặt lịch tổng vệ sinh trước Tết thật sớm."
+        }
+      ]
+    },
+    {
+      "id": "where-to-find-a-housekeeper",
+      "title": "Tìm người giúp việc nhà ở đâu tại TP.HCM",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn các gia đình dùng một trong bốn cách: app dọn dẹp, công ty giúp việc, trung tâm giới thiệu giúp việc, hoặc tin đăng trực tiếp (nhóm Facebook, hoặc trang rao vặt như eno.vn). Với app hoặc công ty, nhà cung cấp cử người dọn dẹp đến và lo việc thay người. Thuê trực tiếp thì không qua trung gian, nhưng bạn phải tự kiểm tra."
+        },
+        {
+          "type": "table",
+          "caption": "Các cách tìm giúp việc nhà ở TP. Hồ Chí Minh, đọc trên trang của từng nhà cung cấp vào tháng 12 năm 2026",
+          "headers": [
+            "Lựa chọn",
+            "Giá (xem nguồn)",
+            "Phù hợp nhất với",
+            "Còn thiếu gì"
+          ],
+          "rows": [
+            [
+              "[bTaskee](https://www.btaskee.com/) (app)",
+              "Gói cố định, ví dụ {{vnd:600000}} cho buổi dọn tổng quát 3 giờ",
+              "Đặt dọn dẹp, nấu ăn, giặt giũ, trông trẻ hoặc chăm sóc người lớn tuổi qua app; trụ sở ở TP. Hồ Chí Minh",
+              "Người giúp việc ở lại lâu dài do bạn trực tiếp thuê"
+            ],
+            [
+              "[JupViec](https://www.jupviec.vn/) (công ty, do HMC vận hành)",
+              "Từ {{vnd:70000}} một giờ với gói định kỳ",
+              "Giúp việc theo giờ, định kỳ và theo ngày 8-9 giờ tại 10 thành phố, trong đó có TP. Hồ Chí Minh",
+              "Lựa chọn ở lại (trang chủ không liệt kê)"
+            ],
+            [
+              "Trung tâm giới thiệu giúp việc, ví dụ [Cô Giúp Việc](https://cogiupviec.com/bang-gia/)",
+              "Phí giới thiệu cộng tiền lương, ví dụ {{vnd:8000000-9000000}} một tháng cho người giúp việc ở lại",
+              "Người giúp việc ở lại và theo ngày; trung tâm này thay người miễn phí trong vòng 45 ngày",
+              "Mức phí cố định được công bố; bạn trở thành người sử dụng lao động"
+            ],
+            [
+              "Nhóm Facebook (bài đăng \"chính chủ\")",
+              "Thỏa thuận với người giúp việc",
+              "Liên hệ trực tiếp với người giúp việc, không mất phí trung tâm",
+              "Kiểm tra lý lịch, thay người, bảo hiểm; giá có thể đổi ngay trong ngày"
+            ],
+            [
+              "[Dịch vụ](/c/services) trên eno.vn (rao vặt của chính eno.vn)",
+              "Do từng người đăng tự đặt",
+              "Tìm nhà cung cấp dịch vụ tại địa phương và nhắn tin cho họ trong chat eno.vn; có Trust Score và đánh giá của người mua trên từng tài khoản",
+              "Bạn tự thỏa thuận công việc và thanh toán với nhà cung cấp"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "\"Giúp việc nhà chính chủ\" nghĩa là gì?"
+        },
+        {
+          "type": "p",
+          "text": "\"Chính chủ\" nghĩa là tin đăng do chính gia đình hoặc người giúp việc đăng, không phải do trung tâm. Cách này tiết kiệm được phí giới thiệu. Đổi lại, không ai bảo lãnh cho người giúp việc và không ai thay người nếu họ nghỉ. Hãy tự thực hiện các bước kiểm tra bên dưới."
+        },
+        {
+          "type": "p",
+          "text": "Nếu chỉ cần người dọn dẹp thỉnh thoảng, app là cách đơn giản nhất. Bài hướng dẫn về [app dịch vụ gia đình ở Việt Nam](/huong-dan/app-giup-viec-don-dep-sua-chua-tai-nha) của chúng tôi so sánh các app này ([bản tiếng Việt](/huong-dan/app-giup-viec-don-dep-sua-chua-tai-nha)). Với người làm việc trong nhà bạn mỗi ngày, cam kết thay người của trung tâm giới thiệu giúp việc đáng với khoản phí."
+        }
+      ]
+    },
+    {
+      "id": "contract-and-legal-rules",
+      "title": "Thuê người giúp việc toàn thời gian hoặc ở lại có cần hợp đồng không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có. Người thường xuyên làm việc trong hộ gia đình của bạn là \"người lao động giúp việc gia đình\" theo Điều 161 Bộ luật Lao động 2019, và hợp đồng phải bằng văn bản ([Tạp chí Luật sư Việt Nam](https://lsvn.vn/cac-quy-dinh-cua-bo-luat-lao-dong-nam-2019-ve-lao-dong-giup-viec-gia-dinh1651677389-a118360.html)). [Nghị định 145/2020/ND-CP](https://www.vcci.com.vn/legal-document/nghi-dinh-1452020nd-cp-huong-dan-bo-luat-lao-dong-ve-dieu-kien-lao-dong-va-quan-he-lao-dong) quy định chi tiết, và mẫu 01/PLV (Phụ lục V) là hợp đồng mẫu. Nếu app hoặc công ty cử người dọn dẹp đến, người đó làm việc cho nhà cung cấp, nên các nghĩa vụ này thuộc về nhà cung cấp chứ không phải bạn."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Thỏa thuận điều khoản bằng văn bản",
+              "text": "Dùng mẫu 01/PLV trong Phụ lục V của Nghị định 145/2020. Ghi rõ công việc, giờ làm, tiền lương, ngày trả lương và việc có bao gồm bữa ăn và chỗ ở hay không (Điều 89(1)). Người giúp việc từ đủ 15 đến dưới 18 tuổi cần có văn bản đồng ý của cha mẹ hoặc người giám hộ."
+            },
+            {
+              "title": "Tuân thủ quy định nghỉ ngơi",
+              "text": "Ngoài giờ làm việc, người giúp việc được nghỉ ít nhất 8 giờ mỗi ngày, trong đó có 6 giờ liên tục trong mỗi 24 giờ. Nếu không bố trí được ngày nghỉ hằng tuần, hãy cho nghỉ trung bình ít nhất 4 ngày mỗi tháng (Điều 89(3))."
+            },
+            {
+              "title": "Trả lương và khoản tiền bảo hiểm",
+              "text": "Mỗi kỳ trả lương, hãy trả thêm cho người giúp việc một khoản tương đương mức đóng bảo hiểm xã hội và bảo hiểm y tế bắt buộc mà người sử dụng lao động phải đóng, để họ có thể tự tham gia các chế độ này (Điều 89(4)). Văn phòng phường có thể cho bạn biết mức hiện hành."
+            },
+            {
+              "title": "Thông báo cho phường hoặc xã",
+              "text": "Trong vòng 10 ngày kể từ khi ký hợp đồng, hãy thông báo cho Ủy ban nhân dân phường hoặc xã của bạn. Làm tương tự trong vòng 10 ngày kể từ khi chấm dứt hợp đồng (Điều 90(2))."
+            },
+            {
+              "title": "Báo trước khi chấm dứt",
+              "text": "Mỗi bên đều có thể chấm dứt hợp đồng mà không cần nêu lý do, nhưng phải báo trước ít nhất 15 ngày. Một số trường hợp, như vi phạm nghiêm trọng, không cần báo trước (Điều 89(1))."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Tôi có được trừ tiền khi đồ bị hỏng không?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ để khắc phục thiệt hại về thiết bị hoặc tài sản do người giúp việc gây ra. Ngay cả khi đó, khoản trừ cũng bị giới hạn ở mức 30% tiền lương tháng đối với người không ở lại. Với người giúp việc ở lại, mức trần là 60% số tiền còn lại sau khi trừ tiền ăn và chỗ ở ([Nghị định 145/2020, Điều 89(2)](https://lsvn.vn/cac-quy-dinh-cua-bo-luat-lao-dong-nam-2019-ve-lao-dong-giup-viec-gia-dinh1651677389-a118360.html))."
+        },
+        {
+          "type": "h3",
+          "text": "Lương tối thiểu cho người giúp việc ở TP. Hồ Chí Minh là bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Vùng I gồm phần lớn TP. Hồ Chí Minh. Lương tối thiểu của vùng này là {{vnd:5310000}} một tháng hoặc {{vnd:25500}} một giờ trong năm 2026, theo Nghị định 293/2025/ND-CP ([LuatVietnam](https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html)). Từ 1 tháng 1 năm 2027, Nghị định 399/2026/ND-CP nâng mức này lên {{vnd:5700000}} một tháng hoặc {{vnd:27400}} một giờ ([VietnamPlus](https://www.vietnamplus.vn/tang-luong-toi-thieu-tu-112027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-post1145923.vnp)). Từ tháng 7 năm 2025, địa chỉ chính thức dùng tên phường thay cho quận. Vùng I gồm các phường Sài Gòn, Bến Thành, Bình Thạnh, Gò Vấp, Phú Nhuận và Thủ Đức, cùng nhiều nơi khác ([quận cũ thay đổi thế nào](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau)). Mức giá thị trường cho người giúp việc ở lại cao hơn nhiều so với mức tối thiểu (xem phần chi phí ở trên)."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "text": "Dự thảo nghị định sửa đổi Nghị định 145/2020 đang được soạn thảo trong năm 2026. Văn phòng phường hoặc luật sư lao động có thể xác nhận các quy định đang có hiệu lực vào ngày bạn ký."
+        }
+      ]
+    },
+    {
+      "id": "hiring-safely",
+      "title": "Cách kiểm tra người giúp việc trước khi họ bắt đầu",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy gặp người giúp việc, xem giấy tờ tùy thân của họ và thống nhất giá cho cả công việc trước khi bắt đầu. Phần lớn rắc rối với các lời chào giá rẻ trên mạng đến từ các khoản phụ thu bị thêm vào ngay trong ngày làm. [JupViec](https://jupviec.vn/tin-moi-cap-nhat/bay-giup-viec-gia-re-qua-mang-tien-mat-buc-mang.html) mô tả những lời chào giá thấy trên Facebook sau đó lại thu thêm tiền lau cửa sổ, hóa chất tẩy rửa hoặc phí đi lại. JupViec cũng cung cấp dịch vụ cạnh tranh, nhưng rủi ro mà họ nêu vẫn đáng kiểm tra dù bạn thuê ai."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Xin thông tin tham khảo từ một gia đình đã thuê trước đó và gọi điện cho gia đình đó.",
+            "Ghi thông tin giấy tờ tùy thân của người giúp việc vào hợp đồng. Không bao giờ giữ bản gốc: Nghị định 145 cấm người sử dụng lao động giữ giấy tờ tùy thân của người giúp việc gia đình.",
+            "Thỏa thuận bằng văn bản giá đã gồm những gì: số giờ, hóa chất tẩy rửa, và điều gì xảy ra nếu công việc kéo dài quá giờ.",
+            "Trả tiền sau khi làm xong, hoặc vào ngày trả lương đã thỏa thuận, bằng chuyển khoản ngân hàng để có bằng chứng.",
+            "Làm thử một tuần có trả lương trước khi quyết định thuê người ở lại."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Đặt cọc cho người lạ",
+          "text": "Đừng gửi tiền đặt cọc cho người mà bạn chỉ biết qua một bài đăng trên Facebook. Trung tâm nhận đặt cọc phải đưa cho bạn hợp đồng bằng văn bản trước, như Cô Giúp Việc làm với các gói theo giờ của họ. Bài hướng dẫn [kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien) chỉ cách kiểm tra một tài khoản, và [trang an toàn của eno.vn](/safety) liệt kê các dấu hiệu cảnh báo."
+        }
+      ]
+    },
+    {
+      "id": "robot-housekeeping",
+      "title": "Robot có thể làm việc nhà thay không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Một phần. Robot hút bụi lau nhà giữ cho sàn sạch giữa các lần người giúp việc đến. Robot không thể nấu ăn, ủi đồ, trông trẻ hay cọ rửa phòng tắm. Với căn hộ nhỏ, một robot cộng với buổi tổng vệ sinh hai tuần một lần có thể thay cho lịch đặt theo giờ hằng tuần. Với nhà của cả gia đình, robot chỉ hỗ trợ người giúp việc chứ không thay thế được."
+        },
+        {
+          "type": "p",
+          "text": "Giá robot hút bụi thay đổi thường xuyên, nên hãy so sánh các tin đăng hiện tại. Mọi người mua bán robot mới và cũ trong các mục [đồ điện tử](/c/electronics) và [nội thất và đồ gia dụng](/c/furniture-appliances) của eno.vn. Trước khi trả tiền cho một chiếc đã qua sử dụng, hãy kiểm tra thời lượng pin và việc kết nối với app của nó."
+        }
+      ]
+    },
+    {
+      "id": "looking-for-housekeeping-work",
+      "title": "Bạn đang tìm việc giúp việc nhà ở Sài Gòn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Việc giúp việc nhà được đăng ở ba nơi: các app và công ty tuyển đối tác dọn dẹp, trung tâm giới thiệu giúp việc, và bài đăng của chính các gia đình. Bạn có thể tìm những bài đăng này ở [mục Việc làm trên eno.vn](/c/jobs). Nếu một gia đình thuê bạn trực tiếp cho công việc thường xuyên, các quy định ở trên cũng bảo vệ bạn: hợp đồng bằng văn bản, nghỉ ít nhất 8 giờ mỗi ngày, trung bình ít nhất 4 ngày nghỉ mỗi tháng và báo trước 15 ngày."
+        },
+        {
+          "type": "p",
+          "text": "Hãy hỏi bất kỳ trung tâm nào họ thu của người lao động những khoản gì trước khi bạn giao giấy tờ. Hãy giữ bản gốc giấy tờ tùy thân: Nghị định 145 cấm người sử dụng lao động giữ giấy tờ tùy thân của người giúp việc gia đình."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Bài hướng dẫn này không đề cập đến",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Giá ở Hà Nội hoặc Đà Nẵng. Báo cáo tháng 1 năm 2026 của Báo Văn Hóa có giá theo giờ ở Hà Nội, còn JupViec liệt kê dịch vụ ở cả hai thành phố.",
+            "Tỷ lệ bảo hiểm chính xác và cách đăng ký bảo hiểm xã hội cho người giúp việc. Hãy hỏi văn phòng phường hoặc chuyên viên tư vấn tiền lương.",
+            "Cách vẽ \"robot giúp việc nhà\" cho bài mỹ thuật ở trường. Bài hướng dẫn này chỉ nói về robot hút bụi thật.",
+            "Dọn dẹp ngày chuyển nhà như một phần của việc chuyển nhà. Xem [Saigon Moving](/saigonmoving) và [danh sách việc cần làm khi chuyển nhà](/huong-dan/chuyen-nha-tphcm-checklist-chi-phi-xe-tai) của chúng tôi."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Giúp việc nhà theo giờ ở TP. Hồ Chí Minh giá bao nhiêu một giờ?",
+      "a": "Giúp việc nhà theo giờ ở TP. Hồ Chí Minh có giá khoảng năm mươi đến một trăm mười nghìn đồng một giờ, theo Báo Văn Hóa hồi tháng 1 năm 2026. JupViec cho biết các gói định kỳ của họ bắt đầu từ bảy mươi nghìn đồng một giờ. Cuối tuần, buổi tối và những tuần trước Tết thì giá cao hơn. Bảng giá trong hướng dẫn này nêu từng mức giá kèm nguồn và ngày."
+    },
+    {
+      "q": "Giúp việc sáng đi chiều về là gì?",
+      "a": "Giúp việc sáng đi chiều về là người giúp việc theo ngày, làm việc trong nhà của gia đình, thường 8 đến 9 giờ, và về nhà mỗi chiều chứ không ở lại. JupViec cung cấp hình thức này dưới tên dịch vụ tạp vụ. Gia đình trực tiếp thuê người giúp việc theo ngày cần có hợp đồng bằng văn bản theo Bộ luật Lao động 2019 và Nghị định 145/2020 của Việt Nam."
+    },
+    {
+      "q": "Tôi có cần hợp đồng với người giúp việc ở lại tại Việt Nam không?",
+      "a": "Có. Người giúp việc ở lại tại Việt Nam là người lao động giúp việc gia đình theo Điều 161 Bộ luật Lao động 2019, và hợp đồng phải bằng văn bản. Nghị định 145/2020 có mẫu 01/PLV. Nghị định này cũng yêu cầu người sử dụng lao động thông báo cho Ủy ban nhân dân phường hoặc xã trong vòng 10 ngày kể từ khi ký hoặc chấm dứt hợp đồng."
+    },
+    {
+      "q": "Tôi chuyển đến Sài Gòn cùng em bé. Nên thuê người trông trẻ ở lại hay người giúp việc theo giờ?",
+      "a": "Với em bé ở Sài Gòn, người giúp việc ở lại hoặc theo ngày cho sự chăm sóc ổn định, và các trung tâm giới thiệu giúp việc ở TP. Hồ Chí Minh có người trông trẻ ở lại hoặc làm theo ngày. Các app theo giờ như bTaskee cũng có dịch vụ trông trẻ theo buổi, phù hợp khi cần hỗ trợ thỉnh thoảng. Nếu cần chăm sóc hằng ngày, hãy thuê qua trung tâm có cam kết thay người, ký hợp đồng bằng văn bản và bắt đầu bằng một tuần làm thử có trả lương."
+    },
+    {
+      "q": "Người giúp việc gia đình được nghỉ ngơi thế nào theo luật Việt Nam?",
+      "a": "Theo Điều 89 Nghị định 145/2020, người giúp việc gia đình ở Việt Nam được nghỉ ít nhất 8 giờ mỗi ngày ngoài giờ làm việc, trong đó có 6 giờ liên tục trong mỗi 24 giờ. Nếu gia đình không thể cho nghỉ đều đặn một ngày mỗi tuần, người giúp việc vẫn phải được nghỉ trung bình ít nhất 4 ngày mỗi tháng. Ngày nghỉ lễ theo quy định chung của Bộ luật Lao động."
+    },
+    {
+      "q": "Thuê người giúp việc từ nhóm Facebook ở TP. Hồ Chí Minh có an toàn không?",
+      "a": "Người giúp việc tìm được qua nhóm Facebook ở TP. Hồ Chí Minh có thể làm tốt, nhưng chưa ai kiểm tra họ giúp bạn. Hãy gặp người giúp việc trước, xem giấy tờ tùy thân của họ, gọi cho một gia đình đã thuê trước đó và thỏa thuận bằng văn bản về toàn bộ giá và công việc. Trả tiền sau khi làm xong và đừng bao giờ gửi tiền đặt cọc cho người lạ. Một tuần làm thử có trả lương giúp giảm rủi ro trước khi thuê lâu dài."
+    },
+    {
+      "q": "Lương tối thiểu cho người giúp việc có tăng vào năm 2027 không?",
+      "a": "Có. Theo VietnamPlus, Nghị định 399/2026/ND-CP nâng lương tối thiểu vùng của Việt Nam từ 1 tháng 1 năm 2027, thay thế Nghị định 293/2025/ND-CP. Phần lớn TP. Hồ Chí Minh thuộc Vùng I. Các gia đình trực tiếp thuê người giúp việc nên kiểm tra để mức lương tháng không thấp hơn mức tối thiểu mới từ tháng 1. Phần pháp lý của bài hướng dẫn này nêu cả hai mức."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nghị định 145/2020/NĐ-CP hướng dẫn Bộ luật Lao động về điều kiện lao động và quan hệ lao động",
+      "publisher": "VCCI (Vietnam Chamber of Commerce and Industry)",
+      "url": "https://www.vcci.com.vn/legal-document/nghi-dinh-1452020nd-cp-huong-dan-bo-luat-lao-dong-ve-dieu-kien-lao-dong-va-quan-he-lao-dong"
+    },
+    {
+      "title": "Các quy định của Bộ luật Lao động năm 2019 về lao động giúp việc gia đình",
+      "publisher": "Tạp chí Luật sư Việt Nam (lsvn.vn)",
+      "url": "https://lsvn.vn/cac-quy-dinh-cua-bo-luat-lao-dong-nam-2019-ve-lao-dong-giup-viec-gia-dinh1651677389-a118360.html"
+    },
+    {
+      "title": "Tăng lương tối thiểu từ 1/1/2027 đối với người lao động làm việc theo hợp đồng",
+      "publisher": "VietnamPlus",
+      "url": "https://www.vietnamplus.vn/tang-luong-toi-thieu-tu-112027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-post1145923.vnp"
+    },
+    {
+      "title": "Mức lương tối thiểu vùng chi tiết của 34 tỉnh, thành từ 01/01/2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html"
+    },
+    {
+      "title": "JupViec.vn: Giúp việc theo giờ chuyên nghiệp",
+      "publisher": "Công ty Cổ phần Phát triển Dịch vụ Nhà sạch HMC (JupViec)",
+      "url": "https://www.jupviec.vn/"
+    },
+    {
+      "title": "Bẫy giúp việc \"giá rẻ\" qua mạng: Tiền mất, bực mang",
+      "publisher": "JupViec",
+      "url": "https://jupviec.vn/tin-moi-cap-nhat/bay-giup-viec-gia-re-qua-mang-tien-mat-buc-mang.html"
+    },
+    {
+      "title": "bTaskee: Home services",
+      "publisher": "bTaskee Co., Ltd.",
+      "url": "https://www.btaskee.com/"
+    },
+    {
+      "title": "Book your task: deep cleaning",
+      "publisher": "bTaskee Co., Ltd.",
+      "url": "https://btaskee.com/en/deep-cleaning"
+    },
+    {
+      "title": "Bảng giá giúp việc nhà TP.HCM 2026",
+      "publisher": "Cô Giúp Việc",
+      "url": "https://cogiupviec.com/bang-gia/"
+    },
+    {
+      "title": "Dịch vụ dọn nhà đón Tết \"nóng\" sớm: giá dọn nhà theo giờ, giặt sofa 2026 ra sao",
+      "publisher": "Báo Văn Hóa",
+      "url": "https://baovanhoa.vn/doi-song/gia-don-nha-theo-gio-giat-sofa-2026-ra-sao-196828.html"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "moving-to-vietnam-with-family-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers"
+  ],
+  "lastChecked": "2026-12-17",
+  "images": {
+    "hero": {
+      "id": "91af331841f78d583e02824d6404fffba2aaaf97c2157a8690861180b8369d6e",
+      "w": 1672,
+      "h": 941,
+      "alt": "Ba người giúp việc lau sàn, gấp quần áo và sắp xếp chén đĩa trong một căn hộ minh họa ở TP. Hồ Chí Minh.",
+      "caption": "Giúp việc nhà ở TP. Hồ Chí Minh."
+    },
+    "figures": [
+      {
+        "id": "039b721fbcf1ee107b72a890b5aedf484bc96cf972e59bfb84233791541b848e",
+        "w": 1448,
+        "h": 1086,
+        "after": "which-kind-of-home-help",
+        "alt": "Ba cảnh: người dọn dẹp bên cạnh đồng hồ, người giúp việc ra về lúc hoàng hôn và phòng ngủ có túi đồ qua đêm.",
+        "caption": "Giúp việc nhà theo giờ, theo ngày và ở lại."
+      }
+    ]
+  }
+}

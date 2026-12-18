@@ -1,49 +1,49 @@
 {
   "slug": "thue-xe-tu-lai-tphcm-gia-thue-dieu-kien",
-  "title": "Thuê xe Quê Hương tại TP.HCM: giá, điều kiện, tự lái",
-  "description": "Giá thuê xe tự lái theo ngày của Quê Hương Group, điều kiện giao xe và bằng lái theo tin đăng, những điều cần hỏi trước khi đặt, và khi nào nên thuê tài xế.",
-  "h1": "Thuê xe Quê Hương tại TP. Hồ Chí Minh: giá theo ngày, tự lái hay có tài xế, và điều kiện",
+  "title": "Thuê xe tự lái TP.HCM Quê Hương: giá ngày, điều khoản",
+  "description": "Giá thuê xe tự lái theo ngày của Quê Hương Group, thông tin giao xe và bằng lái trong tin đăng, điều cần hỏi trước khi đặt và khi nào nên thuê xe có tài xế.",
+  "h1": "Thuê xe tự lái TP.HCM Quê Hương: giá theo ngày, tự lái hay có tài xế và các điều khoản",
   "eyebrow": "Thuê xe",
-  "intro": "Quê Hương Group cho thuê xe tự lái từ Quận 12, TP. Hồ Chí Minh. Tính đến ngày 11 tháng 12 năm 2026, cửa hàng trên eno.vn của họ liệt kê 23 xe, từ sedan 4 chỗ đến xe van 16 chỗ. Tin đăng chỉ ghi giá thuê tự lái theo ngày. Chúng không công bố tiền đặt cọc, giấy tờ cần có, giới hạn số km hay bảo hiểm, nên bạn hãy hỏi cửa hàng về những điều này qua chat trên eno.vn trước khi đặt. Nếu bạn không có bằng lái còn hiệu lực tại Việt Nam, hãy thuê xe có tài xế.",
+  "intro": "Quê Hương Group cho thuê xe tự lái tại Quận 12, TP. Hồ Chí Minh. Nếu bạn cần thuê xe tự lái TP.HCM, tính đến ngày 11 tháng 12 năm 2026, gian hàng của hãng trên eno.vn có 23 xe, từ sedan 4 chỗ đến xe van 16 chỗ. Tin đăng chỉ có giá thuê tự lái theo ngày, không công bố tiền cọc, giấy tờ cần có, giới hạn km hay bảo hiểm, nên hãy hỏi cửa hàng qua chat eno.vn trước khi đặt. Nếu chưa có bằng lái hợp lệ ở Việt Nam, hãy thuê xe có tài xế.",
   "keyPoints": [
-    "Tin đăng của Quê Hương Group trên eno.vn ghi giá thuê tự lái theo ngày từ {{vnd:700000}} cho Toyota Vios đến {{vnd:1800000}} cho Kia Carnival hoặc Ford Transit 16 chỗ, tính đến ngày 11 tháng 12 năm 2026.",
-    "Tin đăng ghi xe dưới 3 năm tuổi và được giao tận nhà trong khoảng 20 phút. Bạn ký hợp đồng thuê, và cửa hàng có thể xuất hóa đơn cho công ty.",
-    "Không có thông tin công bố về tiền đặt cọc, danh sách giấy tờ, giới hạn số km hay điều khoản bảo hiểm. Hãy hỏi cả bốn điều này qua chat tại [cửa hàng eno.vn của Quê Hương Group](/quehuong) trước khi thanh toán bất kỳ khoản nào.",
-    "Để tự lái, bạn cần bằng lái xe Việt Nam, hoặc giấy phép lái xe quốc tế theo Công ước 1968 mang theo cùng bằng lái nước ngoài. Giấy phép cấp theo Công ước 1949 (Mỹ, Canada, Úc) không có giá trị tại Việt Nam.",
-    "Ford Transit 16 chỗ có hộp số sàn và cần giấy phép lái xe hạng D1 trở lên. Giấy phép lái xe ô tô hạng B áp dụng cho xe có tối đa 8 chỗ, không tính người lái."
+    "Tính đến ngày 11 tháng 12 năm 2026, các tin đăng của Quê Hương Group trên eno.vn có giá thuê tự lái theo ngày từ {{vnd:700000}} cho Toyota Vios đến {{vnd:1800000}} cho Kia Carnival hoặc Ford Transit 16 chỗ.",
+    "Tin đăng cho biết xe dưới 3 năm tuổi và được giao tận nhà trong khoảng 20 phút. Bạn ký hợp đồng thuê xe, và cửa hàng có thể xuất hóa đơn cho doanh nghiệp.",
+    "Tiền cọc, danh sách giấy tờ, giới hạn km và điều khoản bảo hiểm đều không được công bố. Hãy hỏi cả bốn mục này qua chat trên [gian hàng eno.vn của Quê Hương Group](/quehuong) trước khi trả bất kỳ khoản nào.",
+    "Để tự lái, bạn cần bằng lái Việt Nam, hoặc giấy phép lái xe quốc tế theo Công ước 1968 mang theo cùng bằng lái nước bạn. Giấy phép cấp theo Công ước 1949 (Mỹ, Canada, Úc) không có giá trị ở Việt Nam.",
+    "Ford Transit 16 chỗ là xe số sàn và cần bằng hạng D1 trở lên. Bằng ô tô hạng B chỉ áp dụng cho xe tối đa 8 chỗ, không tính ghế tài xế."
   ],
   "sections": [
     {
       "id": "what-is-que-huong-car-rental",
-      "title": "Thuê xe Quê Hương là gì?",
+      "title": "Dịch vụ thuê xe Quê Hương là gì?",
       "blocks": [
         {
           "type": "p",
-          "text": "Quê Hương Group là công ty cho thuê xe tại Quận 12, TP. Hồ Chí Minh. Công ty cho thuê xe tự lái theo ngày, từ sedan nhỏ đến SUV 7 chỗ, MPV 8 chỗ và xe van 16 chỗ. Đây là đối tác chính thức của eno.vn, và công ty đăng xe lên [cửa hàng eno.vn của mình](/quehuong). Bạn đặt xe qua chat trên eno.vn."
+          "text": "Quê Hương Group là công ty cho thuê xe ô tô tại Quận 12, TP. Hồ Chí Minh. Công ty cho thuê xe tự lái theo ngày, từ sedan nhỏ đến SUV 7 chỗ, một xe MPV 8 chỗ và một xe van 16 chỗ. Đây là đối tác chính thức của eno.vn và đăng xe trên [gian hàng eno.vn](/quehuong). Bạn đặt xe qua chat eno.vn."
         },
         {
           "type": "p",
-          "text": "[Travelist](https://travelist.vn/thue-xe-tu-lai-quan-12/), trang du lịch Việt Nam, ghi tên đầy đủ của công ty là Công Ty Cổ Phần TMDV Quê Hương. Trang này ghi địa chỉ công ty tại 475A Dương Thị Mười, Quận 12. Travelist cho biết xe được thuê cho kỳ nghỉ, chuyến công tác và đám cưới. Từ tháng 7 năm 2025, địa chỉ hành chính chính thức dùng tên phường mới thay cho quận. Hầu hết mọi người, và cả tin đăng, vẫn ghi \"Quận 12\"."
+          "text": "[Travelist](https://travelist.vn/thue-xe-tu-lai-quan-12/), một trang du lịch của Việt Nam, ghi tên đầy đủ của công ty là Công Ty Cổ Phần TMDV Quê Hương. Trang này nêu địa chỉ công ty là 475A Dương Thị Mười, Quận 12. Travelist cho biết xe được thuê cho các chuyến nghỉ dưỡng, đi công tác và đám cưới. Từ tháng 7 năm 2025, địa chỉ chính thức dùng tên phường mới thay cho quận. Phần lớn mọi người, cũng như các tin đăng, vẫn nói “Quận 12”."
         },
         {
           "type": "callout",
           "tone": "note",
-          "title": "Các doanh nghiệp khác cũng dùng tên Quê Hương",
-          "text": "Một số doanh nghiệp khác cũng dùng tên Quê Hương. Ví dụ, [mục vé xe của MoMo](https://www.momo.vn/ve-xe/xe-que-huong) liệt kê một nhà xe tên Quê Hương, còn Google hiển thị một doanh nghiệp cùng tên trên đường Hoàng Văn Thụ. Hướng dẫn này không khẳng định bất kỳ đơn vị nào trong hai đơn vị trên có liên hệ với nhóm cho thuê xe. Để liên hệ công ty có xe và giá trong hướng dẫn này, hãy nhắn tin cho [cửa hàng Quê Hương Group trên eno.vn](/quehuong)."
+          "title": "Có những doanh nghiệp khác cũng dùng tên Quê Hương",
+          "text": "Một số doanh nghiệp khác cũng dùng tên Quê Hương. Ví dụ, [mục vé xe của MoMo](https://www.momo.vn/ve-xe/xe-que-huong) có một nhà xe khách tên Quê Hương, và Google hiển thị một doanh nghiệp cùng tên trên đường Hoàng Văn Thụ. Hướng dẫn này không cho thấy hai nơi đó có liên quan đến nhóm cho thuê xe. Để liên hệ đúng công ty có xe và giá trong hướng dẫn này, hãy nhắn tin cho [gian hàng Quê Hương Group trên eno.vn](/quehuong)."
         }
       ]
     },
     {
       "id": "how-much-does-que-huong-car-rental-cost",
-      "title": "Thuê xe Quê Hương mỗi ngày bao nhiêu tiền?",
+      "title": "Giá thuê xe Quê Hương mỗi ngày là bao nhiêu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Giá thuê xe tự lái theo ngày của Quê Hương Group dao động từ {{vnd:700000}} đến {{vnd:1800000}}, theo danh sách trên [eno.vn](/quehuong), tính đến ngày 11 tháng 12 năm 2026. Danh sách cho biết cửa hàng đã đăng các mức giá này vào ngày 17 tháng 11 năm 2026, và mỗi mức giá được hiển thị là giá cố định. Các xe rẻ nhất là dòng sedan cỡ nhỏ: Toyota Vios {{vnd:700000}} và Hyundai Accent {{vnd:750000}}. Mazda 6 là mẫu sedan đắt nhất, với {{vnd:1300000}}. Kia Carnival 8 chỗ và Ford Transit 16 chỗ có giá cao nhất."
+          "text": "Theo các tin đăng trên [eno.vn](/quehuong), tính đến ngày 11 tháng 12 năm 2026, giá thuê tự lái theo ngày của Quê Hương Group dao động từ {{vnd:700000}} đến {{vnd:1800000}}. Tin đăng cho biết cửa hàng công bố các mức giá này vào ngày 17 tháng 11 năm 2026, và mỗi mức giá được ghi là giá cố định. Các xe rẻ nhất là sedan nhỏ: Toyota Vios giá {{vnd:700000}} và Hyundai Accent giá {{vnd:750000}}. Mazda 6 là sedan đắt nhất, giá {{vnd:1300000}}. Kia Carnival 8 chỗ và Ford Transit 16 chỗ có giá cao nhất."
         },
         {
           "type": "table",
-          "caption": "Giá thuê xe tự lái theo ngày của Quê Hương Group, theo tin đăng trên eno.vn, đọc ngày 11 tháng 12 năm 2026",
+          "caption": "Giá thuê tự lái theo ngày của Quê Hương Group, lấy từ tin đăng trên eno.vn, ghi nhận ngày 11 tháng 12 năm 2026",
           "headers": [
             "Xe",
             "Số chỗ",
@@ -124,37 +124,37 @@
         },
         {
           "type": "h3",
-          "text": "Giá này cao hay thấp so với TP. Hồ Chí Minh?"
+          "text": "Mức giá này cao hay thấp so với TP. Hồ Chí Minh?"
         },
         {
           "type": "p",
-          "text": "Phần lớn giá của Quê Hương nằm gần mức trung bình của thành phố. Trên [trang thuê xe tự lái của eno.vn](/car-rental-ho-chi-minh-city), giá thuê trung vị theo ngày vào ngày 1 tháng 12 năm 2026 là {{vnd:900000}} cho xe 4 hoặc 5 chỗ và {{vnd:1000000}} cho xe 7 chỗ, chưa tính ưu đãi riêng của từng cửa hàng. Giá trên trang đó do các cửa hàng và chủ xe đăng xe tự đặt."
+          "text": "Phần lớn giá của Quê Hương nằm gần mức trung bình của thành phố. Trên [trang thuê xe tự lái](/car-rental-ho-chi-minh-city) của eno.vn, giá thuê theo ngày ở mức trung vị vào ngày 1 tháng 12 năm 2026 là {{vnd:900000}} cho xe 4 hoặc 5 chỗ và {{vnd:1000000}} cho xe 7 chỗ, chưa tính ưu đãi riêng của từng cửa hàng. Giá trên trang đó do các cửa hàng và chủ xe đăng xe tự đặt."
         },
         {
           "type": "h3",
-          "text": "Giá thuê theo ngày đã bao gồm những gì?"
+          "text": "Giá theo ngày không bao gồm những gì?"
         },
         {
           "type": "p",
-          "text": "Tin đăng không nói giá thuê theo ngày bao gồm những gì. Tin đăng không đề cập đến nhiên liệu, phí giao xe, giới hạn số km mỗi ngày, bảo hiểm hay tiền đặt cọc. Hãy hỏi cửa hàng về từng khoản này bằng văn bản trước khi thống nhất giá. Khi đó, tổng số tiền bạn trả sẽ rõ ràng trước khi ký."
+          "text": "Các tin đăng không nói giá theo ngày đã gồm những gì. Tin đăng không nhắc đến nhiên liệu, phí giao xe, giới hạn km mỗi ngày, bảo hiểm hay tiền cọc. Hãy hỏi cửa hàng từng mục này bằng văn bản trước khi chốt giá. Như vậy tổng số tiền bạn phải trả sẽ rõ ràng trước khi ký."
         }
       ]
     },
     {
       "id": "self-drive-or-with-a-driver",
-      "title": "Tự lái hay có tài xế: nên chọn cách nào?",
+      "title": "Thuê xe tự lái TP.HCM: tự lái hay thuê xe có tài xế?",
       "blocks": [
         {
           "type": "p",
-          "text": "Chỉ nên chọn tự lái với Quê Hương nếu bạn có bằng lái còn hiệu lực tại Việt Nam và thoải mái lái xe trong giao thông thành phố. Nếu không, hãy thuê xe có tài xế. Tin đăng của Quê Hương Group trên eno.vn đều là xe tự lái, và không xe nào ghi giá thuê tài xế. Nếu bạn muốn có tài xế, hãy hỏi cửa hàng qua chat xem họ có sắp xếp được không và chi phí là bao nhiêu."
+          "text": "Chỉ chọn tự lái với Quê Hương nếu bạn có bằng lái hợp lệ ở Việt Nam và thoải mái lái xe trong giao thông thành phố. Nếu không, hãy thuê xe có tài xế. Tất cả tin đăng của Quê Hương Group trên eno.vn đều là xe tự lái, và không tin nào nêu giá thuê tài xế. Nếu muốn có tài xế, hãy hỏi cửa hàng qua chat xem có sắp xếp được không và chi phí bao nhiêu."
         },
         {
           "type": "p",
-          "text": "Dưới đây là ví dụ về giá thuê có tài xế. Theo [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), tính đến tháng 12 năm 2026, một chiếc sedan có tài xế có giá {{vnd:1500000}} cho một ngày đầy đủ 10 giờ hoặc 100 km. SUV 7 chỗ có giá {{vnd:1800000}} và xe van 16 chỗ có giá {{vnd:2200000}}. Các giá này chưa bao gồm VAT 8%. Trang của Saigon Car ghi giá đã bao gồm nhiên liệu, phí cầu đường, gửi xe và tài xế nói tiếng Anh. Mỗi giờ thêm có giá {{vnd:100000-300000}}, tùy loại xe."
+          "text": "Dưới đây là một ví dụ về giá thuê xe có tài xế. Theo [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), tính đến tháng 12 năm 2026, xe sedan có tài xế giá {{vnd:1500000}} cho một ngày đầy đủ 10 giờ hoặc 100 km. SUV 7 chỗ giá {{vnd:1800000}} và xe van 16 chỗ giá {{vnd:2200000}}. Các mức giá này chưa gồm 8% VAT. Trang của Saigon Car cho biết giá đã gồm nhiên liệu, phí cầu đường, phí đỗ xe và tài xế nói được tiếng Anh. Mỗi giờ thêm có giá {{vnd:100000-300000}}, tùy loại xe."
         },
         {
           "type": "table",
-          "caption": "Tự lái với Quê Hương hay xe có tài xế, theo trang riêng của các nhà cung cấp, đọc ngày 11 tháng 12 năm 2026",
+          "caption": "Tự lái với Quê Hương hay thuê xe có tài xế, lấy từ trang của từng đơn vị, ghi nhận ngày 11 tháng 12 năm 2026",
           "headers": [
             "Bạn nhận được gì",
             "Tự lái (Quê Hương Group)",
@@ -164,61 +164,61 @@
             [
               "Sedan, một ngày",
               "{{vnd:700000-900000}}",
-              "{{vnd:1500000}} cộng VAT"
+              "{{vnd:1500000}} chưa gồm VAT"
             ],
             [
-              "7 chỗ, một ngày",
+              "Xe 7 chỗ, một ngày",
               "{{vnd:800000-1400000}}",
-              "{{vnd:1800000}} cộng VAT"
+              "{{vnd:1800000}} chưa gồm VAT"
             ],
             [
               "Xe van 16 chỗ, một ngày",
-              "{{vnd:1800000}} (cần bằng D1)",
-              "{{vnd:2200000}} cộng VAT"
+              "{{vnd:1800000}} (cần bằng hạng D1)",
+              "{{vnd:2200000}} chưa gồm VAT"
             ],
             [
-              "Nhiên liệu, phí cầu đường, gửi xe",
-              "Tin đăng không ghi",
+              "Nhiên liệu, phí cầu đường, phí đỗ xe",
+              "Tin đăng không nêu",
               "Đã bao gồm"
             ],
             [
-              "Cần bằng lái",
-              "Có, còn hiệu lực tại Việt Nam",
+              "Cần có bằng lái",
+              "Có, hợp lệ ở Việt Nam",
               "Không"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Với chuyến ngắn trong thành phố, các ứng dụng gọi xe như Grab thường tiện hơn thuê xe cả ngày. Hướng dẫn [di chuyển ở TP. Hồ Chí Minh](/teach-in-vietnam/getting-around-ho-chi-minh-city) của chúng tôi so sánh các lựa chọn. Hướng dẫn [thuê xe có tài xế](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm) của chúng tôi giải thích về đưa đón sân bay và các chuyến thuê dài ngày."
+          "text": "Với những quãng đường ngắn trong thành phố, các ứng dụng gọi xe như Grab thường đơn giản hơn so với thuê xe cả ngày. Hướng dẫn [di chuyển ở TP. Hồ Chí Minh](/teach-in-vietnam/getting-around-ho-chi-minh-city) của chúng tôi so sánh các lựa chọn. Hướng dẫn [thuê xe có tài xế](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm) giải thích về đưa đón sân bay và các lần thuê dài hơn."
         }
       ]
     },
     {
       "id": "what-licence-do-i-need",
-      "title": "Tôi cần bằng lái gì để thuê xe tự lái ở TP. Hồ Chí Minh?",
+      "title": "Cần bằng lái gì để thuê xe tự lái ở TP. Hồ Chí Minh?",
       "blocks": [
         {
           "type": "p",
-          "text": "Bạn cần bằng lái xe Việt Nam, hoặc giấy phép lái xe quốc tế theo Công ước 1968 mang theo cùng bằng lái nước ngoài. Tin đăng của Quê Hương Group yêu cầu điều này. Theo [Việt Nam News](https://vietnamnews.vn/life-style/1781747/using-the-roads-in-viet-nam-as-a-foreigner.html) (tháng 5 năm 2026), các nước chỉ ký Công ước 1949, như Mỹ, Canada và Úc, không thể cấp giấy phép có giá trị lái xe tại Việt Nam. Cũng theo bài báo này, bằng lái ASEAN được công nhận, nhưng chỉ đối với các hạng xe được in trên bằng."
+          "text": "Bạn cần bằng lái xe Việt Nam, hoặc giấy phép lái xe quốc tế theo Công ước 1968 mang theo cùng bằng lái nước bạn. Tin đăng của Quê Hương Group yêu cầu điều này. Theo [Việt Nam News](https://vietnamnews.vn/life-style/1781747/using-the-roads-in-viet-nam-as-a-foreigner.html) (tháng 5 năm 2026), các nước chỉ ký Công ước 1949, như Mỹ, Canada và Úc, không thể cấp giấy phép có giá trị lái xe ở Việt Nam. Bài viết này cũng cho biết bằng lái của các nước ASEAN được công nhận, nhưng chỉ cho những hạng xe được in trên bằng."
         },
         {
           "type": "p",
-          "text": "[Thông tư 108/2026/TT-BCA](https://luatvietnam.vn/giao-thong/thong-tu-108-2026-tt-bca-quy-dinh-sat-hach-cap-giay-phep-lai-xe-va-giay-phep-lai-xe-quoc-te-438989-d1.html) có hiệu lực từ ngày 1 tháng 7 năm 2026. Thông tư quy định người nước ngoài muốn lái xe tại Việt Nam bằng bằng lái quốc gia phải đổi sang bằng lái Việt Nam tương ứng. Nếu bạn đang sinh sống tại Việt Nam, hãy hỏi cảnh sát giao thông hoặc cơ quan cấp bằng xem bạn có nên đổi bằng lái không. Hướng dẫn về [giấy phép lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) của chúng tôi trình bày chi tiết hơn."
+          "text": "[Thông tư 108/2026/TT-BCA](https://luatvietnam.vn/giao-thong/thong-tu-108-2026-tt-bca-quy-dinh-sat-hach-cap-giay-phep-lai-xe-va-giay-phep-lai-xe-quoc-te-438989-d1.html) có hiệu lực từ ngày 1 tháng 7 năm 2026. Thông tư quy định người nước ngoài muốn lái xe ở Việt Nam bằng bằng lái quốc gia của mình phải đổi sang bằng lái Việt Nam tương ứng. Nếu bạn sống ở Việt Nam, hãy hỏi cảnh sát giao thông hoặc cơ quan cấp bằng xem có cần đổi bằng không. Hướng dẫn về [giấy phép lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) của chúng tôi nói chi tiết hơn về vấn đề này."
         },
         {
           "type": "h3",
-          "text": "Tôi có thể lái Ford Transit 16 chỗ bằng bằng lái ô tô thông thường không?"
+          "text": "Tôi có thể lái Ford Transit 16 chỗ bằng bằng ô tô thông thường không?"
         },
         {
           "type": "p",
-          "text": "Không, bạn không thể lái Ford Transit bằng bằng lái ô tô thông thường. Theo Điều 57 của Luật Trật tự, an toàn giao thông đường bộ năm 2024, có hiệu lực từ ngày 1 tháng 1 năm 2025, bằng hạng B chỉ áp dụng cho xe tối đa 8 chỗ ngồi, không tính người lái. Xe trên 8 và đến 16 chỗ cần bằng hạng D1, theo [Tạp chí Luật sư Việt Nam](https://lsvn.vn/chi-tiet-15-hang-giay-phep-lai-xe-theo-quy-dinh-moi-nhat-1720927301-a145359.html). Tin đăng Transit của Quê Hương cũng ghi quy định D1 và cho biết xe có hộp số sàn."
+          "text": "Không, bạn không thể lái Ford Transit bằng bằng lái ô tô thông thường. Theo Điều 57 Luật Trật tự, an toàn giao thông đường bộ 2024, có hiệu lực từ 1 tháng 1 năm 2025, giấy phép lái xe hạng B cho phép lái xe chở tối đa 8 người, không tính người lái. Xe trên 8 chỗ đến 16 chỗ cần giấy phép lái xe hạng D1, theo [Tạp chí Luật sư Việt Nam](https://lsvn.vn/chi-tiet-15-hang-giay-phep-lai-xe-theo-quy-dinh-moi-nhat-1720927301-a145359.html). Tin đăng xe Transit của Quê Hương cũng nêu quy định hạng D1 và cho biết xe dùng hộp số sàn."
         },
         {
           "type": "callout",
           "tone": "warning",
-          "title": "Bằng lái không hợp lệ có thể khiến bạn không được bảo hiểm",
-          "text": "Công ty cho thuê không được giao xe cho người không có bằng lái hợp lệ với loại xe đó. Nếu bạn lái bằng giấy tờ mà Việt Nam không công nhận, mọi yêu cầu bồi thường bảo hiểm sau tai nạn có thể bị từ chối. Hãy kiểm tra bằng lái trước khi đặt cọc."
+          "title": "Bằng lái không hợp lệ có thể khiến bạn không được bảo hiểm chi trả",
+          "text": "Công ty cho thuê xe không được giao xe cho người không có bằng lái hợp lệ cho loại xe đó. Nếu bạn lái bằng giấy phép mà Việt Nam không công nhận, yêu cầu bồi thường bảo hiểm sau tai nạn có thể bị từ chối. Hãy kiểm tra bằng lái của bạn trước khi đặt cọc."
         }
       ]
     },
@@ -228,114 +228,114 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Bạn đặt xe qua chat trên [cửa hàng eno.vn của Quê Hương Group](/quehuong). Tin đăng mô tả ba bước: đặt xe, ký hợp đồng thuê và nhận xe. Tin đăng cho biết xe có thể được giao tận nhà trong khoảng 20 phút. Thời gian giao phụ thuộc vào vị trí của bạn. Mọi thỏa thuận được thực hiện trực tiếp giữa bạn và Quê Hương Group, không phải với eno.vn."
+          "text": "Bạn đặt xe qua chat trên [gian hàng eno.vn của Quê Hương Group](/quehuong). Tin đăng mô tả ba bước: đặt xe, ký hợp đồng thuê xe và nhận xe. Tin đăng cho biết xe có thể được giao tận nhà trong khoảng 20 phút. Thời gian giao xe sẽ phụ thuộc vào vị trí của bạn. Mọi thỏa thuận được thực hiện trực tiếp giữa bạn và Quê Hương Group, không phải với eno.vn."
         },
         {
           "type": "steps",
           "items": [
             {
               "title": "Chọn xe và ngày thuê",
-              "text": "Chọn xe từ [danh sách của cửa hàng](/quehuong) và quyết định ngày nhận và ngày trả xe. Kiểm tra số người đi cùng. Kia Carnival có 8 chỗ. Ford Transit có 16 chỗ và cần bằng D1."
+              "text": "Chọn xe từ [các tin đăng của cửa hàng](/quehuong) và quyết định ngày nhận, ngày trả xe. Kiểm tra số người đi cùng. Kia Carnival có 8 chỗ. Ford Transit có 16 chỗ và cần bằng D1."
             },
             {
-              "title": "Hỏi những điều tin đăng không ghi",
-              "text": "Nhắn tin cho cửa hàng và hỏi số tiền đặt cọc cùng cách thanh toán. Cũng hỏi cần những giấy tờ nào, giới hạn số km mỗi ngày, giá đã có nhiên liệu chưa, có phí giao xe không, và bảo hiểm chi trả những gì."
+              "title": "Hỏi những gì tin đăng chưa nêu",
+              "text": "Nhắn cho cửa hàng và hỏi số tiền cọc cùng cách thanh toán. Hỏi thêm về giấy tờ cần có, giới hạn km mỗi ngày, nhiên liệu có được tính trong giá không, phí giao xe nếu có, và bảo hiểm bao gồm những gì."
             },
             {
               "title": "Xác nhận bằng lái của bạn được chấp nhận",
-              "text": "Cho cửa hàng biết bạn đang có loại bằng lái nào. Hãy nhận câu trả lời bằng văn bản trong chat trước khi tiến hành bước tiếp theo."
+              "text": "Cho cửa hàng biết bạn đang có loại bằng lái nào. Hãy yêu cầu câu trả lời bằng văn bản trong chat trước khi làm bước tiếp theo."
             },
             {
               "title": "Đọc kỹ hợp đồng",
-              "text": "Kiểm tra hợp đồng có ghi giá, ngày thuê, tiền đặt cọc và tình trạng xe. Nếu bạn cần hóa đơn công ty, hãy yêu cầu ngay. Tin đăng cho biết cửa hàng có xuất hóa đơn."
+              "text": "Kiểm tra hợp đồng có ghi giá, ngày thuê, tiền cọc và tình trạng xe. Nếu cần hóa đơn công ty, hãy yêu cầu ngay bây giờ. Tin đăng cho biết cửa hàng có xuất hóa đơn."
             },
             {
               "title": "Kiểm tra xe khi nhận",
-              "text": "Trước khi thanh toán, chụp ảnh mọi mặt của xe và đồng hồ nhiên liệu. Kiểm tra giấy tờ có khớp với xe không. Làm theo [lời khuyên an toàn](/safety) của eno.vn: không bao giờ chuyển tiền qua đường link."
+              "text": "Trước khi thanh toán, hãy chụp ảnh mọi mặt của xe và đồng hồ xăng. Kiểm tra giấy tờ xe có khớp với xe không. Hãy làm theo [lời khuyên an toàn](/safety) của eno.vn: không bao giờ chuyển tiền qua đường liên kết."
             }
           ]
         },
         {
           "type": "callout",
           "tone": "tip",
-          "title": "Chưa chắc bạn đang chuyển tiền cho ai?",
-          "text": "Nếu bạn vẫn còn nghi ngờ về người bạn đang trả tiền, hãy đọc hướng dẫn [kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien) của chúng tôi. Hướng dẫn này liệt kê các bước kiểm tra cũng phù hợp với cửa hàng cho thuê."
+          "title": "Chưa chắc bạn đang trả tiền cho ai?",
+          "text": "Nếu bạn vẫn còn nghi ngờ về người nhận tiền, hãy đọc hướng dẫn của chúng tôi về [kiểm tra người bán trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien). Hướng dẫn nêu các bước kiểm tra cũng áp dụng được cho cửa hàng cho thuê xe."
         }
       ]
     },
     {
       "id": "car-rental-in-ho-chi-minh-city-options",
-      "title": "Thuê xe tại TP. Hồ Chí Minh: Quê Hương và các lựa chọn khác",
+      "title": "Thuê xe ở TP. Hồ Chí Minh: Quê Hương và các lựa chọn khác",
       "blocks": [
         {
           "type": "p",
-          "text": "Quê Hương Group phù hợp nếu bạn có bằng lái hợp lệ và muốn thuê xe tự lái với giá cố định theo ngày từ một cửa hàng. Nếu bạn muốn so sánh nhiều cửa hàng, hãy dùng trang danh sách hoặc ứng dụng. Nếu bạn không tự lái, hãy thuê xe có tài xế. Bảng dưới đây đưa ra các thông tin giống nhau cho từng lựa chọn."
+          "text": "Quê Hương Group phù hợp nếu bạn có bằng lái hợp lệ và muốn thuê xe tự lái với giá ngày cố định từ một cửa hàng. Nếu muốn so sánh nhiều cửa hàng, hãy dùng trang tin đăng hoặc ứng dụng. Nếu không tự lái, hãy thuê xe có tài xế. Bảng dưới đây nêu cùng các thông tin cho từng lựa chọn."
         },
         {
           "type": "table",
-          "caption": "Các cách thuê xe tại TP. Hồ Chí Minh, theo trang riêng của từng đơn vị, đọc ngày 11 tháng 12 năm 2026",
+          "caption": "Các cách thuê xe ở TP. Hồ Chí Minh, lấy từ trang của từng đơn vị, ghi nhận ngày 11 tháng 12 năm 2026",
           "headers": [
             "Lựa chọn",
-            "Đó là gì",
-            "Giá công bố",
-            "Phù hợp nhất với",
-            "Điểm còn thiếu"
+            "Là gì",
+            "Giá đã công bố",
+            "Phù hợp nhất cho",
+            "Còn thiếu gì"
           ],
           "rows": [
             [
-              "Quê Hương Group ([cửa hàng eno.vn](/quehuong))",
-              "Xe tự lái, 4 đến 16 chỗ, đặt tại Quận 12",
+              "Quê Hương Group ([gian hàng eno.vn](/quehuong))",
+              "Xe tự lái từ 4 đến 16 chỗ, đặt tại Quận 12",
               "{{vnd:700000-1800000}} một ngày",
-              "Xe tự lái với giá cố định theo ngày, có hợp đồng và hóa đơn công ty",
-              "Không có lựa chọn tài xế. Chưa công bố tiền đặt cọc, giới hạn số km và bảo hiểm"
+              "Xe tự lái với giá ngày cố định, có hợp đồng và hóa đơn công ty",
+              "Không có lựa chọn tài xế. Tiền cọc, giới hạn km và bảo hiểm chưa được công bố"
             ],
             [
-              "Trang tự lái của eno.vn ([của eno.vn](/car-rental-ho-chi-minh-city))",
-              "Xe tự lái do nhiều cửa hàng và chủ xe đăng",
-              "Trung vị {{vnd:1000000}} một ngày cho mọi xe vào ngày 1 tháng 12 năm 2026",
-              "So sánh giá theo ngày giữa các cửa hàng",
-              "Chỉ tự lái. Tiền đặt cọc và điều khoản do từng cửa hàng quyết định"
+              "Trang xe tự lái của eno.vn ([xem trang](/car-rental-ho-chi-minh-city))",
+              "Xe tự lái do nhiều cửa hàng cho thuê xe và chủ xe đăng",
+              "Trung vị {{vnd:1000000}} một ngày cho mọi loại xe vào ngày 1 tháng 12 năm 2026",
+              "So sánh giá ngày giữa các cửa hàng",
+              "Chỉ có xe tự lái. Tiền cọc và điều khoản do từng cửa hàng đặt"
             ],
             [
               "[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/)",
               "Xe có tài xế",
-              "{{vnd:1500000}} một ngày đầy đủ cho sedan, cộng VAT 8%",
-              "Người không có bằng lái hợp lệ, nhóm đông người, đưa đón sân bay",
-              "Không có lựa chọn tự lái"
+              "{{vnd:1500000}} một ngày đầy đủ cho sedan, cộng 8% VAT",
+              "Người không có bằng lái hợp lệ, nhóm đông, đưa đón sân bay",
+              "Không có xe tự lái"
             ],
             [
               "[Mioto](https://www.mioto.vn/)",
-              "Ứng dụng xe tự lái và xe có tài xế, 4 đến 7 chỗ",
+              "Ứng dụng thuê xe tự lái và xe có tài xế, 4 đến 7 chỗ",
               "Hiển thị cho từng xe trong ứng dụng",
-              "So sánh nhiều xe tư nhân",
-              "Trang chủ không công bố giá hay điều khoản nào"
+              "So sánh nhiều xe cá nhân",
+              "Trang chủ không công bố giá hay điều khoản"
             ],
             [
               "Grab và các ứng dụng tương tự",
-              "Gọi xe công nghệ",
+              "Gọi xe qua ứng dụng",
               "Giá cước hiển thị cho từng chuyến trong ứng dụng",
-              "Chuyến ngắn trong thành phố",
+              "Quãng đường ngắn trong thành phố",
               "Bạn không giữ xe cả ngày"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Hãy chọn lựa chọn khác nếu bạn có giấy phép cấp theo Công ước 1949, nếu nhóm của bạn có hơn 8 người mà không ai có bằng D1, hoặc nếu bạn cần biết trước điều khoản đặt cọc và bảo hiểm trước khi liên hệ. Với cửa hàng tự lái khác, hãy xem hướng dẫn [thuê xe tự lái KarPlus](/huong-dan/thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to) của chúng tôi. Hướng dẫn này nói về tiền đặt cọc và giấy tờ mà KarPlus yêu cầu."
+          "text": "Hãy chọn lựa chọn khác nếu bạn có giấy phép cấp theo Công ước 1949, nếu nhóm của bạn đông hơn 8 người mà không ai có bằng D1, hoặc nếu bạn cần biết tiền cọc và điều khoản bảo hiểm trước khi liên hệ. Với một cửa hàng xe tự lái khác, hãy xem hướng dẫn [thuê xe KarPlus](/huong-dan/thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to). Hướng dẫn này nêu tiền cọc của KarPlus và các giấy tờ hãng yêu cầu."
         }
       ]
     },
     {
       "id": "what-this-guide-does-not-cover",
-      "title": "Hướng dẫn này không bao gồm những gì",
+      "title": "Những nội dung hướng dẫn này không đề cập",
       "blocks": [
         {
           "type": "ul",
           "items": [
-            "Tiền đặt cọc, giấy tờ cần thiết, giới hạn số km và bảo hiểm của Quê Hương Group. Các mục này chưa được công bố, nên hãy hỏi cửa hàng qua [chat eno.vn](/quehuong).",
-            "Giá thuê có tài xế của Quê Hương Group. Tin đăng không có giá nào. Để xem ví dụ về giá thuê có tài xế, hãy đọc hướng dẫn [thuê xe có tài xế](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm) của chúng tôi.",
-            "Đổi bằng lái xe nước ngoài sang bằng lái Việt Nam. Hãy hỏi cảnh sát giao thông hoặc cơ quan cấp bằng, và xem [hướng dẫn giấy phép lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) của chúng tôi.",
-            "Thuê xe máy. Xem [thuê xe máy tại TP. Hồ Chí Minh](/motorbike-rental-ho-chi-minh-city)."
+            "Tiền cọc, giấy tờ cần có, giới hạn km và bảo hiểm của Quê Hương Group. Không mục nào được công bố, nên hãy hỏi cửa hàng qua [chat eno.vn](/quehuong).",
+            "Giá thuê xe có tài xế của Quê Hương Group. Tin đăng không có giá nào. Để xem ví dụ về giá xe có tài xế, hãy đọc hướng dẫn [thuê xe có tài xế](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm) của chúng tôi.",
+            "Đổi bằng lái nước ngoài sang bằng lái Việt Nam. Hãy hỏi cảnh sát giao thông hoặc cơ quan cấp bằng, và xem [hướng dẫn về giấy phép lái xe quốc tế](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) của chúng tôi.",
+            "Thuê xe máy. Xem [thuê xe máy ở TP. Hồ Chí Minh](/motorbike-rental-ho-chi-minh-city)."
           ]
         }
       ]
@@ -343,32 +343,32 @@
   ],
   "faqs": [
     {
-      "q": "Thuê xe Quê Hương mỗi ngày bao nhiêu tiền?",
-      "a": "Giá thuê xe tự lái theo ngày trên tin đăng eno.vn của Quê Hương Group bắt đầu từ Toyota Vios, xe có giá thấp nhất. Giá tăng dần đến Kia Carnival và Ford Transit 16 chỗ, là các xe có giá cao nhất. Giá của từng xe có trong bảng giá của hướng dẫn này, tính đến ngày 11 tháng 12 năm 2026. Tin đăng không nói giá đã bao gồm nhiên liệu, giao xe hay bảo hiểm hay chưa, nên hãy hỏi Quê Hương Group qua chat trước khi đặt."
+      "q": "Thuê xe Quê Hương mỗi ngày giá bao nhiêu?",
+      "a": "Giá thuê tự lái theo ngày của Quê Hương Group trên các tin đăng eno.vn bắt đầu từ Toyota Vios, xe có giá thấp nhất. Giá tăng dần đến Kia Carnival và Ford Transit 16 chỗ, những xe có giá cao nhất. Mức giá của từng xe nằm trong bảng giá của hướng dẫn này, tính đến ngày 11 tháng 12 năm 2026. Tin đăng không nói nhiên liệu, phí giao xe hay bảo hiểm có được tính trong giá hay không, nên hãy hỏi Quê Hương Group qua chat trước khi đặt."
     },
     {
-      "q": "Quê Hương có cho thuê xe kèm tài xế không?",
-      "a": "Tin đăng của Quê Hương Group trên eno.vn đều là xe tự lái, và không xe nào ghi giá thuê tài xế. Tính đến ngày 11 tháng 12 năm 2026, trang của cửa hàng trên eno.vn không công bố lựa chọn có tài xế nào. Hãy hỏi Quê Hương Group qua chat eno.vn xem họ có sắp xếp tài xế được không. Nếu không, Saigon Car là công ty riêng biệt, có giá trọn ngày đã công bố bao gồm tài xế, nhiên liệu, phí cầu đường và gửi xe."
+      "q": "Quê Hương có cho thuê xe có tài xế không?",
+      "a": "Các tin đăng của Quê Hương Group trên eno.vn đều là xe tự lái, và không tin nào nêu giá thuê tài xế. Tính đến ngày 11 tháng 12 năm 2026, trang eno.vn của cửa hàng không công bố lựa chọn có tài xế. Hãy hỏi Quê Hương Group qua chat eno.vn xem có sắp xếp được tài xế không. Nếu không, Saigon Car là một công ty riêng, có giá cả ngày đã công bố gồm tài xế, nhiên liệu, phí cầu đường và phí đỗ xe."
     },
     {
-      "q": "Thuê xe Quê Hương ở TP. Hồ Chí Minh ở đâu?",
-      "a": "Tin đăng của Quê Hương Group trên eno.vn ghi xe của họ đặt tại Quận 12, TP. Hồ Chí Minh. Trang du lịch Travelist ghi địa chỉ công ty là 475A Dương Thị Mười, Quận 12. Tin đăng cho biết Quê Hương Group giao xe đến nhà người thuê trong khoảng 20 phút. Các doanh nghiệp khác cũng dùng tên Quê Hương, kể cả một nhà xe. Hãy nhắn tin cho cửa hàng trên eno.vn để liên hệ công ty cho thuê xe."
+      "q": "Dịch vụ thuê xe Quê Hương ở đâu tại TP. Hồ Chí Minh?",
+      "a": "Các tin đăng eno.vn của Quê Hương Group đặt xe tại Quận 12, TP. Hồ Chí Minh. Trang du lịch Travelist ghi địa chỉ công ty là 475A Dương Thị Mười, Quận 12. Tin đăng cho biết Quê Hương Group giao xe tận nhà người thuê trong khoảng 20 phút. Một số doanh nghiệp khác cũng dùng tên Quê Hương, trong đó có một nhà xe khách. Hãy nhắn tin cho cửa hàng trên eno.vn để liên hệ đúng công ty cho thuê xe."
     },
     {
       "q": "Người nước ngoài có thể thuê xe tự lái ở TP. Hồ Chí Minh không?",
-      "a": "Người nước ngoài có thể thuê xe tự lái tại TP. Hồ Chí Minh với bằng lái xe Việt Nam còn hiệu lực. Giấy phép lái xe quốc tế theo Công ước 1968, mang theo cùng bằng lái nước ngoài, cũng được chấp nhận. Giấy phép từ các nước chỉ ký Công ước 1949, như Mỹ, Canada và Úc, không có giá trị tại Việt Nam. Công ty cho thuê không được giao xe cho người không có bằng lái hợp lệ. Hãy hỏi cửa hàng cho thuê trước khi thanh toán."
+      "a": "Người nước ngoài có thể thuê xe tự lái ở TP. Hồ Chí Minh nếu có bằng lái Việt Nam hợp lệ. Giấy phép lái xe quốc tế theo Công ước 1968 mang theo cùng bằng lái nước mình cũng được chấp nhận. Giấy phép của các nước chỉ ký Công ước 1949, như Mỹ, Canada và Úc, không có giá trị ở Việt Nam. Công ty cho thuê xe không được giao xe cho người không có bằng lái hợp lệ. Hãy kiểm tra với cửa hàng trước khi thanh toán."
     },
     {
-      "q": "Tôi đến Sài Gòn cùng bảy người bạn, không ai có bằng lái Việt Nam. Có thuê được Ford Transit 16 chỗ của Quê Hương không?",
-      "a": "Nhóm của bạn có lẽ không thể tự lái Ford Transit. Ford Transit của Quê Hương Group có 16 chỗ và hộp số sàn. Luật Việt Nam yêu cầu bằng hạng D1 trở lên cho xe trên 8 chỗ ngồi. Giấy phép hay bằng lái không bao gồm hạng đó là không đủ. Với nhóm 8 người mà không ai có bằng D1, hãy thuê xe van có tài xế."
+      "q": "Tôi đến Sài Gòn chơi cùng 7 người bạn, không ai có bằng lái Việt Nam. Chúng tôi có thuê được Ford Transit 16 chỗ của Quê Hương không?",
+      "a": "Nhóm của bạn nhiều khả năng không thể tự lái Ford Transit. Ford Transit của Quê Hương Group có 16 chỗ và là xe số sàn. Luật Việt Nam yêu cầu bằng hạng D1 trở lên cho xe có hơn 8 chỗ ngồi chở khách. Giấy phép hoặc bằng lái không bao gồm hạng đó thì không đủ. Với nhóm 8 người mà không ai có bằng D1, hãy thuê xe van có tài xế."
     },
     {
-      "q": "Tôi sống ở Quận 7 và muốn thuê xe 7 chỗ cho chuyến cuối tuần. Đặt xe với Quê Hương Group như thế nào?",
-      "a": "Nhắn tin cho Quê Hương Group qua chat trên cửa hàng eno.vn của họ. Cho biết xe bạn muốn, ngày thuê và địa chỉ ở Quận 7. Hỏi xem giao xe đến Quận 7 có tốn thêm phí không, tiền đặt cọc là bao nhiêu, cần giấy tờ nào, giới hạn số km và điều khoản bảo hiểm. Sau đó bạn ký hợp đồng thuê và nhận xe. Kiểm tra và chụp ảnh xe trước khi thanh toán."
+      "q": "Tôi ở Quận 7 và muốn thuê xe 7 chỗ đi chơi cuối tuần. Đặt xe với Quê Hương Group thế nào?",
+      "a": "Hãy nhắn tin cho Quê Hương Group qua chat trên gian hàng eno.vn của hãng. Cho biết xe bạn chọn, ngày thuê và địa chỉ của bạn ở Quận 7. Hỏi xem giao xe đến Quận 7 có tính thêm phí không, tiền cọc là bao nhiêu, cần những giấy tờ gì, giới hạn km và điều khoản bảo hiểm. Sau đó bạn ký hợp đồng thuê xe và nhận xe. Hãy kiểm tra xe và chụp ảnh xe trước khi thanh toán."
     },
     {
-      "q": "Thuê nhà ở TP. Hồ Chí Minh giá bao nhiêu?",
-      "a": "Nếu bạn hỏi về tiền thuê căn hộ ở TP. Hồ Chí Minh, HCMC Rent Index của eno.vn đưa ra mức giá thuê chào bán trung vị theo quận và loại nhà. Chỉ số này được cập nhật thường xuyên, và mỗi con số đều ghi ngày của bản chụp dữ liệu. Nếu bạn hỏi về thuê xe, giá thuê tự lái theo ngày của Quê Hương Group có trong bảng giá của hướng dẫn này, tính đến ngày 11 tháng 12 năm 2026."
+      "q": "Giá thuê ở TP. Hồ Chí Minh là bao nhiêu?",
+      "a": "Nếu bạn hỏi về giá thuê căn hộ ở TP. Hồ Chí Minh, chỉ số HCMC Rent Index của eno.vn cho biết giá chào thuê trung vị theo quận và loại nhà. Chỉ số được cập nhật thường xuyên, và mỗi con số đều ghi ngày lấy dữ liệu. Nếu bạn hỏi về thuê xe, giá thuê tự lái theo ngày của Quê Hương Group nằm trong bảng giá của hướng dẫn này, tính đến ngày 11 tháng 12 năm 2026."
     }
   ],
   "sources": [
@@ -424,8 +424,8 @@
       "id": "d4a8ff77240cee9eed30c0bf86161971b03c08352b6aa481b62df82fad3e9310",
       "w": 1672,
       "h": 941,
-      "alt": "Hình minh họa phẳng cho thấy một chiếc sedan, một xe gia đình và một xe van chở khách trên nền đô thị nhiều cây xanh.",
-      "caption": "Các lựa chọn thuê xe tại TP. Hồ Chí Minh."
+      "alt": "Hình minh họa phẳng một chiếc sedan, một xe gia đình và một xe van chở khách trên nền đô thị nhiều cây xanh.",
+      "caption": "Các lựa chọn thuê xe ở TP. Hồ Chí Minh."
     },
     "figures": [
       {
@@ -433,8 +433,8 @@
         "w": 1448,
         "h": 1086,
         "after": "how-to-book-que-huong",
-        "alt": "Bong bóng thoại trống nằm phía trên một chiếc xe và chìa khóa, xung quanh là các biểu tượng tiền xu, thẻ, đường và khiên.",
-        "caption": "Hãy hỏi về tiền đặt cọc, giấy tờ, giới hạn số km và bảo hiểm trước khi đặt xe."
+        "alt": "Những bong bóng thoại trống phía trên một chiếc xe và chìa khóa, xung quanh là biểu tượng đồng xu, thẻ, đường và khiên.",
+        "caption": "Hãy hỏi về tiền cọc, giấy tờ, giới hạn km và bảo hiểm trước khi đặt xe."
       }
     ]
   }

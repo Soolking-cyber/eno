@@ -1,0 +1,446 @@
+{
+  "slug": "hiring-a-housekeeper-in-ho-chi-minh-city",
+  "title": "Housekeeper in Ho Chi Minh City: costs and rules (2026)",
+  "description": "Hourly, day or live-in home help in Saigon: what agencies and apps charge, the written contract the law requires, rest rules and where to find a helper.",
+  "h1": "Hiring a housekeeper in Ho Chi Minh City: types, prices, contracts and where to look",
+  "eyebrow": "Home services",
+  "intro": "Home help (giúp việc nhà) in Ho Chi Minh City comes in three forms: an hourly cleaner booked through an app or agency, a day helper who goes home each evening, or a live-in helper. If you employ a day or live-in helper yourself, Vietnamese law requires a written contract. Vietnam's minimum wage rises on 1 January 2027, so recheck any monthly rate a helper or agency quoted you before that date.",
+  "keyPoints": [
+    "Hourly cleaning in Ho Chi Minh City ran about {{vnd:50000-110000}} an hour, according to [Báo Văn Hóa](https://baovanhoa.vn/doi-song/gia-don-nha-theo-gio-giat-sofa-2026-ra-sao-196828.html) in January 2026. Before Tết, surcharges of 20-50% are common.",
+    "A placement centre listed live-in household help at {{vnd:8000000-9000000}} a month in November 2026 ([Cô Giúp Việc](https://cogiupviec.com/bang-gia/)). The family provides room and board on top of that.",
+    "If you employ a helper directly, the contract must be in writing. Within 10 days of signing or ending it, you must notify the ward or commune People's Committee ([Decree 145/2020](https://www.vcci.com.vn/legal-document/nghi-dinh-1452020nd-cp-huong-dan-bo-luat-lao-dong-ve-dieu-kien-lao-dong-va-quan-he-lao-dong), Articles 89-90).",
+    "A helper gets at least 8 hours' rest a day, 6 of them in one block, plus at least 4 rest days a month on average. The employer also pays the helper a sum equal to the compulsory social and health insurance contributions with each wage.",
+    "The Region I minimum wage covers most of Ho Chi Minh City. It is {{vnd:5310000}} a month in 2026 and rises to {{vnd:5700000}} a month from 1 January 2027 ([VietnamPlus](https://www.vietnamplus.vn/tang-luong-toi-thieu-tu-112027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-post1145923.vnp))."
+  ],
+  "sections": [
+    {
+      "id": "which-kind-of-home-help",
+      "title": "Which kind of home help do you need in Ho Chi Minh City?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Choose by how many hours of help you need each week. For a few sessions a week, book **hourly or regular (định kỳ)** cleaning. For daily cooking and childcare, hire a **day helper (sáng đi chiều về)**, who works in your home and goes home each evening. A **live-in helper (ở lại)** is for families who need help early, late and at weekends."
+        },
+        {
+          "type": "table",
+          "caption": "Types of home help in Ho Chi Minh City and how they are usually arranged (from provider pages read December 2026)",
+          "headers": [
+            "Type",
+            "What it covers",
+            "How it is usually arranged",
+            "Suits"
+          ],
+          "rows": [
+            [
+              "Hourly (theo giờ)",
+              "Cleaning, cooking, washing up, taking out rubbish, in sessions of a few hours",
+              "Booked in an app or through an agency; the cleaner works for the provider",
+              "Flats and small households"
+            ],
+            [
+              "Regular (định kỳ)",
+              "The same tasks on a fixed weekly schedule, often with laundry",
+              "Weekly package with an agency or app",
+              "Busy couples and families"
+            ],
+            [
+              "Day helper (sáng đi chiều về / tạp vụ)",
+              "About 8-9 hours a day in your home, not staying overnight ([JupViec](https://www.jupviec.vn/))",
+              "Through a placement centre or found directly; you may become the employer",
+              "Families with daily cooking or childcare"
+            ],
+            [
+              "Live-in (ở lại)",
+              "Housework, cooking, childcare or elderly care; lives with the family",
+              "Introduced by a placement centre for a one-off fee, then employed by the family",
+              "Large homes, babies, older relatives"
+            ],
+            [
+              "Deep clean (tổng vệ sinh)",
+              "One-off top-to-bottom clean, often with several staff",
+              "Booked as a single job",
+              "Moving in or out, before Tết"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "One placement centre's price page in Ho Chi Minh City says live-in usually works out better value once you need more than about 20 hours a week ([Cô Giúp Việc](https://cogiupviec.com/bang-gia/), November 2026)."
+        }
+      ]
+    },
+    {
+      "id": "how-much-does-a-housekeeper-cost",
+      "title": "How much does a housekeeper cost in Ho Chi Minh City (Saigon)?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hourly cleaning in Ho Chi Minh City cost about {{vnd:50000-110000}} an hour, according to [Báo Văn Hóa](https://baovanhoa.vn/doi-song/gia-don-nha-theo-gio-giat-sofa-2026-ra-sao-196828.html) in January 2026. In the same report, some apps sold a fixed two-hour session for about {{vnd:190000-220000}}. A live-in helper costs more: one placement centre listed {{vnd:8000000-12000000}} a month in November 2026, depending on the size of the household and the work."
+        },
+        {
+          "type": "table",
+          "caption": "Home help prices in Ho Chi Minh City, by publisher and date",
+          "headers": [
+            "Service",
+            "Price",
+            "Who says so, and when"
+          ],
+          "rows": [
+            [
+              "Hourly cleaning, citywide",
+              "{{vnd:50000-110000}} an hour",
+              "[Báo Văn Hóa](https://baovanhoa.vn/doi-song/gia-don-nha-theo-gio-giat-sofa-2026-ra-sao-196828.html), January 2026"
+            ],
+            [
+              "JupViec regular package",
+              "From {{vnd:70000}} an hour",
+              "[JupViec](https://jupviec.vn/tin-moi-cap-nhat/bay-giup-viec-gia-re-qua-mang-tien-mat-buc-mang.html), 2026 article on its own site"
+            ],
+            [
+              "Agency hourly help or childcare",
+              "{{vnd:45000-75000}} an hour, at least 2-3 sessions a week",
+              "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), November 2026"
+            ],
+            [
+              "Two 3-hour sessions a week",
+              "About {{vnd:1200000-1900000}} a month",
+              "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), November 2026"
+            ],
+            [
+              "Live-in household help and cooking",
+              "{{vnd:8000000-9000000}} a month",
+              "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), November 2026"
+            ],
+            [
+              "Live-in, large house or villa",
+              "{{vnd:9500000-12000000}} a month",
+              "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), November 2026"
+            ],
+            [
+              "Live-in childcare",
+              "{{vnd:9000000-10000000}} a month (more for a newborn)",
+              "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), November 2026"
+            ],
+            [
+              "General clean, 3 hours, up to 80 m², 2 staff",
+              "{{vnd:600000}}",
+              "[bTaskee](https://btaskee.com/en/deep-cleaning), read December 2026"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What costs come on top of the wage?"
+        },
+        {
+          "type": "p",
+          "text": "With a live-in helper, the family pays for room and board separately from the wage. [Cô Giúp Việc](https://cogiupviec.com/bang-gia/) puts that at roughly {{vnd:1500000-2000000}} a month. A placement centre also charges a one-off introduction fee. That centre does not publish the amount and says it shows the fee before you pay. If you employ the helper yourself, you also pay a sum equal to the compulsory insurance contributions (see the section on contracts below)."
+        },
+        {
+          "type": "h3",
+          "text": "When do prices go up?"
+        },
+        {
+          "type": "p",
+          "text": "Prices rise before Tết, and at weekends, early in the morning and in the evening. [Báo Văn Hóa](https://baovanhoa.vn/doi-song/gia-don-nha-theo-gio-giat-sofa-2026-ra-sao-196828.html) reported Tết surcharges of 20-50% in January 2026. [bTaskee](https://btaskee.com/en/deep-cleaning) adds 20% on public holidays and says prices can vary before 8 am, after 5 pm and at weekends. Tết 2027 falls in February ([public holidays 2027](/guides/vietnam-public-holidays-2027)), so book a pre-Tết deep clean early."
+        }
+      ]
+    },
+    {
+      "id": "where-to-find-a-housekeeper",
+      "title": "Where to find a housekeeper in HCMC",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most families use one of four routes: a cleaning app, a housekeeping company, a placement centre, or a direct ad (Facebook groups, or a classifieds site such as eno.vn). With an app or company, the provider sends the cleaner and handles replacements. With a direct hire there is no middleman, but you do the checking yourself."
+        },
+        {
+          "type": "table",
+          "caption": "Ways to find home help in Ho Chi Minh City, read on each provider's own page in December 2026",
+          "headers": [
+            "Option",
+            "Price (see sources)",
+            "Best for",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "[bTaskee](https://www.btaskee.com/) (app)",
+              "Fixed packages, e.g. {{vnd:600000}} for a 3-hour general clean",
+              "Booking cleaning, cooking, laundry, childcare or elderly care in an app; head office in Ho Chi Minh City",
+              "A long-term live-in helper employed by you"
+            ],
+            [
+              "[JupViec](https://www.jupviec.vn/) (company, run by HMC)",
+              "From {{vnd:70000}} an hour on a regular package",
+              "Hourly, regular and 8-9 hour day help in 10 cities, including Ho Chi Minh City",
+              "A live-in option (none listed on its home page)"
+            ],
+            [
+              "Placement centre, e.g. [Cô Giúp Việc](https://cogiupviec.com/bang-gia/)",
+              "Introduction fee plus wage, e.g. {{vnd:8000000-9000000}} a month for a live-in helper",
+              "Live-in and day helpers; free replacement within 45 days at that centre",
+              "Fixed published fees; you become the employer"
+            ],
+            [
+              "Facebook groups (\"chính chủ\" posts)",
+              "Agreed with the helper",
+              "Direct contact with a helper, no agency fee",
+              "Checks, replacements, insurance; prices can change on the day"
+            ],
+            [
+              "eno.vn [Services](/c/services) (eno.vn's own classifieds)",
+              "Set by each poster",
+              "Finding local service providers and messaging them in eno.vn chat; Trust Score and buyer reviews on each account",
+              "You agree the work and payment with the provider yourself"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What does \"giúp việc nhà chính chủ\" mean?"
+        },
+        {
+          "type": "p",
+          "text": "\"Chính chủ\" means the ad was posted by the family or the helper themselves, not by an agency. That saves the introduction fee. In return, nobody vouches for the helper and nobody replaces them if they leave. Do the checks in the steps below yourself."
+        },
+        {
+          "type": "p",
+          "text": "If you only want a cleaner now and then, an app is the simplest route. Our guide to [home services apps in Vietnam](/guides/home-services-apps-vietnam) compares them ([Vietnamese version](/huong-dan/app-giup-viec-don-dep-sua-chua-tai-nha)). For a helper who works in your home every day, a placement centre's replacement guarantee is worth its fee."
+        }
+      ]
+    },
+    {
+      "id": "contract-and-legal-rules",
+      "title": "Do you need a contract for a full-time or live-in helper?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes. A helper who regularly works in your household is a \"domestic worker\" under Article 161 of the 2019 Labour Code, and the contract must be in writing ([Lawyers of Vietnam journal](https://lsvn.vn/cac-quy-dinh-cua-bo-luat-lao-dong-nam-2019-ve-lao-dong-giup-viec-gia-dinh1651677389-a118360.html)). [Decree 145/2020/ND-CP](https://www.vcci.com.vn/legal-document/nghi-dinh-1452020nd-cp-huong-dan-bo-luat-lao-dong-ve-dieu-kien-lao-dong-va-quan-he-lao-dong) sets out the details, and its form 01/PLV (Annex V) is the model contract. If an app or company sends the cleaner, the cleaner works for that provider, so these duties fall on the provider, not on you."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Agree the terms in writing",
+              "text": "Use form 01/PLV from Annex V of Decree 145/2020. Write down the tasks, hours, wage, pay day and whether meals and a room are included (Article 89(1)). A helper aged 15 to under 18 needs written consent from a parent or guardian."
+            },
+            {
+              "title": "Respect the rest rules",
+              "text": "Outside working hours, the helper gets at least 8 hours' rest a day, including 6 hours in a row within each 24 hours. If you cannot fix a weekly day off, give at least 4 rest days a month on average (Article 89(3))."
+            },
+            {
+              "title": "Pay wages and the insurance sum",
+              "text": "With each wage, pay the helper an extra sum equal to the compulsory social and health insurance contributions an employer would pay, so the helper can join the schemes (Article 89(4)). The ward office can tell you the current rate."
+            },
+            {
+              "title": "Notify the ward or commune",
+              "text": "Within 10 days of signing the contract, notify the People's Committee of your ward or commune. Do the same within 10 days of ending it (Article 90(2))."
+            },
+            {
+              "title": "Give notice to end it",
+              "text": "Either side may end the contract without giving a reason, with at least 15 days' notice. Some cases, such as serious misconduct, need no notice (Article 89(1))."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Can I deduct money for breakages?"
+        },
+        {
+          "type": "p",
+          "text": "Only to make good damage to equipment or property that the helper caused. Even then, deductions are capped at 30% of the monthly wage for a helper who lives out. For a live-in helper the cap is 60% of what remains after meals and lodging ([Decree 145/2020, Article 89(2)](https://lsvn.vn/cac-quy-dinh-cua-bo-luat-lao-dong-nam-2019-ve-lao-dong-giup-viec-gia-dinh1651677389-a118360.html))."
+        },
+        {
+          "type": "h3",
+          "text": "What is the minimum wage for a helper in Ho Chi Minh City?"
+        },
+        {
+          "type": "p",
+          "text": "Region I covers most of Ho Chi Minh City. Its minimum wage is {{vnd:5310000}} a month or {{vnd:25500}} an hour in 2026, under Decree 293/2025/ND-CP ([LuatVietnam](https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html)). From 1 January 2027, Decree 399/2026/ND-CP raises it to {{vnd:5700000}} a month or {{vnd:27400}} an hour ([VietnamPlus](https://www.vietnamplus.vn/tang-luong-toi-thieu-tu-112027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-post1145923.vnp)). Since July 2025, official addresses use ward names instead of districts. Region I includes Sài Gòn, Bến Thành, Bình Thạnh, Gò Vấp, Phú Nhuận and Thủ Đức wards, among others ([how the districts changed](/guides/ho-chi-minh-city-districts)). Market rates for live-in help are well above the minimum (see the costs above)."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "text": "A draft decree amending Decree 145/2020 was in preparation in 2026. The ward office or a labour lawyer can confirm the rules in force on the day you sign."
+        }
+      ]
+    },
+    {
+      "id": "hiring-safely",
+      "title": "How to check a helper before they start",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Meet the helper, see their ID, and agree the price for the whole job before work begins. Most problems with cheap online offers come from extra charges added on the day. [JupViec](https://jupviec.vn/tin-moi-cap-nhat/bay-giup-viec-gia-re-qua-mang-tien-mat-buc-mang.html) describes offers seen on Facebook that later added charges for windows, cleaning products or transport. JupViec runs a competing service, but the risk it describes is worth checking for whoever you hire."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Ask for a reference from a past family, and call that family.",
+            "Note the helper's ID details in the contract. Never keep the original: Decree 145 forbids an employer from holding a domestic worker's identity papers.",
+            "Agree in writing what the price includes: hours, cleaning products, and what happens if the work runs over time.",
+            "Pay after the work, or on the agreed pay day, by bank transfer so there is a record.",
+            "Do a short paid trial week before you commit to a live-in arrangement."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Deposits to strangers",
+          "text": "Do not send a deposit to someone you only know from a Facebook post. A centre that takes a deposit should give you a written contract first, as Cô Giúp Việc does for its hourly plans. Our guide on [checking a seller before you pay](/guides/check-seller-before-paying-vietnam) shows how to check an account, and [eno.vn's safety page](/safety) lists the warning signs."
+        }
+      ]
+    },
+    {
+      "id": "robot-housekeeping",
+      "title": "Can a robot do the housework instead?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Partly. A robot vacuum or mop (robot hút bụi lau nhà) keeps floors clean between visits. It cannot cook, iron, look after a child or clean a bathroom. For a small flat, a robot plus a fortnightly deep clean can replace a weekly hourly booking. For a family home it supports a helper rather than replacing one."
+        },
+        {
+          "type": "p",
+          "text": "Robot vacuum prices change often, so compare current listings. People buy and sell them, new and used, in eno.vn's [electronics](/c/electronics) and [furniture and appliances](/c/furniture-appliances) categories. Before you pay for a used one, check the battery life and that it pairs with its app."
+        }
+      ]
+    },
+    {
+      "id": "looking-for-housekeeping-work",
+      "title": "Looking for housekeeping work in Saigon?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Housekeeping jobs are advertised in three places: the apps and companies that hire cleaning partners, placement centres, and families' own posts. You can look for these posts in the [Jobs category on eno.vn](/c/jobs). If a family employs you directly for regular work, the rules above protect you too. They give you a written contract, at least 8 hours' rest a day, at least 4 rest days a month on average, and 15 days' notice."
+        },
+        {
+          "type": "p",
+          "text": "Ask any agency what it charges workers before you hand over documents. Keep your original ID: Decree 145 forbids an employer from holding a domestic worker's identity papers."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Prices in Hanoi or Da Nang. Báo Văn Hóa's January 2026 report gives Hanoi hourly rates, and JupViec lists both cities.",
+            "The exact insurance percentages and how to register a helper with social insurance. Ask your ward office or a payroll adviser.",
+            "Drawing a \"housework robot\" (vẽ robot giúp việc nhà) for a school art assignment. This guide covers real robot vacuums only.",
+            "Moving-day cleaning as part of a house move. See [Saigon Moving](/saigonmoving) and our [moving house checklist](/guides/moving-house-checklist-for-ho-chi-minh-city)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much is a housekeeper per hour in Ho Chi Minh City?",
+      "a": "Hourly housekeeping in Ho Chi Minh City cost roughly fifty to one hundred and ten thousand đồng an hour, according to Báo Văn Hóa in January 2026. JupViec says its regular packages start at seventy thousand an hour. Weekends, evenings and the weeks before Tết cost more. The price table in this guide gives each figure with its source and date."
+    },
+    {
+      "q": "What is giúp việc sáng đi chiều về?",
+      "a": "Giúp việc sáng đi chiều về is a day helper who works in the family's home, usually for 8 to 9 hours, and goes home every evening instead of living in. JupViec offers this as its tạp vụ service. A family that employs a day helper directly needs a written contract under Vietnam's 2019 Labour Code and Decree 145/2020."
+    },
+    {
+      "q": "Do I need a contract with a live-in maid in Vietnam?",
+      "a": "Yes. A live-in maid in Vietnam is a domestic worker under Article 161 of the 2019 Labour Code, and the contract must be in writing. Decree 145/2020 supplies model form 01/PLV. It also requires the employer to notify the ward or commune People's Committee within 10 days of signing or ending the contract."
+    },
+    {
+      "q": "I'm moving to Saigon with a baby. Should I hire a live-in nanny or an hourly helper?",
+      "a": "For a baby in Saigon, a live-in or day helper gives steady care, and placement centres in Ho Chi Minh City list childcare helpers who live in or work days. Hourly apps such as bTaskee also offer childcare by the session, which suits occasional help. For daily care, hire through a centre with a replacement guarantee, sign a written contract and start with a paid trial week."
+    },
+    {
+      "q": "What rest does a domestic helper get under Vietnamese law?",
+      "a": "Under Decree 145/2020, Article 89, a domestic helper in Vietnam gets at least 8 hours' rest a day outside working hours, including 6 consecutive hours in every 24. If the family cannot give a regular weekly day off, the helper must still get at least 4 rest days a month on average. Public holidays follow the general Labour Code rules."
+    },
+    {
+      "q": "Is it safe to hire a helper from a Facebook group in Ho Chi Minh City?",
+      "a": "A helper found through a Ho Chi Minh City Facebook group can work out well, but nobody has checked them for you. Meet the helper first, see their ID, call a past family, and agree the full price and tasks in writing. Pay after the work and never send a deposit to a stranger. A paid trial week reduces the risk before a long arrangement."
+    },
+    {
+      "q": "Will the minimum wage for helpers go up in 2027?",
+      "a": "Yes. Decree 399/2026/ND-CP raises Vietnam's regional minimum wages from 1 January 2027, replacing Decree 293/2025/ND-CP, according to VietnamPlus. Most of Ho Chi Minh City is in Region I. Families who employ a helper directly should check that the monthly wage stays above the new minimum from January. The legal section of this guide gives both figures."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nghị định 145/2020/NĐ-CP hướng dẫn Bộ luật Lao động về điều kiện lao động và quan hệ lao động",
+      "publisher": "VCCI (Vietnam Chamber of Commerce and Industry)",
+      "url": "https://www.vcci.com.vn/legal-document/nghi-dinh-1452020nd-cp-huong-dan-bo-luat-lao-dong-ve-dieu-kien-lao-dong-va-quan-he-lao-dong"
+    },
+    {
+      "title": "Các quy định của Bộ luật Lao động năm 2019 về lao động giúp việc gia đình",
+      "publisher": "Tạp chí Luật sư Việt Nam (lsvn.vn)",
+      "url": "https://lsvn.vn/cac-quy-dinh-cua-bo-luat-lao-dong-nam-2019-ve-lao-dong-giup-viec-gia-dinh1651677389-a118360.html"
+    },
+    {
+      "title": "Tăng lương tối thiểu từ 1/1/2027 đối với người lao động làm việc theo hợp đồng",
+      "publisher": "VietnamPlus",
+      "url": "https://www.vietnamplus.vn/tang-luong-toi-thieu-tu-112027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-post1145923.vnp"
+    },
+    {
+      "title": "Mức lương tối thiểu vùng chi tiết của 34 tỉnh, thành từ 01/01/2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html"
+    },
+    {
+      "title": "JupViec.vn: Giúp việc theo giờ chuyên nghiệp",
+      "publisher": "Công ty Cổ phần Phát triển Dịch vụ Nhà sạch HMC (JupViec)",
+      "url": "https://www.jupviec.vn/"
+    },
+    {
+      "title": "Bẫy giúp việc \"giá rẻ\" qua mạng: Tiền mất, bực mang",
+      "publisher": "JupViec",
+      "url": "https://jupviec.vn/tin-moi-cap-nhat/bay-giup-viec-gia-re-qua-mang-tien-mat-buc-mang.html"
+    },
+    {
+      "title": "bTaskee: Home services",
+      "publisher": "bTaskee Co., Ltd.",
+      "url": "https://www.btaskee.com/"
+    },
+    {
+      "title": "Book your task: deep cleaning",
+      "publisher": "bTaskee Co., Ltd.",
+      "url": "https://btaskee.com/en/deep-cleaning"
+    },
+    {
+      "title": "Bảng giá giúp việc nhà TP.HCM 2026",
+      "publisher": "Cô Giúp Việc",
+      "url": "https://cogiupviec.com/bang-gia/"
+    },
+    {
+      "title": "Dịch vụ dọn nhà đón Tết \"nóng\" sớm: giá dọn nhà theo giờ, giặt sofa 2026 ra sao",
+      "publisher": "Báo Văn Hóa",
+      "url": "https://baovanhoa.vn/doi-song/gia-don-nha-theo-gio-giat-sofa-2026-ra-sao-196828.html"
+    }
+  ],
+  "related": [
+    "your-first-weeks-in-ho-chi-minh-city",
+    "moving-to-vietnam-with-family-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers"
+  ],
+  "lastChecked": "2026-12-17",
+  "images": {
+    "hero": {
+      "id": "91af331841f78d583e02824d6404fffba2aaaf97c2157a8690861180b8369d6e",
+      "w": 1672,
+      "h": 941,
+      "alt": "Three helpers mop the floor, fold laundry and arrange dishes in an illustrated Ho Chi Minh City apartment.",
+      "caption": "Home help in Ho Chi Minh City."
+    },
+    "figures": [
+      {
+        "id": "039b721fbcf1ee107b72a890b5aedf484bc96cf972e59bfb84233791541b848e",
+        "w": 1448,
+        "h": 1086,
+        "after": "which-kind-of-home-help",
+        "alt": "Three scenes show a cleaner beside a clock, a helper leaving at sunset and a bedroom with an overnight bag.",
+        "caption": "Hourly, day and live-in home help."
+      }
+    ]
+  }
+}

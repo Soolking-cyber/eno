@@ -1,5 +1,5 @@
 {
- "source": "17a1d8ec8863582a",
+ "source": "a9be58263583974c",
  "strings": {
   "Cheapest Phones in Vietnam: Cheap 5G Phones and Coverage": "越南最便宜手機：平價5G手機與涵蓋範圍",
   "Where Vietnamese 5G coverage actually reaches, which bands a handset needs to use it, the four budget specs that decide how long a phone lasts, and the spec-sheet claims worth ignoring.": "越南5G實際涵蓋到哪裡、手機需要哪些頻段才能使用、決定平價手機能用多久的四項規格，以及規格表上不必理會的說法。",
@@ -38,6 +38,7 @@
   "A Vietnamese SIM must be registered to a real identity document, and for a foreigner that means presenting a passport in person at an operator shop or an authorised counter. A pre-activated SIM bought from a street kiosk skips that step, which is exactly the problem — the number stays registered to someone else, and recovering it later is not your call to make.": "越南的SIM卡必須登記在真實的身分證件上，對外國人來說，這表示要親自帶著護照到業者門市或授權櫃檯辦理。在路邊攤買的已啟用SIM卡跳過了這個步驟，而這正是問題所在——門號仍登記在別人名下，日後要拿回來，並不由你決定。",
   "eSIM support is the one thing to check before anything else if you want to keep a home number alive alongside a Vietnamese one, because it is frequently the feature cut from a cheaper variant. Which networks issue eSIM and what registering one involves is in [the eSIM guide](/esim-vietnam-guide).": "如果你想在使用越南門號的同時保留家鄉的門號，eSIM支援是要最先確認的一件事，因為它經常是較便宜版本被刪掉的功能。哪些網路提供eSIM，以及登記一張eSIM需要什麼，請見[eSIM指南](/esim-vietnam-guide)。",
   "Finally, warranty. A locally bought phone from a mainstream brand has a real service network in the cities, and at this price a repair is a large share of what the phone cost — which makes warranty coverage worth more here, proportionally, than it is on an expensive handset. An imported budget phone usually has no local manufacturer warranty at all; what that leaves you with is set out in [the warranty and repair guide](/phone-warranty-repair-vietnam). For the other end of the market, [the iPhone 18 price page](/iphone-18-vietnam) has Apple Vietnam’s prices and what second-hand iPhones are listed for here.": "最後是保固。在當地購買的主流品牌手機，在各大城市都有真正的維修網路，而在這個價位，一次維修就占了手機售價相當大的比例——這使得保固在這裡，按比例來說，比在昂貴手機上更有價值。進口的平價手機通常完全沒有當地的原廠保固；這樣會讓你剩下什麼，請見[保固與維修指南](/phone-warranty-repair-vietnam)。至於市場的另一端，[iPhone 18價格頁面](/iphone-18-vietnam)列有Apple Vietnam的售價，以及二手iPhone在這裡的刊登價格。",
+  "Once you have a shortlist, you can [browse phones and electronics on eno.vn](/c/electronics).": "整理出候選清單後，就可以[在 eno.vn 瀏覽手機與電子產品](/c/electronics)。",
   "Is 5G available in Vietnam?": "越南有5G嗎？",
   "Yes, commercially since late 2024, and it spread fast: about 90% of the population was covered within a year of launch, and 91.9% by April 2026. Covering people is not the same as a signal in every room, so in the countryside and often indoors phones can still fall back to 4G, which is dense and fast nationwide.": "有，自2024年底起商用，而且擴展得很快：啟用後一年內涵蓋約90%人口，到2026年4月達91.9%。涵蓋人口不等於每個房間都有訊號，所以在鄉村和常見的室內環境，手機仍可能退回4G，而4G在全國都密集又快速。",
   "Which 5G bands does Vietnam use?": "越南使用哪些5G頻段？",
