@@ -85,6 +85,21 @@ describe('AdSenseSlot (owner 2026-11-30: "just serve everyone")', () => {
     expect(scripts()).toBe(1)
   })
 
+  it('⛔ the inline slot keeps the width its ad was requested at (a phone rotated after the ad filled: commit gate 2026-12-18)', async () => {
+    const AdSenseSlot = await freshSlot()
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      return { width: this.matches('ins.adsbygoogle') ? 366.6 : 0, height: 0 } as DOMRect
+    })
+    const { container } = render(<AdSenseSlot kind="inline" />)
+    await act(async () => {})
+    const aside = container.querySelector<HTMLElement>('aside[data-adsense-slot="inline"]')!
+    expect(aside.style.getPropertyValue('--ad-w')).toBe('')
+    await loadTag()
+    expect(window.adsbygoogle).toHaveLength(1)
+    // The label line and the box both read it (INLINE_W), so neither changes width under the ad until the next full load.
+    expect(aside.style.getPropertyValue('--ad-w')).toBe('366px')
+  })
+
   it('with it: personalised — no NPA flag; one labelled <ins> per unit, test mode off eno.vn, the tag once', async () => {
     h.consent = true
     const AdSenseSlot = await freshSlot()
@@ -96,9 +111,11 @@ describe('AdSenseSlot (owner 2026-11-30: "just serve everyone")', () => {
       expect(i.getAttribute('data-ad-client')).toBe('ca-pub-8024177228787683')
       expect(i.getAttribute('data-adtest')).toBe('on') // jsdom's host is localhost
     }
-    // The inline unit: a fixed-size display box, no format.
+    // The inline unit: the column's full width on a phone at a fixed 280px, 336px wide from `sm` — no format, and ⛔ never
+    // Google's full-width-responsive switch (it would pick the height after load: CLS).
     expect(ins[0].hasAttribute('data-ad-format')).toBe(false)
-    expect(ins[0].className).toMatch(/w-\[300px\] h-\[250px\]/)
+    expect(ins[0].hasAttribute('data-full-width-responsive')).toBe(false)
+    expect(ins[0].className).toContain('w-[var(--ad-w,100%)] max-w-full sm:w-[var(--ad-w,336px)] h-[280px]')
     // A feed row: the feed display unit as one fixed banner — the widest its 600×280 box holds is 468×60 — no format.
     expect(ins[1].hasAttribute('data-ad-format')).toBe(false)
     expect(ins[1].hasAttribute('data-ad-layout-key')).toBe(false)
@@ -340,7 +357,8 @@ describe('on the server', () => {
     const { renderToStaticMarkup } = await import('react-dom/server')
     const html = renderToStaticMarkup(<AdSenseSlot kind="inline" />)
     expect(html).not.toMatch(/Advertise|Advertisement|adsbygoogle/)
-    expect(html).toContain('w-[300px] h-[250px] sm:w-[336px] sm:h-[280px]')
+    expect(html).toContain('w-[var(--ad-w,100%)] max-w-full sm:w-[var(--ad-w,336px)] h-[280px]')
+    expect(html).toContain('max-sm:w-full')
   })
   it('a native row or card: the same reserved size as after mount (no CLS)', async () => {
     const AdSenseSlot = await freshSlot()
@@ -470,8 +488,8 @@ describe('"Remove ads" beside every ad', () => {
       // jsdom has no layout, so nothing is measured and the whole phrase shows, as its name (the picks: the test below).
       expect(r.querySelector('button[data-remove-ads]')!.getAttribute('aria-label')).toBe(FULL)
     }
-    // The inline slot's line is the box's width, so the button ends where the ad does.
-    expect(rows[0].className).toContain('w-[300px] sm:w-[336px]')
+    // The inline slot's line is the box's width, so the button ends where the ad does — the column's full width on a phone.
+    expect(rows[0].className).toContain('w-[var(--ad-w,100%)] max-w-full sm:w-[var(--ad-w,336px)]')
     expect(rows[3].className).toContain('w-[300px]')
     // ⛔ ONE pill on the line, no caption line of its own (owner 2026-12-08: "fit in mobile as 1 button").
     expect(container.querySelector('[data-remove-ads-caption]')).toBeNull()

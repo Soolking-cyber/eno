@@ -19,8 +19,12 @@ import { cn } from '@/lib/utils'
  * ONE GOOGLE ADSENSE SLOT (src/lib/adsense.ts has the owner's decisions and the account set-up).
  *
  * TWO KINDS:
- *   · `inline` — the fixed-size display unit of the public content pages: 300×250 on a phone, 336×280 from `sm`; and `side`, the
+ *   · `inline` — the display unit of the public content pages: on a phone the FULL WIDTH of the page's column at a fixed
+ *     280px (owner, 2026-12-18: AdSense's "make your ads full-width on mobile" tip, with the "Remove ads" pill kept prominent —
+ *     its label line takes that same width, so the pill has room for its longer words), 336×280 from `sm`; and `side`, the
  *     same unit at 300×600 beside a long article on a wide screen.
+ *     ⛔ Full width by CSS at a FIXED height, never Google's `data-full-width-responsive` / `data-ad-format="auto"`: those let
+ *     Google stretch the ad past the column and pick its height after load, so the page would move (CLS) under the reader.
  *   · `native` — the listing feeds' places (owner, 2026-11-30), in one of two shapes:
  *       `card` — Google's in-feed unit: two cells of a four-column grid (from `lg`), where the product cards beside it set its
  *                height; the whole row below that, with its own height (NATIVE_CARD_H) and, from `sm`, at most 600px wide;
@@ -64,7 +68,14 @@ import { cn } from '@/lib/utils'
  * when Google answers `unfilled` or the script fails to load.
  */
 
-const INLINE_BOX = 'w-[300px] h-[250px] sm:w-[336px] sm:h-[280px]'
+/** ⛔ The column's full width on a phone (AdSense's full-width-on-mobile tip), never the screen's — the box stays inside the
+ *  page's own padding, so nothing scrolls sideways; 336px from `sm`. Height fixed at 280px everywhere (a reserved box: no CLS).
+ *  ⛔ `--ad-w` LOCKS THE WIDTH THE AD WAS REQUESTED AT (AdUnit, at the push) until the next full load: Google sizes an ad once,
+ *  so a phone rotated to landscape (past `sm`) or a window resized after that keeps the label line and the box at the ad's own
+ *  width instead of shrinking under it (commit gate, 2026-12-18); `max-w-full` + the box's `overflow-hidden` cover a column
+ *  that narrows below it. */
+const INLINE_W = 'w-[var(--ad-w,100%)] max-w-full sm:w-[var(--ad-w,336px)]'
+const INLINE_BOX = `${INLINE_W} h-[280px]`
 /** Beside a long article on a wide screen (seo-article.tsx): Google's half page. */
 const SIDE_BOX = 'w-[300px] h-[600px]'
 
@@ -211,6 +222,12 @@ function AdUnit({ variant, onHouse }: { variant: Variant; onHouse: () => void })
         if (!ok) { onHouse(); return }
         if (pushed.current || ins.getAttribute('data-adsbygoogle-status') || adsRemoved()) return
         pushed.current = true
+        // The inline slot keeps the width this ad is requested at (INLINE_BOX `--ad-w`): label line and box, on this page.
+        if (variant === 'inline') {
+          const w = Math.floor(ins.getBoundingClientRect().width)
+          const aside = ins.closest<HTMLElement>('[data-adsense-slot]')
+          if (w > 0 && aside) aside.style.setProperty('--ad-w', `${w}px`)
+        }
         try { (window.adsbygoogle = window.adsbygoogle || []).push({}) } catch { onHouse() }
         // "Remove ads" opens Google's one-tap confirmation inside the tap, so its code is ready by then: loaded once a real ad
         // was asked for (never for a robot or a lab tool, which get eno's panel), on the website only, when the page is idle.
@@ -347,7 +364,7 @@ function LabelRow({ label, state, variant }: { label: string; state: State; vari
   }
   const shown = PHRASES[pick]
   return (
-    <div ref={row} className={cn('relative flex h-8 shrink-0 items-center justify-between gap-2', variant === 'inline' && 'w-[300px] sm:w-[336px]', variant === 'side' && 'w-[300px]', variant === 'card' && 'sm:px-3')}>
+    <div ref={row} className={cn('relative flex h-8 shrink-0 items-center justify-between gap-2', variant === 'inline' && INLINE_W, variant === 'side' && 'w-[300px]', variant === 'card' && 'sm:px-3')}>
       <p ref={name} data-adsense-state={state} className="shrink-0 text-t-meta leading-4 text-muted-foreground">{label}</p>
       {offer && (
         <>
@@ -411,8 +428,10 @@ function SlotInner({ variant, onLabel }: { variant: Variant; onLabel: (label: st
   return (
     <>
       <LabelRow label={label} state={state} variant={variant} />
+      {/* `overflow-hidden` (inline): a column that narrows below the ad's locked width (split screen) clips it rather than
+          scrolling the page sideways. */}
       {FIXED_BOX[variant]
-        ? <div className={cn('flex items-center justify-center', FIXED_BOX[variant])}>{content}</div>
+        ? <div className={cn('flex items-center justify-center', FIXED_BOX[variant], variant === 'inline' && 'overflow-hidden')}>{content}</div>
         : <div data-adsense-box="" className={cn('min-h-0 w-full flex-1 overflow-hidden', variant === 'row' && state === 'ads' && 'flex items-center justify-center')}>{content}</div>}
     </>
   )
@@ -442,12 +461,13 @@ export function AdSenseSlot(props: AdSenseSlotProps) {
   useEffect(() => setMounted(true), [])
   if (!IS_MARKETPLACE) return null
   const inner = mounted ? <SlotInner variant={variant} onLabel={setLabel} /> : <Reserve variant={variant} />
+  // `max-sm:w-full` (inline): its full-width box and label line resolve against the column even where a parent shrink-wraps it.
   // `native-noads-hidden`: hidden before paint in every app web view that has not registered with Google's WebView API
   // for Ads (globals.css: html.native without `native-ads`), and SlotInner never asks Google there. No `data-feed-card` /
   // `data-sid` / `.card-root`: this is never a listing to the feed's own code.
   if (variant === 'inline' || variant === 'side') {
     return (
-      <aside aria-label={label} data-adsense-slot={kind} className={cn('native-noads-hidden flex flex-col items-center', LABEL_TO_BOX, className)}>
+      <aside aria-label={label} data-adsense-slot={kind} className={cn('native-noads-hidden flex flex-col items-center', variant === 'inline' && 'max-sm:w-full', LABEL_TO_BOX, className)}>
         {inner}
       </aside>
     )
