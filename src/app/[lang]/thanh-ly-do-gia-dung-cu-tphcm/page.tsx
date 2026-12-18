@@ -293,6 +293,10 @@ const CONTENT: ArticleContent = {
             </LiveCounts>
           </P>
           <P>
+            Nếu bạn đang tìm mua, hãy đọc thêm bài{' '}
+            <HereLink href="/huong-dan/mua-do-noi-that-cu-o-dau">Mua đồ nội thất cũ ở đâu</HereLink>.
+          </P>
+          <P>
             Một điều nên biết về nguồn hàng, vì nó thay đổi cách bạn mặc cả: phần lớn hàng cũ đang rao
             đến từ người bán chuyên &mdash; trong mẫu 40 tin chỉ có 3 người bán khác nhau. Nghĩa là
             mức giá bạn thấy là GIÁ BÁN LẺ của người trong nghề, không phải giá của một gia đình cần

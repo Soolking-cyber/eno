@@ -171,6 +171,9 @@ const CONTENT: ArticleContent = {
             góc phòng khác nhau, mô tả ghi rõ ngày phải dọn — đó là chính chủ, và đó là tin đáng nhắn
             trước tiên nếu bạn muốn giá của người đang vội.
           </P>
+          <P>
+            Nếu bạn cũng muốn tìm đồ trên các trang khác, hãy đọc bài <HereLink href="/huong-dan/trang-rao-vat-viet-nam">tổng hợp các trang rao vặt ở Việt Nam</HereLink>.
+          </P>
         </>
       ),
     },

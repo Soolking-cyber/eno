@@ -165,6 +165,10 @@ const CONTENT: ArticleContent = {
             <HereLink href="/furnishing-a-home-in-vietnam">furnishing guide</HereLink> has the tests that
             separate a working secondhand appliance from an expensive one.
           </P>
+          <P>
+            If any lease term is unfamiliar, read{' '}
+            <HereLink href="/guides/what-is-a-lease">what a lease is, in plain language</HereLink>.
+          </P>
         </>
       ),
     },

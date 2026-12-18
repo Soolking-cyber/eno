@@ -326,6 +326,9 @@ const CONTENT: ArticleContent = {
             nhà mình hoàn toàn có thể đứng thấp hơn mặt bằng đó một bậc mà vẫn có lời &mdash; và đó
             thường là tin bán nhanh nhất trong danh mục.
           </P>
+          <P>
+            Nếu muốn so với các nơi đăng tin khác, hãy đọc bài <HereLink href="/huong-dan/trang-rao-vat-viet-nam">tổng hợp các trang rao vặt ở Việt Nam</HereLink>.
+          </P>
         </>
       ),
     },

@@ -318,6 +318,9 @@ const CONTENT: ArticleContent = {
             lẻ nhất &mdash; rồi để thu mua gom phần còn lại. Đăng tin nhóm kia sớm vài tuần thì bạn có
             cả hai: giá bán lẻ cho phần đáng tiền, và một buổi chiều dọn sạch cho phần còn lại.
           </P>
+          <P>
+            Muốn so sánh các nơi đăng bán, hãy đọc bài <HereLink href="/huong-dan/trang-rao-vat-viet-nam">tổng hợp các trang rao vặt ở Việt Nam</HereLink>.
+          </P>
         </>
       ),
     },

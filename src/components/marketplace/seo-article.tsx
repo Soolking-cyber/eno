@@ -20,6 +20,7 @@ import { LANGUAGES } from '@/lib/languages'
 import { Header } from './header'
 import { Footer } from './footer'
 import { keepReading } from './seo-article-related'
+import { topicLinks, withTopicCards } from '@/lib/topic-hubs'
 import { SeoListingRail, type SeoBrowseLinkProps, type SeoRailTarget } from './seo-listing-rail'
 import { phoneGuideRail } from '@/lib/phone-guides-rail'
 /**
@@ -442,7 +443,10 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
   // ⚠️ CAPPED HERE, NOT AT EACH CALL SITE. The phone guides passed all sixteen same-language siblings
   // and the block grew with every guide added; seo-article-related.ts picks at most six (the most
   // related first, plus alphabetical neighbours so no sibling is left without an inbound card).
-  const related = keepReading(content.related, { canonical: plainPath, h1: content.h1 })
+  // "Start here" (src/lib/topic-hubs.ts, owner 2026-12-18): the subject's "Start here" guide and listings page open Keep reading, in two of its six slots;
+  // on the "Start here" guide, its subject's guides follow the cards. English and Vietnamese originals only, never a folder copy (`translationOf`).
+  const topic = content.translationOf ? null : topicLinks(plainPath, articleLang)
+  const related = withTopicCards(topic?.pinned ?? [], content.related, (rest, max) => keepReading(rest, { canonical: plainPath, h1: content.h1 }, max))
   // ⛔ A machine translation (a folder copy, `translationOf`) gets no DEFAULT rail: the phone rail's words are English or Vietnamese
   // only (phone-guides-rail.ts), and the owner's default keeps rails and widgets off folder copies (phone-guide.tsx, 2026-12-15).
   const rail = content.rail ?? (content.translationOf ? undefined : phoneGuideRail(plainPath))
@@ -724,12 +728,12 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
             </section>
           )}
 
-          {related.length > 0 && (
+          {(related.length > 0 || topic?.list) && (
             <section className="mt-14 max-w-3xl">
               <h2 className="h-title mb-4 text-foreground">{chrome.keepReading}</h2>
               {/* Ruled rows, not a grid of bordered cards (flat-surface canon §3b; C-BOXES): one column,
                   so every chevron sits on the same right edge and each title gets the full measure. */}
-              <Rows bordered>
+              {related.length > 0 && <Rows bordered>
                 {related.map((r) => (
                   <Row key={r.href} className="py-0">
                     {/* ⛔ THE LINK IS THE TITLE, STRETCHED OVER THE ROW (category-text.tsx's guide rows, the same reason): the whole
@@ -738,7 +742,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
                     <div className="group relative grid grid-cols-[minmax(0,1fr)_1rem] items-center gap-x-3 py-4">
                       <span className="min-w-0">
                         <span className="block text-base font-bold text-foreground group-hover:text-accent-foreground lg:text-lg">
-                          <Link href={r.href} className="outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-ring">{r.label}</Link>
+                          <Link href={r.href} data-topic-link={'topic' in r ? '' : undefined} className="outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-ring">{r.label}</Link>
                         </span>
                         <span className="mt-1 block line-clamp-2 text-sm leading-relaxed text-body lg:text-base">{r.blurb}</span>
                       </span>
@@ -746,7 +750,22 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
                     </div>
                   </Row>
                 ))}
-              </Rows>
+              </Rows>}
+              {topic?.list && (
+                <div className={related.length > 0 ? 'mt-8' : undefined}>
+                  {/* ⛔ A <p>, NOT A HEADING: Reach reads a page's passages by heading, and "Keep reading" is the one it drops as the template's; a
+                      heading here would open a passage of its own and file 40 titles as the guide's words. Reach counts these links by data-topic-list.
+                      No prefetch: up to 50 links in view would each fetch their page on every visit. */}
+                  <p className="mb-3 text-base font-bold text-foreground lg:text-lg">{topic.list.label}</p>
+                  <ul className="columns-1 gap-x-8 sm:columns-2">
+                    {topic.list.links.map((l) => (
+                      <li key={l.href} className="mb-2 break-inside-avoid text-base leading-snug">
+                        <Link href={l.href} prefetch={false} data-topic-list="" className="text-body hover:text-accent-foreground hover:underline">{l.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </section>
           )}
 

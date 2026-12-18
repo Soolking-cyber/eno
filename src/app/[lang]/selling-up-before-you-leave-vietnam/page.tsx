@@ -108,6 +108,16 @@ const CONTENT: ArticleContent = {
             </li>
           </Ul>
           <P>
+            If you are still choosing where to list, read{' '}
+            <Link
+              href="/guides/where-to-sell-used-items-vietnam"
+              className="font-semibold text-accent-foreground hover:underline"
+            >
+              where to sell your used things in Vietnam: sites and apps compared
+            </Link>
+            .
+          </P>
+          <P>
             {/* ⛔ THE "WHOLE-FLAT CASE HAS ITS OWN PAGE — moving sales" LINK IS GONE: that landing
                 rails dealer stock (used furniture from 3 shops, 2026-09-27), not residents' clearances,
                 so it was no place to send someone emptying a flat. */}

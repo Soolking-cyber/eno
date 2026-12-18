@@ -354,6 +354,9 @@ const CONTENT: ArticleContent = {
             <HereLink href="/selling-up-before-you-leave-vietnam">selling up before you leave</HereLink>{' '}
             covers the collection day in detail.
           </P>
+          <P>
+            Before you sign your next tenancy, read <HereLink href="/guides/what-is-a-lease">what a lease is, and who the lessor and lessee are</HereLink>, then browse <HereLink href="/c/rentals">homes for rent</HereLink>.
+          </P>
         </>
       ),
     },

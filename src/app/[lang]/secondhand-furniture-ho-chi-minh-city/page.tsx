@@ -311,6 +311,9 @@ const CONTENT: ArticleContent = {
             with no history reads as exactly that before you ride across town for it; an official
             partner shows its partner badge in place of the score.
           </P>
+          <P>
+            To see what is for sale now, browse <HereLink href="/c/furniture-appliances">used furniture and appliances</HereLink>.
+          </P>
         </>
       ),
     },
