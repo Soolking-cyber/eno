@@ -194,6 +194,63 @@ describe('the method names the snapshot\'s sources', () => {
     }
   })
 
+  /**
+   * ⛔ EACH SOURCE'S SHARE, ITS OWN LINE AFTER THE NAMES (owner, 2026-12-18: "disclose, don't cap"): the names line keeps
+   * its words (the teacher index's freeze takes it off the page), and the shares are of the counted listings, largest first.
+   */
+  const shareLine = (el: Element) =>
+    [...el.querySelectorAll('p')].find((p) => /share of the listings|Tỷ lệ tin của từng nguồn/.test(p.textContent!))?.textContent ?? null
+  const shared: RentIndex = {
+    ...index,
+    used: 5_160,
+    sourceShares: [
+      { source: { kind: 'partner', name: 'GoPlus' }, n: 4_162 }, { source: { kind: 'partner', name: 'Housing Saigon' }, n: 511 },
+      { source: { kind: 'import', name: 'Nhatot.com' }, n: 478 }, { source: { kind: 'members' }, n: 9 },
+    ],
+  }
+
+  it.each(['en', 'vi'] as const)('%s: prints each source\'s share of the counted listings after the names line, which keeps its words', (lang) => {
+    const el = html(lang, <Methodology index={shared} locale={locale(lang)} snapshot="18 December 2026" />)
+    expect(shareLine(el)).toBe(lang === 'vi'
+      ? 'Tỷ lệ tin của từng nguồn trong số liệu lần này: GoPlus 81% · Housing Saigon 10% · Nhatot.com 9% · thành viên eno.vn dưới 1%.'
+      : 'Each source\'s share of the listings in this snapshot: GoPlus 81% · Housing Saigon 10% · Nhatot.com 9% · eno.vn members under 1%.')
+    expect(sourceLine(el)).toBe(sourceLine(html(lang, <Methodology index={index} locale={locale(lang)} snapshot="18 December 2026" />)))
+    expect(sourceLine(el)).not.toMatch(/%/)
+    // Right after the names, in the same paragraph run.
+    const ps = [...el.querySelectorAll('p')].map((p) => p.textContent ?? '')
+    expect(ps.indexOf(shareLine(el)!)).toBe(ps.indexOf(sourceLine(el)!) + 1)
+    expect(ps.indexOf(sourceLine(el)!)).toBeGreaterThanOrEqual(0)
+  })
+
+  it.each(['en', 'vi'] as const)('%s: no share line without a snapshot, without shares (one cached before them) or with nothing counted', (lang) => {
+    for (const idx of [null, index, { ...shared, used: 0 }, { ...shared, sourceShares: [] }]) {
+      expect(shareLine(html(lang, <Methodology index={idx} locale={locale(lang)} snapshot={null} />))).toBeNull()
+    }
+  })
+
+  it.each(['en', 'vi'] as const)('%s: a partner with no stored name is named by its kind beside its share', (lang) => {
+    const el = html(lang, <Methodology index={{ ...shared, used: 4, sourceShares: [{ source: { kind: 'partner', name: '' }, n: 4 }] }} locale={locale(lang)} snapshot={null} />)
+    expect(shareLine(el)).toContain(lang === 'vi' ? 'đối tác chính thức của eno.vn 100%' : 'an official eno.vn partner 100%')
+  })
+
+  /**
+   * ⛔ DECEMBER'S MIX, DATED (owner, 2026-12-18): what the 18 December rows showed — GoPlus 81% of the counted listings,
+   * which figures follow it — and that the method did not change. Last of the dated lines.
+   */
+  it.each(['en', 'vi'] as const)('%s: dates December 2026\'s mix in one line, after the November one, and says the method is unchanged', (lang) => {
+    const items = [...html(lang, <Methodology index={index} locale={locale(lang)} snapshot="18 December 2026" />).querySelectorAll('li')]
+      .map((li) => li.textContent!)
+    const nov = items.findIndex((t) => t.startsWith(lang === 'vi' ? 'Từ ngày 18 đến 25/11/2026' : 'Between 18 and 25 November 2026'))
+    expect(nov).toBeGreaterThan(0)
+    // History in the past tense, dated with its year; it points at no other line (the share line is not always there), names
+    // no rule as unchanged beyond its own dates, and makes no price claim about the partner (opus, gate review).
+    expect(items[nov + 1]).toBe(lang === 'vi'
+      ? 'Trong tháng 12/2026, phần lớn tin trong chỉ số đến từ một đối tác: GoPlus tăng từ vài trăm tin trong tháng 11 lên 81% số tin được tính ngày 18/12/2026, chủ yếu là studio và căn hộ 1 phòng ngủ. Vào ngày đó, GoPlus có gần như toàn bộ tin studio và khoảng hai phần ba tin 1 phòng ngủ, nên số liệu toàn thành phố của căn hộ chung, studio và 1 phòng ngủ, cùng số liệu studio của từng quận, chủ yếu phản ánh tin của GoPlus; số liệu 2 phòng ngủ, từ 3 phòng ngủ và nhà nguyên căn ít phụ thuộc vào nguồn này hơn nhiều. Ngoài quy tắc ngày 1/12 ở trên, không có quy tắc nào thay đổi cho đến ngày 18/12/2026.'
+      : 'In December 2026 most listings in the index came from one partner: GoPlus grew from a few hundred listings in November to 81% of the listings counted on 18 December 2026, mostly studios and one-bedroom flats. That day it had almost every studio and about two thirds of the 1-bedroom listings, so the city-wide figures for all apartments, studios and 1 bedroom, and each district\'s studio figure, mostly reflected its listings; the figures for 2 bedrooms, 3 or more bedrooms and houses depended much less on it. Apart from the 1 December rule above, no rule changed up to 18 December 2026.')
+    // The method did not move: still the same rules version, printed from the constant.
+    expect(items.join(' ')).toContain(`${lang === 'vi' ? 'Quy tắc phiên bản' : 'Rules version'} ${RENT_INDEX_RULES_VERSION}.`)
+  })
+
   it.each(['en', 'vi'] as const)('%s: states the 16 and 20 October 2026 source changes in one line, beside the version', (lang) => {
     const items = [...html(lang, <Methodology index={index} locale={locale(lang)} snapshot="20 October 2026" />).querySelectorAll('li')]
       .map((li) => li.textContent!)

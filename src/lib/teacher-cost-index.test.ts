@@ -605,7 +605,10 @@ describe('the Dataset JSON-LD (one, for the series)', () => {
     expect(ld.description).toContain(`at least ${MIN_CELL_N} listings`)
     expect(ld.description).toContain('at 40,000,000 and 45,000,000 VND gross under 2026 Vietnamese income-tax and social-insurance rules')
     expect(ld.measurementTechnique).toBe('Rent Index median divided by modelled take-home pay: tax resident, 12-month labour contract, no dependants; 9.5% employee insurance; PIT Law 109/2025/QH15')
-    expect(ld).not.toHaveProperty('temporalCoverage')
+    // The editions' months, first to newest — never the listings' posting dates, which the index does not know.
+    expect(ld.temporalCoverage).toBe(`${EDITIONS.at(-1)!.edition}/${EDITIONS[0].edition}`)
+    expect(ld.temporalCoverage).toMatch(/^\d{4}-\d{2}\/\d{4}-\d{2}$/)
+    expect(teacherCostIndexDataset([EDITIONS[0]], { origin: 'https://eno.vn', name: 'eno.vn' }).temporalCoverage).toBe(EDITIONS[0].edition)
   })
 
   /**

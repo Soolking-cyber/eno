@@ -577,7 +577,9 @@ export function teacherCostIndexBreadcrumb(origin: string, edition?: string): Re
  * ONE Dataset for the series, on the series page only — never one per edition.
  * CC BY 4.0 (owner, 2026-12-09: "pick one for maximum backlinks", reversing ruling R-f; src/lib/data-licence.ts). `usageInfo`
  * points at the cite box, the one place the terms are written out.
- * ⚠️ No `temporalCoverage`, as on the Rent Index: when the listings were posted is not known here.
+ * ⚠️ `temporalCoverage` IS THE EDITIONS' MONTHS (owner, 2026-12-18), never the listings' posting dates, which are not known
+ * here: each edition is the Rent Index's asking rents of one month's snapshot, as the Rent Index's own coverage is its
+ * snapshot's day.
  */
 export function teacherCostIndexDataset(editions: readonly Edition[], site: { origin: string; name: string }, errata: readonly Erratum[] = []): Record<string, unknown> {
   const sorted = [...editions].sort(newestFirst)
@@ -595,6 +597,9 @@ export function teacherCostIndexDataset(editions: readonly Edition[], site: { or
       `Monthly editions. Median asking rent for apartments in Ho Chi Minh City (studios and 1, 2 and 3+ bedrooms city-wide; studios and 1 and 2 bedrooms by district; only cells with at least ${latest.rent.minCellN} listings), as a share of a full-time language-centre teacher's modelled monthly take-home pay at ${m.referenceGrossVnd.map(groupEn).join(' and ')} VND gross under ${m.year} Vietnamese income-tax and social-insurance rules. Rents from the ${site.name} HCMC Rent Index. Asking rents, not signed leases; modelled pay, not reported pay.`,
     url,
     version: latest.edition,
+    // First to newest edition (an ISO 8601 interval of months; one month alone when there is one edition): the CSV holds
+    // every edition. `version` stays the newest edition's month.
+    temporalCoverage: first.edition === latest.edition ? latest.edition : `${first.edition}/${latest.edition}`,
     creator: { '@type': 'Organization', name: site.name, url: site.origin },
     isAccessibleForFree: true,
     license: DATA_LICENCE_URL,

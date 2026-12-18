@@ -104,10 +104,12 @@ export const MAX_VND_PER_M2 = 2_000_000
 export { MONTHLY_BARE_VND_SELLERS, MONTHLY_UNIT }
 
 /**
- * ⛔ NO PER-SOURCE NUMBERS ARE PUBLISHED (owner, 2026-09-27). The page names the sources in aggregate
- * in its methodology and nowhere breaks a figure down by them — not on the page, not in the CSV. So no
- * statistic here groups by seller; `sellerId` is read for two purposes only: the cross-seller duplicate
- * rule below, and NAMING the sources a snapshot counted (`rentSources` — names, never a count).
+ * ⛔ NO FIGURE IS BROKEN DOWN BY SOURCE (owner, 2026-09-27): no median, range or ₫/m² per source — not on the page, not
+ * in the CSV. So no statistic here groups by seller; `sellerId` is read for the cross-seller duplicate rule below, for
+ * NAMING the sources a snapshot counted (`rentSources`), and — since the owner's "disclose, don't cap" (2026-12-18),
+ * which overrides the 2026-09-27 rule for this one number — for each source's SHARE of the counted listings
+ * (`sourceShares`), printed beside the names so a reader can see when one source is most of the sample. A share is a
+ * count of listings, never a rent; the CSV does not carry it (its columns are fixed: a mirror job stops on any change).
  */
 
 /**
@@ -151,6 +153,22 @@ export const isImportSource = (sellerId: string): sellerId is keyof typeof IMPOR
 const SOURCE_ORDER: Record<RentSource['kind'], number> = { import: 0, partner: 1, members: 2 }
 
 /**
+ * The source of one seller's rows — THE ONE DEFINITION, read by both the names (`rentSources`) and the shares beside them
+ * (`sourceShares`), so the page can never name one set of sources and count another. `partners` as in `rentSources`.
+ */
+function sourceOf(sellerId: string, partners: ReadonlyMap<string, string>): RentSource {
+  const partner = partners.get(sellerId)
+  return isImportSource(sellerId) ? { kind: 'import', name: IMPORT_SOURCE_NAME[sellerId] }
+    : partner !== undefined ? { kind: 'partner', name: partner }
+    : { kind: 'members' }
+}
+/** One key per source: two storefronts of one kind under one name are one source, and every member's post is one. */
+const sourceKey = (s: RentSource): string => (s.kind === 'members' ? s.kind : `${s.kind}|${s.name}`)
+const sourceName = (s: RentSource) => (s.kind === 'members' ? '' : s.name)
+const bySourceOrder = (a: RentSource, b: RentSource) =>
+  SOURCE_ORDER[a.kind] - SOURCE_ORDER[b.kind] || (sourceName(a) < sourceName(b) ? -1 : sourceName(a) > sourceName(b) ? 1 : 0)
+
+/**
  * Each source of these sellers' rows once: imports, then partners, then members, by name within a kind — an order
  * that says nothing about size. `partners` maps EVERY official partner among them to its storefront name, '' included
  * (the loader reads it); a seller in neither list is a member. Pure.
@@ -158,15 +176,41 @@ const SOURCE_ORDER: Record<RentSource['kind'], number> = { import: 0, partner: 1
 export function rentSources(sellerIds: Iterable<string>, partners: ReadonlyMap<string, string>): RentSource[] {
   const seen = new Map<string, RentSource>()
   for (const id of sellerIds) {
-    const partner = partners.get(id)
-    const s: RentSource = isImportSource(id) ? { kind: 'import', name: IMPORT_SOURCE_NAME[id] }
-      : partner !== undefined ? { kind: 'partner', name: partner }
-      : { kind: 'members' }
-    seen.set(s.kind === 'members' ? s.kind : `${s.kind}|${s.name}`, s)
+    const s = sourceOf(id, partners)
+    seen.set(sourceKey(s), s)
   }
-  const name = (s: RentSource) => (s.kind === 'members' ? '' : s.name)
-  return [...seen.values()].sort((a, b) =>
-    SOURCE_ORDER[a.kind] - SOURCE_ORDER[b.kind] || (name(a) < name(b) ? -1 : name(a) > name(b) ? 1 : 0))
+  return [...seen.values()].sort(bySourceOrder)
+}
+
+/** A source and how many of the snapshot's counted listings are its own. */
+export type SourceShare = { source: RentSource; n: number }
+
+/**
+ * Each source with its count of these rows — one id per counted row, so pass every row, not a set — largest first, ties in
+ * `rentSources` order (owner, 2026-12-18: "disclose, don't cap"). The page prints each count as a share of `used`
+ * (`sharePercent`). Pure.
+ */
+export function sourceShares(sellerIds: Iterable<string>, partners: ReadonlyMap<string, string>): SourceShare[] {
+  const counts = new Map<string, SourceShare>()
+  for (const id of sellerIds) {
+    const s = sourceOf(id, partners)
+    const c = counts.get(sourceKey(s))
+    if (c) c.n++
+    else counts.set(sourceKey(s), { source: s, n: 1 })
+  }
+  return [...counts.values()].sort((a, b) => b.n - a.n || bySourceOrder(a.source, b.source))
+}
+
+/**
+ * A share as the page prints it: a whole percent, or `under1` / `over99` where rounding would print 0% for a source that
+ * has listings or 100% beside another that has some. Null when there is nothing to share (`total` ≤ 0).
+ */
+export function sharePercent(n: number, total: number): number | 'under1' | 'over99' | null {
+  if (!(total > 0) || n < 0 || n > total) return null
+  const pct = Math.round((100 * n) / total)
+  if (n > 0 && pct < 1) return 'under1'
+  if (n < total && pct > 99) return 'over99'
+  return pct
 }
 
 /**
@@ -358,8 +402,14 @@ export type RentIndex = {
   districts: DistrictRow[]
   /** Used rows whose district matched no curated district, or more than one. City-wide only. */
   unassigned: number
-  /** Where the used rows came from (`rentSources`): names only, never a count per source. Empty when nothing was used. */
+  /** Where the used rows came from (`rentSources`): names, in an order that says nothing about size. Empty when nothing was used. */
   sources: RentSource[]
+  /**
+   * The same sources, each with its count of the used rows, largest first (`sourceShares`) — the page prints each as a share
+   * of `used`. Optional only so a snapshot cached before it existed, and the hand-built ones in tests, still type-check;
+   * `computeRentIndex` always sets it.
+   */
+  sourceShares?: SourceShare[]
 }
 
 /** Type-7 (linear interpolation) quantile of an ascending array — what R, NumPy and Excel's PERCENTILE.INC use. */
@@ -572,7 +622,7 @@ export function dedupeCandidateIds(rows: RentRow[]): string[] {
 /**
  * `photos` maps a listing id to its stored image URLs; only `dedupeCandidateIds(rows)` need to be in
  * it. A candidate without photos is simply counted — no evidence, no merge.
- * `partners` maps an official partner's seller id to its storefront name, for `sources` only — no figure reads it.
+ * `partners` maps an official partner's seller id to its storefront name, for `sources` and `sourceShares` only — no figure reads it.
  */
 export function computeRentIndex(
   rows: RentRow[],
@@ -641,6 +691,7 @@ export function computeRentIndex(
     districts,
     unassigned: used.filter((r) => r.district === null).length,
     sources: rentSources(new Set(used.map((r) => r.sellerId)), partners),
+    sourceShares: sourceShares(used.map((r) => r.sellerId), partners),
   }
 }
 

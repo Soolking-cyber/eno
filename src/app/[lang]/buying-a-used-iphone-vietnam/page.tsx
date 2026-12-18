@@ -3,8 +3,8 @@ import { SITE_NAME } from '@/lib/edition'
 import { PhoneGuideFolderPage, PhoneGuidePage, phoneGuideFolder, phoneGuideFolderMetadata, phoneGuideMetadata, type PhoneGuideRouteProps } from '@/components/marketplace/phone-guide'
 import { IphonePriceList } from '@/components/marketplace/iphone-price-list'
 import { CiteBox } from '@/app/[lang]/hcmc-rent-index/cite-box'
-import { DATA_LICENCE_URL, LICENCE_HTML, LICENCE_TEXT } from '@/lib/data-licence'
-import { IPHONE_PRICES_CSV, IPHONE_PRICES_NAME, loadIphonePrices, type IphonePrices } from '@/lib/iphone-prices'
+import { LICENCE_HTML, LICENCE_TEXT } from '@/lib/data-licence'
+import { IPHONE_PRICES_NAME, iphonePricesDataset, loadIphonePrices } from '@/lib/iphone-prices'
 
 /**
  * BUYING A USED iPHONE IN VIETNAM — the English half; Vietnamese half at /kinh-nghiem-mua-iphone-cu.
@@ -20,7 +20,7 @@ import { IPHONE_PRICES_CSV, IPHONE_PRICES_NAME, loadIphonePrices, type IphonePri
  *
  * THE WORDS ARE DATA SINCE 2026-12-15: src/content/phone-guides/buying-a-used-iphone-vietnam.json, rendered by
  * src/components/marketplace/phone-guide.tsx (step 1 of the phone-guides plan). The notes above are about those words; this file
- * keeps what is not words: the price list, the cite box and the Dataset JSON-LD below.
+ * keeps what is not words: the price list, the cite box and the Dataset JSON-LD (built by iphonePricesDataset, src/lib/iphone-prices.ts).
  */
 
 const SLUG = 'buying-a-used-iphone-vietnam'
@@ -47,24 +47,6 @@ export const revalidate = 3600
 const ORIGIN = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
 const URL_ = `${ORIGIN}/${SLUG}`
 
-function datasetLd(prices: IphonePrices): Record<string, unknown> {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Dataset',
-    name: IPHONE_PRICES_NAME,
-    description:
-      `The typical asking price (25th to 75th percentile) in Vietnamese đồng of each iPhone model with enough live listings on ${SITE_NAME}, new and used together and every storage size, with the number of listings and of different sellers; computed hourly. A model is published only with at least 5 listings from at least 3 sellers. Asking prices, not sale prices.`,
-    url: URL_,
-    creator: { '@type': 'Organization', name: SITE_NAME, url: ORIGIN },
-    license: DATA_LICENCE_URL,
-    usageInfo: `${URL_}#cite`,
-    isAccessibleForFree: true,
-    dateModified: prices.computedAt,
-    spatialCoverage: { '@type': 'Place', name: 'Vietnam' },
-    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${ORIGIN}${IPHONE_PRICES_CSV}` }],
-  }
-}
-
 export default async function BuyingAUsedIPhoneVietnamPage({ params }: PhoneGuideRouteProps) {
   // A folder copy is the words alone: the price list, its cite box and the Dataset are this English page's (phone-guide.tsx).
   const folder = phoneGuideFolder((await params).lang, SLUG)
@@ -81,7 +63,7 @@ export default async function BuyingAUsedIPhoneVietnamPage({ params }: PhoneGuid
       slug={SLUG}
       ledeRow={<IphonePriceList lang="en" prices={prices} cite="here" />}
       afterSections={<CiteBox english url={URL_} htmlSnippet={htmlSnippet} citation={citation} />}
-      jsonLd={[datasetLd(prices)]}
+      jsonLd={[iphonePricesDataset(prices, { origin: ORIGIN, url: URL_, siteName: SITE_NAME })]}
     />
   )
 }

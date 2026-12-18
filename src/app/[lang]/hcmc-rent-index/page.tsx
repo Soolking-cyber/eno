@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 import { moneyLocale } from '@/lib/vnd'
+import { vnIsoDay } from '@/lib/calendar-day'
 import { Tr } from '@/context/language-context'
 import { Bilingual } from '@/components/marketplace/bilingual'
 import { teachGuideLinks } from '@/lib/teach-guides/site-links'
@@ -91,12 +92,16 @@ function jsonLd(index: RentIndex | null, lang: string): Record<string, unknown>[
   /**
    * ⚠️ THE DATASET IS DECLARED ONLY WHEN THERE ARE FIGURES. A Dataset node with a `dateModified` of a
    * snapshot that could not be read would describe data the page is not showing.
-   * ⚠️ NO `temporalCoverage`: the rows are live listings whose original posting dates live on the
-   * source sites, so any range stated here would be invented (opus, plan review). `dateModified` is
-   * what is actually known — when this snapshot was computed.
+   * ⚠️ `temporalCoverage` IS THE SNAPSHOT'S DAY, NEVER A RANGE OF POSTING DATES: the figures are the asking rents live on
+   * eno.vn that day (in Ho Chi Minh City time, the day the page prints), and the listings' own posting dates are not
+   * something the index reads — a range built from them would be invented (opus, plan review). `version` is the rules
+   * version with that day, "5 (2026-12-18)": the rules alone do not say which figures, the day alone not under which rules.
+   * Both come from the snapshot, so a snapshot time that does not parse leaves both out rather than throwing.
    */
   if (index) {
     const chart = rentChart(index, lang)
+    const at = Date.parse(index.computedAt)
+    const day = Number.isFinite(at) ? vnIsoDay(new Date(at)) : null
     nodes.push({
       '@context': 'https://schema.org',
       '@type': 'Dataset',
@@ -111,6 +116,7 @@ function jsonLd(index: RentIndex | null, lang: string): Record<string, unknown>[
       usageInfo: `${URL_}#cite`,
       isAccessibleForFree: true,
       dateModified: index.computedAt,
+      ...(day ? { temporalCoverage: day, version: `${index.rulesVersion} (${day})` } : {}),
       spatialCoverage: {
         '@type': 'Place',
         name: 'Ho Chi Minh City, Vietnam',

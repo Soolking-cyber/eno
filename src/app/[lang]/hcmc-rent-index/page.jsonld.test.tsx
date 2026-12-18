@@ -80,6 +80,21 @@ describe('/hcmc-rent-index JSON-LD, as rendered', () => {
     expect(dataset.usageInfo).toBe('https://eno.vn/hcmc-rent-index#cite')
     // Rules v5: the bands the page and the CSV publish, Studio among them.
     expect(dataset.description).toContain('for apartments (also for studios and by 1, 2 and 3+ bedrooms), houses and rooms')
+    // The snapshot's day in Ho Chi Minh City (10:59 UTC is 17:59 there), and the rules version with it — both from the data.
+    expect([dataset.temporalCoverage, dataset.version, dataset.dateModified]).toEqual(['2026-10-20', `${RENT_INDEX_RULES_VERSION} (2026-10-20)`, index.computedAt])
+  })
+
+  it('dates the coverage by Ho Chi Minh City\'s day: a snapshot after 17:00 UTC is the next day there', async () => {
+    h.lookup = { known: true, index: { ...index, computedAt: '2026-12-17T18:09:00.000Z' } }
+    const dataset = (await render('en')).nodes.find((n) => n['@type'] === 'Dataset')!
+    expect([dataset.temporalCoverage, dataset.version]).toEqual(['2026-12-18', `${RENT_INDEX_RULES_VERSION} (2026-12-18)`])
+  })
+
+  it('a snapshot time that does not parse leaves the coverage and the version out, and the page still renders', async () => {
+    h.lookup = { known: true, index: { ...index, computedAt: 'not a time' } }
+    const dataset = (await render('en')).nodes.find((n) => n['@type'] === 'Dataset')!
+    expect(dataset).not.toHaveProperty('temporalCoverage')
+    expect(dataset).not.toHaveProperty('version')
   })
 
   it.each(['en', 'vi'] as const)('%s: without figures — the breadcrumb alone: no FAQPage, no Dataset', async (lang) => {

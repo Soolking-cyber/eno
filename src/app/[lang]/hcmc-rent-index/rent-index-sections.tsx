@@ -9,7 +9,7 @@ import { formatMoneyFull, groupVnd, type MoneyLocale } from '@/lib/vnd'
 import { isIndexableCount } from '@/lib/index-floor'
 import {
   APARTMENT_BANDS, DISPLAY_STEP_VND, MAX_AREA_M2, MAX_MONTHLY_VND, MAX_VND_PER_M2, MIN_AREA_M2, MIN_CELL_N,
-  MIN_MONTHLY_VND, MIN_VND_PER_M2, RENT_INDEX_RULES_VERSION, RENT_TYPES, ROUND_VND, roundForDisplay,
+  MIN_MONTHLY_VND, MIN_VND_PER_M2, RENT_INDEX_RULES_VERSION, RENT_TYPES, ROUND_VND, roundForDisplay, sharePercent,
   type ApartmentBand, type DistrictRow, type ExclusionReason, type RentIndex, type RentSource, type RentType, type Stats,
 } from '@/lib/rent-index'
 
@@ -406,6 +406,24 @@ function SourceLabel({ s }: { s: RentSource }) {
 }
 
 /**
+ * A source's short name beside its share (`sourceShares`): the storefront's name as stored, or for members and a nameless
+ * partner the kind alone, said briefly — the sources line above says in full what each kind is.
+ */
+function ShareName({ s }: { s: RentSource }) {
+  if (s.kind === 'members') return <Bilingual en="eno.vn members" vi="thành viên eno.vn" />
+  if (!s.name) return <Bilingual en="an official eno.vn partner" vi="đối tác chính thức của eno.vn" />
+  return <span className="font-semibold text-foreground">{s.name}</span>
+}
+
+/** A share as `sharePercent` gives it: a whole percent, or the two words where rounding would mislead. */
+function SharePct({ n, total }: { n: number; total: number }) {
+  const p = sharePercent(n, total)
+  if (p === 'under1') return <Bilingual en="under 1%" vi="dưới 1%" />
+  if (p === 'over99') return <Bilingual en="over 99%" vi="trên 99%" />
+  return p === null ? null : <>{p}%</>
+}
+
+/**
  * The rules, rendered from the constants that apply them. `index` is null when the figures could not
  * be read: the method still renders — it is true either way — and only the counts disappear.
  *
@@ -413,7 +431,11 @@ function SourceLabel({ s }: { s: RentSource }) {
  * listings on Batdongsan, Nhatot, Muaban, Rever, Honeycomb and eno.vn members" stayed on the page after 16 October,
  * when four of the five stopped being imported, and said nothing of GoPlus once its rooms were most of the index. The
  * line now names `index.sources` — the sellers of the rows the figures were computed from — and nothing else; with no
- * snapshot it names none rather than guess. Names only, never a count per source (owner, 2026-09-27).
+ * snapshot it names none rather than guess.
+ * ⛔ EACH SOURCE'S SHARE IS ITS OWN LINE, AFTER THE NAMES (owner, 2026-12-18: "disclose, don't cap" — which overrides the
+ * 2026-09-27 "names only, never a count" for this one number): the share of the snapshot's counted listings, never a
+ * figure per source. A separate paragraph, so the "Sources in this snapshot" line keeps its words: the teacher index's
+ * freeze takes that line off this page as it is (teacher-cost-index.ts `planEdition`, `--sources`).
  * ⛔ THE 16 OCTOBER LINE IS HISTORY, so it is written, not computed: what changed that day (411a31ddc and the owner-run
  * retirement; RENT_INDEX_RULES_VERSION has the detail) and that figures from before it are not comparable. Every name
  * in it is a storefront name the code pins (IMPORT_SOURCE_NAME), and it says nothing about those sites beyond eno's own
@@ -426,6 +448,8 @@ export function Methodology({ index, locale, snapshot }: { index: RentIndex | nu
   // `?? []`: a snapshot cached before `sources` existed would otherwise throw here (the build id and the v4 key both
   // retire such an entry; this is the third belt).
   const sources = index?.sources ?? []
+  // `?? []` for the same reason: a snapshot cached before the shares existed has none, and then no share line is printed.
+  const shares = index && index.used > 0 ? index.sourceShares ?? [] : []
   return (
     <section className="mt-12 max-w-3xl" aria-labelledby="method">
       <h2 id="method" className="h-section text-foreground mb-3"><Tr text="How the index is calculated" /></h2>
@@ -450,6 +474,18 @@ export function Methodology({ index, locale, snapshot }: { index: RentIndex | nu
           )}
           <Bilingual en="The figures are always pooled and never broken down by source." vi="Số liệu luôn được gộp chung, không bao giờ tách theo nguồn." />
         </p>
+        {index && shares.length > 0 && (
+          <p>
+            <Bilingual en="Each source's share of the listings in this snapshot:" vi="Tỷ lệ tin của từng nguồn trong số liệu lần này:" />{' '}
+            {shares.map((s, i) => (
+              <span key={s.source.kind === 'members' ? s.source.kind : `${s.source.kind}:${s.source.name}`}>
+                {i > 0 && ' · '}
+                <ShareName s={s.source} /> <SharePct n={s.n} total={index.used} />
+              </span>
+            ))}
+            .
+          </p>
+        )}
         <ul className="list-disc space-y-1 pl-5">
           <li><Tr text="Only apartments, houses and rooms. Offices, vehicle hire and nightly stays are left out." /></li>
           <li><Tr text="Only monthly prices in đồng. A price without a monthly unit counts only from the two sources whose importers were checked to store monthly rent (Batdongsan.com.vn and Rever.vn)." /></li>
@@ -541,6 +577,23 @@ export function Methodology({ index, locale, snapshot }: { index: RentIndex | nu
             <Bilingual
               en="Between 18 and 25 November 2026 eno.vn added listings from three partner agencies: Saigon Cribs, Housing Saigon and JHouse. From 1 December 2026 a GoPlus listing counts only while GoPlus has updated it in the last 14 days. Figures from before these dates are not comparable with later ones."
               vi="Từ ngày 18 đến 25/11/2026, eno.vn bổ sung tin đăng của ba đơn vị đối tác: Saigon Cribs, Housing Saigon và JHouse. Từ ngày 1/12/2026, tin của GoPlus chỉ được tính khi GoPlus đã cập nhật tin đó trong 14 ngày gần nhất. Số liệu trước các mốc này không so sánh được với số liệu sau đó."
+            />
+          </li>
+          {/* ⛔ DECEMBER'S MIX, DATED LIKE THE LINES ABOVE AND IN THE PAST TENSE (owner, 2026-12-18: "disclose, don't cap"; the
+              method stays v5) — it is history; the share line, when a snapshot has one, says what the latest holds. It names no
+              rule as unchanged beyond its own dates: the 1 December GoPlus rule in the line above is a change.
+              ⚠️ NO PRICE CLAIM ABOUT THE PARTNER: its median below is over a mix that is mostly studios, so it does not show
+              its homes are cheaper than like ones elsewhere (opus, gate review).
+              MEASURED on that day's rows (a read-only copy, 01:08 ICT): GoPlus 4,162 of 5,160 counted listings (80.7%), with
+              226 active rentals before 1 December (the fresh-only import's first run, the line above); of its listings 3,556
+              are Studio, 368 1-bedroom, 208 2-bedroom and 9 3+, against 3,560 / 574 / 632 / 274 in those city-wide bands
+              (99.9%, 64%, 33%, 3%), and no house — so every district's Studio cell is GoPlus's too. For the record only, the median asking
+              rent of its homes 4.9M ₫, against 19.3M (Saigon Cribs), 33.0M (JHouse), 33.5M (Housing Saigon) and 14.0M (members'
+              posts). The words claim those shares only, never a cause. */}
+          <li>
+            <Bilingual
+              en="In December 2026 most listings in the index came from one partner: GoPlus grew from a few hundred listings in November to 81% of the listings counted on 18 December 2026, mostly studios and one-bedroom flats. That day it had almost every studio and about two thirds of the 1-bedroom listings, so the city-wide figures for all apartments, studios and 1 bedroom, and each district's studio figure, mostly reflected its listings; the figures for 2 bedrooms, 3 or more bedrooms and houses depended much less on it. Apart from the 1 December rule above, no rule changed up to 18 December 2026."
+              vi="Trong tháng 12/2026, phần lớn tin trong chỉ số đến từ một đối tác: GoPlus tăng từ vài trăm tin trong tháng 11 lên 81% số tin được tính ngày 18/12/2026, chủ yếu là studio và căn hộ 1 phòng ngủ. Vào ngày đó, GoPlus có gần như toàn bộ tin studio và khoảng hai phần ba tin 1 phòng ngủ, nên số liệu toàn thành phố của căn hộ chung, studio và 1 phòng ngủ, cùng số liệu studio của từng quận, chủ yếu phản ánh tin của GoPlus; số liệu 2 phòng ngủ, từ 3 phòng ngủ và nhà nguyên căn ít phụ thuộc vào nguồn này hơn nhiều. Ngoài quy tắc ngày 1/12 ở trên, không có quy tắc nào thay đổi cho đến ngày 18/12/2026."
             />
           </li>
           <li><Tr text="Districts 2 and 9 were merged into Thu Duc City in 2021, but many listings still use the old names. They get their own rows and are also counted in Thu Duc City, so the district rows do not add up to the city total." /></li>

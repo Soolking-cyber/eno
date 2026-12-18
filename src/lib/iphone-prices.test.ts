@@ -24,7 +24,7 @@ vi.mock('@/lib/model-pages', () => ({
   },
 }))
 
-import { __resetIphonePrices, iphonePricesCsv, loadIphonePrices, sortIphoneRows, type IphonePriceRow } from './iphone-prices'
+import { __resetIphonePrices, iphonePricesCsv, iphonePricesDataset, loadIphonePrices, sortIphoneRows, type IphonePriceRow } from './iphone-prices'
 import { GET } from '@/app/iphone-prices-vietnam.csv/route'
 
 const entry = (slug: string, name: string, model: string, over: Record<string, unknown> = {}) =>
@@ -104,6 +104,23 @@ describe('iPhone asking prices', () => {
       'computed_utc,model,listings,sellers,typical_asking_low_vnd,typical_asking_high_vnd,page_url\r\n' +
       "2026-12-11T03:00:00.000Z,'=Apple iPhone 16,6,3,17100000,17600000,https://eno.vn/price/apple-iphone-16\r\n",
     )
+  })
+})
+
+describe('the Dataset JSON-LD (on /buying-a-used-iphone-vietnam)', () => {
+  const site = { origin: 'https://eno.vn', url: 'https://eno.vn/buying-a-used-iphone-vietnam', siteName: 'eno.vn' }
+
+  it('covers the snapshot\'s day in Ho Chi Minh City — never a range of posting dates — and names no version', () => {
+    // 18:09 UTC on 17 December is 01:09 on 18 December in Ho Chi Minh City.
+    const ld = iphonePricesDataset({ rows: [], computedAt: '2026-12-17T18:09:00.000Z' }, site)
+    expect([ld.temporalCoverage, ld.dateModified]).toEqual(['2026-12-18', '2026-12-17T18:09:00.000Z'])
+    expect(ld).not.toHaveProperty('version')
+    expect(ld.usageInfo).toBe('https://eno.vn/buying-a-used-iphone-vietnam#cite')
+    expect(ld.distribution).toEqual([{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: 'https://eno.vn/iphone-prices-vietnam.csv' }])
+  })
+
+  it('leaves the coverage out when the snapshot time does not parse, rather than throwing', () => {
+    expect(iphonePricesDataset({ rows: [], computedAt: 'not a time' }, site)).not.toHaveProperty('temporalCoverage')
   })
 })
 

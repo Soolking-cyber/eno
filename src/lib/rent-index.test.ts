@@ -6,7 +6,7 @@ import { RENTAL_IMPORT_SELLERS } from './import-sellers'
 import { HOME_RENTAL_SUBCATS } from './rental-homes'
 import { NOT_INDEXED_HOMES,
   apartmentBand, apartmentType, assignDistrict, bedroomCount, computeRentIndex, dedupeCandidateIds, distinctShots, isMonthlyRent,
-  quantile, rentSources, sameUnitByPhotos, shotDistance,
+  quantile, rentSources, sameUnitByPhotos, sharePercent, shotDistance, sourceShares,
   rentIndexCsv, roundForDisplay, APARTMENT_BANDS, BAND_CSV_TYPE, CSV_BAND_ORDER, CSV_COLUMNS, IMPORT_SOURCE_NAME, MIN_CELL_N,
   MAX_MONTHLY_VND, MIN_MONTHLY_VND, MONTHLY_BARE_VND_SELLERS, MONTHLY_UNIT, RENT_INDEX_RULE_INPUTS, RENT_INDEX_RULES_VERSION,
   STUDIO_APT_TYPES, type RentRow,
@@ -471,6 +471,63 @@ describe('computeRentIndex — the sources it names', () => {
 
   it('keeps a partner with no stored name a partner — never relabelled a member', () => {
     expect(rentSources([GOPLUS, 'some-member'], new Map([[GOPLUS, '']]))).toEqual([{ kind: 'partner', name: '' }, { kind: 'members' }])
+  })
+})
+
+/**
+ * ⛔ EACH SOURCE'S SHARE (owner, 2026-12-18: "disclose, don't cap"): a count of the COUNTED listings per source, the same
+ * sources `sources` names, largest first — and nothing else about a source. The figures are untouched (rules v5).
+ */
+describe('computeRentIndex — each source\'s share of the counted listings', () => {
+  const GOPLUS = 'goplus-partner-seller'
+  const partners = new Map([[GOPLUS, 'GoPlus'], ['other-partner', 'Housing Saigon']])
+  const at = new Date('2026-12-18T00:00:00Z')
+
+  it('counts the counted rows per source, largest first, and the counts add up to `used`', () => {
+    const idx = computeRentIndex([
+      ...many(8, { sellerId: GOPLUS }),
+      ...many(3, { sellerId: 'other-partner', district: 'Quận 3' }),
+      row({ sellerId: 'member-a', areaM2: 90 }), row({ sellerId: 'member-b', areaM2: 91 }), // two members: one source
+      row({ sellerId: GOPLUS, listingType: 'wanted' }), // a renter's post: not counted, so not in GoPlus's share
+    ], new Map(), at, partners)
+    expect(idx.used).toBe(13)
+    expect(idx.sourceShares).toEqual([
+      { source: { kind: 'partner', name: 'GoPlus' }, n: 8 },
+      { source: { kind: 'partner', name: 'Housing Saigon' }, n: 3 },
+      { source: { kind: 'members' }, n: 2 },
+    ])
+    expect(idx.sourceShares!.reduce((a, s) => a + s.n, 0)).toBe(idx.used)
+    // The same sources the names line holds, in its own order.
+    expect(idx.sourceShares!.map((s) => s.source).sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))))
+      .toEqual([...idx.sources].sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b))))
+  })
+
+  it('leaves the figures exactly as they were: the shares are read beside them, never into them', () => {
+    const rows = [...many(12, { sellerId: GOPLUS }), ...many(4, { sellerId: 'other-partner', price: 40_000_000 })]
+    const withNames = computeRentIndex(rows, new Map(), at, partners)
+    const without = computeRentIndex(rows, new Map(), at)
+    expect(withNames.cityWide).toEqual(without.cityWide)
+    expect(withNames.cityBands).toEqual(without.cityBands)
+    expect(withNames.districts).toEqual(without.districts)
+    expect(RENT_INDEX_RULES_VERSION).toBe(5)
+  })
+
+  it('ties keep the names line\'s order; nothing counted is no share', () => {
+    expect(sourceShares([BDS, GOPLUS, 'some-member', NHATOT], partners).map((s) => s.source)).toEqual([
+      { kind: 'import', name: 'Batdongsan.com.vn' }, { kind: 'import', name: 'Nhatot.com' },
+      { kind: 'partner', name: 'GoPlus' }, { kind: 'members' },
+    ])
+    expect(computeRentIndex([], new Map(), at, partners).sourceShares).toEqual([])
+  })
+
+  it('prints a whole percent, and words where rounding would print 0% for a source with listings or 100% beside another', () => {
+    // 18 December 2026: GoPlus 4,162 of 5,160 counted listings.
+    expect(sharePercent(4_162, 5_160)).toBe(81)
+    expect(sharePercent(9, 5_160)).toBe('under1')
+    expect(sharePercent(5_155, 5_160)).toBe('over99')
+    expect(sharePercent(26, 5_160)).toBe(1)
+    expect([sharePercent(0, 10), sharePercent(10, 10), sharePercent(1, 2)]).toEqual([0, 100, 50])
+    expect([sharePercent(1, 0), sharePercent(3, 2), sharePercent(-1, 2)]).toEqual([null, null, null])
   })
 })
 

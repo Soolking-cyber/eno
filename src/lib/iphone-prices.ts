@@ -1,4 +1,6 @@
 import 'server-only'
+import { vnIsoDay } from '@/lib/calendar-day'
+import { DATA_LICENCE_URL } from '@/lib/data-licence'
 import { csvField } from '@/lib/rent-index'
 import { loadModelBand, modelPageIndex, modelPagePath, submittableModelPages } from '@/lib/model-pages'
 
@@ -21,6 +23,33 @@ export type IphonePrices = { rows: IphonePriceRow[]; computedAt: string }
 export const IPHONE_PRICES_HOME = '/buying-a-used-iphone-vietnam'
 export const IPHONE_PRICES_CSV = '/iphone-prices-vietnam.csv'
 export const IPHONE_PRICES_NAME = 'iPhone Asking Prices in Vietnam'
+
+/**
+ * The Dataset JSON-LD of /buying-a-used-iphone-vietnam, the list's home (moved here from the page so it can be tested; a page
+ * module may export only what Next.js allows). `url` is the page's own address.
+ * ⚠️ `temporalCoverage` IS THE DAY OF THE HOURLY SNAPSHOT, in Ho Chi Minh City time — the asking prices live that day, never a
+ * range of posting dates (the rent index's rule). NO `version`: this list has no versioned rules to name, and the snapshot's
+ * time is already `dateModified`. A time that does not parse leaves the coverage out rather than throwing.
+ */
+export function iphonePricesDataset(prices: IphonePrices, site: { origin: string; url: string; siteName: string }): Record<string, unknown> {
+  const at = Date.parse(prices.computedAt)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: IPHONE_PRICES_NAME,
+    description:
+      `The typical asking price (25th to 75th percentile) in Vietnamese đồng of each iPhone model with enough live listings on ${site.siteName}, new and used together and every storage size, with the number of listings and of different sellers; computed hourly. A model is published only with at least 5 listings from at least 3 sellers. Asking prices, not sale prices.`,
+    url: site.url,
+    creator: { '@type': 'Organization', name: site.siteName, url: site.origin },
+    license: DATA_LICENCE_URL,
+    usageInfo: `${site.url}#cite`,
+    isAccessibleForFree: true,
+    dateModified: prices.computedAt,
+    ...(Number.isFinite(at) ? { temporalCoverage: vnIsoDay(new Date(at)) } : {}),
+    spatialCoverage: { '@type': 'Place', name: 'Vietnam' },
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${site.origin}${IPHONE_PRICES_CSV}` }],
+  }
+}
 
 const TTL_MS = 3_600_000
 let memo: { at: number; value: Promise<IphonePrices> } | null = null
