@@ -9,8 +9,7 @@ import { CheckoutError } from './checkout'
 
 /**
  * The UCP checkout routes' shared door (the protocol: checkout.ts). In order: eno.vn's edition only; per-address and global
- * limits; the calling platform (agent.ts: `UCP-Agent`, its profile fetched and checked — else capabilities_incompatible at
- * HTTP 200); a 64 KB JSON body; on every state change `Idempotency-Key` (idempotency.ts: required, body-hashed, fail
+ * limits; the calling platform (agent.ts: `UCP-Agent`, its profile fetched and checked — else the spec's discovery error); a 64 KB JSON body; on every state change `Idempotency-Key` (idempotency.ts: required, body-hashed, fail
  * closed). A business outcome (an item that cannot be sold, a checkout that cannot change) is HTTP 200 with UCP messages;
  * a session another platform made, or none, is 404.
  */
@@ -32,12 +31,47 @@ export const checkoutError = (code: string, content: string, severity = 'unrecov
 
 /** `mutates`: reads a body. `replay` (default: as `mutates`): needs `Idempotency-Key` and replays a repeat — off for
  *  complete, which takes nothing here and must answer the session's state as it is now, never a stored one (commit gate). */
-type Op = { mutates: boolean; replay?: boolean; creates?: boolean; run: (body: unknown, profile: string) => Promise<object | null> }
+export type CheckoutOp = { mutates: boolean; replay?: boolean; creates?: boolean; run: (body: unknown, profile: string) => Promise<object | null> }
 /** A new session is a kv write that lives a day: bounded per address and per platform (commit gate 2026-11-28). */
 const CREATES_PER_IP_PER_MIN = 30
 const CREATES_PER_PROFILE_PER_MIN = 120
 
-export async function ucpCheckout(req: Request, op: Op): Promise<Response> {
+type Limited = { resetSec: number } | null
+/**
+ * The checkout's own budgets, shared by both transports (REST here, MCP in mcp.ts): null, or when to retry.
+ * ⛔ THE ADDRESS FIRST, THE SHARED BUDGET ONLY IF IT PASSES (plan review 2026-12-19): the limiter counts refused calls too, so
+ * asked together, one refused address could spend everybody's budget — or a real platform's, whose profile URL is public.
+ */
+export async function checkoutLimited(ip: string): Promise<Limited> {
+  const one = await rateLimit('ucp-chk-ip', ip, PER_IP_PER_MIN, '1 m')
+  if (!one.success) return { resetSec: one.resetSec }
+  const all = await rateLimit('ucp-chk-global', 'all', GLOBAL_PER_MIN, '1 m')
+  return all.success ? null : { resetSec: all.resetSec }
+}
+export async function createLimited(ip: string, profile: string): Promise<Limited> {
+  const byIp = await rateLimit('ucp-chk-create-ip', ip, CREATES_PER_IP_PER_MIN, '1 m')
+  if (!byIp.success) return { resetSec: byIp.resetSec }
+  const byProfile = await rateLimit('ucp-chk-create-profile', profile, CREATES_PER_PROFILE_PER_MIN, '1 m')
+  return byProfile.success ? null : { resetSec: byProfile.resetSec }
+}
+
+/** Run one operation and say how it went, the same for both transports. */
+export async function runCheckout(run: () => Promise<object | null>): Promise<Outcome> {
+  try {
+    const out = await run()
+    if (!out) return { status: 404, body: checkoutError('not_found', 'No checkout session with this id.') }
+    // A reply carrying a recoverable message ("retry shortly", a fixable line) is never replayed: the retry runs again.
+    const retry = ((out as { messages?: { severity?: string }[] }).messages ?? []).some((m) => m.severity === 'recoverable')
+    return { status: 200, body: out, ...(retry ? { store: false as const } : {}) }
+  } catch (e) {
+    if (e instanceof CheckoutError) return { status: 200, body: checkoutError(e.code, e.message, 'recoverable', e.path), store: false }
+    logError(e, { op: 'ucp.checkout' })
+    return { status: 500, body: checkoutError('internal_error', 'Something went wrong on our side; retry.', 'recoverable') }
+  }
+}
+export const idemFail = (code: string, content: string) => checkoutError(code, content, 'recoverable')
+
+export async function ucpCheckout(req: Request, op: CheckoutOp): Promise<Response> {
   const headers: Record<string, string> = { 'content-type': 'application/json', 'cache-control': 'no-store', ...UCP_CHECKOUT_CORS }
   const rid = (req.headers.get('request-id') || '').slice(0, 200)
   if (rid) headers['Request-Id'] = rid
@@ -45,17 +79,18 @@ export async function ucpCheckout(req: Request, op: Op): Promise<Response> {
   if (IS_SERVICES) return json(checkoutError('not_found', 'No checkout here.'), 404)
 
   const ip = clientIp(req)
-  const [one, all] = await Promise.all([rateLimit('ucp-chk-ip', ip, PER_IP_PER_MIN, '1 m'), rateLimit('ucp-chk-global', 'all', GLOBAL_PER_MIN, '1 m')])
-  if (!one.success || !all.success) return Response.json(checkoutError('rate_limited', 'Too many requests; retry shortly.', 'recoverable'), { status: 429, headers: { ...headers, 'Retry-After': String((one.success ? all : one).resetSec) } })
+  const limited = await checkoutLimited(ip)
+  if (limited) return Response.json(checkoutError('rate_limited', 'Too many requests; retry shortly.', 'recoverable'), { status: 429, headers: { ...headers, 'Retry-After': String(limited.resetSec) } })
 
   const agent = await checkAgent(req, ip)
-  if (!agent.ok) return json(checkoutError(agent.code, agent.content), agent.status)
+  if (!agent.ok) {
+    if (agent.code === 'rate_limited') headers['Retry-After'] = String(agent.resetSec)
+    // A slow or briefly broken profile server, or a limit, is worth a retry; the rest needs the platform to change something.
+    return json(checkoutError(agent.code, agent.content, agent.code === 'rate_limited' || agent.code === 'profile_unreachable' ? 'recoverable' : 'unrecoverable'), agent.status)
+  }
   if (op.creates) {
-    const [byIp, byProfile] = await Promise.all([
-      rateLimit('ucp-chk-create-ip', ip, CREATES_PER_IP_PER_MIN, '1 m'),
-      rateLimit('ucp-chk-create-profile', agent.profile, CREATES_PER_PROFILE_PER_MIN, '1 m'),
-    ])
-    if (!byIp.success || !byProfile.success) return Response.json(checkoutError('rate_limited', 'Too many new checkouts; retry shortly.', 'recoverable'), { status: 429, headers: { ...headers, 'Retry-After': String((byIp.success ? byProfile : byIp).resetSec) } })
+    const many = await createLimited(ip, agent.profile)
+    if (many) return Response.json(checkoutError('rate_limited', 'Too many new checkouts; retry shortly.', 'recoverable'), { status: 429, headers: { ...headers, 'Retry-After': String(many.resetSec) } })
   }
 
   let raw = ''
@@ -69,19 +104,7 @@ export async function ucpCheckout(req: Request, op: Op): Promise<Response> {
     }
   }
 
-  const exec = async (): Promise<Outcome> => {
-    try {
-      const out = await op.run(body, agent.profile)
-      if (!out) return { status: 404, body: checkoutError('not_found', 'No checkout session with this id.') }
-      // A reply carrying a recoverable message ("retry shortly", a fixable line) is never replayed: the retry runs again.
-      const retry = ((out as { messages?: { severity?: string }[] }).messages ?? []).some((m) => m.severity === 'recoverable')
-      return { status: 200, body: out, ...(retry ? { store: false as const } : {}) }
-    } catch (e) {
-      if (e instanceof CheckoutError) return { status: 200, body: checkoutError(e.code, e.message, 'recoverable', e.path), store: false }
-      logError(e, { op: 'ucp.checkout' })
-      return { status: 500, body: checkoutError('internal_error', 'Something went wrong on our side; retry.', 'recoverable') }
-    }
-  }
+  const exec = () => runCheckout(() => op.run(body, agent.profile))
   if (!(op.replay ?? op.mutates)) {
     const out = await exec()
     return json(out.body, out.status)
@@ -91,7 +114,7 @@ export async function ucpCheckout(req: Request, op: Op): Promise<Response> {
   // ⛔ A KEY IS PER OPERATION: the platform, the method and the path (the session id) — the same key used to cancel two
   // sessions must not replay the first one's answer for the second (commit gate 2026-11-28).
   const scope = `${agent.profile} ${req.method} ${new URL(req.url).pathname}`
-  const out = await idempotent(scope, key, raw, exec, (code, content) => checkoutError(code, content, 'recoverable'))
+  const out = await idempotent(scope, key, raw, exec, idemFail)
   if (out.replayed) headers['Idempotency-Replayed'] = 'true'
   return json(out.body, out.status)
 }

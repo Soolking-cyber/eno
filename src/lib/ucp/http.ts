@@ -20,12 +20,21 @@ const PER_IP_PER_MIN = 300
 const GLOBAL_PER_MIN = 2400
 const MAX_BODY = 64 * 1024
 
+/** The catalog's budgets, shared by both transports (REST here, MCP in mcp.ts): null, or when to retry. The address first: a
+ *  refused one never spends the shared budget (checkout-http.ts says why). */
+export async function catalogLimited(ip: string): Promise<{ resetSec: number } | null> {
+  const one = await rateLimit('ucp-ip', ip, PER_IP_PER_MIN, '1 m')
+  if (!one.success) return { resetSec: one.resetSec }
+  const all = await rateLimit('ucp-global', 'all', GLOBAL_PER_MIN, '1 m')
+  return all.success ? null : { resetSec: all.resetSec }
+}
+
 export async function ucpPost(req: Request, capability: string, run: (body: unknown) => Promise<{ status?: number; body: object } | object>) {
   const headers = { 'content-type': 'application/json', 'cache-control': 'no-store', ...UCP_CORS }
   const ip = clientIp(req)
-  const [one, all] = await Promise.all([rateLimit('ucp-ip', ip, PER_IP_PER_MIN, '1 m'), rateLimit('ucp-global', 'all', GLOBAL_PER_MIN, '1 m')])
-  if (!one.success || !all.success) {
-    return Response.json(ucpError(capability, 'rate_limited', 'Too many requests; retry shortly.'), { status: 429, headers: { ...headers, 'Retry-After': String((one.success ? all : one).resetSec) } })
+  const limited = await catalogLimited(ip)
+  if (limited) {
+    return Response.json(ucpError(capability, 'rate_limited', 'Too many requests; retry shortly.'), { status: 429, headers: { ...headers, 'Retry-After': String(limited.resetSec) } })
   }
   const text = await readCapped(req, MAX_BODY, 'ucp.readBody')
   if (text === null) return Response.json(ucpError(capability, 'invalid_request', `Request too large: at most ${MAX_BODY} bytes.`), { status: 413, headers })

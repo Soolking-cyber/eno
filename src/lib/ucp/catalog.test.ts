@@ -40,14 +40,17 @@ const CPS = 'cmt78nvif0000gpq48kvzmxjw' // CellphoneS
 const HAGA = 'ed20fff4-0ba5-4ee4-a032-743d9c7cdd4d'
 
 describe('UCP profile', () => {
-  it('declares the REST shopping service, the catalog capabilities and checkout, and no payment handlers (2026-08-25)', () => {
+  it('declares the shopping service over REST and MCP, the catalog and checkout capabilities, and VietQR for ads only (2026-08-25)', () => {
     const p = ucpProfile()
     expect(p.ucp.version).toBe('2026-08-25')
     expect(p.ucp.services['dev.ucp.shopping'][0]).toMatchObject({ transport: 'rest', schema: 'https://ucp.dev/2026-08-25/services/shopping/rest.openapi.json' })
     expect(p.ucp.services['dev.ucp.shopping'][0].endpoint).toMatch(/\/api\/ucp$/)
     expect(Object.keys(p.ucp.capabilities).sort()).toEqual(['dev.ucp.shopping.checkout', UCP_LOOKUP, UCP_SEARCH].sort())
     expect(p.ucp.capabilities['dev.ucp.shopping.checkout'][0]).toMatchObject({ version: '2026-08-25', schema: 'https://ucp.dev/2026-08-25/schemas/shopping/checkout.json' })
-    expect(p.ucp.payment_handlers).toEqual({})
+    expect(p.ucp.services['dev.ucp.shopping'][1]).toMatchObject({ transport: 'mcp', schema: 'https://ucp.dev/2026-08-25/services/shopping/mcp.openrpc.json' })
+    expect(p.ucp.services['dev.ucp.shopping'][1].endpoint).toBe(`${p.ucp.services['dev.ucp.shopping'][0].endpoint}/mcp`)
+    expect(Object.keys(p.ucp.payment_handlers)).toEqual(['vn.eno.vietqr'])
+    expect(p.ucp.payment_handlers['vn.eno.vietqr'][0]).toMatchObject({ id: 'eno_vietqr', available_instruments: [{ type: 'vietqr_transfer' }], config: { item_id_prefix: 'ad:' } })
   })
 })
 

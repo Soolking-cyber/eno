@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 /**
  * The UCP checkout for eno.vn's ads (checkout.ts) over an in-memory kv and a stand-in for the ads' bank order: the session
@@ -49,7 +49,7 @@ vi.mock('@/lib/ads/bank', async (orig) => {
   }
 })
 
-const { createCheckout, getCheckout, updateCheckout, cancelCheckout, payCheckout, paySummary, CheckoutError } = await import('./checkout')
+const { createCheckout, getCheckout, updateCheckout, completeCheckout, cancelCheckout, payCheckout, paySummary, CheckoutError } = await import('./checkout')
 const { OAUTH_ISSUER: ORIGIN } = await import('@/lib/api/oauth')
 
 const NOW = new Date('2026-11-28T03:00:00Z')
@@ -249,5 +249,72 @@ describe('frozen once its order exists', () => {
     expect(refused.status).toBe('requires_escalation')
     expect(refused.messages.at(-1)).toMatchObject({ code: 'cancel_not_allowed' })
     expect(h.orders.get('ad1')!.status).toBe('awaiting_transfer')
+  })
+})
+
+describe('VietQR as the payment handler (vn.eno.vietqr)', () => {
+  beforeEach(() => { vi.stubEnv('ADS_BANK_ACCOUNT', '12345678'); vi.stubEnv('ADS_BANK_ACCOUNT_NAME', 'ENO TEST') })
+  afterEach(() => { vi.unstubAllEnvs() })
+  const handlers = (v: unknown) => Object.keys((v as { ucp: { payment_handlers: object } }).ucp.payment_handlers)
+  const codes = (v: unknown) => ((v as { messages?: { code: string }[] }).messages ?? []).map((m) => m.code)
+  const pay = (instrument: object) => ({ payment: { instruments: [instrument] } })
+  const CARD = pay({ id: 'p1', handler_id: 'gpay', type: 'card', credential: { type: 'PAN', number: '4242424242424242' } })
+
+  it('is offered while the checkout can be paid, never once it is paid, under review or lapsed — and never carries the account', async () => {
+    const c = await createCheckout(line('ad:L1:week'), P, NOW) as { id: string }
+    expect(handlers(c)).toEqual(['vn.eno.vietqr'])
+    await payCheckout(c.id, { sellerId: 's1', profileId: 'p1' }, shownOf(c.id), NOW)
+    const waiting = await getCheckout(c.id, P, NOW)
+    expect(handlers(waiting)).toEqual(['vn.eno.vietqr'])
+    expect(JSON.stringify(waiting)).not.toMatch(/12345678|ENO TEST|ENOAB12|svg/)
+    for (const state of [{ status: 'active' }, { status: 'review' }, { status: 'cancelled', failReason: 'expired' }]) {
+      Object.assign(h.orders.get('ad1')!, state)
+      expect(handlers(await getCheckout(c.id, P, NOW))).toEqual([])
+    }
+  })
+
+  it('is not offered when the linked order cannot be found: it may have been paid', async () => {
+    const c = await createCheckout(line('ad:L1:week'), P, NOW) as { id: string }
+    await payCheckout(c.id, { sellerId: 's1', profileId: 'p1' }, shownOf(c.id), NOW)
+    h.orders.clear()
+    expect(handlers(await getCheckout(c.id, P, NOW))).toEqual([])
+    expect(codes(await completeCheckout(c.id, CARD, P, NOW))).not.toContain('payment_failed')
+  })
+
+  it('is not offered when the bank account is not set up', async () => {
+    vi.stubEnv('ADS_BANK_ACCOUNT', '')
+    const c = await createCheckout(line('ad:L1:week'), P, NOW) as { id: string }
+    expect(handlers(c)).toEqual([])
+    // …and a card sent then is still said to be refused.
+    expect(codes(await completeCheckout(c.id, CARD, P, NOW))).toEqual(['buyer_handoff', 'payment_failed'])
+  })
+
+  it('complete answers the live state with no payment, or with one VietQR transfer', async () => {
+    const c = await createCheckout(line('ad:L1:week'), P, NOW) as { id: string }
+    for (const body of [undefined, {}, { payment: {} }, { payment: { instruments: [] } }, pay({ id: 'p1', handler_id: 'eno_vietqr', type: 'vietqr_transfer' })]) {
+      expect(codes(await completeCheckout(c.id, body, P, NOW))).toEqual(['buyer_handoff'])
+    }
+    expect(await completeCheckout('chk_nope', {}, P, NOW)).toBeNull()
+  })
+
+  it('complete refuses a card, a credential and two instruments — sending the buyer on, never "recoverable", never echoing', async () => {
+    const c = await createCheckout(line('ad:L1:week'), P, NOW) as { id: string }
+    const vietqr = { id: 'p1', handler_id: 'eno_vietqr', type: 'vietqr_transfer' }
+    for (const body of [CARD, pay({ ...vietqr, credential: { token: 'secret-token' } }), { payment: { instruments: [vietqr, vietqr] } }, { payment: 'x' }]) {
+      const view = await completeCheckout(c.id, body, P, NOW) as Record<string, any>
+      expect(view.messages.at(-1)).toMatchObject({ code: 'payment_failed', severity: 'requires_buyer_input' })
+      expect(view.status).toBe('requires_escalation')
+      expect(JSON.stringify(view)).not.toMatch(/4242|secret-token/)
+    }
+    expect(JSON.stringify([...h.kv.values()])).not.toMatch(/4242|secret-token/)
+  })
+
+  it('⛔ a paid order never answers "payment failed", whatever instrument comes with Complete', async () => {
+    const c = await createCheckout(line('ad:L1:week'), P, NOW) as { id: string }
+    await payCheckout(c.id, { sellerId: 's1', profileId: 'p1' }, shownOf(c.id), NOW)
+    for (const state of [{ status: 'active' }, { status: 'review' }, { status: 'cancelled', failReason: 'expired' }]) {
+      Object.assign(h.orders.get('ad1')!, state)
+      expect(codes(await completeCheckout(c.id, CARD, P, NOW))).not.toContain('payment_failed')
+    }
   })
 })

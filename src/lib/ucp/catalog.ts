@@ -12,6 +12,7 @@ import { redactContact } from '@/lib/vehicle-rental-listing'
 import type { BankPeriod } from '@/lib/ads/bank-periods'
 import { adProduct, adTarget, parseAdId } from './ad-item'
 import { CHECKOUT_VERSION, UCP_CHECKOUT } from './agent'
+import { vietqrProfileHandlers } from './vietqr-handler'
 
 /**
  * ── UNIVERSAL COMMERCE PROTOCOL: eno.vn's CATALOG (owner, 2026-11-27: "build ucp endpoints … catalog partner shops") ──
@@ -23,8 +24,9 @@ import { CHECKOUT_VERSION, UCP_CHECKOUT } from './agent'
  * 2026-11-27: product (id, title, description{plain}, price_range, variants≥1), variant (id, title, description, price),
  * price (amount in ISO 4217 MINOR units — VND has none, so whole đồng), pagination (cursor, has_next_page).
  *
- * ⛔ NO CHECKOUT, NO PAYMENT HANDLERS. eno.vn's buyers pay sellers directly; the profile declares `payment_handlers: {}`
- * and only the two catalog capabilities. Checkout (ads, partner shops) is a separate, owner-gated step.
+ * The same catalog over MCP: src/lib/ucp/mcp.ts (2026-12-19).
+ * ⛔ GOODS HAVE NO CHECKOUT AND NO PAYMENT HANDLER: eno.vn's buyers pay sellers directly. The checkout capability and the
+ * `vn.eno.vietqr` handler the profile declares are for eno.vn's own ads only (checkout.ts, vietqr-handler.ts).
  * ⛔ GOODS FOR SALE ONLY. UCP's shopping catalog is products: a rental, a job or a service is not one, so every read here is
  * `type=sell` and a lookup of anything else is "not found".
  * ⛔ VISIBILITY AND TEXT ARE THE MCP SEARCH SERVER'S (src/app/api/mcp/search/tools.ts), REUSED, NEVER COPIED: its search
@@ -67,15 +69,16 @@ export function ucpProfile() {
       services: {
         'dev.ucp.shopping': [
           { version: UCP_VERSION, spec: `${SPEC}/specification/overview`, transport: 'rest', schema: `${SPEC}/services/shopping/rest.openapi.json`, endpoint: UCP_ENDPOINT },
+          { version: UCP_VERSION, spec: `${SPEC}/specification/overview`, transport: 'mcp', schema: `${SPEC}/services/shopping/mcp.openrpc.json`, endpoint: `${UCP_ENDPOINT}/mcp` },
         ],
       },
       capabilities: {
         [UCP_SEARCH]: [{ version: UCP_VERSION, spec: `${SPEC}/specification/shopping/catalog/search`, schema: `${SPEC}/schemas/shopping/catalog_search.json` }],
         [UCP_LOOKUP]: [{ version: UCP_VERSION, spec: `${SPEC}/specification/shopping/catalog/lookup`, schema: `${SPEC}/schemas/shopping/catalog_lookup.json` }],
-        // eno.vn's own ads only (src/lib/ucp/checkout.ts): paid on eno.vn by VietQR, so no payment handler is declared.
+        // eno.vn's own ads only (src/lib/ucp/checkout.ts): paid on eno.vn by VietQR, the handler below.
         [UCP_CHECKOUT]: [{ version: CHECKOUT_VERSION, spec: `${SPEC}/specification/shopping/checkout`, schema: `${SPEC}/schemas/shopping/checkout.json` }],
       },
-      payment_handlers: {},
+      payment_handlers: vietqrProfileHandlers(),
     },
   }
 }

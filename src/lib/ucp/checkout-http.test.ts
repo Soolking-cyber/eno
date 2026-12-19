@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 vi.hoisted(() => { process.env.NEXT_PUBLIC_ENO_EDITION = 'marketplace' })
 
 vi.mock('@/lib/ratelimit', () => ({ rateLimit: async () => ({ success: true, resetSec: 1 }), kv: { get: async () => null, set: async () => 'OK', del: async () => {} } }))
-vi.mock('./agent', async (orig) => ({ ...(await orig<typeof import('./agent')>()), checkAgent: async (req: Request) => (req.headers.get('ucp-agent') ? { ok: true, profile: 'https://a.example/ucp' } : { ok: false, code: 'invalid_request', status: 400, content: 'UCP-Agent required' }) }))
+vi.mock('./agent', async (orig) => ({ ...(await orig<typeof import('./agent')>()), checkAgent: async (req: Request) => (req.headers.get('ucp-agent') === 'slow' ? { ok: false, code: 'profile_unreachable', status: 424, content: 'slow' } : req.headers.get('ucp-agent') === 'old' ? { ok: false, code: 'capabilities_incompatible', status: 200, content: 'old' } : req.headers.get('ucp-agent') ? { ok: true, profile: 'https://a.example/ucp' } : { ok: false, code: 'invalid_request', status: 400, content: 'UCP-Agent required' }) }))
 vi.mock('./checkout', () => ({ CheckoutError: class extends Error {} }))
 const { ucpCheckout } = await import('./checkout-http')
 
@@ -30,6 +30,14 @@ describe('the checkout door', () => {
     const done = () => ucpCheckout(post({ 'UCP-Agent': 'profile="https://a.example/ucp"', 'Idempotency-Key': 'same' }), { mutates: true, replay: false, run })
     expect(await (await done()).json()).toEqual({ status: 1 })
     expect(await (await done()).json()).toEqual({ status: 2 })
+  })
+
+  it('a platform profile that could not be read is worth a retry; one that cannot do this checkout is not', async () => {
+    const run = vi.fn(async () => ({}))
+    const of = async (agent: string) => { const r = await ucpCheckout(post({ 'UCP-Agent': agent, 'Idempotency-Key': 'k' }), { mutates: true, run }); return [r.status, (await r.json()).messages[0].severity] }
+    expect(await of('slow')).toEqual([424, 'recoverable'])
+    expect(await of('old')).toEqual([200, 'unrecoverable'])
+    expect(run).not.toHaveBeenCalled()
   })
 
   it('an unknown session is 404 with a UCP error body', async () => {

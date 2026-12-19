@@ -6,19 +6,22 @@ import { OAUTH_ISSUER } from '@/lib/api/oauth'
 import { BANK_AWAITING, BANK_PERIOD, BANK_ORDER_DAYS, isBankPeriod, type BankPeriod } from '@/lib/ads/bank-periods'
 import { BANK_VIA, createBankOrder, getBankOrder, orderStatus, payable, type BankOrderView, type OrderRefusal } from '@/lib/ads/bank'
 import { adTarget, adTitle, adVariantId, parseAdId, periodTitle } from './ad-item'
+import { bankConfig } from '@/lib/ads/bank-config'
 import { CHECKOUT_VERSION, UCP_CHECKOUT } from './agent'
+import { paymentRefusal, vietqrCheckoutHandlers } from './vietqr-handler'
 
 /**
  * ── UNIVERSAL COMMERCE PROTOCOL: eno.vn's CHECKOUT, FOR eno.vn's OWN ADS (owner 2026-11-27/28: "ads checkout", "go") ──
  *
  * dev.ucp.shopping.checkout 2026-08-25 over REST (POST /checkout-sessions, GET|PUT /checkout-sessions/{id}, POST …/complete,
- * POST …/cancel at https://eno.vn/api/ucp). What it sells: an ad on a listing (ad-item.ts), exactly one line, quantity 1,
+ * POST …/cancel at https://eno.vn/api/ucp) and over MCP (https://eno.vn/api/ucp/mcp, mcp.ts: the same operations). What it sells: an ad on a listing (ad-item.ts), exactly one line, quantity 1,
  * item `ad:<listingId>:week|month|quarter`. Goods are not sold here — buyers pay sellers directly on eno.vn.
  *
  * HOW IT IS PAID: never through the API. The session answers `requires_escalation` with a `continue_url` on eno.vn
  * (/dashboard/ads/pay/<id>): the shop signs in there, presses Pay, and gets the ads' own VietQR bank order (src/lib/ads/
  * bank.ts createBankOrder — the listing must be its own; QR, "I've paid", an admin's Mark paid). `complete` takes no
- * payment instrument and answers like GET (the spec allows `requires_escalation` from complete); `payment_handlers` is {}.
+ * credential and answers like GET (the spec allows `requires_escalation` from complete). That bank transfer is declared as
+ * the payment handler `vn.eno.vietqr` (vietqr-handler.ts) while the checkout can still be paid and the account is set up.
  *
  * ⛔ THE API IS UNPRIVILEGED (plan review 2026-11-28). A session is a quote in kv, nothing more: creating one writes no
  * order, alerts no admin and needs no sign-in. Every privileged step is on eno.vn, signed in, through createBankOrder's
@@ -160,6 +163,11 @@ const LINKS = [
 
 const t = (lang: Lang, en: string, vi: string) => (lang === 'vi' ? vi : en)
 
+/** Can it still be paid: no order yet, or one awaiting its transfer. Not once paid, under review, lapsed, or final — nor when
+ *  the order it is linked to cannot be found: it may have been paid. */
+const payableNow = (link: Link | null, order: OrderRow | null, now: Date) =>
+  order ? orderStatus(order, now) === 'awaiting_transfer' : !link || 'pending' in link
+
 /**
  * The checkout object (shopping/checkout.json) for a session and its order, as of `now`. With an order, the line is the
  * ORDER's — its listing, period, title and amount as the pay step recorded them — so nothing written to the session in a
@@ -205,7 +213,7 @@ export function checkoutView(s: Session, link: Link | null, order: OrderRow | nu
     status = 'canceled'
   }
   const out: Json = {
-    ucp: { version: CHECKOUT_VERSION, capabilities: { [UCP_CHECKOUT]: [{ version: CHECKOUT_VERSION }] }, payment_handlers: {} },
+    ucp: { version: CHECKOUT_VERSION, capabilities: { [UCP_CHECKOUT]: [{ version: CHECKOUT_VERSION }] }, payment_handlers: payableNow(link, order, now) && bankConfig() ? vietqrCheckoutHandlers() : {} },
     id: s.id,
     status: status!,
     currency: 'VND',
@@ -279,7 +287,26 @@ export async function updateCheckout(id: string, body: unknown, profile: string,
   return checkoutView(next, null, null, now)
 }
 
-export const completeCheckout = getCheckout
+/**
+ * Complete: the live state, like GET — no credential is taken. A `payment` that is not a VietQR transfer is said to be
+ * refused (payment_failed), so a platform never believes a card it sent was charged.
+ * ⛔ ONLY WHILE THE CHECKOUT CAN BE PAID, AND NEVER AS `recoverable` (plan review 2026-12-19): a paid order under review, or
+ *   a lapsed one whose money can still be matched, is also `requires_escalation` and must not read as "payment failed"; and
+ *   the spec's answer to a recoverable error is Update, then — the order being locked — a new checkout, beside a transfer
+ *   that may already be on its way. `requires_buyer_input` sends the buyer to continue_url instead.
+ * No payment at all is answered too, though the spec asks for exactly one instrument: callers have done so since 2026-11-28,
+ * and there is nothing here for an instrument to do.
+ */
+export async function completeCheckout(id: string, body: unknown, profile: string, now = new Date()): Promise<Json | null> {
+  const s = await load(id, profile)
+  if (!s) return null
+  const link = await currentLink(s, now)
+  const order = await orderOf(link)
+  const view = checkoutView(s, link, order, now)
+  const refusal = payableNow(link, order, now) ? paymentRefusal(body) : null
+  if (!refusal) return view
+  return { ...view, messages: [...((view.messages as Json[]) ?? []), { type: 'error', code: 'payment_failed', severity: 'requires_buyer_input', ...refusal }] }
+}
 
 /** Cancel: only before an order exists (after that, the order is the shop's to cancel on eno.vn) and never twice. */
 export async function cancelCheckout(id: string, profile: string, now = new Date(), retried = false): Promise<Json | null> {
