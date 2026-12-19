@@ -22,13 +22,14 @@ const DAYS = Math.max(1, Number(arg('days', '7')) || 7)
 const EDITION = arg('edition', null)
 const MIN = Math.max(1, Number(arg('min', '5')) || 5)
 
-const SCALE = { ttfb: 'ttfb', fcp: 'ms', lcp: 'ms', hyd: 'ms', hydx: 'ms', nav: 'ms', inp: 'inp', cls: 'cls', edge: 'ttfb', origin: 'origin', app: 'origin', lcpk: 'ms', clsk: 'cls', dev: 'ms' }
+const SCALE = { ttfb: 'ttfb', fcp: 'ms', lcp: 'ms', hyd: 'ms', hydx: 'ms', nav: 'ms', inp: 'inp', cls: 'cls', edge: 'ttfb', origin: 'origin', app: 'origin', lcpk: 'ms', clsk: 'cls', dev: 'ms', stay: 'stay', steps: 'steps' }
 const LABEL = {
   ttfb: 'first byte (ms)', fcp: 'first content (ms)', lcp: 'largest content (ms)', hyd: 'links work — "usable" (ms)',
   hydx: 'hidden before its links worked: time on page (ms)', cls: 'layout shift', inp: 'slowest tap/key response (ms)',
   nav: 'soft navigation to the next page\'s first frame (ms)', edge: 'first byte by data centre | what answered (ms)',
   origin: 'edge → origin wait, Worker view (ms)', app: 'app time at the box by page | Next cache (ms)',
   lcpk: 'largest content by page | element kind (ms)', clsk: 'layout shift by page | context | part moved most (where.what.when)', dev: 'by device memory tier (GB) (ms)',
+  stay: 'seconds on screen of a visit, by the page it began on', steps: 'further pages opened in a visit, by the page it began on',
 }
 
 /** p in 0..1 from {bucket → n}; null when empty. */
@@ -87,7 +88,7 @@ async function main() {
     const n = Math.max(0, Number(r.n))
     if (!n) continue
     const parts = r.dims.split('|')
-    if (['ttfb', 'fcp', 'lcp', 'hyd', 'hydx', 'cls', 'inp', 'nav'].includes(r.family)) {
+    if (['ttfb', 'fcp', 'lcp', 'hyd', 'hydx', 'cls', 'inp', 'nav', 'stay', 'steps'].includes(r.family)) {
       put(r.family, 'by page', parts[0], r.bucket, n)
       put(r.family, 'by browser class', parts[1] ?? 'unknown', r.bucket, n)
     } else {

@@ -360,7 +360,10 @@
 // team records (the account, name, email, phone, language, listing, when they wrote; never the messages, nor a link to them), why, and its deletion (12 months after
 // the last message or update; within a day of an account's deletion). Outside any amendment. ⛔ The deploy that carries it is the owner's
 // call: re-date this to the day it runs and retake the fingerprint — the gate cannot notice, the live value is already this day.
-export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-15'
+// 2026-12-20 (owner: "improve time spent"): "Page speed measurements" also counts how long the site stayed on the visitor's screen and how many of
+// its pages they opened in that visit (families `stay` and `steps`, src/lib/rum/ops.ts), as the same daily totals: no identifier, nothing on the
+// device. Outside any amendment. ⛔ If that deploy slips past 2026-12-20 ICT, re-date this to the day it runs and retake the fingerprint.
+export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-20'
 
 /**
  * ⛔ THE TEXT THAT DATE DATES — a fingerprint of /privacy as rendered (both editions, English and Vietnamese), checked
@@ -395,4 +398,5 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-15'
 // 2026-12-14: "Page visit count" — dated above. Retaken here.
 // 2026-12-15: "Page visit count", no number shown — dated above. Retaken here.
 // 2026-12-15 again: "Enquiries to partner shops" (why, and how long) — dated above. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = 'f43027cb8e92ed63'
+// 2026-12-20: time on screen and pages opened, in "Page speed measurements" — dated above. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = 'bbf5f40c8714c7d3'

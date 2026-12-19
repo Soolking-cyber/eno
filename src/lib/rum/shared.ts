@@ -88,8 +88,13 @@ const INP = [0, 25, 50, 75, 100, 125, 150, 175, 200, 250, 300, 350, 400, 500, 60
 const CLS = [0, 10, 25, 50, 75, 100, 150, 200, 250, 300, 400, 500, 750, 1000, 1500, 2500]
 const ORIGIN = [0, 10, 20, 30, 40, 50, 60, 80, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000, 1500, 2000, 3000, 5000, 10000]
 
-export type RumScale = 'ms' | 'ttfb' | 'inp' | 'cls' | 'origin'
-export const RUM_EDGES: Record<RumScale, readonly number[]> = { ms: MS, ttfb: TTFB, inp: INP, cls: CLS, origin: ORIGIN }
+/** Seconds the page was on the visitor's screen. */
+const STAY = [0, 5, 10, 20, 30, 45, 60, 90, 120, 180, 300, 600, 1200]
+/** Further pages of the site opened from it. */
+const STEPS = [0, 1, 2, 3, 5, 10]
+
+export type RumScale = 'ms' | 'ttfb' | 'inp' | 'cls' | 'origin' | 'stay' | 'steps'
+export const RUM_EDGES: Record<RumScale, readonly number[]> = { ms: MS, ttfb: TTFB, inp: INP, cls: CLS, origin: ORIGIN, stay: STAY, steps: STEPS }
 
 /** The largest edge ≤ v (v already in the scale's units: CLS × 1000). */
 export function bucketOf(scale: RumScale, v: number): number {
@@ -100,7 +105,7 @@ export function bucketOf(scale: RumScale, v: number): number {
 }
 
 /** The accepted range of each number, in its own units (cls raw). Anything outside is dropped, not clamped. */
-export const RUM_MAX = { ttfb: 120_000, fcp: 120_000, lcp: 120_000, hyd: 120_000, hydx: 120_000, inp: 60_000, cls: 50, origin: 60_000, app: 60_000, nav: 20_000 } as const
+export const RUM_MAX = { ttfb: 120_000, fcp: 120_000, lcp: 120_000, hyd: 120_000, hydx: 120_000, inp: 60_000, cls: 50, origin: 60_000, app: 60_000, nav: 20_000, stay: 86_400, steps: 1_000 } as const
 
 /** The soft navigations one beacon may carry — a page view sends at most this many per beacon, the rest are dropped. */
 export const RUM_MAX_NAVS = 8
@@ -178,6 +183,12 @@ export interface RumBeacon {
   u?: { cls?: [number | null, number]; inp?: [number | null, number]; ck?: [string | null, string] }
   /** a later beacon: ms since the first beacon, so a move lands on the first beacon's day */
   ua?: number
+  /**
+   * how the visit that began on this page went (2026-12-20): [as last sent or null, now]. `st` seconds on screen, over every page of the site opened
+   * in it; `sp` how many of those there were. Both only grow, and move as `u` does: one visit is one count, at its last value.
+   */
+  st?: [number | null, number]
+  sp?: [number | null, number]
   /** soft navigations since the last beacon: [target page kind, ms to its first frame] */
   n?: [RumRoute, number][]
 }

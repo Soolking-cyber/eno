@@ -34,7 +34,12 @@ type State = {
   firstNavAt: number | null
   inp: number | null
   /** what the first beacon carried (and when, in page time), for the moves a later one may make */
-  sent: null | { cls: number | null; ck: RumClsPart | null; inp: number | null; at: number }
+  sent: null | { cls: number | null; ck: RumClsPart | null; inp: number | null; at: number; st: number; sp: number }
+  /** ms on screen so far, and since when it is on screen now (null while hidden) */
+  seen: number
+  seenFrom: number | null
+  /** further pages of the site that came on screen in this visit */
+  steps: number
   navs: [RumRoute, number][]
   navSeq: number
 }
@@ -152,6 +157,16 @@ function send(b: RumBeacon): void {
 
 const round = (v: number) => Math.round(v)
 
+/** Adds the stretch on screen that ends now. Whole seconds so far. */
+function seenSeconds(s: State): number {
+  const now = performance.now()
+  if (s.seenFrom !== null) s.seen += Math.max(0, now - s.seenFrom)
+  s.seenFrom = document.visibilityState === 'visible' ? now : null
+  return Math.floor(s.seen / 1000)
+}
+/** A later beacon goes out for time alone only when there is this much more of it. */
+const STAY_STEP_S = 5
+
 /** The first beacon: the page view's numbers. Later ones: CLS/INP that grew, and soft navigations. */
 function flush(): void {
   const s = S
@@ -160,6 +175,7 @@ function flush(): void {
     const route = landingRoute(s)
     // At most RUM_MAX_NAVS per beacon; a longer run between two hides keeps its first ones and drops the rest.
     const navs = s.navs.splice(0).slice(0, RUM_MAX_NAVS)
+    const st = seenSeconds(s)
     if (!s.sent) {
       const nav = performance.getEntriesByType('navigation')[0] as (PerformanceNavigationTiming & { activationStart?: number }) | undefined
       const act = nav?.activationStart || 0
@@ -192,7 +208,9 @@ function flush(): void {
         if (!b.e) b.e = 'ORIGIN'
       }
       if (navs.length) b.n = navs
-      s.sent = { cls: s.cls, ck: m.cls !== undefined ? s.clsPart : null, inp: s.inp, at: performance.now() }
+      b.st = [null, st]
+      b.sp = [null, s.steps]
+      s.sent = { cls: s.cls, ck: m.cls !== undefined ? s.clsPart : null, inp: s.inp, at: performance.now(), st, sp: s.steps }
       send(b)
       return
     }
@@ -203,10 +221,16 @@ function flush(): void {
       if (s.clsPart) u.ck = [s.sent.ck, s.clsPart]
     }
     if (s.inp !== null && (s.sent.inp === null || s.inp > s.sent.inp)) u.inp = [s.sent.inp, round(s.inp)]
-    if (!u.cls && !u.inp && !navs.length) return
-    s.sent = { cls: u.cls ? s.cls : s.sent.cls, ck: u.cls ? s.clsPart : s.sent.ck, inp: u.inp ? s.inp : s.sent.inp, at: s.sent.at }
+    const longer = st - s.sent.st >= STAY_STEP_S
+    const further = s.steps > s.sent.sp
+    if (!u.cls && !u.inp && !navs.length && !longer && !further) return
+    const was = s.sent
+    s.sent = { cls: u.cls ? s.cls : s.sent.cls, ck: u.cls ? s.clsPart : s.sent.ck, inp: u.inp ? s.inp : s.sent.inp, at: s.sent.at, st: longer ? st : was.st, sp: s.steps }
     const b: RumBeacon = { v: RUM_VERSION, r: route, c: s.ctx }
-    if (u.cls || u.inp) { b.u = u; b.ua = round(performance.now() - s.sent.at) }
+    if (u.cls || u.inp) b.u = u
+    if (longer) b.st = [was.st, st]
+    if (further) b.sp = [was.sp, s.steps]
+    if (b.u || b.st || b.sp) b.ua = round(performance.now() - s.sent.at)
     if (navs.length) b.n = navs
     send(b)
   } catch { /* a measurement must never break the page */ }
@@ -255,6 +279,7 @@ export function startRum(): void {
       host: location.host, path: location.pathname, search: location.search, route: null,
       ctx: `${browserContext()}.${deviceClass()}.${lang}`,
       lcp: null, lcpKind: null, hyd: null, hydJudged: false, cls: null, clsPart: null, firstNavAt: null, inp: null, sent: null, navs: [], navSeq: 0,
+      seen: 0, seenFrom: performance.now(), steps: 0,
     }
     S = s
     observeLcp(s)
@@ -263,7 +288,10 @@ export function startRum(): void {
     // on window (lib/getVisibilityWatcher.js), and the capture phase reaches window before the event reaches its target,
     // so by the time this runs the final values are in. Registration order does not decide it; the phase does — and a
     // listener at the target fires whether or not the event bubbles (commit-gate review, codex).
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush() })
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') flush()
+      else if (s.seenFrom === null) s.seenFrom = performance.now()
+    })
     // Old Safari can unload without a visibilitychange; flush() sends nothing it has already sent.
     window.addEventListener('pagehide', flush)
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => landingRoute(s), { once: true })
@@ -297,6 +325,7 @@ export function rumNavStart(url: string, type: NavigationType): void {
           // The new page has committed: a listing that renders a teacher profile now carries its marker (codex).
           const kind = target === 'listing' && document.querySelector('[data-rum="teacher"]') ? 'teacher' : target
           if (s.navs.length < RUM_MAX_NAVS) s.navs.push([kind, round(now - t0)])
+          s.steps++
           return
         }
         if (now - t0 < 15_000) requestAnimationFrame(step)

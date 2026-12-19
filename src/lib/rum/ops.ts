@@ -31,6 +31,8 @@ import {
 //   lcpk                      `<route>|<kind>`    lcp by what the largest paint was
 //   clsk                      `<route>|<class>|<where>.<what>.<when>`  cls by which part of the page moved most
 //                             (shared.ts RUM_CLS_*; owner 2026-11-19) — moves with its value, like cls
+//   stay                      `<route>|<class>`   seconds on screen of the visit that landed there (2026-12-20) — moves as it grows, like cls
+//   steps                     `<route>|<class>`   further pages of the site opened in that visit — moves as it grows
 //   dev                       `<lcp|hyd>|<tier>`  lcp / hyd by device memory tier (Chromium only)
 
 export interface RumOp {
@@ -42,8 +44,8 @@ export interface RumOp {
   day?: string
 }
 
-/** Most ops one beacon can produce: 6 metrics + hydx + edge + origin + app + lcpk + clsk + 2 dev + 2×2 moves + 2 clsk moves + RUM_MAX_NAVS. */
-export const RUM_MAX_OPS = 20 + RUM_MAX_NAVS
+/** Most ops one beacon can produce: 6 metrics + hydx + edge + origin + app + lcpk + clsk + 2 dev + 2×2 moves + 2 clsk moves + 2×2 stay/steps moves + RUM_MAX_NAVS. */
+export const RUM_MAX_OPS = 24 + RUM_MAX_NAVS
 
 const SCALE: Record<RumMetric, RumScale> = { ttfb: 'ttfb', fcp: 'ms', lcp: 'ms', cls: 'cls', inp: 'inp', hyd: 'ms' }
 
@@ -147,6 +149,20 @@ export function rumOps(body: unknown, now: number = Date.now()): RumOp[] | null 
         ops.push({ family: 'clsk', dims: `${rc}|${partNow}`, bucket: to, delta: 1, day: moveDay })
       }
     }
+  }
+
+  // The visit itself: its time on screen and the pages opened in it. First seen (+1), then moved as they grow.
+  for (const [family, field] of [['stay', b.st], ['steps', b.sp]] as const) {
+    if (!Array.isArray(field) || field.length !== 2) continue
+    const after = num(field[1], RUM_MAX[family])
+    const before = field[0] === null ? null : num(field[0], RUM_MAX[family])
+    // A first value rides on the first beacon only, a move on a later one only: a visit is counted once.
+    if (after === null || (field[0] === null) !== !!m || (field[0] !== null && before === null)) continue
+    if (before === null) { add(family, rc, family, after); continue }
+    const from = bucketOf(family, before)
+    const to = bucketOf(family, after)
+    if (to <= from) continue
+    ops.push({ family, dims: rc, bucket: from, delta: -1, day: moveDay }, { family, dims: rc, bucket: to, delta: 1, day: moveDay })
   }
 
   // Soft navigations: each to its own target page kind.

@@ -19,6 +19,15 @@ let lcpCallback: ((list: { getEntries: () => unknown[] }) => void) | null = null
 let navEntry: Record<string, unknown> | null = null
 let fcpAt: number | null = null
 
+// Each test boots its own copy of the module, and a copy's listeners outlive it: a later test's hide would make the old ones report too.
+let listening: [EventTarget, string, EventListenerOrEventListenerObject][] = []
+function trackListeners(target: Document | Window) {
+  const add = target.addEventListener.bind(target)
+  vi.spyOn(target, 'addEventListener').mockImplementation(((type: string, fn: EventListenerOrEventListenerObject, o?: AddEventListenerOptions) => {
+    listening.push([target, type, fn]); add(type, fn, o)
+  }) as never)
+}
+
 async function boot() {
   vi.resetModules()
   const mod = await import('./early')
@@ -32,6 +41,9 @@ const lastBeacon = () => sent.at(-1) as Record<string, any>
 
 beforeEach(() => {
   vi.useFakeTimers()
+  listening = []
+  trackListeners(document)
+  trackListeners(window)
   sent = []
   types = []
   visibility = 'visible'
@@ -56,7 +68,7 @@ beforeEach(() => {
   document.body.innerHTML = ''
   window.history.replaceState(null, '', '/listings/abc')
 })
-afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
+afterEach(() => { for (const [t, type, fn] of listening) t.removeEventListener(type, fn); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
 
 /** Lets the Blob.text() in the stubbed sendBeacon resolve. */
 const settle = async () => { await vi.advanceTimersByTimeAsync(0); await Promise.resolve() }
@@ -87,6 +99,37 @@ describe('startRum', () => {
     expect(b.c).toMatch(/^browser\.(phone|desktop)\.vi$/)
     expect(setItem).not.toHaveBeenCalled()
     expect(cookie).not.toHaveBeenCalled()
+  })
+
+  it('counts the visit: seconds ON SCREEN (a hidden stretch adds nothing) and further pages opened, as [last sent, now]', async () => {
+    const { rumNavStart } = await boot()
+    await vi.advanceTimersByTimeAsync(12_400)
+    hide(); await settle()
+    expect(lastBeacon()).toMatchObject({ st: [null, 12], sp: [null, 0] })
+    await vi.advanceTimersByTimeAsync(600_000) // ten minutes in another app
+    show()
+    await vi.advanceTimersByTimeAsync(3_000)
+    hide(); await settle()
+    expect(sent).toHaveLength(1) // three more seconds alone are not worth a request
+    show()
+    rumNavStart('/c/rentals', 'push' as never)
+    window.history.replaceState(null, '', '/c/rentals')
+    await vi.advanceTimersByTimeAsync(20_000)
+    hide(); await settle()
+    expect(sent).toHaveLength(2)
+    // 12.4 + 3 + 20 s; counted under the page the visit began on.
+    expect(lastBeacon()).toMatchObject({ r: 'listing', st: [12, 35], sp: [0, 1], ua: expect.any(Number) })
+    expect(lastBeacon().m).toBeUndefined()
+  })
+
+  it('a pagehide right after the hide adds no time and sends nothing again', async () => {
+    await boot()
+    await vi.advanceTimersByTimeAsync(9_000)
+    hide(); window.dispatchEvent(new Event('pagehide')); await settle()
+    await vi.advanceTimersByTimeAsync(60_000)
+    window.dispatchEvent(new Event('pagehide')); await settle()
+    expect(sent).toHaveLength(1)
+    expect(lastBeacon().st).toEqual([null, 9])
   })
 
   it('a teacher profile is told apart by its page marker', async () => {

@@ -195,8 +195,25 @@ describe('rumOps — a beacon becomes bucket ops, and nothing it says is stored 
     expect(k.every((x) => x === `nav listing|${C} 1200 +`)).toBe(true)
   })
 
+  it('the visit: counted once on the first beacon, then MOVED as it grows, under the page it began on', () => {
+    expect(keys(rumOps({ ...hard, st: [null, 31], sp: [null, 0] }))).toEqual(expect.arrayContaining([`stay listing|${C} 30 +`, `steps listing|${C} 0 +`]))
+    expect(keys(rumOps({ v: 1, r: 'listing', c: C, st: [31, 130], sp: [0, 2], ua: 1000 }))).toEqual([
+      `stay listing|${C} 30 -`, `stay listing|${C} 120 +`, `steps listing|${C} 0 -`, `steps listing|${C} 2 +`,
+    ])
+    // The same bucket, a shrinking one, a value that is no number, and one out of range change nothing.
+    for (const st of [[31, 40], [130, 31], ['x', 40], [31, 1e9], [31], 40]) expect(rumOps({ v: 1, r: 'listing', c: C, st }), JSON.stringify(st)).toEqual([])
+    // ⛔ A first value on a later beacon, or a move on a first one, would count a visit twice.
+    expect(rumOps({ v: 1, r: 'listing', c: C, st: [null, 40] })).toEqual([])
+    expect(keys(rumOps({ ...hard, st: [31, 130] })).some((x) => x.startsWith('stay'))).toBe(false)
+  })
+
+  it('a move across Vietnamese midnight leaves the day the visit was counted on', () => {
+    const now = Date.parse('2026-12-20T17:05:00Z') // 00:05 on the 21st in Vietnam
+    for (const o of rumOps({ v: 1, r: 'home', c: C, st: [5, 600], ua: 600_000 }, now)!) expect(o.day).toBe('2026-12-20')
+  })
+
   it('no beacon can produce more than RUM_MAX_OPS ops', () => {
-    const many = { ...hard, e: 'MISS', d: 1, n: Array.from({ length: 50 }, () => ['home', 100]) }
+    const many = { ...hard, st: [null, 9], sp: [null, 1], e: 'MISS', d: 1, n: Array.from({ length: 50 }, () => ['home', 100]) }
     expect(rumOps(many)!.length).toBeLessThanOrEqual(RUM_MAX_OPS)
   })
 })
