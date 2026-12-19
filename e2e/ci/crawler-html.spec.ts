@@ -203,7 +203,11 @@ test.describe('the edge Worker on a real build', () => {
       const loader = /<script>\(function\(s,d\).*?\}\)\((\[.*?\]),0\)<\/script>$/.exec(head)
       expect(loader, 'the loader, at the end of the head').not.toBeNull()
       expect(JSON.parse(loader![1]).length, 'chunks moved').toBeGreaterThan(5)
-      expect(out.slice(out.indexOf('</head>')), 'the bootstrap, still in the body').toMatch(/<script src="\/_next\/static\/[^"]+" id="_R_" async=""><\/script>/)
+      const body = out.slice(out.indexOf('</head>'))
+      expect(body, 'the body, exactly as React wrote it').toBe(html.slice(html.indexOf('</head>')))
+      // Next 16.5 (Turbopack): the bootstrap is an inline script naming the page's chunks, and the runtime (a head chunk, so the
+      // loader starts it) loads any it cannot find in the head. Up to 16.3 it was `<script src=… id="_R_" async="">`.
+      expect(body, 'the bootstrap, still in the body').toMatch(/<script id="_R_">\(globalThis\["TURBOPACK"\][^<]*"otherChunks"/)
 
       const errors: string[] = []
       page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`))
