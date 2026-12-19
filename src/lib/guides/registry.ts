@@ -328,7 +328,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'hiring-a-housekeeper-in-ho-chi-minh-city', lang: 'en', published: '2026-12-18', reviewed: '2026-12-17', reviewedDigest: '147934cdeda861da', pair: 'giup-viec-nha' },
   { slug: 'moving-house-in-hanoi', lang: 'en', published: '2026-12-18', updated: '2026-12-18', released: '2026-12-18', reviewed: '2026-12-18', reviewedDigest: '491edc73238930d0', pair: 'chuyen-nha-tron-goi-ha-noi' },
   { slug: 'chuyen-nha-tron-goi-ha-noi', lang: 'vi', published: '2026-12-18', updated: '2026-12-19', released: '2026-12-18', reviewed: '2026-12-19', reviewedDigest: 'edf43d457924ad68', pair: 'moving-house-in-hanoi' },
-  { slug: 'giup-viec-nha', lang: 'vi', published: '2026-12-18', updated: '2026-12-19', released: '2026-12-18', reviewed: '2026-12-19', reviewedDigest: '50cfd022bd0eed14', pair: 'hiring-a-housekeeper-in-ho-chi-minh-city' },
+  { slug: 'giup-viec-nha', lang: 'vi', published: '2026-12-18', updated: '2026-12-19', released: '2026-12-18', reviewed: '2026-12-19', reviewedDigest: '8232e4f61231ab4d', pair: 'hiring-a-housekeeper-in-ho-chi-minh-city' },
   { slug: 'sell-used-motorbike-ho-chi-minh-city', lang: 'en', published: '2026-12-19', reviewed: '2026-12-18', reviewedDigest: 'bac04c1aa7d512b5', pair: 'ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai' },
   { slug: 'furnished-apartments-for-rent-ho-chi-minh-city', lang: 'en', published: '2026-12-19', reviewed: '2026-12-18', reviewedDigest: '445870855b8fdc9e', pair: 'thue-can-ho-full-noi-that-tphcm-gia-theo-dien-tich' },
   { slug: 'ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai', lang: 'vi', published: '2026-12-19', reviewed: '2026-12-18', reviewedDigest: '0a35fe5168c87bcc', pair: 'sell-used-motorbike-ho-chi-minh-city' },
