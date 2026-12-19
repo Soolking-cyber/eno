@@ -21,8 +21,9 @@ import { isNativeAppUserAgent, isNativeVoiceUserAgent } from '@/lib/app-review-g
  *          scripts/concierge-mode.mjs all.
  *
  * ⚠️ A kv KEY, NOT A TABLE (no DDL for a staff test). kv_store is UNLOGGED — an unclean Postgres shutdown empties it — and
- * that is safe HERE ONLY because every reading of it fails closed: an emptied key reads `off`, an emptied session ends.
- * A crash can switch the concierge off; nothing can switch it on but a write of `staff` or `all` (scripts/concierge-mode.mjs).
+ * every reading of it fails closed: an emptied key reads `off`, an emptied session ends. The switch itself comes back as it
+ * was last written: kv_keep holds a logged copy, put back within 5 minutes (scripts/kv-keep-ddl.mjs). Nothing else can
+ * switch the concierge on but a write of `staff` or `all` (scripts/concierge-mode.mjs).
  * ⛔ eno.vn only for the MVP: eno.forum's concierge would need its own knowledge (its desk), which is the owner's call.
  */
 export type ConciergeMode = 'off' | 'staff' | 'all'

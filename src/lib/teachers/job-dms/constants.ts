@@ -67,7 +67,8 @@ export const JOB_DM_RULES = {
   pauseToWithdrawDays: 14,
 } as const
 
-/** kv_store key of the send mode. kv_store is UNLOGGED: after a crash the key is gone and the mode falls back to shadow. */
+/** kv_store key of the send mode. kv_store is UNLOGGED: after a crash the mode reads shadow until kv_keep puts the last
+ *  written value back, within 5 minutes (scripts/kv-keep-ddl.mjs). */
 export const JOB_DMS_MODE_KEY = 'job-dms:mode'
 /**
  * eno.vn job listings the owner sends to EVERY job-messages teacher living in Vietnam, not only to those whose areas, job type,
