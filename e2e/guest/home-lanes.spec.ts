@@ -1,4 +1,4 @@
-import { test, expect } from '../helpers'
+import { test, expect, waitForHydrated } from '../helpers'
 
 /**
  * ⛔ THE HOME PAGE'S PHONE LANES (owner-approved 2026-11-14, cook r04 home-b "lanes as rails" — listings-explorer.tsx, the
@@ -138,7 +138,10 @@ test.describe('Guest · home lanes', () => {
     expect(new Set(rest.gaps), 'every pill 8px from the next: no clumps').toEqual(new Set([8]))
     expect(rest.oneLine, 'no pill squeezed or wrapped').toBe(true)
     // A tap on the disc brings the pill its edge cut to the start, whole, one gap in; nothing of the one before it shows.
-    await page.locator('[data-category-rail] button[aria-label="More"]').click()
+    // Hydrated first (2026-12-19): a tap on the server HTML does nothing, so on eno.vn this failed about one run in three.
+    const more = page.locator('[data-category-rail] button[aria-label="More"]')
+    await waitForHydrated(more)
+    await more.click()
     await expect.poll(() => page.evaluate(() => {
       const sc = document.querySelector('[data-category-rail] [role="group"]')!.getBoundingClientRect()
       const first = [...document.querySelectorAll<HTMLElement>('[data-category-rail] [role="group"] > *')].map((p) => p.getBoundingClientRect()).find((r) => r.right > sc.left + 0.5)!
