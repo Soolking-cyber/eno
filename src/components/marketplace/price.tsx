@@ -558,7 +558,10 @@ export function Price({ price, currency, priceUnit, compact = false, compactAbov
           className={cn(
             // 12px (`text-xs`), a step on the canon scale — see `approxClassName` for why it is no
             // longer `0.8em` of the price and which surfaces size it themselves.
-            'ml-1.5 whitespace-nowrap text-xs font-medium text-muted-foreground',
+            // tracking-normal (owner, 2026-12-19, near-miss q41.2): letter-spacing inherits as a LENGTH, so a 32px figure's
+            // −0.03em reached this small "≈ $" as −0.96px. A caller that shrinks the UNIT resets it the same way (SHEET_PRICE_UNIT,
+            // WIDE_UNIT); an unshrunk unit keeps the figure's size and so its tracking.
+            'ml-1.5 whitespace-nowrap text-xs font-medium tracking-normal text-muted-foreground',
             approxClassName,
             approxReserved && 'invisible',
             // ⛔ `approxIsEstimate` GUARDS THE HIDE, AND THE UNGUARDED VERSION WAS A LIVE LEGAL

@@ -99,7 +99,7 @@ export function MoreTeachers({ teachers }: { teachers: readonly TeacherLink[] })
   if (!teachers.length) return null
   return (
     <section data-teacher-links="" className="mt-12 border-t border-border pt-8">
-      <h2 className="h-section text-foreground">
+      <h2 className="h-section h-phone-section text-foreground">
         <Bilingual en="More teachers" vi="Các giáo viên khác" />
       </h2>
       <ul className={NAME_LIST}>

@@ -35,8 +35,8 @@ export const JOB_EMPLOYER = 'md:hidden'
 
 /** The pay row: after the employer below md; first again from md (with the job header, which is DOM-first). */
 export const JOB_PRICE_ROW = 'md:order-first'
-/** A stated figure: the section role (22/28) below md; today's 30px from md. */
-export const JOB_PRICE = 'text-t-h2 md:text-3xl md:tracking-tight'
+/** A stated figure: the section role (22/28) below md; the figure role (32/40) from md — it was 30, just off the scale (owner, 2026-12-19, near-miss q41.5). */
+export const JOB_PRICE = 'text-t-h2 md:text-t-figure'
 export const JOB_PRICE_APPROX = 'text-sm md:text-base'
 /** A stated pay in the posting's own words (salaryText): the same role below md; today's 24px from md. */
 export const JOB_SALARY_TEXT = 'text-t-h2 text-price [overflow-wrap:anywhere] md:text-2xl md:font-bold md:tracking-tight'

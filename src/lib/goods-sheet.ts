@@ -1,3 +1,5 @@
+import { PDP_SECTION_TITLE } from '@/components/marketplace/section-title'
+
 /**
  * ⛔ THE GOODS SHEET — A GOODS OR VEHICLE LISTING, ON A PHONE (owner-approved 2026-11-14, cook r06 "item": "after this cook
  * round build all best options and deploy"; target stills cook/compare/r06/item__pdp_product.jpg and item__pdp_bike.jpg).
@@ -93,8 +95,8 @@ export const GOODS_PLATES_GAP = 'max-md:gap-3'
 export const GOODS_HEAD = 'max-md:gap-1'
 /** The price row: the figure, then its unit and "≈ $" at body size. */
 export const GOODS_PRICE_ROW = 'max-md:gap-1'
-/** The page's one display element below md (32/40, −0.03em, 700); today's 30px from md. */
-export const GOODS_PRICE = 'text-t-figure md:text-3xl md:tracking-tight'
+/** The page's one display element (32/40, −0.03em, 700) at every width since 2026-12-19 (owner, near-miss q41.5): from md it was 30, just off the scale. */
+export const GOODS_PRICE = 'text-t-figure'
 /** The H1 below md: the sub-section role (17/24, 700); from md exactly PAGE_TITLE's md paint (24px, leading-tight). */
 export const GOODS_TITLE = 'text-t-h3 font-bold text-foreground [overflow-wrap:anywhere] max-md:text-pretty md:text-2xl md:leading-tight'
 /** The facts line below md: 14px (16 elsewhere). */
@@ -121,7 +123,7 @@ export const GOODS_BAND = 'order-7 md:hidden'
 /** A section below md: no hairline, 32px from the one before (the column's 24 + 8). */
 export const GOODS_SECTION = 'max-md:mt-2'
 /** A section's heading: the sub-section role below md (17/24, 700); SECTION_TITLE's own paint from md. */
-export const GOODS_SECTION_TITLE = 'text-t-h3 text-foreground md:text-2xl md:font-semibold'
+export const GOODS_SECTION_TITLE = PDP_SECTION_TITLE
 /** Description (inside the slot-8 wrapper, which carries the 32px): the heading and "Translated · See original" share one line
  *  below md; the text and See more take full rows (ListingDescription `goods`). */
 export const GOODS_DESC_SECTION = 'max-md:flex max-md:flex-wrap max-md:items-baseline max-md:justify-between max-md:gap-x-3 max-md:gap-y-3 max-md:space-y-0'

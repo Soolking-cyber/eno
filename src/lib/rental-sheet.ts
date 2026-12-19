@@ -101,11 +101,12 @@ export const SHEET_TITLE = 'text-t-h2 font-bold text-foreground max-md:max-w-78 
 /** The price row's wrapper on the sheet: 16px under the title below md, first again from md. */
 export const SHEET_PRICE_ROW = 'max-md:mt-2 md:order-first'
 /** The head price on the sheet: the page's ONE display element below md (`text-t-figure` 32/40 −0.03em 700, the goods sheet's
- *  figure — owner-approved 2026-11-15 (build 7)); today's 30px from md. */
-export const SHEET_PRICE = 'text-t-figure md:text-3xl md:tracking-tight'
+ *  figure — owner-approved 2026-11-15 (build 7)); the same 32px from md since 2026-12-19 (owner, near-miss q41.5; it was 30). */
+export const SHEET_PRICE = 'text-t-figure'
 export const SHEET_PRICE_APPROX = 'text-base max-md:ml-2 max-md:font-normal'
-/** "/ month" beside the head price: body size and ink, regular (it stays in its own nowrap run). */
-export const SHEET_PRICE_UNIT = 'max-md:text-base max-md:font-normal max-md:text-body'
+/** "/ month" beside the head price: body size and ink, regular (it stays in its own nowrap run); normal tracking, or the
+ *  figure's −0.03em arrives as −0.96px on this 16px text (letter-spacing inherits as a length; near-miss q41.2, 2026-12-19). */
+export const SHEET_PRICE_UNIT = 'max-md:text-base max-md:font-normal max-md:tracking-normal max-md:text-body'
 
 /**
  * ⛔ THE HEAD'S FACTS BELOW md (owner-approved 2026-11-15 (build 7), cook r07 "rental"; it reverses there batch 89's one facts

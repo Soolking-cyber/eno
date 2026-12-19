@@ -270,7 +270,7 @@ function ArticleSections({ sections, className, adAfter }: { sections: ArticleSe
           {/* `scroll-mt` so the sticky header does not sit on top of the heading after a jump.
               h-title (20→24px) over 16px prose, not the 18px dense-UI step (C-TYPO). */}
           <section id={s.id} className="scroll-mt-24">
-            <h2 className="h-title mb-3 text-foreground">{s.title}</h2>
+            <h2 className="h-title h-phone-section mb-3 text-foreground">{s.title}</h2>
             {s.body}
           </section>
           {/* An inline Google ad after the second, fifth and eighth section (articleAdSections) — never between a heading
@@ -730,7 +730,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
 
           {(related.length > 0 || topic?.list) && (
             <section className="mt-14 max-w-3xl">
-              <h2 className="h-title mb-4 text-foreground">{chrome.keepReading}</h2>
+              <h2 className="h-title h-phone-section mb-4 text-foreground">{chrome.keepReading}</h2>
               {/* Ruled rows, not a grid of bordered cards (flat-surface canon §3b; C-BOXES): one column,
                   so every chevron sits on the same right edge and each title gets the full measure. */}
               {related.length > 0 && <Rows bordered>
@@ -771,7 +771,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
 
           {content.faqs.length > 0 && (
             <section className="mt-14 max-w-3xl">
-              <h2 className="h-title mb-4 text-foreground">{chrome.faq}</h2>
+              <h2 className="h-title h-phone-section mb-4 text-foreground">{chrome.faq}</h2>
               <div className="space-y-6">
                 {content.faqs.map((f, i) => (
                   <div key={i}>

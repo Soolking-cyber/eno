@@ -73,7 +73,7 @@ export function RentReferenceSection({ aggregate: agg, approval, history, lang, 
   const csv = `/hcmc-rent-index.csv?revision=${agg.revision}`
   return (
     <section className="mt-12" aria-labelledby="reference" data-revision={agg.revision}>
-      <h2 id="reference" className="h-section text-foreground mb-1">
+      <h2 id="reference" className="h-section h-phone-section text-foreground mb-1">
         <Bilingual en="Asking rent by district and bedrooms: dated comparison" vi="Giá thuê chào theo quận và số phòng ngủ: bảng so sánh theo ngày" />
       </h2>
       {preview && (

@@ -106,8 +106,8 @@ describe('the class contract: below md only', () => {
   it.each(PHONE_ONLY)('%s is max-md: (or a sheet-edge after: pseudo) only', (k) => {
     for (const c of (G[k] as string).split(' ').filter(Boolean)) expect(c, `${k}: ${c}`).toMatch(/^(max-md:|after:)/)
   })
-  it('the price and the H1 put back their md paint (30px / 24px)', () => {
-    expect(G.GOODS_PRICE).toBe('text-t-figure md:text-3xl md:tracking-tight')
+  it('the price is the figure role at every width (32px; it was 30 from md until 2026-12-19, near-miss q41.5); the H1 puts back its md paint (24px)', () => {
+    expect(G.GOODS_PRICE).toBe('text-t-figure')
     expect(G.GOODS_TITLE).toContain('md:text-2xl md:leading-tight')
     expect(G.GOODS_SECTION_TITLE).toBe('text-t-h3 text-foreground md:text-2xl md:font-semibold')
   })

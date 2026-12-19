@@ -6827,7 +6827,7 @@ export function ListingsExplorer({
                           const target = page + 1
                           startTransition(() => { setPage((p) => Math.max(p, target)); setFeedUnlocked(true) })
                         }}
-                        className="w-full rounded-xl border border-line-strong px-6 py-3 text-sm font-bold text-foreground transition-colors hover:bg-muted sm:w-auto sm:min-w-64 sm:px-10"
+                        className="min-h-12 w-full rounded-xl border border-line-strong px-6 text-sm font-bold sm:min-h-10 text-foreground transition-colors hover:bg-muted sm:w-auto sm:min-w-64 sm:px-10"
                       >
                         {tr('Browse everything', 'Xem tất cả tin đăng')}
                       </Button>
@@ -6853,7 +6853,7 @@ export function ListingsExplorer({
                         variant="bare"
                         size="none"
                         onClick={() => { prefetchNextPage(); setPage((p) => p + 1); setAutoLoadCeiling((c) => c + AUTO_LOAD_CAP) }}
-                        className="w-full rounded-xl border border-line-strong px-6 py-3 text-sm font-bold text-foreground transition-colors hover:bg-muted"
+                        className="min-h-12 w-full rounded-xl border border-line-strong px-6 text-sm font-bold sm:min-h-10 text-foreground transition-colors hover:bg-muted"
                       >
                         {tr('Load more', 'Tải thêm')}
                       </Button>

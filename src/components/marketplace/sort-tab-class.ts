@@ -66,7 +66,9 @@ export function sortTabClass(selected: boolean): string {
     // sized the scroller to 41 and left scrollHeight at 42 — a permanent 1px VERTICAL overflow.
     // overflow-x-auto forces overflow-y to compute to auto, so that 1px turned the strip into a
     // two-axis scroller that swallowed vertical drags. Same pixel, moved one level up, no overflow.
-    'flex shrink-0 snap-start items-center gap-1 whitespace-nowrap rounded-none border-b-2 px-3 py-2.5 text-sm font-semibold transition-colors cursor-pointer',
+    // ⚠️ `min-h-10`, not `py-2.5` (owner, 2026-12-19: near-miss q41.3): 40 with the 2px underline, the button ladder's step
+    // (32/36/40) and the Filters button beside the strip; py-2.5 made 42.
+    'flex min-h-10 shrink-0 snap-start items-center gap-1 whitespace-nowrap rounded-none border-b-2 px-3 text-sm font-semibold transition-colors cursor-pointer',
     selected
       // hover:* on the selected branch is not new paint: it kills the base's
       // hover:text-foreground so the active tab keeps its colour on hover, as it always did.

@@ -98,14 +98,28 @@ token ticker. design-lint ratchets the rest (`trackedCaps`).
   gets clipped is the city tail (", Hồ Chí Minh"), not the ward. Buy width back with a shorter
   location string, not by shrinking the type again.
 - **A section heading is always larger than the card price.** `SECTION_TITLE` (section-title.ts —
-  shared by every Shelf, category-rails and the home feed heading) is `text-xl sm:text-2xl`,
+  shared by every Shelf, category-rails and the home feed heading) is `text-xl sm:text-2xl max-sm:text-t-h2`,
   against the card `<Price>`'s `text-t-price` (17/22 at every width since 2026-11-14; it was
-  `text-base sm:text-lg`): 20 > 17 on phones, 24 > 17 from `sm` (raised 2026-11-05). Raise the price
-  and you raise the heading in the same change.
+  `text-base sm:text-lg`): 22 > 17 on phones (20 until 2026-12-19), 24 > 17 from `sm` (raised 2026-11-05). Raise the price
+  and you raise the heading in the same change. A listing page's own sections (`PDP_SECTION_TITLE`, 17 below `md`) head
+  text, not cards, so they sit outside this rule.
   The listing page's own section `<h2>`s (Description, Details, Location, a rental's Costs and
-  Amenities, Buyer reviews) take the same `SECTION_TITLE` since 2026-11-09 — it lives in the plain
-  module `section-title.ts` so those server components can import it — so they no longer sit a step
-  below the "More like this" / "More from this seller" shelves on the same page.
+  Amenities, Buyer reviews) took the same `SECTION_TITLE` from 2026-11-09 to 2026-12-19.
+- ⛔ **TWO SECTION SIZES ON A PHONE (owner, 2026-12-19: "do all" — the near-miss audit, hub #r22 / q41).** A rendered
+  audit of 13 live pages found five phone section sizes (17, 18, 20, 22, 28) and pairs two pixels apart on one page (the
+  home lanes at 22 over "Recommended" at 20; a rental's 22px title over its 20px sections). Now, below `sm`:
+  · **a page section is `t-h2` (22/28)** — `SECTION_TITLE` carries `max-sm:text-t-h2` itself (shelves, the home feed
+    heading, category rails; the lead lane keeps its `t-display` through `SECTION_TITLE_FROM_SM`), and a content page's
+    `h-section` / `h-title` h2 takes the `h-phone-section` class (globals.css; Help, the Rent Index, category text, landing
+    pages, guides). A utility cannot do it there: both heading classes are unlayered.
+  · **a listing page's own sections are `t-h3` (17/24)** — `PDP_SECTION_TITLE` (section-title.ts; the goods sheet's
+    since 2026-11-14), every listing type; 24px semibold from `md`. The shelves under them keep `SECTION_TITLE`.
+  From `sm` (`md` for the listing sections) every size is what it was. App screens (dashboard, developers, the post flow)
+  keep their `h-section` 18: their titles are 20, and a 22px section would outrank them.
+- **No figure at 30 (2026-12-19, q41.5).** A listing's price and the Rent Index figures are `text-t-figure` (32/40) at every
+  width; `text-3xl` sat between the 28 and 32 steps. A small label beside a figure resets `tracking-normal` —
+  the "≈ $" in price.tsx, a shrunk unit in its caller's class (`SHEET_PRICE_UNIT`, `WIDE_UNIT`): letter-spacing inherits as
+  a length, so the figure's −0.03em reached a 16px "/ month" at −0.96px. A unit at the figure's own size keeps its tracking.
 
 **The card text block (owner-approved 2026-11-14, cook r05) — `src/lib/card-text.ts`, ONE set of strings for
 `<ListingCard>`, the SEO tile and `<ListingCardSkeleton>`.** 10px under the photo, 2px between lines, inset onto the 12px

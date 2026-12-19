@@ -34,7 +34,7 @@ import { SHARE_CARD, SHARE_CARD_ALT } from '@/lib/site-identity'
 import Link from 'next/link'
 import { Header } from '@/components/marketplace/header'
 import { ListingGallery } from '@/components/marketplace/listing-gallery'
-import { SECTION_TITLE } from '@/components/marketplace/section-title'
+import { PDP_SECTION_TITLE } from '@/components/marketplace/section-title'
 import { PdpShopLink } from '@/components/marketplace/pdp-shop-link'
 import { Badge } from '@/components/ui/badge'
 import { Footer } from '@/components/marketplace/footer'
@@ -136,7 +136,7 @@ import { isCut, titleApart } from '@/lib/listing-head'
 import { sameHeadTitles } from '@/lib/listing-head.server'
 import { SafetyStrip } from '@/components/marketplace/safety-strip'
 import { isBusinessVerified } from '@/lib/business-verification'
-import { COUNSEL_BLOCK, COUNSEL_INFO, COUNSEL_REPORT, COUNSEL_STRIP, COUNSEL_WELL_ALONE, COUNSEL_WELL_JOINED, GOODS_BAND, GOODS_DESC_SECTION, GOODS_DETAILS_ROWS, GOODS_DETAILS_TWIN, GOODS_FACT, GOODS_FACTS, GOODS_HEAD, GOODS_MAP_BOX, GOODS_NOTE, GOODS_PHOTO, GOODS_PLATES_GAP, GOODS_PRICE, GOODS_PRICE_ROW, GOODS_SECTION, GOODS_SECTION_TITLE, GOODS_SHELF_GAP, GOODS_TITLE, PIN_TIER, isGoodsSheet, pinsAction } from '@/lib/goods-sheet'
+import { COUNSEL_BLOCK, COUNSEL_INFO, COUNSEL_REPORT, COUNSEL_STRIP, COUNSEL_WELL_ALONE, COUNSEL_WELL_JOINED, GOODS_BAND, GOODS_DESC_SECTION, GOODS_DETAILS_ROWS, GOODS_DETAILS_TWIN, GOODS_FACT, GOODS_FACTS, GOODS_HEAD, GOODS_MAP_BOX, GOODS_NOTE, GOODS_PHOTO, GOODS_PLATES_GAP, GOODS_PRICE, GOODS_PRICE_ROW, GOODS_SECTION, GOODS_SHELF_GAP, GOODS_TITLE, PIN_TIER, isGoodsSheet, pinsAction } from '@/lib/goods-sheet'
 import { contactLine } from '@/lib/contact-line'
 import { PinnedRegion, StickyActionBarSpacer } from '@/components/ui/sticky-action-bar'
 import { isCommissionLink } from '@/lib/affiliate-commission'
@@ -1452,7 +1452,7 @@ export default async function ListingPage({ params }: Props) {
           the rental sheet when its one row is the type a GoPlus title was built from (`detailsPhoneHidden`, build 7). */}
       {showDetails && (
         <div className={cn('space-y-2', goodsSheet || isJob || detailsPhoneHidden ? 'max-md:hidden' : sectionLine(rentalSheet), rentalSheet && SHEET_HEAD_GAP)}>
-          <h2 className={SECTION_TITLE}><Tr text="Details" /></h2>
+          <h2 className={PDP_SECTION_TITLE}><Tr text="Details" /></h2>
           {/* ⛔ Not below md on a linked job either: its tags (`jobTags`) stand under the head there (owner-approved 2026-11-14, cook r06 jobs). */}
           {/* Spec table: hairline row dividers, muted label / strong value, even row height.
               `data-fab-avoid` on every value: the floating support mark yields (fades) when it
@@ -1536,7 +1536,7 @@ export default async function ListingPage({ params }: Props) {
           with "Open map" as its footer row — until 2026-11-24, when the owner asked for one map look everywhere (below). */}
       {/* The goods sheet: no line, 32px over it, the 17px heading, the map on the media edge (GOODS_MAP_BOX). */}
       <div id="location-on-map" className={cn(rentalSheet ? 'order-8 md:order-11' : 'order-11', 'space-y-2 scroll-mt-20', goodsSheet ? GOODS_SECTION : sectionLine(rentalSheet), rentalSheet && SHEET_HEAD_GAP, goodsSheet && 'max-md:space-y-3')}>
-        <h2 className={goodsSheet ? GOODS_SECTION_TITLE : SECTION_TITLE}><Tr text="Location" /></h2>
+        <h2 className={PDP_SECTION_TITLE}><Tr text="Location" /></h2>
         {placeOnMap && <p data-sheet-place="" className={SHEET_PLACE}>{placeName}</p>}
         {approxArea && (
           <p data-map-approximate className={cn('text-xs text-muted-foreground', rentalSheet && 'max-md:text-sm', goodsSheet && GOODS_NOTE)}>
@@ -1860,7 +1860,7 @@ export default async function ListingPage({ params }: Props) {
                         its salaryM IS the salary (unlike a linked job's, which is a range's floor), so it is
                         shown as one rather than called negotiable. */}
                     {listing.listingType === 'job' && listing.price === 0 && !isJob && (rawListing.salaryM ?? 0) > 0
-                      ? <Price price={salaryPriceFor(rawListing.salaryM)} currency={listing.currency} priceUnit="VND/month" className="text-3xl tracking-tight" approxClassName="text-base" listingType={listing.listingType} />
+                      ? <Price price={salaryPriceFor(rawListing.salaryM)} currency={listing.currency} priceUnit="VND/month" className="text-t-figure" approxClassName="text-base" listingType={listing.listingType} />
                       : listing.listingType === 'job' && listing.price === 0
                       ? (typeof listing.attributes?.salaryText === 'string' && listing.attributes.salaryText.trim()
                           ? <span className={isJob ? JOB_SALARY_TEXT : 'text-2xl font-bold tracking-tight text-price [overflow-wrap:anywhere]'}>{listing.attributes.salaryText}</span>
@@ -1870,11 +1870,11 @@ export default async function ListingPage({ params }: Props) {
                             // Salary as "Negotiable / Thỏa thuận" (owner, 2026-10-01), so that is
                             // what the employer chose — said in the job boards' own word.
                             : <span className="text-base font-semibold text-body"><Bilingual en="Salary: negotiable" vi="Lương: thỏa thuận" /></span>)
-                      // The rental sheet's price: 22/28, its unit and "≈ $" at body size below md; today's 30px from md.
-                      // The goods sheet's: the page's one display element, 32/40 (`text-t-figure`), the same unit and "≈ $" (owner-approved
-                      // 2026-11-14, cook r06 "item"); today's 30px from md.
-                      // A linked job's stated pay: the section role (22/28) below md, today's 30px from md (JOB_PRICE).
-                      : <Price price={listing.price} currency={listing.currency} priceUnit={listing.priceUnit} className={rentalSheet ? SHEET_PRICE : goodsSheet ? GOODS_PRICE : isJob ? JOB_PRICE : 'text-3xl tracking-tight'} approxClassName={rentalSheet || goodsSheet ? SHEET_PRICE_APPROX : isJob ? JOB_PRICE_APPROX : 'text-base'} unitClassName={rentalSheet || goodsSheet ? SHEET_PRICE_UNIT : undefined} listingType={listing.listingType} />}
+                      // The rental and goods sheets' price: the page's one display element, 32/40 (`text-t-figure`), its unit and "≈ $"
+                      // at body size below md (owner-approved 2026-11-14/15, cook r05/r06); 32 from md too since 2026-12-19 (owner,
+                      // near-miss q41.5: it was 30, just off the scale).
+                      // A linked job's stated pay: the section role (22/28) below md, the figure role from md (JOB_PRICE).
+                      : <Price price={listing.price} currency={listing.currency} priceUnit={listing.priceUnit} className={rentalSheet ? SHEET_PRICE : goodsSheet ? GOODS_PRICE : isJob ? JOB_PRICE : 'text-t-figure'} approxClassName={rentalSheet || goodsSheet ? SHEET_PRICE_APPROX : isJob ? JOB_PRICE_APPROX : 'text-base'} unitClassName={rentalSheet || goodsSheet ? SHEET_PRICE_UNIT : undefined} listingType={listing.listingType} />}
                     {/* Server-computed drop anchor (30-day-min reference) — never a seller "was". */}
                     {/* ⚠️ BOTH CLAIMS ARE WRAPPED IN <LiveUntil> BECAUSE THIS PAGE IS ISR-CACHED
                         FOR 30 DAYS. `prevPrice` and `urgent` are resolved by serialize.ts against
@@ -2264,11 +2264,12 @@ export default async function ListingPage({ params }: Props) {
             {/* On the rental sheet, hidden whole below md when the only thing in it is the Details a phone does not draw. */}
             {(showDescription || showDetails || amenities.length > 0) && (
             <div className={cn('order-8 flex flex-col gap-8', goodsSheet && GOODS_SECTION, (order8PhoneEmpty || (detailsPhoneHidden && !showDescription && amenities.length === 0 && !(repeatCta && affiliateUrl))) && 'max-md:hidden', isJob && (repeatCta ? 'max-md:order-10' : 'max-md:hidden'))}>
-              {/* Section headers on this page share ONE treatment, SECTION_TITLE (section-title.ts) — the shelves' and
-                  the reviews header's below — with more space above (section gap) than below. */}
+              {/* Section headers on this page share ONE treatment, PDP_SECTION_TITLE (section-title.ts; owner, 2026-12-19, q41.1):
+                  17px below md, under the page's title, and the shelves' 24px from md — with more space above (section gap) than
+                  below. The shelves under <main> ('More like this') keep SECTION_TITLE, the page's section role. */}
               {/* …AND, BELOW md, ONE FRAME: A HAIRLINE OVER EVERY SECTION (UI climb batch 79; owner, 2026-11-12: "continue the ui ux
                   improvement towards 10/10"; blind A/B on live eno.vn, GPT 7.56 → 7.71, Opus 7.61 → 7.74, trust ±0). Each section
-                  that opens on the SECTION_TITLE h2 — Costs, Description, Amenities, Details, Seller information, Location — wears
+                  that opens on the PDP_SECTION_TITLE h2 — Costs, Description, Amenities, Details, Seller information, Location — wears
                   `max-md:border-t max-md:border-border max-md:pt-6`: the canon's §3b section rule (owner, 2026-07-24: "minimal boxes
                   as much as open borders with lines between elements … almost no boxes"; "Sections → a single border-t
                   border-border + vertical rhythm"), the idiom Reviews already wears (order-10). On the phone's one column they
@@ -2285,7 +2286,7 @@ export default async function ListingPage({ params }: Props) {
               {rentalSheet && detailsSection}
               {showDescription && (
               <div className={cn('space-y-2', goodsSheet ? GOODS_DESC_SECTION : sectionLine(rentalSheet), rentalSheet && `${SHEET_HEAD_GAP} md:-order-1`)}>
-                <h2 className={goodsSheet ? GOODS_SECTION_TITLE : SECTION_TITLE}><Tr text="Description" /></h2>
+                <h2 className={PDP_SECTION_TITLE}><Tr text="Description" /></h2>
                 {/* max-w-prose caps the reading measure at ~65ch — the col-7 body otherwise runs wide. The sheet reads it 16/24. */}
                 <ListingDescription text={listing.description} vi={listing.descriptionVi} i18n={i18n[listing.description]} fresh={fresh} dropLead={blvckIntros} goods={goodsSheet} className={`max-w-prose space-y-3 text-base leading-relaxed text-body ${rentalSheet ? 'max-md:leading-6 ' : ''}${repeatedFacts}`} />
               </div>

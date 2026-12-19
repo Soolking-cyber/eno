@@ -1592,7 +1592,10 @@ export function ListingsMap({ listings, activeDistrict, onOpenListing, selectedI
           )}
         </div>
       )}
-      <div ref={mapRef} className="w-full h-full" />
+      {/* `bg-transparent!` (owner, 2026-12-19: near-miss q41.4): Leaflet's own stylesheet paints the container #ddd until the tiles
+          arrive, a grey off both the placeholder's field grey and the canon's; transparent shows the wrapper's bg-tint instead.
+          Important because leaflet.css is unlayered and would beat a layered utility. */}
+      <div ref={mapRef} className="h-full w-full bg-transparent!" />
 
       {/* Gated on `ready` for the same reason as the trip map: no tiles, nothing to credit, and the
           loading/retry panel should not have a credit sitting over it.

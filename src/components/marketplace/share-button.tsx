@@ -217,7 +217,7 @@ export function ShareButton({ url, title, price, currency, priceUnit, className,
               type="button"
               aria-label={label ?? tr('Share', 'Chia sẻ')}
               className={cn(
-                'flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors cursor-pointer active:scale-[0.96] tap-44 relative',
+                'flex min-h-9 items-center gap-1.5 rounded-xl px-3.5 text-sm font-semibold transition-colors cursor-pointer active:scale-[0.96] tap-44 relative',
                 // The pair (`shape`): its own fill in every state, never the pill's accent-when-open (no blue beside the blue CTA).
                 shape === 'pair'
                   ? cn(storeMember(!alone), STORE_QUIET, 'icon-own-ink font-bold', open && 'bg-secondary')

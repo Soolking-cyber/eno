@@ -613,7 +613,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild variant="outline" size="none" className="border-line-strong font-bold hover:bg-muted hover:text-foreground">
-            <Link href={localizedHref(`/c/${cat.slug}`, seg)} className="px-5 py-2.5 text-sm">
+            <Link href={localizedHref(`/c/${cat.slug}`, seg)} className="min-h-10 px-5 text-sm">
               ← <Tr text="All" /> <Bilingual en={cat.name} vi={cat.nameVi || cat.name} />
             </Link>
           </Button>
@@ -621,7 +621,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
           <Button asChild variant="outline" size="none" className="gap-1.5 border-line-strong font-bold hover:bg-muted hover:text-foreground">
             {/* ⛔ THE DISTRICT USED TO BE DROPPED HERE. This linked to `/?category=<slug>` and the
                 reader landed in the whole category, one click after choosing a district. */}
-            <Link href={scopedExplorer} rel="nofollow" prefetch={false} className="px-5 py-2.5">
+            <Link href={scopedExplorer} rel="nofollow" prefetch={false} className="min-h-10 px-5">
               {/* The strip's Filters, in words and glyph: the same door, scoped the same way (2026-11-06 audit; /c's twin). */}
               <SlidersHorizontal className="h-4 w-4" aria-hidden /> <Bilingual en="Filters" vi="Bộ lọc" />
             </Link>

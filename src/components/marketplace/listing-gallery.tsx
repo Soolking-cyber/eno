@@ -820,7 +820,7 @@ export function ListingGallery({ images, title, video, showAllLabel = 'Show all 
                    video slide's mute toggle (a reviewer caught the first move colliding with it).
                    ⛔ THE WHITE PHOTO PLATE, INK LABEL, SINCE 2026-11-14 (owner-approved, cook r05: "over a photo: only white
                    plates"); it was black/55 with white text. Same place, the meta role (13px, nothing under 13). */
-                className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full bg-plate-fill px-3 py-1.5 text-t-meta font-semibold text-on-plate shadow-plate cursor-pointer active:scale-100"
+                className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 min-h-8 rounded-full bg-plate-fill px-3 text-t-meta font-semibold text-on-plate shadow-plate cursor-pointer active:scale-100"
               >
                 <Images className="h-4 w-4" /> <Tr text={showAllLabel} /> · {images.length}
               </Button>

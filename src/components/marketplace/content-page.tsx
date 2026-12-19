@@ -142,7 +142,7 @@ export function ContentSection({ id, title, titleVi, wide = false, children }: {
     <section id={id} className="scroll-mt-24">
       {/* h-title (20→24px), not h-section (18px): a prose heading over 16px body copy needs a real
           step above it, and h-section is the dense-UI step (C-TYPO). */}
-      {title && <h2 className="h-title text-foreground">{titleVi ? <Bilingual en={title} vi={titleVi} /> : <Tr text={title} />}</h2>}
+      {title && <h2 className="h-title h-phone-section text-foreground">{titleVi ? <Bilingual en={title} vi={titleVi} /> : <Tr text={title} />}</h2>}
       {/**
         * ⛔ THE CAP IS ON THE CHILDREN, NOT ON THIS WRAPPER, BECAUSE `ch` RESOLVES AGAINST THE
         * ELEMENT THAT DECLARES IT. On the wrapper it inherited 16px (1ch = 10px), so

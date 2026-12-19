@@ -120,7 +120,9 @@ describe('TeacherShelf', () => {
     }
     cleanup(); h.cards = []
     const rail = shelf()
-    expect(rail.container.querySelector('h2')!.className).not.toContain('max-sm:text-t-h2')
+    // The rail's heading carries the phone section role too since 2026-12-19 (SECTION_TITLE; owner, near-miss q41.1) — the
+    // lane look is the scroller and the cards, checked here.
+    expect(rail.container.querySelector('h2')!.className).toContain('max-sm:text-t-h2')
     expect(rail.container.querySelector('[data-shelf-items] > div')!.className).not.toContain('max-sm:w-55')
     for (const props of h.cards) expect(props.lane).toBe(false)
   })

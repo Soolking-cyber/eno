@@ -202,7 +202,7 @@ export function SeoListingGrid({
 }) {
   return (
     <section className={cn('mt-12', className)}>
-      <h2 lang={lang} className={cn(heading, 'text-foreground mb-4')}>{title}</h2>
+      <h2 lang={lang} className={cn(heading, 'h-phone-section text-foreground mb-4')}>{title}</h2>
       {/* The disclosure is in the SHELF's language, like its title: on a guide that is the article's (`lang`), so a Vietnamese
           article never carries an English disclosure under its Vietnamese heading; without `lang` (the iPhone 18 hub), the reader's. */}
       {accessTradePhones && (

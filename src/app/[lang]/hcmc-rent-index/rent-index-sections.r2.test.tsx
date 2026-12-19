@@ -299,7 +299,7 @@ describe('rules v5: the Studio band on the page', () => {
       const value = ps[1]
       // A median has digits in either language; the words under the floor have none.
       if (!/\d/.test(value.textContent ?? '')) expect(value.className).toContain('text-sm')
-      else { medians++; expect(value.className).toContain('md:text-xl lg:text-2xl xl:text-3xl') }
+      else { medians++; expect(value.className).toContain('md:text-xl md:max-xl:tracking-normal lg:text-2xl xl:text-t-figure') }
       // Every count at its figure's foot, so the band's counts are level (2026-11-07 audit).
       expect(ps[ps.length - 1].className).toContain('md:mt-auto')
     }
@@ -309,7 +309,7 @@ describe('rules v5: the Studio band on the page', () => {
     expect(typeRow.className).toContain('md:grid-cols-3')
     for (const f of typeRow.children) {
       const value = f.querySelectorAll('p')[1]
-      expect(value.className).toContain(/\d/.test(value.textContent ?? '') ? 'md:text-2xl lg:text-3xl' : 'text-sm')
+      expect(value.className).toContain(/\d/.test(value.textContent ?? '') ? 'md:text-2xl md:max-lg:tracking-normal lg:text-t-figure' : 'text-sm')
     }
   })
 

@@ -106,9 +106,10 @@ describe('CategoryLane — the phone lane look and its gate', () => {
     expect(html).toMatch(/class="[^"]*max-sm:hidden[^"]*"/) // the heading's category icon
     expect(html).toContain('max-sm:w-55')
     expect(html).toContain('max-sm:-mx-3 max-sm:gap-3 max-sm:px-3 max-sm:scroll-px-3')
-    // The rail look (desktop's shelves) carries none of them.
+    // The rail look (desktop's shelves) carries none of them — except the 22/28 heading, which every section heading has on a
+    // phone since 2026-12-19 (SECTION_TITLE; owner, near-miss q41.1).
     const railHtml = renderToString(<CategoryLane cat={lane.cat} listings={lane.items} onCategory={() => {}} initialShow />)
-    for (const c of ['max-sm:text-t-h2', 'max-sm:w-55', 'max-sm:-mx-3', '<section data-lane', 'data-lane="1"']) expect(railHtml).not.toContain(c)
+    for (const c of ['max-sm:w-55', 'max-sm:-mx-3', '<section data-lane', 'data-lane="1"']) expect(railHtml).not.toContain(c)
   })
 
   // ⛔ Build 7 (owner-approved 2026-11-15, cook r07 home): a phone lane has no swipe beam, holds each card at its own height, puts

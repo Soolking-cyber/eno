@@ -225,7 +225,7 @@ export function RentalsDistricts({ allHcmc, top }: Pick<RentalsFacts, 'allHcmc' 
   ))
   return (
     <section className="mt-12 border-t border-border pt-8">
-      <h2 className="h-section text-foreground">
+      <h2 className="h-section h-phone-section text-foreground">
         {allHcmc ? tr('Renting in Ho Chi Minh City', 'Thuê nhà ở TP. Hồ Chí Minh') : tr('Renting in Vietnam', 'Thuê nhà tại Việt Nam')}
       </h2>
       <p className="mt-3 max-w-prose text-base leading-relaxed text-body">
@@ -530,7 +530,7 @@ export function CategoryGuides({ guides, compactOnPhone = false, phoneGuidesHref
   const c = compactOnPhone
   return (
     <section className={cn('mt-12 border-t border-border pt-8', c && 'max-sm:mt-8 max-sm:border-t-0 max-sm:pt-0')}>
-      <h2 className={cn('h-section text-foreground', c && 'max-sm:[--text-section:var(--text-t-h2)]')}>{tr('Guides', 'Cẩm nang')}</h2>
+      <h2 className={'h-section h-phone-section text-foreground'}>{tr('Guides', 'Cẩm nang')}</h2>
       {/* 2026-11-07 audit: two to a row from lg, across the content width. One column of up to four guides filled the left
           half of a desktop and left the right half empty under a four-across grid. Below lg the ruled list stays. Side by side
           the rules go, because `divide-y` rules every item but the last, which would leave one cell of a row ruled and its

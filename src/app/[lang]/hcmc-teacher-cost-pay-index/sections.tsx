@@ -109,23 +109,23 @@ function ShareFigure({ label, n, f }: { label: string; n: number; f: CellFigures
       <div className="min-w-0 py-4 md:flex md:flex-col md:px-4 md:first:pl-0 max-md:flex max-md:flex-wrap max-md:items-baseline max-md:gap-x-3 max-md:py-3">
         <p className="text-sm font-semibold text-muted-foreground">{label}</p>
         <p className="mt-2 text-base font-semibold text-muted-foreground max-md:mt-0">—</p>
-        <p className="mt-2 text-xs text-muted-foreground max-md:mt-0 md:mt-auto md:pt-2">{listings(n)}</p>
+        <p className="mt-2 text-t-meta text-muted-foreground max-md:mt-0 md:mt-auto md:pt-2">{listings(n)}</p>
       </div>
     )
   }
   return (
     <div className="min-w-0 py-4 md:flex md:flex-col md:px-4 md:first:pl-0">
       <p className="text-sm font-semibold text-muted-foreground">{label}</p>
-      <p className="mt-1 text-3xl font-bold tabular-nums text-foreground md:text-xl lg:text-2xl xl:text-3xl">
-        {shareText(f.shareWhole)} <span className="whitespace-nowrap text-sm font-semibold text-muted-foreground">of take-home pay</span>
+      <p className="mt-1 text-t-figure tabular-nums text-foreground md:text-xl md:max-xl:tracking-normal lg:text-2xl xl:text-t-figure">
+        {shareText(f.shareWhole)} <span className="whitespace-nowrap text-sm font-semibold tracking-normal text-muted-foreground">of take-home pay</span>
       </p>
-      <p className="mt-1 text-xs text-body">
+      <p className="mt-1 text-t-meta text-body">
         Median rent <span className="whitespace-nowrap">{shown(f.cell.medianVnd)}</span> a month
       </p>
       {/* No nowrap on the range: at md's four columns "28,000,000–32,100,000 đ" is about the column's width, so it may
           break after its dash (a line-break opportunity in Unicode) rather than run into the next figure. */}
-      <p className="text-xs text-body">Left after rent: {leftText(f.leftAfterRentVnd)}</p>
-      <p className="mt-2 text-xs text-body md:mt-auto md:pt-2">{listings(n)}</p>
+      <p className="text-t-meta text-body">Left after rent: {leftText(f.leftAfterRentVnd)}</p>
+      <p className="mt-2 text-t-meta text-body md:mt-auto md:pt-2">{listings(n)}</p>
     </div>
   )
 }
@@ -152,20 +152,20 @@ function CityFigures({ e }: { e: Edition }) {
 
 /** One district × band cell: the share, the median and the count — or a dash and the count (the Rent Index's `Cell`). */
 function ShareCell({ cell, f, heading }: { cell: RentCell | undefined; f: CellFigures | null; heading: string }) {
-  const label = <span className="block text-2xs font-semibold text-muted-foreground md:hidden">{heading}</span>
+  const label = <span className="block text-t-meta font-semibold text-muted-foreground md:hidden">{heading}</span>
   // From xl 16px, 14px, 14px — the share, the median, the count — as on the Rent Index's table (rent-index-sections.tsx Cell): the
   // median and the count are the evidence behind the share, and they read small and pale (2026-11-06 audit). Classes only.
   // Under a share the count is in body ink, as on the Rent Index; under a dash it stays muted with the dash (2026-11-06 audit, a
   // later round). Classes only: the edition is frozen.
   // Below md a column with its count at the foot, as on the Rent Index: a dash's count level with a share's (2026-11-07 audit).
-  const listed = <span className={`block text-2xs tabular-nums max-md:mt-auto xl:text-sm ${f ? 'text-body' : 'text-muted-foreground'}`}>{listings(cell?.n ?? 0)}</span>
+  const listed = <span className={`block text-t-meta tabular-nums max-md:mt-auto xl:text-sm ${f ? 'text-body' : 'text-muted-foreground'}`}>{listings(cell?.n ?? 0)}</span>
   if (!f) {
     return (
       <td className="min-w-0 align-top max-md:flex max-md:flex-col md:py-2 md:pl-4 md:text-right">
         {label}
         <span className="block font-semibold text-muted-foreground xl:text-base">—</span>
         {/* From md, an empty line where a figure's median sits, so this count is level with the counts beside it (it sat a line high). */}
-        <span aria-hidden className="hidden text-2xs md:block xl:text-sm">&nbsp;</span>
+        <span aria-hidden className="hidden text-t-meta md:block xl:text-sm">&nbsp;</span>
         {listed}
       </td>
     )
@@ -174,7 +174,7 @@ function ShareCell({ cell, f, heading }: { cell: RentCell | undefined; f: CellFi
     <td className="min-w-0 align-top max-md:flex max-md:flex-col md:py-2 md:pl-4 md:text-right">
       {label}
       <span className="block whitespace-nowrap font-bold tabular-nums text-foreground xl:text-base">{shareText(f.shareWhole)}</span>
-      <span className="block whitespace-nowrap text-2xs tabular-nums text-body xl:text-sm">{shown(f.cell.medianVnd)}</span>
+      <span className="block whitespace-nowrap text-t-meta tabular-nums text-body xl:text-sm">{shown(f.cell.medianVnd)}</span>
       {listed}
     </td>
   )
@@ -183,8 +183,8 @@ function ShareCell({ cell, f, heading }: { cell: RentCell | undefined; f: CellFi
 /** Thủ Đức is the union of its own rows and Districts 2 and 9, so each of those rows says so (as on the Rent Index). */
 function DistrictNote({ slug, partOf }: { slug: string; partOf: string | null }) {
   // 12px in body ink, as on the Rent Index (2026-11-07 audit: the source note read small and pale). Classes only.
-  if (slug === 'thu-duc') return <span className="block text-xs font-normal text-body">All of Thu Duc City, including listings still labelled District 2 or 9</span>
-  if (partOf) return <span className="block text-xs font-normal text-body">Listings labelled with the former district name; also counted in Thu Duc City</span>
+  if (slug === 'thu-duc') return <span className="block text-t-meta font-normal text-body">All of Thu Duc City, including listings still labelled District 2 or 9</span>
+  if (partOf) return <span className="block text-t-meta font-normal text-body">Listings labelled with the former district name; also counted in Thu Duc City</span>
   return null
 }
 
@@ -211,7 +211,7 @@ function DistrictTable({ e }: { e: Edition }) {
       <div className="max-w-4xl md:overflow-x-auto">
         <table className="w-full text-sm max-md:block md:min-w-[36rem]">
           <thead className="max-md:sr-only">
-            <tr className="text-left text-xs text-muted-foreground">
+            <tr className="text-left text-t-meta text-muted-foreground">
               <th scope="col" className="pb-2 pr-4 font-semibold">District</th>
               {DISTRICT_BANDS.map((b) => (
                 <th key={b} scope="col" className="pb-2 pl-4 text-right font-semibold">{BAND_LABEL[b]}</th>
@@ -305,9 +305,9 @@ function Method({ e }: { e: Edition }) {
           Pay model version {e.model.version}.
         </p>
         <div className="md:overflow-x-auto">
-          <table className="w-full text-xs sm:text-sm">
+          <table className="w-full text-t-meta sm:text-sm">
             <thead>
-              <tr className="text-left text-xs text-muted-foreground">
+              <tr className="text-left text-t-meta text-muted-foreground">
                 <th scope="col" className="pb-2 pr-3 font-semibold sm:pr-4"><span className="sr-only">Step</span></th>
                 {pay.map((t) => (
                   <th key={t.grossVnd} scope="col" className="pb-2 pl-3 text-right font-semibold sm:pl-4">{money(t.grossVnd)} gross</th>

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Bilingual } from '@/components/marketplace/bilingual'
-import { SECTION_TITLE } from '@/components/marketplace/section-title'
+import { PDP_SECTION_TITLE } from '@/components/marketplace/section-title'
 import { CalendarDay } from '@/components/marketplace/calendar-day'
 import { CountValue, VndValue } from '@/components/marketplace/rating-value'
 import {
@@ -59,7 +59,7 @@ function Row({ name, children, className }: { name: LabelPair; children: ReactNo
 export function RentalCosts({ rows, phoneHidden, sheet = false }: { rows: readonly CostRow[]; phoneHidden?: readonly string[]; /** The rental sheet's rows below md (src/lib/rental-sheet.ts SHEET_ROWS): no rules, 16/24, label body ink, value at 400. */ sheet?: boolean }) {
   return (
     <div className={cn('space-y-2', sheet && SHEET_HEAD_GAP)}>
-      <h2 className={SECTION_TITLE}><Bilingual en={RENTAL_FACT_LABELS.costs.label} vi={RENTAL_FACT_LABELS.costs.labelVi} /></h2>
+      <h2 className={PDP_SECTION_TITLE}><Bilingual en={RENTAL_FACT_LABELS.costs.label} vi={RENTAL_FACT_LABELS.costs.labelVi} /></h2>
       <dl className={cn('divide-y divide-border text-sm', sheet && SHEET_ROWS)}>
         {rows.map((r) => (
           <Row key={r.key} name={r.name} className={phoneHidden?.includes(r.key) ? 'max-md:hidden' : undefined}>
@@ -138,7 +138,7 @@ const AMENITY_ICON: Readonly<Record<string, IconComponent>> = {
 export function RentalAmenities({ items, sheet = false }: { items: readonly (LabelPair & { value: string })[]; sheet?: boolean }) {
   return (
     <div className={cn('space-y-3', sheet && SHEET_HEAD_GAP)}>
-      <h2 className={SECTION_TITLE}><Bilingual en={RENTAL_FACT_LABELS.amenities.label} vi={RENTAL_FACT_LABELS.amenities.labelVi} /></h2>
+      <h2 className={PDP_SECTION_TITLE}><Bilingual en={RENTAL_FACT_LABELS.amenities.label} vi={RENTAL_FACT_LABELS.amenities.labelVi} /></h2>
       <ul className={cn('grid grid-cols-2 gap-x-4 gap-y-3 text-sm text-foreground sm:grid-cols-3', sheet && 'max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:text-base max-md:text-body')}>
         {items.map((a) => {
           const Icon = AMENITY_ICON[a.value] ?? CheckCircle2

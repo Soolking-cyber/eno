@@ -47,7 +47,7 @@ const SECTIONS: { name: string; src: string; classes: (sheet: boolean, goods?: b
   },
   {
     name: 'Description',
-    src: "<div className={cn('space-y-2', goodsSheet ? GOODS_DESC_SECTION : sectionLine(rentalSheet), rentalSheet && `${SHEET_HEAD_GAP} md:-order-1`)}>\n                <h2 className={goodsSheet ? GOODS_SECTION_TITLE : SECTION_TITLE}><Tr text=\"Description\" /></h2>",
+    src: "<div className={cn('space-y-2', goodsSheet ? GOODS_DESC_SECTION : sectionLine(rentalSheet), rentalSheet && `${SHEET_HEAD_GAP} md:-order-1`)}>\n                <h2 className={PDP_SECTION_TITLE}><Tr text=\"Description\" /></h2>",
     classes: (sheet, goods = false) => cn('space-y-2', goods ? GOODS_DESC_SECTION : sectionLine(sheet), sheet && `${SHEET_HEAD_GAP} md:-order-1`),
     before: ['space-y-2'],
     sheetBefore: ['space-y-2', 'md:-order-1'],
@@ -63,7 +63,7 @@ const SECTIONS: { name: string; src: string; classes: (sheet: boolean, goods?: b
     name: 'Details',
     // A linked job's table is `max-md:hidden` too (its phone tags, owner-approved 2026-11-14, cook r06 jobs): the `goods` branch here;
     // and the rental sheet's when its one row is the type a GoPlus title was built from (`detailsPhoneHidden`, build 7).
-    src: "<div className={cn('space-y-2', goodsSheet || isJob || detailsPhoneHidden ? 'max-md:hidden' : sectionLine(rentalSheet), rentalSheet && SHEET_HEAD_GAP)}>\n          <h2 className={SECTION_TITLE}><Tr text=\"Details\" /></h2>",
+    src: "<div className={cn('space-y-2', goodsSheet || isJob || detailsPhoneHidden ? 'max-md:hidden' : sectionLine(rentalSheet), rentalSheet && SHEET_HEAD_GAP)}>\n          <h2 className={PDP_SECTION_TITLE}><Tr text=\"Details\" /></h2>",
     classes: (sheet, goods = false) => cn('space-y-2', goods ? 'max-md:hidden' : sectionLine(sheet), sheet && SHEET_HEAD_GAP),
     before: ['space-y-2'],
   },
@@ -76,7 +76,7 @@ const SECTIONS: { name: string; src: string; classes: (sheet: boolean, goods?: b
   },
   {
     name: 'Location',
-    src: "<div id=\"location-on-map\" className={cn(rentalSheet ? 'order-8 md:order-11' : 'order-11', 'space-y-2 scroll-mt-20', goodsSheet ? GOODS_SECTION : sectionLine(rentalSheet), rentalSheet && SHEET_HEAD_GAP, goodsSheet && 'max-md:space-y-3')}>\n        <h2 className={goodsSheet ? GOODS_SECTION_TITLE : SECTION_TITLE}><Tr text=\"Location\" /></h2>",
+    src: "<div id=\"location-on-map\" className={cn(rentalSheet ? 'order-8 md:order-11' : 'order-11', 'space-y-2 scroll-mt-20', goodsSheet ? GOODS_SECTION : sectionLine(rentalSheet), rentalSheet && SHEET_HEAD_GAP, goodsSheet && 'max-md:space-y-3')}>\n        <h2 className={PDP_SECTION_TITLE}><Tr text=\"Location\" /></h2>",
     classes: (sheet, goods = false) => cn(sheet ? 'order-8 md:order-11' : 'order-11', 'space-y-2 scroll-mt-20', goods ? GOODS_SECTION : sectionLine(sheet), sheet && SHEET_HEAD_GAP, goods && 'max-md:space-y-3'),
     before: ['order-11', 'space-y-2', 'scroll-mt-20'],
     // Slot 8 on the sheet below md (its DOM leads the left column there, build 7); from md slot 11, where it always painted.
@@ -130,9 +130,9 @@ describe('batch 79: one hairline over each listing-page section, below md only',
     expect(PAGE).toMatch(/\{showDetails && \(\s*<div className=\{cn\('space-y-2', goodsSheet \|\| isJob \|\| detailsPhoneHidden \? 'max-md:hidden' : sectionLine\(rentalSheet\)/)
   })
 
-  it('every SECTION_TITLE h2 the page draws itself sits directly in a wrapper that carries the line (none missed)', () => {
-    const heads = [...PAGE.matchAll(/<div (?:id="[^"]*" )?className=\{cn\(([^\n]*)\)\}>\s*<h2 className=\{(?:goodsSheet \? GOODS_SECTION_TITLE : )?SECTION_TITLE\}>/g)]
-    expect(heads.length).toBe(PAGE.split('<h2 className={SECTION_TITLE}>').length - 1 + PAGE.split('<h2 className={goodsSheet ? GOODS_SECTION_TITLE : SECTION_TITLE}>').length - 1)
+  it('every PDP_SECTION_TITLE h2 the page draws itself sits directly in a wrapper that carries the line (none missed)', () => {
+    const heads = [...PAGE.matchAll(/<div (?:id="[^"]*" )?className=\{cn\(([^\n]*)\)\}>\s*<h2 className=\{PDP_SECTION_TITLE\}>/g)]
+    expect(heads.length).toBe(PAGE.split('<h2 className={PDP_SECTION_TITLE}>').length - 1)
     expect(heads.length).toBe(3)
     for (const [, expr] of heads) expect(expr).toContain('sectionLine(rentalSheet)')
   })

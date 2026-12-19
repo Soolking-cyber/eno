@@ -208,7 +208,7 @@ function PolicyMatches({ pages }: { pages: typeof POLICY_PAGES }) {
   const { tr } = useLanguage()
   return (
     <section className="mt-8 max-w-3xl" aria-labelledby="help-policies-title">
-      <h2 id="help-policies-title" className="h-section text-foreground">
+      <h2 id="help-policies-title" className="h-section h-phone-section text-foreground">
         {tr('Policies and pages', 'Chính sách và trang liên quan')}
       </h2>
       {/* A top rule only: the Answers section below opens with its own, and closing this list too
@@ -602,7 +602,7 @@ export function HelpCenter({ data, i18n, titleLevel = 'display' }: { data: HelpC
         // column as the answer rows' do and no empty half sits beside six rows. Each row then draws its own top rule
         // (lg:divide-y-0), so the rules break at the gutter the way the Answers' do; below lg it stays one column.
         <section className="mt-8 max-w-3xl lg:max-w-none" aria-labelledby="help-top-title">
-          <h2 id="help-top-title" className="h-section text-foreground">
+          <h2 id="help-top-title" className="h-section h-phone-section text-foreground">
             {tr('Top questions', 'Câu hỏi được xem nhiều')}
           </h2>
           {/* Top rule only — the Answers section's own hairline closes the list (see PolicyMatches). */}
@@ -621,7 +621,7 @@ export function HelpCenter({ data, i18n, titleLevel = 'display' }: { data: HelpC
       {/* Answers — the hairline below the search/topic block is the family's article
           hero rule (title + lede + hairline), applied to the one page with a toolbar. */}
       <section className="mt-8 border-t border-border pt-8" aria-labelledby="help-answers-title">
-        <h2 id="help-answers-title" className="h-section text-foreground">
+        <h2 id="help-answers-title" className="h-section h-phone-section text-foreground">
           <Tr text="Answers" />
         </h2>
         {answers.length === 0 ? (
@@ -690,7 +690,7 @@ export function HelpCenter({ data, i18n, titleLevel = 'display' }: { data: HelpC
       {/* Community questions */}
       <section className="mt-12 border-t border-border pt-8" aria-labelledby="help-community-title">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="help-community-title" className="h-section text-foreground">
+          <h2 id="help-community-title" className="h-section h-phone-section text-foreground">
             <Tr text="From the community" />
           </h2>
           {/* ⛔ NO "Ask the community" LINK (owner, 2026-11-29): it went to eno.forum, which now hosts an internal tool. */}
@@ -711,7 +711,7 @@ export function HelpCenter({ data, i18n, titleLevel = 'display' }: { data: HelpC
       {/* Business reviews */}
       {data.reviews.length > 0 && (
         <section className="mt-12 border-t border-border pt-8" aria-labelledby="help-reviews-title">
-          <h2 id="help-reviews-title" className="h-section text-foreground">
+          <h2 id="help-reviews-title" className="h-section h-phone-section text-foreground">
             <Tr text="Recent business reviews" />
           </h2>
           <p className="mt-1.5 text-sm text-body">
@@ -727,7 +727,7 @@ export function HelpCenter({ data, i18n, titleLevel = 'display' }: { data: HelpC
 
       {/* More from eno.vn */}
       <section className="mt-12 border-t border-border pt-8">
-        <h2 className="h-section text-foreground"><Tr text="More from eno.vn" /></h2>
+        <h2 className="h-section h-phone-section text-foreground"><Tr text="More from eno.vn" /></h2>
         {/* ⚠️ The rows below are `gap-1`, NOT `justify-between` — the chevron has to belong
             to the WORD. These rows are 596px wide in the 2-column grid while the labels are
             only 76–114px, so justify-between threw the glyph 466–505px away from the text it
@@ -772,7 +772,7 @@ export function HelpCenter({ data, i18n, titleLevel = 'display' }: { data: HelpC
 
       {/* Send feedback / report a problem */}
       <section className="mt-12 border-t border-border pt-8">
-        <h2 className="h-section text-foreground"><Tr text="Send us a message" /></h2>
+        <h2 className="h-section h-phone-section text-foreground"><Tr text="Send us a message" /></h2>
         <p className="mt-1.5 mb-4 text-sm text-body">
           <Tr text="Share feedback or report a technical problem — it goes straight to our team." />
         </p>

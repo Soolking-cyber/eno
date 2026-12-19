@@ -33,7 +33,7 @@ describe('the constants: phone-only, or exactly md+ today', () => {
     expect(JOB.JOB_TITLE).not.toMatch(/truncate|line-clamp/)
   })
   it('the pay: the section role below md, today\'s 30px (and 24px for the posting\'s own words) from md', () => {
-    expect(list(JOB.JOB_PRICE)).toEqual(['text-t-h2', 'md:text-3xl', 'md:tracking-tight'])
+    expect(list(JOB.JOB_PRICE)).toEqual(['text-t-h2', 'md:text-t-figure']) // 32 from md since 2026-12-19 (owner, near-miss q41.5)
     expect(list(JOB.JOB_SALARY_TEXT)).toEqual(expect.arrayContaining(['text-t-h2', 'md:text-2xl', 'md:font-bold', 'md:tracking-tight']))
   })
 })

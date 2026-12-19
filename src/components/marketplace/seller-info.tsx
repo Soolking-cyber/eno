@@ -1,11 +1,10 @@
 'use client'
 
 import { useLanguage } from '@/context/language-context'
-import { SECTION_TITLE } from '@/components/marketplace/section-title'
+import { PDP_SECTION_TITLE } from '@/components/marketplace/section-title'
 import { cn } from '@/lib/utils'
 import { IS_SERVICES } from '@/lib/edition'
 import { SHEET_HEAD_GAP, SHEET_ROWS } from '@/lib/rental-sheet'
-import { GOODS_SECTION_TITLE } from '@/lib/goods-sheet'
 
 /** The goods counsel panel's rows below md: inline "Label: value", no rules, 14px; the value left, ink and bold. */
 const PANEL_ROWS = 'max-md:mt-2 max-md:divide-y-0 max-md:[&>div]:justify-start max-md:[&>div]:gap-1 max-md:[&>div]:py-0 max-md:[&_dd]:text-left max-md:[&_dd]:font-bold'
@@ -70,9 +69,9 @@ export function SellerInfo({ info, variant = 'pdp', className, sheet = false, pa
 
   return (
     <section aria-labelledby={labelId ?? `seller-info-${variant}`} data-seller-info={info.kind} className={cn('space-y-2', sheet && SHEET_HEAD_GAP, panel && 'max-md:space-y-1', className)}>
-      {/* The PDP's section treatment (SECTION_TITLE, as "Description" / "Details" since 2026-11-09 — it was left at text-lg
+      {/* The PDP's section treatment (PDP_SECTION_TITLE since 2026-12-19, SECTION_TITLE before; as "Description" / "Details" since 2026-11-09 — it was left at text-lg
           between them, pre-deploy review); the storefront's own `h-section`, as its "Reviews" / "Listings by" heads. */}
-      <h2 id={labelId ?? `seller-info-${variant}`} className={variant === 'storefront' ? 'h-section text-foreground' : panel ? cn(GOODS_SECTION_TITLE, 'max-md:mb-2') : SECTION_TITLE}>
+      <h2 id={labelId ?? `seller-info-${variant}`} className={variant === 'storefront' ? 'h-section text-foreground' : panel ? cn(PDP_SECTION_TITLE, 'max-md:mb-2') : PDP_SECTION_TITLE}>
         {tr('Seller information', 'Thông tin người bán')}
       </h2>
       {/* The goods sheet's source line, in place of the row below md (`sourceLine`, the prop's note). */}

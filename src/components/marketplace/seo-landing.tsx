@@ -428,7 +428,7 @@ export async function SeoLanding({ content, lede, after, inventory }: {
           {content.sections.map((s, i) => (
             <Fragment key={i}>
               <section>
-                <h2 className="h-section text-foreground mb-2">{s.title}</h2>
+                <h2 className="h-section h-phone-section text-foreground mb-2">{s.title}</h2>
                 <p className="text-base leading-relaxed text-body">{s.body}</p>
               </section>
               {/* An inline Google ad after the second and the fifth section (owner, 2026-11-29, 2026-12-03; src/lib/adsense.ts). */}
@@ -442,7 +442,7 @@ export async function SeoLanding({ content, lede, after, inventory }: {
             connecting a hub to its long-tail children. */}
         {content.related && content.related.length > 0 && (
           <section lang="en" className="mt-12 max-w-3xl">
-            <h2 className="h-section text-foreground mb-4">Keep reading</h2>
+            <h2 className="h-section h-phone-section text-foreground mb-4">Keep reading</h2>
             {/* Ruled rows, not a grid of bordered cards (flat-surface canon §3b; C-BOXES) — the same
                 shape as SeoArticle's "Keep reading", with every chevron on one right edge. */}
             <Rows bordered>
@@ -497,7 +497,7 @@ export async function SeoLanding({ content, lede, after, inventory }: {
             JSON-LD above is what Google reads either way). */}
         {content.faqs.length > 0 && (
           <section lang="en" className="web-only mt-12">
-            <h2 className="h-section text-foreground mb-4">Frequently asked questions</h2>
+            <h2 className="h-section h-phone-section text-foreground mb-4">Frequently asked questions</h2>
             <div className="grid grid-cols-1 gap-x-14 gap-y-5 lg:grid-cols-2">
               {content.faqs.map((f, i) => (
                 <div key={i}>

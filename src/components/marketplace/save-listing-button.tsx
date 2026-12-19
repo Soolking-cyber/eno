@@ -100,7 +100,7 @@ export function SaveListingButton({ id, compact = false, className, shape }: { i
       // whole name — which is why it cannot simply be dropped in favour of the visible text.
       aria-label={tr('Save listing', 'Lưu tin')}
       className={cn(
-        'press flex gap-1.5 rounded-xl border px-3.5 py-2 font-semibold transition-colors',
+        'press flex min-h-9 items-center gap-1.5 rounded-xl border px-3.5 font-semibold transition-colors',
         saved ? 'border-brand text-accent-foreground' : 'border-border text-body hover:border-brand hover:text-accent-foreground',
         className,
       )}

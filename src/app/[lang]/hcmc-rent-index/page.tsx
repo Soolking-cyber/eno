@@ -234,7 +234,7 @@ export default async function HcmcRentIndexPage({ params }: { params: Promise<{ 
         <Methodology index={index} locale={locale} snapshot={snapshot} />
 
         <section className="mt-12" aria-labelledby="faq">
-          <h2 id="faq" className="h-section text-foreground mb-4"><Tr text="Frequently asked questions" /></h2>
+          <h2 id="faq" className="h-section h-phone-section text-foreground mb-4"><Tr text="Frequently asked questions" /></h2>
           <div className="grid grid-cols-1 gap-x-14 gap-y-5 lg:grid-cols-2">
             {/* ⚠️ LITERAL <Tr>s, SO scripts/gen-ui-strings.mjs HARVESTS THEM for the nine MT languages (every
                 diff reviewer) — and a literal <Bilingual> where FAQS carries `aVi` (the harvest reads its `en`).

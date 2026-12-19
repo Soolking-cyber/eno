@@ -865,7 +865,7 @@ export function SellerListings({
               href names the first page past what is on screen, so it follows the rows loaded in place; past the last page the
               proxy renders it is the button. */}
           {serverScope?.paging && isInitialView && nextPage(shown.length) !== null ? (
-            <Button asChild variant="outline" size="none" className="rounded-xl border-line-strong px-5 py-2.5 text-sm font-bold hover:bg-muted hover:text-foreground aria-disabled:opacity-50">
+            <Button asChild variant="outline" size="none" className="rounded-xl border-line-strong min-h-10 px-5 text-sm font-bold hover:bg-muted hover:text-foreground aria-disabled:opacity-50">
               <a
                 href={categoryPageHref(serverScope.paging.base, nextPage(shown.length)!)}
                 aria-disabled={loading || undefined}
@@ -879,7 +879,7 @@ export function SellerListings({
               </a>
             </Button>
           ) : (
-            <Button variant="outline" size="none" onClick={loadMore} disabled={loading} className="rounded-xl border-line-strong px-5 py-2.5 text-sm font-bold hover:bg-muted hover:text-foreground">
+            <Button variant="outline" size="none" onClick={loadMore} disabled={loading} className="rounded-xl border-line-strong min-h-10 px-5 text-sm font-bold hover:bg-muted hover:text-foreground">
               {loading ? tr('Loading…', 'Đang tải…') : moreError ? tr('Try again', 'Thử lại') : tr('Show more', 'Xem thêm')}
             </Button>
           )}

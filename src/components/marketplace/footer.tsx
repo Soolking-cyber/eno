@@ -548,11 +548,11 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
                 leading-relaxed text-muted-foreground` classes are still the only thing painting.
                 A screen-reader user gains a heading-navigation stop that names the site; a
                 sighted user sees the same sentence in the same place. */}
-            {/* Phone: the meta role (13/18) across the column beside the mark, no measure cap; from sm the 12px relaxed
-                line in its 220px measure, as before. */}
+            {/* Phone: the meta role (13/18) across the column beside the mark, no measure cap; from sm the same 13px, relaxed, in
+                its 220px measure (12px until 2026-12-19 — owner, near-miss q41.6: nothing under 13). */}
             {/* ⚠️ role="heading" aria-level=2 since 2026-11-26 (every reason above still holds for a screen reader): not a document
                 <h2>, so the footer stops adding headings to every page's count (Seobility's ~25 limit, crawl 10). */}
-            <p role="heading" aria-level={2} className="max-w-[220px] text-t-meta text-muted-foreground max-sm:max-w-none sm:text-xs sm:leading-relaxed">
+            <p role="heading" aria-level={2} className="max-w-[220px] text-t-meta text-muted-foreground max-sm:max-w-none sm:leading-relaxed">
               {/* ⛔ NOT "Vietnam's trusted marketplace for the international community" (owner, 2026-10-04):
                   the site's own title dropped "trusted" on 2026-10-01 (src/lib/site-title.ts) and this line is
                   that title, word for word, in both languages; "free" follows POSTING_IS_FREE. */}
@@ -651,12 +651,12 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
                         `glyphs-rest.svg` (~188 KB) to every page, which is the regression the same
                         commit removes (src/lib/critical-glyphs.guard.test.ts). */}
                     {s.key === 'facebook-group' && (
-                      <span className="text-2xs font-semibold">{tr('Group', 'Nhóm')}</span>
+                      <span className="text-t-meta font-semibold">{tr('Group', 'Nhóm')}</span>
                     )}
                     {/* `> 0`, not `!= null`: a channel that genuinely has zero followers should show
                         no badge rather than a literal "0" (a reviewer's catch). */}
                     {s.followers != null && s.followers > 0 && (
-                      <span className="text-2xs font-semibold tabular-nums" title={`${name}: ${s.followers.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US')}`}>
+                      <span className="text-t-meta font-semibold tabular-nums" title={`${name}: ${s.followers.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US')}`}>
                         {formatFollowers(s.followers)}
                       </span>
                     )}
@@ -812,7 +812,7 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
         // the footer's pt-8 (80px of air under a desktop tool page, 52px on a phone); there the hairline is the separation.
         // TWO COLUMNS FROM sm (owner, 2026-11-25: "left company info right download app box"): the company's disclosures on the
         // left, the app card on the right, top-aligned; a phone stacks them as before (the card is hidden there anyway).
-        <div className={`${compact ? '' : 'mt-12 max-sm:mt-5 '}border-t border-border/60 pt-6 text-2xs leading-relaxed text-body max-sm:pt-4 sm:flex sm:items-start sm:justify-between sm:gap-10`}>
+        <div className={`${compact ? '' : 'mt-12 max-sm:mt-5 '}border-t border-border/60 pt-6 text-t-meta leading-relaxed text-body max-sm:pt-4 sm:flex sm:items-start sm:justify-between sm:gap-10`}>
           <div className="min-w-0 space-y-1">
           <p className="font-semibold text-muted-foreground">{COMPANY.name}</p>
           {companyDetails && (<>
@@ -931,7 +931,7 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
             each group was squeezed until its own text broke mid-phrase: "All rights / reserved.",
             "Made in Saigon / ❤️", "30 / sellers". Row one is identity + counters; the links get a
             row of their own, where they can wrap as a whole row instead of word by word. */}
-        <div className="mt-8 flex flex-col gap-4 border-t border-border/60 pt-6 text-xs text-body max-sm:mt-4 max-sm:gap-2 max-sm:pt-4">
+        <div className="mt-8 flex flex-col gap-4 border-t border-border/60 pt-6 text-t-meta text-body max-sm:mt-4 max-sm:gap-2 max-sm:pt-4">
         <div className="flex flex-col items-center gap-3 max-sm:items-start lg:flex-row lg:flex-wrap lg:justify-between">
           {/* `whitespace-nowrap` on each clause, `flex-wrap` on the line: a clause may move to the next
               line as a unit, but never breaks inside itself. */}
@@ -983,7 +983,7 @@ function FooterBody({ compact, companyDetails }: { compact: boolean; companyDeta
                 it, and a link in the footer is what makes it findable rather than merely existing. */}
             <a href={siteHref('/account-deletion')} className={LEGAL_LINK}>{tr('Delete account', 'Xoá tài khoản')}</a>
             {/* Consent withdrawal entry point — reopens the cookie banner (PDPL). */}
-            <Button type="button" variant="bare" size="none" onClick={() => window.dispatchEvent(new CustomEvent('eno:open-consent'))} className="cursor-pointer text-xs font-normal transition-colors hover:text-accent-foreground max-sm:min-h-11">{tr('Cookie settings', 'Cài đặt cookie')}</Button>
+            <Button type="button" variant="bare" size="none" onClick={() => window.dispatchEvent(new CustomEvent('eno:open-consent'))} className="cursor-pointer text-t-meta font-normal transition-colors hover:text-accent-foreground max-sm:min-h-11">{tr('Cookie settings', 'Cài đặt cookie')}</Button>
           </div>
         </div>
       </div>

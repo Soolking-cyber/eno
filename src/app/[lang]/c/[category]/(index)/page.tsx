@@ -689,7 +689,7 @@ export default async function CategoryPage({ params }: Props) {
             {/* 2026-11-06 audit: the house secondary button (the district page's "← All …", the grid's "Show more"), not the
                 brand CTA. Under a short grid the blue block read as the page's main action, for a door the sort strip holds. */}
             <Button asChild variant="outline" size="none" className="gap-1.5 border-line-strong font-bold hover:bg-muted hover:text-foreground">
-              <Link href={explorerHref} rel="nofollow" prefetch={false} className="px-5 py-2.5">
+              <Link href={explorerHref} rel="nofollow" prefetch={false} className="min-h-10 px-5">
                 {/* 2026-11-06 audit, second pass: the grid's end says what the strip's chip says ("Filters", with its glyph)
                     because it is the same door: this category, and homes while the grid is homes, into the explorer's facets
                     (CategoryFiltersLink). "Search with filters" read as a second search mode; "Refine in full search" before it. */}
@@ -733,7 +733,7 @@ export default async function CategoryPage({ params }: Props) {
           {isTeachers && <MoreTeachers teachers={moreTeachers} />}
           {/* Goods (`goods`) on a phone: 32px under Guides with no rule, the heading the section role, the chips 12px under it. */}
           <section className={cn('mt-12 border-t border-border pt-8', goods && 'max-sm:mt-8 max-sm:border-t-0 max-sm:pt-0')}>
-            <h2 className={cn('h-section text-foreground', goods && 'max-sm:[--text-section:var(--text-t-h2)]')}><Tr text="Other categories" /></h2>
+            <h2 className={'h-section h-phone-section text-foreground'}><Tr text="Other categories" /></h2>
             <div className={cn('mt-4 flex flex-wrap gap-2', goods && 'max-sm:mt-3')}>
               {otherCats.map((c) => (
                 <Badge key={c.slug} size="md" interactive render={<Link href={teacherSurfaceHref(localizedHref(`/c/${c.slug}`, lang))} />} className={OTHER_CATEGORY_CHIP}>

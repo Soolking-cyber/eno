@@ -6,7 +6,7 @@ import { useLanguage, Tr } from '@/context/language-context'
 import { Badge } from '@/components/ui/badge'
 import { getInitials } from '@/lib/utils'
 import { RatingValue } from './rating-value'
-import { SECTION_TITLE } from './section-title'
+import { PDP_SECTION_TITLE } from './section-title'
 import { ReportContentButton } from './report-content-button'
 import type { SellerReviewPreview } from '@/lib/seller-metrics'
 
@@ -37,7 +37,7 @@ export function ReviewsPreview({
     <section>
       {/* Shared PDP section-header treatment (SECTION_TITLE, section-title.ts); the count + rating
           drop to text-sm so the heading word carries the weight, aligned on the baseline. */}
-      <h2 className={`mb-3 flex items-baseline gap-1.5 ${SECTION_TITLE}`}>
+      <h2 className={`mb-3 flex items-baseline gap-1.5 ${PDP_SECTION_TITLE}`}>
         {tr('Buyer reviews', 'Đánh giá về người bán')}
         {total > 0 && <span className="text-sm font-medium text-muted-foreground">({total})</span>}
         {/* self-center: an inline-flex box's baseline comes from its FIRST item — the star SVG,

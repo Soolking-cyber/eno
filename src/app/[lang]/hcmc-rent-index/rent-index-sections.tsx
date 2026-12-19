@@ -111,7 +111,7 @@ function Figure({ label, s, locale, four = false }: { label: ReactNode; s: Stats
       <div className={`${pad} max-md:flex max-md:flex-wrap max-md:items-baseline max-md:gap-x-3 max-md:py-3`}>
         <p className="text-sm font-semibold text-muted-foreground">{label}</p>
         <p className="mt-2 text-sm text-muted-foreground max-md:mt-0"><Tr text="Too few listings for a figure" /></p>
-        <p className="mt-2 text-xs text-muted-foreground max-md:mt-0 md:mt-auto md:pt-2">{count(s.n, locale)} <Tr text="listings" /></p>
+        <p className="mt-2 text-t-meta text-muted-foreground max-md:mt-0 md:mt-auto md:pt-2">{count(s.n, locale)} <Tr text="listings" /></p>
       </div>
     )
   }
@@ -119,18 +119,18 @@ function Figure({ label, s, locale, four = false }: { label: ReactNode; s: Stats
     <div className={pad}>
       <p className="text-sm font-semibold text-muted-foreground">{label}</p>
       <p className={four
-        ? 'mt-1 text-3xl font-bold tabular-nums text-foreground md:text-xl lg:text-2xl xl:text-3xl'
-        : 'mt-1 text-3xl font-bold tabular-nums text-foreground md:text-2xl lg:text-3xl'}
+        ? 'mt-1 text-t-figure tabular-nums text-foreground md:text-xl md:max-xl:tracking-normal lg:text-2xl xl:text-t-figure'
+        : 'mt-1 text-t-figure tabular-nums text-foreground md:text-2xl md:max-lg:tracking-normal lg:text-t-figure'}
       >
-        {shown(s.median, locale)} <span className="whitespace-nowrap text-sm font-semibold text-muted-foreground"><Tr text="per month" /></span>
+        {shown(s.median, locale)} <span className="whitespace-nowrap text-sm font-semibold tracking-normal text-muted-foreground"><Tr text="per month" /></span>
       </p>
-      <p className="mt-1 text-xs text-body">
+      <p className="mt-1 text-t-meta text-body">
         <Tr text="Middle half" />: {shown(s.p25!, locale)} – {shown(s.p75!, locale)}
       </p>
       {s.medianPerM2 !== null && (
-        <p className="text-xs text-body">{money(Math.round(s.medianPerM2 / ROUND_VND) * ROUND_VND, locale)} {PER_M2}</p>
+        <p className="text-t-meta text-body">{money(Math.round(s.medianPerM2 / ROUND_VND) * ROUND_VND, locale)} {PER_M2}</p>
       )}
-      <p className="mt-2 text-xs text-body md:mt-auto md:pt-2">{count(s.n, locale)} <Tr text="listings" /></p>
+      <p className="mt-2 text-t-meta text-body md:mt-auto md:pt-2">{count(s.n, locale)} <Tr text="listings" /></p>
     </div>
   )
 }
@@ -144,7 +144,7 @@ export function Headline({ index, locale }: { index: RentIndex; locale: MoneyLoc
   const banded = APARTMENT_BANDS.some((b) => index.cityBands[b].n > 0)
   return (
     <section className="mt-8" aria-labelledby="city-wide">
-      <h2 id="city-wide" className="h-section text-foreground mb-4">
+      <h2 id="city-wide" className="h-section h-phone-section text-foreground mb-4">
         <Tr text="Median asking rent across the city" />
       </h2>
       {/* Hairlines between the figures, stacked with a rule between each below md. The figure drops a
@@ -177,7 +177,7 @@ export function Headline({ index, locale }: { index: RentIndex; locale: MoneyLoc
  * Figures are tabular and right-aligned on desktop, so the medians line up by digit down a column.
  */
 function Cell({ s, heading, locale }: { s: Stats; heading: ReactNode; locale: MoneyLocale }) {
-  const label = <span className="block text-2xs font-semibold text-muted-foreground md:hidden">{heading}</span>
+  const label = <span className="block text-t-meta font-semibold text-muted-foreground md:hidden">{heading}</span>
   // From xl a cell reads 16px, 14px, 14px — the median, its middle half, its count — where it was 14px over two 12px lines: the
   // range and the count are the evidence behind each figure, and the judges kept finding them small and pale (2026-11-06 audit).
   // Read off the 1440px capture: the widest range, "4,800,000 đ – 15,000,000 đ", is about 155px at 12px, so ~181px at 14px, and
@@ -186,14 +186,14 @@ function Cell({ s, heading, locale }: { s: Stats; heading: ReactNode; locale: Mo
   // round). Under a dash it stays muted with the dash, so a column with nothing to show stays quiet.
   // Below md a cell is a column with its count at the foot: a row's cells stretch to one height, so a dash's count is level with a
   // figure's beside it, where it sat a line high (2026-11-07 audit). From md the empty line under the dash does that.
-  const listed = <span className={`block text-2xs tabular-nums max-md:mt-auto xl:text-sm ${publishable(s) ? 'text-body' : 'text-muted-foreground'}`}>{count(s.n, locale)} <Tr text="listings" /></span>
+  const listed = <span className={`block text-t-meta tabular-nums max-md:mt-auto xl:text-sm ${publishable(s) ? 'text-body' : 'text-muted-foreground'}`}>{count(s.n, locale)} <Tr text="listings" /></span>
   if (!publishable(s)) {
     return (
       <td className="min-w-0 align-top max-md:flex max-md:flex-col md:py-2 md:pl-4 md:text-right">
         {label}
         <span className="block font-semibold text-muted-foreground xl:text-base">—</span>
         {/* From md, an empty line where a figure's range sits, so this count is level with the counts beside it (it sat a line high). */}
-        <span aria-hidden className="hidden text-2xs md:block xl:text-sm">&nbsp;</span>
+        <span aria-hidden className="hidden text-t-meta md:block xl:text-sm">&nbsp;</span>
         {listed}
       </td>
     )
@@ -202,7 +202,7 @@ function Cell({ s, heading, locale }: { s: Stats; heading: ReactNode; locale: Mo
     <td className="min-w-0 align-top max-md:flex max-md:flex-col md:py-2 md:pl-4 md:text-right">
       {label}
       <span className="block whitespace-nowrap font-bold tabular-nums text-foreground xl:text-base">{shown(s.median, locale)}</span>
-      <span className="block text-2xs tabular-nums text-body md:whitespace-nowrap xl:text-sm">{shown(s.p25!, locale)} – {shown(s.p75!, locale)}</span>
+      <span className="block text-t-meta tabular-nums text-body md:whitespace-nowrap xl:text-sm">{shown(s.p25!, locale)} – {shown(s.p75!, locale)}</span>
       {listed}
     </td>
   )
@@ -212,10 +212,10 @@ function Cell({ s, heading, locale }: { s: Stats; heading: ReactNode; locale: Mo
 function DistrictNote({ d }: { d: DistrictRow }) {
   if (d.slug === 'thu-duc') {
     // 12px in body ink: what the row holds is the source note behind its figures (2026-11-07 audit: small and pale).
-    return <span className="block text-xs font-normal text-body"><Tr text="All of Thu Duc City, including listings still labelled District 2 or 9" /></span>
+    return <span className="block text-t-meta font-normal text-body"><Tr text="All of Thu Duc City, including listings still labelled District 2 or 9" /></span>
   }
   if (d.partOf) {
-    return <span className="block text-xs font-normal text-body"><Tr text="Listings labelled with the former district name; also counted in Thu Duc City" /></span>
+    return <span className="block text-t-meta font-normal text-body"><Tr text="Listings labelled with the former district name; also counted in Thu Duc City" /></span>
   }
   return null
 }
@@ -223,7 +223,7 @@ function DistrictNote({ d }: { d: DistrictRow }) {
 export function DistrictTable({ index, lang, locale }: { index: RentIndex; lang: string; locale: MoneyLocale }) {
   return (
     <section className="mt-12" aria-labelledby="by-district">
-      <h2 id="by-district" className="h-section text-foreground mb-1">
+      <h2 id="by-district" className="h-section h-phone-section text-foreground mb-1">
         <Tr text="Median rent by district" />
       </h2>
       {/* The tables' helper lines in body ink, like the count under each figure (2026-11-06 audit: the evidence read small and pale). */}
@@ -246,7 +246,7 @@ export function DistrictTable({ index, lang, locale }: { index: RentIndex; lang:
       <div className="max-w-4xl md:overflow-x-auto">
         <table className="w-full text-sm max-md:block md:min-w-[36rem]">
           <thead className="max-md:sr-only">
-            <tr className="text-left text-xs text-muted-foreground">
+            <tr className="text-left text-t-meta text-muted-foreground">
               <th scope="col" className="pb-2 pr-4 font-semibold"><Tr text="District" /></th>
               {RENT_TYPES.map((t) => (
                 <th key={t} scope="col" className="pb-2 pl-4 text-right font-semibold"><TypeLabel t={t} /></th>
@@ -332,7 +332,7 @@ export function BedroomTable({ index, lang, locale }: { index: RentIndex; lang: 
   if (rows.length === 0) return null
   return (
     <section className="mt-12" aria-labelledby="by-bedrooms">
-      <h2 id="by-bedrooms" className="h-section text-foreground mb-1">
+      <h2 id="by-bedrooms" className="h-section h-phone-section text-foreground mb-1">
         <Bilingual en="Apartment rent by bedrooms and district" vi="Giá thuê căn hộ theo số phòng ngủ và theo quận" />
       </h2>
       <p className="mb-4 max-w-prose text-sm text-body">
@@ -346,7 +346,7 @@ export function BedroomTable({ index, lang, locale }: { index: RentIndex; lang: 
       <div className="max-w-5xl md:overflow-x-auto">
         <table className="w-full text-sm max-md:block md:min-w-[36rem]">
           <thead className="max-md:sr-only">
-            <tr className="text-left text-xs text-muted-foreground">
+            <tr className="text-left text-t-meta text-muted-foreground">
               <th scope="col" className="pb-2 pr-4 font-semibold"><Tr text="District" /></th>
               {APARTMENT_BANDS.map((b) => (
                 <th key={b} scope="col" className="pb-2 pl-4 text-right font-semibold"><BandLabel b={b} /></th>
@@ -452,7 +452,7 @@ export function Methodology({ index, locale, snapshot }: { index: RentIndex | nu
   const shares = index && index.used > 0 ? index.sourceShares ?? [] : []
   return (
     <section className="mt-12 max-w-3xl" aria-labelledby="method">
-      <h2 id="method" className="h-section text-foreground mb-3"><Tr text="How the index is calculated" /></h2>
+      <h2 id="method" className="h-section h-phone-section text-foreground mb-3"><Tr text="How the index is calculated" /></h2>
       <div className="space-y-3 text-base leading-relaxed text-body">
         <p><Tr text="These are asking prices, not signed leases. Landlords and agents often agree a lower rent, so treat every figure as what the market is asking this week rather than what tenants pay." /></p>
         <p>

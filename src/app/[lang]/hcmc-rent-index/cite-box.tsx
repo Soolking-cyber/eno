@@ -52,7 +52,7 @@ export function CiteBox({ url, htmlSnippet, citation, english = false, chart }: 
 
   return (
     <section id="cite" className="mt-12 max-w-3xl scroll-mt-24 rounded-2xl border-2 border-accent-foreground/30 bg-card p-5" aria-labelledby="cite-heading">
-      <h2 id="cite-heading" className="h-section text-foreground mb-2">{tr('Cite this data', 'Trích dẫn dữ liệu này')}</h2>
+      <h2 id="cite-heading" className="h-section h-phone-section text-foreground mb-2">{tr('Cite this data', 'Trích dẫn dữ liệu này')}</h2>
       {/* One whole sentence (the nine machine-translated languages get it in one piece), then the address it credits. */}
       <p className="text-sm text-body">
         {tr('Free to reuse under the CC BY 4.0 licence: credit eno.vn with a link to this page (a nofollow link is fine).', 'Được tự do sử dụng lại theo giấy phép CC BY 4.0: vui lòng ghi nguồn eno.vn kèm liên kết đến trang này (liên kết nofollow cũng được).')}{' '}

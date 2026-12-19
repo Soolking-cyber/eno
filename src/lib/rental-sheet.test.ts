@@ -67,8 +67,8 @@ describe('below md only — from md the page paints as before', () => {
     expect(words(PAGE_TITLE)).toEqual(expect.arrayContaining(['sm:text-2xl', 'sm:leading-tight', 'font-bold', 'text-foreground']))
     expect(words(SHEET_TITLE).filter((c) => !c.startsWith('max-md:') && !c.startsWith('md:'))).toEqual(['text-t-h2', 'font-bold', 'text-foreground', '[overflow-wrap:anywhere]'])
   })
-  it('the price: the display figure below md (owner-approved 2026-11-15 (build 7)), today\'s 30px and tracking from md; first again from md', () => {
-    expect(words(SHEET_PRICE)).toEqual(['text-t-figure', 'md:text-3xl', 'md:tracking-tight'])
+  it('the price: the display figure (owner-approved 2026-11-15 (build 7)), 32px at every width since 2026-12-19 (near-miss q41.5); first again from md', () => {
+    expect(words(SHEET_PRICE)).toEqual(['text-t-figure'])
     expect(words(SHEET_PRICE_ROW)).toEqual(['max-md:mt-2', 'md:order-first'])
   })
   it('the head\'s phone facts, the place line and the map card: display:none from md, or max-md: only', () => {
@@ -145,7 +145,7 @@ describe('page.tsx: DOM order is the phone\'s paint order', () => {
     expect(cta).toBeGreaterThan(last)
     expect(wrap).toContain("rentalSheet && `${SHEET_HEAD_GAP} md:-order-1`")
     expect(wrap).toContain("rentalSheet && 'md:-order-1')}><RentalAmenities items={amenities} sheet={rentalSheet} />")
-    expect(PAGE.match(/<h2 className=\{SECTION_TITLE\}><Tr text="Details" \/><\/h2>/g)).toHaveLength(1)
+    expect(PAGE.match(/<h2 className=\{PDP_SECTION_TITLE\}><Tr text="Details" \/><\/h2>/g)).toHaveLength(1)
   })
 
   it('the phone host row sits after #contact and the market price, and is the card on the sheet', () => {

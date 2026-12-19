@@ -27,7 +27,7 @@ export function ModelPriceLinks({ pages, lang, hub = false }: { pages: readonly 
   if (hub) return list
   return (
     <section data-model-price-links="" className="mt-12 border-t border-border pt-8">
-      <h2 className="h-section text-foreground">
+      <h2 className="h-section h-phone-section text-foreground">
         <a href={modelHubPath(lang)} className="hover:text-accent-foreground hover:underline">
           <Bilingual en="Prices by model" vi="Giá theo mẫu" />
         </a>

@@ -8,7 +8,7 @@ import type { IconComponent } from '@/components/ui/icons'
 import { useLanguage } from '@/context/language-context'
 import { Button } from '@/components/ui/button'
 import { useScrollArrows, ScrollArrows } from '@/hooks/use-scroll-arrows'
-import { SECTION_TITLE } from './section-title'
+import { SECTION_TITLE, SECTION_TITLE_FROM_SM } from './section-title'
 import { COMPACT_LIST_GRID } from './compact-listing-row-skeleton'
 import { ListingCardSkeletons } from './listing-card-skeleton'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -143,13 +143,13 @@ export const LANE_CARD_SIZES = LISTING_CARD_SIZES.replace(/calc\(50vw - 1px\)$/,
 /** A lane's heading row: the shared row, 32px tall at the least on a phone (the See all disc; build 8), 16px over the cards. */
 export const LANE_HEADER_ROW = `${SECTION_HEADER_ROW} max-sm:mb-4 max-sm:min-h-8`
 /** A lane's heading: the redesign's section role on a phone (`t-h2`, 22/28, -0.02em, bold ink); SECTION_TITLE from `sm`. */
-export const LANE_TITLE = `${SECTION_TITLE} max-sm:text-t-h2`
+export const LANE_TITLE = SECTION_TITLE
 /**
  * ⛔ THE LEAD LANE'S HEADING IS THE PAGE'S ONE DISPLAY LINE (owner-approved 2026-11-15 (build 7), cook r07 home: "Trending
  * leads"): `t-display`, 28/34 −0.025em bold ink, on a phone; SECTION_TITLE from `sm`. It reverses there r04's one `t-h2` for
  * every lane heading. Only the first lane carries it (listings-explorer.tsx `lead`).
  */
-export const LEAD_TITLE = `${SECTION_TITLE} max-sm:text-t-display`
+export const LEAD_TITLE = `${SECTION_TITLE_FROM_SM} max-sm:text-t-display`
 /** A lane's swipe beam: none on a phone (the note above), the rail's own from `sm`. */
 export const RAIL_BEAM_LANE = 'max-sm:hidden'
 /** The heading icon a rail draws beside its title: none on a phone lane ("no icons in headings", the redesign's System). */
