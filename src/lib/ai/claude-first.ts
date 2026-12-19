@@ -127,21 +127,21 @@ export function planFor(params: { model?: string; contents?: unknown; config?: u
   const json: Plan['json'] = wantsJson ? (schema ? 'schema' : 'free') : null
   let system = systemText(config.systemInstruction)
   if (json === 'free') system = `${system ? `${system}\n\n` : ''}Answer with one JSON value only — no prose, no code fence.`
-  // A quick-thinking ask (thinkingLevel LOW/MINIMAL, or a zero budget) → the least thinking: off on Haiku (accepted at effort
-  // high or below), low effort on Sonnet (which refuses "disabled"). No ask → the model's own adaptive default.
+  // EFFORT is how much Claude thinks (Anthropic's guide for both models: lower the effort rather than switch thinking off).
+  // A quick ask (thinkingLevel LOW/MINIMAL, or a zero budget) → `low`: chat, classification, extraction; at `low` the model
+  // skips thinking on most simple requests. No ask → the model's own default, spelled out so a new default never moves it:
+  // `medium` on Haiku 5.5, `high` on Sonnet 5.5 (the admin review, the one judge call that asks for nothing).
   const tc = config.thinkingConfig
   const quick = !!tc && (tc.thinkingBudget === 0 || /^(low|minimal)$/i.test(tc.thinkingLevel || ''))
-  const isHaiku = claudeModel.includes('haiku')
-  const thinkingOff = quick && isHaiku
+  const effort = quick ? 'low' as const : claudeModel.includes('haiku') ? 'medium' as const : 'high' as const
   // Room for thinking on top of the answer budget the caller sized for Gemini: an unused token costs nothing.
   const answer = config.maxOutputTokens && config.maxOutputTokens > 0 ? config.maxOutputTokens : 8192
   const body: Anthropic.MessageCreateParamsNonStreaming = {
     model: claudeModel,
-    max_tokens: Math.min(64_000, thinkingOff ? answer : answer + 4096),
+    max_tokens: Math.min(64_000, answer + 4096),
     messages,
     ...(system ? { system } : {}),
-    ...(thinkingOff ? { thinking: { type: 'disabled' } } : {}),
-    ...(quick || json === 'schema' ? { output_config: { ...(quick ? { effort: 'low' as const } : {}), ...(json === 'schema' ? { format: { type: 'json_schema' as const, schema: toJsonSchema(schema) } } : {}) } } : {}),
+    output_config: { effort, ...(json === 'schema' ? { format: { type: 'json_schema' as const, schema: toJsonSchema(schema) } } : {}) },
     ...(config.stopSequences?.length ? { stop_sequences: config.stopSequences } : {}),
   }
   // No time limit of the caller's own: Claude still gets a bounded one (the SDK's default is minutes), so the backup is reached.

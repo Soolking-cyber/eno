@@ -32,14 +32,19 @@ describe('the Gemini request, as Claude reads it', () => {
     expect(plan.body).not.toHaveProperty('temperature') // these models refuse sampling settings
     expect(plan.body.max_tokens).toBe(256 + 4096) // room for thinking
   })
-  it('a quick-thinking ask turns thinking off on Haiku and lowers effort on Sonnet (which refuses "disabled")', () => {
+  it('a quick ask runs at low effort on both models, with thinking never switched off and room for it', () => {
     const p = { contents: 'hi', config: { thinkingConfig: { thinkingLevel: 'LOW' }, maxOutputTokens: 100 } }
-    const haiku = planFor(p, 'claude-haiku-5-5')!.body
-    expect(haiku.thinking).toEqual({ type: 'disabled' })
-    expect(haiku.max_tokens).toBe(100)
-    const sonnet = planFor(p, 'claude-sonnet-5-5')!.body
-    expect(sonnet.thinking).toBeUndefined()
-    expect(sonnet.output_config).toEqual({ effort: 'low' })
+    for (const model of ['claude-haiku-5-5', 'claude-sonnet-5-5']) {
+      const body = planFor(p, model)!.body
+      expect(body.thinking).toBeUndefined()
+      expect(body.output_config).toEqual({ effort: 'low' })
+      expect(body.max_tokens).toBe(100 + 4096)
+    }
+    expect(planFor({ contents: 'hi', config: { thinkingConfig: { thinkingBudget: 0 } } }, 'claude-haiku-5-5')!.body.output_config).toEqual({ effort: 'low' })
+  })
+  it('no ask → each model\'s own default effort, spelled out', () => {
+    expect(planFor({ contents: 'hi' }, 'claude-haiku-5-5')!.body.output_config).toEqual({ effort: 'medium' })
+    expect(planFor({ contents: 'hi' }, 'claude-sonnet-5-5')!.body.output_config).toEqual({ effort: 'high' })
   })
   it('a response schema becomes a strict JSON schema', () => {
     const schema = { type: 'OBJECT', properties: { ok: { type: 'BOOLEAN' }, tags: { type: 'ARRAY', items: { type: 'STRING' }, minItems: 1 }, note: { type: 'STRING', nullable: true } }, required: ['ok'], propertyOrdering: ['ok'] }
