@@ -13,6 +13,7 @@ import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { suggestOptionId } from '@/components/marketplace/search-suggest'
 import { runVisualSearch, imageFromPaste, isUnauthorized, isAiDeclined, type VisualSearchResult } from '@/lib/visual-search'
+import { isUnsupportedPhoto, unsupportedPhotoCopy } from '@/lib/normalize-image'
 import { aiConsentNeeded, askAiConsent } from '@/lib/ai-consent'
 import { RECENT_SEARCHES_KEY } from '@/lib/reco-signals'
 import type { Geo } from '@/components/marketplace/area-filter'
@@ -115,8 +116,8 @@ export async function visualSearchFromPaste(
     if (r && 'query' in r && r.query) { toast.dismiss('vis'); settled = true; onResult(r as VisualSearchResult); return }
     toast.error(tr("Couldn't recognize the item — try a clearer photo.", 'Không nhận ra món đồ — thử ảnh rõ hơn.'), { id: 'vis' })
     settled = true
-  } catch {
-    toast.error(tr('Visual search failed — try again.', 'Tìm bằng ảnh thất bại — thử lại.'), { id: 'vis' })
+  } catch (e) {
+    toast.error(isUnsupportedPhoto(e) ? unsupportedPhotoCopy(tr) : tr('Visual search failed — try again.', 'Tìm bằng ảnh thất bại — thử lại.'), { id: 'vis' })
     settled = true
   } finally {
     if (!settled) toast.dismiss('vis')

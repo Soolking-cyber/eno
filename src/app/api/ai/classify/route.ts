@@ -7,6 +7,7 @@ import { aiGuard } from '@/lib/ai-guard'
 import { TAXONOMY, isPostableCategory } from '@/lib/taxonomy'
 import { containsPhoneNumber } from '@/lib/phone'
 import { categoryHasBrand } from '@/lib/brand'
+import { sniffImageType } from '@/lib/core/media'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -60,11 +61,17 @@ export async function POST(req: NextRequest) {
   const titleLang = lang === 'vi' ? 'Vietnamese' : 'English'
 
   // Downscale to keep the vision call fast + cheap (512px is plenty to classify).
-  // sharp decodes JPG/PNG/WebP/HEIC; on failure we log the real reason + bytes/type
-  // so we can tell a HEIC/codec issue from a corrupt upload.
+  // On failure we log the real reason + bytes/type so we can tell a HEIC/codec issue from a corrupt upload.
   let b64: string
   try {
-    const buf = await sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 50_000_000 })
+    const raw = Buffer.from(await file.arrayBuffer())
+    // ⛔ THE BYTES, NOT THE LABEL, BEFORE ANY SHARP CALL: JPEG, PNG or WebP, as in /api/upload (sniffImageType). Our web form
+    // re-encodes and both native apps send JPEG.
+    if (!sniffImageType(raw)) {
+      console.warn('[ai/classify] rejected bytes', file.type, 'head', raw.subarray(0, 8).toString('hex'))
+      return NextResponse.json({ error: 'decode_failed', type: file.type }, { status: 400 })
+    }
+    const buf = await sharp(raw, { limitInputPixels: 50_000_000 })
       .rotate()
       .resize({ width: 512, height: 512, fit: 'inside', withoutEnlargement: true })
       .jpeg({ quality: 80 })

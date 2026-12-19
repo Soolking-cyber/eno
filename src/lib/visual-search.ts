@@ -1,6 +1,6 @@
 // Client helper: POST a photo to the visual-search endpoint and get back a text
 // query (+ best-guess category/brand) to drive the normal keyword search.
-import { compressImageFile } from './normalize-image'
+import { compressImageFile, isUnsupportedPhoto } from './normalize-image'
 import { aiConsentNeeded, askAiConsent } from './ai-consent'
 
 export type VisualSearchResult = {
@@ -21,7 +21,8 @@ export async function runVisualSearch(file: File): Promise<VisualSearchResult | 
   // platform 413'd BEFORE our route ran; the server resizes to 512px anyway, so
   // shipping a ~300KB 1600px WebP loses nothing. Falls back to the original file
   // if canvas decoding fails (the server still accepts ≤12MB when it gets through).
-  const compressed = await compressImageFile(file).catch(() => file)
+  // UNSUPPORTED_PHOTO is thrown on: the route refuses those bytes, so both callers name the formats that work instead.
+  const compressed = await compressImageFile(file).catch((e: unknown) => { if (isUnsupportedPhoto(e)) throw e; return file })
   const fd = new FormData()
   fd.append('file', compressed)
   const res = await fetch('/api/ai/visual-search', { method: 'POST', body: fd })

@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { Camera, Loader2 } from '@/components/ui/icons'
 import { useLanguage } from '@/context/language-context'
 import { runVisualSearch, isUnauthorized, isAiDeclined } from '@/lib/visual-search'
+import { isUnsupportedPhoto, unsupportedPhotoCopy } from '@/lib/normalize-image'
 import { aiConsentNeeded, askAiConsent } from '@/lib/ai-consent'
 import { IconButton } from '@/components/ui/icon-button'
 import { Tooltip } from '@/components/ui/tooltip'
@@ -49,8 +50,8 @@ export function ImageSearchButton({
       if (isUnauthorized(r) || isAiDeclined(r)) return
       if (r && r.query) onResult({ query: r.query, category: r.category, brand: r.brand })
       else onError?.(tr("Couldn't recognize the item — try a clearer photo.", 'Không nhận ra món đồ — thử ảnh rõ hơn.'))
-    } catch {
-      onError?.(tr('Visual search failed — try again.', 'Tìm bằng ảnh thất bại — thử lại.'))
+    } catch (e) {
+      onError?.(isUnsupportedPhoto(e) ? unsupportedPhotoCopy(tr) : tr('Visual search failed — try again.', 'Tìm bằng ảnh thất bại — thử lại.'))
     } finally {
       setBusy(false)
     }

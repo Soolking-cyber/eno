@@ -12,7 +12,11 @@ const { toastMock } = vi.hoisted(() => ({
   toastMock: Object.assign(vi.fn(), { loading: vi.fn(), error: vi.fn(), dismiss: vi.fn(), success: vi.fn() }),
 }))
 vi.mock('sonner', () => ({ toast: toastMock }))
-vi.mock('./normalize-image', () => ({ compressImageFile: async (f: File) => f }))
+// compressImageFile passes a photo through, and refuses one named .tiff the way the real one refuses bytes it cannot read.
+vi.mock('./normalize-image', async (original) => {
+  const real = await original<typeof import('./normalize-image')>()
+  return { ...real, compressImageFile: async (f: File) => { if (f.name.endsWith('.tiff')) throw new Error(real.UNSUPPORTED_PHOTO); return f } }
+})
 
 import { AI_DECLINED, isAiDeclined, runVisualSearch } from './visual-search'
 import { visualSearchFromPaste } from '@/hooks/use-search-box'
@@ -158,5 +162,26 @@ describe('the camera button — one question at a time', () => {
     expect(asker).toHaveBeenCalledTimes(1)
     await act(async () => { release(true) })
     await waitFor(() => expect(visualCalls()).toHaveLength(1))
+  })
+})
+
+describe('a photo format nobody can read', () => {
+  const tiff = () => new File([new Uint8Array([0x49, 0x49, 0x2a, 0])], 'scan.tiff', { type: 'image/tiff' })
+  const COPY = 'That photo format is not supported — use a JPG, PNG or WebP.'
+
+  it('pasted: nothing is sent, and the message names the formats that work', async () => {
+    vi.stubEnv('NEXT_PUBLIC_APP_REVIEW_GATES', '')
+    await visualSearchFromPaste(pasteEvent(tiff()), tr, vi.fn())
+    expect(visualCalls()).toHaveLength(0)
+    expect(toastMock.error).toHaveBeenCalledWith(COPY, { id: 'vis' })
+  })
+  it('picked with the camera button: the same', async () => {
+    vi.stubEnv('NEXT_PUBLIC_APP_REVIEW_GATES', '')
+    const onError = vi.fn()
+    const { container } = render(<LanguageProvider><ImageSearchButton onResult={vi.fn()} onError={onError} /></LanguageProvider>)
+    const input = container.querySelector('input[type="file"]') as HTMLInputElement
+    await act(async () => { fireEvent.change(input, { target: { files: [tiff()] } }) })
+    await waitFor(() => expect(onError).toHaveBeenCalledWith(COPY))
+    expect(visualCalls()).toHaveLength(0)
   })
 })

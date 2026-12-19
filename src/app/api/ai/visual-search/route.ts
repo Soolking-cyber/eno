@@ -5,6 +5,7 @@ import { Type } from '@google/genai'
 import { getGemini, GEMINI_MODEL } from '@/lib/gemini'
 import { quickThinking } from '@/lib/gemini-model'
 import { TAXONOMY, isPostableCategory } from '@/lib/taxonomy'
+import { sniffImageType } from '@/lib/core/media'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -53,7 +54,14 @@ export async function POST(req: NextRequest) {
   // vision call fast + cheap.
   let b64: string
   try {
-    const buf = await sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 50_000_000 })
+    const raw = Buffer.from(await file.arrayBuffer())
+    // ⛔ THE BYTES, NOT THE LABEL, BEFORE ANY SHARP CALL: JPEG, PNG or WebP, as in /api/upload (sniffImageType). The browser
+    // helper (lib/visual-search.ts) re-encodes first, and sends the person's own file only when that failed.
+    if (!sniffImageType(raw)) {
+      console.warn('[ai/visual-search] rejected bytes', file.type, 'head', raw.subarray(0, 8).toString('hex'))
+      return NextResponse.json({ error: 'decode_failed' }, { status: 400 })
+    }
+    const buf = await sharp(raw, { limitInputPixels: 50_000_000 })
       .rotate()
       .resize({ width: 512, height: 512, fit: 'inside', withoutEnlargement: true })
       .jpeg({ quality: 80 })
