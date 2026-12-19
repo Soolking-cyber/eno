@@ -273,7 +273,7 @@ const SOLAR_SECONDARY =
 
 if (!existsSync(SRC)) {
   fail(
-    `@solar-icons/static is not installed.\n\n  npm i -D @solar-icons/static\n\n` +
+    `@solar-icons/static is not installed.\n\n  bun add -d @solar-icons/static\n\n` +
       `Expected the icon files at ${SRC}`
   )
 }

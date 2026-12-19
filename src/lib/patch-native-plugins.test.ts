@@ -47,9 +47,12 @@ describe('scripts/patch-native-plugins.mjs', () => {
     for (const p of PATCHES) expect(readFileSync(join(root, p.file), 'utf8')).toBe(`${p.from}\n${p.from}\n`)
   })
 
-  it('the Xcode Cloud post-clone script runs it after npm ci and before cap sync', () => {
+  it('the Xcode Cloud post-clone script runs it after the install and before cap sync', () => {
     const sh = readFileSync('ios/App/ci_scripts/ci_post_clone.sh', 'utf8')
-    const ci = sh.indexOf('npm ci --ignore-scripts')
+    // Bun replaced npm on 2026-12-19; the downloaded Bun is checked against its published SHA-256 before it runs.
+    expect(sh.indexOf('shasum -a 256 -c -')).toBeGreaterThan(-1)
+    expect(sh.indexOf('shasum -a 256 -c -')).toBeLessThan(sh.indexOf('bun install --frozen-lockfile --ignore-scripts'))
+    const ci = sh.indexOf('bun install --frozen-lockfile --ignore-scripts')
     const patch = sh.indexOf('node scripts/patch-native-plugins.mjs')
     const sync = sh.indexOf('npx cap sync ios')
     expect(ci).toBeGreaterThan(-1)

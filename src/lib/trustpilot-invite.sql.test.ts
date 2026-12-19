@@ -50,7 +50,7 @@ const EXCLUDED = [ADMIN, 'support@eno.forum']
 
 describe.runIf(!pgliteModule && !!process.env.CI)('trustpilot-invite SQL in CI', () => {
   it('needs @electric-sql/pglite (installed with prisma\'s dev tooling) — it is missing from this install', () => {
-    expect.fail('PGlite is missing, so the Trustpilot invite SQL was not executed. Restore it (npm ci) or declare it as a devDependency.')
+    expect.fail('PGlite is missing, so the Trustpilot invite SQL was not executed. Restore it (bun install) or declare it as a devDependency.')
   })
 })
 

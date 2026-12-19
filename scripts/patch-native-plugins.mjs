@@ -2,7 +2,7 @@
 // Patches Capacitor plugin Swift in node_modules that Xcode 27's Swift (6.4) warns about and upstream has not fixed
 // (owner, 2026-11-24: "patch it", for the last warning in Xcode Cloud build 11).
 //
-// Run by ios/App/ci_scripts/ci_post_clone.sh after `npm ci --ignore-scripts` and before `cap sync ios`: the iOS
+// Run by ios/App/ci_scripts/ci_post_clone.sh after `bun install --frozen-lockfile --ignore-scripts` and before `cap sync ios`: the iOS
 // project builds every plugin from node_modules by path (SPM), so the patched file is the one Xcode compiles.
 // Locally, run it by hand before an Xcode build if you want the same source (`node scripts/patch-native-plugins.mjs`).
 //

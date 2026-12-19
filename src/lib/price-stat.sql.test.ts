@@ -20,7 +20,7 @@ import { PRICE_STAT_MIN_SAMPLE, SEGMENT_SQL, fallbackStatsUpsertSql, getPriceBan
  * and Postgres's round() on a double (ties to even) cannot differ from Math.round.
  *
  * ⚠️ PGlite is not a declared dependency — it arrives with Prisma's dev tooling (prisma → @prisma/dev), so
- * every `npm ci` installs it. Locally a missing PGlite SKIPS this suite (the describe title says so); in
+ * every `bun install` installs it. Locally a missing PGlite SKIPS this suite (the describe title says so); in
  * CI (GitHub sets CI=true) it FAILS instead — a parity check that can quietly stop running is the
  * silent gap this file exists to close (Opus, diff review).
  */
@@ -155,7 +155,7 @@ function expectedFallback(scope: { in?: string[]; notIn?: string[] } = {}): Stat
 // In CI the SQL MUST execute: a skipped parity suite reads as a green one.
 describe.runIf(!pgliteModule && !!process.env.CI)('price-stat SQL parity in CI', () => {
   it('needs @electric-sql/pglite (installed with prisma\'s dev tooling) — it is missing from this install', () => {
-    expect.fail('PGlite is missing, so SEGMENT_SQL and the fallback upsert were not executed. Restore it (npm ci) or declare it as a devDependency.')
+    expect.fail('PGlite is missing, so SEGMENT_SQL and the fallback upsert were not executed. Restore it (bun install) or declare it as a devDependency.')
   })
 })
 

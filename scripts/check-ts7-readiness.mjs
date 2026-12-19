@@ -84,7 +84,7 @@ console.log()
 const summary = process.env.GITHUB_STEP_SUMMARY
 if (ready) {
   console.log('READY. typescript-eslint now admits TypeScript 7. The migration is:')
-  console.log('  1. npm i -D typescript@7 && npm i -D typescript-eslint@latest (via eslint-config-next)')
+  console.log('  1. bun add -d typescript@7 && bun add -d typescript-eslint@latest (via eslint-config-next)')
   console.log('  2. Port src/lib/visa-transition-drift.test.ts to `typescript/unstable/ast`')
   console.log('     — keep it an AST parse; a regex guard was refuted twice and would fail silently.')
   console.log('  3. Gates that MUST pass before it ships: npm run lint (it crashes today), tsc, vitest, build.')

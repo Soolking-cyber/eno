@@ -3,7 +3,8 @@
   "version": "0.2.0",
   "private": true,
   "engines": {
-    "node": ">=24"
+    "node": ">=24",
+    "bun": ">=1.5.0"
   },
   "browserslist": [
     "chrome >= 111",
@@ -16,6 +17,7 @@
     "dev": "node scripts/gen-icons.mjs && next dev -p 3000 2>&1 | tee dev.log",
     "dev:vn": "node scripts/free-port.mjs 3000 && node scripts/gen-icons.mjs && NEXT_PUBLIC_ENO_EDITION=marketplace NEXT_PUBLIC_APP_URL=https://eno.vn next dev -p 3000",
     "dev:forum": "node scripts/gen-icons.mjs && NEXT_PUBLIC_ENO_EDITION=services NEXT_PUBLIC_APP_URL=https://www.eno.forum next dev -p 3001",
+    "preinstall": "case \"$npm_config_user_agent\" in bun/*) ;; *) echo 'eno: install with `bun install` (Bun replaced npm on 2026-12-19). npm may already have added packages: run bun install now.' >&2; exit 1;; esac",
     "postinstall": "prisma generate && (node scripts/gen-icons.mjs || echo \"icons: scripts/ not present yet — regenerated at build\")",
     "build": "node scripts/patch-next-image-optimizer.mjs && node scripts/gen-icons.mjs && node scripts/gen-folder-content.mjs && node scripts/design-lint.mjs && node scripts/regex-lint.mjs --self-test && node scripts/regex-lint.mjs && node scripts/edition-lint.mjs && prisma generate && next build && node scripts/chunk-lookbehind-guard.mjs && { [ -d .next/standalone ] && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/ || true; }",
     "start": "NODE_ENV=production node .next/standalone/server.js 2>&1 | tee server.log",
@@ -149,5 +151,14 @@
     "fast-uri": "^3.1.8",
     "mysql2": "^3.24.3",
     "deepmerge-ts": "^8.0.2"
-  }
+  },
+  "trustedDependencies": [
+    "@prisma/engines",
+    "esbuild",
+    "ffmpeg-static",
+    "prisma",
+    "protobufjs",
+    "sharp",
+    "unrs-resolver"
+  ]
 }

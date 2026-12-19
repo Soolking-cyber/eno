@@ -16,8 +16,26 @@ if ! command -v node >/dev/null 2>&1 || ! node -e 'process.exit(+process.version
 fi
 echo "node $(node -v)"
 
+# Bun installs the packages (owner 2026-12-19: Bun replaces npm; bun.lock is the lockfile). Node above stays for
+# Capacitor's CLI (`cap sync`), which has no Bun support. Bun's official release zip, checked against the SHA-256 Bun
+# published for this exact version (Homebrew would first need its third-party tap trusted).
+BUN_VERSION=1.5.0
+case "$(uname -m)" in
+  arm64) BUN_ZIP=bun-darwin-aarch64.zip; BUN_SHA256=f194c2c97c18cf3b1e55b5be86bcc6f31d8fb614e196da266986df44027e6e67 ;;
+  x86_64) BUN_ZIP=bun-darwin-x64.zip; BUN_SHA256=02fc11bf84ae4fc0ff8b63e744f4e25599a277109e144f65b0e2f491bc9e29d5 ;;
+  *) echo "no Bun build for $(uname -m)" >&2; exit 1 ;;
+esac
+BUN_DIR="${TMPDIR:-/tmp}/eno-bun-$BUN_VERSION"
+mkdir -p "$BUN_DIR"
+curl -fsSL --retry 3 -o "$BUN_DIR/bun.zip" "https://github.com/oven-sh/bun/releases/download/bun-v$BUN_VERSION/$BUN_ZIP"
+echo "$BUN_SHA256  $BUN_DIR/bun.zip" | shasum -a 256 -c -
+unzip -q -o -j "$BUN_DIR/bun.zip" '*/bun' -d "$BUN_DIR"
+PATH="$BUN_DIR:$PATH"
+export PATH
+echo "bun $(bun --version)"
+
 # --ignore-scripts: postinstall generates the Prisma client and icon set, which the app binary never uses.
-npm ci --ignore-scripts --no-audit --no-fund
+bun install --frozen-lockfile --ignore-scripts
 # Plugin Swift that Xcode 27 warns about and upstream has not fixed (scripts/patch-native-plugins.mjs; never fails).
 node scripts/patch-native-plugins.mjs
 

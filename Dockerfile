@@ -8,22 +8,32 @@
 # ---------- deps: install node_modules (incl. dev, needed to build) ----------
 FROM node:24-slim AS deps
 WORKDIR /app
+# Bun installs the packages (owner 2026-12-19: Bun replaces npm; bun.lock is the lockfile). Its binary comes from Bun's
+# official Debian image at an exact version; Node still runs the build and the server until those steps move to Bun.
+COPY --from=oven/bun:1.5.0-slim /usr/local/bin/bun /usr/local/bin/bun
 # prisma.config.ts EAGERLY resolves env('DIRECT_URL') when the CLI loads it, and
 # postinstall runs `prisma generate` — generate never connects, so a placeholder
 # satisfies the config here. The real value arrives in the builder stage's secret.
 ENV DIRECT_URL="postgresql://build:build@localhost:5432/build"
-COPY package.json package-lock.json* ./
-# `npm ci` runs the postinstall `prisma generate`; the schema is needed for that.
-# (Install scripts must run: ffmpeg-static downloads its platform binary there.)
+# bunfig.toml: the hoisted node_modules layout (the @img copy below depends on it) and no .env auto-loading.
+COPY package.json bun.lock bunfig.toml ./
+# The install runs the postinstall `prisma generate`; the schema is needed for that.
+# (Install scripts must run: ffmpeg-static downloads its platform binary there. package.json trustedDependencies
+# lists every package whose scripts run — Bun runs no others.)
 COPY prisma ./prisma
 COPY prisma.config.ts ./
-# ⚠️ RESILIENT npm ci. The build box has recurring transient npm-registry network stalls that hang or
-# abort `npm ci` and lose a whole deploy (three times, 2026-09-02/03). Raise per-fetch retries/timeouts
-# AND retry the whole command up to 3× so a transient failure recovers inside the build. `npm ci` wipes
-# node_modules and reinstalls, so re-running it is idempotent (postinstall prisma generate / ffmpeg
-# download included).
-RUN npm config set fetch-retries 5 fetch-retry-mintimeout 20000 fetch-retry-maxtimeout 120000 fetch-timeout 600000 \
- && (npm ci || (echo 'npm ci retry 1' && sleep 10 && npm ci) || (echo 'npm ci retry 2' && sleep 30 && npm ci))
+# ⚠️ RESILIENT install. The build box has recurring transient registry network stalls that hang or abort the
+# install and lose a whole deploy (three times with npm, 2026-09-02/03). Each attempt gets 15 minutes (`timeout`: a stall
+# that never exits would otherwise hold the build forever), and a failed attempt's node_modules is DELETED before the next,
+# so each retry starts clean as `npm ci` did. (Measured 2026-12-19: Bun re-ran ffmpeg-static's failed download on a retry
+# even without the wipe; the wipe keeps that from being something a later Bun can change.) The `test`s then prove the two
+# things the install scripts make, the ffmpeg binary and the Prisma client, exist. --frozen-lockfile fails instead of
+# re-resolving when package.json and bun.lock disagree.
+RUN ok=0; for i in 1 2 3; do \
+      if timeout 900 bun install --frozen-lockfile; then ok=1; break; fi; \
+      echo "bun install failed (attempt $i/3)"; rm -rf node_modules; sleep $((i * 10)); \
+    done; \
+    [ "$ok" = 1 ] && test -x node_modules/ffmpeg-static/ffmpeg && test -f src/generated/prisma/client.ts
 
 # ---------- builder: next build → .next/standalone ----------
 FROM node:24-slim AS builder
@@ -108,12 +118,12 @@ COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 # rather than left to what the file tracer picked. The check after USER nextjs reads every file as the server will.
 COPY --from=builder --chown=nextjs:nodejs /app/src/content/i18n ./src/content/i18n
 
-# ⚠️ sharp's NATIVE BINARIES COME FROM `npm ci`, NOT FROM THE FILE TRACER. This is the fix for the
+# ⚠️ sharp's NATIVE BINARIES COME FROM THE DEPS STAGE'S INSTALL, NOT FROM THE FILE TRACER. This is the fix for the
 # 2026-07-27 outage, and it is one line because the tracer was the whole problem: Next decides what
 # lands in `.next/standalone/node_modules` by tracing from the BUILD HOST, and on 0.35.3 it stopped
 # emitting the linux-x64 `@img/*` packages — so the image shipped a sharp with nothing to load.
-# The deps stage already ran `npm ci` on this exact platform, so it holds precisely the right
-# platform packages (npm filters optional deps by os/cpu). Copying them makes the runtime depend on
+# The deps stage already installed on this exact platform, so it holds precisely the right
+# platform packages (npm, and Bun since 2026-12-19, filter optional deps by os/cpu). Copying them makes the runtime depend on
 # what was INSTALLED rather than on what was guessed.
 #
 # Additive and idempotent: when the tracer does the right thing these files are identical, and when

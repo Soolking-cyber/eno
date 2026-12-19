@@ -1039,7 +1039,7 @@ Related server-side defenses worth noting: SSRF guard `src/lib/ssrf.ts` (`assert
 
 ### CI (tsc + eslint + vitest)
 
-`.github/workflows/ci.yml` runs on push and PR to `main`. Single `check` job on `ubuntu-latest`, Node 24, npm cache: `npm ci` → `npx prisma generate` → **`npx tsc --noEmit`** → **`npx eslint .`** → **`npx vitest run`** (`ci.yml:34-41`). Prisma reads dummy `DATABASE_URL`/`DIRECT_URL` from job env since `generate` doesn't connect (`ci.yml:15-19`).
+`.github/workflows/ci.yml` runs on push and PR to `main`. Single `check` job on `ubuntu-latest`, Node 24 + Bun 1.5.0, node_modules cached on `bun.lock`: `bun install --frozen-lockfile` → `npx prisma generate` → **`npx tsc --noEmit`** → **`npx eslint .`** → **`npx vitest run`** (`ci.yml:34-41`). Prisma reads dummy `DATABASE_URL`/`DIRECT_URL` from job env since `generate` doesn't connect (`ci.yml:15-19`).
 
 - This is a ~1-minute pre-merge gate; the **Cloud Build image build also enforces types** independently (`next.config.ts:47-51`, `ignoreBuildErrors: false`), so a type error fails the deploy even if CI is skipped. `tsc --noEmit` is kept green so this gate never blocks a legit deploy.
 - ESLint config (`eslint.config.mjs`) is mostly relaxed (most TS/React/Next rules off) except a **design-system guard**: `no-restricted-syntax` errors on hardcoded brand-hex Tailwind classes (`bg-[#0a66c2]` etc.) to protect the token migration (`eslint.config.mjs:16-26`).
@@ -1075,7 +1075,7 @@ a `Dockerfile` builds the standalone server (when `VERCEL` is unset) into a non-
 ### Running locally
 
 1. Copy `.env.example` → `.env` and fill at minimum `DATABASE_URL` + `DIRECT_URL` (Supabase → Connect → ORMs → Prisma). Supabase auth/storage keys, and `ADMIN_EMAILS` for `/admin`, are needed for those features.
-2. Install: `npm ci` (the `postinstall` hook runs `prisma generate`).
+2. Install: `bun install` (Bun replaced npm on 2026-12-19; `bun.lock` is the lockfile, `bunfig.toml` turns off Bun's `.env` auto-loading; the `postinstall` hook runs `prisma generate`).
 <!-- docs-lint-allow: names the command in order to FORBID it -->
 3. Sync schema: ⛔ NOT `npm run db:setup` — it is refused (it emits 18 DROP TABLEs on this database). Use `prisma migrate diff` → read the SQL → apply only additive statements, then `npm run db:ddl` for the realtime triggers + unique indexes. Optionally seed mock data with `npx tsx prisma/seed.ts`.
 4. `npm run dev` — Next dev on port 3000 with Turbopack (output tee'd to `dev.log`).

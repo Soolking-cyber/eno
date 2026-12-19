@@ -192,15 +192,24 @@ const UNREVIEWABLE = [
  * and expect the occasional "you forgot X" about the excluded paths.
  */
 
+/**
+ * ⚠️ A DELETED npm LOCKFILE IS SHOWN AS ITS HEADER ONLY (2026-12-19, owner: Bun replaces npm, bun.lock replaces
+ * package-lock.json). Removing the file would otherwise put 568KB of `-` lines in front of the reviewer, and a deletion
+ * cannot add a dependency. Only a WHOLE-FILE DELETE is trimmed (`--irreversible-delete`): any edit to it still shows in
+ * full, exactly as the note above demands, and bun.lock itself is reviewed line by line like any lockfile.
+ */
+const LOCKFILE_DELETE_HEADER_ONLY = ['package-lock.json']
+
 /** The exact content being committed. `--cached` so it matches what the hook will see. */
 export function stagedHash() {
   // 512 MB for the HASHED diff (2026-12-04): the 21 language folders' text staged at once is ~130 MB and the old 64 MB cap
   // threw ENOBUFS before any review. Only the hash reads it; the reviewers read the trimmed `reviewable` below.
   const diff = execFileSync('git', ['diff', '--cached'], { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 })
-  const reviewable = execFileSync('git', ['diff', '--cached', '--', '.', ...UNREVIEWABLE], {
-    encoding: 'utf8',
-    maxBuffer: 64 * 1024 * 1024,
-  })
+  const opts = { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }
+  const lockfileExcludes = LOCKFILE_DELETE_HEADER_ONLY.map((p) => `:(exclude,literal)${p}`)
+  const reviewable =
+    execFileSync('git', ['diff', '--cached', '--', '.', ...UNREVIEWABLE, ...lockfileExcludes], opts) +
+    execFileSync('git', ['diff', '--cached', '--irreversible-delete', '--', ...LOCKFILE_DELETE_HEADER_ONLY.map((p) => `:(literal)${p}`)], opts)
   return { diff: reviewable, hash: createHash('sha256').update(diff).digest('hex').slice(0, 16) }
 }
 

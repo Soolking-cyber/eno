@@ -57,7 +57,7 @@ BUNDLE=$(grep -m1 -oE 'PRODUCT_BUNDLE_IDENTIFIER = [A-Za-z0-9.-]+;' "$PBX" | sed
   || fail "MARKETING_VERSION differs between targets — the app and its extensions must carry one version: $(grep -oE 'MARKETING_VERSION = [0-9.]+;' "$PBX" | sort -u | tr '\n' ' ')"
 # The uploaded binary must be a commit (plus the build-number bump made below).
 if [ "$UPLOAD" = "--upload" ] && [ -z "${IOS_RELEASE_ALLOW_DIRTY:-}" ]; then
-  DIRTY=$(git status --porcelain -- ios capacitor capacitor.config.ts package.json package-lock.json)
+  DIRTY=$(git status --porcelain -- ios capacitor capacitor.config.ts package.json bun.lock)
   [ -z "$DIRTY" ] || fail "uncommitted native changes — commit first (or IOS_RELEASE_ALLOW_DIRTY=1 for a throwaway):
 $DIRTY"
 fi

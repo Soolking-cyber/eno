@@ -1,0 +1,12 @@
+# Bun replaced npm as eno.vn's package manager on 2026-12-19 (owner: "exclusive bun build for all we do"). Install with
+# `bun install`; the lockfile is bun.lock. Scripts, tests and the runtime move to Bun in later steps.
+
+# ⛔ Bun loads .env / .env.local into EVERY process it starts unless told not to. Those files hold the LIVE DATABASE_URL and an
+# ANTHROPIC_API_KEY that would bill `claude -p` (the commit gate). Node never did this and every script here assumes it does not.
+# Next.js reads its own .env files regardless of this setting.
+env = false
+
+[install]
+# The node_modules layout npm produced. Next's file tracer, the Dockerfile's @img copy and Capacitor's Swift package paths
+# (node_modules/@capacitor/*) all walk it.
+linker = "hoisted"
