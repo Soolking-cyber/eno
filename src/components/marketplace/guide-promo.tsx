@@ -199,14 +199,17 @@ async function loadMore(promo: Promo, slug: string): Promise<LaneProps | null> {
     const t = TOPICS[promo.topic]
     const kind = t.bySub ? 'sub' : t.not ? 'title' : 'none'
     const taken = new Set(first.cards.map((c) => c.id))
+    // One card per title: a building lists the same duplex many times, and two of them side by side read as a mistake.
+    const titles = new Set(first.cards.map((c) => c.title))
     // The guide's own narrowings first, then the whole topic: a Galaxy guide ends on more Galaxies, and an e-scooter guide on the motorbikes.
     const picks: readonly GuidePick[] = [...(promo.picks ?? []).filter((p) => Object.keys(p).length > 0), {}]
     const cards: LaneProps['cards'] = []
     for (const pick of picks) {
       if (cards.length >= TAKE) break
-      for (const c of await readCards(`more:${promo.topic}:${JSON.stringify(pick)}`, pickWhere(t, pick), !!t.teachers, kind, TAKE * 2)) {
-        if (taken.has(c.id) || cards.length >= TAKE) continue
+      for (const c of await readCards(`more:${promo.topic}:${JSON.stringify(pick)}`, pickWhere(t, pick), !!t.teachers, kind, READ)) {
+        if (taken.has(c.id) || titles.has(c.title) || cards.length >= TAKE) continue
         taken.add(c.id)
+        titles.add(c.title)
         cards.push(c)
       }
     }

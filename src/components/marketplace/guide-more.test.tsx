@@ -36,6 +36,11 @@ describe('GuideMoreShelf', () => {
     expect(html).not.toContain('data-action')
   })
 
+  it('never shows two listings of one title', async () => {
+    findMany.mockImplementation(async ({ take }: { take: number }) => rows(40).map((r, i) => (i >= 12 ? { ...r, title: `Duplex ${i % 5}` } : r)).slice(0, take))
+    expect(ids(await draw(GuideMoreShelf({ promo: { topic: 'homes' }, slug: 'x' })))).toEqual(['l12', 'l13', 'l14', 'l15', 'l16'])
+  })
+
   it('is left out when fewer than four are left, when the first row is, and for a partner\'s shop', async () => {
     serve(15)
     expect(await draw(GuideMoreShelf({ promo: { topic: 'homes' }, slug: 'x' }))).toBe('')

@@ -23,6 +23,9 @@ describe('Keep reading under a library guide', () => {
     expect(hrefs.length).toBe(6)
     expect(hrefs.filter((h) => h.startsWith('/teach-in-vietnam'))).toEqual([])
     expect(hrefs).toContain('/hcmc-rent-check')
+    // A tenant's guide: none of the landlords' ones.
+    expect(hrefs.join(' ')).not.toMatch(/rent-your-apartment|renting-to-foreigners/)
+    expect(shown('renting-to-foreigners-ho-chi-minh-city', 'en').map((r) => r.href)).toContain('/guides/rent-your-apartment-to-foreigners-ho-chi-minh-city')
   })
 
   it('the sights guides offer each other, and nothing about teaching', () => {

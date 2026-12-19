@@ -99,8 +99,13 @@ export function guideRelated(slug: string, lang: Lang, authored: readonly string
     : liveGuides(now).filter((e) => e.lang === lang && !subjectFor(e.slug, lang) && groupOf(e.slug) === group).map(guidePath)
   let cards = paths.flatMap((p) => (p !== self ? relatedCard(p, now) ?? [] : []))
   // "Electronics" holds phones, laptops and TVs: a phone's reader gets phones, while that leaves enough to fill the cards.
-  const topic = guidePromo(slug)?.topic
-  const closer = topic ? cards.filter((c) => guidePromo(c.href.split('/').pop()!)?.topic === topic) : []
+  // And a tenant's guide leaves out the ones for landlords (promo.ts `post-home`: "list your home").
+  const mine = guidePromo(slug)
+  const landlord = mine?.action === 'post-home'
+  const closer = mine?.topic ? cards.filter((c) => {
+    const p = guidePromo(c.href.split('/').pop()!)
+    return p?.topic === mine.topic && (landlord || p?.action !== 'post-home')
+  }) : []
   if (closer.length >= KEEP_READING_MAX) cards = closer
   if (cards.length >= ENOUGH) return cards
   const out = new Map(cards.map((c) => [c.href, c]))

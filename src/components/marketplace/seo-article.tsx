@@ -744,7 +744,8 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
                         <span className="block text-base font-bold text-foreground group-hover:text-accent-foreground lg:text-lg">
                           <Link href={r.href} data-topic-link={'topic' in r ? '' : undefined} className="outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-ring">{r.label}</Link>
                         </span>
-                        {' '}<span className="mt-1 block line-clamp-2 text-sm leading-relaxed text-body lg:text-base">{r.blurb}</span>
+                        {' '}{/* ⛔ No `block` beside `line-clamp-2`: it undoes the clamp, and a guide's description ran to four lines (2026-12-20). */}
+                        <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-body lg:text-base">{r.blurb}</span>
                       </span>
                       <ChevronRight className="size-4 text-ink-4 group-hover:text-accent-foreground" aria-hidden />
                     </div>
