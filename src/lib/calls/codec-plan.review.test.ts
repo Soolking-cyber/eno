@@ -404,17 +404,17 @@ describe('review: parseCodecPlan on hostile input', () => {
     }
   })
 
-  it('a JSON "__proto__" key is dropped (zod skips it rather than rejecting it): no pollution, and the plan is otherwise intact', () => {
+  it('a JSON "__proto__" key is refused (zod >= 4.6 counts it as an unknown key; 4.4 skipped it): no pollution, and the caller keeps its own plan', () => {
     const plan = buildPlan(IPHONE_15_PRO, IPHONE_12, 'video')
     const json = JSON.stringify(plan)
-      .replace('{"v"', '{"__proto__":{"polluted":true},"v"')
-      .replace('"callerToCallee":{', '"callerToCallee":{"__proto__":{"codec":"AV1","polluted":true},')
-    const parsed = parseCodecPlan(JSON.parse(json))
-    expect(parsed).toStrictEqual(plan)
-    expect(Object.getPrototypeOf(parsed)).toBe(Object.prototype)
-    expect(Object.getPrototypeOf(parsed?.directions.callerToCallee)).toBe(Object.prototype)
-    expect((parsed as unknown as Record<string, unknown>).polluted).toBeUndefined()
+    const top = json.replace('{"v"', '{"__proto__":{"polluted":true},"v"')
+    const inner = json.replace('"callerToCallee":{', '"callerToCallee":{"__proto__":{"codec":"AV1","polluted":true},')
+    // null is "malformed": engine.ts keeps the plan it already had (`parseCodecPlan(fx.codecPlan) ?? a.plan`).
+    expect(parseCodecPlan(JSON.parse(top))).toBeNull()
+    expect(parseCodecPlan(JSON.parse(inner))).toBeNull()
+    expect(parseCodecPlan(JSON.parse(json))).toStrictEqual(plan)
     expect(({} as Record<string, unknown>).polluted).toBeUndefined()
+    expect(({} as Record<string, unknown>).codec).toBeUndefined()
   })
 
   it('a well-formed hostile plan cannot make the preference list invent a codec: High into a receiver list with no 640c starts at CBP', () => {

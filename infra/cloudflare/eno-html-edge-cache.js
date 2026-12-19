@@ -397,9 +397,11 @@ function refreshHeaders(request) {
 
 /**
  * ⛔ THE `_rsc` NEXT ITSELF WOULD ACCEPT FOR THESE ROUTER HEADERS — computed here, never taken on trust (speed plan
- * item 10, 2026-10-18). Copied from Next 16.3.8 (next/dist/shared/lib/router/utils/cache-busting-search-param.js and the
- * check in next/dist/server/base-server.js): SHA-256 of "<prefetch>,<segment prefetch>,<state tree>,<next-url>" — '0' for
- * a header not sent, a prefetch value other than 1/2/3 counts as not sent — first 12 bytes, base64url; "" when none of
+ * item 10, 2026-10-18). Copied from Next 16.3.8 and re-checked against 16.5.3 (2026-12-20: the hash file is unchanged;
+ * base-server now also accepts prefetch "4", a runtime-prefetch navigation this app never sends and rscCacheable never
+ * caches) — next/dist/shared/lib/router/utils/cache-busting-search-param.js and the check in
+ * next/dist/server/base-server.js: SHA-256 of "<prefetch>,<segment prefetch>,<state tree>,<next-url>" — '0' for
+ * a header not sent, a prefetch value other than 1/2/3/4 counts as not sent — first 12 bytes, base64url; "" when none of
  * the four is sent. ⚠️ An EMPTY segment prefetch is "not sent" EXCEPT when the prefetch header is exactly "1": base-server
  * then falls back to the same header kept as request meta and hashes "" (base-server.js handleRSCRequest + the check's
  * `headers[seg] || meta`; review 2026-10-18 — the first copy said "not sent" always, and its drift test copied that).
@@ -411,7 +413,7 @@ function refreshHeaders(request) {
  */
 async function expectedRscParam(headers) {
   const p = headers.get("next-router-prefetch");
-  const prefetch = p === "1" || p === "2" || p === "3" ? p : null;
+  const prefetch = p === "1" || p === "2" || p === "3" || p === "4" ? p : null;
   const rawSegment = headers.get("next-router-segment-prefetch");
   const segment = rawSegment || (p === "1" && rawSegment !== null ? rawSegment : null);
   const tree = headers.get("next-router-state-tree");

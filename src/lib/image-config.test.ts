@@ -65,7 +65,7 @@ describe('image config couplings', () => {
    * it, hangs). It cost 13/20 CI e2e tests on 2026-09-27. image-loader.ts serves local files as
    * themselves; `localPatterns` refuses them at the optimizer, so a hand-built
    * `/_next/image?url=/<file>` is a 400 before any read (Next re-adds `/_next/static/media/**` on
-   * its own; scripts/patch-next-image-optimizer.mjs makes those reads safe). Drift either way breaks
+   * its own; Next >= 16.4 makes those reads safe, vercel/next.js#98168). Drift either way breaks
    * something silently: widen `localPatterns` and public/ is readable by the optimizer again; narrow
    * it without the loader and every local image the loader still optimizes 400s.
    */

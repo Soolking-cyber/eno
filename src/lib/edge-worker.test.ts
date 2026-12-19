@@ -823,15 +823,15 @@ describe('edge Worker — signed-in readers read the shared copy, never write it
 
 describe('edge Worker — RSC payloads are cached under a CHECKED `_rsc` (speed plan item 10c, 2026-10-18)', () => {
   /**
-   * Next's own hash, fed exactly the way next/dist/server/base-server.js (16.3.8) feeds it: the prefetch value only if it
-   * is 1/2/3; the segment header — or, prefetch exactly "1", the same header kept as request meta by handleRSCRequest, so
+   * Next's own hash, fed exactly the way next/dist/server/base-server.js (16.5.3) feeds it: the prefetch value only if it
+   * is 1/2/3/4 (16.3.8: 1/2/3); the segment header — or, prefetch exactly "1", the same header kept as request meta by handleRSCRequest, so
    * an EMPTY one hashes as "" there and as absent otherwise. The Worker must agree with THIS, not with a copy of itself
    * (review 2026-10-18: the first helper copied the Worker's own rule, so nine combinations agreed by construction).
    */
   const baseServer = (hd: Record<string, string>) => {
     const p = hd['next-router-prefetch']
     const sg = hd['next-router-segment-prefetch']
-    return [p === '1' || p === '2' || p === '3' ? p : undefined,
+    return [p === '1' || p === '2' || p === '3' || p === '4' ? p : undefined,
       sg || (p === '1' && sg !== undefined ? sg : undefined), hd['next-router-state-tree'], hd['next-url']] as const
   }
   const nextRsc = (hd: Record<string, string>) => computeCacheBustingSearchParam(...baseServer(hd))
@@ -890,8 +890,13 @@ describe('edge Worker — RSC payloads are cached under a CHECKED `_rsc` (speed 
     // expectedRscParam and rscCacheable copy Next 16.3.8: what base-server.js hashes into `_rsc` and how it normalises
     // the headers, is-rsc-request.js, and the client's next-url rule (a refresh sends none). After an upgrade, re-read
     // those and re-capture a home visit, a tap and a router.refresh() against the preview, then bump this.
+    // 16.5.3, re-checked 2026-12-20: cache-busting-search-param.js, is-rsc-request.js and the Vary list unchanged;
+    // base-server also hashes prefetch "4" (runtime-prefetch navigation; copied, never cached); a refresh still sends
+    // no next-url. Captured on a local production preview: the home visit's route-tree prefetch ("1" + /_tree), a tap
+    // (no prefetch header, tree + next-url) and a router.refresh() (no next-url) — the first two cached under Next's
+    // own `_rsc`, the refresh and every segment prefetch passed through; no "4" was sent.
     const { createRequire } = await import('node:module')
-    expect(createRequire(import.meta.url)('next/package.json').version).toBe('16.3.8')
+    expect(createRequire(import.meta.url)('next/package.json').version).toBe('16.5.3')
   })
 
   it('⛔ drift: the Worker takes exactly Next\'s own `_rsc`, and only for its two shapes — every combination of the four router headers', async () => {
@@ -902,7 +907,7 @@ describe('edge Worker — RSC payloads are cached under a CHECKED `_rsc` (speed 
         : hd['next-router-prefetch'] === '1' && hd['next-router-segment-prefetch'] === '/_tree')
     let checked = 0
     let cached = 0
-    for (const p of [undefined, '0', '1', '2', '3', 'x', ''])
+    for (const p of [undefined, '0', '1', '2', '3', '4', 'x', ''])
       for (const sg of [undefined, '', '0', '/_tree', '/$d$lang/!KGhvbWUp/__PAGE__'])
         for (const t of [undefined, '', TREE])
           for (const u of [undefined, '', '0', '/en/c/rentals']) {
@@ -922,7 +927,7 @@ describe('edge Worker — RSC payloads are cached under a CHECKED `_rsc` (speed 
             checked++
             if (cacheable(hd)) cached++
           }
-    expect([checked, cached]).toEqual([420, 6])
+    expect([checked, cached]).toEqual([480, 6])
   })
 
   it('⛔ drift: the HASH alone is Next\'s for every combination — run through a copy of the Worker that checks every `rsc: 1` request', async () => {
@@ -940,7 +945,7 @@ describe('edge Worker — RSC payloads are cached under a CHECKED `_rsc` (speed 
       writeFileSync(file, src.replace(head, `${head} return headers.get("rsc") === "1";`))
       const hashOnly = (await import(/* @vite-ignore */ file)).default as typeof worker
       let checked = 0
-      for (const p of [undefined, '0', '1', '2', '3', 'x', ''])
+      for (const p of [undefined, '0', '1', '2', '3', '4', 'x', ''])
         for (const sg of [undefined, '', '0', '/_tree', '/$d$lang/!KGhvbWUp/__PAGE__'])
           for (const t of [undefined, '', TREE])
             for (const u of [undefined, '', '0', '/en/c/rentals']) {
@@ -958,7 +963,7 @@ describe('edge Worker — RSC payloads are cached under a CHECKED `_rsc` (speed 
               }
               checked++
             }
-      expect(checked).toBe(420)
+      expect(checked).toBe(480)
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }

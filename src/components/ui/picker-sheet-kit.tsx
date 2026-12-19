@@ -140,6 +140,9 @@ export function sheetChangeDetails<D>(reason: string, event?: Event, trigger?: H
     allowPropagation() { propagate = true },
     get isCanceled() { return canceled },
     get isPropagationAllowed() { return propagate },
+    // Base UI 1.10's open-change details (combobox, select) carry this. The sheet is ours, not a Base UI popup: there is
+    // nothing of Base UI's to keep mounted, so it does nothing, and a caller that calls it does not throw.
+    preventUnmountOnClose() {},
   } as unknown as D
 }
 

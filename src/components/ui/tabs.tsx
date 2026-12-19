@@ -88,6 +88,9 @@ function TabsList({
         <div
           data-orientation="horizontal"
           data-activation-direction="none"
+          // Base UI >= 1.10 marks every composite root with this (a dialog inside one keeps arrow keys to itself); the
+          // markup stays Base UI's own, which tabs.test.tsx compares.
+          data-base-ui-composite-root=""
           role="tablist"
           data-slot="tabs-list"
           data-variant={variant ?? undefined}

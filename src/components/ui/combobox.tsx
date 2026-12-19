@@ -20,6 +20,8 @@ import {
 import { cn } from "@/lib/utils"
 
 type ComboboxChangeDetails = ComboboxPrimitive.Root.ChangeEventDetails
+/** What `onOpenChange` hands over: Base UI 1.10 added `preventUnmountOnClose` to it. */
+type ComboboxOpenDetails = ComboboxPrimitive.Root.OpenChangeEventDetails
 
 /**
  * ── ON A PHONE THE LIST OPENS AS A BOTTOM SHEET, ITS SEARCH FIELD ON TOP (owner, 2026-10-18: "also mobile all dropdowns
@@ -55,7 +57,7 @@ type ComboboxSheet = {
   /** The root's list props, mirrored into the sheet's inline root. */
   listProps: Record<string, unknown>
   openFrom: (e: React.SyntheticEvent<HTMLElement>, keyboard: boolean) => void
-  setOpen: (next: boolean, details: ComboboxChangeDetails) => void
+  setOpen: (next: boolean, details: ComboboxOpenDetails) => void
   close: (event?: Event) => void
   release: () => void
 }
@@ -78,13 +80,13 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
   const isOpen = open ?? localOpen
   const hasRows = Array.isArray(props.items) && props.items.length > 0
   const { isPhone, surface } = useSheetSurface(isOpen, sheetEnabled && hasRows)
-  const setOpen = React.useCallback((next: boolean, details: ComboboxChangeDetails) => {
+  const setOpen = React.useCallback((next: boolean, details: ComboboxOpenDetails) => {
     onOpenChange?.(next, details)
     if (details.isCanceled) return
     setLocalOpen(next)
   }, [onOpenChange])
   const sheetOpen = isOpen && surface === "sheet"
-  const close = React.useCallback((event?: Event) => setOpen(false, sheetChangeDetails<ComboboxChangeDetails>("close-press", event)), [setOpen])
+  const close = React.useCallback((event?: Event) => setOpen(false, sheetChangeDetails<ComboboxOpenDetails>("close-press", event)), [setOpen])
   const { release } = useSheetHistory(sheetOpen, close, "picker")
   const inputRef = React.useRef<HTMLInputElement | null>(null)
   const [opened, setOpened] = React.useState({ keyboard: false, title: "", placeholder: "" })
@@ -106,7 +108,7 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
     openFrom: (e, keyboard) => {
       const field = inputRef.current
       setOpened({ keyboard, title: accessibleNameOf(field ?? e.currentTarget), placeholder: field?.placeholder ?? "" })
-      setOpen(true, sheetChangeDetails<ComboboxChangeDetails>("trigger-press", e.nativeEvent, e.currentTarget))
+      setOpen(true, sheetChangeDetails<ComboboxOpenDetails>("trigger-press", e.nativeEvent, e.currentTarget))
     },
   }), [isPhone, surface, sheetOpen, opened, setOpen, close, release, props])
 

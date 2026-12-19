@@ -173,20 +173,19 @@ RUN node -e "const fs=require('fs'),r='src/content/i18n',a=fs.readdirSync(r,{rec
 # its own reasons is worse than no guard: it cries wolf on a healthy image. It reports the format of
 # the bytes it produced instead, which is evidence libvips actually ran.
 RUN node -e "const m=require('sharp'); const s=m.default??m; s({create:{width:1,height:1,channels:3,background:'#000'}}).png().toBuffer().then(b=>console.log('sharp OK — encoded',b.length,'bytes, PNG magic',b.subarray(1,4).toString()),e=>{console.error('SHARP BROKEN IN IMAGE:',e.message);process.exit(1)})"
-# ⛔ THE IMAGE MUST SHIP THE PATCHED NEXT IMAGE OPTIMIZER (scripts/patch-next-image-optimizer.mjs).
-# Next 16.3.x hands the requester's socket to the mocked response it reads a local image through; one
-# dropped request then wedges that /_next/image variant until the container restarts, and anyone can
-# do it for the build's /_next/static/media files (vercel/next.js#98168, fixed in 16.4). The patch runs
-# at the start of `npm run build` in the builder stage; this checks the copy the SERVER will load — the
-# one traced into the standalone bundle — so a build that skipped it cannot become an image. It passes
-# on the patched 16.3.x file and on Next >= 16.4's own fix, and fails on 16.3.x as shipped.
-RUN node -e "const f='node_modules/next/dist/server/image-optimizer.js',s=require('fs').readFileSync(f,'utf8');if(/socket: _req\.socket,\s*maximumResponseBody/.test(s)||!/MockedResponse\(\{\s*maximumResponseBody\s*\}\)/.test(s)){console.error('UNPATCHED '+f+': a dropped request wedges its /_next/image variant until restart (vercel/next.js#98168). scripts/patch-next-image-optimizer.mjs must run in npm run build.');process.exit(1)}console.log('next image-optimizer OK: the response mock carries no socket')"
+# ⛔ THE IMAGE MUST SHIP A NEXT WHOSE IMAGE OPTIMIZER CANNOT BE WEDGED. Next 16.3.x handed the requester's socket to the
+# mocked response it reads a local image through; one dropped request then wedged that /_next/image variant until the
+# container restarted, and anyone could do it for the build's /_next/static/media files (vercel/next.js#98168). Next
+# fixed it in 16.4; eno.vn patched 16.3 until 2026-12-20, and scripts/patch-next-image-optimizer.mjs now refuses a Next
+# older than 16.4. This checks the copy the SERVER will load (the one traced into the standalone bundle): the mocked
+# response must carry maximumResponseBody and nothing else (`maximumResponseBody` alone, or `: <value>` as 16.5 writes it).
+RUN node -e "const f='node_modules/next/dist/server/image-optimizer.js',s=require('fs').readFileSync(f,'utf8');if(/socket: _req\.socket,\s*maximumResponseBody/.test(s)||!/MockedResponse\(\{\s*maximumResponseBody(?::\s*[\w.]+)?\s*\}\)/.test(s)){console.error('UNPATCHED '+f+': a dropped request wedges its /_next/image variant until restart (vercel/next.js#98168). scripts/patch-next-image-optimizer.mjs must run in npm run build.');process.exit(1)}console.log('next image-optimizer OK: the response mock carries no socket')"
 # ⛔ AND THE IMAGE CACHE SCAN PATCH (same script): as shipped, every photo waits for a read of the whole
 # image cache after a restart. Next >= 16.4 needs this reading again, not deleting.
 RUN node -e "const s=require('fs').readFileSync('node_modules/next/dist/server/image-optimizer.js','utf8');if(!s.includes('eno-patch: image cache scan')){console.error('image-optimizer.js does not carry the image cache scan patch');process.exit(1)}"
-# ⛔ AND THE WEBP ANIMATION CHECK (same script): as shipped, a still photo whose bytes happen to hold "ANIM" is sent at its
-# original size for every width.
-RUN node -e "const s=require('fs').readFileSync('node_modules/next/dist/compiled/is-animated/index.js','utf8');if(!s.includes('eno-patch: webp ANIM header check')){console.error('compiled/is-animated does not carry the webp ANIM header patch');process.exit(1)}"
+# ⛔ AND THE WEBP ANIMATION CHECK: up to Next 16.3 a still photo whose bytes happen to hold "ANIM" was sent at its original
+# size for every width, and a patch fixed it. Next 16.5 reads the VP8X animation flag itself; this proves the shipped copy does.
+RUN node -e "const s=require('fs').readFileSync('node_modules/next/dist/compiled/is-animated/index.js','utf8');if(s.split('e.read(12,16)===\"VP8X\"&&(e.at(20)&2)!==0').length!==2){console.error('compiled/is-animated no longer reads the WebP VP8X animation flag');process.exit(1)}"
 EXPOSE 8080
 # Runtime env arrives as a Secret Manager volume mounted at /secrets/env (one
 # dotenv file per service — see gcloud run deploy --set-secrets). Sourcing it

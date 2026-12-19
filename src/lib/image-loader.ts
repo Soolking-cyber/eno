@@ -89,8 +89,8 @@ const STATIC_IMAGE_FILE =
  * request for that variant hangs until the server restarts, and so does the `load` event of every
  * page that uses it. That took out 13 of 20 CI e2e tests on 2026-09-27: the fixture photo is a
  * local SVG, and at 1280px every card on `/` asks for the same variant. Remote sources are immune
- * (no borrowed socket, and a 7s timeout). scripts/patch-next-image-optimizer.mjs now fixes Next
- * itself at build time (upstream's fix, vercel/next.js#98168); this and `localPatterns` stay as
+ * (no borrowed socket, and a 7s timeout). Next fixed it itself in 16.4 (vercel/next.js#98168;
+ * scripts/patch-next-image-optimizer.mjs refuses an older Next); this and `localPatterns` stay as
  * the second wall, and they are what keeps public/ out of the optimizer's reach at all.
  *
  * Next's OWN loader already serves an `.svg` as-is (get-img-props.js: `isDefaultLoader &&

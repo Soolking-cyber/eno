@@ -868,7 +868,7 @@ const nextConfig: NextConfig = {
      * no longer sends local files here; this makes a hand-built `/_next/image?url=/<file>` a 400
      * before any read, so nobody can wedge one from outside either. Next appends
      * `/_next/static/media/**` to this list itself and no config removes it; those reads are made
-     * safe by patching Next at build time (scripts/patch-next-image-optimizer.mjs, upstream's fix).
+     * safe by Next itself since 16.4 (vercel/next.js#98168); scripts/patch-next-image-optimizer.mjs refuses an older Next.
      * Keep this equal to the loader's OPTIMIZED_LOCAL_PATH — image-config.test.ts pins it.
      */
     localPatterns: [{ pathname: '/listing-images' }],
