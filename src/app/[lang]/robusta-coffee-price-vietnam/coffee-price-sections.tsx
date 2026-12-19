@@ -35,7 +35,7 @@ export function PriceTable({ lots, lang, locale, caption }: { lots: readonly Cof
                   <Link href={`/listings/${l.id}`} className="font-semibold text-foreground hover:underline">
                     {lang === 'vi' && l.titleVi ? l.titleVi : l.title}
                   </Link>
-                  <span className="block text-t-meta text-muted-foreground">{l.sellerName}</span>
+                  {' '}<span className="block text-t-meta text-muted-foreground">{l.sellerName}</span>
                 </td>
                 <td className="py-2 pr-4 text-right font-semibold tabular-nums text-foreground">{money(l.price, locale)}</td>
                 <td className="py-2 pr-4 text-right tabular-nums text-body">{money(l.perBag, locale)}</td>

@@ -456,7 +456,7 @@ export async function SeoLanding({ content, lede, after, inventory }: {
                       <span className="block text-base font-bold text-foreground group-hover:text-accent-foreground">
                         <Link href={r.href} className="outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-ring">{r.label}</Link>
                       </span>
-                      <span className="mt-1 block line-clamp-2 text-sm leading-relaxed text-body">{r.blurb}</span>
+                      {' '}<span className="mt-1 block line-clamp-2 text-sm leading-relaxed text-body">{r.blurb}</span>
                     </span>
                     <ChevronRight className="size-4 text-ink-4 group-hover:text-accent-foreground" aria-hidden />
                   </div>

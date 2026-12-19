@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { markdownCopy } from '@/lib/markdown-copy'
 import { LocalizedLink } from '@/components/marketplace/localized-link'
 import { Tr } from '@/context/language-context'
 import { pageShare, fitMeta } from '@/lib/site-identity'
@@ -50,7 +51,7 @@ const DESCRIPTION =
 export const metadata: Metadata = fitMeta({
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: '/iphone-18-vietnam' },
+  alternates: { canonical: '/iphone-18-vietnam', ...markdownCopy('/iphone-18-vietnam') },
   ...pageShare({
     title: 'iPhone 18 Price in Vietnam — Pro, Pro Max & iPhone Duo',
     description:

@@ -303,6 +303,7 @@ function marketplaceAbout(f: SiteFacts | null): string {
   // Not "every listing shows its asking price": 35 of 40 live jobs carried none (2026-09-27).
   lines.push('- Listings show their location and, where the seller gives one, an asking price (most job listings have none); listings posted directly here also show the seller’s trust tier, or a partner badge for an official partner.')
   lines.push('- Buyers browse and search without an account; messaging, offers, saving and posting require sign-in.')
+  lines.push(`- Guides and data pages are also served as Markdown, tables included: add \`.md\` to the page's address, as in [the rent index](${SITE_ORIGIN}/hcmc-rent-index.md).`)
   return lines.join('\n')
 }
 

@@ -327,6 +327,7 @@ export function SellerCard({
                 same row, so this branch simply withholds the second. */}
             {/* ⛔ …NOR DOES AN UNRATED STOREFRONT (no owner, not a partner — owner, 2026-10-01): its number
                 is the schema default every importer-created storefront starts at, not anyone's record. */}
+            {' '}
             {!seller.officialPartner && !seller.unrated && (
               <TrustScore score={trustScore} variant="mini" size="sm" href="/trust" className={miniSealWashClass(trustScore)} />
             )}

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { markdownCopy } from '@/lib/markdown-copy'
 import { sharesTitleHead } from '@/lib/shared-title-heads'
 import { notFound } from 'next/navigation'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
@@ -297,7 +298,7 @@ export async function libraryGuideMetadata(slug: string, lang: Lang, seg?: strin
   return {
     title,
     description,
-    alternates: { canonical: path, ...(languages ? { languages } : {}) },
+    alternates: { canonical: path, ...(languages ? { languages } : {}), ...(folder || !isGuideListed(hit.entry) ? {} : markdownCopy(path)) },
     robots: isGuideListed(hit.entry) ? TEACH_ROBOTS : { index: false, follow: false },
     ...pageShare({ title, description, url: path, type: 'article', ...heroShare(guide) }),
     // Which approved text this page is showing: eno Reach reads it to say "On eno.vn", because a rewritten guide's address answers with the old words until the deploy.

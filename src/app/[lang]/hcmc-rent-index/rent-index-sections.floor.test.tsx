@@ -73,7 +73,7 @@ describe('the rent index district table', () => {
     const rows = [...el.querySelectorAll('tbody th[scope="row"]')].map((th) => {
       const c = th.cloneNode(true) as HTMLElement
       c.querySelectorAll('span.flex').forEach((n) => n.remove()) // the journey's two doors are not part of the name
-      return c.textContent
+      return c.textContent?.trim() // the space that kept the name apart from its links
     })
     expect(rows).toEqual(
       lang === 'vi' ? ['Củ Chi', 'Cần Giờ', 'Quận 7 (Phú Mỹ Hưng)'] : ['Cu Chi District', 'Can Gio District', 'District 7 (Phu My Hung)'],

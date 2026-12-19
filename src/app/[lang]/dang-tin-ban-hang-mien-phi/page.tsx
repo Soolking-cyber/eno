@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { markdownCopy } from '@/lib/markdown-copy'
 import { pageShare, fitMeta } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates, marketplaceGuidesExcept } from '@/lib/expat-guides'
@@ -369,7 +370,7 @@ export const metadata: Metadata = fitMeta({
   title: `Đăng tin bán hàng miễn phí — điều kiện để được duyệt | ${SITE_NAME}`,
   description:
     `Đăng tin miễn phí ở mọi danh mục. Tin cần tối thiểu 3 ảnh khác góc, không số điện thoại trong tiêu đề, và bộ lọc trùng tin chặn đăng lại — kèm công thức xếp hạng đầy đủ.`,
-  alternates: { canonical: `/${SLUG}` },
+  alternates: { canonical: `/${SLUG}`, ...markdownCopy(`/${SLUG}`) },
   ...pageShare({
     title: `Đăng tin bán hàng miễn phí — điều kiện để được duyệt | ${SITE_NAME}`,
     description:

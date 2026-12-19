@@ -55,7 +55,7 @@ function Figure({ c, pct, locale }: { c: RefCell; pct: number | null; locale: Mo
   }
   return (
     <span className="block">
-      {c.median !== null ? <span className="block font-semibold text-foreground">{money(c.median, locale)}</span> : null}
+      {c.median !== null ? <span className="block font-semibold text-foreground">{money(c.median, locale)}</span> : null}{' '}
       <span className="block text-t-meta text-body">
         {groupVnd(String(c.n), locale)} <Bilingual en="listings" vi="tin" />
         {pct !== null && <> · {pct > 0 ? '+' : ''}{pct}%</>}
@@ -119,6 +119,7 @@ export function RentReferenceSection({ aggregate: agg, approval, history, lang, 
                   <th scope="row" className="py-2 pr-4 text-left font-semibold text-foreground">
                     {linkable ? <Link href={districtPageHref(r.slug, lang)} className="text-accent-foreground hover:underline">{name}</Link> : name}
                     {/* Only while the rent check reads a state (rentCheckJourneyOn): off, this link could not open the row's district. */}
+                    {linkable && rentCheckJourneyOn() && ' '}
                     {linkable && rentCheckJourneyOn() && (
                       <span className="mt-1 flex flex-wrap gap-x-3 text-t-meta font-semibold">
                         <Link href={rentCheckHref({ district: r.slug, kind: 'apartment', budget: null }, lang)} rel="nofollow" prefetch={false} className="text-accent-foreground hover:underline">
@@ -133,7 +134,7 @@ export function RentReferenceSection({ aggregate: agg, approval, history, lang, 
                   <td className="py-2 pl-3 text-right">
                     {r.total.status === 'published' && r.total.n !== null
                       ? <span className="text-t-meta text-body">{groupVnd(String(r.total.n), locale)} <Bilingual en="listings" vi="tin" /></span>
-                      : <span className="text-muted-foreground" aria-hidden="true">—</span>}
+                      : <><span className="text-muted-foreground" aria-hidden="true">—</span><span className="sr-only"><Bilingual en="Not shown: too few listings to publish" vi="Không hiển thị: quá ít tin để công bố" /></span></>}
                   </td>
                 </tr>
               )

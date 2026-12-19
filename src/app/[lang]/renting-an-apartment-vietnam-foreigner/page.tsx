@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { markdownCopy } from '@/lib/markdown-copy'
 import { pageShare, fitMeta } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates, marketplaceGuidesExcept } from '@/lib/expat-guides'
@@ -367,7 +368,7 @@ export const metadata: Metadata = fitMeta({
   title: `Renting an Apartment in Vietnam as a Foreigner | ${SITE_NAME}`,
   description:
     'How listings and viewings really work in Ho Chi Minh City, what a normal lease contains, the deposit norm and how it comes back, who declares your residence, which bills sit outside the rent, and the clauses worth negotiating.',
-  alternates: { canonical: '/renting-an-apartment-vietnam-foreigner' },
+  alternates: { canonical: '/renting-an-apartment-vietnam-foreigner', ...markdownCopy('/renting-an-apartment-vietnam-foreigner') },
   ...pageShare({
     title: `Renting an Apartment in Vietnam as a Foreigner | ${SITE_NAME}`,
     description:

@@ -243,7 +243,8 @@ export function SeoListingGrid({
                 muted). */}
             <div className={CARD_BODY}>
               <Price native compact compactAbove={cardCompactAbove(l)} price={l.price} currency={l.currency} priceUnit={l.priceUnit} listingType={l.listingType} linked={l.isPartnerBooking} className={CARD_PRICE} approxClassName={CARD_APPROX} />
-              <span className={TITLE_LINE}>{l.title}</span>
+              {/* The spaces keep price, title and place apart for a program reading the page's text; a flex column draws none. */}
+              {' '}<span className={TITLE_LINE}>{l.title}</span>{' '}
               <span className={`truncate ${CARD_META}`}>{l.location}</span>
             </div>
           </Link>

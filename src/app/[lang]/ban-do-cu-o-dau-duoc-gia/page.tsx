@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { markdownCopy } from '@/lib/markdown-copy'
 import { pageShare, fitMeta } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates, marketplaceGuidesExcept } from '@/lib/expat-guides'
@@ -356,7 +357,7 @@ export const metadata: Metadata = fitMeta({
   title: `Bán đồ cũ ở đâu được giá | ${SITE_NAME}`,
   description:
     'Khoảng giá thật đang rao cho đồ gia dụng và nội thất cũ tại TP.HCM theo từng loại món, vì sao bán xô cho cửa hàng thu mua luôn thấp hơn, cách định giá và chụp ảnh để bán nhanh, và khi nào bán xô mới là lựa chọn đúng.',
-  alternates: { canonical: `/${SLUG}` },
+  alternates: { canonical: `/${SLUG}`, ...markdownCopy(`/${SLUG}`) },
   ...pageShare({
     title: `Bán đồ cũ ở đâu được giá | ${SITE_NAME}`,
     description:

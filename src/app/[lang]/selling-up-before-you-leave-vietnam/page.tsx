@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { markdownCopy } from '@/lib/markdown-copy'
 import { pageShare, fitMeta } from '@/lib/site-identity'
 import Link from 'next/link'
 import { SITE_NAME } from '@/lib/edition'
@@ -195,7 +196,7 @@ export const metadata: Metadata = fitMeta({
   title: `Selling Up Before You Leave Vietnam: A Six-Week Plan | ${SITE_NAME}`,
   description:
     'When to list, how to price against the market rather than what you paid, what makes a listing sell, and the collection and handover details that decide whether you keep your rental deposit.',
-  alternates: { canonical: '/selling-up-before-you-leave-vietnam' },
+  alternates: { canonical: '/selling-up-before-you-leave-vietnam', ...markdownCopy('/selling-up-before-you-leave-vietnam') },
   ...pageShare({
     title: `Selling Up Before You Leave Vietnam: A Six-Week Plan | ${SITE_NAME}`,
     description:

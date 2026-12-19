@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { markdownCopy } from '@/lib/markdown-copy'
 import { pageShare, fitMeta } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates, marketplaceGuidesExcept } from '@/lib/expat-guides'
@@ -195,7 +196,7 @@ export const metadata: Metadata = fitMeta({
   title: `Furnishing a Home in Vietnam Without Overpaying | ${SITE_NAME}`,
   description:
     'What a landlord should already supply, what is worth buying new, what to buy secondhand, and how to check a used fridge, washing machine or wardrobe before you pay for it.',
-  alternates: { canonical: '/furnishing-a-home-in-vietnam' },
+  alternates: { canonical: '/furnishing-a-home-in-vietnam', ...markdownCopy('/furnishing-a-home-in-vietnam') },
   ...pageShare({
     title: `Furnishing a Home in Vietnam Without Overpaying | ${SITE_NAME}`,
     description:

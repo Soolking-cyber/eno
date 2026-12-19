@@ -1,4 +1,5 @@
 import { PHONE_GUIDES } from './phone-guides'
+import { markdownCopy } from './markdown-copy'
 
 /**
  * THE LONG-FORM ARRIVAL GUIDES — one registry, so a new one cannot be built and then forgotten.
@@ -281,7 +282,7 @@ export const MARKETPLACE_GUIDES: readonly ExpatGuide[] = [
  * ⚠️ A guide with no `pair` gets a bare canonical and NO `languages` key. Emitting a languages map
  * that points a language at a page which does not exist is worse than emitting none.
  */
-export function marketplaceGuideAlternates(slug: string) {
+export function marketplaceGuideAlternates(slug: string): { canonical: string; languages?: { en: string; 'vi-VN': string; 'x-default': string }; types: { 'text/markdown': string } } {
   const self = MARKETPLACE_GUIDES.find((g) => g.slug === slug)
   const pair = self?.pair ? MARKETPLACE_GUIDES.find((g) => g.slug === self.pair) : undefined
   /**
@@ -292,7 +293,7 @@ export function marketplaceGuideAlternates(slug: string) {
    * and nothing looks wrong on either page on its own. Caught in review.
    */
   if (!self || !pair || !self.lang || !pair.lang || self.lang === pair.lang) {
-    return { canonical: expatGuidePath(slug) }
+    return { canonical: expatGuidePath(slug), ...markdownCopy(expatGuidePath(slug)) }
   }
   const en = self.lang === 'en' ? self.slug : pair.slug
   const vi = self.lang === 'vi' ? self.slug : pair.slug
@@ -303,6 +304,7 @@ export function marketplaceGuideAlternates(slug: string) {
       'vi-VN': expatGuidePath(vi),
       'x-default': expatGuidePath(en),
     },
+    ...markdownCopy(expatGuidePath(slug)),
   }
 }
 

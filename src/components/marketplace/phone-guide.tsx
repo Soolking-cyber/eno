@@ -11,6 +11,7 @@ import { articleStrings, swapStrings, type ArticleStrings } from '@/lib/i18n/art
 import { VI_PILOT, folderPath, hasFolderTwin, liveFolderOf, type FolderLang, type ViPilot } from '@/lib/lang-pinned'
 import { titleWithSite } from '@/lib/meta-description'
 import { PHONE_GUIDES, phoneGuidesIn } from '@/lib/phone-guides'
+import { markdownCopy } from '@/lib/markdown-copy'
 import { phoneGuideAlternates } from '@/lib/phone-guide-alternates'
 import { phoneGuideContent } from '@/lib/phone-guides/content'
 import { parsePhoneInline } from '@/lib/phone-guides/inline'
@@ -223,7 +224,7 @@ export function phoneGuideMetadata(slug: string, opts: { titleMax?: number; plai
   const g = doc(slug)
   // `plainSuffix`: "<title> | <site>" as one string, left to withShare to fit, as a page that wrote its title as a template literal
   // (not titleWithSite) always sent; titleWithSite would instead cut a title too wide for a result at a word.
-  return withShare({ title: opts.plainSuffix ? g.title + ' | ' + SITE_NAME : titleWithSite(g.title, SITE_NAME, opts.titleMax), description: g.description, alternates: phoneGuideAlternates(slug) }, { type: 'article' })
+  return withShare({ title: opts.plainSuffix ? g.title + ' | ' + SITE_NAME : titleWithSite(g.title, SITE_NAME, opts.titleMax), description: g.description, alternates: { ...phoneGuideAlternates(slug), ...markdownCopy(`/${slug}`) } }, { type: 'article' })
 }
 
 /* ── language-folder copies of the English guides (step 2 of the phone-guides plan) ────────────────────────────────────── */

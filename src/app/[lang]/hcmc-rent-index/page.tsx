@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { markdownCopy } from '@/lib/markdown-copy'
 import { langAlternatesFor } from '@/lib/lang-alternates'
 import { LocalizedDate } from '@/components/marketplace/localized-date'
 import { pageShare } from '@/lib/site-identity'
@@ -65,12 +66,12 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const metadata: Metadata = {
     title,
     description,
-    alternates: { canonical: PATH },
+    alternates: { canonical: PATH, ...markdownCopy(PATH) },
     ...pageShare({ title, description, url: PATH, ...(chart ? { images: [chartShareImage('hcmc-rent-index', lang, chart.alt)] } : {}) }),
   }
   /** The canonical follows the variant (src/lib/lang-alternates.ts): the Vietnamese render says `/vi/hcmc-rent-index`, with reciprocal hreflang. */
   const twin = langAlternatesFor(PATH, lang, metadata.robots)
-  return twin ? { ...metadata, alternates: twin } : metadata
+  return twin ? { ...metadata, alternates: twin.canonical === PATH ? { ...twin, ...markdownCopy(PATH) } : twin } : metadata
 }
 
 function jsonLd(index: RentIndex | null, lang: string): Record<string, unknown>[] {

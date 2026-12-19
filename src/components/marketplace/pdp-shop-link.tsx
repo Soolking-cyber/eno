@@ -217,7 +217,7 @@ export function PdpShopLink({ name, avatarColor, avatarUrl, isBusiness, business
           <Link href={href} prefetch={false} className="relative min-w-0 tap-44 text-t-h3 text-foreground hover:underline active:opacity-60"><span className="block truncate">{name}</span></Link>
           {officialPartner && <span className="sr-only">{tr('Official partner', 'Đối tác chính thức')}</span>}
           {isBusiness && businessVerified && <BusinessVerifiedBadge />}
-          {bandBadge}
+          {' '}{bandBadge}
         </div>
         {/* The shell's chip: 36px drawn (`-my-1.5` gives 12px back to the 24px line), 44 to tap (PILL_BOX's tap-44). */}
         <Link href={href} prefetch={false} aria-label={tr('Visit shop', 'Vào gian hàng')} className={cn(PILL_BOX, PILL_REST, 'col-start-3 row-start-1 -my-1.5 flex shrink-0 items-center self-center transition-colors')}>
@@ -264,7 +264,7 @@ export function PdpShopLink({ name, avatarColor, avatarUrl, isBusiness, business
           <Link href={href} prefetch={false} className="relative min-w-0 tap-44 text-t-h3 text-foreground hover:underline active:opacity-60"><span className="block truncate">{name}</span></Link>
           {officialPartner && <span className="sr-only">{tr('Official partner', 'Đối tác chính thức')}</span>}
           {isBusiness && businessVerified && <BusinessVerifiedBadge />}
-          {badge}
+          {' '}{badge}
         </div>
         {/* One line held from the server HTML (`min-h-5`), so the client-only "Active …" lands in a box that is there. The
             dots and the clip are the row's (each item carries its dot; a line's first dot is cut). */}
@@ -348,7 +348,7 @@ export function PdpShopLink({ name, avatarColor, avatarUrl, isBusiness, business
               src/lib/linked-seller.ts). A linked reference listing never showed one either.
               (The goods page's phone band leaves the chip out beside its "Linked listing: not verified" line: owner-approved
               2026-11-14, cook r06 "item" — `variant="band"` above. This row, desktop's, keeps it.) */}
-          {badge}
+          {' '}{badge}
         </div>
         {strip.length > 0 && (
           <div className="mt-1 overflow-x-clip">

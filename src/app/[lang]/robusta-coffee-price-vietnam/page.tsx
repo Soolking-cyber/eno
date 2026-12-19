@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { markdownCopy } from '@/lib/markdown-copy'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { langAlternatesFor } from '@/lib/lang-alternates'
@@ -51,12 +52,12 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const metadata: Metadata = {
     title,
     description,
-    alternates: { canonical: PATH },
+    alternates: { canonical: PATH, ...(empty ? {} : markdownCopy(PATH)) },
     ...(empty ? { robots: { index: false, follow: true } } : {}),
     ...pageShare({ title, description, url: PATH, ...(chart ? { images: [chartShareImage('robusta-coffee-price-vietnam', lang, chart.alt)] } : {}) }),
   }
   const twin = langAlternatesFor(PATH, lang, metadata.robots)
-  return twin ? { ...metadata, alternates: twin } : metadata
+  return twin ? { ...metadata, alternates: twin.canonical === PATH ? { ...twin, ...markdownCopy(PATH) } : twin } : metadata
 }
 
 function jsonLd(list: CoffeePriceList | null, lang: string): Record<string, unknown>[] {

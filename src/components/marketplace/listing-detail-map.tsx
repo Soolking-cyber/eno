@@ -23,7 +23,7 @@ function MapPlaceholder() {
     // bold label to #868686 on #f6f6f6 = 3.36:1, a serious axe failure (AA wants 4.5). The
     // Spinner already says "loading", so the pulse was redundant with it anyway; ink-4 is the
     // token documented as AA on both white and bg-tint for exactly this kind of small meta text.
-    <div className="w-full h-full bg-tint flex flex-col items-center justify-center gap-2 select-none">
+    <div data-md-skip="" className="w-full h-full bg-tint flex flex-col items-center justify-center gap-2 select-none">
       <Spinner size="md" />
       <span className="text-3xs font-bold text-ink-4">
         <Tr text="Loading map…" />

@@ -115,10 +115,10 @@ export function TeachingJobsBoard({ board }: { board: TeachingBoard }) {
                   <Row key={j.id} className="py-0">
                     <Link href={`/listings/${j.id}`} prefetch={false} className="group relative grid grid-cols-[minmax(0,1fr)_1rem] items-center gap-x-3 py-4">
                       <span className={due ? 'min-w-0 sm:pr-44' : 'min-w-0'}>
-                        <span className="block text-base font-bold text-foreground group-hover:text-accent-foreground [overflow-wrap:anywhere]">{j.title}</span>
+                        <span className="block text-base font-bold text-foreground group-hover:text-accent-foreground [overflow-wrap:anywhere]">{j.title}</span>{' '}
                         {/* The pay, where a posting states one, on its own line under the title, as a price sits under a card's title; the
                             employer, source and apply-by date follow (2026-11-06 audit: the pay sat mid-sentence in the line below). */}
-                        {j.pay && <span className="mt-1 block text-sm font-semibold text-foreground [overflow-wrap:anywhere]">{j.pay}</span>}
+                        {j.pay && <span className="mt-1 block text-sm font-semibold text-foreground [overflow-wrap:anywhere]">{j.pay}</span>}{' '}
                         {/* No line when the pay was all it held: an empty block left a 4px gap under the pay (2026-11-06 gate review). The
                             apply-by date in the title's ink, on one line, so a reader running down the list picks out each row's deadline;
                             the employer and the source stay in body ink (2026-11-07 audit). From sm a date alone leaves this line nothing

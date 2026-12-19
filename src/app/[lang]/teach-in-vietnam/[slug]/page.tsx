@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { markdownCopy } from '@/lib/markdown-copy'
 import { sharesTitleHead } from '@/lib/shared-title-heads'
 import { notFound } from 'next/navigation'
 import { SITE_NAME } from '@/lib/edition'
@@ -65,7 +66,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: path, ...(languages ? { languages } : {}) },
+    alternates: { canonical: path, ...(languages ? { languages } : {}), ...(folder ? {} : markdownCopy(plain)) },
     // Discover's large image preview and nothing else: index and follow stay the default (robots.ts).
     robots: TEACH_ROBOTS,
     // The guide's own share card (share-cards.ts), not the marketplace's — og:image and, through pageShare, twitter:image.

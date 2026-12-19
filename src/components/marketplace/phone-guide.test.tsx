@@ -116,7 +116,7 @@ describe('phoneGuideMetadata', () => {
   it('the JSON\'s title with the site name while it fits, its description, the hreflang pair', () => {
     const m = phoneGuideMetadata('vat-refund-phone-vietnam')
     expect(m.title).toMatch(/^VAT refund on a phone in Vietnam/)
-    expect(m.alternates).toEqual({ canonical: '/vat-refund-phone-vietnam', languages: { en: '/vat-refund-phone-vietnam', 'vi-VN': '/hoan-thue-vat-mua-dien-thoai', 'x-default': '/vat-refund-phone-vietnam' } })
+    expect(m.alternates).toEqual({ canonical: '/vat-refund-phone-vietnam', languages: { en: '/vat-refund-phone-vietnam', 'vi-VN': '/hoan-thue-vat-mua-dien-thoai', 'x-default': '/vat-refund-phone-vietnam' }, types: { 'text/markdown': '/vat-refund-phone-vietnam.md' } })
     expect(String(m.description)).toMatch(/^How the Vietnamese airport VAT refund works/)
     expect(phoneGuideMetadata('best-place-to-buy-iphone-vietnam', { titleMax: 60 }).title).toBe('Best Place to Buy an iPhone in Vietnam: New or Used')
   })

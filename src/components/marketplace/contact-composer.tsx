@@ -33,6 +33,17 @@ const MAX_DISCOUNT = 50 // % off the asking price the slider allows
 export { COMPOSE_KEY } from '@/lib/quick-contact' // re-export: the key + writer live in the lib
 
 /**
+ * A figure of the reader's own sample offer ("23,750,000 đ", "−5%"), never a fact about the listing.
+ * ⛔ WHILE SIGN-IN IS UNKNOWN IT IS DRAWN, NOT WRITTEN (2026-12-20): the panel is in the HTML every visitor gets (hidden for a
+ * guest, by the cookie), so programs that read a page's text, ChatGPT's reader among them, met "Your offer 23,750,000 đ −5%" on a
+ * 25,000,000 đ home as if it were a price. The same characters come from an attribute until the answer arrives, then as text: same
+ * box, same ink, nothing moves.
+ */
+function SampleFigure({ text, drawn }: { text: string; drawn: boolean }) {
+  return drawn ? <span data-sample={text} className="before:content-[attr(data-sample)]" /> : <>{text}</>
+}
+
+/**
  * Unified contact + offer on the listing detail. No typing required: the SellerCard's
  * "Chat now" sends the canned opener ("Hi! Is this still available?") straight through
  * — one tap to a live thread. Below it, on any negotiable listing, the offer slider is
@@ -502,10 +513,10 @@ export function ContactComposer({
       <div className="rounded-2xl bg-accent p-3">
         <span className="text-xs font-semibold text-body">{tr('Your offer', 'Giá đề nghị')}</span>
         <div className="mt-1 flex items-baseline gap-2">
-          <span className="text-2xl font-bold text-price tabular-nums">{formatMoneyFull(offerPrice, currency, locale)}</span>
+          <span className="text-2xl font-bold text-price tabular-nums"><SampleFigure text={formatMoneyFull(offerPrice, currency, locale)} drawn={loading} /></span>
           {/* text-body, not muted-foreground: muted was under AA on the bg-accent tint (4.16:1 at #737373 —
               axe caught it on the PDP). Since 2026-11-12 muted (#595959) is 6.14:1 there; body stays the louder ink. */}
-          <span className="text-xs font-semibold text-body">−{discount}%</span>
+          <span className="text-xs font-semibold text-body"><SampleFigure text={`−${discount}%`} drawn={loading} /></span>
         </div>
         <EnoSlider
           min={0} max={MAX_DISCOUNT} step={1} value={discount}
@@ -515,7 +526,7 @@ export function ContactComposer({
         />
         <div className="flex justify-between text-3xs font-medium text-ink-4">
           <span>{tr('Asking', 'Giá rao')}: {formatMoneyFull(price!, currency, locale)}</span>
-          <span>−{MAX_DISCOUNT}%</span>
+          <span><SampleFigure text={`−${MAX_DISCOUNT}%`} drawn={loading} /></span>
         </div>
         <div className="mt-3 flex gap-2">
           {/* ⚠️ THE SAME BUSY CONTRACT AS chatButton ABOVE, NOW ON BOTH BUTTONS OF THIS ROW: the one pressed shows
@@ -531,7 +542,7 @@ export function ContactComposer({
             className="flex min-h-11 min-w-0 basis-[70%] items-center justify-center gap-2 rounded-xl py-2.5 text-sm transition active:scale-[0.96] cursor-pointer aria-disabled:cursor-wait"
           >
             <Send className="h-4 w-4 shrink-0" />
-            <span className="truncate">{tr('Send offer', 'Gửi đề nghị')} · {formatMoneyFull(offerPrice, currency, locale)}</span>
+            <span className="truncate">{tr('Send offer', 'Gửi đề nghị')} · <SampleFigure text={formatMoneyFull(offerPrice, currency, locale)} drawn={loading} /></span>
           </Button>
           <Button
             type="button"

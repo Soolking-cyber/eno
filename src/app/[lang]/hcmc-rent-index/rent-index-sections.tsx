@@ -177,6 +177,8 @@ export function Headline({ index, locale }: { index: RentIndex; locale: MoneyLoc
  * Figures are tabular and right-aligned on desktop, so the medians line up by digit down a column.
  */
 function Cell({ s, heading, locale }: { s: Stats; heading: ReactNode; locale: MoneyLocale }) {
+  // ⚠️ THE `{' '}` BETWEEN THE LINES OF A CELL (2026-12-20): the lines are stacked by CSS alone, so a program reading the page's
+  // text got "4,500,000 đ3,592 listings" — one wrong number. A space between two blocks draws nothing.
   const label = <span className="block text-t-meta font-semibold text-muted-foreground md:hidden">{heading}</span>
   // From xl a cell reads 16px, 14px, 14px — the median, its middle half, its count — where it was 14px over two 12px lines: the
   // range and the count are the evidence behind each figure, and the judges kept finding them small and pale (2026-11-06 audit).
@@ -190,8 +192,8 @@ function Cell({ s, heading, locale }: { s: Stats; heading: ReactNode; locale: Mo
   if (!publishable(s)) {
     return (
       <td className="min-w-0 align-top max-md:flex max-md:flex-col md:py-2 md:pl-4 md:text-right">
-        {label}
-        <span className="block font-semibold text-muted-foreground xl:text-base">—</span>
+        {label}{' '}
+        <span className="block font-semibold text-muted-foreground xl:text-base">—</span>{' '}
         {/* From md, an empty line where a figure's range sits, so this count is level with the counts beside it (it sat a line high). */}
         <span aria-hidden className="hidden text-t-meta md:block xl:text-sm">&nbsp;</span>
         {listed}
@@ -200,9 +202,9 @@ function Cell({ s, heading, locale }: { s: Stats; heading: ReactNode; locale: Mo
   }
   return (
     <td className="min-w-0 align-top max-md:flex max-md:flex-col md:py-2 md:pl-4 md:text-right">
-      {label}
-      <span className="block whitespace-nowrap font-bold tabular-nums text-foreground xl:text-base">{shown(s.median, locale)}</span>
-      <span className="block text-t-meta tabular-nums text-body md:whitespace-nowrap xl:text-sm">{shown(s.p25!, locale)} – {shown(s.p75!, locale)}</span>
+      {label}{' '}
+      <span className="block whitespace-nowrap font-bold tabular-nums text-foreground xl:text-base">{shown(s.median, locale)}</span>{' '}
+      <span className="block text-t-meta tabular-nums text-body md:whitespace-nowrap xl:text-sm">{shown(s.p25!, locale)} – {shown(s.p75!, locale)}</span>{' '}
       {listed}
     </td>
   )
@@ -212,10 +214,10 @@ function Cell({ s, heading, locale }: { s: Stats; heading: ReactNode; locale: Mo
 function DistrictNote({ d }: { d: DistrictRow }) {
   if (d.slug === 'thu-duc') {
     // 12px in body ink: what the row holds is the source note behind its figures (2026-11-07 audit: small and pale).
-    return <span className="block text-t-meta font-normal text-body"><Tr text="All of Thu Duc City, including listings still labelled District 2 or 9" /></span>
+    return <>{' '}<span className="block text-t-meta font-normal text-body"><Tr text="All of Thu Duc City, including listings still labelled District 2 or 9" /></span></>
   }
   if (d.partOf) {
-    return <span className="block text-t-meta font-normal text-body"><Tr text="Listings labelled with the former district name; also counted in Thu Duc City" /></span>
+    return <>{' '}<span className="block text-t-meta font-normal text-body"><Tr text="Listings labelled with the former district name; also counted in Thu Duc City" /></span></>
   }
   return null
 }
@@ -280,6 +282,7 @@ export function DistrictTable({ index, lang, locale }: { index: RentIndex; lang:
                   {/* THE JOURNEY (task 18): this district's rent check and its homes listed now, in the explorer's own filters. Calculator
                       states and filtered lists are not pages (they canonicalise to the bare tool / `/`), so rel="nofollow". Only at the floor,
                       like the link above. */}
+                  {isIndexableCount(d.total) && ' '}
                   {isIndexableCount(d.total) && (
                     <span className="mt-1 flex flex-wrap gap-x-3 text-t-meta font-semibold">
                       {/* Only while the rent check reads a state (rentCheckJourneyOn): off, this link could not open the row's district. */}
@@ -287,7 +290,7 @@ export function DistrictTable({ index, lang, locale }: { index: RentIndex; lang:
                         <Link href={rentCheckHref({ district: d.slug, kind: 'apartment', budget: null }, lang)} rel="nofollow" prefetch={false} className="text-accent-foreground hover:underline">
                           <Bilingual en="Check a rent" vi="Kiểm tra giá thuê" />
                         </Link>
-                      )}
+                      )}{' '}
                       <Link href={homesHref({ district: d.slug, kind: 'apartment', budget: null }, lang)} rel="nofollow" prefetch={false} className="text-accent-foreground hover:underline">
                         <Bilingual en="Apartments listed now" vi="Căn hộ đang đăng" />
                       </Link>

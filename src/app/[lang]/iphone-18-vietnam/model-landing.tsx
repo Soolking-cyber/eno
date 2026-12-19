@@ -1,4 +1,5 @@
 import { SITE_NAME } from '@/lib/edition'
+import { markdownCopy } from '@/lib/markdown-copy'
 import { Tr } from '@/context/language-context'
 import { formatMoneyFull } from '@/lib/vnd'
 import { SeoLanding, type SeoContent } from '@/components/marketplace/seo-landing'
@@ -181,7 +182,7 @@ export const modelMeta = (cfg: ModelPageConfig, description: string) => ({
   title: cfg.title ?? `${cfg.h1} | ${SITE_NAME}`,
   // Within a result (Seobility crawl 4, 2026-11-25: three model pages at 1,240–1,262 px of 1,000); the card keeps it all.
   description: sentenceDescription(description),
-  alternates: { canonical: `/${cfg.slug}` },
+  alternates: { canonical: `/${cfg.slug}`, ...markdownCopy(`/${cfg.slug}`) },
   ...pageShare({ title: cfg.h1, description }),
 })
 

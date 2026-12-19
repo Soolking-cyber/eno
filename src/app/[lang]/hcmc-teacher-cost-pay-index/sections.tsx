@@ -162,8 +162,8 @@ function ShareCell({ cell, f, heading }: { cell: RentCell | undefined; f: CellFi
   if (!f) {
     return (
       <td className="min-w-0 align-top max-md:flex max-md:flex-col md:py-2 md:pl-4 md:text-right">
-        {label}
-        <span className="block font-semibold text-muted-foreground xl:text-base">—</span>
+        {label}{' '}
+        <span className="block font-semibold text-muted-foreground xl:text-base">—</span>{' '}
         {/* From md, an empty line where a figure's median sits, so this count is level with the counts beside it (it sat a line high). */}
         <span aria-hidden className="hidden text-t-meta md:block xl:text-sm">&nbsp;</span>
         {listed}
@@ -172,9 +172,10 @@ function ShareCell({ cell, f, heading }: { cell: RentCell | undefined; f: CellFi
   }
   return (
     <td className="min-w-0 align-top max-md:flex max-md:flex-col md:py-2 md:pl-4 md:text-right">
-      {label}
-      <span className="block whitespace-nowrap font-bold tabular-nums text-foreground xl:text-base">{shareText(f.shareWhole)}</span>
-      <span className="block whitespace-nowrap text-t-meta tabular-nums text-body xl:text-sm">{shown(f.cell.medianVnd)}</span>
+      {/* The spaces keep the stacked lines apart for a program reading the text, as in the Rent Index's Cell. */}
+      {label}{' '}
+      <span className="block whitespace-nowrap font-bold tabular-nums text-foreground xl:text-base">{shareText(f.shareWhole)}</span>{' '}
+      <span className="block whitespace-nowrap text-t-meta tabular-nums text-body xl:text-sm">{shown(f.cell.medianVnd)}</span>{' '}
       {listed}
     </td>
   )
@@ -183,8 +184,8 @@ function ShareCell({ cell, f, heading }: { cell: RentCell | undefined; f: CellFi
 /** Thủ Đức is the union of its own rows and Districts 2 and 9, so each of those rows says so (as on the Rent Index). */
 function DistrictNote({ slug, partOf }: { slug: string; partOf: string | null }) {
   // 12px in body ink, as on the Rent Index (2026-11-07 audit: the source note read small and pale). Classes only.
-  if (slug === 'thu-duc') return <span className="block text-t-meta font-normal text-body">All of Thu Duc City, including listings still labelled District 2 or 9</span>
-  if (partOf) return <span className="block text-t-meta font-normal text-body">Listings labelled with the former district name; also counted in Thu Duc City</span>
+  if (slug === 'thu-duc') return <>{' '}<span className="block text-t-meta font-normal text-body">All of Thu Duc City, including listings still labelled District 2 or 9</span></>
+  if (partOf) return <>{' '}<span className="block text-t-meta font-normal text-body">Listings labelled with the former district name; also counted in Thu Duc City</span></>
   return null
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { markdownCopy } from '@/lib/markdown-copy'
 import { notFound } from 'next/navigation'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { pageShare } from '@/lib/site-identity'
@@ -31,7 +32,7 @@ export function generateMetadata(): Metadata {
   return {
     title: TITLE,
     description: DESCRIPTION,
-    alternates: { canonical: TEACHER_COST_INDEX_PATH },
+    alternates: { canonical: TEACHER_COST_INDEX_PATH, ...markdownCopy(TEACHER_COST_INDEX_PATH) },
     ...pageShare({ title: TITLE, description: DESCRIPTION, url: TEACHER_COST_INDEX_PATH }),
   }
 }

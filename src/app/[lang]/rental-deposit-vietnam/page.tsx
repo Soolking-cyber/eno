@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { markdownCopy } from '@/lib/markdown-copy'
 import { pageShare, fitMeta } from '@/lib/site-identity'
 import { SITE_NAME } from '@/lib/edition'
 import { guideDates, marketplaceGuidesExcept } from '@/lib/expat-guides'
@@ -401,7 +402,7 @@ export const metadata: Metadata = fitMeta({
   title: titleWithSite(`Rental Deposit in Vietnam: What Is Fair and How to Get It Back`, SITE_NAME),
   description:
     'What a rental deposit in Vietnam covers, where the fair wear and tear line sits in this climate, real secondhand replacement prices to answer a deduction with, and what to do when a landlord does not return it.',
-  alternates: { canonical: '/rental-deposit-vietnam' },
+  alternates: { canonical: '/rental-deposit-vietnam', ...markdownCopy('/rental-deposit-vietnam') },
   ...pageShare({
     title: titleWithSite(`Rental Deposit in Vietnam: What Is Fair and How to Get It Back`, SITE_NAME),
     description:

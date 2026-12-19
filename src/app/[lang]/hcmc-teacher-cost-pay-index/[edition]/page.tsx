@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { markdownCopy } from '@/lib/markdown-copy'
 import { notFound } from 'next/navigation'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { pageShare } from '@/lib/site-identity'
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${TEACHER_COST_INDEX_NAME}, ${month} | ${SITE_NAME}`
   const description = `The ${month} edition: what Ho Chi Minh City apartment rents take from a full-time English teacher's modelled take-home pay, by district. Free to cite.`
   const canonical = e.edition === EDITIONS[0].edition ? TEACHER_COST_INDEX_PATH : editionPath(e.edition)
-  return { title, description, alternates: { canonical }, ...pageShare({ title, description, url: canonical }) }
+  return { title, description, alternates: { canonical, ...markdownCopy(canonical) }, ...pageShare({ title, description, url: canonical }) }
 }
 
 export default async function TeacherCostIndexEditionPage({ params }: Props) {

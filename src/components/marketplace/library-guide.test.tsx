@@ -177,7 +177,7 @@ describe('a page in the general guide library', () => {
     // Each live language folder names its copy too, and then the English is the default (lang-pinned.ts LIVE_FOLDERS).
     const folders = folderLanguages('/guides/rent-a-bike')
     const expected = { en: '/guides/rent-a-bike', vi: '/huong-dan/thue-xe', ...folders, ...(Object.keys(folders).length ? { 'x-default': '/guides/rent-a-bike' } : {}) }
-    expect(m.alternates).toEqual({ canonical: '/huong-dan/thue-xe', languages: expected })
+    expect(m.alternates).toEqual({ canonical: '/huong-dan/thue-xe', languages: expected, types: { 'text/markdown': '/huong-dan/thue-xe.md' } })
   })
 
   it('hands the article its approval on record and its sources: the day it was approved, linked to the hub\'s "How these are made"', async () => {
