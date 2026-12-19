@@ -33,12 +33,6 @@ jobs:
         with:
           node-version: 24
 
-      # Bun installs the packages (owner 2026-12-19: Bun replaces npm; bun.lock is the lockfile). Node 24 above still runs
-      # the steps that have not moved to Bun yet.
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: 1.5.0
-
       # ⚠️ node_modules IS CACHED, and that is the actual fix. A package-manager cache (npm's ~/.npm, before
       # 2026-12-19) only covers registry tarballs — but `ffmpeg-static`'s install script downloads a
       # SEPARATE GitHub release binary, which that cache never covers, so every single push
@@ -52,6 +46,13 @@ jobs:
           path: node_modules
           key: node-modules-${{ runner.os }}-bun1.5.0-${{ hashFiles('bun.lock') }}
 
+      # Bun installs the packages (owner 2026-12-19: Bun replaces npm; bun.lock is the lockfile). Only on a cache miss:
+      # nothing else in this job runs Bun yet, and setup-bun downloads from GitHub when it has no cached binary.
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        with:
+          bun-version: 1.5.0
+
       # Only runs on a cache MISS (a lockfile change). Retried, because the download it makes
       # is a third-party CDN fetch that fails transiently — and `--ignore-scripts` is NOT an
       # option here: esbuild, sharp and unrs-resolver all need their install scripts, so
@@ -63,7 +64,7 @@ jobs:
         run: |
           ok=0
           for i in 1 2 3; do
-            if timeout 900 bun install --frozen-lockfile; then ok=1; break; fi
+            if timeout -k 30 300 bun install --frozen-lockfile; then ok=1; break; fi
             echo "bun install failed (attempt $i/3) — retrying in $((i * 15))s"
             # Start each retry from empty, as `npm ci` did: this node_modules is CACHED under the bun.lock key, so a
             # half-installed one would be restored on every run until the lockfile changes. The test after the loop
@@ -197,12 +198,6 @@ jobs:
         with:
           node-version: 24
 
-      # Bun installs the packages (owner 2026-12-19: Bun replaces npm; bun.lock is the lockfile). Node 24 above still runs
-      # the steps that have not moved to Bun yet.
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: 1.5.0
-
       - name: Cache node_modules
         id: node-modules-cache
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
@@ -210,12 +205,19 @@ jobs:
           path: node_modules
           key: node-modules-${{ runner.os }}-bun1.5.0-${{ hashFiles('bun.lock') }}
 
+      # Bun installs the packages (owner 2026-12-19: Bun replaces npm; bun.lock is the lockfile). Only on a cache miss:
+      # nothing else in this job runs Bun yet, and setup-bun downloads from GitHub when it has no cached binary.
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        if: steps.node-modules-cache.outputs.cache-hit != 'true'
+        with:
+          bun-version: 1.5.0
+
       - name: Install dependencies
         if: steps.node-modules-cache.outputs.cache-hit != 'true'
         run: |
           ok=0
           for i in 1 2 3; do
-            if timeout 900 bun install --frozen-lockfile; then ok=1; break; fi
+            if timeout -k 30 300 bun install --frozen-lockfile; then ok=1; break; fi
             echo "bun install failed (attempt $i/3) — retrying in $((i * 15))s"
             # Start each retry from empty, as `npm ci` did: this node_modules is CACHED under the bun.lock key, so a
             # half-installed one would be restored on every run until the lockfile changes. The test after the loop

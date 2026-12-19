@@ -176,5 +176,6 @@ data/demand-queue.json
 /public/_avatarkit/
 /public/assets/
 
-# Bun replaced npm on 2026-12-19: bun.lock is the lockfile. A stray `npm install` writes this file; never commit it.
+# Bun replaced npm on 2026-12-19: bun.lock is the lockfile. A stray `npm install` writes this file (and fills node_modules
+# from unlocked ranges: run `bun install` after one); never commit it.
 /package-lock.json

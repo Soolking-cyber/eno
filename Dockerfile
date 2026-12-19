@@ -9,8 +9,8 @@
 FROM node:24-slim AS deps
 WORKDIR /app
 # Bun installs the packages (owner 2026-12-19: Bun replaces npm; bun.lock is the lockfile). Its binary comes from Bun's
-# official Debian image at an exact version; Node still runs the build and the server until those steps move to Bun.
-COPY --from=oven/bun:1.5.0-slim /usr/local/bin/bun /usr/local/bin/bun
+# official Debian image, pinned by digest so a re-pushed tag cannot change it; Node still runs the build and the server until those steps move to Bun.
+COPY --from=oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d /usr/local/bin/bun /usr/local/bin/bun
 # prisma.config.ts EAGERLY resolves env('DIRECT_URL') when the CLI loads it, and
 # postinstall runs `prisma generate` — generate never connects, so a placeholder
 # satisfies the config here. The real value arrives in the builder stage's secret.
@@ -23,14 +23,14 @@ COPY package.json bun.lock bunfig.toml ./
 COPY prisma ./prisma
 COPY prisma.config.ts ./
 # ⚠️ RESILIENT install. The build box has recurring transient registry network stalls that hang or abort the
-# install and lose a whole deploy (three times with npm, 2026-09-02/03). Each attempt gets 15 minutes (`timeout`: a stall
+# install and lose a whole deploy (three times with npm, 2026-09-02/03). Each attempt gets 10 minutes (`timeout`: a stall
 # that never exits would otherwise hold the build forever), and a failed attempt's node_modules is DELETED before the next,
 # so each retry starts clean as `npm ci` did. (Measured 2026-12-19: Bun re-ran ffmpeg-static's failed download on a retry
 # even without the wipe; the wipe keeps that from being something a later Bun can change.) The `test`s then prove the two
 # things the install scripts make, the ffmpeg binary and the Prisma client, exist. --frozen-lockfile fails instead of
 # re-resolving when package.json and bun.lock disagree.
 RUN ok=0; for i in 1 2 3; do \
-      if timeout 900 bun install --frozen-lockfile; then ok=1; break; fi; \
+      if timeout -k 30 600 bun install --frozen-lockfile; then ok=1; break; fi; \
       echo "bun install failed (attempt $i/3)"; rm -rf node_modules; sleep $((i * 10)); \
     done; \
     [ "$ok" = 1 ] && test -x node_modules/ffmpeg-static/ffmpeg && test -f src/generated/prisma/client.ts
