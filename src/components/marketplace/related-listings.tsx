@@ -16,15 +16,22 @@ import type { SerializedListingCard } from '@/lib/types'
 /** The goods sheet's grid below sm holds at most this many cards: three full rows. */
 const PHONE_GRID_CAP = 6
 
+/** A home's first pass: rents from 0.7 to 1.4 times this one's. */
+const RENT_NEAR = { from: 0.7, to: 1.4 } as const
+
 /** "More like this" rail on the listing page — current listing excluded. Fetched CLIENT-side so
  *  the ISR-cached page HTML stays fresh + light, and only once the shelf is ~a viewport away
  *  (IO-gated) so this below-fold call never competes with the gallery LCP image for bandwidth.
  *  Uses the STANDARD grid-matched card size (2/3/4 per view, like the home rails +
  *  "Recently viewed") so all rails read as one family. */
-export function RelatedListings({ listingId, categorySlug, subcategorySlug, brandSlug, model, excludeSellerId, variant = 'pdp', phoneGrid = false, sectionClassName: sectionClassNameProp, after }: {
+export function RelatedListings({ listingId, categorySlug, subcategorySlug, brandSlug, model, district, monthlyRent, excludeSellerId, variant = 'pdp', phoneGrid = false, sectionClassName: sectionClassNameProp, after }: {
   listingId: string; categorySlug: string; subcategorySlug?: string | null; brandSlug?: string | null
-  /** The catalogue model ("A6c"). Read by the 'gone' variant only, whose first pass is brand + model. */
+  /** The catalogue model ("A6c"): with the brand, the first pass on every variant. */
   model?: string | null
+  /** A home's district, as the feed's `?district=` takes it: the first passes of a place for rent. */
+  district?: string | null
+  /** A home's monthly rent in đồng: the first pass stays near it. Null when it is not a monthly price in đồng. */
+  monthlyRent?: number | null
   /**
    * ⚠️ SET ONLY WHEN THE "More from this seller" RAIL IS ACTUALLY ON THE PAGE (it renders nothing under
    * two listings). A single-seller shelf — every tickets-travel row is VinWonders — otherwise drew the
@@ -65,6 +72,9 @@ export function RelatedListings({ listingId, categorySlug, subcategorySlug, bran
    * Three passes, stopping as soon as there are enough: same subcategory AND brand (a Galaxy Watch
    * next to other Galaxy Watches), then same subcategory (any watch), then the old category-wide
    * behaviour so a thin subcategory still fills the rail rather than showing an empty shelf.
+   * ⛔ AND ONE NARROWER PASS IN FRONT (2026-12-20): the same MODEL for goods, the same DISTRICT near the same rent for a home, then that district.
+   * An iPhone 16 Pro Max showed an iPhone 12 first, and a 25-million flat in District 2 a 3.9-million one in Tân Bình and a house in Hà Nam:
+   * the newest of the whole city, because the subcategory pass asked nothing about place.
    * ⚠️ Results ACCUMULATE and dedupe, so a wider pass only ever tops up what a narrower one found
    * — the closest matches keep their place at the front of the rail.
    * ⚠️ ALL PASSES ARE ASKED AT ONCE, AND MERGED IN PASS ORDER, NOT ARRIVAL ORDER. Awaited one after another, two or
@@ -91,6 +101,10 @@ export function RelatedListings({ listingId, categorySlug, subcategorySlug, bran
     const isRentals = categorySlug === 'rentals'
     const vehicleHire = isRentals && !!subcategorySlug && VEHICLE_RENTAL_SUBCATS.includes(subcategorySlug)
     const wide = vehicleHire ? null : isRentals ? `${cat}&${PLACES_KIND_PARAM.key}=${PLACES_KIND_PARAM.value}` : cat
+    const shelf = subcategorySlug ? `&subcategory=${encodeURIComponent(subcategorySlug)}` : ''
+    // A home's own shelf, in its district when it names one (a home without a district is still matched by its rent).
+    const home = isRentals && !vehicleHire && subcategorySlug && (district || monthlyRent)
+      ? `${cat}${shelf}${district ? `&district=${encodeURIComponent(district)}` : ''}` : null
     const scopes = (variant === 'gone'
       /**
        * ⛔ THE GONE PAGE OFFERS SECOND-HAND ONLY: `condition=used` on EVERY pass (the feed's one definition
@@ -112,6 +126,10 @@ export function RelatedListings({ listingId, categorySlug, subcategorySlug, bran
           subcategorySlug ? cat : null,
         ].filter(Boolean).map((s) => `${s}&condition=used`)
       : [
+          // On its own shelf: a case "for iPhone 16" leads with cases, not with the phone.
+          brandSlug && model ? `${cat}${shelf}&brand=${encodeURIComponent(brandSlug)}&model=${encodeURIComponent(model)}` : null,
+          home && monthlyRent ? `${home}&priceMin=${Math.round(monthlyRent * RENT_NEAR.from)}&priceMax=${Math.round(monthlyRent * RENT_NEAR.to)}` : null,
+          home && district ? home : null,
           subcategorySlug && brandSlug ? `${cat}&subcategory=${encodeURIComponent(subcategorySlug)}&brand=${encodeURIComponent(brandSlug)}` : null,
           subcategorySlug ? `${cat}&subcategory=${encodeURIComponent(subcategorySlug)}` : null,
           wide,
@@ -160,7 +178,7 @@ export function RelatedListings({ listingId, categorySlug, subcategorySlug, bran
        * the previous answer must not stay (another listing's rail, or cards this one excludes), so it settles as the
        * empty rail, as a first load with no answer does (the skeleton must not wait forever).
        */
-      const question = JSON.stringify([listingId, categorySlug, subcategorySlug, brandSlug, model, variant, excludeSellerId])
+      const question = JSON.stringify([listingId, categorySlug, subcategorySlug, brandSlug, model, district, monthlyRent, variant, excludeSellerId])
       const sameQuestion = shownFor.current === question
       if (answered) shownFor.current = question
       setItems((shown) => (answered || shown === null || !sameQuestion ? next : shown))
@@ -169,7 +187,7 @@ export function RelatedListings({ listingId, categorySlug, subcategorySlug, bran
       off = true
       ac.abort()
     }
-  }, [near, categorySlug, subcategorySlug, brandSlug, model, variant, listingId, excludeSellerId, lang])
+  }, [near, categorySlug, subcategorySlug, brandSlug, model, district, monthlyRent, variant, listingId, excludeSellerId, lang])
 
   const title = variant === 'gone'
     ? tr('Similar second-hand listings', 'Tin tương tự đã qua sử dụng')

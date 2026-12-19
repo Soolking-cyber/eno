@@ -12,6 +12,7 @@ import { isListingImageUrl, isMockImageUrl } from '@/lib/listing-image'
 import { Tr } from '@/context/language-context'
 import { LocalizedTitle } from './listing-content'
 import { localizedHref } from '@/lib/lang-pinned'
+import { similarHome } from '@/lib/similar-home'
 import type { SerializedListing, SerializedListingCard } from '@/lib/types'
 import { Button } from '@/components/ui/button'
 
@@ -112,6 +113,8 @@ export function SoldListing({
             categorySlug={listing.category.slug}
             subcategorySlug={listing.subcategorySlug}
             brandSlug={listing.brandSlug}
+            model={listing.model}
+            {...similarHome({ ...listing, categorySlug: listing.category.slug, subcategorySlug: listing.subcategorySlug ?? null, district: listing.district ?? null })}
             excludeSellerId={moreFromSeller.length >= 2 ? listing.sellerId : undefined}
             variant="sold"
           />

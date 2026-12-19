@@ -91,7 +91,10 @@ describe('a page in the general guide library', () => {
     expect(html, 'not live yet: its words, no link').not.toContain('href="/guides/not-yet"')
     expect(html).toContain('A later one')
     expect(html, 'the wrong language address is not a page').not.toContain('href="/guides/thue-xe"')
-    expect(html).toContain('data-related="/guides/rent-a-bike"')
+    // The candidates are the live guides of its own kind and language (src/lib/guides/related.ts), itself left out.
+    const related = html.match(/data-related="([^"]*)"/)![1].split(' ')
+    expect(related).toContain('/guides/rent-a-bike')
+    for (const p of ['/guides/linking', '/guides/not-yet', '/guides/unreviewed', '/huong-dan/thue-xe']) expect(related, p).not.toContain(p)
   })
 
   it('each language has its own list of its own guides, and they point at each other', async () => {

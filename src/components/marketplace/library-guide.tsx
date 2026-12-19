@@ -6,17 +6,19 @@ import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { guideContent } from '@/lib/guides/content'
 import { GUIDE_BASE, guideBlurb, guideDates, guideEntry, guideLabel, guidePath, isGuideListed, isGuideLive, liveGuides } from '@/lib/guides/registry'
 import { pageShare, withinResult } from '@/lib/site-identity'
-import { guideEntry as teachEntry, isLive as teachLive, isLiveTeachHref, teachPath } from '@/lib/teach-guides/registry'
+import { isLiveTeachHref } from '@/lib/teach-guides/registry'
 import { requestNow } from '@/lib/teach-guides/request-clock'
 import { TEACH_ROBOTS } from '@/lib/teach-guides/robots'
 import Link from 'next/link'
 import { ChevronRight } from '@/components/ui/icons'
 import { Rows, Row } from '@/components/ui/rows'
 import { AdSenseSlot } from './adsense-slot'
-import { GuidePromoShelf } from './guide-promo'
+import { GuideMoreShelf, GuidePromoShelf } from './guide-promo'
 import { RENTAL_JOURNEY_GUIDES, RentalJourneyLinks } from './rental-journey-links'
 import { SELLER_JOURNEY_GUIDES, SellerJourneyLinks } from './seller-journey-links'
 import { guidePromo } from '@/lib/guides/promo'
+import { guideRelated } from '@/lib/guides/related'
+import { keepReading, type RelatedLink } from './seo-article-related'
 import { HereLink, P, SeoArticle, type ArticleContent, type ArticleSection } from './seo-article'
 import { GuideFigure, TeachKeyPoints, teachGuideSections } from './teach-guide-body'
 import { guideImageSrc, readingMinutes, storedSize } from '@/lib/guides/guide-images'
@@ -71,24 +73,20 @@ const folderFor = (seg: string | undefined, lang: Lang, path: string): FolderLan
   return folder && hasFolderTwin(path, folder) ? folder : null
 }
 
-/** A related guide on a folder page: its own title and blurb in the language, at its folder address; one without a copy is left out. */
-async function folderRelated(slugs: readonly string[], folder: FolderLang, now: Date) {
+/**
+ * A related guide on a folder page: its own title and blurb in the language, at its folder address; one without a copy is left out. Picked BEFORE its words
+ * are read (each card reads one file), from the library's and the teaching guides only: the hand-written pages keep their copy elsewhere.
+ */
+async function folderRelated(cards: readonly RelatedLink[], self: { canonical: string; h1: string }, folder: FolderLang) {
   // A card's own name is in the folder's copy (article-chrome/cards.json) where the guide's title differs from it.
   await primeFolderCopy(folder)
-  const rows = await Promise.all(slugs.flatMap((s) => relatedLink(s, now).map((r) => ({ ...r, slug: s }))).map(async (r) => {
-    if (!hasFolderTwin(r.href, folder)) return []
-    const words = await articleStrings(folder, guideEntry(r.slug) ? 'guides' : 'teach-in-vietnam', r.slug)
+  const copied = cards.filter((r) => r.href.split('/').length === 3 && hasFolderTwin(r.href, folder))
+  const rows = await Promise.all(keepReading(copied, self).map(async (r) => {
+    const slug = r.href.split('/').pop()!
+    const words = await articleStrings(folder, r.href.startsWith(`${GUIDE_BASE.en}/`) ? 'guides' : 'teach-in-vietnam', slug)
     return [{ href: folderPath(folder, r.href), label: words[r.label] ?? folderText(r.label, folder), blurb: words[r.blurb] ?? folderText(r.blurb, folder) }]
   }))
   return rows.flat()
-}
-
-/** A related slug is this library's first, then the teach library's. One that is not live, or is unlisted (registry.ts UNLISTED_GUIDES), is left out. */
-function relatedLink(slug: string, now: Date) {
-  const own = guideEntry(slug)
-  if (own) return isGuideLive(own, now) && isGuideListed(own) ? [{ href: guidePath(own), label: guideLabel(own), blurb: guideBlurb(own) }] : []
-  const teach = teachEntry(slug)
-  return teach && teachLive(teach, now) ? [{ href: teachPath(teach.slug), label: teach.label, blurb: teach.blurb }] : []
 }
 
 function load(slug: string, lang: Lang, now: Date) {
@@ -332,6 +330,7 @@ export async function LibraryGuide({ slug, lang, seg }: { slug: string; lang: La
   const pair = entry.pair ? guideEntry(entry.pair) : null
   // What the guide sells, under its intro (src/lib/guides/promo.ts): read from the slug, the same on every language's page.
   const promo = guidePromo(slug)
+  const related = guideRelated(slug, lang, hit.guide.related, now)
   const content: ArticleContent = {
     eyebrow: guide.eyebrow,
     h1: guide.h1,
@@ -358,6 +357,7 @@ export async function LibraryGuide({ slug, lang, seg }: { slug: string; lang: La
       </>
     ),
     sections: teachGuideSections(guide, liveHref, shown, { outline: true, figures: true, words }),
+    ...(promo?.topic ? { afterSections: <GuideMoreShelf promo={promo} slug={slug} className="mt-14" /> } : {}),
     readingMinutes: readingMinutes(guide, lang),
     // The approval on record (registry `reviewed`, digest-checked in src/lib/guides/content.ts), linked to the hub's "How these are made".
     // Never older than the page's own "Updated" date: an approval from before the last change would not be an approval of this text.
@@ -365,7 +365,8 @@ export async function LibraryGuide({ slug, lang, seg }: { slug: string; lang: La
     citations: guide.sources.map((src) => ({ name: src.title, url: src.url })),
     ...(heroSrc(guide) ? { image: [heroSrc(guide)!] } : {}),
     faqs: guide.faqs,
-    related: folder ? await folderRelated(guide.related, folder, now) : guide.related.flatMap((s) => relatedLink(s, now)),
+    // Its own subject's guides, in its own language (src/lib/guides/related.ts): the shell picks the cards from them.
+    related: folder ? await folderRelated(related, { canonical: guidePath(entry), h1: hit.guide.h1 }, folder) : related,
   }
   return <SeoArticle content={content} />
 }

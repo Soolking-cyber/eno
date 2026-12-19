@@ -69,6 +69,20 @@ describe('GuidePromoLane', () => {
     expect(render(lane)).toContain('href="/?category=electronics&subcategory=phones-tablets&brand=samsung"')
   })
 
+  it("a vehicle-hire See all opens the Vietnamese page on a Vietnamese guide: those pages are pairs, not /vi twins (2026-12-20)", () => {
+    for (const [topic, en, vi] of [['motorbike-rental', '/motorbike-rental-ho-chi-minh-city', '/thue-xe-may-tphcm'], ['car-rental', '/car-rental-ho-chi-minh-city', '/thue-xe-tu-lai-tphcm']] as const) {
+      const lane = <GuidePromoLane cards={cards} topic={topic} seeAll={en} />
+      expect(render(lane, 'vi')).toContain(`href="${vi}"`)
+      expect(render(lane)).toContain(`href="${en}"`)
+    }
+  })
+
+  it('the row at the end of a guide has its own heading, so the page never says one twice', () => {
+    const lane = <GuidePromoLane cards={cards} topic="homes" seeAll="/c/rentals/ho-chi-minh-city" more />
+    expect(heading(render(lane))).toBe('More from eno.vn')
+    expect(heading(render(lane, 'vi'))).toBe('Xem thêm từ eno.vn')
+  })
+
   it('a teaching guide: the jobs, and a free teacher profile under them', () => {
     const html = render(<GuidePromoLane cards={cards} topic="teaching-jobs" seeAll="/?category=jobs&subcategory=teaching" action="join" />)
     expect(heading(html)).toBe('English teaching jobs on eno.vn')

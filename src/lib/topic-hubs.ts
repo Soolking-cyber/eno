@@ -15,6 +15,7 @@
  */
 import data from '@/generated/topic-hubs.json'
 import type { RelatedLink } from '@/components/marketplace/seo-article-related'
+import { RENT_TOOLS, rentToolPath } from '@/lib/rent-tools/registry'
 
 // pillar null: a subject whose "Start here" guide does not fit its guides (travel, schools: scripts/carry-topic-hubs.mjs) shows its listings card alone.
 type Hub = { label: string; subject: string; pillar: { path: string; title: string } | null; money: string | null; pages: { path: string; title: string }[] }
@@ -24,16 +25,37 @@ export type TopicLinks = { pinned: TopicCard[]; list: { label: string; links: { 
 
 const HUBS = data as TopicHubs
 
+/** The subject Reach filed the page at `path` under, or null (travel, and anything new since the last carry). */
+export function subjectOf(path: string, lang: 'en' | 'vi', hubs: TopicHubs = HUBS): string | null {
+  return Object.entries(hubs[lang] ?? {}).find(([, h]) => h.pages.some((p) => p.path === path))?.[0] ?? null
+}
+/** Every page of a subject in one language, its "Start here" guide included. */
+export function subjectPaths(subject: string, lang: 'en' | 'vi', hubs: TopicHubs = HUBS): string[] {
+  return (hubs[lang]?.[subject]?.pages ?? []).map((p) => p.path)
+}
+
+/**
+ * The rent check, on the guides about what a home in Ho Chi Minh City rents for (2026-12-20): the reader came for a price, and the tool answers it for
+ * their own flat. One of Keep reading's six slots, like the other two cards. The tool covers Ho Chi Minh City only, so a Hanoi or Da Nang guide never gets it.
+ */
+const RENTS_IN_HCMC = /^(?=.*(?:rent|district|thue|gia-))(?=.*(?:ho-chi-minh|rent-prices$|district-\d|tphcm|tp-ho-chi-minh|quan-\d))/
+function rentCheckCard(subject: string, path: string, lang: 'en' | 'vi'): TopicCard[] {
+  if (subject !== 'rentals' || !RENTS_IN_HCMC.test(path)) return []
+  const t = RENT_TOOLS['hcmc-rent-check']
+  return [{ href: rentToolPath('hcmc-rent-check', lang), label: t.label[lang], blurb: t.blurb[lang], topic: true }]
+}
+
 /** The "Start here" links of the page at `path` (its plain path, as Reach's Library has it), or null when it is in no subject or not English/Vietnamese. */
 export function topicLinks(path: string, lang: string, hubs: TopicHubs = HUBS): TopicLinks | null {
   if (lang !== 'en' && lang !== 'vi') return null
   const vi = lang === 'vi'
-  for (const hub of Object.values(hubs[lang] ?? {})) {
+  for (const [subject, hub] of Object.entries(hubs[lang] ?? {})) {
     const isPillar = hub.pillar?.path === path
     if (!isPillar && !hub.pages.some((p) => p.path === path)) continue
     const money: TopicCard[] = hub.money
       ? [{ href: hub.money, label: vi ? `${hub.label} trên eno.vn` : `${hub.label} on eno.vn`, blurb: vi ? 'Xem các tin đăng trên eno.vn.' : 'Browse the listings on eno.vn.', topic: true }]
       : []
+    money.push(...rentCheckCard(subject, path, lang))
     if (!hub.pillar) return money.length ? { pinned: money, list: null } : null
     if (!isPillar) {
       const start: TopicCard = { href: hub.pillar.path, label: hub.pillar.title, blurb: vi ? `Bắt đầu từ đây: bài nên đọc trước về ${hub.subject}.` : `Start here: the guide to read first on ${hub.subject}.`, topic: true }

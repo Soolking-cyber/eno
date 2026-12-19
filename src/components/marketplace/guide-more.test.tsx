@@ -1,0 +1,47 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { renderToStaticMarkup } from 'react-dom/server'
+
+/** The row at the end of a guide (guide-promo.tsx GuideMoreShelf, 2026-12-20): the topic's NEXT listings, never one the row under the intro shows. */
+const findMany = vi.hoisted(() => vi.fn())
+vi.mock('@/lib/db', () => ({ db: { listing: { findMany }, handle: { findUnique: vi.fn() } } }))
+vi.mock('@/lib/edition-scope', () => ({ scopedListingWhere: async (w: object) => w }))
+vi.mock('@/lib/serialize', () => ({ LISTING_CARD_SELECT: {}, serializeListingCard: (l: object) => l }))
+vi.mock('@/lib/translate', () => ({ localizeListingTitles: async (l: object[]) => l }))
+vi.mock('@/lib/model-pages', () => ({ guideModel: () => undefined, modelHubPath: () => '/price', modelPagePath: () => '/price/x', modelPagesWhere: async () => [] }))
+vi.mock('./guide-promo-lane', () => ({
+  GuidePromoLane: ({ cards, more, seeAll, action }: { cards: { id: string }[]; more?: boolean; seeAll: string; action?: string }) => (
+    <div data-more={String(!!more)} data-see-all={seeAll} data-action={action}>{cards.map((c) => c.id).join(' ')}</div>
+  ),
+}))
+import { GuideMoreShelf, GuidePromoShelf } from './guide-promo'
+
+const rows = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `l${i}`, title: `Flat ${i}`, subcategorySlug: 'apartment-rental' }))
+const ids = (html: string) => html.match(/>([^<]*)</)![1].split(' ')
+const draw = async (el: Promise<React.ReactElement | null>) => renderToStaticMarkup(<>{await el}</>)
+
+describe('GuideMoreShelf', () => {
+  beforeEach(() => { findMany.mockReset() })
+  const serve = (n: number) => findMany.mockImplementation(async ({ take }: { take: number }) => rows(n).slice(0, take))
+
+  it('shows the next twelve, none of them in the first row, with no second action', async () => {
+    serve(40)
+    const promo = { topic: 'homes' as const, action: 'post-home' as const }
+    const first = ids(await draw(GuidePromoShelf({ promo })))
+    const html = await draw(GuideMoreShelf({ promo, slug: 'x' }))
+    expect(first).toHaveLength(12)
+    expect(ids(html)).toHaveLength(12)
+    expect(ids(html).filter((id) => first.includes(id))).toEqual([])
+    expect(html).toContain('data-more="true"')
+    expect(html).toContain('data-see-all="/c/rentals/ho-chi-minh-city"')
+    expect(html).not.toContain('data-action')
+  })
+
+  it('is left out when fewer than four are left, when the first row is, and for a partner\'s shop', async () => {
+    serve(15)
+    expect(await draw(GuideMoreShelf({ promo: { topic: 'homes' }, slug: 'x' }))).toBe('')
+    serve(2)
+    expect(await draw(GuideMoreShelf({ promo: { topic: 'homes' }, slug: 'x' }))).toBe('')
+    serve(40)
+    expect(await draw(GuideMoreShelf({ promo: { shop: 'saigoncribs' }, slug: 'x' }))).toBe('')
+  })
+})

@@ -137,22 +137,22 @@ async function shopSeller(handle: string): Promise<string | null> {
   return row?.sellerId ?? null
 }
 
-const readCards = cache(async (key: string, where: object, teachers: boolean, kind: 'title' | 'sub' | 'none') => {
+const readCards = cache(async (key: string, where: object, teachers: boolean, kind: 'title' | 'sub' | 'none', count: number = TAKE) => {
   const rows = await db.listing.findMany({
     // `subcategorySlug` may be null (a row filed on its category alone): a bare `notIn` would drop those rows too in SQL.
     where: await scopedListingWhere({ AND: [{ ...LIVE, ...where }, { OR: [{ subcategorySlug: null }, { subcategorySlug: { notIn: NO_VISA } }] }] }, teachers ? { teachers: true } : undefined),
     select: LISTING_CARD_SELECT,
     orderBy: [{ rankScore: 'desc' }, { id: 'desc' }],
-    take: kind === 'none' ? TAKE : READ,
+    take: kind === 'none' ? count : READ,
   })
-  const picked = kind === 'none' ? rows : varied(rows, (l) => (kind === 'sub' ? l.subcategorySlug ?? '' : titleKind(l.title))).slice(0, TAKE)
+  const picked = kind === 'none' ? rows : varied(rows, (l) => (kind === 'sub' ? l.subcategorySlug ?? '' : titleKind(l.title))).slice(0, count)
   return localizeListingTitles(picked.map(serializeListingCard))
 })
 
 type LaneProps = Omit<React.ComponentProps<typeof GuidePromoLane>, 'className'>
 
-/** What the lane shows, or null for no lane. Reads only: the JSX is built outside the try (react-hooks/error-boundaries). */
-async function loadPromo(promo: Promo, slug: string): Promise<LaneProps | null> {
+/** What the lane shows, or null for no lane. Once per render: the row at the end of a guide asks again (the same promo object). Reads only: the JSX is built outside the try (react-hooks/error-boundaries). */
+const loadPromo = cache(async (promo: Promo, slug: string): Promise<LaneProps | null> => {
   try {
     if (promo.shop) {
       const partner = PARTNER_STRIP.find((x) => x.handle === promo.shop)
@@ -182,6 +182,44 @@ async function loadPromo(promo: Promo, slug: string): Promise<LaneProps | null> 
     if (process.env.NEXT_PHASE !== 'phase-production-build') console.error('[guide-promo] read failed', promo.shop ?? promo.topic, (e as Error)?.message ?? e)
     return null
   }
+})
+
+/** Below this the row at the end is left out. */
+const MORE_FLOOR = 4
+
+/**
+ * THE ROW AT THE END OF THE GUIDE (2026-12-20): the topic's next listings, never one the row under the intro already shows. 86% of the visits that
+ * land on a guide leave after it, and nothing under the text led to a listing; the row under the intro took search readers who open a listing from
+ * 2% to 9% on the same 69 guides. A topic only: a shop's own listings are all in its first row. No action and no price line, which are up there.
+ */
+async function loadMore(promo: Promo, slug: string): Promise<LaneProps | null> {
+  const first = promo.topic ? await loadPromo(promo, slug) : null
+  if (!promo.topic || !first?.cards.length) return null
+  try {
+    const t = TOPICS[promo.topic]
+    const kind = t.bySub ? 'sub' : t.not ? 'title' : 'none'
+    const taken = new Set(first.cards.map((c) => c.id))
+    // The guide's own narrowings first, then the whole topic: a Galaxy guide ends on more Galaxies, and an e-scooter guide on the motorbikes.
+    const picks: readonly GuidePick[] = [...(promo.picks ?? []).filter((p) => Object.keys(p).length > 0), {}]
+    const cards: LaneProps['cards'] = []
+    for (const pick of picks) {
+      if (cards.length >= TAKE) break
+      for (const c of await readCards(`more:${promo.topic}:${JSON.stringify(pick)}`, pickWhere(t, pick), !!t.teachers, kind, TAKE * 2)) {
+        if (taken.has(c.id) || cards.length >= TAKE) continue
+        taken.add(c.id)
+        cards.push(c)
+      }
+    }
+    return cards.length >= MORE_FLOOR ? { cards, topic: promo.topic, seeAll: t.seeAll, more: true } : null
+  } catch (e) {
+    if (process.env.NEXT_PHASE !== 'phase-production-build') console.error('[guide-promo] read failed', `more:${promo.topic}`, (e as Error)?.message ?? e)
+    return null
+  }
+}
+
+export async function GuideMoreShelf({ promo, slug, className }: { promo: Promo; slug: string; className?: string }) {
+  const lane = await loadMore(promo, slug)
+  return lane ? <GuidePromoLane {...lane} className={className} /> : null
 }
 
 export async function GuidePromoShelf({ promo, slug = '', className }: { promo: Promo; /** The guide's slug: which model of a line it is about. */ slug?: string; className?: string }) {

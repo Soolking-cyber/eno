@@ -48,6 +48,7 @@ import {
   Zap,
 } from '@/components/ui/icons'
 import { RelatedListings } from '@/components/marketplace/related-listings'
+import { similarHome } from '@/lib/similar-home'
 import { AdSenseSlot } from '@/components/marketplace/adsense-slot'
 import { LICENCE_CHECK_SUBCATEGORIES } from '@/lib/taxonomy'
 import { RecentlyViewedRail } from '@/components/marketplace/recently-viewed-rail'
@@ -2393,6 +2394,8 @@ export default async function ListingPage({ params }: Props) {
           categorySlug={rawListing.category.slug}
           subcategorySlug={rawListing.subcategorySlug}
           brandSlug={rawListing.brandSlug}
+          model={rawListing.model}
+          {...similarHome({ ...rawListing, categorySlug: rawListing.category.slug })}
           excludeSellerId={moreFromSeller.length >= 2 ? listing.sellerId : undefined}
           phoneGrid={goodsSheet}
           sectionClassName={isJob ? JOB_SHELF_GAP : undefined}

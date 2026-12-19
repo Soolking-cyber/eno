@@ -128,16 +128,15 @@ describe('RelatedListings — the gone variant', () => {
     for (const r of rest) expect(r).not.toContain('A6c')
   })
 
-  it('the PDP and sold rails are unchanged: no condition filter, no model pass', async () => {
+  it('the PDP and sold rails ask for the same model first (2026-12-20), and never filter by condition', async () => {
     for (const variant of ['pdp', 'sold'] as const) {
       urls = []
       renderIn('en', <RelatedListings listingId="L1" categorySlug="electronics" subcategorySlug="phones-tablets" brandSlug="oppo" model="A6c" variant={variant} />)
       await act(async () => {})
-      expect(urls.length, variant).toBe(3)
-      for (const u of urls) {
-        expect(params(u).has('condition'), u).toBe(false)
-        expect(params(u).has('model'), u).toBe(false)
-      }
+      expect(urls.length, variant).toBe(4)
+      expect(urls.map((u) => params(u).get('model')), variant).toEqual(['A6c', null, null, null])
+      expect(params(urls[0]).get('subcategory'), 'the model on its own shelf').toBe('phones-tablets')
+      for (const u of urls) expect(params(u).has('condition'), u).toBe(false)
       cleanup()
     }
   })
@@ -154,6 +153,31 @@ describe('RelatedListings — a rental stays within its own kind', () => {
       { category: 'rentals', subcategory: 'apartment-rental' },
       { category: 'rentals', kind: 'places' },
     ])
+  })
+  it('a home with a district asks for that district near its rent, then the district, before the whole city', async () => {
+    renderIn('en', <RelatedListings listingId="L1" categorySlug="rentals" subcategorySlug="apartment-rental" district="d2" monthlyRent={25_000_000} variant="pdp" />)
+    await act(async () => {})
+    expect(asked()).toEqual([
+      { category: 'rentals', subcategory: 'apartment-rental', district: 'd2', priceMin: '17500000', priceMax: '35000000' },
+      { category: 'rentals', subcategory: 'apartment-rental', district: 'd2' },
+      { category: 'rentals', subcategory: 'apartment-rental' },
+      { category: 'rentals', kind: 'places' },
+    ])
+  })
+  it('a home that names no district is still matched by its rent', async () => {
+    renderIn('en', <RelatedListings listingId="L1" categorySlug="rentals" subcategorySlug="apartment-rental" monthlyRent={10_000_000} variant="sold" />)
+    await act(async () => {})
+    expect(asked()).toEqual([
+      { category: 'rentals', subcategory: 'apartment-rental', priceMin: '7000000', priceMax: '14000000' },
+      { category: 'rentals', subcategory: 'apartment-rental' },
+      { category: 'rentals', kind: 'places' },
+    ])
+  })
+  it('a district changes nothing outside homes: vehicle hire and goods never ask for one', async () => {
+    renderIn('en', <RelatedListings listingId="L1" categorySlug="rentals" subcategorySlug="motorbike-rental" district="d2" monthlyRent={2_000_000} variant="pdp" />)
+    renderIn('en', <RelatedListings listingId="L2" categorySlug="electronics" subcategorySlug="phones-tablets" district="d2" variant="pdp" />)
+    await act(async () => {})
+    for (const u of urls) expect(params(u).has('district'), u).toBe(false)
   })
   it('vehicle hire does not widen at all — its own subcategory fills the rail', async () => {
     renderIn('en', <RelatedListings listingId="L1" categorySlug="rentals" subcategorySlug="motorbike-rental" variant="pdp" />)

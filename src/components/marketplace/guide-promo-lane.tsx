@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/context/language-context'
-import { localizedHref } from '@/lib/lang-pinned'
+import { localizedHref, pinnedPair, pinnedVariant } from '@/lib/lang-pinned'
 import { Button } from '@/components/ui/button'
 import type { SerializedListingCard } from '@/lib/types'
 import type { GuidePromo, PromoTopic } from '@/lib/guides/promo'
@@ -65,6 +65,7 @@ export function GuidePromoLane({
   seeAll: seeAllPlain,
   action,
   prices,
+  more,
   className = 'mt-8',
 }: {
   cards: SerializedListingCard[]
@@ -75,16 +76,21 @@ export function GuidePromoLane({
   action?: GuidePromo['action']
   /** The price page to compare on (guide-promo.tsx pricesFor), by language: the pages exist in English and Vietnamese only. */
   prices?: { name?: string; en: string; vi: string }
+  /** The second row, at the end of the guide (guide-promo.tsx GuideMoreShelf): its own short heading, so the page never says one twice. */
+  more?: boolean
   className?: string
 }) {
   const { tr, lang } = useLanguage()
   const router = useRouter()
   // ⛔ IN THE READER'S LANGUAGE: a Vietnamese guide's arrow opened the English-pinned `/` (2026-12-14) — the `/vi` twin, as every /c link.
-  const seeAll = localizedHref(seeAllPlain, lang)
+  // ⛔ AND THE VEHICLE-HIRE PAGES ARE PAIRS, NOT TWINS (lang-pinned.ts FIXED_LANG): localizedHref has no /vi copy of them to offer, so the arrow of the
+  // Vietnamese VinFast guide, the site's most visited from Google, opened the English /motorbike-rental-ho-chi-minh-city (2026-12-20).
+  const pair = lang === 'vi' && pinnedVariant(seeAllPlain) === 'en' ? pinnedPair(seeAllPlain) : null
+  const seeAll = pair ?? localizedHref(seeAllPlain, lang)
   // ⚠️ THE TEMPLATE IS FILLED AFTER TRANSLATION, and a translation that lost its `{name}` falls back to the English template
   // (the machine layer does not protect `{…}` tokens — same-seller-shelf.tsx). A replacer function: a `$&` in a name prints as typed.
   const template = tr('Check out {name} on eno.vn', 'Xem {name} trên eno.vn')
-  const title = shop
+  const title = more ? tr('More from eno.vn', 'Xem thêm từ eno.vn') : shop
     ? (template.includes('{name}') ? template : 'Check out {name} on eno.vn').replace('{name}', () => shop)
     : topic ? topicTitle(topic, tr) : null
   if (!title) return null
@@ -107,7 +113,7 @@ export function GuidePromoLane({
     )
   }
   return (
-    <div className={className} data-guide-promo={shop ? 'shop' : topic}>
+    <div className={className} data-guide-promo={more ? 'more' : shop ? 'shop' : topic}>
       <Shelf title={title} seeAllHref={seeAll} look="lane" sectionClassName="" headCards={LANE_HEAD}>
         {cards.map((l) => (
           <div key={l.id} data-sid={l.sellerId} className={LANE_CARD_W}>
