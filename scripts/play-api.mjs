@@ -138,7 +138,7 @@ CLEAR PRICES
 Prices are in Vietnamese đồng with a US dollar reference. On items posted directly on eno, make an offer in the chat and agree the deal with the seller. eno never takes payment for marketplace items.
 
 YOUR LANGUAGE
-The app works in English and Tiếng Việt, and listings can be read in nine more languages.
+eno is available in 23 languages, including English, Tiếng Việt, Chinese, Korean and Japanese. Chat messages are translated automatically between buyer and seller, and so are listings posted since December 2026.
 
 You must be 18 or older to use eno. Terms: https://eno.vn/terms · Privacy: https://eno.vn/privacy`,
 }

@@ -26,6 +26,10 @@
      "title": "Moving house in District 2, District 7 and Binh Thanh: ward names, truck rates and building rules"
     },
     {
+     "path": "/guides/moving-house-in-hanoi",
+     "title": "Chuyển nhà trọn gói in Hanoi: what a full-package move costs and when trucks can run"
+    },
+    {
      "path": "/guides/moving-house-in-ho-chi-minh-city-mistakes-to-avoid",
      "title": "Moving house in Ho Chi Minh City: the mistakes that cost time, money and your deposit"
     },
@@ -363,6 +367,10 @@
    "money": "/c/services",
    "pages": [
     {
+     "path": "/guides/hiring-a-housekeeper-in-ho-chi-minh-city",
+     "title": "Hiring a housekeeper in Ho Chi Minh City: types, prices, contracts and where to look"
+    },
+    {
      "path": "/guides/home-services-apps-vietnam",
      "title": "Apps and sites to book cleaners, repairers and home services in Vietnam"
     },
@@ -673,6 +681,10 @@
      "title": "Electricity price per kWh in Vietnam: EVN's household tiers and what a landlord may bill you"
     },
     {
+     "path": "/guides/furnished-apartments-for-rent-ho-chi-minh-city",
+     "title": "Furnished or unfurnished apartments for rent in Ho Chi Minh City: what each budget and size gets you"
+    },
+    {
      "path": "/guides/ho-chi-minh-city-districts",
      "title": "Ho Chi Minh City districts: what the old names mean now, and where to stay or rent"
     },
@@ -844,6 +856,10 @@
      "title": "Leaving Vietnam: how to sell your furniture, electronics and motorbike in the last month"
     },
     {
+     "path": "/guides/sell-used-motorbike-ho-chi-minh-city",
+     "title": "How to sell a used motorbike in Ho Chi Minh City (Saigon) as a foreigner"
+    },
+    {
      "path": "/guides/vietnam-listings-in-your-language",
      "title": "Finding Vietnam rentals and classifieds in English, Korean, Japanese or Chinese"
     },
@@ -895,6 +911,10 @@
     {
      "path": "/huong-dan/chuyen-nha-tphcm-nhung-loi-can-tranh",
      "title": "Chuyển nhà ở TP HCM: những lỗi làm mất thời gian, tiền bạc và tiền cọc"
+    },
+    {
+     "path": "/huong-dan/chuyen-nha-tron-goi-ha-noi",
+     "title": "Chuyển nhà trọn gói ở Hà Nội: chi phí và giờ xe tải được chạy"
     },
     {
      "path": "/huong-dan/dich-vu-chuyen-nha-tron-goi-tphcm",
@@ -976,7 +996,7 @@
     },
     {
      "path": "/huong-dan/thue-xe-tu-lai-tphcm-gia-thue-dieu-kien",
-     "title": "Thuê xe Quê Hương tại TP. Hồ Chí Minh: giá theo ngày, tự lái hay có tài xế, và điều kiện"
+     "title": "Thuê xe tự lái TP.HCM Quê Hương: giá theo ngày, tự lái hay có tài xế và các điều khoản"
     },
     {
      "path": "/huong-dan/thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to",
@@ -1060,6 +1080,10 @@
     {
      "path": "/huong-dan/app-giup-viec-don-dep-sua-chua-tai-nha",
      "title": "App và trang web đặt giúp việc, dọn dẹp, sửa chữa tại nhà ở Việt Nam"
+    },
+    {
+     "path": "/huong-dan/giup-viec-nha",
+     "title": "Thuê giúp việc nhà ở TP. Hồ Chí Minh: các loại, giá cả, hợp đồng và nơi tìm người"
     }
    ]
   },
@@ -1074,7 +1098,7 @@
    "pages": [
     {
      "path": "/huong-dan/mua-do-noi-that-cu-ha-noi",
-     "title": "Mua đồ nội thất và đồ điện máy cũ ở Hà Nội ở đâu?"
+     "title": "Nơi mua nội thất và đồ gia dụng cũ ở Hà Nội"
     },
     {
      "path": "/huong-dan/mua-do-noi-that-cu-o-dau",
@@ -1186,7 +1210,7 @@
     },
     {
      "path": "/huong-dan/mua-dien-thoai-laptop-cu-o-dau-uy-tin",
-     "title": "Mua điện thoại, laptop cũ ở đâu uy tín: so sánh cửa hàng và trang rao vặt"
+     "title": "Mua điện thoại cũ và laptop cũ ở đâu tại Việt Nam: so sánh cửa hàng và trang web"
     },
     {
      "path": "/huong-dan/mua-dien-thoai-o-dau-uy-tin",
@@ -1329,7 +1353,7 @@
     },
     {
      "path": "/huong-dan/gia-thue-can-ho-binh-thanh-theo-dien-tich",
-     "title": "Giá thuê căn hộ Bình Thạnh: từ studio đến 3 phòng ngủ và theo m², từ eno.vn Rent Index"
+     "title": "Giá thuê căn hộ Bình Thạnh: từ studio đến 3 phòng ngủ và theo m², theo eno.vn Rent Index"
     },
     {
      "path": "/huong-dan/gia-thue-can-ho-district-6-trung-vi",
@@ -1389,7 +1413,7 @@
     },
     {
      "path": "/huong-dan/nha-o-cho-nguoi-nuoc-ngoai-tai-viet-nam",
-     "title": "Nhà ở cho người nước ngoài tại Việt Nam: so sánh thuê nhà ở TP.HCM, Hà Nội và Đà Nẵng"
+     "title": "Nhà ở cho người nước ngoài tại Việt Nam: so sánh việc thuê nhà ở TP. Hồ Chí Minh, Hà Nội và Đà Nẵng"
     },
     {
      "path": "/huong-dan/quan-1-tphcm-thue-can-ho",
@@ -1410,6 +1434,10 @@
     {
      "path": "/huong-dan/thue-can-ho-da-nang-cvr-gia-thue-dieu-kien",
      "title": "Central Vietnam Realty (CVR): cho thuê gì ở Da Nang, giá bao nhiêu và cách liên hệ"
+    },
+    {
+     "path": "/huong-dan/thue-can-ho-full-noi-that-tphcm-gia-theo-dien-tich",
+     "title": "Thuê căn hộ có hoặc không nội thất tại TP. Hồ Chí Minh: mỗi mức ngân sách và diện tích được gì"
     },
     {
      "path": "/huong-dan/thue-can-ho-jhouse-ho-chi-minh-gia-dieu-khoan",
@@ -1461,11 +1489,11 @@
     },
     {
      "path": "/huong-dan/trang-web-thue-can-ho-ha-noi",
-     "title": "Trang web thuê căn hộ đủ nội thất hoặc có dịch vụ ở Hà Nội cho người nước ngoài"
+     "title": "Trang web thuê căn hộ có nội thất hoặc căn hộ dịch vụ ở Hà Nội cho người nước ngoài"
     },
     {
      "path": "/huong-dan/trang-web-thue-can-ho-tphcm-uy-tin",
-     "title": "Thuê căn hộ TP.HCM trên trang web nào? 9 trang cho thuê nhà"
+     "title": "Các website tìm căn hộ ở TP. Hồ Chí Minh, so sánh cạnh nhau"
     },
     {
      "path": "/huong-dan/trang-web-thue-nha-cho-nguoi-nuoc-ngoai",
@@ -1496,7 +1524,11 @@
     },
     {
      "path": "/huong-dan/ban-do-cu-o-dau-web-app-thanh-ly",
-     "title": "Bán đồ cũ ở đâu tại Việt Nam: so sánh các trang web và ứng dụng thanh lý"
+     "title": "Bán đồ cũ ở đâu tại Việt Nam: so sánh các trang web và ứng dụng"
+    },
+    {
+     "path": "/huong-dan/ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai",
+     "title": "Cách bán xe máy cũ ở TP. Hồ Chí Minh (Sài Gòn) dành cho người nước ngoài"
     },
     {
      "path": "/huong-dan/cho-do-cu-quan-1-binh-thanh-sai-gon",
@@ -1540,7 +1572,7 @@
     },
     {
      "path": "/huong-dan/trang-rao-vat-cho-nguoi-nuoc-ngoai-o-viet-nam",
-     "title": "Trang rao vặt cho người nước ngoài ở Việt Nam: dùng trang nào, bằng tiếng gì và mua bán sao cho an toàn"
+     "title": "Trang rao vặt Việt Nam cho người nước ngoài: nên dùng trang nào, ngôn ngữ nào và mua bán an toàn ra sao"
     },
     {
      "path": "/huong-dan/trang-rao-vat-cho-nguoi-nuoc-ngoai-viet-nam",

@@ -1119,7 +1119,14 @@ for v1 · account deletion is documented at `https://eno.vn/account-deletion` (n
 source (owner approves it — §5); copy it from there, verbatim, after any edit. Marketplace first; the e-Visa section is
 the seller's ("VIETNAM e-VISA HELP FROM A SELLER — NOT A GOVERNMENT SERVICE"), and `assertGovernmentDisclosure`
 refuses any e-Visa mention without "not a government agency" + https://evisa.gov.vn — never trim either for length.
-⛔ No "licensed" until VietKite's licence and agreement are on file (B3). As of 2026-10-06 (2,197 of 4,000):
+⛔ No "licensed" until VietKite's licence and agreement are on file (B3). As of 2026-12-19 (2,339 of 4,000).
+⏳ 2026-12-19 (owner "yes"): YOUR LANGUAGE now says 23 languages (Google Play updated that day; the App Store copy still says
+"nine more languages", which Google's AI answers quoted as a fact). Apple changes a description only with a new version: in the
+NEXT iOS version, replace the YOUR LANGUAGE paragraph in App Store Connect with the one below. ⚠️ The live App Store description
+is NOT this text (1,755 characters on 2026-12-19, e.g. "then message the seller or go to the original listing"): replace that
+paragraph only, unless the owner approves the whole text. Promotional text changed the same day in App Store Connect (no review
+needed): `Apartments and motorbikes to rent, English-teaching jobs, and used phones and laptops from local second-hand shops. In
+23 languages, with chat translated for you.` (162)
 
 ```
 eno is the app for expats, newcomers and locals in Vietnam: find a place to rent, a motorbike for the month, a job, or a good second-hand deal, and talk to the other side directly.
@@ -1147,7 +1154,7 @@ CLEAR PRICES
 Prices are in Vietnamese đồng with a US dollar reference. On items posted directly on eno, make an offer in the chat and agree the deal with the seller. eno never takes payment for marketplace items.
 
 YOUR LANGUAGE
-The app works in English and Tiếng Việt, and listings can be read in nine more languages.
+eno is available in 23 languages, including English, Tiếng Việt, Chinese, Korean and Japanese. Chat messages are translated automatically between buyer and seller, and so are listings posted since December 2026.
 
 You must be 18 or older to use eno. Terms: https://eno.vn/terms · Privacy: https://eno.vn/privacy
 ```

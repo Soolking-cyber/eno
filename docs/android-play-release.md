@@ -376,7 +376,7 @@ and reviewed. Prices are shown in Vietnamese đồng with a US dollar reference,
 what you are paying. Nobody can pay to rank higher.
 
 YOUR LANGUAGE
-The whole app works in English and Tiếng Việt, with nine more languages for listing content.
+eno is available in 23 languages, including English, Tiếng Việt, Chinese, Korean and Japanese. Chat messages are translated automatically between buyer and seller, and so are listings posted since December 2026.
 
 MADE FOR VIETNAM
 Search by city and district, see listings on a map, and message sellers directly. Offers are built
