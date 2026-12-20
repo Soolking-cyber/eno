@@ -212,3 +212,61 @@ cards (e.g. `rankScore` for pagination cursors); what moves together (every impo
    already in the card select — so no `extra` parameter. `ListingCardRow` is not exported yet. The memo key (:185)
    takes whatever replaces `select`. Every feed `where` (`buildFeedFilters`, `inAppOnly`, `GOODS_WHERE`'s category
    relation) goes into the where8From7 test first: a refused shape throws in `single()` too — a 500, not a fallback.
+
+### The feed engine — PLAN v2 (2026-12-21, answers review 1)
+
+**Measured first:** Prisma 8 `aggregate((a) => ({ m: a.max('rankScore') }))` over no rows gives `{ m: null }` (Prisma 7:
+`_max.rankScore: null`), so an empty seat stays `null` and a failed read stays `undefined`. Production, read-only on
+2026-12-21: 9,154 live listings from 289 sellers (376 in all), the biggest seller 4,204 live rows; eSIM 10 rows from 9
+sellers; second-hand goods 3,206 rows from 9 sellers; `images` averages 792 characters. Collation en_US.UTF-8, yet the
+database's `ORDER BY id DESC` equals JS code-unit order on all 376 seller ids (59 hyphenated). Floats arrive with 15
+digits on the box — for both clients alike.
+
+1. **The engine returns cards, nothing else.** Every caller passes `LISTING_CARD_SELECT` (the storefronts' `listingType`
+   is already in it), so the `select` parameter goes; rows are `ListingCardRow` (exported from serialize.ts). Memo key
+   `[scoped, orderBy, sharedSeats, goodsSeats]`.
+2. **Phase 1 reads the DECIDING columns:** `id, sellerId, subcategorySlug, listingType, condition, categoryId, price,
+   title, images` plus the order's columns. `category.slug` (isSecondHandGoods) comes from `categoryId` through one
+   Category read (`id, slug`) per window build. `seatOrder`, `varyCovers`, `withGoodsCandidates` and their rules run
+   unchanged on these rows. `single()` reads the same columns.
+3. **Phase 2, ONCE, at the end of `built`** (after `withGoodsCandidates`): `where AND[scoped, id in ids]`, the card
+   columns, category and seller→owner as to-one includes; rows put back in the window's id order in JS; a row that
+   stopped matching in between is dropped (never shown, never shifts another). Private to feed-window.ts, on the
+   already-scoped predicate (teacher flag kept). A failure rejects `built` — the memo entry is deleted, as today.
+4. **Grouped reads** (seller and goods `groupBy`): Prisma 8 `groupBy('sellerId').aggregate(max rankScore)` over the scope,
+   every group (≤ 289 sellers today), sorted in JS by max desc then `sellerId` desc, cut to the same `take`. It can
+   differ from SQL only on a tie at 15 digits or a collation-sensitive id pair — deterministic either way (SSR = API).
+5. **The tail** (`feedPageAfterHead`) stays one read: card columns with includes, `notIn` head, offset/limit.
+6. Filters through `where8From7`, orders through `orderBy8From7`, on the callers' unchanged Prisma 7 values; the feed's
+   shapes (`buildFeedFilters` output, `inAppOnly`, `GOODS_WHERE`, `sellerScope`'s `null`-OR-`notIn`) join from7.test first.
+7. **Moves together:** feed-window.ts; home page, `s/[handle]`, both category pages, feed-payload.ts, the listing-photos
+   cron, seller-storefront.tsx; the source-reading tests and the `@/lib/feed-window` mocks named in review 1.
+   ranked-page.ts stays.
+
+**Tests:** the current engine copied to `src/test/feed-window7.ts` (Prisma 7, a test-only oracle, deleted with Prisma 7)
+against the new one on the same harness rows: head ids with shared seats on/off, goods seats on/off, teachers, a cover
+wall, an under-filled window, a non-rank order (`single()`), tail pages 1–4; `serializeListingCard` equal row for row;
+cuid and UUID seller ids; rank ties; an empty shared seat stays diverse; a row unpublished between the phases is dropped.
+**Perf gate before any caller moves:** a bench DB shaped like production (the numbers above), both engines, the home
+seats and a category page, cold memo, medians — Prisma 8 at most +10 % over Prisma 7, or the engine stays on Prisma 7.
+
+### Plan review 2 — design holds, TEST PLAN REFUTED (2026-12-21). Amendments, binding:
+1. **The engine's own tests move to the harness, not away.** feed-window.test.ts (~40 cases through a `./db` mock: memo
+   built once and keyed per predicate, fallbacks never memoized, an all-top-up window not diverse, every `fresh` rule,
+   each failure → `single()`, scope in every read) and route.goods-seats.test.ts (SSR twelve = API page 1; pages 2..N
+   serve every row once) are ported: `vi.mock('@/lib/db8')` → the harness's `db8`, `vi.spyOn` to reject chosen reads,
+   query counts for the memo cases, route.goods-seats with `@/lib/db` → `db7` and the engine on `db8` over the same rows.
+   Obsolete: feed-window.test.ts:209 (memo keyed on `select`) and :718 (`GoodsReadable`); paging-contract.test.ts:24/:26
+   pins updated.
+2. **Every scenario seeds a hidden-desk seller's row and a teacher row (teachers off) and asserts neither appears.**
+3. **Phase 2's columns are DERIVED from `LISTING_CARD_SELECT`** (scalar keys minus `category`/`seller`; the includes from
+   those two nested selects), with a test that the key sets are equal — a new card field must reach the feeds too.
+4. Phase-1 rows carry `category: { slug }` as an object. The 240-row catalogue reads: measure reading the deciding
+   columns against `id, sellerId, price` plus a fill read for the kept rows (varyCovers reads `images`/`title` of the
+   catalogue rows that stay in the window).
+5. **Perf gate:** the bench loads the real `SHARED_SEAT_SELLERS` ids with production's live row counts per seat, sets
+   `extra_float_digits = 0`, interleaves the two engines' runs, fixed rounds (≥ 15 each, after 3 warm-ups), medians and
+   p90 — and the +10 % bar must clear the spread between rounds.
+6. `src/test/feed-window7.ts` (not a `.test.ts`) keeps its `edition-lint-allow` lines; every new Prisma 8 read in
+   feed-window.ts has its own allow line. The race "unpublished between phases" is tested on the phase-2 function
+   directly (ids in, a missing id dropped) — the harness is one connection, nothing runs between phases without a seam.
