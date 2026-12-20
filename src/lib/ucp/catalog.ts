@@ -1,6 +1,6 @@
 import { SEARCH_TOOLS_BY_NAME, SearchToolError } from '@/app/api/mcp/search/tools'
 import { OAUTH_ISSUER } from '@/lib/api/oauth'
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { logError } from '@/lib/log'
 import { conditionChoice } from '@/lib/listing-condition'
@@ -8,6 +8,7 @@ import { PARTNER_RETURN_POLICIES, type PartnerReturnPolicy } from '@/lib/partner
 import { feedIdentifiers, gpcFor } from '@/lib/product-feed'
 import { stripMarkdown } from '@/lib/strip-md'
 import { TAXONOMY } from '@/lib/taxonomy'
+import { where8From7 } from '@/lib/where8/from7'
 import { redactContact } from '@/lib/vehicle-rental-listing'
 import type { BankPeriod } from '@/lib/ads/bank-periods'
 import { adProduct, adTarget, parseAdId } from './ad-item'
@@ -132,9 +133,9 @@ async function listingFacts(ids: string[]): Promise<Map<string, Facts>> {
   if (!ids.length) return new Map()
   try {
     const where = await scopedListingWhere({ id: { in: ids } })
-    const rows = await db.listing.findMany({ where, select: { id: true, brandSlug: true, model: true, attributes: true } })
+    const rows = await db8.orm.public.Listing.where(where8From7('Listing', where)).select('id', 'brandSlug', 'model', 'attributes').all()
     const slugs = [...new Set(rows.map((r) => r.brandSlug).filter((s): s is string => !!s))]
-    const brands = slugs.length ? await db.brand.findMany({ where: { slug: { in: slugs } }, select: { slug: true, name: true } }) : []
+    const brands = slugs.length ? await db8.orm.public.Brand.where((b) => b.slug.in(slugs)).select('slug', 'name').all() : []
     const brandName = new Map(brands.map((b) => [b.slug, b.name]))
     return new Map(rows.map((r) => {
       const model = offSiteOrNull(r.model)
@@ -158,7 +159,7 @@ async function partnerPolicies(ids: string[]): Promise<Map<string, PartnerReturn
   try {
     // Scoped like every public listing read (edition-lint Rule A), though these ids are rows the scoped search just showed.
     const where = await scopedListingWhere({ id: { in: ids }, sellerId: { in: Object.keys(PARTNER_RETURN_POLICIES) } })
-    const rows = await db.listing.findMany({ where, select: { id: true, sellerId: true } })
+    const rows = await db8.orm.public.Listing.where(where8From7('Listing', where)).select('id', 'sellerId').all()
     return new Map(rows.map((r) => [r.id, PARTNER_RETURN_POLICIES[r.sellerId]] as const))
   } catch (e) {
     // Degrade, never fail: the products still go out, without the shop's policy (commit gate 2026-11-28).

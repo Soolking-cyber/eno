@@ -1,6 +1,6 @@
 import { unstable_cache } from 'next/cache'
 import type { Prisma } from '@/generated/prisma/client'
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { provinceWhere } from '@/lib/province-match'
 import { DISTRICTS } from '@/components/marketplace/listings-explorer.constants'
@@ -10,6 +10,7 @@ import {
   NEARBY_DISTRICTS, adjacentKinds, confirmedBudget, freshCutoffs, journeySearch,
   type JourneyState, type StockProbe,
 } from '@/lib/rental-journey'
+import { where8From7 } from '@/lib/where8/from7'
 
 /**
  * WHAT IS ON OFFER NOW for a rental journey state — read from the live listings, never from the index snapshot.
@@ -33,8 +34,12 @@ async function freshWhere(state: JourneyState, now: number): Promise<Prisma.List
   return scopedListingWhere({ AND: [base, provinceWhere('Ho Chi Minh'), fresh] })
 }
 
-// edition-lint-allow: every read below takes `await freshWhere(...)`, which IS `scopedListingWhere(...)` (the edition scope cannot be lost).
-const countOf = async (state: JourneyState, now: number): Promise<number> => db.listing.count({ where: await freshWhere(state, now) })
+/** COUNT(*) of the listings matching a Prisma 7 filter object (the explorer's, built from data), compiled by where8From7. */
+const countWhere = async (where: Prisma.ListingWhereInput): Promise<number> =>
+  // edition-lint-allow: every caller passes `await freshWhere(...)` (or an AND around it), which IS `scopedListingWhere(...)` (the edition scope cannot be lost).
+  (await db8.orm.public.Listing.where(where8From7('Listing', where)).aggregate((a) => ({ n: a.count() }))).n
+
+const countOf = async (state: JourneyState, now: number): Promise<number> => countWhere(await freshWhere(state, now))
 
 /** ⛔ `attributes` is nullable and SQL's `NOT (NULL LIKE x)` is NULL, so a bare NOT/contains silently drops a listing with no attributes at all. */
 const noAttribute = (key: string): Prisma.ListingWhereInput => ({ OR: [{ attributes: null }, { NOT: { attributes: { contains: key } } }] })
@@ -48,12 +53,13 @@ export async function probeStock(state: JourneyState, nearby: string[] | null, n
   const noBudget: JourneyState = { ...state, budget: null }
   const [exact, cheapest, unknownBedrooms, near, adj] = await Promise.all([
     countOf(state, now),
-    state.budget === null || !state.district ? Promise.resolve(null) : db.listing.aggregate({ where: await freshWhere(noBudget, now), _min: { price: true } }).then((r) => r._min.price ?? null),
+    state.budget === null || !state.district
+      ? Promise.resolve(null)
+      // edition-lint-allow: `await freshWhere(...)` IS `scopedListingWhere(...)`.
+      : db8.orm.public.Listing.where(where8From7('Listing', await freshWhere(noBudget, now))).aggregate((a) => ({ min: a.min('price') })).then((r) => r.min ?? null),
     // Apartments in the district that name no bedroom count: never counted as a match for a bedroom class.
     state.district && ['studio', 'br1', 'br2', 'br3plus'].includes(kind)
-      ? db.listing.count({
-          where: await freshWhere({ ...state, kind: 'apartment' }, now).then((w) => ({ AND: [w, noAttribute('"bedrooms"'), noAttribute('"aptType"')] })),
-        })
+      ? countWhere(await freshWhere({ ...state, kind: 'apartment' }, now).then((w) => ({ AND: [w, noAttribute('"bedrooms"'), noAttribute('"aptType"')] })))
       : Promise.resolve(0),
     Promise.all((nearby ?? NEARBY_DISTRICTS[state.district ?? ''] ?? []).map(async (slug) => ({ slug, n: await countOf({ ...state, district: slug }, now) }))),
     Promise.all(adjacentKinds(kind).map(async (k) => ({ kind: k, n: await countOf({ ...state, kind: k }, now) }))),

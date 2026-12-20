@@ -33,12 +33,14 @@ const isServer = process.env.NEXT_RUNTIME === 'nodejs' && !isBuild
  * so app and adapter load one copy — but if a future bundling change ever gave them two, the factory would treat our
  * pool as a CONFIG object and build a pool with no connection string. So adoption is checked, not assumed: anything
  * but our own pool in `externalPool` falls back to today's config form, and the unused pool (never connected) is ended.
- * ⚠️ The build keeps the config form: its workers exit when done, and a pool the adapter does not own is never ended.
+ * ⛔ THE BUILD SHARES ITS POOL TOO (2026-12-20, Prisma 8 move): the Prisma 8 client (`@/lib/db8`) queries through this
+ * same pool, so a prerender worker still holds at most the build's 3 connections for BOTH clients — a second pool per
+ * worker would put ~15 workers × 6 against the ~45 the 2026-09-30 "too many clients" builds measured. Nothing ends a
+ * pool in a build worker, so it is `allowExitOnIdle`: idle connections never hold a finished worker open.
  */
 function makeAdapter(): { adapter: PrismaPg; pool: Pool | null } {
   const config = poolConfig({ url: process.env.DATABASE_URL, build: isBuild, server: isServer, cap: process.env.ENO_DB_POOL_MAX })
-  if (isBuild) return { adapter: new PrismaPg(config), pool: null }
-  const pool = new Pool(config)
+  const pool = new Pool(isBuild ? { ...config, allowExitOnIdle: true } : config)
   // The one proof the server limits are on (see db-pool-config.ts): printed once, never the connection string.
   if (isServer) console.info(`[db] pool limits: statement_timeout=${'statement_timeout' in config ? config.statement_timeout : 'none (pooled)'} max=${config.max}${poolCap(process.env.ENO_DB_POOL_MAX) === null ? '' : ' (CAPPED by ENO_DB_POOL_MAX — a local run; never set in production)'}`)
   // ⛔ An EventEmitter 'error' with no listener throws — an idle client dropped by Supavisor would take the process

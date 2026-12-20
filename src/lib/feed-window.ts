@@ -1,11 +1,15 @@
 import 'server-only'
-import { db } from './db'
+import { db8 } from './db8'
 import { Prisma } from '@/generated/prisma/client'
 import {
   FEED_DIVERSITY_WINDOW, GOODS_CATEGORY_SLUGS, GOODS_SEAT_ROWS, SHARED_SEAT_SELLERS, SHARED_SEAT_SUBCATEGORIES,
   diversifyBySeller, isSecondHandGoods, mergeRoundRobin, splitRepeatedCovers, type Diversifiable, type SeatOptions,
 } from './feed-diversity'
 import { scopedListingWhere } from './edition-scope'
+import { LISTING_CARD_SELECT } from './serialize'
+import { where8From7 } from './where8/from7'
+import { orderBy8From7 } from './where8/order7'
+import { select8From7 } from './where8/select7'
 
 /**
  * THE DEFAULT FEED'S WINDOW, SELECTED SO IT CONTAINS MORE THAN ONE SELLER.
@@ -88,14 +92,22 @@ const MAX_SELLER_FANOUT = 12
 const WINDOW_TTL = 60_000
 const WINDOW_CACHE_MAX = 32
 /**
- * The cache is shared across projections, so it stores rows opaquely — but the KEY carries `select`
- * (see below), which is what makes the cast back to the caller's payload type sound rather than a
- * hope. Erasing the type outright was worse: it cost `(home)/page.tsx` its concrete card row.
+ * ⛔ PRISMA 8, IN TWO PHASES (docs/prisma8-move.md, "The feed engine", plans v1–v2 and their two reviews, 2026-12-21).
+ * Prisma 8 pays per row × column, and most per included relation, so the window is DECIDED on narrow rows — only the
+ * columns a rule here reads (`DECIDE`: the fan-out's seller, seatOrder's price, splitRepeatedCovers' images and
+ * varyCovers' title, isSecondHandGoods' type, condition and category) — and the CARDS are read once, for the final
+ * ids, at the end of the build (`windowCards`). A rule that reads a column must find it in `DECIDE`: a missing one raises
+ * nothing, the rule just stops (review 1 found three).
+ *
+ * The engine serves ONE projection, the card (`LISTING_CARD_SELECT`, every caller's), so the memo holds card rows and
+ * its key no longer carries a `select`.
  */
-type WindowRow = Record<string, unknown>
+export type FeedCardRow = Prisma.ListingGetPayload<{ select: typeof LISTING_CARD_SELECT }>
+const DECIDE = ['id', 'sellerId', 'subcategorySlug', 'listingType', 'condition', 'categoryId', 'price', 'title', 'images'] as const
+type DecideRow = Pick<Prisma.ListingGetPayload<{ select: Record<(typeof DECIDE)[number], true> }>, (typeof DECIDE)[number]>
 /** A built window and whether it may be memoized — see `buildWindow`. */
-type WindowBuild = { rows: unknown[]; diverse: boolean }
-const windowCache = new Map<string, { at: number; rows: Promise<WindowRow[]> }>()
+type WindowBuild = { rows: DecideRow[]; diverse: boolean }
+const windowCache = new Map<string, { at: number; rows: Promise<FeedCardRow[]> }>()
 
 /**
  * ⛔ THIS FUNCTION RANKS SELLER GROUPS BY `rankScore`, SO IT SERVES ONLY THE SORT THAT ORDERS BY IT.
@@ -109,17 +121,7 @@ function ranksByRankScoreDesc(orderBy: Prisma.ListingOrderByWithRelationInput[])
   return !!first && first.rankScore === 'desc'
 }
 
-/**
- * A projection the goods seats can read: isSecondHandGoods needs the row's type, condition and category slug.
- * Under a narrower `select` every row would read as "not goods" and the seats would silently do nothing,
- * so the type refuses `goodsSeats: true` there — the same reasoning as the `id: true` constraint below.
- * ⚠️ `[S] extends [GoodsReadable]`, NOT `S extends …`: a bare conditional DISTRIBUTES over a union `select`
- * and would accept the seats when only one member can read goods. (An `any` select still passes — nothing
- * a type can do about `any`.)
- */
-type GoodsReadable = { listingType: true; condition: true; category: { select: { slug: true } } }
-
-type WindowOptions<S> = SeatOptions & {
+type WindowOptions = SeatOptions & {
   /**
    * Keep teacher profiles in the window — ONLY for a caller whose `where` already made the teacher
    * decision (/c/teachers, the API under `category=teachers`). Omitted, the default exclusion applies
@@ -139,21 +141,14 @@ type WindowOptions<S> = SeatOptions & {
    * SWR 300 — it lags a purge by minutes, and cannot be purged by path anyway). Seat rules, scope and build: unchanged.
    */
   fresh?: boolean
-} & ([S] extends [GoodsReadable] ? unknown : { goodsSeats?: false })
+}
 
-/**
- * ⛔ THE PROJECTION MUST CARRY `id`, AND THE TYPE SAYS SO RATHER THAN TRUSTING THE CALLER. The
- * under-filled path builds the top-up's `notIn` out of `row.id`; a caller passing `{ title: true }`
- * would hand Prisma a list of `undefined` and either error or silently exclude nothing. Both real
- * callers pass LISTING_CARD_SELECT, which is exactly what kept this invisible — a reviewer found it
- * in the exported signature, not in the behaviour.
- */
-export async function diverseFeedWindow<S extends Prisma.ListingSelect & { id: true }>(
+/** The window's card rows (FeedCardRow), memoized for a minute unless `fresh`. */
+export async function diverseFeedWindow(
   where: Prisma.ListingWhereInput,
   orderBy: Prisma.ListingOrderByWithRelationInput[],
-  select: S,
-  opts?: WindowOptions<S>,
-): Promise<Prisma.ListingGetPayload<{ select: S }>[]> {
+  opts?: WindowOptions,
+): Promise<FeedCardRow[]> {
   /**
    * ⛔ THE SCOPE IS RE-APPLIED HERE, NOT ASSUMED FROM THE CALLER — and `edition-lint` is why. Both
    * call sites already pass a `where` built by `scopedListingWhere`, so these reads were in fact
@@ -172,17 +167,15 @@ export async function diverseFeedWindow<S extends Prisma.ListingSelect & { id: t
    */
   const scoped = await scopedListingWhere(where, opts?.teachers ? { teachers: true } : undefined)
   /**
-   * ⚠️ `select` IS PART OF THE KEY, AND LEAVING IT OUT WAS A REAL DEFECT — three reviewers named
-   * it. The memo stores ROWS, so a caller asking for a narrower projection would otherwise be
-   * served another caller's shape, or worse, poison the entry for the caller that needs the full
-   * card. Both call sites pass LISTING_CARD_SELECT today, which is exactly what made it invisible.
+   * The projection is fixed (the card) since the Prisma 8 move, so the key carries none. While callers chose it, a
+   * `select` left out of the key let one caller be served another's shape — three reviewers named that defect.
    */
   // ⚠️ The seat rules are part of the key: the same predicate with and without shared seats (or the
   // goods seats' candidates) is two different windows, and the SSR head must match the API head for
   // the SAME rules (sharedSeatsFor, goodsSeatsFor).
   const sharedSeats = !!opts?.sharedSeats
   const goodsSeats = !!opts?.goodsSeats
-  const key = JSON.stringify([scoped, orderBy, select, sharedSeats, goodsSeats])
+  const key = JSON.stringify([scoped, orderBy, sharedSeats, goodsSeats])
   // ⛔ A `fresh` window neither reads nor writes the memo (WindowOptions.fresh): it would otherwise serve, or leave
   // behind, rows a purge has just withdrawn. Not part of the key — a fresh call simply never touches the cache.
   const fresh = !!opts?.fresh
@@ -202,14 +195,16 @@ export async function diverseFeedWindow<S extends Prisma.ListingSelect & { id: t
     // extend a window's life past its TTL, which is what bounds how stale a served row can be.
     windowCache.delete(key)
     windowCache.set(key, hit)
-    return hit.rows.then((r) => r.slice()) as Promise<Prisma.ListingGetPayload<{ select: S }>[]>
+    return hit.rows.then((r) => r.slice())
   }
-  const built: Promise<WindowBuild> = buildWindow(scoped, orderBy, select, sharedSeats)
-    .then((w) => varyCovers(w, scoped, orderBy, select))
-    .then((w) => (goodsSeats ? withGoodsCandidates(w, scoped, orderBy, select) : w))
-  const rows = built.then((r) => r.rows as WindowRow[])
+  // Phase 2 runs ONCE, last, inside `built`: a failure there rejects the build, which deletes the memo entry below.
+  const built: Promise<{ rows: FeedCardRow[]; diverse: boolean }> = buildWindow(scoped, orderBy, sharedSeats)
+    .then((w) => varyCovers(w, scoped, orderBy))
+    .then((w) => (goodsSeats ? withGoodsCandidates(w, scoped, orderBy) : w))
+    .then(async (w) => ({ rows: await windowCards(w.rows.map((r) => r.id), scoped), diverse: w.diverse }))
+  const rows = built.then((r) => r.rows)
   // A fresh build stored nothing, and must not delete a memoized caller's entry under the same key either.
-  if (fresh) return rows as Promise<Prisma.ListingGetPayload<{ select: S }>[]>
+  if (fresh) return rows
   // Neither a rejection nor a fallback window may stay cached — the next request must be free to
   // try again rather than inherit a head that no other page agrees with.
   built.then((r) => { if (!r.diverse) windowCache.delete(key) }, () => windowCache.delete(key))
@@ -220,7 +215,45 @@ export async function diverseFeedWindow<S extends Prisma.ListingSelect & { id: t
   windowCache.delete(key)
   if (windowCache.size >= WINDOW_CACHE_MAX) windowCache.delete(windowCache.keys().next().value!)
   windowCache.set(key, { at: Date.now(), rows })
-  return rows as Promise<Prisma.ListingGetPayload<{ select: S }>[]>
+  return rows
+}
+
+/**
+ * PHASE 2 — THE CARDS, for the window's final ids, in the window's order. Columns and includes come from
+ * LISTING_CARD_SELECT itself (select8From7). Exported for its test only.
+ *
+ * ⛔ TWO READS AT ONCE, AND A CARD IS KEPT ONLY IF BOTH RETURN IT. (1) The SCOPE: the same `scoped` predicate as every
+ * phase-1 read (teacher decision included) AND-ed with the ids, ids only. (2) The CARDS: by id alone, with the includes.
+ * A row that stopped matching between the phases is DROPPED, never shown and never shifting another (the head may be one
+ * card short; feedPagePlan takes any head length, and the tail excludes only what the head holds).
+ * ⚠️ The two reads run on separate snapshots: an edit committing in the milliseconds between them can pair a passing scope
+ * verdict with the edited card (gate 2026-12-21). It is served for at most the memo's minute, or until the page's purge —
+ * the staleness the memo already allows any row edited just after its read; Prisma 7 read predicate and columns together.
+ * Why not one read: measured 2026-12-21 on the production-shaped bench, Prisma 8 RC spends ~14 ms of CLIENT time on a
+ * query that has both the scope's large predicate and nested includes (24 ms; the same SQL through raw pg: 8–10 ms;
+ * includes on `id in` alone: 9 ms; the predicate without includes: 6.5 ms). Concurrent, the pair costs the slower one.
+ */
+export async function windowCards(ids: readonly string[], scoped: Prisma.ListingWhereInput): Promise<FeedCardRow[]> {
+  if (!ids.length) return []
+  // ⚠️ A FAILURE HERE FAILS THE REQUEST (gate 2026-12-21): there is no card-less window to serve, so the pair is tried
+  // TWICE (a connection blip costs a retry, not the page); a second failure rejects the build, the memo keeps nothing and
+  // the next request builds again (feed-window.test.ts, "a failed card read").
+  const read = () => Promise.all([
+    // edition-lint-allow: `scoped` — the value diverseFeedWindow resolved from scopedListingWhere(where), AND-ed with ids.
+    Promise.resolve(db8.orm.public.Listing.where(where8From7('Listing', { AND: [scoped, { id: { in: [...ids] } }] })).select('id').all()),
+    // edition-lint-allow: phase-1 ids, each read on `scoped`; only those the scope read beside this one returns are kept.
+    Promise.resolve(select8From7('Listing', db8.orm.public.Listing.where((l) => l.id.in([...ids])), LISTING_CARD_SELECT).all()) as unknown as Promise<FeedCardRow[]>,
+  ])
+  const [live, rows] = await read().catch((e: unknown) => {
+    // ⚠️ A STALL IS NOT RETRIED (gate 2026-12-21): a pool or statement timeout means the database is short, and a second
+    // wait would double the visitor's and add load where there is least room. Only a blip (a reset connection) is.
+    if (/time(d)?\s?out|canceling statement/i.test(e instanceof Error ? e.message : String(e))) throw e
+    console.error('[feed-window] card read failed — trying once more', e)
+    return read()
+  })
+  const inScope = new Set(live.map((r) => r.id))
+  const byId = new Map(rows.map((r) => [r.id, r]))
+  return ids.flatMap((id) => (inScope.has(id) ? byId.get(id) ?? [] : []))
 }
 
 /**
@@ -237,34 +270,58 @@ export async function diverseFeedWindow<S extends Prisma.ListingSelect & { id: t
  * which matters on the fallback paths inside it — a groupBy failure, one seller, or a window the fan-out
  * under-filled all return the plain top-N — and it is where the goods seats are reserved.
  */
-export async function diverseFeedHead<S extends Prisma.ListingSelect & { id: true }>(
+export async function diverseFeedHead(
   where: Prisma.ListingWhereInput,
   orderBy: Prisma.ListingOrderByWithRelationInput[],
-  select: S,
-  opts?: WindowOptions<S>,
-): Promise<Prisma.ListingGetPayload<{ select: S }>[]> {
-  const win = await diverseFeedWindow(where, orderBy, select, opts)
-  // The seat rules read only id / sellerId / subcategorySlug / listingType / category.slug, and a field
-  // the projection lacks reads as "no shared seat" / "not goods" — so the cast through the rule's own
-  // row type is sound for any `S`; the rows themselves come back untouched, in a new order.
+  opts?: WindowOptions,
+): Promise<FeedCardRow[]> {
+  const win = await diverseFeedWindow(where, orderBy, opts)
+  // The seat rules read only id / sellerId / subcategorySlug / listingType / condition / category.slug — all on the
+  // card; the rows themselves come back untouched, in a new order.
   const seats: SeatOptions = { sharedSeats: !!opts?.sharedSeats, goodsSeats: !!opts?.goodsSeats }
   return diversifyBySeller(win as unknown as Diversifiable[], seats) as unknown as typeof win
+}
+
+/**
+ * ⛔ A READ WITH A FALLBACK COMPILES ITS FILTER INSIDE ITS PROMISE (gate 2026-12-21). `where8From7` runs while a query is
+ * BUILT, and it throws on a shape it does not cover; called inline in an argument list, that throw is synchronous and
+ * skips the `.catch` the read hangs its fallback on — a refused filter in the cover top-up took the whole build down
+ * instead of costing the variety. `later(() => read)` turns it into a rejection, which the fallback handles. Reads with no
+ * fallback (single(), windowCards, the tail) sit in async functions, where the same throw already rejects. A refusal of
+ * the CALLER'S filter fails every read alike — single() compiles it too — so what guards that is parity on the callers'
+ * real filters (feed-window.pg8.test.ts).
+ */
+const later = <T,>(read: () => PromiseLike<T>): Promise<T> => Promise.resolve().then(read)
+
+/**
+ * GROUPS RANKED BY THEIR BEST `rankScore`, BEST FIRST, `sellerId` DESC ON A TIE — what Prisma 7's
+ * `groupBy({ _max: { rankScore }, orderBy: [{ _max: { rankScore: 'desc' } }, { sellerId: 'desc' }], take })` returned.
+ * Prisma 8 cannot order groups by an aggregate, so it reads every group (one row per seller in scope — 289 in production
+ * on 2026-12-21) and sorts here. It can differ from the SQL order only on a tie at the box's 15 float digits, or on a
+ * seller-id pair the en_US collation orders unlike code units (none of production's 376 ids, measured 2026-12-21) —
+ * deterministic either way, so the SSR render and the API still pick the same groups. `rankScore` is NOT NULL, so a
+ * group's best is never null.
+ */
+function topGroups(groups: ReadonlyArray<{ sellerId: string; best: number | null }>, take: number) {
+  return [...groups]
+    .sort((a, b) => ((b.best ?? -Infinity) - (a.best ?? -Infinity)) || (a.sellerId < b.sellerId ? 1 : a.sellerId > b.sellerId ? -1 : 0))
+    .slice(0, take)
 }
 
 /** `diverse: false` marks a fallback window — a natural top-60, which must never be memoized. */
 async function buildWindow(
   scoped: Prisma.ListingWhereInput,
   orderBy: Prisma.ListingOrderByWithRelationInput[],
-  select: Prisma.ListingSelect,
   sharedSeats = false,
-) {
+): Promise<WindowBuild> {
   const size = FEED_DIVERSITY_WINDOW
+  const ord = orderBy8From7('Listing', orderBy)
   // edition-lint-allow: every read in this function uses `scoped` — the value the exported
   // wrapper above produced from scopedListingWhere(where) before it computed the cache key.
   // Rule A counts guard MENTIONS against reads; this file deliberately resolves the scope ONCE
   // so that the cache key and every query are provably the same predicate. Extra calls would
   // exist only to satisfy a count, and a second resolution is the thing that could drift.
-  const single = async () => ({ rows: await db.listing.findMany({ where: scoped, orderBy, take: size, select }), diverse: false })
+  const single = async () => ({ rows: await db8.orm.public.Listing.where(where8From7('Listing', scoped)).orderBy(ord).limit(size).select(...DECIDE).all() as DecideRow[], diverse: false })
   if (!ranksByRankScoreDesc(orderBy)) return single()
 
   /**
@@ -293,8 +350,8 @@ async function buildWindow(
     : []
 
   /**
-   * ⛔ THE DATABASE PICKS AND ORDERS THE SELLERS — the first cut asked for every seller unordered
-   * and then took `slice(0, 12)` of whatever Postgres happened to return. Two defects in one line,
+   * ⛔ THE SELLERS ARE PICKED BY THEIR BEST `rankScore`, THEN CUT — the first cut asked for every seller
+   * unordered and then took `slice(0, 12)` of whatever Postgres happened to return. Two defects in one line,
    * both found by all four reviewers. (1) `groupBy` carries NO ordering guarantee, so with a
    * thirteenth seller the site's top-ranked listing could be dropped from the window entirely
    * because its seller landed thirteenth, and the SSR render and the API call could select
@@ -303,19 +360,16 @@ async function buildWindow(
    * `LISTING_CARD_SELECT` does not select: measured, it is `undefined` on every row, so `?? 0` made
    * every group tie and the entire ordering silently collapsed to ascending `id`.
    *
-   * `_max: { rankScore: true }` answers both. The aggregate is computed where the data is, so the
-   * twelve sellers kept are the twelve whose BEST listing ranks highest — which is the intended
-   * selection, not merely a deterministic one — and no JS comparator reads a field that is not on
-   * the row. `sellerId` breaks ties so the order is total.
+   * The MAX `rankScore` per seller answers both: the twelve sellers kept are the twelve whose BEST
+   * listing ranks highest — the intended selection, not merely a deterministic one — and no comparator
+   * reads a field that is not on the row. `sellerId` breaks ties so the order is total. Since the Prisma 8
+   * move the database computes the maxima and `topGroups` sorts and cuts them (Prisma 8 cannot order
+   * groups by an aggregate): the order is still total and the same on every render.
    */
   // edition-lint-allow: `scoped`, as above — this aggregate reads the same predicate.
-  const sellers = await db.listing.groupBy({
-    by: ['sellerId'],
-    where: sellerScope,
-    _max: { rankScore: true },
-    orderBy: [{ _max: { rankScore: 'desc' } }, { sellerId: 'desc' }],
-    take: MAX_SELLER_FANOUT,
-  }).catch((e: unknown) => {
+  const sellers = await later(() => db8.orm.public.Listing.where(where8From7('Listing', sellerScope)).groupBy('sellerId')
+    .aggregate((a) => ({ best: a.max('rankScore') })))
+    .then((groups) => topGroups(groups as Array<{ sellerId: string; best: number | null }>, MAX_SELLER_FANOUT)).catch((e: unknown) => {
     // ⚠️ LOUD, BECAUSE THIS CATCH HIDES PERMANENT FAILURES AS READILY AS TRANSIENT ONES. A Prisma
     // validation error on the `_max` ordering would send every request down `single()` for ever —
     // the seller monopoly back, with no signal anywhere. Falling back is right; doing it silently
@@ -328,9 +382,11 @@ async function buildWindow(
 
   // Each shared seat, when the rule is on: its best rank (to place it among the sellers) and its rows.
   // edition-lint-allow: `scoped` AND-ed with the seat's own clause — narrowing only.
+  // Prisma 8's max over no rows is `null`, as Prisma 7's `_max` (measured 2026-12-21): an empty seat stays `null`.
   const seatBests = await Promise.all(seatDefs.map((def) =>
-    db.listing.aggregate({ where: { AND: [scoped, def.where] }, _max: { rankScore: true } })
-      .then((a) => a._max.rankScore, (e: unknown) => {
+    // edition-lint-allow: `scoped` AND-ed with the seat's own clause — narrowing only.
+    later(() => db8.orm.public.Listing.where(where8From7('Listing', { AND: [scoped, def.where] })).aggregate((a) => ({ best: a.max('rankScore') })))
+      .then((a) => a.best as number | null, (e: unknown) => {
         console.error('[feed-window] catalogue aggregate failed — serving the undiversified window', e)
         return undefined
       })))
@@ -350,8 +406,9 @@ async function buildWindow(
   // edition-lint-allow: `scoped` AND-ed with one sellerId — narrowing only, never widening.
   const candidates = await Promise.all([
     ...sellers.map((s) =>
-      db.listing.findMany({ where: { AND: [sellerScope, { sellerId: s.sellerId }] }, orderBy, take: perSeller, select })),
-    ...liveSeats.map((seat) => catalogueGroup({ AND: [scoped, seat.where] }, orderBy, select, perSeller, seat.freeFirst)),
+      // edition-lint-allow: `scoped` (inside sellerScope) AND-ed with one sellerId — narrowing only.
+      later(() => db8.orm.public.Listing.where(where8From7('Listing', { AND: [sellerScope, { sellerId: s.sellerId }] })).orderBy(ord).limit(perSeller).select(...DECIDE).all()) as Promise<DecideRow[]>),
+    ...liveSeats.map((seat) => catalogueGroup({ AND: [scoped, seat.where] }, orderBy, perSeller, seat.freeFirst)),
   ]).catch((e: unknown) => {
     console.error('[feed-window] seller fan-out failed — serving the undiversified window', e)
     return null
@@ -364,7 +421,7 @@ async function buildWindow(
   // with one seat this is the splice it replaced (before the first seller whose best ranks BELOW it).
   const ordered = liveSeats.length
     ? [
-        ...sellers.map((s, i) => ({ best: s._max.rankScore ?? -Infinity, rows: candidates[i] })),
+        ...sellers.map((s, i) => ({ best: s.best ?? -Infinity, rows: candidates[i] })),
         ...liveSeats.map((seat, i) => ({ best: seat.best, rows: candidates[sellers.length + i] })),
       ].sort((a, b) => (a.best === b.best ? 0 : b.best > a.best ? 1 : -1)).map((g) => g.rows)
     : candidates
@@ -385,14 +442,12 @@ async function buildWindow(
    * A window earns the flag by containing more than one seller, on both paths.
    */
   if (merged.length >= size) return { rows: merged.slice(0, size), diverse: groups.length >= 2 }
-  const have = new Set(merged.map((r) => (r as { id: string }).id))
+  const have = new Set(merged.map((r) => r.id))
   // edition-lint-allow: `scoped` again — the top-up shares the one scopedListingWhere computed by
   // the caller above, and additionally excludes ids already merged. Same constraint as the groupBy
   // above: the scope is computed once for every read in this file.
-  const top = await db.listing.findMany({
-    where: { AND: [scoped, { id: { notIn: [...have] } }] },
-    orderBy, take: size - merged.length, select,
-  })
+  const top = await db8.orm.public.Listing.where(where8From7('Listing', { AND: [scoped, { id: { notIn: [...have] } }] }))
+    .orderBy(ord).limit(size - merged.length).select(...DECIDE).all() as DecideRow[]
   /**
    * ⛔ `diverse` IS NOT UNCONDITIONALLY TRUE HERE. If every fan-out came back empty, `merged` is
    * empty and this window is 60 rows of pure natural order — a fallback wearing the diverse flag,
@@ -419,10 +474,9 @@ async function varyCovers(
   win: WindowBuild,
   scoped: Prisma.ListingWhereInput,
   orderBy: Prisma.ListingOrderByWithRelationInput[],
-  select: Prisma.ListingSelect,
 ): Promise<WindowBuild> {
-  type Row = { id: string; sellerId?: string | null; title?: string | null }
-  const rows = win.rows as Row[]
+  type Row = DecideRow
+  const rows = win.rows
   const keyOf = (r: Row) => r.sellerId ?? `row:${r.id}`
   const bySeller = new Map<string, Row[]>()
   for (const r of rows) {
@@ -442,10 +496,9 @@ async function varyCovers(
     // seller's "Studio" says nothing about another's. Walls are rare (usually one seller), and this runs once per memoized window.
     const found = await Promise.all(walls.map(([k, v]) =>
       // edition-lint-allow: `scoped` — the value the exported wrapper resolved from scopedListingWhere(where).
-      db.listing.findMany({
-        where: { AND: [scoped, { id: { notIn: rows.map((r) => r.id) } }, { sellerId: k }, { title: { notIn: [...new Set(v.repeats.flatMap((r) => (r.title ? [r.title] : [])))] } }] },
-        orderBy, take: v.repeats.length, select,
-      }).catch((e: unknown) => {
+      later(() => db8.orm.public.Listing.where(where8From7('Listing', {
+        AND: [scoped, { id: { notIn: rows.map((r) => r.id) } }, { sellerId: k }, { title: { notIn: [...new Set(v.repeats.flatMap((r) => (r.title ? [r.title] : [])))] } }],
+      })).orderBy(orderBy8From7('Listing', orderBy)).limit(v.repeats.length).select(...DECIDE).all()).catch((e: unknown) => {
         console.error('[feed-window] cover top-up failed — serving the reordered window', e)
         return []
       }) as Promise<Row[]>))
@@ -462,10 +515,28 @@ async function varyCovers(
   return { ...win, rows: rows.map((r) => queue.get(keyOf(r))!.shift()!) }
 }
 
+/**
+ * `categoryId` → slug, for isSecondHandGoods on phase-1 rows (which carry the id, not the relation). Remembered for ten
+ * minutes per process (gate 2026-12-21): read per window build, it put a query on EVERY full home window — production's
+ * usual case, where the window already offers goods from four shops, read nothing before. A category's slug changes about
+ * never; when it does, the goods seats classify by the old one for at most ten minutes.
+ * ⛔ ONLY A MAP THAT WAS READ IS KEPT, never the read in flight (gate 2026-12-21): a shared pending read that hung would
+ * hold every later build for the whole ten minutes. Builds that start while it is unread each read it — the table is
+ * small, and the window memo already makes that one read a minute per window.
+ */
+const SLUG_TTL = 10 * 60_000
+let slugMemo: { at: number; map: Map<string, string> } | null = null
+async function categorySlugs(): Promise<Map<string, string>> {
+  if (slugMemo && Date.now() - slugMemo.at < SLUG_TTL) return slugMemo.map
+  const rows = await later(() => db8.orm.public.Category.select('id', 'slug').all())
+  const map = new Map(rows.map((c) => [c.id, c.slug]))
+  slugMemo = { at: Date.now(), map }
+  return map
+}
+
 /** The goods seats' rows as a predicate — feed-diversity.ts isSecondHandGoods: used, for sale, in a category of things. */
 const GOODS_WHERE: Prisma.ListingWhereInput = { listingType: 'sell', condition: 'used', category: { slug: { in: [...GOODS_CATEGORY_SLUGS] } } }
 
-type SeatFields = Diversifiable & { sellerId: string }
 
 /**
  * THE GOODS SEATS' CANDIDATES (feed-diversity.ts GOODS_SEATS, home feed only). reserveGoodsSeats can only
@@ -482,8 +553,9 @@ type SeatFields = Diversifiable & { sellerId: string }
  * therefore run a few rows past FEED_DIVERSITY_WINDOW — feedPagePlan takes any head length, and the API's
  * tail excludes every head row, so nothing is served twice.
  * ⚠️ USUALLY NO QUERY AT ALL: measured read-only 2026-10-05, seven of the window's twelve sellers sell goods,
- * so this returns before reading anything. Otherwise a groupBy and at most five reads — once per memoized
- * window, never per page — all narrowing the one `scoped` predicate.
+ * so this returns before reading anything — but the category slugs (categorySlugs), remembered for ten minutes, so
+ * one read per ten minutes per process. Otherwise a groupBy and at most five reads — once per memoized window,
+ * never per page — all narrowing the one `scoped` predicate.
  * ⚠️ A FAILED READ IS NOT A SMALLER WINDOW TO KEEP: it marks the window `diverse: false`, which the memo
  * refuses, exactly like a failed fan-out — the next request builds the real one.
  */
@@ -491,25 +563,30 @@ async function withGoodsCandidates(
   base: WindowBuild,
   scoped: Prisma.ListingWhereInput,
   orderBy: Prisma.ListingOrderByWithRelationInput[],
-  select: Prisma.ListingSelect,
 ): Promise<WindowBuild> {
-  const rows = base.rows as SeatFields[]
+  const rows = base.rows
   // A window short of FEED_DIVERSITY_WINDOW is the whole catalogue — the top-up (or the single query)
   // ran dry — so every goods row is already in it and there is nothing to fetch.
   if (rows.length < FEED_DIVERSITY_WINDOW) return base
-  const inWindow = rows.filter(isSecondHandGoods)
+  // Phase-1 rows carry `categoryId`, and isSecondHandGoods reads `category.slug` — mapped through the remembered category
+  // slugs (categorySlugs). A category is not edition-scoped: it only classifies rows already in scope.
+  let slugOf: Map<string, string>
+  try {
+    slugOf = await categorySlugs()
+  } catch (e) {
+    console.error('[feed-window] goods-seat candidates failed — serving the window without them, unmemoized', e)
+    return { rows: base.rows, diverse: false }
+  }
+  const isGoods = (r: DecideRow) => isSecondHandGoods({ ...r, category: { slug: slugOf.get(r.categoryId) ?? null } } as Diversifiable)
+  const inWindow = rows.filter(isGoods)
   const sellers = new Set(inWindow.map((r) => r.sellerId))
   if (sellers.size >= GOODS_SEAT_ROWS) return base
   const goodsScope: Prisma.ListingWhereInput = { AND: [scoped, GOODS_WHERE] }
+  const ord = orderBy8From7('Listing', orderBy)
   try {
     // edition-lint-allow: `scoped` AND-ed with the goods clause — narrowing only, like the seats above.
-    const top = await db.listing.groupBy({
-      by: ['sellerId'],
-      where: goodsScope,
-      _max: { rankScore: true },
-      orderBy: [{ _max: { rankScore: 'desc' } }, { sellerId: 'desc' }],
-      take: GOODS_SEAT_ROWS + sellers.size,
-    })
+    const top = topGroups(await db8.orm.public.Listing.where(where8From7('Listing', goodsScope)).groupBy('sellerId')
+      .aggregate((a) => ({ best: a.max('rankScore') })) as Array<{ sellerId: string; best: number | null }>, GOODS_SEAT_ROWS + sellers.size)
     const lacking = top.map((g) => g.sellerId).filter((s) => !sellers.has(s)).slice(0, GOODS_SEAT_ROWS - sellers.size)
     // ⚠️ `notIn` the window even here, where no row SHOULD match it: a listing re-typed to goods between the
     // window's read and this one (it was in the window as a rental) would otherwise be appended a second
@@ -517,12 +594,12 @@ async function withGoodsCandidates(
     const windowIds = rows.map((r) => r.id)
     const firsts = (await Promise.all(lacking.map((sellerId) =>
       // edition-lint-allow: the goods scope AND-ed with one sellerId — narrowing only.
-      db.listing.findMany({ where: { AND: [goodsScope, { sellerId }, { id: { notIn: windowIds } }] }, orderBy, take: 1, select })))).flat() as unknown[]
+      Promise.resolve(db8.orm.public.Listing.where(where8From7('Listing', { AND: [goodsScope, { sellerId }, { id: { notIn: windowIds } }] })).orderBy(ord).limit(1).select(...DECIDE).all()) as Promise<DecideRow[]>))).flat()
     const short = GOODS_SEAT_ROWS - inWindow.length - firsts.length
     if (short <= 0) return { rows: [...base.rows, ...firsts], diverse: base.diverse }
-    const held = [...windowIds, ...(firsts as SeatFields[]).map((r) => r.id)]
+    const held = [...windowIds, ...firsts.map((r) => r.id)]
     // edition-lint-allow: the goods scope minus the rows already held — narrowing only.
-    const more = await db.listing.findMany({ where: { AND: [goodsScope, { id: { notIn: held } }] }, orderBy, take: short, select })
+    const more = await db8.orm.public.Listing.where(where8From7('Listing', { AND: [goodsScope, { id: { notIn: held } }] })).orderBy(ord).limit(short).select(...DECIDE).all() as DecideRow[]
     return { rows: [...base.rows, ...firsts, ...more], diverse: base.diverse }
   } catch (e) {
     console.error('[feed-window] goods-seat candidates failed — serving the window without them, unmemoized', e)
@@ -543,7 +620,6 @@ const CATALOGUE_FETCH = 240
 async function catalogueGroup(
   where: Prisma.ListingWhereInput,
   orderBy: Prisma.ListingOrderByWithRelationInput[],
-  select: Prisma.ListingSelect,
   take: number,
   freeFirst = true,
 ) {
@@ -553,7 +629,8 @@ async function catalogueGroup(
   // carriers, and the other five could never reach the window (a reviewer's catch). The whole
   // catalogue slice is fetched — bounded, card-sized rows, once per memoized window — so every seller
   // gets its turn inside the seat.
-  const rows = await db.listing.findMany({ where, orderBy, take: CATALOGUE_FETCH, select })
+  // edition-lint-allow: `where` is `scoped` AND-ed with one shared seat's clause (buildWindow).
+  const rows = await db8.orm.public.Listing.where(where8From7('Listing', where)).orderBy(orderBy8From7('Listing', orderBy)).limit(CATALOGUE_FETCH).select(...DECIDE).all() as DecideRow[]
   return seatOrder(rows, { freeFirst }).slice(0, take)
 }
 
@@ -623,25 +700,31 @@ export function feedPagePlan(headLength: number, offset: number, limit: number) 
  * `teachers`: the teacher decision the caller's `where` already made (the API's `teachersIn`; the category and district pages'
  * `{ teachers: true }`), passed to the tail's scope as given.
  */
-export async function feedPageAfterHead<S extends Prisma.ListingSelect & { id: true }>(
-  head: readonly Prisma.ListingGetPayload<{ select: S }>[],
+export async function feedPageAfterHead(
+  head: readonly FeedCardRow[],
   where: Prisma.ListingWhereInput,
   orderBy: Prisma.ListingOrderByWithRelationInput[],
-  select: S,
   page: { offset: number; limit: number },
   opts?: { teachers?: boolean },
-): Promise<Prisma.ListingGetPayload<{ select: S }>[]> {
+): Promise<FeedCardRow[]> {
   const plan = feedPagePlan(head.length, page.offset, page.limit)
   const fromHead = plan.fromHead ? head.slice(plan.fromHead.start, plan.fromHead.end) : []
   if (plan.tailTake <= 0) return fromHead
-  const tail = await db.listing.findMany({
-    where: { AND: [await scopedListingWhere(where, opts), { id: { notIn: head.map((r) => (r as { id: string }).id) } }] },
-    orderBy, skip: plan.tailSkip, take: plan.tailTake, select,
-  })
-  return [...fromHead, ...(tail as Prisma.ListingGetPayload<{ select: S }>[])]
+  // ⛔ TWO READS, NOT ONE (gate 2026-12-21, MEASURED — review 1 had kept it one): the scope predicate together with the
+  // card's nested includes costs Prisma 8 ~14 ms of client time. Electronics past the head, warm memo, 25 interleaved
+  // rounds: Prisma 7 8.8 ms, one read 24.7, these two 13.0 (real estate 41.7 / 45.9 / 38.8, home 90.1 / 92.6 / 66.1;
+  // the same ids in all three). The first read decides the page — scoped, ordered, cut — and the second reads its cards
+  // by id, in that order — through windowCards, the window's own card read (gate 2026-12-21): it re-checks the scope
+  // beside the cards, so a row taken down between the reads is DROPPED rather than shown edited, and tries the pair twice.
+  // A dropped row makes a page one short; the explorer ends the feed only on an EMPTY page.
+  const scoped = await scopedListingWhere(where, opts)
+  const tailWhere = where8From7('Listing', { AND: [scoped, { id: { notIn: head.map((r) => r.id) } }] })
+  const picked = await db8.orm.public.Listing.where(tailWhere).orderBy(orderBy8From7('Listing', orderBy)).offset(plan.tailSkip).limit(plan.tailTake).select('id').all()
+  return [...fromHead, ...(await windowCards(picked.map((r) => r.id), scoped))]
 }
 
 /** Testing seam: the window is memoized for a minute, which a test must be able to reset. */
 export function __resetFeedWindowCache() {
   windowCache.clear()
+  slugMemo = null
 }

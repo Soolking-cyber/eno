@@ -20,7 +20,7 @@ import { HOME_RENTAL_SUBCATS, HOMES_ONLY_PARAM } from '@/lib/rental-homes'
 // teacher exclusion (scopedListingWhere) can only ever empty /c/teachers — it hides nothing elsewhere.
 import { cache } from 'react'
 import { db } from '@/lib/db'
-import { serializeListingCard, LISTING_CARD_SELECT } from '@/lib/serialize'
+import { serializeListingCard } from '@/lib/serialize'
 import { diverseFeedWindow, feedPageAfterHead } from '@/lib/feed-window'
 import { CATEGORY_PAGE_SIZE, categoryPageHref, categoryPageNumber, lastCategoryPage, pagedCategoryHead } from '@/lib/category-pages'
 import { pastLastPage, tagPagedRender } from '@/lib/category-pages-server'
@@ -177,7 +177,7 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
   // ⛔ `fresh` on a teacher district page (2026-10-15, feed-window.ts WindowOptions.fresh): the window memo is
   // process-local and no purge clears it, so a regeneration right after a teacher purge re-baked the old rows into
   // this page's 24h ISR HTML. Every other category keeps the memo.
-  const head = await diverseFeedWindow(listed, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { sharedSeats, teachers: true, fresh: categorySlug === TEACHERS_CATEGORY_SLUG })
+  const head = await diverseFeedWindow(listed, [{ rankScore: 'desc' }, { id: 'desc' }], { sharedSeats, teachers: true, fresh: categorySlug === TEACHERS_CATEGORY_SLUG })
   // The dealt head is kept (`dealt`): page N ≥ 2 is cut from it at the API's own offset (feedPageAfterHead, below).
   const dealt = diversifyBySeller(head, { sharedSeats })
   const rows = dealt.slice(0, DISTRICT_PAGE_SIZE)
@@ -440,7 +440,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
   if (page > 1) await tagPagedRender(cat.slug)
   const pageRows = page === 1
     ? matched
-    : await feedPageAfterHead(dealt, listed, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { offset: (page - 1) * DISTRICT_PAGE_SIZE, limit: DISTRICT_PAGE_SIZE }, { teachers: true })
+    : await feedPageAfterHead(dealt, listed, [{ rankScore: 'desc' }, { id: 'desc' }], { offset: (page - 1) * DISTRICT_PAGE_SIZE, limit: DISTRICT_PAGE_SIZE }, { teachers: true })
   const listings = await localizeListingTitles(pageRows.map(serializeListingCard), pageTitleLang(seg))
   const [rent, cityPages] = await Promise.all([rentP, cityPagesP])
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'

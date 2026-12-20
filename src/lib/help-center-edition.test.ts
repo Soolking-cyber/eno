@@ -132,6 +132,13 @@ const matches = (row: Record<string, unknown>, where: Where = {}): boolean =>
     return value === cond
   })
 
+// The sitemap's teacher allow-list (src/lib/teachers/search-index.ts, on Prisma 8 — its reads run on a real Postgres in its
+// own test): with no listing at all here, no teacher profile is on it.
+vi.mock('@/lib/teachers/search-index', () => ({
+  teacherSitemapScope: async () => ({ OR: [{ listingType: { not: 'teacher' } }, { id: { in: [] } }] }),
+  storefrontTeacherRobots: async () => undefined,
+  searchableTeacherListingIds: async () => [],
+}))
 vi.mock('@/lib/db', () => ({
   db: {
     forumPost: {

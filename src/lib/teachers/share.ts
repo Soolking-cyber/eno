@@ -1,5 +1,5 @@
 import 'server-only'
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
 import { TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
 
 /**
@@ -15,15 +15,17 @@ import { TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
  *     the teacher's own tap in THAT conversation stays the only key; who may write first is dm-quota.ts's business.
  */
 export async function teacherThread(conversationId: string) {
-  const convo = await db.conversation.findUnique({
-    where: { id: conversationId },
-    select: {
-      id: true, buyerProfileId: true, sellerProfileId: true, listingId: true, sellerId: true,
-      listing: { select: { id: true, listingType: true, status: true, verified: true, teacherProfile: { select: { id: true, profileId: true, fullName: true, status: true, videoOnRequest: true, private: { select: { videoPath: true, phone: true } } } } } },
-      teacherContactShare: { select: { sharedAt: true, revokedAt: true, phoneShared: true } },
-      teacherVideoShare: { select: { requestedAt: true, sharedAt: true, revokedAt: true } },
-    },
-  })
+  const convo = await db8.orm.public.Conversation
+    .where((c) => c.id.eq(conversationId))
+    .select('id', 'buyerProfileId', 'sellerProfileId', 'listingId', 'sellerId')
+    .include('listing', (l) => l
+      .select('id', 'listingType', 'status', 'verified')
+      .include('teacherProfile', (t) => t
+        .select('id', 'profileId', 'fullName', 'status', 'videoOnRequest')
+        .include('private', (p) => p.select('videoPath', 'phone'))))
+    .include('teacherContactShare', (s) => s.select('sharedAt', 'revokedAt', 'phoneShared'))
+    .include('teacherVideoShare', (s) => s.select('requestedAt', 'sharedAt', 'revokedAt'))
+    .first()
   if (!convo?.listing || convo.listing.listingType !== TEACHER_LISTING_TYPE || !convo.listing.teacherProfile) return null
   const tp = convo.listing.teacherProfile
   // The teacher must be the thread's seller side — never trust a profile row that drifted.

@@ -175,6 +175,12 @@ const UNREVIEWABLE = [
   // gen-folder-content.mjs (an incomplete page gets no folder copy). ⚠️ A hand correction to one of these files is hidden
   // from the reviewer too: say in the commit what changed, and keep the reader (article-text.ts) visible.
   ':(exclude)src/content/i18n/**/*.json',
+  // Prisma 8's contract (2.3 MB) and the schema copy it is emitted from, both MACHINE-WRITTEN from prisma/schema.prisma:
+  // `prisma contract emit` and scripts/prisma8-contract-source.mjs (docs/prisma8-move.md). CI's `db:contract:check`
+  // re-emits them and fails on any difference, so what a reviewer would read is the schema and the generator, which stay in.
+  ':(exclude)src/prisma/contract.json',
+  ':(exclude)src/prisma/contract.d.ts',
+  ':(exclude)prisma/prisma8/schema.prisma',
 ]
 
 /**

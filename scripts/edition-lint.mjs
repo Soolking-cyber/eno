@@ -219,6 +219,85 @@ const SERVICES_TREES = [
 const READ_RE = /\b(?:db|tx|client)\.(listing|seller)\.(findMany|findFirst|findUnique|count|groupBy|aggregate)\s*\(/g
 
 /**
+ * ⛔ THE SAME READS ON PRISMA 8 (2026-12-20, the move: docs/prisma8-move.md). A ported read is a CHAIN —
+ * `db8.orm.public.Listing.where(…).select(…).all()` — so each `Listing`/`Seller` accessor's member chain is walked
+ * (balanced brackets, strings skipped; the chain ends where the next token is not `.` or `?.`), and it is a read when
+ * one of its own calls is `.all(`, `.first(`, `.aggregate(`, `.groupBy(` or `.count(`. Calls INSIDE its arguments
+ * (`a.count()` in an aggregate, a later `Promise.all(…)`) are not the chain's. Without this a ported read was invisible
+ * to Rule A. A chain whose brackets never balance (the walker is not a full lexer: a regex literal holding a quote can
+ * throw it off) counts as a read — failing closed. KNOWN GAPS: an accessor kept in a variable or passed to a helper.
+ */
+// Any receiver — `db8`, `tx`, `(tx ?? db8)`, a renamed client — and spaces or line breaks around the dots: the
+// `.orm.public.Listing` path itself is what marks a Prisma 8 listing accessor.
+const ACCESSOR8_RE = /\??\.\s*orm\s*\??\.\s*public\s*\??\.\s*(Listing|Seller)\b/g
+const UNBALANCED = '<unbalanced>'
+const READ8_TERMINALS = new Set(['all', 'first', 'aggregate', 'groupBy', 'count', UNBALANCED])
+
+/** The member names called directly on the chain that starts at `i` (just past the accessor). */
+function chainCalls(src, i) {
+  const calls = []
+  const skipSpace = () => { while (i < src.length && /\s/.test(src[i])) i++ }
+  const skipBalanced = () => { // src[i] is an opening bracket; false when it never closes
+    const stack = []
+    for (; i < src.length; i++) {
+      const c = src[i]
+      if (c === "'" || c === '"' || c === '`') { const q = c; for (i++; i < src.length && src[i] !== q; i++) if (src[i] === '\\') i++; continue }
+      if (c === '(' || c === '[' || c === '{') stack.push(c)
+      else if (c === ')' || c === ']' || c === '}') { stack.pop(); if (!stack.length) { i++; return true } }
+    }
+    return false
+  }
+  for (;;) {
+    skipSpace()
+    if (src.startsWith('?.', i)) i += 2
+    else if (src[i] === '.') i++
+    else return calls
+    skipSpace()
+    const name = /^[A-Za-z_$][\w$]*/.exec(src.slice(i, i + 64))?.[0]
+    if (!name) return calls
+    i += name.length
+    skipSpace()
+    if (src[i] === '<') { // a type argument — .first<{ id: string }>( — is skipped by depth (`=>` inside is not a close)
+      let depth = 0
+      let j = i
+      for (; j < src.length; j++) {
+        if (src[j] === '<') depth++
+        else if (src[j] === '>' && src[j - 1] !== '=' && --depth === 0) break
+      }
+      if (j >= src.length) return [...calls, UNBALANCED] // never closes: fail closed, as for brackets
+      i = j + 1
+      skipSpace()
+    }
+    if (src[i] === '(') { calls.push(name); if (!skipBalanced()) return [...calls, UNBALANCED] }
+  }
+}
+
+/** Prisma 8 Listing/Seller reads in `src`, as matches with an `index`. */
+function reads8(src) {
+  ACCESSOR8_RE.lastIndex = 0
+  return [...src.matchAll(ACCESSOR8_RE)].filter((m) => chainCalls(src, m.index + m[0].length).some((c) => READ8_TERMINALS.has(c)))
+}
+{
+  const hits = (s) => reads8(s).length
+  const must = [
+    "await db8.orm.public.Listing.where((l) => l.status.eq('active')).select('id').all()",
+    'tx.orm.public.Seller\n  .where({ id })\n  .first()',
+    'db8.orm.public.Listing.where(w).limit(3).aggregate((a) => ({ n: a.count() }))',
+    "db8.orm.public.Listing?.where({ t: 'a)b' }).first<{ id: string }>()",
+    '(tx ?? db8).orm.public.Listing.where({}).first()',
+    'tx8.orm\n  .public.Seller.where({}).all()',
+    "db8.orm.public.Listing.where((l) => l.title.like('x",
+    'db8.orm.public.Listing.where({}).first<{ id: string',
+  ]
+  const mustNot = [
+    "await db8.orm.public.Listing.where({ id }).updateAll({ status: 'sold' })\nawait Promise.all([x])\nconst y = rows.first()",
+    'db8.orm.public.Listing.where({ id }).deleteAll()\nconst n = list.count()',
+    'db8.orm.public.Category.where({}).all()',
+  ]
+  if (must.some((s) => hits(s) !== 1) || mustNot.some((s) => hits(s) !== 0)) throw new Error('edition-lint: the Prisma 8 read finder failed its self-test')
+}
+
+/**
  * ⚠️ SEARCHED IN THE DECOMMENTED SOURCE, NOT THE RAW FILE. Searching `raw` meant a file could
  * silence this rule with a COMMENT that happened to mention the helper — including a comment saying
  * "this deliberately does not use marketplaceListingScope". Found by review; it made the rule
@@ -380,7 +459,7 @@ for (const full of files) {
    * inline `edition-lint-allow` comment is the escape hatch for a read that genuinely needs none.
    */
   READ_RE.lastIndex = 0
-  const reads = [...src.matchAll(READ_RE)]
+  const reads = [...src.matchAll(READ_RE), ...reads8(src)].sort((x, y) => x.index - y.index)
   const guards = SCOPE_HINTS.reduce((n, h) => n + src.split(h).length - 1, 0)
   const exempt = raw.split('\n').filter((l) => l.includes(INLINE_ALLOW)).length
   if (reads.length > guards + exempt) {

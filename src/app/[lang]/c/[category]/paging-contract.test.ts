@@ -21,9 +21,10 @@ describe.each(PAGES)('$file', ({ file, size, revalidate }) => {
   it('page 1 is the dealt head\'s first rows; page N ≥ 2 is the API\'s own offset over the same head, order and scope', () => {
     const order = "[{ rankScore: 'desc' }, { id: 'desc' }]"
     // The window the head is dealt from reads that order…
-    expect(src).toContain(`diverseFeedWindow(${file.startsWith('(index)') ? 'scopedWhere' : 'listed'}, ${order}, LISTING_CARD_SELECT`)
+    // (The card is the engine's one projection since the Prisma 8 move — no `select` argument: docs/prisma8-move.md.)
+    expect(src).toContain(`diverseFeedWindow(${file.startsWith('(index)') ? 'scopedWhere' : 'listed'}, ${order}, { sharedSeats`)
     // …and page N is cut from the head by feedPageAfterHead at (N−1)×size, in the same order, with the teacher decision.
-    const call = new RegExp(String.raw`await feedPageAfterHead\((head|dealt), (scopedWhere|listed), ${order.replace(/[[\]{}]/g, '\\$&')}, LISTING_CARD_SELECT, \{ offset: \(page - 1\) \* ${size}, limit: ${size} \}, \{ teachers: true \}\)`)
+    const call = new RegExp(String.raw`await feedPageAfterHead\((head|dealt), (scopedWhere|listed), ${order.replace(/[[\]{}]/g, '\\$&')}, \{ offset: \(page - 1\) \* ${size}, limit: ${size} \}, \{ teachers: true \}\)`)
     expect(src).toMatch(call)
     expect(src).toMatch(/page === 1\s*\?/)
   })

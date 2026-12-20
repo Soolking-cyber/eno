@@ -9,6 +9,11 @@ export default defineConfig({
       // `server-only` throws outside an RSC; alias it to a noop so we can unit-test the
       // pure functions inside server-only modules (e.g. the OAuth JWT crypto).
       'server-only': fileURLToPath(new URL('./src/test/empty-module.ts', import.meta.url)),
+      // Prisma 8's entry points load when first CALLED, not when a module reaching them is imported: 0.5–1.3 s per test
+      // file otherwise (src/test/orm-lazy.ts says why).
+      '@prisma/orm-postgres/runtime': fileURLToPath(new URL('./src/test/orm-lazy-runtime.ts', import.meta.url)),
+      '@prisma/orm-postgres/static': fileURLToPath(new URL('./src/test/orm-lazy-static.ts', import.meta.url)),
+      '@prisma/orm-postgres/orm-client': fileURLToPath(new URL('./src/test/orm-lazy-client.ts', import.meta.url)),
       // Match tsconfig's `@/*` → `src/*`. Without it, any tested module that imports a
       // sibling via the alias fails to resolve at RUNTIME even though tsc is happy.
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -32,6 +37,8 @@ export default defineConfig({
      * second projects config can.
      */
     environment: 'node',
+    // The real-database test harness's schema snapshot (src/test/pg8.ts), built once before any file runs.
+    globalSetup: ['src/test/pg8-global-setup.ts'],
     // ⚠️ jsdom IS HELD AT ~31.2 (package.json), NOT 31.3 (2026-12-20): 31.3 renamed lib/generated/idl/utils.js, which vitest 5.1.2 (and
     // 5.2.0-beta.3) reach into to read a Blob's bytes, so every upload test fails "Vitest cannot read the bytes of a jsdom Blob". Lift the
     // hold when a vitest release names the new path (webidl2js-internals.js); the use-post-media tests are the check.

@@ -77,7 +77,15 @@ jobs:
           test -x node_modules/ffmpeg-static/ffmpeg || { echo '::error::ffmpeg-static binary missing after install'; exit 1; }
 
       - name: Generate Prisma client
-        run: npx prisma generate
+        # Prisma 7's CLI under its alias while code moves to Prisma 8 (docs/prisma8-move.md); `prisma` is Prisma 8.
+        run: node node_modules/prisma7/build/index.js generate --config prisma7.config.ts
+
+      # Prisma 8's contract (src/prisma/contract.*) is emitted from prisma/schema.prisma and COMMITTED: a schema change
+      # without a re-emit would ship two clients that disagree about the database. Emitting needs no database.
+      - name: Prisma 8 contract matches the schema
+        run: bun run db:contract:check
+        env:
+          DO_NOT_TRACK: '1'
 
       # ⚠️ EXPLICIT, BECAUSE postinstall DOES NOT RUN ON A CACHE HIT — AND THAT MADE THIS WORKFLOW
       # PASS OR FAIL ON THE STATE OF A CACHE RATHER THAN THE STATE OF THE CODE.
@@ -237,8 +245,8 @@ jobs:
           # ever had to say it out loud. A bare postgres:17 image fails at that one statement
           # with `operator class "gin_trgm_ops" does not exist` and nothing before it.
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c 'create extension if not exists pgcrypto; create extension if not exists pg_trgm;'
-          npx prisma generate
-          npx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script > /tmp/schema.sql
+          node node_modules/prisma7/build/index.js generate --config prisma7.config.ts
+          node node_modules/prisma7/build/index.js migrate diff --config prisma7.config.ts --from-empty --to-schema prisma/schema.prisma --script > /tmp/schema.sql
           # Fail closed if the generator ever emits a destructive statement into a file we pipe to psql.
           if grep -qiE '^[[:space:]]*(DROP|TRUNCATE)[[:space:]]' /tmp/schema.sql; then
             echo '::error::migrate diff emitted a destructive statement — refusing to apply'; exit 1

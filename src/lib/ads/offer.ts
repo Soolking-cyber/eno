@@ -1,6 +1,8 @@
 import 'server-only'
 import { MCP_ADS_PATH } from '@/lib/mcp/surfaces'
-import { db } from '@/lib/db'
+import { and } from '@prisma/orm-postgres/orm-client'
+import { db8 } from '@/lib/db8'
+import { where8From7 } from '@/lib/where8/from7'
 import { OAUTH_ISSUER } from '@/lib/api/oauth'
 import { buildFeedFilters } from '@/app/api/listings/feed-query'
 import { AD_DAYS, AD_MAX_HOURS, AD_PRICE_VND, AD_WEEK_HOURS, adPriceAtomicFor, adRequirements, usdcText, type X402Config } from '@/lib/x402/config'
@@ -174,14 +176,19 @@ export async function adAudience(now = Date.now()): Promise<AdAudience> {
   if (audienceCache && now - audienceCache.at < 3_600_000) return audienceCache.value
   const { where } = await buildFeedFilters(new URLSearchParams())
   const [groups, cats, running] = await Promise.all([
+    // `where` is a Prisma 7 filter object built from the request (buildFeedFilters), compiled by where8From7. One row per
+    // category with a live listing.
     // edition-lint-allow: `where` is buildFeedFilters' own, which already ANDs marketplaceListingScope() (feed-query.ts).
-    db.listing.groupBy({ by: ['categoryId'], where, _count: { _all: true } }),
-    db.category.findMany({ select: { id: true, slug: true } }),
+    db8.orm.public.Listing.where(where8From7('Listing', where)).groupBy('categoryId').aggregate((a) => ({ n: a.count() })),
+    db8.orm.public.Category.select('id', 'slug').all(),
     // Fail-soft: 0 before scripts/listing-ad-ddl.mjs has run.
-    db.listingAd.count({ where: { status: 'active', startsAt: { lte: new Date(now) }, endsAt: { gt: new Date(now) } } }).catch((e: unknown) => { logError(e, { op: 'ads.audience' }); return 0 }),
+    db8.orm.public.ListingAd
+      .where((a) => and(a.status.eq('active'), a.startsAt.lte(new Date(now)), a.endsAt.gt(new Date(now))))
+      .aggregate((a) => ({ n: a.count() }))
+      .then((r) => r.n, (e: unknown) => { logError(e, { op: 'ads.audience' }); return 0 }),
   ])
   const slug = new Map(cats.map((c) => [c.id, c.slug]))
-  const by = groups.map((g) => ({ category: slug.get(g.categoryId) ?? g.categoryId, listings: g._count._all })).sort((a, b) => b.listings - a.listings)
+  const by = groups.map((g) => ({ category: slug.get(g.categoryId) ?? g.categoryId, listings: g.n })).sort((a, b) => b.listings - a.listings)
   const value = { public_listings: by.reduce((n, c) => n + c.listings, 0), by_category: by, running_ads: running }
   audienceCache = { at: now, value }
   return value

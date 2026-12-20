@@ -1,5 +1,6 @@
 import 'server-only'
-import { db } from '@/lib/db'
+import { and, or } from '@prisma/orm-postgres/orm-client'
+import { db8 } from '@/lib/db8'
 import { getGemini, GEMINI_MODEL } from '@/lib/gemini'
 import { quickThinking } from '@/lib/gemini-model'
 import { insertMessage } from '@/lib/messages'
@@ -144,13 +145,13 @@ async function generateTripConciergeAnswer(prompt: string): Promise<string | nul
  * chip again), not something that happens because an operator said "one moment".
  */
 export async function tripHumanRequested(conversationId: string): Promise<boolean> {
-  const newest = await db.message.findFirst({
-    where: { conversationId, kind: { in: ['trip_help', 'trip_ai'] } },
+  const newest = await db8.orm.public.Message
+    .where((m) => and(m.conversationId.eq(conversationId), m.kind.in(['trip_help', 'trip_ai'])))
     // id as the tiebreak: two markers written in the same millisecond must resolve
     // deterministically, the same rule getVisaThreadMode applies to its events.
-    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-    select: { kind: true },
-  })
+    .orderBy([(m) => m.createdAt.desc(), (m) => m.id.desc()])
+    .select('kind')
+    .first()
   return newest?.kind === 'trip_help'
 }
 
@@ -165,10 +166,10 @@ export async function askTripConcierge(input: {
 
   // OWNERSHIP: the thread must be this traveller's. Selecting by id and comparing is one query and
   // leaves no branch that could answer inside somebody else's conversation.
-  const convo = await db.conversation.findUnique({
-    where: { id: input.conversationId },
-    select: { id: true, buyerProfileId: true, sellerProfileId: true, listingId: true },
-  })
+  const convo = await db8.orm.public.Conversation
+    .where((c) => c.id.eq(input.conversationId))
+    .select('id', 'buyerProfileId', 'sellerProfileId', 'listingId')
+    .first()
   if (!convo) return fail('not_found', 404)
   if (convo.buyerProfileId !== input.userId) return fail('thread_conflict', 409)
 
@@ -200,19 +201,18 @@ export async function askTripConcierge(input: {
   // seeded is enough), and the assistant would then answer with no idea a human was already
   // working the case. profileId is what makes the fallback safe: it is scoped to the traveller
   // either way, so the widening cannot reach anyone else's case.
-  const kase = await db.tripAssistanceRequest.findFirst({
-    where: { profileId: input.userId, OR: [{ conversationId: convo.id }, { conversationId: null }] },
-    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-    select: { status: true, itineraryId: true },
-  })
-  const itinerary = await db.itinerary.findFirst({
-    where: kase ? { id: kase.itineraryId, profileId: input.userId } : { profileId: input.userId },
-    orderBy: [{ updatedAt: 'desc' }, { id: 'desc' }],
-    select: {
-      title: true, days: true, destinationId: true, status: true,
-      dayPlans: { select: { area: true }, orderBy: { dayNumber: 'asc' }, take: 30 },
-    },
-  })
+  const kase = await db8.orm.public.TripAssistanceRequest
+    .where((r) => and(r.profileId.eq(input.userId), or(r.conversationId.eq(convo.id), r.conversationId.isNull())))
+    .orderBy([(r) => r.createdAt.desc(), (r) => r.id.desc()])
+    .select('status', 'itineraryId')
+    .first()
+  // The stops are a SHORT to-many include, capped at 30 days (docs/prisma8-move.md, the per-row rule).
+  const itinerary = await db8.orm.public.Itinerary
+    .where((i) => (kase ? and(i.id.eq(kase.itineraryId), i.profileId.eq(input.userId)) : i.profileId.eq(input.userId)))
+    .orderBy([(i) => i.updatedAt.desc(), (i) => i.id.desc()])
+    .select('title', 'days', 'destinationId', 'status')
+    .include('dayPlans', (d) => d.select('area').orderBy((x) => x.dayNumber.asc()).limit(30))
+    .first()
 
   const grounding: TripConciergeGrounding = {
     hasTrip: !!itinerary,

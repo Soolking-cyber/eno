@@ -16,7 +16,7 @@ import { inAppOnly } from '@/lib/in-app-listing'
 import { diverseFeedHead } from '@/lib/feed-window'
 import type { Metadata } from 'next'
 import { db } from '@/lib/db'
-import { serializeListingCard, LISTING_CARD_SELECT } from '@/lib/serialize'
+import { serializeListingCard } from '@/lib/serialize'
 import { localizeListingTitles } from '@/lib/translate'
 import { getCategoriesByDemand } from '@/lib/categories'
 import { topBusinessListings } from '@/lib/core/business-rail'
@@ -96,7 +96,6 @@ async function getData(onlyTitleLang: string | undefined): Promise<{ categories:
       // Match /api/listings' default sort EXACTLY (the balanced rankScore blend, id
       // tiebreaker) so this SSR seed doesn't reshuffle on hydration into the client feed.
       [{ rankScore: 'desc' }, { id: 'desc' }],
-      LISTING_CARD_SELECT,
       // The rules /api/listings derives for the explorer's default request (sharedSeatsFor with nothing
       // chosen + goodsSeatsFor): one seat per shared catalogue, and the goods seats — at least two of the
       // first four cards and four of the first twelve are second-hand goods (feed-diversity.ts GOODS_SEATS).

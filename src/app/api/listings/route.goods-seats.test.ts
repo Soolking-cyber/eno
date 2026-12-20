@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 /**
  * ⛔ C7 — THE HOME FEED'S GOODS SEATS, END TO END: the home page's server render (the real
@@ -61,31 +61,11 @@ function sorted(rows: Row[], orderBy: Record<string, 'asc' | 'desc'>[] = []): Ro
   })
 }
 
-vi.mock('@/lib/db', () => {
-  const all = () => h.rows as Row[]
-  const where = (w: unknown) => all().filter((r) => matches(r as unknown as Record<string, unknown>, w))
-  return {
-    db: {
-      listing: {
-        findMany: async ({ where: w, orderBy, skip = 0, take }: { where: unknown; orderBy?: Record<string, 'asc' | 'desc'>[]; skip?: number; take?: number }) =>
-          sorted(where(w), orderBy).slice(skip, take === undefined ? undefined : skip + take),
-        count: async ({ where: w }: { where: unknown }) => where(w).length,
-        aggregate: async ({ where: w }: { where: unknown }) => {
-          const r = where(w)
-          return { _max: { rankScore: r.length ? Math.max(...r.map((x) => x.rankScore)) : null } }
-        },
-        groupBy: async ({ where: w, take }: { where: unknown; take?: number }) => {
-          const best = new Map<string, number>()
-          for (const r of where(w)) best.set(r.sellerId, Math.max(best.get(r.sellerId) ?? -Infinity, r.rankScore))
-          // orderBy: [{ _max: { rankScore: 'desc' } }, { sellerId: 'desc' }] — the only grouping the window asks for.
-          const groups = [...best].map(([sellerId, max]) => ({ sellerId, _max: { rankScore: max } }))
-            .sort((a, b) => (a._max.rankScore === b._max.rankScore ? (a.sellerId < b.sellerId ? 1 : -1) : b._max.rankScore - a._max.rankScore))
-          return take === undefined ? groups : groups.slice(0, take)
-        },
-      },
-    },
-  }
-})
+// ⛔ A REAL POSTGRES (src/test/pg8.ts) SINCE THE PRISMA 8 MOVE (docs/prisma8-move.md, feed engine review 2): the engine reads
+// through Prisma 8, the route's other reads through Prisma 7 — both on the rows `load` writes. (It was an in-memory evaluator
+// of Prisma 7 call shapes; the engine no longer makes those calls.)
+vi.mock('@/lib/db8', async () => (await import('@/test/pg8')).mockDb8())
+vi.mock('@/lib/db', async () => ({ db: (await (await import('@/test/pg8')).pg8()).db7 }))
 
 /** The unfiltered feed's predicate, as buildFeedFilters builds it (verified + active). */
 const BASE = { AND: [{ verified: true }, { status: 'active' }] }
@@ -113,7 +93,8 @@ vi.mock('@/lib/edition-scope', () => ({
 }))
 vi.mock('@/lib/serialize', () => ({
   serializeListingCard: (r: unknown) => r,
-  LISTING_CARD_SELECT: { id: true, sellerId: true, subcategorySlug: true, listingType: true, condition: true, price: true, category: { select: { slug: true } } },
+  // `affiliateUrl` too: the partner-link claims below read it off the served rows (the in-memory store returned whole rows).
+  LISTING_CARD_SELECT: { id: true, sellerId: true, subcategorySlug: true, listingType: true, condition: true, price: true, affiliateUrl: true, category: { select: { slug: true } } },
 }))
 vi.mock('@/lib/translate', () => ({ localizeListingTitles: async (l: unknown[]) => l }))
 vi.mock('@/lib/client-ip', () => ({}))
@@ -153,6 +134,29 @@ import Home from '@/app/[lang]/(home)/page'
 import { __resetFeedWindowCache } from '@/lib/feed-window'
 import { SHARED_SEAT_SELLERS, isSecondHandGoods } from '@/lib/feed-diversity'
 import { JOB_SELLER_IDS } from '@/lib/job-listing'
+import { pg8 } from '@/test/pg8'
+
+/**
+ * Writes the catalogue to the harness database — and one HIDDEN-DESK row ranked above everything (the scope's `notIn:
+ * ['desk']` above), which no page may ever serve: every "exactly once" walk below counts `h.rows`, which leaves it out.
+ */
+async function load(rows: Row[]) {
+  h.rows = rows
+  const { db7, reset } = await pg8()
+  await reset()
+  const DESK: Row = { id: 'desk-00', sellerId: 'desk', rankScore: 9, listingType: 'rent', condition: null, category: { slug: 'rentals' }, subcategorySlug: null, verified: true, status: 'active', price: 1 }
+  const all = [...rows, DESK]
+  const cat = new Map<string, string>()
+  for (const slug of new Set(all.map((r) => r.category.slug))) cat.set(slug, (await db7.category.create({ data: { name: slug, nameVi: slug, slug, icon: 'i', color: 'c' } })).id)
+  await db7.seller.createMany({ data: [...new Set(all.map((r) => r.sellerId))].map((id) => ({ id, name: id })) })
+  await db7.listing.createMany({
+    data: all.map((r) => ({
+      id: r.id, sellerId: r.sellerId, rankScore: r.rankScore, listingType: r.listingType, condition: r.condition, categoryId: cat.get(r.category.slug)!,
+      subcategorySlug: r.subcategorySlug, verified: r.verified, status: r.status, price: r.price, affiliateUrl: r.affiliateUrl ?? null,
+      title: r.id, description: 'd', location: 'l', city: 'c', images: '[]',
+    })),
+  })
+}
 
 /** The vehicle import's storefronts, as the seats read them (feed-diversity.test.ts holds them equal to the importer's). */
 const VEHICLE_SELLER_IDS = SHARED_SEAT_SELLERS['vehicle-rentals']
@@ -231,15 +235,17 @@ async function scrollFromPage2(): Promise<Row[]> {
 const ids = (rows: Row[]) => rows.map((r) => r.id)
 const goodsIn = (rows: Row[], n: number) => rows.slice(0, n).filter(isSecondHandGoods).length
 
-beforeEach(() => {
+afterAll(async () => (await pg8()).close())
+beforeEach(async () => {
   __resetFeedWindowCache()
   h.trending = []
   h.slimTrending = null
-})
+  await pg8()
+}, 60_000) // the first pg8() of the file starts the database
 
 describe('the home feed’s goods seats — server render and API agree, and pages stay exact', () => {
   it('⛔ the server-rendered twelve: two goods in the first four, four in the first twelve (the plain deal: 0 and 2)', async () => {
-    h.rows = productionShape()
+    await load(productionShape())
     // The same catalogue under a filter is the plain seller deal — the shape the seats correct.
     const plain = await apiPage('sort=newest&verified=true&limit=12&offset=0&district=d1')
     expect(goodsIn(plain, 4)).toBe(0)
@@ -261,13 +267,13 @@ describe('the home feed’s goods seats — server render and API agree, and pag
   })
 
   it('⛔ the API’s page 1 is the server-rendered twelve, card for card — no reshuffle on hydration', async () => {
-    h.rows = productionShape()
+    await load(productionShape())
     const ssr = await ssrPage()
     expect(ids(await apiPage(EXPLORER(0)))).toEqual(ids(ssr))
   })
 
   it('⛔ page 2 repeats no server-rendered card, and the scroll serves every listing exactly once', async () => {
-    h.rows = productionShape()
+    await load(productionShape())
     const ssr = await ssrPage()
     const page2 = await apiPage(EXPLORER(12))
     expect(page2).toHaveLength(12)
@@ -279,14 +285,14 @@ describe('the home feed’s goods seats — server render and API agree, and pag
 
   it('⛔ goods out of the window: fetched in, seated, and pages still exact past a head longer than sixty', async () => {
     // Fourteen rental importers now out-rank every goods shop, so the twelve-seller window holds no goods.
-    h.rows = [
+    await load([
       ...Array.from({ length: 14 }, (_, i) => stock(`importer${String(i).padStart(2, '0')}`, 6, 0.6 - i / 1000, RENT)).flat(),
       ...stock('banghe', 9, 0.46, SELL('furniture-appliances')),
       ...stock('tgs', 9, 0.459, SELL()),
       ...stock('zshop', 9, 0.458, SELL()),
       ...stock('tuan', 9, 0.457, SELL()),
       ...stock('minh', 9, 0.456, SELL()),
-    ]
+    ])
     const plain = await apiPage('sort=newest&verified=true&limit=12&offset=0&type=all&q=&district=d1')
     expect(goodsIn(plain, 12)).toBe(0)
     const ssr = await ssrPage()
@@ -299,7 +305,7 @@ describe('the home feed’s goods seats — server render and API agree, and pag
   })
 
   it('⛔ not enough goods: the one goods listing takes card 3, everything else fills normally, pages exact', async () => {
-    h.rows = [...productionShape().filter((r) => !isSecondHandGoods(r)), ...stock('solo', 1, 0.2, SELL('baby-kids'))]
+    await load([...productionShape().filter((r) => !isSecondHandGoods(r)), ...stock('solo', 1, 0.2, SELL('baby-kids'))])
     const ssr = await ssrPage()
     expect(ssr.flatMap((r, i) => (isSecondHandGoods(r) ? [i] : []))).toEqual([2])
     expect(ids(await apiPage(EXPLORER(0)))).toEqual(ids(ssr))
@@ -309,7 +315,7 @@ describe('the home feed’s goods seats — server render and API agree, and pag
   })
 
   it('no goods at all: the home feed is exactly the plain seller deal', async () => {
-    h.rows = productionShape().filter((r) => !isSecondHandGoods(r))
+    await load(productionShape().filter((r) => !isSecondHandGoods(r)))
     const plain = await apiPage('sort=newest&verified=true&limit=12&offset=0&district=d1')
     expect(ids(await ssrPage())).toEqual(ids(plain))
   })
@@ -331,7 +337,7 @@ describe('the home feed shows only in-app listings — server render and API agr
   const inApp = (rows: Row[]) => rows.filter((r) => !r.affiliateUrl)
 
   it('⛔ no partner-link card in the server-rendered twelve or the API’s page 1 — the same twelve, goods seats intact', async () => {
-    h.rows = linkedShape()
+    await load(linkedShape())
     const ssr = await ssrPage()
     expect(ssr).toHaveLength(12)
     expect(ssr.filter((r) => r.affiliateUrl)).toEqual([])
@@ -342,7 +348,7 @@ describe('the home feed shows only in-app listings — server render and API agr
   })
 
   it('⛔ the scroll serves every in-app listing exactly once and none with a link; both totals count exactly those', async () => {
-    h.rows = linkedShape()
+    await load(linkedShape())
     const seed = await ssrSeed()
     const expected = inApp(h.rows as Row[]).length
     expect(expected).toBeLessThan(h.rows.length)
@@ -362,14 +368,14 @@ describe('the home feed shows only in-app listings — server render and API agr
     // A storefront's own feed (the explorer's seller-scoped request): a partner's shop shows its listings there.
     ['a storefront', 'seller=vinwonders'],
   ])('a request with %s keeps the partner-link listings (they stay in categories and search)', async (_name, qs) => {
-    h.rows = linkedShape()
+    await load(linkedShape())
     const body = await apiBody(`verified=true&limit=100&offset=0&${qs}`)
     expect(body.listings.some((r) => r.affiliateUrl)).toBe(true)
     expect(body.total).toBe(h.rows.length)
   })
 
   it('an empty link counts as none, as the serializer’s `isPartnerBooking` reads it', async () => {
-    h.rows = linkedShape().map((r) => (r.sellerId === 'bds' ? { ...r, affiliateUrl: '' } : r))
+    await load(linkedShape().map((r) => (r.sellerId === 'bds' ? { ...r, affiliateUrl: '' } : r)))
     expect((await ssrSeed()).initialTotal).toBe(inApp(h.rows as Row[]).length)
     expect((await apiBody(EXPLORER(0))).total).toBe(inApp(h.rows as Row[]).length)
   })
@@ -377,7 +383,7 @@ describe('the home feed shows only in-app listings — server render and API agr
 
 describe('the home page draws only the first HOME_TRENDING_TAKE (12) Trending cards (owner 2026-11-19, "slightly fewer")', () => {
   it('⛔ sliced where the rail is read, so slimHomeRails and initialTrending see the same twelve, in order', async () => {
-    h.rows = productionShape()
+    await load(productionShape())
     h.trending = Array.from({ length: 16 }, (_, i) => ({ id: `trend-${i}` }))
     const root = (await Home({ params: Promise.resolve({ lang: 'en' }) })) as { props: { children?: unknown } }
     const els = [root, ...[root.props.children].flat()] as { props?: { initialTrending?: { id: string }[] } }[]

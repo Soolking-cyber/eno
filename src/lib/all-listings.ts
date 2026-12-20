@@ -1,5 +1,6 @@
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
 import { submittedListingWhere } from '@/lib/sitemap'
+import { where8From7 } from '@/lib/where8/from7'
 
 /**
  * /all-listings — EVERY LISTING THE SITEMAP SUBMITS, AS PLAIN LINKS A CRAWLER CAN FOLLOW (owner 2026-11-29, "full exa
@@ -42,19 +43,20 @@ export function allListingsHref(page: number): string {
 export type AllListingsRow = { id: string; title: string; titleVi: string | null; price: number; currency: string; city: string }
 
 export async function allListingsPage(page: number): Promise<{ rows: AllListingsRow[]; total: number; pages: number }> {
-  const where = await submittedListingWhere()
-  const [total, rows] = await Promise.all([
+  // `submittedListingWhere()` is a Prisma 7 filter object built from data (src/lib/sitemap.ts), compiled by where8From7.
+  const where = where8From7('Listing', await submittedListingWhere())
+  const [{ n: total }, rows] = await Promise.all([
     // edition-lint-allow: `where` IS `submittedListingWhere()`, i.e. `scopedListingWhere(...)` AND-ed with the affiliate and
     // thin-import exclusions (src/lib/sitemap.ts) — the edition scope is inside the helper.
-    db.listing.count({ where }),
+    db8.orm.public.Listing.where(where).aggregate((a) => ({ n: a.count() })),
     // edition-lint-allow: the same `submittedListingWhere()` as the count above.
-    db.listing.findMany({
-      where,
-      select: { id: true, title: true, titleVi: true, price: true, currency: true, city: true },
-      orderBy: { id: 'asc' },
-      skip: (page - 1) * ALL_LISTINGS_PER_PAGE,
-      take: ALL_LISTINGS_PER_PAGE,
-    }),
+    db8.orm.public.Listing
+      .where(where)
+      .select('id', 'title', 'titleVi', 'price', 'currency', 'city')
+      .orderBy((l) => l.id.asc())
+      .offset((page - 1) * ALL_LISTINGS_PER_PAGE)
+      .limit(ALL_LISTINGS_PER_PAGE)
+      .all(),
   ])
   return { rows, total, pages: allListingsPageCount(total) }
 }

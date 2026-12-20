@@ -1,8 +1,9 @@
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
 import { districtPageRows } from '@/lib/district-page-base'
 import { districtScopeForSlug } from '@/lib/district-slug'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { isIndexableCount } from '@/lib/index-floor'
+import { where8From7 } from '@/lib/where8/from7'
 
 /**
  * ⛔ WHICH `/c/rentals/<slug>` PAGES MUST NOT BE LINKED RIGHT NOW — the slugs whose page is under the indexing floor.
@@ -19,7 +20,7 @@ export async function rentalDistrictsBelowFloor(slugs: Iterable<string>, who: st
   const asked = new Set(slugs)
   if (!asked.size) return asked
   try {
-    const cat = await db.category.findUnique({ where: { slug: 'rentals' }, select: { id: true, slug: true } })
+    const cat = await db8.orm.public.Category.where((c) => c.slug.eq('rentals')).select('id', 'slug').first()
     if (!cat) return asked
     // `{ teachers: true }` as the district page reads it ([district]/page.tsx `load()`).
     const base = await scopedListingWhere(districtPageRows(cat), { teachers: true })
@@ -27,9 +28,11 @@ export async function rentalDistrictsBelowFloor(slugs: Iterable<string>, who: st
     const counts = await Promise.all(
       list.map(async (slug) => {
         const scope = await districtScopeForSlug(slug)
+        if (!scope) return 0
         // edition-lint-allow: `base` IS `await scopedListingWhere(...)` just above; AND-ing the district scope onto it
-        // cannot lose the edition clause.
-        return scope ? db.listing.count({ where: { AND: [base, scope] } }) : 0
+        // cannot lose the edition clause. Both are Prisma 7 filter objects, compiled by where8From7.
+        const { n } = await db8.orm.public.Listing.where(where8From7('Listing', { AND: [base, scope] })).aggregate((a) => ({ n: a.count() }))
+        return n
       }),
     )
     return new Set(list.filter((_, i) => !isIndexableCount(counts[i])))

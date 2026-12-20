@@ -10,7 +10,6 @@ import { HOME_FEED_SEATS } from '@/lib/feed-diversity'
 import { diverseFeedHead } from '@/lib/feed-window'
 import { IN_APP_ONLY, inAppOnly } from '@/lib/in-app-listing'
 import { LISTING_REMOVED } from '@/lib/listing-removed'
-import { LISTING_CARD_SELECT } from '@/lib/serialize'
 import { homeCategoryRails } from '@/lib/core/category-rails'
 import { trendingRailListings } from '@/lib/core/trending-rail'
 import { topBusinessListings } from '@/lib/core/business-rail'
@@ -282,7 +281,7 @@ async function homeIds(): Promise<string[]> {
     ids(homeCategoryRails('vi').then((rails) => rails.flatMap((r) => r.listings))),
     ids(trendingRailListings()),
     ids(topBusinessListings()),
-    ids(scopedListingWhere({ verified: true, status: 'active' }).then((s) => diverseFeedHead(inAppOnly(s), [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, HOME_FEED_SEATS)).then((h) => h.slice(0, 12))),
+    ids(scopedListingWhere({ verified: true, status: 'active' }).then((s) => diverseFeedHead(inAppOnly(s), [{ rankScore: 'desc' }, { id: 'desc' }], HOME_FEED_SEATS)).then((h) => h.slice(0, 12))),
   ])
   return [...new Set(lists.flat())].sort()
 }

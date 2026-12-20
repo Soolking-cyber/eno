@@ -1,5 +1,5 @@
 import 'server-only'
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
 import { identityMarkHidden } from '@/lib/teachers/identity-mark'
 
 /**
@@ -26,29 +26,28 @@ import { identityMarkHidden } from '@/lib/teachers/identity-mark'
  * conversation.
  */
 export async function teacherExportOf(profileId: string) {
-  const row = await db.teacherProfile.findUnique({
-    where: { profileId },
-    include: { private: { select: { phone: true, email: true, cvFileName: true, videoPath: true, updatedAt: true, coverZalo: true, coverZaloAt: true, coverZaloVersion: true, coverZaloWithdrawnAt: true, coverZaloInvitedAt: true } } },
-  })
+  // The whole profile row (every scalar column, as Prisma 7's `include` returned it) and the private row's named columns.
+  const row = await db8.orm.public.TeacherProfile
+    .where((t) => t.profileId.eq(profileId))
+    .include('private', (p) => p.select('phone', 'email', 'cvFileName', 'videoPath', 'updatedAt', 'coverZalo', 'coverZaloAt', 'coverZaloVersion', 'coverZaloWithdrawnAt', 'coverZaloInvitedAt'))
+    .first()
   if (!row) return null
   const { private: priv, ...rest } = row
   const [videoShares, matches, zaloSeenBy] = await Promise.all([
-    db.teacherVideoShare.findMany({
-      where: { conversation: { sellerProfileId: profileId } },
-      select: { conversationId: true, requestedAt: true, sharedAt: true, revokedAt: true },
-      orderBy: { conversationId: 'asc' },
-    }),
-    db.teacherJobMatch.findMany({
-      where: { teacherProfileId: row.id },
-      select: {
-        listingId: true, score: true, reasons: true, concerns: true, decision: true, modelVersions: true, staffStatus: true,
-        createdAt: true, emailedAt: true, listing: { select: { title: true } },
-      },
-      orderBy: { createdAt: 'desc' },
-    }),
+    db8.orm.public.TeacherVideoShare
+      .where((v) => v.conversation.some((c) => c.sellerProfileId.eq(profileId)))
+      .select('conversationId', 'requestedAt', 'sharedAt', 'revokedAt')
+      .orderBy((v) => v.conversationId.asc())
+      .all(),
+    db8.orm.public.TeacherJobMatch
+      .where((v) => v.teacherProfileId.eq(row.id))
+      .select('listingId', 'score', 'reasons', 'concerns', 'decision', 'modelVersions', 'staffStatus', 'createdAt', 'emailedAt')
+      .include('listing', (l) => l.select('title'))
+      .orderBy((m) => m.createdAt.desc())
+      .all(),
     // "Zalo for urgent cover" (2026-10-28 — zalo.ts): every school that saw a grant of the number, and when — what the
     // teacher disclosed and to whom. The school's name as it read then; never its account id.
-    db.teacherZaloReveal.findMany({ where: { teacherProfileId: row.id }, select: { viewerName: true, grantAt: true, revealedAt: true }, orderBy: { revealedAt: 'desc' } }),
+    db8.orm.public.TeacherZaloReveal.where((z) => z.teacherProfileId.eq(row.id)).select('viewerName', 'grantAt', 'revealedAt').orderBy((z) => z.revealedAt.desc()).all(),
   ])
   return {
     ...rest,
@@ -61,6 +60,8 @@ export async function teacherExportOf(profileId: string) {
     private: priv ? { phone: priv.phone, email: priv.email, cvFileName: priv.cvFileName, updatedAt: priv.updatedAt, hasPrivateVideo: !!priv.videoPath } : null,
     coverZalo: priv ? { number: priv.coverZalo, grantedAt: priv.coverZaloAt, noticeVersion: priv.coverZaloVersion, withdrawnAt: priv.coverZaloWithdrawnAt, invitedAt: priv.coverZaloInvitedAt, seenBy: zaloSeenBy } : null,
     videoShares,
-    matches: matches.map(({ listing, ...m }) => ({ ...m, jobTitle: listing.title })),
+    // TeacherJobMatch.listingId is a required foreign key (cascade), so the job is always there; Prisma 8 types a to-one
+    // include as nullable whatever the relation.
+    matches: matches.map(({ listing, ...m }) => ({ ...m, jobTitle: listing!.title })),
   }
 }

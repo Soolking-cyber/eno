@@ -151,6 +151,26 @@ vi.mock('@/lib/schools/queries', async () => {
   }
 })
 
+/**
+ * The sitemaps' teacher rule (src/lib/teachers/search-index.ts teacherSitemapScope) reads on Prisma 8, which this file's
+ * fake db does not serve — its reads run on a real Postgres in teachers/search-index.test.ts. Here the same rule runs over
+ * this file's rows: every live teacher listing in the edition scope (teachers opted in), by id, kept while the real
+ * search verdict lets its profile in.
+ */
+vi.mock('@/lib/teachers/search-index', async (orig) => {
+  const { scopedListingWhere } = await import('@/lib/edition-scope')
+  const { teacherSearchFacts, teacherSearchVerdict } = await import('@/lib/teachers/search-floor')
+  const searchableTeacherListingIds = async () => {
+    const where = await scopedListingWhere({ listingType: 'teacher', verified: true, status: 'active' }, { teachers: true })
+    return h.rows.filter((r) => matches(r, where)).sort((a, b) => (a.id < b.id ? -1 : 1))
+      .filter((r) => teacherSearchVerdict(teacherSearchFacts(r.teacherProfile ?? null, { video: r.video })).indexable).map((r) => r.id)
+  }
+  return {
+    ...(await orig<typeof import('@/lib/teachers/search-index')>()),
+    searchableTeacherListingIds,
+    teacherSitemapScope: async () => ({ OR: [{ listingType: { not: 'teacher' } }, { id: { in: await searchableTeacherListingIds() } }] }),
+  }
+})
 vi.mock('@/lib/db', () => ({
   db: {
     listing: {

@@ -57,11 +57,17 @@ describe('db.ts — the pool behind the client', () => {
     expect(G.enoPgPool).toBeUndefined()
   })
 
-  it('during `next build`: the config form with max 3, no Pool of ours', async () => {
+  it('during `next build`: OUR pool, max 3, allowExitOnIdle, shared on globalThis (Prisma 8 queries through it too)', async () => {
+    // 2026-12-20 (docs/prisma8-move.md): @/lib/db8 uses this same pool, so a prerender worker still holds at most 3
+    // connections for both clients. Nothing ends a pool in a build worker: allowExitOnIdle lets it exit when done.
     vi.stubEnv('NEXT_PHASE', 'phase-production-build')
+    const { Pool } = await import('pg')
     await import('./db')
-    expect(h.adapterArgs).toEqual([{ connectionString: 'postgresql://u:p@db.invalid:6543/postgres', max: 3 }])
-    expect(G.enoPgPool).toBeUndefined()
+    expect(h.adapterArgs).toHaveLength(1)
+    const pool = h.adapterArgs[0] as InstanceType<typeof Pool>
+    expect(pool).toBeInstanceOf(Pool)
+    expect(pool.options).toMatchObject({ connectionString: 'postgresql://u:p@db.invalid:6543/postgres', max: 3, allowExitOnIdle: true })
+    expect(G.enoPgPool).toBe(pool)
   })
 
   it('⛔ the REAL @prisma/adapter-pg adopts our pg.Pool through the public field db.ts checks (no mock)', async () => {

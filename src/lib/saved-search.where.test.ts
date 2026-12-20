@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { pg8 } from '@/test/pg8'
 
 /**
  * ⛔ SAVED-SEARCH ALERTS MUST FIRE FOR THE LISTINGS THE SEARCH SHOWED. The alert cron kept its own
@@ -9,13 +10,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
  */
 
 const h = vi.hoisted(() => ({
-  rows: [] as { district: string | null }[],
   /** The existence probe behind the plain-words safety net. Default: the district reading has rows. */
   firstRow: (_where: unknown): { id: string } | null => ({ id: 'x' }),
 }))
+// The district vocabulary (district-slug.ts, on Prisma 8) is read from a real Postgres (src/test/pg8.ts): the stored names
+// below are live listings there. The probe below stays a stand-in.
+vi.mock('@/lib/db8', async () => (await import('@/test/pg8')).mockDb8())
 vi.mock('@/lib/db', () => ({
   db: {
-    listing: { groupBy: vi.fn(async () => h.rows), findFirst: vi.fn(async (a: { where: unknown }) => h.firstRow(a.where)) },
+    listing: { findFirst: vi.fn(async (a: { where: unknown }) => h.firstRow(a.where)) },
     category: { findUnique: vi.fn(async () => null) },
   },
 }))
@@ -37,9 +40,21 @@ import { RANGE_COLUMNS } from './taxonomy'
 import { applyFilterParams, readExplorerUrl } from './explorer-url'
 import { buildFeedFilters } from '@/app/api/listings/feed-query'
 
+beforeAll(async () => {
+  const { db7, reset } = await pg8()
+  await reset()
+  await db7.category.create({ data: { id: 'rentals', name: 'Rentals', nameVi: 'Thuê', slug: 'rentals', icon: 'i', color: 'c' } })
+  await db7.seller.create({ data: { id: 'shop', name: 'Shop' } })
+  await db7.listing.createMany({
+    data: ['Quận 7', 'Quận 1'].map((district, i) => ({
+      id: `L${i}`, sellerId: 'shop', categoryId: 'rentals', status: 'active', verified: true, title: 't', description: 'd', price: 1,
+      location: 'l', city: 'c', images: '[]', district,
+    })),
+  })
+}, 60_000) // the first pg8() of the file starts the database
+afterAll(async () => (await pg8()).close())
 beforeEach(() => {
   resetDistrictNameCache()
-  h.rows = [{ district: 'Quận 7' }, { district: 'Quận 1' }]
   h.firstRow = () => ({ id: 'x' })
 })
 

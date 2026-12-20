@@ -1,4 +1,4 @@
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
 import { getCurrentProfile } from '@/lib/admin'
 import { tripDeskOperatorFor } from '@/lib/desk-operator'
 import { CITY_MAP } from '@/lib/itinerary-data'
@@ -64,34 +64,29 @@ export async function viewTripRequest(
   const profile = await getCurrentProfile()
   if (!profile) return { ok: false, error: 'not_signed_in' }
 
-  const request = await db.tripAssistanceRequest.findUnique({
-    where: { id: input.requestId },
-    select: { id: true, profileId: true, status: true, itineraryId: true },
-  })
+  const request = await db8.orm.public.TripAssistanceRequest
+    .where((r) => r.id.eq(input.requestId))
+    .select('id', 'profileId', 'status', 'itineraryId')
+    .first()
   const mine = request?.profileId === profile.id
   // Missing and forbidden are ONE answer — see the header. Do not split these.
   if (!request || (!mine && !(await tripDeskOperatorFor(request.id)))) return { ok: false, error: 'forbidden' }
 
-  const itinerary = await db.itinerary.findUnique({
-    where: { id: request.itineraryId },
-    select: {
-      title: true,
-      days: true,
-      destinationId: true,
-      estimatedBudget: true,
-      currency: true,
-      dayPlans: {
-        // The day number IS the order the traveller reads it in; anything else would renumber
-        // their trip in front of the person booking it.
-        orderBy: { dayNumber: 'asc' },
-        select: {
-          dayNumber: true, area: true, areaVi: true, title: true, titleVi: true,
-          morning: true, morningVi: true, afternoon: true, afternoonVi: true,
-          evening: true, eveningVi: true,
-        },
-      },
-    },
-  })
+  // The day plans are a SHORT to-many include (docs/prisma8-move.md, the per-row rule): one row per day of a trip of at most
+  // 30 days (itinerary-wizard.ts / api/itineraries `days` ≤ 30; ItineraryDay is unique on (itineraryId, dayNumber)).
+  const itinerary = await db8.orm.public.Itinerary
+    .where((i) => i.id.eq(request.itineraryId))
+    .select('title', 'days', 'destinationId', 'estimatedBudget', 'currency')
+    .include('dayPlans', (d) => d
+      // The day number IS the order the traveller reads it in; anything else would renumber
+      // their trip in front of the person booking it.
+      .orderBy((x) => x.dayNumber.asc())
+      .select(
+        'dayNumber', 'area', 'areaVi', 'title', 'titleVi',
+        'morning', 'morningVi', 'afternoon', 'afternoonVi',
+        'evening', 'eveningVi',
+      ))
+    .first()
 
   return {
     ok: true,

@@ -2,6 +2,11 @@
 
 Loads when working under `prisma/`; moved out of the root CLAUDE.md on 2026-10-18 (the prohibition stays there too).
 
+⚠️ **TWO PRISMA CLIs WHILE CODE MOVES TO PRISMA 8 (2026-12-20, `docs/prisma8-move.md`).** `prisma` is now Prisma 8
+(config `prisma.config.ts`; it answers Prisma 7 commands with `CLI.V7_COMMAND`). Prisma 7's CLI — the client
+generator and `migrate diff` below — runs as `node node_modules/prisma7/build/index.js <command> --config
+prisma7.config.ts` (`P7` below). After a schema change also run `bun run db:contract` (Prisma 8's contract; CI checks it).
+
 ⛔ **`prisma db push`, `prisma migrate dev`/`reset` and `npm run db:setup` DESTROY DATA. DO NOT RUN THEM.**
 `db push` reconciles the DB *to* the schema, so it emits a `DROP` for every table and index Prisma does not
 manage. `scripts/db-guard.mjs` refuses the npm forms (`db:push`, `db:setup`, `db:migrate`, `db:reset`) and its
@@ -20,7 +25,7 @@ off-box backups bring back — those scripts can at most recreate EMPTY tables, 
 
 1. Drop BOTH cross-schema FKs (`profile_auth_fk`, `visa_applications_user_id_fkey`) — Prisma
    cannot introspect past either, and there are TWO, not one.
-2. `npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script`
+2. `P7 migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script`
 3. **Read the output.** Filter to `ADD COLUMN` / `CREATE TABLE` / `CREATE INDEX` / `ADD CONSTRAINT`.
    ⚠️ A Prisma `ALTER TABLE` is MULTI-CLAUSE: matching how a statement *starts* proves nothing
    about its tail. One carried `ALTER COLUMN "unsubscribeToken" DROP DEFAULT` behind the
@@ -34,7 +39,7 @@ off-box backups bring back — those scripts can at most recreate EMPTY tables, 
    `listing-index-diet-ddl.mjs --phase=create`).
 4. Apply with `psql -v ON_ERROR_STOP=1` inside `BEGIN/COMMIT`, restore both FKs, then
    `node scripts/compliance-ddl.mjs` and the other DDL scripts (`npm run db:ddl` runs the core set),
-   then `prisma generate`.
+   then `P7 generate` and `bun run db:contract`.
 5. **Migrate the DB BEFORE deploying.** Prisma selects every scalar column, so a new revision
    against an old schema throws `42703 undefined_column` on any unscoped query
    (`src/lib/admin.ts:44` is one). New columns are additive, so the old revision is unaffected —
