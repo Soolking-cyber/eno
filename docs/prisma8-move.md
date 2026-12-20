@@ -1,0 +1,99 @@
+# Moving eno.vn from Prisma 7 to Prisma 8 (owner, 2026-12-20: "rewrite and move")
+
+Prisma 8 (`@prisma/orm-postgres`, release candidate 8.0.0-rc.29, CLI `prisma` 8.0.0-rc.45) is not a version bump of
+Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/adapter-pg` have no 8.0. Every query moves.
+
+**Scope, measured 2026-12-20 on 3fb8b35a8:** 575 source files import the client (730 with tests); 3,338 model calls,
+621 `$queryRaw`/`$executeRaw`, 123 `*Unsafe`, 225 `$transaction`, 2,023 `select:`, 282 `_count`, 117 P2002/P2025 checks
+(109 files test P2025); 461 test files mock `@/lib/db`. About 30 exported Prisma-7 filter builders
+(`scopedListingWhere` alone reaches 112 files).
+
+## Strategy
+
+1. **Side by side, one pool.** Prisma 8 (`db8` from `src/lib/db8.ts`) runs beside Prisma 7 (`db` from `src/lib/db.ts`) on
+   the SAME `pg.Pool` (`globalThis.enoPgPool`): one connection cap for both. Code moves module by module; every batch is
+   shippable on its own (owner's "deploy" each time), so a fault shows in one batch, not in a big bang.
+2. **Prisma 7 owns nothing at runtime at the end.** Production schema changes are already hand-written DDL scripts (never
+   `db push`); Prisma 7's only remaining jobs are the generated client and CI's `migrate diff` schema. Both go last.
+3. **Contract source.** Prisma 8 reads `prisma/schema.prisma` through `prisma7Schema(...)`, via a derived copy
+   (`scripts/prisma8-contract-source.mjs`) that drops the three index field arguments Prisma 8 refuses
+   (`ops: raw("gin_trgm_ops")`, two `sort: Desc`). The live indexes keep them; Prisma 8 never builds indexes here.
+   `bun run db:contract` emits `src/prisma/contract.json` + `contract.d.ts` (committed, ~2.3 MB, linguist-generated).
+4. **Tests run SQL, not mocks.** Ported code is tested on a real Postgres 17 per test file (`src/test/pg8.ts`: PGlite with
+   the whole schema, served over a socket to an ordinary `pg.Pool`). A mock of Prisma 8's builder chain would prove nothing.
+5. **No production database writes** for the move. `prisma db sign` (writes a `prisma.signatures` row) is NOT run; the
+   client's `CONTRACT.SIGNATURE_MISSING` warning is silenced in `db8.ts`. Signing is the owner's call, later.
+
+## Order
+
+0. Foundation (this commit): Prisma 8 beside Prisma 7, `db8`, `db-errors`, harness, this guide.
+1. Filter builders: each exported `*Where` gets a Prisma 8 twin (`(model) => expression`), proven equal to the Prisma 7
+   form on seeded rows (both clients run in the harness). The Prisma 7 form is deleted when its last caller moves.
+2. Leaf libraries (`src/lib/**`), smallest first, with their tests rewritten onto the harness.
+3. API routes (`src/app/api/**`, 222 files), then pages (`src/app/[lang]/**`), components, sitemaps.
+4. Scripts (`scripts/**`) and box jobs.
+5. Removal: `@prisma/client`, `@prisma/adapter-pg`, `prisma7`, `src/generated/prisma`, `src/lib/db.ts` (pool moves into
+   `db8.ts`), CI's `migrate diff` → Prisma 8's own DDL; rename `db8` → `db`.
+
+## Conversion table (✅ = measured on the harness)
+
+| Prisma 7 | Prisma 8 |
+|---|---|
+| `db.m.findUnique({ where: { id } })` | `db8.orm.public.M.where({ id }).first()` ✅ |
+| `findFirst({ where, orderBy, select })` | `.where(...).orderBy(...).select(...).first()` |
+| `findUniqueOrThrow` / `findFirstOrThrow` | `.firstOrThrow()` — throws `RUNTIME.NO_ROWS`, not P2025 |
+| `findMany({ where, orderBy, take, skip, distinct })` | `.where().orderBy().limit().offset().distinct…().all()` (`await` gives the array; consume once) |
+| `cursor: { k }, skip: 1` | `.orderBy(k…).cursor({ k })` — Prisma 8's cursor is ALREADY exclusive: drop the `skip: 1` ✅ (`api/pagination.ts` `pageQuery` returns both). Cursor keys must be the `orderBy` fields |
+| `select: { a: true, b: true }` | `.select('a', 'b')` |
+| `include` / nested `select` of a relation | `.include('rel', (r) => r.select(...))` |
+| `_count: { select: { rel: true } }` | `.include('rel', (r) => r.count())` → the field is a number |
+| `count({ where })` | `.where(...).aggregate((a) => ({ n: a.count() }))` → `.n` ✅ |
+| `aggregate` / `groupBy` | `.aggregate(...)` / `.groupBy('k').aggregate(...)`; no order by an aggregate alias |
+| `create({ data, select })` | `.select(...).create(data)` — `@default(cuid())` and `now()` filled ✅ |
+| `createMany({ data, skipDuplicates })` | `.createAndCount(data, { onConflict: 'skip' })` |
+| `createManyAndReturn` | `.createAll(data)` |
+| `update({ where: { id } })` — key only | `.where({ id }).updateFirst(data)` → row or **`null`** (no P2025) ✅ |
+| ⛔ `update({ where: { id, ...guard } })` — any condition beyond the key | `.where(...).updateAll(data)` → `rows.length === 0` means the guard failed. `updateFirst` is SELECT-then-`UPDATE … WHERE id`: it DROPS the guard, a race window Prisma 7's single UPDATE never had ✅ |
+| `updateMany` | `.where(...).updateAndCount(data)`; `updateManyAndReturn` → `.updateAll(data)` |
+| `delete` / `deleteMany` | `.deleteFirst()` for a key-only where (row or `null`); guarded or many: `.deleteAll()` / `.deleteAndCount()` |
+| `upsert({ where, create, update })` | `.upsert({ conflictOn: where, create, update })` — without `conflictOn` it keys on the PRIMARY KEY ✅ |
+| `{ increment: n }` | callback form on `updateAll` / `updateAndCount` (one UPDATE): `(m, { fns }) => ({ n: fns.raw\`${m.n} + ${k}\`.returns('pg/int4@1') })`. `upsert` takes plain values only: an upsert with an increment is raw `INSERT … ON CONFLICT` |
+| `@updatedAt` | maintained on `updateFirst` and `updateAll` ✅ |
+| `AND` / `OR` / `NOT` | `and` / `or` / `not` from `@prisma/orm-postgres/orm-client` |
+| `contains` / `startsWith` + `mode: 'insensitive'` | `.like(\`%${v}%\`)` / `.ilike(...)` with the value AS IS — Prisma 7 does NOT escape `%` and `_`, and the port keeps that (parity, ✅). Escaping is a separate, deliberate change |
+| `in` / `notIn` / `lt` … | `.in([...])` / `.notIn` / `.lt` … ; `{ equals: null }` → `.isNull()` |
+| relation `is` / `isNot` / `some` / `every` / `none` | `m.rel.some(pred)` / `.none(pred)` / `.every(pred)` (to-one uses `some` for `is`) |
+| array `has` / `hasSome`, JSON `path` | `fns.raw` predicates (prove equality) |
+| `$transaction(async (tx) => …, { timeout })` | `db8.transaction(async (tx) => …, { timeout })`, every query through `tx`; db8 defaults to Prisma 7's 5 s ✅; Prisma 7's `maxWait` has NO counterpart; `Promise.all` of reads ✅, but a multi-statement write (nested create) rejects its siblings with `RUNTIME.TRANSACTION_SUSPENDED` — await it alone |
+| `$transaction([a, b])` | `db8.transaction(async (tx) => { await a(tx); await b(tx) })` — no array form |
+| `isolationLevel: 'Serializable'` | `db8.transaction(fn, { isolationLevel: 'Serializable' })` (native option; `SET TRANSACTION` as the first statement also works ✅) |
+| `` $queryRaw`…` `` (static) | `` db8.query(db8.raw.sql`…`.returnsRow({ col: 'pg/text@1', … }).build()) `` — every column declared |
+| `` $executeRaw`…` `` | `` db8.execute(db8.raw.sql`…`.affectedCount().build()) `` → `{ affectedRows }` |
+| `$queryRawUnsafe`, `Prisma.sql/join/raw/empty` | no Prisma 8 form: `src/lib/pg-raw.ts` — `sql`/`join`/`raw`/`empty`, `pgQuery`/`pgExecute` on the shared pool with Prisma 7's raw values (timestamp/date as UTC, int8 bigint, Date params UTC — ✅ at +07); `numeric` reads as text. Inside a transaction: `pgTransaction(client => …)`, ⛔ never `db8` on that client (its writes send their own BEGIN/COMMIT) |
+| P2002 / P2003 / P2021 / P2022 / P2034 / P2010 | `src/lib/db-errors.ts`: `isUniqueViolation`, `isForeignKeyViolation`, `isMissingTable`, `isMissingColumn`, `isSerializationFailure`, `sqlState(e)` — Prisma 7, Prisma 8 and pg errors alike ✅ |
+| `Prisma.ListingWhereInput` etc. | a predicate `(l) => expr`; result types `ResultType<typeof q>` / `Shape<Models.public_M, …>` |
+| `@db.Date` (4 fields: `ListingDailyStat.day`, `postedOn`, `lastPostedOn`, `applyBy`) | read as a `"YYYY-MM-DD"` **string**, not `Date` |
+| codecs | text `pg/text@1`, DateTime `pg/timestamp-date@1`, int `pg/int4@1`, uuid `pg/uuid@1`, bool `pg/bool@1`, Json `pg/jsonb@1`, Float `pg/float8@1`, BigInt `pg/int8@1` (bigint), Bytes `pg/bytea@1`, `@db.Date` `pg/date-string@1` |
+
+## Rules for every ported file
+
+- ⛔ **A HELPER MOVES WITH EVERY CALLER THAT PASSES IT A TRANSACTION.** A Prisma 7 `$transaction` that calls a ported helper
+  on `db8` runs it on ANOTHER connection: not atomic, blind to the transaction's uncommitted rows, and able to wait on a
+  saturated pool until Prisma 7's 5 s timeout. 20 files pass `Prisma.TransactionClient` to helpers (`zalo.ts`,
+  `job-dms/consent.ts` …): never "fix" a type error by dropping the `tx` argument. `scripts/prisma8-lint.mjs` refuses a
+  file that imports `db8` and still calls `$transaction(`.
+- **The harness lacks what the DDL scripts add** (the partial unique indexes such as `TrustEvent_one_time_reason_unique`,
+  `SavedSearch_profile_params_unique`, `EnforcementAction_active_flag_unique`, `identity_subject_live_uniq`; CHECKs,
+  triggers, RLS, the cross-schema FKs). A port whose behaviour depends on one of those applies that script's DDL in its
+  test (the scripts are idempotent SQL), and it runs on ONE connection: races are not testable here — reason about them
+  from the SQL each call sends (the guarded-write row above).
+
+- Same behaviour, proven: the harness test covers each query's filter, order, limit and the empty case. Where a filter
+  builder is involved, run the Prisma 7 and Prisma 8 forms on the same rows and assert equal ids.
+- Every `catch` that tested P2025 becomes a `null` test; every P2002 test becomes `isUniqueViolation`.
+- A write needs a filter on every path (Prisma 8 refuses an unfiltered `updateAll`/`deleteAll` at compile time).
+- `tsc` (TS 7 via `bun run typecheck`), the file's tests and the lint pass before a batch is committed; the commit gate
+  reviews each batch. Before a batch ships: a full `bun run build` (TS 6 checks the app graph there).
+- ⛔ Prisma 8's CLI points at `DATABASE_URL`, which in the main checkout is the production tunnel. `prisma.config.ts`
+  refuses every command that writes to a database (`db init`/`update`/`sign`, `db migrate`, `migration apply`) unless
+  the URL is loopback on a port other than 5433, or `ENO_PRISMA8_DB_WRITE=<the command>` names it (the owner's call).

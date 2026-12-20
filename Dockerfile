@@ -11,7 +11,7 @@ WORKDIR /app
 # Bun installs the packages (owner 2026-12-19: Bun replaces npm; bun.lock is the lockfile). Its binary comes from Bun's
 # official Debian image, pinned by digest so a re-pushed tag cannot change it; Node still runs the build and the server until those steps move to Bun.
 COPY --from=oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d /usr/local/bin/bun /usr/local/bin/bun
-# prisma.config.ts EAGERLY resolves env('DIRECT_URL') when the CLI loads it, and
+# prisma7.config.ts (Prisma 7's config while code moves to Prisma 8) EAGERLY resolves env('DIRECT_URL') when the CLI loads it, and
 # postinstall runs `prisma generate` — generate never connects, so a placeholder
 # satisfies the config here. The real value arrives in the builder stage's secret.
 ENV DIRECT_URL="postgresql://build:build@localhost:5432/build"
@@ -21,7 +21,7 @@ COPY package.json bun.lock bunfig.toml ./
 # (Install scripts must run: ffmpeg-static downloads its platform binary there. package.json trustedDependencies
 # lists every package whose scripts run — Bun runs no others.)
 COPY prisma ./prisma
-COPY prisma.config.ts ./
+COPY prisma7.config.ts ./
 # ⚠️ RESILIENT install. The build box has recurring transient registry network stalls that hang or abort the
 # install and lose a whole deploy (three times with npm, 2026-09-02/03). Each attempt gets 10 minutes (`timeout`: a stall
 # that never exits would otherwise hold the build forever), and a failed attempt's node_modules is DELETED before the next,
