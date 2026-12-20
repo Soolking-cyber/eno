@@ -22,11 +22,12 @@ vi.mock('react', async (orig) => ({ ...(await orig<typeof import('react')>()), c
 
 const P = (n: number) => `00000000-0000-4000-8000-00000000000${n}`
 
-async function scopeModule(env: { services: boolean; allowed?: string }) {
+async function scopeModule(env: { services: boolean; allowed?: string; hidden?: string }) {
   h.services = env.services
   if (env.allowed === undefined) delete process.env.MARKETPLACE_ALLOWED_OWNER_EMAILS
   else process.env.MARKETPLACE_ALLOWED_OWNER_EMAILS = env.allowed
-  delete process.env.HIDDEN_DESK_OWNER_EMAILS
+  if (env.hidden === undefined) delete process.env.HIDDEN_DESK_OWNER_EMAILS
+  else process.env.HIDDEN_DESK_OWNER_EMAILS = env.hidden
   vi.resetModules()
   const scope = await import('@/lib/edition-scope')
   scope.resetTeachersCategoryIdForTests?.()
@@ -74,6 +75,7 @@ describe('scopedListingWhere → where8From7: the same rows as Prisma 7', () => 
   }, 60_000)
   afterAll(async () => {
     delete process.env.MARKETPLACE_ALLOWED_OWNER_EMAILS
+    delete process.env.HIDDEN_DESK_OWNER_EMAILS
     await (await pg8()).close()
   })
 
@@ -86,6 +88,7 @@ describe('scopedListingWhere → where8From7: the same rows as Prisma 7', () => 
   it.each([
     ['marketplace', { services: false }, ['nobody', 'partner', 'person']],
     ['marketplace with an allow-list', { services: false, allowed: 'partner@shop.test,someone@mail.test' }, ['partner', 'person']],
+    ['marketplace hiding only the visa desk (HIDDEN_DESK_OWNER_EMAILS)', { services: false, hidden: 'visa@desk.test' }, ['nobody', 'partner', 'person', 'trips']],
     ['services', { services: true }, ['nobody', 'partner', 'person', 'trips', 'visa']],
   ] as const)('%s', async (_, env, sellers) => {
     const { db7, db8 } = await pg8()

@@ -224,23 +224,28 @@ const READ_RE = /\b(?:db|tx|client)\.(listing|seller)\.(findMany|findFirst|findU
  * (balanced brackets, strings skipped; the chain ends where the next token is not `.` or `?.`), and it is a read when
  * one of its own calls is `.all(`, `.first(`, `.aggregate(`, `.groupBy(` or `.count(`. Calls INSIDE its arguments
  * (`a.count()` in an aggregate, a later `Promise.all(…)`) are not the chain's. Without this a ported read was invisible
- * to Rule A. KNOWN GAPS, as above: an accessor kept in a variable or passed to a helper.
+ * to Rule A. A chain whose brackets never balance (the walker is not a full lexer: a regex literal holding a quote can
+ * throw it off) counts as a read — failing closed. KNOWN GAPS: an accessor kept in a variable or passed to a helper.
  */
-const ACCESSOR8_RE = /\b(?:db8|db|tx|client)\.orm\.public\.(Listing|Seller)\b/g
-const READ8_TERMINALS = new Set(['all', 'first', 'aggregate', 'groupBy', 'count'])
+// Any receiver — `db8`, `tx`, `(tx ?? db8)`, a renamed client — and spaces or line breaks around the dots: the
+// `.orm.public.Listing` path itself is what marks a Prisma 8 listing accessor.
+const ACCESSOR8_RE = /\??\.\s*orm\s*\??\.\s*public\s*\??\.\s*(Listing|Seller)\b/g
+const UNBALANCED = '<unbalanced>'
+const READ8_TERMINALS = new Set(['all', 'first', 'aggregate', 'groupBy', 'count', UNBALANCED])
 
 /** The member names called directly on the chain that starts at `i` (just past the accessor). */
 function chainCalls(src, i) {
   const calls = []
   const skipSpace = () => { while (i < src.length && /\s/.test(src[i])) i++ }
-  const skipBalanced = () => { // src[i] is an opening bracket
+  const skipBalanced = () => { // src[i] is an opening bracket; false when it never closes
     const stack = []
     for (; i < src.length; i++) {
       const c = src[i]
       if (c === "'" || c === '"' || c === '`') { const q = c; for (i++; i < src.length && src[i] !== q; i++) if (src[i] === '\\') i++; continue }
       if (c === '(' || c === '[' || c === '{') stack.push(c)
-      else if (c === ')' || c === ']' || c === '}') { stack.pop(); if (!stack.length) { i++; return } }
+      else if (c === ')' || c === ']' || c === '}') { stack.pop(); if (!stack.length) { i++; return true } }
     }
+    return false
   }
   for (;;) {
     skipSpace()
@@ -261,7 +266,7 @@ function chainCalls(src, i) {
       }
       if (j < src.length) { i = j + 1; skipSpace() }
     }
-    if (src[i] === '(') { calls.push(name); skipBalanced() }
+    if (src[i] === '(') { calls.push(name); if (!skipBalanced()) return [...calls, UNBALANCED] }
   }
 }
 
@@ -277,6 +282,9 @@ function reads8(src) {
     'tx.orm.public.Seller\n  .where({ id })\n  .first()',
     'db8.orm.public.Listing.where(w).limit(3).aggregate((a) => ({ n: a.count() }))',
     "db8.orm.public.Listing?.where({ t: 'a)b' }).first<{ id: string }>()",
+    '(tx ?? db8).orm.public.Listing.where({}).first()',
+    'tx8.orm\n  .public.Seller.where({}).all()',
+    "db8.orm.public.Listing.where((l) => l.title.like('x",
   ]
   const mustNot = [
     "await db8.orm.public.Listing.where({ id }).updateAll({ status: 'sold' })\nawait Promise.all([x])\nconst y = rows.first()",
