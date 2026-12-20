@@ -121,15 +121,17 @@ Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/ad
 - **A shared Prisma 7 select whose keys are all scalars** drives `.select()` through its keys, so the two clients cannot
   drift: `Object.keys(X_SELECT) as [K, ...K[]]` (`kyc/export.ts`, `teachers/writer-verified.ts`). A shared select with
   relations (`LISTING_CARD_SELECT`, 73 files) needs a Prisma 8 form of its own: not ported yet.
-- ⛔ **PRISMA 8 RC IS SLOWER PER ROW — measured on a real Postgres 14, 2026-12-20, 5,000 listings.** Small reads are close
-  (Prisma 7 vs Prisma 8: one row 1 vs 1 ms; a count 3 vs 4 ms; a 24-card page 20 vs 34 ms). Bulk reads are not: the runtime decodes ~20 µs
-  a row against Prisma 7's ~3 µs (5,000 rows, 6 columns: 134 vs 37 ms; all columns: 680 vs 285 ms, the database's share
-  equal), and a NESTED TO-MANY include is built as JSON inside Postgres (the seller dashboard's seller → listings →
-  category/seller: 2,827 vs 461 ms, 1,806 ms of it in the database). So: a read that can return hundreds of rows selects
+- ⛔ **PRISMA 8 RC IS SLOWER PER ROW — measured on a real Postgres 14, 2026-12-20, 5,000 listings.** Every pair below is
+  Prisma 7 → Prisma 8. Small reads differ little in absolute terms (one row 1 → 1 ms; a count 3 → 4 ms; a 24-card page
+  20 → 34 ms). Bulk reads do: the runtime decodes ~20 µs a row against Prisma 7's ~3 µs (5,000 rows, 6 columns: 37 → 134
+  ms; all columns: 285 → 680 ms, the database's share equal), and a NESTED TO-MANY include is built as JSON inside
+  Postgres (the seller dashboard's seller → listings → category/seller: 461 → 2,827 ms, 1,806 ms of it in the database). So: a read that can return hundreds of rows selects
   only the columns it uses; a to-many include over a list that can be long (a seller's listings, a thread's messages) is
   NOT ported as an include — measure it on a real Postgres first, and if it is slower, read it some other way (flat
   queries stitched, or `pg-raw`). `core/dashboard.ts` is held back for exactly this. A long `in` list is one statement
-  on both (5,000 ids: Prisma 8 40–105 ms, Prisma 7 283 ms); past 65,535 ids both fail (Postgres's bind limit).
+  on both (5,000 ids: 283 → 40–105 ms); past 65,535 ids BOTH fail (measured at 70,000: Prisma 7 errors, Prisma 8 sends a
+  broken bind). The caller exposed is the sitemap filter's thin-import exclusion (`notThinImport`, sitemap.ts: one id
+  per long import) — it needs another form before the live imports approach that number.
 - Same behaviour, proven: the harness test covers each query's filter, order, limit and the empty case. Where a filter
   builder is involved, run the Prisma 7 and Prisma 8 forms on the same rows and assert equal ids.
 - Every `catch` that tested P2025 becomes a `null` test; every P2002 test becomes `isUniqueViolation`.

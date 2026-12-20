@@ -5,7 +5,8 @@ import { pg8 } from '@/test/pg8'
 // `submittedListingWhere()` (sitemap.ts): the edition scope, `affiliateUrl: null`, the teacher allow-list
 // (`OR: [{ listingType: { not } }, { id: { in: [...] } }]`) and the thin-import exclusion (`OR: [..., { id: { in: <every
 // long import> } }]`). Their own tests stub it; here the real function runs against the test database (its raw SQL and
-// lookups as in the app) and Prisma 7 and Prisma 8 must return the same rows — and the rows the rules name.
+// lookups as in the app) and Prisma 7 and Prisma 8 must return the same rows — and the rows the rules name. The marketplace
+// edition only: it is the one built and deployed (since 2026-11-26).
 const h = vi.hoisted(() => ({ db7: undefined as unknown }))
 vi.mock('@/lib/edition', async (orig) => ({ ...(await orig<typeof import('@/lib/edition')>()), IS_SERVICES: false, IS_MARKETPLACE: true, EDITION: 'marketplace' }))
 vi.mock('@/lib/visa-shop', () => ({ VISA_SHOP_OWNER_EMAILS: ['visa@desk.test'] }))
@@ -22,9 +23,9 @@ describe('submittedListingWhere → where8From7: the same rows as Prisma 7', () 
     const { db7, reset } = await pg8()
     await reset()
     h.db7 = db7
-    delete process.env.HIDDEN_DESK_OWNER_EMAILS
-    delete process.env.MARKETPLACE_ALLOWED_OWNER_EMAILS
-    await db7.profile.createMany({ data: [{ id: P(1), email: 'visa@desk.test' }, { id: P(2), email: 'someone@mail.test' }] })
+    vi.stubEnv('HIDDEN_DESK_OWNER_EMAILS', undefined)
+    vi.stubEnv('MARKETPLACE_ALLOWED_OWNER_EMAILS', undefined)
+    await db7.profile.createMany({ data: [{ id: P(1), email: 'visa@desk.test' }, { id: P(2), email: 'someone@mail.test' }, { id: P(3) }, { id: P(4) }] })
     await db7.seller.createMany({ data: [{ id: 'visa', name: 'Visa desk', ownerId: P(1) }, { id: 'person', name: 'Person', ownerId: P(2) }, { id: 'importer', name: 'Importer' }] })
     await db7.category.createMany({
       data: [
@@ -49,11 +50,24 @@ describe('submittedListingWhere → where8From7: the same rows as Prisma 7', () 
         row('desk', { sellerId: 'visa', externalId: null }), // the visa desk: never on eno.vn
         row('link-out', { externalId: null, affiliateUrl: 'https://example.com/x' }), // a link-out: not
         row('sold', { externalId: null, status: 'sold' }), // not live: not
-        row('teacher', { externalId: null, categoryId: 'teachers', listingType: 'teacher' }), // a teacher no search lists: not
+        row('teacher', { externalId: null, categoryId: 'teachers', listingType: 'teacher' }), // a teacher with no profile: not
+        row('teacher-ok', { sellerId: 'person', externalId: null, categoryId: 'teachers', listingType: 'teacher' }), // listable: yes
+        row('teacher-thin', { sellerId: 'person', externalId: null, categoryId: 'teachers', listingType: 'teacher' }), // thin bio: not
+      ],
+    })
+    // The allow-list's positive branch (gate 2026-12-20): one profile the search verdict lets in, one it keeps out.
+    const profile = { headline: 'h', nationality: 'GB', currentCity: 'Hà Nội', consentPublicAt: at(1), hideFromSearch: false }
+    await db7.teacherProfile.createMany({
+      data: [
+        { ...profile, profileId: P(3), listingId: 'teacher-ok', fullName: 'Jane Doe', bio: 'I teach English to children and adults. '.repeat(40) },
+        { ...profile, profileId: P(4), listingId: 'teacher-thin', fullName: 'John Roe', bio: 'Hello.' },
       ],
     })
   }, 60_000)
-  afterAll(async () => (await pg8()).close())
+  afterAll(async () => {
+    vi.unstubAllEnvs()
+    await (await pg8()).close()
+  })
 
   it('the real filter: same rows on both clients, and exactly the submitted ones', async () => {
     const { db7, db8 } = await pg8()
@@ -67,6 +81,6 @@ describe('submittedListingWhere → where8From7: the same rows as Prisma 7', () 
     }
     const all = await submittedListingWhere()
     const ids = (await db8.orm.public.Listing.where(where8From7('Listing', all as never)).orderBy((l) => l.id.asc()).select('id').all()).map((r) => r.id)
-    expect(ids).toEqual(['dup-old', 'fb', 'long', 'member'])
+    expect(ids).toEqual(['dup-old', 'fb', 'long', 'member', 'teacher-ok'])
   })
 })
