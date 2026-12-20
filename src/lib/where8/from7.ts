@@ -65,7 +65,7 @@ type Cond = Expr | typeof NOTHING
 /**
  * A Prisma 8 predicate for `.where(...)` with the meaning of Prisma 7's `where` object `w` on model `model`. Typed by the
  * model: `db8.orm.public.Seller.where(where8From7('Listing', w))` does not compile (gate 2026-12-20). Relations are
- * 1:1, 1:N or N:1 in eno.vn's schema (there is no many-to-many); anything not ending in ':1' is read as to-many.
+ * 1:1, 1:N or N:1 in eno.vn's schema (there is no many-to-many); any other cardinality throws.
  */
 export function where8From7<M extends ModelName>(model: M, w: Json | undefined): Where8<M> {
   if (!MODELS[model]) throw new Error(`where8From7: no model ${model} in the contract`)
@@ -256,6 +256,7 @@ function relation(model: string, acc: Acc, name: string, rel: RelationDef, raw: 
   const F = (w: Json) => sub(w, false)
   // to-one, as Prisma 7's LEFT JOIN: is W = W AND exists; isNot W = NOT W OR missing.
   const is = (w: Json, p: boolean) => (p ? r.some(T(w)) : or(r.none(), r.some(F(w))))
+  if (rel.cardinality !== '1:N' && !rel.cardinality.endsWith(':1')) throw new Error(`where8From7: ${model}.${name}: a ${rel.cardinality} relation is not covered`)
   if (rel.cardinality.endsWith(':1')) {
     if (raw === null) return pos ? r.none() : r.some()
     if (!isPlain(raw)) throw new Error(`where8From7: ${model}.${name}: not a filter`)

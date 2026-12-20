@@ -1,5 +1,6 @@
 import 'server-only'
-import { db } from '@/lib/db'
+import { and } from '@prisma/orm-postgres/orm-client'
+import { db8 } from '@/lib/db8'
 
 export const FB_EXTERNAL_PREFIX = 'fb:'
 
@@ -12,10 +13,10 @@ export type ImportedListing = { fbItemId: string; id: string; title: string; tit
  */
 export async function listingsFromFacebook(profileId: string): Promise<ImportedListing[]> {
   // edition-lint-allow: the seller's own rows, matched by their own storefront, to keep an import from offering them again.
-  const rows = await db.listing.findMany({
-    where: { seller: { ownerId: profileId }, externalId: { startsWith: FB_EXTERNAL_PREFIX } },
-    orderBy: { createdAt: 'desc' },
-    select: { id: true, externalId: true, title: true, titleVi: true, status: true },
-  })
+  const rows = await db8.orm.public.Listing
+    .where((l) => and(l.seller.some((s) => s.ownerId.eq(profileId)), l.externalId.like(`${FB_EXTERNAL_PREFIX}%`)))
+    .orderBy((l) => l.createdAt.desc())
+    .select('id', 'externalId', 'title', 'titleVi', 'status')
+    .all()
   return rows.map((r) => ({ fbItemId: (r.externalId as string).slice(FB_EXTERNAL_PREFIX.length), id: r.id, title: r.title, titleVi: r.titleVi, status: r.status }))
 }

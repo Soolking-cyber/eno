@@ -54,7 +54,8 @@ describe('where8From7 — same rows as Prisma 7', () => {
       // Optional to-one relations, one with the foreign key on Listing (takedownOrder), one on the other side (purchaseLink).
       if (seed() < 0.4) await db7.listing.update({ where: { id: l.id }, data: { takedownOrder: { create: { action: pick(['unpublish', 'restore']), reason: 'r', legalBasis: 'b' } } } })
       if (seed() < 0.4) await db7.partnerPurchaseLink.create({ data: { listingId: l.id, url: pick(['https://a.test', 'https://b.test/x_y']) } })
-      const n = Math.floor(seed() * 3)
+      // The first listing always has a 10 December stat: the +07:00 day cases need one, whatever the seed.
+      const n = i === 0 ? 2 : Math.floor(seed() * 3)
       for (let d = 0; d < n; d++) await db7.listingDailyStat.create({ data: { listingId: l.id, day: new Date(`${days[d]}T00:00:00Z`), views: Math.floor(seed() * 10), leads: 0 } })
     }
   }, 60_000)
