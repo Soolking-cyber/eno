@@ -7,7 +7,8 @@
  *   - `timestamp` (without time zone, what every Prisma DateTime column is) and `date` read as UTC — pg's default reads
  *     them in the PROCESS time zone, so the Mac (+07) and the box (UTC) would disagree by 7 hours;
  *   - a Date parameter is sent as UTC ISO text — pg's default sends local time, which a `timestamp` column stores shifted;
- *   - `int8` (count(*), bigint columns) reads as a JS bigint, as Prisma 7 returned it.
+ *   - `int8` (count(*), bigint columns) reads as a JS bigint, as Prisma 7 returned it;
+ *   - the same inside arrays: Date elements of an array parameter, and `timestamp[]` / `date[]` / `int8[]` results.
  *   `numeric` reads as its decimal TEXT (Prisma 7 gave a Decimal object): port each such use explicitly.
  * These are set per query: the global pg type parsers are shared with Prisma 7's adapter and are not touched.
  *
@@ -22,9 +23,21 @@ import { logError } from '@/lib/log'
 const TIMESTAMP_OID = 1114
 const DATE_OID = 1082
 const INT8_OID = 20
+// Their arrays (gate 2026-12-20: pg's default array parsers read the elements in local time too).
+const TIMESTAMP_ARRAY_OID = 1115
+const DATE_ARRAY_OID = 1182
+const INT8_ARRAY_OID = 1016
 
 const utcTimestamp = (v: string) => new Date(`${v.replace(' ', 'T')}Z`)
 const utcDate = (v: string) => new Date(`${v}T00:00:00Z`)
+const bigint = (v: string) => BigInt(v)
+/** pg-types' own array-literal parser (`{a,b,NULL}`, quoting, nesting) with our element parser. */
+// pg-types 2.x (what pg 8 installs) exposes `arrayParser.create(v, el).parse()`; its @types copy declares a plain function.
+type ArrayParser = ((v: string, el: (e: string) => unknown) => unknown[]) & { create?: (v: string, el: (e: string) => unknown) => { parse(): unknown[] } }
+const arrayOf = (el: (v: string) => unknown) => (v: string) => {
+  const ap = pgTypes.arrayParser as unknown as ArrayParser
+  return ap.create ? ap.create(v, el).parse() : ap(v, el)
+}
 
 /** Per-query type parsers (pg's `types` query option): Prisma 7's raw values, see the header. */
 const prismaLikeTypes = {
@@ -32,11 +45,21 @@ const prismaLikeTypes = {
     if (format !== 'binary') {
       if (oid === TIMESTAMP_OID) return utcTimestamp
       if (oid === DATE_OID) return utcDate
-      if (oid === INT8_OID) return (v: string) => BigInt(v)
+      if (oid === INT8_OID) return bigint
+      if (oid === TIMESTAMP_ARRAY_OID) return arrayOf(utcTimestamp)
+      if (oid === DATE_ARRAY_OID) return arrayOf(utcDate)
+      if (oid === INT8_ARRAY_OID) return arrayOf(bigint)
     }
     return pgTypes.getTypeParser(oid, format as 'text')
   },
 } as const
+
+/** A parameter as Prisma 7 sent it: a Date as UTC ISO text, inside arrays too (`= ANY(${dates})`). */
+function param(v: unknown): unknown {
+  if (v instanceof Date) return v.toISOString()
+  if (Array.isArray(v)) return v.map(param)
+  return v
+}
 
 /** A piece of SQL with its parameters, composable like Prisma 7's `Prisma.sql`. */
 export class Sql {
@@ -49,7 +72,7 @@ export class Sql {
         if (i === s.values.length) return out + str
         const v = s.values[i]
         if (v instanceof Sql) return out + str + walk(v)
-        values.push(v instanceof Date ? v.toISOString() : v)
+        values.push(param(v))
         return `${out}${str}$${values.length}`
       }, '')
     return { text: walk(this), values }
@@ -89,14 +112,14 @@ function sharedPool(): Pool {
 
 /** Rows of a query — Prisma 7's `$queryRaw` / `$queryRawUnsafe`. Pass `on` to run on a `pgTransaction` client. */
 export async function pgQuery<T extends QueryResultRow = Record<string, unknown>>(q: Sql | { text: string; values?: readonly unknown[] }, on?: Runner): Promise<T[]> {
-  const { text, values } = q instanceof Sql ? q.toQuery() : { text: q.text, values: (q.values ?? []).map((v) => (v instanceof Date ? v.toISOString() : v)) }
+  const { text, values } = q instanceof Sql ? q.toQuery() : { text: q.text, values: (q.values ?? []).map(param) }
   const res = await (on ?? sharedPool()).query<T>({ text, values: values as unknown[], types: prismaLikeTypes })
   return res.rows
 }
 
 /** Rows affected — Prisma 7's `$executeRaw` / `$executeRawUnsafe`. */
 export async function pgExecute(q: Sql | { text: string; values?: readonly unknown[] }, on?: Runner): Promise<number> {
-  const { text, values } = q instanceof Sql ? q.toQuery() : { text: q.text, values: (q.values ?? []).map((v) => (v instanceof Date ? v.toISOString() : v)) }
+  const { text, values } = q instanceof Sql ? q.toQuery() : { text: q.text, values: (q.values ?? []).map(param) }
   const res = await (on ?? sharedPool()).query({ text, values: values as unknown[], types: prismaLikeTypes })
   return res.rowCount ?? 0
 }
@@ -132,7 +155,10 @@ export async function pgTransaction<R>(
     const level = { Serializable: 'SERIALIZABLE', RepeatableRead: 'REPEATABLE READ', ReadCommitted: 'READ COMMITTED' }[opts.isolationLevel ?? 'ReadCommitted']
     await Promise.race([client.query(`BEGIN ISOLATION LEVEL ${level}`), deadline])
     const out = await Promise.race([fn(client), deadline])
-    await Promise.race([client.query('COMMIT'), deadline])
+    // ⛔ An aborted transaction (a statement failed and the callback caught it) does not make COMMIT throw: the server
+    // answers it with ROLLBACK. Returning `out` then would report writes as saved that were not (gate 2026-12-20).
+    const done = await Promise.race([client.query('COMMIT'), deadline])
+    if (done.command !== 'COMMIT') throw new Error(`pgTransaction: the transaction was aborted (COMMIT answered ${done.command}); nothing was saved`)
     return out
   } catch (e) {
     // Timed out or dropped: the connection is destroyed below, which rolls back. Otherwise roll back on it; a failed

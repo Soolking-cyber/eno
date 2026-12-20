@@ -10,35 +10,18 @@
  * ⛔ TRANSACTIONS TIME OUT AFTER 5 s, as Prisma 7's interactive transactions did (its default `timeout`); Prisma 8's own
  * default is none. Prisma 7's `maxWait` (the wait for a connection) has no Prisma 8 counterpart.
  *
+ * Built by `createDb8` (src/lib/db8-client.ts), as the test harness's client is.
  * Contract: src/prisma/contract.json + contract.d.ts, emitted by `bun run db:contract` from prisma/schema.prisma (CI
  * checks they match). Models: `db8.orm.public.<Model>`; tables `db8.sql.public.<table>`; raw `db8.raw.sql`.
  */
-import postgres from '@prisma/orm-postgres/runtime'
-import { contractFromJson } from '@prisma/orm-postgres/static'
 import { Pool } from 'pg'
-import type { Contract } from '@/prisma/contract'
-import contractJson from '@/prisma/contract.json'
 import { db as db7 } from '@/lib/db'
 import { poolConfig } from '@/lib/db-pool-config'
+import { createDb8, type Db8 } from '@/lib/db8-client'
 
-const g = globalThis as unknown as {
-  enoPgPool?: Pool
-  prisma8?: ReturnType<typeof makeClient>
-  prisma8Contract?: ReturnType<typeof contractFromJson<Contract>>
-}
+export { contract, TRANSACTION_TIMEOUT_MS } from '@/lib/db8-client'
 
-/** Parsed once per process (~100 ms per evaluation, and Next evaluates this module in several bundles). */
-export const contract = (g.prisma8Contract ??= contractFromJson<Contract>(contractJson as never))
-
-/** Prisma 7's default interactive-transaction timeout, kept for every Prisma 8 transaction. */
-export const TRANSACTION_TIMEOUT_MS = 5_000
-
-const log = {
-  info() {},
-  // CONTRACT.SIGNATURE_MISSING until the database is signed (`prisma db sign`, the owner's call); the rest is worth seeing.
-  warn(e: unknown) { if ((e as { code?: string })?.code !== 'CONTRACT.SIGNATURE_MISSING') console.warn('[db8]', e) },
-  error(e: unknown) { console.error('[db8]', e) },
-}
+const g = globalThis as unknown as { enoPgPool?: Pool; prisma8?: Db8 }
 
 /**
  * ⛔ UNDER VITEST THIS CLIENT REACHES NO DATABASE (gate 2026-12-20): not the shared pool — `@/lib/db` builds that from
@@ -47,21 +30,28 @@ const log = {
  */
 const NO_DATABASE = 'postgresql://vitest-no-database@127.0.0.1:1/none'
 
-/** The pool when `@/lib/db` built none it could share — see the header. */
+/**
+ * The pool when `@/lib/db` built none it could share — see the header. It is PUBLISHED as the shared pool (so
+ * `@/lib/pg-raw` runs on it too) and carries the idle-client 'error' listener db.ts's pool has: without one, a
+ * connection the pooler drops while idle is an unhandled 'error' event and takes the process down.
+ */
 function ownPool(): Pool {
   const build = process.env.NEXT_PHASE === 'phase-production-build'
   const server = process.env.NEXT_RUNTIME === 'nodejs' && !build
   console.error('[db8] no shared pg.Pool from @/lib/db — using a second, capped pool (see src/lib/db8.ts)')
-  return new Pool({
+  const pool = new Pool({
     ...poolConfig({ url: process.env.DATABASE_URL, build, server, cap: process.env.ENO_DB_POOL_MAX }),
     ...(build ? { allowExitOnIdle: true } : {}),
   })
+  pool.on('error', (e) => console.error('[db8] idle pg client error', e instanceof Error ? e.message : e))
+  g.enoPgPool ??= pool
+  return pool
 }
 
-function makeClient() {
+function makeClient(): Db8 {
   void db7 // importing @/lib/db is what builds the shared pool
   const pool = process.env.VITEST ? new Pool({ connectionString: NO_DATABASE, max: 1 }) : (g.enoPgPool ?? ownPool())
-  return postgres({ contract, pg: pool, log, transactionOptions: { timeout: TRANSACTION_TIMEOUT_MS } })
+  return createDb8(pool)
 }
 
 export const db8 = (g.prisma8 ??= makeClient())

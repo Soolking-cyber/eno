@@ -46,7 +46,8 @@ describe('wiring', () => {
       expect((r.match(/NextResponse\.json\(/g) ?? []).length, f).toBe((r.match(/headers: NO_STORE/g) ?? []).length)
     }
     // The teacher page's data never carries it: nothing that builds the public profile reads the column.
-    const readers = execFileSync('git', ['grep', '-l', 'coverZalo\\b', '--', 'src'], { encoding: 'utf8' }).trim().split('\n').filter((f) => !/\.test\.tsx?$/.test(f)).sort()
+    // src/prisma/contract.* is Prisma 8's generated description of the schema (every column is named there), not a reader.
+    const readers = execFileSync('git', ['grep', '-l', 'coverZalo\\b', '--', 'src', ':(exclude)src/prisma/contract.*'], { encoding: 'utf8' }).trim().split('\n').filter((f) => !/\.test\.tsx?$/.test(f)).sort()
     // Only the teacher's own export and the module itself read it (the school's export lists its reveals, never a number).
     // The one-time invite (2026-10-29) only asks whether there IS one — `coverZalo: null` / `"coverZalo" is null` — and
     // never selects it.

@@ -32,6 +32,8 @@ export default defineConfig({
      * second projects config can.
      */
     environment: 'node',
+    // The real-database test harness's schema snapshot (src/test/pg8.ts), built once before any file runs.
+    globalSetup: ['src/test/pg8-global-setup.ts'],
     // ⚠️ jsdom IS HELD AT ~31.2 (package.json), NOT 31.3 (2026-12-20): 31.3 renamed lib/generated/idl/utils.js, which vitest 5.1.2 (and
     // 5.2.0-beta.3) reach into to read a Blob's bytes, so every upload test fails "Vitest cannot read the bytes of a jsdom Blob". Lift the
     // hold when a vitest release names the new path (webidl2js-internals.js); the use-post-media tests are the check.

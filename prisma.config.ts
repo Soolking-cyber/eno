@@ -5,28 +5,21 @@ import { defineConfig as ormConfig, postgres17, postgresDriver, prisma7Schema } 
 import { definePrismaConfig } from 'prisma/config'
 
 /**
- * ⛔ NO DATABASE WRITES FROM THIS CLI WITHOUT A NAMED YES. `DATABASE_URL` in the main checkout is the SSH tunnel to the
- * production database (127.0.0.1:5433). `contract emit` needs no database; the commands below write to one (a signature
- * row, a schema change, migrations), so they run only against a loopback database on another port, or when
- * ENO_PRISMA8_DB_WRITE names the exact command — which is the owner's call (plan review 2026-12-20).
+ * ⛔ THIS CLI RUNS ONLY WHAT CANNOT TOUCH A DATABASE, UNLESS THE EXACT COMMAND IS NAMED (gates 2026-12-20).
+ * `DATABASE_URL` in the main checkout is the SSH tunnel to the PRODUCTION database. Prisma 8's CLI can write to it in many
+ * ways — `db init/update/sign/migrate`, `migration …`, `studio` (edits rows) — and also drives Prisma's cloud (`deploy`,
+ * `postgres`, `project` …), none of which eno.vn uses. So this is an ALLOWLIST: `contract emit|format|print` (no database:
+ * `bun run db:contract`, CI's check), `lsp`, and help. Anything else runs only when ENO_PRISMA8_DB_WRITE equals the whole
+ * command line after `prisma` — the owner's call for anything that reaches production. Words are matched wherever they
+ * stand, so flag values and reordered options cannot slip a command past it.
  */
-const WRITES = [['db', 'init'], ['db', 'update'], ['db', 'sign'], ['db', 'migrate'], ['migration', 'apply']] as const
 const argv = process.argv.slice(2)
-const args = argv.filter((a) => !a.startsWith('-'))
-const writing = WRITES.find(([a, b]) => args.some((x, i) => x === a && args[i + 1] === b))
-// `--db <url>` / `--db=<url>` overrides DATABASE_URL for the command: the guard checks the one it will use.
-const dbFlag = (() => {
-  const i = argv.findIndex((a) => a === '--db' || a.startsWith('--db='))
-  return i < 0 ? undefined : argv[i]!.startsWith('--db=') ? argv[i]!.slice(5) : (argv[i + 1] ?? '')
-})()
-if (writing) {
-  const url = dbFlag ?? process.env['DATABASE_URL'] ?? ''
-  const host = (() => { try { const u = new URL(url); return { name: u.hostname, port: u.port || '5432' } } catch { return null } })()
-  const local = !!host && ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(host.name) && host.port !== '5433'
-  if (!local && process.env['ENO_PRISMA8_DB_WRITE'] !== writing.join(' ')) {
-    throw new Error(`prisma ${writing.join(' ')} writes to the database at DATABASE_URL, which is not a local test database. ` +
-      `Refused (prisma.config.ts). If the owner asked for it: ENO_PRISMA8_DB_WRITE='${writing.join(' ')}'.`)
-  }
+const words = argv.filter((a) => !a.startsWith('-'))
+const SAFE: readonly (readonly string[])[] = [['contract', 'emit'], ['contract', 'format'], ['contract', 'print'], ['lsp']]
+const safe = words.length === 0 || SAFE.some((cmd) => words.length >= cmd.length && cmd.every((w, i) => words[i] === w))
+if (!safe && process.env['ENO_PRISMA8_DB_WRITE'] !== argv.join(' ')) {
+  throw new Error(`prisma ${argv.join(' ')}: refused (prisma.config.ts) — this CLI runs only commands that cannot touch a ` +
+    `database. If the owner asked for this exact command: ENO_PRISMA8_DB_WRITE='${argv.join(' ')}'.`)
 }
 
 export default definePrismaConfig({

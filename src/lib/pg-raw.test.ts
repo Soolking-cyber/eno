@@ -71,6 +71,31 @@ describe('pg-raw', () => {
     expect(sqlState(p7raw)).toBe('23505')
   })
 
+  it('⛔ a callback that catches a failed statement does not report its writes as saved', async () => {
+    const t = await pg8()
+    await pgExecute(sql`INSERT INTO "School" (id, slug, name, kind, "updatedAt") VALUES ('c1', 'c1', 'A', 'k', now())`)
+    await expect(pgTransaction(async (c) => {
+      await pgExecute(sql`INSERT INTO "School" (id, slug, name, kind, "updatedAt") VALUES ('c2', 'c2', 'B', 'k', now())`, c)
+      await pgExecute(sql`INSERT INTO "School" (id, slug, name, kind, "updatedAt") VALUES ('c3', 'c1', 'C', 'k', now())`, c).catch(() => null)
+      return 'ok'
+    }, { pool: t.pool })).rejects.toThrow(/aborted \(COMMIT answered ROLLBACK\)/)
+    expect((await pgQuery<{ id: string }>(sql`SELECT id FROM "School" ORDER BY id`)).map((r) => r.id)).toEqual(['c1'])
+  })
+
+  it('Dates inside array parameters and timestamp[] / date[] / int8[] results are UTC, as Prisma 7', async () => {
+    const d = new Date('2026-12-20T00:30:00Z') // 07:30 at +07: a local-time conversion would land on another value
+    const [row] = await pgQuery<{ hit: boolean; ts: Date[]; ds: Date[]; ns: bigint[] }>(sql`
+      SELECT ${'2026-12-20 00:30:00'}::timestamp = ANY(${[d]}::timestamp[]) AS hit,
+             ARRAY[${d}::timestamp, NULL] AS ts,
+             ARRAY['2026-12-20'::date] AS ds,
+             ARRAY[9007199254740993::int8] AS ns`)
+    expect(row!.hit).toBe(true)
+    expect(row!.ts[0]!.toISOString()).toBe('2026-12-20T00:30:00.000Z')
+    expect(row!.ts[1]).toBeNull()
+    expect(row!.ds[0]!.toISOString()).toBe('2026-12-20T00:00:00.000Z')
+    expect(row!.ns[0]).toBe(BigInt('9007199254740993'))
+  })
+
   it('⛔ under vitest it runs on the harness database only — never the shared pool built from DATABASE_URL', async () => {
     const g = globalThis as { enoPgRawTestPool?: unknown; enoPgPool?: unknown }
     const harness = g.enoPgRawTestPool

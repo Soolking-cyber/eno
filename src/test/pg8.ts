@@ -14,59 +14,16 @@
  * from) plus pg_trgm and unaccent. It is built once per schema version and cached in node_modules/.cache/eno-pg8 as a
  * PGlite data directory, so a test file starts from a copy in well under a second.
  */
-import { createHash } from 'node:crypto'
-import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { pg8Extensions as extensions, snapshot } from './pg8-snapshot'
 import { PGlite } from '@electric-sql/pglite'
-import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm'
-import { unaccent } from '@electric-sql/pglite/contrib/unaccent'
 import { PGLiteSocketServer } from '@electric-sql/pglite-socket'
-import postgres from '@prisma/orm-postgres/runtime'
-import { contractFromJson } from '@prisma/orm-postgres/static'
 import pg from 'pg'
 import { PrismaPg } from '@prisma/adapter-pg'
 import { PrismaClient } from '@/generated/prisma/client'
-import type { Contract } from '@/prisma/contract'
-import contractJson from '@/prisma/contract.json'
-
-const ROOT = process.cwd()
-const CACHE = join(ROOT, 'node_modules/.cache/eno-pg8')
-const extensions = { pg_trgm, unaccent }
-
-function schemaKey(): string {
-  return createHash('sha256').update(readFileSync(join(ROOT, 'prisma/schema.prisma'))).digest('hex').slice(0, 16)
-}
-
-/** Prisma's DDL for the schema, as CI's E2E job builds its database. */
-function schemaSql(): string {
-  const out = execFileSync(
-    process.execPath.endsWith('bun') ? 'node' : process.execPath,
-    [join(ROOT, 'node_modules/prisma7/build/index.js'), 'migrate', 'diff', '--config', 'prisma7.config.ts', '--from-empty', '--to-schema', 'prisma/schema.prisma', '--script'],
-    { cwd: ROOT, env: { ...process.env, DATABASE_URL: 'postgresql://none@127.0.0.1:1/none', DIRECT_URL: 'postgresql://none@127.0.0.1:1/none' }, maxBuffer: 64 << 20 },
-  )
-  return out.toString('utf8')
-}
-
-/** The cached data directory for this schema, built on first use (atomic rename: parallel workers may race to build it). */
-async function snapshot(): Promise<Blob> {
-  const file = join(CACHE, `${schemaKey()}.tar.gz`)
-  if (!existsSync(file)) {
-    mkdirSync(CACHE, { recursive: true })
-    const db = await PGlite.create({ extensions })
-    await db.exec('CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS unaccent;')
-    await db.exec(schemaSql())
-    const dump = await db.dumpDataDir('gzip')
-    await db.close()
-    const tmp = `${file}.${process.pid}.tmp`
-    writeFileSync(tmp, Buffer.from(await dump.arrayBuffer()))
-    renameSync(tmp, file)
-  }
-  return new Blob([readFileSync(file)])
-}
+import { contract, createDb8, TRANSACTION_TIMEOUT_MS, type Db8 } from '@/lib/db8-client'
 
 export type Pg8 = {
-  db8: ReturnType<typeof postgres<Contract>>
+  db8: Db8
   /** Prisma 7 on the same database — ONLY to prove a port returns what the Prisma 7 query returned. Goes with Prisma 7. */
   db7: PrismaClient
   pool: pg.Pool
@@ -90,8 +47,7 @@ export function pg8(): Promise<Pg8> {
     const port = Number(String(server.getServerConn()).split(':').pop())
     // PGlite serves one connection at a time; one pooled connection keeps queries in order, as a transaction needs.
     const pool = new pg.Pool({ host: '127.0.0.1', port, user: 'postgres', database: 'postgres', max: 1 })
-    const contract = contractFromJson<Contract>(contractJson as never)
-    const db8 = postgres({ contract, pg: pool, log: { info() {}, warn() {}, error(e: unknown) { console.error('[pg8]', e) } } })
+    const db8 = createDb8(pool) // the app's own factory: the same options, the 5 s transaction timeout included
     const tables = (await pool.query<{ t: string }>(`select format('%I.%I', schemaname, tablename) as t from pg_tables where schemaname = 'public'`)).rows.map((r) => r.t)
     const db7 = new PrismaClient({ adapter: new PrismaPg(pool) })
     // src/lib/pg-raw.ts runs on this database, and only on it, under vitest.
@@ -110,5 +66,5 @@ export function pg8(): Promise<Pg8> {
 /** For `vi.mock('@/lib/db8', ...)`: the module's exports, backed by this file's database. */
 export async function mockDb8() {
   const t = await pg8()
-  return { db8: t.db8, contract: contractFromJson<Contract>(contractJson as never) }
+  return { db8: t.db8, contract, TRANSACTION_TIMEOUT_MS }
 }

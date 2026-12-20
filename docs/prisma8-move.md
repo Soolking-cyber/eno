@@ -80,8 +80,12 @@ Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/ad
 - ⛔ **A HELPER MOVES WITH EVERY CALLER THAT PASSES IT A TRANSACTION.** A Prisma 7 `$transaction` that calls a ported helper
   on `db8` runs it on ANOTHER connection: not atomic, blind to the transaction's uncommitted rows, and able to wait on a
   saturated pool until Prisma 7's 5 s timeout. 20 files pass `Prisma.TransactionClient` to helpers (`zalo.ts`,
-  `job-dms/consent.ts` …): never "fix" a type error by dropping the `tx` argument. `scripts/prisma8-lint.mjs` refuses a
-  file that imports `db8` and still calls `$transaction(`.
+  `job-dms/consent.ts` …): never "fix" a type error by dropping the `tx` argument. `scripts/prisma8-lint.mjs` (in
+  `bun run lint`) refuses a module with a Prisma 7 transaction (`$transaction(` or a `TransactionClient`) that uses
+  `db8`/`pg-raw` itself or imports a module that does — direct imports only, so a chain through a module that does
+  neither is still the porter's to check. The groups that must move together (2026-12-20): classroom (`audit`, `budget`,
+  `join`, `tutors`); calls (`events`, `session`); the teacher job DMs (`dm-lock`, `dm-quota`, `job-dms/consent`, `zalo`,
+  `identity-mark`, `identity-mark-card`); the tombstones (`listing-tombstone`, `storage-tombstones`); each with its callers.
 - **The harness lacks what the DDL scripts add** (the partial unique indexes such as `TrustEvent_one_time_reason_unique`,
   `SavedSearch_profile_params_unique`, `EnforcementAction_active_flag_unique`, `identity_subject_live_uniq`; CHECKs,
   triggers, RLS, the cross-schema FKs). A port whose behaviour depends on one of those applies that script's DDL in its
@@ -94,6 +98,6 @@ Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/ad
 - A write needs a filter on every path (Prisma 8 refuses an unfiltered `updateAll`/`deleteAll` at compile time).
 - `tsc` (TS 7 via `bun run typecheck`), the file's tests and the lint pass before a batch is committed; the commit gate
   reviews each batch. Before a batch ships: a full `bun run build` (TS 6 checks the app graph there).
-- ⛔ Prisma 8's CLI points at `DATABASE_URL`, which in the main checkout is the production tunnel. `prisma.config.ts`
-  refuses every command that writes to a database (`db init`/`update`/`sign`, `db migrate`, `migration apply`) unless
-  the URL is loopback on a port other than 5433, or `ENO_PRISMA8_DB_WRITE=<the command>` names it (the owner's call).
+- ⛔ Prisma 8's CLI points at `DATABASE_URL`, which in the main checkout is the production tunnel. `prisma.config.ts` is an
+  ALLOWLIST: `contract emit|format|print`, `lsp`, help. Anything else (`db …`, `migration …`, `studio`, the cloud
+  commands) runs only with `ENO_PRISMA8_DB_WRITE='<the whole command line after prisma>'` — the owner's call.
