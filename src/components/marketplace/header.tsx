@@ -5,6 +5,7 @@ import { categoryHasMap } from './map-pin-rows'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { usePathname, useRouter } from 'next/navigation'
+import { AiAppsStrip } from './ai-apps-strip'
 import { startTransition, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { User, Search, MapPin, Map, Clock, X, ChevronLeftIcon, LayoutGrid, Heart } from '@/components/ui/icons'
 import { useLanguage } from '@/context/language-context'
@@ -748,6 +749,10 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
   const langButtonHere = isBrowseSurface(pathname?.replace(new RegExp(`^/(?:${LANG_VARIANTS.join('|')})(?=/|$)`), '') || '/')
 
   return (
+    <>
+    {/* ⛔ The "ask eno in ChatGPT | Claude" strip (owner 2026-12-20, ai-apps-strip.tsx): BEFORE the sticky bar, not inside it, so it
+        scrolls away and this bar stays the only thing pinned. It decides its own pages (src/lib/ai-apps-strip.ts). */}
+    <AiAppsStrip />
     <header
       ref={headerRef}
       id="app-header"
@@ -1708,5 +1713,6 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
       </div>
 
     </header>
+    </>
   )
 }

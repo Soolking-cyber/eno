@@ -2521,6 +2521,7 @@ html.native #app-footer {
    and the prelaunch banner (above). Keyed on a class only the sheet's own frame can set — never on a URL a link
    could carry (app-review-gates.ts IN_APP_SHEET_PARAM). */
 html.app-sheet #app-header,
+html.app-sheet [data-ai-strip],
 html.app-sheet .mobile-nav,
 html.app-sheet .bottom-nav-spacer {
   display: none;
@@ -2763,9 +2764,12 @@ html.os-android [data-app-row] {
    · ⚠️ THE VIDEO CHIP. A listing whose first slide is a video carries a "Video" chip in the photo's top-left corner
      (listing-gallery.tsx), exactly where Back now sits: the arrow covered the word (commit review, measured: chip at 8,8,
      Back at 12,12). While Back is shown the chip stands beside it: 3.5rem is Back's 12px + 36px + 8px, 1.25rem centres the
-     19px chip on Back's 36px. Anywhere Back is not shown the chip keeps its corner. */
+     19px chip on Back's 36px. Anywhere Back is not shown the chip keeps its corner.
+   · ⛔ THE ChatGPT | Claude STRIP GOES WITH THE HEADER (owner 2026-12-20, ai-apps-strip.tsx): it sits above #app-header, so
+     with the header hidden it would be the first thing over the photo. Same rule, same selector list. */
 @media (max-width: 767.98px) {
-  html:has(main [data-photo-first]) #app-header {
+  html:has(main [data-photo-first]) #app-header,
+  html:has(main [data-photo-first]) [data-ai-strip] {
     display: none;
   }
   html:has(main [data-photo-first]) main#main {
@@ -2839,6 +2843,10 @@ html.os-android [data-app-row] {
    tab nothing matches, so the header is byte-for-byte what it was. */
 @media (display-mode: standalone) {
   html:not(.native) .standalone-back { display: flex; }
+  /* ⛔ The ChatGPT | Claude strip (ai-apps-strip.tsx) is not drawn in an installed web app: the page runs edge to edge there
+     (viewportFit cover), the header pads itself under the status bar, and a row above it would land in the status bar —
+     the same reason the store apps (html.native) leave it out. */
+  html:not(.native) [data-ai-strip] { display: none; }
   html:not(.native) .standalone-back + [data-header-logo] { display: none; }
 }
 /* ⛔ THE STORE APPS GET THE SAME BACK (owner, 2026-11-23: "on ios there is no back button when you enter the product page").

@@ -24,10 +24,12 @@ describe('Settings › Developers: connect an AI app (owner 2026-11-17)', () => 
     expect(claude.getAttribute('rel')).toBe('noopener noreferrer')
   })
 
-  it('ChatGPT shows as soon, and cannot be pressed', () => {
+  it('ChatGPT opens its eno.vn listing in a new tab too, since OpenAI published the app (2026-11-29)', () => {
     render(<AiAppsConnect />)
-    const gpt = screen.getByRole('button', { name: /ChatGPT · soon/ })
-    expect(gpt.hasAttribute('disabled') || gpt.getAttribute('aria-disabled') === 'true').toBe(true)
+    const gpt = screen.getByRole('link', { name: /ChatGPT/ })
+    expect(gpt.getAttribute('href')).toBe('https://chatgpt.com/plugins/plugin_asdk_app_6af801513c608191b9422f24e65fa8b8')
+    expect(gpt.getAttribute('target')).toBe('_blank')
+    expect(screen.queryByText(/soon/)).toBeNull()
   })
 
   it('Grok shows where to go and the two values to paste, each with Copy', async () => {

@@ -11,10 +11,10 @@ describe('connect an AI chat app (Settings › Developers)', () => {
     expect(new URL(ENO_MCP_URL).origin).toBe('https://eno.vn')
     expect(new URL(ENO_GROK_CLIENT_ID).origin).toBe('https://eno.vn')
   })
-  it('Claude one click into its eno.vn listing; ChatGPT soon (in review); Grok by pasting', () => {
+  it('Claude and ChatGPT one click into their eno.vn listings; Grok by pasting', () => {
     expect(CHAT_APPS).toEqual([
       { app: 'Claude', how: 'link', href: 'https://claude.ai/directory/eno-vn' },
-      { app: 'ChatGPT', how: 'soon' },
+      { app: 'ChatGPT', how: 'link', href: 'https://chatgpt.com/plugins/plugin_asdk_app_6af801513c608191b9422f24e65fa8b8' },
       { app: 'Grok', how: 'paste', open: 'https://grok.com/connectors', values: [{ label: 'URL', value: ENO_MCP_URL }, { label: 'Client ID', value: ENO_GROK_CLIENT_ID }] },
     ])
   })

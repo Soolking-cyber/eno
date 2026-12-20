@@ -43,13 +43,14 @@ describe('item 3: the photo-first hook', () => {
     const at = CSS.indexOf('@media (max-width: 767.98px) {\n  ' + cond + ' #app-header')
     expect(at).toBeGreaterThan(-1)
     const block = CSS.slice(at, CSS.indexOf('\n}\n', at)).replace(/\s+/g, ' ')
-    expect(block).toContain(cond + ' #app-header { display: none; }')
+    // The ChatGPT | Claude strip above the header goes with it (owner 2026-12-20, ai-apps-strip.tsx): one rule, both selectors.
+    expect(block).toContain(cond + ' #app-header, ' + cond + ' [data-ai-strip] { display: none; }')
     expect(block).toContain(cond + ' main#main { padding-top: calc(1rem + max(env(safe-area-inset-top), var(--safe-area-inset-top, 0px))); }')
     expect(block).toContain(cond + ' [data-photo-back] { display: flex; }')
     expect(block).toContain(cond + ' [data-photo-first] [data-video-chip] { left: 3.5rem; top: 1.25rem; }')
-    // Nothing else in the stylesheet keys on the hook: these four rules, in this one block.
-    expect(CSS.split(cond).length - 1).toBe(4)
-    expect(block.split(cond).length - 1).toBe(4)
+    // Nothing else in the stylesheet keys on the hook: these four rules (the first with two selectors), in this one block.
+    expect(CSS.split(cond).length - 1).toBe(5)
+    expect(block.split(cond).length - 1).toBe(5)
   })
 
   it('the gallery\'s Video chip carries the hook that rule moves (it shares Back\'s corner)', () => {
