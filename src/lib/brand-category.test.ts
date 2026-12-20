@@ -35,10 +35,11 @@ beforeAll(async () => {
   const { db7, reset } = await pg8()
   await reset()
   h.db7 = db7
-  ;({ brandHref, dominantCategories, dominantCategory } = await import('./brand-category'))
-  ;({ scopedListingWhere } = await import('@/lib/edition-scope'))
+  // Stubbed BEFORE the imports: edition-scope reads both lists when it loads (gate 2026-12-20).
   vi.stubEnv('HIDDEN_DESK_OWNER_EMAILS', undefined)
   vi.stubEnv('MARKETPLACE_ALLOWED_OWNER_EMAILS', undefined)
+  ;({ brandHref, dominantCategories, dominantCategory } = await import('./brand-category'))
+  ;({ scopedListingWhere } = await import('@/lib/edition-scope'))
   await db7.profile.createMany({ data: [{ id: DESK, email: 'visa@desk.test' }, { id: PERSON, email: 'p@mail.test' }] })
   await db7.seller.createMany({ data: [{ id: 'desk', name: 'Visa desk', ownerId: DESK }, { id: 'shop', name: 'Shop', ownerId: PERSON }] })
   await db7.category.createMany({ data: CATS.map((id) => ({ id: `cat-${id}`, name: id, nameVi: id, slug: id, icon: 'i', color: 'c' })) })
@@ -113,8 +114,9 @@ describe('dominantCategory', () => {
     expect(await dominantCategory('ghost')).toBeNull()
     expect(await dominantCategory('nobody')).toBeNull()
   })
-  it('a tie names one of the tied categories (no tie-break, before or after the port)', async () => {
-    expect(['electronics', 'fashion']).toContain(await dominantCategory('tie'))
+  it('a tie goes to the smaller categoryId, in both reads (Prisma 7 had no tie-break: it named either)', async () => {
+    expect(await dominantCategory('tie')).toBe('electronics') // cat-electronics < cat-fashion
+    expect((await dominantCategories(['tie'])).get('tie')).toBe('electronics')
     expect(['electronics', 'fashion']).toContain(await (await original7()).one('tie'))
   })
   it('Prisma 7 parity: the original grouped read (ORDER BY count, LIMIT 1) names the same category for every brand without a tie', async () => {

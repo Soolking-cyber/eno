@@ -116,8 +116,9 @@ Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/ad
 - ⛔ **NO OBJECT-FORM `.where({…})` ON PRISMA 8 (measured 2026-12-20).** It drops a key whose value is `undefined`:
   `.where({ profileId: undefined }).first()` returns the table's FIRST ROW. Prisma 7's `findUnique` threw there, so a port
   would read someone else's row on a bad input (the teacher export: another teacher's phone). Write callbacks —
-  `.where((t) => t.profileId.eq(profileId))` matches nothing for undefined. `scripts/prisma8-lint.mjs` refuses the object
-  form; `src/test/pg8.semantics.test.ts` pins the behaviour. where8From7 keeps Prisma 7's findMany meaning (undefined = no
+  `.where((t) => t.profileId.eq(profileId))` matches nothing for undefined. `scripts/prisma8-lint.mjs` refuses a LITERAL
+  object argument (`.where({`); a variable, a ternary or a commented argument gets past it, so never pass `.where` an
+  object at all; `src/test/pg8.semantics.test.ts` pins the behaviour. where8From7 keeps Prisma 7's findMany meaning (undefined = no
   condition), so a findUnique port never takes its key through it.
 - ⛔ **Prisma 8 loads LAZILY in tests (2026-12-20).** Its entry points cost 0.5–1.3 s to load and vitest gives every test
   file a fresh process, so a module that merely imports a ported one paid it, and unrelated tests timed out at 5 s.

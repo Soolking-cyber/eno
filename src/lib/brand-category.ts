@@ -13,14 +13,14 @@ export async function dominantCategory(brandSlug: string): Promise<string | null
   const topCategoryId = async (excludeRent: boolean): Promise<string | null> => {
     // ⚠️ THE LARGEST GROUP IS PICKED HERE, NOT BY THE DATABASE: Prisma 8 cannot order groups by their count (docs/prisma8-
     // move.md; its own guide's answer is to sort the grouped rows in JS when they are few). One row per category the brand
-    // has a live listing in — at most the catalogue's categories. On a tie the first group read wins, as the database's
-    // `ORDER BY count DESC LIMIT 1` picked one before (no tie-break either way; `dominantCategories` below says the same).
+    // has a live listing in — at most the catalogue's categories. A tie goes to the smaller categoryId, here and in
+    // `dominantCategories` below, so the two always agree (the database's `ORDER BY count DESC LIMIT 1` had no tie-break).
     const grouped = await db8.orm.public.Listing
       .where(where8From7('Listing', await scopedListingWhere({ verified: true, status: 'active', brandSlug, ...(excludeRent ? { listingType: { not: 'rent' } } : {}) })))
       .groupBy('categoryId')
       .aggregate((a) => ({ n: a.count() }))
     let top: { categoryId: string; n: number } | null = null
-    for (const g of grouped) if (!top || g.n > top.n) top = g
+    for (const g of grouped) if (!top || g.n > top.n || (g.n === top.n && g.categoryId < top.categoryId)) top = g
     return top?.categoryId ?? null
   }
   const categoryId = (await topCategoryId(true)) ?? (await topCategoryId(false))
@@ -31,9 +31,8 @@ export async function dominantCategory(brandSlug: string): Promise<string | null
 
 /**
  * `dominantCategory` for many brands in three reads, whatever their number (/brands lists ~170): the same rule — the
- * category with the most live non-rental listings, else the most live listings. ⚠️ A TIE IS BROKEN BY ROW ORDER, which the
- * database does not fix, so on a tie this and `dominantCategory` may name different categories; either is a valid link (the
- * brand has listings in both). A brand with no live listing is left out.
+ * category with the most live non-rental listings, else the most live listings; a tie goes to the smaller categoryId, as in
+ * `dominantCategory`, so the two name the same category. A brand with no live listing is left out.
  */
 export async function dominantCategories(brandSlugs: readonly string[]): Promise<Map<string, string>> {
   const out = new Map<string, string>()
@@ -48,7 +47,7 @@ export async function dominantCategories(brandSlugs: readonly string[]): Promise
     for (const r of rows) {
       if (!r.brandSlug) continue
       const seen = best.get(r.brandSlug)
-      if (!seen || r.n > seen.n) best.set(r.brandSlug, { categoryId: r.categoryId, n: r.n })
+      if (!seen || r.n > seen.n || (r.n === seen.n && r.categoryId < seen.categoryId)) best.set(r.brandSlug, { categoryId: r.categoryId, n: r.n })
     }
     return best
   }
