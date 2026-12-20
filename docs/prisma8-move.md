@@ -270,3 +270,59 @@ seats and a category page, cold memo, medians — Prisma 8 at most +10 % over Pr
 6. `src/test/feed-window7.ts` (not a `.test.ts`) keeps its `edition-lint-allow` lines; every new Prisma 8 read in
    feed-window.ts has its own allow line. The race "unpublished between phases" is tested on the phase-2 function
    directly (ids in, a missing id dropped) — the harness is one connection, nothing runs between phases without a seam.
+
+### The feed engine — BUILT (2026-12-21)
+**Perf gate, production-shaped bench** (9,154 live rows / 289 sellers, the real shared-seat ids with production's live
+counts — housing partners 994 rows, car 74, job boards 47, moto 30, eSIM 10, vehicle rentals 0 — `extra_float_digits = 0`,
+30 interleaved cold rounds after 3 warm-ups, medians): home 92.3 → 93.2 ms (1.01), category electronics 38.1 → 41.7 ms
+(1.10), category real-estate 87.9 → 87.8 ms (1.00), feed page 3 149.6 → 151.1 ms (1.01). Same ids and same serialized
+cards in all four shapes. ⚠️ The first build failed on electronics (1.20): **Prisma 8 RC spends ~14 ms of CLIENT time on
+a query with both a large predicate and nested includes** (24 ms; the same SQL through raw pg 8–10 ms; includes on
+`id in` alone 9 ms; the predicate without includes 6.5 ms; not the plan cache — `force_custom_plan` changed nothing). So
+phase 2 is two concurrent reads (scope ids + cards by id, a card kept only if both return it). ⛔ The same pattern applies
+to any other Prisma 8 read that needs both: split it.
+**Tests — one deviation from review 2's amendment 1, stated:** feed-window.test.ts's cases were NOT moved onto the
+harness; they run against the Prisma 8 engine through a FAKE of Prisma 8's query chain that replays each chain as the
+Prisma 7 call it replaced (where8From7 / orderBy8From7 / select8From7 mocked to hand back their Prisma 7 values). Why:
+the cases build scenarios no real database gives without hooks (rows that move between the groupBy and the reads, the
+k-th read failing) and assert on the exact filter each read carried; on the harness most would become weaker. The real
+database is covered beside it: `feed-window.pg8.test.ts` (both engines, the real edition scope with the desks and teacher
+rows ranked first, seven shapes, the card shape, phase 2's scope drop) and `route.goods-seats.test.ts` (the home page's
+render and the API on PGlite). Seven deliberate engine breaks (phase-1 columns images / price / condition, no scope
+recheck, groups sorted worst-first, an empty seat read as a failure, the tie-break reversed) each fail at least one suite.
+**Gate 1 on the build — REFUTED (no leak, no shown bug; untested states), answered:** `select7.test.ts` added (the
+select's rows equal Prisma 7's in three shapes, nested nulls included; nine refusals by name); every filter
+`/api/listings` builds — 25 query strings, a search matching nothing (empty head, tail `notIn []`) among them — and the
+storefront's `sellerId: { not }` run through both engines on the harness, four of them asserting what they keep; a filter
+the compiler refuses is now a FAILED READ (`later()`: compiled inside the read's promise), so it reaches each read's
+fallback — the cover top-up's included, which it skipped before (that case fails without the fix); a failed card read
+fails the request and is not memoized (tested); the two ⛔ notes on the seller ranking say where it happens now.
+**Gate 2 CONFIRMED; its four non-blocking points answered:** category slugs remembered ten minutes per process (the
+usual full home window reads nothing extra again); a failed card read is tried once more; the snapshot gap between the
+two phase-2 reads is stated where it lives; every API filter case that the seed can serve must now FIND rows.
+
+**Gate 3 REFUTED (no wrong row, no leak; coverage and one hang), answered:**
+- The category pages' own filters — `/c/rentals` places-only and homes-only, `/c/<category>/<district>` for a curated
+  district with the digit guard (d7 against "District 70"), a wide one (thu-duc), one matched by database-read names
+  (hoan-kiem), a city (provinceWhere) and a teacher district — are built by the pages' own functions and run through
+  both engines, window and tail pages, with what each must keep and drop asserted.
+- The district, featured, deal, verified, jobs-text and electronics-price API cases must find rows (seeded).
+- Only a category map that was READ is remembered; a read in flight is never shared, so a hung read holds one build.
+- **The tail is now two reads (MEASURED, reversing review 1):** electronics past the head with a warm memo was 8.8 ms on
+  Prisma 7 and 24.7 ms as one Prisma 8 read; ids-then-cards is 13.0 (real estate 41.7 / 45.9 / 38.8, home 90.1 / 92.6 /
+  66.1, same ids). A test fails if the cards come back in the database's order instead of the picked ids'.
+- **Perf gate on the finished engine** (load average 11–15, noisy; 30 interleaved rounds): home 99.8 → 99.7 ms (1.00),
+  electronics 36.5 → 43.2 (1.18; 1.10 on a quiet machine before), real estate 91.1 → 78.0 (0.86), home tail page 3
+  149.0 → 141.3 (0.95); electronics tail with a warm memo 6.8 → 10.4. Same ids and cards in every shape.
+
+**Gate 4 CONFIRMED; its non-blocking points:**
+- The tail now reads its cards through `windowCards`: the scope is re-checked beside the cards, so a row taken down
+  between the reads is dropped (tested), and the pair is tried twice. Cost of the recheck: 0.4–0.8 ms (electronics tail
+  7.9 → 12.7 ms on Prisma 7 → 8; real estate 23.8 → 21.9; home 38.5 → 33.2).
+- ⏳ **Before this deploys: the perf gate once more on a QUIET machine.** The last full run (load 11–15) had electronics
+  at 1.18, over the +10 % line; the run before, at low load, 1.10.
+- Accepted: a failed category read degrades a full home window to the plain fan-out (not memoized, so it is retried on
+  the next request), like any other failed seat read.
+- Limit: the `/c/...` page cases compose the pages' own helpers in the test; a clause a page adds later is not covered
+  until it is added there. `single()` compiles the caller's filter too, so such a refusal fails the page.
+- `db8` queries through Prisma 7's pg pool (`src/lib/db8.ts`): the fan-out adds no connections.

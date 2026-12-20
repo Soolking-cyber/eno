@@ -22,7 +22,78 @@ const HOUSING_PARTNER_SELLER_IDS = [...SHARED_SEAT_SELLERS['housing-partners']]
 const groupBy = vi.fn()
 const findMany = vi.fn()
 const aggregate = vi.fn()
-vi.mock('./db', () => ({ db: { listing: { groupBy: (a: unknown) => groupBy(a), findMany: (a: unknown) => findMany(a), aggregate: (a: unknown) => aggregate(a) } } }))
+/**
+ * ⛔ PRISMA 8, FAKED AT THE QUERY CHAIN (docs/prisma8-move.md, "The feed engine", review 2). where8From7 / orderBy8From7 /
+ * select8From7 hand back the Prisma 7 values they were given, and each chain the engine builds is replayed as the Prisma 7
+ * call it replaced — `findMany` / `groupBy` / `aggregate` above — so every case below still asserts on the filter, order
+ * and limit the engine asked for, and still injects failures and moved rows where it needs them. Prisma 8 returns groups
+ * unordered and the engine sorts them, so a mocked group with no `_max` is given a best rank by its position (the mock's
+ * order). PHASE 2 (the card reads by id) is answered from the rows the reads returned (`seen`), recorded in `cardReads`,
+ * and never counted as a fan-out read. The same engine on a REAL Postgres: feed-window.pg8.test.ts and
+ * api/listings/route.goods-seats.test.ts.
+ */
+vi.mock('./where8/from7', () => ({
+  where8From7: (_m: string, w: unknown) => {
+    if (fault.refuse?.(JSON.stringify(w))) throw new Error('where8From7: a shape it does not cover')
+    return { p7: w }
+  },
+}))
+vi.mock('./where8/order7', () => ({ orderBy8From7: (_m: string, o: unknown) => ({ p7: o }) }))
+vi.mock('./where8/select7', () => ({ select8From7: (_m: string, q: { selectP7: (sel: unknown) => unknown }, sel: unknown) => q.selectP7(sel) }))
+vi.mock('./db8', () => ({
+  db8: { orm: { public: { Listing: listing({}), Category: { select: () => ({ all: async () => [...seenSlugs].map((slug) => ({ id: `cat:${slug}`, slug })) }) } } } },
+}))
+type Chain = { where?: any; orderBy?: unknown; take?: number; skip?: number; select?: unknown }
+/** Faults a case injects: a filter the compiler refuses (thrown while the query is BUILT), a failed card read. */
+const fault: { refuse: ((where: string) => boolean) | null; cards: number } = { refuse: null, cards: 0 }
+const seen = new Map<string, any>()
+const seenSlugs = new Set<string>()
+const cardReads: Array<{ kind: 'scope' | 'cards'; where: any }> = []
+/** Ids the phase-2 SCOPE read no longer returns — a row unpublished between the phases. */
+const unpublished = new Set<string>()
+/** Phase-1 rows carry `categoryId`; a mocked row given only `category.slug` gets the id the fake Category read maps back. */
+function remember(rows: unknown) {
+  if (!Array.isArray(rows)) return rows
+  return rows.map((r: any) => {
+    const slug = r?.category?.slug
+    if (slug) seenSlugs.add(slug)
+    const row = slug && r.categoryId === undefined ? { ...r, categoryId: `cat:${slug}` } : r
+    seen.set(row.id, row)
+    return row
+  })
+}
+/** A callback filter (`(l) => l.id.in(ids)`) read back as the Prisma 7 object it means. */
+const recorder = new Proxy({}, { get: (_t, col: string) => ({ in: (v: unknown[]) => ({ [col]: { in: v } }), eq: (v: unknown) => ({ [col]: v }) }) })
+function listing(q: Chain): any {
+  const next = (patch: Chain) => listing({ ...q, ...patch })
+  return {
+    where: (w: any) => next({ where: typeof w === 'function' ? w(recorder) : w.p7 }),
+    orderBy: (o: any) => next({ orderBy: o.p7 }),
+    limit: (n: number) => next({ take: n }),
+    offset: (n: number) => next({ skip: n }),
+    select: (...cols: string[]) => next({ select: Object.fromEntries(cols.map((c) => [c, true])) }),
+    selectP7: (sel: unknown) => next({ select: sel }),
+    all: async () => {
+      const ids: string[] | undefined = q.where?.id?.in ?? q.where?.AND?.[1]?.id?.in
+      if (ids) {
+        const kind = q.where.AND ? 'scope' as const : 'cards' as const
+        cardReads.push({ kind, where: q.where })
+        if (kind === 'cards' && fault.cards > 0) {
+          fault.cards--
+          throw new Error('connection reset')
+        }
+        const live = ids.filter((id) => seen.has(id) && !(kind === 'scope' && unpublished.has(id)))
+        return kind === 'scope' ? live.map((id) => ({ id })) : live.map((id) => seen.get(id))
+      }
+      return remember(await findMany({ where: q.where, orderBy: q.orderBy, take: q.take, ...(q.skip !== undefined ? { skip: q.skip } : {}), select: q.select }))
+    },
+    aggregate: async () => ({ best: (await aggregate({ where: q.where, _max: { rankScore: true } }))._max.rankScore }),
+    groupBy: (by: string) => ({
+      aggregate: async () => ((await groupBy({ by: [by], where: q.where, _max: { rankScore: true } })) as any[])
+        .map((g, i) => ({ sellerId: g.sellerId, best: g._max?.rankScore ?? 1 - i / 1000 })),
+    }),
+  }
+}
 // The window must carry the licensing scope; the identity here lets a test assert it was applied.
 const scopeOpts: unknown[] = []
 vi.mock('./edition-scope', () => ({
@@ -35,7 +106,6 @@ vi.mock('./edition-scope', () => ({
 const { diverseFeedHead, diverseFeedWindow, feedPageAfterHead, __resetFeedWindowCache } = await import('./feed-window')
 
 const RANK_DESC = [{ rankScore: 'desc' as const }, { id: 'desc' as const }]
-const SELECT = { id: true } as const
 const row = (id: string, sellerId: string) => ({ id, sellerId })
 
 /** A seller with `n` rows, ids `<seller>-0…`. */
@@ -47,6 +117,12 @@ beforeEach(() => {
   findMany.mockReset()
   aggregate.mockReset()
   scopeOpts.length = 0
+  seen.clear()
+  seenSlugs.clear()
+  cardReads.length = 0
+  unpublished.clear()
+  fault.refuse = null
+  fault.cards = 0
 })
 
 /**
@@ -58,9 +134,9 @@ describe('diverseFeedWindow — the teacher opt-in', () => {
   it('re-applies the scope with the default exclusion unless the caller opts in', async () => {
     findMany.mockResolvedValue([])
     groupBy.mockResolvedValue([])
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC)
     expect(scopeOpts).toEqual([undefined])
-    await diverseFeedWindow({ status: 'active', categoryId: 't' }, RANK_DESC, SELECT, { teachers: true })
+    await diverseFeedWindow({ status: 'active', categoryId: 't' }, RANK_DESC, { teachers: true })
     expect(scopeOpts).toEqual([undefined, { teachers: true }])
   })
 })
@@ -68,25 +144,27 @@ describe('diverseFeedWindow — the teacher opt-in', () => {
 describe('diverseFeedWindow', () => {
   /**
    * ⛔ THE DEFECT THAT SHIPPED IN THE FIRST CUT, AND THE ONE THAT WAS INVISIBLE. Groups were sorted
-   * in JS by `row[0].rankScore` — a field `LISTING_CARD_SELECT` does not select. Measured against
-   * the real database: `rankScore` is `undefined` on every card row, so `?? 0` made every group tie
-   * and the ordering collapsed to ascending `id`, silently. The fix moves the ranking into the
-   * aggregate, so this asserts the QUERY, which is the only place the ordering now lives.
+   * in JS by `row[0].rankScore` — a field `LISTING_CARD_SELECT` does not select: `undefined` on every
+   * card row, so every group tied and the ordering collapsed to ascending `id`, silently. The ranking
+   * reads each group's MAX `rankScore` — since the Prisma 8 move sorted here (Prisma 8 cannot order
+   * groups by an aggregate and returns every group, in no order): best first, `sellerId` desc on a tie,
+   * the twelve best kept. ⚠️ The cap must follow the sort: `slice(0, 12)` of an unordered list could
+   * drop the top-ranked seller, and a different one on the SSR render than on the API call.
    */
-  it('⛔ RANKS AND CAPS THE SELLERS IN THE DATABASE, NOT BY A FIELD THE ROWS DO NOT CARRY', async () => {
-    groupBy.mockResolvedValue([{ sellerId: 'a' }, { sellerId: 'b' }])
+  it('⛔ KEEPS THE TWELVE SELLERS WITH THE BEST `rankScore`, BEST FIRST — NOT THE FIRST TWELVE GROUPS RETURNED', async () => {
+    // Fourteen groups in no particular order; two tie at 0.5 (`sellerId` desc breaks it: 'p' before 'k').
+    const best: Record<string, number> = { a: 0.1, b: 0.9, c: 0.3, d: 0.8, e: 0.05, f: 0.7, g: 0.6, h: 0.65, k: 0.5, p: 0.5, q: 0.2, r: 0.4, s: 0.35, t: 0.45 }
+    groupBy.mockResolvedValue(Object.entries(best).map(([sellerId, rankScore]) => ({ sellerId, _max: { rankScore } })))
     findMany.mockImplementation(async ({ where }: any) => {
       const s = where?.AND?.[1]?.sellerId
       return s ? stock(s, 30) : []
     })
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
-    const arg = groupBy.mock.calls[0][0]
-    expect(arg._max).toEqual({ rankScore: true })
-    expect(arg.orderBy).toEqual([{ _max: { rankScore: 'desc' } }, { sellerId: 'desc' }])
-    // ⚠️ THE CAP IS IN THE QUERY. `slice(0, 12)` over an unordered groupBy could drop the
-    // top-ranked seller entirely, and could drop a DIFFERENT one on the SSR render than on the
-    // API call — a head that differs between the two reshuffles the feed on hydration.
-    expect(arg.take).toBe(12)
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC)
+    expect(groupBy.mock.calls[0][0]._max).toEqual({ rankScore: true })
+    // The round-robin deals the groups in their ranked order, so its first round IS that order.
+    expect(win.slice(0, 12).map((r: any) => r.sellerId)).toEqual(['b', 'd', 'f', 'h', 'g', 'p', 'k', 't', 'r', 's', 'c', 'q'])
+    expect(new Set(win.map((r: any) => r.sellerId)).has('a')).toBe(false)
+    expect(new Set(win.map((r: any) => r.sellerId)).has('e')).toBe(false)
   })
 
   /**
@@ -97,10 +175,71 @@ describe('diverseFeedWindow', () => {
   it('⛔ CARRIES THE EDITION SCOPE INTO EVERY READ', async () => {
     groupBy.mockResolvedValue([{ sellerId: 'a' }, { sellerId: 'b' }])
     findMany.mockImplementation(async ({ where }: any) => stock(where?.AND?.[1]?.sellerId ?? 'x', 30))
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC)
     const scoped = { AND: [{ status: 'active' }, { sellerId: { notIn: ['desk'] } }] }
     expect(groupBy.mock.calls[0][0].where).toEqual(scoped)
     for (const [arg] of findMany.mock.calls) expect(arg.where.AND[0]).toEqual(scoped)
+  })
+
+  /**
+   * PHASE 2 (the cards, by id): the SCOPE read carries the same `scoped` predicate, AND-ed with the window's ids, and a card
+   * is kept only if that read returns its id — so a row unpublished between the phases is dropped, and nothing shifts.
+   */
+  it('⛔ phase 2 rechecks the scope, and drops a row that left it between the phases', async () => {
+    groupBy.mockResolvedValue([{ sellerId: 'a' }, { sellerId: 'b' }])
+    findMany.mockImplementation(async ({ where }: any) => stock(where?.AND?.[1]?.sellerId ?? 'x', 30))
+    unpublished.add('a-1')
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC)
+    const scoped = { AND: [{ status: 'active' }, { sellerId: { notIn: ['desk'] } }] }
+    const scopeReads = cardReads.filter((r) => r.kind === 'scope')
+    expect(scopeReads).toHaveLength(1)
+    expect(scopeReads[0]!.where.AND[0]).toEqual(scoped)
+    expect(win.map((r: any) => r.id)).not.toContain('a-1')
+    // Everything else in its place: the dealt order minus that one row.
+    expect(win.slice(0, 4).map((r: any) => r.id)).toEqual(['a-0', 'b-0', 'b-1', 'a-2'])
+    expect(win).toHaveLength(59)
+  })
+
+  it('a card read that fails once is tried again: the page is served', async () => {
+    groupBy.mockResolvedValue([{ sellerId: 'a' }, { sellerId: 'b' }])
+    findMany.mockImplementation(async ({ where }: any) => stock(where?.AND?.[1]?.sellerId ?? 'x', 30))
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {})
+    fault.cards = 1
+    expect(await diverseFeedWindow({ status: 'active' }, RANK_DESC)).toHaveLength(60)
+    expect(cardReads.filter((r) => r.kind === 'cards')).toHaveLength(2)
+    err.mockRestore()
+  })
+
+  it('⛔ a card read that fails twice fails the request — and is not memoized: the next request builds again', async () => {
+    groupBy.mockResolvedValue([{ sellerId: 'a' }, { sellerId: 'b' }])
+    findMany.mockImplementation(async ({ where }: any) => stock(where?.AND?.[1]?.sellerId ?? 'x', 30))
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {})
+    fault.cards = 2
+    await expect(diverseFeedWindow({ status: 'active' }, RANK_DESC)).rejects.toThrow('connection reset')
+    err.mockRestore()
+    const before = groupBy.mock.calls.length
+    expect(await diverseFeedWindow({ status: 'active' }, RANK_DESC)).toHaveLength(60)
+    expect(groupBy.mock.calls.length).toBe(before + 1)
+  })
+
+  it('⛔ a filter the compiler refuses is a FAILED READ, not a thrown request: the seller reads fall back to one query', async () => {
+    groupBy.mockResolvedValue([{ sellerId: 'a' }, { sellerId: 'b' }])
+    // A seller read names one seller (a string); the fallback reads the scope alone (its `sellerId` is the `notIn`).
+    findMany.mockImplementation(async ({ where }: any) => (typeof where?.AND?.[1]?.sellerId === 'string' ? stock(where.AND[1].sellerId, 30) : stock('fallback', 60)))
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {})
+    fault.refuse = (w) => w.includes('"sellerId":"b"')
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC)
+    expect(win.every((r: any) => r.sellerId === 'fallback')).toBe(true)
+    err.mockRestore()
+  })
+
+  it('phase 2 reads once per build, and not at all on a memo hit', async () => {
+    groupBy.mockResolvedValue([{ sellerId: 'a' }, { sellerId: 'b' }])
+    findMany.mockImplementation(async ({ where }: any) => stock(where?.AND?.[1]?.sellerId ?? 'x', 30))
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC)
+    expect(cardReads.map((r) => r.kind).sort()).toEqual(['cards', 'scope'])
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC)
+    expect(cardReads).toHaveLength(2)
   })
 
   /**
@@ -112,9 +251,9 @@ describe('diverseFeedWindow', () => {
   it('⛔ COMPUTES THE WINDOW ONCE AND REUSES IT ACROSS PAGES', async () => {
     groupBy.mockResolvedValue([{ sellerId: 'a' }, { sellerId: 'b' }])
     findMany.mockImplementation(async ({ where }: any) => stock(where?.AND?.[1]?.sellerId ?? 'x', 30))
-    const first = await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
+    const first = await diverseFeedWindow({ status: 'active' }, RANK_DESC)
     const calls = groupBy.mock.calls.length + findMany.mock.calls.length
-    const second = await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
+    const second = await diverseFeedWindow({ status: 'active' }, RANK_DESC)
     expect(second.map((r: any) => r.id)).toEqual(first.map((r: any) => r.id))
     expect(groupBy.mock.calls.length + findMany.mock.calls.length).toBe(calls)
   })
@@ -123,9 +262,9 @@ describe('diverseFeedWindow', () => {
   it('keys the memo on the predicate, so a filtered feed gets its own window', async () => {
     groupBy.mockResolvedValue([{ sellerId: 'a' }, { sellerId: 'b' }])
     findMany.mockImplementation(async ({ where }: any) => stock(where?.AND?.[1]?.sellerId ?? 'x', 30))
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC)
     const after = groupBy.mock.calls.length
-    await diverseFeedWindow({ status: 'active', categoryId: 'c1' }, RANK_DESC, SELECT)
+    await diverseFeedWindow({ status: 'active', categoryId: 'c1' }, RANK_DESC)
     expect(groupBy.mock.calls.length).toBe(after + 1)
   })
 
@@ -139,7 +278,7 @@ describe('diverseFeedWindow', () => {
     findMany
       .mockRejectedValueOnce(new Error('connection reset'))
       .mockResolvedValue(stock('fallback', 60))
-    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC)
     expect(win).toHaveLength(60)
     expect(win.every((r: any) => r.sellerId === 'fallback')).toBe(true)
   })
@@ -148,13 +287,13 @@ describe('diverseFeedWindow', () => {
     groupBy.mockResolvedValue(null as never)
     groupBy.mockRejectedValueOnce(new Error('nope'))
     findMany.mockResolvedValue(stock('only', 60))
-    expect(await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)).toHaveLength(60)
+    expect(await diverseFeedWindow({ status: 'active' }, RANK_DESC)).toHaveLength(60)
 
     __resetFeedWindowCache()
     groupBy.mockReset()
     groupBy.mockResolvedValue([{ sellerId: 'only' }])
     findMany.mockClear()
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC)
     expect(findMany).toHaveBeenCalledTimes(1)
   })
 
@@ -166,7 +305,7 @@ describe('diverseFeedWindow', () => {
    */
   it('⛔ DECLINES TO DIVERSIFY ANY SORT IT CANNOT RANK GROUPS FOR', async () => {
     findMany.mockResolvedValue(stock('a', 60))
-    const win = await diverseFeedWindow({ status: 'active' }, [{ price: 'asc' }, { id: 'desc' }], SELECT)
+    const win = await diverseFeedWindow({ status: 'active' }, [{ price: 'asc' }, { id: 'desc' }])
     expect(groupBy).not.toHaveBeenCalled()
     expect(win).toHaveLength(60)
   })
@@ -183,7 +322,7 @@ describe('diverseFeedWindow', () => {
       if (s) return stock(s, 5)                       // 10 rows total — well short of 60
       return stock('tail', 50)                        // the top-up read
     })
-    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC)
     expect(win).toHaveLength(60)
     expect(win.slice(0, 4).map((r: any) => r.sellerId)).toEqual(['a', 'b', 'a', 'b'])
     const topUp = findMany.mock.calls.at(-1)![0]
@@ -194,7 +333,7 @@ describe('diverseFeedWindow', () => {
   it('returns exactly FEED_DIVERSITY_WINDOW rows when the fan-out over-delivers', async () => {
     groupBy.mockResolvedValue([{ sellerId: 'a' }, { sellerId: 'b' }, { sellerId: 'c' }])
     findMany.mockImplementation(async ({ where }: any) => stock(where?.AND?.[1]?.sellerId ?? 'x', 40))
-    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC)
     expect(win).toHaveLength(60)
     expect(new Set(win.map((r: any) => r.sellerId)).size).toBe(3)
   })
@@ -206,14 +345,8 @@ describe('diverseFeedWindow', () => {
  * fails — which is exactly the shape of a bug that waits.
  */
 describe('the window memo', () => {
-  it('⛔ KEYS ON `select`, SO A NARROWER PROJECTION CANNOT BE SERVED ANOTHER CALLER\'S ROWS', async () => {
-    groupBy.mockResolvedValue([{ sellerId: 'a' }, { sellerId: 'b' }])
-    findMany.mockImplementation(async ({ where }: any) => stock(where?.AND?.[1]?.sellerId ?? 'x', 30))
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, { id: true } as const)
-    const after = groupBy.mock.calls.length
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, { id: true, title: true } as const)
-    expect(groupBy.mock.calls.length).toBe(after + 1)
-  })
+  // (The memo was keyed on `select` while callers chose the projection; the engine serves one — the card — since the
+  // Prisma 8 move, so that case is gone with the parameter.)
 
   /**
    * ⛔ A FALLBACK HEAD IS A DIFFERENT HEAD. Caching the natural top-60 that a transient failure
@@ -223,11 +356,11 @@ describe('the window memo', () => {
   it('⛔ NEVER CACHES A FALLBACK WINDOW, SO A TRANSIENT FAILURE COSTS ONE REQUEST NOT A MINUTE', async () => {
     groupBy.mockRejectedValueOnce(new Error('transient'))
     findMany.mockResolvedValue(stock('natural', 60))
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC)
     // The next request must try again rather than inherit the fallback head.
     groupBy.mockResolvedValue([{ sellerId: 'a' }, { sellerId: 'b' }])
     findMany.mockImplementation(async ({ where }: any) => stock(where?.AND?.[1]?.sellerId ?? 'x', 30))
-    const second = await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
+    const second = await diverseFeedWindow({ status: 'active' }, RANK_DESC)
     expect(new Set(second.map((r: any) => r.sellerId))).toEqual(new Set(['a', 'b']))
   })
   /**
@@ -239,11 +372,11 @@ describe('the window memo', () => {
   it('⛔ DOES NOT CACHE AN ALL-TOP-UP WINDOW AS A DIVERSE HEAD', async () => {
     groupBy.mockResolvedValue([{ sellerId: 'a' }, { sellerId: 'b' }])
     findMany.mockImplementation(async ({ where }: any) => (where?.AND?.[1]?.sellerId ? [] : stock('natural', 60)))
-    const first = await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
+    const first = await diverseFeedWindow({ status: 'active' }, RANK_DESC)
     expect(first.every((r: any) => r.sellerId === 'natural')).toBe(true)
     // Not memoized: the next request must fan out again rather than inherit this head.
     const before = groupBy.mock.calls.length
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC)
     expect(groupBy.mock.calls.length).toBe(before + 1)
   })
 })
@@ -263,42 +396,42 @@ describe('the window memo — `fresh` (teacher ISR pages)', () => {
 
   it('two identical fresh calls BOTH read the database', async () => {
     diverse()
-    await diverseFeedWindow(T_WHERE, RANK_DESC, SELECT, { teachers: true, fresh: true })
+    await diverseFeedWindow(T_WHERE, RANK_DESC, { teachers: true, fresh: true })
     const after = groupBy.mock.calls.length
-    await diverseFeedWindow(T_WHERE, RANK_DESC, SELECT, { teachers: true, fresh: true })
+    await diverseFeedWindow(T_WHERE, RANK_DESC, { teachers: true, fresh: true })
     expect(groupBy.mock.calls.length).toBe(after + 1)
   })
 
   it('a fresh call leaves NO entry a later non-fresh call could hit', async () => {
     diverse()
-    await diverseFeedWindow(T_WHERE, RANK_DESC, SELECT, { teachers: true, fresh: true })
+    await diverseFeedWindow(T_WHERE, RANK_DESC, { teachers: true, fresh: true })
     const after = groupBy.mock.calls.length
-    await diverseFeedWindow(T_WHERE, RANK_DESC, SELECT, { teachers: true })
+    await diverseFeedWindow(T_WHERE, RANK_DESC, { teachers: true })
     expect(groupBy.mock.calls.length).toBe(after + 1)
   })
 
   it('a fresh call ignores the entry a non-fresh call left — it reads the rows a purge just changed', async () => {
     diverse()
-    await diverseFeedWindow(T_WHERE, RANK_DESC, SELECT, { teachers: true })
+    await diverseFeedWindow(T_WHERE, RANK_DESC, { teachers: true })
     // The data moves (a purge's reason): the fresh page must see it, while the memo still holds the old head.
     findMany.mockImplementation(async ({ where }: any) => stock(`${where?.AND?.[1]?.sellerId ?? 'x'}-new`, 30))
-    const fresh = await diverseFeedWindow(T_WHERE, RANK_DESC, SELECT, { teachers: true, fresh: true })
+    const fresh = await diverseFeedWindow(T_WHERE, RANK_DESC, { teachers: true, fresh: true })
     expect(fresh.every((r: any) => r.sellerId.endsWith('-new'))).toBe(true)
     // …and the memoized caller keeps its own entry, untouched (no extra build).
     const after = groupBy.mock.calls.length
-    const memo = await diverseFeedWindow(T_WHERE, RANK_DESC, SELECT, { teachers: true })
+    const memo = await diverseFeedWindow(T_WHERE, RANK_DESC, { teachers: true })
     expect(groupBy.mock.calls.length).toBe(after)
     expect(memo.some((r: any) => r.sellerId.endsWith('-new'))).toBe(false)
   })
 
   it('a fresh FALLBACK build does not evict a memoized caller\'s entry under the same key', async () => {
     diverse()
-    await diverseFeedWindow(T_WHERE, RANK_DESC, SELECT, { teachers: true })
+    await diverseFeedWindow(T_WHERE, RANK_DESC, { teachers: true })
     groupBy.mockRejectedValueOnce(new Error('transient'))
-    await diverseFeedWindow(T_WHERE, RANK_DESC, SELECT, { teachers: true, fresh: true })
+    await diverseFeedWindow(T_WHERE, RANK_DESC, { teachers: true, fresh: true })
     await Promise.resolve() // let the build's settle handlers run, were any attached
     const after = groupBy.mock.calls.length
-    await diverseFeedWindow(T_WHERE, RANK_DESC, SELECT, { teachers: true })
+    await diverseFeedWindow(T_WHERE, RANK_DESC, { teachers: true })
     expect(groupBy.mock.calls.length).toBe(after) // still a hit
   })
 
@@ -385,7 +518,7 @@ describe('diverseFeedWindow — shared seats', () => {
     groupBy.mockResolvedValue([{ sellerId: 'a', _max: { rankScore: 0.5 } }, { sellerId: 'b', _max: { rankScore: 0.4 } }])
     aggregate.mockImplementation(seatBests(0.6))
     findMany.mockImplementation(async ({ where }: any) => (isCatalogueRead(where) ? carrierRows(10) : stock(where.AND[1].sellerId, 30)))
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT, { sharedSeats: true })
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC, { sharedSeats: true })
     const clause = groupBy.mock.calls[0][0].where.AND[1]
     // ⚠️ `NULL NOT IN ('esim')` is NULL in SQL — without the explicit null arm every listing with no
     // subcategory would vanish from the fan-out.
@@ -397,7 +530,7 @@ describe('diverseFeedWindow — shared seats', () => {
     groupBy.mockResolvedValue([{ sellerId: 'a', _max: { rankScore: 0.5 } }, { sellerId: 'b', _max: { rankScore: 0.4 } }])
     aggregate.mockImplementation(seatBests(0.6))
     findMany.mockImplementation(async ({ where }: any) => (isCatalogueRead(where) ? carrierRows(10) : stock(where.AND[1].sellerId, 30)))
-    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT, { sharedSeats: true })
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, { sharedSeats: true })
     // Best rank 0.6 beats both sellers, so round one leads with the catalogue, then a, then b.
     expect(win.slice(0, 3).map((r: any) => r.id)).toEqual(['fpt-0', 'a-0', 'b-0'])
     // …and the catalogue's next rows come from the NEXT carriers, one per round.
@@ -413,7 +546,7 @@ describe('diverseFeedWindow — shared seats', () => {
     aggregate.mockImplementation(seatBests(0.6))
     findMany.mockImplementation(async ({ where, take }: any) =>
       (isCatalogueRead(where) ? clustered.slice(0, take) : stock(where.AND[1].sellerId, 30)))
-    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT, { sharedSeats: true })
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, { sharedSeats: true })
     const carriersInWindow = new Set(win.filter((r: any) => r.subcategorySlug === 'esim').map((r: any) => r.sellerId))
     expect(carriersInWindow.size).toBe(9)
   })
@@ -422,7 +555,7 @@ describe('diverseFeedWindow — shared seats', () => {
     groupBy.mockResolvedValue([{ sellerId: 'a', _max: { rankScore: 0.5 } }, { sellerId: 'b', _max: { rankScore: 0.4 } }])
     aggregate.mockImplementation(seatBests(0.45))
     findMany.mockImplementation(async ({ where }: any) => (isCatalogueRead(where) ? carrierRows(10) : stock(where.AND[1].sellerId, 30)))
-    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT, { sharedSeats: true })
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, { sharedSeats: true })
     expect(win.slice(0, 3).map((r: any) => r.id)).toEqual(['a-0', 'fpt-0', 'b-0'])
   })
 
@@ -430,14 +563,14 @@ describe('diverseFeedWindow — shared seats', () => {
     groupBy.mockResolvedValue([{ sellerId: 'a', _max: { rankScore: 0.5 } }, { sellerId: 'b', _max: { rankScore: 0.4 } }])
     aggregate.mockRejectedValue(new Error('connection reset'))
     findMany.mockResolvedValue(stock('fallback', 60))
-    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT, { sharedSeats: true })
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, { sharedSeats: true })
     expect(win.every((r: any) => r.sellerId === 'fallback')).toBe(true)
   })
 
   it('WITHOUT the option nothing changes: no aggregate, and the fan-out reads `scoped` as before', async () => {
     groupBy.mockResolvedValue([{ sellerId: 'a' }, { sellerId: 'b' }])
     findMany.mockImplementation(async ({ where }: any) => stock(where?.AND?.[1]?.sellerId ?? 'x', 30))
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC)
     expect(aggregate).not.toHaveBeenCalled()
     const scoped = { AND: [{ status: 'active' }, { sellerId: { notIn: ['desk'] } }] }
     expect(groupBy.mock.calls[0][0].where).toEqual(scoped)
@@ -447,9 +580,9 @@ describe('diverseFeedWindow — shared seats', () => {
     groupBy.mockResolvedValue([{ sellerId: 'a', _max: { rankScore: 0.5 } }, { sellerId: 'b', _max: { rankScore: 0.4 } }])
     aggregate.mockImplementation(seatBests(null))
     findMany.mockImplementation(async ({ where }: any) => stock(where?.AND?.[1]?.sellerId ?? 'x', 30))
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT)
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC)
     const after = groupBy.mock.calls.length
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT, { sharedSeats: true })
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC, { sharedSeats: true })
     expect(groupBy.mock.calls.length).toBe(after + 1)
   })
 })
@@ -476,7 +609,7 @@ describe('diverseFeedWindow — the job boards share one seat', () => {
     groupBy.mockResolvedValue([{ sellerId: 'a', _max: { rankScore: 0.5 } }, { sellerId: 'b', _max: { rankScore: 0.4 } }])
     aggregate.mockResolvedValue({ _max: { rankScore: null } })
     findMany.mockImplementation(fanOut)
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT, { sharedSeats: true })
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC, { sharedSeats: true })
     const where = groupBy.mock.calls[0][0].where
     expect(where.AND[1]).toEqual({ OR: [{ subcategorySlug: null }, { subcategorySlug: { notIn: ['esim'] } }] })
     expect(where.AND[2]).toEqual({ sellerId: { notIn: [...JOB_SELLER_IDS, ...VEHICLE_SELLER_IDS, ...CAR_PARTNER_SELLER_IDS, ...MOTO_PARTNER_SELLER_IDS, ...HOUSING_PARTNER_SELLER_IDS] } })
@@ -492,7 +625,7 @@ describe('diverseFeedWindow — the job boards share one seat', () => {
     groupBy.mockResolvedValue([{ sellerId: 'a', _max: { rankScore: 0.5 } }, { sellerId: 'b', _max: { rankScore: 0.4 } }])
     aggregate.mockImplementation(async ({ where }: any) => ({ _max: { rankScore: isEsimRead(where) ? 0.6 : isVehicleRead(where) ? null : 0.55 } }))
     findMany.mockImplementation(fanOut)
-    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT, { sharedSeats: true })
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, { sharedSeats: true })
     // Round one: eSIM (0.6), boards (0.55), a (0.5), b (0.4); round two again one of each.
     expect(win.slice(0, 4).map((r: any) => r.id)).toEqual(['fpt-0', `${boards[0]}-0`, 'a-0', 'b-0'])
     expect(win.slice(4, 8).map((r: any) => r.id)).toEqual(['mobi-0', `${boards[1]}-0`, 'a-1', 'b-1'])
@@ -504,7 +637,7 @@ describe('diverseFeedWindow — the job boards share one seat', () => {
     groupBy.mockResolvedValue([{ sellerId: 'a', _max: { rankScore: 0.5 } }, { sellerId: 'b', _max: { rankScore: 0.4 } }])
     aggregate.mockImplementation(async ({ where }: any) => ({ _max: { rankScore: isEsimRead(where) || isVehicleRead(where) ? null : 0.5 } }))
     findMany.mockImplementation(fanOut)
-    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT, { sharedSeats: true })
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, { sharedSeats: true })
     expect(win.slice(0, 3).map((r: any) => r.id)).toEqual(['a-0', `${boards[0]}-0`, 'b-0'])
   })
 
@@ -513,7 +646,7 @@ describe('diverseFeedWindow — the job boards share one seat', () => {
     groupBy.mockResolvedValue([{ sellerId: 'a', _max: { rankScore: 0.5 } }])
     aggregate.mockImplementation(async ({ where }: any) => ({ _max: { rankScore: isEsimRead(where) || isVehicleRead(where) ? null : 0.6 } }))
     findMany.mockImplementation(async ({ where }: any) => (isBoardsRead(where) ? mixed : stock(where.AND[1].sellerId, 30)))
-    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT, { sharedSeats: true })
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, { sharedSeats: true })
     expect(win[0].id).toBe('paid')
   })
 })
@@ -532,7 +665,7 @@ describe('diverseFeedWindow — the vehicle storefronts share one seat', () => {
     groupBy.mockResolvedValue(['a', 'b', 'c', 'd', 'e', 'f'].map((s, i) => ({ sellerId: s, _max: { rankScore: 0.5 - i / 100 } })))
     aggregate.mockImplementation(async ({ where }: any) => ({ _max: { rankScore: isVehicleRead(where) ? 0.9 : null } }))
     findMany.mockImplementation(async ({ where }: any) => (isVehicleRead(where) ? vehicleRows : stock(where.AND[1].sellerId, 30)))
-    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT, { sharedSeats: true })
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, { sharedSeats: true })
     const isVehicle = (r: any) => VEHICLE_SELLER_IDS.includes(r.sellerId)
     // Round one: the vehicle seat (best 0.9) leads with ONE card, then the six sellers.
     expect(win.slice(0, 7).filter(isVehicle)).toHaveLength(1)
@@ -545,7 +678,7 @@ describe('diverseFeedWindow — the vehicle storefronts share one seat', () => {
     groupBy.mockResolvedValue([{ sellerId: 'a', _max: { rankScore: 0.5 } }, { sellerId: 'b', _max: { rankScore: 0.4 } }])
     aggregate.mockResolvedValue({ _max: { rankScore: null } })
     findMany.mockImplementation(async ({ where }: any) => stock(where.AND[1].sellerId, 30))
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT, { sharedSeats: true })
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC, { sharedSeats: true })
     const notIn = groupBy.mock.calls[0][0].where.AND[2].sellerId.notIn
     for (const id of VEHICLE_SELLER_IDS) expect(notIn).toContain(id)
   })
@@ -593,8 +726,6 @@ describe('seatOrder — the order inside the shared eSIM seat', () => {
  * of each best-ranked goods seller it lacks — and nothing at all when it already offers four goods shops.
  */
 describe('diverseFeedWindow — the goods seats’ candidates (home feed only)', () => {
-  /** A projection the seats can read — the type refuses `goodsSeats` on one that cannot (last case). */
-  const GOODS_SELECT = { id: true, sellerId: true, listingType: true, condition: true, category: { select: { slug: true } } } as const
   const HOME = { sharedSeats: true, goodsSeats: true } as const
   const GOODS_CLAUSE = { listingType: 'sell', condition: 'used', category: { slug: { in: [...GOODS_CATEGORY_SLUGS] } } }
   const isGoodsRead = (where: any) => JSON.stringify(where).includes('"listingType":"sell"')
@@ -614,14 +745,15 @@ describe('diverseFeedWindow — the goods seats’ candidates (home feed only)',
       if (isGoodsRead(where)) return goodsRows(where.AND[1].sellerId, 1)
       return rentals(where.AND[1].sellerId, 5)
     })
-    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, GOODS_SELECT, HOME)
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, HOME)
     // The sixty-row window keeps its order; the four candidates follow it.
     expect(win).toHaveLength(64)
     expect(win.slice(60).map((r: any) => r.id)).toEqual(['gA-g0', 'gB-g0', 'gC-g0', 'gD-g0'])
     const goodsGroupBy = groupBy.mock.calls.map((c) => c[0]).find((a) => isGoodsRead(a.where))
     // ⛔ The licensing scope, narrowed by the goods clause — never widened.
     expect(goodsGroupBy.where).toEqual({ AND: [{ AND: [{ status: 'active' }, { sellerId: { notIn: ['desk'] } }] }, GOODS_CLAUSE] })
-    expect(goodsGroupBy.take).toBe(4)
+    // Four seats, four shops: the four best of the five goods shops (the cut now follows the engine's own sort).
+    expect(findMany.mock.calls.filter(([a]) => isGoodsRead(a.where)).map(([a]) => a.where.AND[1].sellerId)).toEqual(['gA', 'gB', 'gC', 'gD'])
     // One row per shop, so the four seats are four shops — and never a row the window already holds (a listing
     // re-typed to goods between the two reads would otherwise come back as a second copy of itself).
     for (const [arg] of findMany.mock.calls.filter(([a]) => isGoodsRead(a.where))) {
@@ -630,7 +762,7 @@ describe('diverseFeedWindow — the goods seats’ candidates (home feed only)',
     }
 
     __resetFeedWindowCache()
-    const head = await diverseFeedHead({ status: 'active' }, RANK_DESC, GOODS_SELECT, HOME)
+    const head = await diverseFeedHead({ status: 'active' }, RANK_DESC, HOME)
     const goodsAt = head.flatMap((r: any, i: number) => (r.listingType === 'sell' ? [i] : []))
     expect(goodsAt).toEqual([2, 3, 10, 11])
     expect(head).toHaveLength(64)
@@ -645,7 +777,7 @@ describe('diverseFeedWindow — the goods seats’ candidates (home feed only)',
       const s = where.AND[1].sellerId
       return s.startsWith('g') ? goodsRows(s, 5) : rentals(s, 5)
     })
-    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, GOODS_SELECT, HOME)
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, HOME)
     expect(win).toHaveLength(60)
     expect(groupBy).toHaveBeenCalledTimes(1) // the seller fan-out only
     expect(findMany.mock.calls.some(([a]) => isGoodsRead(a.where))).toBe(false)
@@ -663,7 +795,7 @@ describe('diverseFeedWindow — the goods seats’ candidates (home feed only)',
       expect(clause.id.notIn).toHaveLength(61)
       return goodsRows('gA', 10).slice(1, 1 + take)
     })
-    const head = await diverseFeedHead({ status: 'active' }, RANK_DESC, GOODS_SELECT, HOME)
+    const head = await diverseFeedHead({ status: 'active' }, RANK_DESC, HOME)
     expect(head.slice(0, 12).filter((r: any) => r.listingType === 'sell').map((r: any) => r.id)).toEqual(['gA-g0', 'gA-g1', 'gA-g2', 'gA-g3'])
     expect(head.flatMap((r: any, i: number) => (r.listingType === 'sell' ? [i] : []))).toEqual([2, 3, 10, 11])
   })
@@ -672,7 +804,7 @@ describe('diverseFeedWindow — the goods seats’ candidates (home feed only)',
     groupBy.mockImplementation(async () => sellersGroup(['r00', 'r01']))
     aggregate.mockImplementation(seatsEmpty)
     findMany.mockImplementation(async ({ where }: any) => (where.AND[1]?.sellerId ? rentals(where.AND[1].sellerId, 3) : []))
-    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, GOODS_SELECT, HOME)
+    const win = await diverseFeedWindow({ status: 'active' }, RANK_DESC, HOME)
     expect(win).toHaveLength(6)
     expect(groupBy).toHaveBeenCalledTimes(1)
     expect(findMany.mock.calls.some(([a]) => isGoodsRead(a.where))).toBe(false)
@@ -685,10 +817,10 @@ describe('diverseFeedWindow — the goods seats’ candidates (home feed only)',
     })
     aggregate.mockImplementation(seatsEmpty)
     findMany.mockImplementation(async ({ where }: any) => rentals(where.AND[1].sellerId, 5))
-    const first = await diverseFeedWindow({ status: 'active' }, RANK_DESC, GOODS_SELECT, HOME)
+    const first = await diverseFeedWindow({ status: 'active' }, RANK_DESC, HOME)
     expect(first).toHaveLength(60)
     const before = groupBy.mock.calls.length
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, GOODS_SELECT, HOME)
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC, HOME)
     expect(groupBy.mock.calls.length).toBeGreaterThan(before)
   })
 
@@ -699,9 +831,9 @@ describe('diverseFeedWindow — the goods seats’ candidates (home feed only)',
       const s = where.AND[1].sellerId
       return s.startsWith('g') ? goodsRows(s, 12) : rentals(s, 12)
     })
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, GOODS_SELECT, { sharedSeats: true })
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC, { sharedSeats: true })
     const after = groupBy.mock.calls.length
-    await diverseFeedWindow({ status: 'active' }, RANK_DESC, GOODS_SELECT, HOME)
+    await diverseFeedWindow({ status: 'active' }, RANK_DESC, HOME)
     expect(groupBy.mock.calls.length).toBe(after + 1)
   })
 
@@ -709,18 +841,10 @@ describe('diverseFeedWindow — the goods seats’ candidates (home feed only)',
     groupBy.mockImplementation(async () => sellersGroup(RENTAL_SELLERS))
     aggregate.mockImplementation(seatsEmpty)
     findMany.mockImplementation(async ({ where }: any) => rentals(where.AND[1].sellerId, 5))
-    const head = await diverseFeedHead({ status: 'active' }, RANK_DESC, GOODS_SELECT, { sharedSeats: true })
+    const head = await diverseFeedHead({ status: 'active' }, RANK_DESC, { sharedSeats: true })
     expect(head).toHaveLength(60)
     expect(groupBy).toHaveBeenCalledTimes(1)
     expect(findMany.mock.calls.some(([a]) => isGoodsRead(a.where))).toBe(false)
-  })
-
-  it('⛔ the type refuses the goods seats on a projection that cannot say what is goods', () => {
-    // Never called: this case exists for `npx tsc`, which fails if the directive below stops being needed.
-    const narrow = () => diverseFeedWindow({ status: 'active' }, RANK_DESC, SELECT,
-      // @ts-expect-error — `{ id: true }` carries no listingType / category, so every row would read "not goods"
-      { goodsSeats: true })
-    expect(typeof narrow).toBe('function')
   })
 })
 
@@ -735,7 +859,7 @@ describe('a window full of one cover photo', () => {
     const win = [other(1), unit(1), unit(2), unit(3), unit(4), unit(5), unit(6), unit(7), unit(8), other(2)]
     findMany.mockImplementation(async (a: { where: { AND?: unknown[] }; take: number }) =>
       JSON.stringify(a.where).includes('"notIn":["Duplex 20 m²"]') ? [other(3), other(4)].slice(0, a.take) : win)
-    const rows = await diverseFeedWindow({}, RANK_DESC, SELECT)
+    const rows = await diverseFeedWindow({}, RANK_DESC)
     const ids = rows.map((r) => (r as { id: string }).id)
     expect(ids.slice(0, 5)).toEqual(['other-1', 'unit-1', 'other-2', 'other-3', 'other-4'])
     expect(ids).toHaveLength(win.length)
@@ -748,7 +872,7 @@ describe('a window full of one cover photo', () => {
     const win = [unit(1), unit(2), unit(3), unit(4), unit(5), unit(6), unit(7), other(1)]
     findMany.mockImplementation(async (a: { where: unknown }) =>
       JSON.stringify(a.where).includes('"notIn":["Duplex 20 m²"]') ? [sameCover, other(2)] : win)
-    const ids = (await diverseFeedWindow({}, RANK_DESC, SELECT)).map((r) => (r as { id: string }).id)
+    const ids = (await diverseFeedWindow({}, RANK_DESC)).map((r) => (r as { id: string }).id)
     expect(ids.indexOf('other-2')).toBeLessThan(ids.indexOf('shop-1'))
     expect(new Set(ids).size).toBe(ids.length)
   })
@@ -761,7 +885,7 @@ describe('a window full of one cover photo', () => {
       asked.push(JSON.stringify(a.where))
       return JSON.stringify(a.where).includes('Duplex') ? [] : win
     })
-    await diverseFeedWindow({}, RANK_DESC, SELECT)
+    await diverseFeedWindow({}, RANK_DESC)
     const topUp = asked.find((q) => q.includes('Duplex'))!
     expect(topUp).toContain('{"sellerId":"gp"}')
     expect(topUp).toContain('{"title":{"notIn":["Duplex 20 m²"]}}')
@@ -779,7 +903,7 @@ describe('a window full of one cover photo', () => {
       if (q.includes('"sellerId":"gp"')) return big
       return []
     })
-    const ids = (await diverseFeedWindow({}, RANK_DESC, SELECT)).map((r) => (r as { id: string }).id)
+    const ids = (await diverseFeedWindow({}, RANK_DESC)).map((r) => (r as { id: string }).id)
     expect(ids).toContain('s-1')
     expect(ids).toContain('s-2')
     expect(ids).toHaveLength(big.length + small.length)
@@ -801,7 +925,7 @@ describe('a window full of one cover photo', () => {
       if (w.includes('"sellerId":"b"')) return wall('b')
       return []
     })
-    const ids = (await diverseFeedWindow({}, RANK_DESC, SELECT)).map((r) => (r as { id: string }).id)
+    const ids = (await diverseFeedWindow({}, RANK_DESC)).map((r) => (r as { id: string }).id)
     expect(ids).toContain('a-new-1')
     expect(ids).toContain('b-new-1')
     expect(new Set(ids).size).toBe(ids.length)
@@ -810,9 +934,21 @@ describe('a window full of one cover photo', () => {
   it('a few repeats cost no query: they only move behind the distinct covers', async () => {
     groupBy.mockResolvedValue([{ sellerId: 'gp', _max: { rankScore: 1 } }])
     findMany.mockResolvedValue([unit(1), unit(2), other(1)])
-    const rows = await diverseFeedWindow({}, RANK_DESC, SELECT)
+    const rows = await diverseFeedWindow({}, RANK_DESC)
     expect(rows.map((r) => (r as { id: string }).id)).toEqual(['unit-1', 'other-1', 'unit-2'])
     expect(findMany).toHaveBeenCalledTimes(1)
+  })
+
+  it('⛔ a top-up filter the compiler refuses costs the variety, not the feed (gate 2026-12-21)', async () => {
+    groupBy.mockResolvedValue([{ sellerId: 'gp', _max: { rankScore: 1 } }])
+    const win = [unit(1), unit(2), unit(3), unit(4), unit(5), unit(6), unit(7), other(1)]
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {})
+    findMany.mockResolvedValue(win)
+    fault.refuse = (w) => w.includes('Duplex')
+    const rows = await diverseFeedWindow({}, RANK_DESC)
+    expect(rows.map((r) => (r as { id: string }).id).slice(0, 2)).toEqual(['unit-1', 'other-1'])
+    expect(rows).toHaveLength(win.length)
+    err.mockRestore()
   })
 
   it('a failed top-up still serves the reordered window', async () => {
@@ -823,7 +959,7 @@ describe('a window full of one cover photo', () => {
       if (JSON.stringify(a.where).includes('Duplex')) throw new Error('down')
       return win
     })
-    const rows = await diverseFeedWindow({}, RANK_DESC, SELECT)
+    const rows = await diverseFeedWindow({}, RANK_DESC)
     expect(rows.map((r) => (r as { id: string }).id).slice(0, 2)).toEqual(['unit-1', 'other-1'])
     expect(rows).toHaveLength(win.length)
     err.mockRestore()
@@ -838,7 +974,7 @@ describe('a window full of one cover photo', () => {
 describe('feedPageAfterHead — page N of the dealt head, as /api/listings cuts it', () => {
   const head = [...stock('a', 30), ...stock('b', 30)]
   const tail = stock('c', 100)
-  const page = (n: number) => feedPageAfterHead(head, { categoryId: 'jobs' }, RANK_DESC, SELECT, { offset: (n - 1) * 24, limit: 24 }, { teachers: true })
+  const page = (n: number) => feedPageAfterHead(head as never, { categoryId: 'jobs' }, RANK_DESC, { offset: (n - 1) * 24, limit: 24 }, { teachers: true })
 
   beforeEach(() => {
     findMany.mockImplementation(async (a: { skip: number; take: number }) => tail.slice(a.skip, a.skip + a.take))
@@ -864,6 +1000,27 @@ describe('feedPageAfterHead — page N of the dealt head, as /api/listings cuts 
     expect(args.where.AND[0]).toEqual({ AND: [{ categoryId: 'jobs' }, { sellerId: { notIn: ['desk'] } }] })
     expect(args.where.AND[1]).toEqual({ id: { notIn: head.map((r) => r.id) } })
     expect(scopeOpts).toEqual([{ teachers: true }])
-    expect(args).toMatchObject({ orderBy: RANK_DESC, skip: 12, take: 24, select: SELECT })
+    // The page is decided on ids (scoped, ordered, cut); its cards are then read by those ids, in that order.
+    expect(args).toMatchObject({ orderBy: RANK_DESC, skip: 12, take: 24, select: { id: true } })
+    // …through windowCards: the scope re-checked beside the cards (the same scoped filter), the cards by id.
+    const picked = tail.slice(12, 36).map((r) => r.id)
+    expect(cardReads).toContainEqual({ kind: 'cards', where: { id: { in: picked } } })
+    expect(cardReads).toContainEqual({ kind: 'scope', where: { AND: [args.where.AND[0], { id: { in: picked } }] } })
+    expect(cardReads).toHaveLength(2)
+  })
+
+  it('a tail row taken down between the reads is dropped, not shown', async () => {
+    const picked = tail.slice(12, 36).map((r) => r.id)
+    await page(4) // remembers the rows
+    unpublished.add(picked[3]!)
+    expect((await page(4)).map((r) => r.id)).toEqual(picked.filter((id) => id !== picked[3]))
+  })
+
+  it('the tail\'s cards come back in the order its ids were picked; an empty tail reads no cards', async () => {
+    expect((await page(4)).map((r) => r.id)).toEqual(tail.slice(12, 36).map((r) => r.id))
+    cardReads.length = 0
+    findMany.mockImplementation(async () => [])
+    expect(await page(4)).toEqual([])
+    expect(cardReads).toEqual([])
   })
 })

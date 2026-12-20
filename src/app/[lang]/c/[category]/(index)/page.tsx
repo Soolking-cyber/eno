@@ -37,7 +37,7 @@ import { diverseFeedWindow, feedPageAfterHead } from '@/lib/feed-window'
 import { CATEGORY_PAGE_SIZE, categoryPageHref, categoryPageNumber, lastCategoryPage, pagedCategoryHead } from '@/lib/category-pages'
 import { pastLastPage, tagPagedRender } from '@/lib/category-pages-server'
 import { diversifyBySeller, sharedSeatsFor } from '@/lib/feed-diversity'
-import { serializeListingCard, LISTING_CARD_SELECT } from '@/lib/serialize'
+import { serializeListingCard } from '@/lib/serialize'
 import { localizeListingTitles } from '@/lib/translate'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -313,7 +313,7 @@ export default async function CategoryPage({ params }: Props) {
     // ⛔ `fresh` on /c/teachers (2026-10-15, feed-window.ts WindowOptions.fresh): the window memo is process-local and
     // no purge clears it, so a regeneration right after a teacher purge (an identity decision, a hide) re-baked the old
     // rows into this page's 6h ISR HTML. Every other category keeps the memo.
-    diverseFeedWindow(scopedWhere, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { sharedSeats, teachers: true, fresh: cat.slug === TEACHERS_CATEGORY_SLUG }),
+    diverseFeedWindow(scopedWhere, [{ rankScore: 'desc' }, { id: 'desc' }], { sharedSeats, teachers: true, fresh: cat.slug === TEACHERS_CATEGORY_SLUG }),
     // ⛔ Not the shelves no browse surface links (src/lib/retired-categories.ts — the footer reads the same
     // set): the retired and the empty ones are noindex dead ends.
     db.category.findMany({ where: { NOT: { id: cat.id }, slug: { notIn: [...UNLINKED_CATEGORIES] } }, orderBy: { name: 'asc' } }),
@@ -359,7 +359,7 @@ export default async function CategoryPage({ params }: Props) {
   const head = diversifyBySeller(raw, { sharedSeats })
   const pageRows = page === 1
     ? head.slice(0, PAGE_SIZE)
-    : await feedPageAfterHead(head, scopedWhere, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { offset: (page - 1) * PAGE_SIZE, limit: PAGE_SIZE }, { teachers: true })
+    : await feedPageAfterHead(head, scopedWhere, [{ rankScore: 'desc' }, { id: 'desc' }], { offset: (page - 1) * PAGE_SIZE, limit: PAGE_SIZE }, { teachers: true })
   const listings = await localizeListingTitles(pageRows.map(serializeListingCard), pageTitleLang(lang))
   /**
    * ⛔ /c/teachers: EVERY LIVE PROFILE THE GRID DOES NOT SHOW, AS A PLAIN LINK UNDER IT (SEO plan §3(a) item 12;

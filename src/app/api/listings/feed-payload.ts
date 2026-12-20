@@ -276,7 +276,7 @@ export async function buildFeedPayload(searchParams: URLSearchParams, opts: { no
         // `teachers: true`: `where` already carries buildFeedFilters' teacher decision (as the tail below).
         // The head is the window dealt by the seat rules — the same function the home render slices its
         // twelve from (feed-window.ts diverseFeedHead), so page 2 continues exactly where they stop.
-        ? diverseFeedHead(feedWhere, orderBy, LISTING_CARD_SELECT, { sharedSeats, goodsSeats, teachers: true })
+        ? diverseFeedHead(feedWhere, orderBy, { sharedSeats, goodsSeats, teachers: true })
             /**
              * ⛔ ROWS PAST THE WINDOW MUST EXCLUDE WHAT THE WINDOW ALREADY SERVED. The window no
              * longer contains the natural top 60 — it contains each seller's best — so continuing
@@ -302,7 +302,7 @@ export async function buildFeedPayload(searchParams: URLSearchParams, opts: { no
              * `teachersIn`: the decision `where` carries (buildFeedFilters) — the default exclusion in the tail
              * would drop every /c/teachers row past the head window.
              */
-            .then((head) => feedPageAfterHead(head, feedWhere, orderBy, LISTING_CARD_SELECT, { offset, limit }, { teachers: teachersIn }))
+            .then((head) => feedPageAfterHead(head, feedWhere, orderBy, { offset, limit }, { teachers: teachersIn }))
         // edition-lint-allow: the same `where`, edition scope included (resolveFeedFilters → marketplaceListingScope).
         : db.listing.findMany({
             where: feedWhere,

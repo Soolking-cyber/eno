@@ -204,7 +204,7 @@ async function getData(sellerId: string): Promise<{
     diverseFeedWindow(
       await scopedListingWhere({ verified: true, status: 'active', sellerId: { not: sellerId } }),
       [{ rankScore: 'desc' }, { id: 'desc' }],
-      { ...LISTING_CARD_SELECT, listingType: true },
+      // The card (LISTING_CARD_SELECT, `listingType` included) — the engine's one projection since the Prisma 8 move.
       // Same seat rule as /api/listings for an unfiltered feed (sharedSeatsFor(null)).
       { sharedSeats: true },
     ),
@@ -218,7 +218,7 @@ async function getData(sellerId: string): Promise<{
      * published by this shop between the two reads makes the remainder one too high. It cannot
      * mislead for long: `loadMore` overwrites the seeded total with the API's own `d.total`, which
      * is computed from the same `excludeSeller` predicate, so the first Show-more corrects it and
-     * the button then disappears on schedule. A `$transaction` would buy exactness that nothing
+     * the button then disappears on schedule. A Prisma transaction would buy exactness that nothing
      * downstream can observe.
      * ⚠️ EXACT, NOT APPROXIMATE, AND IT HAS TO BE: this total terminates the grid's Show-more
      * (`rows.length < total`). Both counts carry the SAME edition-scoped predicate and the shop is
