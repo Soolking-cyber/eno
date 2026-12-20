@@ -80,7 +80,22 @@ for (const f of src.keys()) {
 // reference to a server action, not its code) and ignores type-only imports (gate 2026-12-20).
 const P8_SERVER = (f) => P8_TARGETS.has(f) || f.startsWith('src/lib/where8/') || f === 'src/prisma/contract.json' ||
   [...(bare.get(f) ?? [])].some((p) => p.startsWith('@prisma/orm-')) || [...(imports.get(f) ?? [])].some((i) => i === 'src/prisma/contract.json')
-const USE = (f, what) => new RegExp(`^\\s*['"]use ${what}['"]`, 'm').test(src.get(f) ?? '')
+// The file's LEADING directive only (after comments and blank lines) — a 'use server' inside a function body or a
+// comment does not make a module a server-action module (gate 2026-12-20).
+// A block comment cannot run past its own `*/` (no backtracking over code), and other directives may come first
+// ('use strict'). Self-test below.
+const LEADING = `^(?:\\s|//[^\\n]*\\n|/\\*(?:[^*]|\\*(?!/))*\\*/|['"]use [a-z]+['"];?)*`
+const USE = (f, what) => new RegExp(`${LEADING}['"]use ${what}['"]`).test(src.get(f) ?? '')
+{
+  const t = (code, what) => new RegExp(`${LEADING}['"]use ${what}['"]`).test(code)
+  const cases = [
+    [`/* header */\nimport { db8 } from 'x'\nasync function save() {\n  /* note */\n  'use server'\n}\n`, 'server', false],
+    [`// a\n/* b */\n'use server'\nexport async function f() {}\n`, 'server', true],
+    [`'use strict'\n'use client'\n`, 'client', true],
+    [`${'/* c */'.repeat(40)}\nexport const x = 1\n`, 'client', false],
+  ]
+  for (const [code, what, want] of cases) if (t(code, what) !== want) { console.error(`prisma8-lint: directive self-test failed: ${JSON.stringify(code.slice(0, 60))}`); process.exit(2) }
+}
 const prev = new Map()
 const queue = [...src.keys()].filter((f) => USE(f, 'client'))
 const seen = new Set(queue)

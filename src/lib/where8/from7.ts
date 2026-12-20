@@ -64,13 +64,14 @@ type Cond = Expr | typeof NOTHING
 
 /**
  * A Prisma 8 predicate for `.where(...)` with the meaning of Prisma 7's `where` object `w` on model `model`. Typed by the
- * model: `db8.orm.public.Seller.where(where8From7('Listing', w))` does not compile (gate 2026-12-20).
+ * model: `db8.orm.public.Seller.where(where8From7('Listing', w))` does not compile (gate 2026-12-20). Relations are
+ * 1:1, 1:N or N:1 in eno.vn's schema (there is no many-to-many); anything not ending in ':1' is read as to-many.
  */
 export function where8From7<M extends ModelName>(model: M, w: Json | undefined): Where8<M> {
   if (!MODELS[model]) throw new Error(`where8From7: no model ${model} in the contract`)
   return ((m: unknown) => {
     const acc = m as Acc
-    const c = compile(model, acc, w ?? {}, true, true)
+    const c = compile(model, acc, w === undefined ? {} : w, true, true) // null is not a filter: compile refuses it
     return c === NOTHING ? truth(model, acc, true) : c
   }) as unknown as Where8<M>
 }
@@ -186,8 +187,10 @@ function scalar(model: string, name: string, def: FieldDef, f: Acc, raw: unknown
     else if (isPlain(n)) {
       // ⛔ EACH OPERATOR NEGATED ON ITS OWN, THEN AND-ed — Prisma 7's reading, measured: `not: { gte: 100, lte: 300 }` is
       // `price < 100 AND price > 300` (nothing), NOT `NOT (100 <= price <= 300)` (gate 2026-12-20).
-      for (const [op, operand] of Object.entries(defined(n))) {
-        if (op === 'mode') continue
+      const ops = defined(n)
+      // Prisma 7's nested filter has no `mode` (it refuses one): only the outer mode applies — never ignore one silently.
+      if ('mode' in ops) throw new Error(`where8From7: ${model}.${name}: a mode inside "not" is not covered — put it beside "not"`)
+      for (const [op, operand] of Object.entries(ops)) {
         const inner = scalar(model, name, def, f, { [op]: operand }, mode)
         if (inner !== NOTHING) parts.push(not(inner))
       }

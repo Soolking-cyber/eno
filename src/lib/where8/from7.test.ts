@@ -204,12 +204,18 @@ describe('where8From7 — same rows as Prisma 7', () => {
     // A nested `not` holding SEVERAL operators (gate 2026-12-20): one NOT around all, or each negated and AND-ed?
     { price: { not: { gte: 100, lte: 300 } } }, { title: { not: { contains: 'a', startsWith: 'H' } } }, { district: { not: { in: ['Q1', 'ab'], contains: 'Q' } } },
     { price: { not: { gt: 100, lt: 300 } }, city: { not: { startsWith: 'H', endsWith: 'i' } } }, { NOT: { price: { not: { gte: 100, lte: 300 } } } },
+    // An empty nested `not`, and one whose operators are all undefined; ISO strings with a +07:00 offset (gate 2026-12-20).
+    { district: { not: {} } }, { OR: [{ district: { not: {} } }] }, { district: { not: { contains: undefined } } }, { NOT: { city: { not: {} } } },
+    { createdAt: { gte: '2026-12-10T00:00:00+07:00' } }, { createdAt: { lt: '2026-12-10T06:59:59+07:00' } },
+    { dailyStats: { some: { day: '2026-12-10T00:00:00+07:00' } } }, { dailyStats: { some: { day: { gt: '2026-12-10T05:00:00+07:00' } } } },
   ]
 
   it('600 random filter trees (and every measured edge shape) return the same ids on Prisma 7 and through where8From7 on Prisma 8', async () => {
     const { db7, db8 } = await pg8()
     let nonEmpty = 0
     seed = rng(BASE + 1)
+    // The +07:00 day cases discriminate only if a stat sits on 10 December (+07 midnight is 9 December in UTC).
+    expect(await db7.listingDailyStat.count({ where: { day: new Date('2026-12-10T00:00:00Z') } })).toBeGreaterThan(0)
     const trees = [...fixed(sellers[0]!), ...Array.from({ length: 600 }, () => tree(3))]
     for (let i = 0; i < trees.length; i++) {
       const w = trees[i]!
@@ -267,6 +273,8 @@ describe('where8From7 — same rows as Prisma 7', () => {
       expect(() => where8From7('Listing', w as never)(m as never, {} as never), JSON.stringify(w)).toThrow(/is not a filter/)
     }
     expect(() => where8From7('Listing', { title: { contains: 'a', mode: 'INSENSITIVE' } })(m as never, {} as never)).toThrow(/is not a mode/)
+    expect(() => where8From7('Listing', { title: { not: { contains: 'visa', mode: 'insensitive' } } })(m as never, {} as never)).toThrow(/mode inside "not"/)
+    expect(() => where8From7('Listing', null as never)(m as never, {} as never)).toThrow(/null is not a filter/)
     // Operands that do not fit the column, and date strings without an offset (local-time ambiguity) — Prisma 7 refuses them.
     for (const w of [{ verified: 'true' }, { price: '100' }, { price: { gt: '1' } }, { title: 1 }, { createdAt: '2026-12-01' },
       { createdAt: { gte: '2026-12-01T00:00:00' } }, { createdAt: { lt: '12/1/2026' } }, { createdAt: { gt: new Date('nope') } }, { status: { in: ['a', 2] } }]) {

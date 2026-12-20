@@ -37,7 +37,7 @@ Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/ad
    runs 60 measured edge shapes, 600 random Listing trees (optional relations with the foreign key on either side,
    `undefined` values, inherited `mode`, ISO date strings) and 300 Seller trees (`every`/`none` over NULL columns)
    through BOTH clients on the same rows and demands the same ids — with NULL columns behind to-one relations under
-   `isNot`/`NOT`, multi-hop and self-referencing relation trees, and every operand checked; twelve seeds agreed when it
+   `isNot`/`NOT`, multi-hop relation trees (and back to the same table through another model: Listing → seller → listings), and every operand checked; twelve seeds agreed when it
    was written. It THROWS on
    anything it does not cover (list and JSON fields, class-instance values such as `Prisma.DbNull`, `search`, `mode`
    beside anything but `contains`/`startsWith`/`endsWith`) — those are written by hand. When Prisma 7 is removed, the builders keep
