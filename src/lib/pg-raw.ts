@@ -15,6 +15,7 @@
  * ⛔ A TRANSACTION OPENED HERE (`pgTransaction`) IS ITS OWN CONNECTION: never call `db8` inside it — a Prisma 8 write
  * sends its own BEGIN/COMMIT and would commit this transaction early (measured). Inside a db8 transaction use `tx.raw`.
  */
+import 'server-only'
 import { Pool, type PoolClient, type QueryResultRow } from 'pg'
 import { types as pgTypes } from 'pg'
 import { db as db7 } from '@/lib/db'

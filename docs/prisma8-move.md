@@ -27,11 +27,28 @@ Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/ad
 ## Order
 
 0. Foundation (this commit): Prisma 8 beside Prisma 7, `db8`, `db-errors`, harness, this guide.
-1. Filter builders: each exported `*Where` gets a Prisma 8 twin (`(model) => expression`), proven equal to the Prisma 7
-   form on seeded rows (both clients run in the harness). The Prisma 7 form is deleted when its last caller moves.
+1. Filter builders: COMPILED, not twinned (changed 2026-12-20, measured). The 49 exported builders return plain Prisma 7
+   filter objects, most of them built from data (ward spellings, province aliases, the licence whitelist); a hand-written
+   twin would duplicate that logic for as long as both clients run. `where8From7(model, builder(...))`
+   (`src/lib/where8/from7.ts`) compiles the one object to a Prisma 8 predicate with Prisma 7's meaning, including Prisma
+   7's position-dependent rules for empty filters and its THREE-VALUED to-one relation filters (Prisma 7 joins, so a NULL
+   on the related row stays NULL under NOT; Prisma 8's EXISTS is two-valued — the compiler builds a TRUE and a FALSE form
+   per node). Both measured from the SQL Prisma 7 sends; the file's header has the rules. Proof: `from7.test.ts`
+   runs 60 measured edge shapes, 600 random Listing trees (optional relations with the foreign key on either side,
+   `undefined` values, inherited `mode`, ISO date strings) and 300 Seller trees (`every`/`none` over NULL columns)
+   through BOTH clients on the same rows and demands the same ids — with NULL columns behind to-one relations under
+   `isNot`/`NOT`, multi-hop and self-referencing relation trees, and every operand checked; twelve seeds agreed when it
+   was written. It THROWS on
+   anything it does not cover (list and JSON fields, class-instance values such as `Prisma.DbNull`, `search`, `mode`
+   beside anything but `contains`/`startsWith`/`endsWith`) — those are written by hand. When Prisma 7 is removed, the builders keep
+   their plain objects under eno's own filter type.
 2. Leaf libraries (`src/lib/**`), smallest first, with their tests rewritten onto the harness.
 3. API routes (`src/app/api/**`, 222 files), then pages (`src/app/[lang]/**`), components, sitemaps.
-4. Scripts (`scripts/**`) and box jobs.
+4. Scripts (`scripts/**`) and box jobs. ⚠️ `@/lib/db8` and `@/lib/pg-raw` are `server-only` (they throw outside Next's
+   server and vitest), and no script imports `@/lib/db` today: a script builds its own client with
+   `createDb8(pool)` from `src/lib/db8-client.ts` (no side effects, no server-only), and may use `where8From7` (not
+   server-only either: `prisma8-lint` instead refuses any Prisma 8 module reachable from a 'use client' module). Dynamic SQL in a script needs a
+   script-safe split of pg-raw (the `Sql` builder and value types without the shared pool) — made when step 4 starts.
 5. Removal: `@prisma/client`, `@prisma/adapter-pg`, `prisma7`, `src/generated/prisma`, `src/lib/db.ts` (pool moves into
    `db8.ts`), CI's `migrate diff` → Prisma 8's own DDL; rename `db8` → `db`.
 
@@ -71,7 +88,7 @@ Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/ad
 | `` $executeRaw`…` `` | `` db8.execute(db8.raw.sql`…`.affectedCount().build()) `` → `{ affectedRows }` |
 | `$queryRawUnsafe`, `Prisma.sql/join/raw/empty` | no Prisma 8 form: `src/lib/pg-raw.ts` — `sql`/`join`/`raw`/`empty`, `pgQuery`/`pgExecute` on the shared pool with Prisma 7's raw values (timestamp/date as UTC, int8 bigint, Date params UTC — ✅ at +07); `numeric` reads as text. Inside a transaction: `pgTransaction(client => …)`, ⛔ never `db8` on that client (its writes send their own BEGIN/COMMIT) |
 | P2002 / P2003 / P2021 / P2022 / P2034 / P2010 | `src/lib/db-errors.ts`: `isUniqueViolation`, `isForeignKeyViolation`, `isMissingTable`, `isMissingColumn`, `isSerializationFailure`, `sqlState(e)` — Prisma 7, Prisma 8 and pg errors alike ✅ |
-| `Prisma.ListingWhereInput` etc. | a predicate `(l) => expr`; result types `ResultType<typeof q>` / `Shape<Models.public_M, …>` |
+| `Prisma.ListingWhereInput` etc. | a shared builder's object or a data-built tree: `.where(where8From7('Listing', w))` ✅ (differential test); a simple inline filter: a native predicate `(l) => expr` (types `Where8<'Listing'>`, `src/lib/db8-where.ts`). Result types `ResultType<typeof q>` / `Shape<Models.public_M, …>` |
 | `@db.Date` (4 fields: `ListingDailyStat.day`, `postedOn`, `lastPostedOn`, `applyBy`) | read as a `"YYYY-MM-DD"` **string**, not `Date` |
 | codecs | text `pg/text@1`, DateTime `pg/timestamp-date@1`, int `pg/int4@1`, uuid `pg/uuid@1`, bool `pg/bool@1`, Json `pg/jsonb@1`, Float `pg/float8@1`, BigInt `pg/int8@1` (bigint), Bytes `pg/bytea@1`, `@db.Date` `pg/date-string@1` |
 

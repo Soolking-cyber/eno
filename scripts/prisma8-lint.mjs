@@ -40,11 +40,27 @@ function resolve(from, spec) {
   return null
 }
 
+// Value imports only: `import type … from` / `export type … from` bundle nothing and call nothing.
+// ⛔ Only a real import/export CLAUSE (`{ … }`, `* as X`, `X`) before `from` — never "any text up to the next from", which
+// swallowed a following value import in semicolon-free code (gate 2026-12-20; self-test below).
+const TYPE_ONLY = /\b(?:import|export)\s+type(?:\s*\{[^}]*\}|\s*\*(?:\s+as\s+\w+)?|\s+\w+)\s*from\s*['"][^'"]+['"]/g
+{
+  const sample = "export type Row = { id: string }\nexport { loadRows } from '@/lib/rows8'\nimport type { A } from './a'\nimport type * as B from './b'\nimport type C from './c'\nimport types from './types'\nimport typography from './typo'\n"
+  const kept = [...sample.replace(TYPE_ONLY, '').matchAll(SPEC)].map((m) => m[1])
+  if (kept.join() !== '@/lib/rows8,./types,./typo') { console.error(`prisma8-lint: TYPE_ONLY self-test failed: kept ${JSON.stringify(kept)}`); process.exit(2) }
+}
 const imports = new Map()
+const bare = new Map() // package imports (not resolved to a file), for the client-bundle check
 for (const [f, s] of src) {
   const out = new Set()
-  for (const m of s.matchAll(SPEC)) { const r = resolve(f, m[1]); if (r) out.add(r) }
+  const pkgs = new Set()
+  for (const m of s.replace(TYPE_ONLY, '').matchAll(SPEC)) {
+    const r = resolve(f, m[1])
+    if (r) out.add(r)
+    else pkgs.add(m[1])
+  }
   imports.set(f, out)
+  bare.set(f, pkgs)
 }
 
 const isP8 = (f) => !P8_TARGETS.has(f) && [...(imports.get(f) ?? [])].some((i) => P8_TARGETS.has(i))
@@ -58,8 +74,31 @@ for (const f of src.keys()) {
   if (isP8(f)) bad.push(`${f}: uses Prisma 8 and a Prisma 7 transaction in one file`)
   for (const i of imports.get(f) ?? []) if (isP8(i)) bad.push(`${f}: has a Prisma 7 transaction and imports ${i}, which uses Prisma 8 — move them in one batch`)
 }
+// ── Nothing of Prisma 8 in the BROWSER bundle ─────────────────────────────────────────────────────────────────────────
+// The ORM runtime, the 1 MB contract, the clients and the filter compiler are server code. A module that imports any of
+// them must not be reachable from a 'use client' module. Reachability stops at a 'use server' module (a client gets a
+// reference to a server action, not its code) and ignores type-only imports (gate 2026-12-20).
+const P8_SERVER = (f) => P8_TARGETS.has(f) || f.startsWith('src/lib/where8/') || f === 'src/prisma/contract.json' ||
+  [...(bare.get(f) ?? [])].some((p) => p.startsWith('@prisma/orm-')) || [...(imports.get(f) ?? [])].some((i) => i === 'src/prisma/contract.json')
+const USE = (f, what) => new RegExp(`^\\s*['"]use ${what}['"]`, 'm').test(src.get(f) ?? '')
+const prev = new Map()
+const queue = [...src.keys()].filter((f) => USE(f, 'client'))
+const seen = new Set(queue)
+while (queue.length) {
+  const f = queue.shift()
+  // A 'use server' module reached from the client is a server action: the client holds a reference, not its code.
+  if (!USE(f, 'client') && USE(f, 'server')) continue
+  if (P8_SERVER(f)) {
+    const path = []
+    for (let c = f; c; c = prev.get(c)) path.unshift(c)
+    bad.push(`${f}: Prisma 8 server code reached from a 'use client' module: ${path.join(' → ')}`)
+    continue
+  }
+  for (const i of imports.get(f) ?? []) if (!seen.has(i)) { seen.add(i); prev.set(i, f); queue.push(i) }
+}
+
 if (bad.length) {
-  console.error(`prisma8-lint: ${bad.length} problem(s) — Prisma 8 code must not run inside a Prisma 7 transaction (docs/prisma8-move.md):\n  ${bad.join('\n  ')}`)
+  console.error(`prisma8-lint: ${bad.length} problem(s) (docs/prisma8-move.md):\n  ${bad.join('\n  ')}`)
   process.exit(1)
 }
 console.log(`prisma8-lint: ok (${[...src.keys()].filter(isP8).length} module(s) on Prisma 8)`)

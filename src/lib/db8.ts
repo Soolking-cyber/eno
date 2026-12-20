@@ -14,6 +14,7 @@
  * Contract: src/prisma/contract.json + contract.d.ts, emitted by `bun run db:contract` from prisma/schema.prisma (CI
  * checks they match). Models: `db8.orm.public.<Model>`; tables `db8.sql.public.<table>`; raw `db8.raw.sql`.
  */
+import 'server-only'
 import { Pool } from 'pg'
 import { db as db7 } from '@/lib/db'
 import { poolConfig } from '@/lib/db-pool-config'
