@@ -150,3 +150,65 @@ Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/ad
 - ⛔ Prisma 8's CLI points at `DATABASE_URL`, which in the main checkout is the production tunnel. `prisma.config.ts` is an
   ALLOWLIST: `contract emit|format|print`, `lsp`, help. Anything else (`db …`, `migration …`, `studio`, the cloud
   commands) runs only with `ENO_PRISMA8_DB_WRITE='<the whole command line after prisma>'` — the owner's call.
+
+## The feed engine — PLAN (2026-12-21, not started; plan review before code)
+
+`src/lib/feed-window.ts` (`diverseFeedHead`, `diverseFeedWindow`, `feedPageAfterHead`) serves the home page, the category
+and category×district pages, storefronts, the feed API (`feed-payload.ts`, `ranked-page.ts`) and the listing-photos cron.
+It takes a Prisma 7 `where`, an order ARRAY and a `select` (`LISTING_CARD_SELECT`, or it plus `listingType` / `status`),
+and fans out: a seller `groupBy` (`_max rankScore`, ordered by it, `take: MAX_SELLER_FANOUT`), per-seat `aggregate`s,
+one `findMany` per seller (`take: perSeller`) and top-up `findMany`s with `id notIn`.
+
+**Measured on a real Postgres 14** (10,000 listings, 12 sellers × 2 cards + a 24-card top-up, identical filters, two
+rounds, medians): Prisma 7 today 42–49 ms; Prisma 8 the same way (card includes in every fan-out query) 48–51 ms;
+**Prisma 8 in two phases 33–41 ms — faster than today.**
+
+**Design — two phases.**
+1. The engine's reads ask only for what the engine decides with: `id`, `sellerId` and the order columns (narrow rows are
+   cheap in Prisma 8: its cost is per row × column). `where` through `where8From7`, the order through `orderBy8From7`.
+2. One card read for the window's final ids: `listingCards8(ids, where, extra)` — `where` AND-ed with `id in ids` (the
+   same predicate as phase 1, so a row that stopped matching in between is dropped, never shown), the card columns plus
+   `extra` (`listingType` / `status`), category and seller→owner as to-one includes, returned in the engine's id order.
+   Rows are typed by `ListingCardRow` (serialize.ts), not by Prisma 7's `GetPayload`.
+3. The seller `groupBy`: Prisma 8 cannot order groups by an aggregate, so it reads every seller's `max(rankScore)` in
+   scope (one row per seller — hundreds) and sorts in JS by `max desc, sellerId desc`, keeping `MAX_SELLER_FANOUT`.
+   The `catch` → `single()` fallbacks stay, loud as now.
+4. Callers pass the card's extra columns instead of a Prisma 7 `select`; they keep their `where` and order values.
+
+**Behaviour that must not change (tests on the harness, Prisma 7 engine vs Prisma 8 engine on the same rows):** the
+window's ids and their order for every caller shape (shared seats on/off, goods seats, teachers, offsets across pages,
+the `notIn` top-ups), the fallback paths, and each card's serialized form (`serializeListingCard` output equal).
+
+**Risks to attack in review:** the race between the phases (a row changing in between: dropped, so a page can be one
+card short); the seller `groupBy` reading every seller instead of `take` (cost with many sellers); edition scope on the
+phase-2 read (Rule A); the id order restored in JS; whether any caller uses rows the engine returns for more than
+cards (e.g. `rankScore` for pagination cursors); what moves together (every importer listed above, one batch).
+
+### Plan review 1 — REFUTED (2026-12-21). The redesign must answer each point before any code.
+1. **Phase 1 is not "id, sellerId, order columns".** The engine decides with more: `varyCovers` reads `images` and
+   `title` (feed-diversity.ts:268, feed-window.ts:446 — the rentals feed's repeated covers); `seatOrder` reads `price`
+   (feed-window.ts:574, the eSIM free plan first); `withGoodsCandidates` needs `listingType`, `condition` and the
+   category slug (feed-diversity.ts:352-354, feed-window.ts:500). Missing columns raise no error — the rules just stop.
+   Phase 1 carries those columns (category slug from `categoryId` via the category list), or a middle read runs before
+   `varyCovers` / `withGoodsCandidates`. Phase 2 (cards) runs ONCE, after both, inside the memo's `built` (a failure
+   deletes the memo entry, :215). The tail in `feedPageAfterHead` stays one offset/limit read.
+2. **The goods groupBy is ordered by `_max` too** (feed-window.ts:506-512) — JS sort like the seller groupBy. And
+   `seatBests` tells a failed read (`undefined` → `single()`) from an empty seat (`null`): Prisma 8's
+   `aggregate(max)` over no rows must give `null` — harness test with an empty seat, or every page with an empty
+   shared seat serves the undiversified window for ever.
+3. **Phase 2 keeps the teacher flag.** Re-scoping without `{ teachers }` drops every teacher card (`/c/teachers` empty,
+   `/c/teachers/<district>` 404 — feed-window.ts:122-128, district page.tsx:183). Keep the card read private to
+   feed-window.ts on the already-scoped predicate, or require `{ teachers }` and re-scope inside it.
+4. **Measure the real shape:** a window of 60, `perSeller = ceil(60/seats)+2` (≥ 5), the shared catalogue seats
+   (`CATALOGUE_FETCH = 240` rows each, up to 6 — 1,440 rows), `varyCovers`, the goods reads, and a production-sized
+   seller count (the seller groupBy without `take` decodes one row per seller, ~20 µs each, on every memo miss).
+5. JS sort vs SQL: `rankScore` is NOT NULL (no NULLS question); floats arrive with 15 digits (`extra_float_digits = 0`,
+   listing-photos/route.ts:287-291) so two SQL-distinct maxima can tie in JS; and the `sellerId` tie-break must match
+   the database's collation (cuids and UUIDs mixed) — check production's collation, PGlite cannot show it.
+6. **What moves together:** feed-window.ts and its importers EXCEPT ranked-page.ts (imports only the pure
+   `feedPagePlan`); the source-reading tests that pin the `LISTING_CARD_SELECT` argument (paging-contract.test.ts:24-27,
+   district-status-contract.test.ts:75, feed-window.test.ts:316); the tests that mock `@/lib/feed-window`
+   (route.goods-seats, teacher-links, report-block). No engine caller passes `status`; storefronts' `listingType` is
+   already in the card select — so no `extra` parameter. `ListingCardRow` is not exported yet. The memo key (:185)
+   takes whatever replaces `select`. Every feed `where` (`buildFeedFilters`, `inAppOnly`, `GOODS_WHERE`'s category
+   relation) goes into the where8From7 test first: a refused shape throws in `single()` too — a 500, not a fallback.
