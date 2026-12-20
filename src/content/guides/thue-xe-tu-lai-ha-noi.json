@@ -1,0 +1,393 @@
+{
+  "slug": "thue-xe-tu-lai-ha-noi",
+  "title": "Thuê xe tự lái Hà Nội: giá, bằng lái, xe VinFast",
+  "description": "Thuê xe tự lái Hà Nội: giá ngày niêm yết của VinFast VF 3, VF 5 và xe 7 chỗ, tiền cọc, bằng lái người nước ngoài cần có và mức phạt khi không có bằng.",
+  "h1": "Thuê xe tự lái Hà Nội: chi phí, nơi thuê và bằng lái cần có",
+  "eyebrow": "Ô tô và tài xế",
+  "intro": "Thuê xe tự lái Hà Nội là thuê ô tô để tự cầm lái, đặt qua ứng dụng như Mioto, 8Car, Sigo hoặc tại garage địa phương, thường tính theo ngày 24 giờ. Bạn cần bằng lái hợp lệ tại Việt Nam, giấy tờ tùy thân và tiền cọc hoặc tài sản thế chấp. VinFast VF 3 thuộc nhóm xe rẻ nhất được niêm yết (xem chi phí bên dưới). Chỉ có bằng lái nước ngoài là chưa đủ: theo Thông tư 108/2026/TT-BCA, bạn phải đổi sang bằng lái Việt Nam, trừ khi thuộc diện áp dụng điều ước mà Việt Nam đã tham gia.",
+  "keyPoints": [
+    "Giá thuê theo ngày khác nhau tùy mẫu xe và chủ xe. Tháng Mười Hai năm 2026, 8Car niêm yết một chiếc **VinFast VF 3** đời 2026 ở Ba Đình giá {{vnd:450000}}/ngày và một chiếc VF 3 đời 2025 ở Từ Liêm giá {{vnd:500000}}/ngày ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)).",
+    "Tiền xăng hoặc tiền sạc gần như không bao giờ được tính sẵn. Bạn trả xe với mức pin hoặc mức xăng như lúc nhận, nếu không thì phải bù phần chênh lệch cho chủ xe.",
+    "Hãy chuẩn bị tiền cọc hoặc tài sản thế chấp. Một chủ xe trên 8Car yêu cầu {{vnd:15000000}} hoặc một xe máy có giá trị tương đương. Các garage địa phương mà VinWonders dẫn ra yêu cầu {{vnd:30000000-50000000}}.",
+    "Bằng lái quốc gia của người nước ngoài phải được đổi sang bằng lái Việt Nam ([Thông tư 108/2026/TT-BCA, Điều 18(7)](https://luatvietnam.vn/giao-thong/thong-tu-108-2026-tt-bca-quy-dinh-sat-hach-cap-giay-phep-lai-xe-va-giay-phep-lai-xe-quoc-te-438989-d1.html)). Việt Nam chỉ công nhận giấy phép lái xe quốc tế cấp theo Công ước Viên 1968.",
+    "Lái ô tô không có bằng lái hợp lệ bị phạt {{vnd:18000000-20000000}} theo [Nghị định 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm), Điều 18(9)."
+  ],
+  "sections": [
+    {
+      "id": "how-much-does-it-cost",
+      "title": "Thuê xe tự lái ở Hà Nội hết bao nhiêu tiền?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xe điện VinFast cỡ nhỏ hoặc xe hatchback đô thị là loại xe tự lái rẻ nhất ở Hà Nội. Xe 7 chỗ thường đắt gấp khoảng đôi mỗi ngày. Giá do từng chủ xe hoặc garage tự đặt, nên bảng dưới đây ghi giá từ các tin đăng và bài viết cụ thể, kèm ngày của từng con số. Đây không phải giá trung bình của thị trường."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê xe tự lái theo ngày ở Hà Nội, theo các tin đăng và bài viết nêu tên (xem ngày 20 tháng Mười Hai năm 2026)",
+          "headers": [
+            "Xe",
+            "Giá niêm yết",
+            "Nơi đăng",
+            "Thời điểm của con số"
+          ],
+          "rows": [
+            [
+              "VinFast VF 3 (2026, xe điện, 4 chỗ), Ba Đình",
+              "{{vnd:450000}}/ngày; {{vnd:250000}} cho 4 giờ",
+              "[Tin đăng trên 8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)",
+              "Tin đang đăng, tháng Mười Hai năm 2026"
+            ],
+            [
+              "VinFast VF 3 (2025), Từ Liêm",
+              "{{vnd:500000}}/ngày; thuê tháng từ {{vnd:9500000}}",
+              "[Tin đăng trên 8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-308)",
+              "Tin đang đăng, tháng Mười Hai năm 2026"
+            ],
+            [
+              "VinFast VF 5",
+              "Từ {{vnd:650000}} mỗi 24 giờ, đặt qua ứng dụng Sigo",
+              "[Sigo](https://sigo.vn/news/thue-xe-vinfast-vf5-tu-lai)",
+              "Bài viết tháng Tám năm 2025"
+            ],
+            [
+              "Xe xăng 4 chỗ (Hyundai i10, Kia Morning, Toyota Vios, Elantra)",
+              "{{vnd:300000-700000}}/ngày",
+              "[VinWonders](https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/)",
+              "Bài viết tháng Tám năm 2025"
+            ],
+            [
+              "Xe 7 chỗ (Xpander, Innova, Fortuner, CX-8)",
+              "{{vnd:500000-1400000}}/ngày",
+              "[VinWonders](https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/)",
+              "Bài viết tháng Tám năm 2025"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Giá có tăng vào cuối tuần và dịp Tết không?"
+        },
+        {
+          "type": "p",
+          "text": "Có. Giá ngày lễ được tính riêng so với giá thường. Bảng giá garage mà [VinWonders](https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/) dẫn ra ghi rõ không áp dụng vào ngày lễ hay dịp Tết. Hãy đặt xe cho [kỳ nghỉ Tết](/huong-dan/ngay-nghi-le-viet-nam-2027-tet) sớm và yêu cầu ghi giá ngày lễ bằng văn bản."
+        },
+        {
+          "type": "h3",
+          "text": "Ngoài giá thuê ngày còn những khoản phí nào?"
+        },
+        {
+          "type": "p",
+          "text": "Thường có ba khoản phí thêm: tiền xăng hoặc tiền sạc, phí trả xe muộn và phí giao xe. Với tin đăng VF 3 ở Ba Đình trên 8Car, trả xe muộn quá một giờ bị tính {{vnd:50000}}/giờ. Giao xe miễn phí trong phạm vi 5 km, xa hơn thì tính {{vnd:16000}}/km. Thuê dưới 24 giờ vẫn tính tròn một ngày ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329))."
+        }
+      ]
+    },
+    {
+      "id": "thue-xe-vinfast",
+      "title": "Thuê xe VinFast: thuê ô tô VinFast ở Hà Nội như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thuê xe VinFast ở Hà Nội cũng giống thuê mọi xe tự lái khác: qua ứng dụng như 8Car hoặc Sigo, hoặc trực tiếp với chủ xe. Các mẫu phổ biến là **VF 3** (4 chỗ, số tự động, chạy điện) và **VF 5**. VinFast là hãng xe Việt Nam sản xuất các mẫu này, còn người cho thuê là các công ty cho thuê xe và chủ xe cá nhân."
+        },
+        {
+          "type": "h3",
+          "text": "Ai trả tiền sạc khi thuê xe VinFast?"
+        },
+        {
+          "type": "p",
+          "text": "Bạn trả tiền sạc và phải trả xe với mức pin như lúc nhận, nếu không thì bù phần chênh lệch cho chủ xe ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)). Car Match, một công ty cho thuê xe VinFast, ước tính tiền sạc cho chuyến đi khứ hồi 200 km từ Hà Nội đến Ninh Bình là {{vnd:108000-139000}}. Con số này chưa gồm phí gửi xe, phí cầu đường và phí chiếm trụ sạc ([Car Match](https://www.carmatch.vn/thue-xe-tu-lai-vinfast-ha-noi/), cập nhật ngày 11 tháng Mười Hai năm 2026)."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Sạc xong thì dời xe ngay",
+          "text": "VinFast thu thêm phí nếu xe vẫn đỗ tại trụ sạc sau khi đã sạc xong và hết thời gian miễn phí ([Car Match](https://www.carmatch.vn/thue-xe-tu-lai-vinfast-ha-noi/)). Khi thuê xe, khoản phí này do bạn trả."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn đang tìm thuê xe máy điện VinFast, hướng dẫn này không phù hợp vì chỉ nói về ô tô. Xe máy điện và xe máy có trong hướng dẫn của eno.vn về [thuê xe máy ở Hà Nội](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi)."
+        }
+      ]
+    },
+    {
+      "id": "where-to-rent",
+      "title": "Thuê xe tự lái ở Hà Nội ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ở Hà Nội, phần lớn mọi người thuê qua ứng dụng kết nối chủ xe với người thuê hoặc tại garage địa phương. Ứng dụng như Mioto, 8Car hay Sigo cho bạn xem đúng chiếc xe, giá và quy định trước khi đặt. Garage có thể nhận tiền mặt và linh hoạt hơn, nhưng thường đòi tiền cọc cao hơn. Bảng dưới đây so sánh các lựa chọn theo cùng tiêu chí."
+        },
+        {
+          "type": "table",
+          "caption": "Các cách thuê xe tự lái ở Hà Nội (xem ngày 20 tháng Mười Hai năm 2026)",
+          "headers": [
+            "Lựa chọn",
+            "Cách hoạt động",
+            "Giá và tiền cọc",
+            "Điểm hạn chế"
+          ],
+          "rows": [
+            [
+              "Mioto (có cả trên ứng dụng MoMo)",
+              "Ứng dụng kết nối chủ xe và người thuê; bằng lái được kiểm tra trong ứng dụng",
+              "Giá theo từng xe; [trang MoMo](https://momo.vn/thue-xe-tu-lai) nêu tài sản thế chấp khoảng {{vnd:15000000}}",
+              "Trang MoMo còn yêu cầu giấy tờ hộ khẩu Việt Nam, mà người nước ngoài có thể không có"
+            ],
+            [
+              "8Car",
+              "Ứng dụng có tin đăng theo quận (Ba Đình, Từ Liêm, Bồ Đề và các quận khác)",
+              "VF 3 từ {{vnd:450000}}/ngày; một chủ xe yêu cầu cọc {{vnd:15000000}} ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329))",
+              "Quy định khác nhau theo chủ xe; một số người yêu cầu căn cước công dân Việt Nam (CCCD)"
+            ],
+            [
+              "Sigo",
+              "Ứng dụng chuyên về ô tô điện VinFast",
+              "VF 5 từ {{vnd:650000}} mỗi 24 giờ ([Sigo](https://sigo.vn/news/thue-xe-vinfast-vf5-tu-lai))",
+              "Yêu cầu CCCD và bằng lái hạng B1 trở lên"
+            ],
+            [
+              "Garage địa phương và trang Facebook",
+              "Đặt qua điện thoại hoặc Zalo, thường ở Hà Đông, Long Biên hoặc Cầu Giấy",
+              "Cọc {{vnd:30000000-50000000}}; tối thiểu 22 tuổi ([VinWonders](https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/))",
+              "Hợp đồng và bảo hiểm không thống nhất; khó xác minh bạn đang trả tiền cho ai"
+            ],
+            [
+              "eno.vn (trang này)",
+              "Các đối tác cho thuê xe trên trang [Ô tô và tài xế](/car-rental-ho-chi-minh-city): KarPlus và Carbi (tự lái), Quê Hương Group và An Khánh Travel",
+              "Giá ghi trên tin đăng riêng của từng đối tác",
+              "Các đối tác này ở TP. Hồ Chí Minh, không phải Hà Nội"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy dùng ứng dụng nếu bạn muốn xem xe và quy định trước khi trả tiền. Chỉ chọn garage khi bạn có thể đến tận nơi và đọc hợp đồng trực tiếp. Nếu bạn sẽ lái xe ở TP. Hồ Chí Minh, trang [Ô tô và tài xế](/car-rental-ho-chi-minh-city) của eno.vn có danh sách các công ty cho thuê xe tự lái và xe có tài xế tại đó. Bạn có thể nhắn tin cho từng nơi qua chat của eno.vn."
+        },
+        {
+          "type": "p",
+          "text": "Từ tháng Bảy năm 2025, địa chỉ chính thức ở Hà Nội dùng tên phường mới. Các tin đăng vẫn dùng tên quận cũ như Ba Đình, Từ Liêm và Hà Đông."
+        }
+      ]
+    },
+    {
+      "id": "licence-for-foreigners",
+      "title": "Người nước ngoài có thể thuê và tự lái xe ở Hà Nội không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có, nhưng chỉ khi có bằng lái hợp lệ tại Việt Nam. Thông tư 108/2026/TT-BCA của Bộ Công an có hiệu lực từ ngày 1 tháng Bảy năm 2026. Theo Điều 18(7), người nước ngoài có bằng lái quốc gia phải đổi sang hạng bằng lái Việt Nam tương ứng. Ngoại lệ duy nhất là khi điều ước về giấy phép lái xe mà Việt Nam đã tham gia có quy định khác ([Thông tư 108/2026/TT-BCA](https://luatvietnam.vn/giao-thong/thong-tu-108-2026-tt-bca-quy-dinh-sat-hach-cap-giay-phep-lai-xe-va-giay-phep-lai-xe-quoc-te-438989-d1.html))."
+        },
+        {
+          "type": "h3",
+          "text": "Giấy phép lái xe quốc tế có dùng được ở Việt Nam không?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ giấy phép cấp theo Công ước Viên 1968 mới dùng được ở Việt Nam. Tháng Năm năm 2026, Viet Nam News đưa tin Việt Nam là thành viên Công ước 1968 nhưng không tham gia Công ước 1949. Báo này cũng cho biết giấy phép từ các nước chỉ ký Công ước 1949, như Mỹ, Canada và Úc, không có giá trị tại Việt Nam ([Viet Nam News](https://ovietnam.vietnamnews.vn/using-the-roads-in-viet-nam-as-a-foreigner-post403523.html)). Bạn phải mang giấy phép này kèm bằng lái trong nước. Cũng theo thông tư này, bạn không thể đổi giấy phép quốc tế sang bằng lái Việt Nam mà phải đổi bằng lái quốc gia đi kèm (Điều 24(1)(c))."
+        },
+        {
+          "type": "h3",
+          "text": "Tôi có thể đổi bằng lái của mình sang bằng Việt Nam không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, nếu bằng lái nước ngoài của bạn còn hạn và do cơ quan có thẩm quyền cấp. Điều 62 của [Luật Trật tự, an toàn giao thông đường bộ](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-62) năm 2024 cho phép việc đổi này. Thủ tục nằm ở Điều 24 của thông tư. Hướng dẫn của eno.vn về [giấy phép lái xe quốc tế và bằng lái](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) giải thích các bước."
+        },
+        {
+          "type": "table",
+          "caption": "Mức phạt về bằng lái ô tô theo Nghị định 168/2024/ND-CP, Điều 18, trên Cổng thông tin Chính phủ (xem ngày 20 tháng Mười Hai năm 2026)",
+          "headers": [
+            "Trường hợp",
+            "Mức phạt",
+            "Điều khoản"
+          ],
+          "rows": [
+            [
+              "Lái ô tô không có bằng lái, hoặc bằng không do cơ quan có thẩm quyền cấp, hoặc đã hết hiệu lực",
+              "{{vnd:18000000-20000000}}",
+              "Điều 18(9)(b) ([Nghị định 168](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm))"
+            ],
+            [
+              "Hạng bằng không phù hợp với loại xe, hoặc bằng đã hết hạn từ 1 năm trở lên",
+              "{{vnd:18000000-20000000}}",
+              "Điều 18(9)(a)"
+            ],
+            [
+              "Mang giấy phép lái xe quốc tế do nước ngoài cấp nhưng không kèm bằng lái quốc gia tương ứng",
+              "{{vnd:8000000-10000000}}",
+              "Điều 18(8)(b)"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Bên cho thuê không kiểm tra bằng lái thay bạn",
+          "text": "Ứng dụng hoặc garage có thể vẫn cho bạn thuê dù bằng lái không hợp lệ tại Việt Nam. Thuê được xe không có nghĩa là bằng lái của bạn hợp lệ. Nếu bị dừng xe, bạn là người nộp phạt, không phải bên cho thuê. Hướng dẫn của eno.vn về [những lỗi thường gặp khi thuê ô tô](/huong-dan/thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap) giải thích điều này ảnh hưởng thế nào đến bảo hiểm."
+        }
+      ]
+    },
+    {
+      "id": "how-to-rent",
+      "title": "Các bước thuê xe tự lái ở Hà Nội",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có năm bước: kiểm tra bằng lái, chọn xe, đọc quy định, kiểm tra xe khi nhận và trả xe đúng giờ với mức pin hoặc xăng như lúc nhận. Mỗi chủ xe có quy định riêng, nên hãy đọc kỹ trên tin đăng trước khi trả bất kỳ khoản tiền nào."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Kiểm tra bằng lái trước tiên",
+              "text": "Trước khi đặt xe, bạn cần có bằng lái Việt Nam (hạng B trở lên đối với ô tô) hoặc bằng lái trong nước kèm giấy phép quốc tế theo công ước 1968. Nếu không có, hãy thuê xe có tài xế."
+            },
+            {
+              "title": "Chọn xe và chủ xe",
+              "text": "Lọc theo quận để điểm nhận xe gần bạn. Một số chủ xe chấp nhận hộ chiếu, nhưng số khác yêu cầu căn cước công dân Việt Nam (CCCD). [Chủ xe 8Car ở Từ Liêm](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-308) kiểm tra bản gốc CCCD và bằng lái."
+            },
+            {
+              "title": "Đọc quy định trên tin đăng",
+              "text": "Kiểm tra tiền cọc hoặc tài sản thế chấp, phí trả muộn, phí giao xe, giới hạn số km mỗi ngày và giá ngày lễ. Nếu thiếu quy định nào, hãy hỏi chủ xe và lấy câu trả lời bằng tin nhắn trong ứng dụng."
+            },
+            {
+              "title": "Kiểm tra xe khi nhận",
+              "text": "Chụp ảnh mọi mặt thân xe, bảng đồng hồ và mức pin hoặc xăng. [Trang MoMo](https://momo.vn/thue-xe-tu-lai) khuyên người thuê kiểm tra giấy chứng nhận bảo hiểm trách nhiệm dân sự của xe trước khi lái đi."
+            },
+            {
+              "title": "Trả xe đúng giờ",
+              "text": "Trả xe với mức pin hoặc xăng như lúc nhận, hoặc bù phần chênh lệch. Trễ quá một giờ có thể bị tính {{vnd:50000}}/giờ ở một số tin đăng ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329))."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Nếu chủ xe giữ hộ chiếu của tôi thì sao?"
+        },
+        {
+          "type": "p",
+          "text": "Một số chủ xe có giữ hộ chiếu. Chủ xe 8Car ở Ba Đình giữ hộ chiếu hoặc CCCD của người thuê trong suốt thời gian thuê ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)). Nếu bạn cần dùng hộ chiếu trong chuyến đi, hãy hỏi trước khi đặt xem chủ xe có nhận cọc tiền mặt thay thế không."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những nội dung hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Thuê xe máy và xe máy điện ở Hà Nội: xem [thuê xe máy ở Hà Nội](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi).",
+            "Thuê ô tô ở TP. Hồ Chí Minh, tự lái hoặc có tài xế: xem [Ô tô và tài xế](/car-rental-ho-chi-minh-city) và [tự lái hay có tài xế ở TP. Hồ Chí Minh](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm).",
+            "Bảo hiểm du lịch của bạn có chi trả cho xe thuê hay không: chỉ công ty bảo hiểm mới trả lời được, vì vậy hãy yêu cầu họ trả lời bằng văn bản."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Thuê xe tự lái ở Hà Nội hết bao nhiêu tiền?",
+      "a": "Thuê xe tự lái ở Hà Nội tính theo ngày 24 giờ. Giá phụ thuộc vào mẫu xe, chủ xe và thời điểm trong năm. VinFast VF 3 thuộc nhóm xe rẻ nhất được niêm yết, còn xe 7 chỗ đắt gấp khoảng đôi. Bảng giá trong hướng dẫn này ghi giá thuê ngày niêm yết kèm nguồn và thời điểm. Tiền xăng hoặc tiền sạc thường tính riêng, và giá ngày lễ, Tết cao hơn giá thường."
+    },
+    {
+      "q": "Thuê xe VinFast tự lái Hà Nội: tôi có thể thuê những mẫu nào?",
+      "a": "Các mẫu VinFast thường được đăng cho thuê tự lái ở Hà Nội là VF 3, xe điện 4 chỗ số tự động, và VF 5. Các ứng dụng như 8Car và Sigo đều có cả hai mẫu. Người thuê trả tiền sạc và phải trả xe với mức pin như lúc nhận, nếu không thì bù phần chênh lệch cho chủ xe. Phí chiếm trụ sạc VinFast cũng do người thuê chịu."
+    },
+    {
+      "q": "Người nước ngoài có thuê được xe tự lái ở Hà Nội không?",
+      "a": "Người nước ngoài có thể thuê xe tự lái ở Hà Nội nhưng phải có bằng lái hợp lệ tại Việt Nam. Theo Thông tư 108/2026/TT-BCA, bằng lái quốc gia của người nước ngoài phải được đổi sang bằng lái Việt Nam. Ngoại lệ là trường hợp áp dụng điều ước mà Việt Nam đã tham gia, như Công ước Viên 1968 về giấy phép lái xe quốc tế. Một số chủ xe còn yêu cầu căn cước công dân Việt Nam, nên hãy kiểm tra xem từng tin đăng có chấp nhận hộ chiếu không."
+    },
+    {
+      "q": "Giấy phép lái xe quốc tế có hợp lệ ở Việt Nam không?",
+      "a": "Giấy phép lái xe quốc tế chỉ hợp lệ ở Việt Nam nếu được cấp theo Công ước Viên 1968, và bạn phải mang kèm bằng lái trong nước. Tháng Năm năm 2026, Viet Nam News đưa tin giấy phép từ các nước chỉ ký Công ước 1949, như Mỹ, Canada và Úc, không có giá trị tại Việt Nam. Giấy phép quốc tế do chính Việt Nam cấp không có giá trị khi lái xe trong nước."
+    },
+    {
+      "q": "Tôi đến Hà Nội với bằng lái Mỹ và muốn lái xe đi Ninh Bình. Tôi có thể thuê xe và tự lái không?",
+      "a": "Chỉ với bằng lái Mỹ, bạn không được phép tự lái xe thuê từ Hà Nội đến Ninh Bình. Mỹ cấp giấy phép quốc tế theo Công ước 1949, mà Việt Nam không công nhận. Theo Nghị định 168/2024/ND-CP, lái ô tô không có bằng hợp lệ thuộc nhóm vi phạm về bằng lái bị phạt nặng nhất. Nếu chỉ ở ngắn ngày, hãy thuê xe có tài xế. Nếu bạn sống ở Việt Nam, hãy đổi bằng lái Mỹ sang bằng Việt Nam."
+    },
+    {
+      "q": "Tôi muốn thuê xe máy điện VinFast ở Hà Nội, không phải ô tô. Nên tìm ở đâu?",
+      "a": "Xe máy điện VinFast thuộc loại thuê xe máy, không phải thuê ô tô tự lái, nên quy định về bằng lái và giá cũng khác. Hướng dẫn của eno.vn về thuê xe máy ở Hà Nội có thông tin về giá, tiền cọc và bằng lái. HIMOTO, đối tác chính thức của eno.vn, cho thuê xe máy và xe đạp điện ở Hà Nội. Hãy kiểm tra bằng lái của bạn có đúng hạng xe trước khi chạy."
+    },
+    {
+      "q": "Thuê xe tự lái ở Hà Nội phải đặt cọc bao nhiêu?",
+      "a": "Tiền cọc khi thuê xe tự lái ở Hà Nội do từng chủ xe quy định. Trên ứng dụng, cọc thường là tiền mặt hoặc một xe máy có giá trị tương đương. Garage địa phương thường đòi cao hơn nhiều so với chủ xe trên ứng dụng. Phần nói về nơi thuê xe ghi các mức niêm yết kèm nguồn. Một số chủ xe giữ hộ chiếu hoặc căn cước của người thuê trong thời gian thuê, nên hãy hỏi rõ trước khi đặt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Thông tư 108/2026/TT-BCA quy định sát hạch, cấp giấy phép lái xe và giấy phép lái xe quốc tế",
+      "publisher": "LuatVietnam (text of the Ministry of Public Security circular)",
+      "url": "https://luatvietnam.vn/giao-thong/thong-tu-108-2026-tt-bca-quy-dinh-sat-hach-cap-giay-phep-lai-xe-va-giay-phep-lai-xe-quoc-te-438989-d1.html"
+    },
+    {
+      "title": "Toàn văn Nghị định 168/2024/NĐ-CP quy định xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ",
+      "publisher": "Xây dựng chính sách, Government of Vietnam",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm"
+    },
+    {
+      "title": "Luật Trật tự, an toàn giao thông đường bộ 2024, Điều 62",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-62"
+    },
+    {
+      "title": "Using the roads in Việt Nam as a foreigner",
+      "publisher": "Viet Nam News",
+      "url": "https://ovietnam.vietnamnews.vn/using-the-roads-in-viet-nam-as-a-foreigner-post403523.html"
+    },
+    {
+      "title": "Cho thuê xe VinFast VF3 2026 tự lái tại Ba Đình, Hà Nội",
+      "publisher": "8Car",
+      "url": "https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329"
+    },
+    {
+      "title": "Cho thuê xe VinFast VF3 2025 tự lái tại Từ Liêm, Hà Nội",
+      "publisher": "8Car",
+      "url": "https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-308"
+    },
+    {
+      "title": "Cho thuê xe Vinfast VF5 tự lái giá chỉ từ 650k/ngày",
+      "publisher": "Sigo",
+      "url": "https://sigo.vn/news/thue-xe-vinfast-vf5-tu-lai"
+    },
+    {
+      "title": "Thuê xe tự lái VinFast Hà Nội",
+      "publisher": "Car Match",
+      "url": "https://www.carmatch.vn/thue-xe-tu-lai-vinfast-ha-noi/"
+    },
+    {
+      "title": "Top 12 đơn vị cho thuê xe tự lái Hà Nội chất lượng, uy tín",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/"
+    },
+    {
+      "title": "Thuê xe tự lái trên MoMo cùng Mioto",
+      "publisher": "MoMo",
+      "url": "https://momo.vn/thue-xe-tu-lai"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners"
+  ],
+  "lastChecked": "2026-12-20",
+  "images": {
+    "hero": {
+      "id": "3fbd79704dabe424e8a3c411af00f893bdd5b4f55ac8249335eeca157c470d15",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một chiếc ô tô cỡ nhỏ, chìa khóa cỡ lớn và túi du lịch bên cạnh con phố rợp bóng cây ở Hà Nội và một đình nghỉ ven hồ.",
+      "caption": "Thuê xe tự lái ở Hà Nội."
+    },
+    "figures": [
+      {
+        "id": "f7caba71b0b894e716c7b24118922ad53f4325e26f8bba770841d1df60478f32",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-rent",
+        "alt": "Một bàn tay đưa chìa khóa phía trên chiếc ô tô cỡ nhỏ, kính lúp soi vào bánh trước của xe.",
+        "caption": "Nhận chìa khóa và kiểm tra xe thuê."
+      }
+    ]
+  }
+}

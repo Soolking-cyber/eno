@@ -4,7 +4,7 @@
   "description": "Nơi bán ô tô cũ ở Việt Nam, giá chào bán trên eno.vn ngày 19 tháng Mười Hai năm 2026, những gì cần kiểm tra trước khi trả tiền và các bước sang tên năm 2026.",
   "h1": "Mua ô tô cũ tại Việt Nam: mua ở đâu, giá bao nhiêu và sang tên thế nào",
   "eyebrow": "Mua ô tô",
-  "intro": "Ô tô cũ ở Việt Nam được bán qua cửa hàng xe cũ, chương trình xe cũ chính hãng của đại lý, trang rao vặt trực tuyến và chủ xe tư nhân. Khi sang tên, người mua nộp lệ phí trước bạ 2% trên giá trị tính lệ phí của xe, theo Nghị định 10/2022/ND-CP. Ngày 19 tháng Mười Hai năm 2026, phần lớn tin đăng ô tô trên eno.vn là xe gia đình Toyota, Mitsubishi và Suzuki đời 2018 đến 2025 tại TP. Hồ Chí Minh. Từ 8 tháng Sáu năm 2026, người bán làm thủ tục thu hồi đăng ký xe trước, rồi người mua mới đăng ký xe đứng tên mình.",
+  "intro": "Xe ô tô cũ ở Việt Nam được bán qua đại lý xe cũ, chương trình xe cũ được hãng chứng nhận, rao vặt trực tuyến và chủ xe tư nhân; khi sang tên, người mua nộp lệ phí trước bạ 2% trên giá trị xe được định giá, theo Nghị định 10/2022/ND-CP. Ngày 19 tháng 12 năm 2026, phần lớn tin đăng ô tô trên eno.vn là xe gia đình Toyota, Mitsubishi và Suzuki đời 2018 đến 2025 tại TP. Hồ Chí Minh. Khi mua bán giữa cá nhân, người bán làm thủ tục thu hồi đăng ký xe trước, rồi người mua đăng ký xe đứng tên mình.",
   "keyPoints": [
     "Ngày 19 tháng Mười Hai năm 2026, giá chào bán trên [tin đăng ô tô của eno.vn](/c/vehicles) dao động từ {{vnd:319000000}} cho một chiếc Suzuki Ertiga 2019 hoặc xe van Ford Transit 2019 đến {{vnd:585000000}} cho một chiếc Mercedes-Benz C300 2016 do chủ xe tự bán.",
     "Người mua ô tô cũ nộp **lệ phí trước bạ 2%**. Giá tính lệ phí là giá trị xe mới do cơ quan thuế quy định, giảm dần theo tuổi xe: 70% với xe trên 1 năm đến 3 năm tuổi, theo [Nghị định 10/2022/ND-CP](https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chinh-phu-ban-hanh-nghi-dinh-moi-ve-le-phi-truoc-ba.html) và [Thông tư 13/2022/TT-BTC](https://english.luatvietnam.vn/circular-no-13-2022-tt-btc-dated-february-28-2022-of-the-ministry-of-finance-detailing-a-number-of-articles-of-the-governments-decree-no-10-2022-n-217539-Doc1.html).",
@@ -274,7 +274,7 @@
             },
             {
               "title": "Nhận giấy chứng nhận thu hồi",
-              "text": "Cơ quan đăng ký cấp 2 bản giấy chứng nhận thu hồi đăng ký, có đóng dấu lên bản cà số máy và số khung. Nếu người bán yêu cầu, cơ quan này cũng có thể cấp đăng ký tạm thời ([LuatVietnam tóm tắt Thông tư 37/2026](https://luatvietnam.vn/h-vuc-khac/diem-moi-ve-ho-so-dang-ky-sang-ten-xe-tu-08-6-2026lin-883-109218-article.html))."
+              "text": "Cơ quan đăng ký cấp 2 bản giấy chứng nhận thu hồi đăng ký, kèm bản cà số máy và số khung có đóng dấu. Nếu người bán yêu cầu, cơ quan này cũng có thể cấp đăng ký tạm thời ([VOH](https://voh.com.vn/phap-luat/tu-0862026-ho-so-dang-ky-sang-ten-xe-co-nhieu-diem-moi-655693.html))."
             },
             {
               "title": "Người mua kê khai và nộp lệ phí trước bạ",
@@ -437,9 +437,9 @@
       "url": "https://anninhthudo.vn/tu-8-6-chinh-thuc-ap-dung-quy-dinh-moi-nhat-ve-ho-so-dang-ky-sang-ten-xe-post653654.antd"
     },
     {
-      "title": "Lưu ý điểm mới về hồ sơ đăng ký sang tên xe từ 08/6/2026",
-      "publisher": "LuatVietnam",
-      "url": "https://luatvietnam.vn/h-vuc-khac/diem-moi-ve-ho-so-dang-ky-sang-ten-xe-tu-08-6-2026lin-883-109218-article.html"
+      "title": "Từ 08/6/2026: Hồ sơ đăng ký sang tên xe có nhiều điểm mới",
+      "publisher": "VOH",
+      "url": "https://voh.com.vn/phap-luat/tu-0862026-ho-so-dang-ky-sang-ten-xe-co-nhieu-diem-moi-655693.html"
     },
     {
       "title": "Khi mua ô tô cũ cần kiểm tra các vị trí này để biết xe từng bị ngập nước chưa",
@@ -455,7 +455,7 @@
   "related": [
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-19",
+  "lastChecked": "2026-12-20",
   "images": {
     "hero": {
       "id": "9b616540fc5ab1b4af41d9f75b8eb4c4059cdd7b32bc3968a7be1cd461035180",

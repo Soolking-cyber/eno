@@ -1,0 +1,393 @@
+{
+  "slug": "self-drive-car-rental-hanoi",
+  "title": "Self-drive car rental in Hanoi: prices, licence, VinFast",
+  "description": "Hanoi self-drive car hire: listed day rates for a VinFast VF 3, VF 5 and 7-seaters, deposits, the licence a foreigner needs and the fine for driving without one.",
+  "h1": "Self-drive car rental in Hanoi: what it costs, where to rent and the licence you need",
+  "eyebrow": "Cars and drivers",
+  "intro": "Thuê xe tự lái Hà Nội means renting a car you drive yourself, booked through apps such as Mioto, 8Car and Sigo or from a local garage, usually by the 24-hour day. You need a licence that is valid in Vietnam, an ID document and a deposit or collateral. A VinFast VF 3 is among the cheapest cars listed (see the costs below). A foreign home licence on its own is not enough: under Circular 108/2026/TT-BCA you must exchange it for a Vietnamese licence, unless a treaty Vietnam has joined applies to you.",
+  "keyPoints": [
+    "Day rates vary by model and by host. In December 2026, 8Car listed a 2026 **VinFast VF 3** in Ba Đình at {{vnd:450000}} a day and a 2025 VF 3 in Từ Liêm at {{vnd:500000}} a day ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)).",
+    "Fuel or charging is almost never included. You return the car at the charge or fuel level you collected it at, or you pay the owner the difference.",
+    "Expect to leave a deposit or collateral. One 8Car host asks for {{vnd:15000000}} or a motorbike of equal value. Local garages quoted by VinWonders ask {{vnd:30000000-50000000}}.",
+    "A foreign national licence must be exchanged for a Vietnamese licence ([Circular 108/2026/TT-BCA, Art. 18(7)](https://luatvietnam.vn/giao-thong/thong-tu-108-2026-tt-bca-quy-dinh-sat-hach-cap-giay-phep-lai-xe-va-giay-phep-lai-xe-quoc-te-438989-d1.html)). Vietnam recognises only international permits issued under the 1968 Vienna Convention.",
+    "Driving a car without a valid licence carries a fine of {{vnd:18000000-20000000}} under [Decree 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm), Article 18(9)."
+  ],
+  "sections": [
+    {
+      "id": "how-much-does-it-cost",
+      "title": "How much does a self-drive car cost in Hanoi?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A small electric VinFast or a city hatchback is the cheapest self-drive car in Hanoi. A 7-seater usually costs about twice as much a day. Prices are set by each owner or garage, so the table below shows prices from named listings and articles, each with its date. It is not a market average."
+        },
+        {
+          "type": "table",
+          "caption": "Self-drive day rates in Hanoi, from the listings and articles named (read on 20 December 2026)",
+          "headers": [
+            "Car",
+            "Listed price",
+            "Where it is listed",
+            "Date of the figure"
+          ],
+          "rows": [
+            [
+              "VinFast VF 3 (2026, electric, 4 seats), Ba Đình",
+              "{{vnd:450000}} a day; {{vnd:250000}} for 4 hours",
+              "[8Car listing](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)",
+              "Live listing, December 2026"
+            ],
+            [
+              "VinFast VF 3 (2025), Từ Liêm",
+              "{{vnd:500000}} a day; monthly from {{vnd:9500000}}",
+              "[8Car listing](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-308)",
+              "Live listing, December 2026"
+            ],
+            [
+              "VinFast VF 5",
+              "From {{vnd:650000}} per 24 hours, booked in the Sigo app",
+              "[Sigo](https://sigo.vn/news/thue-xe-vinfast-vf5-tu-lai)",
+              "Article of August 2025"
+            ],
+            [
+              "4-seat petrol cars (Hyundai i10, Kia Morning, Toyota Vios, Elantra)",
+              "{{vnd:300000-700000}} a day",
+              "[VinWonders](https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/)",
+              "Article of August 2025"
+            ],
+            [
+              "7-seat cars (Xpander, Innova, Fortuner, CX-8)",
+              "{{vnd:500000-1400000}} a day",
+              "[VinWonders](https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/)",
+              "Article of August 2025"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Do prices go up at weekends and Tết?"
+        },
+        {
+          "type": "p",
+          "text": "Yes. Holiday rates are separate from normal rates. The garage prices quoted by [VinWonders](https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/) state that they do not apply on public holidays or at Tết. Book a car for the [Tết holiday](/huong-dan/ngay-nghi-le-viet-nam-2027-tet) early, and get the holiday price in writing."
+        },
+        {
+          "type": "h3",
+          "text": "What costs come on top of the day rate?"
+        },
+        {
+          "type": "p",
+          "text": "There are usually three extra costs: fuel or charging, late return and delivery. On the 8Car VF 3 listing in Ba Đình, returning the car more than one hour late costs {{vnd:50000}} an hour. Delivery is free within 5 km and costs {{vnd:16000}} a km beyond that. A rental shorter than 24 hours is charged as a full day ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329))."
+        }
+      ]
+    },
+    {
+      "id": "thue-xe-vinfast",
+      "title": "Thue xe VinFast: how do I rent a VinFast car in Hanoi?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You rent a VinFast in Hanoi the same way as any other self-drive car: through an app such as 8Car or Sigo, or directly from an owner. The common models are the **VF 3** (4 seats, automatic, electric) and the **VF 5**. VinFast is the Vietnamese car maker that builds them. Rental firms and private owners are the ones who rent them out."
+        },
+        {
+          "type": "h3",
+          "text": "Who pays for charging a rented VinFast?"
+        },
+        {
+          "type": "p",
+          "text": "You pay for charging, and you must return the car at the charge level it had when you collected it, or pay the owner the difference ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)). Car Match, a VinFast rental firm, estimates the charging cost of a 200 km round trip from Hanoi to Ninh Bình at {{vnd:108000-139000}}. That estimate does not include parking, tolls or charger idle fees ([Car Match](https://www.carmatch.vn/thue-xe-tu-lai-vinfast-ha-noi/), updated 11 December 2026)."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Move the car once it is charged",
+          "text": "VinFast charges an extra fee if a car stays parked at a charger after charging has finished and the free time has run out ([Car Match](https://www.carmatch.vn/thue-xe-tu-lai-vinfast-ha-noi/)). On a rental, you pay that fee."
+        },
+        {
+          "type": "p",
+          "text": "If you searched for a VinFast electric scooter (xe máy điện), this guide is not the right one. It covers cars only. Scooters and motorbikes are covered in eno.vn's guide to [renting a motorbike in Hanoi](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi)."
+        }
+      ]
+    },
+    {
+      "id": "where-to-rent",
+      "title": "Where can I rent a self-drive car in Hanoi?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most people in Hanoi rent through a peer-to-peer app or from a local garage. An app such as Mioto, 8Car or Sigo shows the actual car, its price and its rules before you book. A garage may take cash and be flexible, but it usually asks for a larger deposit. The table gives each option the same facts."
+        },
+        {
+          "type": "table",
+          "caption": "Ways to rent a self-drive car in Hanoi (read on 20 December 2026)",
+          "headers": [
+            "Option",
+            "How it works",
+            "Price and deposit",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "Mioto (also through the MoMo app)",
+              "App linking car owners and renters; licence checked in the app",
+              "Price set per car; the [MoMo page](https://momo.vn/thue-xe-tu-lai) mentions collateral of about {{vnd:15000000}}",
+              "The MoMo page also lists Vietnamese household papers, which a foreigner may not have"
+            ],
+            [
+              "8Car",
+              "App with listings by district (Ba Đình, Từ Liêm, Bồ Đề and others)",
+              "VF 3 from {{vnd:450000}} a day; one host asks for a {{vnd:15000000}} deposit ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329))",
+              "Rules differ by host; some ask for a Vietnamese ID card (CCCD)"
+            ],
+            [
+              "Sigo",
+              "App focused on VinFast electric cars",
+              "VF 5 from {{vnd:650000}} per 24 hours ([Sigo](https://sigo.vn/news/thue-xe-vinfast-vf5-tu-lai))",
+              "Asks for a CCCD and a B1 or higher licence"
+            ],
+            [
+              "Local garages and Facebook pages",
+              "Phone or Zalo booking, often in Hà Đông, Long Biên or Cầu Giấy",
+              "Deposit {{vnd:30000000-50000000}}; minimum age 22 ([VinWonders](https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/))",
+              "Contracts and insurance vary; harder to check who you are paying"
+            ],
+            [
+              "eno.vn (this site)",
+              "Car-rental partners shown on [Cars and drivers](/car-rental-ho-chi-minh-city): KarPlus and Carbi (self-drive), Quê Hương Group and An Khánh Travel",
+              "Prices on each partner's own listing",
+              "These partners are in Ho Chi Minh City, not Hanoi"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Use an app if you want to see the car and the rules before you pay. Choose a garage only if you can visit it and read the contract in person. If you will be driving in Ho Chi Minh City instead, eno.vn's [Cars and drivers](/car-rental-ho-chi-minh-city) page lists self-drive firms and cars with a driver there. You can message each one in eno.vn chat."
+        },
+        {
+          "type": "p",
+          "text": "Since July 2025, official Hanoi addresses use new ward names. Listings still use the old district names, such as Ba Đình, Từ Liêm and Hà Đông."
+        }
+      ]
+    },
+    {
+      "id": "licence-for-foreigners",
+      "title": "Can a foreigner rent and drive a self-drive car in Hanoi?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes, but only with a licence that is valid in Vietnam. Circular 108/2026/TT-BCA from the Ministry of Public Security has been in force since 1 July 2026. Under Article 18(7), a foreigner who holds a national licence must exchange it for the matching Vietnamese licence. The only exception is where a driving-licence treaty that Vietnam has joined says otherwise ([Circular 108/2026/TT-BCA](https://luatvietnam.vn/giao-thong/thong-tu-108-2026-tt-bca-quy-dinh-sat-hach-cap-giay-phep-lai-xe-va-giay-phep-lai-xe-quoc-te-438989-d1.html))."
+        },
+        {
+          "type": "h3",
+          "text": "Does an international driving permit work in Vietnam?"
+        },
+        {
+          "type": "p",
+          "text": "Only a permit issued under the 1968 Vienna Convention works in Vietnam. Viet Nam News reported in May 2026 that Vietnam is a party to the 1968 Convention but not to the 1949 one. It also reported that permits from countries that signed only the 1949 Convention, such as the US, Canada and Australia, are not valid in Vietnam ([Viet Nam News](https://ovietnam.vietnamnews.vn/using-the-roads-in-viet-nam-as-a-foreigner-post403523.html)). You must carry the permit with your home licence. Under the same circular, you cannot exchange an international permit for a Vietnamese licence. You exchange the national licence behind it (Art. 24(1)(c))."
+        },
+        {
+          "type": "h3",
+          "text": "Can I exchange my licence for a Vietnamese one?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, if your foreign licence is still valid and was issued by a competent authority. Article 62 of the 2024 [Law on Road Traffic Order and Safety](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-62) allows this exchange. The procedure is in Article 24 of the circular. eno.vn's guide to [international permits and licences](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam) explains the steps."
+        },
+        {
+          "type": "table",
+          "caption": "Car licence fines under Decree 168/2024/ND-CP, Article 18, as published on the Government portal (read on 20 December 2026)",
+          "headers": [
+            "Situation",
+            "Fine",
+            "Clause"
+          ],
+          "rows": [
+            [
+              "Driving a car with no licence, or a licence not issued by a competent authority or no longer valid",
+              "{{vnd:18000000-20000000}}",
+              "Art. 18(9)(b) ([Decree 168](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm))"
+            ],
+            [
+              "Licence class does not match the car, or expired for 1 year or more",
+              "{{vnd:18000000-20000000}}",
+              "Art. 18(9)(a)"
+            ],
+            [
+              "Carrying a foreign-issued international permit without the matching national licence",
+              "{{vnd:8000000-10000000}}",
+              "Art. 18(8)(b)"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "The rental firm does not check your licence for you",
+          "text": "An app or garage may let you rent with a licence that is not valid in Vietnam. Being able to rent does not make your licence valid. If you are stopped, you pay the fine, not the rental firm. eno.vn's guide to [car rental mistakes](/huong-dan/thue-o-to-viet-nam-bang-lai-bao-hiem-loi-thuong-gap) explains what this means for insurance."
+        }
+      ]
+    },
+    {
+      "id": "how-to-rent",
+      "title": "How to rent a self-drive car in Hanoi, step by step",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "There are five steps: check your licence, choose a car, read its rules, inspect the car at handover, and return it on time with the same charge or fuel. Each host sets its own rules, so read them on the listing before you pay anything."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Check your licence first",
+              "text": "Before you book, you need either a Vietnamese licence (class B or higher for a car) or a home licence with a 1968-convention international permit. Without one, book a car with a driver instead."
+            },
+            {
+              "title": "Pick a car and a host",
+              "text": "Filter by district so the pickup point is close to you. Some hosts accept a passport, but others ask for a Vietnamese ID card (CCCD). The [Từ Liêm 8Car host](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-308) checks the original CCCD and licence."
+            },
+            {
+              "title": "Read the listing's rules",
+              "text": "Check the deposit or collateral, the late fee, the delivery fee, any daily kilometre limit and the holiday price. If a rule is missing, ask the host and get the answer in writing in the app chat."
+            },
+            {
+              "title": "Inspect the car at handover",
+              "text": "Photograph every panel, the dashboard and the charge or fuel level. The [MoMo page](https://momo.vn/thue-xe-tu-lai) advises renters to check the car's civil liability insurance certificate before driving off."
+            },
+            {
+              "title": "Return it on time",
+              "text": "Return the car at the same charge or fuel level, or pay the difference. Being more than an hour late can cost {{vnd:50000}} an hour on some listings ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329))."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What if the owner keeps my passport?"
+        },
+        {
+          "type": "p",
+          "text": "Some hosts do keep a passport. The 8Car Ba Đình host holds the renter's passport or CCCD during the rental ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)). If you need your passport during the trip, ask whether the host will take a cash deposit instead before you book."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Motorbike and electric scooter rental in Hanoi: see [renting a motorbike in Hanoi](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi).",
+            "Renting a car in Ho Chi Minh City, with or without a driver: see [Cars and drivers](/car-rental-ho-chi-minh-city) and [self-drive or with a driver in HCMC](/huong-dan/thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm).",
+            "Whether your travel insurance covers a rental car: only your insurer can answer that, so get its answer in writing."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How much does it cost to rent a self-drive car in Hanoi?",
+      "a": "Self-drive car rental in Hanoi is priced per 24-hour day. The price depends on the model, the host and the season. A VinFast VF 3 is among the cheapest cars listed, and a 7-seater costs about twice as much. The price table in this guide gives listed day rates with their sources and dates. Fuel or charging is usually extra, and holiday and Tết prices are higher than normal rates."
+    },
+    {
+      "q": "Thue xe VinFast tu lai Ha Noi: which models can I rent?",
+      "a": "The VinFast cars most often listed for self-drive rental in Hanoi are the VF 3, a 4-seat automatic electric car, and the VF 5. Apps such as 8Car and Sigo list both. The renter pays for charging and must return the VinFast at the charge level it had at pickup, or pay the owner the difference. Idle fees at VinFast chargers are also the renter's cost."
+    },
+    {
+      "q": "Can a foreigner rent a self-drive car in Hanoi?",
+      "a": "A foreigner can rent a self-drive car in Hanoi, but must hold a licence that is valid in Vietnam. Under Circular 108/2026/TT-BCA, a foreign national licence must be exchanged for a Vietnamese one. The exception is a treaty Vietnam has joined, such as the 1968 Vienna Convention on international permits. Some hosts also ask for a Vietnamese ID card, so check that each listing accepts a passport."
+    },
+    {
+      "q": "Is an international driving permit valid in Vietnam?",
+      "a": "An international driving permit is valid in Vietnam only if it was issued under the 1968 Vienna Convention, and you must carry it with your home licence. Viet Nam News reported in May 2026 that permits from countries that signed only the 1949 Convention, such as the US, Canada and Australia, are not valid in Vietnam. A permit issued by Vietnam itself is not valid inside Vietnam."
+    },
+    {
+      "q": "I'm visiting Hanoi with a US driving licence and want to drive to Ninh Binh. Can I rent a car and drive myself?",
+      "a": "With only a US licence, you cannot legally drive a rental car from Hanoi to Ninh Binh. The US issues international permits under the 1949 Convention, which Vietnam does not recognise. Under Decree 168/2024/ND-CP, driving a car without a valid licence carries one of the highest licence fines. For a short visit, book a car with a driver. If you live in Vietnam, exchange your US licence for a Vietnamese one."
+    },
+    {
+      "q": "I want to rent a VinFast electric scooter in Hanoi, not a car. Where should I look?",
+      "a": "A VinFast electric scooter is a motorbike rental, not a self-drive car rental, and the licence rules and prices are different. eno.vn's guide to renting a motorbike in Hanoi covers prices, deposits and licences. HIMOTO, an official eno.vn partner, rents motorbikes and e-bikes in Hanoi. Check that your licence covers the scooter's class before you ride."
+    },
+    {
+      "q": "What deposit do Hanoi self-drive car rentals ask for?",
+      "a": "The deposit for a Hanoi self-drive car rental is set by each host. On apps it is often cash or a motorbike of similar value. Local garages usually ask for much more than app hosts. The section on where to rent gives the listed amounts with their sources. Some hosts keep the renter's passport or ID card during the rental, so ask about this before booking."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Thông tư 108/2026/TT-BCA quy định sát hạch, cấp giấy phép lái xe và giấy phép lái xe quốc tế",
+      "publisher": "LuatVietnam (text of the Ministry of Public Security circular)",
+      "url": "https://luatvietnam.vn/giao-thong/thong-tu-108-2026-tt-bca-quy-dinh-sat-hach-cap-giay-phep-lai-xe-va-giay-phep-lai-xe-quoc-te-438989-d1.html"
+    },
+    {
+      "title": "Toàn văn Nghị định 168/2024/NĐ-CP quy định xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ",
+      "publisher": "Xây dựng chính sách, Government of Vietnam",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm"
+    },
+    {
+      "title": "Luật Trật tự, an toàn giao thông đường bộ 2024, Điều 62",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-62"
+    },
+    {
+      "title": "Using the roads in Việt Nam as a foreigner",
+      "publisher": "Viet Nam News",
+      "url": "https://ovietnam.vietnamnews.vn/using-the-roads-in-viet-nam-as-a-foreigner-post403523.html"
+    },
+    {
+      "title": "Cho thuê xe VinFast VF3 2026 tự lái tại Ba Đình, Hà Nội",
+      "publisher": "8Car",
+      "url": "https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329"
+    },
+    {
+      "title": "Cho thuê xe VinFast VF3 2025 tự lái tại Từ Liêm, Hà Nội",
+      "publisher": "8Car",
+      "url": "https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-308"
+    },
+    {
+      "title": "Cho thuê xe Vinfast VF5 tự lái giá chỉ từ 650k/ngày",
+      "publisher": "Sigo",
+      "url": "https://sigo.vn/news/thue-xe-vinfast-vf5-tu-lai"
+    },
+    {
+      "title": "Thuê xe tự lái VinFast Hà Nội",
+      "publisher": "Car Match",
+      "url": "https://www.carmatch.vn/thue-xe-tu-lai-vinfast-ha-noi/"
+    },
+    {
+      "title": "Top 12 đơn vị cho thuê xe tự lái Hà Nội chất lượng, uy tín",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/"
+    },
+    {
+      "title": "Thuê xe tự lái trên MoMo cùng Mioto",
+      "publisher": "MoMo",
+      "url": "https://momo.vn/thue-xe-tu-lai"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners"
+  ],
+  "lastChecked": "2026-12-20",
+  "images": {
+    "hero": {
+      "id": "3fbd79704dabe424e8a3c411af00f893bdd5b4f55ac8249335eeca157c470d15",
+      "w": 1672,
+      "h": 941,
+      "alt": "A compact car, oversized key and travel bag sit beside a leafy Hanoi streetscape and a lakeside pavilion.",
+      "caption": "Self-drive car rental in Hanoi."
+    },
+    "figures": [
+      {
+        "id": "f7caba71b0b894e716c7b24118922ad53f4325e26f8bba770841d1df60478f32",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-rent",
+        "alt": "A hand offers a key above a compact car, with a magnifying glass highlighting its front wheel.",
+        "caption": "Collecting the keys and checking the rental car."
+      }
+    ]
+  }
+}
