@@ -264,7 +264,9 @@ function chainCalls(src, i) {
         if (src[j] === '<') depth++
         else if (src[j] === '>' && src[j - 1] !== '=' && --depth === 0) break
       }
-      if (j < src.length) { i = j + 1; skipSpace() }
+      if (j >= src.length) return [...calls, UNBALANCED] // never closes: fail closed, as for brackets
+      i = j + 1
+      skipSpace()
     }
     if (src[i] === '(') { calls.push(name); if (!skipBalanced()) return [...calls, UNBALANCED] }
   }
@@ -285,6 +287,7 @@ function reads8(src) {
     '(tx ?? db8).orm.public.Listing.where({}).first()',
     'tx8.orm\n  .public.Seller.where({}).all()',
     "db8.orm.public.Listing.where((l) => l.title.like('x",
+    'db8.orm.public.Listing.where({}).first<{ id: string',
   ]
   const mustNot = [
     "await db8.orm.public.Listing.where({ id }).updateAll({ status: 'sold' })\nawait Promise.all([x])\nconst y = rows.first()",
