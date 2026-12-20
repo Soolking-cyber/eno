@@ -54,7 +54,8 @@ beforeAll(async () => {
   await db7.profile.createMany({ data: [{ id: P(1), email: 'visa@desk.test' }, { id: P(2), email: 'trips@desk.test' }, { id: P(3), email: 'shop@mail.test', accountType: 'business' }] })
   const cats = ['rentals', 'teachers', 'electronics', 'furniture-appliances', 'tickets-travel', 'jobs', 'vehicles', 'services']
   await db7.category.createMany({ data: cats.map((slug) => ({ id: `cat-${slug}`, name: slug, nameVi: slug, slug, icon: 'i', color: 'c' })) })
-  type L = { id: string; sellerId: string; cat: string; rank: number; price?: number; type?: string; condition?: string | null; sub?: string | null; title?: string; cover?: number; status?: string; affiliateUrl?: string | null; city?: string; brand?: string; model?: string; video?: string; building?: string; location?: string; district?: string | null }
+  type L = { id: string; sellerId: string; cat: string; rank: number; price?: number; type?: string; condition?: string | null; sub?: string | null; title?: string; cover?: number; status?: string; affiliateUrl?: string | null; city?: string; brand?: string; model?: string; video?: string; building?: string; location?: string; district?: string | null
+    featured?: boolean; market?: string; attributes?: string; facetTokens?: string; postedAt?: Date; areaM2?: number; year?: number }
   const rows: L[] = []
   const sellers = new Map<string, string | null>()
   const add = (sellerId: string, owner: string | null, n: number, f: (i: number) => Omit<L, 'id' | 'sellerId'>) => {
@@ -85,22 +86,25 @@ beforeAll(async () => {
     add(c, null, n, (i) => ({ cat: 'tickets-travel', sub: 'esim', rank: 0.97 - i / 100, price: c === 'esim-mobi' && i === 1 ? 0 : 100_000 + i }))
   }
   for (const b of JOB_SELLER_IDS.slice(0, 3)) add(b, null, 4, (i) => ({ cat: 'jobs', rank: 0.96 - i / 100, price: i === 0 ? 0 : 9_000_000, type: 'job', title: i === 1 ? 'English teacher wanted' : undefined }))
-  for (const v of SHARED_SEAT_SELLERS['vehicle-rentals']!.slice(0, 2)) add(v, null, 4, (i) => ({ cat: 'vehicles', sub: 'motorbike-rental', rank: 0.93 - i / 100 }))
+  for (const v of SHARED_SEAT_SELLERS['vehicle-rentals']!.slice(0, 2)) add(v, null, 4, (i) => ({ cat: 'vehicles', sub: 'motorbike-rental', rank: 0.93 - i / 100, year: i === 0 ? 2019 : i === 1 ? 2012 : undefined }))
   // Second-hand goods, ranked BELOW every seller the window keeps: the goods seats must fetch them in.
   for (let g = 0; g < 5; g++) add(`goods-${g}`, null, 6, (i) => ({ cat: g % 2 ? 'furniture-appliances' : 'electronics', type: 'sell', condition: 'used', rank: 0.3 - g / 100 - i / 1000 }))
   // HOT goods: four second-hand shops ranked INSIDE the window, in Hà Nội only (every other row is in HCMC) — with them the
   // window already offers goods from four shops and the engine reads nothing more (production's usual case).
   for (let g = 0; g < 4; g++) add(`hot-${g}`, null, 8, (i) => ({ cat: 'furniture-appliances', type: 'sell', condition: 'used', rank: 0.985 - g / 1000 - i / 10_000, city: 'Hà Nội' }))
   // Phones by brand and model (`brand`, `model`, and `line` = a model of "1" or "1 …").
-  add('phones', null, 4, (i) => ({ cat: 'electronics', type: 'sell', condition: 'new', rank: 0.6 - i / 1000, brand: 'apple', model: ['iphone-14', 'iphone-14', '1', '1 ben-thanh'][i] }))
+  add('phones', null, 4, (i) => ({ cat: 'electronics', type: 'sell', condition: 'new', rank: 0.6 - i / 1000, brand: 'apple', model: ['iphone-14', 'iphone-14', '1', '1 ben-thanh'][i],
+    featured: i === 0, market: i === 1 ? 'low' : i === 2 ? 'high' : undefined }))
   // Rentals the district pages read (districtScopeForSlug): District 7 homes and a room with no subcategory, a motorbike
   // rental there (not a place: RENTAL_PLACES drops it), a "District 70" the digit guard must not count as District 7,
   // Bình Thạnh, and a district no curated slug names (Hoàn Kiếm, matched by the names the database holds).
   add('d7home', null, 7, (i) => ({
     cat: 'rentals', rank: 0.7 - i / 1000, sub: i < 4 ? 'apartment-rental' : i === 5 ? 'motorbike-rental' : null,
     district: i === 6 ? 'District 70' : 'Quận 7',
+    attributes: i === 0 ? '{"bedrooms":"2"}' : i === 3 ? '{"bedrooms":"3"}' : undefined, facetTokens: i === 1 ? '|furnished:yes|' : undefined,
+    areaM2: i === 2 ? 50 : i === 3 ? 120 : undefined,
   }))
-  add('bthome', null, 3, (i) => ({ cat: 'rentals', rank: 0.69 - i / 1000, sub: 'house-rental', district: 'Bình Thạnh' }))
+  add('bthome', null, 3, (i) => ({ cat: 'rentals', rank: 0.69 - i / 1000, sub: 'house-rental', district: 'Bình Thạnh', postedAt: new Date('2020-01-01T00:00:00Z') }))
   add('hkhome', null, 3, (i) => ({ cat: 'rentals', rank: 0.68 - i / 1000, sub: 'room-rental', district: 'Hoàn Kiếm', city: 'Hà Nội' }))
   add('tdhome', null, 2, (i) => ({ cat: 'rentals', rank: 0.67 - i / 1000, sub: 'apartment-rental', district: 'Thảo Điền' }))
   // A new-stock shop in a goods category — for sale, not second-hand: never a goods seat.
@@ -116,7 +120,9 @@ beforeAll(async () => {
       searchText: (r.title ?? `T ${r.id}`).toLowerCase(), // what a text search reads (feed-query.ts)
       description: 'd', location: r.location ?? 'l', city: r.city ?? 'Hồ Chí Minh', brandSlug: r.brand ?? null, model: r.model ?? null,
       video: r.video ?? null, buildingKey: r.building ?? null, district: r.district !== undefined ? r.district : r.id.length % 2 ? 'Quận 1' : null, images: img(r.cover ?? r.id.length * 31),
-      affiliateUrl: r.affiliateUrl ?? null, lat: r.rank > 0.9 ? 10.77 : null,
+      affiliateUrl: r.affiliateUrl ?? null, lat: r.rank > 0.9 ? 10.77 : null, featured: r.featured ?? false, marketPosition: r.market ?? null,
+      attributes: r.attributes ?? null, facetTokens: r.facetTokens ?? null, areaM2: r.areaM2 ?? null, year: r.year ?? null,
+      ...(r.postedAt ? { postedAt: r.postedAt } : {}),
     })),
   })
 }, 60_000)
@@ -213,17 +219,25 @@ describe('the API\'s feed filters, through both engines', () => {
   const QUERIES = [
     '', 'q=Duplex', 'q=zzzz-matches-nothing', 'priceMin=100000&priceMax=900000', 'category=rentals', 'category=rentals&district=d7',
     'category=rentals&district=binh-thanh', 'district=hoan-kiem', 'category=teachers&district=d7',
-    'province=ho-chi-minh', 'type=sell&condition=used', 'condition=new', 'seller=wall', 'excludeSeller=wall', 'hasVideo=1', 'featured=1',
-    'deal=1', 'brand=apple', 'brand=apple&model=iphone-14', 'subcategory=esim', 'verified=true', 'category=teachers', 'ward=thao-dien',
+    'province=ho-chi-minh', 'type=sell&condition=used', 'condition=new', 'seller=wall', 'excludeSeller=wall', 'hasVideo=1', 'featured=true',
+    'deal=good', 'brand=apple', 'brand=apple&model=iphone-14', 'subcategory=esim', 'verified=true', 'category=teachers', 'ward=thao-dien',
     'building=sunrise-city', 'line=1', 'match=any&q=home', 'category=jobs&q=teacher', 'category=electronics&priceMax=600000',
-    'category=rentals&homes=1',
+    'category=rentals&homes=1', 'category=rentals&kind=places', 'category=rentals&attr_bedrooms=2', 'category=rentals&attr_furnished=yes',
+    'category=rentals&attr_posted=7d', 'category=rentals&range_areaM2=30-80', 'category=vehicles&range_year=2018-',
   ]
   /** Filters the seed gives rows to: each must FIND some, or a translation that matches nothing would pass as parity. */
   const FINDS = new Set(['', 'q=Duplex', 'priceMin=100000&priceMax=900000', 'category=rentals', 'province=ho-chi-minh', 'type=sell&condition=used',
-    'category=rentals&district=d7', 'category=rentals&district=binh-thanh', 'district=hoan-kiem', 'category=teachers&district=d7', 'featured=1',
-    'deal=1', 'verified=true', 'category=jobs&q=teacher', 'category=electronics&priceMax=600000',
+    'category=rentals&district=d7', 'category=rentals&district=binh-thanh', 'district=hoan-kiem', 'category=teachers&district=d7', 'featured=true',
+    'deal=good', 'verified=true', 'category=jobs&q=teacher', 'category=electronics&priceMax=600000',
     'condition=new', 'seller=wall', 'excludeSeller=wall', 'hasVideo=1', 'brand=apple', 'brand=apple&model=iphone-14', 'subcategory=esim',
-    'category=teachers', 'ward=thao-dien', 'building=sunrise-city', 'line=1', 'match=any&q=home', 'category=rentals&homes=1'])
+    'category=teachers', 'ward=thao-dien', 'building=sunrise-city', 'line=1', 'match=any&q=home', 'category=rentals&homes=1', 'category=rentals&kind=places',
+    'category=rentals&attr_bedrooms=2', 'category=rentals&attr_furnished=yes', 'category=rentals&attr_posted=7d', 'category=rentals&range_areaM2=30-80',
+    'category=vehicles&range_year=2018-'])
+  /** What each filter must keep (exactly these ids) — the cases where a dropped parameter would still pass parity. */
+  const EXACT: Record<string, string[]> = {
+    'featured=true': ['phones-00'], 'deal=good': ['phones-01'], 'category=rentals&attr_bedrooms=2': ['d7home-00'],
+    'category=rentals&attr_furnished=yes': ['d7home-01'], 'category=rentals&range_areaM2=30-80': ['d7home-02'],
+  }
   it.each(QUERIES)('?%s', async (qs) => {
     const { where } = await buildFeedFilters(new URLSearchParams(qs))
     const opts = { sharedSeats: true, teachers: true } as const
@@ -239,6 +253,12 @@ describe('the API\'s feed filters, through both engines', () => {
     if (qs === 'brand=apple&model=iphone-14') expect(heads).toEqual(['phones-00', 'phones-01']) // best rank first
     if (qs === 'line=1') expect(new Set(heads)).toEqual(new Set(['phones-02', 'phones-03']))
     if (qs === 'category=rentals&district=d7') expect(heads.includes('d7home-00') && !heads.includes('d7home-06')).toBe(true)
+    if (EXACT[qs]) expect(heads).toEqual(EXACT[qs])
+    if (qs === 'category=rentals&kind=places') expect(heads.includes('d7home-04') && !heads.includes('d7home-05')).toBe(true)
+    if (qs === 'category=rentals&attr_posted=7d') expect(heads.length > 0 && !heads.some((id) => id.startsWith('bthome-'))).toBe(true)
+    if (qs === 'category=vehicles&range_year=2018-') expect(heads.length === 2 && heads.every((id) => id.endsWith('-00'))).toBe(true) // each storefront's 2019 row
+    if (qs === 'hasVideo=1') expect(heads.every((id) => id.endsWith('-00'))).toBe(true)
+    if (qs === 'condition=new') expect(heads.every((id) => /^(phones|newstock)-/.test(id))).toBe(true)
     if (qs === 'district=hoan-kiem') expect(new Set(heads.map(sellerOf))).toEqual(new Set(['hkhome']))
     if (qs === 'category=jobs&q=teacher') expect(heads.every((id) => id.endsWith('-01'))).toBe(true)
     if (qs === 'q=Duplex') expect(heads.length > 0 && heads.every((id) => id.startsWith('wall-'))).toBe(true)

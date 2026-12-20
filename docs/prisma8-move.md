@@ -326,3 +326,10 @@ two phase-2 reads is stated where it lives; every API filter case that the seed 
 - Limit: the `/c/...` page cases compose the pages' own helpers in the test; a clause a page adds later is not covered
   until it is added there. `single()` compiles the caller's filter too, so such a refusal fails the page.
 - `db8` queries through Prisma 7's pg pool (`src/lib/db8.ts`): the fan-out adds no connections.
+
+**Gate 5 CONFIRMED (committed 2bd4217dc, rebased onto deps-major1 cf47d4a79); its points, answered after:**
+- `featured=1` and `deal=1` were not values the API reads (it reads `featured=true`, `deal=good`): those cases filtered
+  nothing. Fixed, and the API shapes no case had run are added — places-only rentals, `attr_*` (`attributes` contains a
+  quoted pair, or `facetTokens`), `attr_posted` (`postedAt: { gte: Date }`), `range_areaM2`, `range_year` — each with the
+  rows it must keep asserted exactly or what it must drop (53 cases).
+- The card read's retry skips a STALL (pool-acquire, query or statement timeout: tested) and retries only a blip.

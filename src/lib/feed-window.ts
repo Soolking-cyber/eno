@@ -245,6 +245,9 @@ export async function windowCards(ids: readonly string[], scoped: Prisma.Listing
     Promise.resolve(select8From7('Listing', db8.orm.public.Listing.where((l) => l.id.in([...ids])), LISTING_CARD_SELECT).all()) as unknown as Promise<FeedCardRow[]>,
   ])
   const [live, rows] = await read().catch((e: unknown) => {
+    // ⚠️ A STALL IS NOT RETRIED (gate 2026-12-21): a pool or statement timeout means the database is short, and a second
+    // wait would double the visitor's and add load where there is least room. Only a blip (a reset connection) is.
+    if (/time(d)?\s?out|canceling statement/i.test(e instanceof Error ? e.message : String(e))) throw e
     console.error('[feed-window] card read failed — trying once more', e)
     return read()
   })

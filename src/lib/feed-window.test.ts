@@ -45,7 +45,7 @@ vi.mock('./db8', () => ({
 }))
 type Chain = { where?: any; orderBy?: unknown; take?: number; skip?: number; select?: unknown }
 /** Faults a case injects: a filter the compiler refuses (thrown while the query is BUILT), a failed card read. */
-const fault: { refuse: ((where: string) => boolean) | null; cards: number } = { refuse: null, cards: 0 }
+const fault: { refuse: ((where: string) => boolean) | null; cards: number; message: string } = { refuse: null, cards: 0, message: 'connection reset' }
 const seen = new Map<string, any>()
 const seenSlugs = new Set<string>()
 const cardReads: Array<{ kind: 'scope' | 'cards'; where: any }> = []
@@ -80,7 +80,7 @@ function listing(q: Chain): any {
         cardReads.push({ kind, where: q.where })
         if (kind === 'cards' && fault.cards > 0) {
           fault.cards--
-          throw new Error('connection reset')
+          throw new Error(fault.message)
         }
         const live = ids.filter((id) => seen.has(id) && !(kind === 'scope' && unpublished.has(id)))
         return kind === 'scope' ? live.map((id) => ({ id })) : live.map((id) => seen.get(id))
@@ -123,6 +123,7 @@ beforeEach(() => {
   unpublished.clear()
   fault.refuse = null
   fault.cards = 0
+  fault.message = 'connection reset'
 })
 
 /**
@@ -208,6 +209,15 @@ describe('diverseFeedWindow', () => {
     expect(await diverseFeedWindow({ status: 'active' }, RANK_DESC)).toHaveLength(60)
     expect(cardReads.filter((r) => r.kind === 'cards')).toHaveLength(2)
     err.mockRestore()
+  })
+
+  it('a card read that TIMED OUT is not tried again: a stalled database gets no second wait', async () => {
+    groupBy.mockResolvedValue([{ sellerId: 'a' }, { sellerId: 'b' }])
+    findMany.mockImplementation(async ({ where }: any) => stock(where?.AND?.[1]?.sellerId ?? 'x', 30))
+    fault.cards = 1
+    fault.message = 'timeout exceeded when trying to connect'
+    await expect(diverseFeedWindow({ status: 'active' }, RANK_DESC)).rejects.toThrow('timeout exceeded')
+    expect(cardReads.filter((r) => r.kind === 'cards')).toHaveLength(1)
   })
 
   it('⛔ a card read that fails twice fails the request — and is not memoized: the next request builds again', async () => {
