@@ -84,8 +84,10 @@ export function useHeadingCount(): Published {
   return useContext(ValueContext)
 }
 
-/** The heading line's count type (HeadingCount, below) — exported for its test. */
-export const HEADING_COUNT_TYPE = 'max-w-[40%] shrink-0 truncate text-t-meta tabular-nums text-muted-foreground'
+/** The heading line's count type (HeadingCount, below) — exported for its test. ⛔ No width cap since 2026-12-20 (owner-approved, the
+ *  10/10 hub's question 43: the heading WHOLE with the count at its line's end): the count never shrinks and never wraps; the
+ *  heading beside it is sized to fit (globals.css `.rentals-heading-line`). */
+export const HEADING_COUNT_TYPE = 'shrink-0 truncate text-t-meta tabular-nums text-muted-foreground'
 
 /**
  * The visible count at the right end of the heading line: ⛔ A FLEX SIBLING AFTER THE HEADING (owner-approved 2026-11-14, cook r06
@@ -93,8 +95,8 @@ export const HEADING_COUNT_TYPE = 'max-w-[40%] shrink-0 truncate text-t-meta tab
  * `flex items-baseline` row: the heading `min-w-0 flex-1 truncate` (the page's one display element, 28/34), then this. DOM order
  * is visual order, and the two share a baseline at any root size with no tuned line height.
  * The meta role in the muted ink (`text-t-meta`, 13/18 — the shell's count look; it was 12px body ink), tabular figures so a
- * Show more does not wobble it. `shrink-0` + `max-w-[40%]` + `truncate`: the heading gives way first, and however large the
- * number grows the heading keeps 60% of the line.
+ * Show more does not wobble it. `shrink-0` + `truncate`: the heading gives way first. (Its `max-w-[40%]` went on 2026-12-20, hub
+ * question 43: the count is always whole at the line's end, and the heading is sized to fit beside it.)
  * ⚠️ `aria-hidden`: SellerListings keeps the announced copy (an `sr-only` live region), so a screen reader hears one count.
  * The words are the total's since build 7 (`headingCountText`, above): the seed is the scope's total alone, the same
  * expression as `serverScope.total`, so the server's words are SellerListings' first published words.

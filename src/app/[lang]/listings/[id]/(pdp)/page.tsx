@@ -55,9 +55,10 @@ import { RecentlyViewedRail } from '@/components/marketplace/recently-viewed-rai
 import { CATEGORY_COLOR_CLASSES } from '@/lib/types'
 import { Price } from '@/components/marketplace/price'
 import { Bilingual } from '@/components/marketplace/bilingual'
-import { FacetValue, facetValueStartsRaw } from './facet-value'
+import { FacetValue, facetValueParts, facetValueStartsRaw } from './facet-value'
 import { RentalAmenities, RentalCosts, RentalFactRows } from '@/components/marketplace/rental-facts'
 import { RENTAL_FACT_LABELS, amenityOptions, bedroomsOf, depositSummary, rentalCostRows, rentalFactHiddenKeys, rentalFactRows, rentalFactsApply, type FactRow } from '@/lib/rental-facts'
+import { HOME_FACT_LABELS, areaOf, bathroomsOf } from '@/lib/home-facts'
 import { VndValue } from '@/components/marketplace/rating-value'
 import { LocalizedNav } from '@/components/ui/localized-nav'
 import { minPhotosFor } from '@/lib/publish-guard'
@@ -144,7 +145,7 @@ import { isCommissionLink } from '@/lib/affiliate-commission'
 import { embeddedProductUrl } from '@/lib/affiliate-deeplink'
 import { JOB_COUNSEL, JOB_COUNSEL_INFO, JOB_COUNSEL_STRIP, JOB_EMPLOYER, JOB_HEADER, JOB_LINES, JOB_META, JOB_META_GLYPH, JOB_PRICE, JOB_PRICE_APPROX, JOB_PRICE_ROW, JOB_SALARY_TEXT, JOB_SHELF_GAP, JOB_TAGS, JOB_TAG_ROWS, JOB_TITLE, JOB_TITLE_ACTIONS, JOB_TITLE_CELL, JOB_TITLE_LINE } from '@/lib/job-sheet'
 import { JobApplyRow } from '@/components/marketplace/job-apply-row'
-import { HOST_BAND, HOST_CARD_SLOT, PAGE_TITLE, PAGE_WELL, SHEET_BAR_APPROX, SHEET_BAR_PRICE, SHEET_BAR_UNIT, SHEET_BLOCK, SHEET_CONTACT, SHEET_FACTS, SHEET_GRID_GAP, SHEET_HEAD_GAP, SHEET_PHOTO, SHEET_PLACE, SHEET_PRICE, SHEET_PRICE_APPROX, SHEET_PRICE_ROW, SHEET_PRICE_UNIT, SHEET_REPORT, SHEET_ROWS, SHEET_STAT, SHEET_STATS, SHEET_STAT_LABEL, SHEET_STAT_VALUE, SHEET_TIER_APPROX, SHEET_TIER_PRICE, SHEET_TIER_UNIT, SHEET_TITLE, SHEET_WELL, isRentalSheet, pinsRentalAction, sectionLine, sheetStatCols } from '@/lib/rental-sheet'
+import { HOST_BAND, HOST_CARD_SLOT, PAGE_TITLE, PAGE_WELL, SHEET_BAR_APPROX, SHEET_BAR_PRICE, SHEET_BAR_UNIT, SHEET_BLOCK, SHEET_CONTACT, SHEET_FACT, SHEET_FACTS, SHEET_GRID_GAP, SHEET_HEAD, SHEET_HEAD_GAP, SHEET_PHOTO, SHEET_PLACE, SHEET_PRICE, SHEET_PRICE_APPROX, SHEET_PRICE_ROW, SHEET_PRICE_UNIT, SHEET_REPORT, SHEET_ROWS, SHEET_STAT, SHEET_STATS, SHEET_STAT_LABEL, SHEET_STAT_VALUE, SHEET_TIER_APPROX, SHEET_TIER_PRICE, SHEET_TIER_UNIT, SHEET_TITLE, SHEET_WELL, isRentalSheet, pinsRentalAction, sectionLine, sheetStatCols } from '@/lib/rental-sheet'
 import { clipDescription, fillDescription, firstThatFits, titleWithPrice } from '@/lib/meta-description'
 import { brandHref, dominantCategory } from '@/lib/brand-category'
 import { isThinImport } from '@/lib/thin-import'
@@ -768,6 +769,8 @@ export default async function ListingPage({ params }: Props) {
   if (listing.engineL == null && rawListing.engineCc != null && rawListing.engineCc > 0) numericSpecs.push({ label: 'Engine', value: <><CountValue value={rawListing.engineCc} /> cc</> })
   // Floor area (the `areaM2` range column, filterable on /c/rentals) — in Details ONLY, never as a meta
   // chip: the chips sit between the title and the CTA, and every one of them is spent from the phone fold.
+  // ⛔ EXCEPT the rental sheet's phone facts line since 2026-12-20 (owner-approved, the 10/10 hub's question 44: `sheetLine`
+  // below) — Details keeps its row there too.
   const detailOnlySpecs: { label: string; value: ReactNode }[] = []
   if (rawListing.areaM2 != null && rawListing.areaM2 > 0) detailOnlySpecs.push({ label: 'Area', value: <><CountValue value={rawListing.areaM2} /> m²</> })
   // ⛔ THE PROVIDER'S LICENCE ON AN e-VISA OR LEGAL & PERMITS LISTING (owner, 2026-10-14): its registered name and licence
@@ -1295,6 +1298,38 @@ export default async function ListingPage({ params }: Props) {
   const sheetStatKeys = new Set(sheetStats.map((st) => st.key))
   const placeOnMap = rentalSheet && showMap && facts.some((f) => f.key === 'place')
   const sheetQuiet = rentalSheet ? facts.filter((f) => !sheetStatKeys.has(f.key) && !(placeOnMap && f.key === 'place')) : []
+  /**
+   * ⛔ THE SHEET'S FACTS LINE, IN INK (owner-approved 2026-12-20, the 10/10 hub's question 44, cook r14b "rental-c2", blind-judged
+   * +0.34 to +0.41 over live — src/lib/rental-sheet.ts SHEET_FACTS has the whole rule; it reverses there build 7's grey quiet
+   * line and its "never one more, never one less"): the bedroom fact (or Studio) where the quiet line held it, then the home's
+   * STORED bathrooms, area and furnishing (src/lib/home-facts.ts; each as its Details row prints it, and Details keeps its rows),
+   * then the rest of what the quiet line held — Fixed price, a deposit as an amount, a floor word, the place where no map is
+   * drawn, the saved/views proof — but NOT "Posted … ago": the date leaves the phone's sheet (the approved pictures; from md the
+   * facts line keeps it). Only where the rental facts apply (`factsApply`, the bedroom fact's own rule): a wanted ad's or a
+   * foreign-currency row's stored counts stay in Details alone.
+   */
+  const sheetHomeFacts: { key: string; node: ReactNode }[] = []
+  if (rentalSheet && factsLine && factsApply) {
+    const baths = bathroomsOf(listing.attributes)
+    if (baths) sheetHomeFacts.push({ key: 'bathrooms', node: baths === '1'
+      ? <Bilingual en={HOME_FACT_LABELS.bathroomOne.label} vi={HOME_FACT_LABELS.bathroomOne.labelVi} />
+      : <Bilingual en={HOME_FACT_LABELS.bathroomsN.label} vi={HOME_FACT_LABELS.bathroomsN.labelVi} values={{ n: baths }} /> })
+    const area = areaOf(rawListing.areaM2)
+    if (area != null) sheetHomeFacts.push({ key: 'area', node: <><CountValue value={area} /> m²</> })
+    // The furnishing as its Details row prints it (the facet's own option pair, <FacetValue>) — only a value the facet lists: a
+    // raw word prints as stored in Details, and a seller's free text is not a fact this line states.
+    const furnishing = listing.attributes?.furnishing
+    const furnishingFacet = furnishing == null || hiddenAttrs.has('furnishing') ? undefined : detailRowLabel('furnishing', { categorySlug: rawListing.category.slug, subcategorySlug: rawListing.subcategorySlug, listingType: listing.listingType }).facet
+    const furnishingParts = furnishingFacet ? facetValueParts(furnishingFacet, furnishing) : []
+    if (furnishingFacet && furnishingParts.length > 0 && furnishingParts.every((part) => part.kind === 'option')) {
+      sheetHomeFacts.push({ key: 'furnishing', node: <FacetValue facet={furnishingFacet} value={furnishing} pageLang={pageVariant} /> })
+    }
+  }
+  const sheetLine = [
+    ...sheetQuiet.filter((f) => f.key === 'bedrooms'),
+    ...sheetHomeFacts,
+    ...sheetQuiet.filter((f) => f.key !== 'bedrooms' && f.key !== 'posted'),
+  ]
 
   /**
    * THE H1 AND THE FACTS LINE, rendered in ONE of two places in the header block below: after the price (every listing page,
@@ -1562,6 +1597,22 @@ export default async function ListingPage({ params }: Props) {
     </>
   ) : null
 
+  /**
+   * The phone storefront row (`md:hidden`; its history and its rules are the notes where every other page renders it, after
+   * `#contact` and the market price). Rendered in ONE of two DOM places below, never both: ⛔ ON THE RENTAL SHEET BEFORE `#contact`
+   * (owner-approved 2026-12-20, the 10/10 hub's question 44, cook r14b "rental-c2", blind-judged +0.34 to +0.41 over live — it
+   * reverses there the "order-7, AFTER `#contact`" ruling, the note at the mobile storefront link): the seller row, then Chat now.
+   * In the DOM, not by CSS `order` alone (the mock's way), so the reading and keyboard order are the paint order
+   * (HOST_CARD_SLOT, src/lib/rental-sheet.ts). The row itself — seller, metrics, counsel — is unchanged. Not on a linked job (its
+   * employer line is under the role, `jobTitleLine`).
+   */
+  const phoneHostRow = !isJob ? (
+    <div className={rentalSheet ? HOST_CARD_SLOT : goodsSheet ? GOODS_BAND : HOST_BAND}>
+      {detailsTwin}
+      <PdpShopLink name={listing.seller.name} avatarColor={listing.seller.avatarColor} avatarUrl={listing.seller.avatarUrl} isBusiness={listing.seller.isBusiness} businessVerified={sellerBusinessVerified} officialPartner={listing.seller.officialPartner} href={sellerHref} metrics={sellerMetricsBundle} linked={linkedSeller} partnerListingCount={partnerListingCount} unrated={sellerUnrated} linkedShop={sellerLinkedShop} variant={rentalSheet ? 'card' : goodsSheet ? 'band' : 'row'} className={goodsSheet ? (detailsTwin ? 'pt-4' : 'border-t border-border pt-4') : undefined} caption={tierLine} />
+    </div>
+  ) : null
+
   // `#contact`'s element: the pinned tier (a client PinnedRegion, which publishes its height) or the plain block.
   const ContactBlock: ElementType = pinned ? PinnedRegion : 'div'
 
@@ -1722,6 +1773,9 @@ export default async function ListingPage({ params }: Props) {
               recovered. A block "moved down" only buys the CTA anything if it moves BELOW it.
               Seller identity under the Chat button is also the marketplace convention (Shopee, Chợ
               Tốt): the buy action leads, provenance supports it.
+              ⛔ …EXCEPT ON THE RENTAL SHEET SINCE 2026-12-20 (owner-approved, the 10/10 hub's question 44, cook r14b "rental-c2",
+              blind-judged +0.34 to +0.41 over live): there the seller row renders BEFORE `#contact` (`phoneHostRow`,
+              HOST_CARD_SLOT `order-5`) — the approved pictures put the host above Chat now. Do not move it back under the CTA there.
               ⛔ DO NOT "RESTORE" THIS ABOVE THE GALLERY. The gallery is square and full-bleed by the
               owner's decision (2026-07-23/24) and is the hero; anything stacked on top of it is spent
               from the same 772px budget. (`PdpMobileBar`, which hid the tab bar on this page, was deleted deliberately
@@ -1804,8 +1858,9 @@ export default async function ListingPage({ params }: Props) {
                   jobs; it reverses P-HIER there — the role is the page's one display line, a pay follows at 22; job-sheet.ts).
                   ⛔ On the rental sheet below md: title → metadata → price (owner-approved 2026-11-14, cook r05 "rental-c"; the
                   note at `headTitle`). */}
-              {/* The goods sheet: 4px between the head's lines below md (GOODS_HEAD). */}
-              <div className={cn('order-3 flex flex-col gap-2', goodsSheet && GOODS_HEAD)}>
+              {/* The goods sheet: 4px between the head's lines below md (GOODS_HEAD). The rental sheet: 24px under the photo below md
+                  (SHEET_HEAD — owner-approved 2026-12-20, hub question 44: the approved picture's rhythm). */}
+              <div className={cn('order-3 flex flex-col gap-2', goodsSheet && GOODS_HEAD, rentalSheet && SHEET_HEAD)}>
                 {/* THE COMPACT JOB HEADER (owner, 2026-09-30, P-JOB): with no poster gallery on a linked
                     job, Share / Save / Edit lose the photo they were overlaid on, so they sit here in
                     their labelled (non-overlay) form, beside a plain 'Job posting' kicker. The overlay
@@ -1922,12 +1977,20 @@ export default async function ListingPage({ params }: Props) {
                 </div>
                 )}
 
-                {/* The rental sheet's phone facts (build 7; `sheetStats` above, SHEET_FACTS in src/lib/rental-sheet.ts): the quiet line
-                    4px under the price, then the row of figures between hairlines. Each figure and its label are the picture of one
-                    fact; a screen reader hears that fact in the facts line's own words (the sr-only node). Display:none from md. */}
-                {sheetQuiet.length > 0 && (
+                {/* The rental sheet's phone facts (`sheetLine` and `sheetStats` above, SHEET_FACTS in src/lib/rental-sheet.ts): the ink
+                    facts line 2px under the price's box (owner-approved 2026-12-20, hub question 44 — the grey quiet line until then),
+                    then the row of figures between hairlines. Each fact and its dot are one box (SHEET_FACT, the goods sheet's rule), so
+                    a narrow phone breaks the line BETWEEN facts; the seller's free-text condition stays loose. Each figure and its label
+                    are the picture of one fact; a screen reader hears that fact in the facts line's own words (the sr-only node).
+                    Display:none from md. */}
+                {sheetLine.length > 0 && (
                   <p data-sheet-facts="" data-fab-avoid className={SHEET_FACTS}>
-                    {sheetQuiet.map((f, i) => <Fragment key={f.key}>{f.node}{i < sheetQuiet.length - 1 ? FACT_SEP : null}</Fragment>)}
+                    {sheetLine.map((f, i) => {
+                      const dot = i < sheetLine.length - 1 ? FACT_DOT : null
+                      return f.key === 'condition'
+                        ? <Fragment key={f.key}>{f.node}{dot}{dot ? ' ' : null}</Fragment>
+                        : <Fragment key={f.key}><span className={SHEET_FACT}>{f.node}{dot}</span>{dot ? ' ' : null}</Fragment>
+                    })}
                   </p>
                 )}
                 {sheetStats.length > 0 && (
@@ -1964,8 +2027,13 @@ export default async function ListingPage({ params }: Props) {
 
               {/* 6 — Contact + offer (auth-gated; number never in this payload). The mobile action
                   bar mirrors these CTAs and scrolls here (#contact) for "Make offer". */}
+              {/* ⛔ THE RENTAL SHEET'S SELLER ROW, BEFORE `#contact` (owner-approved 2026-12-20, the 10/10 hub's question 44 —
+                  `phoneHostRow` above `return`; HOST_CARD_SLOT): 24px under the head, Chat now 16px under it. Every other page
+                  renders the row after `#contact` and the market price, below. */}
+              {rentalSheet && phoneHostRow}
               {/* `data-no-pin`: an e-visa listing's action follows its disclaimer and is never mirrored by the pinned bar (pdp-action-bar.tsx). */}
-              {/* The rental sheet: Chat now 16px under the head below md (SHEET_CONTACT) — in flow only; pinned, it is the tier. */}
+              {/* The rental sheet: Chat now 16px under the seller row below md (SHEET_CONTACT; under the head until 2026-12-20) — in flow
+                  only; pinned, it is the tier. */}
               {/* ⛔ THE GOODS SHEET'S PINNED TIER (owner-approved 2026-11-14, cook r06 "item"; `pinned`): the same block, the same DOM
                   place (after the facts line, before the seller — the reading and Tab order), rendered by PinnedRegion with
                   `data-pin-action` and PIN_TIER's classes, which fix it at the bottom edge below md outside the store apps; it
@@ -2113,12 +2181,9 @@ export default async function ListingPage({ params }: Props) {
                   Since build 7 (owner-approved 2026-11-15 (build 7), cook r07 "item") the pinned tier's line is the band's last line
                   where Seller information does not hold it (`tierLine`, PdpShopLink `caption`). */}
               {/* ⛔ Not on a linked job (owner-approved 2026-11-14, cook r06 jobs): its employer line is under the role (`jobTitleLine`). */}
-              {!isJob && (
-              <div className={rentalSheet ? HOST_CARD_SLOT : goodsSheet ? GOODS_BAND : HOST_BAND}>
-                {detailsTwin}
-                <PdpShopLink name={listing.seller.name} avatarColor={listing.seller.avatarColor} avatarUrl={listing.seller.avatarUrl} isBusiness={listing.seller.isBusiness} businessVerified={sellerBusinessVerified} officialPartner={listing.seller.officialPartner} href={sellerHref} metrics={sellerMetricsBundle} linked={linkedSeller} partnerListingCount={partnerListingCount} unrated={sellerUnrated} linkedShop={sellerLinkedShop} variant={rentalSheet ? 'card' : goodsSheet ? 'band' : 'row'} className={goodsSheet ? (detailsTwin ? 'pt-4' : 'border-t border-border pt-4') : undefined} caption={tierLine} />
-              </div>
-              )}
+              {/* ⛔ …AND ON THE RENTAL SHEET IT IS NOT HERE: since 2026-12-20 (owner-approved, the 10/10 hub's question 44) it renders
+                  BEFORE `#contact` (`{rentalSheet && phoneHostRow}`, above) — `phoneHostRow` is built once, above `return`. */}
+              {!rentalSheet && phoneHostRow}
 
               {/* 9 — ONE trust block: the scam warning, with the reports-and-disputes row folded in
                   as its second line (owner, 2026-08-11). The separate order-7 protections row is GONE —

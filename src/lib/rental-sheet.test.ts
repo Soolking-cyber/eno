@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
-  HOST_BAND, HOST_CARD_SLOT, PAGE_TITLE, SHEET_BAR_APPROX, SHEET_BAR_PRICE, SHEET_FACTS, SHEET_PHOTO, SHEET_PLACE, SHEET_PRICE,
-  SHEET_PRICE_ROW, SHEET_ROWS, SHEET_STATS, SHEET_TIER_APPROX, SHEET_TITLE, isRentalSheet, pinsRentalAction, sheetStatCols,
+  HOST_BAND, HOST_CARD_SLOT, PAGE_TITLE, SHEET_BAR_APPROX, SHEET_BAR_PRICE, SHEET_CONTACT, SHEET_FACT, SHEET_FACTS, SHEET_HEAD, SHEET_PHOTO,
+  SHEET_PLACE, SHEET_PRICE, SHEET_PRICE_ROW, SHEET_ROWS, SHEET_STATS, SHEET_TIER_APPROX, SHEET_TITLE, isRentalSheet, pinsRentalAction, sheetStatCols,
 } from './rental-sheet'
 
 /**
@@ -61,9 +61,11 @@ describe('pinsRentalAction — the tier only where #contact is Chat now and its 
 })
 
 describe('below md only — from md the page paints as before', () => {
-  it('the H1: the section role below md on a 312px measure, and from md exactly what every other page paints there', () => {
+  // ⛔ The full column since 2026-12-20 (owner-approved, the 10/10 hub's question 44 — it reverses build 7's 312px measure).
+  it('the H1: the section role below md on the column\'s FULL width (no measure, never clamped), and from md exactly what every other page paints there', () => {
     // PAGE_TITLE at md+: 24px (sm:text-2xl), leading-tight, bold, foreground, no tracking.
-    expect(words(SHEET_TITLE)).toEqual(expect.arrayContaining(['text-t-h2', 'font-bold', 'text-foreground', '[overflow-wrap:anywhere]', 'max-md:max-w-78', 'max-md:text-pretty', 'md:text-2xl', 'md:leading-tight', 'md:tracking-normal']))
+    expect(words(SHEET_TITLE)).toEqual(expect.arrayContaining(['text-t-h2', 'font-bold', 'text-foreground', '[overflow-wrap:anywhere]', 'max-md:text-pretty', 'md:text-2xl', 'md:leading-tight', 'md:tracking-normal']))
+    expect(SHEET_TITLE).not.toMatch(/max-w-|line-clamp|truncate|nowrap/)
     expect(words(PAGE_TITLE)).toEqual(expect.arrayContaining(['sm:text-2xl', 'sm:leading-tight', 'font-bold', 'text-foreground']))
     expect(words(SHEET_TITLE).filter((c) => !c.startsWith('max-md:') && !c.startsWith('md:'))).toEqual(['text-t-h2', 'font-bold', 'text-foreground', '[overflow-wrap:anywhere]'])
   })
@@ -75,6 +77,11 @@ describe('below md only — from md the page paints as before', () => {
     for (const c of [SHEET_FACTS, SHEET_STATS, SHEET_PLACE]) expect(words(c)).toContain('md:hidden')
     expect(words(SHEET_FACTS)).not.toEqual(expect.arrayContaining(['truncate']))
     expect(SHEET_FACTS).not.toMatch(/nowrap|truncate|line-clamp/)
+    // ⛔ The ink facts line since 2026-12-20 (owner-approved, the 10/10 hub's question 44 — the grey 14/20 quiet line until then):
+    // 15/20 regular in ink, 2px under the price's box; each fact and its dot one box, so it breaks between facts.
+    expect(words(SHEET_FACTS)).toEqual(['md:hidden', '-mt-0.5', 'text-t-card', 'font-normal', 'text-foreground', '[overflow-wrap:anywhere]'])
+    expect(SHEET_FACTS).not.toMatch(/muted|text-sm/)
+    expect(SHEET_FACT).toBe('inline-block')
     expect(words(SHEET_STATS)).toEqual(expect.arrayContaining(['grid', 'border-y', 'border-border', 'py-4']))
     expect([sheetStatCols(2), sheetStatCols(3)]).toEqual(['grid-cols-2', 'grid-cols-3'])
     // The tier's ≈ under the figure: the meta role, its own line (the tier's price is md:hidden whole — ContactComposer).
@@ -87,8 +94,12 @@ describe('below md only — from md the page paints as before', () => {
   it('the rows and the host slot: every class max-md:, or the slot that is display:none from md', () => {
     for (const c of words(SHEET_ROWS)) expect(c).toMatch(/^max-md:/)
     expect(words(SHEET_ROWS)).toEqual(expect.arrayContaining(['max-md:[&>div]:min-h-11', 'max-md:[&>div]:items-center']))
-    expect(words(HOST_CARD_SLOT)).toEqual(['order-7', 'md:hidden'])
+    // ⛔ Before `#contact` since 2026-12-20 (owner-approved, the 10/10 hub's question 44): slot 5, 24px under the head.
+    expect(words(HOST_CARD_SLOT)).toEqual(['order-5', 'md:hidden', 'max-md:-mt-2'])
     expect(words(HOST_BAND)).toContain('md:hidden')
+    // The approved rhythm: photo 24 title (SHEET_HEAD), seller 16 Chat now (SHEET_CONTACT).
+    expect(SHEET_HEAD).toBe('max-md:-mt-2')
+    expect(SHEET_CONTACT).toBe('max-md:-mt-4')
   })
   it('the photo: the sheet starts under it on a STRAIGHT line — no rounded lip, no overlap (owner 2026-11-24, hub round 16 Q29)', () => {
     expect(SHEET_PHOTO).toBe('')
@@ -105,11 +116,12 @@ describe('page.tsx: DOM order is the phone\'s paint order', () => {
   // A linked job (never the sheet: `isJob` means no gallery) leads with its own role line instead and is pinned in
   // (pdp)/job-phone-order.contract.test.ts (cook r06 jobs, 2026-11-14) — hence `!isJob` on the other pages' branch.
   it('the head: on the sheet the title and the facts line come BEFORE the price row; on every other page after it', () => {
-    const block = PAGE.slice(PAGE.indexOf("<div className={cn('order-3 flex flex-col gap-2', goodsSheet && GOODS_HEAD)}>"), PAGE.indexOf('{/* 4 — Enforcement caution'))
+    const block = PAGE.slice(PAGE.indexOf("<div className={cn('order-3 flex flex-col gap-2', goodsSheet && GOODS_HEAD, rentalSheet && SHEET_HEAD)}>"), PAGE.indexOf('{/* 4 — Enforcement caution'))
     const sheetHead = block.indexOf('{rentalSheet && headTitle}')
     const price = block.indexOf("{priceBlock && (\n                <div className={cn('flex flex-col gap-1.5', rentalSheet && SHEET_PRICE_ROW, goodsSheet && GOODS_PRICE_ROW, isJob && JOB_PRICE_ROW)}>")
     const pageHead = block.indexOf('{!rentalSheet && !isJob && headTitle}')
     const quiet = block.indexOf('<p data-sheet-facts="" data-fab-avoid className={SHEET_FACTS}>')
+    expect(block).toContain('{sheetLine.length > 0 && (')
     const stats = block.indexOf('<ul data-sheet-stats="" className={cn(SHEET_STATS, sheetStatCols(sheetStats.length))}>')
     expect(sheetHead).toBeGreaterThan(-1)
     expect(price).toBeGreaterThan(sheetHead)
@@ -148,13 +160,52 @@ describe('page.tsx: DOM order is the phone\'s paint order', () => {
     expect(PAGE.match(/<h2 className=\{PDP_SECTION_TITLE\}><Tr text="Details" \/><\/h2>/g)).toHaveLength(1)
   })
 
-  it('the phone host row sits after #contact and the market price, and is the card on the sheet', () => {
-    const row = PAGE.indexOf('<div className={rentalSheet ? HOST_CARD_SLOT : goodsSheet ? GOODS_BAND : HOST_BAND}>')
-    expect(row).toBeGreaterThan(0)
-    expect(row).toBeGreaterThan(PAGE.indexOf('<ContactBlock id="contact"'))
-    expect(row).toBeGreaterThan(PAGE.indexOf('data-market-price'))
-    expect(row).toBeLessThan(PAGE.indexOf('<RentalCosts '))
-    expect(PAGE.slice(row, PAGE.indexOf('</div>', row))).toContain("variant={rentalSheet ? 'card' : goodsSheet ? 'band' : 'row'}")
+  // ⛔ Owner-approved 2026-12-20 (the 10/10 hub's question 44): on the sheet the seller row comes BEFORE `#contact` IN THE DOM,
+  // so the reading and keyboard order match the paint order; every other page keeps it after `#contact` and the market price.
+  it('the phone host row: built once; on the sheet rendered BEFORE #contact in the DOM, elsewhere after #contact and the market price', () => {
+    const built = PAGE.indexOf('const phoneHostRow = !isJob ? (')
+    expect(built).toBeGreaterThan(0)
+    expect(PAGE.slice(built, PAGE.indexOf(') : null', built))).toContain('<div className={rentalSheet ? HOST_CARD_SLOT : goodsSheet ? GOODS_BAND : HOST_BAND}>')
+    expect(PAGE.slice(built, PAGE.indexOf(') : null', built))).toContain("variant={rentalSheet ? 'card' : goodsSheet ? 'band' : 'row'}")
+    expect(PAGE.match(/<div className=\{rentalSheet \? HOST_CARD_SLOT : goodsSheet \? GOODS_BAND : HOST_BAND\}>/g)).toHaveLength(1)
+    // Rendered in exactly one of two places (the JSX lines themselves).
+    const sheet = PAGE.search(/^\s*\{rentalSheet && phoneHostRow\}$/m)
+    const others = PAGE.search(/^\s*\{!rentalSheet && phoneHostRow\}$/m)
+    expect(PAGE.match(/^\s*\{rentalSheet && phoneHostRow\}$/gm)).toHaveLength(1)
+    expect(PAGE.match(/^\s*\{!rentalSheet && phoneHostRow\}$/gm)).toHaveLength(1)
+    const contact = PAGE.indexOf('<ContactBlock id="contact"')
+    // The sheet: after the head and the seller caution, before #contact — DOM order, not CSS order alone.
+    expect(sheet).toBeGreaterThan(PAGE.indexOf('{/* 4 — Enforcement caution'))
+    expect(sheet).toBeLessThan(contact)
+    // Every other page: after #contact and the market price, before Costs.
+    expect(others).toBeGreaterThan(contact)
+    expect(others).toBeGreaterThan(PAGE.indexOf('data-market-price'))
+    expect(others).toBeLessThan(PAGE.indexOf('<RentalCosts '))
+    // The slot paints where it sits: before #contact's order-6.
+    expect(words(HOST_CARD_SLOT)[0]).toBe('order-5')
+    expect(PAGE).toContain("<ContactBlock id=\"contact\" data-pin-action={pinned ? '' : undefined}")
+    expect(PAGE).toContain("className={cn('order-6 scroll-mt-24', rentalSheet && !pinned && SHEET_CONTACT, pinned && PIN_TIER)}>")
+  })
+
+  // ⛔ The ink facts line (owner-approved 2026-12-20, the 10/10 hub's question 44): bedrooms (where the quiet line held them), then
+  // the stored bathrooms, area and furnishing, then the rest of the quiet line — never its "Posted … ago".
+  it('the sheet\'s facts line: bedroom fact, stored bathrooms · area · furnishing, then the rest of the quiet line — no date', () => {
+    expect(PAGE).toContain("const sheetLine = [\n    ...sheetQuiet.filter((f) => f.key === 'bedrooms'),\n    ...sheetHomeFacts,\n    ...sheetQuiet.filter((f) => f.key !== 'bedrooms' && f.key !== 'posted'),\n  ]")
+    const home = PAGE.slice(PAGE.indexOf('const sheetHomeFacts'), PAGE.indexOf('const sheetLine = ['))
+    expect(home).toContain('if (rentalSheet && factsLine && factsApply) {')
+    const at = (k: string) => home.indexOf(`key: '${k}'`)
+    expect(at('bathrooms')).toBeGreaterThan(-1)
+    expect(at('area')).toBeGreaterThan(at('bathrooms'))
+    expect(at('furnishing')).toBeGreaterThan(at('area'))
+    // The stored fields, never the title: the attribute, the areaM2 column, the furnishing facet's own option pair.
+    expect(home).toContain('bathroomsOf(listing.attributes)')
+    expect(home).toContain('areaOf(rawListing.areaM2)')
+    expect(home).toContain('<FacetValue facet={furnishingFacet} value={furnishing} pageLang={pageVariant} />')
+    expect(home).not.toMatch(/listing\.title|h1Text/)
+    // The md+ facts line still prints "Posted" (the same `facts`); only the phone's sheet line leaves it out.
+    expect(PAGE).toContain("if (showPosted) facts.push({ key: 'posted', node: <><Tr text=\"Posted\" /> <PostedAgo iso={listing.postedAt} /></> })")
+    // One box per fact and its dot (the goods sheet's rule); the seller's free-text condition stays loose.
+    expect(PAGE).toContain(": <Fragment key={f.key}><span className={SHEET_FACT}>{f.node}{dot}</span>{dot ? ' ' : null}</Fragment>")
   })
 
   it('Location is slot 8 below md on the sheet only, its DOM before the description wrapper there (build 7); one map mount; the safety well keeps its one block', () => {

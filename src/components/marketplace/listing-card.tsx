@@ -14,6 +14,7 @@ import { ImageMark } from './image-mark'
 import { CardBadges } from './card-badges'
 import { IdentityVerifiedMark } from './identity-verified-mark'
 import { CardCollage } from './card-collage'
+import { HomeFactsLine } from './home-facts-line'
 import Image, { getImageProps } from 'next/image'
 import { preload } from 'react-dom'
 import { HELD_PHOTO_ATTR } from '@/lib/image-hold'
@@ -35,7 +36,7 @@ import { usePlaceText } from './place-name'
 import { cardArea, cardAreaEn, isHcmc } from '@/lib/city-short'
 import { cardTitle, cardJobType } from '@/lib/card-title'
 import { conditionChoice } from '@/lib/listing-condition'
-import { CARD_APPROX, CARD_BODY, GOODS_CELL_FLOOR, CARD_META, CARD_PRICE, CARD_WAS, CARD_WAS_APPROX, GOODS_BODY, GOODS_CARD_META, GOODS_CARD_TITLE, GOODS_PRICE_ROW, GOODS_SALE_PRICE, LANE_BODY, LANE_META, TEACHER_BODY, TEACHER_NO_RATE, TEACHER_PROOF, TEACHER_RATE, TEACHER_RATE_UNIT, TEACHER_TITLE_LINE, TITLE_LINE, WIDE_BODY, WIDE_META, WIDE_PRICE, WIDE_PRICE_ROW, WIDE_TITLE, WIDE_UNIT } from '@/lib/card-text'
+import { CARD_APPROX, CARD_BODY, GOODS_CELL_FLOOR, CARD_META, CARD_PRICE, CARD_WAS, CARD_WAS_APPROX, GOODS_BODY, GOODS_CARD_META, GOODS_CARD_TITLE, GOODS_PRICE_ROW, GOODS_SALE_PRICE, LANE_BODY, LANE_META, TEACHER_BODY, TEACHER_NO_RATE, TEACHER_PROOF, TEACHER_RATE, TEACHER_RATE_UNIT, TEACHER_TITLE_LINE, TITLE_LINE, WIDE_BODY, WIDE_FACTS, WIDE_META, WIDE_PRICE, WIDE_PRICE_ROW, WIDE_TITLE, WIDE_TITLE_OFF, WIDE_UNIT } from '@/lib/card-text'
 import { isGoodsCategory } from '@/lib/goods-surface'
 import { priceUnitSuffix } from '@/lib/price-unit'
 import { ICON_SIZE } from '@/lib/icon-tokens'
@@ -558,7 +559,16 @@ function ListingCardImpl({
   // ONE line class for both shapes of the title (TITLE_LINE, above); a teacher card's is the name-first one (2026-11-12).
   // The wide phone card (`wide`, owner-approved 2026-11-14): the body role in ink (one column since build 8).
   // The goods phone card (`look`, build 8): the shell's line in ink, the line a reader scans first (card-text.ts GOODS_CARD_TITLE).
-  const titleLine = isTeacher ? TEACHER_TITLE_LINE : wide ? cn(TITLE_LINE, WIDE_TITLE) : goods ? cn(TITLE_LINE, GOODS_CARD_TITLE) : TITLE_LINE
+  /**
+   * ⛔ THE WIDE CARD'S FACTS LINE (owner-approved 2026-12-20, the 10/10 hub's question 43, cook r14b "rentals-c1" — card-text.ts
+   * WIDE_FACTS, src/lib/home-facts.ts): where the payload carries a home's stored facts (`homeFacts`: two of bedrooms, bathrooms
+   * and area at least — serialize.ts sends none otherwise), the line under the price below sm is "2 bedrooms · 2 bathrooms ·
+   * 70 m²" in the title line's box, and the title steps out of view there (WIDE_TITLE_OFF, screen-reader only). ⛔ THE SELLER'S
+   * TITLE STAYS WHAT NAMES THE CARD: the level-3 heading, the link's name (`lineTitle`) and the photo's alt — the facts never
+   * name it, and the title is never rewritten. From sm the card is the grid card: the title shows, the facts line is display:none.
+   */
+  const homeFacts = wide && !isTeacher ? listing.homeFacts : undefined
+  const titleLine = isTeacher ? TEACHER_TITLE_LINE : wide ? cn(TITLE_LINE, WIDE_TITLE, homeFacts && WIDE_TITLE_OFF) : goods ? cn(TITLE_LINE, GOODS_CARD_TITLE) : TITLE_LINE
   /**
    * The wide card's check (`wide`, the prop's note): where it applies — the same gate as the photo's glyph chip — the labelled
    * plate at the photo's top-right below `sm` (build 8; the price line's slot in build 7). `photoPartner`: the partner plate on
@@ -610,6 +620,9 @@ function ListingCardImpl({
           {lineTitle}
         </p>
       )}
+      {/* The wide card's facts line, in the title line's place below sm (`homeFacts`, above): after the heading in the DOM, so a
+          screen reader hears the seller's title, then the facts the eye reads. */}
+      {homeFacts && <HomeFactsLine facts={homeFacts} className={WIDE_FACTS} />}
       {/* `hidden`, not sr-only: aria-describedby still reads a hidden element's text, and hidden keeps it out of the
           browse-mode reading flow (sr-only would read the title a second time after the h3). Right after the h3 block on
           every card, teacher or not. */}

@@ -11,6 +11,8 @@
  *     no card carries one now.);
  *   · the figure is 22/28 (WIDE_PRICE) and its unit 16 regular ink-3 (WIDE_UNIT) on a phone;
  *   · the title is the body role in ink; the info line 14/20 shows the freshness; the pips show; the heart's plate grows;
+ *   · ⛔ since 2026-12-20 (owner-approved, the 10/10 hub's question 43) a home whose payload carries two stored facts shows the
+ *     facts line in the title line's place below sm, the title still the heading, the link's name and the photo's alt;
  *   · without `wide` the card renders none of it (the two-up card is untouched).
  * The card's own rules are the subject; what it pulls in is stubbed (listing-card.a4.test.tsx's harness).
  */
@@ -18,7 +20,7 @@ import React from 'react'
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { SerializedListingCard } from '@/lib/types'
-import { WIDE_BODY, WIDE_META, WIDE_PRICE, WIDE_PRICE_ROW, WIDE_TITLE, WIDE_UNIT } from '@/lib/card-text'
+import { WIDE_BODY, WIDE_FACTS, WIDE_META, WIDE_PRICE, WIDE_PRICE_ROW, WIDE_TITLE, WIDE_TITLE_OFF, WIDE_UNIT } from '@/lib/card-text'
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }) }))
 vi.mock('next/dynamic', () => ({ default: () => () => null }))
@@ -195,6 +197,62 @@ describe('ListingCard wide — the text block', () => {
     expect(tokens(meta)).toEqual(expect.arrayContaining(WIDE_META.split(' ')))
     const time = meta.querySelector('[data-posted-ago]')!.parentElement!
     expect(tokens(time)).toEqual(expect.arrayContaining(['hidden', 'sm:inline', 'max-sm:inline']))
+  })
+})
+
+/**
+ * ⛔ THE FACTS LINE IN THE TITLE'S PLACE (owner-approved 2026-12-20, hub question 43 — src/lib/home-facts.ts, card-text.ts
+ * WIDE_FACTS): where the payload carries two stored facts at least (`homeFacts`), the visible line under the price is the facts
+ * line; the seller's title stays the card's heading (screen-reader only below sm), the link's name and the photo's alt.
+ */
+describe('ListingCard wide — the facts line in the title line\'s place', () => {
+  const FACTS = { homeFacts: { beds: '2', baths: '2', area: 70 } }
+
+  it('"2 bedrooms · 2 bathrooms · 70 m²" under the price; the title steps out of view below sm only, still the level-3 heading', () => {
+    const c = card(FACTS)
+    const kids = [...body(c).children]
+    expect(kids).toHaveLength(4)
+    expect(kids[1].getAttribute('role')).toBe('heading')
+    expect(kids[1].textContent).toBe('Duplex 20 m²')
+    expect(tokens(kids[1])).toEqual(expect.arrayContaining([...WIDE_TITLE.split(' '), WIDE_TITLE_OFF]))
+    expect(WIDE_TITLE_OFF).toBe('max-sm:sr-only')
+    const line = kids[2]
+    expect(line.hasAttribute('data-home-facts')).toBe(true)
+    expect(line.textContent).toBe('2 bedrooms · 2 bathrooms · 70 m²')
+    expect(tokens(line)).toEqual(WIDE_FACTS.split(' '))
+    expect(tokens(line)).toContain('sm:hidden')
+    expect(line.getAttribute('aria-hidden')).toBeNull()
+    expect(kids[3]).toBe(body(c).lastElementChild)
+  })
+
+  it('the seller\'s title still names the link and the photo — never the facts', () => {
+    const c = card(FACTS)
+    expect(c.querySelector('a[data-card-link]')!.getAttribute('aria-label')).toBe('Duplex 20 m²')
+    for (const img of c.querySelectorAll('[data-rail-media] img')) expect(img.getAttribute('alt') ?? '').toContain('Duplex 20 m²')
+    expect(c.querySelector('a[data-card-link]')!.textContent).not.toContain('bedroom')
+  })
+
+  it('the listing page\'s words: Studio, one and many, the area grouped', () => {
+    expect(card({ homeFacts: { beds: '0', baths: '1', area: 35 } }).querySelector('[data-home-facts]')!.textContent).toBe('Studio · 1 bathroom · 35 m²')
+    cleanup()
+    expect(card({ homeFacts: { beds: '1', area: 20 } }).querySelector('[data-home-facts]')!.textContent).toBe('1 bedroom · 20 m²')
+    cleanup()
+    expect(card({ homeFacts: { beds: '6+', baths: '6+', area: 1250 } }).querySelector('[data-home-facts]')!.textContent).toBe('6+ bedrooms · 6+ bathrooms · 1,250 m²')
+    cleanup()
+    expect(card({ homeFacts: { baths: '2', area: 48.5 } }).querySelector('[data-home-facts]')!.textContent).toBe('2 bathrooms · 48.5 m²')
+  })
+
+  it('FEWER THAN TWO FACTS: the payload carries none, and the title line is exactly as before', () => {
+    const c = card()
+    expect(c.querySelector('[data-home-facts]')).toBeNull()
+    expect(tokens(c.querySelector('[role="heading"]'))).not.toContain(WIDE_TITLE_OFF)
+    expect([...body(c).children]).toHaveLength(3)
+  })
+
+  it('the two-up card never draws it, facts or not', () => {
+    const c = card(FACTS, false)
+    expect(c.querySelector('[data-home-facts]')).toBeNull()
+    expect(tokens(c.querySelector('[role="heading"]'))).not.toContain(WIDE_TITLE_OFF)
   })
 })
 

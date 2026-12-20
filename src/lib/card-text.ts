@@ -130,6 +130,20 @@ export const WIDE_PRICE_ROW = 'max-sm:min-h-7 max-sm:content-center'
 export const WIDE_PRICE = 'max-sm:text-t-h2'
 /** The wide card's unit below sm (<Price unitClassName>: the glued English "/mo" run, or the Vietnamese " / tháng" span). */
 export const WIDE_UNIT = 'max-sm:text-base max-sm:font-normal max-sm:tracking-normal max-sm:text-ink-3'
+/**
+ * ⛔ THE FACTS LINE IN THE TITLE LINE'S PLACE (owner-approved 2026-12-20, the 10/10 hub's question 43, cook r14b "rentals-c1",
+ * blind-judged +0.51 to +0.66 over live; src/lib/home-facts.ts): on a wide card whose payload carries a home's stored facts
+ * (`homeFacts`, two at least), ONE ink line — "2 bedrooms · 2 bathrooms · 70 m²" — is the visible second line below sm, and the
+ * seller's title steps out of VIEW only (WIDE_TITLE_OFF): it stays the card's level-3 heading for assistive tech, the link's name
+ * and the photo's alt, never rewritten. A card with fewer than two facts keeps its title line exactly as before.
+ *   facts  15/20 (`text-t-card`), regular, in ink, ONE line (`truncate`: a machine-translated language that runs long ends on an
+ *          ellipsis, never wraps), 2px above and below: 2 + 20 + 2 = 24px, the title line's own box (WIDE_LINE_PX.title), so the
+ *          swap moves nothing under it and the skeleton's reserve holds. The padding is also the room a stacked Vietnamese mark
+ *          needs inside the clip ("phòng ngủ"). `sm:hidden`: from sm the card is the grid card, title and all.
+ */
+export const WIDE_FACTS = 'truncate py-0.5 text-t-card font-normal text-foreground sm:hidden'
+/** The wide card's title when the facts line takes its place (the note above): out of view below sm, still the heading. */
+export const WIDE_TITLE_OFF = 'max-sm:sr-only'
 /** The wide phone card's line boxes, in px: a one-line body is 12 + 28 + 2 + 24 + 2 + 20 = 88px (96 while row 1 was 36, build 7). */
 export const WIDE_LINE_PX = { top: 12, row: 28, title: 24, meta: 20, gap: 2 } as const
 

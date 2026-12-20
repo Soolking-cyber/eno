@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ELECTRICITY_ESTIMATED, RENTAL_FACT_KEYS, RENTAL_FACT_LABELS, amenityOptions, bedroomsOf, depositSummary, plausibleFee, rentalCostRows, rentalFactHiddenKeys, rentalFactRows, rentalFactsApply, type CostRow } from './rental-facts'
+import { ELECTRICITY_ESTIMATED, RENTAL_FACT_KEYS, RENTAL_FACT_LABELS, amenityOptions, bedroomsOf, cardHomeFacts, depositSummary, plausibleFee, rentalCostRows, rentalFactHiddenKeys, rentalFactRows, rentalFactsApply, type CostRow } from './rental-facts'
 
 /**
  * A rental's structured facts for the listing page (GoPlus partnership, 2026-10-19). The importer writes every value as
@@ -232,5 +232,44 @@ describe('bedroomsOf — the facts line\'s bedroom count (batch 89)', () => {
     expect(RENTAL_FACT_LABELS.bedroomOne).toEqual({ label: '1 bedroom', labelVi: '1 phòng ngủ' })
     expect(RENTAL_FACT_LABELS.bedroomsN).toEqual({ label: '{n} bedrooms', labelVi: '{n} phòng ngủ' })
     expect(RENTAL_FACT_LABELS.depositMonth).toEqual({ label: 'Deposit 1 month', labelVi: 'Cọc 1 tháng' })
+  })
+})
+
+/**
+ * ⛔ THE RENTALS CARD'S FACTS (owner-approved 2026-12-20, the 10/10 hub's question 43 — src/lib/home-facts.ts): the stored bedroom
+ * and bathroom counts and the floor area, only where the rental facts apply, and only two or more of them.
+ */
+describe('cardHomeFacts — the stored facts the rentals card prints in its title line\'s place', () => {
+  const home = { categorySlug: 'rentals', subcategorySlug: 'apartment-rental', listingType: 'rent', currency: '₫', attributes: { bedrooms: '2', bathrooms: '2' }, areaM2: 70 }
+  it('the three facts as the listing page prints them: a studio is "0", the top bucket "6+"', () => {
+    expect(cardHomeFacts(home)).toEqual({ beds: '2', baths: '2', area: 70 })
+    expect(cardHomeFacts({ ...home, attributes: { bedrooms: '0', bathrooms: '1' }, areaM2: 35 })).toEqual({ beds: '0', baths: '1', area: 35 })
+    expect(cardHomeFacts({ ...home, attributes: { bedrooms: '6', bathrooms: '6' }, areaM2: null })).toEqual({ beds: '6+', baths: '6+' })
+    expect(cardHomeFacts({ ...home, attributes: { bedrooms: '1' }, areaM2: 20 })).toEqual({ beds: '1', area: 20 })
+  })
+  it('fewer than two facts: null — the card keeps its title', () => {
+    expect(cardHomeFacts({ ...home, attributes: { bedrooms: '2' }, areaM2: null })).toBeNull()
+    expect(cardHomeFacts({ ...home, attributes: null, areaM2: 70 })).toBeNull()
+    expect(cardHomeFacts({ ...home, attributes: { bedrooms: 'two', bathrooms: '0' }, areaM2: 0 })).toBeNull()
+  })
+  it('only where the rental facts apply: never a wanted ad, vehicle hire, another currency', () => {
+    expect(cardHomeFacts({ ...home, listingType: 'wanted' })).toBeNull()
+    expect(cardHomeFacts({ ...home, subcategorySlug: 'car-rental' })).toBeNull()
+    expect(cardHomeFacts({ ...home, currency: 'USD' })).toBeNull()
+  })
+  it('speaks only for a WHOLE home: apartments and houses; any other place only as a stored studio', () => {
+    expect(cardHomeFacts({ ...home, subcategorySlug: 'house-rental' })).toEqual({ beds: '2', baths: '2', area: 70 })
+    // A room ad's counts may be the house's: the title stays, whatever is stored.
+    expect(cardHomeFacts({ ...home, subcategorySlug: 'room-rental', attributes: { bedrooms: '3', bathrooms: '2' } })).toBeNull()
+    expect(cardHomeFacts({ ...home, subcategorySlug: 'room-rental', attributes: { bedrooms: '1' }, areaM2: 20 })).toBeNull()
+    expect(cardHomeFacts({ ...home, subcategorySlug: 'room-rental', attributes: { bathrooms: '2' }, areaM2: 90 })).toBeNull()
+    expect(cardHomeFacts({ ...home, subcategorySlug: 'room-rental', attributes: { bedrooms: '3-4', bathrooms: '2' }, areaM2: 90 })).toBeNull()
+    // An office, a homestay, no subcategory: the title stays too.
+    expect(cardHomeFacts({ ...home, subcategorySlug: 'office-rental', attributes: { bathrooms: '1' }, areaM2: 80 })).toBeNull()
+    expect(cardHomeFacts({ ...home, subcategorySlug: 'homestay-serviced' })).toBeNull()
+    expect(cardHomeFacts({ ...home, subcategorySlug: null })).toBeNull()
+    // A studio is a self-contained unit by the seller's own word, wherever it is filed.
+    expect(cardHomeFacts({ ...home, subcategorySlug: 'room-rental', attributes: { bedrooms: '0', bathrooms: '1' }, areaM2: 35 })).toEqual({ beds: '0', baths: '1', area: 35 })
+    expect(cardHomeFacts({ ...home, subcategorySlug: null, attributes: { bedrooms: '0' }, areaM2: 25 })).toEqual({ beds: '0', area: 25 })
   })
 })

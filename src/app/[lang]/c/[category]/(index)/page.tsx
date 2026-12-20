@@ -519,11 +519,17 @@ export default async function CategoryPage({ params }: Props) {
           2px each side keeps a Vietnamese stacked mark whole.
           ⛔ THE NAME ALONE (owner-approved 2026-11-15 (build 7), cook r07 rentals): the count is the scope's total in words,
           "5,344 listings" (heading-count.tsx `headingCountText`; the seed is that total alone). (The free availability-check line
-          that sat under the row went with the feature, owner 2026-11-25.) */}
+          that sat under the row went with the feature, owner 2026-11-25.)
+          ⛔ THE NAME WHOLE, ON THE COUNT'S LINE (owner-approved 2026-12-20, the 10/10 hub's question 43: "the count sits at the end
+          of the heading line"; cook r14b "rentals-c1", blind-judged +0.51 to +0.66 over live — it reverses the 28/34 display role
+          here, which cut "Apartments in Viet…" at 390): 24/30 −0.02em bold, 22/28 from 360 to 389px, 18/26 under 360 (globals.css
+          `.rentals-heading-line` — CSS steps, nothing measured in the browser), 8px to the count, which never shrinks. The flex row
+          never wraps, so the count can never drop off the heading's line; a headline longer than the line still ends on an
+          ellipsis (never rewritten). */}
       {cat.slug === 'rentals' && (
         <div className="sm:hidden">
-          <div className="flex items-baseline gap-3">
-            <RentalsPhoneHeading headline={headline} name={cat.name} nameVi={cat.nameVi} className="min-w-0 flex-1 truncate py-0.5 text-t-display text-foreground" />
+          <div className="flex items-baseline gap-2">
+            <RentalsPhoneHeading headline={headline} name={cat.name} nameVi={cat.nameVi} className="rentals-heading-line min-w-0 flex-1 truncate py-0.5 text-foreground" />
             {rentalsStrip && <HeadingCount seed={{ total: homes?.total ?? rentals?.total ?? total }} />}
           </div>
         </div>

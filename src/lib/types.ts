@@ -1,4 +1,5 @@
 import type { MapGlyph } from './listing-map-glyph'
+import type { HomeFacts } from './home-facts'
 import { isLanguage, localeForLanguage } from './languages'
 import { portableAgo } from './i18n/portable-words'
 // Client-safe shared types for the marketplace frontend.
@@ -101,6 +102,14 @@ export type SerializedListingCard = {
    * teacher will teach or cover).
    */
   teacherProof?: string[]
+  /**
+   * ⛔ A HOME'S STORED FACTS FOR THE RENTALS CARD'S FACTS LINE (owner-approved 2026-12-20, the 10/10 hub's question 43 —
+   * src/lib/home-facts.ts): the bedroom count ('0' a studio), the bathroom count and the floor area, projected by
+   * serializeListingCard (rental-facts.ts cardHomeFacts) from the attributes and the `areaM2` column — never the attributes
+   * themselves. ABSENT unless at least two are stored, and on every card but a place rental priced in đồng: a card without it
+   * keeps its title line, and no other card's payload grows.
+   */
+  homeFacts?: HomeFacts
   // Active price-drop anchor (server-normalized): the struck-through "was" price
   // while the drop badge is live (3 days — see DROP.BADGE_MS in src/lib/price-drop.ts),
   // else null. Server-computed 30-day-min reference — never a seller-entered number.

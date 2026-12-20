@@ -48,7 +48,7 @@ describe('the head: role + Share → employer → pay → place → tags (DOM or
     expect(PAGE).toMatch(/<div className=\{JOB_TITLE_LINE\}>\s*<div className=\{JOB_TITLE_CELL\}>\{headH1\}<\/div>\s*<div className=\{JOB_TITLE_ACTIONS\}>\s*<ShareButton url=\{canonicalUrl\} title=\{displayTitle\} shape="round" \/>\s*<OwnerEditButton /)
   })
   it('the header block\'s children in order: job header, the sheet\'s title, the role\'s line, the pay row (md:order-first), the facts, the tags', () => {
-    const block = at("<div className={cn('order-3 flex flex-col gap-2', goodsSheet && GOODS_HEAD)}>")
+    const block = at("<div className={cn('order-3 flex flex-col gap-2', goodsSheet && GOODS_HEAD, rentalSheet && SHEET_HEAD)}>")
     const order = [
       at('<div data-job-header ', block),
       at('{rentalSheet && headTitle}', block),
@@ -63,7 +63,8 @@ describe('the head: role + Share → employer → pay → place → tags (DOM or
   })
   it('the employer line: the storefront row\'s own call with `head`, md:hidden — and the phone band is not drawn for a job', () => {
     expect(PAGE).toMatch(/<PdpShopLink [^\n]* linked=\{linkedSeller\} [^\n]* head className=\{JOB_EMPLOYER\} \/>/)
-    expect(PAGE).toMatch(/\{!isJob && \(\s*<div className=\{rentalSheet \? HOST_CARD_SLOT : goodsSheet \? GOODS_BAND : HOST_BAND\}>/)
+    // The phone band is built once, for every page but a linked job (`phoneHostRow`; before #contact on the rental sheet since 2026-12-20).
+    expect(PAGE).toMatch(/const phoneHostRow = !isJob \? \(\s*<div className=\{rentalSheet \? HOST_CARD_SLOT : goodsSheet \? GOODS_BAND : HOST_BAND\}>/)
     expect(PAGE).toMatch(/<div className="order-7 hidden md:block">\s*<PdpShopLink /)
   })
   it('the tags are the Details rows themselves (no second label or value logic), and the table steps down below md', () => {

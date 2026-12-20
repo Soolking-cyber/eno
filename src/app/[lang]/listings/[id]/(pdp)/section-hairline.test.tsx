@@ -142,7 +142,9 @@ describe('batch 79: one hairline over each listing-page section, below md only',
     // The goods sheet's band: md:hidden, its one line the band's own (or the Details twin's bottom border over it).
     expect(list(GOODS_BAND)).toEqual(['order-7', 'md:hidden'])
     expect(fromMd(list(HOST_BAND))).toEqual(['order-7', 'md:hidden'])
-    expect(list(HOST_CARD_SLOT)).toEqual(['order-7', 'md:hidden'])
+    // Slot 5, before #contact, 24px under the head (owner-approved 2026-12-20, the 10/10 hub's question 44): still no line.
+    expect(list(HOST_CARD_SLOT)).toEqual(['order-5', 'md:hidden', 'max-md:-mt-2'])
+    expect(HOST_CARD_SLOT).not.toMatch(/border/)
     // Its desktop twin in the buy box is untouched.
     expect(PAGE).toMatch(/<div className="order-7 hidden md:block">\s*<PdpShopLink /)
   })

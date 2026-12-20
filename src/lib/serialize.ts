@@ -8,6 +8,8 @@ import { NEW_LISTING_MS, type SerializedListing, type SerializedListingCard, typ
 import { storefrontAvatarUrl } from '@/lib/storefront-avatar'
 import { IDENTITY_MARK_NOTICE_VERSION, TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
 import { teacherProofFacts } from '@/lib/teachers/card-proof'
+import { cardHomeFacts } from '@/lib/rental-facts'
+import type { HomeFacts } from '@/lib/home-facts'
 
 export function safeParse<T>(value: string | null, fallback: T): T {
   if (!value) return fallback
@@ -218,6 +220,13 @@ export const LISTING_CARD_SELECT = {
    * teacher-capable callers. Drift between the tokens and TeacherProfile, both directions, all 186 live teachers: 0.
    */
   facetTokens: true,
+  /**
+   * ⚠️ READ FOR THE RENTALS CARD'S FACTS LINE, NEVER SHIPPED AS ITSELF (owner-approved 2026-12-20, the 10/10 hub's question 43 —
+   * src/lib/home-facts.ts): the floor area, beside the bedroom and bathroom counts already in `attributes` above.
+   * serializeListingCard turns the three into `homeFacts` on a place rental priced in đồng with two of them stored, and drops
+   * them everywhere else. One nullable float on the row the query already reads; no join.
+   */
+  areaM2: true,
   category: { select: { id: true, name: true, nameVi: true, slug: true, icon: true, color: true } },
   // `ownerId` is read for ONE boolean (`unrated`, src/lib/linked-seller.ts) and never leaves the server:
   // it is a real person's account UUID on every storefront a human owns.
@@ -245,6 +254,9 @@ type ListingCardRow = {
   /** The facet tokens (see LISTING_CARD_SELECT) — read for a teacher's `teacherProof` only. Optional: a hand-built row
    *  without it shows the reserved empty line (fails closed). */
   facetTokens?: string | null
+  /** The floor area (see LISTING_CARD_SELECT) — read for a home's `homeFacts` only. Optional: a hand-built row without it simply
+   *  does not know the area. */
+  areaM2?: number | null
   category: { id: string; name: string; nameVi: string; slug: string; icon: string; color: string }
   /** `ownerId` REQUIRED, so a card query that forgets it fails to compile instead of showing every
    *  ownerless storefront's default 100 as a trust chip. */
@@ -274,6 +286,24 @@ function cardJobFacts(attributes: string | null | undefined, linked: boolean): {
 function teacherProofEntry(tokens: string | null | undefined): { teacherProof?: string[] } {
   const teacherProof = teacherProofFacts(tokens)
   return teacherProof ? { teacherProof } : {}
+}
+
+/**
+ * A home's facts for the rentals card (rental-facts.ts cardHomeFacts): `{ homeFacts }` on a place rental priced in đồng with two of
+ * bedrooms, bathrooms and area stored, or `{}` — the identityMark convention: an absent key costs no other card a byte, and the
+ * attributes themselves never ship.
+ */
+function homeFactsEntry(l: ListingCardRow): { homeFacts?: HomeFacts } {
+  if (l.category.slug !== 'rentals') return {}
+  const homeFacts = cardHomeFacts({
+    categorySlug: l.category.slug,
+    subcategorySlug: l.subcategorySlug,
+    listingType: l.listingType,
+    currency: l.currency,
+    attributes: safeParse<Record<string, unknown> | null>(l.attributes ?? null, null),
+    areaM2: l.areaM2,
+  })
+  return homeFacts ? { homeFacts } : {}
 }
 
 export function serializeListingCard(l: ListingCardRow): SerializedListingCard {
@@ -323,6 +353,8 @@ export function serializeListingCard(l: ListingCardRow): SerializedListingCard {
     ...(l.listingType === TEACHER_LISTING_TYPE && l.identityMarkNotice === IDENTITY_MARK_NOTICE_VERSION ? { identityMark: true as const } : {}),
     // The proof line's facts (owner, 2026-11-12, "build 2"): a teacher card's ≤ 2 slugs, or no key — never the tokens.
     ...(l.listingType === TEACHER_LISTING_TYPE ? teacherProofEntry(l.facetTokens) : {}),
+    // The rentals card's facts line (owner-approved 2026-12-20, hub question 43): a home's ≥ 2 stored facts, or no key.
+    ...homeFactsEntry(l),
     currency: l.currency,
     negotiable: takesOffers(l), // never on a job — see serializeListing
     prevPrice: activeDropAnchor(l.previousPrice, l.priceDropAt, l.price),

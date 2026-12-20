@@ -4,14 +4,20 @@ import { VEHICLE_RENTAL_SUBCATS } from '@/lib/rental-places'
  * ⛔ THE RENTAL SHEET — A HOME TO RENT, ON A PHONE (owner-approved 2026-11-14, cook r05 "rental-c": "after this cook round
  * build all best options and deploy"; reworked owner-approved 2026-11-15 (build 7), cook r07 "rental": "build 7"). The
  * photo fills its square and a white sheet rides over its bottom edge; on it the title (`text-t-h2` 22/28) over the PRICE,
- * the page's one display element (`text-t-figure` 32/40), a quiet line under it and the listing's key facts as a row of
- * figures; the HOST ROW; then Costs, Location, Details, Description and Amenities, each opening the same way (a hairline,
+ * the page's one display element (`text-t-figure` 32/40), a facts line under it and the listing's key facts as a row of
+ * figures; the HOST ROW (above Chat now since 2026-12-20, hub question 44 — HOST_CARD_SLOT); then Costs, Location, Details,
+ * Description and Amenities, each opening the same way (a hairline,
  * 32, the heading, 16, the content); the quiet safety well; the shelves. Where the page's action is Chat now alone it is ONE
  * pinned bottom tier from the first paint — the price beside Chat now, its note under both — with the tab bar retracted
  * until the first scroll up, as the goods page does (pinsRentalAction).
  * (Build 7 reverses here, owner-approved 2026-11-15 (build 7): the 26/32 title as "the page's one display element" and the 22
  * price; the raised host card and "Costs opens on its edge"; table rows 12px apart; the order "Costs, Details, Amenities and
  * Location"; the three-to-a-row amenity glyphs; the 240px map with "Open map" top-right.)
+ * ⛔ THE HEAD SINCE 2026-12-20 (owner-approved: the 10/10 hub's question 44, cook r14b "rental-c2", blind-judged against live
+ * +0.34 / +0.38 / +0.41 — it reverses three build-7 rules here; do not put them back): the title on the column's full width
+ * (SHEET_TITLE: no 312px measure), the grey quiet line an ink facts line with the home's stored facts and no posted date
+ * (SHEET_FACTS), and the seller row ABOVE Chat now, in the DOM (HOST_CARD_SLOT); the rhythm photo 24 title, price 6 facts,
+ * facts 24 seller, seller 16 Chat now (SHEET_HEAD, SHEET_CONTACT).
  *
  * ⚠️ BELOW md ONLY. Every class here is `max-md:`, sits on an element that is display:none from md (the phone host slot, the
  * phone gallery mount, the head's phone facts), or is an `md:` class that puts back exactly what the page paints there today
@@ -93,11 +99,16 @@ export const SHEET_PHOTO = ""
 export const PAGE_TITLE = 'text-xl font-bold leading-snug sm:text-2xl sm:leading-tight text-foreground [overflow-wrap:anywhere]'
 /**
  * The sheet's H1 below md: the section role (`text-t-h2`, 22/28 700 −0.02em, owner-approved 2026-11-15 (build 7) — the price
- * is the display element now), on a 312px measure (`max-w-78`) with pretty wrapping, so a place title breaks between its
- * names ("Studio · Nha Be Commune, / Nha Be District"). From md exactly PAGE_TITLE's md paint (24px, leading-tight, no
- * tracking, the column's width).
+ * is the display element now), with pretty wrapping. ⛔ ON THE COLUMN'S FULL WIDTH SINCE 2026-12-20 (owner-approved, the 10/10
+ * hub's question 44, cook r14b "rental-c2", blind-judged +0.34 to +0.41 over live — it reverses build 7's 312px measure,
+ * `max-w-78`, which broke "For rent: apartment in / District 2, …" a word early on every line and spent a line on it; do not put
+ * the measure back). Never clamped, never rewritten: the title wraps as long as the seller wrote it. From md exactly PAGE_TITLE's
+ * md paint (24px, leading-tight, no tracking, the column's width).
  */
-export const SHEET_TITLE = 'text-t-h2 font-bold text-foreground max-md:max-w-78 max-md:text-pretty [overflow-wrap:anywhere] md:text-2xl md:leading-tight md:tracking-normal'
+export const SHEET_TITLE = 'text-t-h2 font-bold text-foreground max-md:text-pretty [overflow-wrap:anywhere] md:text-2xl md:leading-tight md:tracking-normal'
+/** The head on the sheet below md: 24px under the photo — the grid's 32 less 8 (owner-approved 2026-12-20, hub question 44: the
+ *  approved picture's rhythm, photo 24 title). */
+export const SHEET_HEAD = 'max-md:-mt-2'
 /** The price row's wrapper on the sheet: 16px under the title below md, first again from md. */
 export const SHEET_PRICE_ROW = 'max-md:mt-2 md:order-first'
 /** The head price on the sheet: the page's ONE display element below md (`text-t-figure` 32/40 −0.03em 700, the goods sheet's
@@ -110,9 +121,21 @@ export const SHEET_PRICE_UNIT = 'max-md:text-base max-md:font-normal max-md:trac
 
 /**
  * ⛔ THE HEAD'S FACTS BELOW md (owner-approved 2026-11-15 (build 7), cook r07 "rental"; it reverses there batch 89's one facts
- * line): the SAME facts, split three ways — never one more, never one less (page.tsx `sheetStats` / `sheetQuiet`):
- *   · SHEET_FACTS — one quiet line, 4px under the price (14/20 muted): "Fixed price · Posted 15d ago" and every fact the
- *     two below do not take. It wraps, it is never cut (batch 89's ⛔ holds: no nowrap, no truncate).
+ * line): the facts split three ways (page.tsx `sheetStats` / `sheetQuiet` / `sheetLine`):
+ *   · SHEET_FACTS — ⛔ ONE INK FACTS LINE SINCE 2026-12-20 (owner-approved, the 10/10 hub's question 44, cook r14b "rental-c2",
+ *     blind-judged +0.34 to +0.41 over live). It reverses build 7's "one quiet line, 4px under the price (14/20 muted): 'Fixed
+ *     price · Posted 15d ago'" and, for this line, its "the SAME facts … never one more, never one less" — do not put the grey
+ *     line, its date or that rule back. Now, 2px under the price's 40px box, 15/20 regular in ink (`sheetLine`):
+ *       – the bedroom fact (or Studio) where the quiet line held it (not when the row of figures below has it);
+ *       – then the home's STORED bathrooms, area and furnishing, each as its Details row prints it (src/lib/home-facts.ts;
+ *         Details keeps its rows): "2 bedrooms · 2 bathrooms · 70 m² · Premium";
+ *       – then every other fact the quiet line held (Fixed price, a deposit as an amount, a floor word, the place where no map
+ *         is drawn, the saved/views proof): a GoPlus room reads "20 m² · Fixed price";
+ *       – NOT "Posted … ago": the date leaves the phone's sheet (the owner approved the pictures as shown; Details has no date
+ *         row, so it is not moved anywhere). From md the facts line keeps it.
+ *     Only where the rental facts apply (a place rental priced in đồng — the bedroom fact's own rule). Each fact and its dot are
+ *     one box (SHEET_FACT, the goods sheet's GOODS_FACT), so a narrow phone breaks the line BETWEEN facts; it wraps, it is
+ *     never cut (batch 89's ⛔ holds: no nowrap, no truncate).
  *   · SHEET_STATS — the decision facts that read as a number, as a row of figures between hairlines (2 or 3 cells, a hairline
  *     between them): the bedroom count, a numbered floor, a deposit in whole months. Only when at least two are known; else
  *     they stay in the quiet line. Each figure is 20/26 700 ink over its label (the meta role, muted); a screen reader hears
@@ -120,7 +143,10 @@ export const SHEET_PRICE_UNIT = 'max-md:text-base max-md:font-normal max-md:trac
  *   · the place goes to the Location line over the map (SHEET_PLACE) — where there is a map.
  * The md+ facts line is the same line as before, hidden below md on the sheet; these are display:none from md.
  */
-export const SHEET_FACTS = 'md:hidden -mt-1 text-sm text-muted-foreground [overflow-wrap:anywhere]'
+export const SHEET_FACTS = 'md:hidden -mt-0.5 text-t-card font-normal text-foreground [overflow-wrap:anywhere]'
+/** One fact and its dot on the sheet's facts line: one box (the goods sheet's GOODS_FACT), so the line breaks between facts. An
+ *  atomic inline wider than the line still wraps inside itself (the line's `[overflow-wrap:anywhere]`): nothing is cut. */
+export const SHEET_FACT = 'inline-block'
 export const SHEET_STATS = 'md:hidden mt-3 grid border-y border-border py-4'
 export const SHEET_STAT = 'flex min-w-0 flex-col items-center gap-0.5 border-l border-border px-2 text-center first:border-l-0'
 export const SHEET_STAT_VALUE = 'max-w-full text-xl leading-6.5 font-bold tracking-[-0.015em] text-foreground tabular-nums [overflow-wrap:anywhere]'
@@ -131,7 +157,8 @@ export const sheetStatCols = (n: number) => (n >= 3 ? 'grid-cols-3' : 'grid-cols
  *  the map (it names the picture under it). Display:none from md, where the facts line keeps the place. */
 export const SHEET_PLACE = 'md:hidden max-md:-mt-1 max-md:mb-2 text-base text-body'
 
-/** Chat now 16px under the head (the grid's 32 less 16) — the in-flow block only; a pinned tier is out of the flow. */
+/** Chat now 16px under the seller row (the grid's 32 less 16; under the head until 2026-12-20 — hub question 44, HOST_CARD_SLOT)
+ *  — the in-flow block only; a pinned tier is out of the flow. */
 export const SHEET_CONTACT = 'max-md:-mt-4'
 
 /**
@@ -152,9 +179,16 @@ export const SHEET_BAR_APPROX = 'max-md:ml-0 max-md:block max-md:font-normal max
 
 /** The phone "Hosted by" band (batch 79): one hairline over the row and 16px to it. */
 export const HOST_BAND = 'order-7 md:hidden max-md:border-t max-md:border-border max-md:pt-4'
-/** The sheet's host slot: no line — the host row (PdpShopLink `variant="card"`, a flat row since build 7) stands 32px under the
- *  head's stat row, whose hairline closes the head; Costs opens on its own hairline under it. */
-export const HOST_CARD_SLOT = 'order-7 md:hidden'
+/**
+ * The sheet's host slot: no line — the host row (PdpShopLink `variant="card"`, a flat row since build 7). ⛔ ABOVE CHAT NOW, IN THE
+ * DOM, SINCE 2026-12-20 (owner-approved, the 10/10 hub's question 44, cook r14b "rental-c2", blind-judged +0.34 to +0.41 over live —
+ * it reverses on the sheet the "order-7, after `#contact`" ruling, page.tsx's note at the mobile storefront link): page.tsx renders
+ * it BEFORE `#contact` (`{rentalSheet && phoneHostRow}`), so the reading and keyboard order are the paint order — never by CSS
+ * `order` alone, as the mock did. `order-5`: after the head (3) and the seller caution (4), before `#contact` (6); 24px under the
+ * head (the grid's 32 less 8), Chat now 16px under it (SHEET_CONTACT); Costs opens on its own hairline further down. The row's
+ * content — the seller, its metrics, every counsel line — is unchanged. Display:none from md (the buy box keeps its own row).
+ */
+export const HOST_CARD_SLOT = 'order-5 md:hidden max-md:-mt-2'
 
 /**
  * A table's rows on the sheet (Costs, Details, Seller information): no rules (the section's hairline is the only line), each

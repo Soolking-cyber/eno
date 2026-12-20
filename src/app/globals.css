@@ -1660,6 +1660,38 @@
   }
 }
 
+/* ⛔ /c/rentals' PHONE HEADING LINE: THE NAME WHOLE, WITH THE COUNT AT THE LINE'S END (owner-approved 2026-12-20, the 10/10 hub's
+   question 43: "the count sits at the end of the heading line"; cook r14b "rentals-c1", blind-judged +0.51 to +0.66 over live).
+   (index)/page.tsx's RentalsPhoneHeading, on a line that is `sm:hidden` whole, beside the count (heading-count.tsx). The 28px
+   display role cut "Apartments in Viet…" at 390. 24/30 −0.02em bold, as the approved picture; 22/28 from 360 to 389px; 18/26
+   under 360 (the approved 320 picture had 19; one step less leaves room for a five-digit count). MEASURED in Open Runde Bold
+   (headless Chromium, the shipped woff2): the live name is 262px at 24, 240 at 22, 207 at 19 (≈196 at 18), and "5,317 listings"
+   79px at 13 — so name + 8 + count fits the 12px-gutter line at 390 (349 of 366), at 360 (327 of 336) and at 320 (≈283 of 296); at 24px it would not fit at 360 (349 of 336), hence the middle
+   step (the mock stepped down 1px at a time in JavaScript — the build is CSS steps, nothing measured in the browser). A longer
+   headline still ends on an ellipsis (`truncate`), never wraps, never rewritten. Off the six-step scale on the owner's ruling,
+   so it lives here, named, not as an arbitrary `text-[…]` in markup (design-lint rule 1). In `components`, so a call site's
+   utility still wins. */
+@layer components {
+  .rentals-heading-line {
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  @media (width < 24.375rem) {
+    .rentals-heading-line {
+      font-size: 1.375rem;
+      line-height: 1.75rem;
+    }
+  }
+  @media (width < 22.5rem) {
+    .rentals-heading-line {
+      font-size: 1.125rem;
+      line-height: 1.625rem;
+    }
+  }
+}
+
 /* ============================================================
    NO SQUIRCLES (owner, 2026-11-24, hub round 16 Q24 "yes")
    ============================================================

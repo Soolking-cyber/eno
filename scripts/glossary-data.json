@@ -1861,5 +1861,59 @@
    "ar": "تطبيق",
    "he": "החל"
   }
+ },
+ {
+  "en": "1 bathroom",
+  "context": "a home's stored bathroom count, in the facts line under a rental's price and on the rentals card (VI: \"1 toilet\"); pairs with \"{n} bathrooms\" — src/lib/home-facts.ts",
+  "translations": {
+   "zh-Hans": "1 个卫生间",
+   "ko": "욕실 1개",
+   "ja": "バスルーム1室",
+   "ru": "1 санузел",
+   "km": "បន្ទប់ទឹក 1",
+   "ms": "1 bilik air",
+   "th": "1 ห้องน้ำ",
+   "fr": "1 salle de bain",
+   "hi": "1 बाथरूम",
+   "zh-Hant": "1 間衛浴",
+   "fil": "1 banyo",
+   "id": "1 kamar mandi",
+   "lo": "ຫ້ອງນ້ຳ 1 ຫ້ອງ",
+   "de": "1 Badezimmer",
+   "pl": "1 łazienka",
+   "ta": "1 குளியலறை",
+   "es": "1 baño",
+   "my": "ရေချိုးခန်း 1 ခန်း",
+   "tr": "1 banyo",
+   "ar": "حمام واحد",
+   "he": "חדר רחצה אחד"
+  }
+ },
+ {
+  "en": "{n} bathrooms",
+  "context": "count template: a home's stored bathroom count, n = 2…5 or \"6+\" (VI: \"{n} toilet\"); keep {n} — src/lib/home-facts.ts — count-neutral where the language inflects by number (pl, ar), as ru \"с/у\"",
+  "translations": {
+   "zh-Hans": "{n} 个卫生间",
+   "ko": "욕실 {n}개",
+   "ja": "バスルーム{n}室",
+   "ru": "{n} с/у",
+   "km": "បន្ទប់ទឹក {n}",
+   "ms": "{n} bilik air",
+   "th": "{n} ห้องน้ำ",
+   "fr": "{n} salles de bain",
+   "hi": "{n} बाथरूम",
+   "zh-Hant": "{n} 間衛浴",
+   "fil": "{n} banyo",
+   "id": "{n} kamar mandi",
+   "lo": "ຫ້ອງນ້ຳ {n} ຫ້ອງ",
+   "de": "{n} Badezimmer",
+   "pl": "Łazienki: {n}",
+   "ta": "{n} குளியலறைகள்",
+   "es": "{n} baños",
+   "my": "ရေချိုးခန်း {n} ခန်း",
+   "tr": "{n} banyo",
+   "ar": "الحمامات: {n}",
+   "he": "{n} חדרי רחצה"
+  }
  }
 ]

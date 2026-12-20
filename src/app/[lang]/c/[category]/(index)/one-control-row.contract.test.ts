@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { HEADING_COUNT_TYPE } from '@/components/marketplace/heading-count'
 
 /**
  * ⛔ /c/rentals ON A PHONE: ONE CONTROL ROW (UI climb batch 93, owner decision 5, 2026-11-14). The area chips join the
@@ -76,8 +77,8 @@ describe('the page: the phone heading line, the gates, the strip', () => {
     expect(page).toMatch(new RegExp([
       String.raw`return \(\s*<CountScope>\s*`,
       String.raw`\{cat\.slug === 'rentals' && \(\s*<div className="sm:hidden">\s*`,
-      String.raw`<div className="flex items-baseline gap-3">\s*`,
-      String.raw`<RentalsPhoneHeading headline=\{headline\} name=\{cat\.name\} nameVi=\{cat\.nameVi\} className="min-w-0 flex-1 truncate py-0\.5 text-t-display text-foreground" \/>\s*`,
+      String.raw`<div className="flex items-baseline gap-2">\s*`,
+      String.raw`<RentalsPhoneHeading headline=\{headline\} name=\{cat\.name\} nameVi=\{cat\.nameVi\} className="rentals-heading-line min-w-0 flex-1 truncate py-0\.5 text-foreground" \/>\s*`,
       String.raw`\{rentalsStrip && <HeadingCount seed=\{\{ total: ([^}]+) \}\} \/>\}\s*`,
       String.raw`<\/div>\s*`,
       // (The free-check line under the heading went with the availability check, 2026-11-25.)
@@ -85,6 +86,30 @@ describe('the page: the phone heading line, the gates, the strip', () => {
       String.raw`\{LEDE_PLACEMENT === 'page' && `,
     ].join('')))
     expect(page).toMatch(/<\/CountScope>\s*\)\s*\}\s*$/)
+  })
+
+  // ⛔ THE NAME WHOLE, ON THE COUNT'S LINE (owner-approved 2026-12-20, the 10/10 hub's question 43: "the count sits at the end of
+  // the heading line"). Pure CSS: a flex row that never wraps (no flex-wrap), the count never shrinking and uncapped, the name
+  // 24/30 −0.02em, 22/28 from 360 to 389px, 18/26 under 360 (globals.css) — sized from measured widths so the live name and its
+  // count fit on one line from 320 up. Nothing measured in the browser.
+  it('the heading never wraps the count off its line: one nowrap flex row, the count whole at its end, the name sized by CSS steps', () => {
+    const row = page.slice(page.indexOf("{cat.slug === 'rentals' && (\n        <div className=\"sm:hidden\">"), page.indexOf('{LEDE_PLACEMENT === \'page\''))
+    expect(row).toContain('<div className="flex items-baseline gap-2">')
+    expect(row).not.toMatch(/flex-wrap|flex-col|whitespace-normal|line-clamp/)
+    // The name: the one truncating flex item (it gives way, never the count), no other size than the named rule's.
+    const name = row.match(/<RentalsPhoneHeading [^\n]*className="([^"]+)"/)![1].split(' ')
+    expect(name).toEqual(['rentals-heading-line', 'min-w-0', 'flex-1', 'truncate', 'py-0.5', 'text-foreground'])
+    expect(name.filter((c) => /^text-(?:t-|xs|sm|base|lg|xl|\d)/.test(c))).toEqual([])
+    // The count: after the name in the DOM, never shrinking, never capped.
+    expect(HEADING_COUNT_TYPE.split(' ')).toEqual(expect.arrayContaining(['shrink-0', 'truncate']))
+    expect(HEADING_COUNT_TYPE).not.toMatch(/max-w-|flex-1|grow/)
+    // The steps, as written in globals.css (rem: 24/30, 22/28 under 390px, 18/26 under 360px).
+    const css = readFileSync(join(process.cwd(), 'src/app/globals.css'), 'utf8')
+    const block = css.slice(css.indexOf('.rentals-heading-line {'), css.indexOf('}\n}\n', css.lastIndexOf('.rentals-heading-line {')))
+    expect(block).toMatch(/^\.rentals-heading-line \{\s*font-size: 1\.5rem;\s*line-height: 1\.875rem;\s*letter-spacing: -0\.02em;\s*font-weight: 700;\s*\}/)
+    expect(block).toMatch(/@media \(width < 24\.375rem\) \{\s*\.rentals-heading-line \{\s*font-size: 1\.375rem;\s*line-height: 1\.75rem;\s*\}/)
+    expect(block).toMatch(/@media \(width < 22\.5rem\) \{\s*\.rentals-heading-line \{\s*font-size: 1\.125rem;\s*line-height: 1\.625rem;\s*\}/)
+    expect(block).not.toMatch(/white-space: normal|flex-wrap/)
   })
 
   it('/c/rentals asks SellerListings for the one-column phone grid, and only rentals does', () => {

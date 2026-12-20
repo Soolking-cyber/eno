@@ -145,14 +145,16 @@ describe('HeadingCount reads what is published', () => {
   })
 
   // ⛔ A flex sibling AFTER the heading since 2026-11-14 (owner-approved, cook r06 rentals-a): the meta role, muted, tabular,
-  // never wider than 40% and never the one that shrinks first. No float, no tuned line height.
-  it('the count: aria-hidden, a non-shrinking flex item in the meta role, muted, never wider than 40%', () => {
+  // never the one that shrinks first. No float, no tuned line height. ⛔ Uncapped since 2026-12-20 (owner-approved, the 10/10 hub's
+  // question 43: the heading whole with the count at its line's end) — it was never wider than 40%.
+  it('the count: aria-hidden, a non-shrinking flex item in the meta role, muted, uncapped', () => {
     render(tree(undefined))
     const el = float()!
     expect(el.tagName).toBe('SPAN')
     expect(el.getAttribute('aria-hidden')).toBe('true')
     const cls = el.className.split(/\s+/)
-    expect(cls).toEqual(expect.arrayContaining(['shrink-0', 'max-w-[40%]', 'truncate', 'text-t-meta', 'tabular-nums', 'text-muted-foreground']))
+    expect(cls).toEqual(expect.arrayContaining(['shrink-0', 'truncate', 'text-t-meta', 'tabular-nums', 'text-muted-foreground']))
+    expect(cls.filter((c) => c.startsWith('max-w-'))).toEqual([])
     expect(cls.filter((c) => /^(?:float-|ml-|leading-|text-xs$)/.test(c))).toEqual([])
     expect(el.className).toBe(HEADING_COUNT_TYPE)
   })

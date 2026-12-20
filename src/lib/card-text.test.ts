@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { CARD_APPROX, CARD_BODY, CARD_LINE_PX, CARD_META, CARD_PRICE, CARD_WAS, TEACHER_BODY, TEACHER_NO_RATE, TEACHER_PROOF, TEACHER_RATE, TEACHER_RATE_UNIT, TEACHER_TITLE_LINE, TITLE_LINE, WIDE_BODY, WIDE_LINE_PX, WIDE_META, WIDE_PRICE_ROW, WIDE_TITLE } from './card-text'
+import { CARD_APPROX, CARD_BODY, CARD_LINE_PX, CARD_META, CARD_PRICE, CARD_WAS, TEACHER_BODY, TEACHER_NO_RATE, TEACHER_PROOF, TEACHER_RATE, TEACHER_RATE_UNIT, TEACHER_TITLE_LINE, TITLE_LINE, WIDE_BODY, WIDE_FACTS, WIDE_LINE_PX, WIDE_META, WIDE_PRICE_ROW, WIDE_TITLE, WIDE_TITLE_OFF } from './card-text'
 import { cn } from './utils'
 
 const read = (rel: string) => readFileSync(join(process.cwd(), rel), 'utf8')
@@ -120,5 +120,16 @@ describe('card-text — the wide phone card', () => {
     expect(SKELETON).toContain('{wide ? bar("h-[22px] w-1/2 max-sm:my-0.75")')
     expect(SKELETON).toContain("'h-5 w-4/5 max-sm:h-6'")
     expect(SKELETON).toContain("'mt-0.5 h-[18px] w-1/2 lg:h-5 max-sm:mt-0 max-sm:h-5'")
+  })
+
+  // ⛔ The facts line in the title line's place (owner-approved 2026-12-20, the 10/10 hub's question 43): the same 24px box, so the
+  // swap moves nothing under it and the skeleton's reserve holds; one line, in ink; the title out of view below sm only.
+  it('the facts line: 15/20 in ink, 2px above and below — the title line\'s 24px box — one line, display:none from sm', () => {
+    const t = WIDE_FACTS.split(' ')
+    expect(t).toEqual(expect.arrayContaining(['text-t-card', 'font-normal', 'text-foreground', 'py-0.5', 'truncate', 'sm:hidden']))
+    expect(CSS).toMatch(/--text-t-card: 0\.9375rem;\s*--text-t-card--line-height: 1\.25rem;/)
+    expect(2 + 20 + 2).toBe(WIDE_LINE_PX.title)
+    expect(t.filter((c) => /^(?:text-(?:xs|sm|base|lg)|leading-|line-clamp|whitespace-normal|mt-|mb-|h-|min-h-)/.test(c))).toEqual([])
+    expect(WIDE_TITLE_OFF).toBe('max-sm:sr-only')
   })
 })

@@ -19,6 +19,7 @@
 import { facetsFor } from '@/lib/taxonomy'
 import { facetValues } from '@/lib/facet-tokens'
 import { isHomeRental } from '@/lib/rental-sheet'
+import { HOME_FACT_LABELS, areaOf, bathroomsOf, type HomeFacts } from '@/lib/home-facts'
 
 /** An authored label pair — `{ label, labelVi }`, which scripts/gen-ui-strings.mjs harvests for the nine MT languages. */
 export type LabelPair = { label: string; labelVi: string }
@@ -108,9 +109,11 @@ export const RENTAL_FACT_LABELS = {
   depositMonths: { label: 'Deposit {n} months', labelVi: 'Cọc {n} tháng' },
   depositAmount: { label: 'Deposit', labelVi: 'Cọc' },
   // The bedroom count in the facts line (bedroomsOf): the facet's own short options ("2 BR" / "2 PN") are filter-chip words.
-  studio: { label: 'Studio', labelVi: 'Studio' },
-  bedroomOne: { label: '1 bedroom', labelVi: '1 phòng ngủ' },
-  bedroomsN: { label: '{n} bedrooms', labelVi: '{n} phòng ngủ' },
+  // ⚠️ THE PAIRS LIVE IN src/lib/home-facts.ts (2026-12-20, hub question 43): the rentals card's facts line prints the same
+  // words, and the card may not import this module (it pulls in the taxonomy). The same objects, so the two never part.
+  studio: HOME_FACT_LABELS.studio,
+  bedroomOne: HOME_FACT_LABELS.bedroomOne,
+  bedroomsN: HOME_FACT_LABELS.bedroomsN,
   // The same facts as the rental sheet's row of figures on a phone (owner-approved 2026-11-15 (build 7), cook r07 "rental";
   // src/lib/rental-sheet.ts SHEET_STATS): the label under the bedroom count, and a deposit in months as the figure over
   // "Deposit" (depositAmount above). A screen reader hears the facts line's own words instead (the two pairs above).
@@ -209,6 +212,34 @@ export function bedroomsOf(attributes: Record<string, unknown> | null | undefine
   if (!/^\d{1,2}$/.test(s)) return null
   const n = Number(s)
   return n === 0 ? { studio: true } : { n: n === 6 ? '6+' : String(n) }
+}
+
+/**
+ * ⛔ THE RENTALS CARD'S FACTS (owner-approved 2026-12-20, the 10/10 hub's question 43 — src/lib/home-facts.ts has the rule):
+ * serialize.ts puts them on the card payload (`homeFacts`), read from the STORED fields alone — the bedroom count as the facts line
+ * prints it (bedroomsOf: '0' a studio, '6+' the top bucket), the bathroom count (bathroomsOf) and the `areaM2` column. Only where
+ * the rental facts apply (a place rental priced in đồng — never a wanted ad, vehicle hire or another category; the listing page
+ * prints its bedroom fact on the same rule), and only with TWO facts at least: one fact is no line, and a card without the key
+ * keeps its title, so no other card's payload grows.
+ */
+/** The rental subcategories whose listings are a whole home, so their stored facts describe what is rented (cardHomeFacts). */
+const WHOLE_HOME_SUBCATS: ReadonlySet<string> = new Set(['apartment-rental', 'house-rental'])
+
+export function cardHomeFacts(l: { categorySlug: string | null | undefined; subcategorySlug: string | null | undefined; listingType: string | null | undefined; currency: string | null | undefined; attributes: Record<string, unknown> | null | undefined; areaM2: number | null | undefined }): HomeFacts | null {
+  // The card hides the title, so the line must never mistake the TYPE of place: it speaks for a WHOLE home. Apartments and
+  // houses (WHOLE_HOME_SUBCATS) show their facts; any other place (a room, an office, a homestay, no subcategory) only when the
+  // seller stored a studio — a self-contained unit by their own word. Otherwise the title stays ("Room in a shared 3BR house"
+  // must not read "3 bedrooms" or "2 bathrooms · 90 m²" at a one-room price; an office must not lose "Office").
+  if (!rentalFactsApply(l)) return null
+  const facts: HomeFacts = {}
+  const beds = bedroomsOf(l.attributes)
+  if (!(l.subcategorySlug && WHOLE_HOME_SUBCATS.has(l.subcategorySlug)) && !(beds && 'studio' in beds)) return null
+  if (beds) facts.beds = 'studio' in beds ? '0' : beds.n
+  const baths = bathroomsOf(l.attributes)
+  if (baths) facts.baths = baths
+  const area = areaOf(l.areaM2)
+  if (area != null) facts.area = area
+  return Object.keys(facts).length >= 2 ? facts : null
 }
 
 /** The floor as this module prints it — '0' ground, 'mezzanine', a whole number — else null. */

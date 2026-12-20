@@ -37,8 +37,11 @@ describe('batch 90 — no breadcrumb row on a phone listing page', () => {
     expect(PAGE).toContain('<div className={rentalSheet ? HOST_CARD_SLOT : goodsSheet ? GOODS_BAND : HOST_BAND}>')
     expect(GOODS_BAND).toBe('order-7 md:hidden')
   })
+  // ⛔ Every page but the rental sheet (owner-approved 2026-12-20, the 10/10 hub's question 44: there it renders BEFORE #contact —
+  // rental-sheet.test.ts). `phoneHostRow` is built once above `return`; this is where it is rendered for every other page.
   it('the phone row is in the DOM where it paints: after #contact and the market price, before the desktop twin and Costs', () => {
-    const row = PAGE.indexOf('<div className={rentalSheet ? HOST_CARD_SLOT : goodsSheet ? GOODS_BAND : HOST_BAND}>')
+    expect(PAGE).toContain('<div className={rentalSheet ? HOST_CARD_SLOT : goodsSheet ? GOODS_BAND : HOST_BAND}>')
+    const row = PAGE.search(/^\s*\{!rentalSheet && phoneHostRow\}$/m)
     expect(row).toBeGreaterThan(0)
     // `#contact` is one element, a div or (on the goods sheet's pinned pages) PinnedRegion: `ContactBlock`.
     expect(row).toBeGreaterThan(PAGE.indexOf('<ContactBlock id="contact"'))
@@ -50,7 +53,7 @@ describe('batch 90 — no breadcrumb row on a phone listing page', () => {
     // Three calls since 2026-11-14 (owner-approved, cook r06 jobs): a linked job's employer line under its role (`jobTitleLine`,
     // `md:hidden`) stands in for this band, which a linked job does not draw (`!isJob`). Still one row per width on every page.
     expect(PAGE.split('<PdpShopLink ').length - 1).toBe(3)
-    expect(PAGE).toContain('{!isJob && (\n              <div className={rentalSheet ? HOST_CARD_SLOT : goodsSheet ? GOODS_BAND : HOST_BAND}>')
+    expect(PAGE).toContain('const phoneHostRow = !isJob ? (\n    <div className={rentalSheet ? HOST_CARD_SLOT : goodsSheet ? GOODS_BAND : HOST_BAND}>')
   })
 })
 
