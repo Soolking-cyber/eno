@@ -10,16 +10,21 @@ import { definePrismaConfig } from 'prisma/config'
  * ways — `db init/update/sign/migrate`, `migration …`, `studio` (edits rows) — and also drives Prisma's cloud (`deploy`,
  * `postgres`, `project` …), none of which eno.vn uses. So this is an ALLOWLIST: `contract emit|format|print` (no database:
  * `bun run db:contract`, CI's check), `lsp`, and help. Anything else runs only when ENO_PRISMA8_DB_WRITE equals the whole
- * command line after `prisma` — the owner's call for anything that reaches production. Words are matched wherever they
- * stand, so flag values and reordered options cannot slip a command past it.
+ * command line after `prisma` — the owner's call for anything that reaches production. The allowlist compares the leading
+ * non-option words: options (`-x`, `--x=y`) are skipped, so an option VALUE given apart (`--config x contract emit`) shifts
+ * the words and is refused — closed, not open. A command run with another config (`--config other.ts`), or one that
+ * loads none, is outside this guard: eno.vn has no other Prisma 8 config, and no Prisma Cloud login.
+ * The refusal names only the command's plain words — never the line itself, which can carry a database password.
  */
 const argv = process.argv.slice(2)
 const words = argv.filter((a) => !a.startsWith('-'))
 const SAFE: readonly (readonly string[])[] = [['contract', 'emit'], ['contract', 'format'], ['contract', 'print'], ['lsp']]
 const safe = words.length === 0 || SAFE.some((cmd) => words.length >= cmd.length && cmd.every((w, i) => words[i] === w))
 if (!safe && process.env['ENO_PRISMA8_DB_WRITE'] !== argv.join(' ')) {
-  throw new Error(`prisma ${argv.join(' ')}: refused (prisma.config.ts) — this CLI runs only commands that cannot touch a ` +
-    `database. If the owner asked for this exact command: ENO_PRISMA8_DB_WRITE='${argv.join(' ')}'.`)
+  const shown = words.filter((w) => /^[a-z][a-z-]*$/.test(w)).join(' ')
+  throw new Error(`prisma ${shown} …: refused (prisma.config.ts) — this CLI runs only commands that cannot touch a database. ` +
+    `If the owner asked for this exact command, set ENO_PRISMA8_DB_WRITE to the whole command line after \`prisma\` ` +
+    `(password included, as typed).`)
 }
 
 export default definePrismaConfig({

@@ -37,6 +37,41 @@ describe('Prisma 8 semantics the port depends on', () => {
     expect(r[1]!.slug).toBe('s3')
   })
 
+  it('⛔ a statement error CAUGHT inside a transaction aborts it, yet the transaction RESOLVES — both clients (gate 2026-12-20)', async () => {
+    // Postgres answers the COMMIT of an aborted transaction with ROLLBACK, and neither Prisma 7 nor Prisma 8 checks: the
+    // callback's value comes back and NOTHING it wrote is saved. Parity, measured — so a port keeps it, and the guide's
+    // rule stands: never catch a failed statement inside a transaction and carry on. Use a savepoint (next test).
+    const { db8, db7, pool, reset } = await pg8()
+    await reset()
+    await db8.orm.public.School.create({ slug: 'a1', name: 'A', kind: 'k' })
+    const r8 = await db8.transaction(async (tx) => {
+      await tx.orm.public.School.create({ slug: 'a2', name: 'B', kind: 'k' })
+      await tx.orm.public.School.create({ slug: 'a1', name: 'C', kind: 'k' }).catch(() => null)
+      return 'resolved'
+    })
+    const r7 = await db7.$transaction(async (tx) => {
+      await tx.school.create({ data: { slug: 'a3', name: 'B', kind: 'k' } })
+      await tx.school.create({ data: { slug: 'a1', name: 'C', kind: 'k' } }).catch(() => null)
+      return 'resolved'
+    })
+    expect([r8, r7]).toEqual(['resolved', 'resolved'])
+    expect((await pool.query('SELECT slug FROM "School" ORDER BY slug')).rows.map((r) => r.slug)).toEqual(['a1'])
+  })
+
+  it('the right way to try a write inside a transaction: a nested tx.transaction is a SAVEPOINT', async () => {
+    const { db8, pool, reset } = await pg8()
+    await reset()
+    await db8.orm.public.School.create({ slug: 'b1', name: 'A', kind: 'k' })
+    const dup = await db8.transaction(async (tx) => {
+      await tx.orm.public.School.create({ slug: 'b2', name: 'B', kind: 'k' })
+      const r = await tx.transaction(async (sp) => sp.orm.public.School.create({ slug: 'b1', name: 'C', kind: 'k' })).then(() => false, () => true)
+      await tx.orm.public.School.create({ slug: 'b3', name: 'D', kind: 'k' })
+      return r
+    })
+    expect(dup).toBe(true)
+    expect((await pool.query('SELECT slug FROM "School" ORDER BY slug')).rows.map((r) => r.slug)).toEqual(['b1', 'b2', 'b3'])
+  })
+
   it('isolation level: SET TRANSACTION as the first statement of db8.transaction', async () => {
     const { db8 } = await pg8()
     const level = await db8.transaction(async (tx) => {

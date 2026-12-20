@@ -17,8 +17,14 @@ const ROOT = process.cwd()
 const CACHE = join(ROOT, 'node_modules/.cache/eno-pg8')
 export const pg8Extensions = { pg_trgm, unaccent }
 
+/**
+ * The schema, the PGlite build and the Prisma 7 CLI that writes the DDL: an upgrade of either must not reuse a data
+ * directory built by the old one.
+ */
 function schemaKey(): string {
-  return createHash('sha256').update(readFileSync(join(ROOT, 'prisma/schema.prisma'))).digest('hex').slice(0, 16)
+  const h = createHash('sha256').update(readFileSync(join(ROOT, 'prisma/schema.prisma')))
+  for (const pkg of ['@electric-sql/pglite', 'prisma7']) h.update(readFileSync(join(ROOT, 'node_modules', pkg, 'package.json')))
+  return h.digest('hex').slice(0, 16)
 }
 
 /** Prisma's DDL for the schema, as CI's E2E job builds its database. */

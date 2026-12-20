@@ -86,6 +86,10 @@ Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/ad
   neither is still the porter's to check. The groups that must move together (2026-12-20): classroom (`audit`, `budget`,
   `join`, `tutors`); calls (`events`, `session`); the teacher job DMs (`dm-lock`, `dm-quota`, `job-dms/consent`, `zalo`,
   `identity-mark`, `identity-mark-card`); the tombstones (`listing-tombstone`, `storage-tombstones`); each with its callers.
+- ⛔ **Never catch a failed statement inside a transaction and carry on.** Postgres aborts the transaction; its COMMIT
+  becomes a ROLLBACK, and Prisma 7 and 8 alike RESOLVE with the callback's value while nothing was saved (measured,
+  `pg8.semantics.test.ts`). To try a write that may fail (a duplicate), wrap it in a nested `tx.transaction(…)` — a
+  SAVEPOINT: its failure rolls back only itself. `pgTransaction` (pg-raw) throws in this case instead.
 - **The harness lacks what the DDL scripts add** (the partial unique indexes such as `TrustEvent_one_time_reason_unique`,
   `SavedSearch_profile_params_unique`, `EnforcementAction_active_flag_unique`, `identity_subject_live_uniq`; CHECKs,
   triggers, RLS, the cross-schema FKs). A port whose behaviour depends on one of those applies that script's DDL in its

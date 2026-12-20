@@ -5,7 +5,8 @@
  * pool. So a helper moves in the same batch as every caller that hands it a transaction (gates 2026-12-20).
  *
  * "Prisma 8 code" = a module that imports `@/lib/db8` or `@/lib/pg-raw` (alias, relative path or dynamic `import()`).
- * "Prisma 7 transaction code" = a module that calls `$transaction(` or names a Prisma 7 `TransactionClient`.
+ * "Prisma 7 transaction code" = a module that names `$transaction` (typed calls `$transaction<T>(` included) or a Prisma 7
+ * `TransactionClient`.
  * Refused:
  *   1. one module that is both;
  *   2. a Prisma 7 transaction module that imports (statically, dynamically or by re-export) a Prisma 8 module — the
@@ -47,7 +48,9 @@ for (const [f, s] of src) {
 }
 
 const isP8 = (f) => !P8_TARGETS.has(f) && [...(imports.get(f) ?? [])].some((i) => P8_TARGETS.has(i))
-const isP7Tx = (f) => /\$transaction\s*\(|\bTransactionClient\b/.test(src.get(f) ?? '')
+// `\$transaction\b`, not `\$transaction(`: a typed call is `\$transaction<T>(…)` (gate 2026-12-20). A mention in a comment
+// also counts — the safe side.
+const isP7Tx = (f) => /\$transaction\b|\bTransactionClient\b/.test(src.get(f) ?? '')
 
 const bad = []
 for (const f of src.keys()) {
