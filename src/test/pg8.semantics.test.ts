@@ -151,6 +151,8 @@ describe('guarded writes, cursors and LIKE patterns', () => {
     expect(() => t.db8.orm.public.School.where({ slug: none })).toThrow(/would drop the condition/)
     await expect(t.db8.transaction(async (tx) => tx.orm.public.School.where({ slug: none }).first())).rejects.toThrow(/would drop the condition/)
     expect(await t.db8.orm.public.School.where({ slug: 'a' }).select('slug').first()).toEqual({ slug: 'a' }) // defined: untouched
+    expect(() => t.db8.orm.public.School.where({})).toThrow(/empty filter/) // `.where(id ? { id } : {})` would read any row
+    expect(() => t.db8.orm.public.School.where(undefined as never)).toThrow() // Prisma 8's own refusal
     expect(await t.db8.orm.public.School.where((s) => s.slug.eq(none)).select('slug').first()).toBeNull()
     // Prisma 7 for comparison: findUnique refused, findFirst dropped it too (where8From7 mirrors findMany/findFirst).
     await expect(t.db7.school.findUnique({ where: { slug: none } })).rejects.toThrow()
