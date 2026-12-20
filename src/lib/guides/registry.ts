@@ -281,7 +281,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'binh-thanh-apartment-rents-ho-chi-minh-city', lang: 'en', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: '16885b0bd9932ce9', pair: 'gia-thue-can-ho-binh-thanh-theo-dien-tich' },
   { slug: 'district-10-apartment-rents-ho-chi-minh-city', lang: 'en', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: 'd1b8cf6831b66993', pair: 'gia-thue-can-ho-quan-10-tphcm' },
   { slug: 'karplus-car-rental-ho-chi-minh-city', lang: 'en', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: '3c24c33eed4af30e', pair: 'thue-xe-tu-lai-tphcm-karplus-gia-tien-coc-giay-to' },
-  { slug: 'gia-thue-can-ho-quan-2-tphcm-trung-vi', lang: 'vi', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: '1a8b0adff467f9d6', pair: 'district-2-apartment-rents-ho-chi-minh-city' },
+  { slug: 'gia-thue-can-ho-quan-2-tphcm-trung-vi', lang: 'vi', published: '2026-12-11', updated: '2026-12-20', released: '2026-12-11', reviewed: '2026-12-20', reviewedDigest: '99d5885f00afeab3', pair: 'district-2-apartment-rents-ho-chi-minh-city' },
   { slug: 'gia-thue-can-ho-binh-thanh-theo-dien-tich', lang: 'vi', published: '2026-12-11', updated: '2026-12-20', released: '2026-12-11', reviewed: '2026-12-20', reviewedDigest: 'd1c760e29677aed1', pair: 'binh-thanh-apartment-rents-ho-chi-minh-city' },
   { slug: 'gia-thue-can-ho-nha-be-tphcm-theo-dien-tich', lang: 'vi', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: '8f32e97de25b83f4', pair: 'nha-be-apartment-rents-ho-chi-minh-city' },
   { slug: 'gia-thue-can-ho-quan-10-tphcm', lang: 'vi', published: '2026-12-11', reviewed: '2026-12-11', reviewedDigest: '396f4872978c3e61', pair: 'district-10-apartment-rents-ho-chi-minh-city' },
