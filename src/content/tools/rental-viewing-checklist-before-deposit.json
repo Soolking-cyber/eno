@@ -1,0 +1,389 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "Ask to see the ownership certificate and the owner's ID card, and check the names and address match the unit. If someone else is renting it out, ask for the owner's written authority or consent to sublet before paying anything.",
+        "vi": "Hãy xin xem sổ hồng hoặc sổ đỏ và căn cước của chủ nhà, đối chiếu tên và địa chỉ với căn đang thuê. Nếu người khác đứng ra cho thuê, yêu cầu giấy ủy quyền hoặc văn bản đồng ý cho thuê lại của chủ nhà trước khi đưa tiền."
+      },
+      "q": {
+        "en": "How do I know the person renting the room is the real owner?",
+        "vi": "Làm sao biết người cho thuê có phải chủ nhà thật không?"
+      }
+    },
+    {
+      "a": {
+        "en": "Usually not: a holding deposit is normally kept if you back out, and returned or counted towards the contract if you go ahead. What happens depends on what the deposit receipt says, so read it before paying.",
+        "vi": "Thường là không: tiền cọc giữ chỗ thường bị mất nếu bạn không thuê, và được trả lại hoặc trừ vào hợp đồng nếu bạn thuê. Điều này tùy vào nội dung biên nhận cọc, nên hãy đọc kỹ trước khi đưa tiền."
+      },
+      "q": {
+        "en": "Can I get my holding deposit back if I change my mind?",
+        "vi": "Đổi ý không thuê nữa thì có lấy lại tiền cọc giữ chỗ không?"
+      }
+    },
+    {
+      "a": {
+        "en": "Yes. A written contract signed by both sides, stating the rent, deposit, notice period, rent increases and who pays for repairs, is your main protection if anything goes wrong.",
+        "vi": "Có. Hợp đồng bằng văn bản có chữ ký hai bên, ghi rõ giá thuê, tiền cọc, thời hạn báo trước, việc tăng giá và trách nhiệm sửa chữa, là sự bảo vệ chính của bạn khi có chuyện."
+      },
+      "q": {
+        "en": "Should the rental contract be in writing?",
+        "vi": "Hợp đồng thuê nhà có cần lập thành văn bản không?"
+      }
+    },
+    {
+      "a": {
+        "en": "Ask neighbours and shopkeepers on the street, look for water marks low on walls and doors, and check whether the ground floor sits below the road. A viewing in dry weather will not show it on its own.",
+        "vi": "Hỏi hàng xóm và người bán hàng trên phố, tìm vệt nước ở chân tường và cửa, xem nền nhà có thấp hơn mặt đường không. Chỉ xem vào hôm trời khô thì không thể biết được."
+      },
+      "q": {
+        "en": "How can I tell if a rental floods?",
+        "vi": "Làm sao biết nhà thuê có bị ngập không?"
+      }
+    }
+  ],
+  "kind": "checklist",
+  "slug": "rental-viewing-checklist-before-deposit",
+  "intro": {
+    "en": "Before you pay a deposit, check that the person is the owner or has written authority, read the deposit, notice and rent increase terms, get every monthly price, and test the place for water, mould, flooding, noise, security, fire exits and mobile signal. A deposit is hard to get back once paid, so these checks are worth doing at the viewing.",
+    "vi": "Trước khi đặt cọc, hãy kiểm tra người cho thuê là chủ nhà hoặc có giấy ủy quyền, đọc kỹ điều khoản trả cọc, báo trước và tăng giá, hỏi rõ mọi khoản phí hằng tháng, rồi xem thực tế nước, nấm mốc, ngập, tiếng ồn, an ninh, lối thoát hiểm và sóng điện thoại. Tiền cọc đã đưa thì rất khó lấy lại, nên đáng bỏ công kiểm tra ngay khi đi xem."
+  },
+  "title": {
+    "en": "Viewing a rental before you pay the deposit: checklist",
+    "vi": "Xem phòng, xem nhà thuê trước khi đặt cọc: danh sách kiểm tra"
+  },
+  "related": [
+    "/rental-deposit-vietnam",
+    "/renting-an-apartment-vietnam-foreigner",
+    "/move-in-cost-calculator",
+    "/c/rentals"
+  ],
+  "version": 1,
+  "sections": [
+    {
+      "items": [
+        {
+          "why": {
+            "en": "If the names do not match, you may be paying someone with no right to rent it out.",
+            "vi": "Nếu tên không khớp, có thể bạn đang đưa tiền cho người không có quyền cho thuê."
+          },
+          "text": {
+            "en": "Ask to see the ownership certificate and the owner's ID card",
+            "vi": "Xin xem sổ hồng hoặc sổ đỏ và căn cước của chủ nhà"
+          }
+        },
+        {
+          "why": {
+            "en": "Without the owner's written consent, the owner can end your stay and the deposit is lost.",
+            "vi": "Không có văn bản đồng ý của chủ nhà, chủ nhà có thể lấy lại nhà và bạn mất cọc."
+          },
+          "text": {
+            "en": "Get written authority if an agent or tenant is renting it out",
+            "vi": "Yêu cầu giấy ủy quyền nếu người cho thuê là môi giới hoặc người thuê lại"
+          }
+        },
+        {
+          "why": {
+            "en": "Papers for a different unit prove nothing about this one.",
+            "vi": "Giấy tờ của căn khác không chứng minh được gì cho căn này."
+          },
+          "text": {
+            "en": "Check the address on the papers matches the unit you are viewing",
+            "vi": "Đối chiếu địa chỉ trên giấy tờ với đúng căn đang xem"
+          }
+        },
+        {
+          "why": {
+            "en": "A bank or another claimant can take the place over while you live there.",
+            "vi": "Ngân hàng hoặc bên tranh chấp có thể lấy lại nhà khi bạn đang ở."
+          },
+          "text": {
+            "en": "Ask whether the property is mortgaged or in a dispute",
+            "vi": "Hỏi nhà có đang thế chấp hay tranh chấp không"
+          }
+        }
+      ],
+      "title": {
+        "en": "The person and the papers",
+        "vi": "Người cho thuê và giấy tờ"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "Once the deposit is paid, you have little leverage to change the terms.",
+            "vi": "Đã đặt cọc rồi thì bạn khó đòi sửa điều khoản."
+          },
+          "link": "/renting-an-apartment-vietnam-foreigner",
+          "text": {
+            "en": "Read the draft contract before paying anything",
+            "vi": "Đọc bản hợp đồng trước khi đưa bất kỳ khoản tiền nào"
+          }
+        },
+        {
+          "why": {
+            "en": "Vague terms let deductions for normal wear eat the whole deposit.",
+            "vi": "Điều khoản mơ hồ khiến hao mòn bình thường cũng bị trừ hết tiền cọc."
+          },
+          "link": "/rental-deposit-vietnam",
+          "text": {
+            "en": "Check when and how the deposit is returned, and what can be deducted",
+            "vi": "Xem rõ khi nào và cách trả cọc, những khoản nào bị trừ"
+          }
+        },
+        {
+          "why": {
+            "en": "Leaving early without the agreed notice usually means losing the deposit.",
+            "vi": "Chuyển đi sớm mà không báo trước đúng hạn thường sẽ mất cọc."
+          },
+          "text": {
+            "en": "Find the notice period for both sides",
+            "vi": "Tìm thời hạn báo trước của cả hai bên"
+          }
+        },
+        {
+          "why": {
+            "en": "Without a written limit, rent can jump at any renewal.",
+            "vi": "Không ghi rõ giới hạn thì giá có thể tăng vọt mỗi lần gia hạn."
+          },
+          "text": {
+            "en": "Check how often and by how much rent can rise",
+            "vi": "Xem giá thuê được tăng bao lâu một lần và tăng bao nhiêu"
+          }
+        },
+        {
+          "why": {
+            "en": "Unclear repair terms turn every breakdown into an argument.",
+            "vi": "Không rõ trách nhiệm sửa chữa thì hỏng gì cũng thành tranh cãi."
+          },
+          "text": {
+            "en": "Agree who pays for repairs to appliances, plumbing and the air conditioner",
+            "vi": "Thống nhất ai trả tiền sửa thiết bị, đường nước và máy lạnh"
+          }
+        }
+      ],
+      "title": {
+        "en": "The contract",
+        "vi": "Hợp đồng"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "Electricity charged at a higher private rate can cost more than expected.",
+            "vi": "Điện tính theo giá chủ nhà tự đặt có thể tốn hơn nhiều so với dự tính."
+          },
+          "link": "/move-in-cost-calculator",
+          "text": {
+            "en": "Ask the electricity price and whether there is a separate meter",
+            "vi": "Hỏi giá điện và có công tơ riêng không"
+          }
+        },
+        {
+          "why": {
+            "en": "Knowing the method lets you compare places fairly.",
+            "vi": "Biết cách tính mới so sánh được các nơi một cách công bằng."
+          },
+          "text": {
+            "en": "Ask how water is charged: by meter or per person",
+            "vi": "Hỏi nước tính theo đồng hồ hay theo đầu người"
+          }
+        },
+        {
+          "why": {
+            "en": "Small fees added up can change which place is cheaper.",
+            "vi": "Các khoản nhỏ cộng lại có thể khiến nơi rẻ hơn hóa ra đắt hơn."
+          },
+          "link": "/rental-cost-comparison",
+          "text": {
+            "en": "Get the prices for internet, parking, rubbish and service fees",
+            "vi": "Hỏi giá internet, gửi xe, rác và phí dịch vụ"
+          }
+        },
+        {
+          "why": {
+            "en": "A price far above the area may be negotiable, and one far below may be a warning sign.",
+            "vi": "Giá cao hơn hẳn khu vực có thể thương lượng, còn thấp hẳn có thể là dấu hiệu đáng ngờ."
+          },
+          "link": "/hcmc-rent-check",
+          "text": {
+            "en": "Compare the rent with similar places nearby",
+            "vi": "So sánh giá thuê với những chỗ tương tự gần đó"
+          }
+        }
+      ],
+      "title": {
+        "en": "Monthly costs",
+        "vi": "Chi phí hằng tháng"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "Weak pressure is hard to fix and makes daily life tiring.",
+            "vi": "Nước yếu rất khó khắc phục và làm sinh hoạt hằng ngày mệt mỏi."
+          },
+          "text": {
+            "en": "Run the shower and taps at the same time to test water pressure",
+            "vi": "Mở vòi sen và vòi nước cùng lúc để thử áp lực nước"
+          }
+        },
+        {
+          "why": {
+            "en": "Damp returns after fresh paint and can harm your health and belongings.",
+            "vi": "Ẩm mốc quay lại sau khi sơn mới và hại sức khỏe lẫn đồ đạc."
+          },
+          "text": {
+            "en": "Look for mould and damp on ceilings, wall corners and behind furniture",
+            "vi": "Tìm nấm mốc, vết ẩm trên trần, góc tường và sau đồ đạc"
+          }
+        },
+        {
+          "why": {
+            "en": "A dry viewing day says nothing about the rainy season.",
+            "vi": "Hôm xem trời khô ráo không cho biết gì về mùa mưa."
+          },
+          "text": {
+            "en": "Ask neighbours whether the street floods in heavy rain",
+            "vi": "Hỏi hàng xóm đường có ngập khi mưa lớn không"
+          }
+        },
+        {
+          "why": {
+            "en": "Faults found after moving in are easily blamed on you.",
+            "vi": "Lỗi phát hiện sau khi dọn vào dễ bị đổ cho bạn."
+          },
+          "text": {
+            "en": "Test the air conditioner, water heater, fridge and washing machine",
+            "vi": "Chạy thử máy lạnh, bình nóng lạnh, tủ lạnh và máy giặt"
+          }
+        },
+        {
+          "why": {
+            "en": "Thick walls and alleys can leave rooms with almost no signal.",
+            "vi": "Tường dày và hẻm sâu có thể khiến phòng gần như mất sóng."
+          },
+          "text": {
+            "en": "Check mobile signal and internet speed inside the room",
+            "vi": "Kiểm tra sóng điện thoại và tốc độ mạng ngay trong phòng"
+          }
+        }
+      ],
+      "title": {
+        "en": "The place itself",
+        "vi": "Chính căn nhà"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "Karaoke, bars and night traffic are often absent at a daytime viewing.",
+            "vi": "Karaoke, quán nhậu và xe cộ ban đêm thường không có lúc xem ban ngày."
+          },
+          "text": {
+            "en": "Visit again in the evening to hear the noise",
+            "vi": "Quay lại vào buổi tối để nghe tiếng ồn"
+          }
+        },
+        {
+          "why": {
+            "en": "Former tenants with keys are a real theft risk; ask for the locks to be changed.",
+            "vi": "Người thuê cũ còn giữ chìa là nguy cơ mất trộm thật; hãy đề nghị thay khóa."
+          },
+          "text": {
+            "en": "Check the locks, the gate and who else holds keys",
+            "vi": "Kiểm tra khóa, cổng và những ai đang giữ chìa"
+          }
+        },
+        {
+          "why": {
+            "en": "In a fire, a single stairway and fixed bars can trap everyone inside.",
+            "vi": "Khi cháy, một cầu thang duy nhất và khung sắt cố định có thể nhốt mọi người bên trong."
+          },
+          "text": {
+            "en": "Find a second way out and check windows are not permanently barred",
+            "vi": "Tìm lối thoát thứ hai và xem cửa sổ có bị khung sắt khóa chết không"
+          }
+        },
+        {
+          "why": {
+            "en": "Shared buildings with many rooms burn fast, and early warning saves lives.",
+            "vi": "Nhà nhiều phòng cho thuê cháy rất nhanh, báo động sớm cứu được người."
+          },
+          "text": {
+            "en": "Look for fire extinguishers and smoke alarms that work",
+            "vi": "Tìm bình chữa cháy và báo khói còn hoạt động"
+          }
+        },
+        {
+          "why": {
+            "en": "A motorbike left in the alley can be stolen or soaked.",
+            "vi": "Xe để ngoài hẻm dễ bị mất hoặc dầm mưa."
+          },
+          "text": {
+            "en": "Check where you can park and whether the parking is covered and guarded",
+            "vi": "Xem chỗ để xe, có mái che và người trông không"
+          }
+        }
+      ],
+      "title": {
+        "en": "The building and the street",
+        "vi": "Tòa nhà và khu phố"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "A transfer to the named account leaves a record that cash does not.",
+            "vi": "Chuyển khoản vào tài khoản đúng tên để lại bằng chứng mà tiền mặt không có."
+          },
+          "link": "/rental-deposit-vietnam",
+          "text": {
+            "en": "Pay the deposit to the owner or authorised person by bank transfer",
+            "vi": "Chuyển khoản tiền cọc cho chủ nhà hoặc người được ủy quyền"
+          }
+        },
+        {
+          "why": {
+            "en": "Without it, the landlord can deny the deposit or give the place to someone else.",
+            "vi": "Không có biên nhận, chủ nhà có thể chối khoản cọc hoặc cho người khác thuê."
+          },
+          "text": {
+            "en": "Get a signed deposit receipt stating the amount, unit and move-in date",
+            "vi": "Lấy biên nhận cọc có chữ ký, ghi số tiền, căn thuê và ngày dọn vào"
+          }
+        },
+        {
+          "why": {
+            "en": "Photos of the condition at the start are your best defence against deductions.",
+            "vi": "Ảnh hiện trạng lúc đầu là cách tốt nhất để không bị trừ cọc vô lý."
+          },
+          "text": {
+            "en": "Take dated photos and a video of every room and appliance",
+            "vi": "Chụp ảnh, quay video có ngày giờ từng phòng và từng thiết bị"
+          }
+        }
+      ],
+      "title": {
+        "en": "Paying the deposit",
+        "vi": "Đặt cọc"
+      }
+    }
+  ],
+  "howItWorks": {
+    "en": "Take the list with you to the viewing and go through it in order: the person and the papers first, then the contract, the monthly costs, the place itself, and only then the deposit.\n\nIt is based on what goes wrong most often for tenants in Vietnam: deposits paid to someone who is not the owner, terms that were only spoken, utility prices that turn out higher than expected, and problems like damp or flooding that only show after moving in. Some items link to related guides and listings on eno.vn.",
+    "vi": "Mang danh sách theo khi đi xem nhà và làm lần lượt: người cho thuê và giấy tờ trước, rồi đến hợp đồng, chi phí hằng tháng, chính căn nhà, và chỉ sau cùng mới đến chuyện đặt cọc.\n\nDanh sách dựa trên những chuyện người thuê ở Việt Nam hay gặp nhất: đưa cọc cho người không phải chủ nhà, điều khoản chỉ nói miệng, giá điện nước cao hơn dự tính, và những lỗi như ẩm mốc hay ngập chỉ lộ ra sau khi đã dọn vào. Một số mục dẫn đến bài hướng dẫn và tin đăng liên quan trên eno.vn."
+  },
+  "description": {
+    "en": "What to check when viewing a room, flat or house for rent in Vietnam before you hand over the holding deposit: papers, contract, costs and the place itself.",
+    "vi": "Những điều cần kiểm tra khi xem phòng, căn hộ hay nhà thuê ở Việt Nam trước khi đặt cọc: giấy tờ, hợp đồng, chi phí và chính căn nhà."
+  },
+  "limitations": {
+    "en": "It cannot confirm that papers are genuine; only the issuing office can.\nIt is not legal advice, and contract rules can differ by case.\nOne viewing will not show every problem, such as flooding in the rainy season.",
+    "vi": "Danh sách không xác nhận được giấy tờ là thật; chỉ cơ quan cấp mới làm được.\nĐây không phải tư vấn pháp lý, và quy định về hợp đồng có thể khác tùy trường hợp.\nMột lần xem không thể thấy hết mọi vấn đề, chẳng hạn ngập vào mùa mưa."
+  }
+}

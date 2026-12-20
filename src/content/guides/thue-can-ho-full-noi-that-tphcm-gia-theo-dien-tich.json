@@ -7,7 +7,7 @@
   "intro": "Phần lớn nhà cho thuê ở TP. Hồ Chí Minh có nội thất, và giá chào thuê trung vị gần gấp đôi sau mỗi bậc diện tích: ngày 18/12/2026, Chỉ số giá thuê TP. HCM của eno.vn ghi nhận căn một phòng ngủ khoảng gấp đôi studio. Cùng ngày, căn hai phòng ngủ gấp khoảng 2,4 lần căn một phòng ngủ. Quận quan trọng không kém diện tích: studio ở quận nội thành có thể rẻ hơn căn một phòng ngủ ở Gò Vấp. Nhà full nội thất, nội thất cơ bản hay nhà trống quyết định bạn phải tự mua gì, và thường cả tiền cọc.",
   "keyPoints": [
     "Ngày 18 tháng 12 năm 2026, [Chỉ số giá thuê TP. HCM của eno.vn](/hcmc-rent-index) ghi nhận giá chào thuê trung vị là {{vnd:4500000}} cho studio, {{vnd:9300000}} cho căn một phòng ngủ, {{vnd:21900000}} cho căn hai phòng ngủ và {{vnd:53600000}} cho căn từ ba phòng ngủ trở lên.",
-    "Ngày 18 tháng 12 năm 2026, Gò Vấp, Tân Bình, Tân Phú và Phú Nhuận có trung vị căn hai phòng ngủ thấp nhất trong các quận được chỉ số công bố, từ {{vnd:7000000}} đến {{vnd:9800000}}. Quận 1, Quận 2 và TP. Thủ Đức đều trên {{vnd:28000000}}.",
+    "Ngày 18 tháng 12 năm 2026, Gò Vấp, Tân Bình, Tân Phú và Phú Nhuận có giá thuê trung vị căn hộ hai phòng ngủ thấp nhất trong số các quận được chỉ số công bố, từ {{vnd:7000000}} đến {{vnd:9800000}}. Quận 1, Quận 2 và TP. Thủ Đức có giá trung vị căn hai phòng ngủ từ {{vnd:28000000}} trở lên: TP. Thủ Đức {{vnd:28000000}}, Quận 2 {{vnd:30000000}} và Quận 1 {{vnd:35600000}}.",
     "'Full nội thất' thường nghĩa là bạn chỉ cần xách vali vào ở. 'Nhà trống' có thể là căn hộ chỉ có bốn bức tường. 'Nội thất cơ bản' không có chuẩn nào quy định, nên hãy xin danh sách đồ đạc.",
     "Pháp luật về nhà ở của Việt Nam không buộc chủ nhà phải trang bị nội thất. Luật chỉ yêu cầu nhà phải an toàn và có điện, nước, thoát nước hoạt động bình thường.",
     "Tiền cọc một tháng tiền thuê là mức phổ biến. Cọc hai tháng thường gặp với căn hộ có nội thất kèm danh sách đồ đạc đắt tiền."
@@ -64,7 +64,6 @@
           ]
         },
         {
-          "p": "",
           "type": "p",
           "text": "Số liệu ngày 18 tháng 12 năm 2026 tổng hợp 5.093 giá chào thuê căn hộ. Đây là giá chào, không phải giá trong hợp đồng đã ký. Trang chỉ số lưu ý chủ nhà và môi giới thường chốt mức thuê thấp hơn."
         },
@@ -90,7 +89,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Với ngân sách từ {{vnd:4500000}} trở xuống, studio ở các quận ven là lựa chọn thực tế. Khoảng {{vnd:7000000-12000000}} thuê được căn một phòng ngủ ở quận trung tâm hoặc căn hai phòng ngủ ở Tân Bình, Tân Phú hay Phú Nhuận. Căn hai phòng ngủ ở Quận 1, Quận 2 và TP. Thủ Đức khởi điểm cao hơn hẳn {{vnd:25000000}}. Mọi số liệu dưới đây là trung vị theo [Chỉ số giá thuê TP. HCM của eno.vn](/hcmc-rent-index) ngày 18 tháng 12 năm 2026."
+          "text": "Với ngân sách từ {{vnd:4500000}} trở xuống, phòng studio ở các quận ven là lựa chọn thực tế. Khoảng {{vnd:7000000-12000000}} đủ thuê căn một phòng ngủ ở quận trung tâm hoặc căn hai phòng ngủ ở Tân Bình, Tân Phú hay Phú Nhuận. Tại Quận 1, Quận 2 và TP. Thủ Đức, giá trung vị căn hai phòng ngủ là {{vnd:28000000-35600000}}. Mọi số liệu dưới đây là giá trung vị theo [Chỉ số giá thuê TP. Hồ Chí Minh của eno.vn](/hcmc-rent-index) ngày 18 tháng 12 năm 2026."
         },
         {
           "type": "table",
@@ -345,7 +344,7 @@
     },
     {
       "q": "Gia đình tôi cần căn hộ hai phòng ngủ ở TP. Hồ Chí Minh với ngân sách eo hẹp. Nên tìm ở quận nào?",
-      "a": "Để thuê căn hai phòng ngủ rẻ hơn ở TP. Hồ Chí Minh, hãy bắt đầu với Gò Vấp, Tân Phú, Tân Bình và Phú Nhuận. Ngày 18 tháng 12 năm 2026, đây là các quận có trung vị giá chào thuê căn hai phòng ngủ thấp nhất trong số được Chỉ số giá thuê TP. HCM của eno.vn công bố. Gò Vấp thấp nhất. Căn hai phòng ngủ ở Quận 1, Quận 2 và TP. Thủ Đức có trung vị cao gấp khoảng ba đến năm lần Gò Vấp."
+      "a": "Để tìm căn hộ hai phòng ngủ giá rẻ hơn ở TP. Hồ Chí Minh, hãy bắt đầu với Gò Vấp, Tân Phú, Tân Bình và Phú Nhuận. Ngày 18 tháng 12 năm 2026, đây là những quận có giá chào thuê trung vị căn hai phòng ngủ thấp nhất trong số các quận được Chỉ số giá thuê TP. Hồ Chí Minh của eno.vn công bố. Gò Vấp thấp nhất. Căn hai phòng ngủ ở Quận 1, Quận 2 và TP. Thủ Đức có giá trung vị cao gấp khoảng bốn đến năm lần so với Gò Vấp."
     },
     {
       "q": "Làm sao tìm căn hộ cho thuê gần tôi ở TP. Hồ Chí Minh?",
@@ -394,7 +393,7 @@
     "where-to-live-in-ho-chi-minh-city-as-a-teacher",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-18",
+  "lastChecked": "2026-12-19",
   "images": {
     "hero": {
       "id": "f3d64e17d2f6dd23a10ea08fdb6f7277ee32889bfe34f354390f9e0949656671",

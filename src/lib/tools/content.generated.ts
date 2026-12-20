@@ -3,48 +3,52 @@
 
 import t0 from '@/content/tools/air-conditioner-running-cost-calculator.json'
 import t1 from '@/content/tools/apartment-move-in-checklist.json'
-import t2 from '@/content/tools/break-lease-early-cost-calculator.json'
-import t3 from '@/content/tools/cleaner-or-live-in-helper-cost-calculator.json'
-import t4 from '@/content/tools/electricity-bill-calculator.json'
-import t5 from '@/content/tools/fuel-cost-per-month-calculator.json'
-import t6 from '@/content/tools/gross-to-net-salary-calculator.json'
-import t7 from '@/content/tools/home-loan-payment-calculator.json'
-import t8 from '@/content/tools/installment-plan-true-cost-calculator.json'
-import t9 from '@/content/tools/motorbike-rent-vs-buy-calculator.json'
-import t10 from '@/content/tools/moving-truck-trips-calculator.json'
-import t11 from '@/content/tools/prepay-rent-discount-calculator.json'
-import t12 from '@/content/tools/rental-electricity-bill-calculator.json'
-import t13 from '@/content/tools/rental-yield-calculator.json'
-import t14 from '@/content/tools/roommate-rent-split-calculator.json'
-import t15 from '@/content/tools/school-fees-total-cost-calculator.json'
-import t16 from '@/content/tools/sell-or-move-furniture-calculator.json'
-import t17 from '@/content/tools/shared-or-full-container-shipping-calculator.json'
-import t18 from '@/content/tools/used-item-asking-price-calculator.json'
-import t19 from '@/content/tools/used-motorbike-buying-checklist.json'
-import t20 from '@/content/tools/used-phone-buying-checklist.json'
-import t21 from '@/content/tools/vehicle-registration-fee-calculator.json'
+import t2 from '@/content/tools/apartment-move-out-checklist-deposit-back.json'
+import t3 from '@/content/tools/break-lease-early-cost-calculator.json'
+import t4 from '@/content/tools/cleaner-or-live-in-helper-cost-calculator.json'
+import t5 from '@/content/tools/electricity-bill-calculator.json'
+import t6 from '@/content/tools/fuel-cost-per-month-calculator.json'
+import t7 from '@/content/tools/gross-to-net-salary-calculator.json'
+import t8 from '@/content/tools/home-loan-payment-calculator.json'
+import t9 from '@/content/tools/installment-plan-true-cost-calculator.json'
+import t10 from '@/content/tools/motorbike-rent-vs-buy-calculator.json'
+import t11 from '@/content/tools/moving-truck-trips-calculator.json'
+import t12 from '@/content/tools/prepay-rent-discount-calculator.json'
+import t13 from '@/content/tools/rental-electricity-bill-calculator.json'
+import t14 from '@/content/tools/rental-viewing-checklist-before-deposit.json'
+import t15 from '@/content/tools/rental-yield-calculator.json'
+import t16 from '@/content/tools/roommate-rent-split-calculator.json'
+import t17 from '@/content/tools/school-fees-total-cost-calculator.json'
+import t18 from '@/content/tools/sell-or-move-furniture-calculator.json'
+import t19 from '@/content/tools/shared-or-full-container-shipping-calculator.json'
+import t20 from '@/content/tools/used-item-asking-price-calculator.json'
+import t21 from '@/content/tools/used-motorbike-buying-checklist.json'
+import t22 from '@/content/tools/used-phone-buying-checklist.json'
+import t23 from '@/content/tools/vehicle-registration-fee-calculator.json'
 
 export const TOOL_CONTENT: Readonly<Record<string, unknown>> = {
   'air-conditioner-running-cost-calculator': t0,
   'apartment-move-in-checklist': t1,
-  'break-lease-early-cost-calculator': t2,
-  'cleaner-or-live-in-helper-cost-calculator': t3,
-  'electricity-bill-calculator': t4,
-  'fuel-cost-per-month-calculator': t5,
-  'gross-to-net-salary-calculator': t6,
-  'home-loan-payment-calculator': t7,
-  'installment-plan-true-cost-calculator': t8,
-  'motorbike-rent-vs-buy-calculator': t9,
-  'moving-truck-trips-calculator': t10,
-  'prepay-rent-discount-calculator': t11,
-  'rental-electricity-bill-calculator': t12,
-  'rental-yield-calculator': t13,
-  'roommate-rent-split-calculator': t14,
-  'school-fees-total-cost-calculator': t15,
-  'sell-or-move-furniture-calculator': t16,
-  'shared-or-full-container-shipping-calculator': t17,
-  'used-item-asking-price-calculator': t18,
-  'used-motorbike-buying-checklist': t19,
-  'used-phone-buying-checklist': t20,
-  'vehicle-registration-fee-calculator': t21,
+  'apartment-move-out-checklist-deposit-back': t2,
+  'break-lease-early-cost-calculator': t3,
+  'cleaner-or-live-in-helper-cost-calculator': t4,
+  'electricity-bill-calculator': t5,
+  'fuel-cost-per-month-calculator': t6,
+  'gross-to-net-salary-calculator': t7,
+  'home-loan-payment-calculator': t8,
+  'installment-plan-true-cost-calculator': t9,
+  'motorbike-rent-vs-buy-calculator': t10,
+  'moving-truck-trips-calculator': t11,
+  'prepay-rent-discount-calculator': t12,
+  'rental-electricity-bill-calculator': t13,
+  'rental-viewing-checklist-before-deposit': t14,
+  'rental-yield-calculator': t15,
+  'roommate-rent-split-calculator': t16,
+  'school-fees-total-cost-calculator': t17,
+  'sell-or-move-furniture-calculator': t18,
+  'shared-or-full-container-shipping-calculator': t19,
+  'used-item-asking-price-calculator': t20,
+  'used-motorbike-buying-checklist': t21,
+  'used-phone-buying-checklist': t22,
+  'vehicle-registration-fee-calculator': t23,
 }

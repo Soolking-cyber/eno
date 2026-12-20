@@ -39,7 +39,7 @@
               "**eno.vn** ([teacher directory](/c/teachers), [cover teachers](/teachers/cover))",
               "A classifieds marketplace for expats and locals in Vietnam, with public teacher profiles and a cover-teaching directory. On 29 November 2026 the directory showed 195 teacher profiles.",
               "Teachers who want schools, centres and other members to message them, and teachers who want cover lessons in Ho Chi Minh City",
-              "11 interface languages. Listings and chat are machine-translated"
+              "23 interface languages. Chat is machine-translated into all 23. Listings posted since 2 December 2026 are machine-translated into all 23, and older listings into 11"
             ],
             [
               "**CoverTeacher.vn**",
@@ -364,7 +364,7 @@
     "teaching-job-scams-in-vietnam",
     "private-tutoring-and-online-teaching-in-vietnam"
   ],
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2026-12-19",
   "images": {
     "hero": {
       "id": "56f5bf6c1853a743d24d97ff8a965700ab0ce5bbdba2e211b3f02a9056066d14",

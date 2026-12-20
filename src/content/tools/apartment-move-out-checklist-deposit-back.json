@@ -1,0 +1,367 @@
+{
+  "faqs": [
+    {
+      "a": {
+        "en": "Whatever your contract says, and many contracts set it at around a month. Give it in writing and keep proof of the date, because short notice is the most common reason a deposit is kept.",
+        "vi": "Theo đúng hợp đồng của bạn, nhiều hợp đồng quy định khoảng một tháng. Hãy báo bằng văn bản và giữ bằng chứng về ngày báo, vì báo không đủ ngày là lý do hay gặp nhất khiến bị giữ cọc."
+      },
+      "q": {
+        "en": "How much notice do I need to give before moving out in Vietnam?",
+        "vi": "Cần báo trước bao lâu khi trả nhà thuê ở Việt Nam?"
+      }
+    },
+    {
+      "a": {
+        "en": "Often yes, if the contract says the deposit is lost on early termination. Check the clause, and try to agree a solution such as finding a new tenant, then put the agreement in writing.",
+        "vi": "Thường là có, nếu hợp đồng ghi mất cọc khi chấm dứt trước hạn. Hãy đọc kỹ điều khoản và thử thương lượng, chẳng hạn tìm người thuê mới thay, rồi ghi thỏa thuận ra văn bản."
+      },
+      "q": {
+        "en": "Can a landlord keep my deposit if I leave before the lease ends?",
+        "vi": "Chủ nhà có được giữ cọc nếu tôi trả nhà trước hạn không?"
+      }
+    },
+    {
+      "a": {
+        "en": "Usually unpaid rent and bills, damage beyond normal wear, missing items or keys, and cleaning if the place is left dirty. Ask for each deduction in writing with a reason.",
+        "vi": "Thường là tiền nhà, điện nước còn nợ, hư hỏng vượt mức hao mòn bình thường, đồ hoặc chìa khóa bị mất, và phí dọn dẹp nếu nhà để bẩn. Hãy yêu cầu ghi rõ từng khoản trừ và lý do."
+      },
+      "q": {
+        "en": "What can a landlord deduct from the deposit?",
+        "vi": "Chủ nhà được trừ những khoản gì vào tiền cọc?"
+      }
+    },
+    {
+      "a": {
+        "en": "Ask in writing, citing the contract and your handover record. If that fails, ask the ward for mediation, and as a last step a claim can be taken to court.",
+        "vi": "Hãy yêu cầu bằng văn bản, dẫn hợp đồng và biên bản bàn giao. Nếu không được, đề nghị phường hòa giải, và bước cuối cùng là khởi kiện ra tòa."
+      },
+      "q": {
+        "en": "What can I do if the landlord will not return my deposit?",
+        "vi": "Chủ nhà không trả cọc thì tôi làm gì?"
+      }
+    }
+  ],
+  "kind": "checklist",
+  "slug": "apartment-move-out-checklist-deposit-back",
+  "intro": {
+    "en": "Give notice in writing, settle every bill, return the place as you found it and get the handover and meter readings signed: that is what gets a deposit back in full. Start this list a few weeks before you hand back the keys.",
+    "vi": "Báo trước bằng văn bản, thanh toán đủ mọi khoản, trả lại nhà như lúc nhận và ký biên bản bàn giao cùng số điện nước: đó là cách lấy lại đủ tiền cọc. Hãy bắt đầu danh sách này vài tuần trước ngày trả chìa khóa."
+  },
+  "title": {
+    "en": "Moving out of a rental in Vietnam: deposit-back checklist",
+    "vi": "Trả nhà thuê ở Việt Nam: danh sách để lấy lại tiền cọc"
+  },
+  "related": [
+    "/rental-deposit-vietnam",
+    "/renting-an-apartment-vietnam-foreigner",
+    "/move-in-cost-calculator",
+    "/selling-up-before-you-leave-vietnam"
+  ],
+  "version": 1,
+  "sections": [
+    {
+      "items": [
+        {
+          "why": {
+            "en": "Leaving early or with short notice is the most common reason a deposit is kept.",
+            "vi": "Trả nhà sớm hoặc báo không đủ ngày là lý do hay gặp nhất khiến bị giữ cọc."
+          },
+          "link": "/rental-deposit-vietnam",
+          "text": {
+            "en": "Reread the notice and deposit clauses in your contract",
+            "vi": "Đọc lại điều khoản báo trước và tiền cọc trong hợp đồng"
+          }
+        },
+        {
+          "why": {
+            "en": "A spoken notice is easy to deny later, a written one is not.",
+            "vi": "Báo miệng thì sau này dễ bị chối, còn văn bản thì không."
+          },
+          "text": {
+            "en": "Give notice in writing by the date the contract sets",
+            "vi": "Gửi thông báo trả nhà bằng văn bản đúng hạn hợp đồng quy định"
+          }
+        },
+        {
+          "why": {
+            "en": "A signed copy or a saved message shows the date if notice is ever questioned.",
+            "vi": "Bản có chữ ký hoặc tin nhắn được lưu lại chứng minh ngày báo nếu có tranh cãi."
+          },
+          "text": {
+            "en": "Keep proof the landlord received your notice",
+            "vi": "Giữ bằng chứng chủ nhà đã nhận thông báo"
+          }
+        },
+        {
+          "why": {
+            "en": "Without a fixed time the landlord may check the place alone and find faults you never saw.",
+            "vi": "Không hẹn rõ, chủ nhà có thể tự kiểm tra một mình và nêu lỗi bạn không được thấy."
+          },
+          "text": {
+            "en": "Agree the handover date and time with the landlord",
+            "vi": "Thống nhất ngày giờ bàn giao với chủ nhà"
+          }
+        },
+        {
+          "why": {
+            "en": "They prove which marks and faults were already there when you moved in.",
+            "vi": "Chúng chứng minh vết bẩn, hư hỏng nào đã có từ lúc bạn dọn vào."
+          },
+          "text": {
+            "en": "Find your move-in photos and inventory list",
+            "vi": "Tìm lại ảnh lúc nhận nhà và danh sách đồ đạc"
+          }
+        }
+      ],
+      "title": {
+        "en": "Weeks before: notice and paperwork",
+        "vi": "Vài tuần trước: báo trước và giấy tờ"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "Unpaid days are simply taken out of the deposit.",
+            "vi": "Những ngày chưa trả sẽ bị trừ thẳng vào tiền cọc."
+          },
+          "text": {
+            "en": "Pay rent up to the handover date and keep the receipt",
+            "vi": "Trả tiền nhà đến ngày bàn giao và giữ biên nhận"
+          }
+        },
+        {
+          "why": {
+            "en": "Building fees owed often surface only after you leave, and the landlord deducts them.",
+            "vi": "Phí tòa nhà còn nợ thường chỉ lộ ra sau khi bạn đi, và chủ nhà sẽ trừ vào cọc."
+          },
+          "text": {
+            "en": "Settle service, management and parking fees with receipts",
+            "vi": "Thanh toán phí dịch vụ, quản lý, gửi xe và lấy biên nhận"
+          }
+        },
+        {
+          "why": {
+            "en": "A contract left running keeps billing you, and may carry an early-end charge.",
+            "vi": "Hợp đồng còn chạy sẽ tiếp tục tính tiền, có thể kèm phí chấm dứt sớm."
+          },
+          "text": {
+            "en": "Cancel or transfer internet and TV contracts in your name",
+            "vi": "Hủy hoặc chuyển nhượng hợp đồng internet, truyền hình đứng tên bạn"
+          }
+        },
+        {
+          "why": {
+            "en": "Unreturned equipment is charged to you even after the contract ends.",
+            "vi": "Thiết bị chưa trả vẫn bị tính tiền dù hợp đồng đã kết thúc."
+          },
+          "text": {
+            "en": "Return any modem or box the provider lent you",
+            "vi": "Trả lại modem hoặc đầu thu nhà mạng cho mượn"
+          }
+        },
+        {
+          "why": {
+            "en": "Cards and parcels sent to the old address may never reach you.",
+            "vi": "Thẻ và bưu kiện gửi về địa chỉ cũ có thể không bao giờ đến tay bạn."
+          },
+          "text": {
+            "en": "Change your address with your bank and for deliveries",
+            "vi": "Đổi địa chỉ với ngân hàng và nơi nhận hàng"
+          }
+        }
+      ],
+      "title": {
+        "en": "Bills and services",
+        "vi": "Hóa đơn và dịch vụ"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "A cleaning charge is one of the easiest deductions for a landlord to make.",
+            "vi": "Phí dọn dẹp là khoản chủ nhà dễ trừ nhất."
+          },
+          "text": {
+            "en": "Clean the kitchen, bathroom, floors and air-conditioner filters",
+            "vi": "Lau dọn bếp, nhà tắm, sàn và vệ sinh lưới lọc máy lạnh"
+          }
+        },
+        {
+          "why": {
+            "en": "A small fix costs you less than the landlord's own repair price.",
+            "vi": "Tự sửa chỗ nhỏ rẻ hơn để chủ nhà sửa rồi tính tiền."
+          },
+          "text": {
+            "en": "Repair small damage you caused, such as nail holes",
+            "vi": "Sửa những hư hỏng nhỏ do bạn gây ra, như lỗ đinh"
+          }
+        },
+        {
+          "why": {
+            "en": "Missing or moved items look like losses on the day.",
+            "vi": "Đồ bị thiếu hoặc dời chỗ dễ bị coi là mất vào hôm bàn giao."
+          },
+          "text": {
+            "en": "Put the landlord's furniture back as the inventory lists it",
+            "vi": "Để đồ của chủ nhà về đúng vị trí theo danh sách"
+          }
+        },
+        {
+          "why": {
+            "en": "Anything left behind may be charged for removal.",
+            "vi": "Đồ bỏ lại có thể bị tính phí dọn đi."
+          },
+          "link": "/selling-up-before-you-leave-vietnam",
+          "text": {
+            "en": "Sell or remove your own furniture before the day",
+            "vi": "Bán hoặc chuyển hết đồ của bạn trước ngày bàn giao"
+          }
+        },
+        {
+          "why": {
+            "en": "Food and rubbish left behind smell within days and lead to a deduction.",
+            "vi": "Thức ăn và rác để lại sẽ bốc mùi sau vài ngày và bị trừ tiền."
+          },
+          "text": {
+            "en": "Empty the fridge and take out all rubbish",
+            "vi": "Dọn sạch tủ lạnh và mang hết rác đi"
+          }
+        }
+      ],
+      "title": {
+        "en": "Getting the place ready",
+        "vi": "Chuẩn bị nhà trước khi trả"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "Agreed final readings stop later claims for usage after you left.",
+            "vi": "Chốt số cùng nhau tránh việc bị tính tiền điện nước sau khi bạn đã đi."
+          },
+          "text": {
+            "en": "Photograph the electricity and water meters with the landlord",
+            "vi": "Chụp ảnh đồng hồ điện, nước cùng chủ nhà"
+          }
+        },
+        {
+          "why": {
+            "en": "They show the state you left the place in if damage is claimed later.",
+            "vi": "Chúng cho thấy tình trạng nhà lúc bạn trả nếu sau này bị nói là hư hỏng."
+          },
+          "text": {
+            "en": "Take dated photos and a video of every room",
+            "vi": "Chụp ảnh có ngày và quay video từng phòng"
+          }
+        },
+        {
+          "why": {
+            "en": "Problems raised face to face can be settled on the spot.",
+            "vi": "Vấn đề nêu ra trực tiếp có thể giải quyết ngay tại chỗ."
+          },
+          "text": {
+            "en": "Walk through each room with the landlord against the inventory",
+            "vi": "Cùng chủ nhà đi kiểm từng phòng theo danh sách đồ đạc"
+          }
+        },
+        {
+          "why": {
+            "en": "Unwritten deductions tend to grow once you have left.",
+            "vi": "Khoản trừ không ghi lại thường tăng lên sau khi bạn đi."
+          },
+          "text": {
+            "en": "Agree any deductions in writing with the reason for each",
+            "vi": "Thống nhất bằng văn bản từng khoản trừ và lý do"
+          }
+        },
+        {
+          "why": {
+            "en": "A missing key or access card is a common charge against the deposit.",
+            "vi": "Thiếu chìa khóa hay thẻ ra vào là khoản hay bị trừ cọc."
+          },
+          "text": {
+            "en": "Hand back every key, card and remote, and count them together",
+            "vi": "Trả đủ chìa khóa, thẻ từ, điều khiển và cùng đếm lại"
+          }
+        },
+        {
+          "why": {
+            "en": "It is the proof that the landlord accepted the place back.",
+            "vi": "Đây là bằng chứng chủ nhà đã nhận lại nhà."
+          },
+          "text": {
+            "en": "Sign a handover record and keep a copy",
+            "vi": "Ký biên bản bàn giao nhà và giữ một bản"
+          }
+        }
+      ],
+      "title": {
+        "en": "Handover day",
+        "vi": "Ngày bàn giao"
+      }
+    },
+    {
+      "items": [
+        {
+          "why": {
+            "en": "Without a date, return can be put off indefinitely.",
+            "vi": "Không có ngày cụ thể, việc trả cọc có thể bị kéo dài mãi."
+          },
+          "text": {
+            "en": "Agree in writing when and how the deposit is returned",
+            "vi": "Thống nhất bằng văn bản thời hạn và cách hoàn cọc"
+          }
+        },
+        {
+          "why": {
+            "en": "A transfer leaves a record, and the details cannot be misheard.",
+            "vi": "Chuyển khoản để lại dấu vết, và thông tin không bị nghe nhầm."
+          },
+          "text": {
+            "en": "Give your bank account details in a message",
+            "vi": "Gửi thông tin tài khoản ngân hàng qua tin nhắn"
+          }
+        },
+        {
+          "why": {
+            "en": "It closes the matter if either side later disputes the amount.",
+            "vi": "Nó khép lại vụ việc nếu sau này hai bên tranh cãi về số tiền."
+          },
+          "text": {
+            "en": "Get a receipt or transfer record when the deposit comes back",
+            "vi": "Giữ biên nhận hoặc lịch sử chuyển khoản khi nhận cọc"
+          }
+        },
+        {
+          "why": {
+            "en": "Written reminders build a record, and ward mediation is the usual first official step.",
+            "vi": "Nhắc bằng văn bản tạo bằng chứng, và hòa giải ở phường là bước chính thức đầu tiên thường dùng."
+          },
+          "text": {
+            "en": "Follow up in writing, then ask the ward for mediation if it is withheld",
+            "vi": "Nhắc lại bằng văn bản, rồi nhờ phường hòa giải nếu bị giữ cọc"
+          }
+        }
+      ],
+      "title": {
+        "en": "Getting the deposit back",
+        "vi": "Nhận lại tiền cọc"
+      }
+    }
+  ],
+  "howItWorks": {
+    "en": "Go through the sections in order: the first ones are for the weeks before you leave, the later ones for the handover day and the days after it.\n\nThe list follows what most rental contracts in Vietnam set out: a notice period, the tenant paying utilities and service fees, and the deposit being returned once the landlord has checked the place. Your own contract comes first wherever it says something different.",
+    "vi": "Hãy làm theo thứ tự các phần: những phần đầu dành cho vài tuần trước khi chuyển đi, các phần sau dành cho ngày bàn giao và những ngày sau đó.\n\nDanh sách dựa trên nội dung thường gặp trong hợp đồng thuê nhà ở Việt Nam: thời hạn báo trước, người thuê trả điện nước và phí dịch vụ, và tiền cọc được hoàn lại sau khi chủ nhà kiểm tra nhà. Nếu hợp đồng của bạn quy định khác, hãy làm theo hợp đồng."
+  },
+  "description": {
+    "en": "What to do before and on move-out day so your rental deposit comes back in full: notice, meters, bills, cleaning, handover and keys.",
+    "vi": "Những việc cần làm trước và trong ngày trả nhà để lấy lại đủ tiền cọc: báo trước, chốt điện nước, thanh toán, dọn dẹp, bàn giao và chìa khóa."
+  },
+  "limitations": {
+    "en": "It is not legal advice and does not replace what your contract says.\nIt cannot make a landlord return a deposit, it only helps you leave nothing for them to dispute.\nRules for shared houses, serviced flats and company-paid leases can differ.",
+    "vi": "Đây không phải tư vấn pháp lý và không thay thế nội dung hợp đồng của bạn.\nDanh sách không buộc được chủ nhà trả cọc, chỉ giúp bạn không để lại điều gì để tranh cãi.\nNhà ở ghép, căn hộ dịch vụ và hợp đồng do công ty trả có thể có quy định khác."
+  }
+}

@@ -112,7 +112,7 @@ const RULES: readonly Rule[] = [
   // Hanoi's cars are none today and its motorbikes are seven: a Hanoi guide shows those, not cars 1,700 km away.
   { test: /(^|-)(rent-car-motorbike-hanoi|thue-xe-may-o-to-tu-lai-ha-noi)(-|$)/, promo: { topic: 'motorbike-rental', picks: [{ city: 'hanoi' }] } },
   { test: w('honda-wave', 'motorbike-for-sale', 'motorbikes-for-sale', 'mua-xe-may', 'ban-xe-may', 'xe-may-cu'), promo: { topic: 'motorbikes' } },
-  { test: w('toyota', 'camry', 'lexus', 'ford', 'hyundai', 'avante', 'mitsubishi', 'pajero', 'mazda', 'kia', 'car-for-sale', 'cars-for-sale', 'used-cars', 'mua-xe', 'o-to-cu'), promo: { topic: 'cars' } },
+  { test: w('toyota', 'camry', 'lexus', 'ford', 'hyundai', 'avante', 'mitsubishi', 'pajero', 'mazda', 'kia', 'car-for-sale', 'cars-for-sale', 'used-car', 'used-cars', 'mua-xe', 'o-to-cu'), promo: { topic: 'cars' } },
   { test: w('car-rental', 'o-to-tu-lai', 'xe-o-to', 'rent-car', 'thue-xe-tu-lai', 'thue-o-to'), promo: { topic: 'car-rental' } },
   // Not a bare "vinfast": a VinFast car guide is not a motorbike rental (the e-scooter guides say "xe-dien" or "scooter").
   { test: w('motorbike', 'motorbikes', 'scooter', 'xe-may', 'xe-dien', 'driving-permit', 'bang-lai'), promo: { topic: 'motorbike-rental' } },

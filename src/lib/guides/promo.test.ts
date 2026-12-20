@@ -39,6 +39,8 @@ describe('guidePromo — what a guide sells, under its intro (owner 2026-12-09)'
     expect(guidePromo('meat-grinder-for-sale-vietnam')).toEqual({ topic: 'kitchen' })
     expect(guidePromo('2008-toyota-camry-for-sale')).toEqual({ topic: 'cars', picks: [{ brand: 'toyota' }, {}] })
     expect(guidePromo('used-furniture-hanoi')).toEqual({ topic: 'furniture' })
+    expect(guidePromo('vietnam-used-car-market')).toEqual(guidePromo('thi-truong-o-to-cu-viet-nam-quy-mo-xu-huong-gia-ban'))
+    expect(guidePromo('vietnam-used-car-market')).toEqual({ topic: 'cars' })
     expect(guidePromo('temple-of-literature-hanoi')).toEqual({ topic: 'tours' })
     expect(guidePromo('used-dell-24-inch-monitor')).toEqual({ topic: 'monitors', picks: [{ brand: 'dell' }, {}] })
     expect(guidePromo('second-hand-markets-in-district-1-and-binh-thanh')).toEqual({ topic: 'goods', action: 'post' })

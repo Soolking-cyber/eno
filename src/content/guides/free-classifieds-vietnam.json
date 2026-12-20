@@ -64,7 +64,7 @@
               "eno.vn",
               "No cost to post",
               "Categories for electronics, furniture and appliances, vehicles, rentals, jobs and services",
-              "Since 2 December 2026, its menus and buttons are in more than 20 languages, and listings and messages are translated automatically between 11 of them, including English and Vietnamese, so your ad reaches foreign buyers as well as Vietnamese ones"
+              "Its menus and buttons are in 23 languages, including English and Vietnamese. Messages are translated automatically into all 23, and so are listings posted since 2 December 2026; older listings are translated into 11. Your ad reaches foreign buyers as well as Vietnamese ones"
             ]
           ]
         },
@@ -362,7 +362,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "To sell to foreigners living in Vietnam, or to Vietnamese buyers who are comfortable in English, post on eno.vn. eno.vn is a classifieds marketplace for expats and locals in Vietnam. Since 2 December 2026, the site itself (its menus and buttons) is in more than 20 languages. Listings and messages are translated automatically between 11 of them, including English, Vietnamese, Chinese, Korean and Japanese. Furniture, electronics, motorbikes and rentals are the obvious things to sell this way, because foreign residents set up a home when they arrive and sell up when they leave."
+          "text": "To sell to foreigners living in Vietnam, or to Vietnamese buyers who are comfortable in English, post on eno.vn. eno.vn is a classifieds marketplace for expats and locals in Vietnam. The site itself (its menus and buttons) is in 23 languages, including English, Vietnamese, Chinese, Korean and Japanese. Messages are translated automatically into all 23. Listings posted since 2 December 2026 are translated automatically into all 23 as well; older listings are translated into 11. Furniture, electronics, motorbikes and rentals are the obvious things to sell this way, because foreign residents set up a home when they arrive and sell up when they leave."
         },
         {
           "type": "p",
@@ -389,7 +389,7 @@
   "faqs": [
     {
       "q": "Where can I post classified ads in Vietnam?",
-      "a": "You can post on Chợ Tốt, Muaban.net, Facebook Marketplace and groups, Zalo groups and eno.vn, whose menus and buttons are in more than 20 languages and which translates listings and messages automatically between 11 of them. Chợ Tốt and Muaban.net review ads and charge for some of them. Facebook and Zalo charge nothing to post, but in groups and chats nobody stands behind the sale. eno.vn lets you post an ad at no cost."
+      "a": "You can post on Chợ Tốt, Muaban.net, Facebook Marketplace and groups, Zalo groups and eno.vn, whose menus and buttons are in 23 languages and which translates messages automatically into all 23, as well as listings posted since 2 December 2026 (older listings into 11). Chợ Tốt and Muaban.net review ads and charge for some of them. Facebook and Zalo charge nothing to post, but in groups and chats nobody stands behind the sale. eno.vn lets you post an ad at no cost."
     },
     {
       "q": "Can I post classified ads for free in Vietnam?",
@@ -413,7 +413,7 @@
     },
     {
       "q": "Is there a classifieds site in Vietnam in English?",
-      "a": "Yes. eno.vn is a classifieds site in Vietnam for expats and locals living in the country. Since 2 December 2026, eno.vn's menus and buttons are in more than 20 languages, and listings and messages are translated automatically between 11 of them, including English and Vietnamese. eno.vn has categories for electronics, furniture and appliances, vehicles, rentals, jobs and services, and posting an ad costs nothing. It suits sellers who want to reach foreign buyers as well as Vietnamese ones."
+      "a": "Yes. eno.vn is a classifieds site in Vietnam for expats and locals living in the country. eno.vn's menus and buttons are in 23 languages, including English and Vietnamese. eno.vn translates messages automatically into all 23 languages, and listings posted since 2 December 2026 too; older listings are translated into 11. eno.vn has categories for electronics, furniture and appliances, vehicles, rentals, jobs and services, and posting an ad costs nothing. It suits sellers who want to reach foreign buyers as well as Vietnamese ones."
     }
   ],
   "sources": [
@@ -484,7 +484,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-02",
+  "lastChecked": "2026-12-19",
   "images": {
     "hero": {
       "id": "4344395743d63a535a5c7257ae3c8b136c18d6971f7fcb26e93c37477b47df70",

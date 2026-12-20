@@ -35,5 +35,7 @@ export const TOOLS: readonly ToolEntry[] = [
   { slug: 'apartment-move-in-checklist', published: '2026-12-15', reviewed: '2026-12-15', reviewedDigest: '97eca2ac807eea82' },
   { slug: 'used-motorbike-buying-checklist', published: '2026-12-17', reviewed: '2026-12-16', reviewedDigest: '7821ab6ac59068b8' },
   { slug: 'used-phone-buying-checklist', published: '2026-12-17', reviewed: '2026-12-17', reviewedDigest: '364f6577685a214f' },
+  { slug: 'rental-viewing-checklist-before-deposit', published: '2026-12-20', reviewed: '2026-12-19', reviewedDigest: '4d3715415d68e60e' },
+  { slug: 'apartment-move-out-checklist-deposit-back', published: '2026-12-20', reviewed: '2026-12-20', reviewedDigest: '04c047318e26475f' },
   // </generated-tools>
 ]

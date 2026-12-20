@@ -7,7 +7,7 @@
   "intro": "Most rentals in Ho Chi Minh City come furnished, and the median asking rent roughly doubles with each step up in size: on 18 December 2026, eno.vn's HCMC Rent Index put a one-bedroom at about twice a studio. On the same day, a two-bedroom was about 2.4 times a one-bedroom. The district matters as much as the size. A studio in an inner district can cost less than a one-bedroom in Go Vap. Whether a home is fully furnished, basic furnished or unfurnished changes what you have to buy, and often the deposit too.",
   "keyPoints": [
     "On 18 December 2026, the [eno.vn HCMC Rent Index](/hcmc-rent-index) put median asking rents at {{vnd:4500000}} for a studio, {{vnd:9300000}} for a one-bedroom, {{vnd:21900000}} for a two-bedroom and {{vnd:53600000}} for three or more bedrooms.",
-    "On 18 December 2026, Go Vap, Tan Binh, Tan Phu and Phu Nhuan had the lowest two-bedroom medians of the districts the index published, from {{vnd:7000000}} to {{vnd:9800000}}. District 1, District 2 and Thu Duc City were above {{vnd:28000000}}.",
+    "On 18 December 2026, Go Vap, Tan Binh, Tan Phu and Phu Nhuan had the lowest two-bedroom medians of the districts the index published, from {{vnd:7000000}} to {{vnd:9800000}}. District 1, District 2 and Thu Duc City had two-bedroom medians of {{vnd:28000000}} or more: Thu Duc City {{vnd:28000000}}, District 2 {{vnd:30000000}} and District 1 {{vnd:35600000}}.",
     "'Fully furnished' (full nội thất) usually means you can move in with a suitcase. 'Unfurnished' can mean an empty shell. No standard defines 'basic furnished', so ask for the item list.",
     "Vietnamese housing law does not require a landlord to furnish a home. It requires the home to be safe and to have working electricity, water and drainage.",
     "A deposit of one month's rent is normal. Two months is common for furnished flats with an expensive list of contents."
@@ -64,7 +64,6 @@
           ]
         },
         {
-          "p": "",
           "type": "p",
           "text": "The 18 December 2026 snapshot pooled 5,093 apartment asking rents. These are asking prices, not signed leases. The index page says landlords and agents often agree a lower rent."
         },
@@ -90,7 +89,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On a budget of {{vnd:4500000}} or less, a studio in the outer districts is the realistic option. Around {{vnd:7000000-12000000}} buys a one-bedroom in a central district or a two-bedroom in Tan Binh, Tan Phu or Phu Nhuan. Two-bedrooms in District 1, District 2 and Thu Duc City start well above {{vnd:25000000}}. All figures below are medians from the [eno.vn HCMC Rent Index](/hcmc-rent-index) on 18 December 2026."
+          "text": "On a budget of {{vnd:4500000}} or less, a studio in the outer districts is the realistic option. Around {{vnd:7000000-12000000}} buys a one-bedroom in a central district or a two-bedroom in Tan Binh, Tan Phu or Phu Nhuan. In District 1, District 2 and Thu Duc City, two-bedroom medians were {{vnd:28000000-35600000}}. All figures below are medians from the [eno.vn HCMC Rent Index](/hcmc-rent-index) on 18 December 2026."
         },
         {
           "type": "table",
@@ -345,7 +344,7 @@
     },
     {
       "q": "My family needs a two-bedroom apartment in Ho Chi Minh City on a tighter budget. Which districts should we look at?",
-      "a": "For a cheaper two-bedroom apartment in Ho Chi Minh City, start with Go Vap, Tan Phu, Tan Binh and Phu Nhuan. On 18 December 2026, these had the lowest two-bedroom median asking rents among the districts eno.vn's HCMC Rent Index published. Go Vap was the lowest. Two-bedrooms in District 1, District 2 and Thu Duc City had medians roughly three to five times higher than Go Vap's."
+      "a": "For a cheaper two-bedroom apartment in Ho Chi Minh City, start with Go Vap, Tan Phu, Tan Binh and Phu Nhuan. On 18 December 2026, these had the lowest two-bedroom median asking rents among the districts eno.vn's HCMC Rent Index published. Go Vap was the lowest. Two-bedrooms in District 1, District 2 and Thu Duc City had medians about four to five times higher than Go Vap's."
     },
     {
       "q": "How do I find an apartment for rent near me in Ho Chi Minh City?",
@@ -394,7 +393,7 @@
     "where-to-live-in-ho-chi-minh-city-as-a-teacher",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-18",
+  "lastChecked": "2026-12-19",
   "images": {
     "hero": {
       "id": "f3d64e17d2f6dd23a10ea08fdb6f7277ee32889bfe34f354390f9e0949656671",
