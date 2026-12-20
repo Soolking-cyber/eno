@@ -9,6 +9,8 @@ import { siteOrigin, sitemapViLists, urlsetXml } from '@/lib/sitemap'
  * URL in that folder for everyone — so it can never list a URL pages.xml does not.
  * ⚠️ NOT A CHILD OF /sitemap.xml and not in robots.txt: its URLs are already there through pages.xml (langUrlEntries writes
  * every language of a page), and the IndexNow cron reads only the index's children.
+ * ⛔ A LIVE FOLDER GOOGLE MAY NOT INDEX (lang-pinned.ts INDEXED_FOLDERS) GETS AN EMPTY URLSET, not a 404: pages.xml lists none of
+ * its URLs (its pages are `noindex`), so the filter keeps none — and a sitemap already submitted reads as "0 URLs", not an error.
  */
 export function folderSitemapEntries(entries: readonly string[], folder: FolderLang, origin: string = siteOrigin(), lists: ViPilot = sitemapViLists()): string[] {
   const host = new URL(origin).host

@@ -94,8 +94,9 @@ export function FooterPreferences() {
 /**
  * ⛔ THE FOOTER'S LANGUAGE PICKER IS ALSO THIS PAGE'S LINKS TO ITSELF IN EVERY LANGUAGE (owner "a", 2026-12-06): LanguageSelect's
  * options and its setLang, in LinkSelect (custom-select.tsx), whose rows are `<a href hreflang>` in the server HTML — this page's
- * `/vi` twin and folder copies where they exist (pickerHref → pathInLanguage → hasFolderTwin, the test the head's hreflang and the
- * sitemap ask), the plain URL otherwise. Crawlers follow them; a reader's click is the same setLang as before.
+ * `/vi` twin and folder copies where they exist (pickerHref → pathInLanguage → hasFolderTwin, the test the head's canonical asks; its
+ * hreflang and the sitemap also ask that the folder is one Google may index, INDEXED_FOLDERS), the plain URL otherwise. Crawlers follow
+ * them — a `noindex, follow` folder copy too, so its links are still read; a reader's click is the same setLang as before.
  * ⚠️ NOT ON A SHOP'S OR THE TEACHER HOST (useSiteHref names the apex there): their `/` is the shop or the teacher site, so eno.vn's
  * folder paths are not this page in another language — they keep LanguageSelect. The guest Account sheet keeps it too (a client
  * sheet, nothing to crawl).

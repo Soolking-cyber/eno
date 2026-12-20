@@ -1,7 +1,7 @@
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { folderMetadata } from '@/lib/folder-metadata'
 import { organizationId, withShare, withinResult } from '@/lib/site-identity'
-import { langAlternatesFor } from '@/lib/lang-alternates'
+import { folderIndexing, langAlternatesFor } from '@/lib/lang-alternates'
 import type { Metadata } from 'next'
 import { cookies, headers } from 'next/headers'
 import { notFound } from 'next/navigation'
@@ -27,7 +27,9 @@ const twinOf = (id: string, lang: string, meta: Pick<Metadata, 'robots'>, origin
 
 /** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
 export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]): Promise<Metadata> {
-  return folderMetadata((await props.params).lang, await baseMetadata(props))
+  const { lang } = await props.params
+  // Last: a folder Google may not index is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing).
+  return folderIndexing(lang, await folderMetadata(lang, await baseMetadata(props)))
 }
 
 async function baseMetadata({ params }: Params): Promise<Metadata> {

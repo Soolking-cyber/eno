@@ -6,7 +6,7 @@ import { Bilingual } from '@/components/marketplace/bilingual'
 import { SITE_NAME } from '@/lib/edition'
 import { fillTemplate } from '@/lib/i18n/placeholders'
 import { folderText } from '@/lib/i18n/folder-copy'
-import { langAlternatesFor } from '@/lib/lang-alternates'
+import { folderIndexing, langAlternatesFor } from '@/lib/lang-alternates'
 import { localizedHref } from '@/lib/lang-pinned'
 import { titleWithSite } from '@/lib/meta-description'
 import { AdSenseSlot } from '@/components/marketplace/adsense-slot'
@@ -55,11 +55,12 @@ export function toolPageMetadata(path: string, lang: string, meta: { title: Copy
   // ⛔ A STATE'S CANONICAL IS THE BARE TOOL IN ITS OWN LANGUAGE. `langAlternatesFor` answers null for a noindex page (no hreflang set for
   // it, rightly), which left a Vietnamese state pointing at the ENGLISH tool. Only the canonical is taken here, never the language set.
   const stateCanonical = !twin && robots ? langAlternatesFor(path, lang, undefined)?.canonical : undefined
-  return {
+  // Last: a folder Google may not index is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing).
+  return folderIndexing(lang, {
     ...metadata,
     ...(twin ? { alternates: twin } : stateCanonical ? { alternates: { canonical: stateCanonical } } : {}),
     ...pageShare({ title, description, url: twin?.canonical ?? stateCanonical ?? path }),
-  }
+  })
 }
 
 export function faqPageJsonLd(faqs: readonly FaqEntry[], lang: string): Record<string, unknown> {

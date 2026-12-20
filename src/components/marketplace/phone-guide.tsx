@@ -12,6 +12,7 @@ import { VI_PILOT, folderPath, hasFolderTwin, liveFolderOf, type FolderLang, typ
 import { titleWithSite } from '@/lib/meta-description'
 import { PHONE_GUIDES, phoneGuidesIn } from '@/lib/phone-guides'
 import { markdownCopy } from '@/lib/markdown-copy'
+import { folderIndexing } from '@/lib/lang-alternates'
 import { phoneGuideAlternates } from '@/lib/phone-guide-alternates'
 import { phoneGuideContent } from '@/lib/phone-guides/content'
 import { parsePhoneInline } from '@/lib/phone-guides/inline'
@@ -303,15 +304,16 @@ export async function PhoneGuideFolderPage({ slug, folder, ...opts }: { slug: st
 /**
  * A folder copy's head: the translated title and description fitted to a result as the library guides' folder copies are (withinResult,
  * keeping the words after the colon where another article of the folder opens its title alike: shared-title-heads.ts), its own URL as
- * canonical, and the subject's one hreflang set (phoneGuideAlternates), which names this copy because it renders.
+ * canonical, and the subject's one hreflang set (phoneGuideAlternates), which names this copy because it renders — in a folder Google
+ * may index. In any other folder the copy is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing, the last step).
  */
-export async function phoneGuideFolderMetadata(slug: string, folder: FolderLang): Promise<Metadata> {
+export async function phoneGuideFolderMetadata(slug: string, folder: FolderLang, lists: ViPilot = VI_PILOT): Promise<Metadata> {
   const plain = `/${slug}`
   const g = await folderDoc(slug, folder)
-  const { languages } = phoneGuideAlternates(slug)
-  return withShare(
+  const { languages } = phoneGuideAlternates(slug, lists)
+  return folderIndexing(folder, withShare(
     { title: `${g.title} | ${SITE_NAME}`, description: g.description, alternates: { canonical: folderPath(folder, plain), ...(languages ? { languages } : {}) } },
     { type: 'article' },
     { keepTail: sharesTitleHead(folder, plain) },
-  )
+  ), lists)
 }

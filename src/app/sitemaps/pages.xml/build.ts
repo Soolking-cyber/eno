@@ -37,7 +37,7 @@ import { districtPageRows } from '@/lib/district-page-base'
 import { provinceWhere } from '@/lib/province-match'
 import { isIndexableCount } from '@/lib/index-floor'
 import { articleFolderEntries, langUrlEntries, sitemapViLists, submittedListingWhere, urlsetXml, siteOrigin } from '@/lib/sitemap'
-import { LIVE_FOLDERS, folderOf, folderPath } from '@/lib/lang-pinned'
+import { LIVE_FOLDERS, folderOf, folderPath, indexedFolderTwins } from '@/lib/lang-pinned'
 import { RENT_TOOL_SLUGS } from '@/lib/rent-tools/registry'
 import { liveTools } from '@/lib/tools/content'
 import { storefrontCanonicals } from '@/lib/storefront'
@@ -413,9 +413,10 @@ export async function buildPagesSitemap(opts: { rentIndex: RentIndexMode }): Pro
    */
   // The root WITH its slash (Seobility, 2026-11-23: the bare origin is a redirect to it).
   urls.push(`  <url><loc>${hostUrl.replace(/\/+$/, '')}/</loc>${lm(siteLastmod)}</url>\n`)
-  // Each live language folder's home (src/lib/lang-pinned.ts LIVE_FOLDERS: `/ko`), one plain entry each like the root's — its
-  // head carries the alternates, and V-c keeps `/vi` out of the sitemap. None while no folder is live.
-  for (const lang of sitemapViLists().folders ?? []) urls.push(`  <url><loc>${hostUrl.replace(/\/+$/, '')}${folderPath(lang, '/')}</loc>${lm(siteLastmod)}</url>\n`)
+  // Each language folder's home Google may index (src/lib/lang-pinned.ts INDEXED_FOLDERS: `/ru`), one plain entry each like the
+  // root's — its head carries the alternates, and V-c keeps `/vi` out of the sitemap. A live folder outside INDEXED_FOLDERS is
+  // `noindex` (lang-alternates.ts folderIndexing), so it is not here. None while no folder is live.
+  for (const lang of indexedFolderTwins('/', sitemapViLists())) urls.push(`  <url><loc>${hostUrl.replace(/\/+$/, '')}${folderPath(lang, '/')}</loc>${lm(siteLastmod)}</url>\n`)
 
   // Static info pages — no lastmod, deliberately (see the note at the top of this file).
   //
@@ -702,8 +703,8 @@ export async function buildPagesSitemap(opts: { rentIndex: RentIndexMode }): Pro
    * ⚠️ ONE LIST, because sixteen routes across the sitemap AND the reserved-handle set is
    * thirty-two chances to forget one. Adding an entry to PHONE_GUIDES adds it to both.
    * An English guide's language-folder copies follow it (2026-12-15, step 2 of the phone-guides plan): one `<url>` per live folder
-   * whose translation of it is complete (articleFolderEntries, the library guides' rule) — none until one is carried in, and none on
-   * the forum (its lists have no folders).
+   * Google may index (INDEXED_FOLDERS) whose translation of it is complete (articleFolderEntries, the library guides' rule) — none
+   * until one is carried in, and none on the forum (its lists have no folders).
    */
   for (const path of PHONE_GUIDE_PATHS) {
     urls.push(`  <url><loc>${hostUrl}/${path}</loc>${lm(guideLastmod(path))}</url>\n`, ...articleFolderEntries(hostUrl, `/${path}`, lm(guideLastmod(path))))

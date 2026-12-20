@@ -17,7 +17,9 @@ import { folderSitemapEntries, folderSitemapFile } from '@/app/sitemaps/[file]/f
  * takes the lists, so this runs the merged state (no folder live) and a state with Korean and Simplified Chinese live.
  */
 const OFF: ViPilot = { ...VI_PILOT_MARKETPLACE, folders: [] }
-const ON: ViPilot = { ...VI_PILOT_MARKETPLACE, folders: ['ko', 'zh-Hans'] }
+// Both live AND indexed (lang-pinned.ts INDEXED_FOLDERS): the reciprocal sets below are an indexed folder's. A live folder Google may
+// not index — named by no set and no sitemap, `noindex` itself — is folder-indexing.test.ts's, and the last test here.
+const ON: ViPilot = { ...VI_PILOT_MARKETPLACE, folders: ['ko', 'zh-Hans'], indexedFolders: ['ko', 'zh-Hans'] }
 
 describe('no folder live: nothing changes', () => {
   it('every language is a live folder, and the forum never has folders', () => {
@@ -186,6 +188,18 @@ describe('folders on (Korean and Simplified Chinese)', () => {
     expect(folderSitemapFile('zh-Hans.xml', ON)).toBeNull()
     expect(folderSitemapFile('ja.xml', ON)).toBeNull()
     expect(folderSitemapFile('ko.xml', OFF)).toBeNull()
+  })
+
+  it('Korean live but not indexed: it still renders and links, but the head, the set and the sitemap leave it out', () => {
+    const KO_DARK: ViPilot = { ...ON, indexedFolders: ['zh-Hans'] }
+    expect(pinnedRoute('/ko/c/rentals', KO_DARK)).toEqual({ variant: 'ko', internalPath: '/c/rentals' })
+    expect(localizedHref('/c/rentals', 'ko', KO_DARK)).toBe('/ko/c/rentals')
+    expect(Object.keys(alternateSet('/c/rentals', (p) => p, KO_DARK)!)).toEqual(['en', 'vi-VN', 'zh-Hans', 'x-default'])
+    // Its own render keeps its canonical (folderIndexing then drops the set and sets noindex, follow).
+    expect(langAlternatesFor('/c/rentals', 'ko', undefined, '', KO_DARK)?.canonical).toBe('/ko/c/rentals')
+    const entries = langUrlEntries('https://eno.vn', '/c/rentals', '', KO_DARK)
+    expect(entries.join('')).not.toContain('/ko/')
+    expect(folderSitemapEntries(entries, 'ko', 'https://eno.vn', KO_DARK)).toEqual([])
   })
 })
 

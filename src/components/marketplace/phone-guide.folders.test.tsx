@@ -4,7 +4,8 @@
  *
  * As committed: FOLDER_MISSING names, in every live folder, exactly the guides with no committed translation there; each of those folder
  * URLs answers 307 to English (lang-pinned.test.ts, proxy.lang-folders.test.ts), and every other one renders its language. The English
- * and Vietnamese pages name exactly the live copies in their hreflang, and the sitemap submits those copies only.
+ * and Vietnamese pages name exactly the live copies in a folder Google may index (lang-pinned.ts INDEXED_FOLDERS, owner 2026-12-21) in
+ * their hreflang, and the sitemap submits those copies only; a copy in any other live folder renders, `noindex, follow`.
  * Live, from a FIXTURE (a temporary directory; nothing is written under src/content/i18n): a complete translation makes its folder page
  * render in that language — the English JSON swapped, the folder's chrome words, `translationOf` the English page, none of the page
  * code's blocks — named in one reciprocal hreflang set and submitted in the sitemap; an incomplete one keeps the redirect.
@@ -135,6 +136,8 @@ describe('as committed: a folder copy is live exactly where its translation is c
   beforeAll(async () => { m = await boot(null) })
   const file = (lang: string, slug: string) => `src/content/i18n/${lang}/phone-guides/${slug}.json`
   const liveIn = (slug: string) => m.lp.LIVE_FOLDERS.filter((l) => existsSync(file(l, slug)))
+  /** The live copies offered to search: in a folder Google may index (INDEXED_FOLDERS). The rest render, noindex. */
+  const indexedIn = (slug: string) => liveIn(slug).filter((l) => m.lp.INDEXED_FOLDERS.includes(l))
 
   it('every committed file is an English guide\'s and complete, and the generated FOLDER_MISSING (up to date) names exactly the others in every live folder', () => {
     expect(readFileSync('src/generated/folder-missing.ts', 'utf8')).toBe(renderMissing())
@@ -153,15 +156,15 @@ describe('as committed: a folder copy is live exactly where its translation is c
     expect(live).toBeGreaterThan(0)
   })
 
-  it('each English page, its Vietnamese pair and the sitemap name exactly its live copies, in one reciprocal hreflang set', async () => {
+  it('each English page, its Vietnamese pair and the sitemap name exactly its indexed live copies, in one reciprocal hreflang set', async () => {
     for (const { slug, pair } of PHONE_GUIDE_REVIEWS.filter((l) => l.lang === 'en')) {
-      // In order, each code with its own URL: en, vi-VN, every live copy (its hreflang: Filipino is `tl`), x-default.
-      const want = [['en', `/${slug}`], ['vi-VN', `/${pair}`], ...liveIn(slug).map((l) => [m.lp.hreflangOf(l), `/${m.lp.folderOf(l)}/${slug}`]), ['x-default', `/${slug}`]]
+      // In order, each code with its own URL: en, vi-VN, every live copy Google may index (its hreflang: Filipino is `tl`), x-default.
+      const want = [['en', `/${slug}`], ['vi-VN', `/${pair}`], ...indexedIn(slug).map((l) => [m.lp.hreflangOf(l), `/${m.lp.folderOf(l)}/${slug}`]), ['x-default', `/${slug}`]]
       const en = await metaOf(m, slug, 'en')
       const vi = m.pages[pair].metadata!
       for (const [name, head] of [['en', en], ['vi', vi]] as const) expect(Object.entries(head.alternates?.languages ?? {}), `${slug} ${name}`).toEqual(want)
       expect([en.alternates?.canonical, vi.alternates?.canonical]).toEqual([`/${slug}`, `/${pair}`])
-      const entries = liveIn(slug).map((l) => `  <url><loc>https://eno.vn/${m.lp.folderOf(l)}/${slug}</loc></url>\n`)
+      const entries = indexedIn(slug).map((l) => `  <url><loc>https://eno.vn/${m.lp.folderOf(l)}/${slug}</loc></url>\n`)
       expect([...m.sitemap.articleFolderEntries('https://eno.vn', `/${slug}`)].sort(), slug).toEqual(entries.sort())
       expect(m.sitemap.articleFolderEntries('https://eno.vn', `/${pair}`), pair).toEqual([])
     }
@@ -190,7 +193,10 @@ describe('as committed: a folder copy is live exactly where its translation is c
 })
 
 describe('live, from a fixture translation (nothing committed): complete renders in the folder, incomplete keeps the redirect', () => {
-  /** Korean: four guides complete. Japanese: the VAT guide with every string but its title — incomplete. */
+  /**
+   * Korean: four guides complete — a live folder Google may NOT index (lang-pinned.ts INDEXED_FOLDERS), so they render, noindex. French:
+   * the VAT guide complete, in a folder Google may index. Japanese: the VAT guide with every string but its title — incomplete.
+   */
   const KO_DONE = ['vat-refund-phone-vietnam', 'best-place-to-buy-iphone-vietnam', 'buying-a-used-iphone-vietnam', 'budget-5g-phones-vietnam']
   const raw = (slug: string) => JSON.parse(readFileSync(`src/content/phone-guides/${slug}.json`, 'utf8')) as Record<string, unknown> & { title: string; h1: string; intro: string; eyebrow: string; sources?: { name: string; url: string }[]; sections: { id: string; title: string }[]; faqs: { q: string; a: string }[] }
   const translate = (slug: string, tag: string, drop: string[] = []) => Object.fromEntries([...leaves(raw(slug))].filter((t: string) => !drop.includes(t)).map((t: string) => [t, `${tag}${t}`]))
@@ -208,8 +214,9 @@ describe('live, from a fixture translation (nothing committed): complete renders
       writeFileSync(p, JSON.stringify({ source: 'fixture', strings }, null, 1))
     }
     // The folders' real chrome words and card names; the phone guides' translations are the fixture's.
-    for (const lang of ['ko', 'ja']) cpSync(`src/content/i18n/${lang}/article-chrome`, join(i18n, lang, 'article-chrome'), { recursive: true })
+    for (const lang of ['ko', 'ja', 'fr']) cpSync(`src/content/i18n/${lang}/article-chrome`, join(i18n, lang, 'article-chrome'), { recursive: true })
     for (const slug of KO_DONE) put(`ko/phone-guides/${slug}.json`, translate(slug, 'ko:'))
+    put('fr/phone-guides/vat-refund-phone-vietnam.json', translate('vat-refund-phone-vietnam', 'fr:'))
     put('ja/phone-guides/vat-refund-phone-vietnam.json', translate('vat-refund-phone-vietnam', 'ja:', [raw('vat-refund-phone-vietnam').title]))
     FIX = folderMissing(i18n) as Record<string, readonly string[]>
     m = await boot(FIX)
@@ -223,8 +230,9 @@ describe('live, from a fixture translation (nothing committed): complete renders
 
   it('the generator: a complete file takes its path off the folder\'s list; one without its title leaves it on; every other folder keeps all eight', () => {
     for (const slug of EN) expect(FIX.ko.includes(`/${slug}`), slug).toBe(!KO_DONE.includes(slug))
+    for (const slug of EN) expect(FIX.fr.includes(`/${slug}`), slug).toBe(slug !== 'vat-refund-phone-vietnam')
     for (const slug of EN) expect(FIX.ja, slug).toContain(`/${slug}`)
-    for (const lang of Object.keys(FIX).filter((l) => l !== 'ko')) for (const slug of EN) expect(FIX[lang], `${lang} ${slug}`).toContain(`/${slug}`)
+    for (const lang of Object.keys(FIX).filter((l) => l !== 'ko' && l !== 'fr')) for (const slug of EN) expect(FIX[lang], `${lang} ${slug}`).toContain(`/${slug}`)
     // A Vietnamese pair is no source: never listed, never a folder path.
     for (const slug of VI) expect(Object.values(FIX).flat()).not.toContain(`/${slug}`)
   })
@@ -236,16 +244,23 @@ describe('live, from a fixture translation (nothing committed): complete renders
     expect(m.lp.pinnedRoute('/ko/hoan-thue-vat-mua-dien-thoai')).toBeNull()
   })
 
-  it('one reciprocal hreflang set — the English page, its Vietnamese pair and the live copy, x-default English; the incomplete language not named', async () => {
-    const set = { en: '/vat-refund-phone-vietnam', 'vi-VN': '/hoan-thue-vat-mua-dien-thoai', ko: '/ko/vat-refund-phone-vietnam', 'x-default': '/vat-refund-phone-vietnam' }
+  it('one reciprocal hreflang set — the English page, its Vietnamese pair and the indexed copy, x-default English; the incomplete language and the noindex one not named', async () => {
+    expect(m.lp.INDEXED_FOLDERS).toContain('fr')
+    expect(m.lp.INDEXED_FOLDERS).not.toContain('ko')
+    const set = { en: '/vat-refund-phone-vietnam', 'vi-VN': '/hoan-thue-vat-mua-dien-thoai', fr: '/fr/vat-refund-phone-vietnam', 'x-default': '/vat-refund-phone-vietnam' }
     const en = await metaOf(m, 'vat-refund-phone-vietnam', 'en')
     const vi = m.pages['hoan-thue-vat-mua-dien-thoai'].metadata!
+    const fr = await metaOf(m, 'vat-refund-phone-vietnam', 'fr')
     const ko = await metaOf(m, 'vat-refund-phone-vietnam', 'ko')
-    for (const [name, head] of [['en', en], ['vi', vi], ['ko', ko]] as const) {
+    for (const [name, head] of [['en', en], ['vi', vi], ['fr', fr]] as const) {
       expect(head.alternates?.languages, name).toEqual(set)
-      expect(Object.keys(head.alternates?.languages ?? {}), name).toEqual(['en', 'vi-VN', 'ko', 'x-default'])
+      expect(Object.keys(head.alternates?.languages ?? {}), name).toEqual(['en', 'vi-VN', 'fr', 'x-default'])
     }
-    expect([en.alternates?.canonical, vi.alternates?.canonical, ko.alternates?.canonical]).toEqual(['/vat-refund-phone-vietnam', '/hoan-thue-vat-mua-dien-thoai', '/ko/vat-refund-phone-vietnam'])
+    expect([en.alternates?.canonical, vi.alternates?.canonical, fr.alternates?.canonical]).toEqual(['/vat-refund-phone-vietnam', '/hoan-thue-vat-mua-dien-thoai', '/fr/vat-refund-phone-vietnam'])
+    expect(fr.robots).toBeUndefined() // an indexed copy's head sets no robots, as the English page's (the layout's preview directive applies)
+    // The Korean copy renders (complete), but Korean is no folder Google may index: noindex, follow, its own URL as canonical, no hreflang.
+    expect(ko.robots).toEqual({ index: false, follow: true })
+    expect(ko.alternates).toEqual({ canonical: '/ko/vat-refund-phone-vietnam' })
     // The copy's head is in its language, and so is its share card, at its own URL.
     expect(String(ko.title)).toMatch(/^ko:VAT refund on a phone in Vietnam/)
     expect(String(ko.description)).toMatch(/^ko:How the Vietnamese airport VAT refund works/)
@@ -317,8 +332,9 @@ describe('live, from a fixture translation (nothing committed): complete renders
     expect(await html(m, 'vat-refund-phone-vietnam', 'ko')).toContain('href="/chinh-hang-vs-xach-tay-vietnam"')
   })
 
-  it('the sitemap submits the complete copy only, and links follow the same rule', () => {
-    expect(m.sitemap.articleFolderEntries('https://eno.vn', '/vat-refund-phone-vietnam')).toEqual(['  <url><loc>https://eno.vn/ko/vat-refund-phone-vietnam</loc></url>\n'])
+  it('the sitemap submits the complete copy in an indexed folder only (not the Korean one, noindex); links follow completeness alone', () => {
+    expect(m.sitemap.articleFolderEntries('https://eno.vn', '/vat-refund-phone-vietnam')).toEqual(['  <url><loc>https://eno.vn/fr/vat-refund-phone-vietnam</loc></url>\n'])
+    expect(m.sitemap.articleFolderEntries('https://eno.vn', '/best-place-to-buy-iphone-vietnam')).toEqual([])
     expect(m.sitemap.articleFolderEntries('https://eno.vn', '/samsung-galaxy-buying-guide-vietnam')).toEqual([])
     expect(m.sitemap.articleFolderEntries('https://eno.vn', '/hoan-thue-vat-mua-dien-thoai')).toEqual([])
     expect(m.lp.localizedHref('/vat-refund-phone-vietnam', 'ko')).toBe('/ko/vat-refund-phone-vietnam')

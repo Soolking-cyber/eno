@@ -212,6 +212,31 @@ describe('a page in the general guide library', () => {
     const folders = folderLanguages('/guides/rent-a-bike')
     const expected = { en: '/guides/rent-a-bike', vi: '/huong-dan/thue-xe', ...folders, ...(Object.keys(folders).length ? { 'x-default': '/guides/rent-a-bike' } : {}) }
     expect(m.alternates).toEqual({ canonical: '/huong-dan/thue-xe', languages: expected, types: { 'text/markdown': '/huong-dan/thue-xe.md' } })
+    // Only the folders Google may index (lang-pinned.ts INDEXED_FOLDERS, owner 2026-12-21): Russian named, Korean (live, noindex) never.
+    expect(Object.keys(folders)).toContain('ru')
+    expect(Object.keys(folders)).not.toContain('ko')
+  })
+
+  it('a folder copy in a folder Google may not index is noindex, follow, at its own canonical, with no hreflang; an indexed one is as before', async () => {
+    const ko = await libraryGuideMetadata('rent-a-bike', 'en', 'ko')
+    expect(ko.robots).toEqual({ index: false, follow: true })
+    expect(ko.alternates).toEqual({ canonical: '/ko/guides/rent-a-bike' })
+    expect(ko.title).toBeTruthy()
+    const fr = await libraryGuideMetadata('rent-a-bike', 'en', 'fr')
+    expect(fr.robots).toEqual({ 'max-image-preview': 'large' }) // TEACH_ROBOTS, exactly as an English guide
+    expect(fr.alternates?.canonical).toBe('/fr/guides/rent-a-bike')
+    expect(fr.alternates?.languages).toEqual((await libraryGuideMetadata('rent-a-bike', 'en')).alternates?.languages)
+    expect(Object.keys(fr.alternates?.languages ?? {})).toContain('fr')
+    // The hub alike.
+    const hubKo = await libraryHubMetadata('en', 'ko')
+    expect(hubKo.robots).toEqual({ index: false, follow: true })
+    expect(hubKo.alternates).toEqual({ canonical: '/ko/guides' })
+    const hubRu = await libraryHubMetadata('en', 'ru')
+    expect(hubRu.robots).toEqual({ 'max-image-preview': 'large' })
+    expect(hubRu.alternates?.languages).toEqual({ en: '/guides', ...folderLanguages('/guides'), 'x-default': '/guides' })
+    // English and Vietnamese keep their own robots.
+    expect((await libraryGuideMetadata('rent-a-bike', 'en')).robots).toEqual({ 'max-image-preview': 'large' })
+    expect((await libraryGuideMetadata('thue-xe', 'vi', 'vi')).robots).toEqual({ 'max-image-preview': 'large' })
   })
 
   it('hands the article its approval on record and its sources: the day it was approved, linked to /how-we-make-guides in its language', async () => {

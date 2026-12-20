@@ -132,7 +132,8 @@ describe('the /vi families: every page calls langAlternatesFor (route-tree guard
       expect(s, file).not.toMatch(/langAlternatesFor\(/)
       return
     }
-    expect(s, file).toMatch(/import \{ langAlternatesFor \} from '@\/lib\/lang-alternates'/)
+    // …and folderIndexing, every folder template's last step (folder-indexing.test.ts walks the whole tree for it).
+    expect(s, file).toMatch(/import \{ folderIndexing, langAlternatesFor \} from '@\/lib\/lang-alternates'/)
     const calls = [...s.matchAll(/langAlternatesFor\(([^\n]*)\)/g)].map((m) => m[1])
     expect(calls, file).toHaveLength(1)
     expect(calls[0], file).toMatch(/,\s*(?:meta|METADATA)\.robots\b/)

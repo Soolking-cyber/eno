@@ -37,7 +37,8 @@ describe.each(PAGES)('$file', ({ file, size, revalidate }) => {
   })
 
   it('the head is paged (rel=prev/next; canonical, hreflang and og:url from page 2), and a page past the last is a SHORT-LIVED 404', () => {
-    expect(src).toMatch(/return pagedCategoryHead\(head, page, lastPage, (pageLang\(lang\)|copyLang)\)/)
+    // …then, last, the language-folder rule (src/lib/lang-alternates.ts folderIndexing: a folder Google may not index is noindex).
+    expect(src).toMatch(/return folderIndexing\(lang, pagedCategoryHead\(head, page, lastPage, (pageLang\(lang\)|copyLang)\)\)/)
     expect(src).toMatch(/if \(page === null\) notFound\(\)/)
     // ⛔ Never a plain notFound() past the last page: that 404 would be stored for the page's whole ISR window.
     expect(src).toMatch(/if \(page > lastPage\) await pastLastPage\(\)/)

@@ -18,7 +18,8 @@ import { teachCardImage, teachCardPaths } from '@/lib/teach-guides/share-cards'
 import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
 import { GuidePromoShelf } from '@/components/marketplace/guide-promo'
 import { articleStrings, swapStrings, type ArticleStrings } from '@/lib/i18n/article-text'
-import { VI_PILOT, folderPath, hasFolderTwin, hreflangOf, liveFolderOf, type FolderLang } from '@/lib/lang-pinned'
+import { folderPath, hasFolderTwin, hreflangOf, indexedFolderTwins, liveFolderOf, type FolderLang } from '@/lib/lang-pinned'
+import { folderIndexing } from '@/lib/lang-alternates'
 
 /**
  * ONE ROUTE FOR THE WHOLE TEACH-IN-VIETNAM LIBRARY — the guides are data (src/content/teach-in-vietnam,
@@ -63,9 +64,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const fullDescription = (!folder && SEARCH_TITLE[slug]?.description) || guide.description
   const { title, description } = withinResult(fullTitle, fullDescription, { keepTail: !!folder && sharesTitleHead(folder, plain) })
   const path = folder ? folderPath(folder, plain) : plain
-  const folders = (VI_PILOT.folders ?? []).filter((f) => hasFolderTwin(plain, f))
+  // Only the folders Google may index (lang-pinned.ts INDEXED_FOLDERS): a copy in any other folder is `noindex` and named by no page.
+  const folders = indexedFolderTwins(plain)
   const languages = folders.length ? { en: plain, ...Object.fromEntries(folders.map((f) => [hreflangOf(f), folderPath(f, plain)])), 'x-default': plain } : null
-  return {
+  // Last: a folder Google may not index is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing).
+  return folderIndexing(seg, {
     title,
     description,
     alternates: { canonical: path, ...(languages ? { languages } : {}), ...(folder ? {} : markdownCopy(plain)) },
@@ -74,7 +77,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // The guide's own share card (share-cards.ts), not the marketplace's — og:image and, through pageShare, twitter:image.
     // A card is not a search result: it keeps the full title and description.
     ...pageShare({ title: fullTitle, description: fullDescription, url: path, type: 'article', images: [teachCardImage(slug)] }),
-  }
+  })
 }
 
 export default async function TeachGuidePage({ params }: Props) {

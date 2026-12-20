@@ -4,7 +4,7 @@ import { liveFolderOf } from '@/lib/lang-pinned'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { pageShare, withinResult } from '@/lib/site-identity'
-import { langAlternatesFor } from '@/lib/lang-alternates'
+import { folderIndexing, langAlternatesFor } from '@/lib/lang-alternates'
 import { SITE_NAME } from '@/lib/edition'
 import { formatInteger, moneyLocale } from '@/lib/vnd'
 import { BreadcrumbNav } from '@/components/schools/breadcrumb-nav'
@@ -59,7 +59,8 @@ export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]
   const { lang, slug } = await props.params
   const md = await folderMetadata(lang, await baseMetadata(props))
   const page = liveFolderOf(lang) ? await load(slug) : null
-  return page ? folderHead(lang, md, schoolPageJobsOnly(contentOf(page)) ? 'schoolJobs' : 'school', { name: page.school.name }) : md
+  // Last: a folder Google may not index is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing).
+  return folderIndexing(lang, page ? await folderHead(lang, md, schoolPageJobsOnly(contentOf(page)) ? 'schoolJobs' : 'school', { name: page.school.name }) : md)
 }
 
 async function baseMetadata({ params }: Props): Promise<Metadata> {

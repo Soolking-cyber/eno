@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import { alternateSet, folderPath, hasFolderTwin, liveFolderOf, viTwinPath, VI_PILOT, type ViPilot } from '@/lib/lang-pinned'
+import { alternateSet, folderIndexed, folderPath, hasFolderTwin, liveFolderOf, viTwinPath, VI_PILOT, type ViPilot } from '@/lib/lang-pinned'
 
 /**
  * The reciprocal hreflang set every page with a `/vi` twin declares — one code for Vietnamese site-wide (`vi-VN`), plus one per
- * live language folder (lang-pinned.ts alternateSet, `hreflangOf`). Always `en`, `vi-VN` and `x-default`.
+ * language folder Google may index (lang-pinned.ts alternateSet, `hreflangOf`). Always `en`, `vi-VN` and `x-default`.
  */
 export type HreflangSet = Record<'en' | 'vi-VN' | 'x-default', string> & Record<string, string>
 
@@ -56,9 +56,33 @@ export function langAlternatesFor(
   const at = (p: string) => (base ? `${base}${p}` : p)
   const set = alternateSet(path, at, lists)
   if (!set) return null
-  // A live folder's render is canonical at its folder (it is one of the set); a folder language without a copy of this path
-  // never renders it (the proxy 404s), so the English fallback below is not reached for one.
+  // A live folder's render is canonical at its folder (it is one of the set when Google may index it; when not, folderIndexing
+  // keeps this canonical and drops the set); a folder language without a copy of this path never renders it (the proxy 404s),
+  // so the English fallback below is not reached for one.
   const folder = liveFolderOf(lang, lists)
   const canonical = lang === 'vi' ? at(viTwinPath(path)) : folder && hasFolderTwin(path, folder, lists) ? at(folderPath(folder, path)) : set.en
   return { canonical, languages: set as HreflangSet }
+}
+
+/** The robots of a language-folder page Google may not index: out of the index, its links still followed (folderIndexing). */
+export const FOLDER_NOINDEX = { index: false, follow: true } as const satisfies Metadata['robots']
+
+/**
+ * ⛔ THE LAST STEP OF EVERY LANGUAGE-FOLDER TEMPLATE'S HEAD (owner 2026-12-21; lang-pinned.ts INDEXED_FOLDERS). `lang` is the page's
+ * `[lang]` segment (or a folder's code). In a live folder Google may NOT index, the page is `noindex, follow` IN PLACE OF its own
+ * robots — unless those are a noindex already (a 404's, an unlisted guide's `nofollow`), which stay exactly as they are: this never
+ * loosens a page — and declares no hreflang — no other page names it either (alternateSet) — while it KEEPS ITS CANONICAL, its own
+ * folder URL, and everything else (title, description, share card, pagination, other alternates): it stays a translated page for its
+ * readers, linked as before. Any other segment — `en`, `vi`, an indexed folder — gets `md` back untouched, so those heads are exactly as before.
+ * ⛔ EVERY FOLDER TEMPLATE PASSES WHAT IT RETURNS THROUGH THIS, LAST (folder-indexing.test.ts walks the route tree): a step after it
+ * could put an `index` or a hreflang set back.
+ */
+export function folderIndexing<M extends Metadata>(lang: string, md: M, lists: ViPilot = VI_PILOT): M {
+  const folder = liveFolderOf(lang, lists)
+  if (!folder || folderIndexed(folder, lists)) return md
+  const robots = isNoindex(md.robots) ? md.robots : FOLDER_NOINDEX
+  if (!md.alternates) return { ...md, robots }
+  const alternates = { ...md.alternates }
+  delete alternates.languages
+  return { ...md, robots, alternates }
 }

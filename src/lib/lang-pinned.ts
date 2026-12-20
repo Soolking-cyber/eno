@@ -176,6 +176,8 @@ export const VI_RETIRED_FAMILIES: readonly RegExp[] = []
  * ⛔ LIVE_FOLDERS IS THE SWITCH. Empty, nothing changes anywhere: `/ko…` 404s as before, no head names a folder, no sitemap
  * lists one. A language's week adds its code here AND to the edge Worker's FOLDERS (infra/cloudflare/eno-html-edge-cache.js —
  * edge-worker.test.ts holds them equal; deploy the Worker first), then its sitemap goes to Search Console.
+ * ⛔ LIVE IS NOT INDEXED (owner 2026-12-21): a live folder renders for everyone, but only INDEXED_FOLDERS (below) are offered to
+ * search — the rest are `noindex, follow`, in no sitemap and in no hreflang.
  * ⛔ NEVER REMOVE A CODE THAT WAS LIVE: its URLs may be indexed. Withdrawing one needs a retired list that 308s to the plain
  * path (as VI_RETIRED_PATHS) — not built until it is needed.
  * A LANGUAGE'S FOLDER WEEK, IN ORDER: (1) warm its pages' heads — the English titles and descriptions of the folder pages
@@ -189,6 +191,21 @@ export type FolderLang = Exclude<Language, 'en' | 'vi'>
 export const FOLDER_LANGS: readonly FolderLang[] = LANGS.filter((l): l is FolderLang => l !== 'en' && l !== 'vi')
 // Every language since 2026-12-04 (owner: "no checks just roll out"; checks come once a language has 100+ users a month).
 export const LIVE_FOLDERS: readonly FolderLang[] = ['ru', 'ko', 'fr', 'zh-Hans', 'zh-Hant', 'ja', 'km', 'ms', 'th', 'hi', 'fil', 'id', 'lo', 'de', 'pl', 'ta', 'es', 'my', 'tr', 'ar', 'he']
+
+/**
+ * ⛔ THE FOLDER LANGUAGES GOOGLE MAY INDEX, IN THE ORDER THEY WERE LET IN (owner 2026-12-21: "index only top clicked ones translations
+ * top 3, when that done top 5 etc."). Search Console, 90 days to 2026-12-21, clicks per language folder: ru 60, ar 16, fr 16 | de 15,
+ * es 14 | hi 8, tr 8, ko 8, zh-hant 7 | every other folder 4 or fewer. 7,021 of the 9,644 sitemap URLs were folder copies, and 4 of 5
+ * sampled had never been crawled.
+ * ⛔ THE RULE: add the next TWO by clicks (de, es; then hi, tr…) only once the languages here are crawled and mostly indexed — re-checked
+ * in Search Console 2–4 weeks after each release. Append at the end; never reorder (folder-indexing.test.ts holds the order).
+ * A LIVE FOLDER NOT HERE STILL RENDERS, for everyone, at the same URL, with its links, so its readers keep their translated pages:
+ * every page of it is `noindex, follow` (lang-alternates.ts folderIndexing — ⛔ never a robots.txt block: Google must crawl a page to
+ * read its noindex), no sitemap lists it, and no hreflang anywhere names it (alternateSet, hasIndexedFolderTwin).
+ * English and Vietnamese — the plain URLs and every `/vi…` twin — are not folders: nothing here touches them.
+ * ⚠️ A SUBSET OF LIVE_FOLDERS: a code here that is not live indexes nothing (folderIndexed).
+ */
+export const INDEXED_FOLDERS: readonly FolderLang[] = ['ru', 'ar', 'fr']
 
 /**
  * ⛔ TWIN FAMILIES THAT GET NO FOLDER: a family goes here while its text has no translation to render. Empty since 2026-12-02 (the
@@ -243,6 +260,8 @@ export type ViPilot = {
   readonly retiredFamilies?: readonly RegExp[]
   /** The live language folders (LIVE_FOLDERS); absent or empty = none. */
   readonly folders?: readonly FolderLang[]
+  /** Of those, the ones Google may index (INDEXED_FOLDERS); absent or empty = none. */
+  readonly indexedFolders?: readonly FolderLang[]
   /** Per language, the family paths with no complete translation (FOLDER_MISSING); absent = none. */
   readonly folderMissing?: Readonly<Record<string, readonly string[]>>
 }
@@ -259,17 +278,18 @@ export function viPilotFor(
   retiredFamilies: readonly RegExp[] = [],
   folders: readonly FolderLang[] = [],
   folderMissing: Readonly<Record<string, readonly string[]>> = {},
+  indexedFolders: readonly FolderLang[] = [],
 ): ViPilot {
   return isServices
-    ? { live: [], retired: [], families: [], retiredFamilies: [], folders: [], folderMissing: {} }
-    : { live, retired, families, retiredFamilies, folders, folderMissing }
+    ? { live: [], retired: [], families: [], retiredFamilies: [], folders: [], folderMissing: {}, indexedFolders: [] }
+    : { live, retired, families, retiredFamilies, folders, folderMissing, indexedFolders }
 }
 /**
  * The marketplace's lists whatever edition this build is. ⚠️ FOR TESTS: vitest runs as the services edition
  * (vitest.config.ts), where `VI_PILOT` is empty — pass this to see what eno.vn does.
  */
-export const VI_PILOT_MARKETPLACE: ViPilot = viPilotFor(false, VI_PREFIX_PATHS, VI_RETIRED_PATHS, VI_TWIN_FAMILIES, VI_RETIRED_FAMILIES, LIVE_FOLDERS, FOLDER_MISSING)
-export const VI_PILOT: ViPilot = viPilotFor(IS_SERVICES, VI_PREFIX_PATHS, VI_RETIRED_PATHS, VI_TWIN_FAMILIES, VI_RETIRED_FAMILIES, LIVE_FOLDERS, FOLDER_MISSING)
+export const VI_PILOT_MARKETPLACE: ViPilot = viPilotFor(false, VI_PREFIX_PATHS, VI_RETIRED_PATHS, VI_TWIN_FAMILIES, VI_RETIRED_FAMILIES, LIVE_FOLDERS, FOLDER_MISSING, INDEXED_FOLDERS)
+export const VI_PILOT: ViPilot = viPilotFor(IS_SERVICES, VI_PREFIX_PATHS, VI_RETIRED_PATHS, VI_TWIN_FAMILIES, VI_RETIRED_FAMILIES, LIVE_FOLDERS, FOLDER_MISSING, INDEXED_FOLDERS)
 
 const matches = (path: string, patterns: readonly RegExp[] | undefined) => !!patterns?.some((re) => re.test(path))
 
@@ -290,12 +310,32 @@ const inFolderFamily = (path: string, lists: ViPilot) =>
 /**
  * ⛔ DOES THIS PUBLIC PLAIN PATH HAVE A COPY IN THIS LANGUAGE'S FOLDER? The folder is live, the path is a `/vi` twin outside
  * FOLDER_EXCLUDE or an article (FOLDER_FAMILIES), and its translation is complete (FOLDER_MISSING). The one test the proxy, the
- * head, the sitemap, the purge and the links ask, so none of them can name a URL another one refuses.
+ * head's canonical, the purge and the links ask, so none of them can name a URL another one refuses. What is OFFERED TO SEARCH —
+ * every hreflang set and every sitemap entry — asks hasIndexedFolderTwin, this AND a folder Google may index (INDEXED_FOLDERS).
  */
 export function hasFolderTwin(pathname: string, lang: FolderLang, lists: ViPilot = VI_PILOT): boolean {
   if (!lists.folders?.includes(lang) || !inFolderFamily(pathname, lists)) return false
   const missing = lists.folderMissing?.[lang]
   return !missing?.includes(pathname) && !(pathname.startsWith('/help/') && missing?.includes(folderPathTag(pathname)))
+}
+
+/** May Google index this live folder's pages (INDEXED_FOLDERS)? A folder that is not live indexes nothing. */
+export function folderIndexed(lang: FolderLang, lists: ViPilot = VI_PILOT): boolean {
+  return !!lists.folders?.includes(lang) && !!lists.indexedFolders?.includes(lang)
+}
+
+/**
+ * ⛔ A FOLDER COPY THAT MAY BE OFFERED TO SEARCH: hasFolderTwin, in a folder Google may index (folderIndexed). The one test every
+ * hreflang set (alternateSet, the guides', the phone guides') and every sitemap entry ask, so no indexable page names, and no sitemap
+ * lists, a copy that is `noindex` (lang-alternates.ts folderIndexing).
+ */
+export function hasIndexedFolderTwin(pathname: string, lang: FolderLang, lists: ViPilot = VI_PILOT): boolean {
+  return folderIndexed(lang, lists) && hasFolderTwin(pathname, lang, lists)
+}
+
+/** The folders, in LIVE_FOLDERS order, whose copy of this plain path may be offered to search (hasIndexedFolderTwin). */
+export function indexedFolderTwins(pathname: string, lists: ViPilot = VI_PILOT): FolderLang[] {
+  return (lists.folders ?? []).filter((l) => hasIndexedFolderTwin(pathname, l, lists))
 }
 
 /** A path as FOLDER_MISSING lists a help answer (scripts/gen-folder-content.mjs pathTag): FNV-1a, so an address that holds a word eno.vn may not print is not in the bundle. */
@@ -339,16 +379,17 @@ export function hreflangOf(lang: string): string {
 
 /**
  * ⛔ THE ONE ALTERNATE SET OF A PLAIN PATH — what its head (lang-alternates.ts) and its sitemap entries (sitemap.ts) both
- * declare, so they cannot disagree: `en` (the plain URL), `vi-VN` (the `/vi` twin), one entry per live folder when the path
- * has folder copies, and `x-default` (the plain URL), in that order. Google: "Each language version must list itself as
- * well as all other language versions" — every URL in the set renders this same set. `null` when the path has no twin.
- * `at` makes a public path absolute (or leaves it root-relative). With no live folder it is exactly the old three entries.
+ * declare, so they cannot disagree: `en` (the plain URL), `vi-VN` (the `/vi` twin), one entry per live folder Google may index
+ * (INDEXED_FOLDERS) when the path has a copy there, and `x-default` (the plain URL), in that order. Google: "Each language
+ * version must list itself as well as all other language versions" — every URL in the set renders this same set; a folder copy
+ * that is `noindex` (folderIndexing) is in no set, as hreflang must point at indexable pages. `null` when the path has no twin.
+ * `at` makes a public path absolute (or leaves it root-relative). With no indexed folder it is exactly the old three entries.
  */
 export function alternateSet(path: string, at: (p: string) => string, lists: ViPilot = VI_PILOT): Record<string, string> | null {
   if (!hasViTwin(path, lists)) return null
   const en = at(path)
   const set: Record<string, string> = { en, 'vi-VN': at(viTwinPath(path)) }
-  for (const lang of lists.folders ?? []) if (hasFolderTwin(path, lang, lists)) set[hreflangOf(lang)] = at(folderPath(lang, path))
+  for (const lang of indexedFolderTwins(path, lists)) set[hreflangOf(lang)] = at(folderPath(lang, path))
   set['x-default'] = en
   return set
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { markdownCopy } from '@/lib/markdown-copy'
-import { langAlternatesFor } from '@/lib/lang-alternates'
+import { folderIndexing, langAlternatesFor } from '@/lib/lang-alternates'
 import { LocalizedDate } from '@/components/marketplace/localized-date'
 import { pageShare } from '@/lib/site-identity'
 import Link from 'next/link'
@@ -71,7 +71,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   }
   /** The canonical follows the variant (src/lib/lang-alternates.ts): the Vietnamese render says `/vi/hcmc-rent-index`, with reciprocal hreflang. */
   const twin = langAlternatesFor(PATH, lang, metadata.robots)
-  return twin ? { ...metadata, alternates: twin.canonical === PATH ? { ...twin, ...markdownCopy(PATH) } : twin } : metadata
+  // Last: a folder Google may not index is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing).
+  return folderIndexing(lang, twin ? { ...metadata, alternates: twin.canonical === PATH ? { ...twin, ...markdownCopy(PATH) } : twin } : metadata)
 }
 
 function jsonLd(index: RentIndex | null, lang: string): Record<string, unknown>[] {

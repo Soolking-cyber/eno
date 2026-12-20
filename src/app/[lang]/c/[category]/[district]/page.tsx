@@ -32,7 +32,7 @@ import { MIN_INDEXABLE_LISTINGS, isIndexableCount } from '@/lib/index-floor'
 import { staleBelowFloor } from '@/lib/stale-noindex'
 import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
 import { localizedHref } from '@/lib/lang-pinned'
-import { langAlternatesFor } from '@/lib/lang-alternates'
+import { folderIndexing, langAlternatesFor } from '@/lib/lang-alternates'
 import { HCMC_SHORT, crumbNames, districtMetadata, districtRentalsHeadline, homeFacts, linkedTier, listsHomesOnly, pageLang, rentalsPlaceLabel } from '../category-copy'
 import { AreaChipsRow } from '../(index)/area-chips-row'
 import { loadRentalCityChips } from '../category-data'
@@ -324,7 +324,8 @@ export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]
   const { lang: copyLang, data, page, lastPage } = await resolve(props.params)
   const head = liveFolderOf(lang) ? await folderHead(lang, md, 'place', { name: data.cat.name, place: data.searchPlace.en }) : md
   // rel=prev/next on every page; from page 2 the canonical, hreflang and og:url are the page's own (src/lib/category-pages.ts).
-  return pagedCategoryHead(head, page, lastPage, copyLang)
+  // Last: a folder Google may not index is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing).
+  return folderIndexing(lang, pagedCategoryHead(head, page, lastPage, copyLang))
 }
 
 async function baseMetadata({ params }: Props): Promise<Metadata> {

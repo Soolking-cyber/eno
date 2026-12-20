@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { markdownCopy } from '@/lib/markdown-copy'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { langAlternatesFor } from '@/lib/lang-alternates'
+import { folderIndexing, langAlternatesFor } from '@/lib/lang-alternates'
 import { pageShare } from '@/lib/site-identity'
 import { IS_SERVICES, SITE_NAME } from '@/lib/edition'
 import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
@@ -57,7 +57,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     ...pageShare({ title, description, url: PATH, ...(chart ? { images: [chartShareImage('robusta-coffee-price-vietnam', lang, chart.alt)] } : {}) }),
   }
   const twin = langAlternatesFor(PATH, lang, metadata.robots)
-  return twin ? { ...metadata, alternates: twin.canonical === PATH ? { ...twin, ...markdownCopy(PATH) } : twin } : metadata
+  // Last: a folder Google may not index is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing).
+  return folderIndexing(lang, twin ? { ...metadata, alternates: twin.canonical === PATH ? { ...twin, ...markdownCopy(PATH) } : twin } : metadata)
 }
 
 function jsonLd(list: CoffeePriceList | null, lang: string): Record<string, unknown>[] {

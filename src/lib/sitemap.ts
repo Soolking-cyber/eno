@@ -2,7 +2,7 @@ import { Prisma } from '@/generated/prisma/client'
 import { db } from '@/lib/db'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { IS_SERVICES } from '@/lib/edition'
-import { VI_PILOT_MARKETPLACE, alternateSet, folderPath, hasFolderTwin, viPilotFor, type ViPilot } from '@/lib/lang-pinned'
+import { VI_PILOT_MARKETPLACE, alternateSet, folderPath, indexedFolderTwins, viPilotFor, type ViPilot } from '@/lib/lang-pinned'
 import { teacherSitemapScope } from '@/lib/teachers/search-index'
 import { MIN_IMPORT_DESCRIPTION_CHARS } from '@/lib/thin-import'
 import { DUPLICATE_IMPORT_SQL } from '@/lib/duplicate-import'
@@ -187,16 +187,18 @@ export function langUrlEntries(origin: string, path: string, lastmod = '', lists
   const set = alternateSet(path, at, lists)
   if (!set) return [`  <url><loc>${at(path)}</loc>${lastmod}</url>\n`]
   const links = Object.entries(set).map(([hl, href]) => `<xhtml:link rel="alternate" hreflang="${hl}" href="${href}"/>`).join('')
-  // Every language's URL once (x-default repeats the English one), each carrying the whole set — a live folder's copy too.
+  // Every language's URL once (x-default repeats the English one), each carrying the whole set — an indexed folder's copy too. A copy
+  // in a folder Google may not index (lang-pinned.ts INDEXED_FOLDERS) is not in the set, so it is neither listed nor named.
   return [...new Set(Object.values(set))].map((loc) => `  <url><loc>${loc}</loc>${lastmod}${links}</url>\n`)
 }
 
 /**
  * An ENGLISH ARTICLE's folder copies (lang-pinned.ts FOLDER_FAMILIES: a guide, a teaching guide, a phone guide): one `<url>` per live folder that
- * has the translation. No `xhtml:link` here: an article has no `/vi` twin, and its head carries the whole reciprocal set.
+ * has the translation AND that Google may index (indexedFolderTwins — INDEXED_FOLDERS; every other folder's copy is `noindex`). No
+ * `xhtml:link` here: an article has no `/vi` twin, and its head carries the whole reciprocal set.
  */
 export function articleFolderEntries(origin: string, path: string, lastmod = '', lists: ViPilot = sitemapViLists()): string[] {
-  return (lists.folders ?? []).filter((l) => hasFolderTwin(path, l, lists)).map((l) => `  <url><loc>${origin}${folderPath(l, path)}</loc>${lastmod}</url>\n`)
+  return indexedFolderTwins(path, lists).map((l) => `  <url><loc>${origin}${folderPath(l, path)}</loc>${lastmod}</url>\n`)
 }
 
 /**

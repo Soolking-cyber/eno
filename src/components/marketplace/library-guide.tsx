@@ -29,7 +29,8 @@ import { titleWithSite } from '@/lib/meta-description'
 import { RENT_TOOLS, RENT_TOOL_SLUGS, rentToolPath } from '@/lib/rent-tools/registry'
 import { MARKETPLACE_GUIDES, expatGuidePath } from '@/lib/expat-guides'
 import { PHONE_GUIDES_SECTION, phoneGuidesIn } from '@/lib/phone-guides'
-import { VI_PILOT, folderPath, hasFolderTwin, hreflangOf, liveFolderOf, localizedHref, type FolderLang } from '@/lib/lang-pinned'
+import { folderPath, hasFolderTwin, hreflangOf, indexedFolderTwins, liveFolderOf, localizedHref, type FolderLang } from '@/lib/lang-pinned'
+import { folderIndexing } from '@/lib/lang-alternates'
 import { articleStrings, swapStrings, type ArticleStrings } from '@/lib/i18n/article-text'
 import { folderText } from '@/lib/i18n/folder-copy'
 import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
@@ -53,14 +54,15 @@ function isLiveHref(href: string, now: Date): boolean {
 }
 
 /**
- * ⛔ THE LANGUAGES ONE GUIDE IS DECLARED IN — the same set on its English page, its Vietnamese pair and every folder copy, so no
- * page names one that does not name it back. Without a folder copy it is what it always was: the pair, or nothing.
+ * ⛔ THE LANGUAGES ONE GUIDE IS DECLARED IN — the same set on its English page, its Vietnamese pair and every indexed folder copy, so
+ * no page names one that does not name it back. Only folders Google may index (lang-pinned.ts INDEXED_FOLDERS — indexedFolderTwins):
+ * a copy in any other folder is `noindex` and declares nothing (folderIndexing). Without one it is what it always was: the pair, or nothing.
  */
 function guideAlternates(entry: { slug: string; lang: Lang; pair?: string }, now: Date): Record<string, string> | null {
   const pair = entry.pair ? guideEntry(entry.pair) : null
   const livePair = pair && isGuideLive(pair, now) ? pair : null
   const en = entry.lang === 'en' ? entry : livePair?.lang === 'en' ? livePair : null
-  const folders = en ? (VI_PILOT.folders ?? []).filter((f) => hasFolderTwin(guidePath(en), f)) : []
+  const folders = en ? indexedFolderTwins(guidePath(en)) : []
   if (!livePair && !folders.length) return null
   const out: Record<string, string> = { ...(livePair ? { [livePair.lang]: guidePath(livePair) } : {}), [entry.lang]: guidePath(entry) }
   if (en && folders.length) {
@@ -135,7 +137,7 @@ const HUB_FOLDER = {
 } as const
 
 function hubAlternates(): Record<string, string> | null {
-  const folders = (VI_PILOT.folders ?? []).filter((f) => hasFolderTwin(GUIDE_BASE.en, f))
+  const folders = indexedFolderTwins(GUIDE_BASE.en)
   if (!folders.length) return null
   return { en: GUIDE_BASE.en, ...Object.fromEntries(folders.map((f) => [hreflangOf(f), folderPath(f, GUIDE_BASE.en)])), 'x-default': GUIDE_BASE.en }
 }
@@ -149,7 +151,8 @@ export async function libraryHubMetadata(lang: Lang, seg?: string): Promise<Meta
   const description = folder ? (words[HUB_FOLDER.description] ?? HUB_FOLDER.description) : hub.description
   const path = folder ? folderPath(folder, hub.path) : hub.path
   const languages = lang === 'en' ? hubAlternates() : null
-  return { title, description, alternates: { canonical: path, ...(languages ? { languages } : {}) }, robots: TEACH_ROBOTS, ...pageShare({ title, description, url: path, type: 'website' }) }
+  // Last: a folder Google may not index is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing).
+  return folderIndexing(seg ?? lang, { title, description, alternates: { canonical: path, ...(languages ? { languages } : {}) }, robots: TEACH_ROBOTS, ...pageShare({ title, description, url: path, type: 'website' }) })
 }
 
 /**
@@ -312,7 +315,8 @@ export async function libraryGuideMetadata(slug: string, lang: Lang, seg?: strin
   const description = line ? openWithLine(line, guide.description) : fitted
   const path = folder ? folderPath(folder, guidePath(hit.entry)) : guidePath(hit.entry)
   const languages = guideAlternates(hit.entry, now)
-  return {
+  // Last: a folder Google may not index is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing).
+  return folderIndexing(seg ?? lang, {
     title,
     description,
     alternates: { canonical: path, ...(languages ? { languages } : {}), ...(folder || !isGuideListed(hit.entry) ? {} : markdownCopy(path)) },
@@ -321,7 +325,7 @@ export async function libraryGuideMetadata(slug: string, lang: Lang, seg?: strin
     // Which approved text this page is showing: eno Reach reads it to say "On eno.vn", because a rewritten guide's address answers with the old words until the deploy.
     // Never on a folder copy: the digest is of the approved English.
     ...(hit.entry.reviewedDigest && !folder ? { other: { 'eno-guide-digest': hit.entry.reviewedDigest } } : {}),
-  }
+  })
 }
 
 /** The hero's public address — the share card and the Article JSON-LD image when a guide has one. */

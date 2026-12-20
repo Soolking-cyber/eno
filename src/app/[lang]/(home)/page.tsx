@@ -8,6 +8,7 @@ import { PHASE_PRODUCTION_BUILD } from 'next/constants'
 import { folderMetadata, pageTitleLang } from '@/lib/folder-metadata'
 import { SITE_TITLE } from '@/lib/site-title'
 import { liveFolderOf } from '@/lib/lang-pinned'
+import { folderIndexing } from '@/lib/lang-alternates'
 import { MARKETPLACE_DESCRIPTION } from '@/lib/site-identity'
 import { DeskResolutionError, scopedListingWhere } from '@/lib/edition-scope'
 import { HOME_FEED_SEATS } from '@/lib/feed-diversity'
@@ -35,10 +36,13 @@ export const revalidate = 21600 // 6h — the client explorer fetches live listi
 
 // Self-canonical, plus the Vietnamese title and description on the marketplace's `vi` variant (SEO wave
 // B, V2) — home-metadata.ts has the rules.
-/** In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. */
-const homeHead = cache((lang: string) => {
+/**
+ * In a live language folder (`/ko/…`) the head is in that language (src/lib/folder-metadata.ts); en|vi exactly as before. A folder
+ * Google may not index is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing, the last step).
+ */
+const homeHead = cache(async (lang: string) => {
   const md = homeMetadata(lang)
-  return folderMetadata(lang, liveFolderOf(lang) ? { title: SITE_TITLE, description: MARKETPLACE_DESCRIPTION, ...md } : md)
+  return folderIndexing(lang, await folderMetadata(lang, liveFolderOf(lang) ? { title: SITE_TITLE, description: MARKETPLACE_DESCRIPTION, ...md } : md))
 })
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {

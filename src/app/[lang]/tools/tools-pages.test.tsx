@@ -133,6 +133,25 @@ describe('a generated tool page, in both languages', () => {
     expect((vi.alternates as { canonical: string }).canonical).toBe(`/vi/tools/${SLUG}`)
   })
 
+  // The shared head (toolPageMetadata) the tool pages, the hub and the rent tools return: called directly, as a folder page's
+  // generateMetadata first primes the folder's dictionary from the database (its words fall back to English here).
+  it('the head in a language folder: an indexed folder (Russian) as English, with the same set; any other live folder (Korean) noindex, follow, no hreflang', async () => {
+    const { toolPageMetadata } = await import('@/components/marketplace/rent-tool-page')
+    const path = `/tools/${SLUG}`
+    const en = toolPageMetadata(path, 'en', vectors.spec)
+    const ru = toolPageMetadata(path, 'ru', vectors.spec)
+    expect(ru.robots).toBeUndefined()
+    expect(ru.alternates).toEqual({ canonical: `/ru${path}`, languages: (en.alternates as { languages: unknown }).languages })
+    expect(Object.keys((en.alternates as { languages: object }).languages)).toContain('ru')
+    expect(Object.keys((en.alternates as { languages: object }).languages)).not.toContain('ko')
+    const ko = toolPageMetadata(path, 'ko', vectors.spec)
+    expect(ko.robots).toEqual({ index: false, follow: true })
+    expect(ko.alternates).toEqual({ canonical: `/ko${path}` })
+    expect((ko.openGraph as { url?: string }).url).toBe(`/ko${path}`)
+    // A calculator state in a noindex folder: the folder's rule, its own canonical kept.
+    expect(toolPageMetadata(path, 'ko', vectors.spec, { index: false, follow: true }).alternates).toEqual({ canonical: `/ko${path}` })
+  })
+
   it('⛔ an unregistered slug is a 404, and so is every tool on the services build', async () => {
     await expect(render('en', 'no-such-tool')).rejects.toThrow('NOT_FOUND')
     expect(await tool.generateMetadata({ params: Promise.resolve({ lang: 'en', slug: 'no-such-tool' }) })).toEqual({})

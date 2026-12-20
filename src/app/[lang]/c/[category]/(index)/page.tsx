@@ -44,7 +44,7 @@ import type { Metadata } from 'next'
 import { pageShare } from '@/lib/site-identity'
 import { localizedHref } from '@/lib/lang-pinned'
 import { RentalsFaq } from '@/components/marketplace/rentals-faq'
-import { langAlternatesFor } from '@/lib/lang-alternates'
+import { folderIndexing, langAlternatesFor } from '@/lib/lang-alternates'
 import { teacherSurfaceHref } from '@/lib/teachers/host'
 import Link from 'next/link'
 import { Fragment } from 'react'
@@ -145,7 +145,8 @@ export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]
   // Past the last page: a 404 kept a minute, not this page's 6 h (category-pages-server.ts).
   if (page > lastPage) await pastLastPage()
   // rel=prev/next on every page; from page 2 the canonical, hreflang and og:url are the page's own (src/lib/category-pages.ts).
-  return pagedCategoryHead(head, page, lastPage, pageLang(lang))
+  // Last: a folder Google may not index is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing).
+  return folderIndexing(lang, pagedCategoryHead(head, page, lastPage, pageLang(lang)))
 }
 
 /**

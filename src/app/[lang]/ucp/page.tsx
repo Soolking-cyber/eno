@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import '@/components/ucp/ucp.css'
 import { primeFolderCopy } from '@/lib/i18n/folder-copy.server'
 import { folderText } from '@/lib/i18n/folder-copy'
-import { LIVE_FOLDERS, hreflangOf, languageOfSegment, type RenderLang } from '@/lib/lang-pinned'
+import { LIVE_FOLDERS, folderIndexed, hreflangOf, languageOfSegment, type RenderLang } from '@/lib/lang-pinned'
+import { folderIndexing } from '@/lib/lang-alternates'
 import { loadUcpCounts } from '@/lib/ucp-counts'
 import { formatInteger, formatMoneyFull, moneyLocale } from '@/lib/vnd'
 import { apexOrigin } from '@/lib/teachers/host'
@@ -69,7 +70,8 @@ const fill = (t: string, key: string, value: string) => (t.includes(`{${key}}`) 
 
 function alternates(code: string): NonNullable<Metadata['alternates']> {
   const languages: Record<string, string> = { en: ucpUrl('en', APP_URL), 'vi-VN': ucpUrl('vi', APP_URL) }
-  for (const l of LIVE_FOLDERS) languages[hreflangOf(l)] = ucpUrl(l, APP_URL)
+  // Only the folders Google may index (lang-pinned.ts INDEXED_FOLDERS): the page in any other folder is `noindex` (folderIndexing).
+  for (const l of LIVE_FOLDERS) if (folderIndexed(l)) languages[hreflangOf(l)] = ucpUrl(l, APP_URL)
   languages['x-default'] = ucpUrl('en', APP_URL)
   return { canonical: ucpUrl(code, APP_URL), languages }
 }
@@ -84,7 +86,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     'Send your shop’s link: eno lists your products on eno.vn for free, in 23 languages, so customers who use eno in ChatGPT or Claude can find them and message you.',
     'Gửi link shop: eno đăng sản phẩm của bạn lên eno.vn miễn phí, bằng 23 thứ tiếng, để khách dùng eno trên ChatGPT hay Claude thấy hàng của bạn và nhắn tin cho bạn.',
   )
-  return { title: { absolute: title }, description, alternates: alternates(code), ...pageShare({ title, description, url: ucpUrl(code, APP_URL) }) }
+  // Last: a folder Google may not index is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing).
+  return folderIndexing(seg, { title: { absolute: title }, description, alternates: alternates(code), ...pageShare({ title, description, url: ucpUrl(code, APP_URL) }) })
 }
 
 export default async function UcpPage({ params }: Params) {
