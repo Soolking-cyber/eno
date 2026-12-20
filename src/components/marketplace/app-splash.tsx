@@ -244,13 +244,25 @@ export function AppSplash() {
     <div ref={el} id="app-splash" data-edition={IS_SERVICES ? 'services' : 'marketplace'} data-done={done ? '' : undefined} aria-hidden="true">
       {/* The mark is an <img>, not an inline <svg>: both files are ~5KB of path data that would
           otherwise sit in the server HTML of every single page, and the browser has them cached from
-          the header's own use. `fetchPriority=high` because this IS the first paint.
+          the header's own use. `fetchPriority=high` because in the native app this IS the first paint.
+          ⛔ `loading="lazy"` KEEPS IT OFF EVERY WEB PAGE'S CRITICAL PATH (speed round 1, 2026-12-21). React 19's
+          server renderer turns every non-lazy <img> in the shell into a `<link rel="preload" as="image">` in the
+          <head>, carrying its fetchPriority (react-dom-server pushImg: skipped only for `loading="lazy"`,
+          `fetchPriority="low"`, or inside <picture>/<noscript>). So this curtain, which the web never paints
+          (`html:not(.native) #app-splash { display: none }`), put the wordmark (logo-dotvn.svg) FIRST in the head at high
+          priority on every page — measured on eno.vn: the listing, job, hub, price and guide HTML each carried
+          it beside the main photo's preload, which was the only image that should have been high. A lazy image
+          under `display: none` is never fetched at all, so the web now asks for nothing; in the native shell the
+          overlay covers the viewport, so the mark is fetched at the first layout, still at high priority (and
+          after the first launch it comes from the WebView's cache — the URL is stamped). Do not drop `lazy`
+          "because the splash should load early": an eager image here is a preload on every web page.
           ⚠️ PER-EDITION FILE — logo-dotvn.svg spells the licensed marketplace's name and must never
           render on eno.forum, and logo-dotforum.svg the reverse. */}
       <img
         src={IS_SERVICES ? '/logo-dotforum.svg?v=06b1301a' : '/logo-dotvn.svg?v=50550388'}
         // i18n-invariant: the brand's name, not "" (Seobility 2026-11-23 counts an empty alt as a missing one).
         alt={IS_SERVICES ? 'eno.forum' : 'eno.vn'}
+        loading="lazy"
         fetchPriority="high"
         decoding="sync"
         draggable={false}

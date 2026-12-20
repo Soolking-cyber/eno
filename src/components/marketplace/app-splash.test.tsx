@@ -2,6 +2,7 @@
 import * as React from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, render } from '@testing-library/react'
+import { renderToString } from 'react-dom/server'
 
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -198,5 +199,31 @@ describe('AppSplash — web (no html.native)', () => {
     // keeps the web from PAINTING the first frame is CSS, keyed off the pre-paint class.
     const css = readFileSync(join(process.cwd(), 'src/app/globals.css'), 'utf8')
     expect(css).toMatch(/html:not\(\.native\)\s+#app-splash\s*\{\s*display:\s*none;?\s*\}/)
+  })
+})
+
+/**
+ * ⛔ THE CURTAIN'S MARK IS NO PRELOAD ON A WEB PAGE (speed round 1, 2026-12-21). React 19's server renderer turns every
+ * non-lazy <img> in the shell into a `<link rel="preload" as="image">` in the <head>, with the image's fetchPriority. The
+ * mark was `fetchPriority="high"`, so every eno.vn page (listing, job, hub, price, guide — measured) asked for
+ * /logo-dotvn.svg first, at the main photo's priority, for an overlay the web hides with `display: none`. `loading="lazy"`
+ * is what stops both the preload and, under display:none, the fetch itself. The control proves the detector is not blind.
+ */
+describe('AppSplash — no head preload for the mark', () => {
+  // A whole document, because React hoists the preloads into its <head> (a test render, not a Next page).
+  // eslint-disable-next-line @next/next/no-head-element
+  const doc = (body: React.ReactNode) => renderToString(<html><head /><body>{body}</body></html>)
+  const preloads = (html: string) => html.match(/<link[^>]*rel="preload"[^>]*>/g) ?? []
+
+  it('the server HTML carries the mark lazily and hoists no preload for it', () => {
+    const html = doc(<AppSplash />)
+    // Either edition's file (the test environment may build either): the rule is the same for both.
+    expect(html).toMatch(/<img[^>]*src="\/logo-dot(?:vn|forum)\.svg\?v=[0-9a-f]+"[^>]*loading="lazy"[^>]*fetchPriority="high"/)
+    expect(preloads(html).filter((l) => l.includes('logo-dot'))).toEqual([])
+  })
+
+  it('control: the same <img> without lazy IS hoisted as a high-priority preload', () => {
+    const html = doc(<img src="/logo-dotvn.svg?v=50550388" alt="eno.vn" fetchPriority="high" decoding="sync" />)
+    expect(preloads(html).some((l) => l.includes('/logo-dotvn.svg?v=') && l.includes('fetchPriority="high"'))).toBe(true)
   })
 })
