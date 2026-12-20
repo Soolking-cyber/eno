@@ -45,6 +45,36 @@ export { expect }
 //     pattern) — a dedicated follow-up, not part of the test-harness work.
 const A11Y_BASELINE_RULES = ['nested-interactive']
 
+/**
+ * ⚠️ AXE 4.14 RUNS `label-content-name-mismatch` (WCAG 2.5.3, added to the scan 2026-12-20) AND COMPARES WORDS. The price sort tab
+ * shows "Price low → high" and is named "Price: low to high" on purpose (explorer-toolbar.tsx: a screen reader would otherwise say
+ * "right arrow"). axe drops the arrow, so [price, low, high] is not a run of [price, low, to, high] and the tab fails. A node of that
+ * rule passes here only when its visible text, with "→" read as "to", IS a run of its name's words; any other mismatch still fails.
+ */
+async function withoutArrowNames<V extends { id: string; nodes: { target: unknown[] }[] }>(page: Page, violations: V[]): Promise<V[]> {
+  const out: V[] = []
+  for (const v of violations) {
+    if (v.id !== 'label-content-name-mismatch') { out.push(v); continue }
+    const nodes: V['nodes'] = []
+    for (const n of v.nodes) {
+      const selector = n.target.length === 1 && typeof n.target[0] === 'string' ? n.target[0] : null
+      const arrowOnly = selector !== null && await page.evaluate((sel) => {
+        const el = document.querySelector<HTMLElement>(sel)
+        if (!el) return false
+        const words = (s: string) => s.normalize('NFKD').toLowerCase().replace(/→/g, ' to ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/).filter(Boolean)
+        const shown = words(el.innerText)
+        const name = words(el.getAttribute('aria-label') ?? '')
+        if (!shown.length || !el.innerText.includes('→')) return false
+        for (let i = 0; i + shown.length <= name.length; i++) if (shown.every((w, j) => name[i + j] === w)) return true
+        return false
+      }, selector)
+      if (!arrowOnly) nodes.push(n)
+    }
+    if (nodes.length) out.push({ ...v, nodes })
+  }
+  return out
+}
+
 export async function expectNoA11yViolations(page: Page, context = 'page') {
   // Let async-loaded content settle first — maps and image skeletons render as low-contrast
   // `animate-pulse` placeholders that briefly fail contrast, so scanning too early flakes. We
@@ -61,11 +91,18 @@ export async function expectNoA11yViolations(page: Page, context = 'page') {
     () => [...document.querySelectorAll('[role="tablist"]')].every((t) => !t.querySelector('[role="tab"]') || t.querySelector('[role="tab"][tabindex="0"]')),
     null, { timeout: 8_000 },
   ).catch(() => {})
+  // ⚠️ A FADE-IN SCANNED MID-WAY READS AS LOW CONTRAST (2026-12-20, axe 4.14 + Chromium 1260): text whose computed colour is
+  // rgb(94,94,94) was reported as #868686 under an ancestor still at ~75 % opacity, and not on a rerun. Wait (bounded) for every
+  // FINITE animation or transition to end; an infinite one (a spinner) never does and is left alone.
+  await page.waitForFunction(
+    () => document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity),
+    null, { timeout: 5_000 },
+  ).catch(() => {})
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .disableRules(A11Y_BASELINE_RULES)
     .analyze()
-  const blocking = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
+  const blocking = (await withoutArrowNames(page, results.violations)).filter((v) => v.impact === 'serious' || v.impact === 'critical')
   if (blocking.length) {
     console.log(`a11y violations on ${context}:\n` + blocking.map((v) => `  • [${v.impact}] ${v.id} — ${v.help} (${v.nodes.length} node(s))`).join('\n'))
   }

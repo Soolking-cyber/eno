@@ -88,10 +88,14 @@ export function TrustScore({ score, size = 'sm', showLabel = false, variant = 's
   // `tall`: the 15px chip's link is 27px tall without moving its row — padding given back by the same negative margin (P09, 2026-12-15:
   // WCAG 2.5.8 asks for 24px). BELOW only: at 320px the chip wraps straight under the shop's name, which is a link too. `relative`
   // keeps it above that name's 44px tap area (`tap-44`), which otherwise takes taps meant for the chip.
+  // ⚠️ THE LINK'S NAME STARTS WITH WHAT IT SHOWS (WCAG 2.5.3 label in name; axe 4.14 flags it, 2026-12-20). It was "How trust
+  // works" alone, so the score the badge shows was in no part of its name: a voice-control user saying the number reached
+  // nothing, and a screen reader on a listing page never heard the score. `title` carries the number; the destination follows.
+  const linkName = `${title}. ${tr('How trust works', 'Điểm uy tín hoạt động thế nào')}`
   const wrap = (node: React.ReactNode, tall = false) => href
     // prefetch={false}: a trust badge renders on EVERY card in the feed, so auto-prefetch would
     // warm the same /trust explainer once per visible card. It is a rarely-followed footnote link.
-    ? <Tooltip content={hint} side="top"><Link href={siteHref(href)} prefetch={false} aria-label={tr('How trust works', 'Điểm uy tín hoạt động thế nào')} className={cn('inline-flex cursor-pointer transition-transform hover:scale-105 active:scale-[0.96]', tall && 'relative -mb-3 pb-3')}>{node}</Link></Tooltip>
+    ? <Tooltip content={hint} side="top"><Link href={siteHref(href)} prefetch={false} aria-label={linkName} className={cn('inline-flex cursor-pointer transition-transform hover:scale-105 active:scale-[0.96]', tall && 'relative -mb-3 pb-3')}>{node}</Link></Tooltip>
     : <>{node}</>
 
   if (variant === 'mini') {
