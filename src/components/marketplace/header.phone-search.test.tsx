@@ -79,10 +79,16 @@ beforeEach(() => {
   h.hidden.value = false
   h.language.lang = 'en'
 })
-afterEach(() => {
+afterEach(async () => {
   cleanup()
   act(() => setHeaderPinned(false))
   vi.unstubAllGlobals()
+  // ⛔ LET THE LAST TEST'S `history.back()` LAND HERE, NOT IN THE NEXT TEST. The header's Back is a history traversal
+  // (back-to-close.ts), and jsdom runs one two tasks later (SessionHistory: a setImmediate that queues another). Left
+  // pending, it landed inside the following test under jsdom 31 / vitest 5 and rewound its URL to this test's entry —
+  // "expected 'iphone' to be 'honda'" about 2 runs in 5 (deps-major1, 2026-12-21). Then back to a clean address.
+  for (let i = 0; i < 3; i++) await new Promise((r) => setImmediate(r))
+  window.history.replaceState(null, '', '/')
 })
 
 const field = () => screen.getByRole('combobox') as HTMLInputElement
