@@ -1,5 +1,6 @@
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
 import { scopedListingWhere } from '@/lib/edition-scope'
+import { where8From7 } from '@/lib/where8/from7'
 import { slugify } from '@/lib/slug'
 import { prefixedTwinSlug } from '@/lib/district-canonical'
 import type { Prisma } from '@/generated/prisma/client'
@@ -37,15 +38,17 @@ let cached: { at: number; names: string[] } | null = null
 /** Every distinct district value the PUBLIC catalogue currently carries, briefly memoized. */
 export async function allDistrictNames(): Promise<string[]> {
   if (cached && Date.now() - cached.at < TTL) return cached.names
-  const groups = await db.listing.groupBy({
-    by: ['district'],
+  const groups = await db8.orm.public.Listing
     // ⚠️ EDITION-SCOPED LIKE EVERY OTHER LISTING READ. A district that only a hidden desk seller
     // uses must not resolve on the marketplace — its page would then 404, which is the right
     // answer there. The build is one edition, so this stays a single cache.
-    where: await scopedListingWhere({ verified: true, status: 'active', district: { not: null } }),
-    orderBy: { district: 'asc' },
-    take: MAX_DISTRICTS,
-  })
+    .where(where8From7('Listing', await scopedListingWhere({ verified: true, status: 'active', district: { not: null } })))
+    // One GROUP BY over the district column, ordered and capped on the group key. Prisma 8 refuses a grouped read with no
+    // aggregate (Prisma 7's `groupBy` asked for none), so each group also counts its rows; nothing reads the count.
+    .groupBy('district')
+    .orderBy((l) => l.district.asc())
+    .limit(MAX_DISTRICTS)
+    .aggregate((a) => ({ n: a.count() }))
   const names = groups.map((g) => g.district).filter((d): d is string => !!d)
   // ⛔ A SILENT TRUNCATION HERE 404s A REAL DISTRICT. The cap is a sanity bound, not a policy: if
   // the catalogue ever carries more distinct free-text districts than it, the tail is dropped
@@ -83,12 +86,12 @@ let prefixedCache: { at: number; map: Map<string, string> } | null = null
  */
 export async function adminPrefixTarget(slug: string): Promise<string | null> {
   if (!prefixedCache || Date.now() - prefixedCache.at >= TTL) {
-    const groups = await db.listing.groupBy({
-      by: ['district'],
-      where: await scopedListingWhere({ OR: [{ district: { startsWith: 'Quận ' } }, { district: { startsWith: 'Huyện ' } }] }),
-      orderBy: { district: 'asc' },
-      take: MAX_DISTRICTS,
-    })
+    const groups = await db8.orm.public.Listing
+      .where(where8From7('Listing', await scopedListingWhere({ OR: [{ district: { startsWith: 'Quận ' } }, { district: { startsWith: 'Huyện ' } }] })))
+      .groupBy('district')
+      .orderBy((l) => l.district.asc())
+      .limit(MAX_DISTRICTS)
+      .aggregate((a) => ({ n: a.count() })) // unread, as in allDistrictNames
     // Never silent at the cap (as allDistrictNames): "Huyện …" sorts first, so the tail lost would be the "Quận …" redirects.
     if (groups.length >= MAX_DISTRICTS) console.error(`[district-slug] prefixed district names hit the ${MAX_DISTRICTS} cap — some old quan-/huyen- URLs 404; raise MAX_DISTRICTS`)
     const map = new Map<string, string>()

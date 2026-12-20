@@ -1,7 +1,8 @@
 import { scopedListingWhere } from '@/lib/edition-scope'
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
 import { districtLabel, districtLinkSlug } from '@/lib/district-canonical'
 import { TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
+import { where8From7 } from '@/lib/where8/from7'
 
 // Content for the weekly digest email. Computed ONCE per cron run and shared across all recipients
 // (not personalised: browsing-based personalisation needs consent eno does not collect yet).
@@ -105,8 +106,8 @@ export async function getDigestContent(): Promise<DigestContent> {
   const [homeRows, teacherRows] = await Promise.all([
     // The newest APARTMENTS added to eno THIS WEEK. Recency = createdAt (when added here), NEVER
     // postedAt — importers keep postedAt at the portal's own source date (apartment-freshness.ts).
-    db.listing.findMany({
-      where: await scopedListingWhere({
+    db8.orm.public.Listing
+      .where(where8From7('Listing', await scopedListingWhere({
         verified: true, // publication gate (verified + active, schema.prisma)
         status: 'active',
         category: { slug: 'rentals' },
@@ -114,15 +115,15 @@ export async function getDigestContent(): Promise<DigestContent> {
         price: { gte: PRICE_MIN, lte: PRICE_MAX },
         images: { not: '[]' },
         createdAt: { gte: since },
-      }),
-      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-      take: FETCH,
-      select: { id: true, title: true, price: true, currency: true, images: true, district: true, city: true, areaM2: true, attributes: true },
-    }),
+      })))
+      .orderBy([(l) => l.createdAt.desc(), (l) => l.id.desc()])
+      .limit(FETCH)
+      .select('id', 'title', 'price', 'currency', 'images', 'district', 'city', 'areaM2', 'attributes')
+      .all(),
     // The newest LIVE teachers added THIS WEEK. Teachers are EXCLUDED from every listing query by
     // default — opt the category back in with the 2nd arg { teachers: true } (edition-scope.ts).
-    db.listing.findMany({
-      where: await scopedListingWhere(
+    db8.orm.public.Listing
+      .where(where8From7('Listing', await scopedListingWhere(
         {
           verified: true,
           status: 'active',
@@ -131,11 +132,12 @@ export async function getDigestContent(): Promise<DigestContent> {
           createdAt: { gte: since },
         },
         { teachers: true },
-      ),
-      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-      take: FETCH,
-      select: { id: true, title: true, images: true, teacherProfile: { select: { fullName: true, headline: true, photoUrl: true } } },
-    }),
+      )))
+      .orderBy([(l) => l.createdAt.desc(), (l) => l.id.desc()])
+      .limit(FETCH)
+      .select('id', 'title', 'images')
+      .include('teacherProfile', (t) => t.select('fullName', 'headline', 'photoUrl'))
+      .all(),
   ])
 
   const apartments: DigestApartment[] = []

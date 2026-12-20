@@ -1,7 +1,8 @@
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
 import { publicFeedListingWhere } from '@/lib/schema-feed'
 import { siteOrigin } from '@/lib/sitemap'
 import { listedAt } from '@/lib/stale'
+import { where8From7 } from '@/lib/where8/from7'
 
 /**
  * /feed.xml — an Atom feed (RFC 4287) of the newest public listings, declared in the home page's head as
@@ -81,12 +82,16 @@ export function atomFeedXml(rows: AtomFeedRow[], origin: string, now: Date = new
 
 /** One bounded read (the schema feed's public set, newest first), then the document. */
 export async function atomFeedBody(): Promise<string> {
-  const rows = await db.listing.findMany({
-    // edition-lint-allow: publicFeedListingWhere() is submittedListingWhere() (edition-scoped) minus teachers' shops.
-    where: await publicFeedListingWhere(),
-    select: { id: true, title: true, description: true, postedAt: true, createdAt: true, listingType: true, category: { select: { slug: true, name: true } } },
-    orderBy: [{ postedAt: 'desc' }, { id: 'desc' }],
-    take: ATOM_FEED_CAP,
-  })
-  return atomFeedXml(rows, siteOrigin())
+  const rows = await db8.orm.public.Listing
+    // edition-lint-allow: publicFeedListingWhere() is submittedListingWhere() (edition-scoped) minus teachers' shops — a
+    // Prisma 7 filter object built from data, compiled by where8From7.
+    .where(where8From7('Listing', await publicFeedListingWhere()))
+    .select('id', 'title', 'description', 'postedAt', 'createdAt', 'listingType')
+    .include('category', (c) => c.select('slug', 'name'))
+    .orderBy([(l) => l.postedAt.desc(), (l) => l.id.desc()])
+    .limit(ATOM_FEED_CAP)
+    .all()
+  // Listing.categoryId is a required foreign key, so the category is always there; Prisma 8 types a to-one include as
+  // nullable whatever the relation, and a row without one (impossible) is left out.
+  return atomFeedXml(rows.flatMap((r) => (r.category ? [{ ...r, category: r.category }] : [])), siteOrigin())
 }

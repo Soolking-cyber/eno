@@ -1,8 +1,9 @@
 import type { Prisma } from '@/generated/prisma/client'
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
 import { teacherSearchFacts, teacherSearchVerdict } from '@/lib/teachers/search-floor'
+import { where8From7 } from '@/lib/where8/from7'
 
 /**
  * THE SEARCH VERDICT (src/lib/teachers/search-floor.ts) WHERE A PAGE OTHER THAN THE PROFILE SPEAKS FOR IT — the sitemaps
@@ -14,6 +15,9 @@ import { teacherSearchFacts, teacherSearchVerdict } from '@/lib/teachers/search-
 const SEARCH_SELECT = {
   fullName: true, bio: true, videoUrl: true, videoOnRequest: true, hideFromSearch: true,
 } as const satisfies Prisma.TeacherProfileSelect
+/** The same columns, as Prisma 8's `.select(...)` names them: only the keys of SEARCH_SELECT, so the two cannot drift. */
+type SearchColumn = keyof typeof SEARCH_SELECT
+const SEARCH_COLUMNS = Object.keys(SEARCH_SELECT) as [SearchColumn, ...SearchColumn[]]
 
 type SearchRow = { id: string; video: string | null; teacherProfile: { fullName: string; bio: string; videoUrl: string | null; videoOnRequest: boolean; hideFromSearch: boolean } | null }
 const searchable = (r: SearchRow) => teacherSearchVerdict(teacherSearchFacts(r.teacherProfile, r)).indexable
@@ -27,11 +31,12 @@ const searchable = (r: SearchRow) => teacherSearchVerdict(teacherSearchFacts(r.t
  * the teacher category will reach.
  */
 export async function searchableTeacherListingIds(): Promise<string[]> {
-  const rows = await db.listing.findMany({
-    where: await scopedListingWhere({ listingType: TEACHER_LISTING_TYPE, verified: true, status: 'active' }, { teachers: true }),
-    select: { id: true, video: true, teacherProfile: { select: SEARCH_SELECT } },
-    orderBy: { id: 'asc' },
-  })
+  const rows = await db8.orm.public.Listing
+    .where(where8From7('Listing', await scopedListingWhere({ listingType: TEACHER_LISTING_TYPE, verified: true, status: 'active' }, { teachers: true })))
+    .select('id', 'video')
+    .include('teacherProfile', (t) => t.select(...SEARCH_COLUMNS))
+    .orderBy((l) => l.id.asc())
+    .all()
   return rows.filter(searchable).map((r) => r.id)
 }
 
@@ -67,10 +72,11 @@ export async function teacherSitemapScope(): Promise<Prisma.ListingWhereInput> {
 export async function storefrontTeacherRobots(sellerId: string, products: number): Promise<{ index: false; follow: true } | undefined> {
   if (products > 0) return undefined
   // The same rows the storefront's teacher section shows (seller-storefront.tsx loadStorefrontTeachers), uncapped.
-  const rows: SearchRow[] = await db.listing.findMany({
-    where: await scopedListingWhere({ sellerId, listingType: TEACHER_LISTING_TYPE, verified: true, status: 'active' }, { teachers: true }),
-    select: { id: true, video: true, teacherProfile: { select: SEARCH_SELECT } },
-  })
+  const rows: SearchRow[] = await db8.orm.public.Listing
+    .where(where8From7('Listing', await scopedListingWhere({ sellerId, listingType: TEACHER_LISTING_TYPE, verified: true, status: 'active' }, { teachers: true })))
+    .select('id', 'video')
+    .include('teacherProfile', (t) => t.select(...SEARCH_COLUMNS))
+    .all()
   if (!rows.length) return undefined
   return rows.some(searchable) ? undefined : { index: false, follow: true }
 }

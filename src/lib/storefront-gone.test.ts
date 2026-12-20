@@ -23,7 +23,6 @@ vi.mock('@/lib/db', () => ({
         h.wheres.push(where)
         return 'verified' in where ? h.publicRow : h.anyRow
       },
-      // The sitemap predicate's teacher read (src/lib/teachers/search-index.ts, 2026-10-20): no live teacher here.
       findMany: async () => [],
     },
     // The sitemap predicate's thin-import read (src/lib/sitemap.ts `notThinImport`): no long import here.
@@ -38,6 +37,13 @@ vi.mock('@/lib/db', () => ({
 }))
 // get-listing.ts (the PDP's own viewability rule, pinned against ours below) and the surfaces at the
 // bottom import the scope; a passthrough keeps their own predicates visible.
+// The sitemap predicate's teacher read (src/lib/teachers/search-index.ts, 2026-10-20 — on Prisma 8, its reads run on a real
+// Postgres in its own test): no live teacher here, so no profile is on the allow-list.
+vi.mock('@/lib/teachers/search-index', () => ({
+  teacherSitemapScope: async () => ({ OR: [{ listingType: { not: 'teacher' } }, { id: { in: [] } }] }),
+  storefrontTeacherRobots: async () => undefined,
+  searchableTeacherListingIds: async () => [],
+}))
 vi.mock('@/lib/edition-scope', () => ({
   scopedListingWhere: async (w: object) => w,
   marketplaceListingScope: async () => ({}),

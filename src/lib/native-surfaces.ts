@@ -1,6 +1,6 @@
 import 'server-only'
 import type { Prisma } from '@/generated/prisma/client'
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { cutText } from '@/lib/feed-text'
 import { logError } from '@/lib/log'
@@ -10,6 +10,7 @@ import { publicFeedListingWhere } from '@/lib/schema-feed'
 import { safeParse } from '@/lib/serialize'
 import { LICENCE_CHECK_SUBCATEGORIES, VISA_SUBCATEGORY_SLUG } from '@/lib/taxonomy'
 import { cardCompactAbove, compactVnd, compactVndStep, formatMoneyFull, type MoneyLocale } from '@/lib/vnd'
+import { where8From7 } from '@/lib/where8/from7'
 
 /**
  * iOS 1.3 — what the app's SYSTEM surfaces show (owner, 2026-11-23: "make it super native" → a Home Screen widget and rich
@@ -115,13 +116,14 @@ export function widgetItems(rows: WidgetRow[]): WidgetFeed {
  * ⛔ No seller, no contact, no person: a tile is a photo, a title and a price, the three things the listing's card shows.
  */
 async function readWidgetFeed(): Promise<WidgetFeed> {
-  const rows = await db.listing.findMany({
-    // edition-lint-allow: publicFeedListingWhere() is submittedListingWhere() (edition-scoped) minus teachers' shops.
-    where: { AND: [await publicFeedListingWhere(), NOT_ON_APP_SURFACES] },
-    select: { id: true, title: true, titleVi: true, images: true, price: true, currency: true, priceUnit: true, listingType: true, sellerId: true },
-    orderBy: [{ postedAt: 'desc' }, { id: 'desc' }],
-    take: WIDGET_READ,
-  })
+  const rows = await db8.orm.public.Listing
+    // edition-lint-allow: publicFeedListingWhere() is submittedListingWhere() (edition-scoped) minus teachers' shops — a
+    // Prisma 7 filter object built from data, compiled by where8From7 with NOT_ON_APP_SURFACES.
+    .where(where8From7('Listing', { AND: [await publicFeedListingWhere(), NOT_ON_APP_SURFACES] }))
+    .select('id', 'title', 'titleVi', 'images', 'price', 'currency', 'priceUnit', 'listingType', 'sellerId')
+    .orderBy([(l) => l.postedAt.desc(), (l) => l.id.desc()])
+    .limit(WIDGET_READ)
+    .all()
   return widgetItems(rows)
 }
 
@@ -170,9 +172,9 @@ export function resetWidgetFeedForTest(): void {
  * aisle NOT_ON_APP_SURFACES leaves out, or no photo.
  */
 export async function chatPushPhoto(conversationId: string): Promise<string | null> {
-  const listing = await db.listing.findFirst({
-    where: await scopedListingWhere({ AND: [{ conversations: { some: { id: conversationId } } }, { verified: true, status: 'active' }, NOT_ON_APP_SURFACES] }),
-    select: { images: true },
-  })
+  const listing = await db8.orm.public.Listing
+    .where(where8From7('Listing', await scopedListingWhere({ AND: [{ conversations: { some: { id: conversationId } } }, { verified: true, status: 'active' }, NOT_ON_APP_SURFACES] })))
+    .select('images')
+    .first()
   return listing ? firstPhoto(listing.images, 640) : null
 }

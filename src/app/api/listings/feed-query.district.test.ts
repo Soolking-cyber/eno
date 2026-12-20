@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { pg8 } from '@/test/pg8'
 
 /**
  * ⛔ THE DISTRICT SCOPE MUST SURVIVE THE TRIP FROM AN SEO LANDING PAGE INTO THE FULL SEARCH.
@@ -13,16 +14,17 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
  */
 
 const h = vi.hoisted(() => ({
-  districts: [] as { district: string | null }[],
   /** What `findFirst` answers for a where — resolveFeedFilters' existence probe. Default: a row. */
   firstRow: (_where: unknown): { id: string } | null => ({ id: 'x' }),
   probes: [] as unknown[],
 }))
 
+// The district vocabulary (district-slug.ts, on Prisma 8) is read from a real Postgres (src/test/pg8.ts): `seedDistricts`
+// puts one live listing per stored name there. The feed's own reads below stay stand-ins.
+vi.mock('@/lib/db8', async () => (await import('@/test/pg8')).mockDb8())
 vi.mock('@/lib/db', () => ({
   db: {
     listing: {
-      groupBy: vi.fn(async () => h.districts),
       findFirst: vi.fn(async (args: { where: unknown }) => { h.probes.push(args.where); return h.firstRow(args.where) }),
     },
     category: { findUnique: vi.fn(async () => null) },
@@ -46,13 +48,28 @@ async function districtClause(param: string) {
   return andFilters.find((f: any) => JSON.stringify(f).includes('"district":'))
 }
 
-beforeEach(() => {
+/** The stored district names the public catalogue carries: exactly these. */
+async function seedDistricts(names: string[]) {
+  const { db7, reset } = await pg8()
+  await reset()
+  await db7.category.create({ data: { id: 'rentals', name: 'Rentals', nameVi: 'Thuê', slug: 'rentals', icon: 'i', color: 'c' } })
+  await db7.seller.create({ data: { id: 'shop', name: 'Shop' } })
+  await db7.listing.createMany({
+    data: names.map((district, i) => ({
+      id: `L${i}`, sellerId: 'shop', categoryId: 'rentals', status: 'active', verified: true, title: 't', description: 'd', price: 1,
+      location: 'l', city: 'c', images: '[]', district,
+    })),
+  })
   resetDistrictNameCache()
-  h.districts = [{ district: 'Thao Dien' }, { district: 'Thảo Điền' }, { district: 'District 1' }]
+}
+
+afterAll(async () => (await pg8()).close())
+beforeEach(async () => {
+  await seedDistricts(['Thao Dien', 'Thảo Điền', 'District 1'])
   h.firstRow = () => ({ id: 'x' })
   h.probes = []
   resetExistsCache()
-})
+}, 60_000) // the first pg8() of the file starts the database
 
 describe('the feed’s district filter', () => {
   it('still uses the curated match list for a DISTRICTS key', async () => {
@@ -86,7 +103,7 @@ describe('the feed’s district filter', () => {
    * listings the page had never counted. One resolver now answers both.
    */
   it('resolves a slug that is BOTH a curated key and a slugified stored name the same way for both callers', async () => {
-    h.districts = [{ district: 'Bình Thạnh' }]
+    await seedDistricts(['Bình Thạnh'])
     const fromFeed: any = await districtClause('binh-thanh')
     const fromPage: any = await districtScopeForSlug('binh-thanh')
     expect(fromPage).toEqual(fromFeed)
