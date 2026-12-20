@@ -15,7 +15,7 @@ import { pathToFileURL } from 'node:url'
 
 export const PATCHES = [
   {
-    // @capacitor/camera 8.2.1 … 8.2.6 (identical in all), getLimitedLibraryPhotos: the outer closures capture self
+    // @capacitor/camera 8.2.1 … 8.2.6 and 9.0.1 (identical in all), getLimitedLibraryPhotos: the outer closures capture self
     // strongly, so Swift 6.4 warns that this inner `[weak self]` is not what it looks like. A strong capture is what
     // the code already had in effect, and it always resolves the call (a plugin lives as long as the bridge).
     // The app never calls getLimitedLibraryPhotos (src/lib/native-photos.ts calls Camera.getPhoto only).

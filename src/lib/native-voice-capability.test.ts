@@ -165,7 +165,7 @@ describe('iOS: every script message handler answers only the app\'s own top-leve
   const sources = { 'MainViewController.swift': vc, 'EnoShell.swift': shell }
 
   it('Capacitor\'s handler is still named "bridge" — the name the gate swaps out', () => {
-    const capacitor = read('node_modules/@capacitor/ios/Capacitor/Capacitor/WebViewDelegationHandler.swift')
+    const capacitor = read('node_modules/@capacitor/ios/Sources/Capacitor/WebViewDelegationHandler.swift')
     expect(capacitor).toContain('private let handlerName = "bridge"')
     expect(capacitor).toContain('contentController.add(self, name: handlerName)')
   })
