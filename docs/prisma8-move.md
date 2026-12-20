@@ -60,7 +60,7 @@ Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/ad
 | `findFirst({ where, orderBy, select })` | `.where(...).orderBy(...).select(...).first()` |
 | `findUniqueOrThrow` / `findFirstOrThrow` | `.firstOrThrow()` — throws `RUNTIME.NO_ROWS`, not P2025 |
 | `findMany({ where, orderBy, take, skip, distinct })` | `.where().orderBy().limit().offset().distinct…().all()` (`await` gives the array; consume once) |
-| an `orderBy` VALUE passed around (`[{ rankScore: 'desc' }, { id: 'desc' }]`, the feed engine) | `.orderBy(orderBy8From7('Listing', order))` (`src/lib/where8/order7.ts`) ✅ — one scalar column per item, `{ sort, nulls }` on nullable columns; refuses an empty order (Prisma 7 read `[]` as none: leave `.orderBy()` out), relations, `_count`, JSON and ⚠️ BOOLEAN columns (Prisma 8 cannot order by a boolean: sort in JS or pg-raw — licence-checks.tsx, help-center-data.ts) |
+| an `orderBy` VALUE passed around (`[{ rankScore: 'desc' }, { id: 'desc' }]`, the feed engine; compared with Prisma 7 on Listing's text, number and date columns — add a case before porting an order on another column type) | `.orderBy(orderBy8From7('Listing', order))` (`src/lib/where8/order7.ts`) ✅ — one scalar column per item, `{ sort, nulls }` on nullable columns; refuses an empty or undefined order (Prisma 7 read `[]` and `undefined` as none: leave `.orderBy()` out), relations, `_count`, JSON and ⚠️ BOOLEAN columns (Prisma 8 cannot order by a boolean: sort in JS or pg-raw — licence-checks.tsx, help-center-data.ts) |
 | `cursor: { k }, skip: 1` | `.orderBy(k…).cursor({ k })` — Prisma 8's cursor is ALREADY exclusive: drop the `skip: 1` ✅ (`api/pagination.ts` `pageQuery` returns both). Cursor keys must be the `orderBy` fields |
 | `select: { a: true, b: true }` | `.select('a', 'b')` |
 | `include` / nested `select` of a relation | `.include('rel', (r) => r.select(...))` |
@@ -118,8 +118,9 @@ Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/ad
   `.where({ profileId: undefined }).first()` returns the table's FIRST ROW. Prisma 7's `findUnique` threw there, so a port
   would read someone else's row on a bad input (the teacher export: another teacher's phone). Write callbacks —
   `.where((t) => t.profileId.eq(profileId))` matches nothing for undefined. `scripts/prisma8-lint.mjs` refuses an object
-  literal argument (read with the TypeScript parser: ternaries and `??` too); a variable holding one gets past it, and
-  db8-client.ts refuses that at run time — so never pass `.where` an object at all; `src/test/pg8.semantics.test.ts` pins the behaviour. where8From7 keeps Prisma 7's findMany meaning (undefined = no
+  literal argument (read with the TypeScript parser: ternaries and `??` too); a variable holding one gets past it; at run
+  time db8-client.ts refuses any plain object with an undefined value, and an empty `{}` — so never pass `.where` an object
+  at all; `src/test/pg8.semantics.test.ts` pins the behaviour. where8From7 keeps Prisma 7's findMany meaning (undefined = no
   condition), so a findUnique port never takes its key through it.
 - ⛔ **Prisma 8 loads LAZILY in tests (2026-12-20).** Its entry points cost 0.5–1.3 s to load and vitest gives every test
   file a fresh process, so a module that merely imports a ported one paid it, and unrelated tests timed out at 5 s.

@@ -123,13 +123,14 @@ while (queue.length) {
 //
 // ⚠️ READ WITH THE TYPESCRIPT PARSER, NOT A REGEX (gate 2026-12-20): stripping comments and strings by pattern blanked real
 // code after a `/*` inside a string or a line comment ('image/*', `// purge /listings/*`) — a lint that fails OPEN. The
-// syntax tree is exact: a `.where(…)` call whose first argument is an object literal, or a ternary / `??` / `||` with one
+// syntax tree is exact: a `.where(…)` call whose first argument is an object literal, or a ternary / `??` / `||` / `&&` with one
 // in a branch (parentheses, `as` and `satisfies` unwrapped), in any TypeScript source that touches `.orm.public`.
 const OBJECT_WHERE_ARG = (node) => {
   while (ts.isParenthesizedExpression(node) || ts.isAsExpression(node) || ts.isSatisfiesExpression(node) || ts.isNonNullExpression(node)) node = node.expression
   if (ts.isObjectLiteralExpression(node)) return true
   if (ts.isConditionalExpression(node)) return OBJECT_WHERE_ARG(node.whenTrue) || OBJECT_WHERE_ARG(node.whenFalse)
-  if (ts.isBinaryExpression(node) && [ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.BarBarToken].includes(node.operatorToken.kind)) return OBJECT_WHERE_ARG(node.left) || OBJECT_WHERE_ARG(node.right)
+  if (ts.isBinaryExpression(node) && [ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.BarBarToken, ts.SyntaxKind.AmpersandAmpersandToken].includes(node.operatorToken.kind)) return OBJECT_WHERE_ARG(node.left) || OBJECT_WHERE_ARG(node.right)
+  if (ts.isTypeAssertionExpression(node)) return OBJECT_WHERE_ARG(node.expression)
   return false
 }
 const objectWheres = (file, code) => {
@@ -159,6 +160,8 @@ const objectWheres = (file, code) => {
     ['X.where(id ? { id } : { slug })', 1],
     ['X.where((cond ?? { id }) as never)', 1],
     ['X.where(/* note */ { id })', 1],
+    ['X.where(id && { id })', 1],
+    ['X.where(<never>{ id })', 1],
     ["const m = `.where({ ${k} })` // .where({ a })", 0],
     ['X.where(where8From7("Listing", { id }))', 0],
   ]

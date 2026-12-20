@@ -41,7 +41,7 @@ export function orderBy8From7<M extends ModelName>(model: M, order: unknown): Or
     const keys = Object.keys(item).filter((k) => item[k] !== undefined)
     if (keys.length !== 1) throw new Error(`${where}: exactly one column per item (Prisma 7 refuses more), got ${JSON.stringify(Object.keys(item))}`)
     const field = keys[0]!
-    const f = def.fields[field]
+    const f = Object.hasOwn(def.fields, field) ? def.fields[field] : undefined
     if (!f) throw new Error(`${where}: ${field} is not a column of ${model} (a relation or _count is not covered)`)
     if (f.many) throw new Error(`${where}: ${field} is a list column`)
     if (/json/i.test(f.type.codecId ?? '')) throw new Error(`${where}: ${field} is a JSON column`)

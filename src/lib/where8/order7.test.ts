@@ -78,6 +78,7 @@ describe('orderBy8From7 — same order as Prisma 7', () => {
       { title: 'up' }, { title: { sort: 'asc', nulls: 'middle' } }, { title: { sort: 'asc', extra: 1 } }, null, 'title', [{ id: 'asc' }, null],
       { title: undefined }, { title: { sort: 'asc' } }, // required column: Prisma 7 refuses the object form too
       { verified: 'desc' }, // a boolean: Prisma 8 has no order for it
+      { constructor: 'asc' }, undefined, // not an own field; no order at all (leave .orderBy() out)
     ]
     for (const order of bad) expect(() => orderBy8From7('Listing', order), JSON.stringify(order) ?? String(order)).toThrow(/orderBy8From7/)
     expect(() => orderBy8From7('Nope' as never, { id: 'asc' })).toThrow(/no model/)
