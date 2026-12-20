@@ -186,7 +186,8 @@ describe('BackToTop — at rest, never on a page control', () => {
     render(<BackToTop />)
     layOut()
     rest()
-    expect(column().style.translate).toBe('0 -72px') // the support mark's bottom 764 → 8px above the CTA's 700
+    // jsdom 31 reads a set `0 -72px` back as `0px -72px`, as Chrome does (jsdom 29 kept the `0`).
+    expect(column().style.translate).toBe('0px -72px') // the support mark's bottom 764 → 8px above the CTA's 700
     expect(yielded(support())).toBe(false)
     // The browser now reports the column where the rise put it; the next rest must undo that, not
     // compound it (→ 144) or lose it (→ 0, which would put the mark back on the CTA).
@@ -194,7 +195,7 @@ describe('BackToTop — at rest, never on a page control', () => {
     col.getBoundingClientRect = () => ({ top: 594, bottom: 692, left: 330, right: 374, width: 44, height: 98, x: 330, y: 594, toJSON() {} }) as DOMRect
     act(() => { window.dispatchEvent(new Event('resize')) })
     rest()
-    expect(column().style.translate).toBe('0 -72px')
+    expect(column().style.translate).toBe('0px -72px')
     cta.getBoundingClientRect = () => ({ top: 200, bottom: 248, left: 12, right: 378, width: 366, height: 48, x: 12, y: 200, toJSON() {} }) as DOMRect
     scrollTo(40)
     rest()

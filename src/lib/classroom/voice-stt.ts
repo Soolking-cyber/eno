@@ -18,7 +18,7 @@ const FRAME_BYTES = 24_000
 
 type Message = { tokens?: { text?: unknown; is_final?: unknown }[]; finished?: unknown; error_code?: unknown }
 
-export async function transcribePcm(cfg: SonioxConfig, pcm: Uint8Array, rate: number, open: (url: string, protocols: string[]) => WebSocket = (u, p) => new WebSocket(u, p)): Promise<string> {
+export async function transcribePcm(cfg: SonioxConfig, pcm: Uint8Array<ArrayBuffer>, rate: number, open: (url: string, protocols: string[]) => WebSocket = (u, p) => new WebSocket(u, p)): Promise<string> {
   let ws: WebSocket
   try { ws = open(cfg.ws, ['soniox-api-key', cfg.key]) } catch { throw new SonioxError(502) }
   ws.binaryType = 'arraybuffer'

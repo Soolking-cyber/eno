@@ -93,11 +93,11 @@ jobs:
         run: node scripts/gen-icons.mjs
 
       - name: Typecheck
-        # The whole project, tests included, needs ~4.3 GB (measured 2026-12-09, 2bfb89520 and 9ced8e33a alike): over Node's default heap here, it died
-        # "heap out of memory" twice on 9ced8e33a. The runner has 16 GB. The box's build checks without tests (Dockerfile, 3.5 GB ceiling).
-        env:
-          NODE_OPTIONS: --max-old-space-size=6144
-        run: npx tsc --noEmit
+        # ⚠️ TYPESCRIPT 7 (the native compiler, installed as `typescript-native`), NOT `npx tsc` (2026-12-20). The whole project, tests
+        # included, in ~13 s on a loaded Mac where TypeScript 6 took ~10 min and ~4.3 GB of Node heap. `typescript` itself stays 6.0.x:
+        # typescript-eslint and eslint-config-next accept only <6.1, and `next build` checks the app graph through that package's API
+        # (useTypeScriptCli: false, next.config.ts). Both reported the same diagnostics when this changed.
+        run: bun run typecheck
 
       # ⚠️ `npm run lint`, NOT `npx eslint .` — the difference is the legal boundary.
       # package.json's lint script is `eslint . && design-lint.mjs && edition-lint.mjs`, and until

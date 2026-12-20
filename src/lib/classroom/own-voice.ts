@@ -134,7 +134,7 @@ export type Consent = { version: string; ownVoice: boolean }
  * the next step: the format and length, the consent's version, the daily limit, the script consumed (ONCE — a second
  * upload of the same script finds it gone), the words heard, the organisation's slots, then Soniox. Returns the new view.
  */
-export async function submitRecording(teacher: { id: string; profileId: string }, rowId: string, wav: Uint8Array, consent: Consent, now = new Date(), waitMs = READY_WAIT_MS): Promise<VoiceView> {
+export async function submitRecording(teacher: { id: string; profileId: string }, rowId: string, wav: Uint8Array<ArrayBuffer>, consent: Consent, now = new Date(), waitMs = READY_WAIT_MS): Promise<VoiceView> {
   if (!(await voiceOpenFor(teacher.profileId))) throw new ApiError('classroom_closed', 403)
   const cfg = sonioxConfig()
   if (!cfg) throw new ApiError('voice_unavailable', 503)

@@ -42,6 +42,8 @@ describe("a build's memory on the box", () => {
     expect(build.exclude.filter((x) => !base.exclude.includes(x))).toEqual(['**/*.test.ts', '**/*.test.tsx', '**/*.spec.ts', '**/*.spec.tsx', 'e2e', 'src/test', 'src/test-helpers'])
     expect(base.exclude.some((x) => /test|spec|e2e/.test(x)), 'the whole-project check keeps the tests').toBe(false)
     expect(read('next.config.ts')).toContain("process.env.NODE_ENV === 'production' ? { tsconfigPath: 'tsconfig.build.json' } : {}")
-    expect(read('.github/workflows/ci.yml')).toMatch(/run: npx tsc --noEmit\n/)
+    // CI's whole-project check: TypeScript 7 since 2026-12-20, through `bun run typecheck`, over tsconfig.json (no -p to the build config).
+    expect(read('.github/workflows/ci.yml')).toMatch(/run: bun run typecheck\n/)
+    expect((JSON.parse(read('package.json')) as { scripts: Record<string, string> }).scripts.typecheck).toBe('node node_modules/typescript-native/lib/tsc.js --noEmit')
   })
 })

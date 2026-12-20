@@ -7,7 +7,7 @@ let navType: string | null = 'navigate'
 beforeEach(() => {
   navType = 'navigate'
   sessionStorage.clear()
-  vi.spyOn(performance, 'getEntriesByType').mockImplementation((t: string) => (t === 'navigation' && navType ? [{ type: navType }] : []) as unknown as PerformanceEntryList)
+  vi.spyOn(performance, 'getEntriesByType').mockImplementation((t: string) => (t === 'navigation' && navType ? [{ type: navType }] : []) as never)
 })
 afterEach(() => { vi.restoreAllMocks(); sessionStorage.clear() })
 

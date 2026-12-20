@@ -31,7 +31,7 @@ export type LiveStt = {
   /** The page listens from here: a new utterance — the audio that follows belongs to it. */
   begin(): void
   /** 16 kHz mono PCM16 of the current utterance. Ignored outside one. */
-  push(pcm: Int16Array): void
+  push(pcm: Int16Array<ArrayBuffer>): void
   /** The page has the utterance's words (or gave up on it): no more audio until the next begin(). */
   pause(): void
   /** Make Soniox end the utterance now (the page's 45 s cap on one turn). */
