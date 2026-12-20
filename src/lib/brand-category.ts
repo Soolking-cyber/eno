@@ -1,5 +1,6 @@
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
 import { scopedListingWhere } from '@/lib/edition-scope'
+import { where8From7 } from '@/lib/where8/from7'
 
 /**
  * The category a brand's live listings sit in most — what the explorer gives a bare `?brand=` link before it shows it
@@ -10,18 +11,21 @@ import { scopedListingWhere } from '@/lib/edition-scope'
  */
 export async function dominantCategory(brandSlug: string): Promise<string | null> {
   const topCategoryId = async (excludeRent: boolean): Promise<string | null> => {
-    const grouped = await db.listing.groupBy({
-      by: ['categoryId'],
-      where: await scopedListingWhere({ verified: true, status: 'active', brandSlug, ...(excludeRent ? { listingType: { not: 'rent' } } : {}) }),
-      _count: { _all: true },
-      orderBy: { _count: { categoryId: 'desc' } },
-      take: 1,
-    })
-    return grouped[0]?.categoryId ?? null
+    // ⚠️ THE LARGEST GROUP IS PICKED HERE, NOT BY THE DATABASE: Prisma 8 cannot order groups by their count (docs/prisma8-
+    // move.md; its own guide's answer is to sort the grouped rows in JS when they are few). One row per category the brand
+    // has a live listing in — at most the catalogue's categories. On a tie the first group read wins, as the database's
+    // `ORDER BY count DESC LIMIT 1` picked one before (no tie-break either way; `dominantCategories` below says the same).
+    const grouped = await db8.orm.public.Listing
+      .where(where8From7('Listing', await scopedListingWhere({ verified: true, status: 'active', brandSlug, ...(excludeRent ? { listingType: { not: 'rent' } } : {}) })))
+      .groupBy('categoryId')
+      .aggregate((a) => ({ n: a.count() }))
+    let top: { categoryId: string; n: number } | null = null
+    for (const g of grouped) if (!top || g.n > top.n) top = g
+    return top?.categoryId ?? null
   }
   const categoryId = (await topCategoryId(true)) ?? (await topCategoryId(false))
   if (!categoryId) return null
-  const cat = await db.category.findUnique({ where: { id: categoryId }, select: { slug: true } })
+  const cat = await db8.orm.public.Category.where((c) => c.id.eq(categoryId)).select('slug').first()
   return cat?.slug ?? null
 }
 
@@ -34,17 +38,17 @@ export async function dominantCategory(brandSlug: string): Promise<string | null
 export async function dominantCategories(brandSlugs: readonly string[]): Promise<Map<string, string>> {
   const out = new Map<string, string>()
   if (!brandSlugs.length) return out
-  const counts = async (excludeRent: boolean) => db.listing.groupBy({
-    by: ['brandSlug', 'categoryId'],
-    where: await scopedListingWhere({ verified: true, status: 'active', brandSlug: { in: [...brandSlugs] }, ...(excludeRent ? { listingType: { not: 'rent' } } : {}) }),
-    _count: { _all: true },
-  })
+  // One row per (brand, category) pair with a live listing: three short columns, a few hundred rows at most.
+  const counts = async (excludeRent: boolean) => db8.orm.public.Listing
+    .where(where8From7('Listing', await scopedListingWhere({ verified: true, status: 'active', brandSlug: { in: [...brandSlugs] }, ...(excludeRent ? { listingType: { not: 'rent' } } : {}) })))
+    .groupBy('brandSlug', 'categoryId')
+    .aggregate((a) => ({ n: a.count() }))
   const top = (rows: Awaited<ReturnType<typeof counts>>) => {
     const best = new Map<string, { categoryId: string; n: number }>()
     for (const r of rows) {
       if (!r.brandSlug) continue
       const seen = best.get(r.brandSlug)
-      if (!seen || r._count._all > seen.n) best.set(r.brandSlug, { categoryId: r.categoryId, n: r._count._all })
+      if (!seen || r.n > seen.n) best.set(r.brandSlug, { categoryId: r.categoryId, n: r.n })
     }
     return best
   }
@@ -52,7 +56,8 @@ export async function dominantCategories(brandSlugs: readonly string[]): Promise
   const a = top(withoutRent)
   const b = top(all)
   const ids = new Set([...a.values(), ...b.values()].map((v) => v.categoryId))
-  const cats = await db.category.findMany({ where: { id: { in: [...ids] } }, select: { id: true, slug: true } })
+  // No live listing for any of them: no categories to name (Prisma 7's `in: []` read returned none).
+  const cats = ids.size ? await db8.orm.public.Category.where((c) => c.id.in([...ids])).select('id', 'slug').all() : []
   const slugOf = new Map(cats.map((c) => [c.id, c.slug]))
   for (const slug of brandSlugs) {
     const pick = a.get(slug) ?? b.get(slug)

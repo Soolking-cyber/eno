@@ -20,7 +20,7 @@ export async function rentalDistrictsBelowFloor(slugs: Iterable<string>, who: st
   const asked = new Set(slugs)
   if (!asked.size) return asked
   try {
-    const cat = await db8.orm.public.Category.where({ slug: 'rentals' }).select('id', 'slug').first()
+    const cat = await db8.orm.public.Category.where((c) => c.slug.eq('rentals')).select('id', 'slug').first()
     if (!cat) return asked
     // `{ teachers: true }` as the district page reads it ([district]/page.tsx `load()`).
     const base = await scopedListingWhere(districtPageRows(cat), { teachers: true })

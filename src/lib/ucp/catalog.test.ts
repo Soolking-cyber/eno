@@ -1,11 +1,30 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { pg8 } from '@/test/pg8'
 
-const h = vi.hoisted(() => ({ searchArgs: [] as unknown[], search: vi.fn(), detail: vi.fn(), findMany: vi.fn(), findUnique: vi.fn(), brandFindMany: vi.fn(), adCheck: vi.fn() }))
+// The listing and brand reads (the facts and the partner policies) run on a real Postgres (src/test/pg8.ts,
+// docs/prisma8-move.md) THROUGH THE REAL EDITION SCOPE (`scopedListingWhere`, marketplace edition — the one built and
+// deployed): the visa desk's row and a teacher row sit among the search's hits and must get neither facts nor a policy.
+// The scope is the real function behind a spy, so the tests also see what each read asked it for. The search tool, the ad
+// checks and the log stay stand-ins; ad-item.ts's own Prisma 7 read reads the same database.
+const h = vi.hoisted(() => ({
+  searchArgs: [] as unknown[], search: vi.fn(), detail: vi.fn(), adCheck: vi.fn(),
+  db7: undefined as unknown,
+  realScoped: undefined as unknown as typeof import('@/lib/edition-scope').scopedListingWhere,
+}))
 
-vi.mock('@/lib/db', () => ({ db: { listing: { findMany: h.findMany, findUnique: h.findUnique }, brand: { findMany: h.brandFindMany } } }))
+vi.mock('@/lib/edition', async (orig) => ({ ...(await orig<typeof import('@/lib/edition')>()), IS_SERVICES: false, IS_MARKETPLACE: true, EDITION: 'marketplace' }))
+vi.mock('@/lib/visa-shop', () => ({ VISA_SHOP_OWNER_EMAILS: ['visa@desk.test'] }))
+vi.mock('@/lib/trips/dm-thread', () => ({ TRIP_DESK_OWNER_EMAILS: ['visa@desk.test'] }))
+vi.mock('react', async (orig) => ({ ...(await orig<typeof import('react')>()), cache: <F,>(f: F) => f }))
+vi.mock('@/lib/db', () => ({ db: h.db7 }))
+vi.mock('@/lib/db8', async () => (await import('@/test/pg8')).mockDb8())
+vi.mock('@/lib/edition-scope', async (orig) => {
+  const real = await orig<typeof import('@/lib/edition-scope')>()
+  h.realScoped = real.scopedListingWhere
+  return { ...real, scopedListingWhere: vi.fn(real.scopedListingWhere) }
+})
 vi.mock('@/lib/ads/book', () => ({ checkAdListing: h.adCheck }))
 vi.mock('@/lib/log', () => ({ logError: vi.fn() }))
-vi.mock('@/lib/edition-scope', () => ({ scopedListingWhere: async (w: object) => ({ AND: [w, { scope: 'marketplace' }] }) }))
 
 vi.mock('@/app/api/mcp/search/tools', () => {
   class SearchToolError extends Error { constructor(readonly code: string, m: string) { super(m) } }
@@ -18,7 +37,11 @@ vi.mock('@/app/api/mcp/search/tools', () => {
   }
 })
 
-const { ucpProfile, ucpSearch, ucpLookup, ucpProduct, UcpRequestError, UCP_SEARCH, UCP_LOOKUP } = await import('./catalog')
+type Catalog = typeof import('./catalog')
+// Imported once `h.db7` is set: the edition scope's own reads and ad-item.ts bind `@/lib/db` at import.
+let ucpProfile: Catalog['ucpProfile'], ucpSearch: Catalog['ucpSearch'], ucpLookup: Catalog['ucpLookup'], ucpProduct: Catalog['ucpProduct']
+let UcpRequestError: Catalog['UcpRequestError'], UCP_SEARCH: Catalog['UCP_SEARCH'], UCP_LOOKUP: Catalog['UCP_LOOKUP']
+let scoped: ReturnType<typeof vi.mocked<typeof import('@/lib/edition-scope').scopedListingWhere>>
 
 const row = (id: string, extra: Record<string, unknown> = {}) => ({
   id, title: `Phone ${id}`, price: 12_000_000, price_unit: 'VND', negotiable: true, listing_type: 'sell', condition: 'used',
@@ -26,18 +49,58 @@ const row = (id: string, extra: Record<string, unknown> = {}) => ({
   image: `https://eno.vn/img/${id}.webp`, posted_at: '2026-11-27T00:00:00.000Z', sponsored: false, url: `https://eno.vn/listings/${id}`, ...extra,
 })
 
-beforeEach(() => {
+const CPS = 'cmt78nvif0000gpq48kvzmxjw' // CellphoneS
+const HAGA = 'ed20fff4-0ba5-4ee4-a032-743d9c7cdd4d'
+const DESK = '00000000-0000-4000-8000-000000000001'
+
+/** The listings table holds exactly these rows (`over` per row: seller, brand, model, attributes, category). */
+async function listings(...rows: [string, Record<string, unknown>?][]) {
+  const { db7 } = await pg8()
+  await db7.listing.deleteMany({})
+  await db7.listing.createMany({
+    data: rows.map(([id, over]) => ({
+      id, sellerId: 'shop', categoryId: 'electronics', title: `Phone ${id}`, description: 'd', price: 12_000_000, location: 'l', city: 'c', images: '[]',
+      verified: true, status: 'active', ...over,
+    })),
+  })
+}
+
+beforeAll(async () => {
+  const { db7, reset } = await pg8()
+  await reset()
+  h.db7 = db7
+  vi.stubEnv('HIDDEN_DESK_OWNER_EMAILS', undefined)
+  vi.stubEnv('MARKETPLACE_ALLOWED_OWNER_EMAILS', undefined)
+  ;({ ucpProfile, ucpSearch, ucpLookup, ucpProduct, UcpRequestError, UCP_SEARCH, UCP_LOOKUP } = await import('./catalog'))
+  scoped = vi.mocked((await import('@/lib/edition-scope')).scopedListingWhere)
+  await db7.profile.create({ data: { id: DESK, email: 'visa@desk.test' } })
+  await db7.seller.createMany({
+    data: [{ id: 'shop', name: 'Shop' }, { id: 's1', name: 'S1' }, { id: CPS, name: 'CellphoneS' }, { id: HAGA, name: 'HAGA Smartech' }, { id: 'desk', name: 'Visa desk', ownerId: DESK }],
+  })
+  await db7.category.createMany({
+    data: ['electronics', 'vehicles', 'teachers'].map((slug) => ({ id: slug, name: slug, nameVi: slug, slug, icon: 'i', color: 'c' })),
+  })
+  await db7.brand.createMany({
+    data: [
+      { slug: 'apple', name: 'Apple', normalized: 'apple' }, { slug: 'honda', name: 'Honda', normalized: 'honda' },
+      { slug: 'samsung', name: 'Samsung', normalized: 'samsung' },
+    ],
+  })
+}, 60_000)
+afterAll(async () => {
+  vi.unstubAllEnvs()
+  await (await pg8()).close()
+})
+
+beforeEach(async () => {
   h.searchArgs.length = 0
   h.search.mockReset()
   h.detail.mockReset()
-  h.findMany.mockReset()
-  h.findMany.mockResolvedValue([])
-  h.brandFindMany.mockReset()
-  h.brandFindMany.mockResolvedValue([])
+  h.adCheck.mockReset()
+  scoped.mockClear()
+  scoped.mockImplementation(h.realScoped)
+  await listings()
 })
-
-const CPS = 'cmt78nvif0000gpq48kvzmxjw' // CellphoneS
-const HAGA = 'ed20fff4-0ba5-4ee4-a032-743d9c7cdd4d'
 
 describe('UCP profile', () => {
   it('declares the shopping service over REST and MCP, the catalog and checkout capabilities, and VietQR for ads only (2026-08-25)', () => {
@@ -94,13 +157,13 @@ describe('catalog search', () => {
 describe("a partner shop's own return policy (owner 2026-11-28)", () => {
   it('search: partner products name the shop with a refund_policy link; one return policy per shop over its products', async () => {
     h.search.mockResolvedValue({ total: 4, listings: [row('a'), row('b'), row('c'), row('d')], next_offset: null })
-    h.findMany.mockResolvedValue([{ id: 'b', sellerId: CPS }, { id: 'c', sellerId: HAGA }, { id: 'd', sellerId: CPS }])
+    await listings(['a'], ['b', { sellerId: CPS }], ['c', { sellerId: HAGA }], ['d', { sellerId: CPS }], ['e', { sellerId: CPS }]) // e: not a hit
     const out = await ucpSearch({ query: 'phone' })
-    // Only partner sellers are asked for: no other seller's id is read.
-    const where = h.findMany.mock.calls[0][0].where.AND
-    expect(where[1]).toEqual({ scope: 'marketplace' })
-    expect(where[0].id).toEqual({ in: ['a', 'b', 'c', 'd'] })
-    expect(where[0].sellerId.in).toContain(CPS)
+    // Only partner sellers are asked for: no other seller's id is read — and the read goes through the edition scope.
+    const asked = scoped.mock.calls.map(([w]) => w as { id: { in: string[] }; sellerId?: { in: string[] } }).find((w) => w.sellerId)!
+    expect(asked.id).toEqual({ in: ['a', 'b', 'c', 'd'] })
+    expect(asked.sellerId!.in).toContain(CPS)
+    expect(asked.sellerId!.in).not.toContain('shop')
     expect(out.products[0].variants[0]).not.toHaveProperty('seller')
     expect(out.products[1].variants[0].seller).toEqual({ name: 'CellphoneS', links: [{ type: 'refund_policy', url: 'https://cellphones.com.vn/tos?part=refund-policy', title: 'CellphoneS return policy' }] })
     expect(out.policies).toEqual([
@@ -111,10 +174,10 @@ describe("a partner shop's own return policy (owner 2026-11-28)", () => {
   })
 
   it('no partner product, no policies member; product and lookup point at their own nodes', async () => {
+    await listings(['a'], ['p', { sellerId: HAGA }])
     h.search.mockResolvedValue({ total: 1, listings: [row('a')], next_offset: null })
     expect(await ucpSearch({})).not.toHaveProperty('policies')
     h.detail.mockResolvedValue({ listing: { ...row('p'), images: [], status: 'active', description: 'x' } })
-    h.findMany.mockResolvedValue([{ id: 'p', sellerId: HAGA }])
     const one = (await ucpProduct({ id: 'p' })).body as { product: { variants: { seller?: { name: string } }[] }; policies: { applies_to: string[] }[] }
     expect(one.product.variants[0].seller?.name).toBe('HAGA Smartech')
     expect(one.policies[0].applies_to).toEqual(['$.product'])
@@ -127,8 +190,9 @@ describe("a partner shop's own return policy (owner 2026-11-28)", () => {
   })
 
   it('a failed partner read still returns the products, without policies', async () => {
+    await listings(['a', { sellerId: CPS }]) // a partner row: only the failure keeps its policy out
     h.search.mockResolvedValue({ total: 1, listings: [row('a')], next_offset: null })
-    h.findMany.mockRejectedValue(new Error('pool exhausted'))
+    scoped.mockImplementation(async (w, o) => { if ((w as { sellerId?: unknown }).sellerId) throw new Error('pool exhausted'); return h.realScoped(w, o) })
     const out = await ucpSearch({})
     expect(out.products.map((p) => p.id)).toEqual(['a'])
     expect(out).not.toHaveProperty('policies')
@@ -139,8 +203,8 @@ describe("eno.vn's own ad product (ad:<listingId>)", () => {
   const live = (id: string) => ({ listing: { ...row(id), listing_type: 'rent', images: [`https://eno.vn/img/${id}.webp`], status: 'active', description: 'x' } })
 
   it('lookup: the product id features the week, a variant id is exact; only variants a request named, each with inputs', async () => {
+    await listings(['L1', { sellerId: 's1' }])
     h.detail.mockImplementation(async ({ id }: { id: string }) => live(id))
-    h.findUnique.mockResolvedValue({ sellerId: 's1' })
     h.adCheck.mockResolvedValue({ ok: true })
     const out = await ucpLookup({ ids: ['ad:L1', 'ad:L1:quarter'] })
     expect(out.products).toHaveLength(1)
@@ -160,15 +224,15 @@ describe("eno.vn's own ad product (ad:<listingId>)", () => {
     const hidden = await ucpLookup({ ids: ['ad:DESK:week'] })
     expect(hidden.products).toEqual([])
     expect(hidden.messages).toEqual([{ type: 'info', code: 'not_found', content: 'ad:DESK:week' }])
+    await listings(['VISA', { sellerId: 's1' }])
     h.detail.mockImplementation(async ({ id }: { id: string }) => live(id))
-    h.findUnique.mockResolvedValue({ sellerId: 's1' })
     h.adCheck.mockResolvedValue({ ok: false, status: 403, code: 'ads_not_allowed' })
     expect((await ucpProduct({ id: 'ad:VISA' })).body).toMatchObject({ ucp: { status: 'error' }, messages: [{ code: 'not_found' }] })
   })
 
   it('catalog/product returns all three periods', async () => {
+    await listings(['L1', { sellerId: 's1' }])
     h.detail.mockImplementation(async ({ id }: { id: string }) => live(id))
-    h.findUnique.mockResolvedValue({ sellerId: 's1' })
     h.adCheck.mockResolvedValue({ ok: true })
     const body = (await ucpProduct({ id: 'ad:L1', context: { language: 'vi' } })).body as { product: { title: string; variants: { id: string }[] } }
     expect(body.product.variants.map((v) => v.id)).toEqual(['ad:L1:week', 'ad:L1:month', 'ad:L1:quarter'])
@@ -203,16 +267,11 @@ describe('catalog lookup and product', () => {
   })
 })
 
-/** The listing reads: the partner-policy read selects `sellerId`, the facts read selects `attributes`. */
-function reads(facts: Record<string, unknown>[], partners: Record<string, unknown>[] = []) {
-  h.findMany.mockImplementation(async ({ select }: { select: Record<string, unknown> }) => (select.attributes ? facts : partners))
-}
 const EAN = '4006381333931' // a valid EAN-13 (check digit 1)
 
 describe('what an agent filters on: condition, brand, place, category, barcode (owner 2026-12-06)', () => {
   it('a search product carries the condition tag, metadata, the category path + Google id, a real GTIN and alt text', async () => {
-    reads([{ id: 'a', brandSlug: 'apple', model: 'iPhone 15 Pro', attributes: JSON.stringify({ gtin: EAN }) }])
-    h.brandFindMany.mockResolvedValue([{ slug: 'apple', name: 'Apple' }])
+    await listings(['a', { brandSlug: 'apple', model: 'iPhone 15 Pro', attributes: JSON.stringify({ gtin: EAN }) }], ['b', { brandSlug: 'samsung' }])
     h.search.mockResolvedValue({ total: 1, listings: [row('a')], next_offset: null })
     const p = (await ucpSearch({ query: 'iphone' })).products[0] as Record<string, any>
     expect(p.tags).toEqual(['used', 'negotiable'])
@@ -225,16 +284,14 @@ describe('what an agent filters on: condition, brand, place, category, barcode (
     expect(p.variants[0].barcodes).toEqual([{ type: 'GTIN', value: EAN }])
     expect(p.media).toEqual([{ type: 'image', url: 'https://eno.vn/img/a.webp', alt_text: 'Phone a' }])
     // The facts read is scoped like every public listing read, and asks only for these ids.
-    const factsCall = h.findMany.mock.calls.find(([a]) => a.select.attributes)![0]
-    expect(factsCall.where).toEqual({ AND: [{ id: { in: ['a'] } }, { scope: 'marketplace' }] })
-    expect(h.brandFindMany).toHaveBeenCalledWith({ where: { slug: { in: ['apple'] } }, select: { slug: true, name: true } })
+    expect(scoped.mock.calls.map(([w]) => w)).toContainEqual({ id: { in: ['a'] } })
   })
 
   it('states no guessed fact: no condition when none was given, the seller\'s own words untagged, no barcode from a bad number', async () => {
-    reads([
-      { id: 'n', brandSlug: null, model: null, attributes: JSON.stringify({ gtin: '1234567890123', sku: 'CPS-778' }) },
-      { id: 'g', brandSlug: null, model: null, attributes: null },
-    ])
+    await listings(
+      ['n', { brandSlug: null, model: null, attributes: JSON.stringify({ gtin: '1234567890123', sku: 'CPS-778' }) }],
+      ['g', { brandSlug: null, model: null, attributes: null }],
+    )
     h.search.mockResolvedValue({ total: 2, listings: [row('n', { condition: null, negotiable: false }), row('g', { condition: 'Good' })], next_offset: null })
     const [n, g] = (await ucpSearch({})).products as Record<string, any>[]
     expect(n.tags).toEqual([])
@@ -247,8 +304,7 @@ describe('what an agent filters on: condition, brand, place, category, barcode (
   })
 
   it('like new is its own word; an importer\'s MPN is sent and a model that is only the MPN fallback is not repeated', async () => {
-    reads([{ id: 'l', brandSlug: 'honda', model: 'Vision 2022', attributes: { mpn: 'BJ18A-RD' } }])
-    h.brandFindMany.mockResolvedValue([{ slug: 'honda', name: 'Honda' }])
+    await listings(['l', { brandSlug: 'honda', model: 'Vision 2022', attributes: JSON.stringify({ mpn: 'BJ18A-RD' }) }])
     h.search.mockResolvedValue({ total: 1, listings: [row('l', { condition: 'like_new', category: 'vehicles', subcategory: null })], next_offset: null })
     const p = (await ucpSearch({})).products[0] as Record<string, any>
     expect(p.tags[0]).toBe('like_new')
@@ -257,8 +313,7 @@ describe('what an agent filters on: condition, brand, place, category, barcode (
   })
 
   it('a contact line typed into the model never leaves the site', async () => {
-    reads([{ id: 'c', brandSlug: 'apple', model: 'iPhone 15\nLiên hệ Zalo 0909 123 456', attributes: null }])
-    h.brandFindMany.mockResolvedValue([{ slug: 'apple', name: 'Apple' }])
+    await listings(['c', { brandSlug: 'apple', model: 'iPhone 15\nLiên hệ Zalo 0909 123 456', attributes: null }])
     h.search.mockResolvedValue({ total: 1, listings: [row('c')], next_offset: null })
     const p = (await ucpSearch({})).products[0] as Record<string, any>
     expect(p.metadata.model).toBe('iPhone 15')
@@ -272,10 +327,8 @@ describe('what an agent filters on: condition, brand, place, category, barcode (
   })
 
   it('a failed facts read degrades: the products still go out, without brand or barcode', async () => {
-    h.findMany.mockImplementation(async ({ select }: { select: Record<string, unknown> }) => {
-      if (select.attributes) throw new Error('db down')
-      return []
-    })
+    await listings(['d', { brandSlug: 'apple', attributes: JSON.stringify({ gtin: EAN }) }]) // only the failure keeps these out
+    scoped.mockImplementation(async (w, o) => { if (!(w as { sellerId?: unknown }).sellerId) throw new Error('db down'); return h.realScoped(w, o) })
     h.search.mockResolvedValue({ total: 1, listings: [row('d')], next_offset: null })
     const p = (await ucpSearch({})).products[0] as Record<string, any>
     expect(p.id).toBe('d')
@@ -285,8 +338,7 @@ describe('what an agent filters on: condition, brand, place, category, barcode (
   })
 
   it('lookup and product carry the same fields from the detail read', async () => {
-    reads([{ id: 'ok', brandSlug: 'apple', model: 'iPhone 15 Pro', attributes: { barcode: EAN } }])
-    h.brandFindMany.mockResolvedValue([{ slug: 'apple', name: 'Apple' }])
+    await listings(['ok', { brandSlug: 'apple', model: 'iPhone 15 Pro', attributes: JSON.stringify({ barcode: EAN }) }])
     h.detail.mockResolvedValue({ listing: { ...row('ok'), images: ['https://eno.vn/1.webp', 'https://eno.vn/2.webp'], status: 'active', description: 'Full text' } })
     const l = (await ucpLookup({ ids: ['ok'] })).products[0] as Record<string, any>
     expect(l.metadata).toMatchObject({ brand: 'Apple', model: 'iPhone 15 Pro', condition: 'used' })
@@ -295,5 +347,62 @@ describe('what an agent filters on: condition, brand, place, category, barcode (
     const one = (await ucpProduct({ id: 'ok' })).body.product as Record<string, any>
     expect(one.metadata.brand).toBe('Apple')
     expect(one.categories[1]).toEqual({ value: '267', taxonomy: 'google_product_category' })
+  })
+})
+
+describe('the facts and policy reads on a real Postgres: the edition scope, and Prisma 7 parity', () => {
+  /** The ORIGINAL Prisma 7 reads (before the port), on the same rows through the same real scope. */
+  async function original7(ids: string[]) {
+    const { db7: db } = await pg8()
+    const { feedIdentifiers } = await import('@/lib/product-feed')
+    const { stripMarkdown } = await import('@/lib/strip-md')
+    const { redactContact } = await import('@/lib/vehicle-rental-listing')
+    const { PARTNER_RETURN_POLICIES } = await import('@/lib/partner-return-policies')
+    const offSiteOrNull = (v: unknown) => { const t = typeof v === 'string' ? redactContact(stripMarkdown(v)).replace(/[ \t]+/g, ' ').trim() : ''; return t || null }
+    const rows = await db.listing.findMany({ where: await h.realScoped({ id: { in: ids } }), select: { id: true, brandSlug: true, model: true, attributes: true } })
+    const slugs = [...new Set(rows.map((r) => r.brandSlug).filter((x): x is string => !!x))]
+    const brands = slugs.length ? await db.brand.findMany({ where: { slug: { in: slugs } }, select: { slug: true, name: true } }) : []
+    const brandName = new Map(brands.map((b) => [b.slug, b.name]))
+    const facts = new Map(rows.map((r) => {
+      const model = offSiteOrNull(r.model)
+      const ident = feedIdentifiers({ model, attributes: r.attributes, brandSlug: r.brandSlug })
+      const mpn = ident.mpn && ident.mpn !== model ? offSiteOrNull(ident.mpn) : null
+      return [r.id, { brand: (r.brandSlug && brandName.get(r.brandSlug)) || null, model, ...(mpn ? { mpn } : {}), ...(ident.gtin ? { gtin: ident.gtin } : {}) }] as const
+    }))
+    const partners = await db.listing.findMany({ where: await h.realScoped({ id: { in: ids }, sellerId: { in: Object.keys(PARTNER_RETURN_POLICIES) } }), select: { id: true, sellerId: true } })
+    return { facts, policies: new Map(partners.map((r) => [r.id, PARTNER_RETURN_POLICIES[r.sellerId]] as const)) }
+  }
+
+  it('⛔ the visa desk\'s row and a teacher row among the hits get no facts and no shop policy; the rest do — as Prisma 7 read them', async () => {
+    const ids = ['a', 'b', 'c', 'desk-row', 'teacher-row', 'n', 'l', 'missing']
+    await listings(
+      ['a', { brandSlug: 'apple', model: 'iPhone 15 Pro', attributes: JSON.stringify({ gtin: EAN }) }],
+      ['b', { sellerId: CPS, brandSlug: 'samsung', model: 'Galaxy S25' }],
+      ['c', { sellerId: HAGA, brandSlug: 'nobrandrow', model: '**Pixel 9**' }],
+      ['desk-row', { sellerId: 'desk', brandSlug: 'apple', model: 'iPhone 14', attributes: JSON.stringify({ gtin: EAN }) }],
+      ['teacher-row', { sellerId: CPS, categoryId: 'teachers', brandSlug: 'honda', model: 'Wave' }],
+      ['n', { brandSlug: null, model: null, attributes: JSON.stringify({ mpn: 'MPN-1' }) }],
+      ['l', { brandSlug: 'honda', model: 'Vision 2022', attributes: JSON.stringify({ mpn: 'BJ18A-RD' }) }],
+      ['other', { brandSlug: 'apple', model: 'not asked for', sellerId: CPS }],
+    )
+    h.search.mockResolvedValue({ total: ids.length, listings: ids.map((id) => row(id)), next_offset: null })
+    const out = await ucpSearch({})
+    const byId = new Map(out.products.map((p) => [p.id, p as unknown as { metadata: Record<string, unknown>; variants: { barcodes?: { value: string }[]; seller?: { name: string } }[] }]))
+    const seen = (id: string) => {
+      const p = byId.get(id)!
+      return { brand: p.metadata.brand, model: p.metadata.model, mpn: p.metadata.mpn, gtin: p.variants[0]!.barcodes?.[0]?.value, seller: p.variants[0]!.seller?.name }
+    }
+    expect(seen('a')).toEqual({ brand: 'Apple', model: 'iPhone 15 Pro', gtin: EAN })
+    expect(seen('b')).toEqual({ brand: 'Samsung', model: 'Galaxy S25', seller: 'CellphoneS' })
+    expect(seen('c')).toMatchObject({ brand: undefined, model: 'Pixel 9', seller: 'HAGA Smartech' })
+    expect(seen('desk-row')).toEqual({}) // out of the edition: nothing read about it
+    expect(seen('teacher-row')).toEqual({}) // a teacher row: out of the default scope, even on a partner shop
+    expect(seen('missing')).toEqual({})
+    const o = await original7(ids)
+    for (const id of ids) {
+      const f = o.facts.get(id)
+      expect(seen(id), id).toEqual({ brand: f?.brand || undefined, model: f?.model || undefined, mpn: f?.mpn || undefined, gtin: f?.gtin || undefined, seller: o.policies.get(id)?.name })
+    }
+    expect(o.facts.has('desk-row') || o.facts.has('teacher-row') || o.policies.has('teacher-row')).toBe(false)
   })
 })

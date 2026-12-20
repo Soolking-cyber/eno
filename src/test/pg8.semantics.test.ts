@@ -142,4 +142,16 @@ describe('guarded writes, cursors and LIKE patterns', () => {
     }
   })
 
+  it('⛔ an undefined value: the object form DROPS the condition (first row!), the callback form matches nothing (gate 2026-12-20)', async () => {
+    const t = await pg8()
+    for (const slug of ['a', 'b']) await t.db8.orm.public.School.create({ slug, name: slug, kind: 'k' })
+    const none = undefined as unknown as string
+    // Why scripts/prisma8-lint.mjs refuses `.where({…})` on Prisma 8: a port of findUnique would read another row.
+    expect(await t.db8.orm.public.School.where({ slug: none }).select('slug').first()).not.toBeNull()
+    expect(await t.db8.orm.public.School.where((s) => s.slug.eq(none)).select('slug').first()).toBeNull()
+    // Prisma 7 for comparison: findUnique refused, findFirst dropped it too (where8From7 mirrors findMany/findFirst).
+    await expect(t.db7.school.findUnique({ where: { slug: none } })).rejects.toThrow()
+    expect(await t.db7.school.findFirst({ where: { slug: none } })).not.toBeNull()
+  })
+
 })

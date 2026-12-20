@@ -16,7 +16,7 @@ import { TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
  */
 export async function teacherThread(conversationId: string) {
   const convo = await db8.orm.public.Conversation
-    .where({ id: conversationId })
+    .where((c) => c.id.eq(conversationId))
     .select('id', 'buyerProfileId', 'sellerProfileId', 'listingId', 'sellerId')
     .include('listing', (l) => l
       .select('id', 'listingType', 'status', 'verified')

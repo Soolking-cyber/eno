@@ -113,6 +113,27 @@ while (queue.length) {
   for (const i of imports.get(f) ?? []) if (!seen.has(i)) { seen.add(i); prev.set(i, f); queue.push(i) }
 }
 
+// ── No object-form filter on Prisma 8 (gate 2026-12-20) ──────────────────────────────────────────────────────────────────
+// `.where({ id })` DROPS a key whose value is undefined: `.where({ profileId: undefined }).first()` returns the FIRST ROW of
+// the table (measured). Prisma 7's findUnique threw there, so a port of it would read someone else's row on a bad input.
+// The callback form `.where((t) => t.id.eq(id))` matches nothing for undefined — it fails closed. So Prisma 8 code writes
+// filters as callbacks (or through where8From7, which mirrors Prisma 7's findMany, where undefined means "no condition").
+// Matched in non-test TypeScript sources that use Prisma 8: `.where(` followed by `{`.
+const OBJECT_WHERE = /\.where\(\s*\{/g
+{
+  const hits = (code) => [...code.matchAll(OBJECT_WHERE)].length
+  if (hits("db8.orm.public.X.where({ id }).first()") !== 1 || hits("X.where(\n  { id: a })") !== 1 || hits('X.where((x) => x.id.eq(a))') !== 0 || hits("findMany({ where: { id } })") !== 0) {
+    console.error('prisma8-lint: OBJECT_WHERE self-test failed')
+    process.exit(2)
+  }
+}
+for (const [f, s] of src) {
+  if (!/\.tsx?$/.test(f) || /\.test\.tsx?$/.test(f) || f.startsWith('src/test/') || !/\.orm\s*\.\s*public\b/.test(s)) continue
+  for (const m of s.matchAll(OBJECT_WHERE)) {
+    bad.push(`${f}:${s.slice(0, m.index).split('\n').length}: object-form .where({…}) on Prisma 8 — an undefined value drops the condition; write a callback (.eq)`)
+  }
+}
+
 if (bad.length) {
   console.error(`prisma8-lint: ${bad.length} problem(s) (docs/prisma8-move.md):\n  ${bad.join('\n  ')}`)
   process.exit(1)

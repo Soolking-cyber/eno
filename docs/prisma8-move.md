@@ -56,7 +56,7 @@ Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/ad
 
 | Prisma 7 | Prisma 8 |
 |---|---|
-| `db.m.findUnique({ where: { id } })` | `db8.orm.public.M.where({ id }).first()` ✅ |
+| `db.m.findUnique({ where: { id } })` | `db8.orm.public.M.where((m) => m.id.eq(id)).first()` ✅ — ⛔ never `.where({ id })` (below) |
 | `findFirst({ where, orderBy, select })` | `.where(...).orderBy(...).select(...).first()` |
 | `findUniqueOrThrow` / `findFirstOrThrow` | `.firstOrThrow()` — throws `RUNTIME.NO_ROWS`, not P2025 |
 | `findMany({ where, orderBy, take, skip, distinct })` | `.where().orderBy().limit().offset().distinct…().all()` (`await` gives the array; consume once) |
@@ -69,7 +69,7 @@ Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/ad
 | `create({ data, select })` | `.select(...).create(data)` — `@default(cuid())` and `now()` filled ✅ |
 | `createMany({ data, skipDuplicates })` | `.createAndCount(data, { onConflict: 'skip' })` |
 | `createManyAndReturn` | `.createAll(data)` |
-| `update({ where: { id } })` — key only | `.where({ id }).updateFirst(data)` → row or **`null`** (no P2025) ✅ |
+| `update({ where: { id } })` — key only | `.where((m) => m.id.eq(id)).updateFirst(data)` → row or **`null`** (no P2025) ✅ |
 | ⛔ `update({ where: { id, ...guard } })` — any condition beyond the key | `.where(...).updateAll(data)` → `rows.length === 0` means the guard failed. `updateFirst` is SELECT-then-`UPDATE … WHERE id`: it DROPS the guard, a race window Prisma 7's single UPDATE never had ✅ |
 | `updateMany` | `.where(...).updateAndCount(data)`; `updateManyAndReturn` → `.updateAll(data)` |
 | `delete` / `deleteMany` | `.deleteFirst()` for a key-only where (row or `null`); guarded or many: `.deleteAll()` / `.deleteAndCount()` |
@@ -113,6 +113,12 @@ Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/ad
   test (the scripts are idempotent SQL), and it runs on ONE connection: races are not testable here — reason about them
   from the SQL each call sends (the guarded-write row above).
 
+- ⛔ **NO OBJECT-FORM `.where({…})` ON PRISMA 8 (measured 2026-12-20).** It drops a key whose value is `undefined`:
+  `.where({ profileId: undefined }).first()` returns the table's FIRST ROW. Prisma 7's `findUnique` threw there, so a port
+  would read someone else's row on a bad input (the teacher export: another teacher's phone). Write callbacks —
+  `.where((t) => t.profileId.eq(profileId))` matches nothing for undefined. `scripts/prisma8-lint.mjs` refuses the object
+  form; `src/test/pg8.semantics.test.ts` pins the behaviour. where8From7 keeps Prisma 7's findMany meaning (undefined = no
+  condition), so a findUnique port never takes its key through it.
 - ⛔ **Prisma 8 loads LAZILY in tests (2026-12-20).** Its entry points cost 0.5–1.3 s to load and vitest gives every test
   file a fresh process, so a module that merely imports a ported one paid it, and unrelated tests timed out at 5 s.
   `db8` is a proxy that builds the client on first use, and `vitest.config.ts` aliases `@prisma/orm-postgres/runtime`,

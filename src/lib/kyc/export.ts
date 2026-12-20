@@ -65,7 +65,7 @@ export function identityVerificationExportRows(rows: readonly ExportRow[]): Iden
 /** Every identity check the account owns, oldest first, as the export carries it. */
 export async function identityVerificationExportOf(profileId: string): Promise<IdentityVerificationExport[]> {
   const rows = await db8.orm.public.IdentityVerification
-    .where({ profileId })
+    .where((v) => v.profileId.eq(profileId))
     .orderBy((v) => v.submittedAt.asc())
     .select(...IDENTITY_EXPORT_COLUMNS)
     .all()

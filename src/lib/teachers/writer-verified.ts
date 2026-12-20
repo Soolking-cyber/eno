@@ -25,7 +25,7 @@ export async function writerVerified(profileId: string): Promise<WriterVerified>
   const identity = await verificationStatusForDecision(profileId)
   if (!canMessage(identity)) return 'unverified'
   const profile = await db8.orm.public.Profile
-    .where({ id: profileId })
+    .where((p) => p.id.eq(profileId))
     .select('accountType')
     // The compiler holds this select to every fact the badge reads (business-verification.ts): the keys of
     // VERIFICATION_FACTS_SELECT, which names every key of VerificationFacts, and isBusinessVerified takes them all.

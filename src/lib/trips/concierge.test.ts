@@ -1,9 +1,30 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { pg8 } from '@/test/pg8'
 import { MESSAGE_KINDS, isTripCardKind } from '@/lib/messages'
 import { tripWizardStepForField } from '@/lib/trips/itinerary-wizard'
-import { scrubTripConciergeQuestion, tripConciergePrompt, TRIP_CONCIERGE_QUESTION_MAX, type TripConciergeGrounding } from './concierge'
+import { askTripConcierge, scrubTripConciergeQuestion, tripConciergePrompt, tripHumanRequested, TRIP_CONCIERGE_QUESTION_MAX, type TripConciergeGrounding } from './concierge'
+
+// askTripConcierge's reads (the thread, the "a person was asked for" marker, the case and the trip it is grounded in) run
+// on a real Postgres (src/test/pg8.ts, docs/prisma8-move.md). The desk, the model and the two message writes are stand-ins.
+const h = vi.hoisted(() => ({
+  prompts: [] as string[],
+  answer: 'Two days in Huế is plenty.' as string | null,
+  posted: [] as { convo: unknown; sender: string; text: string }[],
+  desk: null as { id: string; ownerId: string | null } | null,
+  anchor: null as string | null,
+}))
+vi.mock('@/lib/db8', async () => (await import('@/test/pg8')).mockDb8())
+vi.mock('@/lib/gemini', () => ({
+  GEMINI_MODEL: 'gemini-test',
+  getGemini: () => ({ models: { generateContent: async (a: { contents: { parts: { text: string }[] }[] }) => { h.prompts.push(a.contents[0]!.parts[0]!.text); return { text: h.answer } } } }),
+}))
+vi.mock('@/lib/trips/dm-thread', async (orig) => ({ ...(await orig<typeof import('@/lib/trips/dm-thread')>()), getTripDesk: async () => h.desk, getTripAssistanceListingId: async () => h.anchor }))
+vi.mock('@/lib/messages', async (orig) => ({
+  ...(await orig<typeof import('@/lib/messages')>()),
+  insertMessage: async (convo: unknown, sender: string, text: string) => { h.posted.push({ convo, sender, text }); return { id: `posted-${h.posted.length}` } },
+}))
 
 /**
  * The pure half of the trip concierge. askTripConcierge itself needs a database, so what is pinned
@@ -117,9 +138,10 @@ describe('⚠️ the person/AI toggle must work in BOTH directions', () => {
   it('trip mode is the NEWEST marker, not "does a trip_help exist"', () => {
     // Presence alone was right only while it was a one-way door. A thread that asked for a person
     // and switched back holds BOTH markers, and only their order says which is live.
+    // (Its behaviour on real rows: 'tripHumanRequested — the newest marker, on a real Postgres' below.)
     const lib = read2('lib/trips/concierge.ts')
-    expect(lib).toMatch(/kind: \{ in: \['trip_help', 'trip_ai'\] \}/)
-    expect(lib).toMatch(/orderBy: \[\{ createdAt: 'desc' \}, \{ id: 'desc' \}\]/)
+    expect(lib).toMatch(/m\.kind\.in\(\['trip_help', 'trip_ai'\]\)/)
+    expect(lib).toMatch(/orderBy\(\[\(m\) => m\.createdAt\.desc\(\), \(m\) => m\.id\.desc\(\)\]\)/)
     expect(lib).toMatch(/newest\?\.kind === 'trip_help'/)
   })
 
@@ -281,5 +303,204 @@ describe('⚠️ a rejected generate must never be a dead end, whatever the caus
     expect(route).toMatch(/paths: parsed\.error\.issues\.map/)
     // The traveller's cities, dates and free-text notes must not reach a log line.
     expect(route).not.toMatch(/console\.error\('\[itinerary-generate\] rejected', \{[^}]*issues[,:]/)
+  })
+})
+
+// ── On a real Postgres ───────────────────────────────────────────────────────────────────────────────────────────────
+afterAll(async () => (await pg8()).close()) // once for the file: both describes below share its database
+const T = '00000000-0000-4000-8000-0000000000a1' // the traveller
+const OTHER = '00000000-0000-4000-8000-0000000000a2' // another traveller
+const DESK_OWNER = '00000000-0000-4000-8000-0000000000d1'
+const at = (m: number) => new Date(Date.UTC(2026, 11, 1, 0, m))
+
+/** The ORIGINAL Prisma 7 reads (before the port), on the same rows. */
+async function original7() {
+  const { db7: db } = await pg8()
+  return {
+    async human(conversationId: string) {
+      const newest = await db.message.findFirst({
+        where: { conversationId, kind: { in: ['trip_help', 'trip_ai'] } },
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        select: { kind: true },
+      })
+      return newest?.kind === 'trip_help'
+    },
+    async grounding(userId: string, convoId: string): Promise<TripConciergeGrounding> {
+      const kase = await db.tripAssistanceRequest.findFirst({
+        where: { profileId: userId, OR: [{ conversationId: convoId }, { conversationId: null }] },
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        select: { status: true, itineraryId: true },
+      })
+      const itinerary = await db.itinerary.findFirst({
+        where: kase ? { id: kase.itineraryId, profileId: userId } : { profileId: userId },
+        orderBy: [{ updatedAt: 'desc' }, { id: 'desc' }],
+        select: { title: true, days: true, destinationId: true, status: true, dayPlans: { select: { area: true }, orderBy: { dayNumber: 'asc' }, take: 30 } },
+      })
+      return {
+        hasTrip: !!itinerary, title: itinerary?.title ?? null, days: itinerary?.days ?? null, destination: itinerary?.destinationId ?? null,
+        status: itinerary?.status ?? null, stops: [...new Set((itinerary?.dayPlans ?? []).map((d) => d.area).filter((a): a is string => !!a))], caseStatus: kase?.status ?? null,
+      }
+    },
+  }
+}
+
+async function seedThreads() {
+  const { db7, reset } = await pg8()
+  await reset()
+  await db7.profile.createMany({ data: [{ id: T }, { id: OTHER }, { id: DESK_OWNER }] })
+  await db7.category.create({ data: { id: 'travel', name: 'Travel', nameVi: 'Du lịch', slug: 'travel', icon: 'i', color: 'c' } })
+  await db7.seller.create({ data: { id: 'desk', name: 'eno trips', ownerId: DESK_OWNER } })
+  const l = { sellerId: 'desk', categoryId: 'travel', description: 'd', price: 0, location: 'l', city: 'c', images: '[]' }
+  await db7.listing.createMany({ data: [{ ...l, id: 'anchor', title: 'Trip assistance' }, { ...l, id: 'visa', title: 'e-Visa' }] })
+  await db7.conversation.createMany({
+    data: [
+      { id: 'cv', listingId: 'anchor', buyerProfileId: T, sellerId: 'desk', sellerProfileId: DESK_OWNER },
+      { id: 'cv-visa', listingId: 'visa', buyerProfileId: T, sellerId: 'desk', sellerProfileId: DESK_OWNER },
+      { id: 'cv-other', listingId: 'anchor', buyerProfileId: OTHER, sellerId: 'desk', sellerProfileId: DESK_OWNER },
+    ],
+  })
+}
+
+const msg = (id: string, conversationId: string, kind: string, createdAt: Date) => ({ id, conversationId, kind, createdAt, senderProfileId: T, body: kind })
+
+describe('tripHumanRequested — the newest marker, on a real Postgres', () => {
+  beforeAll(async () => { await seedThreads() }, 60_000)
+
+  it('reads only this thread\'s trip_help / trip_ai markers; the newest decides, an id breaks a same-millisecond tie', async () => {
+    const { db7 } = await pg8()
+    const o = await original7()
+    const check = async (want: boolean) => {
+      expect(await tripHumanRequested('cv')).toBe(want)
+      expect(await o.human('cv')).toBe(want)
+    }
+    await check(false) // no marker at all
+    await db7.message.createMany({
+      data: [
+        msg('m1', 'cv', 'trip_help', at(1)),
+        msg('m9', 'cv', 'text', at(9)), // newer, but not a marker
+        msg('x1', 'cv-other', 'trip_help', at(20)), // newer, but another thread
+        msg('x2', 'cv-visa', 'trip_help', at(21)),
+      ],
+    })
+    await check(true)
+    await db7.message.create({ data: msg('m2', 'cv', 'trip_ai', at(2)) }) // switched back to the assistant
+    await check(false)
+    // Two markers in the same millisecond: the larger id is the newer.
+    await db7.message.createMany({ data: [msg('m3-b', 'cv', 'trip_help', at(3)), msg('m3-a', 'cv', 'trip_ai', at(3))] })
+    await check(true)
+    await db7.message.create({ data: msg('m3-c', 'cv', 'trip_ai', at(3)) })
+    await check(false)
+  })
+})
+
+describe('askTripConcierge — the thread, the gate and the grounding, on a real Postgres', () => {
+  beforeAll(async () => {
+    await seedThreads()
+    const { db7 } = await pg8()
+    const it = (id: string, profileId: string, title: string, updatedAt: Date) => ({ id, profileId, title, destinationId: 'vietnam', days: 32, budgetId: 'mid', status: 'ready', updatedAt })
+    await db7.itinerary.createMany({
+      data: [
+        it('trip-old', T, 'North to south', at(1)),
+        it('trip-new', T, 'Beaches only', at(5)), // the traveller's NEWEST trip
+        it('trip-other', OTHER, 'Someone else\'s', at(9)),
+      ],
+    })
+    // trip-old: 32 days written in reverse; the stops are read by day number, de-duplicated, and capped at 30 days.
+    const area = (n: number) => (n <= 2 ? 'Hà Nội' : n <= 4 ? 'Huế' : n <= 30 ? 'Hội An' : 'Beyond day 30')
+    await db7.itineraryDay.createMany({
+      data: Array.from({ length: 32 }, (_, i) => 32 - i).map((n) => ({ itineraryId: 'trip-old', dayNumber: n, area: area(n), title: 't', morning: 'm', afternoon: 'a', evening: 'e' })),
+    })
+    await db7.itineraryDay.createMany({
+      data: [
+        { itineraryId: 'trip-new', dayNumber: 1, area: 'Phú Quốc', title: 't', morning: 'm', afternoon: 'a', evening: 'e' },
+        { itineraryId: 'trip-other', dayNumber: 1, area: 'Sa Pa', title: 't', morning: 'm', afternoon: 'a', evening: 'e' },
+      ],
+    })
+  }, 60_000)
+  beforeEach(() => {
+    h.prompts = []; h.posted = []; h.answer = 'Two days in Huế is plenty.'
+    h.desk = { id: 'desk', ownerId: DESK_OWNER }
+    h.anchor = 'anchor'
+  })
+
+  const ask = (over: Partial<Parameters<typeof askTripConcierge>[0]> = {}) => askTripConcierge({ conversationId: 'cv', userId: T, question: 'How long in Hue?', language: 'en', ...over })
+
+  it('refuses a missing thread, someone else\'s thread and a visa thread on the same desk — before any write', async () => {
+    expect(await ask({ conversationId: 'nope' })).toEqual({ ok: false, error: 'not_found', status: 404 })
+    expect(await ask({ conversationId: 'cv-other' })).toEqual({ ok: false, error: 'thread_conflict', status: 409 })
+    expect(await ask({ conversationId: 'cv-visa' })).toEqual({ ok: false, error: 'not_found', status: 404 })
+    h.desk = { id: 'desk', ownerId: OTHER }
+    expect(await ask()).toEqual({ ok: false, error: 'shop_unavailable', status: 503 })
+    expect(h.posted).toEqual([])
+    expect(h.prompts).toEqual([])
+  })
+
+  it('posts the question and the answer as the thread\'s own rows (the convo as read)', async () => {
+    const r = await ask()
+    expect(r).toEqual({ ok: true, messageId: 'posted-2' })
+    const convo = { id: 'cv', buyerProfileId: T, sellerProfileId: DESK_OWNER, listingId: 'anchor' }
+    expect(h.posted).toEqual([
+      { convo, sender: T, text: 'How long in Hue?' },
+      { convo, sender: DESK_OWNER, text: '✨ Eno concierge\nTwo days in Huế is plenty.' },
+    ])
+  })
+
+  it('no case: grounded in the traveller\'s NEWEST trip — never another traveller\'s', async () => {
+    await ask()
+    expect(h.prompts[0]).toContain('Trip title: Beaches only')
+    expect(h.prompts[0]).toContain('Stops in order: Phú Quốc')
+    expect(h.prompts[0]).not.toContain('Sa Pa')
+    expect(h.prompts[0]).not.toContain('Assistance case status')
+    expect(h.prompts[0]).toBe(tripConciergePrompt(await (await original7()).grounding(T, 'cv'), 'How long in Hue?', 'en'))
+  })
+
+  it('a case bound to this thread (or to none) picks the trip: newest case first, id breaking a tie; stops by day, de-duplicated, 30 days at most', async () => {
+    const { db7 } = await pg8()
+    await db7.tripAssistanceRequest.createMany({
+      data: [
+        { id: 'k-bound', itineraryId: 'trip-old', profileId: T, conversationId: 'cv', status: 'quoted', createdAt: at(10) },
+        { id: 'k-elsewhere', itineraryId: 'trip-new', profileId: T, conversationId: 'cv-visa', status: 'booked', createdAt: at(30) }, // another thread: not this one
+        { id: 'k-other', itineraryId: 'trip-other', profileId: OTHER, conversationId: null, status: 'requested', createdAt: at(40) }, // another traveller
+      ],
+    })
+    await ask()
+    const p = h.prompts[0]!
+    expect(p).toContain('Trip title: North to south')
+    expect(p).toContain('Stops in order: Hà Nội → Huế → Hội An\n')
+    expect(p).not.toContain('Beyond day 30')
+    expect(p).toContain('Assistance case status: quoted')
+    expect(p).toBe(tripConciergePrompt(await (await original7()).grounding(T, 'cv'), 'How long in Hue?', 'en'))
+    // An unbound case of the traveller's, newer: it wins (the binding may not be written yet).
+    await db7.tripAssistanceRequest.create({ data: { id: 'k-loose', itineraryId: 'trip-new', profileId: T, conversationId: null, status: 'requested', createdAt: at(20) } })
+    h.prompts = []
+    await ask()
+    expect(h.prompts[0]).toContain('Trip title: Beaches only')
+    expect(h.prompts[0]).toContain('Assistance case status: requested')
+    expect(h.prompts[0]).toBe(tripConciergePrompt(await (await original7()).grounding(T, 'cv'), 'How long in Hue?', 'en'))
+    // Same createdAt: the larger id is the newer case.
+    await db7.tripAssistanceRequest.create({ data: { id: 'k-loosf', itineraryId: 'trip-old', profileId: T, conversationId: 'cv', status: 'accepted', createdAt: at(20) } })
+    h.prompts = []
+    await ask()
+    expect(h.prompts[0]).toContain('Assistance case status: accepted')
+    expect(h.prompts[0]).toBe(tripConciergePrompt(await (await original7()).grounding(T, 'cv'), 'How long in Hue?', 'en'))
+    await db7.tripAssistanceRequest.deleteMany({})
+  })
+
+  it('a case whose trip is not the traveller\'s grounds in nothing: no trip, the case status alone', async () => {
+    const { db7 } = await pg8()
+    await db7.tripAssistanceRequest.create({ data: { id: 'k-odd', itineraryId: 'trip-other', profileId: T, conversationId: 'cv', status: 'requested', createdAt: at(50) } })
+    await ask()
+    expect(h.prompts[0]).toContain('has not built or saved a trip yet')
+    expect(h.prompts[0]).toBe(tripConciergePrompt(await (await original7()).grounding(T, 'cv'), 'How long in Hue?', 'en'))
+    await db7.tripAssistanceRequest.deleteMany({})
+  })
+
+  it('a traveller who asked for a person gets no answer — before the model is called', async () => {
+    const { db7 } = await pg8()
+    await db7.message.create({ data: msg('help', 'cv', 'trip_help', at(60)) })
+    expect(await ask()).toEqual({ ok: false, error: 'human_help_pending', status: 409 })
+    expect(h.prompts).toEqual([])
+    expect(h.posted).toEqual([])
+    await db7.message.deleteMany({ where: { id: 'help' } })
   })
 })
