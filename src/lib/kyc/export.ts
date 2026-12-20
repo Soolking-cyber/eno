@@ -1,5 +1,5 @@
 import 'server-only'
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
 import { DECLARATIONS } from '@/lib/compliance/declaration-text'
 
 /**
@@ -20,6 +20,9 @@ export const IDENTITY_EXPORT_SELECT = {
   tier: true, method: true, status: true, submittedAt: true, decidedAt: true,
   declarationVersion: true, declarationHash: true, declaredAt: true, declarationIp: true,
 } as const
+/** The same columns, as Prisma 8's `.select(...)` names them: only the keys of IDENTITY_EXPORT_SELECT. */
+type ExportColumn = keyof typeof IDENTITY_EXPORT_SELECT
+const IDENTITY_EXPORT_COLUMNS = Object.keys(IDENTITY_EXPORT_SELECT) as [ExportColumn, ...ExportColumn[]]
 
 type ExportRow = {
   tier: string
@@ -61,10 +64,10 @@ export function identityVerificationExportRows(rows: readonly ExportRow[]): Iden
 
 /** Every identity check the account owns, oldest first, as the export carries it. */
 export async function identityVerificationExportOf(profileId: string): Promise<IdentityVerificationExport[]> {
-  const rows = await db.identityVerification.findMany({
-    where: { profileId },
-    orderBy: { submittedAt: 'asc' },
-    select: IDENTITY_EXPORT_SELECT,
-  })
+  const rows = await db8.orm.public.IdentityVerification
+    .where({ profileId })
+    .orderBy((v) => v.submittedAt.asc())
+    .select(...IDENTITY_EXPORT_COLUMNS)
+    .all()
   return identityVerificationExportRows(rows)
 }

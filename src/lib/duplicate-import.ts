@@ -1,5 +1,6 @@
 import { Prisma } from '@/generated/prisma/client'
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
+import { where8From7 } from '@/lib/where8/from7'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { MIN_IMPORT_DESCRIPTION_CHARS, isImport, isThinImport } from '@/lib/thin-import'
 
@@ -31,8 +32,8 @@ export async function isDuplicateImport(row: DuplicateImportRow): Promise<boolea
   if (!isImport(row.externalId)) return false
   // Within the edition's scope (edition-lint rule A), like every listing read: the copy that keeps the page indexed must be
   // one this edition shows.
-  const older = await db.listing.findMany({
-    where: await scopedListingWhere({
+  const older = await db8.orm.public.Listing
+    .where(where8From7('Listing', await scopedListingWhere({
       sellerId: row.sellerId,
       id: { not: row.id },
       verified: true,
@@ -44,10 +45,10 @@ export async function isDuplicateImport(row: DuplicateImportRow): Promise<boolea
         { OR: [{ createdAt: { lt: row.createdAt } }, { createdAt: row.createdAt, id: { lt: row.id } }] },
         { OR: [{ title: row.title, price: row.price }, ...(row.description ? [{ description: row.description }] : [])] },
       ],
-    }),
-    select: { externalId: true, description: true },
-    take: 25,
-  })
+    })))
+    .select('externalId', 'description')
+    .limit(25)
+    .all()
   return older.some((o) => !isThinImport(o))
 }
 

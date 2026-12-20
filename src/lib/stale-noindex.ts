@@ -1,8 +1,9 @@
 import 'server-only'
 import type { Prisma } from '@/generated/prisma/client'
-import { db } from '@/lib/db'
+import { db8 } from '@/lib/db8'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { belowFloorThroughWindow, staleWindowStart } from '@/lib/index-floor'
+import { where8From7 } from '@/lib/where8/from7'
 
 /**
  * THE STALE-NOINDEX CHECK (SEO wave B, I1b; owner decision I-g: 14 days). Has a page that is under
@@ -52,8 +53,10 @@ import { belowFloorThroughWindow, staleWindowStart } from '@/lib/index-floor'
  * later on a category page (`revalidate` 21600), up to a day on a district page (86400).
  *
  * `where` is the page's scope WITHOUT its liveness clause (category, place, places-only on rentals);
- * the edition scope is applied here, as on every listing read. `take` stops the count as soon as it
- * settles the answer (one row for an empty category).
+ * the edition scope is applied here, as on every listing read. The limit stops the count as soon as it
+ * settles the answer (one row for an empty category): `COUNT(*)` over a `LIMIT floor - live` subquery, the SQL Prisma 7's
+ * `count({ take })` sent. `where` is a Prisma 7 filter object (the pages build it from shared builders and data), compiled
+ * by where8From7.
  */
 const NOT_LIVE: Prisma.ListingWhereInput = { OR: [{ verified: false }, { status: { not: 'active' } }] }
 
@@ -71,11 +74,11 @@ export async function staleBelowFloor({ where, live, floor, now = Date.now(), te
   // At or over the floor now (or not a number): nothing to decide, and no query.
   if (!belowFloorThroughWindow(live, 0, floor)) return false
   const since = staleWindowStart(now)
-  const leftInWindow = await db.listing.count({
-    where: await scopedListingWhere({
+  const { n: leftInWindow } = await db8.orm.public.Listing
+    .where(where8From7('Listing', await scopedListingWhere({
       AND: [where, NOT_LIVE, { OR: [{ updatedAt: { gt: since } }, { soldAt: { gt: since } }, { takenDownAt: { gt: since } }] }],
-    }, { teachers }),
-    take: floor - live,
-  })
+    }, { teachers })))
+    .limit(floor - live)
+    .aggregate((a) => ({ n: a.count() }))
   return belowFloorThroughWindow(live, leftInWindow, floor)
 }

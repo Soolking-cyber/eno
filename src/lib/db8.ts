@@ -20,7 +20,7 @@ import { db as db7 } from '@/lib/db'
 import { poolConfig } from '@/lib/db-pool-config'
 import { createDb8, type Db8 } from '@/lib/db8-client'
 
-export { contract, TRANSACTION_TIMEOUT_MS } from '@/lib/db8-client'
+export { getContract, TRANSACTION_TIMEOUT_MS } from '@/lib/db8-client'
 
 const g = globalThis as unknown as { enoPgPool?: Pool; prisma8?: Db8 }
 
@@ -55,4 +55,26 @@ function makeClient(): Db8 {
   return createDb8(pool)
 }
 
-export const db8 = (g.prisma8 ??= makeClient())
+/**
+ * ⛔ IN TESTS, BUILT ON FIRST USE, NOT ON IMPORT (2026-12-20). Prisma 8's runtime takes ~1 s to load (arktype alone ~0.4 s), and
+ * every module that imports `db8` would pay it at import — in tests that is every test file reaching one, each in its own
+ * process (vitest forks), which pushed unrelated tests past their 5 s limit. So `db8` is a proxy: the client (and, under
+ * vitest, the runtime itself — vitest.config.ts aliases it to src/test/orm-lazy*.ts) loads at the first property
+ * access, i.e. the first query. Methods are bound to the real client, so `this` inside them is never the proxy.
+ */
+function client(): Db8 {
+  return (g.prisma8 ??= makeClient())
+}
+// Outside tests the client is built at import, as before the proxy: a bad contract or pool setting fails the build and
+// the boot instead of the first request (gate 2026-12-20). Under vitest it waits for the first query.
+if (!process.env.VITEST) client()
+export const db8: Db8 = new Proxy({} as Db8, {
+  get(_target, key) {
+    const c = client()
+    const v = Reflect.get(c as object, key, c)
+    return typeof v === 'function' ? v.bind(c) : v
+  },
+  has(_target, key) {
+    return Reflect.has(client() as object, key)
+  },
+})

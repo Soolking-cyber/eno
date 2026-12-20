@@ -31,6 +31,7 @@ describe('where8From7 — same rows as Prisma 7', () => {
   let seed = rng(BASE)
   const pick = <T,>(xs: readonly T[]): T => xs[Math.floor(seed() * xs.length)]!
   const sellers: string[] = []
+  let catId = ''
   const days = ['2026-12-01', '2026-12-10', '2026-12-20']
 
   beforeAll(async () => {
@@ -38,6 +39,7 @@ describe('where8From7 — same rows as Prisma 7', () => {
     await reset()
     const cat = await db7.category.create({ data: { name: 'C', nameVi: 'C', slug: 'cars', icon: 'i', color: 'c' } })
     const cat2 = await db7.category.create({ data: { name: 'D', nameVi: 'D', slug: 'a_b', icon: 'i', color: 'c' } })
+    catId = cat.id
     for (const name of ['Alpha', 'beta', 'a%b', 'Hà Nội shop']) sellers.push((await db7.seller.create({ data: { name, verified: name !== 'beta', avatarUrl: name === 'Alpha' || name === 'a%b' ? null : pick(['', 'x.png', 'a_b']) } })).id)
     for (let i = 0; i < 48; i++) {
       const l = await db7.listing.create({
@@ -209,6 +211,12 @@ describe('where8From7 — same rows as Prisma 7', () => {
     { district: { not: {} } }, { OR: [{ district: { not: {} } }] }, { district: { not: { contains: undefined } } }, { NOT: { city: { not: {} } } },
     { createdAt: { gte: '2026-12-10T00:00:00+07:00' } }, { createdAt: { lt: '2026-12-10T06:59:59+07:00' } },
     { dailyStats: { some: { day: '2026-12-10T00:00:00+07:00' } } }, { dailyStats: { some: { day: { gt: '2026-12-10T05:00:00+07:00' } } } },
+    // Exactly what scopedListingWhere (edition-scope.ts, ScopeFragment) wraps every listing read in: { AND: [where, ...parts] }
+    // with parts `{ sellerId: { in?, notIn } }` (notIn may be empty) and `{ categoryId: { not: id } }` (gate 2026-12-20).
+    { AND: [{ sellerId: A }, { sellerId: { notIn: [] } }, { categoryId: { not: catId } }] },
+    { AND: [{ status: 'active' }, { sellerId: { notIn: [A] } }, { categoryId: { not: catId } }] },
+    { AND: [{ OR: [{ verified: false }, { status: { not: 'active' } }] }, { sellerId: { in: [A], notIn: [] } }] },
+    { AND: [{}, { sellerId: { in: [], notIn: [A] } }, { categoryId: { not: catId } }] }, { AND: [{ seller: { id: A } }, { categoryId: { not: catId } }] },
   ]
 
   it('600 random filter trees (and every measured edge shape) return the same ids on Prisma 7 and through where8From7 on Prisma 8', async () => {

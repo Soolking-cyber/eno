@@ -9,6 +9,11 @@ export default defineConfig({
       // `server-only` throws outside an RSC; alias it to a noop so we can unit-test the
       // pure functions inside server-only modules (e.g. the OAuth JWT crypto).
       'server-only': fileURLToPath(new URL('./src/test/empty-module.ts', import.meta.url)),
+      // Prisma 8's entry points load when first CALLED, not when a module reaching them is imported: 0.5–1.3 s per test
+      // file otherwise (src/test/orm-lazy.ts says why).
+      '@prisma/orm-postgres/runtime': fileURLToPath(new URL('./src/test/orm-lazy-runtime.ts', import.meta.url)),
+      '@prisma/orm-postgres/static': fileURLToPath(new URL('./src/test/orm-lazy-static.ts', import.meta.url)),
+      '@prisma/orm-postgres/orm-client': fileURLToPath(new URL('./src/test/orm-lazy-client.ts', import.meta.url)),
       // Match tsconfig's `@/*` → `src/*`. Without it, any tested module that imports a
       // sibling via the alias fails to resolve at RUNTIME even though tsc is happy.
       '@': fileURLToPath(new URL('./src', import.meta.url)),

@@ -113,6 +113,14 @@ Prisma 7: it is a new ORM with a new query API. `@prisma/client` and `@prisma/ad
   test (the scripts are idempotent SQL), and it runs on ONE connection: races are not testable here — reason about them
   from the SQL each call sends (the guarded-write row above).
 
+- ⛔ **Prisma 8 loads LAZILY in tests (2026-12-20).** Its entry points cost 0.5–1.3 s to load and vitest gives every test
+  file a fresh process, so a module that merely imports a ported one paid it, and unrelated tests timed out at 5 s.
+  `db8` is a proxy that builds the client on first use, and `vitest.config.ts` aliases `@prisma/orm-postgres/runtime`,
+  `/static` and `/orm-client` to `src/test/orm-lazy-*.ts`. A new VALUE import from those three (beyond
+  `postgres`, `contractFromJson`, `and`/`or`/`not`) must be added to its shim, or it is undefined in tests.
+- **A shared Prisma 7 select whose keys are all scalars** drives `.select()` through its keys, so the two clients cannot
+  drift: `Object.keys(X_SELECT) as [K, ...K[]]` (`kyc/export.ts`, `teachers/writer-verified.ts`). A shared select with
+  relations (`LISTING_CARD_SELECT`, 73 files) needs a Prisma 8 form of its own: not ported yet.
 - Same behaviour, proven: the harness test covers each query's filter, order, limit and the empty case. Where a filter
   builder is involved, run the Prisma 7 and Prisma 8 forms on the same rows and assert equal ids.
 - Every `catch` that tested P2025 becomes a `null` test; every P2002 test becomes `isUniqueViolation`.

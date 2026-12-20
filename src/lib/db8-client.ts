@@ -11,8 +11,10 @@ import contractJson from '@/prisma/contract.json'
 
 const g = globalThis as unknown as { prisma8Contract?: ReturnType<typeof contractFromJson<Contract>> }
 
-/** Parsed once per process (~100 ms per evaluation, and Next evaluates this module in several bundles). */
-export const contract = (g.prisma8Contract ??= contractFromJson<Contract>(contractJson as never))
+/** The contract, parsed on first use and once per process (~130 ms; Next evaluates this module in several bundles). */
+export function getContract() {
+  return (g.prisma8Contract ??= contractFromJson<Contract>(contractJson as never))
+}
 
 /**
  * Prisma 7's default interactive-transaction timeout, kept for every Prisma 8 transaction (Prisma 8's own default is
@@ -28,7 +30,7 @@ const log = {
 }
 
 export function createDb8(pool: Pool) {
-  return postgres({ contract, pg: pool, log, transactionOptions: { timeout: TRANSACTION_TIMEOUT_MS } })
+  return postgres({ contract: getContract(), pg: pool, log, transactionOptions: { timeout: TRANSACTION_TIMEOUT_MS } })
 }
 
 export type Db8 = ReturnType<typeof createDb8>

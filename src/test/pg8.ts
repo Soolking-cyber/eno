@@ -20,7 +20,7 @@ import { PGLiteSocketServer } from '@electric-sql/pglite-socket'
 import pg from 'pg'
 import { PrismaPg } from '@prisma/adapter-pg'
 import { PrismaClient } from '@/generated/prisma/client'
-import { contract, createDb8, TRANSACTION_TIMEOUT_MS, type Db8 } from '@/lib/db8-client'
+import { createDb8, getContract, TRANSACTION_TIMEOUT_MS, type Db8 } from '@/lib/db8-client'
 
 export type Pg8 = {
   db8: Db8
@@ -66,5 +66,5 @@ export function pg8(): Promise<Pg8> {
 /** For `vi.mock('@/lib/db8', ...)`: the module's exports, backed by this file's database. */
 export async function mockDb8() {
   const t = await pg8()
-  return { db8: t.db8, contract, TRANSACTION_TIMEOUT_MS }
+  return { db8: t.db8, getContract, TRANSACTION_TIMEOUT_MS }
 }

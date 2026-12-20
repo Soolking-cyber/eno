@@ -29,7 +29,7 @@ describe('listingsFromFacebook', () => {
         row('L5', theirs.id, 'fb:789', 'active', 8), // someone else's import
       ],
     })
-  })
+  }, 60_000) // the first pg8() of the file starts the database
   afterAll(async () => (await pg8()).close())
 
   it("⛔ the seller's own storefront, every status, only Facebook imports, newest first: the rows publish.ts links to", async () => {
