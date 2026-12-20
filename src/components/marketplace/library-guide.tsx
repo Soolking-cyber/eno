@@ -18,6 +18,7 @@ import { RENTAL_JOURNEY_GUIDES, RentalJourneyLinks } from './rental-journey-link
 import { SELLER_JOURNEY_GUIDES, SellerJourneyLinks } from './seller-journey-links'
 import { guidePromo } from '@/lib/guides/promo'
 import { guideRelated } from '@/lib/guides/related'
+import { GUIDE_SEARCH } from '@/lib/guides/search-titles'
 import { keepReading, type RelatedLink } from './seo-article-related'
 import { HereLink, P, SeoArticle, type ArticleContent, type ArticleSection } from './seo-article'
 import { GuideFigure, TeachKeyPoints, teachGuideSections } from './teach-guide-body'
@@ -290,7 +291,9 @@ export async function libraryGuideMetadata(slug: string, lang: Lang, seg?: strin
   // 12 descriptions over 1,000 px).
   const folder = folderFor(seg, lang, guidePath(hit.entry))
   const guide = folder ? swapStrings(hit.guide, await articleStrings(folder, 'guides', slug)) : hit.guide
-  const { title, description } = withinResult(`${guide.title} | ${SITE_NAME}`, guide.description, { keepTail: !!folder && sharesTitleHead(folder, guidePath(hit.entry)) })
+  // The words people search for, where the guide's own title does not say them (guides/search-titles.ts); a folder copy keeps its translation.
+  const search = folder ? undefined : GUIDE_SEARCH[slug]
+  const { title, description } = withinResult(`${search?.title ?? guide.title} | ${SITE_NAME}`, search?.description ?? guide.description, { keepTail: !!folder && sharesTitleHead(folder, guidePath(hit.entry)) })
   const path = folder ? folderPath(folder, guidePath(hit.entry)) : guidePath(hit.entry)
   const languages = guideAlternates(hit.entry, now)
   return {

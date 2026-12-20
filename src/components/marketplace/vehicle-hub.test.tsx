@@ -42,7 +42,7 @@ function hub(rows: HubRow[], linked: number): VehicleHubData {
   return {
     kind: 'motorbike', total: rows.length, cohorts: bikeCohorts(rows), counts, districts: [],
     sources: linked > 0 ? [{ name: 'Some Shop', count: rows.length, linkedCount: linked }] : [{ name: 'Blvck Motorbike', count: rows.length, linkedCount: 0 }],
-    linked, lastChange: new Date('2026-11-04T05:00:00Z'), listings: [], shops: [],
+    linked, lastChange: new Date('2026-11-04T05:00:00Z'), listings: [], shops: [], models: [],
   }
 }
 
@@ -198,5 +198,23 @@ describe('the rental shops side by side (OpenSEO audit 2026-11-26)', () => {
   })
   it('no table with fewer than two named shops', () => {
     expect(pageText({ ...hub(SHOP_POSTED, 0), shops: [shops[0], shops[2]] }, 'en')).not.toContain('side by side')
+  })
+})
+
+describe('the price by model (owner, 2026-12-20: the searches this page is found by name a model)', () => {
+  const models = [
+    { name: 'Honda ADV 160', href: '/listings/adv', day: 700_000, month: 7_000_000 },
+    { name: 'Honda CB500X', href: '/listings/cb', day: 1_550_000, month: null },
+    { name: 'Yamaha XSR 155', href: '/listings/xsr', day: 550_000, month: 5_500_000 },
+  ]
+  it('a row per model with its day and month price, the name a link to that bike', () => {
+    const root = renderHub({ ...hub(SHOP_POSTED, 0), models }, 'vi')
+    expect(root.textContent).toContain('Giá thuê theo mẫu xe')
+    expect(root.textContent).toContain('Honda ADV 160700.000 đ7.000.000 đ')
+    expect(root.textContent).toContain('Honda CB500X1.550.000 đ–')
+    expect(linkTo(root, 'Yamaha XSR 155')).toContain('/listings/xsr')
+  })
+  it('no models (vehicle-hub-stats.ts gives none under three): no table', () => {
+    expect(pageText({ ...hub(SHOP_POSTED, 0), models: [] }, 'en')).not.toContain('Rental price by model')
   })
 })

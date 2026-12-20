@@ -4,7 +4,7 @@ import { withinResult } from '@/lib/site-identity'
 import { guideDates, marketplaceGuideAlternates } from '@/lib/expat-guides'
 import { VehicleHub, VEHICLE_HUB_SLUGS } from '@/components/marketplace/vehicle-hub'
 import { loadVehicleHub } from '@/lib/vehicle-hubs'
-import { bikeHubDescription } from '@/lib/vehicle-hub-meta'
+import { bikeHubDescription, bikeHubTitle } from '@/lib/vehicle-hub-meta'
 
 /**
  * Thuê xe máy TP.HCM (Vietnamese half) — see src/components/marketplace/vehicle-hub.tsx for what this page is and why.
@@ -23,7 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
   // ⛔ No gearbox words here: "số sàn" is a car term and was reverted once.
   return {
     ...withinResult(
-      `Thuê Xe Máy Sài Gòn: Giá Theo Ngày Hoặc Tháng | ${SITE_NAME}`,
+      // The models people search this page for, while it has them (vehicle-hub-meta.ts bikeHubTitle, owner 2026-12-20).
+      `${bikeHubTitle(data, 'Thuê Xe Máy Sài Gòn: Giá Theo Ngày Hoặc Tháng')} | ${SITE_NAME}`,
       // It opens with the page's biggest query word for word and carries the second's words, which a result can bold
       // (Search Console, 28 days to 2026-11-26: "thuê xe máy sài gòn" 393 impressions, "thuê xe máy tphcm" 255; the old
       // one opened "Xe máy cho thuê tại…", matching neither phrase). 759 px of 1,000 by serp-width's descriptionPx,

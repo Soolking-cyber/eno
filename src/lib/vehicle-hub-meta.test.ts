@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { PriceSummary } from '@/lib/vehicle-hub-stats'
 import type { VehicleHubData } from '@/lib/vehicle-hubs'
-import { bikeHubAnswer, bikeHubDescription, carHubDescription, carHubTitle } from './vehicle-hub-meta'
+import { bikeHubAnswer, bikeHubDescription, bikeHubTitle, carHubDescription, carHubTitle } from './vehicle-hub-meta'
 import { withinResult } from './site-identity'
 import { SITE_NAME } from './edition'
 
@@ -120,5 +120,18 @@ describe('carHubTitle (OpenSEO audit 2026-11-26 finding 6: the search, then a pr
   })
   it('fits a result: the English one within 60 characters at a 7-digit price', () => {
     expect(carHubTitle(hub(band(1_000_000, 900_000, 1_200_000), band(1_000_000, 900_000, 1_200_000)), 'en', FALLBACK).length).toBeLessThanOrEqual(60)
+  })
+})
+
+describe('bikeHubTitle (owner, 2026-12-20: the searches name a model)', () => {
+  const withModels = (...names: string[]) => ({ models: names.map((name) => ({ name, href: '/listings/x', day: 1, month: 1 })) }) as unknown as VehicleHubData
+  it('the searched models the page has, as many as a result shows', () => {
+    const t = bikeHubTitle(withModels('Honda ADV 150', 'Honda ADV 160', 'Honda SH 150i', 'Honda Vision', 'Honda Winner X', 'Honda PCX 160', 'Yamaha XSR 155'), FALLBACK)
+    expect(t).toBe('Thuê Xe Máy Sài Gòn: ADV 160, XSR 155, SH 150i, Vision')
+    expect(withinResult(`${t} | ${SITE_NAME}`, '').title.startsWith(t)).toBe(true)
+  })
+  it('a model that is gone leaves the title; with fewer than two, the old title', () => {
+    expect(bikeHubTitle(withModels('Honda Vision', 'Yamaha XSR 155'), FALLBACK)).toBe('Thuê Xe Máy Sài Gòn: XSR 155, Vision')
+    expect(bikeHubTitle(withModels('Honda ADV 150', 'Honda Vision'), FALLBACK)).toBe(FALLBACK)
   })
 })

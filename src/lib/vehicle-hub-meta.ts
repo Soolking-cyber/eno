@@ -1,4 +1,5 @@
 import { formatMoneyFull } from '@/lib/vnd'
+import { TITLE_MAX_PX, titlePx } from '@/lib/serp-width'
 import type { PriceSummary } from '@/lib/vehicle-hub-stats'
 import type { VehicleHubData } from '@/lib/vehicle-hubs'
 
@@ -104,4 +105,21 @@ export function bikeHubAnswer(data: VehicleHubData, lang: 'en' | 'vi'): string {
   const parts = [part('daily-all', vi ? 'ngày' : 'day'), part('monthly-all', vi ? 'tháng' : 'month')].filter((x): x is string => !!x)
   if (!parts.length) return ''
   return vi ? `Giá thuê xe máy tại đây ${parts.join(', hoặc ')}.` : `Renting a motorbike here costs ${parts.join(', or ')}.`
+}
+
+/** The models people search this page for (Search Console, 2026-12-18), most wanted first; the words a title can afford, without the maker. */
+const SEARCHED_MODELS = ['ADV 160', 'XSR 155', 'SH 150i', 'Vision', 'PCX 160', 'Winner X'] as const
+
+/**
+ * The Vietnamese motorbike hub's title: the place, then the models the page has that people search for, as many as a result shows (owner, 2026-12-20). The page
+ * is 2nd to 5th for "thuê xe adv 160" and "thuê xe xsr 155 tphcm" and past 30th for "thuê xe máy tphcm", while its title named no model. ⛔ Only a model
+ * the page's own price table lists (vehicle-hub-stats.ts modelLines), so it drops out of the title with its last bike; fewer than two, and the title is `fallback`.
+ */
+export function bikeHubTitle(data: VehicleHubData, fallback: string): string {
+  const has = SEARCHED_MODELS.filter((m) => data.models.some((x) => x.name.toLowerCase().endsWith(` ${m.toLowerCase()}`)))
+  for (let n = has.length; n >= 2; n--) {
+    const t = `Thuê Xe Máy Sài Gòn: ${has.slice(0, n).join(', ')}`
+    if (titlePx(t) <= TITLE_MAX_PX) return t
+  }
+  return fallback
 }

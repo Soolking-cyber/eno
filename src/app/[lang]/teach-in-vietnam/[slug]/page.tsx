@@ -59,7 +59,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const folder = folderFor(seg, plain)
   const guide = folder ? swapStrings(hit.guide, await articleStrings(folder, 'teach-in-vietnam', slug)) : hit.guide
   const fullTitle = `${(!folder && SEARCH_TITLE[slug]?.text) || guide.title} | ${SITE_NAME}`
-  const { title, description } = withinResult(fullTitle, guide.description, { keepTail: !!folder && sharesTitleHead(folder, plain) })
+  const fullDescription = (!folder && SEARCH_TITLE[slug]?.description) || guide.description
+  const { title, description } = withinResult(fullTitle, fullDescription, { keepTail: !!folder && sharesTitleHead(folder, plain) })
   const path = folder ? folderPath(folder, plain) : plain
   const folders = (VI_PILOT.folders ?? []).filter((f) => hasFolderTwin(plain, f))
   const languages = folders.length ? { en: plain, ...Object.fromEntries(folders.map((f) => [hreflangOf(f), folderPath(f, plain)])), 'x-default': plain } : null
@@ -71,7 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: TEACH_ROBOTS,
     // The guide's own share card (share-cards.ts), not the marketplace's — og:image and, through pageShare, twitter:image.
     // A card is not a search result: it keeps the full title and description.
-    ...pageShare({ title: fullTitle, description: guide.description, url: path, type: 'article', images: [teachCardImage(slug)] }),
+    ...pageShare({ title: fullTitle, description: fullDescription, url: path, type: 'article', images: [teachCardImage(slug)] }),
   }
 }
 

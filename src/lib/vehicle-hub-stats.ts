@@ -218,6 +218,37 @@ export function shopLines(rows: readonly (HubRow & { shop: { name: string; href:
   return [...m.values()].sort((a, b) => Number(a.name == null) - Number(b.name == null) || b.count - a.count || (a.name ?? '').localeCompare(b.name ?? ''))
 }
 
+/** One bike model on the hub: the name a renter searches ("Honda ADV 160"), what a day and a month cost, and the bike's own page. */
+export type ModelLine = { name: string; href: string; day: number | null; month: number | null }
+
+/**
+ * WHAT EACH MODEL COSTS TO RENT (owner, 2026-12-20, "top 3 for our pages people already see"). Search Console, 28 days to 2026-12-18: this page ranks 2nd to
+ * 5th for "thuê xe adv 160" and "thuê xe xsr 155 tphcm" (all 17 of its clicks with a visible search) and 31st to 48th for "thuê xe máy tphcm", and it printed a
+ * model's day price nowhere: only the card's month price. From the same live rows as the figures above it.
+ * ⛔ Partner shops only, as shopLines: a person's post is never a line here, and its title is their own words, not a model.
+ * The name is the listing's title without what the importer adds ("Honda ADV 160 (2026) motorbike rental" → "Honda ADV 160"); a title of another shape (an offer
+ * of several bikes, a line with no maker) gives no line rather than a wrong one. Two years of one model are one line: the cheaper
+ * bike's, both its prices its own, so the page it links to shows the same two. Fewer than MODELS_MIN models is no list: no table, and no model in the title.
+ */
+const MODELS_MIN = 3
+const MODEL_TITLE = /^((?:Honda|Yamaha|Suzuki|SYM|Kymco|Kawasaki|Vespa|Piaggio|VinFast|Royal Enfield|KTM|Triumph|BMW|Ducati|Dat Bike)\b[^(:|,]{1,40}?)(?:\s+v\d)?\s*(?:\([^)]*\)\s*)?(?:motorbike|(?:e-)?scooter) rental$/i
+export function modelLines(rows: readonly (HubRow & { id: string; title: string; partner: boolean })[]): ModelLine[] {
+  const m = new Map<string, ModelLine>()
+  // By the month, a day-only bike at thirty days; the same month: the lower day price, a bike without one last.
+  const perMonth = (l: ModelLine) => l.month ?? (l.day ?? Infinity) * 30
+  for (const r of rows) {
+    const name = r.partner ? r.title.trim().match(MODEL_TITLE)?.[1]?.replace(/\s+ABS$/i, '').trim() : undefined
+    if (!name) continue
+    const d = publishedDayPrice(r)
+    const line: ModelLine = { name, href: `/listings/${r.id}`, day: d == null ? null : round1k(d), month: periodOf(r) === 'monthly' && r.price > 0 ? round1k(r.price) : null }
+    if (line.day == null && line.month == null) continue
+    const key = name.toLowerCase()
+    const was = m.get(key)
+    if (!was || perMonth(line) < perMonth(was) || (perMonth(line) === perMonth(was) && (line.day ?? Infinity) < (was.day ?? Infinity))) m.set(key, line)
+  }
+  return m.size < MODELS_MIN ? [] : [...m.values()].sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
+}
+
 /** Count per district, largest first, rows with no district left out (they deliver city-wide). */
 export function districtCounts(rows: readonly HubRow[], limit = 8): { district: string; count: number }[] {
   const m = new Map<string, number>()

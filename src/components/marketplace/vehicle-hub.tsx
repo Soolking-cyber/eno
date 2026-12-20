@@ -174,6 +174,35 @@ function ShopTable({ data, lang }: { data: VehicleHubData; lang: Lang }) {
   )
 }
 
+/** What each model costs a day and a month (vehicle-hub-stats.ts modelLines), each name the link to the bike at that price. */
+function ModelTable({ data, lang }: { data: VehicleHubData; lang: Lang }) {
+  const vi = lang === 'vi'
+  const heads = vi ? ['Mẫu xe', 'Thuê ngày', 'Thuê tháng'] : ['Model', 'A day', 'A month']
+  const cell = (n: number | null) => (n == null ? '–' : money(n, lang))
+  return (
+    <figure className="mt-5 max-w-3xl">
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="text-left text-foreground">
+            {heads.map((h) => <th key={h} scope="col" className="pb-2 pr-4 align-bottom font-semibold">{h}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {data.models.map((m) => (
+            <tr key={m.name} className="border-t border-border">
+              <th scope="row" className="py-2 pr-4 text-left align-top font-semibold text-foreground">
+                <Link href={localizedHref(m.href, lang)} prefetch={false} className="hover:underline">{m.name}</Link>
+              </th>
+              <td className="py-2 pr-4 align-top text-body">{cell(m.day)}</td>
+              <td className="py-2 align-top text-body">{cell(m.month)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </figure>
+  )
+}
+
 /** "A", "A and B", "A, B, and C" — the linked sources only (vehicle-hub-stats.ts referenceSources). */
 function joinNames(names: string[], lang: Lang): string {
   // ⚠️ AT MOST THREE NAMES: this string is printed in the intro, the disclosure AND the booking
@@ -347,6 +376,12 @@ function bikeSections(data: VehicleHubData, lang: Lang): ArticleSection[] {
       title: vi ? 'Xe máy đang cho thuê' : 'Motorbikes available now',
       body: <Grid data={data} lang={lang} />,
     },
+    // The models people search this page for, with a day price no card shows (owner, 2026-12-20).
+    ...(data.models.length ? [{
+      id: vi ? 'gia-theo-mau-xe' : 'prices-by-model',
+      title: vi ? 'Giá thuê theo mẫu xe' : 'Rental price by model',
+      body: <ModelTable data={data} lang={lang} />,
+    }] : []),
     // Side by side only where there is a choice: one shop is its own storefront's table.
     ...(data.shops.filter((s) => s.name).length >= 2 ? [{
       id: vi ? 'so-sanh-cua-hang' : 'the-shops',

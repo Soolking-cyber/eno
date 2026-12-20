@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import {
+import { modelLines,
   BAND_MIN, RANGE_MIN, bikeCohorts, carCohorts, districtCounts, isVinFast, periodOf, publishedDayPrice, quantile, shopLines, summarize, trustedHubRow, type HubRow,
 } from './vehicle-hub-stats'
 import { MARKETPLACE_GUIDE_PATHS, marketplaceGuideAlternates, MARKETPLACE_GUIDE_SLUGS } from './expat-guides'
@@ -210,5 +210,58 @@ describe('a day price the shop lists for a bike priced by the month (OpenSEO aud
     expect(publishedDayPrice(trustedHubRow(r, true))).toBe(1000)
     const daily = bike(150_000, 'daily', 'automatic')
     expect(trustedHubRow(daily, false)).toBe(daily) // nothing to drop: the same row
+  })
+})
+
+describe('modelLines (owner, 2026-12-20)', () => {
+  const bike = (id: string, title: string, price: number, period: 'daily' | 'monthly', dayPrice?: string, partner = true) => ({
+    id, title, price, priceUnit: period === 'daily' ? 'VND/day' : 'VND/month', district: 'Quận 2', partner,
+    attributes: JSON.stringify({ rentalPeriod: period, ...(dayPrice ? { dayPrice } : {}) }),
+  })
+  it('the model as people search it, with the day price its shop lists and the month price', () => {
+    expect(modelLines([
+      bike('a', 'Honda ADV 160 (2026) motorbike rental', 7_000_000, 'monthly', '700000'),
+      bike('b', 'Honda CB500X motorbike rental', 1_550_000, 'daily'),
+      bike('c', 'Honda SH 150i ABS (2021) motorbike rental', 5_500_000, 'monthly', '550000'),
+    ])).toEqual([
+      { name: 'Honda ADV 160', href: '/listings/a', day: 700_000, month: 7_000_000 },
+      { name: 'Honda CB500X', href: '/listings/b', day: 1_550_000, month: null },
+      { name: 'Honda SH 150i', href: '/listings/c', day: 550_000, month: 5_500_000 },
+    ])
+  })
+  // Two more models, so the list is long enough to be one.
+  const others = [bike('x1', 'Honda Vision motorbike rental', 2_800_000, 'monthly', '280000'), bike('x2', 'Yamaha Janus motorbike rental', 2_800_000, 'monthly', '280000')]
+  const nvx = (...rows: ReturnType<typeof bike>[]) => modelLines([...rows, ...others]).find((m) => m.name === 'Yamaha NVX 155')
+  it('an electric scooter is a model too; a bike in Hanoi is not on this page\'s list', () => {
+    expect(modelLines([
+      bike('k', 'VinFast Klara S V1 (2021-2023) e-scooter rental', 3_000_000, 'monthly', '300000'),
+      bike('q', 'Dat Bike Quantum S3 (2024) e-scooter rental', 3_500_000, 'monthly', '350000'),
+      bike('h', 'VinFast Evo Grand e-scooter rental in Hanoi', 200_000, 'daily'),
+      others[0],
+    ]).map((m) => [m.name, m.day, m.month])).toEqual([['Dat Bike Quantum S3', 350_000, 3_500_000], ['Honda Vision', 280_000, 2_800_000], ['VinFast Klara S', 300_000, 3_000_000]])
+  })
+  it('⛔ two versions of one model are one line, the cheaper bike\'s: both prices its own, as the page it links to shows (gate, 2026-12-20)', () => {
+    const old = bike('old', 'Yamaha NVX 155 ABS v1 (2017-2018) motorbike rental', 3_500_000, 'monthly', '350000')
+    expect(nvx(old, bike('new', 'Yamaha NVX 155 ABS v2 (2022) motorbike rental', 4_500_000, 'monthly', '450000'))).toEqual({ name: 'Yamaha NVX 155', href: '/listings/old', day: 350_000, month: 3_500_000 })
+    // The same day price: the lower month, with its own link.
+    expect(nvx(old, bike('new', 'Yamaha NVX 155 ABS v2 (2022) motorbike rental', 3_200_000, 'monthly', '350000'))).toEqual({ name: 'Yamaha NVX 155', href: '/listings/new', day: 350_000, month: 3_200_000 })
+    // ⛔ A bike with no day price, or with no month price, never takes the line from a cheaper one that has both.
+    const both = { name: 'Yamaha NVX 155', href: '/listings/old', day: 350_000, month: 3_500_000 }
+    expect(nvx(old, bike('new', 'Yamaha NVX 155 ABS v2 (2022) motorbike rental', 4_500_000, 'monthly'))).toEqual(both)
+    expect(nvx(bike('new', 'Yamaha NVX 155 ABS v2 (2022) motorbike rental', 3_500_000, 'monthly'), old)).toEqual(both)
+    expect(nvx(bike('new', 'Yamaha NVX 155 ABS v2 (2022) motorbike rental', 300_000, 'daily'), old)).toEqual(both)
+    // One by the month only, one by the day only: never one bike's month beside another's day.
+    expect(nvx(bike('m', 'Yamaha NVX 155 motorbike rental', 3_000_000, 'monthly'), bike('d', 'Yamaha NVX 155 motorbike rental', 300_000, 'daily'))).toEqual({ name: 'Yamaha NVX 155', href: '/listings/m', day: null, month: 3_000_000 })
+  })
+  it('⛔ no line for a person\'s post, an offer of several bikes, or a title with no maker', () => {
+    const odd = [
+      bike('p', 'Honda Wave motorbike rental', 100_000, 'daily', undefined, false),
+      bike('q', 'Scooter rental: Honda Air Blade, Scomadi TT125i or vintage Vespa', 260_000, 'daily'),
+      bike('r', '🛵 MOTORBIKE RENTAL IN SAIGON – ONLY 100,000 VND / DAY!', 100_000, 'daily'),
+    ]
+    expect(modelLines([...odd, ...others, bike('x3', 'Honda Lead 125 motorbike rental', 3_000_000, 'monthly')]).map((m) => m.name)).toEqual(['Honda Lead 125', 'Honda Vision', 'Yamaha Janus'])
+  })
+  it('two models are no list', () => {
+    expect(modelLines(others)).toEqual([])
   })
 })

@@ -4,7 +4,7 @@ import { db } from '@/lib/db'
 import { scopedListingWhere } from '@/lib/edition-scope'
 import { serializeListingCard, LISTING_CARD_SELECT } from '@/lib/serialize'
 import { localizeListingTitles } from '@/lib/translate'
-import { carCohorts, bikeCohorts, districtCounts, periodOf, publishedDayPrice, shopLines, transmissionOf, seatsOf, isVinFast, trustedHubRow, type Cohort, type HubRow, type ShopLine } from '@/lib/vehicle-hub-stats'
+import { carCohorts, bikeCohorts, districtCounts, modelLines, periodOf, publishedDayPrice, shopLines, transmissionOf, seatsOf, isVinFast, trustedHubRow, type Cohort, type HubRow, type ModelLine, type ShopLine } from '@/lib/vehicle-hub-stats'
 
 /**
  * THE DATA BEHIND ONE HCMC VEHICLE-HIRE HUB — one loader per kind, cached per render.
@@ -55,6 +55,8 @@ export type VehicleHubData = {
   sources: { name: string; count: number; linkedCount: number }[]
   /** Each shop's live rows and its lowest day and month price, most rows first (vehicle-hub-stats.ts shopLines). */
   shops: ShopLine[]
+  /** What each bike model costs a day and a month, by name (vehicle-hub-stats.ts modelLines); empty for cars. */
+  models: ModelLine[]
   /** Rows that book on their source. `linked === total` is the only state the page may call "all". */
   linked: number
   /** The newest recorded change to any row: the honest "last updated" the database can support. */
@@ -68,7 +70,7 @@ export const loadVehicleHub = cache(async (kind: VehicleHubKind): Promise<Vehicl
     db.listing.findMany({
       where: await scopedListingWhere(where),
       select: {
-        price: true, priceUnit: true, attributes: true, title: true, district: true, updatedAt: true,
+        id: true, price: true, priceUnit: true, attributes: true, title: true, district: true, updatedAt: true,
         affiliateUrl: true, seller: { select: { id: true, name: true, officialPartner: true, handle: { select: { handle: true } } } },
       },
     }),
@@ -122,6 +124,7 @@ export const loadVehicleHub = cache(async (kind: VehicleHubKind): Promise<Vehicl
     sources: [...bySource.entries()].map(([name, v]) => ({ name, ...v })).sort((a, b) => b.count - a.count),
     // The shop's page: its @handle, else /sellers/<id> (the storefront link everywhere else, e.g. the listing page).
     shops: shopLines(rows.map((r) => ({ ...r, shop: { name: r.seller.name, href: r.seller.handle ? `/${r.seller.handle.handle}` : `/sellers/${r.seller.id}`, partner: r.seller.officialPartner } }))),
+    models: kind === 'motorbike' ? modelLines(rows.map((r) => ({ ...r, partner: r.seller.officialPartner }))) : [],
     linked,
     lastChange,
     listings: await localizeListingTitles(raw.map(serializeListingCard)),
