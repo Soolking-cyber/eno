@@ -5448,6 +5448,26 @@ body:has([data-concierge-frame]) .back-to-top-chevron {
 .partner-strip-row {
   border-bottom: 1px solid var(--color-border);
 }
+/* ⛔ THE TOP BAND IS COLOURLESS AT REST (owner, 2026-12-20: "make this partner strip colorless to not grab attention"): the
+   logos, their tiles included (the black ones too), in greyscale and faded, so the band sits under the header without pulling the
+   eye from it. A logo takes its colours back while the pointer is on it or the keyboard is on its link. The phone's lane
+   (.partner-strip-feed) keeps its colours: it is in the feed, not under the header. */
+.partner-strip .partner-strip-tile {
+  filter: grayscale(1);
+  opacity: 0.55;
+  transition: filter 160ms ease-out, opacity 160ms ease-out;
+}
+/* Hover only where there is a pointer that hovers: on a touch tablet a tap would leave one logo coloured. Keyboard focus always. */
+@media (hover: hover) {
+  .partner-strip .partner-strip-link:hover .partner-strip-tile {
+    filter: none;
+    opacity: 1;
+  }
+}
+.partner-strip .partner-strip-link:focus-visible .partner-strip-tile {
+  filter: none;
+  opacity: 1;
+}
 /* ⛔ THE PHONE'S COPY IS THE "PARTNERS" LANE (owner-approved 2026-11-14, cook r04 home-b "lanes as rails"; partner-strip.tsx
    `placement="feed"`). It REVERSES 2026-11-10's full-width row of the feed grid after its second row, with a hairline above
    and below: the copy now sits among the home page's phone lanes (listings-explorer.tsx `data-home-lanes`), under a lane's
