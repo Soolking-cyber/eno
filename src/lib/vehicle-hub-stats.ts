@@ -227,18 +227,22 @@ export type ModelLine = { name: string; href: string; day: number | null; month:
  * model's day price nowhere: only the card's month price. From the same live rows as the figures above it.
  * ⛔ Partner shops only, as shopLines: a person's post is never a line here, and its title is their own words, not a model.
  * The name is the listing's title without what the importer adds ("Honda ADV 160 (2026) motorbike rental" → "Honda ADV 160"); a title of another shape (an offer
- * of several bikes, a line with no maker) gives no line rather than a wrong one. Two years of one model are one line: the cheaper
- * bike's, both its prices its own, so the page it links to shows the same two. Fewer than MODELS_MIN models is no list: no table, and no model in the title.
+ * of several bikes) gives no line rather than a wrong one. ⛔ AN IMPORTED ROW NEEDS NO KNOWN MAKE (owner, 2026-12-20: "so we dont have to do manual addition
+ * every time"): our importers write these titles from the shop's own list of models (moto-partners.ts extraMileTitle), so a partner's first Yadea or GPX is on
+ * the list by itself. A title typed by hand can say anything before "motorbike rental", a district included, so there the make must be one of MAKES.
+ * Two years of one model are one line: the cheaper bike's, both its prices its own, so the page it links to shows the same two. Fewer than MODELS_MIN models is
+ * no list: no table, and no model in the title.
  */
 const MODELS_MIN = 3
-const MODEL_TITLE = /^((?:Honda|Yamaha|Suzuki|SYM|Kymco|Kawasaki|Vespa|Piaggio|VinFast|Royal Enfield|KTM|Triumph|BMW|Ducati|Dat Bike)\b[^(:|,]{1,40}?)(?:\s+v\d)?\s*(?:\([^)]*\)\s*)?(?:motorbike|(?:e-)?scooter) rental$/i
-export function modelLines(rows: readonly (HubRow & { id: string; title: string; partner: boolean })[]): ModelLine[] {
+const MODEL_TITLE = /^([^(:|,·]{1,50}?)(?:\s+v\d)?\s*(?:\([^)]*\)\s*)?(?:(?:motorbike|(?:e-)?scooter) rental|for rent · [a-z -]+)$/i
+const MAKES = /^(?:Honda|Yamaha|Suzuki|SYM|Kymco|Kawasaki|Vespa|Piaggio|VinFast|Royal Enfield|KTM|Triumph|BMW|Ducati|Dat Bike) /i
+export function modelLines(rows: readonly (HubRow & { id: string; title: string; partner: boolean; imported: boolean })[]): ModelLine[] {
   const m = new Map<string, ModelLine>()
   // By the month, a day-only bike at thirty days; the same month: the lower day price, a bike without one last.
   const perMonth = (l: ModelLine) => l.month ?? (l.day ?? Infinity) * 30
   for (const r of rows) {
     const name = r.partner ? r.title.trim().match(MODEL_TITLE)?.[1]?.replace(/\s+ABS$/i, '').trim() : undefined
-    if (!name) continue
+    if (!name?.includes(' ') || !(r.imported || MAKES.test(name))) continue
     const d = publishedDayPrice(r)
     const line: ModelLine = { name, href: `/listings/${r.id}`, day: d == null ? null : round1k(d), month: periodOf(r) === 'monthly' && r.price > 0 ? round1k(r.price) : null }
     if (line.day == null && line.month == null) continue

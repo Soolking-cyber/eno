@@ -214,8 +214,8 @@ describe('a day price the shop lists for a bike priced by the month (OpenSEO aud
 })
 
 describe('modelLines (owner, 2026-12-20)', () => {
-  const bike = (id: string, title: string, price: number, period: 'daily' | 'monthly', dayPrice?: string, partner = true) => ({
-    id, title, price, priceUnit: period === 'daily' ? 'VND/day' : 'VND/month', district: 'Quận 2', partner,
+  const bike = (id: string, title: string, price: number, period: 'daily' | 'monthly', dayPrice?: string, partner = true, imported = true) => ({
+    id, title, price, priceUnit: period === 'daily' ? 'VND/day' : 'VND/month', district: 'Quận 2', partner, imported,
     attributes: JSON.stringify({ rentalPeriod: period, ...(dayPrice ? { dayPrice } : {}) }),
   })
   it('the model as people search it, with the day price its shop lists and the month price', () => {
@@ -260,6 +260,24 @@ describe('modelLines (owner, 2026-12-20)', () => {
       bike('r', '🛵 MOTORBIKE RENTAL IN SAIGON – ONLY 100,000 VND / DAY!', 100_000, 'daily'),
     ]
     expect(modelLines([...odd, ...others, bike('x3', 'Honda Lead 125 motorbike rental', 3_000_000, 'monthly')]).map((m) => m.name)).toEqual(['Honda Lead 125', 'Honda Vision', 'Yamaha Janus'])
+  })
+  it('a partner\'s bike of a make nobody listed is there by itself (owner, 2026-12-20)', () => {
+    const names = modelLines([
+      bike('y', 'Yadea Odora (2025) e-scooter rental', 2_000_000, 'monthly', '200000'),
+      bike('g', 'GPX Demon 150 GR motorbike rental', 3_000_000, 'monthly', '300000'),
+      bike('e', 'Royal Enfield Classic 350 motorbike rental', 9_000_000, 'monthly'),
+      bike('s', 'Peugeot Django 125 for rent · automatic scooter', 3_500_000, 'monthly'),
+    ]).map((m) => m.name)
+    expect(names).toEqual(['GPX Demon 150 GR', 'Peugeot Django 125', 'Royal Enfield Classic 350', 'Yadea Odora'])
+  })
+  it('⛔ a title typed by hand is a model only with a known make: a district or a shop before "motorbike rental" is not one', () => {
+    const typed = (id: string, title: string) => bike(id, title, 1_000_000, 'monthly', undefined, true, false)
+    expect(modelLines([typed('1', 'Thao Dien motorbike rental'), typed('2', 'Flamingo Travel 24/7 motorbike rental'), typed('3', 'Suzuki Raider 150 motorbike rental'), ...others]).map((m) => m.name))
+      .toEqual(['Honda Vision', 'Suzuki Raider 150', 'Yamaha Janus'])
+  })
+  it('a make alone, or an offer of several, is no model', () => {
+    const odd = ['Vespa motorbike rental', 'Scooter rental: Honda Air Blade, Scomadi TT125i or vintage Vespa', 'Honda Wave, Vision motorbike rental', 'Honda Vision'].map((t, i) => bike(`o${i}`, t, 1_000_000, 'monthly'))
+    expect(modelLines([...odd, ...others, bike('x3', 'Honda Lead 125 motorbike rental', 3_000_000, 'monthly')])).toHaveLength(3)
   })
   it('two models are no list', () => {
     expect(modelLines(others)).toEqual([])
