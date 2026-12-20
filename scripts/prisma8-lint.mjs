@@ -16,6 +16,7 @@
  * Exit 1 lists the offenders.
  */
 import { readFileSync, existsSync, statSync } from 'node:fs'
+import ts from 'typescript'
 import { execFileSync } from 'node:child_process'
 import { dirname, join, normalize } from 'node:path'
 
@@ -118,19 +119,55 @@ while (queue.length) {
 // the table (measured). Prisma 7's findUnique threw there, so a port of it would read someone else's row on a bad input.
 // The callback form `.where((t) => t.id.eq(id))` matches nothing for undefined — it fails closed. So Prisma 8 code writes
 // filters as callbacks (or through where8From7, which mirrors Prisma 7's findMany, where undefined means "no condition").
-// Matched in non-test TypeScript sources that use Prisma 8: `.where(` followed by `{`.
-const OBJECT_WHERE = /\.where\(\s*\{/g
-{
-  const hits = (code) => [...code.matchAll(OBJECT_WHERE)].length
-  if (hits("db8.orm.public.X.where({ id }).first()") !== 1 || hits("X.where(\n  { id: a })") !== 1 || hits('X.where((x) => x.id.eq(a))') !== 0 || hits("findMany({ where: { id } })") !== 0) {
-    console.error('prisma8-lint: OBJECT_WHERE self-test failed')
-    process.exit(2)
-  }
+// db8-client.ts also refuses it at run time; this catches it when written.
+//
+// ⚠️ READ WITH THE TYPESCRIPT PARSER, NOT A REGEX (gate 2026-12-20): stripping comments and strings by pattern blanked real
+// code after a `/*` inside a string or a line comment ('image/*', `// purge /listings/*`) — a lint that fails OPEN. The
+// syntax tree is exact: a `.where(…)` call whose first argument is an object literal, or a ternary / `??` / `||` with one
+// in a branch (parentheses, `as` and `satisfies` unwrapped), in any TypeScript source that touches `.orm.public`.
+const OBJECT_WHERE_ARG = (node) => {
+  while (ts.isParenthesizedExpression(node) || ts.isAsExpression(node) || ts.isSatisfiesExpression(node) || ts.isNonNullExpression(node)) node = node.expression
+  if (ts.isObjectLiteralExpression(node)) return true
+  if (ts.isConditionalExpression(node)) return OBJECT_WHERE_ARG(node.whenTrue) || OBJECT_WHERE_ARG(node.whenFalse)
+  if (ts.isBinaryExpression(node) && [ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.BarBarToken].includes(node.operatorToken.kind)) return OBJECT_WHERE_ARG(node.left) || OBJECT_WHERE_ARG(node.right)
+  return false
 }
-for (const [f, s] of src) {
-  if (!/\.tsx?$/.test(f) || /\.test\.tsx?$/.test(f) || f.startsWith('src/test/') || !/\.orm\s*\.\s*public\b/.test(s)) continue
-  for (const m of s.matchAll(OBJECT_WHERE)) {
-    bad.push(`${f}:${s.slice(0, m.index).split('\n').length}: object-form .where({…}) on Prisma 8 — an undefined value drops the condition; write a callback (.eq)`)
+const objectWheres = (file, code) => {
+  const sf = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
+  const lines = []
+  const visit = (n) => {
+    if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) && n.expression.name.text === 'where' && n.arguments[0] && OBJECT_WHERE_ARG(n.arguments[0])) {
+      lines.push(sf.getLineAndCharacterOfPosition(n.arguments[0].getStart(sf)).line + 1)
+    }
+    ts.forEachChild(n, visit)
+  }
+  visit(sf)
+  return lines
+}
+{
+  const t = (code) => objectWheres('probe.ts', code).length
+  const cases = [
+    ['db8.orm.public.X.where({ id }).first()', 1],
+    ['X.where(\n  { id: a })', 1],
+    ['X.where((x) => x.id.eq(a))', 0],
+    ['db.x.findMany({ where: { id } })', 0],
+    ["// purge /listings/*\nawait db8.orm.public.Listing.where({ sellerId }).all()\n/** next */", 1],
+    ["const glob = 'image/*'\nX.where({ id })", 1],
+    ['const s = `${await X.where({ id }).first()}`', 1],
+    ['const r = /[`]/\nX.where({ id })', 1],
+    ["const u = '//cdn.x'; X.where({ id })", 1],
+    ['X.where(id ? { id } : { slug })', 1],
+    ['X.where((cond ?? { id }) as never)', 1],
+    ['X.where(/* note */ { id })', 1],
+    ["const m = `.where({ ${k} })` // .where({ a })", 0],
+    ['X.where(where8From7("Listing", { id }))', 0],
+  ]
+  for (const [code, want] of cases) if (t(code) !== want) { console.error(`prisma8-lint: object-where self-test failed on ${JSON.stringify(code)}: ${t(code)} ≠ ${want}`); process.exit(2) }
+}
+for (const [f, raw] of src) {
+  if (!/\.tsx?$/.test(f) || /\.test\.tsx?$/.test(f) || f.startsWith('src/test/') || !/\.orm\s*\.\s*public\b/.test(raw)) continue
+  for (const line of objectWheres(f, raw)) {
+    bad.push(`${f}:${line}: object-form .where({…}) on Prisma 8 — an undefined value drops the condition; write a callback (.eq)`)
   }
 }
 

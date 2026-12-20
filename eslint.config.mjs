@@ -372,7 +372,7 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
     // saw it (the directory is gitignored, so it does not exist there), which is exactly what
     // makes it the kind of breakage that survives: it only ever fires locally, for whoever
     // opted in, and it buries the real findings under generated code.
-    ".next-*/**", "coverage/**", "out/**", "build/**", "**/build/**", "android/**/build/**", "ios/**/Pods/**", "apps/android/**/build/**", "apps/wasp-pilot/**", "next-env.d.ts", "examples/**", "skills", "apps/forum/**", "src/generated/prisma/**", "public/vendor/**", "cache-handler.cjs", "playwright-report/**", "test-results/**"]
+    ".next-*/**", "coverage/**", "out/**", "build/**", "**/build/**", "android/**/build/**", "ios/**/Pods/**", "apps/android/**/build/**", "apps/wasp-pilot/**", "next-env.d.ts", "examples/**", "skills", "apps/forum/**", "src/generated/prisma/**", "src/prisma/contract.d.ts" /* Prisma 8 CLI output (bun run db:contract), as the Prisma 7 client above */, "public/vendor/**", "cache-handler.cjs", "playwright-report/**", "test-results/**"]
 }];
 
 export default eslintConfig;
